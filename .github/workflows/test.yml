@@ -49,4 +49,4 @@ jobs:
           node scripts/build.js
           python3 -m http.server 8000 --directory dist &
           trap 'kill $!' EXIT
-          npx playwright test browser-tests/sceneplay.spec.js browser-tests/daily.spec.js browser-tests/skillplay.spec.js --browser=webkit --workers=1
+          npx playwright test browser-tests/sceneplay.spec.js browser-tests/daily.spec.js browser-tests/skillplay.spec.js browser-tests/skillroom.spec.js --browser=webkit --workers=1

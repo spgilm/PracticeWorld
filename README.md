@@ -77,3 +77,6 @@ All seven kitchen and everyday activities offer an optional hands-on mode: pick 
 Hands-on placement controls are inside the illustrated destination, with a visible ready-to-receive outline. Entering an activity from town game view defaults to hands-on mode; other entry routes retain quick selection. An activity break retains an open helper conversation and its unsent draft in memory; leaving or closing the conversation clears the draft.
 
 Activity partner replies and speaker names are included in Read current dialogue. Stop audio cancels both narration and optional activity sound cues. These browser regressions use simulated speech/cue interfaces, not physical audio measurement.
+
+## Pass 13 spatial activity rooms
+Original SVG room backdrops with native interactive hotspots for kitchen, laundry, storage, shopping, travel and routines. Hands-on transfers animate an object between its actual source and destination after committing state; animation cancels on redraw and is suppressed for reduced motion. Picture/audio entry and spoken next-step guidance remain optional. Contextual AAC uses matching object illustrations. Prepared-food model remains unchanged; no actual knife/heat simulation or real equipment use. No external assets, data or services.
