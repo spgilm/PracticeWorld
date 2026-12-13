@@ -1,13 +1,14 @@
 "use strict";
 const E=globalThis.practiceEngine, screen=document.getElementById("screen"), status=document.getElementById("announcement");
 let mode="home",scenario=null,state=null,context=null,tokens=[],typed="",response="",paused=false;
+let grocery=null,customWords=[],scanIndex=-1; const W=globalThis.practiceWorld;
 function el(tag,value,cls){const x=document.createElement(tag);if(value!==undefined)x.textContent=value;if(cls)x.className=cls;return x;}
 function button(label,fn,cls){const b=el("button",label,cls);b.type="button";b.addEventListener("click",fn);return b;}
 function panel(title){screen.replaceChildren();const p=el("div",undefined,"panel"),h=el("h2",title);h.id="screen-title";h.tabIndex=-1;p.append(h);screen.append(p);return p;}
 function focusTitle(){document.getElementById("screen-title").focus();}
 function announce(t){status.textContent=t;}
-function home(){mode="home";paused=false;tokens=[];typed="";response="";scenario=null;state=null;context=null;const p=panel("Choose a practice experience");p.append(el("h3","DSP Academy"));const g=el("div",undefined,"grid");for(const s of scenarios){const b=button(s.title,()=>{scenario=s;state=E.begin(s);mode="dsp";render();focusTitle();});b.append(el("small",s.tag));g.append(b);}p.append(g,el("h3","Workplace Communication Lab"),el("p","Use a practice board or your own words to communicate with fictional people."));const w=el("div",undefined,"grid");for(const c of contexts)w.append(button(c.title,()=>{context=c;mode="aac";tokens=[];typed="";response=c.prompt;render();focusTitle();}));p.append(w);announce("");}
-function render(){if(paused){const p=panel("Practice paused");p.append(el("p",response||"Take as much time as you need. No response is required."),button("Resume when ready",()=>{paused=false;render();focusTitle();},"primary"),button("End practice",()=>{home();focusTitle();}));return;}if(mode==="home"){home();return;}if(mode==="dsp"){const n=scenario.nodes[state.node],p=panel(scenario.title);p.append(el("p",n.text));if(state.history.length)p.append(el("p",state.history.at(-1).feedback,"reply"));if(n.end){const list=el("ol");for(const h of state.history)list.append(el("li",h.label+" — "+h.feedback));p.append(el("h3","Optional reflection"),list,button("Replay",()=>{state=E.begin(scenario);render();focusTitle();}),button("Choose another scenario",()=>{home();focusTitle();}));}else{const g=el("div",undefined,"grid");n.choices.forEach((c,i)=>g.append(button(c.label,()=>{state=E.select(scenario,state,i);render();focusTitle();})));p.append(g);}return;}
+function home(){if("speechSynthesis" in window)window.speechSynthesis.cancel();grocery=null;customWords=[];scanIndex=-1;mode="home";paused=false;tokens=[];typed="";response="";scenario=null;state=null;context=null;const p=panel("Choose a practice experience");p.append(el("h3","DSP Academy"));const g=el("div",undefined,"grid");for(const s of scenarios){const b=button(s.title,()=>{scenario=s;state=E.begin(s);mode="dsp";render();focusTitle();});b.append(el("small",s.tag));g.append(b);}p.append(g,el("h3","Interactive Workplace"),button("Explore the grocery store",()=>{mode="grocery";grocery=W.start();tokens=[];typed="";customWords=[];render();focusTitle();},"primary"),el("h3","Workplace Communication Lab"),el("p","Use a practice board or your own words to communicate with fictional people."));const w=el("div",undefined,"grid");for(const c of contexts)w.append(button(c.title,()=>{context=c;mode="aac";tokens=[];typed="";response=c.prompt;render();focusTitle();}));p.append(w);announce("");}
+function render(){scanIndex=-1;if(mode==="grocery"){renderGrocery();return;}if(paused){const p=panel("Practice paused");p.append(el("p",response||"Take as much time as you need. No response is required."),button("Resume when ready",()=>{paused=false;render();focusTitle();},"primary"),button("End practice",()=>{home();focusTitle();}));return;}if(mode==="home"){home();return;}if(mode==="dsp"){const n=scenario.nodes[state.node],p=panel(scenario.title);p.append(el("p",n.text));if(state.history.length)p.append(el("p",state.history.at(-1).feedback,"reply"));if(n.end){const list=el("ol");for(const h of state.history)list.append(el("li",h.label+" — "+h.feedback));p.append(el("h3","Optional reflection"),list,button("Replay",()=>{state=E.begin(scenario);render();focusTitle();}),button("Choose another scenario",()=>{home();focusTitle();}));}else{const g=el("div",undefined,"grid");n.choices.forEach((c,i)=>g.append(button(c.label,()=>{state=E.select(scenario,state,i);render();focusTitle();})));p.append(g);}return;}
 const p=panel(context.title+" · Communication Lab");p.append(el("h3",context.speaker),el("p",response,"reply"),el("p","Choose words, type your own message, or pause. No communication is graded."));
 const msg=el("p",tokens.join(" ")||"Your message is empty.","message");msg.setAttribute("aria-live","polite");p.append(msg);const board=el("div",undefined,"board");
 for(const word of words)board.append(button(word,()=>{try{tokens=E.compose(tokens,word);msg.textContent=tokens.join(" ");sync();}catch{announce("Message board is full. You can send, undo or clear.");}}));p.append(board);
@@ -22,6 +23,38 @@ function sync(){undo.disabled=!tokens.length;send.disabled=!full()||full().lengt
 actions.append(undo,clear,speak,send);p.append(actions);sync();
 }
 document.getElementById("home").addEventListener("click",()=>{home();focusTitle();});
-document.getElementById("pause").addEventListener("click",()=>{if(mode==="home"){announce("Choose a scenario whenever you're ready.");return;}paused=true;if(mode==="aac")response="Of course. Take as much time as you need.";if("speechSynthesis" in window)window.speechSynthesis.cancel();render();focusTitle();});
+document.getElementById("pause").addEventListener("click",()=>{if(mode==="home"){announce("Choose a scenario whenever you're ready.");return;}if(mode==="grocery"){grocery=W.transition(grocery,{type:"pause"});if("speechSynthesis" in window)window.speechSynthesis.cancel();render();focusTitle();return;}paused=true;if(mode==="aac")response="Of course. Take as much time as you need.";if("speechSynthesis" in window)window.speechSynthesis.cancel();render();focusTitle();});
 document.getElementById("large").addEventListener("change",e=>document.body.classList.toggle("large",e.target.checked));
+function renderGrocery(){
+ const p=panel(grocery.paused?"Grocery store · Paused":"Grocery store · Explore");
+ function act(a){grocery=W.transition(grocery,a);render();focusTitle();announce(grocery.notice);}
+ p.append(el("p",grocery.notice,"reply"));
+ if(grocery.paused){p.append(button("Resume when ready",()=>act({type:"resume"}),"primary"),button("End practice",()=>{home();focusTitle();}));return;}
+ p.append(el("p","Explore any area, choose a task, or communicate. Stocking is optional."));
+ const map=el("div",undefined,"store-map");
+ for(const o of W.objects){const b=button(o.symbol+" "+o.label,()=>act({type:"visit",id:o.id}));b.append(el("small",o.zone));b.setAttribute("aria-pressed",String(grocery.location===o.id));map.append(b);}
+ p.append(el("h3","Store areas"),map,el("h3","At "+W.objects.find(o=>o.id===grocery.location).label));
+ const tasks=el("div",undefined,"actions");
+ if(grocery.location==="cart")for(const i of W.items){const b=button("Select "+i.label,()=>act({type:"pick",id:i.id}));b.disabled=!!grocery.held||grocery.placed.includes(i.id);tasks.append(b);}
+ if(grocery.held){tasks.append(button("Place selected item here",()=>act({type:"place"})),button("Return selected item",()=>act({type:"return"})));}
+ p.append(el("p",grocery.held?"Selected: "+W.items.find(i=>i.id===grocery.held).label:"No item selected."),tasks);
+ const placed=el("p","On display: "+(grocery.placed.map(id=>W.items.find(i=>i.id===id).label).join(", ")||"Nothing yet."),"muted");p.append(placed,el("h3","People"));
+ const people=el("div",undefined,"actions");for(const person of W.people){const b=button(person.label,()=>act({type:"talk",id:person.id}));b.setAttribute("aria-pressed",String(grocery.person===person.id));people.append(b);}p.append(people,el("h3","Communicate with "+W.people.find(x=>x.id===grocery.person).label));
+ const message=el("p",tokens.join(" ")||"Your message is empty.","message");message.setAttribute("aria-live","polite");p.append(message);
+ const board=el("div",undefined,"board");
+ for(const word of [...words,"You misunderstood","That's not what I meant",...customWords]){const b=button(word,()=>{if(tokens.length<24){tokens=[...tokens,word];message.textContent=tokens.join(" ");sync();}else announce("Message board is full.");});b.dataset.scan="true";board.append(b);}p.append(board);
+ const label=el("label","Type your own message");label.htmlFor="grocery-message";const field=el("textarea");field.id="grocery-message";field.maxLength=300;field.value=typed;field.addEventListener("input",()=>{typed=field.value;sync();});p.append(label,field);
+ const full=()=>[tokens.join(" "),typed.trim()].filter(Boolean).join(" ");
+ const actions=el("div",undefined,"actions");
+ const undo=button("Undo word",()=>{tokens=tokens.slice(0,-1);message.textContent=tokens.join(" ")||"Your message is empty.";sync();});
+ const clear=button("Clear message",()=>{tokens=[];typed="";field.value="";message.textContent="Your message is empty.";sync();});
+ const send=button("Communicate",()=>{const value=full();if(!value||value.length>600)return;tokens=[];typed="";act({type:"message",message:value});},"primary");
+ const speak=button("Speak message",()=>{if("speechSynthesis" in window){window.speechSynthesis.cancel();window.speechSynthesis.speak(new SpeechSynthesisUtterance(full()));}else announce("Speech is unavailable in this browser.");});
+ function sync(){undo.disabled=!tokens.length;send.disabled=!full()||full().length>600;speak.disabled=send.disabled;}
+ for(const b of [undo,clear,send,speak])b.dataset.scan="true";actions.append(undo,clear,speak,send);p.append(actions);sync();
+ const scan=el("div",undefined,"actions");const available=()=>Array.from(p.querySelectorAll("[data-scan]")).filter(b=>!b.disabled);
+ scan.append(button("Next board control",()=>{const list=available();const old=p.querySelector(".scan-target");const current=list.indexOf(old);old?.classList.remove("scan-target");scanIndex=W.stepScan(current,list.length);if(scanIndex>=0){list[scanIndex].classList.add("scan-target");announce("Selected: "+list[scanIndex].textContent);}}),button("Activate selected control",()=>{const target=p.querySelector(".scan-target");if(target&&!target.disabled)target.click();else announce("Choose the next board control first.");}));p.append(el("h3","Manual board scanning"),el("p","Use two controls to move and activate. No automatic timing."),scan);
+ const customLabel=el("label","Add a temporary practice word");customLabel.htmlFor="custom-word";const custom=el("input");custom.id="custom-word";custom.maxLength=40;const add=button("Add word",()=>{try{if([...words,"You misunderstood","That's not what I meant"].some(w=>w.toLowerCase()===custom.value.trim().toLowerCase()))throw Error("Word already on board");customWords=W.addWord(customWords,custom.value);render();focusTitle();announce("Word added.");}catch(e){announce(e.message);}});p.append(customLabel,custom,add);
+ p.append(button("Take a break",()=>act({type:"pause"})),button("End practice",()=>{home();focusTitle();}));
+}
 home();

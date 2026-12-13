@@ -20,3 +20,6 @@ Work on main only, preserve the existing MIT license, and keep AccessFlow separa
 
 ## Next
 Verify CI and browser behavior, improve contextual dialogue and repair options, add configurable vocabulary and explicit manual switch scanning, then create interactive vocational tasks and a scenario editor. 
+
+## Pass 2: Grocery store world
+Explore five areas, talk to three fictional people, optionally stock two items, or request a break. A local in-memory state preserves location, inventory, draft message and temporary vocabulary during breaks (not across reloads). Context-aware deterministic replies support help and communication repair. Manual two-control scanning covers the communication board and message actions; it is not a hardware certification. The original four communication contexts and five DSP graphs remain unchanged. Browser CI uses pinned Playwright and axe dependencies; these checks are not a full accessibility audit. No external service is contacted by the game. Browser speech may depend on device settings. No real information should be entered.
