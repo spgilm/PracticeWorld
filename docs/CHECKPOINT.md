@@ -76,3 +76,6 @@ Verified 808a2f9a168974324edc28643db6033976d05b7b, CI 49141154397 unit 151166146
 
 ## Pass 10 everyday life skills follow-up
 Scene feature b3d5146b7067b992b9ec8fedc0b11475c888ea69 CI 49141737037 unit job 151168023607 confirms 810 passed, zero failures/skips; Chromium 151168023290 and WebKit 151168023597 pending at inspection. Added two no-heat pictorial kitchen activities, reversible selections, handwashing gate, optional finish and break, audio instructions and 20 authored unit plus two browser checks (execution pending). User requests general life skills, cooking, social and work simulation with graphics and audio prioritized over text. No paid services or other repositories modified.
+
+# Pass 11
+Recovered main 3f567ab92939b6d129cf7bfcbf50b0ead9aab2fc; CI 49141985496 unit 151168803475 830 passed, 0 failures/skips; Chromium 151168803307 87 passed; WebKit 151168803593 8 passed. Render dep-dcfdhtek1f9s73apldcg live; graphical feature dep-dcfdgum7bikc73abffr0 completed/superseded. Added five life skills, location-linked return/resumption, original SVG item artwork, reversible selection, checkout and destination review, spoken help and expanded WebKit CI. New test execution pending. No paid services, external assets or other repository modifications.
