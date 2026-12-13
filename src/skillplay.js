@@ -1,0 +1,63 @@
+(()=>{
+"use strict";
+const J=typeof module!=="undefined"?require("./kitchen.js"):globalThis.kitchenKit,Y=typeof module!=="undefined"?require("./daily.js"):globalThis.dailyKit;
+function definition(kind,id){
+ if(kind==="kitchen"){const r=J.recipe(id);return {kind,id,person:"Jordan",destination:"Plate",items:r.ingredients.map(([id,label])=>({id,label,art:id})),intro:"Wash your hands, choose an ingredient, and place it on your plate.",help:"You can choose any prepared ingredient or leave it out."};}
+ if(kind==="daily"){const d=Y.get(id);return {kind,id,person:d.person,destination:d.destination,items:d.items.map(([id,label,art])=>({id,label,art})),intro:d.intro,help:id==="shopping"?"Check the prices and your remaining practice money.":id==="travel"?"Check the destination before boarding.":id==="laundry"?"Choose clothes and put them in the washer.":id==="tidy"?"Choose an object and move it to storage.":"Choose any routine you want to practice."};}
+ throw Error("Unknown skill type");
+}
+function initial(kind,id){definition(kind,id);return {kind,id,enabled:false,held:null};}
+function matched(h,s){return !!h&&!!s&&h.id===s.id&&(h.kind==="kitchen"?Array.isArray(s.items):h.kind==="daily"&&Array.isArray(s.chosen));}
+function selected(h,s){return h.kind==="kitchen"?s.items:s.chosen;}
+function available(h,s){return matched(h,s)&&!s.paused&&(h.kind==="kitchen"?s.washed:s.stage==="choosing");}
+function outcome(h,s,notice,accepted=false){return {hands:h,activity:s,notice,accepted};}
+function operate(h,s,a){
+ if(!matched(h,s)||!a||typeof a.type!=="string")throw Error("Invalid scene state");
+ const d=definition(h.kind,h.id);
+ if(s.paused)return outcome(h,s,"Practice is paused.");
+ if(a.type==="toggle")return outcome({...h,enabled:!h.enabled,held:null},s,h.enabled?"Quick selection.":"Hands-on mode. Choose an object, then its destination.",true);
+ if(!h.enabled)return outcome(h,s,"Choose hands-on mode first.");
+ if(a.type==="return")return outcome({...h,held:null},s,"Item returned.",!!h.held);
+ if(!available(h,s))return outcome(h,s,h.kind==="kitchen"?"Wash your hands first.":"Change your plan before moving an object.");
+ if(a.type==="pick"){
+ const i=d.items.find(i=>i.id===a.id);if(!i)throw Error("Unknown scene object");
+ if(h.held)return outcome(h,s,"Place or return the carried item first.");
+ if(selected(h,s).includes(i.id))return outcome(h,s,"That item is already at its destination.");
+ return outcome({...h,held:i.id},s,"Carrying "+i.label+". Choose "+d.destination+".",true);
+ }
+ if(a.type==="place"){
+ if(!h.held)return outcome(h,s,"Choose an object first.");
+ const next=h.kind==="kitchen"?J.transition(s,{type:"add",id:h.held}):Y.transition(s,{type:"select",id:h.held});
+ if(!selected(h,next).includes(h.held))return outcome(h,next,next.notice);
+ return outcome({...h,held:null},next,next.notice,true);
+ }
+ if(a.type==="remove"){
+ const i=d.items.find(i=>i.id===a.id);if(!i)throw Error("Unknown scene object");
+ if(h.held||!selected(h,s).includes(i.id))return outcome(h,s,"Return the carried item or choose a placed object.");
+ const next=h.kind==="kitchen"?J.transition(s,{type:"remove",id:i.id}):Y.transition(s,{type:"remove",id:i.id});
+ return outcome({...h,held:i.id},next,"Retrieved "+i.label+". Return it or place it again.",true);
+ }
+ throw Error("Unknown scene action");
+}
+function options(h,s){if(!matched(h,s))throw Error("Invalid scene state");return definition(h.kind,h.id).items.map(i=>({...i,placed:selected(h,s).includes(i.id),held:h.held===i.id}));}
+const choices=["Show me, please.","I want to try myself.","I need a break.","No, thank you."];
+function conversation(kind,id){const d=definition(kind,id);return {kind,id,person:d.person,reply:"Would you like help with this activity, or would you prefer to try yourself?",paused:false,turn:0};}
+function normalize(s){return s.trim().toLowerCase().replace(/[’]/g,"'").replace(/[.!?,]+$/g,"").replace(/\s+/g," ");}
+function reply(c,s,value,method){
+ if(!matched(c,s))throw Error("Wrong activity conversation");
+ if(c.paused||s.paused)return c;
+ if(!["choice","text","aac"].includes(method)||typeof value!=="string"||!value.trim()||value.length>600)throw Error("Invalid reply");
+ if(method==="choice"&&!choices.includes(value))throw Error("Unknown choice");
+ const d=definition(c.kind,c.id),t=normalize(value);let message,paused=false;
+ if(/^(no|no thank you|no, thank you|stop|not now|leave me alone|i would like to stop)$/.test(t)||/^(i (need|want|would like) (a break|more time|some space)|a break|more time)$/.test(t)){message="Of course. No response is required. You can return whenever you choose.";paused=true;}
+ else if(/^(i (want|would like) to try myself|i can try myself|myself)$/.test(t))message="Of course. You can try independently. I am here if you ask.";
+ else if(/\b(misunderstood|not what i meant|clarify)\b/.test(t))message="I may have misunderstood. You can try another way, or stop.";
+ else if(/\b(help|show me|repeat|again|don't understand)\b/.test(t))message=c.kind==="kitchen"&&!s.washed?"Start at the sink to wash your hands, if you want to prepare food.":d.help;
+ else if(t==="thank you")message="You're welcome. You can continue or stop.";
+ else message="I may not understand every message. You can show me another way or continue independently.";
+ return {...c,reply:message,paused,turn:Math.min(c.turn+1,100)};
+}
+function resume(c){return {...c,paused:false,reply:"You can continue whenever you choose."};}
+function vocabulary(kind,id){const d=definition(kind,id);return d.items.map(i=>[i.label,"💬"]).concat([[d.destination,"📍"],["myself","👤"],["more time","⏳"]]);}
+const api={definition,initial,matched,available,operate,options,choices,conversation,reply,resume,vocabulary};if(typeof module!=="undefined")module.exports=api;else globalThis.skillPlay=api;
+})();
