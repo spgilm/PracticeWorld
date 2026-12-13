@@ -7,16 +7,20 @@ function pool(role,place){if(!Object.hasOwn(places,role)||!places[role].includes
 function nextEvent(s){if(s.paused)return s;const all=pool(s.role,s.place);let candidates=all.filter(e=>!s.seen.includes(e.id));let seen=s.seen;if(!candidates.length){candidates=all.filter(e=>e.id!==s.eventId);if(!candidates.length)candidates=all;seen=[];}const seed=nextSeed(s.seed);const e=candidates[seed%candidates.length];return {...s,seed,eventId:e.id,seen:[...seen,e.id],reply:e.prompt,turn:0,pose:"speaking"};}
 function start(role,place,seed){pool(role,place);if(!Number.isInteger(seed)||seed<0||seed>4294967295)throw Error("Invalid seed");return nextEvent({role,place,seed,eventId:null,seen:[],paused:false,reply:"",turn:0,pose:"waiting"});}
 function current(s){const e=pool(s.role,s.place).find(x=>x.id===s.eventId);if(!e)throw Error("Invalid event");return e;}
+const choiceReplies={"event-0":["Can we listen to music instead?","Thank you. I'd like to stay home."],"event-1":["Thank you. I'll tell you when I'm ready.","Thanks for waiting."],"event-2":["Thanks. I'll ask if I need help.","Yes, please wait nearby."],"event-3":["Thanks for checking. I'd like to try again when I'm ready.","I can show you another way."],"event-4":["We can look at the task together if you want.","Of course. Take the time you need."],"event-5":["Let's decide which part each of us wants to do.","That's fine. I'll be nearby if you need me."],"event-6":["Thank you. I'll look in produce.","Thanks. I'll ask at the help desk."],"event-7":["I can explain the route.","Take the time you need."],"event-8":["Here is a bag.","No bag, then. Thank you."],"event-9":["I'm doing well, thanks for asking.","That's fine. See you another time."],"event-10":["We could make a sandwich, if you like.","We can choose a different plan."],"event-11":["We can look for your bag together.","I'll respect your choice. Let me know if you need anything."]};
+function options(s){const e=current(s);return s.turn===0?e.options:["Thank you.","Can you explain another way?","I would like to stop."];}
 function send(s,message,method){if(s.paused)return s;if(!["choice","text","aac"].includes(method)||typeof message!=="string"||!message.trim()||message.length>600)throw Error("Invalid response");const e=current(s),t=message.trim().toLowerCase().replace(/[’]/g,"'");let reply,pose="listening",paused=false;
-if(method==="choice"&&!e.options.includes(message))throw Error("Unknown response option");
-if(s.role==="learner"&&(/^(no|stop|not now|finished|leave me alone)[.! ]*$/.test(t)||/^(not now|no, thank you)\b/.test(t)||/\b(a break|more time|stop asking|need space)\b/.test(t))){reply="Of course. Take the time you need. No response is required.";pose="waiting";paused=true;}
+if(method==="choice"&&!options(s).includes(message))throw Error("Unknown response option");
+if(t==="i would like to stop."){reply="Of course. We can stop here.";pose="waiting";paused=true;}
+else if(s.role==="learner"&&(/^(no|stop|not now|finished|leave me alone)[.! ]*$/.test(t)||/^(not now|no, thank you)\b/.test(t)||/\b(a break|more time|stop asking|need space)\b/.test(t))){reply="Of course. Take the time you need. No response is required.";pose="waiting";paused=true;}
 else if(s.role==="staff"&&/\b(take your time|i'll wait|give you time)\b/.test(t)){reply="Thank you. I'll let you know when I'm ready.";pose="waiting";}
 else if(/\b(misunderstood|not what i meant|clarify)\b/.test(t)){reply="We may have misunderstood each other. We can try again or stop.";pose="thinking";}
-else if(method==="choice"){reply=e.follow;}
+else if(s.turn===0&&e.options.includes(message)){reply=choiceReplies[e.id][e.options.indexOf(message)];}
+else if(t==="thank you."){reply="You are welcome. You can continue or leave whenever you choose.";}
 else if(/\b(help|show me|repeat|don't understand|explain)\b/.test(t)){reply=s.role==="staff"?"I can try to explain what I want, when I'm ready.":"I can show you or explain another way, if you want.";}
 else {reply="I may not understand every message in this simulation. You can clarify, choose another way to communicate, or stop.";pose="thinking";}
-return {...s,reply,pose,paused,turn:s.turn+1};}
+return {...s,reply,pose,paused,turn:s.turn+1,interaction:{lastMethod:method,turns:Math.min((s.interaction?.turns||0)+1,100),repair:pose==="thinking"}};}
 function pause(s){return {...s,paused:true,pose:"waiting"};}
 function resume(s){return {...s,paused:false,pose:"listening"};}
-const api={events,places,pool,start,nextEvent,current,send,pause,resume,nextSeed};if(typeof module!=="undefined")module.exports=api;else globalThis.lifeSim=api;
+const api={events,places,pool,start,nextEvent,current,options,send,pause,resume,nextSeed};if(typeof module!=="undefined")module.exports=api;else globalThis.lifeSim=api;
 })();

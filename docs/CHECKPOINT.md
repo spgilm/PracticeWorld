@@ -27,3 +27,6 @@ Feature baseline 85d9696d448ac7fc804b7fef100ae48ed627faaa verified CI run 491325
 
 ## Exploration follow-up
 Verified dual-role feature commit 40e78a4c038299fdfe142024744c22f0038e94a5 CI run 49133107672: unit job 151140597340 296 passed, zero failures/skips; browser job 151140597628 19 passed. Added separate connected-location maps with 7 student and 4 staff locations, context-bound conversations, location retention, optional breaks and navigation regression tests. New tests pending. All prior tests retained via base tree; no paid AI or Render configuration changes.
+
+# Pass 5
+Recovered baseline 9831e23cca1dedb1a084f9a682b483ff6de6bf85 CI run 49133324513: unit job 151141302721 334 passed, zero failures/skips; browser job 151141303190 22 passed. Render deployment dep-dcfcbovb9u1s73ci89u0 live for same commit. Added collision-aware room-scale tile movement, click pathfinding, adjacency-based interactions, keyboard and DOM controls, categorized AAC, optional speech, follow-up choices and bounded interaction metadata. New test execution pending. All prior test files retained. No Render config or other repo modifications.

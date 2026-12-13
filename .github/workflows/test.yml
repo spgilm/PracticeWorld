@@ -14,6 +14,8 @@ jobs:
       - run: node --check src/app.js
       - run: node --check src/world.js
       - run: node --check src/activities.js
+      - run: node --check src/spatial.js
+      - run: node --check src/life.js
       - run: |
           node scripts/build.js
           cp dist/manifest.json /tmp/practiceworld-manifest.json
