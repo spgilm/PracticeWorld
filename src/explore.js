@@ -6,11 +6,17 @@ const maps={
  learner:[{id:"home",label:"Home",icon:"🏠",links:["street"],place:"daily",person:"Jordan"},{id:"street",label:"Town square",icon:"🌳",links:["home","store","bus","cafe"],place:"community",person:"Morgan"},{id:"store",label:"Grocery store",icon:"🛒",links:["street","stock","checkout"],place:"work",person:"Casey"},{id:"stock",label:"Stockroom",icon:"📦",links:["store"],place:"work",person:"Alex"},{id:"checkout",label:"Checkout",icon:"🧾",links:["store"],place:"community",person:"Casey"},{id:"bus",label:"Bus stop",icon:"🚌",links:["street"],place:"community",person:"Riley"},{id:"cafe",label:"Café meeting area",icon:"☕",links:["street"],place:"work",person:"Morgan"}]
 };
 function map(role){if(!Object.hasOwn(maps,role))throw Error("Invalid role");return maps[role];}
-function start(role,seed){const nodes=map(role);if(!Number.isInteger(seed)||seed<0||seed>4294967295)throw Error("Invalid seed");return {role,seed,location:nodes[0].id,paused:false,seen:{},visits:[nodes[0].id]};}
+function start(role,seed){const nodes=map(role);if(!Number.isInteger(seed)||seed<0||seed>4294967295)throw Error("Invalid seed");return {role,seed,location:nodes[0].id,paused:false,seen:{},visits:[nodes[0].id],memory:{}};}
 function current(s){const n=map(s.role).find(x=>x.id===s.location);if(!n)throw Error("Unknown location");return n;}
 function move(s,id){if(s.paused)return s;const here=current(s);if(!here.links.includes(id)||!map(s.role).some(x=>x.id===id))throw Error("Location is not connected");return {...s,location:id,visits:[...s.visits.slice(-49),id]};}
-function encounter(s){if(s.paused)throw Error("Exploration is paused");const n=current(s);if(!n.person)throw Error("No conversation partner here");const all=L.pool(s.role,n.place).filter(e=>e.name===n.person);if(!all.length)throw Error("No encounter available");const previous=s.seen[n.id];const eligible=all.filter(e=>e.id!==previous);const candidates=eligible.length?eligible:all;const seed=L.nextSeed(s.seed),e=candidates[seed%candidates.length];const initial=L.start(s.role,n.place,seed);return {world:{...s,seed,seen:{...s.seen,[n.id]:e.id}},conversation:{...initial,eventId:e.id,seen:[e.id],reply:e.prompt,turn:0,pose:"speaking"}};}
+function encounter(s){if(s.paused)throw Error("Exploration is paused");const n=current(s);if(!n.person)throw Error("No conversation partner here");const all=L.pool(s.role,n.place).filter(e=>e.name===n.person);if(!all.length)throw Error("No encounter available");const previous=s.seen[n.id];const eligible=all.filter(e=>e.id!==previous);const candidates=eligible.length?eligible:all;const seed=L.nextSeed(s.seed),e=candidates[seed%candidates.length];const initial=L.start(s.role,n.place,seed),prior=s.memory?.[n.id];const greeting=prior?.conversations>0?"Hello again. ":"";return {world:{...s,seed,seen:{...s.seen,[n.id]:e.id}},conversation:{...initial,eventId:e.id,seen:[e.id],reply:greeting+e.prompt,turn:0,pose:"speaking"}};}
+function remember(s,conversation){
+ const n=current(s);if(!n.person||conversation.role!==s.role||conversation.place!==n.place||L.current(conversation).name!==n.person)throw Error("Conversation does not belong to location");
+ const prev=s.memory?.[n.id]||{conversations:0,lastEvent:null,lastPose:null};
+ const summary={conversations:Math.min(prev.conversations+1,100),lastEvent:conversation.eventId,lastPose:["speaking","listening","waiting","thinking"].includes(conversation.pose)?conversation.pose:"waiting"};
+ return {...s,memory:{...s.memory,[n.id]:summary}};
+}
 function pause(s){return {...s,paused:true};}
 function resume(s){return {...s,paused:false};}
-const api={maps,map,start,current,move,encounter,pause,resume};if(typeof module!=="undefined")module.exports=api;else globalThis.exploreKit=api;
+const api={maps,map,start,current,move,encounter,remember,pause,resume};if(typeof module!=="undefined")module.exports=api;else globalThis.exploreKit=api;
 })();

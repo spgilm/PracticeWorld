@@ -1,7 +1,7 @@
 "use strict";
 const E=globalThis.practiceEngine, screen=document.getElementById("screen"), status=document.getElementById("announcement");
 let mode="home",scenario=null,state=null,context=null,tokens=[],typed="",response="",paused=false;
-let exploration=null,spatial=null,spatialEnabled=false,lifeCategory="all";const X=globalThis.exploreKit,S=globalThis.spatialKit;
+let exploration=null,spatial=null,spatialEnabled=false,lifeCategory="all",reduceMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;const X=globalThis.exploreKit,S=globalThis.spatialKit;
 let life=null,lifeMethod="choice"; const L=globalThis.lifeSim;
 let activity=null,activityGroup="all",activitySymbols=true; const A=globalThis.activityKit;
 let grocery=null,customWords=[],scanIndex=-1; const K=globalThis.workplaceKit; let W=K.world("grocery");
@@ -10,7 +10,8 @@ function button(label,fn,cls){const b=el("button",label,cls);b.type="button";b.a
 function panel(title){screen.replaceChildren();const p=el("div",undefined,"panel"),h=el("h2",title);h.id="screen-title";h.tabIndex=-1;p.append(h);screen.append(p);return p;}
 function focusTitle(){document.getElementById("screen-title").focus();}
 function announce(t){status.textContent=t;}
-function home(){if("speechSynthesis" in window)window.speechSynthesis.cancel();grocery=null;activity=null;life=null;exploration=null;spatial=null;spatialEnabled=false;customWords=[];scanIndex=-1;mode="home";paused=false;tokens=[];typed="";response="";scenario=null;state=null;context=null;const p=panel("Choose a practice experience");p.append(el("h3","Explore a virtual world"));const exploreChoices=el("div",undefined,"grid");for(const [role,label] of [["learner","Explore the student town"],["staff","Explore the staff residence"]])exploreChoices.append(button(label,()=>{exploration=X.start(role,Math.floor(Math.random()*4294967296));mode="explore";render();focusTitle();},"primary"));p.append(exploreChoices,el("h3","Dynamic simulations"));const roles=el("div",undefined,"grid");for(const [role,place,label] of [["staff","home","Staff simulator · support at home"],["learner","work","Student life · workplace"],["learner","community","Student life · community"],["learner","daily","Student life · everyday living"]]){roles.append(button(label,()=>{life=L.start(role,place,Math.floor(Math.random()*4294967296));lifeMethod="choice";lifeCategory="all";tokens=[];typed="";customWords=[];mode="life";render();focusTitle();},"primary"));}p.append(roles,el("h3","DSP Academy"));const g=el("div",undefined,"grid");for(const s of [...scenarios,K.partner]){const b=button(s.title,()=>{scenario=s;state=E.begin(s);mode="dsp";render();focusTitle();});b.append(el("small",s.tag));g.append(b);}p.append(g,el("h3","Interactive Workplace"));
+function stopSpeech(){if("speechSynthesis" in window)window.speechSynthesis.cancel();}
+function home(){stopSpeech();grocery=null;activity=null;life=null;exploration=null;spatial=null;spatialEnabled=false;customWords=[];scanIndex=-1;mode="home";paused=false;tokens=[];typed="";response="";scenario=null;state=null;context=null;const p=panel("Choose a practice experience");p.append(el("h3","Explore a virtual world"));const exploreChoices=el("div",undefined,"grid");for(const [role,label] of [["learner","Explore the student town"],["staff","Explore the staff residence"]])exploreChoices.append(button(label,()=>{exploration=X.start(role,Math.floor(Math.random()*4294967296));mode="explore";render();focusTitle();},"primary"));p.append(exploreChoices,el("h3","Dynamic simulations"));const roles=el("div",undefined,"grid");for(const [role,place,label] of [["staff","home","Staff simulator · support at home"],["learner","work","Student life · workplace"],["learner","community","Student life · community"],["learner","daily","Student life · everyday living"]]){roles.append(button(label,()=>{life=L.start(role,place,Math.floor(Math.random()*4294967296));lifeMethod="choice";lifeCategory="all";tokens=[];typed="";customWords=[];mode="life";render();focusTitle();},"primary"));}p.append(roles,el("h3","DSP Academy"));const g=el("div",undefined,"grid");for(const s of [...scenarios,K.partner]){const b=button(s.title,()=>{scenario=s;state=E.begin(s);mode="dsp";render();focusTitle();});b.append(el("small",s.tag));g.append(b);}p.append(g,el("h3","Interactive Workplace"));
 const worlds=el("div",undefined,"grid");for(const id of Object.keys(K.definitions)){const label=id==="grocery"?"Explore the grocery store":id==="cafe"?"Explore the café":"Explore the library";worlds.append(button(label,()=>{W=K.world(id);mode="grocery";grocery=W.start();tokens=[];typed="";customWords=[];render();focusTitle();},"primary"));}p.append(worlds,el("h3","Hands-on practice"));const activitiesGrid=el("div",undefined,"grid");for(const d of A.activities){const b=button(d.title,()=>{activity=A.start(d.id);activityGroup="all";activitySymbols=true;tokens=[];typed="";customWords=[];mode="activity";render();focusTitle();},"primary");b.append(el("small",d.tag));activitiesGrid.append(b);}p.append(activitiesGrid);
 try{if(K.load(localStorage))p.append(button("Restore saved practice",()=>{try{const saved=K.load(localStorage);if(!saved)return;W=K.world(saved.id);grocery=saved.state;mode="grocery";render();focusTitle();}catch{announce("Saved practice is unavailable or invalid.");}}));}catch{p.append(el("p","Saved practice is unavailable or invalid."));}
 p.append(button("Delete saved practice",()=>{try{K.forget(localStorage);home();focusTitle();announce("Saved practice deleted.");}catch{announce("Browser storage is unavailable.");}}),el("h3","Workplace Communication Lab"),el("p","Use a practice board or your own words to communicate with fictional people."));const w=el("div",undefined,"grid");for(const c of contexts)w.append(button(c.title,()=>{context=c;mode="aac";tokens=[];typed="";response=c.prompt;render();focusTitle();}));p.append(w);announce("");}
@@ -98,7 +99,7 @@ function renderActivity(){
 }
 function renderLife(){
  const e=L.current(life),p=panel(life.role==="staff"?"Staff simulator":"Student life simulator");
- p.append(el("p",e.setting,"muted"));if(exploration)p.append(button("Return to exploration",()=>{life=null;tokens=[];typed="";customWords=[];mode="explore";render();focusTitle();}));
+ p.append(el("p",e.setting,"muted"));if(exploration)p.append(button("Return to exploration",()=>{stopSpeech();if(life.turn>0)exploration=X.remember(exploration,life);life=null;tokens=[];typed="";mode="explore";render();focusTitle();}));
  const scene=el("div",undefined,"life-scene");
  const art=el("div",undefined,"life-portrait portrait-"+e.name.toLowerCase()+" pose-"+life.pose);art.setAttribute("aria-hidden","true");
  for(const cls of ["portrait-hair","portrait-face","portrait-eyes","portrait-mouth","portrait-body"])art.append(el("span",undefined,cls));
@@ -114,7 +115,7 @@ function renderLife(){
  const label=el("label","Add a practice word");label.htmlFor="life-custom";const field=el("input");field.id="life-custom";field.maxLength=40;p.append(label,field,button("Add word",()=>{try{customWords=A.addCustom(customWords,field.value);render();focusTitle();}catch(err){announce(err.message);}}));
  p.append(button("Next board control",()=>{const list=[...p.querySelectorAll("[data-scan]")].filter(b=>!b.disabled),prev=p.querySelector(".scan-target"),idx=list.indexOf(prev);prev?.classList.remove("scan-target");const n=list[(idx+1)%list.length];if(n){n.classList.add("scan-target");announce("Selected: "+n.textContent);}}),button("Activate selected control",()=>{const n=p.querySelector(".scan-target");if(n&&!n.disabled)n.click();}));
  }
- p.append(el("p","No score, timer or required response. You can change communication methods."),...(exploration?[]:[button("Another situation",()=>{life=L.nextEvent(life);tokens=[];typed="";render();focusTitle();})]),button("Take a break",()=>{life=L.pause(life);render();focusTitle();}),button("End practice",()=>{home();focusTitle();}));
+ p.append(el("p","No score, timer or required response. You can change communication methods."),...(exploration?[]:[button("Another situation",()=>{stopSpeech();life=L.nextEvent(life);tokens=[];typed="";render();focusTitle();})]),button("Take a break",()=>{stopSpeech();life=L.pause(life);render();focusTitle();}),button("End practice",()=>{home();focusTitle();}));
 }
 function renderExplore(){
  const p=panel(exploration.role==="learner"?"Student town · Explore":"Staff residence · Explore"),here=X.current(exploration);
@@ -127,19 +128,31 @@ function renderExplore(){
  if(here.person){p.append(el("h3","People nearby"),button("Talk to "+here.person,()=>{if(spatialEnabled)spatial=S.approach(spatial,"person");openEncounter();},"primary"));}else p.append(el("p","No one is here to talk to right now. You can explore or rest."));
  p.append(button("Take a break",()=>{exploration=X.pause(exploration);render();focusTitle();}),button("End practice",()=>{home();focusTitle();}));
 }
-function openEncounter(){const result=X.encounter(exploration);exploration=result.world;life=result.conversation;lifeMethod="choice";lifeCategory="all";tokens=[];typed="";customWords=[];mode="life";render();focusTitle();}
+function openEncounter(){stopSpeech();const result=X.encounter(exploration);exploration=result.world;life=result.conversation;lifeMethod="choice";lifeCategory="all";tokens=[];typed="";mode="life";render();focusTitle();}
 function renderSpatial(p){
  const r=S.current(spatial);p.append(el("h3","Walk around "+r.label),el("p","Select an open tile or use direction buttons. Focus the map to move with arrow keys. Approach a character to talk."));
- const map=el("div",undefined,"spatial-map");map.tabIndex=0;map.setAttribute("role","group");map.setAttribute("aria-label","Room movement map");
- function change(next,focusMap=false){spatial=next;render();if(focusMap)document.querySelector(".spatial-map")?.focus();else focusTitle();announce(spatial.notice);}
- p.append(el("p","Avatar position: column "+(spatial.x+1)+", row "+(spatial.y+1)+"."));
+ const map=el("div",undefined,"spatial-map theme-"+r.theme);map.tabIndex=0;map.setAttribute("role","group");map.setAttribute("aria-label","Room movement map");
+ function change(next,focusMap=false){
+ const previous=spatial,previousRoom=S.current(previous),path=S.route(previousRoom,previous,next),beforeNpc=previousRoom.npc;
+ const active=document.activeElement,control=active?.dataset?.roomControl;
+ spatial=next;render();
+ if(focusMap)document.querySelector(".spatial-map")?.focus();else if(control){const target=[...document.querySelectorAll("[data-room-control]")].find(b=>b.dataset.roomControl===control);if(target&&!target.disabled)target.focus();else focusTitle();}else focusTitle();
+ if(!reduceMotion&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+  const sprite=document.querySelector(".spatial-tile.avatar .room-sprite"),newMap=document.querySelector(".spatial-map");
+  if(sprite&&path?.length&&typeof sprite.animate==="function"){const tile=newMap.querySelector(".spatial-tile"),gap=parseFloat(getComputedStyle(newMap).columnGap)||0,dx=tile.offsetWidth+gap,dy=tile.offsetHeight+gap;const frames=[previous,...path].map(q=>({transform:"translate("+((q.x-next.x)*dx)+"px,"+((q.y-next.y)*dy)+"px)"}));sprite.animate(frames,{duration:Math.min(700,90*path.length),easing:"linear"});}
+  const afterNpc=S.current(next).npc,npcSprite=document.querySelector(".spatial-tile.npc .room-sprite");
+  if(npcSprite&&beforeNpc&&afterNpc&&typeof npcSprite.animate==="function"&&(beforeNpc.x!==afterNpc.x||beforeNpc.y!==afterNpc.y)){const tile=newMap.querySelector(".spatial-tile"),gap=parseFloat(getComputedStyle(newMap).columnGap)||0;npcSprite.animate([{transform:"translate("+((beforeNpc.x-afterNpc.x)*(tile.offsetWidth+gap))+"px,"+((beforeNpc.y-afterNpc.y)*(tile.offsetHeight+gap))+"px)"},{transform:"translate(0,0)"}],{duration:180});}
+ }
+ announce(spatial.notice);
+ }
+ p.append(el("p","Avatar position: column "+(spatial.x+1)+", row "+(spatial.y+1)+"."));const motionLabel=el("label"," Reduce motion"),motion=el("input");motion.type="checkbox";motion.checked=reduceMotion;motion.addEventListener("change",()=>{reduceMotion=motion.checked;document.querySelectorAll(".room-sprite").forEach(n=>n.getAnimations?.().forEach(a=>a.cancel()));});motionLabel.prepend(motion);p.append(motionLabel);
  const keys={ArrowUp:"north",ArrowDown:"south",ArrowLeft:"west",ArrowRight:"east"};
  map.addEventListener("keydown",e=>{if(e.target===map&&Object.hasOwn(keys,e.key)){e.preventDefault();change(S.step(spatial,keys[e.key]),true);}});
  for(let y=0;y<r.height;y++)for(let x=0;x<r.width;x++){const here=spatial.x===x&&spatial.y===y,o=r.props.find(a=>a.x===x&&a.y===y),npc=r.npc&&r.npc.x===x&&r.npc.y===y;
  const b=button(here?"You":o?"▦":npc?"●":"·",()=>{if(o)change(S.approach(spatial,o.id));else if(npc)change(S.approach(spatial,"person"));else change(S.walk(spatial,{x,y}));},"spatial-tile"+(here?" avatar":o?" furniture":npc?" npc":""));
- b.setAttribute("aria-label",here?"Your avatar, column "+(x+1)+", row "+(y+1):o?"Approach "+o.label:npc?"Approach "+r.npc.name:"Move to column "+(x+1)+", row "+(y+1));if(here)b.setAttribute("aria-current","location");b.tabIndex=-1;map.append(b);}
+ b.setAttribute("aria-label",here?"Your avatar, column "+(x+1)+", row "+(y+1):o?"Approach "+o.label:npc?"Approach "+r.npc.name:"Move to column "+(x+1)+", row "+(y+1));if(here)b.setAttribute("aria-current","location");if(here||npc||o){const art=el("span",undefined,"room-sprite "+(here?"sprite-player":npc?"sprite-person":"sprite-object object-"+o.id));art.setAttribute("aria-hidden","true");if(o)art.dataset.object=o.label;const cap=el("span",here?"You":npc?r.npc.name:o.label,"tile-caption");cap.setAttribute("aria-hidden","true");b.replaceChildren(art,cap);}b.tabIndex=-1;map.append(b);}
  p.append(map);
- const directions=el("div",undefined,"actions");for(const dir of Object.keys(S.dirs))directions.append(button("Move "+dir,()=>change(S.step(spatial,dir))));p.append(directions,el("p",spatial.notice,"muted"));
+ const directions=el("div",undefined,"actions");for(const dir of Object.keys(S.dirs)){const b=button("Move "+dir,()=>change(S.step(spatial,dir)));b.dataset.roomControl=dir;directions.append(b);}const advance=button("See what happens next",()=>change(S.advance(spatial)));advance.dataset.roomControl="advance";directions.append(advance);p.append(directions,el("p",spatial.notice,"muted"));if(r.npc)p.append(el("p",r.npc.name+" · "+r.npc.routine,"muted"));
  const objects=el("div",undefined,"actions");for(const o of r.props){objects.append(button("Approach "+o.label,()=>change(S.approach(spatial,o.id))),button("Inspect "+o.label,()=>change(S.inspect(spatial,o.id))));}
  if(r.npc){objects.append(button("Approach "+r.npc.name,()=>change(S.approach(spatial,"person"))));const talk=button("Start nearby conversation",()=>{if(S.canTalk(spatial))openEncounter();});talk.disabled=!S.canTalk(spatial);objects.append(talk);}p.append(objects);
 }
