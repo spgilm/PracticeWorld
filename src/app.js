@@ -199,7 +199,7 @@ function renderRoomActivities(p,r,change){
 }
 function renderKitchen(){
  prepareHands("kitchen",kitchen);const r=J.recipe(kitchen.id),p=panel(r.name+(kitchen.paused?" · Paused":""));
- function act(type,id){clearSkillHelper();if(type==="reset")hands=H.initial("kitchen",kitchen.id);kitchen=J.transition(kitchen,{type,id});render();focusTitle();announce(kitchen.notice);}
+ function act(type,id){if(!["pause","resume"].includes(type))clearSkillHelper();if(type==="reset")hands=H.initial("kitchen",kitchen.id);kitchen=J.transition(kitchen,{type,id});render();focusTitle();announce(kitchen.notice);}
  const instruction=el("p",kitchen.notice,"reply");if(skillReturn)p.append(button("Return to town",returnSkill));const hear=button("Hear cooking instructions",()=>globalThis.practiceAudio.readText(kitchen.notice),"character-audio");hear.dataset.explicitAudio="true";V.decorate(hear,"🔊");p.append(instruction,hear);
  if(kitchen.paused){p.append(button("Resume when ready",()=>act("resume"),"primary"),button("End practice",()=>{home();focusTitle();}));return;}
  const scene=el("div",undefined,"kitchen-scene immersive-kitchen");function tile(label,symbol,fn){const b=button(label,fn,"kitchen-tile"),i=el("span",symbol,"kitchen-symbol");i.setAttribute("aria-hidden","true");b.replaceChildren(i,el("span",label));return b;}
@@ -214,7 +214,7 @@ function openDaily(id,fromTown){skillReturn=fromTown;daily=fromTown&&skillCache[
 function returnSkill(){stopSpeech();if(hands)skillCache["hands-"+hands.kind+"-"+hands.id]=hands;hands=null;clearSkillHelper();if(mode==="daily"){skillCache[daily.id]=daily;daily=null;}else if(mode==="kitchen"){skillCache["kitchen-"+kitchen.id]=kitchen;kitchen=null;}skillReturn=false;mode="explore";render();focusTitle();}
 function renderDaily(){
  prepareHands("daily",daily);const d=Y.get(daily.id),p=panel(d.title+(daily.paused?" · Paused":""));
- function act(type,id){clearSkillHelper();if(type==="reset")hands=H.initial("daily",daily.id);daily=Y.transition(daily,{type,id});render();focusTitle();announce(daily.notice);}
+ function act(type,id){if(!["pause","resume"].includes(type))clearSkillHelper();if(type==="reset")hands=H.initial("daily",daily.id);daily=Y.transition(daily,{type,id});render();focusTitle();announce(daily.notice);}
  const hear=button("Hear activity instructions",()=>practiceAudio.readText(daily.notice),"character-audio");hear.dataset.explicitAudio="true";V.decorate(hear,"🔊");p.append(el("p",daily.notice,"reply"),hear);
  if(skillReturn)p.append(button("Return to town",returnSkill));
  if(daily.paused){p.append(button("Resume when ready",()=>act("resume"),"primary"),button("End practice",()=>{home();focusTitle();}));return;}
@@ -226,13 +226,13 @@ function renderDaily(){
  p.append(guidance("This is fictional practice. You can choose, change, observe or stop. No real money, travel or equipment is used."));
 }
 function clearSkillHelper(){helper=null;helperMethod="choice";helperTokens=[];helperText="";helperWords=[];helperGroup="all";}
-function prepareHands(kind,s){if(!hands||hands.kind!==kind||hands.id!==s.id)hands=skillReturn&&skillCache["hands-"+kind+"-"+s.id]||H.initial(kind,s.id);}
+function prepareHands(kind,s){if(!hands||hands.kind!==kind||hands.id!==s.id){const cached=skillReturn&&skillCache["hands-"+kind+"-"+s.id];hands=cached||{...H.initial(kind,s.id),enabled:skillReturn&&document.body.classList.contains("game-view")};}}
 function skillAct(type,id){const s=mode==="kitchen"?kitchen:daily,was=hands.held,result=H.operate(hands,s,{type,id});hands=result.hands;if(mode==="kitchen")kitchen=result.activity;else daily=result.activity;clearSkillHelper();render();focusTitle();announce(result.notice);if(document.getElementById("audio-auto").checked)practiceAudio.readText(result.notice);if(result.accepted&&["pick","place","remove","return"].includes(type)){globalThis.skillSound?.play(type);if(!reduceMotion&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.querySelector(type==="place"?".kitchen-plate,.daily-destination":".hands-inventory")?.animate?.([{transform:"scale(.97)"},{transform:"scale(1)"}],{duration:170});}}
 function renderHands(p,kind,s){
  const d=H.definition(kind,s.id),box=el("section",undefined,"hands-panel");box.setAttribute("aria-label","Hands-on scene controls");
  const toggle=button(hands.enabled?"Use quick selection":"Use hands-on mode",()=>skillAct("toggle"));toggle.setAttribute("aria-pressed",String(hands.enabled));box.append(toggle);
  if(hands.enabled){const item=d.items.find(i=>i.id===hands.held),inv=el("div",undefined,"hands-inventory");if(item)inv.append(I.art(item.art));inv.append(el("p",item?"Carrying: "+item.label:"Hands empty"));box.append(inv);
- const row=el("div",undefined,"actions");const place=button("Place in "+d.destination,()=>skillAct("place"),"primary");place.disabled=!item;const back=button("Return carried object",()=>skillAct("return"));back.disabled=!item;row.append(place,back);box.append(row);}
+ const row=el("div",undefined,"actions");const place=button("Place in "+d.destination,()=>skillAct("place"),"primary scene-destination-action");place.disabled=!item;V.decorate(place,"📥");const target=p.querySelector(".kitchen-plate,.daily-destination");if(target){target.classList.toggle("ready-to-receive",!!item);target.append(place);}else row.append(place);const back=button("Return carried object",()=>skillAct("return"));back.disabled=!item;row.append(back);box.append(row);}
  p.append(box);
 }
 function renderSkillHelper(p,kind,s){
