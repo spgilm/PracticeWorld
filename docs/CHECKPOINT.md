@@ -12,3 +12,9 @@ Baseline main a0434e30a3e46286721bfea781d5c29147a43845; verified CI run 49130877
 
 # Pass 3
 Recovered baseline 6153187a2648548692677240cb96e5e601a7aace. Completed run 49131383416 browser job 151135029471: 5 passed; unit job 151135029718: 141 passed, 0 failures/skips. Checkpoint run 49131453950 browser job 151135252798: 5 passed; unit job 151135253011: 141 passed, 0 failures/skips. Added illustrated workplace cards, café/library configurations, partner scenario and explicit allowlisted local save/restore/delete. New tests authored; execution pending. Pages retrieval unsuccessful. Existing engine, data, world, tests and license retained unchanged.
+
+## Pass 3 verified results and Render deployment — December 13, 2026
+- Feature commit 7d2212abb0de6cd351ea6ac3aea0d90fc95146ed: CI run 49131744156, unit job 151136197266: 207 passed, zero failures/skips. Browser job 151136197626: 11 passed (4.8s). Original 141 unit and five browser tests retained. Total 218 unique tests in this release.
+- Render static site PracticeWorld, service srv-dcfc65i9lscs738f9o30, deployment dep-dcfc65q9lscs738f9otg: live, build completed 2026-12-13T16:09:02Z. Deployment commit matches the verified feature commit. Source main, publish path dist, auto-deploy after checks pass. Build command: `mkdir -p dist && cp index.html style.css dist/ && cp -r src dist/`.
+- URL: https://practiceworld.onrender.com. Render build logs confirm successful upload and live status. Direct public URL retrieval was unsuccessful from the assistant browsing environment; deployed browser interaction has not been independently verified. GitHub CI browser tests run against a local HTTP server, not the Render URL.
+- No Render settings changed. AccessFlow and resume repository untouched. Next: reproducible build script, deployed smoke checks, expanded workplace gameplay and communication accessibility.
