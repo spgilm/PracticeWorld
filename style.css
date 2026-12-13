@@ -48,3 +48,5 @@
 .sprite-object[data-object="Produce shelf"]{background:radial-gradient(circle,#ad3d39 0 3px,transparent 4px) 0 0/10px 10px,#d8c18c;border-color:#8a7150}
 .sprite-object[data-object="Stock cart"]{background:repeating-linear-gradient(90deg,#d8e2dd 0 4px,#769389 4px 6px);border-color:#53786e}
 .sprite-object[data-object="Boxes"]{background:linear-gradient(90deg,#bc8e58 43%,#e9cf9a 44% 56%,#bc8e58 57%);border-color:#8a6740}
+
+.audio-tools{background:#fff;border:1px solid #a6bbae;border-radius:14px;padding:12px;margin:12px 0}.audio-tools h2{margin:0;font-size:1.2em}.audio-tools label{display:block;margin:.5rem 0}.audio-tools select{font:inherit;max-width:100%;min-height:44px;padding:6px}.audio-tools p{margin:.5rem 0}.audio-tools button[aria-pressed=true]{background:#d4e9de;border:3px solid #155b4f}
