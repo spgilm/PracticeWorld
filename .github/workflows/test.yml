@@ -13,6 +13,12 @@ jobs:
       - run: node --test tests/*.test.js
       - run: node --check src/app.js
       - run: node --check src/world.js
+      - run: node --check src/activities.js
+      - run: |
+          node scripts/build.js
+          cp dist/manifest.json /tmp/practiceworld-manifest.json
+          node scripts/build.js
+          cmp /tmp/practiceworld-manifest.json dist/manifest.json
   browser:
     runs-on: ubuntu-24.04
     steps:
@@ -23,6 +29,7 @@ jobs:
       - run: npm install --no-save --package-lock=false @playwright/test@1.51.1 @axe-core/playwright@4.10.2
       - run: npx playwright install --with-deps chromium
       - run: |
-          python3 -m http.server 8000 &
+          node scripts/build.js
+          python3 -m http.server 8000 --directory dist &
           trap 'kill $!' EXIT
           npx playwright test browser-tests --workers=1
