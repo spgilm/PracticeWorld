@@ -21,3 +21,6 @@ Recovered baseline 6153187a2648548692677240cb96e5e601a7aace. Completed run 49131
 
 # Pass 4
 Baseline b6dbacb659b4b8bfb39828303e00e858d9493947; run 49132274606 job 151137923952 confirms 207 unit tests, zero failures/skips; prior 11 browser baseline retained. Render live deployment verified for feature commit 7d2212abb0de6cd351ea6ac3aea0d90fc95146ed; public URL retrieval failed. Added three hands-on activities, reversible object state, symbol categories, custom words, manual scan, static build manifest, and manual live asset smoke workflow. New CI evidence pending. Existing Render settings unchanged. No paid services or other repositories modified.
+
+## Pass 4 follow-up: dual-role dynamic simulator
+Feature baseline 85d9696d448ac7fc804b7fef100ae48ed627faaa verified CI run 49132542665: unit job 151138778198 273 passed, zero failures/skips; browser job 151138777975 17 passed. Added twelve bounded events across staff support and student workplace/community/daily living, deterministic event selection, static 2D character poses, three response methods and AAC manual scanning. New unit/browser tests authored; CI pending. No paid AI, storage or Render settings changes.
