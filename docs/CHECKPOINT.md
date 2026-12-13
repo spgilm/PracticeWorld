@@ -67,3 +67,6 @@ Recovered 91a3fde6615a61b1c3f4036d383c8ff46090a6c6. Feature run 49136690427 unit
 
 ## Pass 9 visual-first refinement
 Audio feature 2a7fe30119f4ae8087ec3928f1e06afe86ec986a CI 49140559752 unit job 151164250267: 710 passed, zero failures/skips; browser job 151164250051: 70 passed. Added illustrated mode cards, compact quick audio, separate per-choice listening, character replay, and action symbols. 21 unit and 3 browser tests authored. Prior tests unchanged. Full physical-device and literacy-independent evaluation remain outstanding.
+
+## Tablet and picture-first follow-up
+Visual feature 08a514deacfaad6e0ae9e1d82363260534fde2d6 CI 49140883405 unit 151165280042: 731 passed, zero failures/skips; browser 151165280414: 73 passed. Added picture view, touch-first tablet sizing and portrait/landscape regression tests at 820x1180 and 1180x820, safe-area padding, and explicit audio preview access. Four browser tests authored; execution pending. Physical iPad, Safari and native app distribution remain unverified. User requires both web and tablet/iPad experience; record as permanent requirement. No paid services or other repositories modified.
