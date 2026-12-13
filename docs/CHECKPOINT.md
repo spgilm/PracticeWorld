@@ -64,3 +64,6 @@ Compared full recursive Git trees; 26 selected Pass 7 core/test/license blobs id
 
 # Pass 9
 Recovered 91a3fde6615a61b1c3f4036d383c8ff46090a6c6. Feature run 49136690427 unit 151151965434: 659 passed, zero failures/skips; browser 151151965252: 60 passed. Checkpoint run 49136797263 unit 151152300225: 659 passed, zero failures/skips; browser 151152300526: 60 passed. Render feature dep-dcfcqhuk1f9s73aoke4g completed, superseded by live dep-dcfcr4flk1mc73aj2l4g. Added explicit audio onboarding, replay, speaker profiles, local voice inventory, status speech, generalized rendered text coverage, and manual spoken control scanning. New tests pending. Historical tests retained unchanged. No paid services, Render config or other repository changes.
+
+## Pass 9 visual-first refinement
+Audio feature 2a7fe30119f4ae8087ec3928f1e06afe86ec986a CI 49140559752 unit job 151164250267: 710 passed, zero failures/skips; browser job 151164250051: 70 passed. Added illustrated mode cards, compact quick audio, separate per-choice listening, character replay, and action symbols. 21 unit and 3 browser tests authored. Prior tests unchanged. Full physical-device and literacy-independent evaluation remain outstanding.

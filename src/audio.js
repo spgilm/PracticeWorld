@@ -59,6 +59,7 @@ function nextControl(){const list=scanControls(),i=list.indexOf(scanTarget);scan
 function activateControl(){if(scanTarget&&scanControls().includes(scanTarget)){if(scanTarget.matches("textarea,input:not([type=checkbox]):not([type=radio]),select")){scanTarget.focus();say(accessibleText(scanTarget));}else{const prior=listening;listening=false;try{scanTarget.click();}finally{listening=prior;}}}else say("Choose the next control first.");}
 toggle.addEventListener("click",()=>{listening=!listening;toggle.setAttribute("aria-pressed",String(listening));toggle.textContent=listening?"🔊 Listen mode on":"🔊 Listen to text";if(listening)say("Listen mode. Select text or a control to hear it without activating it. Turn listen mode off to play.");else stop();});
 document.getElementById("audio-screen").addEventListener("click",readScreen);
+document.getElementById("audio-settings").addEventListener("click",()=>{document.getElementById("audio-listen").focus();toolbar.scrollIntoView({block:"start"});say("Audio settings. Choose listen mode, voice, speed, or spoken scanning.");});
 document.getElementById("audio-draft").addEventListener("click",readDraft);
 document.getElementById("audio-dialogue").addEventListener("click",readDialogue);
 document.getElementById("audio-replay").addEventListener("click",()=>{if(last)say(last.text,last.settings);else readDialogue();});
@@ -72,8 +73,8 @@ window.speechSynthesis?.addEventListener?.("voiceschanged",refreshVoices);refres
 auto.addEventListener("change",()=>{if(auto.checked)readFocus();else stop();});
 document.getElementById("audio-next-control").addEventListener("click",nextControl);
 document.getElementById("audio-activate-control").addEventListener("click",activateControl);
-document.addEventListener("click",e=>{if(!listening||toolbar.contains(e.target)||e.target.closest("#audio-start"))return;const n=targetFor(e.target);if(!n)return;e.preventDefault();e.stopImmediatePropagation();say(accessibleText(n));},true);
-document.addEventListener("focusin",e=>{if((!listening&&!focusAudio.checked)||toolbar.contains(e.target)||e.target.closest("#audio-start"))return;const n=targetFor(e.target);if(n&&n.matches("button,a,input,textarea,select"))say(accessibleText(n));});
-document.addEventListener("keydown",e=>{if(!listening||toolbar.contains(e.target)||e.target.closest("#audio-start")||!["Enter"," "].includes(e.key))return;const n=targetFor(e.target);if(n&&n.matches("button,a,input,textarea,select")){e.preventDefault();e.stopImmediatePropagation();say(accessibleText(n));}},true);
+document.addEventListener("click",e=>{if(!listening||(toolbar.contains(e.target)||e.target.closest("#audio-quick"))||e.target.closest("#audio-start"))return;const n=targetFor(e.target);if(!n)return;e.preventDefault();e.stopImmediatePropagation();say(accessibleText(n));},true);
+document.addEventListener("focusin",e=>{if((!listening&&!focusAudio.checked)||(toolbar.contains(e.target)||e.target.closest("#audio-quick"))||e.target.closest("#audio-start"))return;const n=targetFor(e.target);if(n&&n.matches("button,a,input,textarea,select"))say(accessibleText(n));});
+document.addEventListener("keydown",e=>{if(!listening||(toolbar.contains(e.target)||e.target.closest("#audio-quick"))||e.target.closest("#audio-start")||!["Enter"," "].includes(e.key))return;const n=targetFor(e.target);if(n&&n.matches("button,a,input,textarea,select")){e.preventDefault();e.stopImmediatePropagation();say(accessibleText(n));}},true);
 globalThis.practiceAudio={stop,readFocus,readText:say,readStatus,screenLines};
 })();
