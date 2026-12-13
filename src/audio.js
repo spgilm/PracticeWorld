@@ -60,7 +60,7 @@ function activateControl(){if(scanTarget&&scanControls().includes(scanTarget)){i
 toggle.addEventListener("click",()=>{listening=!listening;toggle.setAttribute("aria-pressed",String(listening));toggle.textContent=listening?"🔊 Listen mode on":"🔊 Listen to text";if(listening)say("Listen mode. Select text or a control to hear it without activating it. Turn listen mode off to play.");else stop();});
 document.getElementById("audio-screen").addEventListener("click",readScreen);
 const pictureView=document.getElementById("picture-view");
-pictureView.addEventListener("click",()=>{const on=document.body.classList.toggle("picture-view");pictureView.setAttribute("aria-pressed",String(on));say(on?"Picture view. Extra instructions are still available with Read screen. Select Picture view again to show all text.":"Full text view.");});
+pictureView.addEventListener("click",()=>{const on=document.body.classList.toggle("picture-view");if(!on)document.body.classList.remove("game-view");pictureView.setAttribute("aria-pressed",String(on));say(on?"Picture view. Extra instructions are still available with Read screen. Select Picture view again to show all text.":"Full text view.");});
 document.getElementById("audio-settings").addEventListener("click",()=>{document.getElementById("audio-listen").focus();toolbar.scrollIntoView({block:"start"});say("Audio settings. Choose listen mode, voice, speed, or spoken scanning.");});
 document.getElementById("audio-draft").addEventListener("click",readDraft);
 document.getElementById("audio-dialogue").addEventListener("click",readDialogue);

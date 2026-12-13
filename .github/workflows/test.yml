@@ -35,3 +35,18 @@ jobs:
           python3 -m http.server 8000 --directory dist &
           trap 'kill $!' EXIT
           npx playwright test browser-tests --workers=1
+
+  webkit:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --package-lock=false @playwright/test@1.51.1 @axe-core/playwright@4.10.2
+      - run: npx playwright install --with-deps webkit
+      - run: |
+          node scripts/build.js
+          python3 -m http.server 8000 --directory dist &
+          trap 'kill $!' EXIT
+          npx playwright test browser-tests/sceneplay.spec.js --browser=webkit --workers=1
