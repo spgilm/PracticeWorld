@@ -80,3 +80,6 @@ Activity partner replies and speaker names are included in Read current dialogue
 
 ## Pass 13 spatial activity rooms
 Original SVG room backdrops with native interactive hotspots for kitchen, laundry, storage, shopping, travel and routines. Hands-on transfers animate an object between its actual source and destination after committing state; animation cancels on redraw and is suppressed for reduced motion. Picture/audio entry and spoken next-step guidance remain optional. Contextual AAC uses matching object illustrations. Prepared-food model remains unchanged; no actual knife/heat simulation or real equipment use. No external assets, data or services.
+
+### Audio troubleshooting
+Start with audio attempts local speech and shows failures above the scene. Test sounds explicitly enables activity cues and tests Web Audio, including suspended-context resume. The optional system voice setting permits platform-default speech ONLY for authored narration; the browser/OS may use online synthesis, so it is off by default. Typed/AAC drafts, custom words and general screen reads remain local-only. No third-party API, account, or recording. Speech and sound tests check request/callback behavior, not physical sound output.

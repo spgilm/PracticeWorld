@@ -108,3 +108,5 @@ main{padding-left:max(1rem,env(safe-area-inset-left));padding-right:max(1rem,env
 .picture-view .skill-room button[data-scene-slot]{font-size:.8rem}
 @media(max-width:540px){.skill-room{gap:4px;padding:5px;grid-template-rows:42px minmax(108px,auto) minmax(130px,auto)}.skill-room button[data-scene-slot]{padding:4px;font-size:.74rem;overflow-wrap:anywhere;min-height:105px}.skill-room .daily-art{height:47px}.skill-room .daily-destination,.skill-room .kitchen-plate{padding:6px;font-size:.85rem}.skill-room .scene-destination-action{min-width:0;width:100%;padding:6px;overflow-wrap:anywhere}}
 @media(prefers-reduced-motion:reduce){.skill-transfer{display:none}}
+
+.audio-diagnostic{margin:4px 0;color:#39483d;font-size:.9rem}.audio-diagnostic:empty{display:none}
