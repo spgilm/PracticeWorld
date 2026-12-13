@@ -50,3 +50,5 @@ Read screen speaks visible headings, instructions, choices and navigation. Liste
 
 ## Contextual encounters
 Six authored activity-dependent offers appear in grocery and staff rooms. Approach the character and listen, use any of the three response methods, then return to the same tile with inventory retained. Learners may skip an encounter for the session. Once Jordan communicates withdrawal, permission changes immediately even if no response is sent; placed items remain until retrieved and returned. Contextual AAC vocabulary and read-aloud controls are available. Encounters are deterministic, optional and not timed, not generative AI. The new contextual controls require the spatial view; legacy screens remain available.
+
+Read focused controls provides optional keyboard narration without blocking gameplay. Read my draft explicitly speaks composed AAC and visible typed text; Audio help narrates the toolbar itself. Read screen now includes visible announcements, AAC message text and footer. No automatic reading of typed field values. Duplicate or stale speech callbacks cannot restart canceled audio.

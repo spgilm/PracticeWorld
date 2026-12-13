@@ -22,3 +22,6 @@ test("stale error does not affect new speech",()=>{const m=mock();m.ctl.speak("o
 test("rate adjustable",()=>{const m=mock();m.ctl.setRate(.75);m.ctl.speak("hello");assert.equal(m.queue[0].rate,.75);});
 test("rate bounded",()=>assert.throws(()=>mock().ctl.setRate(3)));
 test("cancel called on replacement",()=>{const m=mock();m.ctl.speak("first");m.ctl.speak("second");assert.equal(m.cancels(),2);});
+
+test("duplicate completion cannot queue extra speech",()=>{const m=mock();m.ctl.speak("word ".repeat(150));m.queue[0].onend();m.queue[0].onend();assert.equal(m.queue.length,2);});
+test("error followed by completion does not restart narration",()=>{const m=mock();m.ctl.speak("word ".repeat(150));m.queue[0].onerror();m.queue[0].onend();assert.equal(m.queue.length,1);assert.equal(m.ctl.isActive(),false);});
