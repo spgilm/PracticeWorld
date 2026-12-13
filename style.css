@@ -52,3 +52,5 @@
 .audio-tools{background:#fff;border:1px solid #a6bbae;border-radius:14px;padding:12px;margin:12px 0}.audio-tools h2{margin:0;font-size:1.2em}.audio-tools label{display:block;margin:.5rem 0}.audio-tools select{font:inherit;max-width:100%;min-height:44px;padding:6px}.audio-tools p{margin:.5rem 0}.audio-tools button[aria-pressed=true]{background:#d4e9de;border:3px solid #155b4f}
 
 .context-offer{border:2px solid #658d7a;background:#edf5ed;padding:14px;border-radius:14px;margin:12px 0}.context-offer h3{margin-top:0}.context-offer button{margin:4px}
+
+.audio-start{display:flex;align-items:center;gap:12px;width:100%;margin:0 0 12px;font-size:1.15em;font-weight:700}.audio-start span{font-size:1.6em}.audio-scan-target{outline:4px solid #ab5700!important;outline-offset:3px}.audio-tools select{width:100%;max-width:100%}.audio-tools [role=status]{overflow-wrap:anywhere}
