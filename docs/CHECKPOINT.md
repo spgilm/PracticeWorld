@@ -24,3 +24,6 @@ Baseline b6dbacb659b4b8bfb39828303e00e858d9493947; run 49132274606 job 151137923
 
 ## Pass 4 follow-up: dual-role dynamic simulator
 Feature baseline 85d9696d448ac7fc804b7fef100ae48ed627faaa verified CI run 49132542665: unit job 151138778198 273 passed, zero failures/skips; browser job 151138777975 17 passed. Added twelve bounded events across staff support and student workplace/community/daily living, deterministic event selection, static 2D character poses, three response methods and AAC manual scanning. New unit/browser tests authored; CI pending. No paid AI, storage or Render settings changes.
+
+## Exploration follow-up
+Verified dual-role feature commit 40e78a4c038299fdfe142024744c22f0038e94a5 CI run 49133107672: unit job 151140597340 296 passed, zero failures/skips; browser job 151140597628 19 passed. Added separate connected-location maps with 7 student and 4 staff locations, context-bound conversations, location retention, optional breaks and navigation regression tests. New tests pending. All prior tests retained via base tree; no paid AI or Render configuration changes.

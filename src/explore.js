@@ -1,0 +1,16 @@
+(()=>{
+"use strict";
+const L=typeof module!=="undefined"?require("./life.js"):globalThis.lifeSim;
+const maps={
+ staff:[{id:"entry",label:"Entry hall",icon:"🚪",links:["living","kitchen"]},{id:"living",label:"Living room",icon:"🛋️",links:["entry","quiet"],place:"home",person:"Jordan"},{id:"kitchen",label:"Kitchen",icon:"🍽️",links:["entry","quiet"],place:"home",person:"Sam"},{id:"quiet",label:"Quiet area",icon:"🪑",links:["living","kitchen"]}],
+ learner:[{id:"home",label:"Home",icon:"🏠",links:["street"],place:"daily",person:"Jordan"},{id:"street",label:"Town square",icon:"🌳",links:["home","store","bus","cafe"],place:"community",person:"Morgan"},{id:"store",label:"Grocery store",icon:"🛒",links:["street","stock","checkout"],place:"work",person:"Casey"},{id:"stock",label:"Stockroom",icon:"📦",links:["store"],place:"work",person:"Alex"},{id:"checkout",label:"Checkout",icon:"🧾",links:["store"],place:"community",person:"Casey"},{id:"bus",label:"Bus stop",icon:"🚌",links:["street"],place:"community",person:"Riley"},{id:"cafe",label:"Café meeting area",icon:"☕",links:["street"],place:"work",person:"Morgan"}]
+};
+function map(role){if(!Object.hasOwn(maps,role))throw Error("Invalid role");return maps[role];}
+function start(role,seed){const nodes=map(role);if(!Number.isInteger(seed)||seed<0||seed>4294967295)throw Error("Invalid seed");return {role,seed,location:nodes[0].id,paused:false,seen:{},visits:[nodes[0].id]};}
+function current(s){const n=map(s.role).find(x=>x.id===s.location);if(!n)throw Error("Unknown location");return n;}
+function move(s,id){if(s.paused)return s;const here=current(s);if(!here.links.includes(id)||!map(s.role).some(x=>x.id===id))throw Error("Location is not connected");return {...s,location:id,visits:[...s.visits.slice(-49),id]};}
+function encounter(s){if(s.paused)throw Error("Exploration is paused");const n=current(s);if(!n.person)throw Error("No conversation partner here");const all=L.pool(s.role,n.place).filter(e=>e.name===n.person);if(!all.length)throw Error("No encounter available");const previous=s.seen[n.id];const eligible=all.filter(e=>e.id!==previous);const candidates=eligible.length?eligible:all;const seed=L.nextSeed(s.seed),e=candidates[seed%candidates.length];const initial=L.start(s.role,n.place,seed);return {world:{...s,seed,seen:{...s.seen,[n.id]:e.id}},conversation:{...initial,eventId:e.id,seen:[e.id],reply:e.prompt,turn:0,pose:"speaking"}};}
+function pause(s){return {...s,paused:true};}
+function resume(s){return {...s,paused:false};}
+const api={maps,map,start,current,move,encounter,pause,resume};if(typeof module!=="undefined")module.exports=api;else globalThis.exploreKit=api;
+})();

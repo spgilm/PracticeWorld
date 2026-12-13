@@ -32,3 +32,6 @@ Hands-on grocery order, café table and independent outing activities with rever
 
 ## Dynamic role simulations
 Staff support and student educational life modes are distinct. Student contexts include workplace, community and daily living. Twelve curated events are selected by a seeded nonrepeating cycle within the chosen context; the player controls when to encounter another event. Static 2D CSS characters have different appearances and poses. Every event offers suggested replies, free text or symbol-assisted AAC sentence building; draft messages stay in memory. No scores or real participant data. This is deterministic simulation logic, not generative AI, full open-world gameplay, or clinical training validation.
+
+## Explore a virtual world
+Choose the student town or staff residence. Navigate connected locations with native buttons, approach a nearby fictional person if desired, respond using the existing three communication methods, and return to the same location. Event selection varies with the session seed; repeated encounters with multiple available events alternate. Exploration is optional and has no timer. This is a connected-location prototype, not continuous avatar movement or an open-world physics engine.
