@@ -36,3 +36,15 @@
 .theme-outdoor .sprite-object{background:#6d9666;border-color:#456b46;border-radius:45%}
 .tile-caption{font-size:clamp(7px,1.4vw,10px);line-height:1.1;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @media(prefers-reduced-motion:reduce){.room-sprite{animation:none!important;transition:none!important}}
+
+.room-task{border:1px solid #a6bbae;border-radius:12px;padding:12px;margin-top:10px;background:#f6f9f5}.room-task h4{margin:0}.room-task p{margin:.5rem 0}.room-activity-notice{background:#e8f2ef;padding:.75rem;border-left:4px solid #237063}
+.sprite-player[data-avatar=blue]{background:radial-gradient(ellipse at 50% 20%,#47352b 0 19%,transparent 20%),radial-gradient(ellipse at 50% 29%,#dca878 0 25%,transparent 26%),linear-gradient(90deg,transparent 20%,#385a93 21% 79%,transparent 80%) 0 76%/100% 50% no-repeat}
+.sprite-player[data-avatar=plum]{background:radial-gradient(ellipse at 50% 20%,#47352b 0 19%,transparent 20%),radial-gradient(ellipse at 50% 29%,#dca878 0 25%,transparent 26%),linear-gradient(90deg,transparent 20%,#85476d 21% 79%,transparent 80%) 0 76%/100% 50% no-repeat}
+.sprite-player[data-avatar=gold]{background:radial-gradient(ellipse at 50% 20%,#47352b 0 19%,transparent 20%),radial-gradient(ellipse at 50% 29%,#dca878 0 25%,transparent 26%),linear-gradient(90deg,transparent 20%,#94601e 21% 79%,transparent 80%) 0 76%/100% 50% no-repeat}
+.sprite-person[data-person=alex],.sprite-person[data-person=riley]{background:radial-gradient(ellipse at 50% 20%,#65462e 0 19%,transparent 20%),radial-gradient(ellipse at 50% 29%,#e6b99a 0 25%,transparent 26%),linear-gradient(90deg,transparent 20%,#416886 21% 79%,transparent 80%) 0 76%/100% 50% no-repeat}
+.sprite-person[data-person=morgan]{background:radial-gradient(ellipse at 50% 20%,#755033 0 19%,transparent 20%),radial-gradient(ellipse at 50% 29%,#e6bb8e 0 25%,transparent 26%),linear-gradient(90deg,transparent 20%,#a36e36 21% 79%,transparent 80%) 0 76%/100% 50% no-repeat}
+.sprite-object[data-object="Sofa"],.sprite-object[data-object="Armchair"]{border-radius:9px 9px 4px 4px;background:linear-gradient(#67947d 0 40%,#b4cdb6 41% 75%,#67947d 76%);border-color:#4a705d}
+.sprite-object[data-object="Bookshelf"]{background:repeating-linear-gradient(90deg,#8a4d46 0 5px,#e4bd72 5px 10px,#527e91 10px 15px);border:3px solid #816247}
+.sprite-object[data-object="Produce shelf"]{background:radial-gradient(circle,#ad3d39 0 3px,transparent 4px) 0 0/10px 10px,#d8c18c;border-color:#8a7150}
+.sprite-object[data-object="Stock cart"]{background:repeating-linear-gradient(90deg,#d8e2dd 0 4px,#769389 4px 6px);border-color:#53786e}
+.sprite-object[data-object="Boxes"]{background:linear-gradient(90deg,#bc8e58 43%,#e9cf9a 44% 56%,#bc8e58 57%);border-color:#8a6740}
