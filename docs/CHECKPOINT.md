@@ -51,3 +51,6 @@ Compared complete recursive Git trees for baseline and feature; all 23 prior tes
 
 # Pass 8 audio foundation
 Recovered 95d52b82dac75cce22b32b240a6e37f13118557e. Feature run 49135492707 unit job 151148178575: 532 passed, zero failures/skips; browser job 151148178968: 45 passed. Checkpoint run 49135612519 unit 151148546964: 532 passed, zero failures/skips; browser 151148547427: 45 passed. Render checkpoint dep-dcfclngu01pc73b7jkf0 live; feature dep-dcfclb59el5s73a88iv0 completed then superseded. Added global local-voice read screen, listen-only controls, optional dialogue narration, rate/stop and shared AAC speech lifecycle. Authored 22 unit and 5 browser checks; pending execution. No paid services or Render settings changes.
+
+## Pass 8 contextual gameplay
+Added six activity-dependent encounters, proximity-gated listening, bounded context IDs, AAC situation words, immediate fictional withdrawal on communication, and reversible post-placement cleanup. Prior audio foundation commit fad19a8c572611f4f1de5ae95b023e40cf67400f. New tests authored; CI pending. All historical test files preserved. No external AI or speech services, no Render settings changes.

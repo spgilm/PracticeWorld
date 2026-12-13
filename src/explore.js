@@ -14,6 +14,7 @@ function remember(s,conversation){
  const n=current(s);if(!n.person||conversation.role!==s.role||conversation.place!==n.place||L.current(conversation).name!==n.person)throw Error("Conversation does not belong to location");
  const prev=s.memory?.[n.id]||{conversations:0,lastEvent:null,lastPose:null};
  const summary={conversations:Math.min(prev.conversations+1,100),lastEvent:conversation.eventId,lastPose:["speaking","listening","waiting","thinking"].includes(conversation.pose)?conversation.pose:"waiting"};
+ if(conversation.contextId)summary.lastContext=conversation.contextId;
  return {...s,memory:{...s.memory,[n.id]:summary}};
 }
 function pause(s){return {...s,paused:true};}
