@@ -1267,3 +1267,17 @@ display:none}
 .personal-scene.theme-ocean{background:linear-gradient(#d2e9f1 65%,#a7bac3 65%)}.personal-scene.theme-sand{background:linear-gradient(#f2e5cc 65%,#c9aa80 65%)}
 .personal-scene .character-illustration{width:120px;height:180px}.personal-decor{display:flex;flex-wrap:wrap;gap:10px;flex:1;min-width:120px}.personal-decor>div,.garden-pot{background:#fffaf0;border:2px solid #7a8871;border-radius:12px;padding:16px;font-size:1.15rem}
 .bowling-pins{display:grid;grid-template-columns:repeat(5,minmax(28px,1fr));gap:8px;width:100%;max-width:360px;background:#b98958;padding:16px;border-radius:12px}.bowling-pins span{display:grid;place-items:center;min-height:48px;font-size:2rem;color:#fff;background:#594638;border-radius:10px}
+
+/* Connected town, quiet visual play and keyboard-accessible creative spaces. */
+.illustrated-town .map-tile{overflow:hidden;display:flex;flex-direction:column;gap:8px;align-items:stretch;min-width:0}
+.illustrated-town .mode-art{width:100%;height:auto;display:block;border-radius:10px}
+.illustrated-town .here{outline:3px solid #267759;outline-offset:-3px}
+.furniture-layout{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:6px;min-width:0;flex:1 1 240px}
+.furniture-layout>div{overflow-wrap:anywhere;padding:8px;min-width:0}.furniture-layout>[data-slot="left"]{grid-column:1}.furniture-layout>[data-slot="middle"]{grid-column:2}.furniture-layout>[data-slot="right"]{grid-column:3}
+.paint-canvas{display:grid;grid-template-columns:repeat(4,minmax(44px,1fr));gap:6px;width:min(100%,400px);padding:8px;background:#fffaf0;border:3px solid #7f796b;border-radius:12px}
+.paint-tile{min-height:64px;aspect-ratio:1;overflow-wrap:anywhere;font-size:0.78rem;padding:4px;border:2px solid #34483e}
+.paint-cream{background:#fff4dc;color:#173d35}.paint-teal{background:#216c62;color:#fff}.paint-blue{background:#305f91;color:#fff}.paint-plum{background:#754d81;color:#fff}.paint-gold{background:#edc461;color:#173d35}.paint-green{background:#a8c599;color:#173d35}
+.pet-display,.memory-card{padding:18px;background:#fffaf0;border:2px solid #798c7f;border-radius:12px;font-size:1.2rem;overflow-wrap:anywhere}
+.bowling-ball{width:44px;height:44px;border-radius:50%;background:#26486a;color:#dce8f5;display:grid;place-items:center;font-size:20px}
+.shared-aac{border:2px solid #57796e;border-radius:14px;padding:12px;margin:12px 0}.shared-aac[hidden]{display:none}.shared-aac .board{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:6px}.shared-aac button{min-height:48px}.shared-aac input{max-width:100%}
+@media(max-width:400px){.furniture-layout>div{font-size:.9rem;padding:4px}.paint-tile{min-height:48px}}
