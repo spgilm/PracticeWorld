@@ -1326,3 +1326,17 @@ display:none}
 .cafe-menu{border:2px solid #716b55;border-radius:12px;background:#fff8e9;color:#173d35;padding:12px;margin:8px 0}
 .cafe-menu-item{display:flex;gap:8px;justify-content:space-between;border-top:1px solid #c4b69d;padding:8px 0}
 .high-contrast-play .cafe-menu,.high-contrast-play .furniture-layout>.furniture-zone,.high-contrast-play .downtown-entrances{background:#fff;color:#000;border-color:#000}
+
+/* Learner-first play: visible turn ownership, one clear question, large reply targets. */
+.learner-intro,.player-role{padding:12px 14px;border-left:5px solid #28756a;background:#eaf4ec;color:#173d35;border-radius:6px;font-weight:650}
+.guided-launch{border:3px solid #28756a;box-shadow:0 3px 0 #28756a}
+.learner-places{grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:14px}
+.learner-places button{min-height:96px;font-size:1.15rem}
+.learner-chat-scene{display:grid;grid-template-columns:minmax(70px,130px) minmax(0,1fr);align-items:center;gap:12px;padding:14px;border:2px solid #aab9ad;border-radius:16px;background:#f2f5ef;color:#173d35}
+.learner-chat-scene .character-illustration{width:100%;height:auto;max-height:170px}
+.learner-speech{min-width:0;overflow-wrap:anywhere}.learner-speech h3{margin-top:0}.learner-speech .reply{font-size:1.2rem}
+.player-turn{margin:8px 0;padding:10px 14px;border:1px solid #9ba9c6;border-radius:10px;background:#eef2fa;color:#203753;overflow-wrap:anywhere}
+.learner-replies{display:flex;flex-direction:column;gap:10px}.learner-replies .choice-response{min-height:62px;white-space:normal;overflow-wrap:anywhere;font-size:1.1rem;text-align:left}
+.learner-more{margin-top:18px;padding:12px;border:1px solid #a9b7ad;border-radius:10px}.learner-more summary{cursor:pointer;min-height:44px;display:list-item;font-weight:650}.learner-more input{max-width:100%}
+.high-contrast-play .learner-intro,.high-contrast-play .player-role,.high-contrast-play .learner-chat-scene,.high-contrast-play .player-turn{background:#fff;color:#000;border-color:#000}
+@media(max-width:480px){.learner-chat-scene{grid-template-columns:72px minmax(0,1fr);padding:8px;gap:8px}.learner-speech .reply{font-size:1.05rem}}
