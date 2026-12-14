@@ -31,3 +31,6 @@ Classic deferred scripts load in index.html order. Domain modules expose CommonJ
 
 ## CSS and activity review
 CSS is organized with named sections while preserving cascade order and selector/declaration tokens. The scenario engine has explicit function contracts. `skillPlay.review` produces an optional inventory summary from authored labels only; it does not mutate state or include participant messages. Activity UI explicitly requests that narration, retaining the existing local/system voice policy.
+
+### Observed performance
+On the verified Chromium spatial-scene benchmark (run 49203176448), visibility results matched for 158 elements while computed-style calls fell from 748 to 113. Single-run timing was 0.6 to 0.2 ms; do not generalize to whole-app speed. Synthetic stress measurements and exact CI identifiers are recorded in CHECKPOINT.md.
