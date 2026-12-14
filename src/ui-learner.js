@@ -1,7 +1,7 @@
 "use strict";
 // Focused learner entry: one action at a time, with explicit role and contextual replies.
 function startLearnerPlay(){
- exploration=X.start("learner",Math.floor(Math.random()*4294967296));roomGame=G.start("learner");
+ exploration=X.start("learner",Math.floor(Math.random()*4294967296));roomGame=newAvatarRoom("learner");
  guidedReturn=false;learnerPaused=false;learnerChat=null;mode="learner-hub";render();focusTitle();
 }
 function learnerHome(){learnerChat=null;learnerPaused=false;guidedReturn=false;mode="learner-hub";render();focusTitle();}
@@ -13,7 +13,7 @@ function renderLearnerHub(){
  for(const [label,art,tone,action] of [["Visit the café","cafe","sun",()=>openLearnerChat("cafe")],["Talk with Morgan","talk","sky",()=>openLearnerChat("friend")],["Go bowling","bowling","lilac",()=>{guidedReturn=true;openPersonal("bowling");}]]){
   const b=worldTile(label,action,art,tone);b.dataset.scan="true";board.append(b);
  }
- const support=el("div",undefined,"world-support");support.append(worldTile("Take a break",()=>{learnerPaused=true;render();focusTitle();},"calm","mint"),worldTile("Stop playing",()=>{home();focusTitle();},"no","rose"));p.append(board,support,...manualScanControls(board));
+ const support=el("div",undefined,"world-support");support.append(worldTile("Take a break",()=>{learnerPaused=true;render();focusTitle();},"calm","mint"),worldTile("Stop playing",()=>{home();focusTitle();},"no","rose"));p.append(board,support,button("Customize my avatar",openAvatarEditor),...manualScanControls(board));
  const more=el("details",undefined,"learner-more");more.append(el("summary","Want to explore more?"),el("p","The full town has more places and activities. You can return to this simple start from the main menu."),button("Explore full town",()=>{guidedReturn=false;mode="explore";render();focusTitle();}));p.append(more);
 }
 function openLearnerChat(id){learnerChat=learnerDialogue.start(id);mode="learner-chat";render();focusTitle();}
