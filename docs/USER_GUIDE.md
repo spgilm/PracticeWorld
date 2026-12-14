@@ -78,3 +78,5 @@ Select Play in game view, then tap illustrated furniture or a person. The scene 
 
 ### Bundled character speech
 Tap a character in a conversation to play their current line. If your device has no local English voice, a matching recording plays instead. In Audio settings choose Prefer bundled character voices to use recorded lines even on a device with installed voices. The captions remain available. Stop audio cancels both media and synthesis. This is a fixed library, not an engine that can speak arbitrary text. If a line has no recording, the existing voice policy and diagnostics apply.
+
+If a local voice is installed but silent, choose **Play recorded dialogue** beside the character caption to bypass it immediately. This button appears only when that exact authored line is recorded. Conversation choices, pause and exit do not require a speech synthesis API.

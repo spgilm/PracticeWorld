@@ -110,7 +110,7 @@ function hasLocalSpeech(){try{return !!window.SpeechSynthesisUtterance&&voiceLis
 /** Play a matched authored recording and cancel all other audio routes first. */
 function playDialogueRecording(text,settings){ctl.stop();recorded.stop();return bank.play(text,settings,Number(document.getElementById("audio-rate").value)||1);}
 /** Prefer recorded lines only when selected or when no local synthesis is available. */
-function shouldRecord(text,settings){return settings.systemDefault!==true&&!!dialogueBank.lookup(text,settings)&&(preferRecordings.checked||!hasLocalSpeech());}
+function shouldRecord(text,settings){return settings.systemDefault!==true&&!!dialogueBank.lookup(text,settings)&&(settings.recorded===true||preferRecordings.checked||!hasLocalSpeech());}
 preferRecordings.addEventListener("change",()=>{bank.stop();ctl.stop();notify(preferRecordings.checked?"Bundled character voices preferred.":"Local synthesis preferred when available.");});
 document.getElementById("audio-recorded").addEventListener("click",()=>{bank.stop();ctl.stop();recorded.play();});
 document.getElementById("audio-system-test").addEventListener("click",()=>{if(!systemOpt.checked){notify("Enable Allow system voice for game narration first. Private messages remain local-only.");return;}readAuthored("PracticeWorld system voice test.",{systemDefault:true});});
@@ -179,5 +179,7 @@ document.getElementById("audio-activate-control").addEventListener("click",activ
 document.addEventListener("click",e=>{if(!listening||(toolbar.contains(e.target)||e.target.closest("#audio-quick"))||e.target.closest("#audio-start,[data-explicit-audio]"))return;const n=targetFor(e.target);if(!n)return;e.preventDefault();e.stopImmediatePropagation();say(accessibleText(n));},true);
 document.addEventListener("focusin",e=>{if((!listening&&!focusAudio.checked)||(toolbar.contains(e.target)||e.target.closest("#audio-quick"))||e.target.closest("#audio-start"))return;const n=targetFor(e.target);if(n&&n.matches("button,a,input,textarea,select"))say(accessibleText(n));});
 document.addEventListener("keydown",e=>{if(!listening||(toolbar.contains(e.target)||e.target.closest("#audio-quick"))||e.target.closest("#audio-start,[data-explicit-audio]")||!["Enter"," "].includes(e.key))return;const n=targetFor(e.target);if(n&&n.matches("button,a,input,textarea,select")){e.preventDefault();e.stopImmediatePropagation();say(accessibleText(n));}},true);
-globalThis.practiceAudio={stop,readFocus,readText:say,readAuthored,readStatus,screenLines};
+/** Explicit recording request, available only for a matched authored line. */
+function readRecording(value,settings={}){return say(value,{...settings,authored:true,recorded:true});}
+globalThis.practiceAudio={stop,readFocus,readText:say,readAuthored,readRecording,readStatus,screenLines};
 })();

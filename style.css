@@ -1245,3 +1245,6 @@ display:none}
 @keyframes avatar-gesture { 0%,25% { transform: rotate(0deg); } 75%,100% { transform: rotate(-8deg); } }
 .avatar-stage-art[data-reduced-motion="true"] .avatar-gesture { animation: none; }
 @media (prefers-reduced-motion: reduce) { .character-illustration .avatar-gesture { animation: none !important; } }
+
+/* Explicit recorded playback is visible beside the platform speech option. */
+.recorded-dialogue-control { margin-top: 6px; min-height: 44px; border: 2px solid #557e70; }

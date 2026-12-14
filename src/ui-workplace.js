@@ -26,7 +26,7 @@ function renderGrocery(){
  const undo=button("Undo word",()=>{tokens=tokens.slice(0,-1);message.textContent=tokens.join(" ")||"Your message is empty.";sync();});
  const clear=button("Clear message",()=>{tokens=[];typed="";field.value="";message.textContent="Your message is empty.";sync();});
  const send=button("Communicate",()=>{const value=full();if(!value||value.length>600)return;tokens=[];typed="";act({type:"message",message:value});},"primary");
- const speak=button("Speak message",()=>{if("speechSynthesis" in window){window.speechSynthesis.cancel();globalThis.practiceAudio.readText(full());}else announce("Speech is unavailable in this browser.");});
+ const speak=button("Speak message",()=>globalThis.practiceAudio.readText(full()));
  function sync(){practiceUI.syncMessage(tokens,full(),{undo,send,speak});}
  for(const b of [undo,clear,send,speak])b.dataset.scan="true";actions.append(undo,clear,speak,send);p.append(actions);sync();
  const scan=el("div",undefined,"actions");
@@ -59,7 +59,7 @@ function renderActivity(){
  const controls=el("div",undefined,"actions");
  const undo=button("Undo word",()=>{tokens=tokens.slice(0,-1);msg.textContent=tokens.join(" ")||"Your message is empty.";sync();});
  const clear=button("Clear message",()=>{tokens=[];typed="";field.value="";msg.textContent="Your message is empty.";sync();});
- const speak=button("Speak message",()=>{if("speechSynthesis" in window){window.speechSynthesis.cancel();globalThis.practiceAudio.readText(full());}else announce("Speech is unavailable in this browser.");});
+ const speak=button("Speak message",()=>globalThis.practiceAudio.readText(full()));
  const send=button("Communicate",()=>{const value=full();if(!value||value.length>600)return;tokens=[];typed="";act({type:"message",value});},"primary");
  function sync(){practiceUI.syncMessage(tokens,full(),{undo,send,speak});}
  for(const b of [undo,clear,speak,send])b.dataset.scan="true";controls.append(undo,clear,speak,send);p.append(controls);sync();
