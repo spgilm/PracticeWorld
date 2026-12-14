@@ -1,3 +1,7 @@
+/**
+ * activities.js — Authored activity actions, AAC vocabulary categories and bounded custom words. Keep private communication out of persistence.
+ * See docs/ARCHITECTURE.md and docs/MODULE_REFERENCE.md for ownership.
+ */
 (()=>{
 "use strict";
 // Hands-on activity definitions, transitions and AAC board operations. Keep fictional practice voluntary and independent of the DOM.

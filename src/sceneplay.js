@@ -1,3 +1,7 @@
+/**
+ * sceneplay.js — Contextual scene interactions and consent-sensitive actions. Reject invalid or out-of-scope object interactions.
+ * See docs/ARCHITECTURE.md and docs/MODULE_REFERENCE.md for ownership.
+ */
 (()=>{
 "use strict";
 // Scene interaction and inventory projections for the spatial room interface.

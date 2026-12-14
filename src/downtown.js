@@ -1,3 +1,7 @@
+/**
+ * downtown.js — Nine-position fictional street, direct building approaches and voluntary invitations. Entry requires proximity; pause blocks movement.
+ * See docs/ARCHITECTURE.md and docs/MODULE_REFERENCE.md for ownership.
+ */
 (()=>{"use strict";
 // Fictional downtown: deterministic footpath and voluntary venue/character interactions.
 const buildings=[{id:"home",label:"Apartment",x:0},{id:"store",label:"Market",x:2},{id:"cafe",label:"Café",x:4},{id:"bus",label:"Bus stop",x:6},{id:"center",label:"Recreation center",x:8}];

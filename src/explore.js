@@ -1,3 +1,7 @@
+/**
+ * explore.js — Authored learner/staff location graphs and encounter selection. Movement follows connected locations, not unrestricted coordinates.
+ * See docs/ARCHITECTURE.md and docs/MODULE_REFERENCE.md for ownership.
+ */
 (()=>{
 "use strict";
 // Town and residence navigation and deterministic encounter generation.

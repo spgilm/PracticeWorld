@@ -1,3 +1,7 @@
+/**
+ * roomview.js — Project room geometry and objects into perspective layout; never mutate task state from a visual coordinate.
+ * See docs/ARCHITECTURE.md and docs/MODULE_REFERENCE.md for ownership.
+ */
 (() => {
   "use strict";
   // A projection of existing grid positions; never grants access or changes custody.

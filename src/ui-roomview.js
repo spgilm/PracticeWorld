@@ -1,3 +1,7 @@
+/**
+ * ui-roomview.js — Perspective room controls and object projection; native targets preserve accessible names and keyboard interaction.
+ * See docs/ARCHITECTURE.md and docs/MODULE_REFERENCE.md for ownership.
+ */
 "use strict";
 // Perspective view of the same spatial model. The legacy grid is still available.
 /** Create original furniture artwork from a finite authored label, with no participant input. */

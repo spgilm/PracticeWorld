@@ -1,3 +1,7 @@
+/**
+ * kitchen.js — Prepared-food recipe simulation with fictional ingredient selection; no actual equipment or real food-safety claim.
+ * See docs/ARCHITECTURE.md and docs/MODULE_REFERENCE.md for ownership.
+ */
 (()=>{
 "use strict";
 // Fictional no-heat, no-knife kitchen recipes and preparation state transitions.

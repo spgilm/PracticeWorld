@@ -1,3 +1,7 @@
+/**
+ * workplace.js — Fictional workplace state and explicit allowlisted storage. Never persist participant drafts or identifying records.
+ * See docs/ARCHITECTURE.md and docs/MODULE_REFERENCE.md for ownership.
+ */
 (()=>{
 "use strict";
 // Fictional workplace tasks, communication and explicitly requested local task-state persistence.

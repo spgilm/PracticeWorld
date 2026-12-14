@@ -1,3 +1,7 @@
+/**
+ * ui-downtown.js — Illustrated downtown and recreation center. Interpolation is optional and follows committed movement; entrances select playable interiors.
+ * See docs/ARCHITECTURE.md and docs/MODULE_REFERENCE.md for ownership.
+ */
 "use strict";
 // Accessible downtown: native controls drive the authoritative path; SVG is decorative.
 function downtownArt(){

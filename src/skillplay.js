@@ -1,3 +1,7 @@
+/**
+ * skillplay.js — Hands-on object transitions and contextual helper replies for daily and kitchen skills. Preserve underlying domain validation.
+ * See docs/ARCHITECTURE.md and docs/MODULE_REFERENCE.md for ownership.
+ */
 (()=>{
 "use strict";
 // Hands-on life-skill state, item manipulation and bounded contextual helper conversations.

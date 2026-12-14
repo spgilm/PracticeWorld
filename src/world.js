@@ -1,3 +1,7 @@
+/**
+ * world.js — Fictional task/world state validation and transitions. Preserve role, inventory and voluntary exits.
+ * See docs/ARCHITECTURE.md and docs/MODULE_REFERENCE.md for ownership.
+ */
 (()=>{
 "use strict";
 // Grocery task primitives, fictional communication and scan navigation.

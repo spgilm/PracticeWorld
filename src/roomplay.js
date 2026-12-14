@@ -1,3 +1,7 @@
+/**
+ * roomplay.js — Role-specific object tasks, carried inventory, placement and avatar outfit state. Withdrawal and proximity constraints remain authoritative.
+ * See docs/ARCHITECTURE.md and docs/MODULE_REFERENCE.md for ownership.
+ */
 (()=>{
 "use strict";
 // Role-scoped room tasks, proximity checks, object ownership and consent requirements.

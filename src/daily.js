@@ -1,3 +1,7 @@
+/**
+ * daily.js — Independent living activity definitions and transitions. Review and voluntary confirmation precede applicable completion.
+ * See docs/ARCHITECTURE.md and docs/MODULE_REFERENCE.md for ownership.
+ */
 (()=>{
 "use strict";
 // Everyday practice definitions and deterministic transitions; pausing never forces completion.

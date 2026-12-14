@@ -1,3 +1,7 @@
+/**
+ * spatial.js — Discrete spatial room map, collision checks and movement/path helpers. Grid positions are authoritative; animation is cosmetic.
+ * See docs/ARCHITECTURE.md and docs/MODULE_REFERENCE.md for ownership.
+ */
 (()=>{
 "use strict";
 // Room geometry, grid movement, adjacency and accessible interaction constraints.

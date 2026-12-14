@@ -1,3 +1,7 @@
+/**
+ * ui-explore.js — Town map, room navigation and contextual encounter UI. Preserve location, role, movement focus and return routes.
+ * See docs/ARCHITECTURE.md and docs/MODULE_REFERENCE.md for ownership.
+ */
 "use strict";
 // Exploration, spatial scenes, contextual encounters and inventory.
 // Definitions only: app.js owns session state and startup.

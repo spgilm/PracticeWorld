@@ -1,3 +1,7 @@
+/**
+ * ui-learner.js — Focused learner entry and turn-by-turn role-labeled dialogue. Keep the first actions clear and optional tools progressively disclosed.
+ * See docs/ARCHITECTURE.md and docs/MODULE_REFERENCE.md for ownership.
+ */
 "use strict";
 // Focused learner entry: one action at a time, with explicit role and contextual replies.
 function startLearnerPlay(){
