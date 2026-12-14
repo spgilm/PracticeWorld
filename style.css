@@ -1416,3 +1416,41 @@ button.world-tile .action-symbol{display:none}
 .high-contrast-play .visual-launcher button.visual-mode:not(.world-tile){background:white!important;color:black!important;border:2px solid black!important;box-shadow:none}
 button[aria-pressed="true"]:not(.spatial-tile):not(.paint-tile){outline:2px solid #285a99;outline-offset:-3px}
 button[aria-pressed="true"]:focus-visible{outline:4px solid #a14300;outline-offset:3px}
+
+/* Dashboard-first layout based on the illustrated AccessFlow references. */
+main{max-width:900px;padding-top:8px}
+header{min-height:108px;padding-top:12px;padding-bottom:15px}
+.world-demo{display:flex;align-items:center;gap:10px;background:linear-gradient(90deg,#fff1df,#ffded3);border:3px solid white;border-radius:23px;padding:9px 14px;margin:6px 0;box-shadow:0 3px 0 #e7c5c5}
+.world-demo>span{font-size:1.7em;flex:none}.world-demo h1{font-size:1.05em;margin:0;font-weight:850}.world-demo p{margin:3px 0 0;font-size:.82em}
+nav[aria-label="Practice modes"]{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}
+nav[aria-label="Practice modes"] button{padding:8px 5px;min-width:0;font-size:.86em;line-height:1.2;border:3px solid #fff;box-shadow:0 3px 0 #c3cbe4;border-radius:17px}
+nav[aria-label="Practice modes"] #shared-aac-toggle{background:#c7e9ff}nav[aria-label="Practice modes"] #pause{background:#ccf3d7}
+.world-home,.world-learner,.world-conversation{padding:12px;margin:8px 0;border-radius:25px}
+.world-home>h2,.world-learner>h2{font-size:clamp(1.18rem,3vw,1.65rem);margin:6px 4px 12px}
+.world-welcome{position:relative;display:grid;grid-template-columns:minmax(84px,25%) minmax(0,1fr);align-items:center;gap:14px;min-height:145px;isolation:isolate;overflow:hidden;background:#b5e3fc;border:5px solid white;box-shadow:0 4px 0 #c6d4ec,0 5px 12px #40558213;border-radius:25px;padding:12px;margin:0 0 16px}
+.world-welcome-art{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover}
+.world-welcome-person{display:grid;place-items:center;min-width:0;width:100%;max-width:155px;aspect-ratio:1;border:5px solid white;border-radius:50%;overflow:hidden;background:#d9c8ff;box-shadow:0 4px 10px #39538925}
+.world-morgan{width:100%;height:auto;display:block}
+.world-welcome-copy{min-width:0;align-self:center;padding:10px;border-radius:17px;background:#fffffff0}
+.world-welcome-copy h3{margin:0;font-size:clamp(1.28rem,3.6vw,2.05rem);letter-spacing:-.025em;overflow-wrap:anywhere}
+.world-welcome-copy p{margin:6px 0 0;font-weight:700;color:#274d7b;font-size:.95em}
+.world-home-tiles,.world-quick-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin:0 0 13px}
+.world-home-tiles .world-tile,.world-quick-grid .world-quick-tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:145px;padding:9px 8px;font-size:clamp(1.02rem,2.4vw,1.3rem);font-weight:900;border:4px solid white;box-shadow:0 4px 0 var(--tile-edge),0 6px 12px #40558218}
+.world-home-tiles .world-sticker,.world-quick-grid .world-sticker{max-width:160px;max-height:108px;width:100%;height:auto;aspect-ratio:3/2;object-fit:contain}
+.world-home-tiles .mode-art{border-radius:14px}
+.world-home-tiles .guided-launch{outline:0;box-shadow:0 4px 0 #a68ddd,0 6px 14px #7659b524}
+.world-catalog-heading{margin:30px 0 8px;padding-top:20px;border-top:2px dashed #bcc9e4;font-size:1.12em}.world-catalog-caption{margin-top:0;color:#425a7a}
+.world-audio-section{margin-top:14px;padding:12px;background:#f8faff;border:3px solid white;border-radius:20px}
+.world-audio-section .audio-quick{position:static}
+.world-portrait .world-morgan{width:100%;height:100%;object-fit:contain}
+.world-conversation .learner-chat-scene{padding:12px;background:linear-gradient(150deg,#bfe6ff,#e7dfff);border:4px solid white}
+.world-conversation .learner-speech{box-shadow:0 3px 0 #a5c9ef;border-radius:20px;padding:13px}
+.world-conversation .learner-replies{gap:12px}
+.world-conversation .world-answer{border:3px solid white;font-size:1.12em;min-height:70px}
+.world-conversation .player-turn{border:3px solid white;box-shadow:0 3px 0 #c5b6e5}
+.world-aac-board .world-aac-tile{border:4px solid white}
+.simple-play .world-welcome-art{display:none}.simple-play .world-welcome{background:#f0f5ff}
+.high-contrast-play .world-welcome,.high-contrast-play .world-welcome-copy,.high-contrast-play .world-demo,.high-contrast-play .world-audio-section{background:white;color:black;border-color:black;box-shadow:none}
+.high-contrast-play .world-welcome-art{display:none}
+@media(min-width:1000px){main{max-width:930px}.world-home-tiles .world-tile,.world-quick-grid .world-quick-tile{min-height:168px}}
+@media(max-width:600px){header{min-height:100px}main{padding:8px max(8px,env(safe-area-inset-left)) 16px max(8px,env(safe-area-inset-right))}.world-home,.world-learner,.world-conversation{padding:8px}.world-welcome{min-height:116px;gap:8px;padding:8px}.world-welcome-copy{padding:7px}.world-welcome-person{border-width:3px}.world-home-tiles,.world-quick-grid{gap:9px;margin-bottom:11px}.world-home-tiles .world-tile,.world-quick-grid .world-quick-tile{min-height:124px;padding:8px 5px}.world-home-tiles .world-sticker,.world-quick-grid .world-sticker{max-height:80px;max-width:115px}nav[aria-label="Practice modes"]{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:9px 0}.world-demo{padding:6px 10px}.world-demo p{font-size:.76em}.world-conversation .learner-chat-scene{padding:6px;gap:7px}.world-conversation .learner-speech{padding:8px}.world-conversation .world-answer{font-size:1em}}
