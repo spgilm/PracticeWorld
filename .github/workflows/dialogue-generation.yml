@@ -1,0 +1,22 @@
+name: Generate authored dialogue recordings
+on:
+  push:
+    paths:
+      - 'scripts/generate-dialogue.js'
+      - '.github/workflows/dialogue-generation.yml'
+permissions:
+  contents: read
+jobs:
+  render:
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [0,1,2,3,4,5,6,7]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq espeak ffmpeg
+      - run: node scripts/generate-dialogue.js 8 ${{ matrix.group }}

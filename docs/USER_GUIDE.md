@@ -72,3 +72,6 @@ Test recorded voice plays a bundled, locally rendered MP3 saying Voice test with
 
 ## Visual character stages
 When talking with someone, tap the large illustrated character (Hear [name] speak) to hear the current authored line. The mouth moves only when speech reports that playback started; captions remain available at all times. Stop audio stops speech and mouth movement. Reduced motion disables repetitive movement. Nearby characters and your player avatar are visible in the town overview and interactive movement map. The original text, AAC and voluntary exit controls remain available.
+
+### Perspective gameplay
+Select Play in game view, then tap illustrated furniture or a person. The scene action panel lists only currently valid actions. Door controls travel to connected rooms and retain carried objects. The original movement grid and direction controls remain available. Picture view can be turned off at any time.

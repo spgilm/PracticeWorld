@@ -84,3 +84,6 @@ MIT licensed; see [LICENSE](LICENSE).
 
 ## Visual character stages (Pass 19)
 Conversations now feature full-body original SVG characters in context-specific illustrated rooms, with large native tap-to-hear controls, visible captions, and mouth movement synchronized to speech start/stop events. Student town and residence location overviews show full-body characters before grid entry; spatial tiles use matching artwork and optional player outfits. Motion is optional; speech remains subject to device voice availability. See the current checkpoint for regression and deployment status.
+
+## Perspective rooms (Pass 20)
+The optional game view now includes a perspective illustration with interactive furniture, full-body characters, an actual carried-object icon and adjacent room doors. Existing spatial grid, keyboard controls, collision checks, consent and inventory remain authoritative. A build-time authored dialogue recording generator is under integration; see checkpoint for exact verification and coverage.

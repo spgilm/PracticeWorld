@@ -1217,3 +1217,24 @@ display:none}
 .avatar-stage-art[data-reduced-motion="true"] .avatar-mouth-open { animation: none; }
 @media (prefers-reduced-motion: reduce) { .character-illustration .avatar-mouth-open { animation: none !important; } }
 @media (min-width: 850px) { .avatar-conversation.life-scene { grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); align-items: start; } .avatar-stage-control .avatar-stage-art.life-portrait { height: 340px; } }
+
+/* Perspective room: graphical interaction over the authoritative accessible grid. */
+.perspective-room {position:relative;isolation:isolate;overflow:hidden;height:clamp(270px,54vw,450px);border:2px solid #57796e;border-radius:16px;background:#dce8de;}
+.perspective-room .avatar-backdrop {opacity:.85;}
+.perspective-floor {position:absolute;inset:44% 4% 0;clip-path:polygon(20% 0,80% 0,100% 100%,0 100%);background:repeating-linear-gradient(0deg,#dcc8adbb 0 28px,#c4ab8fbb 29px 31px);}
+.perspective-entity {position:absolute;transform:translate(-50%,-100%) scale(var(--depth-scale,1));transform-origin:bottom center;width:clamp(72px,14vw,134px);height:auto;min-height:0;padding:0;border:0;background:transparent;display:flex;flex-direction:column;align-items:center;gap:3px;color:#173d35;overflow:visible;}
+.perspective-entity .character-illustration {width:100%;height:clamp(100px,22vw,205px);max-height:none;}
+.perspective-entity .room-furniture-art {width:100%;height:clamp(65px,13vw,118px);}
+.perspective-caption {font-size:clamp(10px,1.7vw,14px);font-weight:700;padding:3px 6px;max-width:100%;overflow-wrap:anywhere;background:#fff9ed;border:1px solid #879f8f;border-radius:8px;box-shadow:0 2px 5px #0002;}
+.perspective-entity[aria-pressed="true"] .perspective-caption {background:#d4edc6;outline:2px solid #267759;}
+.perspective-entity:focus-visible {outline:3px solid #155b4f;outline-offset:3px;border-radius:10px;}
+.perspective-player {pointer-events:none;}
+.perspective-carried {position:absolute;right:0;bottom:30%;width:42%;background:#fff9ed;border-radius:10px;}
+.perspective-carried svg {width:100%;height:auto;}
+.perspective-exits {display:flex;gap:8px;flex-wrap:wrap;padding:8px 0;}
+.perspective-door {display:flex;align-items:center;gap:6px;min-height:48px;}
+.perspective-door svg {width:32px;height:32px;}
+.room-inventory-art {display:inline-flex;width:48px;height:48px;align-items:center;justify-content:center;}
+.room-inventory-art svg {width:48px;height:48px;}
+.game-view .perspective-room+.perspective-exits+.spatial-map {max-width:460px;}
+@media(max-width:450px){.perspective-entity {width:76px;}.perspective-entity .character-illustration{height:108px;}.perspective-entity .room-furniture-art{height:64px;}}
