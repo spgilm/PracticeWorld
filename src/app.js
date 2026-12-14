@@ -124,13 +124,13 @@ function renderLeisure(){
  const place=add("Place in "+d.target,()=>act("place"));place.disabled=!leisure.held;const ret=add("Return carried item",()=>act("return"));ret.disabled=!leisure.held;
  add("Review choices",()=>act("review")).disabled=!!leisure.held;
  }else if(leisure.stage==="review"){add("Confirm practice choices",()=>act("confirm"));add("Change choices",()=>act("back"));}
- else {add("Change choices",()=>act("back"));add("Start again",()=>act("reset"));}
+ else {add("Change choices",()=>act("back"));add("Start again",()=>act("reset"));if(d.id==="cafe"){if(leisure.table!=="seated")add("Choose a table",()=>act("seat"));if(leisure.table==="seated"){for(const [id,label] of d.items.filter(i=>leisure.placed.includes(i[0])))add("Serve "+label+" at table",()=>act("serve",{id})).disabled=leisure.served.includes(id);add("Finish dining",()=>act("finishMeal"));}if(leisure.table!=="counter")add("Leave table",()=>act("leaveTable"));}}
  const carried=d.items.find(i=>i[0]===leisure.held);p.append(el("p","Carrying: "+(carried?carried[1]:"nothing")));
  const scene=el("section",undefined,"leisure-scene leisure-"+d.id);scene.setAttribute("aria-label","Illustrated activity scene");
  const partner=el("div",undefined,"leisure-partner");partner.append(characterIllustration(d.person,"waiting"),el("strong",d.person));scene.append(partner);
- const tray=el("section",undefined,"leisure-tray");tray.append(el("h3",d.target));
+ const tray=el("section",undefined,"leisure-tray");tray.append(el("h3",d.id==="cafe"&&leisure.table!=="counter"?"Your dining table":d.target));
  const display=el("div",undefined,"leisure-display");
- for(const i of d.items.filter(i=>leisure.placed.includes(i[0]))){const tile=el("div",undefined,"leisure-object");const art=el("span",i[2]);art.setAttribute("aria-hidden","true");tile.append(art,el("strong",i[1]));display.append(tile);}
+ for(const i of d.items.filter(i=>leisure.placed.includes(i[0]))){const tile=el("div",undefined,"leisure-object");const art=el("span",i[2]);art.setAttribute("aria-hidden","true");tile.append(art,el("strong",i[1]));if(d.id==="cafe"&&leisure.table!=="counter")tile.append(el("small",leisure.served.includes(i[0])?"On table":"Ready to serve"));display.append(tile);}
  if(!leisure.placed.length)display.append(el("p","Empty"));tray.append(display);scene.append(tray);
  const inventory=el("div",undefined,"leisure-inventory");inventory.append(el("strong","In your hands"),el("span",carried?carried[2]+" "+carried[1]:"Nothing"));scene.append(inventory);p.append(scene,board);
  const comm=el("div",undefined,"actions");for(const value of townLeisure.phrases){const b=button(value,()=>act("communicate",{value}));b.dataset.scan="true";comm.append(b);}p.append(el("h3","Communicate with "+d.person),comm);
@@ -149,7 +149,7 @@ function renderPersonal(){
  const add=(label,fn,pressed)=>{const b=button(label,fn,"primary");b.dataset.scan="true";if(pressed!==undefined)b.setAttribute("aria-pressed",String(pressed));board.append(b);return b;};
  if(personalRoom==="apartment"){
  scene.append(recreationArt("apartment"));scene.append(characterIllustration("Player","waiting",personal.outfit));const display=el("div",undefined,"personal-decor");
- for(const [id,label,icon] of personalWorld.decor){if(personal.decor.includes(id)){const item=el("div",icon+" "+label);item.dataset.slot=personal.positions[id]||"middle";display.append(item);for(const slot of ["left","middle","right"])add("Move "+label+" "+slot,()=>act("position",id,{slot}),item.dataset.slot===slot);}add((personal.decor.includes(id)?"Remove ":"Display ")+label,()=>act("decor",id),personal.decor.includes(id));}
+ for(const [id,label,icon] of personalWorld.decor){if(personal.decor.includes(id)){const item=el("div",undefined,"apartment-furniture");item.append(furnitureArt(id),el("span",label));item.dataset.slot=personal.positions[id]||"middle";display.append(item);for(const slot of ["left","middle","right"])add("Move "+label+" "+slot,()=>act("position",id,{slot}),item.dataset.slot===slot);}add((personal.decor.includes(id)?"Remove ":"Display ")+label,()=>act("decor",id),personal.decor.includes(id));}
  display.classList.add("furniture-layout");scene.append(display);for(const id of personalWorld.outfits)add(id+" outfit",()=>act("outfit",id),personal.outfit===id);for(const id of personalWorld.themes)add(id+" room theme",()=>act("theme",id),personal.theme===id);
  }else if(personalRoom==="garden"){
  for(const id of personalWorld.crops){const stage=personal.garden[id];scene.append(el("div",id+" "+(stage===undefined?"Empty pot":stage===0?"🌱 Seed":stage===1?"🌿 Growing":"🌻 Ready"),"garden-pot"));if(stage===undefined)add("Plant "+id,()=>act("plant",id));else if(stage<2)add("Water "+id,()=>act("water",id));else add("Harvest "+id,()=>act("harvest",id));}
