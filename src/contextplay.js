@@ -24,7 +24,7 @@ function open(world,g,s,id){
  next={...next,contextSeen:[...(g.contextSeen||[]),id],contextCount:Math.min((g.contextCount||0)+1,events.length)};
  return {world:r.world,game:next,conversation:{...r.conversation,contextId:id,reply:e.prompt,pose:"speaking",turn:0}};
 }
-function current(s){return s.contextId?event(s.contextId):L.current(s);}
+function current(s){const e=s.contextId?event(s.contextId):L.current(s);if(e.role!==s.role)throw Error("Conversation role mismatch");return e;}
 function options(s){return s.contextId?L.followup(s,current(s)):L.options(s);}
 function norm(v){return v.trim().toLowerCase().replace(/[’]/g,"'").replace(/[.!?,]+$/g,"").replace(/\s+/g," ");}
 function send(s,value,method){
@@ -35,11 +35,12 @@ function send(s,value,method){
  const e=current(s),t=norm(value),index=L.opening(s)?e.options.findIndex(v=>norm(v)===t):-1,follow=L.authoredFollowup(s,e,value);
  let reply,pose="listening",paused=false;
  const explanation=s.role==="staff"?"I changed my mind about the book. I would like it returned.":e.id==="customer"?"I am looking for cereal. You can tell me or ask someone else.":e.id==="shelf"?"I am looking for other items. The help desk is an option.":"Apples go to produce and cereal goes to dry goods. You can observe or stop.";
- const explicit=index>=0||follow?null:Q.respond(s,value,{role:s.role,withdrawal:s.role==="staff",explanation:s.replyKey?.startsWith(e.id+":")?s.reply:explanation});
+ const explicit=index>=0||follow?null:Q.respond(s,value,{role:s.role,withdrawal:s.role==="staff",explanation:s.replyKey?.startsWith(e.id+":")||s.replyKey?.startsWith("tail:"+e.id+":")?s.reply:explanation});
  if(explicit){reply=explicit.text;pose=explicit.pose;paused=explicit.paused;}
+ else if(index>=0){reply=e.replies[index];if(s.role==="learner"&&t==="not now"){paused=true;pose="waiting";}}
+ else if(follow){reply=follow.reply;if(t==="see you later"||s.role==="learner"&&/\b(a break|more time|need space)\b/.test(t)){paused=true;pose="waiting";}}
  else if(/^(no|not now|stop|finished|i would like to stop|leave me alone)$/.test(t)||s.role==="learner"&&/\b(a break|more time|need space|stop asking)\b/.test(t)){reply=s.role==="staff"?"Okay. We can stop talking. I still do not want the book.":"Of course. No reply is required. You can continue whenever you choose.";pose="waiting";paused=true;}
- else if(index>=0)reply=e.replies[index];
- else if(follow){reply=follow.reply;if(t==="see you later"){paused=true;pose="waiting";}}
+ 
  else if(s.role==="staff"&&/\b(must|have to|need to read)\b/.test(t)){reply="I do not want the book. Please respect my choice.";pose="waiting";}
  else if(/\b(misunderstood|clarify|not what i meant)\b/.test(t)){reply="We may have misunderstood each other. We can clarify or stop.";pose="thinking";}
  else if(/\b(help|show me|explain|again|repeat|don't understand)\b/.test(t)){reply=s.role==="staff"?"I changed my mind about the book. I would like it returned.":e.id==="customer"?"I'm looking for cereal. You can tell me or ask someone else.":e.id==="shelf"?"I am looking for other items. The help desk is an option.":"You can ask about the displays, observe, or return the item.";}
