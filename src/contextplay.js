@@ -25,26 +25,27 @@ function open(world,g,s,id){
  return {world:r.world,game:next,conversation:{...r.conversation,contextId:id,reply:e.prompt,pose:"speaking",turn:0}};
 }
 function current(s){return s.contextId?event(s.contextId):L.current(s);}
-function options(s){return s.contextId?(s.turn===0?current(s).options:["Thank you.","Can you explain another way?","I would like to stop."]):L.options(s);}
+function options(s){return s.contextId?L.followup(s,current(s)):L.options(s);}
 function norm(v){return v.trim().toLowerCase().replace(/[’]/g,"'").replace(/[.!?,]+$/g,"").replace(/\s+/g," ");}
 function send(s,value,method){
  if(!s.contextId)return L.send(s,value,method);
  if(s.paused)return s;
  if(!["choice","text","aac"].includes(method)||typeof value!=="string"||!value.trim()||value.length>600)throw Error("Invalid response");
  if(method==="choice"&&!options(s).includes(value))throw Error("Unknown response option");
- const e=current(s),t=norm(value),index=s.turn===0?e.options.findIndex(v=>norm(v)===t):-1;
+ const e=current(s),t=norm(value),index=L.opening(s)?e.options.findIndex(v=>norm(v)===t):-1,follow=L.authoredFollowup(s,e,value);
  let reply,pose="listening",paused=false;
  const explanation=s.role==="staff"?"I changed my mind about the book. I would like it returned.":e.id==="customer"?"I am looking for cereal. You can tell me or ask someone else.":e.id==="shelf"?"I am looking for other items. The help desk is an option.":"Apples go to produce and cereal goes to dry goods. You can observe or stop.";
- const explicit=index>=0?null:Q.respond(s,value,{role:s.role,withdrawal:s.role==="staff",explanation});
+ const explicit=index>=0||follow?null:Q.respond(s,value,{role:s.role,withdrawal:s.role==="staff",explanation:s.replyKey?.startsWith(e.id+":")?s.reply:explanation});
  if(explicit){reply=explicit.text;pose=explicit.pose;paused=explicit.paused;}
  else if(/^(no|not now|stop|finished|i would like to stop|leave me alone)$/.test(t)||s.role==="learner"&&/\b(a break|more time|need space|stop asking)\b/.test(t)){reply=s.role==="staff"?"Okay. We can stop talking. I still do not want the book.":"Of course. No reply is required. You can continue whenever you choose.";pose="waiting";paused=true;}
  else if(index>=0)reply=e.replies[index];
+ else if(follow){reply=follow.reply;if(t==="see you later"){paused=true;pose="waiting";}}
  else if(s.role==="staff"&&/\b(must|have to|need to read)\b/.test(t)){reply="I do not want the book. Please respect my choice.";pose="waiting";}
  else if(/\b(misunderstood|clarify|not what i meant)\b/.test(t)){reply="We may have misunderstood each other. We can clarify or stop.";pose="thinking";}
  else if(/\b(help|show me|explain|again|repeat|don't understand)\b/.test(t)){reply=s.role==="staff"?"I changed my mind about the book. I would like it returned.":e.id==="customer"?"I'm looking for cereal. You can tell me or ask someone else.":e.id==="shelf"?"I am looking for other items. The help desk is an option.":"You can ask about the displays, observe, or return the item.";}
  else if(t==="thank you")reply="You're welcome. You may continue or leave.";
  else {reply="I may not understand every message. You can clarify, use another method or stop.";pose="thinking";}
- return {...s,reply,pose,paused,turn:Math.min(s.turn+1,100),communication:Q.continuity(s,explicit,pose),interaction:{lastMethod:method,turns:Math.min((s.interaction?.turns||0)+1,100),repair:pose==="thinking"}};
+ return {...s,reply,pose,paused,replyKey:L.nextReplyKey(s,e,index,follow,explicit,pose,paused),lastChoice:index>=0?e.options[index]:follow?follow.label:method==="choice"?value:null,turn:Math.min(s.turn+1,100),communication:Q.continuity(s,explicit,pose),interaction:{lastMethod:method,turns:Math.min((s.interaction?.turns||0)+1,100),repair:pose==="thinking"}};
 }
 const symbols={"apples":"🍎","cereal":"🥣","book":"📖","bookshelf":"📚","stock cart":"🛒","wait":"⏳","observe":"👀","return":"↩️","over there":"👉","help desk":"ℹ️"};
 function vocabulary(s){return s.contextId?current(s).words.map(x=>[x,symbols[x]||"💬"]):[];}
