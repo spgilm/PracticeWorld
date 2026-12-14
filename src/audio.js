@@ -1,3 +1,7 @@
+/**
+ * audio.js — Shared speech routing, private-draft protection, visibility-aware spoken scans, cancellation generations and optional narration.
+ * See docs/ARCHITECTURE.md and docs/MODULE_REFERENCE.md for ownership.
+ */
 (()=>{
 "use strict";
 // Speech controller and browser accessibility: private drafts require a local voice.

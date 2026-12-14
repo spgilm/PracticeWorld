@@ -1,3 +1,7 @@
+/**
+ * dialogue-bank.js — Exact authored character/text lookup over immutable original and extension recording shards. Never use private participant drafts to select a clip.
+ * See docs/ARCHITECTURE.md and docs/MODULE_REFERENCE.md for ownership.
+ */
 (() => {
  "use strict";
  // Authored recordings only: no arbitrary text synthesis or remote TTS.

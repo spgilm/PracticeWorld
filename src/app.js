@@ -75,7 +75,27 @@ try{if(K.load(localStorage))p.append(button("Restore saved practice",()=>{try{co
 p.append(button("Delete saved practice",()=>{try{K.forget(localStorage);home();focusTitle();announce("Saved practice deleted.");}catch{announce("Browser storage is unavailable.");}}),el("h3","Workplace Communication Lab"),el("p","Use a practice board or your own words to communicate with fictional people."));const w=el("div",undefined,"grid");for(const c of contexts)w.append(button(c.title,()=>{context=c;mode="aac";tokens=[];typed="";response=c.prompt;render();focusTitle();}));p.append(w);announce("");}
 // Dispatch to feature renderers before shell-owned DSP/AAC screens.
 /** Dispatch the current mode without resetting its state; legacy scenario rendering follows feature routes. */
-function render(){if(mode==="market-play"){renderMarketPlay();return;}if(mode==="cafe-play"){renderCafePlay();return;}if(mode==="avatar"){renderAvatarEditor();return;}if(mode==="learner-hub"){renderLearnerHub();return;}if(mode==="learner-chat"){renderLearnerChat();return;}if(mode==="downtown"){renderDowntown();return;}if(mode==="center"){renderCenter();return;}if(mode==="recreation"){renderRecreation();return;}if(mode==="personal"){renderPersonal();return;}if(mode==="leisure"){renderLeisure();return;}if(mode==="adventure"){renderAdventure();return;}if(mode==="daily"){renderDaily();return;}if(mode==="kitchen"){renderKitchen();return;}if(mode==="explore"){renderExplore();return;}if(mode==="life"){renderLife();return;}if(mode==="activity"){renderActivity();return;}if(mode==="grocery"){renderGrocery();return;}if(paused){const p=panel("Practice paused");p.append(el("p",response||"Take as much time as you need. No response is required."),button("Resume when ready",()=>{paused=false;render();focusTitle();},"primary"),button("End practice",()=>{home();focusTitle();}));return;}if(mode==="home"){home();return;}if(mode==="dsp"){const n=scenario.nodes[state.node],p=panel(scenario.title);p.append(el("p",n.text));if(state.history.length)p.append(el("p",state.history.at(-1).feedback,"reply"));if(n.end){const list=el("ol");for(const h of state.history)list.append(el("li",h.label+" — "+h.feedback));p.append(el("h3","Optional reflection"),list,button("Replay",()=>{state=E.begin(scenario);render();focusTitle();}),button("Choose another scenario",()=>{home();focusTitle();}));}else{const g=el("div",undefined,"grid");n.choices.forEach((c,i)=>g.append(button(c.label,()=>{state=E.select(scenario,state,i);render();focusTitle();})));p.append(g);}return;}
+function render(){
+  // Feature screens own their renderers; dispatch does not reset session data.
+  if(mode==="market-play"){renderMarketPlay();return;}
+  if(mode==="cafe-play"){renderCafePlay();return;}
+  if(mode==="avatar"){renderAvatarEditor();return;}
+  if(mode==="learner-hub"){renderLearnerHub();return;}
+  if(mode==="learner-chat"){renderLearnerChat();return;}
+  if(mode==="downtown"){renderDowntown();return;}
+  if(mode==="center"){renderCenter();return;}
+  if(mode==="recreation"){renderRecreation();return;}
+  if(mode==="personal"){renderPersonal();return;}
+  if(mode==="leisure"){renderLeisure();return;}
+  if(mode==="adventure"){renderAdventure();return;}
+  if(mode==="daily"){renderDaily();return;}
+  if(mode==="kitchen"){renderKitchen();return;}
+  if(mode==="explore"){renderExplore();return;}
+  if(mode==="life"){renderLife();return;}
+  if(mode==="activity"){renderActivity();return;}
+  if(mode==="grocery"){renderGrocery();return;}
+  // Legacy modes retain their existing pause and scenario handling.
+  if(paused){const p=panel("Practice paused");p.append(el("p",response||"Take as much time as you need. No response is required."),button("Resume when ready",()=>{paused=false;render();focusTitle();},"primary"),button("End practice",()=>{home();focusTitle();}));return;}if(mode==="home"){home();return;}if(mode==="dsp"){const n=scenario.nodes[state.node],p=panel(scenario.title);p.append(el("p",n.text));if(state.history.length)p.append(el("p",state.history.at(-1).feedback,"reply"));if(n.end){const list=el("ol");for(const h of state.history)list.append(el("li",h.label+" — "+h.feedback));p.append(el("h3","Optional reflection"),list,button("Replay",()=>{state=E.begin(scenario);render();focusTitle();}),button("Choose another scenario",()=>{home();focusTitle();}));}else{const g=el("div",undefined,"grid");n.choices.forEach((c,i)=>g.append(button(c.label,()=>{state=E.select(scenario,state,i);render();focusTitle();})));p.append(g);}return;}
 const p=panel(context.title+" · Communication Lab");p.append(el("h3",context.speaker),el("p",response,"reply"),el("p","Choose words, type your own message, or pause. No communication is graded."));
 const msg=el("p",tokens.join(" ")||"Your message is empty.","message");msg.setAttribute("aria-live","polite");p.append(msg);const board=el("div",undefined,"board");
 for(const word of words)board.append(button(word,()=>{try{tokens=E.compose(tokens,word);msg.textContent=tokens.join(" ");sync();}catch{announce("Message board is full. You can send, undo or clear.");}}));p.append(board);

@@ -1,3 +1,7 @@
+/**
+ * skillsound.js — Local optional synthesized activity cues. Stop pending sound on pause or screen changes; never require audio to complete an action.
+ * See docs/ARCHITECTURE.md and docs/MODULE_REFERENCE.md for ownership.
+ */
 (()=>{
 "use strict";
 // Optional local Web Audio cues. Generation ownership prevents delayed audio unlock from playing stale sounds.

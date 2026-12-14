@@ -1,3 +1,7 @@
+/**
+ * recorded-voice.js — Cancellable embedded authored media playback and voice diagnostic. Avoid stale callback ownership and keep private draft speech separate.
+ * See docs/ARCHITECTURE.md and docs/MODULE_REFERENCE.md for ownership.
+ */
 (() => {
   "use strict";
   // Original authored "Voice test." rendered locally with eSpeak; no engine bundled.
