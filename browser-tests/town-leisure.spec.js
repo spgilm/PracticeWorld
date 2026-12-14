@@ -1,6 +1,6 @@
 const {test,expect}=require("@playwright/test");
 test("adventure choices can change, pause and skip",async({page})=>{
- await page.goto("/");await page.getByRole("button",{name:"Plan a park picnic",exact:true}).click();
+ await page.goto("http://127.0.0.1:8000/");await page.getByRole("button",{name:"Plan a park picnic",exact:true}).click();
  await page.getByRole("button",{name:"Invite a friend",exact:true}).click();
  await expect(page.getByText("Your choice: Invite a friend")).toBeVisible();
  await page.getByRole("button",{name:"Change my choice",exact:true}).click();
@@ -14,7 +14,7 @@ test("adventure choices can change, pause and skip",async({page})=>{
  await expect(page.getByText(/Your adventure is finished/)).toBeVisible();
 });
 test("town café order preserves inventory on return and supports refusal",async({page})=>{
- await page.goto("/");await page.getByRole("button",{name:"Explore the student town",exact:true}).click();
+ await page.goto("http://127.0.0.1:8000/");await page.getByRole("button",{name:"Explore the student town",exact:true}).click();
  await page.getByRole("button",{name:"Go to Town square",exact:true}).click();
  await page.getByRole("button",{name:"Go to Café meeting area",exact:true}).click();
  await page.getByRole("button",{name:"Order at the café",exact:true}).click();
