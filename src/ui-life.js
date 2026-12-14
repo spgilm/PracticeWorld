@@ -4,7 +4,7 @@
 
 function renderLife(){
  const e=C.current(life),p=panel(life.role==="staff"?"Staff simulator":"Student life simulator");
- p.append(el("p",life.role==="staff"?"You are playing as a staff member.":"You are playing as the learner. You speak for yourself.","player-role"),el("p",e.setting,"muted"));if(life.contextId)p.append(guidance("Your room position and activity are retained during this conversation."));if(exploration)p.append(button("Return to exploration",()=>{stopSpeech();if(life.turn>0)exploration=X.remember(exploration,life);life=null;tokens=[];typed="";mode="explore";render();focusTitle();}));
+ p.append(el("p","You: "+L.playerRole(e)+" · "+e.name+": "+e.relation,"player-role"),el("p",e.setting,"muted"));if(life.contextId)p.append(guidance("Your room position and activity are retained during this conversation."));if(exploration)p.append(button("Return to exploration",()=>{stopSpeech();if(life.turn>0)exploration=X.remember(exploration,life);life=null;tokens=[];typed="";mode="explore";render();focusTitle();}));
  const scene=el("div",undefined,"life-scene avatar-conversation");
  const replay=()=>practiceAudio.readAuthored(life.reply,{character:e.name,tone:characterKit.tone(life)});
  const art=characterStage(e.name,life.pose,exploration?.location||e.place||life.place,replay);
