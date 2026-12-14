@@ -7,10 +7,13 @@ const places=[
 {id:"street",title:"Pack for a picnic",person:"Morgan",icon:"🌳",items:[["book","Book","📚",0],["water","Water","💧",0],["snack","Snack","🥪",0]],target:"Picnic bag"}];
 const phrases=["Help, please.","More time, please.","No, thank you.","I want to try myself."];
 function get(id){const d=places.find(x=>x.id===id);if(!d)throw Error("Unknown leisure activity");return d;}
-function start(id){get(id);return {id,held:null,placed:[],level:"guided",stage:"choose",table:"counter",served:[],paused:false,notice:"Choose something to explore."};}
+function start(id){get(id);return {id,held:null,placed:[],level:"guided",stage:"choose",table:"counter",arrival:"entrance",seatChoice:"window",served:[],paused:false,notice:"Choose something to explore."};}
 function cost(s){return get(s.id).items.filter(i=>s.placed.includes(i[0])).reduce((n,i)=>n+i[3],0);}
 function transition(s,a){const d=get(s.id);if(a.type==="pause")return {...s,paused:true};if(a.type==="resume")return {...s,paused:false};if(s.paused)return s;
 const result=(notice,changes={})=>({...s,...changes,notice});
+if(a.type==="browseMenu"){if(s.id!=="cafe"||s.stage!=="choose")return s;return result("Take your time looking at the menu.",{arrival:"menu"});}
+if(a.type==="approachCounter"){if(s.id!=="cafe"||s.stage!=="choose")return s;return result("Morgan: What would you like to order?",{arrival:"counter"});}
+if(a.type==="seatChoice"){if(s.id!=="cafe"||s.stage!=="done"||s.table!=="seated")return s;if(!["window","quiet"].includes(a.id))throw Error("Unknown table");return result(a.id==="quiet"?"You chose a quieter table.":"You chose a window table.",{seatChoice:a.id});}
 if(["seat","serve","finishMeal","leaveTable"].includes(a.type)){
  if(s.id!=="cafe"||s.stage!=="done")return s;
  if(a.type==="seat")return result("Choose what to do at your table.",{table:"seated"});
@@ -21,7 +24,7 @@ if(["seat","serve","finishMeal","leaveTable"].includes(a.type)){
 if(a.type==="level"){if(!["guided","independent"].includes(a.level))throw Error("Unknown support level");return result("Support level changed.",{level:a.level});}
 if(a.type==="communicate"){if(!phrases.includes(a.value))throw Error("Unknown phrase");return result(a.value==="Help, please."?"Choose an item, then place it in "+d.target+".":a.value==="I want to try myself."?"You can try on your own.": "Of course. You can return whenever you choose.",{paused:["More time, please.","No, thank you."].includes(a.value)});}
 if(a.type==="reset")return {...start(s.id),level:s.level};
-if(a.type==="back")return result("You can change your choices.",{stage:"choose"});
+if(a.type==="back")return result("You can change your choices.",{stage:"choose",table:"counter",served:[]});
 if(a.type==="review"){if(s.held)return result("Place or return the item first.");if(s.stage!=="choose")return s;return result("Review your choices. Continue only if you want.",{stage:"review"});}
 if(a.type==="confirm"){if(s.stage!=="review")return s;return result(d.budget!==undefined?"Practice purchase complete. "+(d.budget-cost(s))+" practice dollars remain.":"Your choices are ready. You can change them anytime.",{stage:"done"});}
 if(s.stage!=="choose")return s;
