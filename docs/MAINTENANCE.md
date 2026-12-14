@@ -22,3 +22,5 @@ No paid services, manual deploy, account changes, personal data, or clinical cer
 ## Renderer extraction and CSS navigation
 
 Move complete function declarations into a dedicated classic script, register it after its domain and before app.js, retain shell state ownership, and do not add top-level initialization. Check every existing accessible name and historical action. The current stylesheet contents map is the navigation index; preserve rule order, specificity and media conditions. A future physical CSS split needs equivalent cascade, build/hosting changes and browser evidence, not merely prettier file boundaries. Keep typed JSDoc for domain inputs/results, renderer side effects, storage and private speech; do not add comments that claim behavior not implemented.
+
+Keep lifecycle operations in session.js and renderer definitions in their feature files. Do not introduce a parallel session store or reorder reset operations without explicit migration tests. For component navigation use STYLE_GUIDE.md; keep the stylesheet's cascade intact. Profile repeated cycles and post-GC snapshots before optimizing based on measured data.

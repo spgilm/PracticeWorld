@@ -115,3 +115,8 @@ Every production source file is listed below by ownership. Domain and UI contrac
 ### Example: authored dialogue
 
 A learner graph fixes the player and partner roles. The current node supplies the partner's speech; each selected edge supplies player words and a new node. The UI displays the prior selected words and the new partner line, then presents only the current choices. Pause/exit are separate actions; private speech remains in memory. The broader life/context engines use seeded events and authored follow-up branches, not a general chatbot.
+
+## Legacy and lifecycle extraction
+
+- [session.js](../src/session.js): explicit reset and pause commands, shell-owned bindings, preserved initialization and speech cancellation order.
+- [ui-legacy.js](../src/ui-legacy.js): authored DSP Academy choices and optional reflection; Communication Lab transient tokens/typed message, local speech and pause. No persistence.

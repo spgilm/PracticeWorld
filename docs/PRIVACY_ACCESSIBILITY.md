@@ -27,3 +27,5 @@ Browser tests and axe checks are regression evidence, not proof of WCAG complian
 ## Refactor boundary
 
 Shared AAC rendering is now in ui-aac.js, but drafts and vocabulary remain session-local. The extracted renderer does not add persistence, network requests or speech routes. The synthetic performance test uses authored fictional choices, not participant data. Shared focus recovery does not infer intent or alter gameplay state.
+
+Session extraction retains the existing explicit reset and pause policy; no new state storage or message retention is introduced. The repeated profile uses only fixed authored choices and synthetic browser counters, not personal records or real participant telemetry.

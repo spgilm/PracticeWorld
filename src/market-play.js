@@ -20,6 +20,10 @@
   const historyLimit = 8;
 
   /** Create independent, empty session state. No stock or personal data persists. */
+  /**
+   * Create independent empty market state.
+   * @returns {object} Empty basket, inventory, picnic and companion state.
+   */
   function start() {
     return {
       basket: [], pantry: [], picnic: [], served: [],
@@ -29,17 +33,34 @@
   }
 
   /** Sum each item's authored price, including duplicates. */
+  /**
+   * Sum the authored price of all basket items.
+   * @param {object} s Current market state.
+   * @returns {number} Fictional integer total.
+   */
   function total(s) {
     return s.basket.reduce((n, id) => n + goods.find(g => g[0] === id)[2], 0);
   }
 
   /** Remove exactly one unit without mutating or reordering the source array. */
+  /**
+   * Remove exactly one matching item.
+   * @param {string[]} list Source item identifiers.
+   * @param {string} id Item to remove.
+   * @returns {string[]} List without the first matching unit; original if absent.
+   */
   function without(list, id) {
     const i = list.indexOf(id);
     return i < 0 ? list : [...list.slice(0, i), ...list.slice(i + 1)];
   }
 
   /** Apply one action. A paused session does not accept inventory or pet changes. */
+  /**
+   * Apply one validated market or companion action.
+   * @param {object} s Current market state.
+   * @param {object} a Authored action, including optional item identifier.
+   * @returns {object} Next state or unchanged state when blocked.
+   */
   function transition(s, a) {
     if (a.type === "pause") return { ...s, paused: true };
     if (a.type === "resume") return { ...s, paused: false };
@@ -97,6 +118,13 @@
   /**
    * Complete one fictional purchase using the injected shared-wallet function.
    * Failure retains goods and wallet. Acceptance clears the basket once, preventing repeat debit.
+   */
+  /**
+   * Validate review, funds and capacity before transferring purchased stock.
+   * @param {object} s Current market state.
+   * @param {object} world Shared personal world.
+   * @param {function(object,string,number):object} purchase Authoritative wallet debit function.
+   * @returns {{state:object,world:object,accepted:boolean}} Paired market/world outcome; commit together.
    */
   function checkout(s, world, purchase) {
     if (s.paused || !s.review || !s.basket.length) return { state: s, world, accepted: false };
