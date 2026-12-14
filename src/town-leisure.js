@@ -7,10 +7,17 @@ const places=[
 {id:"street",title:"Pack for a picnic",person:"Morgan",icon:"🌳",items:[["book","Book","📚",0],["water","Water","💧",0],["snack","Snack","🥪",0]],target:"Picnic bag"}];
 const phrases=["Help, please.","More time, please.","No, thank you.","I want to try myself."];
 function get(id){const d=places.find(x=>x.id===id);if(!d)throw Error("Unknown leisure activity");return d;}
-function start(id){get(id);return {id,held:null,placed:[],level:"guided",stage:"choose",paused:false,notice:"Choose something to explore."};}
+function start(id){get(id);return {id,held:null,placed:[],level:"guided",stage:"choose",table:"counter",served:[],paused:false,notice:"Choose something to explore."};}
 function cost(s){return get(s.id).items.filter(i=>s.placed.includes(i[0])).reduce((n,i)=>n+i[3],0);}
 function transition(s,a){const d=get(s.id);if(a.type==="pause")return {...s,paused:true};if(a.type==="resume")return {...s,paused:false};if(s.paused)return s;
 const result=(notice,changes={})=>({...s,...changes,notice});
+if(["seat","serve","finishMeal","leaveTable"].includes(a.type)){
+ if(s.id!=="cafe"||s.stage!=="done")return s;
+ if(a.type==="seat")return result("Choose what to do at your table.",{table:"seated"});
+ if(a.type==="serve"){if(s.table!=="seated"||!s.placed.includes(a.id)||s.served.includes(a.id))return s;return result("Your "+d.items.find(i=>i[0]===a.id)[1].toLowerCase()+" is on the table.",{served:[...s.served,a.id]});}
+ if(a.type==="finishMeal"){if(s.table!=="seated")return s;return result("You can stay, leave, or order something else.",{table:"finished"});}
+ return result("You left the table. You can return or explore.",{table:"counter"});
+}
 if(a.type==="level"){if(!["guided","independent"].includes(a.level))throw Error("Unknown support level");return result("Support level changed.",{level:a.level});}
 if(a.type==="communicate"){if(!phrases.includes(a.value))throw Error("Unknown phrase");return result(a.value==="Help, please."?"Choose an item, then place it in "+d.target+".":a.value==="I want to try myself."?"You can try on your own.": "Of course. You can return whenever you choose.",{paused:["More time, please.","No, thank you."].includes(a.value)});}
 if(a.type==="reset")return {...start(s.id),level:s.level};
