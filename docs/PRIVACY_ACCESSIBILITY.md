@@ -31,3 +31,5 @@ All practice is voluntary and ungraded. Refusal, withdrawal, breaks and communic
 The recorded voice diagnostic plays only a fixed embedded authored sample; it never consumes participant text and does not contact a media service. The system-default retry applies only to authored speech after opt-in, including when an enumerated local voice fails. It must not be used for private drafts.
 
 The bundled character bank contains 154 pre-generated original authored lines. Selection requires an exact authored character and text key. Participant typed/AAC input is never used to generate or select a recording through the private speech path. No participant recording, third-party TTS request or user data is sent by the bank.
+
+The bank expansion to 197 lines uses fictional domain transitions only. No participant drafts or stored messages are used to generate clips. The research Flite build is excluded from the deployed site; the prototype worker accepts bounded fictional English test text and can be terminated on cancellation.

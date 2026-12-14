@@ -1,0 +1,14 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PracticeWorld local voice research</title><h1>Local voice research prototype</h1><p>Not a production feature. Use fictional test sentences only.</p><label for="line">English text</label><textarea id="line" maxlength="600">The blue mug is beside the window.</textarea><button id="generate">Generate local audio</button><button id="stop">Stop</button><p id="status" role="status"></p><audio id="audio" controls></audio><script type="module">
+import {localVoice,waveBlob} from "./local-voice-client.mjs";
+const engine=localVoice(),audio=document.getElementById("audio"),status=document.getElementById("status");
+let url=null,generation=0;
+function clearAudio(){audio.pause();audio.removeAttribute("src");audio.load();if(url)URL.revokeObjectURL(url);url=null;}
+document.getElementById("generate").onclick=async()=>{
+ const own=++generation;clearAudio();status.textContent="Generating locally";
+ try{const result=await engine.synthesize(document.getElementById("line").value);if(own!==generation)return;
+ url=URL.createObjectURL(waveBlob(result.pcm,result.rate));audio.src=url;status.textContent="Audio generated. Press play.";
+ }catch{if(own===generation)status.textContent="Local voice unavailable.";}
+};
+document.getElementById("stop").onclick=()=>{generation++;engine.stop();clearAudio();status.textContent="Stopped";};
+window.addEventListener("pagehide",()=>{generation++;engine.stop();clearAudio();});
+</script></html>

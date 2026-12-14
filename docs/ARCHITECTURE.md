@@ -128,3 +128,5 @@ Explicitly opted-in authored speech can retry one failed or stalled local uttera
 
 ## Independent voice research
 See [VOICE_ENGINE_RESEARCH.md](VOICE_ENGINE_RESEARCH.md). The source-only Flite experiment is deliberately excluded from dist until license and runtime checks succeed. Existing audio routing is unchanged by the experiment.
+
+Four supplemental immutable shards contain 43 additional lines. The eight original shards and original generation provenance remain unchanged. Lookup uses the combined finite set (197 keys). Generator extension mode subtracts exactly the original shard keys, independent of the current expanded bank. Research worker isolation and WAV conversion are separate from production.
