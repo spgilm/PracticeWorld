@@ -12,7 +12,7 @@ native input -> feature UI -> domain transition -> committed session state
 ```
 
 ## Ownership
-- app.js owns the shell, screen lifecycle, mode dispatch, shared session variables, AAC, home/reset and navigation. Some earlier activity renderers remain here; extract only with a verified script-order and state contract.
+- app.js owns the shell, screen lifecycle, mode dispatch, shared session variables, AAC, home/reset and navigation. Adventure, leisure, personal venue and shared AAC renderers now live in dedicated deferred scripts. Legacy DSP/Communication Lab rendering and shared state remain in the shell. Extract further only with a verified script-order and state contract.
 - ui-*.js files render feature screens and connect native controls to domain actions; they must not invent state changes outside the authoritative model.
 - Pure domain modules own validation, action transitions and deterministic fictional state. An invalid or blocked transition returns unchanged state or an explicit notice according to the existing contract.
 - Shared art is locally authored SVG; accessible names come from native controls, not decorative drawings. CSS maintains theme, responsive geometry and accessibility overrides.
@@ -42,3 +42,9 @@ scripts/build.js copies index.html, style.css and sorted src JavaScript into dis
 
 ## Further reading
 [Complete module reference](MODULE_REFERENCE.md), [maintenance](MAINTENANCE.md), [historical architecture and prior evidence](archive/pre-maintenance/ARCHITECTURE.md).
+
+## Refactor boundary (maintenance pass 2)
+
+`ui-adventure.js`, `ui-leisure.js`, `ui-personal.js` and `ui-aac.js` are definitions-only classic scripts loaded before `app.js`. They intentionally reference shell-owned bindings at call time; no feature initializes or renders before shell startup. `ui-utils.js` also provides `authoredLineButton` (fixed authored speech only) and `restoreFeatureActionFocus` (native focus recovery by authored data attribute). The new focus helper is used by snack and market play, with title fallback preserved. No domain transition was moved into a rendering helper.
+
+CSS stays a single runtime stylesheet: 32 numbered sections and a contents map preserve the exact non-comment selector/declaration sequence, avoiding extra requests or altered cascade precedence. The manifest grows from 63 to 67 assets because the four new renderer scripts are now independently served and hashed.

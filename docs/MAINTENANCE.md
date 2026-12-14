@@ -18,3 +18,7 @@ Optimize only measurable or structurally evident redundancy; do not claim latenc
 Update the user guide for changed interactions, architecture/module reference for changed ownership, privacy for data lifecycle, testing for new verification and checkpoint for exact results. Keep old evidence in archives; never replace it with unverified counts. Run source syntax, unit, browser, deterministic build and public asset checks. Verify current Render revision separately. If any check is incomplete, state that clearly.
 
 No paid services, manual deploy, account changes, personal data, or clinical certification claims without separate authorization. No real participant testing is implied by CI.
+
+## Renderer extraction and CSS navigation
+
+Move complete function declarations into a dedicated classic script, register it after its domain and before app.js, retain shell state ownership, and do not add top-level initialization. Check every existing accessible name and historical action. The current stylesheet contents map is the navigation index; preserve rule order, specificity and media conditions. A future physical CSS split needs equivalent cascade, build/hosting changes and browser evidence, not merely prettier file boundaries. Keep typed JSDoc for domain inputs/results, renderer side effects, storage and private speech; do not add comments that claim behavior not implemented.

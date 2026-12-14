@@ -13,3 +13,5 @@ The full earlier history and checkpoint logs are preserved verbatim in [archive/
 - December 14 maintenance: current documentation separated from archival material, with explicit module ownership and release evidence. See [CHECKPOINT](CHECKPOINT.md) for precise verified state.
 
 This narrative is a summary, not a replacement for exact CI logs. No actual participant usability validation is claimed.
+
+- Maintenance pass 2: extracted four renderer modules, consolidated authored-audio and redraw-focus helpers, numbered stylesheet sections without altering CSS rules, expanded function contracts and added script-order, ownership and synthetic browser profiling checks. See the current checkpoint for exact evidence.

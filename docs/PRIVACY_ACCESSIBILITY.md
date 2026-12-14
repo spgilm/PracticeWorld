@@ -23,3 +23,7 @@ No mandatory completion, timed pet care, punishment, compliance rewards or real 
 Browser tests and axe checks are regression evidence, not proof of WCAG compliance or actual usability with people with IDD. Conduct voluntary participant and assistive technology testing before adoption. No simulation controls real food, heat, medicine, vehicles or equipment. Not clinical guidance, employment assessment, a certified AAC tool or emergency support.
 
 [Historical details](archive/pre-maintenance/PRIVACY_ACCESSIBILITY.md) preserve previous audio and data-handling notes.
+
+## Refactor boundary
+
+Shared AAC rendering is now in ui-aac.js, but drafts and vocabulary remain session-local. The extracted renderer does not add persistence, network requests or speech routes. The synthetic performance test uses authored fictional choices, not participant data. Shared focus recovery does not infer intent or alter gameplay state.

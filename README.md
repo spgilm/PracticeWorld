@@ -28,3 +28,5 @@ All money, purchases, equipment, people and food are fictional. Activities have 
 ## Development
 See [architecture](docs/ARCHITECTURE.md), [module reference](docs/MODULE_REFERENCE.md), [maintenance guide](docs/MAINTENANCE.md), [privacy and accessibility](docs/PRIVACY_ACCESSIBILITY.md), [checkpoint](docs/CHECKPOINT.md) and [history](docs/HISTORY.md).
 Prototype only: not a validated clinical or AAC replacement, not a claim of WCAG conformance or independent IDD usability. Real participant and assistive-device testing is required. [MIT license](LICENSE); recorded-audio provenance is documented separately.
+
+Maintenance notes: feature renderers are separately organized; the current runtime manifest contains 67 assets. See the module reference and testing guide for source ownership and measured profiling methodology.

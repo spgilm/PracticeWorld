@@ -29,3 +29,7 @@ See [CHECKPOINT](CHECKPOINT.md) for exact revision and counts. Distinguish autho
 Measure output equivalence and actual resource use before making speed claims. Historical visibility snapshot benchmark: 748 to 113 computed-style calls for one 158-element traversal (see archive); not a whole-game benchmark. Prefer bounded data, one synchronous traversal cache, and avoiding redundant file reads. Do not remove accessibility checks for speed.
 
 [Historical testing evidence](archive/pre-maintenance/TESTING.md).
+
+## Maintenance regression and profiling
+
+`tests/maintenance-structure.test.js` asserts that every runtime JavaScript file loads exactly once, `app.js` initializes last, extracted renderers are uniquely owned and their domain scripts precede them, and stylesheet section numbering is contiguous. `browser-tests/maintenance-profile.spec.js` records `PW_PROFILE` JSON for eight representative synchronous click-to-DOM operations at 390×844 with reduced motion enabled. It asserts behavior and narrow layout, not an arbitrary elapsed-time limit. These are synthetic single-session timings; they exclude paint, physical audio, assistive technology and real participant interaction. Compare repeated runs in the same environment before claiming a speed improvement. The expanded manifest now expects 67 assets.

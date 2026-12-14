@@ -4,8 +4,8 @@ Every production source file is listed below by ownership. Domain and UI contrac
 
 ## Shell and shared UI
 
-- [app.js](../src/app.js) — Owns global session variables, shell DOM helpers, home/reset, mode dispatch, AAC panel, venue return and legacy personal/adventure/leisure renderers.
-- [ui-utils.js](../src/ui-utils.js) — Pure scan next-control selection, message command enabled state and per-traversal visibility caching.
+- [app.js](../src/app.js) — Owns global session variables, shell DOM helpers, home/reset, mode dispatch, venue return and legacy DSP/Communication Lab rendering.
+- [ui-utils.js](../src/ui-utils.js) — Pure scan next-control selection, message command enabled state and per-traversal visibility caching; browser-only authored speech button and action-focus recovery helpers.
 - [visual.js](../src/visual.js) — Shared authored illustrations and action decoration; accessible names remain native text.
 - [ui-cartoon.js](../src/ui-cartoon.js) — Cartoon stickers, Morgan portrait, scenic welcome and visual tiles.
 - [ui-character.js](../src/ui-character.js) — Shared character illustration, player appearance projection, repair controls and location preview.
@@ -68,6 +68,13 @@ Every production source file is listed below by ownership. Domain and UI contrac
 - [skillsound.js](../src/skillsound.js) — Optional local activity sounds and cancellation.
 - [dialogue-bank.js](../src/dialogue-bank.js) — Exact authored character/text recording lookup.
 - [recorded-voice.js](../src/recorded-voice.js) — Cancellable recorded media playback and fixed-sample diagnostic.
+
+## Extracted feature renderers
+
+- [ui-adventure.js](../src/ui-adventure.js) — current authored adventure step, response selection, optional feedback and pause/exit; reads shell adventure state.
+- [ui-leisure.js](../src/ui-leisure.js) — cached venue entry, object selection and placement, purchase review, shared-wallet debit and optional dining.
+- [ui-personal.js](../src/ui-personal.js) — apartment, garden, bowling, creative studio, pet lounge, events and memories; shared personal state and optional visual effects.
+- [ui-aac.js](../src/ui-aac.js) — install, reset and render shared AAC outside replaceable screen; temporary word composition, local speech, voluntary break and close.
 
 ## Generated recordings
 - [src/dialogue-clips-0.js](../src/dialogue-clips-0.js) — generated authored recording shard; preserve exact bytes.
