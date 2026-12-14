@@ -4,7 +4,10 @@
  */
 "use strict";
 
-/** Present one authored situation, its choices and optional feedback at a time. */
+/**
+ * Render the current authored adventure situation and available choices.
+ * @returns {void} Replaces panel and binds transition handlers; does not choose for the player.
+ */
 function renderAdventure(){
  const d=adventureKit.get(adventure.id),p=panel(d.title);
  const act=(type,index)=>{adventure=adventureKit.transition(adventure,{type,index});render();focusTitle();};

@@ -4,7 +4,11 @@
  */
 "use strict";
 // Touchable illustrated ingredients and a visible, evolving plate.
-/** Build decorative SVG from fixed authored food identifiers, never user strings. */
+/**
+ * Draw an authored food or drink illustration.
+ * @param {string} id Fixed ingredient/drink identifier.
+ * @returns {SVGElement} Decorative art, not a control.
+ */
 function foodArt(id){
  const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");svg.setAttribute("viewBox","0 0 150 90");svg.setAttribute("aria-hidden","true");svg.classList.add("food-art");
  const art={
@@ -19,13 +23,19 @@ function foodArt(id){
  svg.innerHTML=art[id]||"";return svg;
 }
 let cafeGame=cafePlay.start(),cafeOrigin="home";
-/** Open the snack sandbox without clearing its current creation. */
+/**
+ * Open the snack sandbox without resetting its state.
+ * @returns {void} Captures originating mode, changes mode, renders and restores focus.
+ */
 function openCafePlay(){cafeOrigin=mode;mode="cafe-play";render();focusTitle();}
-/** Project plate, drinks and recent creations, then bind native actions and restore focus. */
+/**
+ * Render the current plate and collections with native actions.
+ * @returns {void} Replaces the panel and binds controls; transitions run only on activation.
+ */
 function renderCafePlay(){
  const p=panel("Make a café snack");p.classList.add("cafe-play");
  const leave=()=>{cafeGame=cafePlay.transition(cafeGame,{type:"resume"});mode=cafeOrigin;render();focusTitle();};
- const act=(type,extra={})=>{const before=document.activeElement?.getAttribute("data-cafe-action");cafeGame=cafePlay.transition(cafeGame,{type,...extra});render();const next=[...screen.querySelectorAll("[data-cafe-action]")].find(b=>b.dataset.cafeAction===before&&!b.disabled);if(next)next.focus();else focusTitle();if(type==="add"&&!reduceMotion&&!matchMedia("(prefers-reduced-motion: reduce)").matches){const layer=screen.querySelector(".cafe-stack .food-art:last-child");layer?.animate([{transform:"translate(-50%,-35px)",opacity:.45},{transform:"translate(-50%,0)",opacity:1}],{duration:280,easing:"ease-out"});}};
+ const act=(type,extra={})=>{const before=document.activeElement?.getAttribute("data-cafe-action");cafeGame=cafePlay.transition(cafeGame,{type,...extra});render();restoreFeatureActionFocus(screen,"[data-cafe-action]","cafeAction",before,focusTitle);if(type==="add"&&!reduceMotion&&!matchMedia("(prefers-reduced-motion: reduce)").matches){const layer=screen.querySelector(".cafe-stack .food-art:last-child");layer?.animate([{transform:"translate(-50%,-35px)",opacity:.45},{transform:"translate(-50%,0)",opacity:1}],{duration:280,easing:"ease-out"});}};
  if(cafeGame.paused){p.append(el("p","Your snack is waiting for you."),button("Keep playing",()=>act("resume"),"primary"),button("Leave café",leave));return;}
  const welcome=el("div",undefined,"cafe-play-welcome");welcome.append(worldMorgan(),el("p","Morgan: Make any snack you like! Tap ingredients to stack them on your plate. You can try different combinations."));p.append(welcome);
  const scene=el("div",undefined,"cafe-counter"),plate=el("div",undefined,"cafe-plate");
@@ -48,7 +58,12 @@ function renderCafePlay(){
  cafeGame.served.forEach((item,index)=>{const card=el("div",undefined,"cafe-serving");const art=el("div",undefined,"cafe-serving-art");for(const id of [...item.layers,...(item.drink?[item.drink]:[])])art.append(foodArt(id));card.append(art,el("p",[...item.layers,...(item.drink?[item.drink]:[])].join(", ")),button("Remove snack "+(index+1),()=>act("removeServing",{index})));collection.append(card);});p.append(collection);
  p.append(...manualScanControls(p),button("Take a break",()=>act("pause")),button("Leave café",leave),guidance("Free play. No score or recipe to get right."));
 }
-/** Project the plant growth stage into a decorative drawing; growth itself belongs to personal-world. */
+/**
+ * Draw the current garden growth stage.
+ * @param {string} id Authored crop ID.
+ * @param {number|undefined} stage Undefined for empty pot; 0–2 for growth.
+ * @returns {SVGElement} Decorative plant artwork.
+ */
 function gardenPlantArt(id,stage){
  const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");svg.setAttribute("viewBox","0 0 140 130");svg.setAttribute("aria-hidden","true");svg.classList.add("garden-plant-art");
  const flower={basil:"#92bd60",sunflower:"#ffd356",tomato:"#ef7469",mint:"#8fd3aa",lavender:"#b99ae3"}[id];

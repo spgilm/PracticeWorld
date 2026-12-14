@@ -10,7 +10,10 @@
  * @returns {void} Updates leisure and mode, then renders and restores focus.
  */
 function openLeisure(id){leisure=leisureCache[id]||townLeisure.start(id);mode="leisure";render();focusTitle();}
-/** Render the earlier hands-on purchase/activity flow; debit the shared wallet only after explicit confirmation. */
+/**
+ * Render current hands-on venue activity and optional dining.
+ * @returns {void} Replaces panel; bound confirm action may debit shared wallet after review.
+ */
 function renderLeisure(){
  const d=townLeisure.get(leisure.id),p=panel(d.title);
  const act=(type,extra={})=>{

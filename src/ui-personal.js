@@ -10,7 +10,10 @@
  * @returns {void} Changes personalRoom/mode, clears the room-local draft and renders.
  */
 function openPersonal(id){personalRoom=id;personalPaused=false;personalDraft=[];mode="personal";render();focusTitle();}
-/** Project apartment, garden, bowling and creative collections from personal-world state. */
+/**
+ * Render the selected personal venue and its native controls.
+ * @returns {void} Replaces panel; bound actions update the shared world and optional visual effects.
+ */
 function renderPersonal(){
  const titles={apartment:"My apartment",garden:"Community garden",bowling:"Bowling lounge",studio:"Creative studio",pets:"Pet lounge",festival:"Community events",album:"Adventure album"},p=panel(titles[personalRoom]);
  const back=()=>{personalPaused=false;personalDraft=[];returnFromVenue();};

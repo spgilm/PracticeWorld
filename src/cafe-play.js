@@ -6,9 +6,18 @@
 // Free-play café: fictional food only; no real appliance or food safety claims.
 const ingredients=[["bread","Bread"],["cheese","Cheese"],["lettuce","Lettuce"],["tomato","Tomato"],["cucumber","Cucumber"]];
 const drinks=[["water","Water"],["tea","Tea"],["juice","Juice"]];
-/** Initialize an empty plate and bounded serving history. */
+/**
+ * Initialize a fresh snack session.
+ * @returns {object} Empty layers, drink, serving history and pause flag.
+ */
 function start(){return {layers:[],drink:null,served:[],paused:false};}
-/** Apply a single free-play action; pause gates changes, and serving copies the creation before clearing the plate. */
+/**
+ * Apply a fictional snack action; no shared wallet or pantry effects.
+ * @param {object} s Current snack state.
+ * @param {{type:string,id?:string,index?:number}} a Authored action and optional item/index.
+ * @returns {object} New state, or the original state when blocked.
+ * @throws {Error} Unknown action or ingredient/drink.
+ */
 function transition(s,a){
  if(a.type==="pause")return {...s,paused:true};
  if(a.type==="resume")return {...s,paused:false};

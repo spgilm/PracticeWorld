@@ -69,3 +69,20 @@ function authoredLineButton(label, value) {
   control.dataset.explicitAudio = "true";
   return control;
 }
+
+/**
+ * Restore an equivalent enabled control after a feature redraw.
+ * @param {HTMLElement} root Current rendered screen.
+ * @param {string} selector Fixed authored data-attribute selector.
+ * @param {string} datasetKey Corresponding DOM dataset property.
+ * @param {string|null|undefined} previous Action identity captured before redraw.
+ * @param {function():void} fallback Focus the title if the action is no longer available.
+ * @returns {void} Moves focus only; does not commit gameplay state.
+ */
+function restoreFeatureActionFocus(root, selector, datasetKey, previous, fallback) {
+  const next = [...root.querySelectorAll(selector)].find(control =>
+    control.dataset[datasetKey] === previous && !control.disabled
+  );
+  if (next) next.focus();
+  else fallback();
+}

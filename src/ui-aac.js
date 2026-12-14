@@ -14,9 +14,15 @@ function installSharedAAC(){
  const toggle=button("Open communication tools",()=>{root.hidden=!root.hidden;toggle.setAttribute("aria-expanded",String(!root.hidden));if(!root.hidden){refreshSharedAAC();root.querySelector("h2").focus();}else{stopSpeech();toggle.focus();}});
  toggle.id="shared-aac-toggle";toggle.dataset.secondaryScan="true";toggle.setAttribute("aria-controls",root.id);toggle.setAttribute("aria-expanded","false");nav.append(toggle);nav.after(root);
 }
-/** Close and clear the shared AAC UI when starting a new session. */
+/**
+ * Close and clear the shared AAC DOM on session reset.
+ * @returns {void} Hides panel and resets toggle expanded state.
+ */
 function resetSharedAAC(){const root=document.getElementById("shared-aac");if(root){root.hidden=true;root.replaceChildren();document.getElementById("shared-aac-toggle").setAttribute("aria-expanded","false");}}
-/** Build categorized AAC tiles and keep the transient message separate from game state. */
+/**
+ * Render the communication board using the current transient draft and vocabulary.
+ * @returns {void} Rebuilds board and binds composition, local speech, break and close actions; does not persist messages.
+ */
 function refreshSharedAAC(){
  const root=document.getElementById("shared-aac");root.replaceChildren();const h=el("h2","Communication tools");h.tabIndex=-1;root.append(h);
  const msg=el("p",sharedDraft.join(" ")||"Your message is empty.","world-message");msg.setAttribute("aria-live","polite");root.append(el("h3","My message"),msg);

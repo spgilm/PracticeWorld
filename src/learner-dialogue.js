@@ -33,9 +33,30 @@ const scenes={
  done:{line:"Sounds good! We can change our plans whenever you want.",choices:[["Thanks, Morgan.","bye"],["I changed my mind.","declined"]]},
  bye:{line:"See you around!",choices:[]}}}
 };
+/**
+ * Retrieve an authored role-stable dialogue graph.
+ * @param {string} id Scene ID.
+ * @returns {object} Graph definition; treat as read-only.
+ */
 function scene(id){if(!Object.hasOwn(scenes,id))throw Error("Unknown conversation");return scenes[id];}
+/**
+ * Start one dialogue at its opening node.
+ * @param {string} id Scene ID.
+ * @returns {object} Independent dialogue state.
+ */
 function start(id){const d=scene(id);return {id,node:d.start,paused:false,lastChoice:null};}
+/**
+ * Resolve the current other-character utterance and player choices.
+ * @param {object} s Dialogue state.
+ * @returns {object} Authored node; treat as read-only.
+ */
 function current(s){const n=scene(s.id).nodes[s.node];if(!n)throw Error("Unknown conversation node");return n;}
+/**
+ * Apply one selected reply or a voluntary pause/resume.
+ * @param {object} s Current dialogue state.
+ * @param {{type:string,index?:number}} a Action with optional reply index.
+ * @returns {object} Next dialogue state; same scene and roles.
+ */
 function transition(s,a){if(a.type==="pause")return {...s,paused:true};if(a.type==="resume")return {...s,paused:false};if(s.paused)return s;if(a.type!=="choose"||!Number.isInteger(a.index))throw Error("Unknown action");const choice=current(s).choices[a.index];if(!choice)throw Error("Unknown choice");return {...s,node:choice[1],lastChoice:choice[0]};}
 const api={scenes,scene,start,current,transition};if(typeof module!=="undefined")module.exports=api;else globalThis.learnerDialogue=api;
 })();

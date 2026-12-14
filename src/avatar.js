@@ -15,19 +15,51 @@ const options={
  accessory:[["none","None"],["hat","Hat"],["scarf","Scarf"],["bag","Bag"],["headphones","Headphones"]]
 };
 const defaults=Object.freeze({skin:"tan",hair:"dark",style:"short",eyes:"brown",glasses:"none",facial:"none",outfit:"teal",accessory:"none"});
-/** Create independent default appearance state. */
+/**
+ * Create an independent default appearance.
+ * @returns {object} Fresh allowlisted appearance.
+ */
 function start(){return {...defaults};}
-/** Validate a single category choice and return a new appearance object. */
+/**
+ * Validate and apply one appearance option.
+ * @param {object} s Current appearance.
+ * @param {string} key Authored category.
+ * @param {string} value Authored option ID.
+ * @returns {object} New appearance; input is unchanged.
+ * @throws {Error} Unknown category or option.
+ */
 function update(s,key,value){if(!Object.hasOwn(options,key)||!options[key].some(o=>o[0]===value))throw Error("Unknown appearance choice");return {...s,[key]:value};}
-/** Copy only allowlisted option values; ignore unknown properties and malformed saved records. */
+/**
+ * Copy only supported appearance fields.
+ * @param {*} value Untrusted saved or draft value.
+ * @returns {object} Complete safe appearance with defaults for invalid fields.
+ */
 function sanitize(value){const s=start();if(!value||typeof value!=="object"||Array.isArray(value))return s;for(const key of Object.keys(options))if(Object.hasOwn(value,key)&&options[key].some(o=>o[0]===value[key]))s[key]=value[key];return s;}
-/** Resolve the authored color associated with a selected option. */
+/**
+ * Resolve an authored color swatch.
+ * @param {object} s Current appearance.
+ * @param {string} key Color-bearing category.
+ * @returns {string|undefined} Authored CSS color.
+ */
 function color(s,key){return options[key]?.find(o=>o[0]===s[key])?.[2];}
-/** Read optional browser-local appearance; invalid or blocked storage falls back to defaults. */
+/**
+ * Read optional saved appearance.
+ * @param {Storage} storage Browser-local storage interface.
+ * @returns {object} Sanitized appearance or defaults.
+ */
 function load(storage){try{return sanitize(JSON.parse(storage.getItem("practiceworld.avatar.v1")));}catch{return start();}}
-/** Persist sanitized appearance only on explicit request. */
+/**
+ * Save allowlisted appearance on explicit request.
+ * @param {Storage} storage Browser-local storage interface.
+ * @param {object} s Appearance to sanitize and write.
+ * @returns {void} Writes only the avatar key.
+ */
 function save(storage,s){storage.setItem("practiceworld.avatar.v1",JSON.stringify(sanitize(s)));}
-/** Remove only the avatar storage key. */
+/**
+ * Forget saved appearance.
+ * @param {Storage} storage Browser-local storage interface.
+ * @returns {void} Removes only the avatar key.
+ */
 function forget(storage){storage.removeItem("practiceworld.avatar.v1");}
 const api={options,start,update,sanitize,color,load,save,forget};if(typeof module!=="undefined")module.exports=api;else globalThis.avatarKit=api;
 })();

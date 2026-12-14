@@ -4,13 +4,20 @@
  */
 "use strict";
 let marketGame=marketPlay.start(),marketRoom="shop",marketOrigin="learner-hub";
-/** Capture the caller for predictable return navigation and synchronize shared pet identity when entering companion play. */
+/**
+ * Open a connected room and remember the originating mode.
+ * @param {string} [room=shop] Shop, pantry, picnic or pet.
+ * @returns {void} Synchronizes companion state when applicable, changes mode and renders.
+ */
 function openMarketPlay(room="shop"){marketOrigin=mode;marketRoom=room;if(room==="pet"){marketGame={...marketGame,pet:personal.pet,petPose:personal.petAction||"rest",petToy:null};}mode="market-play";render();focusTitle();}
-/** Render the active room from authoritative session state; user actions commit before redraw and optional effects. */
+/**
+ * Render the connected market room from committed session state.
+ * @returns {void} Replaces panel and binds native actions; checkout commits wallet and inventory together.
+ */
 function renderMarketPlay(){
  const titles={shop:"Town supermarket",pantry:"My kitchen cupboard",picnic:"Picnic in the park",pet:"Play with a pet"},p=panel(titles[marketRoom]);p.classList.add("market-play");
  const leave=()=>{marketGame=marketPlay.transition(marketGame,{type:"resume"});mode=marketOrigin;render();focusTitle();};
- const act=(type,id)=>{const focused=document.activeElement?.dataset.marketAction;marketGame=marketPlay.transition(marketGame,{type,id});if(type==="pet")personal=personalWorld.transition(personal,{type:"pet",id});if(type==="interact"&&marketGame.pet)personal=personalWorld.transition(personal,{type:"petAction",id:marketGame.petPose});render();const next=[...screen.querySelectorAll("[data-market-action]")].find(b=>b.dataset.marketAction===focused&&!b.disabled);if(next)next.focus();else focusTitle();if(type==="interact"&&!reduceMotion&&!matchMedia("(prefers-reduced-motion: reduce)").matches){const picture=screen.querySelector(".pet-play-scene .recreation-art");if(marketGame.petPose==="play")picture?.animate([{transform:"translateY(0)"},{transform:"translateY(-12px)"},{transform:"translateY(0)"}],{duration:440});else if(marketGame.petPose==="brush")picture?.animate([{transform:"rotate(0)"},{transform:"rotate(-2deg)"},{transform:"rotate(0)"}],{duration:400});}};
+ const act=(type,id)=>{const focused=document.activeElement?.dataset.marketAction;marketGame=marketPlay.transition(marketGame,{type,id});if(type==="pet")personal=personalWorld.transition(personal,{type:"pet",id});if(type==="interact"&&marketGame.pet)personal=personalWorld.transition(personal,{type:"petAction",id:marketGame.petPose});render();restoreFeatureActionFocus(screen,"[data-market-action]","marketAction",focused,focusTitle);if(type==="interact"&&!reduceMotion&&!matchMedia("(prefers-reduced-motion: reduce)").matches){const picture=screen.querySelector(".pet-play-scene .recreation-art");if(marketGame.petPose==="play")picture?.animate([{transform:"translateY(0)"},{transform:"translateY(-12px)"},{transform:"translateY(0)"}],{duration:440});else if(marketGame.petPose==="brush")picture?.animate([{transform:"rotate(0)"},{transform:"rotate(-2deg)"},{transform:"rotate(0)"}],{duration:400});}};
  const visit=room=>{marketRoom=room;render();focusTitle();};
  if(marketGame.paused){p.append(el("p","Everything will be here when you are ready."),button("Keep playing",()=>act("resume"),"primary"),button("Leave activity",leave));return;}
  const intro=el("div",undefined,"cafe-play-welcome");intro.append(marketRoom==="pet"?recreationArt(marketGame.pet==="cat"?"pet":marketGame.pet||"pet"):worldMorgan(),el("p",({shop:"Choose food you like. Tap a shelf item to put it in your basket.",pantry:"Your groceries are here! Choose what to take on a picnic.",picnic:"Spread out your picnic, or put things back in your cupboard.",pet:"Choose a companion and something to play with. Your pet can rest whenever you want."})[marketRoom]));p.append(intro);
