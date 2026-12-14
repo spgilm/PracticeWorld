@@ -68,7 +68,7 @@ function renderContextOffer(p,change){
 }
 function renderRoomActivities(p,r,change){
  const g=roomGame,actions=el("div",undefined,"actions");p.append(el("h3","Avatar appearance"));
- for(const name of G.avatars){const b=button(name+" outfit",()=>{roomGame=G.transition(roomGame,spatial,{type:"avatar",id:name});change(spatial);});b.setAttribute("aria-pressed",String(g.avatar===name));actions.append(b);}p.append(actions);
+ for(const name of G.avatars){const b=button(name+" outfit",()=>{roomGame=G.transition(roomGame,spatial,{type:"avatar",id:name});syncAvatar(avatarKit.update(avatarProfile,"outfit",name));change(spatial);});b.setAttribute("aria-pressed",String(g.avatar===name));actions.append(b);}p.append(actions);
  p.append(el("h3","Optional room activities"),el("p",g.held?"Carrying: "+G.task(g.role,g.held).label:"Carrying: nothing"),el("p",g.notice,"room-activity-notice"));
  const tasks=G.relevant(g,spatial);if(!tasks.length){p.append(el("p","No activity here. You can explore or talk."));return;}
  function act(type,id){roomGame=G.transition(roomGame,spatial,{type,id});change(spatial);announce(roomGame.notice);}
