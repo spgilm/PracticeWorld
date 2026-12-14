@@ -4,70 +4,70 @@ Every production source file is listed below by ownership. Domain and UI contrac
 
 ## Shell and shared UI
 
-- [app.js](../src/app.js)
-- [ui-utils.js](../src/ui-utils.js)
-- [visual.js](../src/visual.js)
-- [ui-cartoon.js](../src/ui-cartoon.js)
-- [ui-character.js](../src/ui-character.js)
-- [dailyart.js](../src/dailyart.js)
-- [skillroom.js](../src/skillroom.js)
+- [app.js](../src/app.js) — Owns global session variables, shell DOM helpers, home/reset, mode dispatch, AAC panel, venue return and legacy personal/adventure/leisure renderers.
+- [ui-utils.js](../src/ui-utils.js) — Pure scan next-control selection, message command enabled state and per-traversal visibility caching.
+- [visual.js](../src/visual.js) — Shared authored illustrations and action decoration; accessible names remain native text.
+- [ui-cartoon.js](../src/ui-cartoon.js) — Cartoon stickers, Morgan portrait, scenic welcome and visual tiles.
+- [ui-character.js](../src/ui-character.js) — Shared character illustration, player appearance projection, repair controls and location preview.
+- [dailyart.js](../src/dailyart.js) — Decorative illustrations for daily skills.
+- [skillroom.js](../src/skillroom.js) — Interactive room scenes and disposable object transfer effects.
 
 ## Conversation and staff practice
 
-- [data.js](../src/data.js)
-- [engine.js](../src/engine.js)
-- [life.js](../src/life.js)
-- [character.js](../src/character.js)
-- [contextplay.js](../src/contextplay.js)
-- [learner-dialogue.js](../src/learner-dialogue.js)
-- [adventures.js](../src/adventures.js)
-- [ui-life.js](../src/ui-life.js)
-- [ui-learner.js](../src/ui-learner.js)
+- [data.js](../src/data.js) — Authored DSP scenario definitions and vocabulary.
+- [engine.js](../src/engine.js) — Branching scenario start/select, graph validation and path checks.
+- [life.js](../src/life.js) — Seeded role-specific events, opening and follow-up choices, bounded replies and repair.
+- [character.js](../src/character.js) — Rule-based communication intent parsing and response selection.
+- [contextplay.js](../src/contextplay.js) — Location-dependent encounters, role validation and contextual reply transitions.
+- [learner-dialogue.js](../src/learner-dialogue.js) — Small authored learner graphs; node is character speech, edge is player response.
+- [adventures.js](../src/adventures.js) — Everyday scenario choices, feedback, skip, pause and reset.
+- [ui-life.js](../src/ui-life.js) — Character speech, role labels, choice/text/AAC controls.
+- [ui-learner.js](../src/ui-learner.js) — Simplified learner hub, guided conversations and optional extra activities.
 
 ## Town and spatial play
 
-- [explore.js](../src/explore.js)
-- [spatial.js](../src/spatial.js)
-- [downtown.js](../src/downtown.js)
-- [roomplay.js](../src/roomplay.js)
-- [roomview.js](../src/roomview.js)
-- [sceneplay.js](../src/sceneplay.js)
-- [ui-explore.js](../src/ui-explore.js)
-- [ui-downtown.js](../src/ui-downtown.js)
-- [ui-roomview.js](../src/ui-roomview.js)
+- [explore.js](../src/explore.js) — Town/residence graph, connected movement and encounter selection.
+- [spatial.js](../src/spatial.js) — Room tile geometry, collision constraints and path/movement helpers.
+- [downtown.js](../src/downtown.js) — Discrete street positions, entrances, invitation and pause state.
+- [roomplay.js](../src/roomplay.js) — Carrying, placing and role-sensitive room interactions; avatar outfit projection.
+- [roomview.js](../src/roomview.js) — Perspective projection of authored rooms and objects.
+- [sceneplay.js](../src/sceneplay.js) — Context-sensitive scene interaction and consent boundaries.
+- [ui-explore.js](../src/ui-explore.js) — Map and room renderer, movement controls, venues and contextual encounters.
+- [ui-downtown.js](../src/ui-downtown.js) — Illustrated street, optional movement animation, recreation center and furniture illustrations.
+- [ui-roomview.js](../src/ui-roomview.js) — Perspective room UI and native interactive targets.
 
 ## Everyday and workplace
 
-- [activities.js](../src/activities.js)
-- [workplace.js](../src/workplace.js)
-- [world.js](../src/world.js)
-- [daily.js](../src/daily.js)
-- [kitchen.js](../src/kitchen.js)
-- [skillplay.js](../src/skillplay.js)
-- [followup.js](../src/followup.js)
-- [ui-workplace.js](../src/ui-workplace.js)
-- [ui-skills.js](../src/ui-skills.js)
-- [ui-followup.js](../src/ui-followup.js)
+- [activities.js](../src/activities.js) — Activity choices, message board vocabulary and bounded custom words.
+- [workplace.js](../src/workplace.js) — Fictional workplace scenarios and allowlisted device saves.
+- [world.js](../src/world.js) — Fictional workplace task state and validation.
+- [daily.js](../src/daily.js) — Laundry, tidy, shopping, travel and routine transitions.
+- [kitchen.js](../src/kitchen.js) — Prepared ingredient recipe state and transitions.
+- [skillplay.js](../src/skillplay.js) — Hands-on object state, shared domain transitions and contextual helpers.
+- [followup.js](../src/followup.js) — Optional folding and unpacking after supported completed activities.
+- [ui-workplace.js](../src/ui-workplace.js) — Workplace and hands-on activities, scanning, optional save controls.
+- [ui-skills.js](../src/ui-skills.js) — Kitchen/daily activities, hands-on mode, help and return caching.
+- [ui-followup.js](../src/ui-followup.js) — Optional follow-up room stations and transfer UI.
 
 ## Personal and recreational play
 
-- [avatar.js](../src/avatar.js)
-- [ui-avatar.js](../src/ui-avatar.js)
-- [personal-world.js](../src/personal-world.js)
-- [town-leisure.js](../src/town-leisure.js)
-- [recreation.js](../src/recreation.js)
-- [ui-recreation.js](../src/ui-recreation.js)
-- [cafe-play.js](../src/cafe-play.js)
-- [ui-cafe-play.js](../src/ui-cafe-play.js)
-- [market-play.js](../src/market-play.js)
-- [ui-market-play.js](../src/ui-market-play.js)
+- [avatar.js](../src/avatar.js) — Eight appearance category definitions, validation, color lookup and opt-in local storage.
+- [ui-avatar.js](../src/ui-avatar.js) — Draft editor, preview, category choices, apply/cancel and optional remember/forget.
+- [personal-world.js](../src/personal-world.js) — Shared wallet, order history, decorations, six placement zones, garden, bowling, pet, souvenirs and memories.
+- [town-leisure.js](../src/town-leisure.js) — Earlier café/store/picnic/furnishing selection, held item, review, dining and guidance.
+- [recreation.js](../src/recreation.js) — Bus, golf, fishing, melody, photos, art gallery, accessories and access preferences.
+- [ui-recreation.js](../src/ui-recreation.js) — Illustrated recreation, local note playback, optional hints and preference controls.
+- [cafe-play.js](../src/cafe-play.js) — Free snack layers, optional drinks, independent bounded serving history.
+- [ui-cafe-play.js](../src/ui-cafe-play.js) — Interactive ingredient and drink art, plate, serving collection and plant graphics.
+- [market-play.js](../src/market-play.js) — Basket, pantry, bag, picnic history, pet interactions and transactional checkout.
+- [ui-market-play.js](../src/ui-market-play.js) — Shelf, basket, cupboard, picnic and companion UI; invokes wallet and pet synchronization.
 
 ## Audio
 
-- [audio.js](../src/audio.js)
-- [skillsound.js](../src/skillsound.js)
-- [dialogue-bank.js](../src/dialogue-bank.js)
-- [recorded-voice.js](../src/recorded-voice.js)
+- [audio.js](../src/audio.js) — Local narration and private draft routes, spoken scan, cancellation and audio diagnostics.
+- [skillsound.js](../src/skillsound.js) — Optional local activity sounds and cancellation.
+- [dialogue-bank.js](../src/dialogue-bank.js) — Exact authored character/text recording lookup.
+- [recorded-voice.js](../src/recorded-voice.js) — Cancellable recorded media playback and fixed-sample diagnostic.
 
 ## Generated recordings
 - [src/dialogue-clips-0.js](../src/dialogue-clips-0.js) — generated authored recording shard; preserve exact bytes.
@@ -93,3 +93,18 @@ Every production source file is listed below by ownership. Domain and UI contrac
 - [workflows](../.github/workflows/): test, deployment observation, voice generation and isolated research.
 - [tests](../tests/), [browser-tests](../browser-tests/): Node and Playwright regressions.
 - [research](../research/): isolated Flite candidate and notices, not production assets.
+
+## How to trace an action
+
+1. Identify the active mode in app.js and the feature renderer that owns the button.
+2. Locate the action in its domain transition; check validation, pause, role and capacity guards before changing it.
+3. Follow the returned state into the renderer. Confirm focus restoration, live feedback, optional narration and motion are separate from the committed action.
+4. Locate corresponding unit and browser tests. Preserve old behavior unless an intentional change is documented.
+
+### Example: connected supermarket checkout
+
+`ui-market-play.js` renders shelf items and a review button. `market-play.js` owns basket quantities and total; checkout checks pause, review, nonempty basket and combined capacity before invoking `personalWorld.purchase`. Accepted purchase returns the debited world and the new pantry state together; the UI assigns both before navigating to the cupboard. Failed purchase retains the wallet and goods. Packing transfers one unit, unpacking returns one unit, and serving consumes the bag contents into a bounded collection. The free-play café has a different state and never silently consumes pantry goods.
+
+### Example: authored dialogue
+
+A learner graph fixes the player and partner roles. The current node supplies the partner's speech; each selected edge supplies player words and a new node. The UI displays the prior selected words and the new partner line, then presents only the current choices. Pause/exit are separate actions; private speech remains in memory. The broader life/context engines use seeded events and authored follow-up branches, not a general chatbot.

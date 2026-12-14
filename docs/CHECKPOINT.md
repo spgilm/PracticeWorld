@@ -20,3 +20,9 @@ Read the [maintenance guide](MAINTENANCE.md), independently fetch main, retrieve
 [Historical checkpoints, verbatim](archive/pre-maintenance/CHECKPOINT.md).
 
 Maintenance scope: all 49 handwritten production JS modules have ownership comments; key shell, avatar, café and market functions have additional contracts. The build hashes the same Buffer it writes and market state is reformatted with named limits. CI must verify these changes before claiming release readiness.
+
+## Maintenance verification
+
+Code checkpoint `0cd93a47f4c433451dfbb6801f533f7e05f2e351`, [CI 49386558040](https://github.com/spgilm/PracticeWorld/actions/runs/49386558040), unit job 151999078171: 1,320 passed, zero failures/skips. Syntax checks and identical repeated 63-asset manifests passed. Browser jobs 151999078531 and 151999077678 were in progress at observation; live observation job 151999078365 did not match the new revision. Render last reported 7e735bb26cd70f9b1b44d40f71c009df39c2ef09 live. A documentation-only follow-up does not change runtime assets. Verify its own CI and current live hashes before release claims.
+
+The generator comment edit triggered the existing automatic authored-dialogue workflow 49386557997; it has read-only repository permissions and uses local espeak/ffmpeg. No generated recording blob or provenance record was changed by maintenance. All 12 recording shard blob IDs, 84 pre-existing unit/browser test blob IDs and seven archived original docs were independently confirmed unchanged. The 197-clip inventory is inherited from those exact shards.
