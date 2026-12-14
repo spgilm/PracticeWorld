@@ -22,10 +22,10 @@ function renderLearnerChat(){
  p.append(el("p","You: "+d.player+"  ·  "+d.person+": "+d.other,"player-role"));
  if(learnerChat.lastChoice)p.append(el("p","You said: "+learnerChat.lastChoice,"player-turn"));
  const scene=el("div",undefined,"learner-chat-scene");
- const picture=characterIllustration(d.person,"listening");const speech=el("div",undefined,"learner-speech");
+ const picture=characterIllustration(d.person,"listening");const speech=el("div",undefined,"learner-speech");speech.dataset.character=d.person;
  speech.append(el("h3",d.person+" says:"),el("p",n.line,"reply"));
  const hear=button("Hear "+d.person,()=>practiceAudio.readAuthored(n.line,{character:d.person}),"character-audio");hear.dataset.explicitAudio="true";speech.append(hear);scene.append(picture,speech);p.append(scene);
- const reply=(index)=>{learnerChat=learnerDialogue.transition(learnerChat,{type:"choose",index});render();focusTitle();if(document.getElementById("audio-auto").checked)practiceAudio.readAuthored(learnerDialogue.current(learnerChat).line,{character:d.person});};
+ const reply=(index)=>{learnerChat=learnerDialogue.transition(learnerChat,{type:"choose",index});render();focusTitle();};
  if(learnerChat.paused){p.append(el("p","Take as much time as you need."),button("Keep talking",()=>{learnerChat=learnerDialogue.transition(learnerChat,{type:"resume"});render();focusTitle();},"primary"),button("Leave conversation",learnerHome));return;}
  if(n.choices.length){
   p.append(el("h3","What would you like to say?"));
