@@ -3,11 +3,12 @@
 const decor=[["plant","Plant","🪴"],["art","Wall art","🖼️"],["lamp","Lamp","💡"],["rug","Rug","▧"]];
 const outfits=["teal","blue","plum","gold"],themes=["sage","ocean","sand"];
 const crops=["basil","sunflower","tomato","mint","lavender"],missions=[["garden","Explore gardening"],["bowling","Try bowling"],["apartment","Decorate your space"]];
-function start(){return {wallet:20,orders:[],decor:[],outfit:"teal",theme:"sage",garden:{},pins:10,standing:Array.from({length:10},(_,i)=>i),rolls:0,mission:null,positions:{},harvests:{},painting:Array(12).fill("cream"),pet:null,petAction:null,memories:[],souvenirs:[],event:null};}
+function start(){return {wallet:20,orders:[],decor:[],outfit:"teal",theme:"sage",garden:{},pins:10,standing:Array.from({length:10},(_,i)=>i),rolls:0,mission:null,positions:{},depths:{},harvests:{},painting:Array(12).fill("cream"),pet:null,petAction:null,memories:[],souvenirs:[],event:null};}
 function purchase(s,id,amount){if(!["cafe","store"].includes(id)||!Number.isInteger(amount)||amount<0)throw Error("Invalid purchase");if(amount>s.wallet)return {state:s,accepted:false};return {state:{...s,wallet:s.wallet-amount,orders:[...s.orders.slice(-49),{id,amount}]},accepted:true};}
 function transition(s,a){
  if(a.type==="decor"){if(!decor.some(d=>d[0]===a.id))throw Error("Unknown decoration");return {...s,decor:s.decor.includes(a.id)?s.decor.filter(x=>x!==a.id):[...s.decor,a.id]};}
  if(a.type==="position"){if(!s.decor.includes(a.id)||!["left","middle","right"].includes(a.slot))throw Error("Invalid furniture placement");return {...s,positions:{...s.positions,[a.id]:a.slot}};}
+ if(a.type==="depth"){if(!s.decor.includes(a.id)||!["back","front"].includes(a.row))throw Error("Invalid furniture depth");return {...s,depths:{...s.depths,[a.id]:a.row}};}
  if(a.type==="paint"){if(!Number.isInteger(a.cell)||a.cell<0||a.cell>=12||!palette.includes(a.color))throw Error("Invalid paint action");return {...s,painting:s.painting.map((v,i)=>i===a.cell?a.color:v)};}
  if(a.type==="clearPainting")return {...s,painting:Array(12).fill("cream")};
  if(a.type==="pet"){if(a.id!==null&&!pets.includes(a.id))throw Error("Unknown pet");return {...s,pet:a.id,petAction:null};}
