@@ -20,7 +20,11 @@ function transition(s,a){
  if(s.paused)return s;
  if(a.type==="reset")return start(s.id);
  if(a.type==="help")return {...s,notice:d.person+": "+d.intro};
- if(a.type==="back")return {...s,stage:"choosing",notice:"You can change your choices."};
+ if(a.type==="back"){
+ // A changed selection invalidates the old follow-up inventory, never the base activity history.
+ const {followup,...base}=s;
+ return {...base,stage:"choosing",notice:"You can change your choices."};
+ }
  if(a.type==="select"||a.type==="remove"){
  const i=item(d,a.id);
  if(s.stage!=="choosing")return {...s,notice:"Choose Change plan before changing your selections."};

@@ -1,6 +1,7 @@
 (()=>{
 "use strict";
 // Hands-on life-skill state, item manipulation and bounded contextual helper conversations.
+const F=typeof module!=="undefined"?require("./followup.js"):globalThis.followupKit;
 const J=typeof module!=="undefined"?require("./kitchen.js"):globalThis.kitchenKit,Y=typeof module!=="undefined"?require("./daily.js"):globalThis.dailyKit;
 function definition(kind,id){
  if(kind==="kitchen"){const r=J.recipe(id);return {kind,id,person:"Jordan",destination:"Plate",items:r.ingredients.map(([id,label])=>({id,label,art:id})),intro:"Wash your hands, choose an ingredient, and place it on your plate.",help:"You can choose any prepared ingredient or leave it out."};}
@@ -83,12 +84,13 @@ function reply(c,s,value,method){
  if(/^(no|no thank you|no, thank you|stop|not now|leave me alone|i would like to stop)$/.test(t)||/^(i (need|want|would like) (a break|more time|some space)|a break|more time)$/.test(t)){message="Of course. No response is required. You can return whenever you choose.";paused=true;}
  else if(/^(i (want|would like) to try myself|i can try myself|myself)$/.test(t))message="Of course. You can try independently. I am here if you ask.";
  else if(/\b(misunderstood|not what i meant|clarify)\b/.test(t))message="I may have misunderstood. You can try another way, or stop.";
- else if(/\b(help|show me|repeat|again|don't understand)\b/.test(t))message=c.kind==="kitchen"&&!s.washed?"Start at the sink to wash your hands, if you want to prepare food.":d.help;
+ else if(/\b(help|show me|repeat|again|don't understand)\b/.test(t))message=c.kind==="daily"&&F.available(s)&&s.followup?.open?F.describe(s.followup):c.kind==="kitchen"&&!s.washed?"Start at the sink to wash your hands, if you want to prepare food.":d.help;
  else if(t==="thank you")message="You're welcome. You can continue or stop.";
  else message="I may not understand every message. You can show me another way or continue independently.";
  return {...c,reply:message,paused,turn:Math.min(c.turn+1,100)};
 }
 function resume(c){return {...c,paused:false,reply:"You can continue whenever you choose."};}
-function vocabulary(kind,id){const d=definition(kind,id);return d.items.map(i=>[i.label,"💬"]).concat([[d.destination,"📍"],["myself","👤"],["more time","⏳"]]);}
+// Context words are authored; no participant messages enter the room inventory.
+function vocabulary(kind,id,session){const d=definition(kind,id);return d.items.map(i=>[i.label,"💬"]).concat([[d.destination,"📍"],["myself","👤"],["more time","⏳"]],kind==="daily"?F.vocabulary(session):[]);}
 const api={definition,initial,matched,available,operate,options,review,choices,conversation,reply,resume,vocabulary};if(typeof module!=="undefined")module.exports=api;else globalThis.skillPlay=api;
 })();
