@@ -1,3 +1,7 @@
+/**
+ * ui-life.js — Render authored life dialogue with separate player and character roles, contextual options, optional speech and communication methods.
+ * See docs/ARCHITECTURE.md and docs/MODULE_REFERENCE.md for ownership.
+ */
 "use strict";
 // Life simulation conversations and choice/text/AAC input.
 // Definitions only: app.js owns session state and startup.

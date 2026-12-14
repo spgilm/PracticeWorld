@@ -1,3 +1,7 @@
+/**
+ * character.js — Bounded communication intent matching and authored response/pose selection. Not unrestricted natural-language understanding.
+ * See docs/ARCHITECTURE.md and docs/MODULE_REFERENCE.md for ownership.
+ */
 (() => {
   "use strict";
   // Exact, authored communication intents; never retain participant input.

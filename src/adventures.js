@@ -1,3 +1,7 @@
+/**
+ * adventures.js — Optional fictional everyday adventures. Each situation has explicit choices, reversible selection and voluntary skip/pause/exit.
+ * See docs/ARCHITECTURE.md and docs/MODULE_REFERENCE.md for ownership.
+ */
 (()=>{"use strict";
 // Fictional, untimed practice adventures. No score, storage or participant identifiers.
 const adventures=[

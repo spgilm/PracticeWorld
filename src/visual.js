@@ -1,3 +1,7 @@
+/**
+ * visual.js — Authored visual vocabulary and accessible action decoration. Decorative artwork must not alter native control names or simulation state.
+ * See docs/ARCHITECTURE.md and docs/MODULE_REFERENCE.md for ownership.
+ */
 (()=>{
 "use strict";
 // Decorative SVG scenes and action icons. Native control names remain authoritative.

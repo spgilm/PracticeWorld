@@ -1,3 +1,7 @@
+/**
+ * life.js — Seeded life events and context-sensitive role-stable replies. Follow-up choices are authored for the preceding character response; private typed content is not retained as a transcript.
+ * See docs/ARCHITECTURE.md and docs/MODULE_REFERENCE.md for ownership.
+ */
 (()=>{
 "use strict";
 // Seeded staff and learner dialogue simulations; choices remain voluntary and ungraded.

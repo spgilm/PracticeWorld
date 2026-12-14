@@ -1,3 +1,7 @@
+/**
+ * dailyart.js — Original scene illustrations for daily living activities. Rendering is a projection of the domain state, not an alternate simulation.
+ * See docs/ARCHITECTURE.md and docs/MODULE_REFERENCE.md for ownership.
+ */
 (()=>{
 "use strict";
 // Original SVG illustrations for daily-life activities; decorative artwork must not replace accessible control names.

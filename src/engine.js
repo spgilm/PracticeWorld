@@ -1,3 +1,7 @@
+/**
+ * engine.js — Deterministic branching scenario engine and graph validation. Validate authored choices and terminal paths before use.
+ * See docs/ARCHITECTURE.md and docs/MODULE_REFERENCE.md for ownership.
+ */
 // Scenario graph validation, immutable transitions and bounded communication composition.
 (() => {
   "use strict";

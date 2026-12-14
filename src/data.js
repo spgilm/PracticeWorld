@@ -1,3 +1,7 @@
+/**
+ * data.js — Authored DSP scenario graphs and communication vocabulary. Preserve stable identifiers, role perspective and refusal routes.
+ * See docs/ARCHITECTURE.md and docs/MODULE_REFERENCE.md for ownership.
+ */
 // Authored DSP scenarios, communication contexts and vocabulary. Preserve stable IDs and consent-centered feedback.
 const scenarios=[
   {

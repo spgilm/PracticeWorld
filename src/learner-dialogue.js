@@ -1,3 +1,7 @@
+/**
+ * learner-dialogue.js — Small learner-first authored graphs. Nodes are the other character's words; edges are the player's replies. Preserve role and reachable endings.
+ * See docs/ARCHITECTURE.md and docs/MODULE_REFERENCE.md for ownership.
+ */
 (()=>{"use strict";
 // Small learner-first conversations. Every node is spoken by the same fictional character.
 // Choices are the player's words. No scores, free-text retention, or mandatory completion.

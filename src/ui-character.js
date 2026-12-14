@@ -1,3 +1,7 @@
+/**
+ * ui-character.js — Shared character illustrations, appearance projection and communication repair controls. Player appearance is sanitized; other characters retain authored identities.
+ * See docs/ARCHITECTURE.md and docs/MODULE_REFERENCE.md for ownership.
+ */
 "use strict";
 // Shared native controls; replay does not submit or clear a draft.
 /**

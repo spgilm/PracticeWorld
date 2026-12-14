@@ -1,3 +1,7 @@
+/**
+ * ui-utils.js — Pure helpers for scanning, message command availability and traversal-scoped visibility. Never retain a visibility snapshot after a render or style change.
+ * See docs/ARCHITECTURE.md and docs/MODULE_REFERENCE.md for ownership.
+ */
 (() => {
   "use strict";
 

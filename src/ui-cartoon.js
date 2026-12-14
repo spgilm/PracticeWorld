@@ -1,3 +1,7 @@
+/**
+ * ui-cartoon.js — Original SVG stickers, portraits and illustrated welcome scenes. Authored artwork only; no user input is interpolated into markup.
+ * See docs/ARCHITECTURE.md and docs/MODULE_REFERENCE.md for ownership.
+ */
 "use strict";
 // Original local cartoon artwork, inspired by a friendly illustrated interface.
 // Decorative only: each native control retains its own visible text and accessible name.

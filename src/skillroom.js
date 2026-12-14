@@ -1,3 +1,7 @@
+/**
+ * skillroom.js — Interactive activity-room projection and temporary transfer animation. Commit state before effects; cancel animations when leaving or redrawing.
+ * See docs/ARCHITECTURE.md and docs/MODULE_REFERENCE.md for ownership.
+ */
 (()=>{
 "use strict";
 // Spatial layout and cancelable post-commit transfer animation. Presentation never owns gameplay state.

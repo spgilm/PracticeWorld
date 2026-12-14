@@ -1,3 +1,7 @@
+/**
+ * app.js — Application shell and session owner. All feature scripts must load first. Mode routes select renderers; home resets fictional state; panel owns cancellation and focus boundaries.
+ * See docs/ARCHITECTURE.md and docs/MODULE_REFERENCE.md for ownership.
+ */
 "use strict";
 // Shared session state, shell navigation, DOM helpers and startup.
 const E=globalThis.practiceEngine, screen=document.getElementById("screen"), status=document.getElementById("announcement");
@@ -18,6 +22,7 @@ let grocery=null,customWords=[]; const K=globalThis.workplaceKit; let W=K.world(
  * @param {boolean} announceMissing - Preserve each screen's empty-activation policy.
  * @returns {HTMLButtonElement[]} Native navigation and activation buttons.
  */
+/** Build a native manual scan pair scoped to the current board; discard detached targets. */
 function manualScanControls(root, announceMissing = true) {
   return [
     button("Next board control", () => {
@@ -38,19 +43,28 @@ function manualScanControls(root, announceMissing = true) {
   ];
 }
 
+/** Construct optional guidance that remains available to assistive technologies. */
 function guidance(value){return el("p",value,"optional-guidance");}
+/** Create an element with textContent, never participant-controlled HTML. */
 function el(tag,value,cls){const x=document.createElement(tag);if(value!==undefined)x.textContent=value;if(cls)x.className=cls;return x;}
+/** Create a native button with an accessible label and authored decorative icon. */
 function button(label,fn,cls){const b=el("button",label,cls);b.type="button";b.addEventListener("click",fn);V.decorate(b,V.actionIcon(label));return b;}
 // Cancel transient effects before replacing the screen; simulation state remains intact.
+/** Cancel previous scene audio/effects before replacing the screen; establish the focusable title. */
 function panel(title){stopRecreationTone();R.cancel();globalThis.practiceAudio?.stop();globalThis.skillSound?.stop();screen.getAnimations?.({subtree:true}).forEach(a=>a.cancel());screen.replaceChildren();const p=el("div",undefined,"panel world-panel"),h=el("h2",title);p.dataset.screenMode=mode;h.id="screen-title";h.tabIndex=-1;p.append(h);screen.append(p);return p;}
 // Suppress automatic narration during all active pauses, including nested helpers.
+/** Aggregate feature pause state so automatic narration does not speak over breaks. */
 function isPracticePaused() {
   return marketGame.paused||cafeGame.paused||avatarPaused||learnerPaused||learnerChat?.paused||paused||townWalk.paused||centerPaused||recPaused||personalPaused||leisure?.paused||adventure?.paused||life?.paused||exploration?.paused||activity?.paused||grocery?.paused||kitchen?.paused||daily?.paused||helper?.paused;
 }
+/** Restore predictable focus and optionally narrate, unless paused. */
 function focusTitle(){document.getElementById("screen-title").focus();if(!(isPracticePaused()))globalThis.practiceAudio?.readFocus();}
+/** Update the live status and optional narration without retaining a message log. */
 function announce(t){status.textContent=t;if(!(isPracticePaused()))globalThis.practiceAudio?.readStatus(t);}
+/** Cancel current narration through the central audio owner. */
 function stopSpeech(){globalThis.practiceAudio?.stop();}
 // Explicitly start a fresh session; saved fictional task state is handled separately.
+/** Reset fictional session state and rebuild the dashboard; retain only explicitly supported appearance/preferences. */
 function home(){stopSpeech();marketGame=marketPlay.start();cafeGame=cafePlay.start();avatarDraft=null;avatarPaused=false;learnerChat=null;learnerPaused=false;guidedReturn=false;townWalk=downtown.start();centerPaused=false;centerReturn=false;downtownReturn=false;globalThis.practiceAvatarAccessory=avatarProfile.accessory;rec={...recreation.start(),access:rec.access,accessory:avatarProfile.accessory};recRoom=null;recPaused=false;resetSharedAAC();adventure=null;leisure=null;leisureCache={};personal={...personalWorld.start(),outfit:avatarProfile.outfit};personalRoom=null;paintColor="teal";personalPaused=false;personalWords=[];personalDraft=[];sharedDraft=[];hands=null;clearSkillHelper();kitchen=null;daily=null;skillReturn=false;skillCache={};grocery=null;activity=null;life=null;exploration=null;roomGame=null;sceneSelection=null;spatial=null;spatialEnabled=false;document.body.classList.remove("game-view");customWords=[];mode="home";paused=false;tokens=[];typed="";response="";scenario=null;state=null;context=null;const p=panel("Choose a practice experience");p.classList.add("world-home");p.append(worldWelcome());const exploreChoices=el("div",undefined,"grid visual-launcher"),staffChoices=el("div",undefined,"grid visual-launcher");for(const [role,label] of [["learner","Explore the student town"],["staff","Explore the staff residence"]]){const b=button(label,()=>{exploration=X.start(role,Math.floor(Math.random()*4294967296));roomGame=newAvatarRoom(role);mode="explore";render();focusTitle();},"primary visual-mode");b.prepend(V.art(role==="learner"?"town":"residence"));if(role==="learner"){const start=worldTile("Start playing",startLearnerPlay,"play","lilac");start.classList.add("guided-launch");const townArt=worldSticker("town");townArt.classList.add("mode-art");b.replaceChildren(townArt,document.createTextNode(label));b.classList.add("world-tile","tone-sky");exploreChoices.classList.add("world-home-tiles");exploreChoices.append(start,b);}else staffChoices.append(b);}p.append(exploreChoices);
 const quick=el("div",undefined,"world-quick-grid");
 const prepare=()=>{exploration=X.start("learner",Math.floor(Math.random()*4294967296));roomGame=newAvatarRoom("learner");guidedReturn=false;};
@@ -60,6 +74,7 @@ const worlds=el("div",undefined,"grid");for(const id of Object.keys(K.definition
 try{if(K.load(localStorage))p.append(button("Restore saved practice",()=>{try{const saved=K.load(localStorage);if(!saved)return;W=K.world(saved.id);grocery=saved.state;mode="grocery";render();focusTitle();}catch{announce("Saved practice is unavailable or invalid.");}}));}catch{p.append(el("p","Saved practice is unavailable or invalid."));}
 p.append(button("Delete saved practice",()=>{try{K.forget(localStorage);home();focusTitle();announce("Saved practice deleted.");}catch{announce("Browser storage is unavailable.");}}),el("h3","Workplace Communication Lab"),el("p","Use a practice board or your own words to communicate with fictional people."));const w=el("div",undefined,"grid");for(const c of contexts)w.append(button(c.title,()=>{context=c;mode="aac";tokens=[];typed="";response=c.prompt;render();focusTitle();}));p.append(w);announce("");}
 // Dispatch to feature renderers before shell-owned DSP/AAC screens.
+/** Dispatch the current mode without resetting its state; legacy scenario rendering follows feature routes. */
 function render(){if(mode==="market-play"){renderMarketPlay();return;}if(mode==="cafe-play"){renderCafePlay();return;}if(mode==="avatar"){renderAvatarEditor();return;}if(mode==="learner-hub"){renderLearnerHub();return;}if(mode==="learner-chat"){renderLearnerChat();return;}if(mode==="downtown"){renderDowntown();return;}if(mode==="center"){renderCenter();return;}if(mode==="recreation"){renderRecreation();return;}if(mode==="personal"){renderPersonal();return;}if(mode==="leisure"){renderLeisure();return;}if(mode==="adventure"){renderAdventure();return;}if(mode==="daily"){renderDaily();return;}if(mode==="kitchen"){renderKitchen();return;}if(mode==="explore"){renderExplore();return;}if(mode==="life"){renderLife();return;}if(mode==="activity"){renderActivity();return;}if(mode==="grocery"){renderGrocery();return;}if(paused){const p=panel("Practice paused");p.append(el("p",response||"Take as much time as you need. No response is required."),button("Resume when ready",()=>{paused=false;render();focusTitle();},"primary"),button("End practice",()=>{home();focusTitle();}));return;}if(mode==="home"){home();return;}if(mode==="dsp"){const n=scenario.nodes[state.node],p=panel(scenario.title);p.append(el("p",n.text));if(state.history.length)p.append(el("p",state.history.at(-1).feedback,"reply"));if(n.end){const list=el("ol");for(const h of state.history)list.append(el("li",h.label+" — "+h.feedback));p.append(el("h3","Optional reflection"),list,button("Replay",()=>{state=E.begin(scenario);render();focusTitle();}),button("Choose another scenario",()=>{home();focusTitle();}));}else{const g=el("div",undefined,"grid");n.choices.forEach((c,i)=>g.append(button(c.label,()=>{state=E.select(scenario,state,i);render();focusTitle();})));p.append(g);}return;}
 const p=panel(context.title+" · Communication Lab");p.append(el("h3",context.speaker),el("p",response,"reply"),el("p","Choose words, type your own message, or pause. No communication is graded."));
 const msg=el("p",tokens.join(" ")||"Your message is empty.","message");msg.setAttribute("aria-live","polite");p.append(msg);const board=el("div",undefined,"board");
@@ -84,6 +99,7 @@ applyPlayPreferences();
 document.getElementById("audio-stop").addEventListener("click",stopRecreationTone);
 document.addEventListener("visibilitychange",()=>{if(document.hidden)stopRecreationTone();});
 home();
+/** Present one authored situation, its choices and optional feedback at a time. */
 function renderAdventure(){
  const d=adventureKit.get(adventure.id),p=panel(d.title);
  const act=(type,index)=>{adventure=adventureKit.transition(adventure,{type,index});render();focusTitle();};
@@ -106,7 +122,9 @@ function renderAdventure(){
  p.append(guidance("No score or timer. You can skip, change your mind, or stop."));
 }
 
+/** Restore the selected venue's cached session or initialize a fresh one. */
 function openLeisure(id){leisure=leisureCache[id]||townLeisure.start(id);mode="leisure";render();focusTitle();}
+/** Render the earlier hands-on purchase/activity flow; debit the shared wallet only after explicit confirmation. */
 function renderLeisure(){
  const d=townLeisure.get(leisure.id),p=panel(d.title);
  const act=(type,extra={})=>{
@@ -144,7 +162,9 @@ function renderLeisure(){
  p.append(...manualScanControls(p),button("Take a break",()=>act("pause")),button("Return to town",back),guidance("Fictional activity only. No real purchases. You can stop or change your choices."));
 }
 
+/** Open a personal venue with its session state intact and reset its private local draft. */
 function openPersonal(id){personalRoom=id;personalPaused=false;personalDraft=[];mode="personal";render();focusTitle();}
+/** Project apartment, garden, bowling and creative collections from personal-world state. */
 function renderPersonal(){
  const titles={apartment:"My apartment",garden:"Community garden",bowling:"Bowling lounge",studio:"Creative studio",pets:"Pet lounge",festival:"Community events",album:"Adventure album"},p=panel(titles[personalRoom]);
  const back=()=>{personalPaused=false;personalDraft=[];returnFromVenue();};
@@ -192,13 +212,16 @@ function renderPersonal(){
 }
 
 /** Always-available, explicitly opened communication aid, independent of activity progress. */
+/** Install optional communication tools outside the replaceable activity screen. */
 function installSharedAAC(){
  const nav=document.querySelector('nav[aria-label="Practice modes"]'),root=el("section",undefined,"shared-aac");
  root.id="shared-aac";root.hidden=true;root.setAttribute("aria-label","Shared communication tools");
  const toggle=button("Open communication tools",()=>{root.hidden=!root.hidden;toggle.setAttribute("aria-expanded",String(!root.hidden));if(!root.hidden){refreshSharedAAC();root.querySelector("h2").focus();}else{stopSpeech();toggle.focus();}});
  toggle.id="shared-aac-toggle";toggle.dataset.secondaryScan="true";toggle.setAttribute("aria-controls",root.id);toggle.setAttribute("aria-expanded","false");nav.append(toggle);nav.after(root);
 }
+/** Close and clear the shared AAC UI when starting a new session. */
 function resetSharedAAC(){const root=document.getElementById("shared-aac");if(root){root.hidden=true;root.replaceChildren();document.getElementById("shared-aac-toggle").setAttribute("aria-expanded","false");}}
+/** Build categorized AAC tiles and keep the transient message separate from game state. */
 function refreshSharedAAC(){
  const root=document.getElementById("shared-aac");root.replaceChildren();const h=el("h2","Communication tools");h.tabIndex=-1;root.append(h);
  const msg=el("p",sharedDraft.join(" ")||"Your message is empty.","world-message");msg.setAttribute("aria-live","polite");root.append(el("h3","My message"),msg);
@@ -216,4 +239,5 @@ function refreshSharedAAC(){
  const custom=el("div",undefined,"world-aac-custom");custom.append(input,button("Add shared word",()=>{try{personalWords=A.addCustom(personalWords,input.value);refreshSharedAAC();root.querySelector("h2").focus();}catch{announce("Choose a new word up to 40 characters.");}}));const actions=el("div",undefined,"world-aac-actions");actions.append(button("Undo shared word",()=>{sharedDraft=sharedDraft.slice(0,-1);sync();}),button("Clear shared message",()=>{sharedDraft=[];sync();}),button("Speak shared message",()=>practiceAudio.readText(sharedDraft.join(" "))),button("Request a break",()=>document.getElementById("pause").click()));actions.children[2].classList.add("world-say");root.append(actions,custom,...manualScanControls(root),button("Close communication tools",()=>{stopSpeech();root.hidden=true;const toggle=document.getElementById("shared-aac-toggle");toggle.setAttribute("aria-expanded","false");toggle.focus();}));
 }
 
+/** Return to the originating activity hub using explicit navigation flags. */
 function returnFromVenue(){mode=centerReturn?"center":downtownReturn?"downtown":guidedReturn?"learner-hub":"explore";centerReturn=false;downtownReturn=false;guidedReturn=false;render();focusTitle();}

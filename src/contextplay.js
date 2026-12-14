@@ -1,3 +1,7 @@
+/**
+ * contextplay.js — Contextual room encounters and role-checked communication. The event role must match the active player role; consent and withdrawal boundaries take precedence.
+ * See docs/ARCHITECTURE.md and docs/MODULE_REFERENCE.md for ownership.
+ */
 (()=>{
 "use strict";
 // Context-aware conversation bridges between exploration, room tasks and life simulation. Preserve room state during dialogue.
