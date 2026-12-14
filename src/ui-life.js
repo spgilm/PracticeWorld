@@ -8,8 +8,8 @@ function renderLife(){
  const scene=el("div",undefined,"life-scene avatar-conversation");
  const replay=()=>practiceAudio.readAuthored(life.reply,{character:e.name,tone:characterKit.tone(life)});
  const art=characterStage(e.name,life.pose,exploration?.location||e.place||life.place,replay);
- const dialog=el("div",undefined,"life-dialog");dialog.dataset.speechTone=characterKit.tone(life);dialog.append(el("h3",e.name+" · "+e.relation),el("p",life.paused?"Take as much time as you need.":life.reply,"reply"));const hear=button("Hear character",replay,"character-audio");V.decorate(hear,V.icon("listen"));hear.dataset.explicitAudio="true";dialog.append(hear);
- const recordedLine=life.paused?"Take as much time as you need.":life.reply;
+ const dialog=el("div",undefined,"life-dialog");dialog.dataset.speechTone=characterKit.tone(life);dialog.append(el("h3",e.name+" · "+e.relation),el("p",life.reply,"reply"));const hear=button("Hear character",replay,"character-audio");V.decorate(hear,V.icon("listen"));hear.dataset.explicitAudio="true";dialog.append(hear);
+ const recordedLine=life.reply;
  if(dialogueBank.lookup(recordedLine,{authored:true,character:e.name})){const b=button("Play recorded dialogue",()=>practiceAudio.readRecording(recordedLine,{character:e.name,tone:characterKit.tone(life)}),"recorded-dialogue-control");b.dataset.explicitAudio="true";dialog.append(b);}
  if(life.lastChoice)dialog.prepend(el("p","You said: "+life.lastChoice,"player-turn"));scene.append(art,dialog);p.append(scene);
  if(life.paused){p.append(el("p","Take as much time as you need."),button("Resume when ready",()=>{life=L.resume(life);render();focusTitle();},"primary"),button("End practice",()=>{home();focusTitle();}));return;}
