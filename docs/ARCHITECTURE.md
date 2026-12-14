@@ -37,3 +37,5 @@ On the verified Chromium spatial-scene benchmark (run 49203176448), visibility r
 
 ## Optional follow-up rooms (Pass 16)
 `followup.js` owns pure transitions for two optional post-completion rooms; `ui-followup.js` owns disposable native controls and original decorative SVG backgrounds. Daily session state owns the room, which is retained during pause, close and town return but discarded when the base activity plan changes. Each selected item advances source → work surface → storage, with carried items retaining source custody until placement. Wrong destinations and duplicate carries are rejected; no score, timer or required completion. Context helper replies and AAC words use authored room state only, with existing private/local speech safeguards. Optional sound uses the existing local cue controller.
+
+Follow-up movement projects an accepted domain transition into a source/destination slot plan. The UI captures old geometry only when motion is enabled, commits the room state before rendering, then passes connected destination geometry to the existing cancelable animation controller. Reduced-motion users receive the same state changes without visual movement.

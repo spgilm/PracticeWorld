@@ -24,7 +24,7 @@
    * @returns {object|null} Authored room, only when its prerequisite activity is complete.
    */
   function available(session) {
-    return session?.stage === "done" && Object.hasOwn(rooms, session.id) && session.chosen.length
+    return session?.stage === "done" && Object.hasOwn(rooms, session.id) && Array.isArray(session.chosen) && session.chosen.length
       ? rooms[session.id] : null;
   }
 
@@ -68,7 +68,7 @@
   function transition(session, action) {
     const room = available(session);
     const unchanged = { session, accepted: false, cue: null };
-    if (!room || session.paused) return unchanged;
+    if (!room || session.paused || !action || typeof action.type !== "string") return unchanged;
     const state = session.followup;
     const result = (next, cue = null) => ({
       session: { ...session, followup: next }, accepted: true, cue
@@ -123,7 +123,23 @@
       : [];
   }
 
-  const api = { available, start, items, transition, describe, vocabulary };
+  /**
+   * Project an accepted action into a disposable visual transfer, never owning state.
+   * @param {object} before - Follow-up state prior to the committed action.
+   * @param {object} after - Follow-up state after the action.
+   * @param {string|null} cue - Accepted action cue.
+   * @returns {object|null} Artwork and source/destination slot IDs.
+   */
+  function transfer(before, after, cue) {
+    if (!before || !after || before.id !== after.id || !["pick", "place", "return"].includes(cue)) return null;
+    const item = items(before).find(item => item.id === (cue === "pick" ? after.held : before.held));
+    if (!item) return null;
+    const source = "station-" + item.station;
+    if (cue === "pick") return { art: item.art, from: source, to: "inventory" };
+    return { art: item.art, from: "inventory", to: cue === "return" ? source : "station-" + (item.station + 1) };
+  }
+
+  const api = { available, start, items, transition, describe, vocabulary, transfer };
   if (typeof module !== "undefined") module.exports = api;
   else globalThis.followupKit = api;
 })();

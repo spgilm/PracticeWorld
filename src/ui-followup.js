@@ -20,12 +20,25 @@ function followupBackdrop(id) {
 }
 
 /**
+ * Find the active room's authored station or inventory node.
+ * @param {string} slot - Authored slot identifier.
+ * @returns {HTMLElement|null} Current connected node, or null.
+ */
+function followupSlot(slot) {
+  return screen.querySelector('[data-followup-slot="' + slot + '"]');
+}
+
+/**
  * Commit a room action before drawing, announcing or playing optional local sound.
  * @param {object} action - Authored follow-up action.
  */
 function followupAct(action) {
   const result = followupKit.transition(daily, action);
   if (!result.accepted) return;
+  const plan = followupKit.transfer(daily.followup, result.session.followup, result.cue);
+  const reduced = reduceMotion || matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // Capture old geometry only when animation is possible; never hold detached DOM nodes.
+  const origin = plan && !reduced ? followupSlot(plan.from)?.getBoundingClientRect() : null;
   daily = result.session;
   render();
   const heading = document.getElementById("followup-title");
@@ -33,6 +46,7 @@ function followupAct(action) {
   else focusTitle();
   announce(daily.followup.notice);
   if (result.cue) globalThis.skillSound?.play(result.cue);
+  if (origin) R.animate(plan, origin, followupSlot(plan.to), I.art, reduced);
 }
 
 /**
@@ -49,6 +63,7 @@ function followupStations(room, state) {
   room.stations.forEach((name, index) => {
     const station = el("section", undefined, "followup-station");
     station.setAttribute("aria-label", name);
+    station.dataset.followupSlot = "station-" + index;
     station.append(el("h4", name));
     const visible = items.filter(item => item.station === index && item.id !== state.held);
     if (!visible.length) station.append(el("p", "Empty"));
@@ -98,6 +113,7 @@ function renderFollowup(parent, session) {
   section.append(el("p", state.notice, "followup-notice"), followupStations(room, state));
   const held = followupKit.items(state).find(item => item.id === state.held);
   const inventory = el("div", undefined, "followup-inventory");
+  inventory.dataset.followupSlot = "inventory";
   if (held) inventory.append(I.art(held.art));
   inventory.append(el("p", held ? "Carrying: " + held.label : "Hands empty"));
   const putBack = button("Return room object", () => followupAct({ type: "return" }));
