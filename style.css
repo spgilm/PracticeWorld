@@ -1532,3 +1532,18 @@ nav[aria-label="Practice modes"] #shared-aac-toggle{background:#c7e9ff}nav[aria-
 .illustrated-pins .bowling-pin-slot[data-standing="false"]{border-bottom:2px dashed #a88a67}
 .high-contrast-play .cafe-counter,.high-contrast-play .cafe-play-welcome,.high-contrast-play .cafe-summary,.high-contrast-play .cafe-servings,.high-contrast-play .interactive-garden{background:white;color:black;border-color:black;box-shadow:none}
 @media(max-width:650px){.cafe-ingredient-grid,.garden-pot-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cafe-counter{padding:8px;min-height:205px}.cafe-stack .food-art{height:70px}.cafe-play-welcome .world-morgan{width:58px}.garden-pot-grid .garden-pot-button{min-height:112px}}
+
+/* Connected play spaces use the same picture-first cartoon theme. */
+.market-object-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:8px 0}
+.market-object-grid .world-tile{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;min-height:104px;padding:8px;overflow-wrap:anywhere}
+.market-object-grid .food-art,.market-object-grid .recreation-art{max-width:105px}
+.market-container{background:#fff3cf;color:var(--world-ink);border:4px solid white;border-radius:22px;box-shadow:0 3px 0 #dcc58a;padding:12px;margin:13px 0}
+.market-container h3{margin:0 0 8px}
+.market-wallet{background:#d9f4df;color:var(--world-ink);border:3px solid white;border-radius:16px;padding:10px;font-weight:800;box-shadow:0 3px 0 #abd6b4}
+.market-play .cafe-play-welcome>.recreation-art{width:92px;flex:none}
+.picnic-mat{padding:12px;border:4px solid white;border-radius:22px;background:repeating-linear-gradient(45deg,#f7c5c9 0 18px,#fff0e2 18px 36px);box-shadow:0 3px 0 #dbb1bb}
+.picnic-mat>.recreation-art{max-height:170px;object-fit:contain}
+.pet-play-scene{background:#dff5dc;border:4px solid white;border-radius:22px;padding:12px;text-align:center;box-shadow:0 3px 0 #b4d4aa}
+.pet-play-scene>.recreation-art{margin:auto}.pet-held-item{font-size:2.5rem;line-height:1.3}
+.high-contrast-play .market-container,.high-contrast-play .market-wallet,.high-contrast-play .picnic-mat,.high-contrast-play .pet-play-scene{background:#fff;color:#000;border-color:#000;box-shadow:none}
+@media(max-width:600px){.market-object-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.market-object-grid .world-tile{min-height:94px;padding:5px}.market-play .cafe-play-welcome>.recreation-art{width:65px}.market-container{padding:8px}}
