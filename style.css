@@ -1238,3 +1238,10 @@ display:none}
 .room-inventory-art svg {width:48px;height:48px;}
 .game-view .perspective-room+.perspective-exits+.spatial-map {max-width:460px;}
 @media(max-width:450px){.perspective-entity {width:76px;}.perspective-entity .character-illustration{height:108px;}.perspective-entity .room-furniture-art{height:64px;}}
+
+/* Subtle conversational gesture; motion is visual feedback, not inferred emotion. */
+.character-illustration .avatar-gesture { transform-box: view-box; transform-origin: 157px 139px; }
+.character-illustration[data-speaking="true"] .avatar-gesture { animation: avatar-gesture 1.6s ease-in-out infinite alternate; }
+@keyframes avatar-gesture { 0%,25% { transform: rotate(0deg); } 75%,100% { transform: rotate(-8deg); } }
+.avatar-stage-art[data-reduced-motion="true"] .avatar-gesture { animation: none; }
+@media (prefers-reduced-motion: reduce) { .character-illustration .avatar-gesture { animation: none !important; } }

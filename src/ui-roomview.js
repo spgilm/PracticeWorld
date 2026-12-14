@@ -13,8 +13,9 @@ function roomFurniture(label) {
   const tree='<path d="M80 38V110" stroke="#826044" stroke-width="16"/><g fill="#69976b"><circle cx="80" cy="39" r="35"/><circle cx="46" cy="53" r="28"/><circle cx="111" cy="51" r="29"/></g>';
   const lamp='<path d="M80 48V106M52 108H108" stroke="#75674b" stroke-width="7"/><path d="M49 12H111L126 57H34Z" fill="#e5c77e" stroke="#a88a51" stroke-width="4"/>';
   const shelter='<path d="M16 13H144V106M22 17V106M22 68H138" stroke="#52777d" stroke-width="8" fill="none"/><rect x="27" y="21" width="106" height="42" fill="#b7d6de" opacity=".8"/><path d="M40 85H120M47 87V106M113 87V106" stroke="#927c5d" stroke-width="7"/>';
+  const door='<rect x="38" y="7" width="84" height="106" rx="4" fill="#795b45"/><rect x="44" y="12" width="72" height="100" rx="3" fill="#c9a679"/><rect x="53" y="23" width="54" height="40" rx="3" fill="#a5c9cf" stroke="#876a4d" stroke-width="4"/><circle cx="105" cy="80" r="4" fill="#544637"/>';
   const rack='<path d="M80 11V108M45 109H115M80 32L48 19M80 47L117 29" stroke="#846b50" stroke-width="8" stroke-linecap="round"/><path d="M47 22L27 39 40 75H66L72 39Z" fill="#5e8b9b"/>';
-  svg.innerHTML=/sofa|armchair|bench/i.test(label)?seat:/shelf|display|boxes/i.test(label)?shelf:/cart/i.test(label)?cart:/tree/i.test(label)?tree:/lamp/i.test(label)?lamp:/shelter/i.test(label)?shelter:/rack/i.test(label)?rack:table;
+  svg.innerHTML=/sofa|armchair|bench/i.test(label)?seat:/shelf|display|boxes/i.test(label)?shelf:/cart/i.test(label)?cart:/tree/i.test(label)?tree:/lamp/i.test(label)?lamp:/shelter/i.test(label)?shelter:/rack/i.test(label)?rack:/door/i.test(label)?door:table;
   return svg;
 }
 /** Move one decorative scene entity to its projected position. */
@@ -36,8 +37,10 @@ function renderPerspectiveRoom(parent, change, select, moveRoom) {
     const art=entity.kind==="object"?roomFurniture(entity.label):characterIllustration(entity.kind==="player"?"Player":entity.label,"listening",entity.kind==="player"?roomGame.avatar:undefined);
     node.replaceChildren(art,el("span",entity.kind==="player"?"You":entity.label,"perspective-caption"));
     if(entity.kind==="player")node.setAttribute("aria-hidden","true");
-    else if(sceneSelection?.id===entity.id&&sceneSelection.room===room.id)node.setAttribute("aria-pressed","true");
-    else node.setAttribute("aria-pressed","false");
+    else {
+      node.setAttribute("aria-label","Interact with "+entity.label);
+      node.setAttribute("aria-pressed",String(sceneSelection?.id===entity.id&&sceneSelection.room===room.id));
+    }
     if(entity.kind==="player"&&roomViewKit.carried(roomGame))node.append(roomInventoryArt(roomViewKit.carried(roomGame),"perspective-carried"));
     stage.append(node);
   }
