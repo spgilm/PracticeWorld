@@ -1,0 +1,20 @@
+# Maintenance and contribution guide
+
+## Before editing
+1. Fetch main and compare to the last checkpoint; never overwrite another change.
+2. Read the feature domain, UI renderer and existing tests together.
+3. Distinguish a bug fix, behavior-preserving refactor and new gameplay. Keep changes focused.
+4. Keep generated audio shards and provenance JSON intact unless an explicitly authorized audio release requires change.
+
+## Code conventions
+Use descriptive names and small functions, two-space indentation for new code, explicit state transitions and early guards. Document ownership and invariants at module level; add function comments for inputs, results, side effects and non-obvious constraints. Explain why a guard exists rather than paraphrasing syntax. Use local helpers for repeated logic, but avoid abstractions that hide a feature's rules. Prefer immutable state updates and bounded arrays. Preserve classic script order and CommonJS exports.
+
+UI must use native controls, authored accessible names and textContent for participant text. Decorative SVG must remain hidden from assistive technology. Preserve existing scan order, pause, focus restoration, exit routes, AAC and reduced motion. CSS changes must preserve specialized game geometry and high-contrast overrides; the cascade contains historical layers, so test before removing selectors.
+
+## Performance
+Optimize only measurable or structurally evident redundancy; do not claim latency improvements without measurements. Avoid repeated lookups, unbounded collections, network assets, and repeated computed styles in a traversal. Keep read-only rendering separate from state changes. Generated voice shards are large but intentionally embedded for predictable same-origin audio.
+
+## Documentation and verification
+Update the user guide for changed interactions, architecture/module reference for changed ownership, privacy for data lifecycle, testing for new verification and checkpoint for exact results. Keep old evidence in archives; never replace it with unverified counts. Run source syntax, unit, browser, deterministic build and public asset checks. Verify current Render revision separately. If any check is incomplete, state that clearly.
+
+No paid services, manual deploy, account changes, personal data, or clinical certification claims without separate authorization. No real participant testing is implied by CI.

@@ -1,35 +1,25 @@
-# Privacy, accessibility and safety boundaries
+# Privacy, accessibility and autonomy
 
-[Live application](https://practiceworld.onrender.com/) · [Project overview](../README.md)
+## Data boundaries
+| Data | Location and lifetime |
+|---|---|
+| AAC and typed messages, custom words | Transient browser memory; never recorded or saved by the avatar/workplace storage routes. Clear or end the session as applicable. |
+| Fictional wallet, purchases, stock, snacks, picnics, gardens, pets, social choices | Session memory; no real payment or personal identifiers. |
+| Avatar | Allowlisted fictional appearance values; explicit Remember on this device writes practiceworld.avatar.v1 in localStorage. Forget removes the saved record. Not encrypted; shared browser users may see it. |
+| Workplace save | Explicit versioned allowlisted fictional task state, not a participant record. |
+| Character dialogue | Authored branches and bounded state, not unrestricted AI or a clinical assessment. |
+| Audio | Local voices by default; 197 embedded authored clips. Explicit authored system fallback may use platform online speech. Private typed/AAC messages never use this route. |
+| Hosting | Hosting/browser may process connection metadata. No independent provider privacy guarantee. |
 
-## Data handling
+No accounts, analytics, external AI runtime, camera, microphone recording or participant record collection is required. Do not enter real names, medical, educational or workplace records. Research Flite is not included in production; see [research](VOICE_ENGINE_RESEARCH.md).
 
-PracticeWorld does not require accounts, external AI models, analytics or a database. It is not designed to collect participant records. Never enter real names, health information, school records, employee information or other sensitive content.
+## Accessible design
+Provide readable labels, large native buttons, visible focus, responsive layouts, manual scanning, AAC, optional local narration, simplified scenery, contrast, larger text, optional hints, and device/user reduced motion. Color and decorative art must not be the only representation of a state. Support keyboard alternatives to taps and avoid precision dragging requirements. Do not make spoken input or output compulsory.
 
-| Data | Lifecycle |
-| --- | --- |
-| Typed draft / AAC composition | Browser memory only; cleared by explicit submission, closing or session changes as applicable. |
-| Custom words | Temporary in-memory vocabulary; not included in workplace save data. |
-| Character memory | Bounded authored event IDs, counts, poses and communication metadata; no raw message transcript. |
-| Daily and room progress | In-memory fictional state; pauses and town return preserve applicable state. |
-| Explicit workplace save | Versioned allowlisted fictional task IDs in localStorage; no messages. Not encrypted. |
-| Voice output | Browser speech APIs; local English voices by default. No recording or speech transcript storage. |
-| Authored system speech | Explicit opt-in only; platform may use online speech. Never use for arbitrary participant drafts or screen reading. |
+## Autonomy
+No mandatory completion, timed pet care, punishment, compliance rewards or real money. Decline, skip, change choice, pause, leave and choose another activity are valid outcomes. Preserve age-respectful presentation, player role and meaningful responses. Staff training must not be confused with the learner's perspective.
 
-The website hosting provider and browser may process ordinary connection metadata as part of delivering a website. No claim is made about the provider's independent data practices.
+## Validation boundary
+Browser tests and axe checks are regression evidence, not proof of WCAG compliance or actual usability with people with IDD. Conduct voluntary participant and assistive technology testing before adoption. No simulation controls real food, heat, medicine, vehicles or equipment. Not clinical guidance, employment assessment, a certified AAC tool or emergency support.
 
-## Access features
-
-Native buttons, keyboard navigation, visible focus, responsive layouts, larger text, picture view, optional local narration, explicit choice previews, manual board scanning, manual spoken-control scanning, symbolic AAC, typed messages, reduced-motion support and optional local synthesized sound are included. Picture view reduces visual instruction clutter but keeps guidance in the DOM. Decorative original SVG and CSS art is hidden from assistive technologies when a native control already supplies the accessible name.
-
-Accessibility regressions use browser automation, responsive viewport tests and axe checks. These are not a WCAG conformance claim, formal switch-device certification, real-device validation or proof that a person can use the interface independently. Test with actual assistive technologies and intended users before institutional adoption.
-
-## Autonomy and safety
-
-All practice is voluntary and ungraded. Refusal, withdrawal, breaks and communication repair are normal choices. No automated inference of disability, emotion or capability is performed. Simulated character replies are authored and bounded. No task controls real equipment, medicine, food preparation, vehicles, money or people. The prototype is not a replacement for a clinical AAC system, person-centered support plan, qualified educator, employment assessment or emergency support.
-
-The recorded voice diagnostic plays only a fixed embedded authored sample; it never consumes participant text and does not contact a media service. The system-default retry applies only to authored speech after opt-in, including when an enumerated local voice fails. It must not be used for private drafts.
-
-The bundled character bank contains 154 pre-generated original authored lines. Selection requires an exact authored character and text key. Participant typed/AAC input is never used to generate or select a recording through the private speech path. No participant recording, third-party TTS request or user data is sent by the bank.
-
-The bank expansion to 197 lines uses fictional domain transitions only. No participant drafts or stored messages are used to generate clips. The research Flite build is excluded from the deployed site; the prototype worker accepts bounded fictional English test text and can be terminated on cancellation.
+[Historical details](archive/pre-maintenance/PRIVACY_ACCESSIBILITY.md) preserve previous audio and data-handling notes.
