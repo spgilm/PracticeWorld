@@ -1454,3 +1454,8 @@ nav[aria-label="Practice modes"] #shared-aac-toggle{background:#c7e9ff}nav[aria-
 .high-contrast-play .world-welcome-art{display:none}
 @media(min-width:1000px){main{max-width:930px}.world-home-tiles .world-tile,.world-quick-grid .world-quick-tile{min-height:168px}}
 @media(max-width:600px){header{min-height:100px}main{padding:8px max(8px,env(safe-area-inset-left)) 16px max(8px,env(safe-area-inset-right))}.world-home,.world-learner,.world-conversation{padding:8px}.world-welcome{min-height:116px;gap:8px;padding:8px}.world-welcome-copy{padding:7px}.world-welcome-person{border-width:3px}.world-home-tiles,.world-quick-grid{gap:9px;margin-bottom:11px}.world-home-tiles .world-tile,.world-quick-grid .world-quick-tile{min-height:124px;padding:8px 5px}.world-home-tiles .world-sticker,.world-quick-grid .world-sticker{max-height:80px;max-width:115px}nav[aria-label="Practice modes"]{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:9px 0}.world-demo{padding:6px 10px}.world-demo p{font-size:.76em}.world-conversation .learner-chat-scene{padding:6px;gap:7px}.world-conversation .learner-speech{padding:8px}.world-conversation .world-answer{font-size:1em}}
+
+.world-demo>div{flex:1;min-width:0}.world-demo #audio-start{flex:0 0 auto;width:auto;min-height:44px;margin:0;padding:6px 10px;gap:5px;font-size:.82em;border:3px solid white;border-radius:15px;background:#d3efff;color:#183d6d;box-shadow:0 2px 0 #9bbce7;max-width:44%}
+.world-demo #audio-start:hover{background:#b9e5ff;color:#183d6d}
+.high-contrast-play .world-demo #audio-start{background:white;color:black;border-color:black;box-shadow:none}
+@media(max-width:380px){.world-demo{gap:6px}.world-demo>span{display:none}.world-demo #audio-start{font-size:.76em;padding:5px;max-width:42%}}
