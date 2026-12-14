@@ -90,3 +90,6 @@ The optional game view now includes a perspective illustration with interactive 
 
 ## Bundled character voices
 154 original authored dialogue recordings generated locally with eSpeak and FFmpeg now cover all twelve ordinary and six contextual opening lines, many follow-ups, communication repair and common activity-partner responses. The browser uses a matching recording when no local English synthesis voice is available, or when Prefer bundled character voices is selected. Recordings use no installed voice, API or remote speech processing. Private drafts and unmatched dynamic narration are not synthesized by this finite bank. See [recording provenance](docs/DIALOGUE_RECORDINGS.json) and verification checkpoint.
+
+### Independent voice update
+The original 154 recordings are retained byte-for-byte; 43 supplemental recordings bring the authored library to 197. Added static consent/repair responses, activity resumption, washed-kitchen help and single-item folding/unpacking guidance. See [extension provenance](docs/DIALOGUE_EXTENSION.json) and [local voice engine research](docs/VOICE_ENGINE_RESEARCH.md). The Flite WebAssembly experiment remains source-only and is not part of the live application until its licensing and runtime gates are satisfied.

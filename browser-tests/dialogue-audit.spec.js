@@ -22,5 +22,5 @@ test("every bundled recording decodes to nonempty audible-range PCM without spee
   }finally{await context.close();}
  });
  console.log("PW_DIALOGUE_AUDIT "+JSON.stringify(result));
- expect(result.count).toBeGreaterThanOrEqual(154);expect(result.minDuration).toBeGreaterThan(.25);expect(result.minPeak).toBeGreaterThan(.005);
+ expect(result.count).toBe(197);expect(result.minDuration).toBeGreaterThan(.25);expect(result.minPeak).toBeGreaterThan(.005);
 });

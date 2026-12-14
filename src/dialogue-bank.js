@@ -1,7 +1,7 @@
 (() => {
  "use strict";
  // Authored recordings only: no arbitrary text synthesis or remote TTS.
- const clips=typeof module!=="undefined"?Object.assign(Object.create(null),...Array.from({length:8},(_,i)=>require("./dialogue-clips-"+i+".js"))):globalThis.practiceDialogueClips||Object.create(null);
+ const clips=typeof module!=="undefined"?Object.assign(Object.create(null),...Array.from({length:8},(_,i)=>require("./dialogue-clips-"+i+".js")),...Array.from({length:4},(_,i)=>require("./dialogue-extra-"+i+".js"))):globalThis.practiceDialogueClips||Object.create(null);
  /** Exact allowlist lookup. Private messages never enter playback. */
  function lookup(text,settings={}){
    if(settings.authored!==true||typeof settings.character!=="string"||typeof text!=="string")return null;

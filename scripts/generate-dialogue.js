@@ -58,8 +58,7 @@ if(process.argv[4]==="extension"){
    }
   }
  }
- const baseline=require("../src/dialogue-bank.js");
- for(const key of baseline.keys())lines.delete(key);
+ for(let shard=0;shard<8;shard++)for(const key of Object.keys(require("../src/dialogue-clips-"+shard+".js")))lines.delete(key);
 }
 const all=[...lines.entries()].sort(([a],[b])=>a.localeCompare(b,"en"));
 const groups=Number(process.argv[2]||1),group=Number(process.argv[3]||0);
