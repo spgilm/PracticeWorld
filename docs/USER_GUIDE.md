@@ -66,3 +66,6 @@ Explicit Save fictional task state is limited to supported workplace worlds; it 
 See [privacy and accessibility](PRIVACY_ACCESSIBILITY.md) for limitations and [testing](TESTING.md) for verification scope.
 
 The original general Communication repair board remains available alongside the new exact-phrase category.
+
+### Voice failure isolation (Pass 18)
+Test recorded voice plays a bundled, locally rendered MP3 saying Voice test without using speech synthesis. If it is audible but Test local voice is silent, media playback works and the speech API is the likely failing path. Enable Allow system voice for game narration only if acceptable, then use Test system voice; it bypasses explicit voice selection. Private speech never uses this route. Authored speech gets one default-route retry on a failed or stalled local request after opt-in. A recorded sample is not a general speech engine.

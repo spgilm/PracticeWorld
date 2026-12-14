@@ -16,7 +16,80 @@ function systemVoice(voices){return (Array.isArray(voices)?voices:[]).find(v=>v&
 function controller(synth,Utterance,notify=()=>{},events={}){
  let generation=0,active=false,rate=1,voiceId="",allowSystem=false,utterance=null;
  function stop(){generation++;active=false;utterance=null;try{synth?.cancel();}catch{}events.stop?.();}
- function speak(text,settings={}){stop();const parts=chunks(text);if(!parts.length)return false;if(!synth||!Utterance){notify("Read-aloud is unavailable on this device.");return false;}let voice,voices=[];const permitted=allowSystem&&settings.authored===true;try{voices=synth.getVoices();voice=chooseVoice(voices,voiceId);}catch{if(!permitted){notify("Unable to inspect local speech voices.");return false;}}if(!voice&&!permitted){notify("No local English speech voice is available. Install or enable an offline English voice in your device settings.");return false;}if(!voice)voice=systemVoice(voices);const owner=generation;active=true;let i=0;function next(){if(owner!==generation)return;if(i>=parts.length){active=false;utterance=null;events.complete?.();return;}const u=new Utterance(parts[i++]);utterance=u;if(voice)u.voice=voice;u.lang=voice?.lang||"en-US";u.rate=settings.authored===true&&settings.tone==="clear"?Math.max(.6,rate*.9):rate;u.pitch=profile(settings.character);u.volume=1;u.onstart=()=>{if(owner===generation)events.start?.();};let settled=false;u.onend=()=>{if(settled)return;settled=true;next();};u.onerror=()=>{if(settled)return;settled=true;if(owner===generation){generation++;active=false;utterance=null;events.stop?.();notify("Read-aloud stopped. You can try again.");}};try{if(synth.paused)synth.resume?.();events.request?.();synth.speak(u);}catch{settled=true;generation++;active=false;utterance=null;events.stop?.();notify("Read-aloud is unavailable.");}}next();return true;}
+ /**
+  * Speak bounded chunks. Authored speech may use system default only after opt-in.
+  * A failed explicit voice gets one system-default retry; private speech never does.
+  * @param {string} text Transient message.
+  * @param {object} settings Authored flag, character, tone and optional explicit system route.
+  * @returns {boolean} Whether a playback request was admitted (not proof of audibility).
+  */
+ function speak(text, settings = {}) {
+   stop();
+   const parts = chunks(text);
+   if (!parts.length) return false;
+   if (!synth || !Utterance) { notify("Read-aloud is unavailable on this device."); return false; }
+   const permitted = allowSystem && settings.authored === true;
+   let voice = null;
+   try { voice = chooseVoice(synth.getVoices(), voiceId); }
+   catch { if (!permitted) { notify("Unable to inspect local speech voices."); return false; } }
+   if (!voice && !permitted) {
+     notify("No local English speech voice is available. Install or enable an offline English voice in your device settings.");
+     return false;
+   }
+   // Omit voice entirely for the platform-default route; assigning a broken voice can prevent Android speech.
+   let defaultRoute = permitted && (settings.systemDefault === true || !voice);
+   const owner = generation;
+   let i = 0;
+   active = true;
+   function fail(message) {
+     if (owner !== generation) return;
+     generation++;
+     active = false;
+     utterance = null;
+     events.stop?.();
+     notify(message);
+   }
+   function next() {
+     if (owner !== generation) return;
+     if (i >= parts.length) { active = false; utterance = null; events.complete?.(); return; }
+     const u = new Utterance(parts[i]);
+     utterance = u;
+     if (!defaultRoute && voice) u.voice = voice;
+     u.lang = defaultRoute ? "en-US" : voice?.lang || "en-US";
+     u.rate = settings.authored === true && settings.tone === "clear" ? Math.max(.6, rate * .9) : rate;
+     u.pitch = profile(settings.character);
+     u.volume = 1;
+     let settled = false;
+     let started = false;
+     function retry() {
+       if (settled || owner !== generation) return;
+       settled = true;
+       if (permitted && !defaultRoute && !started) {
+         defaultRoute = true;
+         try { synth.cancel(); } catch {}
+         next();
+       } else {
+         fail("Read-aloud stopped. Try Test recorded voice to distinguish speech synthesis from media output.");
+       }
+     }
+     u.onstart = () => {
+       if (owner === generation && !settled) { started = true; events.start?.(); }
+     };
+     u.onend = () => {
+       if (settled || owner !== generation) return;
+       settled = true; i++; next();
+     };
+     u.onerror = retry;
+     try {
+       // Resume even when a platform incorrectly reports paused=false.
+       synth.resume?.();
+       events.request?.(retry);
+       synth.speak(u);
+     } catch { retry(); }
+   }
+   next();
+   return true;
+ }
  function setRate(v){if(!Number.isFinite(v)||v<.6||v>1.4)throw Error("Invalid speech rate");rate=v;}
  function setVoice(id){if(typeof id!=="string"||id.length>512)throw Error("Invalid voice selection");voiceId=id;}
  function setSystemVoice(on){allowSystem=on===true;stop();}return {speak,stop,setRate,setVoice,setSystemVoice,isActive:()=>active};
@@ -25,8 +98,11 @@ const api={clean,chunks,localVoice,controller,systemVoice,profile,voiceList,choo
 const status=document.getElementById("audio-status"),quickStatus=document.getElementById("audio-quick-status"),notify=t=>{status.textContent=t;quickStatus.textContent=t;};
 let watchdog=null;
 function clearWatch(){if(watchdog!==null){clearTimeout(watchdog);watchdog=null;}}
-const ctl=controller(window.speechSynthesis,window.SpeechSynthesisUtterance,notify,{request(){clearWatch();watchdog=setTimeout(()=>{notify("Speech has not started. Try Test voice, check media volume, or enable the optional system voice for game narration.");},4500);},start(){clearWatch();},complete(){clearWatch();},stop(){clearWatch();}});
+const ctl=controller(window.speechSynthesis,window.SpeechSynthesisUtterance,notify,{request(retry){clearWatch();watchdog=setTimeout(retry,4500);},start(){clearWatch();},complete(){clearWatch();},stop(){clearWatch();}});
 const systemOpt=document.getElementById("audio-system");
+const recorded=recordedVoiceKit.player(src=>new Audio(src),notify);
+document.getElementById("audio-recorded").addEventListener("click",()=>{ctl.stop();recorded.play();});
+document.getElementById("audio-system-test").addEventListener("click",()=>{if(!systemOpt.checked){notify("Enable Allow system voice for game narration first. Private messages remain local-only.");return;}readAuthored("PracticeWorld system voice test.",{systemDefault:true});});
 const toolbar=document.getElementById("audio-tools"),toggle=document.getElementById("audio-listen"),auto=document.getElementById("audio-auto"),focusAudio=document.getElementById("audio-focus"),scanAudio=document.getElementById("audio-scan"),voiceSelect=document.getElementById("audio-voice");
 let listening=false,last=null,lastAutomatic="",scanTarget=null;
 const selector="button,a,label,input,textarea,select,h1,h2,h3,h4,h5,h6,p,li,small,strong,footer,[role=status],[aria-label]";
@@ -43,7 +119,7 @@ function accessibleText(node,isVisible=visible){
  return clean(node.getAttribute("aria-label")||plain(node,isVisible));
 }
 function targetFor(node){if(!(node instanceof Element))return null;return node.closest("button,a,input,textarea,select")||node.closest(selector);}
-function say(value,settings={},remember=true){const t=clean(value);if(!t)return false;notify("");if(remember)last={text:t,settings};return ctl.speak(t,settings);}
+function say(value,settings={},remember=true){recorded.stop();const t=clean(value);if(!t)return false;notify("");if(remember)last={text:t,settings};return ctl.speak(t,settings);}
 function screenLines(){
  // Reuse ancestor visibility within this traversal, including hidden/ARIA-hidden exclusions.
  const readVisible=practiceUI.visibilitySnapshot(n=>n.parentElement,n=>{
@@ -65,7 +141,7 @@ function readAuthored(value,settings={}){return say(value,{...settings,authored:
 function readDialogue(){const d=dialogue();readAuthored(d.text,{character:d.character,tone:d.tone});}
 function readFocus(){const h=document.getElementById("screen-title");if(auto.checked&&h&&!/paused/i.test(h.textContent)){const d=dialogue();lastAutomatic=clean(d.text);readAuthored(d.text,{character:d.character,tone:d.tone});}}
 function readStatus(t){const value=clean(t);if(!value)return;if((auto.checked||focusAudio.checked||scanAudio.checked)&&!lastAutomatic.includes(value))say(value);}
-function stop(){ctl.stop();last=null;lastAutomatic="";scanTarget?.classList.remove("audio-scan-target");scanTarget=null;}
+function stop(){recorded.stop();ctl.stop();last=null;lastAutomatic="";scanTarget?.classList.remove("audio-scan-target");scanTarget=null;}
 function refreshVoices(){let voices=[];try{voices=voiceList(window.speechSynthesis?.getVoices()||[]);}catch{}const selected=voiceSelect.value;voiceSelect.replaceChildren(new Option("Automatic local voice",""));for(const v of voices){if(typeof v.voiceURI==="string"&&v.voiceURI)voiceSelect.add(new Option(v.name||v.lang,v.voiceURI));}if([...voiceSelect.options].some(o=>o.value===selected))voiceSelect.value=selected;else ctl.setVoice("");document.getElementById("audio-availability").textContent=voiceStatus(voices);return voices;}
 function scanControls(){return [...document.querySelectorAll("#screen button,#screen input,#screen textarea,#screen select,nav button")].filter(n=>visible(n)&&!n.disabled&&n.tabIndex!==-1);}
 function nextControl(){const list=scanControls(),i=list.indexOf(scanTarget);scanTarget?.classList.remove("audio-scan-target");scanTarget=list.length?list[(i+1)%list.length]:null;if(scanTarget){scanTarget.classList.add("audio-scan-target");say(accessibleText(scanTarget));}else say("No available control.");}
@@ -82,7 +158,7 @@ document.getElementById("audio-start").addEventListener("click",()=>{auto.checke
 document.getElementById("audio-check").addEventListener("click",()=>{const voices=refreshVoices();if(voices.length||systemOpt.checked)readAuthored("Audio is available. If you can hear this, your speech voice is working.");else notify(voiceStatus(voices)+" Enable an offline voice or opt in to system narration below.");});
 systemOpt.addEventListener("change",()=>{ctl.setSystemVoice(systemOpt.checked);if(systemOpt.checked)readAuthored("System game narration enabled. Your own typed and AAC messages still require a local voice.");else notify("System narration disabled. Only local voices will be used.");});
 document.getElementById("audio-help").addEventListener("click",()=>say("Audio controls. Read screen reads visible text. Listen to text lets you select a control to hear it without activating it. Turn listen mode off to play. Read my draft speaks your current message. Read focused controls speaks each control as you move to it. Automatic narration reads the current dialogue or instructions. Stop audio stops speech. Choose a speech speed. Replay repeats the last spoken message on this screen. Next control and activate control are manual scanning options."));
-document.getElementById("audio-stop").addEventListener("click",()=>{ctl.stop();globalThis.skillSound?.stop();notify("");});
+document.getElementById("audio-stop").addEventListener("click",()=>{recorded.stop();ctl.stop();globalThis.skillSound?.stop();notify("");});
 document.getElementById("audio-rate").addEventListener("change",e=>ctl.setRate(Number(e.target.value)));
 voiceSelect.addEventListener("change",()=>{ctl.stop();ctl.setVoice(voiceSelect.value);say("Voice selected.");});
 window.speechSynthesis?.addEventListener?.("voiceschanged",refreshVoices);refreshVoices();
