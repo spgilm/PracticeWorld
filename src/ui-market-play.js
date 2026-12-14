@@ -1,6 +1,12 @@
+/**
+ * ui-market-play.js — Supermarket, cupboard, picnic and companion play renderer. Calls the shared wallet and pet model; scene transitions preserve fictional session inventory.
+ * See docs/ARCHITECTURE.md and docs/MODULE_REFERENCE.md for ownership.
+ */
 "use strict";
 let marketGame=marketPlay.start(),marketRoom="shop",marketOrigin="learner-hub";
+/** Capture the caller for predictable return navigation and synchronize shared pet identity when entering companion play. */
 function openMarketPlay(room="shop"){marketOrigin=mode;marketRoom=room;if(room==="pet"){marketGame={...marketGame,pet:personal.pet,petPose:personal.petAction||"rest",petToy:null};}mode="market-play";render();focusTitle();}
+/** Render the active room from authoritative session state; user actions commit before redraw and optional effects. */
 function renderMarketPlay(){
  const titles={shop:"Town supermarket",pantry:"My kitchen cupboard",picnic:"Picnic in the park",pet:"Play with a pet"},p=panel(titles[marketRoom]);p.classList.add("market-play");
  const leave=()=>{marketGame=marketPlay.transition(marketGame,{type:"resume"});mode=marketOrigin;render();focusTitle();};

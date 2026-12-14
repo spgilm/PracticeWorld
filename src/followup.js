@@ -1,3 +1,7 @@
+/**
+ * followup.js — Optional post-activity folding and unpacking. Only eligible completed task inventory enters this state; preserve one-item-at-a-time transfers.
+ * See docs/ARCHITECTURE.md and docs/MODULE_REFERENCE.md for ownership.
+ */
 (() => {
   "use strict";
   // Optional post-activity rooms; the daily session owns all state in memory.

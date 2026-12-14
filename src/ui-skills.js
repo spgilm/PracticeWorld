@@ -1,3 +1,7 @@
+/**
+ * ui-skills.js — Daily living and kitchen renderer, hands-on control and contextual help. Preserve current choices through pauses and return-to-town caching.
+ * See docs/ARCHITECTURE.md and docs/MODULE_REFERENCE.md for ownership.
+ */
 "use strict";
 // Kitchen, daily skills, hands-on interaction and helper dialogue.
 // Definitions only: app.js owns session state and startup.

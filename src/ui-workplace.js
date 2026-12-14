@@ -1,3 +1,7 @@
+/**
+ * ui-workplace.js — Workplace and hands-on activity UI, local save controls and manual communication scanning. Do not save typed or AAC drafts.
+ * See docs/ARCHITECTURE.md and docs/MODULE_REFERENCE.md for ownership.
+ */
 "use strict";
 // Workplace and activity rendering: tasks, AAC, scanning and optional saving.
 // Definitions only: app.js owns session state and startup.

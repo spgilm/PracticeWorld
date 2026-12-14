@@ -1,5 +1,10 @@
+/**
+ * ui-cafe-play.js — Illustrated ingredient stacking and interactive garden art. Native controls commit state before optional animation; restore focus after redraw.
+ * See docs/ARCHITECTURE.md and docs/MODULE_REFERENCE.md for ownership.
+ */
 "use strict";
 // Touchable illustrated ingredients and a visible, evolving plate.
+/** Build decorative SVG from fixed authored food identifiers, never user strings. */
 function foodArt(id){
  const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");svg.setAttribute("viewBox","0 0 150 90");svg.setAttribute("aria-hidden","true");svg.classList.add("food-art");
  const art={
@@ -14,7 +19,9 @@ function foodArt(id){
  svg.innerHTML=art[id]||"";return svg;
 }
 let cafeGame=cafePlay.start(),cafeOrigin="home";
+/** Open the snack sandbox without clearing its current creation. */
 function openCafePlay(){cafeOrigin=mode;mode="cafe-play";render();focusTitle();}
+/** Project plate, drinks and recent creations, then bind native actions and restore focus. */
 function renderCafePlay(){
  const p=panel("Make a café snack");p.classList.add("cafe-play");
  const leave=()=>{cafeGame=cafePlay.transition(cafeGame,{type:"resume"});mode=cafeOrigin;render();focusTitle();};
@@ -41,6 +48,7 @@ function renderCafePlay(){
  cafeGame.served.forEach((item,index)=>{const card=el("div",undefined,"cafe-serving");const art=el("div",undefined,"cafe-serving-art");for(const id of [...item.layers,...(item.drink?[item.drink]:[])])art.append(foodArt(id));card.append(art,el("p",[...item.layers,...(item.drink?[item.drink]:[])].join(", ")),button("Remove snack "+(index+1),()=>act("removeServing",{index})));collection.append(card);});p.append(collection);
  p.append(...manualScanControls(p),button("Take a break",()=>act("pause")),button("Leave café",leave),guidance("Free play. No score or recipe to get right."));
 }
+/** Project the plant growth stage into a decorative drawing; growth itself belongs to personal-world. */
 function gardenPlantArt(id,stage){
  const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");svg.setAttribute("viewBox","0 0 140 130");svg.setAttribute("aria-hidden","true");svg.classList.add("garden-plant-art");
  const flower={basil:"#92bd60",sunflower:"#ffd356",tomato:"#ef7469",mint:"#8fd3aa",lavender:"#b99ae3"}[id];

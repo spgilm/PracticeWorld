@@ -1,10 +1,17 @@
+/**
+ * personal-world.js — Session-local shared wallet, apartment, garden, bowling, pet, souvenir and collection state. Fictional purchases are bounded and reversible choices remain available.
+ * See docs/ARCHITECTURE.md and docs/MODULE_REFERENCE.md for ownership.
+ */
 (()=>{"use strict";
 // Local fictional play state; no participant identity, messages, real money or rewards for compliance.
 const decor=[["plant","Plant","🪴"],["art","Wall art","🖼️"],["lamp","Lamp","💡"],["rug","Rug","▧"]];
 const outfits=["teal","blue","plum","gold"],themes=["sage","ocean","sand"];
 const crops=["basil","sunflower","tomato","mint","lavender"],missions=[["garden","Explore gardening"],["bowling","Try bowling"],["apartment","Decorate your space"]];
+/** Initialize a fresh fictional world, including wallet and empty collections. */
 function start(){return {wallet:20,orders:[],decor:[],outfit:"teal",theme:"sage",garden:{},pins:10,standing:Array.from({length:10},(_,i)=>i),rolls:0,rollPower:"standard",mission:null,positions:{},depths:{},harvests:{},painting:Array(12).fill("cream"),pet:null,petAction:null,memories:[],souvenirs:[],event:null};}
+/** Validate a venue and nonnegative integer price; debit only when funds suffice and retain a bounded order ledger. */
 function purchase(s,id,amount){if(!["cafe","store"].includes(id)||!Number.isInteger(amount)||amount<0)throw Error("Invalid purchase");if(amount>s.wallet)return {state:s,accepted:false};return {state:{...s,wallet:s.wallet-amount,orders:[...s.orders.slice(-49),{id,amount}]},accepted:true};}
+/** Apply one validated action to the world. Do not infer player intent from an unrelated activity. */
 function transition(s,a){
  if(a.type==="decor"){if(!decor.some(d=>d[0]===a.id))throw Error("Unknown decoration");return {...s,decor:s.decor.includes(a.id)?s.decor.filter(x=>x!==a.id):[...s.decor,a.id]};}
  if(a.type==="position"){if(!s.decor.includes(a.id)||!["left","middle","right"].includes(a.slot))throw Error("Invalid furniture placement");return {...s,positions:{...s.positions,[a.id]:a.slot}};}

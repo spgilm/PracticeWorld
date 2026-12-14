@@ -1,3 +1,7 @@
+/**
+ * ui-avatar.js — One-category-at-a-time avatar editor. Drafts change preview only until explicitly applied; saving is voluntary and separate.
+ * See docs/ARCHITECTURE.md and docs/MODULE_REFERENCE.md for ownership.
+ */
 "use strict";
 // One appearance category at a time. Drafts are not applied until the player chooses Use this avatar.
 let avatarProfile=(()=>{try{return avatarKit.load(localStorage);}catch{return avatarKit.start();}})();

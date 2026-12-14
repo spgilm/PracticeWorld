@@ -1,8 +1,14 @@
+/**
+ * cafe-play.js — Independent free-play snack assembly. Ingredients, drinks and serving history are fictional and do not debit the wallet or consume pantry stock.
+ * See docs/ARCHITECTURE.md and docs/MODULE_REFERENCE.md for ownership.
+ */
 (()=>{"use strict";
 // Free-play café: fictional food only; no real appliance or food safety claims.
 const ingredients=[["bread","Bread"],["cheese","Cheese"],["lettuce","Lettuce"],["tomato","Tomato"],["cucumber","Cucumber"]];
 const drinks=[["water","Water"],["tea","Tea"],["juice","Juice"]];
+/** Initialize an empty plate and bounded serving history. */
 function start(){return {layers:[],drink:null,served:[],paused:false};}
+/** Apply a single free-play action; pause gates changes, and serving copies the creation before clearing the plate. */
 function transition(s,a){
  if(a.type==="pause")return {...s,paused:true};
  if(a.type==="resume")return {...s,paused:false};

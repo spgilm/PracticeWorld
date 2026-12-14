@@ -1,3 +1,7 @@
+/**
+ * recreation.js — Untimed transit, golf, fishing, music, art, photos and accessibility state. Collections are bounded and actions optional.
+ * See docs/ARCHITECTURE.md and docs/MODULE_REFERENCE.md for ownership.
+ */
 (()=>{"use strict";
 // Untimed recreational state, with no personal data, compulsory goals or economic rewards.
 const stops=["Town square","Garden","Lakeside","Arts center"],colors=["teal","blue","plum","gold","green"],views=["Town square","Lakeside","Garden","Arts center"],notes=["C","D","E","G","A"];

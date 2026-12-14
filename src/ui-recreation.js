@@ -1,3 +1,7 @@
+/**
+ * ui-recreation.js — Illustrated recreational activities and preference panel. Audio playback is explicitly requested, local and cancellable; movement effects respect reduced motion.
+ * See docs/ARCHITECTURE.md and docs/MODULE_REFERENCE.md for ownership.
+ */
 "use strict";
 // Original vector artwork and untimed recreation controls. No external image or audio requests.
 const recreationTitles={transit:"Town bus",golf:"Miniature golf",fishing:"Lakeside fishing",music:"Music studio",photo:"Photography walk",wardrobe:"Wardrobe",gallery:"Artwork gallery"};

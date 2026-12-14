@@ -1,3 +1,7 @@
+/**
+ * ui-followup.js — Render optional folding/unpacking rooms and native station controls. Domain transitions own transfer outcomes.
+ * See docs/ARCHITECTURE.md and docs/MODULE_REFERENCE.md for ownership.
+ */
 "use strict";
 // Optional room UI. Only the owning daily session changes; the renderer is disposable.
 

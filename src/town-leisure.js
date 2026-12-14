@@ -1,3 +1,7 @@
+/**
+ * town-leisure.js — Earlier hands-on café, grocery, furnishing and picnic tasks. Pick/place/review/confirm transitions and optional dining; the shell owns actual fictional wallet debit.
+ * See docs/ARCHITECTURE.md and docs/MODULE_REFERENCE.md for ownership.
+ */
 (()=>{"use strict";
 // Session-only leisure activities. No real payment, scores, or required participation.
 const places=[
