@@ -1281,3 +1281,18 @@ display:none}
 .bowling-ball{width:44px;height:44px;border-radius:50%;background:#26486a;color:#dce8f5;display:grid;place-items:center;font-size:20px}
 .shared-aac{border:2px solid #57796e;border-radius:14px;padding:12px;margin:12px 0}.shared-aac[hidden]{display:none}.shared-aac .board{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:6px}.shared-aac button{min-height:48px}.shared-aac input{max-width:100%}
 @media(max-width:400px){.furniture-layout>div{font-size:.9rem;padding:4px}.paint-tile{min-height:48px}}
+
+/* Original local vector art and preference-controlled visual density. */
+.recreation-art{display:block;width:100%;max-width:420px;height:auto;border-radius:12px}
+.recreation-scene{display:flex;flex-direction:column;align-items:center;gap:10px;border:2px solid #52776d;background:#edf3eb;color:#173d35;border-radius:16px;padding:14px;overflow-wrap:anywhere}
+.recreation-scene .character-illustration{width:120px;height:180px}
+.golf-track{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));width:100%;max-width:420px;gap:3px}
+.golf-track span{display:grid;place-items:center;min-height:36px;background:#d4e7b6;color:#173d35;border:1px solid #557a58;border-radius:6px}
+.gallery-frame{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:min(100%,260px);border:5px solid #826b54;aspect-ratio:4/3}
+.gallery-frame span{display:block;min-width:0}
+.simple-play .recreation-art,.simple-play .illustrated-town .mode-art,.simple-play .personal-scene>.recreation-art{display:none}
+.high-contrast-play .recreation-scene,.high-contrast-play .personal-scene,.high-contrast-play .leisure-scene{background:#fff;color:#000;border:3px solid #000}
+.high-contrast-play .panel button:not(.paint-tile){background:#fff;color:#000;border:2px solid #000}
+.high-contrast-play button:focus-visible{outline:3px solid #1145b8;outline-offset:3px}
+.no-play-motion *{animation-duration:0s!important;transition-duration:0s!important;scroll-behavior:auto!important}
+#play-preferences label{display:flex;align-items:center;gap:10px;min-height:48px}
