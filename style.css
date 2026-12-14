@@ -1459,3 +1459,48 @@ nav[aria-label="Practice modes"] #shared-aac-toggle{background:#c7e9ff}nav[aria-
 .world-demo #audio-start:hover{background:#b9e5ff;color:#183d6d}
 .high-contrast-play .world-demo #audio-start{background:white;color:black;border-color:black;box-shadow:none}
 @media(max-width:380px){.world-demo{gap:6px}.world-demo>span{display:none}.world-demo #audio-start{font-size:.76em;padding:5px;max-width:42%}}
+
+/* Site-wide illustrated visual language: retain the distinct gameplay geometry and states. */
+.world-panel{--scene-tone:#d9efff;--scene-edge:#a3bee2}
+.world-panel[data-screen-mode="personal"],.world-panel[data-screen-mode="daily"],.world-panel[data-screen-mode="kitchen"]{--scene-tone:#dff5dc;--scene-edge:#a8cba9}
+.world-panel[data-screen-mode="recreation"],.world-panel[data-screen-mode="center"]{--scene-tone:#e8ddff;--scene-edge:#bba9e4}
+.world-panel[data-screen-mode="life"],.world-panel[data-screen-mode="learner-chat"],.world-panel[data-screen-mode="aac"]{--scene-tone:#d7ecff;--scene-edge:#a8c3e7}
+.world-panel[data-screen-mode="leisure"],.world-panel[data-screen-mode="activity"],.world-panel[data-screen-mode="grocery"]{--scene-tone:#fff0c6;--scene-edge:#dcc38b}
+.world-panel:not(.world-home):not(.world-learner)>h2{background:linear-gradient(135deg,#fff9,var(--scene-tone));border:3px solid white;border-radius:18px;padding:11px 14px;margin:0 0 13px;box-shadow:0 3px 0 var(--scene-edge)}
+.world-panel :is(.daily-scene,.kitchen-scene,.activity-scene,.leisure-scene,.recreation-scene,.personal-scene,.downtown-scene,.perspective-room,.avatar-location-preview,.avatar-conversation){border:4px solid white;border-radius:23px;box-shadow:0 3px 0 var(--scene-edge);overflow:hidden}
+.world-panel :is(.scene-actions,.room-task,.context-offer,.daily-destination,.hands-panel,.skill-helper,.scene-inventory,.life-dialog,.skill-dialog,.cafe-menu){border:3px solid white;border-radius:20px;box-shadow:0 3px 0 var(--scene-edge)}
+.world-panel :is(.room-task,.context-offer,.scene-actions,.hands-panel,.skill-helper,.scene-inventory){background:linear-gradient(140deg,#fff,var(--scene-tone));color:var(--world-ink)}
+.world-panel :is(.life-dialog,.skill-dialog){background:#f4f8ff;color:var(--world-ink)}
+.world-panel :is(.life-dialog,.skill-dialog) .reply,.world-panel .skill-helper-reply{background:white;border:2px solid #a8c8ed;border-radius:17px;padding:12px;color:var(--world-ink)}
+.world-panel .visual-choices .choice-response,.world-panel .communication-modes button{background:#dceeff;color:var(--world-ink);border:3px solid white;border-radius:17px;box-shadow:0 3px 0 #a9c6e8}
+.world-panel .visual-choices .spoken-choice:nth-child(3n+2) .choice-response{background:#dcf5df;box-shadow:0 3px 0 #add5b0}
+.world-panel .visual-choices .spoken-choice:nth-child(3n) .choice-response{background:#fff0c6;box-shadow:0 3px 0 #ddc58b}
+.world-panel .symbol-board button:not([aria-pressed="true"]){background:#e2efff;color:var(--world-ink);border:3px solid white;box-shadow:0 2px 0 #b0c6e4}
+.world-panel .symbol-board button:not([aria-pressed="true"]):nth-child(3n+2){background:#e8ddff;box-shadow:0 2px 0 #c2b2e7}
+.world-panel .symbol-board button:not([aria-pressed="true"]):nth-child(3n){background:#dcf5df;box-shadow:0 2px 0 #b3d9b7}
+.world-panel .map-tile{background:linear-gradient(145deg,#fff,#e0efff);border:3px solid white;box-shadow:0 3px 0 #b2c7e4}
+.world-panel .map-tile.here{background:#dcf5df;outline:3px solid #377d64;outline-offset:-3px}
+.world-panel .avatar-stage-control{border:4px solid white;border-radius:22px;background:#456ba2;box-shadow:0 3px 0 #a6bde0}
+.world-panel .avatar-stage-label{color:white;background:#315b95}
+.world-panel .object-card,.world-panel .garden-pot,.world-panel .memory-card,.world-panel .leisure-object{border:3px solid white;border-radius:16px;box-shadow:0 2px 0 var(--scene-edge)}
+.world-panel .furniture-zone{background:#fff8e5;border:3px solid white;box-shadow:0 2px 0 #d7c8a0}
+#play-preferences,.audio-tools{background:linear-gradient(145deg,#fff,#e5efff);border:4px solid white;border-radius:23px;box-shadow:0 3px 0 #bdcce6}
+.avatar-home-entry{display:flex!important;flex-direction:row!important;align-items:center;justify-content:center;gap:14px;width:100%;min-height:78px;padding:8px;font-size:1.1em;margin-top:4px}
+.avatar-home-entry .character-illustration{width:52px;height:70px;flex:none}
+.avatar-editor-preview{position:relative;isolation:isolate;display:grid;place-items:center;min-height:210px;height:clamp(210px,38vw,290px);overflow:hidden;background:#d3efff;border:4px solid white;border-radius:24px;box-shadow:0 3px 0 #a7c9e3;margin:10px 0 18px}
+.avatar-editor-preview>.character-illustration{height:93%;width:auto;max-width:90%;max-height:none;filter:drop-shadow(0 4px 2px #21394c22)}
+.avatar-editor-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:10px 0}
+.avatar-editor-tabs button{min-height:52px;min-width:0;text-align:center;padding:7px 4px;overflow-wrap:anywhere}
+.avatar-editor-tabs button[aria-pressed="true"]{background:#305c99;color:#fff;border-color:#305c99;outline:0}
+.avatar-editor-choices{padding:10px 0}.avatar-editor-choices h3{margin:0 0 10px}
+.avatar-option-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.avatar-option-grid .avatar-option{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;min-height:90px;padding:7px 4px;min-width:0;overflow-wrap:anywhere;background:linear-gradient(140deg,#fff9,transparent),var(--tile);color:var(--world-ink);border:3px solid white;border-radius:18px;box-shadow:0 3px 0 var(--tile-edge)}
+.avatar-option-grid .avatar-option[aria-pressed="true"]{outline:3px solid #285a99;outline-offset:-3px}
+.avatar-option-grid .avatar-option:focus-visible{outline:4px solid #a14300;outline-offset:3px}
+.avatar-option-grid .character-illustration{width:100%;max-width:70px;height:60px}
+.avatar-color-swatch{width:42px;height:42px;max-width:100%;border:3px solid #fff;outline:1px solid #53627b;border-radius:50%;flex:none}
+.simple-play .avatar-editor-preview .world-welcome-art{display:none}
+.high-contrast-play .world-panel :is(.daily-scene,.kitchen-scene,.activity-scene,.leisure-scene,.recreation-scene,.personal-scene,.downtown-scene,.perspective-room,.avatar-location-preview,.avatar-conversation,.scene-actions,.room-task,.context-offer,.daily-destination,.hands-panel,.skill-helper,.scene-inventory,.life-dialog,.skill-dialog,.cafe-menu,.map-tile,.object-card,.garden-pot,.memory-card,.leisure-object,.furniture-zone),.high-contrast-play .world-panel>h2,.high-contrast-play .avatar-editor-preview,.high-contrast-play #play-preferences,.high-contrast-play .audio-tools{background:#fff;color:#000;border-color:#000;box-shadow:none}
+.high-contrast-play .world-panel :is(.choice-response,.communication-modes button,.symbol-board button,.avatar-option,.avatar-stage-control){background:#fff!important;color:#000!important;border:2px solid #000!important;box-shadow:none}
+.high-contrast-play .avatar-editor-preview .world-welcome-art{display:none}
+@media(max-width:600px){.avatar-editor-tabs,.avatar-option-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.avatar-editor-preview{height:215px}.world-panel:not(.world-home):not(.world-learner)>h2{padding:9px;font-size:1.3rem}.avatar-option-grid .avatar-option{min-height:78px}}
