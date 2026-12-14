@@ -111,3 +111,5 @@ Follow-up movement projects an accepted domain transition into a source/destinat
 
 ## Character communication (Pass 17)
 Live application: https://practiceworld.onrender.com/. `character.js` resolves a finite allowlist of explicit repair requests, retains bounded intent/counter metadata rather than transcripts, and delegates other inputs to existing authored rules. Original scenario choices retain precedence. `ui-character.js` provides optional replay and repair controls; direct repair actions preserve unsent drafts, while explicit submission follows existing draft clearing. Slower speech is restricted to authored narration and preserves local/private speech policy. New regression execution pending.
+
+Pass 17 portraits use original inline SVG with finite character palettes, decorative accessibility semantics and an authored speaking/listening pose. No external image or voice service is required. The new conversation-repair category has a unique ID; the older general AAC repair board remains available.

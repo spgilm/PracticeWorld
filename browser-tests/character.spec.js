@@ -9,6 +9,8 @@ test("repair command preserves unsent draft and offers AAC repair words",async({
  await expect(page.locator(".life-dialog .reply")).toContainText("Thank you for correcting me");
  await page.getByRole("button",{name:"Build a sentence with AAC"}).click();
  await page.getByRole("button",{name:"Communication repair",exact:true}).click();
+ await expect(page.getByRole("button",{name:"show me",exact:true})).toBeVisible();
+ await page.getByRole("button",{name:"Conversation repair phrases",exact:true}).click();
  await page.getByRole("button",{name:"another way",exact:true}).click();
  await page.getByRole("button",{name:"Communicate AAC sentence"}).click();
  await expect(page.locator(".life-dialog")).toHaveAttribute("data-speech-tone","clear");
@@ -22,4 +24,24 @@ test("activity partner repair and voluntary stop keep activity objects",async({p
  await page.getByRole("button",{name:"Stop this conversation"}).click();
  await expect(page.getByRole("button",{name:"Resume activity conversation"})).toBeVisible();
  await expect(page.locator(".daily-destination")).toContainText("Shirt");
+});
+
+test("original portrait is decorative and slower replay preserves draft",async({page})=>{
+ await page.addInitScript(()=>{
+  window.characterSpeech=[];
+  const synth=new EventTarget();
+  Object.assign(synth,{getVoices:()=>[{localService:true,lang:"en-US",voiceURI:"local",name:"Local"}],cancel(){},speak(u){window.characterSpeech.push({text:u.text,rate:u.rate});u.onend?.();}});
+  Object.defineProperty(window,"speechSynthesis",{value:synth});
+  window.SpeechSynthesisUtterance=class{constructor(text){this.text=text;}};
+ });
+ await page.goto(url);
+ await page.getByRole("button",{name:"Student life · workplace"}).click();
+ await expect(page.locator(".character-illustration")).toHaveAttribute("aria-hidden","true");
+ await page.getByRole("button",{name:"Write a reply"}).click();
+ await page.getByLabel("Your reply").fill("unsent private message");
+ await page.getByRole("button",{name:"Hear that again slowly"}).click();
+ const speech=await page.evaluate(()=>window.characterSpeech.at(-1));
+ expect(speech.rate).toBeCloseTo(.9);
+ expect(speech.text).not.toContain("unsent private message");
+ await expect(page.getByLabel("Your reply")).toHaveValue("unsent private message");
 });

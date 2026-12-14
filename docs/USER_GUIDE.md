@@ -42,7 +42,7 @@ Pass 17 repair controls (introduced in the current development build; see checkp
 - Ask for another explanation: requests an authored alternative explanation.
 - Correct a misunderstanding: acknowledges a communication correction without requiring the participant to repeat the same message.
 - Stop this conversation: pauses the exchange; the activity remains available where supported.
-- Communication repair / Activity communication repair: AAC categories with repeat, rephrase, correction and stop phrases.
+- Conversation repair phrases / Activity communication repair: AAC categories with repeat, rephrase, correction and stop phrases.
 
 Direct repair commands retain an unsent draft; ordinary explicit submission clears it according to the existing screen behavior. Unknown phrases may produce a generic clarification response. Characters cannot understand unrestricted language reliably.
 
@@ -64,3 +64,5 @@ Listen mode reads without activating selected controls; switch it off to play. A
 Explicit Save fictional task state is limited to supported workplace worlds; it stores only fictional IDs in this browser. Restore opens paused. Delete saved practice removes the application's key. Other progress is in memory only; it is not synced or saved after reload. No private drafts, custom words or conversation transcript are written to storage. Use fictional information and clear the session before another participant uses the device.
 
 See [privacy and accessibility](PRIVACY_ACCESSIBILITY.md) for limitations and [testing](TESTING.md) for verification scope.
+
+The original general Communication repair board remains available alongside the new exact-phrase category.

@@ -132,3 +132,5 @@ Live project: https://practiceworld.onrender.com/. Recovered 55ffc0952371e20eb04
 
 ## Pass 17 documentation overhaul
 Live project: https://practiceworld.onrender.com/ . Replaced outdated README landing content with current project guide and explicit verification status; preserved original README verbatim in HISTORY.md; added USER_GUIDE.md, PRIVACY_ACCESSIBILITY.md and TESTING.md, expanded ARCHITECTURE.md while retaining earlier architecture notes. Documentation distinguishes planned/implemented/verified behavior and static source versus deployment evidence.
+
+Pass 17 feature CI 49207158002: 1160 unit (151378119685), 48 WebKit (151378119706) passed; Chromium 151378119390 had 139 passed and one new test failure due to duplicate repair-category label and ID. Corrected production category identity and added an assertion that the original repair board remains available. Added original shared SVG character portraits, helper unclear-pose metadata, two audio-policy unit cases and one browser replay/portrait case. Targets 1162 unit, 141 Chromium; latest execution pending. No historical test altered.

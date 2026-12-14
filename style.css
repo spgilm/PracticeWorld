@@ -1186,3 +1186,6 @@ display:none}
 /* Optional repair commands retain native focus, wrapping and touch targets. */
 .character-repair { padding: 8px; border: 1px solid #8caa95; border-radius: 10px; }
 .character-repair button { min-height: 44px; }
+
+/* Shared original character portraits use authored poses without timed animation. */
+.character-illustration { display: block; width: 100%; height: 100%; max-height: 260px; object-fit: contain; }
