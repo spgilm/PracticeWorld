@@ -1262,3 +1262,8 @@ display:none}
 .leisure-object span{font-size:clamp(32px,6vw,54px);line-height:1.2}
 .leisure-inventory{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;background:#173d35;color:#fff;padding:12px;border-radius:10px}
 @media(max-width:420px){.leisure-scene{padding:10px;gap:8px;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}.leisure-object{min-width:48px}}
+
+.personal-scene{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px;min-height:200px;padding:18px;border:2px solid #597a70;border-radius:18px;background:linear-gradient(#dce8d5 65%,#bca78e 65%);color:#173d35}
+.personal-scene.theme-ocean{background:linear-gradient(#d2e9f1 65%,#a7bac3 65%)}.personal-scene.theme-sand{background:linear-gradient(#f2e5cc 65%,#c9aa80 65%)}
+.personal-scene .character-illustration{width:120px;height:180px}.personal-decor{display:flex;flex-wrap:wrap;gap:10px;flex:1;min-width:120px}.personal-decor>div,.garden-pot{background:#fffaf0;border:2px solid #7a8871;border-radius:12px;padding:16px;font-size:1.15rem}
+.bowling-pins{display:grid;grid-template-columns:repeat(5,minmax(28px,1fr));gap:8px;width:100%;max-width:360px;background:#b98958;padding:16px;border-radius:12px}.bowling-pins span{display:grid;place-items:center;min-height:48px;font-size:2rem;color:#fff;background:#594638;border-radius:10px}
