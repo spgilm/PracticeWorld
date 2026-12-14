@@ -1504,3 +1504,31 @@ nav[aria-label="Practice modes"] #shared-aac-toggle{background:#c7e9ff}nav[aria-
 .high-contrast-play .world-panel :is(.choice-response,.communication-modes button,.symbol-board button,.avatar-option,.avatar-stage-control){background:#fff!important;color:#000!important;border:2px solid #000!important;box-shadow:none}
 .high-contrast-play .avatar-editor-preview .world-welcome-art{display:none}
 @media(max-width:600px){.avatar-editor-tabs,.avatar-option-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.avatar-editor-preview{height:215px}.world-panel:not(.world-home):not(.world-learner)>h2{padding:9px;font-size:1.3rem}.avatar-option-grid .avatar-option{min-height:78px}}
+
+/* Hands-on play: touch the object to change the world, with keyboard equivalents. */
+.world-play-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}
+.world-play-grid .world-tile{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:105px;padding:9px;gap:5px;font-size:1.06em}
+.world-play-grid .world-sticker{max-width:105px}
+.cafe-play-welcome{display:flex;align-items:center;gap:12px;border:4px solid white;background:#d8efff;color:var(--world-ink);border-radius:20px;padding:10px;margin-bottom:12px;box-shadow:0 3px 0 #b5cce5}
+.cafe-play-welcome .world-morgan{width:78px;flex:none;border-radius:50%;border:3px solid white}
+.cafe-play-welcome p{margin:0;font-weight:700;overflow-wrap:anywhere}
+.cafe-counter{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);align-items:end;gap:10px;min-height:225px;background:linear-gradient(#b6def3 0 35%,#f0d4a4 35% 100%);border:4px solid white;border-radius:24px;padding:14px;box-shadow:0 4px 0 #d8b582}
+.cafe-plate{position:relative;isolation:isolate;display:grid;place-items:center;min-height:175px;color:#173452}
+.cafe-plate::before{content:"";position:absolute;inset:auto 4% 0;height:44%;border-radius:50%;background:#fff9ee;border:5px solid #91bbdb;box-shadow:0 5px 0 #a88c69;z-index:-1}
+.cafe-stack{position:absolute;inset:0 8% 10px;pointer-events:none}.cafe-stack .food-art{position:absolute;left:50%;transform:translateX(-50%);width:min(100%,180px);height:85px;filter:drop-shadow(0 3px 0 #6c4e3525)}
+.cafe-plate>p{align-self:end;margin-bottom:22px;font-weight:700}
+.cafe-drink{min-height:100px;display:grid;justify-items:center;align-content:end;color:#173452;min-width:0}.cafe-drink p{margin:4px 0;font-weight:700}
+.food-art{display:block;width:100%;max-width:140px;height:auto;pointer-events:none}
+.cafe-summary{background:#eaf5ff;color:var(--world-ink);border-radius:14px;padding:10px;font-weight:700;overflow-wrap:anywhere}
+.cafe-ingredient-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.cafe-ingredient-grid .world-tile,.cafe-drinks .world-tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:90px;padding:5px;overflow-wrap:anywhere}
+.cafe-ingredient-grid .food-art,.cafe-drinks .food-art{max-width:95px}
+.cafe-servings{margin-top:18px;padding:12px;border:3px solid white;background:#f4edff;border-radius:20px;box-shadow:0 3px 0 #c6b4e7}
+.cafe-serving{background:white;border-radius:14px;padding:8px;margin:8px 0;overflow-wrap:anywhere}.cafe-serving-art{display:flex;flex-wrap:wrap;gap:2px}.cafe-serving-art .food-art{width:45px;height:30px}
+.interactive-garden{background:linear-gradient(#c3e9ff 0 30%,#c7e9b6 30% 100%)}.garden-pot-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;width:100%}
+.garden-pot-grid .garden-pot-button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:140px;padding:6px;overflow-wrap:anywhere}
+.garden-plant-art{width:100%;max-width:110px;height:auto;pointer-events:none}.garden-pot-button small{display:block;font-weight:600;font-size:.8em}
+.illustrated-pins{background:linear-gradient(90deg,#bc966b,#f4d7a8 12%,#e5bd87 88%,#bc966b);border:3px solid white;box-shadow:0 3px 0 #ad8968;max-width:420px}
+.illustrated-pins .bowling-pin-slot{min-height:62px;background:transparent;color:#173452}.bowling-pin-slot svg{height:64px;width:34px;max-width:100%}
+.illustrated-pins .bowling-pin-slot[data-standing="false"]{border-bottom:2px dashed #a88a67}
+.high-contrast-play .cafe-counter,.high-contrast-play .cafe-play-welcome,.high-contrast-play .cafe-summary,.high-contrast-play .cafe-servings,.high-contrast-play .interactive-garden{background:white;color:black;border-color:black;box-shadow:none}
+@media(max-width:650px){.cafe-ingredient-grid,.garden-pot-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cafe-counter{padding:8px;min-height:205px}.cafe-stack .food-art{height:70px}.cafe-play-welcome .world-morgan{width:58px}.garden-pot-grid .garden-pot-button{min-height:112px}}
