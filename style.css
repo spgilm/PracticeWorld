@@ -1309,3 +1309,5 @@ display:none}
 .apartment-furniture{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}.furniture-art{width:100%;max-width:88px;height:auto}
 .simple-play .downtown-art,.simple-play .furniture-art{display:none}
 .high-contrast-play .downtown-scene,.high-contrast-play .downtown-step{background:#fff;color:#000;border-color:#000}
+
+.downtown-entrances{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;padding:6px}.downtown-entrances button{min-height:52px;padding:5px;overflow-wrap:anywhere;font-size:.88rem}.downtown-entrances button[aria-pressed="true"]{outline:3px solid #267759;outline-offset:-3px}@media(max-width:600px){.downtown-entrances{grid-template-columns:repeat(2,minmax(0,1fr))}}
