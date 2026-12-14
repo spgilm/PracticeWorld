@@ -8,7 +8,7 @@ function learnerHome(){learnerChat=null;learnerPaused=false;guidedReturn=false;m
 function renderLearnerHub(){
  const p=panel("Where would you like to go?");
  if(learnerPaused){p.append(el("p","Take your time. You can come back whenever you want."),button("Keep playing",()=>{learnerPaused=false;render();focusTitle();},"primary"),button("Stop playing",()=>{home();focusTitle();}));return;}
- p.classList.add("world-learner");p.append(el("p","You are playing as yourself. Choose one place or activity.","player-role"));
+ p.classList.add("world-learner");p.append(worldWelcome(),el("p","You are playing as yourself. Choose one place or activity.","player-role"));
  const board=el("div",undefined,"grid visual-launcher learner-places");
  for(const [label,art,tone,action] of [["Visit the café","cafe","sun",()=>openLearnerChat("cafe")],["Talk with Morgan","talk","sky",()=>openLearnerChat("friend")],["Go bowling","bowling","lilac",()=>{guidedReturn=true;openPersonal("bowling");}]]){
   const b=worldTile(label,action,art,tone);b.dataset.scan="true";board.append(b);
@@ -22,7 +22,7 @@ function renderLearnerChat(){
  p.classList.add("world-conversation");p.append(el("p","You: "+d.player+"  ·  "+d.person+": "+d.other,"player-role"));
  if(learnerChat.lastChoice)p.append(el("p","You said: "+learnerChat.lastChoice,"player-turn"));
  const scene=el("div",undefined,"learner-chat-scene");
- const picture=characterIllustration(d.person,"listening");const portrait=el("div",undefined,"world-portrait");portrait.append(picture);const speech=el("div",undefined,"learner-speech");speech.dataset.character=d.person;
+ const picture=d.person==="Morgan"?worldMorgan():characterIllustration(d.person,"listening");const portrait=el("div",undefined,"world-portrait");portrait.append(picture);const speech=el("div",undefined,"learner-speech");speech.dataset.character=d.person;
  speech.append(el("h3",d.person+" says:"),el("p",n.line,"reply"));
  const hear=button("Hear "+d.person,()=>practiceAudio.readAuthored(n.line,{character:d.person}),"character-audio");hear.dataset.explicitAudio="true";speech.append(hear);scene.append(portrait,speech);p.append(scene);
  const reply=(index)=>{learnerChat=learnerDialogue.transition(learnerChat,{type:"choose",index});render();focusTitle();};
