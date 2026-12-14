@@ -1,5 +1,7 @@
 # Independent local voice research
 
+> Maintenance status, December 14, 2026: this is an isolated research record, not the production voice implementation. Current gameplay uses the existing 197 authored clips and established local speech path. No research distribution or new audio spending is authorized by this cleanup. Historical pending observations below are retained as such; they are not fresh verification.
+
 [Live PracticeWorld](https://practiceworld.onrender.com/)
 
 ## Candidate assessment

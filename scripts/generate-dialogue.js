@@ -1,3 +1,4 @@
+// Development-only authored voice generation. Never run with participant input or regenerate immutable shards as part of routine maintenance.
 "use strict";
 // Build-time original speech recordings; generated output does not bundle eSpeak or FFmpeg.
 const fs=require("node:fs"),os=require("node:os"),path=require("node:path"),cp=require("node:child_process"),crypto=require("node:crypto");

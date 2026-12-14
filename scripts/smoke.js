@@ -1,3 +1,4 @@
+// Read-only reachability smoke check; it does not establish commit identity or exact asset bytes.
 "use strict";
 // Check the published application rather than assuming a successful build.
 const assert=require("node:assert/strict");

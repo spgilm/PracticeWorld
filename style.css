@@ -1,3 +1,4 @@
+/* Layered stylesheet: base layout, feature geometry, later illustrated theme and accessibility overrides. Preserve cascade order unless browser geometry and contrast checks prove equivalence. */
 /* Responsive presentation, focus visibility, picture mode, spatial scenes and motion preferences.
    Native controls must remain usable without decorative artwork. */
 

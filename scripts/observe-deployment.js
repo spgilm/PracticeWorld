@@ -1,3 +1,4 @@
+// Read-only production observation. Match every expected asset against the local manifest; never trigger a deployment or treat HTTP reachability as byte identity.
 "use strict";
 // Read-only observation; no deployment operation, credentials, or participant data.
 const fs = require("node:fs");
