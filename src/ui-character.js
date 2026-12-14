@@ -74,6 +74,12 @@ function characterIllustration(name, pose = "listening", outfit) {
     + '<path d="M120 84L116 96H123" stroke="#775444" stroke-width="2" fill="none" stroke-linecap="round"/>'
     + '<ellipse class="avatar-mouth-open" cx="120" cy="108" rx="11" ry="7" fill="#673d37"/>'
     + '<path class="avatar-mouth-closed" d="M109 107Q120 114 131 107" fill="none" stroke="#73443d" stroke-width="3" stroke-linecap="round"/>';
+  // Authored accessory artwork, restricted to the player; no participant data.
+  if(key==="Player"){
+    const accessories={hat:'<path d="M68 48Q68 15 120 15Q171 15 173 48Z" fill="#386c74" stroke="#263943" stroke-width="3"/><path d="M57 48H187Q197 57 174 60H67Z" fill="#386c74" stroke="#263943" stroke-width="3"/>',scarf:'<path d="M101 124Q120 135 141 124L145 143L125 151L139 207L118 216L104 149L96 142Z" fill="#bd8451" stroke="#704a31" stroke-width="3"/>',bag:'<path d="M79 138L157 207" stroke="#624b36" stroke-width="9"/><rect x="142" y="193" width="47" height="49" rx="8" fill="#9d7959" stroke="#624b36" stroke-width="3"/><path d="M145 205H186" stroke="#e8c99a" stroke-width="3"/>'};
+    const selected=globalThis.practiceAvatarAccessory;
+    if(Object.hasOwn(accessories,selected)){svg.dataset.accessory=selected;svg.insertAdjacentHTML("beforeend",accessories[selected]);}
+  }
   return svg;
 }
 
