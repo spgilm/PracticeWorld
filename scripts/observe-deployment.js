@@ -22,10 +22,10 @@ async function observe(asset) {
 (async () => {
   const manifest = JSON.parse(fs.readFileSync("dist/manifest.json", "utf8"));
   const required=["index.html","style.css","src/audio.js","src/recorded-voice.js","src/ui-character.js","src/ui-roomview.js","src/roomview.js","src/dialogue-bank.js",...Array.from({length:8},(_,i)=>"src/dialogue-clips-"+i+".js"),...Array.from({length:4},(_,i)=>"src/dialogue-extra-"+i+".js")];
-  const critical=manifest.filter(asset=>required.includes(asset.path));
+  const critical=manifest;
   const results = await Promise.all(critical.map(observe));
   console.log("PW_LIVE_OBSERVATION " + JSON.stringify(results));
-  if (results.length !== required.length || !results.every(item => item.match)) {
+  if (!required.every(path=>results.some(item=>item.path===path)) || results.length !== manifest.length || !results.every(item => item.match)) {
     console.log("Live revision not confirmed; check hosting/deployment status. This is a read-only observation.");
     process.exitCode = 1;
   }
