@@ -15,7 +15,7 @@ function transition(s,a){
  case "release":return {...s,cast:false};
  case "note":if(!notes.includes(a.id))throw Error("Unknown note");return {...s,music:[...s.music.slice(-15),a.id]};
  case "clearMusic":return {...s,music:[]};
- case "accessory":if(!["none","hat","scarf","bag"].includes(a.id))throw Error("Unknown accessory");return {...s,accessory:a.id};
+ case "accessory":if(!["none","hat","scarf","bag","headphones"].includes(a.id))throw Error("Unknown accessory");return {...s,accessory:a.id};
  case "photo":if(!views.includes(a.id))throw Error("Unknown view");return s.photos.includes(a.id)?s:{...s,photos:[...s.photos,a.id]};
  case "removePhoto":return {...s,photos:s.photos.filter(p=>p!==a.id)};
  case "saveArt":if(!Array.isArray(a.tiles)||a.tiles.length!==12||a.tiles.some(c=>!["cream",...colors].includes(c)))throw Error("Invalid painting");return {...s,art:[...s.art.slice(-7),[...a.tiles]]};
