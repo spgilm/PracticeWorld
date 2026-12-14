@@ -1,5 +1,74 @@
 # PracticeWorld architecture
 
+[Live application](https://practiceworld.onrender.com/) · [Project overview](../README.md) · [Testing](TESTING.md)
+
+## System overview
+
+The browser loads classic deferred scripts in index.html order. Pure domain modules expose the same CommonJS and browser APIs, enabling Node tests without a DOM. Feature renderers declare functions before app.js initializes session state. All user-facing controls are native HTML elements; domain actions commit before narration, animation or audio.
+
+```mermaid
+flowchart TD
+  A[Native controls and accessible input] --> B[Feature UI renderer]
+  B --> C[Domain transition]
+  C --> D[In-memory session state]
+  D --> E[Render and restore focus]
+  E --> F[Optional authored speech and sound]
+  E --> G[Optional disposable animation]
+  D --> H[Explicit allowlisted workplace save]
+```
+
+## Module ownership
+
+| Module | Responsibility |
+| --- | --- |
+| app.js | Shared session state, home, shell routing, DSP/Communication Lab, focus, navigation and panel lifecycle |
+| ui-utils.js | Pure scan ordering, message command availability and traversal-scoped visibility |
+| ui-workplace.js | Workplace and hands-on activity controls, manual scanning and optional save |
+| ui-life.js | Staff/student dialogue, typed input and AAC |
+| ui-explore.js | Connected maps, spatial rooms, nearby interactions and inventory |
+| ui-skills.js | Kitchen, daily practice, hands-on mode, helper conversation |
+| ui-followup.js | Illustrated folding/unpacking rooms and native station controls |
+| ui-character.js | Shared optional repair actions and replay |
+| data.js / engine.js | Authored DSP graphs, vocabulary and graph validation |
+| world.js / workplace.js / activities.js | Fictional task state, custom vocabulary and allowlisted local persistence |
+| life.js / character.js | Seeded authored events and bounded explicit communication intents |
+| explore.js / spatial.js | Connected locations, encounter selection and collision-aware grid movement |
+| roomplay.js / contextplay.js / sceneplay.js | Role and proximity checks, contextual offers, consent-sensitive task state and inventory projections |
+| kitchen.js / daily.js / skillplay.js | Everyday activity validation, object handling and contextual helper responses |
+| followup.js | Optional post-completion room inventory and two-stage placement |
+| visual.js / dailyart.js / skillroom.js | Original illustration, room layout and disposable transfer effects |
+| audio.js / skillsound.js | Browser speech privacy, playback generations, voice selection and local sound |
+
+## State boundaries
+
+Domain transitions return new state where the existing contract requires it; rendering does not own simulation state. The shell owns current mode, active sessions and transient communication drafts. Room state is scoped to the current fictional activity. Optional follow-up state is nested in daily state, preserved by pause/close/town return and invalidated by changing the base plan. Each item has a source station until placement commits. Rejected actions do not move an item or start an effect.
+
+Only explicitly saved workplace task IDs cross reload through localStorage. Raw messages are transient inputs, not character-memory data. Character continuity stores authored event identity, bounded intent/counters and pose metadata only; it must not become a transcript or clinical inference. Staff dialogue cannot revoke a resident's withdrawal. Unknown messages delegate to bounded original rules.
+
+## Rendering and performance
+
+Panel replacement cancels outstanding speech, sound and room-transfer effects, restores heading focus and preserves domain state. Manual scanning reads enabled controls in DOM order without timed advancement. The visibility cache is a WeakMap scoped to one synchronous screen read, discarded before subsequent reads. Iterative ancestor caching avoids repeated style checks and recursive stack overflow; verified benchmark fell from 748 to 113 style queries with identical output. See testing and checkpoints for limitations.
+
+CSS is organized by named sections without reordering cascade rules. Original SVG artwork is decorative; native controls provide names and semantics. New animation plans derive only from accepted transitions; reduced motion does not change game outcomes. Avoid top-level session reads in deferred UI scripts; use small documented functions with explicit ownership.
+
+## Audio
+
+The speech controller uses generation ownership to prevent stale callbacks from restarting playback. Local English voices are default; optional system voice is limited to authored text. Typed/AAC/custom words and whole-screen reading remain local-only. Clear speech style applies a bounded slower rate to authored repair narration. The Web Audio player also guards asynchronous unlock and cancels stale cues. Actual physical sound is not established by mock tests.
+
+## Character communication
+
+Pass 17 introduces exact explicit repeat, clarification, correction, independence and stop phrases. Initial authored scenario responses retain precedence. Repair metadata is bounded and session-local; a new ordinary life event clears prior event metadata. Optional UI repair commands preserve unsent drafts; explicit ordinary submissions follow the original draft lifecycle. Replay does not submit a new turn. The character layer is deterministic, not a language model or emotion classifier.
+
+## Build and deployment
+
+scripts/build.js copies static assets and hashes exact output. GitHub CI verifies unit, syntax, reproducible build and browser behavior. The public host is linked above; neither a successful build nor a successful CI run proves deployed revision equality. No paid runtime API or dependency is required.
+
+## Historical architecture notes
+
+The following prior notes are retained for continuity.
+
+# PracticeWorld architecture
+
 Classic deferred scripts load in index.html order. Domain modules expose CommonJS/browser APIs for deterministic testing. UI scripts declare functions only; app.js owns shared session state and calls home() after initialization. Do not add top-level state reads to feature scripts.
 
 | Module | Responsibility |

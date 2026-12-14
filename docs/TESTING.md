@@ -1,0 +1,52 @@
+# Testing and verification
+
+[Live application](https://practiceworld.onrender.com/) · [Project overview](../README.md)
+
+## Local checks
+
+Use Node.js 22. From the repository root:
+
+```sh
+node --test tests/*.test.js
+find src scripts tests browser-tests -name '*.js' -print0 | xargs -0 -n 1 node --check
+node scripts/build.js
+cp dist/manifest.json /tmp/practiceworld-manifest.json
+node scripts/build.js
+cmp /tmp/practiceworld-manifest.json dist/manifest.json
+```
+
+Browser setup (development/CI only):
+
+```sh
+npm install --no-save --package-lock=false @playwright/test@1.51.1 @axe-core/playwright@4.10.2
+npx playwright install chromium webkit
+python3 -m http.server 8000 --directory dist
+```
+
+In a second terminal, run `npx playwright test browser-tests --workers=1`. The WebKit subset is specified in [the workflow](../.github/workflows/test.yml). On Linux CI the workflow installs browser system dependencies using Playwright. No runtime package installation is needed to play.
+
+## Evidence
+
+Last fully verified baseline: commit 55ffc0952371e20eb04a14ac00ec2cc76a0333f4, [run 49204102408](https://github.com/spgilm/PracticeWorld/actions/runs/49204102408).
+
+| Job | Count | Result |
+| --- | ---: | --- |
+| Unit 151368195235 | 1147 | Passed; zero failures/skips |
+| Chromium 151368194577 | 138 | Passed |
+| WebKit 151368194818 | 48 | Passed |
+
+The previous grocery test timeout was a locator issue caused by the existing price in its accessible name; the corrected run passed. WebKit repeats selected browser cases. Do not sum repeated executions as distinct tests. New development results are recorded in [CHECKPOINT.md](CHECKPOINT.md); authored tests are not counted as verified until logs confirm them.
+
+## Scope
+
+Unit tests exercise deterministic scenario transitions, role separation, navigation, fictional consent, object ownership, budgets, pause/return, privacy-safe state, communication and audio controller behavior. Browser tests exercise keyboard/touch-oriented controls, actual rendered layouts, object transfers, contextual dialogue, manual scanning, responsive overflow, simulated speech and sound, and selected automated accessibility checks. Physical-device audio, human usability and real hardware remain separate validation requirements.
+
+The visibility benchmark compares the legacy and optimized traversal for identical output on 158 spatial-scene elements. Verified baseline: 748 versus 113 computed-style calls, 84.9% fewer; a single timing observation is not a whole-game performance claim.
+
+## Deployment
+
+The [public application](https://practiceworld.onrender.com/) is a static web deployment. `node scripts/smoke.js` requests the public HTML and referenced assets when network access is available; it does not establish exact deployed commit or browser gameplay. Compare a deployed asset manifest to the locally built manifest where available. Deployment must not be manually triggered, reconfigured or incur expenses without authorization. Source CI passing does not prove the newest revision is live.
+
+## Contribution checklist
+
+Keep existing regression identities, add behavior-focused tests, document public functions and ownership, avoid unnecessary DOM reconstruction, keep raw participant input out of storage and character metadata, preserve voluntary pause/exit and reduced motion, and record exact CI run/job IDs and any known failures.

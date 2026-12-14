@@ -129,3 +129,6 @@ Pass 16 motion run 49204010679 unit job 151367906813: 1147 passed, zero failures
 
 # Pass 17 character communication
 Live project: https://practiceworld.onrender.com/. Recovered 55ffc0952371e20eb04a14ac00ec2cc76a0333f4. Corrected CI 49204102408: 1147 unit (151368195235), 138 Chromium (151368194577), 48 WebKit (151368194818), all passed. Earlier motion CI 49204010679 had same grocery locator failure in both engines, corrected by baseline. Added shared explicit communication repair, bounded intent metadata, optional repair controls preserving drafts, repair AAC vocabulary and slower authored narration. 13 unit and two Chromium tests authored, execution pending. No external AI or data storage added. No deployment manually triggered.
+
+## Pass 17 documentation overhaul
+Live project: https://practiceworld.onrender.com/ . Replaced outdated README landing content with current project guide and explicit verification status; preserved original README verbatim in HISTORY.md; added USER_GUIDE.md, PRIVACY_ACCESSIBILITY.md and TESTING.md, expanded ARCHITECTURE.md while retaining earlier architecture notes. Documentation distinguishes planned/implemented/verified behavior and static source versus deployment evidence.
