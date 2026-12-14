@@ -32,7 +32,7 @@ function renderSpatial(p){
  animatePerspective(previous,next);
  announce(spatial.notice);
  }
- p.append(el("p","Avatar position: column "+(spatial.x+1)+", row "+(spatial.y+1)+"."));const motionLabel=el("label"," Reduce motion"),motion=el("input");motion.type="checkbox";motion.checked=reduceMotion;motion.addEventListener("change",()=>{reduceMotion=motion.checked;document.querySelectorAll(".room-sprite").forEach(n=>n.getAnimations?.().forEach(a=>a.cancel()));});motionLabel.prepend(motion);p.append(motionLabel);
+ p.append(el("p","Avatar position: column "+(spatial.x+1)+", row "+(spatial.y+1)+"."));const motionLabel=el("label"," Reduce motion"),motion=el("input");motion.type="checkbox";motion.checked=reduceMotion;motion.addEventListener("change",()=>{rec=recreation.transition(rec,{type:"access",key:"motion",value:!motion.checked});applyPlayPreferences();motion.checked=reduceMotion;document.querySelectorAll(".room-sprite").forEach(n=>n.getAnimations?.().forEach(a=>a.cancel()));});motionLabel.prepend(motion);p.append(motionLabel);
  const keys={ArrowUp:"north",ArrowDown:"south",ArrowLeft:"west",ArrowRight:"east"};
  map.addEventListener("keydown",e=>{if(e.target===map&&Object.hasOwn(keys,e.key)){e.preventDefault();change(S.step(spatial,keys[e.key]),true);}});
  for(let y=0;y<r.height;y++)for(let x=0;x<r.width;x++){const here=spatial.x===x&&spatial.y===y,o=r.props.find(a=>a.x===x&&a.y===y),npc=r.npc&&r.npc.x===x&&r.npc.y===y;
