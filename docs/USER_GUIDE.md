@@ -75,3 +75,6 @@ When talking with someone, tap the large illustrated character (Hear [name] spea
 
 ### Perspective gameplay
 Select Play in game view, then tap illustrated furniture or a person. The scene action panel lists only currently valid actions. Door controls travel to connected rooms and retain carried objects. The original movement grid and direction controls remain available. Picture view can be turned off at any time.
+
+### Bundled character speech
+Tap a character in a conversation to play their current line. If your device has no local English voice, a matching recording plays instead. In Audio settings choose Prefer bundled character voices to use recorded lines even on a device with installed voices. The captions remain available. Stop audio cancels both media and synthesis. This is a fixed library, not an engine that can speak arbitrary text. If a line has no recording, the existing voice policy and diagnostics apply.

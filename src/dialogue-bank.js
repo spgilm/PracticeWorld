@@ -1,0 +1,49 @@
+(() => {
+ "use strict";
+ // Authored recordings only: no arbitrary text synthesis or remote TTS.
+ const clips=typeof module!=="undefined"?Object.assign(Object.create(null),...Array.from({length:8},(_,i)=>require("./dialogue-clips-"+i+".js"))):globalThis.practiceDialogueClips||Object.create(null);
+ /** Exact allowlist lookup. Private messages never enter playback. */
+ function lookup(text,settings={}){
+   if(settings.authored!==true||typeof settings.character!=="string"||typeof text!=="string")return null;
+   const key=settings.character+"\u001f"+text;
+   return Object.hasOwn(clips,key)?"data:audio/mpeg;base64,"+clips[key]:null;
+ }
+ /**
+  * Create generation-owned media playback. Start signals come from onplaying, not a request.
+  * @param {function} factory Media element factory.
+  * @param {object} events Optional start, stop, complete and error callbacks.
+  */
+ function player(factory,events={}){
+   let generation=0,active=null;
+   function stop(){
+     generation++;
+     const prior=active;active=null;
+     if(prior){try{prior.pause();}catch{}events.stop?.();}
+   }
+   function play(text,settings={},rate=1){
+     const src=lookup(text,settings);if(!src)return false;
+     stop();const owner=generation;
+     let media;
+     function owns(){return owner===generation&&active===media;}
+     function failed(){
+       if(!owns())return;
+       stop();events.error?.("Recorded dialogue could not play. Tap the character again or check your audio output.");
+     }
+     try{
+       media=factory(src);active=media;
+       media.playbackRate=Math.max(.6,Math.min(1.4,rate*(settings.tone==="clear"?.9:1)));
+       media.onplaying=()=>{if(owns())events.start?.(settings.character);};
+       media.onended=()=>{if(owns()){active=null;generation++;events.complete?.();}};
+       media.onerror=failed;
+       Promise.resolve(media.play()).catch(failed);
+       return true;
+     }catch{
+       if(owns())failed();else events.error?.("Recorded dialogue is unavailable.");
+       return false;
+     }
+   }
+   return {play,stop,isActive:()=>!!active};
+ }
+ const api={lookup,player,count:()=>Object.keys(clips).length,keys:()=>Object.keys(clips)};
+ if(typeof module!=="undefined")module.exports=api;else globalThis.dialogueBank=api;
+})();

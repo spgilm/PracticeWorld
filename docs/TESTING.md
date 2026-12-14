@@ -52,3 +52,5 @@ The [public application](https://practiceworld.onrender.com/) is a static web de
 Keep existing regression identities, add behavior-focused tests, document public functions and ownership, avoid unnecessary DOM reconstruction, keep raw participant input out of storage and character metadata, preserve voluntary pause/exit and reduced motion, and record exact CI run/job IDs and any known failures.
 
 Pass 18 adds recorded MP3 metadata decoding, generation cancellation, opt-in default-route retry and private-speech exclusion checks. The read-only live asset observation job compares current build bytes with the public site; a mismatch may indicate deployment lag or a different deployed revision. No deploy is triggered by this check.
+
+Pass 20 adds checks for exact authored recording coverage and SHA-256 provenance, real browser MP3 metadata decoding of 18 opening lines, generation-safe playback and draft isolation. Media-event simulation verifies mouth state, not physical audibility. The deployment observer now checks 16 critical assets including all eight audio shards.

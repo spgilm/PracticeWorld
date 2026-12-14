@@ -87,3 +87,6 @@ Conversations now feature full-body original SVG characters in context-specific 
 
 ## Perspective rooms (Pass 20)
 The optional game view now includes a perspective illustration with interactive furniture, full-body characters, an actual carried-object icon and adjacent room doors. Existing spatial grid, keyboard controls, collision checks, consent and inventory remain authoritative. A build-time authored dialogue recording generator is under integration; see checkpoint for exact verification and coverage.
+
+## Bundled character voices
+154 original authored dialogue recordings generated locally with eSpeak and FFmpeg now cover all twelve ordinary and six contextual opening lines, many follow-ups, communication repair and common activity-partner responses. The browser uses a matching recording when no local English synthesis voice is available, or when Prefer bundled character voices is selected. Recordings use no installed voice, API or remote speech processing. Private drafts and unmatched dynamic narration are not synthesized by this finite bank. See [recording provenance](docs/DIALOGUE_RECORDINGS.json) and verification checkpoint.
