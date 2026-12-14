@@ -18,7 +18,7 @@ function openCafePlay(){cafeOrigin=mode;mode="cafe-play";render();focusTitle();}
 function renderCafePlay(){
  const p=panel("Make a café snack");p.classList.add("cafe-play");
  const leave=()=>{cafeGame=cafePlay.transition(cafeGame,{type:"resume"});mode=cafeOrigin;render();focusTitle();};
- const act=(type,extra={})=>{const before=document.activeElement?.getAttribute("data-cafe-action");cafeGame=cafePlay.transition(cafeGame,{type,...extra});render();const next=[...screen.querySelectorAll("[data-cafe-action]")].find(b=>b.dataset.cafeAction===before&&!b.disabled);if(next)next.focus();else focusTitle();};
+ const act=(type,extra={})=>{const before=document.activeElement?.getAttribute("data-cafe-action");cafeGame=cafePlay.transition(cafeGame,{type,...extra});render();const next=[...screen.querySelectorAll("[data-cafe-action]")].find(b=>b.dataset.cafeAction===before&&!b.disabled);if(next)next.focus();else focusTitle();if(type==="add"&&!reduceMotion&&!matchMedia("(prefers-reduced-motion: reduce)").matches){const layer=screen.querySelector(".cafe-stack .food-art:last-child");layer?.animate([{transform:"translate(-50%,-35px)",opacity:.45},{transform:"translate(-50%,0)",opacity:1}],{duration:280,easing:"ease-out"});}};
  if(cafeGame.paused){p.append(el("p","Your snack is waiting for you."),button("Keep playing",()=>act("resume"),"primary"),button("Leave café",leave));return;}
  const welcome=el("div",undefined,"cafe-play-welcome");welcome.append(worldMorgan(),el("p","Morgan: Make any snack you like! Tap ingredients to stack them on your plate. You can try different combinations."));p.append(welcome);
  const scene=el("div",undefined,"cafe-counter"),plate=el("div",undefined,"cafe-plate");
