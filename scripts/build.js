@@ -1,4 +1,5 @@
 "use strict";
+// Copy browser assets and hash exact deployed bytes for reproducibility.
 const fs=require("node:fs"),path=require("node:path"),crypto=require("node:crypto");
 const root=path.resolve(__dirname,".."),out=path.join(root,"dist");
 fs.rmSync(out,{recursive:true,force:true});fs.mkdirSync(path.join(out,"src"),{recursive:true});

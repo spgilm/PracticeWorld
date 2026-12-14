@@ -1,5 +1,6 @@
 (()=>{
 "use strict";
+// Spatial layout and cancelable post-commit transfer animation. Presentation never owns gameplay state.
 const H=typeof module!=="undefined"?require("./skillplay.js"):globalThis.skillPlay;
 const layouts={
  kitchen:{sink:[1,2,1,1],item0:[2,2,1,1],item1:[3,2,1,1],item2:[4,2,1,1],destination:[2,3,3,1]},
@@ -26,6 +27,7 @@ const scenery={
 function mount(scene,kind,id){const l=layout(kind,id);scene.classList.add("skill-room","skill-room-"+l.key);const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");svg.setAttribute("viewBox","0 0 800 440");svg.setAttribute("preserveAspectRatio","none");svg.setAttribute("aria-hidden","true");svg.classList.add("skill-room-art");svg.innerHTML=scenery[l.key];scene.prepend(svg);for(const slot of l.slots){const n=[...scene.children].find(n=>n.dataset.sceneSlot===slot.id);if(!n)continue;const [x,y,w,h]=slot.box;n.style.gridColumn=x+" / span "+w;n.style.gridRow=y+" / span "+h;}}
 let active=null;
 function cancel(){if(active){const a=active;active=null;a.animation?.cancel();a.node.remove();}}
+// Animation starts only after the state transition has committed.
 function animate(plan,from,to,art,reduced){cancel();if(!plan||reduced||!from||!to)return false;const g=geometry(from,to.getBoundingClientRect());if(!g)return false;const n=art(plan.art);n.classList.add("skill-transfer");n.setAttribute("aria-hidden","true");n.style.left=g.x+"px";n.style.top=g.y+"px";document.body.append(n);if(!n.animate){n.remove();return false;}const animation=n.animate([{transform:"translate(-50%,-50%)"},{transform:"translate(calc(-50% + "+g.dx+"px),calc(-50% + "+g.dy+"px))"}],{duration:360,easing:"ease-in-out"});active={animation,node:n};const done=()=>{n.remove();if(active?.node===n)active=null;};animation.onfinish=done;animation.oncancel=done;return true;}
 const api={layout,bounds,overlap,transfer,geometry,instruction,mount,animate,cancel};if(typeof module!=="undefined")module.exports=api;else globalThis.skillRoom=api;
 })();

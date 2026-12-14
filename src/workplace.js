@@ -1,5 +1,6 @@
 (()=>{
 "use strict";
+// Fictional workplace tasks, communication and explicitly requested local task-state persistence.
 const base=typeof module!=="undefined"?require("./world.js"):globalThis.practiceWorld;
 const area=(id,label,zone,symbol,description)=>({id,label,zone,symbol,description});
 const item=(id,label,destination)=>({id,label,destination});

@@ -1,5 +1,6 @@
 (()=>{
 "use strict";
+// Room geometry, grid movement, adjacency and accessible interaction constraints.
 const X=typeof module!=="undefined"?require("./explore.js"):globalThis.exploreKit;
 const labels={home:["Kitchen counter","Sofa"],street:["Tree","Bench"],store:["Produce shelf","Display"],stock:["Stock cart","Boxes"],checkout:["Checkout counter","Bag rack"],bus:["Shelter","Bench"],cafe:["Table","Counter"],entry:["Coat rack","Console"],living:["Sofa","Bookshelf"],kitchen:["Counter","Table"],quiet:["Armchair","Lamp"]};
 const layouts={

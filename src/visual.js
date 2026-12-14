@@ -1,5 +1,6 @@
 (()=>{
 "use strict";
+// Decorative SVG scenes and action icons. Native control names remain authoritative.
 const scenes={town:["#b9dfe7","#b4d39a","#f4d5a3","#a95c4e","town"],residence:["#d9e5d8","#d5b99a","#f5e7d3","#628c79","room"],work:["#dce8e8","#c0d0cd","#f0dec0","#527c8a","shop"],community:["#c5e0ee","#bed6a7","#f4e6be","#546e8c","town"],daily:["#e3e8ce","#d5b99a","#f5e7d3","#896b98","room"],cafe:["#eadfd0","#d9bfa3","#f5e4c7","#92694d","shop"],library:["#e4e9d9","#cbb79d","#eee1bf","#6f7693","shop"]};
 const icons={choice:"💬",text:"⌨",aac:"▦",listen:"🔊",pause:"⏸",resume:"▶",back:"↩",move:"👣",pick:"✋",place:"📥",return:"↩",person:"👤"};
 function scene(id){if(!Object.hasOwn(scenes,id))return null;const [sky,ground,wall,roof,kind]=scenes[id];return {sky,ground,wall,roof,kind};}

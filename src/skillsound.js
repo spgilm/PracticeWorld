@@ -1,9 +1,11 @@
 (()=>{
 "use strict";
+// Optional local Web Audio cues. Generation ownership prevents delayed audio unlock from playing stale sounds.
 const frequencies={pick:330,place:440,remove:290,return:260,test:523.25};
 function frequency(action){return Object.hasOwn(frequencies,action)?frequencies[action]:null;}
 function player(factory,enabled=()=>true,notify=()=>{}){
  let context=null,active=null,generation=0;
+ // Invalidate both pending resume callbacks and active oscillators.
  function stop(){generation++;if(active){try{active.stop();}catch{}active=null;}}
  function play(action){
  const f=frequency(action);if(!f||!enabled())return false;

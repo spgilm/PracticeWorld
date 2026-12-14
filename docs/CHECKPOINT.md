@@ -108,3 +108,6 @@ User reported inaudible voice/sounds. Spatial feature 03c78e2bde5f404ded1199d62a
 
 # Pass 14 maintenance
 Recovered ad77c6164773c2cc7ac77b3f1c2f5416e0e620ed. Baseline CI 49165038448 completed successfully in all three jobs. Extracted four feature UI files from exact contiguous source ranges, centralized pause predicate, memoized repeated visibility checks during a single screen read, documented architecture and expanded syntax validation. Historical tests unchanged. New CI pending; performance and physical audio unverified.
+
+## Pass 14 baseline evidence and source documentation
+Audio recovery baseline 49165038448: unit job 151242454676, 1122 passed, zero failures/skips; Chromium job 151242454487, 128 passed; WebKit job 151242454657, 44 passed. Architecture commit 6a965c71221d02e55cf8ef0277768e618776abba, domain documentation 195e89ef6318e3c78174fdfd8c9df088a09d660e. Added responsibility comments across all runtime JS modules, build/smoke scripts and CSS. Individual functions are not yet exhaustively reformatted/documented. New regression execution pending. No paid services or unrelated settings changed.

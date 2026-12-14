@@ -1,5 +1,6 @@
 (()=>{
 "use strict";
+// Grocery task primitives, fictional communication and scan navigation.
 const objects=[
 {id:"apples",label:"Apple display",zone:"Produce",symbol:"🍎",description:"Loose apples belong in the produce display."},
 {id:"cereal",label:"Cereal shelf",zone:"Dry goods",symbol:"🥣",description:"Cereal boxes belong on the dry goods shelf."},
