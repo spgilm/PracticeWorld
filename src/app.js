@@ -115,7 +115,13 @@ function renderLeisure(){
  }else if(leisure.stage==="review"){add("Confirm practice choices",()=>act("confirm"));add("Change choices",()=>act("back"));}
  else {add("Change choices",()=>act("back"));add("Start again",()=>act("reset"));}
  const carried=d.items.find(i=>i[0]===leisure.held);p.append(el("p","Carrying: "+(carried?carried[1]:"nothing")));
- const tray=el("section",undefined,"daily-destination");tray.append(el("h3",d.target));for(const i of d.items.filter(i=>leisure.placed.includes(i[0]))){tray.append(el("p",i[2]+" "+i[1]));}if(!leisure.placed.length)tray.append(el("p","Empty"));p.append(tray,board);
+ const scene=el("section",undefined,"leisure-scene leisure-"+d.id);scene.setAttribute("aria-label","Illustrated activity scene");
+ const partner=el("div",undefined,"leisure-partner");partner.append(characterIllustration(d.person,"waiting"),el("strong",d.person));scene.append(partner);
+ const tray=el("section",undefined,"leisure-tray");tray.append(el("h3",d.target));
+ const display=el("div",undefined,"leisure-display");
+ for(const i of d.items.filter(i=>leisure.placed.includes(i[0]))){const tile=el("div",undefined,"leisure-object");const art=el("span",i[2]);art.setAttribute("aria-hidden","true");tile.append(art,el("strong",i[1]));display.append(tile);}
+ if(!leisure.placed.length)display.append(el("p","Empty"));tray.append(display);scene.append(tray);
+ const inventory=el("div",undefined,"leisure-inventory");inventory.append(el("strong","In your hands"),el("span",carried?carried[2]+" "+carried[1]:"Nothing"));scene.append(inventory);p.append(scene,board);
  const comm=el("div",undefined,"actions");for(const value of townLeisure.phrases){const b=button(value,()=>act("communicate",{value}));b.dataset.scan="true";comm.append(b);}p.append(el("h3","Communicate with "+d.person),comm);
  p.append(...manualScanControls(p),button("Take a break",()=>act("pause")),button("Return to town",back),guidance("Fictional activity only. No real purchases. You can stop or change your choices."));
 }
