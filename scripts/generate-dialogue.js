@@ -23,6 +23,44 @@ for(const [kind,defs] of [["kitchen",J.recipes],["daily",Y.defs]]){
  }
 }
 for(const name of Object.keys(profiles).filter(n=>n!=="Narrator"))add(name,"Take as much time as you need.");
+// Supplemental coverage is generated separately; historical shard bytes are never regenerated.
+if(process.argv[4]==="extension"){
+ const F=require("../src/followup.js");
+ for(const e of L.events){
+  const initial={...L.start(e.role,e.place,1),eventId:e.id,reply:e.prompt,turn:0};
+  for(const phrase of ["must go","take your time","clarify","no","I need more time","show me","thank you"]){
+   add(e.name,L.send(initial,phrase,"text").reply);
+  }
+ }
+ for(const e of C.events){
+  const initial={role:e.role,place:e.role==="staff"?"home":"work",contextId:e.id,eventId:"event-0",reply:e.prompt,turn:0,paused:false};
+  for(const phrase of ["must read","clarify","no","more time","show me","not now"]){
+   add(e.name,C.send(initial,phrase,"text").reply);
+  }
+ }
+ for(const [kind,defs] of [["kitchen",J.recipes],["daily",Y.defs]]){
+  for(const def of defs){
+   const c=H.conversation(kind,def.id);
+   let state=kind==="kitchen"?J.transition(J.start(def.id),{type:"wash"}):Y.start(def.id);
+   add(c.person,H.resume(c).reply);
+   for(const phrase of ["help","clarify","another way"])add(c.person,H.reply(c,state,phrase,"text").reply);
+   if(kind!=="daily"||!["laundry","shopping"].includes(def.id))continue;
+   // Each individual selected item: cover empty hands, carry, first placement, second carry and completion.
+   for(const [id] of def.items){
+    let session=Y.transition(Y.start(def.id),{type:"select",id});
+    while(session.stage!=="done")session=Y.transition(session,{type:"continue"});
+    session=F.transition(session,{type:"open"}).session;
+    add(c.person,F.describe(session.followup));
+    for(const action of [{type:"pick",id},{type:"place",station:1},{type:"pick",id},{type:"place",station:2}]){
+     const out=F.transition(session,action);if(!out.accepted)throw Error("Invalid generated follow-up action");
+     session=out.session;add(c.person,F.describe(session.followup));
+    }
+   }
+  }
+ }
+ const baseline=require("../src/dialogue-bank.js");
+ for(const key of baseline.keys())lines.delete(key);
+}
 const all=[...lines.entries()].sort(([a],[b])=>a.localeCompare(b,"en"));
 const groups=Number(process.argv[2]||1),group=Number(process.argv[3]||0);
 if(!Number.isInteger(groups)||groups<1||!Number.isInteger(group)||group<0||group>=groups)throw Error("Invalid group");

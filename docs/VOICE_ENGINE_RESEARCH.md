@@ -1,0 +1,16 @@
+# Independent local voice research
+
+[Live PracticeWorld](https://practiceworld.onrender.com/)
+
+## Candidate assessment
+
+- Flite: compact deterministic non-neural English synthesis, permissive BSD-like core and explicit exceptions. Pinned upstream source: https://github.com/festvox/flite/tree/6c9f20dc915b17f5619340069889db0aa007fcdc ; license: https://github.com/festvox/flite/blob/6c9f20dc915b17f5619340069889db0aa007fcdc/COPYING . Review the SLT voice files and all applicable notices before redistribution. The upstream documentation shows WebAssembly cross-compilation support.
+- wafli v0.1.0: https://github.com/batram/wafli/releases/tag/v0.1.0 demonstrates Flite SLT with Emscripten. Its published wasm is 3,246,684 bytes. Examined repository lists third-party licenses but no explicit license grant for its original wrapper; do not copy its code or redistribute its release.
+- eSpeak NG: https://github.com/espeak-ng/espeak-ng is GPL-3.0-or-later. Redistribution requires complying with applicable GPL source and licensing obligations; its compact formant voice is less natural. Existing generated recordings are not distribution of its engine.
+- Kokoro/ONNX: natural neural speech with materially larger model/runtime downloads and additional voice/model license review. Defer until low-memory devices and same-origin hosting can be validated.
+
+## Research implementation
+
+The original MIT PracticeWorld C bridge under research/ is not copied to dist. The research workflow builds Flite from its exact commit, with an English SLT voice, and exercises arbitrary original sentences in Node WebAssembly without installed speech voices. PCM is checked for sample count, rate, channels, nonzero peak, and release. The build obtains tools and source in CI only; no user data enters it. No third-party wrapper is bundled. Results pending.
+
+Before production distribution: complete a per-file license/notice review including SLT; pin the toolchain, retain license notices, record binary hashes and size, isolate synthesis in a terminable worker, test real browser WAV/PCM decoding, memory and latency, preserve explicit audio and pause, and prohibit network access from synthesis. A generated binary is not yet a verified browser runtime. No external API or purchase authorized.

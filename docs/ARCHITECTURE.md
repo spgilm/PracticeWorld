@@ -125,3 +125,6 @@ Explicitly opted-in authored speech can retry one failed or stalled local uttera
 
 ## Bundled authored speech
 `dialogue-clips-0.js` through `dialogue-clips-7.js` hold finite original MP3 assets. `dialogue-bank.js` admits exact authored speaker+text keys only, owns playback generations, and reports actual media playing/completion events to the avatar. `audio.js` selects bank playback when no eligible local voice exists, on explicit preference, or after a failed pre-start authored synthesis request. No arbitrary text inference, private message recording or remote TTS is introduced. The eight generation digests are independently checked by unit tests. Static copying includes all clip modules; the live observer checks their exact deployed hashes. Generation provenance: DIALOGUE_RECORDINGS.json. The generated audio is synthetic, not human recordings or a bundled eSpeak executable. Source tools are used only at generation time.
+
+## Independent voice research
+See [VOICE_ENGINE_RESEARCH.md](VOICE_ENGINE_RESEARCH.md). The source-only Flite experiment is deliberately excluded from dist until license and runtime checks succeed. Existing audio routing is unchanged by the experiment.
