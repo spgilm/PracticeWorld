@@ -10,15 +10,26 @@ function downtownArt(){
 function openDowntown(){mode="downtown";render();focusTitle();}
 function openCenter(){mode="center";render();focusTitle();}
 function renderDowntown(){
- const p=panel("Walkable downtown"),act=(type,extra={})=>{townWalk=downtown.transition(townWalk,{type,...extra});render();focusTitle();},back=()=>{townWalk=downtown.transition(townWalk,{type:"resume"});mode="explore";render();focusTitle();};
+ const p=panel("Walkable downtown"),act=(type,extra={})=>{
+ const moving=type==="step"||type==="approach",previous=townWalk.x;
+ const old=moving?screen.querySelector(".downtown-step[aria-current] .character-illustration")?.getBoundingClientRect():null;
+ const active=document.activeElement?.textContent;
+ townWalk=downtown.transition(townWalk,{type,...extra});render();
+ const control=moving?[...screen.querySelectorAll("button")].find(b=>b.textContent===active&&!b.disabled):null;
+ if(control)control.focus();else focusTitle();
+ if(old&&previous!==townWalk.x&&!reduceMotion&&!matchMedia("(prefers-reduced-motion: reduce)").matches){
+ const avatar=screen.querySelector(".downtown-step[aria-current] .character-illustration"),next=avatar?.getBoundingClientRect();
+ if(next&&avatar.animate)avatar.animate([{transform:"translate("+(old.left-next.left)+"px,"+(old.top-next.top)+"px)"},{transform:"translate(0,0)"}],{duration:Math.min(750,Math.abs(previous-townWalk.x)*125+100),easing:"ease-in-out"});
+ }
+ },back=()=>{townWalk=downtown.transition(townWalk,{type:"resume"});mode="explore";render();focusTitle();};
  if(townWalk.paused){p.append(el("p","Take as much time as you need."),button("Resume downtown",()=>act("resume"),"primary"),button("Return to town map",back));return;}
- const scene=el("section",undefined,"downtown-scene");scene.append(downtownArt());const entrances=el("div",undefined,"downtown-entrances");for(const b of downtown.buildings){const approach=button("Approach "+b.label,()=>act("approach",{id:b.id}));approach.dataset.scan="true";approach.setAttribute("aria-pressed",String(downtown.near(townWalk,b.id)));entrances.append(approach);}scene.append(entrances);const track=el("div",undefined,"downtown-track");track.setAttribute("aria-label","Downtown walking path");
- for(let i=0;i<9;i++){const cell=el("div",undefined,"downtown-step");if(i===townWalk.x){cell.append(characterIllustration("Player","waiting",personal.outfit));cell.setAttribute("aria-current","location");}else cell.append(el("span","·"));track.append(cell);}scene.append(track);
+ const scene=el("section",undefined,"downtown-scene");scene.append(downtownArt());const entrances=el("div",undefined,"downtown-entrances");for(const b of downtown.buildings){const approach=button("Approach "+b.label,()=>act("approach",{id:b.id}));approach.dataset.scan="true";approach.setAttribute("aria-pressed",String(downtown.near(townWalk,b.id)));entrances.append(approach);}const track=el("div",undefined,"downtown-track");track.setAttribute("aria-label","Downtown walking path");
+ for(let i=0;i<9;i++){const cell=el("div",undefined,"downtown-step");if(i===townWalk.x){cell.append(characterIllustration("Player","waiting",personal.outfit));cell.setAttribute("aria-current","location");}else cell.append(el("span","·"));track.append(cell);}scene.append(track,entrances);
  const near=downtown.buildings.find(b=>b.x===townWalk.x);p.append(scene,el("p",near?"You are near "+near.label+".":"You are on the footpath, position "+(townWalk.x+1)+" of 9."));
  const board=el("div",undefined,"grid");const add=(label,fn)=>{const b=button(label,fn,"primary");b.dataset.scan="true";board.append(b);return b;};
  add("Walk left",()=>act("step",{delta:-1})).disabled=townWalk.x===0;add("Walk right",()=>act("step",{delta:1})).disabled=townWalk.x===8;
- for(const b of downtown.buildings){if(downtown.near(townWalk,b.id))add("Enter "+b.label,()=>{townWalk=downtown.transition(townWalk,{type:"enter",id:b.id});if(b.id==="center"){openCenter();return;}if(X.current(exploration).id==="street"){exploration=X.move(exploration,b.id);spatial=null;sceneSelection=null;}mode="explore";render();focusTitle();});}
- if(townWalk.x===4){const social=el("section",undefined,"downtown-social");social.append(characterIllustration("Morgan","waiting"),el("p","Morgan: Would you like to visit the music studio together?"));if(townWalk.invitation) social.append(el("p",({join:"Morgan: Great, we can visit whenever you want.",watch:"Morgan: Watching is fine.",decline:"Morgan: Of course. See you around."})[townWalk.invitation]));for(const [id,label] of [["join","Join Morgan"],["watch","Watch first"],["decline","Decline invitation"]]){const b=button(label,()=>act("invite",{id}));b.setAttribute("aria-pressed",String(townWalk.invitation===id));social.append(b);}if(townWalk.invitation==="join")social.append(button("Visit music studio",()=>openRecreation("music")));p.append(social);}
+ for(const b of downtown.buildings){if(downtown.near(townWalk,b.id))add("Enter "+b.label,()=>{townWalk=downtown.transition(townWalk,{type:"enter",id:b.id});if(b.id==="center"){openCenter();return;}downtownReturn=true;if(b.id==="home")openPersonal("apartment");else if(b.id==="bus")openRecreation("transit");else openLeisure(b.id);});}
+ if(townWalk.x===4){const social=el("section",undefined,"downtown-social");social.append(characterIllustration("Morgan","waiting"),el("p","Morgan: Would you like to visit the music studio together?"));if(townWalk.invitation) social.append(el("p",({join:"Morgan: Great, we can visit whenever you want.",watch:"Morgan: Watching is fine.",decline:"Morgan: Of course. See you around."})[townWalk.invitation]));for(const [id,label] of [["join","Join Morgan"],["watch","Watch first"],["decline","Decline invitation"]]){const b=button(label,()=>act("invite",{id}));b.setAttribute("aria-pressed",String(townWalk.invitation===id));b.dataset.scan="true";social.append(b);}if(townWalk.invitation==="join")social.append(button("Visit music studio",()=>{downtownReturn=true;openRecreation("music");}));p.append(social);}
  p.append(board,...manualScanControls(p),button("Take a break",()=>act("pause")),button("Return to town map",back),guidance("Choose any place, or walk one step at a time. Invitations are optional."));
 }
 function renderCenter(){
