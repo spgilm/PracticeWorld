@@ -1,5 +1,6 @@
 (()=>{
 "use strict";
+// Fictional no-heat, no-knife kitchen recipes and preparation state transitions.
 const recipes=[{id:"sandwich",name:"Make a sandwich",symbol:"🥪",ingredients:[["bread","Bread","🍞"],["cheese","Cheese","🧀"],["lettuce","Lettuce","🥬"]]},{id:"fruit",name:"Make a fruit bowl",symbol:"🍓",ingredients:[["banana","Banana pieces","🍌"],["berries","Berries","🫐"],["apple","Apple pieces","🍎"]]}];
 function recipe(id){const r=recipes.find(r=>r.id===id);if(!r)throw Error("Unknown recipe");return r;}
 function start(id){recipe(id);return {id,washed:false,items:[],finished:false,paused:false,notice:"Choose the sink to wash your hands before preparing food."};}

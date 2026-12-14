@@ -1,5 +1,6 @@
 (()=>{
 "use strict";
+// Original SVG illustrations for daily-life activities; decorative artwork must not replace accessible control names.
 const ns="http://www.w3.org/2000/svg";
 const drawings={
 shirt:'<path d="M35 22L49 14H71L85 22 105 39 89 57 80 48V103H40V48L31 57 15 39Z" fill="#527d99" stroke="#284b60" stroke-width="3"/><path d="M49 14Q60 38 71 14" fill="none" stroke="#e4eff2" stroke-width="5"/>',

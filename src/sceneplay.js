@@ -1,5 +1,6 @@
 (()=>{
 "use strict";
+// Scene interaction and inventory projections for the spatial room interface.
 const S=typeof module!=="undefined"?require("./spatial.js"):globalThis.spatialKit;
 const G=typeof module!=="undefined"?require("./roomplay.js"):globalThis.roomPlay;
 const C=typeof module!=="undefined"?require("./contextplay.js"):globalThis.contextPlay;

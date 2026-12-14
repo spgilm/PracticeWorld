@@ -1,5 +1,6 @@
 (()=>{
 "use strict";
+// Everyday practice definitions and deterministic transitions; pausing never forces completion.
 const defs=[
 {id:"laundry",title:"Do laundry",room:"home",person:"Jordan",intro:"Choose some clothes to wash. Put them in the washer, then start it when ready.",items:[["shirt","Shirt","shirt"],["socks","Socks","socks"]],destination:"Washer",art:"washer"},
 {id:"tidy",title:"Tidy the room",room:"home",person:"Jordan",intro:"Choose an object and put it in its place. You can stop whenever you want.",items:[["book","Book","book"],["cup","Cup","cup"]],destination:"Storage",art:"shelf"},

@@ -1,5 +1,6 @@
 (()=>{
 "use strict";
+// Hands-on activity definitions, transitions and AAC board operations. Keep fictional practice voluntary and independent of the DOM.
 const activities=[
   {
     "id": "shopping",

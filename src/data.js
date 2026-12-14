@@ -1,3 +1,4 @@
+// Authored DSP scenarios, communication contexts and vocabulary. Preserve stable IDs and consent-centered feedback.
 const scenarios=[
   {
     "id": "choice",

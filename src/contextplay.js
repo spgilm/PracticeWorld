@@ -1,5 +1,6 @@
 (()=>{
 "use strict";
+// Context-aware conversation bridges between exploration, room tasks and life simulation. Preserve room state during dialogue.
 const G=typeof module!=="undefined"?require("./roomplay.js"):globalThis.roomPlay;
 const S=typeof module!=="undefined"?require("./spatial.js"):globalThis.spatialKit;
 const X=typeof module!=="undefined"?require("./explore.js"):globalThis.exploreKit;

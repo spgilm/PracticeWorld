@@ -1,5 +1,6 @@
 (()=>{
 "use strict";
+// Hands-on life-skill state, item manipulation and bounded contextual helper conversations.
 const J=typeof module!=="undefined"?require("./kitchen.js"):globalThis.kitchenKit,Y=typeof module!=="undefined"?require("./daily.js"):globalThis.dailyKit;
 function definition(kind,id){
  if(kind==="kitchen"){const r=J.recipe(id);return {kind,id,person:"Jordan",destination:"Plate",items:r.ingredients.map(([id,label])=>({id,label,art:id})),intro:"Wash your hands, choose an ingredient, and place it on your plate.",help:"You can choose any prepared ingredient or leave it out."};}

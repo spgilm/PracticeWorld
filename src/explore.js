@@ -1,5 +1,6 @@
 (()=>{
 "use strict";
+// Town and residence navigation and deterministic encounter generation.
 const L=typeof module!=="undefined"?require("./life.js"):globalThis.lifeSim;
 const maps={
  staff:[{id:"entry",label:"Entry hall",icon:"🚪",links:["living","kitchen"]},{id:"living",label:"Living room",icon:"🛋️",links:["entry","quiet"],place:"home",person:"Jordan"},{id:"kitchen",label:"Kitchen",icon:"🍽️",links:["entry","quiet"],place:"home",person:"Sam"},{id:"quiet",label:"Quiet area",icon:"🪑",links:["living","kitchen"]}],

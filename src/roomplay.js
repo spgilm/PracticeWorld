@@ -1,5 +1,6 @@
 (()=>{
 "use strict";
+// Role-scoped room tasks, proximity checks, object ownership and consent requirements.
 const S=typeof module!=="undefined"?require("./spatial.js"):globalThis.spatialKit;
 const X=typeof module!=="undefined"?require("./explore.js"):globalThis.exploreKit;
 const tasks=[
@@ -13,6 +14,7 @@ function task(role,id){const t=tasks.find(t=>t.id===id&&t.role===role);if(!t)thr
 function allowed(g,s){return !!s&&g.role===s.role&&!s.paused;}
 function adjacent(s,room,id){return s.id===room&&S.near(s,S.current(s).props.find(o=>o.id===id));}
 function result(g,notice,changes={}){return {...g,...changes,notice};}
+// Check role, room position and consent before accepting an object action.
 function transition(g,s,a){
  if(!a||typeof a.type!=="string")throw Error("Invalid action");
  if(!allowed(g,s))return g;
