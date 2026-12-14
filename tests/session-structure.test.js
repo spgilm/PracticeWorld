@@ -1,0 +1,38 @@
+"use strict";
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const vm = require("node:vm");
+const read = p => fs.readFileSync(path.join(__dirname, "..", p), "utf8");
+test("legacy and session definitions load before shell and have unique ownership", () => {
+  const html = read("index.html"), app = read("src/app.js");
+  for (const [file, names] of [["ui-legacy", ["renderDSP","renderCommunicationLab"]],["session",["resetPracticeSession","pausePracticeSession"]]]) {
+    const i = html.indexOf('src="'+"src/"+file+'.js"');
+    assert.ok(i >= 0 && i < html.indexOf('src="src/app.js"'));
+    for (const name of names) {
+      const declaration = new RegExp("^function "+name+"\\(", "m");
+      assert.match(read("src/"+file+".js"), declaration);
+      assert.doesNotMatch(app, declaration);
+    }
+  }
+});
+test("pause lifecycle preserves mode-specific transition and cancellation order", () => {
+  const events = [];
+  const transition = (s,a) => { events.push(a.type); return {...s,paused:true}; };
+  const c = vm.createContext({
+    mode:"market-play", marketGame:{}, marketPlay:{transition}, paused:false, response:"",
+    render:()=>events.push("render"), focusTitle:()=>events.push("focus"),
+    stopSpeech:()=>events.push("stop"), announce:()=>events.push("announce"),
+    life:{}, L:{pause:s=>{events.push("life pause");return {...s,paused:true};}}
+  });
+  vm.runInContext(read("src/session.js"), c);
+  c.pausePracticeSession(); assert.equal(c.marketGame.paused,true);
+  assert.deepEqual(events.splice(0),["pause","render","focus"]);
+  c.mode="life"; c.pausePracticeSession(); assert.equal(c.life.paused,true);
+  assert.deepEqual(events.splice(0),["life pause","stop","render","focus"]);
+  c.mode="home"; c.pausePracticeSession(); assert.deepEqual(events.splice(0),["announce"]);
+  c.mode="aac"; c.pausePracticeSession(); assert.equal(c.paused,true);
+  assert.equal(c.response,"Of course. Take as much time as you need.");
+  assert.deepEqual(events,["stop","render","focus"]);
+});
