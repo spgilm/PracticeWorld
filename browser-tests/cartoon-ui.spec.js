@@ -39,3 +39,16 @@ test("illustrated learner and AAC layouts remain within a narrow viewport",async
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
  expect(await page.locator(".world-aac-tile").first().evaluate(n=>n.getBoundingClientRect().height)).toBeGreaterThanOrEqual(48);
 });
+
+test("dashboard is the immediate illustrated game entry, not an audio settings page",async({page})=>{
+ await page.setViewportSize({width:390,height:844});await page.goto(url);
+ const welcome=page.locator(".world-welcome"),first=page.getByRole("button",{name:"Start playing",exact:true});
+ await expect(welcome.locator(".world-morgan")).toBeVisible();
+ await expect(page.locator(".world-home-tiles button")).toHaveCount(2);
+ await expect(page.locator(".world-quick-grid button")).toHaveCount(4);
+ expect(await first.evaluate(n=>n.getBoundingClientRect().top)).toBeLessThan(844);
+ expect(await page.evaluate(()=>document.querySelector("#screen").compareDocumentPosition(document.querySelector("#audio-quick"))&Node.DOCUMENT_POSITION_FOLLOWING)).toBeTruthy();
+ await page.getByRole("button",{name:"Visit the café",exact:true}).click();
+ await expect(page.locator(".world-portrait .world-morgan")).toBeVisible();
+ await expect(page.locator(".learner-speech .reply")).toHaveText("Hi! What would you like to order?");
+});
