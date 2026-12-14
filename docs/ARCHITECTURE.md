@@ -1,0 +1,27 @@
+# PracticeWorld architecture
+
+Classic deferred scripts load in index.html order. Domain modules expose CommonJS/browser APIs for deterministic testing. UI scripts declare functions only; app.js owns shared session state and calls home() after initialization. Do not add top-level state reads to feature scripts.
+
+| Module | Responsibility |
+|---|---|
+| app | Shell, session, focus, navigation, DSP/AAC |
+| ui-workplace | Workplace and activities |
+| ui-life | Life conversation |
+| ui-explore | Map, room, context and inventory |
+| ui-skills | Kitchen and daily skills |
+| data, engine | Authored graphs and validated transitions |
+| world, workplace, activities | Fictional tasks and optional local task saving |
+| life, explore, spatial | Seeded conversations, maps and movement |
+| roomplay, contextplay, sceneplay | Consent, proximity, object ownership and contextual actions |
+| kitchen, daily, skillplay | Deterministic everyday skill state and helper dialogue |
+| visual, dailyart, skillroom | SVG art, layout and disposable transfer animation |
+| audio, skillsound | Speech, private/local voice constraints and optional local sound |
+
+## Invariants
+
+- Preserve voluntary pause and exit, native controls, focus and reduced motion.
+- Cancel transient audio and animations on screen replacement; they do not commit gameplay.
+- Only authored speech may use opt-in system voice; private drafts stay local.
+- Cache visibility only within one synchronous screen narration pass, never across renders.
+- Document ownership, constraints and non-obvious algorithms, not obvious assignments.
+- Benchmark before claiming a speedup. Run all existing tests, syntax checks and reproducible build checks before release.

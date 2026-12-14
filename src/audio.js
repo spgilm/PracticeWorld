@@ -1,5 +1,6 @@
 (()=>{
 "use strict";
+// Speech controller and browser accessibility: private drafts require a local voice.
 function clean(s){return String(s??"").replace(/\s+/g," ").trim();}
 function chunks(value,limit=180){if(!Number.isInteger(limit)||limit<20||limit>500)throw Error("Invalid speech chunk limit");const words=clean(value).split(" ").filter(Boolean),out=[];let part="";for(const word of words){if(word.length>limit){if(part){out.push(part);part="";}for(let i=0;i<word.length;i+=limit)out.push(word.slice(i,i+limit));}else if(part.length+word.length+(part?1:0)>limit){out.push(part);part=word;}else part+=(part?" ":"")+word;}if(part)out.push(part);return out;}
 function localVoice(voices,lang="en"){return voices.find(v=>v.localService&&v.lang.toLowerCase()===lang.toLowerCase())||voices.find(v=>v.localService&&v.lang.toLowerCase().split("-")[0]===lang.toLowerCase().split("-")[0])||null;}
@@ -11,6 +12,7 @@ function voiceStatus(voices){const count=voiceList(voices).length;return count?c
 function controlText(label,{disabled=false,pressed,checked,selected}={}){const parts=[clean(label)];if(disabled)parts.push("Unavailable");if(typeof pressed==="boolean")parts.push(pressed?"Selected":"Not selected");if(typeof checked==="boolean")parts.push(checked?"On":"Off");if(selected)parts.push("Current selection: "+clean(selected));return parts.filter(Boolean).join(". ");}
 function uniqueLines(lines){const out=[];for(const value of lines){const t=clean(value);if(t&&out.at(-1)!==t)out.push(t);}return out;}
 function systemVoice(voices){return (Array.isArray(voices)?voices:[]).find(v=>v&&typeof v.lang==="string"&&/^en(?:-|$)/i.test(v.lang)&&v.default)|| (Array.isArray(voices)?voices:[]).find(v=>v&&typeof v.lang==="string"&&/^en(?:-|$)/i.test(v.lang))||null;}
+// Generation ownership prevents canceled speech callbacks from resuming playback.
 function controller(synth,Utterance,notify=()=>{},events={}){
  let generation=0,active=false,rate=1,voiceId="",allowSystem=false,utterance=null;
  function stop(){generation++;active=false;utterance=null;try{synth?.cancel();}catch{}events.stop?.();}
@@ -29,24 +31,33 @@ const toolbar=document.getElementById("audio-tools"),toggle=document.getElementB
 let listening=false,last=null,lastAutomatic="",scanTarget=null;
 const selector="button,a,label,input,textarea,select,h1,h2,h3,h4,h5,h6,p,li,small,strong,footer,[role=status],[aria-label]";
 function visible(n){if(!n||n.closest("[hidden],[aria-hidden=true],script,style,template"))return false;for(let p=n;p instanceof Element;p=p.parentElement){const s=getComputedStyle(p);if(s.display==="none"||s.visibility==="hidden"||s.visibility==="collapse")return false;}return true;}
-function plain(n){const w=document.createTreeWalker(n,NodeFilter.SHOW_TEXT);let t,parts=[];while(t=w.nextNode()){if(visible(t.parentElement))parts.push(t.nodeValue);}return clean(parts.join(" "));}
-function accessibleText(node){
- if(!visible(node))return "";
+function plain(n,isVisible=visible){const w=document.createTreeWalker(n,NodeFilter.SHOW_TEXT);let t,parts=[];while(t=w.nextNode()){if(isVisible(t.parentElement))parts.push(t.nodeValue);}return clean(parts.join(" "));}
+function accessibleText(node,isVisible=visible){
+ if(!isVisible(node))return "";
  const input=node.matches("input,textarea,select"),button=node.matches("button,a");
  if(input||button){
- const label=input?[...node.labels||[]].map(n=>plain(n)).join(" "):plain(node);
+ const label=input?[...node.labels||[]].map(n=>plain(n,isVisible)).join(" "):plain(node,isVisible);
  const pressed=node.getAttribute("aria-pressed"),checked=node.matches("input[type=checkbox],input[type=radio]")?node.checked:undefined;
  return controlText(node.getAttribute("aria-label")||label||node.title||"Input",{disabled:node.disabled||node.getAttribute("aria-disabled")==="true",pressed:pressed===null?undefined:pressed==="true",checked,selected:node.matches("select")?node.selectedOptions[0]?.textContent:undefined});
  }
- return clean(node.getAttribute("aria-label")||plain(node));
+ return clean(node.getAttribute("aria-label")||plain(node,isVisible));
 }
 function targetFor(node){if(!(node instanceof Element))return null;return node.closest("button,a,input,textarea,select")||node.closest(selector);}
 function say(value,settings={},remember=true){const t=clean(value);if(!t)return false;notify("");if(remember)last={text:t,settings};return ctl.speak(t,settings);}
 function screenLines(){
- const result=[];const walk=document.createTreeWalker(document.body,NodeFilter.SHOW_ELEMENT|NodeFilter.SHOW_TEXT,{acceptNode(n){if(n.nodeType===Node.ELEMENT_NODE&&!visible(n))return NodeFilter.FILTER_REJECT;return NodeFilter.FILTER_ACCEPT;}});
+ // Cache only within one synchronous screen read; subsequent reads observe DOM changes.
+ const cache=new WeakMap();
+ function readVisible(node){
+  if(!node)return false;
+  if(cache.has(node))return cache.get(node);
+  const value=visible(node);
+  cache.set(node,value);
+  return value;
+ }
+ const result=[];const walk=document.createTreeWalker(document.body,NodeFilter.SHOW_ELEMENT|NodeFilter.SHOW_TEXT,{acceptNode(n){if(n.nodeType===Node.ELEMENT_NODE&&!readVisible(n))return NodeFilter.FILTER_REJECT;return NodeFilter.FILTER_ACCEPT;}});
  let n;while(n=walk.nextNode()){
- if(n.nodeType===Node.ELEMENT_NODE&&n.matches("button,a,input,textarea,select")){result.push(accessibleText(n));continue;}
- if(n.nodeType===Node.TEXT_NODE&&visible(n.parentElement)&&!n.parentElement.closest("button,a,input,textarea,select,option")){const t=clean(n.nodeValue);if(t)result.push(t);}
+ if(n.nodeType===Node.ELEMENT_NODE&&n.matches("button,a,input,textarea,select")){result.push(accessibleText(n,readVisible));continue;}
+ if(n.nodeType===Node.TEXT_NODE&&readVisible(n.parentElement)&&!n.parentElement.closest("button,a,input,textarea,select,option")){const t=clean(n.nodeValue);if(t)result.push(t);}
  }
  return uniqueLines(result);
 }

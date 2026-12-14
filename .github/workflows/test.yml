@@ -11,11 +11,9 @@ jobs:
         with:
           node-version: '22'
       - run: node --test tests/*.test.js
-      - run: node --check src/app.js
-      - run: node --check src/world.js
-      - run: node --check src/activities.js
-      - run: node --check src/spatial.js
-      - run: node --check src/life.js
+      - name: Syntax-check all JavaScript source, test and build scripts
+        run: |
+          find src scripts tests browser-tests -name '*.js' -print0 | xargs -0 -n 1 node --check
       - run: |
           node scripts/build.js
           cp dist/manifest.json /tmp/practiceworld-manifest.json
