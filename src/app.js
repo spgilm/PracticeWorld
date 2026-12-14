@@ -161,7 +161,7 @@ function renderPersonal(){
  for(const color of personalWorld.palette)add("Choose "+color,()=>{paintColor=color;render();focusTitle();},paintColor===color);
  add("Clear painting",()=>act("clearPainting"));add("Save painting to gallery",()=>{rec=recreation.transition(rec,{type:"saveArt",tiles:personal.painting});announce("Painting saved to your gallery.");});
  }else if(personalRoom==="pets"){
- if(personal.pet==="cat")scene.append(recreationArt("pet"));scene.append(el("div",personal.pet?({cat:"🐈",dog:"🐕",rabbit:"🐇"}[personal.pet])+" "+personal.pet:"Choose a fictional companion, or just visit.","pet-display"));
+ if(personal.pet)scene.append(recreationArt(personal.pet==="cat"?"pet":personal.pet));scene.append(el("div",personal.pet?({cat:"🐈",dog:"🐕",rabbit:"🐇"}[personal.pet])+" "+personal.pet:"Choose a fictional companion, or just visit.","pet-display"));
  if(personal.petAction)scene.append(el("p",({play:"Your companion played with you.",brush:"You gently brushed your companion.",rest:"Your companion is resting."})[personal.petAction]));
  for(const id of personalWorld.pets)add("Choose "+id,()=>act("pet",id),personal.pet===id);
  if(personal.pet){for(const id of ["play","brush","rest"])add(id+" with companion",()=>act("petAction",id));add("No companion",()=>act("pet",null));}
