@@ -81,3 +81,6 @@ The source is dependency-free HTML/CSS/JavaScript with pure domain modules, feat
 All characters, events and tasks are fictional. PracticeWorld is not a clinical AAC device, treatment, certification, real equipment instruction, safety assessment or employer policy. No clinical or accessibility certification is claimed. The application is independent of Kibu and AccessFlow. Physical-device audio, real iPad/Safari hardware and exact current live deployment require independent verification.
 
 MIT licensed; see [LICENSE](LICENSE).
+
+## Visual character stages (Pass 19)
+Conversations now feature full-body original SVG characters in context-specific illustrated rooms, with large native tap-to-hear controls, visible captions, and mouth movement synchronized to speech start/stop events. Student town and residence location overviews show full-body characters before grid entry; spatial tiles use matching artwork and optional player outfits. Motion is optional; speech remains subject to device voice availability. See the current checkpoint for regression and deployment status.

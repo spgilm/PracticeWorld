@@ -74,7 +74,7 @@ function controller(synth,Utterance,notify=()=>{},events={}){
        }
      }
      u.onstart = () => {
-       if (owner === generation && !settled) { started = true; events.start?.(); }
+       if (owner === generation && !settled) { started = true; events.start?.(settings); }
      };
      u.onend = () => {
        if (settled || owner !== generation) return;
@@ -99,7 +99,7 @@ const api={clean,chunks,localVoice,controller,systemVoice,profile,voiceList,choo
 const status=document.getElementById("audio-status"),quickStatus=document.getElementById("audio-quick-status"),notify=t=>{status.textContent=t;quickStatus.textContent=t;};
 let watchdog=null;
 function clearWatch(){if(watchdog!==null){clearTimeout(watchdog);watchdog=null;}}
-const ctl=controller(window.speechSynthesis,window.SpeechSynthesisUtterance,notify,{request(retry){clearWatch();watchdog=setTimeout(retry,4500);},start(){clearWatch();},complete(){clearWatch();},stop(){clearWatch();}});
+const ctl=controller(window.speechSynthesis,window.SpeechSynthesisUtterance,notify,{request(retry){clearWatch();globalThis.characterSpeechState?.(null);watchdog=setTimeout(retry,4500);},start(settings){clearWatch();globalThis.characterSpeechState?.(settings.authored===true?settings.character:null);},complete(){clearWatch();globalThis.characterSpeechState?.(null);},stop(){clearWatch();globalThis.characterSpeechState?.(null);}});
 const systemOpt=document.getElementById("audio-system");
 const recorded=recordedVoiceKit.player(src=>new Audio(src),notify);
 document.getElementById("audio-recorded").addEventListener("click",()=>{ctl.stop();recorded.play();});

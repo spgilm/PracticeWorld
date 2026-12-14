@@ -69,3 +69,6 @@ The original general Communication repair board remains available alongside the 
 
 ### Voice failure isolation (Pass 18)
 Test recorded voice plays a bundled, locally rendered MP3 saying Voice test without using speech synthesis. If it is audible but Test local voice is silent, media playback works and the speech API is the likely failing path. Enable Allow system voice for game narration only if acceptable, then use Test system voice; it bypasses explicit voice selection. Private speech never uses this route. Authored speech gets one default-route retry on a failed or stalled local request after opt-in. A recorded sample is not a general speech engine.
+
+## Visual character stages
+When talking with someone, tap the large illustrated character (Hear [name] speak) to hear the current authored line. The mouth moves only when speech reports that playback started; captions remain available at all times. Stop audio stops speech and mouth movement. Reduced motion disables repetitive movement. Nearby characters and your player avatar are visible in the town overview and interactive movement map. The original text, AAC and voluntary exit controls remain available.

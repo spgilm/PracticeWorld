@@ -116,3 +116,6 @@ Pass 17 portraits use original inline SVG with finite character palettes, decora
 
 ## Pass 18 audio routing
 Explicitly opted-in authored speech can retry one failed or stalled local utterance through the unassigned platform default voice. Private messages never use this fallback. The independent recorded-voice diagnostic uses an embedded original MP3 generated with eSpeak and FFmpeg (only generated audio, no third-party engine distributed). Generation ownership cancels stale media callbacks, including on panel change and Stop audio. Audio decoding is testable; physical audibility is not.
+
+## Visual avatar stage (Pass 19)
+`ui-character.js` owns original full-body SVG artwork, finite character/outfit palettes, context scenery, accessible stage mounting and current-avatar speech lifecycle projection. It never owns game state or participant messages. The native replay button contains decorative SVG, not a duplicate interactive element. Audio controller passes the current authored settings only on generation-valid utterance start; stop/complete/new chunk clear speaking state. CSS mouth animation is a visual indicator, not phoneme-level lip synchronization. Reduced-motion preference disables repeated mouth movement. Spatial tile movement continues to use the existing route and collision system.

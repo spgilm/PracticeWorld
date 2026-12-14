@@ -5,10 +5,10 @@
 function renderLife(){
  const e=C.current(life),p=panel(life.role==="staff"?"Staff simulator":"Student life simulator");
  p.append(el("p",e.setting,"muted"));if(life.contextId)p.append(guidance("Your room position and activity are retained during this conversation."));if(exploration)p.append(button("Return to exploration",()=>{stopSpeech();if(life.turn>0)exploration=X.remember(exploration,life);life=null;tokens=[];typed="";mode="explore";render();focusTitle();}));
- const scene=el("div",undefined,"life-scene");
- const art=el("div",undefined,"life-portrait portrait-"+e.name.toLowerCase()+" pose-"+life.pose);art.setAttribute("aria-hidden","true");
- art.append(characterIllustration(e.name,life.pose));
- const dialog=el("div",undefined,"life-dialog");dialog.dataset.speechTone=characterKit.tone(life);dialog.append(el("h3",e.name+" · "+e.relation),el("p",life.paused?"Take as much time as you need.":life.reply,"reply"));const hear=button("Hear character",()=>globalThis.practiceAudio.readAuthored(life.paused?"Take as much time as you need.":life.reply,{character:e.name,tone:characterKit.tone(life)}),"character-audio");V.decorate(hear,V.icon("listen"));hear.dataset.explicitAudio="true";dialog.append(hear);scene.append(art,dialog);p.append(scene);
+ const scene=el("div",undefined,"life-scene avatar-conversation");
+ const replay=()=>practiceAudio.readAuthored(life.paused?"Take as much time as you need.":life.reply,{character:e.name,tone:characterKit.tone(life)});
+ const art=characterStage(e.name,life.pose,exploration?.location||e.place||life.place,replay);
+ const dialog=el("div",undefined,"life-dialog");dialog.dataset.speechTone=characterKit.tone(life);dialog.append(el("h3",e.name+" · "+e.relation),el("p",life.paused?"Take as much time as you need.":life.reply,"reply"));const hear=button("Hear character",replay,"character-audio");V.decorate(hear,V.icon("listen"));hear.dataset.explicitAudio="true";dialog.append(hear);scene.append(art,dialog);p.append(scene);
  if(life.paused){p.append(button("Resume when ready",()=>{life=L.resume(life);render();focusTitle();},"primary"),button("End practice",()=>{home();focusTitle();}));return;}
  function send(value,method,preserveDraft=false){try{if("speechSynthesis" in window)window.speechSynthesis.cancel();life=C.send(life,value,method);if(!preserveDraft){tokens=[];typed="";}render();focusTitle();announce(life.reply);}catch(err){announce(err.message);}}
  const modes=el("div",undefined,"actions communication-modes");for(const [id,label] of [["choice","Choose a reply"],["text","Write a reply"],["aac","Build a sentence with AAC"]]){const b=button(label,()=>{lifeMethod=id;render();focusTitle();});V.decorate(b,V.icon(id));b.setAttribute("aria-pressed",String(lifeMethod===id));modes.append(b);}p.append(modes,characterRepairControls(value=>send(value,"text",true),()=>practiceAudio.readAuthored(life.reply,{character:e.name,tone:"clear"})));
