@@ -20,18 +20,19 @@ mkdir -p "$ROOT/research/output"
 emcc "$ROOT/research/flite-bridge.c" -Iinclude -L"$LIB" -lflite_cmu_us_slt -lflite_usenglish -lflite_cmulex -lflite -lm -O2 \
   -sMODULARIZE=1 -sEXPORT_ES6=1 -sENVIRONMENT=web,worker -sALLOW_MEMORY_GROWTH=1 -sMAXIMUM_MEMORY=67108864 -sFILESYSTEM=0 \
   -sEXPORTED_FUNCTIONS='["_malloc","_free","_pw_init","_pw_synthesize","_pw_count","_pw_rate","_pw_channels","_pw_samples","_pw_release"]' \
-  -Wl,--trace -Wl,--why-extract="$ROOT/research/output/linker-extract.tsv" \
+  -Wl,--trace \
   -o "$ROOT/research/output/flite.mjs" 2>&1 | tee "$ROOT/research/output/linker-trace.txt"
 cp COPYING "$ROOT/research/output/FLITE-COPYING"
 wc -c "$ROOT/research/output/"*
 
 # Collect evidence only: this directory is not a production distribution.
 OUT="$ROOT/research/output"
-test -s "$OUT/linker-extract.tsv"
-grep -q "libflite" "$OUT/linker-extract.tsv"
-grep -q "libflite" "$OUT/linker-trace.txt"
-# Keep the actual extracted archive members rather than an unsupported -Map flag.
-# The trace and extraction report describe pre-optimization linkage, not final symbol retention.
+test -s "$OUT/linker-trace.txt"
+# LLVM 15 --trace reports selected input files and archive members.
+# Require concrete archive-member evidence, not merely a command line.
+grep -E 'libflite[^[:space:]]*\.a\([^)]*\.o\)' "$OUT/linker-trace.txt" > "$OUT/linker-extract.txt"
+test -s "$OUT/linker-extract.txt"
+# Trace describes pre-optimization linkage, not final symbol retention.
 mkdir -p "$OUT/notices"
 cp "$ROOT"/research/notices/*.txt "$OUT/notices/"
 cp "$ROOT/LICENSE" "$OUT/notices/PRACTICEWORLD-LICENSE.txt"
