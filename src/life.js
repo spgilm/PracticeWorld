@@ -43,7 +43,7 @@ const first=opening(s)?e.options.findIndex(o=>normalize(o)===normalize(message))
 const explicit=first>=0||follow?null:Q.respond(s,message,{role:s.role,explanation:s.replyKey?.startsWith(e.id+":")?s.reply:e.follow});
 if(explicit){reply=explicit.text;pose=explicit.pose;paused=explicit.paused;}
 else if(normalize(message)==="i would like to stop"){reply="Of course. We can stop here.";pose="waiting";paused=true;}
-else if(s.role==="learner"&&(/^(no|stop|not now|finished|leave me alone)[.! ]*$/.test(t)||/^(not now|no, thank you)\b/.test(t)||/\b(a break|more time|stop asking|need space)\b/.test(t))){reply="Of course. Take the time you need. No response is required.";pose="waiting";paused=true;}
+else if(s.role==="learner"&&!(first>=0&&e.id==="event-8")&&(/^(no|stop|not now|finished|leave me alone)[.! ]*$/.test(t)||/^(not now|no, thank you)\b/.test(t)||/\b(a break|more time|stop asking|need space)\b/.test(t))){reply="Of course. Take the time you need. No response is required.";pose="waiting";paused=true;}
 else if(s.role==="staff"&&/\b(take your time|i'll wait|give you time)\b/.test(t)){reply="Thank you. I'll let you know when I'm ready.";pose="waiting";}
 else if(s.role==="staff"&&e.id==="event-0"&&/\b(must go|have to go|need to go)\b/.test(t)){reply="I said I do not want to go. Please respect my choice.";pose="waiting";}
 else if(/\b(misunderstood|not what i meant|clarify)\b/.test(t)){reply="We may have misunderstood each other. We can try again or stop.";pose="thinking";}
