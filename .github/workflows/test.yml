@@ -47,4 +47,15 @@ jobs:
           node scripts/build.js
           python3 -m http.server 8000 --directory dist &
           trap 'kill $!' EXIT
-          npx playwright test browser-tests/sceneplay.spec.js browser-tests/daily.spec.js browser-tests/skillplay.spec.js browser-tests/skillroom.spec.js browser-tests/audio-recovery.spec.js browser-tests/followup.spec.js --browser=webkit --workers=1
+          npx playwright test browser-tests/sceneplay.spec.js browser-tests/daily.spec.js browser-tests/skillplay.spec.js browser-tests/skillroom.spec.js browser-tests/audio-recovery.spec.js browser-tests/followup.spec.js browser-tests/character.spec.js browser-tests/audio-routing.spec.js --browser=webkit --workers=1
+
+  live-observation:
+    runs-on: ubuntu-24.04
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/build.js
+      - run: node scripts/observe-deployment.js

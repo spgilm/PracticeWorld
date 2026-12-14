@@ -32,11 +32,11 @@ Explore connected locations using accessible buttons or a discrete spatial grid.
 
 Choose an authored response, type your own message, or compose a sentence with a symbol-assisted AAC board. Switch methods, add temporary custom vocabulary, request help, decline, ask for more time, correct a misunderstanding or leave. Manual scanning is user-paced. Context-specific vocabulary describes fictional objects and activities.
 
-Pass 17 adds explicit repeat/rephrase/repair commands, session-bounded communication metadata, draft-preserving direct repair controls and slower authored replay; new CI is pending at the documented feature checkpoint. Characters are deterministic authored simulations, not generative AI, and may misunderstand unsupported phrases.
+Pass 17 adds explicit repeat/rephrase/repair commands, session-bounded communication metadata, draft-preserving direct repair controls and slower authored replay; the corrected feature CI passed in both browser engines. Characters are deterministic authored simulations, not generative AI, and may misunderstand unsupported phrases.
 
 ### Audio, accessibility and autonomy
 
-Start with audio, replay a character, hear a choice without activating it, read the screen, listen to focused controls, explicitly read a draft or use spoken scanning. Optional local sound effects accompany accepted object actions. Picture view, larger text, native buttons, visible focus, touch-friendly layouts and reduced-motion support are available. Speech uses installed local English voices by default; an explicit opt-in allows system speech for authored narration only (the platform may use online synthesis). Private typed/AAC messages and general screen reading remain local-only.
+Start with audio, replay a character, hear a choice without activating it, read the screen, listen to focused controls, explicitly read a draft or use spoken scanning. Optional local sound effects accompany accepted object actions. Picture view, larger text, native buttons, visible focus, touch-friendly layouts and reduced-motion support are available. Speech uses installed local English voices by default; an explicit opt-in allows system speech for authored narration only (the platform may use online synthesis). Private typed/AAC messages and general screen reading remain local-only. Pass 18 adds Test recorded voice, an independent spoken MP3 diagnostic, plus an explicit system-default voice test and a bounded opt-in authored-speech retry. See the user guide if speech is silent.
 
 Every activity is optional. There are no grades, deadlines, required responses, or employment assessments. Never enter real client, medical, educational or employee information.
 
@@ -72,7 +72,7 @@ node scripts/build.js
 
 Browser tests require the pinned Playwright and axe packages used in [.github/workflows/test.yml](.github/workflows/test.yml). See [testing instructions](docs/TESTING.md).
 
-Last fully verified baseline: [CI 49204102408](https://github.com/spgilm/PracticeWorld/actions/runs/49204102408), with 1,147 unit tests, 138 Chromium tests and 48 additional WebKit executions, all passed. WebKit repeats selected cases and is not counted as an additional unique suite. Pass 17 new cases require separate verification; see the [checkpoint](docs/CHECKPOINT.md).
+Last fully verified baseline: [CI 49207494197](https://github.com/spgilm/PracticeWorld/actions/runs/49207494197), with 1,162 unit tests, 141 Chromium tests and 48 additional WebKit executions, all passed. WebKit repeats selected cases. Pass 18 audio changes require separate verification; see the [checkpoint](docs/CHECKPOINT.md).
 
 The source is dependency-free HTML/CSS/JavaScript with pure domain modules, feature-specific UI, original SVG/CSS art and browser-local audio. Detailed module contracts and performance evidence are in [architecture](docs/ARCHITECTURE.md). Earlier release notes are preserved verbatim in [history](docs/HISTORY.md) and should not be treated as current instructions.
 
