@@ -45,15 +45,12 @@ function accessibleText(node,isVisible=visible){
 function targetFor(node){if(!(node instanceof Element))return null;return node.closest("button,a,input,textarea,select")||node.closest(selector);}
 function say(value,settings={},remember=true){const t=clean(value);if(!t)return false;notify("");if(remember)last={text:t,settings};return ctl.speak(t,settings);}
 function screenLines(){
- // Cache only within one synchronous screen read; subsequent reads observe DOM changes.
- const cache=new WeakMap();
- function readVisible(node){
-  if(!node)return false;
-  if(cache.has(node))return cache.get(node);
-  const value=visible(node);
-  cache.set(node,value);
-  return value;
- }
+ // Reuse ancestor visibility within this traversal, including hidden/ARIA-hidden exclusions.
+ const readVisible=practiceUI.visibilitySnapshot(n=>n.parentElement,n=>{
+  if(n.matches("[hidden],[aria-hidden=true],script,style,template"))return false;
+  const s=getComputedStyle(n);
+  return s.display!=="none"&&s.visibility!=="hidden"&&s.visibility!=="collapse";
+ });
  const result=[];const walk=document.createTreeWalker(document.body,NodeFilter.SHOW_ELEMENT|NodeFilter.SHOW_TEXT,{acceptNode(n){if(n.nodeType===Node.ELEMENT_NODE&&!readVisible(n))return NodeFilter.FILTER_REJECT;return NodeFilter.FILTER_ACCEPT;}});
  let n;while(n=walk.nextNode()){
  if(n.nodeType===Node.ELEMENT_NODE&&n.matches("button,a,input,textarea,select")){result.push(accessibleText(n,readVisible));continue;}

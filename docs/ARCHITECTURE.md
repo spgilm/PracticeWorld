@@ -25,3 +25,6 @@ Classic deferred scripts load in index.html order. Domain modules expose CommonJ
 - Cache visibility only within one synchronous screen narration pass, never across renders.
 - Document ownership, constraints and non-obvious algorithms, not obvious assignments.
 - Benchmark before claiming a speedup. Run all existing tests, syntax checks and reproducible build checks before release.
+
+## Shared UI utilities (Pass 15)
+`ui-utils.js` exposes deterministic scan navigation, message command state and traversal-scoped visibility snapshots. Manual scanning reads enabled controls in DOM order and never advances automatically. The same helper now supports activity partner AAC. Visibility caches ancestor eligibility once per synchronous traversal; discard on every new screen read. The browser maintenance test compares legacy and current visibility results, style lookup counts and wall time on an actual spatial scene. Timing is informational, not a flaky CI threshold.

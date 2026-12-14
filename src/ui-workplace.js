@@ -27,10 +27,10 @@ function renderGrocery(){
  const clear=button("Clear message",()=>{tokens=[];typed="";field.value="";message.textContent="Your message is empty.";sync();});
  const send=button("Communicate",()=>{const value=full();if(!value||value.length>600)return;tokens=[];typed="";act({type:"message",message:value});},"primary");
  const speak=button("Speak message",()=>{if("speechSynthesis" in window){window.speechSynthesis.cancel();globalThis.practiceAudio.readText(full());}else announce("Speech is unavailable in this browser.");});
- function sync(){undo.disabled=!tokens.length;send.disabled=!full()||full().length>600;speak.disabled=send.disabled;}
+ function sync(){practiceUI.syncMessage(tokens,full(),{undo,send,speak});}
  for(const b of [undo,clear,send,speak])b.dataset.scan="true";actions.append(undo,clear,speak,send);p.append(actions);sync();
- const scan=el("div",undefined,"actions");const available=()=>Array.from(p.querySelectorAll("[data-scan]")).filter(b=>!b.disabled);
- scan.append(button("Next board control",()=>{const list=available();const old=p.querySelector(".scan-target");const current=list.indexOf(old);old?.classList.remove("scan-target");scanIndex=W.stepScan(current,list.length);if(scanIndex>=0){list[scanIndex].classList.add("scan-target");announce("Selected: "+list[scanIndex].textContent);}}),button("Activate selected control",()=>{const target=p.querySelector(".scan-target");if(target&&!target.disabled)target.click();else announce("Choose the next board control first.");}));p.append(el("h3","Manual board scanning"),el("p","Use two controls to move and activate. No automatic timing."),scan);
+ const scan=el("div",undefined,"actions");
+ scan.append(...manualScanControls(p));p.append(el("h3","Manual board scanning"),el("p","Use two controls to move and activate. No automatic timing."),scan);
  const customLabel=el("label","Add a temporary practice word");customLabel.htmlFor="custom-word";const custom=el("input");custom.id="custom-word";custom.maxLength=40;const add=button("Add word",()=>{try{if([...words,"You misunderstood","That's not what I meant"].some(w=>w.toLowerCase()===custom.value.trim().toLowerCase()))throw Error("Word already on board");customWords=W.addWord(customWords,custom.value);render();focusTitle();announce("Word added.");}catch(e){announce(e.message);}});p.append(customLabel,custom,add);
  p.append(button("Take a break",()=>act({type:"pause"})),button("End practice",()=>{home();focusTitle();}));
 }
@@ -61,9 +61,9 @@ function renderActivity(){
  const clear=button("Clear message",()=>{tokens=[];typed="";field.value="";msg.textContent="Your message is empty.";sync();});
  const speak=button("Speak message",()=>{if("speechSynthesis" in window){window.speechSynthesis.cancel();globalThis.practiceAudio.readText(full());}else announce("Speech is unavailable in this browser.");});
  const send=button("Communicate",()=>{const value=full();if(!value||value.length>600)return;tokens=[];typed="";act({type:"message",value});},"primary");
- function sync(){undo.disabled=!tokens.length;send.disabled=!full()||full().length>600;speak.disabled=send.disabled;}
+ function sync(){practiceUI.syncMessage(tokens,full(),{undo,send,speak});}
  for(const b of [undo,clear,speak,send])b.dataset.scan="true";controls.append(undo,clear,speak,send);p.append(controls);sync();
- const scan=el("div",undefined,"actions");scan.append(button("Next board control",()=>{const list=[...p.querySelectorAll("[data-scan]")].filter(b=>!b.disabled);const prev=p.querySelector(".scan-target");const idx=list.indexOf(prev);prev?.classList.remove("scan-target");const next=list[(idx+1)%list.length];if(next){next.classList.add("scan-target");announce("Selected: "+next.textContent);}}),button("Activate selected control",()=>{const target=p.querySelector(".scan-target");if(target&&!target.disabled)target.click();else announce("Choose the next board control first.");}));p.append(el("h3","Manual board scanning"),scan);
+ const scan=el("div",undefined,"actions");scan.append(...manualScanControls(p));p.append(el("h3","Manual board scanning"),scan);
  const customLabel=el("label","Add a temporary practice word");customLabel.htmlFor="activity-custom";const custom=el("input");custom.id="activity-custom";custom.maxLength=40;p.append(customLabel,custom,button("Add word",()=>{try{customWords=A.addCustom(customWords,custom.value);activityGroup="custom";render();focusTitle();announce("Word added.");}catch(e){announce(e.message);}}));
  p.append(button("Take a break",()=>act({type:"pause"})),button("End practice",()=>{home();focusTitle();}));
 }

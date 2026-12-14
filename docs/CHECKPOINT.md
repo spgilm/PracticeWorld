@@ -111,3 +111,6 @@ Recovered ad77c6164773c2cc7ac77b3f1c2f5416e0e620ed. Baseline CI 49165038448 comp
 
 ## Pass 14 baseline evidence and source documentation
 Audio recovery baseline 49165038448: unit job 151242454676, 1122 passed, zero failures/skips; Chromium job 151242454487, 128 passed; WebKit job 151242454657, 44 passed. Architecture commit 6a965c71221d02e55cf8ef0277768e618776abba, domain documentation 195e89ef6318e3c78174fdfd8c9df088a09d660e. Added responsibility comments across all runtime JS modules, build/smoke scripts and CSS. Individual functions are not yet exhaustively reformatted/documented. New regression execution pending. No paid services or unrelated settings changed.
+
+# Pass 15
+Recovered 9f31a0e71aba8d813ff86cbe4b012d07e95015d7. Retrieved all nine logs for runs 49202547351, 49202583642 and 49202624849: each 1122 unit, 128 Chromium, 44 WebKit, zero failures/unit skips. Shared scan and message command helpers, iterative per-traversal ancestor visibility cache, manual activity helper AAC scanning, removed redundant kitchen DOM construction. Added eight unit and two Chromium cases (execution pending) and a real scene visibility benchmark. No historical tests modified. Comprehensive formatting and remaining function documentation outstanding.
