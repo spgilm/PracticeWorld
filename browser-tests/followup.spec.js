@@ -21,7 +21,10 @@ test("laundry room folds and stores an item with native controls",async({page})=
 test("grocery unpack room preserves a carried item when leaving and returning",async({page})=>{
  await page.goto(url);
  await page.getByRole("button",{name:"Shop with practice money",exact:true}).click();
- await page.getByRole("button",{name:"Choose Apples",exact:true}).click();
+ // The existing grocery choice includes its authored price in the accessible name.
+ const apples=page.getByRole("button",{name:/^Choose Apples/});
+ await expect(apples).toContainText("$3");
+ await apples.click();
  await page.getByRole("button",{name:"Review basket"}).click();
  await page.getByRole("button",{name:"Confirm checkout"}).click();
  await page.getByRole("button",{name:"Explore Grocery unpacking room"}).click();
