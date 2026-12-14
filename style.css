@@ -1182,3 +1182,7 @@ display:none}
   .followup-board { grid-template-columns: minmax(0, 1fr); }
   .followup-station button { width: 100%; }
 }
+
+/* Optional repair commands retain native focus, wrapping and touch targets. */
+.character-repair { padding: 8px; border: 1px solid #8caa95; border-radius: 10px; }
+.character-repair button { min-height: 44px; }

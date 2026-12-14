@@ -1,6 +1,7 @@
 (()=>{
 "use strict";
 // Hands-on life-skill state, item manipulation and bounded contextual helper conversations.
+const Q=typeof module!=="undefined"?require("./character.js"):globalThis.characterKit;
 const F=typeof module!=="undefined"?require("./followup.js"):globalThis.followupKit;
 const J=typeof module!=="undefined"?require("./kitchen.js"):globalThis.kitchenKit,Y=typeof module!=="undefined"?require("./daily.js"):globalThis.dailyKit;
 function definition(kind,id){
@@ -80,14 +81,17 @@ function reply(c,s,value,method){
  if(c.paused||s.paused)return c;
  if(!["choice","text","aac"].includes(method)||typeof value!=="string"||!value.trim()||value.length>600)throw Error("Invalid reply");
  if(method==="choice"&&!choices.includes(value))throw Error("Unknown choice");
- const d=definition(c.kind,c.id),t=normalize(value);let message,paused=false;
- if(/^(no|no thank you|no, thank you|stop|not now|leave me alone|i would like to stop)$/.test(t)||/^(i (need|want|would like) (a break|more time|some space)|a break|more time)$/.test(t)){message="Of course. No response is required. You can return whenever you choose.";paused=true;}
+ const d=definition(c.kind,c.id),t=normalize(value);let message,paused=false,pose="listening";
+ const explanation=c.kind==="daily"&&F.available(s)&&s.followup?.open?F.describe(s.followup):c.kind==="kitchen"&&!s.washed?"Start at the sink to wash your hands, if you want to prepare food.":d.help;
+ const explicit=Q.respond(c,value,{role:"learner",explanation});
+ if(explicit){message=explicit.text;paused=explicit.paused;pose=explicit.pose;}
+ else if(/^(no|no thank you|no, thank you|stop|not now|leave me alone|i would like to stop)$/.test(t)||/^(i (need|want|would like) (a break|more time|some space)|a break|more time)$/.test(t)){message="Of course. No response is required. You can return whenever you choose.";paused=true;}
  else if(/^(i (want|would like) to try myself|i can try myself|myself)$/.test(t))message="Of course. You can try independently. I am here if you ask.";
  else if(/\b(misunderstood|not what i meant|clarify)\b/.test(t))message="I may have misunderstood. You can try another way, or stop.";
- else if(/\b(help|show me|repeat|again|don't understand)\b/.test(t))message=c.kind==="daily"&&F.available(s)&&s.followup?.open?F.describe(s.followup):c.kind==="kitchen"&&!s.washed?"Start at the sink to wash your hands, if you want to prepare food.":d.help;
+ else if(/\b(help|show me|repeat|again|don't understand)\b/.test(t))message=explanation;
  else if(t==="thank you")message="You're welcome. You can continue or stop.";
  else message="I may not understand every message. You can show me another way or continue independently.";
- return {...c,reply:message,paused,turn:Math.min(c.turn+1,100)};
+ return {...c,reply:message,paused,pose:paused?"waiting":pose,communication:Q.continuity(c,explicit,pose),turn:Math.min(c.turn+1,100)};
 }
 function resume(c){return {...c,paused:false,reply:"You can continue whenever you choose."};}
 // Context words are authored; no participant messages enter the room inventory.

@@ -1,6 +1,7 @@
 (()=>{
 "use strict";
 // Context-aware conversation bridges between exploration, room tasks and life simulation. Preserve room state during dialogue.
+const Q=typeof module!=="undefined"?require("./character.js"):globalThis.characterKit;
 const G=typeof module!=="undefined"?require("./roomplay.js"):globalThis.roomPlay;
 const S=typeof module!=="undefined"?require("./spatial.js"):globalThis.spatialKit;
 const X=typeof module!=="undefined"?require("./explore.js"):globalThis.exploreKit;
@@ -33,14 +34,17 @@ function send(s,value,method){
  if(method==="choice"&&!options(s).includes(value))throw Error("Unknown response option");
  const e=current(s),t=norm(value),index=s.turn===0?e.options.findIndex(v=>norm(v)===t):-1;
  let reply,pose="listening",paused=false;
- if(/^(no|not now|stop|finished|i would like to stop|leave me alone)$/.test(t)||s.role==="learner"&&/\b(a break|more time|need space|stop asking)\b/.test(t)){reply=s.role==="staff"?"Okay. We can stop talking. I still do not want the book.":"Of course. No reply is required. You can continue whenever you choose.";pose="waiting";paused=true;}
+ const explanation=s.role==="staff"?"I changed my mind about the book. I would like it returned.":e.id==="customer"?"I am looking for cereal. You can tell me or ask someone else.":e.id==="shelf"?"I am looking for other items. The help desk is an option.":"Apples go to produce and cereal goes to dry goods. You can observe or stop.";
+ const explicit=index>=0?null:Q.respond(s,value,{role:s.role,withdrawal:s.role==="staff",explanation});
+ if(explicit){reply=explicit.text;pose=explicit.pose;paused=explicit.paused;}
+ else if(/^(no|not now|stop|finished|i would like to stop|leave me alone)$/.test(t)||s.role==="learner"&&/\b(a break|more time|need space|stop asking)\b/.test(t)){reply=s.role==="staff"?"Okay. We can stop talking. I still do not want the book.":"Of course. No reply is required. You can continue whenever you choose.";pose="waiting";paused=true;}
  else if(index>=0)reply=e.replies[index];
  else if(s.role==="staff"&&/\b(must|have to|need to read)\b/.test(t)){reply="I do not want the book. Please respect my choice.";pose="waiting";}
  else if(/\b(misunderstood|clarify|not what i meant)\b/.test(t)){reply="We may have misunderstood each other. We can clarify or stop.";pose="thinking";}
  else if(/\b(help|show me|explain|again|repeat|don't understand)\b/.test(t)){reply=s.role==="staff"?"I changed my mind about the book. I would like it returned.":e.id==="customer"?"I'm looking for cereal. You can tell me or ask someone else.":e.id==="shelf"?"I am looking for other items. The help desk is an option.":"You can ask about the displays, observe, or return the item.";}
  else if(t==="thank you")reply="You're welcome. You may continue or leave.";
  else {reply="I may not understand every message. You can clarify, use another method or stop.";pose="thinking";}
- return {...s,reply,pose,paused,turn:Math.min(s.turn+1,100),interaction:{lastMethod:method,turns:Math.min((s.interaction?.turns||0)+1,100),repair:pose==="thinking"}};
+ return {...s,reply,pose,paused,turn:Math.min(s.turn+1,100),communication:Q.continuity(s,explicit,pose),interaction:{lastMethod:method,turns:Math.min((s.interaction?.turns||0)+1,100),repair:pose==="thinking"}};
 }
 const symbols={"apples":"🍎","cereal":"🥣","book":"📖","bookshelf":"📚","stock cart":"🛒","wait":"⏳","observe":"👀","return":"↩️","over there":"👉","help desk":"ℹ️"};
 function vocabulary(s){return s.contextId?current(s).words.map(x=>[x,symbols[x]||"💬"]):[];}
