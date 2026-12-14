@@ -163,3 +163,5 @@ CI 49333940959 confirmed all 154 recordings decoded to non-silent PCM on Chromiu
 
 # Pass 23
 Recovered b60a2f2e77ed8c26e3913d9a2395c20987f8d629. Both 49334624719 and 49335105800 passed 1188 unit, 153 Chromium and 63 WebKit; 197/197 recordings decoded in both. Render dep-dcg1j5g473hc739s6t80 live on 21cb67d5. Flite 49335105772 failed undefined stringToNewUTF8; replaced with bounded explicit UTF-8 allocation, erase/free and worker deadline. Research remains isolated. New CI pending.
+
+Pass 23 live asset observation job 151839693597: all 20 critical assets HTTP 200 and exact SHA-256 match, including all twelve audio shards. Unit job 151839694777: 1188 passed, zero failures/skips. Archived exact upstream Flite, SLT, Emscripten, musl and compiler-rt notices under research/notices; dependency map and patched package notice checks remain before distribution. Research run 49342034040 pending at observation.

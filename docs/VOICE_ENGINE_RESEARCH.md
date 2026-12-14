@@ -20,3 +20,19 @@ Run 49333941043 compiled a 3,233,273-byte WASM binary using Emscripten 3.1.6~dfs
 
 ## Pass 23 runtime correction
 Run 49335105772 failed because the pinned Emscripten 3.1.6 runtime did not define stringToNewUTF8. Replaced that helper with an original bounded TextEncoder + malloc + HEAPU8 adapter, explicit NUL, byte erasure and finally-free. Added allocation/encoding regression checks, a 30-second worker request deadline, worker termination on failure and a 64 MiB WASM heap cap. Added real browser warm-engine offline synthesis and memory checks. Research output still excluded from production. Erasing the input allocation does not prove all native copies are erased; worker termination is the privacy boundary.
+
+## Notice review and distribution boundary
+
+The reviewed upstream Flite collection license expressly permits commercial redistribution subject to copyright/notice retention, attribution and marking changes; per-file exceptions remain applicable. The included CMU US SLT registration source carries CMU's permissive 1999–2007 notice. Its generated voice tables fall under the collection license; the voice is not an independently downloaded neural model. Emscripten 3.1.6 offers MIT/NCSA terms; its bundled musl libc is MIT with additional file-level notices, and compiler-rt includes Apache-2.0 with LLVM exceptions and legacy notices. Full upstream notice texts (plus SLT header and Emscripten authors) are retained under research/notices/. The distribution must also retain any applicable Apache-2.0 NOTICE content and additional linked-library notices. No wafli wrapper, Sonic, external neural weights or GPL speech engine is compiled into this candidate.
+
+Sources:
+- FLITE-COPYING.txt: https://github.com/festvox/flite/blob/6c9f20dc915b17f5619340069889db0aa007fcdc/COPYING
+- EMSCRIPTEN-LICENSE.txt: https://github.com/emscripten-core/emscripten/blob/3.1.6/LICENSE
+- MUSL-COPYRIGHT.txt: https://github.com/emscripten-core/emscripten/blob/3.1.6/system/lib/libc/musl/COPYRIGHT
+- COMPILER-RT-LICENSE.txt: https://github.com/emscripten-core/emscripten/blob/3.1.6/system/lib/compiler-rt/LICENSE.TXT
+- EMSCRIPTEN-AUTHORS.txt: https://github.com/emscripten-core/emscripten/blob/3.1.6/AUTHORS
+- SLT-VOICE-NOTICE.txt: https://github.com/festvox/flite/blob/6c9f20dc915b17f5619340069889db0aa007fcdc/lang/cmu_us_slt/cmu_us_slt.c
+
+Remaining release gate: record the actual final linker dependency map and package/runtime notices, including the Apache-licensed grapheme table exception if linked. Check the Ubuntu-patched package notices against these upstream versions. This is an engineering license review, not legal certification. Do not deploy the binary until successful real-browser synthesis, worker cancellation and memory evidence exist. The research notice files are not yet served to participants.
+
+Privacy boundary: no production participant text is sent to the prototype. The worker fetches only static same-origin engine assets. A warm-engine offline test tests synthesis after asset loading; this is not a promise of cold-start offline site availability. Worker termination invalidates the entire synthesis session; the explicit input buffer wipe alone does not guarantee erasure of all intermediate native memory.
