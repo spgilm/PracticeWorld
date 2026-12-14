@@ -1296,3 +1296,16 @@ display:none}
 .high-contrast-play button:focus-visible{outline:3px solid #1145b8;outline-offset:3px}
 .no-play-motion *{animation-duration:0s!important;transition-duration:0s!important;scroll-behavior:auto!important}
 #play-preferences label{display:flex;align-items:center;gap:10px;min-height:48px}
+
+/* A continuous, illustrated town footpath with an accessible control equivalent. */
+.downtown-scene{position:relative;border:2px solid #55796b;border-radius:16px;background:#dce9dd;overflow:hidden;padding:0 0 8px;color:#173d35}
+.downtown-art{display:block;width:100%;height:auto}
+.downtown-track{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));align-items:end;min-height:78px;margin:0 8px;gap:2px}
+.downtown-step{display:grid;place-items:center;min-height:54px;background:#e9dfcf;border-bottom:2px solid #a9957a;color:#173d35}
+.downtown-step[aria-current="location"]{outline:3px solid #28756a;outline-offset:-3px;background:#f9f3e3}
+.downtown-step .character-illustration{width:100%;max-width:60px;height:76px}
+.downtown-social{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:12px;border:2px solid #55796b;border-radius:12px}
+.downtown-social .character-illustration{width:68px;height:100px}
+.apartment-furniture{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}.furniture-art{width:100%;max-width:88px;height:auto}
+.simple-play .downtown-art,.simple-play .furniture-art{display:none}
+.high-contrast-play .downtown-scene,.high-contrast-play .downtown-step{background:#fff;color:#000;border-color:#000}
