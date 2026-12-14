@@ -16,6 +16,7 @@ function renderKitchen(){
 }
 function skillCard(title,art,fn){const b=button(title,fn,"primary visual-mode skill-card");b.prepend(I.art(art));return b;}
 function openDaily(id,fromTown){skillReturn=fromTown;daily=fromTown&&skillCache[id]?skillCache[id]:Y.start(id);mode="daily";render();focusTitle();}
+// Cache only fictional activity and held-object state for this in-memory town session.
 function returnSkill(){stopSpeech();if(hands)skillCache["hands-"+hands.kind+"-"+hands.id]=hands;hands=null;clearSkillHelper();if(mode==="daily"){skillCache[daily.id]=daily;daily=null;}else if(mode==="kitchen"){skillCache["kitchen-"+kitchen.id]=kitchen;kitchen=null;}skillReturn=false;mode="explore";render();focusTitle();}
 function renderDaily(){
  prepareHands("daily",daily);const d=Y.get(daily.id),p=panel(d.title+(daily.paused?" · Paused":""));
@@ -32,11 +33,15 @@ function renderDaily(){
 }
 function clearSkillHelper(){helper=null;helperMethod="choice";helperTokens=[];helperText="";helperWords=[];helperGroup="all";}
 function prepareHands(kind,s){if(!hands||hands.kind!==kind||hands.id!==s.id){const cached=skillReturn&&skillCache["hands-"+kind+"-"+s.id];hands=cached||{...H.initial(kind,s.id),enabled:skillReturn&&document.body.classList.contains("game-view")};}}
+// Commit the domain action before rendering, narration, sound or disposable animation.
 function skillAct(type,id){const s=mode==="kitchen"?kitchen:daily,was=hands.held,result=H.operate(hands,s,{type,id}),plan=R.transfer(hands.kind,s.id,type,was,result.hands.held,result.accepted);const locate=slot=>slot==="inventory"?screen.querySelector(".hands-inventory"):Array.from(screen.querySelectorAll("[data-scene-slot]")).find(n=>n.dataset.sceneSlot===slot);const origin=plan?locate(plan.from)?.getBoundingClientRect():null;hands=result.hands;if(mode==="kitchen")kitchen=result.activity;else daily=result.activity;clearSkillHelper();render();focusTitle();announce(result.notice);if(document.getElementById("audio-auto").checked)practiceAudio.readAuthored(result.notice);if(result.accepted&&["pick","place","remove","return"].includes(type)){globalThis.skillSound?.play(type);R.animate(plan,origin,plan&&locate(plan.to),I.art,reduceMotion||matchMedia("(prefers-reduced-motion: reduce)").matches);}}
 function renderHands(p,kind,s){
  const d=H.definition(kind,s.id),box=el("section",undefined,"hands-panel");box.setAttribute("aria-label","Hands-on scene controls");
  const toggle=button(hands.enabled?"Use quick selection":"Use hands-on mode",()=>skillAct("toggle"));toggle.setAttribute("aria-pressed",String(hands.enabled));box.append(toggle);if(!hands.enabled){const play=button("Play with pictures and audio",()=>{document.body.classList.add("picture-view");document.getElementById("picture-view").setAttribute("aria-pressed","true");document.getElementById("audio-auto").checked=true;skillAct("toggle");},"primary");V.decorate(play,"🔊");box.append(play);}
  if(hands.enabled){const item=d.items.find(i=>i.id===hands.held),inv=el("div",undefined,"hands-inventory");if(item)inv.append(I.art(item.art));inv.append(el("p",item?"Carrying: "+item.label:"Hands empty"));box.append(inv);const guide=button("Hear next step",()=>practiceAudio.readAuthored(R.instruction(kind,s,hands)));guide.dataset.explicitAudio="true";V.decorate(guide,"🔊");box.append(guide);
+ // Explicit inventory narration describes only authored objects, never private draft text.
+ const review=button("Hear scene contents",()=>practiceAudio.readAuthored(H.review(hands,s)));
+ review.dataset.explicitAudio="true";V.decorate(review,"🔊");box.append(review);
  const row=el("div",undefined,"actions");const place=button("Place in "+d.destination,()=>skillAct("place"),"primary scene-destination-action");place.disabled=!item;V.decorate(place,"📥");const target=p.querySelector(".kitchen-plate,.daily-destination");if(target){target.classList.toggle("ready-to-receive",!!item);target.append(place);}else row.append(place);const back=button("Return carried object",()=>skillAct("return"));back.disabled=!item;row.append(back);box.append(row);}
  p.append(box);
 }

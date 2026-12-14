@@ -28,3 +28,6 @@ Classic deferred scripts load in index.html order. Domain modules expose CommonJ
 
 ## Shared UI utilities (Pass 15)
 `ui-utils.js` exposes deterministic scan navigation, message command state and traversal-scoped visibility snapshots. Manual scanning reads enabled controls in DOM order and never advances automatically. The same helper now supports activity partner AAC. Visibility caches ancestor eligibility once per synchronous traversal; discard on every new screen read. The browser maintenance test compares legacy and current visibility results, style lookup counts and wall time on an actual spatial scene. Timing is informational, not a flaky CI threshold.
+
+## CSS and activity review
+CSS is organized with named sections while preserving cascade order and selector/declaration tokens. The scenario engine has explicit function contracts. `skillPlay.review` produces an optional inventory summary from authored labels only; it does not mutate state or include participant messages. Activity UI explicitly requests that narration, retaining the existing local/system voice policy.

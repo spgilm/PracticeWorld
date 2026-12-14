@@ -12,6 +12,13 @@ function matched(h,s){return !!h&&!!s&&h.id===s.id&&(h.kind==="kitchen"?Array.is
 function selected(h,s){return h.kind==="kitchen"?s.items:s.chosen;}
 function available(h,s){return matched(h,s)&&!s.paused&&(h.kind==="kitchen"?s.washed:s.stage==="choosing");}
 function outcome(h,s,notice,accepted=false){return {hands:h,activity:s,notice,accepted};}
+/**
+ * Apply one bounded hands-on action; caller owns subsequent rendering and sound.
+ * @param {object} h - Current hands state, including carried item.
+ * @param {object} s - Matching activity state.
+ * @param {object} a - Action type and optional authored item ID.
+ * @returns {object} Next hands/activity pair, notice and acceptance flag.
+ */
 function operate(h,s,a){
  if(!matched(h,s)||!a||typeof a.type!=="string")throw Error("Invalid scene state");
  const d=definition(h.kind,h.id);
@@ -40,10 +47,33 @@ function operate(h,s,a){
  }
  throw Error("Unknown scene action");
 }
+/**
+ * Describe authored scene items without including typed or AAC messages.
+ * @param {object} h - Hands state for the current activity.
+ * @param {object} s - Matching kitchen or daily activity state.
+ * @returns {string} Non-mutating inventory and destination summary for optional narration.
+ */
+function review(h, s) {
+  if (!matched(h, s)) throw Error("Invalid scene state");
+  const d = definition(h.kind, h.id);
+  const items = d.items.filter(item => selected(h, s).includes(item.id)).map(item => item.label);
+  const held = d.items.find(item => item.id === h.held);
+  return d.destination + ": " + (items.length ? items.join(", ") : "empty") +
+    ". " + (held ? "Carrying: " + held.label : "Hands empty") + ".";
+}
+
 function options(h,s){if(!matched(h,s))throw Error("Invalid scene state");return definition(h.kind,h.id).items.map(i=>({...i,placed:selected(h,s).includes(i.id),held:h.held===i.id}));}
 const choices=["Show me, please.","I want to try myself.","I need a break.","No, thank you."];
 function conversation(kind,id){const d=definition(kind,id);return {kind,id,person:d.person,reply:"Would you like help with this activity, or would you prefer to try yourself?",paused:false,turn:0};}
 function normalize(s){return s.trim().toLowerCase().replace(/[’]/g,"'").replace(/[.!?,]+$/g,"").replace(/\s+/g," ");}
+/**
+ * Resolve a bounded fictional helper conversation without changing activity state.
+ * @param {object} c - Conversation state.
+ * @param {object} s - Matching activity state.
+ * @param {string} value - Participant response.
+ * @param {string} method - choice, text or AAC.
+ * @returns {object} New conversation state, or existing state during a pause.
+ */
 function reply(c,s,value,method){
  if(!matched(c,s))throw Error("Wrong activity conversation");
  if(c.paused||s.paused)return c;
@@ -60,5 +90,5 @@ function reply(c,s,value,method){
 }
 function resume(c){return {...c,paused:false,reply:"You can continue whenever you choose."};}
 function vocabulary(kind,id){const d=definition(kind,id);return d.items.map(i=>[i.label,"💬"]).concat([[d.destination,"📍"],["myself","👤"],["more time","⏳"]]);}
-const api={definition,initial,matched,available,operate,options,choices,conversation,reply,resume,vocabulary};if(typeof module!=="undefined")module.exports=api;else globalThis.skillPlay=api;
+const api={definition,initial,matched,available,operate,options,review,choices,conversation,reply,resume,vocabulary};if(typeof module!=="undefined")module.exports=api;else globalThis.skillPlay=api;
 })();
