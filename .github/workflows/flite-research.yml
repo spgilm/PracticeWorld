@@ -16,6 +16,7 @@ jobs:
         with:
           node-version: '22'
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq emscripten=3.1.6~dfsg-7
+      - run: node --test research/flite-input.test.mjs
       - run: bash research/build-flite.sh
       - run: node research/flite-smoke.mjs
       - run: npm install --no-save --package-lock=false @playwright/test@1.51.1

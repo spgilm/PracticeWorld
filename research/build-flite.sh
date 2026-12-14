@@ -20,6 +20,6 @@ mkdir -p "$ROOT/research/output"
 emcc "$ROOT/research/flite-bridge.c" -Iinclude -L"$LIB" -lflite_cmu_us_slt -lflite_usenglish -lflite_cmulex -lflite -lm -O2 \
   -sMODULARIZE=1 -sEXPORT_ES6=1 -sENVIRONMENT=web,worker -sALLOW_MEMORY_GROWTH=1 -sMAXIMUM_MEMORY=67108864 -sFILESYSTEM=0 \
   -sEXPORTED_FUNCTIONS='["_malloc","_free","_pw_init","_pw_synthesize","_pw_count","_pw_rate","_pw_channels","_pw_samples","_pw_release"]' \
-  -sEXPORTED_RUNTIME_METHODS='["stringToNewUTF8"]' -o "$ROOT/research/output/flite.mjs"
+  -o "$ROOT/research/output/flite.mjs"
 cp COPYING "$ROOT/research/output/FLITE-COPYING"
 wc -c "$ROOT/research/output/"*

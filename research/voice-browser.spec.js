@@ -21,3 +21,16 @@ test("stop invalidates pending local synthesis",async({page})=>{
  await page.getByRole("button",{name:"Generate local audio"}).click();await page.getByRole("button",{name:"Stop",exact:true}).click();
  await expect(page.getByRole("status")).toHaveText("Stopped");await expect(page.locator("audio")).not.toHaveAttribute("src",/./);
 });
+
+test("warm worker synthesizes arbitrary text after network is blocked and enforces memory cap",async({page,context})=>{
+ test.setTimeout(90000);
+ const external=[];context.on("request",r=>{if(!r.url().startsWith("http://127.0.0.1:8001/")&&!r.url().startsWith("blob:"))external.push(r.url());});
+ await page.goto("http://127.0.0.1:8001/research/voice-prototype.html");
+ const first=await page.evaluate(async()=>{const {localVoice}=await import("/research/local-voice-client.mjs");window.testVoice=localVoice();const r=await window.testVoice.synthesize("The first sentence warms the engine.");return {length:r.pcm.length,heap:r.heapBytes};});
+ expect(first.length).toBeGreaterThan(8000);expect(first.heap).toBeLessThanOrEqual(67108864);
+ await context.setOffline(true);
+ const second=await page.evaluate(async()=>{const r=await window.testVoice.synthesize("Please put my purple notebook beside the clock.");return {length:r.pcm.length,heap:r.heapBytes};});
+ expect(second.length).toBeGreaterThan(8000);expect(second.heap).toBeLessThanOrEqual(67108864);expect(external).toEqual([]);
+ console.log("PW_FLITE_OFFLINE "+JSON.stringify({first,second}));
+ await page.evaluate(()=>window.testVoice.stop());
+});

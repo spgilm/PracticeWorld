@@ -5,7 +5,7 @@ export function localVoice(factory=()=>new Worker(new URL("./local-voice-worker.
  function stop(){
   const p=pending;pending=null;serial++;
   worker?.terminate();worker=null;
-  if(p)p.reject(new Error("Speech canceled"));
+  if(p){clearTimeout(p.timer);p.reject(new Error("Speech canceled"));}
  }
  function synthesize(text){
   if(typeof text!=="string"||!text.trim()||text.length>600||text.includes("\u0000"))return Promise.reject(new Error("Invalid text"));
@@ -13,18 +13,18 @@ export function localVoice(factory=()=>new Worker(new URL("./local-voice-worker.
   const id=++serial;
   return new Promise((resolve,reject)=>{
    try{
-    const w=worker||(worker=factory());pending={resolve,reject,id};
+    const w=worker||(worker=factory());pending={resolve,reject,id,timer:setTimeout(()=>{if(pending?.id===id)stop();},30000)};
     const finish=(error,value)=>{
      if(worker!==w||pending?.id!==id)return;
-     pending=null;if(error)reject(error);else resolve(value);
+     clearTimeout(pending.timer);pending=null;if(error){w.terminate();worker=null;reject(error);}else resolve(value);
     };
     w.onmessage=({data})=>{
-     if(data?.type==="audio"&&data.id===id)finish(null,data);
+     if(data?.type==="audio"&&data.id===id){if(!(data.pcm instanceof Int16Array)||!Number.isInteger(data.heapBytes)||data.heapBytes>67108864)finish(new Error("Invalid voice output"));else finish(null,data);}
      else if(data?.type==="error"&&(data.id===id||data.id===undefined))finish(new Error("Local voice failed"));
     };
     w.onerror=()=>finish(new Error("Local voice worker failed"));
     w.postMessage({type:"synthesize",id,text});
-   }catch{pending=null;reject(new Error("Local voice unavailable"));}
+   }catch{if(pending)clearTimeout(pending.timer);pending=null;worker?.terminate();worker=null;reject(new Error("Local voice unavailable"));}
   });
  }
  return {synthesize,stop};
