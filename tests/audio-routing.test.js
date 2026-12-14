@@ -32,3 +32,10 @@ test("recorded media stop rejects stale playback callbacks",async()=>{
  const p=R.player(()=>media={play:()=>new Promise(r=>resolve=r),pause(){}},t=>notes.push(t));
  assert.equal(p.play(),true);p.stop();resolve();await Promise.resolve();media.onended();assert.equal(notes.length,1);
 });
+
+test("reported English system voice remains first fallback and can recover to default",()=>{
+ const queue=[],remote={localService:false,lang:"en-US",default:true};
+ const ctl=A.controller({getVoices:()=>[remote],cancel(){},speak(u){queue.push(u);}},class U{constructor(text){this.text=text;}});
+ ctl.setSystemVoice(true);ctl.speak("Authored",{authored:true});
+ assert.equal(queue[0].voice,remote);queue[0].onerror();assert.equal(queue[1].voice,undefined);
+});

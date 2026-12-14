@@ -29,14 +29,15 @@ function controller(synth,Utterance,notify=()=>{},events={}){
    if (!parts.length) return false;
    if (!synth || !Utterance) { notify("Read-aloud is unavailable on this device."); return false; }
    const permitted = allowSystem && settings.authored === true;
-   let voice = null;
-   try { voice = chooseVoice(synth.getVoices(), voiceId); }
+   let voice = null, voices = [];
+   try { voices = synth.getVoices(); voice = chooseVoice(voices, voiceId); }
    catch { if (!permitted) { notify("Unable to inspect local speech voices."); return false; } }
    if (!voice && !permitted) {
      notify("No local English speech voice is available. Install or enable an offline English voice in your device settings.");
      return false;
    }
    // Omit voice entirely for the platform-default route; assigning a broken voice can prevent Android speech.
+   if (permitted && !voice && settings.systemDefault !== true) voice = systemVoice(voices);
    let defaultRoute = permitted && (settings.systemDefault === true || !voice);
    const owner = generation;
    let i = 0;
