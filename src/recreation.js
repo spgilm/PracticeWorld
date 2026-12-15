@@ -18,6 +18,9 @@ function transition(s,a){
  case "reel":if(!s.cast)return s;{const fish=["Perch","Trout","Bluegill"][s.catchCount%3];return {...s,cast:false,catchCount:s.catchCount+1,fish:[...s.fish.slice(-19),fish]};}
  case "release":return {...s,cast:false};
  case "note":if(!notes.includes(a.id))throw Error("Unknown note");return {...s,music:[...s.music.slice(-15),a.id]};
+ case "undoNote":return s.music.length?{...s,music:s.music.slice(0,-1)}:s;
+ case "replaceNote":if(!Number.isInteger(a.index)||a.index<0||a.index>=s.music.length||!notes.includes(a.id))throw Error("Invalid melody edit");return {...s,music:s.music.map((n,i)=>i===a.index?a.id:n)};
+ case "reverseMusic":return s.music.length>1?{...s,music:[...s.music].reverse()}:s;
  case "clearMusic":return {...s,music:[]};
  case "accessory":if(!["none","hat","scarf","bag","headphones"].includes(a.id))throw Error("Unknown accessory");return {...s,accessory:a.id};
  case "photo":if(!views.includes(a.id))throw Error("Unknown view");return s.photos.includes(a.id)?s:{...s,photos:[...s.photos,a.id]};
