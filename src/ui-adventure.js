@@ -40,6 +40,33 @@ function journeyChoiceSymbol(label){
  const symbols={"Pack a snack":"🍎","Pack a book":"📖","Go without a bag":"🎒","Take the bus":"🚌","Walk into town":"👣","Visit the café":"☕","Visit the library":"📚","Relax at the park":"🌳","Review a sandwich order":"🥪","Pay 3 pretend dollars":"🪙","Eat my sandwich":"🥪","Eat my packed snack":"🍎","Read my book":"📖","Read my own book":"📖","Read a library book":"📚","Watch the birds":"🐦","Enjoy the view":"🌳","More park choices":"⋯"};
  return Object.hasOwn(symbols,label)?symbols[label]:"";
 }
+// Fixed original artwork: decorative only, never generated from participant input.
+function journeyObjectArt(kind){
+ const ns="http://www.w3.org/2000/svg",svg=document.createElementNS(ns,"svg");
+ svg.setAttribute("viewBox","0 0 96 72");svg.setAttribute("width","64");svg.setAttribute("height","48");svg.setAttribute("aria-hidden","true");svg.classList.add("journey-object-art");
+ const shapes={
+  Bag:'<path d="M34 19V12Q48 0 62 12V19" fill="none" stroke="#244d68" stroke-width="5"/><rect x="20" y="18" width="56" height="49" rx="12" fill="#5ca7c5" stroke="#244d68" stroke-width="3"/><rect x="29" y="43" width="38" height="19" rx="6" fill="#b9dff0" stroke="#244d68" stroke-width="2"/>',
+  Book:'<path d="M48 18Q29 8 9 15V57Q29 51 48 63Q67 51 87 57V15Q67 8 48 18Z" fill="#fff1cc" stroke="#405b80" stroke-width="3"/><path d="M48 18V63M17 26L39 31M17 36L39 41M57 31L79 26M57 41L79 36" stroke="#405b80" stroke-width="2"/>',
+  Snack:'<circle cx="48" cy="41" r="23" fill="#e47c65" stroke="#934a3d" stroke-width="3"/><path d="M48 20Q43 8 54 7M48 19Q68 0 73 17Q65 25 48 19Z" fill="#6b9c60" stroke="#466f42" stroke-width="3"/>',
+  Bread:'<path d="M20 28Q8 12 31 8H65Q88 12 76 28V61Q48 70 20 61Z" fill="#c38c50" stroke="#8f5f35" stroke-width="3"/><path d="M26 30Q15 18 34 15H62Q81 18 70 30V55Q48 62 26 55Z" fill="#ffdf9c"/>',
+  Fruit:'<circle cx="35" cy="42" r="19" fill="#e47c65" stroke="#934a3d" stroke-width="3"/><circle cx="63" cy="43" r="19" fill="#f1bc58" stroke="#ad7c38" stroke-width="3"/><path d="M35 23Q30 9 43 9M63 23Q66 11 77 13" fill="none" stroke="#497c4a" stroke-width="4"/>',
+  Sandwich:'<path d="M9 23L48 8 87 23 48 47Z" fill="#f5dba2" stroke="#9a693c" stroke-width="3"/><path d="M9 28L48 51 87 28 87 39 48 62 9 39Z" fill="#7bab63" stroke="#466f42" stroke-width="2"/><path d="M9 40L48 63 87 40 87 48 48 69 9 48Z" fill="#efbd70" stroke="#9a693c" stroke-width="2"/>',
+  Nothing:'<rect x="12" y="9" width="72" height="54" rx="12" fill="#e5edf2" stroke="#8b9eac" stroke-width="3" stroke-dasharray="6 5"/>'
+ };
+ svg.innerHTML=Object.hasOwn(shapes,kind)?shapes[kind]:shapes.Nothing;return svg;
+}
+function journeyPictureChoice(label){
+ return ({"Pack a snack":"Snack","Pack a book":"Book","Go without a bag":"Bag","Pick up bread":"Bread","Pick up fruit":"Fruit","Place bread on plate":"Bread","Place fruit on plate":"Fruit","Eat my sandwich":"Sandwich","Eat my packed snack":"Snack","Read my book":"Book","Read my own book":"Book","Unpack my groceries":"Bag","Carry groceries home":"Bag"})[label]||null;
+}
+// Inspecting is read-only: no item is consumed, no speech or state change is required.
+function journeyBelongings(s){
+ const section=el("section",undefined,"journey-belongings"),toggle=button("Look in my bag",()=>{const open=contents.hidden;contents.hidden=!open;toggle.setAttribute("aria-expanded",String(open));});
+ toggle.dataset.scan="true";toggle.setAttribute("aria-expanded","false");toggle.setAttribute("aria-controls","journey-bag-contents");toggle.prepend(journeyObjectArt("Bag"));
+ const contents=el("div",undefined,"journey-bag-contents");contents.id="journey-bag-contents";contents.hidden=true;
+ const places=s.id==="grocery-day"?[["Basket",s.basket],["Bag",s.bag],["Counter",s.counter],["Plate",s.item],["Cupboard",s.cupboard]]:[["Packed item",s.bag],["Bought food",s.item]];
+ for(const [label,value] of places){const row=el("div",undefined,"journey-object");row.append(journeyObjectArt(value),el("span",label+": "+(value==="Nothing"?"Empty":value)));contents.append(row);}
+ section.append(toggle,contents);return section;
+}
 function renderConnectedJourney(){
  const d=adventureKit.get(adventure.id),n=adventureKit.journeyCurrent(adventure);
  const p=panel(n.title);p.classList.add("world-conversation");
@@ -57,6 +84,7 @@ function renderConnectedJourney(){
  // Visible, text-based feedback. Story money and objects are not shared with free play.
  const supplies=el("p","Bag: "+adventure.bag+" · Pretend dollars: "+adventure.coins+" · Food bought: "+adventure.item,"player-role");
  p.append(supplies);
+ board.append(journeyBelongings(adventure));
  if(adventure.done){
   if(adventure.activity!=="Not chosen")p.append(el("p","You chose: "+adventure.activity));
   board.append(scanButton("Play this day again",()=>act("reset"),"primary"),scanButton("Choose another activity",end));
@@ -68,7 +96,9 @@ function renderConnectedJourney(){
    hear.classList.add("choice-audio");hear.textContent="🔊";
    hear.setAttribute("aria-label","Hear choice "+(i+1)+": "+choice.label);
    const response=scanButton(choice.label,()=>act("choose",i),"choice-response world-answer tone-"+["sky","mint","sun"][i%3]);
-   if(!V.actionIcon(choice.label))V.decorate(response,journeyChoiceSymbol(choice.label));
+   const picture=journeyPictureChoice(choice.label);
+   if(picture&&!V.actionIcon(choice.label))response.prepend(journeyObjectArt(picture));
+   else if(!V.actionIcon(choice.label))V.decorate(response,journeyChoiceSymbol(choice.label));
    row.append(hear,response);
    board.append(row);
   });
