@@ -24,11 +24,11 @@ test("recording diagnostic leaves simple phone speech mode and restores the reco
   Object.defineProperty(window,"speechSynthesis",{value:s});window.SpeechSynthesisUtterance=class{constructor(text){this.text=text;}};
  });
  await page.goto("http://127.0.0.1:8000/");
- await page.getByLabel("Allow system voice for game narration (may use online speech)",{exact:true}).check();
+ await expect(page.locator("#audio-system")).toHaveCount(0);
  await page.getByRole("button",{name:"Test phone speech",exact:true}).click();
- await expect(page.getByLabel("Simple phone speech (requires system voice permission)",{exact:true})).toBeChecked();
+ await expect(page.getByLabel("Simple phone speech",{exact:true})).toBeChecked();
  await page.getByRole("button",{name:"Fix phone audio",exact:true}).click();
- await expect(page.getByLabel("Simple phone speech (requires system voice permission)",{exact:true})).not.toBeChecked();
+ await expect(page.getByLabel("Simple phone speech",{exact:true})).not.toBeChecked();
  await expect(page.getByLabel("Prefer bundled character voices")).toBeChecked();
  expect(await page.evaluate(()=>window.mediaCalls.length)).toBe(1);
 });
