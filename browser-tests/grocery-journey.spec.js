@@ -1,0 +1,37 @@
+"use strict";
+const {test,expect}=require("@playwright/test");
+test("illustrated groceries can be selected, inspected, unpacked, stored and reversed without drag",async({page})=>{
+ await page.setViewportSize({width:320,height:720});await page.emulateMedia({reducedMotion:"reduce"});
+ await page.goto("http://127.0.0.1:8000/");
+ const b=label=>page.getByRole("button",{name:label,exact:true});
+ const click=label=>b(label).click();
+ await click("Start playing");await page.getByText("Try another story",{exact:true}).click();await click("Shop and make a snack");
+ await click("Go to the supermarket");
+ await expect(b("Pick up bread").locator("svg[aria-hidden=true]")).toHaveCount(1);
+ await b("Pick up bread").focus();await b("Pick up bread").press("Enter");
+ await expect(page.getByText(/Pretend dollars: 5/)).toBeVisible();
+ await click("Look in my bag");await expect(b("Look in my bag")).toHaveAttribute("aria-expanded","true");
+ await expect(page.locator("#journey-bag-contents").getByText("Basket: Bread",{exact:true})).toBeVisible();
+ await click("Look in my bag");await expect(page.locator("#journey-bag-contents")).toBeHidden();
+ await click("Pay 2 pretend dollars");await click("Carry groceries home");await click("Unpack my groceries");
+ await click("Look in my bag");await expect(page.locator("#journey-bag-contents").getByText("Counter: Bread",{exact:true})).toBeVisible();
+ await expect(page.locator("#journey-bag-contents").getByText("Bag: Empty",{exact:true})).toBeVisible();
+ await click("Place bread on plate");await click("Look at my snack");
+ await expect(b("Play this day again")).toHaveCount(0);
+ await click("Take a break");await click("Resume adventure");await click("Save my snack");
+ await click("Look in my bag");await expect(page.locator("#journey-bag-contents").getByText("Plate: Bread",{exact:true})).toBeVisible();
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+ await click("Go back one choice");await click("Enjoy my snack");await click("Finish for today");
+ await click("Play this day again");await expect(page.getByText(/Pretend dollars: 5/)).toBeVisible();
+ await click("Leave adventure");await expect(b("Visit the café")).toBeVisible();
+});
+test("town backpack remains inspectable and opening it does not advance the story",async({page})=>{
+ await page.goto("http://127.0.0.1:8000/");
+ const click=label=>page.getByRole("button",{name:label,exact:true}).click();
+ await click("Start playing");await page.getByText("Try another story",{exact:true}).click();await click("My day in town");
+ await click("Pack a book");await click("Look in my bag");
+ await expect(page.locator("#screen-title")).toHaveText("Outside my apartment");
+ await expect(page.locator("#journey-bag-contents").getByText("Packed item: Book",{exact:true})).toBeVisible();
+ await click("Take the bus");await expect(page.locator("#screen-title")).toHaveText("At the bus stop");
+ await click("Look in my bag");await expect(page.locator("#journey-bag-contents").getByText("Packed item: Book",{exact:true})).toBeVisible();
+});
