@@ -18,6 +18,12 @@ function renderLearnerHub(){
   const b=worldTile(label,action,art,tone);b.dataset.scan="true";board.append(b);
  }
  const support=el("div",undefined,"world-support");support.append(worldTile("Take a break",()=>{learnerPaused=true;render();focusTitle();},"calm","mint"),worldTile("Stop playing",()=>{home();focusTitle();},"no","rose"));const freePlay=el("div",undefined,"world-play-grid");freePlay.append(worldTile("Make a café snack",openCafePlay,"cafe","sun"),worldTile("Grow a garden",()=>{guidedReturn=true;openPersonal("garden");},"calm","mint"));freePlay.append(worldTile("Go grocery shopping",()=>openMarketPlay("shop"),"town","sky"),worldTile("Play with a pet",()=>openMarketPlay("pet"),"home","lilac"));p.append(board,freePlay,support,button("Customize my avatar",openAvatarEditor),...manualScanControls(p));
+ const stories=el("details",undefined,"learner-more");stories.append(el("summary","Try another story"),el("p","Choose a place to explore. You can change your mind or leave at any time."));
+ const storyBoard=el("div",undefined,"world-play-grid");
+ for(const [id,art,tone] of [["bus","town","sky"],["market","town","sun"],["library","talk","lilac"]]){
+  const b=worldTile(learnerDialogue.scene(id).title,()=>openLearnerChat(id),art,tone);b.dataset.scan="true";storyBoard.append(b);
+ }
+ stories.append(storyBoard,...manualScanControls(storyBoard));p.append(stories);
  const more=el("details",undefined,"learner-more");more.append(el("summary","Want to explore more?"),el("p","The full town has more places and activities. You can return to this simple start from the main menu."),button("Explore full town",()=>{guidedReturn=false;mode="explore";render();focusTitle();}));p.append(more);
 }
 function openLearnerChat(id){learnerChat=learnerDialogue.start(id);mode="learner-chat";render();focusTitle();}
@@ -37,6 +43,6 @@ function renderLearnerChat(){
   for(const [i,[label]] of n.choices.entries()){const row=el("div",undefined,"spoken-choice"),speak=button("Hear reply "+(i+1),()=>practiceAudio.readAuthored(label),"choice-audio");speak.dataset.explicitAudio="true";speak.textContent="🔊";speak.setAttribute("aria-label","Hear reply "+(i+1));const b=button(label,()=>reply(i),"choice-response world-answer tone-"+["sky","mint","sun"][i%3]);b.dataset.scan="true";row.append(speak,b);board.append(row);}
   p.append(board,...manualScanControls(board));
   const more=el("details",undefined,"learner-more");more.append(el("summary","Use your own words (optional)"),el("p","This is a scripted practice conversation. Try one of the suggested replies or use the communication tools to speak your own words."));const input=el("input");input.maxLength=300;input.setAttribute("aria-label","Your own reply");const send=button("Send reply",()=>{const clean=v=>v.trim().toLowerCase().replace(/[’]/g,"'").replace(/[.!?,]+$/g,"");const i=n.choices.findIndex(c=>clean(c[0])===clean(input.value));if(i>=0)reply(i);else{input.value="";announce("Morgan may not understand that reply in this practice. You can choose a suggested reply or leave.");}});more.append(input,send);p.append(more);
- }else p.append(el("p","You can choose another activity now."),button("Choose another activity",learnerHome,"primary"));
+ }else p.append(el("p","You can choose another activity now."),button("Choose another activity",learnerHome,"primary"),button("Try this story again",()=>openLearnerChat(learnerChat.id)));
  const support=el("div",undefined,"world-support");support.append(worldTile("Take a break",()=>{learnerChat=learnerDialogue.transition(learnerChat,{type:"pause"});render();focusTitle();},"calm","mint"),worldTile("Leave conversation",learnerHome,"no","rose"));p.append(support);
 }
