@@ -11,7 +11,7 @@ const crops=["basil","sunflower","tomato","mint","lavender"],missions=[["garden"
  * Initialize a fresh personal world and fictional wallet.
  * @returns {object} Independent world state and empty collections.
  */
-function start(){return {wallet:20,orders:[],decor:[],outfit:"teal",theme:"sage",garden:{},pins:10,standing:Array.from({length:10},(_,i)=>i),rolls:0,rollPower:"standard",mission:null,positions:{},depths:{},harvests:{},painting:Array(12).fill("cream"),pet:null,petAction:null,petSpot:"sage",memories:[],souvenirs:[],event:null,eventMoment:null};}
+function start(){return {wallet:20,orders:[],decor:[],outfit:"teal",theme:"sage",garden:{},pins:10,standing:Array.from({length:10},(_,i)=>i),rolls:0,rollPower:"standard",mission:null,positions:{},depths:{},harvests:{},painting:Array(12).fill("cream"),pet:null,petAction:null,petSpot:"sage",petNook:"none",memories:[],souvenirs:[],event:null,eventMoment:null};}
 /**
  * Authorize a single fictional purchase and append a bounded order record.
  * @param {object} s Current personal world.
@@ -36,6 +36,7 @@ function transition(s,a){
  if(a.type==="clearPainting")return {...s,painting:Array(12).fill("cream")};
  if(a.type==="pet"){if(a.id!==null&&!pets.includes(a.id))throw Error("Unknown pet");return {...s,pet:a.id,petAction:null};}
  if(a.type==="petSpot"){if(!themes.includes(a.id))throw Error("Unknown companion space");if(!s.pet)return s;return {...s,petSpot:a.id};}
+ if(a.type==="petNook"){if(!Object.hasOwn(companionNooks,a.id))throw Error("Unknown companion resting place");if(!s.pet)return s;return s.petNook===a.id?s:{...s,petNook:a.id};}
  if(a.type==="petAction"){if(!s.pet||!["play","brush","rest","chase","watch"].includes(a.id))return s;return {...s,petAction:a.id};}
  if(a.type==="memory"){if(!memoryPlaces.includes(a.id))throw Error("Unknown memory");return s.memories.includes(a.id)?s:{...s,memories:[...s.memories,a.id]};}
  if(a.type==="forgetMemory")return {...s,memories:s.memories.filter(id=>id!==a.id)};
@@ -59,5 +60,6 @@ const pinPaths={left:[1,3,6,0,4,7,2,5,8,9],center:[0,1,2,4,7,3,5,6,8,9],right:[2
 const souvenirs=[["postcard","Town postcard",2],["model","Miniature town model",4],["vase","Decorative vase",3]];
 const palette=["cream","teal","blue","plum","gold","green"],pets=["cat","dog","rabbit"],memoryPlaces=["apartment","garden","bowling","studio","pets","festival"],events=["Music in the square","Art exhibition","Garden gathering"];
 const festivalMoments=Object.freeze({"Music in the square":[{id:"listen",label:"Listen to the band",symbol:"🎵",result:"You found a place to enjoy the music."},{id:"dance",label:"Dance along",symbol:"💃",result:"You moved to the music in your own way."},{id:"quiet",label:"Sit in a quiet spot",symbol:"🪑",result:"You relaxed away from the band."}],"Art exhibition":[{id:"color",label:"Look at the colorful paintings",symbol:"🎨",result:"You explored the paintings."},{id:"sculpture",label:"Explore a sculpture",symbol:"🗿",result:"You looked at a sculpture from different sides."},{id:"quiet",label:"Rest on a bench",symbol:"🪑",result:"You enjoyed a quiet break."}],"Garden gathering":[{id:"flowers",label:"Look at the flowers",symbol:"🌷",result:"You found flowers of different shapes."},{id:"butterflies",label:"Watch butterflies",symbol:"🦋",result:"You watched butterflies in the garden."},{id:"quiet",label:"Sit under a tree",symbol:"🌳",result:"You enjoyed the shade."}]});
-const api={festivalMoments,souvenirs,pinPaths,palette,pets,memoryPlaces,events,decor,outfits,themes,crops,missions,start,purchase,transition};if(typeof module!=="undefined")module.exports=api;else globalThis.personalWorld=api;
+const companionNooks=Object.freeze({none:Object.freeze({label:"Open space",symbol:""}),blanket:Object.freeze({label:"Soft blanket",symbol:"🧺"}),cushion:Object.freeze({label:"Cozy cushion",symbol:"▰"}),mat:Object.freeze({label:"Garden mat",symbol:"▧"})});
+const api={companionNooks,festivalMoments,souvenirs,pinPaths,palette,pets,memoryPlaces,events,decor,outfits,themes,crops,missions,start,purchase,transition};if(typeof module!=="undefined")module.exports=api;else globalThis.personalWorld=api;
 })();
