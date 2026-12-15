@@ -24,6 +24,8 @@ function transition(s,a){
  if(s.paused)return s;
  if(a.type==="add"){if(!ingredients.some(i=>i[0]===a.id))throw Error("Unknown ingredient");if(s.layers.length>=8)return s;return {...s,layers:[...s.layers,a.id]};}
  if(a.type==="undo")return {...s,layers:s.layers.slice(0,-1)};
+ if(a.type==="removeLayer"){if(!Number.isInteger(a.index)||a.index<0||a.index>=s.layers.length)return s;return {...s,layers:s.layers.filter((_,i)=>i!==a.index)};}
+ if(a.type==="reverseLayers")return s.layers.length>1?{...s,layers:[...s.layers].reverse()}:s;
  if(a.type==="drink"){if(a.id!==null&&!drinks.some(i=>i[0]===a.id))throw Error("Unknown drink");return {...s,drink:a.id};}
  if(a.type==="clear")return {...s,layers:[],drink:null};
  if(a.type==="serve"){if(!s.layers.length&&!s.drink)return s;return {...s,layers:[],drink:null,served:[...s.served.slice(-7),{layers:[...s.layers],drink:s.drink}]};}
