@@ -1585,3 +1585,6 @@ button.note-C{background:#f8e1ae}button.note-D{background:#f0d5e5}button.note-E{
 button.match-tile{min-height:90px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:#e4edf8;color:#233e59;border:2px solid #476680;border-radius:12px;white-space:normal;overflow-wrap:anywhere}
 button.match-tile[data-revealed="true"]{background:#fff0d5}button.match-tile[data-matched="true"]{background:#d8efda;border-style:double;opacity:1}button.match-tile:disabled{opacity:1} .match-symbol{font-size:2rem;line-height:1.2}.match-label{font-size:.95rem}.match-status{min-height:2.6em}
 .high-contrast-play button.match-tile{background:white!important;color:black!important;border-color:black!important}.high-contrast-play button.match-tile[data-matched="true"]{border:4px double black!important}
+
+/* Companion space customization: static, distinct palettes without sensory effects. */
+.companion-space{border-radius:14px;padding:10px;border:1px solid currentColor}.companion-sage{background:#e1efd9;color:#25452b}.companion-ocean{background:#dceff7;color:#24495b}.companion-sand{background:#f5e8d4;color:#58422b}.high-contrast-play .companion-space{background:#fff!important;color:#000!important}
