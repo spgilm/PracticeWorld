@@ -11,7 +11,7 @@ const crops=["basil","sunflower","tomato","mint","lavender"],missions=[["garden"
  * Initialize a fresh personal world and fictional wallet.
  * @returns {object} Independent world state and empty collections.
  */
-function start(){return {wallet:20,orders:[],decor:[],outfit:"teal",theme:"sage",garden:{},pins:10,standing:Array.from({length:10},(_,i)=>i),rolls:0,rollPower:"standard",mission:null,positions:{},depths:{},harvests:{},painting:Array(12).fill("cream"),pet:null,petAction:null,memories:[],souvenirs:[],event:null};}
+function start(){return {wallet:20,orders:[],decor:[],outfit:"teal",theme:"sage",garden:{},pins:10,standing:Array.from({length:10},(_,i)=>i),rolls:0,rollPower:"standard",mission:null,positions:{},depths:{},harvests:{},painting:Array(12).fill("cream"),pet:null,petAction:null,petSpot:"sage",memories:[],souvenirs:[],event:null};}
 /**
  * Authorize a single fictional purchase and append a bounded order record.
  * @param {object} s Current personal world.
@@ -35,6 +35,7 @@ function transition(s,a){
  if(a.type==="paint"){if(!Number.isInteger(a.cell)||a.cell<0||a.cell>=12||!palette.includes(a.color))throw Error("Invalid paint action");return {...s,painting:s.painting.map((v,i)=>i===a.cell?a.color:v)};}
  if(a.type==="clearPainting")return {...s,painting:Array(12).fill("cream")};
  if(a.type==="pet"){if(a.id!==null&&!pets.includes(a.id))throw Error("Unknown pet");return {...s,pet:a.id,petAction:null};}
+ if(a.type==="petSpot"){if(!themes.includes(a.id))throw Error("Unknown companion space");if(!s.pet)return s;return {...s,petSpot:a.id};}
  if(a.type==="petAction"){if(!s.pet||!["play","brush","rest","chase","watch"].includes(a.id))return s;return {...s,petAction:a.id};}
  if(a.type==="memory"){if(!memoryPlaces.includes(a.id))throw Error("Unknown memory");return s.memories.includes(a.id)?s:{...s,memories:[...s.memories,a.id]};}
  if(a.type==="forgetMemory")return {...s,memories:s.memories.filter(id=>id!==a.id)};
