@@ -70,6 +70,7 @@ function renderRecreation(){
   for(const id of recreation.views)add("Look at "+id,()=>act("previewPhoto",id),rec.photoView===id);
   for(const [id,label] of Object.entries(recreation.photoFrames))add(label,()=>act("framePhoto",id),rec.photoFrame===id);
   const capture=add("Keep this picture",()=>act("photo",rec.photoView));capture.disabled=rec.photos.includes(rec.photoView);
+  if(rec.photos.includes(rec.photoView)){const reframe=add("Change saved picture frame",()=>act("reframePhoto",rec.photoView,{frame:rec.photoFrame}));reframe.disabled=(rec.photoFrames[rec.photoView]||"plain")===rec.photoFrame;}
   scene.append(el("p","Fictional scenery collection: "+(rec.photos.join(", ")||"Empty")));
   for(const id of recreation.views){if(rec.photos.includes(id)){const frame=rec.photoFrames[id]||"plain",card=el("div",undefined,"memory-card photo-frame-"+frame);card.append(recreationArt(arts[id]),el("p",id),el("p",recreation.photoFrames[frame]));scene.append(card);}add(rec.photos.includes(id)?"Remove photo of "+id:"Take illustrated photo of "+id,()=>act(rec.photos.includes(id)?"removePhoto":"photo",id));}
  }
