@@ -37,7 +37,7 @@ function openConnectedJourney(id){
 }
 // Authored pictograms are decorative; visible labels remain the accessible names.
 function journeyChoiceSymbol(label){
- const symbols={"Pack a snack":"🍎","Pack a book":"📖","Go without a bag":"🎒","Take the bus":"🚌","Walk into town":"👣","Visit the café":"☕","Visit the library":"📚","Relax at the park":"🌳","Review a sandwich order":"🥪","Pay 3 pretend dollars":"🪙","Eat my sandwich":"🥪","Eat my packed snack":"🍎","Read my book":"📖","Read my own book":"📖","Read a library book":"📚","Watch the birds":"🐦","Enjoy the view":"🌳","More park choices":"⋯"};
+ const symbols={"Pack a snack":"🍎","Pack a book":"📖","Go without a bag":"🎒","Take the bus":"🚌","Walk into town":"👣","Visit the café":"☕","Visit the library":"📚","Relax at the park":"🌳","Review a sandwich order":"🥪","Pay 3 pretend dollars":"🪙","Eat my sandwich":"🥪","Eat my packed snack":"🍎","Read my book":"📖","Read my own book":"📖","Read a library book":"📚","Watch the birds":"🐦","Enjoy the view":"🌳","More park choices":"⋯","Paint a landscape":"🏞️","Make a pattern":"🔷","Just look around":"👀","Blue sky":"🌤️","Sunset sky":"🌇","Add mountains":"⛰️","Add a garden":"🌼","Add stars":"⭐","Add butterflies":"🦋","Make circles":"🔵","Make squares":"🟦","Make waves":"🌊","Ocean colors":"🌊","Sunset colors":"🌇","Garden colors":"🌿","Display my picture":"🖼️"};
  return Object.hasOwn(symbols,label)?symbols[label]:"";
 }
 // Fixed original artwork: decorative only, never generated from participant input.
@@ -67,6 +67,28 @@ function journeyBelongings(s){
  for(const [label,value] of places){const row=el("div",undefined,"journey-object");row.append(journeyObjectArt(value),el("span",label+": "+(value==="Nothing"?"Empty":value)));contents.append(row);}
  section.append(toggle,contents);return section;
 }
+// Render only allowlisted authored art attributes; no remote assets or animation.
+function journeyCanvas(s){
+ const ns="http://www.w3.org/2000/svg",svg=document.createElementNS(ns,"svg");
+ svg.setAttribute("viewBox","0 0 280 150");svg.setAttribute("aria-hidden","true");svg.classList.add("journey-canvas");
+ const colors={Plain:["#f8f2e5","#83a6b1","#d7a96c"],Blue:["#c7e6f6","#3b8ca4","#edb95f"],Sunset:["#f7d1ad","#b75c86","#755a9c"],Green:["#e2efc7","#4a936e","#d2a34e"]};
+ const [bg,accent,other]=Object.hasOwn(colors,s.sky)?colors[s.sky]:colors.Plain;
+ function draw(tag,attrs){const e=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,String(v));svg.append(e);}
+ const rect=(x,y,width,height,fill,rx=0)=>draw("rect",{x,y,width,height,fill,rx});
+ const circle=(cx,cy,r,fill)=>draw("circle",{cx,cy,r,fill});
+ const path=(d,fill)=>draw("path",{d,fill});
+ rect(0,0,280,150,bg,10);
+ if(s.shape==="Mountains"){path("M0 150L75 37 132 105 195 22 280 150Z",accent);path("M133 97L195 22 228 71 195 55 177 71Z","#fff9e7");}
+ if(s.shape==="Garden"){rect(0,90,280,60,accent);for(const x of [36,86,140,194,244]){rect(x-2,78,4,48,"#396f51");for(const [dx,dy] of [[-7,0],[7,0],[0,-8],[0,8]])circle(x+dx,78+dy,7,other);circle(x,78,5,"#fff0aa");}}
+ if(s.shape==="Circles")for(const y of [38,112])for(const x of [38,106,174,242])circle(x,y,23,x%3===0?other:accent);
+ if(s.shape==="Squares")for(const y of [15,85])for(const x of [15,85,155,225])rect(x,y,40,40,x%3===0?other:accent,5);
+ if(s.shape==="Waves")for(const y of [25,70,115])path("M0 "+y+"Q35 "+(y-25)+" 70 "+y+"T140 "+y+"T210 "+y+"T280 "+y+"V"+(y+12)+"Q245 "+(y+37)+" 210 "+(y+12)+"T140 "+(y+12)+"T70 "+(y+12)+"T0 "+(y+12)+"Z",y===70?other:accent);
+ if(s.detail==="Stars")for(const [x,y] of [[35,22],[140,28],[245,20]])path("M"+x+" "+(y-11)+"l3 8 9 1-7 6 2 9-7-5-7 5 2-9-7-6 9-1Z","#fff4a5");
+ if(s.detail==="Butterflies")for(const [x,y] of [[44,40],[226,48]]){circle(x-7,y-5,9,other);circle(x+7,y-5,9,other);circle(x-5,y+7,6,other);circle(x+5,y+7,6,other);rect(x-1,y-8,2,20,"#40545b");}
+ const figure=el("figure",undefined,"journey-art-preview");
+ figure.append(svg,el("figcaption","My picture: "+s.sky+" · "+s.shape+" · "+s.detail));
+ return figure;
+}
 function renderConnectedJourney(){
  const d=adventureKit.get(adventure.id),n=adventureKit.journeyCurrent(adventure);
  const p=panel(n.title);p.classList.add("world-conversation");
@@ -79,13 +101,14 @@ function renderConnectedJourney(){
   board.append(scanButton("Resume adventure",()=>act("resume"),"primary"),scanButton("Leave adventure",end));
   p.append(board,...manualScanControls(board));return;
  }
- p.append(el("p",d.title,"player-role"),V.art(n.art));
+ p.append(el("p",d.title,"player-role"));
+ if(adventure.id==="art-day")p.append(journeyCanvas(adventure));else p.append(V.art(n.art));
  p.append(el("p",n.prompt,"reply"),authoredLineButton("Hear what is happening",n.prompt));
  // Visible, text-based feedback. Story money and objects are not shared with free play.
  const supplies=el("p","Bag: "+adventure.bag+" · Pretend dollars: "+adventure.coins+" · Food bought: "+adventure.item,"player-role");
- p.append(supplies);
+ if(adventure.id!=="art-day")p.append(supplies);
  if(adventure.id==="grocery-day")p.append(el("p","Basket: "+adventure.basket+" · Counter: "+adventure.counter+" · Cupboard: "+adventure.cupboard,"player-role"));
- board.append(journeyBelongings(adventure));
+ if(adventure.id!=="art-day")board.append(journeyBelongings(adventure));
  if(adventure.done){
   if(adventure.activity!=="Not chosen")p.append(el("p","You chose: "+adventure.activity));
   board.append(scanButton("Play this day again",()=>act("reset"),"primary"),scanButton("Choose another activity",end));
