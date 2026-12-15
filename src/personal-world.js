@@ -34,7 +34,7 @@ function transition(s,a){
  if(a.type==="paint"){if(!Number.isInteger(a.cell)||a.cell<0||a.cell>=12||!palette.includes(a.color))throw Error("Invalid paint action");return {...s,painting:s.painting.map((v,i)=>i===a.cell?a.color:v)};}
  if(a.type==="clearPainting")return {...s,painting:Array(12).fill("cream")};
  if(a.type==="pet"){if(a.id!==null&&!pets.includes(a.id))throw Error("Unknown pet");return {...s,pet:a.id,petAction:null};}
- if(a.type==="petAction"){if(!s.pet||!["play","brush","rest"].includes(a.id))return s;return {...s,petAction:a.id};}
+ if(a.type==="petAction"){if(!s.pet||!["play","brush","rest","chase","watch"].includes(a.id))return s;return {...s,petAction:a.id};}
  if(a.type==="memory"){if(!memoryPlaces.includes(a.id))throw Error("Unknown memory");return s.memories.includes(a.id)?s:{...s,memories:[...s.memories,a.id]};}
  if(a.type==="forgetMemory")return {...s,memories:s.memories.filter(id=>id!==a.id)};
  if(a.type==="souvenir"){const item=souvenirs.find(i=>i[0]===a.id);if(!item)throw Error("Unknown souvenir");if(s.souvenirs.includes(a.id)||s.wallet<item[2])return s;return {...s,wallet:s.wallet-item[2],souvenirs:[...s.souvenirs,a.id],orders:[...s.orders.slice(-49),{id:"souvenir:"+a.id,amount:item[2]}]};}
@@ -44,6 +44,7 @@ function transition(s,a){
  if(a.type==="mission"){if(a.id!==null&&!missions.some(m=>m[0]===a.id))throw Error("Unknown mission");return {...s,mission:a.id};}
  if(a.type==="plant"){if(!crops.includes(a.id))throw Error("Unknown seed");if(Object.hasOwn(s.garden,a.id))return s;return {...s,garden:{...s.garden,[a.id]:0}};}
  if(a.type==="water"){if(!Object.hasOwn(s.garden,a.id)||s.garden[a.id]>=2)return s;return {...s,garden:{...s.garden,[a.id]:s.garden[a.id]+1}};}
+ if(a.type==="removePlant"){if(!crops.includes(a.id))throw Error("Unknown seed");if(!Object.hasOwn(s.garden,a.id))return s;const garden={...s.garden};delete garden[a.id];return {...s,garden};}
  if(a.type==="harvest"){if(s.garden[a.id]!==2)return s;const garden={...s.garden};delete garden[a.id];return {...s,garden,harvests:{...s.harvests,[a.id]:Math.min(99,(s.harvests[a.id]||0)+1)}};}
  if(a.type==="rollPower"){if(!["gentle","standard"].includes(a.id))throw Error("Invalid roll strength");return {...s,rollPower:a.id};}
  if(a.type==="roll"){if(!["left","center","right"].includes(a.id))throw Error("Unknown direction");if(!s.pins)return s;const order=pinPaths[a.id],hits=order.filter(i=>s.standing.includes(i)).slice(0,s.rollPower==="gentle"?(a.id==="center"?2:1):(a.id==="center"?5:3));const standing=s.standing.filter(i=>!hits.includes(i));return {...s,pins:standing.length,standing,rolls:s.rolls+1};}
