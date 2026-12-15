@@ -54,12 +54,19 @@ const journeys={
   pick("Visit the park","park"),pick("Head home","finish")]),
  park:place("At the park","community","Morgan is here. Would you like company?",()=>[
   pick("Spend time with Morgan","picnic",{company:"Morgan"}),pick("Enjoy time on my own","picnic",{company:"My own company"}),pick("Head home","finish")]),
- picnic:place("A quiet park bench","community",s=>s.company==="Morgan"?"Morgan says: What would you like to do?":"You can enjoy this space on your own.",s=>[
-  ...(s.item==="Sandwich"?[pick("Eat my sandwich","rest",{item:"Nothing",activity:"Picnic"})]:s.bag==="Snack"?[pick("Eat my packed snack","rest",{bag:"Nothing",activity:"Picnic"})]:[]),
-  ...(s.bag==="Book"&&s.item!=="Sandwich"?[pick("Read my book","rest",{activity:"Reading"})]:[]),
+ picnic:place("A quiet park bench","community",s=>s.company==="Morgan"?"Morgan says: What would you like to do?":"You can enjoy this space on your own.",s=>{
+  const packed=s.bag==="Snack"?pick("Eat my packed snack","rest",{bag:"Nothing",activity:"Picnic"}):s.bag==="Book"?pick("Read my book","rest",{activity:"Reading"}):null;
+  const sandwich=s.item==="Sandwich"?pick("Eat my sandwich","rest",{item:"Nothing",activity:"Picnic"}):null;
+  // Both belongings remain usable; the second page retains birdwatching and going home.
+  if(packed&&sandwich)return [sandwich,packed,pick("More park choices","parkOptions")];
+  return [...[sandwich||packed].filter(Boolean),pick("Watch the birds","rest",{activity:"Birdwatching"}),pick("Go home","finish")];
+ }),
+ parkOptions:place("At the park","community","You can watch the birds or head home.",()=>[
   pick("Watch the birds","rest",{activity:"Birdwatching"}),pick("Go home","finish")]),
  rest:place("Relaxing at the park","community","You can stay a little longer or head home.",()=>[
-  pick("Enjoy the view","finish"),pick("Head home now","finish")]),
+  pick("Enjoy the view","view"),pick("Head home now","finish")]),
+ view:place("A view of the park","community","Look at the trees and the sky. Stay here for as long as you like.",()=>[
+  pick("Head home now","finish")]),
  finish:place("My apartment","residence","You're home. Every way of spending your day is okay.",()=>[])
  }}
 };
