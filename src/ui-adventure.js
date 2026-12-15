@@ -84,6 +84,7 @@ function renderConnectedJourney(){
  // Visible, text-based feedback. Story money and objects are not shared with free play.
  const supplies=el("p","Bag: "+adventure.bag+" · Pretend dollars: "+adventure.coins+" · Food bought: "+adventure.item,"player-role");
  p.append(supplies);
+ if(adventure.id==="grocery-day")p.append(el("p","Basket: "+adventure.basket+" · Counter: "+adventure.counter+" · Cupboard: "+adventure.cupboard,"player-role"));
  board.append(journeyBelongings(adventure));
  if(adventure.done){
   if(adventure.activity!=="Not chosen")p.append(el("p","You chose: "+adventure.activity));
@@ -97,7 +98,7 @@ function renderConnectedJourney(){
    hear.setAttribute("aria-label","Hear choice "+(i+1)+": "+choice.label);
    const response=scanButton(choice.label,()=>act("choose",i),"choice-response world-answer tone-"+["sky","mint","sun"][i%3]);
    const picture=journeyPictureChoice(choice.label);
-   if(picture&&!V.actionIcon(choice.label))response.prepend(journeyObjectArt(picture));
+   if(picture){response.querySelector(".action-symbol")?.remove();response.prepend(journeyObjectArt(picture));}
    else if(!V.actionIcon(choice.label))V.decorate(response,journeyChoiceSymbol(choice.label));
    row.append(hear,response);
    board.append(row);
