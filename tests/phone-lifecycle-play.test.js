@@ -23,3 +23,9 @@ test("all 12 matching configurations preserve voluntary reveal on restart",()=>{
  const s=R.transition(R.start(),{type:"matchPeek"}),t=R.transition(s,{type:"matchReset",size,layout});assert.equal(t.matching.peek,true);assert.equal(t.matching.size,size);assert.deepEqual(t.matching.open,[]);assert.deepEqual(t.matching.matched,[]);assert.equal(R.transition(t,{type:"matchPeek"}).matching.peek,false);count++;
  }assert.equal(count,12);console.log("PW_REVEAL_PREFERENCE "+count);
 });
+
+test("late start timeout cannot cancel speech that already began",()=>{
+ const calls=[],queue=[];let timeout;class U{constructor(text){this.text=text;}}
+ const ctl=A.controller({getVoices:()=>[],cancel(){calls.push("cancel");},speak(u){queue.push(u);}},U,()=>{},{request(fn){timeout=fn;},fallback(){calls.push("fallback");}});
+ ctl.setSystemVoice(true);ctl.speak("Authored test",{authored:true,simplePhone:true});queue[0].onstart();timeout();assert.equal(ctl.isActive(),true);assert.deepEqual(calls,[]);queue[0].onend();assert.equal(ctl.isActive(),false);
+});
