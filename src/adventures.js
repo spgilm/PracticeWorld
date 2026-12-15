@@ -29,9 +29,9 @@ const journeys={
   pick("Pack a snack","travel",{bag:"Snack"}),pick("Pack a book","travel",{bag:"Book"}),pick("Go without a bag","travel",{bag:"Nothing"})]),
  travel:place("Outside my apartment","town","How would you like to travel?",()=>[
   pick("Take the bus","bus",{travel:"Bus"}),pick("Walk into town","square",{travel:"Walk"}),pick("Stay home today","finish")]),
- bus:place("At the bus stop","town","The bus is here. It goes into town.",()=>[
+ bus:place("At the bus stop","bus","The bus is here. It goes into town.",()=>[
   pick("Ride into town","square"),pick("Ask for a stop reminder","reminder"),pick("Go home instead","finish")]),
- reminder:place("On the bus","community","The driver says: I'll tell you when we arrive.",()=>[
+ reminder:place("On the bus","bus","The driver says: I'll tell you when we arrive.",()=>[
   pick("Get off in town","square"),pick("Get off and go home","finish")]),
  square:place("Town square","town","Where would you like to go first?",()=>[
   pick("Visit the café","cafe"),pick("Visit the library","library"),pick("Relax at the park","park")]),
@@ -52,20 +52,20 @@ const journeys={
   pick("Explore music","afterLibrary",{activity:"Music"}),pick("Watch quietly","afterLibrary",{activity:"Watching"}),pick("Leave the library","afterLibrary")]),
  afterLibrary:place("Outside the library","town","Would you like to visit the park or head home?",()=>[
   pick("Visit the park","park"),pick("Head home","finish")]),
- park:place("At the park","community","Morgan is here. Would you like company?",()=>[
+ park:place("At the park","park","Morgan is here. Would you like company?",()=>[
   pick("Spend time with Morgan","picnic",{company:"Morgan"}),pick("Enjoy time on my own","picnic",{company:"My own company"}),pick("Head home","finish")]),
- picnic:place("A quiet park bench","community",s=>s.company==="Morgan"?"Morgan says: What would you like to do?":"You can enjoy this space on your own.",s=>{
+ picnic:place("A quiet park bench","park",s=>s.company==="Morgan"?"Morgan says: What would you like to do?":"You can enjoy this space on your own.",s=>{
   const packed=s.bag==="Snack"?pick("Eat my packed snack","rest",{bag:"Nothing",activity:"Picnic"}):s.bag==="Book"?pick("Read my book","rest",{activity:"Reading"}):null;
   const sandwich=s.item==="Sandwich"?pick("Eat my sandwich","rest",{item:"Nothing",activity:"Picnic"}):null;
   // Both belongings remain usable; the second page retains birdwatching and going home.
   if(packed&&sandwich)return [sandwich,packed,pick("More park choices","parkOptions")];
   return [...[sandwich||packed].filter(Boolean),pick("Watch the birds","rest",{activity:"Birdwatching"}),pick("Go home","finish")];
  }),
- parkOptions:place("At the park","community","You can watch the birds or head home.",()=>[
+ parkOptions:place("At the park","park","You can watch the birds or head home.",()=>[
   pick("Watch the birds","rest",{activity:"Birdwatching"}),pick("Go home","finish")]),
- rest:place("Relaxing at the park","community","You can stay a little longer or head home.",()=>[
+ rest:place("Relaxing at the park","park","You can stay a little longer or head home.",()=>[
   pick("Enjoy the view","view"),pick("Head home now","finish")]),
- view:place("A view of the park","community","Look at the trees and the sky. Stay here for as long as you like.",()=>[
+ view:place("A view of the park","park","Look at the trees and the sky. Stay here for as long as you like.",()=>[
   pick("Head home now","finish")]),
  finish:place("My apartment","residence","You're home. Every way of spending your day is okay.",()=>[])
  }}
