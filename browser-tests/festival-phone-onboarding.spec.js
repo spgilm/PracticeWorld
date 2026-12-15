@@ -11,30 +11,19 @@ test("community festival offers optional quiet play, keyboard selection and free
  await b(page,"Leave event").click();await expect(b(page,"Watch butterflies")).toHaveCount(0);await expect(page.getByText("Town wallet: $20",{exact:true})).toBeVisible();
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
 });
-test("one explicit phone voice consent action tests only authored speech and revocation disables it",async({page})=>{
+test("phone narration needs no permission checkbox and never routes private text to system voice",async({page})=>{
  await page.setViewportSize({width:390,height:844});await page.addInitScript(()=>{
+  localStorage.setItem("practiceworld.authoredSystemVoice.v1","off");
   window.spoken=[];const s=new EventTarget();Object.assign(s,{getVoices:()=>[],cancel(){},resume(){},speak(u){window.spoken.push({text:u.text,assigned:Object.hasOwn(u,"voice")});u.onstart?.();u.onend?.();}});
   Object.defineProperty(window,"speechSynthesis",{value:s});window.SpeechSynthesisUtterance=class{constructor(text){this.text=text;}};
  });await page.goto(url);
- const consent=page.getByLabel("Allow system voice for game narration (may use online speech)",{exact:true}),simple=page.getByLabel("Simple phone speech (requires system voice permission)",{exact:true});
- await expect(consent).toBeChecked();await consent.uncheck();await expect(consent).not.toBeChecked();await expect(simple).not.toBeChecked();
- await b(page,"Enable and test phone speech (may use online voice)").click();
- await expect(consent).toBeChecked();await expect(simple).toBeChecked();
+ const simple=page.getByLabel("Simple phone speech",{exact:true});
+ await expect(page.locator("#audio-system")).toHaveCount(0);await expect(simple).not.toBeChecked();await expect(page.locator("#scene-sound")).toBeChecked();
+ expect(await page.evaluate(()=>window.spoken)).toEqual([]);
+ await b(page,"Test phone speech").click();await expect(simple).toBeChecked();
  expect(await page.evaluate(()=>window.spoken)).toEqual([{text:"PracticeWorld phone speech test.",assigned:false}]);
  await page.evaluate(()=>practiceAudio.readText("Private fictional AAC"));expect(await page.evaluate(()=>window.spoken.length)).toBe(1);
- await consent.uncheck();await expect(simple).not.toBeChecked();await b(page,"Test phone speech").click();expect(await page.evaluate(()=>window.spoken.length)).toBe(1);
-});
-
-test("authored narration defaults on, never speaks on load, and remembers opt-out",async({page})=>{
- await page.setViewportSize({width:390,height:844});await page.addInitScript(()=>{
-  window.spoken=[];const s=new EventTarget();Object.assign(s,{getVoices:()=>[],cancel(){},resume(){},speak(u){window.spoken.push(u.text);u.onstart?.();u.onend?.();}});
-  Object.defineProperty(window,"speechSynthesis",{value:s});window.SpeechSynthesisUtterance=class{constructor(text){this.text=text;}};
- });
- await page.goto(url);const consent=page.getByLabel("Allow system voice for game narration (may use online speech)",{exact:true});
- await expect(consent).toBeChecked();expect(await page.evaluate(()=>window.spoken)).toEqual([]);
- await page.evaluate(()=>practiceAudio.readAuthored("Fictional game instruction."));expect(await page.evaluate(()=>window.spoken)).toEqual(["Fictional game instruction."]);
- await page.evaluate(()=>practiceAudio.readText("Private fictional AAC"));expect(await page.evaluate(()=>window.spoken)).toEqual(["Fictional game instruction."]);
- await consent.uncheck();await page.reload();await expect(consent).not.toBeChecked();
- await page.evaluate(()=>practiceAudio.readAuthored("Fictional game instruction."));expect(await page.evaluate(()=>window.spoken)).toEqual([]);
- await consent.check();await page.reload();await expect(consent).toBeChecked();expect(await page.evaluate(()=>window.spoken)).toEqual([]);
+ await simple.uncheck();await expect(simple).not.toBeChecked();await page.reload();
+ expect(await page.evaluate(()=>window.spoken)).toEqual([]);await expect(page.locator("#scene-sound")).toBeChecked();
+ await b(page,"Test system voice").click();expect(await page.evaluate(()=>window.spoken.map(x=>x.text))).toEqual(["PracticeWorld system voice test."]);
 });
