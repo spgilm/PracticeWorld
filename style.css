@@ -1588,3 +1588,6 @@ button.match-tile[data-revealed="true"]{background:#fff0d5}button.match-tile[dat
 
 /* Companion space customization: static, distinct palettes without sensory effects. */
 .companion-space{border-radius:14px;padding:10px;border:1px solid currentColor}.companion-sage{background:#e1efd9;color:#25452b}.companion-ocean{background:#dceff7;color:#24495b}.companion-sand{background:#f5e8d4;color:#58422b}.high-contrast-play .companion-space{background:#fff!important;color:#000!important}
+
+/* Fictional photography: a readable, static preview; decorative frames have text names. */
+.photo-preview{margin:0 auto 12px;max-width:480px;text-align:center;min-width:0}.photo-preview figcaption{padding:8px;overflow-wrap:anywhere}.photo-frame-plain,.photo-frame-sky,.photo-frame-leaf{border:5px solid #a7a7a7;border-radius:12px;padding:6px}.photo-frame-sky{border-color:#5c94bc}.photo-frame-leaf{border-color:#58866b}.high-contrast-play .photo-frame-sky,.high-contrast-play .photo-frame-leaf,.high-contrast-play .photo-frame-plain{border-color:currentColor}
