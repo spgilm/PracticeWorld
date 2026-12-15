@@ -104,11 +104,16 @@ const api={clean,chunks,localVoice,controller,systemVoice,profile,voiceList,choo
 const status=document.getElementById("audio-status"),quickStatus=document.getElementById("audio-quick-status"),notify=t=>{status.textContent=t;quickStatus.textContent=t;};
 let watchdog=null;
 function clearWatch(){if(watchdog!==null){clearTimeout(watchdog);watchdog=null;}}
-const ctl=controller(window.speechSynthesis,window.SpeechSynthesisUtterance,notify,{request(retry){clearWatch();globalThis.characterSpeechState?.(null);watchdog=setTimeout(retry,4500);},start(settings){clearWatch();globalThis.characterSpeechState?.(settings.authored===true?settings.character:null);},complete(){clearWatch();globalThis.characterSpeechState?.(null);},stop(){clearWatch();globalThis.characterSpeechState?.(null);},fallback(text,settings){if(dialogueBank.lookup(clean(text),settings))playDialogueRecording(clean(text),settings);}});
+const ctl=controller(window.speechSynthesis,window.SpeechSynthesisUtterance,notify,{request(retry){clearWatch();globalThis.characterSpeechState?.(null);watchdog=setTimeout(retry,4500);},start(settings){clearWatch();globalThis.characterSpeechState?.(settings.authored===true?settings.character:null);},complete(){clearWatch();globalThis.characterSpeechState?.(null);},stop(){clearWatch();globalThis.characterSpeechState?.(null);},fallback(text,settings){if(!settings.recordingAttempted&&dialogueBank.lookup(clean(text),settings))playDialogueRecording(clean(text),settings);}});
 const systemOpt=document.getElementById("audio-system");
-const recorded=recordedVoiceKit.player(src=>new Audio(src),notify);
-const bank=dialogueBank.player(src=>new Audio(src),{start(name){globalThis.characterSpeechState?.(name);notify("Recorded character voice playing.");},stop(){globalThis.characterSpeechState?.(null);},complete(){globalThis.characterSpeechState?.(null);notify("");},error:notify});
+function mediaElement(src){const media=new Audio();media.preload="auto";media.volume=1;media.muted=false;media.setAttribute("playsinline","");media.src=src;return media;}
+const recorded=recordedVoiceKit.player(mediaElement,notify);
+const bank=dialogueBank.player(mediaElement,{start(name){globalThis.characterSpeechState?.(name);notify("Recorded character voice playing.");},stop(){globalThis.characterSpeechState?.(null);},complete(){globalThis.characterSpeechState?.(null);notify("");},error:notify,fallback(text,settings){if(!settings.recordingAttempted){notify("Recording could not start. Trying an available speech voice.");ctl.speak(text,{...settings,recordingAttempted:true});}}});
 const preferRecordings=document.getElementById("audio-recordings");
+// Phones often expose voices that cannot speak reliably. Prefer exact bundled clips
+// on touch-first devices; users can still change the preference. No remote opt-in.
+if(window.matchMedia?.("(pointer: coarse)").matches)preferRecordings.checked=true;
+document.getElementById("audio-phone").addEventListener("click",()=>{bank.stop();ctl.stop();preferRecordings.checked=true;recorded.play();});
 /** Whether the platform currently reports an eligible local English speech voice. */
 function hasLocalSpeech(){try{return !!window.SpeechSynthesisUtterance&&voiceList(window.speechSynthesis?.getVoices()||[]).length>0;}catch{return false;}}
 /** Play a matched authored recording and cancel all other audio routes first. */
