@@ -9,6 +9,14 @@
  * @param {string} id Authored personal room identifier.
  * @returns {void} Changes personalRoom/mode, clears the room-local draft and renders.
  */
+function companionNookControls(state,apply){
+ const root=el("section",undefined,"companion-nook");root.setAttribute("aria-label","Companion resting place");
+ const selected=personalWorld.companionNooks[state.petNook]||personalWorld.companionNooks.none;
+ const preview=el("div",undefined,"companion-nook-preview");const symbol=el("span",selected.symbol);symbol.setAttribute("aria-hidden","true");preview.append(symbol,el("span","Resting place: "+selected.label));
+ const choices=el("div",undefined,"grid");for(const [id,nook] of Object.entries(personalWorld.companionNooks)){const b=button(nook.label,()=>apply(id));b.dataset.nookAction=id;b.dataset.scan="true";b.setAttribute("aria-pressed",String((state.petNook||"none")===id));choices.append(b);}
+ root.append(el("h3","Make a resting place"),preview,choices);return root;
+}
+function chooseCompanionNook(id){personal=personalWorld.transition(personal,{type:"petNook",id});render();restoreFeatureActionFocus(screen,"[data-nook-action]","nookAction",id,focusTitle);}
 function openPersonal(id){personalRoom=id;personalPaused=false;personalDraft=[];mode="personal";render();focusTitle();}
 /**
  * Render the selected personal venue and its native controls.
@@ -38,6 +46,7 @@ function renderPersonal(){
  add("Clear painting",()=>act("clearPainting"));add("Save painting to gallery",()=>{rec=recreation.transition(rec,{type:"saveArt",tiles:personal.painting});announce("Painting saved to your gallery.");});
  }else if(personalRoom==="pets"){
  if(personal.pet){scene.classList.add("companion-space","companion-"+personal.petSpot);scene.append(recreationArt(personal.pet==="cat"?"pet":personal.pet),el("p","Companion space: "+personal.petSpot));for(const [id,label] of [["sage","Garden space"],["ocean","Ocean space"],["sand","Cozy space"]])add(label,()=>act("petSpot",id),personal.petSpot===id);}scene.append(el("div",personal.pet?({cat:"🐈",dog:"🐕",rabbit:"🐇"}[personal.pet])+" "+personal.pet:"Choose a fictional companion, or just visit.","pet-display"));
+ if(personal.pet)scene.append(companionNookControls(personal,chooseCompanionNook));
  if(personal.petAction)scene.append(el("p",({play:"Your companion played with you.",brush:"You gently brushed your companion.",rest:"Your companion is resting.",chase:"Your companion played with a ribbon.",watch:"You and your companion are watching the view."})[personal.petAction]));
  for(const id of personalWorld.pets)add("Choose "+id,()=>act("pet",id),personal.pet===id);
  if(personal.pet){for(const id of ["play","brush","rest"])add(id+" with companion",()=>act("petAction",id));add("Play with a ribbon",()=>act("petAction","chase"));add("Watch the view together",()=>act("petAction","watch"));add("No companion",()=>act("pet",null));}
