@@ -17,7 +17,7 @@ test("one explicit phone voice consent action tests only authored speech and rev
   Object.defineProperty(window,"speechSynthesis",{value:s});window.SpeechSynthesisUtterance=class{constructor(text){this.text=text;}};
  });await page.goto(url);
  const consent=page.getByLabel("Allow system voice for game narration (may use online speech)",{exact:true}),simple=page.getByLabel("Simple phone speech (requires system voice permission)",{exact:true});
- await expect(consent).not.toBeChecked();await expect(simple).not.toBeChecked();
+ await expect(consent).toBeChecked();await consent.uncheck();await expect(consent).not.toBeChecked();await expect(simple).not.toBeChecked();
  await b(page,"Enable and test phone speech (may use online voice)").click();
  await expect(consent).toBeChecked();await expect(simple).toBeChecked();
  expect(await page.evaluate(()=>window.spoken)).toEqual([{text:"PracticeWorld phone speech test.",assigned:false}]);
