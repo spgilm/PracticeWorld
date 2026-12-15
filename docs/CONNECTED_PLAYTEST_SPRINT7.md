@@ -19,3 +19,9 @@ Reference: AccessFlow's direct default speech path and ownership model. Construc
 
 ## Deployment readiness
 Keep PR #1 draft while outstanding source jobs are queued. No merge, manual deployment, additional paid resource, new media asset or change to AccessFlow. On a verified revision, test opt-in phone speech, recorded and local voice diagnostics, narration/replay/cancellation on the user's handset; validate privacy and gameplay in browser CI before deployment. 
+
+
+## Follow-on review — saved pictures and unavailable speech
+The existing scenic exploration and audio recovery work above was preserved. The five specialist pods reviewed editing versus deletion of memories, accessible recovery and honest speech feedback. Added explicit saved-picture frame editing; preview changes alone do not modify collected pictures. Actual recreation source evaluation covered 36 selected-picture/previous-frame/new-frame combinations, all preserving other photos and original state. Actual current controller passed 12 direct assertions corresponding to the three simple-phone scenarios; two missing-synthesis/missing-local-voice authored fallback cases passed and private speech never requested fallback. The phone speech test now reports the browser's start event and asks the user whether the voice was audible. Added four more unit cases and two mobile-sized browser scenarios. No existing tests weakened, recording shards modified, actual camera used, deployment performed or money spent.
+
+Release gate: reconcile outstanding CI 49652197017, 49652729816, 49653590137 and the latest combined revision. Verify 197-recording integrity and reproducible assets. Keep draft until full source checks pass, then reconcile live observation independently with the authorized deployed revision. The new browser regressions and physical handset audibility are unverified.
