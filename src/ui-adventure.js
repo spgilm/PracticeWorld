@@ -35,6 +35,11 @@ function renderAdventure(){
 function openConnectedJourney(id){
  adventure=adventureKit.start(id);mode="adventure";render();focusTitle();
 }
+// Authored pictograms are decorative; visible labels remain the accessible names.
+function journeyChoiceSymbol(label){
+ const symbols={"Pack a snack":"🍎","Pack a book":"📖","Go without a bag":"🎒","Take the bus":"🚌","Walk into town":"👣","Visit the café":"☕","Visit the library":"📚","Relax at the park":"🌳","Review a sandwich order":"🥪","Pay 3 pretend dollars":"🪙","Eat my sandwich":"🥪","Eat my packed snack":"🍎","Read my book":"📖","Read my own book":"📖","Read a library book":"📚","Watch the birds":"🐦","Enjoy the view":"🌳","More park choices":"⋯"};
+ return Object.hasOwn(symbols,label)?symbols[label]:"";
+}
 function renderConnectedJourney(){
  const d=adventureKit.get(adventure.id),n=adventureKit.journeyCurrent(adventure);
  const p=panel(n.title);p.classList.add("world-conversation");
@@ -62,7 +67,9 @@ function renderConnectedJourney(){
    const hear=authoredLineButton("Hear choice "+(i+1),choice.label);
    hear.classList.add("choice-audio");hear.textContent="🔊";
    hear.setAttribute("aria-label","Hear choice "+(i+1)+": "+choice.label);
-   row.append(hear,scanButton(choice.label,()=>act("choose",i),"choice-response world-answer tone-"+["sky","mint","sun"][i%3]));
+   const response=scanButton(choice.label,()=>act("choose",i),"choice-response world-answer tone-"+["sky","mint","sun"][i%3]);
+   if(!V.actionIcon(choice.label))V.decorate(response,journeyChoiceSymbol(choice.label));
+   row.append(hear,response);
    board.append(row);
   });
  }
