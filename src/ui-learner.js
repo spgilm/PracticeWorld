@@ -20,6 +20,7 @@ function renderLearnerHub(){
  const support=el("div",undefined,"world-support");support.append(worldTile("Take a break",()=>{learnerPaused=true;render();focusTitle();},"calm","mint"),worldTile("Stop playing",()=>{home();focusTitle();},"no","rose"));const freePlay=el("div",undefined,"world-play-grid");freePlay.append(worldTile("Make a café snack",openCafePlay,"cafe","sun"),worldTile("Grow a garden",()=>{guidedReturn=true;openPersonal("garden");},"calm","mint"));freePlay.append(worldTile("Go grocery shopping",()=>openMarketPlay("shop"),"town","sky"),worldTile("Play with a pet",()=>openMarketPlay("pet"),"home","lilac"));p.append(board,freePlay,support,button("Customize my avatar",openAvatarEditor),...manualScanControls(p));
  const stories=el("details",undefined,"learner-more");stories.append(el("summary","Try another story"),el("p","Choose a place to explore. You can change your mind or leave at any time."));
  const storyBoard=el("div",undefined,"world-play-grid");
+ const outing=worldTile("My day in town",()=>openConnectedJourney("town-day"),"town","mint");outing.dataset.scan="true";storyBoard.append(outing);
  for(const [id,art,tone] of [["bus","town","sky"],["market","town","sun"],["library","talk","lilac"]]){
   const b=worldTile(learnerDialogue.scene(id).title,()=>openLearnerChat(id),art,tone);b.dataset.scan="true";storyBoard.append(b);
  }
