@@ -49,6 +49,7 @@ function transition(s,a){
  case "previewPhoto":if(!views.includes(a.id))throw Error("Unknown view");return s.photoView===a.id?s:{...s,photoView:a.id};
  case "framePhoto":if(!Object.hasOwn(photoFrames,a.id))throw Error("Unknown photo frame");return s.photoFrame===a.id?s:{...s,photoFrame:a.id};
  case "photo":if(!views.includes(a.id))throw Error("Unknown view");return s.photos.includes(a.id)?s:{...s,photos:[...s.photos,a.id],photoFrames:{...s.photoFrames,[a.id]:s.photoView===a.id?s.photoFrame:"plain"}};
+ case "reframePhoto":if(!views.includes(a.id)||!Object.hasOwn(photoFrames,a.frame))throw Error("Invalid photo frame");if(!s.photos.includes(a.id)||s.photoFrames[a.id]===a.frame)return s;return {...s,photoFrames:{...s.photoFrames,[a.id]:a.frame}};
  case "removePhoto":{const frames={...s.photoFrames};delete frames[a.id];return {...s,photos:s.photos.filter(p=>p!==a.id),photoFrames:frames};}
  case "saveArt":if(!Array.isArray(a.tiles)||a.tiles.length!==12||a.tiles.some(c=>!["cream",...colors].includes(c)))throw Error("Invalid painting");return {...s,art:[...s.art.slice(-7),[...a.tiles]]};
  case "removeArt":if(!Number.isInteger(a.index)||a.index<0||a.index>=s.art.length)return s;return {...s,art:s.art.filter((_,i)=>i!==a.index)};
