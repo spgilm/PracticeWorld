@@ -22,6 +22,6 @@ test("phone speech start event reports a request result rather than asserting ph
   const s=new EventTarget();Object.assign(s,{getVoices:()=>[],cancel(){},resume(){},speak(u){if(u.text==="PracticeWorld phone speech test."){u.onstart?.();u.onend?.();}else u.onend?.();}});
   Object.defineProperty(window,"speechSynthesis",{value:s});window.SpeechSynthesisUtterance=class{constructor(text){this.text=text;}};
  });
- await page.goto(url);await page.getByLabel("Allow system voice for game narration (may use online speech)",{exact:true}).check();
+ await page.goto(url);await expect(page.locator("#audio-system")).toHaveCount(0);
  await b(page,"Test phone speech").click();await expect(page.locator("#audio-quick-status")).toHaveText("Phone speech started. Can you hear the voice?");
 });
