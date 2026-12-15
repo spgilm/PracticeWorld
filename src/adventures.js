@@ -18,8 +18,77 @@ const adventures=[
 {prompt:"You cannot find what you want.",choices:[["Ask the librarian","You can ask a person for help."],["Look at the signs","Signs can help you find your way."],["Try something else","Changing your mind is fine."]]},
 {prompt:"Someone invites you to a group activity.",choices:[["Join the group","You can try a new activity if you want."],["Watch first","Observing is a way to learn."],["Decline","You decide whether to join."]]}]}
 ];
-function get(id){const d=adventures.find(a=>a.id===id);if(!d)throw Error("Unknown adventure");return d;}
-function start(id){get(id);return {id,index:0,history:[],feedback:null,paused:false,done:false};}
-function transition(s,a){const d=get(s.id);if(a.type==="pause")return {...s,paused:true};if(a.type==="resume")return {...s,paused:false};if(s.paused)return s;if(a.type==="reset")return start(s.id);if(s.done)return s;if(a.type==="choose"){if(s.feedback!==null)return s;const c=d.steps[s.index].choices[a.index];if(!Number.isInteger(a.index)||!c)throw Error("Unknown choice");return {...s,feedback:c[1],history:[...s.history,{step:s.index,choice:a.index}]};}if(a.type==="change"){if(s.feedback===null)return s;return {...s,feedback:null,history:s.history.slice(0,-1)};}if(a.type==="next"){if(s.feedback===null)return s;return s.index===d.steps.length-1?{...s,done:true,feedback:null}:{...s,index:s.index+1,feedback:null};}if(a.type==="skip"){if(s.feedback!==null)return s;return s.index===d.steps.length-1?{...s,done:true}:{...s,index:s.index+1};}throw Error("Unknown action");}
-const api={adventures,get,start,transition};if(typeof module!=="undefined")module.exports=api;else globalThis.adventureKit=api;
+
+// Connected, self-directed outings. State is fictional and local to this story;
+// it never debits the free-play wallet or records participant information.
+const pick=(label,to,patch={})=>({label,to,patch});
+const place=(title,art,prompt,choices)=>({title,art,prompt,choices});
+const journeys={
+ "town-day":{id:"town-day",title:"My day in town",icon:"🏘️",start:"pack",nodes:{
+ pack:place("My apartment","residence","What would you like to take with you?",()=>[
+  pick("Pack a snack","travel",{bag:"Snack"}),pick("Pack a book","travel",{bag:"Book"}),pick("Go without a bag","travel",{bag:"Nothing"})]),
+ travel:place("Outside my apartment","town","How would you like to travel?",()=>[
+  pick("Take the bus","bus",{travel:"Bus"}),pick("Walk into town","square",{travel:"Walk"}),pick("Stay home today","finish")]),
+ bus:place("At the bus stop","town","The bus is here. It goes into town.",()=>[
+  pick("Ride into town","square"),pick("Ask for a stop reminder","reminder"),pick("Go home instead","finish")]),
+ reminder:place("On the bus","community","The driver says: I'll tell you when we arrive.",()=>[
+  pick("Get off in town","square"),pick("Get off and go home","finish")]),
+ square:place("Town square","town","Where would you like to go first?",()=>[
+  pick("Visit the café","cafe"),pick("Visit the library","library"),pick("Relax at the park","park")]),
+ cafe:place("At the café","cafe","A sandwich costs 3 pretend dollars. Looking is free.",s=>[
+  ...(s.coins>=3?[pick("Review a sandwich order","review")]:[]),pick("Look for a quiet table","cafeSeat"),pick("Leave without buying","afterCafe")]),
+ review:place("Café counter","cafe","Would you like to buy the sandwich?",s=>[
+  ...(s.coins>=3?[pick("Pay 3 pretend dollars","cafeSeat",{coins:s.coins-3,item:"Sandwich"})]:[]),pick("Change my mind","cafe"),pick("Leave without buying","afterCafe")]),
+ cafeSeat:place("Café seating","cafe","You can enjoy a quiet seat, or keep exploring.",s=>[
+  ...(s.item==="Sandwich"?[pick("Save my sandwich for the park","afterCafe")]:[pick("Sit for a moment","afterCafe")]),
+  pick("Find somewhere else","afterCafe"),pick("Go home","finish")]),
+ afterCafe:place("Back in town","town","What would you like to do next?",()=>[
+  pick("Visit the park","park"),pick("Visit the library","library"),pick("Head home","finish")]),
+ library:place("At the library","library","There are books, music and quiet places.",()=>[
+  pick("Look at books","reading"),pick("Try a music activity","music"),pick("Go somewhere quieter","park")]),
+ reading:place("Reading corner","library",s=>s.bag==="Book"?"You brought a book! Would you like to read it here?":"There are free books to read here.",s=>[
+  pick(s.bag==="Book"?"Read my own book":"Read a library book","afterLibrary",{activity:"Reading"}),pick("Look around without reading","afterLibrary"),pick("Go home","finish")]),
+ music:place("Music corner","library","You can look at music without making a sound.",()=>[
+  pick("Explore music","afterLibrary",{activity:"Music"}),pick("Watch quietly","afterLibrary",{activity:"Watching"}),pick("Leave the library","afterLibrary")]),
+ afterLibrary:place("Outside the library","town","Would you like to visit the park or head home?",()=>[
+  pick("Visit the park","park"),pick("Head home","finish")]),
+ park:place("At the park","community","Morgan is here. Would you like company?",()=>[
+  pick("Spend time with Morgan","picnic",{company:"Morgan"}),pick("Enjoy time on my own","picnic",{company:"My own company"}),pick("Head home","finish")]),
+ picnic:place("A quiet park bench","community",s=>s.company==="Morgan"?"Morgan says: What would you like to do?":"You can enjoy this space on your own.",s=>[
+  ...(s.item==="Sandwich"?[pick("Eat my sandwich","rest",{item:"Nothing",activity:"Picnic"})]:s.bag==="Snack"?[pick("Eat my packed snack","rest",{bag:"Nothing",activity:"Picnic"})]:[]),
+  ...(s.bag==="Book"&&s.item!=="Sandwich"?[pick("Read my book","rest",{activity:"Reading"})]:[]),
+  pick("Watch the birds","rest",{activity:"Birdwatching"}),pick("Go home","finish")]),
+ rest:place("Relaxing at the park","community","You can stay a little longer or head home.",()=>[
+  pick("Enjoy the view","finish"),pick("Head home now","finish")]),
+ finish:place("My apartment","residence","You're home. Every way of spending your day is okay.",()=>[])
+ }}
+};
+function isJourney(id){return Object.hasOwn(journeys,id);}
+function journeyStart(id){return {id,node:journeys[id].start,bag:"Nothing",coins:5,item:"Nothing",company:"Not chosen",travel:"Not chosen",activity:"Not chosen",history:[],paused:false,done:false};}
+function journeyCurrent(s){
+ if(!isJourney(s.id)||!Object.hasOwn(journeys[s.id].nodes,s.node))throw Error("Unknown journey node");
+ const n=journeys[s.id].nodes[s.node];
+ return {title:n.title,art:n.art,prompt:typeof n.prompt==="function"?n.prompt(s):n.prompt,choices:n.choices(s)};
+}
+function journeyTransition(s,a){
+ if(a.type==="pause")return {...s,paused:true};
+ if(a.type==="resume")return {...s,paused:false};
+ if(s.paused)return s;
+ if(a.type==="reset")return journeyStart(s.id);
+ if(a.type==="undo"){
+  if(!s.history.length)return s;
+  return {...s,...s.history.at(-1),history:s.history.slice(0,-1),done:false};
+ }
+ if(s.done)return s;
+ if(a.type!=="choose"||!Number.isInteger(a.index))throw Error("Unknown journey action");
+ const choice=journeyCurrent(s).choices[a.index];if(!choice)throw Error("Unknown journey choice");
+ const {node,bag,coins,item,company,travel,activity}=s;
+ const next={...s,...choice.patch,node:choice.to,history:[...s.history,{node,bag,coins,item,company,travel,activity}]};
+ return {...next,done:journeyCurrent(next).choices.length===0};
+}
+
+function get(id){if(isJourney(id))return journeys[id];const d=adventures.find(a=>a.id===id);if(!d)throw Error("Unknown adventure");return d;}
+function start(id){if(isJourney(id))return journeyStart(id);get(id);return {id,index:0,history:[],feedback:null,paused:false,done:false};}
+function transition(s,a){if(isJourney(s.id))return journeyTransition(s,a);const d=get(s.id);if(a.type==="pause")return {...s,paused:true};if(a.type==="resume")return {...s,paused:false};if(s.paused)return s;if(a.type==="reset")return start(s.id);if(s.done)return s;if(a.type==="choose"){if(s.feedback!==null)return s;const c=d.steps[s.index].choices[a.index];if(!Number.isInteger(a.index)||!c)throw Error("Unknown choice");return {...s,feedback:c[1],history:[...s.history,{step:s.index,choice:a.index}]};}if(a.type==="change"){if(s.feedback===null)return s;return {...s,feedback:null,history:s.history.slice(0,-1)};}if(a.type==="next"){if(s.feedback===null)return s;return s.index===d.steps.length-1?{...s,done:true,feedback:null}:{...s,index:s.index+1,feedback:null};}if(a.type==="skip"){if(s.feedback!==null)return s;return s.index===d.steps.length-1?{...s,done:true}:{...s,index:s.index+1};}throw Error("Unknown action");}
+const api={adventures,journeys,isJourney,journeyCurrent,get,start,transition};if(typeof module!=="undefined")module.exports=api;else globalThis.adventureKit=api;
 })();
