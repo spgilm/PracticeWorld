@@ -106,7 +106,7 @@ let watchdog=null;
 function clearWatch(){if(watchdog!==null){clearTimeout(watchdog);watchdog=null;}}
 const ctl=controller(window.speechSynthesis,window.SpeechSynthesisUtterance,notify,{request(retry){clearWatch();globalThis.characterSpeechState?.(null);watchdog=setTimeout(retry,4500);},start(settings){clearWatch();globalThis.characterSpeechState?.(settings.authored===true?settings.character:null);},complete(){clearWatch();globalThis.characterSpeechState?.(null);},stop(){clearWatch();globalThis.characterSpeechState?.(null);},fallback(text,settings){if(!settings.recordingAttempted&&dialogueBank.lookup(clean(text),settings))playDialogueRecording(clean(text),settings);}});
 const systemOpt=document.getElementById("audio-system");
-function mediaElement(src){const media=new Audio();media.preload="auto";media.volume=1;media.muted=false;media.setAttribute("playsinline","");media.src=src;return media;}
+function mediaElement(src){const media=new Audio(src);media.preload="auto";media.volume=1;media.muted=false;media.setAttribute?.("playsinline","");return media;}
 const recorded=recordedVoiceKit.player(mediaElement,notify);
 const bank=dialogueBank.player(mediaElement,{start(name){globalThis.characterSpeechState?.(name);notify("Recorded character voice playing.");},stop(){globalThis.characterSpeechState?.(null);},complete(){globalThis.characterSpeechState?.(null);notify("");},error:notify,fallback(text,settings){if(!settings.recordingAttempted){notify("Recording could not start. Trying an available speech voice.");ctl.speak(text,{...settings,recordingAttempted:true});}}});
 const preferRecordings=document.getElementById("audio-recordings");
