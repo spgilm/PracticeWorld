@@ -15,7 +15,7 @@ function matchBoard(size=6,layout=0){
  return {size,layout,tiles,open:[],matched:[],peek:false};
 }
 function matchAction(m,a){
- if(a.type==="matchReset")return matchBoard(a.size??m.size,a.layout??m.layout);
+ if(a.type==="matchReset")return {...matchBoard(a.size??m.size,a.layout??m.layout),peek:m.peek};
  if(a.type==="matchPeek")return {...m,peek:!m.peek};
  if(a.type==="matchClear")return m.open.length?{...m,open:[]}:m;
  if(a.type!=="matchTile"||!Number.isInteger(a.index)||a.index<0||a.index>=m.tiles.length)throw Error("Invalid matching action");
@@ -24,7 +24,8 @@ function matchAction(m,a){
  if(open.length===2&&m.tiles[open[0]]===m.tiles[open[1]])return {...m,open:[],matched:[...m.matched,...open]};
  return {...m,open};
 }
-function start(){return {destination:null,stop:0,riding:false,golf:0,cast:false,fish:[],catchCount:0,music:[],matching:matchBoard(),accessory:"none",photos:[],art:[],access:{motion:true,density:"full",help:true,contrast:false}};}
+const instruments=Object.freeze({keys:Object.freeze({label:"Soft keys",wave:"sine",gain:.065,spacing:.24,duration:.20}),flute:Object.freeze({label:"Warm flute",wave:"sine",gain:.045,spacing:.30,duration:.26}),bell:Object.freeze({label:"Bright chime",wave:"triangle",gain:.035,spacing:.32,duration:.28})});
+function start(){return {destination:null,stop:0,riding:false,golf:0,cast:false,fish:[],catchCount:0,music:[],instrument:"keys",matching:matchBoard(),accessory:"none",photos:[],art:[],access:{motion:true,density:"full",help:true,contrast:false}};}
 function transition(s,a){
  switch(a.type){
  case "matchReset":case "matchPeek":case "matchClear":case "matchTile":return {...s,matching:matchAction(s.matching,a)};
@@ -37,6 +38,7 @@ function transition(s,a){
  case "cast":return {...s,cast:true};
  case "reel":if(!s.cast)return s;{const fish=["Perch","Trout","Bluegill"][s.catchCount%3];return {...s,cast:false,catchCount:s.catchCount+1,fish:[...s.fish.slice(-19),fish]};}
  case "release":return {...s,cast:false};
+ case "instrument":if(!Object.hasOwn(instruments,a.id))throw Error("Unknown instrument");return s.instrument===a.id?s:{...s,instrument:a.id};
  case "note":if(!notes.includes(a.id))throw Error("Unknown note");return {...s,music:[...s.music.slice(-15),a.id]};
  case "undoNote":return s.music.length?{...s,music:s.music.slice(0,-1)}:s;
  case "replaceNote":if(!Number.isInteger(a.index)||a.index<0||a.index>=s.music.length||!notes.includes(a.id))throw Error("Invalid melody edit");return {...s,music:s.music.map((n,i)=>i===a.index?a.id:n)};
@@ -50,5 +52,5 @@ function transition(s,a){
  case "access":if(!Object.hasOwn(s.access,a.key)||(a.key==="density"?!["full","simple"].includes(a.value):typeof a.value!=="boolean"))throw Error("Invalid preference");return {...s,access:{...s.access,[a.key]:a.value}};
  default:throw Error("Unknown recreation action");
  }}
-const api={start,transition,stops,views,notes,matchBoard,matchSymbols};if(typeof module!=="undefined")module.exports=api;else globalThis.recreation=api;
+const api={start,transition,stops,views,notes,instruments,matchBoard,matchSymbols};if(typeof module!=="undefined")module.exports=api;else globalThis.recreation=api;
 })();
