@@ -9,7 +9,10 @@ test("AccessFlow-style phone speech skips voice enumeration for authored text an
  });
  await page.goto("http://127.0.0.1:8000/");
  const option=page.getByLabel("Simple phone speech (requires system voice permission)",{exact:true});
- await option.check();await expect(option).not.toBeChecked();
+ // A rejected user toggle is a click, not a successful check() operation.
+ await option.click();await expect(option).not.toBeChecked();
+ await expect(page.locator("#audio-quick-status")).toContainText("Enable Allow system voice");
+ expect(await page.evaluate(()=>window.phoneCalls.filter(x=>x.type==="speak"))).toEqual([]);
  await page.getByLabel("Allow system voice for game narration (may use online speech)",{exact:true}).check();
  await page.evaluate(()=>window.phoneCalls=[]);
  await option.check();
