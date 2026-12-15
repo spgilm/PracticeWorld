@@ -11,7 +11,7 @@ const crops=["basil","sunflower","tomato","mint","lavender"],missions=[["garden"
  * Initialize a fresh personal world and fictional wallet.
  * @returns {object} Independent world state and empty collections.
  */
-function start(){return {wallet:20,orders:[],decor:[],outfit:"teal",theme:"sage",garden:{},pins:10,standing:Array.from({length:10},(_,i)=>i),rolls:0,rollPower:"standard",mission:null,positions:{},depths:{},harvests:{},painting:Array(12).fill("cream"),pet:null,petAction:null,petSpot:"sage",memories:[],souvenirs:[],event:null};}
+function start(){return {wallet:20,orders:[],decor:[],outfit:"teal",theme:"sage",garden:{},pins:10,standing:Array.from({length:10},(_,i)=>i),rolls:0,rollPower:"standard",mission:null,positions:{},depths:{},harvests:{},painting:Array(12).fill("cream"),pet:null,petAction:null,petSpot:"sage",memories:[],souvenirs:[],event:null,eventMoment:null};}
 /**
  * Authorize a single fictional purchase and append a bounded order record.
  * @param {object} s Current personal world.
@@ -40,7 +40,8 @@ function transition(s,a){
  if(a.type==="memory"){if(!memoryPlaces.includes(a.id))throw Error("Unknown memory");return s.memories.includes(a.id)?s:{...s,memories:[...s.memories,a.id]};}
  if(a.type==="forgetMemory")return {...s,memories:s.memories.filter(id=>id!==a.id)};
  if(a.type==="souvenir"){const item=souvenirs.find(i=>i[0]===a.id);if(!item)throw Error("Unknown souvenir");if(s.souvenirs.includes(a.id)||s.wallet<item[2])return s;return {...s,wallet:s.wallet-item[2],souvenirs:[...s.souvenirs,a.id],orders:[...s.orders.slice(-49),{id:"souvenir:"+a.id,amount:item[2]}]};}
- if(a.type==="event"){if(a.id!==null&&!events.includes(a.id))throw Error("Unknown event");return {...s,event:a.id};}
+ if(a.type==="event"){if(a.id!==null&&!events.includes(a.id))throw Error("Unknown event");return {...s,event:a.id,eventMoment:null};}
+ if(a.type==="eventMoment"){if(!s.event||!festivalMoments[s.event]?.some(m=>m.id===a.id))throw Error("Unknown festival activity");return {...s,eventMoment:a.id};}
  if(a.type==="outfit"){if(!outfits.includes(a.id))throw Error("Unknown outfit");return {...s,outfit:a.id};}
  if(a.type==="theme"){if(!themes.includes(a.id))throw Error("Unknown theme");return {...s,theme:a.id};}
  if(a.type==="mission"){if(a.id!==null&&!missions.some(m=>m[0]===a.id))throw Error("Unknown mission");return {...s,mission:a.id};}
@@ -57,5 +58,6 @@ function transition(s,a){
 const pinPaths={left:[1,3,6,0,4,7,2,5,8,9],center:[0,1,2,4,7,3,5,6,8,9],right:[2,5,9,0,4,8,1,3,7,6]};
 const souvenirs=[["postcard","Town postcard",2],["model","Miniature town model",4],["vase","Decorative vase",3]];
 const palette=["cream","teal","blue","plum","gold","green"],pets=["cat","dog","rabbit"],memoryPlaces=["apartment","garden","bowling","studio","pets","festival"],events=["Music in the square","Art exhibition","Garden gathering"];
-const api={souvenirs,pinPaths,palette,pets,memoryPlaces,events,decor,outfits,themes,crops,missions,start,purchase,transition};if(typeof module!=="undefined")module.exports=api;else globalThis.personalWorld=api;
+const festivalMoments=Object.freeze({"Music in the square":[{id:"listen",label:"Listen to the band",symbol:"🎵",result:"You found a place to enjoy the music."},{id:"dance",label:"Dance along",symbol:"💃",result:"You moved to the music in your own way."},{id:"quiet",label:"Sit in a quiet spot",symbol:"🪑",result:"You relaxed away from the band."}],"Art exhibition":[{id:"color",label:"Look at the colorful paintings",symbol:"🎨",result:"You explored the paintings."},{id:"sculpture",label:"Explore a sculpture",symbol:"🗿",result:"You looked at a sculpture from different sides."},{id:"quiet",label:"Rest on a bench",symbol:"🪑",result:"You enjoyed a quiet break."}],"Garden gathering":[{id:"flowers",label:"Look at the flowers",symbol:"🌷",result:"You found flowers of different shapes."},{id:"butterflies",label:"Watch butterflies",symbol:"🦋",result:"You watched butterflies in the garden."},{id:"quiet",label:"Sit under a tree",symbol:"🌳",result:"You enjoyed the shade."}]});
+const api={festivalMoments,souvenirs,pinPaths,palette,pets,memoryPlaces,events,decor,outfits,themes,crops,missions,start,purchase,transition};if(typeof module!=="undefined")module.exports=api;else globalThis.personalWorld=api;
 })();
