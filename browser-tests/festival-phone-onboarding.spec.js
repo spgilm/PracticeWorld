@@ -24,3 +24,17 @@ test("one explicit phone voice consent action tests only authored speech and rev
  await page.evaluate(()=>practiceAudio.readText("Private fictional AAC"));expect(await page.evaluate(()=>window.spoken.length)).toBe(1);
  await consent.uncheck();await expect(simple).not.toBeChecked();await b(page,"Test phone speech").click();expect(await page.evaluate(()=>window.spoken.length)).toBe(1);
 });
+
+test("authored narration defaults on, never speaks on load, and remembers opt-out",async({page})=>{
+ await page.setViewportSize({width:390,height:844});await page.addInitScript(()=>{
+  window.spoken=[];const s=new EventTarget();Object.assign(s,{getVoices:()=>[],cancel(){},resume(){},speak(u){window.spoken.push(u.text);u.onstart?.();u.onend?.();}});
+  Object.defineProperty(window,"speechSynthesis",{value:s});window.SpeechSynthesisUtterance=class{constructor(text){this.text=text;}};
+ });
+ await page.goto(url);const consent=page.getByLabel("Allow system voice for game narration (may use online speech)",{exact:true});
+ await expect(consent).toBeChecked();expect(await page.evaluate(()=>window.spoken)).toEqual([]);
+ await page.evaluate(()=>practiceAudio.readAuthored("Fictional game instruction."));expect(await page.evaluate(()=>window.spoken)).toEqual(["Fictional game instruction."]);
+ await page.evaluate(()=>practiceAudio.readText("Private fictional AAC"));expect(await page.evaluate(()=>window.spoken)).toEqual(["Fictional game instruction."]);
+ await consent.uncheck();await page.reload();await expect(consent).not.toBeChecked();
+ await page.evaluate(()=>practiceAudio.readAuthored("Fictional game instruction."));expect(await page.evaluate(()=>window.spoken)).toEqual([]);
+ await consent.check();await page.reload();await expect(consent).toBeChecked();expect(await page.evaluate(()=>window.spoken)).toEqual([]);
+});
