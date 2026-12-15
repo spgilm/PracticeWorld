@@ -38,7 +38,7 @@ const journeys={
  cafe:place("At the café","cafe","A sandwich costs 3 pretend dollars. Looking is free.",s=>[
   ...(s.coins>=3?[pick("Review a sandwich order","review")]:[]),pick("Look for a quiet table","cafeSeat"),pick("Leave without buying","afterCafe")]),
  review:place("Café counter","cafe","Would you like to buy the sandwich?",s=>[
-  ...(s.coins>=3?[pick("Pay 3 pretend dollars","cafeSeat",{coins:s.coins-3,item:"Sandwich"})]:[]),pick("Change my mind","cafe"),pick("Leave without buying","afterCafe")]),
+  ...(s.coins>=3?[pick("Pay 3 pretend dollars","cafeSeat",{coins:s.coins-3,item:"Sandwich"})]:[]),pick("Change my mind","cafeSeat"),pick("Leave without buying","afterCafe")]),
  cafeSeat:place("Café seating","cafe","You can enjoy a quiet seat, or keep exploring.",s=>[
   ...(s.item==="Sandwich"?[pick("Save my sandwich for the park","afterCafe")]:[pick("Sit for a moment","afterCafe")]),
   pick("Find somewhere else","afterCafe"),pick("Go home","finish")]),
