@@ -21,6 +21,7 @@ function renderLearnerHub(){
  const stories=el("details",undefined,"learner-more");stories.append(el("summary","Try another story"),el("p","Choose a place to explore. You can change your mind or leave at any time."));
  const storyBoard=el("div",undefined,"world-play-grid");
  const outing=worldTile("My day in town",()=>openConnectedJourney("town-day"),"town","mint");outing.dataset.scan="true";storyBoard.append(outing);
+ const groceries=worldTile("Shop and make a snack",()=>openConnectedJourney("grocery-day"),"cafe","sun");groceries.dataset.scan="true";storyBoard.append(groceries);
  for(const [id,art,tone] of [["bus","town","sky"],["market","town","sun"],["library","talk","lilac"]]){
   const b=worldTile(learnerDialogue.scene(id).title,()=>openLearnerChat(id),art,tone);b.dataset.scan="true";storyBoard.append(b);
  }
