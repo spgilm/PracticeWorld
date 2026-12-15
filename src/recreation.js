@@ -18,6 +18,8 @@ function matchAction(m,a){
  if(a.type==="matchReset")return {...matchBoard(a.size??m.size,a.layout??m.layout),peek:m.peek};
  if(a.type==="matchPeek")return {...m,peek:!m.peek};
  if(a.type==="matchClear")return m.open.length?{...m,open:[]}:m;
+ // Return the most recent pair to play without resetting the board or changing reveal preferences.
+ if(a.type==="matchUndo")return m.matched.length>=2?{...m,matched:m.matched.slice(0,-2)}:m;
  if(a.type!=="matchTile"||!Number.isInteger(a.index)||a.index<0||a.index>=m.tiles.length)throw Error("Invalid matching action");
  if(m.matched.includes(a.index)||m.open.includes(a.index)||m.open.length===2)return m;
  const open=[...m.open,a.index];
@@ -29,7 +31,7 @@ const photoFrames=Object.freeze({plain:"Simple frame",sky:"Sky frame",leaf:"Leaf
 function start(){return {destination:null,stop:0,riding:false,golf:0,cast:false,fish:[],catchCount:0,music:[],instrument:"keys",matching:matchBoard(),accessory:"none",photos:[],photoView:"Town square",photoFrame:"plain",photoFrames:{},art:[],access:{motion:true,density:"full",help:true,contrast:false}};}
 function transition(s,a){
  switch(a.type){
- case "matchReset":case "matchPeek":case "matchClear":case "matchTile":return {...s,matching:matchAction(s.matching,a)};
+ case "matchReset":case "matchPeek":case "matchClear":case "matchUndo":case "matchTile":return {...s,matching:matchAction(s.matching,a)};
  case "destination":if(!stops.includes(a.id))throw Error("Unknown stop");if(s.riding)return s;return {...s,destination:a.id};
  case "board":if(s.riding||s.destination===null||s.destination===stops[s.stop])return s;return {...s,riding:true};
  case "advance":if(!s.riding)return s;{const stop=(s.stop+1)%stops.length;return {...s,stop,riding:stops[stop]!==s.destination};}
