@@ -29,6 +29,7 @@ function purchase(s,id,amount){if(!["cafe","store"].includes(id)||!Number.isInte
  */
 function transition(s,a){
  if(a.type==="decor"){if(!decor.some(d=>d[0]===a.id))throw Error("Unknown decoration");return {...s,decor:s.decor.includes(a.id)?s.decor.filter(x=>x!==a.id):[...s.decor,a.id]};}
+ if(a.type==="resetPlacement")return {...s,positions:{},depths:{}};
  if(a.type==="position"){if(!s.decor.includes(a.id)||!["left","middle","right"].includes(a.slot))throw Error("Invalid furniture placement");return {...s,positions:{...s.positions,[a.id]:a.slot}};}
  if(a.type==="depth"){if(!s.decor.includes(a.id)||!["back","front"].includes(a.row))throw Error("Invalid furniture depth");return {...s,depths:{...s.depths,[a.id]:a.row}};}
  if(a.type==="paint"){if(!Number.isInteger(a.cell)||a.cell<0||a.cell>=12||!palette.includes(a.color))throw Error("Invalid paint action");return {...s,painting:s.painting.map((v,i)=>i===a.cell?a.color:v)};}
