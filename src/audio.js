@@ -32,13 +32,14 @@ function controller(synth,Utterance,notify=()=>{},events={}){
    stop(simple);
    const parts = chunks(text);
    if (!parts.length) return false;
-   if (!synth || !Utterance) { notify("Read-aloud is unavailable on this device."); return false; }
+   if (!synth || !Utterance) { notify("Read-aloud is unavailable on this device."); if(settings.authored===true)events.fallback?.(text,settings); return false; }
    const permitted = allowSystem && settings.authored === true;
    let voice = null, voices = [];
    try { if(!simple){voices = synth.getVoices(); voice = chooseVoice(voices, voiceId);} }
    catch { if (!permitted) { notify("Unable to inspect local speech voices."); return false; } }
    if (!voice && !permitted) {
      notify("No local English speech voice is available. Install or enable an offline English voice in your device settings.");
+     if(settings.authored===true)events.fallback?.(text,settings);
      return false;
    }
    // Omit voice entirely for the platform-default route; assigning a broken voice can prevent Android speech.
@@ -110,7 +111,7 @@ const api={clean,chunks,localVoice,controller,systemVoice,profile,voiceList,choo
 const status=document.getElementById("audio-status"),quickStatus=document.getElementById("audio-quick-status"),notify=t=>{status.textContent=t;quickStatus.textContent=t;};
 let watchdog=null;
 function clearWatch(){if(watchdog!==null){clearTimeout(watchdog);watchdog=null;}}
-const ctl=controller(window.speechSynthesis,window.SpeechSynthesisUtterance,notify,{request(retry){clearWatch();globalThis.characterSpeechState?.(null);watchdog=setTimeout(retry,4500);},start(settings){clearWatch();globalThis.characterSpeechState?.(settings.authored===true?settings.character:null);},complete(){clearWatch();globalThis.characterSpeechState?.(null);},stop(){clearWatch();globalThis.characterSpeechState?.(null);},fallback(text,settings){const exact=clean(settings.recordedLine||text);if(!settings.recordingAttempted&&dialogueBank.lookup(exact,settings))playDialogueRecording(exact,{...settings,speechAttempted:true});}});
+const ctl=controller(window.speechSynthesis,window.SpeechSynthesisUtterance,notify,{request(retry){clearWatch();globalThis.characterSpeechState?.(null);watchdog=setTimeout(retry,4500);},start(settings){clearWatch();globalThis.characterSpeechState?.(settings.authored===true?settings.character:null);if(settings.simplePhone===true&&settings.authored===true)notify("Phone speech started. Can you hear the voice?");},complete(){clearWatch();globalThis.characterSpeechState?.(null);},stop(){clearWatch();globalThis.characterSpeechState?.(null);},fallback(text,settings){const exact=clean(settings.recordedLine||text);if(!settings.recordingAttempted&&dialogueBank.lookup(exact,settings))playDialogueRecording(exact,{...settings,speechAttempted:true});}});
 const systemOpt=document.getElementById("audio-system"),simpleOpt=document.getElementById("audio-simple-phone");
 function mediaElement(src){const media=new Audio(src);media.preload="auto";media.volume=1;media.muted=false;media.setAttribute?.("playsinline","");return media;}
 const recorded=recordedVoiceKit.player(mediaElement,notify);
@@ -118,7 +119,7 @@ const bank=dialogueBank.player(mediaElement,{start(name){globalThis.characterSpe
 const preferRecordings=document.getElementById("audio-recordings");
 // Phones often expose voices that cannot speak reliably. Prefer exact bundled clips
 // on touch-first devices; users can still change the preference. No remote opt-in.
-if(window.matchMedia?.("(pointer: coarse)").matches)preferRecordings.checked=true;
+if(window.matchMedia?.("(pointer: coarse)")?.matches)preferRecordings.checked=true;
 document.getElementById("audio-phone").addEventListener("click",()=>{bank.stop();ctl.stop(true);simpleOpt.checked=false;preferRecordings.checked=true;recorded.play();});
 document.getElementById("audio-phone-speech").addEventListener("click",()=>{if(!systemOpt.checked){notify("Allow system voice for game narration in Audio settings to test the AccessFlow-style phone voice. This does not change private speech.");systemOpt.focus();systemOpt.scrollIntoView({block:"center"});return;}simpleOpt.checked=true;readAuthored("PracticeWorld phone speech test.");});
 /** Whether the platform currently reports an eligible local English speech voice. */
