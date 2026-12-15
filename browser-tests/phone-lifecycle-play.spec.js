@@ -10,6 +10,7 @@ test("direct phone speech respects consent, idle cleanup and a changed replay pr
   Object.defineProperty(window,"speechSynthesis",{value:s});window.SpeechSynthesisUtterance=class{constructor(text){this.text=text;}};
  });
  await page.goto(url);
+ await expect(page.getByLabel("Allow system voice for game narration (may use online speech)",{exact:true})).toBeChecked();await page.getByLabel("Allow system voice for game narration (may use online speech)",{exact:true}).uncheck();
  await page.evaluate(()=>window.calls=[]);
  await b(page,"Test phone speech").click();
  expect(await page.evaluate(()=>window.calls.filter(x=>x.kind==="speak"))).toEqual([]);
