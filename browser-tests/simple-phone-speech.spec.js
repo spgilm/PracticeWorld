@@ -8,19 +8,12 @@ test("AccessFlow-style phone speech skips voice enumeration for authored text an
   Object.defineProperty(window,"speechSynthesis",{value:s});window.SpeechSynthesisUtterance=class{constructor(text){this.text=text;}};
  });
  await page.goto("http://127.0.0.1:8000/");
- const option=page.getByLabel("Simple phone speech (requires system voice permission)",{exact:true});
- await expect(page.getByLabel("Allow system voice for game narration (may use online speech)",{exact:true})).toBeChecked();
- await page.getByLabel("Allow system voice for game narration (may use online speech)",{exact:true}).uncheck();
- // A rejected user toggle is a click, not a successful check() operation.
- await option.click();await expect(option).not.toBeChecked();
- await expect(page.locator("#audio-quick-status")).toContainText("Enable Allow system voice");
- expect(await page.evaluate(()=>window.phoneCalls.filter(x=>x.type==="speak"))).toEqual([]);
- await page.getByLabel("Allow system voice for game narration (may use online speech)",{exact:true}).check();
+ const option=page.getByLabel("Simple phone speech",{exact:true});
+ await expect(page.locator("#audio-system")).toHaveCount(0);
  await page.evaluate(()=>window.phoneCalls=[]);
  await option.check();
  expect(await page.evaluate(()=>window.phoneCalls)).toEqual([{type:"speak",text:"PracticeWorld phone speech test.",assigned:false,lang:false}]);
  await page.evaluate(()=>{window.phoneCalls=[];practiceAudio.readText("private fictional test message");});
  expect(await page.evaluate(()=>window.phoneCalls.filter(x=>x.type==="speak"))).toEqual([]);
- await page.getByLabel("Allow system voice for game narration (may use online speech)",{exact:true}).uncheck();
- await expect(option).not.toBeChecked();
+ await option.uncheck();await expect(option).not.toBeChecked();
 });
