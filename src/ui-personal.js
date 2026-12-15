@@ -44,6 +44,7 @@ function renderPersonal(){
  }else if(personalRoom==="festival"){
  scene.append(characterIllustration("Morgan","waiting"),el("p",personal.event||"Morgan: Would you like to explore a community event?"));
  for(const id of personalWorld.events)add(id,()=>act("event",id),personal.event===id);
+ if(personal.event){const moments=personalWorld.festivalMoments[personal.event],chosen=moments.find(m=>m.id===personal.eventMoment);const artwork=el("div",undefined,"festival-moment-art");artwork.setAttribute("aria-hidden","true");artwork.textContent=chosen?.symbol||"🎪";scene.append(artwork,el("p",chosen?.result||"Explore, relax or leave whenever you like."));for(const moment of moments){const b=add(moment.label,()=>act("eventMoment",moment.id),personal.eventMoment===moment.id);const symbol=el("span",moment.symbol,"festival-choice-symbol");symbol.setAttribute("aria-hidden","true");b.prepend(symbol);}}
  add("Leave event",()=>act("event",null));for(const [id,label,price] of personalWorld.souvenirs){const owned=personal.souvenirs.includes(id);add(owned?label+" collected":"Buy "+label+" · $"+price,()=>act("souvenir",id)).disabled=owned||personal.wallet<price;}
  }else if(personalRoom==="album"){
  for(const id of personal.memories){scene.append(el("div",titles[id]||id,"memory-card"));add("Remove memory: "+titles[id],()=>act("forgetMemory",id));}
