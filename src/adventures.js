@@ -68,10 +68,37 @@ const journeys={
  view:place("A view of the park","park","Look at the trees and the sky. Stay here for as long as you like.",()=>[
   pick("Head home now","finish")]),
  finish:place("My apartment","residence","You're home. Every way of spending your day is okay.",()=>[])
+ }},
+ "grocery-day":{id:"grocery-day",title:"Shop and make a snack",icon:"🛒",start:"home",nodes:{
+ home:place("My apartment","residence","Would you like to shop for a snack?",()=>[
+  pick("Go to the supermarket","shelf"),pick("Stay home today","finish")]),
+ shelf:place("Supermarket shelf","market","Choose something to put in your basket.",()=>[
+  pick("Pick up bread","checkout",{basket:"Bread"}),pick("Pick up fruit","checkout",{basket:"Fruit"}),pick("Browse without buying","empty")]),
+ checkout:place("Checkout counter","market",s=>s.basket+" costs "+groceryPrice(s.basket)+" pretend dollars. Do you want to buy it?",s=>[
+  ...(groceryPrice(s.basket)>0&&s.coins>=groceryPrice(s.basket)?[pick("Pay "+groceryPrice(s.basket)+" pretend dollars","carry",{coins:s.coins-groceryPrice(s.basket),bag:s.basket,basket:"Nothing"})]:[]),
+  pick("Put it back","empty",{basket:"Nothing"}),pick("Leave without buying","finish",{basket:"Nothing"})]),
+ empty:place("Leaving the supermarket","market","You can leave without buying anything.",()=>[
+  pick("Go home","finish"),pick("Enjoy a quiet moment","quiet")]),
+ carry:place("Outside the supermarket","town",s=>"You have "+s.bag.toLowerCase()+" in your shopping bag.",()=>[
+  pick("Carry groceries home","kitchen"),pick("Save groceries for later","finish")]),
+ kitchen:place("My kitchen","kitchen","You can unpack your shopping bag or save the groceries for later.",()=>[
+  pick("Unpack my groceries","counter",{basket:"Nothing",item:"Nothing"}),pick("Save groceries for later","finish")]),
+ counter:place("Kitchen counter","kitchen",s=>s.bag==="Bread"?"Put a slice of pretend bread on the plate.":"Put the pretend fruit on the plate.",s=>[
+  pick(s.bag==="Bread"?"Place bread on plate":"Place fruit on plate","plate",{item:s.bag,bag:"Nothing"}),pick("Put groceries away","finish")]),
+ plate:place("My snack plate","kitchen",s=>"Your "+s.item.toLowerCase()+" is on the plate. What would you like to do?",()=>[
+  pick("Enjoy my snack","relax",{item:"Nothing",activity:"Snack"}),pick("Save my snack","finish"),pick("Look at my snack","look")]),
+ look:place("My snack plate","kitchen","You can look at your creation for as long as you like.",()=>[
+  pick("Enjoy my snack","relax",{item:"Nothing",activity:"Snack"}),pick("Save my snack","finish")]),
+ relax:place("My kitchen","kitchen","You can relax now. There is no need to do anything else.",()=>[
+  pick("Finish for today","finish")]),
+ quiet:place("A quiet spot","park","Take your time. You do not need to buy anything.",()=>[
+  pick("Go home","finish")]),
+ finish:place("My apartment","residence","Your day is yours. You can play again or choose something else.",()=>[])
  }}
 };
+function groceryPrice(item){return item==="Bread"?2:item==="Fruit"?3:0;}
 function isJourney(id){return Object.hasOwn(journeys,id);}
-function journeyStart(id){return {id,node:journeys[id].start,bag:"Nothing",coins:5,item:"Nothing",company:"Not chosen",travel:"Not chosen",activity:"Not chosen",history:[],paused:false,done:false};}
+function journeyStart(id){return {id,node:journeys[id].start,bag:"Nothing",coins:5,item:"Nothing",company:"Not chosen",travel:"Not chosen",activity:"Not chosen",...(id==="grocery-day"?{basket:"Nothing"}:{}),history:[],paused:false,done:false};}
 function journeyCurrent(s){
  if(!isJourney(s.id)||!Object.hasOwn(journeys[s.id].nodes,s.node))throw Error("Unknown journey node");
  const n=journeys[s.id].nodes[s.node];
@@ -89,8 +116,8 @@ function journeyTransition(s,a){
  if(s.done)return s;
  if(a.type!=="choose"||!Number.isInteger(a.index))throw Error("Unknown journey action");
  const choice=journeyCurrent(s).choices[a.index];if(!choice)throw Error("Unknown journey choice");
- const {node,bag,coins,item,company,travel,activity}=s;
- const next={...s,...choice.patch,node:choice.to,history:[...s.history,{node,bag,coins,item,company,travel,activity}]};
+ const {id,history,paused,done,...snapshot}=s;
+ const next={...s,...choice.patch,node:choice.to,history:[...history,snapshot]};
  return {...next,done:journeyCurrent(next).choices.length===0};
 }
 
