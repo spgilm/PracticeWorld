@@ -1,0 +1,28 @@
+"use strict";
+const {test,expect}=require("@playwright/test");
+test("creative art can be made, changed, displayed and enjoyed without spending or a timer",async({page})=>{
+ await page.setViewportSize({width:320,height:720});await page.emulateMedia({reducedMotion:"reduce"});
+ await page.goto("http://127.0.0.1:8000/");
+ const b=label=>page.getByRole("button",{name:label,exact:true});
+ const click=label=>b(label).click();
+ await click("Start playing");await page.getByText("Try another story",{exact:true}).click();await click("Make a picture");
+ const canvas=page.locator(".journey-canvas");await expect(canvas).toBeVisible();
+ const before=await canvas.innerHTML();await click("Paint a landscape");await b("Sunset sky").focus();await b("Sunset sky").press("Enter");
+ await expect(page.locator(".journey-art-preview figcaption")).toContainText("Sunset");
+ expect(await canvas.innerHTML()).not.toEqual(before);
+ await click("Add a garden");await click("Add butterflies");
+ await expect(page.locator(".journey-art-preview figcaption")).toContainText("Sunset · Garden · Butterflies");
+ const decorated=await canvas.innerHTML();await click("Go back one choice");await click("Add stars");
+ expect(await canvas.innerHTML()).not.toEqual(decorated);
+ await click("Display my picture");await click("Keep looking");
+ await expect(b("Play this day again")).toHaveCount(0);
+ await expect(b("Look in my bag")).toHaveCount(0);
+ await expect(page.getByText(/Pretend dollars:/)).toHaveCount(0);
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+ await click("Take a break");await click("Resume adventure");
+ await expect(page.locator(".journey-art-preview figcaption")).toContainText("Sunset · Garden · Stars");
+ await click("Finish for today");await click("Play this day again");
+ await expect(page.locator(".journey-art-preview figcaption")).toContainText("Plain · None · None");
+ await click("Just look around");await click("Finish for today");await click("Leave adventure");
+ await expect(b("Visit the café")).toBeVisible();
+});
