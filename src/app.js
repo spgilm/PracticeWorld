@@ -25,7 +25,7 @@ let grocery=null,customWords=[]; const K=globalThis.workplaceKit; let W=K.world(
 function manualScanControls(root, announceMissing = true) {
   return [
     button("Next board control", () => {
-      const controls = [...root.querySelectorAll("[data-scan]")].filter(b => !b.disabled);
+      const controls = [...root.querySelectorAll("[data-scan]")].filter(b => !b.disabled && !b.closest("[hidden], details:not([open])"));
       const previous = root.querySelector(".scan-target");
       previous?.classList.remove("scan-target");
       const next = practiceUI.nextControl(controls, previous);
@@ -36,7 +36,7 @@ function manualScanControls(root, announceMissing = true) {
     }),
     button("Activate selected control", () => {
       const target = root.querySelector(".scan-target");
-      if (target && !target.disabled) target.click();
+      if (target && !target.disabled && !target.closest("[hidden], details:not([open])")) target.click();
       else if (announceMissing) announce("Choose the next board control first.");
     })
   ];
