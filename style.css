@@ -1568,3 +1568,8 @@ nav[aria-label="Practice modes"] #shared-aac-toggle{background:#c7e9ff}nav[aria-
 .journey-object .journey-object-art{width:48px;height:36px}
 .choice-response .journey-object-art{margin-inline-end:8px}
 @media(max-width:360px){.choice-response .journey-object-art{width:44px;height:33px}}
+
+/* Creative story: an untimed, responsive canvas with a plain-language description. */
+.journey-art-preview{margin:0;min-width:0;padding:8px;border:1px solid currentColor;border-radius:14px}
+.journey-canvas{display:block;width:100%;max-width:540px;height:auto;margin-inline:auto;border-radius:10px;pointer-events:none}
+.journey-art-preview figcaption{padding-top:8px;text-align:center;overflow-wrap:anywhere}
