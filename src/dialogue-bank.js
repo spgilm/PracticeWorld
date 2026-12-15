@@ -27,16 +27,17 @@
    function play(text,settings={},rate=1){
      const src=lookup(text,settings);if(!src)return false;
      stop();const owner=generation;
-     let media;
+     let media,started=false;
      function owns(){return owner===generation&&active===media;}
      function failed(){
        if(!owns())return;
        stop();events.error?.("Recorded dialogue could not play. Tap the character again or check your audio output.");
+       if(!started)events.fallback?.(text,settings);
      }
      try{
        media=factory(src);active=media;
        media.playbackRate=Math.max(.6,Math.min(1.4,rate*(settings.tone==="clear"?.9:1)));
-       media.onplaying=()=>{if(owns())events.start?.(settings.character);};
+       media.onplaying=()=>{if(owns()){started=true;events.start?.(settings.character);}};
        media.onended=()=>{if(owns()){active=null;generation++;events.complete?.();}};
        media.onerror=failed;
        Promise.resolve(media.play()).catch(failed);
