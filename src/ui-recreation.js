@@ -58,6 +58,7 @@ function renderRecreation(){
   add("Turn pictures over",()=>act("matchClear")).disabled=!m.open.length;
   add(m.peek?"Hide pictures":"Show all pictures",()=>act("matchPeek"),m.peek);
   add("Try another layout",()=>act("matchReset",null,{layout:(m.layout+1)%3}));
+  add("Return last pair to the board",()=>act("matchUndo")).disabled=m.matched.length<2;
   add("Start this board again",()=>act("matchReset"));
   const options=el("details",undefined,"learner-more");options.append(el("summary","Choose board size"));const sizes=el("div",undefined,"grid");
   for(const size of [4,6,8,12]){const b=button(size+" tiles",()=>act("matchReset",null,{size}));b.dataset.scan="true";b.setAttribute("aria-pressed",String(m.size===size));sizes.append(b);}options.append(sizes);options.querySelector("summary").dataset.scan="true";scene.append(options);
