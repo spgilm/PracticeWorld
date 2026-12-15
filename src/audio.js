@@ -19,7 +19,7 @@ function systemVoice(voices){return (Array.isArray(voices)?voices:[]).find(v=>v&
 // Generation ownership prevents canceled speech callbacks from resuming playback.
 function controller(synth,Utterance,notify=()=>{},events={}){
  let generation=0,active=false,rate=1,voiceId="",allowSystem=false,utterance=null;
- function stop(){generation++;active=false;utterance=null;try{synth?.cancel();}catch{}events.stop?.();}
+ function stop(onlyOwned=false){const wasActive=active;generation++;active=false;utterance=null;if(!onlyOwned||wasActive){try{synth?.cancel();}catch{}}events.stop?.();}
  /**
   * Speak bounded chunks. Authored speech may use system default only after opt-in.
   * A failed explicit voice gets one system-default retry; private speech never does.
@@ -28,21 +28,22 @@ function controller(synth,Utterance,notify=()=>{},events={}){
   * @returns {boolean} Whether a playback request was admitted (not proof of audibility).
   */
  function speak(text, settings = {}) {
-   stop();
+   const simple=allowSystem&&settings.authored===true&&settings.simplePhone===true;
+   stop(simple);
    const parts = chunks(text);
    if (!parts.length) return false;
    if (!synth || !Utterance) { notify("Read-aloud is unavailable on this device."); return false; }
    const permitted = allowSystem && settings.authored === true;
    let voice = null, voices = [];
-   try { voices = synth.getVoices(); voice = chooseVoice(voices, voiceId); }
+   try { if(!simple){voices = synth.getVoices(); voice = chooseVoice(voices, voiceId);} }
    catch { if (!permitted) { notify("Unable to inspect local speech voices."); return false; } }
    if (!voice && !permitted) {
      notify("No local English speech voice is available. Install or enable an offline English voice in your device settings.");
      return false;
    }
    // Omit voice entirely for the platform-default route; assigning a broken voice can prevent Android speech.
-   if (permitted && !voice && settings.systemDefault !== true) voice = systemVoice(voices);
-   let defaultRoute = permitted && (settings.systemDefault === true || !voice);
+   if (permitted && !voice && !simple && settings.systemDefault !== true) voice = systemVoice(voices);
+   let defaultRoute = permitted && (simple || settings.systemDefault === true || !voice);
    const owner = generation;
    let i = 0;
    active = true;
@@ -59,11 +60,14 @@ function controller(synth,Utterance,notify=()=>{},events={}){
      if (i >= parts.length) { active = false; utterance = null; events.complete?.(); return; }
      const u = new Utterance(parts[i]);
      utterance = u;
-     if (!defaultRoute && voice) u.voice = voice;
-     u.lang = defaultRoute ? "en-US" : voice?.lang || "en-US";
-     u.rate = settings.authored === true && settings.tone === "clear" ? Math.max(.6, rate * .9) : rate;
-     u.pitch = profile(settings.character);
-     u.volume = 1;
+     // Match AccessFlow’s successful bare-utterance route for opted-in authored speech.
+     if(!simple){
+       if (!defaultRoute && voice) u.voice = voice;
+       u.lang = defaultRoute ? "en-US" : voice?.lang || "en-US";
+       u.rate = settings.authored === true && settings.tone === "clear" ? Math.max(.6, rate * .9) : rate;
+       u.pitch = profile(settings.character);
+       u.volume = 1;
+     }else if(rate!==1)u.rate=rate;
      let settled = false;
      let started = false;
      function retry() {
@@ -88,7 +92,7 @@ function controller(synth,Utterance,notify=()=>{},events={}){
      u.onerror = retry;
      try {
        // Resume even when a platform incorrectly reports paused=false.
-       synth.resume?.();
+       if(!simple||synth.paused===true)synth.resume?.();
        events.request?.(retry);
        synth.speak(u);
      } catch { retry(); }
@@ -98,17 +102,17 @@ function controller(synth,Utterance,notify=()=>{},events={}){
  }
  function setRate(v){if(!Number.isFinite(v)||v<.6||v>1.4)throw Error("Invalid speech rate");rate=v;}
  function setVoice(id){if(typeof id!=="string"||id.length>512)throw Error("Invalid voice selection");voiceId=id;}
- function setSystemVoice(on){allowSystem=on===true;stop();}return {speak,stop,setRate,setVoice,setSystemVoice,isActive:()=>active};
+ function setSystemVoice(on){allowSystem=on===true;stop(true);}return {speak,stop,setRate,setVoice,setSystemVoice,isActive:()=>active};
 }
 const api={clean,chunks,localVoice,controller,systemVoice,profile,voiceList,chooseVoice,voiceStatus,controlText,uniqueLines};if(typeof module!=="undefined"){module.exports=api;return;}
 const status=document.getElementById("audio-status"),quickStatus=document.getElementById("audio-quick-status"),notify=t=>{status.textContent=t;quickStatus.textContent=t;};
 let watchdog=null;
 function clearWatch(){if(watchdog!==null){clearTimeout(watchdog);watchdog=null;}}
-const ctl=controller(window.speechSynthesis,window.SpeechSynthesisUtterance,notify,{request(retry){clearWatch();globalThis.characterSpeechState?.(null);watchdog=setTimeout(retry,4500);},start(settings){clearWatch();globalThis.characterSpeechState?.(settings.authored===true?settings.character:null);},complete(){clearWatch();globalThis.characterSpeechState?.(null);},stop(){clearWatch();globalThis.characterSpeechState?.(null);},fallback(text,settings){if(!settings.recordingAttempted&&dialogueBank.lookup(clean(text),settings))playDialogueRecording(clean(text),settings);}});
-const systemOpt=document.getElementById("audio-system");
+const ctl=controller(window.speechSynthesis,window.SpeechSynthesisUtterance,notify,{request(retry){clearWatch();globalThis.characterSpeechState?.(null);watchdog=setTimeout(retry,4500);},start(settings){clearWatch();globalThis.characterSpeechState?.(settings.authored===true?settings.character:null);},complete(){clearWatch();globalThis.characterSpeechState?.(null);},stop(){clearWatch();globalThis.characterSpeechState?.(null);},fallback(text,settings){if(!settings.recordingAttempted&&dialogueBank.lookup(clean(text),settings))playDialogueRecording(clean(text),{...settings,speechAttempted:true});}});
+const systemOpt=document.getElementById("audio-system"),simpleOpt=document.getElementById("audio-simple-phone");
 function mediaElement(src){const media=new Audio(src);media.preload="auto";media.volume=1;media.muted=false;media.setAttribute?.("playsinline","");return media;}
 const recorded=recordedVoiceKit.player(mediaElement,notify);
-const bank=dialogueBank.player(mediaElement,{start(name){globalThis.characterSpeechState?.(name);notify("Recorded character voice playing.");},stop(){globalThis.characterSpeechState?.(null);},complete(){globalThis.characterSpeechState?.(null);notify("");},error:notify,fallback(text,settings){if(!settings.recordingAttempted){notify("Recording could not start. Trying an available speech voice.");ctl.speak(text,{...settings,recordingAttempted:true});}}});
+const bank=dialogueBank.player(mediaElement,{start(name){globalThis.characterSpeechState?.(name);notify("Recorded character voice playing.");},stop(){globalThis.characterSpeechState?.(null);},complete(){globalThis.characterSpeechState?.(null);notify("");},error:notify,fallback(text,settings){if(!settings.recordingAttempted&&!settings.speechAttempted){notify("Recording could not start. Trying an available speech voice.");ctl.speak(text,{...settings,recordingAttempted:true});}}});
 const preferRecordings=document.getElementById("audio-recordings");
 // Phones often expose voices that cannot speak reliably. Prefer exact bundled clips
 // on touch-first devices; users can still change the preference. No remote opt-in.
@@ -119,7 +123,7 @@ function hasLocalSpeech(){try{return !!window.SpeechSynthesisUtterance&&voiceLis
 /** Play a matched authored recording and cancel all other audio routes first. */
 function playDialogueRecording(text,settings){ctl.stop();recorded.stop();return bank.play(text,settings,Number(document.getElementById("audio-rate").value)||1);}
 /** Prefer recorded lines only when selected or when no local synthesis is available. */
-function shouldRecord(text,settings){return settings.systemDefault!==true&&!!dialogueBank.lookup(text,settings)&&(settings.recorded===true||preferRecordings.checked||!hasLocalSpeech());}
+function shouldRecord(text,settings){return settings.systemDefault!==true&&(settings.recorded===true||!(systemOpt.checked&&simpleOpt.checked))&&!!dialogueBank.lookup(text,settings)&&(settings.recorded===true||preferRecordings.checked||!hasLocalSpeech());}
 preferRecordings.addEventListener("change",()=>{bank.stop();ctl.stop();notify(preferRecordings.checked?"Bundled character voices preferred.":"Local synthesis preferred when available.");});
 document.getElementById("audio-recorded").addEventListener("click",()=>{bank.stop();ctl.stop();recorded.play();});
 document.getElementById("audio-system-test").addEventListener("click",()=>{if(!systemOpt.checked){notify("Enable Allow system voice for game narration first. Private messages remain local-only.");return;}readAuthored("PracticeWorld system voice test.",{systemDefault:true});});
@@ -139,7 +143,7 @@ function accessibleText(node,isVisible=visible){
  return clean(node.getAttribute("aria-label")||plain(node,isVisible));
 }
 function targetFor(node){if(!(node instanceof Element))return null;return node.closest("button,a,input,textarea,select")||node.closest(selector);}
-function say(value,settings={},remember=true){recorded.stop();bank.stop();const t=clean(value);if(!t)return false;notify("");if(remember)last={text:t,settings};if(shouldRecord(t,settings))return playDialogueRecording(t,settings);return ctl.speak(t,settings);}
+function say(value,settings={},remember=true){recorded.stop();bank.stop();if(settings.authored===true&&systemOpt.checked&&simpleOpt.checked&&settings.recorded!==true)settings={...settings,simplePhone:true};const t=clean(value);if(!t)return false;notify("");if(remember)last={text:t,settings};if(shouldRecord(t,settings))return playDialogueRecording(t,settings);return ctl.speak(t,settings);}
 function screenLines(){
  // Reuse ancestor visibility within this traversal, including hidden/ARIA-hidden exclusions.
  const readVisible=practiceUI.visibilitySnapshot(n=>n.parentElement,n=>{
@@ -176,7 +180,8 @@ document.getElementById("audio-dialogue").addEventListener("click",readDialogue)
 document.getElementById("audio-replay").addEventListener("click",()=>{if(last)say(last.text,last.settings);else readDialogue();});
 document.getElementById("audio-start").addEventListener("click",()=>{auto.checked=true;focusAudio.checked=true;const available=refreshVoices();if(!available.length&&!systemOpt.checked){notify(voiceStatus(available)+" Use Audio settings or the optional system voice below. Test sounds separately.");return;}readAuthored("Welcome to PracticeWorld. You can hear instructions and dialogue. Move to a button to hear its name, then activate it to play. Choose the student town or staff residence. Read screen hears more information. Stop audio stops sound. You can take a break whenever you want.");});
 document.getElementById("audio-check").addEventListener("click",()=>{const voices=refreshVoices();if(voices.length||systemOpt.checked)readAuthored("Audio is available. If you can hear this, your speech voice is working.");else notify(voiceStatus(voices)+" Enable an offline voice or opt in to system narration below.");});
-systemOpt.addEventListener("change",()=>{bank.stop();ctl.setSystemVoice(systemOpt.checked);if(systemOpt.checked)readAuthored("System game narration enabled. Your own typed and AAC messages still require a local voice.");else notify("System narration disabled. Only local voices will be used.");});
+simpleOpt.addEventListener("change",()=>{bank.stop();ctl.stop(true);if(simpleOpt.checked&&!systemOpt.checked){simpleOpt.checked=false;notify("Enable Allow system voice for game narration before using simple phone speech.");return;}if(simpleOpt.checked)readAuthored("PracticeWorld phone speech test.");else notify("Simple phone speech disabled.");});
+systemOpt.addEventListener("change",()=>{bank.stop();if(!systemOpt.checked)simpleOpt.checked=false;ctl.setSystemVoice(systemOpt.checked);if(systemOpt.checked)readAuthored("System game narration enabled. Your own typed and AAC messages still require a local voice.");else notify("System narration disabled. Only local voices will be used.");});
 document.getElementById("audio-help").addEventListener("click",()=>say("Audio controls. Read screen reads visible text. Listen to text lets you select a control to hear it without activating it. Turn listen mode off to play. Read my draft speaks your current message. Read focused controls speaks each control as you move to it. Automatic narration reads the current dialogue or instructions. Stop audio stops speech. Choose a speech speed. Replay repeats the last spoken message on this screen. Next control and activate control are manual scanning options."));
 document.getElementById("audio-stop").addEventListener("click",()=>{bank.stop();recorded.stop();ctl.stop();globalThis.skillSound?.stop();notify("");});
 document.getElementById("audio-rate").addEventListener("change",e=>ctl.setRate(Number(e.target.value)));
