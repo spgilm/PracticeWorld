@@ -121,7 +121,9 @@ const preferRecordings=document.getElementById("audio-recordings");
 // on touch-first devices; users can still change the preference. No remote opt-in.
 if(window.matchMedia?.("(pointer: coarse)")?.matches)preferRecordings.checked=true;
 document.getElementById("audio-phone").addEventListener("click",()=>{bank.stop();ctl.stop(true);simpleOpt.checked=false;preferRecordings.checked=true;recorded.play();});
-document.getElementById("audio-phone-speech").addEventListener("click",()=>{if(!systemOpt.checked){notify("Allow system voice for game narration in Audio settings to test the AccessFlow-style phone voice. This does not change private speech.");systemOpt.focus();systemOpt.scrollIntoView({block:"center"});return;}simpleOpt.checked=true;readAuthored("PracticeWorld phone speech test.");});
+function testPhoneSpeech(){simpleOpt.checked=true;readAuthored("PracticeWorld phone speech test.");}
+document.getElementById("audio-phone-enable").addEventListener("click",()=>{systemOpt.checked=true;ctl.setSystemVoice(true);testPhoneSpeech();});
+document.getElementById("audio-phone-speech").addEventListener("click",()=>{if(!systemOpt.checked){notify("Allow system voice for game narration in Audio settings to test the AccessFlow-style phone voice. This does not change private speech.");systemOpt.focus();systemOpt.scrollIntoView({block:"center"});return;}testPhoneSpeech();});
 /** Whether the platform currently reports an eligible local English speech voice. */
 function hasLocalSpeech(){try{return !!window.SpeechSynthesisUtterance&&voiceList(window.speechSynthesis?.getVoices()||[]).length>0;}catch{return false;}}
 /** Play a matched authored recording and cancel all other audio routes first. */
