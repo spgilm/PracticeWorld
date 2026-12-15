@@ -94,11 +94,32 @@ const journeys={
  quiet:place("A quiet spot","park","Take your time. You do not need to buy anything.",()=>[
   pick("Go home","finish")]),
  finish:place("My apartment","residence","Your day is yours. You can play again or choose something else.",()=>[])
+ }},
+ "art-day":{id:"art-day",title:"Make a picture",icon:"🎨",start:"studio",nodes:{
+ studio:place("My art studio","residence","Make any picture you like, or just relax.",()=>[
+  pick("Paint a landscape","sky"),pick("Make a pattern","pattern"),pick("Just look around","gallery")]),
+ sky:place("Choose a sky","residence","Choose a color for your picture.",()=>[
+  pick("Blue sky","land",{sky:"Blue"}),pick("Sunset sky","land",{sky:"Sunset"}),pick("Skip the sky","land")]),
+ land:place("Make a landscape","residence","What would you like to add?",()=>[
+  pick("Add mountains","detail",{shape:"Mountains"}),pick("Add a garden","detail",{shape:"Garden"}),pick("Keep it simple","detail")]),
+ detail:place("Decorate my picture","residence","Add something else, or keep your picture as it is.",()=>[
+  pick("Add stars","preview",{detail:"Stars"}),pick("Add butterflies","preview",{detail:"Butterflies"}),pick("Leave it as it is","preview")]),
+ pattern:place("Choose a pattern","residence","Pick the shapes you enjoy looking at.",()=>[
+  pick("Make circles","color",{shape:"Circles"}),pick("Make squares","color",{shape:"Squares"}),pick("Make waves","color",{shape:"Waves"})]),
+ color:place("Choose a color","residence","Choose the colors for your shapes.",()=>[
+  pick("Ocean colors","detail",{sky:"Blue"}),pick("Sunset colors","detail",{sky:"Sunset"}),pick("Garden colors","detail",{sky:"Green"})]),
+ preview:place("My picture","residence","Your picture is yours. Look at it for as long as you like.",()=>[
+  pick("Display my picture","display",{activity:"Art"}),pick("Keep looking","gallery"),pick("Finish for today","finish")]),
+ display:place("My picture on the wall","residence","Your picture is on the wall. Enjoy it or finish whenever you like.",()=>[
+  pick("Keep looking","gallery"),pick("Finish for today","finish")]),
+ gallery:place("A quiet art corner","residence","There is nothing you need to do here.",()=>[
+  pick("Finish for today","finish")]),
+ finish:place("My art studio","residence","You can make another picture or choose a different activity.",()=>[])
  }}
 };
 function groceryPrice(item){return item==="Bread"?2:item==="Fruit"?3:0;}
 function isJourney(id){return Object.hasOwn(journeys,id);}
-function journeyStart(id){return {id,node:journeys[id].start,bag:"Nothing",coins:5,item:"Nothing",company:"Not chosen",travel:"Not chosen",activity:"Not chosen",...(id==="grocery-day"?{basket:"Nothing",counter:"Nothing",cupboard:"Nothing"}:{}),history:[],paused:false,done:false};}
+function journeyStart(id){return {id,node:journeys[id].start,bag:"Nothing",coins:5,item:"Nothing",company:"Not chosen",travel:"Not chosen",activity:"Not chosen",...(id==="grocery-day"?{basket:"Nothing",counter:"Nothing",cupboard:"Nothing"}:id==="art-day"?{sky:"Plain",shape:"None",detail:"None"}:{}),history:[],paused:false,done:false};}
 function journeyCurrent(s){
  if(!isJourney(s.id)||!Object.hasOwn(journeys[s.id].nodes,s.node))throw Error("Unknown journey node");
  const n=journeys[s.id].nodes[s.node];
