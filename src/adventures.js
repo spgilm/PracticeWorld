@@ -81,10 +81,10 @@ const journeys={
   pick("Go home","finish"),pick("Enjoy a quiet moment","quiet")]),
  carry:place("Outside the supermarket","town",s=>"You have "+s.bag.toLowerCase()+" in your shopping bag.",()=>[
   pick("Carry groceries home","kitchen"),pick("Save groceries for later","finish")]),
- kitchen:place("My kitchen","kitchen","You can unpack your shopping bag or save the groceries for later.",()=>[
-  pick("Unpack my groceries","counter",{basket:"Nothing",item:"Nothing"}),pick("Save groceries for later","finish")]),
- counter:place("Kitchen counter","kitchen",s=>s.bag==="Bread"?"Put a slice of pretend bread on the plate.":"Put the pretend fruit on the plate.",s=>[
-  pick(s.bag==="Bread"?"Place bread on plate":"Place fruit on plate","plate",{item:s.bag,bag:"Nothing"}),pick("Put groceries away","finish")]),
+ kitchen:place("My kitchen","kitchen","You can unpack your shopping bag or save the groceries for later.",s=>[
+  pick("Unpack my groceries","counter",{counter:s.bag,bag:"Nothing"}),pick("Save groceries for later","finish")]),
+ counter:place("Kitchen counter","kitchen",s=>s.counter==="Bread"?"Put a slice of pretend bread on the plate.":"Put the pretend fruit on the plate.",s=>[
+  pick(s.counter==="Bread"?"Place bread on plate":"Place fruit on plate","plate",{item:s.counter,counter:"Nothing"}),pick("Put groceries away","finish",{cupboard:s.counter,counter:"Nothing"})]),
  plate:place("My snack plate","kitchen",s=>"Your "+s.item.toLowerCase()+" is on the plate. What would you like to do?",()=>[
   pick("Enjoy my snack","relax",{item:"Nothing",activity:"Snack"}),pick("Save my snack","finish"),pick("Look at my snack","look")]),
  look:place("My snack plate","kitchen","You can look at your creation for as long as you like.",()=>[
@@ -98,7 +98,7 @@ const journeys={
 };
 function groceryPrice(item){return item==="Bread"?2:item==="Fruit"?3:0;}
 function isJourney(id){return Object.hasOwn(journeys,id);}
-function journeyStart(id){return {id,node:journeys[id].start,bag:"Nothing",coins:5,item:"Nothing",company:"Not chosen",travel:"Not chosen",activity:"Not chosen",...(id==="grocery-day"?{basket:"Nothing"}:{}),history:[],paused:false,done:false};}
+function journeyStart(id){return {id,node:journeys[id].start,bag:"Nothing",coins:5,item:"Nothing",company:"Not chosen",travel:"Not chosen",activity:"Not chosen",...(id==="grocery-day"?{basket:"Nothing",counter:"Nothing",cupboard:"Nothing"}:{}),history:[],paused:false,done:false};}
 function journeyCurrent(s){
  if(!isJourney(s.id)||!Object.hasOwn(journeys[s.id].nodes,s.node))throw Error("Unknown journey node");
  const n=journeys[s.id].nodes[s.node];
