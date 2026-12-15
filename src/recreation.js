@@ -5,9 +5,29 @@
 (()=>{"use strict";
 // Untimed recreational state, with no personal data, compulsory goals or economic rewards.
 const stops=["Town square","Garden","Lakeside","Arts center"],colors=["teal","blue","plum","gold","green"],views=["Town square","Lakeside","Garden","Arts center"],notes=["C","D","E","G","A"];
-function start(){return {destination:null,stop:0,riding:false,golf:0,cast:false,fish:[],catchCount:0,music:[],accessory:"none",photos:[],art:[],access:{motion:true,density:"full",help:true,contrast:false}};}
+// Accessible matching: fixed symbol pairs, player-controlled reveal and clearing.
+// No hidden timers, score, shuffle randomness or sound dependency.
+const matchSymbols=["Sun","Leaf","Moon","Star","Flower","Shell"];
+function matchBoard(size=6,layout=0){
+ if(![4,6,8,12].includes(size)||!Number.isInteger(layout)||layout<0||layout>2)throw Error("Invalid matching board");
+ const symbols=matchSymbols.slice(0,size/2),second=layout===0?[...symbols].reverse():layout===1?[...symbols.slice(1),symbols[0]]:[...symbols];
+ const tiles=layout===2?symbols.flatMap((x,i)=>[x,second[i]]):[...symbols,...second];
+ return {size,layout,tiles,open:[],matched:[],peek:false};
+}
+function matchAction(m,a){
+ if(a.type==="matchReset")return matchBoard(a.size??m.size,a.layout??m.layout);
+ if(a.type==="matchPeek")return {...m,peek:!m.peek};
+ if(a.type==="matchClear")return m.open.length?{...m,open:[]}:m;
+ if(a.type!=="matchTile"||!Number.isInteger(a.index)||a.index<0||a.index>=m.tiles.length)throw Error("Invalid matching action");
+ if(m.matched.includes(a.index)||m.open.includes(a.index)||m.open.length===2)return m;
+ const open=[...m.open,a.index];
+ if(open.length===2&&m.tiles[open[0]]===m.tiles[open[1]])return {...m,open:[],matched:[...m.matched,...open]};
+ return {...m,open};
+}
+function start(){return {destination:null,stop:0,riding:false,golf:0,cast:false,fish:[],catchCount:0,music:[],matching:matchBoard(),accessory:"none",photos:[],art:[],access:{motion:true,density:"full",help:true,contrast:false}};}
 function transition(s,a){
  switch(a.type){
+ case "matchReset":case "matchPeek":case "matchClear":case "matchTile":return {...s,matching:matchAction(s.matching,a)};
  case "destination":if(!stops.includes(a.id))throw Error("Unknown stop");if(s.riding)return s;return {...s,destination:a.id};
  case "board":if(s.riding||s.destination===null||s.destination===stops[s.stop])return s;return {...s,riding:true};
  case "advance":if(!s.riding)return s;{const stop=(s.stop+1)%stops.length;return {...s,stop,riding:stops[stop]!==s.destination};}
@@ -30,5 +50,5 @@ function transition(s,a){
  case "access":if(!Object.hasOwn(s.access,a.key)||(a.key==="density"?!["full","simple"].includes(a.value):typeof a.value!=="boolean"))throw Error("Invalid preference");return {...s,access:{...s.access,[a.key]:a.value}};
  default:throw Error("Unknown recreation action");
  }}
-const api={start,transition,stops,views,notes};if(typeof module!=="undefined")module.exports=api;else globalThis.recreation=api;
+const api={start,transition,stops,views,notes,matchBoard,matchSymbols};if(typeof module!=="undefined")module.exports=api;else globalThis.recreation=api;
 })();
