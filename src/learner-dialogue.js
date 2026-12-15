@@ -33,6 +33,697 @@ const scenes={
  done:{line:"Sounds good! We can change our plans whenever you want.",choices:[["Thanks, Morgan.","bye"],["I changed my mind.","declined"]]},
  bye:{line:"See you around!",choices:[]}}}
 };
+// Extended optional routes; original choices and endings remain available.
+scenes.cafe.nodes.ready.choices.push(...[["Where can I sit?","seating"]]);
+Object.assign(scenes.cafe.nodes, {
+  "seating": {
+    "line": "You can sit near the window or at a quiet table.",
+    "choices": [
+      [
+        "By the window, please.",
+        "table"
+      ],
+      [
+        "A quiet table, please.",
+        "quietTable"
+      ],
+      [
+        "I'll take my order to go.",
+        "takeaway"
+      ]
+    ]
+  },
+  "table": {
+    "line": "There's a table by the window. Would you like help?",
+    "choices": [
+      [
+        "Yes, please.",
+        "assist"
+      ],
+      [
+        "No, thanks.",
+        "settled"
+      ],
+      [
+        "I'd prefer a quiet table.",
+        "quietTable"
+      ]
+    ]
+  },
+  "quietTable": {
+    "line": "There's a quieter table over here.",
+    "choices": [
+      [
+        "That works for me.",
+        "settled"
+      ],
+      [
+        "I'll take my order to go.",
+        "takeaway"
+      ]
+    ]
+  },
+  "assist": {
+    "line": "Of course. Tell me what kind of help you want.",
+    "choices": [
+      [
+        "Please show me the table.",
+        "settled"
+      ],
+      [
+        "I can do it myself now.",
+        "settled"
+      ],
+      [
+        "I'd like to leave.",
+        "bye"
+      ]
+    ]
+  },
+  "takeaway": {
+    "line": "No problem. You can pretend to take your order with you.",
+    "choices": [
+      [
+        "Thanks. Goodbye.",
+        "bye"
+      ],
+      [
+        "I've changed my mind.",
+        "seating"
+      ]
+    ]
+  },
+  "settled": {
+    "line": "Enjoy your visit! You can leave whenever you like.",
+    "choices": [
+      [
+        "Thank you. Goodbye.",
+        "bye"
+      ],
+      [
+        "Can I see the menu again?",
+        "menu"
+      ]
+    ]
+  }
+});
+scenes.friend.nodes.done.choices.push(...[["What could we do at the park?","parkIdeas"]]);
+Object.assign(scenes.friend.nodes, {
+  "parkIdeas": {
+    "line": "We could look for birds, visit the garden, or relax on a bench.",
+    "choices": [
+      [
+        "Let's look for birds.",
+        "birds"
+      ],
+      [
+        "Let's visit the garden.",
+        "flowers"
+      ],
+      [
+        "Let's relax.",
+        "bench"
+      ]
+    ]
+  },
+  "birds": {
+    "line": "I can see a bird near the tree. Would you like to watch?",
+    "choices": [
+      [
+        "Let's watch quietly.",
+        "parkEnd"
+      ],
+      [
+        "Let's try something else.",
+        "parkIdeas"
+      ],
+      [
+        "I'd like to go home.",
+        "declined"
+      ]
+    ]
+  },
+  "flowers": {
+    "line": "There are some colorful flowers here.",
+    "choices": [
+      [
+        "Let's look at the flowers.",
+        "parkEnd"
+      ],
+      [
+        "I'd like to sit down.",
+        "bench"
+      ],
+      [
+        "I'm ready to leave.",
+        "declined"
+      ]
+    ]
+  },
+  "bench": {
+    "line": "We can sit here without talking.",
+    "choices": [
+      [
+        "That sounds relaxing.",
+        "parkEnd"
+      ],
+      [
+        "I'd like some time alone.",
+        "alone"
+      ],
+      [
+        "Let's go somewhere else.",
+        "parkIdeas"
+      ]
+    ]
+  },
+  "parkEnd": {
+    "line": "Thanks for spending time together. What would you like to do now?",
+    "choices": [
+      [
+        "Something else at the park.",
+        "parkIdeas"
+      ],
+      [
+        "I'd like to go home.",
+        "declined"
+      ],
+      [
+        "See you later.",
+        "bye"
+      ]
+    ]
+  }
+});
+// Additional role-stable, fictional community conversations.
+Object.assign(scenes, {
+  "bus": {
+    "title": "Take the bus",
+    "player": "Passenger",
+    "person": "Morgan",
+    "other": "Bus driver",
+    "start": "hello",
+    "nodes": {
+      "hello": {
+        "line": "Hi! Where would you like to go?",
+        "choices": [
+          [
+            "To the park.",
+            "park"
+          ],
+          [
+            "Where does this bus go?",
+            "route"
+          ],
+          [
+            "I'll wait for another bus.",
+            "bye"
+          ]
+        ]
+      },
+      "route": {
+        "line": "This bus stops at the park and the library.",
+        "choices": [
+          [
+            "The library, please.",
+            "library"
+          ],
+          [
+            "The park, please.",
+            "park"
+          ],
+          [
+            "I'll wait here.",
+            "bye"
+          ]
+        ]
+      },
+      "park": {
+        "line": "The park is two stops away. Would you like a reminder?",
+        "choices": [
+          [
+            "Yes, please.",
+            "reminder"
+          ],
+          [
+            "I'll watch for the sign.",
+            "ride"
+          ],
+          [
+            "I've changed my mind.",
+            "bye"
+          ]
+        ]
+      },
+      "library": {
+        "line": "The library is the next stop. Would you like a reminder?",
+        "choices": [
+          [
+            "Yes, please.",
+            "reminder"
+          ],
+          [
+            "I'll watch for the sign.",
+            "ride"
+          ],
+          [
+            "I'll go another time.",
+            "bye"
+          ]
+        ]
+      },
+      "reminder": {
+        "line": "Sure. I'll tell you when your stop is next.",
+        "choices": [
+          [
+            "Thank you.",
+            "ride"
+          ],
+          [
+            "Where can I sit?",
+            "seat"
+          ]
+        ]
+      },
+      "seat": {
+        "line": "You can choose an open seat or stay near the front.",
+        "choices": [
+          [
+            "I'll sit near the front.",
+            "ride"
+          ],
+          [
+            "I'll find another seat.",
+            "ride"
+          ],
+          [
+            "I'd rather not ride today.",
+            "bye"
+          ]
+        ]
+      },
+      "ride": {
+        "line": "We're moving now. Let me know if you need help.",
+        "choices": [
+          [
+            "Please tell me when we arrive.",
+            "arrive"
+          ],
+          [
+            "I'm feeling overwhelmed.",
+            "quiet"
+          ],
+          [
+            "I'm ready to get off at the next stop.",
+            "arrive"
+          ]
+        ]
+      },
+      "quiet": {
+        "line": "We can use a quieter voice. You can get off at the next stop if you want.",
+        "choices": [
+          [
+            "I'd like to get off.",
+            "arrive"
+          ],
+          [
+            "I'll stay on for now.",
+            "arrive"
+          ]
+        ]
+      },
+      "arrive": {
+        "line": "Here we are at the next stop.",
+        "choices": [
+          [
+            "Thank you. Goodbye.",
+            "bye"
+          ],
+          [
+            "Can you show me the exit?",
+            "exit"
+          ]
+        ]
+      },
+      "exit": {
+        "line": "The door is over here. Take your time.",
+        "choices": [
+          [
+            "Thanks.",
+            "bye"
+          ]
+        ]
+      },
+      "bye": {
+        "line": "Take care! This was a pretend bus ride.",
+        "choices": []
+      }
+    }
+  },
+  "market": {
+    "title": "Explore the market",
+    "player": "Customer",
+    "person": "Morgan",
+    "other": "Market seller",
+    "start": "hello",
+    "nodes": {
+      "hello": {
+        "line": "Welcome! We have fruit, postcards and flowers.",
+        "choices": [
+          [
+            "Can I see the fruit?",
+            "fruit"
+          ],
+          [
+            "I like the postcards.",
+            "cards"
+          ],
+          [
+            "I'm just browsing.",
+            "browse"
+          ]
+        ]
+      },
+      "fruit": {
+        "line": "Here are apples and oranges for two pretend dollars.",
+        "choices": [
+          [
+            "I'd like an apple.",
+            "budget"
+          ],
+          [
+            "I'd like an orange.",
+            "budget"
+          ],
+          [
+            "I'll keep looking.",
+            "browse"
+          ]
+        ]
+      },
+      "cards": {
+        "line": "The postcards cost three pretend dollars each.",
+        "choices": [
+          [
+            "I'll choose one.",
+            "budget"
+          ],
+          [
+            "Can I look at another stall?",
+            "browse"
+          ],
+          [
+            "No, thank you.",
+            "bye"
+          ]
+        ]
+      },
+      "budget": {
+        "line": "Would you like to practice paying, or keep looking?",
+        "choices": [
+          [
+            "Let's practice paying.",
+            "pay"
+          ],
+          [
+            "I'll save my money.",
+            "browse"
+          ],
+          [
+            "I changed my mind.",
+            "bye"
+          ]
+        ]
+      },
+      "pay": {
+        "line": "You can pretend to pay here. No real money is used.",
+        "choices": [
+          [
+            "Could I have a receipt?",
+            "receipt"
+          ],
+          [
+            "I don't need a receipt.",
+            "bag"
+          ],
+          [
+            "I'd like to cancel.",
+            "cancel"
+          ]
+        ]
+      },
+      "receipt": {
+        "line": "Here's your pretend receipt. Would you like a bag?",
+        "choices": [
+          [
+            "Yes, please.",
+            "packed"
+          ],
+          [
+            "No bag, thanks.",
+            "packed"
+          ]
+        ]
+      },
+      "bag": {
+        "line": "Would you like a bag for your item?",
+        "choices": [
+          [
+            "Yes, please.",
+            "packed"
+          ],
+          [
+            "No, thank you.",
+            "packed"
+          ]
+        ]
+      },
+      "packed": {
+        "line": "All set! Would you like to look around some more?",
+        "choices": [
+          [
+            "I'll look around.",
+            "browse"
+          ],
+          [
+            "I'm finished shopping.",
+            "bye"
+          ]
+        ]
+      },
+      "browse": {
+        "line": "You're welcome to look without buying anything.",
+        "choices": [
+          [
+            "Show me the postcards.",
+            "cards"
+          ],
+          [
+            "Show me the fruit.",
+            "fruit"
+          ],
+          [
+            "I'm ready to leave.",
+            "bye"
+          ]
+        ]
+      },
+      "cancel": {
+        "line": "Of course. You haven't made a real purchase.",
+        "choices": [
+          [
+            "I'll keep looking.",
+            "browse"
+          ],
+          [
+            "Thank you. Goodbye.",
+            "bye"
+          ]
+        ]
+      },
+      "bye": {
+        "line": "Thanks for visiting the market!",
+        "choices": []
+      }
+    }
+  },
+  "library": {
+    "title": "Find something at the library",
+    "player": "Visitor",
+    "person": "Morgan",
+    "other": "Librarian",
+    "start": "hello",
+    "nodes": {
+      "hello": {
+        "line": "Welcome! What would you like to explore?",
+        "choices": [
+          [
+            "Books, please.",
+            "books"
+          ],
+          [
+            "Music, please.",
+            "music"
+          ],
+          [
+            "A quiet place.",
+            "quiet"
+          ]
+        ]
+      },
+      "books": {
+        "line": "We have picture books, comics and stories.",
+        "choices": [
+          [
+            "I'd like a comic.",
+            "borrow"
+          ],
+          [
+            "I'd like a story.",
+            "borrow"
+          ],
+          [
+            "Can I look on my own?",
+            "browse"
+          ]
+        ]
+      },
+      "music": {
+        "line": "There are music books and listening activities.",
+        "choices": [
+          [
+            "I'd like to listen.",
+            "listen"
+          ],
+          [
+            "Can I see a music book?",
+            "borrow"
+          ],
+          [
+            "Something else, please.",
+            "hello"
+          ]
+        ]
+      },
+      "listen": {
+        "line": "You can use headphones or choose a quiet activity.",
+        "choices": [
+          [
+            "Headphones, please.",
+            "activity"
+          ],
+          [
+            "I'd rather read.",
+            "books"
+          ],
+          [
+            "Not today.",
+            "bye"
+          ]
+        ]
+      },
+      "quiet": {
+        "line": "There's a quiet reading corner.",
+        "choices": [
+          [
+            "I'd like to sit there.",
+            "activity"
+          ],
+          [
+            "Can I look at books?",
+            "books"
+          ],
+          [
+            "I want to leave.",
+            "bye"
+          ]
+        ]
+      },
+      "browse": {
+        "line": "Of course. I'll be here if you need me.",
+        "choices": [
+          [
+            "Can I borrow a book?",
+            "borrow"
+          ],
+          [
+            "I'll sit in the quiet corner.",
+            "quiet"
+          ],
+          [
+            "I'm finished.",
+            "bye"
+          ]
+        ]
+      },
+      "borrow": {
+        "line": "Would you like to practice borrowing a book?",
+        "choices": [
+          [
+            "Yes, please.",
+            "checkout"
+          ],
+          [
+            "I'll read it here.",
+            "activity"
+          ],
+          [
+            "No, thank you.",
+            "bye"
+          ]
+        ]
+      },
+      "checkout": {
+        "line": "In this pretend library, you can borrow and return a book.",
+        "choices": [
+          [
+            "When should I return it?",
+            "return"
+          ],
+          [
+            "I'll read here instead.",
+            "activity"
+          ],
+          [
+            "I changed my mind.",
+            "bye"
+          ]
+        ]
+      },
+      "return": {
+        "line": "You can practice returning it next week.",
+        "choices": [
+          [
+            "Thank you.",
+            "bye"
+          ],
+          [
+            "Can I choose another book?",
+            "books"
+          ]
+        ]
+      },
+      "activity": {
+        "line": "Enjoy your time. You can stop whenever you want.",
+        "choices": [
+          [
+            "I'll look at something else.",
+            "hello"
+          ],
+          [
+            "I'm ready to leave.",
+            "bye"
+          ]
+        ]
+      },
+      "bye": {
+        "line": "See you next time at the library!",
+        "choices": []
+      }
+    }
+  }
+});
+
 /**
  * Retrieve an authored role-stable dialogue graph.
  * @param {string} id Scene ID.
