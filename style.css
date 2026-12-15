@@ -1591,3 +1591,6 @@ button.match-tile[data-revealed="true"]{background:#fff0d5}button.match-tile[dat
 
 /* Fictional photography: a readable, static preview; decorative frames have text names. */
 .photo-preview{margin:0 auto 12px;max-width:480px;text-align:center;min-width:0}.photo-preview figcaption{padding:8px;overflow-wrap:anywhere}.photo-frame-plain,.photo-frame-sky,.photo-frame-leaf{border:5px solid #a7a7a7;border-radius:12px;padding:6px}.photo-frame-sky{border-color:#5c94bc}.photo-frame-leaf{border-color:#58866b}.high-contrast-play .photo-frame-sky,.high-contrast-play .photo-frame-leaf,.high-contrast-play .photo-frame-plain{border-color:currentColor}
+
+/* Festival activities: optional calm illustrated response; no flashing or animation. */
+.festival-moment-art{display:grid;place-items:center;min-height:100px;font-size:3.5rem;background:#f0e9d9;border:2px solid #776a55;border-radius:16px;margin:10px 0}.festival-choice-symbol{display:inline-block;font-size:1.5rem;margin-inline-end:.45em}.high-contrast-play .festival-moment-art{background:white;color:black;border-color:black}
