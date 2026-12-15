@@ -8,14 +8,21 @@ const stops=["Town square","Garden","Lakeside","Arts center"],colors=["teal","bl
 // Accessible matching: fixed symbol pairs, player-controlled reveal and clearing.
 // No hidden timers, score, shuffle randomness or sound dependency.
 const matchSymbols=["Sun","Leaf","Moon","Star","Flower","Shell"];
-function matchBoard(size=6,layout=0){
+const matchThemes=Object.freeze({
+ nature:Object.freeze({label:"Nature",pictures:Object.freeze([{id:"Sun",icon:"☀️",hint:"The sun gives us daylight."},{id:"Leaf",icon:"🍃",hint:"Leaves grow on plants."},{id:"Moon",icon:"🌙",hint:"You may see the moon at night."},{id:"Star",icon:"⭐",hint:"Stars shine in the night sky."},{id:"Flower",icon:"🌼",hint:"Flowers grow in many colors."},{id:"Shell",icon:"🐚",hint:"You can see shells near water."}].map(Object.freeze))}),
+ kitchen:Object.freeze({label:"Kitchen",pictures:Object.freeze([{id:"Cup",icon:"☕",hint:"A cup holds a drink."},{id:"Plate",icon:"🍽️",hint:"A plate holds food."},{id:"Spoon",icon:"🥄",hint:"A spoon can help you eat or stir food."},{id:"Bowl",icon:"🥣",hint:"A bowl can hold soup or cereal."},{id:"Water bottle",icon:"🧴",hint:"A water bottle can carry drinking water."},{id:"Napkin",icon:"🧻",hint:"A napkin can help you wipe your hands."}].map(Object.freeze))}),
+ outing:Object.freeze({label:"Going out",pictures:Object.freeze([{id:"Bag",icon:"🎒",hint:"A bag can carry things you choose to bring."},{id:"Keys",icon:"🔑",hint:"Keys can open a lock."},{id:"Bus",icon:"🚌",hint:"A bus can take people to places in town."},{id:"Umbrella",icon:"☂️",hint:"An umbrella can help keep you dry in rain."},{id:"Map",icon:"🗺️",hint:"A map can help you find a place."},{id:"Phone",icon:"📱",hint:"A phone can help you contact someone."}].map(Object.freeze))}),
+ care:Object.freeze({label:"Getting ready",pictures:Object.freeze([{id:"Toothbrush",icon:"🪥",hint:"A toothbrush helps clean your teeth."},{id:"Soap",icon:"🧼",hint:"Soap helps clean your hands."},{id:"Shirt",icon:"👕",hint:"You can choose a shirt to wear."},{id:"Shoes",icon:"👟",hint:"Shoes can protect your feet."},{id:"Comb",icon:"🪮",hint:"A comb can help arrange your hair."},{id:"Mirror",icon:"🪞",hint:"A mirror lets you see your reflection."}].map(Object.freeze))})
+});
+function matchBoard(size=6,layout=0,theme="nature"){
  if(![4,6,8,12].includes(size)||!Number.isInteger(layout)||layout<0||layout>2)throw Error("Invalid matching board");
- const symbols=matchSymbols.slice(0,size/2),second=layout===0?[...symbols].reverse():layout===1?[...symbols.slice(1),symbols[0]]:[...symbols];
+ if(!Object.hasOwn(matchThemes,theme))throw Error("Invalid picture theme");
+ const symbols=matchThemes[theme].pictures.map(p=>p.id).slice(0,size/2),second=layout===0?[...symbols].reverse():layout===1?[...symbols.slice(1),symbols[0]]:[...symbols];
  const tiles=layout===2?symbols.flatMap((x,i)=>[x,second[i]]):[...symbols,...second];
- return {size,layout,tiles,open:[],matched:[],peek:false};
+ return {size,layout,tiles,open:[],matched:[],peek:false,theme};
 }
 function matchAction(m,a){
- if(a.type==="matchReset")return {...matchBoard(a.size??m.size,a.layout??m.layout),peek:m.peek};
+ if(a.type==="matchReset")return {...matchBoard(a.size??m.size,a.layout??m.layout,a.theme??m.theme??"nature"),peek:m.peek};
  if(a.type==="matchPeek")return {...m,peek:!m.peek};
  if(a.type==="matchClear")return m.open.length?{...m,open:[]}:m;
  // Return the most recent pair to play without resetting the board or changing reveal preferences.
@@ -58,5 +65,5 @@ function transition(s,a){
  case "access":if(!Object.hasOwn(s.access,a.key)||(a.key==="density"?!["full","simple"].includes(a.value):typeof a.value!=="boolean"))throw Error("Invalid preference");return {...s,access:{...s.access,[a.key]:a.value}};
  default:throw Error("Unknown recreation action");
  }}
-const api={start,transition,stops,views,notes,instruments,photoFrames,matchBoard,matchSymbols};if(typeof module!=="undefined")module.exports=api;else globalThis.recreation=api;
+const api={start,transition,stops,views,notes,instruments,photoFrames,matchBoard,matchSymbols,matchThemes};if(typeof module!=="undefined")module.exports=api;else globalThis.recreation=api;
 })();
