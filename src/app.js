@@ -23,9 +23,10 @@ let grocery=null,customWords=[]; const K=globalThis.workplaceKit; let W=K.world(
  * @returns {HTMLButtonElement[]} Native navigation and activation buttons.
  */
 function manualScanControls(root, announceMissing = true) {
+  const available=b=>{if(!b||b.disabled||b.closest("[hidden]"))return false;for(let p=b.parentElement;p;p=p.parentElement){if(p.matches("details:not([open])")&&!p.querySelector(":scope > summary")?.contains(b))return false;}return true;};
   return [
     button("Next board control", () => {
-      const controls = [...root.querySelectorAll("[data-scan]")].filter(b => !b.disabled && !b.closest("[hidden], details:not([open])"));
+      const controls = [...root.querySelectorAll("[data-scan]")].filter(available);
       const previous = root.querySelector(".scan-target");
       previous?.classList.remove("scan-target");
       const next = practiceUI.nextControl(controls, previous);
@@ -36,7 +37,7 @@ function manualScanControls(root, announceMissing = true) {
     }),
     button("Activate selected control", () => {
       const target = root.querySelector(".scan-target");
-      if (target && !target.disabled && !target.closest("[hidden], details:not([open])")) target.click();
+      if (available(target)) target.click();
       else if (announceMissing) announce("Choose the next board control first.");
     })
   ];
