@@ -5,7 +5,7 @@ test("community festival offers optional quiet play, keyboard selection and free
  await page.setViewportSize({width:320,height:800});await page.emulateMedia({reducedMotion:"reduce"});await page.goto(url);
  await b(page,"Start playing").click();await page.getByText("More fun activities",{exact:true}).click();await b(page,"Community events").click();
  await b(page,"Music in the square").click();await b(page,"Sit in a quiet spot").focus();await b(page,"Sit in a quiet spot").press("Enter");
- await expect(b(page,"Sit in a quiet spot")).toHaveAttribute("aria-pressed","true");await expect(page.getByText("You relaxed away from the band.",{exact:true})).toBeVisible();
+ await expect(b(page,"Sit in a quiet spot")).toHaveAttribute("aria-pressed","true");await expect(b(page,"Sit in a quiet spot")).toBeFocused();await expect(page.getByText("You relaxed away from the band.",{exact:true})).toBeVisible();await expect(b(page,"Hear about this event")).toBeVisible();
  await b(page,"Take a break").click();await b(page,"Resume play").click();await expect(b(page,"Sit in a quiet spot")).toHaveAttribute("aria-pressed","true");
  await b(page,"Garden gathering").click();await b(page,"Watch butterflies").click();await expect(page.getByText("You watched butterflies in the garden.",{exact:true})).toBeVisible();
  await b(page,"Leave event").click();await expect(b(page,"Watch butterflies")).toHaveCount(0);await expect(page.getByText("Town wallet: $20",{exact:true})).toBeVisible();
