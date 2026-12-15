@@ -47,11 +47,12 @@ function controller(synth,Utterance,notify=()=>{},events={}){
    const owner = generation;
    let i = 0;
    active = true;
-   function fail(message) {
+   function fail(message,cancelPending=false) {
      if (owner !== generation) return;
      generation++;
      active = false;
      utterance = null;
+     if(cancelPending){try{synth.cancel();}catch{}}
      events.stop?.();
      notify(message);
    }
@@ -70,7 +71,7 @@ function controller(synth,Utterance,notify=()=>{},events={}){
      }else if(rate!==1)u.rate=rate;
      let settled = false;
      let started = false;
-     function retry() {
+     function retry(timedOut=false) {
        if (settled || owner !== generation) return;
        settled = true;
        if (permitted && !defaultRoute && !started) {
@@ -78,7 +79,7 @@ function controller(synth,Utterance,notify=()=>{},events={}){
          try { synth.cancel(); } catch {}
          next();
        } else {
-         fail("Read-aloud stopped. Try Test recorded voice to distinguish speech synthesis from media output.");
+         fail("Read-aloud stopped. Try Test recorded voice to distinguish speech synthesis from media output.",timedOut===true);
          if(!started&&i===0&&settings.authored===true)events.fallback?.(text,settings);
        }
      }
@@ -93,7 +94,7 @@ function controller(synth,Utterance,notify=()=>{},events={}){
      try {
        // Resume even when a platform incorrectly reports paused=false.
        if(!simple||synth.paused===true)synth.resume?.();
-       events.request?.(retry);
+       events.request?.(()=>retry(true));
        synth.speak(u);
      } catch { retry(); }
    }
@@ -117,7 +118,8 @@ const preferRecordings=document.getElementById("audio-recordings");
 // Phones often expose voices that cannot speak reliably. Prefer exact bundled clips
 // on touch-first devices; users can still change the preference. No remote opt-in.
 if(window.matchMedia?.("(pointer: coarse)").matches)preferRecordings.checked=true;
-document.getElementById("audio-phone").addEventListener("click",()=>{bank.stop();ctl.stop();preferRecordings.checked=true;recorded.play();});
+document.getElementById("audio-phone").addEventListener("click",()=>{bank.stop();ctl.stop(true);preferRecordings.checked=true;recorded.play();});
+document.getElementById("audio-phone-speech").addEventListener("click",()=>{if(!systemOpt.checked){notify("Allow system voice for game narration in Audio settings to test the AccessFlow-style phone voice. This does not change private speech.");systemOpt.focus();systemOpt.scrollIntoView({block:"center"});return;}simpleOpt.checked=true;readAuthored("PracticeWorld phone speech test.");});
 /** Whether the platform currently reports an eligible local English speech voice. */
 function hasLocalSpeech(){try{return !!window.SpeechSynthesisUtterance&&voiceList(window.speechSynthesis?.getVoices()||[]).length>0;}catch{return false;}}
 /** Play a matched authored recording and cancel all other audio routes first. */
@@ -178,8 +180,8 @@ document.getElementById("audio-settings").addEventListener("click",()=>{document
 document.getElementById("audio-draft").addEventListener("click",readDraft);
 document.getElementById("audio-dialogue").addEventListener("click",readDialogue);
 document.getElementById("audio-replay").addEventListener("click",()=>{if(last)say(last.text,last.settings);else readDialogue();});
-document.getElementById("audio-start").addEventListener("click",()=>{auto.checked=true;focusAudio.checked=true;const available=refreshVoices();if(!available.length&&!systemOpt.checked){notify(voiceStatus(available)+" Use Audio settings or the optional system voice below. Test sounds separately.");return;}readAuthored("Welcome to PracticeWorld. You can hear instructions and dialogue. Move to a button to hear its name, then activate it to play. Choose the student town or staff residence. Read screen hears more information. Stop audio stops sound. You can take a break whenever you want.");});
-document.getElementById("audio-check").addEventListener("click",()=>{const voices=refreshVoices();if(voices.length||systemOpt.checked)readAuthored("Audio is available. If you can hear this, your speech voice is working.");else notify(voiceStatus(voices)+" Enable an offline voice or opt in to system narration below.");});
+document.getElementById("audio-start").addEventListener("click",()=>{auto.checked=true;focusAudio.checked=true;const available=systemOpt.checked&&simpleOpt.checked?[]:refreshVoices();if(!available.length&&!systemOpt.checked){notify(voiceStatus(available)+" Use Audio settings or the optional system voice below. Test sounds separately.");return;}readAuthored("Welcome to PracticeWorld. You can hear instructions and dialogue. Move to a button to hear its name, then activate it to play. Choose the student town or staff residence. Read screen hears more information. Stop audio stops sound. You can take a break whenever you want.");});
+document.getElementById("audio-check").addEventListener("click",()=>{const voices=refreshVoices();if(voices.length)say("Audio is available. If you can hear this, your local speech voice is working.");else notify(voiceStatus(voices)+" Enable an offline voice or opt in to system narration below.");});
 simpleOpt.addEventListener("change",()=>{bank.stop();ctl.stop(true);if(simpleOpt.checked&&!systemOpt.checked){simpleOpt.checked=false;notify("Enable Allow system voice for game narration before using simple phone speech.");return;}if(simpleOpt.checked)readAuthored("PracticeWorld phone speech test.");else notify("Simple phone speech disabled.");});
 systemOpt.addEventListener("change",()=>{bank.stop();if(!systemOpt.checked)simpleOpt.checked=false;ctl.setSystemVoice(systemOpt.checked);if(systemOpt.checked)readAuthored("System game narration enabled. Your own typed and AAC messages still require a local voice.");else notify("System narration disabled. Only local voices will be used.");});
 document.getElementById("audio-help").addEventListener("click",()=>say("Audio controls. Read screen reads visible text. Listen to text lets you select a control to hear it without activating it. Turn listen mode off to play. Read my draft speaks your current message. Read focused controls speaks each control as you move to it. Automatic narration reads the current dialogue or instructions. Stop audio stops speech. Choose a speech speed. Replay repeats the last spoken message on this screen. Next control and activate control are manual scanning options."));
