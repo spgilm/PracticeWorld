@@ -104,11 +104,11 @@
         if (!["cat", "dog", "rabbit", null].includes(a.id)) throw Error("Unknown pet");
         return { ...s, pet: a.id, petToy: null, petPose: "rest" };
       case "toy":
-        if (!["ball", "brush", "blanket"].includes(a.id)) throw Error("Unknown toy");
+        if (!["ball", "brush", "blanket", "ribbon", "window", null].includes(a.id)) throw Error("Unknown toy");
         return !s.pet ? s : { ...s, petToy: a.id };
       case "interact":
         return !s.pet || !s.petToy ? s : {
-          ...s, petPose: { ball: "play", brush: "brush", blanket: "rest" }[s.petToy], petToy: null
+          ...s, petPose: { ball: "play", brush: "brush", blanket: "rest", ribbon: "chase", window: "watch" }[s.petToy], petToy: null
         };
       default:
         throw Error("Unknown play action");
