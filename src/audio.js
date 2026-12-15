@@ -72,7 +72,7 @@ function controller(synth,Utterance,notify=()=>{},events={}){
      let settled = false;
      let started = false;
      function retry(timedOut=false) {
-       if (settled || owner !== generation) return;
+       if (settled || owner !== generation || (timedOut===true&&started)) return;
        settled = true;
        if (permitted && !defaultRoute && !started) {
          defaultRoute = true;
