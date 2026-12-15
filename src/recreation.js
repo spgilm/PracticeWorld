@@ -25,7 +25,8 @@ function matchAction(m,a){
  return {...m,open};
 }
 const instruments=Object.freeze({keys:Object.freeze({label:"Soft keys",wave:"sine",gain:.065,spacing:.24,duration:.20}),flute:Object.freeze({label:"Warm flute",wave:"sine",gain:.045,spacing:.30,duration:.26}),bell:Object.freeze({label:"Bright chime",wave:"triangle",gain:.035,spacing:.32,duration:.28})});
-function start(){return {destination:null,stop:0,riding:false,golf:0,cast:false,fish:[],catchCount:0,music:[],instrument:"keys",matching:matchBoard(),accessory:"none",photos:[],art:[],access:{motion:true,density:"full",help:true,contrast:false}};}
+const photoFrames=Object.freeze({plain:"Simple frame",sky:"Sky frame",leaf:"Leaf frame"});
+function start(){return {destination:null,stop:0,riding:false,golf:0,cast:false,fish:[],catchCount:0,music:[],instrument:"keys",matching:matchBoard(),accessory:"none",photos:[],photoView:"Town square",photoFrame:"plain",photoFrames:{},art:[],access:{motion:true,density:"full",help:true,contrast:false}};}
 function transition(s,a){
  switch(a.type){
  case "matchReset":case "matchPeek":case "matchClear":case "matchTile":return {...s,matching:matchAction(s.matching,a)};
@@ -45,12 +46,14 @@ function transition(s,a){
  case "reverseMusic":return s.music.length>1?{...s,music:[...s.music].reverse()}:s;
  case "clearMusic":return {...s,music:[]};
  case "accessory":if(!["none","hat","scarf","bag","headphones"].includes(a.id))throw Error("Unknown accessory");return {...s,accessory:a.id};
- case "photo":if(!views.includes(a.id))throw Error("Unknown view");return s.photos.includes(a.id)?s:{...s,photos:[...s.photos,a.id]};
- case "removePhoto":return {...s,photos:s.photos.filter(p=>p!==a.id)};
+ case "previewPhoto":if(!views.includes(a.id))throw Error("Unknown view");return s.photoView===a.id?s:{...s,photoView:a.id};
+ case "framePhoto":if(!Object.hasOwn(photoFrames,a.id))throw Error("Unknown photo frame");return s.photoFrame===a.id?s:{...s,photoFrame:a.id};
+ case "photo":if(!views.includes(a.id))throw Error("Unknown view");return s.photos.includes(a.id)?s:{...s,photos:[...s.photos,a.id],photoFrames:{...s.photoFrames,[a.id]:s.photoView===a.id?s.photoFrame:"plain"}};
+ case "removePhoto":{const frames={...s.photoFrames};delete frames[a.id];return {...s,photos:s.photos.filter(p=>p!==a.id),photoFrames:frames};}
  case "saveArt":if(!Array.isArray(a.tiles)||a.tiles.length!==12||a.tiles.some(c=>!["cream",...colors].includes(c)))throw Error("Invalid painting");return {...s,art:[...s.art.slice(-7),[...a.tiles]]};
  case "removeArt":if(!Number.isInteger(a.index)||a.index<0||a.index>=s.art.length)return s;return {...s,art:s.art.filter((_,i)=>i!==a.index)};
  case "access":if(!Object.hasOwn(s.access,a.key)||(a.key==="density"?!["full","simple"].includes(a.value):typeof a.value!=="boolean"))throw Error("Invalid preference");return {...s,access:{...s.access,[a.key]:a.value}};
  default:throw Error("Unknown recreation action");
  }}
-const api={start,transition,stops,views,notes,instruments,matchBoard,matchSymbols};if(typeof module!=="undefined")module.exports=api;else globalThis.recreation=api;
+const api={start,transition,stops,views,notes,instruments,photoFrames,matchBoard,matchSymbols};if(typeof module!=="undefined")module.exports=api;else globalThis.recreation=api;
 })();
