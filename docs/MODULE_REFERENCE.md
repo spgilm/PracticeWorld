@@ -58,7 +58,7 @@ Every production source file is listed below by ownership. Domain and UI contrac
 - [ui-avatar.js](../src/ui-avatar.js) — Draft editor, preview, category choices, apply/cancel and optional remember/forget.
 - [personal-world.js](../src/personal-world.js) — Shared wallet, order history, decorations, six placement zones, garden, bowling, pet, souvenirs and memories.
 - [town-leisure.js](../src/town-leisure.js) — Earlier café/store/picnic/furnishing selection, held item, review, dining and guidance.
-- [recreation.js](../src/recreation.js) — Bus, golf, fishing, melody, photos, art gallery, accessories and access preferences.
+- [recreation.js](../src/recreation.js) — Bus, golf, fishing, melody drafts and bounded saved compositions, playback pace, photos, art gallery, accessories and access preferences.
 - [ui-recreation.js](../src/ui-recreation.js) — Room dispatch, bus navigation, local note scheduling and cancellation, hints and preference controls.
 - [cafe-play.js](../src/cafe-play.js) — Free snack layers, optional drinks, independent bounded serving history.
 - [ui-cafe-play.js](../src/ui-cafe-play.js) — Interactive ingredient and drink art, plate, serving collection and plant graphics.
@@ -76,7 +76,7 @@ Every production source file is listed below by ownership. Domain and UI contrac
 
 - [ui-adventure.js](../src/ui-adventure.js) — current authored adventure step, response selection, optional feedback and pause/exit; reads shell adventure state.
 - [ui-leisure.js](../src/ui-leisure.js) — cached venue entry, object selection and placement, purchase review, shared-wallet debit and optional dining.
-- [ui-personal.js](../src/ui-personal.js) — apartment, garden, bowling, creative studio, pet lounge, events and memories; shared personal state and optional visual effects.
+- [ui-personal.js](../src/ui-personal.js) — Apartment, garden, bowling, creative studio, pet lounge, events and memories; shared personal state, gallery navigation and optional visual effects.
 - [ui-aac.js](../src/ui-aac.js) — Persistent communication panel, vocabulary categories and word controls, session draft actions, local speech and focus restoration.
 
 ## Generated recordings
