@@ -149,7 +149,11 @@ function renderPersonalLaundry(scene, add, act) {
  const action = (type, id) => act("laundry", null, {action: {type, id}});
  const status = el("p", state.notice, "reply");
  status.setAttribute("role", "status");
- scene.append(status);
+ scene.append(laundryRoomIllustration(state.stage), status);
+ const hint = el("p", "", "optional-guidance");
+ hint.setAttribute("role", "status");
+ add("Show laundry hint", () => { hint.textContent = laundryHint(state); });
+ scene.append(hint);
  const tile = (label, type, id, symbol, pressed) => {
   const control = add(label, () => action(type, id), pressed);
   control.classList.add("world-tile", "tone-mint");
@@ -182,4 +186,30 @@ function renderPersonalLaundry(scene, add, act) {
  }
  scene.append(el("p", "Folded garments: " + state.folded.length), el("p", "Fictional practice only. Follow real garment and appliance instructions outside this activity."));
  add("Return to apartment", () => openPersonal("apartment"));
+}
+
+/** Describe the next available step without changing the practice basket. */
+function laundryHint(state) {
+  if (state.stage === "sort") {
+    if (state.held) {
+      const garment = personalWorld.laundryItems.find(item => item[0] === state.held);
+      return "Match the selected garment to " + garment[3] + ".";
+    }
+    return state.basket.length ? "Choose a garment and read its practice care label." : "Choose a sorted load.";
+  }
+  if (state.stage === "wash") return "Choose the " + state.group + " setting.";
+  if (state.stage === "dry") return "Choose to dry the simulated load.";
+  if (state.stage === "fold") return "Fold each garment in the current load.";
+  return "Start another basket or return to your apartment.";
+}
+
+/** Decorative room art; native controls provide every available interaction. */
+function laundryRoomIllustration(stage) {
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  svg.setAttribute("viewBox", "0 0 320 150");
+  svg.setAttribute("width", "100%");
+  svg.setAttribute("aria-hidden", "true");
+  const active = stage === "wash" || stage === "dry";
+  svg.innerHTML = '<rect width="320" height="150" rx="12" fill="#e4f2fa"/><path d="M0 115H320V150H0Z" fill="#d7c5a9"/><rect x="115" y="22" width="90" height="112" rx="8" fill="#fff" stroke="#284567" stroke-width="3"/><circle cx="160" cy="85" r="32" fill="' + (active ? '#90cfe8' : '#cbdce6') + '" stroke="#284567" stroke-width="4"/><circle cx="185" cy="38" r="6" fill="#458b78"/><path d="M20 85H92L83 132H29Z" fill="#efbf75" stroke="#795b39" stroke-width="3"/><path d="M35 92V124M50 92V124M65 92V124M80 92V124" stroke="#795b39" stroke-width="2"/><rect x="225" y="94" width="75" height="12" rx="4" fill="#a5c5df"/><rect x="230" y="81" width="65" height="12" rx="4" fill="#d7b5e7"/><rect x="235" y="68" width="55" height="12" rx="4" fill="#9ed6b5"/>';
+  return svg;
 }
