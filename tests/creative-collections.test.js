@@ -105,3 +105,43 @@ test("music pace is optional and independent of saved compositions", () => {
   assert.equal(recreation.start().musicPace, "standard");
   assert.throws(() => act(saved, "musicPace", {id: "__proto__"}), /Unknown music pace/);
 });
+
+test("gentle playback schedules the same notes farther apart without changing the default", () => {
+  const fs = require("node:fs");
+  const path = require("node:path");
+  const vm = require("node:vm");
+  const scheduled = [];
+  class AudioContext {
+    constructor() {
+      this.currentTime = 10;
+      this.state = "running";
+      this.destination = {};
+    }
+    createOscillator() {
+      return {
+        frequency: {},
+        connect(gain) { return gain; },
+        start(time) { scheduled.push(time); },
+        stop() {},
+        disconnect() {}
+      };
+    }
+    createGain() {
+      return {
+        gain: {setValueAtTime() {}, exponentialRampToValueAtTime() {}},
+        connect() {},
+        disconnect() {}
+      };
+    }
+  }
+  const context = vm.createContext({
+    window: {AudioContext},
+    announce: () => assert.fail("Unexpected audio error")
+  });
+  vm.runInContext(fs.readFileSync(path.join(__dirname, "../src/ui-recreation.js"), "utf8"), context);
+  context.playRecreationNotes(["C", "E", "G"], recreation.musicPaces.gentle);
+  assert.deepEqual(scheduled, [10, 10.4, 10.8]);
+  scheduled.length = 0;
+  context.playRecreationNotes(["C", "E", "G"]);
+  assert.deepEqual(scheduled, [10, 10.24, 10.48]);
+});
