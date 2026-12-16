@@ -1,0 +1,26 @@
+"use strict";
+const {test,expect}=require("@playwright/test");
+test("keyboard player retains access to packed belongings and can linger at the park",async({page})=>{
+ await page.setViewportSize({width:390,height:844});
+ await page.emulateMedia({reducedMotion:"reduce"});
+ await page.goto("http://127.0.0.1:8000/");
+ const key=async label=>{const b=page.getByRole("button",{name:label,exact:true});await b.focus();await b.press("Enter");};
+ await key("Start playing");await page.getByText("Try another story",{exact:true}).click();await key("My day in town");
+ const book=page.getByRole("button",{name:"Pack a book",exact:true});
+ await expect(book.locator("[aria-hidden=true]")).toHaveCount(1);
+ for(const label of ["Pack a book","Walk into town","Visit the café","Review a sandwich order","Pay 3 pretend dollars","Save my sandwich for the park","Visit the park","Enjoy time on my own"])await key(label);
+ await expect(page.getByRole("button",{name:"Read my book",exact:true})).toBeVisible();
+ await expect(page.getByRole("button",{name:"Eat my sandwich",exact:true})).toBeVisible();
+ await key("More park choices");await expect(page.getByRole("button",{name:"Watch the birds",exact:true})).toBeVisible();
+ await expect(page.getByRole("button",{name:"Go home",exact:true})).toBeVisible();
+ await key("Go back one choice");await key("Read my book");
+ await expect(page.getByText(/Food bought: Sandwich/)).toBeVisible();
+ await key("Enjoy the view");await expect(page.locator("#screen-title")).toHaveText("A view of the park");
+ await expect(page.getByRole("button",{name:"Play this day again",exact:true})).toHaveCount(0);
+ await expect(page.locator("#screen-title")).toBeFocused();
+ await key("Take a break");await key("Resume adventure");
+ await expect(page.locator("#screen-title")).toHaveText("A view of the park");
+ await expect(page.locator("#screen .mode-art")).toBeVisible();
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+ await key("Head home now");await expect(page.getByRole("button",{name:"Play this day again",exact:true})).toBeVisible();
+});

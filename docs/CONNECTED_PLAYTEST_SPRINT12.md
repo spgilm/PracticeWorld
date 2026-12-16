@@ -1,0 +1,10 @@
+# Sprint 12 — connected restaurant outing
+
+## Verified baseline
+Feature revision 3f5f8d396ba28c2a009b5e848a4f5b90da685ac9, CI 49673382643 and 49673461330: source unit/browser/WebKit passed. Latest baseline logs: 1,398 unit, zero failures/skips; 217 Chromium, 63 WebKit; 197 recorded clips audited. Feature live comparison differs from production because feature branch not deployed. Working production audio revision 4e36516 unchanged.
+
+## Collaborative review
+Ten divisions of 50 simulated specialist perspectives, not actual independent workers: gameplay integrated a restaurant outing; independent living selected travel, ordering and bill skills; accessibility kept native controls and AAC lifecycle; cognitive usability limited scenes to three primary choices; visual design reused scene artwork and added soup art; world design linked apartment, bus, restaurant and quiet spot; audio retained explicit authored narration; engineering used existing reversible journey engine; QA enumerated every route; privacy/autonomy kept all choices fictional, optional and without score, timer or personal data.
+
+## Implemented and measured
+Restaurant-day: 15 scenes, optional bus help, quiet seating, sandwich or soup, asking about ingredients, explicit bill review, help with payment, cancellation, takeaway, and return home. Existing pretend wallet is journey-local; no real purchase, medical advice or actual dietary guarantee. 402 terminal paths (192 paid, 210 no purchase); 857 forward/undo edges, 858 pause/resume checks, all scene IDs resolved in actual visual module, at most 3 primary choices and 12 transitions. All 15 nodes reachable. New SVG soup and sandwich choices; read-only meal inventory; existing AAC, pause, leave, undo, authored narration. Three unit tests and a 320px keyboard/axe browser regression added; latest CI 49701473786 in progress at inspection. No new production deployment, paid resources or recording changes. Real participant usability and physical phone audibility still require user testing. Restaurant scenario models prepayment, not all restaurant service models.

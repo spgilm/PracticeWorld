@@ -1558,3 +1558,42 @@ nav[aria-label="Practice modes"] #shared-aac-toggle{background:#c7e9ff}nav[aria-
 .pet-play-scene>.recreation-art{margin:auto}.pet-held-item{font-size:2.5rem;line-height:1.3}
 .high-contrast-play .market-container,.high-contrast-play .market-wallet,.high-contrast-play .picnic-mat,.high-contrast-play .pet-play-scene{background:#fff;color:#000;border-color:#000;box-shadow:none}
 @media(max-width:600px){.market-object-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.market-object-grid .world-tile{min-height:94px;padding:5px}.market-play .cafe-play-welcome>.recreation-art{width:65px}.market-container{padding:8px}}
+
+/* Connected journey objects: compact, nonanimated, native controls. */
+.journey-object-art{display:inline-block;width:64px;height:48px;max-width:100%;flex-shrink:0;vertical-align:middle;pointer-events:none}
+.journey-belongings>button{display:flex;align-items:center;gap:10px;width:100%;min-height:64px;text-align:left}
+.journey-bag-contents:not([hidden]){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(130px,100%),1fr));gap:8px;padding:8px 0}
+.journey-bag-contents[hidden]{display:none}
+.journey-object{display:flex;align-items:center;gap:8px;min-width:0;overflow-wrap:anywhere;border:1px solid currentColor;border-radius:10px;padding:6px}
+.journey-object .journey-object-art{width:48px;height:36px}
+.choice-response .journey-object-art{margin-inline-end:8px}
+@media(max-width:360px){.choice-response .journey-object-art{width:44px;height:33px}}
+
+/* Creative story: an untimed, responsive canvas with a plain-language description. */
+.journey-art-preview{margin:0;min-width:0;padding:8px;border:1px solid currentColor;border-radius:14px}
+.journey-canvas{display:block;width:100%;max-width:540px;height:auto;margin-inline:auto;border-radius:10px;pointer-events:none}
+.journey-art-preview figcaption{padding-top:8px;text-align:center;overflow-wrap:anywhere}
+
+/* Music studio: fixed, named note tiles; color is decorative and never the only cue. */
+.melody-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(84px,1fr));gap:8px;margin:10px 0}
+button.melody-key,button.melody-note{min-height:58px;overflow-wrap:anywhere;border:2px solid #344d65;color:#19344b;background:#e3f0fa}
+button.note-C{background:#f8e1ae}button.note-D{background:#f0d5e5}button.note-E{background:#d2ebd4}button.note-G{background:#d6e7fc}button.note-A{background:#e1d8f9}
+.high-contrast-play button.melody-key,.high-contrast-play button.melody-note{background:white!important;color:black!important;border-color:black!important}
+
+/* Untimed picture matching: readable labels, large buttons, visible focus and optional reveal. */
+.match-board{display:grid;grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:10px;max-width:600px;margin:12px auto}
+button.match-tile{min-height:90px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:#e4edf8;color:#233e59;border:2px solid #476680;border-radius:12px;white-space:normal;overflow-wrap:anywhere}
+button.match-tile[data-revealed="true"]{background:#fff0d5}button.match-tile[data-matched="true"]{background:#d8efda;border-style:double;opacity:1}button.match-tile:disabled{opacity:1} .match-symbol{font-size:2rem;line-height:1.2}.match-label{font-size:.95rem}.match-status{min-height:2.6em}
+.high-contrast-play button.match-tile{background:white!important;color:black!important;border-color:black!important}.high-contrast-play button.match-tile[data-matched="true"]{border:4px double black!important}
+
+/* Companion space customization: static, distinct palettes without sensory effects. */
+.companion-space{border-radius:14px;padding:10px;border:1px solid currentColor}.companion-sage{background:#e1efd9;color:#25452b}.companion-ocean{background:#dceff7;color:#24495b}.companion-sand{background:#f5e8d4;color:#58422b}.high-contrast-play .companion-space{background:#fff!important;color:#000!important}
+
+/* Fictional photography: a readable, static preview; decorative frames have text names. */
+.photo-preview{margin:0 auto 12px;max-width:480px;text-align:center;min-width:0}.photo-preview figcaption{padding:8px;overflow-wrap:anywhere}.photo-frame-plain,.photo-frame-sky,.photo-frame-leaf{border:5px solid #a7a7a7;border-radius:12px;padding:6px}.photo-frame-sky{border-color:#5c94bc}.photo-frame-leaf{border-color:#58866b}.high-contrast-play .photo-frame-sky,.high-contrast-play .photo-frame-leaf,.high-contrast-play .photo-frame-plain{border-color:currentColor}
+
+/* Festival activities: optional calm illustrated response; no flashing or animation. */
+.festival-moment-art{display:grid;place-items:center;min-height:100px;font-size:3.5rem;background:#f0e9d9;border:2px solid #776a55;border-radius:16px;margin:10px 0}.festival-choice-symbol{display:inline-block;font-size:1.5rem;margin-inline-end:.45em}.high-contrast-play .festival-moment-art{background:white;color:black;border-color:black}
+
+/* Companion resting places: named, static previews and native accessible choices. */
+.companion-nook{margin-block:12px;padding:12px;border:1px solid currentColor;border-radius:14px;max-width:100%;min-width:0}.companion-nook-preview{display:flex;align-items:center;justify-content:center;gap:12px;min-height:64px;flex-wrap:wrap;text-align:center}.companion-nook-preview span:first-child{font-size:2rem}.companion-nook button{min-height:48px;overflow-wrap:anywhere}.companion-nook button[aria-pressed=true]{outline:2px solid currentColor;outline-offset:-4px}

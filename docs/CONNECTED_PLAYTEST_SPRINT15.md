@@ -1,0 +1,10 @@
+# Sprint 15 — illustrated town bus
+
+## Baseline verification
+Requested revision accc6d35ec97629ce54964b27740efcdfe4dff33 verified. CI 49703941179 passed unit, Chromium and WebKit; CI 49703996465 unit passed, browser jobs in progress at inspection. Feature live-observation mismatch remains expected while main is deployed. Production audio unchanged. PR #1 was mergeable with main 4e36516 at start.
+
+## Integrated ten-division review
+500 allocated simulated specialist perspectives, not independently running employees or participant studies. Gameplay: deliberate transit; independent living: recognizing signs and destination; accessibility: native keyboard controls and focus restoration; cognitive usability: current and next stop text, optional route disclosure; visual design: familiar destination symbols; world integration: direct learner hub access and existing garden/fishing/studio destinations; audio: explicit authored route guidance; engineering: pure route projection, no travel mechanic change; QA: exhaustive route simulation and mobile keyboard/axe coverage; privacy/autonomy: fictional location only, no GPS, tracking, automatic movement or compulsory trip.
+
+## Implementation and evidence
+Four authored stop signs, read-only route projection, current/next/destination/arrival status, optional spoken summary and route-sign disclosure. Disclosure and enabled control focus restored after transit redraw. Added direct Town bus learner tile; preserves existing full-town entry and connected activities. Actual domain simulation passed 16 origin/destination combinations, 24 intermediate travel steps and 24 voluntary exit checks. Two unit tests and one 320px reduced-motion keyboard/axe browser test committed. Latest functional revision bf7b283117b64d22c11f7d87ebc9ee14dc8c4fdb, CI 49704351293 queued at inspection. New browser evidence pending. No additional paid resources or production deployment. All 197 recordings unchanged; actual participant and handset testing not performed.
