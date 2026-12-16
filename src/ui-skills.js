@@ -298,23 +298,217 @@ function renderHands(p,kind,s){
  p.append(box);
 }
 /** Render the optional helper dialogue; draft text remains in session memory. */
-function renderSkillHelper(p,kind,s){
- const d=H.definition(kind,s.id),section=el("section",undefined,"skill-helper");section.setAttribute("aria-label","Activity conversation");
- if(!helper){const b=button("Talk with "+d.person,()=>{clearSkillHelper();helper=H.conversation(kind,s.id);render();focusTitle();if(document.getElementById("audio-auto").checked)practiceAudio.readAuthored(helper.reply,{character:helper.person,tone:characterKit.tone(helper)});},"primary");V.decorate(b,"💬");b.classList.add("avatar-partner-launch");b.prepend(characterIllustration(d.person,"listening"));section.append(b);p.append(section);return;}
- const scene=el("div",undefined,"life-scene avatar-conversation");
- const replay=()=>practiceAudio.readAuthored(helper.reply,{character:helper.person,tone:characterKit.tone(helper)});
- const art=characterStage(d.person,helper.pose||"listening",kind==="kitchen"?"kitchen":s.id,replay);
- const talk=el("div",undefined,"skill-dialog");talk.dataset.speechTone=characterKit.tone(helper);talk.append(el("h3",d.person),el("p",helper.reply,"skill-helper-reply"));const hear=button("Hear activity partner",replay);hear.dataset.explicitAudio="true";V.decorate(hear,"🔊");talk.append(hear);
- if(dialogueBank.lookup(helper.reply,{authored:true,character:helper.person})){const b=button("Play recorded dialogue",()=>practiceAudio.readRecording(helper.reply,{character:helper.person,tone:characterKit.tone(helper)}),"recorded-dialogue-control");b.dataset.explicitAudio="true";talk.append(b);}
- scene.append(art,talk);section.append(scene,button("Close activity conversation",()=>{clearSkillHelper();render();focusTitle();}));
- function send(value,method,preserveDraft=false){try{helper=H.reply(helper,s,value,method);if(!preserveDraft){helperTokens=[];helperText="";}render();focusTitle();announce(helper.reply);if(!helper.paused&&document.getElementById("audio-auto").checked)practiceAudio.readAuthored(helper.reply,{character:helper.person,tone:characterKit.tone(helper)});}catch(e){announce(e.message);}}
- if(helper.paused){section.append(button("Resume activity conversation",()=>{helper=H.resume(helper);render();focusTitle();}));p.append(section);return;}
- const modes=el("div",undefined,"actions communication-modes");for(const [id,label] of [["choice","Choose an activity reply"],["text","Write an activity reply"],["aac","Build an activity AAC sentence"]]){const b=button(label,()=>{helperMethod=id;render();focusTitle();});V.decorate(b,V.icon(id));b.setAttribute("aria-pressed",String(helperMethod===id));modes.append(b);}section.append(modes,characterRepairControls(value=>send(value,"text",true),()=>practiceAudio.readAuthored(helper.reply,{character:helper.person,tone:"clear"})));
- if(helperMethod==="choice"){H.choices.forEach((choice,i)=>{const row=el("div",undefined,"spoken-choice"),hear=button("Hear activity choice "+(i+1),()=>practiceAudio.readAuthored(choice),"choice-audio");hear.setAttribute("aria-label","Hear activity choice "+(i+1));hear.textContent="🔊";hear.dataset.explicitAudio="true";row.append(hear,button(choice,()=>send(choice,"choice")));section.append(row);});}
- if(helperMethod==="text"){const label=el("label","Activity reply");label.htmlFor="skill-text";const input=el("textarea");input.id="skill-text";input.maxLength=600;input.value=helperText;const submit=button("Send activity reply",()=>send(helperText,"text"),"primary");submit.disabled=!helperText.trim();input.addEventListener("input",()=>{helperText=input.value;submit.disabled=!helperText.trim();});section.append(label,input,submit);}
- if(helperMethod==="aac"){const groups=el("div",undefined,"actions");for(const [id,label] of [["all","All activity words"],["context","Activity words"],["repair","Activity communication repair"],["custom","My activity words"]]){const b=button(label,()=>{helperGroup=id;render();focusTitle();});b.setAttribute("aria-pressed",String(helperGroup===id));groups.append(b);}section.append(groups);
- const message=el("p",helperTokens.join(" ")||"Your message is empty.","message");message.setAttribute("aria-live","polite");section.append(message);const board=el("div",undefined,"board symbol-board"),submit=button("Communicate activity AAC sentence",()=>send(helperTokens.join(" "),"aac"),"primary"),speak=button("Speak activity sentence",()=>practiceAudio.readText(helperTokens.join(" "))),undo=button("Undo activity word",()=>{helperTokens=helperTokens.slice(0,-1);sync();}),clear=button("Clear activity sentence",()=>{helperTokens=[];sync();});speak.dataset.explicitAudio="true";
- function sync(){message.textContent=helperTokens.join(" ")||"Your message is empty.";practiceUI.syncMessage(helperTokens,helperTokens.join(" "),{undo,send:submit,speak});}
- for(const [word,symbol] of helperGroup==="context"?H.vocabulary(kind,s.id,s):helperGroup==="repair"?characterKit.vocabulary():A.board(helperGroup,helperWords)){const b=button(word,()=>{if(helperTokens.length<24){helperTokens=[...helperTokens,word];sync();}});const item=d.items.find(i=>i.label===word),icon=item&&I.ids.includes(item.art)?I.art(item.art):el("span",symbol,"board-symbol");icon.setAttribute("aria-hidden","true");b.prepend(icon);b.dataset.scan="true";board.append(b);}for(const b of [undo,clear,speak,submit])b.dataset.scan="true";section.append(board,undo,clear,speak,submit);const scan=el("div",undefined,"actions");scan.append(...manualScanControls(section));section.append(el("h4","Manual activity board scanning"),scan);sync();const label=el("label","Add activity word");label.htmlFor="skill-word";const input=el("input");input.id="skill-word";input.maxLength=40;section.append(label,input,button("Add activity word",()=>{try{helperWords=A.addCustom(helperWords,input.value);render();focusTitle();}catch(e){announce(e.message);}}));}
- p.append(section);
+function renderSkillHelper(p, kind, s) {
+  const definition = H.definition(kind, s.id);
+  const section = el("section", undefined, "skill-helper");
+  section.setAttribute("aria-label", "Activity conversation");
+
+  if (!helper) {
+    const launch = button("Talk with " + definition.person, () => {
+      clearSkillHelper();
+      helper = H.conversation(kind, s.id);
+      render();
+      focusTitle();
+      if (document.getElementById("audio-auto").checked) readSkillPartner();
+    }, "primary");
+    V.decorate(launch, "💬");
+    launch.classList.add("avatar-partner-launch");
+    launch.prepend(characterIllustration(definition.person, "listening"));
+    section.append(launch);
+    p.append(section);
+    return;
+  }
+
+  renderSkillPartner(section, definition, kind, s);
+  section.append(button("Close activity conversation", () => {
+    clearSkillHelper();
+    render();
+    focusTitle();
+  }));
+
+  if (helper.paused) {
+    section.append(button("Resume activity conversation", () => {
+      helper = H.resume(helper);
+      render();
+      focusTitle();
+    }));
+    p.append(section);
+    return;
+  }
+
+  const send = (value, method, preserveDraft = false) =>
+    sendSkillHelperReply(s, value, method, preserveDraft);
+  renderSkillReplyModes(section, send);
+  if (helperMethod === "choice") renderSkillChoiceReplies(section, send);
+  if (helperMethod === "text") renderSkillTextReply(section, send);
+  if (helperMethod === "aac") renderSkillAACReply(section, definition, kind, s, send);
+  p.append(section);
+}
+
+/** Speak the authored partner reply, never the participant's draft. */
+function readSkillPartner() {
+  practiceAudio.readAuthored(helper.reply, {
+    character: helper.person, tone: characterKit.tone(helper)
+  });
+}
+
+function renderSkillPartner(section, definition, kind, state) {
+  const scene = el("div", undefined, "life-scene avatar-conversation");
+  const art = characterStage(definition.person, helper.pose || "listening",
+    kind === "kitchen" ? "kitchen" : state.id, readSkillPartner);
+  const talk = el("div", undefined, "skill-dialog");
+  talk.dataset.speechTone = characterKit.tone(helper);
+  talk.append(el("h3", definition.person), el("p", helper.reply, "skill-helper-reply"));
+  const hear = button("Hear activity partner", readSkillPartner);
+  hear.dataset.explicitAudio = "true";
+  V.decorate(hear, "🔊");
+  talk.append(hear);
+
+  if (dialogueBank.lookup(helper.reply, {authored: true, character: helper.person})) {
+    const recorded = button("Play recorded dialogue", () => {
+      practiceAudio.readRecording(helper.reply, {character: helper.person, tone: characterKit.tone(helper)});
+    }, "recorded-dialogue-control");
+    recorded.dataset.explicitAudio = "true";
+    talk.append(recorded);
+  }
+  scene.append(art, talk);
+  section.append(scene);
+}
+
+/** Submit a transient reply. Repair actions may retain the unsubmitted draft. */
+function sendSkillHelperReply(state, value, method, preserveDraft) {
+  try {
+    helper = H.reply(helper, state, value, method);
+    if (!preserveDraft) {
+      helperTokens = [];
+      helperText = "";
+    }
+    render();
+    focusTitle();
+    announce(helper.reply);
+    if (!helper.paused && document.getElementById("audio-auto").checked) readSkillPartner();
+  } catch (error) {
+    announce(error.message);
+  }
+}
+
+function renderSkillReplyModes(section, send) {
+  const modes = el("div", undefined, "actions communication-modes");
+  for (const [id, label] of [["choice", "Choose an activity reply"], ["text", "Write an activity reply"], ["aac", "Build an activity AAC sentence"]]) {
+    const control = button(label, () => {
+      helperMethod = id;
+      render();
+      focusTitle();
+    });
+    V.decorate(control, V.icon(id));
+    control.setAttribute("aria-pressed", String(helperMethod === id));
+    modes.append(control);
+  }
+  section.append(modes, characterRepairControls(
+    value => send(value, "text", true),
+    () => practiceAudio.readAuthored(helper.reply, {character: helper.person, tone: "clear"})
+  ));
+}
+
+function renderSkillChoiceReplies(section, send) {
+  H.choices.forEach((choice, index) => {
+    const row = el("div", undefined, "spoken-choice");
+    const label = "Hear activity choice " + (index + 1);
+    const hear = button(label, () => practiceAudio.readAuthored(choice), "choice-audio");
+    hear.setAttribute("aria-label", label);
+    hear.textContent = "🔊";
+    hear.dataset.explicitAudio = "true";
+    row.append(hear, button(choice, () => send(choice, "choice")));
+    section.append(row);
+  });
+}
+
+function renderSkillTextReply(section, send) {
+  const label = el("label", "Activity reply");
+  label.htmlFor = "skill-text";
+  const input = el("textarea");
+  input.id = "skill-text";
+  input.maxLength = 600;
+  input.value = helperText;
+  const submit = button("Send activity reply", () => send(helperText, "text"), "primary");
+  submit.disabled = !helperText.trim();
+  input.addEventListener("input", () => {
+    helperText = input.value;
+    submit.disabled = !helperText.trim();
+  });
+  section.append(label, input, submit);
+}
+
+/** Compose an optional AAC reply; explicit playback uses the private text route. */
+function renderSkillAACReply(section, definition, kind, state, send) {
+  const groups = el("div", undefined, "actions");
+  for (const [id, label] of [["all", "All activity words"], ["context", "Activity words"], ["repair", "Activity communication repair"], ["custom", "My activity words"]]) {
+    const control = button(label, () => {
+      helperGroup = id;
+      render();
+      focusTitle();
+    });
+    control.setAttribute("aria-pressed", String(helperGroup === id));
+    groups.append(control);
+  }
+  section.append(groups);
+
+  const message = el("p", helperTokens.join(" ") || "Your message is empty.", "message");
+  message.setAttribute("aria-live", "polite");
+  section.append(message);
+  const board = el("div", undefined, "board symbol-board");
+  const submit = button("Communicate activity AAC sentence", () => send(helperTokens.join(" "), "aac"), "primary");
+  const speak = button("Speak activity sentence", () => practiceAudio.readText(helperTokens.join(" ")));
+  const undo = button("Undo activity word", () => {
+    helperTokens = helperTokens.slice(0, -1);
+    sync();
+  });
+  const clear = button("Clear activity sentence", () => {
+    helperTokens = [];
+    sync();
+  });
+  speak.dataset.explicitAudio = "true";
+
+  function sync() {
+    message.textContent = helperTokens.join(" ") || "Your message is empty.";
+    practiceUI.syncMessage(helperTokens, helperTokens.join(" "), {undo, send: submit, speak});
+  }
+
+  const vocabulary = helperGroup === "context" ? H.vocabulary(kind, state.id, state)
+    : helperGroup === "repair" ? characterKit.vocabulary() : A.board(helperGroup, helperWords);
+  for (const [word, symbol] of vocabulary) {
+    const control = button(word, () => {
+      if (helperTokens.length < 24) {
+        helperTokens = [...helperTokens, word];
+        sync();
+      }
+    });
+    const item = definition.items.find(item => item.label === word);
+    const icon = item && I.ids.includes(item.art) ? I.art(item.art) : el("span", symbol, "board-symbol");
+    icon.setAttribute("aria-hidden", "true");
+    control.prepend(icon);
+    control.dataset.scan = "true";
+    board.append(control);
+  }
+  for (const control of [undo, clear, speak, submit]) control.dataset.scan = "true";
+  section.append(board, undo, clear, speak, submit);
+  const scan = el("div", undefined, "actions");
+  scan.append(...manualScanControls(section));
+  section.append(el("h4", "Manual activity board scanning"), scan);
+  sync();
+
+  const label = el("label", "Add activity word");
+  label.htmlFor = "skill-word";
+  const input = el("input");
+  input.id = "skill-word";
+  input.maxLength = 40;
+  section.append(label, input, button("Add activity word", () => {
+    try {
+      helperWords = A.addCustom(helperWords, input.value);
+      render();
+      focusTitle();
+    } catch (error) {
+      announce(error.message);
+    }
+  }));
 }
