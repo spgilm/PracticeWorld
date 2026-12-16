@@ -37,7 +37,7 @@ function openConnectedJourney(id){
 }
 // Authored pictograms are decorative; visible labels remain the accessible names.
 function journeyChoiceSymbol(label){
- const symbols={"Pack a snack":"🍎","Pack a book":"📖","Go without a bag":"🎒","Take the bus":"🚌","Walk into town":"👣","Visit the café":"☕","Visit the library":"📚","Relax at the park":"🌳","Review a sandwich order":"🥪","Pay 3 pretend dollars":"🪙","Eat my sandwich":"🥪","Eat my packed snack":"🍎","Read my book":"📖","Read my own book":"📖","Read a library book":"📚","Watch the birds":"🐦","Enjoy the view":"🌳","More park choices":"⋯","Paint a landscape":"🏞️","Make a pattern":"🔷","Just look around":"👀","Blue sky":"🌤️","Sunset sky":"🌇","Add mountains":"⛰️","Add a garden":"🌼","Add stars":"⭐","Add butterflies":"🦋","Make circles":"🔵","Make squares":"🟦","Make waves":"🌊","Ocean colors":"🌊","Sunset colors":"🌇","Garden colors":"🌿","Display my picture":"🖼️"};
+ const symbols={"Pack a snack":"🍎","Pack a book":"📖","Go without a bag":"🎒","Take the bus":"🚌","Walk into town":"👣","Visit the café":"☕","Visit the library":"📚","Relax at the park":"🌳","Review a sandwich order":"🥪","Pay 3 pretend dollars":"🪙","Eat my sandwich":"🥪","Eat my packed snack":"🍎","Read my book":"📖","Read my own book":"📖","Read a library book":"📚","Watch the birds":"🐦","Enjoy the view":"🌳","More park choices":"⋯","Paint a landscape":"🏞️","Make a pattern":"🔷","Just look around":"👀","Blue sky":"🌤️","Sunset sky":"🌇","Add mountains":"⛰️","Add a garden":"🌼","Add stars":"⭐","Add butterflies":"🦋","Make circles":"🔵","Make squares":"🟦","Make waves":"🌊","Ocean colors":"🌊","Sunset colors":"🌇","Garden colors":"🌿","Display my picture":"🖼️","Walk to the restaurant":"👣","Get off at the restaurant":"🍽️","Ask for help finding my stop":"🙋","Choose a table":"🪑","Ask for a quiet table":"🪑","Ask to order my meal":"💬","Ask what is in my meal":"💬","Ask for the bill":"🧾","Pay 4 pretend dollars":"🪙","Ask for help with the bill":"🙋","Enjoy my meal":"🍽️","Take my meal home":"🛍️","Cancel before paying":"↩️"};
  return Object.hasOwn(symbols,label)?symbols[label]:"";
 }
 // Fixed original artwork: decorative only, never generated from participant input.
@@ -51,19 +51,20 @@ function journeyObjectArt(kind){
   Bread:'<path d="M20 28Q8 12 31 8H65Q88 12 76 28V61Q48 70 20 61Z" fill="#c38c50" stroke="#8f5f35" stroke-width="3"/><path d="M26 30Q15 18 34 15H62Q81 18 70 30V55Q48 62 26 55Z" fill="#ffdf9c"/>',
   Fruit:'<circle cx="35" cy="42" r="19" fill="#e47c65" stroke="#934a3d" stroke-width="3"/><circle cx="63" cy="43" r="19" fill="#f1bc58" stroke="#ad7c38" stroke-width="3"/><path d="M35 23Q30 9 43 9M63 23Q66 11 77 13" fill="none" stroke="#497c4a" stroke-width="4"/>',
   Sandwich:'<path d="M9 23L48 8 87 23 48 47Z" fill="#f5dba2" stroke="#9a693c" stroke-width="3"/><path d="M9 28L48 51 87 28 87 39 48 62 9 39Z" fill="#7bab63" stroke="#466f42" stroke-width="2"/><path d="M9 40L48 63 87 40 87 48 48 69 9 48Z" fill="#efbd70" stroke="#9a693c" stroke-width="2"/>',
+  Soup:'<ellipse cx="48" cy="28" rx="39" ry="17" fill="#e8a456" stroke="#9b6841" stroke-width="3"/><path d="M9 28Q13 65 48 65Q83 65 87 28Q48 48 9 28Z" fill="#72a9b9" stroke="#405b80" stroke-width="3"/><path d="M32 22Q28 14 34 6M53 22Q49 14 55 6" fill="none" stroke="#9b6841" stroke-width="2"/>',
   Nothing:'<rect x="12" y="9" width="72" height="54" rx="12" fill="#e5edf2" stroke="#8b9eac" stroke-width="3" stroke-dasharray="6 5"/>'
  };
  svg.innerHTML=Object.hasOwn(shapes,kind)?shapes[kind]:shapes.Nothing;return svg;
 }
 function journeyPictureChoice(label){
- return ({"Pack a snack":"Snack","Pack a book":"Book","Go without a bag":"Bag","Pick up bread":"Bread","Pick up fruit":"Fruit","Place bread on plate":"Bread","Place fruit on plate":"Fruit","Eat my sandwich":"Sandwich","Eat my packed snack":"Snack","Read my book":"Book","Read my own book":"Book","Unpack my groceries":"Bag","Carry groceries home":"Bag"})[label]||null;
+ return ({"Pack a snack":"Snack","Pack a book":"Book","Go without a bag":"Bag","Pick up bread":"Bread","Pick up fruit":"Fruit","Place bread on plate":"Bread","Place fruit on plate":"Fruit","Eat my sandwich":"Sandwich","Eat my packed snack":"Snack","Read my book":"Book","Read my own book":"Book","Unpack my groceries":"Bag","Carry groceries home":"Bag","Choose a sandwich ($3)":"Sandwich","Choose soup ($4)":"Soup"})[label]||null;
 }
 // Inspecting is read-only: no item is consumed, no speech or state change is required.
 function journeyBelongings(s){
  const section=el("section",undefined,"journey-belongings"),toggle=button("Look in my bag",()=>{const open=contents.hidden;contents.hidden=!open;toggle.setAttribute("aria-expanded",String(open));});
  toggle.dataset.scan="true";toggle.setAttribute("aria-expanded","false");toggle.setAttribute("aria-controls","journey-bag-contents");toggle.prepend(journeyObjectArt("Bag"));
  const contents=el("div",undefined,"journey-bag-contents");contents.id="journey-bag-contents";contents.hidden=true;
- const places=s.id==="grocery-day"?[["Basket",s.basket],["Bag",s.bag],["Counter",s.counter],["Plate",s.item],["Cupboard",s.cupboard]]:[["Packed item",s.bag],["Bought food",s.item]];
+ const places=s.id==="grocery-day"?[["Basket",s.basket],["Bag",s.bag],["Counter",s.counter],["Plate",s.item],["Cupboard",s.cupboard]]:s.id==="restaurant-day"?[["Selected meal",s.order],["Meal at table",s.item],["Take-home bag",s.bag]]:[["Packed item",s.bag],["Bought food",s.item]];
  for(const [label,value] of places){const row=el("div",undefined,"journey-object");row.append(journeyObjectArt(value),el("span",label+": "+(value==="Nothing"?"Empty":value)));contents.append(row);}
  section.append(toggle,contents);return section;
 }
@@ -107,6 +108,7 @@ function renderConnectedJourney(){
  // Visible, text-based feedback. Story money and objects are not shared with free play.
  const supplies=el("p","Bag: "+adventure.bag+" · Pretend dollars: "+adventure.coins+" · Food bought: "+adventure.item,"player-role");
  if(adventure.id!=="art-day")p.append(supplies);
+ if(adventure.id==="restaurant-day"){const meal=adventure.order!=="Nothing"?adventure.order:adventure.item!=="Nothing"?adventure.item:adventure.bag;const card=el("div",undefined,"journey-object");card.append(journeyObjectArt(meal),el("span",meal==="Nothing"?"No meal selected":meal));p.append(card);}
  if(adventure.id==="grocery-day")p.append(el("p","Basket: "+adventure.basket+" · Counter: "+adventure.counter+" · Cupboard: "+adventure.cupboard,"player-role"));
  if(adventure.id!=="art-day")board.append(journeyBelongings(adventure));
  if(adventure.done){
