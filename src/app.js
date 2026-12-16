@@ -3,18 +3,91 @@
  * See docs/ARCHITECTURE.md and docs/MODULE_REFERENCE.md for ownership.
  */
 "use strict";
-// Shared session state, shell navigation, DOM helpers and startup.
-const E=globalThis.practiceEngine, screen=document.getElementById("screen"), status=document.getElementById("announcement");
-let rec=recreation.start(),recRoom=null,recPaused=false,townWalk=downtown.start(),centerPaused=false,centerReturn=false,downtownReturn=false;
-let adventure=null,leisure=null,leisureCache={},personal=personalWorld.start(),personalRoom=null,paintColor="teal",personalPaused=false,personalWords=[],personalDraft=[],sharedDraft=[];
-let mode="home",scenario=null,state=null,context=null,tokens=[],typed="",response="",paused=false;
-let learnerChat=null,learnerPaused=false,guidedReturn=false;
-let hands=null,helper=null,helperMethod="choice",helperTokens=[],helperText="",helperWords=[],helperGroup="all";const H=globalThis.skillPlay,R=globalThis.skillRoom;
-let kitchen=null,daily=null,skillReturn=false,skillCache={},roomGame=null,sceneSelection=null;const Y=globalThis.dailyKit,I=globalThis.dailyArt;const J=globalThis.kitchenKit;const G=globalThis.roomPlay,C=globalThis.contextPlay,V=globalThis.visualKit,D=globalThis.scenePlay;
-let exploration=null,spatial=null,spatialEnabled=false,lifeCategory="all",reduceMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;const X=globalThis.exploreKit,S=globalThis.spatialKit;
-let life=null,lifeMethod="choice"; const L=globalThis.lifeSim;
-let activity=null,activityGroup="all",activitySymbols=true; const A=globalThis.activityKit;
-let grocery=null,customWords=[]; const K=globalThis.workplaceKit; let W=K.world("grocery");
+// Shell references
+const E = globalThis.practiceEngine;
+const screen = document.getElementById("screen");
+const status = document.getElementById("announcement");
+
+// Recreation and town navigation
+let rec = recreation.start();
+let recRoom = null;
+let recPaused = false;
+let townWalk = downtown.start();
+let centerPaused = false;
+let centerReturn = false;
+let downtownReturn = false;
+
+// Personal venues and session-only communication
+let adventure = null;
+let leisure = null;
+let leisureCache = {};
+let personal = personalWorld.start();
+let personalRoom = null;
+let paintColor = "teal";
+let personalPaused = false;
+let personalWords = [];
+let personalDraft = [];
+let sharedDraft = [];
+
+// Active screen and legacy scenario state
+let mode = "home";
+let scenario = null;
+let state = null;
+let context = null;
+let tokens = [];
+let typed = "";
+let response = "";
+let paused = false;
+let learnerChat = null;
+let learnerPaused = false;
+let guidedReturn = false;
+
+// Daily living and optional partner conversation
+let hands = null;
+let helper = null;
+let helperMethod = "choice";
+let helperTokens = [];
+let helperText = "";
+let helperWords = [];
+let helperGroup = "all";
+const H = globalThis.skillPlay;
+const R = globalThis.skillRoom;
+let kitchen = null;
+let daily = null;
+let skillReturn = false;
+let skillCache = {};
+let roomGame = null;
+let sceneSelection = null;
+const Y = globalThis.dailyKit;
+const I = globalThis.dailyArt;
+const J = globalThis.kitchenKit;
+const G = globalThis.roomPlay;
+const C = globalThis.contextPlay;
+const V = globalThis.visualKit;
+const D = globalThis.scenePlay;
+
+// Exploration and authored conversations
+let exploration = null;
+let spatial = null;
+let spatialEnabled = false;
+let lifeCategory = "all";
+let reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const X = globalThis.exploreKit;
+const S = globalThis.spatialKit;
+let life = null;
+let lifeMethod = "choice";
+const L = globalThis.lifeSim;
+
+// Communication lab and workplace
+let activity = null;
+let activityGroup = "all";
+let activitySymbols = true;
+const A = globalThis.activityKit;
+let grocery = null;
+let customWords = [];
+const K = globalThis.workplaceKit;
+let W = K.world("grocery");
+
 /**
  * Build voluntary two-switch scanning controls for a single rendered board.
  * The root owns selection via its CSS marker; no persistent scan index is needed.
