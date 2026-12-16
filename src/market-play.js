@@ -24,7 +24,6 @@
   const storageCapacity = 32;
   const historyLimit = 8;
 
-  /** Create independent, empty session state. No stock or personal data persists. */
   /**
    * Create independent empty market state.
    * @returns {object} Empty basket, inventory, picnic and companion state.
@@ -37,7 +36,6 @@
     };
   }
 
-  /** Sum each item's authored price, including duplicates. */
   /**
    * Sum the authored price of all basket items.
    * @param {object} s Current market state.
@@ -47,7 +45,6 @@
     return s.basket.reduce((n, id) => n + goods.find(g => g[0] === id)[2], 0);
   }
 
-  /** Remove exactly one unit without mutating or reordering the source array. */
   /**
    * Remove exactly one matching item.
    * @param {string[]} list Source item identifiers.
@@ -59,7 +56,6 @@
     return i < 0 ? list : [...list.slice(0, i), ...list.slice(i + 1)];
   }
 
-  /** Apply one action. A paused session does not accept inventory or pet changes. */
   /**
    * Apply one validated market or companion action.
    * @param {object} s Current market state.
@@ -118,17 +114,13 @@
       // Quick play uses the same two authoritative transitions, without discarding a chosen toy.
       case "quickInteract":
         if (!petToys.some(t => t[0] === a.id)) throw Error("Unknown toy");
-        if (!s.pet || s.petToy) return s;
+        if (!canQuickInteract(s)) return s;
         return transition(transition(s, {type:"toy", id:a.id}), {type:"interact"});
       default:
         throw Error("Unknown play action");
     }
   }
 
-  /**
-   * Complete one fictional purchase using the injected shared-wallet function.
-   * Failure retains goods and wallet. Acceptance clears the basket once, preventing repeat debit.
-   */
   /**
    * Validate review, funds and capacity before transferring purchased stock.
    * @param {object} s Current market state.
@@ -161,7 +153,12 @@
   }
 
   // The same domain API runs in Node regression tests and browser classic scripts.
-  const api = { goods, petToys, start, total, transition, checkout };
+  /** Whether quick play can start without discarding a selected toy. */
+  function canQuickInteract(s) {
+    return !s.paused && !!s.pet && !s.petToy;
+  }
+
+  const api = { goods, petToys, start, total, transition, checkout, canQuickInteract };
   if (typeof module !== "undefined") module.exports = api;
   else globalThis.marketPlay = api;
 })();
