@@ -55,7 +55,12 @@ function guidance(value){return el("p",value,"optional-guidance");}
  * @param {string} [cls] Authored class names.
  * @returns {HTMLElement} Element ready for insertion.
  */
-function el(tag,value,cls){const x=document.createElement(tag);if(value!==undefined)x.textContent=value;if(cls)x.className=cls;return x;}
+function el(tag, value, cls) {
+  const element = document.createElement(tag);
+  if (value !== undefined) element.textContent = value;
+  if (cls) element.className = cls;
+  return element;
+}
 /**
  * Create a native, non-submit button with authored decorative art.
  * @param {string} label Visible accessible name.
@@ -63,7 +68,13 @@ function el(tag,value,cls){const x=document.createElement(tag);if(value!==undefi
  * @param {string} [cls] Optional style classes.
  * @returns {HTMLButtonElement} Unattached native control with bound listener.
  */
-function button(label,fn,cls){const b=el("button",label,cls);b.type="button";b.addEventListener("click",fn);V.decorate(b,V.actionIcon(label));return b;}
+function button(label, fn, cls) {
+  const control = el("button", label, cls);
+  control.type = "button";
+  control.addEventListener("click", fn);
+  V.decorate(control, V.actionIcon(label));
+  return control;
+}
 // Cancel transient effects before replacing the screen; simulation state remains intact.
 /**
  * Replace the current screen after cancelling transient audio and animation.
@@ -71,7 +82,23 @@ function button(label,fn,cls){const b=el("button",label,cls);b.type="button";b.a
  * @returns {HTMLDivElement} Mounted panel containing a focusable heading.
  * @sideEffects Stops recreation tones, speech and animation; replaces screen DOM only.
  */
-function panel(title){stopRecreationTone();R.cancel();globalThis.practiceAudio?.stop();globalThis.skillSound?.stop();screen.getAnimations?.({subtree:true}).forEach(a=>a.cancel());screen.replaceChildren();const p=el("div",undefined,"panel world-panel"),h=el("h2",title);p.dataset.screenMode=mode;h.id="screen-title";h.tabIndex=-1;p.append(h);screen.append(p);return p;}
+function panel(title) {
+  stopRecreationTone();
+  R.cancel();
+  globalThis.practiceAudio?.stop();
+  globalThis.skillSound?.stop();
+  screen.getAnimations?.({subtree:true}).forEach(animation => animation.cancel());
+  screen.replaceChildren();
+
+  const container = el("div", undefined, "panel world-panel");
+  const heading = el("h2", title);
+  container.dataset.screenMode = mode;
+  heading.id = "screen-title";
+  heading.tabIndex = -1;
+  container.append(heading);
+  screen.append(container);
+  return container;
+}
 // Suppress automatic narration during all active pauses, including nested helpers.
 /**
  * Read all active pause flags, including nested helpers.
@@ -138,4 +165,11 @@ home();
  * Return from a venue to its recorded hub, prioritizing center, downtown, then guided play.
  * @returns {void} Clears return flags, updates mode, redraws and focuses the title.
  */
-function returnFromVenue(){mode=centerReturn?"center":downtownReturn?"downtown":guidedReturn?"learner-hub":"explore";centerReturn=false;downtownReturn=false;guidedReturn=false;render();focusTitle();}
+function returnFromVenue() {
+  mode = centerReturn ? "center" : downtownReturn ? "downtown" : guidedReturn ? "learner-hub" : "explore";
+  centerReturn = false;
+  downtownReturn = false;
+  guidedReturn = false;
+  render();
+  focusTitle();
+}
