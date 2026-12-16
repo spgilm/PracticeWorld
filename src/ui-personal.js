@@ -44,15 +44,46 @@ function renderPersonalApartment(scene,add,act){
 
 /** Render garden from committed personal-world state; actions are provided by the venue shell. */
 function renderPersonalGarden(scene,add,act){
- scene.classList.add("interactive-garden");const pots=el("div",undefined,"garden-pot-grid");for(const id of personalWorld.crops){const stage=personal.garden[id],action=stage===undefined?"Plant":stage<2?"Water":"Harvest",type=action.toLowerCase();const pot=add(action+" "+id,()=>act(type,id));pot.classList.add("world-tile","garden-pot-button","tone-mint");pot.prepend(gardenPlantArt(id,stage));pot.append(el("small",stage===undefined?"Empty pot":stage===0?"Seedling":stage===1?"Growing":"Ready to harvest"));pot.setAttribute("aria-label",action+" "+id);pots.append(pot);}scene.append(pots);const water=add("Water all growing plants",()=>act("waterGarden",null));water.disabled=!personalWorld.crops.some(id=>Object.hasOwn(personal.garden,id)&&personal.garden[id]<2);
-
- {
-  const collection=el("section",undefined,"market-container");collection.append(el("h3","Harvest collection"));const summary=el("p","Harvest collection: "+Object.entries(personal.harvests).map(([id,n])=>id+": "+n).join(", "));summary.setAttribute("role","status");if(Object.keys(personal.harvests).length)collection.append(summary);
-  const items=el("div",undefined,"market-object-grid");
-  for(const id of personalWorld.crops){const count=personal.harvests[id]||0;if(!count)continue;const card=el("div",undefined,"garden-pot-button");card.append(gardenPlantArt(id,2),el("p",id+" × "+count));items.append(card);}
-  if(!items.children.length)collection.append(el("p","Your harvested plants will appear here."));else collection.append(items);
-  scene.append(collection);
+ scene.classList.add("interactive-garden");
+ const pots=el("div",undefined,"garden-pot-grid");
+ for(const id of personalWorld.crops){
+  const stage=personal.garden[id];
+  const action=stage===undefined?"Plant":stage<2?"Water":"Harvest";
+  const description=stage===undefined?"Empty pot":stage===0?"Seedling":stage===1?"Growing":"Ready to harvest";
+  const pot=add(action+" "+id,()=>act(action.toLowerCase(),id));
+  pot.classList.add("world-tile","garden-pot-button","tone-mint");
+  pot.prepend(gardenPlantArt(id,stage));
+  pot.append(el("small",description));
+  pot.setAttribute("aria-label",action+" "+id);
+  pots.append(pot);
  }
+ scene.append(pots);
+ const water=add("Water all growing plants",()=>act("waterGarden",null));
+ water.disabled=personalWorld.growingCrops(personal).length===0;
+ scene.append(renderGardenCollection(personal));
+}
+
+/** Render harvest history without mutating or consuming the player's collection. */
+function renderGardenCollection(state){
+ const collection=el("section",undefined,"market-container");
+ collection.append(el("h3","Harvest collection"));
+ const entries=Object.entries(state.harvests);
+ if(entries.length){
+  const summary=el("p","Harvest collection: "+entries.map(([id,n])=>id+": "+n).join(", "));
+  summary.setAttribute("role","status");
+  collection.append(summary);
+ }
+ const items=el("div",undefined,"market-object-grid");
+ for(const id of personalWorld.crops){
+  const count=state.harvests[id]||0;
+  if(!count)continue;
+  const card=el("div",undefined,"garden-pot-button");
+  card.append(gardenPlantArt(id,2),el("p",id+" × "+count));
+  items.append(card);
+ }
+ if(!items.children.length)collection.append(el("p","Your harvested plants will appear here."));
+ else collection.append(items);
+ return collection;
 }
 
 /** Render bowling from committed personal-world state; actions are provided by the venue shell. */
