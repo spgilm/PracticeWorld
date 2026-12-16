@@ -13,21 +13,74 @@ function renderExplore(){
  p.append(guidance("Choose an adjacent place to move. You decide whether to approach anyone."));
  if(!spatialEnabled)p.append(characterLocationPreview(here,roomGame.avatar));
  p.append(button("Play in game view",()=>{spatialEnabled=true;document.body.classList.add("picture-view","game-view");document.getElementById("picture-view").setAttribute("aria-pressed","true");render();focusTitle();globalThis.practiceAudio.readAuthored("Tap a person or object to approach it. Choose a picture below the room to interact.");},"primary game-entry"));p.append(button(spatialEnabled?"Use location controls only":"Explore on foot",()=>{spatialEnabled=!spatialEnabled;render();focusTitle();}));if(spatialEnabled){if(!spatial||spatial.id!==here.id||spatial.role!==exploration.role)spatial=S.start(exploration.role,here.id);renderSpatial(p);}
- if(exploration.role==="learner")renderLearnerVenueLinks(p,here);
+ renderLearnerVenueLinks(p,here);
  renderExploreMap(p,here);
  if(here.person){p.append(el("h3","People nearby"),button("Talk to "+here.person,()=>{if(spatialEnabled)spatial=S.approach(spatial,"person");openEncounter();},"primary"));}else p.append(el("p","No one is here to talk to right now. You can explore or rest."));
  p.append(button("Take a break",()=>{exploration=X.pause(exploration);render();focusTitle();}),button("End practice",()=>{home();focusTitle();}));
 }
 /** Render learner-only venue entry points in their historical DOM order. */
 function renderLearnerVenueLinks(p,here){
- if(exploration.role==="learner"){const choices=Y.available(exploration.role,here.id);if(choices.length||here.id==="home"){p.append(el("h3","Things to do here"));const cards=el("div",undefined,"grid visual-launcher skill-links");for(const d of choices)cards.append(skillCard(d.title,d.art,()=>openDaily(d.id,true)));if(here.id==="home")for(const r of J.recipes)cards.append(skillCard(r.name,"plate",()=>{skillReturn=true;kitchen=skillCache["kitchen-"+r.id]||J.start(r.id);mode="kitchen";render();focusTitle();}));p.append(cards);}}
- if(exploration.role==="learner"){const activity=townLeisure.places.find(d=>d.id===here.id);if(activity){const b=button(activity.title,()=>openLeisure(activity.id),"primary visual-mode");const art=el("span",activity.icon,"kitchen-launch-icon");art.setAttribute("aria-hidden","true");b.prepend(art);p.append(el("h3","Play and explore"),b);}}
- if(exploration.role==="learner"){p.append(el("p","Town wallet: $"+personal.wallet));if(here.id==="home")p.append(button("My apartment",()=>openPersonal("apartment"),"primary"),worldTile("Open my kitchen cupboard",()=>openMarketPlay("pantry"),"home","mint"));if(here.id==="store")p.append(worldTile("Go grocery shopping",()=>openMarketPlay("shop"),"town","sky"));if(here.id==="street")p.append(worldTile("Picnic in the park",()=>openMarketPlay("picnic"),"cafe","sun"),worldTile("Play with a pet",()=>openMarketPlay("pet"),"home","lilac"));if(here.id==="street")p.append(button("Walkable downtown",()=>openDowntown(),"primary"),button("Recreation center",()=>openCenter(),"primary"),button("Community garden",()=>openPersonal("garden"),"primary"),button("Bowling lounge",()=>openPersonal("bowling"),"primary"),button("Creative studio",()=>openPersonal("studio"),"primary"),button("Pet lounge",()=>openPersonal("pets"),"primary"),button("Community events",()=>openPersonal("festival"),"primary"));if(here.id==="home")p.append(button("Wardrobe",()=>openRecreation("wardrobe")));if(here.id==="bus")p.append(button("Town bus",()=>openRecreation("transit"),"primary"));if(here.id==="street"){for(const id of ["golf","fishing","music","photo","gallery"]){const b=button(recreationTitles[id],()=>openRecreation(id),"primary visual-mode");b.prepend(recreationArt(id));p.append(b);}}p.append(button("Adventure album",()=>openPersonal("album")));}
+ if(exploration.role!=="learner")return;
+ const choices=Y.available(exploration.role,here.id);
+ if(choices.length||here.id==="home"){
+  p.append(el("h3","Things to do here"));
+  const cards=el("div",undefined,"grid visual-launcher skill-links");
+  for(const d of choices)cards.append(skillCard(d.title,d.art,()=>openDaily(d.id,true)));
+  if(here.id==="home")for(const r of J.recipes)cards.append(skillCard(r.name,"plate",()=>{
+   skillReturn=true;
+   kitchen=skillCache["kitchen-"+r.id]||J.start(r.id);
+   mode="kitchen";
+   render();
+   focusTitle();
+  }));
+  p.append(cards);
+ }
+ const activity=townLeisure.places.find(d=>d.id===here.id);
+ if(activity){
+  const b=button(activity.title,()=>openLeisure(activity.id),"primary visual-mode");
+  const art=el("span",activity.icon,"kitchen-launch-icon");
+  art.setAttribute("aria-hidden","true");
+  b.prepend(art);
+  p.append(el("h3","Play and explore"),b);
+ }
+ p.append(el("p","Town wallet: $"+personal.wallet));
+ if(here.id==="home"){
+  p.append(button("My apartment",()=>openPersonal("apartment"),"primary"),
+   worldTile("Open my kitchen cupboard",()=>openMarketPlay("pantry"),"home","mint"),
+   button("Wardrobe",()=>openRecreation("wardrobe")));
+ }
+ if(here.id==="store")p.append(worldTile("Go grocery shopping",()=>openMarketPlay("shop"),"town","sky"));
+ if(here.id==="street"){
+  p.append(worldTile("Picnic in the park",()=>openMarketPlay("picnic"),"cafe","sun"),
+   worldTile("Play with a pet",()=>openMarketPlay("pet"),"home","lilac"),
+   button("Walkable downtown",()=>openDowntown(),"primary"),
+   button("Recreation center",()=>openCenter(),"primary"),
+   button("Community garden",()=>openPersonal("garden"),"primary"),
+   button("Bowling lounge",()=>openPersonal("bowling"),"primary"),
+   button("Creative studio",()=>openPersonal("studio"),"primary"),
+   button("Pet lounge",()=>openPersonal("pets"),"primary"),
+   button("Community events",()=>openPersonal("festival"),"primary"));
+  for(const id of ["golf","fishing","music","photo","gallery"]){
+   const b=button(recreationTitles[id],()=>openRecreation(id),"primary visual-mode");
+   b.prepend(recreationArt(id));
+   p.append(b);
+  }
+ }
+ if(here.id==="bus")p.append(button("Town bus",()=>openRecreation("transit"),"primary"));
+ p.append(button("Adventure album",()=>openPersonal("album")));
+}
+/** Move through the domain graph, clear room-local state, redraw and focus. */
+function moveExplorationLocation(id){
+ exploration=X.move(exploration,id);
+ spatial=null;
+ sceneSelection=null;
+ render();
+ focusTitle();
 }
 /** Render the accessible town/residence map and adjacent movement actions. */
 function renderExploreMap(p,here){
  const map=el("div",undefined,"explore-map");if(exploration.role==="learner"){map.classList.add("illustrated-town");map.setAttribute("aria-label","Connected town map");}
- for(const n of X.map(exploration.role)){const cell=el("div",undefined,"map-tile");if(exploration.role==="learner"){cell.dataset.place=n.id;const art=V.art(({home:"daily",street:"town",store:"work",stock:"work",checkout:"work",bus:"community",cafe:"cafe"})[n.id]);cell.append(art);}const icon=el("span",n.icon,"map-icon");icon.setAttribute("aria-hidden","true");cell.append(icon,el("strong",n.label));if(n.id===here.id){cell.classList.add("here");cell.setAttribute("aria-current","location");cell.append(el("p","You are here"));}else if(here.links.includes(n.id)){cell.append(button("Go to "+n.label,()=>{exploration=X.move(exploration,n.id);spatial=null;sceneSelection=null;render();focusTitle();}));}else cell.append(el("small","Explore connected places to reach here.","optional-guidance"));map.append(cell);}p.append(map);
+ for(const n of X.map(exploration.role)){const cell=el("div",undefined,"map-tile");if(exploration.role==="learner"){cell.dataset.place=n.id;const art=V.art(({home:"daily",street:"town",store:"work",stock:"work",checkout:"work",bus:"community",cafe:"cafe"})[n.id]);cell.append(art);}const icon=el("span",n.icon,"map-icon");icon.setAttribute("aria-hidden","true");cell.append(icon,el("strong",n.label));if(n.id===here.id){cell.classList.add("here");cell.setAttribute("aria-current","location");cell.append(el("p","You are here"));}else if(here.links.includes(n.id)){cell.append(button("Go to "+n.label,()=>moveExplorationLocation(n.id)));}else cell.append(el("small","Explore connected places to reach here.","optional-guidance"));map.append(cell);}p.append(map);
 }
 /** Open the current location encounter and clear the transient conversation draft. */
 function openEncounter(){sceneSelection=null;stopSpeech();const result=X.encounter(exploration);exploration=result.world;life=result.conversation;lifeMethod="choice";lifeCategory="all";tokens=[];typed="";mode="life";render();focusTitle();}
@@ -55,7 +108,7 @@ function renderSpatial(p){
  for(let y=0;y<r.height;y++)for(let x=0;x<r.width;x++){const here=spatial.x===x&&spatial.y===y,o=r.props.find(a=>a.x===x&&a.y===y),npc=r.npc&&r.npc.x===x&&r.npc.y===y;
  const b=button(here?"You":o?"▦":npc?"●":"·",()=>{if(o||npc){const next=D.select(spatial,o?o.id:"person");sceneSelection=next.selection;change(next.spatial);if(document.body.classList.contains("game-view")){const v=D.describe(roomGame,spatial,sceneSelection);if(v)globalThis.practiceAudio.readAuthored(v.name+". "+v.actions.map(a=>a.label).join(". "));}}else{sceneSelection=null;change(S.walk(spatial,{x,y}));}},"spatial-tile"+(here?" avatar":o?" furniture":npc?" npc":""));
  b.setAttribute("aria-label",here?"Your avatar, column "+(x+1)+", row "+(y+1):o?"Approach "+o.label:npc?"Approach "+r.npc.name:"Move to column "+(x+1)+", row "+(y+1));if(here)b.setAttribute("aria-current","location");if(sceneSelection?.room===r.id&&sceneSelection?.id===(o?o.id:npc?"person":null))b.classList.add("scene-selected");if(here||npc||o){const art=el("span",undefined,"room-sprite "+(here?"sprite-player":npc?"sprite-person":"sprite-object object-"+o.id));art.setAttribute("aria-hidden","true");if(o)art.dataset.object=o.label;if(here)art.dataset.avatar=roomGame.avatar;if(npc)art.dataset.person=r.npc.name.toLowerCase();if(here||npc)art.append(characterIllustration(here?"Player":r.npc.name,"waiting",here?roomGame.avatar:undefined));const cap=el("span",here?"You":npc?r.npc.name:o.label,"tile-caption");cap.setAttribute("aria-hidden","true");b.replaceChildren(art,cap);}b.tabIndex=-1;map.append(b);}
- if(document.body.classList.contains("game-view")){renderPerspectiveRoom(p,change,id=>{const next=D.select(spatial,id);sceneSelection=next.selection;change(next.spatial);},id=>{exploration=X.move(exploration,id);spatial=null;sceneSelection=null;render();focusTitle();});}
+ if(document.body.classList.contains("game-view")){renderPerspectiveRoom(p,change,id=>{const next=D.select(spatial,id);sceneSelection=next.selection;change(next.spatial);},moveExplorationLocation);}
  p.append(map);renderSceneActions(p,change);
  const directions=el("div",undefined,"actions");for(const dir of Object.keys(S.dirs)){const b=button("Move "+dir,()=>change(S.step(spatial,dir)));b.dataset.roomControl=dir;directions.append(b);}const advance=button("See what happens next",()=>change(S.advance(spatial)));advance.dataset.roomControl="advance";directions.append(advance);p.append(directions,el("p",spatial.notice,"muted"));if(r.npc)p.append(el("p",r.npc.name+" · "+r.npc.routine,"muted"));
  const objects=el("div",undefined,"actions");for(const o of r.props){objects.append(button("Approach "+o.label,()=>change(S.approach(spatial,o.id))),button("Inspect "+o.label,()=>change(S.inspect(spatial,o.id))));}
