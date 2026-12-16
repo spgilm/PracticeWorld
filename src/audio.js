@@ -85,89 +85,156 @@ function systemVoice(voices){
   return available.find(v=>english(v)&&v.default)||available.find(english)||null;
 }
 
-// Generation ownership prevents canceled speech callbacks from resuming playback.
-function controller(synth,Utterance,notify=()=>{},events={}){
- let generation=0,active=false,rate=1,voiceId="",allowSystem=false,utterance=null;
- function stop(){generation++;active=false;utterance=null;try{synth?.cancel();}catch{}events.stop?.();}
- /**
-  * Speak bounded chunks. Authored speech may use system default only after opt-in.
-  * A failed explicit voice gets one system-default retry; private speech never does.
-  * @param {string} text Transient message.
-  * @param {object} settings Authored flag, character, tone and optional explicit system route.
-  * @returns {boolean} Whether a playback request was admitted (not proof of audibility).
-  */
- function speak(text, settings = {}) {
-   stop();
-   const parts = chunks(text);
-   if (!parts.length) return false;
-   if (!synth || !Utterance) { notify("Read-aloud is unavailable on this device."); return false; }
-   const permitted = allowSystem && settings.authored === true;
-   let voice = null, voices = [];
-   try { voices = synth.getVoices(); voice = chooseVoice(voices, voiceId); }
-   catch { if (!permitted) { notify("Unable to inspect local speech voices."); return false; } }
-   if (!voice && !permitted) {
-     notify("No local English speech voice is available. Install or enable an offline English voice in your device settings.");
-     return false;
-   }
-   // Omit voice entirely for the platform-default route; assigning a broken voice can prevent Android speech.
-   if (permitted && !voice && settings.systemDefault !== true) voice = systemVoice(voices);
-   let defaultRoute = permitted && (settings.systemDefault === true || !voice);
-   const owner = generation;
-   let i = 0;
-   active = true;
-   function fail(message) {
-     if (owner !== generation) return;
-     generation++;
-     active = false;
-     utterance = null;
-     events.stop?.();
-     notify(message);
-   }
-   function next() {
-     if (owner !== generation) return;
-     if (i >= parts.length) { active = false; utterance = null; events.complete?.(); return; }
-     const u = new Utterance(parts[i]);
-     utterance = u;
-     if (!defaultRoute && voice) u.voice = voice;
-     u.lang = defaultRoute ? "en-US" : voice?.lang || "en-US";
-     u.rate = settings.authored === true && settings.tone === "clear" ? Math.max(.6, rate * .9) : rate;
-     u.pitch = profile(settings.character);
-     u.volume = 1;
-     let settled = false;
-     let started = false;
-     function retry() {
-       if (settled || owner !== generation) return;
-       settled = true;
-       if (permitted && !defaultRoute && !started) {
-         defaultRoute = true;
-         try { synth.cancel(); } catch {}
-         next();
-       } else {
-         fail("Read-aloud stopped. Try Test recorded voice to distinguish speech synthesis from media output.");
-         if(!started&&i===0&&settings.authored===true)events.fallback?.(text,settings);
-       }
-     }
-     u.onstart = () => {
-       if (owner === generation && !settled) { started = true; events.start?.(settings); }
-     };
-     u.onend = () => {
-       if (settled || owner !== generation) return;
-       settled = true; i++; next();
-     };
-     u.onerror = retry;
-     try {
-       // Resume even when a platform incorrectly reports paused=false.
-       synth.resume?.();
-       events.request?.(retry);
-       synth.speak(u);
-     } catch { retry(); }
-   }
-   next();
-   return true;
- }
- function setRate(v){if(!Number.isFinite(v)||v<.6||v>1.4)throw Error("Invalid speech rate");rate=v;}
- function setVoice(id){if(typeof id!=="string"||id.length>512)throw Error("Invalid voice selection");voiceId=id;}
- function setSystemVoice(on){allowSystem=on===true;stop();}return {speak,stop,setRate,setVoice,setSystemVoice,isActive:()=>active};
+/**
+ * Own one speech synthesis queue. A generation token invalidates callbacks from
+ * canceled requests; a private request cannot fall back to a system voice.
+ * @param {SpeechSynthesis} synth Device speech service.
+ * @param {function} Utterance Utterance constructor.
+ * @param {function} notify Reports device or playback failures.
+ * @param {object} events Optional playback lifecycle callbacks.
+ */
+function controller(synth, Utterance, notify = () => {}, events = {}) {
+  let generation = 0;
+  let active = false;
+  let rate = 1;
+  let voiceId = "";
+  let allowSystem = false;
+  // Retain the current utterance until completion for platform implementations
+  // that do not keep a strong reference to a queued utterance.
+  let utterance = null;
+
+  function stop() {
+    generation++;
+    active = false;
+    utterance = null;
+    try { synth?.cancel(); } catch {}
+    events.stop?.();
+  }
+
+  /** Admit a bounded speech request, returning false when no permitted route exists. */
+  function speak(text, settings = {}) {
+    stop();
+    const parts = chunks(text);
+    if (!parts.length) return false;
+    if (!synth || !Utterance) {
+      notify("Read-aloud is unavailable on this device.");
+      return false;
+    }
+
+    const permitted = allowSystem && settings.authored === true;
+    let voice = null;
+    let voices = [];
+    try {
+      voices = synth.getVoices();
+      voice = chooseVoice(voices, voiceId);
+    } catch {
+      if (!permitted) {
+        notify("Unable to inspect local speech voices.");
+        return false;
+      }
+    }
+    if (!voice && !permitted) {
+      notify("No local English speech voice is available. Install or enable an offline English voice in your device settings.");
+      return false;
+    }
+
+    // Some devices fail when an explicit voice is assigned. Authored speech
+    // may retry with the platform default; private speech must not.
+    if (permitted && !voice && settings.systemDefault !== true) voice = systemVoice(voices);
+    let defaultRoute = permitted && (settings.systemDefault === true || !voice);
+    const owner = generation;
+    let index = 0;
+    active = true;
+
+    function fail(message) {
+      if (owner !== generation) return;
+      generation++;
+      active = false;
+      utterance = null;
+      events.stop?.();
+      notify(message);
+    }
+
+    function next() {
+      if (owner !== generation) return;
+      if (index >= parts.length) {
+        active = false;
+        utterance = null;
+        events.complete?.();
+        return;
+      }
+
+      const request = new Utterance(parts[index]);
+      utterance = request;
+      if (!defaultRoute && voice) request.voice = voice;
+      request.lang = defaultRoute ? "en-US" : voice?.lang || "en-US";
+      request.rate = settings.authored === true && settings.tone === "clear"
+        ? Math.max(.6, rate * .9) : rate;
+      request.pitch = profile(settings.character);
+      request.volume = 1;
+
+      let settled = false;
+      let started = false;
+
+      function retry() {
+        if (settled || owner !== generation) return;
+        settled = true;
+        if (permitted && !defaultRoute && !started) {
+          defaultRoute = true;
+          try { synth.cancel(); } catch {}
+          next();
+        } else {
+          fail("Read-aloud stopped. Try Test recorded voice to distinguish speech synthesis from media output.");
+          if (!started && index === 0 && settings.authored === true) {
+            events.fallback?.(text, settings);
+          }
+        }
+      }
+
+      request.onstart = () => {
+        if (owner === generation && !settled) {
+          started = true;
+          events.start?.(settings);
+        }
+      };
+      request.onend = () => {
+        if (settled || owner !== generation) return;
+        settled = true;
+        index++;
+        next();
+      };
+      request.onerror = retry;
+
+      try {
+        // Resume even when a platform incorrectly reports paused=false.
+        synth.resume?.();
+        events.request?.(retry);
+        synth.speak(request);
+      } catch {
+        retry();
+      }
+    }
+
+    next();
+    return true;
+  }
+
+  function setRate(value) {
+    if (!Number.isFinite(value) || value < .6 || value > 1.4) throw Error("Invalid speech rate");
+    rate = value;
+  }
+
+  function setVoice(id) {
+    if (typeof id !== "string" || id.length > 512) throw Error("Invalid voice selection");
+    voiceId = id;
+  }
+
+  function setSystemVoice(on) {
+    allowSystem = on === true;
+    stop();
+  }
+
+  return {speak, stop, setRate, setVoice, setSystemVoice, isActive: () => active};
 }
 const api={clean,chunks,localVoice,controller,systemVoice,profile,voiceList,chooseVoice,voiceStatus,controlText,uniqueLines};if(typeof module!=="undefined"){module.exports=api;return;}
 const status=document.getElementById("audio-status"),quickStatus=document.getElementById("audio-quick-status"),notify=t=>{status.textContent=t;quickStatus.textContent=t;};
