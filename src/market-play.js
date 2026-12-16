@@ -14,6 +14,11 @@
     ["water", "Water", 1, "water"],
     ["juice", "Juice", 2, "juice"]
   ];
+  const petToys = Object.freeze([
+    Object.freeze(["ball","Ball","⚾","play"]),
+    Object.freeze(["brush","Brush","🪮","brush"]),
+    Object.freeze(["blanket","Blanket","🧺","rest"])
+  ]);
   const ids = goods.map(g => g[0]);
   const maxCount = 8;
   const storageCapacity = 32;
@@ -104,12 +109,17 @@
         if (!["cat", "dog", "rabbit", null].includes(a.id)) throw Error("Unknown pet");
         return { ...s, pet: a.id, petToy: null, petPose: "rest" };
       case "toy":
-        if (!["ball", "brush", "blanket"].includes(a.id)) throw Error("Unknown toy");
+        if (!petToys.some(t => t[0] === a.id)) throw Error("Unknown toy");
         return !s.pet ? s : { ...s, petToy: a.id };
       case "interact":
         return !s.pet || !s.petToy ? s : {
-          ...s, petPose: { ball: "play", brush: "brush", blanket: "rest" }[s.petToy], petToy: null
+          ...s, petPose: petToys.find(t => t[0] === s.petToy)[3], petToy: null
         };
+      // Quick play uses the same two authoritative transitions, without discarding a chosen toy.
+      case "quickInteract":
+        if (!petToys.some(t => t[0] === a.id)) throw Error("Unknown toy");
+        if (!s.pet || s.petToy) return s;
+        return transition(transition(s, {type:"toy", id:a.id}), {type:"interact"});
       default:
         throw Error("Unknown play action");
     }
@@ -151,7 +161,7 @@
   }
 
   // The same domain API runs in Node regression tests and browser classic scripts.
-  const api = { goods, start, total, transition, checkout };
+  const api = { goods, petToys, start, total, transition, checkout };
   if (typeof module !== "undefined") module.exports = api;
   else globalThis.marketPlay = api;
 })();
