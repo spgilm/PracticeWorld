@@ -28,13 +28,62 @@ function recreationArt(kind){
  svg.innerHTML=recreationArtBase+(recreationArtCatalogue[kind]||recreationArtCatalogue.photo);
  return svg;
 }
-let toneContext=null,toneNodes=[],toneGeneration=0;
-function stopRecreationTone(){toneGeneration++;for(const n of toneNodes){try{n.stop();}catch{}}toneNodes=[];}
+// The music studio owns one reusable audio context and a cancellable playback generation.
+const recreationNoteFrequencies=Object.freeze({C:261.63,D:293.66,E:329.63,G:392,A:440});
+let toneContext=null,toneNodes=new Set(),toneGeneration=0;
+
+/** Cancel all scheduled tones and invalidate pending context-resume callbacks. */
+function stopRecreationTone(){
+ toneGeneration++;
+ // Clear ownership first: an older onended callback cannot remove a newer tone.
+ const previous=toneNodes;
+ toneNodes=new Set();
+ for(const node of previous){
+  try{node.stop();}catch{}
+ }
+}
+
+/**
+ * Schedule one explicitly requested note in the current local audio context.
+ * @param {string} note Authored note identifier.
+ * @param {number} time AudioContext clock time.
+ * @returns {void} Registers cleanup for the oscillator and gain.
+ */
+function scheduleRecreationNote(note,time){
+ const oscillator=toneContext.createOscillator(),gain=toneContext.createGain();
+ oscillator.frequency.value=recreationNoteFrequencies[note];
+ gain.gain.setValueAtTime(.065,time);
+ gain.gain.exponentialRampToValueAtTime(.001,time+.20);
+ oscillator.connect(gain).connect(toneContext.destination);
+ toneNodes.add(oscillator);
+ oscillator.onended=()=>{
+  oscillator.disconnect();
+  gain.disconnect();
+  toneNodes.delete(oscillator);
+ };
+ oscillator.start(time);
+ oscillator.stop(time+.21);
+}
+
+/**
+ * Play the authored sequence locally; do not begin after a cancellation.
+ * @param {string[]} notes Committed fictional melody.
+ * @returns {void} Starts or resumes an available audio context.
+ */
 function playRecreationNotes(notes){
- stopRecreationTone();if(!notes.length)return;const owner=toneGeneration;
- try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;toneContext=toneContext||new AC();
- const run=()=>{if(owner!==toneGeneration||toneContext.state!=="running")return;const f={C:261.63,D:293.66,E:329.63,G:392,A:440};notes.forEach((note,i)=>{const o=toneContext.createOscillator(),g=toneContext.createGain(),t=toneContext.currentTime+i*.24;o.frequency.value=f[note];g.gain.setValueAtTime(.065,t);g.gain.exponentialRampToValueAtTime(.001,t+.20);o.connect(g).connect(toneContext.destination);toneNodes.push(o);o.onended=()=>{o.disconnect();g.disconnect();toneNodes=toneNodes.filter(n=>n!==o);};o.start(t);o.stop(t+.21);});};
- if(toneContext.state==="running")run();else Promise.resolve(toneContext.resume()).then(run,()=>{});
+ stopRecreationTone();
+ if(!notes.length)return;
+ const owner=toneGeneration;
+ try{
+  const AC=window.AudioContext||window.webkitAudioContext;
+  if(!AC)return;
+  toneContext=toneContext||new AC();
+  const run=()=>{
+   if(owner!==toneGeneration||toneContext.state!=="running")return;
+   notes.forEach((note,i)=>scheduleRecreationNote(note,toneContext.currentTime+i*.24));
+  };
+  if(toneContext.state==="running")run();
+  else Promise.resolve(toneContext.resume()).then(run,()=>{});
  }catch{announce("Music audio is unavailable. You can still arrange notes.");}
 }
 function openRecreation(id){if(!Object.hasOwn(recreationTitles,id))return;recRoom=id;recPaused=false;mode="recreation";render();focusTitle();}
