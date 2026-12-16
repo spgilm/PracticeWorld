@@ -149,3 +149,11 @@ A learner graph fixes the player and partner roles. The current node supplies th
 - `ui-recreation.js`: static, immutable recreation artwork catalogue; fresh SVG DOM each render. Piano key markup is assembled once per script load.
 - `audio.js`: documented speech chunking, local/system voice selection and text projection boundaries; original routing API retained.
 - `tests/authored-art-maintenance.test.js`: shared normalization, follow-up fallback, immutable artwork generation and fresh DOM assertions.
+
+## Dependency and lifecycle additions
+- `ui-recreation.js`: `recreationRenderers` immutable dispatch; `leaveRecreation` and `applyRecreationAction` own navigation and action commit; `scheduleRecreationNote` owns oscillator/gain setup and disposal; `stopRecreationTone` invalidates pending playback and clears active-node ownership. `playRecreationNotes` remains explicitly initiated and local.
+- `ui-skills.js`: `findSkillSceneSlot` queries the live scene without copying its NodeList; `skillAct` retains domain commit, redraw, focus, narration and animation order. Kitchen ingredient insertion is shared after mode-specific attributes.
+- `scripts/audit-dependencies.js`: literal import edges, registration order, arrow-wrapper candidates and nonexecuting combined syntax compilation.
+- `scripts/compare-profiles.js`: local paired-revision ABBA runner for the unchanged historical browser workload. Requires Git history, tar, existing Node/Playwright and Chromium; no automatic install or fetch.
+- `tests/dependency-tone-maintenance.test.js`: dependency compilation, cancellation/completion, cleanup operation comparison and scene lookup.
+- `browser-tests/cssom-audit.spec.js`: read-only parsed stylesheet inventory with scope paths and duplicate-selector/rule candidates.
