@@ -21,6 +21,10 @@ function start(){return {wallet:20,orders:[],decor:[],outfit:"teal",theme:"sage"
  * @throws {Error} Invalid venue or amount.
  */
 function purchase(s,id,amount){if(!["cafe","store"].includes(id)||!Number.isInteger(amount)||amount<0)throw Error("Invalid purchase");if(amount>s.wallet)return {state:s,accepted:false};return {state:{...s,wallet:s.wallet-amount,orders:[...s.orders.slice(-49),{id,amount}]},accepted:true};}
+/** Return growing crop IDs in catalogue order; mature and absent plants are excluded. */
+function growingCrops(s) {
+ return crops.filter(id=>Object.hasOwn(s.garden,id)&&s.garden[id]<2);
+}
 /**
  * Apply one validated personal-world action.
  * @param {object} s Current personal world.
@@ -45,7 +49,7 @@ function transition(s,a){
  if(a.type==="plant"){if(!crops.includes(a.id))throw Error("Unknown seed");if(Object.hasOwn(s.garden,a.id))return s;return {...s,garden:{...s.garden,[a.id]:0}};}
  // Optional low-effort watering applies only one growth step to each growing plant.
  if(a.type==="waterGarden"){
-  const growing=crops.filter(id=>Object.hasOwn(s.garden,id)&&s.garden[id]<2);
+  const growing=growingCrops(s);
   return growing.reduce((world,id)=>transition(world,{type:"water",id}),s);
  }
  if(a.type==="water"){if(!Object.hasOwn(s.garden,a.id)||s.garden[a.id]>=2)return s;return {...s,garden:{...s.garden,[a.id]:s.garden[a.id]+1}};}
@@ -59,5 +63,5 @@ function transition(s,a){
 const pinPaths={left:[1,3,6,0,4,7,2,5,8,9],center:[0,1,2,4,7,3,5,6,8,9],right:[2,5,9,0,4,8,1,3,7,6]};
 const souvenirs=[["postcard","Town postcard",2],["model","Miniature town model",4],["vase","Decorative vase",3]];
 const palette=["cream","teal","blue","plum","gold","green"],pets=["cat","dog","rabbit"],memoryPlaces=["apartment","garden","bowling","studio","pets","festival"],events=["Music in the square","Art exhibition","Garden gathering"];
-const api={souvenirs,pinPaths,palette,pets,memoryPlaces,events,decor,outfits,themes,crops,missions,start,purchase,transition};if(typeof module!=="undefined")module.exports=api;else globalThis.personalWorld=api;
+const api={souvenirs,pinPaths,palette,pets,memoryPlaces,events,decor,outfits,themes,crops,missions,growingCrops,start,purchase,transition};if(typeof module!=="undefined")module.exports=api;else globalThis.personalWorld=api;
 })();
