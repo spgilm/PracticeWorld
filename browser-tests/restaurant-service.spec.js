@@ -28,7 +28,7 @@ test("table service supports clarification, correction and delivery without repl
   await control("Add " + labels[wrong]).focus();
   await page.keyboard.press("Enter");
   await control("Show order hint").click();
-  await expect(page.locator("#screen .optional-guidance")).toContainText("Layer 1 should be");
+  await expect(page.locator("#screen .restaurant-service .optional-guidance[role=status]")).toContainText("Layer 1 should be");
   await control("Review order").click();
   await control("Serve customer").click();
   await expect(feedback).toContainText("does not match");
