@@ -22,7 +22,11 @@ test("report same-scope CSS redundancy candidates without altering cascade",asyn
      else selectors.set(rule.selectorText,i);
      previous=signature;
     }else previous=null;
-    if(rule.cssRules){groupRules++;visit(rule.cssRules,[...scope,i]);}
+    // Modern CSSStyleRule also exposes cssRules, including empty lists.
+    if(rule.cssRules){
+     if(rule.type!==CSSRule.STYLE_RULE)groupRules++;
+     if(rule.cssRules.length)visit(rule.cssRules,[...scope,i]);
+    }
    }
   }
   for(const [i,sheet] of [...document.styleSheets].entries())visit(sheet.cssRules,[i]);
