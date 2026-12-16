@@ -11,3 +11,12 @@ test("manual spoken scan activation",async({page})=>{await setup(page);await pag
 test("spoken scan status includes AAC selection",async({page})=>{await setup(page);await page.getByLabel("Speak scan and status messages").check();await page.getByRole("button",{name:"Student life · workplace"}).click();await page.getByRole("button",{name:"Build a sentence with AAC"}).click();await page.getByRole("button",{name:"Next board control"}).click();expect(await spoken(page)).toContain("Selected:");});
 test("screen narration excludes typed field value",async({page})=>{await setup(page);await page.getByRole("button",{name:"Student life · workplace"}).click();await page.getByRole("button",{name:"Write a reply"}).click();await page.getByLabel("Your reply").fill("secret fictional typed draft");await page.getByRole("button",{name:/Read screen/}).click();expect(await spoken(page)).not.toContain("secret fictional typed draft");});
 test("audio toolbar responsive axe",async({page})=>{await page.setViewportSize({width:320,height:900});await setup(page);expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);expect((await new AxeBuilder({page}).withTags(["wcag2a","wcag2aa","wcag21a","wcag21aa"]).analyze()).violations).toEqual([]);});
+
+test("system narration needs no checkbox or stored permission, private text stays local, activity sounds default on",async({page})=>{
+ await page.setViewportSize({width:390,height:844});await page.addInitScript(()=>localStorage.setItem("practiceworld.authoredSystemVoice.v1","off"));await setup(page,true);
+ await expect(page.locator("#audio-system")).toHaveCount(0);await expect(page.locator("#scene-sound")).toBeChecked();expect(await spoken(page)).toBe("");
+ await page.getByRole("button",{name:"Test system voice",exact:true}).click();expect(await spoken(page)).toContain("PracticeWorld system voice test.");
+ await page.evaluate(()=>practiceAudio.readText("Private fictional AAC"));expect(await spoken(page)).not.toContain("Private fictional AAC");
+ await page.reload();await expect(page.locator("#scene-sound")).toBeChecked();expect(await spoken(page)).toBe("");
+ await page.getByRole("button",{name:"Test system voice",exact:true}).click();expect(await spoken(page)).toContain("PracticeWorld system voice test.");
+});
