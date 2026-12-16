@@ -5,10 +5,9 @@
 "use strict";
 // Original vector artwork and untimed recreation controls. No external image or audio requests.
 const recreationTitles={transit:"Town bus",golf:"Miniature golf",fishing:"Lakeside fishing",music:"Music studio",photo:"Photography walk",wardrobe:"Wardrobe",gallery:"Artwork gallery"};
-function recreationArt(kind){
- const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");svg.setAttribute("viewBox","0 0 320 160");svg.setAttribute("aria-hidden","true");svg.classList.add("recreation-art");
- const base='<rect width="320" height="160" rx="12" fill="#dce9e8"/><rect y="97" width="320" height="63" fill="#a8c49e"/>';
- const arts={
+// Immutable authored artwork: construct the catalogue and piano-key markup once, not per render.
+const recreationArtBase='<rect width="320" height="160" rx="12" fill="#dce9e8"/><rect y="97" width="320" height="63" fill="#a8c49e"/>';
+const recreationArtCatalogue=Object.freeze({
  transit:'<path d="M0 120H320" stroke="#66767a" stroke-width="38"/><path d="M0 120H320" stroke="#eee3bf" stroke-width="2" stroke-dasharray="12 10"/><g transform="translate(65 48)"><rect width="190" height="76" rx="12" fill="#216b65"/><rect x="12" y="10" width="166" height="32" rx="5" fill="#cbe6ec"/><path d="M55 10V42M100 10V42M145 10V42" stroke="#216b65" stroke-width="4"/><rect x="148" y="46" width="28" height="29" fill="#f2d48a"/><circle cx="38" cy="76" r="13" fill="#293a42"/><circle cx="149" cy="76" r="13" fill="#293a42"/></g>',
  golf:'<ellipse cx="160" cy="105" rx="142" ry="47" fill="#5e9569"/><path d="M38 115Q118 45 255 101" stroke="#b9d59f" stroke-width="30" fill="none"/><ellipse cx="260" cy="101" rx="10" ry="5" fill="#263c34"/><path d="M260 100V39L292 50L260 64" fill="#e7b85b" stroke="#38594f" stroke-width="2"/>',
  fishing:'<path d="M0 88Q150 70 320 90V160H0Z" fill="#649fb1"/><path d="M20 112H94M115 134H190M232 108H300" stroke="#d3edf0" stroke-width="3" stroke-linecap="round"/><path d="M0 90H85V105H0Z" fill="#8e6c4e"/><path d="M42 86Q115 5 170 94" stroke="#594b39" stroke-width="4" fill="none"/><path d="M170 94V115" stroke="#394e53"/><circle cx="170" cy="115" r="5" fill="#f3b565"/><path d="M226 132q18 -13 37 0q-19 13 -37 0l-11 8v-16z" fill="#e4cf95"/>',
@@ -21,7 +20,13 @@ function recreationArt(kind){
  rabbit:'<ellipse cx="169" cy="113" rx="58" ry="32" fill="#c6c2b4"/><circle cx="119" cy="86" r="28" fill="#ded8c8"/><ellipse cx="106" cy="43" rx="12" ry="35" fill="#ded8c8"/><ellipse cx="130" cy="43" rx="12" ry="35" fill="#ded8c8"/><ellipse cx="106" cy="42" rx="5" ry="24" fill="#d8a7a7"/><ellipse cx="130" cy="42" rx="5" ry="24" fill="#d8a7a7"/><circle cx="110" cy="83" r="3" fill="#303c39"/><circle cx="130" cy="83" r="3" fill="#303c39"/><circle cx="120" cy="94" r="4" fill="#b57e82"/><circle cx="224" cy="102" r="15" fill="#f1ede0"/>',
  "cafe-interior":'<rect x="0" y="0" width="320" height="100" fill="#eee0cd"/><rect x="18" y="13" width="85" height="67" rx="4" fill="#b7d7df" stroke="#fff8e9" stroke-width="5"/><path d="M60 13V80M18 47H103" stroke="#fff8e9" stroke-width="3"/><rect x="120" y="14" width="180" height="42" rx="4" fill="#435d54"/><path d="M137 27H282M137 39H238" stroke="#eee5c8" stroke-width="3"/><rect x="120" y="69" width="180" height="48" rx="5" fill="#a77b59"/><rect x="114" y="62" width="192" height="13" rx="4" fill="#e1c9a5"/><ellipse cx="64" cy="109" rx="44" ry="17" fill="#c5a480"/><path d="M64 109V145M42 145H86" stroke="#7f6752" stroke-width="6"/><rect x="38" y="99" width="14" height="12" rx="2" fill="#f5eee0"/><path d="M52 101Q62 101 52 109" stroke="#f5eee0" stroke-width="3" fill="none"/>',
  apartment:'<rect x="12" y="12" width="296" height="89" fill="#e9dfca"/><rect x="25" y="23" width="80" height="58" fill="#a4c6d0" stroke="#fff9e8" stroke-width="5"/><path d="M65 23V81M25 52H105" stroke="#fff9e8" stroke-width="3"/><rect x="166" y="59" width="130" height="56" rx="12" fill="#658e81"/><rect x="154" y="88" width="150" height="36" rx="9" fill="#48776c"/><rect x="45" y="109" width="93" height="22" rx="7" fill="#ad8969"/><path d="M82 109V73" stroke="#79644d" stroke-width="5"/><path d="M60 76Q82 44 104 76Z" fill="#edc681"/>'
- };svg.innerHTML=base+(arts[kind]||arts.photo);return svg;
+
+});
+/** Return fresh decorative SVG DOM using the shared authored scene catalogue. */
+function recreationArt(kind){
+ const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");svg.setAttribute("viewBox","0 0 320 160");svg.setAttribute("aria-hidden","true");svg.classList.add("recreation-art");
+ svg.innerHTML=recreationArtBase+(recreationArtCatalogue[kind]||recreationArtCatalogue.photo);
+ return svg;
 }
 let toneContext=null,toneNodes=[],toneGeneration=0;
 function stopRecreationTone(){toneGeneration++;for(const n of toneNodes){try{n.stop();}catch{}}toneNodes=[];}
