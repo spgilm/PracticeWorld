@@ -35,7 +35,7 @@ function openCafePlay(){cafeOrigin=mode;mode="cafe-play";render();focusTitle();}
 function renderCafePlay(){
  const p=panel("Make a café snack");p.classList.add("cafe-play");
  const leave=()=>{cafeGame=cafePlay.transition(cafeGame,{type:"resume"});mode=cafeOrigin;render();focusTitle();};
- const act=(type,extra={})=>{const before=document.activeElement?.getAttribute("data-cafe-action");cafeGame=cafePlay.transition(cafeGame,{type,...extra});render();restoreFeatureActionFocus(screen,"[data-cafe-action]","cafeAction",before,focusTitle);if(type==="add"&&!reduceMotion&&!matchMedia("(prefers-reduced-motion: reduce)").matches){const layer=screen.querySelector(".cafe-stack .food-art:last-child");layer?.animate([{transform:"translate(-50%,-35px)",opacity:.45},{transform:"translate(-50%,0)",opacity:1}],{duration:280,easing:"ease-out"});}};
+ const act=(type,extra={})=>{const before=document.activeElement?.getAttribute("data-cafe-action");cafeGame=cafePlay.transition(cafeGame,{type,...extra});render();if(type==="idea"||type==="remake"){const target=screen.querySelector("[data-cafe-action]:not(:disabled)");if(target)target.focus();else focusTitle();}else restoreFeatureActionFocus(screen,"[data-cafe-action]","cafeAction",before,focusTitle);if(type==="add"&&!reduceMotion&&!matchMedia("(prefers-reduced-motion: reduce)").matches){const layer=screen.querySelector(".cafe-stack .food-art:last-child");layer?.animate([{transform:"translate(-50%,-35px)",opacity:.45},{transform:"translate(-50%,0)",opacity:1}],{duration:280,easing:"ease-out"});}};
  if(cafeGame.paused){p.append(el("p","Your snack is waiting for you."),button("Keep playing",()=>act("resume"),"primary"),button("Leave café",leave));return;}
  const welcome=el("div",undefined,"cafe-play-welcome");welcome.append(worldMorgan(),el("p","Morgan: Make any snack you like! Tap ingredients to stack them on your plate. You can try different combinations."));p.append(welcome);
  const scene=el("div",undefined,"cafe-counter"),plate=el("div",undefined,"cafe-plate");
@@ -53,9 +53,21 @@ function renderCafePlay(){
  for(const [id,label] of cafePlay.drinks){const b=button(label,()=>act("drink",{id}),"world-tile tone-sky");b.prepend(foodArt(id));b.dataset.scan="true";b.dataset.cafeAction=id;b.setAttribute("aria-pressed",String(cafeGame.drink===id));drinks.append(b);}
  const none=button("No drink",()=>act("drink",{id:null}));none.dataset.scan="true";drinks.append(none);p.append(drinks);
  const actions=el("div",undefined,"world-support");const undo=button("Remove last ingredient",()=>act("undo"));undo.disabled=!cafeGame.layers.length;const serve=worldTile("Serve my snack",()=>act("serve"),"yes","mint");serve.disabled=!cafeGame.layers.length&&!cafeGame.drink;actions.append(undo,serve);p.append(actions,button("Clear plate",()=>act("clear")));
+ // Offer optional ideas only as explicit actions. Never replace an in-progress snack.
+ const ideaSection=el("section",undefined,"cafe-servings");
+ ideaSection.append(el("h3","Snack ideas (optional)"),el("p",cafePlay.emptyPlate(cafeGame)?"Choose an idea to start, then change anything you like.":"Your snack is safe. Serve or clear it before starting another idea."));
+ const ideaGrid=el("div",undefined,"grid cafe-drinks");
+ for(const idea of cafePlay.ideas){
+  const b=button(idea.label,()=>act("idea",{id:idea.id}),"world-tile tone-sun");
+  b.prepend(foodArt(idea.layers[1]||idea.layers[0]));
+  b.dataset.scan="true";b.dataset.cafeAction="idea-"+idea.id;b.disabled=!cafePlay.emptyPlate(cafeGame);
+  ideaGrid.append(b);
+ }
+ ideaSection.append(ideaGrid);p.append(ideaSection);
  const collection=el("section",undefined,"cafe-servings");collection.append(el("h3","Snacks you made"));
  if(!cafeGame.served.length)collection.append(el("p","Your creations will appear here."));
- cafeGame.served.forEach((item,index)=>{const card=el("div",undefined,"cafe-serving");const art=el("div",undefined,"cafe-serving-art");for(const id of [...item.layers,...(item.drink?[item.drink]:[])])art.append(foodArt(id));card.append(art,el("p",[...item.layers,...(item.drink?[item.drink]:[])].join(", ")),button("Remove snack "+(index+1),()=>act("removeServing",{index})));collection.append(card);});p.append(collection);
+ cafeGame.served.forEach((item,index)=>{const card=el("div",undefined,"cafe-serving");const art=el("div",undefined,"cafe-serving-art");for(const id of [...item.layers,...(item.drink?[item.drink]:[])])art.append(foodArt(id));const again=button("Make snack "+(index+1)+" again",()=>act("remake",{index}));again.disabled=!cafePlay.emptyPlate(cafeGame);again.dataset.scan="true";again.dataset.cafeAction="remake-"+index;
+ card.append(art,el("p",[...item.layers,...(item.drink?[item.drink]:[])].join(", ")),again,button("Remove snack "+(index+1),()=>act("removeServing",{index})));collection.append(card);});p.append(collection);
  p.append(...manualScanControls(p),button("Take a break",()=>act("pause")),button("Leave café",leave),guidance("Free play. No score or recipe to get right."));
 }
 /**
