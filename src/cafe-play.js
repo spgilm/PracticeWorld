@@ -117,7 +117,7 @@ function advanceSeed(seed) {
  */
 function nextTicket(service) {
   let seed = advanceSeed(service.seed);
-  const recipe = serviceRecipes[seed % serviceRecipes.length];
+  const recipe = serviceRecipes[(seed >>> 16) % serviceRecipes.length];
   seed = advanceSeed(seed);
   const customer = customers[(seed >>> 16) % customers.length];
   seed = advanceSeed(seed);
