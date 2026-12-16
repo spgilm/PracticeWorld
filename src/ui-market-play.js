@@ -142,9 +142,11 @@ function shiftButton(label, type, id, disabled = false) {
 
 /** Render one product per catalogue entry with a quantity and native action. */
 function shiftProductGrid(list, verb, type, disabled = () => false) {
+  const counts = new Map();
+  for (const id of list) counts.set(id, (counts.get(id) || 0) + 1);
   const grid = el("div", undefined, "market-object-grid");
   for (const [id, label, , art] of marketPlay.goods) {
-    const count = list.filter(item => item === id).length;
+    const count = counts.get(id) || 0;
     if (!count) continue;
     const control = shiftButton(verb + " " + label + " (" + count + ")", type, id, disabled(id));
     control.classList.add("world-tile", "tone-mint");
@@ -240,7 +242,8 @@ function renderShiftChange(p, shift) {
 /** Hints are requested rather than automatically revealing an answer. */
 function shiftHint(shift) {
   if (shift.stage === "stock" && shift.held) return "Look for the " + shiftShelfLabels[marketPlay.shiftSections[shift.held]] + " shelf.";
-  if (shift.stage === "pick") return "Compare the customer order with your basket. Return any unneeded items.";
+  if (shift.stage === "pick") return "Compare the " + (shift.warehouse ? "shipment manifest" : "customer order") + " with your basket. Return any unneeded items.";
+  if (shift.stage === "pack") return "Pack each remaining product. You can unpack a product before dispatch." ;
   if (shift.stage === "scan") return "Scan every unit in the order before accepting payment.";
   if (shift.stage === "change") return "Subtract the order total from the payment. Change needed: " + formatShiftMoney(shift.paid - marketPlay.shiftTotal(shift)) + ".";
   return "Choose a delivery product or serve a customer when you are ready.";
@@ -266,6 +269,7 @@ function renderMarketShift(p, act, visit) {
   else if (shift.stage === "change") renderShiftChange(p, shift);
   else {
     p.append(el("h3", shift.warehouse ? "Shipment dispatched" : "Customer served"), shiftButton("Serve next customer", "customer", null, !shift.shelf.length),
+      shiftButton("Prepare warehouse shipment", "shipment", null, !shift.shelf.length),
       shiftButton("Return to stocking", "stock"));
   }
   const hint = el("p", "", "optional-guidance");
