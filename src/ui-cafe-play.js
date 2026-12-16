@@ -23,20 +23,26 @@ function foodArt(id){
  svg.innerHTML=art[id]||"";return svg;
 }
 let cafeGame=cafePlay.start(),cafeOrigin="home";
+let cafeServiceOpen = false;
 /**
  * Open the snack sandbox without resetting its state.
  * @returns {void} Captures originating mode, changes mode, renders and restores focus.
  */
-function openCafePlay(){cafeOrigin=mode;mode="cafe-play";render();focusTitle();}
+function openCafePlay(){cafeOrigin=mode;cafeServiceOpen=false;mode="cafe-play";render();focusTitle();}
 /**
  * Render the current plate and collections with native actions.
  * @returns {void} Replaces the panel and binds controls; transitions run only on activation.
  */
 function renderCafePlay(){
- const p=panel("Make a café snack");p.classList.add("cafe-play");
+ const p=panel(cafeServiceOpen ? "Restaurant service" : "Make a café snack");p.classList.add("cafe-play");
  const leave=()=>{cafeGame=cafePlay.transition(cafeGame,{type:"resume"});mode=cafeOrigin;render();focusTitle();};
  const act=(type,extra={})=>{const before=document.activeElement?.getAttribute("data-cafe-action");cafeGame=cafePlay.transition(cafeGame,{type,...extra});render();if(type==="idea"||type==="remake"){const target=screen.querySelector("[data-cafe-action]:not(:disabled)");if(target)target.focus();else focusTitle();}else restoreFeatureActionFocus(screen,"[data-cafe-action]","cafeAction",before,focusTitle);if(type==="add"&&!reduceMotion&&!matchMedia("(prefers-reduced-motion: reduce)").matches){const layer=screen.querySelector(".cafe-stack .food-art:last-child");layer?.animate([{transform:"translate(-50%,-35px)",opacity:.45},{transform:"translate(-50%,0)",opacity:1}],{duration:280,easing:"ease-out"});}};
  if(cafeGame.paused){p.append(el("p","Your snack is waiting for you."),button("Keep playing",()=>act("resume"),"primary"),button("Leave café",leave));return;}
+ if (cafeServiceOpen) {
+   renderRestaurantService(p);
+   p.append(...manualScanControls(p), button("Take a break", () => act("pause")), button("Leave café", leave), guidance("Fictional service practice. No real food, equipment or required tasks."));
+   return;
+ }
  const welcome=el("div",undefined,"cafe-play-welcome");welcome.append(worldMorgan(),el("p","Morgan: Make any snack you like! Tap ingredients to stack them on your plate. You can try different combinations."));p.append(welcome);
  const scene=el("div",undefined,"cafe-counter"),plate=el("div",undefined,"cafe-plate");
  plate.setAttribute("aria-label","Your snack");
@@ -56,6 +62,7 @@ function renderCafePlay(){
  const empty=cafePlay.emptyPlate(cafeGame);
  renderCafeIdeas(p,act,empty);
  renderCafeHistory(p,act,empty);
+ p.append(button("Practice restaurant service", openRestaurantService, "primary"));
  p.append(...manualScanControls(p),button("Take a break",()=>act("pause")),button("Leave café",leave),guidance("Free play. No score or recipe to get right."));
 }
 
@@ -91,4 +98,131 @@ function gardenPlantArt(id,stage){
  const flower={basil:"#92bd60",sunflower:"#ffd356",tomato:"#ef7469",mint:"#8fd3aa",lavender:"#b99ae3"}[id];
  svg.innerHTML='<ellipse cx="70" cy="115" rx="45" ry="10" fill="#829d70" opacity=".3"/><path d="M30 81H110L98 119H42Z" fill="#cf8c63" stroke="#8e5942" stroke-width="3"/><ellipse cx="70" cy="81" rx="40" ry="9" fill="#6c5140" stroke="#8e5942" stroke-width="3"/>'+(stage===undefined?'':stage===0?'<path d="M70 81V61M70 71Q45 63 47 52Q69 51 70 71" fill="#7bc77a" stroke="#36764b" stroke-width="4"/>':'<path d="M70 81V25M70 58Q30 56 34 37Q60 33 70 58M70 48Q104 30 111 46Q96 64 70 48" fill="#78c87b" stroke="#397d50" stroke-width="4"/>'+ (stage===2?'<circle cx="70" cy="24" r="19" fill="'+flower+'" stroke="#50714b" stroke-width="3"/><circle cx="70" cy="24" r="7" fill="#e6b96a"/>':''));
  return svg;
+}
+
+
+/** Enter restaurant service without disturbing an unfinished personal snack. */
+function openRestaurantService() {
+  cafeGame = cafePlay.transition(cafeGame, {
+    type: "startService", seed: Math.floor(Math.random() * 0x100000000)
+  });
+  cafeServiceOpen = true;
+  render();
+  focusTitle();
+}
+
+function restaurantAction(type, id) {
+  const before = document.activeElement?.dataset.cafeAction;
+  cafeGame = cafePlay.transition(cafeGame, {type: "service", action: {type, id}});
+  render();
+  restoreFeatureActionFocus(screen, "[data-cafe-action]", "cafeAction", before, focusTitle);
+  announce(cafeGame.service.notice);
+}
+
+function restaurantButton(label, type, id, disabled = false) {
+  const control = button(label, () => restaurantAction(type, id), "primary");
+  control.dataset.scan = "true";
+  control.dataset.cafeAction = "service-" + type + "-" + (id ?? "");
+  control.disabled = disabled;
+  return control;
+}
+
+function restaurantFoodList(items) {
+  const tray = el("div", undefined, "cafe-serving-art");
+  for (const id of items) tray.append(foodArt(id));
+  return tray;
+}
+
+function restaurantDescription(plate) {
+  const names = new Map([...cafePlay.ingredients, ...cafePlay.drinks]);
+  const layers = plate.layers.map(id => names.get(id)).join(" → ") || "Empty";
+  return "Layers: " + layers + " · Drink: " + (names.get(plate.drink) || "None");
+}
+
+/** Show the authored ticket alongside the player's current preparation. */
+function renderRestaurantTicket(p, service) {
+  const ticket = service.ticket;
+  const card = el("section", undefined, "market-container");
+  card.append(el("h3", "Customer order"), characterIllustration(ticket.customer, "waiting"),
+    el("p", ticket.customer + ": " + ticket.label),
+    restaurantFoodList([...ticket.layers, ...(ticket.drink ? [ticket.drink] : [])]),
+    el("p", restaurantDescription(ticket)));
+  p.append(card);
+}
+
+function renderRestaurantPlate(p, plate) {
+  const card = el("section", undefined, "market-container");
+  card.append(el("h3", "Your preparation"),
+    restaurantFoodList([...plate.layers, ...(plate.drink ? [plate.drink] : [])]),
+    el("p", restaurantDescription(plate)));
+  p.append(card);
+}
+
+/** Reuse the free-play ingredient and drink transitions, with distinct focus keys. */
+function renderRestaurantPreparation(p, plate) {
+  const ingredients = el("div", undefined, "cafe-ingredient-grid");
+  for (const [id, label] of cafePlay.ingredients) {
+    const control = restaurantButton("Add " + label, "add", id, plate.layers.length >= cafePlay.layerLimit);
+    control.classList.add("world-tile", "tone-mint");
+    control.prepend(foodArt(id));
+    ingredients.append(control);
+  }
+  const drinks = el("div", undefined, "grid cafe-drinks");
+  for (const [id, label] of cafePlay.drinks) {
+    const control = restaurantButton("Choose " + label, "drink", id);
+    control.classList.add("world-tile", "tone-sky");
+    control.prepend(foodArt(id));
+    control.setAttribute("aria-pressed", String(plate.drink === id));
+    drinks.append(control);
+  }
+  p.append(el("h3", "Prepare the food"), ingredients, el("h3", "Prepare the drink"), drinks,
+    restaurantButton("No drink", "drink", null),
+    restaurantButton("Undo ingredient", "undo", null, !plate.layers.length),
+    restaurantButton("Clear preparation", "clear"),
+    restaurantButton("Review order", "review"));
+}
+
+/** The ticket remains visible throughout preparation, review and correction. */
+function renderRestaurantService(p) {
+  const service = cafeGame.service;
+  const notice = el("p", service.notice, "reply");
+  notice.setAttribute("role", "status");
+  p.append(notice);
+  if (["ready", "done"].includes(service.stage)) {
+    for (const [id, label] of [["guided", "Standard orders"], ["mixed", "Varied food and drink orders"]]) {
+      const control = restaurantButton(label, "difficulty", id);
+      control.setAttribute("aria-pressed", String(service.difficulty === id));
+      p.append(control);
+    }
+    p.append(restaurantButton("Welcome next customer", "customer"));
+  } else {
+    renderRestaurantTicket(p, service);
+    if (service.stage === "order") p.append(restaurantButton("Accept order", "accept"));
+    if (["prepare", "review"].includes(service.stage)) renderRestaurantPlate(p, service.plate);
+    if (service.stage === "prepare") renderRestaurantPreparation(p, service.plate);
+    if (service.stage === "review") p.append(restaurantButton("Edit order", "edit"), restaurantButton("Serve customer", "serve"));
+    const hint = el("p", "", "optional-guidance");
+    hint.setAttribute("role", "status");
+    const show = button("Show order hint", () => {
+      const next = service.ticket.layers[service.plate.layers.length];
+      hint.textContent = service.stage === "prepare" && next
+        ? "Compare the layers in order. Next requested layer: " + next + "."
+        : "Compare your preparation with the customer order, including the drink.";
+    });
+    show.dataset.scan = "true";
+    p.append(show, hint, restaurantButton("Set order aside", "cancel"));
+  }
+  if (service.served.length) {
+    const history = el("section", undefined, "cafe-servings");
+    history.append(el("h3", "Orders served"));
+    for (const entry of service.served) {
+      history.append(el("p", entry.customer + " · " + restaurantDescription(entry)));
+    }
+    p.append(history);
+  }
+  p.append(button("Return to free play", () => {
+    cafeServiceOpen = false;
+    render();
+    focusTitle();
+  }));
 }
