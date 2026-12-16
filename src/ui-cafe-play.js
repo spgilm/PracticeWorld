@@ -147,6 +147,7 @@ function renderRestaurantTicket(p, service) {
     el("p", ticket.customer + ": " + ticket.label),
     restaurantFoodList([...ticket.layers, ...(ticket.drink ? [ticket.drink] : [])]),
     el("p", restaurantDescription(ticket)));
+  if (ticket.table) card.append(el("p", "Deliver to table " + ticket.table));
   p.append(card);
 }
 
@@ -184,12 +185,13 @@ function renderRestaurantPreparation(p, plate) {
 
 /** The ticket remains visible throughout preparation, review and correction. */
 function renderRestaurantService(p) {
+  p.classList.add("restaurant-service");
   const service = cafeGame.service;
   const notice = el("p", service.notice, "reply");
   notice.setAttribute("role", "status");
   p.append(notice);
   if (["ready", "done"].includes(service.stage)) {
-    for (const [id, label] of [["guided", "Standard orders"], ["mixed", "Varied food and drink orders"]]) {
+    for (const [id, label] of [["guided", "Standard orders"], ["mixed", "Varied food and drink orders"], ["table", "Table service practice"]]) {
       const control = restaurantButton(label, "difficulty", id);
       control.setAttribute("aria-pressed", String(service.difficulty === id));
       p.append(control);
@@ -197,17 +199,16 @@ function renderRestaurantService(p) {
     p.append(restaurantButton("Welcome next customer", "customer"));
   } else {
     renderRestaurantTicket(p, service);
+    p.append(restaurantButton("Ask customer to repeat order", "repeat"));
     if (service.stage === "order") p.append(restaurantButton("Accept order", "accept"));
-    if (["prepare", "review"].includes(service.stage)) renderRestaurantPlate(p, service.plate);
+    if (["prepare", "review", "delivery"].includes(service.stage)) renderRestaurantPlate(p, service.plate);
     if (service.stage === "prepare") renderRestaurantPreparation(p, service.plate);
     if (service.stage === "review") p.append(restaurantButton("Edit order", "edit"), restaurantButton("Serve customer", "serve"));
+    if (service.stage === "delivery") renderRestaurantDelivery(p);
     const hint = el("p", "", "optional-guidance");
     hint.setAttribute("role", "status");
     const show = button("Show order hint", () => {
-      const next = service.ticket.layers[service.plate.layers.length];
-      hint.textContent = service.stage === "prepare" && next
-        ? "Compare the layers in order. Next requested layer: " + next + "."
-        : "Compare your preparation with the customer order, including the drink.";
+      hint.textContent = cafePlay.serviceHint(service);
     });
     show.dataset.scan = "true";
     p.append(show, hint, restaurantButton("Set order aside", "cancel"));
@@ -216,7 +217,7 @@ function renderRestaurantService(p) {
     const history = el("section", undefined, "cafe-servings");
     history.append(el("h3", "Orders served"));
     for (const entry of service.served) {
-      history.append(el("p", entry.customer + " · " + restaurantDescription(entry)));
+      history.append(el("p", entry.customer + (entry.table ? " · Table " + entry.table : "") + " · " + restaurantDescription(entry)));
     }
     p.append(history);
   }
@@ -225,4 +226,18 @@ function renderRestaurantService(p) {
     render();
     focusTitle();
   }));
+}
+
+/** Offer equivalent native controls for each table, without a timed route. */
+function renderRestaurantDelivery(panel) {
+  const tables = el("div", undefined, "market-object-grid");
+  for (const number of cafePlay.serviceTables) {
+    const control = restaurantButton("Deliver to table " + number, "deliver", number);
+    control.classList.add("world-tile", "tone-sky");
+    const illustration = el("span", "🍽️", "restaurant-table-art");
+    illustration.setAttribute("aria-hidden", "true");
+    control.prepend(illustration);
+    tables.append(control);
+  }
+  panel.append(el("h3", "Choose customer table"), tables, restaurantButton("Edit order", "edit"));
 }
