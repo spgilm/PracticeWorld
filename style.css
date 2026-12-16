@@ -1545,6 +1545,7 @@ nav[aria-label="Practice modes"] #shared-aac-toggle{background:#c7e9ff}nav[aria-
 @media(max-width:650px){.cafe-ingredient-grid,.garden-pot-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cafe-counter{padding:8px;min-height:205px}.cafe-stack .food-art{height:70px}.cafe-play-welcome .world-morgan{width:58px}.garden-pot-grid .garden-pot-button{min-height:112px}}
 
 /* 32 · Connected play spaces use the same picture-first cartoon theme. */
+/* Venue styles below build on sections 22–23 and 27–31. Keep the final responsive and accessibility overrides in their original cascade order; see docs/STYLE_GUIDE.md. */
 .market-object-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:8px 0}
 .market-object-grid .world-tile{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;min-height:104px;padding:8px;overflow-wrap:anywhere}
 .market-object-grid .food-art,.market-object-grid .recreation-art{max-width:105px}
