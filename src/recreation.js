@@ -6,8 +6,9 @@
 // Untimed recreational state, with no personal data, compulsory goals or economic rewards.
 const melodyLimit = 16;
 const melodyCollectionLimit = 8;
+const musicPaces = Object.freeze({gentle: 0.40, standard: 0.24});
 const stops=["Town square","Garden","Lakeside","Arts center"],colors=["teal","blue","plum","gold","green"],views=["Town square","Lakeside","Garden","Arts center"],notes=["C","D","E","G","A"];
-function start(){return {destination:null,stop:0,riding:false,golf:0,cast:false,fish:[],catchCount:0,music:[],melodies:[],accessory:"none",photos:[],art:[],access:{motion:true,density:"full",help:true,contrast:false}};}
+function start(){return {destination:null,stop:0,riding:false,golf:0,cast:false,fish:[],catchCount:0,music:[],melodies:[],musicPace:"standard",accessory:"none",photos:[],art:[],access:{motion:true,density:"full",help:true,contrast:false}};}
 /** Check a collection index before accessing or removing a saved melody. */
 function validMelodyIndex(state, index) {
   return Number.isInteger(index) && index >= 0 && index < state.melodies.length;
@@ -25,6 +26,9 @@ function transition(s,a){
  case "release":return {...s,cast:false};
  case "note":if(!notes.includes(a.id))throw Error("Unknown note");return {...s,music:[...s.music.slice(-(melodyLimit-1)),a.id]};
  case "clearMusic":return {...s,music:[]};
+ case "musicPace":
+  if (!Object.hasOwn(musicPaces, a.id)) throw Error("Unknown music pace");
+  return {...s, musicPace: a.id};
  case "undoNote":
   return s.music.length ? {...s, music: s.music.slice(0, -1)} : s;
  case "saveMelody": {
@@ -48,5 +52,5 @@ function transition(s,a){
  case "access":if(!Object.hasOwn(s.access,a.key)||(a.key==="density"?!["full","simple"].includes(a.value):typeof a.value!=="boolean"))throw Error("Invalid preference");return {...s,access:{...s.access,[a.key]:a.value}};
  default:throw Error("Unknown recreation action");
  }}
-const api={start,transition,stops,views,notes,melodyLimit,melodyCollectionLimit};if(typeof module!=="undefined")module.exports=api;else globalThis.recreation=api;
+const api={start,transition,stops,views,notes,melodyLimit,melodyCollectionLimit,musicPaces};if(typeof module!=="undefined")module.exports=api;else globalThis.recreation=api;
 })();
