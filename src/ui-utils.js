@@ -80,9 +80,12 @@ function authoredLineButton(label, value) {
  * @returns {void} Moves focus only; does not commit gameplay state.
  */
 function restoreFeatureActionFocus(root, selector, datasetKey, previous, fallback) {
-  const next = [...root.querySelectorAll(selector)].find(control =>
-    control.dataset[datasetKey] === previous && !control.disabled
-  );
-  if (next) next.focus();
-  else fallback();
+  // Query once; stop on the first matching enabled control without copying the NodeList.
+  for (const control of root.querySelectorAll(selector)) {
+    if (control.dataset[datasetKey] === previous && !control.disabled) {
+      control.focus();
+      return;
+    }
+  }
+  fallback();
 }
