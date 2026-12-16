@@ -70,6 +70,13 @@
       throw Error("Unknown grocery");
     }
 
+    if (a.type === "startShift") return s.shift ? s : {...s, shift: startShift(a.seed, a.difficulty)};
+    if (a.type === "shift") {
+      if (!s.shift) return s;
+      const shift = shiftTransition(s.shift, a.action);
+      return shift === s.shift ? s : {...s, shift};
+    }
+
     switch (a.type) {
       // Shopping: a reviewed basket must be reopened before editing.
       case "add":
@@ -158,7 +165,143 @@
     return !s.paused && !!s.pet && !s.petToy;
   }
 
-  const api = { goods, petToys, start, total, transition, checkout, canQuickInteract };
+  // Employee practice uses the same product catalogue as shopping, but no
+  // transaction can debit the player's personal wallet or cupboard.
+  const shiftSections = Object.freeze({bread: "bakery", cheese: "chilled", tomato: "produce", cucumber: "produce", water: "drinks", juice: "drinks"});
+  const changeDenominations = Object.freeze([2000, 1000, 500, 100, 25, 10, 5, 1]);
+  const paymentBills = [500, 1000, 2000, 5000];
+  const centsOffsets = [25, 50, 75, 25, 50, 75];
+  const shiftCapacity = 24;
+
+  /** Begin an optional shift with a reproducible order sequence and a delivery. */
+  function startShift(seed = 1, difficulty = "simple") {
+    if (!Number.isInteger(seed) || seed < 0 || seed > 0xffffffff) throw Error("Invalid shift seed");
+    if (!["simple", "mixed"].includes(difficulty)) throw Error("Invalid difficulty");
+    return {
+      seed, difficulty, delivery: ids.flatMap(id => [id, id]), shelf: [],
+      held: null, order: [], picked: [], scanned: [], paid: 0, change: [],
+      stage: "stock", notice: "Choose a delivery item and its shelf.", completed: 0
+    };
+  }
+
+  /** Prices are integer cents; mixed practice adds authored coin amounts. */
+  function shiftPrice(id, difficulty) {
+    const index = ids.indexOf(id);
+    if (index < 0 || !["simple", "mixed"].includes(difficulty)) throw Error("Invalid price");
+    return goods[index][2] * 100 + (difficulty === "mixed" ? centsOffsets[index] : 0);
+  }
+
+  function shiftTotal(shift) {
+    return shift.order.reduce((sum, id) => sum + shiftPrice(id, shift.difficulty), 0);
+  }
+
+  function selectedChange(shift) {
+    return shift.change.reduce((sum, value) => sum + value, 0);
+  }
+
+  function nextShiftSeed(seed) {
+    return (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+  }
+
+  /** Sample available units without replacement, then choose a covering bill. */
+  function createShiftOrder(shift) {
+    if (shift.held || !shift.shelf.length || !["stock", "done"].includes(shift.stage)) return shift;
+    let seed = nextShiftSeed(shift.seed);
+    const count = Math.min(shift.shelf.length, 1 + seed % (shift.difficulty === "mixed" ? 4 : 2));
+    const available = [...shift.shelf];
+    const order = [];
+    for (let index = 0; index < count; index++) {
+      seed = nextShiftSeed(seed);
+      order.push(available.splice(seed % available.length, 1)[0]);
+    }
+    const total = order.reduce((sum, id) => sum + shiftPrice(id, shift.difficulty), 0);
+    const bills = paymentBills.filter(value => value >= total);
+    seed = nextShiftSeed(seed);
+    return {...shift, seed, order, picked: [], scanned: [], paid: bills[seed % bills.length],
+      change: [], stage: "pick", notice: "A customer has an order. Find the requested products."};
+  }
+
+  function shiftNotice(shift, notice) {
+    return {...shift, notice};
+  }
+
+  /** Apply one inventory or cashier action, never moving an unvalidated unit. */
+  function shiftTransition(shift, action) {
+    const {type, id} = action;
+    if (["hold", "retrieve", "returnPicked", "scan"].includes(type) && !ids.includes(id)) {
+      throw Error("Unknown grocery");
+    }
+    switch (type) {
+      case "difficulty":
+        if (!["simple", "mixed"].includes(id)) throw Error("Invalid difficulty");
+        return ["stock", "done"].includes(shift.stage) ? {...shift, difficulty: id} : shift;
+      case "stock":
+        if (shift.stage !== "done") return shift;
+        return {...shift, stage: "stock", order: [], picked: [], scanned: [], paid: 0, change: [],
+          notice: "Choose a delivery item and its shelf."};
+      case "delivery":
+        if (!["stock", "done"].includes(shift.stage) || shift.held || shift.delivery.length ||
+            shift.shelf.length + ids.length > shiftCapacity) return shift;
+        return {...shift, delivery: [...ids], notice: "A new delivery is ready to stock."};
+      case "hold":
+        if (shift.stage !== "stock" || shift.held || !shift.delivery.includes(id)) return shift;
+        return {...shift, delivery: without(shift.delivery, id), held: id,
+          notice: "Choose the matching shelf for the selected product."};
+      case "returnHeld":
+        return shift.stage === "stock" && shift.held
+          ? {...shift, delivery: [...shift.delivery, shift.held], held: null, notice: "Product returned to delivery."} : shift;
+      case "place":
+        if (!Object.values(shiftSections).includes(id)) throw Error("Unknown shelf");
+        if (shift.stage !== "stock" || !shift.held) return shift;
+        if (shiftSections[shift.held] !== id) return shiftNotice(shift, "Try another shelf, or use the optional hint.");
+        return {...shift, shelf: [...shift.shelf, shift.held], held: null, notice: "Product stocked. Continue or serve a customer."};
+      case "customer":
+        return createShiftOrder(shift);
+      case "retrieve": {
+        if (shift.stage !== "pick" || !shift.shelf.includes(id)) return shift;
+        const requested = shift.order.filter(item => item === id).length;
+        const picked = shift.picked.filter(item => item === id).length;
+        if (picked >= requested) return shiftNotice(shift, "That product is not needed in this quantity. Try another item.");
+        return {...shift, shelf: without(shift.shelf, id), picked: [...shift.picked, id], notice: "Product added to the customer order."};
+      }
+      case "returnPicked":
+        if (shift.stage !== "pick" || !shift.picked.includes(id)) return shift;
+        return {...shift, picked: without(shift.picked, id), shelf: [...shift.shelf, id], notice: "Product returned to the shelf."};
+      case "reviewOrder":
+        if (shift.stage !== "pick" || shift.picked.length !== shift.order.length) return shift;
+        return {...shift, stage: "scan", notice: "Scan each product at the checkout."};
+      case "scan":
+        if (shift.stage !== "scan" ||
+            shift.scanned.filter(item => item === id).length >= shift.picked.filter(item => item === id).length) return shift;
+        return {...shift, scanned: [...shift.scanned, id], notice: "Product scanned."};
+      case "payment":
+        if (shift.stage !== "scan" || shift.scanned.length !== shift.order.length) return shift;
+        return {...shift, stage: "change", notice: "Choose bills and coins for the customer's change."};
+      case "addChange":
+        if (!changeDenominations.includes(id)) throw Error("Unknown denomination");
+        if (shift.stage !== "change" || shift.change.length >= 100) return shift;
+        return {...shift, change: [...shift.change, id]};
+      case "undoChange":
+        return shift.stage === "change" ? {...shift, change: shift.change.slice(0, -1)} : shift;
+      case "clearChange":
+        return shift.stage === "change" ? {...shift, change: []} : shift;
+      case "finish":
+        if (shift.stage !== "change") return shift;
+        if (selectedChange(shift) !== shift.paid - shiftTotal(shift)) {
+          return shiftNotice(shift, "Check the change. You can adjust it or ask for a hint.");
+        }
+        return {...shift, stage: "done", completed: Math.min(9999, shift.completed + 1),
+          picked: [], notice: "The customer received their order and correct change."};
+      case "cancelOrder":
+        if (!["pick", "scan", "change"].includes(shift.stage)) return shift;
+        return {...shift, shelf: [...shift.shelf, ...shift.picked], order: [], picked: [], scanned: [],
+          paid: 0, change: [], stage: "stock", notice: "Order returned to the shelf. You can stop or stock more."};
+      default:
+        throw Error("Unknown employee action");
+    }
+  }
+
+  const api = { goods, petToys, start, total, transition, checkout, canQuickInteract, startShift, shiftTransition, shiftPrice, shiftTotal, selectedChange, shiftSections, changeDenominations };
   if (typeof module !== "undefined") module.exports = api;
   else globalThis.marketPlay = api;
 })();
