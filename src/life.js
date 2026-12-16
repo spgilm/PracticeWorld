@@ -20,16 +20,31 @@ const followupTail={"event-0:0:1":[["Okay, let's listen to music.","Thank you."]
 const closing=[["Thank you.","You're welcome."],["See you later.","See you later."]];
 const recovery=[["Can you say that again?",""],["I need more time.","Of course. Take your time."]];
 const stopChoice="I would like to stop.";
+/**
+ * Resolve authored follow-up rows consistently for both display and reply matching.
+ * Invalid or unrecognized branch keys fall back to the existing closing choices.
+ * @param {object} s Current conversation state.
+ * @param {object} e Authored event.
+ * @returns {string[][]} Read-only authored option/reply pairs.
+ */
+function followupRows(s,e){
+ const key=s.replyKey;
+ if(key?.startsWith("tail:"+e.id+":"))return followupTail[key.slice(5)]||closing;
+ if(key?.startsWith(e.id+":"))return followupBranches[e.id]?.[Number(key.split(":")[1])]||closing;
+ return key==="recovery"?recovery:closing;
+}
 function opening(s){return s.turn===0||s.replyKey==="opening";}
+/** Present authored choices for the active response branch, preserving order. */
 function followup(s,e){
  if(opening(s))return e.options;
- const rows=s.replyKey?.startsWith("tail:"+e.id+":")?followupTail[s.replyKey.slice(5)]:s.replyKey?.startsWith(e.id+":")?followupBranches[e.id]?.[Number(s.replyKey.split(":")[1])]:s.replyKey==="recovery"?recovery:closing;
- return [...(rows||closing).map(row=>row[0]),"Can you explain another way?",stopChoice].filter((v,i,a)=>a.indexOf(v)===i);
+ const rows=followupRows(s,e);
+ return [...rows.map(row=>row[0]),"Can you explain another way?",stopChoice].filter((v,i,a)=>a.indexOf(v)===i);
 }
+/** Match a transient response against the same rows shown to the player. */
 function authoredFollowup(s,e,message){
  if(opening(s))return null;
- const rows=s.replyKey?.startsWith("tail:"+e.id+":")?followupTail[s.replyKey.slice(5)]:s.replyKey?.startsWith(e.id+":")?followupBranches[e.id]?.[Number(s.replyKey.split(":")[1])]:s.replyKey==="recovery"?recovery:closing;
- const available=rows||closing,index=available.findIndex(row=>normalize(row[0])===normalize(message)),found=available[index];
+ const rows=followupRows(s,e);
+ const normalized=Q.normalizeMessage(message),index=rows.findIndex(row=>Q.normalizeMessage(row[0])===normalized),found=rows[index];
  const tailKey=s.replyKey?.startsWith(e.id+":")?s.replyKey+":"+index:null;
  return found?{label:found[0],reply:found[1]||s.reply,repeat:!found[1],tailKey:tailKey&&Object.hasOwn(followupTail,tailKey)?"tail:"+tailKey:null}:null;
 }
@@ -43,21 +58,21 @@ function nextReplyKey(s,e,first,follow,explicit,pose,paused){
 }
 function options(s){return followup(s,current(s));}
 function playerRole(e){if(e.role==="staff")return "Support staff";return ({supervisor:"Employee",coworker:"Coworker",customer:"Store employee","bus driver":"Bus passenger",cashier:"Customer",neighbor:"Neighbor",housemate:"Housemate","support partner":"Person getting ready"})[e.relation]||"Learner";}
-function normalize(value){return value.trim().toLowerCase().replace(/[’]/g,"'").replace(/[.!?,]+$/g,"").replace(/\s+/g," ");}
 function send(s,message,method){if(s.paused)return s;if(!["choice","text","aac"].includes(method)||typeof message!=="string"||!message.trim()||message.length>600)throw Error("Invalid response");const e=current(s),t=message.trim().toLowerCase().replace(/[’]/g,"'");let reply,pose="listening",paused=false;
 if(method==="choice"&&!options(s).includes(message))throw Error("Unknown response option");
-const first=opening(s)?e.options.findIndex(o=>normalize(o)===normalize(message)):-1,follow=authoredFollowup(s,e,message);
+const normalized=Q.normalizeMessage(message);
+const first=opening(s)?e.options.findIndex(o=>Q.normalizeMessage(o)===normalized):-1,follow=authoredFollowup(s,e,message);
 const explicit=first>=0||follow?null:Q.respond(s,message,{role:s.role,explanation:s.replyKey?.startsWith(e.id+":")||s.replyKey?.startsWith("tail:"+e.id+":")?s.reply:e.follow});
 if(explicit){reply=explicit.text;pose=explicit.pose;paused=explicit.paused;}
-else if(normalize(message)==="i would like to stop"){reply="Of course. We can stop here.";pose="waiting";paused=true;}
+else if(normalized==="i would like to stop"){reply="Of course. We can stop here.";pose="waiting";paused=true;}
 else if(first>=0){reply=choiceReplies[e.id][first];if(s.role==="learner"&&first===1&&["event-4","event-7","event-9"].includes(e.id)){paused=true;pose="waiting";}else if(s.role==="staff"&&e.id==="event-1")pose="waiting";}
-else if(follow){reply=follow.reply;if(normalize(message)==="see you later"||s.role==="learner"&&/\b(a break|more time|need space)\b/.test(t)){paused=true;pose="waiting";}}
+else if(follow){reply=follow.reply;if(normalized==="see you later"||s.role==="learner"&&/\b(a break|more time|need space)\b/.test(t)){paused=true;pose="waiting";}}
 else if(s.role==="learner"&&(/^(no|stop|not now|finished|leave me alone)[.! ]*$/.test(t)||/^(not now|no, thank you)\b/.test(t)||/\b(a break|more time|stop asking|need space)\b/.test(t))){reply="Of course. Take the time you need. No response is required.";pose="waiting";paused=true;}
 else if(s.role==="staff"&&/\b(take your time|i'll wait|give you time)\b/.test(t)){reply="Thank you. I'll let you know when I'm ready.";pose="waiting";}
 else if(s.role==="staff"&&e.id==="event-0"&&/\b(must go|have to go|need to go)\b/.test(t)){reply="I said I do not want to go. Please respect my choice.";pose="waiting";}
 else if(/\b(misunderstood|not what i meant|clarify)\b/.test(t)){reply="We may have misunderstood each other. We can try again or stop.";pose="thinking";}
 
-else if(normalize(message)==="thank you"){reply="You are welcome. You can continue or leave whenever you choose.";}
+else if(normalized==="thank you"){reply="You are welcome. You can continue or leave whenever you choose.";}
 else if(/\b(help|show me|repeat|don't understand|explain)\b/.test(t)){reply=s.role==="staff"?"I can try to explain what I want, when I'm ready.":"I can show you or explain another way, if you want.";}
 else {reply="I may not understand every message in this simulation. You can clarify, choose another way to communicate, or stop.";pose="thinking";}
 return {...s,reply,pose,paused,replyKey:nextReplyKey(s,e,first,follow,explicit,pose,paused),lastChoice:first>=0?e.options[first]:follow?follow.label:method==="choice"?message:null,turn:s.turn+1,communication:Q.continuity(s,explicit,pose),interaction:{lastMethod:method,turns:Math.min((s.interaction?.turns||0)+1,100),repair:pose==="thinking"}};}
