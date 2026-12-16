@@ -62,7 +62,38 @@ function clearSkillHelper(){helper=null;helperMethod="choice";helperTokens=[];he
 /** Restore matching hands-on state or initialize it for the selected activity. */
 function prepareHands(kind,s){if(!hands||hands.kind!==kind||hands.id!==s.id){const cached=skillReturn&&skillCache["hands-"+kind+"-"+s.id];hands=cached||{...H.initial(kind,s.id),enabled:skillReturn&&document.body.classList.contains("game-view")};}}
 // Commit the domain action before rendering, narration, sound or disposable animation.
-function skillAct(type,id){const s=mode==="kitchen"?kitchen:daily,was=hands.held,result=H.operate(hands,s,{type,id}),plan=R.transfer(hands.kind,s.id,type,was,result.hands.held,result.accepted);const locate=slot=>slot==="inventory"?screen.querySelector(".hands-inventory"):Array.from(screen.querySelectorAll("[data-scene-slot]")).find(n=>n.dataset.sceneSlot===slot);const origin=plan?locate(plan.from)?.getBoundingClientRect():null;hands=result.hands;if(mode==="kitchen")kitchen=result.activity;else daily=result.activity;clearSkillHelper();render();focusTitle();announce(result.notice);if(document.getElementById("audio-auto").checked)practiceAudio.readAuthored(result.notice);if(result.accepted&&["pick","place","remove","return"].includes(type)){globalThis.skillSound?.play(type);R.animate(plan,origin,plan&&locate(plan.to),I.art,reduceMotion||matchMedia("(prefers-reduced-motion: reduce)").matches);}}
+/**
+ * Find the current scene slot without allocating a temporary array.
+ * @param {string} slot Authored slot ID or inventory.
+ * @returns {HTMLElement|undefined|null} Matching current DOM element.
+ */
+function findSkillSceneSlot(slot){
+ if(slot==="inventory")return screen.querySelector(".hands-inventory");
+ for(const node of screen.querySelectorAll("[data-scene-slot]")){
+  if(node.dataset.sceneSlot===slot)return node;
+ }
+}
+
+/** Commit a hands-on action before redraw, optional narration and visual feedback. */
+function skillAct(type,id){
+ const s=mode==="kitchen"?kitchen:daily;
+ const was=hands.held;
+ const result=H.operate(hands,s,{type,id});
+ const plan=R.transfer(hands.kind,s.id,type,was,result.hands.held,result.accepted);
+ const origin=plan?findSkillSceneSlot(plan.from)?.getBoundingClientRect():null;
+ hands=result.hands;
+ if(mode==="kitchen")kitchen=result.activity;
+ else daily=result.activity;
+ clearSkillHelper();
+ render();
+ focusTitle();
+ announce(result.notice);
+ if(document.getElementById("audio-auto").checked)practiceAudio.readAuthored(result.notice);
+ if(result.accepted&&["pick","place","remove","return"].includes(type)){
+  globalThis.skillSound?.play(type);
+  R.animate(plan,origin,plan&&findSkillSceneSlot(plan.to),I.art,reduceMotion||matchMedia("(prefers-reduced-motion: reduce)").matches);
+ }
+}
 /** Render the optional hands-on controls from the active skill and held object. */
 function renderHands(p,kind,s){
  const d=H.definition(kind,s.id),box=el("section",undefined,"hands-panel");box.setAttribute("aria-label","Hands-on scene controls");
