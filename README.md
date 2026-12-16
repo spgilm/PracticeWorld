@@ -10,6 +10,7 @@
 - Shop with fictional money, pack purchased groceries from your cupboard and make a picnic.
 - Choose a fictional pet and interact using toys or care items.
 - Explore the town, customize an avatar and apartment, visit shops and recreational venues.
+- Practice supermarket work: stock deliveries, pick customer orders, scan products and count change using whole-dollar or mixed-coin prices.
 - Play golf, fish, compose and save melodies, choose a gentle or standard playback pace, and collect illustrated photos and artwork. Reopen a gallery painting as an independent studio copy.
 - Choose contextual replies, use AAC, or request a break; staff can select separate support scenarios.
 
