@@ -1592,3 +1592,26 @@ nav[aria-label="Practice modes"] #shared-aac-toggle{background:#c7e9ff}nav[aria-
 .pet-play-scene>.recreation-art{margin:auto}.pet-held-item{font-size:2.5rem;line-height:1.3}
 .high-contrast-play .market-container,.high-contrast-play .market-wallet,.high-contrast-play .picnic-mat,.high-contrast-play .pet-play-scene{background:#fff;color:#000;border-color:#000;box-shadow:none}
 @media(max-width:600px){.market-object-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.market-object-grid .world-tile{min-height:94px;padding:5px}.market-play .cafe-play-welcome>.recreation-art{width:65px}.market-container{padding:8px}}
+
+/* Employee practice: department layout and readable product controls. */
+.shift-shelves {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.shift-shelves > .market-container {
+  min-width: 0;
+  margin: 0;
+}
+.shift-shelves .market-object-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.employee-practice .market-object-grid button {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 650px) {
+  .shift-shelves {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
