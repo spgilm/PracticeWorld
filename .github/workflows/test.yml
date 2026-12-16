@@ -23,11 +23,16 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
       - run: npm install --no-save --package-lock=false @playwright/test@1.51.1 @axe-core/playwright@4.10.2
       - run: npx playwright install --with-deps chromium
+      - name: Opt-in paired profile (existing Chromium runner)
+        if: github.event_name == 'push' && contains(github.event.head_commit.message, '[paired-profile]')
+        run: node scripts/compare-profiles.js 7efa9e40 "$GITHUB_SHA"
       - run: |
           node scripts/build.js
           python3 -m http.server 8000 --directory dist &
