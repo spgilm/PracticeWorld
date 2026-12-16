@@ -95,6 +95,38 @@ const journeys={
   pick("Go home","finish")]),
  finish:place("My apartment","residence","Your day is yours. You can play again or choose something else.",()=>[])
  }},
+ "restaurant-day":{id:"restaurant-day",title:"Go out for a meal",icon:"🍽️",start:"home",nodes:{
+ home:place("My apartment","residence","Would you like to visit a restaurant?",()=>[
+  pick("Walk to the restaurant","arrival",{travel:"Walk"}),pick("Take the bus","bus",{travel:"Bus"}),pick("Stay home","finish")]),
+ bus:place("On the bus","bus","The restaurant stop is next.",()=>[
+  pick("Get off at the restaurant","arrival"),pick("Ask for help finding my stop","busHelp"),pick("Go home","finish")]),
+ busHelp:place("On the bus","bus","The driver says: This is your stop.",()=>[
+  pick("Get off at the restaurant","arrival"),pick("Go home","finish")]),
+ arrival:place("At the restaurant","cafe","Choose where you would like to sit.",()=>[
+  pick("Choose a table","menu",{seat:"Table"}),pick("Ask for a quiet table","menu",{seat:"Quiet table"}),pick("Leave the restaurant","finish")]),
+ menu:place("My menu","cafe","Choose a meal, or look without ordering.",()=>[
+  pick("Choose a sandwich ($3)","review",{order:"Sandwich"}),pick("Choose soup ($4)","review",{order:"Soup"}),pick("Look without ordering","browse")]),
+ review:place("Check my order","cafe",s=>s.order+" costs "+restaurantPrice(s.order)+" pretend dollars. You have "+s.coins+".",()=>[
+  pick("Ask to order my meal","server"),pick("Ask what is in my meal","ingredients"),pick("Cancel my order","browse",{order:"Nothing"})]),
+ ingredients:place("Talk with the server","cafe","The server can tell you the ingredients. In real life, check with the server about any food you need to avoid.",()=>[
+  pick("Ask to order my meal","server"),pick("Cancel my order","browse",{order:"Nothing"})]),
+ server:place("Talk with the server","cafe","Your order is not paid for yet. Choose how to continue.",()=>[
+  pick("Ask for the bill","bill"),pick("Change my mind","browse",{order:"Nothing"})]),
+ bill:place("Check my bill","cafe",s=>"Your bill is "+restaurantPrice(s.order)+" pretend dollars. You have "+s.coins+".",s=>[
+  ...(restaurantPrice(s.order)>0&&s.coins>=restaurantPrice(s.order)?[pick("Pay "+restaurantPrice(s.order)+" pretend dollars","meal",{coins:s.coins-restaurantPrice(s.order),item:s.order,order:"Nothing"})]:[]),
+  pick("Ask for help with the bill","billHelp"),pick("Cancel before paying","browse",{order:"Nothing"})]),
+ billHelp:place("Check my bill","cafe",s=>"The server says: You would have "+(s.coins-restaurantPrice(s.order))+" pretend dollars left.",s=>[
+  ...(restaurantPrice(s.order)>0&&s.coins>=restaurantPrice(s.order)?[pick("Pay "+restaurantPrice(s.order)+" pretend dollars","meal",{coins:s.coins-restaurantPrice(s.order),item:s.order,order:"Nothing"})]:[]),
+  pick("Cancel before paying","browse",{order:"Nothing"})]),
+ meal:place("My table","cafe",s=>"Your "+s.item.toLowerCase()+" is here. What would you like to do?",s=>[
+  pick("Enjoy my meal","afterMeal",{item:"Nothing",activity:"Meal"}),pick("Take my meal home","finish",{bag:s.item,item:"Nothing"}),pick("Sit for a moment","afterMeal")]),
+ afterMeal:place("My table","cafe","You can relax or go home when you are ready.",s=>[
+  ...(s.item!=="Nothing"?[pick("Take my meal home","finish",{bag:s.item,item:"Nothing"})]:[]),pick("Head home","finish")]),
+ browse:place("At the restaurant","cafe","Looking is free. You do not need to buy a meal.",()=>[
+  pick("Enjoy a quiet moment","quiet"),pick("Head home","finish")]),
+ quiet:place("A quiet spot","park","Stay here for as long as you like.",()=>[pick("Head home","finish")]),
+ finish:place("My apartment","residence","You are home. You can choose another activity or rest.",()=>[])
+ }},
  "art-day":{id:"art-day",title:"Make a picture",icon:"🎨",start:"studio",nodes:{
  studio:place("My art studio","residence","Make any picture you like, or just relax.",()=>[
   pick("Paint a landscape","sky"),pick("Make a pattern","pattern"),pick("Just look around","gallery")]),
@@ -117,9 +149,10 @@ const journeys={
  finish:place("My art studio","residence","You can make another picture or choose a different activity.",()=>[])
  }}
 };
+function restaurantPrice(item){return item==="Sandwich"?3:item==="Soup"?4:0;}
 function groceryPrice(item){return item==="Bread"?2:item==="Fruit"?3:0;}
 function isJourney(id){return Object.hasOwn(journeys,id);}
-function journeyStart(id){return {id,node:journeys[id].start,bag:"Nothing",coins:5,item:"Nothing",company:"Not chosen",travel:"Not chosen",activity:"Not chosen",...(id==="grocery-day"?{basket:"Nothing",counter:"Nothing",cupboard:"Nothing"}:id==="art-day"?{sky:"Plain",shape:"None",detail:"None"}:{}),history:[],paused:false,done:false};}
+function journeyStart(id){return {id,node:journeys[id].start,bag:"Nothing",coins:5,item:"Nothing",company:"Not chosen",travel:"Not chosen",activity:"Not chosen",...(id==="grocery-day"?{basket:"Nothing",counter:"Nothing",cupboard:"Nothing"}:id==="art-day"?{sky:"Plain",shape:"None",detail:"None"}:id==="restaurant-day"?{order:"Nothing",seat:"Not chosen"}:{}),history:[],paused:false,done:false};}
 function journeyCurrent(s){
  if(!isJourney(s.id)||!Object.hasOwn(journeys[s.id].nodes,s.node))throw Error("Unknown journey node");
  const n=journeys[s.id].nodes[s.node];
