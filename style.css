@@ -13,134 +13,167 @@
  */
 
 /* 01 · Base layout, typography and native controls */
-*{
-box-sizing:border-box}
-body{
-margin:0;
-background:#f2f5f4;
-color:#17332f;
-font:17px/1.55 system-ui,sans-serif}
-body.large{
-font-size:22px}
-header{
-display:flex;
-align-items:center;
-flex-wrap:wrap;
-gap:1rem;
-background:#153e37;
-color:white;
-padding:1rem max(1rem,calc((100% - 980px)/2))}
-header span{
-flex:1;
-min-width:10rem}
-.brand{
-font-weight:800;
-color:white;
-text-decoration:none;
-font-size:1.4em}
-main{
-max-width:980px;
-margin:auto;
-padding:1rem}
-.hero{
-padding:1.5rem 0}
-h1{
-font-size:clamp(2rem,6vw,3.2rem);
-line-height:1.12;
-margin:.2em 0}
-.eyebrow{
-font-size:.75em;
-letter-spacing:.12em;
-font-weight:700}
-nav,.actions{
-display:flex;
-flex-wrap:wrap;
-gap:.65rem;
-margin:1rem 0}
-button,input,textarea{
-font:inherit}
-button{
-border:2px solid #237063;
-border-radius:12px;
-background:white;
-color:#17332f;
-padding:.7em 1em;
-min-height:48px;
-cursor:pointer;
-text-align:left;
-overflow-wrap:anywhere}
-button:hover{
-background:#deeee8}
-button:disabled{
-opacity:.6;
-cursor:default}
-button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible,h2:focus-visible{
-outline:4px solid #ab5700;
-outline-offset:3px}
-.primary{
-background:#155b4f;
-color:white}
-.primary:hover{
-background:#10493f}
-.panel{
-background:white;
-border:1px solid #ccd9d5;
-border-radius:20px;
-padding:clamp(1rem,3vw,2rem);
-margin:1rem 0;
-overflow-wrap:anywhere}
-.grid{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));
-gap:12px}
-.grid button{
-display:flex;
-flex-direction:column;
-gap:8px;
-justify-content:center;
-min-height:90px}
-.board{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(min(100%,120px),1fr));
-gap:8px}
-.board button{
-text-align:center;
-min-height:64px}
-.message{
-min-height:64px;
-border:2px solid #b0c8c1;
-border-radius:12px;
-padding:12px;
-background:#f2f8f5}
-.reply{
-border-left:5px solid #237063;
-padding:1rem;
-background:#e8f2ef}
-.muted{
-color:#425e58}
-textarea{
-width:100%;
-border:2px solid #78958c;
-border-radius:10px;
-padding:.7rem;
-resize:vertical}
-footer{
-max-width:980px;
-margin:auto;
-padding:1rem;
-color:#425e58;
-font-size:.85em}
-h2:focus{
-outline:none}
-.status{
-min-height:1em}
-li{
-margin:.6rem 0}
-@media(max-width:450px){
-header{
-gap:.5rem}
-.board{
-grid-template-columns:repeat(2,minmax(0,1fr))}
+* {
+  box-sizing: border-box
+}
+body {
+  margin: 0;
+  background: #f2f5f4;
+  color: #17332f;
+  font: 17px/1.55 system-ui,sans-serif
+}
+body.large {
+  font-size: 22px
+}
+header {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  background: #153e37;
+  color: white;
+  padding: 1rem max(1rem,calc((100% - 980px)/2))
+}
+header span {
+  flex: 1;
+  min-width: 10rem
+}
+.brand {
+  font-weight: 800;
+  color: white;
+  text-decoration: none;
+  font-size: 1.4em
+}
+main {
+  max-width: 980px;
+  margin: auto;
+  padding: 1rem
+}
+.hero {
+  padding: 1.5rem 0
+}
+h1 {
+  font-size: clamp(2rem,6vw,3.2rem);
+  line-height: 1.12;
+  margin: .2em 0
+}
+.eyebrow {
+  font-size: .75em;
+  letter-spacing: .12em;
+  font-weight: 700
+}
+nav,.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .65rem;
+  margin: 1rem 0
+}
+button,input,textarea {
+  font: inherit
+}
+button {
+  border: 2px solid #237063;
+  border-radius: 12px;
+  background: white;
+  color: #17332f;
+  padding: .7em 1em;
+  min-height: 48px;
+  cursor: pointer;
+  text-align: left;
+  overflow-wrap: anywhere
+}
+button:hover {
+  background: #deeee8
+}
+button:disabled {
+  opacity: .6;
+  cursor: default
+}
+button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible,h2:focus-visible {
+  outline: 4px solid #ab5700;
+  outline-offset: 3px
+}
+.primary {
+  background: #155b4f;
+  color: white
+}
+.primary:hover {
+  background: #10493f
+}
+.panel {
+  background: white;
+  border: 1px solid #ccd9d5;
+  border-radius: 20px;
+  padding: clamp(1rem,3vw,2rem);
+  margin: 1rem 0;
+  overflow-wrap: anywhere
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(min(100%,220px),1fr));
+  gap: 12px
+}
+.grid button {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  justify-content: center;
+  min-height: 90px
+}
+.board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(min(100%,120px),1fr));
+  gap: 8px
+}
+.board button {
+  text-align: center;
+  min-height: 64px
+}
+.message {
+  min-height: 64px;
+  border: 2px solid #b0c8c1;
+  border-radius: 12px;
+  padding: 12px;
+  background: #f2f8f5
+}
+.reply {
+  border-left: 5px solid #237063;
+  padding: 1rem;
+  background: #e8f2ef
+}
+.muted {
+  color: #425e58
+}
+textarea {
+  width: 100%;
+  border: 2px solid #78958c;
+  border-radius: 10px;
+  padding: .7rem;
+  resize: vertical
+}
+footer {
+  max-width: 980px;
+  margin: auto;
+  padding: 1rem;
+  color: #425e58;
+  font-size: .85em
+}
+h2:focus {
+  outline: none
+}
+.status {
+  min-height: 1em
+}
+li {
+  margin: .6rem 0
+}
+@media(max-width:450px) {
+  header {
+    gap: .5rem
+  }
+  .board {
+    grid-template-columns: repeat(2,minmax(0,1fr))
+  }
 }
 
 /* 02 · Workplace map and illustrated locations */
