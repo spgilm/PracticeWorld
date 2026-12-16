@@ -232,8 +232,39 @@ function screenLines(){
  return uniqueLines(result);
 }
 function readScreen(){say(screenLines().join(". "));}
-function readDraft(){const input=[...document.querySelectorAll("#screen textarea")].filter(visible).map(n=>clean(n.value)).filter(Boolean);const board=document.querySelector("#screen .message");const composed=board&&clean(board.textContent)!=="Your message is empty."?clean(board.textContent):"";say([composed,...input].filter(Boolean).join(". ")||"Your draft is empty.");}
-function dialogue(){const h=document.getElementById("screen-title"),reply=document.querySelector("#screen .skill-helper-reply")||document.querySelector("#screen .reply"),speaker=document.querySelector("#screen .skill-dialog h3")||document.querySelector("#screen .life-dialog h3")||document.querySelector("#screen .learner-speech h3"),description=document.querySelector("#screen .panel > p");return {text:[h?.textContent,description?.textContent,speaker?.textContent,reply?.textContent].filter(Boolean).filter((t,i,a)=>a.indexOf(t)===i).join(". "),character:speaker?.parentElement.dataset.character||speaker?.textContent.split(" · ")[0],tone:speaker?.parentElement.dataset.speechTone,line:reply?.textContent};}
+/**
+ * Collect visible editable draft text for an explicit local-only speech request.
+ * Preserve the historical composition-first order and never mark this as authored.
+ * @returns {string} Transient composed message or empty-draft feedback.
+ */
+function draftSpeechText(){
+ const input=[];
+ for(const node of document.querySelectorAll("#screen textarea")){
+  if(!visible(node))continue;
+  const text=clean(node.value);
+  if(text)input.push(text);
+ }
+ const board=document.querySelector("#screen .message");
+ const composed=board?clean(board.textContent):"";
+ if(composed&&composed!=="Your message is empty.")input.unshift(composed);
+ return input.join(". ")||"Your draft is empty.";
+}
+function readDraft(){say(draftSpeechText());}
+
+/** Project the current authored conversation and speaker metadata for narration. */
+function dialogue(){
+ const h=document.getElementById("screen-title");
+ const reply=document.querySelector("#screen .skill-helper-reply")||document.querySelector("#screen .reply");
+ const speaker=document.querySelector("#screen .skill-dialog h3")||document.querySelector("#screen .life-dialog h3")||document.querySelector("#screen .learner-speech h3");
+ const description=document.querySelector("#screen .panel > p");
+ const parts=[h?.textContent,description?.textContent,speaker?.textContent,reply?.textContent];
+ return {
+  text:[...new Set(parts.filter(Boolean))].join(". "),
+  character:speaker?.parentElement.dataset.character||speaker?.textContent.split(" · ")[0],
+  tone:speaker?.parentElement.dataset.speechTone,
+  line:reply?.textContent
+ };
+}
 function readAuthored(value,settings={}){return say(value,{...settings,authored:true});}
 /** Route the current authored dialogue, preferring an exact matched recording when configured. */
 function narrateDialogue(d){
