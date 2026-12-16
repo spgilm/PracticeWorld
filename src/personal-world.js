@@ -43,6 +43,11 @@ function transition(s,a){
  if(a.type==="theme"){if(!themes.includes(a.id))throw Error("Unknown theme");return {...s,theme:a.id};}
  if(a.type==="mission"){if(a.id!==null&&!missions.some(m=>m[0]===a.id))throw Error("Unknown mission");return {...s,mission:a.id};}
  if(a.type==="plant"){if(!crops.includes(a.id))throw Error("Unknown seed");if(Object.hasOwn(s.garden,a.id))return s;return {...s,garden:{...s.garden,[a.id]:0}};}
+ // Optional low-effort watering applies only one growth step to each growing plant.
+ if(a.type==="waterGarden"){
+  const growing=crops.filter(id=>Object.hasOwn(s.garden,id)&&s.garden[id]<2);
+  return growing.reduce((world,id)=>transition(world,{type:"water",id}),s);
+ }
  if(a.type==="water"){if(!Object.hasOwn(s.garden,a.id)||s.garden[a.id]>=2)return s;return {...s,garden:{...s.garden,[a.id]:s.garden[a.id]+1}};}
  if(a.type==="harvest"){if(s.garden[a.id]!==2)return s;const garden={...s.garden};delete garden[a.id];return {...s,garden,harvests:{...s.harvests,[a.id]:Math.min(99,(s.harvests[a.id]||0)+1)}};}
  if(a.type==="rollPower"){if(!["gentle","standard"].includes(a.id))throw Error("Invalid roll strength");return {...s,rollPower:a.id};}
