@@ -163,13 +163,32 @@ function readScreen(){say(screenLines().join(". "));}
 function readDraft(){const input=[...document.querySelectorAll("#screen textarea")].filter(visible).map(n=>clean(n.value)).filter(Boolean);const board=document.querySelector("#screen .message");const composed=board&&clean(board.textContent)!=="Your message is empty."?clean(board.textContent):"";say([composed,...input].filter(Boolean).join(". ")||"Your draft is empty.");}
 function dialogue(){const h=document.getElementById("screen-title"),reply=document.querySelector("#screen .skill-helper-reply")||document.querySelector("#screen .reply"),speaker=document.querySelector("#screen .skill-dialog h3")||document.querySelector("#screen .life-dialog h3")||document.querySelector("#screen .learner-speech h3"),description=document.querySelector("#screen .panel > p");return {text:[h?.textContent,description?.textContent,speaker?.textContent,reply?.textContent].filter(Boolean).filter((t,i,a)=>a.indexOf(t)===i).join(". "),character:speaker?.parentElement.dataset.character||speaker?.textContent.split(" · ")[0],tone:speaker?.parentElement.dataset.speechTone,line:reply?.textContent};}
 function readAuthored(value,settings={}){return say(value,{...settings,authored:true});}
-function readDialogue(){const d=dialogue(),settings={authored:true,character:d.character,tone:d.tone};readAuthored(shouldRecord(clean(d.line),settings)?d.line:d.text,settings);}
-function readFocus(){const h=document.getElementById("screen-title");if(auto.checked&&h&&!/paused/i.test(h.textContent)){const d=dialogue();lastAutomatic=clean(d.text);const settings={authored:true,character:d.character,tone:d.tone};readAuthored(shouldRecord(clean(d.line),settings)?d.line:d.text,settings);}}
+/** Route the current authored dialogue, preferring an exact matched recording when configured. */
+function narrateDialogue(d){
+ const settings={authored:true,character:d.character,tone:d.tone};
+ readAuthored(shouldRecord(clean(d.line),settings)?d.line:d.text,settings);
+}
+function readDialogue(){narrateDialogue(dialogue());}
+/** Automatic focus narration respects the existing pause and replay policy. */
+function readFocus(){
+ const h=document.getElementById("screen-title");
+ if(auto.checked&&h&&!/paused/i.test(h.textContent)){
+  const d=dialogue();
+  lastAutomatic=clean(d.text);
+  narrateDialogue(d);
+ }
+}
 function readStatus(t){const value=clean(t);if(!value)return;if((auto.checked||focusAudio.checked||scanAudio.checked)&&!lastAutomatic.includes(value))say(value);}
 function stop(){bank.stop();recorded.stop();ctl.stop();last=null;lastAutomatic="";scanTarget?.classList.remove("audio-scan-target");scanTarget=null;}
 function refreshVoices(){let voices=[];try{voices=voiceList(window.speechSynthesis?.getVoices()||[]);}catch{}const selected=voiceSelect.value;voiceSelect.replaceChildren(new Option("Automatic local voice",""));for(const v of voices){if(typeof v.voiceURI==="string"&&v.voiceURI)voiceSelect.add(new Option(v.name||v.lang,v.voiceURI));}if([...voiceSelect.options].some(o=>o.value===selected))voiceSelect.value=selected;else ctl.setVoice("");document.getElementById("audio-availability").textContent=voices.length?voiceStatus(voices):"Game narration uses the system voice. Private messages still need a local English voice.";return voices;}
-function scanControls(){const primary=[...document.querySelectorAll("nav button:not([data-secondary-scan]),#screen button,#screen input,#screen textarea,#screen select,#screen summary")];const secondary=[...document.querySelectorAll("nav button[data-secondary-scan],#shared-aac button,#shared-aac input,#play-preferences button,#play-preferences input")];return [...primary,...secondary].filter(n=>visible(n)&&!n.disabled&&n.tabIndex!==-1);}
-function nextControl(){const list=scanControls(),i=list.indexOf(scanTarget);scanTarget?.classList.remove("audio-scan-target");scanTarget=list.length?list[(i+1)%list.length]:null;if(scanTarget){scanTarget.classList.add("audio-scan-target");say(accessibleText(scanTarget));}else say("No available control.");}
+/** Collect a fresh, ordered spoken-scan snapshot; reuse ancestor visibility only within this call. */
+function scanControls(){
+ const primary=document.querySelectorAll("nav button:not([data-secondary-scan]),#screen button,#screen input,#screen textarea,#screen select,#screen summary");
+ const secondary=document.querySelectorAll("nav button[data-secondary-scan],#shared-aac button,#shared-aac input,#play-preferences button,#play-preferences input");
+ const scanVisible=practiceUI.visibilitySnapshot(n=>n.parentElement,audioElementAllowed);
+ return [...primary,...secondary].filter(n=>scanVisible(n)&&!n.disabled&&n.tabIndex!==-1);
+}
+function nextControl(){const list=scanControls();scanTarget?.classList.remove("audio-scan-target");scanTarget=practiceUI.nextControl(list,scanTarget);if(scanTarget){scanTarget.classList.add("audio-scan-target");say(accessibleText(scanTarget));}else say("No available control.");}
 function activateControl(){if(scanTarget&&scanControls().includes(scanTarget)){if(scanTarget.matches("textarea,input:not([type=checkbox]):not([type=radio]),select")){scanTarget.focus();say(accessibleText(scanTarget));}else{const prior=listening;listening=false;try{scanTarget.click();}finally{listening=prior;}}}else say("Choose the next control first.");}
 toggle.addEventListener("click",()=>{listening=!listening;toggle.setAttribute("aria-pressed",String(listening));toggle.textContent=listening?"🔊 Listen mode on":"🔊 Listen to text";if(listening)say("Listen mode. Select text or a control to hear it without activating it. Turn listen mode off to play.");else stop();});
 document.getElementById("audio-screen").addEventListener("click",readScreen);
