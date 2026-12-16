@@ -28,7 +28,7 @@ test("employee practice connects delivery, shelf picking and a complete cash tra
   const paidText = await page.getByText(/^Customer pays: /).textContent();
   let remaining = Math.round(Number(paidText.split("$")[1]) * 100) - 225;
   await control("Give customer change").click();
-  await expect(page.getByText("Check the change. You can adjust it or ask for a hint.", {exact: true})).toBeVisible();
+  await expect(page.locator("#screen .employee-practice .reply")).toHaveText("Check the change. You can adjust it or ask for a hint.");
   await control("Take a break").click();
   await control("Keep playing").click();
   for (const denomination of market.changeDenominations) {
