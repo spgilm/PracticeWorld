@@ -93,12 +93,30 @@ function renderPersonalBowling(scene,add,act){
 }
 
 /** Render studio from committed personal-world state; actions are provided by the venue shell. */
-function renderPersonalStudio(scene,add,act){
- const canvas=el("div",undefined,"paint-canvas");canvas.setAttribute("aria-label","Painting canvas");
- personal.painting.forEach((color,cell)=>{const b=button("Paint tile "+(cell+1)+" ("+color+")",()=>act("paint",null,{cell,color:paintColor}),"paint-tile paint-"+color);b.dataset.scan="true";canvas.append(b);});scene.append(canvas);
- for(const color of personalWorld.palette)add("Choose "+color,()=>{paintColor=color;render();focusTitle();},paintColor===color);
- add("Clear painting",()=>act("clearPainting"));add("Save painting to gallery",()=>{rec=recreation.transition(rec,{type:"saveArt",tiles:personal.painting});announce("Painting saved to your gallery.");});
+function renderPersonalStudio(scene, add, act) {
+  const canvas = el("div", undefined, "paint-canvas");
+  canvas.setAttribute("aria-label", "Painting canvas");
+  personal.painting.forEach((color, cell) => {
+    const tile = button("Paint tile " + (cell + 1) + " (" + color + ")",
+      () => act("paint", null, {cell, color: paintColor}), "paint-tile paint-" + color);
+    tile.dataset.scan = "true";
+    canvas.append(tile);
+  });
+  scene.append(canvas);
 
+  for (const color of personalWorld.palette) {
+    add("Choose " + color, () => {
+      paintColor = color;
+      render();
+      focusTitle();
+    }, paintColor === color);
+  }
+  add("Clear painting", () => act("clearPainting"));
+  add("Save painting to gallery", () => {
+    rec = recreation.transition(rec, {type: "saveArt", tiles: personal.painting});
+    announce("Painting saved to your gallery.");
+  });
+  add("Open art gallery", () => openRecreation("gallery"));
 }
 
 /** Render pets from committed personal-world state; actions are provided by the venue shell. */
