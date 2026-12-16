@@ -157,3 +157,10 @@ A learner graph fixes the player and partner roles. The current node supplies th
 - `scripts/compare-profiles.js`: local paired-revision ABBA runner for the unchanged historical browser workload. Requires Git history, tar, existing Node/Playwright and Chromium; no automatic install or fetch.
 - `tests/dependency-tone-maintenance.test.js`: dependency compilation, cancellation/completion, cleanup operation comparison and scene lookup.
 - `browser-tests/cssom-audit.spec.js`: read-only parsed stylesheet inventory with scope paths and duplicate-selector/rule candidates.
+
+## Pass 6 maintenance boundaries
+- `ui-character.js`: `characterBackdropMarkup(setting)` maps authored contexts to immutable decorative fragments; unknown or invalid settings fall back to home.
+- `ui-recreation.js`: shared scenery mapping and clarified golf/photography renderers; current-state action evaluation remains unchanged.
+- `audio.js`: `draftSpeechText` collects ephemeral local-only draft text; `dialogue` projects authored speaker and reply metadata independently.
+- `scripts/compare-profiles.js`: `parseProfile` validates the exact historical workload shape and memory counters; `summarizeProfiles` preserves two independent results per revision.
+- `browser-tests/cssom-audit.spec.js`: grouping count excludes CSSStyleRule's empty nested rule lists; original style-rule and repeated selector checks retained.
