@@ -17,7 +17,7 @@ function openMarketPlay(room="shop"){marketOrigin=mode;marketRoom=room;if(room==
 function renderMarketPlay(){
  const titles={shop:"Town supermarket",pantry:"My kitchen cupboard",picnic:"Picnic in the park",pet:"Play with a pet"},p=panel(titles[marketRoom]);p.classList.add("market-play");
  const leave=()=>{marketGame=marketPlay.transition(marketGame,{type:"resume"});mode=marketOrigin;render();focusTitle();};
- const act=(type,id)=>{const focused=document.activeElement?.dataset.marketAction;marketGame=marketPlay.transition(marketGame,{type,id});if(type==="pet")personal=personalWorld.transition(personal,{type:"pet",id});if((type==="interact"||type==="quickInteract")&&marketGame.pet)personal=personalWorld.transition(personal,{type:"petAction",id:marketGame.petPose});render();restoreFeatureActionFocus(screen,"[data-market-action]","marketAction",focused,focusTitle);if((type==="interact"||type==="quickInteract")&&!reduceMotion&&!matchMedia("(prefers-reduced-motion: reduce)").matches){const picture=screen.querySelector(".pet-play-scene .recreation-art");if(marketGame.petPose==="play")picture?.animate([{transform:"translateY(0)"},{transform:"translateY(-12px)"},{transform:"translateY(0)"}],{duration:440});else if(marketGame.petPose==="brush")picture?.animate([{transform:"rotate(0)"},{transform:"rotate(-2deg)"},{transform:"rotate(0)"}],{duration:400});}};
+ const act=applyMarketAction;
  const visit=room=>{marketRoom=room;render();focusTitle();};
  if(marketGame.paused){p.append(el("p","Everything will be here when you are ready."),button("Keep playing",()=>act("resume"),"primary"),button("Leave activity",leave));return;}
  const intro=el("div",undefined,"cafe-play-welcome");intro.append(marketRoom==="pet"?recreationArt(marketGame.pet==="cat"?"pet":marketGame.pet||"pet"):worldMorgan(),el("p",({shop:"Choose food you like. Tap a shelf item to put it in your basket.",pantry:"Your groceries are here! Choose what to take on a picnic.",picnic:"Spread out your picnic, or put things back in your cupboard.",pet:"Choose a companion and something to play with. Your pet can rest whenever you want."})[marketRoom]));p.append(intro);
@@ -40,10 +40,11 @@ function renderMarketInventory(list,label,type,act){
 /** Render the shelf and transactional checkout. */
 function renderMarketShop(p,act,visit){
  const {board,add}=marketObjectBoard();
-  const status=el("p","Town wallet: $"+personal.wallet+" · Basket: $"+marketPlay.total(marketGame),"market-wallet");status.setAttribute("role","status");p.append(status,el("p",marketGame.notice,"reply"));
+  const total=marketPlay.total(marketGame);
+  const status=el("p","Town wallet: $"+personal.wallet+" · Basket: $"+total,"market-wallet");status.setAttribute("role","status");p.append(status,el("p",marketGame.notice,"reply"));
   if(!marketGame.review){p.append(el("h3","Food shelf"));for(const [id,name,price,art] of marketPlay.goods)add("Add "+name+" · $"+price,()=>act("add",id),foodArt(art)).disabled=marketGame.basket.length>=8;p.append(board);}
   p.append(renderMarketInventory(marketGame.basket,"Your basket","remove",act));
-  if(marketGame.review){p.append(button("Pay $"+marketPlay.total(marketGame),()=>{const result=marketPlay.checkout(marketGame,personal,personalWorld.purchase);marketGame=result.state;personal=result.world;if(result.accepted)visit("pantry");else{render();focusTitle();}},"primary"),button("Change basket",()=>act("back")));}
+  if(marketGame.review){p.append(button("Pay $"+total,()=>{const result=marketPlay.checkout(marketGame,personal,personalWorld.purchase);marketGame=result.state;personal=result.world;if(result.accepted)visit("pantry");else{render();focusTitle();}},"primary"),button("Change basket",()=>act("back")));}
   else p.append(button("Review basket",()=>act("review"),"primary"));
   p.append(button("Visit my cupboard",()=>visit("pantry")));
 
@@ -68,4 +69,24 @@ function renderMarketCompanion(p,act){
   if(marketGame.pet){const scene=el("div",undefined,"pet-play-scene");const pet=recreationArt(marketGame.pet==="cat"?"pet":marketGame.pet);const response=el("p",({play:"Your companion played with the ball.",brush:"You brushed your companion.",rest:"Your companion is resting."})[marketGame.petPose]);response.setAttribute("role","status");scene.append(pet,response);if(marketGame.petToy){const item=el("div",marketPlay.petToys.find(t=>t[0]===marketGame.petToy)[2],"pet-held-item");item.setAttribute("aria-hidden","true");scene.append(item);const b=button("Use "+marketGame.petToy+" with companion",()=>act("interact"),"primary");b.dataset.scan="true";b.dataset.marketAction="use-toy";scene.append(b);}p.append(scene);}
   for(const id of ["cat","dog","rabbit"]){const b=add("Choose "+id,()=>act("pet",id),recreationArt(id==="cat"?"pet":id));b.setAttribute("aria-pressed",String(marketGame.pet===id));}p.append(board);
   if(marketGame.pet){const quick=el("div",undefined,"market-object-grid");for(const [id,label,icon] of marketPlay.petToys){const b=button(quickNames[id],()=>act("quickInteract",id),"world-tile tone-mint");const art=el("span",icon);art.setAttribute("aria-hidden","true");b.prepend(art);b.dataset.scan="true";b.dataset.marketAction="quick-"+id;b.disabled=!marketPlay.canQuickInteract(marketGame);quick.append(b);}p.append(el("h3","Play together"),quick);const toys=el("div",undefined,"grid");for(const [id,label,icon] of marketPlay.petToys){const b=button(icon+" "+label,()=>act("toy",id));b.setAttribute("aria-pressed",String(marketGame.petToy===id));b.dataset.scan="true";b.dataset.marketAction="toy-"+id;toys.append(b);}p.append(el("h3","Choose a toy or care item"),toys,button("No companion",()=>act("pet",null)));}
+}
+
+/** Commit one action, synchronize the shared pet, redraw, restore focus, then optionally animate. */
+function applyMarketAction(type,id){
+ const focused=document.activeElement?.dataset.marketAction;
+ const petInteraction=type==="interact"||type==="quickInteract";
+ marketGame=marketPlay.transition(marketGame,{type,id});
+ if(type==="pet")personal=personalWorld.transition(personal,{type:"pet",id});
+ if(petInteraction&&marketGame.pet)personal=personalWorld.transition(personal,{type:"petAction",id:marketGame.petPose});
+ render();
+ restoreFeatureActionFocus(screen,"[data-market-action]","marketAction",focused,focusTitle);
+ if(petInteraction)animateMarketCompanion(marketGame.petPose);
+}
+
+/** Cosmetic feedback only; never changes companion state or blocks input. */
+function animateMarketCompanion(pose){
+ if(reduceMotion||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+ const picture=screen.querySelector(".pet-play-scene .recreation-art");
+ if(pose==="play")picture?.animate([{transform:"translateY(0)"},{transform:"translateY(-12px)"},{transform:"translateY(0)"}],{duration:440});
+ else if(pose==="brush")picture?.animate([{transform:"rotate(0)"},{transform:"rotate(-2deg)"},{transform:"rotate(0)"}],{duration:400});
 }
