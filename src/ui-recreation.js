@@ -130,7 +130,16 @@ function renderRecreationTransit(scene,add,act,p,back){
 
 /** Render golf from committed recreation state; actions commit through the venue shell. */
 function renderRecreationGolf(scene,add,act,p,back){
- const track=el("div",undefined,"golf-track");for(let i=0;i<7;i++)track.append(el("span",i===rec.golf?"●":i===6?"⚑":"·",i===rec.golf?"golf-ball":undefined));scene.append(track,el("p",rec.golf===6?"Ball reached the hole.":"Ball position: "+rec.golf+" of 6"));for(const id of ["short","medium","long"])add(id+" putt",()=>act("putt",id)).disabled=rec.golf===6;add("Reset course",()=>act("resetGolf"));if(rec.access.help)p.append(el("p","A longer putt moves the ball farther. Try any distance."));
+ const track=el("div",undefined,"golf-track");
+ const finished=rec.golf===6;
+ for(let i=0;i<7;i++){
+  const ball=i===rec.golf;
+  track.append(el("span",ball?"●":i===6?"⚑":"·",ball?"golf-ball":undefined));
+ }
+ scene.append(track,el("p",finished?"Ball reached the hole.":"Ball position: "+rec.golf+" of 6"));
+ for(const id of ["short","medium","long"])add(id+" putt",()=>act("putt",id)).disabled=finished;
+ add("Reset course",()=>act("resetGolf"));
+ if(rec.access.help)p.append(el("p","A longer putt moves the ball farther. Try any distance."));
 }
 
 /** Render fishing from committed recreation state; actions commit through the venue shell. */
@@ -143,9 +152,21 @@ function renderRecreationMusic(scene,add,act,p,back){
  if(downtownReturn&&townWalk.invitation==="join"){scene.append(characterIllustration("Morgan","waiting"),el("p","Morgan: We can make a melody together, or you can play on your own."));add("Add Morgan’s three notes",()=>{for(const id of ["C","E","G"])rec=recreation.transition(rec,{type:"note",id});render();focusTitle();});add("Play on my own",()=>{townWalk=downtown.transition(townWalk,{type:"invite",id:null});render();focusTitle();});}scene.append(el("p","Your melody: "+(rec.music.join(" · ")||"Empty")));for(const id of recreation.notes)add("Add note "+id,()=>act("note",id));const play=add("Play my melody",()=>playRecreationNotes(rec.music));play.dataset.explicitAudio="true";play.disabled=!rec.music.length;add("Stop melody",stopRecreationTone);add("Clear melody",()=>act("clearMusic"));
 }
 
-/** Render photo from committed recreation state; actions commit through the venue shell. */
+const recreationPhotoArt=Object.freeze({"Town square":"photo",Lakeside:"fishing",Garden:"golf","Arts center":"gallery"});
+
+/** Render the fictional scenery collection and its voluntary add/remove actions. */
 function renderRecreationPhoto(scene,add,act,p,back){
- scene.append(el("p","Fictional scenery collection: "+(rec.photos.join(", ")||"Empty")));for(const id of recreation.views){if(rec.photos.includes(id)){const card=el("div",undefined,"memory-card");card.append(recreationArt(({"Town square":"photo",Lakeside:"fishing",Garden:"golf","Arts center":"gallery"})[id]),el("p",id));scene.append(card);}add(rec.photos.includes(id)?"Remove photo of "+id:"Take illustrated photo of "+id,()=>act(rec.photos.includes(id)?"removePhoto":"photo",id));}
+ scene.append(el("p","Fictional scenery collection: "+(rec.photos.join(", ")||"Empty")));
+ for(const id of recreation.views){
+  const collected=rec.photos.includes(id);
+  if(collected){
+   const card=el("div",undefined,"memory-card");
+   card.append(recreationArt(recreationPhotoArt[id]),el("p",id));
+   scene.append(card);
+  }
+  // Evaluate the current state again when the action executes.
+  add(collected?"Remove photo of "+id:"Take illustrated photo of "+id,()=>act(rec.photos.includes(id)?"removePhoto":"photo",id));
+ }
 }
 
 /** Render wardrobe from committed recreation state; actions commit through the venue shell. */
