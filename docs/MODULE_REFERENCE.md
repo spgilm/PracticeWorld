@@ -49,7 +49,7 @@ Every production source file is listed below by ownership. Domain and UI contrac
 - [skillplay.js](../src/skillplay.js) — Hands-on object state, shared domain transitions and contextual helpers.
 - [followup.js](../src/followup.js) — Optional folding and unpacking after supported completed activities.
 - [ui-workplace.js](../src/ui-workplace.js) — Workplace and hands-on activities, scanning, optional save controls.
-- [ui-skills.js](../src/ui-skills.js) — Kitchen/daily activities, ingredient and plate rendering, hands-on actions, helper dialogue and return caching.
+- [ui-skills.js](../src/ui-skills.js) — Kitchen/daily activities, ingredient and plate rendering, hands-on actions, partner presentation, reply submission, choice/text/AAC controls and return caching.
 - [ui-followup.js](../src/ui-followup.js) — Optional follow-up room stations and transfer UI.
 
 ## Personal and recreational play
@@ -67,7 +67,7 @@ Every production source file is listed below by ownership. Domain and UI contrac
 
 ## Audio
 
-- [audio.js](../src/audio.js) — Authored narration and local-only draft speech, visibility-aware scanning, cancellation and audio diagnostics.
+- [audio.js](../src/audio.js) — Speech queue controller, generation-guarded cancellation, authored narration and local-only draft speech, visibility-aware scanning and device diagnostics.
 - [skillsound.js](../src/skillsound.js) — Optional local activity sounds and cancellation.
 - [dialogue-bank.js](../src/dialogue-bank.js) — Exact authored character/text recording lookup.
 - [recorded-voice.js](../src/recorded-voice.js) — Cancellable recorded media playback and fixed-sample diagnostic.
