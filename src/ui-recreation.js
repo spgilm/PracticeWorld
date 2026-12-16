@@ -281,18 +281,106 @@ function renderRecreationPhoto(scene,add,act,p,back){
 }
 
 /** Render wardrobe from committed recreation state; actions commit through the venue shell. */
-function renderRecreationWardrobe(scene,add,act,p,back){
- add("Customize my avatar",openAvatarEditor);scene.append(characterIllustration("Player","waiting",personal.outfit),el("p","Accessory: "+rec.accessory));for(const id of personalWorld.outfits)add(id+" outfit",()=>{personal=personalWorld.transition(personal,{type:"outfit",id});syncAvatar(avatarKit.update(avatarProfile,"outfit",id));render();focusTitle();},personal.outfit===id);for(const id of ["none","hat","scarf","bag","headphones"])add("Accessory: "+id,()=>act("accessory",id),rec.accessory===id);
+function renderRecreationWardrobe(scene, add, act) {
+  add("Customize my avatar", openAvatarEditor);
+  scene.append(
+    characterIllustration("Player", "waiting", personal.outfit),
+    el("p", "Accessory: " + rec.accessory)
+  );
+  for (const id of personalWorld.outfits) {
+    add(id + " outfit", () => {
+      personal = personalWorld.transition(personal, {type: "outfit", id});
+      syncAvatar(avatarKit.update(avatarProfile, "outfit", id));
+      render();
+      focusTitle();
+    }, personal.outfit === id);
+  }
+  for (const id of ["none", "hat", "scarf", "bag", "headphones"]) {
+    add("Accessory: " + id, () => act("accessory", id), rec.accessory === id);
+  }
 }
 
-/** Render gallery from committed recreation state; actions commit through the venue shell. */
-function renderRecreationGallery(scene,add,act,p,back){
- for(const [i,tiles] of rec.art.entries()){const frame=el("div",undefined,"gallery-frame");frame.setAttribute("aria-label","Artwork "+(i+1));tiles.forEach(c=>frame.append(el("span",undefined,"paint-"+c)));scene.append(frame);add("Remove artwork "+(i+1),()=>act("removeArt",null,{index:i}));}if(!rec.art.length)scene.append(el("p","Save a painting from the creative studio to display it here."));
+/** Present saved fictional artwork with a separate removal action for each frame. */
+function renderRecreationGallery(scene, add, act) {
+  for (const [index, tiles] of rec.art.entries()) {
+    const frame = el("div", undefined, "gallery-frame");
+    frame.setAttribute("aria-label", "Artwork " + (index + 1));
+    for (const color of tiles) frame.append(el("span", undefined, "paint-" + color));
+    scene.append(frame);
+    add("Remove artwork " + (index + 1), () => act("removeArt", null, {index}));
+  }
+  if (!rec.art.length) {
+    scene.append(el("p", "Save a painting from the creative studio to display it here."));
+  }
 }
-function applyPlayPreferences(){document.body.classList.toggle("simple-play",rec.access.density==="simple");document.body.classList.toggle("high-contrast-play",rec.access.contrast);document.body.classList.toggle("no-play-motion",!rec.access.motion);reduceMotion=!rec.access.motion||matchMedia("(prefers-reduced-motion: reduce)").matches;}
-function installPlayPreferences(){
- const nav=document.querySelector('nav[aria-label="Practice modes"]'),root=el("section",undefined,"shared-aac");root.id="play-preferences";root.hidden=true;root.setAttribute("aria-label","Play preferences");
- const toggle=button("Play preferences",()=>{root.hidden=!root.hidden;toggle.setAttribute("aria-expanded",String(!root.hidden));if(!root.hidden)show();else toggle.focus();});toggle.dataset.secondaryScan="true";toggle.setAttribute("aria-controls",root.id);toggle.setAttribute("aria-expanded","false");nav.append(toggle);nav.after(root);
- function show(){root.replaceChildren(el("h2","Play preferences"));for(const [key,label] of [["motion","Allow motion"],["help","Show recreation hints"],["contrast","High contrast"]]){const l=el("label",label),input=el("input");input.type="checkbox";input.checked=rec.access[key];input.addEventListener("change",()=>{rec=recreation.transition(rec,{type:"access",key,value:input.checked});applyPlayPreferences();if(mode!=="home"){render();}input.focus();});l.prepend(input);root.append(l);}
- const b=button(rec.access.density==="simple"?"Show full scenery":"Simplify scenery",()=>{rec=recreation.transition(rec,{type:"access",key:"density",value:rec.access.density==="simple"?"full":"simple"});applyPlayPreferences();show();root.querySelector("button").focus();});root.append(b,button("Close preferences",()=>{root.hidden=true;toggle.setAttribute("aria-expanded","false");toggle.focus();}));}
+
+/** Project current preferences into the shell, including the OS motion preference. */
+function applyPlayPreferences() {
+  document.body.classList.toggle("simple-play", rec.access.density === "simple");
+  document.body.classList.toggle("high-contrast-play", rec.access.contrast);
+  document.body.classList.toggle("no-play-motion", !rec.access.motion);
+  reduceMotion = !rec.access.motion || matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
+/**
+ * Create one preference control. The panel persists outside the replaceable screen,
+ * so the input can regain focus even after an activity redraw.
+ */
+function playPreferenceCheckbox(key, label) {
+  const wrapper = el("label", label);
+  const input = el("input");
+  input.type = "checkbox";
+  input.checked = rec.access[key];
+  input.addEventListener("change", () => {
+    rec = recreation.transition(rec, {type: "access", key, value: input.checked});
+    applyPlayPreferences();
+    if (mode !== "home") render();
+    input.focus();
+  });
+  wrapper.prepend(input);
+  return wrapper;
+}
+
+/** Install the persistent preference panel next to the mode navigation. */
+function installPlayPreferences() {
+  const nav = document.querySelector('nav[aria-label="Practice modes"]');
+  const root = el("section", undefined, "shared-aac");
+  root.id = "play-preferences";
+  root.hidden = true;
+  root.setAttribute("aria-label", "Play preferences");
+
+  const toggle = button("Play preferences", () => {
+    root.hidden = !root.hidden;
+    toggle.setAttribute("aria-expanded", String(!root.hidden));
+    if (!root.hidden) show();
+    else toggle.focus();
+  });
+  toggle.dataset.secondaryScan = "true";
+  toggle.setAttribute("aria-controls", root.id);
+  toggle.setAttribute("aria-expanded", "false");
+  nav.append(toggle);
+  nav.after(root);
+
+  function show() {
+    root.replaceChildren(el("h2", "Play preferences"));
+    for (const [key, label] of [["motion", "Allow motion"], ["help", "Show recreation hints"], ["contrast", "High contrast"]]) {
+      root.append(playPreferenceCheckbox(key, label));
+    }
+
+    const density = button(rec.access.density === "simple" ? "Show full scenery" : "Simplify scenery", () => {
+      rec = recreation.transition(rec, {
+        type: "access",
+        key: "density",
+        value: rec.access.density === "simple" ? "full" : "simple"
+      });
+      applyPlayPreferences();
+      show();
+      root.querySelector("button").focus();
+    });
+    root.append(density, button("Close preferences", () => {
+      root.hidden = true;
+      toggle.setAttribute("aria-expanded", "false");
+      toggle.focus();
+    }));
+  }
 }
