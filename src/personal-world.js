@@ -25,6 +25,10 @@ function purchase(s,id,amount){if(!["cafe","store"].includes(id)||!Number.isInte
 function growingCrops(s) {
  return crops.filter(id=>Object.hasOwn(s.garden,id)&&s.garden[id]<2);
 }
+/** A saved artwork may be copied only onto an empty studio canvas. */
+function isBlankPainting(state) {
+ return state.painting.every(color => color === "cream");
+}
 /**
  * Apply one validated personal-world action.
  * @param {object} s Current personal world.
@@ -37,6 +41,14 @@ function transition(s,a){
  if(a.type==="depth"){if(!s.decor.includes(a.id)||!["back","front"].includes(a.row))throw Error("Invalid furniture depth");return {...s,depths:{...s.depths,[a.id]:a.row}};}
  if(a.type==="paint"){if(!Number.isInteger(a.cell)||a.cell<0||a.cell>=12||!palette.includes(a.color))throw Error("Invalid paint action");return {...s,painting:s.painting.map((v,i)=>i===a.cell?a.color:v)};}
  if(a.type==="clearPainting")return {...s,painting:Array(12).fill("cream")};
+ if (a.type === "loadPainting") {
+  if (!Array.isArray(a.tiles) || a.tiles.length !== 12 ||
+      Array.from(a.tiles).some(color => !palette.includes(color))) {
+   throw Error("Invalid painting");
+  }
+  if (!isBlankPainting(s)) return s;
+  return {...s, painting: [...a.tiles]};
+ }
  if(a.type==="pet"){if(a.id!==null&&!pets.includes(a.id))throw Error("Unknown pet");return {...s,pet:a.id,petAction:null};}
  if(a.type==="petAction"){if(!s.pet||!["play","brush","rest"].includes(a.id))return s;return {...s,petAction:a.id};}
  if(a.type==="memory"){if(!memoryPlaces.includes(a.id))throw Error("Unknown memory");return s.memories.includes(a.id)?s:{...s,memories:[...s.memories,a.id]};}
@@ -63,5 +75,5 @@ function transition(s,a){
 const pinPaths={left:[1,3,6,0,4,7,2,5,8,9],center:[0,1,2,4,7,3,5,6,8,9],right:[2,5,9,0,4,8,1,3,7,6]};
 const souvenirs=[["postcard","Town postcard",2],["model","Miniature town model",4],["vase","Decorative vase",3]];
 const palette=["cream","teal","blue","plum","gold","green"],pets=["cat","dog","rabbit"],memoryPlaces=["apartment","garden","bowling","studio","pets","festival"],events=["Music in the square","Art exhibition","Garden gathering"];
-const api={souvenirs,pinPaths,palette,pets,memoryPlaces,events,decor,outfits,themes,crops,missions,growingCrops,start,purchase,transition};if(typeof module!=="undefined")module.exports=api;else globalThis.personalWorld=api;
+const api={souvenirs,pinPaths,palette,pets,memoryPlaces,events,decor,outfits,themes,crops,missions,growingCrops,isBlankPainting,start,purchase,transition};if(typeof module!=="undefined")module.exports=api;else globalThis.personalWorld=api;
 })();
