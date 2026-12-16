@@ -114,42 +114,153 @@ function applyRecreationAction(type,id,extra={}){
 /** Enter an authored recreation room; unknown IDs leave state unchanged. */
 function openRecreation(id){if(!Object.hasOwn(recreationTitles,id))return;recRoom=id;recPaused=false;mode="recreation";render();focusTitle();}
 /** Mount the active room with shared pause, navigation and scanning controls. */
-function renderRecreation(){
- const p=panel(recreationTitles[recRoom]),back=leaveRecreation,act=applyRecreationAction;
- if(recPaused){p.append(el("p","Take as much time as you need."),button("Resume recreation",()=>{recPaused=false;render();focusTitle();},"primary"),button("Return to town",back));return;}
- const scene=el("section",undefined,"recreation-scene");scene.append(recreationArt(recRoom));const board=el("div",undefined,"grid");const add=(label,fn,pressed)=>{const b=button(label,fn,"primary");b.dataset.scan="true";if(pressed!==undefined)b.setAttribute("aria-pressed",String(pressed));board.append(b);return b;};
- const renderer=recreationRenderers[recRoom];
- if(renderer)renderer(scene,add,act,p,back);
- p.append(scene,board,...manualScanControls(board),button("Take a break",()=>{recPaused=true;render();focusTitle();}),button("Return to town",back),guidance("Fictional play only. No timer or required response."));
+function renderRecreation() {
+  const p = panel(recreationTitles[recRoom]);
+  const back = leaveRecreation;
+  const act = applyRecreationAction;
+
+  if (recPaused) {
+    p.append(
+      el("p", "Take as much time as you need."),
+      button("Resume recreation", () => {
+        recPaused = false;
+        render();
+        focusTitle();
+      }, "primary"),
+      button("Return to town", back)
+    );
+    return;
+  }
+
+  const scene = el("section", undefined, "recreation-scene");
+  scene.append(recreationArt(recRoom));
+  const board = el("div", undefined, "grid");
+
+  // Keep action order consistent with the manual scan order.
+  function add(label, action, pressed) {
+    const control = button(label, action, "primary");
+    control.dataset.scan = "true";
+    if (pressed !== undefined) {
+      control.setAttribute("aria-pressed", String(pressed));
+    }
+    board.append(control);
+    return control;
+  }
+
+  const renderer = recreationRenderers[recRoom];
+  if (renderer) renderer(scene, add, act, p, back);
+
+  p.append(
+    scene,
+    board,
+    ...manualScanControls(board),
+    button("Take a break", () => {
+      recPaused = true;
+      render();
+      focusTitle();
+    }),
+    button("Return to town", back),
+    guidance("Fictional play only. No timer or required response.")
+  );
 }
 
-/** Render transit from committed recreation state; actions commit through the venue shell. */
-function renderRecreationTransit(scene,add,act,p,back){
- scene.append(el("p","Current stop: "+recreation.stops[rec.stop]),el("p","Destination: "+(rec.destination||"Not selected")));for(const id of recreation.stops)add("Choose "+id,()=>act("destination",id),rec.destination===id).disabled=rec.riding;add("Board bus",()=>act("board")).disabled=rec.riding||!rec.destination||rec.destination===recreation.stops[rec.stop];add("Next stop",()=>act("advance")).disabled=!rec.riding;add("Leave bus",()=>act("leave"));if(!rec.riding&&rec.destination===recreation.stops[rec.stop]){const stop=recreation.stops[rec.stop];add("Visit "+stop,()=>{rec=recreation.transition(rec,{type:"leave"});if(X.current(exploration).id==="bus"){exploration=X.move(exploration,"street");spatial=null;sceneSelection=null;}if(stop==="Garden")openPersonal("garden");else if(stop==="Lakeside")openRecreation("fishing");else if(stop==="Arts center")openPersonal("studio");else back();});}if(rec.access.help)p.append(el("p","Choose a destination, board, then move one stop at a time."));
+/**
+ * Open the venue at the current bus stop after releasing the ride.
+ * Leaving the bus clears spatial state before entering another venue.
+ */
+function visitRecreationStop(stop, back) {
+  rec = recreation.transition(rec, { type: "leave" });
+  if (X.current(exploration).id === "bus") {
+    exploration = X.move(exploration, "street");
+    spatial = null;
+    sceneSelection = null;
+  }
+  if (stop === "Garden") openPersonal("garden");
+  else if (stop === "Lakeside") openRecreation("fishing");
+  else if (stop === "Arts center") openPersonal("studio");
+  else back();
 }
 
-/** Render golf from committed recreation state; actions commit through the venue shell. */
-function renderRecreationGolf(scene,add,act,p,back){
- const track=el("div",undefined,"golf-track");
- const finished=rec.golf===6;
- for(let i=0;i<7;i++){
-  const ball=i===rec.golf;
-  track.append(el("span",ball?"●":i===6?"⚑":"·",ball?"golf-ball":undefined));
- }
- scene.append(track,el("p",finished?"Ball reached the hole.":"Ball position: "+rec.golf+" of 6"));
- for(const id of ["short","medium","long"])add(id+" putt",()=>act("putt",id)).disabled=finished;
- add("Reset course",()=>act("resetGolf"));
- if(rec.access.help)p.append(el("p","A longer putt moves the ball farther. Try any distance."));
+/** Present the current stop and actions permitted by the ride state. */
+function renderRecreationTransit(scene, add, act, p, back) {
+  const stop = recreation.stops[rec.stop];
+  scene.append(
+    el("p", "Current stop: " + stop),
+    el("p", "Destination: " + (rec.destination || "Not selected"))
+  );
+  for (const id of recreation.stops) {
+    add("Choose " + id, () => act("destination", id), rec.destination === id).disabled = rec.riding;
+  }
+  add("Board bus", () => act("board")).disabled =
+    rec.riding || !rec.destination || rec.destination === stop;
+  add("Next stop", () => act("advance")).disabled = !rec.riding;
+  add("Leave bus", () => act("leave"));
+
+  if (!rec.riding && rec.destination === stop) {
+    add("Visit " + stop, () => visitRecreationStop(stop, back));
+  }
+  if (rec.access.help) {
+    p.append(el("p", "Choose a destination, board, then move one stop at a time."));
+  }
 }
 
-/** Render fishing from committed recreation state; actions commit through the venue shell. */
-function renderRecreationFishing(scene,add,act,p,back){
- scene.append(el("p",rec.cast?"Line in the water.":"Line is out of the water."),el("p","Fictional fish collection: "+(rec.fish.join(", ")||"Empty")));add("Cast line",()=>act("cast")).disabled=rec.cast;add("Reel in",()=>act("reel")).disabled=!rec.cast;add("Bring line back without catching",()=>act("release")).disabled=!rec.cast;
+/** Display the current ball position and available putts. */
+function renderRecreationGolf(scene, add, act, p) {
+  const track = el("div", undefined, "golf-track");
+  const finished = rec.golf === 6;
+  for (let i = 0; i < 7; i++) {
+    const ball = i === rec.golf;
+    track.append(el("span", ball ? "●" : i === 6 ? "⚑" : "·", ball ? "golf-ball" : undefined));
+  }
+  scene.append(track, el("p", finished ? "Ball reached the hole." : "Ball position: " + rec.golf + " of 6"));
+  for (const id of ["short", "medium", "long"]) {
+    add(id + " putt", () => act("putt", id)).disabled = finished;
+  }
+  add("Reset course", () => act("resetGolf"));
+  if (rec.access.help) {
+    p.append(el("p", "A longer putt moves the ball farther. Try any distance."));
+  }
 }
 
-/** Render music from committed recreation state; actions commit through the venue shell. */
-function renderRecreationMusic(scene,add,act,p,back){
- if(downtownReturn&&townWalk.invitation==="join"){scene.append(characterIllustration("Morgan","waiting"),el("p","Morgan: We can make a melody together, or you can play on your own."));add("Add Morgan’s three notes",()=>{for(const id of ["C","E","G"])rec=recreation.transition(rec,{type:"note",id});render();focusTitle();});add("Play on my own",()=>{townWalk=downtown.transition(townWalk,{type:"invite",id:null});render();focusTitle();});}scene.append(el("p","Your melody: "+(rec.music.join(" · ")||"Empty")));for(const id of recreation.notes)add("Add note "+id,()=>act("note",id));const play=add("Play my melody",()=>playRecreationNotes(rec.music));play.dataset.explicitAudio="true";play.disabled=!rec.music.length;add("Stop melody",stopRecreationTone);add("Clear melody",()=>act("clearMusic"));
+function renderRecreationFishing(scene, add, act) {
+  scene.append(
+    el("p", rec.cast ? "Line in the water." : "Line is out of the water."),
+    el("p", "Fictional fish collection: " + (rec.fish.join(", ") || "Empty"))
+  );
+  add("Cast line", () => act("cast")).disabled = rec.cast;
+  add("Reel in", () => act("reel")).disabled = !rec.cast;
+  add("Bring line back without catching", () => act("release")).disabled = !rec.cast;
+}
+
+/** Offer a voluntary shared melody without removing independent play. */
+function renderRecreationMusic(scene, add, act) {
+  if (downtownReturn && townWalk.invitation === "join") {
+    scene.append(
+      characterIllustration("Morgan", "waiting"),
+      el("p", "Morgan: We can make a melody together, or you can play on your own.")
+    );
+    add("Add Morgan’s three notes", () => {
+      for (const id of ["C", "E", "G"]) {
+        rec = recreation.transition(rec, { type: "note", id });
+      }
+      render();
+      focusTitle();
+    });
+    add("Play on my own", () => {
+      townWalk = downtown.transition(townWalk, { type: "invite", id: null });
+      render();
+      focusTitle();
+    });
+  }
+  scene.append(el("p", "Your melody: " + (rec.music.join(" · ") || "Empty")));
+  for (const id of recreation.notes) {
+    add("Add note " + id, () => act("note", id));
+  }
+  const play = add("Play my melody", () => playRecreationNotes(rec.music));
+  play.dataset.explicitAudio = "true";
+  play.disabled = !rec.music.length;
+  add("Stop melody", stopRecreationTone);
+  add("Clear melody", () => act("clearMusic"));
 }
 
 const recreationPhotoArt=Object.freeze({"Town square":"photo",Lakeside:"fishing",Garden:"golf","Arts center":"gallery"});
