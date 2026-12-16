@@ -50,3 +50,14 @@ The earlier PW_SOURCE_AUDIT line is a compact summary rather than the complete i
 
 ## Full inventory and repeated profiling
 CI 49835131923 unit job 153553361623 emits the complete PW_SOURCE_AUDIT_FULL inventory, including 56 authored source modules, 12 recording shards, all 29 cross-file repeated-name candidate groups and 32 CSS section offsets. Inspect lexical scope before deleting a candidate: independent IIFE domain APIs and nested action callbacks legitimately reuse names. The scan fixture verified 271 uncached versus 94 cached predicate calls (65.31% fewer) with identical eligible-control order. Compare browser timings across multiple runs: d85b438 push and PR totals of interaction medians differ (19.60 and 18.65 ms), and dbf46fb measured 25.85 ms despite its intermediate revision measuring 17.05 ms. No persistent global speedup is established. The new art test reports PW_RECREATION_ART_GENERATION for 101 SVG renders; its former per-render generation count is derived from prior source structure, whereas the current count is instrumented. Neither is a browser frame-time benchmark.
+
+## Paired-revision comparison and deeper source review
+Use `node scripts/audit-dependencies.js` for literal dependency edges, registration positions and combined VM syntax validation. This is not an AST-based whole-program unused-variable analysis. The unit suite emits PW_DEPENDENCY_REVIEW and PW_TONE_CLEANUP_COUNTS; the latter compares old array filtering and new Set deletion within one synthetic process and asserts matching remaining-node order. The Chromium CSSOM audit emits PW_CSSOM_AUDIT; inspect parent-scope indices before considering deletions.
+
+For same-machine browser timing comparisons, from a clean full-history checkout with the documented existing Playwright/Chromium installation and port 8000 free, run:
+
+```sh
+node scripts/compare-profiles.js 7efa9e40 156835c
+````
+
+The runner archives both local revisions into temporary directories, builds each, serves them serially on loopback and runs the same current session-profile test in ABBA order (baseline, candidate, candidate, baseline). It reports PW_PAIRED_PROFILE with full hashes, workload SHA-256, environment and four raw profiles, and deletes temporary builds. No fetch/install or remote service is invoked. It requires local Git history and installed tar and Playwright; it has not yet been executed in the restricted connector environment. Keep historical profile assertions unchanged. Do not confuse operation-count equivalence with latency or retained memory improvements.
