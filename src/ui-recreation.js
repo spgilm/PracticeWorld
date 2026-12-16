@@ -86,12 +86,39 @@ function playRecreationNotes(notes){
   else Promise.resolve(toneContext.resume()).then(run,()=>{});
  }catch{announce("Music audio is unavailable. You can still arrange notes.");}
 }
+// Fixed room dispatch; function declarations are available before shell startup.
+const recreationRenderers=Object.freeze({
+ transit:renderRecreationTransit,golf:renderRecreationGolf,
+ fishing:renderRecreationFishing,music:renderRecreationMusic,
+ photo:renderRecreationPhoto,wardrobe:renderRecreationWardrobe,gallery:renderRecreationGallery
+});
+
+/** Leave recreation, releasing the fictional bus ride when applicable. */
+function leaveRecreation(){
+ recPaused=false;
+ if(recRoom==="transit")rec=recreation.transition(rec,{type:"leave"});
+ returnFromVenue();
+}
+
+/** Commit a recreation action and restore focus before optional visual feedback. */
+function applyRecreationAction(type,id,extra={}){
+ rec=recreation.transition(rec,{type,id,...extra});
+ if(type==="accessory")syncAvatar(avatarKit.update(avatarProfile,"accessory",id));
+ render();
+ focusTitle();
+ if(reduceMotion||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+ if(type==="putt")screen.querySelector(".golf-ball")?.animate([{transform:"scale(.75)"},{transform:"scale(1)"}],{duration:230});
+ if(type==="advance")screen.querySelector(".recreation-art")?.animate([{opacity:.7},{opacity:1}],{duration:250});
+}
+
+/** Enter an authored recreation room; unknown IDs leave state unchanged. */
 function openRecreation(id){if(!Object.hasOwn(recreationTitles,id))return;recRoom=id;recPaused=false;mode="recreation";render();focusTitle();}
+/** Mount the active room with shared pause, navigation and scanning controls. */
 function renderRecreation(){
- const p=panel(recreationTitles[recRoom]),back=()=>{recPaused=false;if(recRoom==="transit")rec=recreation.transition(rec,{type:"leave"});returnFromVenue();},act=(type,id,extra={})=>{rec=recreation.transition(rec,{type,id,...extra});if(type==="accessory")syncAvatar(avatarKit.update(avatarProfile,"accessory",id));render();focusTitle();if(!reduceMotion&&!matchMedia("(prefers-reduced-motion: reduce)").matches){if(type==="putt")screen.querySelector(".golf-ball")?.animate([{transform:"scale(.75)"},{transform:"scale(1)"}],{duration:230});if(type==="advance")screen.querySelector(".recreation-art")?.animate([{opacity:.7},{opacity:1}],{duration:250});}};
+ const p=panel(recreationTitles[recRoom]),back=leaveRecreation,act=applyRecreationAction;
  if(recPaused){p.append(el("p","Take as much time as you need."),button("Resume recreation",()=>{recPaused=false;render();focusTitle();},"primary"),button("Return to town",back));return;}
  const scene=el("section",undefined,"recreation-scene");scene.append(recreationArt(recRoom));const board=el("div",undefined,"grid");const add=(label,fn,pressed)=>{const b=button(label,fn,"primary");b.dataset.scan="true";if(pressed!==undefined)b.setAttribute("aria-pressed",String(pressed));board.append(b);return b;};
- const renderer={transit:renderRecreationTransit,golf:renderRecreationGolf,fishing:renderRecreationFishing,music:renderRecreationMusic,photo:renderRecreationPhoto,wardrobe:renderRecreationWardrobe,gallery:renderRecreationGallery}[recRoom];
+ const renderer=recreationRenderers[recRoom];
  if(renderer)renderer(scene,add,act,p,back);
  p.append(scene,board,...manualScanControls(board),button("Take a break",()=>{recPaused=true;render();focusTitle();}),button("Return to town",back),guidance("Fictional play only. No timer or required response."));
 }
