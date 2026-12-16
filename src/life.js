@@ -455,12 +455,63 @@ const recovery = [
 
 const stopChoice = "I would like to stop.";
 
-// Session transitions and response selection
-function nextSeed(seed){return (Math.imul(seed>>>0,1664525)+1013904223)>>>0;}
-function pool(role,place){if(!Object.hasOwn(places,role)||!places[role].includes(place))throw Error("Invalid role or location");return events.filter(e=>e.role===role&&e.place===place);}
-function nextEvent(s){if(s.paused)return s;const all=pool(s.role,s.place);let candidates=all.filter(e=>!s.seen.includes(e.id));let seen=s.seen;if(!candidates.length){candidates=all.filter(e=>e.id!==s.eventId);if(!candidates.length)candidates=all;seen=[];}const seed=nextSeed(s.seed);const e=candidates[seed%candidates.length];const {communication,interaction,replyKey,lastChoice,...base}=s;return {...base,seed,eventId:e.id,seen:[...seen,e.id],reply:e.prompt,turn:0,pose:"speaking"};}
-function start(role,place,seed){pool(role,place);if(!Number.isInteger(seed)||seed<0||seed>4294967295)throw Error("Invalid seed");return nextEvent({role,place,seed,eventId:null,seen:[],paused:false,reply:"",turn:0,pose:"waiting"});}
-function current(s){const e=pool(s.role,s.place).find(x=>x.id===s.eventId);if(!e)throw Error("Invalid event");return e;}
+// Session transitions
+
+/** Advance the deterministic unsigned 32-bit event seed. */
+function nextSeed(seed) {
+  return (Math.imul(seed >>> 0, 1664525) + 1013904223) >>> 0;
+}
+
+/** Return the events for a valid player role and location. */
+function pool(role, place) {
+  if (!Object.hasOwn(places, role) || !places[role].includes(place)) {
+    throw Error("Invalid role or location");
+  }
+  return events.filter(event => event.role === role && event.place === place);
+}
+
+/**
+ * Select an unseen event, starting another round when the pool is exhausted.
+ * Avoid repeating the current event at the round boundary when possible.
+ */
+function nextEvent(state) {
+  if (state.paused) return state;
+  const all = pool(state.role, state.place);
+  let candidates = all.filter(event => !state.seen.includes(event.id));
+  let seen = state.seen;
+  if (!candidates.length) {
+    candidates = all.filter(event => event.id !== state.eventId);
+    if (!candidates.length) candidates = all;
+    seen = [];
+  }
+  const seed = nextSeed(state.seed);
+  const event = candidates[seed % candidates.length];
+  // Conversation metadata belongs to the previous event, not the new one.
+  const {communication, interaction, replyKey, lastChoice, ...base} = state;
+  return {
+    ...base, seed, eventId: event.id, seen: [...seen, event.id],
+    reply: event.prompt, turn: 0, pose: "speaking"
+  };
+}
+
+/** Start a role-specific session using a validated deterministic seed. */
+function start(role, place, seed) {
+  pool(role, place);
+  if (!Number.isInteger(seed) || seed < 0 || seed > 4294967295) {
+    throw Error("Invalid seed");
+  }
+  return nextEvent({
+    role, place, seed, eventId: null, seen: [], paused: false,
+    reply: "", turn: 0, pose: "waiting"
+  });
+}
+
+function current(state) {
+  const event = pool(state.role, state.place).find(item => item.id === state.eventId);
+  if (!event) throw Error("Invalid event");
+  return event;
+}
+
 /**
  * Resolve authored follow-up rows consistently for both display and reply matching.
  * Invalid or unrecognized branch keys fall back to the existing closing choices.
@@ -499,24 +550,101 @@ function nextReplyKey(s,e,first,follow,explicit,pose,paused){
 }
 function options(s){return followup(s,current(s));}
 function playerRole(e){if(e.role==="staff")return "Support staff";return ({supervisor:"Employee",coworker:"Coworker",customer:"Store employee","bus driver":"Bus passenger",cashier:"Customer",neighbor:"Neighbor",housemate:"Housemate","support partner":"Person getting ready"})[e.relation]||"Learner";}
-function send(s,message,method){if(s.paused)return s;if(!["choice","text","aac"].includes(method)||typeof message!=="string"||!message.trim()||message.length>600)throw Error("Invalid response");const e=current(s),t=message.trim().toLowerCase().replace(/[’]/g,"'");let reply,pose="listening",paused=false;
-if(method==="choice"&&!options(s).includes(message))throw Error("Unknown response option");
-const normalized=Q.normalizeMessage(message);
-const first=opening(s)?e.options.findIndex(o=>Q.normalizeMessage(o)===normalized):-1,follow=authoredFollowup(s,e,message);
-const explicit=first>=0||follow?null:Q.respond(s,message,{role:s.role,explanation:s.replyKey?.startsWith(e.id+":")||s.replyKey?.startsWith("tail:"+e.id+":")?s.reply:e.follow});
-if(explicit){reply=explicit.text;pose=explicit.pose;paused=explicit.paused;}
-else if(normalized==="i would like to stop"){reply="Of course. We can stop here.";pose="waiting";paused=true;}
-else if(first>=0){reply=choiceReplies[e.id][first];if(s.role==="learner"&&first===1&&["event-4","event-7","event-9"].includes(e.id)){paused=true;pose="waiting";}else if(s.role==="staff"&&e.id==="event-1")pose="waiting";}
-else if(follow){reply=follow.reply;if(normalized==="see you later"||s.role==="learner"&&/\b(a break|more time|need space)\b/.test(t)){paused=true;pose="waiting";}}
-else if(s.role==="learner"&&(/^(no|stop|not now|finished|leave me alone)[.! ]*$/.test(t)||/^(not now|no, thank you)\b/.test(t)||/\b(a break|more time|stop asking|need space)\b/.test(t))){reply="Of course. Take the time you need. No response is required.";pose="waiting";paused=true;}
-else if(s.role==="staff"&&/\b(take your time|i'll wait|give you time)\b/.test(t)){reply="Thank you. I'll let you know when I'm ready.";pose="waiting";}
-else if(s.role==="staff"&&e.id==="event-0"&&/\b(must go|have to go|need to go)\b/.test(t)){reply="I said I do not want to go. Please respect my choice.";pose="waiting";}
-else if(/\b(misunderstood|not what i meant|clarify)\b/.test(t)){reply="We may have misunderstood each other. We can try again or stop.";pose="thinking";}
+/**
+ * Process a response without storing free-form participant text in the returned state.
+ * Authored choices and repair intents take precedence over generic phrase matching.
+ */
+function send(state, message, method) {
+  if (state.paused) return state;
+  if (!["choice", "text", "aac"].includes(method) || typeof message !== "string" ||
+      !message.trim() || message.length > 600) {
+    throw Error("Invalid response");
+  }
+  const event = current(state);
+  const text = message.trim().toLowerCase().replace(/[’]/g, "'");
+  let reply;
+  let pose = "listening";
+  let paused = false;
 
-else if(normalized==="thank you"){reply="You are welcome. You can continue or leave whenever you choose.";}
-else if(/\b(help|show me|repeat|don't understand|explain)\b/.test(t)){reply=s.role==="staff"?"I can try to explain what I want, when I'm ready.":"I can show you or explain another way, if you want.";}
-else {reply="I may not understand every message in this simulation. You can clarify, choose another way to communicate, or stop.";pose="thinking";}
-return {...s,reply,pose,paused,replyKey:nextReplyKey(s,e,first,follow,explicit,pose,paused),lastChoice:first>=0?e.options[first]:follow?follow.label:method==="choice"?message:null,turn:s.turn+1,communication:Q.continuity(s,explicit,pose),interaction:{lastMethod:method,turns:Math.min((s.interaction?.turns||0)+1,100),repair:pose==="thinking"}};}
+  if (method === "choice" && !options(state).includes(message)) {
+    throw Error("Unknown response option");
+  }
+
+  const normalized = Q.normalizeMessage(message);
+  const first = opening(state)
+    ? event.options.findIndex(option => Q.normalizeMessage(option) === normalized)
+    : -1;
+  const follow = authoredFollowup(state, event, message);
+  const inBranch = state.replyKey?.startsWith(event.id + ":") ||
+    state.replyKey?.startsWith("tail:" + event.id + ":");
+  const explicit = first >= 0 || follow ? null : Q.respond(state, message, {
+    role: state.role,
+    explanation: inBranch ? state.reply : event.follow
+  });
+
+  if (explicit) {
+    reply = explicit.text;
+    pose = explicit.pose;
+    paused = explicit.paused;
+  } else if (normalized === "i would like to stop") {
+    reply = "Of course. We can stop here.";
+    pose = "waiting";
+    paused = true;
+  } else if (first >= 0) {
+    reply = choiceReplies[event.id][first];
+    if (state.role === "learner" && first === 1 && ["event-4", "event-7", "event-9"].includes(event.id)) {
+      paused = true;
+      pose = "waiting";
+    } else if (state.role === "staff" && event.id === "event-1") {
+      pose = "waiting";
+    }
+  } else if (follow) {
+    reply = follow.reply;
+    if (normalized === "see you later" || state.role === "learner" && /\b(a break|more time|need space)\b/.test(text)) {
+      paused = true;
+      pose = "waiting";
+    }
+  } else if (state.role === "learner" && (
+    /^(no|stop|not now|finished|leave me alone)[.! ]*$/.test(text) ||
+    /^(not now|no, thank you)\b/.test(text) ||
+    /\b(a break|more time|stop asking|need space)\b/.test(text)
+  )) {
+    reply = "Of course. Take the time you need. No response is required.";
+    pose = "waiting";
+    paused = true;
+  } else if (state.role === "staff" && /\b(take your time|i'll wait|give you time)\b/.test(text)) {
+    reply = "Thank you. I'll let you know when I'm ready.";
+    pose = "waiting";
+  } else if (state.role === "staff" && event.id === "event-0" && /\b(must go|have to go|need to go)\b/.test(text)) {
+    reply = "I said I do not want to go. Please respect my choice.";
+    pose = "waiting";
+  } else if (/\b(misunderstood|not what i meant|clarify)\b/.test(text)) {
+    reply = "We may have misunderstood each other. We can try again or stop.";
+    pose = "thinking";
+  } else if (normalized === "thank you") {
+    reply = "You are welcome. You can continue or leave whenever you choose.";
+  } else if (/\b(help|show me|repeat|don't understand|explain)\b/.test(text)) {
+    reply = state.role === "staff"
+      ? "I can try to explain what I want, when I'm ready."
+      : "I can show you or explain another way, if you want.";
+  } else {
+    reply = "I may not understand every message in this simulation. You can clarify, choose another way to communicate, or stop.";
+    pose = "thinking";
+  }
+
+  return {
+    ...state, reply, pose, paused,
+    replyKey: nextReplyKey(state, event, first, follow, explicit, pose, paused),
+    lastChoice: first >= 0 ? event.options[first] : follow ? follow.label : method === "choice" ? message : null,
+    turn: state.turn + 1,
+    communication: Q.continuity(state, explicit, pose),
+    interaction: {
+      lastMethod: method,
+      turns: Math.min((state.interaction?.turns || 0) + 1, 100),
+      repair: pose === "thinking"
+    }
+  };
+}
 function pause(s){return {...s,paused:true,pose:"waiting"};}
 function resume(s){return {...s,paused:false,pose:"listening"};}
 const api={events,places,pool,start,nextEvent,current,options,send,pause,resume,nextSeed,opening,followup,authoredFollowup,nextReplyKey,playerRole};if(typeof module!=="undefined")module.exports=api;else globalThis.lifeSim=api;
