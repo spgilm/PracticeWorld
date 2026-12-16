@@ -1,0 +1,20 @@
+"use strict";
+const {test,expect}=require("@playwright/test"),AxeBuilder=require("@axe-core/playwright").default;
+const b=(p,n)=>p.getByRole("button",{name:n,exact:true});
+test("restaurant outing supports small-screen keyboard ordering, payment undo and optional help",async({page})=>{
+ await page.setViewportSize({width:320,height:800});await page.emulateMedia({reducedMotion:"reduce"});await page.goto("http://127.0.0.1:8000/");
+ await b(page,"Start playing").click();await page.getByText("Try another story",{exact:true}).click();await b(page,"Go out for a meal").click();
+ for(const label of ["Take the bus","Ask for help finding my stop","Get off at the restaurant","Ask for a quiet table"])await b(page,label).click();
+ await b(page,"Choose soup ($4)").focus();await b(page,"Choose soup ($4)").press("Enter");
+ await expect(page.getByRole("heading",{name:"Check my order"})).toBeVisible();await expect(page.getByText("Soup costs 4 pretend dollars. You have 5.",{exact:true})).toBeVisible();
+ await b(page,"Look in my bag").click();await expect(page.getByText("Selected meal: Soup",{exact:true})).toBeVisible();
+ for(const label of ["Ask what is in my meal","Ask to order my meal","Ask for the bill","Ask for help with the bill"])await b(page,label).click();
+ await expect(page.getByText("The server says: You would have 1 pretend dollars left.",{exact:true})).toBeVisible();
+ await b(page,"Take a break").click();await b(page,"Resume adventure").click();
+ await b(page,"Pay 4 pretend dollars").click();await expect(page.getByText("Bag: Nothing · Pretend dollars: 1 · Food bought: Soup",{exact:true})).toBeVisible();
+ await b(page,"Go back one choice").click();await expect(page.getByText("Bag: Nothing · Pretend dollars: 5 · Food bought: Nothing",{exact:true})).toBeVisible();
+ await b(page,"Pay 4 pretend dollars").click();await b(page,"Take my meal home").click();await b(page,"Look in my bag").click();await expect(page.getByText("Take-home bag: Soup",{exact:true})).toBeVisible();
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+ expect((await new AxeBuilder({page}).withTags(["wcag2a","wcag2aa","wcag21a","wcag21aa"]).analyze()).violations).toEqual([]);
+ await b(page,"Choose another activity").click();await expect(page.getByRole("heading",{name:"Where would you like to go?"})).toBeVisible();
+});
