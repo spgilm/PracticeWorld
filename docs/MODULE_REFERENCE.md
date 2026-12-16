@@ -140,3 +140,12 @@ A learner graph fixes the player and partner roles. The current node supplies th
 - `audio.js`: `narrateDialogue` centralizes authored dialogue routing; `scanControls` uses a fresh visibility snapshot for each scan. No cross-render cache or expanded private speech permission.
 - `ui-utils.js`: `restoreFeatureActionFocus` walks the queried controls in DOM order, skipping disabled matches and avoiding a copied array.
 - `tests/maintenance-review.test.js`: full audit output, skill lifecycle, focus matching and synthetic visibility-call equivalence tests.
+
+## Authored-data maintenance additions
+- `character.js`: `normalizeMessage` centralizes exact case, whitespace, apostrophe and terminal-punctuation normalization for validated text. Intent validation remains separate.
+- `life.js`: `followupRows` selects authored branch rows for both display and matching; invalid branch keys retain closing fallback.
+- `skillplay.js`: consumes shared exact normalization; existing independent state rules remain authoritative.
+- `ui-character.js`: frozen hair/accessory fragment catalogues; `applyCharacterAccessories` renders sanitized player-only overlays.
+- `ui-recreation.js`: static, immutable recreation artwork catalogue; fresh SVG DOM each render. Piano key markup is assembled once per script load.
+- `audio.js`: documented speech chunking, local/system voice selection and text projection boundaries; original routing API retained.
+- `tests/authored-art-maintenance.test.js`: shared normalization, follow-up fallback, immutable artwork generation and fresh DOM assertions.
