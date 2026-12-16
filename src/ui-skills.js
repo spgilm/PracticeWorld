@@ -26,6 +26,7 @@ function applySkillActivityAction(kind,type,id){
  announce(next.notice);
 }
 
+/** Render the kitchen scene, committed ingredients and optional activity helper. */
 function renderKitchen(){
  prepareHands("kitchen",kitchen);const r=J.recipe(kitchen.id),p=panel(r.name+(kitchen.paused?" · Paused":""));
  const act=(type,id)=>applySkillActivityAction("kitchen",type,id);
@@ -33,7 +34,7 @@ function renderKitchen(){
  if(kitchen.paused){p.append(button("Resume when ready",()=>act("resume"),"primary"),button("End practice",()=>{home();focusTitle();}));return;}
  const scene=el("div",undefined,"kitchen-scene immersive-kitchen");function tile(label,symbol,fn){const b=button(label,fn,"kitchen-tile"),i=el("span",symbol,"kitchen-symbol");i.setAttribute("aria-hidden","true");b.replaceChildren(i,el("span",label));return b;}
  const sink=tile("Wash hands","🚰",()=>act("wash"));sink.classList.add("scene-sink");sink.dataset.sceneSlot="sink";sink.firstChild.replaceWith(I.art("sink"));sink.setAttribute("aria-pressed",String(kitchen.washed));scene.append(sink);
- for(const [id,label,symbol] of r.ingredients){const chosen=kitchen.items.includes(id),b=tile((chosen?"Remove ":"Add ")+label,symbol,()=>hands.enabled?skillAct(chosen?"remove":"pick",id):act(chosen?"remove":"add",id));b.setAttribute("aria-pressed",String(chosen));b.firstChild.replaceWith(I.art(id));b.classList.add("scene-ingredient");b.dataset.sceneSlot=id;if(hands.enabled){b.setAttribute("aria-label","Scene: "+(chosen?"Retrieve ":"Pick up ")+label);b.lastChild.textContent=(chosen?"Retrieve ":"Pick up ")+label;b.disabled=!!hands.held;scene.append(b);}else scene.append(b);}
+ for(const [id,label,symbol] of r.ingredients){const chosen=kitchen.items.includes(id),b=tile((chosen?"Remove ":"Add ")+label,symbol,()=>hands.enabled?skillAct(chosen?"remove":"pick",id):act(chosen?"remove":"add",id));b.setAttribute("aria-pressed",String(chosen));b.firstChild.replaceWith(I.art(id));b.classList.add("scene-ingredient");b.dataset.sceneSlot=id;if(hands.enabled){b.setAttribute("aria-label","Scene: "+(chosen?"Retrieve ":"Pick up ")+label);b.lastChild.textContent=(chosen?"Retrieve ":"Pick up ")+label;b.disabled=!!hands.held;}scene.append(b);}
  const plate=el("div",undefined,"kitchen-plate");plate.dataset.sceneSlot="destination";plate.append(el("h3","Your plate"));const food=el("div",undefined,"plate-food");food.append(I.art("plate"));for(const id of kitchen.items)food.append(I.art(id));plate.append(food);plate.append(el("p",kitchen.items.length?r.ingredients.filter(i=>kitchen.items.includes(i[0])).map(i=>i[1]).join(", "):"Empty"));scene.append(plate);R.mount(scene,"kitchen",kitchen.id);p.append(scene);renderHands(p,"kitchen",kitchen);renderSkillHelper(p,"kitchen",kitchen);
  const actions=el("div",undefined,"actions");actions.append(tile("Food is ready","✅",()=>{if(!hands.held)act("finish");else announce("Place or return the carried ingredient first.");}),tile("Start over","↩️",()=>act("reset")),tile("Take a break","⏸️",()=>act("pause")),button("End practice",()=>{home();focusTitle();}));p.append(actions);
  p.append(guidance("Virtual practice only. Ingredients are pictured as already prepared. No knives, heat or real food are used. Choose your own ingredients; there is no score."));
@@ -44,6 +45,7 @@ function skillCard(title,art,fn){const b=button(title,fn,"primary visual-mode sk
 function openDaily(id,fromTown){skillReturn=fromTown;daily=fromTown&&skillCache[id]?skillCache[id]:Y.start(id);mode="daily";render();focusTitle();}
 // Cache only fictional activity and held-object state for this in-memory town session.
 function returnSkill(){stopSpeech();if(hands)skillCache["hands-"+hands.kind+"-"+hands.id]=hands;hands=null;clearSkillHelper();if(mode==="daily"){skillCache[daily.id]=daily;daily=null;}else if(mode==="kitchen"){skillCache["kitchen-"+kitchen.id]=kitchen;kitchen=null;}skillReturn=false;mode="explore";render();focusTitle();}
+/** Render a daily activity, its chosen objects, follow-up and helper controls. */
 function renderDaily(){
  prepareHands("daily",daily);const d=Y.get(daily.id),p=panel(d.title+(daily.paused?" · Paused":""));
  const act=(type,id)=>applySkillActivityAction("daily",type,id);
