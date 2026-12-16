@@ -95,6 +95,31 @@ const journeys={
   pick("Go home","finish")]),
  finish:place("My apartment","residence","Your day is yours. You can play again or choose something else.",()=>[])
  }},
+ "home-routine":{id:"home-routine",title:"My morning at home",icon:"🏠",start:"home",nodes:{
+ home:place("My apartment","residence","What would you like to do at home?",()=>[
+  pick("Get ready for my day","sink"),pick("Make a simple breakfast","kitchen"),pick("Rest for now","finish",{activity:"Rest"})]),
+ sink:place("At my sink","residence","You can wash your hands, or skip this activity.",()=>[
+  pick("Wet my hands","soap",{hands:"Wet"}),pick("Skip washing for now","clothes"),pick("Rest for now","finish",{activity:"Rest"})]),
+ soap:place("At my sink","residence","Use soap and rub your hands for about 20 seconds.",()=>[
+  pick("Rub my hands with soap","rinse",{hands:"Soapy"}),pick("Stop and turn off the water","clothes",{hands:"Not finished"})]),
+ rinse:place("At my sink","residence","Rinse away the soap with water.",()=>[
+  pick("Rinse and turn off the water","dry",{hands:"Rinsed"}),pick("Stop and turn off the water","clothes",{hands:"Not finished"})]),
+ dry:place("At my sink","residence","You can dry your hands with a towel.",()=>[
+  pick("Dry my hands","clothes",{hands:"Clean and dry"}),pick("Move on for now","clothes",{hands:"Rinsed"})]),
+ clothes:place("My bedroom","residence","Choose something you would like to wear.",()=>[
+  pick("Choose a shirt","next",{clothes:"Shirt"}),pick("Choose a sweater","next",{clothes:"Sweater"}),pick("Keep my clothes","next",{clothes:"Unchanged"})]),
+ next:place("My apartment","residence","Would you like to make a breakfast or relax?",()=>[
+  pick("Make a simple breakfast","kitchen"),pick("Relax at home","finish",{activity:"Rest"}),pick("Finish for now","finish")]),
+ kitchen:place("My kitchen","kitchen","Choose a pretend food to put on your plate.",()=>[
+  pick("Choose fruit","plate",{breakfast:"Fruit"}),pick("Choose bread","plate",{breakfast:"Bread"}),pick("Skip breakfast","drink")]),
+ plate:place("My breakfast plate","kitchen",s=>"Your "+s.breakfast.toLowerCase()+" is on the plate.",()=>[
+  pick("Enjoy my breakfast","drink",{breakfast:"Enjoyed",activity:"Breakfast"}),pick("Save my breakfast for later","drink",{breakfast:"Saved"}),pick("Put my food away","drink",{breakfast:"Nothing"})]),
+ drink:place("My kitchen","kitchen","Would you like a drink?",()=>[
+  pick("Pour a cup of water","cup",{drink:"Water"}),pick("No drink for now","finish")]),
+ cup:place("My kitchen","kitchen","Your cup of pretend water is ready.",()=>[
+  pick("Enjoy my water","finish",{drink:"Enjoyed"}),pick("Save my water for later","finish",{drink:"Saved"})]),
+ finish:place("My apartment","residence","Your morning is yours. You can rest or choose another activity.",()=>[])
+ }},
  "restaurant-day":{id:"restaurant-day",title:"Go out for a meal",icon:"🍽️",start:"home",nodes:{
  home:place("My apartment","residence","Would you like to visit a restaurant?",()=>[
   pick("Walk to the restaurant","arrival",{travel:"Walk"}),pick("Take the bus","bus",{travel:"Bus"}),pick("Stay home","finish")]),
@@ -152,7 +177,7 @@ const journeys={
 function restaurantPrice(item){return item==="Sandwich"?3:item==="Soup"?4:0;}
 function groceryPrice(item){return item==="Bread"?2:item==="Fruit"?3:0;}
 function isJourney(id){return Object.hasOwn(journeys,id);}
-function journeyStart(id){return {id,node:journeys[id].start,bag:"Nothing",coins:5,item:"Nothing",company:"Not chosen",travel:"Not chosen",activity:"Not chosen",...(id==="grocery-day"?{basket:"Nothing",counter:"Nothing",cupboard:"Nothing"}:id==="art-day"?{sky:"Plain",shape:"None",detail:"None"}:id==="restaurant-day"?{order:"Nothing",seat:"Not chosen"}:{}),history:[],paused:false,done:false};}
+function journeyStart(id){return {id,node:journeys[id].start,bag:"Nothing",coins:5,item:"Nothing",company:"Not chosen",travel:"Not chosen",activity:"Not chosen",...(id==="grocery-day"?{basket:"Nothing",counter:"Nothing",cupboard:"Nothing"}:id==="art-day"?{sky:"Plain",shape:"None",detail:"None"}:id==="restaurant-day"?{order:"Nothing",seat:"Not chosen"}:id==="home-routine"?{hands:"Not washed",clothes:"Not chosen",breakfast:"Nothing",drink:"Nothing"}:{}),history:[],paused:false,done:false};}
 function journeyCurrent(s){
  if(!isJourney(s.id)||!Object.hasOwn(journeys[s.id].nodes,s.node))throw Error("Unknown journey node");
  const n=journeys[s.id].nodes[s.node];
