@@ -126,3 +126,10 @@ A learner graph fixes the player and partner roles. The current node supplies th
 - `market-play.js`: `canQuickInteract` owns quick-play availability; `ui-market-play.js`: `renderMarketShop`, `renderMarketPantry`, `renderMarketPicnic`, `renderMarketCompanion`, `renderMarketInventory`, `marketObjectBoard`, `applyMarketAction`, `animateMarketCompanion`.
 - `personal-world.js`: `growingCrops` returns a fresh, catalogue-ordered array; `ui-personal.js`: seven named room renderers and read-only `renderGardenCollection`.
 - `tests/venue-maintenance.test.js`: boundary and equivalence checks for these public domain contracts.
+
+## Dashboard and access maintenance
+- `src/ui-home.js`: `home` (reset then render), `renderHomeDashboard` (catalogue UI and authored entry handlers). The shell no longer contains the dashboard implementation.
+- `src/ui-recreation.js`: named transit, golf, fishing, music, photo, wardrobe and gallery renderers; shared screen wrapper retains navigation, pause, action commit and visual feedback.
+- `src/ui-aac.js`: `closeSharedAAC` closes and restores focus; quick-word lookup index exists only during one board refresh.
+- `src/audio.js`: `audioElementAllowed` is the shared element-level visibility policy for both direct reads and cached traversal.
+- `scripts/audit-source.js`: deterministic, read-only runtime module and CSS inventory. It lists long lines, repeated declaration names and identical CSS rule-line candidates; lexical scoping and cascade context still require human review. It excludes generated recording content from analysis, but verifies its registration.
