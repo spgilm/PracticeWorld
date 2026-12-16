@@ -5,6 +5,19 @@
 (()=>{"use strict";
 // Untimed recreational state, with no personal data, compulsory goals or economic rewards.
 const stops=["Town square","Garden","Lakeside","Arts center"],colors=["teal","blue","plum","gold","green"],views=["Town square","Lakeside","Garden","Arts center"],notes=["C","D","E","G","A"];
+// Authored stop signs and a read-only route summary. No geolocation, timer or automatic travel.
+const stopSigns=Object.freeze({
+ "Town square":Object.freeze({icon:"🏘️",description:"Shops and places to explore."}),
+ Garden:Object.freeze({icon:"🌷",description:"Plants and flowers."}),
+ Lakeside:Object.freeze({icon:"🌊",description:"Water and fishing."}),
+ "Arts center":Object.freeze({icon:"🎨",description:"Pictures and creative activities."})
+});
+function transitRoute(s){
+ if(!Number.isInteger(s.stop)||s.stop<0||s.stop>=stops.length||(s.destination!==null&&!stops.includes(s.destination)))throw Error("Invalid bus route");
+ const current=stops[s.stop],destination=s.destination,next=s.riding?stops[(s.stop+1)%stops.length]:null;
+ const remaining=destination===null?null:(stops.indexOf(destination)-s.stop+stops.length)%stops.length;
+ return {current,destination,next,remaining,arrived:destination===current&&!s.riding,signs:stops.map((id,i)=>({id,...stopSigns[id],current:i===s.stop,destination:id===destination,next:id===next}))};
+}
 // Accessible matching: fixed symbol pairs, player-controlled reveal and clearing.
 // No hidden timers, score, shuffle randomness or sound dependency.
 const matchSymbols=["Sun","Leaf","Moon","Star","Flower","Shell"];
@@ -65,5 +78,5 @@ function transition(s,a){
  case "access":if(!Object.hasOwn(s.access,a.key)||(a.key==="density"?!["full","simple"].includes(a.value):typeof a.value!=="boolean"))throw Error("Invalid preference");return {...s,access:{...s.access,[a.key]:a.value}};
  default:throw Error("Unknown recreation action");
  }}
-const api={start,transition,stops,views,notes,instruments,photoFrames,matchBoard,matchSymbols,matchThemes};if(typeof module!=="undefined")module.exports=api;else globalThis.recreation=api;
+const api={start,transition,stops,stopSigns,transitRoute,views,notes,instruments,photoFrames,matchBoard,matchSymbols,matchThemes};if(typeof module!=="undefined")module.exports=api;else globalThis.recreation=api;
 })();
