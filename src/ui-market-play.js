@@ -192,14 +192,14 @@ function renderShiftStock(p, shift) {
   }
   p.append(el("h3", "Store shelves"), renderShiftShelves(shift));
   p.append(shiftButton("Request a delivery", "delivery", null, !!shift.delivery.length || !!shift.held || shift.shelf.length > 18));
-  p.append(shiftButton("Serve next customer", "customer", null, !!shift.held || !shift.shelf.length));
+  p.append(shiftButton("Serve next customer", "customer", null, !!shift.held || !shift.shelf.length), shiftButton("Prepare warehouse shipment", "shipment", null, !!shift.held || !shift.shelf.length));
 }
 
 function renderShiftPick(p, shift) {
-  p.append(el("h3", "Customer order"), el("p", shiftItemsSummary(shift.order)));
+  p.append(el("h3", shift.warehouse ? "Shipment manifest" : "Customer order"), el("p", shiftItemsSummary(shift.order)));
   p.append(el("h3", "Pick from shelves"), renderShiftShelves(shift, true));
   p.append(el("h3", "Order basket"), shiftProductGrid(shift.picked, "Return", "returnPicked"));
-  p.append(shiftButton("Bring order to checkout", "reviewOrder", null, shift.picked.length !== shift.order.length));
+  p.append(shiftButton(shift.warehouse ? "Bring order to packing station" : "Bring order to checkout", "reviewOrder", null, shift.picked.length !== shift.order.length));
 }
 
 function renderShiftScan(p, shift) {
@@ -262,9 +262,10 @@ function renderMarketShift(p, act, visit) {
   if (shift.stage === "stock") renderShiftStock(p, shift);
   else if (shift.stage === "pick") renderShiftPick(p, shift);
   else if (shift.stage === "scan") renderShiftScan(p, shift);
+  else if (shift.stage === "pack") renderShiftPacking(p, shift);
   else if (shift.stage === "change") renderShiftChange(p, shift);
   else {
-    p.append(el("h3", "Customer served"), shiftButton("Serve next customer", "customer", null, !shift.shelf.length),
+    p.append(el("h3", shift.warehouse ? "Shipment dispatched" : "Customer served"), shiftButton("Serve next customer", "customer", null, !shift.shelf.length),
       shiftButton("Return to stocking", "stock"));
   }
   const hint = el("p", "", "optional-guidance");
@@ -272,6 +273,16 @@ function renderMarketShift(p, act, visit) {
   const show = button("Show task hint", () => { hint.textContent = shiftHint(shift); });
   show.dataset.scan = "true";
   p.append(show, hint);
-  if (["pick", "scan", "change"].includes(shift.stage)) p.append(shiftButton("Cancel customer order", "cancelOrder"));
+  if (["pick", "scan", "change", "pack"].includes(shift.stage)) p.append(shiftButton(shift.warehouse ? "Cancel shipment" : "Cancel customer order", "cancelOrder"));
   p.append(button("Return to shopping", () => visit("shop")));
+}
+
+/** Render the packing station using the same illustrated product controls as picking. */
+function renderShiftPacking(panel, shift) {
+  const remaining = [...shift.picked];
+  for (const id of shift.packed) remaining.splice(remaining.indexOf(id), 1);
+  panel.append(el("h3", "Packing station"), el("p", "Manifest: " + shiftItemsSummary(shift.order)),
+    shiftProductGrid(remaining, "Pack", "packUnit"), el("h3", "Shipment box"),
+    shiftProductGrid(shift.packed, "Unpack", "unpackUnit"),
+    shiftButton("Dispatch shipment", "dispatch", null, remaining.length !== 0));
 }
