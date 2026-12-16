@@ -6,9 +6,29 @@
 // Kitchen, daily skills, hands-on interaction and helper dialogue.
 // Definitions only: app.js owns session state and startup.
 
+/**
+ * Commit a quick-selection kitchen or daily action, then render and announce.
+ * Pause/resume retains the helper draft; reset creates fresh hands for this activity.
+ * @param {"kitchen"|"daily"} kind Current skill domain.
+ * @param {string} type Authored action.
+ * @param {string} [id] Optional authored item identifier.
+ * @returns {void} Updates only the selected activity and shared hands/helper lifecycle.
+ */
+function applySkillActivityAction(kind,type,id){
+ if(!["pause","resume"].includes(type))clearSkillHelper();
+ const current=kind==="kitchen"?kitchen:daily;
+ if(type==="reset")hands=H.initial(kind,current.id);
+ const next=(kind==="kitchen"?J:Y).transition(current,{type,id});
+ if(kind==="kitchen")kitchen=next;
+ else daily=next;
+ render();
+ focusTitle();
+ announce(next.notice);
+}
+
 function renderKitchen(){
  prepareHands("kitchen",kitchen);const r=J.recipe(kitchen.id),p=panel(r.name+(kitchen.paused?" · Paused":""));
- function act(type,id){if(!["pause","resume"].includes(type))clearSkillHelper();if(type==="reset")hands=H.initial("kitchen",kitchen.id);kitchen=J.transition(kitchen,{type,id});render();focusTitle();announce(kitchen.notice);}
+ const act=(type,id)=>applySkillActivityAction("kitchen",type,id);
  const instruction=el("p",kitchen.notice,"reply");if(skillReturn)p.append(button("Return to town",returnSkill));const hear=button("Hear cooking instructions",()=>globalThis.practiceAudio.readAuthored(kitchen.notice),"character-audio");hear.dataset.explicitAudio="true";V.decorate(hear,"🔊");p.append(instruction,hear);
  if(kitchen.paused){p.append(button("Resume when ready",()=>act("resume"),"primary"),button("End practice",()=>{home();focusTitle();}));return;}
  const scene=el("div",undefined,"kitchen-scene immersive-kitchen");function tile(label,symbol,fn){const b=button(label,fn,"kitchen-tile"),i=el("span",symbol,"kitchen-symbol");i.setAttribute("aria-hidden","true");b.replaceChildren(i,el("span",label));return b;}
@@ -18,13 +38,15 @@ function renderKitchen(){
  const actions=el("div",undefined,"actions");actions.append(tile("Food is ready","✅",()=>{if(!hands.held)act("finish");else announce("Place or return the carried ingredient first.");}),tile("Start over","↩️",()=>act("reset")),tile("Take a break","⏸️",()=>act("pause")),button("End practice",()=>{home();focusTitle();}));p.append(actions);
  p.append(guidance("Virtual practice only. Ingredients are pictured as already prepared. No knives, heat or real food are used. Choose your own ingredients; there is no score."));
 }
+/** Create a native skill launcher with decorative authored artwork. */
 function skillCard(title,art,fn){const b=button(title,fn,"primary visual-mode skill-card");b.prepend(I.art(art));return b;}
+/** Enter a daily skill, reusing its fictional town-session state when available. */
 function openDaily(id,fromTown){skillReturn=fromTown;daily=fromTown&&skillCache[id]?skillCache[id]:Y.start(id);mode="daily";render();focusTitle();}
 // Cache only fictional activity and held-object state for this in-memory town session.
 function returnSkill(){stopSpeech();if(hands)skillCache["hands-"+hands.kind+"-"+hands.id]=hands;hands=null;clearSkillHelper();if(mode==="daily"){skillCache[daily.id]=daily;daily=null;}else if(mode==="kitchen"){skillCache["kitchen-"+kitchen.id]=kitchen;kitchen=null;}skillReturn=false;mode="explore";render();focusTitle();}
 function renderDaily(){
  prepareHands("daily",daily);const d=Y.get(daily.id),p=panel(d.title+(daily.paused?" · Paused":""));
- function act(type,id){if(!["pause","resume"].includes(type))clearSkillHelper();if(type==="reset")hands=H.initial("daily",daily.id);daily=Y.transition(daily,{type,id});render();focusTitle();announce(daily.notice);}
+ const act=(type,id)=>applySkillActivityAction("daily",type,id);
  const hear=button("Hear activity instructions",()=>practiceAudio.readAuthored(daily.notice),"character-audio");hear.dataset.explicitAudio="true";V.decorate(hear,"🔊");p.append(el("p",daily.notice,"reply"),hear);
  if(skillReturn)p.append(button("Return to town",returnSkill));
  if(daily.paused){p.append(button("Resume when ready",()=>act("resume"),"primary"),button("End practice",()=>{home();focusTitle();}));return;}
@@ -35,10 +57,13 @@ function renderDaily(){
  if(daily.stage==="done"&&!reduceMotion&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches)destination.animate?.([{transform:"scale(.98)"},{transform:"scale(1)"}],{duration:180});
  p.append(guidance("This is fictional practice. You can choose, change, observe or stop. No real money, travel or equipment is used."));
 }
+/** Discard transient helper conversation and draft; never persist participant text. */
 function clearSkillHelper(){helper=null;helperMethod="choice";helperTokens=[];helperText="";helperWords=[];helperGroup="all";}
+/** Restore matching hands-on state or initialize it for the selected activity. */
 function prepareHands(kind,s){if(!hands||hands.kind!==kind||hands.id!==s.id){const cached=skillReturn&&skillCache["hands-"+kind+"-"+s.id];hands=cached||{...H.initial(kind,s.id),enabled:skillReturn&&document.body.classList.contains("game-view")};}}
 // Commit the domain action before rendering, narration, sound or disposable animation.
 function skillAct(type,id){const s=mode==="kitchen"?kitchen:daily,was=hands.held,result=H.operate(hands,s,{type,id}),plan=R.transfer(hands.kind,s.id,type,was,result.hands.held,result.accepted);const locate=slot=>slot==="inventory"?screen.querySelector(".hands-inventory"):Array.from(screen.querySelectorAll("[data-scene-slot]")).find(n=>n.dataset.sceneSlot===slot);const origin=plan?locate(plan.from)?.getBoundingClientRect():null;hands=result.hands;if(mode==="kitchen")kitchen=result.activity;else daily=result.activity;clearSkillHelper();render();focusTitle();announce(result.notice);if(document.getElementById("audio-auto").checked)practiceAudio.readAuthored(result.notice);if(result.accepted&&["pick","place","remove","return"].includes(type)){globalThis.skillSound?.play(type);R.animate(plan,origin,plan&&locate(plan.to),I.art,reduceMotion||matchMedia("(prefers-reduced-motion: reduce)").matches);}}
+/** Render the optional hands-on controls from the active skill and held object. */
 function renderHands(p,kind,s){
  const d=H.definition(kind,s.id),box=el("section",undefined,"hands-panel");box.setAttribute("aria-label","Hands-on scene controls");
  const toggle=button(hands.enabled?"Use quick selection":"Use hands-on mode",()=>skillAct("toggle"));toggle.setAttribute("aria-pressed",String(hands.enabled));box.append(toggle);if(!hands.enabled){const play=button("Play with pictures and audio",()=>{document.body.classList.add("picture-view");document.getElementById("picture-view").setAttribute("aria-pressed","true");document.getElementById("audio-auto").checked=true;skillAct("toggle");},"primary");V.decorate(play,"🔊");box.append(play);}
@@ -49,6 +74,7 @@ function renderHands(p,kind,s){
  const row=el("div",undefined,"actions");const place=button("Place in "+d.destination,()=>skillAct("place"),"primary scene-destination-action");place.disabled=!item;V.decorate(place,"📥");const target=p.querySelector(".kitchen-plate,.daily-destination");if(target){target.classList.toggle("ready-to-receive",!!item);target.append(place);}else row.append(place);const back=button("Return carried object",()=>skillAct("return"));back.disabled=!item;row.append(back);box.append(row);}
  p.append(box);
 }
+/** Render the optional helper dialogue; draft text remains in session memory. */
 function renderSkillHelper(p,kind,s){
  const d=H.definition(kind,s.id),section=el("section",undefined,"skill-helper");section.setAttribute("aria-label","Activity conversation");
  if(!helper){const b=button("Talk with "+d.person,()=>{clearSkillHelper();helper=H.conversation(kind,s.id);render();focusTitle();if(document.getElementById("audio-auto").checked)practiceAudio.readAuthored(helper.reply,{character:helper.person,tone:characterKit.tone(helper)});},"primary");V.decorate(b,"💬");b.classList.add("avatar-partner-launch");b.prepend(characterIllustration(d.person,"listening"));section.append(b);p.append(section);return;}
