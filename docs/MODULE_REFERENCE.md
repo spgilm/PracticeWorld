@@ -133,3 +133,10 @@ A learner graph fixes the player and partner roles. The current node supplies th
 - `src/ui-aac.js`: `closeSharedAAC` closes and restores focus; quick-word lookup index exists only during one board refresh.
 - `src/audio.js`: `audioElementAllowed` is the shared element-level visibility policy for both direct reads and cached traversal.
 - `scripts/audit-source.js`: deterministic, read-only runtime module and CSS inventory. It lists long lines, repeated declaration names and identical CSS rule-line candidates; lexical scoping and cascade context still require human review. It excludes generated recording content from analysis, but verifies its registration.
+
+## Interaction maintenance additions
+- `ui-skills.js`: `applySkillActivityAction(kind,type,id)` owns shared quick-action lifecycle; hands-on transfer remains separate.
+- `ui-explore.js`: `renderLearnerVenueLinks`, `renderExploreMap`, `moveExplorationLocation`; the role guard is retained inside learner-only rendering.
+- `audio.js`: `narrateDialogue` centralizes authored dialogue routing; `scanControls` uses a fresh visibility snapshot for each scan. No cross-render cache or expanded private speech permission.
+- `ui-utils.js`: `restoreFeatureActionFocus` walks the queried controls in DOM order, skipping disabled matches and avoiding a copied array.
+- `tests/maintenance-review.test.js`: full audit output, skill lifecycle, focus matching and synthetic visibility-call equivalence tests.
