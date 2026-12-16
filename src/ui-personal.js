@@ -51,8 +51,8 @@ function renderPersonal(){
  if(!personal.memories.length)scene.append(el("p","Your album is empty. Save a memory whenever you visit a place you like."));
  }
  if(personalRoom==="garden"){
-  const collection=el("section",undefined,"market-container");collection.append(el("h3","Harvest collection"));
-  const items=el("div",undefined,"garden-pot-grid");
+  const collection=el("section",undefined,"market-container");collection.append(el("h3","Harvest collection"));const summary=el("p","Harvest collection: "+Object.entries(personal.harvests).map(([id,n])=>id+": "+n).join(", "));summary.setAttribute("role","status");if(Object.keys(personal.harvests).length)collection.append(summary);
+  const items=el("div",undefined,"market-object-grid");
   for(const id of personalWorld.crops){const count=personal.harvests[id]||0;if(!count)continue;const card=el("div",undefined,"garden-pot-button");card.append(gardenPlantArt(id,2),el("p",id+" × "+count));items.append(card);}
   if(!items.children.length)collection.append(el("p","Your harvested plants will appear here."));else collection.append(items);
   scene.append(collection);
