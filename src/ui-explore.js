@@ -119,7 +119,7 @@ function openContext(id){stopSpeech();const out=C.open(exploration,roomGame,spat
 /** Present current inventory and location-dependent actions. */
 function renderSceneActions(p,change){
  const inv=D.inventory(roomGame),strip=el("section",undefined,"scene-actions");strip.setAttribute("aria-label","Scene interactions");
- const bag=el("div",undefined,"scene-inventory"),symbol=el("span",inv.symbol);symbol.setAttribute("aria-hidden","true");bag.append(roomInventoryArt(roomViewKit.carried(roomGame)),el("span",inv.label));strip.append(bag);
+ const bag=el("div",undefined,"scene-inventory");bag.append(roomInventoryArt(roomViewKit.carried(roomGame)),el("span",inv.label));strip.append(bag);
  const view=D.describe(roomGame,spatial,sceneSelection);
  if(view){strip.append(el("h3",view.name));const row=el("div",undefined,"scene-action-row");for(const a of view.actions){
   const b=button(a.label,()=>{const out=D.dispatch(roomGame,spatial,sceneSelection,a.type,a.id);if(!out.accepted)return;if(out.conversation){try{if(out.encounter)openContext(out.encounter);else openEncounter();}catch(err){announce(err.message);}return;}roomGame=out.game;change(out.spatial);const msg=a.type==="inspect"?spatial.notice:roomGame.notice;announce(msg);if(document.body.classList.contains("game-view"))globalThis.practiceAudio.readText(msg);},"scene-action");
