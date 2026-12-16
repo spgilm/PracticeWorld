@@ -122,7 +122,20 @@ document.getElementById("audio-system-test").addEventListener("click",()=>{readA
 const toolbar=document.getElementById("audio-tools"),toggle=document.getElementById("audio-listen"),auto=document.getElementById("audio-auto"),focusAudio=document.getElementById("audio-focus"),scanAudio=document.getElementById("audio-scan"),voiceSelect=document.getElementById("audio-voice");
 let listening=false,last=null,lastAutomatic="",scanTarget=null;
 const selector="button,a,label,input,textarea,select,h1,h2,h3,h4,h5,h6,p,li,small,strong,footer,[role=status],[aria-label]";
-function visible(n){if(!n||n.closest("[hidden],[aria-hidden=true],script,style,template"))return false;for(let p=n;p instanceof Element;p=p.parentElement){if(p.parentElement?.matches("details:not([open])")&&!p.matches("summary"))return false;const s=getComputedStyle(p);if(s.display==="none"||s.visibility==="hidden"||s.visibility==="collapse")return false;}return true;}
+// Both isolated reads and traversal snapshots use the same visibility policy.
+const audioHiddenSelector="[hidden],[aria-hidden=true],script,style,template";
+/** Check one ancestor's own accessibility and visual exclusions. */
+function audioElementAllowed(n){
+ if(n.matches(audioHiddenSelector)||(n.parentElement?.matches("details:not([open])")&&!n.matches("summary")))return false;
+ const s=getComputedStyle(n);
+ return s.display!=="none"&&s.visibility!=="hidden"&&s.visibility!=="collapse";
+}
+/** Check live visibility for a single target; never cache across renders. */
+function visible(n){
+ if(!n||n.closest(audioHiddenSelector))return false;
+ for(let p=n;p instanceof Element;p=p.parentElement)if(!audioElementAllowed(p))return false;
+ return true;
+}
 function plain(n,isVisible=visible){const w=document.createTreeWalker(n,NodeFilter.SHOW_TEXT);let t,parts=[];while(t=w.nextNode()){if(isVisible(t.parentElement))parts.push(t.nodeValue);}return clean(parts.join(" "));}
 function accessibleText(node,isVisible=visible){
  if(!isVisible(node))return "";
@@ -138,11 +151,7 @@ function targetFor(node){if(!(node instanceof Element))return null;return node.c
 function say(value,settings={},remember=true){recorded.stop();bank.stop();const t=clean(value);if(!t)return false;notify("");if(remember)last={text:t,settings};if(shouldRecord(t,settings))return playDialogueRecording(t,settings);return ctl.speak(t,settings);}
 function screenLines(){
  // Reuse ancestor visibility within this traversal, including hidden/ARIA-hidden exclusions.
- const readVisible=practiceUI.visibilitySnapshot(n=>n.parentElement,n=>{
-  if(n.matches("[hidden],[aria-hidden=true],script,style,template")||(n.parentElement?.matches("details:not([open])")&&!n.matches("summary")))return false;
-  const s=getComputedStyle(n);
-  return s.display!=="none"&&s.visibility!=="hidden"&&s.visibility!=="collapse";
- });
+ const readVisible=practiceUI.visibilitySnapshot(n=>n.parentElement,audioElementAllowed);
  const result=[];const walk=document.createTreeWalker(document.body,NodeFilter.SHOW_ELEMENT|NodeFilter.SHOW_TEXT,{acceptNode(n){if(n.nodeType===Node.ELEMENT_NODE&&!readVisible(n))return NodeFilter.FILTER_REJECT;return NodeFilter.FILTER_ACCEPT;}});
  let n;while(n=walk.nextNode()){
  if(n.nodeType===Node.ELEMENT_NODE&&n.matches("button,a,input,textarea,select,summary")){result.push(accessibleText(n,readVisible));continue;}
