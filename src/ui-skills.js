@@ -159,18 +159,95 @@ function returnSkill() {
   focusTitle();
 }
 /** Render a daily activity, its chosen objects, follow-up and helper controls. */
-function renderDaily(){
- prepareHands("daily",daily);const d=Y.get(daily.id),p=panel(d.title+(daily.paused?" · Paused":""));
- const act=(type,id)=>applySkillActivityAction("daily",type,id);
- const hear=button("Hear activity instructions",()=>practiceAudio.readAuthored(daily.notice),"character-audio");hear.dataset.explicitAudio="true";V.decorate(hear,"🔊");p.append(el("p",daily.notice,"reply"),hear);
- if(skillReturn)p.append(button("Return to town",returnSkill));
- if(daily.paused){p.append(button("Resume when ready",()=>act("resume"),"primary"),button("End practice",()=>{home();focusTitle();}));return;}
- const scene=el("div",undefined,"daily-scene daily-"+d.id);
- for(const [id,label,art,price] of d.items){const chosen=daily.chosen.includes(id),b=skillCard((chosen?"Remove ":"Choose ")+label,art,()=>hands.enabled?skillAct(chosen?"remove":"pick",id):act(chosen?"remove":"select",id));b.classList.add("daily-object");b.dataset.sceneSlot=id;if(hands.enabled){b.setAttribute("aria-label","Scene: "+(chosen?"Retrieve ":"Pick up ")+label);b.lastChild.textContent=(chosen?"Retrieve ":"Pick up ")+label;}b.setAttribute("aria-pressed",String(chosen));b.disabled=daily.stage!=="choosing"||(hands.enabled&&!!hands.held);if(price)b.append(el("small","$"+price));scene.append(b);}
- const destination=el("div",undefined,"daily-destination");destination.dataset.sceneSlot="destination";destination.append(I.art(d.art),el("h3",d.destination));const selected=el("div",undefined,"daily-selected");for(const id of daily.chosen){const item=d.items.find(i=>i[0]===id);selected.append(I.art(item[2]));}destination.append(selected,el("p",daily.chosen.length?d.items.filter(i=>daily.chosen.includes(i[0])).map(i=>i[1]).join(", "):"Empty"));if(d.id==="shopping")destination.append(el("p","Practice money: $"+(10-Y.cost(daily))+" remaining"));scene.append(destination);R.mount(scene,"daily",daily.id);p.append(scene);renderHands(p,"daily",daily);renderFollowup(p,daily);renderSkillHelper(p,"daily",daily);
- const actions=el("div",undefined,"actions");const next=button(Y.actionLabel(daily),()=>act("continue"),"primary");next.disabled=daily.stage==="done"||!!hands.held;V.decorate(next,"▶");actions.append(next,button("Change plan",()=>act("back")),button("Ask "+d.person+" for help",()=>act("help")),button("Take a break",()=>act("pause")),button("Start over",()=>act("reset")),button("End practice",()=>{home();focusTitle();}));p.append(actions);
- if(daily.stage==="done"&&!reduceMotion&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches)destination.animate?.([{transform:"scale(.98)"},{transform:"scale(1)"}],{duration:180});
- p.append(guidance("This is fictional practice. You can choose, change, observe or stop. No real money, travel or equipment is used."));
+function renderDaily() {
+  prepareHands("daily", daily);
+  const definition = Y.get(daily.id);
+  const p = panel(definition.title + (daily.paused ? " · Paused" : ""));
+  const act = (type, id) => applySkillActivityAction("daily", type, id);
+  const hear = button("Hear activity instructions", () => practiceAudio.readAuthored(daily.notice), "character-audio");
+  hear.dataset.explicitAudio = "true";
+  V.decorate(hear, "🔊");
+  p.append(el("p", daily.notice, "reply"), hear);
+
+  if (skillReturn) p.append(button("Return to town", returnSkill));
+  if (daily.paused) {
+    p.append(
+      button("Resume when ready", () => act("resume"), "primary"),
+      button("End practice", () => { home(); focusTitle(); })
+    );
+    return;
+  }
+
+  const scene = el("div", undefined, "daily-scene daily-" + definition.id);
+  renderDailyObjects(scene, definition, act);
+  const destination = renderDailyDestination(definition);
+  scene.append(destination);
+  R.mount(scene, "daily", daily.id);
+  p.append(scene);
+  renderHands(p, "daily", daily);
+  renderFollowup(p, daily);
+  renderSkillHelper(p, "daily", daily);
+
+  const actions = el("div", undefined, "actions");
+  const next = button(Y.actionLabel(daily), () => act("continue"), "primary");
+  next.disabled = daily.stage === "done" || !!hands.held;
+  V.decorate(next, "▶");
+  actions.append(
+    next,
+    button("Change plan", () => act("back")),
+    button("Ask " + definition.person + " for help", () => act("help")),
+    button("Take a break", () => act("pause")),
+    button("Start over", () => act("reset")),
+    button("End practice", () => { home(); focusTitle(); })
+  );
+  p.append(actions);
+
+  if (daily.stage === "done" && !reduceMotion && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    destination.animate?.([{transform: "scale(.98)"}, {transform: "scale(1)"}], {duration: 180});
+  }
+  p.append(guidance("This is fictional practice. You can choose, change, observe or stop. No real money, travel or equipment is used."));
+}
+
+/** Render selectable objects using the current activity stage and held item. */
+function renderDailyObjects(scene, definition, act) {
+  for (const [id, label, art, price] of definition.items) {
+    const chosen = daily.chosen.includes(id);
+    const control = skillCard((chosen ? "Remove " : "Choose ") + label, art, () => {
+      if (hands.enabled) skillAct(chosen ? "remove" : "pick", id);
+      else act(chosen ? "remove" : "select", id);
+    });
+    control.classList.add("daily-object");
+    control.dataset.sceneSlot = id;
+    if (hands.enabled) {
+      const actionLabel = (chosen ? "Retrieve " : "Pick up ") + label;
+      control.setAttribute("aria-label", "Scene: " + actionLabel);
+      control.lastChild.textContent = actionLabel;
+    }
+    control.setAttribute("aria-pressed", String(chosen));
+    control.disabled = daily.stage !== "choosing" || (hands.enabled && !!hands.held);
+    if (price) control.append(el("small", "$" + price));
+    scene.append(control);
+  }
+}
+
+/** Display selected objects in selection order, and their labels in catalogue order. */
+function renderDailyDestination(definition) {
+  const destination = el("div", undefined, "daily-destination");
+  destination.dataset.sceneSlot = "destination";
+  destination.append(I.art(definition.art), el("h3", definition.destination));
+  const selected = el("div", undefined, "daily-selected");
+  for (const id of daily.chosen) {
+    const item = definition.items.find(item => item[0] === id);
+    selected.append(I.art(item[2]));
+  }
+  const summary = daily.chosen.length
+    ? definition.items.filter(item => daily.chosen.includes(item[0])).map(item => item[1]).join(", ")
+    : "Empty";
+  destination.append(selected, el("p", summary));
+  if (definition.id === "shopping") {
+    destination.append(el("p", "Practice money: $" + (10 - Y.cost(daily)) + " remaining"));
+  }
+  return destination;
 }
 /** Discard transient helper conversation and draft; never persist participant text. */
 function clearSkillHelper(){helper=null;helperMethod="choice";helperTokens=[];helperText="";helperWords=[];helperGroup="all";}
