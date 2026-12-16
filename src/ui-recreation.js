@@ -261,6 +261,34 @@ function renderRecreationMusic(scene, add, act) {
   play.disabled = !rec.music.length;
   add("Stop melody", stopRecreationTone);
   add("Clear melody", () => act("clearMusic"));
+
+  add("Undo last note", () => act("undoNote")).disabled = !rec.music.length;
+  add("Save melody", () => act("saveMelody")).disabled =
+    !rec.music.length || rec.melodies.length >= recreation.melodyCollectionLimit;
+  renderSavedMelodies(scene, add, act);
+}
+
+/** Saved music stays in the session; listening requires an explicit action. */
+function renderSavedMelodies(scene, add, act) {
+  const collection = el("section", undefined, "market-container");
+  collection.append(el("h3", "My saved melodies"));
+  collection.append(el("p", rec.melodies.length + " of " + recreation.melodyCollectionLimit + " saved melodies"));
+  if (!rec.melodies.length) {
+    collection.append(el("p", "Save a melody to listen to it again or make a variation."));
+  } else if (rec.music.length) {
+    collection.append(el("p", "Clear your current melody before loading a saved one."));
+  }
+  for (const [index, notes] of rec.melodies.entries()) {
+    const name = "Melody " + (index + 1);
+    const card = el("div", undefined, "memory-card");
+    card.append(el("h4", name), el("p", notes.join(" · ")));
+    collection.append(card);
+    const play = add("Play saved melody " + (index + 1), () => playRecreationNotes(rec.melodies[index] || []));
+    play.dataset.explicitAudio = "true";
+    add("Load melody " + (index + 1), () => act("loadMelody", null, {index})).disabled = !!rec.music.length;
+    add("Remove melody " + (index + 1), () => act("removeMelody", null, {index}));
+  }
+  scene.append(collection);
 }
 
 const recreationPhotoArt=Object.freeze({"Town square":"photo",Lakeside:"fishing",Garden:"golf","Arts center":"gallery"});
@@ -308,10 +336,25 @@ function renderRecreationGallery(scene, add, act) {
     for (const color of tiles) frame.append(el("span", undefined, "paint-" + color));
     scene.append(frame);
     add("Remove artwork " + (index + 1), () => act("removeArt", null, {index}));
+    add("Edit a copy of artwork " + (index + 1), () => editGalleryCopy(index)).disabled =
+      !personalWorld.isBlankPainting(personal);
   }
   if (!rec.art.length) {
     scene.append(el("p", "Save a painting from the creative studio to display it here."));
   }
+  if (rec.art.length && !personalWorld.isBlankPainting(personal)) {
+    scene.append(el("p", "Clear your studio canvas before editing a saved copy."));
+  }
+  add("Open creative studio", () => openPersonal("studio"));
+}
+
+/** Open a copy in the studio only when the current canvas is blank. */
+function editGalleryCopy(index) {
+  if (!Number.isInteger(index) || index < 0 || index >= rec.art.length) return;
+  const next = personalWorld.transition(personal, {type: "loadPainting", tiles: rec.art[index]});
+  if (next === personal) return;
+  personal = next;
+  openPersonal("studio");
 }
 
 /** Project current preferences into the shell, including the OS motion preference. */
