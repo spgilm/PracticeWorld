@@ -91,15 +91,23 @@ function characterIllustration(name, pose = "listening", outfit, draft) {
     + '<path d="M120 84L116 96H123" stroke="#775444" stroke-width="2" fill="none" stroke-linecap="round"/>'
     + '<ellipse class="avatar-mouth-open" cx="120" cy="108" rx="11" ry="7" fill="#673d37"/>'
     + '<path class="avatar-mouth-closed" d="M109 107Q120 114 131 107" fill="none" stroke="#73443d" stroke-width="3" stroke-linecap="round"/>';
-  // Authored accessory artwork, restricted to the player; no participant data.
-  if(key==="Player"){
-    const selected=profile.accessory;
-    if(profile.facial==="beard")svg.insertAdjacentHTML("beforeend",'<path d="M80 93Q86 117 103 119L120 124L137 119Q154 117 160 93L156 118Q120 150 84 118Z" fill="'+hair+'" opacity=".9"/><path d="M108 107Q120 114 132 107" fill="none" stroke="#f0b997" stroke-width="3"/>');
-    if(profile.facial==="mustache")svg.insertAdjacentHTML("beforeend",'<path d="M120 100Q106 94 98 106Q108 109 120 104Q132 109 142 106Q134 94 120 100Z" fill="'+hair+'"/>');
-    if(profile.glasses!=="none"){const frames=profile.glasses==="round"?'<circle cx="100" cy="82" r="15"/><circle cx="140" cy="82" r="15"/>':'<rect x="84" y="69" width="32" height="26" rx="4"/><rect x="124" y="69" width="32" height="26" rx="4"/>';svg.insertAdjacentHTML("beforeend",'<g fill="none" stroke="#293954" stroke-width="3.5">'+frames+'<path d="M115 81Q120 77 125 81M84 80L76 77M156 80L164 77"/></g>');}
-    if(Object.hasOwn(characterAccessoryShapes,selected)){svg.dataset.accessory=selected;svg.insertAdjacentHTML("beforeend",characterAccessoryShapes[selected]);}
-  }
+  if(profile)applyCharacterAccessories(svg,profile,hair);
   return svg;
+}
+
+/**
+ * Append allowlisted player-only overlays to an independently rendered portrait.
+ * @param {SVGElement} svg New portrait element.
+ * @param {object} profile Sanitized appearance.
+ * @param {string} hair Authored hair color.
+ * @returns {void} Appends decorative SVG markup; never retains participant data.
+ */
+function applyCharacterAccessories(svg,profile,hair){
+  const selected=profile.accessory;
+  if(profile.facial==="beard")svg.insertAdjacentHTML("beforeend",'<path d="M80 93Q86 117 103 119L120 124L137 119Q154 117 160 93L156 118Q120 150 84 118Z" fill="'+hair+'" opacity=".9"/><path d="M108 107Q120 114 132 107" fill="none" stroke="#f0b997" stroke-width="3"/>');
+  if(profile.facial==="mustache")svg.insertAdjacentHTML("beforeend",'<path d="M120 100Q106 94 98 106Q108 109 120 104Q132 109 142 106Q134 94 120 100Z" fill="'+hair+'"/>');
+  if(profile.glasses!=="none"){const frames=profile.glasses==="round"?'<circle cx="100" cy="82" r="15"/><circle cx="140" cy="82" r="15"/>':'<rect x="84" y="69" width="32" height="26" rx="4"/><rect x="124" y="69" width="32" height="26" rx="4"/>';svg.insertAdjacentHTML("beforeend",'<g fill="none" stroke="#293954" stroke-width="3.5">'+frames+'<path d="M115 81Q120 77 125 81M84 80L76 77M156 80L164 77"/></g>');}
+  if(Object.hasOwn(characterAccessoryShapes,selected)){svg.dataset.accessory=selected;svg.insertAdjacentHTML("beforeend",characterAccessoryShapes[selected]);}
 }
 
 /**
