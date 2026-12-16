@@ -15,6 +15,17 @@
     ["juice", "Juice", 2, "juice"]
   ];
   const ids = goods.map(g => g[0]);
+  // Optional, reusable authored shopping plans. They never reserve stock or authorize payment.
+  const shoppingLists = Object.freeze({
+    picnic:Object.freeze({label:"Picnic list",items:Object.freeze(["bread","cheese","water"])}),
+    sandwich:Object.freeze({label:"Sandwich list",items:Object.freeze(["bread","cheese","tomato"])}),
+    drinks:Object.freeze({label:"Drinks list",items:Object.freeze(["water","juice"])})
+  });
+  /** Derive each planned item's presence from the actual basket, without changing inventory. */
+  function listProgress(s) {
+    const plan=Object.hasOwn(shoppingLists,s.shoppingList)?shoppingLists[s.shoppingList]:null;
+    return plan?plan.items.map(id=>({id,name:goods.find(g=>g[0]===id)[1],inBasket:s.basket.includes(id)})):[];
+  }
   const maxCount = 8;
   const storageCapacity = 32;
   const historyLimit = 8;
@@ -26,7 +37,7 @@
    */
   function start() {
     return {
-      basket: [], pantry: [], picnic: [], served: [],
+      basket: [], pantry: [], picnic: [], served: [], shoppingList: null,
       paused: false, review: false, notice: "Choose something from the shelf.",
       pet: null, petToy: null, petPose: "rest"
     };
@@ -71,6 +82,9 @@
 
     switch (a.type) {
       // Shopping: a reviewed basket must be reopened before editing.
+      case "shoppingList":
+        if (a.id !== null && !Object.hasOwn(shoppingLists,a.id)) throw Error("Unknown shopping list");
+        return s.shoppingList===a.id?s:{...s,shoppingList:a.id};
       case "add":
         return s.review || s.basket.length >= maxCount ? s : {
           ...s, basket: [...s.basket, a.id], notice: "Added " + a.id + "."
@@ -151,7 +165,7 @@
   }
 
   // The same domain API runs in Node regression tests and browser classic scripts.
-  const api = { goods, start, total, transition, checkout };
+  const api = { goods, shoppingLists, listProgress, start, total, transition, checkout };
   if (typeof module !== "undefined") module.exports = api;
   else globalThis.marketPlay = api;
 })();
