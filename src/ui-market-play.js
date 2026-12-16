@@ -164,7 +164,7 @@ function shiftItemsSummary(list) {
 
 /** Draw shelf contents by department. The source list stays in catalogue order. */
 function renderShiftShelves(shift, interactive = false) {
-  const shelves = el("div", undefined, "market-object-grid");
+  const shelves = el("div", undefined, "shift-shelves");
   for (const [id, label] of Object.entries(shiftShelfLabels)) {
     const section = el("section", undefined, "market-container");
     section.append(el("h3", label));
@@ -250,6 +250,7 @@ function renderMarketShift(p, act, visit) {
   const shift = marketGame.shift;
   const notice = el("p", shift.notice, "reply");
   notice.setAttribute("role", "status");
+  p.classList.add("employee-practice");
   p.append(notice);
   if (["stock", "done"].includes(shift.stage)) {
     for (const [id, label] of [["simple", "Whole-dollar practice"], ["mixed", "Bills and coins practice"]]) {
