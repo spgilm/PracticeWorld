@@ -204,7 +204,7 @@
   }
 
   /** Sample available units without replacement, then choose a covering bill. */
-  function createShiftOrder(shift) {
+  function createShiftOrder(shift, warehouse = false) {
     if (shift.held || !shift.shelf.length || !["stock", "done"].includes(shift.stage)) return shift;
     let seed = nextShiftSeed(shift.seed);
     const count = Math.min(shift.shelf.length, 1 + seed % (shift.difficulty === "mixed" ? 4 : 2));
@@ -218,7 +218,7 @@
     const bills = paymentBills.filter(value => value >= total);
     seed = nextShiftSeed(seed);
     return {...shift, seed, order, picked: [], scanned: [], paid: bills[seed % bills.length],
-      change: [], stage: "pick", notice: "A customer has an order. Find the requested products."};
+      change: [], warehouse, packed: [], stage: "pick", notice: warehouse ? "Collect the shipment manifest from the shelves." : "A customer has an order. Find the requested products."};
   }
 
   function shiftNotice(shift, notice) {
@@ -257,6 +257,8 @@
         return {...shift, shelf: [...shift.shelf, shift.held], held: null, notice: "Product stocked. Continue or serve a customer."};
       case "customer":
         return createShiftOrder(shift);
+      case "shipment":
+        return createShiftOrder(shift, true);
       case "retrieve": {
         if (shift.stage !== "pick" || !shift.shelf.includes(id)) return shift;
         const requested = shift.order.filter(item => item === id).length;
@@ -269,7 +271,17 @@
         return {...shift, picked: without(shift.picked, id), shelf: [...shift.shelf, id], notice: "Product returned to the shelf."};
       case "reviewOrder":
         if (shift.stage !== "pick" || shift.picked.length !== shift.order.length) return shift;
-        return {...shift, stage: "scan", notice: "Scan each product at the checkout."};
+        return {...shift, stage: shift.warehouse ? "pack" : "scan", notice: shift.warehouse ? "Pack each requested unit into the shipment box." : "Scan each product at the checkout."};
+      case "packUnit":
+        if (!ids.includes(id)) throw Error("Unknown grocery");
+        if (shift.stage !== "pack" || shift.packed.filter(item => item === id).length >= shift.picked.filter(item => item === id).length) return shift;
+        return {...shift, packed: [...shift.packed, id], notice: "Product packed."};
+      case "unpackUnit":
+        if (shift.stage !== "pack" || !shift.packed.includes(id)) return shift;
+        return {...shift, packed: without(shift.packed, id), notice: "Product unpacked."};
+      case "dispatch":
+        if (shift.stage !== "pack" || shift.packed.length !== shift.order.length) return shift;
+        return {...shift, stage: "done", picked: [], packed: [], completed: Math.min(9999, shift.completed + 1), notice: "Shipment packed and dispatched."};
       case "scan":
         if (shift.stage !== "scan" ||
             shift.scanned.filter(item => item === id).length >= shift.picked.filter(item => item === id).length) return shift;
@@ -293,9 +305,9 @@
         return {...shift, stage: "done", completed: Math.min(9999, shift.completed + 1),
           picked: [], notice: "The customer received their order and correct change."};
       case "cancelOrder":
-        if (!["pick", "scan", "change"].includes(shift.stage)) return shift;
+        if (!["pick", "scan", "change", "pack"].includes(shift.stage)) return shift;
         return {...shift, shelf: [...shift.shelf, ...shift.picked], order: [], picked: [], scanned: [],
-          paid: 0, change: [], stage: "stock", notice: "Order returned to the shelf. You can stop or stock more."};
+          paid: 0, change: [], packed: [], warehouse: false, stage: "stock", notice: "Order returned to the shelf. You can stop or stock more."};
       default:
         throw Error("Unknown employee action");
     }
