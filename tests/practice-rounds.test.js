@@ -1,0 +1,82 @@
+"use strict";
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const {start, transition, titles} = require("../src/practice-rounds.js");
+
+const choose = (state, id) => transition(state, {type: "choose", id});
+
+for (const room of Object.keys(titles)) {
+  for (const extended of [false, true]) {
+    test(room + " reproducible and reversible orders, extended=" + extended, () => {
+      const variants = new Set();
+      for (let seed = 0; seed < 64; seed++) {
+        let state = start(room, seed * 65537, extended);
+        assert.deepEqual(state, start(room, seed * 65537, extended));
+        variants.add(state.tasks.map(step => step.prompt).join("/"));
+        const original = structuredClone(state);
+        let actions = 0;
+        for (const [index, step] of state.tasks.entries()) {
+          assert.equal(new Set(step.options).size, extended ? 3 : 2);
+          assert.ok(step.options.includes(step.target));
+          assert.equal(new Set(step.objects).size, 3);
+          assert.strictEqual(choose(state, -1), state);
+          for (const id of step.options.filter(id => id !== step.target)) {
+            const retry = choose(state, id);
+            assert.deepEqual({...retry, notice: state.notice}, state);
+            assert.match(retry.notice, /another object/);
+          }
+          for (let count = 0; count < step.quantity; count++) {
+            assert.equal(state.index, index);
+            assert.equal(state.count, count);
+            const before = structuredClone(state);
+            const next = choose(state, step.target);
+            assert.deepEqual(state, before);
+            const undo = transition(next, {type: "undo"});
+            assert.deepEqual({...undo, notice: before.notice}, before);
+            state = next;
+            actions++;
+          }
+        }
+        assert.equal(state.history.length, actions);
+        assert.equal(state.index, state.tasks.length);
+        assert.strictEqual(choose(state, 0), state);
+        while (state.history.length) state = transition(state, {type: "undo"});
+        assert.deepEqual({...state, notice: ""}, original);
+      }
+      assert.ok(variants.size >= 3);
+    });
+  }
+}
+
+test("checkout change reconciles the scanned quantity and tender in cents", () => {
+  for (let seed = 0; seed < 100; seed++) {
+    const [scan, payment, change] = start("cashier", seed * 37519, true).tasks;
+    const cents = label => Number(label.match(/\$([\d.]+)/)[1]) * 100;
+    assert.equal(cents(payment.prompt) - cents(scan.prompt) * scan.quantity, cents(change.objects[change.target]));
+  }
+});
+
+test("every journey requests the matching stop once, immediately before exiting", () => {
+  for (let seed = 0; seed < 30; seed++) {
+    const {tasks} = start("transportation", seed * 47201, true);
+    const stops = tasks.slice(2, -1);
+    assert.deepEqual(stops.map(step => step.objects[step.target]), ["Stay on bus", "Stay on bus", "Request stop"]);
+    const destination = tasks.at(-1).objects[tasks.at(-1).target].slice(8);
+    assert.ok(stops.at(-1).prompt.endsWith("Next stop " + destination));
+  }
+});
+
+test("declined room service never schedules cleaning or entry", () => {
+  let declined = 0;
+  for (let seed = 0; seed < 64; seed++) {
+    const order = start("housekeeping", seed);
+    const response = order.tasks[1];
+    if (!response.prompt.includes("later")) continue;
+    declined++;
+    assert.equal(response.objects[response.target], "Leave and reschedule");
+    const [knock, , defer] = order.tasks;
+    assert.equal(order.tasks.length, 3);
+    assert.equal(knock.objects[knock.target].slice(-3), defer.objects[defer.target].slice(-3));
+  }
+  assert.ok(declined > 0 && declined < 64);
+});

@@ -186,6 +186,7 @@ function renderRestaurantPreparation(p, plate) {
 /** The ticket remains visible throughout preparation, review and correction. */
 function renderRestaurantService(p) {
   p.classList.add("restaurant-service");
+  p.append(roundEntrance("restaurant"));
   const service = cafeGame.service;
   const notice = el("p", service.notice, "reply");
   notice.setAttribute("role", "status");

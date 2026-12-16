@@ -254,6 +254,7 @@ function renderMarketShift(p, act, visit) {
   const notice = el("p", shift.notice, "reply");
   notice.setAttribute("role", "status");
   p.classList.add("employee-practice");
+  p.append(roundEntrance("warehouse"), roundEntrance("cashier"));
   p.append(notice);
   if (["stock", "done"].includes(shift.stage)) {
     for (const [id, label] of [["simple", "Whole-dollar practice"], ["mixed", "Bills and coins practice"]]) {

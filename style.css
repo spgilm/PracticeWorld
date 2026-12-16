@@ -1615,3 +1615,64 @@ nav[aria-label="Practice modes"] #shared-aac-toggle{background:#c7e9ff}nav[aria-
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+.personal-scene.practice-round {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  gap: 0.5rem;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.round-art {
+  width: min(100%, 35rem);
+  border-radius: 1rem;
+}
+
+.simple-play .round-art,
+.practice-round .round-art[hidden] {
+  display: none;
+}
+
+.practice-round :is(.round-clue, .round-feedback):empty {
+  padding: 0;
+}
+
+.practice-round summary {
+  padding: 0.8rem;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.practice-round details {
+  background: Canvas;
+  color: CanvasText;
+  border-radius: 0.6rem;
+  text-align: start;
+}
+
+.practice-round :is(p, h3) {
+  margin: 0;
+  padding: 0.35rem 0.75rem;
+  background: Canvas;
+  color: CanvasText;
+  border-radius: 0.6rem;
+}
+
+.round-instruction:focus {
+  outline: 3px solid currentColor;
+  outline-offset: 2px;
+}
+
+.grid .round-object {
+  min-height: 4.5rem;
+  border-bottom-width: 0.35rem;
+  overflow-wrap: anywhere;
+}
+
+.grid .round-object.round-large {
+  grid-column: 1 / -1;
+  min-height: 6rem;
+  font-size: 1.45rem;
+}

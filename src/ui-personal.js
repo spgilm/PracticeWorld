@@ -9,21 +9,71 @@
  * @param {string} id Authored personal room identifier.
  * @returns {void} Changes personalRoom/mode, clears the room-local draft and renders.
  */
-function openPersonal(id){if(id==="laundry"&&!personal.laundry)personal=personalWorld.transition(personal,{type:"startLaundry",seed:Math.floor(Math.random()*0x100000000)});personalRoom=id;personalPaused=false;personalDraft=[];mode="personal";render();focusTitle();}
+function openPersonal(id) {
+  if (id === "laundry" && !personal.laundry) {
+    personal = personalWorld.transition(personal, {
+      type: "startLaundry",
+      seed: Math.floor(Math.random() * 0x100000000)
+    });
+  }
+  personalRoom = id;
+  personalPaused = false;
+  personalDraft = [];
+  mode = "personal";
+  render();
+  focusTitle();
+}
+
+/** Apply the personal-world action before any optional bowling animation. */
+function applyPersonalAction(type, id, extra = {}) {
+  personal = personalWorld.transition(personal, {type, id, ...extra});
+  if (type === "outfit") syncAvatar(avatarKit.update(avatarProfile, "outfit", id));
+  render();
+  focusTitle();
+  if (type !== "roll" || reduceMotion || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  const offset = {left: -55, center: 0, right: 55}[id] || 0;
+  const ball = screen.querySelector(".bowling-ball");
+  ball?.animate([
+    {transform: "translate(0,0)"},
+    {transform: "translate(" + offset + "px,-65px) scale(.65)"}
+  ], {duration: personal.rollPower === "gentle" ? 700 : 450, easing: "ease-out"});
+}
+
 /**
  * Render the selected personal venue and its native controls.
  * @returns {void} Replaces panel; bound actions update the shared world and optional visual effects.
  */
 function renderPersonal(){
- const titles={apartment:"My apartment",garden:"Community garden",bowling:"Bowling lounge",studio:"Creative studio",pets:"Pet lounge",festival:"Community events",album:"Adventure album",laundry:"Laundry room"},p=panel(titles[personalRoom]);
- const back=()=>{personalPaused=false;personalDraft=[];returnFromVenue();};
- const act=(type,id,extra={})=>{personal=personalWorld.transition(personal,{type,id,...extra});if(type==="outfit")syncAvatar(avatarKit.update(avatarProfile,"outfit",id));render();focusTitle();if(type==="roll"&&!reduceMotion&&!matchMedia("(prefers-reduced-motion: reduce)").matches){const ball=screen.querySelector(".bowling-ball");ball?.animate([{transform:"translate(0,0)"},{transform:"translate("+({left:-55,center:0,right:55}[id])+"px,-65px) scale(.65)"}],{duration:personal.rollPower==="gentle"?700:450,easing:"ease-out"});}};
+ const titles = {
+   round: practiceRounds.titles[personal.roundRoom],
+   apartment: "My apartment", garden: "Community garden", bowling: "Bowling lounge",
+   studio: "Creative studio", pets: "Pet lounge", festival: "Community events",
+   album: "Adventure album", laundry: "Laundry room"
+ };
+ const p = panel(titles[personalRoom]);
+ const back = () => {
+   personalPaused = false;
+   personalDraft = [];
+   returnFromVenue();
+ };
+ const act = applyPersonalAction;
  if(personalPaused){p.append(el("p","Take as much time as you need."),button("Resume play",()=>{personalPaused=false;render();focusTitle();}),button("Return to town",back));return;}
  p.append(el("p","Town wallet: $"+personal.wallet));
  const scene=el("section",undefined,"personal-scene theme-"+personal.theme);scene.setAttribute("aria-label",titles[personalRoom]+" illustration");
  const board=el("div",undefined,"grid");
  const add=(label,fn,pressed)=>{const b=button(label,fn,"primary");b.dataset.scan="true";if(pressed!==undefined)b.setAttribute("aria-pressed",String(pressed));board.append(b);return b;};
- const roomRenderers={apartment:renderPersonalApartment,garden:renderPersonalGarden,bowling:renderPersonalBowling,studio:renderPersonalStudio,pets:renderPersonalPets,festival:renderPersonalFestival,album:renderPersonalAlbum,laundry:renderPersonalLaundry};
+ const roomRenderers = {
+   round: renderPracticeRound,
+   apartment: renderPersonalApartment,
+   garden: renderPersonalGarden,
+   bowling: renderPersonalBowling,
+   studio: renderPersonalStudio,
+   pets: renderPersonalPets,
+   festival: renderPersonalFestival,
+   album: renderPersonalAlbum,
+   laundry: renderPersonalLaundry
+ };
  roomRenderers[personalRoom](scene,add,act,titles);
  if(personalWorld.memoryPlaces.includes(personalRoom))add("Save a memory",()=>act("memory",personalRoom),personal.memories.includes(personalRoom));
  p.append(scene,board);
@@ -36,6 +86,9 @@ function renderPersonal(){
 
 /** Render apartment from committed personal-world state; actions are provided by the venue shell. */
 function renderPersonalApartment(scene,add,act){
+ for (const room of Object.keys(practiceRounds.titles)) {
+   add("Practice " + practiceRounds.titles[room], () => openPracticeRound(room));
+ }
  scene.append(recreationArt("apartment"));scene.append(characterIllustration("Player","waiting",personal.outfit));const display=el("div",undefined,"personal-decor"),zones={};for(const row of ["back","front"])for(const slot of ["left","middle","right"]){const zone=el("div",undefined,"furniture-zone");zone.dataset.zone=row+"-"+slot;zone.setAttribute("aria-label",row+" "+slot);zone.append(el("small",row+" "+slot));zones[row+"-"+slot]=zone;display.append(zone);}
  for(const [id,label,icon] of personalWorld.decor){if(personal.decor.includes(id)){const item=el("div",undefined,"apartment-furniture");item.append(furnitureArt(id),el("span",label));item.dataset.slot=personal.positions[id]||"middle";item.dataset.depth=personal.depths[id]||"back";zones[item.dataset.depth+"-"+item.dataset.slot].append(item);for(const slot of ["left","middle","right"])add("Move "+label+" "+slot,()=>act("position",id,{slot}),item.dataset.slot===slot);for(const row of ["back","front"])add("Move "+label+" to "+row,()=>act("depth",id,{row}),item.dataset.depth===row);}add((personal.decor.includes(id)?"Remove ":"Display ")+label,()=>act("decor",id),personal.decor.includes(id));}
  display.classList.add("furniture-layout");scene.append(display);add("Open my kitchen cupboard",()=>openMarketPlay("pantry"));add("Practice laundry",()=>openPersonal("laundry"));for(const id of personalWorld.outfits)add(id+" outfit",()=>act("outfit",id),personal.outfit===id);for(const id of personalWorld.themes)add(id+" room theme",()=>act("theme",id),personal.theme===id);
@@ -145,6 +198,7 @@ function renderPersonalAlbum(scene,add,act,titles){
 
 /** Laundry uses the personal venue's pause, communication and scan controls. */
 function renderPersonalLaundry(scene, add, act) {
+ add("Practice Linen service", () => openPracticeRound("laundry"));
  const state = personal.laundry;
  const action = (type, id) => act("laundry", null, {action: {type, id}});
  const status = el("p", state.notice, "reply");

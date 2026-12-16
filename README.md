@@ -32,3 +32,5 @@ See [architecture](docs/ARCHITECTURE.md), [module reference](docs/MODULE_REFEREN
 Prototype only: not a validated clinical or AAC replacement, not a claim of WCAG conformance or independent IDD usability. Real participant and assistive-device testing is required. [MIT license](LICENSE); recorded-audio provenance is documented separately.
 
 Maintenance notes: feature renderers are separately organized; the current runtime manifest contains 70 assets. See the module reference and testing guide for source ownership and measured profiling methodology.
+
+[Practice rounds and regression instructions](docs/PRACTICE_ROUNDS.md)
