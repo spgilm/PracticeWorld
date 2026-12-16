@@ -48,27 +48,37 @@ function renderCafePlay(){
  const board=el("div",undefined,"cafe-ingredient-grid");
  const add=(id,label,fn)=>{const b=button(label,fn,"world-tile cafe-ingredient tone-"+["sun","mint","sky","rose","lilac"][board.children.length%5]);b.prepend(foodArt(id));b.dataset.scan="true";b.dataset.cafeAction=id;board.append(b);return b;};
  p.append(el("h3","Choose ingredients"));
- for(const [id,label] of cafePlay.ingredients)add(id,"Add "+label,()=>act("add",{id})).disabled=cafeGame.layers.length>=8;
+ for(const [id,label] of cafePlay.ingredients)add(id,"Add "+label,()=>act("add",{id})).disabled=cafeGame.layers.length>=cafePlay.layerLimit;
  p.append(board,el("h3","Choose a drink"));const drinks=el("div",undefined,"grid cafe-drinks");
  for(const [id,label] of cafePlay.drinks){const b=button(label,()=>act("drink",{id}),"world-tile tone-sky");b.prepend(foodArt(id));b.dataset.scan="true";b.dataset.cafeAction=id;b.setAttribute("aria-pressed",String(cafeGame.drink===id));drinks.append(b);}
  const none=button("No drink",()=>act("drink",{id:null}));none.dataset.scan="true";drinks.append(none);p.append(drinks);
  const actions=el("div",undefined,"world-support");const undo=button("Remove last ingredient",()=>act("undo"));undo.disabled=!cafeGame.layers.length;const serve=worldTile("Serve my snack",()=>act("serve"),"yes","mint");serve.disabled=!cafeGame.layers.length&&!cafeGame.drink;actions.append(undo,serve);p.append(actions,button("Clear plate",()=>act("clear")));
+ const empty=cafePlay.emptyPlate(cafeGame);
+ renderCafeIdeas(p,act,empty);
+ renderCafeHistory(p,act,empty);
+ p.append(...manualScanControls(p),button("Take a break",()=>act("pause")),button("Leave café",leave),guidance("Free play. No score or recipe to get right."));
+}
+
+/** Render optional starting ideas without altering the current draft. */
+function renderCafeIdeas(p,act,empty){
  // Offer optional ideas only as explicit actions. Never replace an in-progress snack.
  const ideaSection=el("section",undefined,"cafe-servings");
- ideaSection.append(el("h3","Snack ideas (optional)"),el("p",cafePlay.emptyPlate(cafeGame)?"Choose an idea to start, then change anything you like.":"Your snack is safe. Serve or clear it before starting another idea."));
+ ideaSection.append(el("h3","Snack ideas (optional)"),el("p",empty?"Choose an idea to start, then change anything you like.":"Your snack is safe. Serve or clear it before starting another idea."));
  const ideaGrid=el("div",undefined,"grid cafe-drinks");
  for(const idea of cafePlay.ideas){
   const b=button(idea.label,()=>act("idea",{id:idea.id}),"world-tile tone-sun");
   b.prepend(foodArt(idea.layers[1]||idea.layers[0]));
-  b.dataset.scan="true";b.dataset.cafeAction="idea-"+idea.id;b.disabled=!cafePlay.emptyPlate(cafeGame);
+  b.dataset.scan="true";b.dataset.cafeAction="idea-"+idea.id;b.disabled=!empty;
   ideaGrid.append(b);
  }
  ideaSection.append(ideaGrid);p.append(ideaSection);
+}
+/** Render bounded history; replay copies, removal affects only the selected entry. */
+function renderCafeHistory(p,act,empty){
  const collection=el("section",undefined,"cafe-servings");collection.append(el("h3","Snacks you made"));
  if(!cafeGame.served.length)collection.append(el("p","Your creations will appear here."));
- cafeGame.served.forEach((item,index)=>{const card=el("div",undefined,"cafe-serving");const art=el("div",undefined,"cafe-serving-art");for(const id of [...item.layers,...(item.drink?[item.drink]:[])])art.append(foodArt(id));const again=button("Make snack "+(index+1)+" again",()=>act("remake",{index}));again.disabled=!cafePlay.emptyPlate(cafeGame);again.dataset.scan="true";again.dataset.cafeAction="remake-"+index;
- card.append(art,el("p",[...item.layers,...(item.drink?[item.drink]:[])].join(", ")),again,button("Remove snack "+(index+1),()=>act("removeServing",{index})));collection.append(card);});p.append(collection);
- p.append(...manualScanControls(p),button("Take a break",()=>act("pause")),button("Leave café",leave),guidance("Free play. No score or recipe to get right."));
+ cafeGame.served.forEach((item,index)=>{const card=el("div",undefined,"cafe-serving");const art=el("div",undefined,"cafe-serving-art");const items=[...item.layers,...(item.drink?[item.drink]:[])];for(const id of items)art.append(foodArt(id));const again=button("Make snack "+(index+1)+" again",()=>act("remake",{index}));again.disabled=!empty;again.dataset.scan="true";again.dataset.cafeAction="remake-"+index;
+ card.append(art,el("p",items.join(", ")),again,button("Remove snack "+(index+1),()=>act("removeServing",{index})));collection.append(card);});p.append(collection);
 }
 /**
  * Draw the current garden growth stage.
