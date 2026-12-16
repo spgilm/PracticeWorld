@@ -68,9 +68,10 @@ function scheduleRecreationNote(note,time){
 /**
  * Play the authored sequence locally; do not begin after a cancellation.
  * @param {string[]} notes Committed fictional melody.
+ * @param {number} spacing Seconds between note starts; defaults to standard pace.
  * @returns {void} Starts or resumes an available audio context.
  */
-function playRecreationNotes(notes){
+function playRecreationNotes(notes, spacing = .24){
  stopRecreationTone();
  if(!notes.length)return;
  const owner=toneGeneration;
@@ -80,7 +81,7 @@ function playRecreationNotes(notes){
   toneContext=toneContext||new AC();
   const run=()=>{
    if(owner!==toneGeneration||toneContext.state!=="running")return;
-   notes.forEach((note,i)=>scheduleRecreationNote(note,toneContext.currentTime+i*.24));
+   notes.forEach((note,i)=>scheduleRecreationNote(note,toneContext.currentTime+i*spacing));
   };
   if(toneContext.state==="running")run();
   else Promise.resolve(toneContext.resume()).then(run,()=>{});
@@ -256,7 +257,9 @@ function renderRecreationMusic(scene, add, act) {
   for (const id of recreation.notes) {
     add("Add note " + id, () => act("note", id));
   }
-  const play = add("Play my melody", () => playRecreationNotes(rec.music));
+  add("Gentle music pace", () => act("musicPace", "gentle"), rec.musicPace === "gentle");
+  add("Standard music pace", () => act("musicPace", "standard"), rec.musicPace === "standard");
+  const play = add("Play my melody", () => playRecreationNotes(rec.music, recreation.musicPaces[rec.musicPace]));
   play.dataset.explicitAudio = "true";
   play.disabled = !rec.music.length;
   add("Stop melody", stopRecreationTone);
@@ -283,7 +286,7 @@ function renderSavedMelodies(scene, add, act) {
     const card = el("div", undefined, "memory-card");
     card.append(el("h4", name), el("p", notes.join(" · ")));
     collection.append(card);
-    const play = add("Play saved melody " + (index + 1), () => playRecreationNotes(rec.melodies[index] || []));
+    const play = add("Play saved melody " + (index + 1), () => playRecreationNotes(rec.melodies[index] || [], recreation.musicPaces[rec.musicPace]));
     play.dataset.explicitAudio = "true";
     add("Load melody " + (index + 1), () => act("loadMelody", null, {index})).disabled = !!rec.music.length;
     add("Remove melody " + (index + 1), () => act("removeMelody", null, {index}));
