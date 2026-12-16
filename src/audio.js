@@ -283,16 +283,76 @@ function readFocus(){
 }
 function readStatus(t){const value=clean(t);if(!value)return;if((auto.checked||focusAudio.checked||scanAudio.checked)&&!lastAutomatic.includes(value))say(value);}
 function stop(){bank.stop();recorded.stop();ctl.stop();last=null;lastAutomatic="";scanTarget?.classList.remove("audio-scan-target");scanTarget=null;}
-function refreshVoices(){let voices=[];try{voices=voiceList(window.speechSynthesis?.getVoices()||[]);}catch{}const selected=voiceSelect.value;voiceSelect.replaceChildren(new Option("Automatic local voice",""));for(const v of voices){if(typeof v.voiceURI==="string"&&v.voiceURI)voiceSelect.add(new Option(v.name||v.lang,v.voiceURI));}if([...voiceSelect.options].some(o=>o.value===selected))voiceSelect.value=selected;else ctl.setVoice("");document.getElementById("audio-availability").textContent=voices.length?voiceStatus(voices):"Game narration uses the system voice. Private messages still need a local English voice.";return voices;}
-/** Collect a fresh, ordered spoken-scan snapshot; reuse ancestor visibility only within this call. */
-function scanControls(){
- const primary=document.querySelectorAll("nav button:not([data-secondary-scan]),#screen button,#screen input,#screen textarea,#screen select,#screen summary");
- const secondary=document.querySelectorAll("nav button[data-secondary-scan],#shared-aac button,#shared-aac input,#play-preferences button,#play-preferences input");
- const scanVisible=practiceUI.visibilitySnapshot(n=>n.parentElement,audioElementAllowed);
- return [...primary,...secondary].filter(n=>scanVisible(n)&&!n.disabled&&n.tabIndex!==-1);
+/** Refresh local voice choices without enabling system speech for private input. */
+function refreshVoices() {
+  let voices = [];
+  try {
+    voices = voiceList(window.speechSynthesis?.getVoices() || []);
+  } catch {
+    // A device may not expose the speech service until the user interacts.
+  }
+
+  const selected = voiceSelect.value;
+  voiceSelect.replaceChildren(new Option("Automatic local voice", ""));
+  for (const voice of voices) {
+    if (typeof voice.voiceURI === "string" && voice.voiceURI) {
+      voiceSelect.add(new Option(voice.name || voice.lang, voice.voiceURI));
+    }
+  }
+
+  if ([...voiceSelect.options].some(option => option.value === selected)) {
+    voiceSelect.value = selected;
+  } else {
+    ctl.setVoice("");
+  }
+  document.getElementById("audio-availability").textContent = voices.length
+    ? voiceStatus(voices)
+    : "Game narration uses the system voice. Private messages still need a local English voice.";
+  return voices;
 }
-function nextControl(){const list=scanControls();scanTarget?.classList.remove("audio-scan-target");scanTarget=practiceUI.nextControl(list,scanTarget);if(scanTarget){scanTarget.classList.add("audio-scan-target");say(accessibleText(scanTarget));}else say("No available control.");}
-function activateControl(){if(scanTarget&&scanControls().includes(scanTarget)){if(scanTarget.matches("textarea,input:not([type=checkbox]):not([type=radio]),select")){scanTarget.focus();say(accessibleText(scanTarget));}else{const prior=listening;listening=false;try{scanTarget.click();}finally{listening=prior;}}}else say("Choose the next control first.");}
+
+/** Build a fresh scan order; secondary panels follow the main activity controls. */
+function scanControls(){
+  const primary = document.querySelectorAll("nav button:not([data-secondary-scan]),#screen button,#screen input,#screen textarea,#screen select,#screen summary");
+  const secondary = document.querySelectorAll("nav button[data-secondary-scan],#shared-aac button,#shared-aac input,#play-preferences button,#play-preferences input");
+  const scanVisible = practiceUI.visibilitySnapshot(n=>n.parentElement,audioElementAllowed);
+  return [...primary,...secondary].filter(n=>scanVisible(n)&&!n.disabled&&n.tabIndex!==-1);
+}
+
+/** Advance the spoken scan without activating the selected control. */
+function nextControl() {
+  const list = scanControls();
+  scanTarget?.classList.remove("audio-scan-target");
+  scanTarget=practiceUI.nextControl(list,scanTarget);
+  if (!scanTarget) {
+    say("No available control.");
+    return;
+  }
+  scanTarget.classList.add("audio-scan-target");
+  say(accessibleText(scanTarget));
+}
+
+/** Activate a still-eligible target, leaving editable controls available for input. */
+function activateControl() {
+  if (!scanTarget || !scanControls().includes(scanTarget)) {
+    say("Choose the next control first.");
+    return;
+  }
+  if (scanTarget.matches("textarea,input:not([type=checkbox]):not([type=radio]),select")) {
+    scanTarget.focus();
+    say(accessibleText(scanTarget));
+    return;
+  }
+
+  // Bypass listen-mode interception for this explicitly requested activation.
+  const prior = listening;
+  listening = false;
+  try {
+    scanTarget.click();
+  } finally {
+    listening = prior;
+  }
+}
 toggle.addEventListener("click",()=>{listening=!listening;toggle.setAttribute("aria-pressed",String(listening));toggle.textContent=listening?"🔊 Listen mode on":"🔊 Listen to text";if(listening)say("Listen mode. Select text or a control to hear it without activating it. Turn listen mode off to play.");else stop();});
 document.getElementById("audio-screen").addEventListener("click",readScreen);
 const pictureView=document.getElementById("picture-view");
