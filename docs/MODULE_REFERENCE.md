@@ -62,7 +62,7 @@ Every production source file is listed below by ownership. Domain and UI contrac
 - [ui-recreation.js](../src/ui-recreation.js) — Room dispatch, bus navigation, local note scheduling and cancellation, hints and preference controls.
 - [cafe-play.js](../src/cafe-play.js) — Free snack layers, optional drinks, independent bounded serving history.
 - [ui-cafe-play.js](../src/ui-cafe-play.js) — Interactive ingredient and drink art, plate, serving collection and plant graphics.
-- [market-play.js](../src/market-play.js) — Basket, pantry, bag, picnic history, pet interactions and transactional checkout.
+- [market-play.js](../src/market-play.js) — Basket, pantry, bag, picnic history, pet interactions and transactional checkout. Employee practice owns delivery, shelf, order, scan and change transitions with integer-cent prices.
 - [ui-market-play.js](../src/ui-market-play.js) — Shelf, basket, cupboard, picnic and companion UI; invokes wallet and pet synchronization.
 
 ## Audio
