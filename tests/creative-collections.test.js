@@ -92,3 +92,16 @@ test("gallery copy rejects malformed and sparse painting data", () => {
     assert.throws(() => personal.transition(personal.start(), {type: "loadPainting", tiles}), /Invalid painting/);
   }
 });
+
+test("music pace is optional and independent of saved compositions", () => {
+  const saved = act(compose("C", "D"), "saveMelody");
+  const gentle = act(saved, "musicPace", {id: "gentle"});
+  assert.equal(gentle.musicPace, "gentle");
+  assert.equal(recreation.musicPaces.gentle, .40);
+  assert.equal(recreation.musicPaces.standard, .24);
+  assert.equal(gentle.music, saved.music);
+  assert.equal(gentle.melodies, saved.melodies);
+  assert.equal(saved.musicPace, "standard");
+  assert.equal(recreation.start().musicPace, "standard");
+  assert.throws(() => act(saved, "musicPace", {id: "__proto__"}), /Unknown music pace/);
+});
