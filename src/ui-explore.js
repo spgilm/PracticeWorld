@@ -85,23 +85,73 @@ function renderExploreMap(p,here){
 /** Open the current location encounter and clear the transient conversation draft. */
 function openEncounter(){sceneSelection=null;stopSpeech();const result=X.encounter(exploration);exploration=result.world;life=result.conversation;lifeMethod="choice";lifeCategory="all";tokens=[];typed="";mode="life";render();focusTitle();}
 /** Render spatial movement, object interaction and optional contextual activities. */
+/** Restore the movement control after redraw, or fall back to the screen title. */
+function focusSpatialMovement(focusMap, control) {
+  if (focusMap) {
+    document.querySelector(".spatial-map")?.focus();
+    return;
+  }
+  if (control) {
+    for (const target of document.querySelectorAll("[data-room-control]")) {
+      if (target.dataset.roomControl !== control) continue;
+      if (!target.disabled) {
+        target.focus();
+        return;
+      }
+      break;
+    }
+  }
+  focusTitle();
+}
+
+/** Animate the grid after committing movement; the model already owns the new coordinates. */
+function animateSpatialMovement(previous, next, path, beforeNpc) {
+  if (reduceMotion || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const sprite = document.querySelector(".spatial-tile.avatar .room-sprite");
+  const newMap = document.querySelector(".spatial-map");
+  if (sprite && path?.length && typeof sprite.animate === "function") {
+    const tile = newMap.querySelector(".spatial-tile");
+    const gap = parseFloat(getComputedStyle(newMap).columnGap) || 0;
+    const dx = tile.offsetWidth + gap;
+    const dy = tile.offsetHeight + gap;
+    const frames = [previous, ...path].map(point => ({
+      transform: "translate(" + ((point.x - next.x) * dx) + "px," + ((point.y - next.y) * dy) + "px)"
+    }));
+    sprite.animate(frames, {duration: Math.min(700, 90 * path.length), easing: "linear"});
+  }
+
+  const afterNpc = S.current(next).npc;
+  const npcSprite = document.querySelector(".spatial-tile.npc .room-sprite");
+  if (npcSprite && beforeNpc && afterNpc && typeof npcSprite.animate === "function" &&
+      (beforeNpc.x !== afterNpc.x || beforeNpc.y !== afterNpc.y)) {
+    const tile = newMap.querySelector(".spatial-tile");
+    const gap = parseFloat(getComputedStyle(newMap).columnGap) || 0;
+    npcSprite.animate([
+      {transform: "translate(" + ((beforeNpc.x - afterNpc.x) * (tile.offsetWidth + gap)) + "px," + ((beforeNpc.y - afterNpc.y) * (tile.offsetHeight + gap)) + "px)"},
+      {transform: "translate(0,0)"}
+    ], {duration: 180});
+  }
+}
+
+/** Commit a room movement and preserve focus before optional motion and feedback. */
+function commitSpatialMovement(next, focusMap = false) {
+  const previous = spatial;
+  const previousRoom = S.current(previous);
+  const path = S.route(previousRoom, previous, next);
+  const beforeNpc = previousRoom.npc;
+  const control = document.activeElement?.dataset?.roomControl;
+  spatial = next;
+  render();
+  focusSpatialMovement(focusMap, control);
+  animateSpatialMovement(previous, next, path, beforeNpc);
+  animatePerspective(previous, next);
+  announce(spatial.notice);
+}
+
 function renderSpatial(p){
  const r=S.current(spatial);p.append(el("h3","Walk around "+r.label),guidance("Select an open tile or use direction buttons. Focus the map to move with arrow keys. Approach a character to talk."));
  const map=el("div",undefined,"spatial-map theme-"+r.theme);map.tabIndex=0;map.setAttribute("role","group");map.setAttribute("aria-label","Room movement map");
- function change(next,focusMap=false){
- const previous=spatial,previousRoom=S.current(previous),path=S.route(previousRoom,previous,next),beforeNpc=previousRoom.npc;
- const active=document.activeElement,control=active?.dataset?.roomControl;
- spatial=next;render();
- if(focusMap)document.querySelector(".spatial-map")?.focus();else if(control){const target=[...document.querySelectorAll("[data-room-control]")].find(b=>b.dataset.roomControl===control);if(target&&!target.disabled)target.focus();else focusTitle();}else focusTitle();
- if(!reduceMotion&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches){
-  const sprite=document.querySelector(".spatial-tile.avatar .room-sprite"),newMap=document.querySelector(".spatial-map");
-  if(sprite&&path?.length&&typeof sprite.animate==="function"){const tile=newMap.querySelector(".spatial-tile"),gap=parseFloat(getComputedStyle(newMap).columnGap)||0,dx=tile.offsetWidth+gap,dy=tile.offsetHeight+gap;const frames=[previous,...path].map(q=>({transform:"translate("+((q.x-next.x)*dx)+"px,"+((q.y-next.y)*dy)+"px)"}));sprite.animate(frames,{duration:Math.min(700,90*path.length),easing:"linear"});}
-  const afterNpc=S.current(next).npc,npcSprite=document.querySelector(".spatial-tile.npc .room-sprite");
-  if(npcSprite&&beforeNpc&&afterNpc&&typeof npcSprite.animate==="function"&&(beforeNpc.x!==afterNpc.x||beforeNpc.y!==afterNpc.y)){const tile=newMap.querySelector(".spatial-tile"),gap=parseFloat(getComputedStyle(newMap).columnGap)||0;npcSprite.animate([{transform:"translate("+((beforeNpc.x-afterNpc.x)*(tile.offsetWidth+gap))+"px,"+((beforeNpc.y-afterNpc.y)*(tile.offsetHeight+gap))+"px)"},{transform:"translate(0,0)"}],{duration:180});}
- }
- animatePerspective(previous,next);
- announce(spatial.notice);
- }
+ const change=commitSpatialMovement;
  p.append(el("p","Avatar position: column "+(spatial.x+1)+", row "+(spatial.y+1)+"."));const motionLabel=el("label"," Reduce motion"),motion=el("input");motion.type="checkbox";motion.checked=reduceMotion;motion.addEventListener("change",()=>{rec=recreation.transition(rec,{type:"access",key:"motion",value:!motion.checked});applyPlayPreferences();motion.checked=reduceMotion;document.querySelectorAll(".room-sprite").forEach(n=>n.getAnimations?.().forEach(a=>a.cancel()));});motionLabel.prepend(motion);p.append(motionLabel);
  const keys={ArrowUp:"north",ArrowDown:"south",ArrowLeft:"west",ArrowRight:"east"};
  map.addEventListener("keydown",e=>{if(e.target===map&&Object.hasOwn(keys,e.key)){e.preventDefault();change(S.step(spatial,keys[e.key]),true);}});
