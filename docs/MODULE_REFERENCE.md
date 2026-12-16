@@ -120,3 +120,9 @@ A learner graph fixes the player and partner roles. The current node supplies th
 
 - [session.js](../src/session.js): explicit reset and pause commands, shell-owned bindings, preserved initialization and speech cancellation order.
 - [ui-legacy.js](../src/ui-legacy.js): authored DSP Academy choices and optional reflection; Communication Lab transient tokens/typed message, local speech and pause. No persistence.
+
+## Venue maintenance additions
+- `cafe-play.js`: `layerLimit`, `servingLimit`, `emptyPlate`, shared serving-index validation, copy-on-replay; `ui-cafe-play.js`: `renderCafeIdeas`, `renderCafeHistory`.
+- `market-play.js`: `canQuickInteract` owns quick-play availability; `ui-market-play.js`: `renderMarketShop`, `renderMarketPantry`, `renderMarketPicnic`, `renderMarketCompanion`, `renderMarketInventory`, `marketObjectBoard`, `applyMarketAction`, `animateMarketCompanion`.
+- `personal-world.js`: `growingCrops` returns a fresh, catalogue-ordered array; `ui-personal.js`: seven named room renderers and read-only `renderGardenCollection`.
+- `tests/venue-maintenance.test.js`: boundary and equivalence checks for these public domain contracts.
