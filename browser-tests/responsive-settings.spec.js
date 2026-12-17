@@ -110,3 +110,16 @@ test("manual spoken scanning can reach and activate the diagnostic disclosure",a
  await expect(page.locator("#audio-diagnostics")).toHaveAttribute("open");
  await expect(page.getByRole("button",{name:"Test system voice",exact:true})).toBeVisible();
 });
+
+test("changing play settings on staff home does not clear a communication draft",async({page})=>{
+ await page.goto(url);await page.getByRole("button",{name:"Staff training",exact:true}).click();
+ await page.getByRole("button",{name:"Talk: communication tools",exact:true}).click();
+ await page.locator("#shared-aac").getByRole("button",{name:"help",exact:true}).click();
+ await page.getByRole("button",{name:"Close communication tools",exact:true}).click();
+ await page.getByRole("button",{name:"Play settings",exact:true}).click();
+ await page.getByLabel("Allow motion",{exact:true}).uncheck();
+ await expect(page.getByRole("heading",{name:"Staff training",exact:true})).toBeVisible();
+ await page.getByRole("button",{name:"Close play settings",exact:true}).click();
+ await page.getByRole("button",{name:"Talk: communication tools",exact:true}).click();
+ await expect(page.locator("#shared-aac .world-message")).toHaveText("help");
+});
