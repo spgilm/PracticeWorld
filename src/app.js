@@ -166,6 +166,8 @@ document.getElementById("audio-settings").addEventListener("click",()=>document.
 document.getElementById("close-audio-settings").addEventListener("click",()=>closeAudioSettings());
 installSharedAAC();
 installPlayPreferences();
+// The optional playback disclosure stays near navigation, not below the game or behind a settings page.
+document.querySelector("nav").after(document.getElementById("play-audio-tools"));
 document.querySelector("nav").append(document.getElementById("audio-settings"),document.getElementById("sound-toggle"));
 applyPlayPreferences();
 document.getElementById("audio-stop").addEventListener("click",stopRecreationTone);

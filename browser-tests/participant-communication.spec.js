@@ -1,4 +1,5 @@
 "use strict";
+const {openAudioTools}=require("./audio-tools-helper");
 const {test,expect}=require("@playwright/test");
 const AxeBuilder=require("@axe-core/playwright").default;
 const url="http://127.0.0.1:8000/";
@@ -93,7 +94,7 @@ test("own reply remains private, survives pause and preferences, and clears on c
  await expect(page.locator(".learner-speech .reply")).toHaveText("Hi! What would you like to order?");
  expect(await page.evaluate(()=>practiceAudio.screenLines().join(" "))).not.toContain(phrase);
  await click(page,"Speak my reply");expect(await page.evaluate(()=>window.spoken)).toContainEqual({text:phrase,local:true});
- await page.locator("#audio-draft").click();expect(await page.evaluate(()=>window.spoken.filter(x=>x.text==="Fictional private sentence").length)).toBe(2);
+ await openAudioTools(page);await page.locator("#audio-draft").click();expect(await page.evaluate(()=>window.spoken.filter(x=>x.text==="Fictional private sentence").length)).toBe(2);
  await page.evaluate(()=>{window.voiceIsLocal=false;window.spoken=[];});await click(page,"Speak my reply");
  expect(await page.evaluate(()=>window.spoken)).toEqual([]);await expect(page.locator("#audio-quick-status")).toContainText("No local English speech voice");
  await page.evaluate(()=>{window.voiceIsLocal=true;window.spoken=[];});await click(page,"Mute sound");await click(page,"Speak my reply");expect(await page.evaluate(()=>window.spoken)).toEqual([]);await click(page,"Unmute sound");
@@ -105,3 +106,25 @@ test("own reply remains private, survives pause and preferences, and clears on c
  await page.getByText("Use your own words (optional)",{exact:true}).click();await expect(input).toHaveValue("");await input.fill(phrase);
  await click(page,"Leave conversation");await click(page,"Visit the café");await page.getByText("Use your own words (optional)",{exact:true}).click();await expect(input).toHaveValue("");
 });
+
+for(const width of [390,1440]){
+ test("audio tools are optional near navigation and settings preserve the activity at "+width,async({page,browserName})=>{
+  await page.setViewportSize({width,height:width===390?844:936});await page.emulateMedia({reducedMotion:"reduce"});await begin(page);
+  const disclosure=page.locator("#play-audio-disclosure"),summary=disclosure.locator("summary");
+  await expect(disclosure).not.toHaveAttribute("open");await expect(page.locator("#audio-quick")).toBeHidden();
+  expect(await page.evaluate(()=>!!(document.querySelector("#play-audio-tools").compareDocumentPosition(document.querySelector("#screen"))&Node.DOCUMENT_POSITION_FOLLOWING))).toBe(true);
+  await expect(summary).toBeVisible();expect(await summary.evaluate(n=>n.getBoundingClientRect().height)).toBeGreaterThanOrEqual(48);
+  await page.getByText("Use your own words (optional)",{exact:true}).click();const input=page.getByLabel("Your own reply");await input.fill("Fictional reply");
+  await summary.focus();await page.keyboard.press("Enter");await expect(disclosure).toHaveAttribute("open");await expect(page.locator("#audio-draft")).toBeVisible();
+  await geometry(disclosure.locator("button"));
+  if(browserName==="chromium"){await summary.evaluate(n=>n.scrollIntoView({block:"start"}));await screenshot(page,"audio-tools-"+width);}
+  await click(page,"Audio settings");await expect(disclosure).toBeHidden();await expect(page.getByRole("heading",{name:"Audio settings",exact:true})).toBeFocused();
+  if(browserName==="chromium")await screenshot(page,"settings-"+width);
+  await click(page,"Back to activity");await expect(disclosure).toHaveAttribute("open");await expect(input).toHaveValue("Fictional reply");
+  await summary.click();await expect(disclosure).not.toHaveAttribute("open");await expect(page.locator("#audio-quick")).toBeHidden();
+  await input.scrollIntoViewIfNeeded();await page.evaluate(()=>window.scrollTo(0,document.documentElement.scrollHeight));
+  if(browserName==="chromium")await screenshot(page,"clean-bottom-"+width);
+  expect(await fit(page)).toBe(true);
+  expect((await new AxeBuilder({page}).withTags(["wcag2a","wcag2aa","wcag21a","wcag21aa"]).analyze()).violations).toEqual([]);
+ });
+}

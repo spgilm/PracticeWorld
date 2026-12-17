@@ -1,3 +1,4 @@
+const {openAudioTools}=require("./audio-tools-helper");
 const {test,expect}=require("@playwright/test");
 const url="http://127.0.0.1:8000/";
 async function mockSpeech(page){
@@ -29,7 +30,7 @@ test("avatar cancellation and private draft are isolated",async({page})=>{
  await page.getByLabel("Your reply").fill("private draft");
  await page.getByRole("button",{name:/^Hear .+ speak$/}).click();
  await page.evaluate(()=>window.avatarUtterances.at(-1).onstart());
- await page.getByRole("button",{name:"Stop audio"}).click();
+ await openAudioTools(page);await page.getByRole("button",{name:"Stop audio"}).click();
  await page.evaluate(()=>window.avatarUtterances.at(-1).onstart());
  await expect(page.locator(".avatar-stage-art .character-illustration")).toHaveAttribute("data-speaking","false");
  await expect(page.getByLabel("Your reply")).toHaveValue("private draft");

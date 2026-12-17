@@ -1,3 +1,4 @@
+const {openAudioTools}=require("./audio-tools-helper");
 const {test,expect}=require("@playwright/test");
 const url="http://127.0.0.1:8000/";
 test("explicit recorded dialogue bypasses an enumerated but silent local voice",async({page})=>{
@@ -12,7 +13,7 @@ test("explicit recorded dialogue bypasses an enumerated but silent local voice",
  expect(await page.evaluate(()=>window.recordedRequests.length)).toBe(1);
  expect(await page.evaluate(()=>window.synthesisRequests.length)).toBe(0);
  await expect(page.locator(".avatar-stage-art .character-illustration")).toHaveAttribute("data-speaking","true");
- await page.getByRole("button",{name:"Stop audio"}).click();
+ await openAudioTools(page);await page.getByRole("button",{name:"Stop audio"}).click();
  await expect(page.locator(".avatar-stage-art .character-illustration")).toHaveAttribute("data-speaking","false");
 });
 test("dialogue choices and pause work when speech synthesis API is undefined",async({page})=>{

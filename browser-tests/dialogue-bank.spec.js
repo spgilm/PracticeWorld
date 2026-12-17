@@ -1,3 +1,4 @@
+const {openAudioTools}=require("./audio-tools-helper");
 const {test,expect}=require("@playwright/test");
 const url="http://127.0.0.1:8000/";
 test("all opening dialogue clips decode without browser speech synthesis",async({page})=>{
@@ -23,7 +24,7 @@ test("character speaks through bundled media with no device voice and private dr
  await page.getByRole("button",{name:/^Hear .+ speak$/}).click();
  await expect(page.locator(".avatar-stage-art .character-illustration")).toHaveAttribute("data-speaking","true");
  expect(await page.evaluate(()=>window.playedDialogue.length)).toBe(1);
- await page.getByRole("button",{name:/Read my draft/}).click();
+ await openAudioTools(page);await page.getByRole("button",{name:/Read my draft/}).click();
  expect(await page.evaluate(()=>window.playedDialogue.length)).toBe(1);
  await expect(page.locator(".avatar-stage-art .character-illustration")).toHaveAttribute("data-speaking","false");
  await expect(page.getByLabel("Your reply")).toHaveValue("private draft");
