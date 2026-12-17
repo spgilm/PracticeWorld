@@ -49,6 +49,13 @@ for(const width of [320,390,430,768,1024,1440]){
   await expect(page.getByRole("button",{name:"Test recorded voice",exact:true})).toBeVisible();
   await page.getByRole("button",{name:"Back to activity",exact:true}).click();
   await expect(page.getByRole("button",{name:"Audio settings",exact:true})).toBeFocused();
+  await page.getByRole("button",{name:"Play settings",exact:true}).click();
+  await expect(page.getByRole("heading",{name:"Play settings",exact:true})).toBeFocused();
+  await page.getByLabel("Allow motion",{exact:true}).uncheck();
+  await expect(page.locator("body")).toHaveClass(/no-play-motion/);
+  if([390,1440].includes(width))await screenshot(page,"play-settings-"+width);
+  await page.getByRole("button",{name:"Close play settings",exact:true}).click();
+  await expect(page.getByRole("button",{name:"Play settings",exact:true})).toBeFocused();
   await page.getByLabel("Larger text").check();
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
   expect(await wordsThatWrap(page)).toEqual([]);

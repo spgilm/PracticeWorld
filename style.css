@@ -1642,3 +1642,5 @@ nav[aria-label="Practice modes"] button{
 /* Keep the whole label touchable and visually align each checkbox with its text. */
 .audio-tools label:has(input[type=checkbox]){display:flex;align-items:center;gap:12px;min-height:48px}
 .audio-tools input[type=checkbox]{width:24px;height:24px;min-height:24px;flex:none;margin:0;padding:0}
+
+#play-preferences label input[type=checkbox]{width:24px;height:24px;flex:none;margin:0}
