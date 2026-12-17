@@ -21,13 +21,14 @@ function worldSticker(kind){
  help:'<g'+outline+'><circle cx="90" cy="60" r="47" fill="#f46f6e"/><path d="M57 27L76 46M123 27L104 46M57 93L76 74M123 93L104 74" stroke="#fff8ec" stroke-width="16"/><circle cx="90" cy="60" r="21" fill="#d9edff"/></g>',
  yes:'<g'+outline+'><circle cx="90" cy="60" r="48" fill="#75d486"/><path d="M63 60L82 79 118 39" fill="none" stroke="white" stroke-width="12"/></g>',
  no:'<g'+outline+'><circle cx="90" cy="60" r="48" fill="#f47779"/><path d="M68 38L112 82M112 38L68 82" stroke="white" stroke-width="11"/></g>',
+ stop:'<g'+outline+'><path d="M62 13H118L137 32V88L118 107H62L43 88V32Z" fill="#d94343"/><path d="M63 60H117" stroke="white" stroke-width="13"/></g>',
  calm:'<g'+outline+'><path d="M47 46Q5 43 14 71Q28 111 90 106Q152 111 166 71Q175 43 133 46" fill="#85cf82"/><path d="M90 102Q32 81 45 30Q78 29 90 70Q102 29 135 30Q148 81 90 102Z" fill="#c7a9ef"/><path d="M90 102Q48 59 90 13Q132 59 90 102Z" fill="#a68be2"/></g>',
  time:'<g'+outline+'><circle cx="90" cy="60" r="48" fill="#ffdd85"/><circle cx="90" cy="60" r="37" fill="#fff8dd"/><path d="M90 35V61L111 72" fill="none" stroke-width="6"/><circle cx="90" cy="60" r="4" fill="#163459"/></g>',
  audio:'<g'+outline+'><path d="M22 44H46L86 19Q96 14 96 28V92Q96 106 86 101L46 76H22Q14 76 14 66V54Q14 44 22 44Z" fill="#73bdf4"/><path d="M112 37Q138 60 112 83M129 21Q172 60 129 99" fill="none" stroke-width="7"/></g>'
  };
  svg.innerHTML=(scenes[kind]||scenes.talk)+'<path d="M153 9L159 0M164 17L177 14" stroke="#f5c442" stroke-width="5" stroke-linecap="round"/>';return svg;
 }
-function worldAACSticker(word){return ({water:"water",help:"help",yes:"yes",no:"no",stop:"no","not now":"no","a break":"calm","somewhere quiet":"calm","more time":"time",again:"time","thank you":"talk"})[word.toLowerCase()]||null;}
+function worldAACSticker(word){return ({water:"water",help:"help",yes:"yes",no:"no",stop:"stop","not now":"no","a break":"calm","somewhere quiet":"calm","more time":"time",again:"time","thank you":"talk"})[word.toLowerCase()]||null;}
 function worldTile(label,fn,kind,tone){const b=button(label,fn,"primary visual-mode world-tile tone-"+tone);b.prepend(worldSticker(kind));return b;}
 
 /* Portraits and welcome scenery are original, local SVG; no external image service. */

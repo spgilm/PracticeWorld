@@ -113,14 +113,24 @@ const preferRecordings=document.getElementById("audio-recordings");
 /** Whether the platform currently reports an eligible local English speech voice. */
 function hasLocalSpeech(){try{return !!window.SpeechSynthesisUtterance&&voiceList(window.speechSynthesis?.getVoices()||[]).length>0;}catch{return false;}}
 /** Play a matched authored recording and cancel all other audio routes first. */
-function playDialogueRecording(text,settings){ctl.stop();recorded.stop();return bank.play(text,settings,Number(document.getElementById("audio-rate").value)||1);}
+function playDialogueRecording(text,settings){if(muted)return false;ctl.stop();recorded.stop();return bank.play(text,settings,Number(document.getElementById("audio-rate").value)||1);}
 /** Prefer recorded lines only when selected or when no local synthesis is available. */
 function shouldRecord(text,settings){return settings.systemDefault!==true&&!!dialogueBank.lookup(text,settings)&&(settings.recorded===true||preferRecordings.checked||!hasLocalSpeech());}
 preferRecordings.addEventListener("change",()=>{bank.stop();ctl.stop();notify(preferRecordings.checked?"Bundled character voices preferred.":"Local synthesis preferred when available.");});
-document.getElementById("audio-recorded").addEventListener("click",()=>{bank.stop();ctl.stop();recorded.play();});
+document.getElementById("audio-recorded").addEventListener("click",()=>{if(muted)return;bank.stop();ctl.stop();recorded.play();});
 document.getElementById("audio-system-test").addEventListener("click",()=>{readAuthored("PracticeWorld system voice test.",{systemDefault:true});});
 const toolbar=document.getElementById("audio-tools"),toggle=document.getElementById("audio-listen"),auto=document.getElementById("audio-auto"),focusAudio=document.getElementById("audio-focus"),scanAudio=document.getElementById("audio-scan"),voiceSelect=document.getElementById("audio-voice");
-let listening=false,last=null,lastAutomatic="",scanTarget=null;
+let listening=false,last=null,lastAutomatic="",scanTarget=null,muted=false;
+const masterSound=document.getElementById("sound-toggle");
+/** A session-only master mute gates every speech route without changing saved preferences. */
+function setMuted(value){
+ muted=value===true;
+ masterSound.setAttribute("aria-pressed",String(muted));
+ masterSound.textContent=muted?"Unmute sound":"Mute sound";
+ if(muted){stop();globalThis.skillSound?.stop();globalThis.stopRecreationTone?.();notify("Sound muted.");}
+ else notify("Sound enabled.");
+}
+masterSound.addEventListener("click",()=>setMuted(!muted));
 const selector="button,a,label,input,textarea,select,h1,h2,h3,h4,h5,h6,p,li,small,strong,footer,[role=status],[aria-label]";
 function visible(n){if(!n||n.closest("[hidden],[aria-hidden=true],script,style,template"))return false;for(let p=n;p instanceof Element;p=p.parentElement){if(p.parentElement?.matches("details:not([open])")&&!p.matches("summary"))return false;const s=getComputedStyle(p);if(s.display==="none"||s.visibility==="hidden"||s.visibility==="collapse")return false;}return true;}
 function plain(n,isVisible=visible){const w=document.createTreeWalker(n,NodeFilter.SHOW_TEXT);let t,parts=[];while(t=w.nextNode()){if(isVisible(t.parentElement))parts.push(t.nodeValue);}return clean(parts.join(" "));}
@@ -135,7 +145,7 @@ function accessibleText(node,isVisible=visible){
  return clean(node.getAttribute("aria-label")||plain(node,isVisible));
 }
 function targetFor(node){if(!(node instanceof Element))return null;return node.closest("button,a,input,textarea,select")||node.closest(selector);}
-function say(value,settings={},remember=true){recorded.stop();bank.stop();const t=clean(value);if(!t)return false;notify("");if(remember)last={text:t,settings};if(shouldRecord(t,settings))return playDialogueRecording(t,settings);return ctl.speak(t,settings);}
+function say(value,settings={},remember=true){if(muted)return false;recorded.stop();bank.stop();const t=clean(value);if(!t)return false;notify("");if(remember)last={text:t,settings};if(shouldRecord(t,settings))return playDialogueRecording(t,settings);return ctl.speak(t,settings);}
 function screenLines(){
  // Reuse ancestor visibility within this traversal, including hidden/ARIA-hidden exclusions.
  const readVisible=practiceUI.visibilitySnapshot(n=>n.parentElement,n=>{
@@ -159,18 +169,18 @@ function readFocus(){const h=document.getElementById("screen-title");if(auto.che
 function readStatus(t){const value=clean(t);if(!value)return;if((auto.checked||focusAudio.checked||scanAudio.checked)&&!lastAutomatic.includes(value))say(value);}
 function stop(){bank.stop();recorded.stop();ctl.stop();last=null;lastAutomatic="";scanTarget?.classList.remove("audio-scan-target");scanTarget=null;}
 function refreshVoices(){let voices=[];try{voices=voiceList(window.speechSynthesis?.getVoices()||[]);}catch{}const selected=voiceSelect.value;voiceSelect.replaceChildren(new Option("Automatic local voice",""));for(const v of voices){if(typeof v.voiceURI==="string"&&v.voiceURI)voiceSelect.add(new Option(v.name||v.lang,v.voiceURI));}if([...voiceSelect.options].some(o=>o.value===selected))voiceSelect.value=selected;else ctl.setVoice("");document.getElementById("audio-availability").textContent=voices.length?voiceStatus(voices):"Game narration uses the system voice. Private messages still need a local English voice.";return voices;}
-function scanControls(){const primary=[...document.querySelectorAll("nav button:not([data-secondary-scan]),#screen button,#screen input,#screen textarea,#screen select,#screen summary")];const secondary=[...document.querySelectorAll("nav button[data-secondary-scan],#shared-aac button,#shared-aac input,#play-preferences button,#play-preferences input")];return [...primary,...secondary].filter(n=>visible(n)&&!n.disabled&&n.tabIndex!==-1);}
+function scanControls(){const primary=[...document.querySelectorAll("nav button:not([data-secondary-scan]),#screen button,#screen input,#screen textarea,#screen select,#screen summary")];const secondary=[...document.querySelectorAll("nav button[data-secondary-scan],#shared-aac button,#shared-aac input,#play-preferences button,#play-preferences input,#audio-settings-page button:not(#settings-next-control):not(#settings-activate-control),#audio-settings-page input,#audio-settings-page select")];return [...primary,...secondary].filter(n=>visible(n)&&!n.disabled&&n.tabIndex!==-1);}
 function nextControl(){const list=scanControls(),i=list.indexOf(scanTarget);scanTarget?.classList.remove("audio-scan-target");scanTarget=list.length?list[(i+1)%list.length]:null;if(scanTarget){scanTarget.classList.add("audio-scan-target");say(accessibleText(scanTarget));}else say("No available control.");}
 function activateControl(){if(scanTarget&&scanControls().includes(scanTarget)){if(scanTarget.matches("textarea,input:not([type=checkbox]):not([type=radio]),select")){scanTarget.focus();say(accessibleText(scanTarget));}else{const prior=listening;listening=false;try{scanTarget.click();}finally{listening=prior;}}}else say("Choose the next control first.");}
 toggle.addEventListener("click",()=>{listening=!listening;toggle.setAttribute("aria-pressed",String(listening));toggle.textContent=listening?"🔊 Listen mode on":"🔊 Listen to text";if(listening)say("Listen mode. Select text or a control to hear it without activating it. Turn listen mode off to play.");else stop();});
 document.getElementById("audio-screen").addEventListener("click",readScreen);
 const pictureView=document.getElementById("picture-view");
 pictureView.addEventListener("click",()=>{const on=document.body.classList.toggle("picture-view");if(!on)document.body.classList.remove("game-view");pictureView.setAttribute("aria-pressed",String(on));say(on?"Picture view. Extra instructions are still available with Read screen. Select Picture view again to show all text.":"Full text view.");});
-document.getElementById("audio-settings").addEventListener("click",()=>{document.getElementById("audio-listen").focus();toolbar.scrollIntoView({block:"start"});readAuthored("Audio settings. Choose listen mode, voice, speed, or spoken scanning.");});
+
 document.getElementById("audio-draft").addEventListener("click",readDraft);
 document.getElementById("audio-dialogue").addEventListener("click",readDialogue);
 document.getElementById("audio-replay").addEventListener("click",()=>{if(last)say(last.text,last.settings);else readDialogue();});
-document.getElementById("audio-start").addEventListener("click",()=>{auto.checked=true;focusAudio.checked=true;refreshVoices();readAuthored("Welcome to PracticeWorld. You can hear instructions and dialogue. Move to a button to hear its name, then activate it to play. Choose the student town or staff residence. Read screen hears more information. Stop audio stops sound. You can take a break whenever you want.");});
+document.getElementById("audio-start").addEventListener("click",()=>{setMuted(false);auto.checked=true;focusAudio.checked=true;refreshVoices();readAuthored("Welcome to PracticeWorld. You can hear instructions and dialogue. Move to a button to hear its name, then activate it to play. Choose the student town or staff residence. Read screen hears more information. Stop audio stops sound. You can take a break whenever you want.");});
 document.getElementById("audio-check").addEventListener("click",()=>{const voices=refreshVoices();if(voices.length)say("Audio is available. If you can hear this, your local speech voice is working.");else notify(voiceStatus(voices)+" Game narration can use the system voice.");});
 document.getElementById("audio-help").addEventListener("click",()=>say("Audio controls. Read screen reads visible text. Listen to text lets you select a control to hear it without activating it. Turn listen mode off to play. Read my draft speaks your current message. Read focused controls speaks each control as you move to it. Automatic narration reads the current dialogue or instructions. Stop audio stops speech. Choose a speech speed. Replay repeats the last spoken message on this screen. Next control and activate control are manual scanning options."));
 document.getElementById("audio-stop").addEventListener("click",()=>{bank.stop();recorded.stop();ctl.stop();globalThis.skillSound?.stop();notify("");});
@@ -180,10 +190,12 @@ window.speechSynthesis?.addEventListener?.("voiceschanged",refreshVoices);refres
 auto.addEventListener("change",()=>{if(auto.checked)readFocus();else stop();});
 document.getElementById("audio-next-control").addEventListener("click",nextControl);
 document.getElementById("audio-activate-control").addEventListener("click",activateControl);
-document.addEventListener("click",e=>{if(!listening||(toolbar.contains(e.target)||e.target.closest("#audio-quick"))||e.target.closest("#audio-start,[data-explicit-audio]"))return;const n=targetFor(e.target);if(!n)return;e.preventDefault();e.stopImmediatePropagation();say(accessibleText(n));},true);
-document.addEventListener("focusin",e=>{if((!listening&&!focusAudio.checked)||(toolbar.contains(e.target)||e.target.closest("#audio-quick"))||e.target.closest("#audio-start"))return;const n=targetFor(e.target);if(n&&n.matches("button,a,input,textarea,select"))say(accessibleText(n));});
-document.addEventListener("keydown",e=>{if(!listening||(toolbar.contains(e.target)||e.target.closest("#audio-quick"))||e.target.closest("#audio-start,[data-explicit-audio]")||!["Enter"," "].includes(e.key))return;const n=targetFor(e.target);if(n&&n.matches("button,a,input,textarea,select")){e.preventDefault();e.stopImmediatePropagation();say(accessibleText(n));}},true);
+document.getElementById("settings-next-control").addEventListener("click",nextControl);
+document.getElementById("settings-activate-control").addEventListener("click",activateControl);
+document.addEventListener("click",e=>{if(muted||!listening||(toolbar.contains(e.target)||e.target.closest("#play-audio-tools,#audio-settings-page"))||e.target.closest("#audio-start,[data-explicit-audio]"))return;const n=targetFor(e.target);if(!n)return;e.preventDefault();e.stopImmediatePropagation();say(accessibleText(n));},true);
+document.addEventListener("focusin",e=>{if(muted||(!listening&&!focusAudio.checked)||(toolbar.contains(e.target)||e.target.closest("#play-audio-tools,#audio-settings-page"))||e.target.closest("#audio-start,#sound-toggle,#audio-settings"))return;const n=targetFor(e.target);if(n&&n.matches("button,a,input,textarea,select"))say(accessibleText(n));});
+document.addEventListener("keydown",e=>{if(muted||!listening||(toolbar.contains(e.target)||e.target.closest("#play-audio-tools,#audio-settings-page"))||e.target.closest("#audio-start,[data-explicit-audio]")||!["Enter"," "].includes(e.key))return;const n=targetFor(e.target);if(n&&n.matches("button,a,input,textarea,select")){e.preventDefault();e.stopImmediatePropagation();say(accessibleText(n));}},true);
 /** Explicit recording request, available only for a matched authored line. */
 function readRecording(value,settings={}){return say(value,{...settings,authored:true,recorded:true});}
-globalThis.practiceAudio={stop,readFocus,readText:say,readAuthored,readRecording,readStatus,screenLines};
+globalThis.practiceAudio={stop,readFocus,readText:say,readAuthored,readRecording,readStatus,screenLines,isMuted:()=>muted};
 })();

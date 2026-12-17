@@ -25,7 +25,7 @@ function player(factory,enabled=()=>true,notify=()=>{}){
 }
 if(typeof module!=="undefined"){module.exports={frequency,player};return;}
 const enabled=document.getElementById("scene-sound"),status=document.getElementById("sound-status");
-const p=player(()=>{const AC=window.AudioContext||window.webkitAudioContext;return AC?new AC():null;},()=>enabled.checked,t=>status.textContent=t);
+const p=player(()=>{const AC=window.AudioContext||window.webkitAudioContext;return AC?new AC():null;},()=>enabled.checked&&!globalThis.practiceAudio?.isMuted?.(),t=>status.textContent=t);
 enabled.addEventListener("change",()=>{if(enabled.checked)p.play("test");else{p.stop();status.textContent="Activity sounds off.";}});
 document.getElementById("audio-test-sound").addEventListener("click",()=>{enabled.checked=true;p.play("test");});
 document.addEventListener("visibilitychange",()=>{if(document.hidden)p.stop();});globalThis.skillSound=p;

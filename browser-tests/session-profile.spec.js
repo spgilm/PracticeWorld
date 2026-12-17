@@ -30,7 +30,7 @@ test("repeat learner cycles and report retained heap and DOM counters", async ({
     for (const label of ["Open communication tools", "Close communication tools", "Leave conversation",
       "Make a café snack", "Add Bread"]) values.push(await click(label));
     await expect(page.locator(".cafe-stack svg")).toHaveCount(1);
-    values.push(await click("Choose a scenario"));
+    values.push(await click("Home"));
     await expect(page.getByRole("button", { name: "Start playing", exact: true })).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     return values;

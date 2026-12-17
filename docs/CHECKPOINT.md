@@ -40,3 +40,10 @@ CI 49387814596 browser job 152003539361: 191 passed. PW_PROFILE at 390×844, red
 ## Maintenance pass 3
 
 Starting HEAD `6d6e846d9e076d7695641204f0c7dc3c5a224fc0`. CI 49388060536 passed 1,323 unit, 191 Chromium, 63 WebKit. CI 49388405338 rerun live job 152008118016 matched 67/67 exact assets after Render reported the starting revision live (dep-dcg5bnvavr4c73c858bg). Previous single-cycle profiles varied between runs; no comparative improvement claimed. Legacy/session extraction `f562a5ff1a5e3c1153870a0a37a7e447eb569a16` (CI 49389230363) adds two runtime files (69 expected assets). Repeated profiling and lifecycle tests `2c279d7489bebab1ab4633c7ba4c43767ec7e485` target 1,325 unit, 192 Chromium, preserved 63 WebKit. Final source and deployment evidence pending. No CSS declaration changes or new gameplay.
+
+## December 17 usability audit increment
+- Audit source: live desktop observation on 2026-12-17, baseline main 4e36516f047262686c92a0f8c02e4f3af93ab97f.
+- Corrected illustrated hover/scan contrast; separate staff training view; persistent Home, pause, communication, preferences and audio controls; wide-screen non-overlapping communication board; dedicated audio settings view retaining mounted activity/drafts; session-local master mute gates synthesis, recorded speech, activity cues and recreation tones without resetting individual settings.
+- Browser suite navigation setup updated for the deliberate Home label, staff entrance and dedicated settings; existing substantive assertions retained. Added six responsive viewport flows, mute cancellation, and settings draft/axe checks. Mobile viewport testing is emulation, not physical device or participant testing.
+- Source-verified baseline local unit run: 1,325 passing, zero failures/skips. Local browser executable could not launch (missing Chromium binary). Browser checks delegated to the repository's existing standard public GitHub Actions jobs; do not claim those results until observed. No manual deployment.
+- Avatar color options (skin, hair, eyes, clothing) now display swatches only, retain accessible names and a non-color selected checkmark; added regression coverage.

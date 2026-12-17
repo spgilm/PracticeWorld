@@ -11,8 +11,8 @@
 function installSharedAAC(){
  const nav=document.querySelector('nav[aria-label="Practice modes"]'),root=el("section",undefined,"shared-aac");
  root.id="shared-aac";root.hidden=true;root.setAttribute("aria-label","Shared communication tools");
- const toggle=button("Open communication tools",()=>{root.hidden=!root.hidden;toggle.setAttribute("aria-expanded",String(!root.hidden));if(!root.hidden){refreshSharedAAC();root.querySelector("h2").focus();}else{stopSpeech();toggle.focus();}});
- toggle.id="shared-aac-toggle";toggle.dataset.secondaryScan="true";toggle.setAttribute("aria-controls",root.id);toggle.setAttribute("aria-expanded","false");nav.append(toggle);nav.after(root);
+ const toggle=button("Open communication tools",()=>{closeAudioSettings(false);root.hidden=!root.hidden;toggle.setAttribute("aria-expanded",String(!root.hidden));if(!root.hidden){const prefs=document.getElementById("play-preferences");if(!prefs.hidden)document.getElementById("play-preferences-toggle").click();refreshSharedAAC();root.querySelector("h2").focus();}else{stopSpeech();toggle.focus();}});
+ toggle.id="shared-aac-toggle";toggle.dataset.explicitAudio="true";toggle.dataset.secondaryScan="true";toggle.setAttribute("aria-controls",root.id);toggle.setAttribute("aria-expanded","false");nav.append(toggle);nav.after(root);
 }
 /**
  * Close and clear the shared AAC DOM on session reset.

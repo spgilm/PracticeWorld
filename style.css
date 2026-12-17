@@ -1558,3 +1558,55 @@ nav[aria-label="Practice modes"] #shared-aac-toggle{background:#c7e9ff}nav[aria-
 .pet-play-scene>.recreation-art{margin:auto}.pet-held-item{font-size:2.5rem;line-height:1.3}
 .high-contrast-play .market-container,.high-contrast-play .market-wallet,.high-contrast-play .picnic-mat,.high-contrast-play .pet-play-scene{background:#fff;color:#000;border-color:#000;box-shadow:none}
 @media(max-width:600px){.market-object-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.market-object-grid .world-tile{min-height:94px;padding:5px}.market-play .cafe-play-welcome>.recreation-art{width:65px}.market-container{padding:8px}}
+
+
+/* Audit corrections: keep illustrated tile foreground/background paired in every state.
+   Preserve high-contrast overrides and use a separate, conspicuous scanning outline. */
+button.primary.world-tile:hover,button.world-tile.scan-target,button.world-tile.audio-scan-target,
+button.world-aac-tile.scan-target,button.world-aac-tile.audio-scan-target,
+button.world-answer.scan-target,button.world-answer.audio-scan-target{
+ background:#19477d;color:#fff;border-color:#19477d;
+}
+button:is(.world-tile,.world-aac-tile,.world-answer).scan-target,
+button:is(.world-tile,.world-aac-tile,.world-answer).audio-scan-target{
+ outline:4px solid #a14300;outline-offset:3px;
+}
+.high-contrast-play button:is(.world-tile,.world-aac-tile,.world-answer):is(.scan-target,.audio-scan-target){
+ outline:4px solid #1145b8;outline-offset:3px;
+}
+/* Persistent participant controls: keep the activity and communication tools reachable. */
+html{scroll-padding-top:90px}
+nav[aria-label="Practice modes"]{position:sticky;top:0;z-index:20;background:#f1f2ff;padding:6px;border-radius:16px;grid-template-columns:repeat(6,minmax(0,1fr))}
+nav[aria-label="Practice modes"] #sound-toggle[aria-pressed="true"]{background:#19477d;color:#fff}
+#screen[hidden],#play-audio-tools[hidden],#audio-settings-page[hidden]{display:none}
+#close-audio-settings{margin-bottom:12px}
+.staff-entry{margin-top:18px}
+#play-audio-tools .actions{margin:6px 0}
+@media(max-width:700px){
+ html{scroll-padding-top:156px}
+ nav[aria-label="Practice modes"]{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding:4px}
+ nav[aria-label="Practice modes"] button{min-height:48px;padding:5px 3px;font-size:.83em}
+}
+@media(max-width:360px){html{scroll-padding-top:184px}}
+@media(max-height:500px){nav[aria-label="Practice modes"]{position:static}html{scroll-padding-top:8px}}
+/* Optional communication board occupies its own column on wide screens, never overlays gameplay. */
+@media(min-width:1200px) and (min-height:600px){
+ main:has(#shared-aac:not([hidden])){max-width:1440px;display:grid;grid-template-columns:minmax(0,1fr) minmax(350px,400px);gap:12px;align-items:start}
+ main:has(#shared-aac:not([hidden]))>.hero,main:has(#shared-aac:not([hidden]))>nav,main:has(#shared-aac:not([hidden]))>#play-preferences{grid-column:1/-1}
+ main:has(#shared-aac:not([hidden]))>#shared-aac{grid-column:2;grid-row:3/span 4;position:sticky;top:82px;max-height:calc(100dvh - 95px);overflow:auto;margin:0}
+ main:has(#shared-aac:not([hidden]))>#screen{grid-column:1;grid-row:3}
+ main:has(#shared-aac:not([hidden]))>#announcement{grid-column:1;grid-row:4}
+ main:has(#shared-aac:not([hidden]))>#play-audio-tools{grid-column:1;grid-row:5}
+ main:has(#shared-aac:not([hidden])) .world-aac-board{grid-template-columns:repeat(2,minmax(0,1fr))}
+ main:has(#shared-aac:not([hidden])) .world-aac-categories{flex-wrap:wrap}
+ main:has(#shared-aac:not([hidden])) .world-aac-custom{flex-wrap:wrap}
+}
+
+#play-audio-tools button[aria-pressed="true"]{background:#19477d;color:#fff}
+
+/* Color-only avatar options: retain names for assistive technology and a visible non-color selection cue. */
+.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.avatar-swatch-grid{grid-template-columns:repeat(auto-fit,minmax(65px,1fr))}
+.avatar-option-grid .avatar-swatch-option{background:#fff;color:#173452;position:relative;min-height:66px;border:2px solid #a4b5ce;box-shadow:none}
+.avatar-swatch-option .avatar-color-swatch{width:46px;height:46px}
+.avatar-swatch-option[aria-pressed="true"]::after{content:"✓";position:absolute;right:2px;bottom:2px;background:#19477d;color:#fff;border-radius:50%;width:22px;height:22px;display:grid;place-items:center;font-size:16px}

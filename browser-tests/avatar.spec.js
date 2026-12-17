@@ -29,3 +29,17 @@ test("avatar editor respects narrow screen and pause does not apply draft",async
  await expect(page.locator(".avatar-editor-preview svg[data-character=Player]")).toHaveAttribute("data-appearance-eyes","green");
  await page.getByRole("button",{name:"Cancel changes",exact:true}).click();await expect(page.locator(".avatar-home-entry svg")).toHaveAttribute("data-appearance-eyes","brown");
 });
+
+test("color options use unlabeled visual swatches while retaining accessible names and selection",async({page})=>{
+ await page.setViewportSize({width:390,height:844});await page.goto(url);
+ await page.getByRole("button",{name:"Customize my avatar",exact:true}).click();
+ for(const [category,name] of [["Skin tone","Deep brown"],["Hair color","Purple"],["Eye color","Green"],["Clothing color","Blue"]]){
+  await page.getByRole("button",{name:category,exact:true}).click();
+  const swatch=page.getByRole("button",{name,exact:true});
+  await expect(swatch).toHaveText("");await expect(swatch.locator(".avatar-color-swatch")).toBeVisible();
+  await swatch.click();await expect(swatch).toHaveAttribute("aria-pressed","true");
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+ }
+ await page.getByRole("button",{name:"Use this avatar",exact:true}).click();
+ await expect(page.locator(".avatar-home-entry svg")).toHaveAttribute("data-appearance-hair","purple");
+});

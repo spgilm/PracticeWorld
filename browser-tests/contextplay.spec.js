@@ -1,5 +1,5 @@
 const {test,expect}=require("@playwright/test"),AxeBuilder=require("@axe-core/playwright").default;const url="http://127.0.0.1:8000/";
-async function start(page,staff=false){await page.goto(url);await page.getByRole("button",{name:staff?"Explore the staff residence":"Explore the student town"}).click();await page.getByRole("button",{name:"Explore on foot"}).click();await page.getByLabel("Reduce motion").check();}
+async function start(page,staff=false){await page.goto(url);if(staff)await page.getByRole("button",{name:"Staff training",exact:true}).click();await page.getByRole("button",{name:staff?"Explore the staff residence":"Explore the student town"}).click();await page.getByRole("button",{name:"Explore on foot"}).click();await page.getByLabel("Reduce motion").check();}
 async function go(page,name){await page.getByRole("button",{name:"Go to "+name,exact:true}).click();}
 async function approach(page,name){await page.getByRole("button",{name:"Approach "+name,exact:true}).last().click();}
 async function listen(page,name){await page.getByRole("button",{name:"Move closer to "+name}).click();await page.getByRole("button",{name:"Listen to "+name,exact:true}).click();}
