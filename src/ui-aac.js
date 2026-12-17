@@ -29,12 +29,13 @@ function resetSharedAAC(){sharedAACGroup="quick";sharedAACCustomDraft="";const r
 function refreshSharedAAC(){
  const root=document.getElementById("shared-aac");root.replaceChildren();const h=el("h2","Communication tools");h.tabIndex=-1;root.append(h);
  const msg=el("p",sharedDraft.join(" ")||"Your message is empty.","world-message");msg.setAttribute("aria-live","polite");root.append(el("h3","My message"),msg);
- const sync=()=>{msg.textContent=sharedDraft.join(" ")||"Your message is empty.";};
+ const feedback=el("p",undefined,"world-aac-feedback");feedback.setAttribute("role","status");root.append(feedback);
+ const sync=()=>{msg.textContent=sharedDraft.join(" ")||"Your message is empty.";feedback.textContent="";};
  const close=()=>{stopSpeech();root.hidden=true;const toggle=document.getElementById("shared-aac-toggle");toggle.setAttribute("aria-expanded","false");toggle.focus();};
  const actions=el("div",undefined,"world-aac-actions");actions.setAttribute("role","group");actions.setAttribute("aria-label","Message actions");
- const speak=button("Speak shared message",()=>practiceAudio.readText(sharedDraft.join(" ")),"world-say");speak.dataset.explicitAudio="true";
- actions.append(speak,button("Request a break",()=>{close();document.getElementById("pause").click();}),button("Undo shared word",()=>{stopSpeech();sharedDraft=sharedDraft.slice(0,-1);sync();}),button("Clear shared message",()=>{stopSpeech();sharedDraft=[];sync();}));
- for(const b of actions.children)b.dataset.scanSecondary="true";
+ const action=(label,name,fn,cls)=>{const b=button(label,fn,cls);b.setAttribute("aria-label",name);b.dataset.scanSecondary="true";return b;};
+ const speak=action("Speak","Speak shared message",()=>practiceAudio.readText(sharedDraft.join(" ")),"world-say");speak.dataset.explicitAudio="true";
+ actions.append(speak,action("Break","Request a break",()=>{close();document.getElementById("pause").click();}),action("Undo","Undo shared word",()=>{stopSpeech();sharedDraft=sharedDraft.slice(0,-1);sync();}),action("Clear","Clear shared message",()=>{stopSpeech();sharedDraft=[];sync();}));
  root.append(actions);
  const board=el("div",undefined,"board world-aac-board");
  const categories=el("div",undefined,"world-aac-categories");categories.setAttribute("role","group");categories.setAttribute("aria-label","Word categories");
@@ -42,7 +43,10 @@ function refreshSharedAAC(){
  function draw(){
   board.replaceChildren();const entries=sharedAACGroup==="quick"?[...quick.map(w=>all.find(([word])=>word===w)).filter(Boolean),...A.board("custom",personalWords)]:A.board(sharedAACGroup,personalWords);
   for(const [i,[word,symbol]] of entries.entries()){
-   const b=button(word,()=>{if(sharedDraft.length<24){sharedDraft=[...sharedDraft,word];sync();}else announce("Message full. Undo a word or clear the message to add more.");},"world-aac-tile tone-"+["sky","sun","mint","lilac","rose"][i%5]);
+   const b=button(word,()=>{if(sharedDraft.length<24){sharedDraft=[...sharedDraft,word];sync();}else{
+    feedback.textContent="Message full. Undo a word or clear the message to add more.";
+    if(!isPracticePaused())practiceAudio.readStatus(feedback.textContent);
+   }},"world-aac-tile tone-"+["sky","sun","mint","lilac","rose"][i%5]);
    const kind=worldAACSticker(word);if(kind)b.prepend(worldSticker(kind));else{const icon=el("span",symbol,"world-aac-symbol");icon.setAttribute("aria-hidden","true");b.prepend(icon);}b.dataset.scan="true";b.dataset.word=word;board.append(b);
   }
   for(const b of categories.querySelectorAll("button"))b.setAttribute("aria-pressed",String(b.dataset.group===sharedAACGroup));

@@ -10,6 +10,16 @@ async function screenshot(page,name){
  const encoded=(await page.screenshot({type:"jpeg",quality:65})).toString("base64");
  for(let i=0;i<encoded.length;i+=10000)console.log("PW_PARTICIPANT_IMAGE "+name+" "+(i/10000)+" "+encoded.slice(i,i+10000));
 }
+async function unbrokenWords(locator){
+ const broken=await locator.evaluateAll(nodes=>nodes.flatMap(root=>{
+  const result=[],walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let node;
+  while((node=walker.nextNode())){for(const word of node.data.matchAll(/\S+/g)){
+   const range=document.createRange();range.setStart(node,word.index);range.setEnd(node,word.index+word[0].length);
+   if(range.getClientRects().length>1)result.push(word[0]);
+  }}
+  return result;
+ }));expect(broken).toEqual([]);
+}
 async function geometry(locator){
  const boxes=await locator.evaluateAll(nodes=>nodes.map(n=>{const b=n.getBoundingClientRect();return {width:b.width,height:b.height,scroll:n.scrollWidth,client:n.clientWidth};}));
  for(const b of boxes){expect(b.width).toBeGreaterThanOrEqual(48);expect(b.height).toBeGreaterThanOrEqual(48);expect(b.scroll).toBeLessThanOrEqual(b.client+1);}
@@ -22,24 +32,24 @@ for(const width of [320,390,430,768,1024,1440]){
   await aac.getByRole("button",{name:"help",exact:true}).click();
   expect(await actions.evaluate(n=>n.nextElementSibling.matches(".world-aac-categories"))).toBe(true);
   expect(await actions.evaluate(n=>n.getBoundingClientRect().bottom)).toBeLessThan(await board.evaluate(n=>n.getBoundingClientRect().top));
-  expect(await fit(page)).toBe(true);await geometry(actions.getByRole("button"));
+  expect(await fit(page)).toBe(true);await geometry(actions.getByRole("button"));await unbrokenWords(actions.getByRole("button"));
   if([390,1440].includes(width)&&browserName==="chromium"){
    await aac.getByRole("heading",{name:"Communication tools",exact:true}).evaluate(n=>n.scrollIntoView({block:"start"}));await screenshot(page,"aac-"+width);
   }
   await aac.getByRole("button",{name:"All",exact:true}).click();await expect(board.getByRole("button")).toHaveCount(24);
-  await page.getByLabel("Larger text").check();expect(await fit(page)).toBe(true);await geometry(actions.getByRole("button"));
+  await page.getByLabel("Larger text").check();expect(await fit(page)).toBe(true);await geometry(actions.getByRole("button"));await unbrokenWords(actions.getByRole("button"));
   await click(page,"Close communication tools");await expect(page.locator("#shared-aac-toggle")).toBeFocused();
   await page.getByLabel("Larger text").uncheck();
   await page.getByText("Use your own words (optional)",{exact:true}).click();
   await page.getByLabel("Your own reply",{exact:true}).fill("I would like to look first.");
   await click(page,"Send reply");await expect(page.getByLabel("Your own reply")).toHaveValue("I would like to look first.");
   await expect(page.locator(".learner-reply-feedback")).toContainText("Your words are still here");
-  expect(await fit(page)).toBe(true);await geometry(page.locator(".learner-reply-actions button"));
+  expect(await fit(page)).toBe(true);await geometry(page.locator(".learner-reply-actions button"));await unbrokenWords(page.locator(".world-conversation .world-support button"));
   if([390,1440].includes(width)&&browserName==="chromium"){
    await page.locator(".learner-own-reply").evaluate(n=>n.scrollIntoView({block:"start"}));await screenshot(page,"own-reply-"+width);
   }
   if(width===390||width===1440)expect((await new AxeBuilder({page}).withTags(["wcag2a","wcag2aa","wcag21a","wcag21aa"]).analyze()).violations).toEqual([]);
-  await page.getByLabel("Larger text").check();expect(await fit(page)).toBe(true);await geometry(page.locator(".learner-reply-actions button"));
+  await page.getByLabel("Larger text").check();expect(await fit(page)).toBe(true);await geometry(page.locator(".learner-reply-actions button"));await unbrokenWords(page.locator(".world-conversation .world-support button"));
  });
 }
 test("AAC category, unsaved custom word and composed message survive settings and breaks but not Home",async({page})=>{
@@ -63,11 +73,11 @@ test("manual AAC scanning starts with words, reaches actions and gives actionabl
  await begin(page);await talk(page);const aac=page.locator("#shared-aac"),next=aac.getByRole("button",{name:"Next board control",exact:true}),activate=aac.getByRole("button",{name:"Activate selected control",exact:true});
  await next.click();await expect(aac.locator(".scan-target")).toHaveAccessibleName("water");await activate.click();
  for(let i=0;i<23;i++)await activate.click();await activate.click();
- await expect(page.locator("#announcement")).toContainText("Message full");
+ await expect(aac.locator(".world-aac-feedback")).toContainText("Message full");
  await expect(aac.locator(".world-message")).toHaveText(Array(24).fill("water").join(" "));
  for(let i=0;i<10;i++)await next.click();
  await expect(aac.locator(".scan-target")).toHaveAccessibleName("Undo shared word");
- await activate.click();await expect(aac.locator(".world-message")).toHaveText(Array(23).fill("water").join(" "));
+ await activate.click();await expect(aac.locator(".world-message")).toHaveText(Array(23).fill("water").join(" "));await expect(aac.locator(".world-aac-feedback")).toHaveText("");
  await next.click();await expect(aac.locator(".scan-target")).toHaveAccessibleName("Clear shared message");await activate.click();
  await expect(aac.locator(".world-message")).toHaveText("Your message is empty.");
 });

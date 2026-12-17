@@ -48,7 +48,10 @@ function renderLearnerChat(){
   const send=button("Send reply",()=>{
    const clean=v=>v.trim().toLowerCase().replace(/[’]/g,"'").replace(/[.!?,]+$/g,"");
    const i=n.choices.findIndex(c=>clean(c[0])===clean(input.value));
-   if(i>=0)reply(i);else feedback.textContent="Your words are still here. You can speak them, edit them, or choose a suggested reply.";
+   if(i>=0)reply(i);else{
+    feedback.textContent="Your words are still here. You can speak them, edit them, or choose a suggested reply.";
+    practiceAudio.readStatus(feedback.textContent);
+   }
   });
   const speak=button("Speak my reply",()=>practiceAudio.readText(input.value));speak.dataset.explicitAudio="true";
   const clear=button("Clear my reply",()=>{stopSpeech();input.value="";learnerReplyDraft="";feedback.textContent="";sync();input.focus();});
