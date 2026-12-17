@@ -18,6 +18,7 @@ let grocery=null,customWords=[]; const K=globalThis.workplaceKit; let W=K.world(
 /**
  * Build voluntary two-switch scanning controls for a single rendered board.
  * The root owns selection via its CSS marker; no persistent scan index is needed.
+ * Optional secondary controls follow primary word/choice tiles, independent of visual layout.
  * @param {HTMLElement} root - Current board container.
  * @param {boolean} announceMissing - Preserve each screen's empty-activation policy.
  * @returns {HTMLButtonElement[]} Native navigation and activation buttons.
@@ -25,7 +26,7 @@ let grocery=null,customWords=[]; const K=globalThis.workplaceKit; let W=K.world(
 function manualScanControls(root, announceMissing = true) {
   return [
     button("Next board control", () => {
-      const controls = [...root.querySelectorAll("[data-scan]")].filter(b => !b.disabled);
+      const controls = [...root.querySelectorAll("[data-scan]"), ...root.querySelectorAll("[data-scan-secondary]")].filter(b => !b.disabled);
       const previous = root.querySelector(".scan-target");
       previous?.classList.remove("scan-target");
       const next = practiceUI.nextControl(controls, previous);

@@ -17,6 +17,7 @@ function resetPracticeSession(){
   avatarDraft=null;
   avatarPaused=false;
   learnerChat=null;
+  resetLearnerReply();
   learnerPaused=false;
   guidedReturn=false;
   townWalk=downtown.start();
@@ -74,7 +75,7 @@ function pausePracticeSession(){
     case "market-play": marketGame=marketPlay.transition(marketGame,{type:"pause"});break;
     case "cafe-play": cafeGame=cafePlay.transition(cafeGame,{type:"pause"});break;
     case "avatar": avatarPaused=true;break;
-    case "learner-chat": learnerChat=learnerDialogue.transition(learnerChat,{type:"pause"});break;
+    case "learner-chat": stopSpeech();learnerChat=learnerDialogue.transition(learnerChat,{type:"pause"});break;
     case "learner-hub": learnerPaused=true;break;
     case "downtown": townWalk=downtown.transition(townWalk,{type:"pause"});break;
     case "center": centerPaused=true;break;

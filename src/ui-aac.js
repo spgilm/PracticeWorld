@@ -4,6 +4,9 @@
  */
 "use strict";
 
+// Visit-local UI state, never written to storage or transmitted.
+let sharedAACGroup="quick",sharedAACCustomDraft="";
+
 /**
  * Install the persistent optional AAC panel beside the navigation.
  * @returns {void} Creates DOM and binds a native toggle; call once during shell startup.
@@ -18,7 +21,7 @@ function installSharedAAC(){
  * Close and clear the shared AAC DOM on session reset.
  * @returns {void} Hides panel and resets toggle expanded state.
  */
-function resetSharedAAC(){const root=document.getElementById("shared-aac");if(root){root.hidden=true;root.replaceChildren();document.getElementById("shared-aac-toggle").setAttribute("aria-expanded","false");}}
+function resetSharedAAC(){sharedAACGroup="quick";sharedAACCustomDraft="";const root=document.getElementById("shared-aac");if(root){root.hidden=true;root.replaceChildren();document.getElementById("shared-aac-toggle").setAttribute("aria-expanded","false");}}
 /**
  * Render the communication board using the current transient draft and vocabulary.
  * @returns {void} Rebuilds board and binds composition, local speech, break and close actions; does not persist messages.
@@ -26,16 +29,43 @@ function resetSharedAAC(){const root=document.getElementById("shared-aac");if(ro
 function refreshSharedAAC(){
  const root=document.getElementById("shared-aac");root.replaceChildren();const h=el("h2","Communication tools");h.tabIndex=-1;root.append(h);
  const msg=el("p",sharedDraft.join(" ")||"Your message is empty.","world-message");msg.setAttribute("aria-live","polite");root.append(el("h3","My message"),msg);
- const board=el("div",undefined,"board world-aac-board");
  const sync=()=>{msg.textContent=sharedDraft.join(" ")||"Your message is empty.";};
- const categories=el("div",undefined,"world-aac-categories");let group="quick";
+ const close=()=>{stopSpeech();root.hidden=true;const toggle=document.getElementById("shared-aac-toggle");toggle.setAttribute("aria-expanded","false");toggle.focus();};
+ const actions=el("div",undefined,"world-aac-actions");actions.setAttribute("role","group");actions.setAttribute("aria-label","Message actions");
+ const speak=button("Speak shared message",()=>practiceAudio.readText(sharedDraft.join(" ")),"world-say");speak.dataset.explicitAudio="true";
+ actions.append(speak,button("Request a break",()=>{close();document.getElementById("pause").click();}),button("Undo shared word",()=>{stopSpeech();sharedDraft=sharedDraft.slice(0,-1);sync();}),button("Clear shared message",()=>{stopSpeech();sharedDraft=[];sync();}));
+ for(const b of actions.children)b.dataset.scanSecondary="true";
+ root.append(actions);
+ const board=el("div",undefined,"board world-aac-board");
+ const categories=el("div",undefined,"world-aac-categories");categories.setAttribute("role","group");categories.setAttribute("aria-label","Word categories");
  const all=A.board("all",personalWords),quick=["water","a break","help","yes","no","more time","stop","thank you"];
  function draw(){
-  board.replaceChildren();const entries=group==="quick"?[...quick.map(w=>all.find(([word])=>word===w)).filter(Boolean),...A.board("custom",personalWords)]:A.board(group,personalWords);
-  for(const [i,[word,symbol]] of entries.entries()){const b=button(word,()=>{if(sharedDraft.length<24){sharedDraft=[...sharedDraft,word];sync();}},"world-aac-tile tone-"+["sky","sun","mint","lilac","rose"][i%5]);const kind=worldAACSticker(word);if(kind)b.prepend(worldSticker(kind));else{const icon=el("span",symbol,"world-aac-symbol");icon.setAttribute("aria-hidden","true");b.prepend(icon);}b.dataset.scan="true";board.append(b);}
-  for(const b of categories.querySelectorAll("button"))b.setAttribute("aria-pressed",String(b.dataset.group===group));
+  board.replaceChildren();const entries=sharedAACGroup==="quick"?[...quick.map(w=>all.find(([word])=>word===w)).filter(Boolean),...A.board("custom",personalWords)]:A.board(sharedAACGroup,personalWords);
+  for(const [i,[word,symbol]] of entries.entries()){
+   const b=button(word,()=>{if(sharedDraft.length<24){sharedDraft=[...sharedDraft,word];sync();}else announce("Message full. Undo a word or clear the message to add more.");},"world-aac-tile tone-"+["sky","sun","mint","lilac","rose"][i%5]);
+   const kind=worldAACSticker(word);if(kind)b.prepend(worldSticker(kind));else{const icon=el("span",symbol,"world-aac-symbol");icon.setAttribute("aria-hidden","true");b.prepend(icon);}b.dataset.scan="true";b.dataset.word=word;board.append(b);
+  }
+  for(const b of categories.querySelectorAll("button"))b.setAttribute("aria-pressed",String(b.dataset.group===sharedAACGroup));
  }
- for(const [id,label] of [["quick","Quick words"],["all","All"],["core","Core"],["support","Needs"],["repair","Clarify"],["custom","My words"]]){const b=button(label,()=>{group=id;draw();});b.dataset.group=id;categories.append(b);}root.append(categories,board);draw();
- const input=el("input");input.maxLength=40;input.setAttribute("aria-label","Shared custom word");
- const custom=el("div",undefined,"world-aac-custom");custom.append(input,button("Add shared word",()=>{try{personalWords=A.addCustom(personalWords,input.value);refreshSharedAAC();root.querySelector("h2").focus();}catch{announce("Choose a new word up to 40 characters.");}}));const actions=el("div",undefined,"world-aac-actions");actions.append(button("Undo shared word",()=>{sharedDraft=sharedDraft.slice(0,-1);sync();}),button("Clear shared message",()=>{sharedDraft=[];sync();}),button("Speak shared message",()=>practiceAudio.readText(sharedDraft.join(" "))),button("Request a break",()=>document.getElementById("pause").click()));actions.children[2].classList.add("world-say");root.append(actions,custom,...manualScanControls(root),button("Close communication tools",()=>{stopSpeech();root.hidden=true;const toggle=document.getElementById("shared-aac-toggle");toggle.setAttribute("aria-expanded","false");toggle.focus();}));
+ for(const [id,label] of [["quick","Quick words"],["all","All"],["core","Core"],["support","Needs"],["repair","Clarify"],["custom","My words"]]){
+  const b=button(label,()=>{sharedAACGroup=id;draw();});b.dataset.group=id;b.dataset.scanSecondary="true";categories.append(b);
+ }
+ root.append(categories,board);draw();
+ const input=el("input");input.id="shared-custom-word";input.maxLength=40;input.setAttribute("aria-label","Shared custom word");input.value=sharedAACCustomDraft;
+ input.addEventListener("input",()=>{sharedAACCustomDraft=input.value;});
+ const label=el("label","Shared custom word");label.htmlFor=input.id;
+ const custom=el("div",undefined,"world-aac-custom");
+ const add=button("Add shared word",()=>{
+  try{
+   personalWords=A.addCustom(personalWords,input.value);
+   const word=personalWords.at(-1);sharedAACCustomDraft="";
+   if(!["all","quick","custom"].includes(sharedAACGroup))sharedAACGroup="custom";
+   refreshSharedAAC();
+   [...root.querySelectorAll(".world-aac-tile")].find(b=>b.dataset.word===word)?.focus();
+  }catch{announce("Choose a new word up to 40 characters.");}
+ });
+ add.dataset.scanSecondary="true";
+ custom.append(label,input,add);
+ const done=button("Close communication tools",close);done.dataset.scanSecondary="true";
+ root.append(custom,...manualScanControls(root),done);
 }
