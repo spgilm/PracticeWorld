@@ -37,6 +37,11 @@ for(const width of [320,390,430,768,1024,1440]){
   await expect(page.getByRole("heading",{name:"Audio settings",exact:true})).toBeFocused();
   await expect(page.getByLabel("Activity sounds",{exact:true})).toBeVisible();
   await expect(page.getByLabel("Read focused controls",{exact:true})).toBeVisible();
+  const checkGeometry=await page.locator('#audio-tools input[type="checkbox"]').evaluateAll(inputs=>inputs.map(input=>{
+   const label=input.closest("label").getBoundingClientRect(),box=input.getBoundingClientRect();
+   return {labelHeight:label.height,width:box.width,height:box.height,offset:Math.abs((box.top+box.height/2)-(label.top+label.height/2))};
+  }));
+  for(const item of checkGeometry){expect(item.labelHeight).toBeGreaterThanOrEqual(48);expect(item.width).toBeGreaterThanOrEqual(24);expect(item.height).toBeGreaterThanOrEqual(24);expect(item.offset).toBeLessThanOrEqual(2);}
   await expect(page.locator("#audio-diagnostics")).not.toHaveAttribute("open");
   await expect(page.getByText("Your own words need an installed local voice. The system voice may process game dialogue online.",{exact:true})).toBeVisible();
   if([390,1440].includes(width))await screenshot(page,"settings-"+width);
