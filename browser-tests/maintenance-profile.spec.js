@@ -24,7 +24,7 @@ test("record representative learner, AAC and snack redraw samples without timing
   await act("Visit the café", "conversation entry");
   await act("I'd like a sandwich, please.", "conversation reply");
   await expect(page.locator(".learner-speech .reply")).toHaveText("A sandwich. Would you like a drink with that?");
-  await act("Open communication tools", "AAC open");
+  await act("Talk: communication tools", "AAC open");
   await expect(page.locator("#shared-aac")).toBeVisible();
   await act("Close communication tools", "AAC close");
   await act("Leave conversation", "return to learner hub");

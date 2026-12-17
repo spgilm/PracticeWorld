@@ -30,7 +30,7 @@ for(const width of [320,390,430,768,1024,1440]){
   if([390,1440].includes(width))await screenshot(page,"selected-"+width);
   await click(page,"Visit the café");
   await click(page,"What food do you have?");
-  await click(page,"Open communication tools");
+  await click(page,"Talk: communication tools");
   await expect(page.locator("#shared-aac")).toBeVisible();expect(await fit(page)).toBe(true);
   await page.locator("#shared-aac").getByRole("button",{name:"help",exact:true}).click();
   await expect(page.locator(".world-message")).toHaveText("help");
@@ -43,7 +43,7 @@ for(const width of [320,390,430,768,1024,1440]){
   if([390,1440].includes(width))await screenshot(page,"settings-"+width);
   await click(page,"Back to activity");
   await expect(page.locator(".learner-speech .reply")).toHaveText("We have sandwiches and fruit. What would you like?");
-  await click(page,"Open communication tools");await expect(page.locator(".world-message")).toHaveText("help");await click(page,"Close communication tools");
+  await click(page,"Talk: communication tools");await expect(page.locator(".world-message")).toHaveText("help");await click(page,"Close communication tools");
   await page.getByLabel("Larger text").check();expect(await fit(page)).toBe(true);
   await click(page,"Home");await click(page,"Staff training");await expect(page.getByRole("heading",{name:"Staff training",exact:true})).toBeVisible();
   await expect(page.getByRole("button",{name:"Explore the staff residence",exact:true})).toBeVisible();
@@ -66,7 +66,7 @@ test("master mute prevents speech and activity cues, including after navigation;
  await click(page,"Visit the café");await click(page,"Hear Morgan");
  expect(await page.evaluate(()=>practiceAudio.readText("Fictional private message"))).toBe(false);
  expect(await page.evaluate(()=>skillSound.play("pick"))).toBe(false);
- await click(page,"Audio settings");await click(page,"Test recorded voice");
+ await click(page,"Audio settings");await page.getByText("Voice tests and technical details",{exact:true}).click();await click(page,"Test recorded voice");
  expect(await page.evaluate(()=>({speech:window.spoken.length,recorded:window.recordings}))).toEqual(muted);
  await click(page,"Back to activity");await click(page,"Unmute sound");await click(page,"Hear Morgan");
  expect(await page.evaluate(()=>window.spoken.length+window.recordings)).toBeGreaterThan(muted.speech+muted.recorded);

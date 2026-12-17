@@ -1610,3 +1610,32 @@ nav[aria-label="Practice modes"] #sound-toggle[aria-pressed="true"]{background:#
 .avatar-option-grid .avatar-swatch-option{background:#fff;color:#173452;position:relative;min-height:66px;border:2px solid #a4b5ce;box-shadow:none}
 .avatar-swatch-option .avatar-color-swatch{width:46px;height:46px}
 .avatar-swatch-option[aria-pressed="true"]::after{content:"✓";position:absolute;right:2px;bottom:2px;background:#19477d;color:#fff;border-radius:50%;width:22px;height:22px;display:grid;place-items:center;font-size:16px}
+
+/* Compact navigation preserves readable words and 48px touch targets. */
+nav[aria-label="Practice modes"] button{
+ overflow-wrap:normal;word-break:normal;hyphens:none;
+}
+@media(max-width:700px){
+ header{min-height:0;padding:6px 10px;gap:8px;flex-wrap:nowrap}
+ header .world-brand{flex:1 1 auto}
+ header .brand{font-size:clamp(1.3rem,5.2vw,1.7rem)}
+ header .world-mode-label{display:none}
+ header label{flex:none;padding:5px 8px;font-size:.9em}
+ .world-demo{gap:6px;padding:6px 8px}
+ .world-demo>span{display:none}
+ .world-demo h1{font-size:.95em}
+ .world-demo p{font-size:.72em}
+ .world-demo .audio-start{flex:none;max-width:45%;padding:7px 9px;font-size:.8em}
+ nav[aria-label="Practice modes"] button{line-height:1.15}
+}
+@media(max-width:400px){
+ body.large nav[aria-label="Practice modes"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+ html:has(body.large){scroll-padding-top:184px}
+}
+.audio-tools h3{margin:12px 0 6px}
+.audio-tools details{margin:12px 0}
+.audio-tools summary{font-weight:700;cursor:pointer;min-height:48px;padding:10px 6px}
+.settings-scan{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+.settings-scan button{flex:1 1 190px}
+
+@media(max-height:500px){html:has(body.large){scroll-padding-top:8px}}

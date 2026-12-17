@@ -47,3 +47,10 @@ Starting HEAD `6d6e846d9e076d7695641204f0c7dc3c5a224fc0`. CI 49388060536 passed 
 - Browser suite navigation setup updated for the deliberate Home label, staff entrance and dedicated settings; existing substantive assertions retained. Added six responsive viewport flows, mute cancellation, and settings draft/axe checks. Mobile viewport testing is emulation, not physical device or participant testing.
 - Source-verified baseline local unit run: 1,325 passing, zero failures/skips. Local browser executable could not launch (missing Chromium binary). Browser checks delegated to the repository's existing standard public GitHub Actions jobs; do not claim those results until observed. No manual deployment.
 - Avatar color options (skin, hair, eyes, clothing) now display swatches only, retain neutral numbered accessible identifiers (no descriptive color names in speech or live announcements) and a non-color selected checkmark; added regression coverage.
+
+## Responsive and settings refinement
+- Base: commit 83b3b818a91bd97833cf51ec14664bec430831de on audit/participant-first-2026-12-17.
+- Reduced mobile header and welcome banner height. Navigation keeps six controls available, uses shorter visible Talk and Play settings labels, preserves touch target size, wraps between words and adjusts to two columns with larger text on narrow screens.
+- Audio settings put common choices and the local/private speech disclosure first. Voice tests and the full original technical/privacy explanations remain available in an optional native disclosure. Spoken scanning includes the disclosure.
+- Neutral numbered avatar swatches are retained; new browser checks cover focused narration, screen reading, selected feedback, scanning, mobile/desktop geometry and the settings disclosure. No color descriptors are added to the visible options or audio output.
+- Local pre-CI verification: 1,325 unit tests passed with no failures or skips; JavaScript syntax checks and the reproducible 69-asset build passed. CI browser and WebKit results and visual inspection are pending. No production deployment.

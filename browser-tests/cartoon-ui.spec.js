@@ -13,7 +13,7 @@ test("illustrated home and learner cards retain native names and actions",async(
 });
 test("picture communication starts with eight words and retains all categories and draft",async({page})=>{
  await page.goto(url);
- await page.getByRole("button",{name:"Open communication tools",exact:true}).click();
+ await page.getByRole("button",{name:"Talk: communication tools",exact:true}).click();
  const aac=page.locator("#shared-aac"),board=aac.locator(".world-aac-board");
  await expect(board.getByRole("button")).toHaveCount(8);
  await expect(board.locator("svg")).toHaveCount(8);
@@ -35,7 +35,7 @@ test("illustrated learner and AAC layouts remain within a narrow viewport",async
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
  await page.getByRole("button",{name:"Visit the café",exact:true}).click();
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
- await page.getByRole("button",{name:"Open communication tools",exact:true}).click();
+ await page.getByRole("button",{name:"Talk: communication tools",exact:true}).click();
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
  expect(await page.locator(".world-aac-tile").first().evaluate(n=>n.getBoundingClientRect().height)).toBeGreaterThanOrEqual(48);
 });

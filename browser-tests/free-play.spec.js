@@ -13,7 +13,7 @@ test("snack play supports pause, AAC, keyboard and reduced motion on mobile",asy
  const bread=page.getByRole("button",{name:"Add Bread",exact:true});await bread.focus();await page.keyboard.press("Enter");await expect(bread).toBeFocused();
  expect(await page.locator(".cafe-stack svg").evaluate(n=>n.getAnimations().length)).toBe(0);expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
  await page.getByRole("button",{name:"Take a break",exact:true}).click();await expect(bread).toHaveCount(0);await page.getByRole("button",{name:"Keep playing",exact:true}).click();await expect(page.locator(".cafe-stack svg")).toHaveCount(1);
- await page.getByRole("button",{name:"Open communication tools",exact:true}).click();await expect(page.locator("#shared-aac")).toBeVisible();await page.getByRole("button",{name:"Close communication tools",exact:true}).click();await expect(page.locator(".cafe-stack svg")).toHaveCount(1);
+ await page.getByRole("button",{name:"Talk: communication tools",exact:true}).click();await expect(page.locator("#shared-aac")).toBeVisible();await page.getByRole("button",{name:"Close communication tools",exact:true}).click();await expect(page.locator(".cafe-stack svg")).toHaveCount(1);
 });
 test("garden pots themselves plant, grow and harvest",async({page})=>{
  await page.goto(url);await page.getByRole("button",{name:"Grow a garden",exact:true}).click();const pots=page.locator(".garden-pot-grid");
