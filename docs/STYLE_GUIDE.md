@@ -23,7 +23,7 @@ The runtime uses one stylesheet, style.css. Sections are listed in their exact c
 - 19 · Subtle conversational gesture; motion is visual feedback, not inferred emotion.
 - 20 · Explicit recorded playback is visible beside the platform speech option.
 - 21 · Leisure scenes: static, high contrast, responsive; no mandatory animation.
-- 22 · Connected town, quiet visual play and keyboard-accessible creative spaces.
+- 22 · Connected town, quiet visual play and keyboard-accessible creative spaces; also sizes and dims the backdrop for the Communication tools and Play preferences `<dialog>`s (same modal pattern as Audio settings in 06), so neither pushes the rest of the screen down when open.
 - 23 · Original local vector art and preference-controlled visual density.
 - 24 · A continuous, illustrated town footpath with an accessible control equivalent.
 - 25 · Walkable storefront and consistent room composition.

@@ -9,22 +9,25 @@
  * @returns {void} Creates DOM and binds a native toggle; call once during shell startup.
  */
 function installSharedAAC(){
- const nav=document.querySelector('nav[aria-label="Practice modes"]'),root=el("section",undefined,"shared-aac");
- root.id="shared-aac";root.hidden=true;root.setAttribute("aria-label","Shared communication tools");
- const toggle=button("Open communication tools",()=>{root.hidden=!root.hidden;toggle.setAttribute("aria-expanded",String(!root.hidden));if(!root.hidden){refreshSharedAAC();root.querySelector("h2").focus();}else{stopSpeech();toggle.focus();}});
- toggle.id="shared-aac-toggle";toggle.dataset.secondaryScan="true";toggle.setAttribute("aria-controls",root.id);toggle.setAttribute("aria-expanded","false");nav.append(toggle);nav.after(root);
+ const nav=document.querySelector('nav[aria-label="Practice modes"]'),root=el("dialog",undefined,"shared-aac");
+ root.id="shared-aac";root.setAttribute("aria-label","Shared communication tools");
+ const toggle=button("Open communication tools",()=>{if(root.open){root.close();}else{refreshSharedAAC();root.showModal();toggle.setAttribute("aria-expanded","true");root.querySelector("h2").focus();}});
+ toggle.id="shared-aac-toggle";toggle.dataset.secondaryScan="true";toggle.setAttribute("aria-controls",root.id);toggle.setAttribute("aria-expanded","false");
+ // A native dialog closes on Escape too (not only the two explicit close buttons), so centralize the shared cleanup here instead of duplicating it at every close path.
+ root.addEventListener("close",()=>{stopSpeech();toggle.setAttribute("aria-expanded","false");toggle.focus();});
+ nav.append(toggle);nav.after(root);
 }
 /**
  * Close and clear the shared AAC DOM on session reset.
- * @returns {void} Hides panel and resets toggle expanded state.
+ * @returns {void} Hides panel and resets toggle expanded state. Clears the `open` attribute directly rather than calling close(), so a mid-session reset does not also fire the close-cleanup's focus change.
  */
-function resetSharedAAC(){const root=document.getElementById("shared-aac");if(root){root.hidden=true;root.replaceChildren();document.getElementById("shared-aac-toggle").setAttribute("aria-expanded","false");}}
+function resetSharedAAC(){const root=document.getElementById("shared-aac");if(root){root.open=false;root.replaceChildren();document.getElementById("shared-aac-toggle").setAttribute("aria-expanded","false");}}
 /**
  * Render the communication board using the current transient draft and vocabulary.
  * @returns {void} Rebuilds board and binds composition, local speech, break and close actions; does not persist messages.
  */
 function refreshSharedAAC(){
- const root=document.getElementById("shared-aac");root.replaceChildren();const h=el("h2","Communication tools");h.tabIndex=-1;root.append(h);
+ const root=document.getElementById("shared-aac");root.replaceChildren();const h=el("h2","Communication tools");h.tabIndex=-1;const header=el("div",undefined,"audio-tools-header");header.append(h,button("Close communication tools",()=>root.close()));root.append(header);
  const msg=el("p",sharedDraft.join(" ")||"Your message is empty.","world-message");msg.setAttribute("aria-live","polite");root.append(el("h3","My message"),msg);
  const board=el("div",undefined,"board world-aac-board");
  const sync=()=>{msg.textContent=sharedDraft.join(" ")||"Your message is empty.";};
@@ -37,5 +40,5 @@ function refreshSharedAAC(){
  }
  for(const [id,label] of [["quick","Quick words"],["all","All"],["core","Core"],["support","Needs"],["repair","Clarify"],["custom","My words"]]){const b=button(label,()=>{group=id;draw();});b.dataset.group=id;categories.append(b);}root.append(categories,board);draw();
  const input=el("input");input.maxLength=40;input.setAttribute("aria-label","Shared custom word");
- const custom=el("div",undefined,"world-aac-custom");custom.append(input,button("Add shared word",()=>{try{personalWords=A.addCustom(personalWords,input.value);refreshSharedAAC();root.querySelector("h2").focus();}catch{announce("Choose a new word up to 40 characters.");}}));const actions=el("div",undefined,"world-aac-actions");actions.append(button("Undo shared word",()=>{sharedDraft=sharedDraft.slice(0,-1);sync();}),button("Clear shared message",()=>{sharedDraft=[];sync();}),button("Speak shared message",()=>practiceAudio.readText(sharedDraft.join(" "))),button("Request a break",()=>document.getElementById("pause").click()));actions.children[2].classList.add("world-say");root.append(actions,custom,...manualScanControls(root),button("Close communication tools",()=>{stopSpeech();root.hidden=true;const toggle=document.getElementById("shared-aac-toggle");toggle.setAttribute("aria-expanded","false");toggle.focus();}));
+ const custom=el("div",undefined,"world-aac-custom");custom.append(input,button("Add shared word",()=>{try{personalWords=A.addCustom(personalWords,input.value);refreshSharedAAC();root.querySelector("h2").focus();}catch{announce("Choose a new word up to 40 characters.");}}));const actions=el("div",undefined,"world-aac-actions");actions.append(button("Undo shared word",()=>{sharedDraft=sharedDraft.slice(0,-1);sync();}),button("Clear shared message",()=>{sharedDraft=[];sync();}),button("Speak shared message",()=>practiceAudio.readText(sharedDraft.join(" "))),button("Request a break",()=>document.getElementById("pause").click()));actions.children[2].classList.add("world-say");root.append(actions,custom,...manualScanControls(root));
 }

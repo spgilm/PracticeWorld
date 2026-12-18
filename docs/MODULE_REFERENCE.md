@@ -56,7 +56,7 @@ Every production source file is listed below by ownership. Domain and UI contrac
 - [personal-world.js](../src/personal-world.js) — Shared wallet, order history, decorations, six placement zones, garden, bowling, pet, souvenirs and memories.
 - [town-leisure.js](../src/town-leisure.js) — Earlier café/store/picnic/furnishing selection, held item, review, dining and guidance.
 - [recreation.js](../src/recreation.js) — Bus, golf, fishing, melody, photos, art gallery, accessories and access preferences.
-- [ui-recreation.js](../src/ui-recreation.js) — Illustrated recreation, local note playback, optional hints and preference controls.
+- [ui-recreation.js](../src/ui-recreation.js) — Illustrated recreation, local note playback, optional hints; access preferences open as a modal `<dialog>` (same pattern as Audio settings), not an inline panel.
 - [cafe-play.js](../src/cafe-play.js) — Free snack layers, optional drinks, independent bounded serving history.
 - [ui-cafe-play.js](../src/ui-cafe-play.js) — Interactive ingredient and drink art, plate, serving collection and plant graphics.
 - [market-play.js](../src/market-play.js) — Basket, pantry, bag, picnic history, pet interactions and transactional checkout.
@@ -74,7 +74,7 @@ Every production source file is listed below by ownership. Domain and UI contrac
 - [ui-adventure.js](../src/ui-adventure.js) — current authored adventure step, response selection, optional feedback and pause/exit; reads shell adventure state.
 - [ui-leisure.js](../src/ui-leisure.js) — cached venue entry, object selection and placement, purchase review, shared-wallet debit and optional dining.
 - [ui-personal.js](../src/ui-personal.js) — apartment, garden, bowling, creative studio, pet lounge, events and memories; shared personal state and optional visual effects.
-- [ui-aac.js](../src/ui-aac.js) — install, reset and render shared AAC outside replaceable screen; temporary word composition, local speech, voluntary break and close.
+- [ui-aac.js](../src/ui-aac.js) — install, reset and render shared AAC outside replaceable screen; temporary word composition, local speech, voluntary break and close. Renders as a modal `<dialog>` (same pattern as Audio settings), so the background screen is inert while it's open.
 
 ## Generated recordings
 - [src/dialogue-clips-0.js](../src/dialogue-clips-0.js) — generated authored recording shard; preserve exact bytes.
