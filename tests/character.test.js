@@ -25,3 +25,12 @@ test("skill partner independence and repair keep activity unchanged",()=>{
 });
 test("repair vocabulary returned as independent copies",()=>{const a=Q.vocabulary();a[0][0]="changed";assert.equal(Q.vocabulary()[0][0],"please repeat that");});
 test("staff independence does not override resident preference",()=>assert.equal(Q.respond({reply:"No."},"myself",{role:"staff"}),null));
+
+test("shared choice normalization retains the exact authored matching contract", () => {
+  const {normalizeChoice, intent} = require("../src/character.js");
+  assert.equal(normalizeChoice("  THAT’S   NOT WHAT I MEANT?!  "), "that's not what i meant");
+  assert.equal(normalizeChoice("No, thank you."), "no, thank you");
+  assert.equal(normalizeChoice("  A\tbreak  "), "a break");
+  assert.equal(intent("  PLEASE   REPEAT THAT!!! "), "repeat");
+  assert.equal(intent("please repeat that later"), null);
+});

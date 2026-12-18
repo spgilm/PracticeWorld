@@ -17,7 +17,7 @@ Every production source file is listed below by ownership. Domain and UI contrac
 - [data.js](../src/data.js) — Authored DSP scenario definitions and vocabulary.
 - [engine.js](../src/engine.js) — Branching scenario start/select, graph validation and path checks.
 - [life.js](../src/life.js) — Seeded role-specific events, opening and follow-up choices, bounded replies and repair.
-- [character.js](../src/character.js) — Rule-based communication intent parsing and response selection.
+- [character.js](../src/character.js) — Shared authored-choice normalization, rule-based communication intent parsing and response selection.
 - [contextplay.js](../src/contextplay.js) — Location-dependent encounters, role validation and contextual reply transitions.
 - [learner-dialogue.js](../src/learner-dialogue.js) — Small authored learner graphs; node is character speech, edge is player response.
 - [adventures.js](../src/adventures.js) — Everyday scenario choices, feedback, skip, pause and reset.

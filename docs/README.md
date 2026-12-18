@@ -3,6 +3,7 @@
 | Document | Use |
 |---|---|
 | [USER_GUIDE](USER_GUIDE.md) | Player instructions and optional staff support |
+| [CONVERGENCE](CONVERGENCE.md) | Planned AccessFlow schedule, First/Then and AAC integration boundaries |
 | [ARCHITECTURE](ARCHITECTURE.md) | Runtime, state, routing and module boundaries |
 | [MODULE_REFERENCE](MODULE_REFERENCE.md) | Source file inventory and ownership |
 | [MAINTENANCE](MAINTENANCE.md) | Coding, review, refactoring and recovery conventions |

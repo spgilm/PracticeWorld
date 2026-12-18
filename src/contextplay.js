@@ -30,13 +30,12 @@ function open(world,g,s,id){
 }
 function current(s){const e=s.contextId?event(s.contextId):L.current(s);if(e.role!==s.role)throw Error("Conversation role mismatch");return e;}
 function options(s){return s.contextId?L.followup(s,current(s)):L.options(s);}
-function norm(v){return v.trim().toLowerCase().replace(/[’]/g,"'").replace(/[.!?,]+$/g,"").replace(/\s+/g," ");}
 function send(s,value,method){
  if(!s.contextId)return L.send(s,value,method);
  if(s.paused)return s;
  if(!["choice","text","aac"].includes(method)||typeof value!=="string"||!value.trim()||value.length>600)throw Error("Invalid response");
  if(method==="choice"&&!options(s).includes(value))throw Error("Unknown response option");
- const e=current(s),t=norm(value),index=L.opening(s)?e.options.findIndex(v=>norm(v)===t):-1,follow=L.authoredFollowup(s,e,value);
+ const e=current(s),t=Q.normalizeChoice(value),index=L.opening(s)?e.options.findIndex(v=>Q.normalizeChoice(v)===t):-1,follow=L.authoredFollowup(s,e,value);
  let reply,pose="listening",paused=false;
  const explanation=s.role==="staff"?"I changed my mind about the book. I would like it returned.":e.id==="customer"?"I am looking for cereal. You can tell me or ask someone else.":e.id==="shelf"?"I am looking for other items. The help desk is an option.":"Apples go to produce and cereal goes to dry goods. You can observe or stop.";
  const explicit=index>=0||follow?null:Q.respond(s,value,{role:s.role,withdrawal:s.role==="staff",explanation:s.replyKey?.startsWith(e.id+":")||s.replyKey?.startsWith("tail:"+e.id+":")?s.reply:explanation});

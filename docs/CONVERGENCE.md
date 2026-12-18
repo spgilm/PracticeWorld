@@ -1,0 +1,46 @@
+# AccessFlow integration direction
+
+PracticeWorld is the proposed destination shell. Keep both apps operational until
+the integrated workflows have been verified; this document is a design direction,
+not an implementation or authorization to copy real participant records.
+
+## Ownership and migration order
+
+| Feature | Existing ownership | Target seam |
+| --- | --- | --- |
+| Visual schedule | AccessFlow `scheduleDateHelpers.js`, `activityHelpers.js`, schedule commands | Pure schedule domain, with an explicit day/context and stable activity IDs; local adapter for PracticeWorld |
+| First/Then | AccessFlow `getFirstThenActivities`, `memberDailyFocus`, `useFirstThenActions` | One shared projection with explicit successor policy; independent configuration and completion commands |
+| AAC | AccessFlow `aacExpansion.js`, communication panels; PracticeWorld `activities.js`, `ui-aac.js`, `character.js` | One member-accessible vocabulary/composition surface with authored vs private speech provenance; context adapters for gameplay |
+| Games | PracticeWorld feature domains, `session.js` and renderers | Keep existing gameplay and session lifecycle; add optional activity launch links by stable IDs |
+
+1. Freeze behavior contracts in tests. The immediate next schedule item and
+   the next unfinished item are different projections: do not silently unify
+   the policy. Schedule completion is explicit and reversible, not inferred
+   from opening or leaving a game.
+2. Extract framework-independent schedule data and transitions with an injected
+   ID/clock source where needed. Do not port React components directly into
+   the existing classic-script shell. Use a thin browser adapter and verify
+   domain parity before adding a new member-facing route.
+3. Add a voluntary My day / First-Then view to the PracticeWorld home and allow
+   a schedule entry to launch a known game without exposing game internals.
+   Unknown or retired game IDs must remain readable and safely non-launchable.
+4. Unify AAC entry IDs, labels and visual metadata behind a tested adapter.
+   Keep the shared draft transient; a spoken phrase or game response must not
+   automatically create a staff observation or send text to an online voice.
+5. Verify scope isolation, accessible focus and scanning, refusal, break,
+   deferral, recovery, reduced motion, local-only private speech and existing
+   play-world tests before considering a unified release.
+
+## Data and privacy
+
+PracticeWorld remains fictional and local-first. AccessFlow has profile-scoped
+dated schedules, configurable member preferences and separate staff documentation
+history. Do not import care records, notes, clinical observations, or member
+messages into PracticeWorld. Do not equate fictional gameplay with actual task
+completion. Any later real-person deployment requires separate authorization,
+privacy review and usability validation. No new paid services or deployment
+are part of this cleanup.
+
+The first consolidation centralizes authored-choice normalization and
+follow-up row resolution in PracticeWorld, and schedule focus selection in
+AccessFlow. Existing persistence formats and recorded dialogue are unchanged.
