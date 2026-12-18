@@ -164,3 +164,60 @@ test("voluntary plans and room status are independent of the practice order life
     assert.deepEqual(order, snapshot);
   }
 });
+
+test("participant rehearsal interests and planned status remain descriptive and independent", () => {
+  const {rehearsalGoals, selectGoal, planProgress, roomStatus} = require("../src/practice-rounds.js");
+  const rooms = Object.keys(titles);
+  const empty = {};
+  const goals = rooms.reduce((g, room) => selectGoal(g, room, rehearsalGoals[room][0]), empty);
+  assert.deepEqual(empty, {});
+  assert.equal(Object.keys(goals).length, rooms.length);
+  assert.strictEqual(selectGoal(goals, "invalid", null), goals);
+  assert.strictEqual(selectGoal(goals, rooms[0], "not an authored goal"), goals);
+  assert.strictEqual(selectGoal(goals, rooms[0], goals[rooms[0]]), goals);
+  const changed = selectGoal(goals, rooms[0], rehearsalGoals[rooms[0]][1]);
+  assert.equal(changed[rooms[0]], rehearsalGoals[rooms[0]][1]);
+  assert.deepEqual(selectGoal(changed, rooms[0], null), Object.fromEntries(Object.entries(goals).slice(1)));
+  const orders = Object.fromEntries(rooms.map(room => [room, start(room, 123)]));
+  delete orders[rooms[0]];
+  orders[rooms[2]] = {...orders[rooms[2]], index: orders[rooms[2]].tasks.length};
+  const pauses = {[rooms[1]]: true};
+  const selected = [rooms[2], rooms[0], rooms[1], rooms[3]];
+  const snapshot = structuredClone({orders, pauses, goals});
+  const progress = planProgress(selected, orders, pauses, goals);
+  assert.deepEqual(progress.map(row => row.room), selected);
+  assert.deepEqual(progress.map(row => row.status), ["Order complete", "Not started", "On a break", roomStatus(orders[rooms[3]], false)]);
+  assert.deepEqual(progress.map(row => row.goal), selected.map(room => goals[room]));
+  assert.deepEqual(progress.map(row => Object.keys(row).sort()), selected.map(() => ["goal", "room", "status", "title"]));
+  assert.deepEqual(planProgress([], orders, pauses, goals), []);
+  assert.deepEqual({orders, pauses, goals}, snapshot);
+});
+
+test("illustrated action review projects effective actions and quantities after retry, undo and order changes", () => {
+  const {reviewActions, objectCue} = require("../src/practice-rounds.js");
+  for (const room of Object.keys(titles)) {
+    for (const extended of [false, true]) {
+      for (let seed = 0; seed < 32; seed++) {
+        let order = start(room, seed * 65537, extended);
+        const first = order.tasks[0];
+        assert.deepEqual(reviewActions(order), []);
+        const wrong = first.options.find(id => id !== first.target);
+        assert.deepEqual(reviewActions(choose(order, wrong)), []);
+        const expected = [];
+        while (order.index < order.tasks.length) {
+          const step = order.tasks[order.index];
+          const label = step.objects[step.target];
+          expected.push({label, cue: objectCue(label), quantity: order.count + 1, total: step.quantity});
+          order = choose(order, step.target);
+        }
+        const snapshot = structuredClone(order);
+        assert.deepEqual(reviewActions(order), expected);
+        assert.deepEqual(order, snapshot);
+        const undone = transition(order, {type: "undo"});
+        assert.deepEqual(reviewActions(undone), expected.slice(0, -1));
+        assert.deepEqual(reviewActions(transition(order, {type: "restart"})), []);
+        assert.deepEqual(reviewActions(transition(order, {type: "skip"})), []);
+      }
+    }
+  }
+});

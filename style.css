@@ -1704,3 +1704,33 @@ nav[aria-label="Practice modes"] #shared-aac-toggle{background:#c7e9ff}nav[aria-
   min-width: 0;
 }
 .round-progress { font-variant-numeric: tabular-nums; }
+
+/* Optional room interests and review remain descriptive, not performance scores. */
+.round-plan-progress {
+  display: grid;
+  gap: .4rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.round-plan-progress li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .3rem .8rem;
+  padding: .5rem;
+  border: 1px solid currentColor;
+  border-radius: .5rem;
+  overflow-wrap: anywhere;
+}
+.round-action-review, .round-goal-choices {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .5rem;
+  max-width: 100%;
+  min-width: 0;
+}
+.round-action-review[hidden], .round-goal-choices[hidden], .round-plan-progress[hidden], .round-goal-description[hidden] { display: none; }
+.round-action-review h4, .round-action-review ol { flex-basis: 100%; margin: .25rem; }
+.round-action-review ol { text-align: start; padding-inline-start: 1.5rem; }
+.round-review-cue { display: inline-block; margin-inline-end: .5rem; font-size: 1.3em; }

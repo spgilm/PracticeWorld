@@ -56,6 +56,8 @@ function renderRoundDiscovery(panel) {
   }
   const summary = el("p", "", "round-plan-summary");
   summary.setAttribute("role", "status");
+  const planProgress = el("ul", undefined, "round-plan-progress");
+  planProgress.setAttribute("aria-label", "Planned room progress");
   const choices = el("div", undefined, "grid round-plan-grid");
   choices.hidden = true;
   choices.id = "round-plan-choices";
@@ -74,6 +76,14 @@ function renderRoundDiscovery(panel) {
     summary.textContent = plan.length
       ? "My plan: " + plan.map(room => practiceRounds.titles[room]).join(" · ")
       : "No practice plan selected.";
+    planProgress.replaceChildren();
+    planProgress.hidden = !plan.length;
+    for (const row of practiceRounds.planProgress(plan, personal.rounds, personal.roundPauses, personal.roundGoals)) {
+      const item = el("li");
+      item.append(el("strong", row.title), el("span", row.status));
+      if (row.goal) item.append(el("span", "My goal: " + row.goal));
+      planProgress.append(item);
+    }
     for (const control of choices.querySelectorAll("[data-plan-room]")) {
       control.setAttribute("aria-pressed", String(plan.includes(control.dataset.planRoom)));
     }
@@ -99,7 +109,7 @@ function renderRoundDiscovery(panel) {
   }
 
   syncPlan();
-  section.append(rooms, summary, edit, choices);
+  section.append(rooms, summary, planProgress, edit, choices);
   panel.append(section);
 }
 
@@ -144,7 +154,14 @@ function renderPracticeRound(scene, add) {
   status.id = "round-feedback";
   scene.classList.add("practice-round");
   const instructionCard = el("div", undefined, "round-instruction-card");
-  instructionCard.append(instruction, status);
+  const goalText = el("p", "", "round-goal-description");
+  function syncGoalText() {
+    const chosen = personal.roundGoals?.[room];
+    goalText.hidden = !chosen;
+    goalText.textContent = chosen ? "My goal: " + chosen : "";
+  }
+  syncGoalText();
+  instructionCard.append(instruction, status, goalText);
   scene.append(instructionCard);
   if (!quiet) scene.append(roundArtwork(room));
 
@@ -167,18 +184,6 @@ function renderPracticeRound(scene, add) {
   function setting(label, key, action, pressed) {
     const control = add(label, action, pressed);
     control.dataset.roundSetting = key;
-  }
-
-  if (state.history.length) {
-    const record = el("details");
-    record.append(el("summary", "Review my actions"));
-    const list = el("ol");
-    for (const {index} of state.history) {
-      const completed = state.tasks[index];
-      list.append(el("li", completed.objects[completed.target]));
-    }
-    record.append(list);
-    scene.append(record);
   }
 
   if (step) {
@@ -211,6 +216,13 @@ function renderPracticeRound(scene, add) {
     }, !!personal.roundClues?.[room]);
     const read = add("Read instruction", () => practiceAudio.readAuthored(instruction.textContent + ". " + progress.textContent));
     read.dataset.explicitAudio = "true";
+    if (state.notice.startsWith("Try another object")) {
+      add("Try again", () => {
+        const first = screen.querySelector(".round-object");
+        if (first) first.focus();
+        else focusRoundInstruction();
+      });
+    }
   } else {
     add("Replay this order", () => update(practiceRounds.transition(state, {type: "restart"}), null, true));
     add("Next order", () => update(practiceRounds.transition(state, {type: "skip"}), null, true));
@@ -239,12 +251,97 @@ function renderPracticeRound(scene, add) {
         () => update(practiceRounds.transition(state, {type}), null, true));
       for (const control of [keep, confirm]) control.dataset.scan = "true";
       confirmation.append(keep, confirm);
+      confirmation.onkeydown = event => {
+        if (event.key === "Escape") { event.preventDefault(); keep.click(); }
+      };
       keep.focus();
     }
     const restart = add("Restart this order", () => requestOrderChange("restart", restart));
     const skip = add("Skip this order", () => requestOrderChange("skip", skip));
   }
-  if (state.history.length) add("Undo last object", () => update(practiceRounds.transition(state, {type: "undo"})));
+  if (state.history.length) {
+    add("Undo last object", () => update(practiceRounds.transition(state, {type: "undo"})));
+    const record = el("section", undefined, "round-action-review");
+    record.setAttribute("aria-label", "Successful action review");
+    record.id = "round-action-review";
+    record.hidden = true;
+    scene.append(record);
+    const review = add("Review my actions", () => {
+      if (!record.hidden) { closeReview(); return; }
+      record.hidden = false;
+      review.setAttribute("aria-expanded", "true");
+      const heading = el("h4", "Review my actions");
+      heading.tabIndex = -1;
+      const list = el("ol");
+      const actions = practiceRounds.reviewActions(state);
+      const labels = actions.map(action => action.label + (action.total > 1 ? " · " + action.quantity + " of " + action.total : ""));
+      for (const [index, action] of actions.entries()) {
+        const item = el("li");
+        if (!hidePictures && action.cue) {
+          const art = el("span", action.cue, "round-review-cue");
+          art.setAttribute("aria-hidden", "true");
+          item.append(art);
+        }
+        item.append(el("span", labels[index]));
+        list.append(item);
+      }
+      const close = button("Close action review", closeReview);
+      const read = button("Read action review", () => practiceAudio.readAuthored(labels.join(". ")));
+      read.dataset.explicitAudio = "true";
+      const undo = button("Undo from review", () => update(practiceRounds.transition(state, {type: "undo"}), "review"));
+      for (const control of [close, read, undo]) control.dataset.scan = "true";
+      record.append(heading, list, close, read, undo);
+      heading.focus();
+    });
+    function closeReview() {
+      record.replaceChildren();
+      record.hidden = true;
+      review.setAttribute("aria-expanded", "false");
+      review.focus();
+    }
+    review.dataset.roundSetting = "review";
+    review.setAttribute("aria-controls", record.id);
+    review.setAttribute("aria-expanded", "false");
+    record.addEventListener("keydown", event => {
+      if (event.key === "Escape" && !record.hidden) { event.preventDefault(); closeReview(); }
+    });
+  }
+
+  const goalChoices = el("section", undefined, "round-goal-choices");
+  goalChoices.id = "round-goal-choices";
+  goalChoices.setAttribute("aria-label", "Rehearsal goal choices");
+  goalChoices.hidden = true;
+  scene.append(goalChoices);
+  const goalPicker = add("Choose rehearsal goal", () => {
+    goalChoices.hidden = !goalChoices.hidden;
+    goalPicker.setAttribute("aria-expanded", String(!goalChoices.hidden));
+    if (goalChoices.hidden) { goalChoices.replaceChildren(); return; }
+    const close = button("Keep current goal", closeGoals);
+    close.dataset.scan = "true";
+    goalChoices.append(close);
+    for (const goal of [null, ...practiceRounds.rehearsalGoals[room]]) {
+      const control = button(goal || "No rehearsal goal", () => {
+        personal = {...personal, roundGoals: practiceRounds.selectGoal(personal.roundGoals || {}, room, goal)};
+        syncGoalText();
+        closeGoals();
+      });
+      control.dataset.scan = "true";
+      control.setAttribute("aria-pressed", String((personal.roundGoals?.[room] || null) === goal));
+      goalChoices.append(control);
+    }
+    close.focus();
+  });
+  function closeGoals() {
+    goalChoices.replaceChildren();
+    goalChoices.hidden = true;
+    goalPicker.setAttribute("aria-expanded", "false");
+    goalPicker.focus();
+  }
+  goalPicker.setAttribute("aria-controls", goalChoices.id);
+  goalPicker.setAttribute("aria-expanded", "false");
+  goalChoices.addEventListener("keydown", event => {
+    if (event.key === "Escape" && !goalChoices.hidden) { event.preventDefault(); closeGoals(); }
+  });
   if (!state.history.length || !step) {
     for (const [label, extended] of [["Two choices", false], ["Three choices and extra steps", true]]) {
       const key = extended ? "extended" : "standard";

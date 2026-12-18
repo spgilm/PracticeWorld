@@ -23,6 +23,44 @@ const practiceRounds = (() => {
     return "Step " + (order.index + 1) + " of " + order.tasks.length;
   }
 
+  // Participant-selected rehearsal interests are descriptive, never completion criteria.
+  const rehearsalGoals = Object.freeze({
+    warehouse: Object.freeze(["Match bin labels", "Choose packaging", "Follow a shipping route"]),
+    laundry: Object.freeze(["Choose linens", "Follow care labels", "Put away clean items"]),
+    housekeeping: Object.freeze(["Respect guest choices", "Choose cleaning tools", "Restock a room"]),
+    transportation: Object.freeze(["Choose a bus route", "Use a travel pass", "Recognize my stop"]),
+    restaurant: Object.freeze(["Set a table", "Match food and drinks", "Follow guest requests"]),
+    cashier: Object.freeze(["Scan items", "Recognize bills", "Practice giving change"])
+  });
+
+  /** Change only the named room's optional interest; unknown choices do nothing. */
+  function selectGoal(goals, room, goal) {
+    if (!Object.hasOwn(rehearsalGoals, room) || (goal !== null && !rehearsalGoals[room].includes(goal))) return goals;
+    if (goal === null && !Object.hasOwn(goals, room)) return goals;
+    if (goals[room] === goal) return goals;
+    const next = {...goals};
+    if (goal === null) delete next[room];
+    else next[room] = goal;
+    return next;
+  }
+
+  /** Describe selected rooms only, in participant-chosen order, without scores or totals. */
+  function planProgress(plan, orders = {}, pauses = {}, goals = {}) {
+    return plan.filter(room => Object.hasOwn(titles, room)).map(room => ({
+      room, title: titles[room], status: roomStatus(orders[room], pauses[room]),
+      goal: rehearsalGoals[room].includes(goals[room]) ? goals[room] : null
+    }));
+  }
+
+  /** Project successful, still-effective actions; wrong attempts and undone actions never appear. */
+  function reviewActions(state) {
+    return state.history.map(({index, count}) => {
+      const step = state.tasks[index];
+      const label = step.objects[step.target];
+      return {label, cue: objectCue(label), quantity: count + 1, total: step.quantity};
+    });
+  }
+
   // These authored pictograms describe the selectable object, never its correctness.
   // Text remains authoritative for similar items, room numbers, prices and routes.
   const cueGroups = [
@@ -217,6 +255,6 @@ const practiceRounds = (() => {
       count: complete ? 0 : count + 1, notice: step.objects[action.id] + " ✓"};
   }
 
-  return {titles, roomCues, togglePlan, roomStatus, objectCue, start, transition};
+  return {titles, roomCues, togglePlan, roomStatus, rehearsalGoals, selectGoal, planProgress, reviewActions, objectCue, start, transition};
 })();
 if (typeof module !== "undefined") module.exports = practiceRounds;
