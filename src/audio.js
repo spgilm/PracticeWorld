@@ -166,7 +166,10 @@ toggle.addEventListener("click",()=>{listening=!listening;toggle.setAttribute("a
 document.getElementById("audio-screen").addEventListener("click",readScreen);
 const pictureView=document.getElementById("picture-view");
 pictureView.addEventListener("click",()=>{const on=document.body.classList.toggle("picture-view");if(!on)document.body.classList.remove("game-view");pictureView.setAttribute("aria-pressed",String(on));say(on?"Picture view. Extra instructions are still available with Read screen. Select Picture view again to show all text.":"Full text view.");});
-document.getElementById("audio-settings").addEventListener("click",()=>{document.getElementById("audio-listen").focus();toolbar.scrollIntoView({block:"start"});readAuthored("Audio settings. Choose listen mode, voice, speed, or spoken scanning.");});
+document.getElementById("audio-settings").addEventListener("click",()=>{toolbar.showModal();document.getElementById("audio-listen").focus();readAuthored("Audio settings. Choose listen mode, voice, speed, or spoken scanning.");});
+document.getElementById("audio-tools-close").addEventListener("click",()=>toolbar.close());
+toolbar.addEventListener("click",e=>{if(e.target===toolbar)toolbar.close();});
+toolbar.addEventListener("close",()=>document.getElementById("audio-settings").focus());
 document.getElementById("audio-draft").addEventListener("click",readDraft);
 document.getElementById("audio-dialogue").addEventListener("click",readDialogue);
 document.getElementById("audio-replay").addEventListener("click",()=>{if(last)say(last.text,last.settings);else readDialogue();});
