@@ -161,6 +161,9 @@ function render(){
 }
 document.getElementById("home").addEventListener("click",()=>{home();focusTitle();});
 document.getElementById("pause").addEventListener("click",pausePracticeSession);
+// These two nav buttons are static markup (not built through the button() helper), so give them the same authored icon decoration every other control gets automatically.
+V.decorate(document.getElementById("home"),V.actionIcon("Choose a scenario"));
+V.decorate(document.getElementById("pause"),V.actionIcon("Pause practice"));
 document.getElementById("large").addEventListener("change",e=>document.body.classList.toggle("large",e.target.checked));
 
 installSharedAAC();
