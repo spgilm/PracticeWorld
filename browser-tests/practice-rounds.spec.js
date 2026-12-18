@@ -60,3 +60,24 @@ for (const title of rooms) {
     expect(errors).toEqual([]);
   });
 }
+
+test("practice instruction uses authored narration without routing private AAC text to it", async ({page}) => {
+  await page.goto("http://127.0.0.1:8000/");
+  await page.evaluate(() => {
+    openPersonal("apartment");
+    window.roundSpeechRoutes = [];
+    practiceAudio.readAuthored = value => window.roundSpeechRoutes.push({route: "authored", value});
+    practiceAudio.readText = value => window.roundSpeechRoutes.push({route: "private", value});
+  });
+  const control = name => page.getByRole("button", {name, exact: true});
+  await control("Practice Checkout counter").click();
+  const prompt = await page.locator(".round-instruction").textContent();
+  await control("Read instruction").click();
+  const authored = await page.evaluate(() => window.roundSpeechRoutes);
+  expect(authored).toContainEqual({route: "authored", value: prompt + ". Step 1 of 4"});
+  await page.evaluate(() => { personalDraft = ["My private message"]; render(); });
+  await control("Speak my message").click();
+  const routes = await page.evaluate(() => window.roundSpeechRoutes);
+  expect(routes).toContainEqual({route: "private", value: "My private message"});
+  expect(routes.filter(entry => entry.route === "authored").map(entry => entry.value)).not.toContain("My private message");
+});

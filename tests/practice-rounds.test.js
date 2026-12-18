@@ -80,3 +80,23 @@ test("declined room service never schedules cleaning or entry", () => {
   }
   assert.ok(declined > 0 && declined < 64);
 });
+
+test("checkout change alternatives remain distinct and nonnegative, including exact payment", () => {
+  let exactPayments = 0;
+  let nearExactPayments = 0;
+  for (const extended of [false, true]) {
+    for (let seed = 0; seed < 256; seed++) {
+      const change = start("cashier", seed * 65537, extended).tasks[2];
+      const values = change.objects.map(label => {
+        assert.match(label, /^Give \$\d+\.\d{2}$/);
+        return Math.round(Number(label.slice(6)) * 100);
+      });
+      assert.equal(new Set(values).size, 3);
+      if (values[change.target] === 0) exactPayments++;
+      if (values[change.target] === 50) nearExactPayments++;
+      assert.ok(values.every(value => Number.isInteger(value) && value >= 0));
+    }
+  }
+  assert.ok(exactPayments > 0, "exercise exact-payment boundary");
+  assert.ok(nearExactPayments > 0, "exercise fifty-cent boundary");
+});

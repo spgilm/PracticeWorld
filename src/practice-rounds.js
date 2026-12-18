@@ -138,7 +138,7 @@ const practiceRounds = (() => {
     return [
       task(items[item] + " × " + count + " at " + money(price), items.map(name => "Scan " + name), item, "Scan each item once.", count),
       task("Payment · " + money(paid), ["$1.00 bill", "$5.00 bill", "$10.00 bill"], paid === 500 ? 1 : 2, "Match the payment to the bill."),
-      task("Total " + money(total) + " · Paid " + money(paid), [change, change + 50, change - 50].map(n => "Give " + money(n)), 0,
+      task("Total " + money(total) + " · Paid " + money(paid), [change, change + 50, change >= 50 ? change - 50 : change + 100].map(n => "Give " + money(n)), 0,
         "Subtract the total from the payment. Give " + money(change) + "."),
       task(receipt ? "Customer wants a receipt" : "Customer declines a receipt",
         ["Skip receipt", "Print receipt", "Print two copies"], receipt, "Follow the customer's choice.")

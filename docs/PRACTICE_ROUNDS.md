@@ -13,7 +13,7 @@ Open My apartment to choose any of six rooms. The market shift also opens Shippi
 
 ## Controls and storage
 
-Choose two or three objects before the first action. Undo to the beginning to switch difficulty during a round. Extended orders can add units, intermediate stops and fractional prices. Larger objects and Hide scenery are independent per room. Show a clue reveals just the current instruction. Read instruction uses the existing speech controls. Native buttons support keyboard and manual scanning. Review my actions lists successful actions only. Undo also works after completion.
+Choose two or three objects before the first action. Undo to the beginning to switch difficulty during a round. Extended orders can add units, intermediate stops and fractional prices. Larger objects and Hide scenery are independent per room. Show a clue reveals just the current instruction. Read instruction routes only the authored order prompt and generated progress through system narration; personal communication drafts continue to use private local-only speech. Checkout change choices are distinct nonnegative fictional currency amounts, including exact payment. Native buttons support keyboard and manual scanning. Review my actions lists successful actions only. Undo also works after completion.
 
 The personal world owns progress and visual preferences in memory. Returning to a room resumes its order. Resetting the session discards these settings and order histories. No user-entered text goes into order generation. There is no score, timer, analytics event or persistence.
 

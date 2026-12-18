@@ -70,7 +70,7 @@ function renderPracticeRound(scene, add) {
     hint.setAttribute("role", "status");
     scene.append(hint);
     add("Show a clue", () => { hint.textContent = step.hint; });
-    const read = add("Read instruction", () => practiceAudio.readText(instruction.textContent + ". " + progress.textContent));
+    const read = add("Read instruction", () => practiceAudio.readAuthored(instruction.textContent + ". " + progress.textContent));
     read.dataset.explicitAudio = "true";
   } else {
     add("Replay this order", () => update(practiceRounds.start(room, state.seed, state.extended)));
