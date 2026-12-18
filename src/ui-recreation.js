@@ -51,10 +51,10 @@ function installPlayPreferences(){
  const nav=document.querySelector('nav[aria-label="Practice modes"]'),root=el("dialog",undefined,"shared-aac");root.id="play-preferences";root.setAttribute("aria-label","Play preferences");
  const toggle=button("Play preferences",()=>{if(root.open){root.close();}else{show();root.showModal();toggle.setAttribute("aria-expanded","true");root.querySelector("h2").focus();}});toggle.dataset.secondaryScan="true";toggle.setAttribute("aria-controls",root.id);toggle.setAttribute("aria-expanded","false");
  // A native dialog closes on Escape too, so centralize the shared cleanup here instead of duplicating it at every close path.
- root.addEventListener("close",()=>{toggle.setAttribute("aria-expanded","false");toggle.focus();});
+ root.addEventListener("close",()=>{toggle.setAttribute("aria-expanded","false");restoreDialogFocus(root,toggle);});
  nav.append(toggle);nav.after(root);
  function show(){
-  const h=el("h2","Play preferences");h.tabIndex=-1;const header=el("div",undefined,"audio-tools-header");header.append(h,button("Close preferences",()=>root.close()));
+  const h=el("h2","Play preferences");h.tabIndex=-1;const header=el("div",undefined,"audio-tools-header");header.append(h,dialogExit(root,"Close preferences"));
   root.replaceChildren(header);
   for(const [key,label] of [["motion","Allow motion"],["help","Show recreation hints"],["contrast","High contrast"]]){const l=el("label",label),input=el("input");input.type="checkbox";input.checked=rec.access[key];input.addEventListener("change",()=>{rec=recreation.transition(rec,{type:"access",key,value:input.checked});applyPlayPreferences();if(mode!=="home"){render();}input.focus();});l.prepend(input);root.append(l);}
   const b=button(rec.access.density==="simple"?"Show full scenery":"Simplify scenery",()=>{rec=recreation.transition(rec,{type:"access",key:"density",value:rec.access.density==="simple"?"full":"simple"});applyPlayPreferences();show();root.querySelector(".play-density-toggle").focus();});

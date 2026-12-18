@@ -1587,3 +1587,76 @@ nav[aria-label="Practice modes"] #shared-aac-toggle{background:#c7e9ff}nav[aria-
 .pet-play-scene>.recreation-art{margin:auto}.pet-held-item{font-size:2.5rem;line-height:1.3}
 .high-contrast-play .market-container,.high-contrast-play .market-wallet,.high-contrast-play .picnic-mat,.high-contrast-play .pet-play-scene{background:#fff;color:#000;border-color:#000;box-shadow:none}
 @media(max-width:600px){.market-object-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.market-object-grid .world-tile{min-height:94px;padding:5px}.market-play .cafe-play-welcome>.recreation-art{width:65px}.market-container{padding:8px}}
+
+dialog.pw-workspace {
+  width: min(38rem, 94vw); max-height: 90dvh; overflow: auto;
+  padding: 1rem; border: 2px solid #315370; border-radius: 1.25rem;
+  color: #183652; background: #f6fbff; margin: auto;
+}
+.pw-workspace::backdrop { background: #10243699; }
+.pw-workspace :is(section,form) { border-top: 2px solid #bed5e3; padding-block: .8rem }
+.pw-workspace :is(button,select,label) { margin: .2rem; min-height: 44px; max-width: 97%; white-space: normal; }
+.pw-workspace :is(select,label) { display: block; font: inherit; padding: .45rem; }
+.pw-workspace fieldset { min-width: 0; margin-block: 1rem; border: 1px solid #7892a6; border-radius: .75rem }
+.pw-workspace legend { font-weight: bold }
+.pw-workspace .world-quick-tile { width: 100%; min-height: 4rem; display: flex; align-items: center; justify-content: center }
+.pw-workspace .world-quick-tile svg { width: 3rem; height: 3rem }
+
+/* Dashboard pages and shared modal controls */
+.world-home > [hidden], dialog.pw-workspace [hidden] { display:none !important }
+.page-choices {
+  display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:6px;
+  background:#e3eef9; padding:6px; border-radius:18px; margin-bottom:14px;
+}
+.page-choices button {
+  min-width:0; min-height:48px; padding:7px 4px; border:2px solid transparent;
+  border-radius:13px; color:#254263; background:transparent; box-shadow:none;
+  font-size:1rem; overflow-wrap:anywhere;
+}
+.page-choices button[aria-pressed=true] { background:#214f84; color:white; border-color:#15395f }
+.page-choices button:hover:not([aria-pressed=true]) { background:white }
+.page-choices .action-symbol {display:none}
+.world-home:has(#screen-title:focus-visible) {outline:3px solid #214f84}
+.world-home #screen-title {
+  position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); margin:0;
+}
+.world-home .world-welcome { min-height:0; grid-template-columns: minmax(60px, 13%) 1fr; padding:10px; margin-bottom:14px }
+.world-home .world-welcome-copy h3 { font-size:clamp(1.1rem,3vw,1.6rem) }
+.world-home .world-welcome-copy p { margin-top:2px }
+.world-home .day-entry, .world-home .staff-entry {
+  display:flex; align-items:center; justify-content:center; gap:12px; width:100%;
+  min-height:60px; margin:0 0 14px; border-radius:18px; font-size:1.2rem; background:#214f84; color:white;
+}
+.day-entry .world-sticker { width:50px; height:38px }
+.world-home .day-entry .action-symbol {display:none}
+.world-home .avatar-home-entry {margin:0 auto 12px; min-height:56px; width:100%}
+.world-home .avatar-home-entry svg {max-height:54px;max-width:54px}
+dialog .audio-tools-header {display:flex;justify-content:space-between;align-items:center;gap:10px}
+dialog .audio-tools-header h2 {overflow-wrap:anywhere; min-width:0}
+dialog .audio-tools-header button.dialog-exit {
+  display:grid; place-items:center; flex:0 0 48px; width:48px; min-width:48px; height:48px;
+  margin:0; padding:0; color:#183652; background:white; border:2px solid #86a4c3;
+  border-radius:50%; font:normal 32px/1 system-ui; box-shadow:none;
+}
+dialog .audio-tools-header button.dialog-exit:hover { background:#e1effe }
+dialog.pw-workspace .page-choices { grid-template-columns:repeat(3,minmax(0,1fr)) }
+dialog.pw-workspace .page-choices button { margin:0; max-width:100% }
+.pw-workspace li { margin-block:.5rem; overflow-wrap:anywhere }
+.pw-workspace li button { margin-left:.75rem }
+.pw-workspace select { width:100%; min-width:0; border:2px solid #64809f; border-radius:10px; background:white; color:#183652 }
+.pw-workspace section h3 {margin:0 0 .5rem}
+.pw-workspace .world-quick-tile {margin:0 0 6px; gap:12px}
+.pw-workspace .world-quick-tile .world-sticker {width:60px;height:48px}
+@media(max-width:740px) {
+  .page-choices {grid-template-columns:repeat(3,minmax(0,1fr))}
+  .world-home .world-welcome-copy p {display:none}
+  .world-home .world-welcome {gap:6px}
+  .world-home .world-welcome-copy {padding:7px}
+}
+@media(max-width:480px) {
+  dialog.pw-workspace .page-choices {grid-template-columns:1fr}
+  .page-choices button {font-size:.95rem}
+}
+@media(forced-colors:active) {
+  .page-choices button[aria-pressed=true] { outline:3px solid Highlight; outline-offset:-5px }
+}

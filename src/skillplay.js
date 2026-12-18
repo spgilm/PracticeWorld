@@ -71,7 +71,6 @@ function review(h, s) {
 function options(h,s){if(!matched(h,s))throw Error("Invalid scene state");return definition(h.kind,h.id).items.map(i=>({...i,placed:selected(h,s).includes(i.id),held:h.held===i.id}));}
 const choices=["Show me, please.","I want to try myself.","I need a break.","No, thank you."];
 function conversation(kind,id){const d=definition(kind,id);return {kind,id,person:d.person,reply:"Would you like help with this activity, or would you prefer to try yourself?",paused:false,turn:0};}
-function normalize(s){return s.trim().toLowerCase().replace(/[’]/g,"'").replace(/[.!?,]+$/g,"").replace(/\s+/g," ");}
 /**
  * Resolve a bounded fictional helper conversation without changing activity state.
  * @param {object} c - Conversation state.
@@ -85,7 +84,7 @@ function reply(c,s,value,method){
  if(c.paused||s.paused)return c;
  if(!["choice","text","aac"].includes(method)||typeof value!=="string"||!value.trim()||value.length>600)throw Error("Invalid reply");
  if(method==="choice"&&!choices.includes(value))throw Error("Unknown choice");
- const d=definition(c.kind,c.id),t=normalize(value);let message,paused=false,pose="listening";
+ const d=definition(c.kind,c.id),t=Q.normalizeChoice(value);let message,paused=false,pose="listening";
  const explanation=c.kind==="daily"&&F.available(s)&&s.followup?.open?F.describe(s.followup):c.kind==="kitchen"&&!s.washed?"Start at the sink to wash your hands, if you want to prepare food.":d.help;
  const explicit=Q.respond(c,value,{role:"learner",explanation});
  if(explicit){message=explicit.text;paused=explicit.paused;pose=explicit.pose;}

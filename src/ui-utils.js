@@ -86,3 +86,62 @@ function restoreFeatureActionFocus(root, selector, datasetKey, previous, fallbac
   if (next) next.focus();
   else fallback();
 }
+
+/** Native modal close control. Keep the spoken name independent of the glyph. */
+function dialogExit(dialog, name) {
+  const exit = document.createElement("button");
+  exit.type = "button";
+  exit.className = "dialog-exit";
+  exit.setAttribute("aria-label", name);
+  exit.textContent = "×";
+  exit.addEventListener("click", () => dialog.close());
+  return exit;
+}
+
+// Native backdrops target the dialog itself, as does its inside padding.
+// Both ends of a gesture must be outside to avoid dismissing during a drag.
+if (typeof document !== "undefined") {
+  let backdrop = null;
+  function outside(event) {
+    const node = event.target;
+    if (node.tagName !== "DIALOG" || !node.open) return null;
+    const box = node.getBoundingClientRect();
+    return event.clientX < box.left || event.clientX >= box.right ||
+      event.clientY < box.top || event.clientY >= box.bottom ? node : null;
+  }
+  document.addEventListener("pointerdown", event => {
+    backdrop = event.isPrimary && event.button === 0 ? outside(event) : null;
+  }, true);
+  document.addEventListener("pointercancel", () => { backdrop = null; }, true);
+  document.addEventListener("click", event => {
+    const start = backdrop;
+    backdrop = null;
+    if (start && start === outside(event)) start.close();
+  }, true);
+}
+
+/** Show one set of existing nodes at a time, retaining drafts and control state. */
+function pageChoices(label, pages, initial, select) {
+  const bar = el("div", undefined, "page-choices");
+  bar.setAttribute("role","group");
+  bar.setAttribute("aria-label",label);
+  function show(key) {
+    for (const item of bar.children) item.setAttribute("aria-pressed",String(item.dataset.page === key));
+    select(key);
+  }
+  for (const [key,title] of pages) {
+    const item = button(title,()=>show(key));
+    item.dataset.page = key;
+    bar.append(item);
+  }
+  show(initial);
+  return bar;
+}
+
+/** Native close usually restores focus synchronously. Its later close event
+ * must respect a user who has already focused another control. */
+function restoreDialogFocus(dialog, trigger) {
+  if (!dialog.open && (document.activeElement === document.body || dialog.contains(document.activeElement))) {
+    trigger.focus();
+  }
+}

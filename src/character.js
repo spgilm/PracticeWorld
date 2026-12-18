@@ -13,14 +13,21 @@
     stop: ["stop talking", "no more questions", "i would like to stop"]
   });
 
+  /** Normalize authored choice matching without retaining input.
+   * Callers validate that the input is a string before invoking this helper.
+   */
+  function normalizeChoice(value) {
+    return value.trim().toLowerCase().replace(/[’]/g, "'")
+      .replace(/[.!?,]+$/g, "").replace(/\s+/g, " ");
+  }
+
   /**
    * @param {string} value Transient participant message.
    * @returns {string|null} Exact authored intent, not a probabilistic inference.
    */
   function intent(value) {
     if (typeof value !== "string") return null;
-    const text = value.trim().toLowerCase().replace(/[’]/g, "'")
-      .replace(/[.!?,]+$/g, "").replace(/\s+/g, " ");
+    const text = normalizeChoice(value);
     return Object.keys(phrases).find(kind => phrases[kind].includes(text)) || null;
   }
 
@@ -79,7 +86,7 @@
     return ["repeat", "rephrase", "repair"].includes(state.communication?.lastIntent) ? "clear" : "normal";
   }
 
-  const api = { intent, respond, continuity, vocabulary, tone };
+  const api = { normalizeChoice, intent, respond, continuity, vocabulary, tone };
   if (typeof module !== "undefined") module.exports = api;
   else globalThis.characterKit = api;
 })();

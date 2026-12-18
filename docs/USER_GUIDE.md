@@ -42,3 +42,30 @@ Staff training is separate from learner play. Offer assistance without taking ov
 
 ## Saving and limits
 Most gameplay, wallet, collections and communications are in memory and reset with a new session or refresh. Optional avatar and allowlisted workplace saves are local only. No real money, food, vehicles, medicine or equipment are controlled. This is an unvalidated prototype. See [privacy/accessibility](PRIVACY_ACCESSIBILITY.md) and [historical guide](archive/pre-maintenance/USER_GUIDE.md) for legacy feature detail.
+
+## My day and staff practice
+
+From home, open **My day** for four illustrated activities. **First / Then**
+shows the first unfinished activity and its immediate neighbor. **Later**
+moves an activity to the end. **Done** and **Undo** change completion.
+Opening a game leaves completion alone. Choose a scenario returns home.
+The schedule survives that return and clears on reload or Reset practice day.
+Communication tools opens the same shared AAC board as the navigation.
+
+Choose **Staff** and open **Staff practice** for a reporting lesson
+and a fictional note exercise. Choose a source, review the example and record
+it. Closing the dialog discards notes. The last score and attempt count clear
+on reload. Anyone with the tab can open this area. Use only fictional examples.
+
+## Finding activities
+
+Home keeps My day, avatar customization and the main play and town shortcuts together.
+Places groups outings and conversations. Play has games and adventures. Skills
+contains daily living, work and communication practice. Staff has the training
+simulators and Staff practice. Choose All activities for the original long view.
+Choosing a different page turns off the remembered long view.
+
+Inside Staff practice, use Documentation, Training or Schedule. Move up changes
+the order in My day for this tab while keeping completed activities intact.
+Switching staff pages preserves entries while the dialog stays open. The ×,
+Escape or a click on the shaded area closes a dialog and discards temporary notes.
