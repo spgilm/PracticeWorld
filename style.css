@@ -1587,3 +1587,17 @@ nav[aria-label="Practice modes"] #shared-aac-toggle{background:#c7e9ff}nav[aria-
 .pet-play-scene>.recreation-art{margin:auto}.pet-held-item{font-size:2.5rem;line-height:1.3}
 .high-contrast-play .market-container,.high-contrast-play .market-wallet,.high-contrast-play .picnic-mat,.high-contrast-play .pet-play-scene{background:#fff;color:#000;border-color:#000;box-shadow:none}
 @media(max-width:600px){.market-object-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.market-object-grid .world-tile{min-height:94px;padding:5px}.market-play .cafe-play-welcome>.recreation-art{width:65px}.market-container{padding:8px}}
+
+dialog.pw-workspace {
+  width: min(38rem, 94vw); max-height: 90dvh; overflow: auto;
+  padding: 1rem; border: 2px solid #315370; border-radius: 1.25rem;
+  color: #183652; background: #f6fbff; margin: auto;
+}
+.pw-workspace::backdrop { background: #10243699; }
+.pw-workspace :is(section,form) { border-top: 2px solid #bed5e3; padding-block: .8rem }
+.pw-workspace :is(button,select,label) { margin: .2rem; min-height: 44px; max-width: 97%; white-space: normal; }
+.pw-workspace :is(select,label) { display: block; font: inherit; padding: .45rem; }
+.pw-workspace fieldset { min-width: 0; margin-block: 1rem; border: 1px solid #7892a6; border-radius: .75rem }
+.pw-workspace legend { font-weight: bold }
+.pw-workspace .world-quick-tile { width: 100%; min-height: 4rem; display: flex; align-items: center; justify-content: center }
+.pw-workspace .world-quick-tile svg { width: 3rem; height: 3rem }

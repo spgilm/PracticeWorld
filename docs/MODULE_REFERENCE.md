@@ -120,3 +120,6 @@ A learner graph fixes the player and partner roles. The current node supplies th
 
 - [session.js](../src/session.js): explicit reset and pause commands, shell-owned bindings, preserved initialization and speech cancellation order.
 - [ui-legacy.js](../src/ui-legacy.js): authored DSP Academy choices and optional reflection; Communication Lab transient tokens/typed message, local speech and pause. No persistence.
+
+- [day.js](../src/day.js) — Schedule transitions, reporting quiz and structured fictional examples.
+- [ui-day.js](../src/ui-day.js) — Client and staff dialogs with separate state lifetimes.

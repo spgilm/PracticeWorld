@@ -42,3 +42,17 @@ Staff training is separate from learner play. Offer assistance without taking ov
 
 ## Saving and limits
 Most gameplay, wallet, collections and communications are in memory and reset with a new session or refresh. Optional avatar and allowlisted workplace saves are local only. No real money, food, vehicles, medicine or equipment are controlled. This is an unvalidated prototype. See [privacy/accessibility](PRIVACY_ACCESSIBILITY.md) and [historical guide](archive/pre-maintenance/USER_GUIDE.md) for legacy feature detail.
+
+## My day and staff practice
+
+From home, open **My day** for four illustrated activities. **First / Then**
+shows the first unfinished activity and its immediate neighbor. **Later**
+moves an activity to the end. **Done** and **Undo** change completion.
+Opening a game leaves completion alone. Choose a scenario returns home.
+The schedule survives that return and clears on reload or Reset practice day.
+Communication tools opens the same shared AAC board as the navigation.
+
+Expand **Staff training** and select **Staff practice** for a reporting lesson
+and a fictional note exercise. Choose a source, review the example and record
+it. Closing the dialog discards notes. The last score and attempt count clear
+on reload. Anyone with the tab can open this area. Use only fictional examples.

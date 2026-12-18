@@ -44,3 +44,13 @@ are part of this cleanup.
 The first consolidation centralizes authored-choice normalization and
 follow-up row resolution in PracticeWorld, and schedule focus selection in
 AccessFlow. Existing persistence formats and recorded dialogue are unchanged.
+
+## First integrated demo
+
+The home screen now launches the four existing quick activities from an ordered
+day. The projection in day.js mirrors AccessFlow PR 2, with matching exhaustive
+tests. The fixed reporting-basics v1 lesson uses AccessFlow's sample content.
+These are local copies pending a shared package. Staff practice includes a
+source-specific documentation exercise. It has no login or record storage.
+Dated profiles, custom routines, staff permissions and durable training records
+remain future work. The static build now contains 71 assets.

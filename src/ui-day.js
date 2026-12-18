@@ -1,0 +1,116 @@
+/** Home tools share the current tab's demo day. Staff exercises never read client state. */
+const dayWorkspace = (() => {
+  "use strict";
+  const kit = globalThis.dayKit;
+  let rows = kit.initial();
+  let attemptCount = 0, lastResult = null;
+
+  /** Mount one native dialog per visit and release its contents on close. */
+  function open(title) {
+    const dialog = el("dialog",undefined,"pw-workspace");
+    const heading = el("h2",title);
+    heading.tabIndex = -1;
+    dialog.setAttribute("aria-label",title);
+    const header = el("div",undefined,"audio-tools-header");
+    header.append(heading,button("Close",()=>dialog.close()));
+    dialog.append(header);
+    document.body.append(dialog);
+    dialog.addEventListener("close",()=>dialog.remove(),{once:true});
+    dialog.showModal();
+    heading.focus();
+    return dialog;
+  }
+
+  function showDay(launch) {
+    const dialog = open("My day");
+    const list = el("div");
+    const status = el("p");
+    status.setAttribute("role","status");
+    const toggle = button("First / Then",()=>{focused=!focused; draw();});
+    let focused = false;
+    dialog.append(toggle,button("Communication tools",()=>{
+      dialog.close();
+      document.getElementById("shared-aac-toggle").click();
+    }),status,list);
+    function draw() {
+      toggle.setAttribute("aria-pressed",String(focused));
+      toggle.textContent=focused?"Show full schedule":"First / Then";
+      list.replaceChildren();
+      const {first,then,allDone}=kit.getFirstThenActivities(rows);
+      status.textContent=allDone?"All done. You can undo any activity in the full schedule.":"Choose any activity or come back later.";
+      for (const row of focused?[first,then].filter(Boolean):rows) {
+        const group=el("section");
+        const prefix=focused?(row===first?"First · ":"Then · "):"";
+        group.append(el("h3",prefix+row.label+(row.completed?" · Done":"")));
+        const [, ,kind,tone]=kit.catalog.find(([id])=>id===row.id);
+        const start=worldQuickTile("Open "+row.label,()=>{dialog.close();launch(row.id);},kind,tone);
+        const update=command=>{
+          rows=kit.change(rows,row.id,command);
+          draw();
+          toggle.focus();
+          status.textContent=row.label+(command==="later"?" moved to the end.":row.completed?" reopened.":" marked done.")+
+            (rows.every(item=>item.completed)?" All done.":"");
+        };
+        group.append(start,button(row.completed?"Undo":"Done",()=>update("toggle")));
+        if(!row.completed && row!==rows.at(-1)) group.append(button("Later",()=>update("later")));
+        list.append(group);
+      }
+    }
+    draw();
+    dialog.append(button("Reset practice day",()=>{rows=kit.initial();draw();toggle.focus();}));
+  }
+
+  function showStaff() {
+    const dialog=open("Staff practice");
+    dialog.append(el("p","Fictional examples only. Anyone using this tab can open this practice area. Quiz results clear on reload. Notes clear when you close it."));
+    const module=kit.sampleModule;
+    const result=el("p");
+    result.setAttribute("role","status");
+    const quiz=el("form");
+    quiz.append(el("h3",module.title),el("p",module.instructions));
+    module.questions.forEach((q,i)=>{
+      const field=el("fieldset");
+      field.append(el("legend",q.prompt));
+      q.options.forEach((option,j)=>{
+        const label=el("label"),input=el("input");
+        input.type="radio"; input.name="q"+i; input.value=String(j); input.required=true;
+        label.append(input,document.createTextNode(option));
+        field.append(label);
+      });
+      quiz.append(field);
+    });
+    const submit=el("button","Check answers","primary");
+    submit.type="submit";
+    quiz.append(submit,result);
+    function report() {
+      const last=lastResult;
+      if(last) result.textContent="Attempt "+attemptCount+" · "+last.correct+" of "+last.total+" correct. "+(last.passed?"Practice passed. No certification.":"Review the lesson and try again.");
+    }
+    report();
+    quiz.onsubmit=event=>{
+      event.preventDefault();
+      const values=new FormData(quiz);
+      lastResult=kit.grade(module.questions.map((_,i)=>Number(values.get("q"+i))));
+      attemptCount++;
+      report();
+    };
+    const notes=el("section"),history=el("ol");
+    history.setAttribute("aria-live","polite");
+    notes.append(el("h3","Practice documentation"),el("p","Choose the source and the fictional event you want to record."));
+    const source=el("select"),example=el("select");
+    source.setAttribute("aria-label","Information source");
+    example.setAttribute("aria-label","Practice event");
+    for(const name of kit.sources)source.append(el("option",name));
+    function loadExamples(){
+      example.replaceChildren(...kit.examples[source.selectedIndex].map(name=>el("option",name)));
+    }
+    source.onchange=loadExamples;
+    loadExamples();
+    notes.append(source,example,button("Record practice note",()=>{
+      const note=kit.record(source.selectedIndex,example.selectedIndex,new Date());
+      history.prepend(el("li",note.source+" · "+note.text+" Recorded "+new Date(note.recordedAt).toLocaleTimeString()));
+    }),history,button("Clear practice notes",()=>history.replaceChildren()));
+    dialog.append(notes,quiz);
+  }
+  return {showDay,showStaff};
+})();

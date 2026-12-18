@@ -1,0 +1,44 @@
+const {test,expect}=require("@playwright/test");
+const url="http://127.0.0.1:8000/";
+const press=(root,name)=>root.getByRole("button",{name,exact:true}).click();
+
+test("My day supports voluntary deferral, undo, shared AAC and game launch",async({page})=>{
+  await page.setViewportSize({width:390,height:844});
+  await page.goto(url);
+  await press(page,"My day");
+  const day=page.getByRole("dialog",{name:"My day"});
+  await press(day,"First / Then");
+  await expect(day.getByRole("heading",{name:"First · Visit the café"})).toBeVisible();
+  await day.getByRole("button",{name:"Later",exact:true}).first().click();
+  await expect(day.getByRole("heading",{name:"First · Talk with Morgan"})).toBeVisible();
+  await day.getByRole("button",{name:"Done",exact:true}).first().click();
+  await press(day,"Show full schedule");
+  await press(day,"Undo");
+  await press(day,"Communication tools");
+  await expect(page.locator("#shared-aac")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await press(page,"My day");
+  await press(day,"Open Visit the café");
+  await expect(page.locator(".learner-speech .reply")).toContainText("What would you like to order?");
+  await press(page,"Choose a scenario");
+  await press(page,"My day");
+  await expect(day.getByRole("button",{name:"Undo",exact:true})).toHaveCount(0);
+});
+test("staff can record a sourced example, take training and close without retaining notes",async({page})=>{
+  await page.goto(url);
+  await press(page,"Staff practice");
+  const staff=page.getByRole("dialog",{name:"Staff practice"});
+  await staff.getByLabel("Information source").selectOption({index:1});
+  await press(staff,"Record practice note");
+  await expect(staff.locator("li")).toContainText("Direct staff observation");
+  for(const [i,j] of [1,2,0].entries())await staff.locator("fieldset").nth(i).getByRole("radio").nth(j).check();
+  await press(staff,"Check answers");
+  await expect(staff.getByRole("status")).toContainText("3 of 3");
+  await page.keyboard.press("Escape");
+  await press(page,"Staff practice");
+  await expect(staff.locator("li")).toHaveCount(0);
+  await expect(staff.getByRole("status")).toContainText("Attempt 1");
+  await page.reload();
+  await press(page,"Staff practice");
+  await expect(staff.getByRole("status")).toBeEmpty();
+});
