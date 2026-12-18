@@ -169,7 +169,7 @@ pictureView.addEventListener("click",()=>{const on=document.body.classList.toggl
 document.getElementById("audio-settings").addEventListener("click",()=>{toolbar.showModal();document.getElementById("audio-listen").focus();readAuthored("Audio settings. Choose listen mode, voice, speed, or spoken scanning.");});
 document.getElementById("audio-tools-close").addEventListener("click",()=>toolbar.close());
 
-toolbar.addEventListener("close",()=>document.getElementById("audio-settings").focus());
+toolbar.addEventListener("close",()=>restoreDialogFocus(toolbar,document.getElementById("audio-settings")));
 document.getElementById("audio-draft").addEventListener("click",readDraft);
 document.getElementById("audio-dialogue").addEventListener("click",readDialogue);
 document.getElementById("audio-replay").addEventListener("click",()=>{if(last)say(last.text,last.settings);else readDialogue();});

@@ -14,7 +14,7 @@ function installSharedAAC(){
  const toggle=button("Open communication tools",()=>{if(root.open){root.close();}else{refreshSharedAAC();root.showModal();toggle.setAttribute("aria-expanded","true");root.querySelector("h2").focus();}});
  toggle.id="shared-aac-toggle";toggle.dataset.secondaryScan="true";toggle.setAttribute("aria-controls",root.id);toggle.setAttribute("aria-expanded","false");
  // A native dialog closes on Escape too (not only the two explicit close buttons), so centralize the shared cleanup here instead of duplicating it at every close path.
- root.addEventListener("close",()=>{stopSpeech();toggle.setAttribute("aria-expanded","false");toggle.focus();});
+ root.addEventListener("close",()=>{stopSpeech();toggle.setAttribute("aria-expanded","false");restoreDialogFocus(root,toggle);});
  nav.append(toggle);nav.after(root);
 }
 /**

@@ -50,3 +50,18 @@ for(const [entry,exit] of [["My day","Close My day"],["Staff practice","Close St
     }
   });
 }
+
+test("a delayed close event cannot steal the next keyboard action",async({page})=>{
+  await page.goto(url);
+  await press(page,"Audio settings");
+  const target=control(page,"Explore the student town");
+  await target.evaluate(node=>new Promise(resolve=>{
+    const dialog=document.querySelector("#audio-tools");
+    dialog.addEventListener("close",()=>resolve(),{once:true});
+    dialog.close();
+    node.focus();
+  }));
+  await expect(target).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(page.getByRole("heading",{name:"Student town · Explore"})).toBeVisible();
+});

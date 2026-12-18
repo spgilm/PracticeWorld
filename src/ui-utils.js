@@ -137,3 +137,11 @@ function pageChoices(label, pages, initial, select) {
   show(initial);
   return bar;
 }
+
+/** Native close usually restores focus synchronously. Its later close event
+ * must respect a user who has already focused another control. */
+function restoreDialogFocus(dialog, trigger) {
+  if (!dialog.open && (document.activeElement === document.body || dialog.contains(document.activeElement))) {
+    trigger.focus();
+  }
+}
