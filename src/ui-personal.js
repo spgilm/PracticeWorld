@@ -73,7 +73,7 @@ function renderPersonal(){
    if (roundActive) {
      const previous = button("Back to previous activity", leavePracticeRound);
      for (const control of [resume, previous, town]) control.dataset.scan = "true";
-     p.append(previous, town, ...manualScanControls(p));
+     p.append(previous, town, roundHelpControl(), ...manualScanControls(p));
    } else p.append(town);
    return;
  }

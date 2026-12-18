@@ -100,3 +100,25 @@ test("checkout change alternatives remain distinct and nonnegative, including ex
   assert.ok(exactPayments > 0, "exercise exact-payment boundary");
   assert.ok(nearExactPayments > 0, "exercise fifty-cent boundary");
 });
+
+test("voluntary restart and skip never complete abandoned orders, change difficulty or mutate prior history", () => {
+  for (const room of Object.keys(titles)) {
+    for (const extended of [false, true]) {
+      for (let seed = 0; seed < 64; seed++) {
+        const initial = start(room, seed * 65537, extended);
+        const progressed = choose(initial, initial.tasks[0].target);
+        const snapshot = structuredClone(progressed);
+        assert.deepEqual(transition(progressed, {type: "restart"}), initial);
+        const nextSeed = (Math.imul(1664525, initial.seed) + 1013904223) >>> 0;
+        const skipped = transition(progressed, {type: "skip"});
+        assert.deepEqual(skipped, start(room, nextSeed, extended));
+        assert.notEqual(skipped.seed, initial.seed);
+        assert.equal(skipped.history.length, 0);
+        assert.equal(skipped.index, 0);
+        assert.equal(skipped.count, 0);
+        assert.deepEqual(progressed, snapshot);
+        assert.strictEqual(transition(skipped, {type: "undo"}), skipped);
+      }
+    }
+  }
+});

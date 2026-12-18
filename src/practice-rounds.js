@@ -163,6 +163,8 @@ const practiceRounds = (() => {
 
   /** Undo restores the exact prior quantity, including across a stage boundary. */
   function transition(state, action) {
+    if (action.type === "restart") return start(state.room, state.seed, state.extended);
+    if (action.type === "skip") return start(state.room, Math.imul(1664525, state.seed) + 1013904223, state.extended);
     const {tasks, index, count, history} = state;
     if (action.type === "undo" && history.length) {
       return {...state, ...history.at(-1), history: history.slice(0, -1), notice: "Last action undone."};

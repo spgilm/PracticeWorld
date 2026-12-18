@@ -48,6 +48,14 @@ function leavePracticeRound() {
   restoreFeatureActionFocus(screen, "[data-round-entrance]", "roundEntrance", room, focusTitle);
 }
 
+/** A direct entry to the shared session communication board, including during breaks. */
+function roundHelpControl(add = button) {
+  const control = add("Communication and help", () => openSharedAACForRound(personal.roundRoom));
+  control.dataset.roundHelp = "true";
+  control.dataset.scan = "true";
+  return control;
+}
+
 /** Re-enter the current instruction rather than moving to unrelated controls. */
 function focusRoundInstruction() {
   const instruction = screen.querySelector(".round-instruction");
@@ -71,8 +79,12 @@ function renderPracticeRound(scene, add) {
   if (!quiet) scene.append(roundArtwork(room));
   scene.append(instruction, status);
 
-  function update(next, setting) {
+  function update(next, setting, clearClue = false) {
+    const changedStep = next.index !== state.index || next.seed !== state.seed || next.extended !== state.extended;
     personal = {...personal, rounds: {...personal.rounds, [room]: next}};
+    if (clearClue || changedStep) {
+      personal = {...personal, roundClues: {...personal.roundClues, [room]: false}};
+    }
     render();
     if (setting) restoreFeatureActionFocus(screen, "[data-round-setting]", "roundSetting", setting, focusRoundInstruction);
     else focusRoundInstruction();
@@ -109,25 +121,59 @@ function renderPracticeRound(scene, add) {
       control.classList.add("round-object");
       if (large) control.classList.add("round-large");
     }
-    const hint = el("p", "", "round-clue");
+    const hint = el("p", personal.roundClues?.[room] ? step.hint : "", "round-clue");
     hint.setAttribute("role", "status");
     scene.append(hint);
-    add("Show a clue", () => { hint.textContent = step.hint; });
+    const clue = add(personal.roundClues?.[room] ? "Hide clue" : "Show a clue", () => {
+      const visible = !personal.roundClues?.[room];
+      personal = {...personal, roundClues: {...personal.roundClues, [room]: visible}};
+      hint.textContent = visible ? step.hint : "";
+      clue.textContent = visible ? "Hide clue" : "Show a clue";
+      clue.setAttribute("aria-pressed", String(visible));
+    }, !!personal.roundClues?.[room]);
     const read = add("Read instruction", () => practiceAudio.readAuthored(instruction.textContent + ". " + progress.textContent));
     read.dataset.explicitAudio = "true";
   } else {
-    add("Replay this order", () => update(practiceRounds.start(room, state.seed, state.extended)));
-    add("Next order", () => update(practiceRounds.start(room, Math.imul(1664525, state.seed) + 1013904223, state.extended)));
+    add("Replay this order", () => update(practiceRounds.transition(state, {type: "restart"}), null, true));
+    add("Next order", () => update(practiceRounds.transition(state, {type: "skip"}), null, true));
+  }
+  if (step) {
+    const confirmation = el("section");
+    confirmation.setAttribute("aria-label", "Order change confirmation");
+    confirmation.hidden = true;
+    scene.append(confirmation);
+
+    function requestOrderChange(type, opener) {
+      confirmation.replaceChildren();
+      confirmation.hidden = false;
+      const message = type === "restart"
+        ? "Restart this same order? Your current order progress will be cleared."
+        : "Skip this order? A new order will start without marking this one complete.";
+      confirmation.append(el("p", message));
+      const keep = button("Keep current order", () => {
+        confirmation.replaceChildren();
+        confirmation.hidden = true;
+        opener.focus();
+      });
+      const confirm = button(type === "restart" ? "Confirm restart" : "Confirm skip",
+        () => update(practiceRounds.transition(state, {type}), null, true));
+      for (const control of [keep, confirm]) control.dataset.scan = "true";
+      confirmation.append(keep, confirm);
+      keep.focus();
+    }
+    const restart = add("Restart this order", () => requestOrderChange("restart", restart));
+    const skip = add("Skip this order", () => requestOrderChange("skip", skip));
   }
   if (state.history.length) add("Undo last object", () => update(practiceRounds.transition(state, {type: "undo"})));
   if (!state.history.length || !step) {
     for (const [label, extended] of [["Two choices", false], ["Three choices and extra steps", true]]) {
       const key = extended ? "extended" : "standard";
-      setting(label, key, () => update(practiceRounds.start(room, state.seed, extended), key), state.extended === extended);
+      setting(label, key, () => update(practiceRounds.start(room, state.seed, extended), key, true), state.extended === extended);
     }
   }
   setting("Larger objects", "large", () => adjust("large", !large), !!large);
   setting("Hide scenery", "quiet", () => adjust("quiet", !quiet), !!quiet);
   add("Back to previous activity", leavePracticeRound);
+  roundHelpControl(add);
   scene.append(el("small", "Order " + state.seed + (state.extended ? " · Extended" : " · Standard")));
 }

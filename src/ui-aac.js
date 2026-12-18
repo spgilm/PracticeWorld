@@ -10,13 +10,32 @@ const sharedAACCategories = [
 ];
 const sharedAACQuickWords = ["water", "a break", "help", "yes", "no", "more time", "stop", "thank you"];
 const sharedAACTones = ["sky", "sun", "mint", "lilac", "rose"];
+let sharedAACReturnRoom = null;
 
 /** Close the panel and return focus to its navigation button. */
 function closeSharedAAC(root, toggle) {
   stopSpeech();
   root.hidden = true;
   toggle.setAttribute("aria-expanded", "false");
-  toggle.focus();
+  const returnRoom = sharedAACReturnRoom;
+  sharedAACReturnRoom = null;
+  const roundHelp = returnRoom !== null && isPracticeRoundActive() && personal.roundRoom === returnRoom
+    ? screen.querySelector("[data-round-help]") : null;
+  (roundHelp || toggle).focus();
+}
+
+/** Open directly from a room; the persistent panel retains the same private draft. */
+function openSharedAACForRound(room) {
+  const root = document.getElementById("shared-aac");
+  const toggle = document.getElementById("shared-aac-toggle");
+  sharedAACReturnRoom = room;
+  if (root.hidden) {
+    root.hidden = false;
+    toggle.setAttribute("aria-expanded", "true");
+    refreshSharedAAC();
+  }
+  for (const control of root.querySelectorAll(".world-aac-actions button, [data-shared-aac-close]")) control.dataset.scan = "true";
+  root.querySelector("h2").focus();
 }
 
 /** Install the persistent communication panel during application startup. */
@@ -28,6 +47,7 @@ function installSharedAAC() {
   root.setAttribute("aria-label", "Shared communication tools");
 
   const toggle = button("Open communication tools", () => {
+    sharedAACReturnRoom = null;
     root.hidden = !root.hidden;
     toggle.setAttribute("aria-expanded", String(!root.hidden));
     if (root.hidden) {
@@ -47,6 +67,7 @@ function installSharedAAC() {
 
 /** Clear rendered controls during session reset; session.js owns the draft. */
 function resetSharedAAC() {
+  sharedAACReturnRoom = null;
   const root = document.getElementById("shared-aac");
   if (!root) return;
   root.hidden = true;
@@ -159,10 +180,18 @@ function refreshSharedAAC() {
       syncMessage();
     }),
     speak,
-    button("Request a break", () => document.getElementById("pause").click())
+    button("Request a break", () => {
+      const round = isPracticeRoundActive();
+      document.getElementById("pause").click();
+      if (round) root.querySelector("h2").focus();
+    })
   );
-  root.append(
-    actions, custom, ...manualScanControls(root),
-    button("Close communication tools", () => closeSharedAAC(root, document.getElementById("shared-aac-toggle")))
-  );
+  const close = button("Close communication tools", () => closeSharedAAC(root, document.getElementById("shared-aac-toggle")));
+  close.dataset.sharedAacClose = "true";
+  // In practice rooms the shared board's own manual scan includes message actions and exit.
+  if (isPracticeRoundActive()) {
+    for (const control of actions.querySelectorAll("button")) control.dataset.scan = "true";
+    close.dataset.scan = "true";
+  }
+  root.append(actions, custom, ...manualScanControls(root), close);
 }
