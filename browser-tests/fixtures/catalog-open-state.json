@@ -1,0 +1,18 @@
+{
+  "cookies": [],
+  "origins": [
+    {
+      "origin": "http://127.0.0.1:8000",
+      "localStorage": [
+        { "name": "practiceworld.catalogOpen.adventures", "value": "true" },
+        { "name": "practiceworld.catalogOpen.life-skills", "value": "true" },
+        { "name": "practiceworld.catalogOpen.conversations", "value": "true" },
+        { "name": "practiceworld.catalogOpen.staff-training", "value": "true" },
+        { "name": "practiceworld.catalogOpen.dsp-academy", "value": "true" },
+        { "name": "practiceworld.catalogOpen.workplace", "value": "true" },
+        { "name": "practiceworld.catalogOpen.hands-on", "value": "true" },
+        { "name": "practiceworld.catalogOpen.communication-lab", "value": "true" }
+      ]
+    }
+  ]
+}
