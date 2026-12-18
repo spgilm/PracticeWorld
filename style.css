@@ -1683,3 +1683,15 @@ body.large .world-aac-actions{grid-template-columns:repeat(2,minmax(0,1fr))}
  main:has(#shared-aac:not([hidden]))>#screen{grid-column:1;grid-row:4}
  main:has(#shared-aac:not([hidden]))>#announcement{grid-column:1;grid-row:5}
 }
+
+/* Free-play controls follow the illustrated outcome instead of competing with it.
+   Keep complete action labels and predictable large targets at narrow widths. */
+.free-play-actions,.free-play-scan{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:8px;margin:10px 0}
+.free-play-actions button,.free-play-scan button{min-height:48px;min-width:0;white-space:normal;overflow-wrap:normal;text-align:center}
+.free-play-feedback{font-weight:700}
+.cafe-play .cafe-summary{margin-bottom:4px}
+.cafe-play .cafe-counter{min-height:200px}
+@media(max-width:650px){
+ .cafe-ingredient-grid .world-tile,.cafe-drinks .world-tile,.market-object-grid .world-tile{overflow-wrap:normal}
+ .cafe-play .cafe-counter{min-height:195px}
+}

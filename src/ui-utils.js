@@ -86,3 +86,46 @@ function restoreFeatureActionFocus(root, selector, datasetKey, previous, fallbac
   if (next) next.focus();
   else fallback();
 }
+
+/**
+ * Mark a free-play action with a stable identity; primary tiles precede secondary
+ * commands in voluntary board scanning, regardless of visual placement.
+ */
+function freePlayAction(control, key, primary = false) {
+  control.dataset.freePlayAction = key;
+  control.dataset[primary ? "scan" : "scanSecondary"] = "true";
+  return control;
+}
+
+/** Keep the two scan buttons in the same focus context even after pointer activation. */
+function freePlayScan(root) {
+  const controls = manualScanControls(root);
+  controls.forEach((control, index) => {
+    control.dataset.freePlayAction = index ? "scan-activate" : "scan-next";
+    control.addEventListener("click", () => control.focus(), true);
+  });
+  const group = el("div", undefined, "free-play-scan");
+  group.setAttribute("role", "group");
+  group.setAttribute("aria-label", "Manual board scanning");
+  group.append(...controls);
+  return group;
+}
+
+/**
+ * Replace the activity after an action while preserving the equivalent native control.
+ * A scan activation keeps focus on the scanner; removed/disabled selections are cleared.
+ * Never carry a selection across a room boundary or onto a different collection item.
+ */
+function redrawFreePlay(root, key, redraw, keepSelection = true) {
+  const active = document.activeElement?.dataset.freePlayAction;
+  const scanning = active === "scan-activate" || active === "scan-next";
+  const previous = scanning && keepSelection ? root.querySelector(".scan-target")?.dataset.freePlayAction : null;
+  redraw();
+  const controls = [...root.querySelectorAll("[data-free-play-action]")].filter(b => !b.disabled);
+  if (scanning && previous) {
+    controls.find(b => b.dataset.freePlayAction === previous)?.classList.add("scan-target");
+  }
+  const next = controls.find(b => b.dataset.freePlayAction === (scanning ? active : key));
+  if (next) next.focus();
+  else focusTitle();
+}

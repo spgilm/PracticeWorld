@@ -35,8 +35,8 @@ function openCafePlay(){cafeOrigin=mode;mode="cafe-play";render();focusTitle();}
 function renderCafePlay(){
  const p=panel("Make a café snack");p.classList.add("cafe-play");
  const leave=()=>{cafeGame=cafePlay.transition(cafeGame,{type:"resume"});mode=cafeOrigin;render();focusTitle();};
- const act=(type,extra={})=>{const before=document.activeElement?.getAttribute("data-cafe-action");cafeGame=cafePlay.transition(cafeGame,{type,...extra});render();restoreFeatureActionFocus(screen,"[data-cafe-action]","cafeAction",before,focusTitle);if(type==="add"&&!reduceMotion&&!matchMedia("(prefers-reduced-motion: reduce)").matches){const layer=screen.querySelector(".cafe-stack .food-art:last-child");layer?.animate([{transform:"translate(-50%,-35px)",opacity:.45},{transform:"translate(-50%,0)",opacity:1}],{duration:280,easing:"ease-out"});}};
- if(cafeGame.paused){p.append(el("p","Your snack is waiting for you."),button("Keep playing",()=>act("resume"),"primary"),button("Leave café",leave));return;}
+ const act=(type,extra={})=>{const key=type==="add"||type==="drink"?type+":"+extra.id:type;redrawFreePlay(screen,key,()=>{cafeGame=cafePlay.transition(cafeGame,{type,...extra});render();},type!=="removeServing");if(type==="serve")announce("Your snack is ready. You can make another if you like.");if(type==="add"&&!reduceMotion&&!matchMedia("(prefers-reduced-motion: reduce)").matches){const layer=screen.querySelector(".cafe-stack .food-art:last-child");layer?.animate([{transform:"translate(-50%,-35px)",opacity:.45},{transform:"translate(-50%,0)",opacity:1}],{duration:280,easing:"ease-out"});}};
+ if(cafeGame.paused){p.append(el("p","Your snack is waiting for you."),freePlayAction(button("Keep playing",()=>act("resume"),"primary"),"resume"),freePlayAction(button("Leave café",leave),"leave"),freePlayScan(p));return;}
  const welcome=el("div",undefined,"cafe-play-welcome");welcome.append(worldMorgan(),el("p","Morgan: Make any snack you like! Tap ingredients to stack them on your plate. You can try different combinations."));p.append(welcome);
  const scene=el("div",undefined,"cafe-counter"),plate=el("div",undefined,"cafe-plate");
  plate.setAttribute("aria-label","Your snack");
@@ -44,19 +44,24 @@ function renderCafePlay(){
  const stack=el("div",undefined,"cafe-stack");cafeGame.layers.forEach((id,i)=>{const layer=foodArt(id);layer.style.bottom=(i*13)+"px";stack.append(layer);});plate.append(stack);
  const drink=el("div",undefined,"cafe-drink");if(cafeGame.drink)drink.append(foodArt(cafeGame.drink),el("p",cafeGame.drink));else drink.append(el("p","No drink"));
  scene.append(plate,drink);p.append(scene);
- const summary=el("p",cafeGame.layers.length?"On your plate: "+cafeGame.layers.join(", "):"Choose something to put on your plate.","cafe-summary");summary.setAttribute("role","status");p.append(summary);
+ const summary=el("p",cafeGame.layers.length?"On your plate: "+cafeGame.layers.join(", "):"Your plate is empty.","cafe-summary");summary.textContent+=" · "+(cafeGame.drink?"Drink: "+cafeGame.drink:"No drink")+(cafeGame.layers.length>=8?" · Plate full. Remove an ingredient or serve your snack.":"");
+ summary.setAttribute("role","status");p.append(summary);
+ const actions=el("div",undefined,"free-play-actions");actions.setAttribute("role","group");actions.setAttribute("aria-label","Snack actions");
+ const undo=freePlayAction(button("Remove last ingredient",()=>act("undo")),"undo");undo.disabled=!cafeGame.layers.length;
+ const serve=freePlayAction(button("Serve my snack",()=>act("serve"),"primary"),"serve");serve.disabled=!cafeGame.layers.length&&!cafeGame.drink;
+ const clear=freePlayAction(button("Clear plate",()=>act("clear")),"clear");clear.disabled=serve.disabled;
+ actions.append(undo,serve,clear);p.append(actions);
  const board=el("div",undefined,"cafe-ingredient-grid");
- const add=(id,label,fn)=>{const b=button(label,fn,"world-tile cafe-ingredient tone-"+["sun","mint","sky","rose","lilac"][board.children.length%5]);b.prepend(foodArt(id));b.dataset.scan="true";b.dataset.cafeAction=id;board.append(b);return b;};
+ const add=(id,label,fn)=>{const b=button(label,fn,"world-tile cafe-ingredient tone-"+["sun","mint","sky","rose","lilac"][board.children.length%5]);b.prepend(foodArt(id));freePlayAction(b,"add:"+id,true);board.append(b);return b;};
  p.append(el("h3","Choose ingredients"));
  for(const [id,label] of cafePlay.ingredients)add(id,"Add "+label,()=>act("add",{id})).disabled=cafeGame.layers.length>=8;
  p.append(board,el("h3","Choose a drink"));const drinks=el("div",undefined,"grid cafe-drinks");
- for(const [id,label] of cafePlay.drinks){const b=button(label,()=>act("drink",{id}),"world-tile tone-sky");b.prepend(foodArt(id));b.dataset.scan="true";b.dataset.cafeAction=id;b.setAttribute("aria-pressed",String(cafeGame.drink===id));drinks.append(b);}
- const none=button("No drink",()=>act("drink",{id:null}));none.dataset.scan="true";drinks.append(none);p.append(drinks);
- const actions=el("div",undefined,"world-support");const undo=button("Remove last ingredient",()=>act("undo"));undo.disabled=!cafeGame.layers.length;const serve=worldTile("Serve my snack",()=>act("serve"),"yes","mint");serve.disabled=!cafeGame.layers.length&&!cafeGame.drink;actions.append(undo,serve);p.append(actions,button("Clear plate",()=>act("clear")));
+ for(const [id,label] of cafePlay.drinks){const b=button(label,()=>act("drink",{id}),"world-tile tone-sky");b.prepend(foodArt(id));freePlayAction(b,"drink:"+id,true);b.setAttribute("aria-pressed",String(cafeGame.drink===id));drinks.append(b);}
+ const none=button("No drink",()=>act("drink",{id:null}));freePlayAction(none,"drink:null",true);none.setAttribute("aria-pressed",String(cafeGame.drink===null));drinks.append(none);p.append(drinks);
  const collection=el("section",undefined,"cafe-servings");collection.append(el("h3","Snacks you made"));
  if(!cafeGame.served.length)collection.append(el("p","Your creations will appear here."));
- cafeGame.served.forEach((item,index)=>{const card=el("div",undefined,"cafe-serving");const art=el("div",undefined,"cafe-serving-art");for(const id of [...item.layers,...(item.drink?[item.drink]:[])])art.append(foodArt(id));card.append(art,el("p",[...item.layers,...(item.drink?[item.drink]:[])].join(", ")),button("Remove snack "+(index+1),()=>act("removeServing",{index})));collection.append(card);});p.append(collection);
- p.append(...manualScanControls(p),button("Take a break",()=>act("pause")),button("Leave café",leave),guidance("Free play. No score or recipe to get right."));
+ cafeGame.served.forEach((item,index)=>{const card=el("div",undefined,"cafe-serving");const art=el("div",undefined,"cafe-serving-art");for(const id of [...item.layers,...(item.drink?[item.drink]:[])])art.append(foodArt(id));card.append(art,el("p",[...item.layers,...(item.drink?[item.drink]:[])].join(", ")),freePlayAction(button("Remove snack "+(index+1),()=>act("removeServing",{index})),"removeServing:"+index));collection.append(card);});p.append(collection);
+ p.append(freePlayScan(p),freePlayAction(button("Take a break",()=>act("pause")),"pause"),freePlayAction(button("Leave café",leave),"leave"),guidance("Free play. No score or recipe to get right."));
 }
 /**
  * Draw the current garden growth stage.
