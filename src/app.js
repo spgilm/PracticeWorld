@@ -179,7 +179,7 @@ function panel(title) {
  * @sideEffects None; never changes a session or starts audio.
  */
 function isPracticePaused() {
-  return marketGame.paused||cafeGame.paused||avatarPaused||learnerPaused||learnerChat?.paused||paused||townWalk.paused||centerPaused||recPaused||personalPaused||leisure?.paused||adventure?.paused||life?.paused||exploration?.paused||activity?.paused||grocery?.paused||kitchen?.paused||daily?.paused||helper?.paused;
+  return marketGame.paused||cafeGame.paused||avatarPaused||learnerPaused||learnerChat?.paused||paused||townWalk.paused||centerPaused||recPaused||(isPracticeRoundActive() ? isPracticeRoundPaused() : personalPaused)||leisure?.paused||adventure?.paused||life?.paused||exploration?.paused||activity?.paused||grocery?.paused||kitchen?.paused||daily?.paused||helper?.paused;
 }
 /**
  * Focus the current screen title and respect the narration pause policy.

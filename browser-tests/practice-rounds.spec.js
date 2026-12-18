@@ -81,3 +81,109 @@ test("practice instruction uses authored narration without routing private AAC t
   expect(routes).toContainEqual({route: "private", value: "My private message"});
   expect(routes.filter(entry => entry.route === "authored").map(entry => entry.value)).not.toContain("My private message");
 });
+
+test("connected practice entrances restore focus and preserve venue progress during voluntary breaks", async ({page}) => {
+  await page.setViewportSize({width: 390, height: 844});
+  await page.emulateMedia({reducedMotion: "reduce"});
+  await page.goto("http://127.0.0.1:8000/");
+  const control = name => page.getByRole("button", {name, exact: true});
+  const venueState = () => page.evaluate(() => ({
+    mode, personalRoom, marketRoom, cafeServiceOpen, recRoom,
+    marketGame, cafeGame, rec, laundry: personal.laundry, wallet: personal.wallet
+  }));
+  const entrances = [
+    ["market", "Shipping dock"],
+    ["market", "Checkout counter"],
+    ["laundry", "Linen service"],
+    ["bus", "Bus journey"],
+    ["restaurant", "Dining room"]
+  ];
+  for (const [venue, room] of entrances) {
+    await page.evaluate(venue => {
+      if (venue === "market") openMarketPlay("shift");
+      else if (venue === "laundry") openPersonal("laundry");
+      else if (venue === "bus") openRecreation("transit");
+      else { openCafePlay(); openRestaurantService(); }
+    }, venue);
+    const before = await venueState();
+    const entrance = control("Practice " + room);
+    await entrance.press("Enter");
+    const initial = await readOrder(page);
+    const step = initial.tasks[initial.index];
+    await control(step.objects[step.target]).press("Space");
+    const progressed = await readOrder(page);
+    expect(progressed.history).toHaveLength(1);
+    await page.locator("#pause").click();
+    await expect(page.locator(".round-object")).toHaveCount(0);
+    expect(await page.evaluate(() => isPracticeRoundPaused() && isPracticePaused())).toBe(true);
+    await control("Next board control").click();
+    await expect(control("Resume play")).toHaveClass(/scan-target/);
+    await control("Next board control").click();
+    await expect(control("Back to previous activity")).toHaveClass(/scan-target/);
+    await control("Activate selected control").click();
+    await expect(entrance).toBeFocused();
+    expect(await venueState()).toEqual(before);
+    expect(await page.evaluate(() => Boolean(isPracticePaused()))).toBe(false);
+    await entrance.press("Space");
+    await expect(control("Resume play")).toBeVisible();
+    expect(await readOrder(page)).toEqual(progressed);
+    await control("Resume play").press("Enter");
+    await expect(page.locator(".round-instruction")).toBeFocused();
+    expect(await readOrder(page)).toEqual(progressed);
+    await control("Back to previous activity").press("Enter");
+    await expect(entrance).toBeFocused();
+    expect(await venueState()).toEqual(before);
+  }
+});
+
+test("apartment practice rooms retain independent visual settings, pauses and order history", async ({page}) => {
+  await page.setViewportSize({width: 320, height: 700});
+  await page.goto("http://127.0.0.1:8000/");
+  await page.evaluate(() => openPersonal("apartment"));
+  const control = name => page.getByRole("button", {name, exact: true});
+  const shipping = control("Practice Shipping dock");
+  const guest = control("Practice Guest room");
+  await shipping.press("Enter");
+  await control("Three choices and extra steps").press("Space");
+  await expect(control("Three choices and extra steps")).toBeFocused();
+  await control("Larger objects").press("Space");
+  await expect(control("Larger objects")).toBeFocused();
+  await expect(control("Larger objects")).toHaveAttribute("aria-pressed", "true");
+  await control("Hide scenery").press("Enter");
+  await expect(control("Hide scenery")).toBeFocused();
+  await expect(control("Hide scenery")).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator(".round-art")).toHaveCount(0);
+  const order = await readOrder(page);
+  await control(order.tasks[0].objects[order.tasks[0].target]).click();
+  const shippingProgress = await readOrder(page);
+  await control("Take a break").press("Enter");
+  await control("Back to previous activity").press("Space");
+  await expect(shipping).toBeFocused();
+  await guest.press("Enter");
+  await expect(control("Resume play")).toHaveCount(0);
+  await expect(control("Larger objects")).toHaveAttribute("aria-pressed", "false");
+  await expect(control("Hide scenery")).toHaveAttribute("aria-pressed", "false");
+  await expect(page.locator(".round-art")).toBeVisible();
+  await expect(page.locator(".round-object")).toHaveCount(2);
+  const guestOrder = await readOrder(page);
+  await control(guestOrder.tasks[0].objects[guestOrder.tasks[0].target]).click();
+  const guestProgress = await readOrder(page);
+  await control("Back to previous activity").click();
+  await expect(guest).toBeFocused();
+  await shipping.press("Enter");
+  await expect(control("Resume play")).toBeVisible();
+  expect(await readOrder(page)).toEqual(shippingProgress);
+  await control("Resume play").press("Enter");
+  await expect(page.locator(".round-instruction")).toBeFocused();
+  await expect(control("Larger objects")).toHaveAttribute("aria-pressed", "true");
+  await expect(control("Hide scenery")).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator(".round-object")).toHaveCount(3);
+  await expect(page.locator(".round-art")).toHaveCount(0);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await control("Back to previous activity").click();
+  await guest.press("Enter");
+  expect(await readOrder(page)).toEqual(guestProgress);
+  await expect(control("Larger objects")).toHaveAttribute("aria-pressed", "false");
+  await expect(control("Hide scenery")).toHaveAttribute("aria-pressed", "false");
+  await expect(page.locator(".round-art")).toBeVisible();
+});

@@ -1,9 +1,26 @@
 "use strict";
 
+/** True only while one of the practice rooms owns the screen. */
+function isPracticeRoundActive() {
+  return mode === "personal" && personalRoom === "round";
+}
+
+/** A paused order never pauses another room or its originating venue. */
+function isPracticeRoundPaused() {
+  return isPracticeRoundActive() && personal.roundPauses?.[personal.roundRoom] === true;
+}
+
+function setPracticeRoundPaused(value) {
+  if (!isPracticeRoundActive()) return;
+  personal = {...personal, roundPauses: {...personal.roundPauses, [personal.roundRoom]: value === true}};
+}
+
 /** Enter from a venue without replacing its order, inventory or navigation origin. */
 function openPracticeRound(room) {
+  if (!Object.hasOwn(practiceRounds.titles, room)) return;
   const saved = personal.rounds?.[room];
-  personal = {...personal, roundRoom: room, roundOrigin: {mode, personalRoom},
+  const origin = isPracticeRoundActive() ? personal.roundOrigin : {mode, personalRoom};
+  personal = {...personal, roundRoom: room, roundOrigin: origin,
     rounds: {...personal.rounds, [room]: saved || practiceRounds.start(room, Math.floor(Math.random() * 4294967296))}};
   personalRoom = "round";
   mode = "personal";
@@ -11,11 +28,31 @@ function openPracticeRound(room) {
   focusTitle();
 }
 
-/** Provide the same switch access as other venue controls. */
-function roundEntrance(room) {
-  const control = button("Practice " + practiceRounds.titles[room], () => openPracticeRound(room));
+/** Provide the same switch access as other venue controls and a stable return-focus identity. */
+function roundEntrance(room, add = button) {
+  const control = add("Practice " + practiceRounds.titles[room], () => openPracticeRound(room));
   control.dataset.scan = "true";
+  control.dataset.roundEntrance = room;
   return control;
+}
+
+/** Leave voluntarily, even during a break; order, pause and preferences remain intact. */
+function leavePracticeRound() {
+  if (!isPracticeRoundActive() || !personal.roundOrigin) return;
+  const {mode: originMode, personalRoom: originRoom} = personal.roundOrigin;
+  const room = personal.roundRoom;
+  personal = {...personal, roundOrigin: null};
+  mode = originMode;
+  personalRoom = originRoom;
+  render();
+  restoreFeatureActionFocus(screen, "[data-round-entrance]", "roundEntrance", room, focusTitle);
+}
+
+/** Re-enter the current instruction rather than moving to unrelated controls. */
+function focusRoundInstruction() {
+  const instruction = screen.querySelector(".round-instruction");
+  if (instruction) instruction.focus();
+  else focusTitle();
 }
 
 /** Present one step at a time. The participant can change visual supports independently in each room. */
@@ -34,15 +71,21 @@ function renderPracticeRound(scene, add) {
   if (!quiet) scene.append(roundArtwork(room));
   scene.append(instruction, status);
 
-  function update(next) {
+  function update(next, setting) {
     personal = {...personal, rounds: {...personal.rounds, [room]: next}};
     render();
-    document.querySelector(".round-instruction").focus();
+    if (setting) restoreFeatureActionFocus(screen, "[data-round-setting]", "roundSetting", setting, focusRoundInstruction);
+    else focusRoundInstruction();
   }
 
-  function adjust(options) {
-    personal = {...personal, roundAccess: {...personal.roundAccess, [room]: {large, quiet, ...options}}};
-    update(state);
+  function adjust(key, value) {
+    personal = {...personal, roundAccess: {...personal.roundAccess, [room]: {large, quiet, [key]: value}}};
+    update(state, key);
+  }
+
+  function setting(label, key, action, pressed) {
+    const control = add(label, action, pressed);
+    control.dataset.roundSetting = key;
   }
 
   if (state.history.length) {
@@ -79,16 +122,12 @@ function renderPracticeRound(scene, add) {
   if (state.history.length) add("Undo last object", () => update(practiceRounds.transition(state, {type: "undo"})));
   if (!state.history.length || !step) {
     for (const [label, extended] of [["Two choices", false], ["Three choices and extra steps", true]]) {
-      add(label, () => update(practiceRounds.start(room, state.seed, extended)), state.extended === extended);
+      const key = extended ? "extended" : "standard";
+      setting(label, key, () => update(practiceRounds.start(room, state.seed, extended), key), state.extended === extended);
     }
   }
-  add("Larger objects", () => adjust({large: !large}), !!large);
-  add("Hide scenery", () => adjust({quiet: !quiet}), !!quiet);
-  add("Back to previous activity", () => {
-    mode = personal.roundOrigin.mode;
-    personalRoom = personal.roundOrigin.personalRoom;
-    render();
-    focusTitle();
-  });
+  setting("Larger objects", "large", () => adjust("large", !large), !!large);
+  setting("Hide scenery", "quiet", () => adjust("quiet", !quiet), !!quiet);
+  add("Back to previous activity", leavePracticeRound);
   scene.append(el("small", "Order " + state.seed + (state.extended ? " · Extended" : " · Standard")));
 }

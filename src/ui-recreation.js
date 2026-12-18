@@ -184,7 +184,7 @@ function visitRecreationStop(stop, back) {
 
 /** Present the current stop and actions permitted by the ride state. */
 function renderRecreationTransit(scene, add, act, p, back) {
-  add("Practice Bus journey", () => openPracticeRound("transportation"));
+  roundEntrance("transportation", add);
   const stop = recreation.stops[rec.stop];
   scene.append(
     el("p", "Current stop: " + stop),

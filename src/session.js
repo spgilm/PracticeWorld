@@ -79,7 +79,10 @@ function pausePracticeSession(){
     case "downtown": townWalk=downtown.transition(townWalk,{type:"pause"});break;
     case "center": centerPaused=true;break;
     case "recreation": recPaused=true;break;
-    case "personal": personalPaused=true;break;
+    case "personal":
+      if (isPracticeRoundActive()) setPracticeRoundPaused(true);
+      else personalPaused=true;
+      break;
     case "leisure": leisure=townLeisure.transition(leisure,{type:"pause"});break;
     case "adventure": adventure=adventureKit.transition(adventure,{type:"pause"});break;
     case "daily": daily=Y.transition(daily,{type:"pause"});break;
