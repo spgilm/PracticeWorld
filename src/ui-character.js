@@ -33,11 +33,27 @@ const avatarPalettes = Object.freeze({
 });
 const outfitColors = Object.freeze({teal:"#286c62",blue:"#385a93",plum:"#85476d",gold:"#94601e"});
 
+// Authored immutable SVG fragments reused across independently rendered characters.
+const characterHairShapes = Object.freeze({
+    waves:'<path d="M69 87Q48 43 76 28Q96 8 122 25Q148 8 168 32Q187 53 169 87L158 70Q142 72 124 49Q104 77 75 78Z"/>',
+    bob:'<path d="M68 99V59Q68 22 120 22Q171 22 173 63V104L155 118L157 70Q128 65 112 45Q93 66 82 73L84 116Z"/>',
+    short:'<path d="M72 75L71 49Q78 22 121 22Q161 24 170 51L166 74L153 58L145 45L91 50L83 73Z"/>',
+    curls:'<path d="M69 80Q49 58 65 43Q62 23 82 25Q92 8 112 20Q130 9 142 24Q164 14 174 39Q191 53 169 81L154 64Q130 78 111 51Q93 69 79 75Z"/>',
+    sweep:'<path d="M69 78Q63 24 115 20Q169 16 174 66L162 83Q153 53 135 45Q101 70 77 69Z"/>',
+    long:'<path d="M66 111V57Q67 20 120 20Q174 20 175 58V141L153 135L158 71Q125 66 109 43Q90 66 82 71L86 135L66 141Z"/>',
+    braids:'<path d="M70 80Q58 22 120 22Q179 22 170 80L153 62Q120 65 102 45L84 69Z"/><path d="M74 80Q55 88 70 102Q54 112 70 124Q57 136 72 148L83 143Q93 130 81 120Q94 107 82 98Q92 87 81 79Z M159 79Q148 87 160 98Q148 108 160 120Q148 132 159 145L170 148Q185 134 172 123Q186 111 173 101Q187 88 169 80Z"/>',
+    bald:"",
+    cap:'<path d="M65 61Q65 26 120 23Q173 25 174 63H65Z"/><path d="M66 61H187Q190 67 176 71H69Z"/>'
+});
+
+const characterAccessoryShapes = Object.freeze({hat:'<path d="M68 48Q68 15 120 15Q171 15 173 48Z" fill="#386c74" stroke="#263943" stroke-width="3"/><path d="M57 48H187Q197 57 174 60H67Z" fill="#386c74" stroke="#263943" stroke-width="3"/>',scarf:'<path d="M101 124Q120 135 141 124L145 143L125 151L139 207L118 216L104 149L96 142Z" fill="#bd8451" stroke="#704a31" stroke-width="3"/>',bag:'<path d="M79 138L157 207" stroke="#624b36" stroke-width="9"/><rect x="142" y="193" width="47" height="49" rx="8" fill="#9d7959" stroke="#624b36" stroke-width="3"/><path d="M145 205H186" stroke="#e8c99a" stroke-width="3"/>',headphones:'<path d="M68 83V58Q68 11 120 11Q172 11 172 58V83" fill="none" stroke="#365789" stroke-width="9"/><rect x="58" y="72" width="19" height="35" rx="8" fill="#7db9ec" stroke="#263943" stroke-width="3"/><rect x="163" y="72" width="19" height="35" rx="8" fill="#7db9ec" stroke="#263943" stroke-width="3"/>'});
+
 /**
  * Draw a full-body character from a finite authored palette.
  * @param {string} name Authored character identity.
  * @param {string} pose Authored display pose, not an inferred emotion.
  * @param {string} outfit Optional participant avatar outfit ID.
+ * @param {object} [draft] Optional avatar editor draft, sanitized before rendering.
  * @returns {SVGElement} Decorative original artwork, with a speech-driven mouth.
  */
 function characterIllustration(name, pose = "listening", outfit, draft) {
@@ -56,17 +72,7 @@ function characterIllustration(name, pose = "listening", outfit, draft) {
   svg.dataset.pose = ["speaking","listening","thinking","waiting"].includes(pose) ? pose : "listening";
   svg.dataset.speaking = "false";
   // All SVG markup is authored; only finite palette values enter attribute strings.
-  const hairShapes = {
-    waves:'<path d="M69 87Q48 43 76 28Q96 8 122 25Q148 8 168 32Q187 53 169 87L158 70Q142 72 124 49Q104 77 75 78Z"/>',
-    bob:'<path d="M68 99V59Q68 22 120 22Q171 22 173 63V104L155 118L157 70Q128 65 112 45Q93 66 82 73L84 116Z"/>',
-    short:'<path d="M72 75L71 49Q78 22 121 22Q161 24 170 51L166 74L153 58L145 45L91 50L83 73Z"/>',
-    curls:'<path d="M69 80Q49 58 65 43Q62 23 82 25Q92 8 112 20Q130 9 142 24Q164 14 174 39Q191 53 169 81L154 64Q130 78 111 51Q93 69 79 75Z"/>',
-    sweep:'<path d="M69 78Q63 24 115 20Q169 16 174 66L162 83Q153 53 135 45Q101 70 77 69Z"/>',
-    long:'<path d="M66 111V57Q67 20 120 20Q174 20 175 58V141L153 135L158 71Q125 66 109 43Q90 66 82 71L86 135L66 141Z"/>',
-    braids:'<path d="M70 80Q58 22 120 22Q179 22 170 80L153 62Q120 65 102 45L84 69Z"/><path d="M74 80Q55 88 70 102Q54 112 70 124Q57 136 72 148L83 143Q93 130 81 120Q94 107 82 98Q92 87 81 79Z M159 79Q148 87 160 98Q148 108 160 120Q148 132 159 145L170 148Q185 134 172 123Q186 111 173 101Q187 88 169 80Z"/>',
-    bald:"",
-    cap:'<path d="M65 61Q65 26 120 23Q173 25 174 63H65Z"/><path d="M66 61H187Q190 67 176 71H69Z"/>'
-  };
+
   svg.innerHTML = '<ellipse cx="120" cy="326" rx="79" ry="10" fill="#233a43" opacity=".20"/>'
     + '<path d="M83 216H157L154 282L150 312H126L120 258L113 312H89L85 282Z" fill="'+trousers+'" stroke="#263943" stroke-width="3"/>'
     + '<path d="M88 306H113V322H78Q68 318 78 312Z M126 306H150L164 313Q172 322 158 322H126Z" fill="#303944"/>'
@@ -78,24 +84,54 @@ function characterIllustration(name, pose = "listening", outfit, draft) {
     + (style==='bald'?'':'<ellipse cx="120" cy="77" rx="51" ry="60" fill="'+hair+'"/>')
     + '<ellipse cx="120" cy="83" rx="43" ry="49" fill="'+skin+'" stroke="#805640" stroke-width="1.5"/>'
     + '<circle cx="76" cy="84" r="9" fill="'+skin+'"/><circle cx="164" cy="84" r="9" fill="'+skin+'"/>'
-    + '<g fill="'+hair+'">'+hairShapes[style]+'</g>'
+    + '<g fill="'+hair+'">'+characterHairShapes[style]+'</g>'
     + '<path d="M91 74Q101 69 109 74M131 74Q139 69 149 74" stroke="#523e35" stroke-width="3" fill="none" stroke-linecap="round"/>'
     + '<ellipse cx="100" cy="82" rx="7" ry="5" fill="#fff9eb"/><ellipse cx="140" cy="82" rx="7" ry="5" fill="#fff9eb"/>'
     + '<circle cx="101" cy="82" r="3.6" fill="'+eyes+'"/><circle cx="139" cy="82" r="3.6" fill="'+eyes+'"/>'
     + '<path d="M120 84L116 96H123" stroke="#775444" stroke-width="2" fill="none" stroke-linecap="round"/>'
     + '<ellipse class="avatar-mouth-open" cx="120" cy="108" rx="11" ry="7" fill="#673d37"/>'
     + '<path class="avatar-mouth-closed" d="M109 107Q120 114 131 107" fill="none" stroke="#73443d" stroke-width="3" stroke-linecap="round"/>';
-  // Authored accessory artwork, restricted to the player; no participant data.
-  if(key==="Player"){
-    const accessories={hat:'<path d="M68 48Q68 15 120 15Q171 15 173 48Z" fill="#386c74" stroke="#263943" stroke-width="3"/><path d="M57 48H187Q197 57 174 60H67Z" fill="#386c74" stroke="#263943" stroke-width="3"/>',scarf:'<path d="M101 124Q120 135 141 124L145 143L125 151L139 207L118 216L104 149L96 142Z" fill="#bd8451" stroke="#704a31" stroke-width="3"/>',bag:'<path d="M79 138L157 207" stroke="#624b36" stroke-width="9"/><rect x="142" y="193" width="47" height="49" rx="8" fill="#9d7959" stroke="#624b36" stroke-width="3"/><path d="M145 205H186" stroke="#e8c99a" stroke-width="3"/>'};
-    const selected=profile.accessory;
-    accessories.headphones='<path d="M68 83V58Q68 11 120 11Q172 11 172 58V83" fill="none" stroke="#365789" stroke-width="9"/><rect x="58" y="72" width="19" height="35" rx="8" fill="#7db9ec" stroke="#263943" stroke-width="3"/><rect x="163" y="72" width="19" height="35" rx="8" fill="#7db9ec" stroke="#263943" stroke-width="3"/>';
-    if(profile.facial==="beard")svg.insertAdjacentHTML("beforeend",'<path d="M80 93Q86 117 103 119L120 124L137 119Q154 117 160 93L156 118Q120 150 84 118Z" fill="'+hair+'" opacity=".9"/><path d="M108 107Q120 114 132 107" fill="none" stroke="#f0b997" stroke-width="3"/>');
-    if(profile.facial==="mustache")svg.insertAdjacentHTML("beforeend",'<path d="M120 100Q106 94 98 106Q108 109 120 104Q132 109 142 106Q134 94 120 100Z" fill="'+hair+'"/>');
-    if(profile.glasses!=="none"){const frames=profile.glasses==="round"?'<circle cx="100" cy="82" r="15"/><circle cx="140" cy="82" r="15"/>':'<rect x="84" y="69" width="32" height="26" rx="4"/><rect x="124" y="69" width="32" height="26" rx="4"/>';svg.insertAdjacentHTML("beforeend",'<g fill="none" stroke="#293954" stroke-width="3.5">'+frames+'<path d="M115 81Q120 77 125 81M84 80L76 77M156 80L164 77"/></g>');}
-    if(Object.hasOwn(accessories,selected)){svg.dataset.accessory=selected;svg.insertAdjacentHTML("beforeend",accessories[selected]);}
-  }
+  if(profile)applyCharacterAccessories(svg,profile,hair);
   return svg;
+}
+
+/**
+ * Append allowlisted player-only overlays to an independently rendered portrait.
+ * @param {SVGElement} svg New portrait element.
+ * @param {object} profile Sanitized appearance.
+ * @param {string} hair Authored hair color.
+ * @returns {void} Appends decorative SVG markup; never retains participant data.
+ */
+function applyCharacterAccessories(svg,profile,hair){
+  const selected=profile.accessory;
+  if(profile.facial==="beard")svg.insertAdjacentHTML("beforeend",'<path d="M80 93Q86 117 103 119L120 124L137 119Q154 117 160 93L156 118Q120 150 84 118Z" fill="'+hair+'" opacity=".9"/><path d="M108 107Q120 114 132 107" fill="none" stroke="#f0b997" stroke-width="3"/>');
+  if(profile.facial==="mustache")svg.insertAdjacentHTML("beforeend",'<path d="M120 100Q106 94 98 106Q108 109 120 104Q132 109 142 106Q134 94 120 100Z" fill="'+hair+'"/>');
+  if(profile.glasses!=="none"){const frames=profile.glasses==="round"?'<circle cx="100" cy="82" r="15"/><circle cx="140" cy="82" r="15"/>':'<rect x="84" y="69" width="32" height="26" rx="4"/><rect x="124" y="69" width="32" height="26" rx="4"/>';svg.insertAdjacentHTML("beforeend",'<g fill="none" stroke="#293954" stroke-width="3.5">'+frames+'<path d="M115 81Q120 77 125 81M84 80L76 77M156 80L164 77"/></g>');}
+  if(Object.hasOwn(characterAccessoryShapes,selected)){svg.dataset.accessory=selected;svg.insertAdjacentHTML("beforeend",characterAccessoryShapes[selected]);}
+}
+
+// Immutable authored backgrounds; fresh SVG nodes are still created by each render.
+const characterBackdropArt=Object.freeze({
+  shop: '<rect width="640" height="360" fill="#d9e5e6"/><path d="M0 241H640V360H0Z" fill="#a9b9b9"/><path d="M0 300H640M145 241L95 360M320 241V360M495 241L545 360" stroke="#8c9d9e" stroke-width="2"/><g fill="#967b60" stroke="#705a45" stroke-width="4"><rect x="17" y="34" width="155" height="208" rx="5"/><rect x="468" y="34" width="155" height="208" rx="5"/></g><g stroke="#ecd5ae" stroke-width="8"><path d="M23 100H166M23 169H166M23 232H166M474 100H617M474 169H617M474 232H617"/></g><g fill="#d8aa5d"><rect x="32" y="52" width="30" height="43" rx="3"/><rect x="107" y="120" width="40" height="44" rx="4"/><rect x="489" y="53" width="38" height="42" rx="4"/></g><g fill="#71998d"><rect x="74" y="46" width="30" height="49" rx="4"/><rect x="34" y="118" width="42" height="46" rx="5"/><rect x="551" y="119" width="42" height="45" rx="3"/></g><g fill="#b55c53"><circle cx="49" cy="211" r="15"/><circle cx="78" cy="211" r="15"/><circle cx="107" cy="211" r="15"/><rect x="543" y="49" width="43" height="46" rx="4"/></g><rect x="230" y="22" width="180" height="36" rx="8" fill="#4d7e73"/><path d="M250 40H390" stroke="#c4ddd3" stroke-width="7" stroke-linecap="round"/>',
+  outside: '<rect width="640" height="360" fill="#b5dbe7"/><circle cx="516" cy="49" r="30" fill="#f6dda0"/><path d="M0 170Q170 93 320 166T640 168V360H0Z" fill="#9cbd90"/><path d="M0 270Q320 235 640 270V360H0Z" fill="#d8c5a4"/><g fill="#ecd7b2" stroke="#a58c6b" stroke-width="3"><rect x="18" y="93" width="125" height="108" rx="4"/><rect x="484" y="115" width="138" height="87" rx="4"/></g><g fill="#ad6854"><path d="M7 96L80 52 153 96Z"/><path d="M473 117L553 77 632 117Z"/></g><g fill="#7da5b1"><rect x="33" y="112" width="31" height="32" rx="3"/><rect x="500" y="131" width="38" height="33" rx="3"/></g><path d="M177 102V225M448 116V223" stroke="#785b42" stroke-width="13"/><g fill="#628c63"><circle cx="177" cy="88" r="48"/><circle cx="448" cy="103" r="40"/></g><path d="M32 257H162M45 260V288M149 260V288" stroke="#806749" stroke-width="13" stroke-linecap="round"/>',
+  home: '<rect width="640" height="360" fill="#eee2ce"/><path d="M0 239H640V360H0Z" fill="#c7ae8e"/><path d="M0 300H640M100 239L70 360M260 239L245 360M420 239L435 360M580 239L610 360" stroke="#ac9171" stroke-width="2"/><rect x="27" y="30" width="163" height="133" rx="5" fill="#a9d2dc" stroke="#faf3e4" stroke-width="10"/><path d="M108 34V159M31 96H186" stroke="#faf3e4" stroke-width="7"/><path d="M26 28H192" stroke="#9a7858" stroke-width="5"/><path d="M28 165Q56 103 50 29M189 165Q160 103 166 29" fill="#92aaa0" opacity=".9"/><rect x="15" y="207" width="202" height="69" rx="17" fill="#799a88"/><rect x="29" y="172" width="172" height="71" rx="22" fill="#8daf9b"/><rect x="34" y="229" width="164" height="33" rx="10" fill="#bad0b8"/><rect x="474" y="39" width="137" height="196" rx="4" fill="#a88766" stroke="#886a4d" stroke-width="4"/><path d="M482 107H604M482 173H604" stroke="#785b42" stroke-width="6"/><g fill="#b46b70"><rect x="490" y="60" width="19" height="44"/><rect x="536" y="128" width="20" height="42"/></g><g fill="#6d99a7"><rect x="514" y="55" width="20" height="49"/><rect x="565" y="126" width="16" height="44"/></g><ellipse cx="320" cy="302" rx="192" ry="39" fill="#b8cbb8" opacity=".8"/>',
+  kitchen: '<rect width="640" height="360" fill="#e4e9db"/><path d="M0 245H640V360H0Z" fill="#cbb899"/><g fill="#d8c3a2" stroke="#ad9271" stroke-width="4"><rect x="18" y="28" width="185" height="92" rx="5"/><rect x="437" y="28" width="185" height="92" rx="5"/><rect x="20" y="176" width="196" height="94" rx="5"/><rect x="424" y="176" width="196" height="94" rx="5"/></g><path d="M110 30V118M530 30V118M118 179V266M521 179V266" stroke="#ad9271" stroke-width="3"/><rect x="12" y="163" width="216" height="18" rx="6" fill="#8f7861"/><rect x="412" y="163" width="216" height="18" rx="6" fill="#8f7861"/><rect x="46" y="145" width="62" height="18" rx="8" fill="#9abac1"/><path d="M77 147V130Q77 116 94 119V135" fill="none" stroke="#688a94" stroke-width="6"/><rect x="468" y="128" width="53" height="34" rx="7" fill="#b97758"/><path d="M479 127V119H510V127" stroke="#8d5b43" stroke-width="4"/><rect x="248" y="28" width="144" height="94" rx="5" fill="#a8ced6" stroke="#fbf5df" stroke-width="7"/><path d="M320 32V119M251 75H388" stroke="#fbf5df" stroke-width="5"/>',
+  bus: '<rect width="640" height="360" fill="#badce6"/><path d="M0 218H640V360H0Z" fill="#87969c"/><path d="M0 303H640" stroke="#f5dc94" stroke-width="7" stroke-dasharray="44 25"/><rect x="20" y="92" width="165" height="140" rx="6" fill="#b2ccd0" stroke="#547a80" stroke-width="8"/><path d="M14 91H191M34 196H168" stroke="#476e76" stroke-width="13"/><rect x="454" y="109" width="170" height="113" rx="17" fill="#d5ad52" stroke="#9f7938" stroke-width="4"/><rect x="469" y="123" width="140" height="50" rx="6" fill="#96c4d1"/><path d="M514 123V173M562 123V173" stroke="#587d89" stroke-width="4"/><circle cx="487" cy="222" r="19" fill="#33454d"/><circle cx="592" cy="222" r="19" fill="#33454d"/>'
+});
+const characterBackdropKinds=Object.freeze({
+ store:"shop",stock:"shop",checkout:"shop",work:"shop",shopping:"shop",
+ street:"outside",community:"outside",outdoor:"outside",
+ bus:"bus",travel:"bus",kitchen:"kitchen",cafe:"kitchen",sandwich:"kitchen",fruit:"kitchen"
+});
+
+/**
+ * Resolve authored background markup without allocating setting arrays on every render.
+ * @param {string} setting Authored context.
+ * @returns {string} Static decorative markup, with a home fallback.
+ */
+function characterBackdropMarkup(setting){
+ const kind=typeof setting==="string"&&Object.hasOwn(characterBackdropKinds,setting)?characterBackdropKinds[setting]:"home";
+ return characterBackdropArt[kind];
 }
 
 /**
@@ -109,15 +145,7 @@ function characterBackdrop(setting) {
   svg.setAttribute("preserveAspectRatio","xMidYMid slice");
   svg.setAttribute("aria-hidden","true");
   svg.classList.add("avatar-backdrop");
-  const shop = '<rect width="640" height="360" fill="#d9e5e6"/><path d="M0 241H640V360H0Z" fill="#a9b9b9"/><path d="M0 300H640M145 241L95 360M320 241V360M495 241L545 360" stroke="#8c9d9e" stroke-width="2"/><g fill="#967b60" stroke="#705a45" stroke-width="4"><rect x="17" y="34" width="155" height="208" rx="5"/><rect x="468" y="34" width="155" height="208" rx="5"/></g><g stroke="#ecd5ae" stroke-width="8"><path d="M23 100H166M23 169H166M23 232H166M474 100H617M474 169H617M474 232H617"/></g><g fill="#d8aa5d"><rect x="32" y="52" width="30" height="43" rx="3"/><rect x="107" y="120" width="40" height="44" rx="4"/><rect x="489" y="53" width="38" height="42" rx="4"/></g><g fill="#71998d"><rect x="74" y="46" width="30" height="49" rx="4"/><rect x="34" y="118" width="42" height="46" rx="5"/><rect x="551" y="119" width="42" height="45" rx="3"/></g><g fill="#b55c53"><circle cx="49" cy="211" r="15"/><circle cx="78" cy="211" r="15"/><circle cx="107" cy="211" r="15"/><rect x="543" y="49" width="43" height="46" rx="4"/></g><rect x="230" y="22" width="180" height="36" rx="8" fill="#4d7e73"/><path d="M250 40H390" stroke="#c4ddd3" stroke-width="7" stroke-linecap="round"/>';
-  const outside = '<rect width="640" height="360" fill="#b5dbe7"/><circle cx="516" cy="49" r="30" fill="#f6dda0"/><path d="M0 170Q170 93 320 166T640 168V360H0Z" fill="#9cbd90"/><path d="M0 270Q320 235 640 270V360H0Z" fill="#d8c5a4"/><g fill="#ecd7b2" stroke="#a58c6b" stroke-width="3"><rect x="18" y="93" width="125" height="108" rx="4"/><rect x="484" y="115" width="138" height="87" rx="4"/></g><g fill="#ad6854"><path d="M7 96L80 52 153 96Z"/><path d="M473 117L553 77 632 117Z"/></g><g fill="#7da5b1"><rect x="33" y="112" width="31" height="32" rx="3"/><rect x="500" y="131" width="38" height="33" rx="3"/></g><path d="M177 102V225M448 116V223" stroke="#785b42" stroke-width="13"/><g fill="#628c63"><circle cx="177" cy="88" r="48"/><circle cx="448" cy="103" r="40"/></g><path d="M32 257H162M45 260V288M149 260V288" stroke="#806749" stroke-width="13" stroke-linecap="round"/>';
-  const home = '<rect width="640" height="360" fill="#eee2ce"/><path d="M0 239H640V360H0Z" fill="#c7ae8e"/><path d="M0 300H640M100 239L70 360M260 239L245 360M420 239L435 360M580 239L610 360" stroke="#ac9171" stroke-width="2"/><rect x="27" y="30" width="163" height="133" rx="5" fill="#a9d2dc" stroke="#faf3e4" stroke-width="10"/><path d="M108 34V159M31 96H186" stroke="#faf3e4" stroke-width="7"/><path d="M26 28H192" stroke="#9a7858" stroke-width="5"/><path d="M28 165Q56 103 50 29M189 165Q160 103 166 29" fill="#92aaa0" opacity=".9"/><rect x="15" y="207" width="202" height="69" rx="17" fill="#799a88"/><rect x="29" y="172" width="172" height="71" rx="22" fill="#8daf9b"/><rect x="34" y="229" width="164" height="33" rx="10" fill="#bad0b8"/><rect x="474" y="39" width="137" height="196" rx="4" fill="#a88766" stroke="#886a4d" stroke-width="4"/><path d="M482 107H604M482 173H604" stroke="#785b42" stroke-width="6"/><g fill="#b46b70"><rect x="490" y="60" width="19" height="44"/><rect x="536" y="128" width="20" height="42"/></g><g fill="#6d99a7"><rect x="514" y="55" width="20" height="49"/><rect x="565" y="126" width="16" height="44"/></g><ellipse cx="320" cy="302" rx="192" ry="39" fill="#b8cbb8" opacity=".8"/>';
-  const kitchen = '<rect width="640" height="360" fill="#e4e9db"/><path d="M0 245H640V360H0Z" fill="#cbb899"/><g fill="#d8c3a2" stroke="#ad9271" stroke-width="4"><rect x="18" y="28" width="185" height="92" rx="5"/><rect x="437" y="28" width="185" height="92" rx="5"/><rect x="20" y="176" width="196" height="94" rx="5"/><rect x="424" y="176" width="196" height="94" rx="5"/></g><path d="M110 30V118M530 30V118M118 179V266M521 179V266" stroke="#ad9271" stroke-width="3"/><rect x="12" y="163" width="216" height="18" rx="6" fill="#8f7861"/><rect x="412" y="163" width="216" height="18" rx="6" fill="#8f7861"/><rect x="46" y="145" width="62" height="18" rx="8" fill="#9abac1"/><path d="M77 147V130Q77 116 94 119V135" fill="none" stroke="#688a94" stroke-width="6"/><rect x="468" y="128" width="53" height="34" rx="7" fill="#b97758"/><path d="M479 127V119H510V127" stroke="#8d5b43" stroke-width="4"/><rect x="248" y="28" width="144" height="94" rx="5" fill="#a8ced6" stroke="#fbf5df" stroke-width="7"/><path d="M320 32V119M251 75H388" stroke="#fbf5df" stroke-width="5"/>';
-  const bus = '<rect width="640" height="360" fill="#badce6"/><path d="M0 218H640V360H0Z" fill="#87969c"/><path d="M0 303H640" stroke="#f5dc94" stroke-width="7" stroke-dasharray="44 25"/><rect x="20" y="92" width="165" height="140" rx="6" fill="#b2ccd0" stroke="#547a80" stroke-width="8"/><path d="M14 91H191M34 196H168" stroke="#476e76" stroke-width="13"/><rect x="454" y="109" width="170" height="113" rx="17" fill="#d5ad52" stroke="#9f7938" stroke-width="4"/><rect x="469" y="123" width="140" height="50" rx="6" fill="#96c4d1"/><path d="M514 123V173M562 123V173" stroke="#587d89" stroke-width="4"/><circle cx="487" cy="222" r="19" fill="#33454d"/><circle cx="592" cy="222" r="19" fill="#33454d"/>';
-  svg.innerHTML = ["store","stock","checkout","work","shopping"].includes(setting) ? shop
-    : ["street","community","outdoor"].includes(setting) ? outside
-    : ["bus","travel"].includes(setting) ? bus
-    : ["kitchen","cafe","sandwich","fruit"].includes(setting) ? kitchen : home;
+  svg.innerHTML = characterBackdropMarkup(setting);
   return svg;
 }
 

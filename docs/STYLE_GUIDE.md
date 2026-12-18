@@ -40,3 +40,9 @@ The runtime uses one stylesheet, style.css. Sections are listed in their exact c
 1. Find the component and its later overrides; inspect narrow-screen, high-contrast, reduced-motion, simplified/picture and large-text variants.
 2. Retain native-control geometry, labels, focus and non-color feedback.
 3. Test the same activity at narrow and wide viewports and with accessibility preferences, then run historical browser suites. A future physical split must preserve exact cascade and account for extra asset requests; no speed gain is assumed.
+
+## Venue cross-references
+Section 32's connected venues inherit the original illustrated layout (22–23) and later theme refinements (27–31). Review them together before changing a venue selector. The December 16 update added one explanatory comment to section 32 only; removing that exact comment returns the prior file byte-for-byte. Run `node scripts/audit-source.js` for the section offsets and identical rule-line candidates. Candidates are not safe deletions without examining media scope, specificity, fallback ordering and subsequent declarations.
+
+## Parsed cascade review
+The previous line-based audit returned zero identical rule-line groups; this does not exclude repeated selectors or rules on different source lines. The new Chromium CSSOM audit traverses each parsed stylesheet and grouping rule, records exact serialized duplicate style rules within the same parent scope, adjacent identical rules and repeated selector candidates. It never mutates the stylesheet. Do not treat matching selectors, or even matching nonadjacent rule text, as safe deletion without checking intervening overrides, media context, specificity and script observations. No declaration or stylesheet byte changed in pass 5.

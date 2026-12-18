@@ -4,11 +4,14 @@ Every production source file is listed below by ownership. Domain and UI contrac
 
 ## Shell and shared UI
 
-- [app.js](../src/app.js) — Owns global session variables, shell DOM helpers, home/reset, mode dispatch, venue return and legacy DSP/Communication Lab rendering.
+- [app.js](../src/app.js) — Shared session bindings, shell DOM helpers, mode dispatch and venue return.
+- [session.js](../src/session.js) — Session reset and active-mode pause.
+- [ui-home.js](../src/ui-home.js) — Dashboard and activity catalogue; resets once on home entry.
+- [ui-legacy.js](../src/ui-legacy.js) — DSP and Communication Lab rendering.
 - [ui-utils.js](../src/ui-utils.js) — Pure scan next-control selection, message command enabled state and per-traversal visibility caching; browser-only authored speech button and action-focus recovery helpers.
 - [visual.js](../src/visual.js) — Shared authored illustrations and action decoration; accessible names remain native text.
 - [ui-cartoon.js](../src/ui-cartoon.js) — Cartoon stickers, Morgan portrait, scenic welcome and visual tiles.
-- [ui-character.js](../src/ui-character.js) — Shared character illustration, player appearance projection, repair controls and location preview.
+- [ui-character.js](../src/ui-character.js) — Immutable backdrop and portrait fragments, sanitized player overlays, repair controls and location preview.
 - [dailyart.js](../src/dailyart.js) — Decorative illustrations for daily skills.
 - [skillroom.js](../src/skillroom.js) — Interactive room scenes and disposable object transfer effects.
 
@@ -17,7 +20,7 @@ Every production source file is listed below by ownership. Domain and UI contrac
 - [data.js](../src/data.js) — Authored DSP scenario definitions and vocabulary.
 - [engine.js](../src/engine.js) — Branching scenario start/select, graph validation and path checks.
 - [life.js](../src/life.js) — Seeded role-specific events, opening and follow-up choices, bounded replies and repair.
-- [character.js](../src/character.js) — Rule-based communication intent parsing and response selection.
+- [character.js](../src/character.js) — Shared exact message normalization, rule-based intent parsing and response selection.
 - [contextplay.js](../src/contextplay.js) — Location-dependent encounters, role validation and contextual reply transitions.
 - [learner-dialogue.js](../src/learner-dialogue.js) — Small authored learner graphs; node is character speech, edge is player response.
 - [adventures.js](../src/adventures.js) — Everyday scenario choices, feedback, skip, pause and reset.
@@ -46,7 +49,7 @@ Every production source file is listed below by ownership. Domain and UI contrac
 - [skillplay.js](../src/skillplay.js) — Hands-on object state, shared domain transitions and contextual helpers.
 - [followup.js](../src/followup.js) — Optional folding and unpacking after supported completed activities.
 - [ui-workplace.js](../src/ui-workplace.js) — Workplace and hands-on activities, scanning, optional save controls.
-- [ui-skills.js](../src/ui-skills.js) — Kitchen/daily activities, hands-on mode, help and return caching.
+- [ui-skills.js](../src/ui-skills.js) — Kitchen/daily activities, ingredient and plate rendering, hands-on actions, partner presentation, reply submission, choice/text/AAC controls and return caching.
 - [ui-followup.js](../src/ui-followup.js) — Optional follow-up room stations and transfer UI.
 
 ## Personal and recreational play
@@ -55,26 +58,26 @@ Every production source file is listed below by ownership. Domain and UI contrac
 - [ui-avatar.js](../src/ui-avatar.js) — Draft editor, preview, category choices, apply/cancel and optional remember/forget.
 - [personal-world.js](../src/personal-world.js) — Shared wallet, order history, decorations, six placement zones, garden, bowling, pet, souvenirs and memories.
 - [town-leisure.js](../src/town-leisure.js) — Earlier café/store/picnic/furnishing selection, held item, review, dining and guidance.
-- [recreation.js](../src/recreation.js) — Bus, golf, fishing, melody, photos, art gallery, accessories and access preferences.
-- [ui-recreation.js](../src/ui-recreation.js) — Illustrated recreation, local note playback, optional hints and preference controls.
-- [cafe-play.js](../src/cafe-play.js) — Free snack layers, optional drinks, independent bounded serving history.
-- [ui-cafe-play.js](../src/ui-cafe-play.js) — Interactive ingredient and drink art, plate, serving collection and plant graphics.
-- [market-play.js](../src/market-play.js) — Basket, pantry, bag, picnic history, pet interactions and transactional checkout.
+- [recreation.js](../src/recreation.js) — Bus, golf, fishing, melody drafts and bounded saved compositions, playback pace, photos, art gallery, accessories and access preferences.
+- [ui-recreation.js](../src/ui-recreation.js) — Room dispatch, bus navigation, local note scheduling and cancellation, hints and preference controls.
+- [cafe-play.js](../src/cafe-play.js) — Free snack layers, optional drinks, independent bounded serving history; seeded restaurant orders, exact preparation validation, clarification, hints and table handoff.
+- [ui-cafe-play.js](../src/ui-cafe-play.js) — Interactive ingredient and drink art, plate, serving collection, plant graphics and restaurant ticket/preparation/delivery controls.
+- [market-play.js](../src/market-play.js) — Basket, pantry, bag, picnic history, pet interactions and transactional checkout. Employee practice owns delivery, shelf, order, scan and change transitions with integer-cent prices.
 - [ui-market-play.js](../src/ui-market-play.js) — Shelf, basket, cupboard, picnic and companion UI; invokes wallet and pet synchronization.
 
 ## Audio
 
-- [audio.js](../src/audio.js) — Local narration and private draft routes, spoken scan, cancellation and audio diagnostics.
+- [audio.js](../src/audio.js) — Speech queue controller, generation-guarded cancellation, authored narration and local-only draft speech, visibility-aware scanning and device diagnostics.
 - [skillsound.js](../src/skillsound.js) — Optional local activity sounds and cancellation.
 - [dialogue-bank.js](../src/dialogue-bank.js) — Exact authored character/text recording lookup.
 - [recorded-voice.js](../src/recorded-voice.js) — Cancellable recorded media playback and fixed-sample diagnostic.
 
-## Extracted feature renderers
+## Additional feature renderers
 
 - [ui-adventure.js](../src/ui-adventure.js) — current authored adventure step, response selection, optional feedback and pause/exit; reads shell adventure state.
 - [ui-leisure.js](../src/ui-leisure.js) — cached venue entry, object selection and placement, purchase review, shared-wallet debit and optional dining.
-- [ui-personal.js](../src/ui-personal.js) — apartment, garden, bowling, creative studio, pet lounge, events and memories; shared personal state and optional visual effects.
-- [ui-aac.js](../src/ui-aac.js) — install, reset and render shared AAC outside replaceable screen; temporary word composition, local speech, voluntary break and close.
+- [ui-personal.js](../src/ui-personal.js) — Apartment, garden, bowling, creative studio, pet lounge, events and memories; shared personal state, gallery navigation and optional visual effects.
+- [ui-aac.js](../src/ui-aac.js) — Persistent communication panel, vocabulary categories and word controls, session draft actions, local speech and focus restoration.
 
 ## Generated recordings
 - [src/dialogue-clips-0.js](../src/dialogue-clips-0.js) — generated authored recording shard; preserve exact bytes.
@@ -95,6 +98,9 @@ Every production source file is listed below by ownership. Domain and UI contrac
 - [style.css](../style.css): responsive, accessibility and illustrated-theme cascade.
 - [scripts/build.js](../scripts/build.js): deterministic static copy and hash manifest.
 - [scripts/observe-deployment.js](../scripts/observe-deployment.js): read-only public asset check.
+- [scripts/audit-source.js](../scripts/audit-source.js): source inventory and lexical review candidates.
+- [scripts/audit-dependencies.js](../scripts/audit-dependencies.js): literal import edges and combined classic-script syntax.
+- [scripts/compare-profiles.js](../scripts/compare-profiles.js): paired revision profiling with the same browser workload.
 - [scripts/smoke.js](../scripts/smoke.js): reachability check.
 - [scripts/generate-dialogue.js](../scripts/generate-dialogue.js): development-only generation; no participant input.
 - [workflows](../.github/workflows/): test, deployment observation, voice generation and isolated research.
@@ -116,7 +122,3 @@ Every production source file is listed below by ownership. Domain and UI contrac
 
 A learner graph fixes the player and partner roles. The current node supplies the partner's speech; each selected edge supplies player words and a new node. The UI displays the prior selected words and the new partner line, then presents only the current choices. Pause/exit are separate actions; private speech remains in memory. The broader life/context engines use seeded events and authored follow-up branches, not a general chatbot.
 
-## Legacy and lifecycle extraction
-
-- [session.js](../src/session.js): explicit reset and pause commands, shell-owned bindings, preserved initialization and speech cancellation order.
-- [ui-legacy.js](../src/ui-legacy.js): authored DSP Academy choices and optional reflection; Communication Lab transient tokens/typed message, local speech and pause. No persistence.

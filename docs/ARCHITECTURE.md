@@ -1,54 +1,71 @@
-# Current architecture
+# Architecture
 
-## Runtime and dependency direction
-Classic deferred scripts in index.html are ordered: domain modules first, UI function definitions before app.js startup. Domain modules expose browser globals and CommonJS exports for Node testing. Feature UI code calls domain transitions, commits state, renders, restores focus, and optionally triggers audio or animation. No framework or backend is required.
+PracticeWorld is a static browser application. It has no backend, runtime framework or account system. The activity models can run in Node for unit testing and expose browser globals for the UI.
+
+## Runtime
+
+Classic deferred scripts load in dependency order in index.html. Domain modules load before their renderers; app.js starts the application last. Renderer definitions can refer to shell bindings at call time but must not initialize the session during script loading.
 
 ```text
-native input -> feature UI -> domain transition -> committed session state
-                                                  |
-                                              render + focus
-                                                  |
-                                        optional speech / animation
+Native control
+  -> feature action handler
+  -> domain transition
+  -> committed session state
+  -> render and restore focus
+  -> optional speech, sound or animation
 ```
 
-## Ownership
-- app.js owns the shell, screen lifecycle, mode dispatch, shared session variables, AAC, home/reset and navigation. Adventure, leisure, personal venue and shared AAC renderers now live in dedicated deferred scripts. Legacy DSP/Communication Lab rendering and shared state remain in the shell. Extract further only with a verified script-order and state contract.
-- ui-*.js files render feature screens and connect native controls to domain actions; they must not invent state changes outside the authoritative model.
-- Pure domain modules own validation, action transitions and deterministic fictional state. An invalid or blocked transition returns unchanged state or an explicit notice according to the existing contract.
-- Shared art is locally authored SVG; accessible names come from native controls, not decorative drawings. CSS maintains theme, responsive geometry and accessibility overrides.
-- Generated recording shards are immutable inputs; audio routing and research are separate from gameplay.
-
-## State and cross-activity contracts
-| Owner | Important state and constraints |
+| Module | Responsibility |
 |---|---|
-| personal-world.js | Wallet starts at 20; purchases accept nonnegative integer amounts; decoration slots, garden, bowling, souvenir and companion state. |
-| market-play.js | Basket, pantry, picnic, recent served creations, review and pause. Checkout calls personalWorld.purchase, then transfers stock only on acceptance. No duplicate debit after basket cleared. |
-| cafe-play.js | Independent free-play ingredient stack, optional drink and eight recent creations; not a paid order or pantry consumer. |
-| town-leisure.js | Earlier café/store/picnic activity, item held/placed, review, dining; shares wallet through shell. |
-| recreation.js | Transport, golf, fishing, melodies, photos, art and preferences. |
-| avatar.js / ui-avatar.js | Allowlisted appearance, preview draft, optional local storage, explicit apply/cancel. Shared player art uses selected profile. |
-| life.js / contextplay.js / learner-dialogue.js | Fixed role and authored response branches. Context-specific replies and repair; no unbounded AI. |
-| explore.js / spatial.js / downtown.js | Town graph, collision-aware room grid, nine-position downtown path. Visual interpolation never changes authoritative coordinates. |
-| daily.js / kitchen.js / skillplay.js / followup.js | Independent activity state and optional task continuation. |
-| audio.js / recorded-voice.js | Local speech, exact authored clip selection, cancellation and opt-in authored system voice. |
+| app.js | Shared session bindings, shell DOM utilities, mode dispatch and venue navigation. |
+| session.js | Session reset and active-mode pause, including speech cancellation and draft cleanup. |
+| ui-home.js | Dashboard and activity catalogue. The home entry resets the session once before rendering. |
+| ui-legacy.js | DSP and Communication Lab views. |
+| ui-*.js | Feature presentation, native controls and action handlers. |
+| ui-utils.js | Scan order, message command state, traversal-local visibility, authored speech controls and focus recovery. |
 
-Pause blocks feature transitions where supported. Returning to a venue preserves its applicable session cache. A new home session clears fictional inventory, drafts, wallet and collections; selected avatar and preference behavior follow explicit shell rules. Avatar storage and workplace storage are the only intentional user-controlled persistence paths. See [privacy](PRIVACY_ACCESSIBILITY.md).
+## Activity state
 
-## Rendering rules
-Native controls are authoritative. Focus a replacement control when practical, otherwise the screen title. Rebuilds cancel detached animations and prior narration. Reduced motion must suppress optional animation without blocking an action. Do not place private participant text in HTML markup, logs, recordings or storage. Use textContent for user data. Static authored SVG strings are separate from private input.
+Domain transitions validate actions and return the next fictional state. Blocked actions retain the state or return an explicit notice according to the domain contract. The UI does not bypass these rules.
 
-## Build and deployment
-scripts/build.js copies index.html, style.css and sorted src JavaScript into dist, recording a SHA-256 manifest. Research, docs and tests are not served. CI checks source syntax, Node tests, deterministic builds, Chromium and a historical WebKit subset. Public asset observation compares manifest bytes; it can lag automatic Render deployments. See [TESTING](TESTING.md).
+| Domain | State and constraints |
+|---|---|
+| personal-world.js | Wallet starts at 20; purchases accept nonnegative integer amounts. Owns decor, garden, bowling, souvenirs and companions. |
+| market-play.js | Basket, pantry, picnic, recent servings, review and pause. Checkout transfers stock only after an accepted wallet purchase. |
+| cafe-play.js | Free-play ingredient stack, optional drink and bounded creation history; nested restaurant service owns seeded tickets, preparation, review and optional table delivery. Neither consumes pantry stock or charges the wallet. |
+| town-leisure.js | Earlier café, store and picnic activities; shares the wallet through the shell. |
+| recreation.js | Transit, golf, fishing, music, photography, gallery and play preferences. |
+| avatar.js / ui-avatar.js | Allowlisted appearance, preview draft, explicit apply/cancel and optional local storage. |
+| life.js / contextplay.js / learner-dialogue.js | Role-specific authored responses, follow-up branches and communication repair. |
+| explore.js / spatial.js / downtown.js | Town graph, collision-aware room grid and nine-position downtown path. Interpolation is visual only. |
+| daily.js / kitchen.js / skillplay.js / followup.js | Independent activity state, held objects and optional follow-up tasks. |
 
-## Further reading
-[Complete module reference](MODULE_REFERENCE.md), [maintenance](MAINTENANCE.md), [historical architecture and prior evidence](archive/pre-maintenance/ARCHITECTURE.md).
+The shell owns one session. Returning to town retains applicable fictional activity caches. A new home session cancels speech, clears fictional inventory and collections, closes shared AAC, resets activities and discards private drafts. Avatar and access preferences follow their existing explicit retention rules. Only avatar and workplace state support intentional user-controlled persistence.
 
-## Refactor boundary (maintenance pass 2)
+## Feature rendering
 
-`ui-adventure.js`, `ui-leisure.js`, `ui-personal.js` and `ui-aac.js` are definitions-only classic scripts loaded before `app.js`. They intentionally reference shell-owned bindings at call time; no feature initializes or renders before shell startup. `ui-utils.js` also provides `authoredLineButton` (fixed authored speech only) and `restoreFeatureActionFocus` (native focus recovery by authored data attribute). The new focus helper is used by snack and market play, with title fallback preserved. No domain transition was moved into a rendering helper.
+The market and personal venue shells delegate to named room renderers. Market actions commit the transition, synchronize companion state, redraw and restore focus before cosmetic animation. Inventory counts are projected once per redraw and displayed in catalogue order. Employee practice is an optional nested market session: delivery units move to matching shelves, requested units move to a customer basket, scanning verifies each unit and exact integer-cent change completes the transaction. Cancellation restores picked inventory; personal wallet and pantry are untouched. A seeded order generator samples available units without replacement. The café uses the domain's layer and history limits; idea and history presentation do not alter the draft. Restaurant service keeps a separate preparation plate and bounded order history. Three difficulty levels vary drink requests and add numbered table delivery. Repeating a request leaves the ticket and preparation intact; optional hints identify a discrepancy. Only a matching preparation and, where applicable, correct table can complete an order. Refusal, correction and cancellation remain available. Garden displays use the domain's growing-crop projection.
 
-CSS stays a single runtime stylesheet: 32 numbered sections and a contents map preserve the exact non-comment selector/declaration sequence, avoiding extra requests or altered cascade precedence. The manifest grows from 63 to 67 assets because the four new renderer scripts are now independently served and hashed.
+Recreation uses a fixed room dispatch table with shared leave and commit handlers. The bus route releases the ride before entering a destination. The music studio owns a reusable local audio context; a playback generation guards pending resume callbacks. Active oscillators belong to a Set, and completion removes only the relevant node. Saved melodies are independent snapshots (eight slots, sixteen notes per melody); loading requires an empty draft. Playback pace affects note spacing only. The creative studio and gallery share an explicit copy action: a saved painting can be copied onto a blank studio canvas without changing the gallery original or wallet.
 
-## Maintenance pass 3: explicit lifecycle boundary
+Kitchen and daily skill actions share a commit lifecycle. Pause and resume retain the helper draft; reset initializes held-object state. Kitchen ingredient and plate renderers are separate from scene lifecycle. Hands-on transfers commit through the domain before redraw, focus, narration or animation. Returning to town caches fictional activity state, not conversation drafts.
 
-`src/session.js` groups resetPracticeSession and pausePracticeSession without introducing a second state store. The shell still owns all live bindings. Reset preserves its original operation order: cancel speech, initialize free play, clear avatar draft/learner/town flags, retain avatar/access settings, close shared AAC, reset personal world, clear skill and other activity state, remove game styling, clear private drafts and legacy state. The shell then mounts the dashboard. Pause dispatch commits the active mode's transition before one redraw and focus; home only announces guidance. Legacy life/activity/grocery and fallback routes preserve explicit speech cancellation. `src/ui-legacy.js` contains DSP and Communication Lab renderers; neither initializes at script load. All 69 runtime assets are hashed. CSS remains one ordered stylesheet, with a component map in STYLE_GUIDE.md; changing cascade or physical splitting requires separate equivalence tests.
+Exploration separates venue links, map presentation and movement. A graph transition precedes room-local cleanup. Character and recreation artwork use immutable authored fragments and fresh SVG nodes; player overlays use only sanitized appearance fields.
+
+## Communication and accessibility
+
+Native controls determine accessible names, focus and actions. Restore the equivalent enabled control after redraw when practical; otherwise focus the screen title. Keep scan order, pause, refusal and exit routes intact. Reduced motion suppresses cosmetic effects without blocking gameplay.
+
+The shared AAC panel separates vocabulary presentation from session draft actions. Its vocabulary index is local to a panel refresh. The panel closes by cancelling speech and restoring navigation focus. Character, life and skill domains share exact phrase normalization after validation; display and matching use the same authored follow-up rows.
+
+Audio separates authored narration from private draft speech. Private typed/AAC content, custom words and full-screen reading require local speech. Authored narration may use the system voice; matched recordings are local assets. A generation guard prevents cancelled playback from resuming. Direct visibility checks and traversal-local snapshots share an exclusion policy; snapshots are never retained across redraws. See [privacy and accessibility](PRIVACY_ACCESSIBILITY.md).
+
+Use textContent for participant text; never place private text in markup, logs or persistent storage. Decorative SVG is hidden from assistive technology. Generated recording shards and provenance are immutable release inputs.
+
+## Build and verification
+
+scripts/build.js copies index.html, style.css and sorted runtime JavaScript into dist and writes a SHA-256 manifest. Documentation, research and tests are excluded. The single stylesheet has 32 numbered sections; preserve cascade order when reviewing repeated selectors.
+
+CI checks syntax, unit tests, reproducible builds, Chromium and the historical WebKit subset. Literal import review and combined-script compilation catch missing registration and lexical syntax problems; they do not prove whole-program reachability. Public asset observation compares deployed bytes with the development manifest, which may differ before a release.
+
+See [module reference](MODULE_REFERENCE.md), [testing](TESTING.md), [maintenance guide](MAINTENANCE.md) and [checkpoint history](CHECKPOINT.md). Earlier architecture evidence remains in [the archive](archive/pre-maintenance/ARCHITECTURE.md) and Git history.

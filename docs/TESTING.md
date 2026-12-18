@@ -1,6 +1,9 @@
-# Testing and release evidence
+# Testing
 
-## Local (Node 22)
+## Local checks
+
+Use Node 22. The application has no runtime npm dependencies.
+
 ```sh
 node --test tests/*.test.js
 find src scripts tests browser-tests -name '*.js' -print0 | xargs -0 -n 1 node --check
@@ -8,34 +11,71 @@ node scripts/build.js
 cp dist/manifest.json /tmp/practiceworld-manifest.json
 node scripts/build.js
 cmp /tmp/practiceworld-manifest.json dist/manifest.json
+```
+
+Install the existing development tools if needed:
+
+```sh
 npm install --no-save --package-lock=false @playwright/test@1.51.1 @axe-core/playwright@4.10.2
 npx playwright install chromium webkit
 python3 -m http.server 8000 --directory dist
 ```
-In a second terminal: `npx playwright test browser-tests --workers=1`. For WebKit reproduce the exact selected files in [.github/workflows/test.yml](../.github/workflows/test.yml). On Linux CI installs browser system dependencies. No runtime npm packages.
 
-## Evidence
-See [CHECKPOINT](CHECKPOINT.md) for exact revision and counts. Distinguish authored tests, passed executions, failed assertions and skipped tests. Do not sum repeated browser executions as unique coverage. The browser subset is not full WebKit parity. Keep all prior assertions unless an intentional behavior change is explicitly documented.
+In a second terminal, run `npx playwright test browser-tests --workers=1`. For WebKit, use the exact selected files and options in [the CI workflow](../.github/workflows/test.yml). CI installs Linux browser system dependencies. The WebKit subset does not establish full Chromium parity.
 
-## What to test
-- Domain: valid/invalid transitions, boundaries, reversible choices, pause, refusal, role stability and immutable state.
-- Connected economy: review before checkout, atomic debit and transfer, insufficient funds, no duplicate debit, capacity and stock conservation.
-- Browser: accessible names, navigation, focus, touch geometry at narrow widths, responsive layout, reduced motion, AAC privacy and optional audio.
-- Audio: 197 exact authored keys, original/supplemental provenance, non-silent PCM decoding, cancellation and private draft isolation. Physical listening is not automated.
-- Build: identical manifests from repeated builds; research excluded.
-- Deployment: `node scripts/observe-deployment.js` after build. Compare all asset hashes and current Render revision. A reachable URL or green source CI alone is not deployment proof. A stale hash report may predate automatic deployment; rerun the observation when available. No manual deployment or spending without authorization.
+## Regression coverage
 
-## Performance
-Measure output equivalence and actual resource use before making speed claims. Historical visibility snapshot benchmark: 748 to 113 computed-style calls for one 158-element traversal (see archive); not a whole-game benchmark. Prefer bounded data, one synchronous traversal cache, and avoiding redundant file reads. Do not remove accessibility checks for speed.
+| Area | Checks |
+|---|---|
+| Domain | Valid and invalid transitions, bounds, pause, refusal, role stability and immutable state. |
+| Economy | Review before checkout, atomic debit and transfer, stock conservation, insufficient funds and capacity. |
+| Browser | Native names, focus, narrow layout, touch geometry, reduced motion, AAC and optional audio. |
+| Audio | 197 authored recording keys, provenance, non-silent PCM, cancellation and private draft isolation. Physical listening is not automated. |
+| Structure | Every runtime script registered once, domain-before-renderer order, startup last, renderer ownership and session side-effect order. |
+| Build | Repeatable SHA-256 manifests; research and documentation excluded. |
 
-[Historical testing evidence](archive/pre-maintenance/TESTING.md).
+Keep historical assertions intact. Use [CHECKPOINT.md](CHECKPOINT.md) for exact revisions, test counts and results; repeated test executions are not unique test coverage. Earlier evidence remains in [the archive](archive/pre-maintenance/TESTING.md).
 
-## Maintenance regression and profiling
+## Source and stylesheet review
 
-`tests/maintenance-structure.test.js` asserts that every runtime JavaScript file loads exactly once, `app.js` initializes last, extracted renderers are uniquely owned and their domain scripts precede them, and stylesheet section numbering is contiguous. `browser-tests/maintenance-profile.spec.js` records `PW_PROFILE` JSON for eight representative synchronous click-to-DOM operations at 390×844 with reduced motion enabled. It asserts behavior and narrow layout, not an arbitrary elapsed-time limit. These are synthetic single-session timings; they exclude paint, physical audio, assistive technology and real participant interaction. Compare repeated runs in the same environment before claiming a speed improvement. The expanded manifest now expects 67 assets.
+```sh
+node scripts/audit-source.js
+node scripts/audit-dependencies.js
+```
 
-First measured reference: CI 49387814596 / browser job 152003539361, 191 tests passed. Eight synchronous samples ranged from 0.3–4.3 ms, with 76–176 elements inside #screen. Exact values are in CHECKPOINT.md; #screen excludes the separately mounted shared AAC panel. This is not a whole-game speed or real-device usability measurement.
+The source inventory reports registration, handwritten sizes, long lines, repeated declaration names and exact CSS line candidates. The dependency review resolves literal imports and compiles the registered scripts together without executing them. These checks do not prove whole-program reachability.
 
-## Repeated interaction and memory profile
+The Chromium CSSOM audit reports parsed style and grouping rules, exact duplicates within the same parent, adjacent duplicates and repeated selector pairs. Review specificity, media conditions and intervening rules before changing the cascade.
 
-`browser-tests/session-profile.spec.js` (Chromium/CDP only) performs two warmup cycles, then six identical authored cycles. Each cycle returns to a fresh home session. It records per-action median synchronous time and explicit garbage-collection snapshots of JS heap, documents, nodes and listeners before/after the measured cycles. Compare logs with identical protocol, viewport and reduced-motion settings across revisions; allocator and runner differences remain limitations. No hard latency or heap threshold is used, and retained heap alone does not establish a memory leak. `tests/session-structure.test.js` verifies extracted script ownership/load order and pause side-effect order. Existing tests remain unchanged; the expected runtime manifest has 69 entries.
+| Log record | Meaning |
+|---|---|
+| PW_SOURCE_AUDIT / PW_SOURCE_AUDIT_FULL | Compact and complete source inventories. |
+| PW_DEPENDENCY_REVIEW | Literal dependency edges and combined syntax. |
+| PW_CSSOM_AUDIT | Browser-parsed stylesheet review. |
+| PW_SCAN_VISIBILITY_COUNTS | Synthetic cached versus direct visibility checks, with equivalent scan ordering. |
+| PW_RECREATION_ART_GENERATION | Static artwork generation count over repeated fresh SVG renders. |
+| PW_TONE_CLEANUP_COUNTS | Array predicate checks versus Set deletions, with matching remaining-node order. |
+
+Operation counts are not elapsed-time measurements.
+
+## Browser performance
+
+The maintenance profile records representative synchronous click-to-DOM operations at 390×844 with reduced motion. The repeated session profile is Chromium/CDP-only: two warmup cycles and six measured cycles, each returning to a fresh home session. It reports nine per-action timing medians, post-GC heap snapshots and document, node and listener counts as PW_REPEAT_PROFILE.
+
+These measurements exclude paint, physical speech, assistive technology and participant interaction. No arbitrary latency or heap threshold is used. Retained heap alone does not establish a leak. Compare the same workload in the same environment where possible.
+
+### Paired revision comparison
+
+From a clean full-history checkout with Node, tar, the existing Playwright/Chromium installation and port 8000 free:
+
+```sh
+node scripts/compare-profiles.js 7efa9e40 e00cf84
+```
+
+The runner archives both revisions into temporary directories, builds them, serves them serially on loopback and executes the current session-profile workload in ABBA order. Each sample uses a fresh browser context. PW_PAIRED_PROFILE records exact hashes, workload SHA-256, environment, four raw profiles and per-revision summaries. Temporary builds are removed afterward.
+
+An ordinary CI push or pull request runs the standard suite. A push with `[paired-profile]` in its head commit message also runs the paired comparison on the existing Chromium runner before the suite. No separate runner job is required. The runner validates the workload and memory counters and rejects missing or duplicate records. See the checkpoint for the completed same-machine comparison.
+
+## Release verification
+
+After building, run `node scripts/observe-deployment.js` and compare public asset hashes with the manifest. Verify the current Render revision separately. A reachable URL or successful source CI is not proof of deployment. Keep the development and production revisions distinct; do not manually deploy or incur costs without authorization.

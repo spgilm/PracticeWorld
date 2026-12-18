@@ -3,18 +3,91 @@
  * See docs/ARCHITECTURE.md and docs/MODULE_REFERENCE.md for ownership.
  */
 "use strict";
-// Shared session state, shell navigation, DOM helpers and startup.
-const E=globalThis.practiceEngine, screen=document.getElementById("screen"), status=document.getElementById("announcement");
-let rec=recreation.start(),recRoom=null,recPaused=false,townWalk=downtown.start(),centerPaused=false,centerReturn=false,downtownReturn=false;
-let adventure=null,leisure=null,leisureCache={},personal=personalWorld.start(),personalRoom=null,paintColor="teal",personalPaused=false,personalWords=[],personalDraft=[],sharedDraft=[];
-let mode="home",scenario=null,state=null,context=null,tokens=[],typed="",response="",paused=false;
-let learnerChat=null,learnerPaused=false,guidedReturn=false;
-let hands=null,helper=null,helperMethod="choice",helperTokens=[],helperText="",helperWords=[],helperGroup="all";const H=globalThis.skillPlay,R=globalThis.skillRoom;
-let kitchen=null,daily=null,skillReturn=false,skillCache={},roomGame=null,sceneSelection=null;const Y=globalThis.dailyKit,I=globalThis.dailyArt;const J=globalThis.kitchenKit;const G=globalThis.roomPlay,C=globalThis.contextPlay,V=globalThis.visualKit,D=globalThis.scenePlay;
-let exploration=null,spatial=null,spatialEnabled=false,lifeCategory="all",reduceMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;const X=globalThis.exploreKit,S=globalThis.spatialKit;
-let life=null,lifeMethod="choice"; const L=globalThis.lifeSim;
-let activity=null,activityGroup="all",activitySymbols=true; const A=globalThis.activityKit;
-let grocery=null,customWords=[]; const K=globalThis.workplaceKit; let W=K.world("grocery");
+// Shell references
+const E = globalThis.practiceEngine;
+const screen = document.getElementById("screen");
+const status = document.getElementById("announcement");
+
+// Recreation and town navigation
+let rec = recreation.start();
+let recRoom = null;
+let recPaused = false;
+let townWalk = downtown.start();
+let centerPaused = false;
+let centerReturn = false;
+let downtownReturn = false;
+
+// Personal venues and session-only communication
+let adventure = null;
+let leisure = null;
+let leisureCache = {};
+let personal = personalWorld.start();
+let personalRoom = null;
+let paintColor = "teal";
+let personalPaused = false;
+let personalWords = [];
+let personalDraft = [];
+let sharedDraft = [];
+
+// Active screen and legacy scenario state
+let mode = "home";
+let scenario = null;
+let state = null;
+let context = null;
+let tokens = [];
+let typed = "";
+let response = "";
+let paused = false;
+let learnerChat = null;
+let learnerPaused = false;
+let guidedReturn = false;
+
+// Daily living and optional partner conversation
+let hands = null;
+let helper = null;
+let helperMethod = "choice";
+let helperTokens = [];
+let helperText = "";
+let helperWords = [];
+let helperGroup = "all";
+const H = globalThis.skillPlay;
+const R = globalThis.skillRoom;
+let kitchen = null;
+let daily = null;
+let skillReturn = false;
+let skillCache = {};
+let roomGame = null;
+let sceneSelection = null;
+const Y = globalThis.dailyKit;
+const I = globalThis.dailyArt;
+const J = globalThis.kitchenKit;
+const G = globalThis.roomPlay;
+const C = globalThis.contextPlay;
+const V = globalThis.visualKit;
+const D = globalThis.scenePlay;
+
+// Exploration and authored conversations
+let exploration = null;
+let spatial = null;
+let spatialEnabled = false;
+let lifeCategory = "all";
+let reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const X = globalThis.exploreKit;
+const S = globalThis.spatialKit;
+let life = null;
+let lifeMethod = "choice";
+const L = globalThis.lifeSim;
+
+// Communication lab and workplace
+let activity = null;
+let activityGroup = "all";
+let activitySymbols = true;
+const A = globalThis.activityKit;
+let grocery = null;
+let customWords = [];
+const K = globalThis.workplaceKit;
+let W = K.world("grocery");
+
 /**
  * Build voluntary two-switch scanning controls for a single rendered board.
  * The root owns selection via its CSS marker; no persistent scan index is needed.
@@ -23,19 +96,20 @@ let grocery=null,customWords=[]; const K=globalThis.workplaceKit; let W=K.world(
  * @returns {HTMLButtonElement[]} Native navigation and activation buttons.
  */
 function manualScanControls(root, announceMissing = true) {
+  const scanScope = () => root.querySelector("[data-priority-scan]:not([hidden])") || root;
   return [
     button("Next board control", () => {
-      const controls = [...root.querySelectorAll("[data-scan]")].filter(b => !b.disabled);
+      const controls = [...scanScope().querySelectorAll("[data-scan]")].filter(b => !b.disabled);
       const previous = root.querySelector(".scan-target");
       previous?.classList.remove("scan-target");
       const next = practiceUI.nextControl(controls, previous);
       if (next) {
         next.classList.add("scan-target");
-        announce("Selected: " + next.textContent);
+        announce("Selected: " + (next.getAttribute("aria-label") || next.textContent));
       }
     }),
     button("Activate selected control", () => {
-      const target = root.querySelector(".scan-target");
+      const target = scanScope().querySelector(".scan-target");
       if (target && !target.disabled) target.click();
       else if (announceMissing) announce("Choose the next board control first.");
     })
@@ -55,7 +129,12 @@ function guidance(value){return el("p",value,"optional-guidance");}
  * @param {string} [cls] Authored class names.
  * @returns {HTMLElement} Element ready for insertion.
  */
-function el(tag,value,cls){const x=document.createElement(tag);if(value!==undefined)x.textContent=value;if(cls)x.className=cls;return x;}
+function el(tag, value, cls) {
+  const element = document.createElement(tag);
+  if (value !== undefined) element.textContent = value;
+  if (cls) element.className = cls;
+  return element;
+}
 /**
  * Create a native, non-submit button with authored decorative art.
  * @param {string} label Visible accessible name.
@@ -63,7 +142,13 @@ function el(tag,value,cls){const x=document.createElement(tag);if(value!==undefi
  * @param {string} [cls] Optional style classes.
  * @returns {HTMLButtonElement} Unattached native control with bound listener.
  */
-function button(label,fn,cls){const b=el("button",label,cls);b.type="button";b.addEventListener("click",fn);V.decorate(b,V.actionIcon(label));return b;}
+function button(label, fn, cls) {
+  const control = el("button", label, cls);
+  control.type = "button";
+  control.addEventListener("click", fn);
+  V.decorate(control, V.actionIcon(label));
+  return control;
+}
 // Cancel transient effects before replacing the screen; simulation state remains intact.
 /**
  * Replace the current screen after cancelling transient audio and animation.
@@ -71,7 +156,23 @@ function button(label,fn,cls){const b=el("button",label,cls);b.type="button";b.a
  * @returns {HTMLDivElement} Mounted panel containing a focusable heading.
  * @sideEffects Stops recreation tones, speech and animation; replaces screen DOM only.
  */
-function panel(title){stopRecreationTone();R.cancel();globalThis.practiceAudio?.stop();globalThis.skillSound?.stop();screen.getAnimations?.({subtree:true}).forEach(a=>a.cancel());screen.replaceChildren();const p=el("div",undefined,"panel world-panel"),h=el("h2",title);p.dataset.screenMode=mode;h.id="screen-title";h.tabIndex=-1;p.append(h);screen.append(p);return p;}
+function panel(title) {
+  stopRecreationTone();
+  R.cancel();
+  globalThis.practiceAudio?.stop();
+  globalThis.skillSound?.stop();
+  screen.getAnimations?.({subtree:true}).forEach(animation => animation.cancel());
+  screen.replaceChildren();
+
+  const container = el("div", undefined, "panel world-panel");
+  const heading = el("h2", title);
+  container.dataset.screenMode = mode;
+  heading.id = "screen-title";
+  heading.tabIndex = -1;
+  container.append(heading);
+  screen.append(container);
+  return container;
+}
 // Suppress automatic narration during all active pauses, including nested helpers.
 /**
  * Read all active pause flags, including nested helpers.
@@ -79,7 +180,7 @@ function panel(title){stopRecreationTone();R.cancel();globalThis.practiceAudio?.
  * @sideEffects None; never changes a session or starts audio.
  */
 function isPracticePaused() {
-  return marketGame.paused||cafeGame.paused||avatarPaused||learnerPaused||learnerChat?.paused||paused||townWalk.paused||centerPaused||recPaused||personalPaused||leisure?.paused||adventure?.paused||life?.paused||exploration?.paused||activity?.paused||grocery?.paused||kitchen?.paused||daily?.paused||helper?.paused;
+  return marketGame.paused||cafeGame.paused||avatarPaused||learnerPaused||learnerChat?.paused||paused||townWalk.paused||centerPaused||recPaused||(isPracticeRoundActive() ? isPracticeRoundPaused() : personalPaused)||leisure?.paused||adventure?.paused||life?.paused||exploration?.paused||activity?.paused||grocery?.paused||kitchen?.paused||daily?.paused||helper?.paused;
 }
 /**
  * Focus the current screen title and respect the narration pause policy.
@@ -94,20 +195,6 @@ function focusTitle(){document.getElementById("screen-title").focus();if(!(isPra
 function announce(t){status.textContent=t;if(!(isPracticePaused()))globalThis.practiceAudio?.readStatus(t);}
 /** Cancel current narration through the central audio owner. */
 function stopSpeech(){globalThis.practiceAudio?.stop();}
-// Explicitly start a fresh session; saved fictional task state is handled separately.
-/**
- * Start a new fictional session and render its dashboard.
- * @returns {void} Clears active world state and private drafts; retains explicitly supported appearance/preferences.
- * @sideEffects Stops speech, resets in-memory feature models, creates new dashboard controls.
- */
-function home(){resetPracticeSession();const p=panel("Choose a practice experience");p.classList.add("world-home");p.append(worldWelcome());const exploreChoices=el("div",undefined,"grid visual-launcher"),staffChoices=el("div",undefined,"grid visual-launcher");for(const [role,label] of [["learner","Explore the student town"],["staff","Explore the staff residence"]]){const b=button(label,()=>{exploration=X.start(role,Math.floor(Math.random()*4294967296));roomGame=newAvatarRoom(role);mode="explore";render();focusTitle();},"primary visual-mode");b.prepend(V.art(role==="learner"?"town":"residence"));if(role==="learner"){const start=worldTile("Start playing",startLearnerPlay,"play","lilac");start.classList.add("guided-launch");const townArt=worldSticker("town");townArt.classList.add("mode-art");b.replaceChildren(townArt,document.createTextNode(label));b.classList.add("world-tile","tone-sky");exploreChoices.classList.add("world-home-tiles");exploreChoices.append(start,b);}else staffChoices.append(b);}p.append(exploreChoices);
-const quick=el("div",undefined,"world-quick-grid");
-const prepare=()=>{exploration=X.start("learner",Math.floor(Math.random()*4294967296));roomGame=newAvatarRoom("learner");guidedReturn=false;};
-quick.append(worldQuickTile("Visit the café",()=>{prepare();openLearnerChat("cafe");},"cafe","sun"),worldQuickTile("Talk with Morgan",()=>{prepare();openLearnerChat("friend");},"talk","mint"),worldQuickTile("Go bowling",()=>{prepare();guidedReturn=true;openPersonal("bowling");},"bowling","rose"),worldQuickTile("My apartment",()=>{prepare();guidedReturn=true;openPersonal("apartment");},"home","lilac"));
-const edit=worldTile("Customize my avatar",openAvatarEditor,"talk","lilac");edit.classList.add("avatar-home-entry");edit.replaceChildren(characterIllustration("Player","waiting",avatarProfile.outfit),el("span","Customize my avatar"));const games=el("div",undefined,"world-play-grid");games.append(worldQuickTile("Make a café snack",()=>{prepare();mode="learner-hub";openCafePlay();},"cafe","sun"),worldQuickTile("Grow a garden",()=>{prepare();guidedReturn=true;openPersonal("garden");},"calm","mint"));games.append(worldQuickTile("Go grocery shopping",()=>{prepare();mode="learner-hub";openMarketPlay("shop");},"town","sky"),worldQuickTile("Play with a pet",()=>{prepare();mode="learner-hub";openMarketPlay("pet");},"home","lilac"));p.append(quick,games,edit,el("h3","More places and activities","world-catalog-heading"),el("p","Explore at your own pace, or choose a specific activity below.","world-catalog-caption"),el("h3","Everyday adventures"));const adventureCards=el("div",undefined,"grid visual-launcher");for(const d of adventureKit.adventures){const b=button(d.title,()=>{adventure=adventureKit.start(d.id);mode="adventure";render();focusTitle();},"primary visual-mode");const icon=el("span",d.icon,"kitchen-launch-icon");icon.setAttribute("aria-hidden","true");b.prepend(icon);adventureCards.append(b);}p.append(adventureCards,el("h3","Everyday life skills"));const kitchenCards=el("div",undefined,"grid visual-launcher");for(const r of J.recipes){const b=button(r.name,()=>{kitchen=J.start(r.id);mode="kitchen";render();focusTitle();},"primary visual-mode");b.prepend(el("span",r.symbol,"kitchen-launch-icon"));b.firstChild.setAttribute("aria-hidden","true");kitchenCards.append(b);}p.append(kitchenCards);const dailyCards=el("div",undefined,"grid visual-launcher");for(const d of Y.defs)dailyCards.append(skillCard(d.title,d.art,()=>openDaily(d.id,false)));p.append(dailyCards,el("h3","Student life conversations"));const roles=el("div",undefined,"grid visual-launcher secondary-launcher");for(const [role,place,label] of [["staff","home","Staff simulator · support at home"],["learner","work","Student life · workplace"],["learner","community","Student life · community"],["learner","daily","Student life · everyday living"]]){const b=button(label,()=>{life=L.start(role,place,Math.floor(Math.random()*4294967296));lifeMethod="choice";lifeCategory="all";tokens=[];typed="";customWords=[];mode="life";render();focusTitle();},"primary visual-mode");b.prepend(V.art(role==="staff"?"residence":place));if(role==="staff")staffChoices.append(b);else roles.append(b);}p.append(roles,el("h3","Staff training — play as a support professional"),el("p","These activities are for staff, not the learner game."),staffChoices,el("h3","DSP Academy"));const g=el("div",undefined,"grid");for(const s of [...scenarios,K.partner]){const b=button(s.title,()=>{scenario=s;state=E.begin(s);mode="dsp";render();focusTitle();});b.append(el("small",s.tag));g.append(b);}p.append(g,el("h3","Interactive Workplace"));
-const worlds=el("div",undefined,"grid");for(const id of Object.keys(K.definitions)){const label=id==="grocery"?"Explore the grocery store":id==="cafe"?"Explore the café":"Explore the library";worlds.append(button(label,()=>{W=K.world(id);mode="grocery";grocery=W.start();tokens=[];typed="";customWords=[];render();focusTitle();},"primary"));}p.append(worlds,el("h3","Hands-on practice"));const activitiesGrid=el("div",undefined,"grid");for(const d of A.activities){const b=button(d.title,()=>{activity=A.start(d.id);activityGroup="all";activitySymbols=true;tokens=[];typed="";customWords=[];mode="activity";render();focusTitle();},"primary");b.append(el("small",d.tag));activitiesGrid.append(b);}p.append(activitiesGrid);
-try{if(K.load(localStorage))p.append(button("Restore saved practice",()=>{try{const saved=K.load(localStorage);if(!saved)return;W=K.world(saved.id);grocery=saved.state;mode="grocery";render();focusTitle();}catch{announce("Saved practice is unavailable or invalid.");}}));}catch{p.append(el("p","Saved practice is unavailable or invalid."));}
-p.append(button("Delete saved practice",()=>{try{K.forget(localStorage);home();focusTitle();announce("Saved practice deleted.");}catch{announce("Browser storage is unavailable.");}}),el("h3","Workplace Communication Lab"),el("p","Use a practice board or your own words to communicate with fictional people."));const w=el("div",undefined,"grid");for(const c of contexts)w.append(button(c.title,()=>{context=c;mode="aac";tokens=[];typed="";response=c.prompt;render();focusTitle();}));p.append(w);announce("");}
 // Dispatch to feature renderers before shell-owned DSP/AAC screens.
 /**
  * Dispatch the current mode to its feature renderer.
@@ -152,4 +239,11 @@ home();
  * Return from a venue to its recorded hub, prioritizing center, downtown, then guided play.
  * @returns {void} Clears return flags, updates mode, redraws and focuses the title.
  */
-function returnFromVenue(){mode=centerReturn?"center":downtownReturn?"downtown":guidedReturn?"learner-hub":"explore";centerReturn=false;downtownReturn=false;guidedReturn=false;render();focusTitle();}
+function returnFromVenue() {
+  mode = centerReturn ? "center" : downtownReturn ? "downtown" : guidedReturn ? "learner-hub" : "explore";
+  centerReturn = false;
+  downtownReturn = false;
+  guidedReturn = false;
+  render();
+  focusTitle();
+}

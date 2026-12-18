@@ -1,0 +1,32 @@
+const {test,expect}=require("@playwright/test");
+const url="http://127.0.0.1:8000/";
+test("quick companion play stays voluntary and preserves selected toys",async({page})=>{
+ await page.setViewportSize({width:320,height:900});await page.emulateMedia({reducedMotion:"reduce"});
+ await page.goto(url);await page.getByRole("button",{name:"Play with a pet",exact:true}).click();
+ await page.getByRole("button",{name:"Choose rabbit",exact:true}).click();
+ const ball=page.getByRole("button",{name:"Play ball",exact:true});await ball.focus();await page.keyboard.press("Enter");
+ await expect(page.locator(".pet-play-scene [role=status]")).toHaveText("Your companion played with the ball.");
+ await expect(ball).toBeFocused();
+ await page.getByRole("button",{name:/Brush$/}).click();await expect(ball).toBeDisabled();
+ await page.getByRole("button",{name:"Use brush with companion",exact:true}).click();
+ await expect(page.locator(".pet-play-scene [role=status]")).toHaveText("You brushed your companion.");
+ await page.getByRole("button",{name:"Rest together",exact:true}).click();
+ await expect(page.locator(".pet-play-scene [role=status]")).toHaveText("Your companion is resting.");
+ expect(await page.locator(".pet-play-scene .recreation-art").evaluate(n=>n.getAnimations().length)).toBe(0);
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+ await page.getByRole("button",{name:"No companion",exact:true}).click();await expect(ball).toHaveCount(0);
+});
+test("garden quick watering retains individual growth and voluntary harvesting",async({page})=>{
+ await page.setViewportSize({width:390,height:844});await page.goto(url);
+ await page.getByRole("button",{name:"Grow a garden",exact:true}).click();
+ const water=page.getByRole("button",{name:"Water all growing plants",exact:true});await expect(water).toBeDisabled();
+ await page.getByRole("button",{name:"Plant basil",exact:true}).click();await page.getByRole("button",{name:"Plant mint",exact:true}).click();
+ await page.getByRole("button",{name:"Water basil",exact:true}).click();await water.click();
+ await expect(page.getByRole("button",{name:"Harvest basil",exact:true})).toBeVisible();await expect(page.getByRole("button",{name:"Water mint",exact:true})).toBeVisible();
+ await water.click();await expect(water).toBeDisabled();await expect(page.getByRole("button",{name:"Harvest mint",exact:true})).toBeVisible();
+ await page.getByRole("button",{name:"Harvest basil",exact:true}).click();
+ await expect(page.getByText("Harvest collection: basil: 1",{exact:true})).toBeVisible();
+ await expect(page.getByText("basil × 1",{exact:true})).toBeVisible();
+ await expect(page.getByRole("button",{name:"Harvest mint",exact:true})).toBeVisible();
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+});

@@ -1,0 +1,60 @@
+const {test, expect} = require("@playwright/test");
+const url = "http://127.0.0.1:8000/";
+
+test("music studio saves, edits and reloads independent melodies at a voluntary pace", async ({page}) => {
+  await page.setViewportSize({width: 320, height: 900});
+  await page.emulateMedia({reducedMotion: "reduce"});
+  await page.goto(url);
+  // Enter the venue directly to isolate its controls from the town route.
+  await page.evaluate(() => openRecreation("music"));
+  const control = name => page.getByRole("button", {name, exact: true});
+  await expect(control("Save melody")).toBeDisabled();
+  await control("Add note C").click();
+  await control("Add note E").click();
+  await control("Save melody").click();
+  await expect(page.getByText("1 of 8 saved melodies", {exact: true})).toBeVisible();
+  await expect(control("Load melody 1")).toBeDisabled();
+  await control("Undo last note").click();
+  await control("Add note A").click();
+  await expect(page.getByText("Your melody: C · A", {exact: true})).toBeVisible();
+  await control("Gentle music pace").click();
+  await expect(control("Gentle music pace")).toHaveAttribute("aria-pressed", "true");
+  await control("Take a break").click();
+  await expect(control("Save melody")).toHaveCount(0);
+  await control("Resume recreation").click();
+  await expect(control("Gentle music pace")).toHaveAttribute("aria-pressed", "true");
+  await control("Clear melody").click();
+  const load = control("Load melody 1");
+  await load.focus();
+  await page.keyboard.press("Enter");
+  await expect(page.getByText("Your melody: C · E", {exact: true})).toBeVisible();
+  await control("Remove melody 1").click();
+  await expect(page.getByText("Your melody: C · E", {exact: true})).toBeVisible();
+  await expect(page.getByText("0 of 8 saved melodies", {exact: true})).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});
+
+test("studio and gallery preserve saved artwork and prevent accidental draft replacement", async ({page}) => {
+  await page.setViewportSize({width: 390, height: 844});
+  await page.goto(url);
+  await page.evaluate(() => openPersonal("studio"));
+  const control = name => page.getByRole("button", {name, exact: true});
+  await control("Choose teal").click();
+  await control("Paint tile 1 (cream)").click();
+  await control("Save painting to gallery").click();
+  await control("Open art gallery").click();
+  await expect(control("Edit a copy of artwork 1")).toBeDisabled();
+  await control("Open creative studio").click();
+  await expect(control("Paint tile 1 (teal)")).toBeVisible();
+  await control("Clear painting").click();
+  await control("Open art gallery").click();
+  await control("Edit a copy of artwork 1").click();
+  await expect(control("Paint tile 1 (teal)")).toBeVisible();
+  await control("Choose blue").click();
+  await control("Paint tile 1 (teal)").click();
+  await control("Open art gallery").click();
+  await expect(page.locator(".gallery-frame").first().locator(".paint-teal")).toHaveCount(1);
+  await expect(page.locator(".gallery-frame").first().locator(".paint-blue")).toHaveCount(0);
+  await expect(control("Edit a copy of artwork 1")).toBeDisabled();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});

@@ -14,13 +14,23 @@
   });
 
   /**
+   * Normalize a validated transient message for exact authored phrase matching.
+   * Retains internal punctuation; does not store or transmit the original message.
+   * @param {string} value Validated message.
+   * @returns {string} Case, spacing, apostrophe and terminal-punctuation normalized text.
+   */
+  function normalizeMessage(value) {
+    return value.trim().toLowerCase().replace(/[’]/g, "'")
+      .replace(/[.!?,]+$/g, "").replace(/\s+/g, " ");
+  }
+
+  /**
    * @param {string} value Transient participant message.
    * @returns {string|null} Exact authored intent, not a probabilistic inference.
    */
   function intent(value) {
     if (typeof value !== "string") return null;
-    const text = value.trim().toLowerCase().replace(/[’]/g, "'")
-      .replace(/[.!?,]+$/g, "").replace(/\s+/g, " ");
+    const text = normalizeMessage(value);
     return Object.keys(phrases).find(kind => phrases[kind].includes(text)) || null;
   }
 
@@ -79,7 +89,7 @@
     return ["repeat", "rephrase", "repair"].includes(state.communication?.lastIntent) ? "clear" : "normal";
   }
 
-  const api = { intent, respond, continuity, vocabulary, tone };
+  const api = { normalizeMessage, intent, respond, continuity, vocabulary, tone };
   if (typeof module !== "undefined") module.exports = api;
   else globalThis.characterKit = api;
 })();
