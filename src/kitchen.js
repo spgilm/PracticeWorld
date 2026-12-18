@@ -5,7 +5,7 @@
 (()=>{
 "use strict";
 // Fictional no-heat, no-knife kitchen recipes and preparation state transitions.
-const recipes=[{id:"sandwich",name:"Make a sandwich",symbol:"🥪",ingredients:[["bread","Bread","🍞"],["cheese","Cheese","🧀"],["lettuce","Lettuce","🥬"]]},{id:"fruit",name:"Make a fruit bowl",symbol:"🍓",ingredients:[["banana","Banana pieces","🍌"],["berries","Berries","🫐"],["apple","Apple pieces","🍎"]]}];
+const recipes=[{id:"sandwich",name:"Make a sandwich",symbol:"🥪",ingredients:[["bread","Bread","🍞"],["cheese","Cheese","🧀"],["lettuce","Lettuce","🥬"]]},{id:"fruit",name:"Make a fruit bowl",symbol:"🍓",ingredients:[["banana","Banana pieces","🍌"],["berries","Berries","🫐"],["apple","Apple pieces","🍎"]]},{id:"cereal",name:"Make a bowl of cereal",symbol:"🥣",ingredients:[["cereal","Cereal","🌾"],["milk","Milk","🥛"],["banana","Banana slices","🍌"]]}];
 function recipe(id){const r=recipes.find(r=>r.id===id);if(!r)throw Error("Unknown recipe");return r;}
 function start(id){recipe(id);return {id,washed:false,items:[],finished:false,paused:false,notice:"Choose the sink to wash your hands before preparing food."};}
 function transition(s,a){const r=recipe(s.id);if(!a||typeof a.type!=="string")throw Error("Unknown action");if(a.type==="pause")return {...s,paused:true,notice:"Take as much time as you need."};if(a.type==="resume")return {...s,paused:false,notice:"Continue whenever you want."};if(s.paused)return s;
