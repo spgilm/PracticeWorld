@@ -1435,10 +1435,8 @@ button.world-tile:hover,button.world-aac-tile:hover,button.world-answer:hover{ou
 @media(max-width:600px){.world-learner .learner-places{grid-template-columns:repeat(2,minmax(0,1fr))}.world-learner .learner-places .world-tile:last-child{grid-column:1/-1}.learner-places .world-tile:last-child .world-sticker{max-width:115px}.shared-aac .world-aac-board{grid-template-columns:repeat(2,minmax(0,1fr))}.world-home-tiles .world-tile,.learner-places .world-tile{min-height:120px;padding:8px}.learner-chat-scene{grid-template-columns:76px minmax(0,1fr);padding:8px;gap:7px}.world-portrait{border-width:3px}}
 @media(max-width:360px){header{padding:12px}.world-home-tiles{gap:8px}.world-support .world-sticker{width:38px}.world-support .world-tile{font-size:.9em}.learner-replies .world-answer{font-size:1rem;padding:9px}.world-aac-board .world-aac-tile{min-height:88px}}
 
-/* 28 · Preserve specialized game controls while carrying the illustrated palette into the full catalogue. */
-.visual-launcher button.visual-mode:not(.world-tile){background:#d3efff;color:var(--world-ink);border:3px solid #fff;border-radius:20px;box-shadow:0 3px 0 #a0c8ea}
-.visual-launcher button.visual-mode:not(.world-tile):nth-child(3n+2){background:#e6ddff;box-shadow:0 3px 0 #b8a4e7}
-.visual-launcher button.visual-mode:not(.world-tile):nth-child(3n){background:#fff0b8;box-shadow:0 3px 0 #dfc67c}
+/* 28 · Preserve specialized game controls while carrying a single calm card treatment into the full catalogue. One steady background (not a per-position color cycle) keeps a long list of cards from reading as noisy; each tile's own illustration still gives it a distinct look. */
+.visual-launcher button.visual-mode:not(.world-tile){background:#eef5ff;color:var(--world-ink);border:3px solid #fff;border-radius:20px;box-shadow:0 3px 0 #b7cde8}
 .visual-launcher button.visual-mode:not(.world-tile):hover{outline:2px solid #548bd1;outline-offset:-3px}
 button.world-tile .action-symbol{display:none}
 .high-contrast-play .visual-launcher button.visual-mode:not(.world-tile){background:white!important;color:black!important;border:2px solid black!important;box-shadow:none}
@@ -1476,6 +1474,9 @@ nav[aria-label="Practice modes"] #shared-aac-toggle{background:#c7e9ff}nav[aria-
 .world-catalog-section>summary h3{display:inline;margin:0;font-size:1.05em}
 .world-catalog-section>summary:focus-visible,.world-catalog-section>summary:hover{outline:3px solid #6a8dff;outline-offset:2px;background:#f2f6ff}
 .world-catalog-section .grid{margin-top:12px}
+.world-catalog-fold-all{display:flex;flex-wrap:wrap;gap:10px;margin:4px 0 18px}
+.world-catalog-fold-all button.secondary-action{min-height:44px;padding:.55em 1em;font-size:.95em;background:white;border:2px solid #7e93bd;color:#2d3d5c}
+.world-catalog-fold-all button.secondary-action:hover{background:#eef3ff}
 .world-audio-section{margin-top:14px;padding:12px;background:#f8faff;border:3px solid white;border-radius:20px}
 .world-audio-section .audio-quick{position:static}
 .world-portrait .world-morgan{width:100%;height:100%;object-fit:contain}

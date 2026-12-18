@@ -8,6 +8,8 @@
 3. Tap a picture or button to act. Read the new message or look at the scene to see what happened.
 4. Choose Take a break, Leave activity or Stop playing whenever you want. The Home / Choose a scenario action starts a new session; it clears most fictional progress.
 
+Below the handful of hand-picked quick activities, the rest of the catalog (Everyday adventures, Everyday life skills, Student life conversations, Staff training, DSP Academy, Interactive Workplace, Hands-on practice and Workplace Communication Lab) is organized into named, foldable groups. Each group starts open the first time, and tapping its heading folds it closed; the browser remembers which groups are folded so a shorter list can stay shorter on return visits. **Fold all groups closed** and **Open all groups** do the same thing for every group at once. Folding never removes an activity — it only hides it until the group is reopened.
+
 ## Activities
 | Activity | How to play |
 |---|---|

@@ -29,7 +29,7 @@ The runtime uses one stylesheet, style.css. Sections are listed in their exact c
 - 25 · Walkable storefront and consistent room composition.
 - 26 · Learner-first play: visible turn ownership, one clear question, large reply targets.
 - 27 · PracticeWorld illustrated theme. Native text and interaction semantics stay authoritative.
-- 28 · Preserve specialized game controls while carrying the illustrated palette into the full catalogue.
+- 28 · Preserve specialized game controls while carrying a single calm card treatment (not a per-position color cycle) into the full catalogue; also styles the catalogue's collapsible `<details>` groups and their fold-all/open-all controls.
 - 29 · Dashboard-first layout based on the illustrated AccessFlow references.
 - 30 · Site-wide illustrated visual language: retain the distinct gameplay geometry and states.
 - 31 · Hands-on play: touch the object to change the world, with keyboard equivalents.

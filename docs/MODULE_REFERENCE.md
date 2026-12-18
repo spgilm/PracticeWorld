@@ -4,7 +4,7 @@ Every production source file is listed below by ownership. Domain and UI contrac
 
 ## Shell and shared UI
 
-- [app.js](../src/app.js) — Owns global session variables, shell DOM helpers, home/reset, mode dispatch, venue return and legacy DSP/Communication Lab rendering.
+- [app.js](../src/app.js) — Owns global session variables, shell DOM helpers, home/reset, mode dispatch, venue return and legacy DSP/Communication Lab rendering. `browseSection(id,title,...nodes)` wraps a home-screen catalog group in a collapsible, remembered-state `<details>` (open by default; folded state keyed per-group in `localStorage` under `practiceworld.catalogOpen.<id>`); the home-screen "Fold all groups closed"/"Open all groups" controls just set every such `<details>`'s `open` property directly, which fires each section's own listener and persists the result the same way as folding one group by hand.
 - [ui-utils.js](../src/ui-utils.js) — Pure scan next-control selection, message command enabled state and per-traversal visibility caching; browser-only authored speech button and action-focus recovery helpers.
 - [visual.js](../src/visual.js) — Shared authored illustrations and action decoration; accessible names remain native text.
 - [ui-cartoon.js](../src/ui-cartoon.js) — Cartoon stickers, Morgan portrait, scenic welcome and visual tiles.
