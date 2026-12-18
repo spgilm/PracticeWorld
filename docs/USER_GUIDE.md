@@ -52,7 +52,20 @@ Opening a game leaves completion alone. Choose a scenario returns home.
 The schedule survives that return and clears on reload or Reset practice day.
 Communication tools opens the same shared AAC board as the navigation.
 
-Expand **Staff training** and select **Staff practice** for a reporting lesson
+Choose **Staff** and open **Staff practice** for a reporting lesson
 and a fictional note exercise. Choose a source, review the example and record
 it. Closing the dialog discards notes. The last score and attempt count clear
 on reload. Anyone with the tab can open this area. Use only fictional examples.
+
+## Finding activities
+
+Home keeps My day, avatar customization and the main play and town shortcuts together.
+Places groups outings and conversations. Play has games and adventures. Skills
+contains daily living, work and communication practice. Staff has the training
+simulators and Staff practice. Choose All activities for the original long view.
+Choosing a different page turns off the remembered long view.
+
+Inside Staff practice, use Documentation, Training or Schedule. Move up changes
+the order in My day for this tab while keeping completed activities intact.
+Switching staff pages preserves entries while the dialog stays open. The ×,
+Escape or a click on the shaded area closes a dialog and discards temporary notes.

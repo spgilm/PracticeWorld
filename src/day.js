@@ -77,7 +77,15 @@
     if (![0,1].includes(source) || ![0,1].includes(example)) throw Error("Choose a practice example.");
     return Object.freeze({source:sources[source],text:examples[source][example],recordedAt:time.toISOString()});
   }
-  const api = {catalog,initial,change,getFirstThenActivities,sampleModule,grade,sources,examples,record};
+  /** Reorder by stable identity without rewriting activity records. */
+  function moveEarlier(rows,id) {
+    const index=rows.findIndex(row=>row.id===id);
+    if(index<=0) return rows;
+    const next=rows.slice();
+    [next[index-1],next[index]]=[next[index],next[index-1]];
+    return next;
+  }
+  const api = {moveEarlier,catalog,initial,change,getFirstThenActivities,sampleModule,grade,sources,examples,record};
   if (typeof module !== "undefined") module.exports = api;
   else globalThis.dayKit = api;
 })();

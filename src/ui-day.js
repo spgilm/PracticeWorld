@@ -12,7 +12,7 @@ const dayWorkspace = (() => {
     heading.tabIndex = -1;
     dialog.setAttribute("aria-label",title);
     const header = el("div",undefined,"audio-tools-header");
-    header.append(heading,button("Close",()=>dialog.close()));
+    header.append(heading,dialogExit(dialog,"Close "+title));
     dialog.append(header);
     document.body.append(dialog);
     dialog.addEventListener("close",()=>dialog.remove(),{once:true});
@@ -110,7 +110,32 @@ const dayWorkspace = (() => {
       const note=kit.record(source.selectedIndex,example.selectedIndex,new Date());
       history.prepend(el("li",note.source+" · "+note.text+" Recorded "+new Date(note.recordedAt).toLocaleTimeString()));
     }),history,button("Clear practice notes",()=>history.replaceChildren()));
-    dialog.append(notes,quiz);
+    const plan=el("section");
+    const sequence=el("ol");
+    plan.append(el("h3","Arrange My day"),el("p","Move activities earlier in this practice day. Completion stays unchanged."),sequence);
+    function arrange() {
+      sequence.replaceChildren();
+      rows.forEach((row,index)=>{
+        const line=el("li");
+        const move=button("Move up",()=>{
+          rows=kit.moveEarlier(rows,row.id);
+          arrange();
+          sequence.children[index-1].querySelector("button:not(:disabled)")?.focus();
+          if(index===1) sequence.children[0].focus();
+        });
+        move.setAttribute("aria-label","Move up "+row.label);
+        move.disabled=index===0;
+        line.tabIndex=-1;
+        line.append(el("span",row.label),move);
+        sequence.append(line);
+      });
+    }
+    arrange();
+    const pages={notes,quiz,plan};
+    const bar=pageChoices("Staff tools",[["notes","Documentation"],["quiz","Training"],["plan","Schedule"]],"notes",key=>{
+      for(const [id,node] of Object.entries(pages)) node.hidden=id!==key;
+    });
+    dialog.append(bar,notes,quiz,plan);
   }
   return {showDay,showStaff};
 })();

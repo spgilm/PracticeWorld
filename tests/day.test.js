@@ -37,3 +37,13 @@ test("practice records are immutable and source-specific",()=>{
   assert.notEqual(note.text,kit.record(1,1,time).text);
   assert.throws(()=>kit.record(0,"private text",time));
 });
+test("staff reordering keeps existing completion and handles stale references",()=>{
+  const rows=Object.freeze(kit.change(kit.initial(),"friend","toggle").map(Object.freeze));
+  const next=kit.moveEarlier(rows,"friend");
+  assert.equal(next[0],rows[1]);
+  assert.equal(next[0].completed,true);
+  assert.equal(next[1],rows[0]);
+  assert.deepEqual(next.slice(2),rows.slice(2));
+  assert.equal(kit.moveEarlier(rows,"cafe"),rows);
+  assert.equal(kit.moveEarlier(rows,"retired"),rows);
+});

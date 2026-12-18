@@ -79,7 +79,8 @@ function browseSection(id,title,...nodes){
 	let openPref=false;
 	try{openPref=localStorage.getItem("practiceworld.catalogOpen."+id)==="true";}catch{}
 	const d=el("details",undefined,"world-catalog-section");
-	d.open=openPref;
+	d.dataset.catalog=id;
+ d.open=openPref;
 	const summary=document.createElement("summary");
 	summary.append(el("h3",title));
 	d.append(summary,...nodes);
@@ -130,15 +131,20 @@ function launchDayActivity(id) {
   if (id === "friend" || id === "cafe") openLearnerChat(id);
   else { guidedReturn=true; openPersonal(id); }
 }
-p.append(button("My day",()=>dayWorkspace.showDay(launchDayActivity),"primary"));
+const dayButton=button("My day",()=>dayWorkspace.showDay(launchDayActivity),"primary day-entry");
+dayButton.prepend(worldSticker("home"));
+p.append(dayButton);
 for (const [id,label,kind,tone] of dayKit.catalog) {
   quick.append(worldQuickTile(label,()=>launchDayActivity(id),kind,tone));
 }
-staffChoices.prepend(button("Staff practice",dayWorkspace.showStaff,"primary"));
-const edit=worldTile("Customize my avatar",openAvatarEditor,"talk","lilac");edit.classList.add("avatar-home-entry");edit.replaceChildren(characterIllustration("Player","waiting",avatarProfile.outfit),el("span","Customize my avatar"));const games=el("div",undefined,"world-play-grid");games.append(worldQuickTile("Make a café snack",()=>{prepare();mode="learner-hub";openCafePlay();},"cafe","sun"),worldQuickTile("Grow a garden",()=>{prepare();guidedReturn=true;openPersonal("garden");},"calm","mint"));games.append(worldQuickTile("Go grocery shopping",()=>{prepare();mode="learner-hub";openMarketPlay("shop");},"town","sky"),worldQuickTile("Play with a pet",()=>{prepare();mode="learner-hub";openMarketPlay("pet");},"home","lilac"));const foldAll=el("div",undefined,"world-catalog-fold-all");foldAll.append(button("Fold all groups closed",()=>{document.querySelectorAll("#screen .world-catalog-section").forEach(d=>{d.open=false;});},"secondary-action"),button("Open all groups",()=>{document.querySelectorAll("#screen .world-catalog-section").forEach(d=>{d.open=true;});},"secondary-action"));p.append(quick,games,edit,el("h3","More places and activities","world-catalog-heading"),el("p","These groups start folded closed to keep the page short. Tap a heading to open it and see what's inside — it stays open next time you visit.","world-catalog-caption"),foldAll);const adventureCards=el("div",undefined,"grid visual-launcher");for(const d of adventureKit.adventures){const b=button(d.title,()=>{adventure=adventureKit.start(d.id);mode="adventure";render();focusTitle();},"primary visual-mode");const icon=el("span",d.icon,"kitchen-launch-icon");icon.setAttribute("aria-hidden","true");b.prepend(icon);adventureCards.append(b);}p.append(browseSection("adventures","Everyday adventures",adventureCards));const kitchenCards=el("div",undefined,"grid visual-launcher");for(const r of J.recipes){const b=button(r.name,()=>{kitchen=J.start(r.id);mode="kitchen";render();focusTitle();},"primary visual-mode");b.prepend(el("span",r.symbol,"kitchen-launch-icon"));b.firstChild.setAttribute("aria-hidden","true");kitchenCards.append(b);}const dailyCards=el("div",undefined,"grid visual-launcher");for(const d of Y.defs)dailyCards.append(skillCard(d.title,d.art,()=>openDaily(d.id,false)));p.append(browseSection("life-skills","Everyday life skills",kitchenCards,dailyCards));const roles=el("div",undefined,"grid visual-launcher secondary-launcher");for(const [role,place,label] of [["staff","home","Staff simulator · support at home"],["learner","work","Student life · workplace"],["learner","community","Student life · community"],["learner","daily","Student life · everyday living"]]){const b=button(label,()=>{life=L.start(role,place,Math.floor(Math.random()*4294967296));lifeMethod="choice";lifeCategory="all";tokens=[];typed="";customWords=[];mode="life";render();focusTitle();},"primary visual-mode");b.prepend(V.art(role==="staff"?"residence":place));if(role==="staff")staffChoices.append(b);else roles.append(b);}p.append(browseSection("conversations","Student life conversations",roles));p.append(browseSection("staff-training","Staff training — play as a support professional",el("p","These activities are for staff, not the learner game."),staffChoices));const g=el("div",undefined,"grid");for(const s of [...scenarios,K.partner]){const b=button(s.title,()=>{scenario=s;state=E.begin(s);mode="dsp";render();focusTitle();},"primary");b.append(el("small",s.tag));g.append(b);}p.append(browseSection("dsp-academy","DSP Academy",g));
+const staffEntry=button("Staff practice",dayWorkspace.showStaff,"primary staff-entry");
+const edit=worldTile("Customize my avatar",openAvatarEditor,"talk","lilac");edit.classList.add("avatar-home-entry");edit.replaceChildren(characterIllustration("Player","waiting",avatarProfile.outfit),el("span","Customize my avatar"));const games=el("div",undefined,"world-play-grid");games.append(worldQuickTile("Make a café snack",()=>{prepare();mode="learner-hub";openCafePlay();},"cafe","sun"),worldQuickTile("Grow a garden",()=>{prepare();guidedReturn=true;openPersonal("garden");},"calm","mint"));games.append(worldQuickTile("Go grocery shopping",()=>{prepare();mode="learner-hub";openMarketPlay("shop");},"town","sky"),worldQuickTile("Play with a pet",()=>{prepare();mode="learner-hub";openMarketPlay("pet");},"home","lilac"));const foldAll=el("div",undefined,"world-catalog-fold-all");foldAll.append(button("Fold all groups closed",()=>{document.querySelectorAll("#screen .world-catalog-section").forEach(d=>{d.open=false;});},"secondary-action"),button("Open all groups",()=>{document.querySelectorAll("#screen .world-catalog-section").forEach(d=>{d.open=true;});},"secondary-action"));p.append(quick,games,edit,el("h3","More places and activities","world-catalog-heading"),el("p","Choose a group to see its activities.","world-catalog-caption"),foldAll);const adventureCards=el("div",undefined,"grid visual-launcher");for(const d of adventureKit.adventures){const b=button(d.title,()=>{adventure=adventureKit.start(d.id);mode="adventure";render();focusTitle();},"primary visual-mode");const icon=el("span",d.icon,"kitchen-launch-icon");icon.setAttribute("aria-hidden","true");b.prepend(icon);adventureCards.append(b);}p.append(browseSection("adventures","Everyday adventures",adventureCards));const kitchenCards=el("div",undefined,"grid visual-launcher");for(const r of J.recipes){const b=button(r.name,()=>{kitchen=J.start(r.id);mode="kitchen";render();focusTitle();},"primary visual-mode");b.prepend(el("span",r.symbol,"kitchen-launch-icon"));b.firstChild.setAttribute("aria-hidden","true");kitchenCards.append(b);}const dailyCards=el("div",undefined,"grid visual-launcher");for(const d of Y.defs)dailyCards.append(skillCard(d.title,d.art,()=>openDaily(d.id,false)));p.append(browseSection("life-skills","Everyday life skills",kitchenCards,dailyCards));const roles=el("div",undefined,"grid visual-launcher secondary-launcher");for(const [role,place,label] of [["staff","home","Staff simulator · support at home"],["learner","work","Student life · workplace"],["learner","community","Student life · community"],["learner","daily","Student life · everyday living"]]){const b=button(label,()=>{life=L.start(role,place,Math.floor(Math.random()*4294967296));lifeMethod="choice";lifeCategory="all";tokens=[];typed="";customWords=[];mode="life";render();focusTitle();},"primary visual-mode");b.prepend(V.art(role==="staff"?"residence":place));if(role==="staff")staffChoices.append(b);else roles.append(b);}p.append(browseSection("conversations","Student life conversations",roles));p.append(staffEntry,browseSection("staff-training","Staff training — play as a support professional",el("p","These activities are for staff, not the learner game."),staffChoices));const g=el("div",undefined,"grid");for(const s of [...scenarios,K.partner]){const b=button(s.title,()=>{scenario=s;state=E.begin(s);mode="dsp";render();focusTitle();},"primary");b.append(el("small",s.tag));g.append(b);}p.append(browseSection("dsp-academy","DSP Academy",g));
 const worlds=el("div",undefined,"grid");for(const id of Object.keys(K.definitions)){const label=id==="grocery"?"Explore the grocery store":id==="cafe"?"Explore the café":"Explore the library";worlds.append(button(label,()=>{W=K.world(id);mode="grocery";grocery=W.start();tokens=[];typed="";customWords=[];render();focusTitle();},"primary"));}p.append(browseSection("workplace","Interactive Workplace",worlds));const activitiesGrid=el("div",undefined,"grid");for(const d of A.activities){const b=button(d.title,()=>{activity=A.start(d.id);activityGroup="all";activitySymbols=true;tokens=[];typed="";customWords=[];mode="activity";render();focusTitle();},"primary");b.append(el("small",d.tag));activitiesGrid.append(b);}p.append(browseSection("hands-on","Hands-on practice",activitiesGrid));
 try{if(K.load(localStorage))p.append(button("Restore saved practice",()=>{try{const saved=K.load(localStorage);if(!saved)return;W=K.world(saved.id);grocery=saved.state;mode="grocery";render();focusTitle();}catch{announce("Saved practice is unavailable or invalid.");}}));}catch{p.append(el("p","Saved practice is unavailable or invalid."));}
-p.append(button("Delete saved practice",()=>{try{K.forget(localStorage);home();focusTitle();announce("Saved practice deleted.");}catch{announce("Browser storage is unavailable.");}}));const w=el("div",undefined,"grid");for(const c of contexts)w.append(button(c.title,()=>{context=c;mode="aac";tokens=[];typed="";response=c.prompt;render();focusTitle();},"primary"));p.append(browseSection("communication-lab","Workplace Communication Lab",el("p","Use a practice board or your own words to communicate with fictional people."),w));announce("");}
+p.append(button("Delete saved practice",()=>{try{K.forget(localStorage);home();focusTitle();announce("Saved practice deleted.");}catch{announce("Browser storage is unavailable.");}}));const w=el("div",undefined,"grid");for(const c of contexts)w.append(button(c.title,()=>{context=c;mode="aac";tokens=[];typed="";response=c.prompt;render();focusTitle();},"primary"));p.append(browseSection("communication-lab","Workplace Communication Lab",el("p","Use a practice board or your own words to communicate with fictional people."),w));
+  organizeHome(p, {quick,games,edit,exploreChoices,dayButton,staffEntry,foldAll});
+  announce("");
+}
 // Dispatch to feature renderers before shell-owned DSP/AAC screens.
 /**
  * Dispatch the current mode to its feature renderer.
@@ -187,3 +193,27 @@ home();
  * @returns {void} Clears return flags, updates mode, redraws and focuses the title.
  */
 function returnFromVenue(){mode=centerReturn?"center":downtownReturn?"downtown":guidedReturn?"learner-hub":"explore";centerReturn=false;downtownReturn=false;guidedReturn=false;render();focusTitle();}
+
+/** Keep the familiar long layout available as an explicit display preference. */
+function organizeHome(panel, {quick,games,edit,exploreChoices,dayButton,staffEntry,foldAll}) {
+  const pages = [["home","Home"],["places","Places"],["play","Play"],["skills","Skills"],["staff","Staff"],["all","All activities"]];
+  const groups = new Map([[quick,"places"],[games,"play"],[edit,"home"],[exploreChoices,"home"],
+    [dayButton,"home"],[staffEntry,"staff"],[foldAll,"all"]]);
+  const categories = {"staff-training":"staff","dsp-academy":"staff",adventures:"play",
+    "hands-on":"play",workplace:"skills","life-skills":"skills",conversations:"places","communication-lab":"skills"};
+  const title=panel.querySelector("#screen-title");
+  for (const node of panel.children) {
+    if(node===title || groups.has(node)) continue;
+    if(node.matches(".world-welcome")) groups.set(node,"home");
+    else if(node.matches(".world-catalog-heading,.world-catalog-caption")) groups.set(node,"all");
+    else groups.set(node,categories[node.dataset.catalog] || "skills");
+  }
+  let initial="home";
+  try { if(localStorage.getItem("practiceworld.homeLayout")==="all") initial="all"; } catch {}
+  const bar=pageChoices("Activity pages",pages,initial,key=>{
+    for(const [node,group] of groups) node.hidden=key!=="all" && key!==group;
+    panel.dataset.page=key;
+    try { localStorage.setItem("practiceworld.homeLayout",key==="all"?"all":"pages"); } catch {}
+  });
+  title.after(bar);
+}

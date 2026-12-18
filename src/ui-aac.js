@@ -27,7 +27,7 @@ function resetSharedAAC(){const root=document.getElementById("shared-aac");if(ro
  * @returns {void} Rebuilds board and binds composition, local speech, break and close actions; does not persist messages.
  */
 function refreshSharedAAC(){
- const root=document.getElementById("shared-aac");root.replaceChildren();const h=el("h2","Communication tools");h.tabIndex=-1;const header=el("div",undefined,"audio-tools-header");header.append(h,button("Close communication tools",()=>root.close()));root.append(header);
+ const root=document.getElementById("shared-aac");root.replaceChildren();const h=el("h2","Communication tools");h.tabIndex=-1;const header=el("div",undefined,"audio-tools-header");header.append(h,dialogExit(root,"Close communication tools"));root.append(header);
  const msg=el("p",sharedDraft.join(" ")||"Your message is empty.","world-message");msg.setAttribute("aria-live","polite");root.append(el("h3","My message"),msg);
  const board=el("div",undefined,"board world-aac-board");
  const sync=()=>{msg.textContent=sharedDraft.join(" ")||"Your message is empty.";};
