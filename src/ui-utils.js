@@ -130,10 +130,25 @@ function pageChoices(label, pages, initial, select) {
     select(key);
   }
   for (const [key,title] of pages) {
-    const item = button(title,()=>show(key));
+    // Plain text keeps every page label centered without decorative action icons.
+    const item = el("button",title);
+    item.type = "button";
+    item.addEventListener("click",()=>show(key));
     item.dataset.page = key;
     bar.append(item);
   }
+  // Arrow keys move focus only. All buttons retain native Tab, Enter and Space.
+  bar.addEventListener("keydown",event=>{
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    const items = [...bar.children];
+    const index = items.indexOf(event.target);
+    if (index < 0) return;
+    const targets = {Home:0,End:items.length-1,ArrowLeft:(index+items.length-1)%items.length,
+      ArrowRight:(index+1)%items.length};
+    if (!Object.hasOwn(targets,event.key)) return;
+    event.preventDefault();
+    items[targets[event.key]].focus();
+  });
   show(initial);
   return bar;
 }

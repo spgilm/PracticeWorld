@@ -65,3 +65,66 @@ test("a delayed close event cannot steal the next keyboard action",async({page})
   await page.keyboard.press("Enter");
   await expect(page.getByRole("heading",{name:"Student town · Explore"})).toBeVisible();
 });
+
+// Measure rendered text lines, including wrapped labels, against their own button.
+async function checkPageLabels(bar,count) {
+  const controls=bar.getByRole("button");
+  await expect(controls).toHaveCount(count);
+  const sizes=await controls.evaluateAll(items=>items.map(item=>{
+    const box=item.getBoundingClientRect();
+    const range=document.createRange();
+    range.selectNodeContents(item);
+    const lines=[...range.getClientRects()].filter(r=>r.width>0);
+    return {
+      label:item.textContent,width:box.width,height:box.height,
+      font:parseFloat(getComputedStyle(item).fontSize),
+      delta:Math.max(...lines.map(r=>Math.abs(r.left+r.width/2-box.left-box.width/2))),
+      clipped:item.scrollWidth>item.clientWidth+1 || item.scrollHeight>item.clientHeight+1,
+      lines:lines.length
+    };
+  }));
+  for(const item of sizes) {
+    expect(item.lines,item.label).toBeGreaterThan(0);
+    expect(item.delta,item.label).toBeLessThan(2);
+    expect(Math.min(item.width,item.height),item.label).toBeGreaterThanOrEqual(48);
+    expect(item.clipped,item.label).toBe(false);
+  }
+  return sizes.map(item=>item.font);
+}
+for(const width of [320,390,768,1280]) test("page labels center and scale at "+width,async({page})=>{
+  await page.setViewportSize({width,height:844});
+  await page.goto(url);
+  const bar=page.getByRole("group",{name:"Activity pages"});
+  const normal=await checkPageLabels(bar,6);
+  await page.getByLabel("Larger text",{exact:true}).check();
+  const enlarged=await checkPageLabels(bar,6);
+  enlarged.forEach((size,index)=>expect(size).toBeGreaterThan(normal[index]));
+  await press(bar,"Staff");
+  await press(page,"Staff practice");
+  await checkPageLabels(page.getByRole("group",{name:"Staff tools"}),3);
+  const dialog=page.getByRole("dialog");
+  expect(await dialog.evaluate(d=>d.scrollWidth<=d.clientWidth+1)).toBe(true);
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+});
+test("keyboard page exploration leaves the selected page unchanged until activation",async({page})=>{
+  await page.goto(url);
+  const home=control(page,"Home"), places=control(page,"Places");
+  await home.focus();
+  await page.keyboard.press("ArrowRight");
+  await expect(places).toBeFocused();
+  await expect(home).toHaveAttribute("aria-pressed","true");
+  await page.keyboard.press("Enter");
+  await expect(places).toHaveAttribute("aria-pressed","true");
+  await page.keyboard.press("End");
+  await expect(control(page,"All activities")).toBeFocused();
+  await page.keyboard.press("Home");
+  await page.keyboard.press("Space");
+  await press(page,"My day");
+  const dialog=page.getByRole("dialog");
+  const done=control(dialog,"Done").first();
+  await expect(done).toHaveAccessibleDescription("Visit the café");
+  await done.click();
+  await expect(control(dialog,"Undo")).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(control(dialog,"Done").first()).toBeFocused();
+});

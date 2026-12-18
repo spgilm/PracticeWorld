@@ -69,3 +69,11 @@ Inside Staff practice, use Documentation, Training or Schedule. Move up changes
 the order in My day for this tab while keeping completed activities intact.
 Switching staff pages preserves entries while the dialog stays open. The ×,
 Escape or a click on the shaded area closes a dialog and discards temporary notes.
+
+### Keyboard navigation
+
+Use Tab to reach the activity or staff page buttons. Left and Right move focus
+along the buttons. Home and End jump to the first and last buttons. Enter or
+Space opens the focused page. An underline marks the current page. Larger text
+also enlarges these labels and lets the buttons wrap into fewer columns.
+In My day, Done keeps focus on Undo when the activity stays on the screen.

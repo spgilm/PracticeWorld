@@ -1605,17 +1605,28 @@ dialog.pw-workspace {
 /* Dashboard pages and shared modal controls */
 .world-home > [hidden], dialog.pw-workspace [hidden] { display:none !important }
 .page-choices {
-  display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:6px;
-  background:#e3eef9; padding:6px; border-radius:18px; margin-bottom:14px;
+  display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:8px;
+  background:#e3eef9; padding:8px; border-radius:18px; margin-bottom:14px;
 }
 .page-choices button {
-  min-width:0; min-height:48px; padding:7px 4px; border:2px solid transparent;
-  border-radius:13px; color:#254263; background:transparent; box-shadow:none;
-  font-size:1rem; overflow-wrap:anywhere;
+  display:flex; align-items:center; justify-content:center; text-align:center;
+  min-width:0; min-height:48px; padding:9px 5px; margin:0;
+  border:2px solid #7089a4; border-radius:12px;
+  color:#193958; background:white; box-shadow:none;
+  font-size:1rem; font-weight:650; line-height:1.3; overflow-wrap:anywhere;
 }
-.page-choices button[aria-pressed=true] { background:#214f84; color:white; border-color:#15395f }
-.page-choices button:hover:not([aria-pressed=true]) { background:white }
-.page-choices .action-symbol {display:none}
+.page-choices button[aria-pressed=true] {
+  background:#214f84; color:white; border-color:#15395f;
+  text-decoration:underline; text-underline-offset:.2em; text-decoration-thickness:2px;
+}
+.page-choices button:hover:not([aria-pressed=true]) { background:#f0f7ff; border-color:#214f84 }
+.page-choices button:focus-visible, .page-choices button[aria-pressed]:focus-visible {
+  outline:3px solid #873900; outline-offset:2px; box-shadow:0 0 0 2px white; z-index:1;
+}
+.large .page-choices button {font-size:1.375rem}
+.large .world-home .page-choices {grid-template-columns:repeat(3,minmax(0,1fr))}
+.high-contrast-play .page-choices button {border-color:currentColor}
+.high-contrast-play .page-choices button[aria-pressed=true] {background:#102942;color:white}
 .world-home:has(#screen-title:focus-visible) {outline:3px solid #214f84}
 .world-home #screen-title {
   position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); margin:0;
@@ -1655,8 +1666,21 @@ dialog.pw-workspace .page-choices button { margin:0; max-width:100% }
 }
 @media(max-width:480px) {
   dialog.pw-workspace .page-choices {grid-template-columns:1fr}
-  .page-choices button {font-size:.95rem}
+  .large .world-home .page-choices {grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+@media(max-width:380px) {
+  .world-home .page-choices {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:640px) {
+  .large dialog.pw-workspace .page-choices {grid-template-columns:1fr}
+}
+.pw-workspace .note-field {display:grid; gap:.25rem; font-weight:650; padding:0; margin:.75rem 0; max-width:100%}
+.pw-workspace .note-field select {margin:0; max-width:100%; font-weight:400}
+.pw-workspace .day-actions {display:flex; gap:.65rem; flex-wrap:wrap; margin:.5rem 0}
+.pw-workspace .day-actions button {flex:1 1 6rem; text-align:center; margin:0; min-height:48px}
+.pw-workspace .day-actions button:first-child {background:#214f84; color:white}
+.pw-workspace .day-actions button:focus-visible {outline-offset:2px}
+.pw-workspace .day-row {scroll-margin-block:1rem}
 @media(forced-colors:active) {
   .page-choices button[aria-pressed=true] { outline:3px solid Highlight; outline-offset:-5px }
 }

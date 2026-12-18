@@ -39,7 +39,9 @@ const dayWorkspace = (() => {
       const {first,then,allDone}=kit.getFirstThenActivities(rows);
       status.textContent=allDone?"All done. You can undo any activity in the full schedule.":"Choose any activity or come back later.";
       for (const row of focused?[first,then].filter(Boolean):rows) {
-        const group=el("section");
+        const group=el("section",undefined,"day-row");
+        group.dataset.activity=row.id;
+        group.setAttribute("aria-label",row.label);
         const prefix=focused?(row===first?"First · ":"Then · "):"";
         group.append(el("h3",prefix+row.label+(row.completed?" · Done":"")));
         const [, ,kind,tone]=kit.catalog.find(([id])=>id===row.id);
@@ -47,12 +49,20 @@ const dayWorkspace = (() => {
         const update=command=>{
           rows=kit.change(rows,row.id,command);
           draw();
-          toggle.focus();
+          // Keep the user at the updated activity, or the new First when it advances.
+          const item=[...list.children].find(node=>node.dataset.activity===row.id);
+          const target=command==="toggle" && item ? item.querySelector(".day-actions button") :
+            (command==="later" ? list.firstElementChild : item || list.firstElementChild)?.querySelector("button");
+          (target || toggle).focus();
           status.textContent=row.label+(command==="later"?" moved to the end.":row.completed?" reopened.":" marked done.")+
             (rows.every(item=>item.completed)?" All done.":"");
         };
-        group.append(start,button(row.completed?"Undo":"Done",()=>update("toggle")));
-        if(!row.completed && row!==rows.at(-1)) group.append(button("Later",()=>update("later")));
+        const actions=el("div",undefined,"day-actions");
+        actions.append(button(row.completed?"Undo":"Done",()=>update("toggle")));
+        if(!row.completed && row!==rows.at(-1)) actions.append(button("Later",()=>update("later")));
+        for (const action of actions.children) action.setAttribute("aria-describedby","day-"+row.id);
+        group.querySelector("h3").id="day-"+row.id;
+        group.append(start,actions);
         list.append(group);
       }
     }
@@ -99,15 +109,18 @@ const dayWorkspace = (() => {
     history.setAttribute("aria-label","Practice notes");
     notes.append(el("h3","Practice documentation"),el("p","Choose the source and the fictional event you want to record."));
     const source=el("select"),example=el("select");
-    source.setAttribute("aria-label","Information source");
-    example.setAttribute("aria-label","Practice event");
+    function field(name,control) {
+      const label=el("label",name,"note-field");
+      label.append(control);
+      return label;
+    }
     for(const name of kit.sources)source.append(el("option",name));
     function loadExamples(){
       example.replaceChildren(...kit.examples[source.selectedIndex].map(name=>el("option",name)));
     }
     source.onchange=loadExamples;
     loadExamples();
-    notes.append(source,example,button("Record practice note",()=>{
+    notes.append(field("Information source",source),field("Practice event",example),button("Record practice note",()=>{
       const note=kit.record(source.selectedIndex,example.selectedIndex,new Date());
       history.prepend(el("li",note.source+" · "+note.text+" Recorded "+new Date(note.recordedAt).toLocaleTimeString()));
     }),history,button("Clear practice notes",()=>history.replaceChildren()));
