@@ -1616,7 +1616,8 @@ dialog.pw-workspace {
 .page-choices button[aria-pressed=true] { background:#214f84; color:white; border-color:#15395f }
 .page-choices button:hover:not([aria-pressed=true]) { background:white }
 .page-choices .action-symbol {display:none}
-.world-home #screen-title:not(:focus) {
+.world-home:has(#screen-title:focus-visible) {outline:3px solid #214f84}
+.world-home #screen-title {
   position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); margin:0;
 }
 .world-home .world-welcome { min-height:0; grid-template-columns: minmax(60px, 13%) 1fr; padding:10px; margin-bottom:14px }

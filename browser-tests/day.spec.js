@@ -30,14 +30,14 @@ test("staff can record a sourced example, take training and close without retain
   const staff=page.getByRole("dialog",{name:"Staff practice"});
   await staff.getByLabel("Information source").selectOption({index:1});
   await press(staff,"Record practice note");
-  await expect(staff.locator("li")).toContainText("Direct staff observation");
+  await expect(staff.getByRole("list",{name:"Practice notes"}).locator("li")).toContainText("Direct staff observation");
   await press(staff,"Training");
   for(const [i,j] of [1,2,0].entries())await staff.locator("fieldset").nth(i).getByRole("radio").nth(j).check();
   await press(staff,"Check answers");
   await expect(staff.getByRole("status")).toContainText("3 of 3");
   await page.keyboard.press("Escape");
   await press(page,"Staff practice");
-  await expect(staff.locator("li")).toHaveCount(0);
+  await expect(staff.getByRole("list",{name:"Practice notes"}).locator("li")).toHaveCount(0);
   await press(staff,"Training");
   await expect(staff.getByRole("status")).toContainText("Attempt 1");
   await page.reload();

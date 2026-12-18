@@ -96,6 +96,7 @@ const dayWorkspace = (() => {
     };
     const notes=el("section"),history=el("ol");
     history.setAttribute("aria-live","polite");
+    history.setAttribute("aria-label","Practice notes");
     notes.append(el("h3","Practice documentation"),el("p","Choose the source and the fictional event you want to record."));
     const source=el("select"),example=el("select");
     source.setAttribute("aria-label","Information source");

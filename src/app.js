@@ -215,5 +215,7 @@ function organizeHome(panel, {quick,games,edit,exploreChoices,dayButton,staffEnt
     panel.dataset.page=key;
     try { localStorage.setItem("practiceworld.homeLayout",key==="all"?"all":"pages"); } catch {}
   });
+  // Keep the primary play and town controls first in manual spoken scanning.
+  for (const item of bar.children) item.dataset.secondaryScan="true";
   title.after(bar);
 }
