@@ -285,3 +285,73 @@ test("clues survive redraws and breaks; confirmed restart and skip do not comple
   expect(await readOrder(page)).toEqual(other);
   expect(await page.evaluate(() => personal.wallet)).toEqual(await page.evaluate(() => personalWorld.start().wallet));
 });
+
+test("illustrated discovery keeps a voluntary plan and progress separate across all six rooms", async ({page}) => {
+  await page.setViewportSize({width: 320, height: 780});
+  await page.goto("http://127.0.0.1:8000/");
+  await page.evaluate(() => openPersonal("apartment"));
+  const control = name => page.getByRole("button", {name, exact: true});
+  const discovery = page.getByRole("region", {name: "Practice rooms"});
+  await expect(discovery.locator("[data-round-entrance]")).toHaveCount(6);
+  await expect(discovery.locator(".round-cue")).toHaveCount(6);
+  await expect(discovery.locator(".round-room-status")).toHaveText(Array(6).fill("Not started"));
+  await control("Edit practice plan").press("Enter");
+  await control("Plan Shipping dock").press("Space");
+  await expect(control("Plan Shipping dock")).toBeFocused();
+  await control("Plan Dining room").click();
+  await expect(discovery.locator(".round-plan-summary")).toHaveText("My plan: Shipping dock · Dining room");
+  expect(await page.evaluate(() => Object.keys(personal.rounds || {}))).toEqual([]);
+  await control("Edit practice plan").click();
+  await expect(control("Plan Shipping dock")).toHaveCount(0);
+  for (const title of rooms) {
+    await control("Practice " + title).press("Enter");
+    const order = await readOrder(page);
+    const choices = page.locator(".round-object");
+    await expect(choices.locator(".round-cue")).toHaveCount(order.tasks[0].options.length);
+    await expect(page.locator(".round-instruction-card .round-instruction")).toHaveText(order.tasks[0].prompt);
+    await expect(page.locator(".round-instruction-card .round-progress")).toContainText("Step 1 of ");
+    await control("Next board control").click();
+    await expect(choices.first()).toHaveClass(/scan-target/);
+    await control("Hide object pictures").press("Space");
+    await expect(control("Hide object pictures")).toBeFocused();
+    await expect(choices.locator(".round-cue")).toHaveCount(0);
+    for (const id of order.tasks[0].options) await expect(control(order.tasks[0].objects[id])).toBeVisible();
+    expect(await readOrder(page)).toEqual(order);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    await control("Back to previous activity").click();
+    await expect(control("Practice " + title)).toBeFocused();
+    await expect(control("Practice " + title).locator(".round-room-status")).toContainText("Step 1 of");
+  }
+  await control("Edit practice plan").click();
+  await expect(control("Plan Shipping dock")).toHaveAttribute("aria-pressed", "true");
+  await expect(control("Plan Dining room")).toHaveAttribute("aria-pressed", "true");
+  await control("Clear practice plan").press("Enter");
+  await expect(discovery.locator(".round-plan-summary")).toHaveText("No practice plan selected.");
+  expect(await page.evaluate(() => Object.keys(personal.rounds).length)).toBe(6);
+  await control("Practice Shipping dock").click();
+  await expect(control("Hide object pictures")).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator(".round-object .round-cue")).toHaveCount(0);
+});
+
+test("order-change confirmation scans only cancellation and confirmation, then restores choice scanning", async ({page}) => {
+  await page.goto("http://127.0.0.1:8000/");
+  await page.evaluate(() => openPersonal("apartment"));
+  const control = name => page.getByRole("button", {name, exact: true});
+  await control("Practice Checkout counter").click();
+  const order = await readOrder(page);
+  await control("Next board control").click();
+  await expect(page.locator(".round-object").first()).toHaveClass(/scan-target/);
+  await control("Skip this order").press("Enter");
+  await expect(control("Keep current order")).toBeFocused();
+  await control("Next board control").click();
+  await expect(control("Keep current order")).toHaveClass(/scan-target/);
+  await control("Next board control").click();
+  await expect(control("Confirm skip")).toHaveClass(/scan-target/);
+  await control("Next board control").click();
+  await expect(control("Keep current order")).toHaveClass(/scan-target/);
+  await control("Activate selected control").click();
+  await expect(control("Skip this order")).toBeFocused();
+  expect(await readOrder(page)).toEqual(order);
+  await control("Next board control").click();
+  await expect(page.locator(".round-object").first()).toHaveClass(/scan-target/);
+});

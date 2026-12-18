@@ -7,6 +7,46 @@ const practiceRounds = (() => {
     transportation: "Bus journey", restaurant: "Dining room", cashier: "Checkout counter"
   };
 
+  const roomCues = Object.freeze({warehouse: "📦", laundry: "🧺", housekeeping: "🚪",
+    transportation: "🚌", restaurant: "🍽️", cashier: "🛒"});
+
+  /** A voluntary list: no order is started, completed or required by planning. */
+  function togglePlan(plan, room) {
+    if (!Object.hasOwn(titles, room)) return plan;
+    return plan.includes(room) ? plan.filter(id => id !== room) : [...plan, room];
+  }
+
+  function roomStatus(order, paused) {
+    if (!order) return "Not started";
+    if (paused) return "On a break";
+    if (order.index === order.tasks.length) return "Order complete";
+    return "Step " + (order.index + 1) + " of " + order.tasks.length;
+  }
+
+  // These authored pictograms describe the selectable object, never its correctness.
+  // Text remains authoritative for similar items, room numbers, prices and routes.
+  const cueGroups = [
+    [/^Pick from |carton|Packing tape|Outbound|^Return cart|^Leave cart|^Put cart/i, "📦"],
+    [/mailer/i, "✉️"], [/label|shelf tag/i, "🏷️"], [/ dock$/i, "🧭"],
+    [/Cotton towels|Fresh towel|Laundry cart|wash/i, "🧺"], [/Wool scarves/i, "🧣"],
+    [/Linen sheets|Pillowcase|Bed shelf/i, "🛏️"], [/Tumble low/i, "🌀"],
+    [/Dry flat|Line dry/i, "☀️"], [/Bath shelf|Accessory drawer|Clean shelf/i, "🗄️"],
+    [/Knock|Enter now/i, "🚪"], [/Leave and reschedule|^Defer /i, "🗓️"],
+    [/Waste bin/i, "🗑️"], [/Dust cloth|Glass cloth/i, "🧽"], [/Floor mop/i, "🧹"],
+    [/Water glass|^Water$/i, "🥛"], [/^Route |Stay on bus|Return to depot/i, "🚌"],
+    [/Tap day pass/i, "🎫"], [/Tap library card|Exit at Library/i, "📚"],
+    [/Tap store card|Exit at Market/i, "🛒"], [/Request stop/i, "🛑"], [/Exit at Park/i, "🌳"],
+    [/Place setting|^Table /i, "🍽️"], [/Bill folder|Bring check/i, "🧾"],
+    [/Menu stand/i, "📋"], [/Apple juice|Iced tea|Refill drink/i, "🧃"],
+    [/^Soup$/i, "🥣"], [/^Salad$/i, "🥗"], [/^Bread$|Scan Bread/i, "🍞"],
+    [/Clear table/i, "🧽"], [/Scan Apple/i, "🍎"], [/Scan Milk/i, "🥛"],
+    [/^\$|^Give \$/i, "💵"], [/receipt|Print two copies/i, "🧾"]
+  ];
+
+  function objectCue(label) {
+    return cueGroups.find(([pattern]) => pattern.test(label))?.[1] || null;
+  }
+
   /** Generate a repeatable stream independently of other town activities. */
   function generator(seed) {
     let value = seed >>> 0;
@@ -177,6 +217,6 @@ const practiceRounds = (() => {
       count: complete ? 0 : count + 1, notice: step.objects[action.id] + " ✓"};
   }
 
-  return {titles, start, transition};
+  return {titles, roomCues, togglePlan, roomStatus, objectCue, start, transition};
 })();
 if (typeof module !== "undefined") module.exports = practiceRounds;

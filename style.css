@@ -1676,3 +1676,31 @@ nav[aria-label="Practice modes"] #shared-aac-toggle{background:#c7e9ff}nav[aria-
   min-height: 6rem;
   font-size: 1.45rem;
 }
+
+/* Practice discovery and optional pictograms: text labels remain visible and wrap. */
+.round-discovery {
+  display: grid;
+  gap: .75rem;
+  min-width: 0;
+}
+.round-discovery h3, .round-plan-summary { margin: 0; }
+.round-discovery-grid, .round-plan-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); }
+.round-plan-grid[hidden] { display: none; }
+.round-entrance, .grid .round-object {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: .3rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.round-cue { font-size: 1.85em; line-height: 1.15; }
+.round-room-status { font-size: .8em; font-weight: normal; }
+.round-instruction-card {
+  display: grid;
+  gap: .25rem;
+  width: 100%;
+  min-width: 0;
+}
+.round-progress { font-variant-numeric: tabular-nums; }

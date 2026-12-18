@@ -96,19 +96,20 @@ let W = K.world("grocery");
  * @returns {HTMLButtonElement[]} Native navigation and activation buttons.
  */
 function manualScanControls(root, announceMissing = true) {
+  const scanScope = () => root.querySelector("[data-priority-scan]:not([hidden])") || root;
   return [
     button("Next board control", () => {
-      const controls = [...root.querySelectorAll("[data-scan]")].filter(b => !b.disabled);
+      const controls = [...scanScope().querySelectorAll("[data-scan]")].filter(b => !b.disabled);
       const previous = root.querySelector(".scan-target");
       previous?.classList.remove("scan-target");
       const next = practiceUI.nextControl(controls, previous);
       if (next) {
         next.classList.add("scan-target");
-        announce("Selected: " + next.textContent);
+        announce("Selected: " + (next.getAttribute("aria-label") || next.textContent));
       }
     }),
     button("Activate selected control", () => {
-      const target = root.querySelector(".scan-target");
+      const target = scanScope().querySelector(".scan-target");
       if (target && !target.disabled) target.click();
       else if (announceMissing) announce("Choose the next board control first.");
     })

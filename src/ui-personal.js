@@ -94,6 +94,7 @@ function renderPersonal(){
  };
  roomRenderers[personalRoom](scene,add,act,titles);
  if(personalWorld.memoryPlaces.includes(personalRoom))add("Save a memory",()=>act("memory",personalRoom),personal.memories.includes(personalRoom));
+ if (personalRoom === "apartment") renderRoundDiscovery(p);
  p.append(scene,board);
  if(!guidedReturn){const mission=el("section");mission.append(el("h3","Optional plans"));for(const [id,label] of personalWorld.missions){const b=button(label,()=>act("mission",id));b.setAttribute("aria-pressed",String(personal.mission===id));mission.append(b);}mission.append(button("No plan",()=>act("mission",null)));p.append(mission);
  const comm=el("section");comm.append(el("h3","Communication board"));const msg=el("p",personalDraft.join(" ")||"Your message is empty.");msg.setAttribute("aria-live","polite");comm.append(msg);
@@ -111,9 +112,6 @@ function renderPersonal(){
 
 /** Render apartment from committed personal-world state; actions are provided by the venue shell. */
 function renderPersonalApartment(scene,add,act){
- for (const room of Object.keys(practiceRounds.titles)) {
-   roundEntrance(room, add);
- }
  scene.append(recreationArt("apartment"));scene.append(characterIllustration("Player","waiting",personal.outfit));const display=el("div",undefined,"personal-decor"),zones={};for(const row of ["back","front"])for(const slot of ["left","middle","right"]){const zone=el("div",undefined,"furniture-zone");zone.dataset.zone=row+"-"+slot;zone.setAttribute("aria-label",row+" "+slot);zone.append(el("small",row+" "+slot));zones[row+"-"+slot]=zone;display.append(zone);}
  for(const [id,label,icon] of personalWorld.decor){if(personal.decor.includes(id)){const item=el("div",undefined,"apartment-furniture");item.append(furnitureArt(id),el("span",label));item.dataset.slot=personal.positions[id]||"middle";item.dataset.depth=personal.depths[id]||"back";zones[item.dataset.depth+"-"+item.dataset.slot].append(item);for(const slot of ["left","middle","right"])add("Move "+label+" "+slot,()=>act("position",id,{slot}),item.dataset.slot===slot);for(const row of ["back","front"])add("Move "+label+" to "+row,()=>act("depth",id,{row}),item.dataset.depth===row);}add((personal.decor.includes(id)?"Remove ":"Display ")+label,()=>act("decor",id),personal.decor.includes(id));}
  display.classList.add("furniture-layout");scene.append(display);add("Open my kitchen cupboard",()=>openMarketPlay("pantry"));add("Practice laundry",()=>openPersonal("laundry"));for(const id of personalWorld.outfits)add(id+" outfit",()=>act("outfit",id),personal.outfit===id);for(const id of personalWorld.themes)add(id+" room theme",()=>act("theme",id),personal.theme===id);

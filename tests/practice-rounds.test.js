@@ -122,3 +122,45 @@ test("voluntary restart and skip never complete abandoned orders, change difficu
     }
   }
 });
+
+test("authored object cues cover every generated option and never alter labels or order state", () => {
+  const {objectCue, roomCues} = require("../src/practice-rounds.js");
+  const found = new Set();
+  for (const room of Object.keys(titles)) {
+    assert.ok(roomCues[room]);
+    for (const extended of [false, true]) {
+      for (let seed = 0; seed < 64; seed++) {
+        const order = start(room, seed * 65537, extended);
+        const snapshot = structuredClone(order);
+        for (const step of order.tasks) {
+          for (const label of step.objects) {
+            assert.ok(objectCue(label), room + ": " + label);
+            found.add(label);
+          }
+        }
+        assert.deepEqual(order, snapshot);
+      }
+    }
+  }
+  assert.ok(found.size >= 60);
+  assert.equal(objectCue("not an authored object"), null);
+});
+
+test("voluntary plans and room status are independent of the practice order lifecycle", () => {
+  const {togglePlan, roomStatus} = require("../src/practice-rounds.js");
+  const empty = [];
+  const plan = Object.keys(titles).reduce(togglePlan, empty);
+  assert.deepEqual(empty, []);
+  assert.deepEqual(plan, Object.keys(titles));
+  assert.strictEqual(togglePlan(plan, "invalid"), plan);
+  assert.deepEqual(togglePlan(plan, plan[0]), plan.slice(1));
+  for (const room of plan) {
+    const order = start(room, 123);
+    const snapshot = structuredClone(order);
+    assert.equal(roomStatus(undefined, false), "Not started");
+    assert.equal(roomStatus(order, true), "On a break");
+    assert.equal(roomStatus(order, false), "Step 1 of " + order.tasks.length);
+    assert.equal(roomStatus({...order, index: order.tasks.length}, false), "Order complete");
+    assert.deepEqual(order, snapshot);
+  }
+});
