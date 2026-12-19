@@ -152,3 +152,8 @@ informed support, plans and incident notes, medication boundaries, choking,
 allergic reactions and Massachusetts child reporting. Check local laws and
 current agency procedures. The reporting lesson does not cover adult reporting
 or other jurisdictions. Practice does not issue credentials.
+
+In **Play preferences**, choose **Fewer pictures** for text-first activity
+menus. This hides decorative scenery and menu illustrations while keeping
+communication symbols, the avatar editor and interactive game objects.
+Turn the option off to restore the illustrated menus. It resets on reload.

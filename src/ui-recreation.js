@@ -58,7 +58,7 @@ function installPlayPreferences(){
   root.replaceChildren(header);
   const reading=el("fieldset");
   reading.append(el("legend","Reading and touch"));
-  for(const [key,label] of [["roomy","More space between words and lines"],["wide-controls","One column for activity choices"]]){
+  for(const [key,label] of [["text-first","Fewer pictures"],["roomy","More space between words and lines"],["wide-controls","One column for activity choices"]]){
     const row=el("label",label),box=el("input");
     box.type="checkbox";
     box.checked=document.body.classList.contains(key);

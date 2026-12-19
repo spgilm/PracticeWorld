@@ -1802,7 +1802,7 @@ body.high-contrast-play button[aria-pressed=true] {background:black!important; c
 /* Site shell and illustrated launch deck */
 :root {--ink:#182e4d;--muted:#435b74;--sea:#086b64;--edge:#ccdbe5;--lift:0 2px 4px #1a3d5508,0 8px 25px #1433440b}
 body {font-family:system-ui,-apple-system,"Segoe UI",sans-serif; -webkit-font-smoothing:antialiased}
-body:not(.high-contrast-play) {color:var(--ink); background:#f5f8fb}
+body:not(.high-contrast-play) {color:var(--ink); background:#f5f6f8}
 body > header {padding:15px max(20px,calc((100% - 1096px)/2)); gap:14px; background:#fff; box-shadow:0 1px 0 #dfe8ee; border:0; min-height:78px}
 header .world-brand .brand {display:flex; align-items:center; gap:.32em; color:var(--ink); font-size:1.58em; font-weight:800; letter-spacing:-.055em; text-shadow:none}
 header .brand svg {width:1.55em; height:1.55em; flex:none}
@@ -1820,29 +1820,29 @@ main nav[aria-label="Practice modes"] :is(#home,#pause) {color:var(--ink); backg
 main nav[aria-label="Practice modes"] #shared-aac-toggle {background:var(--sea); color:white; border-color:var(--sea)}
 main nav[aria-label="Practice modes"] button:hover {box-shadow:0 0 0 2px #287873}
 body:not(.high-contrast-play) .panel.world-home {margin:0; padding:0; border:0; background:transparent; box-shadow:none}
-.world-home .page-choices {padding:5px; margin:0 0 20px; border-radius:17px; gap:4px; background:#e4ebf2}
+.world-home .page-choices {padding:5px; margin:0 0 20px; border-radius:13px; gap:4px; background:#e5e9ee}
 .world-home .page-choices button {background:transparent; color:#304660; border-color:transparent; font-weight:650; font-size:1em}
 .world-home .page-choices button:hover:not([aria-pressed=true]) {background:#ffffffbf; border-color:transparent}
-body:not(.high-contrast-play) .world-home .page-choices button[aria-pressed=true] {background:white; border-color:white; color:#075e59; box-shadow:0 2px 6px #142d4721; text-decoration:none; font-weight:800}
-.world-home .world-welcome {display:grid; grid-template-columns:48px minmax(0,1fr); grid-template-rows:auto auto; gap:12px; align-content:center; min-height:268px; padding:30px 51% 30px 36px; background:linear-gradient(110deg,#e2f6f8 15%,#c5ecf8 65%,#a8e0f4); border-radius:26px; margin:0 0 22px}
-.world-home .harbor {position:absolute; inset:auto 0 0 auto; width:62%; height:auto; max-height:100%; z-index:-1; mask-image:linear-gradient(90deg,transparent,#000 24%)}
+body:not(.high-contrast-play) .world-home .page-choices button[aria-pressed=true] {background:#16324e; border-color:#16324e; color:white; box-shadow:0 2px 6px #142d4721; text-decoration:none; font-weight:800}
+.world-home .world-welcome {display:grid; grid-template-columns:48px minmax(0,1fr); grid-template-rows:auto auto; gap:12px; align-content:center; min-height:254px; padding:30px 51% 30px 36px; background:#101f3b; border-radius:18px; margin:0 0 22px}
+.world-home .harbor {position:absolute; inset:auto 0 0 auto; width:62%; height:100%; max-height:100%; z-index:-1; mask-image:linear-gradient(90deg,transparent,#000 25%)}
 .world-home .world-welcome-person {width:48px; height:48px; border:2px solid white; box-shadow:0 2px 5px #17395720}
 .world-home .world-welcome-copy {display:contents}
-.world-home .world-welcome-copy h3 {font-weight:650; font-size:1.02em; letter-spacing:-.01em; color:#205670}
-.world-home .world-welcome-copy p {display:block; grid-column:1/-1; margin:0; font-size:clamp(1.65em,3.4vw,2.55em); font-weight:760; line-height:1.12; letter-spacing:-.04em; text-wrap:balance; color:var(--ink)}
+.world-home .world-welcome-copy h3 {font-weight:650; font-size:1.02em; letter-spacing:-.01em; color:#a8e9de}
+.world-home .world-welcome-copy p {display:block; grid-column:1/-1; margin:0; font-size:clamp(1.65em,3.4vw,2.55em); font-weight:760; line-height:1.12; letter-spacing:-.04em; text-wrap:balance; color:white}
 .launch-deck {display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:18px; margin-bottom:24px}
 .launch-deck .world-home-tiles {display:contents}
-.world-home .launch-deck button:is(.world-tile,.day-entry) {display:flex; flex-direction:column!important; justify-content:flex-start; align-items:stretch; width:100%; max-width:100%; min-width:0; height:auto; min-height:0; margin:0; gap:0; padding:0; background:white; color:var(--ink); border:1px solid #d4e0eb; box-shadow:var(--lift); outline:none; border-radius:22px; overflow:hidden; font-size:1.06em; line-height:1.3; font-weight:720; text-align:center; filter:none}
-.launch-deck .launch-figure {display:grid; place-items:center; width:100%; height:clamp(132px,13vw,166px); overflow:hidden; background:radial-gradient(ellipse at 50% 35%,#faf6ff,#e2dcff)}
-.launch-deck .tone-sky .launch-figure {background:radial-gradient(ellipse at 50% 35%,#ecfaff,#cce9fa)}
-.launch-deck .day-entry .launch-figure {background:radial-gradient(ellipse at 50% 35%,#fff9e7,#ffe8be)}
-.launch-deck .avatar-home-entry .launch-figure {background:radial-gradient(ellipse at 50% 35%,#edfcf6,#c5eee0)}
-.world-home .launch-deck .launch-figure .world-sticker {width:72%; max-width:183px; max-height:none; height:auto; border-radius:0}
-.world-home .launch-deck .launch-figure .character-illustration {width:185px; height:auto; max-width:94%; max-height:none; margin-top:3px; align-self:start}
+.world-home .launch-deck button:is(.world-tile,.day-entry) {display:flex; flex-direction:column!important; justify-content:flex-start; align-items:stretch; width:100%; max-width:100%; min-width:0; height:auto; min-height:0; margin:0; gap:0; padding:0; background:white; color:var(--ink); border:1px solid #d4e0eb; box-shadow:var(--lift); outline:none; border-radius:16px; overflow:hidden; font-size:1.06em; line-height:1.3; font-weight:720; text-align:center; filter:none}
+.launch-deck .launch-figure {display:grid; place-items:center; position:relative; width:100%; height:clamp(112px,11vw,134px); overflow:hidden; color:#423999; background:#e9e8fa}
+.launch-deck .tone-sky .launch-figure {color:#105973; background:#dceef5}
+.launch-deck .day-entry .launch-figure {color:#8a411b; background:#f9e8d9}
+.launch-deck .avatar-home-entry .launch-figure {background:#d9efe9}
+.world-home .launch-deck .launch-figure .world-sticker {width:94px; max-width:60%; max-height:86%; height:auto; border-radius:0; aspect-ratio:6/5}
+.world-home .launch-deck .launch-figure .character-illustration {width:142px; height:auto; max-width:94%; max-height:none; margin-top:3px; align-self:start}
 .launch-label {display:flex; align-items:center; justify-content:center; padding:16px 10px; min-height:70px; flex:1; width:100%; overflow-wrap:anywhere}
 .world-home .launch-deck button:is(.world-tile,.day-entry):hover {border-color:var(--sea); box-shadow:0 0 0 2px var(--sea),var(--lift)}
 .world-home :is(.world-play-grid,.world-quick-grid) {gap:16px}
-body:not(.high-contrast-play) .world-home :is(.world-play-grid,.world-quick-grid) button.world-tile {background:linear-gradient(135deg,white,var(--tile)); box-shadow:var(--lift); border:1px solid #c6d6e3; min-height:160px}
+body:not(.high-contrast-play) .world-home :is(.world-play-grid,.world-quick-grid) button.world-tile {background:white; box-shadow:var(--lift); border:1px solid #bcccd6; min-height:138px; border-radius:14px}
 .world-home :is(.world-play-grid,.world-quick-grid) button.world-tile:hover {outline:2px solid var(--sea)}
 body:not(.high-contrast-play) .world-home .world-catalog-section {background:white; border:1px solid var(--edge); padding-inline:14px; box-shadow:0 2px 4px #15395608}
 body:not(.high-contrast-play) .world-home>button:is(.staff-entry,.day-entry) {background:#1d4661; border:none; box-shadow:var(--lift); font-weight:650}
@@ -1881,7 +1881,7 @@ body.wide-controls .launch-deck {grid-template-columns:minmax(0,1fr)}
   main nav[aria-label="Practice modes"] button {padding:8px; font-size:.89em}
   .world-home .page-choices {margin-bottom:12px}
   .world-home .world-welcome {padding:16px 18px 95px; min-height:0; gap:6px; margin-bottom:14px}
-  .world-home .harbor {width:100%; max-height:120px; mask-image:linear-gradient(180deg,transparent,#000 24%)}
+  .world-home .harbor {width:100%; height:auto; max-height:120px; mask-image:linear-gradient(180deg,transparent,#000 25%)}
   .world-home .world-welcome-copy p {font-size:1.32em}
   .launch-deck {gap:10px}
   .launch-deck .launch-figure {height:108px}
@@ -1999,3 +1999,44 @@ body.wide-controls :is(.world-aac-categories,.lesson-support,.audio-quick) {disp
 .practice-events label:has(:checked) {background:#e2f6ef; border-color:#086b64}
 .practice-events input {width:22px; height:22px; margin:0; flex:none; accent-color:#086b64}
 .practice-events label:focus-within {outline:3px solid #873600; outline-offset:2px}
+
+/* Shared visual hierarchy across the activity library, practice and communication. */
+body:not(.high-contrast-play) > header {background:#101f3b; box-shadow:none}
+body:not(.high-contrast-play) header .brand {color:#fff}
+body:not(.high-contrast-play) header .brand svg {color:#8ee2d3}
+body:not(.high-contrast-play) header :is(#quiet-space,label) {background:#1c3150; color:white; border-color:#60738f}
+body:not(.high-contrast-play) header #audio-start {background:#a6ebdc; color:#103641; border-color:#a6ebdc}
+body:not(.high-contrast-play) header :is(#quiet-space,#audio-start,label):hover {box-shadow:0 0 0 2px #b5ece9}
+body:not(.high-contrast-play) header :focus-visible {outline-color:#ffcc83!important; box-shadow:none!important}
+body:not(.high-contrast-play) .panel:not(.world-home) {background:white; border:1px solid var(--edge); border-radius:16px; box-shadow:var(--lift)}
+body:not(.high-contrast-play) .world-panel:not(.world-home)>h2 {background:none; box-shadow:none; border:none; border-bottom:1px solid var(--edge); padding:0 0 .6em; border-radius:0; font-weight:730; color:var(--ink); font-size:clamp(1.3em,3vw,1.8em); letter-spacing:-.025em}
+body:not(.high-contrast-play) .world-panel :is(.scene-actions,.room-task,.context-offer,.hands-panel,.skill-helper,.scene-inventory,.life-dialog,.skill-dialog,.player-role,.player-turn,.cafe-play-welcome,.cafe-summary,.learner-chat-scene,.market-container,.cafe-servings,.learner-more) {background:#f1f5f8; color:var(--ink); border:1px solid var(--edge); border-radius:12px; box-shadow:none}
+body:not(.high-contrast-play) .world-panel :is(.world-answer,.choice-response,.world-support .world-tile,.learner-places .world-tile,.world-play-grid .world-tile,.world-quick-tile,.communication-modes button,.visual-launcher button.visual-mode:not(.world-tile)):not([aria-pressed=true]) {background:#fff; color:#183452; border:1px solid #8ea6b9; border-radius:12px; box-shadow:0 2px 4px #142b470b}
+body:not(.high-contrast-play) .world-panel :is(.world-answer,.choice-response,.world-support .world-tile,.learner-places .world-tile,.world-play-grid .world-tile,.world-quick-tile):hover {background:#e8f6f4; border-color:#086b64}
+body:not(.high-contrast-play) .world-panel .world-portrait {border:0; box-shadow:none; background:#e0eaef}
+body:not(.high-contrast-play) .world-home .world-catalog-section {border-radius:12px}
+body:not(.high-contrast-play) .world-home > :is(.staff-entry,.day-entry) {border-radius:12px; background:#183855}
+body:not(.high-contrast-play) .world-home > :is(.staff-entry,.day-entry):hover {background:#075e59}
+.world-home > :is(.staff-entry,.day-entry) .action-symbol,.lesson-entry .action-symbol {display:none}
+:is(.world-home,.world-learner,.pw-workspace) .world-quick-tile svg.tool-icon {width:2.7em; height:2.7em; padding:.52em; background:#e3f3f1; color:#0a615d; border-radius:14px; margin:0; aspect-ratio:1}
+.world-home .world-play-grid .world-quick-tile {gap:12px}
+dialog.lessons .lesson-entry svg.tool-icon {width:2em; height:2em; color:#0d6965}
+body:not(.high-contrast-play) :is(.pw-workspace,.audio-tools,.shared-aac) {border-radius:16px}
+body:not(.high-contrast-play) .shared-aac .world-aac-tile {border:1px solid #8aa9bc; border-radius:12px; box-shadow:none; background:color-mix(in srgb,var(--tile) 48%,white); color:var(--ink); font-weight:700}
+body:not(.high-contrast-play) .shared-aac .world-aac-tile:hover {outline:2px solid #086b64}
+body:not(.high-contrast-play) .shared-aac .world-aac-actions .world-say {background:#096860!important; color:white!important; border:2px solid #096860!important; box-shadow:none}
+body:not(.high-contrast-play) .world-learner .world-welcome {background:#101f3b; box-shadow:none; border:0; border-radius:14px}
+.world-learner .world-welcome .harbor {mask-image:linear-gradient(90deg,transparent,#000 65%)}
+.world-learner .world-welcome-copy {background:white}
+body.high-contrast-play .world-home .world-welcome-copy :is(h3,p) {color:black}
+body.high-contrast-play .world-home .launch-figure {color:black}
+body.simple-play:not(.high-contrast-play) .world-home .world-welcome {background:#101f3b}
+body.text-first :is(.world-welcome-person,.harbor,.launch-figure,.lesson-entry svg,.world-quick-tile svg,.world-home .visual-launcher .mode-art,.world-home .kitchen-launch-icon,.world-learner .learner-places .world-sticker,.world-learner .world-play-grid .world-sticker) {display:none}
+body.text-first :is(.world-home,.world-learner) .world-welcome {display:block; padding:20px; min-height:0}
+body.text-first .world-home .world-welcome-copy p {margin-top:8px; font-size:1.6em; letter-spacing:normal}
+body.text-first .world-home :is(.world-quick-grid,.world-play-grid) button.world-quick-tile {min-height:72px}
+body.text-first .world-home .launch-label {min-height:80px}
+body.text-first .lessons .lesson-entry {min-height:54px}
+@media(min-width:601px) {
+  .world-home .harbor {mask-image:linear-gradient(90deg,transparent,#000 28%),linear-gradient(180deg,transparent,#000 12%); mask-composite:intersect}
+}

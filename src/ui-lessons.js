@@ -27,7 +27,7 @@ function openLessons(audience) {
       list.replaceChildren(el("p",stories?"Choose what happens next. You can go back and try another choice.":"Pick a topic. Take your time. You can stop at any point."));
       for(const lesson of entriesFor(key)) {
         const entry=button(lesson.title,()=>stories?play(lesson,[E.begin(lesson)]):show(lesson,0),"lesson-entry");
-        entry.prepend(worldSticker(lesson.art));
+        entry.prepend(toolIcon(lesson.emergency?"heart":lesson.art));
         list.append(entry);
       }
     });

@@ -141,7 +141,7 @@ const dayWorkspace = (() => {
         const prefix=daily?(row===first?"Now · ":"Next · "):focused?(row===first?"First · ":"Then · "):"";
         group.append(el("h3",prefix+row.label+(row.completed?" · Done":"")));
         const [, ,kind,tone]=kit.choices.find(([id])=>id===row.id);
-        const start=worldQuickTile("Open "+row.label,()=>{dialog.close();launch(row.id);},kind,tone);
+        const start=worldQuickTile("Open "+row.label,()=>{dialog.close();launch(row.id);},kind,tone,row.id);
         const update=command=>{
           day.rows=kit.change(rows,row.id,command);
           draw();

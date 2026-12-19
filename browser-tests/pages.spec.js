@@ -217,3 +217,27 @@ for(const [width,height,large] of [[320,640,true],[390,844,false],[844,390,false
   expect(issues).toEqual([]);
  });
 }
+
+for (const width of [320,768,1280]) test("fewer pictures keeps activity names and AAC symbols at "+width,async({page})=>{
+  await page.setViewportSize({width,height:844});
+  await page.goto(url);
+  await press(page,"Play preferences");
+  await page.getByLabel("Fewer pictures",{exact:true}).check();
+  await page.keyboard.press("Escape");
+  await expect(page.locator(".harbor")).toBeHidden();
+  await expect(page.locator(".launch-figure:visible")).toHaveCount(0);
+  for(const label of ["Start playing","Explore the student town","My day","Customize my avatar"])
+    await expect(control(page,label)).toBeVisible();
+  await press(page,"Places");
+  await expect(control(page,"Visit the café")).toBeVisible();
+  await expect(page.locator(".world-quick-grid svg:visible")).toHaveCount(0);
+  await press(page,"Open communication tools");
+  await expect(page.locator(".world-aac-board svg:visible")).toHaveCount(8);
+  await page.keyboard.press("Escape");
+  await press(page,"Play preferences");
+  await page.getByLabel("Fewer pictures",{exact:true}).uncheck();
+  await page.keyboard.press("Escape");
+  await press(page,"Home");
+  await expect(page.locator(".harbor")).toBeVisible();
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+});

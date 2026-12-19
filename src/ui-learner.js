@@ -15,7 +15,7 @@ function renderLearnerHub(){
  p.classList.add("world-learner");p.append(worldWelcome(),el("p","You are playing as yourself. Choose one place or activity.","player-role"));
  const board=el("div",undefined,"grid visual-launcher learner-places");
  for(const [label,art,tone,action] of [["Visit the café","cafe","sun",()=>openLearnerChat("cafe")],["Talk with Morgan","talk","sky",()=>openLearnerChat("friend")],["Go bowling","bowling","lilac",()=>{guidedReturn=true;openPersonal("bowling");}]]){
-  const b=worldTile(label,action,art,tone);b.dataset.scan="true";board.append(b);
+  const b=worldQuickTile(label,action,art,tone);b.dataset.scan="true";board.append(b);
  }
  const support=el("div",undefined,"world-support");support.append(worldTile("Take a break",()=>{learnerPaused=true;render();focusTitle();},"calm","mint"),worldTile("Stop playing",()=>{home();focusTitle();},"no","rose"));const freePlay=el("div",undefined,"world-play-grid");freePlay.append(worldTile("Make a café snack",openCafePlay,"cafe","sun"),worldTile("Grow a garden",()=>{guidedReturn=true;openPersonal("garden");},"calm","mint"));freePlay.append(worldTile("Go grocery shopping",()=>openMarketPlay("shop"),"town","sky"),worldTile("Play with a pet",()=>openMarketPlay("pet"),"home","lilac"));p.append(board,freePlay,support,button("Customize my avatar",openAvatarEditor),...manualScanControls(p));
  const more=el("details",undefined,"learner-more");more.append(el("summary","Want to explore more?"),el("p","The full town has more places and activities. You can return to this simple start from the main menu."),button("Explore full town",()=>{guidedReturn=false;mode="explore";render();focusTitle();}));p.append(more);
