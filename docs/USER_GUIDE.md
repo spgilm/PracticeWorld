@@ -124,3 +124,15 @@ U.S. emergency examples are for learning only. The app cannot call 911.
 Staff should complete hands-on, age-appropriate first aid, CPR and AED
 training and review their workplace procedures. Open Learning resources
 under a question for the source material.
+
+### Try a scenario
+
+Open Everyday lessons or Staff lessons and select **Try a scenario**.
+Practice a café shift, a bus detour, sharing a photo or responding to noise.
+Students and staff see different sides of each situation. These are imagined
+outcomes. Ask what support the individual would actually prefer.
+
+At the outcome, **Review my choices** shows the current path. Use **Try another
+choice** to go back one decision, or **Start over** to replay the whole story.
+Changing topics or closing the dialog discards the path. No score or staff
+record is created.

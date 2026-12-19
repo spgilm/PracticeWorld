@@ -9,15 +9,65 @@ function openLessons(audience) {
   const page=el("div");
   dialog.append(page);
 
+  let mode="topics";
   function menu(previous) {
     stopSpeech();
-    page.replaceChildren(el("p","Pick a topic. Take your time. You can stop at any point."));
-    for(const lesson of lessons) {
-      const entry=button(lesson.title,()=>show(lesson,0),"lesson-entry");
-      entry.prepend(worldSticker(lesson.art));
-      page.append(entry);
-      if(previous===lesson) entry.focus();
+    const list=el("div");
+    const bar=pageChoices("Lesson type",[["topics","Short lessons"],["stories","Try a scenario"]],mode,key=>{
+      mode=key;
+      const stories=key==="stories";
+      list.replaceChildren(el("p",stories?"Choose what happens next. You can go back and try another choice.":"Pick a topic. Take your time. You can stop at any point."));
+      for(const lesson of stories?rolePractice[audience]:lessons) {
+        const entry=button(lesson.title,()=>stories?play(lesson,[E.begin(lesson)]):show(lesson,0),"lesson-entry");
+        entry.prepend(worldSticker(lesson.art));
+        list.append(entry);
+      }
+    });
+    page.replaceChildren(bar,list);
+    if(previous) {
+      const entries=mode==="stories"?rolePractice[audience]:lessons;
+      list.querySelectorAll("button")[entries.indexOf(previous)].focus();
     }
+  }
+
+  function readingControls(text) {
+    const audio=el("div",undefined,"day-actions");
+    audio.append(button("Read aloud",()=>practiceAudio.readText(text())),button("Stop reading",stopSpeech));
+    return audio;
+  }
+
+  /** Keep prior immutable states only while this branch is on screen. */
+  function play(story,path) {
+    stopSpeech();
+    const state=path.at(-1);
+    const node=story.nodes[state.node];
+    const last=state.history.at(-1);
+    const heading=el("h3",story.title+(node.end?" · Outcome":" · Choice "+path.length));
+    heading.tabIndex=-1;
+    page.replaceChildren(heading);
+    if(last) page.append(el("p",last.feedback,"lesson-feedback"));
+    page.append(el("p",node.text,"lesson-question"),readingControls(()=>
+      [last?.feedback,node.text,...(node.choices || []).map(c=>c.label)].filter(Boolean).join(". ")));
+    if(node.end) {
+      const review=el("details");
+      review.append(el("summary","Review my choices"));
+      const steps=el("ol");
+      for(const item of state.history) {
+        const line=el("li");
+        line.append(el("strong",item.label),el("p",item.feedback));
+        steps.append(line);
+      }
+      review.append(steps);
+      page.append(review,button("Start over",()=>play(story,[E.begin(story)])));
+    } else {
+      node.choices.forEach((choice,index)=>{
+        page.append(button(choice.label,()=>play(story,[...path,E.select(story,state,index)]),"lesson-answer"));
+      });
+    }
+    if(last) page.append(button("Try another choice",()=>play(story,path.slice(0,-1))));
+    page.append(button("Back to topics",()=>menu(story)));
+    heading.focus();
+    dialog.scrollTop=0;
   }
 
   function show(lesson,index) {
@@ -32,9 +82,7 @@ function openLessons(audience) {
     const question=el("p",prompt,"lesson-question");
     const feedback=el("p",undefined,"lesson-feedback");
     feedback.setAttribute("role","status");
-    const audio=el("div",undefined,"day-actions");
-    audio.append(button("Read aloud",()=>practiceAudio.readText([warning,prompt,...options,feedback.textContent].filter(Boolean).join(". "))),
-      button("Stop reading",stopSpeech));
+    const audio=readingControls(()=>[warning,prompt,...options,feedback.textContent].filter(Boolean).join(". "));
     const choices=el("div");
     const next=button(last?"Finish lesson":"Next question",()=>last?finish(lesson):show(lesson,index+1),"primary");
     next.hidden=true;

@@ -111,3 +111,31 @@ test("lessons have two distinct choices, explanatory feedback and verified sourc
     }
   }
 });
+
+test("every role practice branch reaches an outcome with a replayable history",()=>{
+  const engine=require("../src/engine.js");
+  const courses=require("../src/role-practice.js");
+  for(const course of Object.values(courses)){
+    assert.equal(course.length,4);
+    for(const story of course){
+      const outcomes=new Set();
+      function visit(state){
+        const node=story.nodes[state.node];
+        if(node.end){
+          outcomes.add(state.node);
+          assert.ok(state.history.length>=2);
+          return;
+        }
+        const before=state.history.slice();
+        node.choices.forEach((choice,index)=>{
+          const next=engine.select(story,state,index);
+          assert.equal(next.history.at(-1).feedback,choice.feedback);
+          visit(next);
+          assert.deepEqual(state.history,before);
+        });
+      }
+      visit(engine.begin(story));
+      assert.ok(outcomes.size>=2);
+    }
+  }
+});

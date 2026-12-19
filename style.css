@@ -1734,3 +1734,9 @@ dialog.pw-workspace .page-choices button { margin:0; max-width:100% }
 .lessons :is(summary,a) {display:block; padding-block:.75rem; min-height:48px; cursor:pointer; color:#164777}
 .lessons summary {display:list-item}
 .lessons :focus-visible {outline:3px solid #893a00; outline-offset:2px}
+
+dialog.lessons .page-choices {grid-template-columns:repeat(2,minmax(0,1fr))}
+dialog.lessons .page-choices button {overflow-wrap:anywhere; white-space:normal}
+@media(max-width:400px){
+  dialog.lessons .page-choices {grid-template-columns:1fr}
+}

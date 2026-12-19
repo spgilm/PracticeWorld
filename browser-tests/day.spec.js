@@ -228,3 +228,42 @@ test("staff practice separates adult and child CPR and includes learning resourc
   await page.keyboard.press("Escape");
   await expect(page.getByRole("button",{name:"Staff lessons",exact:true})).toBeFocused();
 });
+
+test("staff can repair a missed request and compare outcomes without losing the topic",async({page})=>{
+  await page.setViewportSize({width:320,height:800});
+  await page.goto(url);
+  await press(page,"Staff");
+  await press(page,"Staff lessons");
+  const dialog=page.getByRole("dialog");
+  await press(dialog,"Try a scenario");
+  await press(dialog,"Respond to sensory overload");
+  await press(dialog,"Require a spoken request");
+  await expect(dialog.locator(".lesson-feedback")).toContainText("already communicated");
+  await press(dialog,"Step back, acknowledge the card and pause");
+  await press(dialog,"Announce that the break is over");
+  await expect(dialog.locator(".lesson-question")).toContainText("farther away");
+  await press(dialog,"Try another choice");
+  await press(dialog,"Offer time and agree on a check-in");
+  await dialog.getByText("Review my choices").click();
+  await expect(dialog.locator("ol li")).toHaveCount(3);
+  await expect(dialog.locator("ol")).not.toContainText("Announce that");
+  expect(await dialog.evaluate(d=>d.scrollWidth<=d.clientWidth+1)).toBe(true);
+  await press(dialog,"Back to topics");
+  await expect(dialog.getByRole("button",{name:"Respond to sensory overload"})).toBeFocused();
+});
+
+test("student scenarios respect either break choice and start over",async({page})=>{
+  await page.goto(url);
+  await press(page,"Skills");
+  await press(page,"Everyday lessons");
+  const dialog=page.getByRole("dialog");
+  await press(dialog,"Try a scenario");
+  await press(dialog,"A noisy group");
+  await press(dialog,"Point to my break card");
+  await press(dialog,"I need more time");
+  await expect(dialog.locator(".lesson-question")).toContainText("quiet activity");
+  await press(dialog,"Start over");
+  await press(dialog,"Ask for quieter music");
+  await press(dialog,"This works for me.");
+  await expect(dialog.locator(".lesson-question")).toContainText("join the group");
+});
