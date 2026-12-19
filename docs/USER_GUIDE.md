@@ -48,11 +48,20 @@ Most gameplay, wallet, collections and communications are in memory and reset wi
 From home, open **My day** for four illustrated activities. **First / Then**
 shows the first unfinished activity and its immediate neighbor. **Daily focus** shows the first two unfinished activities
 as Now and Next. Your view stays selected when you return in this tab.
-Choose **Show full schedule** to see everything. Reset or reload returns to the full view.
+Choose **Show full schedule** to see everything. Reset returns to the full view.
 **Later**
 moves an activity to the end. **Done** and **Undo** change completion.
 Opening a game leaves completion alone. Choose a scenario returns home.
-The schedule survives that return and clears on reload or Reset practice day.
+The schedule survives that return. Open **Schedule profile** in My day or
+Staff practice → Schedule to switch between Sun, Moon and Star. Each keeps
+a separate day and view. These are schedule slots only. Games, communication
+and staff tools are shared. Anyone using the browser can access all slots.
+
+**Save schedule** remembers the selected activities, order and view in this
+browser. Reload starts on Sun and loads each saved plan when selected.
+Progress and unsaved changes clear on reload. **Reset practice day** resets
+only the current working list. **Delete saved schedule** removes that slot's
+saved copy without changing the open list.
 Communication tools opens the same shared AAC board as the navigation.
 
 Choose **Staff** and open **Staff practice** for a reporting lesson

@@ -73,3 +73,16 @@ test("moving down preserves completion and stops at the last row",()=>{
   assert.deepEqual(kit.moveActivity(next,"bowling",-1),rows);
   assert.throws(()=>kit.moveActivity(rows,"bowling",2));
 });
+
+test("schedule templates keep order and view without progress or private fields",()=>{
+  const rows=[{id:"garden",completed:true,note:"private"},{id:"pet"}];
+  const raw=kit.savePlan(rows,"focus");
+  assert.deepEqual(JSON.parse(raw),{ids:["garden","pet"],view:"focus"});
+  const restored=kit.restorePlan(raw);
+  assert.deepEqual(restored.rows.map(row=>row.completed),[false,false]);
+  assert.equal(restored.rows[0].label,"Grow a garden");
+  assert.deepEqual(kit.restorePlan(kit.savePlan([],"full")).rows,[]);
+  for(const ids of [["pet","pet"],["unknown"],[{}],null,"garden"])
+    assert.throws(()=>kit.restorePlan(JSON.stringify({ids,view:"full"})));
+  assert.throws(()=>kit.restorePlan('{"ids":[],"view":"unknown"}'));
+});

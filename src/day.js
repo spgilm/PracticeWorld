@@ -106,7 +106,23 @@
     [next[target],next[index]]=[next[index],next[target]];
     return next;
   }
-  const api = {moveActivity,catalog,games,choices,includeActivity,initial,change,getFirstThenActivities,sampleModule,grade,sources,examples,record};
+  /** Only known activity IDs and a display preference may cross the storage boundary. */
+  function restorePlan(raw) {
+    const {ids,view}=JSON.parse(raw);
+    if(!Array.isArray(ids) || ids.length>choices.length || new Set(ids).size!==ids.length ||
+       !["full","pair","focus"].includes(view)) throw Error("Invalid schedule");
+    const rows=ids.map(id=>{
+      const choice=choices.find(entry=>entry[0]===id);
+      if(!choice) throw Error("Unknown activity");
+      return {id,label:choice[1],completed:false};
+    });
+    return {rows,removed:[],view};
+  }
+  function savePlan(rows,view) {
+    return JSON.stringify({ids:rows.map(row=>row.id),view});
+  }
+
+  const api = {restorePlan,savePlan,moveActivity,catalog,games,choices,includeActivity,initial,change,getFirstThenActivities,sampleModule,grade,sources,examples,record};
   if (typeof module !== "undefined") module.exports = api;
   else globalThis.dayKit = api;
 })();

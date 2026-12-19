@@ -1,11 +1,70 @@
-/** Home tools share the current tab's demo day. Staff exercises never read client state. */
+/** Home tools share the current tab's demo day. Only schedule templates can be saved here. */
 const dayWorkspace = (() => {
   "use strict";
   const kit = globalThis.dayKit;
-  let rows = kit.initial(), removed = [], view = "full";
+  const profiles=["Sun","Moon","Star"];
+  const days=new Map();
+  let active=profiles[0];
+  const storageKey=()=> "practiceworld.schedule.v1."+active;
+  const fresh=()=>({rows:kit.initial(),removed:[],view:"full"});
+  function currentDay() {
+    if(!days.has(active)) {
+      let day=fresh();
+      try {
+        const raw=localStorage.getItem(storageKey());
+        if(raw!==null) day=kit.restorePlan(raw);
+      } catch {
+        day.warning="Could not load this schedule. Using the starter activities.";
+      }
+      days.set(active,day);
+    }
+    return days.get(active);
+  }
+
+  /** A profile separates practice schedules only. No account or personal information. */
+  function scheduleSettings(redraw) {
+    const panel=el("details",undefined,"day-picker schedule-settings");
+    const summary=el("summary");
+    const label=el("label","Schedule profile","note-field");
+    const select=el("select");
+    for(const name of profiles) select.append(el("option",name));
+    select.value=active;
+    label.append(select);
+    const feedback=el("p");
+    feedback.setAttribute("aria-live","polite");
+    const picker=el("div");
+    function refresh(){
+      picker.replaceChildren(activityPicker(redraw));
+      summary.textContent="Schedule profile · "+active;
+      feedback.textContent=currentDay().warning || "";
+    }
+    refresh();
+    select.onchange=()=>{
+      active=select.value;
+      refresh();
+      redraw();
+      if(!feedback.textContent) feedback.textContent=active+" schedule selected.";
+    };
+    const actions=el("div",undefined,"day-actions");
+    function persist(save) {
+      const day=currentDay();
+      try {
+        if(save) localStorage.setItem(storageKey(),kit.savePlan(day.rows,day.view));
+        else localStorage.removeItem(storageKey());
+        delete day.warning;
+        feedback.textContent=save?active+" schedule saved for next time.":"Saved "+active+" schedule deleted. Today's list stays open.";
+      } catch {
+        feedback.textContent="Storage unavailable. No saved changes. You can keep practicing.";
+      }
+    }
+    actions.append(button("Save schedule",()=>persist(true)),button("Delete saved schedule",()=>persist(false)));
+    panel.append(summary,label,el("p","Anyone using this browser can open saved schedules. Save the activity order and view only. Done marks clear on reload."),actions,feedback);
+    return {panel,picker,refresh};
+  }
 
   /** One shared picker for the client and staff views. No game or note writes. */
   function activityPicker(redraw) {
+    const day=currentDay();
     const picker=el("details",undefined,"day-picker");
     picker.append(el("summary","Choose activities"));
     const options=el("div");
@@ -15,9 +74,9 @@ const dayWorkspace = (() => {
       const item=el("label");
       const box=el("input");
       box.type="checkbox";
-      box.checked=rows.some(row=>row.id===id);
+      box.checked=day.rows.some(row=>row.id===id);
       box.onchange=()=>{
-        ({rows,removed}=kit.includeActivity(rows,removed,id,box.checked));
+        Object.assign(day,kit.includeActivity(day.rows,day.removed,id,box.checked));
         redraw();
         feedback.textContent=label+(box.checked?" added to My day.":" removed from My day.");
       };
@@ -55,15 +114,18 @@ const dayWorkspace = (() => {
     views.setAttribute("aria-label","Schedule view");
     const controls=new Map();
     for(const [key,label] of [["full","Full schedule"],["pair","First / Then"],["focus","Daily focus"]]) {
-      const control=button(label,()=>{view=key; draw();});
+      const control=button(label,()=>{currentDay().view=key; draw();});
       controls.set(key,control);
       views.append(control);
     }
+    const settings=scheduleSettings(draw);
     dialog.append(views,button("Communication tools",()=>{
       dialog.close();
       document.getElementById("shared-aac-toggle").click();
-    }),activityPicker(draw),status,list);
+    }),settings.panel,settings.picker,status,list);
     function draw() {
+      const day=currentDay();
+      const {rows,view}=day;
       const focused=view!=="full";
       const daily=view==="focus";
       for(const [key,control] of controls) control.setAttribute("aria-pressed",String(key===view));
@@ -80,7 +142,7 @@ const dayWorkspace = (() => {
         const [, ,kind,tone]=kit.choices.find(([id])=>id===row.id);
         const start=worldQuickTile("Open "+row.label,()=>{dialog.close();launch(row.id);},kind,tone);
         const update=command=>{
-          rows=kit.change(rows,row.id,command);
+          day.rows=kit.change(rows,row.id,command);
           draw();
           // Keep the user at the updated activity, or the new First when it advances.
           const item=[...list.children].find(node=>node.dataset.activity===row.id);
@@ -88,7 +150,7 @@ const dayWorkspace = (() => {
             (command==="later" ? list.firstElementChild : item || list.firstElementChild)?.querySelector("button");
           (target || controls.get("full")).focus();
           status.textContent=row.label+(command==="later"?" moved to the end.":row.completed?" reopened.":" marked done.")+
-            (rows.every(item=>item.completed)?" All done.":"");
+            (day.rows.every(item=>item.completed)?" All done.":"");
         };
         const actions=el("div",undefined,"day-actions");
         actions.append(button(row.completed?"Undo":"Done",()=>update("toggle")));
@@ -100,7 +162,13 @@ const dayWorkspace = (() => {
       }
     }
     draw();
-    dialog.append(button("Reset practice day",()=>{rows=kit.initial();removed=[];view="full";dialog.querySelector(".day-picker").replaceWith(activityPicker(draw));draw();controls.get("full").focus();}));
+    dialog.append(button("Reset practice day",()=>{
+      days.set(active,fresh());
+      settings.refresh();
+      draw();
+      controls.get("full").focus();
+      status.textContent="Practice day reset. Saved schedules are unchanged.";
+    }));
   }
 
   function showStaff() {
@@ -163,6 +231,8 @@ const dayWorkspace = (() => {
     position.setAttribute("role","status");
     plan.append(el("h3","Arrange My day"),el("p","Move activities up or down. Completion stays unchanged."),position,sequence);
     function arrange() {
+      const day=currentDay();
+      const {rows}=day;
       position.textContent=rows.length?"":"Choose activities to start the schedule.";
       sequence.replaceChildren();
       rows.forEach((row,index)=>{
@@ -171,7 +241,7 @@ const dayWorkspace = (() => {
         for(const [step,label] of [[-1,"Move up"],[1,"Move down"]]) {
           const target=index+step;
           const move=button(label,()=>{
-            rows=kit.moveActivity(rows,row.id,step);
+            day.rows=kit.moveActivity(rows,row.id,step);
             arrange();
             const line=sequence.children[target];
             const next=line.querySelector('[data-step="'+step+'"]:enabled') || line.querySelector("button:enabled");
@@ -187,7 +257,8 @@ const dayWorkspace = (() => {
         sequence.append(line);
       });
     }
-    sequence.before(activityPicker(arrange));
+    const settings=scheduleSettings(arrange);
+    sequence.before(settings.panel,settings.picker);
     arrange();
     const pages={notes,quiz,plan};
     const bar=pageChoices("Staff tools",[["notes","Documentation"],["quiz","Training"],["plan","Schedule"]],"notes",key=>{
