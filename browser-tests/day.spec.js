@@ -308,3 +308,18 @@ test("roomy, high contrast and one-column choices work at 320 pixels",async({pag
   expect(await dialog.evaluate(d=>d.scrollWidth<=d.clientWidth+1)).toBe(true);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
 });
+
+test("staff can read and record a wrapped event at phone width",async({page})=>{
+ await page.setViewportSize({width:320,height:640});
+ await page.goto(url);
+ await page.getByLabel("Larger text",{exact:true}).check();
+ await press(page,"Staff");
+ await press(page,"Staff practice");
+ const dialog=page.getByRole("dialog");
+ const events=dialog.getByRole("group",{name:"Practice event"});
+ await events.getByRole("radio",{name:"Alex asked for headphones."}).check();
+ await press(dialog,"Record practice note");
+ await expect(dialog.getByRole("list",{name:"Practice notes"})).toContainText("Alex asked for headphones.");
+ await dialog.getByLabel("Information source").selectOption({index:1});
+ await expect(events.getByRole("radio",{name:"Alex pointed to the break card."})).toBeChecked();
+});

@@ -31,7 +31,7 @@ function manualScanControls(root, announceMissing = true) {
       const next = practiceUI.nextControl(controls, previous);
       if (next) {
         next.classList.add("scan-target");
-        announce("Selected: " + next.textContent);
+        announce("Selected: " + (next.getAttribute("aria-label") || next.textContent));
       }
     }),
     button("Activate selected control", () => {

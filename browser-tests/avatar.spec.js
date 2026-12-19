@@ -29,3 +29,20 @@ test("avatar editor respects narrow screen and pause does not apply draft",async
  await expect(page.locator(".avatar-editor-preview svg[data-character=Player]")).toHaveAttribute("data-appearance-eyes","green");
  await page.getByRole("button",{name:"Cancel changes",exact:true}).click();await expect(page.locator(".avatar-home-entry svg")).toHaveAttribute("data-appearance-eyes","brown");
 });
+
+test("skin tone swatches stay text-free and expose selection to assistive technology",async({page})=>{
+ await page.goto(url);
+ await page.getByRole("button",{name:"Customize my avatar",exact:true}).click();
+ const choices=page.locator(".avatar-editor-choices");
+ const grid=choices.locator(".avatar-option-grid");
+ await expect(grid.locator(".avatar-color-swatch")).toHaveCount(6);
+ await expect(grid).toHaveText("");
+ await expect(choices).not.toContainText("Selected:");
+ const swatch=grid.getByRole("button",{name:"Deep brown",exact:true});
+ await swatch.press("Space");
+ await expect(swatch).toHaveAttribute("aria-pressed","true");
+ await expect(grid.locator("[aria-pressed=true]")).toHaveCount(1);
+ await expect(choices).not.toContainText("Deep brown");
+ await page.getByRole("button",{name:"Hair style",exact:true}).click();
+ await expect(choices).toContainText("Braids");
+});

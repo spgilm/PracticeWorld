@@ -1895,3 +1895,107 @@ body.wide-controls .launch-deck {grid-template-columns:minmax(0,1fr)}
   .world-home .page-choices button {font-size:.95em}
   body.large .world-home .page-choices button {font-size:1.12em}
 }
+
+.avatar-option-grid.skin-swatches {grid-template-columns:repeat(6,minmax(0,1fr))}
+.skin-swatches .avatar-option {background:white; min-height:76px}
+.skin-swatches .avatar-color-swatch {position:relative; width:52px; height:auto; aspect-ratio:1; forced-color-adjust:none}
+.skin-swatches [aria-pressed=true] .avatar-color-swatch::after {
+  content:"✓"; position:absolute; right:-5px; bottom:-5px; display:grid; place-items:center;
+  width:24px; height:24px; border-radius:50%; border:2px solid white;
+  background:#162e4c; color:white; font:700 18px/1 system-ui;
+}
+@media(max-width:600px){.avatar-option-grid.skin-swatches {grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* Adapt to usable space, including split screens, zoom and landscape phones.
+   Spatial maps and painting surfaces retain their coordinate systems. */
+body {--gutter:clamp(10px,2.5vw,20px)}
+body main,body main:has(.world-home) {
+  padding-left:max(var(--gutter),env(safe-area-inset-left));
+  padding-right:max(var(--gutter),env(safe-area-inset-right));
+  padding-bottom:max(1rem,env(safe-area-inset-bottom));
+}
+body > header {
+  padding-left:max(var(--gutter),env(safe-area-inset-left),calc((100% - 1096px)/2));
+  padding-right:max(var(--gutter),env(safe-area-inset-right),calc((100% - 1096px)/2));
+  padding-top:max(10px,env(safe-area-inset-top));
+}
+:is(main,dialog,header) :is(button,summary,legend,fieldset,select,textarea,input,label) {
+  min-inline-size:0; max-inline-size:100%; overflow-wrap:anywhere;
+}
+:is(main,dialog) :is(p,h2,h3,li,.actions,.grid,.board,.world-support,.scene-action-row)>:is(span,div,button) {min-width:0}
+:is(main,dialog) :is(img,video,canvas) {max-width:100%; height:auto}
+:is(main,dialog) :is(.food-art,.recreation-art,.daily-art,.mode-art,.world-sticker,.furniture-art,.world-morgan) {object-fit:contain}
+body dialog:is(.pw-workspace,.shared-aac,.audio-tools) {
+  max-width:calc(100vw - max(20px,env(safe-area-inset-left) + env(safe-area-inset-right)));
+  max-height:calc(100dvh - max(24px,env(safe-area-inset-top) + env(safe-area-inset-bottom)));
+  overflow-y:auto; padding:clamp(12px,2.7vw,22px);
+}
+dialog .audio-tools-header {flex-wrap:nowrap}
+dialog .audio-tools-header h2 {font-size:clamp(1.1em,4vw,1.35em)}
+:is(.world-support,.daily-board,.downtown-entrances,.market-object-grid,.garden-pot-grid,.cafe-ingredient-grid,.immersive-kitchen,.world-play-grid,.world-quick-grid) > button {white-space:normal; min-width:0}
+.world-support {grid-template-columns:repeat(auto-fit,minmax(min(100%,12em),1fr))}
+.downtown-entrances {grid-template-columns:repeat(auto-fit,minmax(min(100%,7em),1fr)); gap:8px}
+.downtown-entrances button {font-size:1em}
+.world-panel :is(.market-object-grid,.garden-pot-grid,.cafe-ingredient-grid,.immersive-kitchen) {grid-template-columns:repeat(auto-fit,minmax(min(100%,7.5em),1fr))}
+.world-panel .market-object-grid {grid-template-columns:repeat(auto-fit,minmax(min(100%,10em),1fr))}
+.world-panel .scene-action-row .scene-action {flex:1 1 8em}
+.world-panel .paint-canvas {grid-template-columns:repeat(4,minmax(0,1fr))}
+.world-panel .bowling-pins {grid-template-columns:repeat(5,minmax(0,1fr))}
+.world-panel :is(.garden-pot-button,.market-object-grid button,.cafe-ingredient-grid button) svg {max-width:100%; height:auto}
+body.wide-controls .world-panel :is(.world-support,.downtown-entrances,.market-object-grid,.garden-pot-grid,.cafe-ingredient-grid,.immersive-kitchen,.daily-scene,.world-aac-categories,.lesson-support,.audio-quick) {display:grid; grid-template-columns:minmax(0,1fr)}
+@media(max-width:740px){
+  body .panel.world-panel {padding:clamp(8px,2.4vw,16px)}
+  .world-panel :is(.grid,.board,.actions,.scene-action-row) {gap:8px}
+  .world-panel :is(.actions,.scene-action-row) > button {flex:1 1 9em; padding-inline:.6em}
+  .world-panel :is(.daily-scene,.kitchen-scene,.personal-scene,.recreation-scene,.cafe-counter,.market-container) {padding:clamp(6px,2vw,12px)}
+  .world-panel .avatar-editor-preview {height:clamp(180px,54vw,260px); min-height:0}
+  .world-panel :is(.world-quick-grid,.world-play-grid) .world-sticker {width:clamp(70px,24vw,145px)}
+  .world-audio-section .audio-quick {display:grid; grid-template-columns:repeat(2,minmax(0,1fr))}
+  .world-audio-section .audio-quick button {padding:.55em; font-size:.95em}
+  dialog :is(input:not([type=checkbox],[type=radio]),select,textarea),main :is(input:not([type=checkbox],[type=radio]),select,textarea) {font-size:max(16px,1em)}
+  dialog .world-aac-actions button {padding-inline:.45em}
+  .large :is(.world-home .page-choices,.avatar-editor-tabs,.avatar-option-grid:not(.skin-swatches)) {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .large :is(.world-quick-grid,.world-play-grid,.world-learner .learner-places,.world-aac-actions,.world-support,.world-audio-section .audio-quick) {grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:480px){
+  .world-home .world-catalog-section .visual-launcher,.world-panel .secondary-launcher {grid-template-columns:minmax(0,1fr)}
+  .world-panel :is(.visual-launcher .mode-art,.daily-art,.recreation-art) {max-height:clamp(95px,37vw,165px)}
+  .world-panel .learner-chat-scene {grid-template-columns:minmax(0,1fr); padding:10px}
+  .world-panel .learner-chat-scene .world-portrait {width:96px; max-width:100%; justify-self:center}
+  .world-panel .world-support {grid-template-columns:minmax(0,1fr)}
+  .world-panel .avatar-editor-tabs button,.world-panel .avatar-option-grid button {padding-inline:5px; font-size:1em}
+  .world-panel .garden-pot-grid,.world-panel .market-object-grid,.world-panel .cafe-ingredient-grid {grid-template-columns:repeat(auto-fit,minmax(min(100%,6.8em),1fr))}
+  dialog.pw-workspace .day-actions {gap:8px}
+  dialog.pw-workspace .day-actions button {flex-basis:7em; padding:.6em .35em}
+  .shared-aac .world-aac-categories {display:grid; grid-template-columns:repeat(2,minmax(0,1fr))}
+  .shared-aac .world-aac-categories button {padding:7px 4px}
+  .large .shared-aac :is(.world-aac-board,.world-aac-categories),.large .world-panel .learner-places {grid-template-columns:minmax(0,1fr)}
+  .large header :is(#quiet-space,#audio-start),.large header label {flex:auto; min-width:45%; flex-direction:row}
+}
+@media(max-height:500px) and (orientation:landscape){
+  body > header {min-height:0; padding-block:6px; gap:6px}
+  header .world-brand {flex:1 1 165px}
+  main nav[aria-label="Practice modes"] {margin-block:8px}
+  .world-home .world-welcome {min-height:0; padding-block:12px}
+  .world-home .harbor {width:50%}
+  .world-home .world-welcome-copy p {font-size:1.3em; max-width:50%}
+  .world-panel .avatar-editor-preview {min-height:0; height:47dvh}
+  .world-panel .avatar-stage-control .avatar-stage-art.life-portrait {height:54dvh}
+  .world-panel :is(.recreation-art,.downtown-art,.daily-art) {max-height:48dvh}
+  body dialog:is(.pw-workspace,.shared-aac,.audio-tools) {padding-block:10px}
+}
+.world-learner .harbor {position:absolute; inset:auto 0 0 auto; height:100%; width:100%; z-index:-1}
+body.wide-controls :is(.world-aac-categories,.lesson-support,.audio-quick) {display:grid; grid-template-columns:minmax(0,1fr)}
+@media(max-width:380px){
+  body.large .world-panel .world-play-grid,body.large .world-panel .world-quick-grid {grid-template-columns:minmax(0,1fr)}
+  .world-panel .learner-places .world-tile {padding-inline:4px}
+  .world-panel .daily-scene .daily-object {padding-inline:4px}
+}
+.pw-workspace .practice-events {padding:8px}
+.pw-workspace .practice-events label {
+  display:flex; align-items:center; gap:.65em; max-width:100%; min-height:48px;
+  margin:6px 0; padding:10px; cursor:pointer; border:2px solid #9bb3c4; border-radius:12px;
+}
+.practice-events label:has(:checked) {background:#e2f6ef; border-color:#086b64}
+.practice-events input {width:22px; height:22px; margin:0; flex:none; accent-color:#086b64}
+.practice-events label:focus-within {outline:3px solid #873600; outline-offset:2px}
