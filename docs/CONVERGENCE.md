@@ -69,3 +69,17 @@ Decision: AccessFlow's staff record tools (logins, notes, bed checks, care plans
 not ported. Staff-side work continues as fictional training. Remaining AccessFlow member tools to bring
 over: help-request builder details, yes/no, body/pain map, feeling intensity, I'm stuck, schedule-change
 request, About me, goals, check-ins, break plan, choice wheel and the laundry, lunch, outing and music games.
+
+## Status — December 19, 2026: AccessFlow member tools merged
+
+**My tools** (`src/my-tools.js`, `src/ui-my-tools.js`) carries over AccessFlow's remaining self-advocacy
+tools: Yes / No, What hurts (body, sensation, how much, with an emergency prompt), How I feel with
+strength, I'm stuck, Change my plan (a request, never an automatic schedule change), Break plan with an
+extendable timer, Choice wheel, Check in, About me and My goals. Pictures are Mulberry Symbols. Messages are
+shown and read aloud only; About me, goals and wheel choices are saved in the browser under
+`practiceworld.mytools.v1`.
+
+AccessFlow's phrases, feelings, sensory requests, core words and social repair already live in the shared
+communication tools. Its laundry, lunch, outing and music play worlds are covered by PracticeWorld's
+laundry, kitchen, town and recreation games. With My day and My tools in place, AccessFlow's member
+features are fully represented; AccessFlow can be retired once its README points here.

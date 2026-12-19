@@ -95,7 +95,9 @@ const dayWorkspace = (() => {
       else next.append(el("span","Nothing else after this.","vs-next-label"));
       card.append(next);
     }
-    card.append(button("See my whole day",openMyDay,"vs-open"));
+    const more=el("div",undefined,"vs-more");
+    more.append(button("See my whole day",openMyDay,"vs-open"),button("My tools",()=>myToolsPage.open(),"vs-open"));
+    card.append(more);
     // Spoken scanning reaches Now first, then the main play choices, then support and the full day.
     for(const control of card.querySelectorAll("button:not(.vs-now-main)")) control.dataset.secondaryScan="true";
     return card;
@@ -125,7 +127,7 @@ const dayWorkspace = (() => {
       announce(editing?"Changing my day. Add, remove or move activities.":"Finished changing my day.");
     },"vs-edit-toggle");
     edit.setAttribute("aria-pressed",String(editing));
-    p.append(views,list,edit);
+    p.append(views,list,edit,button("My tools",()=>myToolsPage.open(),"vs-open vs-tools-link"));
     if(editing) p.append(editTools());
   }
 
@@ -535,7 +537,7 @@ const dayWorkspace = (() => {
     });
     dialog.append(bar,notes,quiz);
   }
-  return {open,showStaff,showHelp,nowCard,openMyDay,openSteps,render:renderMyDay,profile:()=>active};
+  return {open,showStaff,showHelp,nowCard,openMyDay,openSteps,render:renderMyDay,profile:()=>active,now:nextUp};
 })();
 
 /** Shell dispatch target for mode "my-day". */

@@ -175,6 +175,7 @@ function launchPractice(id){
 function render(){
   // Feature screens own their renderers; dispatch does not reset session data.
   if(mode==="my-day"){renderMyDay();return;}
+  if(mode==="my-tools"){renderMyTools();return;}
   if(mode==="market-play"){renderMarketPlay();return;}
   if(mode==="cafe-play"){renderCafePlay();return;}
   if(mode==="avatar"){renderAvatarEditor();return;}

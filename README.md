@@ -8,6 +8,7 @@
 - Staff: the **Staff academy** has ten short courses (person-centered support, communication partners, positive behavior support, teaching step by step, job coaching, objective documentation, abuse reporting, incident reports, medication and boundaries), each with key points, a practice scene and a quick check. Massachusetts rules (CPPD, formerly DPPC; DCF; Adult Protective Services; DDS; MAP) are kept separate so other states can be added.
 - Practice **work and community skills**: 20 short scenarios on finding a job, interviews, first days, directions, mistakes, coworkers, customers, calling in sick, pay, banking, medicine, doctors, food allergies, buses, scams, strangers and personal space.
 - Follow **My day**, the visual schedule carried over from AccessFlow: a big Now card with Next, picture steps one at a time, First / Then, and your own activities. It saves in this browser only.
+- Use **My tools**: yes/no, what hurts, how I feel, I'm stuck, change my plan, a break timer, a choice wheel, check in, About me and goals. Messages show in big letters and can be read aloud.
 - Start playing: choose a simple activity, talk with Morgan, visit a café or go bowling.
 - Make a snack by stacking illustrated ingredients; plant, water and harvest a garden.
 - Shop with fictional money, pack purchased groceries from your cupboard and make a picnic.

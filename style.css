@@ -2240,3 +2240,41 @@ dialog.pw-workspace .skills-groups {grid-template-columns:repeat(auto-fit,minmax
 .staff-academy .academy-why[data-result="correct"] {background:#d4f5df}
 .staff-academy .academy-result:not(:empty) {font-weight:800}
 .staff-academy .academy-check > button {width:100%}
+/* My tools (AccessFlow self-advocacy tools): picture tiles, single-choice groups, large messages, break timer, choice wheel. */
+.vs-more {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr));gap:8px}
+.vs-more > button,.vs-page > button.vs-tools-link {width:100%;margin:0;text-align:center}
+.vs-page > button.vs-tools-link {margin:0 0 14px}
+.mt-tools {display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,8.5rem),1fr));gap:8px;margin:0 0 14px}
+button.mt-tool {display:flex;flex-direction:column;align-items:center;gap:.35rem;margin:0;min-height:96px;text-align:center;justify-content:center}
+button.mt-tool .vs-pic.has-symbol {width:3rem;height:3rem}
+button.mt-tool[aria-pressed="true"],button.mt-choice[aria-pressed="true"] {background:#163b63;border-color:#163b63;color:#fff}
+button.mt-tool[aria-pressed="true"] .vs-pic.has-symbol,button.mt-choice[aria-pressed="true"] .vs-pic.has-symbol {background:#fff;border-radius:10px}
+.mt-panel {padding:14px;border-radius:18px;background:#fff;border:1px solid #c9d9e6;box-shadow:var(--lift);margin:0 0 14px;min-width:0}
+.mt-panel h3 {margin:0 0 .5rem}
+.mt-group h4 {margin:.8rem 0 .4rem}
+.mt-choices {display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,8rem),1fr));gap:8px}
+button.mt-choice {margin:0;text-align:center;justify-content:center;overflow-wrap:anywhere}
+.mt-choices.has-pictures button.mt-choice {display:flex;flex-direction:column;align-items:center;gap:.3rem;min-height:84px}
+.mt-choices.has-pictures .vs-pic.has-symbol {width:2.8rem;height:2.8rem}
+.mt-message-box {margin:12px 0 0;display:grid;gap:8px}
+.mt-message.is-empty {background:#f3f6f9;border-color:#d6e2ec;color:var(--muted);font-weight:600;font-size:1.1rem}
+.mt-emergency {margin:10px 0 0;padding:12px;border-radius:14px;background:#ffe1e1;border:3px solid #b3261e;color:#5c0c08;font-size:1.15rem}
+.mt-emergency p {margin:.2rem 0 0}
+.mt-now {font-weight:800;font-size:1.15rem;margin:0 0 .4rem}
+.mt-timer {font-size:clamp(3rem,16vw,5.5rem);font-weight:800;text-align:center;margin:.3rem 0;font-variant-numeric:tabular-nums;color:#163b63}
+.mt-wheel {display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,8rem),1fr));gap:8px;padding:0;list-style:none}
+.mt-wheel li {padding:.8rem;border-radius:14px;border:2px solid #c9d9e6;background:#f7fafc;text-align:center;font-weight:700;overflow-wrap:anywhere}
+.mt-wheel li.is-spinning {background:#fff3cf;border-color:#d9b65a}
+.mt-wheel li.is-picked {background:#0d6a61;border-color:#0b5a52;color:#fff}
+.mt-wheel-edit ol {padding-left:1.4rem}
+.mt-wheel-edit > button,.mt-about > button,.mt-panel > button {width:100%;margin:8px 0 0;text-align:center}
+.mt-about textarea {font:inherit;min-height:3.2em;padding:.4em .6em;border:2px solid #9bafd0;border-radius:12px;width:100%;box-sizing:border-box}
+.mt-goals {display:grid;gap:8px;padding:0;list-style:none}
+.mt-goals li {display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:.5rem .7rem;border-radius:12px;background:#f7fafc;border:1px solid #d6e2ec}
+.mt-goals li label {display:flex;gap:.6rem;align-items:center;flex:1 1 12rem;font-weight:700;overflow-wrap:anywhere;min-width:0}
+.mt-goals li label input {width:1.6rem;height:1.6rem;flex:none}
+.mt-goals li.is-done span {text-decoration:line-through}
+.mt-goals li button {margin:0}
+.mt-goal-add {display:grid;gap:8px;margin-top:12px}
+.high-contrast-play :is(.mt-panel,.mt-wheel li,.mt-goals li) {background:#fff;color:#000;border:2px solid #000;box-shadow:none}
+@media (prefers-reduced-motion:reduce){ .mt-wheel li {transition:none} }
