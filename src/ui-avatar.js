@@ -27,13 +27,23 @@ function renderAvatarEditor(){
  const choices=el("section",undefined,"avatar-editor-choices");
  const draw=()=>{
   choices.replaceChildren(el("h3",avatarCategories.find(c=>c[0]===avatarCategory)[1]));const grid=el("div",undefined,"avatar-option-grid");
+  const swatchesOnly=avatarCategory==="skin";
+  if(swatchesOnly) grid.classList.add("skin-swatches");
   for(const [id,label,color] of avatarKit.options[avatarCategory]){
-   const b=button(label,()=>{avatarDraft=avatarKit.update(avatarDraft,avatarCategory,id);preview.replaceChildren(worldWelcomeArt(),characterIllustration("Player","waiting",avatarDraft.outfit,avatarDraft));for(const option of grid.querySelectorAll("button"))option.setAttribute("aria-pressed",String(option.dataset.value===id));summary.textContent="Selected: "+label;},"avatar-option tone-"+["sky","lilac","mint","sun","rose"][grid.children.length%5]);
+   const b=button(swatchesOnly?"":label,()=>{avatarDraft=avatarKit.update(avatarDraft,avatarCategory,id);preview.replaceChildren(worldWelcomeArt(),characterIllustration("Player","waiting",avatarDraft.outfit,avatarDraft));for(const option of grid.querySelectorAll("button"))option.setAttribute("aria-pressed",String(option.dataset.value===id));if(!swatchesOnly) summary.textContent="Selected: "+label;},"avatar-option tone-"+["sky","lilac","mint","sun","rose"][grid.children.length%5]);
+   if(swatchesOnly) b.setAttribute("aria-label",label);
    b.dataset.value=id;b.dataset.scan="true";b.setAttribute("aria-pressed",String(avatarDraft[avatarCategory]===id));
    if(color){const swatch=el("span",undefined,"avatar-color-swatch");swatch.style.backgroundColor=color;swatch.setAttribute("aria-hidden","true");b.prepend(swatch);}
    else {const sample=characterIllustration("Player","waiting",avatarDraft.outfit,avatarKit.update(avatarDraft,avatarCategory,id));sample.setAttribute("viewBox",avatarCategory==="accessory"?"0 0 240 340":"46 5 150 150");b.prepend(sample);}
    grid.append(b);
-  }const summary=el("p","Selected: "+avatarKit.options[avatarCategory].find(o=>o[0]===avatarDraft[avatarCategory])[1]);summary.setAttribute("aria-live","polite");choices.append(grid,summary);
+  }
+  choices.append(grid);
+  const summary=el("p");
+  if(!swatchesOnly){
+   summary.textContent="Selected: "+avatarKit.options[avatarCategory].find(o=>o[0]===avatarDraft[avatarCategory])[1];
+   summary.setAttribute("aria-live","polite");
+   choices.append(summary);
+  }
   for(const b of tabs.querySelectorAll("button"))b.setAttribute("aria-pressed",String(b.dataset.category===avatarCategory));
  };
  for(const [id,label] of avatarCategories){const b=button(label,()=>{avatarCategory=id;draw();});b.dataset.category=id;b.dataset.scan="true";tabs.append(b);}

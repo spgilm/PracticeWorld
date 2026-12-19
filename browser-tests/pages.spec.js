@@ -153,3 +153,67 @@ for(const width of [320,768,1280]) test("illustrated home cards reflow without c
   await press(page,"Simplify scenery");
   await expect(page.locator(".harbor")).toBeHidden();
 });
+
+/** Exercise live routes at phone, landscape, tablet and desktop sizes without
+ * hiding overflow. Report the actual controls that spill or clip. */
+for(const [width,height,large] of [[320,640,true],[390,844,false],[844,390,false],[768,1024,true],[1280,800,false]]){
+ test("site-wide responsive controls "+width+"x"+height,async({page})=>{
+  await page.setViewportSize({width,height});
+  await page.goto(url);
+  if(large) await page.getByLabel("Larger text",{exact:true}).check();
+  const issues=[];
+  async function inspect(screen){
+   const errors=await page.evaluate(()=>{
+    const scope=document.querySelector("dialog[open]") || document;
+    const result=[];
+    if(document.documentElement.scrollWidth>innerWidth+1) result.push("document "+document.documentElement.scrollWidth);
+    if(scope!==document && (scope.scrollWidth>scope.clientWidth+1 || scope.getBoundingClientRect().height>innerHeight+1)) result.push("dialog");
+    for(const node of scope.querySelectorAll("button, summary, select, textarea")){
+      const rect=node.getBoundingClientRect();
+      if(!rect.width || !rect.height) continue;
+      const clipped=node.scrollWidth>node.clientWidth+2 || node.scrollHeight>node.clientHeight+2;
+      if(rect.left < -1 || rect.right > innerWidth+1 || clipped) result.push([node.className,node.textContent.trim().slice(0,32),Math.round(rect.left),node.clientWidth,node.scrollWidth,node.clientHeight,node.scrollHeight]);
+    }
+    return result.slice(0,4);
+   });
+   if(errors.length) issues.push([screen,errors]);
+  }
+  const dialog=page.getByRole("dialog");
+  for(const name of ["My day","Open communication tools","Play preferences","Audio settings","Quiet space"]){
+   await press(page,name);
+   await inspect(name);
+   await page.keyboard.press("Escape");
+  }
+  for(const name of ["Places","Play","Skills","Staff","All activities","Home"]){
+   await press(page,name);
+   await inspect(name);
+   if(name==="Skills" || name==="Staff"){
+    await press(page,name==="Skills"?"Everyday lessons":"Staff lessons");
+    await press(dialog,name==="Skills"?"Daily living":"Workplace safety");
+    await inspect(name+" lessons");
+    await page.keyboard.press("Escape");
+   }
+   if(name==="Staff"){
+    await press(page,"Staff practice");
+    for(const tab of ["Documentation","Schedule","Training"]){
+      await press(dialog,tab);
+      await inspect(tab);
+    }
+    await page.keyboard.press("Escape");
+   }
+  }
+  for(const [section,names] of [
+   ["Home",["Start playing","Customize my avatar","Explore the student town"]],
+   ["Places",["Visit the café","Talk with Morgan","Go bowling","My apartment"]],
+   ["Play",["Make a café snack","Grow a garden","Go grocery shopping","Play with a pet"]]
+  ]){
+   for(const name of names){
+    await press(page,section);
+    await press(page,name);
+    await inspect(name);
+    await press(page,"Choose a scenario");
+   }
+  }
+  expect(issues).toEqual([]);
+ });
+}
