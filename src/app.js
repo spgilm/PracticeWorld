@@ -141,6 +141,10 @@ function launchDayActivity(id) {
 const dayButton=button("My day",()=>dayWorkspace.showDay(launchDayActivity),"primary day-entry");
 dayButton.prepend(worldSticker("home"));
 p.append(dayButton);
+const studentLessons=button("Everyday lessons",()=>openLessons("student"),"primary day-entry");
+studentLessons.prepend(worldSticker("talk"));
+const staffLessons=button("Staff lessons",()=>openLessons("staff"),"primary staff-entry");
+p.append(studentLessons,staffLessons);
 for (const [id,label,kind,tone] of dayKit.catalog) {
   quick.append(worldQuickTile(label,()=>launchDayActivity(id),kind,tone));
 }
@@ -153,7 +157,7 @@ const foldAll=el("div",undefined,"world-catalog-fold-all");foldAll.append(button
 const worlds=el("div",undefined,"grid");for(const id of Object.keys(K.definitions)){const label=id==="grocery"?"Explore the grocery store":id==="cafe"?"Explore the café":"Explore the library";worlds.append(button(label,()=>{W=K.world(id);mode="grocery";grocery=W.start();tokens=[];typed="";customWords=[];render();focusTitle();},"primary"));}p.append(browseSection("workplace","Interactive Workplace",worlds));const activitiesGrid=el("div",undefined,"grid");for(const d of A.activities){const b=button(d.title,()=>{activity=A.start(d.id);activityGroup="all";activitySymbols=true;tokens=[];typed="";customWords=[];mode="activity";render();focusTitle();},"primary");b.append(el("small",d.tag));activitiesGrid.append(b);}p.append(browseSection("hands-on","Hands-on practice",activitiesGrid));
 try{if(K.load(localStorage))p.append(button("Restore saved practice",()=>{try{const saved=K.load(localStorage);if(!saved)return;W=K.world(saved.id);grocery=saved.state;mode="grocery";render();focusTitle();}catch{announce("Saved practice is unavailable or invalid.");}}));}catch{p.append(el("p","Saved practice is unavailable or invalid."));}
 p.append(button("Delete saved practice",()=>{try{K.forget(localStorage);home();focusTitle();announce("Saved practice deleted.");}catch{announce("Browser storage is unavailable.");}}));const w=el("div",undefined,"grid");for(const c of contexts)w.append(button(c.title,()=>{context=c;mode="aac";tokens=[];typed="";response=c.prompt;render();focusTitle();},"primary"));p.append(browseSection("communication-lab","Workplace Communication Lab",el("p","Use a practice board or your own words to communicate with fictional people."),w));
-  organizeHome(p, {quick,games,edit,exploreChoices,dayButton,staffEntry,foldAll});
+  organizeHome(p, {quick,games,edit,exploreChoices,dayButton,staffEntry,studentLessons,staffLessons,foldAll});
   announce("");
 }
 // Dispatch to feature renderers before shell-owned DSP/AAC screens.
@@ -206,10 +210,10 @@ home();
 function returnFromVenue(){mode=centerReturn?"center":downtownReturn?"downtown":guidedReturn?"learner-hub":"explore";centerReturn=false;downtownReturn=false;guidedReturn=false;render();focusTitle();}
 
 /** Keep the familiar long layout available as an explicit display preference. */
-function organizeHome(panel, {quick,games,edit,exploreChoices,dayButton,staffEntry,foldAll}) {
+function organizeHome(panel, {quick,games,edit,exploreChoices,dayButton,staffEntry,studentLessons,staffLessons,foldAll}) {
   const pages = [["home","Home"],["places","Places"],["play","Play"],["skills","Skills"],["staff","Staff"],["all","All activities"]];
   const groups = new Map([[quick,"places"],[games,"play"],[edit,"home"],[exploreChoices,"home"],
-    [dayButton,"home"],[staffEntry,"staff"],[foldAll,"all"]]);
+    [dayButton,"home"],[studentLessons,"skills"],[staffLessons,"staff"],[staffEntry,"staff"],[foldAll,"all"]]);
   const categories = {"staff-training":"staff","dsp-academy":"staff",adventures:"play",
     "hands-on":"play",workplace:"skills","life-skills":"skills",conversations:"places","communication-lab":"skills"};
   const title=panel.querySelector("#screen-title");

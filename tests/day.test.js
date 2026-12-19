@@ -94,3 +94,20 @@ test("sensory examples retain source and reject out-of-range or coerced event ID
   for(const id of [-1,4,"2",null,1.5]) assert.throws(()=>kit.record(0,id,time));
   assert.throws(()=>kit.record(2,0,time));
 });
+
+test("lessons have two distinct choices, explanatory feedback and verified source keys",()=>{
+  const {student,staff,references}=require("../src/lessons.js");
+  for(const course of [student,staff]){
+    assert.equal(new Set(course.map(item=>item.title)).size,course.length);
+    for(const lesson of course){
+      assert.ok(lesson.steps.length>=2);
+      if(lesson.emergency) assert.ok(lesson.refs.length);
+      for(const key of lesson.refs || []) assert.match(references[key][1],/^https:\/\//);
+      for(const [prompt,answers,index,why] of lesson.steps){
+        assert.equal(answers.length,2);
+        assert.equal(new Set(answers).size,2);
+        assert.ok(prompt && answers[index] && why);
+      }
+    }
+  }
+});

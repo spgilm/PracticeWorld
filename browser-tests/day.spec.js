@@ -190,3 +190,41 @@ test("profiles separate sensory drafts, vocabulary and board preferences",async(
   await expect(board.getByRole("button",{name:"Sunflower"})).toBeVisible();
   expect(await page.evaluate(()=>JSON.stringify(localStorage))).not.toContain("Sunflower");
 });
+
+test("students can retry, finish and return to their topic with keyboard focus",async({page})=>{
+  await page.setViewportSize({width:320,height:800});
+  await page.goto(url);
+  await press(page,"Skills");
+  await press(page,"Everyday lessons");
+  const dialog=page.getByRole("dialog");
+  await press(dialog,"Pay for a snack");
+  await press(dialog,"A $6 sandwich");
+  await expect(dialog.getByRole("status")).toContainText("Try again");
+  await expect(dialog.getByRole("button",{name:"Next question"})).toBeHidden();
+  await press(dialog,"A $3 muffin");
+  await press(dialog,"Next question");
+  await press(dialog,"$2");
+  await press(dialog,"Finish lesson");
+  await expect(dialog.getByText("Lesson complete")).toBeFocused();
+  await press(dialog,"Back to topics");
+  await expect(dialog.getByRole("button",{name:"Pay for a snack"})).toBeFocused();
+  expect(await dialog.evaluate(d=>d.scrollWidth<=d.clientWidth+1)).toBe(true);
+});
+test("staff practice separates adult and child CPR and includes learning resources",async({page})=>{
+  await page.goto(url);
+  await press(page,"Staff");
+  await press(page,"Staff lessons");
+  const dialog=page.getByRole("dialog");
+  await press(dialog,"Adult CPR and AED");
+  await expect(dialog.locator(".lesson-warning")).toContainText("not certification");
+  await dialog.getByText("Learning resources").click();
+  await expect(dialog.getByRole("link")).toHaveCount(2);
+  await press(dialog,"Back to topics");
+  await press(dialog,"Child CPR awareness");
+  await dialog.locator(".lesson-answer").first().click();
+  await press(dialog,"Next question");
+  await press(dialog,"Chest compressions and breaths");
+  await expect(dialog.getByRole("status")).toContainText("30 compressions");
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("button",{name:"Staff lessons",exact:true})).toBeFocused();
+});

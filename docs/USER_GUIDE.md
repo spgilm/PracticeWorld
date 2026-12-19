@@ -111,3 +111,16 @@ observations. Choose the information source before selecting an example.
 Phrases and Feelings add one selection at a time to
 your message. Undo removes the last selection. Speak shared message reads
 the draft using local speech. Choosing a phrase never sends a staff note.
+
+### Learning in short steps
+
+Choose **Skills → Everyday lessons** to practice asking for support, consent,
+paying for a snack or getting help. Choose **Staff → Staff lessons** for
+communication, sensory support, privacy and emergency awareness.
+Try one response at a time. Use Read aloud to hear the choices and any
+feedback. Back to topics leaves a lesson without saving answers or a score.
+
+U.S. emergency examples are for learning only. The app cannot call 911.
+Staff should complete hands-on, age-appropriate first aid, CPR and AED
+training and review their workplace procedures. Open Learning resources
+under a question for the source material.

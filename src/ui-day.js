@@ -267,5 +267,5 @@ const dayWorkspace = (() => {
     });
     dialog.append(bar,notes,quiz,plan);
   }
-  return {showDay,showStaff,profile:()=>active};
+  return {open,showDay,showStaff,profile:()=>active};
 })();
