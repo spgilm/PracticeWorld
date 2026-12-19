@@ -97,14 +97,16 @@
     return Object.freeze({source:sources[source],text:examples[source][example],recordedAt:time.toISOString()});
   }
   /** Reorder by stable identity without rewriting activity records. */
-  function moveEarlier(rows,id) {
+  function moveActivity(rows,id,step) {
     const index=rows.findIndex(row=>row.id===id);
-    if(index<=0) return rows;
+    if(step!==1 && step!==-1) throw Error("Invalid move");
+    const target=index+step;
+    if(index<0 || target<0 || target>=rows.length) return rows;
     const next=rows.slice();
-    [next[index-1],next[index]]=[next[index],next[index-1]];
+    [next[target],next[index]]=[next[index],next[target]];
     return next;
   }
-  const api = {moveEarlier,catalog,games,choices,includeActivity,initial,change,getFirstThenActivities,sampleModule,grade,sources,examples,record};
+  const api = {moveActivity,catalog,games,choices,includeActivity,initial,change,getFirstThenActivities,sampleModule,grade,sources,examples,record};
   if (typeof module !== "undefined") module.exports = api;
   else globalThis.dayKit = api;
 })();

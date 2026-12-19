@@ -1678,7 +1678,9 @@ dialog.pw-workspace .page-choices button { margin:0; max-width:100% }
 .pw-workspace .note-field select {margin:0; max-width:100%; font-weight:400}
 .pw-workspace .day-actions {display:flex; gap:.65rem; flex-wrap:wrap; margin:.5rem 0}
 .pw-workspace .day-actions button {flex:1 1 6rem; text-align:center; margin:0; min-height:48px}
-.pw-workspace .day-actions button:first-child {background:#214f84; color:white}
+.pw-workspace .day-row .day-actions button:first-child,
+.pw-workspace .day-actions button[aria-pressed="true"] {background:#214f84; color:white}
+.pw-workspace .day-actions button[aria-pressed="true"] {text-decoration:underline; text-underline-offset:.2em}
 .pw-workspace .day-actions button:focus-visible {outline-offset:2px}
 .pw-workspace .day-row {scroll-margin-block:1rem}
 @media(forced-colors:active) {

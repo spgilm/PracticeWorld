@@ -93,3 +93,27 @@ test("phrases and feelings edit the private draft without taking a game action",
   await expect(page.getByRole("button",{name:"Start playing",exact:true})).toBeVisible();
   expect(await page.evaluate(()=>JSON.stringify(localStorage))).not.toContain("I need more time");
 });
+
+test("Daily focus skips done activities and follows staff changes on return",async({page})=>{
+  await page.setViewportSize({width:320,height:800});
+  await page.goto(url);
+  const dialog=page.getByRole("dialog");
+  await press(page,"My day");
+  await press(dialog.locator('[data-activity="friend"]'),"Done");
+  await press(dialog,"First / Then");
+  await expect(dialog.getByText("Then · Talk with Morgan · Done")).toBeVisible();
+  await press(dialog,"Daily focus");
+  await expect(dialog.getByText("Next · Go bowling")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await press(page,"Staff practice");
+  await press(dialog,"Schedule");
+  await press(dialog,"Move down Go bowling");
+  await expect(dialog.getByRole("button",{name:"Move up Go bowling"})).toBeFocused();
+  expect(await dialog.evaluate(d=>d.scrollWidth<=d.clientWidth+1)).toBe(true);
+  await page.keyboard.press("Escape");
+  await press(page,"My day");
+  await expect(dialog.getByText("Next · My apartment")).toBeVisible();
+  await press(dialog,"Reset practice day");
+  await expect(dialog.locator(".day-row")).toHaveCount(4);
+  await expect(dialog.getByRole("button",{name:"Full schedule"})).toBeFocused();
+});

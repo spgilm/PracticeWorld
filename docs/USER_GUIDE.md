@@ -46,7 +46,10 @@ Most gameplay, wallet, collections and communications are in memory and reset wi
 ## My day and staff practice
 
 From home, open **My day** for four illustrated activities. **First / Then**
-shows the first unfinished activity and its immediate neighbor. **Later**
+shows the first unfinished activity and its immediate neighbor. **Daily focus** shows the first two unfinished activities
+as Now and Next. Your view stays selected when you return in this tab.
+Choose **Show full schedule** to see everything. Reset or reload returns to the full view.
+**Later**
 moves an activity to the end. **Done** and **Undo** change completion.
 Opening a game leaves completion alone. Choose a scenario returns home.
 The schedule survives that return and clears on reload or Reset practice day.
@@ -65,7 +68,7 @@ contains daily living, work and communication practice. Staff has the training
 simulators and Staff practice. Choose All activities for the original long view.
 Choosing a different page turns off the remembered long view.
 
-Inside Staff practice, use Documentation, Training or Schedule. Move up changes
+Inside Staff practice, use Documentation, Training or Schedule. Move up and Move down change
 the order in My day for this tab while keeping completed activities intact.
 Switching staff pages preserves entries while the dialog stays open. The ×,
 Escape or a click on the shaded area closes a dialog and discards temporary notes.

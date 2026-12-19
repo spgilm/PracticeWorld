@@ -39,13 +39,13 @@ test("practice records are immutable and source-specific",()=>{
 });
 test("staff reordering keeps existing completion and handles stale references",()=>{
   const rows=Object.freeze(kit.change(kit.initial(),"friend","toggle").map(Object.freeze));
-  const next=kit.moveEarlier(rows,"friend");
+  const next=kit.moveActivity(rows,"friend",-1);
   assert.equal(next[0],rows[1]);
   assert.equal(next[0].completed,true);
   assert.equal(next[1],rows[0]);
   assert.deepEqual(next.slice(2),rows.slice(2));
-  assert.equal(kit.moveEarlier(rows,"cafe"),rows);
-  assert.equal(kit.moveEarlier(rows,"retired"),rows);
+  assert.equal(kit.moveActivity(rows,"cafe",-1),rows);
+  assert.equal(kit.moveActivity(rows,"retired",-1),rows);
 });
 
 test("day choices support an empty day, reversible removal and unique launches",()=>{
@@ -63,4 +63,13 @@ test("day choices support an empty day, reversible removal and unique launches",
   assert.equal(state.rows[1].completed,true);
   assert.throws(()=>set("missing",true));
   assert.throws(()=>set("friend","no"));
+});
+
+test("moving down preserves completion and stops at the last row",()=>{
+  const rows=Object.freeze(kit.change(kit.initial(),"bowling","toggle"));
+  const next=kit.moveActivity(rows,"bowling",1);
+  assert.equal(next.at(-1),rows[2]);
+  assert.equal(kit.moveActivity(next,"bowling",1),next);
+  assert.deepEqual(kit.moveActivity(next,"bowling",-1),rows);
+  assert.throws(()=>kit.moveActivity(rows,"bowling",2));
 });
