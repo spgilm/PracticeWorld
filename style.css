@@ -2229,3 +2229,14 @@ button.vs-support-button .vs-pic.has-symbol {width:2.4rem;height:2.4rem}
 .skills-practice .lesson-choices {display:grid;gap:8px}
 .skills-practice .lesson-choices .lesson-answer {width:100%;margin:0;text-align:left}
 dialog.pw-workspace .skills-groups {grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr))}
+/* Staff academy: key points, state rules with sources, and quick-check feedback. */
+.staff-academy .academy-points {display:grid;gap:.4rem;padding-left:1.2rem;line-height:1.45}
+.staff-academy .academy-state-rules {margin:12px 0;padding:12px;border-radius:14px;background:#eef6ff;border:2px solid #8db7e0}
+.staff-academy .academy-state-rules h4 {margin:0 0 .4rem}
+.staff-academy .academy-state-rules ul {display:grid;gap:.4rem;padding-left:1.2rem;line-height:1.45;overflow-wrap:anywhere}
+.staff-academy .academy-sources a {overflow-wrap:anywhere}
+.staff-academy .academy-check fieldset label {display:flex;gap:.5rem;align-items:flex-start}
+.staff-academy .academy-why:not(:empty) {padding:.6rem;border-radius:10px;background:#dfedff;line-height:1.45}
+.staff-academy .academy-why[data-result="correct"] {background:#d4f5df}
+.staff-academy .academy-result:not(:empty) {font-weight:800}
+.staff-academy .academy-check > button {width:100%}

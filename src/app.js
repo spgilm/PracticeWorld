@@ -252,7 +252,10 @@ function organizeHome(panel, {quick,games,edit,exploreChoices,dayButton,staffEnt
   // AccessFlow's visual schedule leads the home page: Now, Next and support before everything else.
   const now=dayWorkspace.nowCard();
   (panel.querySelector(".world-welcome") || practice).before(now);
-  const groups = new Map([[now,"home"],[practice,"home"],[skills,"home"],[quick,"places"],[games,"play"],[deck,"home"],
+  const academy=button("Staff academy",()=>openStaffAcademy(),"primary staff-entry academy-entry");
+  academy.prepend(toolIcon("book"));
+  staffLessons.before(academy);
+  const groups = new Map([[now,"home"],[practice,"home"],[skills,"home"],[academy,"staff"],[quick,"places"],[games,"play"],[deck,"home"],
     [studentLessons,"skills"],[staffLessons,"staff"],[staffEntry,"staff"],[foldAll,"all"]]);
   const categories = {"staff-training":"staff","dsp-academy":"staff",adventures:"play",
     "hands-on":"play",workplace:"skills","life-skills":"skills",conversations:"places","communication-lab":"skills"};
