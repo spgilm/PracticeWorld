@@ -1895,3 +1895,13 @@ body.wide-controls .launch-deck {grid-template-columns:minmax(0,1fr)}
   .world-home .page-choices button {font-size:.95em}
   body.large .world-home .page-choices button {font-size:1.12em}
 }
+
+.avatar-option-grid.skin-swatches {grid-template-columns:repeat(6,minmax(0,1fr))}
+.skin-swatches .avatar-option {background:white; min-height:76px}
+.skin-swatches .avatar-color-swatch {position:relative; width:52px; height:auto; aspect-ratio:1; forced-color-adjust:none}
+.skin-swatches [aria-pressed=true] .avatar-color-swatch::after {
+  content:"✓"; position:absolute; right:-5px; bottom:-5px; display:grid; place-items:center;
+  width:24px; height:24px; border-radius:50%; border:2px solid white;
+  background:#162e4c; color:white; font:700 18px/1 system-ui;
+}
+@media(max-width:600px){.avatar-option-grid.skin-swatches {grid-template-columns:repeat(3,minmax(0,1fr))}}
