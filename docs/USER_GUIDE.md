@@ -136,3 +136,19 @@ At the outcome, **Review my choices** shows the current path. Use **Try another
 choice** to go back one decision, or **Start over** to replay the whole story.
 Changing topics or closing the dialog discards the path. No score or staff
 record is created.
+
+### Access and sensory preferences
+
+Use the first keyboard link to skip to the activity. Play preferences offers
+extra reading space, a single column for main activity choices, high contrast,
+motion settings and simpler scenery. These settings apply to the current tab.
+Quiet space covers the current screen without resetting the activity. Hide the
+picture for a plain background, open communication tools or return when ready.
+This is a visual break. Use the activity's pause control for game mechanics.
+
+Everyday lessons → Daily living includes hygiene, cooking, planning, online
+privacy and getting help. Staff lessons → Workplace safety includes trauma-
+informed support, plans and incident notes, medication boundaries, choking,
+allergic reactions and Massachusetts child reporting. Check local laws and
+current agency procedures. The reporting lesson does not cover adult reporting
+or other jurisdictions. Practice does not issue credentials.

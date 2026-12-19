@@ -7,17 +7,25 @@ function openLessons(audience) {
   dialog.classList.add("lessons");
   dialog.addEventListener("close",stopSpeech,{once:true});
   const page=el("div");
-  dialog.append(page);
+  const support=el("div",undefined,"lesson-support");
+  support.append(button("Use communication tools",()=>document.getElementById("shared-aac-toggle").click()),
+    button("Quiet space",openQuietSpace));
+  dialog.append(page,support);
 
   let mode="topics";
+  const firstCount=audience==="student"?4:6;
+  function entriesFor(key){
+    if(key==="stories") return rolePractice[audience];
+    return key==="topics"?lessons.slice(0,firstCount):lessons.slice(firstCount);
+  }
   function menu(previous) {
     stopSpeech();
     const list=el("div");
-    const bar=pageChoices("Lesson type",[["topics","Short lessons"],["stories","Try a scenario"]],mode,key=>{
+    const bar=pageChoices("Lesson type",[["topics","Short lessons"],["more",audience==="student"?"Daily living":"Workplace safety"],["stories","Try a scenario"]],mode,key=>{
       mode=key;
       const stories=key==="stories";
       list.replaceChildren(el("p",stories?"Choose what happens next. You can go back and try another choice.":"Pick a topic. Take your time. You can stop at any point."));
-      for(const lesson of stories?rolePractice[audience]:lessons) {
+      for(const lesson of entriesFor(key)) {
         const entry=button(lesson.title,()=>stories?play(lesson,[E.begin(lesson)]):show(lesson,0),"lesson-entry");
         entry.prepend(worldSticker(lesson.art));
         list.append(entry);
@@ -25,7 +33,7 @@ function openLessons(audience) {
     });
     page.replaceChildren(bar,list);
     if(previous) {
-      const entries=mode==="stories"?rolePractice[audience]:lessons;
+      const entries=entriesFor(mode);
       list.querySelectorAll("button")[entries.indexOf(previous)].focus();
     }
   }

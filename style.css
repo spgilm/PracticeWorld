@@ -1740,3 +1740,79 @@ dialog.lessons .page-choices button {overflow-wrap:anywhere; white-space:normal}
 @media(max-width:400px){
   dialog.lessons .page-choices {grid-template-columns:1fr}
 }
+
+/* Shared reading, navigation and focus treatment */
+:root {--pw-ink:#142f49; --pw-sea:#08645e; --pw-line:#91aabd; --pw-paper:#fff}
+body:not(.high-contrast-play) {background:#eff5f7; color:var(--pw-ink)}
+body > header {min-height:72px; padding:10px max(14px,calc((100% - 880px)/2)); background:#fff; border-bottom:2px solid #d4e3e8; gap:10px; box-shadow:none}
+body > header::before {display:none}
+header .world-brand {flex:1 1 210px}
+header .world-brand .brand {color:#163853; font-size:clamp(1.4rem,4vw,1.9rem); letter-spacing:-.035em; text-shadow:none}
+header .brand::before {content:""; display:inline-block; width:.82em; height:.82em; background:linear-gradient(135deg,#087b73 50%,#f1af46 50%); border-radius:50% 50% 16% 50%; margin-right:.35em}
+header #quiet-space,header label {margin:0; min-height:48px; justify-content:center; border-radius:14px; font:inherit; font-weight:700; background:#fff; color:#143958; border:2px solid #7996ab; box-shadow:none; padding:7px 12px}
+header #quiet-space {background:#d9f5ed; color:#084e49; border-color:#39827a}
+header #large,#play-preferences input {inline-size:24px; block-size:24px; flex:none; accent-color:#08645e}
+.skip-practice {position:fixed; top:6px; left:6px; transform:translateY(-180%); background:#fff; color:#102a4c; z-index:200; padding:12px}
+.skip-practice:focus {transform:none}
+main .world-demo {background:transparent; box-shadow:none; padding:0; margin:0; border:none; gap:8px; color:#274862}
+main .world-demo h1 {font-size:1em; line-height:1.35}
+main .world-demo #audio-start {background:white; color:#174168; min-height:48px; font-size:.95em; box-shadow:none; border:2px solid #7897af; border-radius:14px; overflow-wrap:anywhere}
+main nav[aria-label="Practice modes"] {gap:9px; margin:10px 0 16px}
+main nav[aria-label="Practice modes"] button {display:flex; justify-content:center; align-items:center; text-align:center; gap:.4em; min-height:58px; font-size:1em; line-height:1.3; margin:0; padding:8px; border:2px solid #7697af; box-shadow:none; border-radius:15px; overflow-wrap:anywhere}
+main nav[aria-label="Practice modes"] #shared-aac-toggle {background:#075f5b; color:white; border-color:#075f5b}
+main nav[aria-label="Practice modes"] #home {background:#fff; color:#153953}
+main nav[aria-label="Practice modes"] #pause {background:#fff5d9; color:#513808; border-color:#a98336}
+body:not(.high-contrast-play) .world-home {background:white; border:1px solid #cedeeb; box-shadow:0 6px 20px #2748610b; padding:clamp(10px,2vw,20px)}
+.world-home .page-choices {margin:0 0 16px; padding:6px; background:#e9f1f5; gap:6px}
+.world-home .page-choices button {font-weight:750; border-color:#849db2}
+body:not(.high-contrast-play) .page-choices button[aria-pressed=true] {background:#163e64; border-color:#163e64; color:#fff}
+.world-home .page-heading {font-size:1.35em; margin:1rem 0; line-height:1.3}
+.world-home .world-welcome {border:0; border-radius:20px; box-shadow:none; padding:14px}
+.world-home .world-welcome-copy {background:#ffffffed; padding:12px}
+.world-home :is(.world-home-tiles,.world-quick-grid,.world-play-grid) .world-tile {box-shadow:none; border:2px solid #6f91ae; border-radius:20px; color:#122f4b; line-height:1.35; text-align:center}
+.world-home .world-tile:focus-visible,body :is(button,select,summary,a,input,textarea):focus-visible {outline:4px solid #873600!important; outline-offset:3px; box-shadow:0 0 0 3px white!important}
+body :is(button,summary,input,select,textarea,a) {scroll-margin-block:12px}
+.world-home .world-catalog-section {margin:12px 0; padding:0; border:2px solid #9bb3c4; border-radius:16px; background:#f8fbfd}
+.world-home .world-catalog-section[open] {padding:0 12px 12px; background:#fff; border-color:#386986}
+.world-home .world-catalog-section>summary {min-height:60px; padding:12px; border-radius:14px; color:#153953}
+.world-home .world-catalog-section[open]>summary {padding-inline:0}
+.world-home .world-catalog-section>summary::before {color:#08645e; font-size:1.3em}
+.world-home .delete-practice {margin-top:1rem; background:white; color:#7b302b; border:2px solid #a85850; box-shadow:none}
+dialog:is(.pw-workspace,.shared-aac,.audio-tools) {color:#132f4b; background:#fff; border:2px solid #537b91; border-radius:22px; padding:clamp(12px,3vw,22px); max-height:92dvh; overscroll-behavior:contain; overflow-wrap:anywhere}
+dialog .audio-tools-header {padding-bottom:10px; margin-bottom:14px; border-bottom:2px solid #d3e4e8}
+dialog .audio-tools-header h2 {font-size:1.35em; line-height:1.25; margin:0}
+dialog::backdrop {background:#0e284cb3}
+#play-preferences fieldset {min-width:0; border:0; margin:12px 0; padding:0}
+#play-preferences legend {font-size:1.1em; font-weight:800}
+#play-preferences label {cursor:pointer; padding:10px; margin:6px 0; border:2px solid #a6bac8; border-radius:14px}
+#play-preferences label:has(:checked) {background:#e3f5f1; border-color:#23736f}
+dialog.lessons .page-choices {grid-template-columns:repeat(3,minmax(0,1fr))}
+.lessons .lesson-support {display:flex; flex-wrap:wrap; gap:8px; margin-top:16px; padding-top:12px; border-top:2px solid #c9dbe6}
+.lessons .lesson-support button {flex:1 1 10rem; margin:0; min-height:50px}
+dialog.quiet-space {text-align:center; background:#f2faf6; max-width:30rem; padding:1.4rem}
+dialog.quiet-space::backdrop {background:#163c40}
+.quiet-space .world-sticker {width:9rem; max-width:70%; height:auto}
+dialog.quiet-space>button {display:block; width:100%; margin:.8rem auto; min-height:56px}
+body.roomy :is(p,li,label,button,summary,legend,h2,h3,select) {line-height:1.65; word-spacing:.14em; letter-spacing:.035em; overflow-wrap:anywhere}
+body.wide-controls :is(.world-home-tiles,.world-quick-grid,.world-play-grid,.world-home .visual-launcher,.shared-aac .world-aac-board,.day-picker>div,.world-learner .learner-places,.world-aac-actions) {grid-template-columns:minmax(0,1fr)!important}
+body.wide-controls .day-actions {flex-direction:column}
+body.wide-controls .day-actions button {flex-basis:auto}
+body.no-play-motion *,body.no-play-motion *::before,body.no-play-motion *::after {transition:none!important; animation:none!important; scroll-behavior:auto!important}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important; transition:none!important; scroll-behavior:auto!important}}
+body.high-contrast-play :is(dialog,fieldset,header label,.world-catalog-section,summary,.lesson-feedback,.lesson-warning,.world-welcome-copy,.page-choices,#play-preferences label) {background:#fff!important; color:#000!important; border-color:#000!important}
+body.high-contrast-play :is(nav,dialog,header,.world-home) button:not([aria-pressed=true]) {color:#000!important; background:white!important; border:2px solid black!important; box-shadow:none}
+body.high-contrast-play button[aria-pressed=true] {background:black!important; color:white!important; text-decoration:underline}
+@media(max-width:720px){
+  main nav[aria-label="Practice modes"] {grid-template-columns:repeat(2,minmax(0,1fr))}
+  main nav[aria-label="Practice modes"] .action-symbol {display:none}
+  main nav[aria-label="Practice modes"] button {font-size:.95em}
+}
+@media(max-width:560px){
+  body > header {padding:9px 12px; gap:6px}
+  header .world-brand {flex-basis:100%; align-items:center}
+  header #quiet-space,header label {flex:1 1 7rem; font-size:.94em; padding:5px; overflow-wrap:anywhere}
+  dialog.lessons .page-choices {grid-template-columns:1fr}
+  .large .world-home :is(.world-home-tiles,.world-quick-grid,.world-play-grid){grid-template-columns:1fr}
+  body.large main .world-demo {flex-wrap:wrap}
+  body.large main .world-demo #audio-start {max-width:100%}
+}

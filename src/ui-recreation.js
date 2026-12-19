@@ -56,8 +56,37 @@ function installPlayPreferences(){
  function show(){
   const h=el("h2","Play preferences");h.tabIndex=-1;const header=el("div",undefined,"audio-tools-header");header.append(h,dialogExit(root,"Close preferences"));
   root.replaceChildren(header);
-  for(const [key,label] of [["motion","Allow motion"],["help","Show recreation hints"],["contrast","High contrast"]]){const l=el("label",label),input=el("input");input.type="checkbox";input.checked=rec.access[key];input.addEventListener("change",()=>{rec=recreation.transition(rec,{type:"access",key,value:input.checked});applyPlayPreferences();if(mode!=="home"){render();}input.focus();});l.prepend(input);root.append(l);}
+  const reading=el("fieldset");
+  reading.append(el("legend","Reading and touch"));
+  for(const [key,label] of [["roomy","More space between words and lines"],["wide-controls","One column for activity choices"]]){
+    const row=el("label",label),box=el("input");
+    box.type="checkbox";
+    box.checked=document.body.classList.contains(key);
+    box.onchange=()=>document.body.classList.toggle(key,box.checked);
+    row.prepend(box);
+    reading.append(row);
+  }
+  const display=el("fieldset");
+  display.append(el("legend","Visuals and play"));
+  root.append(reading,display);
+  for(const [key,label] of [["motion","Allow motion"],["help","Show recreation hints"],["contrast","High contrast"]]){const l=el("label",label),input=el("input");input.type="checkbox";input.checked=rec.access[key];input.addEventListener("change",()=>{rec=recreation.transition(rec,{type:"access",key,value:input.checked});applyPlayPreferences();if(mode!=="home"){render();}input.focus();});l.prepend(input);display.append(l);}
   const b=button(rec.access.density==="simple"?"Show full scenery":"Simplify scenery",()=>{rec=recreation.transition(rec,{type:"access",key:"density",value:rec.access.density==="simple"?"full":"simple"});applyPlayPreferences();show();root.querySelector(".play-density-toggle").focus();});
   b.classList.add("play-density-toggle");root.append(b);
  }
+}
+
+/** A voluntary visual break. Leave the underlying activity and drafts intact. */
+function openQuietSpace(){
+  stopSpeech();
+  stopRecreationTone();
+  const room=dayWorkspace.open("Quiet space");
+  room.classList.add("quiet-space");
+  const art=worldSticker("calm");
+  const message=el("p","Take your time. Come back when you are ready.");
+  const talk=button("Use communication tools",()=>document.getElementById("shared-aac-toggle").click());
+  const plain=button("Hide picture",()=>{
+    art.toggleAttribute("hidden");
+    plain.textContent=art.hasAttribute("hidden")?"Show picture":"Hide picture";
+  });
+  room.append(art,message,button("Return to activity",()=>room.close(),"primary"),talk,plain);
 }

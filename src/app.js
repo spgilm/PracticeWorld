@@ -156,7 +156,8 @@ for (const [id,label,kind,tone] of dayKit.games) {
 const foldAll=el("div",undefined,"world-catalog-fold-all");foldAll.append(button("Fold all groups closed",()=>{document.querySelectorAll("#screen .world-catalog-section").forEach(d=>{d.open=false;});},"secondary-action"),button("Open all groups",()=>{document.querySelectorAll("#screen .world-catalog-section").forEach(d=>{d.open=true;});},"secondary-action"));p.append(quick,games,edit,el("h3","More places and activities","world-catalog-heading"),el("p","Choose a group to see its activities.","world-catalog-caption"),foldAll);const adventureCards=el("div",undefined,"grid visual-launcher");for(const d of adventureKit.adventures){const b=button(d.title,()=>{adventure=adventureKit.start(d.id);mode="adventure";render();focusTitle();},"primary visual-mode");const icon=el("span",d.icon,"kitchen-launch-icon");icon.setAttribute("aria-hidden","true");b.prepend(icon);adventureCards.append(b);}p.append(browseSection("adventures","Everyday adventures",adventureCards));const kitchenCards=el("div",undefined,"grid visual-launcher");for(const r of J.recipes){const b=button(r.name,()=>{kitchen=J.start(r.id);mode="kitchen";render();focusTitle();},"primary visual-mode");b.prepend(el("span",r.symbol,"kitchen-launch-icon"));b.firstChild.setAttribute("aria-hidden","true");kitchenCards.append(b);}const dailyCards=el("div",undefined,"grid visual-launcher");for(const d of Y.defs)dailyCards.append(skillCard(d.title,d.art,()=>openDaily(d.id,false)));p.append(browseSection("life-skills","Everyday life skills",kitchenCards,dailyCards));const roles=el("div",undefined,"grid visual-launcher secondary-launcher");for(const [role,place,label] of [["staff","home","Staff simulator · support at home"],["learner","work","Student life · workplace"],["learner","community","Student life · community"],["learner","daily","Student life · everyday living"]]){const b=button(label,()=>{life=L.start(role,place,Math.floor(Math.random()*4294967296));lifeMethod="choice";lifeCategory="all";tokens=[];typed="";customWords=[];mode="life";render();focusTitle();},"primary visual-mode");b.prepend(V.art(role==="staff"?"residence":place));if(role==="staff")staffChoices.append(b);else roles.append(b);}p.append(browseSection("conversations","Student life conversations",roles));p.append(staffEntry,browseSection("staff-training","Staff training — play as a support professional",el("p","These activities are for staff, not the learner game."),staffChoices));const g=el("div",undefined,"grid");for(const s of [...scenarios,K.partner]){const b=button(s.title,()=>{scenario=s;state=E.begin(s);mode="dsp";render();focusTitle();},"primary");b.append(el("small",s.tag));g.append(b);}p.append(browseSection("dsp-academy","DSP Academy",g));
 const worlds=el("div",undefined,"grid");for(const id of Object.keys(K.definitions)){const label=id==="grocery"?"Explore the grocery store":id==="cafe"?"Explore the café":"Explore the library";worlds.append(button(label,()=>{W=K.world(id);mode="grocery";grocery=W.start();tokens=[];typed="";customWords=[];render();focusTitle();},"primary"));}p.append(browseSection("workplace","Interactive Workplace",worlds));const activitiesGrid=el("div",undefined,"grid");for(const d of A.activities){const b=button(d.title,()=>{activity=A.start(d.id);activityGroup="all";activitySymbols=true;tokens=[];typed="";customWords=[];mode="activity";render();focusTitle();},"primary");b.append(el("small",d.tag));activitiesGrid.append(b);}p.append(browseSection("hands-on","Hands-on practice",activitiesGrid));
 try{if(K.load(localStorage))p.append(button("Restore saved practice",()=>{try{const saved=K.load(localStorage);if(!saved)return;W=K.world(saved.id);grocery=saved.state;mode="grocery";render();focusTitle();}catch{announce("Saved practice is unavailable or invalid.");}}));}catch{p.append(el("p","Saved practice is unavailable or invalid."));}
-p.append(button("Delete saved practice",()=>{try{K.forget(localStorage);home();focusTitle();announce("Saved practice deleted.");}catch{announce("Browser storage is unavailable.");}}));const w=el("div",undefined,"grid");for(const c of contexts)w.append(button(c.title,()=>{context=c;mode="aac";tokens=[];typed="";response=c.prompt;render();focusTitle();},"primary"));p.append(browseSection("communication-lab","Workplace Communication Lab",el("p","Use a practice board or your own words to communicate with fictional people."),w));
+const deletePractice=button("Delete saved practice",()=>{try{K.forget(localStorage);home();focusTitle();announce("Saved practice deleted.");}catch{announce("Browser storage is unavailable.");}});deletePractice.classList.add("delete-practice");const w=el("div",undefined,"grid");for(const c of contexts)w.append(button(c.title,()=>{context=c;mode="aac";tokens=[];typed="";response=c.prompt;render();focusTitle();},"primary"));p.append(browseSection("communication-lab","Workplace Communication Lab",el("p","Use a practice board or your own words to communicate with fictional people."),w));
+  p.append(deletePractice);
   organizeHome(p, {quick,games,edit,exploreChoices,dayButton,staffEntry,studentLessons,staffLessons,foldAll});
   announce("");
 }
@@ -197,6 +198,7 @@ V.decorate(document.getElementById("home"),V.actionIcon("Choose a scenario"));
 V.decorate(document.getElementById("pause"),V.actionIcon("Pause practice"));
 document.getElementById("large").addEventListener("change",e=>document.body.classList.toggle("large",e.target.checked));
 
+document.getElementById("quiet-space").addEventListener("click",openQuietSpace);
 installSharedAAC();
 installPlayPreferences();
 applyPlayPreferences();
@@ -225,12 +227,17 @@ function organizeHome(panel, {quick,games,edit,exploreChoices,dayButton,staffEnt
   }
   let initial="home";
   try { if(localStorage.getItem("practiceworld.homeLayout")==="all") initial="all"; } catch {}
+  const heading=el("h3",undefined,"page-heading");
+  heading.setAttribute("aria-live","polite");
+  const prompts={places:"Where would you like to go?",play:"Choose a game",skills:"What would you like to learn?",staff:"Staff training and practice",all:"All activities"};
   const bar=pageChoices("Activity pages",pages,initial,key=>{
     for(const [node,group] of groups) node.hidden=key!=="all" && key!==group;
     panel.dataset.page=key;
+    heading.hidden=key==="home";
+    heading.textContent=prompts[key] || "";
     try { localStorage.setItem("practiceworld.homeLayout",key==="all"?"all":"pages"); } catch {}
   });
   // Keep the primary play and town controls first in manual spoken scanning.
   for (const item of bar.children) item.dataset.secondaryScan="true";
-  title.after(bar);
+  title.after(bar,heading);
 }

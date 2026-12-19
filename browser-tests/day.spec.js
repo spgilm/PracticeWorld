@@ -267,3 +267,44 @@ test("student scenarios respect either break choice and start over",async({page}
   await press(dialog,"This works for me.");
   await expect(dialog.locator(".lesson-question")).toContainText("join the group");
 });
+
+test("quiet space and AAC preserve an unfinished lesson and keyboard focus",async({page})=>{
+  await page.goto(url);
+  await press(page,"Skills");
+  await press(page,"Everyday lessons");
+  const lesson=page.getByRole("dialog",{name:"Everyday lessons"});
+  await press(lesson,"Daily living");
+  await press(lesson,"Wash my hands");
+  await press(lesson,"Wash my hands");
+  await press(lesson,"Next question");
+  await press(lesson,"Quiet space");
+  const quiet=page.getByRole("dialog",{name:"Quiet space"});
+  await press(quiet,"Hide picture");
+  await expect(quiet.locator(".world-sticker")).toBeHidden();
+  await press(quiet,"Use communication tools");
+  await expect(page.locator("#shared-aac")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await press(quiet,"Return to activity");
+  await expect(lesson.getByRole("button",{name:"Quiet space"})).toBeFocused();
+  await expect(lesson.getByRole("heading",{name:/2 of 2/})).toBeVisible();
+});
+test("roomy, high contrast and one-column choices work at 320 pixels",async({page})=>{
+  await page.setViewportSize({width:320,height:844});
+  await page.goto(url);
+  await press(page,"Play preferences");
+  await page.getByLabel("More space between words and lines").check();
+  await page.getByLabel("One column for activity choices").check();
+  await page.getByLabel("High contrast").check();
+  await page.keyboard.press("Escape");
+  const tiles=page.locator(".world-home-tiles button");
+  const rects=await tiles.evaluateAll(items=>items.map(x=>x.getBoundingClientRect()));
+  expect(rects[1].top).toBeGreaterThanOrEqual(rects[0].bottom);
+  await press(page,"Staff");
+  await press(page,"Staff lessons");
+  const dialog=page.getByRole("dialog");
+  await press(dialog,"Workplace safety");
+  await press(dialog,"Severe allergic reactions");
+  await expect(dialog.locator(".lesson-warning")).toBeVisible();
+  expect(await dialog.evaluate(d=>d.scrollWidth<=d.clientWidth+1)).toBe(true);
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+});
