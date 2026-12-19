@@ -13,6 +13,9 @@ test("home leads with Now, Next and Help, Talk and Calm",async({page})=>{
   await expect(control(now,"Show steps for Get dressed")).toBeVisible();
   await expect(now.locator(".vs-next")).toContainText("Breakfast");
   for(const name of ["Help","Talk","Calm"]) await expect(control(now,name)).toBeVisible();
+  const symbol=now.locator(".vs-now-main img");
+  await expect(symbol).toHaveAttribute("src","assets/symbols/get_dressed_to.svg");
+  await expect.poll(()=>symbol.evaluate(img=>img.complete && img.naturalWidth>0)).toBe(true);
   expect(await fits(page)).toBe(true);
   await press(now,"Help");
   const help=page.getByRole("dialog",{name:"I need help"});

@@ -43,3 +43,24 @@ test("static build hashes exact copied bytes, removes stale outputs and excludes
   run();
   assert.equal(fs.readFileSync(manifestPath, "utf8"), first);
 });
+
+test("static build ships files under assets/ after the scripts, in sorted order", t => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "practiceworld-assets-"));
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  for (const dir of ["src", "scripts", "assets/symbols", "assets/symbols/nested"]) fs.mkdirSync(path.join(root, dir), { recursive: true });
+  fs.copyFileSync(path.join(__dirname, "../scripts/build.js"), path.join(root, "scripts/build.js"));
+  fs.writeFileSync(path.join(root, "index.html"), "<p>x</p>");
+  fs.writeFileSync(path.join(root, "style.css"), "p{}");
+  fs.writeFileSync(path.join(root, "src/a.js"), "1");
+  fs.writeFileSync(path.join(root, "assets/symbols/b.svg"), "<svg/>");
+  fs.writeFileSync(path.join(root, "assets/symbols/a.svg"), "<svg/>");
+  fs.writeFileSync(path.join(root, "assets/symbols/LICENSE.md"), "CC BY-SA");
+  fs.writeFileSync(path.join(root, "assets/symbols/nested/c.svg"), "<svg/>");
+  fs.writeFileSync(path.join(root, "assets/symbols/notes.txt"), "excluded");
+  execFileSync(process.execPath, [path.join(root, "scripts/build.js")]);
+  const manifest = JSON.parse(fs.readFileSync(path.join(root, "dist/manifest.json"), "utf8"));
+  assert.deepEqual(manifest.map(a => a.path), ["index.html", "style.css", "src/a.js",
+    "assets/symbols/LICENSE.md", "assets/symbols/a.svg", "assets/symbols/b.svg", "assets/symbols/nested/c.svg"]);
+  assert.equal(fs.readFileSync(path.join(root, "dist/assets/symbols/nested/c.svg"), "utf8"), "<svg/>");
+  assert.equal(fs.existsSync(path.join(root, "dist/assets/symbols/notes.txt")), false);
+});

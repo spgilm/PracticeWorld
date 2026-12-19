@@ -15,19 +15,31 @@ const out = path.join(root, "dist");
 fs.rmSync(out, { recursive: true, force: true });
 fs.mkdirSync(path.join(out, "src"), { recursive: true });
 
-// Keep the historical deterministic manifest order.
+/** Static files under assets/ (pictures and their license notices), sorted for a stable manifest. */
+function staticFiles(dir) {
+  const full = path.join(root, dir);
+  if (!fs.existsSync(full)) return [];
+  return fs.readdirSync(full, { withFileTypes: true })
+    .sort((a, b) => a.name < b.name ? -1 : a.name > b.name ? 1 : 0)
+    .flatMap(entry => entry.isDirectory() ? staticFiles(dir + "/" + entry.name)
+      : /\.(svg|png|webp|md)$/.test(entry.name) ? [dir + "/" + entry.name] : []);
+}
+
+// Keep the historical deterministic manifest order; static assets follow the scripts.
 const assets = [
   "index.html",
   "style.css",
   ...fs.readdirSync(path.join(root, "src"))
     .filter(name => name.endsWith(".js"))
     .sort()
-    .map(name => "src/" + name)
+    .map(name => "src/" + name),
+  ...staticFiles("assets")
 ];
 
 // Hash the same Buffer written to disk, one asset at a time to bound memory.
 const manifest = assets.map(asset => {
   const bytes = fs.readFileSync(path.join(root, asset));
+  fs.mkdirSync(path.dirname(path.join(out, asset)), { recursive: true });
   fs.writeFileSync(path.join(out, asset), bytes);
   return { path: asset, sha256: crypto.createHash("sha256").update(bytes).digest("hex") };
 });

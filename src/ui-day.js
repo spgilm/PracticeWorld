@@ -4,6 +4,7 @@
 const dayWorkspace = (() => {
   "use strict";
   const kit = globalThis.dayKit;
+  const symbols = globalThis.symbolKit;
   const profiles=["Sun","Moon","Star"];
   const days=new Map();
   const openGroups=new Set();
@@ -34,15 +35,27 @@ const dayWorkspace = (() => {
   const say=text=>globalThis.practiceAudio?.readText(text);
   const cardFor=id=>[...document.querySelectorAll(".vs-card")].find(card=>card.dataset.activity===id);
 
-  /** Emoji pictures are decorative: every control also carries its words. */
-  function picture(emoji,cls="") {
-    const span=el("span",emoji,("vs-pic "+cls).trim());
+  /** Pictures are decorative: every control also carries its words. A bundled AAC symbol is shown
+   * when one exists; if it cannot load, the emoji takes its place. */
+  function picture(emoji,cls="",src=null) {
+    const span=el("span",undefined,("vs-pic "+cls).trim());
     span.setAttribute("aria-hidden","true");
+    if(src) {
+      const img=el("img");
+      img.alt="";
+      img.decoding="async";
+      img.addEventListener("error",()=>{ span.classList.remove("has-symbol"); span.textContent=emoji; },{once:true});
+      img.src=src;
+      span.classList.add("has-symbol");
+      span.append(img);
+    } else span.textContent=emoji;
     return span;
   }
-  function pictureButton(label,emoji,fn,cls) {
+  const activityPicture=(item,cls="")=>picture(item.emoji,cls,symbols.forActivity(item));
+  const stepPicture=(step,cls="")=>picture(step.emoji,cls,symbols.forStep(step));
+  function pictureButton(label,emoji,fn,cls,symbol) {
     const b=button(label,fn,cls);
-    b.replaceChildren(picture(emoji),el("span",label));
+    b.replaceChildren(picture(emoji,"",symbol?symbols.url(symbol):null),el("span",label));
     return b;
   }
 
@@ -52,9 +65,9 @@ const dayWorkspace = (() => {
     row.setAttribute("role","group");
     row.setAttribute("aria-label","Get support");
     row.append(
-      pictureButton("Help","🛟",showHelp,"vs-support-button tone-sun"),
-      pictureButton("Talk","💬",()=>document.getElementById("shared-aac-toggle")?.click(),"vs-support-button tone-sky"),
-      pictureButton("Calm","🌿",()=>openQuietSpace(),"vs-support-button tone-mint"));
+      pictureButton("Help","🛟",showHelp,"vs-support-button tone-sun",symbols.support.help),
+      pictureButton("Talk","💬",()=>document.getElementById("shared-aac-toggle")?.click(),"vs-support-button tone-sky",symbols.support.talk),
+      pictureButton("Calm","🌿",()=>openQuietSpace(),"vs-support-button tone-mint",symbols.support.calm));
     return row;
   }
 
@@ -68,7 +81,7 @@ const dayWorkspace = (() => {
       const main=button("Show steps for "+first.label,()=>openSteps(first.id),"vs-now-main");
       const text=el("span",undefined,"vs-now-text");
       text.append(el("strong",first.label),el("span","Show steps","vs-hint"));
-      main.replaceChildren(picture(first.emoji,"vs-pic-xl"),text);
+      main.replaceChildren(activityPicture(first,"vs-pic-xl"),text);
       main.setAttribute("aria-label","Show steps for "+first.label);
       card.append(main);
     } else {
@@ -78,7 +91,7 @@ const dayWorkspace = (() => {
     if(first) {
       const next=el("p",undefined,"vs-next");
       next.append(el("span","Next","vs-badge vs-badge-small"));
-      if(then) next.append(picture(then.emoji),el("span",then.label,"vs-next-label"));
+      if(then) next.append(activityPicture(then),el("span",then.label,"vs-next-label"));
       else next.append(el("span","Nothing else after this.","vs-next-label"));
       card.append(next);
     }
@@ -143,7 +156,7 @@ const dayWorkspace = (() => {
     const text=el("div",undefined,"vs-card-text");
     text.append(heading,el("p",row.completed?"Done":row.steps.length+" steps","vs-meta"));
     const head=el("div",undefined,"vs-card-head");
-    head.append(picture(row.emoji,"vs-pic-lg"),text);
+    head.append(activityPicture(row,"vs-pic-lg"),text);
     const actions=el("div",undefined,"vs-actions");
     const describe=b=>{ b.setAttribute("aria-describedby",titleId); return b; };
     actions.append(describe(button("Show steps",()=>openSteps(row.id),"vs-primary")),
@@ -264,7 +277,7 @@ const dayWorkspace = (() => {
         const add=button(added?"Added":"Add",()=>addActivity(item.id,group));
         add.setAttribute("aria-label",(added?"Added ":"Add ")+item.label);
         add.disabled=added;
-        line.append(picture(item.emoji),el("span",item.label,"vs-library-label"),add);
+        line.append(activityPicture(item),el("span",item.label,"vs-library-label"),add);
         if(group==="mine") {
           const remove=button("Delete",()=>deleteCustom(item));
           remove.setAttribute("aria-label","Delete "+item.label);
@@ -361,7 +374,7 @@ const dayWorkspace = (() => {
     dots.setAttribute("aria-hidden","true");
     row.steps.forEach((_,i)=>dots.append(el("span",undefined,i<at.index?"is-past":i===at.index?"is-current":"")));
     const stage=el("div",undefined,"vs-step-card");
-    stage.append(picture(at.step.emoji,"vs-pic-xxl"),el("p",at.step.label,"vs-step-label"));
+    stage.append(stepPicture(at.step,"vs-pic-xxl"),el("p",at.step.label,"vs-step-label"));
     const nav=el("div",undefined,"vs-actions vs-step-nav");
     const back=button("Back",()=>go(-1));
     back.disabled=at.first;
@@ -396,7 +409,7 @@ const dayWorkspace = (() => {
       list.setAttribute("aria-label","All steps");
       row.steps.forEach((step,i)=>{
         const item=el("li",undefined,i===at.index?"is-current":"");
-        item.append(picture(step.emoji),el("span",step.label));
+        item.append(stepPicture(step),el("span",step.label));
         if(i===at.index) item.setAttribute("aria-current","step");
         list.append(item);
       });
@@ -426,10 +439,10 @@ const dayWorkspace = (() => {
     const message=el("p","What help do I want?","vs-help-message");
     message.setAttribute("role","status");
     const options=el("div",undefined,"vs-help-options");
-    for(const [emoji,label,sentence] of [["👀","Show me how","Please show me how."],["☝️","Help with one step","Please help me with one step."],
-      ["🤝","Do it with me","Please do it with me."],["❓","I don't understand","I don't understand. Please explain it another way."],
-      ["⏸️","I need a break","I need a break."],["⚠️","Something is wrong","Something is wrong. Please come and help."]]) {
-      options.append(pictureButton(label,emoji,()=>{ message.textContent=sentence; say(sentence); },"vs-help-choice"));
+    for(const [emoji,symbol,label,sentence] of [["👀","show","Show me how","Please show me how."],["☝️","step","Help with one step","Please help me with one step."],
+      ["🤝","together","Do it with me","Please do it with me."],["❓","confused","I don't understand","I don't understand. Please explain it another way."],
+      ["⏸️","pause","I need a break","I need a break."],["⚠️","wrong","Something is wrong","Something is wrong. Please come and help."]]) {
+      options.append(pictureButton(label,emoji,()=>{ message.textContent=sentence; say(sentence); },"vs-help-choice",symbols.support[symbol]));
     }
     dialog.append(el("p","Choose one. Show this to someone you trust or let it read aloud.","vs-note"),options,message,
       button("Read aloud",()=>say(message.textContent)));

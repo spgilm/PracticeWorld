@@ -2210,3 +2210,14 @@ button.vs-help-choice {display:flex;flex-direction:column;align-items:center;gap
  .vs-pic-lg {width:3.4rem;height:3.4rem;font-size:2.1rem}
  .vs-actions > button {flex-basis:calc(50% - 4px)}
 }
+/* My day pictures: bundled Mulberry AAC symbols (adult-appropriate, high-contrast line art) with emoji fallback. */
+.vs-pic.has-symbol {width:2em;height:2em;font-size:1em}
+.vs-pic.has-symbol img {display:block;width:100%;height:100%;object-fit:contain}
+.vs-pic-lg.has-symbol {width:4.2rem;height:4.2rem;padding:.3rem;box-sizing:border-box;background:#fff;border:1px solid #d6e2ec}
+.vs-pic-xl.has-symbol {width:clamp(5.2rem,14vw,7rem);height:clamp(5.2rem,14vw,7rem);padding:.4rem;box-sizing:border-box;background:#fff;border:1px solid #d6e2ec}
+.vs-pic-xxl.has-symbol {width:clamp(9rem,42vw,15rem);height:clamp(9rem,42vw,15rem)}
+button.vs-support-button .vs-pic.has-symbol {width:2.4rem;height:2.4rem}
+.vs-help-choice .vs-pic.has-symbol {width:3rem;height:3rem}
+.vs-checklist .vs-pic.has-symbol {width:2.4rem;height:2.4rem}
+.vs-library-item .vs-pic.has-symbol {width:2.6rem;height:2.6rem}
+@media (max-width:420px){ .vs-pic-lg.has-symbol {width:3.4rem;height:3.4rem} }
