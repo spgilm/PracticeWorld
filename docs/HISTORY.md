@@ -17,3 +17,5 @@ This narrative is a summary, not a replacement for exact CI logs. No actual part
 - Maintenance pass 2: extracted four renderer modules, consolidated authored-audio and redraw-focus helpers, numbered stylesheet sections without altering CSS rules, expanded function contracts and added script-order, ownership and synthetic browser profiling checks. See the current checkpoint for exact evidence.
 
 - Maintenance pass 3: extracted legacy DSP/Communication Lab and session lifecycle; expanded market and activity contracts, mapped CSS components, and added repeated interaction/retained-heap profiling and lifecycle checks.
+
+- December 19: AccessFlow's visual schedule merged as My day (Now/Next home card, full page, one-step-at-a-time picture steps, 45-activity adult library and make-your-own, saved in the browser). Staff practice's schedule tab moved to My day's Change my day.

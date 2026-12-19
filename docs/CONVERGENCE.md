@@ -54,3 +54,18 @@ These are local copies pending a shared package. Staff practice includes a
 source-specific documentation exercise. It has no login or record storage.
 Dated profiles, custom routines, staff permissions and durable training records
 remain future work. The static build now contains 71 assets.
+
+## Status — December 19, 2026: visual schedule merged
+
+AccessFlow's core feature now lives in PracticeWorld as **My day** (`src/day.js`, `src/ui-day.js`):
+the home page opens with a Now card, Next preview and Help / Talk / Calm; My day is a full page with
+Schedule, First / Then and One at a time views; every activity has picture steps shown one at a time,
+and finishing the steps offers (never forces) Done. AccessFlow's ten task-analysis templates were
+reworded for adults and extended to a 45-activity library in seven groups, plus person-made activities.
+The day, view, done marks (same calendar day only) and person-made activities are saved in this
+browser under `practiceworld.myday.v2.<profile>`; nothing leaves the device.
+
+Decision: AccessFlow's staff record tools (logins, notes, bed checks, care plans, forms) are retired,
+not ported. Staff-side work continues as fictional training. Remaining AccessFlow member tools to bring
+over: help-request builder details, yes/no, body/pain map, feeling intensity, I'm stuck, schedule-change
+request, About me, goals, check-ins, break plan, choice wheel and the laundry, lunch, outing and music games.

@@ -1,6 +1,8 @@
-/** Fictional tab-local schedule and reporting exercises. No storage or game side effects. */
+/** My day schedule domain: the AccessFlow visual schedule (Now/Next, First/Then and picture steps)
+ * plus fictional staff reporting exercises. Pure data and rules; ui-day.js owns rendering and storage access. */
 (() => {
   "use strict";
+  // Practice game entries used by the Places and Play home tiles. Launch ids are stable.
   const catalog = [
     ["cafe", "Visit the café", "cafe", "sun"],
     ["friend", "Talk with Morgan", "talk", "mint"],
@@ -14,19 +16,100 @@
     ["pet","Play with a pet","home","lilac"]
   ];
   const choices = [...catalog,...games];
+  /** Every "Practice this" link must name one of these launch targets. */
+  const practiceTargets = [...choices.map(([id])=>id),
+    "daily:laundry","daily:tidy","daily:shopping","daily:travel","daily:routine",
+    "kitchen:sandwich","kitchen:fruit","kitchen:cereal"];
+
+  const groups = [
+    ["morning","Morning"],["home","Home and chores"],["food","Meals"],["work","Work and program"],
+    ["community","Out in the community"],["health","Health and calm"],["evening","Evening and free time"]
+  ];
+  // Steps are written as "emoji label" pairs to keep the authored library compact and readable.
+  const s = text => { const space=text.indexOf(" "); return Object.freeze({emoji:text.slice(0,space),label:text.slice(space+1)}); };
+  const a = (id,group,emoji,label,summary,steps,practice) =>
+    Object.freeze({id,group,emoji,label,summary,steps:Object.freeze(steps.map(s)),...(practice?{practice}:{})});
+  // The first ten are AccessFlow's task-analysis templates, reworded for adults. The rest extend them to a full adult day.
+  const library = Object.freeze([
+    a("wake-up","morning","⏰","Wake up","Start the day at my own pace.",["⏰ Turn off the alarm","🛏️ Sit up in bed","🙆 Stretch","🚽 Use the bathroom","💧 Drink some water"]),
+    a("get-dressed","morning","👕","Get dressed","Put on clothes for the day.",["👕 Choose a shirt","👖 Put on pants","🧦 Put on socks","👟 Put on shoes","🪞 Check the mirror"],"daily:routine"),
+    a("brush-teeth","morning","🪥","Brush teeth","Clean my teeth with a toothbrush and toothpaste.",["🪥 Get my toothbrush","🧴 Add toothpaste","⬆️ Brush top teeth","⬇️ Brush bottom teeth","🚰 Rinse and spit"]),
+    a("shower","morning","🚿","Take a shower","Wash my hair and body.",["🌡️ Set the water warm","🧴 Wash my hair","🧼 Wash my body","🚿 Rinse off","🧻 Dry with a towel"]),
+    a("groom","morning","🪞","Get ready in the mirror","Deodorant, hair and shaving if I want to.",["🧴 Put on deodorant","💇 Comb or brush my hair","🪒 Shave if I want to","🪞 Check the mirror"]),
+    a("medication","morning","💊","Take my medication","Take medication with support, as directed.",["👤 Check with my support person","💊 Get my medication","🥤 Get water","✅ Take my medication","📝 Mark it on my chart"]),
+    a("make-bed","morning","🛏️","Make my bed","Straighten the bed for the day.",["🛏️ Pull up the sheet","🟦 Pull up the blanket","🛋️ Fluff the pillow","✅ Look at my bed"]),
+    a("breakfast","food","🥣","Breakfast","Eat the morning meal.",["🪑 Sit at the table","🥣 Get my food","🥄 Use a spoon or fork","😋 Eat","🧽 Clean up"],"kitchen:cereal"),
+    a("laundry","home","🧺","Do laundry","Wash, dry and put away clothes.",["🧺 Sort light and dark clothes","🫧 Put clothes and soap in the washer","▶️ Start the washer","🌀 Move clothes to the dryer","👕 Fold and put away"],"daily:laundry"),
+    a("dishes","home","🍽️","Wash dishes","Clean the dishes after a meal.",["🚰 Fill the sink with warm water","🫧 Add dish soap","🧽 Scrub each dish","💧 Rinse","🍽️ Dry and put away"]),
+    a("clean-table","home","🧽","Clean the table","Clean up after a meal or activity.",["🗑️ Throw trash away","🧻 Get a wipe","🧽 Wipe the table","📦 Put items away","✅ Look at the table"]),
+    a("trash","home","🗑️","Take out the trash","Empty the trash and put in a new bag.",["🗑️ Tie the trash bag","👐 Lift the bag out","🚪 Carry it outside","🚮 Put it in the bin","🛍️ Put in a new bag"]),
+    a("tidy","home","🧹","Tidy my room","Put things where they belong.",["👕 Put clothes away","📚 Put things on the shelf","🗑️ Throw out trash","🧹 Sweep or vacuum","👀 Look around"],"daily:tidy"),
+    a("water-plants","home","🪴","Water the plants","Give each plant a drink.",["🚿 Fill the watering can","🪴 Water each plant","👀 Check the soil","✅ Put the can away"],"garden"),
+    a("pet-care","home","🐾","Feed my pet","Food, water and a hello.",["🥣 Get the pet bowl","🥫 Add food","💧 Give fresh water","🐾 Say hello to my pet"],"pet"),
+    a("make-sandwich","food","🥪","Make a sandwich","Make a simple sandwich.",["🧼 Wash my hands","🍞 Get two slices of bread","🧀 Add fillings","🥪 Put the bread on top","🍽️ Put it on a plate"],"kitchen:sandwich"),
+    a("pack-lunch","food","🍱","Pack a lunch","Get my lunch ready to take with me.",["🍱 Get a lunch box","🥪 Add my meal","🍎 Add a snack","💧 Add a drink","🎒 Put it in my bag"]),
+    a("lunch","food","🍲","Lunch","Eat the midday meal.",["🧼 Wash my hands","🍲 Get my lunch","🪑 Sit down to eat","😋 Eat","🧽 Clean up"]),
+    a("snack","food","🍎","Make a snack","Choose and make a snack.",["🧼 Wash my hands","🍎 Choose a snack","🍽️ Put it on a plate","😋 Enjoy it"],"snack"),
+    a("cook","food","🍳","Cook a simple meal","Follow a recipe safely.",["📖 Read the recipe","🥕 Get the ingredients","🔥 Cook with care","⏲️ Check that it is done","🍽️ Serve"]),
+    a("dinner","food","🍝","Dinner","Eat the evening meal.",["🧼 Wash my hands","🍽️ Set the table","🍝 Serve the food","😋 Eat","🧽 Clear my plate"]),
+    a("ready-work","work","💼","Get ready for work","Have what I need before I leave.",["👕 Put on work clothes","🪪 Get my ID badge","🍱 Get my lunch","🔑 Get my keys","🚪 Leave on time"]),
+    a("bus","work","🚌","Take the bus","Ride the bus to where I am going.",["🕒 Check the bus time","🚏 Walk to the bus stop","🔢 Check the bus number","💳 Pay or show my pass","🔔 Ring the bell for my stop"],"daily:travel"),
+    a("start-shift","work","⏱️","Start my shift","Arrive, check in and begin work.",["👋 Say hello to my supervisor","⏱️ Clock in","🧥 Put my things away","📋 Check my task list","✅ Start my first task"]),
+    a("stock-shelves","work","📦","Stock shelves","Put new items on the shelf.",["📦 Get the box","🏷️ Match the label","🔙 Move old items to the front","➡️ Put new items in back","🧹 Break down the box"]),
+    a("fold-towels","work","🧺","Fold towels","Fold and stack towels neatly.",["🧺 Get the towels","↔️ Fold in half","↕️ Fold in half again","📚 Stack them neatly","🔢 Count the stack"]),
+    a("work-break","work","☕","Take my work break","Rest and come back on time.",["⏱️ Check my break time","🧥 Put my work down","☕ Have a drink or snack","🪑 Rest","⏱️ Go back on time"]),
+    a("end-shift","work","🏁","End my shift","Finish up and head home.",["🧹 Clean my work area","📋 Tell my supervisor what I finished","⏱️ Clock out","🧥 Get my things","👋 Say goodbye"]),
+    a("day-program","work","🏢","Go to day program","Arrive and choose my activities.",["🎒 Get my bag","🚐 Ride to program","👋 Say hello","📅 Check today's activities","🙋 Choose what to join"]),
+    a("grocery","community","🛒","Grocery shopping","Buy what is on my list.",["📝 Make a list","💵 Bring money or my card","🛒 Get a cart","✅ Find items on my list","💳 Pay at the register"],"shop"),
+    a("bank","community","🏦","Go to the bank","Do my banking safely.",["🪪 Bring my ID and card","🚶 Wait in line","👋 Tell the teller what I need","🧾 Check my receipt","👛 Put money away safely"]),
+    a("doctor","community","🩺","Doctor appointment","Check in and talk about my health.",["📅 Check the time","🪪 Bring my ID and insurance card","🗣️ Check in at the desk","🪑 Wait to be called","💬 Tell the doctor how I feel"]),
+    a("cafe","community","☕","Go to the café","Order a drink or food.",["🚶 Get in line","📋 Read the menu","🗣️ Order","💳 Pay","🪑 Find a seat"],"cafe"),
+    a("walk","community","🚶","Go for a walk","Get outside and come back home.",["👤 Tell someone where I am going","👟 Put on shoes","🧥 Get a jacket if needed","🚪 Go outside","🏠 Come home"]),
+    a("bowling","community","🎳","Go bowling","Bowl with friends.",["👟 Get bowling shoes","⚖️ Pick a ball","🎳 Take my turn","👏 Cheer for others","👟 Return the shoes"],"bowling"),
+    a("call-friend","community","📞","Call a friend","Catch up with someone I know.",["📱 Find their name","📞 Call","👋 Say hello and my name","💬 Talk and listen","👋 Say goodbye"],"friend"),
+    a("wash-hands","health","🧼","Wash my hands","Wash with soap and water.",["🚰 Turn on the water","🧼 Get soap","👏 Rub hands for 20 seconds","💧 Rinse","🧻 Dry"]),
+    a("break","health","⏸️","Take a break","Rest until I am ready.",["🙋 Ask for a break","🛋️ Go to a quiet place","🌬️ Breathe slowly","⏲️ Rest","✅ Come back when I am ready"]),
+    a("breathe","health","🌬️","Calm breathing","Slow breaths to feel calmer.",["🪑 Sit comfortably","👃 Breathe in slowly","✋ Hold for a moment","🌬️ Breathe out slowly","🔁 Do it three times"]),
+    a("exercise","health","🏃","Exercise","Move my body.",["👟 Put on sneakers","💧 Get water","🙆 Warm up","🏃 Move my body","🧘 Cool down"]),
+    a("therapy","health","💬","Therapy or speech session","Work on my goals with my therapist.",["🚪 Go to the room","👋 Greet my therapist","💬 Use words, my device, signs or pictures","🎯 Practice together","👋 Say goodbye"]),
+    a("free-time","evening","🎮","Free time","Do something I enjoy.",["🤔 Choose what I want to do","🎮 Enjoy it","⏱️ Check the time","✅ Put things away"],"apartment"),
+    a("reading","evening","📖","Read or listen to a book","Enjoy a book or audiobook.",["📍 Find a comfy spot","📖 Get my book","👂 Read or listen","🔖 Mark my page","✅ Put the book away"]),
+    a("plan-tomorrow","evening","📅","Plan tomorrow","Get ready for the next day.",["📅 Look at tomorrow","👕 Choose my clothes","🎒 Pack my bag","⏰ Set my alarm"]),
+    a("bedtime","evening","🌙","Get ready for bed","Wind down for sleep.",["🛁 Wash up","🪥 Brush teeth","👕 Put on pajamas","📱 Charge my phone","💡 Turn off the light"])
+  ]);
+  const starterIds = Object.freeze(["get-dressed","breakfast","brush-teeth","bus","lunch","laundry","free-time","bedtime"]);
+
+  // Closed picture set for activities people make themselves. Plain names double as alt text.
+  const pictures = Object.freeze([
+    ["⭐","Star"],["✅","Check"],["🏠","Home"],["🛏️","Bed"],["🚿","Shower"],["🪥","Toothbrush"],["👕","Shirt"],["👟","Shoes"],
+    ["🧼","Soap"],["💊","Medicine"],["🍽️","Plate"],["🥣","Bowl"],["🥪","Sandwich"],["🍎","Apple"],["☕","Cup"],["💧","Water"],
+    ["🧺","Laundry basket"],["🧹","Broom"],["🧽","Sponge"],["🗑️","Trash"],["🪴","Plant"],["🐾","Pet"],["🛒","Cart"],["💵","Money"],
+    ["💳","Card"],["🏦","Bank"],["🩺","Doctor"],["🚌","Bus"],["🚗","Car"],["🚶","Walk"],["💼","Work bag"],["⏱️","Clock"],
+    ["📋","List"],["📦","Box"],["📞","Phone"],["💬","Talk"],["👋","Wave"],["🙋","Raise hand"],["🌬️","Breath"],["⏸️","Pause"],
+    ["🎮","Game"],["📖","Book"],["🎵","Music"],["🎨","Art"],["🏃","Exercise"],["🌳","Tree"],["🌙","Moon"],["📅","Calendar"]
+  ].map(Object.freeze));
+  const pictureSet = new Set(pictures.map(([emoji])=>emoji));
+  const MAX_TEXT = 40, MAX_STEPS = 8, MAX_CUSTOM = 20;
+
+  /** Look up a library or person-made activity by id. */
+  function find(id, custom=[]) {
+    return library.find(item=>item.id===id) || custom.find(item=>item.id===id);
+  }
+  /** A schedule row copies display fields so a later library change cannot rewrite today's view. */
+  const rowFor = (item,completed=false) => ({id:item.id,label:item.label,emoji:item.emoji,steps:item.steps,
+    completed,...(item.practice?{practice:item.practice}:{})});
+  const initial = () => starterIds.map(id=>rowFor(find(id)));
 
   /** Removed items retain completion for this day. Re-adding appends the same row. */
-  function includeActivity(rows,removed,id,include) {
-    const choice=choices.find(entry=>entry[0]===id);
-    if (!choice || typeof include!=="boolean") throw Error("Invalid activity selection");
+  function includeActivity(rows,removed,id,include,custom=[]) {
+    const item=find(id,custom);
+    if (!item || typeof include!=="boolean") throw Error("Invalid activity selection");
     const row=rows.find(entry=>entry.id===id);
     if (!!row===include) return {rows,removed};
     if (!include) return {rows:rows.filter(entry=>entry!==row),removed:[...removed,row]};
-    const restored=removed.find(entry=>entry.id===id) || {id,label:choice[1],completed:false};
+    const restored=removed.find(entry=>entry.id===id) || rowFor(item);
     return {rows:[...rows,restored],removed:removed.filter(entry=>entry.id!==id)};
   }
-
-  const initial = () => catalog.map(([id,label]) => ({id,label,completed:false}));
 
   /** Keep stable IDs and allow deferral without marking a task complete. */
   function change(rows,id,command) {
@@ -66,6 +149,82 @@
     };
   }
 
+  /** Reorder by stable identity without rewriting activity records. */
+  function moveActivity(rows,id,step) {
+    const index=rows.findIndex(row=>row.id===id);
+    if(step!==1 && step!==-1) throw Error("Invalid move");
+    const target=index+step;
+    if(index<0 || target<0 || target>=rows.length) return rows;
+    const next=rows.slice();
+    [next[target],next[index]]=[next[index],next[target]];
+    return next;
+  }
+
+  /** Clamp a step position; returning the step keeps the renderer free of index arithmetic. */
+  function stepAt(row,index) {
+    const total=row.steps.length;
+    const i=Math.min(Math.max(Math.trunc(Number(index)) || 0,0),total-1);
+    return {index:i,total,step:row.steps[i],first:i===0,last:i===total-1};
+  }
+
+  const cleanText = value => typeof value==="string" ? value.replace(/\s+/g," ").trim() : "";
+  /** Validate a person-made activity. Pictures come from the closed set; text is length-limited. */
+  function checkActivity(label,emoji,steps) {
+    const name=cleanText(label);
+    if(!name || name.length>MAX_TEXT) throw Error("Give the activity a short name.");
+    if(!pictureSet.has(emoji)) throw Error("Choose a picture for the activity.");
+    if(!Array.isArray(steps) || !steps.length || steps.length>MAX_STEPS) throw Error("Add between 1 and "+MAX_STEPS+" steps.");
+    const clean=steps.map(step=>{
+      const text=cleanText(step?.label);
+      if(!text || text.length>MAX_TEXT || !pictureSet.has(step?.emoji)) throw Error("Each step needs a short name and a picture.");
+      return Object.freeze({label:text,emoji:step.emoji});
+    });
+    return {label:name,emoji,steps:Object.freeze(clean)};
+  }
+  /** Create a person-made activity with the next free custom id. */
+  function makeCustom(label,emoji,steps,custom=[]) {
+    if(custom.length>=MAX_CUSTOM) throw Error("Remove one of your own activities first.");
+    const next=1+Math.max(0,...custom.map(item=>Number(/^custom-(\d+)$/.exec(item.id)?.[1] || 0)));
+    return Object.freeze({id:"custom-"+next,group:"mine",summary:"My own activity.",...checkActivity(label,emoji,steps)});
+  }
+
+  /** Local calendar day; done marks only carry over within the same day. */
+  function dateKey(date) {
+    const pad=n=>String(n).padStart(2,"0");
+    return date.getFullYear()+"-"+pad(date.getMonth()+1)+"-"+pad(date.getDate());
+  }
+  const views=["full","pair","focus"];
+  /** Only ids, done marks, the view and person-made activities cross the storage boundary. */
+  function savePlan(day,date) {
+    return JSON.stringify({version:2,date:dateKey(date),view:day.view,
+      rows:day.rows.map(row=>[row.id,!!row.completed]),
+      custom:(day.custom||[]).map(item=>({id:item.id,label:item.label,emoji:item.emoji,steps:item.steps.map(step=>[step.label,step.emoji])}))});
+  }
+  /** Never throws: unreadable data falls back to the starter day with a warning; bad entries are dropped. */
+  function restorePlan(raw,date) {
+    const fresh=warning=>({rows:initial(),removed:[],view:"full",custom:[],...(warning?{warning}:{})});
+    let data;
+    try { data=JSON.parse(raw); } catch { return fresh("Could not read the saved day. Showing the starter day."); }
+    if(!data || data.version!==2 || !Array.isArray(data.rows)) return fresh("Could not read the saved day. Showing the starter day.");
+    const custom=[];
+    for(const item of Array.isArray(data.custom)?data.custom.slice(0,MAX_CUSTOM):[]) {
+      if(!/^custom-\d+$/.test(item?.id) || custom.some(other=>other.id===item.id) || !Array.isArray(item.steps)) continue;
+      try {
+        const checked=checkActivity(item.label,item.emoji,item.steps.map(step=>Array.isArray(step)?{label:step[0],emoji:step[1]}:null));
+        custom.push(Object.freeze({id:item.id,group:"mine",summary:"My own activity.",...checked}));
+      } catch { /* drop invalid person-made activities */ }
+    }
+    const sameDay=data.date===dateKey(date);
+    const rows=[];
+    for(const entry of data.rows) {
+      if(!Array.isArray(entry)) continue;
+      const item=find(entry[0],custom);
+      if(!item || rows.some(row=>row.id===item.id)) continue;
+      rows.push(rowFor(item,sameDay && entry[1]===true));
+    }
+    return {rows,removed:[],view:views.includes(data.view)?data.view:"full",custom};
+  }
+
   // AccessFlow reporting-basics v1. Fixed authored content only.
   const sampleModule = {
     id: "reporting-basics", version: 1, title: "Member reporting basics",
@@ -96,33 +255,9 @@
     if (!Number.isInteger(source) || !Number.isInteger(example) || !examples[source]?.[example]) throw Error("Choose a practice example.");
     return Object.freeze({source:sources[source],text:examples[source][example],recordedAt:time.toISOString()});
   }
-  /** Reorder by stable identity without rewriting activity records. */
-  function moveActivity(rows,id,step) {
-    const index=rows.findIndex(row=>row.id===id);
-    if(step!==1 && step!==-1) throw Error("Invalid move");
-    const target=index+step;
-    if(index<0 || target<0 || target>=rows.length) return rows;
-    const next=rows.slice();
-    [next[target],next[index]]=[next[index],next[target]];
-    return next;
-  }
-  /** Only known activity IDs and a display preference may cross the storage boundary. */
-  function restorePlan(raw) {
-    const {ids,view}=JSON.parse(raw);
-    if(!Array.isArray(ids) || ids.length>choices.length || new Set(ids).size!==ids.length ||
-       !["full","pair","focus"].includes(view)) throw Error("Invalid schedule");
-    const rows=ids.map(id=>{
-      const choice=choices.find(entry=>entry[0]===id);
-      if(!choice) throw Error("Unknown activity");
-      return {id,label:choice[1],completed:false};
-    });
-    return {rows,removed:[],view};
-  }
-  function savePlan(rows,view) {
-    return JSON.stringify({ids:rows.map(row=>row.id),view});
-  }
 
-  const api = {restorePlan,savePlan,moveActivity,catalog,games,choices,includeActivity,initial,change,getFirstThenActivities,sampleModule,grade,sources,examples,record};
+  const api = {catalog,games,choices,practiceTargets,groups,library,starterIds,pictures,find,initial,includeActivity,change,
+    getFirstThenActivities,moveActivity,stepAt,makeCustom,dateKey,savePlan,restorePlan,sampleModule,grade,sources,examples,record};
   if (typeof module !== "undefined") module.exports = api;
   else globalThis.dayKit = api;
 })();

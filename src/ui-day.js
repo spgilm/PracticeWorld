@@ -1,93 +1,439 @@
-/** Home tools share the current tab's demo day. Only schedule templates can be saved here. */
+/** My day: AccessFlow's visual schedule — Now/Next, First/Then and one-step-at-a-time picture steps.
+ * Owns the per-profile day, its browser storage and all schedule rendering. The shared `open` dialog
+ * helper and Staff practice are also used by lessons, shared AAC and Quiet space. */
 const dayWorkspace = (() => {
   "use strict";
   const kit = globalThis.dayKit;
   const profiles=["Sun","Moon","Star"];
   const days=new Map();
-  let active=profiles[0];
-  const storageKey=()=> "practiceworld.schedule.v1."+active;
-  const fresh=()=>({rows:kit.initial(),removed:[],view:"full"});
+  const openGroups=new Set();
+  let active=profiles[0], editing=false, stepping=null, storageNote="";
+  const NO_STORAGE="Browser storage is unavailable here. Changes last until you close this page.";
+  const storageKey=()=>"practiceworld.myday.v2."+active;
+  const starter=()=>({rows:kit.initial(),removed:[],view:"full",custom:[]});
+
+  /** Load the active profile once per page visit; unreadable data falls back to the starter day. */
   function currentDay() {
     if(!days.has(active)) {
-      let day=fresh();
+      let day=starter();
       try {
         const raw=localStorage.getItem(storageKey());
-        if(raw!==null) day=kit.restorePlan(raw);
-      } catch {
-        day.warning="Could not load this schedule. Using the starter activities.";
-      }
+        if(raw!==null) day=kit.restorePlan(raw,new Date());
+      } catch { storageNote=NO_STORAGE; }
       days.set(active,day);
     }
     return days.get(active);
   }
+  /** Save after every change. Only ids, done marks, the view and person-made activities are stored. */
+  function persist() {
+    try { localStorage.setItem(storageKey(),kit.savePlan(currentDay(),new Date())); storageNote=""; }
+    catch { storageNote=NO_STORAGE; }
+  }
+  function update(rows) { currentDay().rows=rows; persist(); }
+  const nextUp=()=>kit.getFirstThenActivities(currentDay().rows,{nextIncomplete:true}).first;
+  const say=text=>globalThis.practiceAudio?.readText(text);
+  const cardFor=id=>[...document.querySelectorAll(".vs-card")].find(card=>card.dataset.activity===id);
 
-  /** A profile separates practice schedules and temporary AAC boards. No account or personal information. */
-  function scheduleSettings(redraw) {
-    const panel=el("details",undefined,"day-picker schedule-settings");
-    const summary=el("summary");
-    const label=el("label","Schedule profile","note-field");
+  /** Emoji pictures are decorative: every control also carries its words. */
+  function picture(emoji,cls="") {
+    const span=el("span",emoji,("vs-pic "+cls).trim());
+    span.setAttribute("aria-hidden","true");
+    return span;
+  }
+  function pictureButton(label,emoji,fn,cls) {
+    const b=button(label,fn,cls);
+    b.replaceChildren(picture(emoji),el("span",label));
+    return b;
+  }
+
+  /** Help, Talk and Calm are always one press away from Now and from every step. */
+  function supportButtons() {
+    const row=el("div",undefined,"vs-support");
+    row.setAttribute("role","group");
+    row.setAttribute("aria-label","Get support");
+    row.append(
+      pictureButton("Help","🛟",showHelp,"vs-support-button tone-sun"),
+      pictureButton("Talk","💬",()=>document.getElementById("shared-aac-toggle")?.click(),"vs-support-button tone-sky"),
+      pictureButton("Calm","🌿",()=>openQuietSpace(),"vs-support-button tone-mint"));
+    return row;
+  }
+
+  /** Home screen summary: the first unfinished activity, what comes next, and support. */
+  function nowCard() {
+    const {first,then,allDone}=kit.getFirstThenActivities(currentDay().rows,{nextIncomplete:true});
+    const card=el("section",undefined,"vs-now");
+    card.setAttribute("aria-label","Now and next");
+    card.append(el("p","Now","vs-badge"));
+    if(first) {
+      const main=button("Show steps for "+first.label,()=>openSteps(first.id),"vs-now-main");
+      const text=el("span",undefined,"vs-now-text");
+      text.append(el("strong",first.label),el("span","Show steps","vs-hint"));
+      main.replaceChildren(picture(first.emoji,"vs-pic-xl"),text);
+      main.setAttribute("aria-label","Show steps for "+first.label);
+      card.append(main);
+    } else {
+      card.append(el("p",allDone?"All done for today.":"Nothing planned yet.","vs-empty"));
+    }
+    card.append(supportButtons());
+    if(first) {
+      const next=el("p",undefined,"vs-next");
+      next.append(el("span","Next","vs-badge vs-badge-small"));
+      if(then) next.append(picture(then.emoji),el("span",then.label,"vs-next-label"));
+      else next.append(el("span","Nothing else after this.","vs-next-label"));
+      card.append(next);
+    }
+    card.append(button("See my whole day",openMyDay,"vs-open"));
+    // Spoken scanning reaches Now first, then the main play choices, then support and the full day.
+    for(const control of card.querySelectorAll("button:not(.vs-now-main)")) control.dataset.secondaryScan="true";
+    return card;
+  }
+
+  function openMyDay() { stepping=null; editing=false; mode="my-day"; render(); focusTitle(); }
+  function openSteps(id) { stepping={id,index:0,finished:false,all:false}; mode="my-day"; render(); focusTitle(); }
+
+  /** Full My day page: views, activity cards and, while changing the day, the editing tools. */
+  function renderMyDay() {
+    if(stepping) return renderSteps();
+    const day=currentDay();
+    const p=panel("My day");
+    p.classList.add("vs-page");
+    const note=day.warning || storageNote;
+    if(note) p.append(el("p",note,"vs-warning"));
+    const list=el("div",undefined,"vs-list");
+    const views=pageChoices("Schedule view",[["full","Schedule"],["pair","First / Then"],["focus","One at a time"]],day.view,key=>{
+      if(day.view!==key) { day.view=key; persist(); }
+      drawList(list);
+    });
+    views.classList.add("vs-views");
+    const edit=button("Change my day",()=>{
+      editing=!editing;
+      renderMyDay();
+      document.querySelector(".vs-edit-toggle").focus();
+      announce(editing?"Changing my day. Add, remove or move activities.":"Finished changing my day.");
+    },"vs-edit-toggle");
+    edit.setAttribute("aria-pressed",String(editing));
+    p.append(views,list,edit);
+    if(editing) p.append(editTools());
+  }
+
+  function drawList(list) {
+    const {rows,view}=currentDay();
+    list.replaceChildren();
+    if(!rows.length) { list.append(el("p","Nothing planned yet. Choose Change my day to add activities.","vs-empty")); return; }
+    const focus=view==="focus";
+    const {first,then,allDone}=kit.getFirstThenActivities(rows,{nextIncomplete:focus});
+    if(view!=="full" && !editing) {
+      if(allDone) { list.append(el("p","All done for today. Choose Schedule to undo anything.","vs-empty")); return; }
+      list.append(activityCard(first,focus?"Now":"First"));
+      if(then) list.append(activityCard(then,focus?"Next":"Then"));
+      return;
+    }
+    for(const row of rows) list.append(activityCard(row,""));
+  }
+
+  function activityCard(row,prefix) {
+    const day=currentDay();
+    const card=el("article",undefined,"vs-card"+(row.completed?" is-done":"")+(prefix==="Next"||prefix==="Then"?" is-next":""));
+    card.dataset.activity=row.id;
+    const titleId="vs-title-"+row.id;
+    const heading=el("h3");
+    heading.id=titleId;
+    if(prefix) heading.append(el("span",prefix,"vs-badge vs-badge-small"),document.createTextNode(" "));
+    heading.append(document.createTextNode(row.label));
+    const text=el("div",undefined,"vs-card-text");
+    text.append(heading,el("p",row.completed?"Done":row.steps.length+" steps","vs-meta"));
+    const head=el("div",undefined,"vs-card-head");
+    head.append(picture(row.emoji,"vs-pic-lg"),text);
+    const actions=el("div",undefined,"vs-actions");
+    const describe=b=>{ b.setAttribute("aria-describedby",titleId); return b; };
+    actions.append(describe(button("Show steps",()=>openSteps(row.id),"vs-primary")),
+      describe(button(row.completed?"Undo":"Done",()=>act(row,"toggle"),"vs-done")));
+    if(!row.completed && row!==day.rows.at(-1)) actions.append(describe(button("Later",()=>act(row,"later"))));
+    if(row.practice) actions.append(describe(button("Practice this",()=>launchPractice(row.practice))));
+    card.append(head,actions);
+    if(editing) {
+      const tools=el("div",undefined,"vs-actions vs-edit-actions");
+      const index=day.rows.indexOf(row);
+      for(const [step,label] of [[-1,"Move up"],[1,"Move down"]]) {
+        const b=button(label,()=>move(row,step));
+        b.setAttribute("aria-label",label+" "+row.label);
+        b.dataset.step=String(step);
+        b.disabled=index+step<0 || index+step>=day.rows.length;
+        tools.append(b);
+      }
+      const remove=button("Remove",()=>removeActivity(row));
+      remove.setAttribute("aria-label","Remove "+row.label);
+      tools.append(remove);
+      card.append(tools);
+    }
+    return card;
+  }
+
+  /** Done/Undo and Later. Completion only ever changes here or at the end of the steps. */
+  function act(row,command) {
+    const day=currentDay();
+    update(kit.change(day.rows,row.id,command));
+    const updated=day.rows.find(item=>item.id===row.id);
+    renderMyDay();
+    const card=cardFor(row.id);
+    const target=(command==="toggle" && card?.querySelector(".vs-done")) || document.querySelector(".vs-list button");
+    (target || document.getElementById("screen-title")).focus();
+    const next=nextUp();
+    announce(row.label+(command==="later"?" moved to later.":updated.completed?" done."+(next?" Now: "+next.label+".":" All done for today."):" is not done yet."));
+  }
+  function move(row,step) {
+    const day=currentDay();
+    update(kit.moveActivity(day.rows,row.id,step));
+    renderMyDay();
+    const card=cardFor(row.id);
+    (card?.querySelector('[data-step="'+step+'"]:enabled') || card?.querySelector(".vs-edit-actions button:enabled"))?.focus();
+    announce(row.label+" is now "+(day.rows.findIndex(item=>item.id===row.id)+1)+" of "+day.rows.length+".");
+  }
+  function removeActivity(row) {
+    const day=currentDay();
+    Object.assign(day,kit.includeActivity(day.rows,day.removed,row.id,false,day.custom));
+    persist();
+    renderMyDay();
+    document.querySelector(".vs-edit-toggle").focus();
+    announce(row.label+" removed from My day. You can add it again below.");
+  }
+  function addActivity(id,group) {
+    const day=currentDay();
+    Object.assign(day,kit.includeActivity(day.rows,day.removed,id,true,day.custom));
+    persist();
+    openGroups.add(group);
+    renderMyDay();
+    document.querySelector('.vs-group[data-group="'+group+'"] summary')?.focus();
+    announce(kit.find(id,day.custom).label+" added to the end of My day.");
+  }
+  function deleteCustom(item) {
+    const day=currentDay();
+    day.rows=day.rows.filter(row=>row.id!==item.id);
+    day.removed=day.removed.filter(row=>row.id!==item.id);
+    day.custom=day.custom.filter(other=>other.id!==item.id);
+    persist();
+    renderMyDay();
+    document.querySelector(".vs-edit-toggle").focus();
+    announce(item.label+" deleted.");
+  }
+
+  function pictureSelect(text) {
+    const label=el("label",text,"vs-field");
+    const select=el("select");
+    for(const [emoji,name] of kit.pictures) {
+      const option=el("option",emoji+" "+name);
+      option.value=emoji;
+      select.append(option);
+    }
+    label.append(select);
+    return {label,select};
+  }
+
+  /** Editing tools: schedule profile, activity library by group, make my own and start fresh. */
+  function editTools() {
+    const day=currentDay();
+    const box=el("section",undefined,"vs-edit");
+    box.setAttribute("aria-label","Change my day tools");
+    const profile=el("label","Schedule for","vs-field");
     const select=el("select");
     for(const name of profiles) select.append(el("option",name));
     select.value=active;
-    label.append(select);
-    const feedback=el("p");
-    feedback.setAttribute("aria-live","polite");
-    const picker=el("div");
-    function refresh(){
-      picker.replaceChildren(activityPicker(redraw));
-      summary.textContent="Schedule profile · "+active;
-      feedback.textContent=currentDay().warning || "";
-    }
-    refresh();
     select.onchange=()=>{
       switchPracticeBoard(active,select.value);
       active=select.value;
-      refresh();
-      redraw();
-      if(!feedback.textContent) feedback.textContent=active+" schedule selected.";
+      renderMyDay();
+      document.querySelector(".vs-edit select")?.focus();
+      announce(active+" schedule selected.");
     };
-    const actions=el("div",undefined,"day-actions");
-    function persist(save) {
-      const day=currentDay();
-      try {
-        if(save) localStorage.setItem(storageKey(),kit.savePlan(day.rows,day.view));
-        else localStorage.removeItem(storageKey());
-        delete day.warning;
-        feedback.textContent=save?active+" schedule saved for next time.":"Saved "+active+" schedule deleted. Today's list stays open.";
-      } catch {
-        feedback.textContent="Storage unavailable. No saved changes. You can keep practicing.";
+    profile.append(select);
+    box.append(el("h3","Change my day"),profile,
+      el("p","Each schedule has its own activities and communication board. It is saved in this browser, and anyone using this browser can open it.","vs-note"),
+      el("h3","Add an activity"));
+    for(const [group,title] of [...kit.groups,["mine","My own activities"]]) {
+      const items=group==="mine"?day.custom:kit.library.filter(item=>item.group===group);
+      if(!items.length) continue;
+      const details=el("details",undefined,"vs-group");
+      details.dataset.group=group;
+      details.open=openGroups.has(group);
+      details.addEventListener("toggle",()=>details.open?openGroups.add(group):openGroups.delete(group));
+      details.append(el("summary",title+" · "+items.length));
+      const grid=el("div",undefined,"vs-library");
+      for(const item of items) {
+        const line=el("div",undefined,"vs-library-item");
+        const added=day.rows.some(row=>row.id===item.id);
+        const add=button(added?"Added":"Add",()=>addActivity(item.id,group));
+        add.setAttribute("aria-label",(added?"Added ":"Add ")+item.label);
+        add.disabled=added;
+        line.append(picture(item.emoji),el("span",item.label,"vs-library-label"),add);
+        if(group==="mine") {
+          const remove=button("Delete",()=>deleteCustom(item));
+          remove.setAttribute("aria-label","Delete "+item.label);
+          line.append(remove);
+        }
+        grid.append(line);
       }
+      details.append(grid);
+      box.append(details);
     }
-    actions.append(button("Save schedule",()=>persist(true)),button("Delete saved schedule",()=>persist(false)));
-    panel.append(summary,label,el("p","Switching also changes the communication board. Anyone using this browser can open saved schedules. Save the activity order and view only. Done marks clear on reload."),actions,feedback);
-    return {panel,picker,refresh};
+    box.append(makeForm());
+    const reset=button("Start fresh",()=>{ reset.hidden=true; confirm.hidden=false; confirm.querySelector("button").focus(); });
+    const confirm=el("div",undefined,"vs-confirm");
+    confirm.hidden=true;
+    confirm.setAttribute("role","group");
+    confirm.setAttribute("aria-label","Start fresh");
+    confirm.append(el("p","This deletes your own activities and goes back to the starter day.","vs-note"),
+      button("Yes, start fresh",()=>{
+        days.set(active,starter());
+        persist();
+        editing=false;
+        renderMyDay();
+        focusTitle();
+        announce("Starter day restored.");
+      },"vs-primary"),
+      button("Cancel",()=>{ confirm.hidden=true; reset.hidden=false; reset.focus(); }));
+    box.append(reset,confirm);
+    return box;
   }
 
-  /** One shared picker for the client and staff views. No game or note writes. */
-  function activityPicker(redraw) {
-    const day=currentDay();
-    const picker=el("details",undefined,"day-picker");
-    picker.append(el("summary","Choose activities"));
-    const options=el("div");
-    const feedback=el("p");
-    feedback.setAttribute("aria-live","polite");
-    for (const [id,label,kind] of kit.choices) {
-      const item=el("label");
-      const box=el("input");
-      box.type="checkbox";
-      box.checked=day.rows.some(row=>row.id===id);
-      box.onchange=()=>{
-        Object.assign(day,kit.includeActivity(day.rows,day.removed,id,box.checked));
-        redraw();
-        feedback.textContent=label+(box.checked?" added to My day.":" removed from My day.");
-      };
-      item.append(box,worldSticker(kind),el("span",label));
-      options.append(item);
+  /** Make my own: a short name, a picture and up to eight picture steps. */
+  function makeForm() {
+    const form=el("form",undefined,"vs-make");
+    form.setAttribute("aria-label","Make my own activity");
+    const name=el("input");
+    name.maxLength=40;
+    name.autocomplete="off";
+    const nameLabel=el("label","Activity name","vs-field");
+    nameLabel.append(name);
+    const art=pictureSelect("Activity picture");
+    const steps=el("ol",undefined,"vs-make-steps");
+    const more=button("Add another step",()=>addStep()?.focus());
+    function addStep() {
+      if(steps.children.length>=8) return null;
+      const n=steps.children.length+1;
+      const item=el("li");
+      const input=el("input");
+      input.maxLength=40;
+      input.autocomplete="off";
+      const label=el("label","Step "+n,"vs-field");
+      label.append(input);
+      item.append(label,pictureSelect("Step "+n+" picture").label);
+      steps.append(item);
+      more.disabled=steps.children.length>=8;
+      return input;
     }
-    picker.append(options,feedback);
-    return picker;
+    for(let i=0;i<3;i++) addStep();
+    const save=el("button","Save my activity","vs-primary");
+    save.type="submit";
+    const feedback=el("p",undefined,"vs-note");
+    feedback.setAttribute("role","status");
+    form.append(el("h3","Make my own activity"),nameLabel,art.label,steps,more,save,feedback);
+    form.addEventListener("submit",event=>{
+      event.preventDefault();
+      const day=currentDay();
+      const chosen=[...steps.children].map(item=>({label:item.querySelector("input").value,emoji:item.querySelector("select").value}))
+        .filter(step=>step.label.trim());
+      try {
+        const item=kit.makeCustom(name.value,art.select.value,chosen,day.custom);
+        day.custom=[...day.custom,item];
+        Object.assign(day,kit.includeActivity(day.rows,day.removed,item.id,true,day.custom));
+        persist();
+        openGroups.add("mine");
+        renderMyDay();
+        cardFor(item.id)?.querySelector("button")?.focus();
+        announce(item.label+" added to the end of My day.");
+      } catch(error) {
+        feedback.textContent=error.message;
+      }
+    });
+    return form;
   }
-  let attemptCount = 0, lastResult = null;
+
+  /** One step at a time with a large picture. Finishing the steps offers, but never forces, Done. */
+  function renderSteps() {
+    const day=currentDay();
+    const row=day.rows.find(item=>item.id===stepping.id);
+    if(!row) { stepping=null; return renderMyDay(); }
+    const at=kit.stepAt(row,stepping.index);
+    stepping.index=at.index;
+    const p=panel(row.label);
+    p.classList.add("vs-page","vs-steps");
+    const dots=el("div",undefined,"vs-dots");
+    dots.setAttribute("aria-hidden","true");
+    row.steps.forEach((_,i)=>dots.append(el("span",undefined,i<at.index?"is-past":i===at.index?"is-current":"")));
+    const stage=el("div",undefined,"vs-step-card");
+    stage.append(picture(at.step.emoji,"vs-pic-xxl"),el("p",at.step.label,"vs-step-label"));
+    const nav=el("div",undefined,"vs-actions vs-step-nav");
+    const back=button("Back",()=>go(-1));
+    back.disabled=at.first;
+    nav.append(back);
+    if(!at.last) nav.append(button("Next step",()=>go(1),"vs-primary"));
+    else if(!stepping.finished) nav.append(button("I finished the steps",()=>{
+      stepping.finished=true;
+      renderSteps();
+      document.querySelector(".vs-finish button").focus();
+    },"vs-primary"));
+    p.append(el("p","Step "+(at.index+1)+" of "+at.total,"vs-progress"),dots,stage,nav);
+    if(at.last && stepping.finished) {
+      const finish=el("div",undefined,"vs-finish");
+      finish.setAttribute("role","group");
+      finish.setAttribute("aria-label","Finish "+row.label);
+      if(row.completed) finish.append(el("p",row.label+" is already done.","vs-finish-question"),button("Back to My day",openMyDay,"vs-primary"));
+      else finish.append(el("p","Mark "+row.label+" done?","vs-finish-question"),
+        button("Yes, mark it done",()=>markDone(row),"vs-primary"),button("Not yet",openMyDay));
+      p.append(finish);
+    }
+    const all=button("See all steps",()=>{
+      stepping.all=!stepping.all;
+      renderSteps();
+      [...document.querySelectorAll(".vs-step-tools button")].find(b=>b.textContent.includes("See all steps"))?.focus();
+    });
+    all.setAttribute("aria-pressed",String(stepping.all));
+    const tools=el("div",undefined,"vs-actions vs-step-tools");
+    tools.append(button("Read aloud",()=>say(at.step.label)),all,button("Stop for now",openMyDay));
+    p.append(tools,supportButtons());
+    if(stepping.all) {
+      const list=el("ol",undefined,"vs-checklist");
+      list.setAttribute("aria-label","All steps");
+      row.steps.forEach((step,i)=>{
+        const item=el("li",undefined,i===at.index?"is-current":"");
+        item.append(picture(step.emoji),el("span",step.label));
+        if(i===at.index) item.setAttribute("aria-current","step");
+        list.append(item);
+      });
+      p.append(list);
+    }
+  }
+  function go(delta) {
+    stepping.index+=delta;
+    stepping.finished=false;
+    renderSteps();
+    (document.querySelector(".vs-step-nav .vs-primary") || document.querySelector(".vs-step-nav button:enabled"))?.focus();
+    announce(document.querySelector(".vs-progress").textContent+": "+document.querySelector(".vs-step-label").textContent);
+  }
+  function markDone(row) {
+    const day=currentDay();
+    if(!row.completed) update(kit.change(day.rows,row.id,"toggle"));
+    stepping=null;
+    renderMyDay();
+    focusTitle();
+    const next=nextUp();
+    announce(row.label+" done."+(next?" Now: "+next.label+".":" All done for today."));
+  }
+
+  /** A large, shareable help request. Nothing is saved or sent. */
+  function showHelp() {
+    const dialog=open("I need help");
+    const message=el("p","What help do I want?","vs-help-message");
+    message.setAttribute("role","status");
+    const options=el("div",undefined,"vs-help-options");
+    for(const [emoji,label,sentence] of [["👀","Show me how","Please show me how."],["☝️","Help with one step","Please help me with one step."],
+      ["🤝","Do it with me","Please do it with me."],["❓","I don't understand","I don't understand. Please explain it another way."],
+      ["⏸️","I need a break","I need a break."],["⚠️","Something is wrong","Something is wrong. Please come and help."]]) {
+      options.append(pictureButton(label,emoji,()=>{ message.textContent=sentence; say(sentence); },"vs-help-choice"));
+    }
+    dialog.append(el("p","Choose one. Show this to someone you trust or let it read aloud.","vs-note"),options,message,
+      button("Read aloud",()=>say(message.textContent)));
+  }
 
   /** Mount one native dialog per visit and release its contents on close. */
   function open(title) {
@@ -105,76 +451,11 @@ const dayWorkspace = (() => {
     return dialog;
   }
 
-  function showDay(launch) {
-    const dialog = open("My day");
-    const list = el("div");
-    const status = el("p");
-    status.setAttribute("role","status");
-    const views=el("div",undefined,"day-actions");
-    views.setAttribute("role","group");
-    views.setAttribute("aria-label","Schedule view");
-    const controls=new Map();
-    for(const [key,label] of [["full","Full schedule"],["pair","First / Then"],["focus","Daily focus"]]) {
-      const control=button(label,()=>{currentDay().view=key; draw();});
-      controls.set(key,control);
-      views.append(control);
-    }
-    const settings=scheduleSettings(draw);
-    dialog.append(views,button("Communication tools",()=>{
-      dialog.close();
-      document.getElementById("shared-aac-toggle").click();
-    }),settings.panel,settings.picker,status,list);
-    function draw() {
-      const day=currentDay();
-      const {rows,view}=day;
-      const focused=view!=="full";
-      const daily=view==="focus";
-      for(const [key,control] of controls) control.setAttribute("aria-pressed",String(key===view));
-      controls.get("full").textContent=focused?"Show full schedule":"Full schedule";
-      list.replaceChildren();
-      const {first,then,allDone}=kit.getFirstThenActivities(rows,{nextIncomplete:daily});
-      status.textContent=!rows.length?"Choose activities to start your day.":allDone?"All done. You can undo any activity in the full schedule.":daily?"Showing up to two unfinished activities.":"Choose any activity or come back later.";
-      for (const row of focused?[first,then].filter(Boolean):rows) {
-        const group=el("section",undefined,"day-row");
-        group.dataset.activity=row.id;
-        group.setAttribute("aria-label",row.label);
-        const prefix=daily?(row===first?"Now · ":"Next · "):focused?(row===first?"First · ":"Then · "):"";
-        group.append(el("h3",prefix+row.label+(row.completed?" · Done":"")));
-        const [, ,kind,tone]=kit.choices.find(([id])=>id===row.id);
-        const start=worldQuickTile("Open "+row.label,()=>{dialog.close();launch(row.id);},kind,tone,row.id);
-        const update=command=>{
-          day.rows=kit.change(rows,row.id,command);
-          draw();
-          // Keep the user at the updated activity, or the new First when it advances.
-          const item=[...list.children].find(node=>node.dataset.activity===row.id);
-          const target=command==="toggle" && item ? item.querySelector(".day-actions button") :
-            (command==="later" ? list.firstElementChild : item || list.firstElementChild)?.querySelector("button");
-          (target || controls.get("full")).focus();
-          status.textContent=row.label+(command==="later"?" moved to the end.":row.completed?" reopened.":" marked done.")+
-            (day.rows.every(item=>item.completed)?" All done.":"");
-        };
-        const actions=el("div",undefined,"day-actions");
-        actions.append(button(row.completed?"Undo":"Done",()=>update("toggle")));
-        if(!row.completed && row!==rows.at(-1)) actions.append(button("Later",()=>update("later")));
-        for (const action of actions.children) action.setAttribute("aria-describedby","day-"+row.id);
-        group.querySelector("h3").id="day-"+row.id;
-        group.append(start,actions);
-        list.append(group);
-      }
-    }
-    draw();
-    dialog.append(button("Reset practice day",()=>{
-      days.set(active,fresh());
-      settings.refresh();
-      draw();
-      controls.get("full").focus();
-      status.textContent="Practice day reset. Saved schedules are unchanged.";
-    }));
-  }
-
+  let attemptCount = 0, lastResult = null;
+  /** Fictional documentation and training practice. Schedules are changed on the My day page. */
   function showStaff() {
     const dialog=open("Staff practice");
-    dialog.append(el("p","Fictional examples only. Anyone using this tab can open this practice area. Quiz results clear on reload. Notes clear when you close it."));
+    dialog.append(el("p","Fictional examples only. Anyone using this tab can open this practice area. Quiz results clear on reload. Notes clear when you close it. To change a person's schedule, open My day and choose Change my day."));
     const module=kit.sampleModule;
     const result=el("p");
     result.setAttribute("role","status");
@@ -235,46 +516,14 @@ const dayWorkspace = (() => {
       const note=kit.record(source.selectedIndex,Number(events.querySelector(":checked").value),new Date());
       history.prepend(el("li",note.source+" · "+note.text+" Recorded "+new Date(note.recordedAt).toLocaleTimeString()));
     }),history,button("Clear practice notes",()=>history.replaceChildren()));
-    const plan=el("section");
-    const sequence=el("ol");
-    const position=el("p");
-    position.setAttribute("role","status");
-    plan.append(el("h3","Arrange My day"),el("p","Move activities up or down. Completion stays unchanged."),position,sequence);
-    function arrange() {
-      const day=currentDay();
-      const {rows}=day;
-      position.textContent=rows.length?"":"Choose activities to start the schedule.";
-      sequence.replaceChildren();
-      rows.forEach((row,index)=>{
-        const line=el("li");
-        const actions=el("div",undefined,"day-actions");
-        for(const [step,label] of [[-1,"Move up"],[1,"Move down"]]) {
-          const target=index+step;
-          const move=button(label,()=>{
-            day.rows=kit.moveActivity(rows,row.id,step);
-            arrange();
-            const line=sequence.children[target];
-            const next=line.querySelector('[data-step="'+step+'"]:enabled') || line.querySelector("button:enabled");
-            next.focus();
-            position.textContent=row.label+" is now "+(target+1)+" of "+rows.length+".";
-          });
-          move.dataset.step=String(step);
-          move.setAttribute("aria-label",label+" "+row.label);
-          move.disabled=target<0 || target>=rows.length;
-          actions.append(move);
-        }
-        line.append(el("span",row.label),actions);
-        sequence.append(line);
-      });
-    }
-    const settings=scheduleSettings(arrange);
-    sequence.before(settings.panel,settings.picker);
-    arrange();
-    const pages={notes,quiz,plan};
-    const bar=pageChoices("Staff tools",[["notes","Documentation"],["quiz","Training"],["plan","Schedule"]],"notes",key=>{
+    const pages={notes,quiz};
+    const bar=pageChoices("Staff tools",[["notes","Documentation"],["quiz","Training"]],"notes",key=>{
       for(const [id,node] of Object.entries(pages)) node.hidden=id!==key;
     });
-    dialog.append(bar,notes,quiz,plan);
+    dialog.append(bar,notes,quiz);
   }
-  return {open,showDay,showStaff,profile:()=>active};
+  return {open,showStaff,showHelp,nowCard,openMyDay,openSteps,render:renderMyDay,profile:()=>active};
 })();
+
+/** Shell dispatch target for mode "my-day". */
+function renderMyDay(){ dayWorkspace.render(); }

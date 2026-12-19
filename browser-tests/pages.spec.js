@@ -17,20 +17,20 @@ for(const width of [360,768,1280]) test("fresh dashboard switches activity pages
     expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
   }
 });
-test("staff can reorder the client's day without marking it done",async({page})=>{
+test("a support person can reorder the day without marking it done",async({page})=>{
   await page.goto(url);
-  await press(page,"Staff");
-  await press(page,"Staff practice");
-  const dialog=page.getByRole("dialog");
-  await press(dialog,"Schedule");
-  await press(dialog,"Move up Talk with Morgan");
-  await press(dialog,"Close Staff practice");
-  await press(page,"Home");
   await press(page,"My day");
-  await press(dialog,"First / Then");
-  await expect(dialog.getByRole("heading",{name:"First · Talk with Morgan"})).toBeVisible();
+  await press(page,"Change my day");
+  await press(page,"Move up Breakfast");
+  await expect(control(page,"Move down Breakfast")).toBeFocused();
+  await press(page,"Change my day");
+  await press(page,"First / Then");
+  const first=page.locator(".vs-card").first();
+  await expect(first).toHaveAttribute("data-activity","breakfast");
+  await expect(first.getByRole("heading")).toHaveText("First Breakfast");
+  await expect(control(first,"Done")).toBeVisible();
 });
-for(const [entry,exit] of [["My day","Close My day"],["Staff practice","Close Staff practice"],["Audio settings","Close"],["Play preferences","Close preferences"],["Open communication tools","Close communication tools"]]){
+for(const [entry,exit] of [["Staff practice","Close Staff practice"],["Audio settings","Close"],["Play preferences","Close preferences"],["Open communication tools","Close communication tools"]]){
   test(entry+" supports backdrop, X and Escape with focus return",async({page})=>{
     await page.goto(url);
     if(entry==="Staff practice")await press(page,"Staff");
@@ -101,7 +101,7 @@ for(const width of [320,390,768,1280]) test("page labels center and scale at "+w
   enlarged.forEach((size,index)=>expect(size).toBeGreaterThan(normal[index]));
   await press(bar,"Staff");
   await press(page,"Staff practice");
-  await checkPageLabels(page.getByRole("group",{name:"Staff tools"}),3);
+  await checkPageLabels(page.getByRole("group",{name:"Staff tools"}),2);
   const dialog=page.getByRole("dialog");
   expect(await dialog.evaluate(d=>d.scrollWidth<=d.clientWidth+1)).toBe(true);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
@@ -120,13 +120,13 @@ test("keyboard page exploration leaves the selected page unchanged until activat
   await page.keyboard.press("Home");
   await page.keyboard.press("Space");
   await press(page,"My day");
-  const dialog=page.getByRole("dialog");
-  const done=control(dialog,"Done").first();
-  await expect(done).toHaveAccessibleDescription("Visit the café");
+  const card=page.locator('.vs-card[data-activity="get-dressed"]');
+  const done=control(card,"Done");
+  await expect(done).toHaveAccessibleDescription("Get dressed");
   await done.click();
-  await expect(control(dialog,"Undo")).toBeFocused();
+  await expect(control(card,"Undo")).toBeFocused();
   await page.keyboard.press("Enter");
-  await expect(control(dialog,"Done").first()).toBeFocused();
+  await expect(control(card,"Done")).toBeFocused();
 });
 
 for(const width of [320,768,1280]) test("illustrated home cards reflow without cutting off labels at "+width,async({page})=>{
@@ -179,11 +179,24 @@ for(const [width,height,large] of [[320,640,true],[390,844,false],[844,390,false
    if(errors.length) issues.push([screen,errors]);
   }
   const dialog=page.getByRole("dialog");
-  for(const name of ["My day","Open communication tools","Play preferences","Audio settings","Quiet space"]){
+  for(const name of ["Open communication tools","Play preferences","Audio settings","Quiet space"]){
    await press(page,name);
    await inspect(name);
    await page.keyboard.press("Escape");
   }
+  await press(page,"My day");
+  await inspect("My day");
+  await press(page,"Change my day");
+  await page.locator(".vs-group summary").first().click();
+  await inspect("Change my day");
+  await press(page,"First / Then");
+  await page.locator(".vs-card .vs-primary").first().click();
+  await press(page,"See all steps");
+  await inspect("Steps");
+  await press(page,"Help");
+  await inspect("Help");
+  await page.keyboard.press("Escape");
+  await press(page,"Choose a scenario");
   for(const name of ["Places","Play","Skills","Staff","All activities","Home"]){
    await press(page,name);
    await inspect(name);
@@ -195,7 +208,7 @@ for(const [width,height,large] of [[320,640,true],[390,844,false],[844,390,false
    }
    if(name==="Staff"){
     await press(page,"Staff practice");
-    for(const tab of ["Documentation","Schedule","Training"]){
+    for(const tab of ["Documentation","Training"]){
       await press(dialog,tab);
       await inspect(tab);
     }

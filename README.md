@@ -5,6 +5,7 @@
 [Play PracticeWorld](https://practiceworld.onrender.com/) | [Start here: player guide](docs/USER_GUIDE.md) | [Documentation index](docs/README.md)
 
 ## What can I do?
+- Follow **My day**, the visual schedule carried over from AccessFlow: a big Now card with Next, picture steps one at a time, First / Then, and your own activities. It saves in this browser only.
 - Start playing: choose a simple activity, talk with Morgan, visit a café or go bowling.
 - Make a snack by stacking illustrated ingredients; plant, water and harvest a garden.
 - Shop with fictional money, pack purchased groceries from your cupboard and make a picnic.

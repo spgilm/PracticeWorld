@@ -2125,3 +2125,88 @@ body:not(.high-contrast-play) .world-panel :is(.activity-scene,.daily-scene,.imm
 }
 body:not(.high-contrast-play) .world-panel :is(.daily-art,.food-art,.furniture-art,.recreation-art) {filter:none}
 body:not(.high-contrast-play) .world-panel :is(.skill-card,.visual-mode,.kitchen-tile,.object-card):hover:not(:disabled) {outline:2px solid #15766a;outline-offset:1px}
+
+/* My day visual schedule (AccessFlow merge): Now/Next, picture cards and one step at a time. Large targets, no overflow at 320px. */
+.vs-pic {font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;font-size:1.6em;line-height:1;flex:none;display:inline-grid;place-items:center}
+.vs-pic-lg {font-size:2.6rem;width:4.2rem;height:4.2rem;border-radius:16px;background:#eef5f9}
+.vs-pic-xl {font-size:clamp(3.2rem,9vw,4.6rem);width:clamp(5.2rem,14vw,7rem);height:clamp(5.2rem,14vw,7rem);border-radius:22px;background:#ffffffcc}
+.vs-pic-xxl {font-size:clamp(5rem,22vw,8.5rem);line-height:1.1}
+.vs-badge {display:inline-block;margin:0 0 .5rem;padding:.2em .8em;border-radius:999px;background:#163b63;color:#fff;font-weight:800;font-size:1.05rem}
+.vs-badge-small {font-size:.8rem;padding:.15em .6em;margin:0;vertical-align:.15em}
+.vs-now {margin:0 0 18px;padding:clamp(12px,2.5vw,20px);border-radius:22px;background:linear-gradient(160deg,#e8f4ff,#f6f1ff);border:1px solid #c7d8ea;box-shadow:var(--lift);min-width:0}
+button.vs-now-main {display:flex;align-items:center;gap:clamp(12px,3vw,24px);width:100%;margin:0 0 12px;padding:clamp(10px,2.4vw,18px);background:#fff;color:var(--ink);border:2px solid #9cc0de;border-radius:20px;text-align:left}
+button.vs-now-main:hover {background:#f3f9ff}
+.vs-now-text {display:flex;flex-direction:column;gap:.25rem;min-width:0}
+.vs-now-text strong {font-size:clamp(1.45rem,4.6vw,2.2rem);line-height:1.15;overflow-wrap:anywhere}
+.vs-hint {font-weight:600;color:#245a8a}
+.vs-empty {font-size:1.2rem;font-weight:700;margin:.25rem 0 .75rem}
+.vs-support {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 12px}
+button.vs-support-button {display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.3rem;margin:0;min-height:72px;padding:.5em .25em;text-align:center;border-width:2px;color:var(--ink)}
+button.vs-support-button.tone-sun {background:#fff3cf;border-color:#d9b65a}
+button.vs-support-button.tone-sky {background:#e1f0ff;border-color:#8db7e0}
+button.vs-support-button.tone-mint {background:#dcf5e3;border-color:#87c79a}
+.vs-next {display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;margin:0 0 10px;padding:.6rem .8rem;border-radius:14px;background:#f2ecff;font-weight:700;min-width:0}
+.vs-next-label {overflow-wrap:anywhere;min-width:0}
+button.vs-open {width:100%;margin:0;text-align:center}
+.vs-page .vs-views {margin:0 0 14px}
+.vs-warning {padding:.6rem .8rem;border-radius:12px;background:#fff1d6;border:1px solid #d9a441;font-weight:600}
+.vs-list {display:grid;gap:12px;margin:0 0 14px}
+.vs-card {padding:12px;border-radius:18px;background:#fff;border:1px solid #c9d9e6;box-shadow:var(--lift);min-width:0;scroll-margin-block:1rem}
+.vs-card.is-done {background:#f1f6f3;border-color:#a9cdb6}
+.vs-card.is-done .vs-pic-lg {opacity:.6}
+.vs-card.is-done h3 {text-decoration:line-through;text-decoration-thickness:2px}
+.vs-card.is-next {background:#faf8ff}
+.vs-card-head {display:flex;align-items:center;gap:12px;min-width:0}
+.vs-card-text {min-width:0}
+.vs-card h3 {margin:0;font-size:clamp(1.15rem,3.6vw,1.4rem);overflow-wrap:anywhere}
+.vs-meta {margin:.15rem 0 0;color:var(--muted);font-weight:600}
+.vs-actions {display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+.vs-actions > button {flex:1 1 8.5rem;margin:0;text-align:center;justify-content:center}
+.vs-page button.vs-primary,.vs-page button.vs-done:not(:disabled) {background:#0d6a61;border-color:#0b5a52;color:#fff}
+.vs-page button.vs-primary:hover,.vs-page button.vs-done:not(:disabled):hover {background:#095149}
+.vs-card.is-done button.vs-done {background:#fff;color:var(--ink);border-color:#9bafd0}
+button.vs-edit-toggle {width:100%;margin:0 0 14px;text-align:center}
+.vs-edit {padding:14px;border-radius:18px;background:#f5f8fb;border:1px solid #cfdbe6;min-width:0}
+.vs-edit h3 {margin:.4rem 0 .6rem}
+.vs-field {display:grid;gap:.3rem;margin:0 0 .75rem;font-weight:700;min-width:0}
+.vs-field :is(input,select) {font:inherit;min-height:48px;padding:.4em .6em;border:2px solid #9bafd0;border-radius:12px;background:#fff;min-width:0;max-width:100%}
+.vs-note {color:var(--muted);font-weight:500}
+.vs-group {margin:0 0 8px;border:1px solid #cfdbe6;border-radius:14px;background:#fff}
+.vs-group summary {padding:.75rem .9rem;font-weight:800;cursor:pointer;min-height:48px;box-sizing:border-box}
+.vs-library {display:grid;gap:6px;padding:0 .6rem .6rem}
+.vs-library-item {display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;padding:.35rem .4rem;border-radius:12px;background:#f7fafc;min-width:0}
+.vs-library-label {flex:1 1 8rem;font-weight:700;min-width:0;overflow-wrap:anywhere}
+.vs-library-item button {margin:0;min-width:5.5rem;text-align:center}
+.vs-make {margin:14px 0;padding:12px;border-radius:14px;background:#fff;border:1px solid #cfdbe6}
+.vs-make-steps {padding-left:1.4rem;margin:0 0 .5rem}
+.vs-make-steps li {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));gap:.5rem;margin:0 0 .4rem}
+.vs-make > button {width:100%;margin:.35rem 0 0;text-align:center}
+.vs-confirm {display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.vs-confirm > button {flex:1 1 9rem;margin:0;text-align:center}
+.vs-edit > button {width:100%;margin:8px 0 0;text-align:center}
+.vs-progress {margin:0 0 .4rem;font-weight:800;font-size:1.15rem;color:#163b63}
+.vs-dots {display:flex;gap:6px;margin:0 0 12px}
+.vs-dots span {flex:1;height:8px;border-radius:999px;background:#d7e2ec}
+.vs-dots .is-past {background:#7fb8a8}
+.vs-dots .is-current {background:#0d6a61}
+.vs-step-card {display:grid;justify-items:center;gap:.5rem;padding:clamp(14px,4vw,28px);border-radius:24px;background:#fff;border:2px solid #b9d1e4;box-shadow:var(--lift);text-align:center}
+.vs-step-label {margin:0;font-size:clamp(1.5rem,5.5vw,2.3rem);font-weight:800;line-height:1.2;overflow-wrap:anywhere;color:var(--ink)}
+.vs-step-nav > button {min-height:60px;font-size:1.15rem}
+.vs-finish {margin:14px 0 0;padding:12px;border-radius:16px;background:#e4f5ec;border:2px solid #86c4a1;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.vs-finish-question {flex:1 1 100%;margin:0;font-size:1.25rem;font-weight:800}
+.vs-finish > button {flex:1 1 9rem;margin:0;text-align:center}
+.vs-steps .vs-support {margin-top:12px}
+.vs-checklist {display:grid;gap:6px;padding:0;margin:12px 0 0;list-style:none}
+.vs-checklist li {display:flex;align-items:center;gap:.6rem;padding:.45rem .6rem;border-radius:12px;background:#fff;border:1px solid #d6e2ec;font-weight:600;overflow-wrap:anywhere;min-width:0}
+.vs-checklist li.is-current {border:2px solid #0d6a61;background:#e7f6f2}
+.vs-help-options {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,9.5rem),1fr));gap:8px;margin:.5rem 0}
+button.vs-help-choice {display:flex;flex-direction:column;align-items:center;gap:.3rem;margin:0;text-align:center}
+.vs-help-message {font-size:clamp(1.3rem,5vw,1.8rem);font-weight:800;padding:.8rem;border-radius:14px;background:#fff6d8;border:2px solid #e0bd59;color:#3d2c00;overflow-wrap:anywhere}
+.high-contrast-play :is(.vs-now,.vs-card,.vs-step-card,.vs-edit,.vs-group,.vs-make,.vs-finish,.vs-next,.vs-help-message) {background:#fff;color:#000;border:2px solid #000;box-shadow:none}
+.high-contrast-play .vs-page button.vs-primary,.high-contrast-play .vs-page button.vs-done:not(:disabled) {background:#000;color:#fff;border-color:#000}
+.wide-controls .vs-actions > button {flex-basis:100%}
+@media (max-width:420px){
+ .vs-support {gap:6px}
+ .vs-pic-lg {width:3.4rem;height:3.4rem;font-size:2.1rem}
+ .vs-actions > button {flex-basis:calc(50% - 4px)}
+}

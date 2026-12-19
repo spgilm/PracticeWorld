@@ -32,6 +32,7 @@ test("pause lifecycle preserves mode-specific transition and cancellation order"
   c.mode="life"; c.pausePracticeSession(); assert.equal(c.life.paused,true);
   assert.deepEqual(events.splice(0),["life pause","stop","render","focus"]);
   c.mode="home"; c.pausePracticeSession(); assert.deepEqual(events.splice(0),["announce"]);
+  c.mode="my-day"; c.pausePracticeSession(); assert.deepEqual(events.splice(0),["stop","announce"]);
   c.mode="aac"; c.pausePracticeSession(); assert.equal(c.paused,true);
   assert.equal(c.response,"Of course. Take as much time as you need.");
   assert.deepEqual(events,["stop","render","focus"]);

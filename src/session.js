@@ -85,6 +85,7 @@ function pausePracticeSession(){
     case "daily": daily=Y.transition(daily,{type:"pause"});break;
     case "kitchen": kitchen=J.transition(kitchen,{type:"pause"});break;
     case "home": announce("Choose a scenario whenever you're ready.");return;
+    case "my-day": stopSpeech(); announce("My day has no timer. Take as much time as you need.");return;
     case "explore": exploration=X.pause(exploration);break;
     case "life": life=L.pause(life);stopSpeech();break;
     case "activity": activity=A.transition(activity,{type:"pause"});stopSpeech();break;

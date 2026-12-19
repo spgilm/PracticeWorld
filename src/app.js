@@ -125,20 +125,8 @@ function stopSpeech(){globalThis.practiceAudio?.stop();}
  */
 function home(){resetPracticeSession();const p=panel("Choose a practice experience");p.classList.add("world-home");p.append(worldWelcome());const exploreChoices=el("div",undefined,"grid visual-launcher"),staffChoices=el("div",undefined,"grid visual-launcher");for(const [role,label] of [["learner","Explore the student town"],["staff","Explore the staff residence"]]){const b=button(label,()=>{exploration=X.start(role,Math.floor(Math.random()*4294967296));roomGame=newAvatarRoom(role);mode="explore";render();focusTitle();},"primary visual-mode");b.prepend(V.art(role==="learner"?"town":"residence"));if(role==="learner"){const start=button("Start playing",startLearnerPlay,"primary visual-mode world-tile tone-lilac");start.replaceChildren(launchArt("play"),document.createTextNode("Start playing"));start.classList.add("guided-launch");const townArt=launchArt("town");townArt.classList.add("mode-art");b.replaceChildren(townArt,document.createTextNode(label));b.classList.add("world-tile","tone-sky");exploreChoices.classList.add("world-home-tiles");exploreChoices.append(start,b);}else staffChoices.append(b);}p.append(exploreChoices);
 const quick=el("div",undefined,"world-quick-grid");
-const prepare=()=>{exploration=X.start("learner",Math.floor(Math.random()*4294967296));roomGame=newAvatarRoom("learner");guidedReturn=false;};
-function launchDayActivity(id) {
-  if (!dayKit.choices.some(entry=>entry[0]===id)) return;
-  prepare();
-  if (["snack","shop","pet"].includes(id)) {
-    mode="learner-hub";
-    if (id==="snack") openCafePlay();
-    else openMarketPlay(id);
-    return;
-  }
-  if (id === "friend" || id === "cafe") openLearnerChat(id);
-  else { guidedReturn=true; openPersonal(id); }
-}
-const dayButton=button("My day",()=>dayWorkspace.showDay(launchDayActivity),"primary day-entry");
+const launchDayActivity=launchPractice;
+const dayButton=button("My day",()=>dayWorkspace.openMyDay(),"primary day-entry");
 dayButton.replaceChildren(launchArt("day"),document.createTextNode("My day"));
 p.append(dayButton);
 const studentLessons=button("Everyday lessons",()=>openLessons("student"),"primary day-entry");
@@ -163,6 +151,21 @@ const deletePractice=button("Delete saved practice",()=>{try{K.forget(localStora
   organizeHome(p, {quick,games,edit,exploreChoices,dayButton,staffEntry,studentLessons,staffLessons,foldAll});
   announce("");
 }
+/**
+ * Open a practice game by its stable launch id. Used by home tiles and My day "Practice this".
+ * @param {string} id One of dayKit.practiceTargets; unknown ids are ignored.
+ * @returns {void} Starts a fresh fictional town session for the game; never marks a schedule item done.
+ */
+function launchPractice(id){
+  if(!dayKit.practiceTargets.includes(id))return;
+  exploration=X.start("learner",Math.floor(Math.random()*4294967296));roomGame=newAvatarRoom("learner");guidedReturn=false;
+  const [kind,target]=id.split(":");
+  if(kind==="daily"){openDaily(target,false);return;}
+  if(kind==="kitchen"){kitchen=J.start(target);mode="kitchen";render();focusTitle();return;}
+  if(["snack","shop","pet"].includes(id)){mode="learner-hub";if(id==="snack")openCafePlay();else openMarketPlay(id);return;}
+  if(id==="friend"||id==="cafe")openLearnerChat(id);
+  else{guidedReturn=true;openPersonal(id);}
+}
 // Dispatch to feature renderers before shell-owned DSP/AAC screens.
 /**
  * Dispatch the current mode to its feature renderer.
@@ -170,6 +173,7 @@ const deletePractice=button("Delete saved practice",()=>{try{K.forget(localStora
  */
 function render(){
   // Feature screens own their renderers; dispatch does not reset session data.
+  if(mode==="my-day"){renderMyDay();return;}
   if(mode==="market-play"){renderMarketPlay();return;}
   if(mode==="cafe-play"){renderCafePlay();return;}
   if(mode==="avatar"){renderAvatarEditor();return;}
@@ -237,7 +241,10 @@ function organizeHome(panel, {quick,games,edit,exploreChoices,dayButton,staffEnt
   practice.replaceChildren(toolIcon("book"),el("strong","Practice real situations"),description);
   practice.dataset.secondaryScan="true";
   deck.before(practice);
-  const groups = new Map([[practice,"home"],[quick,"places"],[games,"play"],[deck,"home"],
+  // AccessFlow's visual schedule leads the home page: Now, Next and support before everything else.
+  const now=dayWorkspace.nowCard();
+  (panel.querySelector(".world-welcome") || practice).before(now);
+  const groups = new Map([[now,"home"],[practice,"home"],[quick,"places"],[games,"play"],[deck,"home"],
     [studentLessons,"skills"],[staffLessons,"staff"],[staffEntry,"staff"],[foldAll,"all"]]);
   const categories = {"staff-training":"staff","dsp-academy":"staff",adventures:"play",
     "hands-on":"play",workplace:"skills","life-skills":"skills",conversations:"places","communication-lab":"skills"};
