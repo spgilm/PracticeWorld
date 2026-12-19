@@ -32,7 +32,7 @@ test("staff can record a sourced example, take training and close without retain
   await press(staff,"Record practice note");
   await expect(staff.getByRole("list",{name:"Practice notes"}).locator("li")).toContainText("Direct staff observation");
   await press(staff,"Training");
-  for(const [i,j] of [1,2,0].entries())await staff.locator("fieldset").nth(i).getByRole("radio").nth(j).check();
+  for(const [i,j] of [1,2,0].entries())await staff.locator("form fieldset").nth(i).getByRole("radio").nth(j).check();
   await press(staff,"Check answers");
   await expect(staff.getByRole("status")).toContainText("3 of 3");
   await page.keyboard.press("Escape");
@@ -307,4 +307,19 @@ test("roomy, high contrast and one-column choices work at 320 pixels",async({pag
   await expect(dialog.locator(".lesson-warning")).toBeVisible();
   expect(await dialog.evaluate(d=>d.scrollWidth<=d.clientWidth+1)).toBe(true);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+});
+
+test("staff can read and record a wrapped event at phone width",async({page})=>{
+ await page.setViewportSize({width:320,height:640});
+ await page.goto(url);
+ await page.getByLabel("Larger text",{exact:true}).check();
+ await press(page,"Staff");
+ await press(page,"Staff practice");
+ const dialog=page.getByRole("dialog");
+ const events=dialog.getByRole("group",{name:"Practice event"});
+ await events.getByRole("radio",{name:"Alex asked for headphones."}).check();
+ await press(dialog,"Record practice note");
+ await expect(dialog.getByRole("list",{name:"Practice notes"})).toContainText("Alex asked for headphones.");
+ await dialog.getByLabel("Information source").selectOption({index:1});
+ await expect(events.getByRole("radio",{name:"Alex pointed to the break card."})).toBeChecked();
 });

@@ -210,7 +210,7 @@ const dayWorkspace = (() => {
     history.setAttribute("aria-live","polite");
     history.setAttribute("aria-label","Practice notes");
     notes.append(el("h3","Practice documentation"),el("p","Choose the source and the fictional event you want to record."));
-    const source=el("select"),example=el("select");
+    const source=el("select"),events=el("fieldset",undefined,"practice-events");
     function field(name,control) {
       const label=el("label",name,"note-field");
       label.append(control);
@@ -218,12 +218,21 @@ const dayWorkspace = (() => {
     }
     for(const name of kit.sources)source.append(el("option",name));
     function loadExamples(){
-      example.replaceChildren(...kit.examples[source.selectedIndex].map(name=>el("option",name)));
+      events.replaceChildren(el("legend","Practice event"));
+      kit.examples[source.selectedIndex].forEach((name,index)=>{
+        const row=el("label"),radio=el("input");
+        radio.type="radio";
+        radio.name="practice-event";
+        radio.value=String(index);
+        radio.checked=index===0;
+        row.append(radio,el("span",name));
+        events.append(row);
+      });
     }
     source.onchange=loadExamples;
     loadExamples();
-    notes.append(field("Information source",source),field("Practice event",example),button("Record practice note",()=>{
-      const note=kit.record(source.selectedIndex,example.selectedIndex,new Date());
+    notes.append(field("Information source",source),events,button("Record practice note",()=>{
+      const note=kit.record(source.selectedIndex,Number(events.querySelector(":checked").value),new Date());
       history.prepend(el("li",note.source+" · "+note.text+" Recorded "+new Date(note.recordedAt).toLocaleTimeString()));
     }),history,button("Clear practice notes",()=>history.replaceChildren()));
     const plan=el("section");
