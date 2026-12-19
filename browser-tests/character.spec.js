@@ -1,7 +1,7 @@
 const {test,expect}=require("@playwright/test");
 const url="http://127.0.0.1:8000/";
 test("repair command preserves unsent draft and offers AAC repair words",async({page})=>{
- await page.goto(url);await page.getByRole("button",{name:"Student life · workplace"}).click();
+ await page.goto(url);await page.getByRole("button",{name:"Life practice · workplace"}).click();
  await page.getByRole("button",{name:"Write a reply"}).click();
  await page.getByLabel("Your reply").fill("private unsent example");
  await page.getByRole("button",{name:"Correct a misunderstanding"}).click();
@@ -35,7 +35,7 @@ test("original portrait is decorative and slower replay preserves draft",async({
   window.SpeechSynthesisUtterance=class{constructor(text){this.text=text;}};
  });
  await page.goto(url);
- await page.getByRole("button",{name:"Student life · workplace"}).click();
+ await page.getByRole("button",{name:"Life practice · workplace"}).click();
  await expect(page.locator(".character-illustration")).toHaveAttribute("aria-hidden","true");
  await page.getByRole("button",{name:"Write a reply"}).click();
  await page.getByLabel("Your reply").fill("unsent private message");

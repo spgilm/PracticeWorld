@@ -1,0 +1,47 @@
+const {test,expect}=require("@playwright/test");
+test.use({storageState:{cookies:[],origins:[]}});
+const url="http://127.0.0.1:8000/";
+const press=(root,name)=>root.getByRole("button",{name,exact:true}).click();
+
+test("home pages use all-ages wording",async({page})=>{
+  await page.goto(url);
+  for(const name of ["Home","Places","Play","Skills","Staff","All activities"]){
+    await press(page,name);
+    expect(await page.locator("#screen").innerText()).not.toMatch(/\bstudents?\b/i);
+  }
+  await press(page,"Home");
+  await expect(page.getByRole("button",{name:"Explore the town",exact:true})).toBeVisible();
+});
+
+test("place cards and practice thumbnails show people of different ages",async({page})=>{
+  await page.goto(url);
+  await press(page,"Staff");
+  await page.getByText("Staff training — play as a support professional").click();
+  const residence=page.getByRole("button",{name:"Explore the staff residence",exact:true});
+  await expect(residence.locator(".scene-person")).toHaveCount(2);
+  await expect(residence.locator('.scene-person[data-age="older"]')).toHaveCount(1);
+  await expect(residence.locator('.scene-person [class*="avatar-mouth-open"]')).toHaveCount(0);
+  await press(page,"Home");
+  await press(page,"Practice real situations");
+  const dialog=page.getByRole("dialog",{name:"Practice real situations"});
+  await expect(dialog.locator(".lesson-entry .scene-person").first()).toBeVisible();
+});
+
+test("the avatar studio offers an age look, white hair, a cane and a communication device",async({page})=>{
+  await page.setViewportSize({width:320,height:900});
+  await page.goto(url);
+  await press(page,"Customize my avatar");
+  const preview=page.locator(".avatar-editor-preview svg[data-character=Player]");
+  await press(page,"Age look");
+  await press(page,"Older adult");
+  await expect(preview).toHaveAttribute("data-age","older");
+  await press(page,"Hair color");
+  await press(page,"White");
+  await expect(preview).toHaveAttribute("data-appearance-hair","white");
+  await press(page,"Accessory");
+  await press(page,"Walking cane");
+  await expect(preview).toHaveAttribute("data-accessory","cane");
+  await press(page,"Communication device");
+  await expect(preview).toHaveAttribute("data-accessory","device");
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+});

@@ -91,16 +91,16 @@ const rolePractice=(()=>{
       miss:end("The route remains unconfirmed. Pause in a safe place and use the agreed travel backup plan.")
     }),
     story("staff-photo","Photo boundaries","talk",{
-      start:scene("A coworker wants a group photo on a personal phone for a public post. One student turns away.",
+      start:scene("A coworker wants a group photo on a personal phone for a public post. One person turns away.",
         choice("Take it and check later","repair","A personal device now holds an image without confirmed permission."),
         choice("Pause the photo and check policy","ask","Participation in the event does not grant permission for publicity.")),
-      ask:scene("A publicity form exists. The student signals no.",
+      ask:scene("A publicity form exists. The person signals no.",
         choice("Offer a photo-free way to participate","safe","Respect a current refusal and keep the activity accessible."),
-        choice("Take the picture anyway","repair","The student's refusal was ignored.")),
+        choice("Take the picture anyway","repair","The person's refusal was ignored.")),
       repair:scene("The image is already on the phone. What next?",
         choice("Stop sharing and use the privacy incident process","report","Prompt reporting allows authorized staff to direct containment and handling."),
         choice("Forward it to the team for advice","spread","Forwarding increases exposure.")),
-      safe:end("The student stays in the activity without being photographed."),
+      safe:end("The person stays in the activity without being photographed."),
       report:end("Follow the privacy lead's instructions and record facts in the approved channel."),
       spread:end("More copies now exist. Stop distribution and promptly report the full scope through approved channels.")
     }),

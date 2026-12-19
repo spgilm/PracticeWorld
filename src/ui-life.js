@@ -7,7 +7,7 @@
 // Definitions only: app.js owns session state and startup.
 
 function renderLife(){
- const e=C.current(life),p=panel(life.role==="staff"?"Staff simulator":"Student life simulator");
+ const e=C.current(life),p=panel(life.role==="staff"?"Staff simulator":"Life practice");
  p.append(el("p","You: "+L.playerRole(e)+" · "+e.name+": "+e.relation,"player-role"),el("p",e.setting,"muted"));if(life.contextId)p.append(guidance("Your room position and activity are retained during this conversation."));if(exploration)p.append(button("Return to exploration",()=>{stopSpeech();if(life.turn>0)exploration=X.remember(exploration,life);life=null;tokens=[];typed="";mode="explore";render();focusTitle();}));
  const scene=el("div",undefined,"life-scene avatar-conversation");
  const replay=()=>practiceAudio.readAuthored(life.reply,{character:e.name,tone:characterKit.tone(life)});

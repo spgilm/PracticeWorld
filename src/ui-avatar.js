@@ -10,7 +10,7 @@ let avatarDraft=null,avatarCategory="skin",avatarOrigin="home",avatarPaused=fals
 let avatarUndo=[],avatarRedo=[],avatarPortrait=false;
 // Preview windows use the same drawing coordinates as characterIllustration.
 const avatarCategories=[
- ["skin","Skin tone"],["face","Face shape"],["eyes","Eye color"],["glasses","Glasses"],
+ ["age","Age look"],["skin","Skin tone"],["face","Face shape"],["eyes","Eye color"],["glasses","Glasses"],
  ["style","Hair style"],["hair","Hair color"],["facial","Facial hair"],["accessory","Accessory"],
  ["top","Top style"],["outfit","Clothing color"],["pants","Pants color"],["shoes","Shoes"]
 ];

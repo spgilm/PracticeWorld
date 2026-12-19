@@ -7,7 +7,7 @@
 // Definitions only: app.js owns session state and startup.
 
 function renderExplore(){
- const p=panel(exploration.role==="learner"?"Student town · Explore":"Staff residence · Explore"),here=X.current(exploration);
+ const p=panel(exploration.role==="learner"?"Town · Explore":"Staff residence · Explore"),here=X.current(exploration);
  p.append(el("p","You are at "+here.label+"."));
  if(exploration.paused){p.append(el("p","No response is required."),button("Resume exploration",()=>{exploration=X.resume(exploration);render();focusTitle();}),button("End practice",()=>{home();focusTitle();}));return;}
  p.append(guidance("Choose an adjacent place to move. You decide whether to approach anyone."));

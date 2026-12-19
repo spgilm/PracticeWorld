@@ -5,7 +5,7 @@ async function start(page){
  await page.setViewportSize({width:320,height:800});
  await page.goto("http://127.0.0.1:8000/");
  await click(page,"Practice real situations");
- return page.getByRole("dialog",{name:"Student practice"});
+ return page.getByRole("dialog",{name:"Practice real situations"});
 }
 
 test("practice with a friend, revisit a decision and clear history on exit",async({page})=>{

@@ -1,5 +1,5 @@
 const {test,expect}=require("@playwright/test");const url="http://127.0.0.1:8000/";
-async function start(page,staff=false){await page.goto(url);await page.getByRole("button",{name:staff?"Explore the staff residence":"Explore the student town"}).click();await page.getByRole("button",{name:"Play in game view"}).click();}
+async function start(page,staff=false){await page.goto(url);await page.getByRole("button",{name:staff?"Explore the staff residence":"Explore the town"}).click();await page.getByRole("button",{name:"Play in game view"}).click();}
 async function go(page,name){await page.getByRole("button",{name:"Go to "+name,exact:true}).click();}
 async function tapObject(page,name){await page.locator(".spatial-map").getByRole("button",{name:"Approach "+name,exact:true}).click();}
 test("direct visual grocery pick and place",async({page})=>{await start(page);await go(page,"Town square");await go(page,"Grocery store");await go(page,"Stockroom");await tapObject(page,"Stock cart");await page.getByRole("button",{name:"Scene: Pick up Apples",exact:true}).click();await expect(page.locator(".scene-inventory")).toContainText("Apples");await go(page,"Grocery store");await tapObject(page,"Produce shelf");await page.getByRole("button",{name:"Scene: Place Apples",exact:true}).click();await expect(page.locator(".scene-inventory")).toContainText("Nothing carried");});

@@ -30,10 +30,13 @@ const avatarPalettes = Object.freeze({
   Casey: ["#edc19e","#8c6749","#58916f","#344c50","sweep"],
   Riley: ["#b57c61","#332c39","#97638e","#38475d","cap"],
   Taylor:["#694332","#242430","#366c8b","#425276","coils"],
-  Jamie:["#bf8865","#423434","#993f53","#435671","bun"],
-  Robin:["#cf9062","#71635f","#4e6a73","#323851","long"],
-  Drew:["#f3cba7","#9a593a","#526184","#434875","fringe"],
-  Pat:["#90634b","#50403c","#2c736c","#314358","braids"],
+  Jamie:["#bf8865","#423434","#993f53","#435671","bun",{glasses:"round"}],
+  Robin:["#cf9062","#c9c5c0","#4e6a73","#323851","long",{age:"older",glasses:"square"}],
+  Drew:["#f3cba7","#e6e2dc","#526184","#434875","sweep",{age:"older",facial:"beard"}],
+  Pat:["#90634b","#8d8a8f","#2c736c","#314358","braids",{age:"older"}],
+  Rosa:["#c9946f","#d9d4ce","#7b4a6c","#3d4152","bun",{age:"older",glasses:"round"}],
+  Walt:["#e9c4a2","#ece9e4","#4a6b88","#4b4b55","sweep",{age:"older",facial:"mustache",glasses:"square"}],
+  Dana:["#7a4e38","#2a2422","#a35b3b","#34405a","coils",{accessory:"device"}],
   Player: ["#dca878","#47352b","#286c62","#344b5a","short"]
 });
 const outfitColors = Object.freeze({teal:"#286c62",blue:"#385a93",plum:"#85476d",gold:"#94601e"});
@@ -51,6 +54,8 @@ function characterIllustration(name, pose = "listening", outfit, draft) {
   const profile=key==="Player"?avatarKit.sanitize(draft||globalThis.practiceAvatarProfile):null;
   if(profile){trousers=avatarKit.color(profile,"pants");skin=avatarKit.color(profile,"skin");hair=avatarKit.color(profile,"hair");style=profile.style;}
   const eyes=profile?avatarKit.color(profile,"eyes"):"#302b28";
+  // Authored cast traits (age look, glasses, facial hair, aids) mirror the player's allowlisted choices.
+  const traits=profile?{age:profile.age,glasses:profile.glasses,facial:profile.facial,accessory:profile.accessory}:(avatarPalettes[key][5]||{});
   const shirt = key === "Player" && Object.hasOwn(outfitColors,profile?.outfit||outfit) ? outfitColors[profile?.outfit||outfit] : defaultShirt;
   const svg = document.createElementNS("http://www.w3.org/2000/svg","svg");
   svg.setAttribute("viewBox","0 0 240 680");
@@ -60,6 +65,7 @@ function characterIllustration(name, pose = "listening", outfit, draft) {
   if(profile){for(const [k,v] of Object.entries(profile))svg.dataset["appearance"+k[0].toUpperCase()+k.slice(1)]=v;}
   svg.dataset.pose = ["speaking","listening","thinking","waiting"].includes(pose) ? pose : "listening";
   svg.dataset.speaking = "false";
+  svg.dataset.age = traits.age || "adult";
   // All SVG markup is authored; only finite palette values enter attribute strings.
   const hairShapes = {
     waves:'<path d="M69 87Q48 43 76 28Q96 8 122 25Q148 8 168 32Q187 53 169 87L158 70Q142 72 124 49Q104 77 75 78Z"/>',
@@ -78,7 +84,7 @@ function characterIllustration(name, pose = "listening", outfit, draft) {
   };
   const top=profile?.top || ({Sam:"bomber",Morgan:"denim",Riley:"hoodie",Alex:"denim"})[key] || "tee";
   const shoes=profile ? avatarKit.color(profile,"shoes") : "#253448";
-  const accessory=profile?.accessory;
+  const accessory=traits.accessory;
   if(accessory && accessory!=="none")svg.dataset.accessory=accessory;
   // Draw paired limbs in local coordinates so the sleeve follows the speaking hand.
   function arm(right){
@@ -120,6 +126,8 @@ function characterIllustration(name, pose = "listening", outfit, draft) {
     <path fill="${skin}" d="M99 86H141L144 124Q121 156 96 124Z"/>
     <path fill="#48202d" opacity=".32" d="M99 95L141 100L143 121L107 135L97 125Z"/>
     ${accessory==="bag"?'<path d="M63 134L181 296" stroke="#182339" stroke-width="19"/><rect x="137" y="262" width="80" height="86" rx="16" fill="#9e5937"/><path d="M140 282H213" stroke="#f0bc76" stroke-width="4"/>':""}
+    ${accessory==="device"?'<path d="M100 126L90 222M140 126L150 222" stroke="#1c2b40" stroke-width="4" fill="none"/><rect x="80" y="214" width="80" height="62" rx="9" fill="#1f2d44"/><rect x="86" y="220" width="68" height="50" rx="5" fill="#e3f3f8"/><path fill="#f2b15d" d="M90 224h18v13H90z"/><path fill="#7cc7a4" d="M111 224h18v13h-18z"/><path fill="#89aee6" d="M132 224h18v13h-18z"/><path fill="#e88a8a" d="M90 240h18v13H90z"/><path fill="#c4a5e6" d="M111 240h18v13h-18z"/><path fill="#9fd3e0" d="M132 240h18v13h-18z"/><path d="M92 260h56" stroke="#5c6f86" stroke-width="5" stroke-linecap="round"/>':""}
+    ${accessory==="cane"?'<path d="M197 378Q206 358 224 368L214 652" fill="none" stroke="#5b3a29" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M211 640L217 654" stroke="#1d1d22" stroke-width="11" stroke-linecap="round"/>':""}
     ${accessory==="scarf"?'<path fill="#bb5735" d="M81 107Q120 135 159 107L169 140L135 163L154 251L117 260L107 163L71 142Z"/><path d="M82 131L112 150L161 124M117 242L151 234" stroke="#ffd6a2" stroke-width="6" fill="none"/>':""}`;
   const jaw={
     oval:"Q158 116 131 130Q120 135 109 130Q82 116 78 86",
@@ -147,13 +155,15 @@ function characterIllustration(name, pose = "listening", outfit, draft) {
     ${eye(false)}${eye(true)}
     <path d="M119 81L113 98L125 97Z" fill="#58212e" opacity=".24"/>
     <path d="M114 98Q119 101 124 98" fill="none" stroke="#411f23" stroke-width="1.5"/>
-    ${profile?.facial==="beard"?`<path d="M78 86Q91 119 107 111Q120 124 133 111Q149 119 162 86L156 114L135 133Q120 140 105 133L84 114Z" fill="${hair}"/>`:""}
-    ${profile?.facial==="mustache"?`<path fill="${hair}" d="M120 103Q107 99 99 111L120 106L141 111Q133 99 120 103"/>`:""}
+    ${traits.age==="older"?'<path d="M97 52Q120 46 143 52M100 59Q120 54 140 59M88 93Q96 97 104 94M136 94Q144 97 152 93M104 99Q99 108 104 117M136 99Q141 108 136 117" fill="none" stroke="#4a2730" stroke-width="1.6" opacity=".34" stroke-linecap="round"/>':""}
+    ${traits.age==="adult"?'<path d="M90 92Q98 95 105 93M135 93Q142 95 150 92" fill="none" stroke="#4a2730" stroke-width="1.3" opacity=".2" stroke-linecap="round"/>':""}
+    ${traits.facial==="beard"?`<path d="M78 86Q91 119 107 111Q120 124 133 111Q149 119 162 86L156 114L135 133Q120 140 105 133L84 114Z" fill="${hair}"/>`:""}
+    ${traits.facial==="mustache"?`<path fill="${hair}" d="M120 103Q107 99 99 111L120 106L141 111Q133 99 120 103"/>`:""}
     <path class="avatar-mouth-closed" d="M107 109Q119 118 134 108Q120 123 107 109" fill="#aa594c"/>
     <path class="avatar-mouth-closed" d="M107 109Q119 116 134 108" stroke="#401d27" stroke-width="2.3" stroke-linecap="round" fill="none"/>
     <ellipse class="avatar-mouth-open" cx="120" cy="112" rx="11" ry="6" fill="#52212a"/>
-    ${profile?.glasses!=="none" && profile ? `<g fill="none" stroke="#172337" stroke-width="3">
-     ${profile.glasses==="round"?'<circle cx="100" cy="82" r="15"/><circle cx="140" cy="82" r="15"/>':'<rect x="84" y="70" width="32" height="25" rx="5"/><rect x="124" y="70" width="32" height="25" rx="5"/>'}
+    ${traits.glasses && traits.glasses!=="none" ? `<g fill="none" stroke="#172337" stroke-width="3">
+     ${traits.glasses==="round"?'<circle cx="100" cy="82" r="15"/><circle cx="140" cy="82" r="15"/>':'<rect x="84" y="70" width="32" height="25" rx="5"/><rect x="124" y="70" width="32" height="25" rx="5"/>'}
      <path d="M115 81Q120 77 125 81M84 80L76 77M156 80L164 77"/></g>`:""}
     ${accessory==="hat"?'<path d="M66 55Q64 12 120 11Q176 12 174 55Z" fill="#213451"/><path d="M65 50Q120 42 189 57L181 63L65 57Z" fill="#425979"/>':""}
     ${accessory==="headphones"?'<path d="M64 88V62Q64 10 120 10Q176 10 176 62V88" fill="none" stroke="#233149" stroke-width="9"/><path d="M68 77V99M172 77V99" stroke="#22324c" stroke-width="21" stroke-linecap="round"/><path d="M63 77V99M177 77V99" stroke="#66c9c6" stroke-width="6" stroke-linecap="round"/>':""}
@@ -168,6 +178,31 @@ function characterIllustration(name, pose = "listening", outfit, draft) {
  * @param {string} setting Authored place or activity identifier.
  * @returns {SVGElement} Decorative landscape independent of gameplay state.
  */
+/**
+ * Draw a place with a few people in it, for cards, thumbnails and story scenes.
+ * People are flattened copies of the shared cast: decorative, silent and never animated.
+ * @param {string} setting Authored place identifier understood by placeArt.
+ * @param {string} cls Class for the outer SVG.
+ * @param {string[]} people Up to three authored cast names, drawn left to right.
+ * @returns {SVGElement} Decorative scene; aria-hidden like every place drawing.
+ */
+function sceneWithPeople(setting, cls, people = []) {
+  const svg = placeArt.draw(setting, cls);
+  const spots = [[262, 120], [372, 126], [482, 122]];
+  people.slice(0, 3).forEach((name, i) => {
+    const figure = characterIllustration(name, "listening");
+    const group = document.createElementNS("http://www.w3.org/2000/svg", "g");
+    group.setAttribute("transform", "translate(" + spots[i][0] + " " + spots[i][1] + ") scale(.34)");
+    group.setAttribute("class", "scene-person");
+    group.dataset.character = figure.dataset.character;
+    group.dataset.age = figure.dataset.age;
+    group.innerHTML = figure.innerHTML;
+    group.querySelectorAll(".avatar-mouth-open").forEach(node => node.remove());
+    svg.append(group);
+  });
+  return svg;
+}
+
 function characterBackdrop(setting) {
   return placeArt.draw(setting);
 }

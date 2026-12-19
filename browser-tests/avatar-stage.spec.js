@@ -11,7 +11,7 @@ async function mockSpeech(page){
 }
 test("full-size avatar can speak and stops moving on completion",async({page})=>{
  await mockSpeech(page);await page.goto(url);
- await page.getByRole("button",{name:"Student life · workplace"}).click();
+ await page.getByRole("button",{name:"Life practice · workplace"}).click();
  const avatar=page.locator(".avatar-stage-art .character-illustration");
  await expect(avatar).toBeVisible();
  expect((await avatar.boundingBox()).height).toBeGreaterThan(180);
@@ -24,7 +24,7 @@ test("full-size avatar can speak and stops moving on completion",async({page})=>
 });
 test("avatar cancellation and private draft are isolated",async({page})=>{
  await mockSpeech(page);await page.goto(url);
- await page.getByRole("button",{name:"Student life · community"}).click();
+ await page.getByRole("button",{name:"Life practice · community"}).click();
  await page.getByRole("button",{name:"Write a reply"}).click();
  await page.getByLabel("Your reply").fill("private draft");
  await page.getByRole("button",{name:/^Hear .+ speak$/}).click();
@@ -37,7 +37,7 @@ test("avatar cancellation and private draft are isolated",async({page})=>{
 });
 test("student town shows original full-body characters in overview and movement map",async({page})=>{
  await page.setViewportSize({width:390,height:844});await page.goto(url);
- await page.getByRole("button",{name:"Explore the student town"}).click();
+ await page.getByRole("button",{name:"Explore the town"}).click();
  await expect(page.locator(".avatar-location-preview .character-illustration")).toHaveCount(2);
  await page.getByRole("button",{name:"Play in game view"}).click();
  await expect(page.locator(".spatial-tile.avatar .character-illustration")).toBeVisible();

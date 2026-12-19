@@ -98,7 +98,7 @@ const studentSituations=(()=>{
  text:end("You clarified your message in writing."),
  meet:end("You made a plan to talk in a way you both agreed to.")});
 
- add("social","invite","Handle a declined invitation","After school · You want to play a game with Casey.",
+ add("social","invite","Handle a declined invitation","After class · You want to play a game with Casey.",
  "A person can say no without explaining. You can make another plan.","Would you like to play? It’s okay to say no.",
  {start:ask("How would you invite Casey?",
  ["Ask about one game","no","Casey says, “No thanks, I need some time alone.”"],

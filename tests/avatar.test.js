@@ -9,3 +9,12 @@ test("older saved appearances keep their original choices and gain new defaults"
  assert.deepEqual(profile,{...A.start(),skin:"deep",top:"bomber",style:"bun"});
  assert.equal(profile.face,"oval");assert.equal(A.color(profile,"shoes"),"#29364d");
 });
+
+test("age look defaults to adult and older adults can choose white hair and mobility or communication aids",()=>{
+  const s=A.start();
+  assert.equal(s.age,"adult");
+  assert.deepEqual(A.options.age.map(([id])=>id),["younger","adult","older"]);
+  assert.equal(A.color(A.update(s,"hair","white"),"hair"),"#e6e2dc");
+  for(const id of ["cane","device"]) assert.equal(A.update(s,"accessory",id).accessory,id);
+  assert.equal(A.sanitize({age:"ancient"}).age,"adult");
+});

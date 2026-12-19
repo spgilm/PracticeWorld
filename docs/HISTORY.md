@@ -19,3 +19,4 @@ This narrative is a summary, not a replacement for exact CI logs. No actual part
 - Maintenance pass 3: extracted legacy DSP/Communication Lab and session lifecycle; expanded market and activity contracts, mapped CSS components, and added repeated interaction/retained-heap profiling and lifecycle checks.
 
 - December 19: AccessFlow's visual schedule merged as My day (Now/Next home card, full page, one-step-at-a-time picture steps, 45-activity adult library and make-your-own, saved in the browser). Staff practice's schedule tab moved to My day's Change my day.
+- December 19: All-ages pass. Student wording replaced across the app; My day uses Mulberry adult AAC symbols (CC BY-SA 4.0); the cast spans ages with glasses, white hair, a cane and a communication device; avatars gain an Age look; place cards and practice thumbnails show people.

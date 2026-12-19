@@ -10,7 +10,7 @@
 - Make a snack by stacking illustrated ingredients; plant, water and harvest a garden.
 - Shop with fictional money, pack purchased groceries from your cupboard and make a picnic.
 - Choose a fictional pet and interact using toys or care items.
-- Explore the town, customize an avatar and apartment, visit shops and recreational venues.
+- Explore the town, customize an avatar (including an age look, glasses, a cane or a communication device) and apartment, visit shops and recreational venues.
 - Play golf, fish, compose music, collect illustrated photos and artwork.
 - Choose contextual replies, use AAC, or request a break; staff can select separate support scenarios.
 
@@ -31,3 +31,5 @@ See [architecture](docs/ARCHITECTURE.md), [module reference](docs/MODULE_REFEREN
 Prototype only: not a validated clinical or AAC replacement, not a claim of WCAG conformance or independent IDD usability. Real participant and assistive-device testing is required. [MIT license](LICENSE); recorded-audio provenance is documented separately.
 
 Maintenance notes: feature renderers are separately organized; the current runtime manifest contains 71 assets. See the module reference and testing guide for source ownership and measured profiling methodology.
+
+Picture symbols in `assets/symbols/` are Mulberry Symbols by Steve Lee, CC BY-SA 4.0 (see that folder's LICENSE.md).

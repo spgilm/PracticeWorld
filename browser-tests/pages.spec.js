@@ -54,7 +54,7 @@ for(const [entry,exit] of [["Staff practice","Close Staff practice"],["Audio set
 test("a delayed close event cannot steal the next keyboard action",async({page})=>{
   await page.goto(url);
   await press(page,"Audio settings");
-  const target=control(page,"Explore the student town");
+  const target=control(page,"Explore the town");
   await target.evaluate(node=>new Promise(resolve=>{
     const dialog=document.querySelector("#audio-tools");
     dialog.addEventListener("close",()=>resolve(),{once:true});
@@ -63,7 +63,7 @@ test("a delayed close event cannot steal the next keyboard action",async({page})
   }));
   await expect(target).toBeFocused();
   await page.keyboard.press("Enter");
-  await expect(page.getByRole("heading",{name:"Student town · Explore"})).toBeVisible();
+  await expect(page.getByRole("heading",{name:"Town · Explore"})).toBeVisible();
 });
 
 // Measure rendered text lines, including wrapped labels, against their own button.
@@ -216,7 +216,7 @@ for(const [width,height,large] of [[320,640,true],[390,844,false],[844,390,false
    }
   }
   for(const [section,names] of [
-   ["Home",["Start playing","Customize my avatar","Explore the student town"]],
+   ["Home",["Start playing","Customize my avatar","Explore the town"]],
    ["Places",["Visit the café","Talk with Morgan","Go bowling","My apartment"]],
    ["Play",["Make a café snack","Grow a garden","Go grocery shopping","Play with a pet"]]
   ]){
@@ -239,7 +239,7 @@ for (const width of [320,768,1280]) test("fewer pictures keeps activity names an
   await page.keyboard.press("Escape");
   await expect(page.locator(".harbor")).toBeHidden();
   await expect(page.locator(".launch-figure:visible")).toHaveCount(0);
-  for(const label of ["Start playing","Explore the student town","My day","Customize my avatar"])
+  for(const label of ["Start playing","Explore the town","My day","Customize my avatar"])
     await expect(control(page,label)).toBeVisible();
   await press(page,"Places");
   await expect(control(page,"Visit the café")).toBeVisible();

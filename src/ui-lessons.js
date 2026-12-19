@@ -3,7 +3,7 @@
 /** One question at a time. Closing the dialog discards all responses. */
 function openLessons(audience,practice=false) {
   const lessons=practiceLessons[audience];
-  const dialog=dayWorkspace.open(practice?"Student practice":audience==="student"?"Everyday lessons":"Staff lessons");
+  const dialog=dayWorkspace.open(practice?"Practice real situations":audience==="student"?"Everyday lessons":"Staff lessons");
   dialog.classList.add("lessons");
   dialog.addEventListener("close",stopSpeech,{once:true});
   const page=el("div");
@@ -26,7 +26,7 @@ function openLessons(audience,practice=false) {
       const stories=key==="stories";
       list.replaceChildren(el("p",stories?"Choose what happens next. You can go back and try another choice.":"Pick a topic. Take your time. You can stop at any point."));
       if(stories && audience==="student"){
-        const open=button("More student scenarios",()=>library(),"lesson-entry");
+        const open=button("More scenarios",()=>library(),"lesson-entry");
         open.prepend(toolIcon("book"));list.append(open);
       }
       for(const lesson of entriesFor(key)) {
@@ -73,7 +73,8 @@ function openLessons(audience,practice=false) {
       for(const item of all.slice(offset,offset+3)){
         const entry=button(item.title,()=>play(item,[E.begin(item)]),"lesson-entry");
         entry.dataset.story=item.id;
-        entry.prepend(placeArt.draw(practiceTools.scenes[item.id.slice("practice-".length)][0],"practice-thumbnail"));list.append(entry);
+        const [where,who]=practiceTools.scenes[item.id.slice("practice-".length)];
+        entry.prepend(sceneWithPeople(where,"practice-thumbnail",[who]));list.append(entry);
       }
       const nav=el("div",undefined,"day-actions");
       function move(amount){
@@ -124,9 +125,11 @@ function openLessons(audience,practice=false) {
       play(story,[...path,next]);
     }
     if(!node.end){
-      const setting={work:"cafe",bus:"bus",photo:"home",break:"classroom"}[story.id.split("-")[1]];
+      const kind=story.id.split("-")[1];
+      const setting={work:"cafe",bus:"bus",photo:"home",break:"classroom"}[kind];
+      const people={work:["Robin"],bus:["Drew"],photo:["Taylor"],break:["Sam","Alex"]}[kind];
       if(story.track)page.append(practiceScene(story,state,choose));
-      else if(setting)page.append(placeArt.draw(setting,"role-scene"));
+      else if(setting)page.append(sceneWithPeople(setting,"role-scene",people));
     }
     const prop=story.track && practiceTools.prop(story.id.slice("practice-".length),state.node);
     const reference=!prop || node.end ? "" : prop.updated ? "Update · "+prop.lines.split("|").join(". ") :

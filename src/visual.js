@@ -11,9 +11,11 @@ function scene(id){if(!Object.hasOwn(scenes,id))return null;const [sky,ground,wa
 function icon(id){return Object.hasOwn(icons,id)?icons[id]:"";}
 function actionIcon(label){if(/^Pick up /i.test(label))return icon("pick");if(/^Place /i.test(label))return icon("place");if(/^(Return |Retrieve )/i.test(label))return icon("return");if(/^(Talk to |Approach |Move closer to )/i.test(label))return icon("person");if(/^(Go to |Move |Explore on foot)/i.test(label))return icon("move");if(/^(Take a break|Pause practice)$/i.test(label))return icon("pause");if(/^Resume /i.test(label))return icon("resume");if(/^(End practice|Choose a scenario)$/i.test(label))return icon("back");if(/^Open communication tools$/i.test(label))return icon("talk");if(/^Play preferences$/i.test(label))return icon("settings");return "";}
 function decorate(b,symbol){if(symbol){const i=document.createElement("span");i.className="action-symbol";i.setAttribute("aria-hidden","true");i.textContent=symbol;b.prepend(i);}return b;}
+// Each place card shows a few of the shared, mixed-age cast so scenes are never empty rooms.
+const cast={town:["Walt","Taylor"],residence:["Robin","Dana"],work:["Pat","Alex"],community:["Rosa","Casey"],daily:["Drew"],cafe:["Morgan","Jamie"],library:["Jamie"]};
 function art(id){
  if(!scene(id))throw Error("Unknown scene");
- return placeArt.draw(id,"mode-art");
+ return typeof globalThis.sceneWithPeople==="function"?globalThis.sceneWithPeople(id,"mode-art",cast[id]||[]):placeArt.draw(id,"mode-art");
 }
 const api={scene,icon,actionIcon,art,decorate};if(typeof module!=="undefined")module.exports=api;else globalThis.visualKit=api;
 })();
