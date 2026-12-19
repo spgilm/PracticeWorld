@@ -7,7 +7,7 @@ test("explicit recorded dialogue bypasses an enumerated but silent local voice",
   window.SpeechSynthesisUtterance=class{constructor(t){this.text=t;}};
   window.Audio=class{constructor(src){this.src=src;}play(){window.recordedRequests.push(this);this.onplaying?.();return Promise.resolve();}pause(){}};
  });
- await page.goto(url);await page.getByRole("button",{name:"Student life · workplace"}).click();
+ await page.goto(url);await page.getByRole("button",{name:"Life practice · workplace"}).click();
  await page.getByRole("button",{name:"Play recorded dialogue",exact:true}).click();
  expect(await page.evaluate(()=>window.recordedRequests.length)).toBe(1);
  expect(await page.evaluate(()=>window.synthesisRequests.length)).toBe(0);
@@ -17,7 +17,7 @@ test("explicit recorded dialogue bypasses an enumerated but silent local voice",
 });
 test("dialogue choices and pause work when speech synthesis API is undefined",async({page})=>{
  await page.addInitScript(()=>Object.defineProperty(window,"speechSynthesis",{value:undefined}));
- await page.goto(url);await page.getByRole("button",{name:"Student life · workplace"}).click();
+ await page.goto(url);await page.getByRole("button",{name:"Life practice · workplace"}).click();
  await page.getByRole("button",{name:"Write a reply"}).click();
  await page.getByLabel("Your reply").fill("Can you explain another way?");
  await page.getByRole("button",{name:"Send written reply"}).click();

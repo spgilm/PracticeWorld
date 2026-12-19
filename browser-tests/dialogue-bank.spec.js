@@ -18,7 +18,7 @@ test("character speaks through bundled media with no device voice and private dr
   Object.defineProperty(window,"speechSynthesis",{value:undefined});
   window.Audio=class{constructor(src){this.src=src;}play(){window.playedDialogue.push(this);this.onplaying?.();return Promise.resolve();}pause(){}};
  });
- await page.goto(url);await page.getByRole("button",{name:"Student life · workplace"}).click();
+ await page.goto(url);await page.getByRole("button",{name:"Life practice · workplace"}).click();
  await page.getByRole("button",{name:"Write a reply"}).click();await page.getByLabel("Your reply").fill("private draft");
  await page.getByRole("button",{name:/^Hear .+ speak$/}).click();
  await expect(page.locator(".avatar-stage-art .character-illustration")).toHaveAttribute("data-speaking","true");
