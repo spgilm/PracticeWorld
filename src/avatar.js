@@ -5,6 +5,8 @@
 (()=>{"use strict";
 // Fictional appearance only. No photographs, personal identifiers, or inferred traits.
 const options={
+ face:[["oval","Oval"],["angled","Angular"],["round","Round"]],
+ shoes:[["chalk","Chalk","#e1ded5"],["graphite","Graphite","#29364d"],["clay","Clay","#a24830"],["sage","Sage","#517768"]],
  skin:[["light","Light","#f5cfae"],["peach","Peach","#edb68b"],["tan","Tan","#dca878"],["warm","Warm brown","#b77e59"],["brown","Brown","#986244"],["deep","Deep brown","#63402f"]],
  hair:[["black","Black","#292728"],["dark","Dark brown","#47352b"],["brown","Brown","#815c43"],["blond","Blond","#d7ad59"],["red","Red","#aa5336"],["gray","Gray","#a7a5af"],["purple","Purple","#7755aa"],["teal","Ocean","#166774"]],
  style:[["short","Short"],["curls","Curly"],["waves","Wavy"],["bob","Bob"],["sweep","Side swept"],["long","Long"],["braids","Braids"],["bald","No hair"],["fade","Fade"],["bun","High bun"],["coils","Coils"],["fringe","Textured fringe"]],
@@ -16,7 +18,7 @@ const options={
  outfit:[["teal","Teal","#286c62"],["blue","Blue","#385a93"],["plum","Plum","#85476d"],["gold","Gold","#94601e"]],
  accessory:[["none","None"],["hat","Hat"],["scarf","Scarf"],["bag","Bag"],["headphones","Headphones"]]
 };
-const defaults=Object.freeze({skin:"tan",hair:"dark",style:"short",eyes:"brown",glasses:"none",facial:"none",top:"tee",pants:"slate",outfit:"teal",accessory:"none"});
+const defaults=Object.freeze({face:"oval",shoes:"graphite",skin:"tan",hair:"dark",style:"short",eyes:"brown",glasses:"none",facial:"none",top:"tee",pants:"slate",outfit:"teal",accessory:"none"});
 /**
  * Create an independent default appearance.
  * @returns {object} Fresh allowlisted appearance.

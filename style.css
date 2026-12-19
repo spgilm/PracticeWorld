@@ -1268,9 +1268,9 @@ display:none}
 @media(max-width:450px){.perspective-entity {width:76px;}.perspective-entity .character-illustration{height:108px;}.perspective-entity .room-furniture-art{height:64px;}}
 
 /* 19 · Subtle conversational gesture; motion is visual feedback, not inferred emotion. */
-.character-illustration .avatar-gesture { transform-box: view-box; transform-origin: 157px 139px; }
+.character-illustration .avatar-gesture { transform-box: view-box; transform-origin: 51px 151px; }
 .character-illustration[data-speaking="true"] .avatar-gesture { animation: avatar-gesture 1.6s ease-in-out infinite alternate; }
-@keyframes avatar-gesture { 0%,25% { transform: rotate(0deg); } 75%,100% { transform: rotate(-8deg); } }
+@keyframes avatar-gesture { 0%,25% { transform: rotate(0deg); } 75%,100% { transform: rotate(4deg); } }
 .avatar-stage-art[data-reduced-motion="true"] .avatar-gesture { animation: none; }
 @media (prefers-reduced-motion: reduce) { .character-illustration .avatar-gesture { animation: none !important; } }
 
@@ -2042,21 +2042,27 @@ body.text-first .lessons .lesson-entry {min-height:54px}
 .avatar-studio>* {min-width:0}
 .avatar-mirror {position:sticky;top:10px}
 .avatar-studio .avatar-mirror .avatar-editor-preview {
- height:clamp(290px,43vw,450px);border:0;border-radius:20px;
- background:radial-gradient(ellipse 36% 5% at 50% 91%,#81dfd5 0%,#59799a 99%,transparent 100%),
- radial-gradient(circle at 50% 42%,#b0ede0 0 32%,transparent 32.3%),linear-gradient(145deg,#234e68,#151e3f);
+ height:clamp(340px,46vw,490px);border:0;border-radius:20px;
+ background:linear-gradient(164deg,transparent 0 68%,#fff2 68%),radial-gradient(ellipse at 44% 33%,#f5ede0,#a2bebd 65%,#7b989e);
+ grid-template-rows:minmax(0,1fr);
 }
 .avatar-studio .avatar-editor-preview>.character-illustration {height:96%;width:100%;max-width:100%;filter:drop-shadow(0 8px 9px #0c1a3833)}
-.mirror-tools {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
+.mirror-tools {display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:8px;margin-top:8px}
 .mirror-tools button {padding:8px;min-height:46px;overflow-wrap:anywhere}
-.mirror-tools [aria-disabled=true] {background:#e7edf2;color:#46566b;cursor:default}
-.avatar-studio .avatar-editor-tabs {margin-top:0;grid-template-columns:repeat(auto-fit,minmax(min(100%,6em),1fr))}
+.mirror-tools button:disabled {background:#e7edf2;color:#46566b;cursor:default}
+.avatar-studio .avatar-editor-tabs {margin-top:0;grid-template-columns:repeat(4,minmax(0,1fr));padding:6px;background:#edf1f5;border-radius:16px;gap:4px}
 .avatar-studio .avatar-option-grid {grid-template-columns:repeat(auto-fit,minmax(min(100%,6.4em),1fr))}
 .avatar-studio .skin-swatches {grid-template-columns:repeat(auto-fit,minmax(min(100%,68px),1fr))}
 .avatar-studio :is(.avatar-editor-tabs,.avatar-option-grid) button {background:#fff;color:#15283f;box-shadow:none;border:1px solid #97abbf;border-radius:13px;font-size:1em;line-height:1.25}
+.avatar-studio .avatar-editor-tabs button {border-color:transparent;background:transparent;font-size:.95em}
+.world-avatar-editor :is(.avatar-studio,.studio-actions) button {text-align:center;justify-content:center}
+.avatar-studio .avatar-editor-preview[data-view=portrait]>.character-illustration {align-self:end;width:100%;height:100%;max-height:100%;filter:none}
+.avatar-studio .avatar-editor-choices h3 {font-size:1.14em}
+.studio-actions {display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0 12px}
+.studio-actions button {min-height:54px;min-width:0;overflow-wrap:anywhere}
 .avatar-studio .avatar-editor-tabs button[aria-pressed=true] {background:#153351;color:white;text-decoration:underline;text-underline-offset:4px}
 .avatar-studio .avatar-option-grid button[aria-pressed=true] {background:#dcfaf3;outline:3px solid #00665f;outline-offset:-3px}
-.avatar-studio .avatar-option-grid .character-illustration {height:76px;max-width:100px}
+.avatar-studio .avatar-option-grid .character-illustration {height:90px;max-width:100%;background:#e6eeef;border-radius:8px}
 .avatar-studio :is(.avatar-editor-tabs,.avatar-option-grid) button:focus-visible {outline:4px solid #b94900;outline-offset:3px}
 .high-contrast-play .avatar-studio button[aria-pressed=true] {border:4px double black!important}
 :is(.high-contrast-play,.simple-play) .avatar-studio .avatar-editor-preview {background:#f1f4f7}
@@ -2064,8 +2070,8 @@ body.text-first .lessons .lesson-entry {min-height:54px}
  .avatar-studio {grid-template-columns:minmax(0,1fr)}
  .avatar-mirror {position:static;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:8px;align-items:center}
  .mirror-tools {grid-template-columns:1fr;margin:0}
- .avatar-studio .avatar-mirror .avatar-editor-preview {height:clamp(168px,45vw,240px);min-height:0}
- .avatar-studio .avatar-editor-tabs {grid-template-columns:repeat(auto-fit,minmax(min(100%,5.2em),1fr))}
+ .avatar-studio .avatar-mirror .avatar-editor-preview {height:clamp(180px,48vw,240px);min-height:0}
+ .avatar-studio .avatar-editor-tabs {grid-template-columns:repeat(3,minmax(0,1fr))}
  .avatar-studio .avatar-editor-tabs button {min-height:46px}
 }
 @media(max-height:520px){.avatar-mirror{position:static}}
@@ -2086,4 +2092,19 @@ body.text-first .lessons .lesson-entry {min-height:54px}
 @media(max-width:740px) and (min-height:680px){
  .avatar-studio .avatar-mirror {position:sticky;top:0;z-index:2;background:#fff;padding-block:5px}
  .avatar-studio button {scroll-margin-top:260px}
+}
+
+@media(min-width:741px) and (max-width:920px){
+ .avatar-studio .avatar-editor-tabs {grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:420px){
+ .studio-actions {grid-template-columns:minmax(0,1fr)}
+ .avatar-studio .avatar-editor-tabs button {font-size:.92em;padding-inline:2px}
+}
+.large .avatar-studio .avatar-editor-tabs {grid-template-columns:repeat(auto-fit,minmax(min(100%,6em),1fr))}
+.high-contrast-play .avatar-studio .avatar-editor-tabs {background:white}
+.avatar-studio .avatar-editor-preview[data-view=portrait]>.character-illustration {min-width:0;max-height:135cqw}
+.avatar-studio .avatar-editor-preview {container-type:size;grid-template-columns:minmax(0,1fr)}
+@media(max-width:740px){
+ .avatar-studio .avatar-editor-preview[data-view=portrait]>.character-illustration {max-width:100cqh}
 }

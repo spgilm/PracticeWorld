@@ -66,3 +66,22 @@ test("a layered outfit follows the player through a revised concert plan",async(
  await press("Wait for the next bus");await press("Continue adventure");await press("Walk to the stop now");
  await expect(page.getByText(/five minutes to spare/)).toBeVisible();
 });
+
+test("studio portrait, shoes and redo respect the draft boundary",async({page})=>{
+ await page.goto(url);
+ const press=name=>page.getByRole("button",{name,exact:true}).click();
+ await press("Customize my avatar");
+ const mirror=page.locator(".avatar-editor-preview");
+ const figure=mirror.locator("svg");
+ await expect(mirror).toHaveAttribute("data-view","portrait");
+ await press("Face shape");await press("Angular");
+ await expect(figure).toHaveAttribute("data-appearance-face","angled");
+ await press("Shoes");await press("Clay");
+ await expect(mirror).toHaveAttribute("data-view","full");
+ await press("Undo");await expect(figure).toHaveAttribute("data-appearance-shoes","graphite");
+ await press("Redo");await expect(figure).toHaveAttribute("data-appearance-shoes","clay");
+ await press("Undo");await press("Sage");
+ await expect(page.getByRole("button",{name:"Redo",exact:true})).toBeDisabled();
+ await press("Cancel changes");
+ await expect(page.locator(".avatar-home-entry svg")).toHaveAttribute("data-appearance-face","oval");
+});
