@@ -73,7 +73,7 @@ function openLessons(audience,practice=false) {
       for(const item of all.slice(offset,offset+3)){
         const entry=button(item.title,()=>play(item,[E.begin(item)]),"lesson-entry");
         entry.dataset.story=item.id;
-        entry.prepend(toolIcon(item.art));list.append(entry);
+        entry.prepend(placeArt.draw(practiceTools.scenes[item.id.slice("practice-".length)][0],"practice-thumbnail"));list.append(entry);
       }
       const nav=el("div",undefined,"day-actions");
       function move(amount){
@@ -117,7 +117,20 @@ function openLessons(audience,practice=false) {
     const heading=el("h3",story.title+(node.end?" · Outcome":" · Choice "+path.length));
     heading.tabIndex=-1;
     page.replaceChildren(heading);
-    const reference=story.track && !node.end ? (last?"Starting information · ":"")+story.card : "";
+    function choose(index,label){
+      const next=E.select(story,state,index);
+      // Only the new history entry belongs to this decision.
+      if(label)next.history.at(-1).label=label;
+      play(story,[...path,next]);
+    }
+    if(!node.end){
+      const setting={work:"cafe",bus:"bus",photo:"home",break:"classroom"}[story.id.split("-")[1]];
+      if(story.track)page.append(practiceScene(story,state,choose));
+      else if(setting)page.append(placeArt.draw(setting,"role-scene"));
+    }
+    const prop=story.track && practiceTools.prop(story.id.slice("practice-".length),state.node);
+    const reference=!prop || node.end ? "" : prop.updated ? "Update · "+prop.lines.split("|").join(". ") :
+      last?"":story.card;
     if(reference)page.append(el("p",reference,"practice-card"));
     if(last) page.append(el("p",last.feedback,"lesson-feedback"));
     page.append(el("p",node.text,"lesson-question"),readingControls(()=>
@@ -127,7 +140,7 @@ function openLessons(audience,practice=false) {
     } else {
       if(story.track && !last)page.append(practiceHelp(story));
       node.choices.forEach((choice,index)=>{
-        page.append(button(choice.label,()=>play(story,[...path,E.select(story,state,index)]),"lesson-answer"));
+        page.append(button(choice.label,()=>choose(index),"lesson-answer"));
       });
     }
     if(last) page.append(button("Try another choice",()=>play(story,path.slice(0,-1))));

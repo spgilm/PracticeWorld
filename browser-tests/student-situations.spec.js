@@ -64,3 +64,63 @@ test("a supported stock task changes the handoff and returns to page two",async(
  await expect(d.getByRole("button",{name:"Practice a job interview"})).toBeVisible();
  await expect(d.locator(".lesson-entry")).toHaveCount(3);
 });
+
+test("pack and revise an order, then rewind to the original ticket",async({page})=>{
+ const d=await start(page);
+ await click(d,"Work");await click(d,"Fill a customer order");
+ await expect(d.locator(".situation-stage .character-illustration")).toHaveCount(2);
+ await click(d,"Order tickets");
+ await click(d,"Add Notebooks");await click(d,"Add Pens");
+ await click(d,"Check my work");
+ await expect(d.getByText("Use my result")).toBeHidden();
+ await click(d,"Add Notebooks");await click(d,"Check my work");
+ await click(d,"Use my result");
+ await expect(d.locator(".practice-card")).toContainText("one more pen");
+ await click(d,"Order tickets");
+ for(const item of ["Pens","Notebooks","Notebooks","Pens"])await click(d,"Add "+item);
+ await click(d,"Check my work");
+ expect(await d.evaluate(el=>el.scrollWidth<=el.clientWidth+1)).toBe(true);
+ await click(d,"Use my result");
+ await d.getByText("Review my choices").click();
+ await expect(d.locator("ol")).toContainText("Revised ticket");
+ await click(d,"Retry choice 1");
+ await click(d,"Order tickets");
+ await expect(d.locator(".situation-total")).toContainText("Notebooks: 0");
+ await expect(d.locator(".practice-card")).not.toContainText("one more pen");
+});
+
+test("practice a return without committing the first rehearsal",async({page})=>{
+ const d=await start(page);
+ await click(d,"More scenarios");await click(d,"More scenarios");
+ await click(d,"Return a damaged purchase");
+ await click(d,"Practice with Pat");
+ await click(d,"Show the clerk my receipt and the lamp");
+ await expect(d.locator(".lesson-feedback")).toHaveCount(0);
+ await click(d,"Call and explain the damage");
+ await click(d,"Use this option");
+ await expect(d.locator(".lesson-question")).toContainText("paper receipt");
+ await expect(d.locator(".situation-sheet")).toBeHidden();
+});
+
+test("all practice cards have a scene, a readable task and a way back",async({page})=>{
+ const d=await start(page);
+ for(const area of ["Social","Education","Work"]){
+  await click(d,area);
+  for(;;){
+   const entries=d.locator("[data-story]");
+   const count=await entries.count();
+   expect(count).toBeGreaterThan(0);
+   for(let i=0;i<count;i++){
+    await entries.nth(i).click();
+    await expect(d.locator(".situation-stage .avatar-backdrop")).toBeVisible();
+    await d.locator(".situation-tools button").first().click();
+    await expect(d.locator(".prop-line").first()).toBeVisible();
+    expect(await d.evaluate(el=>el.scrollWidth<=el.clientWidth+1)).toBe(true);
+    await click(d,"Back to scenarios");
+    await expect(entries.nth(i)).toBeFocused();
+   }
+   if(!await d.getByRole("button",{name:"More scenarios"}).count())break;
+   await click(d,"More scenarios");
+  }
+ }
+});

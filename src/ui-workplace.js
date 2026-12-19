@@ -13,14 +13,16 @@ function renderGrocery(){
  if(grocery.paused){p.append(saveButton(),button("Resume when ready",()=>act({type:"resume"}),"primary"),button("End practice",()=>{home();focusTitle();}));return;}
  p.append(el("p","Explore any area, choose a task, or communicate. Stocking is optional."),el("p","Saving is optional. Only fictional task and location IDs are saved in this browser, never messages or custom words."),saveButton());
  const map=el("div",undefined,"store-map");
- for(const o of W.objects){const b=button(o.symbol+" "+o.label,()=>act({type:"visit",id:o.id}));const art=el("span",undefined,"area-art art-"+o.id);art.setAttribute("aria-hidden","true");b.prepend(art);b.append(el("small",o.zone));b.setAttribute("aria-pressed",String(grocery.location===o.id));map.append(b);}
+ for(const o of W.objects){const b=button(o.label,()=>act({type:"visit",id:o.id}));const item=({apples:"apple",cereal:"shelf",fiction:"book",history:"book",cups:"cup",cart:"basket"})[o.id];
+ const art=item?I.art(item):toolIcon(({break:"calm",napkins:"note",desk:"talk"})[o.id]||"box");
+ art.classList.add("area-art");b.prepend(art);b.append(el("small",o.zone));b.setAttribute("aria-pressed",String(grocery.location===o.id));map.append(b);}
  p.append(el("h3",W.id==="grocery"?"Store areas":"Workplace areas"),map,el("h3","At "+W.objects.find(o=>o.id===grocery.location).label));
  const tasks=el("div",undefined,"actions");
  if(grocery.location===W.source)for(const i of W.items){const b=button("Select "+i.label,()=>act({type:"pick",id:i.id}));b.disabled=!!grocery.held||grocery.placed.includes(i.id);tasks.append(b);}
  if(grocery.held){tasks.append(button("Place selected item here",()=>act({type:"place"})),button("Return selected item",()=>act({type:"return"})));}
  p.append(el("p",grocery.held?"Selected: "+W.items.find(i=>i.id===grocery.held).label:"No item selected."),tasks);
  const placed=el("p","On display: "+(grocery.placed.map(id=>W.items.find(i=>i.id===id).label).join(", ")||"Nothing yet."),"muted");p.append(placed,el("h3","People"));
- const people=el("div",undefined,"actions");for(const person of W.people){const b=button(person.label,()=>act({type:"talk",id:person.id}));const portrait=el("span",undefined,"person-art person-"+person.id);portrait.setAttribute("aria-hidden","true");b.prepend(portrait);b.setAttribute("aria-pressed",String(grocery.person===person.id));people.append(b);}p.append(people,el("h3","Communicate with "+W.people.find(x=>x.id===grocery.person).label));
+ const people=el("div",undefined,"actions");for(const person of W.people){const b=button(person.label,()=>act({type:"talk",id:person.id}));const portrait=characterPortrait(person.label.split(" ")[0]);b.prepend(portrait);b.setAttribute("aria-pressed",String(grocery.person===person.id));people.append(b);}p.append(people,el("h3","Communicate with "+W.people.find(x=>x.id===grocery.person).label));
  const message=el("p",tokens.join(" ")||"Your message is empty.","message");message.setAttribute("aria-live","polite");p.append(message);
  const board=el("div",undefined,"board");
  for(const word of [...words,"You misunderstood","That's not what I meant",...customWords]){const b=button(word,()=>{if(tokens.length<24){tokens=[...tokens,word];message.textContent=tokens.join(" ");sync();}else announce("Message board is full.");});b.dataset.scan="true";board.append(b);}p.append(board);

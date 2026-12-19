@@ -5,11 +5,9 @@
 "use strict";
 // Accessible downtown: native controls drive the authoritative path; SVG is decorative.
 function downtownArt(){
- const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");svg.setAttribute("viewBox","0 0 700 240");svg.setAttribute("aria-hidden","true");svg.classList.add("downtown-art");
- const houses=[["#e4d5b5","#8a6554"],["#d4dfbc","#52796d"],["#f2d7c1","#9b675a"],["#c9dce5","#4c718c"],["#ded3e9","#765c86"]];
- let art='<rect width="700" height="240" rx="14" fill="#c6e0e7"/><circle cx="607" cy="36" r="24" fill="#f4df9a"/><path d="M0 108Q125 58 250 105T500 99T700 102V240H0Z" fill="#9dbc91"/><rect y="150" width="700" height="90" fill="#b4a58d"/><path d="M0 176H700M0 221H700" stroke="#eae0ca" stroke-width="3"/>';
- houses.forEach(([wall,roof],i)=>{const x=18+i*138;art+='<g transform="translate('+x+' 0)"><rect x="0" y="69" width="112" height="81" rx="4" fill="'+wall+'" stroke="#6e7469" stroke-width="2"/><path d="M-6 71L56 38 118 71Z" fill="'+roof+'"/><rect x="12" y="83" width="31" height="28" rx="2" fill="#a0c3d0" stroke="#f9f1dc" stroke-width="3"/><rect x="69" y="83" width="30" height="28" rx="2" fill="#a0c3d0" stroke="#f9f1dc" stroke-width="3"/><rect x="45" y="107" width="23" height="43" rx="2" fill="'+roof+'"/><circle cx="63" cy="130" r="2" fill="#f6e7b9"/></g>';});
- svg.innerHTML=art;return svg;
+ const svg=placeArt.draw("street","downtown-art");
+ svg.setAttribute("viewBox","0 36 720 270");
+ return svg;
 }
 function openDowntown(){mode="downtown";render();focusTitle();}
 function openCenter(){mode="center";render();focusTitle();}

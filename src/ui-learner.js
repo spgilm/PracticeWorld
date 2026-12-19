@@ -26,7 +26,7 @@ function renderLearnerChat(){
  p.classList.add("world-conversation");p.append(el("p","You: "+d.player+"  ·  "+d.person+": "+d.other,"player-role"));
  if(learnerChat.lastChoice)p.append(el("p","You said: "+learnerChat.lastChoice,"player-turn"));
  const scene=el("div",undefined,"learner-chat-scene");
- const picture=d.person==="Morgan"?worldMorgan():characterIllustration(d.person,"listening");const portrait=el("div",undefined,"world-portrait");portrait.append(picture);const speech=el("div",undefined,"learner-speech");speech.dataset.character=d.person;
+ const picture=d.person==="Morgan"?worldMorgan():characterPortrait(d.person);const portrait=el("div",undefined,"world-portrait");portrait.append(picture);const speech=el("div",undefined,"learner-speech");speech.dataset.character=d.person;
  speech.append(el("h3",d.person+" says:"),el("p",n.line,"reply"));
  const hear=button("Hear "+d.person,()=>practiceAudio.readAuthored(n.line,{character:d.person}),"character-audio");hear.dataset.explicitAudio="true";speech.append(hear);scene.append(portrait,speech);p.append(scene);
  const reply=(index)=>{learnerChat=learnerDialogue.transition(learnerChat,{type:"choose",index});render();focusTitle();};

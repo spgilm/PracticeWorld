@@ -6,34 +6,17 @@
 // Original local cartoon artwork, inspired by a friendly illustrated interface.
 // Decorative only: each native control retains its own visible text and accessible name.
 function worldSticker(kind){
- const ns="http://www.w3.org/2000/svg",svg=document.createElementNS(ns,"svg");
- svg.setAttribute("viewBox","0 0 180 120");svg.setAttribute("aria-hidden","true");svg.classList.add("world-sticker");
- const outline=' stroke="#163459" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round"';
- const cloud='<path d="M19 30q-7-12 9-15 7-16 22-7 17-3 21 12 15 4 7 13H25Z" fill="#fff" opacity=".92"/>';
- const scenes={
- town:cloud+'<circle cx="145" cy="24" r="18" fill="#ffd34c"/><path d="M0 85Q40 49 94 85T180 70V120H0Z" fill="#8ed381"/><path d="M0 104Q75 85 180 106V120H0Z" fill="#64b875"/><path d="M75 120L92 85 115 85 145 120" fill="#ffe3a5"/><g'+outline+'><path d="M13 49L51 19 90 49Z" fill="#e88668"/><rect x="21" y="49" width="61" height="52" rx="6" fill="#ffefc5"/><rect x="32" y="58" width="18" height="18" rx="3" fill="#a5dcf8"/><rect x="59" y="68" width="15" height="33" rx="3" fill="#a77bdb"/><rect x="105" y="48" width="60" height="50" rx="6" fill="#e0d1ff"/><path d="M99 48L135 24 171 48Z" fill="#7774cc"/><rect x="117" y="59" width="36" height="17" rx="4" fill="#9adcf5"/></g>',
- home:'<g'+outline+'><path d="M17 53L90 8 163 53Z" fill="#e99b75"/><rect x="27" y="50" width="126" height="63" rx="9" fill="#fff0bd"/><rect x="43" y="63" width="32" height="28" rx="4" fill="#95d5f4"/><path d="M59 64V91M44 77H75" stroke="#fff" stroke-width="3"/><rect x="101" y="62" width="35" height="51" rx="6" fill="#a58ae5"/><circle cx="127" cy="89" r="3" fill="#ffe59c"/><path d="M16 113H164" stroke="#6cae73" stroke-width="6"/></g>',
- cafe:'<ellipse cx="90" cy="102" rx="73" ry="11" fill="#d8a96c" opacity=".35"/><g'+outline+'><path d="M21 73Q29 53 43 49L78 43 106 61 95 72 54 83Z" fill="#f5c569"/><path d="M22 77L54 91 96 78 104 67 55 79Z" fill="#6ebf72"/><path d="M22 81L54 99 96 85 101 76 54 88Z" fill="#ed916e"/><path d="M22 87L54 105 97 91 97 85 54 97Z" fill="#ffe1a0"/><path d="M109 44H151V83Q130 99 109 83Z" fill="#ffffff"/><path d="M152 50Q174 46 170 66 166 79 152 76" fill="none" stroke-width="7"/><path d="M112 51H148" stroke="#c18a59"/><path d="M119 32Q108 19 121 8M139 32Q128 19 141 8" fill="none" stroke="#7a9bb6"/><ellipse cx="130" cy="91" rx="31" ry="8" fill="#b4dcf6"/></g>',
- talk:'<g'+outline+'><path d="M13 19Q13 8 29 8H111Q127 8 127 23V61Q127 76 111 76H48L25 95 30 76Q13 76 13 61Z" fill="#62b8f5"/><path d="M85 57H154Q169 57 169 70V95Q169 107 155 107H147L155 117 130 107H91Q77 107 77 94V78" fill="#d9c6ff"/><circle cx="41" cy="43" r="5" fill="white" stroke="none"/><circle cx="69" cy="43" r="5" fill="white" stroke="none"/><circle cx="97" cy="43" r="5" fill="white" stroke="none"/></g>',
- bowling:'<g'+outline+'><path d="M92 17Q83 35 99 49L91 87Q88 104 112 104Q136 104 133 87L125 49Q141 33 132 17Q112 5 92 17Z" fill="#fffdf5"/><path d="M99 44H125M98 52H126" stroke="#e55c68" stroke-width="6"/><path d="M135 25Q128 39 142 51L137 82Q134 94 153 94Q172 94 169 82L164 51Q175 37 169 25Q151 14 135 25Z" fill="#fffdf5"/><path d="M141 46H164" stroke="#e55c68" stroke-width="6"/><circle cx="54" cy="75" r="38" fill="#8c72dc"/><path d="M28 57Q38 42 52 43" stroke="#d5c7ff" stroke-width="7"/><circle cx="54" cy="57" r="5" fill="#26325d"/><circle cx="69" cy="62" r="5" fill="#26325d"/><circle cx="58" cy="74" r="5" fill="#26325d"/></g>',
- play:'<g'+outline+'><path d="M36 27Q18 29 13 61L8 89Q8 111 29 109L58 86H122L151 109Q172 111 172 89L167 61Q162 29 144 27Z" fill="#926de1"/><path d="M42 44V76M26 60H58" stroke="white" stroke-width="11"/><circle cx="128" cy="46" r="8" fill="#ffda58"/><circle cx="145" cy="61" r="8" fill="#ffda58"/><circle cx="111" cy="61" r="8" fill="#ffda58"/><circle cx="128" cy="77" r="8" fill="#ffda58"/><path d="M78 46H101" stroke="#d5c6ff" stroke-width="5"/></g>',
- water:'<g'+outline+'><path d="M46 17H134L123 105Q90 116 57 105Z" fill="#d4efff"/><path d="M53 55Q72 47 90 55T127 55L121 102Q90 113 59 102Z" fill="#63b9ef" stroke="none"/><path d="M46 17Q90 29 134 17" fill="none"/><circle cx="75" cy="76" r="6" fill="#b8eaff" stroke="none"/><circle cx="103" cy="91" r="5" fill="#b8eaff" stroke="none"/></g>',
- help:'<g'+outline+'><circle cx="90" cy="60" r="47" fill="#f46f6e"/><path d="M57 27L76 46M123 27L104 46M57 93L76 74M123 93L104 74" stroke="#fff8ec" stroke-width="16"/><circle cx="90" cy="60" r="21" fill="#d9edff"/></g>',
- yes:'<g'+outline+'><circle cx="90" cy="60" r="48" fill="#75d486"/><path d="M63 60L82 79 118 39" fill="none" stroke="white" stroke-width="12"/></g>',
- no:'<g'+outline+'><circle cx="90" cy="60" r="48" fill="#f47779"/><path d="M68 38L112 82M112 38L68 82" stroke="white" stroke-width="11"/></g>',
- calm:'<g'+outline+'><path d="M47 46Q5 43 14 71Q28 111 90 106Q152 111 166 71Q175 43 133 46" fill="#85cf82"/><path d="M90 102Q32 81 45 30Q78 29 90 70Q102 29 135 30Q148 81 90 102Z" fill="#c7a9ef"/><path d="M90 102Q48 59 90 13Q132 59 90 102Z" fill="#a68be2"/></g>',
- time:'<g'+outline+'><circle cx="90" cy="60" r="48" fill="#ffdd85"/><circle cx="90" cy="60" r="37" fill="#fff8dd"/><path d="M90 35V61L111 72" fill="none" stroke-width="6"/><circle cx="90" cy="60" r="4" fill="#163459"/></g>',
- audio:'<g'+outline+'><path d="M22 44H46L86 19Q96 14 96 28V92Q96 106 86 101L46 76H22Q14 76 14 66V54Q14 44 22 44Z" fill="#73bdf4"/><path d="M112 37Q138 60 112 83M129 21Q172 60 129 99" fill="none" stroke-width="7"/></g>'
- };
- svg.innerHTML=(scenes[kind]||scenes.talk)+'<path d="M153 9L159 0M164 17L177 14" stroke="#f5c442" stroke-width="5" stroke-linecap="round"/>';return svg;
+ const svg=toolIcon(kind);
+ svg.classList.add("world-sticker","symbol-"+kind);
+ return svg;
 }
 function worldAACSticker(word){return ({water:"water",help:"help",yes:"yes",no:"no",stop:"no","not now":"no","a break":"calm","somewhere quiet":"calm","more time":"time",again:"time","thank you":"talk"})[word.toLowerCase()]||null;}
 function worldTile(label,fn,kind,tone){const b=button(label,fn,"primary visual-mode world-tile tone-"+tone);b.prepend(worldSticker(kind));return b;}
 
 /* Portraits and welcome scenery are original, local SVG; no external image service. */
 function worldMorgan(){
- const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");svg.setAttribute("viewBox","0 0 180 180");svg.setAttribute("aria-hidden","true");svg.classList.add("world-morgan");
- svg.innerHTML='<defs><linearGradient id="pw-shirt" x2="0" y2="1"><stop stop-color="#a280ed"/><stop offset="1" stop-color="#7553be"/></linearGradient></defs><circle cx="90" cy="90" r="88" fill="#dfd1ff"/><path d="M22 180V160Q24 133 65 123L115 123Q156 133 158 160V180" fill="#8e6bd6" stroke="#3f366b" stroke-width="4"/><path d="M71 116V139Q90 151 109 139V116" fill="#d79666" stroke="#75462e" stroke-width="3"/><path d="M60 128L90 150 120 128 132 145 111 163 90 151 69 163 48 145Z" fill="#ae91ed" stroke="#514183" stroke-width="3"/><path d="M83 152L79 174M97 152L101 174" stroke="#eee2ff" stroke-width="3" stroke-linecap="round"/><ellipse cx="48" cy="91" rx="13" ry="16" fill="#e7a977" stroke="#75462e" stroke-width="3"/><ellipse cx="132" cy="91" rx="13" ry="16" fill="#e7a977" stroke="#75462e" stroke-width="3"/><path d="M48 60Q48 30 90 30Q132 30 132 60V96Q132 131 90 137Q48 131 48 96Z" fill="#f1b988" stroke="#75462e" stroke-width="3.4"/><g fill="#593925" stroke="#3e2c25" stroke-width="3.2"><circle cx="48" cy="54" r="18"/><circle cx="56" cy="33" r="18"/><circle cx="76" cy="24" r="18"/><circle cx="98" cy="24" r="19"/><circle cx="119" cy="35" r="17"/><circle cx="132" cy="53" r="17"/><path d="M44 59Q51 26 94 38Q115 45 128 64L129 47Q117 19 82 19Q43 19 44 59Z"/></g><g fill="#885638" opacity=".75"><ellipse cx="60" cy="31" rx="9" ry="5" transform="rotate(-25 60 31)"/><ellipse cx="99" cy="21" rx="10" ry="5"/><ellipse cx="124" cy="40" rx="7" ry="5"/></g><path d="M59 73Q70 65 80 73M100 73Q111 65 121 73" fill="none" stroke="#593925" stroke-width="4" stroke-linecap="round"/><ellipse cx="70" cy="86" rx="5.5" ry="8" fill="#26304a"/><ellipse cx="110" cy="86" rx="5.5" ry="8" fill="#26304a"/><circle cx="68" cy="83" r="2" fill="#fff"/><circle cx="108" cy="83" r="2" fill="#fff"/><path d="M90 86L86 100Q90 103 96 100" fill="none" stroke="#b57650" stroke-width="2.8" stroke-linecap="round"/><ellipse cx="58" cy="103" rx="10" ry="5" fill="#e7987e" opacity=".65"/><ellipse cx="122" cy="103" rx="10" ry="5" fill="#e7987e" opacity=".65"/><path d="M75 113Q90 123 105 113" fill="none" stroke="#7d4136" stroke-width="4" stroke-linecap="round"/>';
+ const svg=characterPortrait("Morgan");
+ svg.classList.add("world-morgan");
  return svg;
 }
 function worldWelcome(){const card=el("section",undefined,"world-welcome");card.append(harborArt());const person=el("div",undefined,"world-welcome-person");person.append(worldMorgan());const copy=el("div",undefined,"world-welcome-copy");copy.append(el("h3","Welcome to PracticeWorld"),el("p","What would you like to do?"));card.append(person,copy);return card;}
@@ -109,6 +92,19 @@ function harborArt(){
 /** Matching line icons for the permanent tool row. */
 function toolIcon(key) {
   const paths={
+    bus:"M4 17V5Q4 2 12 2t8 3v12H4ZM4 11h16M7 17v4m10-4v4M8 14h.1M16 14h.1",
+    yes:"M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0M7 12l3 3 7-7",
+    no:"M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0M8 8l8 8M16 8l-8 8",
+    water:"M5 3h14l-2 18H7ZM6 11q3-3 6 0t6 0",
+    audio:"M3 9h4l5-5v16l-5-5H3zM16 8q4 4 0 8m3-11q7 7 0 14",
+    help:"M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0M5 5l4 4m6 6 4 4M5 19l4-4m6-6 4-4",
+    time:"M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0M12 6v6l4 3",
+    play:"M8 6h8q4-1 5 5l1 6q0 4-4 1l-3-3H9l-3 3q-4 3-4-1l1-6q1-6 5-5ZM6 11h4m-2-2v4m7-2h.1M18 9h.1",
+    bag:"M3 7h18v14H3zM8 7V3h8v4M3 12h18M11 12v2h2v-2",
+    note:"M5 3h14v18H5zM9 8h6M9 12h6M9 16h4",
+    box:"M2 7l10-5 10 5v11l-10 4-10-4zM2 7l10 5 10-5M12 12v10M7 5l10 5v4",
+    pen:"M4 16 17 3l4 4-13 13-5 1zM14 6l4 4",
+    calendar:"M3 5h18v16H3ZM7 3v4m10-4v4M3 10h18M8 15l3 3 5-5",
     home:"M3 11 12 3l9 8M5 10v11h5v-7h4v7h5V10",
     pause:"M9 9v6m6-6v6M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0",
     talk:"M7 18H5a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3h14a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3h-7l-5 4zM7 11h.2m4.8 0h.2m4.8 0h.2",
@@ -128,7 +124,7 @@ function toolIcon(key) {
   svg.setAttribute("viewBox","0 0 24 24");
   svg.setAttribute("aria-hidden","true");
   svg.classList.add("tool-icon");
-  svg.innerHTML='<path d="'+paths[key]+'" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>';
+  svg.innerHTML='<path d="'+(paths[key]||paths.talk)+'" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>';
   return svg;
 }
 

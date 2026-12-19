@@ -180,70 +180,8 @@ font-size:.85em}
 .store-map{
 grid-template-columns:1fr}
 }
-.area-art{
-display:block;
-position:relative;
-width:100%;
-height:72px;
-border-radius:8px;
-background:repeating-linear-gradient(0deg,#dde8dd 0 17px,#b2c6b5 17px 20px);
-overflow:hidden;
-isolation:isolate}
-.area-art:before,.area-art:after{
-content:"";
-position:absolute;
-inset:9px 13%;
-border-radius:5px;
-background:repeating-linear-gradient(90deg,#bc744a 0 14px,#f4d6a8 14px 21px);
-border:3px solid #6c6e52}
-.art-apples:before{
-background:radial-gradient(circle,#a52e30 0 7px,transparent 8px) 0 0/23px 21px,#e7ce9a}
-.art-apples:after{
-display:none}
-.art-cereal:before,.art-fiction:before,.art-history:before{
-background:repeating-linear-gradient(90deg,#476b80 0 12px,#e4c17b 12px 21px,#8a5550 21px 30px)}
-.art-cereal:after,.art-fiction:after,.art-history:after{
-display:none}
-.art-cart:before{
-inset:12px 26% 20px;
-background:repeating-linear-gradient(90deg,#dbe6e1 0 8px,#738f86 8px 10px);
-transform:skew(-8deg)}
-.art-cart:after{
-inset:auto 30% 8px;
-height:10px;
-border:0;
-background:radial-gradient(circle,#283e37 0 5px,transparent 6px) 0 0/36px 10px}
-.art-desk:before{
-background:#b6835c;
-inset:30px 12% 8px}
-.art-desk:after{
-background:#294a52;
-inset:8px 35% 30px}
-.art-break:before{
-background:#83a991;
-inset:16px 22% 14px;
-border-radius:15px 15px 5px 5px}
-.art-break:after{
-background:#b6ccaa;
-inset:35px 27% 14px}
-.art-cups:before,.art-napkins:before{
-background:repeating-linear-gradient(90deg,#f6f2de 0 15px,#9bb6ba 15px 20px)}
-.art-cups:after,.art-napkins:after{
-display:none}
-.person-art{
-display:inline-block;
-vertical-align:middle;
-width:30px;
-height:34px;
-margin-right:8px;
-border-radius:50% 50% 12px 12px;
-background:radial-gradient(circle at 50% 29%,#e5b48b 0 9px,transparent 10px),linear-gradient(0deg,#3c786b 0 48%,transparent 49%);
-border:1px solid #87998d}
-.person-morgan{
-background:radial-gradient(circle at 50% 29%,#b47b55 0 9px,transparent 10px),linear-gradient(0deg,#496a94 0 48%,transparent 49%)}
-.person-casey{
-background:radial-gradient(circle at 50% 29%,#e5bc9b 0 9px,transparent 10px),linear-gradient(0deg,#925a54 0 48%,transparent 49%)}
-
+.store-map .area-art {display:block;width:100%;height:76px;padding:8px;border-radius:12px;background:#e4efee;color:#154b52}
+.actions .practice-portrait {display:inline-block;vertical-align:middle;width:54px;height:52px;border-radius:12px;margin-right:8px;background:#deecec}
 
 /* 03 · Activity, life and exploration layouts */
 .activity-scene{
@@ -2131,3 +2069,59 @@ body.text-first .student-practice svg {display:none}
  .world-home .student-practice {display:grid;grid-template-columns:1fr;gap:.25em}
  .world-home .student-practice svg {display:none}
 }
+
+/* Shared place illustrations and accessible, optional scenario tools. */
+.world-welcome-person,.world-portrait,.cafe-play-welcome .world-morgan {overflow:hidden;background:#d5e8e3;border-radius:18px}
+.world-welcome-person {border-radius:50%}
+.world-welcome-person .world-morgan {height:100%;max-width:100%}
+.world-sticker.tool-icon:not(.world-quick-tile *) {color:#24506b;width:2.6em;height:2.6em;max-width:90%}
+.world-support .world-sticker.tool-icon {width:1.65em;height:1.65em}
+.world-aac-tile .world-sticker.symbol-no {color:#912f36}
+.world-aac-tile .world-sticker.symbol-yes {color:#145941}
+.world-aac-tile .world-sticker.symbol-water {color:#185385}
+.world-aac-tile .world-sticker.symbol-help {color:#913b21}
+.quiet-space .world-sticker.tool-icon {width:6em;height:6em}
+.map-tile .mode-art {width:100%;height:auto;max-height:110px}
+:is(.mode-art,.downtown-art,.recreation-art,.practice-thumbnail,.role-scene){border-radius:12px}
+.lessons .practice-thumbnail {flex:none;width:min(35%,8em);height:4em}
+.lessons .role-scene {display:block;width:100%;height:clamp(92px,22vh,165px)}
+.situation-stage {isolation:isolate;position:relative;overflow:hidden;height:clamp(128px,23vh,192px);border-radius:14px;background:#e0eae9}
+.situation-stage .avatar-backdrop {position:absolute;inset:0;width:100%;height:100%}
+.situation-stage .character-illustration {position:absolute;bottom:3%;height:86%;width:32%;left:16%}
+.situation-stage .character-illustration:last-child {left:53%}
+.situation-tools {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-block:8px}
+.situation-tools button,.situation-lines button {display:flex;align-items:center;justify-content:center;gap:.5em;min-width:0;min-height:48px;width:100%;max-width:100%;margin:0;text-align:center}
+.situation-room button {line-height:1.35;overflow-wrap:anywhere;text-align:center;justify-content:center;padding:.55em .7em}
+.situation-tools button[aria-expanded=true],.situation-lines button[aria-pressed=true] {background:#184461;color:white;text-decoration:underline;text-underline-offset:3px}
+.situation-sheet {border:2px solid #396783;border-radius:14px;padding:12px;background:white;overflow-wrap:anywhere}
+.situation-sheet h4 {margin:0 0 .65em;font-size:1.1em}
+.situation-sheet [role=status]:empty {margin:0}
+.situation-lines {display:grid;gap:8px}
+.prop-line {border-bottom:1px solid #bdccd2;padding-block:.45em}
+.count-row {display:grid;grid-template-columns:48px minmax(0,1fr) 48px;align-items:center;gap:6px;text-align:center;margin:12px 0}
+.count-row button {margin:0;font-size:1.4em;min-height:48px;padding:0}
+.count-row [aria-disabled=true] {color:#47526a;background:#e2e9ee}
+.count-tray {grid-column:1/-1;display:flex;gap:6px;flex-wrap:wrap;justify-content:center;padding:10px;background:#edf3f6;border-radius:8px}
+.count-tray .tool-icon {height:1.65em;width:1.65em}
+.count-tray .empty {color:#bcc8cc}
+.count-tray .existing {color:#273b59}
+.count-tray .added {color:#00695b}
+.situation-total {font-weight:700}
+:is(.simple-play,.text-first) :is(.situation-stage,.role-scene,.practice-thumbnail,.situation-tools svg) {display:none}
+.high-contrast-play .situation-sheet {background:white;color:black;border-color:black}
+.wide-controls .situation-tools {grid-template-columns:1fr}
+@media(max-width:480px){
+ .situation-tools button {flex-direction:column;padding:.45em .25em;font-size:1em}
+ .lessons .practice-thumbnail {width:30%;height:3.4em}
+ .lessons .situation-sheet {padding:8px}
+}
+
+body:not(.high-contrast-play) .world-panel :is(.map-tile,.object-card,.kitchen-tile,.skill-card,.visual-mode:not(.world-tile)):not([aria-pressed=true]):not(.here) {
+ background:white;color:#183652;border:1px solid #adc3ce;border-radius:14px;box-shadow:0 2px 5px #162e4210;
+}
+body:not(.high-contrast-play) .world-panel .map-tile.here {background:#e1f4ee;outline:3px solid #126961}
+body:not(.high-contrast-play) .world-panel :is(.activity-scene,.daily-scene,.immersive-kitchen,.leisure-scene,.personal-scene,.recreation-scene) {
+ border-radius:16px;background:#e7f0f2;border:1px solid #b8cdd6;box-shadow:none;
+}
+body:not(.high-contrast-play) .world-panel :is(.daily-art,.food-art,.furniture-art,.recreation-art) {filter:none}
+body:not(.high-contrast-play) .world-panel :is(.skill-card,.visual-mode,.kitchen-tile,.object-card):hover:not(:disabled) {outline:2px solid #15766a;outline-offset:1px}

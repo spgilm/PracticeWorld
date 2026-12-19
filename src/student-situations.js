@@ -307,6 +307,63 @@ const studentSituations=(()=>{
  ["The worker asks why the kits are open.","Explain that tape ran out","The worker requests tape.","Say the job is finished","The three kits are still open.","Check the supply note","Read the log with the worker","It says waiting for tape.","Tape is blocking the last step.","You flag the supply request together."],
  ["Your coworker brings tape and finishes two more kits.","Update the log to 11 done and 1 left","The next worker knows one kit remains.","Leave the old total","The log still says three are open.","Add the two new kits","Ask for a recount","You count eleven closed kits.","Only one is still open.","You update the log together."]);
 
+ // Everyday community decisions, with a change after the first agreement.
+ add("social","appointment","Reschedule an appointment","Appointment card · Thursday 3 pm. The last ride home leaves at 3:15.",
+ "Check both arrival and return times. You can request written confirmation.","What earlier appointments do you have?",
+ {start:ask("Your visit takes 30 minutes. You want time to reach your ride.",
+ ["Ask for an earlier time","early","The receptionist offers Thursday at 1."],
+ ["Check for another ride","ride","The next ride is Friday."]),
+ early:ask("You have class until 12:45. Travel takes 30 minutes.",
+ ["Ask about another day","friday","Friday at 10 is available."],
+ ["Accept 1 pm","late","You could not arrive before 1:15."]),
+ late:ask("You notice the overlap before you hang up.",
+ ["Explain the conflict","friday","The receptionist finds a Friday opening at 10."],
+ ["Keep looking later","hold","The office asks you to call back."]),
+ ride:ask("The office has a Friday opening at 10. Your ride arrives at 9:45.",
+ ["Choose Friday","friday","You can get there before 10."],
+ ["Check my other plans first","hold","No new time is booked yet."]),
+ friday:end("Friday at 10 works."),hold:end("You still need a new time.")});
+ follow("appointment",{
+  friday:["Your confirmation says Thursday at 10.","Point out the wrong day","The receptionist corrects it to Friday.","Ask for another copy","A new card lists Friday at 10.","Read back Friday at 10","The office confirms the appointment.","Show the new card to my driver","Your driver confirms the pickup."],
+  hold:["The receptionist asks about the original appointment.","Ask to cancel Thursday","They confirm it is canceled.","Ask when I can call back","The desk opens tomorrow at 9.","Write down the cancellation","You still need to book a new visit.","Set a reminder to call","You plan to check both appointments tomorrow."]
+ });
+ add("social","return","Return a damaged purchase","Receipt · Lamp $12. Store policy · Return with receipt within 14 days. Purchased 5 days ago.",
+ "Describe what happened. Check whether you want a refund or a replacement.","This lamp arrived cracked. What are my options?",
+ {start:ask("You open the box at home. The lamp is cracked.",
+ ["Bring the lamp and receipt","desk","The clerk checks the date."],
+ ["Contact the store first","call","The clerk asks for your receipt number."]),
+ call:ask("You cannot find the email. You have the paper receipt.",
+ ["Read the number from the paper","desk","The number matches the sale."],
+ ["Ask to bring it in","visit","You bring the receipt to the counter."]),
+ visit:ask("The counter is crowded.",
+ ["Wait in the quieter line","desk","A clerk checks the receipt."],
+ ["Ask about returning later","later","The clerk writes the opening hours down."]),
+ desk:ask("The clerk can replace it or return the money.",
+ ["Ask for my $12 back","refund","The clerk opens the refund screen."],
+ ["Ask for another lamp","replace","They check the shelf for the same lamp."]),
+ refund:end("You chose a refund."),replace:end("You chose a replacement."),later:end("You have nine days left in the return window.")});
+ follow("return",{
+  refund:["The screen shows $10.","Show the $12 receipt","The clerk corrects the amount.","Ask for an explanation","The clerk checks the sale and sees a $2 difference.","Confirm the new total","The refund is $12.","Request the corrected receipt","You get a copy showing $12."],
+  replace:["Only the display lamp is left.","Ask to inspect it","There is a scratch on its base.","Ask about new stock","A new shipment arrives Friday.","Decline the scratched lamp","The clerk offers a refund.","Request a hold until Friday","A new lamp will be set aside."],
+  later:["You can return in two days or next month.","Plan a visit in two days","That is within the return window.","Ask about quieter hours","The clerk recommends tomorrow morning.","Keep the receipt with the box","You have both items ready.","Plan for tomorrow morning","You choose a quieter time."]
+ });
+ add("social","neighbor","Talk about noise at home","Apartment · Music next door is keeping you awake. The building has a staffed front desk.",
+ "You can choose how to communicate. You do not have to approach a neighbor.","The music is keeping me awake. Could you turn it down?",
+ {start:ask("You want a quieter room. Which option feels comfortable?",
+ ["Message the front desk","desk","Staff ask what you can hear."],
+ ["Text my neighbor","neighbor","Your neighbor asks if it is the music or the TV."]),
+ desk:ask("What would you tell staff?",
+ ["Describe the music and the time","help","Staff offer to contact the neighbor."],
+ ["Ask for help writing it down","help","You describe the sound with support."]),
+ neighbor:ask("You hear a loud bass beat.",
+ ["Ask to turn down the bass","quiet","The bass stops."],
+ ["Ask the front desk to help instead","help","Staff offer to handle it."]),
+ help:end("The desk contacts your neighbor."),quiet:end("You can rest now.")});
+ follow("neighbor",{
+  help:["Staff ask whether you want a follow-up call.","Request a text instead","They can message you in ten minutes.","Decline a call","Staff explain how to reach them again.","Confirm text works","You can keep the phone on silent.","Save the desk number","You can contact the desk if the noise returns."],
+  quiet:["The next day the neighbor asks about future music.","Discuss quiet hours","They suggest headphones after 9.","Ask to use messages","They agree to text before having guests.","Agree on a time","You both know the plan.","Confirm my preference","You can answer by text."]
+ });
+
  return {tracks,stories};
 })();
 if(typeof module!=="undefined")module.exports=studentSituations;

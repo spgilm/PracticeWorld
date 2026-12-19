@@ -11,13 +11,9 @@ function scene(id){if(!Object.hasOwn(scenes,id))return null;const [sky,ground,wa
 function icon(id){return Object.hasOwn(icons,id)?icons[id]:"";}
 function actionIcon(label){if(/^Pick up /i.test(label))return icon("pick");if(/^Place /i.test(label))return icon("place");if(/^(Return |Retrieve )/i.test(label))return icon("return");if(/^(Talk to |Approach |Move closer to )/i.test(label))return icon("person");if(/^(Go to |Move |Explore on foot)/i.test(label))return icon("move");if(/^(Take a break|Pause practice)$/i.test(label))return icon("pause");if(/^Resume /i.test(label))return icon("resume");if(/^(End practice|Choose a scenario)$/i.test(label))return icon("back");if(/^Open communication tools$/i.test(label))return icon("talk");if(/^Play preferences$/i.test(label))return icon("settings");return "";}
 function decorate(b,symbol){if(symbol){const i=document.createElement("span");i.className="action-symbol";i.setAttribute("aria-hidden","true");i.textContent=symbol;b.prepend(i);}return b;}
-function art(id){const d=scene(id);if(!d)throw Error("Unknown scene");const ns="http://www.w3.org/2000/svg",svg=document.createElementNS(ns,"svg");svg.setAttribute("viewBox","0 0 280 130");svg.setAttribute("aria-hidden","true");svg.classList.add("mode-art");
-function shape(tag,attrs){const e=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,String(v));svg.append(e);}
-const rect=(x,y,width,height,fill,rx=0)=>shape("rect",{x,y,width,height,fill,rx}),circle=(cx,cy,r,fill)=>shape("circle",{cx,cy,r,fill}),path=(d,fill)=>shape("path",{d,fill});
-rect(0,0,280,130,d.sky,10);rect(0,85,280,45,d.ground);
-function person(x,y,shirt,skin){circle(x,y-17,9,skin);path("M"+(x-9)+" "+(y-19)+"q9 -14 18 0v-5h-18z","#493b35");rect(x-12,y-7,24,22,shirt,7);rect(x-10,y+14,8,12,"#465860",3);rect(x+2,y+14,8,12,"#465860",3);}
-if(d.kind==="town"){rect(0,99,280,20,"#d8c8af");for(const [x,y,w,h] of [[18,38,74,52],[173,31,83,59]]){rect(x,y,w,h,d.wall,3);path("M"+(x-7)+" "+y+"l"+(w/2+7)+" -25 "+(w/2+7)+" 25z",d.roof);rect(x+10,y+12,17,17,"#92b7bd",2);rect(x+w-29,y+20,18,h-20,"#896a4d",2);}circle(127,44,21,"#69956b");rect(123,62,8,27,"#806247",2);person(112,96,"#286c62","#dca878");person(152,96,"#895c94","#a87554");}
-else if(d.kind==="room"){rect(10,12,260,77,d.wall,5);rect(29,27,65,38,"#94becb",4);rect(27,26,69,4,"#fff4de");rect(58,27,4,38,"#fff4de");rect(177,50,81,35,d.roof,10);rect(171,72,94,22,d.roof,6);rect(183,77,70,12,"#b4cdb6",3);rect(125,76,37,21,"#9a7652",5);person(100,93,"#286c62","#dca878");person(150,89,"#895c94","#a87554");}
-else{rect(12,18,256,71,d.wall,4);for(const x of [25,100,175]){rect(x,30,58,51,"#8b6c4e",3);for(const y of [37,55,70]){rect(x+4,y,50,3,"#e6c6a0");for(let i=0;i<5;i++)rect(x+7+i*9,y-9,6,8,["#a8433b","#e8bd65","#587f8e","#718f65","#9d6b9e"][i],1);}}person(88,96,"#286c62","#dca878");person(151,96,d.roof,"#a87554");}return svg;}
+function art(id){
+ if(!scene(id))throw Error("Unknown scene");
+ return placeArt.draw(id,"mode-art");
+}
 const api={scene,icon,actionIcon,art,decorate};if(typeof module!=="undefined")module.exports=api;else globalThis.visualKit=api;
 })();
