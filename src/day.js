@@ -89,11 +89,11 @@
   // Closed vocabulary prevents free-text personal details from entering the demo.
   const sources = ["Member report", "Direct staff observation"];
   const examples = [
-    ["Alex said they wanted a break.", "Alex said they wanted to continue."],
-    ["Alex pointed to the break card.", "Alex selected a different activity."]
+    ["Alex said they wanted a break.", "Alex said they wanted to continue.", "Alex said the room was too loud.", "Alex asked for headphones."],
+    ["Alex pointed to the break card.", "Alex selected a different activity.", "Alex put on headphones.", "Alex moved to the quiet area."]
   ];
   function record(source,example,time) {
-    if (![0,1].includes(source) || ![0,1].includes(example)) throw Error("Choose a practice example.");
+    if (!Number.isInteger(source) || !Number.isInteger(example) || !examples[source]?.[example]) throw Error("Choose a practice example.");
     return Object.freeze({source:sources[source],text:examples[source][example],recordedAt:time.toISOString()});
   }
   /** Reorder by stable identity without rewriting activity records. */

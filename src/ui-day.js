@@ -21,7 +21,7 @@ const dayWorkspace = (() => {
     return days.get(active);
   }
 
-  /** A profile separates practice schedules only. No account or personal information. */
+  /** A profile separates practice schedules and temporary AAC boards. No account or personal information. */
   function scheduleSettings(redraw) {
     const panel=el("details",undefined,"day-picker schedule-settings");
     const summary=el("summary");
@@ -40,6 +40,7 @@ const dayWorkspace = (() => {
     }
     refresh();
     select.onchange=()=>{
+      switchPracticeBoard(active,select.value);
       active=select.value;
       refresh();
       redraw();
@@ -58,7 +59,7 @@ const dayWorkspace = (() => {
       }
     }
     actions.append(button("Save schedule",()=>persist(true)),button("Delete saved schedule",()=>persist(false)));
-    panel.append(summary,label,el("p","Anyone using this browser can open saved schedules. Save the activity order and view only. Done marks clear on reload."),actions,feedback);
+    panel.append(summary,label,el("p","Switching also changes the communication board. Anyone using this browser can open saved schedules. Save the activity order and view only. Done marks clear on reload."),actions,feedback);
     return {panel,picker,refresh};
   }
 
@@ -266,5 +267,5 @@ const dayWorkspace = (() => {
     });
     dialog.append(bar,notes,quiz,plan);
   }
-  return {showDay,showStaff};
+  return {showDay,showStaff,profile:()=>active};
 })();

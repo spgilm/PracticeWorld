@@ -86,3 +86,11 @@ test("schedule templates keep order and view without progress or private fields"
     assert.throws(()=>kit.restorePlan(JSON.stringify({ids,view:"full"})));
   assert.throws(()=>kit.restorePlan('{"ids":[],"view":"unknown"}'));
 });
+
+test("sensory examples retain source and reject out-of-range or coerced event IDs",()=>{
+  const time=new Date();
+  assert.equal(kit.record(0,3,time).text,"Alex asked for headphones.");
+  assert.equal(kit.record(1,2,time).text,"Alex put on headphones.");
+  for(const id of [-1,4,"2",null,1.5]) assert.throws(()=>kit.record(0,id,time));
+  assert.throws(()=>kit.record(2,0,time));
+});

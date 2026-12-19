@@ -153,3 +153,40 @@ test("schedule slots isolate progress and save only an explicit template",async(
   await expect(dialog.locator(".day-row")).toHaveCount(4);
   await expect(dialog.locator(".day-row").first()).toContainText("Visit the café");
 });
+
+test("profiles separate sensory drafts, vocabulary and board preferences",async({page})=>{
+  await page.setViewportSize({width:320,height:800});
+  await page.goto(url);
+  const dialog=page.getByRole("dialog");
+  const board=dialog.locator(".world-aac-board");
+  async function switchTo(name){
+    await page.keyboard.press("Escape");
+    await press(page,"My day");
+    await dialog.locator(".schedule-settings summary").click();
+    await dialog.getByRole("combobox",{name:"Schedule profile"}).selectOption(name);
+    await press(dialog,"Communication tools");
+  }
+  await press(page,"Open communication tools");
+  await dialog.getByText("Board settings · Sun").click();
+  await dialog.getByLabel("Open next time on").selectOption("sensory");
+  await dialog.getByLabel("Larger tiles").check();
+  await press(dialog,"Sensory");
+  await expect(board.getByRole("button")).toHaveCount(8);
+  await press(board,"I need quiet");
+  expect(await dialog.evaluate(d=>d.scrollWidth<=d.clientWidth+1)).toBe(true);
+  await dialog.getByLabel("Shared custom word").fill("Sunflower");
+  await press(dialog,"Add shared word");
+  await press(board,"Sunflower");
+  await switchTo("Moon");
+  await expect(dialog.locator(".world-message")).toHaveText("Your message is empty.");
+  await expect(board).not.toHaveClass(/large-tiles/);
+  await press(dialog,"My words");
+  await expect(board.getByRole("button")).toHaveCount(0);
+  await switchTo("Sun");
+  await expect(board).toHaveClass(/large-tiles/);
+  await expect(board.getByRole("button",{name:"I need quiet"})).toBeVisible();
+  await expect(dialog.locator(".world-message")).toHaveText("I need quiet Sunflower");
+  await press(dialog,"My words");
+  await expect(board.getByRole("button",{name:"Sunflower"})).toBeVisible();
+  expect(await page.evaluate(()=>JSON.stringify(localStorage))).not.toContain("Sunflower");
+});

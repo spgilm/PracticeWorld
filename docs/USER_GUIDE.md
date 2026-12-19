@@ -54,8 +54,8 @@ moves an activity to the end. **Done** and **Undo** change completion.
 Opening a game leaves completion alone. Choose a scenario returns home.
 The schedule survives that return. Open **Schedule profile** in My day or
 Staff practice → Schedule to switch between Sun, Moon and Star. Each keeps
-a separate day and view. These are schedule slots only. Games, communication
-and staff tools are shared. Anyone using the browser can access all slots.
+a separate day and view. Each also has a separate temporary communication board. Games and
+staff tools are shared. Anyone using the browser can access all slots.
 
 **Save schedule** remembers the selected activities, order and view in this
 browser. Reload starts on Sun and loads each saved plan when selected.
@@ -97,6 +97,17 @@ to take it off today's list. Staff practice → Schedule edits the same day.
 An empty day is allowed. Adding an activity back keeps its Done status until
 Reset practice day or a reload. Each of the eight activities can appear once.
 
-In Communication tools, Phrases and Feelings add one selection at a time to
+In Communication tools, open **Board settings** to choose the starting category
+and larger tiles for the active profile until reload. Switch profiles under
+My day → Schedule profile. My words and draft messages stay in memory for
+each profile. Choose a scenario clears words and drafts across all profiles.
+Profiles have no access controls. Use fictional examples only.
+
+**Sensory** offers requests for quiet, headphones, space and other supports.
+These build a message without changing device settings or creating a note.
+Staff practice includes separate fictional examples of sensory requests and
+observations. Choose the information source before selecting an example.
+
+Phrases and Feelings add one selection at a time to
 your message. Undo removes the last selection. Speak shared message reads
 the draft using local speech. Choosing a phrase never sends a staff note.
