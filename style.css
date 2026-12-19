@@ -1824,8 +1824,8 @@ body:not(.high-contrast-play) .panel.world-home {margin:0; padding:0; border:0; 
 .world-home .page-choices button {background:transparent; color:#304660; border-color:transparent; font-weight:650; font-size:1em}
 .world-home .page-choices button:hover:not([aria-pressed=true]) {background:#ffffffbf; border-color:transparent}
 body:not(.high-contrast-play) .world-home .page-choices button[aria-pressed=true] {background:white; border-color:white; color:#075e59; box-shadow:0 2px 6px #142d4721; text-decoration:none; font-weight:800}
-.world-home .world-welcome {display:grid; grid-template-columns:48px minmax(0,1fr); grid-template-rows:auto auto; gap:12px; align-content:center; min-height:232px; padding:30px 51% 30px 36px; background:linear-gradient(110deg,#e2f6f8 15%,#c5ecf8 65%,#a8e0f4); border-radius:26px; margin:0 0 22px}
-.world-home .harbor {position:absolute; inset:auto 0 0 auto; width:62%; height:auto; z-index:-1; mask-image:linear-gradient(90deg,transparent,#000 24%)}
+.world-home .world-welcome {display:grid; grid-template-columns:48px minmax(0,1fr); grid-template-rows:auto auto; gap:12px; align-content:center; min-height:268px; padding:30px 51% 30px 36px; background:linear-gradient(110deg,#e2f6f8 15%,#c5ecf8 65%,#a8e0f4); border-radius:26px; margin:0 0 22px}
+.world-home .harbor {position:absolute; inset:auto 0 0 auto; width:62%; height:auto; max-height:100%; z-index:-1; mask-image:linear-gradient(90deg,transparent,#000 24%)}
 .world-home .world-welcome-person {width:48px; height:48px; border:2px solid white; box-shadow:0 2px 5px #17395720}
 .world-home .world-welcome-copy {display:contents}
 .world-home .world-welcome-copy h3 {font-weight:650; font-size:1.02em; letter-spacing:-.01em; color:#205670}
@@ -1852,7 +1852,7 @@ body:not(.high-contrast-play) .lessons .lesson-entry {border:1px solid #b4cbd7; 
 body:not(.high-contrast-play) .lessons .lesson-entry:hover {background:#e7f7f4; border-color:#117468}
 body:not(.high-contrast-play) .world-audio-section {background:transparent; border:0; padding:0}
 .world-audio-section .audio-quick {background:transparent; gap:10px; padding:0}
-.world-audio-section .audio-quick button {flex:1 1 175px; border:1px solid #b9ccd8; box-shadow:none; border-radius:13px; min-height:48px; margin:0}
+.world-audio-section .audio-quick button {display:flex; align-items:center; justify-content:center; text-align:center; flex:1 1 175px; border:1px solid #b9ccd8; box-shadow:none; border-radius:13px; min-height:48px; margin:0}
 .simple-play .harbor,.high-contrast-play .harbor {display:none}
 body:is(.simple-play,.high-contrast-play) .world-home .world-welcome {padding:22px; min-height:0}
 body.high-contrast-play .launch-figure {background:#fff}

@@ -134,7 +134,10 @@ for(const width of [320,768,1280]) test("illustrated home cards reflow without c
   await page.goto(url);
   const cards=page.locator(".launch-deck button");
   await expect(cards).toHaveCount(4);
-  await expect(page.locator(".harbor")).toBeVisible();
+  const harbor=page.locator(".harbor");
+  await expect(harbor).toBeVisible();
+  expect(await harbor.evaluate(art=>art.getBoundingClientRect().top>=art.parentElement.getBoundingClientRect().top-1)).toBe(true);
+  expect(await page.locator("#audio-quick button").evaluateAll(items=>items.every(item=>getComputedStyle(item).textAlign==="center"))).toBe(true);
   for(const large of [false,true]){
     if(large) await page.getByLabel("Larger text",{exact:true}).check();
     const positions=await cards.evaluateAll(items=>items.map(item=>{
