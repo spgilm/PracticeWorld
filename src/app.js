@@ -162,6 +162,7 @@ function launchPractice(id){
   const [kind,target]=id.split(":");
   if(kind==="daily"){openDaily(target,false);return;}
   if(kind==="kitchen"){kitchen=J.start(target);mode="kitchen";render();focusTitle();return;}
+  if(kind==="skill"){openSkillsPractice(target);return;}
   if(["snack","shop","pet"].includes(id)){mode="learner-hub";if(id==="snack")openCafePlay();else openMarketPlay(id);return;}
   if(id==="friend"||id==="cafe")openLearnerChat(id);
   else{guidedReturn=true;openPersonal(id);}
@@ -241,10 +242,17 @@ function organizeHome(panel, {quick,games,edit,exploreChoices,dayButton,staffEnt
   practice.replaceChildren(toolIcon("book"),el("strong","Practice real situations"),description);
   practice.dataset.secondaryScan="true";
   deck.before(practice);
+  const skills=button("Work and community skills",()=>openSkillsPractice(),"student-practice skills-practice-entry");
+  const skillsNote=el("span","Jobs · Money · Safety");
+  skillsNote.id="skills-areas";
+  skills.setAttribute("aria-describedby",skillsNote.id);
+  skills.replaceChildren(toolIcon("bag"),el("strong","Work and community skills"),skillsNote);
+  skills.dataset.secondaryScan="true";
+  practice.after(skills);
   // AccessFlow's visual schedule leads the home page: Now, Next and support before everything else.
   const now=dayWorkspace.nowCard();
   (panel.querySelector(".world-welcome") || practice).before(now);
-  const groups = new Map([[now,"home"],[practice,"home"],[quick,"places"],[games,"play"],[deck,"home"],
+  const groups = new Map([[now,"home"],[practice,"home"],[skills,"home"],[quick,"places"],[games,"play"],[deck,"home"],
     [studentLessons,"skills"],[staffLessons,"staff"],[staffEntry,"staff"],[foldAll,"all"]]);
   const categories = {"staff-training":"staff","dsp-academy":"staff",adventures:"play",
     "hands-on":"play",workplace:"skills","life-skills":"skills",conversations:"places","communication-lab":"skills"};
@@ -261,7 +269,7 @@ function organizeHome(panel, {quick,games,edit,exploreChoices,dayButton,staffEnt
   heading.setAttribute("aria-live","polite");
   const prompts={places:"Where would you like to go?",play:"Choose a game",skills:"What would you like to learn?",staff:"Staff training and practice",all:"All activities"};
   const bar=pageChoices("Activity pages",pages,initial,key=>{
-    for(const [node,group] of groups) node.hidden=key!=="all" && key!==group && !(node===practice && key==="skills");
+    for(const [node,group] of groups) node.hidden=key!=="all" && key!==group && !((node===practice || node===skills) && key==="skills");
     panel.dataset.page=key;
     heading.hidden=key==="home";
     heading.textContent=prompts[key] || "";

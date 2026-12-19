@@ -5,6 +5,7 @@
 [Play PracticeWorld](https://practiceworld.onrender.com/) | [Start here: player guide](docs/USER_GUIDE.md) | [Documentation index](docs/README.md)
 
 ## What can I do?
+- Practice **work and community skills**: 20 short scenarios on finding a job, interviews, first days, directions, mistakes, coworkers, customers, calling in sick, pay, banking, medicine, doctors, food allergies, buses, scams, strangers and personal space.
 - Follow **My day**, the visual schedule carried over from AccessFlow: a big Now card with Next, picture steps one at a time, First / Then, and your own activities. It saves in this browser only.
 - Start playing: choose a simple activity, talk with Morgan, visit a café or go bowling.
 - Make a snack by stacking illustrated ingredients; plant, water and harvest a garden.

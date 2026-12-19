@@ -1,0 +1,92 @@
+/** Work and community practice dialog: choose a group, play a scenario with people in the scene,
+ * review choices and retry any step. Nothing is saved; closing the dialog discards progress. */
+"use strict";
+/**
+ * Open the work and community practice dialog.
+ * @param {string} [storyId] Optional "skill-…" or bare id to open a scenario directly (from My day).
+ * @returns {void} Mounts a native dialog owned by dayWorkspace.open.
+ */
+function openSkillsPractice(storyId) {
+  const data=globalThis.jobCommunity;
+  const E=globalThis.practiceEngine;
+  const dialog=dayWorkspace.open("Work and community practice");
+  dialog.classList.add("lessons","skills-practice");
+  dialog.addEventListener("close",stopSpeech,{once:true});
+  const page=el("div");
+  const support=el("div",undefined,"lesson-support");
+  support.append(button("Use communication tools",()=>document.getElementById("shared-aac-toggle").click()),
+    button("Quiet space",openQuietSpace));
+  dialog.append(page,support);
+  const wanted=storyId && data.stories.find(s=>s.id===storyId || s.id==="skill-"+storyId);
+  let group=wanted?.group || data.groups[0][0];
+
+  function list(previous) {
+    stopSpeech();
+    const items=el("div");
+    const bar=pageChoices("Practice group",data.groups.map(([id,title])=>[id,title]),group,key=>{
+      group=key;
+      const [,title,goal]=data.groups.find(([id])=>id===key);
+      const heading=el("h3",title);
+      heading.tabIndex=-1;
+      items.replaceChildren(heading,el("p",goal));
+      for(const story of data.stories.filter(s=>s.group===key)) {
+        const entry=button(story.title,()=>play(story,[E.begin(story)]),"lesson-entry");
+        entry.dataset.story=story.id;
+        entry.prepend(sceneWithPeople(story.setting,"practice-thumbnail",story.cast));
+        items.append(entry);
+      }
+    });
+    bar.classList.add("skills-groups");
+    page.replaceChildren(bar,items);
+    (previous && items.querySelector('[data-story="'+previous.id+'"]') || items.querySelector("h3")).focus();
+  }
+
+  function review(story,path) {
+    const box=el("details");
+    box.append(el("summary","Review my choices"));
+    const steps=el("ol");
+    path.at(-1).history.forEach((item,i)=>{
+      const line=el("li");
+      line.append(el("p",story.nodes[path[i].node].text),el("strong",item.label),el("p",item.feedback),
+        button("Retry choice "+(i+1),()=>play(story,path.slice(0,i+1))));
+      steps.append(line);
+    });
+    box.append(steps);
+    return box;
+  }
+
+  /** Previous immutable states stay in memory only while the story is open. */
+  function play(story,path) {
+    stopSpeech();
+    const state=path.at(-1);
+    const node=story.nodes[state.node];
+    const last=state.history.at(-1);
+    const heading=el("h3",story.title+(node.end?" · Outcome":" · Choice "+path.length));
+    heading.tabIndex=-1;
+    page.replaceChildren(heading,sceneWithPeople(story.setting,"role-scene",story.cast),el("p",story.card,"practice-card"));
+    if(last) page.append(el("p",last.feedback,"lesson-feedback"));
+    page.append(el("p",node.text,node.end?"lesson-outcome":"lesson-prompt"));
+    const audio=el("div",undefined,"day-actions");
+    audio.append(button("Read aloud",()=>practiceAudio.readText([last?.feedback,node.text].filter(Boolean).join(" "))),
+      button("Stop reading",stopSpeech));
+    page.append(audio);
+    if(!node.end) {
+      const choices=el("div",undefined,"lesson-choices");
+      node.choices.forEach((option,index)=>{
+        choices.append(button(option.label,()=>play(story,[...path,E.select(story,state,index)]),"lesson-answer"));
+      });
+      page.append(choices);
+    } else {
+      page.append(review(story,path));
+    }
+    const nav=el("div",undefined,"day-actions");
+    if(path.length>1) nav.append(button("Go back one step",()=>play(story,path.slice(0,-1))));
+    if(node.end) nav.append(button("Try it again",()=>play(story,[E.begin(story)])));
+    nav.append(button("Back to scenarios",()=>list(story)));
+    page.append(nav);
+    heading.focus();
+  }
+
+  if(wanted) play(wanted,[E.begin(wanted)]);
+  else list();
+}

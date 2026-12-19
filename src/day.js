@@ -19,7 +19,8 @@
   /** Every "Practice this" link must name one of these launch targets. */
   const practiceTargets = [...choices.map(([id])=>id),
     "daily:laundry","daily:tidy","daily:shopping","daily:travel","daily:routine",
-    "kitchen:sandwich","kitchen:fruit","kitchen:cereal"];
+    "kitchen:sandwich","kitchen:fruit","kitchen:cereal",
+    "skill:first-day","skill:directions","skill:bank","skill:doctor","skill:pharmacy","skill:sick"];
 
   const groups = [
     ["morning","Morning"],["home","Home and chores"],["food","Meals"],["work","Work and program"],
@@ -36,7 +37,7 @@
     a("brush-teeth","morning","🪥","Brush teeth","Clean my teeth with a toothbrush and toothpaste.",["🪥 Get my toothbrush","🧴 Add toothpaste","⬆️ Brush top teeth","⬇️ Brush bottom teeth","🚰 Rinse and spit"]),
     a("shower","morning","🚿","Take a shower","Wash my hair and body.",["🌡️ Set the water warm","🧴 Wash my hair","🧼 Wash my body","🚿 Rinse off","🧻 Dry with a towel"]),
     a("groom","morning","🪞","Get ready in the mirror","Deodorant, hair and shaving if I want to.",["🧴 Put on deodorant","💇 Comb or brush my hair","🪒 Shave if I want to","🪞 Check the mirror"]),
-    a("medication","morning","💊","Take my medication","Take medication with support, as directed.",["👤 Check with my support person","💊 Get my medication","🥤 Get water","✅ Take my medication","📝 Mark it on my chart"]),
+    a("medication","morning","💊","Take my medication","Take medication with support, as directed.",["👤 Check with my support person","💊 Get my medication","🥤 Get water","✅ Take my medication","📝 Mark it on my chart"],"skill:pharmacy"),
     a("make-bed","morning","🛏️","Make my bed","Straighten the bed for the day.",["🛏️ Pull up the sheet","🟦 Pull up the blanket","🛋️ Fluff the pillow","✅ Look at my bed"]),
     a("breakfast","food","🥣","Breakfast","Eat the morning meal.",["🪑 Sit at the table","🥣 Get my food","🥄 Use a spoon or fork","😋 Eat","🧽 Clean up"],"kitchen:cereal"),
     a("laundry","home","🧺","Do laundry","Wash, dry and put away clothes.",["🧺 Sort light and dark clothes","🫧 Put clothes and soap in the washer","▶️ Start the washer","🌀 Move clothes to the dryer","👕 Fold and put away"],"daily:laundry"),
@@ -54,15 +55,15 @@
     a("dinner","food","🍝","Dinner","Eat the evening meal.",["🧼 Wash my hands","🍽️ Set the table","🍝 Serve the food","😋 Eat","🧽 Clear my plate"]),
     a("ready-work","work","💼","Get ready for work","Have what I need before I leave.",["👕 Put on work clothes","🪪 Get my ID badge","🍱 Get my lunch","🔑 Get my keys","🚪 Leave on time"]),
     a("bus","work","🚌","Take the bus","Ride the bus to where I am going.",["🕒 Check the bus time","🚏 Walk to the bus stop","🔢 Check the bus number","💳 Pay or show my pass","🔔 Ring the bell for my stop"],"daily:travel"),
-    a("start-shift","work","⏱️","Start my shift","Arrive, check in and begin work.",["👋 Say hello to my supervisor","⏱️ Clock in","🧥 Put my things away","📋 Check my task list","✅ Start my first task"]),
+    a("start-shift","work","⏱️","Start my shift","Arrive, check in and begin work.",["👋 Say hello to my supervisor","⏱️ Clock in","🧥 Put my things away","📋 Check my task list","✅ Start my first task"],"skill:first-day"),
     a("stock-shelves","work","📦","Stock shelves","Put new items on the shelf.",["📦 Get the box","🏷️ Match the label","🔙 Move old items to the front","➡️ Put new items in back","🧹 Break down the box"]),
-    a("fold-towels","work","🧺","Fold towels","Fold and stack towels neatly.",["🧺 Get the towels","↔️ Fold in half","↕️ Fold in half again","📚 Stack them neatly","🔢 Count the stack"]),
+    a("fold-towels","work","🧺","Fold towels","Fold and stack towels neatly.",["🧺 Get the towels","↔️ Fold in half","↕️ Fold in half again","📚 Stack them neatly","🔢 Count the stack"],"skill:directions"),
     a("work-break","work","☕","Take my work break","Rest and come back on time.",["⏱️ Check my break time","🧥 Put my work down","☕ Have a drink or snack","🪑 Rest","⏱️ Go back on time"]),
     a("end-shift","work","🏁","End my shift","Finish up and head home.",["🧹 Clean my work area","📋 Tell my supervisor what I finished","⏱️ Clock out","🧥 Get my things","👋 Say goodbye"]),
     a("day-program","work","🏢","Go to day program","Arrive and choose my activities.",["🎒 Get my bag","🚐 Ride to program","👋 Say hello","📅 Check today's activities","🙋 Choose what to join"]),
     a("grocery","community","🛒","Grocery shopping","Buy what is on my list.",["📝 Make a list","💵 Bring money or my card","🛒 Get a cart","✅ Find items on my list","💳 Pay at the register"],"shop"),
-    a("bank","community","🏦","Go to the bank","Do my banking safely.",["🪪 Bring my ID and card","🚶 Wait in line","👋 Tell the teller what I need","🧾 Check my receipt","👛 Put money away safely"]),
-    a("doctor","community","🩺","Doctor appointment","Check in and talk about my health.",["📅 Check the time","🪪 Bring my ID and insurance card","🗣️ Check in at the desk","🪑 Wait to be called","💬 Tell the doctor how I feel"]),
+    a("bank","community","🏦","Go to the bank","Do my banking safely.",["🪪 Bring my ID and card","🚶 Wait in line","👋 Tell the teller what I need","🧾 Check my receipt","👛 Put money away safely"],"skill:bank"),
+    a("doctor","community","🩺","Doctor appointment","Check in and talk about my health.",["📅 Check the time","🪪 Bring my ID and insurance card","🗣️ Check in at the desk","🪑 Wait to be called","💬 Tell the doctor how I feel"],"skill:doctor"),
     a("cafe","community","☕","Go to the café","Order a drink or food.",["🚶 Get in line","📋 Read the menu","🗣️ Order","💳 Pay","🪑 Find a seat"],"cafe"),
     a("walk","community","🚶","Go for a walk","Get outside and come back home.",["👤 Tell someone where I am going","👟 Put on shoes","🧥 Get a jacket if needed","🚪 Go outside","🏠 Come home"]),
     a("bowling","community","🎳","Go bowling","Bowl with friends.",["👟 Get bowling shoes","⚖️ Pick a ball","🎳 Take my turn","👏 Cheer for others","👟 Return the shoes"],"bowling"),

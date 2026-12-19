@@ -20,3 +20,4 @@ This narrative is a summary, not a replacement for exact CI logs. No actual part
 
 - December 19: AccessFlow's visual schedule merged as My day (Now/Next home card, full page, one-step-at-a-time picture steps, 45-activity adult library and make-your-own, saved in the browser). Staff practice's schedule tab moved to My day's Change my day.
 - December 19: All-ages pass. Student wording replaced across the app; My day uses Mulberry adult AAC symbols (CC BY-SA 4.0); the cast spans ages with glasses, white hair, a cane and a communication device; avatars gain an Age look; place cards and practice thumbnails show people.
+- December 19: Work and community practice: 20 branching scenarios in five groups with people in every scene, a repair route and a supported route in each, and My day "Practice this" links for shifts, folding, banking, the doctor and the pharmacy.
