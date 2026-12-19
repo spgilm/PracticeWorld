@@ -128,3 +128,25 @@ test("keyboard page exploration leaves the selected page unchanged until activat
   await page.keyboard.press("Enter");
   await expect(control(dialog,"Done").first()).toBeFocused();
 });
+
+for(const width of [320,768,1280]) test("illustrated home cards reflow without cutting off labels at "+width,async({page})=>{
+  await page.setViewportSize({width,height:900});
+  await page.goto(url);
+  const cards=page.locator(".launch-deck button");
+  await expect(cards).toHaveCount(4);
+  await expect(page.locator(".harbor")).toBeVisible();
+  for(const large of [false,true]){
+    if(large) await page.getByLabel("Larger text",{exact:true}).check();
+    const positions=await cards.evaluateAll(items=>items.map(item=>{
+      const label=item.querySelector(".launch-label");
+      const bounds=item.getBoundingClientRect(),text=label.getBoundingClientRect();
+      return {top:bounds.top,inside:text.bottom<=bounds.bottom+1 && label.scrollWidth<=label.clientWidth+1 && bounds.right<=innerWidth};
+    }));
+    expect(positions.every(item=>item.inside)).toBe(true);
+    if(width===1280) expect(new Set(positions.map(p=>p.top)).size).toBe(1);
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+  }
+  await press(page,"Play preferences");
+  await press(page,"Simplify scenery");
+  await expect(page.locator(".harbor")).toBeHidden();
+});

@@ -123,7 +123,7 @@ function stopSpeech(){globalThis.practiceAudio?.stop();}
  * @returns {void} Clears active world state and private drafts; retains explicitly supported appearance/preferences.
  * @sideEffects Stops speech, resets in-memory feature models, creates new dashboard controls.
  */
-function home(){resetPracticeSession();const p=panel("Choose a practice experience");p.classList.add("world-home");p.append(worldWelcome());const exploreChoices=el("div",undefined,"grid visual-launcher"),staffChoices=el("div",undefined,"grid visual-launcher");for(const [role,label] of [["learner","Explore the student town"],["staff","Explore the staff residence"]]){const b=button(label,()=>{exploration=X.start(role,Math.floor(Math.random()*4294967296));roomGame=newAvatarRoom(role);mode="explore";render();focusTitle();},"primary visual-mode");b.prepend(V.art(role==="learner"?"town":"residence"));if(role==="learner"){const start=worldTile("Start playing",startLearnerPlay,"play","lilac");start.classList.add("guided-launch");const townArt=worldSticker("town");townArt.classList.add("mode-art");b.replaceChildren(townArt,document.createTextNode(label));b.classList.add("world-tile","tone-sky");exploreChoices.classList.add("world-home-tiles");exploreChoices.append(start,b);}else staffChoices.append(b);}p.append(exploreChoices);
+function home(){resetPracticeSession();const p=panel("Choose a practice experience");p.classList.add("world-home");p.append(worldWelcome());const exploreChoices=el("div",undefined,"grid visual-launcher"),staffChoices=el("div",undefined,"grid visual-launcher");for(const [role,label] of [["learner","Explore the student town"],["staff","Explore the staff residence"]]){const b=button(label,()=>{exploration=X.start(role,Math.floor(Math.random()*4294967296));roomGame=newAvatarRoom(role);mode="explore";render();focusTitle();},"primary visual-mode");b.prepend(V.art(role==="learner"?"town":"residence"));if(role==="learner"){const start=button("Start playing",startLearnerPlay,"primary visual-mode world-tile tone-lilac");start.replaceChildren(launchArt("play"),document.createTextNode("Start playing"));start.classList.add("guided-launch");const townArt=launchArt("town");townArt.classList.add("mode-art");b.replaceChildren(townArt,document.createTextNode(label));b.classList.add("world-tile","tone-sky");exploreChoices.classList.add("world-home-tiles");exploreChoices.append(start,b);}else staffChoices.append(b);}p.append(exploreChoices);
 const quick=el("div",undefined,"world-quick-grid");
 const prepare=()=>{exploration=X.start("learner",Math.floor(Math.random()*4294967296));roomGame=newAvatarRoom("learner");guidedReturn=false;};
 function launchDayActivity(id) {
@@ -139,7 +139,7 @@ function launchDayActivity(id) {
   else { guidedReturn=true; openPersonal(id); }
 }
 const dayButton=button("My day",()=>dayWorkspace.showDay(launchDayActivity),"primary day-entry");
-dayButton.prepend(worldSticker("home"));
+dayButton.replaceChildren(launchArt("day"),document.createTextNode("My day"));
 p.append(dayButton);
 const studentLessons=button("Everyday lessons",()=>openLessons("student"),"primary day-entry");
 studentLessons.prepend(worldSticker("talk"));
@@ -193,14 +193,16 @@ function render(){
 }
 document.getElementById("home").addEventListener("click",()=>{home();focusTitle();});
 document.getElementById("pause").addEventListener("click",pausePracticeSession);
-// These two nav buttons are static markup (not built through the button() helper), so give them the same authored icon decoration every other control gets automatically.
-V.decorate(document.getElementById("home"),V.actionIcon("Choose a scenario"));
-V.decorate(document.getElementById("pause"),V.actionIcon("Pause practice"));
 document.getElementById("large").addEventListener("change",e=>document.body.classList.toggle("large",e.target.checked));
 
 document.getElementById("quiet-space").addEventListener("click",openQuietSpace);
 installSharedAAC();
 installPlayPreferences();
+for(const [selector,kind] of [["#home","home"],["#pause","pause"],["#shared-aac-toggle","talk"],["[aria-controls=play-preferences]","adjust"],["#audio-start","sound"],["#quiet-space","quiet"]]){
+  const control=document.querySelector(selector);
+  control.querySelector("span")?.remove();
+  control.prepend(toolIcon(kind));
+}
 applyPlayPreferences();
 document.getElementById("audio-stop").addEventListener("click",stopRecreationTone);
 document.addEventListener("visibilitychange",()=>{if(document.hidden)stopRecreationTone();});
@@ -214,8 +216,18 @@ function returnFromVenue(){mode=centerReturn?"center":downtownReturn?"downtown":
 /** Keep the familiar long layout available as an explicit display preference. */
 function organizeHome(panel, {quick,games,edit,exploreChoices,dayButton,staffEntry,studentLessons,staffLessons,foldAll}) {
   const pages = [["home","Home"],["places","Places"],["play","Play"],["skills","Skills"],["staff","Staff"],["all","All activities"]];
-  const groups = new Map([[quick,"places"],[games,"play"],[edit,"home"],[exploreChoices,"home"],
-    [dayButton,"home"],[studentLessons,"skills"],[staffLessons,"staff"],[staffEntry,"staff"],[foldAll,"all"]]);
+  const deck=el("div",undefined,"launch-deck");
+  exploreChoices.before(deck);
+  deck.append(exploreChoices,dayButton,edit);
+  for(const card of deck.querySelectorAll("button")){
+    const art=card.querySelector("svg");
+    const label=el("span",card.lastChild.textContent.trim(),"launch-label");
+    const figure=el("span",undefined,"launch-figure");
+    figure.append(art);
+    card.replaceChildren(figure,label);
+  }
+  const groups = new Map([[quick,"places"],[games,"play"],[deck,"home"],
+    [studentLessons,"skills"],[staffLessons,"staff"],[staffEntry,"staff"],[foldAll,"all"]]);
   const categories = {"staff-training":"staff","dsp-academy":"staff",adventures:"play",
     "hands-on":"play",workplace:"skills","life-skills":"skills",conversations:"places","communication-lab":"skills"};
   const title=panel.querySelector("#screen-title");
