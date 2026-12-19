@@ -7,6 +7,25 @@
     ["bowling", "Go bowling", "bowling", "rose"],
     ["apartment", "My apartment", "home", "lilac"]
   ];
+  const games = [
+    ["snack","Make a café snack","cafe","sun"],
+    ["garden","Grow a garden","calm","mint"],
+    ["shop","Go grocery shopping","town","sky"],
+    ["pet","Play with a pet","home","lilac"]
+  ];
+  const choices = [...catalog,...games];
+
+  /** Removed items retain completion for this day. Re-adding appends the same row. */
+  function includeActivity(rows,removed,id,include) {
+    const choice=choices.find(entry=>entry[0]===id);
+    if (!choice || typeof include!=="boolean") throw Error("Invalid activity selection");
+    const row=rows.find(entry=>entry.id===id);
+    if (!!row===include) return {rows,removed};
+    if (!include) return {rows:rows.filter(entry=>entry!==row),removed:[...removed,row]};
+    const restored=removed.find(entry=>entry.id===id) || {id,label:choice[1],completed:false};
+    return {rows:[...rows,restored],removed:removed.filter(entry=>entry.id!==id)};
+  }
+
   const initial = () => catalog.map(([id,label]) => ({id,label,completed:false}));
 
   /** Keep stable IDs and allow deferral without marking a task complete. */
@@ -85,7 +104,7 @@
     [next[index-1],next[index]]=[next[index],next[index-1]];
     return next;
   }
-  const api = {moveEarlier,catalog,initial,change,getFirstThenActivities,sampleModule,grade,sources,examples,record};
+  const api = {moveEarlier,catalog,games,choices,includeActivity,initial,change,getFirstThenActivities,sampleModule,grade,sources,examples,record};
   if (typeof module !== "undefined") module.exports = api;
   else globalThis.dayKit = api;
 })();

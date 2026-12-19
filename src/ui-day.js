@@ -2,7 +2,31 @@
 const dayWorkspace = (() => {
   "use strict";
   const kit = globalThis.dayKit;
-  let rows = kit.initial();
+  let rows = kit.initial(), removed = [];
+
+  /** One shared picker for the client and staff views. No game or note writes. */
+  function activityPicker(redraw) {
+    const picker=el("details",undefined,"day-picker");
+    picker.append(el("summary","Choose activities"));
+    const options=el("div");
+    const feedback=el("p");
+    feedback.setAttribute("aria-live","polite");
+    for (const [id,label,kind] of kit.choices) {
+      const item=el("label");
+      const box=el("input");
+      box.type="checkbox";
+      box.checked=rows.some(row=>row.id===id);
+      box.onchange=()=>{
+        ({rows,removed}=kit.includeActivity(rows,removed,id,box.checked));
+        redraw();
+        feedback.textContent=label+(box.checked?" added to My day.":" removed from My day.");
+      };
+      item.append(box,worldSticker(kind),el("span",label));
+      options.append(item);
+    }
+    picker.append(options,feedback);
+    return picker;
+  }
   let attemptCount = 0, lastResult = null;
 
   /** Mount one native dialog per visit and release its contents on close. */
@@ -31,20 +55,20 @@ const dayWorkspace = (() => {
     dialog.append(toggle,button("Communication tools",()=>{
       dialog.close();
       document.getElementById("shared-aac-toggle").click();
-    }),status,list);
+    }),activityPicker(draw),status,list);
     function draw() {
       toggle.setAttribute("aria-pressed",String(focused));
       toggle.textContent=focused?"Show full schedule":"First / Then";
       list.replaceChildren();
       const {first,then,allDone}=kit.getFirstThenActivities(rows);
-      status.textContent=allDone?"All done. You can undo any activity in the full schedule.":"Choose any activity or come back later.";
+      status.textContent=!rows.length?"Choose activities to start your day.":allDone?"All done. You can undo any activity in the full schedule.":"Choose any activity or come back later.";
       for (const row of focused?[first,then].filter(Boolean):rows) {
         const group=el("section",undefined,"day-row");
         group.dataset.activity=row.id;
         group.setAttribute("aria-label",row.label);
         const prefix=focused?(row===first?"First · ":"Then · "):"";
         group.append(el("h3",prefix+row.label+(row.completed?" · Done":"")));
-        const [, ,kind,tone]=kit.catalog.find(([id])=>id===row.id);
+        const [, ,kind,tone]=kit.choices.find(([id])=>id===row.id);
         const start=worldQuickTile("Open "+row.label,()=>{dialog.close();launch(row.id);},kind,tone);
         const update=command=>{
           rows=kit.change(rows,row.id,command);
@@ -67,7 +91,7 @@ const dayWorkspace = (() => {
       }
     }
     draw();
-    dialog.append(button("Reset practice day",()=>{rows=kit.initial();draw();toggle.focus();}));
+    dialog.append(button("Reset practice day",()=>{rows=kit.initial();removed=[];dialog.querySelector(".day-picker").replaceWith(activityPicker(draw));draw();toggle.focus();}));
   }
 
   function showStaff() {
@@ -144,6 +168,7 @@ const dayWorkspace = (() => {
         sequence.append(line);
       });
     }
+    sequence.before(activityPicker(arrange));
     arrange();
     const pages={notes,quiz,plan};
     const bar=pageChoices("Staff tools",[["notes","Documentation"],["quiz","Training"],["plan","Schedule"]],"notes",key=>{

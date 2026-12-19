@@ -47,3 +47,20 @@ test("staff reordering keeps existing completion and handles stale references",(
   assert.equal(kit.moveEarlier(rows,"cafe"),rows);
   assert.equal(kit.moveEarlier(rows,"retired"),rows);
 });
+
+test("day choices support an empty day, reversible removal and unique launches",()=>{
+  let state={rows:kit.initial(),removed:[]};
+  const set=(id,on)=>{state=kit.includeActivity(state.rows,state.removed,id,on);};
+  state.rows=kit.change(state.rows,"friend","toggle");
+  const completed=state.rows[1];
+  for(const [id] of kit.catalog)set(id,false);
+  assert.deepEqual(state.rows,[]);
+  assert.equal(kit.getFirstThenActivities(state.rows).allDone,false);
+  for(const [id] of kit.choices){set(id,true);set(id,true);}
+  assert.equal(state.rows.length,8);
+  assert.equal(state.removed.length,0);
+  assert.equal(state.rows[1],completed);
+  assert.equal(state.rows[1].completed,true);
+  assert.throws(()=>set("missing",true));
+  assert.throws(()=>set("friend","no"));
+});

@@ -77,3 +77,14 @@ along the buttons. Home and End jump to the first and last buttons. Enter or
 Space opens the focused page. An underline marks the current page. Larger text
 also enlarges these labels and lets the buttons wrap into fewer columns.
 In My day, Done keeps focus on Undo when the activity stays on the screen.
+
+### Choosing your day
+
+Open My day → Choose activities. Check an activity to append it, or uncheck it
+to take it off today's list. Staff practice → Schedule edits the same day.
+An empty day is allowed. Adding an activity back keeps its Done status until
+Reset practice day or a reload. Each of the eight activities can appear once.
+
+In Communication tools, Phrases and Feelings add one selection at a time to
+your message. Undo removes the last selection. Speak shared message reads
+the draft using local speech. Choosing a phrase never sends a staff note.
