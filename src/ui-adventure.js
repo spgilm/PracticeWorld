@@ -10,14 +10,24 @@
  */
 function renderAdventure(){
  const d=adventureKit.get(adventure.id),p=panel(d.title);
+ p.classList.add("story-panel");
  const act=(type,index)=>{adventure=adventureKit.transition(adventure,{type,index});render();focusTitle();};
  const end=()=>{home();focusTitle();};
  const hear=authoredLineButton;
  if(adventure.paused){p.append(el("p","Take as much time as you need."),button("Resume adventure",()=>act("resume"),"primary"),button("End adventure",end));return;}
- if(adventure.done){p.append(el("p","Your adventure is finished. You explored "+adventure.history.length+" situations. You can try another adventure or stop."),button("Play again",()=>act("reset"),"primary"),button("Choose another adventure",end));return;}
- const step=d.steps[adventure.index];p.append(el("p","Situation "+(adventure.index+1)+" of "+d.steps.length));
- const illustration=el("span",d.icon,"kitchen-launch-icon");illustration.setAttribute("aria-hidden","true");p.append(illustration,el("h3",step.prompt),hear("Hear situation",step.prompt));
- const board=el("div",undefined,"grid");
+ if(adventure.done){
+  if(adventure.history.length){
+   const recap=el("ol",undefined,"story-recap");
+   for(const {step,choice} of adventure.history)recap.append(el("li",adventureKit.situation(adventure,step).choices[choice][0]));
+   p.append(el("h3","Your choices"),recap);
+  }
+  p.append(el("p","Your adventure is finished. You explored "+adventure.history.length+" situations. You can try another adventure or stop."),button("Play again",()=>act("reset"),"primary"),button("Choose another adventure",end));return;}
+ const step=adventureKit.situation(adventure);p.append(el("p","Situation "+(adventure.index+1)+" of "+d.steps.length));
+ const scene=characterLocationPreview({id:step.setting,person:step.person},avatarProfile.outfit);
+ const stage=el("div",undefined,"story-stage"),copy=el("div");
+ copy.append(el("h3",step.prompt),hear("Hear situation",step.prompt));
+ stage.append(scene,copy);p.append(stage);
+ const board=el("div",undefined,"grid story-decisions");
  if(adventure.feedback===null){
   step.choices.forEach(([label],i)=>{const b=button(label,()=>act("choose",i),"primary");b.dataset.scan="true";board.append(b);});
   const skip=button("Skip this situation",()=>act("skip"));skip.dataset.scan="true";board.append(skip);

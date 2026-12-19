@@ -46,3 +46,23 @@ test("skin tone swatches stay text-free and expose selection to assistive techno
  await page.getByRole("button",{name:"Hair style",exact:true}).click();
  await expect(choices).toContainText("Braids");
 });
+
+test("a layered outfit follows the player through a revised concert plan",async({page})=>{
+ await page.setViewportSize({width:320,height:800});await page.goto(url);
+ const press=name=>page.getByRole("button",{name,exact:true}).click();
+ await press("Customize my avatar");await press("Top style");await press("Hoodie");
+ await press("Bomber jacket");await press("Undo");
+ await press("Pants color");await press("Khaki");await press("Close-up");await press("Full body");
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+ await press("Use this avatar");await press("Catch a live show");
+ const player=page.locator(".story-stage .preview-player");
+ await expect(player).toHaveAttribute("data-appearance-top","hoodie");
+ await expect(player).toHaveAttribute("data-appearance-pants","sand");
+ await press("Take the bus");await press("Change my choice");await press("Watch from home");
+ await press("Continue adventure");await press("Turn on captions");await press("Continue adventure");
+ await press("Close the chat");await press("Continue adventure");
+ await expect(page.locator(".story-recap li")).toHaveText(["Watch from home","Turn on captions","Close the chat"]);
+ await press("Play again");await press("Take the bus");await press("Continue adventure");
+ await press("Wait for the next bus");await press("Continue adventure");await press("Walk to the stop now");
+ await expect(page.getByText(/five minutes to spare/)).toBeVisible();
+});
