@@ -48,7 +48,7 @@ test("break timer counts down, can be extended and ended early",async({page})=>{
   await press(page,"Add 2 minutes");
   await expect(page.locator(".mt-timer")).toHaveText("3:30");
   await page.clock.runFor(211000);
-  await expect(page.getByText("Break time is up. Are you ready to go back?")).toBeVisible();
+  await expect(page.locator(".mt-panel").getByText("Break time is up. Are you ready to go back?")).toBeVisible();
   await press(page,"I'm ready");
   await expect(page.getByRole("button",{name:"Start my break",exact:true})).toBeVisible();
 });
