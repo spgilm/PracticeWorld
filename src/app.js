@@ -245,6 +245,7 @@ function organizeHome(panel, {quick,games,edit,exploreChoices,dayButton,staffEnt
   const skills=button("Work and community skills",()=>openSkillsPractice(),"student-practice skills-practice-entry");
   const skillsNote=el("span","Jobs · Money · Safety");
   skillsNote.id="skills-areas";
+  skills.setAttribute("aria-label","Work and community skills");
   skills.setAttribute("aria-describedby",skillsNote.id);
   skills.replaceChildren(toolIcon("bag"),el("strong","Work and community skills"),skillsNote);
   skills.dataset.secondaryScan="true";
