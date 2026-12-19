@@ -229,7 +229,15 @@ function organizeHome(panel, {quick,games,edit,exploreChoices,dayButton,staffEnt
     figure.append(art);
     card.replaceChildren(figure,label);
   }
-  const groups = new Map([[quick,"places"],[games,"play"],[deck,"home"],
+  const practice=button("Practice real situations",()=>openLessons("student",true),"student-practice");
+  practice.setAttribute("aria-label","Practice real situations");
+  const description=el("span","Social · Education · Work");
+  description.id="practice-areas";
+  practice.setAttribute("aria-describedby",description.id);
+  practice.replaceChildren(toolIcon("book"),el("strong","Practice real situations"),description);
+  practice.dataset.secondaryScan="true";
+  deck.before(practice);
+  const groups = new Map([[practice,"home"],[quick,"places"],[games,"play"],[deck,"home"],
     [studentLessons,"skills"],[staffLessons,"staff"],[staffEntry,"staff"],[foldAll,"all"]]);
   const categories = {"staff-training":"staff","dsp-academy":"staff",adventures:"play",
     "hands-on":"play",workplace:"skills","life-skills":"skills",conversations:"places","communication-lab":"skills"};
@@ -246,7 +254,7 @@ function organizeHome(panel, {quick,games,edit,exploreChoices,dayButton,staffEnt
   heading.setAttribute("aria-live","polite");
   const prompts={places:"Where would you like to go?",play:"Choose a game",skills:"What would you like to learn?",staff:"Staff training and practice",all:"All activities"};
   const bar=pageChoices("Activity pages",pages,initial,key=>{
-    for(const [node,group] of groups) node.hidden=key!=="all" && key!==group;
+    for(const [node,group] of groups) node.hidden=key!=="all" && key!==group && !(node===practice && key==="skills");
     panel.dataset.page=key;
     heading.hidden=key==="home";
     heading.textContent=prompts[key] || "";

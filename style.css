@@ -2108,3 +2108,26 @@ body.text-first .lessons .lesson-entry {min-height:54px}
 @media(max-width:740px){
  .avatar-studio .avatar-editor-preview[data-view=portrait]>.character-illustration {max-width:100cqh}
 }
+
+/* One entry into a three-area practice library. */
+.world-home .student-practice {
+ display:flex;align-items:center;justify-content:center;gap:.85em;flex-wrap:wrap;
+ background:#125b58;color:white;width:100%;min-height:68px;margin:12px 0;
+ font-size:1.12em;border-radius:14px;padding:.8em;text-align:center;line-height:1.35;
+}
+.world-home .student-practice:hover {background:#0d4644;color:white}
+.world-home .student-practice svg {width:1.6em;height:1.6em;flex:none}
+.student-practice span {font-size:.94em;color:inherit}
+.lessons .practice-card {
+ background:#e4f4f0;color:#103f42;border-left:5px solid #126660;
+ border-radius:6px;padding:12px 16px;line-height:1.55;font-weight:650;
+}
+.lessons .lesson-question,.lessons .lesson-feedback,.lessons .practice-card {overflow-wrap:anywhere}
+.lessons details li {border-bottom:1px solid #abbfc8;padding-bottom:.75em}
+.lessons details li p {margin:.4em 0}
+.lessons .day-actions button {overflow-wrap:anywhere}
+body.text-first .student-practice svg {display:none}
+@media(max-width:650px){
+ .world-home .student-practice {display:grid;grid-template-columns:1fr;gap:.25em}
+ .world-home .student-practice svg {display:none}
+}

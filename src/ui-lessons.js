@@ -1,9 +1,9 @@
 "use strict";
 
 /** One question at a time. Closing the dialog discards all responses. */
-function openLessons(audience) {
+function openLessons(audience,practice=false) {
   const lessons=practiceLessons[audience];
-  const dialog=dayWorkspace.open(audience==="student"?"Everyday lessons":"Staff lessons");
+  const dialog=dayWorkspace.open(practice?"Student practice":audience==="student"?"Everyday lessons":"Staff lessons");
   dialog.classList.add("lessons");
   dialog.addEventListener("close",stopSpeech,{once:true});
   const page=el("div");
@@ -25,8 +25,13 @@ function openLessons(audience) {
       mode=key;
       const stories=key==="stories";
       list.replaceChildren(el("p",stories?"Choose what happens next. You can go back and try another choice.":"Pick a topic. Take your time. You can stop at any point."));
+      if(stories && audience==="student"){
+        const open=button("More student scenarios",()=>library(),"lesson-entry");
+        open.prepend(toolIcon("book"));list.append(open);
+      }
       for(const lesson of entriesFor(key)) {
         const entry=button(lesson.title,()=>stories?play(lesson,[E.begin(lesson)]):show(lesson,0),"lesson-entry");
+        entry.dataset.topic="true";
         entry.prepend(toolIcon(lesson.emergency?"heart":lesson.art));
         list.append(entry);
       }
@@ -34,7 +39,7 @@ function openLessons(audience) {
     page.replaceChildren(bar,list);
     if(previous) {
       const entries=entriesFor(mode);
-      list.querySelectorAll("button")[entries.indexOf(previous)].focus();
+      list.querySelectorAll("[data-topic]")[entries.indexOf(previous)].focus();
     }
   }
 
@@ -42,6 +47,65 @@ function openLessons(audience) {
     const audio=el("div",undefined,"day-actions");
     audio.append(button("Read aloud",()=>practiceAudio.readText(text())),button("Stop reading",stopSpeech));
     return audio;
+  }
+
+  // Keep the selected track and page while replaying or returning from a story.
+  let track=studentSituations.tracks[0],offset=0;
+  function library(previous){
+    stopSpeech();
+    const list=el("div");
+    const tabs=pageChoices("Practice area",studentSituations.tracks.map(t=>[t.id,t.title]),track.id,id=>{
+      stopSpeech();
+      if(id!==track.id)offset=0;
+      track=studentSituations.tracks.find(t=>t.id===id);
+      renderList();
+    });
+    page.replaceChildren(tabs,list);
+    if(!practice)page.append(button("Back to topics",()=>{menu();page.querySelector("[aria-pressed=true]").focus();}));
+    tabs.querySelector("[aria-pressed=true]").focus();
+    if(previous)list.querySelector('[data-story="'+previous.id+'"]').focus();
+
+    function renderList(){
+      const all=studentSituations.stories.filter(s=>s.track===track.id);
+      const title=el("h3",track.title+" · Page "+(offset/3+1)+" of "+Math.ceil(all.length/3));
+      title.tabIndex=-1;
+      list.replaceChildren(title,el("p",track.goal));
+      for(const item of all.slice(offset,offset+3)){
+        const entry=button(item.title,()=>play(item,[E.begin(item)]),"lesson-entry");
+        entry.dataset.story=item.id;
+        entry.prepend(toolIcon(item.art));list.append(entry);
+      }
+      const nav=el("div",undefined,"day-actions");
+      function move(amount){
+        stopSpeech();offset+=amount;renderList();list.querySelector("h3").focus();dialog.scrollTop=0;
+      }
+      if(offset)nav.append(button("Previous scenarios",()=>move(-3)));
+      if(offset+3<all.length)nav.append(button("More scenarios",()=>move(3)));
+      list.append(nav);
+    }
+  }
+
+  function practiceHelp(story){
+    const tips=el("details");
+    const model=button("Hear example",()=>practiceAudio.readText(story.phrase));
+    tips.append(el("summary","Show a hint and example"),el("p",story.hint),
+      el("p","You could say or show “"+story.phrase+"”"),model);
+    return tips;
+  }
+
+  function reviewPath(story,path){
+    const review=el("details");
+    review.append(el("summary","Review my choices"));
+    const steps=el("ol");
+    path.at(-1).history.forEach((item,i)=>{
+      const line=el("li");
+      if(story.track)line.append(el("p",story.nodes[path[i].node].text));
+      line.append(el("strong",item.label),el("p",item.feedback));
+      if(story.track)line.append(button("Retry choice "+(i+1),()=>play(story,path.slice(0,i+1))));
+      steps.append(line);
+    });
+    review.append(steps);
+    return review;
   }
 
   /** Keep prior immutable states only while this branch is on screen. */
@@ -53,27 +117,24 @@ function openLessons(audience) {
     const heading=el("h3",story.title+(node.end?" · Outcome":" · Choice "+path.length));
     heading.tabIndex=-1;
     page.replaceChildren(heading);
+    const reference=story.track && !node.end ? (last?"Starting information · ":"")+story.card : "";
+    if(reference)page.append(el("p",reference,"practice-card"));
     if(last) page.append(el("p",last.feedback,"lesson-feedback"));
     page.append(el("p",node.text,"lesson-question"),readingControls(()=>
-      [last?.feedback,node.text,...(node.choices || []).map(c=>c.label)].filter(Boolean).join(". ")));
+      [reference,last?.feedback,node.text,...(node.choices || []).map(c=>c.label)].filter(Boolean).join(". ")));
     if(node.end) {
-      const review=el("details");
-      review.append(el("summary","Review my choices"));
-      const steps=el("ol");
-      for(const item of state.history) {
-        const line=el("li");
-        line.append(el("strong",item.label),el("p",item.feedback));
-        steps.append(line);
-      }
-      review.append(steps);
-      page.append(review,button("Start over",()=>play(story,[E.begin(story)])));
+      page.append(reviewPath(story,path),button("Start over",()=>play(story,[E.begin(story)])));
     } else {
+      if(story.track && !last)page.append(practiceHelp(story));
       node.choices.forEach((choice,index)=>{
         page.append(button(choice.label,()=>play(story,[...path,E.select(story,state,index)]),"lesson-answer"));
       });
     }
     if(last) page.append(button("Try another choice",()=>play(story,path.slice(0,-1))));
-    page.append(button("Back to topics",()=>menu(story)));
+    if(story.track){
+      if(last && !node.end)page.append(reviewPath(story,path));
+      page.append(button("Back to scenarios",()=>library(story)));
+    }else page.append(button("Back to topics",()=>menu(story)));
     heading.focus();
     dialog.scrollTop=0;
   }
@@ -136,5 +197,5 @@ function openLessons(audience) {
     heading.focus();
     dialog.scrollTop=0;
   }
-  menu();
+  if(practice)library();else menu();
 }
