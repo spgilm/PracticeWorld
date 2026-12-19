@@ -5,7 +5,7 @@ const fs=require("node:fs");
 const path=require("node:path");
 const kit=require("../src/day.js");
 const symbols=require("../src/symbols.js");
-const folder=path.join(__dirname,"..","assets","symbols");
+const folder=path.join(__dirname,"..","src","symbols");
 
 test("every My day activity, step and choosable picture has a bundled symbol",()=>{
   for(const item of kit.library){
@@ -16,10 +16,10 @@ test("every My day activity, step and choosable picture has a bundled symbol",()
 });
 
 test("symbol lookups prefer the library entry and fall back to the chosen picture",()=>{
-  assert.equal(symbols.forActivity({id:"bus",emoji:"🚌"}),"assets/symbols/bus.svg");
+  assert.equal(symbols.forActivity({id:"bus",emoji:"🚌"}),"src/symbols/bus.svg");
   const custom=kit.makeCustom("Art class","🎨",[{label:"Get my paints",emoji:"🎨"}]);
-  assert.equal(symbols.forActivity(custom),"assets/symbols/paint_to.svg");
-  assert.equal(symbols.forStep(custom.steps[0]),"assets/symbols/paint_to.svg");
+  assert.equal(symbols.forActivity(custom),"src/symbols/paint_to.svg");
+  assert.equal(symbols.forStep(custom.steps[0]),"src/symbols/paint_to.svg");
   assert.equal(symbols.forActivity({id:"x",emoji:"🦄"}),null);
 });
 

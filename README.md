@@ -32,4 +32,4 @@ Prototype only: not a validated clinical or AAC replacement, not a claim of WCAG
 
 Maintenance notes: feature renderers are separately organized; the current runtime manifest contains 71 assets. See the module reference and testing guide for source ownership and measured profiling methodology.
 
-Picture symbols in `assets/symbols/` are Mulberry Symbols by Steve Lee, CC BY-SA 4.0 (see that folder's LICENSE.md).
+Picture symbols in `src/symbols/` are Mulberry Symbols by Steve Lee, CC BY-SA 4.0 (see that folder's LICENSE.md).

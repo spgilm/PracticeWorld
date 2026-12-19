@@ -11,8 +11,8 @@ losing the picture-first support that makes it accessible.
   "Practice real situations"); staff lessons talk about "the person you support". The Education track
   stays as one practice area (adult classes and transition-age learners still need it).
 - **Pictures:** My day uses Mulberry Symbols — an open AAC symbol set drawn for adults with learning
-  disabilities (CC BY-SA 4.0, attribution in `assets/symbols/LICENSE.md`) — with emoji as an automatic
-  fallback. The build now ships an `assets/` folder.
+  disabilities (CC BY-SA 4.0, attribution in `src/symbols/LICENSE.md`) — with emoji as an automatic
+  fallback. Pictures live in `src/symbols/`, which the deployment publishes.
 - **Cast:** the shared characters now span ages. Robin, Pat and Drew are older adults; Jamie wears
   glasses; Rosa and Walt join as older adults; Dana uses a communication device. Faces show an age
   look (younger, adult, older).

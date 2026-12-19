@@ -15,7 +15,7 @@ const out = path.join(root, "dist");
 fs.rmSync(out, { recursive: true, force: true });
 fs.mkdirSync(path.join(out, "src"), { recursive: true });
 
-/** Static files under assets/ (pictures and their license notices), sorted for a stable manifest. */
+/** Static picture files under src/symbols (and their license notice), sorted for a stable manifest. */
 function staticFiles(dir) {
   const full = path.join(root, dir);
   if (!fs.existsSync(full)) return [];
@@ -25,7 +25,7 @@ function staticFiles(dir) {
       : /\.(svg|png|webp|md)$/.test(entry.name) ? [dir + "/" + entry.name] : []);
 }
 
-// Keep the historical deterministic manifest order; static assets follow the scripts.
+// Keep the historical deterministic manifest order; static pictures follow the scripts.
 const assets = [
   "index.html",
   "style.css",
@@ -33,7 +33,7 @@ const assets = [
     .filter(name => name.endsWith(".js"))
     .sort()
     .map(name => "src/" + name),
-  ...staticFiles("assets")
+  ...staticFiles("src/symbols")
 ];
 
 // Hash the same Buffer written to disk, one asset at a time to bound memory.

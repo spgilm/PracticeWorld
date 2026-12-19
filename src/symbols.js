@@ -1,5 +1,5 @@
 /** Picture symbols for My day: activity, step and person-made picture keys mapped to bundled Mulberry
- * AAC symbol files in assets/symbols (CC BY-SA 4.0, Steve Lee; see assets/symbols/LICENSE.md). Pure data. */
+ * AAC symbol files in src/symbols (CC BY-SA 4.0, Steve Lee; see src/symbols/LICENSE.md). Pure data. */
 (() => {
   "use strict";
   const activity=Object.freeze({"wake-up":"wake_up_to","get-dressed":"get_dressed_to","brush-teeth":"brush_teeth_to","shower":"shower_1_to","groom":"look_in_mirror_to","medication":"tablets","make-bed":"make_the_bed_to","breakfast":"breakfast_1","laundry":"washing_machine","dishes":"wash_up_to","clean-table":"wipe_table_to","trash":"put_in_bin_to","tidy":"tidy_up_to","water-plants":"water_plants_to","pet-care":"feed_dog_to","make-sandwich":"sandwich_cheese","pack-lunch":"lunch_box","lunch":"lunch_1","snack":"fruit","cook":"cook_to","dinner":"dinner","ready-work":"work_to","bus":"bus","start-shift":"clock","stock-shelves":"put_away_to","fold-towels":"fold_clothes_to","work-break":"tea","end-shift":"exit_door_to","day-program":"group_work","grocery":"shop","bank":"bank","doctor":"doctor_1a","cafe":"cafe","walk":"walk_to","bowling":"bowling","call-friend":"telephone_mobile_to","wash-hands":"wash_hands_to","break":"relax_to","breathe":"blow_to","exercise":"exercise_to","therapy":"speech_language_therapist_1a","free-time":"relax_2_to","reading":"read_book_to","plan-tomorrow":"calendar","bedtime":"bed_time"});
@@ -8,7 +8,7 @@
   // Support controls and help-card choices.
   const support=Object.freeze({help:"help_to",talk:"talk_1_to",calm:"relax_to",show:"look_to",step:"help_to",
     together:"care_assistant_1a",confused:"ask_to",pause:"relax_to",wrong:"worried_man"});
-  const url=name=>"assets/symbols/"+name+".svg";
+  const url=name=>"src/symbols/"+name+".svg";
   /** Symbol file for a schedule item: library id first, then its chosen picture. Null means use the emoji. */
   function forActivity(item){ const name=activity[item.id] || picture[item.emoji]; return name?url(name):null; }
   function forStep(item){ const name=step[item.label] || picture[item.emoji]; return name?url(name):null; }
