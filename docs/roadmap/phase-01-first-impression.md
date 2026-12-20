@@ -12,9 +12,9 @@ Shared conventions for every phase:
 
 ---
 
-## 1. Bandwidth diet and free CDN
+## 1. Fast first load
 
-- **See:** The app opens faster. The first time a recorded voice line plays, there is a short "Loading voice…" moment.
+- **See:** The app opens noticeably faster, which matters for a first impression. The first time a recorded voice line plays, there is a short "Loading voice…" moment.
 - **How:**
   - The base64 voice clips (`dialogue-clips-*.js` and `dialogue-extra-*.js`) are about 3.7 MB of the 4.9 MB of scripts. They stop loading up front: each file loads the first time a scene needs it.
   - The staff translation files (`staff-lang-*.js`) load when the Staff academy opens.
@@ -29,7 +29,7 @@ Shared conventions for every phase:
   - New `tests/size-budget.test.js`: total size of the scripts in `index.html` stays at or under 1.3 MB; fail otherwise.
   - Existing audio and staff-language browser tests still pass. New browser test: a recorded line plays after a lazy load.
 - **Size:** M
-- **Needs:** none. Do this first.
+- **Needs:** none.
 - **Watch:** If `index.html` ever gets a Content-Security-Policy, add `cdn.jsdelivr.net`. jsDelivr can lag a few minutes behind a new commit, so the same-origin fallback must stay.
 
 ## 2. New front door

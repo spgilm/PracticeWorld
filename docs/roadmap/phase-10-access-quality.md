@@ -43,22 +43,26 @@ Back to the [roadmap](../ROADMAP.md). Shared conventions are at the top of [phas
 - **Size:** L
 - **Needs:** none
 
-## 93. More recorded voices and sign pictures
+## 93. More recorded voices and a demo video
 
 - **See:**
   - New stories get recorded voice lines like the existing 154 clips, with captions.
-  - 50 core words show an original illustrated sign next to the symbol.
+  - A 2-minute captioned demo video walks through the player side and the staff side, for the case study page and README.
 - **How:**
-  - Voices use the same free pipeline as before (eSpeak and FFmpeg in GitHub Actions). New clips go into lazy-loaded files (item 1), one per story group.
-  - Sign pictures are original SVG hand shapes. They are checked by a Deaf ASL user (a volunteer) before release, and the list stays hidden until that review passes.
+  - **Voices:** the same free pipeline as before (eSpeak and FFmpeg in GitHub Actions). New clips go into lazy-loaded files (item 1), one per story group.
+  - **Video:**
+    - A Playwright script drives a scripted walkthrough with on-screen caption cards and records it with Playwright's built-in video recording in a manual GitHub Action.
+    - FFmpeg trims it and makes a small WebM/MP4 (target under 8 MB), committed to `media/video/` and served through jsDelivr.
+    - A matching text transcript is included.
+  - **Sign pictures** were dropped: they would need review by a Deaf ASL user to be trustworthy.
 - **Files:**
   - Changed: the voice generation workflow, `src/dialogue-bank.js`
-  - New: `src/signs.js`, `docs/SIGN_REVIEW.md`
+  - New: `scripts/demo-video.js`, `.github/workflows/demo-video.yml`, `media/video/*`
 - **Tests:**
-  - Unit: every recorded line has a caption; every sign has a reviewed flag before it shows.
-  - Browser: a new story line plays its clip.
+  - Unit: every recorded line has a caption; the video file stays under its size budget and has a transcript.
+  - Browser: a new story line plays its clip; the case study video element has captions.
 - **Size:** L
-- **Needs:** 1
+- **Needs:** 1, 83, 88
 
 ## 94. High contrast and reading-friendly text
 

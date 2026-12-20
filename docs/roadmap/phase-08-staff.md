@@ -162,16 +162,28 @@ Every state wave (items 72, 89, 90, 96, 97 and 98) uses these steps:
 - **Size:** M
 - **Needs:** none
 
-## 80. Translation review tool
+## 80. Supervisor dashboard
 
-- **See:** In staff settings, "Suggest a better wording" shows the English and the current translation side by side with an edit box. Suggestions are saved locally and exported as a file to send to the maintainer.
+- **See:**
+  - A supervisor view for a team's practice:
+    - which courses each person has done
+    - practice shift results over time
+    - which state rules the team uses
+    - topics the team hasn't touched yet
+  - It is shown with demo data (item 83) and printable.
+  - With real use, a staff member can export their practice record file and a supervisor can import several of them. Everything stays local.
 - **How:**
-  - `translation-review.js` stores suggestions and exports CSV/JSON.
-  - `scripts/apply-translations.js` merges a reviewed file into the row files, and the language test keeps everything consistent.
+  - `team-dashboard.js` combines imported practice record files (a JSON export added to the existing practice record) into per-course and per-person counts.
+  - Charts are simple accessible SVG bar charts, with the same numbers in a table.
 - **Files:**
-  - New: `src/translation-review.js`, `src/ui-translation-review.js`, `scripts/apply-translations.js`
+  - New: `src/team-dashboard.js`, `src/ui-team-dashboard.js`
+  - Changed: `src/ui-staff-tools.js` (record export)
 - **Tests:**
-  - Unit: export and merge round-trip; merging can't change numbers (reuses the language test rules).
-  - Browser: suggest a wording and export.
+  - Unit: combining records, including duplicates and unknown courses.
+  - Browser:
+    - Import 3 demo records.
+    - Chart and table agree.
+    - Print works.
+    - Axe finds no violations.
 - **Size:** M
-- **Needs:** none
+- **Needs:** 83

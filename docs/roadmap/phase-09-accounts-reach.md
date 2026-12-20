@@ -1,8 +1,8 @@
-# Phase 9: Accounts, real photos and reach (items 81–90)
+# Phase 9: Accounts, demo and showing the work (items 81–90)
 
 Back to the [roadmap](../ROADMAP.md). Shared conventions are at the top of [phase 1](phase-01-first-impression.md).
 
-Items 81–84 are one project on the **Supabase Free plan**.
+Items 81, 82 and 84 are one project on the **Supabase Free plan**. They also show full-stack work to employers: authentication, row-level security and offline sync.
 - **Project:** a new project named "PracticeWorld". The two AccessFlow projects are paused, and paused projects don't count toward the 2-active-project limit. If AccessFlow is ever restored, check that limit first. AccessFlow itself is not touched.
 - **Free limits:** 500 MB database, 5 GB egress, 50,000 monthly active users. Keep every user's synced data small; the target is under 100 KB per profile.
 - **Pausing:** free projects pause after a week with no activity. A scheduled GitHub Action makes one tiny read every 3 days. If the project does pause anyway, the app keeps working locally and syncs again later.
@@ -11,14 +11,16 @@ Items 81–84 are one project on the **Supabase Free plan**.
 
 ---
 
-## 81. Optional accounts
+## 81. Optional accounts with guest sign-in
 
 - **See:**
   - An "Account (optional)" button in Play preferences and the Staff academy explains in plain words what an account does (keeps your stuff on more than one device) and what is saved.
+  - "Try as a guest" signs in with no email, so a visitor can try sync in seconds.
   - Sign in with an email link, or with Google.
   - Staying signed out is always fine.
 - **How:**
-  - Supabase Auth. The Supabase JS library is loaded from jsDelivr only when the Account screen opens.
+  - Supabase Auth, using anonymous sign-in for guests. A guest can later add an email to keep the account.
+  - The Supabase JS library is loaded from jsDelivr only when the Account screen opens.
   - A `profiles` table: `id = auth.uid()`, display name optional, created_at.
   - The keep-alive workflow is `.github/workflows/supabase-keepalive.yml`, using the public anon key (safe to publish; row-level security protects the data).
   - The privacy page is updated (`docs/PRIVACY_ACCESSIBILITY.md` and an in-app page).
@@ -58,24 +60,34 @@ Items 81–84 are one project on the **Supabase Free plan**.
 - **Size:** L
 - **Needs:** 26, 81
 
-## 83. Supporter link with consent
+## 83. Demo mode
 
 - **See:**
-  - A player (or their guardian) makes a share code, and a supporter's account enters it.
-  - Both sides confirm. The supporter then sees the read-only Supporter view (item 27) for that player.
-  - Either side can stop sharing at any time, and the player can always see who has access.
+  - The front door and About page offer "Explore with sample data". One click fills a separate demo profile, so every feature has something to show:
+    - a sample My day
+    - stickers and a grown town
+    - finished stories
+    - academy courses and practice shift results
+    - a resume
+    - photo album entries
+    - three sample staff records for the supervisor dashboard
+  - A banner says "Demo data", with "Leave demo" to go back to your own data untouched.
 - **How:**
-  - A `shares` table: owner, supporter, scope ("summary"), status, created_at.
-  - Share codes are short-lived (24 hours) and single-use, created by a database function.
-  - Row-level security lets a supporter read only the summary rows of owners who accepted.
+  - `demo-data.js` holds a fixed, fictional data set written through `profiles.js` into a `demo` profile.
+  - Leaving the demo deletes that profile only.
+  - Demo data passes the same validators as real data, so it can't drift out of date.
 - **Files:**
-  - New: `src/share-link.js`, `src/ui-share-link.js`, `supabase/migrations/003_shares.sql`
+  - New: `src/demo-data.js`
+  - Changed: `src/ui-front-door.js`, `src/ui-profiles.js`
 - **Tests:**
-  - SQL: no access before acceptance or after revoking; codes expire.
-  - Unit: the code format and expiry.
-  - Browser with mocks: the full invite, accept and revoke flow.
-- **Size:** L
-- **Needs:** 27, 82
+  - Unit:
+    - Demo data passes every module's validator.
+    - Leaving the demo removes only the demo keys.
+  - Browser:
+    - Start the demo and visit 8 screens; each shows content and none is empty.
+    - Leaving restores the previous profile.
+- **Size:** M
+- **Needs:** 26 (profiles). Before item 26 exists, it can write to a temporary key prefix.
 
 ## 84. Private visit counts
 
@@ -116,8 +128,11 @@ Items 81–84 are one project on the **Supabase Free plan**.
 ## 86. About page and deep links
 
 - **See:**
-  - `about.html` is for families, schools and agencies: what it is, "Free. No account needed.", screenshots, how privacy works, and links to the guides.
-  - Links can open the app straight to a story, place, game or course (`#go=story:bus-late`, `#go=place:cafe`, `#go=course:seizure`).
+  - `about.html` is a one-screen overview for visitors: what it is, who it's for, "Free. No account needed.", screenshots, how privacy works, and three buttons:
+    - Explore with sample data (item 83)
+    - Read the case study (item 88)
+    - Start practicing
+  - Links can open the app straight to a story, place, game or course (`#go=story:bus-late`, `#go=place:cafe`, `#go=course:seizure`). These are handy for pointing an employer at the best screens.
   - Install prompts and the splash screen get a polish.
 - **How:**
   - `deep-link.js` holds the router, with validation against known ids.
@@ -133,42 +148,61 @@ Items 81–84 are one project on the **Supabase Free plan**.
 - **Size:** M
 - **Needs:** 1
 
-## 87. Guides and printable pack
+## 87. "How it's built" mode
 
 - **See:**
-  - Ten lesson plans for teachers, day programs and agencies (goals, a 30-minute plan, which screens to use, discussion questions).
-  - Printable picture card sets, a bus-route board game and worksheets.
-  - All are free PDFs linked from the About page.
-- **How:** HTML templates in `docs/print/` are turned into PDFs by Playwright (`page.pdf`) in a GitHub Action. The PDFs are committed to `media/print/` and served through jsDelivr.
+  - A "How it's built" switch (in the footer and on the About page) adds small notes to the screen. For example:
+    - "This story engine is tested with 68 stories × all paths (tests/job-community.test.js)."
+    - "This dialog traps focus and returns it on close."
+    - "Works offline through the service worker."
+  - Each note links to the source file and its tests on GitHub.
+- **How:**
+  - `build-notes.js` maps screen selectors to notes and file paths.
+  - Notes render as small labeled callouts, placed so they don't cover controls.
+  - The test counts come from a build step that counts tests and writes `dist/build-stats.json`.
 - **Files:**
-  - New: `docs/print/*.html`, `scripts/make-pdfs.js`, `.github/workflows/printables.yml`, `media/print/*.pdf`
+  - New: `src/build-notes.js`, `src/ui-build-notes.js`, `scripts/build-stats.js`
+  - Changed: `scripts/build.js`
 - **Tests:**
-  - Unit: every template builds; each PDF is 1.5 MB or less.
-  - Link check: every About link points to an existing PDF.
-- **Size:** L
+  - Unit:
+    - Every note's file path exists in the repo.
+    - The stats script counts the test files correctly.
+  - Browser:
+    - Switching on shows notes on Home and the academy.
+    - Notes are reachable by keyboard and screen reader.
+    - Switching off removes them.
+- **Size:** M
 - **Needs:** 86
 
-## 88. Feedback and self-advocate testing kit
+## 88. Case study page
 
 - **See:**
-  - "Tell us what you think" opens a short form: a 1–5 picture face scale plus an optional comment of up to 500 characters, with a "Please don't include names or health information" note.
-  - There is also a GitHub issue link for people who have GitHub.
+  - `case-study.html` tells the story for an employer in a few minutes:
+    1. the problem and who it's for
+    2. design principles (adult-respectful, pictures first, no scores)
+    3. accessibility work
+    4. architecture, with a diagram
+    5. testing and CI (live numbers)
+    6. the AccessFlow merge
+    7. state rules research with sources
+    8. what I'd do next
+  - It also has screenshots and the demo video (item 93), and links to Demo mode, "How it's built" and the code.
+  - The README gets a matching short summary, CI badges and the screenshots.
 - **How:**
-  - Answers go to a `feedback` table where anyone can add but nobody can read (row-level security). The owner reads them in the Supabase dashboard.
-  - A rate limit allows 3 submissions per session.
-  - `docs/testing-kit.md` includes:
-    - a plain-language consent script
-    - 10 test tasks
-    - an observation sheet with no names
-    - how to share what you learn
+  - A static, light page that reads `build-stats.json` (item 87) for test counts, course counts, story counts and state counts.
+  - The architecture diagram is inline SVG.
+  - It shares styles with `about.html`.
 - **Files:**
-  - New: `src/feedback.js`, `src/ui-feedback.js`, `supabase/migrations/005_feedback.sql`, `docs/testing-kit.md`
+  - New: `case-study.html`
+  - Changed: `README.md`, `about.html`
 - **Tests:**
-  - SQL: insert only.
-  - Unit: the length limit; the rate limit.
-  - Browser: the form is submitted to a mock and shows a thank-you.
-- **Size:** S
-- **Needs:** 81
+  - Unit: every link on the page resolves (local files exist, ids valid).
+  - Browser:
+    - The page loads with live numbers.
+    - Axe finds no violations.
+    - The page stays under its size budget.
+- **Size:** M
+- **Needs:** 86, 87
 
 ## 89. States wave B
 
