@@ -2296,3 +2296,32 @@ button.mt-choice {margin:0;text-align:center;justify-content:center;overflow-wra
 /* The snack is built on a wooden café counter top that matches the café scene above it. */
 body:not(.high-contrast-play) .cafe-counter{background:linear-gradient(180deg,#ede3d1 0 26%,#b77954 26% 31%,#d9b48c 31% 100%);box-shadow:0 4px 0 #9c6646}
 body:not(.high-contrast-play) .interactive-garden{background:linear-gradient(#cfe7c3,#a9cf98)}
+/* Town · Explore: grouped sections that read top to bottom (where you are, walking, things to do, where to go, your things). */
+.explore-section{margin:0 0 16px;padding:clamp(10px,2.4vw,18px);border-radius:18px;background:#f5f9f8;border:1px solid #d5e2de}
+.explore-section>h3{margin:0 0 10px}
+.explore-hero{background:#edf5f2}
+.explore-where{font-size:clamp(1.15rem,3.4vw,1.45rem);font-weight:800;margin:0 0 4px}
+.explore-hero .avatar-location-preview{margin:10px 0 0}
+.explore-hero-actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:10px;margin-top:12px}
+.explore-hero-actions button{margin:0;min-height:56px;justify-content:center;text-align:center}
+.explore-hero>.muted{margin:10px 0 0}
+.explore-place-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr));gap:10px;margin-top:12px}
+.explore-place-grid>button{width:100%;margin:0;min-height:64px}
+.explore-go .explore-map{margin:0}
+.illustrated-town .map-tile.far{opacity:.86}
+.illustrated-town .map-tile.far .mode-art{filter:saturate(.55)}
+.explore-mine-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.explore-mine-row button{margin:0}
+.wallet-chip{margin:0;padding:8px 14px;border-radius:999px;background:#dff3e6;border:1px solid #9fcdb1;font-weight:700}
+.explore-exit{margin:4px 0 0}
+.explore-walk .walk-status{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;justify-content:space-between;margin:0 0 10px}
+.explore-walk .walk-status p{margin:0}
+.explore-walk .walk-pad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-areas:". n ." "w . e" ". s ." "adv adv adv";gap:8px;max-width:420px;margin:12px auto}
+.explore-walk .walk-pad button{margin:0;justify-content:center;text-align:center}
+.walk-pad .pad-north{grid-area:n}.walk-pad .pad-south{grid-area:s}.walk-pad .pad-west{grid-area:w}.walk-pad .pad-east{grid-area:e}.walk-pad .pad-advance{grid-area:adv}
+.explore-walk .room-objects{display:grid;gap:8px;margin:12px 0 0;padding:12px;border-radius:14px;background:#fff;border:1px solid #d5e2de}
+.explore-walk .room-objects h4{margin:0}
+.room-object-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px}
+.room-object-row button{margin:0}
+.high-contrast-play .explore-section,.high-contrast-play .explore-walk .room-objects{background:white;border-color:black}
+.high-contrast-play .illustrated-town .map-tile.far{opacity:1}
