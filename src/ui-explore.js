@@ -9,6 +9,7 @@
 function renderExplore(){
  const p=panel(exploration.role==="learner"?"Town · Explore":"Staff residence · Explore"),here=X.current(exploration),learner=exploration.role==="learner",nodes=X.map(exploration.role);
  const where=el("p","You are at "+here.label+".","explore-where");
+ globalThis.soundFx?.ambient(here.id);
  if(exploration.paused){p.append(where,el("p","No response is required."),button("Resume exploration",()=>{exploration=X.resume(exploration);render();focusTitle();}),button("End practice",()=>{home();focusTitle();}));return;}
  // The page reads top to bottom: where you are and who is here, walking around, things to do, where to go, your things.
  const part=(cls,title)=>{const box=el("section",undefined,"explore-section "+cls);if(title)box.append(el("h3",title));p.append(box);return box;};

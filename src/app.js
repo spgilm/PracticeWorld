@@ -94,7 +94,7 @@ function browseSection(id,title,...nodes){
  * @returns {HTMLDivElement} Mounted panel containing a focusable heading.
  * @sideEffects Stops recreation tones, speech and animation; replaces screen DOM only.
  */
-function panel(title){stopRecreationTone();R.cancel();globalThis.practiceAudio?.stop();globalThis.skillSound?.stop();screen.getAnimations?.({subtree:true}).forEach(a=>a.cancel());screen.replaceChildren();const p=el("div",undefined,"panel world-panel"),h=el("h2",title);p.dataset.screenMode=mode;h.id="screen-title";h.tabIndex=-1;p.append(h);screen.append(p);return p;}
+function panel(title){stopRecreationTone();globalThis.soundFx?.stopAmbient();R.cancel();globalThis.practiceAudio?.stop();globalThis.skillSound?.stop();screen.getAnimations?.({subtree:true}).forEach(a=>a.cancel());screen.replaceChildren();const p=el("div",undefined,"panel world-panel"),h=el("h2",title);p.dataset.screenMode=mode;h.id="screen-title";h.tabIndex=-1;p.append(h);screen.append(p);return p;}
 // Suppress automatic narration during all active pauses, including nested helpers.
 /**
  * Read all active pause flags, including nested helpers.
@@ -215,6 +215,7 @@ applyPlayPreferences();
 document.getElementById("audio-stop").addEventListener("click",stopRecreationTone);
 document.addEventListener("visibilitychange",()=>{if(document.hidden)stopRecreationTone();});
 home();
+globalThis.maybeShowFrontDoor?.();
 /**
  * Return from a venue to its recorded hub, prioritizing center, downtown, then guided play.
  * @returns {void} Clears return flags, updates mode, redraws and focuses the title.
@@ -269,7 +270,10 @@ function organizeHome(panel, {quick,games,edit,exploreChoices,dayButton,staffEnt
   const academy=button("Staff academy",()=>openStaffAcademy(),"primary staff-entry academy-entry");
   academy.prepend(toolIcon("book"));
   staffLessons.before(academy);
-  const groups = new Map([[now,"home"],[practice,"home"],[skills,"home"],[lifeTools,"skills"],[academy,"staff"],[quick,"places"],[games,"play"],[deck,"home"],
+  // Gus, the town guide, sits under the Now card.
+  const guide=typeof guideCard==="function"?guideCard():null;
+  if(guide) now.after(guide);
+  const groups = new Map([...(guide?[[guide,"home"]]:[]),[now,"home"],[practice,"home"],[skills,"home"],[lifeTools,"skills"],[academy,"staff"],[quick,"places"],[games,"play"],[deck,"home"],
     [studentLessons,"skills"],[staffLessons,"staff"],[staffEntry,"staff"],[foldAll,"all"]]);
   const categories = {"staff-training":"staff","dsp-academy":"staff",adventures:"play",
     "hands-on":"play",workplace:"skills","life-skills":"skills",conversations:"places","communication-lab":"skills"};

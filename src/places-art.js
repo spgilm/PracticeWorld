@@ -28,9 +28,9 @@ const placeArt=(()=>{
    path("M7 7H97L32 163H7ZM118 7H143L78 163H53Z","#ffffff33")+rect(103,4,8,163,ink)+rect(0,91,215,6,ink)+rect(-6,165,228,10,wood);
  }
  function plant(){
-  return path("M34 68Q-9 42 5 12Q37 27 33 58Q17 8 41 0Q55 24 37 58Q45 20 71 26Q70 56 34 68",teal)+
+  return '<g class="anim-sway">'+path("M34 68Q-9 42 5 12Q37 27 33 58Q17 8 41 0Q55 24 37 58Q45 20 71 26Q70 56 34 68",teal)+
    path("M34 63Q0 65 0 38Q23 36 34 63Q57 37 72 48Q56 69 34 63","#569682")+
-   path("M10 63H60L53 112H17Z","#cd734b")+path("M34 63H60L53 112H40Z","#a05342");
+   path("M10 63H60L53 112H17Z","#cd734b")+path("M34 63H60L53 112H40Z","#a05342")+'</g>';
  }
  function shelf(boxes){
   return rect(0,0,188,210,ink,3)+repeat(3,row=>at(9,10+row*64,
@@ -169,17 +169,45 @@ const placeArt=(()=>{
      rect(434,50,110,68,paper)+path("M434 118L469 76L490 99L511 68L544 118Z","#759999");
   }
  }
+ // Shared finishing pass (art style guide): soft top light, floor shade and edge vignette on every scene.
+ function finish(outdoor){
+  return '<g class="scene-finish" pointer-events="none">'+rect(0,0,720,120,"#ffffff",0).replace("/>",' opacity=".06"/>')+
+   rect(0,312,720,48,ink).replace("/>",' opacity=".09"/>')+rect(0,0,28,360,ink).replace("/>",' opacity=".05"/>')+rect(692,0,28,360,ink).replace("/>",' opacity=".05"/>')+
+   (outdoor?"":path("M120 40L250 40L420 360L210 360Z","#fff5d6").replace("/>",' opacity=".07"/>'))+'</g>';
+ }
+ // Time of day and seasons, for outdoor scenes only.
+ function skyLayer(phase,season){
+  const tint={morning:["#ffcf96",".16"],evening:["#f07a3c",".22"],night:["#0d1a36",".55"]}[phase];
+  let layer=tint?rect(0,0,720,360,tint[0]).replace("/>",` opacity="${tint[1]}"/>`):"";
+  if(phase==="night") layer+=repeat(26,i=>circle((i*97)%720,(i*53)%150+8,i%3?1.4:2.2,"#fff8d8"))+repeat(18,i=>rect((i*41)%700+8,120+(i*29)%90,6,9,"#ffd873"));
+  if(season==="winter") layer+=rect(0,300,720,60,"#f4f8fb").replace("/>",' opacity=".75"/>')+repeat(40,i=>circle((i*71)%720,(i*37)%300,i%2?2:3,"#ffffff"));
+  if(season==="fall") layer+=repeat(28,i=>circle((i*83)%720,250+(i*17)%100,4,["#d9732f","#c2452d","#e2a23b"][i%3]));
+  if(season==="spring") layer+=repeat(30,i=>circle((i*59)%720,300+(i*13)%55,3,["#f2a6c2","#fff1a0","#c9a2f2"][i%3]));
+  if(season==="summer"&&phase!=="night") layer+=circle(526,78,70,"#fff3b0").replace("/>",' opacity=".35"/>');
+  return '<g class="scene-sky" pointer-events="none">'+layer+'</g>';
+ }
+ // Gentle motion: clouds drift outdoors; a bus passes on the street. Off with reduce motion (CSS).
+ function life(kind,outdoor,phase){
+  if(!outdoor) return "";
+  let g='<g class="anim-drift">'+path("M0 60Q14 40 34 50Q48 32 68 46Q88 44 86 62Z","#ffffff").replace("/>",' opacity=".75"/>')+at(260,30,path("M0 60Q14 40 34 50Q48 32 68 46Q88 44 86 62Z","#ffffff"),.8).replace("<g ",'<g opacity=".6" ')+'</g>';
+  if(kind==="street"||kind==="bus") g+='<g class="anim-pass">'+rect(0,236,150,52,"#e0a434",10)+repeat(4,i=>rect(12+i*32,246,24,18,"#bfe0ea",3))+circle(30,290,10,ink)+circle(118,290,10,ink)+(phase==="night"?circle(148,270,5,"#fff3a8"):"")+'</g>';
+  return g;
+ }
  const cache=new Map();
- function draw(setting,cls="avatar-backdrop"){
+ function draw(setting,cls="avatar-backdrop",when){
   const kind=Object.hasOwn(aliases,setting)?aliases[setting]:setting;
-  if(!cache.has(kind)){
+  const outdoor=["street","park","bus","garden","yard"].includes(kind);
+  const sky=when||globalThis.practiceSky?.now()||{phase:"day",season:"none"};
+  const key=outdoor?kind+"|"+sky.phase+"|"+sky.season:kind;
+  if(!cache.has(key)){
    const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");
    svg.setAttribute("viewBox","0 0 720 360");svg.setAttribute("preserveAspectRatio","xMidYMid slice");
    svg.setAttribute("aria-hidden","true");svg.dataset.setting=kind;
-   svg.innerHTML=["street","park","bus","garden","yard"].includes(kind)?outside(kind):inside(kind);
-   cache.set(kind,svg);
+   if(outdoor){svg.dataset.phase=sky.phase;svg.dataset.season=sky.season;}
+   svg.innerHTML=(outdoor?outside(kind)+life(kind,true,sky.phase)+skyLayer(sky.phase,sky.season):inside(kind))+finish(outdoor);
+   cache.set(key,svg);
   }
-  const copy=cache.get(kind).cloneNode(true);copy.classList.add(cls);return copy;
+  const copy=cache.get(key).cloneNode(true);copy.classList.add(cls);return copy;
  }
  return {draw};
 })();

@@ -10,7 +10,7 @@ let avatarDraft=null,avatarCategory="skin",avatarOrigin="home",avatarPaused=fals
 let avatarUndo=[],avatarRedo=[],avatarPortrait=false;
 // Preview windows use the same drawing coordinates as characterIllustration.
 const avatarCategories=[
- ["age","Age look"],["mobility","Mobility"],["skin","Skin tone"],["face","Face shape"],["eyes","Eye color"],["glasses","Glasses"],
+ ["age","Age look"],["mobility","Mobility"],["build","Body"],["skin","Skin tone"],["face","Face shape"],["eyes","Eye color"],["glasses","Glasses"],
  ["style","Hair style"],["hair","Hair color"],["facial","Facial hair"],["accessory","Accessory"],
  ["top","Top style"],["outfit","Clothing color"],["pants","Pants color"],["shoes","Shoes"]
 ];
@@ -48,7 +48,9 @@ function renderAvatarEditor(){
   if(avatarPortrait){cropCharacter(player,avatarCrops.portrait);player.setAttribute("preserveAspectRatio","xMidYMin slice");}
   redo.disabled=!avatarRedo.length;
   undo.disabled=!avatarUndo.length;
-  preview.replaceChildren(player);
+  // Mirror: show the avatar in a place.
+  if(mirrorPlace.value!=="none"){preview.dataset.place=mirrorPlace.value;preview.replaceChildren(placeArt.draw(mirrorPlace.value,"avatar-mirror-backdrop"),player);}
+  else{delete preview.dataset.place;preview.replaceChildren(player);}
   zoom.textContent=avatarPortrait?"Full body":"Close-up";
   undo.setAttribute("aria-disabled",String(!avatarUndo.length));
  }
@@ -59,7 +61,11 @@ function renderAvatarEditor(){
   avatarDraft=next;refresh();
  }
  undo.dataset.scan="true";
- tools.append(zoom,undo,redo);mirror.append(preview,tools);refresh();
+ const mirrorPlace=el("select");mirrorPlace.id="avatar-mirror-place";
+ for(const [v,l] of [["none","No background"],["cafe","Café"],["park","Park"],["street","Street"],["store","Store"],["office","Office"],["home","Home"]]){const o=el("option",l);o.value=v;mirrorPlace.append(o);}
+ mirrorPlace.onchange=()=>refresh();
+ const mirrorLabel=el("label","Mirror: see me in a place","vs-field avatar-mirror-choice");mirrorLabel.append(mirrorPlace);
+ tools.append(zoom,undo,redo);mirror.append(preview,tools,mirrorLabel);refresh();
  const settings=el("div");
  studio.append(mirror,settings);p.append(studio);
  const tabs=el("div",undefined,"avatar-editor-tabs");tabs.setAttribute("role","group");tabs.setAttribute("aria-label","Appearance categories");

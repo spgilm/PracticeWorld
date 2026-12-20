@@ -2456,3 +2456,48 @@ html.theme-calm button.primary,html.theme-calm .vs-primary{background:#4f6f73;bo
 .record-notice{border-left:4px solid #bf674c;padding:.4rem .7rem;background:#fff6df}
 .academy-checked{margin-top:.5rem}
 #print-sheet .record-table{font-size:11pt}
+
+/* Front door (welcome screen) */
+.front-door{max-width:min(46rem,96vw)}
+.front-door-hero{border-radius:18px;overflow:hidden;aspect-ratio:2/1;background:#b7d8df}
+.front-door-hero>*{width:100%;height:100%}
+.front-door-pitch{font-size:1.55rem;font-weight:800;margin:.9rem 0 .2rem;color:#1d3046}
+.front-door-sub{margin:0 0 .8rem}
+.front-door-doors{display:grid;gap:.7rem;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr))}
+.front-door-choice{display:grid;gap:.3rem;text-align:left;padding:1rem;border-radius:16px;font-weight:800;font-size:1.08rem;min-height:6rem}
+.front-door-note{font-weight:400;font-size:.95rem}
+.front-door-extras{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.8rem}
+.front-door-link{margin-left:.5rem;font-size:.9rem;padding:.3rem .7rem}
+
+/* Gus, the town guide */
+.guide-card{display:grid;grid-template-columns:5.5rem 1fr;gap:.8rem;align-items:center;padding:.8rem;border-radius:18px;background:#fff8e8;border:2px solid #ecd9ae;margin:.6rem 0}
+.guide-figure svg{width:5.5rem;height:5.5rem;border-radius:50%;background:#d7ecf1}
+.guide-bubble strong{display:block;color:#7a4f12}
+.guide-tip{margin:.2rem 0 .5rem}
+.guide-actions{display:flex;flex-wrap:wrap;gap:.4rem}
+.guide-actions button{padding:.35rem .7rem;font-size:.92rem}
+
+/* Guided tour */
+.tour-ring{position:absolute;z-index:2147483646;border:4px solid #f2a03d;border-radius:14px;box-shadow:0 0 0 4px #fff8;pointer-events:none;transition:all .25s ease}
+.tour-box{position:fixed;inset:auto 1rem 1rem 1rem;margin:0 auto;max-width:28rem;border-radius:16px;border:2px solid #f2a03d;padding:1rem}
+.tour-box::backdrop{background:transparent}
+.tour-count{margin:0;font-size:.9rem;color:#5b6472}
+.tour-actions{display:flex;flex-wrap:wrap;gap:.4rem}
+
+/* Scenes that feel alive: blinking, drifting clouds, a passing bus, swaying plants */
+@keyframes pw-blink{0%,93%,100%{transform:scaleY(0)}96%{transform:scaleY(1)}}
+.character-illustration .avatar-lid{transform-box:fill-box;transform-origin:50% 0;transform:scaleY(0);animation:pw-blink var(--blink,6s) infinite}
+@keyframes pw-drift{from{transform:translateX(-120px)}to{transform:translateX(760px)}}
+.anim-drift{animation:pw-drift 120s linear infinite}
+@keyframes pw-pass{0%{transform:translateX(-220px)}45%,100%{transform:translateX(940px)}}
+.anim-pass{animation:pw-pass 26s linear infinite}
+@keyframes pw-sway{0%,100%{transform:rotate(-1.4deg)}50%{transform:rotate(1.4deg)}}
+.anim-sway{transform-box:fill-box;transform-origin:50% 100%;animation:pw-sway 7s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.character-illustration .avatar-lid,.anim-drift,.anim-pass,.anim-sway{animation:none!important}}
+
+/* Avatar mirror */
+.avatar-editor-preview[data-place]{position:relative;overflow:hidden}
+.avatar-editor-preview[data-place] .avatar-mirror-backdrop{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.avatar-editor-preview[data-place] .character-illustration{position:relative;z-index:1}
+.avatar-mirror-choice{margin-top:.5rem}
+.fun-extras label{display:block;margin:.3rem 0}
