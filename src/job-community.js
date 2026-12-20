@@ -7,6 +7,7 @@ const jobCommunity=(()=>{
   ["work","On the job","First days, directions, mistakes, coworkers and customers."],
   ["money","Money and errands","Pay, banking and picking up medicine."],
   ["health","Health and getting around","Doctors, food allergies and buses."],
+  ["town","Around town","Shopping, paying, laundry and the library."],
   ["people","Staying safe with people","Scams, strangers and personal space."]
  ];
  const choice=([label,next,feedback])=>({label,next,feedback});
@@ -318,7 +319,98 @@ const jobCommunity=(()=>{
   told:end("If someone keeps ignoring your choice, telling a supervisor is the right step."),
   help:end("You can say no to touch at any time, even with friends and coworkers.")});
 
- const placeKinds=["street","park","bus","home","cafe","kitchen","store","warehouse","library","office","classroom","bank","clinic"];
+ add("heavy-box","work","A box is too heavy","warehouse",["Drew"],
+  "Stockroom · Move the boxes to the back shelf. The cart is by the door.",{
+  start:q("Drew asks you to move boxes to the back shelf. One box is very heavy. What do you do?",
+   ["Get the cart by the door","cart","The cart rolls the heavy box easily."],
+   ["Lift it fast with my back bent","fix","Your back hurts when you lift it."]),
+  cart:q("The last box goes on a high shelf. What next?",
+   ["Ask Drew where heavy boxes go","low","Drew says heavy boxes go on the bottom shelf."],
+   ["Ask a coworker to lift it with me","team","You lift it together, slowly and safely."]),
+  fix:q("Your back hurts. What now?",
+   ["Stop and tell Drew","help","Drew thanks you for telling him and gets the cart."],
+   ["Ask what the safe way is","help","Drew shows you: use the cart, or bend your knees and keep the box close."]),
+  low:end("Heavy things go low. You used the cart and asked. That is working safely."),
+  team:end("Two people made a heavy job safe. Asking for help is part of the job."),
+  help:end("Telling someone right away when you get hurt keeps you and others safe.")});
+
+ add("high-shelf","town","I can’t reach the shelf","store",["Casey"],
+  "Grocery store · The cereal you want is on the top shelf.",{
+  start:q("The cereal you want is on the top shelf. You can’t reach it. What do you do?",
+   ["Ask a store worker for help","asked","Casey says, “Sure, I can get that for you.”"],
+   ["Climb on the bottom shelf","fix","The shelf wobbles. It isn’t safe."]),
+  asked:q("Casey hands you the cereal. You also need rice.",
+   ["Ask where the rice is","aisle","Casey says, “Aisle 4, by the beans.”"],
+   ["Say thank you and look for it myself","look","You find the rice and check off your list."]),
+  fix:q("The shelf wobbled. What now?",
+   ["Step down and ask a worker","asked","Casey gets the cereal down for you."],
+   ["Pick a cereal I can reach","reach","You choose another cereal you like on a lower shelf."]),
+  aisle:end("Store workers are there to help. Asking saved you time."),
+  look:end("You asked for help when you needed it and did the rest yourself."),
+  reach:end("Choosing what you can reach safely is a good plan too.")});
+
+ add("checkout","town","Pay at the checkout","checkout",["Casey"],
+  "Checkout · Your total is $12.50. You have a $20 bill.",{
+  start:q("Casey scans your food. “That’s $12.50,” she says. You have a $20 bill. What do you do?",
+   ["Hand over the $20 and wait for change","change","Casey gives you $7.50 and a receipt."],
+   ["Pay and walk away right away","fix","Casey calls out, “Wait, your change!”"]),
+  change:q("You have your change and receipt. What next?",
+   ["Count my change and say thanks","counted","$5 and $2.50 makes $7.50. It is all there."],
+   ["Ask for a bag","bag","Casey puts your food in a bag."]),
+  fix:q("Casey is holding your change. What now?",
+   ["Go back and get my change","change","Casey hands you $7.50 and a receipt."],
+   ["Ask Casey to help me count it","helped","Casey counts it with you: $7.50."]),
+  counted:end("You paid, waited and checked your change."),
+  bag:end("You paid, got your change and asked for what you needed."),
+  helped:end("Asking for help counting your change is always okay.")});
+
+ add("laundromat","town","Someone’s clothes are in the washer","laundromat",["Dana"],
+  "Laundromat · Every washer is busy. One has finished, but clothes are still inside.",{
+  start:q("Every washer is busy. One has finished, but someone’s clothes are still inside. What do you do?",
+   ["Wait a few minutes or ask the attendant","wait","Dana, the attendant, says a washer will open in 5 minutes."],
+   ["Pull their clothes out onto the floor","fix","The owner comes back and is upset."]),
+  wait:q("A washer opens. How much soap do you use?",
+   ["Read the line on the cap and use that much","right","Your clothes wash clean."],
+   ["Ask Dana how much to use","asked","Dana shows you the line on the cap."]),
+  fix:q("The owner is upset. What now?",
+   ["Say sorry and help pick up the clothes","wait","The owner says thanks. A washer opens soon after."],
+   ["Ask Dana what to do next time","learn","Dana says to wait or ask her. She can help."]),
+  right:end("You waited your turn and used the right amount of soap."),
+  asked:end("Asking how much soap to use is a smart move. Too much soap makes a mess."),
+  learn:end("Other people’s things stay where they are. Wait or ask the attendant.")});
+
+ add("library-card","town","Get a library card","library",["Pat"],
+  "Library desk · Bring an ID and something with your address on it.",{
+  start:q("You want a library card. Pat, the librarian, asks for an ID and something with your address. What do you show?",
+   ["My ID and a letter with my address","pin","Pat says that works and starts your card."],
+   ["I don’t have anything with my address","fix","Pat says there are other ways."]),
+  pin:q("Pat asks you to make a 4-number PIN for your card.",
+   ["Pick numbers I can remember and keep them private","done","Your card is ready to use."],
+   ["Ask Pat what a PIN is for","explained","Pat says the PIN keeps your account safe."]),
+  fix:q("You don’t have mail with your address. What now?",
+   ["Ask what else I can use","other","Pat says a bill, a bank statement or your lease works."],
+   ["Ask if I can come back later","later","Pat says yes, and writes down what to bring."]),
+  done:end("You have a library card. You can borrow books, movies and use the computers."),
+  explained:end("Now you know why the PIN matters. Keep it private, like a bank PIN."),
+  other:end("There is usually more than one way. Asking found it."),
+  later:end("Coming back with the right papers is a good plan.")});
+
+ add("elevator","town","The elevator is out of order","library",["Pat","Lee"],
+  "Library · Your class is on the second floor. The elevator has an “Out of order” sign.",{
+  start:q("Your class is on the second floor. The elevator has an “Out of order” sign. Stairs are not safe for you. What do you do?",
+   ["Ask the librarian for another way","asked","Pat says there is another elevator at the back."],
+   ["Try the stairs anyway","fix","Halfway up, you don’t feel safe."]),
+  asked:q("Lee also needs the elevator. Lee looks unsure.",
+   ["Tell Lee about the back elevator","together","You and Lee go up together."],
+   ["Ask Pat to tell the class you are coming","told","Pat calls upstairs. The class waits for you."]),
+  fix:q("You don’t feel safe on the stairs. What now?",
+   ["Go back down and ask for help","asked","Pat tells you about the back elevator."],
+   ["Call the class leader","moved","The class leader moves the class to a room downstairs."]),
+  together:end("You asked for access and shared what you learned with Lee."),
+  told:end("Telling people what you need helps them plan for you."),
+  moved:end("Speaking up got the class moved. You have a right to get in.")});
+
+ const placeKinds=["street","park","bus","home","cafe","kitchen","store","checkout","warehouse","library","laundromat","garden","office","classroom","bank","clinic"];
  const api={groups,stories,placeKinds};
  if(typeof module!=="undefined")module.exports=api;
  else globalThis.jobCommunity=api;

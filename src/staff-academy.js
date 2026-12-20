@@ -12,7 +12,9 @@ const staffAcademy=(()=>{
   dds13:["115 CMR 13.00 · DDS incident reporting","https://www.mass.gov/regulations/115-CMR-13-incident-reporting"],
   map:["Mass.gov · Become MAP certified","https://www.mass.gov/info-details/become-map-certified"],
   nadsp:["NADSP · Code of ethics","https://nadsp.org/resources/the-nadsp-code-of-ethics/"],
-  asha:["ASHA · Augmentative and alternative communication","https://www.asha.org/practice-portal/professional-issues/augmentative-and-alternative-communication/"]
+  asha:["ASHA · Augmentative and alternative communication","https://www.asha.org/practice-portal/professional-issues/augmentative-and-alternative-communication/"],
+  unitedspinal:["United Spinal · Top 10 disability etiquette tips","https://unitedspinal.org/top-10-disability-etiquette/"],
+  ddsSwallow:["Mass.gov · DDS Safe Swallowing Campaign","https://www.mass.gov/info-details/dds-safe-swallowing-campaign"]
  };
  /** State layer. Each entry: plain-language rules and the sources they come from. */
  const states={
@@ -227,6 +229,45 @@ const staffAcademy=(()=>{
   [["A person asks for your personal phone number. What do you do?",["Give it","Follow agency policy and explain kindly","Ignore them"],1,"Use work contact methods."],
    ["Is it okay to post a photo of a person you support?",["Yes, if it's nice","No, not without the person's consent and agency approval","Yes, on a private account"],1,"Protect privacy."],
    ["You feel burned out. What helps?",["Keep it to yourself","Talk to your supervisor and use breaks and supports","Skip shifts without telling anyone"],1,"Asking for support is part of doing the job well."]],["nadsp"]);
+
+ course("mobility","Supporting people who use wheelchairs and mobility aids","street",["Lee"],
+  "A wheelchair, walker or cane is part of the person’s personal space. Ask first and follow their lead.",
+  ["Ask before you help. If the person says yes, follow their instructions.","Don’t touch, push, lean on or move someone’s wheelchair, walker or cane without permission.","Talk to the person directly. For longer talks, sit so you are at eye level.","Keep paths clear, and check ramps, entrances and restrooms before an outing.","Do transfers and repositioning only as written in the person’s plan and only after you are trained. Lock the brakes first.","Use respectful words: “wheelchair user,” not “wheelchair bound.”"],null,{
+  start:q("You and Lee arrive at the movie theater. A sign board is blocking the ramp, and you are running late.",
+   ["Ask Lee how he wants to handle it","ask","Lee asks you to tell the staff while he waits by the door."],
+   ["Grab Lee’s chair and tip it up the steps","fix","Lee says, “Stop! Don’t move my chair without asking.”"]),
+  ask:q("Staff move the sign. Inside, the usher asks you, not Lee, where Lee wants to sit.",
+   ["Turn to Lee so he can answer","direct","Lee picks a spot in the wheelchair seating row."],
+   ["Say, “Please ask Lee. It’s his choice.”","advocate","The usher apologizes and asks Lee."]),
+  fix:q("Lee is upset. What now?",
+   ["Let go, apologize and ask how he wants help","ask","Lee asks you to tell the staff about the ramp."],
+   ["Ask theater staff to clear the ramp","ramp","Staff move the sign, and Lee rolls up the ramp himself."]),
+  direct:end("Lee chose his own seat. Talking to the person, not their supporter, shows respect."),
+  advocate:end("You helped others treat Lee with respect too."),
+  ramp:end("A clear ramp let Lee get in on his own terms. Next time, ask before touching his chair.")},
+  [["Lee is moving slowly up a ramp. What should you do?",["Ask if he wants help and follow his answer","Push his chair to speed things up","Walk ahead and wait at the top"],0,"Ask first. If he says yes, follow his instructions."],
+   ["Is it okay to lean on someone’s wheelchair or hang your bag on it?",["Yes, if it is quick","No, the chair is part of their personal space","Only if they are not looking"],1,"Treat a mobility device like part of the person."],
+   ["Before you help with a transfer, what must be true?",["It is in the person’s plan, you are trained for it, and the brakes are locked","You feel strong enough","Another staff member said it is easy"],0,"Transfers done the wrong way can hurt the person and you."]],["unitedspinal"]);
+
+ course("mealtime","Safe mealtimes and dining plans","kitchen",["Walt"],
+  "Choking and swallowing problems are serious risks for many people with IDD. The dining plan keeps meals safe and enjoyable.",
+  ["Read the person’s dining or mealtime plan before every meal you support: food texture, drink thickness, position, pace and the help they need.","Serve only food and drinks that match the plan, including snacks, treats and food on outings.","Help the person sit upright, take small bites and eat slowly. Stay with them for the whole meal.","Watch for warning signs, such as coughing before or after swallowing, a lot of drooling, or food pocketed in the cheek. Tell your supervisor or nurse and write down what you saw.","If someone is choking and can’t breathe, cough or talk, call 911 and follow your first-aid training and agency protocol."],null,{
+  start:q("Walt’s dining plan says food cut into bite-size pieces, and someone stays with him while he eats. At a cookout, a neighbor hands Walt a whole hot dog.",
+   ["Thank the neighbor and cut it into bite-size pieces first","pace","Walt starts eating right away, very fast."],
+   ["Let Walt eat it whole, just this once","fix","Walt coughs hard after a big bite."]),
+  pace:q("Walt is taking big bites quickly.",
+   ["Sit with Walt and remind him: small bites, slow down","done","Walt slows down and enjoys his meal."],
+   ["Offer a drink between bites the way his plan says","drink","Walt sips between bites, as his plan describes."]),
+  fix:q("Walt coughs, then he can talk and breathe again. What now?",
+   ["Stop the food, stay with him and tell the nurse or supervisor","report","The nurse checks on Walt and asks you to write down what happened."],
+   ["Check his plan and cut the rest into bite-size pieces","plan","Walt finishes his meal safely with you beside him."]),
+  done:end("You followed the plan and stayed with Walt for the whole meal."),
+  drink:end("Following every part of the plan, food and drink, keeps meals safe."),
+  report:end("Coughing during a meal is a warning sign. Telling the nurse lets the team review his plan."),
+  plan:end("The dining plan applies everywhere, even at parties and cookouts.")},
+  [["Where do you find out what food texture a person needs?",["Their dining or mealtime plan","Other people at the table","What they usually eat"],0,"The plan comes from clinicians who assessed the person. Follow it every time."],
+   ["Which can be a warning sign of swallowing trouble?",["Coughing before or after swallowing","Asking for seconds","Talking about the food"],0,"Coughing, a lot of drooling or food pocketed in the cheek can be signs. Report what you see."],
+   ["Someone is choking and can’t breathe, cough or talk. What do you do first?",["Call 911 and follow your first-aid training and agency protocol","Give them water","Wait to see if it passes"],0,"Choking is an emergency. Get help right away."]],["ddsSwallow"]);
 
  const api={sources,states,courses};
  if(typeof module!=="undefined")module.exports=api;

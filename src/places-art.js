@@ -4,13 +4,14 @@ const placeArt=(()=>{
  const aliases={
   town:"street",community:"street",outdoor:"park",picnic:"park",concert:"street",travel:"bus",transit:"bus",
   apartment:"home",residence:"home",daily:"home",living:"home",quiet:"home",entry:"home",
-  "cafe-interior":"cafe",sandwich:"kitchen",fruit:"kitchen",checkout:"store",market:"store",
+  "cafe-interior":"cafe",sandwich:"kitchen",fruit:"kitchen",till:"checkout",register:"checkout",market:"store",laundry:"laundromat",
   shopping:"store",stock:"warehouse",work:"warehouse",school:"classroom",gallery:"library",
   atm:"bank",teller:"bank",doctor:"clinic",health:"clinic",appointment:"clinic"
  };
  const repeat=(n,draw)=>Array.from({length:n},(_,i)=>draw(i)).join("");
  const rect=(x,y,w,h,color,r=0)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${color}"/>`;
  const path=(d,color)=>`<path d="${d}" fill="${color}"/>`;
+ const circle=(cx,cy,r,color)=>`<circle cx="${cx}" cy="${cy}" r="${r}" fill="${color}"/>`;
  const at=(x,y,art,scale=1)=>`<g transform="translate(${x} ${y}) scale(${scale})">${art}</g>`;
  const ink="#213951",wood="#b77954",teal="#196c69",paper="#fff6df",gold="#edb26e";
  const covers=[teal,"#bf674c",gold,"#556685","#789d90"];
@@ -39,6 +40,16 @@ const placeArt=(()=>{
  }
  function outside(kind){
   let art=skyline()+rect(0,210,720,150,"#8fae9c");
+  if(kind==="garden"){
+   // Community garden: picket fence, raised beds, sunflowers and a tool shed. Middle ground stays clear for people.
+   art+=repeat(16,i=>rect(i*46+6,166,16,70,"#efe4cc",4))+rect(0,182,720,8,"#d9c9a6")+rect(0,214,720,8,"#d9c9a6")+
+    rect(0,236,720,124,"#7da06f")+path("M250 360Q300 300 330 236H390Q420 300 470 360Z","#c9a77c")+
+    at(560,70,rect(0,60,140,112,"#9b5d44",4)+path("M-12 66L70 10L152 66Z","#5c3b30")+rect(52,104,38,68,"#6d4232",3)+rect(16,86,26,24,"#cfe3e4",3)+rect(100,86,26,24,"#cfe3e4",3))+
+    repeat(3,i=>at(34+i*62,96,rect(9,30,6,120,"#4f7a3f")+repeat(10,j=>`<ellipse cx="${12+Math.cos(j*0.63)*20}" cy="${22+Math.sin(j*0.63)*20}" rx="9" ry="5" transform="rotate(${j*36} ${12+Math.cos(j*0.63)*20} ${22+Math.sin(j*0.63)*20})" fill="#f2c443"/>`)+circle(12,22,12,"#7a4a26")))+
+    [[12,262],[478,262]].map(([x,y])=>at(x,y,rect(0,0,230,58,wood,6)+rect(8,-10,214,18,"#5d4433",8)+
+     repeat(7,i=>circle(22+i*31,-16,13,i%2?"#4f8a49":"#6aa35a")+circle(28+i*31,-8,5,i%3===0?"#d6503f":"#e9b949")))).join("");
+   return art;
+  }
   if(kind==="park")art+=path("M0 198Q147 146 336 214Q553 158 720 205V287H0Z","#679987")+
    path("M234 360Q469 271 311 211Q541 277 444 360Z","#e2c6a1")+rect(30,216,165,39,wood,5)+rect(25,260,176,9,ink)+rect(43,269,8,25,ink)+rect(172,269,8,25,ink);
   else {
@@ -51,6 +62,9 @@ const placeArt=(()=>{
   return art+(kind==="bus"?"": [32,619].map(x=>at(x,50,rect(33,84,12,127,"#6a5044")+
    '<ellipse cx="39" cy="65" rx="47" ry="68" fill="#347972"/><ellipse cx="25" cy="48" rx="32" ry="49" fill="#579480"/>')).join(""));
  }
+ function tileFloor(color,line){
+  return rect(0,240,720,120,color)+repeat(9,i=>path(`M${i*90-2} 240H${i*90+2}L${i*120-80} 360H${i*120-84}Z`,line))+rect(0,286,720,3,line)+rect(0,330,720,3,line);
+ }
  function inside(kind){
   const base=rect(0,0,720,360,"#ede3d1")+rect(0,213,720,28,"#74999a")+rect(0,240,720,120,"#c8b194")+
    path("M0 252H720V273H0ZM0 322H720V325H0ZM166 240H170L87 360H80ZM550 240H554L640 360H633Z","#b59b80")+
@@ -59,8 +73,46 @@ const placeArt=(()=>{
   const counter=rect(340,166,369,95,teal)+rect(331,157,387,14,wood,3)+repeat(9,i=>rect(349+40*i,174,4,83,"#175858"));
   const desk=rect(368,137,140,13,wood)+rect(382,150,110,12,ink);
   switch(kind){
-   case "warehouse":case "store":case "library":
-    return base+at(24,34,shelf(kind!=="library"))+at(509,34,shelf(kind!=="library"))+
+   case "store":
+    // Grocery aisle: produce bins on the left, a drinks cooler on the right, an aisle sign overhead.
+    return base+tileFloor("#dcd6c8","#c7bfae")+rect(286,0,4,40,ink)+rect(430,0,4,40,ink)+rect(266,36,188,42,teal,8)+rect(286,52,98,9,paper,3)+rect(394,52,40,9,gold,3)+
+     rect(28,104,214,40,"#4f8a49",8)+rect(46,118,120,10,paper,3)+
+     repeat(3,i=>at(24+i*76,176,rect(0,14,70,58,"#8a5a3c",6)+rect(4,18,62,8,"#a87452",3)+
+      repeat(7,j=>circle(10+(j%4)*16,8+Math.floor(j/4)*12,9,["#c9503f","#e8963a","#6fa35a"][i]))+rect(22,52,26,12,paper,2)))+
+     rect(20,248,236,12,wood,4)+rect(30,260,10,52,ink)+rect(236,260,10,52,ink)+
+     rect(516,34,190,224,"#c9d6dc",8)+rect(526,44,82,206,"#e3f3f7",4)+rect(616,44,82,206,"#e3f3f7",4)+rect(512,28,198,12,ink,4)+
+     repeat(4,r=>rect(526,90+r*48,172,4,"#9fb4bd")+repeat(8,j=>rect(532+j*21+(j>3?8:0),62+r*48,12,28,["#d9574a","#4f8fbf","#f0c24f","#7cb26a","#f4f4f0","#e8963a"][(j+r)%6],3)))+
+     rect(600,120,5,46,"#7c8f98",2)+rect(690,120,5,46,"#7c8f98",2);
+   case "checkout":
+    // Checkout lane: snack rack, lane light, conveyor belt, register screen and card reader.
+    return base+tileFloor("#dcd6c8","#c7bfae")+rect(0,0,720,213,"#eef0ea")+
+     rect(28,92,150,150,ink,6)+repeat(3,r=>rect(36,100+r*46,134,36,"#344c60")+repeat(6,j=>rect(40+j*22,106+r*46,18,28,covers[(j+r)%5],3)))+
+     rect(228,30,8,206,ink)+rect(210,20,44,40,teal,8)+circle(232,40,11,paper)+
+     rect(326,206,394,74,"#2f5d6b",8)+rect(318,194,402,16,"#cfd8dc",5)+rect(336,176,250,20,"#2b2f36",6)+repeat(10,i=>rect(346+i*24,180,3,12,"#444b55"))+
+     rect(368,150,30,28,gold,3)+rect(410,146,18,32,teal,4)+circle(450,166,11,"#c9503f")+rect(476,158,36,20,"#f4f4f0",3)+
+     rect(606,128,12,68,ink)+rect(574,90,78,50,ink,6)+rect(581,97,64,36,"#9fd3e0",3)+rect(640,150,26,36,"#556685",5)+rect(645,156,16,9,"#bfe3ea",2)+
+     path("M664 150H708L704 196H668Z","#c9a77a")+rect(664,146,44,8,"#b48f62",2);
+   case "warehouse":
+    // Stockroom: tall pallet racks, a safety line on concrete, boxes on a pallet and a caution sign.
+    {const rack=x=>rect(x,24,10,236,"#d9772f")+rect(x+176,24,10,236,"#d9772f")+repeat(3,r=>rect(x,92+r*80,186,9,"#33617e"))+
+      repeat(3,r=>repeat(3,j=>rect(x+16+j*56,46+r*80+(j%2)*6,48,46-(j%2)*6,["#cb9061","#b98257","#d8a372"][(j+r)%3],3)+rect(x+34+j*56,46+r*80+(j%2)*6,12,14,paper)));
+     return base+rect(0,0,720,213,"#dfe3e3")+rect(0,213,720,28,"#8b979c")+rect(0,240,720,120,"#b9bcbc")+rect(0,304,720,7,"#e6c34a")+
+      rack(14)+rack(520)+rect(292,38,136,50,"#f1d04b",6)+repeat(5,i=>path(`M${300+i*26} 80L${314+i*26} 46H${322+i*26}L${308+i*26} 80Z`,ink))+
+      rect(28,318,124,14,"#a5774f",3)+repeat(2,j=>rect(34+j*58,272,54,46,"#cb9061",3)+rect(55+j*58,272,12,14,paper))+rect(62,228,54,44,"#d8a372",3)+rect(83,228,12,14,paper)+
+      at(612,252,rect(0,0,8,86,ink,3)+rect(0,80,44,8,ink,3)+circle(10,92,9,"#203145")+circle(38,92,9,"#203145"));}
+   case "laundromat":
+    // Laundromat: a row of washers under stacked dryers, a folding table and a laundry basket.
+    {const machine=(x,y,dryer)=>at(x,y,rect(0,0,100,100,"#f4f6f7",8)+rect(0,0,100,18,dryer?"#d7dee2":"#c9d3d8",8)+circle(18,9,4,"#7f97a3")+rect(60,6,30,6,"#7f97a3",3)+
+       circle(50,58,30,"#7f97a3")+circle(50,58,23,dryer?"#3c4b5e":"#bfe0ea")+(dryer?"":path("M30 62Q50 52 70 62V72Q50 84 30 72Z","#7da7c4")));
+     return base+rect(0,0,720,213,"#dbe9ee")+tileFloor("#e7e2d6","#d3ccbb")+
+      [14,130].map(x=>machine(x,14,true)).join("")+[490,606].map(x=>machine(x,14,true)).join("")+
+      rect(256,32,208,52,teal,8)+rect(280,50,110,10,paper,3)+circle(430,58,14,paper)+
+      repeat(6,i=>machine(14+i*116,124,false))+
+      rect(20,262,206,14,wood,4)+rect(30,276,8,60,ink)+rect(208,276,8,60,ink)+
+      at(60,226,path("M0 10H96L88 38H8Z","#d8b56d")+repeat(3,i=>rect(10+i*28,0,26,12,["#d9574a","#4f8fbf","#7cb26a"][i],3)))+
+      at(606,282,path("M0 6H88L80 54H8Z","#e2c78f")+repeat(4,i=>rect(10+i*20,10,4,40,"#c9a86a")));}
+   case "library":
+    return base+at(24,34,shelf(false))+at(509,34,shelf(false))+
      rect(264,41,192,47,teal,4)+rect(293,59,135,10,paper)+at(560,223,plant(),.74);
    case "office":case "classroom":
     return base+window+rect(330,40,340,147,ink,6)+rect(337,47,326,133,kind==="office"?paper:"#286261")+
@@ -99,7 +151,7 @@ const placeArt=(()=>{
    const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");
    svg.setAttribute("viewBox","0 0 720 360");svg.setAttribute("preserveAspectRatio","xMidYMid slice");
    svg.setAttribute("aria-hidden","true");svg.dataset.setting=kind;
-   svg.innerHTML=["street","park","bus"].includes(kind)?outside(kind):inside(kind);
+   svg.innerHTML=["street","park","bus","garden"].includes(kind)?outside(kind):inside(kind);
    cache.set(kind,svg);
   }
   const copy=cache.get(kind).cloneNode(true);copy.classList.add(cls);return copy;

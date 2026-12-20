@@ -37,7 +37,7 @@ function renderCafePlay(){
  const leave=()=>{cafeGame=cafePlay.transition(cafeGame,{type:"resume"});mode=cafeOrigin;render();focusTitle();};
  const act=(type,extra={})=>{const before=document.activeElement?.getAttribute("data-cafe-action");cafeGame=cafePlay.transition(cafeGame,{type,...extra});render();restoreFeatureActionFocus(screen,"[data-cafe-action]","cafeAction",before,focusTitle);if(type==="add"&&!reduceMotion&&!matchMedia("(prefers-reduced-motion: reduce)").matches){const layer=screen.querySelector(".cafe-stack .food-art:last-child");layer?.animate([{transform:"translate(-50%,-35px)",opacity:.45},{transform:"translate(-50%,0)",opacity:1}],{duration:280,easing:"ease-out"});}};
  if(cafeGame.paused){p.append(el("p","Your snack is waiting for you."),button("Keep playing",()=>act("resume"),"primary"),button("Leave café",leave));return;}
- const welcome=el("div",undefined,"cafe-play-welcome");welcome.append(worldMorgan(),el("p","Morgan: Make any snack you like! Tap ingredients to stack them on your plate. You can try different combinations."));p.append(welcome);
+ const welcome=el("div",undefined,"cafe-play-welcome has-stage");welcome.append(gameStage("cafe",["Morgan","Player"]),el("p","Morgan: Make any snack you like! Tap ingredients to stack them on your plate. You can try different combinations."));p.append(welcome);
  const scene=el("div",undefined,"cafe-counter"),plate=el("div",undefined,"cafe-plate");
  plate.setAttribute("aria-label","Your snack");
  if(!cafeGame.layers.length)plate.append(el("p","Your empty plate"));

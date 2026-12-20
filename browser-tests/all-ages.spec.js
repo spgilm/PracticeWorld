@@ -72,3 +72,21 @@ test("wheelchair users appear in scenes and can be chosen in the avatar studio",
   await expect(preview).toHaveAttribute("viewBox","0 182 240 248");
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
 });
+
+test("games and the town map show people in their own places",async({page})=>{
+  await page.goto(url);
+  await press(page,"Play");
+  await press(page,"Make a café snack");
+  await expect(page.locator('.cafe-play-welcome .game-stage svg[data-setting="cafe"] .scene-person')).toHaveCount(2);
+  await press(page,"Leave café");
+  await press(page,"Go grocery shopping");
+  await expect(page.locator('.game-stage svg[data-setting="store"] .scene-person[data-character="Casey"]')).toHaveCount(1);
+  await press(page,"Leave activity");
+  await press(page,"Grow a garden");
+  await expect(page.locator('.world-panel>.game-stage svg[data-setting="garden"] .scene-person')).toHaveCount(2);
+  await page.goto(url);
+  await press(page,"Explore the town");
+  await expect(page.locator('.map-tile[data-place="checkout"] svg[data-setting="checkout"] .scene-person')).toHaveCount(1);
+  await expect(page.locator('.map-tile[data-place="stock"] svg[data-setting="warehouse"]')).toHaveCount(1);
+  await expect(page.getByRole("button",{name:"Make a sandwich"}).locator("svg.daily-art")).toBeVisible();
+});

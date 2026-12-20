@@ -2285,3 +2285,11 @@ button.mt-choice {margin:0;text-align:center;justify-content:center;overflow-wra
  .world-home .world-welcome-copy{padding:6px 8px}
  .world-home .world-welcome-copy h3{font-size:1.15rem}
 }
+/* Game and activity stages: a wide scene with people above the activity, keeping the art's 2:1 shape. */
+.game-stage{border-radius:16px;overflow:hidden;line-height:0;background:#d5e8e3}
+.game-stage svg{display:block;width:100%;height:auto;aspect-ratio:2/1;max-height:min(30vh,280px)}
+.world-panel>.game-stage{margin:0 0 12px}
+.cafe-play-welcome.has-stage{flex-direction:column;align-items:stretch;gap:0;padding:0;overflow:hidden}
+.cafe-play-welcome.has-stage .game-stage{border-radius:0}
+.cafe-play-welcome.has-stage p{padding:10px 14px 12px}
+.map-tile svg.mode-art .scene-person,.game-stage .scene-person{pointer-events:none}

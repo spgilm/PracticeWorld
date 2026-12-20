@@ -9,7 +9,7 @@ test("staff academy teaches, practices and checks a Massachusetts reporting cour
   await press(page,"Staff");
   await press(page,"Staff academy");
   const dialog=page.getByRole("dialog",{name:"Staff academy"});
-  await expect(dialog.getByRole("heading",{name:"Courses · 0 of 10 complete"})).toBeFocused();
+  await expect(dialog.getByRole("heading",{name:"Courses · 0 of 12 complete"})).toBeFocused();
   await press(dialog,"Reporting abuse and neglect");
   await expect(dialog.locator(".academy-state-rules")).toContainText("1-800-426-9009");
   await expect(dialog.locator(".academy-state-rules h4")).toHaveText("In Massachusetts");

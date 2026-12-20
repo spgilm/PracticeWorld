@@ -226,6 +226,20 @@ function sceneWithPeople(setting, cls, people = []) {
   return svg;
 }
 
+/**
+ * A wide scene banner with people for game and activity screens. Decorative only.
+ * @param {string} setting placeArt setting.
+ * @param {string[]} people Cast names; "Player" draws the person's own avatar.
+ * @returns {HTMLElement} div.game-stage holding the scene.
+ */
+function gameStage(setting, people) {
+  const stage = document.createElement("div");
+  stage.className = "game-stage";
+  stage.setAttribute("aria-hidden", "true");
+  stage.append(sceneWithPeople(setting, "game-scene", people));
+  return stage;
+}
+
 function characterBackdrop(setting) {
   return placeArt.draw(setting);
 }

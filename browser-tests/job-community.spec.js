@@ -9,7 +9,7 @@ test("work and community practice plays a scenario to an outcome and back",async
   await press(page,"Work and community skills");
   const dialog=page.getByRole("dialog",{name:"Work and community practice"});
   await press(dialog,"On the job");
-  await expect(dialog.locator(".lesson-entry")).toHaveCount(8);
+  await expect(dialog.locator(".lesson-entry")).toHaveCount(9);
   await press(dialog,"Help a customer");
   await expect(dialog.locator(".role-scene .scene-person")).toHaveCount(1);
   await press(dialog,"Say “Aisle 4” and point");
@@ -34,4 +34,21 @@ test("My day opens the matching work scenario from Practice this",async({page})=
   await press(page,"Add Start my shift");
   await page.locator('.vs-card[data-activity="start-shift"]').getByRole("button",{name:"Practice this",exact:true}).click();
   await expect(page.getByRole("dialog",{name:"Work and community practice"}).getByRole("heading",{name:"My first day at work · Choice 1"})).toBeVisible();
+});
+
+test("around town practice uses the checkout and laundromat scenes",async({page})=>{
+  await page.goto(url);
+  await press(page,"Work and community skills");
+  const dialog=page.getByRole("dialog",{name:"Work and community practice"});
+  await press(dialog,"Around town");
+  await expect(dialog.locator(".lesson-entry")).toHaveCount(5);
+  await press(dialog,"Pay at the checkout");
+  await expect(dialog.locator('.role-scene[data-setting="checkout"] .scene-person')).toHaveCount(1);
+  await press(dialog,"Hand over the $20 and wait for change");
+  await expect(dialog.locator(".lesson-feedback")).toContainText("$7.50");
+  await press(dialog,"Count my change and say thanks");
+  await expect(dialog.getByRole("heading",{name:"Pay at the checkout · Outcome"})).toBeFocused();
+  await press(dialog,"Back to scenarios");
+  await press(dialog,"Someone’s clothes are in the washer");
+  await expect(dialog.locator('.role-scene[data-setting="laundromat"]')).toBeVisible();
 });
