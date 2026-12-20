@@ -24,3 +24,4 @@ This narrative is a summary, not a replacement for exact CI logs. No actual part
 - December 19: Staff academy with ten courses (Learn, Practice, Check) and a Massachusetts rules layer verified against mass.gov and cppdmass.gov on December 19, 2026, including the June 12, 2026 rename of DPPC to CPPD. Completed course ids are kept in the browser only.
 - December 19: My tools merged from AccessFlow (yes/no, what hurts, how I feel, I'm stuck, change my plan, break plan, choice wheel, check in, About me, goals), opened from the Now card and My day.
 - December 20: Wheelchair users: a seated pose with a front-view chair, a new cast member (Lee) in work, clinic and job scenes, and a Mobility choice in the avatar studio. New bank and clinic backdrops; compact welcome banner on phones.
+- December 20: Close-ups and portraits keep seated wheelchair users in frame; practice scenes keep the art's 2:1 shape and anchor to the floor so feet and wheels show.
