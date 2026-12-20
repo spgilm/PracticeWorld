@@ -208,6 +208,8 @@ function characterIllustration(name, pose = "listening", outfit, draft) {
  */
 function sceneWithPeople(setting, cls, people = []) {
   const svg = placeArt.draw(setting, cls);
+  // People stand on the floor, so a cropped scene keeps the floor (feet, wheels) and trims the ceiling.
+  if (people.length) svg.setAttribute("preserveAspectRatio", "xMidYMax slice");
   const spots = [[262, 120], [372, 126], [482, 122]];
   people.slice(0, 3).forEach((name, i) => {
     const figure = characterIllustration(name, "listening");

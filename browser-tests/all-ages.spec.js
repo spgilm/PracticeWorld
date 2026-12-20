@@ -55,7 +55,11 @@ test("wheelchair users appear in scenes and can be chosen in the avatar studio",
   await expect(dialog.locator('[data-story="skill-first-day"] .scene-person[data-mobility="wheelchair"]')).toHaveCount(1);
   await press(dialog,"Money and errands");
   await press(dialog,"Deposit my paycheck");
-  await expect(dialog.locator('.role-scene[data-setting="bank"]')).toBeVisible();
+  const scene=dialog.locator('.role-scene[data-setting="bank"]');
+  await expect(scene).toBeVisible();
+  await expect(scene).toHaveAttribute("preserveAspectRatio","xMidYMax slice");
+  const box=await scene.boundingBox();
+  expect(box.width/box.height).toBeLessThanOrEqual(2.05);
   await page.keyboard.press("Escape");
   await press(page,"Customize my avatar");
   const preview=page.locator(".avatar-editor-preview svg[data-character=Player]");

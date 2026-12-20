@@ -2084,7 +2084,7 @@ body.text-first .student-practice svg {display:none}
 .map-tile .mode-art {width:100%;height:auto;max-height:110px}
 :is(.mode-art,.downtown-art,.recreation-art,.practice-thumbnail,.role-scene){border-radius:12px}
 .lessons .practice-thumbnail {flex:none;width:min(35%,8em);height:4em}
-.lessons .role-scene {display:block;width:100%;height:clamp(92px,22vh,165px)}
+.lessons .role-scene {display:block;width:100%;height:auto;aspect-ratio:2/1;max-height:min(30vh,300px)}
 .situation-stage {isolation:isolate;position:relative;overflow:hidden;height:clamp(128px,23vh,192px);border-radius:14px;background:#e0eae9}
 .situation-stage .avatar-backdrop {position:absolute;inset:0;width:100%;height:100%}
 .situation-stage .character-illustration {position:absolute;bottom:3%;height:86%;width:32%;left:16%}
