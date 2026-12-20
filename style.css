@@ -2293,3 +2293,6 @@ button.mt-choice {margin:0;text-align:center;justify-content:center;overflow-wra
 .cafe-play-welcome.has-stage .game-stage{border-radius:0}
 .cafe-play-welcome.has-stage p{padding:10px 14px 12px}
 .map-tile svg.mode-art .scene-person,.game-stage .scene-person{pointer-events:none}
+/* The snack is built on a wooden café counter top that matches the café scene above it. */
+body:not(.high-contrast-play) .cafe-counter{background:linear-gradient(180deg,#ede3d1 0 26%,#b77954 26% 31%,#d9b48c 31% 100%);box-shadow:0 4px 0 #9c6646}
+body:not(.high-contrast-play) .interactive-garden{background:linear-gradient(#cfe7c3,#a9cf98)}
