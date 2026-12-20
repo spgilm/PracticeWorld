@@ -64,5 +64,7 @@ test("wheelchair users appear in scenes and can be chosen in the avatar studio",
   await press(page,"Wheelchair");
   await expect(preview).toHaveAttribute("data-mobility","wheelchair");
   await expect(preview.locator(".seated-upper")).toHaveCount(1);
+  await press(page,"Close-up");
+  await expect(preview).toHaveAttribute("viewBox","0 182 240 248");
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
 });

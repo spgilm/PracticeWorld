@@ -228,10 +228,23 @@ function characterBackdrop(setting) {
   return placeArt.draw(setting);
 }
 
+/**
+ * Crop a character drawing. Seated wheelchair users sit lower in the frame, so head and upper-body crops
+ * (anything shorter than the full figure) move down with them.
+ * @param {SVGElement} svg From characterIllustration.
+ * @param {string} box viewBox in the standing figure's coordinates.
+ * @returns {SVGElement} The same element, cropped.
+ */
+function cropCharacter(svg, box){
+  const [x,y,w,h]=box.split(" ").map(Number);
+  const shift=svg.dataset.mobility==="wheelchair" && h<600 ? 182 : 0;
+  svg.setAttribute("viewBox",[x,y+shift,w,h].join(" "));
+  return svg;
+}
+
 /** Reuse the same face and clothing on compact cards and in the scene. */
 function characterPortrait(name){
-  const svg=characterIllustration(name,"listening");
-  svg.setAttribute("viewBox","10 0 220 208");
+  const svg=cropCharacter(characterIllustration(name,"listening"),"10 0 220 208");
   svg.classList.add("practice-portrait");
   return svg;
 }

@@ -14,7 +14,7 @@ const avatarCategories=[
  ["style","Hair style"],["hair","Hair color"],["facial","Facial hair"],["accessory","Accessory"],
  ["top","Top style"],["outfit","Clothing color"],["pants","Pants color"],["shoes","Shoes"]
 ];
-const avatarCrops={accessory:"-8 0 256 356",top:"-8 115 256 230",face:"35 0 170 165",portrait:"0 0 240 248"};
+const avatarCrops={mobility:"-8 0 256 680",accessory:"-8 0 256 356",top:"-8 115 256 230",face:"35 0 170 165",portrait:"0 0 240 248"};
 function syncAvatar(profile){
  avatarProfile=avatarKit.sanitize(profile);globalThis.practiceAvatarProfile=avatarProfile;globalThis.practiceAvatarAccessory=avatarProfile.accessory;
  personal={...personal,outfit:avatarProfile.outfit};rec={...rec,accessory:avatarProfile.accessory};
@@ -45,7 +45,7 @@ function renderAvatarEditor(){
  function refresh(){
   const player=characterIllustration("Player","waiting",avatarDraft.outfit,avatarDraft);
   preview.dataset.view=avatarPortrait?"portrait":"full";
-  if(avatarPortrait){player.setAttribute("viewBox",avatarCrops.portrait);player.setAttribute("preserveAspectRatio","xMidYMin slice");}
+  if(avatarPortrait){cropCharacter(player,avatarCrops.portrait);player.setAttribute("preserveAspectRatio","xMidYMin slice");}
   redo.disabled=!avatarRedo.length;
   undo.disabled=!avatarUndo.length;
   preview.replaceChildren(player);
@@ -73,7 +73,7 @@ function renderAvatarEditor(){
    if(swatchesOnly) b.setAttribute("aria-label",label);
    b.dataset.value=id;b.dataset.scan="true";b.setAttribute("aria-pressed",String(avatarDraft[avatarCategory]===id));
    if(color){const swatch=el("span",undefined,"avatar-color-swatch");swatch.style.backgroundColor=color;swatch.setAttribute("aria-hidden","true");b.prepend(swatch);}
-   else {const sample=characterIllustration("Player","waiting",avatarDraft.outfit,avatarKit.update(avatarDraft,avatarCategory,id));sample.setAttribute("viewBox",avatarCrops[avatarCategory] || avatarCrops.face);b.prepend(sample);}
+   else {const sample=characterIllustration("Player","waiting",avatarDraft.outfit,avatarKit.update(avatarDraft,avatarCategory,id));cropCharacter(sample,avatarCrops[avatarCategory] || avatarCrops.face);b.prepend(sample);}
    grid.append(b);
   }
   choices.append(grid);

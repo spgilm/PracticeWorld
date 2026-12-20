@@ -231,7 +231,7 @@ function organizeHome(panel, {quick,games,edit,exploreChoices,dayButton,staffEnt
     const art=card.querySelector("svg");
     const label=el("span",card.lastChild.textContent.trim(),"launch-label");
     const figure=el("span",undefined,"launch-figure");
-    if(card===edit)art.setAttribute("viewBox","0 0 240 232");
+    if(card===edit)cropCharacter(art,"0 0 240 232");
     figure.append(art);
     card.replaceChildren(figure,label);
   }
