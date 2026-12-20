@@ -2325,3 +2325,5 @@ body:not(.high-contrast-play) .interactive-garden{background:linear-gradient(#cf
 .room-object-row button{margin:0}
 .high-contrast-play .explore-section,.high-contrast-play .explore-walk .room-objects{background:white;border-color:black}
 .high-contrast-play .illustrated-town .map-tile.far{opacity:1}
+.explore-walk .walk-status label{display:inline-flex;align-items:center;gap:8px;margin:0}
+.explore-walk .walk-status input[type=checkbox]{width:24px;height:24px;margin:0}
