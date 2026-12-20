@@ -10,7 +10,7 @@ Ground rules that every step keeps: practice stays fictional and local-first (no
 2. **Back up and move my data.** Export and import one file for My day, My tools, avatar and academy progress, with no account.
 3. **Print and share.** Printable visual schedule (First/Then and the whole day), an About me one-pager and step cards for any task.
 4. **Works offline.** Install as an app (web app manifest and service worker) so it runs at day programs and job sites with weak Wi-Fi.
-5. **Retire AccessFlow fully.** Archive the AccessFlow repo and suspend its Render demo, keeping the "moved to PracticeWorld" notice. *Needs the owner's go-ahead.*
+5. ~~Retire AccessFlow fully.~~ Dropped: the owner keeps AccessFlow live as a portfolio project. Leave it alone; all work goes into PracticeWorld.
 
 ## Phase 2: Job skills tracks
 
@@ -31,21 +31,21 @@ Ground rules that every step keeps: practice stays fictional and local-first (no
 ## Phase 4: Look, sound and language
 
 16. **Faces that show feelings.** Characters show happy, worried, upset and confused faces in scenes, plus a "How do they feel?" practice.
-17. **Spanish, then Portuguese.** Core screens first (My day, My tools, buttons, story text). Both are widely spoken in Massachusetts. *Owner picks the languages.*
+17. **Spanish, Portuguese and Haitian Creole.** Home screen, My day and My tools first; stories stay in English for now. Translations should get a native-speaker review.
 18. **Voice upgrade.** Voice picker, slower speed presets and word highlighting while reading aloud.
 19. **Calm and dark themes.** A low-stimulation theme, dark mode, a global reduce-motion setting and a bigger-buttons option.
 20. **Supporter setup mode.** A simple hold-to-unlock mode so a supporter can set up the day and choices without accidental changes. Still local.
 
 ## Phase 5: Staff side
 
-21. **More states.** Make the state rules layer ready for many states, then add the next ones. *Owner picks which states first.*
+21. **More states.** Rhode Island, Connecticut, New Hampshire and New York, each with cited abuse reporting, incident and medication rules.
 22. **New courses.** Trauma-informed support, privacy and confidentiality, seizure support, emergency preparedness, de-escalation without restraint, supporting relationships and sexuality, cultural humility.
 23. **Documentation coach.** Write a practice shift note; the app flags judgment words ("lazy", "refused", "agitated") and suggests objective wording, all in the browser.
 24. **Shift simulator 2.0.** A full practice shift with two or three people, a medication pass, an incident and the note at the end.
 25. **Staff practice record and source checks.** A printable record of courses done in this browser (marked "practice, not certification"), plus a GitHub Actions check that flags any state rule not re-checked in 12 months.
 
-## Decisions waiting on the owner
+## Owner decisions (December 20, 2026)
 
-- Step 5: when to archive AccessFlow and suspend its demo.
-- Step 17: which languages, in what order.
-- Step 21: which states come after Massachusetts.
+- AccessFlow stays live and untouched (portfolio project).
+- Languages: Spanish, Portuguese, Haitian Creole.
+- States after Massachusetts: Rhode Island, Connecticut, New Hampshire, New York.

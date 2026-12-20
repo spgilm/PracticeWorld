@@ -70,6 +70,9 @@ function installPlayPreferences(){
   for(const [key,label] of [["motion","Allow motion"],["help","Show recreation hints"],["contrast","High contrast"]]){const l=el("label",label),input=el("input");input.type="checkbox";input.checked=rec.access[key];input.addEventListener("change",()=>{rec=recreation.transition(rec,{type:"access",key,value:input.checked});applyPlayPreferences();if(mode!=="home"){render();}input.focus();});l.prepend(input);display.append(l);}
   const b=button(rec.access.density==="simple"?"Show full scenery":"Simplify scenery",()=>{rec=recreation.transition(rec,{type:"access",key:"density",value:rec.access.density==="simple"?"full":"simple"});applyPlayPreferences();show();root.querySelector(".play-density-toggle").focus();});
   b.classList.add("play-density-toggle");root.append(b);
+  const saves=el("fieldset");saves.append(el("legend","Saved things and offline"),button("Back up or move my data",()=>{root.close();openBackup();}));
+  if(practiceInstallPrompt)saves.append(button("Install PracticeWorld as an app",async()=>{const prompt=practiceInstallPrompt;practiceInstallPrompt=null;prompt.prompt();await prompt.userChoice.catch(()=>{});show();}));
+  saves.append(el("p","After your first visit, PracticeWorld also opens without internet.","vs-note"));root.append(saves);
  }
 }
 

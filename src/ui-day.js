@@ -127,7 +127,7 @@ const dayWorkspace = (() => {
       announce(editing?"Changing my day. Add, remove or move activities.":"Finished changing my day.");
     },"vs-edit-toggle");
     edit.setAttribute("aria-pressed",String(editing));
-    p.append(views,list,edit,button("My tools",()=>myToolsPage.open(),"vs-open vs-tools-link"));
+    p.append(views,list,edit,button("My tools",()=>myToolsPage.open(),"vs-open vs-tools-link"),button("Print my day",printDay,"vs-open vs-print"));
     if(editing) p.append(editTools());
   }
 
@@ -364,6 +364,22 @@ const dayWorkspace = (() => {
   }
 
   /** One step at a time with a large picture. Finishing the steps offers, but never forces, Done. */
+  /** Paper copies: the day as a checklist with pictures, and one card per step. */
+  function printDay() {
+    const list=el("ol",undefined,"print-list");
+    for(const row of currentDay().rows) {
+      const li=el("li");
+      li.append(activityPicture(row),el("span",row.label),el("span",undefined,"print-box"));
+      list.append(li);
+    }
+    printSheet("My day",[list]);
+  }
+  function printSteps(row) {
+    const cards=el("ol",undefined,"print-steps");
+    row.steps.forEach((step,i)=>{ const li=el("li"); li.append(stepPicture(step),el("p",(i+1)+". "+step.label)); cards.append(li); });
+    printSheet(row.label,[cards]);
+  }
+
   function renderSteps() {
     const day=currentDay();
     const row=day.rows.find(item=>item.id===stepping.id);
@@ -404,7 +420,7 @@ const dayWorkspace = (() => {
     });
     all.setAttribute("aria-pressed",String(stepping.all));
     const tools=el("div",undefined,"vs-actions vs-step-tools");
-    tools.append(button("Read aloud",()=>say(at.step.label)),all,button("Stop for now",openMyDay));
+    tools.append(button("Read aloud",()=>say(at.step.label)),all,button("Print these steps",()=>printSteps(row)),button("Stop for now",openMyDay));
     p.append(tools,supportButtons());
     if(stepping.all) {
       const list=el("ol",undefined,"vs-checklist");

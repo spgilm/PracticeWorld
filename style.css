@@ -2327,3 +2327,33 @@ body:not(.high-contrast-play) .interactive-garden{background:linear-gradient(#cf
 .high-contrast-play .illustrated-town .map-tile.far{opacity:1}
 .explore-walk .walk-status label{display:inline-flex;align-items:center;gap:8px;margin:0}
 .explore-walk .walk-status input[type=checkbox]{width:24px;height:24px;margin:0}
+/* Game view: the square grid becomes a small map under the room picture. It still moves you with keyboard and switch. */
+.game-view .explore-walk .perspective-room~.spatial-map{max-width:min(100%,280px);margin:10px 0 0 auto;gap:2px;padding:4px;border-radius:12px}
+.game-view .explore-walk .perspective-room~.spatial-map .tile-caption{display:none}
+.game-view .explore-walk .perspective-room~.spatial-map .spatial-tile{font-size:.7rem;border-radius:3px}
+.game-view .explore-walk .perspective-room~.spatial-map .room-sprite{width:90%;height:90%}
+/* Back up or move my data. */
+.backup-body{display:grid;gap:12px}
+.backup-body>button,.backup-confirm button{justify-self:start}
+.backup-pick input{display:block;margin-top:8px;font:inherit}
+.backup-confirm{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.backup-confirm p{flex-basis:100%;margin:0}
+/* Paper copies: only the sheet prints. */
+.print-sheet{display:none}
+@media print{
+ body.printing>*:not(.print-sheet){display:none!important}
+ body.printing .print-sheet{display:block;color:#000;background:#fff;font-size:14pt;line-height:1.35}
+ .print-sheet h1{font-size:24pt;margin:0 0 12pt}
+ .print-list{list-style:none;padding:0;margin:0}
+ .print-list li{display:flex;align-items:center;gap:14pt;padding:8pt 0;border-bottom:1pt solid #999;break-inside:avoid}
+ .print-sheet .vs-pic{display:inline-flex;align-items:center;justify-content:center;width:56pt;height:56pt;font-size:36pt;flex:none}
+ .print-sheet .vs-pic img{width:100%;height:100%;object-fit:contain}
+ .print-box{width:20pt;height:20pt;border:2pt solid #000;margin-left:auto;flex:none}
+ .print-steps{display:grid;grid-template-columns:1fr 1fr;gap:12pt;list-style:none;padding:0;margin:0}
+ .print-steps li{border:2pt solid #000;border-radius:10pt;padding:10pt;text-align:center;break-inside:avoid}
+ .print-steps .vs-pic{width:96pt;height:96pt;font-size:60pt}
+ .print-steps p{margin:6pt 0 0;font-size:16pt;font-weight:700}
+ .print-about dt{font-weight:700;margin-top:10pt}
+ .print-about dd{margin:2pt 0 0}
+ .print-foot{margin-top:18pt;font-size:10pt;color:#333}
+}

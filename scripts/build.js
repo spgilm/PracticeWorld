@@ -29,11 +29,13 @@ function staticFiles(dir) {
 const assets = [
   "index.html",
   "style.css",
+  ...["manifest.webmanifest", "sw.js"].filter(name => fs.existsSync(path.join(root, name))),
   ...fs.readdirSync(path.join(root, "src"))
     .filter(name => name.endsWith(".js"))
     .sort()
     .map(name => "src/" + name),
-  ...staticFiles("src/symbols")
+  ...staticFiles("src/symbols"),
+  ...staticFiles("src/icons")
 ];
 
 // Hash the same Buffer written to disk, one asset at a time to bound memory.

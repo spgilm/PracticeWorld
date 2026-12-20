@@ -91,7 +91,7 @@ const myToolsPage=(()=>{
     }
     p.append(el("p","Choose a tool. Messages show here in big letters and can be read aloud. Nothing is sent.","vs-note"),grid);
     if(tool) p.append(toolPanel());
-    p.append(button("Back to My day",()=>dayWorkspace.openMyDay(),"vs-open"));
+    p.append(button("Back to My day",()=>dayWorkspace.openMyDay(),"vs-open"),button("Back up or move my data",()=>openBackup(),"vs-open mt-backup"));
   }
 
   function toolPanel() {
@@ -284,7 +284,12 @@ const myToolsPage=(()=>{
     });
     const remove=button("Delete About me",()=>{ saved.about={}; persist(); redraw(); announce("About me deleted."); });
     const read=button("Read About me aloud",()=>say(kit.aboutFields.filter(([id])=>saved.about[id]).map(([id,label])=>label+": "+saved.about[id]+".").join(" ")));
-    return [el("p","Write what you want people to know. It is saved only in this browser, and anyone using this browser can see it. Leave out private health details.","vs-note"),form,read,remove];
+    const print=button("Print About me",()=>{
+      const list=el("dl",undefined,"print-about");
+      for(const [id,label] of kit.aboutFields) if(saved.about[id]) list.append(el("dt",label),el("dd",saved.about[id]));
+      printSheet("About me",[list.childElementCount?list:el("p","Nothing written yet.")]);
+    });
+    return [el("p","Write what you want people to know. It is saved only in this browser, and anyone using this browser can see it. Leave out private health details.","vs-note"),form,read,print,remove];
   }
 
   function goals() {
