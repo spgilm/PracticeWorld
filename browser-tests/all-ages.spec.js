@@ -45,3 +45,24 @@ test("the avatar studio offers an age look, white hair, a cane and a communicati
   await expect(preview).toHaveAttribute("data-accessory","device");
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
 });
+
+test("wheelchair users appear in scenes and can be chosen in the avatar studio",async({page})=>{
+  await page.setViewportSize({width:360,height:860});
+  await page.goto(url);
+  await press(page,"Work and community skills");
+  const dialog=page.getByRole("dialog",{name:"Work and community practice"});
+  await press(dialog,"On the job");
+  await expect(dialog.locator('[data-story="skill-first-day"] .scene-person[data-mobility="wheelchair"]')).toHaveCount(1);
+  await press(dialog,"Money and errands");
+  await press(dialog,"Deposit my paycheck");
+  await expect(dialog.locator('.role-scene[data-setting="bank"]')).toBeVisible();
+  await page.keyboard.press("Escape");
+  await press(page,"Customize my avatar");
+  const preview=page.locator(".avatar-editor-preview svg[data-character=Player]");
+  await expect(preview).toHaveAttribute("data-mobility","walking");
+  await press(page,"Mobility");
+  await press(page,"Wheelchair");
+  await expect(preview).toHaveAttribute("data-mobility","wheelchair");
+  await expect(preview.locator(".seated-upper")).toHaveCount(1);
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+});

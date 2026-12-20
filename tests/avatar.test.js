@@ -18,3 +18,10 @@ test("age look defaults to adult and older adults can choose white hair and mobi
   for(const id of ["cane","device"]) assert.equal(A.update(s,"accessory",id).accessory,id);
   assert.equal(A.sanitize({age:"ancient"}).age,"adult");
 });
+
+test("mobility defaults to walking and wheelchair users can be drawn",()=>{
+  const s=A.start();
+  assert.equal(s.mobility,"walking");
+  assert.equal(A.update(s,"mobility","wheelchair").mobility,"wheelchair");
+  assert.equal(A.sanitize({mobility:"jetpack"}).mobility,"walking");
+});

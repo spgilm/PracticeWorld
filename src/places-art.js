@@ -5,7 +5,8 @@ const placeArt=(()=>{
   town:"street",community:"street",outdoor:"park",picnic:"park",concert:"street",travel:"bus",transit:"bus",
   apartment:"home",residence:"home",daily:"home",living:"home",quiet:"home",entry:"home",
   "cafe-interior":"cafe",sandwich:"kitchen",fruit:"kitchen",checkout:"store",market:"store",
-  shopping:"store",stock:"warehouse",work:"warehouse",school:"classroom",gallery:"library"
+  shopping:"store",stock:"warehouse",work:"warehouse",school:"classroom",gallery:"library",
+  atm:"bank",teller:"bank",doctor:"clinic",health:"clinic",appointment:"clinic"
  };
  const repeat=(n,draw)=>Array.from({length:n},(_,i)=>draw(i)).join("");
  const rect=(x,y,w,h,color,r=0)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${color}"/>`;
@@ -66,6 +67,21 @@ const placeArt=(()=>{
      repeat(3,i=>rect(365,69+i*34,176-i*26,7,kind==="office"?teal:paper))+rect(570,68,62,80,gold)+
      rect(327,185,351,8,wood)+at(32,166,plant())+rect(443,232,238,50,ink)+rect(431,222,261,15,wood,5)+
      (kind==="office"?rect(511,164,92,58,"#577389",5)+rect(550,187,12,10,paper):rect(529,208,77,14,"#c35d4d"));
+   case "bank":
+    // Teller counter behind glass, a queue rope and an ATM: recognizable without any words.
+    return base+rect(0,0,720,213,"#e6e9ee")+rect(236,30,250,50,ink,8)+'<circle cx="361" cy="55" r="17" fill="'+gold+'"/>'+rect(357,43,8,24,ink,2)+
+     rect(300,96,404,70,"#cfe9f2")+repeat(5,i=>rect(300+i*100,96,5,70,ink))+rect(292,160,420,14,wood,3)+rect(300,174,404,86,"#5d6f86")+
+     repeat(4,i=>rect(322+i*100,182,56,70,"#4b5b70",4))+rect(330+0,150,30,10,paper,2)+rect(530,150,30,10,paper,2)+
+     rect(34,104,88,150,"#3c4b5e",10)+rect(46,118,64,40,"#9fd3e0",4)+rect(52,166,52,34,paper,4)+repeat(3,i=>rect(57+i*16,171,10,8,"#8a9aab",2))+rect(56,214,44,7,ink,3)+
+     rect(166,232,7,58,ink,2)+rect(262,232,7,58,ink,2)+rect(160,286,19,6,ink,3)+rect(256,286,19,6,ink,3)+
+     '<path d="M173 242Q217 266 262 242" fill="none" stroke="#a33b3b" stroke-width="6" stroke-linecap="round"/>'+at(620,182,plant(),.7);
+   case "clinic":
+    // Waiting room with a reception desk and a health cross sign; chairs leave room for people.
+    return base+rect(0,0,720,213,"#e3eff3")+rect(300,30,96,96,"#ffffff",14)+rect(336,44,24,68,"#d64545",3)+rect(314,66,68,24,"#d64545",3)+
+     rect(432,170,270,90,"#eef6f8")+rect(424,160,286,14,"#7fb3c2",4)+rect(560,112,76,46,ink,5)+rect(566,118,64,34,"#9fd3e0",2)+rect(592,158,12,6,ink)+
+     repeat(3,i=>rect(442+i*86,184,64,6,"#c3dde5",3))+rect(470,140,40,20,paper,3)+
+     repeat(3,i=>rect(36+i*78,192,62,46,teal,8)+rect(36+i*78,232,62,14,"#15504e",5)+rect(42+i*78,246,6,40,ink)+rect(86+i*78,246,6,40,ink))+
+     at(268,166,plant(),.8)+rect(36,40,170,104,"#ffffff",8)+rect(46,52,150,8,"#7fb3c2")+repeat(4,i=>rect(46,70+i*16,120-i*18,6,"#c3d1d9"));
    case "cafe":case "kitchen":
     return base+window+counter+desk+rect(377,46,267,76,ink,4)+repeat(3,i=>rect(393,59+i*20,177-i*14,5,paper)+rect(598,59+i*20,25,5,gold))+
      at(600,78,plant(),.7)+repeat(3,i=>at(78+105*i,0,rect(0,0,3,47,ink)+path("M-25 64L-10 42H12L27 64Z",gold)))+

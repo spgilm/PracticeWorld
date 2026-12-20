@@ -37,6 +37,7 @@ const avatarPalettes = Object.freeze({
   Rosa:["#c9946f","#d9d4ce","#7b4a6c","#3d4152","bun",{age:"older",glasses:"round"}],
   Walt:["#e9c4a2","#ece9e4","#4a6b88","#4b4b55","sweep",{age:"older",facial:"mustache",glasses:"square"}],
   Dana:["#7a4e38","#2a2422","#a35b3b","#34405a","coils",{accessory:"device"}],
+  Lee:["#d8a27e","#2b2a33","#3e7b6f","#2f3b55","short",{mobility:"wheelchair",glasses:"square"}],
   Player: ["#dca878","#47352b","#286c62","#344b5a","short"]
 });
 const outfitColors = Object.freeze({teal:"#286c62",blue:"#385a93",plum:"#85476d",gold:"#94601e"});
@@ -55,7 +56,9 @@ function characterIllustration(name, pose = "listening", outfit, draft) {
   if(profile){trousers=avatarKit.color(profile,"pants");skin=avatarKit.color(profile,"skin");hair=avatarKit.color(profile,"hair");style=profile.style;}
   const eyes=profile?avatarKit.color(profile,"eyes"):"#302b28";
   // Authored cast traits (age look, glasses, facial hair, aids) mirror the player's allowlisted choices.
-  const traits=profile?{age:profile.age,glasses:profile.glasses,facial:profile.facial,accessory:profile.accessory}:(avatarPalettes[key][5]||{});
+  const traits=profile?{age:profile.age,glasses:profile.glasses,facial:profile.facial,accessory:profile.accessory,mobility:profile.mobility}:(avatarPalettes[key][5]||{});
+  // Wheelchair users are drawn seated: the upper body lowers into a front-view chair.
+  const seated=traits.mobility==="wheelchair";
   const shirt = key === "Player" && Object.hasOwn(outfitColors,profile?.outfit||outfit) ? outfitColors[profile?.outfit||outfit] : defaultShirt;
   const svg = document.createElementNS("http://www.w3.org/2000/svg","svg");
   svg.setAttribute("viewBox","0 0 240 680");
@@ -66,6 +69,7 @@ function characterIllustration(name, pose = "listening", outfit, draft) {
   svg.dataset.pose = ["speaking","listening","thinking","waiting"].includes(pose) ? pose : "listening";
   svg.dataset.speaking = "false";
   svg.dataset.age = traits.age || "adult";
+  svg.dataset.mobility = seated ? "wheelchair" : "walking";
   // All SVG markup is authored; only finite palette values enter attribute strings.
   const hairShapes = {
     waves:'<path d="M69 87Q48 43 76 28Q96 8 122 25Q148 8 168 32Q187 53 169 87L158 70Q142 72 124 49Q104 77 75 78Z"/>',
@@ -113,12 +117,12 @@ function characterIllustration(name, pose = "listening", outfit, draft) {
     bomber:'<path fill="#ece7dc" d="M90 120L105 309H136L150 120Z"/><path fill="#13233c" d="M88 115L99 125L112 316H101ZM152 115L141 125L129 316H140ZM52 296Q113 306 188 296V318H52Z"/><path stroke="#c7d5db" stroke-width="3" d="M54 305H186M65 272L86 243M175 272L154 243"/><path fill="#f5ba70" d="M148 179L173 173V190L160 199L148 192Z"/>',
     denim:'<path fill="#fdf5e4" d="M78 127L99 318H141L162 127Z"/><path fill="#0d2038" opacity=".46" d="M94 108L67 145L97 171L109 145ZM146 108L173 145L143 171L131 145ZM55 185H88V220L71 227L55 220ZM152 185H185V220L168 227L152 220Z"/><path d="M54 185L71 196L89 185M151 185L168 196L186 185" stroke="#fff" stroke-width="2" opacity=".62" fill="none"/>'
   };
-  const body=`<ellipse cx="120" cy="654" rx="118" ry="15" fill="#102338" opacity=".24"/>
-    ${shoe(false)}${shoe(true)}
+  const shadow='<ellipse cx="120" cy="654" rx="118" ry="15" fill="#102338" opacity=".24"/>';
+  const legs=`${shoe(false)}${shoe(true)}
     <path fill="${trousers}" d="M57 289H183L194 384L187 477L199 604L194 621H144L132 491L119 375L105 484L98 609L91 621H41L47 490L44 443Z"/>
     <path fill="#071524" opacity=".3" d="M51 319L47 388L87 334L114 355L74 467L89 459L68 490L86 498L69 600L44 606L41 621H91L98 609L105 484L119 375L132 491L144 621H194L199 604L157 599L147 497L171 490L144 477L152 401L134 342L185 359L184 312Z"/>
-    <path d="M47 603H96M144 603H198M80 331L51 356M160 331L187 356" stroke="#fff" stroke-width="3" opacity=".31"/>
-    ${arm(false)}${arm(true)}
+    <path d="M47 603H96M144 603H198M80 331L51 356M160 331L187 356" stroke="#fff" stroke-width="3" opacity=".31"/>`;
+  const upper=`${arm(false)}${arm(true)}
     <path fill="${shirt}" d="M95 117L50 139L57 227L48 300L53 319Q120 332 187 319L192 300L183 227L190 139L145 117Z"/>
     <path fill="#0b1631" opacity=".23" d="M50 139L68 211L62 274L84 265L58 294L102 303L56 306L53 319L48 300L57 227ZM190 139L167 225L179 273L145 259L190 299L183 227Z"/>
     <path fill="#fff" opacity=".1" d="M56 142L96 120L169 134L71 167Z"/>
@@ -127,7 +131,7 @@ function characterIllustration(name, pose = "listening", outfit, draft) {
     <path fill="#48202d" opacity=".32" d="M99 95L141 100L143 121L107 135L97 125Z"/>
     ${accessory==="bag"?'<path d="M63 134L181 296" stroke="#182339" stroke-width="19"/><rect x="137" y="262" width="80" height="86" rx="16" fill="#9e5937"/><path d="M140 282H213" stroke="#f0bc76" stroke-width="4"/>':""}
     ${accessory==="device"?'<path d="M100 126L90 222M140 126L150 222" stroke="#1c2b40" stroke-width="4" fill="none"/><rect x="80" y="214" width="80" height="62" rx="9" fill="#1f2d44"/><rect x="86" y="220" width="68" height="50" rx="5" fill="#e3f3f8"/><path fill="#f2b15d" d="M90 224h18v13H90z"/><path fill="#7cc7a4" d="M111 224h18v13h-18z"/><path fill="#89aee6" d="M132 224h18v13h-18z"/><path fill="#e88a8a" d="M90 240h18v13H90z"/><path fill="#c4a5e6" d="M111 240h18v13h-18z"/><path fill="#9fd3e0" d="M132 240h18v13h-18z"/><path d="M92 260h56" stroke="#5c6f86" stroke-width="5" stroke-linecap="round"/>':""}
-    ${accessory==="cane"?'<path d="M197 378Q206 358 224 368L214 652" fill="none" stroke="#5b3a29" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M211 640L217 654" stroke="#1d1d22" stroke-width="11" stroke-linecap="round"/>':""}
+    ${accessory==="cane" && !seated?'<path d="M197 378Q206 358 224 368L214 652" fill="none" stroke="#5b3a29" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M211 640L217 654" stroke="#1d1d22" stroke-width="11" stroke-linecap="round"/>':""}
     ${accessory==="scarf"?'<path fill="#bb5735" d="M81 107Q120 135 159 107L169 140L135 163L154 251L117 260L107 163L71 142Z"/><path d="M82 131L112 150L161 124M117 242L151 234" stroke="#ffd6a2" stroke-width="6" fill="none"/>':""}`;
   const jaw={
     oval:"Q158 116 131 130Q120 135 109 130Q82 116 78 86",
@@ -168,7 +172,23 @@ function characterIllustration(name, pose = "listening", outfit, draft) {
     ${accessory==="hat"?'<path d="M66 55Q64 12 120 11Q176 12 174 55Z" fill="#213451"/><path d="M65 50Q120 42 189 57L181 63L65 57Z" fill="#425979"/>':""}
     ${accessory==="headphones"?'<path d="M64 88V62Q64 10 120 10Q176 10 176 62V88" fill="none" stroke="#233149" stroke-width="9"/><path d="M68 77V99M172 77V99" stroke="#22324c" stroke-width="21" stroke-linecap="round"/><path d="M63 77V99M177 77V99" stroke="#66c9c6" stroke-width="6" stroke-linecap="round"/>':""}
   </g>`;
-  svg.innerHTML=body+face;
+  const frame="#2d3846", rim="#8d9aa8";
+  const chairBack=`<path d="M50 330H190V545H50Z" fill="${frame}"/><path d="M58 338H182V530H58Z" fill="#46566a"/>
+    <path d="M52 336V300M188 336V300" stroke="${frame}" stroke-width="9" stroke-linecap="round"/>
+    <path d="M44 300H60M180 300H196" stroke="#1b222b" stroke-width="12" stroke-linecap="round"/>
+    ${[26,214].map(x=>`<ellipse cx="${x}" cy="540" rx="22" ry="112" fill="none" stroke="#1d2633" stroke-width="13"/><ellipse cx="${x}" cy="540" rx="13" ry="98" fill="none" stroke="${rim}" stroke-width="4"/><path d="M${x} 440V640" stroke="${rim}" stroke-width="2.5"/>`).join("")}`;
+  const seatedLegs=`<path fill="${frame}" d="M40 520H200V536H40Z"/>
+    <path fill="${trousers}" d="M50 500H190L198 572Q120 586 42 572Z"/>
+    <path fill="${trousers}" d="M56 566H106L101 628H62ZM134 566H184L178 628H139Z"/>
+    <path fill="#071524" opacity=".28" d="M50 500H190L194 528Q120 540 46 528ZM92 566H106L101 628H90ZM170 566H184L178 628H166Z"/>
+    <path d="M60 560L58 640M180 560L182 640" stroke="${frame}" stroke-width="6"/>
+    <path d="M44 640H112M128 640H196" stroke="${frame}" stroke-width="9" stroke-linecap="round"/>
+    <rect x="54" y="622" width="56" height="18" rx="8" fill="${shoes}"/><rect x="130" y="622" width="56" height="18" rx="8" fill="${shoes}"/>
+    ${[70,170].map(x=>`<ellipse cx="${x}" cy="652" rx="9" ry="12" fill="#1d2633"/>`).join("")}
+    <path d="M22 502H66M174 502H218" stroke="${frame}" stroke-width="10" stroke-linecap="round"/>`;
+  svg.innerHTML=seated
+    ? shadow+chairBack+seatedLegs+'<g class="seated-upper" transform="translate(0 182)">'+upper+face+"</g>"
+    : shadow+legs+upper+face;
 
   return svg;
 }
@@ -196,6 +216,7 @@ function sceneWithPeople(setting, cls, people = []) {
     group.setAttribute("class", "scene-person");
     group.dataset.character = figure.dataset.character;
     group.dataset.age = figure.dataset.age;
+    group.dataset.mobility = figure.dataset.mobility;
     group.innerHTML = figure.innerHTML;
     group.querySelectorAll(".avatar-mouth-open").forEach(node => node.remove());
     svg.append(group);

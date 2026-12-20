@@ -6,6 +6,7 @@
 // Fictional appearance only. No photographs, personal identifiers, or inferred traits.
 const options={
  age:[["younger","Younger adult"],["adult","Adult"],["older","Older adult"]],
+ mobility:[["walking","Walking"],["wheelchair","Wheelchair"]],
  face:[["oval","Oval"],["angled","Angular"],["round","Round"]],
  shoes:[["chalk","Chalk","#e1ded5"],["graphite","Graphite","#29364d"],["clay","Clay","#a24830"],["sage","Sage","#517768"]],
  skin:[["light","Light","#f5cfae"],["peach","Peach","#edb68b"],["tan","Tan","#dca878"],["warm","Warm brown","#b77e59"],["brown","Brown","#986244"],["deep","Deep brown","#63402f"]],
@@ -19,7 +20,7 @@ const options={
  outfit:[["teal","Teal","#286c62"],["blue","Blue","#385a93"],["plum","Plum","#85476d"],["gold","Gold","#94601e"]],
  accessory:[["none","None"],["hat","Hat"],["scarf","Scarf"],["bag","Bag"],["headphones","Headphones"],["cane","Walking cane"],["device","Communication device"]]
 };
-const defaults=Object.freeze({age:"adult",face:"oval",shoes:"graphite",skin:"tan",hair:"dark",style:"short",eyes:"brown",glasses:"none",facial:"none",top:"tee",pants:"slate",outfit:"teal",accessory:"none"});
+const defaults=Object.freeze({age:"adult",mobility:"walking",face:"oval",shoes:"graphite",skin:"tan",hair:"dark",style:"short",eyes:"brown",glasses:"none",facial:"none",top:"tee",pants:"slate",outfit:"teal",accessory:"none"});
 /**
  * Create an independent default appearance.
  * @returns {object} Fresh allowlisted appearance.

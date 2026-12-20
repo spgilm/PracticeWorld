@@ -63,7 +63,7 @@ const jobCommunity=(()=>{
   asked:end("You told Pat what helps you work well. That is a strong way to end an interview."),
   help:end("Taking a moment to think is fine in an interview. A short, clear answer works well.")});
 
- add("first-day","work","My first day at work","store",["Walt"],
+ add("first-day","work","My first day at work","store",["Walt","Lee"],
   "First day · Start 9 am. Supervisor: Walt. Break room in the back.",{
   start:q("You arrive at 8:55. Where do you go first?",
    ["Find Walt and say hello","tour","Walt says, “Welcome! Let me show you around.”"],
@@ -198,7 +198,7 @@ const jobCommunity=(()=>{
   learned:end("Checking your hours each week helps you catch mistakes early."),
   help:end("With support, you checked your hours and got paid for all of your work.")});
 
- add("bank","money","Deposit my paycheck","office",["Jordan"],
+ add("bank","money","Deposit my paycheck","bank",["Jordan"],
   "Bank window · Bring your check, bank card and ID.",{
   start:q("You want to put your paycheck in the bank. What do you bring?",
    ["My check, bank card and ID","cash","Jordan, the teller, says you have everything."],
@@ -228,7 +228,7 @@ const jobCommunity=(()=>{
   asked:end("You know who to call if your medicine causes a problem."),
   help:end("Never take medicine with someone else’s name. You handled it safely.")});
 
- add("doctor","health","Tell the doctor how I feel","office",["Riley"],
+ add("doctor","health","Tell the doctor how I feel","clinic",["Riley","Lee"],
   "Clinic · Your stomach has hurt for three days.",{
   start:q("The doctor asks why you came in today.",
    ["Say my stomach has hurt for three days","words","The doctor asks a few more questions."],
@@ -318,7 +318,7 @@ const jobCommunity=(()=>{
   told:end("If someone keeps ignoring your choice, telling a supervisor is the right step."),
   help:end("You can say no to touch at any time, even with friends and coworkers.")});
 
- const placeKinds=["street","park","bus","home","cafe","kitchen","store","warehouse","library","office","classroom"];
+ const placeKinds=["street","park","bus","home","cafe","kitchen","store","warehouse","library","office","classroom","bank","clinic"];
  const api={groups,stories,placeKinds};
  if(typeof module!=="undefined")module.exports=api;
  else globalThis.jobCommunity=api;

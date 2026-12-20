@@ -25,6 +25,6 @@ losing the picture-first support that makes it accessible.
 2. Hand-drawn SVG set: consistent with the cartoon scenes, but 170+ drawings and slower to recognize.
 3. Keep emoji: zero work, but platform-dependent and not an AAC convention.
 
-## Not in this step
-Wheelchair users need a seated pose, which the standing character rig cannot draw yet; tracked for a
-later art pass along with drawn work-site and clinic backdrops.
+## Follow-up (December 20)
+Wheelchair users are drawn seated in a front-view chair (avatar Mobility choice, cast member Lee), and the
+bank and clinic now have their own backdrops.
