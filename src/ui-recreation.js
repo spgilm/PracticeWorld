@@ -60,7 +60,7 @@ function installPlayPreferences(){
     const row=el("label",label),box=el("input");
     box.type="checkbox";
     box.checked=document.body.classList.contains(key);
-    box.onchange=()=>document.body.classList.toggle(key,box.checked);
+    box.onchange=()=>practiceDisplay.setOption(key,box.checked);
     row.prepend(box);
     reading.append(row);
   }
@@ -73,6 +73,32 @@ function installPlayPreferences(){
   const saves=el("fieldset");saves.append(el("legend","Saved things and offline"),button("Back up or move my data",()=>{root.close();openBackup();}));
   if(practiceInstallPrompt)saves.append(button("Install PracticeWorld as an app",async()=>{const prompt=practiceInstallPrompt;practiceInstallPrompt=null;prompt.prompt();await prompt.userChoice.catch(()=>{});show();}));
   saves.append(el("p","After your first visit, PracticeWorld also opens without internet.","vs-note"));root.append(saves);
+  const language=el("fieldset");language.append(el("legend","Language"));
+  const langLabel=el("label","Language","vs-field"),langBox=el("select");langBox.id="practice-language";
+  for(const [code,name] of practiceLanguage.LANGS){const o=el("option",name);o.value=code;o.lang=code;langBox.append(o);}
+  langBox.value=practiceLanguage.current();langBox.addEventListener("change",()=>practiceLanguage.set(langBox.value));langLabel.append(langBox);
+  language.append(langLabel,el("p","Home, My day and My tools are translated. Stories are still in English.","vs-note"));root.append(language);
+  const looks=el("fieldset");looks.append(el("legend","Look and feel"));
+  const themeLabel=el("label","Theme","vs-field"),themeBox=el("select");themeBox.id="practice-theme";
+  for(const [key,name] of practiceDisplay.themes){const o=el("option",name);o.value=key;themeBox.append(o);}
+  themeBox.value=practiceDisplay.get().theme;themeBox.addEventListener("change",()=>practiceDisplay.setTheme(themeBox.value));themeLabel.append(themeBox);looks.append(themeLabel);
+  for(const [key,label] of practiceDisplay.toggles){const row=el("label",label),box=el("input");box.type="checkbox";box.checked=practiceDisplay.get().on.includes(key);box.onchange=()=>practiceDisplay.setOption(key,box.checked);row.prepend(box);looks.append(row);}
+  root.append(looks);
+  const setup=el("fieldset",undefined,"setup-lock");setup.append(el("legend","Supporter setup"));
+  const lockNote=el("p",undefined,"vs-note");lockNote.setAttribute("role","status");
+  if(practiceDisplay.isLocked()){
+   lockNote.textContent="Setup is locked. Changing My day and other setup tools are hidden.";
+   const unlock=button("Hold to unlock setup",()=>{},"setup-unlock");let timer=null;
+   const startHold=()=>{if(timer)return;unlock.classList.add("is-holding");lockNote.textContent="Keep holding…";timer=setTimeout(()=>{timer=null;practiceDisplay.setLocked(false);show();root.querySelector("h2")?.focus();announce("Setup unlocked.");},3000);};
+   const stopHold=()=>{if(!timer)return;clearTimeout(timer);timer=null;unlock.classList.remove("is-holding");lockNote.textContent="Hold the button for 3 seconds to unlock.";};
+   unlock.addEventListener("pointerdown",startHold);unlock.addEventListener("pointerup",stopHold);unlock.addEventListener("pointerleave",stopHold);
+   unlock.addEventListener("keydown",e=>{if((e.key===" "||e.key==="Enter")&&!e.repeat){e.preventDefault();startHold();}});unlock.addEventListener("keyup",e=>{if(e.key===" "||e.key==="Enter")stopHold();});
+   setup.append(unlock,lockNote);
+  }else{
+   lockNote.textContent="A supporter can lock setup so My day and other settings aren’t changed by accident. Unlock by holding a button for 3 seconds.";
+   setup.append(button("Lock setup",()=>{practiceDisplay.setLocked(true);show();root.querySelector(".setup-lock button")?.focus();}),lockNote);
+  }
+  root.append(setup);
  }
 }
 

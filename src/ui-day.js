@@ -127,6 +127,7 @@ const dayWorkspace = (() => {
       announce(editing?"Changing my day. Add, remove or move activities.":"Finished changing my day.");
     },"vs-edit-toggle");
     edit.setAttribute("aria-pressed",String(editing));
+    edit.dataset.setup="true";
     p.append(views,list,edit,button("My tools",()=>myToolsPage.open(),"vs-open vs-tools-link"),button("Print my day",printDay,"vs-open vs-print"));
     if(editing) p.append(editTools());
   }
@@ -248,6 +249,7 @@ const dayWorkspace = (() => {
   function editTools() {
     const day=currentDay();
     const box=el("section",undefined,"vs-edit");
+    box.dataset.setup="true";
     box.setAttribute("aria-label","Change my day tools");
     const profile=el("label","Schedule for","vs-field");
     const select=el("select");
@@ -420,7 +422,7 @@ const dayWorkspace = (() => {
     });
     all.setAttribute("aria-pressed",String(stepping.all));
     const tools=el("div",undefined,"vs-actions vs-step-tools");
-    tools.append(button("Read aloud",()=>say(at.step.label)),all,button("Print these steps",()=>printSteps(row)),button("Stop for now",openMyDay));
+    tools.append(button("Read aloud",()=>readWithHighlight(stage.querySelector(".vs-step-label"),at.step.label)),all,button("Print these steps",()=>printSteps(row)),button("Stop for now",openMyDay));
     p.append(tools,supportButtons());
     if(stepping.all) {
       const list=el("ol",undefined,"vs-checklist");

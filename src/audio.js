@@ -10,8 +10,8 @@ function chunks(value,limit=180){if(!Number.isInteger(limit)||limit<20||limit>50
 function localVoice(voices,lang="en"){return voices.find(v=>v.localService&&v.lang.toLowerCase()===lang.toLowerCase())||voices.find(v=>v.localService&&v.lang.toLowerCase().split("-")[0]===lang.toLowerCase().split("-")[0])||null;}
 const characters=Object.freeze({Jordan:.94,Sam:1.08,Alex:.88,Morgan:1.12,Casey:1.02,Riley:.98});
 function profile(name){return Object.hasOwn(characters,name)?characters[name]:1;}
-function voiceList(voices){return Array.isArray(voices)?voices.filter(v=>v&&v.localService===true&&typeof v.lang==="string"&&/^en(?:-|$)/i.test(v.lang)):[];}
-function chooseVoice(voices,name=""){const available=voiceList(voices);return available.find(v=>name&&v.voiceURI===name)||localVoice(available,"en-US");}
+function voiceList(voices,lang="en"){const prefix=new RegExp("^"+String(lang).slice(0,2).replace(/[^a-z]/gi,"")+"(?:-|_|$)","i");return Array.isArray(voices)?voices.filter(v=>v&&v.localService===true&&typeof v.lang==="string"&&prefix.test(v.lang)):[];}
+function chooseVoice(voices,name="",lang="en-US"){const english=/^en/i.test(lang),available=voiceList(voices,lang);return (english&&available.find(v=>name&&v.voiceURI===name))||localVoice(available,english?"en-US":lang);}
 function voiceStatus(voices){const count=voiceList(voices).length;return count?count+" local English speech "+(count===1?"voice is":"voices are")+" available.":"No local English speech voice is available. Enable an offline English voice in your device settings.";}
 function controlText(label,{disabled=false,pressed,checked,selected}={}){const parts=[clean(label)];if(disabled)parts.push("Unavailable");if(typeof pressed==="boolean")parts.push(pressed?"Selected":"Not selected");if(typeof checked==="boolean")parts.push(checked?"On":"Off");if(selected)parts.push("Current selection: "+clean(selected));return parts.filter(Boolean).join(". ");}
 function uniqueLines(lines){const out=[];for(const value of lines){const t=clean(value);if(t&&out.at(-1)!==t)out.push(t);}return out;}
@@ -19,7 +19,7 @@ function systemVoice(voices){return (Array.isArray(voices)?voices:[]).find(v=>v&
 // Generation ownership prevents canceled speech callbacks from resuming playback.
 function controller(synth,Utterance,notify=()=>{},events={}){
  let generation=0,active=false,rate=1,voiceId="",allowSystem=false,utterance=null;
- function stop(){generation++;active=false;utterance=null;try{synth?.cancel();}catch{}events.stop?.();}
+ function stop(){generation++;active=false;utterance=null;try{synth?.cancel();}catch{}events.stop?.();globalThis.dispatchEvent?.(new CustomEvent("practice-speech-end"));}
  /**
   * Speak bounded chunks. Authored speech may use system default only after opt-in.
   * A failed explicit voice gets one system-default retry; private speech never does.
@@ -34,7 +34,7 @@ function controller(synth,Utterance,notify=()=>{},events={}){
    if (!synth || !Utterance) { notify("Read-aloud is unavailable on this device."); return false; }
    const permitted = allowSystem && settings.authored === true;
    let voice = null, voices = [];
-   try { voices = synth.getVoices(); voice = chooseVoice(voices, voiceId); }
+   try { voices = synth.getVoices(); voice = chooseVoice(voices, voiceId, settings.lang || "en-US"); }
    catch { if (!permitted) { notify("Unable to inspect local speech voices."); return false; } }
    if (!voice && !permitted) {
      notify("No local English speech voice is available. Install or enable an offline English voice in your device settings.");
@@ -56,14 +56,15 @@ function controller(synth,Utterance,notify=()=>{},events={}){
    }
    function next() {
      if (owner !== generation) return;
-     if (i >= parts.length) { active = false; utterance = null; events.complete?.(); return; }
+     if (i >= parts.length) { active = false; utterance = null; events.complete?.(); globalThis.dispatchEvent?.(new CustomEvent("practice-speech-end")); return; }
      const u = new Utterance(parts[i]);
      utterance = u;
      if (!defaultRoute && voice) u.voice = voice;
-     u.lang = defaultRoute ? "en-US" : voice?.lang || "en-US";
+     u.lang = defaultRoute ? (settings.lang || "en-US") : voice?.lang || settings.lang || "en-US";
      u.rate = settings.authored === true && settings.tone === "clear" ? Math.max(.6, rate * .9) : rate;
      u.pitch = profile(settings.character);
      u.volume = 1;
+     u.onboundary = event => { if (owner === generation && (!event.name || event.name === "word")) globalThis.dispatchEvent?.(new CustomEvent("practice-speech-word", { detail: { text: parts[i], index: event.charIndex } })); };
      let settled = false;
      let started = false;
      function retry() {
@@ -135,7 +136,7 @@ function accessibleText(node,isVisible=visible){
  return clean(node.getAttribute("aria-label")||plain(node,isVisible));
 }
 function targetFor(node){if(!(node instanceof Element))return null;return node.closest("button,a,input,textarea,select")||node.closest(selector);}
-function say(value,settings={},remember=true){recorded.stop();bank.stop();const t=clean(value);if(!t)return false;notify("");if(remember)last={text:t,settings};if(shouldRecord(t,settings))return playDialogueRecording(t,settings);return ctl.speak(t,settings);}
+function say(value,settings={},remember=true){recorded.stop();bank.stop();let t=clean(value);const language=globalThis.practiceLanguage;if(t&&language&&language.current()!=="en"){const translated=language.translate(t),code=language.speechLang();try{if(translated&&voiceList(window.speechSynthesis?.getVoices()||[],code).length){t=clean(translated);settings={...settings,lang:code};}}catch{}}if(!t)return false;notify("");if(remember)last={text:t,settings};if(shouldRecord(t,settings))return playDialogueRecording(t,settings);return ctl.speak(t,settings);}
 function screenLines(){
  // Reuse ancestor visibility within this traversal, including hidden/ARIA-hidden exclusions.
  const readVisible=practiceUI.visibilitySnapshot(n=>n.parentElement,n=>{
@@ -177,7 +178,8 @@ document.getElementById("audio-start").addEventListener("click",()=>{auto.checke
 document.getElementById("audio-check").addEventListener("click",()=>{const voices=refreshVoices();if(voices.length)say("Audio is available. If you can hear this, your local speech voice is working.");else notify(voiceStatus(voices)+" Game narration can use the system voice.");});
 document.getElementById("audio-help").addEventListener("click",()=>say("Audio controls. Read screen reads visible text. Listen to text lets you select a control to hear it without activating it. Turn listen mode off to play. Read my draft speaks your current message. Read focused controls speaks each control as you move to it. Automatic narration reads the current dialogue or instructions. Stop audio stops speech. Choose a speech speed. Replay repeats the last spoken message on this screen. Next control and activate control are manual scanning options."));
 document.getElementById("audio-stop").addEventListener("click",()=>{bank.stop();recorded.stop();ctl.stop();globalThis.skillSound?.stop();notify("");});
-document.getElementById("audio-rate").addEventListener("change",e=>ctl.setRate(Number(e.target.value)));
+document.getElementById("audio-rate").addEventListener("change",e=>{ctl.setRate(Number(e.target.value));try{localStorage.setItem("practiceworld.speech-rate",e.target.value);}catch{}});
+try{const savedRate=localStorage.getItem("practiceworld.speech-rate"),rateBox=document.getElementById("audio-rate");if(savedRate&&[...rateBox.options].some(o=>o.value===savedRate)){rateBox.value=savedRate;ctl.setRate(Number(savedRate));}}catch{}
 voiceSelect.addEventListener("change",()=>{bank.stop();ctl.stop();ctl.setVoice(voiceSelect.value);say("Voice selected.");});
 window.speechSynthesis?.addEventListener?.("voiceschanged",refreshVoices);refreshVoices();
 auto.addEventListener("change",()=>{if(auto.checked)readFocus();else stop();});

@@ -92,6 +92,7 @@ const myToolsPage=(()=>{
     p.append(el("p","Choose a tool. Messages show here in big letters and can be read aloud. Nothing is sent.","vs-note"),grid);
     if(tool) p.append(toolPanel());
     p.append(button("Back to My day",()=>dayWorkspace.openMyDay(),"vs-open"),button("Back up or move my data",()=>openBackup(),"vs-open mt-backup"));
+    p.querySelector(".mt-backup").dataset.setup="true";
   }
 
   function toolPanel() {
@@ -210,7 +211,9 @@ const myToolsPage=(()=>{
     const result=el("p",wheelResult===null?"Spin for an idea.":"Your choice: "+list[wheelResult]+". You can use this idea or choose something else.","mt-message");
     result.setAttribute("role","status");
     const actions=el("div",undefined,"vs-actions");
-    actions.append(button("Spin the wheel",spinWheel,"vs-primary"),button("Change the choices",()=>{ editingWheel=true; redraw(); document.querySelector(".mt-wheel-edit input")?.focus(); }));
+    const change=button("Change the choices",()=>{ editingWheel=true; redraw(); document.querySelector(".mt-wheel-edit input")?.focus(); });
+    change.dataset.setup="true";
+    actions.append(button("Spin the wheel",spinWheel,"vs-primary"),change);
     return [items,result,actions];
   }
   function spinWheel() {
@@ -283,6 +286,7 @@ const myToolsPage=(()=>{
       feedback.textContent=persist()?"Saved in this browser.":NO_STORAGE;
     });
     const remove=button("Delete About me",()=>{ saved.about={}; persist(); redraw(); announce("About me deleted."); });
+    remove.dataset.setup="true";
     const read=button("Read About me aloud",()=>say(kit.aboutFields.filter(([id])=>saved.about[id]).map(([id,label])=>label+": "+saved.about[id]+".").join(" ")));
     const print=button("Print About me",()=>{
       const list=el("dl",undefined,"print-about");

@@ -6,6 +6,7 @@ function openTravelTraining() {
   dialog.classList.add("lessons", "travel-training");
   const body = el("div");
   const status = () => { const s = el("p", undefined, "lesson-feedback"); s.setAttribute("role", "status"); return s; };
+  const stopOptions = Object.entries(T.stops);
   const tabs = pageChoices("Travel training parts", [["plan", "Plan a trip"], ["times", "Read a schedule"], ["ride", "On the bus"]], "plan", key => ({ plan, times, ride })[key]());
   dialog.append(tabs, body);
 
@@ -31,7 +32,6 @@ function openTravelTraining() {
     box.value = value; field.append(box);
     return [field, box];
   }
-  const stopOptions = Object.entries(T.stops);
 
   function plan() {
     const heading = el("h3", "Plan a trip");

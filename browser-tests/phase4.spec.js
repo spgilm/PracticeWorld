@@ -1,0 +1,79 @@
+const {test,expect}=require("@playwright/test");
+test.use({storageState:{cookies:[],origins:[]}});
+const url="http://127.0.0.1:8000/";
+const press=(root,name)=>root.getByRole("button",{name,exact:true}).click();
+const prefs=async page=>{await press(page,"Play preferences");return page.locator("#play-preferences");};
+
+test("how do they feel shows faces with feelings",async({page})=>{
+  await page.goto(url);
+  await press(page,"Skills");
+  await press(page,"How do they feel?");
+  const dialog=page.getByRole("dialog",{name:"How do they feel?"});
+  await expect(dialog.locator('svg.feelings-face[data-feeling="happy"]')).toHaveCount(1);
+  await expect(dialog.locator('.scene-person[data-feeling="happy"]')).toHaveCount(1);
+  await press(dialog,"Sad");
+  await expect(dialog.getByRole("status")).toContainText("Look again.");
+  await press(dialog,"Happy");
+  await expect(dialog.getByRole("status")).toContainText("Yes, Morgan looks happy.");
+  await press(dialog,"Next picture");
+  await expect(dialog.locator('svg.feelings-face[data-feeling="worried"]')).toHaveCount(1);
+});
+
+test("Spanish translates the home screen and My day",async({page})=>{
+  await page.addInitScript(()=>localStorage.setItem("practiceworld.language","es"));
+  await page.goto(url);
+  await expect(page.locator("html")).toHaveAttribute("lang","es");
+  await expect(page.getByRole("button",{name:"Ver todo mi día"})).toBeVisible();
+  await expect(page.getByRole("button",{name:"Ver los pasos: Vestirme"})).toBeVisible();
+  await page.getByRole("button",{name:"Ver todo mi día"}).click();
+  await expect(page.getByRole("button",{name:"Cambiar mi día"})).toBeVisible();
+  await page.getByRole("button",{name:"Ver los pasos"}).first().click();
+  await expect(page.getByText("Paso 1 de 5")).toBeVisible();
+  await page.getByRole("button",{name:"Preferencias"}).click();
+  await expect(page.locator("#practice-language")).toHaveValue("es");
+  await page.locator("#practice-language").selectOption("ht");
+  await page.waitForLoadState("load");
+  await expect(page.getByRole("button",{name:"Wè tout jounen mwen"})).toBeVisible();
+});
+
+test("themes and bigger buttons are saved",async({page})=>{
+  await page.goto(url);
+  const box=await prefs(page);
+  await box.locator("#practice-theme").selectOption("dark");
+  await expect(page.locator("html")).toHaveClass(/theme-dark/);
+  await box.getByLabel("Bigger buttons").check();
+  await expect(page.locator("body")).toHaveClass(/big-buttons/);
+  await page.reload();
+  await expect(page.locator("html")).toHaveClass(/theme-dark/);
+  await expect(page.locator("body")).toHaveClass(/big-buttons/);
+});
+
+test("supporter setup lock hides schedule changes until held to unlock",async({page})=>{
+  await page.goto(url);
+  let box=await prefs(page);
+  await press(box,"Lock setup");
+  await expect(box.getByRole("status").last()).toContainText("Setup is locked");
+  await page.keyboard.press("Escape");
+  await press(page,"See my whole day");
+  await expect(page.getByRole("button",{name:"Change my day"})).toBeHidden();
+  box=await prefs(page);
+  const hold=box.getByRole("button",{name:"Hold to unlock setup"});
+  await hold.focus();
+  await page.keyboard.down("Space");
+  await page.waitForTimeout(3300);
+  await page.keyboard.up("Space");
+  await expect(box.getByRole("button",{name:"Lock setup"})).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("button",{name:"Change my day"})).toBeVisible();
+});
+
+test("reading aloud highlights the word being spoken and speed can be very slow",async({page})=>{
+  await page.goto(url);
+  await expect(page.locator('#audio-rate option[value="0.6"]')).toHaveText("Very slow");
+  await press(page,"Show steps for Get dressed");
+  await press(page,"Read aloud");
+  await page.evaluate(()=>dispatchEvent(new CustomEvent("practice-speech-word",{detail:{text:"Choose a shirt",index:9}})));
+  await expect(page.locator(".vs-step-label .read-word.is-reading")).toHaveText("shirt");
+  await page.evaluate(()=>dispatchEvent(new CustomEvent("practice-speech-end")));
+  await expect(page.locator(".read-word.is-reading")).toHaveCount(0);
+});

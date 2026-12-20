@@ -2412,3 +2412,30 @@ body:not(.high-contrast-play) .interactive-garden{background:linear-gradient(#cf
 .meeting-part textarea,.meeting-part input{width:100%;font:inherit;margin-top:4px}
 .meeting-summary dt{font-weight:800;margin-top:10px}
 .meeting-summary dd{margin:2px 0 0}
+/* How do they feel? */
+.feelings-stage{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:10px;align-items:center}
+.feelings-practice .feelings-stage svg.practice-thumbnail{width:100%;height:auto;max-width:none;border-radius:14px}
+.feelings-face{width:100%;height:auto;max-height:220px;background:#eef5f3;border-radius:50%}
+.feelings-question{font-weight:800;font-size:1.15rem}
+.feelings-emoji{font-size:1.6rem;margin-right:6px}
+@media(max-width:520px){.feelings-stage{grid-template-columns:1fr}.feelings-face{max-width:200px;justify-self:center}}
+/* Reading highlight while a voice reads aloud. */
+.read-word.is-reading{background:#ffe27a;border-radius:4px;box-shadow:0 0 0 2px #ffe27a}
+/* Supporter setup lock: setup-only controls are hidden while locked. */
+body.setup-locked [data-setup]{display:none!important}
+.setup-unlock.is-holding{outline:4px solid #b86c08;background:#fff3dc}
+/* Reduce motion everywhere and bigger buttons. */
+body.reduce-motion *,body.reduce-motion *::before,body.reduce-motion *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+body.big-buttons button,body.big-buttons select{min-height:60px;font-size:1.1em;padding:.85em 1.15em}
+/* Calm theme: softer colors and no movement. */
+html.theme-calm body{background:#f1f0ec}
+html.theme-calm body *{animation:none!important;transition:none!important;box-shadow:none!important}
+html.theme-calm #screen svg,html.theme-calm dialog svg,html.theme-calm .world-welcome{filter:saturate(.55) brightness(1.03)}
+html.theme-calm button.primary,html.theme-calm .vs-primary{background:#4f6f73;border-color:#4f6f73}
+/* Dark theme: the page is inverted for dark backgrounds and pictures are inverted back so art keeps its colors. */
+@media screen{
+ html.theme-dark,html.theme-dark body{background:#121417}
+ html.theme-dark body>*:not(script):not(.print-sheet){filter:invert(.92) hue-rotate(180deg)}
+ html.theme-dark body>* :is(img,svg,video,.vs-pic){filter:invert(1) hue-rotate(180deg)}
+ html.theme-dark body>* :is(img,svg,video,.vs-pic) :is(img,svg){filter:none}
+}

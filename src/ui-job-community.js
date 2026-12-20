@@ -103,7 +103,7 @@ function openSkillsPractice(storyId) {
     if(last) page.append(el("p",last.feedback,"lesson-feedback"));
     page.append(el("p",node.text,node.end?"lesson-outcome":"lesson-prompt"));
     const audio=el("div",undefined,"day-actions");
-    audio.append(button("Read aloud",()=>practiceAudio.readText([last?.feedback,node.text].filter(Boolean).join(" "))),
+    audio.append(button("Read aloud",()=>{ const prompt=page.querySelector(".lesson-prompt,.lesson-outcome"); if(last) practiceAudio.readText([last.feedback,node.text].join(" ")); else readWithHighlight(prompt,node.text); }),
       button("Stop reading",stopSpeech));
     page.append(audio);
     if(!node.end) {

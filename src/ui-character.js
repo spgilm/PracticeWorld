@@ -206,19 +206,66 @@ function characterIllustration(name, pose = "listening", outfit, draft) {
  * @param {string[]} people Up to three authored cast names, drawn left to right.
  * @returns {SVGElement} Decorative scene; aria-hidden like every place drawing.
  */
+/** Face shapes for feelings: brows and mouth only, so every character keeps their own look. */
+const characterExpressions = {
+  happy: { brows: "M92 68Q100 64 108 67M132 67Q140 64 148 68" },
+  excited: { brows: "M92 63Q100 58 108 62M132 62Q140 58 148 63", mouth: "M106 107Q120 128 135 107Z", fill: "#52212a" },
+  calm: { brows: "M92 68Q100 66 108 68M132 68Q140 66 148 68", mouth: "M110 110Q120 115 130 110" },
+  sad: { brows: "M92 70Q100 66 109 62M131 62Q140 66 148 70", mouth: "M108 116Q120 106 133 116" },
+  mad: { brows: "M91 63Q101 66 111 71M129 71Q139 66 149 63", mouth: "M109 113Q120 110 131 113" },
+  worried: { brows: "M92 67Q101 65 109 61M131 61Q139 65 148 67", mouth: "M109 114Q114 110 120 113Q126 116 131 112" },
+  confused: { brows: "M92 66Q100 59 108 63M132 69Q140 68 148 70", mouth: "M110 114Q121 111 132 108" },
+  tired: { brows: "M92 70Q100 69 108 70M132 70Q140 69 148 70", mouth: "M112 112Q120 114 128 112", lids: true }
+};
+/**
+ * Show a feeling on a character drawing by changing the brows and mouth.
+ * @param {SVGElement} svg From characterIllustration.
+ * @param {string} feeling A key of characterExpressions.
+ * @returns {SVGElement} The same drawing.
+ */
+function setExpression(svg, feeling) {
+  const shape = characterExpressions[feeling], mouths = svg.querySelectorAll(".avatar-mouth-closed");
+  if (!shape || mouths.length < 2) return svg;
+  const face = mouths[0].parentNode, ns = "http://www.w3.org/2000/svg";
+  face.querySelectorAll(".avatar-expression").forEach(node => node.remove());
+  if (shape.mouth) {
+    mouths[0].setAttribute("d", shape.fill ? shape.mouth : "M0 0");
+    mouths[0].setAttribute("fill", shape.fill || "none");
+    mouths[1].setAttribute("d", shape.mouth);
+  }
+  const brows = document.createElementNS(ns, "path");
+  brows.setAttribute("class", "avatar-expression");
+  brows.setAttribute("d", shape.brows);
+  brows.setAttribute("fill", "none"); brows.setAttribute("stroke", "#2b1d1d"); brows.setAttribute("stroke-width", "4"); brows.setAttribute("stroke-linecap", "round");
+  face.append(brows);
+  if (shape.lids) {
+    const lids = document.createElementNS(ns, "path");
+    lids.setAttribute("class", "avatar-expression");
+    lids.setAttribute("d", "M91 80Q100 76 109 80M131 80Q140 76 149 80");
+    lids.setAttribute("fill", "none"); lids.setAttribute("stroke", "#2b1d1d"); lids.setAttribute("stroke-width", "5"); lids.setAttribute("stroke-linecap", "round");
+    face.append(lids);
+  }
+  svg.dataset.feeling = feeling;
+  return svg;
+}
+
 function sceneWithPeople(setting, cls, people = []) {
   const svg = placeArt.draw(setting, cls);
   // People stand on the floor, so a cropped scene keeps the floor (feet, wheels) and trims the ceiling.
   if (people.length) svg.setAttribute("preserveAspectRatio", "xMidYMax slice");
   const spots = [[262, 120], [372, 126], [482, 122]];
-  people.slice(0, 3).forEach((name, i) => {
+  people.slice(0, 3).forEach((person, i) => {
+    // A person is a cast name, or {name, feeling} to show a feeling on their face.
+    const name = typeof person === "string" ? person : person.name;
     const figure = characterIllustration(name, "listening");
+    if (typeof person === "object" && person.feeling) setExpression(figure, person.feeling);
     const group = document.createElementNS("http://www.w3.org/2000/svg", "g");
     group.setAttribute("transform", "translate(" + spots[i][0] + " " + spots[i][1] + ") scale(.34)");
     group.setAttribute("class", "scene-person");
     group.dataset.character = figure.dataset.character;
     group.dataset.age = figure.dataset.age;
     group.dataset.mobility = figure.dataset.mobility;
+    if (figure.dataset.feeling) group.dataset.feeling = figure.dataset.feeling;
     group.innerHTML = figure.innerHTML;
     group.querySelectorAll(".avatar-mouth-open").forEach(node => node.remove());
     svg.append(group);
