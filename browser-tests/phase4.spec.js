@@ -48,7 +48,8 @@ test("player screens stay English while the Staff academy switches language",asy
   await dialog.getByRole("button",{name:"Tcheke nòt mwen",exact:true}).click();
   await expect(dialog.locator(".coach-preview mark")).toHaveText(["parese","refize"]);
   await page.keyboard.press("Escape");
-  await expect(page.getByRole("button",{name:"See my whole day"})).toBeVisible();
+  await expect(page.getByRole("button",{name:"Staff academy",exact:true})).toBeVisible();
+  await expect(page.locator("html")).toHaveAttribute("lang","en");
   await page.reload();
   await expect(page.locator("html")).toHaveAttribute("lang","en");
   await expect(page.getByRole("button",{name:"See my whole day"})).toBeVisible();
