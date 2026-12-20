@@ -2357,3 +2357,44 @@ body:not(.high-contrast-play) .interactive-garden{background:linear-gradient(#cf
  .print-about dd{margin:2pt 0 0}
  .print-foot{margin-top:18pt;font-size:10pt;color:#333}
 }
+/* Tools for work and life (Skills page). */
+.life-tools{margin:14px 0}
+.life-tools h3{margin:0 0 10px}
+.life-tool-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr));gap:10px}
+.life-tool{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:96px;margin:0;text-align:center;font-weight:700;border-radius:16px;background:#f3f8fb}
+.life-tool-icon{font-size:2rem;line-height:1}
+/* Job tracks. */
+.track-routine{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:10px 12px;margin:0 0 12px;border-radius:14px;background:#eef6f2}
+.track-routine p{margin:0;font-weight:700}
+.track-back{margin-top:12px}
+/* Interview studio. */
+.interview-questions{display:grid;gap:8px}
+.interview-questions .is-current{outline:3px solid #126961}
+.interview-card{margin-top:14px;padding:14px;border-radius:16px;background:#f5f9f8;border:1px solid #d5e2de}
+.interview-card h4{margin:0 0 8px;font-size:1.15rem}
+.interview-starters{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.interview-starters button{margin:0}
+.interview-answer textarea{width:100%;font:inherit}
+.interview-feedback{margin-top:10px}
+.interview-feedback:empty{display:none}
+.interview-feedback ul{margin:6px 0 0}
+.interview-summary li{margin-bottom:12px}
+.interview-strengths fieldset{display:flex;flex-wrap:wrap;gap:8px;border:1px solid #d5e2de;border-radius:12px;margin:0 0 12px}
+.interview-check{display:inline-flex;align-items:center;gap:6px;padding:8px 10px;border-radius:10px;background:#fff;border:1px solid #c8d8d3;min-height:44px}
+.interview-strengths textarea{width:100%;font:inherit}
+/* Money practice. */
+.money-price{font-size:1.4rem;font-weight:800;margin:10px 0}
+.money-bills{display:flex;flex-wrap:wrap;gap:6px;min-height:40px;margin:6px 0}
+.money-bill{display:inline-flex;align-items:center;justify-content:center;width:64px;height:32px;border-radius:5px;background:#9cc58f;border:2px solid #4f7a3f;color:#1f3d17;font-weight:800}
+.money-count{font-weight:700}
+.money-stub{border-collapse:collapse;width:100%;max-width:480px;margin:8px 0 16px;background:#fff}
+.money-stub caption{text-align:left;font-weight:700;padding:6px 0}
+.money-stub th,.money-stub td{border:1px solid #b9c9c4;padding:8px;text-align:left}
+.money-stub tr:last-child{font-weight:800;background:#eef6f2}
+.money-question{border:1px solid #d5e2de;border-radius:12px;margin:0 0 12px;display:flex;flex-wrap:wrap;gap:8px}
+.money-question legend{font-weight:700}
+.money-question .lesson-feedback{flex-basis:100%}
+.money-budget{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr));gap:10px}
+.money-budget input{display:block;width:100%;font:inherit;margin-top:4px}
+.money-left{font-weight:800;font-size:1.1rem}
+.money-left.is-over{color:#9b1c1c}

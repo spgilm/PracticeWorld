@@ -20,7 +20,8 @@
   const practiceTargets = [...choices.map(([id])=>id),
     "daily:laundry","daily:tidy","daily:shopping","daily:travel","daily:routine",
     "kitchen:sandwich","kitchen:fruit","kitchen:cereal",
-    "skill:first-day","skill:directions","skill:bank","skill:doctor","skill:pharmacy","skill:sick"];
+    "skill:first-day","skill:directions","skill:bank","skill:doctor","skill:pharmacy","skill:sick",
+    "skill:food-gloves","skill:retail-dates","skill:cust-wet-floor","skill:office-mail","skill:land-gear"];
 
   const groups = [
     ["morning","Morning"],["home","Home and chores"],["food","Meals"],["work","Work and program"],
@@ -57,6 +58,10 @@
     a("bus","work","🚌","Take the bus","Ride the bus to where I am going.",["🕒 Check the bus time","🚏 Walk to the bus stop","🔢 Check the bus number","💳 Pay or show my pass","🔔 Ring the bell for my stop"],"daily:travel"),
     a("start-shift","work","⏱️","Start my shift","Arrive, check in and begin work.",["👋 Say hello to my supervisor","⏱️ Clock in","🧥 Put my things away","📋 Check my task list","✅ Start my first task"],"skill:first-day"),
     a("stock-shelves","work","📦","Stock shelves","Put new items on the shelf.",["📦 Get the box","🏷️ Match the label","🔙 Move old items to the front","➡️ Put new items in back","🧹 Break down the box"]),
+    a("dish-station","work","🍽️","Run the dish station","Wash dishes safely in a work kitchen.",["🧼 Wash my hands","🧤 Put on an apron and gloves","🗑️ Scrape the plates","🧺 Load the dish rack","▶️ Run the dish machine","🍽️ Put clean dishes away"],"skill:food-gloves"),
+    a("clean-restroom","work","🧽","Clean a restroom","Clean with the checklist and the right supplies.",["🧤 Put on gloves","⚠️ Put up the wet floor sign","🧻 Fill paper and soap","🚰 Clean sinks and mirrors","🚽 Clean the toilets","🧹 Mop the floor","✅ Take the sign down when dry"],"skill:cust-wet-floor"),
+    a("sort-mail","work","📬","Sort the mail","Get the mail to the right people.",["📥 Get the mail bin","🔤 Sort by name","📬 Put mail in each mailbox","📦 Bring packages to the front desk","📤 Take outgoing mail to the bin"],"skill:office-mail"),
+    a("mow-lawn","work","🌱","Mow a lawn","Mow safely and neatly.",["🥽 Put on safety glasses and ear protection","🔎 Check the yard for rocks and toys","⛽ Check gas or battery","↕️ Mow in straight rows","🍂 Empty the bag","🧽 Clean and put the mower away"],"skill:land-gear"),
     a("fold-towels","work","🧺","Fold towels","Fold and stack towels neatly.",["🧺 Get the towels","↔️ Fold in half","↕️ Fold in half again","📚 Stack them neatly","🔢 Count the stack"],"skill:directions"),
     a("work-break","work","☕","Take my work break","Rest and come back on time.",["⏱️ Check my break time","🧥 Put my work down","☕ Have a drink or snack","🪑 Rest","⏱️ Go back on time"]),
     a("end-shift","work","🏁","End my shift","Finish up and head home.",["🧹 Clean my work area","📋 Tell my supervisor what I finished","⏱️ Clock out","🧥 Get my things","👋 Say goodbye"]),

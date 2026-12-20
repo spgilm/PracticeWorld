@@ -553,7 +553,14 @@ const dayWorkspace = (() => {
     });
     dialog.append(bar,notes,quiz);
   }
-  return {open,showStaff,showHelp,nowCard,openMyDay,openSteps,render:renderMyDay,profile:()=>active,now:nextUp};
+  /** Add a library activity to the end of today (once) and optionally open its steps. Used by job tracks. */
+  function addToDay(id,open=false) {
+    const day=currentDay();
+    if(!day.rows.some(row=>row.id===id)) { Object.assign(day,kit.includeActivity(day.rows,day.removed,id,true,day.custom)); persist(); }
+    if(open) openSteps(id);
+    return kit.find(id,day.custom);
+  }
+  return {open,showStaff,showHelp,nowCard,openMyDay,openSteps,addToDay,render:renderMyDay,profile:()=>active,now:nextUp};
 })();
 
 /** Shell dispatch target for mode "my-day". */

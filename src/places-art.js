@@ -4,7 +4,7 @@ const placeArt=(()=>{
  const aliases={
   town:"street",community:"street",outdoor:"park",picnic:"park",concert:"street",travel:"bus",transit:"bus",
   apartment:"home",residence:"home",daily:"home",living:"home",quiet:"home",entry:"home",
-  "cafe-interior":"cafe",sandwich:"kitchen",fruit:"kitchen",till:"checkout",register:"checkout",market:"store",laundry:"laundromat",
+  "cafe-interior":"cafe",sandwich:"kitchen",fruit:"kitchen",till:"checkout",register:"checkout",market:"store",laundry:"laundromat",custodial:"hallway",janitor:"hallway",mail:"mailroom",lawn:"yard",landscaping:"yard",
   shopping:"store",stock:"warehouse",work:"warehouse",school:"classroom",gallery:"library",
   atm:"bank",teller:"bank",doctor:"clinic",health:"clinic",appointment:"clinic"
  };
@@ -48,6 +48,15 @@ const placeArt=(()=>{
     repeat(3,i=>at(34+i*62,96,rect(9,30,6,120,"#4f7a3f")+repeat(10,j=>`<ellipse cx="${12+Math.cos(j*0.63)*20}" cy="${22+Math.sin(j*0.63)*20}" rx="9" ry="5" transform="rotate(${j*36} ${12+Math.cos(j*0.63)*20} ${22+Math.sin(j*0.63)*20})" fill="#f2c443"/>`)+circle(12,22,12,"#7a4a26")))+
     [[12,262],[478,262]].map(([x,y])=>at(x,y,rect(0,0,230,58,wood,6)+rect(8,-10,214,18,"#5d4433",8)+
      repeat(7,i=>circle(22+i*31,-16,13,i%2?"#4f8a49":"#6aa35a")+circle(28+i*31,-8,5,i%3===0?"#d6503f":"#e9b949")))).join("");
+   return art;
+  }
+  if(kind==="yard"){
+   // Landscaping job: a house wall and hedge behind a striped lawn, a push mower, a rake and a wheelbarrow of leaves.
+   art+=rect(0,40,720,190,"#d9c3a0")+repeat(9,i=>rect(0,52+i*20,720,3,"#c7ae88"))+rect(80,80,120,90,"#cfe3e4",4)+rect(76,76,128,8,"#8b6b4f")+rect(520,70,110,150,"#7d4f3a",4)+
+    repeat(18,i=>circle(20+i*41,214,30,i%2?"#3f7a46":"#4c8a50"))+rect(0,226,720,134,"#7fb069")+repeat(8,i=>rect(i*90,226,45,134,"#8cbc74"))+
+    at(40,250,rect(0,40,110,40,"#c0392b",8)+rect(6,30,98,14,"#a93226",6)+circle(16,86,13,"#203145")+circle(94,86,13,"#203145")+path("M100 40L150 -40L158 -36L110 44Z","#555"))+
+    at(600,236,path("M0 30H100L84 74H16Z","#5f7f8f")+circle(50,86,12,"#203145")+repeat(6,i=>circle(14+i*15,24-(i%2)*6,10,["#c9763a","#d99a3a","#b5562f"][i%3]))+rect(96,40,46,6,"#555"))+
+    at(470,180,rect(0,0,6,130,"#8a5a3c")+repeat(6,i=>rect(-14+i*6,128,4,22,"#777")));
    return art;
   }
   if(kind==="park")art+=path("M0 198Q147 146 336 214Q553 158 720 205V287H0Z","#679987")+
@@ -111,6 +120,22 @@ const placeArt=(()=>{
       rect(20,262,206,14,wood,4)+rect(30,276,8,60,ink)+rect(208,276,8,60,ink)+
       at(60,226,path("M0 10H96L88 38H8Z","#d8b56d")+repeat(3,i=>rect(10+i*28,0,26,12,["#d9574a","#4f8fbf","#7cb26a"][i],3)))+
       at(606,282,path("M0 6H88L80 54H8Z","#e2c78f")+repeat(4,i=>rect(10+i*20,10,4,40,"#c9a86a")));}
+   case "hallway":
+    // Custodial job: a school or office hallway with doors and lockers, a cleaning cart and a wet floor sign.
+    return base+rect(0,0,720,213,"#e8edf0")+tileFloor("#d8dde0","#c3cacf")+
+     [[40,"#7f97a3"],[300,"#5b8fb0"],[560,"#7f97a3"]].map(([x,c])=>at(x,60,rect(0,0,110,180,"#c9d3d8",4)+rect(8,8,94,172,c,3)+circle(88,96,6,"#e8edf0")+rect(30,24,50,30,"#f4f6f7",4))).join("")+
+     at(330,84,circle(25,15,12,"#203145")+rect(15,28,20,22,"#203145",4))+
+     repeat(4,i=>rect(170+i*30,70,26,140,i%2?"#4f8fbf":"#5b9bcb",3))+
+     at(30,232,rect(0,0,120,70,"#3d6a87",8)+rect(10,-36,46,40,"#f0c24f",6)+rect(70,-24,16,28,"#7cb26a",4)+rect(90,-24,16,28,"#d9574a",4)+rect(56,-90,6,96,"#8a5a3c")+path("M44 2H74L70 14H48Z","#bbb")+circle(18,78,10,"#203145")+circle(102,78,10,"#203145"))+
+     at(620,226,path("M0 90L30 0H50L80 90Z","#f1d04b")+rect(22,30,36,6,ink)+rect(26,46,28,6,ink));
+   case "mailroom":
+    // Office and mailroom job: a wall of mail cubbies, a sorting table, a rolling bin, packages and a copier.
+    return base+rect(0,0,720,213,"#ecebe4")+
+     at(40,30,rect(0,0,300,170,"#b98a5e",6)+repeat(24,i=>rect(10+(i%6)*48,10+Math.floor(i/6)*39,42,33,"#f1e6d2",3)+(i%4===1?rect(16+(i%6)*48,22+Math.floor(i/6)*39,28,16,"#ffffff",2):"")))+
+     at(530,96,rect(0,0,150,140,"#d7dee2",8)+rect(0,0,150,28,"#9fb4bd",8)+rect(20,40,60,26,"#3c4b5e",4)+rect(24,44,52,18,"#9fd3e0",2)+rect(96,44,40,10,"#7f97a3",3)+rect(10,90,130,18,"#c9d3d8",3)+rect(10,114,130,18,"#c9d3d8",3))+
+     rect(28,250,240,16,wood,4)+rect(40,266,10,70,ink)+rect(246,266,10,70,ink)+repeat(3,i=>at(44+i*70,222,repeat(4,j=>rect(j*3,j*-5+28,58,10,["#ffffff","#f3e6c8"][j%2],2))))+
+     at(600,262,rect(0,0,90,60,"#4f8fbf",8)+circle(16,68,8,"#203145")+circle(74,68,8,"#203145"))+
+     at(420,276,rect(0,20,70,50,"#cb9061",3)+rect(10,-10,50,32,"#d8a372",3)+rect(30,20,10,14,paper));
    case "library":
     return base+at(24,34,shelf(false))+at(509,34,shelf(false))+
      rect(264,41,192,47,teal,4)+rect(293,59,135,10,paper)+at(560,223,plant(),.74);
@@ -151,7 +176,7 @@ const placeArt=(()=>{
    const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");
    svg.setAttribute("viewBox","0 0 720 360");svg.setAttribute("preserveAspectRatio","xMidYMid slice");
    svg.setAttribute("aria-hidden","true");svg.dataset.setting=kind;
-   svg.innerHTML=["street","park","bus","garden"].includes(kind)?outside(kind):inside(kind);
+   svg.innerHTML=["street","park","bus","garden","yard"].includes(kind)?outside(kind):inside(kind);
    cache.set(kind,svg);
   }
   const copy=cache.get(kind).cloneNode(true);copy.classList.add(cls);return copy;

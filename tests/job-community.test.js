@@ -39,3 +39,18 @@ test("My day practice links to work and community scenarios exist",()=>{
   for(const target of skillTargets) assert.ok(stories.some(s=>s.id==="skill-"+target.slice(6)),target);
   assert.equal(day.find("start-shift").practice,"skill:first-day");
 });
+
+test("every story belongs to a group or a job track, and each track has a routine and three stories",()=>{
+  const {tracks}=require("../src/job-community.js"),day=require("../src/day.js");
+  const homes=new Set([...groups.map(g=>g[0]),...tracks.map(t=>t[0])]);
+  for(const s of stories) assert.ok(homes.has(s.group),s.id);
+  assert.equal(tracks.length,5);
+  for(const [id,title,goal,routine,setting,cast] of tracks){
+    assert.ok(title&&goal,id);
+    assert.ok(day.find(routine)&&day.find(routine).steps.length>=5,routine);
+    assert.ok(placeKinds.includes(setting),setting);
+    assert.ok(cast.length>=1);
+    assert.equal(stories.filter(s=>s.group===id).length,3,id);
+  }
+  for(const key of ["rights","coworkers"]) assert.equal(stories.filter(s=>s.group===key).length,5,key);
+});

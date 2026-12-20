@@ -251,13 +251,25 @@ function organizeHome(panel, {quick,games,edit,exploreChoices,dayButton,staffEnt
   skills.replaceChildren(toolIcon("bag"),el("strong","Work and community skills"),skillsNote);
   skills.dataset.secondaryScan="true";
   practice.after(skills);
+  // Practice tools for work and everyday life; each appears once its module is loaded.
+  const lifeTools=el("section",undefined,"life-tools");
+  const lifeGrid=el("div",undefined,"life-tool-grid");
+  for(const [label,fn,icon] of [["Interview studio","openInterviewStudio","💼"],["Money practice","openMoneyPractice","💵"],["Travel training","openTravelTraining","🚌"],["My meeting","openMyMeeting","🗣️"],["How do they feel?","openFeelingsPractice","🙂"]]){
+    if(typeof globalThis[fn]!=="function")continue;
+    const tile=button(label,()=>globalThis[fn](),"life-tool");
+    tile.dataset.tool=fn;
+    const mark=el("span",icon,"life-tool-icon");mark.setAttribute("aria-hidden","true");tile.prepend(mark);
+    lifeGrid.append(tile);
+  }
+  lifeTools.append(el("h3","Tools for work and life"),lifeGrid);
+  skills.after(lifeTools);
   // AccessFlow's visual schedule leads the home page: Now, Next and support before everything else.
   const now=dayWorkspace.nowCard();
   (panel.querySelector(".world-welcome") || practice).before(now);
   const academy=button("Staff academy",()=>openStaffAcademy(),"primary staff-entry academy-entry");
   academy.prepend(toolIcon("book"));
   staffLessons.before(academy);
-  const groups = new Map([[now,"home"],[practice,"home"],[skills,"home"],[academy,"staff"],[quick,"places"],[games,"play"],[deck,"home"],
+  const groups = new Map([[now,"home"],[practice,"home"],[skills,"home"],[lifeTools,"skills"],[academy,"staff"],[quick,"places"],[games,"play"],[deck,"home"],
     [studentLessons,"skills"],[staffLessons,"staff"],[staffEntry,"staff"],[foldAll,"all"]]);
   const categories = {"staff-training":"staff","dsp-academy":"staff",adventures:"play",
     "hands-on":"play",workplace:"skills","life-skills":"skills",conversations:"places","communication-lab":"skills"};

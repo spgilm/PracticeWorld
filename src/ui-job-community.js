@@ -19,23 +19,59 @@ function openSkillsPractice(storyId) {
   dialog.append(page,support);
   const wanted=storyId && data.stories.find(s=>s.id===storyId || s.id==="skill-"+storyId);
   let group=wanted?.group || data.groups[0][0];
+  const tracks=data.tracks||[];
+  const isTrack=id=>tracks.some(track=>track[0]===id);
+
+  function entries(items,key) {
+    for(const story of data.stories.filter(s=>s.group===key)) {
+      const entry=button(story.title,()=>play(story,[E.begin(story)]),"lesson-entry");
+      entry.dataset.story=story.id;
+      entry.prepend(sceneWithPeople(story.setting,"practice-thumbnail",story.cast));
+      items.append(entry);
+    }
+  }
+  /** Job tracks: pick a kind of job, then practice its routine in My day and its stories here. */
+  function showTracks(items) {
+    const heading=el("h3","Job tracks");
+    heading.tabIndex=-1;
+    items.replaceChildren(heading,el("p","Pick a kind of job. Each track has a work routine and three stories."));
+    for(const [id,title,,,setting,cast] of tracks) {
+      const entry=button(title,()=>{ group=id; showTrack(items,id); items.querySelector("h3").focus(); },"lesson-entry track-entry");
+      entry.dataset.track=id;
+      entry.prepend(sceneWithPeople(setting,"practice-thumbnail",cast));
+      items.append(entry);
+    }
+  }
+  function showTrack(items,id) {
+    const [,title,goal,routine]=tracks.find(track=>track[0]===id);
+    const activity=globalThis.dayKit.find(routine);
+    const heading=el("h3",title);
+    heading.tabIndex=-1;
+    const routineBox=el("div",undefined,"track-routine");
+    routineBox.append(el("p","Work routine: "+activity.label+" ("+activity.steps.length+" steps)"),
+      button("Add to My day and see the steps",()=>{ dialog.close(); dayWorkspace.addToDay(routine,true); }));
+    items.replaceChildren(heading,el("p",goal),routineBox);
+    entries(items,id);
+    items.append(button("All job tracks",()=>{ group="tracks"; showTracks(items); items.querySelector("h3").focus(); },"track-back"));
+  }
+  function fill(items,key) {
+    if(key==="tracks") return showTracks(items);
+    if(isTrack(key)) return showTrack(items,key);
+    const [,title,goal]=data.groups.find(([id])=>id===key);
+    const heading=el("h3",title);
+    heading.tabIndex=-1;
+    items.replaceChildren(heading,el("p",goal));
+    entries(items,key);
+  }
 
   function list(previous) {
     stopSpeech();
-    const items=el("div");
-    const bar=pageChoices("Practice group",data.groups.map(([id,title])=>[id,title]),group,key=>{
+    const items=el("div"), wantedGroup=group;
+    const bar=pageChoices("Practice group",[...data.groups.map(([id,title])=>[id,title]),...(tracks.length?[["tracks","Job tracks"]]:[])],isTrack(group)?"tracks":group,key=>{
       group=key;
-      const [,title,goal]=data.groups.find(([id])=>id===key);
-      const heading=el("h3",title);
-      heading.tabIndex=-1;
-      items.replaceChildren(heading,el("p",goal));
-      for(const story of data.stories.filter(s=>s.group===key)) {
-        const entry=button(story.title,()=>play(story,[E.begin(story)]),"lesson-entry");
-        entry.dataset.story=story.id;
-        entry.prepend(sceneWithPeople(story.setting,"practice-thumbnail",story.cast));
-        items.append(entry);
-      }
+      fill(items,key);
     });
+    if(isTrack(wantedGroup)) { group=wantedGroup; fill(items,wantedGroup); }
     bar.classList.add("skills-groups");
     page.replaceChildren(bar,items);
     (previous && items.querySelector('[data-story="'+previous.id+'"]') || items.querySelector("h3")).focus();
