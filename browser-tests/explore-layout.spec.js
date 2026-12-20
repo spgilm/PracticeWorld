@@ -32,7 +32,9 @@ test("the town page reads top to bottom in clear sections",async({page})=>{
 test("the staff residence keeps the hero and the map",async({page})=>{
   await page.goto(url);
   await press(page,"Staff");
-  await page.getByRole("button",{name:"Explore the staff residence"}).click();
+  const residence=page.getByRole("button",{name:"Explore the staff residence"});
+  if(!(await residence.isVisible()))await page.locator("summary",{hasText:"Staff training"}).click();
+  await residence.click();
   expect(await order(page)).toEqual(["explore-hero","explore-go"]);
   await expect(page.getByRole("heading",{name:"Go somewhere"})).toBeVisible();
 });
