@@ -73,11 +73,6 @@ function installPlayPreferences(){
   const saves=el("fieldset");saves.append(el("legend","Saved things and offline"),button("Back up or move my data",()=>{root.close();openBackup();}));
   if(practiceInstallPrompt)saves.append(button("Install PracticeWorld as an app",async()=>{const prompt=practiceInstallPrompt;practiceInstallPrompt=null;prompt.prompt();await prompt.userChoice.catch(()=>{});show();}));
   saves.append(el("p","After your first visit, PracticeWorld also opens without internet.","vs-note"));root.append(saves);
-  const language=el("fieldset");language.append(el("legend","Language"));
-  const langLabel=el("label","Language","vs-field"),langBox=el("select");langBox.id="practice-language";
-  for(const [code,name] of practiceLanguage.LANGS){const o=el("option",name);o.value=code;o.lang=code;langBox.append(o);}
-  langBox.value=practiceLanguage.current();langBox.addEventListener("change",()=>practiceLanguage.set(langBox.value));langLabel.append(langBox);
-  language.append(langLabel,el("p","Home, My day and My tools are translated. Stories are still in English.","vs-note"));root.append(language);
   const looks=el("fieldset");looks.append(el("legend","Look and feel"));
   const themeLabel=el("label","Theme","vs-field"),themeBox=el("select");themeBox.id="practice-theme";
   for(const [key,name] of practiceDisplay.themes){const o=el("option",name);o.value=key;themeBox.append(o);}

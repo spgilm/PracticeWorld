@@ -54,28 +54,28 @@ function coachBox(labelText,onCheck){
   const result=el("div",undefined,"coach-result");
   result.setAttribute("role","status");
   const run=()=>{
-    const text=area.value, review=practiceDocCoach.review(text);
+    const text=area.value, review=practiceDocCoach.review(text,practiceLanguage.current());
     const parts=[];
-    if(review.ok) parts.push(el("p","Looks objective: facts, a time and enough detail. Nice work.","coach-ok"));
+    if(review.ok) parts.push(el("p",staffT("Looks objective: facts, a time and enough detail. Nice work."),"coach-ok"));
     if(review.flags.length){
-      parts.push(el("p",review.flags.length===1?"1 word to change:":review.flags.length+" words to change:"),coachPreview(text.trim(),review.flags));
+      parts.push(el("p",review.flags.length===1?staffT("1 word to change:"):staffT("{n} words to change:",{n:review.flags.length})),coachPreview(text.trim(),review.flags));
       const list=el("ul",undefined,"coach-flags");
       for(const flag of review.flags){
         const item=el("li");
-        item.append(el("strong","“"+flag.word+"”"),document.createTextNode(" "+flag.why+" "),el("span","Try: "+flag.tip,"coach-tip"));
+        item.append(el("strong","“"+flag.word+"”"),document.createTextNode(" "+staffT(flag.why)+" "),el("span",staffT("Try: {tip}",{tip:staffT(flag.tip)}),"coach-tip"));
         list.append(item);
       }
       parts.push(list);
     }
     if(review.tips.length){
       const tips=el("ul",undefined,"coach-tips");
-      for(const tip of review.tips) tips.append(el("li",tip));
-      parts.push(el("p","To make it stronger:"),tips);
+      for(const tip of review.tips) tips.append(el("li",staffT(tip)));
+      parts.push(el("p",staffT("To make it stronger:")),tips);
     }
     result.replaceChildren(...parts);
     onCheck?.(review);
   };
-  wrap.append(label,button("Check my note",run,"vs-primary"),result);
+  wrap.append(label,button(staffT("Check my note"),run,"vs-primary"),result);
   wrap.textArea=area;
   return wrap;
 }
@@ -86,19 +86,19 @@ function coachBox(labelText,onCheck){
  * @param {()=>void} back Return to the course list.
  */
 function renderNoteCoach(page,back){
-  const heading=el("h3","Note coach");
+  const heading=el("h3",staffT("Note coach"));
   heading.tabIndex=-1;
-  const box=coachBox("My practice note");
+  const box=coachBox(staffT("My practice note"));
   let sample=0;
-  const example=button("Try an example note",()=>{
-    box.textArea.value=practiceDocCoach.samples[sample%practiceDocCoach.samples.length];
+  const example=button(staffT("Try an example note"),()=>{
+    box.textArea.value=staffT(practiceDocCoach.samples[sample%practiceDocCoach.samples.length]);
     sample++;
     box.textArea.focus();
   });
   page.replaceChildren(heading,
-    el("p","Write a practice note. The coach looks for judgment words, like “lazy” or “agitated”, and for missing details, like the time. Your note stays on this screen and is never saved."),
-    el("p","Good notes say what you saw and heard, when it happened and what you did. Quote the person’s own words when they matter.","vs-note"),
-    box,example,button("Back to courses",back));
+    el("p",staffT("Write a practice note. The coach looks for judgment words, like “lazy” or “agitated”, and for missing details, like the time. Your note stays on this screen and is never saved.")),
+    el("p",staffT("Good notes say what you saw and heard, when it happened and what you did. Quote the person’s own words when they matter."),"vs-note"),
+    box,example,button(staffT("Back to courses"),back));
   heading.focus();
 }
 
@@ -114,61 +114,61 @@ function renderShiftSim(page,back){
     stopSpeech();
     if(index>=sim.steps.length) return writeNote();
     const step=sim.steps[index];
-    const heading=el("h3","Practice shift");
+    const heading=el("h3",staffT("Practice shift"));
     heading.tabIndex=-1;
-    const progress=el("p","Step "+(index+1)+" of "+total+" · "+step.time+" · "+step.title,"shift-progress");
+    const progress=el("p",staffT("Step {n} of {total}",{n:index+1,total})+" · "+step.time+" · "+staffT(step.title),"shift-progress");
     const feedback=el("p",undefined,"lesson-feedback");
     feedback.setAttribute("role","status");
     const choices=el("div",undefined,"lesson-choices");
-    const next=button(index+1<sim.steps.length?"Next":"Write my note",()=>show(index+1),"vs-primary");
+    const next=button(index+1<sim.steps.length?staffT("Next"):staffT("Write my note"),()=>show(index+1),"vs-primary");
     next.hidden=true;
     // Show choices in a different order each step; scoring uses the original index.
     const order=step.choices.map((_,j)=>j);
     for(let r=0;r<index%order.length;r++) order.push(order.shift());
     for(const j of order){
       const choice=step.choices[j];
-      choices.append(button(choice.label,()=>{
+      choices.append(button(staffT(choice.label),()=>{
         answers[index]=j;
         for(const b of choices.querySelectorAll("button")) b.disabled=true;
-        feedback.textContent=(choice.good?"Good choice. ":"Think again. ")+choice.feedback;
+        feedback.textContent=(choice.good?staffT("Good choice."):staffT("Think again."))+" "+staffT(choice.feedback);
         feedback.dataset.result=choice.good?"correct":"retry";
         next.hidden=false;
         next.focus();
       },"lesson-answer"));
     }
-    page.replaceChildren(heading,progress,sceneWithPeople(step.setting,"role-scene",step.cast),el("p",step.text,"lesson-prompt"),choices,feedback,
+    page.replaceChildren(heading,progress,sceneWithPeople(step.setting,"role-scene",step.cast),el("p",staffT(step.text),"lesson-prompt"),choices,feedback,
       el("div",undefined,"day-actions"));
-    page.lastChild.append(next,button("Read aloud",()=>practiceAudio.readText(step.text+" "+step.choices.map(c=>c.label).join(". "))),button("Back to courses",back));
+    page.lastChild.append(next,button(staffT("Read aloud"),()=>practiceLanguage.read([step.text,...order.map(j=>step.choices[j].label)])),button(staffT("Back to courses"),back));
     heading.focus();
   }
   function writeNote(){
-    const heading=el("h3","Practice shift");
+    const heading=el("h3",staffT("Practice shift"));
     heading.tabIndex=-1;
     const facts=el("ul",undefined,"shift-facts");
-    for(const fact of sim.note.facts) facts.append(el("li",fact));
+    for(const fact of sim.note.facts) facts.append(el("li",staffT(fact)));
     let lastReview=null;
-    const box=coachBox("My note about Rosa’s fall",review=>{ lastReview=review; });
-    const finish=button("Finish my shift",()=>summary(lastReview||practiceDocCoach.review(box.textArea.value)),"vs-primary");
-    page.replaceChildren(heading,el("p","Step "+total+" of "+total+" · 10:45 PM · End-of-shift note","shift-progress"),
-      el("p",sim.note.prompt,"lesson-prompt"),el("h4","What happened"),facts,box,el("div",undefined,"day-actions"));
-    page.lastChild.append(finish,button("Back to courses",back));
+    const box=coachBox(staffT("My note about Rosa’s fall"),review=>{ lastReview=review; });
+    const finish=button(staffT("Finish my shift"),()=>summary(lastReview||practiceDocCoach.review(box.textArea.value,practiceLanguage.current())),"vs-primary");
+    page.replaceChildren(heading,el("p",staffT("Step {n} of {total}",{n:total,total})+" · 10:45 PM · "+staffT("End-of-shift note"),"shift-progress"),
+      el("p",staffT(sim.note.prompt),"lesson-prompt"),el("h4",staffT("What happened")),facts,box,el("div",undefined,"day-actions"));
+    page.lastChild.append(finish,button(staffT("Back to courses"),back));
     heading.focus();
   }
   function summary(review){
     const result=sim.score(answers);
     const saved=academySaveShift(result);
-    const heading=el("h3","Shift complete");
+    const heading=el("h3",staffT("Shift complete"));
     heading.tabIndex=-1;
-    const parts=[heading,el("p","You made "+result.right+" of "+result.total+" good choices.","academy-result")];
+    const parts=[heading,el("p",staffT("You made {right} of {total} good choices.",{right:result.right,total:result.total}),"academy-result")];
     if(result.missed.length){
       const list=el("ul");
-      for(const title of result.missed) list.append(el("li",title));
-      parts.push(el("p","Practice these again:"),list);
+      for(const title of result.missed) list.append(el("li",staffT(title)));
+      parts.push(el("p",staffT("Practice these again:")),list);
     }
-    parts.push(el("p",review.ok?"Your note was objective, with a time and clear details.":"Your note could be stronger. Use the Note coach to practice: facts, times and the person’s own words."));
-    parts.push(el("p","Practice shifts run so far: "+saved.runs+". Best: "+saved.best+" of "+saved.total+". Training practice only, not a certification.","vs-note"));
+    parts.push(el("p",review.ok?staffT("Your note was objective, with a time and clear details."):staffT("Your note could be stronger. Use the Note coach to practice: facts, times and the person’s own words.")));
+    parts.push(el("p",staffT("Practice shifts so far: {runs}. Best: {best} of {total}.",{runs:saved.runs,best:saved.best,total:saved.total})+" "+staffT("Training practice only, not a certification."),"vs-note"));
     const actions=el("div",undefined,"day-actions");
-    actions.append(button("Practice again",()=>{ answers.length=0; show(0); },"vs-primary"),button("Back to courses",back));
+    actions.append(button(staffT("Practice again"),()=>{ answers.length=0; show(0); },"vs-primary"),button(staffT("Back to courses"),back));
     parts.push(actions);
     page.replaceChildren(...parts);
     heading.focus();
@@ -184,34 +184,34 @@ function renderShiftSim(page,back){
  */
 function renderPracticeRecord(page,back,stateKey){
   const record=practiceRecord.build({courses:staffAcademy.courses,completed:academyCompleted(),dates:academyDates(),
-    shift:academyShift(),stateName:staffAcademy.states[stateKey]?.name});
-  const heading=el("h3","My practice record");
+    shift:academyShift(),stateName:staffAcademy.states[stateKey]?.name},{t:staffT,locale:practiceLanguage.locale()});
+  const heading=el("h3",staffT("My practice record"));
   heading.tabIndex=-1;
   const table=el("table",undefined,"record-table");
   const caption=el("caption",record.summary);
   const head=el("thead"), row=el("tr");
-  row.append(el("th","Course"),el("th","Practiced"));
+  row.append(el("th",staffT("Course")),el("th",staffT("Practiced")));
   for(const th of row.children) th.scope="col";
   head.append(row);
   const body=el("tbody");
   for(const r of record.rows){
     const tr=el("tr");
-    tr.append(el("td",r.title),el("td",r.done?(r.date?"Yes · "+r.date:"Yes"):"Not yet"));
+    tr.append(el("td",r.title),el("td",r.done?(r.date?staffT("Yes")+" · "+r.date:staffT("Yes")):staffT("Not yet")));
     body.append(tr);
   }
   table.append(caption,head,body);
-  const nameLabel=el("label","Name to print (not saved)","vs-field");
+  const nameLabel=el("label",staffT("Name to print (not saved)"),"vs-field");
   const name=el("input");
   name.type="text"; name.maxLength=80; name.autocomplete="name";
   nameLabel.append(name);
   const notice=el("p",record.notice,"record-notice");
   const shift=el("p",record.shift);
-  const print=button("Print my practice record",()=>{
+  const print=button(staffT("Print my practice record"),()=>{
     const parts=[];
-    if(name.value.trim()) parts.push(el("p","Name: "+name.value.trim()));
+    if(name.value.trim()) parts.push(el("p",staffT("Name: {name}",{name:name.value.trim()})));
     parts.push(notice.cloneNode(true),table.cloneNode(true),shift.cloneNode(true));
     printSheet(record.title,parts);
   },"vs-primary");
-  page.replaceChildren(heading,notice,table,shift,nameLabel,print,button("Back to courses",back));
+  page.replaceChildren(heading,notice,table,shift,nameLabel,print,button(staffT("Back to courses"),back));
   heading.focus();
 }

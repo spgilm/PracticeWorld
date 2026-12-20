@@ -41,8 +41,8 @@ test("practice record never claims certification",()=>{
   const r=record.build({courses:[{id:"a",title:"A"},{id:"b",title:"B"}],completed:["a","zzz"],dates:{a:"2026-12-20"},shift:{runs:1,best:5,total:6,last:"2026-12-20"},stateName:"New York"});
   assert.match(r.notice,/not a certification/);
   assert.deepEqual(r.rows.map(x=>x.done),[true,false]);
-  assert.match(r.summary,/1 of 2 courses practiced · State rules: New York/);
-  assert.match(r.shift,/1 run, best 5 of 6/);
+  assert.equal(r.summary,"1 of 2 courses practiced. State rules: New York.");
+  assert.match(r.shift,/1 run, best 5 of 6 good choices\. Last practiced Dec 20, 2026\./);
   assert.match(record.build({courses:[],completed:[]}).shift,/not tried yet/);
   assert.match(record.today(new Date(2026,0,5)),/^2026-01-05$/);
 });

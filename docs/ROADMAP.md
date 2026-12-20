@@ -5,7 +5,7 @@ Written December 20, 2026. Each step ships straight to main, is tested in GitHub
 Ground rules that every step keeps: practice stays fictional and local-first (no accounts, analytics or participant records), every control keeps a keyboard, switch and screen reader route, and adult-first visuals and wording.
 
 ## Status (December 20, 2026)
-Steps 1–4 and 6–25 are built and tested in GitHub Actions. Step 5 was dropped by the owner. Translations (step 17) still need review by native speakers. State rules (step 21) must be re-checked before December 20, 2027, or CI fails.
+Steps 1–4 and 6–25 are built and tested in GitHub Actions. Step 5 was dropped by the owner. Translations (step 17) cover the Staff academy only and still need review by native speakers. State rules (step 21) must be re-checked before December 20, 2027, or CI fails.
 
 ## Phase 1: Finish and harden what is there
 
@@ -34,7 +34,7 @@ Steps 1–4 and 6–25 are built and tested in GitHub Actions. Step 5 was droppe
 ## Phase 4: Look, sound and language
 
 16. **Faces that show feelings.** Characters show happy, worried, upset and confused faces in scenes, plus a "How do they feel?" practice.
-17. **Spanish, Portuguese and Haitian Creole.** Home screen, My day and My tools first; stories stay in English for now. Translations should get a native-speaker review.
+17. **Spanish, Portuguese and Haitian Creole.** Changed by the owner on December 20, 2026: the player (IDD) side stays English only, and the languages are for staff. The whole Staff academy is translated, state rules included. Translations need a native-speaker review.
 18. **Voice upgrade.** Voice picker, slower speed presets and word highlighting while reading aloud.
 19. **Calm and dark themes.** A low-stimulation theme, dark mode, a global reduce-motion setting and a bigger-buttons option.
 20. **Supporter setup mode.** A simple hold-to-unlock mode so a supporter can set up the day and choices without accidental changes. Still local.
@@ -50,5 +50,5 @@ Steps 1–4 and 6–25 are built and tested in GitHub Actions. Step 5 was droppe
 ## Owner decisions (December 20, 2026)
 
 - AccessFlow stays live and untouched (portfolio project).
-- Languages: Spanish, Portuguese, Haitian Creole.
+- Languages: Spanish, Portuguese, Haitian Creole, for the staff side only. The player side stays English.
 - States after Massachusetts: Rhode Island, Connecticut, New Hampshire, New York.

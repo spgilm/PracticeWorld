@@ -19,21 +19,39 @@ test("how do they feel shows faces with feelings",async({page})=>{
   await expect(dialog.locator('svg.feelings-face[data-feeling="worried"]')).toHaveCount(1);
 });
 
-test("Spanish translates the home screen and My day",async({page})=>{
+test("player screens stay English while the Staff academy switches language",async({page})=>{
   await page.addInitScript(()=>{ if(!sessionStorage.getItem("seeded")) { sessionStorage.setItem("seeded","1"); localStorage.setItem("practiceworld.language","es"); } });
   await page.goto(url);
-  await expect(page.locator("html")).toHaveAttribute("lang","es");
-  await expect(page.getByRole("button",{name:"Ver todo mi día"})).toBeVisible();
-  await expect(page.getByRole("button",{name:"Ver los pasos: Vestirme"})).toBeVisible();
-  await page.getByRole("button",{name:"Ver todo mi día"}).click();
-  await expect(page.getByRole("button",{name:"Cambiar mi día"})).toBeVisible();
-  await page.getByRole("button",{name:"Ver los pasos"}).first().click();
-  await expect(page.getByText("Paso 1 de 5")).toBeVisible();
-  await page.getByRole("button",{name:"Preferencias"}).click();
-  await expect(page.locator("#practice-language")).toHaveValue("es");
-  await page.locator("#practice-language").selectOption("ht");
-  await page.waitForLoadState("load");
-  await expect(page.getByRole("button",{name:"Wè tout jounen mwen"})).toBeVisible();
+  await expect(page.locator("html")).toHaveAttribute("lang","en");
+  await expect(page.getByRole("button",{name:"See my whole day"})).toBeVisible();
+  expect(await page.evaluate(()=>localStorage.getItem("practiceworld.language"))).toBeNull();
+  await press(page,"Play preferences");
+  await expect(page.locator("#practice-language")).toHaveCount(0);
+  await page.keyboard.press("Escape");
+  await press(page,"Staff");
+  await press(page,"Staff academy");
+  let dialog=page.getByRole("dialog",{name:"Staff academy"});
+  await dialog.locator("#staff-language").selectOption("es");
+  dialog=page.getByRole("dialog",{name:"Academia del personal"});
+  await expect(dialog).toHaveAttribute("lang","es");
+  await expect(dialog.getByRole("heading",{name:"Cursos · 0 de 19 completados"})).toBeVisible();
+  await expect(dialog.locator(".academy-translation-note")).toBeVisible();
+  await dialog.getByRole("button",{name:"Informar abuso y negligencia",exact:true}).click();
+  await expect(dialog.locator(".academy-state-rules h4")).toHaveText("En Massachusetts");
+  await expect(dialog.locator(".academy-state-rules")).toContainText("1-800-426-9009");
+  await dialog.getByRole("button",{name:"Volver a los cursos",exact:true}).click();
+  await dialog.locator("#staff-language").selectOption("ht");
+  dialog=page.getByRole("dialog",{name:"Akademi anplwaye"});
+  await expect(dialog.getByRole("button",{name:"Konseye nòt",exact:true})).toBeVisible();
+  await dialog.getByRole("button",{name:"Konseye nòt",exact:true}).click();
+  await dialog.getByLabel("Nòt pratik mwen").fill("Sam te parese epi li refize leve.");
+  await dialog.getByRole("button",{name:"Tcheke nòt mwen",exact:true}).click();
+  await expect(dialog.locator(".coach-preview mark")).toHaveText(["parese","refize"]);
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("button",{name:"See my whole day"})).toBeVisible();
+  await page.reload();
+  await expect(page.locator("html")).toHaveAttribute("lang","en");
+  await expect(page.getByRole("button",{name:"See my whole day"})).toBeVisible();
 });
 
 test("themes and bigger buttons are saved",async({page})=>{

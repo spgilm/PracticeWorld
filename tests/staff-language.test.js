@@ -1,0 +1,82 @@
+"use strict";
+const test=require("node:test");
+const assert=require("node:assert/strict");
+const fs=require("node:fs");
+const path=require("node:path");
+const root=path.join(__dirname,"..");
+const read=f=>fs.readFileSync(path.join(root,f),"utf8");
+for(const f of fs.readdirSync(path.join(root,"src")).filter(f=>/^staff-lang-.*\.js$/.test(f)).sort()) require("../src/"+f);
+const lang=require("../src/i18n.js");
+const academy=require("../src/staff-academy.js");
+const shift=require("../src/shift-sim.js");
+const coach=require("../src/doc-coach.js");
+const record=require("../src/practice-record.js");
+
+/** Every English string the Staff academy can show. */
+function staffStrings(){
+  const out=new Set(), add=s=>{ if(typeof s==="string"&&s.trim()) out.add(s); };
+  for(const st of Object.values(academy.states)){ add(st.name); for(const list of Object.values(st.rules)) list.forEach(add); }
+  for(const c of academy.courses){
+    add(c.title); add(c.summary); c.points.forEach(add);
+    for(const n of Object.values(c.scenario.nodes)){ add(n.text); (n.choices||[]).forEach(ch=>{ add(ch.label); add(ch.feedback); }); }
+    for(const [p,o,,w] of c.check){ add(p); o.forEach(add); add(w); }
+  }
+  for(const st of shift.steps){ add(st.title); add(st.text); st.choices.forEach(ch=>{ add(ch.label); add(ch.feedback); }); }
+  add(shift.note.prompt); shift.note.facts.forEach(add);
+  for(const r of coach.rules){ add(r.why); add(r.tip); }
+  coach.samples.forEach(add);
+  for(const f of ["src/ui-staff-academy.js","src/ui-staff-tools.js","src/practice-record.js","src/doc-coach.js"]){
+    const src=read(f);
+    for(const m of src.matchAll(/(?:staffT|\bt)\("((?:[^"\\]|\\.)*)"/g)) add(JSON.parse('"'+m[1]+'"'));
+    for(const m of src.matchAll(/tips\.push\("((?:[^"\\]|\\.)*)"\)/g)) add(JSON.parse('"'+m[1]+'"'));
+  }
+  for(const m of read("src/practice-record.js").matchAll(/s\.runs===1\?"([^"]*)":"([^"]*)"/g)){ add(m[1]); add(m[2]); }
+  add(record.notice);
+  return [...out];
+}
+module.exports={staffStrings};
+
+{
+  const rows=lang.rows();
+  const strings=staffStrings();
+  const numbers=s=>(s.match(/\d+(?:[-.:,]\d+)*/g)||[]).sort();
+  const holes=s=>(s.match(/\{\w+\}/g)||[]).sort();
+
+  test("every staff string has Spanish, Portuguese and Haitian Creole",()=>{
+    const missing=strings.filter(s=>!rows.has(s));
+    assert.deepEqual(missing.slice(0,20),[],missing.length+" staff strings have no translation row");
+    for(const [en,cols] of rows) cols.forEach((col,i)=>assert.ok(col&&col.trim(),"empty "+["es","pt","ht"][i]+" for: "+en));
+  });
+
+  test("translations keep every phone number, law number, time and placeholder",()=>{
+    for(const [en,cols] of rows) cols.forEach((col,i)=>{
+      assert.deepEqual(numbers(col),numbers(en),["es","pt","ht"][i]+" changed numbers in: "+en);
+      assert.deepEqual(holes(col),holes(en),["es","pt","ht"][i]+" changed placeholders in: "+en);
+    });
+  });
+
+  test("translation rows are unique and well formed",()=>{
+    const all=(globalThis.staffLanguageRows||[]);
+    const keys=all.map(r=>r.split("|")[0]);
+    assert.equal(new Set(keys).size,keys.length,"duplicate English rows");
+    for(const row of all) assert.equal(row.split("|").length,4,row.slice(0,80));
+    const unused=keys.filter(k=>!strings.includes(k));
+    assert.deepEqual(unused.slice(0,10),[],unused.length+" rows are no longer used");
+  });
+
+  test("staff text switches language and the player side stays English",()=>{
+    assert.equal(lang.current(),"en");
+    assert.equal(lang.t("Staff academy"),"Staff academy");
+    assert.notEqual(lang.t("Staff academy",undefined,"es"),"Staff academy");
+    assert.equal(lang.t("Step {n} of {total}",{n:2,total:7}),"Step 2 of 7");
+    assert.match(lang.t("Step {n} of {total}",{n:2,total:7},"ht"),/2.*7/);
+    assert.equal(lang.t("Not in the table"),"Not in the table");
+    assert.doesNotMatch(read("src/ui-recreation.js"),/practiceLanguage|practice-language/);
+    assert.doesNotMatch(read("src/audio.js"),/practiceLanguage/);
+  });
+
+  test("translated example notes still get flagged in their own language",()=>{
+    for(const code of ["es","pt","ht"]) for(const sample of coach.samples)
+      assert.ok(coach.check(lang.t(sample,undefined,code),code).length>=2,code+": "+lang.t(sample,undefined,code));
+  });
+}

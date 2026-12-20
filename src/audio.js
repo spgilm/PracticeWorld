@@ -136,7 +136,7 @@ function accessibleText(node,isVisible=visible){
  return clean(node.getAttribute("aria-label")||plain(node,isVisible));
 }
 function targetFor(node){if(!(node instanceof Element))return null;return node.closest("button,a,input,textarea,select")||node.closest(selector);}
-function say(value,settings={},remember=true){recorded.stop();bank.stop();let t=clean(value);const language=globalThis.practiceLanguage;if(t&&language&&language.current()!=="en"){const translated=language.translate(t),code=language.speechLang();try{if(translated&&voiceList(window.speechSynthesis?.getVoices()||[],code).length){t=clean(translated);settings={...settings,lang:code};}}catch{}}if(!t)return false;notify("");if(remember)last={text:t,settings};if(shouldRecord(t,settings))return playDialogueRecording(t,settings);return ctl.speak(t,settings);}
+function say(value,settings={},remember=true){recorded.stop();bank.stop();const t=clean(value);if(!t)return false;notify("");if(remember)last={text:t,settings};if(shouldRecord(t,settings))return playDialogueRecording(t,settings);return ctl.speak(t,settings);}
 function screenLines(){
  // Reuse ancestor visibility within this traversal, including hidden/ARIA-hidden exclusions.
  const readVisible=practiceUI.visibilitySnapshot(n=>n.parentElement,n=>{
