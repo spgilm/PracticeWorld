@@ -2398,3 +2398,17 @@ body:not(.high-contrast-play) .interactive-garden{background:linear-gradient(#cf
 .money-budget input{display:block;width:100%;font:inherit;margin-top:4px}
 .money-left{font-weight:800;font-size:1.1rem}
 .money-left.is-over{color:#9b1c1c}
+/* Travel training. */
+.travel-map-box{border-radius:16px;overflow:hidden;margin:8px 0}
+.travel-map{display:block;width:100%;height:auto}
+.travel-fields{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr));gap:10px;margin:8px 0}
+.travel-fields select{display:block;width:100%;font:inherit;min-height:44px;margin-top:4px}
+.travel-steps ol{padding-left:1.4em;line-height:1.6}
+.travel-arrive{font-weight:800}
+.travel-table{border-collapse:collapse;margin:8px 0 14px;background:#fff}
+.travel-table caption{text-align:left;font-weight:700;padding:4px 0}
+.travel-table td{border:1px solid #b9c9c4;padding:8px 12px}
+/* My meeting. */
+.meeting-part textarea,.meeting-part input{width:100%;font:inherit;margin-top:4px}
+.meeting-summary dt{font-weight:800;margin-top:10px}
+.meeting-summary dd{margin:2px 0 0}
