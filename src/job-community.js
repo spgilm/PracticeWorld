@@ -6,7 +6,10 @@ const jobCommunity=(()=>{
   ["job","Getting a job","Find a job that fits, fill out forms and interview."],
   ["work","On the job","First days, directions, mistakes, coworkers and customers."],
   ["money","Money and errands","Pay, banking and picking up medicine."],
-  ["health","Health and getting around","Doctors, food allergies and buses."],
+  ["health","Health","Doctors, dentists, medicine and allergies."],
+  ["travel","Getting around","Buses, rides and finding your way."],
+  ["emergency","Emergencies","911, fire alarms, getting lost and storms. Practice only: never call 911 to test it."],
+  ["friends","Friends and dating","Making friends, asking someone out, first dates and fixing problems."],
   ["town","Around town","Shopping, paying, laundry and the library."],
   ["rights","Rights at work","Breaks, pay, asking for what you need and being treated fairly."],
   ["coworkers","Getting along at work","Small talk, lunch, shared spaces, feedback and disagreements."],
@@ -261,7 +264,7 @@ const jobCommunity=(()=>{
   label:end("Reading the label helped you stay safe."),
   help:end("With an allergy, ask before you eat. If you feel signs, tell someone and follow your plan right away.")});
 
- add("missed-stop","health","I missed my bus stop","bus",["Drew"],
+ add("missed-stop","travel","I missed my bus stop","bus",["Drew"],
   "Bus 8 · Your stop: Main Street.",{
   start:q("You look up and see you passed your stop. What do you do?",
    ["Ring the bell and get off at the next stop","new-stop","You get off one stop past Main Street."],
@@ -754,6 +757,246 @@ const jobCommunity=(()=>{
   cooled:end("Taking a break before talking helps you say what you mean calmly."),
   drew:end("When two people disagree about a task, asking the supervisor is fair."),
   another:end("Being flexible helps a team. You can still tell Drew what happened.")});
+
+ // ── Emergencies (practice only: never call 911 to test it) ──
+ add("call-911","emergency","Practice a 911 call","home",["Jordan"],"Home · This is practice. Never call 911 to test it.",{
+  start:q("Your roommate Jordan fell and is not waking up. What do you do first?",
+   ["Call 911","dispatch","A calm voice says, “911, what is your emergency?”"],
+   ["Wait to see if Jordan wakes up","fix","Jordan still isn’t waking up. Waiting can be dangerous."]),
+  dispatch:q("“911, what is your emergency?”",
+   ["“My roommate fell and is not waking up.”","address","“What is the address of your emergency?”"],
+   ["Hang up because I feel nervous","hangup","Hanging up delays help. If you hang up by mistake, call back."]),
+  address:q("“What is the address of your emergency?”",
+   ["Say my full address, then stay on the line","stay","“Help is on the way. Stay on the line with me.”"],
+   ["Say “I don’t know”","card","Check the address card on your fridge or in your wallet."]),
+  fix:q("Jordan still isn’t waking up. What now?",
+   ["Call 911 now","dispatch","“911, what is your emergency?”"],
+   ["Call my support person first","support","Your support person says, “Hang up and call 911 right now.”"]),
+  stay:end("You called, said what happened, gave your address and stayed on the line. That is exactly right."),
+  hangup:end("Calling back right away is okay. Stay on the line until they say you can hang up."),
+  card:end("Keep your address on a card by the phone and in your wallet. It helps in an emergency."),
+  support:end("In an emergency, call 911 first. Call your support person after.")});
+ add("fire-alarm","emergency","The fire alarm goes off","office",["Pat"],"Work · A loud alarm starts beeping and lights flash.",{
+  start:q("The fire alarm goes off at work. What do you do?",
+   ["Stop working and walk to the nearest exit","exit","You walk out with your coworkers."],
+   ["Finish my task first","fix","Pat says, “Leave now. Your task can wait.”"]),
+  exit:q("The elevator is right there.",
+   ["Take the stairs","stairs","You walk down the stairs and outside."],
+   ["Take the elevator","elevator","Pat says, “Never use the elevator in a fire alarm.”"]),
+  fix:q("Pat told you to leave now. What now?",
+   ["Walk to the nearest exit","exit","You head to the exit."],
+   ["Grab my bag and coat first","bag","Pat says, “Leave your things. Just go.”"]),
+  stairs:q("You are outside. You remember your lunch is still inside.",
+   ["Wait at the meeting spot until we are told it is safe","meet","Pat counts everyone. You are all safe."],
+   ["Go back in to get it","back","Pat stops you. Nobody goes back in until it is safe."]),
+  elevator:end("In a fire alarm, always use the stairs. Elevators can stop working."),
+  bag:end("Your things can be replaced. Leave right away."),
+  meet:end("Going to the meeting spot lets your supervisor know everyone is safe."),
+  back:end("Never go back inside until someone in charge says it is safe.")});
+ add("lost-phone","emergency","I lost my phone","street",["Riley"],"Town square · You can’t find your phone.",{
+  start:q("You reach for your phone and it’s gone. What do you do?",
+   ["Stay calm and think about where I last had it","think","You remember using it at the café."],
+   ["Panic and run around","fix","You feel more upset and still can’t find it."]),
+  think:q("You go back to the café.",
+   ["Ask the staff if anyone found a phone","found","Riley at the counter says, “Is this yours?”"],
+   ["Look under the table where I sat","found","You find it under the chair."]),
+  fix:q("You feel upset. What now?",
+   ["Take three slow breaths","calm","You feel calmer and remember you last used it at the café. You find it there."],
+   ["Ask someone to call my phone","ring","You hear it ringing in your bag!"]),
+  calm:end("Slow breaths help you think clearly when something goes wrong."),
+  found:end("Staying calm and retracing your steps helped you find your phone."),
+  ring:end("Asking someone to call your phone is a smart way to find it. Keep a trusted number on a card in your wallet too.")});
+ add("lost-place","emergency","I’m lost","street",["Casey"],"A new part of town · Nothing looks familiar.",{
+  start:q("You got off the bus and nothing looks familiar. You are lost. What do you do?",
+   ["Stop, take a breath and look for a safe place","safe","You see a grocery store with people inside."],
+   ["Keep walking in any direction","fix","Now you are even farther away."]),
+  safe:q("You go into the grocery store.",
+   ["Ask a worker for help","worker","Casey helps you find where you are on a map."],
+   ["Call my support person","call","Your support person asks what store you are in and comes to get you."]),
+  fix:q("You are farther away. What now?",
+   ["Go into a store or library and ask a worker","worker","A worker helps you."],
+   ["Ask a stranger to drive me home","ride","Getting in a car with a stranger is not safe."]),
+  worker:end("Workers in stores, libraries and banks are good people to ask when you are lost."),
+  call:end("Calling your support person and telling them where you are gets you help."),
+  ride:end("Never get in a car with a stranger. Go into a store and ask a worker or call your support person.")});
+ add("storm","emergency","A storm warning","home",["Jordan"],"Home · Your phone buzzes: “Severe thunderstorm warning.”",{
+  start:q("A severe thunderstorm warning comes on your phone. You were about to walk to the store. What do you do?",
+   ["Stay inside until the storm passes","inside","You hear thunder a few minutes later."],
+   ["Go anyway. It’s not raining yet","fix","Lightning flashes as you walk out the door."]),
+  inside:q("The lights flicker.",
+   ["Get the flashlight and stay away from windows","ready","The power goes out, but you have light."],
+   ["Light candles","candles","Jordan says flashlights are safer than candles."]),
+  fix:q("Lightning flashes. What now?",
+   ["Go back inside right away","inside","You are safe inside."],
+   ["Stand under a tree","tree","Trees are dangerous in lightning. Go indoors."]),
+  ready:end("Staying inside, away from windows, with a flashlight ready is how you stay safe in a storm."),
+  candles:end("Candles can start fires. A flashlight is safer when the power goes out."),
+  tree:end("When thunder roars, go indoors. Trees and open fields are not safe.")});
+
+ // ── Getting around ──
+ add("bus-late","travel","The bus is late","bus",["Riley"],"Bus stop · Your bus was supposed to come 10 minutes ago.",{
+  start:q("Your bus is 10 minutes late. You start work soon. What do you do?",
+   ["Check the bus app or sign for updates","check","It says the bus is coming in 5 minutes."],
+   ["Walk away and go home","fix","Now you will miss work."]),
+  check:q("You will be about 10 minutes late to work.",
+   ["Call or text my supervisor","tell","Your supervisor says, “Thanks for letting me know.”"],
+   ["Say nothing and hope it’s okay","quiet","Your supervisor was worried about you."]),
+  fix:q("You will miss work. What now?",
+   ["Go back to the stop and check the bus app","recheck","The bus is coming in 5 minutes. You text your supervisor that you will be a little late."],
+   ["Call my supervisor","tell","Your supervisor helps you plan."]),
+  recheck:end("Checking for updates before giving up can save your day. Let your supervisor know too."),
+  tell:end("Telling your supervisor when you will be late is the respectful thing to do."),
+  quiet:end("Next time, call or text your supervisor as soon as you know you will be late.")});
+ add("rideshare","travel","Getting in a ride-share car","street",["Drew"],"Town square · You ordered a ride on an app.",{
+  start:q("A car pulls up. The driver says, “Ride for you?” What do you check first?",
+   ["The license plate, car and driver’s name match the app","match","They all match."],
+   ["Just get in","fix","You aren’t sure it is your car."]),
+  match:q("Where do you sit?",
+   ["In the back seat","back","You buckle up."],
+   ["In the front seat next to the driver","front","The back seat gives you more space and is safer."]),
+  fix:q("You aren’t sure this is your ride. What now?",
+   ["Ask, “Who are you here to pick up?”","match","The driver says your name and the plate matches."],
+   ["Get out and check the app","checked","You check: it does not match. You wait for your real ride."]),
+  checked:end("If the car, plate or name don’t match, don’t get in. Wait for your ride."),
+  back:end("Checking the plate, car and name, then sitting in back, is how to ride safely. You can share your trip with someone in the app."),
+  front:end("Sitting in the back seat is the safer choice in a ride-share.")});
+
+ // ── Health self-advocacy ──
+ add("telehealth","health","A video visit with my doctor","home",["Riley"],"Home · Your doctor visit is on video today.",{
+  start:q("Your video visit starts in 10 minutes. What do you do to get ready?",
+   ["Charge my device and find a quiet, private spot","ready","You sit in your room with the door closed."],
+   ["Join from the noisy kitchen","fix","Your roommate is talking loudly."]),
+  ready:q("The doctor asks, “How have you been feeling?”",
+   ["Read the questions I wrote down before","list","The doctor answers each one."],
+   ["Say “Fine” even though my knee hurts","hide","The doctor can’t help with something she doesn’t know."]),
+  fix:q("It is too loud. What now?",
+   ["Move to a quiet room","ready","Now the doctor can hear you."],
+   ["Ask my roommate to be quiet for a bit","quiet","Your roommate says, “Sure,” and the visit goes well."]),
+  quiet:end("Asking for quiet so you can talk to your doctor is reasonable."),
+  list:end("Writing your questions down before a visit helps you remember everything."),
+  hide:end("Tell your doctor what is really going on. That is how they can help.")});
+ add("refill","health","Refill my medicine","home",["Pat"],"Home · You have 3 pills left.",{
+  start:q("You only have 3 days of medicine left. What do you do?",
+   ["Call the pharmacy to ask for a refill","call","The pharmacy asks for the refill number on your label."],
+   ["Wait until it runs out","fix","You run out on Sunday."]),
+  call:q("The pharmacy says there are no refills left.",
+   ["Ask the pharmacy to contact my doctor","request","The pharmacy sends a request to your doctor. Your medicine is ready in two days."],
+   ["Call my doctor’s office","doctor","The doctor’s office sends a new prescription."]),
+  request:end("Pharmacies can ask your doctor for a new prescription. Ask early so you don’t run out."),
+  fix:q("You ran out. What now?",
+   ["Call the pharmacy right away","call","The pharmacy helps you."],
+   ["Tell my support person","support","Your support person helps you call."]),
+  doctor:end("Calling a few days early gives everyone time to get your medicine ready."),
+  support:end("Asking for help is okay. Next time, call when you have about a week left.")});
+ add("dentist","health","At the dentist","clinic",["Riley"],"Dentist office · You are in the dentist’s chair.",{
+  start:q("The dentist says, “Raise your hand if anything hurts.” Something starts to hurt. What do you do?",
+   ["Raise my hand","hand","The dentist stops and asks what’s wrong."],
+   ["Hold still and say nothing","fix","It keeps hurting."]),
+  hand:q("The dentist asks what is wrong.",
+   ["Say “That spot hurts”","spot","The dentist is more gentle there."],
+   ["Ask for a short break","pause","The dentist says, “Sure, take a minute.”"]),
+  fix:q("It still hurts. What now?",
+   ["Raise my hand","hand","The dentist stops."],
+   ["Make a sound to get their attention","sound","The dentist stops and asks what’s wrong. You point to the spot."]),
+  sound:end("Any clear signal works. Agree on one with the dentist before they start."),
+  spot:end("Telling the dentist when something hurts helps them be gentle."),
+  pause:end("You can always ask for a break. Agree on a signal before they start.")});
+ add("show-pain","health","Show where it hurts","clinic",["Riley","Lee"],"Clinic · The nurse asks about your pain.",{
+  start:q("The nurse asks, “Where does it hurt?” It’s hard to explain. What do you do?",
+   ["Point to the spot or use the body picture in My tools","point","The nurse says, “Your stomach. Thank you.”"],
+   ["Say “Everywhere”","fix","The nurse isn’t sure how to help."]),
+  point:q("The nurse asks, “How bad is it, from 1 to 10?”",
+   ["Pick a number or say “a little” or “a lot”","number","The nurse writes it down."],
+   ["Say “It feels sharp”","feel","The nurse writes down “sharp pain.”"]),
+  fix:q("The nurse isn’t sure how to help. What now?",
+   ["Point to where it hurts most","point","The nurse understands."],
+   ["Show the pain message from My tools","message","The nurse reads “My stomach feels sharp. A lot.” and understands."]),
+  message:end("My tools can make a pain message for you to show. Try it under My tools, then Pain."),
+  number:end("Saying where it hurts and how much helps the nurse help you."),
+  feel:end("Words like sharp, dull or burning help the nurse understand your pain.")});
+
+ // ── Friends and dating ──
+ add("new-friend","friends","Making a new friend","cafe",["Lee"],"Café · You often see Lee at the art class.",{
+  start:q("You like talking with Lee at art class. How could you become friends?",
+   ["Invite Lee to get coffee after class","invite","Lee says, “Sure, I’d like that!”"],
+   ["Call Lee ten times tonight","fix","Lee doesn’t answer. That is too many calls."]),
+  invite:q("At coffee, you want to get to know Lee.",
+   ["Ask what Lee likes to do","ask","Lee likes music and board games, like you."],
+   ["Talk only about myself","self","Lee gets quiet."]),
+  fix:q("Lee didn’t answer. What now?",
+   ["Wait and say hi at the next class","invite","Lee says hi. You ask about getting coffee."],
+   ["Send one friendly message and wait","wait","Lee writes back the next day: “Want to get coffee after class?”"]),
+  wait:end("One message and some patience is friendly. People are busy and answer when they can."),
+  ask:end("Asking questions and sharing turns is how friendships grow."),
+  self:end("Friendship goes both ways. Ask questions too.")});
+ add("ask-out","friends","Asking someone out","cafe",["Dana"],"Café · You like Dana and want to ask her on a date.",{
+  start:q("You want to ask Dana on a date. What do you say?",
+   ["“Would you like to see a movie with me on Saturday?”","asked","Dana says, “Thank you for asking, but no.”"],
+   ["Ask in front of a big group","fix","Dana looks embarrassed."]),
+  asked:q("Dana said no. What do you do?",
+   ["Say “Okay, thanks for telling me” and stay friendly","respect","Dana smiles. You are still friends."],
+   ["Keep asking every day","pressure","Dana starts avoiding you."]),
+  fix:q("Dana looks embarrassed. What now?",
+   ["Say sorry and ask her later, in private","asked","Dana says, “Thank you for asking, but no.”"],
+   ["Drop it and say hi like normal","normal","Things feel normal again. You are still friends."]),
+  normal:end("Asking in private is kinder. Staying friendly keeps the friendship."),
+  respect:end("When someone says no, accept it and be kind. No means no."),
+  pressure:end("Asking again and again makes people uncomfortable. Accept a no the first time.")});
+ add("first-date","friends","A first date","cafe",["Lee"],"You are meeting someone from a dating app for the first time.",{
+  start:q("You are meeting someone from a dating app for the first time. Where do you meet?",
+   ["A busy café or public place","public","You pick a café downtown."],
+   ["Their home","fix","Meeting at a stranger’s home is not safe the first time."]),
+  public:q("Before you go, what else do you do?",
+   ["Tell a trusted person where I’ll be and when I’ll be home","told","Your friend says, “Text me when you’re home.”"],
+   ["Plan my own ride there and back","ride","You plan to take the bus home."]),
+  fix:q("Meeting at their home isn’t safe. What now?",
+   ["Suggest a café instead","public","They agree to meet at a café."],
+   ["Cancel the date","cancel","That’s okay. Your safety comes first."]),
+  told:end("Telling someone your plans keeps you safe when meeting someone new."),
+  ride:end("Having your own way home means you can leave whenever you want."),
+  cancel:end("It is always okay to cancel if something doesn’t feel right.")});
+ add("friend-upset","friends","A friend is upset with me","street",["Riley"],"Town square · Riley seems upset with you.",{
+  start:q("Riley says, “You forgot to meet me yesterday.” What do you do?",
+   ["Say sorry and listen","listen","Riley says, “I waited for an hour.”"],
+   ["Say “It’s not a big deal”","fix","Riley looks more upset."]),
+  listen:q("Riley still looks sad.",
+   ["Ask, “Can we plan another time?”","plan","Riley says, “Okay. How about Friday?”"],
+   ["Explain what happened","explain","Riley says, “Thanks for telling me.”"]),
+  fix:q("Riley is more upset. What now?",
+   ["Say sorry for hurting Riley’s feelings","listen","Riley says, “Thank you.”"],
+   ["Give Riley some space and say sorry later","space","Later, you apologize and Riley forgives you."]),
+  plan:end("Saying sorry, listening and making a plan helps fix a friendship."),
+  explain:end("Explaining after you apologize helps your friend understand."),
+  space:end("Sometimes a little space helps. Saying sorry later still matters.")});
+
+ // ── Online safety (Staying safe with people) ──
+ add("posting","people","Posting online","home",["Jordan"],"Home · You want to post a photo online.",{
+  start:q("You want to post a photo of your new apartment. The street sign shows in the picture. What do you do?",
+   ["Pick a photo that doesn’t show my address","safe","You post a photo of your plant instead."],
+   ["Post it with “Home alone all weekend!”","fix","Strangers can see where you live and that you are alone."]),
+  safe:q("A stranger comments, “Where do you live?”",
+   ["Don’t answer and block them","block","They can’t contact you anymore."],
+   ["Tell a trusted person","told","Your support person helps you change your privacy settings."]),
+  fix:q("Strangers can see where you live. What now?",
+   ["Delete the post","safe","The post is gone."],
+   ["Ask my support person for help","help","Your support person helps you delete it and set your account to private."]),
+  help:end("A private account means only people you choose can see your posts."),
+  block:end("You never have to answer strangers online. Blocking is a good tool."),
+  told:end("Asking a trusted person for help with privacy settings keeps you safer online.")});
+ add("online-friend","people","An online friend asks for money","home",["Jordan"],"Home · You have been chatting with someone online for a month.",{
+  start:q("Your online friend says, “I need $200 for an emergency. Can you send a gift card?” What do you do?",
+   ["Say no and tell someone I trust","no","Your support person says this is a common scam."],
+   ["Send the gift card","fix","Now your money is gone. They ask for more."]),
+  no:q("They say, “If you were my real friend, you would help.”",
+   ["Stop chatting and block them","block","They can’t message you anymore."],
+   ["Ask to meet in person first","meet","They make excuses. Scammers often won’t meet."]),
+  fix:q("Your money is gone. What now?",
+   ["Tell my support person and stop sending money","told","Your support person helps you report it."],
+   ["Send more so they will pay me back","more","They won’t pay it back. Stop sending money."]),
+  block:end("Real friends don’t pressure you for money or gift cards. Block and tell someone."),
+  meet:end("Someone who always has excuses not to meet, but asks for money, is likely a scammer."),
+  told:end("It is not your fault. Telling someone right away helps stop it."),
+  more:end("Never send more money to get money back. Tell someone you trust.")});
 
  const placeKinds=["street","park","bus","home","cafe","kitchen","store","checkout","warehouse","library","laundromat","garden","office","classroom","bank","clinic","hallway","mailroom","yard"];
  const api={groups,stories,placeKinds,tracks};

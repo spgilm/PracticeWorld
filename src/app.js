@@ -257,7 +257,7 @@ function organizeHome(panel, {quick,games,edit,exploreChoices,dayButton,staffEnt
   for(const [label,fn,icon] of [["Interview studio","openInterviewStudio","💼"],["Money practice","openMoneyPractice","💵"],["Travel training","openTravelTraining","🚌"],["My meeting","openMyMeeting","🗣️"],["How do they feel?","openFeelingsPractice","🙂"]]){
     if(typeof globalThis[fn]!=="function")continue;
     const tile=button(label,()=>globalThis[fn](),"life-tool");
-    tile.dataset.tool=fn;
+    tile.dataset.tool=fn;tile.dataset.secondaryScan="true";
     const mark=el("span",icon,"life-tool-icon");mark.setAttribute("aria-hidden","true");tile.prepend(mark);
     lifeGrid.append(tile);
   }
