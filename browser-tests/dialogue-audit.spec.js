@@ -10,7 +10,7 @@ test("every bundled recording decodes to nonempty audible-range PCM without spee
     const batch=keys.slice(offset,offset+6);
     await Promise.all(batch.map(async key=>{
      const split=key.indexOf("\u001f"),character=key.slice(0,split),line=key.slice(split+1);
-     const uri=dialogueBank.lookup(line,{authored:true,character});
+     const uri=await dialogueBank.ready(line,{authored:true,character});
      const bytes=Uint8Array.from(atob(uri.split(",")[1]),c=>c.charCodeAt(0));
      const audio=await context.decodeAudioData(bytes.buffer);
      const samples=audio.getChannelData(0);let peak=0;
