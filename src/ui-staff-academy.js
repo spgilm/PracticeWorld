@@ -1,5 +1,6 @@
 /** Staff academy dialog: course list, then Learn, Practice and Check for each course.
- * Only completed course ids are kept, in this browser. No names, answers or notes are stored. */
+ * Only completed course ids, their dates, the chosen state and a practice-shift score are kept, in this browser.
+ * No names, answers or notes are stored. */
 "use strict";
 const academyStore="practiceworld.academy.v1";
 function academyCompleted(){
@@ -8,6 +9,7 @@ function academyCompleted(){
 }
 function academyMarkComplete(id){
   const done=academyCompleted(); done.add(id);
+  if(typeof academyRememberDate==="function") academyRememberDate(id);
   try { localStorage.setItem(academyStore,JSON.stringify([...done].filter(key=>staffAcademy.courses.some(c=>c.id===key)))); return true; }
   catch { return false; }
 }
@@ -23,7 +25,9 @@ function openStaffAcademy() {
   dialog.addEventListener("close",stopSpeech,{once:true});
   const page=el("div");
   dialog.append(page);
+  const STATE_KEY="practiceworld.academy-state";
   let stateKey="MA";
+  try { const saved=localStorage.getItem(STATE_KEY); if(saved && data.states[saved]) stateKey=saved; } catch {}
   const sourceLinks=keys=>{
     const list=el("ul",undefined,"academy-sources");
     for(const key of keys){
@@ -42,12 +46,16 @@ function openStaffAcademy() {
     const select=el("select");
     for(const [key,info] of Object.entries(data.states)) { const o=el("option",info.name); o.value=key; select.append(o); }
     select.value=stateKey;
-    select.onchange=()=>{ stateKey=select.value; };
+    select.onchange=()=>{ stateKey=select.value; try { localStorage.setItem(STATE_KEY,stateKey); } catch {} };
     rules.append(select);
+    const tools=el("div",undefined,"academy-tools");
+    tools.append(button("Note coach",()=>renderNoteCoach(page,()=>list())),
+      button("Practice shift",()=>renderShiftSim(page,()=>list())),
+      button("My practice record",()=>renderPracticeRecord(page,()=>list(),stateKey)));
     const heading=el("h3","Courses · "+done.size+" of "+data.courses.length+" complete");
     heading.tabIndex=-1;
     page.replaceChildren(el("p","Short courses for direct support professionals: key points, a practice scene and a quick check. Training practice only. Not a certification or legal advice."),
-      rules,el("p","More states will be added. Always follow your agency's policies.","vs-note"),heading);
+      rules,tools,el("p","Rules for "+Object.values(data.states).map(x=>x.name).join(", ")+". More states will be added. Always follow your agency's policies.","vs-note"),heading);
     for(const c of data.courses) {
       const entry=button(c.title+(done.has(c.id)?" · Complete":""),()=>open(c,"learn"),"lesson-entry");
       entry.dataset.course=c.id;
@@ -81,6 +89,7 @@ function openStaffAcademy() {
       const rules=el("ul");
       for(const rule of state.rules[c.rule]) rules.append(el("li",rule));
       local.append(el("h4","In "+state.name),rules,sourceLinks(state.sources[c.rule]));
+      if(state.checked) local.append(el("p","Rules last checked "+new Date(state.checked+"T12:00:00").toLocaleDateString("en-US",{month:"long",day:"numeric",year:"numeric"})+". Laws change: check the sources.","vs-note academy-checked"));
       box.append(local);
     }
     if(c.refs.length) box.append(el("h4","Sources"),sourceLinks(c.refs));

@@ -4,6 +4,9 @@ Written December 20, 2026. Each step ships straight to main, is tested in GitHub
 
 Ground rules that every step keeps: practice stays fictional and local-first (no accounts, analytics or participant records), every control keeps a keyboard, switch and screen reader route, and adult-first visuals and wording.
 
+## Status (December 20, 2026)
+Steps 1–4 and 6–25 are built and tested in GitHub Actions. Step 5 was dropped by the owner. Translations (step 17) still need review by native speakers. State rules (step 21) must be re-checked before December 20, 2027, or CI fails.
+
 ## Phase 1: Finish and harden what is there
 
 1. **Game-view mini-map.** Shrink the square grid under the room picture into a small corner map that still works with keyboard and switch.

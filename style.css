@@ -2439,3 +2439,20 @@ html.theme-calm button.primary,html.theme-calm .vs-primary{background:#4f6f73;bo
  html.theme-dark body>* :is(img,svg,video,.vs-pic){filter:invert(1) hue-rotate(180deg)}
  html.theme-dark body>* :is(img,svg,video,.vs-pic) :is(img,svg){filter:none}
 }
+
+/* Staff academy tools: Note coach, Practice shift and My practice record */
+.academy-tools{display:flex;flex-wrap:wrap;gap:.5rem;margin:.75rem 0}
+.coach-box{display:grid;gap:.6rem;margin:.75rem 0}
+.coach-box textarea{width:100%;min-height:7rem;font:inherit;padding:.6rem;border:2px solid #556685;border-radius:10px;box-sizing:border-box}
+.coach-preview{padding:.6rem .8rem;border-radius:10px;background:#f6f1e4;line-height:1.7}
+.coach-preview mark{background:#ffd59a;color:#3b2203;border-radius:4px;padding:0 .15em;text-decoration:underline wavy #b24d1f}
+.coach-flags,.coach-tips,.shift-facts{display:grid;gap:.4rem;padding-left:1.2rem}
+.coach-tip{display:block;color:#2b5b4a}
+.coach-ok{font-weight:700;color:#1f6b3c}
+.shift-progress{font-weight:700;color:#196c69;margin:.25rem 0}
+.record-table{width:100%;border-collapse:collapse;margin:.75rem 0}
+.record-table caption{text-align:left;font-weight:700;padding:.4rem 0}
+.record-table th,.record-table td{border-bottom:1px solid #c9c1ad;padding:.45rem .3rem;text-align:left}
+.record-notice{border-left:4px solid #bf674c;padding:.4rem .7rem;background:#fff6df}
+.academy-checked{margin-top:.5rem}
+#print-sheet .record-table{font-size:11pt}

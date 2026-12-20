@@ -20,7 +20,7 @@ test("how do they feel shows faces with feelings",async({page})=>{
 });
 
 test("Spanish translates the home screen and My day",async({page})=>{
-  await page.addInitScript(()=>localStorage.setItem("practiceworld.language","es"));
+  await page.addInitScript(()=>{ if(!sessionStorage.getItem("seeded")) { sessionStorage.setItem("seeded","1"); localStorage.setItem("practiceworld.language","es"); } });
   await page.goto(url);
   await expect(page.locator("html")).toHaveAttribute("lang","es");
   await expect(page.getByRole("button",{name:"Ver todo mi día"})).toBeVisible();

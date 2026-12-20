@@ -36,3 +36,28 @@ test("Massachusetts reporting rules name the right agencies, numbers and deadlin
     assert.ok(abuse.includes(fact),fact);
   assert.match(states.MA.rules.medication.join(" "),/MAP certified/);
 });
+
+test("New England and New York rules name the right agencies and numbers",()=>{
+  const facts={
+    RI:["401-462-2629","24 hours","401-462-0555","1-800-742-4453","911"],
+    CT:["1-844-878-8923","voicemail","1-800-842-2288","1-888-385-4225","Form 255","46a-11b"],
+    NH:["1-800-949-0470","603-271-7014","1-800-894-5533","immediately","911"],
+    NY:["1-855-373-2122","immediately","711","1-800-635-1522","911"]
+  };
+  for(const [key,list] of Object.entries(facts)){
+    const text=states[key].rules.abuse.join(" ");
+    for(const fact of list) assert.ok(text.includes(fact),key+" "+fact);
+    for(const rule of ["abuse","incidents","medication"]) assert.ok(states[key].rules[rule].length && states[key].sources[rule].length,key+" "+rule);
+  }
+  assert.match(states.CT.rules.medication.join(" "),/every two years/);
+  assert.match(states.NH.rules.medication.join(" "),/8 hours/);
+});
+
+test("every state rule set was checked in the last 12 months",()=>{
+  const now=Date.now(), year=365*24*60*60*1000;
+  for(const [key,state] of Object.entries(states)){
+    assert.match(state.checked||"",/^\d{4}-\d{2}-\d{2}$/,key+" needs a checked date");
+    const age=now-Date.parse(state.checked+"T00:00:00Z");
+    assert.ok(age<year,key+" rules were last checked "+state.checked+". Re-check the sources and update the date.");
+  }
+});

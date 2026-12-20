@@ -14,6 +14,32 @@ const staffAcademy=(()=>{
   nadsp:["NADSP · Code of ethics","https://nadsp.org/resources/the-nadsp-code-of-ethics/"],
   asha:["ASHA · Augmentative and alternative communication","https://www.asha.org/practice-portal/professional-issues/augmentative-and-alternative-communication/"],
   unitedspinal:["United Spinal · Top 10 disability etiquette tips","https://unitedspinal.org/top-10-disability-etiquette/"],
+  riQA:["RI BHDDH · Reporting abuse (developmental disabilities)","https://bhddh.ri.gov/developmental-disabilities/reporting-abuse"],
+  riLaw:["R.I. Gen. Laws § 40.1-27-2 · Duty to report","https://webserver.rilegislature.gov/statutes/TITLE40.1/40.1-27/40.1-27-2.htm"],
+  riWhere:["RI EOHHS · Where to report abuse (PDF)","https://eohhs.ri.gov/sites/g/files/xkgbur226/files/2026-02/RI%20CI%20Education%20Materials%20%281%29.pdf"],
+  riMeds:["212-RICR-10-05-1.11 · Medication in developmental disability organizations","https://regulations.justia.com/states/rhode-island/title-212/chapter-10/subchapter-05/part-1/section-212-ricr-10-05-1-11"],
+  ctProtocol:["CT DDS · Regional abuse and neglect reporting protocol","https://portal.ct.gov/dds/home/regional-abuse-and-neglect-reporting-protocol"],
+  ctFacts:["CT DDS · Abuse and neglect fact sheet (PDF)","https://portal.ct.gov/dds/-/media/dds/factsheets/ifs_abuneg_ind.pdf"],
+  ctArchive:["CT DDS · Reporting protocol (Disability Rights CT note)","https://portal.ct.gov/dds/searchable-archive/investigations/investigations/regional-abuse-and-neglect-reporting-protocol"],
+  ctMeds:["CT DDS · Medication Administration Certification Program","https://portal.ct.gov/dds/searchable-archive/educationalsupport/medication-administration/about-medication-administration-and-training-services"],
+  nhAPS:["NH DHHS · Report adult abuse","https://www.dhhs.nh.gov/report-concern/adult-abuse"],
+  nhBEAS:["NH BEAS · Abuse Hurts at Any Age (PDF)","https://Www.Dhhs.Nh.Gov/sites/g/files/ehbemt476/files/documents/2021-11/beas-abuse-hurts.pdf"],
+  nhRule:["NH He-E 701.03 · Adult protection reports","https://regulations.justia.com/states/new-hampshire/he/subtitle-he-e/chapter-he-e-700/part-he-e-701/section-he-e-701-03"],
+  nhDCYF:["NH DHHS · Report child abuse","https://dhhs.nh.gov/report-concern/report-child-abuse"],
+  nhMeds:["NH He-M 1201 · Healthcare coordination and administration of medications","https://gc.nh.gov/rules/state_agencies/he-m1200.html"],
+  nyJC:["NY Justice Center · Reporting an incident","https://www.justicecenter.ny.gov/reporting-incident"],
+  nyContact:["NY Justice Center · Contact us","https://www.justicecenter.ny.gov/contact-us"],
+  nyOPWDD:["OPWDD · Contact us (reportable incidents)","https://opwdd.ny.gov/contact-us"],
+  nySCR:["NY OCFS Pub. 1159 · Reporting child abuse (PDF)","https://www.nyc.gov/assets/acs/pdf/child_welfare/OCFSPub1159.pdf"],
+  samhsaTIC:["SAMHSA · Trauma-informed approaches and programs","https://www.samhsa.gov/mental-health/trauma-violence/trauma-informed-approaches-programs"],
+  hipaaMin:["HHS · HIPAA minimum necessary requirement","https://www.hhs.gov/hipaa/for-professionals/privacy/guidance/minimum-necessary-requirement/index.html"],
+  cdcSeizure:["CDC · First aid for seizures","https://www.cdc.gov/epilepsy/first-aid-for-seizures/index.html"],
+  readyDis:["Ready.gov · People with disabilities","https://www.ready.gov/disability"],
+  ma511:["115 CMR 5.11 · Crisis prevention, response and restraint (Massachusetts)","https://www.law.cornell.edu/regulations/massachusetts/115-CMR-5-11"],
+  arcSex:["The Arc and AAIDD · Position statement on sexuality","https://thearc.org/position-statements/sexuality/"],
+  tchHumility:["Think Cultural Health · Cultural humility (July 2023 newsletter)","https://thinkculturalhealth.hhs.gov/resources/newsletters/202307"],
+  clas:["HHS Office of Minority Health · National CLAS Standards","https://minorityhealth.hhs.gov/cultural-and-linguistic-competence"],
+  nyMeds:["NYSED · RN supervision of unlicensed staff in OPWDD settings","https://www.op.nysed.gov/professions/registered-professional-nursing/sed-omrdd-memorandum-of-understanding-for-rn-nursing-supervision"],
   ddsSwallow:["Mass.gov · DDS Safe Swallowing Campaign","https://www.mass.gov/info-details/dds-safe-swallowing-campaign"]
  };
  /** State layer. Each entry: plain-language rules and the sources they come from. */
@@ -29,12 +55,61 @@ const staffAcademy=(()=>{
     "An incident report never replaces a mandated abuse report. If both apply, do both."],
    medication:["In DDS, DMH, DCF and MassAbility community programs, unlicensed staff must be MAP certified before they give medication. You must be 18 or older, and you may not give medication until you pass every part of the MAP test.",
     "MAP sites have licensed professionals available 24 hours a day for medication questions."]
-  },sources:{abuse:["cppd","cppdHome","aps","dcf"],incidents:["dds13"],medication:["map"]}}
+  },sources:{abuse:["cppd","cppdHome","aps","dcf"],incidents:["dds13"],medication:["map"]},checked:"2026-12-20"},
+  RI:{name:"Rhode Island",rules:{
+   abuse:["Abuse, neglect or mistreatment of a person with a developmental disability: call the BHDDH Quality Assurance hotline at 401-462-2629. It is open 24 hours a day, every day.",
+    "Rhode Island law (R.I. Gen. Laws § 40.1-27-2) also requires a written report to BHDDH within 24 hours or by the end of the next business day.",
+    "Adults 60 and over: also report to the Office of Healthy Aging Adult Protective Services, 401-462-0555, 24 hours a day.",
+    "Children under 18: also report to DCYF at 1-800-RI-CHILD (1-800-742-4453), 24 hours a day.",
+    "In an emergency, call 911 first."],
+   incidents:["Write incident reports the way your agency’s policy says. When an incident could involve abuse, neglect or mistreatment, also call the BHDDH Quality Assurance hotline, 401-462-2629.",
+    "An incident report never replaces an abuse report."],
+   medication:["In licensed developmental disability organizations, staff may give medication only after documented medication administration training by a professional nurse (212-RICR-10-05-1.11).",
+    "The medication record lists every staff member allowed to give medication. After a medication error, follow your agency’s protocol and contact the agency nurse or prescriber."]
+  },sources:{abuse:["riQA","riLaw","riWhere"],incidents:["riQA"],medication:["riMeds"]},checked:"2026-12-20"},
+  CT:{name:"Connecticut",rules:{
+   abuse:["Every DDS and qualified provider employee or volunteer must report suspected abuse or neglect of a person with an intellectual disability (Conn. Gen. Stat. § 46a-11b).",
+    "If you believe abuse or neglect happened, first act to stop it and protect the person, then report right away.",
+    "Report abuse or neglect of a person with an intellectual disability to the DDS Abuse Investigation Division (AID), 1-844-878-8923. Speak to a person: a voicemail does not count as a report.",
+    "Children 17 and under: also call the DCF Careline, 1-800-842-2288. Adults 60 and over: also call DSS Protective Services for the Elderly, 1-888-385-4225.",
+    "Follow every verbal report with a written report. DDS and provider staff use Form 255.",
+    "In an emergency, call 911 first."],
+   incidents:["A report to Disability Rights Connecticut does not meet the mandated reporting law. Report to AID or another authorized agency.",
+    "An incident report never replaces an abuse report."],
+   medication:["Non-licensed staff of DDS or its providers must complete the DDS Medication Administration Certification Program before giving medication, and recertify every two years.",
+    "A registered nurse delegates medication administration to certified non-licensed staff."]
+  },sources:{abuse:["ctProtocol","ctFacts"],incidents:["ctProtocol","ctArchive"],medication:["ctMeds"]},checked:"2026-12-20"},
+  NH:{name:"New Hampshire",rules:{
+   abuse:["Anyone who believes a vulnerable adult is being abused, neglected or exploited must report immediately to the Bureau of Elderly and Adult Services (BEAS), 1-800-949-0470 or 603-271-7014 (RSA 161-F:46).",
+    "After hours, on weekends and on holidays, call 911 or the local police.",
+    "Children under 18: report immediately to DCYF Central Intake, 1-800-894-5533 in New Hampshire or 603-271-6562, 24 hours a day.",
+    "In an emergency, call 911 first."],
+   incidents:["BEAS starts an investigation within 72 hours of a report, or right away when someone is in danger (He-E 701.03).",
+    "Follow your area agency’s incident procedures too. An incident report never replaces an abuse report."],
+   medication:["In developmental services, only authorized providers or licensed persons may give medication (He-M 1201.04).",
+    "To become an authorized provider, finish at least 8 hours of classroom training from a nurse trainer using the state curriculum, then pass the nurse trainer’s direct observation (He-M 1201.06).",
+    "Write up a medication error or refusal right away and send it to the nurse trainer within 24 hours."]
+  },sources:{abuse:["nhAPS","nhBEAS","nhDCYF"],incidents:["nhRule"],medication:["nhMeds"]},checked:"2026-12-20"},
+  NY:{name:"New York",rules:{
+   abuse:["Mandated reporters must report abuse, neglect and significant incidents immediately to the Justice Center’s Vulnerable Persons’ Central Register (VPCR), 1-855-373-2122, open 24 hours a day.",
+    "If someone is in immediate danger, call 911 first, then call the hotline.",
+    "Relay users dial 711 and give the operator 1-855-373-2122. Deaths are reported at 1-855-373-2124.",
+    "Children: mandated reporters call the Statewide Central Register at 1-800-635-1522 (public line 1-800-342-3720), then send a written report (form LDSS-2221A) within 48 hours."],
+   incidents:["All reportable incidents in programs operated or certified by OPWDD go to the Justice Center at 1-855-373-2122.",
+    "Also follow your agency’s own OPWDD incident procedures. An incident report never replaces an abuse report."],
+   medication:["In OPWDD settings, direct support staff give medication only after an OPWDD-approved medication course and certification, often called AMAP.",
+    "Medication certification is renewed every year, and a registered nurse supervises unlicensed staff doing nursing tasks."]
+  },sources:{abuse:["nyJC","nyContact","nySCR"],incidents:["nyOPWDD"],medication:["nyMeds"]},checked:"2026-12-20"}
  };
  const choice=([label,next,feedback])=>({label,next,feedback});
  const q=(text,...choices)=>({text,choices:choices.map(choice)});
  const end=text=>({text,end:true});
  const courses=[];
+ // Rotate answer order question by question, so the right answer isn't always first.
+ const mix=checks=>checks.map(([prompt,options,correct,why],i)=>{
+  const k=i%options.length;
+  return [prompt,[...options.slice(k),...options.slice(0,k)],(correct-k+options.length)%options.length,why];
+ });
  function course(id,title,setting,cast,summary,points,rule,story,check,refs=[]){
   courses.push({id,title,setting,cast,summary,points,rule,refs,
    scenario:{id:"academy-"+id,title,start:"start",nodes:story},check});
@@ -268,6 +343,139 @@ const staffAcademy=(()=>{
   [["Where do you find out what food texture a person needs?",["Their dining or mealtime plan","Other people at the table","What they usually eat"],0,"The plan comes from clinicians who assessed the person. Follow it every time."],
    ["Which can be a warning sign of swallowing trouble?",["Coughing before or after swallowing","Asking for seconds","Talking about the food"],0,"Coughing, a lot of drooling or food pocketed in the cheek can be signs. Report what you see."],
    ["Someone is choking and can’t breathe, cough or talk. What do you do first?",["Call 911 and follow your first-aid training and agency protocol","Give them water","Wait to see if it passes"],0,"Choking is an emergency. Get help right away."]],["ddsSwallow"]);
+
+ course("trauma","Trauma-informed support","home",["Riley"],
+  "Many people with IDD have lived through hard or frightening experiences. Trauma-informed support helps each person feel safe, respected and in control.",
+  ["Safety first: help the person feel physically and emotionally safe.","Be trustworthy: say what will happen before it happens, and keep your word.","Give voice and choice: offer real choices and respect a no.","Work together: do things with the person, not to them.","Notice triggers, such as loud voices, touch without warning or certain places, and follow the support plan.","Respect culture, history and gender, including who the person wants for personal care."],null,{
+  start:q("Riley is getting ready for her day program. You reach from behind to zip her coat. She jumps, pulls away and starts to cry.",
+   ["Step back, give her space and calmly say what happened","calm","Riley breathes and watches you."],
+   ["Tell her it’s fine and quickly try again","fix","Riley yells “No!” and covers her face."]),
+  calm:q("Riley is calmer. The van comes in ten minutes.",
+   ["Ask if she wants to zip it herself or have you help from the front","choice","Riley zips it herself while you hold the bottom of the coat."],
+   ["Tell her what you will do before you do it, then wait for her okay","explain","Riley nods. You help from the front, slowly."]),
+  fix:q("Riley is very upset. What now?",
+   ["Stop, step back and lower your voice","calm","Riley’s breathing slows."],
+   ["Ask a coworker she trusts to check in, and tell your supervisor what happened","team","Your supervisor reviews Riley’s plan with the team."]),
+  choice:end("Riley stayed in control of her own body. Choice helps people feel safe."),
+  explain:end("Saying what you’ll do before you do it builds trust."),
+  team:end("Sharing what happened helps the team avoid this trigger next time. Keep notes factual: what you saw and heard.")},
+  mix([["Which question fits a trauma-informed approach?",["What happened to you, and what helps you feel safe?","What is wrong with you?","Why can’t you just calm down?"],0,"Trauma-informed support looks for what helps a person feel safe."],
+   ["Before helping with personal care, you should…",["Explain what you will do and wait for an okay","Do it fast so it is over","Do it from behind so they don’t see"],0,"Saying what will happen, and waiting for an okay, builds trust and safety."],
+   ["A person says no to help. A trauma-informed response is…",["Respect the no and offer another choice","Insist because it is on the schedule","Ignore it and help anyway"],0,"Voice and choice: offer options and respect a no unless it is an emergency."]]),["samhsaTIC"]);
+
+ course("privacy","Privacy and confidentiality","cafe",["Sam"],
+  "A person’s health, behavior and life story belong to them. You protect their privacy every day.",
+  ["Share personal information only with people who need it to support the person, and only as much as they need.","Never talk about the people you support in public, at home or on social media. No photos without their permission and your agency’s approval.","Keep records, phones and computers locked. Don’t leave notes or medication sheets where visitors can see them.","Knock before entering a person’s room, and ask before helping with personal care.","If you’re not sure whether you can share something, ask your supervisor first.","Privacy never stops you from reporting abuse, neglect or an emergency."],null,{
+  start:q("You’re at a café with Sam. A neighbor stops by and asks you, “What’s wrong with him? What medicine does he take?”",
+   ["Smile and say that’s Sam’s private information","sam","The neighbor says, “Oh, of course.”"],
+   ["Answer the questions so the neighbor understands","fix","Sam looks down and stops talking."]),
+  sam:q("The neighbor turns to Sam and says hello.",
+   ["Let Sam answer for himself","own","Sam tells the neighbor about his new job."],
+   ["Ask Sam if he’d like to introduce himself","introduce","Sam shakes hands and says his name."]),
+  fix:q("You realize you shared private health information. What now?",
+   ["Apologize to Sam and tell your supervisor","report","Your supervisor explains the agency’s privacy steps."],
+   ["Stop sharing and turn the conversation back to Sam","sam","The neighbor turns to Sam and says hello."]),
+  own:end("Sam shared what he wanted to share. His information is his."),
+  introduce:end("Sam led the conversation. You protected his privacy and his voice."),
+  report:end("Telling your supervisor quickly lets the agency fix the mistake the right way.")},
+  mix([["A coworker from another house asks about a person’s diagnosis just to chat. You…",["Don’t share it. They don’t need it to support the person","Tell them everything","Post it in the group chat"],0,"Share only with people who need it, and only as much as they need."],
+   ["Can you post a photo of a person you support on your own social media?",["No, not without their permission and your agency’s approval","Yes, if it’s a nice photo","Yes, if you blur the background"],0,"Photos are personal information. Most agencies don’t allow them on personal accounts."],
+   ["Does privacy stop you from reporting suspected abuse?",["No. Always report abuse, neglect and emergencies","Yes, abuse is private","Only if the person agrees"],0,"Privacy rules never stop a required report."]]),["hipaaMin","nadsp"]);
+
+ course("seizure","Seizure first aid","library",["Jordan"],
+  "Seizures are common for people with some disabilities. Calm, simple first aid keeps the person safe.",
+  ["Stay with the person and stay calm. Time the seizure.","Move hard or sharp things away. Put something soft under their head.","If they are lying down, gently turn them onto their side so their airway stays clear.","Never hold them down, and never put anything in their mouth.","Call 911 if the seizure lasts longer than 5 minutes, another one follows soon after, they have trouble breathing or don’t wake up, they get hurt, or it happens in water. Follow the person’s seizure plan too.","Afterward, help them rest somewhere safe, tell them what happened, and write down the time, how long it lasted and what you saw."],null,{
+  start:q("At the library, Jordan suddenly stiffens, slides from his chair to the floor and starts jerking. You look at the clock: 2:10.",
+   ["Move the chairs away and put your folded coat under his head","side","Jordan is still jerking. He is lying on his back."],
+   ["Hold his arms still so he doesn’t get hurt","fix","Jordan’s arm hits yours hard. Holding him isn’t safe."]),
+  side:q("You gently turn Jordan onto his side. It’s now 2:13.",
+   ["Keep timing and stay with him","ends","At 2:14 the jerking stops. Jordan is sleepy."],
+   ["Check his seizure plan for when to call 911","plan","His plan says to call 911 at 5 minutes. You keep watching."]),
+  fix:q("Holding him isn’t working. What now?",
+   ["Let go, clear the space and protect his head","side","Jordan is still jerking. You note the time."],
+   ["Ask someone to call 911 while you clear the space","help","A librarian calls 911. You protect Jordan’s head."]),
+  ends:end("Jordan rests on his side. You tell him what happened and write down the time, how long it lasted and what you saw."),
+  plan:end("The seizure stopped before 5 minutes. You followed his plan, kept him safe and reported it."),
+  help:end("Calling for help is never wrong when you’re unsure. Afterward, you report what you saw.")},
+  mix([["What should you never do during a seizure?",["Put something in the person’s mouth","Time the seizure","Move hard things away"],0,"Never put anything in their mouth, and never hold them down."],
+   ["When should you call 911?",["If it lasts longer than 5 minutes","Only if the person asks","Never, seizures always stop"],0,"Also call if another seizure follows soon after, breathing is hard, they get hurt or it happens in water. Follow the person’s seizure plan."],
+   ["Why turn the person onto their side?",["To help keep their airway clear","To stop the seizure","So they fall asleep"],0,"Lying on the side helps keep the airway clear."]]),["cdcSeizure"]);
+
+ course("emergency-prep","Emergency preparedness","home",["Lee"],
+  "Storms, fires and power outages happen. A plan made ahead of time keeps everyone safer.",
+  ["Know the home or program’s emergency plan: exits, the meeting place, and who needs what help to get out.","Practice drills with the people you support so the plan feels familiar.","Keep a kit ready: water, food, a flashlight, extra medicine, copies of key papers, chargers and backup power for devices.","Plan for each person’s needs: wheelchairs and other mobility aids, communication devices, sensory needs and comfort items.","In a fire, get everyone out, then call 911 from outside. Never go back in.","Keep important phone numbers on paper too, in case phones stop working."],null,{
+  start:q("A winter storm knocks out the power at Lee’s home. Lee uses a power wheelchair. Its battery is at 30 percent.",
+   ["Open the emergency kit and check the plan","kit","You find flashlights, water and a list of phone numbers."],
+   ["Wait and hope the power comes back soon","fix","Two hours later, the battery is at 15 percent and the house is getting cold."]),
+  kit:q("The plan says what to do if the power is out for more than a few hours.",
+   ["Ask Lee if he’d like to switch to his manual chair to save the battery","manual","Lee moves to his manual chair. His power chair battery is saved."],
+   ["Call your supervisor to follow the plan for a warm place with power","site","Your supervisor sets up an accessible ride."]),
+  fix:q("It’s getting cold and the battery is low. What now?",
+   ["Open the emergency kit and follow the plan","kit","You find flashlights, water and a list of phone numbers."],
+   ["Call your supervisor and explain what’s happening","call","Your supervisor sends help and walks you through the plan."]),
+  manual:end("Lee chose how to save his battery. Planning ahead gave him options."),
+  site:end("Following the plan got Lee somewhere warm, with power for his chair."),
+  call:end("Calling for help was right. Next time, open the plan as soon as the power goes out.")},
+  mix([["What belongs in an emergency kit?",["Extra medicine, water, a flashlight and backup power for devices","Only snacks","Nothing, because responders bring supplies"],0,"Plan for medicine, supplies and power for assistive devices."],
+   ["There is a fire. What do you do?",["Get everyone out, then call 911 from outside","Go back in for belongings","Hide in a closet"],0,"Get out, stay out and call 911."],
+   ["Why practice drills with the people you support?",["So the plan feels familiar and less scary","Because it’s a rule with no purpose","It isn’t needed"],0,"Practice helps people know what to do and stay calmer in a real emergency."]]),["readyDis"]);
+
+ course("deescalation","De-escalation without restraint","checkout",["Alex"],
+  "When someone is upset, your calm words and actions can help them feel safe again. Restraint is never the plan.",
+  ["Watch for early signs of stress: pacing, a louder voice, covering ears, saying the same thing again and again.","Stay calm. Use a quiet voice, few words and a relaxed body. Give extra space.","Find out what the person needs: a break, a quieter place, a favorite item, or help with something that isn’t working.","Offer choices instead of commands, and reduce triggers like noise or crowds when you can.","Follow the person’s behavior support plan. Restraint is allowed only in an emergency, using only methods from your agency’s approved training, and never as punishment or for convenience. In Massachusetts, see 115 CMR 5.11.","Afterward, help the person recover and write down what happened and what helped."],null,{
+  start:q("At the store, the self-checkout keeps beeping “Unexpected item.” Alex starts pacing, his voice gets louder and he hits the scanner.",
+   ["Step back, lower your voice and say, “That machine is annoying. Want a break?”","break","Alex stops hitting the scanner but is still pacing."],
+   ["Grab his arm and tell him to stop now","fix","Alex pulls away and shouts. People stare."]),
+  break:q("Alex is still upset, but he is listening.",
+   ["Offer two choices: the cashier lane or a short walk outside first","choice","Alex picks the cashier lane. His shoulders drop."],
+   ["Ask a store worker to fix the machine while Alex takes a breath","worker","The worker clears the error. Alex finishes paying."]),
+  fix:q("Alex is more upset. What now?",
+   ["Let go, give him space and speak quietly","break","Alex stops shouting but is still pacing."],
+   ["Leave the cart and walk outside together","outside","Outside, Alex sits on a bench and breathes."]),
+  choice:end("Choices gave Alex back some control. No restraint was needed."),
+  worker:end("Fixing the real problem, the machine, ended the stress."),
+  outside:end("Leaving a stressful place can help. Later, write down what happened and what helped.")},
+  mix([["When is restraint allowed?",["Only in an emergency, using your agency’s approved methods","Whenever someone won’t follow directions","As a consequence for behavior"],0,"Restraint is an emergency, last-resort safety step. Never punishment or convenience."],
+   ["Which helps calm a situation?",["A quiet voice, few words and extra space","Standing close and talking fast","Arguing about who is right"],0,"Calm body language and space help people feel safe."],
+   ["Which is an early sign that someone is getting upset?",["Pacing and a louder voice","Smiling and chatting","Eating lunch"],0,"Notice early signs so you can help before it grows."]]),["ma511"]);
+
+ course("relationships","Supporting relationships and sexuality","park",["Taylor"],
+  "People with IDD have the same right as anyone to friends, dating, love and sexuality. Your job is to support their choices and their safety.",
+  ["Friendships, dating and sexuality are human rights for people with IDD too.","Support the person’s choices about who they spend time with. Your own values are not the rule.","Support privacy: knock, close doors, and plan private time when the person wants it, following their plan.","Support learning about consent, healthy relationships, bodies and safety, using the person’s plan and your agency’s policies.","Watch for warning signs of exploitation or abuse, such as someone controlling the person’s money or cutting them off from friends, and report concerns.","Guardianship can affect some decisions. Check the person’s plan and ask your supervisor."],null,{
+  start:q("Taylor tells you she has a boyfriend and wants to go to the movies with him on Saturday. A coworker says, “She shouldn’t be dating.”",
+   ["Tell Taylor that sounds fun and ask how you can help her plan","plan","Taylor smiles and asks about bus times."],
+   ["Agree with the coworker and change the subject","fix","Taylor stops talking and goes to her room."]),
+  plan:q("Taylor asks what kind of help she will need on Saturday.",
+   ["Ask Taylor what support she wants, and plan for her privacy","privacy","Taylor wants a ride there and to text you when it’s over."],
+   ["Make a safety plan together: how she gets home and who she can call","safety","Taylor puts the house phone number in her phone."]),
+  fix:q("You realize you didn’t respect Taylor’s choice. What now?",
+   ["Knock, apologize and ask about her plans","plan","Taylor tells you about her boyfriend and the movie."],
+   ["Talk with your supervisor about how to support relationships","supervisor","Your supervisor reviews Taylor’s plan and the agency’s policy with you."]),
+  privacy:end("Taylor got the support she chose and had a private date."),
+  safety:end("Taylor made her own plan and knows how to get help if she needs it."),
+  supervisor:end("Knowing the plan and the policy helps you support Taylor’s choices with confidence.")},
+  mix([["Do people with IDD have the right to date?",["Yes, like anyone else","Only with staff in the room","No"],0,"The Arc and AAIDD say people with IDD have the right to make choices about relationships and sexual expression."],
+   ["A person you support wants private time with their partner. You…",["Support their privacy, following their plan and agency policy","Stay in the room the whole time","Tell their family to stop it"],0,"Privacy is part of dignity. Follow the plan and policy."],
+   ["Which could be a sign of exploitation?",["A partner who takes the person’s money and keeps them from friends","A partner who calls to say goodnight","Going to the movies together"],0,"Control and isolation are warning signs. Report your concerns."]]),["arcSex"]);
+
+ course("culture","Cultural humility","kitchen",["Morgan"],
+  "Every person brings their own culture, faith, language and family traditions. Cultural humility means you keep asking and learning instead of assuming.",
+  ["Cultural humility is lifelong: stay curious and learn from each person and family.","Notice your own beliefs and habits, and don’t treat them as the rule for everyone.","Ask about and respect each person’s language, food, faith, holidays, name, hair and skin care, and who they want for personal care.","Offer a trained interpreter or translated materials when the person or family prefers another language. Avoid using children as interpreters.","If you make a mistake, apologize, learn and do better."],null,{
+  start:q("It’s Friday pizza night at Morgan’s house. Morgan says she is fasting until sunset for a religious holiday and asks to eat later.",
+   ["Thank her for telling you and ask what she would like for her evening meal","ask","Morgan names a few foods and the time her fast ends."],
+   ["Tell her pizza night is the house routine","fix","Morgan looks hurt and goes quiet."]),
+  ask:q("Morgan’s mother offers to bring a dish for the holiday meal.",
+   ["Welcome the idea and check Morgan’s dining plan and the agency’s food policy","family","Morgan’s mom brings the dish. Morgan shares it with the house."],
+   ["Ask Morgan how she would like to celebrate at home","celebrate","Morgan asks for quiet time to pray, then a meal together."]),
+  fix:q("You notice you put the routine ahead of Morgan’s faith. What now?",
+   ["Apologize and ask how you can support her holiday","ask","Morgan tells you about the holiday and when her fast ends."],
+   ["Talk with your supervisor about adding her holidays to her plan","plan","Your supervisor adds Morgan’s holidays and food needs to her plan."]),
+  family:end("Morgan’s family and culture are part of her support."),
+  celebrate:end("Morgan led the way. Asking, not assuming, is cultural humility."),
+  plan:end("Writing it into her plan means every staff member can support her traditions.")},
+  mix([["What is cultural humility?",["Staying curious and learning from each person, all your working life","Knowing everything about every culture","Treating everyone exactly the way you want to be treated"],0,"Cultural humility is a lifelong process of self-reflection and learning."],
+   ["A family prefers Portuguese. Who should interpret at a medical meeting?",["A trained interpreter","Their 10-year-old child","Whoever is nearby"],0,"Use trained interpreters. Avoid using children as interpreters."],
+   ["You make a mistake about someone’s culture. You…",["Apologize, learn and do better","Pretend it didn’t happen","Argue that you meant well"],0,"Owning mistakes builds trust."]]),["tchHumility","clas"]);
 
  const api={sources,states,courses};
  if(typeof module!=="undefined")module.exports=api;
