@@ -7,10 +7,22 @@
  // Authored recordings only: no arbitrary text synthesis or remote TTS.
  const clips=typeof module!=="undefined"?Object.assign(Object.create(null),...Array.from({length:8},(_,i)=>require("./dialogue-clips-"+i+".js")),...Array.from({length:4},(_,i)=>require("./dialogue-extra-"+i+".js"))):globalThis.practiceDialogueClips||Object.create(null);
  /** Exact allowlist lookup. Private messages never enter playback. */
+ // In the browser, clip files load on demand (src/loader.js); the small index says which file holds a line.
+ const index=typeof module!=="undefined"?null:globalThis.practiceDialogueIndex;
  function lookup(text,settings={}){
    if(settings.authored!==true||typeof settings.character!=="string"||typeof text!=="string")return null;
    const key=settings.character+"\u001f"+text;
-   return Object.hasOwn(clips,key)?"data:audio/mpeg;base64,"+clips[key]:null;
+   const loaded=globalThis.practiceDialogueClips||clips;
+   if(Object.hasOwn(loaded,key))return "data:audio/mpeg;base64,"+loaded[key];
+   if(index&&Object.hasOwn(index.index,key))return "lazy:"+index.index[key];
+   return null;
+ }
+ /** Load the file that holds a line, then return its playable source. */
+ function ready(text,settings={}){
+   const src=lookup(text,settings);
+   if(!src||!src.startsWith("lazy:"))return Promise.resolve(src);
+   const file=index.files[Number(src.slice(5))];
+   return globalThis.practiceLoader.loadScript(file).then(()=>{ const again=lookup(text,settings); return again&&!again.startsWith("lazy:")?again:null; });
  }
  /**
   * Create generation-owned media playback. Start signals come from onplaying, not a request.
@@ -26,6 +38,13 @@
    }
    function play(text,settings={},rate=1){
      const src=lookup(text,settings);if(!src)return false;
+     if(src.startsWith("lazy:")){
+       stop();const waiting=generation;
+       events.loading?.();
+       ready(text,settings).then(found=>{ if(waiting!==generation)return; if(found)play(text,settings,rate);else events.error?.("Recorded dialogue is unavailable."); })
+         .catch(()=>{ if(waiting===generation)events.error?.("Recorded dialogue could not load. Check your connection and try again."); });
+       return true;
+     }
      stop();const owner=generation;
      let media;
      function owns(){return owner===generation&&active===media;}
@@ -48,6 +67,6 @@
    }
    return {play,stop,isActive:()=>!!active};
  }
- const api={lookup,player,count:()=>Object.keys(clips).length,keys:()=>Object.keys(clips)};
+ const api={lookup,ready,player,count:()=>index?Object.keys(index.index).length:Object.keys(clips).length,keys:()=>index?Object.keys(index.index):Object.keys(clips)};
  if(typeof module!=="undefined")module.exports=api;else globalThis.dialogueBank=api;
 })();

@@ -5,10 +5,10 @@ test("all opening dialogue clips decode without browser speech synthesis",async(
  await page.goto(url);
  const decoded=await page.evaluate(async()=>{
   const entries=[...lifeSim.events,...contextPlay.events];
-  return Promise.all(entries.map(e=>new Promise((resolve,reject)=>{
-   const audio=new Audio(dialogueBank.lookup(e.prompt,{authored:true,character:e.name}));
+  return Promise.all(entries.map(e=>{
+   return dialogueBank.ready(e.prompt,{authored:true,character:e.name}).then(src=>new Promise((resolve,reject)=>{const audio=new Audio(src);
    audio.onloadedmetadata=()=>resolve(audio.duration);audio.onerror=()=>reject(Error("Cannot decode "+e.id));audio.load();
-  })));
+  }));}));
  });
  expect(decoded).toHaveLength(18);expect(decoded.every(n=>Number.isFinite(n)&&n>.5)).toBe(true);
 });
@@ -22,7 +22,7 @@ test("character speaks through bundled media with no device voice and private dr
  await page.getByRole("button",{name:"Write a reply"}).click();await page.getByLabel("Your reply").fill("private draft");
  await page.getByRole("button",{name:/^Hear .+ speak$/}).click();
  await expect(page.locator(".avatar-stage-art .character-illustration")).toHaveAttribute("data-speaking","true");
- expect(await page.evaluate(()=>window.playedDialogue.length)).toBe(1);
+ await expect.poll(()=>page.evaluate(()=>window.playedDialogue.length)).toBe(1);
  await page.getByRole("button",{name:/Audio settings/}).click();
  await page.getByRole("button",{name:/Read my draft/}).click();
  expect(await page.evaluate(()=>window.playedDialogue.length)).toBe(1);

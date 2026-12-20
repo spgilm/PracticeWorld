@@ -109,7 +109,7 @@ const ctl=controller(window.speechSynthesis,window.SpeechSynthesisUtterance,noti
 // Authored narration always permits the device system voice; private text remains local-only.
 ctl.setSystemVoice(true);
 const recorded=recordedVoiceKit.player(src=>new Audio(src),notify);
-const bank=dialogueBank.player(src=>new Audio(src),{start(name){globalThis.characterSpeechState?.(name);notify("Recorded character voice playing.");},stop(){globalThis.characterSpeechState?.(null);},complete(){globalThis.characterSpeechState?.(null);notify("");},error:notify});
+const bank=dialogueBank.player(src=>new Audio(src),{loading(){notify("Loading voice…");},start(name){globalThis.characterSpeechState?.(name);notify("Recorded character voice playing.");},stop(){globalThis.characterSpeechState?.(null);},complete(){globalThis.characterSpeechState?.(null);notify("");},error:notify});
 const preferRecordings=document.getElementById("audio-recordings");
 /** Whether the platform currently reports an eligible local English speech voice. */
 function hasLocalSpeech(){try{return !!window.SpeechSynthesisUtterance&&voiceList(window.speechSynthesis?.getVoices()||[]).length>0;}catch{return false;}}

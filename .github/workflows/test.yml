@@ -57,5 +57,5 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node scripts/build.js
+      - run: RENDER_GIT_COMMIT=${{ github.sha }} node scripts/build.js
       - run: node scripts/observe-deployment.js

@@ -12,7 +12,10 @@ test("all runtime JavaScript is loaded exactly once, with shell startup last", (
   const loaded = scripts();
   const actual = fs.readdirSync(path.join(root, "src")).filter(p => p.endsWith(".js")).map(p => "src/" + p);
   assert.equal(new Set(loaded).size, loaded.length);
-  assert.deepEqual([...loaded].sort(), actual.sort());
+  // Heavy files load on demand (src/loader.js) and are listed there instead of in index.html.
+  const lazy = Object.values(require("../src/loader.js").lazy).flat();
+  assert.equal(lazy.filter(file => loaded.includes(file)).length, 0, "lazy files must not also be in index.html");
+  assert.deepEqual([...loaded, ...lazy].sort(), actual.sort());
   assert.equal(loaded.at(-1), "src/app.js");
   for (const dep of ["ui-utils", "adventures", "town-leisure", "personal-world", "activities", "audio"]) {
     assert.ok(loaded.indexOf("src/" + dep + ".js") < loaded.indexOf("src/app.js"));

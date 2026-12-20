@@ -9,7 +9,7 @@ test("explicit recorded dialogue bypasses an enumerated but silent local voice",
  });
  await page.goto(url);await page.getByRole("button",{name:"Life practice · workplace"}).click();
  await page.getByRole("button",{name:"Play recorded dialogue",exact:true}).click();
- expect(await page.evaluate(()=>window.recordedRequests.length)).toBe(1);
+ await expect.poll(()=>page.evaluate(()=>window.recordedRequests.length)).toBe(1);
  expect(await page.evaluate(()=>window.synthesisRequests.length)).toBe(0);
  await expect(page.locator(".avatar-stage-art .character-illustration")).toHaveAttribute("data-speaking","true");
  await page.getByRole("button",{name:"Stop audio"}).click();

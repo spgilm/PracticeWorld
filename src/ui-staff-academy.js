@@ -19,6 +19,11 @@ function academyMarkComplete(id){
  * @returns {void} Mounts a native dialog owned by dayWorkspace.open.
  */
 function openStaffAcademy() {
+  // Translations load on demand; English needs nothing extra.
+  if(!practiceLanguage.ready()) {
+    practiceLanguage.prepare().then(openStaffAcademy).catch(()=>{ practiceLanguage.set("en"); openStaffAcademy(); announce?.("The translation could not load, so the academy opened in English."); });
+    return;
+  }
   const data=staffAcademy, E=globalThis.practiceEngine;
   const dialog=dayWorkspace.open(staffT("Staff academy"));
   dialog.classList.add("lessons","staff-academy");

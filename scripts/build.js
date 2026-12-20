@@ -39,8 +39,12 @@ const assets = [
 ];
 
 // Hash the same Buffer written to disk, one asset at a time to bound memory.
+// Render sets RENDER_GIT_COMMIT during its build. With a commit, heavy files load from jsDelivr for that exact commit.
+const commit = /^[0-9a-f]{40}$/.test(process.env.RENDER_GIT_COMMIT || "") ? process.env.RENDER_GIT_COMMIT : null;
 const manifest = assets.map(asset => {
-  const bytes = fs.readFileSync(path.join(root, asset));
+  const bytes = asset === "src/build-info.js"
+    ? Buffer.from("globalThis.practiceBuild={commit:" + JSON.stringify(commit) + "};\n")
+    : fs.readFileSync(path.join(root, asset));
   fs.mkdirSync(path.dirname(path.join(out, asset)), { recursive: true });
   fs.writeFileSync(path.join(out, asset), bytes);
   return { path: asset, sha256: crypto.createHash("sha256").update(bytes).digest("hex") };

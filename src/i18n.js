@@ -19,7 +19,11 @@ const practiceLanguage = (() => {
     } catch { /* default English */ }
   }
   const column = code => ({ es: 0, pt: 1, ht: 2 })[code];
+  let rowCount = -1;
   function table() {
+    // Translation files load on demand (src/loader.js), so rebuild when more rows arrive.
+    const rows = globalThis.staffLanguageRows || [];
+    if (rows.length !== rowCount) { words = null; rowCount = rows.length; }
     if (!words) {
       words = new Map();
       for (const row of globalThis.staffLanguageRows || []) {
@@ -68,7 +72,14 @@ const practiceLanguage = (() => {
     }
     return audio.readText(list.join(" "));
   }
-  return { LANGS, KEY, current: () => lang, set, t, has, locale, read, speechLang: () => info()[2], htmlLang: () => info()[2].slice(0, 2), rows: () => table() };
+  /** True when the translation files are loaded (always true for English). */
+  const ready = () => lang === "en" || (globalThis.staffLanguageRows || []).length > 0;
+  /** Load the translation files when a non-English language is chosen. */
+  function prepare() {
+    if (ready() || !globalThis.practiceLoader) return Promise.resolve();
+    return globalThis.practiceLoader.loadAll(globalThis.practiceLoader.lazy.staffLanguage);
+  }
+  return { LANGS, KEY, ready, prepare, current: () => lang, set, t, has, locale, read, speechLang: () => info()[2], htmlLang: () => info()[2].slice(0, 2), rows: () => table() };
 })();
 /** Short global helper for staff screens. */
 function staffT(text, vars) { return practiceLanguage.t(text, vars); }
