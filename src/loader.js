@@ -10,6 +10,8 @@ const practiceLoader=(()=>{
   qr:["src/qrcode-vendor.js"],
   // The Staff academy: courses, shifts, notes, glossary and records. Most visits never open it (item 95).
   academy:["src/refresher.js","src/academy-link.js","src/staff-academy.js","src/states/index.js","src/doc-coach.js","src/shift-sim.js","src/practice-record.js","src/course-scenes.js","src/glossary.js","src/ui-glossary.js","src/team-dashboard.js","src/ui-team-dashboard.js","src/ui-staff-academy.js","src/ui-staff-tools.js"],
+  // Where each story line starts in its recording (item 93). Made by scripts/story-voices.js.
+  storyVoice:["src/story-voice-index.js"],
   // Sync loads only once someone is signed in (item 82).
   sync:["src/sync.js"]
  };

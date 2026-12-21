@@ -136,7 +136,7 @@ function accessibleText(node,isVisible=visible){
  return clean(node.getAttribute("aria-label")||plain(node,isVisible));
 }
 function targetFor(node){if(!(node instanceof Element))return null;return node.closest("button,a,input,textarea,select")||node.closest(selector);}
-function say(value,settings={},remember=true){recorded.stop();bank.stop();const t=clean(value);if(!t)return false;notify("");if(remember)last={text:t,settings};if(shouldRecord(t,settings))return playDialogueRecording(t,settings);return ctl.speak(t,settings);}
+function say(value,settings={},remember=true){recorded.stop();bank.stop();globalThis.storyVoice?.stop();const t=clean(value);if(!t)return false;notify("");if(remember)last={text:t,settings};if(shouldRecord(t,settings))return playDialogueRecording(t,settings);return ctl.speak(t,settings);}
 function screenLines(){
  // Reuse ancestor visibility within this traversal, including hidden/ARIA-hidden exclusions.
  const readVisible=practiceUI.visibilitySnapshot(n=>n.parentElement,n=>{
@@ -158,7 +158,7 @@ function readAuthored(value,settings={}){return say(value,{...settings,authored:
 function readDialogue(){const d=dialogue(),settings={authored:true,character:d.character,tone:d.tone};readAuthored(shouldRecord(clean(d.line),settings)?d.line:d.text,settings);}
 function readFocus(){const h=document.getElementById("screen-title");if(auto.checked&&h&&!/paused/i.test(h.textContent)){const d=dialogue();lastAutomatic=clean(d.text);const settings={authored:true,character:d.character,tone:d.tone};readAuthored(shouldRecord(clean(d.line),settings)?d.line:d.text,settings);}}
 function readStatus(t){const value=clean(t);if(!value)return;if((auto.checked||focusAudio.checked||scanAudio.checked)&&!lastAutomatic.includes(value))say(value);}
-function stop(){bank.stop();recorded.stop();ctl.stop();last=null;lastAutomatic="";scanTarget?.classList.remove("audio-scan-target");scanTarget=null;}
+function stop(){bank.stop();recorded.stop();globalThis.storyVoice?.stop();ctl.stop();last=null;lastAutomatic="";scanTarget?.classList.remove("audio-scan-target");scanTarget=null;}
 function refreshVoices(){let voices=[];try{voices=voiceList(window.speechSynthesis?.getVoices()||[]);}catch{}const selected=voiceSelect.value;voiceSelect.replaceChildren(new Option("Automatic local voice",""));for(const v of voices){if(typeof v.voiceURI==="string"&&v.voiceURI)voiceSelect.add(new Option(v.name||v.lang,v.voiceURI));}if([...voiceSelect.options].some(o=>o.value===selected))voiceSelect.value=selected;else ctl.setVoice("");document.getElementById("audio-availability").textContent=voices.length?voiceStatus(voices):"Game narration uses the system voice. Private messages still need a local English voice.";return voices;}
 function scanControls(){const primary=[...document.querySelectorAll("nav button:not([data-secondary-scan]),#screen button:not([data-secondary-scan]),#screen input,#screen textarea,#screen select,#screen summary")];const secondary=[...document.querySelectorAll("nav button[data-secondary-scan],#screen button[data-secondary-scan],#shared-aac button,#shared-aac input,#play-preferences button,#play-preferences input")];return [...primary,...secondary].filter(n=>visible(n)&&!n.disabled&&n.tabIndex!==-1);}
 function nextControl(){const list=scanControls(),i=list.indexOf(scanTarget);scanTarget?.classList.remove("audio-scan-target");scanTarget=list.length?list[(i+1)%list.length]:null;if(scanTarget){scanTarget.classList.add("audio-scan-target");say(accessibleText(scanTarget));}else say("No available control.");}

@@ -77,3 +77,8 @@ footer.page-foot{border-top:1px solid var(--line);padding:1.5rem clamp(1rem,4vw,
 @media (prefers-reduced-motion:no-preference){
   .button{transition:background-color .15s,color .15s}
 }
+
+.tour{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:.9rem;border:1px solid var(--line);background:#142b50}
+.transcript summary{cursor:pointer;font-weight:700;padding:.5rem 0}
+.transcript li{margin:.35rem 0}
+.stop .note{color:var(--ink-soft);font-size:.92rem}

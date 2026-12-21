@@ -1,0 +1,50 @@
+# Accessibility report · December 21, 2026
+
+This is a self-check against WCAG 2.2 levels A and AA. **It is not a claim of conformance.** Nobody outside the project has audited the app, and people with IDD, switch users and screen reader users have not tested it yet. That testing matters more than anything below.
+
+## How it was checked
+
+| Check | What it covers | Where |
+|---|---|---|
+| axe on every screen | All A and AA rules axe can test, on every page, game tile, tool and dialog the app can open by itself, at phone size. The app supplies the list, so new screens are added without editing the test. | `browser-tests/axe-all.spec.js`, `browser-tests/routes.js` |
+| Contrast in the high-contrast theme | axe's contrast rule on the same screens | same file |
+| Color math | High-contrast text at least 7 to 1. Standard text at least 4.5 to 1 on every tile color. Scan colors stay apart with three kinds of color blindness. | `tests/contrast.test.js` |
+| Text spacing and overflow | No button text leaves its box on a phone, with spacing wider than WCAG asks for | `browser-tests/layout-sweep.spec.js` |
+| Keyboard, focus, switches, dwell | Focus moves and returns, shortcuts, one-switch and two-switch scanning, dwell | `browser-tests/access-phase10.spec.js` and the feature tests |
+| Plain language | Player text averages 12 words a sentence or fewer, and none is over 20 | `tests/plain-language.test.js` |
+| Pictures of key screens | 46 pictures in the standard, dark and high-contrast themes | `browser-tests/screens/` |
+
+The first full sweep opened 91 screens and found one serious problem: the talk board used a grid role without rows. It is fixed. The screen pictures then showed three things axe can't see, also fixed: dialogs stayed light in the dark theme, the Staff academy opened scrolled past its language and state choices, and some words broke in the middle on the talk board.
+
+## Results by guideline
+
+**Tested** means an automated test covers it. **Reviewed** means the code or screens were read for it and no automated test proves it. **Needs people** means only real use can answer it.
+
+| Guideline | Result | Notes |
+|---|---|---|
+| 1.1 Text alternatives | Tested, needs people | Pictures have names or are marked decorative. Whether the wording helps is for users to say. |
+| 1.2 Time-based media | Reviewed | The tour video has no sound and has a full transcript. Recorded voices match the words on screen. How-to videos that a user adds are their own. |
+| 1.3 Adaptable | Tested | Headings, labels, lists and groups. No locked screen orientation. The email box has autocomplete. |
+| 1.4 Distinguishable | Tested | Contrast, reflow at 320 pixels on the main screens, text spacing. Larger text is a setting as well as a browser zoom. Sound never starts by itself. |
+| 2.1 Keyboard | Tested | Every action is a native button or field. Single-key shortcuts can be turned off and wait while someone types (2.1.4). |
+| 2.2 Enough time | Reviewed | Nothing has a time limit. One-switch scanning speed is adjustable and rests after three passes. Moving scenery stops with Reduce motion, Quiet space or the device setting. |
+| 2.3 Seizures | Reviewed | Nothing is designed to flash. This was not measured with a flash analysis tool. |
+| 2.4 Navigable | Tested, partly | Skip link, titles, focus order and visible focus. **Focus not obscured (2.4.11) is not tested**: the sticker card, the tour box and the avatar mirror can sit over the page on small screens. |
+| 2.5 Input modalities | Tested | Target size by axe. No dragging or multi-finger gestures are needed. The setup lock uses press and hold, which also works from the keyboard. |
+| 3.1 Readable | Tested | Page language, and the language of translated staff text. |
+| 3.2 Predictable | Reviewed | The same header, navigation and Help, Talk and Calm buttons everywhere. |
+| 3.3 Input assistance | Reviewed | Labels, plain error messages and a chance to check before deleting. Sign-in uses an email link, so there is no password to remember. |
+| 4.1 Compatible | Tested | Names, roles and values by axe. Changes are announced with status messages. |
+
+## Known gaps
+
+- No testing with JAWS, NVDA, VoiceOver, TalkBack, a real switch or an eye-gaze device. The scanning and dwell tests use keys and a mouse.
+- Switch scanning passes over text boxes. Typing needs a keyboard, a supporter or the device's own on-screen keyboard.
+- Dwell uses the pointer, so it needs an eye-gaze or head-mouse device that moves the system pointer.
+- Rows for scanning come from where controls sit on the screen, not from a hand-made order.
+- Spanish, Portuguese and Haitian Creole staff text has not been reviewed by fluent speakers.
+- axe can't judge many of the WCAG criteria. A passing sweep means "no known automatic failures", nothing more.
+
+## Keeping it up
+
+Every push to main runs these tests. Run the Screenshots workflow after a change to the look, and compare the pictures. If you add a screen that opens from a function, add its name to `EXTRA` in `browser-tests/routes.js`.

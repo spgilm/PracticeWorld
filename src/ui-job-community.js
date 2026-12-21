@@ -109,7 +109,11 @@ function openSkillsPractice(storyId) {
     const shown=globalThis.readingLevel?readingLevel.nodeText(node,readingLevel.current()):node.text;
     page.append(el("p",shown,node.end?"lesson-outcome":"lesson-prompt"));
     const audio=el("div",undefined,"day-actions");
-    audio.append(button("Read aloud",()=>{ const prompt=page.querySelector(".lesson-prompt,.lesson-outcome"); if(last) practiceAudio.readText([last.feedback,shown].join(" ")); else readWithHighlight(prompt,shown); }),
+    audio.append(button("Read aloud",()=>readWithHighlight(page.querySelector(".lesson-prompt,.lesson-outcome"),shown,async()=>{
+        // The recorded voice when this story has one, otherwise the device's voice.
+        const lines=last?[last.feedback,shown]:[shown];
+        if(!(await storyVoice.read(story.id,lines))) practiceAudio.readText(lines.join(" "));
+      })),
       button("Stop reading",stopSpeech));
     page.append(audio);
     if(!node.end) {

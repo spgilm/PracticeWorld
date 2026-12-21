@@ -22,7 +22,7 @@ function staticFiles(dir) {
   return fs.readdirSync(full, { withFileTypes: true })
     .sort((a, b) => a.name < b.name ? -1 : a.name > b.name ? 1 : 0)
     .flatMap(entry => entry.isDirectory() ? staticFiles(dir + "/" + entry.name)
-      : /\.(svg|png|webp|md|woff2|jpg)$/.test(entry.name) ? [dir + "/" + entry.name] : []);
+      : /\.(svg|png|webp|md|woff2|jpg|mp3|mp4)$/.test(entry.name) ? [dir + "/" + entry.name] : []);
 }
 
 // Keep the historical deterministic manifest order; static pictures follow the scripts.
@@ -43,7 +43,10 @@ const assets = [
   ...staticFiles("screenshots"),
   // The free photo pack and its credits (item 85). Pages load photos from the CDN first; these are the fallback.
   ...(fs.existsSync(path.join(root, "media/photos/credits.json")) ? ["media/photos/credits.json"] : []),
-  ...staticFiles("media/photos")
+  ...staticFiles("media/photos"),
+  // Story narration and the tour video (item 93).
+  ...staticFiles("media/voices"),
+  ...staticFiles("media/video")
 ];
 
 // Hash the same Buffer written to disk, one asset at a time to bound memory.
