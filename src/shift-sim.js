@@ -1,4 +1,4 @@
-/** Practice shift: one evening in a home for three people, from handoff to the end-of-shift note.
+/** Five practice shifts. The original evening shift remains the default for existing callers.
  * Pure data and scoring. Choices and notes are never stored; only a score summary is saved by the UI. */
 const shiftSim=(()=>{
  "use strict";
@@ -47,18 +47,110 @@ const shiftSim=(()=>{
   facts:["7:15 PM: Rosa slipped on the wet bathroom floor.","She had a small cut on her left elbow.","She said, “I’m okay.”","You cleaned the cut and put on a bandage.","You told your supervisor at 7:25 PM and wrote an incident report."]
  };
 
+ const shifts=[
+  {id:"evening",title:"Evening at home",endTime:"10:45 PM",steps,note},
+  {id:"overnight",title:"Overnight",endTime:"6:45 AM",steps:[
+   {id:"quiet",time:"11:30 PM",setting:"home",cast:["Rosa"],title:"A quiet check",
+    text:"Rosa's door is closed. Her plan calls for a quiet visual check now. The log has an empty row.",
+    choices:[
+     {"label":"Follow her plan and record what you observe now","good":true,"feedback":"Protect privacy and use the actual check time."},
+     {"label":"Mark asleep because the room is quiet","feedback":"Silence alone cannot confirm sleep."},
+     {"label":"Fill in the rest of the night now","feedback":"Future checks have not happened yet."}]},
+   {id:"awake",time:"12:30 AM",setting:"kitchen",cast:["Rosa"],title:"Still awake",
+    text:"Rosa comes to the kitchen and says, “I can't sleep. Can we sit here?”",
+    choices:[
+     {"label":"Ask what would help and offer quiet company","good":true,"feedback":"Listen for discomfort and follow her support plan."},
+     {"label":"Insist she return to bed immediately","feedback":"A routine does not replace listening to Rosa."},
+     {"label":"Discuss her sleep with a housemate","feedback":"Rosa can choose whom to involve."}]},
+   {id:"alarm",time:"2:10 AM",setting:"home",cast:["Rosa"],title:"Smoke alarm",
+    text:"The smoke alarm sounds. Rosa is beside you. The planned exit is clear.",
+    choices:[
+     {"label":"Follow the evacuation plan, call 911 from outside and stay out","good":true,"feedback":"At the meeting point, tell responders if anyone is missing."},
+     {"label":"Look for smoke before leaving","feedback":"Searching delays evacuation. Use the safe exit now."},
+     {"label":"Go back inside for the paper log","feedback":"Stay outside. Tell emergency crews what they need to know."}]}
+  ],note:{prompt:"Document Rosa's night using the facts below.",
+   facts:["12:30 AM — Rosa said, “I can't sleep.”","You sat with her in the kitchen at her request.","2:10 AM — The alarm sounded. You helped Rosa reach the meeting point.","2:12 AM — You called 911 from outside."]}},
+  {id:"day",title:"Day program",endTime:"4:00 PM",steps:[
+   {id:"art",time:"9:15 AM",setting:"library",cast:["Dana"],title:"Joining a group",
+    text:"Dana points to the art group but moves away when music starts.",
+    choices:[
+     {"label":"Offer a quiet table and a choice to join later","good":true,"feedback":"Dana can choose the activity and the setting."},
+     {"label":"Record that Dana dislikes art","feedback":"You saw Dana move away. You do not know why yet."},
+     {"label":"Require a full session before a break","feedback":"Offer a break when needed, without making it a reward."}]},
+   {id:"seizure",time:"11:40 AM",setting:"home",cast:["Jordan"],title:"A first seizure",
+    text:"Jordan is on the floor having a first known seizure. A coworker is beside you.",
+    choices:[
+     {"label":"Have your coworker call 911 now. Stay, time the seizure and protect Jordan from injury","good":true,"feedback":"Clear nearby hazards, cushion the head and gently turn Jordan onto one side with the mouth toward the ground."},
+     {"label":"Hold Jordan's arms still","feedback":"Restraint can cause injury. Clear hazards and have someone call 911 now."},
+     {"label":"Wait for the seizure to stop before calling","feedback":"A first seizure needs immediate emergency help. Call 911 now."}]},
+   {id:"ride",time:"3:15 PM",setting:"office",cast:["Dana"],title:"Late pickup",
+    text:"Dana's ride has not arrived. The center is closing and Dana asks who will stay.",
+    choices:[
+     {"label":"Stay with Dana, explain the delay and follow the backup transport plan","good":true,"feedback":"Confirm the approved pickup and keep Dana informed."},
+     {"label":"Promise a pickup time without checking","feedback":"Share confirmed updates and say when you will check again."},
+     {"label":"Send Dana with an unapproved driver","feedback":"Use the approved backup and confirm the handoff."}]}
+  ],note:{prompt:"Write Dana's pickup note. Keep other participants' information private.",
+   facts:["3:15 PM — Dana's ride was late. She asked, “Who will stay?”","You stayed with Dana and called dispatch.","3:35 PM — You confirmed the approved driver and Dana left in the van."]}},
+  {id:"outing",title:"Community outing",endTime:"1:00 PM",steps:[
+   {id:"route",time:"9:30 AM",setting:"street",cast:["Lee"],title:"Route change",
+    text:"The bus to the park is canceled. Lee uses a wheelchair and wants to see the options.",
+    choices:[
+     {"label":"Check accessible routes with Lee and offer a new plan","good":true,"feedback":"Check the return trip too. Lee may choose to reschedule."},
+     {"label":"Take the first bus without checking the transfer","feedback":"Every part of the trip needs to be accessible."},
+     {"label":"Cancel for everyone without discussion","feedback":"Ask which alternatives the group prefers."}]},
+   {id:"missing",time:"11:05 AM",setting:"park",cast:["Sam"],title:"Separated at the park",
+    text:"At the meeting point Sam is missing. Sam needs continuous support. A colleague is with you.",
+    choices:[
+     {"label":"Start the missing person plan immediately and keep the group supported","good":true,"feedback":"Coordinate roles and urgent calls. Call 911 for immediate danger."},
+     {"label":"Wait until the return bus arrives","feedback":"Waiting delays help. Start the response immediately."},
+     {"label":"Both staff leave the group to search","feedback":"Keep coverage for everyone while activating the plan."}]},
+   {id:"found",time:"11:08 AM",setting:"park",cast:["Sam"],title:"Back together",
+    text:"Your colleague finds Sam near the fountain. Sam says the crowd was loud.",
+    choices:[
+     {"label":"Check on Sam privately and notify everyone involved in the search","good":true,"feedback":"Offer a quieter spot and complete required reports."},
+     {"label":"Demand an apology in front of the group","feedback":"Check safety and listen without blame."},
+     {"label":"Resume the outing without notifying searchers","feedback":"Tell the response team Sam has been found."}]}
+  ],note:{prompt:"Describe the separation and response. Follow separate incident reporting procedures too.",
+   facts:["11:05 AM — Sam was absent at the meeting point. You activated the plan.","11:08 AM — Your colleague found Sam by the fountain.","Sam said, “It was loud.” You notified the search team and offered a quiet bench."]}},
+  {id:"work",title:"Job site",endTime:"12:00 PM",steps:[
+   {id:"stock",time:"9:00 AM",setting:"store",cast:["Pat"],title:"Starting a stock task",
+    text:"Pat is stocking a new aisle and asks which shelf to use.",
+    choices:[
+     {"label":"Ask if Pat wants a shelf map or a demonstration","good":true,"feedback":"Let Pat choose a cue and try the task."},
+     {"label":"Finish the cart for Pat","feedback":"Taking over removes a chance to practice."},
+     {"label":"Repeat the same instruction louder","feedback":"A different format may be clearer than louder speech."}]},
+   {id:"coworker",time:"10:20 AM",setting:"store",cast:["Pat"],title:"A coworker steps in",
+    text:"A coworker moves Pat's boxes and says, “You're too slow.” Pat looks at you.",
+    choices:[
+     {"label":"Check privately what support Pat wants","good":true,"feedback":"Offer to rehearse a response or seek help together."},
+     {"label":"Explain Pat's diagnosis to the coworker","feedback":"Keep personal information private. Address the behavior."},
+     {"label":"Tell Pat to ignore every comment","feedback":"Take the concern seriously and follow workplace reporting procedures."}]},
+   {id:"meeting",time:"10:40 AM",setting:"office",cast:["Pat"],title:"Talking to the supervisor",
+    text:"Pat wants to speak at a meeting and asks you to help prepare.",
+    choices:[
+     {"label":"Practice Pat's wording and agree when to step in","good":true,"feedback":"Pat leads the meeting with support available."},
+     {"label":"Speak for Pat throughout the meeting","feedback":"Pat asked for preparation and wants to speak."},
+     {"label":"Cancel because conflict feels uncomfortable","feedback":"Respect Pat's request to raise the issue."}]}
+  ],note:{prompt:"Record Pat's request and the support provided without guessing motives.",
+   facts:["10:20 AM — A coworker moved Pat's boxes and said, “You're too slow.”","Pat asked to practice speaking to the supervisor.","10:40 AM — You rehearsed together. Pat asked the supervisor for a meeting."]}}
+ ];
+
  /**
   * Score a finished shift.
   * @param {number[]} answers Choice index for each step, in order.
+  * @param {string} [id] Shift identifier.
   * @returns {{right:number,total:number,missed:string[]}}
   */
- function score(answers){
+ function score(answers,id="evening"){
+  const shift=shifts.find(s=>s.id===id);
+  if(!shift) throw new RangeError("Unknown practice shift");
+  const {steps}=shift;
   const list=Array.isArray(answers)?answers:[];
   const missed=steps.filter((step,i)=>!step.choices[list[i]]?.good).map(step=>step.title);
   return {right:steps.length-missed.length,total:steps.length,missed};
  }
 
- const api={people,steps,note,score};
+ const api={people,steps,note,shifts,score};
  if(typeof module!=="undefined")module.exports=api;
  return api;
 })();

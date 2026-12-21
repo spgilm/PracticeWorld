@@ -24,8 +24,14 @@ function staffStrings(){
     for(const n of Object.values(c.scenario.nodes)){ add(n.text); (n.choices||[]).forEach(ch=>{ add(ch.label); add(ch.feedback); }); }
     for(const [p,o,,w] of c.check){ add(p); o.forEach(add); add(w); }
   }
-  for(const st of shift.steps){ add(st.title); add(st.text); st.choices.forEach(ch=>{ add(ch.label); add(ch.feedback); }); }
-  add(shift.note.prompt); shift.note.facts.forEach(add);
+  for(const sim of shift.shifts){
+    add(sim.title);
+    for(const st of sim.steps){
+      add(st.title); add(st.text);
+      st.choices.forEach(ch=>{ add(ch.label); add(ch.feedback); });
+    }
+    add(sim.note.prompt); sim.note.facts.forEach(add);
+  }
   for(const r of coach.rules){ add(r.why); add(r.tip); }
   coach.samples.forEach(add);
   for(const f of ["src/ui-staff-academy.js","src/ui-staff-tools.js","src/practice-record.js","src/doc-coach.js"]){

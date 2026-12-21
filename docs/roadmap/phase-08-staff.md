@@ -87,6 +87,10 @@ Implemented with item 73. Each practice scene includes a recovery path.
 
 ## 75. More practice shifts
 
+Implemented. Staff → Staff academy → Practice shift. Each setting has a separate score summary on this device. Notes and individual choices are not saved. The existing evening record stays in place.
+
+Safety references include [CDC seizure first aid](https://www.cdc.gov/epilepsy/first-aid-for-seizures/index.html) and [USFA home escape planning](https://www.usfa.fema.gov/prevention/home-fires/prepare-for-fire/home-fire-escape-plans/).
+
 - **See:** Pick a shift:
   - **Evening at home** (today's shift)
   - **Overnight:** sleep checks, a fire alarm, a person who can't sleep

@@ -8,6 +8,14 @@ const practiceRecord=(()=>{
   if(!/^\d{4}-\d{2}-\d{2}$/.test(iso||""))return "";
   return new Date(iso+"T12:00:00").toLocaleDateString(locale||"en-US",{month:"short",day:"numeric",year:"numeric"});
  };
+ function shiftSummary(s,t=fill,locale="en-US"){
+  let shift=t("Practice shift: not tried yet.");
+  if(s&&s.runs>0){
+   const last=fmt(s.last,locale);
+   shift=t(s.runs===1?"Practice shift: 1 run, best {best} of {total} good choices.":"Practice shift: {runs} runs, best {best} of {total} good choices.",{runs:s.runs,best:s.best,total:s.total})+(last?" "+t("Last practiced {date}.",{date:last}):"");
+  }
+  return shift;
+ }
  /**
   * Build the record.
   * @param {{courses:{id:string,title:string}[],completed:Iterable<string>,dates?:Object<string,string>,shift?:{runs:number,best:number,total:number,last:string}|null,stateName?:string}} input
@@ -19,18 +27,13 @@ const practiceRecord=(()=>{
   const done=new Set(input.completed||[]), dates=input.dates||{};
   const rows=(input.courses||[]).map(c=>({id:c.id,title:t(c.title),done:done.has(c.id),date:done.has(c.id)?fmt(dates[c.id],locale):""}));
   const count=rows.filter(r=>r.done).length;
-  const s=input.shift;
-  let shift=t("Practice shift: not tried yet.");
-  if(s&&s.runs>0){
-   const last=fmt(s.last,locale);
-   shift=t(s.runs===1?"Practice shift: 1 run, best {best} of {total} good choices.":"Practice shift: {runs} runs, best {best} of {total} good choices.",{runs:s.runs,best:s.best,total:s.total})+(last?" "+t("Last practiced {date}.",{date:last}):"");
-  }
+  const shift=shiftSummary(input.shift,t,locale);
   let summary=t("{count} of {total} courses practiced.",{count,total:rows.length});
   if(input.stateName) summary+=" "+t("State rules: {state}.",{state:t(input.stateName)});
   return {title:t("Staff practice record"),notice:t(notice),rows,shift,summary};
  }
  const today=(now=new Date())=>now.getFullYear()+"-"+String(now.getMonth()+1).padStart(2,"0")+"-"+String(now.getDate()).padStart(2,"0");
- const api={build,notice,today};
+ const api={build,notice,today,shiftSummary};
  if(typeof module!=="undefined")module.exports=api;
  return api;
 })();

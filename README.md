@@ -7,7 +7,7 @@
 ## What can I do?
 - The **Staff academy** has 29 searchable courses. Each includes key points, a branching scene and a quick check. Try [supporting a change in routine](https://practiceworld.onrender.com/#go=course:autism) or [correcting a visit record](https://practiceworld.onrender.com/#go=course:evv).
 - Choose a state to view sources for reporting, incidents and medication support. The academy covers Connecticut, Maine, Massachusetts, New Hampshire, New Jersey, New York, Pennsylvania, Rhode Island and Vermont.
-- Use the **Note coach** to spot judgmental wording, try a **Practice shift** or print a **practice record**. These activities do not provide certification.
+- Use the **Note coach** to spot judgmental wording, choose a **Practice shift** (evening at home, overnight, day program, community outing or job site) or print a **practice record**. These activities do not provide certification.
 - Staff can search and learn in English, Spanish, Portuguese or Haitian Creole. Translations need native-speaker review. GitHub Actions checks the numbers and citations against the English text. Player activities stay in English.
 - Practice **work and community skills**: 68 short scenarios in groups such as getting a job, on the job, job tracks (food service, retail, custodial, office and landscaping), rights at work, getting along at work, money and errands, health, getting around, emergencies, friends and dating, and around town. Tools for work and life add an **Interview studio**, **Money practice**, **Travel training** with a bus map, **My meeting** and **How do they feel?**
 - Use it your way: calm and dark themes, bigger buttons, slower speech with word highlighting, a supporter setup lock, printing, backup to a file and offline install.

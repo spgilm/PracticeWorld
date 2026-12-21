@@ -13,16 +13,18 @@ function academyRememberDate(id){
   if(!dates[id]) dates[id]=practiceRecord.today();
   try { localStorage.setItem(academyDatesStore,JSON.stringify(dates)); } catch {}
 }
-function academyShift(){
+// Preserve the original evening score without copying or migrating personal data.
+const shiftKey=id=>id==="evening"?academyShiftStore:academyShiftStore+"."+id;
+function academyShift(id="evening"){
   try {
-    const value=JSON.parse(localStorage.getItem(academyShiftStore)||"null");
+    const value=JSON.parse(localStorage.getItem(shiftKey(id))||"null");
     return value&&Number.isInteger(value.runs)&&Number.isInteger(value.best)?value:null;
   } catch { return null; }
 }
-function academySaveShift(result){
-  const old=academyShift()||{runs:0,best:0};
+function academySaveShift(result,id){
+  const old=academyShift(id)||{runs:0,best:0};
   const next={runs:old.runs+1,best:Math.max(old.best,result.right),total:result.total,last:practiceRecord.today()};
-  try { localStorage.setItem(academyShiftStore,JSON.stringify(next)); } catch {}
+  try { localStorage.setItem(shiftKey(id),JSON.stringify(next)); } catch {}
   return next;
 }
 
@@ -108,13 +110,28 @@ function renderNoteCoach(page,back){
  * @param {()=>void} back Return to the course list.
  */
 function renderShiftSim(page,back){
-  const sim=shiftSim, answers=[];
+  stopSpeech();
+  const heading=el("h3",staffT("Choose a practice shift"));
+  heading.tabIndex=-1;
+  const options=el("div",undefined,"lesson-choices");
+  for(const sim of shiftSim.shifts){
+    const entry=button(staffT(sim.title),()=>runPracticeShift(page,back,sim),"lesson-answer");
+    entry.dataset.shift=sim.id;
+    options.append(entry);
+  }
+  page.replaceChildren(heading,options,button(staffT("Back to courses"),back));
+  heading.focus();
+}
+
+function runPracticeShift(page,back,sim){
+  const answers=[];
+  const picker=()=>renderShiftSim(page,back);
   const total=sim.steps.length+1;
   function show(index){
     stopSpeech();
     if(index>=sim.steps.length) return writeNote();
     const step=sim.steps[index];
-    const heading=el("h3",staffT("Practice shift"));
+    const heading=el("h3",staffT(sim.title));
     heading.tabIndex=-1;
     const progress=el("p",staffT("Step {n} of {total}",{n:index+1,total})+" · "+step.time+" · "+staffT(step.title),"shift-progress");
     const feedback=el("p",undefined,"lesson-feedback");
@@ -138,28 +155,28 @@ function renderShiftSim(page,back){
     }
     page.replaceChildren(heading,progress,sceneWithPeople(step.setting,"role-scene",step.cast),el("p",staffT(step.text),"lesson-prompt"),choices,feedback,
       el("div",undefined,"day-actions"));
-    page.lastChild.append(next,button(staffT("Read aloud"),()=>practiceLanguage.read([step.text,...order.map(j=>step.choices[j].label)])),button(staffT("Back to courses"),back));
+    page.lastChild.append(next,button(staffT("Read aloud"),()=>practiceLanguage.read([step.text, ...order.map(j=>step.choices[j].label), feedback.textContent])),button(staffT("Back to courses"),back));
     heading.focus();
   }
   function writeNote(){
-    const heading=el("h3",staffT("Practice shift"));
+    const heading=el("h3",staffT(sim.title));
     heading.tabIndex=-1;
     const facts=el("ul",undefined,"shift-facts");
     for(const fact of sim.note.facts) facts.append(el("li",staffT(fact)));
-    let lastReview=null;
-    const box=coachBox(staffT("My note about Rosa’s fall"),review=>{ lastReview=review; });
-    const finish=button(staffT("Finish my shift"),()=>summary(lastReview||practiceDocCoach.review(box.textArea.value,practiceLanguage.current())),"vs-primary");
-    page.replaceChildren(heading,el("p",staffT("Step {n} of {total}",{n:total,total})+" · 10:45 PM · "+staffT("End-of-shift note"),"shift-progress"),
+    const box=coachBox(sim.id==="evening"?staffT("My note about Rosa’s fall"):staffT("My practice note"));
+    const finish=button(staffT("Finish my shift"),()=>summary(practiceDocCoach.review(box.textArea.value,practiceLanguage.current())),"vs-primary");
+    page.replaceChildren(heading,el("p",staffT("Step {n} of {total}",{n:total,total})+" · "+sim.endTime+" · "+staffT("End-of-shift note"),"shift-progress"),
       el("p",staffT(sim.note.prompt),"lesson-prompt"),el("h4",staffT("What happened")),facts,box,el("div",undefined,"day-actions"));
-    page.lastChild.append(finish,button(staffT("Back to courses"),back));
+    page.lastChild.append(finish,button(staffT("Read aloud"),()=>practiceLanguage.read([sim.note.prompt,...sim.note.facts])),button(staffT("Back to courses"),back));
     heading.focus();
   }
   function summary(review){
-    const result=sim.score(answers);
-    const saved=academySaveShift(result);
+    stopSpeech();
+    const result=shiftSim.score(answers,sim.id);
+    const saved=academySaveShift(result,sim.id);
     const heading=el("h3",staffT("Shift complete"));
     heading.tabIndex=-1;
-    const parts=[heading,el("p",staffT("You made {right} of {total} good choices.",{right:result.right,total:result.total}),"academy-result")];
+    const parts=[heading,el("p",staffT(sim.title)),el("p",staffT("You made {right} of {total} good choices.",{right:result.right,total:result.total}),"academy-result")];
     if(result.missed.length){
       const list=el("ul");
       for(const title of result.missed) list.append(el("li",staffT(title)));
@@ -168,7 +185,7 @@ function renderShiftSim(page,back){
     parts.push(el("p",review.ok?staffT("Your note was objective, with a time and clear details."):staffT("Your note could be stronger. Use the Note coach to practice: facts, times and the person’s own words.")));
     parts.push(el("p",staffT("Practice shifts so far: {runs}. Best: {best} of {total}.",{runs:saved.runs,best:saved.best,total:saved.total})+" "+staffT("Training practice only, not a certification."),"vs-note"));
     const actions=el("div",undefined,"day-actions");
-    actions.append(button(staffT("Practice again"),()=>{ answers.length=0; show(0); },"vs-primary"),button(staffT("Back to courses"),back));
+    actions.append(button(staffT("Practice again"),()=>{ answers.length=0; show(0); },"vs-primary"),button(staffT("Choose a practice shift"),picker),button(staffT("Back to courses"),back));
     parts.push(actions);
     page.replaceChildren(...parts);
     heading.focus();
@@ -205,7 +222,14 @@ function renderPracticeRecord(page,back,stateKey){
   name.type="text"; name.maxLength=80; name.autocomplete="name";
   nameLabel.append(name);
   const notice=el("p",record.notice,"record-notice");
-  const shift=el("p",record.shift);
+  const shift=el("section",undefined,"record-shifts");
+  shift.append(el("h4",staffT("Practice shift")));
+  for(const sim of shiftSim.shifts){
+    const line=el("p");
+    const stats=practiceRecord.shiftSummary(academyShift(sim.id),staffT,practiceLanguage.locale());
+    line.append(el("strong",staffT(sim.title)),document.createTextNode(" · "+stats));
+    shift.append(line);
+  }
   const print=button(staffT("Print my practice record"),()=>{
     const parts=[];
     if(name.value.trim()) parts.push(el("p",staffT("Name: {name}",{name:name.value.trim()})));

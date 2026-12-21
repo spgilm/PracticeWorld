@@ -39,6 +39,7 @@ test("note coach marks judgment words and praises an objective note",async({page
 test("practice shift runs from handoff to the note and saves a score",async({page})=>{
   const dialog=await academy(page);
   await press(dialog,"Practice shift");
+  await press(dialog,"Evening at home");
   await expect(dialog.locator(".shift-progress")).toContainText("Step 1 of 7");
   const good=[
     "Read the log and talk with the staff going off shift",
@@ -84,4 +85,40 @@ test("practice record lists courses and prints as practice, not certification",a
   await expect(page.locator("#print-sheet")).toContainText("Pat Example");
   await expect(page.locator("#print-sheet")).toContainText("not a certification");
   expect(await page.evaluate(()=>Object.keys(localStorage).some(k=>(localStorage.getItem(k)||"").includes("Pat Example")))).toBe(false);
+});
+
+test("overnight on a phone preserves the evening record and reviews the final draft privately",async({page})=>{
+  await page.setViewportSize({width:360,height:740});
+  const dialog=await academy(page);
+  const key="practiceworld.academy-shift.v1";
+  const prior={runs:3,best:5,total:6,last:"2026-12-01"};
+  await page.evaluate(({key,prior})=>localStorage.setItem(key,JSON.stringify(prior)),{key,prior});
+  await press(dialog,"Practice shift");
+  await expect(dialog.locator("[data-shift]")).toHaveCount(5);
+  await press(dialog,"Overnight");
+  const answers=["Follow her plan and record what you observe now","Ask what would help and offer quiet company","Follow the evacuation plan, call 911 from outside and stay out"];
+  for(const [i,answer] of answers.entries()){
+    await expect(dialog.getByRole("heading",{name:"Overnight",exact:true})).toBeFocused();
+    await expect(dialog.locator(".shift-progress")).toContainText("Step "+(i+1)+" of 4");
+    await press(dialog,answer);
+    await expect(dialog.locator(".lesson-feedback")).toContainText("Good choice.");
+    await press(dialog,i===2?"Write my note":"Next");
+  }
+  await expect(dialog.locator(".shift-facts li")).toHaveCount(4);
+  const area=dialog.getByLabel("My practice note");
+  await area.fill("At 12:30 AM Rosa said, “I can't sleep.” I sat with her in the kitchen at her request.");
+  await press(dialog,"Check my note");
+  await expect(dialog.locator(".coach-ok")).toBeVisible();
+  await area.fill("private-draft-only");
+  await press(dialog,"Finish my shift");
+  await expect(dialog.locator(".academy-result")).toHaveText("You made 3 of 3 good choices.");
+  await expect(dialog).toContainText("Your note could be stronger");
+  expect(await page.evaluate(k=>JSON.parse(localStorage.getItem(k)),key)).toEqual(prior);
+  expect(await page.evaluate(()=>JSON.stringify(localStorage))).not.toContain("private-draft-only");
+  await press(dialog,"Back to courses");
+  await press(dialog,"My practice record");
+  const rows=dialog.locator(".record-shifts p");
+  await expect(rows.filter({hasText:"Evening at home"})).toContainText("3 runs, best 5 of 6");
+  await expect(rows.filter({hasText:"Overnight"})).toContainText("1 run, best 3 of 3");
+  await expect(rows.filter({hasText:"Community outing"})).toContainText("not tried yet");
 });
