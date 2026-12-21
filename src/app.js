@@ -215,7 +215,7 @@ applyPlayPreferences();
 document.getElementById("audio-stop").addEventListener("click",stopRecreationTone);
 document.addEventListener("visibilitychange",()=>{if(document.hidden)stopRecreationTone();});
 home();
-globalThis.maybeShowFrontDoor?.();
+globalThis.showDemoBanner?.();globalThis.maybeShowFrontDoor?.();
 /**
  * Return from a venue to its recorded hub, prioritizing center, downtown, then guided play.
  * @returns {void} Clears return flags, updates mode, redraws and focuses the title.

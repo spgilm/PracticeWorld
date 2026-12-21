@@ -11,7 +11,7 @@ test("front door opens with #welcome, routes staff and can be reopened",async({p
   await expect(door.locator(".scene-person")).toHaveCount(3);
   await door.getByRole("button",{name:/^I'm staff/}).click();
   await expect(door).toHaveCount(0);
-  await expect(page.locator('[data-page="staff"]')).toHaveAttribute("aria-pressed","true");
+  await expect(page.locator('button[data-page="staff"]')).toHaveAttribute("aria-pressed","true");
   expect(await page.evaluate(()=>localStorage.getItem("practiceworld.role.v1"))).toBe("staff");
   await page.goto(url);
   await expect(page.getByRole("dialog",{name:"Welcome to PracticeWorld"})).toHaveCount(0);

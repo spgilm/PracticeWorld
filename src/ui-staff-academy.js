@@ -18,10 +18,10 @@ function academyMarkComplete(id){
  * Open the staff academy.
  * @returns {void} Mounts a native dialog owned by dayWorkspace.open.
  */
-function openStaffAcademy() {
+function openStaffAcademy(courseId) {
   // Translations load on demand; English needs nothing extra.
   if(!practiceLanguage.ready()) {
-    practiceLanguage.prepare().then(openStaffAcademy).catch(()=>{ practiceLanguage.set("en"); openStaffAcademy(); announce?.("The translation could not load, so the academy opened in English."); });
+    practiceLanguage.prepare().then(()=>openStaffAcademy(courseId)).catch(()=>{ practiceLanguage.set("en"); openStaffAcademy(courseId); announce?.("The translation could not load, so the academy opened in English."); });
     return;
   }
   const data=staffAcademy, E=globalThis.practiceEngine;
@@ -175,5 +175,7 @@ function openStaffAcademy() {
     return form;
   }
 
-  list();
+  // A deep link (#go=course:id) opens one course straight away.
+  const wanted=typeof courseId==="string" && data.courses.find(c=>c.id===courseId);
+  if(wanted) open(wanted,"learn"); else list();
 }
