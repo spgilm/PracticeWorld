@@ -1,6 +1,6 @@
 # PracticeWorld continuation guide
 
-Read [the engineering handoff](docs/PHASE_8_HANDOFF.md) and [the roadmap](docs/ROADMAP.md) first. The last Phase 8 implementation covers items 71–80. Check the current GitHub main revision and its Actions results before editing. This is a shared project. Preserve newer work and any uncommitted local files.
+Read [the engineering handoff](docs/PHASE_8_HANDOFF.md) and [the roadmap](docs/ROADMAP.md) first. Check the current GitHub main revision and its Actions results before editing. This is a shared project. Preserve newer work and any uncommitted local files.
 
 ## Sean's working preferences
 
@@ -15,4 +15,4 @@ Read [the engineering handoff](docs/PHASE_8_HANDOFF.md) and [the roadmap](docs/R
 
 ## Next work
 
-Phase 9 items 81, 82 (except photo and video sync) and 84 landed on December 21, 2026; see the update at the top of the handoff. Items 85 (photo pack), 89 (states wave B) and 100 (yearly re-check and link checker) landed the same day. Continue with states wave C (90), then the rest of Phase 10. Check the status table in the handoff for existing portfolio features and known hosting gaps. Maintain accessibility throughout. Do not silently connect staff practice exports or private drafts to cloud sync.
+The roadmap is built except photo and video sync (item 82), which needs a Supabase Storage plan inside the free 1 GB. Read the two December 21 updates at the top of the handoff first. After a change to the look, run the Screenshots workflow with "Save the new pictures", and the Tour video workflow if the tour is out of date. After changing story text, run Story voices. Add new screens to `browser-tests/routes.js`. Maintain accessibility throughout. Do not silently connect staff practice exports or private drafts to cloud sync.

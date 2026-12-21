@@ -14,8 +14,19 @@ This checkpoint covers the transfer from Claude through the Phase 8 Codex passes
 - **Item 85 landed:** `src/photo-pack.js` ("Show real photos next to the drawings", off by default), `media/photos/` with `credits.json`, `credits.html`, and the manual "Fetch photo candidates" workflow (`scripts/fetch-photos.js`). Look at every candidate before committing one: searches also return recognizable people and offensive images.
 - **Item 89 landed (states wave B):** DE, MD, DC, VA, WV, NC, SC, GA and FL, 18 of 51. Rules say plainly where a time limit or a statewide number could not be confirmed (NC phone number, GA incident timing) and where sources disagree (FL critical incidents: rule 65G-2.010 says 1 hour, an APD form dated December 2025 said 4 hours in search results, but that page was gone on December 21, so the app teaches the 1-hour limit).
 - **Item 100 landed:** `scripts/rule-recheck.js` and `.github/workflows/rule-recheck.yml`. Monthly on the 3rd. It opens one issue per state 30 days before its rules turn 12 months old, and one issue listing dead source links. Run it by hand from Actions without the issues box to get a report in the log only. Sites that refuse robots are listed as "to look at by hand", not as broken. The first run found 13 dead links, 5 of them in older states and courses; all were replaced. The `look` box lists matching links and lines on any page ("address :: word|word"), to find where a source moved.
-- **First-load budget is nearly full** (about 1,397,800 of 1,400,000 bytes). Load new features on demand through `src/loader.js`.
-- **Next:** states wave C (90), then the rest of Phase 10 (91–99). Photo and video sync for 82 needs a Storage bucket plan that stays inside the free 1 GB.
+- **Items 90, 96, 97 and 98 landed:** all 50 states and DC have staff rules (`src/states/`). Where a time limit, a statewide number or a certificate could not be confirmed, the rule says so. Many links sit on sites that refuse robots, so check those by hand once a year.
+- **Staff academy loads on demand.** `openStaffAcademy` in `src/deep-link.js` loads the `academy` group first, then calls `showStaffAcademy`. First-load scripts are about 1.26 MB of the 1.4 MB budget.
+
+## Update · December 21, 2026 evening (Claude): Phase 10
+
+- **91 scanning and dwell:** `src/scanner.js`. Pure logic in `scanKit`, one- and two-switch scanning, rows first, dwell. Rows come from control positions, not `data-scan-row`. Settings are under "Keyboard, switch and eye gaze".
+- **92 shortcuts and the accessibility sweep:** `src/shortcuts.js`, `browser-tests/routes.js`, `browser-tests/axe-all.spec.js`, [the accessibility report](ACCESSIBILITY_REPORT.md). A new screen that opens from a function needs its name in `EXTRA` in routes.js.
+- **93 tour video and story narration:** "Tour video" workflow (`scripts/demo-video.js`, captions in `scripts/demo-scenes.js`, also the transcript in case-study.html). "Story voices" workflow (`scripts/story-voices.js` and `.py`, played by `src/story-voice.js`). Both only write to the repository when run with the save box ticked.
+- **94 contrast and reading comfort:** `theme-contrast` in style.css, plus the reading font and spacing options in `src/display.js`. A device that asks for more contrast starts in that theme. The older "High contrast" checkbox is now "Plain game boards", because it only simplified those.
+- **95 offline and speed:** `sw.js` version 2 saves the core at install, everything else when idle (by hash from manifest.json), and dialogue voices on request (`src/ui-offline.js`). Under a 4 times slower processor in Actions, Home was ready in 699 ms and the longest task was 145 ms. That is a local server, so it leaves out network time.
+- **99 plain language and screen pictures:** `tests/plain-language.test.js`. The "Screenshots" workflow compares 46 pictures and only warns, so a change to the look never blocks a release. Run it with "Save the new pictures" to accept a new look.
+- **Do not cancel checks on a main commit.** Render waits for every check, and a cancelled one could hold back the deploy.
+- **Left from the roadmap:** photo and video sync (82), which needs a Storage plan inside the free 1 GB. Guest sign-in needs "Allow anonymous sign-ins" in Supabase.
 
 ## Start here
 

@@ -25,7 +25,12 @@ See [CHECKPOINT](CHECKPOINT.md) for exact revision and counts. Distinguish autho
 - Build: identical manifests from repeated builds; research excluded.
 - Deployment: `node scripts/observe-deployment.js` after build. Compare all asset hashes and current Render revision. A reachable URL or green source CI alone is not deployment proof. A stale hash report may predate automatic deployment; rerun the observation when available. No manual deployment or spending without authorization.
 
+- Every screen: `browser-tests/axe-all.spec.js` opens each route in `browser-tests/routes.js` and runs axe. The Screenshots workflow compares key screens with saved pictures and warns.
+- Offline: `tests/offline.test.js` runs sw.js with a pretend network. `browser-tests/offline.spec.js` opens the app with the connection off.
+
 ## Performance
+`browser-tests/performance.spec.js` opens Home with a 4 times slower processor and has time budgets.
+
 Measure output equivalence and actual resource use before making speed claims. Historical visibility snapshot benchmark: 748 to 113 computed-style calls for one 158-element traversal (see archive); not a whole-game benchmark. Prefer bounded data, one synchronous traversal cache, and avoiding redundant file reads. Do not remove accessibility checks for speed.
 
 [Historical testing evidence](archive/pre-maintenance/TESTING.md).

@@ -142,8 +142,9 @@ record is created.
 ### Access and sensory preferences
 
 Use the first keyboard link to skip to the activity. Play preferences offers
-extra reading space, a single column for main activity choices, high contrast,
-motion settings and simpler scenery. These settings apply to the current tab.
+extra reading space, a single column for main activity choices, themes (calm,
+dark and high contrast), a reading-friendly font, wider letter and line spacing,
+motion settings and simpler scenery.
 Quiet space covers the current screen without resetting the activity. Hide the
 picture for a plain background, open communication tools or return when ready.
 This is a visual break. Use the activity's pause control for game mechanics.
@@ -159,3 +160,27 @@ In **Play preferences**, choose **Fewer pictures** for text-first activity
 menus. This hides decorative scenery and menu illustrations while keeping
 communication symbols, the avatar editor and interactive game objects.
 Turn the option off to restore the illustrated menus. It resets on reload.
+
+### Switches, eye gaze and shortcuts
+
+In **Play preferences**, find **Keyboard, switch and eye gaze**:
+
+- **One switch:** a highlight moves by itself. Press Space or Enter to pick. Choose how fast it moves.
+- **Two switches:** Space moves the highlight, Enter picks.
+- **Dwell:** rest the pointer on a button until the ring fills. This works with eye-gaze and head-mouse devices that move the pointer.
+
+Rows are highlighted first, then each button inside the row. Text boxes are
+skipped, so typing needs a keyboard or a supporter.
+
+Press **?** for the list of one-key shortcuts. You can turn them off there.
+
+### Without internet
+
+After the first visit PracticeWorld saves itself on the device. **Play
+preferences → Use without internet** shows what is saved and can also save the
+recorded character voices (about 4 MB).
+
+### Story voice
+
+Many work and community stories have a recorded voice. Choose **My device's
+voice** under **Reading comfort** to use the device's voice instead.

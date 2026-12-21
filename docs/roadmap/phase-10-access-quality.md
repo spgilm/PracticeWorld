@@ -2,7 +2,7 @@
 
 Back to the [roadmap](../ROADMAP.md). Shared conventions are at the top of [phase 1](phase-01-first-impression.md).
 
-**Status, December 21, 2026:** 100 done. Next: 90 (states wave C) in [phase 9](phase-09-accounts-reach.md), then 91.
+**Status, December 21, 2026:** all items built. What differs from the plan: 91 finds rows by position instead of `data-scan-row`; 93 records story narration with Piper instead of eSpeak and the video is served by the site; 94 uses fixed spacing choices instead of sliders; 99 compares 46 pictures and warns instead of failing. Details in [the handoff](../PHASE_8_HANDOFF.md).
 
 ---
 
