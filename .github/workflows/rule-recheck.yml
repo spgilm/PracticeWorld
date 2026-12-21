@@ -10,6 +10,10 @@ on:
         description: "Open or update GitHub issues"
         type: boolean
         default: false
+      look:
+        description: "Find where a source moved: page address :: words to look for (separate several with ;)"
+        type: string
+        default: ""
 permissions:
   contents: read
   issues: write
@@ -24,5 +28,6 @@ jobs:
           node-version: '22'
       - env:
           GITHUB_TOKEN: ${{ github.token }}
+          LOOK: ${{ inputs.look }}
           FLAG: ${{ (github.event_name == 'schedule' || inputs.issues) && '--issues' || '' }}
         run: node scripts/rule-recheck.js $FLAG

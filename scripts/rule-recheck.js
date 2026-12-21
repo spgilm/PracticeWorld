@@ -3,6 +3,8 @@
  * Yearly rule re-check (roadmap item 100).
  *   node scripts/rule-recheck.js            print what is due and which source links look broken
  *   node scripts/rule-recheck.js --issues   also open or update GitHub issues (needs GITHUB_TOKEN and GITHUB_REPOSITORY)
+ *   LOOK="https://site/page :: word|word" node scripts/rule-recheck.js
+ *                                           only list the links and lines on those pages that match, to find where a source moved
  * State rules and benefits facts must be re-read against their sources every 12 months. This warns 30 days ahead;
  * tests/staff-academy.test.js fails once a date is actually too old.
  */
@@ -79,6 +81,33 @@ async function checkAll(rows, size = 6, get = fetch) {
 
 const linksBody = broken => ["These source pages are gone. Find where each one moved, and update the link in the app:", "", ...broken.map(r => "- [ ] [" + r.title + "](" + r.url + ") (" + r.status + ") · " + r.where.join(", "))].join("\n");
 
+const plain = html => html.replace(/<(script|style)\b[\s\S]*?<\/\1>/gi, " ").replace(/<[^>]+>/g, " ").replace(/&nbsp;|&#160;/g, " ").replace(/&amp;/g, "&").replace(/&#0?39;|&rsquo;/g, "'").replace(/\s+/g, " ").trim();
+/** Links and short lines on a page that match a pattern, to find where a source moved. */
+function matches(html, base, pattern) {
+  const want = new RegExp(pattern, "i"), found = new Map();
+  for (const [, , href, label] of html.matchAll(/<a\b[^>]*?href\s*=\s*(["'])(.*?)\1[^>]*>([\s\S]*?)<\/a>/gi)) {
+    const text = plain(label);
+    if (!want.test(href) && !want.test(text)) continue;
+    try { found.set(new URL(href.replace(/&amp;/g, "&"), base).href, text.slice(0, 120)); } catch { /* not a usable address */ }
+  }
+  const text = plain(html), lines = [];
+  for (const m of text.matchAll(new RegExp(pattern, "gi"))) { if (lines.length === 8) break; if (!lines.length || m.index > lines.at(-1).at + 150) lines.push({ at: m.index, text: text.slice(Math.max(0, m.index - 120), m.index + 220) }); }
+  return { links: [...found].slice(0, 40), lines: lines.map(l => l.text) };
+}
+async function look(list) {
+  for (const row of list.split(/[\n;]+/).map(r => r.trim()).filter(Boolean)) {
+    const [url, pattern] = row.split("::").map(x => x.trim());
+    try {
+      const res = await fetch(url, { redirect: "follow", signal: AbortSignal.timeout(25000), headers: { "User-Agent": "Mozilla/5.0 (compatible; PracticeWorld link check; +https://github.com/spgilm/PracticeWorld)" } });
+      console.log("LOOK " + res.status + " " + res.url + " [" + (res.headers.get("content-type") || "") + "]");
+      if (!/html|text/.test(res.headers.get("content-type") || "")) continue;
+      const hit = matches(await res.text(), res.url, pattern || ".");
+      for (const [href, text] of hit.links) console.log("  LINK " + text + " → " + href);
+      for (const line of hit.lines) console.log("  TEXT …" + line + "…");
+    } catch (error) { console.log("LOOK failed " + url + " " + (error.cause?.code || error.name)); }
+  }
+}
+
 async function github(path, options = {}) {
   const res = await fetch("https://api.github.com/repos/" + process.env.GITHUB_REPOSITORY + path, { ...options, headers: { Authorization: "Bearer " + process.env.GITHUB_TOKEN, Accept: "application/vnd.github+json", "Content-Type": "application/json" } });
   if (!res.ok) throw new Error("GitHub " + path + " → " + res.status);
@@ -86,6 +115,7 @@ async function github(path, options = {}) {
 }
 
 async function main() {
+  if (process.env.LOOK) return look(process.env.LOOK);
   const all = topics(), now = Date.now(), write = process.argv.includes("--issues");
   const soon = due(all, now);
   console.log(soon.length ? soon.map(t => t.name + ": " + t.left + " days left").join("\n") : "Nothing is due. Next: " + all.map(t => [daysLeft(t.checked, now), t.name]).sort((a, b) => a[0] - b[0])[0].join(" days, "));
@@ -104,5 +134,5 @@ async function main() {
   }
 }
 
-module.exports = { topics, daysLeft, due, dueIssues, issueTitle, links, verdict, checkLink, checkAll, linksBody, WARN_DAYS, LINKS_TITLE };
+module.exports = { topics, daysLeft, due, dueIssues, issueTitle, links, verdict, checkLink, checkAll, linksBody, matches, WARN_DAYS, LINKS_TITLE };
 if (require.main === module) main().catch(error => { console.error(error); process.exit(1); });

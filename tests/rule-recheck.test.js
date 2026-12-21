@@ -52,3 +52,12 @@ test("the bot watches every state and the benefits facts",()=>{
   assert.equal(all.length,index.list.length+1);
   for(const t of all){ assert.match(t.checked,/^\d{4}-\d{2}-\d{2}$/,t.id); assert.ok(t.links.length,t.id); for(const [title,url] of t.links){ assert.ok(title,t.id); assert.match(url,/^https:\/\//,t.id); } }
 });
+
+test("the look-up lists matching links and lines from a page",()=>{
+  const html='<script>var incident=1</script><a class="x" href="/files/Incident%20Form.pdf"><b>Form</b></a><a href=\'other.html\'>Report an incident &amp; more</a><a href="skip.html">Skip</a><p>Call within 24 hours of an incident.</p>';
+  const hit=bot.matches(html,"https://s.example/a/page.html","incident");
+  assert.deepEqual(hit.links,[["https://s.example/files/Incident%20Form.pdf","Form"],["https://s.example/a/other.html","Report an incident & more"]]);
+  assert.equal(hit.lines.length,1);
+  assert.match(hit.lines[0],/within 24 hours/);
+  assert.doesNotMatch(hit.lines[0],/var incident/);
+});
