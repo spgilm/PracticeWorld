@@ -1,6 +1,8 @@
 # Source inventory
 
-Every production source file is listed below by ownership. Domain and UI contracts are explained in [architecture](ARCHITECTURE.md). All paths are relative to the repository root.
+For the December 21 Staff Academy additions see the [Phase 8 module map and data boundaries](PHASE_8_HANDOFF.md#code-map-and-behavior).
+
+The earlier inventory below groups modules by ownership. Domain and UI contracts are explained in [architecture](ARCHITECTURE.md). All paths are relative to the repository root.
 
 ## Shell and shared UI
 

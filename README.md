@@ -1,5 +1,7 @@
 # PracticeWorld
 
+[Current engineering handoff](docs/PHASE_8_HANDOFF.md) · [Staff Academy guide](docs/STAFF_GUIDE.md) · [Roadmap](docs/ROADMAP.md)
+
 **Play, explore and learn at your own pace.** A fictional, cartoon-style community sandbox designed with people with intellectual and developmental disabilities (IDD) as primary players. Staff practice is separate. Fun and self-directed exploration are goals in their own right.
 
 [Play PracticeWorld](https://practiceworld.onrender.com/) | [Start here: player guide](docs/USER_GUIDE.md) | [Documentation index](docs/README.md)

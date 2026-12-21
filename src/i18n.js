@@ -57,10 +57,7 @@ const practiceLanguage = (() => {
   }
   /** Locale for dates in staff text. */
   const locale = () => info()[2];
-  /**
-   * Read staff text aloud: the translation when this device has a voice for that language, otherwise the English.
-   * @param {string|string[]} parts English strings, translated one by one.
-   */
+  /** Choose only a supported on-device language, or null if none is available. */
   function voiceRoute(){
     try {
       const voices=globalThis.speechSynthesis?.getVoices()||[];
@@ -71,6 +68,7 @@ const practiceLanguage = (() => {
     } catch { /* Voices may not be ready on first load. */ }
     return null;
   }
+  /** Read authored English strings, translating each for the selected voice. */
   function read(parts) {
     const route=voiceRoute();
     if(!route) return false;

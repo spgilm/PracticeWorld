@@ -140,8 +140,8 @@ function renderTeamDashboard(page,back){
       const report=el("div",undefined,"team-output");
       report.append(el("p",status.textContent),el("p",staffT("Training practice only, not a certification.")),
         ...sections.flat().map(node=>node.cloneNode(true)));
-      printSheet(staffT("Team dashboard"),[report]);
       window.addEventListener("afterprint",()=>report.remove(),{once:true});
+      printSheet(staffT("Team dashboard"),[report]);
     });
     output.append(nav,content,print);
   }

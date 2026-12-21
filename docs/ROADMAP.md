@@ -1,5 +1,7 @@
 # PracticeWorld roadmap: the next 100 upgrades
 
+**December 21 handoff.** Phase 8 items 71–80 are implemented. See [progress, verification and remaining hosting gaps](PHASE_8_HANDOFF.md). Pick up [Phase 9 at item 81](roadmap/phase-09-accounts-reach.md). Items 83 and 86–88 already have implementations. Confirm current main and live status before editing.
+
 Planned December 20, 2026. Every item has a build-ready plan in [roadmap/](roadmap/), one file per phase. The finished 25-step plan is in [archive/ROADMAP-25-steps-2026-12.md](archive/ROADMAP-25-steps-2026-12.md).
 
 **Goal:** make PracticeWorld full-featured, fun and impressive to open, while keeping it respectful of adults, accessible and free to run.

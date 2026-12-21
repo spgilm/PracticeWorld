@@ -1,4 +1,6 @@
-# Current maintenance checkpoint — December 14, 2026
+# Historical maintenance checkpoint — December 14, 2026
+
+**Historical snapshot.** The [December 21 engineering handoff](PHASE_8_HANDOFF.md) supersedes this checkpoint for current roadmap work.
 
 Starting main: `b576699e5bc024991d63266c2c5b2a8bd984335a`. [CI 49384703935](https://github.com/spgilm/PracticeWorld/actions/runs/49384703935).
 

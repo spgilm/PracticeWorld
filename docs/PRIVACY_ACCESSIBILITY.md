@@ -29,3 +29,9 @@ Browser tests and axe checks are regression evidence, not proof of WCAG complian
 Shared AAC rendering is now in ui-aac.js, but drafts and vocabulary remain session-local. The extracted renderer does not add persistence, network requests or speech routes. The synthetic performance test uses authored fictional choices, not participant data. Shared focus recovery does not infer intent or alter gameplay state.
 
 Session extraction retains the existing explicit reset and pause policy; no new state storage or message retention is introduced. The repeated profile uses only fixed authored choices and synthetic browser counters, not personal records or real participant telemetry.
+
+## Staff Academy practice records · December 2026
+
+Staff completion IDs and dates, selected state, language, shift summaries and up to 30 recent results per shift are stored in this browser. A refresher stores its last finish date. Assignment fragments only identify courses and a state. Printed names, staff note drafts and individual answers are excluded from the team export. The downloadable file is optional and uses a team code, export timestamp, state, completed courses and up to 30 recent shift results overall. A code may still identify someone. Keep files and printed reports private. Dashboard imports remain in the view and do not update personal records. See [staff guide](STAFF_GUIDE.md) and [data boundaries](PHASE_8_HANDOFF.md#data-boundaries).
+
+The course cue is optional and respects reduced motion. Staff narration checks for a local matching voice, then local English. A notice explains unavailable speech. The glossary includes translated search, related lessons and focus restoration. Charts include table values. Automated checks cannot replace human language and assistive technology review.

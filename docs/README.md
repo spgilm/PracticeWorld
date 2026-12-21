@@ -2,6 +2,8 @@
 
 | Document | Use |
 |---|---|
+| [Engineering handoff](PHASE_8_HANDOFF.md) | Start here for Phase 8 changes, Actions runs, deployment and Phase 9 priorities |
+| [Staff guide](STAFF_GUIDE.md) | Practice, assignments, certificates and team files |
 | [USER_GUIDE](USER_GUIDE.md) | Player instructions and optional staff support |
 | [CONVERGENCE](CONVERGENCE.md) | Planned AccessFlow schedule, First/Then and AAC integration boundaries |
 | [ARCHITECTURE](ARCHITECTURE.md) | Runtime, state, routing and module boundaries |

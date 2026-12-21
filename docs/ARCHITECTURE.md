@@ -1,5 +1,7 @@
 # Current architecture
 
+See [Phase 8 runtime modules, privacy boundaries and deployment notes](PHASE_8_HANDOFF.md) for the Staff Academy implementation.
+
 ## Runtime and dependency direction
 Classic deferred scripts in index.html are ordered: domain modules first, UI function definitions before app.js startup. Domain modules expose browser globals and CommonJS exports for Node testing. Feature UI code calls domain transitions, commits state, renders, restores focus, and optionally triggers audio or animation. No framework or backend is required.
 

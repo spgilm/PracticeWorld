@@ -1,5 +1,7 @@
 # Player guide
 
+For staff courses, shift simulations, supervisor links and local records, see the [Staff Academy guide](STAFF_GUIDE.md).
+
 [Open PracticeWorld](https://practiceworld.onrender.com/)
 
 ## Start playing

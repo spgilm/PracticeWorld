@@ -1,0 +1,62 @@
+# PracticeWorld engineering handoff · December 21, 2026
+
+This checkpoint covers the transfer from Claude through the Phase 8 Codex passes. [Current main](https://github.com/spgilm/PracticeWorld/commits/main/) and [GitHub Actions](https://github.com/spgilm/PracticeWorld/actions/workflows/test.yml?query=branch%3Amain) take priority over this snapshot. Read [CLAUDE.md](../CLAUDE.md) for working preferences and [the full roadmap](ROADMAP.md) for decisions.
+
+## Start here
+
+1. Compare current main with [the initial 78–80 implementation](https://github.com/spgilm/PracticeWorld/commit/2cbc386c6e5a614d7f70755caf07edfc4615c440). This handoff lands in its follow-up commit together with the translation audit correction. Find that revision through [this file's history](https://github.com/spgilm/PracticeWorld/commits/main/docs/PHASE_8_HANDOFF.md). Check for newer work before continuing.
+2. Check that revision's unit, Chromium, WebKit and separate live-observation jobs in Actions. Compare the Render plugin's live commit with main. A deployment can be live while some assets are missing. See the deployment section.
+3. Begin [Phase 9](roadmap/phase-09-accounts-reach.md) with item 81. Keep 82 and 84 as follow-on stages of the same account project. Keep [Phase 10](roadmap/phase-10-access-quality.md) accessibility checks in scope each round.
+
+## What landed
+
+| Change | Revision and evidence | Scope |
+|---|---|---|
+| Claude handoff | [8e00b65](https://github.com/spgilm/PracticeWorld/commit/8e00b65d7cb35e7dba1ca24dbd2a5b38b5d8774d) | Phase 8 items 71–72, state modules and Wave A. Nine jurisdictions with rules out of 51. |
+| Language fix | [521048f](https://github.com/spgilm/PracticeWorld/commit/521048f94ec087804b7bb745a78bf71f0e4ee090) | A state language file could arrive before the core translations. Wait for all core files before reopening the academy. |
+| 73–74 | [aa5c045](https://github.com/spgilm/PracticeWorld/commit/aa5c04574859c8f9bb6a2fbbe7e5210940a12f41) and [7a621cc](https://github.com/spgilm/PracticeWorld/commit/7a621cc942cb7b948c5f8a264e4cf483f5e91ab0) · [checks](https://github.com/spgilm/PracticeWorld/actions/runs/50852973078) | Ten new courses brought the total to 29. Branching practice, recovery paths, source links, rotating answers, accent-insensitive translated search and printable record coverage. |
+| 75 | [de0e9fc](https://github.com/spgilm/PracticeWorld/commit/de0e9fc6804ee8de2fac9413da5ec02ae6047fa9) · [checks](https://github.com/spgilm/PracticeWorld/actions/runs/50855721993) | Added overnight, day program, community outing and job site shifts alongside evening. Each has a distinct note prompt, observed facts and a score. Review uses the final draft. |
+| 76–77 | [4f3af72](https://github.com/spgilm/PracticeWorld/commit/4f3af7249ffc9701656f062cd726fac57a90325c), [f2ee56f](https://github.com/spgilm/PracticeWorld/commit/f2ee56f35d295360470525f5a5780aade97c145c), [51d7cf2](https://github.com/spgilm/PracticeWorld/commit/51d7cf245e78c4a8c23453748facdabd7ce6d707) · [checks](https://github.com/spgilm/PracticeWorld/actions/runs/50860792142) | Supervisor links and paper checklists, exact control labels, manual copy fallback, untimed refreshers and practice certificates. 1,710 unit, 338 Chromium and 63 WebKit passed. One Chromium skip. |
+| 78–80 | [2cbc386](https://github.com/spgilm/PracticeWorld/commit/2cbc386c6e5a614d7f70755caf07edfc4615c440) · [initial checks](https://github.com/spgilm/PracticeWorld/actions/runs/50865904387) | Animated openings, glossary, speech fixes and dashboard. 343 Chromium and 63 WebKit passed. One Chromium skip. The initial unit run flagged Skip animation as unused because the audit omitted course-scenes.js. The handoff commit adds that module to the audit. Verify the follow-up run via the branch link above. |
+
+## Code map and behavior
+
+All paths below are relative to the repository root. The application uses deferred classic scripts. Add runtime modules to index.html or the on-demand list in src/loader.js, never both. Keep src/app.js last. Export pure logic for Node tests and use DOM text nodes for variable content.
+
+| Area | Files | Important behavior |
+|---|---|---|
+| Course content | src/staff-academy.js, src/staff-lang-courses-c.js, src/states/ | New IDs are aging, autism, sensory, decisions, alternatives, inclusion, transport, infection, evv and grief. Existing IDs are storage and link contracts. Each new scene has three endings and each course has three checks. State rules remain independently sourced and dated. |
+| Academy navigation | src/ui-staff-academy.js, src/deep-link.js, src/academy-link.js | The academy recognizes [a sample assignment](https://practiceworld.onrender.com/#academy=courses:seizure,privacy&state=NY). Unknown courses drop out. Unknown states and empty assignments are invalid. The temporary state survives a language change without replacing local preferences. Search restores keyboard focus. |
+| Shifts and notes | src/shift-sim.js, src/doc-coach.js, src/staff-lang-shifts.js, src/ui-staff-tools.js | Preserve the legacy evening steps, note and score API. Notes, answers and typed names are not stored in the shift record. Coaching is feedback on writing, not a clinical assessment. |
+| Records and printing | src/practice-record.js, src/refresher.js, src/ui-print.js, src/ui-staff-tools.js | Six courses per assignment page. Review before sharing. Assignments contain no scores. Refreshers mix up to ten distinct prompts from completed courses. No countdown. Certificates distinguish practice and print dates and explicitly disclaim certification. |
+| Scenes | src/course-scenes.js, style.css | All 29 opening scenes have a six-second SVG cue on the existing illustration. No video. Skip focuses the first response. Choices work throughout. Reduced motion, simple and text-first views suppress the cue. These are animated situational details, not full character reenactments. |
+| Staff language | src/i18n.js, src/audio.js, src/loader.js, src/glossary.js, src/ui-glossary.js, src/staff-lang-glossary.js, src/staff-lang-tools.js | 80 terms, five per page. Search includes English and localized wording. Related course navigation restores the result. Expose the audio module's local voice filter so speech routing and the visible availability notice agree. Local English fallback, or a notice when no voice is available. Native-speaker review is still needed. |
+| Team dashboard | src/team-dashboard.js, src/ui-team-dashboard.js, src/ui-staff-tools.js, src/demo-data.js | Three views for people, course coverage and recent shifts. The visible table supplies exact SVG chart values. Print all three views. Demo mode opens fictional examples. Files replace rather than append to the current view. Imported data stays in the view. |
+
+## Data boundaries
+
+- Existing browser keys include practiceworld.academy.v1, practiceworld.academy-dates.v1, practiceworld.academy-state and practiceworld.staff-language. These are browser records. They do not authenticate staff identity.
+- practiceworld.academy-shift.v1 remains the evening key. Other shifts append .overnight, .day, .outing or .work. Each keeps runs, best, total, last and up to 30 dated results. Older summaries lack history. Never invent individual attempts. practiceworld.academy-refresher.v1 holds only the last finish date.
+- Export format practiceworld.team.v1 contains code, state, created (milliseconds), courses (known completed IDs) and history (up to 30 recent entries across shifts, each with id, date, right and total). The user chooses a unique code of 2–16 letters, digits or hyphens. The code can identify someone within a team. Treat files and paper reports as private. No automatic upload, messaging or identity verification.
+- Import accepts at most 50 files per batch, 64 KiB each. Newest timestamp per code wins, with the last equal-time file used. Invalid records are skipped, unknown course IDs counted and discarded. Same-code collisions hide older data. Use separate codes. Dates are day-level so within-day ordering across shifts is approximate.
+- Avoid syncing arbitrary localStorage. Never include demo backups, imported team data, notes, AAC drafts or print names. Demo mode temporarily replaces app keys and restores them when leaving. Test profile and session boundaries before adding accounts.
+
+## Verification and deployment
+
+- No local tests. GitHub Actions in .github/workflows/test.yml runs unit and syntax checks, Chromium, targeted WebKit and a separate non-blocking live comparison. New coverage includes tests/academy-link.test.js, tests/shift-packs.test.js, tests/refresher.test.js, tests/staff-completion.test.js, tests/staff-language.test.js, browser-tests/staff-phase8.spec.js and browser-tests/staff-completion.spec.js. The dashboard Axe scan covers the course coverage view only. Browser tests are not a full screen-reader or human usability audit.
+- Staff text uses literal staffT calls or explicitly enumerated domain strings. Add new renderer files to tests/staff-language.test.js. Keep row keys unique, numbers and placeholders unchanged, and all course IDs linked. CI checks completeness, not linguistic or clinical accuracy.
+- Render plugin only. Workspace PracticeWorld, static site PracticeWorld, [public site](https://practiceworld.onrender.com/). Auto-deploy tracks main after checks pass. Wait for live status at the new SHA, then rerun only the live-observation job. Compare the mismatched filenames as well as the count.
+- The current Render command is `mkdir -p dist && cp index.html style.css dist/ && cp -r src dist/`. It omits root portfolio and offline files and does not generate the build revision. Prior live comparison at 51d7cf2 matched 410 of 425 manifest entries. Known mismatches are about.html, case-study.html, pages.css, pages.js, manifest.webmanifest, sw.js, src/build-info.js and screenshots/{academy,avatar,course,home,my-day,steps,story,town}.jpg.
+- Intended build command is `node scripts/build.js` with publish directory dist. The current plugin can inspect and deploy but cannot edit the standalone static site's build command. No linked Blueprint was found. Do not attempt browser login. Do not replace the service, weaken the manifest checks or treat a redeploy as a configuration fix.
+
+## Next work and open review
+
+| Item | Where to pick up |
+|---|---|
+| 81, 82, 84 | The planned src/account.js, src/sync.js, src/visit-count.js and supabase/migrations/001_profiles.sql were absent at handoff. First inventory the current free-tier workspace and auth options through approved tools. Start with a signed-out default, explicit guest opt-in, lazy client, offline explanation and mocked Actions tests. Before any live sync, verify row-level isolation and failure behavior. Keep counts separate and privacy-preserving. Do not assume old quotas or enable paid options. |
+| 83, 86–88 | Demo, deep links, About, build notes and case study have existing code. Inspect src/demo-data.js, src/deep-link.js, src/build-notes.js, about.html and case-study.html. The standalone pages are affected by the Render issue. Avoid rebuilding these features. |
+| 85 | No src/photo-pack.js or src/ui-credits.js found. Follow the phase plan for documented public-domain assets, credits and on-demand delivery. |
+| 89–90, 96–98, 100 | Wave A plus the initial five are in the codebase. Next wave B covers DE, MD, DC, VA, WV, NC, SC, GA and FL. Check official sources, dates and translations using the Phase 8 research pattern. No claims of training approval. |
+| 91–95, 99 | Keep accessibility and quality work active across phases. Test assistive technology and four-language layouts. Verify offline behavior only after the service worker is actually deployed. |
+
+For a walkthrough see [Staff guide](STAFF_GUIDE.md). For feature requirements see [Phase 8](roadmap/phase-08-staff.md). Historical checkpoints are preserved for context.
