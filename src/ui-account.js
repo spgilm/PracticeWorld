@@ -2,6 +2,9 @@
  * It explains what an account does before anything loads, and staying signed out is always fine. */
 "use strict";
 
+/** Sync code is loaded on demand, once someone is signed in. */
+const loadSync=()=>globalThis.practiceSync?Promise.resolve():practiceLoader.loadAll(practiceLoader.lazy.sync);
+
 function openAccount(){
   globalThis.visitCounter?.note("account");
   const acct=globalThis.practiceAccount;
@@ -39,6 +42,10 @@ function openAccount(){
         parts.push(el("p","Guest accounts last as long as this browser keeps them. Add an email so you can sign in on another device.","vs-note"),label,keep);
       }
       if(globalThis.syncPanel) parts.push(syncPanel(acct));
+      else {
+        const holder=el("p","Loading sync…","vs-note sync-loading"); parts.push(holder);
+        loadSync().then(()=>holder.replaceWith(syncPanel(acct))).catch(()=>{ holder.textContent="Sync couldn't load. Try again when you're back online."; });
+      }
       const out=button("Sign out",()=>busy(()=>acct.signOut(),out));
       const del=button("Delete my account…",()=>{ confirmBox.hidden=false; yes.focus(); },"account-delete");
       const confirmBox=el("div",undefined,"account-confirm"); confirmBox.hidden=true;
@@ -76,5 +83,5 @@ if(globalThis.practiceAccount&&accountKit.authReturn()){
     openAccount();
   });
 } else if(globalThis.practiceAccount&&practiceAccount.hasSaved()){
-  practiceAccount.restore().then(s=>{ if(s.status==="signed-in") globalThis.practiceSync?.start(); });
+  practiceAccount.restore().then(s=>{ let on=false; try { on=localStorage.getItem("pw-sync-on")==="true"; } catch {} if(s.status==="signed-in"&&on) loadSync().catch(()=>{}); });
 }

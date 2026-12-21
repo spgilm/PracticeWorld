@@ -4,7 +4,7 @@ test.use({storageState:{cookies:[],origins:[]}});
 const url="http://127.0.0.1:8000/";
 
 const capture=async page=>{ const sent=[]; await page.route("**/rest/v1/rpc/pw_bump",r=>{ sent.push(JSON.parse(r.request().postData()||"{}")); r.fulfill({status:204,body:""}); }); return sent; };
-const hide=page=>page.evaluate(()=>{ Object.defineProperty(document,"visibilityState",{value:"hidden",configurable:true}); document.dispatchEvent(new Event("visibilitychange")); });
+const hide=page=>page.evaluate(()=>{ Object.defineProperty(document,"visibilityState",{value:"hidden",configurable:true}); document.dispatchEvent(new Event("visibilitychange",{bubbles:true})); });
 
 test("one count per session, with only the parts opened",async({page})=>{
   await page.addInitScript(()=>{ window.__pwCountTest=true; });
@@ -20,16 +20,20 @@ test("one count per session, with only the parts opened",async({page})=>{
   expect(sent.length).toBe(1);
 });
 
-test("Don't count my visits and Global Privacy Control both stop it",async({page})=>{
-  await page.addInitScript(()=>{ window.__pwCountTest=true; });
+test("Don't count my visits stops it",async({page})=>{
+  await page.addInitScript(()=>{ window.__pwCountTest=true; localStorage.setItem("practiceworld.no-count.v1","true"); });
   const sent=await capture(page);
   await page.goto(url);
   expect(await page.evaluate(()=>practiceSettings.list().some(s=>s.id==="no-count"&&s.label==="Don't count my visits"))).toBe(true);
-  await page.evaluate(()=>localStorage.setItem("practiceworld.no-count.v1","true"));
   await hide(page);
-  await page.evaluate(()=>{ localStorage.removeItem("practiceworld.no-count.v1"); sessionStorage.clear(); });
-  await page.addInitScript(()=>{ Object.defineProperty(navigator,"globalPrivacyControl",{value:true}); });
-  await page.reload();
+  await page.waitForTimeout(300);
+  expect(sent).toEqual([]);
+});
+
+test("Global Privacy Control stops it",async({page})=>{
+  await page.addInitScript(()=>{ window.__pwCountTest=true; Object.defineProperty(navigator,"globalPrivacyControl",{value:true}); });
+  const sent=await capture(page);
+  await page.goto(url);
   await hide(page);
   await page.waitForTimeout(300);
   expect(sent).toEqual([]);

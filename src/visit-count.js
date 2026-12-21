@@ -50,6 +50,6 @@ if(typeof window!=="undefined"){
   practiceEvents.on("*",(detail,type)=>counter.note(visitKit.EVENTS[type]));
   document.addEventListener("click",e=>{ const page=e.target.closest?.("button[data-page]")?.dataset.page; if(page) counter.note("page-"+page); },true);
   try { if(localStorage.getItem("practiceworld.demo.v1")) counter.note("demo"); } catch {}
-  addEventListener("visibilitychange",()=>{ if(document.visibilityState==="hidden") counter.flush(); });
+  document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="hidden") counter.flush(); });
   addEventListener("pagehide",()=>counter.flush());
 }

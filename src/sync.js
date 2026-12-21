@@ -144,6 +144,8 @@ const practiceSync=typeof window==="undefined"?null:(()=>{
   }
   const hasKept=()=>{ try { return JSON.parse(localStorage.getItem(KEPT)||"null")?.player===player(); } catch { return false; } };
   globalThis.practiceAccount?.onChange(s=>{ if(s.status==="signed-in"&&enabled()) start(); else if(s.status==="signed-out"){ clearInterval(timer); set("off"); } });
+  // This file loads on demand, often just after sign-in: start now if that already happened.
+  if(globalThis.practiceAccount?.snapshot().status==="signed-in"&&enabled()) setTimeout(start,0);
   if(typeof window!=="undefined"){
     addEventListener("online",()=>{ if(enabled()) run(); });
     addEventListener("offline",()=>{ if(enabled()) set("offline","You're offline. Changes will sync when you're back online."); });

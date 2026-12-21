@@ -68,10 +68,19 @@ test("a newer copy from another device comes down, and Bring back undoes it",asy
   expect(await page.evaluate(()=>localStorage.getItem("practiceworld.goals.v2"))).toBe('["mine","changed"]');
 });
 
+test("sync code loads only after sign-in",async({page})=>{
+  await page.addInitScript(fake);
+  await page.goto(url);
+  expect(await page.evaluate(()=>typeof globalThis.practiceSync)).toBe("undefined");
+  await page.evaluate(()=>openAccount());
+  await page.locator("dialog.account-screen").getByRole("button",{name:"Try as a guest"}).click();
+  await expect(page.locator("#sync-toggle")).toBeVisible();
+});
+
 test("demo mode pauses sync",async({page})=>{
   await page.addInitScript(fake);
   await page.goto(url);
-  await page.evaluate(()=>practiceAccount.guest());
+  await page.evaluate(async()=>{ await practiceAccount.guest(); await practiceLoader.loadAll(practiceLoader.lazy.sync); });
   await page.evaluate(()=>{ localStorage.setItem("practiceworld.demo.v1","1"); localStorage.setItem("pw-sync-on","true"); localStorage.setItem("practiceworld.goals.v2",'["g"]'); });
   const s=await page.evaluate(async()=>{ await practiceSync.run(); return practiceSync.state(); });
   expect(s).toEqual({state:"off",note:"Sync is paused in demo mode."});
