@@ -37,7 +37,10 @@ const stickerView=(()=>{
     const row=el("div",undefined,"sticker-card-row");
     row.append(art(B.find(ids[0])),el("p",(ids.length>1?"New stickers: ":"New sticker: ")+names.join(", ")));
     const tools=el("div",undefined,"sticker-card-tools");
-    tools.append(button("Read aloud",()=>practiceAudio.readText(names.join(". "))),button("Open sticker book",()=>{ card.remove(); openStickerBook(); }),button("Close sticker",()=>card.remove()));
+    // Short words keep the card to two rows on a phone, so it covers less of the activity.
+    const book=button("Sticker book",()=>{ card.remove(); openStickerBook(); }), close=button("Close",()=>card.remove());
+    book.setAttribute("aria-label","Open sticker book"); close.setAttribute("aria-label","Close sticker");
+    tools.append(button("Read aloud",()=>practiceAudio.readText(names.join(". "))),book,close);
     card.append(row,tools);
     if(mode==="full") confetti(card);
     (document.querySelector("dialog[open]")||document.body).append(card);

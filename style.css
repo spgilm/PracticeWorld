@@ -2833,6 +2833,7 @@ html.theme-contrast{--hc-ink:#000000;--hc-paper:#ffffff;--hc-link:#0000c4;--hc-o
  html.theme-contrast body :is(button:disabled,[aria-disabled="true"]):not([style*="background"]){background:var(--hc-paper)!important;color:var(--hc-off)!important;border-style:dashed!important;opacity:1!important}
  html.theme-contrast body a:not([class*="button"]){color:var(--hc-link)!important;text-decoration:underline!important}
  html.theme-contrast body :focus-visible{outline:4px solid var(--hc-focus)!important;outline-offset:3px!important}
+ html.theme-contrast body .video-tile{background:var(--hc-paper)!important;border:2px solid var(--hc-ink)!important}
  html.theme-contrast body .vs-dots span{border:2px solid var(--hc-ink)!important}
  html.theme-contrast body .vs-dots :is(.is-past,.is-current){background:var(--hc-ink)!important}
 }
@@ -2898,8 +2899,15 @@ dialog.quiet-space>button{text-align:center;justify-content:center}
 .chore-table tr>:first-child{width:31%}
 .front-door-choice{align-content:start}
 .advocacy-card button{padding-inline:.4rem;text-align:center}
-.pw-workspace button{overflow-wrap:break-word}
+.lesson-support{display:flex;flex-wrap:wrap;gap:.5rem}
+.pw-workspace .lesson-support>button{flex:1 1 auto;min-width:min-content;margin:0;overflow-wrap:break-word;text-align:center;justify-content:center}
 .advocacy-card>*{font-size:.9rem}
 .advocacy-card>.advocacy-pic{font-size:2rem}
 #play-preferences label.vs-field{display:grid;gap:.35rem;align-items:start}
 #play-preferences label.vs-field select{width:100%;max-width:26rem}
+.sticker-card{padding:.6rem .7rem}
+.sticker-card .sticker-art{width:2.6rem;height:2.6rem}
+.sticker-card-tools{display:grid;grid-template-columns:repeat(3,auto);margin-top:.4rem}
+.sticker-card-tools button{margin:0;padding:.35rem .5rem;min-height:44px;font-size:.92rem;text-align:center;justify-content:center}
+body:is(.large,.letters-wider,.big-buttons) .sticker-card-tools{grid-template-columns:1fr}
+.daily-object small{display:block;font-weight:800;font-size:1em}
