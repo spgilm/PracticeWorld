@@ -1,0 +1,28 @@
+/** game-memory.js — Memory match: find pairs of town pictures. No timer, no score; every flip is
+ * read aloud. Seeded deals keep tests repeatable. */
+const memoryGame=(()=>{
+  const pictures=Object.freeze([["bus","Bus"],["cafe","Coffee cup"],["home","House"],["shop","Shopping cart"],["pet","Paw print"],["book","Book"],
+    ["heart","Heart"],["calendar","Calendar"],["bowling","Bowling ball"],["water","Glass of water"],["bag","Work bag"],["sound","Music"]]);
+  const sizes=Object.freeze([6,8,12]);
+  function rng(seed){ let a=seed>>>0; return ()=>{ a=(a+0x6D2B79F5)>>>0; let t=a; t=Math.imul(t^t>>>15,t|1); t^=t+Math.imul(t^t>>>7,t|61); return ((t^t>>>14)>>>0)/4294967296; }; }
+  function shuffle(list,random){ const out=[...list]; for(let i=out.length-1;i>0;i--){ const j=Math.floor(random()*(i+1)); [out[i],out[j]]=[out[j],out[i]]; } return out; }
+  /** A fresh game of `size` cards: size/2 pictures, each twice, in a seeded order. */
+  function deal(seed,size=8) {
+    if(!sizes.includes(size)) throw new Error("Pick 6, 8 or 12 cards.");
+    const random=rng(seed), picks=shuffle(pictures,random).slice(0,size/2);
+    return {cards:shuffle([...picks,...picks],random).map(([key,label])=>({key,label})),up:[],matched:[],turns:0};
+  }
+  /** Turns card i face up. Two face-up cards that don't match turn back down on the next flip. */
+  function flip(state,i) {
+    if(!Number.isInteger(i)||i<0||i>=state.cards.length||state.matched.includes(i)||state.up.includes(i)) return {...state,event:"none"};
+    let up=state.up.length===2?[]:[...state.up];
+    up.push(i);
+    if(up.length<2) return {...state,up,event:"first"};
+    const [a,b]=up, same=state.cards[a].key===state.cards[b].key;
+    const matched=same?[...state.matched,a,b]:state.matched;
+    return {...state,up:same?[]:up,matched,turns:state.turns+1,event:same?(matched.length===state.cards.length?"done":"match"):"miss"};
+  }
+  const done=state=>state.matched.length===state.cards.length;
+  return {pictures,sizes,deal,flip,done,rng,shuffle};
+})();
+if(typeof module==="object"&&module.exports) module.exports=memoryGame; else globalThis.memoryGame=memoryGame;

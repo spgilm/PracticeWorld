@@ -193,18 +193,33 @@ const placeArt=(()=>{
   if(kind==="street"||kind==="bus") g+='<g class="anim-pass">'+rect(0,236,150,52,"#e0a434",10)+repeat(4,i=>rect(12+i*32,246,24,18,"#bfe0ea",3))+circle(30,290,10,ink)+circle(118,290,10,ink)+(phase==="night"?circle(148,270,5,"#fff3a8"):"")+'</g>';
   return g;
  }
+ // Town growth: things the town gains as stickers add up (town-growth.js). Drawn at the edges so the
+ // middle ground stays clear for people.
+ function growth(ids){
+  const has=id=>ids.includes(id);
+  let g="";
+  if(has("mural")) g+=at(28,104,rect(0,0,150,86,"#f3e2c7",4)+rect(8,8,134,70,"#7fc4c9",3)+circle(44,44,22,"#ffd65a")+path("M8 78Q50 30 92 64T142 50V78Z","#5c9a5a")+path("M96 22l8 8 8-8 8 8","none").replace("/>",' stroke="#fff" stroke-width="3"/>'));
+  if(has("bakery")) g+=at(196,112,rect(0,0,120,98,"#f6d7b0",4)+repeat(6,i=>rect(i*20,0,20,18,i%2?"#fff":"#d6503f"))+rect(14,34,40,30,"#cfe3e4",3)+rect(70,40,34,58,"#9b5d44",3)+circle(34,49,7,"#e0a434"));
+  if(has("bookstore")) g+=at(412,112,rect(0,0,120,98,"#c9d8f0",4)+repeat(6,i=>rect(i*20,0,20,18,i%2?"#fff":"#3d6cb3"))+rect(12,34,46,30,"#fff3c4",3)+repeat(5,i=>rect(16+i*8,40,6,22,["#d6503f","#4f8a49","#e9b949","#3d6cb3","#9b5d44"][i]))+rect(72,40,34,58,"#6d4232",3));
+  if(has("fountain")) g+=at(574,214,`<ellipse cx="60" cy="56" rx="62" ry="18" fill="#9fb3c8"/><ellipse cx="60" cy="50" rx="54" ry="13" fill="#7fc4e9"/>`+rect(54,14,12,38,"#9fb3c8",3)+path("M60 14Q40 -4 30 30M60 14Q80 -4 90 30","none").replace("/>",' stroke="#bfe6ff" stroke-width="4" class="anim-sway"/>'));
+  if(has("flowers")) g+=[18,128,604].map(x=>at(x,198,rect(0,10,96,16,"#9b5d44",3)+repeat(6,i=>circle(10+i*15,8,7,["#ff9fb2","#ffd65a","#c39bff"][i%3])))).join("");
+  if(has("lights")) g+='<path d="M0 34Q180 84 360 40Q540 84 720 34" fill="none" stroke="#4b5565" stroke-width="2"/>'+repeat(16,i=>{const x=22+i*44,y=Math.abs(Math.sin((x/360)*Math.PI))*42+34;return circle(x,y,6,["#ffd65a","#ff9fb2","#9fe0ff","#b6f0a8"][i%4]);});
+  return g?'<g class="scene-growth">'+g+'</g>':"";
+ }
  const cache=new Map();
  function draw(setting,cls="avatar-backdrop",when){
   const kind=Object.hasOwn(aliases,setting)?aliases[setting]:setting;
   const outdoor=["street","park","bus","garden","yard"].includes(kind);
   const sky=when||globalThis.practiceSky?.now()||{phase:"day",season:"none"};
-  const key=outdoor?kind+"|"+sky.phase+"|"+sky.season:kind;
+  const grown=kind==="street"?(globalThis.townGrowth?.current()||[]).map(f=>f.id):[];
+  const key=outdoor?kind+"|"+sky.phase+"|"+sky.season+"|"+grown.join(","):kind;
   if(!cache.has(key)){
    const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");
    svg.setAttribute("viewBox","0 0 720 360");svg.setAttribute("preserveAspectRatio","xMidYMid slice");
    svg.setAttribute("aria-hidden","true");svg.dataset.setting=kind;
    if(outdoor){svg.dataset.phase=sky.phase;svg.dataset.season=sky.season;}
-   svg.innerHTML=(outdoor?outside(kind)+life(kind,true,sky.phase)+skyLayer(sky.phase,sky.season):inside(kind))+finish(outdoor);
+   if(grown.length) svg.dataset.growth=grown.join(" ");
+   svg.innerHTML=(outdoor?outside(kind)+growth(grown)+life(kind,true,sky.phase)+skyLayer(sky.phase,sky.season):inside(kind))+finish(outdoor);
    cache.set(key,svg);
   }
   const copy=cache.get(key).cloneNode(true);copy.classList.add(cls);return copy;

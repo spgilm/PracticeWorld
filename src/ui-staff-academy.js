@@ -9,6 +9,7 @@ function academyCompleted(){
 }
 function academyMarkComplete(id){
   const done=academyCompleted(); done.add(id);
+  globalThis.practiceEvents?.emit("course-done",{id});
   if(typeof academyRememberDate==="function") academyRememberDate(id);
   try { localStorage.setItem(academyStore,JSON.stringify([...done].filter(key=>staffAcademy.courses.some(c=>c.id===key)))); return true; }
   catch { return false; }

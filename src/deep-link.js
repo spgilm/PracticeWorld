@@ -53,4 +53,4 @@ function openDeepLink(){
   else if(kind==="course") openStaffAcademy(id);
   return true;
 }
-window.addEventListener("hashchange",()=>{ if(/^#go=/.test(location.hash)) openDeepLink(); });
+if(typeof window!=="undefined") window.addEventListener("hashchange",()=>{ if(/^#go=/.test(location.hash)) openDeepLink(); });

@@ -3,16 +3,20 @@ const AxeBuilder=require("@axe-core/playwright").default;
 test.use({storageState:{cookies:[],origins:[]}});
 const url="http://127.0.0.1:8000/";
 
-test("deep links open a story, a course, a place and a page, then clear the address",async({page})=>{
-  await page.goto(url+"#go=story:first-day");
+// Each link is opened with a fresh page load, the way a visitor arrives from the About page.
+const fresh=async(page,hash)=>{ await page.goto("about:blank"); await page.goto(url+hash); };
+test("a story deep link opens the story and skips the welcome screen",async({page})=>{
+  await fresh(page,"#go=story:first-day");
   await expect(page.locator("dialog.skills-practice")).toBeVisible();
   await expect(page.getByRole("dialog",{name:"Welcome to PracticeWorld"})).toHaveCount(0);
   expect(new URL(page.url()).hash).toBe("");
-  await page.goto(url+"#go=course:seizure");
+});
+test("course, place and page deep links open their screens",async({page})=>{
+  await fresh(page,"#go=course:seizure");
   await expect(page.locator("dialog.staff-academy")).toContainText(/seizure/i);
-  await page.goto(url+"#go=place:cafe");
+  await fresh(page,"#go=place:cafe");
   await expect(page.locator("#screen-title")).toContainText(/café/i);
-  await page.goto(url+"#go=page:staff");
+  await fresh(page,"#go=page:staff");
   await expect(page.locator('#screen button[data-page="staff"]')).toHaveAttribute("aria-pressed","true");
 });
 

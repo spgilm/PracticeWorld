@@ -2515,3 +2515,54 @@ html.theme-calm button.primary,html.theme-calm .vs-primary{background:#4f6f73;bo
 .build-note-links a{color:#0d5c54;font-weight:600}
 .build-notes-switch[aria-pressed="true"]{background:#0d7a6f;color:#fff}
 footer .build-notes-switch,footer .front-door-link{margin:.4rem .4rem 0 0}
+
+/* Play corner, stickers and mini-games */
+.play-corner{margin:1rem 0}
+.play-corner h3{margin:.2rem 0 .6rem}
+.sticker-card{position:fixed;left:50%;bottom:1rem;transform:translateX(-50%);z-index:60;width:min(26rem,calc(100vw - 2rem));padding:.8rem 1rem;border-radius:1rem;background:#fff;border:3px solid #142b50;box-shadow:0 .8rem 2rem -1rem rgba(20,43,80,.6);animation:pw-rise .35s ease-out}
+.sticker-card-row{display:flex;align-items:center;gap:.8rem}
+.sticker-card-row p{margin:0;font-weight:700}
+.sticker-card-tools{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.6rem}
+.sticker-art{width:3.4rem;height:3.4rem;flex:none}
+.sticker-grid{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(8.5rem,1fr));gap:.8rem}
+.sticker-item{display:flex;flex-direction:column;align-items:center;text-align:center;gap:.25rem;padding:.6rem;border-radius:.8rem;background:#f7f9ff}
+.sticker-item.is-missing{color:#4a5a73}
+.sticker-hint{font-size:.85rem}
+.sticker-confetti{position:absolute;inset:0;pointer-events:none;overflow:visible}
+.sticker-confetti span{position:absolute;left:calc(var(--i) * 7%);top:-6px;width:8px;height:12px;border-radius:2px;background:hsl(calc(var(--i) * 47) 80% 62%);animation:pw-confetti 1.4s ease-in calc(var(--i) * 40ms) both}
+@keyframes pw-rise{from{transform:translate(-50%,1.5rem);opacity:0}to{transform:translate(-50%,0);opacity:1}}
+@keyframes pw-confetti{to{transform:translateY(-5rem) rotate(200deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){.sticker-card,.sticker-confetti span{animation:none}.sticker-confetti{display:none}}
+.mini-game .game-status{font-weight:700;min-height:1.6em}
+.memory-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.5rem;margin:.8rem 0}
+.memory-grid[data-size="6"]{grid-template-columns:repeat(3,minmax(0,1fr))}
+.memory-card{min-height:5.5rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.2rem;border-radius:.8rem;border:2px solid #142b50;background:#3d6cb3;color:#fff;font-weight:700}
+.memory-card.is-open{background:#fff;color:#142b50}
+.memory-card.is-matched{background:#d2f6d9;border-color:#2f7a45}
+.memory-back{font-size:1.8rem}
+.memory-icon{width:2.2rem;height:2.2rem}
+.find-list{display:flex;flex-wrap:wrap;gap:.4rem 1rem;padding:0;list-style:none}
+.find-list li{display:flex;align-items:center;gap:.3rem;padding:.2rem .6rem;border-radius:999px;background:#fff0b8}
+.find-list li.is-found{background:#d2f6d9;text-decoration:line-through}
+.find-pic{font-size:1.4rem}
+.find-scene{display:grid;grid-template-columns:repeat(auto-fill,minmax(4.2rem,1fr));gap:.4rem;padding:.8rem;border-radius:1rem;background:#eaf4e4;margin:.6rem 0}
+.find-item{font-size:2rem;min-height:4.2rem;border-radius:.8rem;background:#fff;border:2px solid #b6c6e2;transform:rotate(var(--r,0deg))}
+.find-item.is-found{background:#d2f6d9;border-color:#2f7a45}
+.route-grid{display:grid;gap:.3rem;margin:.8rem 0;max-width:32rem}
+.route-row{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:.3rem}
+.route-cell{aspect-ratio:1;min-height:44px;border-radius:.5rem;border:2px solid #b6c6e2;background:#d2f6d9;font-size:1.4rem;padding:0}
+.route-cell.kind-building{background:#c9cfdb}
+.route-cell.kind-home,.route-cell.kind-goal{background:#fff0b8}
+.route-cell.kind-road,.route-cell.is-road{background:#5b6573;border-color:#3b4350;background-image:linear-gradient(90deg,transparent 46%,#ffd65a 46% 54%,transparent 54%)}
+.route-cell.is-hint{outline:4px dashed #d6503f;outline-offset:-4px}
+.sort-items,.sort-bins{display:flex;flex-wrap:wrap;gap:.5rem;margin:.8rem 0}
+.sort-item,.sort-bin-button{display:flex;align-items:center;gap:.4rem;min-height:48px}
+.sort-item[aria-pressed="true"]{outline:4px solid #0d7a6f}
+.sort-pic{font-size:1.5rem}
+.sort-bin{flex:1 1 10rem;padding:.5rem;border:2px dashed #b6c6e2;border-radius:.8rem}
+.sort-inside{margin:.3rem 0 0;padding-left:1rem;font-size:.95rem}
+.lemonade-scene{max-height:9rem}
+.lemon-pic{font-size:3rem;margin:.2rem 0}
+.lemon-step{font-size:1.2rem;font-weight:700}
+.lemon-money{display:flex;flex-wrap:wrap;gap:.4rem;margin:.6rem 0}
+.lemon-tray{font-weight:700}

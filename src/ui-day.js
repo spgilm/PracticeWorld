@@ -402,6 +402,7 @@ const dayWorkspace = (() => {
     if(!at.last) nav.append(button("Next step",()=>go(1),"vs-primary"));
     else if(!stepping.finished) nav.append(button("I finished the steps",()=>{
       stepping.finished=true;
+      routineDone(stepping.id);
       renderSteps();
       document.querySelector(".vs-finish button").focus();
     },"vs-primary"));
@@ -443,8 +444,14 @@ const dayWorkspace = (() => {
     (document.querySelector(".vs-step-nav .vs-primary") || document.querySelector(".vs-step-nav button:enabled"))?.focus();
     announce(document.querySelector(".vs-progress").textContent+": "+document.querySelector(".vs-step-label").textContent);
   }
+  /** Tells stickers and the album that an activity was finished. */
+  function routineDone(id) {
+    const item=kit.find(id,currentDay().custom||[]);
+    if(item) globalThis.practiceEvents?.emit("routine-done",{id,group:item.group||"mine"});
+  }
   function markDone(row) {
     const day=currentDay();
+    routineDone(row.id);
     if(!row.completed) update(kit.change(day.rows,row.id,"toggle"));
     stepping=null;
     renderMyDay();

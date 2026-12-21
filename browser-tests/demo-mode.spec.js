@@ -27,7 +27,8 @@ test("demo mode fills every main screen and leaving restores the visitor's own d
   await page.keyboard.press("Escape");
   // 5 My meeting
   await page.evaluate(()=>openMyMeeting());
-  await expect.poll(()=>page.evaluate(()=>[...document.querySelectorAll("dialog[open] textarea, dialog[open] input")].some(n=>/stocking shelves/.test(n.value)))).toBe(true);
+  await page.getByRole("dialog").last().getByRole("button",{name:"See my summary"}).click();
+  await expect(page.getByRole("dialog").last()).toContainText("stocking shelves");
   await page.keyboard.press("Escape");
   // 6 Avatar
   expect(await page.evaluate(()=>JSON.parse(localStorage.getItem("practiceworld.avatar.v1")).style)).toBe("locs");

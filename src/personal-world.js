@@ -4,7 +4,7 @@
  */
 (()=>{"use strict";
 // Local fictional play state; no participant identity, messages, real money or rewards for compliance.
-const decor=[["plant","Plant","🪴"],["art","Wall art","🖼️"],["lamp","Lamp","💡"],["rug","Rug","▧"]];
+const decor=[["plant","Plant","🪴"],["art","Wall art","🖼️"],["lamp","Lamp","💡"],["rug","Rug","▧"],["poster","Town poster","📜"],["lights","String lights","✨"],["shelf","Bookshelf","📚"]];
 const outfits=["teal","blue","plum","gold"],themes=["sage","ocean","sand"];
 const crops=["basil","sunflower","tomato","mint","lavender"],missions=[["garden","Explore gardening"],["bowling","Try bowling"],["apartment","Decorate your space"]];
 /**
