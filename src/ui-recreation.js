@@ -67,7 +67,7 @@ function installPlayPreferences(){
   const display=el("fieldset");
   display.append(el("legend","Visuals and play"));
   root.append(reading,display);
-  for(const [key,label] of [["motion","Allow motion"],["help","Show recreation hints"],["contrast","High contrast"]]){const l=el("label",label),input=el("input");input.type="checkbox";input.checked=rec.access[key];input.addEventListener("change",()=>{rec=recreation.transition(rec,{type:"access",key,value:input.checked});applyPlayPreferences();if(mode!=="home"){render();}input.focus();});l.prepend(input);display.append(l);}
+  for(const [key,label] of [["motion","Allow motion"],["help","Show recreation hints"],["contrast","Plain game boards"]]){const l=el("label",label),input=el("input");input.type="checkbox";input.checked=rec.access[key];input.addEventListener("change",()=>{rec=recreation.transition(rec,{type:"access",key,value:input.checked});applyPlayPreferences();if(mode!=="home"){render();}input.focus();});l.prepend(input);display.append(l);}
   const b=button(rec.access.density==="simple"?"Show full scenery":"Simplify scenery",()=>{rec=recreation.transition(rec,{type:"access",key:"density",value:rec.access.density==="simple"?"full":"simple"});applyPlayPreferences();show();root.querySelector(".play-density-toggle").focus();});
   b.classList.add("play-density-toggle");root.append(b);
   const saves=el("fieldset");saves.append(el("legend","Saved things and offline"),button("Back up or move my data",()=>{root.close();openBackup();}));
@@ -82,13 +82,16 @@ function installPlayPreferences(){
   // Settings added by individual features (Gus, sounds, celebrations, sky…).
   const extras=practiceSettings.list();
   if(extras.length){
-   const fun=el("fieldset",undefined,"fun-extras");fun.append(el("legend","Fun and extras"));
+   // Features can name a group; everything else goes under Fun and extras.
+   const groups=new Map();
+   const groupFor=name=>{if(!groups.has(name)){const set=el("fieldset",undefined,name?"setting-group":"fun-extras");set.append(el("legend",name||"Fun and extras"));groups.set(name,set);}return groups.get(name);};
    for(const item of extras.filter(x=>!(x.lockable&&practiceDisplay.isLocked()))){
+    const fun=groupFor(item.group||"");
     if(item.type==="toggle"){const row=el("label",item.label),box=el("input");box.type="checkbox";box.id="setting-"+item.id;box.checked=!!item.get();box.onchange=()=>item.set(box.checked);row.prepend(box);fun.append(row);}
     else if(item.type==="select"){const row=el("label",item.label,"vs-field"),box=el("select");box.id="setting-"+item.id;for(const [v,l] of item.options){const o=el("option",l);o.value=v;box.append(o);}box.value=item.get();box.onchange=()=>item.set(box.value);row.append(box);fun.append(row);}
     else if(item.type==="action"){const b=button(item.label,()=>{root.close();item.run();});b.dataset.setting=item.id;fun.append(b);}
    }
-   root.append(fun);
+   for(const name of [...groups.keys()].sort((a,b)=>!a-!b))root.append(groups.get(name));
   }
   const setup=el("fieldset",undefined,"setup-lock");setup.append(el("legend","Supporter setup"));
   const lockNote=el("p",undefined,"vs-note");lockNote.setAttribute("role","status");

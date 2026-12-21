@@ -1,15 +1,17 @@
 "use strict";
 /**
  * Look-and-feel settings and the supporter setup lock, saved in this browser.
- * Themes: standard, calm (softer colors, no movement) and dark. Plus reduce motion, bigger buttons and
+ * Themes: standard, calm (softer colors, no movement), dark and high contrast. Plus reduce motion, bigger buttons and
  * the reading options from Play preferences. The setup lock hides schedule editing and other setup controls.
  */
 const practiceDisplay = (() => {
   const KEY = "practiceworld.display.v1", LOCK = "practiceworld.setup-lock";
-  const themes = [["standard", "Standard"], ["calm", "Calm"], ["dark", "Dark"]];
-  const toggles = [["reduce-motion", "Reduce motion everywhere"], ["big-buttons", "Bigger buttons"]];
-  const reading = ["text-first", "roomy", "wide-controls"];
-  let state = { theme: "standard", on: [] };
+  const themes = [["standard", "Standard"], ["calm", "Calm"], ["dark", "Dark"], ["contrast", "High contrast"]];
+  const toggles = [["reduce-motion", "Reduce motion everywhere"], ["big-buttons", "Bigger buttons"], ["easy-font", "Reading-friendly font"]];
+  const reading = ["text-first", "roomy", "wide-controls", "letters-wide", "letters-wider", "lines-wide", "lines-wider"];
+  // Someone whose device asks for more contrast starts with the high-contrast theme until they choose one.
+  const wantsContrast = typeof matchMedia === "function" && matchMedia("(prefers-contrast: more)").matches;
+  let state = { theme: wantsContrast ? "contrast" : "standard", on: [] };
   try { const saved = JSON.parse(localStorage.getItem(KEY) || "null"); if (saved && themes.some(([t]) => t === saved.theme) && Array.isArray(saved.on)) state = { theme: saved.theme, on: saved.on.filter(c => [...toggles.map(([c]) => c), ...reading].includes(c)) }; } catch { /* defaults */ }
   let locked = false;
   try { locked = localStorage.getItem(LOCK) === "on"; } catch { /* unlocked */ }
@@ -29,3 +31,9 @@ const practiceDisplay = (() => {
   return { themes, toggles, get: () => ({ theme: state.theme, on: [...state.on] }), isLocked: () => locked, setTheme, setOption, setLocked, apply };
 })();
 globalThis.practiceDisplay = practiceDisplay;
+// Letter and line spacing (item 94): one choice each, stored as display classes.
+if (typeof practiceSettings !== "undefined") for (const [id, label, wide, wider] of [["letters", "Space between letters", "letters-wide", "letters-wider"], ["lines", "Space between lines", "lines-wide", "lines-wider"]]) {
+  practiceSettings.register({ id, group: "Reading comfort", label, type: "select", options: [["", "Standard"], [wide, "Wide"], [wider, "Extra wide"]],
+    get: () => [wide, wider].find(c => practiceDisplay.get().on.includes(c)) || "",
+    set: v => { for (const c of [wide, wider]) practiceDisplay.setOption(c, c === v); } });
+}

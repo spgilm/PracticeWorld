@@ -1,5 +1,5 @@
 /** Extra settings that features add to Play preferences ("Fun and extras").
- * Each entry: {id, label, type:"toggle"|"select"|"action", get(), set(value), options?:[[value,label]], run?()} */
+ * Each entry: {id, label, type:"toggle"|"select"|"action", get(), set(value), options?:[[value,label]], run?(), group?: heading in Play preferences} */
 const practiceSettings=(()=>{
  "use strict";
  const entries=[];

@@ -1,0 +1,153 @@
+/**
+ * scanner.js — Switch scanning and dwell (roadmap item 91), for people who use one or two switches, a head mouse or eye gaze.
+ * One switch: the highlight moves by itself and Space or Enter picks. Two switches: Space moves, Enter picks.
+ * Rows first: a grid is scanned row by row, then inside the row. Dwell: resting the pointer on a control picks it.
+ */
+const scanKit=(()=>{
+  "use strict";
+  const LOOPS=3; // passes without a pick before the highlight rests
+  /** Groups boxes that sit side by side into rows, top to bottom, left to right. Boxes: [{top,left,height}]. Returns index lists. */
+  function rows(boxes){
+    const order=boxes.map((b,i)=>({...b,i})).sort((a,b)=>a.top-b.top||a.left-b.left), out=[];
+    for(const b of order){
+      const row=out.at(-1), middle=b.top+b.height/2;
+      if(row&&middle<row.bottom&&middle>row.top) row.items.push(b);
+      else out.push({top:b.top,bottom:b.top+b.height,items:[b]});
+    }
+    return out.map(r=>r.items.sort((a,b)=>a.left-b.left).map(b=>b.i));
+  }
+  const start=()=>({level:"rows",row:-1,item:-1,loops:0,resting:false});
+  /** Moves the highlight one step. `groups` is the list of rows. */
+  function next(state,groups){
+    if(!groups.length) return {...start(),resting:true};
+    if(state.level==="items"){
+      const row=groups[state.row]||[];
+      const item=state.item+1;
+      if(item<row.length) return {...state,item};
+      // Twice through a row without a pick goes back to rows.
+      return state.loops>=1?{...start(),row:state.row}:{...state,item:0,loops:state.loops+1};
+    }
+    // A step from rest wakes the scan at the top.
+    if(state.resting) return {...start(),row:0};
+    const row=state.row+1;
+    if(row<groups.length) return {...state,row};
+    const loops=state.loops+1;
+    return loops>=LOOPS?{...start(),resting:true}:{...state,row:0,loops};
+  }
+  /** A press. Returns the new state and the index to activate, or null. */
+  function pick(state,groups){
+    if(state.resting||state.row<0) return {state:next(start(),groups),index:null};
+    const row=groups[state.row]||[];
+    if(state.level==="items") return {state:start(),index:row[state.item]??null};
+    if(row.length===1) return {state:start(),index:row[0]};
+    return {state:{level:"items",row:state.row,item:0,loops:0,resting:false},index:null};
+  }
+  /** The indexes to highlight now. */
+  const shown=(state,groups)=>state.resting||state.row<0?[]:state.level==="items"?[groups[state.row]?.[state.item]].filter(i=>i!==undefined):groups[state.row]||[];
+  /** How full the dwell ring is, 0 to 1. */
+  const dwell=(started,now,time)=>Math.max(0,Math.min(1,(now-started)/time));
+  return {LOOPS,rows,start,next,pick,shown,dwell};
+})();
+if(typeof module==="object"&&module.exports) module.exports=scanKit;
+
+if(typeof window!=="undefined") globalThis.practiceScanner=(()=>{
+  "use strict";
+  const GROUP="Keyboard, switch and eye gaze";
+  const mode=practiceSettings.choice("practiceworld.scan-mode.v1","off",["off","auto","step","dwell"]);
+  const speed=practiceSettings.choice("practiceworld.scan-speed.v1","1500",["800","1500","2500","4000"]);
+  const byRow=practiceSettings.flag("practiceworld.scan-rows.v1",true);
+  const rest=practiceSettings.choice("practiceworld.dwell-time.v1","1000",["600","1000","1500","2000"]);
+  const CONTROLS="button,a[href],input,select,textarea,summary";
+  let state=scanKit.start(), items=[], groups=[], timer=null, target=null, ring=null, startedAt=0, frame=0;
+  const scope=()=>[...document.querySelectorAll("dialog[open]")].pop()||document.body;
+  const TEXT="textarea,input:not([type=checkbox]):not([type=radio]):not([type=button]):not([type=range]):not([type=color]):not([type=file])";
+  const usable=n=>!n.disabled&&n.tabIndex!==-1&&n.getClientRects().length>0&&!n.closest("[hidden],[aria-hidden=true],[inert]")&&getComputedStyle(n).visibility!=="hidden"&&!(n.closest("details:not([open])")&&!n.matches("summary"));
+  function gather(){
+    // Text boxes need a keyboard, so the switches pass over them. Someone can still tap one to type.
+    const found=[...scope().querySelectorAll(CONTROLS)].filter(n=>usable(n)&&!n.matches(TEXT));
+    if(found.length===items.length&&found.every((n,i)=>n===items[i])) return;
+    // The list changed (a new screen or dialog): begin again at the top. Rows are measured once, so scrolling can't reorder them.
+    items=found; state=scanKit.start();
+    const boxes=items.map(n=>{ const r=n.getBoundingClientRect(); return {top:r.top,left:r.left,height:r.height}; });
+    groups=byRow.get()?scanKit.rows(boxes):items.map((_,i)=>[i]);
+  }
+  function paint(){
+    document.querySelectorAll(".scan-row,.scan-now").forEach(n=>n.classList.remove("scan-row","scan-now"));
+    const now=scanKit.shown(state,groups).map(i=>items[i]).filter(Boolean);
+    for(const n of now) n.classList.add(now.length>1?"scan-row":"scan-now");
+    now[0]?.scrollIntoView({block:"nearest",inline:"nearest"});
+    const label=n=>n.getAttribute("aria-label")||(n.labels?.[0]||n).textContent||n.placeholder||"";
+    if(now.length) globalThis.practiceAudio?.readStatus(now.length>1?"Row: "+now.slice(0,3).map(label).join(", "):label(now[0]));
+  }
+  function step(){ gather(); state=scanKit.next(state,groups); paint(); }
+  function activate(node){
+    if(node.matches("select")){ node.selectedIndex=(node.selectedIndex+1)%node.options.length; for(const t of ["input","change"]) node.dispatchEvent(new Event(t,{bubbles:true})); }
+    else if(node.matches(TEXT)) node.focus();
+    else node.click();
+  }
+  function press(){
+    gather();
+    const got=scanKit.pick(state,groups);
+    state=got.state;
+    const node=got.index===null?null:items[got.index];
+    if(node) activate(node);
+    gather(); paint(); clock();
+  }
+  function clock(){ clearInterval(timer); timer=mode.get()==="auto"?setInterval(()=>{ if(!state.resting) step(); },Number(speed.get())):null; }
+  // Typing counts only in a box someone tapped or tabbed to. A box that a dialog focused by itself must not swallow the switch.
+  let tapped=null;
+  document.addEventListener("pointerdown",event=>{ tapped=event.target; },true);
+  document.addEventListener("keydown",event=>{ if(event.key==="Tab") setTimeout(()=>{ tapped=document.activeElement; }); },true);
+  const typing=n=>n instanceof Element&&n===tapped&&n.matches(TEXT);
+  document.addEventListener("keydown",event=>{
+    const m=mode.get();
+    if((m!=="auto"&&m!=="step")||(event.key!==" "&&event.key!=="Enter")||event.ctrlKey||event.metaKey||event.altKey||typing(event.target)) return;
+    event.preventDefault(); event.stopImmediatePropagation();
+    if(event.repeat) return;
+    if(m==="step"&&event.key===" ") step(); else press();
+  },true);
+  // Buttons act on keyup of Space, so stop that too while scanning.
+  document.addEventListener("keyup",event=>{ if(event.key===" "&&["auto","step"].includes(mode.get())&&!typing(event.target)){ event.preventDefault(); event.stopImmediatePropagation(); } },true);
+
+  function endDwell(){ cancelAnimationFrame(frame); ring?.remove(); ring=null; target=null; }
+  function fill(){
+    if(!target||!target.isConnected){ endDwell(); return; }
+    const part=scanKit.dwell(startedAt,performance.now(),Number(rest.get()));
+    const calm=matchMedia("(prefers-reduced-motion: reduce)").matches||document.body.classList.contains("reduce-motion");
+    // The ring fills. With reduced motion a number counts down instead.
+    ring.style.setProperty("--fill",calm?"1":String(part));
+    ring.textContent=calm?String(Math.ceil((1-part)*Number(rest.get())/1000)):"";
+    if(part<1){ frame=requestAnimationFrame(fill); return; }
+    const node=target; ring?.remove(); ring=null; cancelAnimationFrame(frame);
+    activate(node); // stays the target, so the pointer has to leave before it can pick again
+  }
+  document.addEventListener("pointerover",event=>{
+    if(mode.get()!=="dwell"||event.pointerType==="touch"||!(event.target instanceof Element)) return;
+    const node=event.target.closest(CONTROLS+",label");
+    if(node===target) return;
+    endDwell();
+    if(!node||(!node.matches("label")&&!usable(node))) return;
+    target=node; startedAt=performance.now();
+    ring=el("div",undefined,"dwell-ring"); ring.setAttribute("aria-hidden","true");
+    const box=node.getBoundingClientRect();
+    ring.style.left=box.left+box.width/2+"px"; ring.style.top=box.top+box.height/2+"px";
+    (scope()===document.body?document.body:scope()).append(ring);
+    fill();
+  });
+  document.documentElement.addEventListener("pointerleave",endDwell);
+  addEventListener("resize",()=>{ items=[]; });
+  function apply(){
+    const m=mode.get();
+    state=scanKit.start(); items=[]; endDwell();
+    document.body.classList.toggle("dwell-on",m==="dwell");
+    document.querySelectorAll(".scan-row,.scan-now").forEach(n=>n.classList.remove("scan-row","scan-now"));
+    clock();
+    if(m==="auto") step();
+  }
+  practiceSettings.register({id:"scan-mode",group:GROUP,label:"Switch and pointer help",type:"select",options:[["off","Off"],["auto","One switch: the highlight moves, Space or Enter picks"],["step","Two switches: Space moves, Enter picks"],["dwell","Dwell: rest the pointer to pick"]],get:mode.get,set:v=>{ mode.set(v); apply(); }});
+  practiceSettings.register({id:"scan-speed",group:GROUP,label:"One-switch speed",type:"select",options:[["800","Fast"],["1500","Medium"],["2500","Slow"],["4000","Very slow"]],get:speed.get,set:v=>{ speed.set(v); clock(); }});
+  practiceSettings.register({id:"scan-rows",group:GROUP,label:"Scan rows first, then inside the row",type:"toggle",get:byRow.get,set:v=>{ byRow.set(v); apply(); }});
+  practiceSettings.register({id:"dwell-time",group:GROUP,label:"Dwell time",type:"select",options:[["600","Short"],["1000","Medium"],["1500","Long"],["2000","Very long"]],get:rest.get,set:rest.set});
+  if(mode.get()!=="off") addEventListener("load",apply,{once:true});
+  return {mode,apply,step,press,state:()=>state};
+})();

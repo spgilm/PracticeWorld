@@ -1,0 +1,40 @@
+/**
+ * routes.js — Every screen the app can open, for checks that should cover all of them (roadmap item 92).
+ * list() asks the running app, so a new game tile, page or place is covered without editing this file.
+ */
+const EXTRA=[
+  "openMyDay","openWhosPlaying","openAccount","openBackup","openInterests","openSetupWizard","openTour","openQuietSpace","openShortcuts",
+  "openStickerBook","openGoals","openSupporterView","openAvatarEditor","openFeelingsPractice","openInterviewStudio","openMoneyPractice","openMyMeeting",
+  "openTravelTraining","openCareers","openResume","openJobApplication","openWorkday","openBenefits","openJobCoach","openTalkBoard","openMainStreet",
+  "openChapters","openPhotoAlbum","openVetVisit","openRecipes","openChores","openGroceryTrip","openMedRoutine","openTimeSkills","openMoney2",
+  "openConversation","openPhoneCalls","openVideoCall","openTexting","openSocialSim","openToneGame","openAdvocacyCards",
+  "openMemoryGame","openFindGame","openRouteGame","openSortGame","openLemonadeStand","openCafePlay","openMarketPlay","openSkillsPractice","openFrontDoor"
+];
+/** Route names: "page:places", "tile:memory", "fn:openMyDay", "place:library", "talk", "prefs", "academy". */
+const list=page=>page.evaluate(extra=>[
+  ...[...document.querySelectorAll("#screen button[data-page]")].map(b=>"page:"+b.dataset.page),
+  ...playCorner.tiles.map(t=>"tile:"+t.id),
+  // These are classic scripts, so their functions are on window.
+  ...extra.filter(name=>typeof window[name]==="function"||name==="openMyDay").map(name=>"fn:"+name),
+  "talk","prefs","academy"
+],EXTRA);
+/** Opens one screen from a clean start. Returns false when it can't open on its own. */
+async function open(page,route){
+  const ok=await page.evaluate(async name=>{
+    document.querySelectorAll("dialog[open]").forEach(d=>d.close());
+    const [kind,id]=name.split(":");
+    try {
+      if(kind==="page") document.querySelector('#screen button[data-page="'+id+'"]').click();
+      else if(kind==="tile") await playCorner.tiles.find(t=>t.id===id).open();
+      else if(kind==="fn") await (id==="openMyDay"?dayWorkspace.openMyDay:window[id])();
+      else if(kind==="talk") document.getElementById("shared-aac-toggle").click();
+      else if(kind==="prefs") document.querySelector("[aria-controls=play-preferences]").click();
+      else if(kind==="academy") await openStaffAcademy();
+      return true;
+    } catch(error){ return String(error); }
+  },route);
+  await page.waitForTimeout(250);
+  // Back to Home if a route left it, so the next one starts from the same place.
+  return ok;
+}
+module.exports={list,open};
