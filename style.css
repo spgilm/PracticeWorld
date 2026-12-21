@@ -2861,3 +2861,4 @@ header #audio-start{text-align:center}
 .talk-board .talk-cell{padding:.35rem .25rem;font-size:.94rem;overflow-wrap:break-word;hyphens:none}
 .staff-academy :is(.academy-course-search,.academy-state-find){display:grid;gap:.3rem;max-width:24rem;margin:0 0 .75rem}
 #academy-state-find{font:inherit;min-height:48px;padding:.4em .6em;border:2px solid #9bafd0;border-radius:12px;background:#fff;min-width:0;max-width:100%}
+.loading-note{position:fixed;left:50%;top:40%;transform:translateX(-50%);z-index:300;margin:0;padding:.8rem 1.3rem;border:2px solid #435b74;border-radius:.8rem;background:#fff;color:#182e4d;font-weight:700;box-shadow:0 8px 25px #14334426}

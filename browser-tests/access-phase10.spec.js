@@ -136,3 +136,34 @@ test("dwell picks a control after the pointer rests on it, once",async({page})=>
   await page.waitForTimeout(1500);
   await expect(page.locator("#dwell-check"),"it waits for the pointer to leave first").toHaveText("1");
 });
+
+test("a story reads aloud in the recorded voice, highlights words, moves on to the reply and stops",async({page})=>{
+  await page.goto(url);
+  await page.evaluate(()=>{ window.spoken=[]; addEventListener("practice-speech-word",e=>window.spoken.push(e.detail.text)); openSkillsPractice("skill-first-day"); });
+  const dialog=page.locator("dialog[open]");
+  const prompt=await dialog.locator(".lesson-prompt").textContent();
+  await dialog.getByRole("button",{name:"Read aloud",exact:true}).click();
+  await expect.poll(()=>page.evaluate(()=>storyVoice.playing())).toBe(true);
+  await expect(dialog.locator(".read-word.is-reading")).toHaveCount(1);
+  expect(await page.evaluate(()=>window.spoken[0])).toBe(prompt);
+  await dialog.getByRole("button",{name:"Stop reading"}).click();
+  expect(await page.evaluate(()=>storyVoice.playing())).toBe(false);
+  await expect(dialog.locator(".read-word.is-reading")).toHaveCount(0);
+  // After a choice, the reply is read first and then the next part.
+  await dialog.locator(".lesson-answer").first().click();
+  const reply=await dialog.locator(".lesson-feedback").textContent(), next=await dialog.locator(".lesson-prompt,.lesson-outcome").textContent();
+  await page.evaluate(()=>{ window.spoken=[]; });
+  await dialog.getByRole("button",{name:"Read aloud",exact:true}).click();
+  await expect.poll(()=>page.evaluate(()=>[...new Set(window.spoken)]),{timeout:20000}).toEqual([reply,next]);
+});
+
+test("choosing the device's voice skips the recording",async({page})=>{
+  const files=[];
+  page.on("request",r=>{ if(/media\/voices/.test(r.url())) files.push(r.url()); });
+  await page.addInitScript(()=>localStorage.setItem("practiceworld.story-voice.v1","device"));
+  await page.goto(url);
+  await page.evaluate(()=>openSkillsPractice("skill-first-day"));
+  await page.locator("dialog[open]").getByRole("button",{name:"Read aloud",exact:true}).click();
+  await page.waitForTimeout(800);
+  expect(files).toEqual([]);
+});

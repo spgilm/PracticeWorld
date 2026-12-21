@@ -11,6 +11,10 @@ on:
         description: Save the new pictures as the ones to compare with
         type: boolean
         default: false
+      all:
+        description: Photograph every screen instead, to look over by eye
+        type: boolean
+        default: false
 permissions:
   contents: write
 concurrency:
@@ -30,11 +34,14 @@ jobs:
       - name: Compare (or save) the screens
         env:
           UPDATE: ${{ inputs.update }}
+          ALL: ${{ inputs.all }}
         run: |
           node scripts/build.js
           python3 -m http.server 8000 --directory dist > /dev/null 2>&1 &
           trap 'kill $!' EXIT
-          if [ "$UPDATE" = "true" ]; then
+          if [ "$ALL" = "true" ]; then
+            node scripts/all-screens.js screens-report/all
+          elif [ "$UPDATE" = "true" ]; then
             rm -rf browser-tests/screens/baseline
             npx playwright test --config playwright.screens.config.js --update-snapshots
           elif npx playwright test --config playwright.screens.config.js | tee screens.txt; [ "${PIPESTATUS[0]}" -eq 0 ]; then

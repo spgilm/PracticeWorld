@@ -25,7 +25,7 @@ function academyMarkComplete(id){
 function showStaffAcademy(courseId,assignment) {
   // Translations load on demand; English needs nothing extra.
   if(!practiceLanguage.ready()) {
-    practiceLanguage.prepare().then(()=>showStaffAcademy(courseId,assignment)).catch(()=>{ practiceLanguage.set("en"); showStaffAcademy(courseId,assignment); announce?.("The translation could not load, so the academy opened in English."); });
+    practiceLoader.busy(practiceLanguage.prepare(),"Opening the Staff academy…").then(()=>showStaffAcademy(courseId,assignment)).catch(()=>{ practiceLanguage.set("en"); showStaffAcademy(courseId,assignment); announce?.("The translation could not load, so the academy opened in English."); });
     return;
   }
   const data=staffAcademy, E=globalThis.practiceEngine;

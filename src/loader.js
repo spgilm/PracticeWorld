@@ -64,7 +64,20 @@ const practiceLoader=(()=>{
  }
  /** Load a named group: all downloads start at once, then run in order. */
  const loadGroup=name=>{ warm(lazy[name]); return loadAll(lazy[name]); };
- const api={lazy,assetUrl,loadScript,loadAll,loadGroup,warm,loaded:path=>pending.has(path)};
+ /** Shows a small "Opening…" note when a job takes longer than a moment. Returns the same promise. */
+ function busy(job,text){
+  let note=null;
+  const timer=setTimeout(()=>{
+   note=document.createElement("p");
+   note.className="loading-note"; note.setAttribute("role","status"); note.textContent=text;
+   // An open dialog covers the page, so the note goes inside it.
+   ([...document.querySelectorAll("dialog[open]")].pop()||document.body).append(note);
+  },350);
+  const done=()=>{ clearTimeout(timer); note?.remove(); };
+  job.then(done,done);
+  return job;
+ }
+ const api={lazy,busy,assetUrl,loadScript,loadAll,loadGroup,warm,loaded:path=>pending.has(path)};
  if(typeof module!=="undefined") module.exports=api;
  globalThis.practiceLoader=api;
  return api;
