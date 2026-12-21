@@ -1,8 +1,11 @@
 /** Staff academy dialog: course list, then Learn, Practice and Check for each course.
- * Only completed course ids, their dates, the chosen state and a practice-shift score are kept, in this browser.
+ * Browser records include course ids and dates, the last refresher date, state and shift summaries.
  * No names, answers or notes are stored. */
 "use strict";
 const academyStore="practiceworld.academy.v1";
+function academyExplanation(ok,answer,why){
+  return (ok?staffT("Correct."):staffT("Not quite. The answer is “{answer}”.",{answer:staffT(answer)}))+" "+staffT(why);
+}
 function academyCompleted(){
   try { const ids=JSON.parse(localStorage.getItem(academyStore) || "[]"); return new Set(Array.isArray(ids)?ids.filter(id=>typeof id==="string"):[]); }
   catch { return new Set(); }
@@ -245,7 +248,7 @@ function openStaffAcademy(courseId,assignment) {
         const ok=Number(values.get("q"+i))===correct;
         if(ok) right++;
         const note=form.querySelectorAll(".academy-why")[i];
-        note.textContent=(ok?staffT("Correct."):staffT("Not quite. The answer is “{answer}”.",{answer:staffT(options[correct])}))+" "+staffT(why);
+        note.textContent=academyExplanation(ok,options[correct],why);
         note.dataset.result=ok?"correct":"retry";
       });
       const all=right===c.check.length;

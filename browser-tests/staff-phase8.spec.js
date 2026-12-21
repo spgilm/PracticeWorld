@@ -110,3 +110,44 @@ test("assigned courses keep their state and language without changing local rule
   await expect(dialog.locator(".academy-state select")).toHaveValue("RI");
   expect(await page.evaluate(()=>localStorage.getItem("practiceworld.academy-state"))).toBe("RI");
 });
+
+test("practice certificates and self-paced refreshers use only completed courses",async({page})=>{
+  await page.setViewportSize({width:375,height:740});
+  await page.addInitScript(()=>{window.__printed=0;window.print=()=>{window.__printed++;};});
+  await page.goto(url);
+  await page.evaluate(()=>{
+    localStorage.setItem("practiceworld.academy.v1",JSON.stringify(["seizure","privacy","mobility","grief"]));
+    localStorage.setItem("practiceworld.academy-dates.v1",JSON.stringify({seizure:"2026-01-02"}));
+    openStaffAcademy();
+  });
+  const dialog=page.locator("dialog.staff-academy");
+  const press=name=>dialog.getByRole("button",{name,exact:true}).click();
+  await press("My practice record");
+  await expect(dialog.locator("select option")).toHaveCount(4);
+  await dialog.getByLabel("Completed course").selectOption("seizure");
+  await dialog.getByLabel("Name to print (not saved)").fill("Example Staff");
+  await press("Print certificate of practice");
+  await expect.poll(()=>page.evaluate(()=>window.__printed)).toBe(1);
+  const sheet=page.locator("#print-sheet");
+  for(const line of ["Certificate of practice","Seizure first aid","Practice only. Not a certification.","Example Staff","Jan 2, 2026"]){
+    await expect(sheet).toContainText(line);
+  }
+  await press("5-minute refresher");
+  await press("Back to my record");
+  await expect(dialog).not.toContainText("Last refresher");
+  await press("5-minute refresher");
+  const prompts=new Set();
+  for(let i=1;i<=10;i++){
+    await expect(dialog.getByRole("heading",{name:new RegExp("Step "+i+" of 10")})).toBeFocused();
+    prompts.add(await dialog.locator(".lesson-prompt").innerText());
+    await dialog.locator(".refresher-options button").first().click();
+    await expect(dialog.locator(".academy-why")).not.toBeEmpty();
+    await press(i===10?"Finish refresher":"Next");
+  }
+  expect(prompts.size).toBe(10);
+  await expect(dialog.getByRole("heading",{name:"Refresher complete"})).toBeFocused();
+  await press("Back to my record");
+  await expect(dialog).toContainText("Last refresher");
+  expect(await page.evaluate(()=>localStorage.getItem("practiceworld.academy-refresher.v1"))).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+  expect(await page.evaluate(()=>JSON.stringify(localStorage))).not.toContain("Example Staff");
+});

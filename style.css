@@ -2727,3 +2727,13 @@ body.pictures-first .lesson-prompt,body.pictures-first .lesson-outcome{font-size
 .assignment-options label:has(:checked){font-weight:800}
 .assignment-review{padding-inline-start:1.6rem;line-height:1.65;overflow-wrap:anywhere}
 @media print{.assignment-print{break-inside:avoid}.assignment-print p{margin:.65rem 0}}
+
+.record-practice,.refresher-options{display:grid;gap:.55rem;margin:.75rem 0;min-width:0}
+.record-practice .vs-field{margin:0}
+.record-practice button,.refresher-options button{width:100%;min-height:48px;margin:0;overflow-wrap:anywhere}
+.record-practice .vs-note{margin:0 0 .5rem}
+@media print{
+  .practice-certificate{border:2pt solid currentColor;padding:1.25rem;text-align:center;break-inside:avoid}
+  .practice-certificate h2{font-size:22pt}
+  .practice-certificate strong{display:block;border-top:1pt solid currentColor;margin-top:1.5rem;padding-top:1rem}
+}

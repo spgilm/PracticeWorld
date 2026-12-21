@@ -132,6 +132,8 @@ Implemented in Staff → Staff academy → Create a practice link. Select the st
 
 ## 77. Refresher and course certificates
 
+Implemented under My practice record. Refreshers show up to ten unique prompts with feedback, one at a time. A smaller completed pool produces a shorter review. Only the last finish date is retained for refreshers. A certificate distinguishes the recorded practice date from the print date.
+
 - **See:**
   - "5-minute refresher": 10 questions mixed from courses already finished. Only the date it was done is kept.
   - Each finished course gets a printable "Certificate of practice" saying "Practice only. Not a certification."

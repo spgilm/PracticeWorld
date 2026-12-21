@@ -200,7 +200,8 @@ function runPracticeShift(page,back,sim){
  * @param {string} stateKey Chosen state rules.
  */
 function renderPracticeRecord(page,back,stateKey){
-  const record=practiceRecord.build({courses:staffAcademy.courses,completed:academyCompleted(),dates:academyDates(),
+  const completed=academyCompleted();
+  const record=practiceRecord.build({courses:staffAcademy.courses,completed,dates:academyDates(),
     shift:academyShift(),stateName:(staffAcademy.states[stateKey]||stateRules.list.find(s=>s.code===stateKey))?.name},{t:staffT,locale:practiceLanguage.locale()});
   const heading=el("h3",staffT("My practice record"));
   heading.tabIndex=-1;
@@ -236,7 +237,40 @@ function renderPracticeRecord(page,back,stateKey){
     parts.push(notice.cloneNode(true),table.cloneNode(true),shift.cloneNode(true));
     printSheet(record.title,parts);
   },"vs-primary");
-  page.replaceChildren(heading,notice,table,shift,nameLabel,print,button(staffT("Back to courses"),back));
+  const practice=el("section",undefined,"record-practice");
+  const finished=record.rows.filter(r=>r.done);
+  if(finished.length){
+    const refresh=button(staffT("5-minute refresher"),()=>{
+      const pool=staffAcademy.courses.filter(c=>completed.has(c.id));
+      renderRefresher(page,refresher.pick(pool),()=>renderPracticeRecord(page,back,stateKey));
+    });
+    practice.append(refresh,el("p",staffT("Up to 10 questions from completed courses. No timer. Only the finish date is saved."),"vs-note"));
+    let last="";
+    try { last=localStorage.getItem(refresherDateKey); } catch {}
+    if(/^\d{4}-\d{2}-\d{2}$/.test(last||"")) practice.append(el("p",staffT("Last refresher · {date}",{date:last})));
+    const label=el("label",staffT("Completed course"),"vs-field");
+    const select=el("select");
+    for(const row of finished){
+      const option=el("option",row.title);
+      option.value=row.id;
+      select.append(option);
+    }
+    label.append(select);
+    const certificate=button(staffT("Print certificate of practice"),()=>{
+      const row=finished.find(r=>r.id===select.value);
+      if(!row) return;
+      const parts=[el("h2",row.title)];
+      if(name.value.trim()) parts.push(el("p",staffT("Name: {name}",{name:name.value.trim()})));
+      parts.push(el("p",row.date?staffT("Practice date · {date}",{date:row.date}):staffT("Practice date unavailable.")),
+        el("p",staffT("Printed · {date}",{date:practiceRecord.today()})),
+        el("strong",staffT("Practice only. Not a certification.")));
+      const certificateBody=el("section",undefined,"practice-certificate");
+      certificateBody.append(...parts);
+      printSheet(staffT("Certificate of practice"),[certificateBody]);
+    });
+    practice.append(label,certificate);
+  } else practice.append(el("p",staffT("Finish a course to unlock refreshers and printable practice certificates.")));
+  page.replaceChildren(heading,notice,nameLabel,practice,print,table,shift,button(staffT("Back to courses"),back));
   heading.focus();
 }
 
@@ -345,4 +379,49 @@ function renderAssignmentBuilder(page,initialState,back){
     title.focus();
   }
   edit();
+}
+
+
+const refresherDateKey="practiceworld.academy-refresher.v1";
+
+/** Present one untimed question at a time. Leaving early never records a completion. */
+function renderRefresher(page,items,back){
+  const exit=()=>{ stopSpeech(); back(); };
+  function show(index){
+    stopSpeech();
+    const {title,check:[prompt,options,correct,why]}=items[index];
+    const heading=el("h3",staffT("Step {n} of {total}",{n:index+1,total:items.length})+" · "+staffT(title));
+    heading.tabIndex=-1;
+    const choices=el("div",undefined,"lesson-choices refresher-options");
+    const feedback=el("p",undefined,"academy-why");
+    feedback.setAttribute("role","status");
+    const last=index===items.length-1;
+    const next=button(last?staffT("Finish refresher"):staffT("Next"),()=>last?finish():show(index+1),"vs-primary");
+    next.hidden=true;
+    options.forEach((option,i)=>choices.append(button(staffT(option),()=>{
+      stopSpeech();
+      for(const b of choices.children) b.disabled=true;
+      const ok=i===correct;
+      feedback.textContent=academyExplanation(ok,options[correct],why);
+      feedback.dataset.result=ok?"correct":"retry";
+      next.hidden=false;
+      next.focus();
+    },"lesson-answer")));
+    const read=button(staffT("Read aloud"),()=>practiceLanguage.read(feedback.textContent||[prompt,...options]));
+    const actions=el("div",undefined,"day-actions");
+    actions.append(next,read,button(staffT("Back to my record"),exit));
+    page.replaceChildren(heading,el("p",staffT(prompt),"lesson-prompt"),choices,feedback,actions);
+    heading.focus();
+  }
+  function finish(){
+    stopSpeech();
+    const heading=el("h3",staffT("Refresher complete"));
+    heading.tabIndex=-1;
+    page.replaceChildren(heading);
+    try { localStorage.setItem(refresherDateKey,practiceRecord.today()); }
+    catch { page.append(el("p",staffT("This device could not save the date."))); }
+    page.append(button(staffT("Back to my record"),exit));
+    heading.focus();
+  }
+  if(items.length) show(0); else exit();
 }

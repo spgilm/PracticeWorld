@@ -203,4 +203,19 @@ Print team checklist|Imprimir lista del equipo|Imprimir lista da equipe|Enprime 
 Name ________________   Date __________|Nombre ________________   Fecha __________|Nome ________________   Data __________|Non ________________   Dat __________
 Edit selection|Editar selección|Editar seleção|Chanje seleksyon an
 The link shares only courses and state. Scores stay on each device.|El enlace solo comparte cursos y estado. Los resultados quedan en cada dispositivo.|O link compartilha apenas cursos e estado. Os resultados ficam em cada dispositivo.|Lyen an pataje sèlman kou ak eta. Rezilta yo rete sou chak aparèy.
+5-minute refresher|Repaso de 5 minutos|Revisão de 5 minutos|Revizyon 5 minit
+Up to 10 questions from completed courses. No timer. Only the finish date is saved.|Hasta 10 preguntas de cursos completados. Sin límite de tiempo. Solo se guarda la fecha de finalización.|Até 10 perguntas de cursos concluídos. Sem cronômetro. Só a data de conclusão é salva.|Jiska 10 kesyon sou kou ou fini. Pa gen limit tan. Se sèlman dat ou fini an ki anrejistre.
+Last refresher · {date}|Último repaso · {date}|Última revisão · {date}|Dènye revizyon · {date}
+Completed course|Curso completado|Curso concluído|Kou ou fini
+Print certificate of practice|Imprimir constancia de práctica|Imprimir comprovante de prática|Enprime atestasyon pratik
+Practice date · {date}|Fecha de práctica · {date}|Data da prática · {date}|Dat pratik · {date}
+Practice date unavailable.|Fecha de práctica no disponible.|Data da prática indisponível.|Dat pratik la pa disponib.
+Printed · {date}|Impreso · {date}|Impresso · {date}|Enprime · {date}
+Practice only. Not a certification.|Solo práctica. No es una certificación.|Apenas prática. Não é uma certificação.|Pratik sèlman. Se pa yon sètifikasyon.
+Certificate of practice|Constancia de práctica|Comprovante de prática|Atestasyon pratik
+Finish a course to unlock refreshers and printable practice certificates.|Complete un curso para acceder a repasos y constancias de práctica imprimibles.|Conclua um curso para acessar revisões e comprovantes de prática para imprimir.|Fini yon kou pou jwenn revizyon ak atestasyon pratik pou enprime.
+Finish refresher|Finalizar repaso|Concluir revisão|Fini revizyon an
+Back to my record|Volver a mi registro|Voltar ao meu registro|Retounen nan dosye mwen
+Refresher complete|Repaso completado|Revisão concluída|Revizyon fini
+This device could not save the date.|Este dispositivo no pudo guardar la fecha.|Este dispositivo não conseguiu salvar a data.|Aparèy sa a pa t kapab anrejistre dat la.
 `.trim().split("\n"));
