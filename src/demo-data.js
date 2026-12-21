@@ -6,17 +6,25 @@
  */
 const demoMode=(()=>{
   const PREFIX="practiceworld.", FLAG="practiceworld.demo.v1", BACKUP="practiceworld.demo.backup";
-  const kit=name=>globalThis[name]||(typeof require==="function"?require({dayKit:"./day.js",myToolsKit:"./my-tools.js",interviewKit:"./interview.js",meetingKit:"./meeting.js",avatarKit:"./avatar.js",staffAcademy:"./staff-academy.js"}[name]):null);
+  // Browser scripts share these names as globals; Node tests load the same files.
+  const load=(have,file)=>have!==undefined?have:require(file);
+  const kits=()=>({
+    D:load(typeof dayKit!=="undefined"?dayKit:undefined,"./day.js"),
+    T:load(typeof myToolsKit!=="undefined"?myToolsKit:undefined,"./my-tools.js"),
+    I:load(typeof interviewKit!=="undefined"?interviewKit:undefined,"./interview.js"),
+    M:load(typeof meetingKit!=="undefined"?meetingKit:undefined,"./meeting.js"),
+    A:load(typeof avatarKit!=="undefined"?avatarKit:undefined,"./avatar.js"),
+    S:load(typeof staffAcademy!=="undefined"?staffAcademy:undefined,"./staff-academy.js")});
   const pad=n=>String(n).padStart(2,"0");
   const day=date=>date.getFullYear()+"-"+pad(date.getMonth()+1)+"-"+pad(date.getDate());
   const daysAgo=(date,n)=>day(new Date(date.getFullYear(),date.getMonth(),date.getDate()-n));
 
   /** The sample person: Avery, 27, works mornings at a grocery store and is learning the bus. */
   function entries(date=new Date()) {
-    const D=kit("dayKit"),T=kit("myToolsKit"),I=kit("interviewKit"),M=kit("meetingKit"),A=kit("avatarKit"),S=kit("staffAcademy");
+    const {D,T,I,M,A,S}=kits();
     const rows=[["wake-up",true],["get-dressed",true],["breakfast",true],["bus",true],["start-shift",true],["stock-shelves",false],["work-break",false],["end-shift",false],["grocery",false],["call-friend",false],["custom-1",false],["dinner",false]];
     const plan=D.savePlan({view:"full",rows:rows.map(([id,completed])=>({id,completed})),custom:[
-      {id:"custom-1",label:"Feed Biscuit",emoji:"🐟",steps:[{label:"Get the fish food",emoji:"🥫"},{label:"Give one pinch",emoji:"🤏"},{label:"Put the lid back",emoji:"✅"}]}]},date);
+      {id:"custom-1",label:"Feed Biscuit",emoji:"🐾",steps:[{label:"Get the fish food",emoji:"📦"},{label:"Give one pinch",emoji:"🐾"},{label:"Put the lid back",emoji:"✅"}]}]},date);
     const tools=T.saveTools({likes:"Music, the bus, cooking pasta, my fish Biscuit.",helps:"Pictures of the steps. A heads-up before something changes.",
       hard:"Loud rooms. Being rushed.",ask:"I say “Can you show me?”",breaks:"Headphones and a short walk.",people:"My sister Dana and my job coach Luis."},
       [{text:"Take the 7:40 bus on my own",done:true},{text:"Cook a new meal each week",done:false},{text:"Ask for help at work",done:false}],
@@ -46,11 +54,13 @@ const demoMode=(()=>{
   /** Sets the visitor's data aside in one backup key, then writes the sample. Safe to call twice. */
   function start(storage,date=new Date()) {
     if(active(storage)) return false;
+    // Build the sample first, so nothing of the visitor's is moved if anything goes wrong.
+    const sample=entries(date);
     const keep={};
     for(const k of keysOf(storage)) if(k!==BACKUP && k!==FLAG) keep[k]=storage.getItem(k);
     storage.setItem(BACKUP,JSON.stringify(keep));
     for(const k of Object.keys(keep)) storage.removeItem(k);
-    for(const [k,v] of entries(date)) storage.setItem(k,v);
+    for(const [k,v] of sample) storage.setItem(k,v);
     storage.setItem(FLAG,"on");
     return true;
   }

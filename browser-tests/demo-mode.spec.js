@@ -8,8 +8,7 @@ test("demo mode fills every main screen and leaving restores the visitor's own d
   await page.evaluate(()=>{localStorage.setItem("practiceworld.mytools.v1",'{"version":1,"about":{"likes":"My own likes"},"goals":[],"wheel":["A","B"]}');localStorage.setItem("practiceworld.sky","day");});
   await page.reload();
   await page.getByRole("button",{name:"Play preferences",exact:true}).click();
-  await page.locator('[data-setting="demo"]').click();
-  await page.waitForLoadState("load");
+  await Promise.all([page.waitForEvent("load"),page.locator('[data-setting="demo"]').click()]);
   const banner=page.getByRole("region",{name:"Demo data"});
   await expect(banner).toBeVisible();
   await expect(banner).toContainText("Avery");
@@ -37,8 +36,7 @@ test("demo mode fills every main screen and leaving restores the visitor's own d
   await expect(page.getByText(/Courses · 6 of \d+ complete/)).toBeVisible();
   await page.keyboard.press("Escape");
   // 8 Leave: the banner goes and the visitor's own data is back.
-  await page.getByRole("button",{name:"Leave demo",exact:true}).click();
-  await page.waitForLoadState("load");
+  await Promise.all([page.waitForEvent("load"),page.getByRole("button",{name:"Leave demo",exact:true}).click()]);
   await expect(page.getByRole("region",{name:"Demo data"})).toHaveCount(0);
   const back=await page.evaluate(()=>({tools:localStorage.getItem("practiceworld.mytools.v1"),sky:localStorage.getItem("practiceworld.sky"),demo:localStorage.getItem("practiceworld.demo.v1"),avatar:localStorage.getItem("practiceworld.avatar.v1")}));
   expect(back.tools).toContain("My own likes");
@@ -49,8 +47,7 @@ test("demo mode fills every main screen and leaving restores the visitor's own d
 
 test("the front door offers the demo",async({page})=>{
   await page.goto(url+"#welcome");
-  await page.getByRole("button",{name:"Just looking? Explore with sample data"}).click();
-  await page.waitForLoadState("load");
+  await Promise.all([page.waitForEvent("load"),page.getByRole("button",{name:"Just looking? Explore with sample data"}).click()]);
   await expect(page.getByRole("region",{name:"Demo data"})).toBeVisible();
   expect(new URL(page.url()).hash).toBe("");
 });
