@@ -37,7 +37,7 @@ const stickerView=(()=>{
     const row=el("div",undefined,"sticker-card-row");
     row.append(art(B.find(ids[0])),el("p",(ids.length>1?"New stickers: ":"New sticker: ")+names.join(", ")));
     const tools=el("div",undefined,"sticker-card-tools");
-    tools.append(button("Read aloud",()=>practiceAudio.readText(names.join(". "))),button("Open sticker book",()=>{ card.remove(); openStickerBook(); }),button("Close",()=>card.remove()));
+    tools.append(button("Read aloud",()=>practiceAudio.readText(names.join(". "))),button("Open sticker book",()=>{ card.remove(); openStickerBook(); }),button("Close sticker",()=>card.remove()));
     card.append(row,tools);
     if(mode==="full") confetti(card);
     (document.querySelector("dialog[open]")||document.body).append(card);

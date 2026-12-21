@@ -37,10 +37,24 @@ function renderPersonal(){
  for(const color of personalWorld.palette)add("Choose "+color,()=>{paintColor=color;render();focusTitle();},paintColor===color);
  add("Clear painting",()=>act("clearPainting"));add("Save painting to gallery",()=>{rec=recreation.transition(rec,{type:"saveArt",tiles:personal.painting});announce("Painting saved to your gallery.");});
  }else if(personalRoom==="pets"){
+ // Pets 2.0: the chosen companion and its care are saved; growth and tricks come from pet-care.js.
+ let pet=petCare.load();
+ if(!personal.pet&&pet.kind)personal=personalWorld.transition(personal,{type:"pet",id:pet.kind});
+ if(personal.pet!==pet.kind){pet=petCare.choose(pet,personal.pet);petCare.save(pet);}
  if(personal.pet)scene.append(recreationArt(personal.pet==="cat"?"pet":personal.pet));scene.append(el("div",personal.pet?({cat:"🐈",dog:"🐕",rabbit:"🐇"}[personal.pet])+" "+personal.pet:"Choose a fictional companion, or just visit.","pet-display"));
  if(personal.petAction)scene.append(el("p",({play:"Your companion played with you.",brush:"You gently brushed your companion.",rest:"Your companion is resting."})[personal.petAction]));
  for(const id of personalWorld.pets)add("Choose "+id,()=>act("pet",id),personal.pet===id);
- if(personal.pet){for(const id of ["play","brush","rest"])add(id+" with companion",()=>act("petAction",id));add("No companion",()=>act("pet",null));}
+ if(personal.pet){
+  for(const id of ["play","brush","rest"])add(id+" with companion",()=>{const r=petCare.care(petCare.load(),id);petCare.save(r.state);if(r.trick)announce("Your "+personal.pet+" learned a trick: "+r.trick[1]+"!");act("petAction",id);});
+  add("No companion",()=>act("pet",null));
+  const grown=petCare.stage(pet.careDays.length),known=petCare.learned(pet.plays);
+  const info=el("div",undefined,"pet-growth");
+  info.append(el("p","Stage: "+grown+" · Cared for on "+pet.careDays.length+" day"+(pet.careDays.length===1?"":"s")+"."),el("p",known.length?"Tricks: "+known.map(t=>t[1]).join(", ")+".":"Play together to teach a first trick.","vs-note"));
+  const bring=el("label","Bring my pet on outings to the park and town"),box=el("input");box.type="checkbox";box.id="pet-bring";box.checked=pet.bring;
+  box.onchange=()=>{petCare.save({...petCare.load(),bring:box.checked});announce(box.checked?"Your pet will come along on outings.":"Your pet will stay home.");};
+  bring.prepend(box);info.append(bring,button("A visit to the vet",openVetVisit));
+  scene.append(info);
+ }
  }else if(personalRoom==="festival"){
  scene.append(characterIllustration("Morgan","waiting"),el("p",personal.event||"Morgan: Would you like to explore a community event?"));
  for(const id of personalWorld.events)add(id,()=>act("event",id),personal.event===id);
@@ -49,6 +63,7 @@ function renderPersonal(){
  for(const id of personal.memories){scene.append(el("div",titles[id]||id,"memory-card"));add("Remove memory: "+titles[id],()=>act("forgetMemory",id));}
  for(const [id,label] of personalWorld.souvenirs.filter(i=>personal.souvenirs.includes(i[0])))scene.append(el("div","Souvenir: "+label,"memory-card"));
  if(!personal.memories.length)scene.append(el("p","Your album is empty. Save a memory whenever you visit a place you like."));
+ scene.append(button("Open my photo album",()=>openPhotoAlbum()));
  }
  if(personalRoom==="garden")scene.append(el("p","Harvest collection: "+Object.entries(personal.harvests).map(([id,n])=>id+": "+n).join(", ")));
  if(personalWorld.memoryPlaces.includes(personalRoom))add("Save a memory",()=>act("memory",personalRoom),personal.memories.includes(personalRoom));

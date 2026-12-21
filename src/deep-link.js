@@ -48,7 +48,7 @@ function openDeepLink(){
   else if(kind==="tour") openTour();
   else if(kind==="about") location.href="about.html";
   else if(kind==="page") document.querySelector('#screen button[data-page="'+id+'"]')?.click();
-  else if(kind==="place"||kind==="game") launchDayActivity(id);
+  else if(kind==="place"||kind==="game") launchPractice(id);
   else if(kind==="story") openSkillsPractice(id);
   else if(kind==="course") openStaffAcademy(id);
   return true;

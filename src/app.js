@@ -147,6 +147,7 @@ const foldAll=el("div",undefined,"world-catalog-fold-all");foldAll.append(button
 const worlds=el("div",undefined,"grid");for(const id of Object.keys(K.definitions)){const label=id==="grocery"?"Explore the grocery store":id==="cafe"?"Explore the café":"Explore the library";worlds.append(button(label,()=>{W=K.world(id);mode="grocery";grocery=W.start();tokens=[];typed="";customWords=[];render();focusTitle();},"primary"));}p.append(browseSection("workplace","Interactive Workplace",worlds));const activitiesGrid=el("div",undefined,"grid");for(const d of A.activities){const b=button(d.title,()=>{activity=A.start(d.id);activityGroup="all";activitySymbols=true;tokens=[];typed="";customWords=[];mode="activity";render();focusTitle();},"primary");b.append(el("small",d.tag));activitiesGrid.append(b);}p.append(browseSection("hands-on","Hands-on practice",activitiesGrid));
 try{if(K.load(localStorage))p.append(button("Restore saved practice",()=>{try{const saved=K.load(localStorage);if(!saved)return;W=K.world(saved.id);grocery=saved.state;mode="grocery";render();focusTitle();}catch{announce("Saved practice is unavailable or invalid.");}}));}catch{p.append(el("p","Saved practice is unavailable or invalid."));}
 const deletePractice=button("Delete saved practice",()=>{try{K.forget(localStorage);home();focusTitle();announce("Saved practice deleted.");}catch{announce("Browser storage is unavailable.");}});deletePractice.classList.add("delete-practice");const w=el("div",undefined,"grid");for(const c of contexts)w.append(button(c.title,()=>{context=c;mode="aac";tokens=[];typed="";response=c.prompt;render();focusTitle();},"primary"));p.append(browseSection("communication-lab","Workplace Communication Lab",el("p","Use a practice board or your own words to communicate with fictional people."),w));
+  if(typeof townEventBanner==="function") p.append(townEventBanner());
   if(typeof playCorner!=="undefined") p.append(playCorner.section());
   p.append(deletePractice);
   organizeHome(p, {quick,games,edit,exploreChoices,dayButton,staffEntry,studentLessons,staffLessons,foldAll});
@@ -280,7 +281,7 @@ function organizeHome(panel, {quick,games,edit,exploreChoices,dayButton,staffEnt
   const groups = new Map([...(guide?[[guide,"home"]]:[]),[now,"home"],[practice,"home"],[skills,"home"],[lifeTools,"skills"],[academy,"staff"],[quick,"places"],[games,"play"],[deck,"home"],
     [studentLessons,"skills"],[staffLessons,"staff"],[staffEntry,"staff"],[foldAll,"all"]]);
   const categories = {"staff-training":"staff","dsp-academy":"staff",adventures:"play",
-    "hands-on":"play",workplace:"skills","life-skills":"skills",conversations:"places","communication-lab":"skills","play-corner":"play"};
+    "hands-on":"play",workplace:"skills","life-skills":"skills",conversations:"places","communication-lab":"skills","play-corner":"play","town-event":"home"};
   const title=panel.querySelector("#screen-title");
   for (const node of panel.children) {
     if(node===title || groups.has(node)) continue;

@@ -2566,3 +2566,22 @@ footer .build-notes-switch,footer .front-door-link{margin:.4rem .4rem 0 0}
 .lemon-step{font-size:1.2rem;font-weight:700}
 .lemon-money{display:flex;flex-wrap:wrap;gap:.4rem;margin:.6rem 0}
 .lemon-tray{font-weight:700}
+
+/* Story chapters, town events, pets and the photo album */
+.chapter-arc{margin:1rem 0 1.6rem}
+.chapter-scene,.album-scene{width:100%;height:auto;max-height:10rem;border-radius:.8rem}
+.chapter-list{display:grid;gap:.4rem;padding-left:0;list-style:none}
+.chapter-locked{display:block;padding:.6rem .8rem;border:2px dashed #b6c6e2;border-radius:.6rem;color:#4a5a73}
+.chapter-recall{padding:.5rem .8rem;border-left:4px solid #7b4a6c;background:#f6eef4;border-radius:.4rem;font-style:italic}
+.chapter-finale{font-weight:700;color:#2f7a45}
+.town-event-banner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.6rem 1rem;margin:1rem 0;padding:.8rem 1rem;border-radius:1rem;background:#ffdee4;border:2px solid #e2a3b5}
+.town-event-banner strong{font-size:1.15rem}
+.event-kicker{margin:0;font-size:.9rem;color:#6b2f45}
+.event-blurb{margin:.2rem 0}
+.past-events{margin-top:1rem}
+.pet-growth{margin-top:.6rem;padding:.6rem .8rem;border-radius:.8rem;background:#f3f7ee}
+.album-page{display:grid;grid-template-columns:repeat(auto-fill,minmax(14rem,1fr));gap:.8rem}
+.album-photo{margin:0;padding:.5rem .5rem .7rem;background:#fff;border:1px solid #d6dce8;border-radius:.4rem;box-shadow:0 .4rem 1rem -.7rem rgba(20,43,80,.5);transform:rotate(-.6deg)}
+.album-photo:nth-child(even){transform:rotate(.7deg)}
+.album-photo figcaption{margin-top:.4rem;font-size:.92rem}
+@media print{.album-photo{transform:none;break-inside:avoid}}

@@ -14,7 +14,8 @@ const memoryGame=(()=>{
   }
   /** Turns card i face up. Two face-up cards that don't match turn back down on the next flip. */
   function flip(state,i) {
-    if(!Number.isInteger(i)||i<0||i>=state.cards.length||state.matched.includes(i)||state.up.includes(i)) return {...state,event:"none"};
+    // A card already face up can be picked again only after a miss, when both cards turn back down.
+    if(!Number.isInteger(i)||i<0||i>=state.cards.length||state.matched.includes(i)||(state.up.includes(i)&&state.up.length<2)) return {...state,event:"none"};
     let up=state.up.length===2?[]:[...state.up];
     up.push(i);
     if(up.length<2) return {...state,up,event:"first"};

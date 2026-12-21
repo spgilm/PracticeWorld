@@ -1,0 +1,198 @@
+/**
+ * chapters.js — Story series with the same people each time. Chapters are stories in the engine's
+ * format plus two optional fields: a choice can `sets` flags, and a node can show a `recall` line
+ * when an earlier choice set a flag ("Last time you asked Pat for a checklist…"). Flags are kept per
+ * series. Chapters open in order and can be replayed.
+ */
+const storyChapters=(()=>{
+  const n=(text,choices,extra={})=>({text,choices,...extra});
+  const end=text=>({text,end:true});
+  const c=(label,next,feedback,sets)=>sets?{label,next,feedback,sets}:{label,next,feedback};
+  const arcs=Object.freeze([
+    {id:"first-job",title:"My first job",blurb:"Five chapters at Greenway Market with Pat, your supervisor, and Alex, a coworker.",setting:"store",cast:["Pat","Alex"],chapters:[
+      {id:"fj-1",title:"The first morning",start:"start",nodes:{
+        start:n("It's your first morning at Greenway Market. Pat, your supervisor, shows you the stockroom. There's a lot to remember.",[
+          c("Ask Pat for a checklist","list","Pat smiles. “Good idea. I'll write one for you.”",{checklist:true}),
+          c("Try to remember it all","memory","You nod along. Some of it is already fuzzy.",{checklist:false})]),
+        list:n("Pat hands you a short checklist. A coworker walks by with a cart.",[
+          c("Say hi and tell them your name","meet","“I'm Alex,” they say. “Ask me if you get stuck.”",{metAlex:true}),
+          c("Keep reading the checklist","read","You learn the first three jobs by heart.")]),
+        memory:n("Pat asks you to bring out the paper towels. You can't remember which shelf.",[
+          c("Ask Pat which shelf","asked","Pat points to the right shelf. “Asking is always fine.”"),
+          c("Look on every shelf","looked","It takes a while, but you find them.")]),
+        meet:end("You and Alex unload a box together. Your first morning went well."),
+        read:end("You finish the checklist jobs early. Pat notices."),
+        asked:end("You bring the paper towels out. Asking saved time."),
+        looked:end("You find them in the end. Next time you might ask.")}},
+      {id:"fj-2",title:"Learning the stockroom",start:"start",nodes:{
+        start:n("Your second week. You need to open boxes with a box cutter.",[
+          c("Ask how to use it safely","safe","Pat shows you: cut away from your body, blade closed when you're done.",{askedHelp:true}),
+          c("Start cutting right away","rush","The knife slips. You don't get hurt, but it was close.")],
+          {recall:{checklist:"Last time you asked Pat for a checklist. It's on the wall by the stockroom door now.",metAlex:"Alex waves from across the stockroom."}}),
+        safe:n("Boxes are open. The cans need to go on the shelf.",[
+          c("Put old cans in front, new ones behind","rotate","That's called rotating stock. Older food sells first."),
+          c("Put the new cans in front","front","Pat explains: older cans go in front so they sell first.")]),
+        rush:n("Pat saw it happen.",[
+          c("Ask Pat to show you the safe way","show","Pat shows you. You feel better knowing how.",{askedHelp:true}),
+          c("Say you're fine and keep going","fine","Pat says to come find them if anything feels unsafe.")]),
+        rotate:end("The shelf looks neat and the oldest cans are up front."),
+        front:end("You fix the shelf. Now you know how rotating works."),
+        show:end("You finish the boxes safely."),
+        fine:end("You finish, a little more carefully this time.")}},
+      {id:"fj-3",title:"A busy Saturday",start:"start",nodes:{
+        start:n("Saturday is busy. A customer asks you where the rice is. You don't know.",[
+          c("Say “Let me find out for you”","find","You ask a coworker and walk the customer to aisle 6."),
+          c("Say “I don't know” and keep stocking","dunno","The customer looks lost and walks away.")],
+          {recall:{metAlex:"Alex is on register 2 today. You could ask them.",askedHelp:"You remember that asking Pat is always fine."}}),
+        find:n("The rice shelf is almost empty.",[
+          c("Tell Pat the shelf is low","tell","Pat thanks you and brings out more.",{toldPat:true}),
+          c("Leave it for later","later","An hour later, the rice is gone.")]),
+        dunno:n("Pat saw the customer leave.",[
+          c("Ask Pat what to say next time","learn","Pat says: “Let me find out for you” works every time."),
+          c("Say nothing","quiet","You go back to stocking.")]),
+        tell:end("The shelf is full again before the lunch rush."),
+        later:end("You learn to tell someone right away when a shelf is low."),
+        learn:end("You have a new phrase ready for next time."),
+        quiet:end("Your shift ends. Next time you'll try to help.")}},
+      {id:"fj-4",title:"A mistake",start:"start",nodes:{
+        start:n("You put the wrong price tags on a whole row of cereal. A customer points it out.",[
+          c("Tell Pat what happened","own","Pat says thanks for telling them. Mistakes happen.",{owned:true}),
+          c("Quietly switch the tags and hope nobody noticed","hide","You switch most of them, but miss a few.",{owned:false})],
+          {recall:{toldPat:"Last week you told Pat the rice was low. Pat trusts you to speak up."}}),
+        own:n("Pat asks how it happened.",[
+          c("Explain the two price tags looked the same","explain","Pat puts the tags in different colors so it won't happen again."),
+          c("Say “I'm not sure”","unsure","Pat helps you look. The tags were mixed up in the box.")]),
+        hide:n("Later, a customer is charged the wrong price.",[
+          c("Tell Pat now","late","Pat fixes it and thanks you for telling them.",{owned:true}),
+          c("Stay quiet","still","Pat finds out from the customer.")]),
+        explain:end("You and Pat fix the system together."),
+        unsure:end("The problem is solved, and you learned to check the tags."),
+        late:end("It's fixed. You know it's better to tell someone sooner."),
+        still:end("Pat asks you to come tell them next time, right away.")}},
+      {id:"fj-5",title:"The 30-day check-in",start:"start",nodes:{
+        start:n("You've worked here a month. Pat asks to meet for a check-in.",[
+          c("Bring a list of questions","prep","Pat likes that you came ready."),
+          c("Go in without a plan","noprep","You feel nervous, but Pat is friendly.")],
+          {recall:{checklist:"Your checklist from the first day is worn soft from use.",owned:"Pat mentions the price tags: “You told me right away. That matters.”"}}),
+        prep:n("Pat asks what you'd like to learn next.",[
+          c("Say you'd like to try the register","register","Pat sets up training with Alex next week."),
+          c("Say you like stocking and want more hours","hours","Pat adds a Thursday shift.")]),
+        noprep:n("Pat asks if anything is hard.",[
+          c("Say Saturdays are loud and busy","loud","Pat says you can take a short break in the back when you need it."),
+          c("Say everything is fine","fine","Pat says the door is always open.")]),
+        register:end("You're starting register training. A new chapter at work."),
+        hours:end("More hours, doing work you're good at."),
+        loud:end("You have a plan for loud days now."),
+        fine:end("The check-in is done. You know you can come back with questions.")}}
+    ]},
+    {id:"apartment",title:"Moving into my apartment",blurb:"Five chapters with Rosa, your housing coordinator, and Ray, the landlord.",setting:"home",cast:["Rosa","Ray"],chapters:[
+      {id:"ap-1",title:"Seeing the apartment",start:"start",nodes:{
+        start:n("Rosa takes you to see a one-bedroom apartment. Ray, the landlord, opens the door.",[
+          c("Ask where the laundry is","laundry","Ray says the machines are in the basement.",{askedLaundry:true}),
+          c("Look around quietly","look","The kitchen is small but bright.")]),
+        laundry:n("Rosa asks if you have more questions.",[
+          c("Ask how much rent is and when it's due","rent","Rent is due on the first of each month.",{knowsRent:true}),
+          c("Say you've seen enough","enough","Rosa writes down what you liked.")]),
+        look:n("Ray asks what you think.",[
+          c("Say you like it and ask about rent","rent","Rent is due on the first of each month.",{knowsRent:true}),
+          c("Say you want to think about it","think","Rosa says that's a good idea.")]),
+        rent:end("You leave with the facts you need to decide."),
+        enough:end("You liked the apartment. Rosa will call Ray."),
+        think:end("You think it over at home and decide to say yes.")}},
+      {id:"ap-2",title:"Signing the lease",start:"start",nodes:{
+        start:n("It's time to sign the lease. It's four pages long.",[
+          c("Read it with Rosa first","read","Rosa reads it with you and explains the hard words.",{readLease:true}),
+          c("Sign it right away","sign","You sign. You're not sure what it all said.")],
+          {recall:{askedLaundry:"You remember the laundry is in the basement. The lease says it's free.",knowsRent:"You already know rent is due on the first."}}),
+        read:n("One part says you need to tell Ray about repairs in writing.",[
+          c("Ask Rosa to help you save his email","email","Now you have his email in your phone.",{hasEmail:true}),
+          c("Make a note to remember","note","You write it on your fridge list.")]),
+        sign:n("Rosa asks if you want a copy.",[
+          c("Yes, keep a copy","copy","You put the copy in a folder at home.",{readLease:true}),
+          c("No thanks","nocopy","Rosa keeps a copy for you just in case.")]),
+        email:end("You're ready. The keys are yours on Saturday."),
+        note:end("You signed, and you know what the lease asks of you."),
+        copy:end("The lease is signed and in your folder."),
+        nocopy:end("The lease is signed. Rosa has a copy if you need it.")}},
+      {id:"ap-3",title:"Moving day",start:"start",nodes:{
+        start:n("Moving day! Friends are helping carry boxes.",[
+          c("Label each box with its room","label","Everyone knows where each box goes.",{labeledBoxes:true}),
+          c("Just carry everything in","pile","Boxes pile up in the living room.")]),
+        label:n("The bed is in pieces.",[
+          c("Ask a friend to help put it together","bed","Two people make it easy."),
+          c("Sleep on the couch tonight","couch","You'll do the bed tomorrow.")]),
+        pile:n("It's late and you can't find your toothbrush.",[
+          c("Open boxes until you find it","search","You find it in the sixth box."),
+          c("Borrow a new one from the corner store","store","Good thinking. You'll unpack tomorrow.")]),
+        bed:end("Your first night in your own place."),
+        couch:end("A tired, happy first night."),
+        search:end("Found it. Next move, you'll label the boxes."),
+        store:end("Problem solved. Unpacking can wait.")}},
+      {id:"ap-4",title:"Something breaks",start:"start",nodes:{
+        start:n("The kitchen sink starts to drip. Drip, drip, drip.",[
+          c("Tell Ray","tell","You let him know right away."),
+          c("Ignore it","ignore","The drip gets worse over the week.")],
+          {recall:{readLease:"The lease says to tell Ray about repairs in writing.",hasEmail:"You have Ray's email saved in your phone."}}),
+        tell:n("How do you tell him?",[
+          c("Send an email that says what and where","write","“The kitchen sink drips. It started Monday.” Ray replies the same day.",{reportedRepair:true}),
+          c("Mention it if you see him","maybe","You don't see him for a week.")]),
+        ignore:n("There's a puddle under the sink now.",[
+          c("Call Rosa for advice","rosa","Rosa helps you write to Ray.",{reportedRepair:true}),
+          c("Put a bowl under it","bowl","The bowl fills up every day.")]),
+        write:end("A plumber comes on Thursday. The drip is fixed."),
+        maybe:end("You decide to email him after all, and it gets fixed."),
+        rosa:end("It's fixed, and you know what to do next time."),
+        bowl:end("You finally email Ray, and the plumber comes.")}},
+      {id:"ap-5",title:"Meeting the neighbors",start:"start",nodes:{
+        start:n("You hear music next door. You haven't met your neighbors yet.",[
+          c("Knock and say hello","hello","“Hi, I'm your new neighbor.” They invite you to a building cookout."),
+          c("Wait until you see them in the hall","hall","A week later you meet in the hallway.")],
+          {recall:{labeledBoxes:"Your boxes are all unpacked now. The place feels like home.",reportedRepair:"Ray fixed the sink. You know how to ask for help here."}}),
+        hello:n("The cookout is Saturday.",[
+          c("Bring something to share","share","You bring a bag of oranges. People say thanks."),
+          c("Go and just say hi","go","You meet three neighbors.")]),
+        hall:n("The music is loud late at night.",[
+          c("Kindly ask them to turn it down after 10","ask","“Sure, sorry about that!” It's quiet after 10 now."),
+          c("Bang on the wall","bang","They don't know who it was. It's still loud.")]),
+        share:end("You know your neighbors now. Moving in is complete."),
+        go:end("You have friends in the building."),
+        ask:end("Kind words worked. You can sleep."),
+        bang:end("Tomorrow you'll try asking kindly instead.")}}
+    ]}
+  ].map(arc=>Object.freeze({...arc,chapters:arc.chapters.map(ch=>Object.freeze({...ch,setting:arc.setting,cast:arc.cast,group:"chapters"}))})));
+  const fresh=()=>({});
+  /** Saved progress: {arcId:{done:[chapterIds], flags:{name:true|false}}}. Unknown parts are dropped. */
+  function clean(raw) {
+    const out={};
+    if(!raw||typeof raw!=="object") return out;
+    for(const arc of arcs) {
+      const v=raw[arc.id]; if(!v||typeof v!=="object") continue;
+      const done=Array.isArray(v.done)?arc.chapters.map(ch=>ch.id).filter(id=>v.done.includes(id)):[];
+      const flags={};
+      if(v.flags&&typeof v.flags==="object") for(const [k,x] of Object.entries(v.flags)) if(typeof x==="boolean"&&/^[a-zA-Z]{1,30}$/.test(k)) flags[k]=x;
+      out[arc.id]={done,flags};
+    }
+    return out;
+  }
+  const arcOf=id=>arcs.find(a=>a.id===id);
+  /** A chapter is open when it is the first, or the one before it is done. */
+  function isOpen(progress,arcId,index){ const arc=arcOf(arcId); return index===0||!!progress[arcId]?.done.includes(arc.chapters[index-1].id); }
+  /** The remembered line for a node: the first flag that is set wins. */
+  function recall(node,flags){ for(const [flag,line] of Object.entries(node.recall||{})) if(flags?.[flag]===true) return line; return null; }
+  /** Flags set by the choices along a played path. `history` is the engine's list of {label}. */
+  function flagsFrom(chapter,history){
+    const out={}; let at=chapter.start;
+    for(const step of history){ const choice=chapter.nodes[at]?.choices?.find(x=>x.label===step.label); if(!choice) break; Object.assign(out,choice.sets||{}); at=choice.next; }
+    return out;
+  }
+  /** Records a finished chapter; later choices replace earlier ones. */
+  function finish(progress,arcId,chapterId,flags) {
+    const now=clean(progress), arc=arcOf(arcId);
+    const entry=now[arcId]||{done:[],flags:{}};
+    const done=arc.chapters.map(ch=>ch.id).filter(id=>entry.done.includes(id)||id===chapterId);
+    now[arcId]={done,flags:{...entry.flags,...flags}};
+    return now;
+  }
+  return {arcs,fresh,clean,isOpen,recall,flagsFrom,finish,arcOf};
+})();
+if(typeof module==="object"&&module.exports) module.exports=storyChapters; else globalThis.storyChapters=storyChapters;

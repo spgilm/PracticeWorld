@@ -1,0 +1,42 @@
+const {test,expect}=require("@playwright/test");
+test.use({storageState:{cookies:[],origins:[]}});
+const url="http://127.0.0.1:8000/";
+
+test("a choice in chapter 1 changes a line in chapter 2",async({page})=>{
+  await page.goto(url);
+  await page.evaluate(()=>openChapters());
+  const d=page.locator("dialog.story-chapters");
+  await expect(d.getByText("2. Learning the stockroom · Opens after chapter 1")).toBeVisible();
+  await d.getByRole("button",{name:"1. The first morning"}).click();
+  await d.getByRole("button",{name:"Ask Pat for a checklist"}).click();
+  await d.getByRole("button",{name:"Keep reading the checklist"}).click();
+  await expect(d.locator(".lesson-outcome")).toContainText("checklist jobs early");
+  await d.getByRole("button",{name:"Next chapter: Learning the stockroom"}).click();
+  await expect(d.locator(".chapter-recall")).toContainText("asked Pat for a checklist");
+  await expect(page.locator(".sticker-card")).toContainText("Chapter one");
+});
+
+test("a forced date shows the right town event banner, and going adds a photo",async({page})=>{
+  await page.clock.setFixedTime(new Date(2026,6,8,10,0));
+  await page.goto(url);
+  const expected=await page.evaluate(()=>townEvents.eventFor(new Date()).title);
+  const banner=page.getByRole("region",{name:"This week in town"});
+  await expect(banner).toContainText(expected);
+  await banner.getByRole("button").click();
+  await expect(page.locator("dialog.town-event")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await page.evaluate(()=>openPhotoAlbum());
+  await expect(page.locator("dialog.photo-album .album-photo")).toContainText("At the "+expected.toLowerCase());
+  await page.evaluate(()=>{ window.printed=null; window.printSheet=(title,parts)=>{ window.printed=title; }; });
+  await page.locator("dialog.photo-album").getByRole("button",{name:"Print this page"}).click();
+  expect(await page.evaluate(()=>window.printed)).toBe("Photo album");
+});
+
+test("a pet set to come along appears in a park scene",async({page})=>{
+  await page.goto(url);
+  await page.evaluate(()=>localStorage.setItem("practiceworld.pet.v1",JSON.stringify({kind:"dog",careDays:["2026-01-01","2026-01-02","2026-01-03"],plays:4,bring:true})));
+  await page.reload();
+  const pet=await page.evaluate(()=>{ const svg=sceneWithPeople("park","test-scene",["Player"]); const g=svg.querySelector(".scene-pet"); return g&&{pet:g.dataset.pet,stage:g.dataset.stage}; });
+  expect(pet).toEqual({pet:"dog",stage:"grown"});
+  expect(await page.evaluate(()=>!!sceneWithPeople("store","x",[]).querySelector(".scene-pet"))).toBe(false);
+});

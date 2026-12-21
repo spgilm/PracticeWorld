@@ -311,6 +311,14 @@ function sceneWithPeople(setting, cls, people = []) {
     group.querySelectorAll(".avatar-mouth-open").forEach(node => node.remove());
     svg.append(group);
   });
+  // Pets 2.0: a pet that comes along on outings stands at the edge of outdoor scenes.
+  const pet=globalThis.petCare?.load?.();
+  if(pet?.bring && pet.kind && ["park","street","garden","bus"].includes(svg.dataset.setting)) {
+    const holder=document.createElementNS("http://www.w3.org/2000/svg","g");
+    holder.setAttribute("transform","translate(610 300)");
+    holder.innerHTML=petCare.art(pet.kind,petCare.stage(pet.careDays.length));
+    svg.append(holder);
+  }
   return svg;
 }
 

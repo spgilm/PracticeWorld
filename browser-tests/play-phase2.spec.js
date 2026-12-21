@@ -10,7 +10,7 @@ test("finishing a story earns a sticker once and the book lists it",async({page}
   for(let i=0;i<6 && !(await story.locator(".lesson-outcome").count());i++) await story.locator(".lesson-answer").first().click();
   const card=page.locator(".sticker-card");
   await expect(card).toContainText("First story");
-  await card.getByRole("button",{name:"Close"}).click();
+  await card.getByRole("button",{name:"Close sticker"}).click();
   await story.getByRole("button",{name:"Try it again"}).click();
   for(let i=0;i<6 && !(await story.locator(".lesson-outcome").count());i++) await story.locator(".lesson-answer").first().click();
   await expect(page.locator(".sticker-card")).toHaveCount(0);
@@ -38,6 +38,7 @@ test("celebrations Off show no card; Full adds confetti only when motion is allo
 test("ten stickers grow a fountain in the town square",async({page})=>{
   await page.goto(url);
   await page.evaluate(()=>localStorage.setItem("practiceworld.stickers.v1",JSON.stringify({earned:stickerBook.catalog.slice(0,10).map(s=>s.id),seen:{}})));
+  await page.goto("about:blank");
   await page.goto(url+"#welcome");
   await expect(page.locator(".front-door-hero svg[data-setting=street]")).toHaveAttribute("data-growth",/fountain/);
 });

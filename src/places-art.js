@@ -163,6 +163,12 @@ const placeArt=(()=>{
     return base+window+counter+desk+rect(377,46,267,76,ink,4)+repeat(3,i=>rect(393,59+i*20,177-i*14,5,paper)+rect(598,59+i*20,25,5,gold))+
      at(600,78,plant(),.7)+repeat(3,i=>at(78+105*i,0,rect(0,0,3,47,ink)+path("M-25 64L-10 42H12L27 64Z",gold)))+
      rect(39,215,201,13,wood,6)+rect(115,228,19,66,ink)+rect(82,289,84,8,ink);
+   case "bowling":
+    // Bowling alley: lanes running back to a row of pins, a ball return and a score screen.
+    return base+rect(0,150,720,210,"#d9b27c")+repeat(4,i=>path(`M${120+i*130} 150H${200+i*130}L${230+i*150} 360H${40+i*150}Z`,i%2?"#e8c48e":"#f0d3a3"))+
+     repeat(4,i=>repeat(4,j=>at(140+i*130+j*12,128,rect(0,0,8,22,"#fff",4)+rect(0,6,8,3,"#d6503f")))) +
+     rect(40,40,180,70,ink,6)+rect(50,50,160,50,"#163a52",4)+repeat(3,i=>rect(62+i*48,62,36,26,gold,3))+
+     at(600,250,rect(0,0,90,40,"#5c3b30",8)+circle(22,4,14,"#3d6cb3")+circle(50,4,14,"#d6503f")+circle(76,6,12,"#4f8a49"));
    default:
     return base+window+rect(381,149,288,100,teal,18)+rect(360,192,330,83,"#24605e",18)+rect(402,184,245,51,"#57928b",10)+
      path("M415 164L466 154L477 205L426 212Z",gold)+at(25,157,plant())+rect(426,42,126,84,ink)+
