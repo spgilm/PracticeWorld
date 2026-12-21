@@ -49,7 +49,7 @@ function maybeShowFrontDoor(skipOpen=false){
   if(foot && !foot.querySelector(".front-door-link")){
     const link=button("Welcome screen",openFrontDoor,"front-door-link");
     link.dataset.secondaryScan="true";
-    foot.append(" ",link);
+    (foot.querySelector(".footer-links")||foot).append(link);
   }
   if(!skipOpen && frontDoor.shouldShow({role:savedRole(),webdriver:navigator.webdriver===true,hash:location.hash})) openFrontDoor();
 }

@@ -54,7 +54,7 @@ const buildNotesView=(()=>{
       const sw=button("How it's built",()=>set(!on),"build-notes-switch");
       sw.setAttribute("aria-pressed",String(on));
       sw.dataset.secondaryScan="true";
-      foot.append(sw);
+      (foot.querySelector(".footer-links")||foot).append(sw);
     }
     if(on) set(true);
   }
