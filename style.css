@@ -2506,3 +2506,12 @@ html.theme-calm button.primary,html.theme-calm .vs-primary{background:#4f6f73;bo
 .demo-banner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem 1rem;padding:.6rem 1rem;background:var(--sun,#ffe8a3);color:#2b2100;border-bottom:3px solid #c99a00;font-size:.95rem}
 .demo-banner p{margin:0;max-width:60ch}
 .demo-banner .demo-leave{min-height:44px}
+
+/* How it's built notes */
+.build-note{margin:.6rem 0;padding:.6rem .8rem;border:2px dashed #0d7a6f;border-radius:.6rem;background:#f2fbf9;color:#142b50;font-size:.88rem;line-height:1.45;text-align:left;max-width:40rem}
+.build-note strong{display:block;font-size:.8rem;color:#0d7a6f}
+.build-note p{margin:.2rem 0}
+.build-note-links{display:flex;flex-wrap:wrap;gap:.2rem .8rem}
+.build-note-links a{color:#0d5c54;font-weight:600}
+.build-notes-switch[aria-pressed="true"]{background:#0d7a6f;color:#fff}
+footer .build-notes-switch,footer .front-door-link{margin:.4rem .4rem 0 0}

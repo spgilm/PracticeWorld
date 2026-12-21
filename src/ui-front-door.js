@@ -39,7 +39,8 @@ function openFrontDoor(){
 }
 
 /** Show the front door to first-time visitors. Called once by app.js after Home renders (el and button exist by then). */
-function maybeShowFrontDoor(){
+/** Adds the footer link; opens the welcome screen unless a deep link already chose a screen. */
+function maybeShowFrontDoor(skipOpen=false){
   // A small link in the footer reopens the welcome screen at any time.
   const foot=document.querySelector("footer");
   if(foot && !foot.querySelector(".front-door-link")){
@@ -47,5 +48,5 @@ function maybeShowFrontDoor(){
     link.dataset.secondaryScan="true";
     foot.append(" ",link);
   }
-  if(frontDoor.shouldShow({role:savedRole(),webdriver:navigator.webdriver===true,hash:location.hash})) openFrontDoor();
+  if(!skipOpen && frontDoor.shouldShow({role:savedRole(),webdriver:navigator.webdriver===true,hash:location.hash})) openFrontDoor();
 }

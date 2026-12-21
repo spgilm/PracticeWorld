@@ -1,0 +1,79 @@
+/* pages.css — The About page and the case study. One family (Atkinson Hyperlegible, made by the
+   Braille Institute for low-vision readers), the app's navy and a bus-route line down the page:
+   each section is a stop, read in order. */
+@font-face{font-family:"Atkinson Hyperlegible";src:url("src/fonts/atkinson-hyperlegible-latin-400-normal.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Atkinson Hyperlegible";src:url("src/fonts/atkinson-hyperlegible-latin-700-normal.woff2") format("woff2");font-weight:700;font-display:swap}
+:root{--ink:#142b50;--ink-soft:#3c5275;--route:#0d7a6f;--sun:#ffd65a;--sky:#e3f3ff;--paper:#fbfdff;--line:#c9d6ea}
+*{box-sizing:border-box}
+html{font-size:112.5%;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1rem/1.6 "Atkinson Hyperlegible",system-ui,sans-serif}
+a{color:var(--route);text-underline-offset:.18em;text-decoration-thickness:.08em}
+a:hover{color:var(--ink)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:4px}
+.skip{position:absolute;left:-999px;top:.5rem;background:var(--ink);color:#fff;padding:.5rem 1rem;border-radius:6px;z-index:2}
+.skip:focus{left:.5rem}
+
+/* Top bar */
+.bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.9rem clamp(1rem,4vw,2.5rem);background:var(--ink);color:#fff}
+.bar a{color:#fff;text-decoration:none;font-weight:700}
+.bar .home{display:flex;align-items:center;gap:.6rem;font-size:1.1rem}
+.bar .home svg{width:2rem;height:2rem}
+.bar nav{display:flex;gap:1.25rem;flex-wrap:wrap;font-size:.95rem}
+.bar nav a{font-weight:400;text-decoration:underline;text-decoration-color:rgba(255,255,255,.45)}
+
+/* The route */
+.route{position:relative;max-width:68rem;margin:0 auto;padding:2.5rem clamp(1rem,4vw,2.5rem) 3rem calc(clamp(1rem,4vw,2.5rem) + 3.25rem)}
+.route::before{content:"";position:absolute;left:calc(clamp(1rem,4vw,2.5rem) + .95rem);top:3.4rem;bottom:4rem;width:.4rem;border-radius:.2rem;background:var(--route)}
+.stop{position:relative;margin:0 0 3.5rem}
+.stop>h2,.hero h1{position:relative}
+.stop>h2::before,.hero h1::before{content:"";position:absolute;left:-3.05rem;top:.2em;width:1.6rem;height:1.6rem;border-radius:50%;background:var(--sun);border:.3rem solid var(--ink);box-sizing:border-box}
+.hero h1::before{top:.35em;width:1.9rem;height:1.9rem;left:-3.2rem}
+h1,h2,h3{line-height:1.15;margin:0 0 .6rem;font-weight:700}
+h1{font-size:clamp(2.3rem,6.2vw,4.1rem);letter-spacing:-.025em;max-width:13ch}
+h2{font-size:clamp(1.45rem,3vw,1.9rem);letter-spacing:-.01em}
+h3{font-size:1.1rem;margin-top:1.4rem}
+p,li{max-width:62ch}
+.lead{font-size:1.2rem;color:var(--ink-soft);max-width:52ch}
+.quiet{color:var(--ink-soft);font-size:.95rem}
+
+/* Hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2rem 3rem;align-items:start;margin-bottom:4rem}
+.free{display:inline-block;margin:.2rem 0 1.4rem;padding:.2rem .7rem;border-radius:.4rem;background:var(--sky);font-weight:700}
+.actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:.5rem}
+.button{display:inline-flex;align-items:center;min-height:48px;padding:.6rem 1.15rem;border-radius:.6rem;border:2px solid var(--ink);background:#fff;color:var(--ink);font-weight:700;text-decoration:none}
+.button.main{background:var(--route);border-color:var(--route);color:#fff}
+.button:hover{background:var(--sky);color:var(--ink)}
+.button.main:hover{background:var(--ink);border-color:var(--ink);color:#fff}
+
+/* Phone screenshots */
+.phone{margin:0;width:min(17rem,70vw);border:.55rem solid var(--ink);border-radius:1.6rem;overflow:hidden;background:var(--sky);box-shadow:0 1.2rem 2.4rem -1.4rem rgba(20,43,80,.55)}
+.phone img{display:block;width:100%;height:auto;aspect-ratio:390/844;object-fit:cover;object-position:top}
+.phone figcaption{background:var(--ink);color:#fff;font-size:.8rem;padding:.35rem .6rem .1rem;text-align:center}
+.shelf{display:flex;gap:1.25rem;overflow-x:auto;padding:.5rem .25rem 1.25rem;scroll-snap-type:x mandatory}
+.shelf .phone{flex:none;width:12.5rem;scroll-snap-align:start;box-shadow:none}
+
+/* Plain lists */
+.who{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:1.5rem 2rem;padding:0;list-style:none}
+.who li h3{margin-top:0}
+.jumps{padding:0;list-style:none;display:grid;gap:.5rem}
+.jumps a{font-weight:700}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(10rem,1fr));gap:1rem;margin:1.2rem 0;padding:0;list-style:none}
+.facts li{border-left:.3rem solid var(--route);padding:.1rem 0 .1rem .8rem}
+.facts strong{display:block;font-size:1.7rem;line-height:1.1}
+.facts span{color:var(--ink-soft);font-size:.9rem}
+.diagram{max-width:100%;height:auto;margin:1rem 0}
+.diagram text{font-family:"Atkinson Hyperlegible",system-ui,sans-serif}
+.sources{font-size:.92rem}
+table{border-collapse:collapse;margin:1rem 0;font-size:.95rem}
+th,td{text-align:left;padding:.4rem .9rem .4rem 0;border-bottom:1px solid var(--line);vertical-align:top}
+
+footer.page-foot{border-top:1px solid var(--line);padding:1.5rem clamp(1rem,4vw,2.5rem) 2.5rem;color:var(--ink-soft);font-size:.9rem;max-width:68rem;margin:0 auto}
+
+@media (max-width:48rem){
+  .hero{grid-template-columns:1fr}
+  .hero .phone{justify-self:start}
+  html{font-size:106%}
+}
+@media (prefers-reduced-motion:no-preference){
+  .button{transition:background-color .15s,color .15s}
+}

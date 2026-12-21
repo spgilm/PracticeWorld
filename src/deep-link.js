@@ -1,0 +1,56 @@
+/**
+ * deep-link.js — Links that open the app straight to one screen, so a visitor can be pointed at
+ * the best parts: #go=story:bus-late, #go=place:cafe, #go=game:garden, #go=course:seizure,
+ * #go=page:staff, #go=demo, #go=tour. Only known ids are accepted; anything else goes Home.
+ */
+const deepLink=(()=>{
+  const kinds=["story","place","game","course","page"];
+  const actions=["demo","tour","about"];
+  /** Parses a location hash. `known` maps each kind to its allowed ids. Returns {kind,id} or null. */
+  function parse(hash,known={}) {
+    const m=/^#go=([a-z]+)(?::([a-z0-9-]{1,40}))?$/.exec(String(hash||"").trim().toLowerCase());
+    if(!m) return null;
+    const [,kind,id]=m;
+    if(actions.includes(kind)) return id?null:{kind,id:null};
+    if(!kinds.includes(kind) || !id) return null;
+    const ids=known[kind]||[];
+    if(kind==="story") {
+      const full=ids.includes(id)?id:ids.includes("skill-"+id)?"skill-"+id:null;
+      return full?{kind,id:full}:null;
+    }
+    return ids.includes(id)?{kind,id}:null;
+  }
+  /** Builds a link for one screen; used by the About page and "How it's built". */
+  const href=(kind,id)=>"#go="+kind+(id?":"+String(id).replace(/^skill-/,""):"");
+  return {kinds,actions,parse,href};
+})();
+if(typeof module==="object"&&module.exports) module.exports=deepLink; else globalThis.deepLink=deepLink;
+
+/** The ids each kind accepts on this page. */
+function deepLinkKnown(){
+  return {
+    story:(globalThis.jobCommunity?.stories||[]).map(s=>s.id),
+    place:(globalThis.dayKit?.catalog||[]).map(c=>c[0]),
+    game:(globalThis.dayKit?.games||[]).map(g=>g[0]),
+    course:(typeof staffAcademy!=="undefined"?staffAcademy.courses:[]).map(c=>c.id),
+    page:["home","places","play","skills","staff","all"]
+  };
+}
+/** Opens the screen a #go= link names. Returns true when it handled the link. */
+function openDeepLink(){
+  if(!/^#go=/.test(location.hash)) return false;
+  const target=deepLink.parse(location.hash,deepLinkKnown());
+  // Clear the hash so Back and reload behave normally.
+  try { history.replaceState(null,"",location.pathname+location.search); } catch {}
+  if(!target){ announce("That link didn't match a screen, so here is Home."); return true; }
+  const {kind,id}=target;
+  if(kind==="demo") startDemo();
+  else if(kind==="tour") openTour();
+  else if(kind==="about") location.href="about.html";
+  else if(kind==="page") document.querySelector('#screen button[data-page="'+id+'"]')?.click();
+  else if(kind==="place"||kind==="game") launchDayActivity(id);
+  else if(kind==="story") openSkillsPractice(id);
+  else if(kind==="course") openStaffAcademy(id);
+  return true;
+}
+window.addEventListener("hashchange",()=>{ if(/^#go=/.test(location.hash)) openDeepLink(); });

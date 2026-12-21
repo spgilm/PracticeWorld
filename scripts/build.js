@@ -22,20 +22,23 @@ function staticFiles(dir) {
   return fs.readdirSync(full, { withFileTypes: true })
     .sort((a, b) => a.name < b.name ? -1 : a.name > b.name ? 1 : 0)
     .flatMap(entry => entry.isDirectory() ? staticFiles(dir + "/" + entry.name)
-      : /\.(svg|png|webp|md)$/.test(entry.name) ? [dir + "/" + entry.name] : []);
+      : /\.(svg|png|webp|md|woff2|jpg)$/.test(entry.name) ? [dir + "/" + entry.name] : []);
 }
 
 // Keep the historical deterministic manifest order; static pictures follow the scripts.
 const assets = [
   "index.html",
   "style.css",
+  ...["about.html", "case-study.html", "pages.css", "pages.js"].filter(name => fs.existsSync(path.join(root, name))),
   ...["manifest.webmanifest", "sw.js"].filter(name => fs.existsSync(path.join(root, name))),
   ...fs.readdirSync(path.join(root, "src"))
     .filter(name => name.endsWith(".js"))
     .sort()
     .map(name => "src/" + name),
   ...staticFiles("src/symbols"),
-  ...staticFiles("src/icons")
+  ...staticFiles("src/icons"),
+  ...staticFiles("src/fonts"),
+  ...staticFiles("screenshots")
 ];
 
 // Hash the same Buffer written to disk, one asset at a time to bound memory.
@@ -51,4 +54,9 @@ const manifest = assets.map(asset => {
 });
 
 fs.writeFileSync(path.join(out, "manifest.json"), JSON.stringify(manifest, null, 2) + "\n");
+// Counts for the About page, the case study and "How it's built" (skipped if the stats script is absent).
+const statsScript = path.join(__dirname, "build-stats.js");
+if (fs.existsSync(statsScript)) {
+  fs.writeFileSync(path.join(out, "build-stats.json"), JSON.stringify(require(statsScript).collect(root), null, 2) + "\n");
+}
 console.log("Built " + assets.length + " assets with reproducible SHA-256 manifest.");
