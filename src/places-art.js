@@ -163,6 +163,67 @@ const placeArt=(()=>{
     return base+window+counter+desk+rect(377,46,267,76,ink,4)+repeat(3,i=>rect(393,59+i*20,177-i*14,5,paper)+rect(598,59+i*20,25,5,gold))+
      at(600,78,plant(),.7)+repeat(3,i=>at(78+105*i,0,rect(0,0,3,47,ink)+path("M-25 64L-10 42H12L27 64Z",gold)))+
      rect(39,215,201,13,wood,6)+rect(115,228,19,66,ink)+rect(82,289,84,8,ink);
+   case "pharmacy":
+    // Pharmacy: a pick-up counter with a sign, medicine shelves behind it and waiting chairs.
+    return base+tileFloor("#e4e8ea","#cfd6da")+rect(0,0,720,213,"#eef3f1")+
+     rect(300,30,400,130,"#dfe9e6",6)+repeat(3,r=>rect(312,48+r*38,376,6,"#9fb4bd")+repeat(14,j=>rect(318+j*26,28+r*38,16,20,["#f4f4f0","#d9574a","#4f8fbf","#f0c24f"][(j+r)%4],3)))+
+     counter+rect(470,58,120,40,teal,8)+rect(484,72,92,12,paper,3)+
+     repeat(3,i=>at(40+i*74,232,rect(0,0,56,10,"#4f8fbf",4)+rect(4,-34,48,36,"#5f9bd0",6)+rect(6,10,6,34,ink)+rect(44,10,6,34,ink)));
+   case "salon":
+    // Hair salon: chairs facing mirrors, a wash sink and a wall of style photos.
+    return base+tileFloor("#efe6ea","#dccfd5")+rect(0,0,720,213,"#f6ecef")+
+     repeat(3,i=>at(60+i*200,30,rect(0,0,120,150,"#cfe3ea",10)+rect(6,6,108,138,"#e8f4f7",8)+path("M20 30L60 10M30 60L90 20","none").replace("/>",' stroke="#fff" stroke-width="5"/>')))+
+     repeat(3,i=>at(80+i*200,206,rect(0,0,80,40,"#2b2f36",10)+rect(8,-50,64,54,"#3d4450",12)+rect(34,40,12,44,"#9aa3ad")+rect(16,80,48,8,"#9aa3ad",3)))+
+     at(620,230,rect(0,0,80,36,"#f4f4f0",12)+rect(36,-30,8,34,"#9aa3ad"));
+   case "gym":
+    // Gym: front desk, treadmills, a weight rack and a cleaning spray station.
+    return base+rect(0,0,720,213,"#e8edf0")+rect(0,240,720,120,"#5b6573")+rect(0,213,720,28,"#3d4450")+
+     at(20,140,rect(0,0,170,80,teal,6)+rect(-6,-8,182,12,wood,3)+rect(20,20,60,30,"#9fd3e0",3))+
+     repeat(2,i=>at(240+i*140,150,path("M0 90L110 70L116 84L6 104Z","#2b2f36")+rect(90,0,8,78,"#9aa3ad")+rect(70,-6,48,24,"#3d4450",4)+rect(78,0,32,12,"#9fd3e0",2)))+
+     at(540,120,rect(0,0,8,110,"#9aa3ad")+rect(150,0,8,110,"#9aa3ad")+repeat(3,r=>rect(0,20+r*34,158,6,"#9aa3ad")+repeat(5,j=>circle(18+j*30,16+r*34,9,"#2b2f36"))))+
+     at(470,40,rect(0,0,60,80,"#f4f4f0",6)+rect(14,20,14,40,"#4f8fbf",4)+rect(34,26,14,34,"#6fa35a",4));
+   case "postoffice":
+    // Post office: counter with a scale, P.O. boxes on the wall and a "take a number" sign.
+    return base+tileFloor("#e1e4e8","#cbd0d6")+rect(0,0,720,213,"#e9eef3")+
+     at(24,30,rect(0,0,250,170,"#b9c4cf",6)+repeat(5,r=>repeat(7,j=>rect(8+j*34,8+r*32,28,26,"#d7dee6",3)+circle(30+j*34,21+r*32,3,ink))))+
+     counter+at(420,140,rect(0,0,70,14,"#9aa3ad",3)+rect(10,-12,50,12,"#cfd8dc",3)+rect(24,6,22,8,"#2b2f36",2))+
+     at(560,40,rect(0,0,130,60,"#3d6cb3",8)+rect(12,14,106,12,paper,3)+circle(65,44,10,"#e0a434"));
+   case "restaurant":
+    // Sit-down restaurant: booths, a host stand and a menu board.
+    return base+tileFloor("#d8c3a8","#c4ad90")+rect(0,0,720,213,"#f3e4d4")+
+     rect(40,40,180,110,"#2b2f36",6)+repeat(4,i=>rect(56,58+i*22,120,8,paper,3)+rect(184,58+i*22,24,8,gold,3))+
+     repeat(2,i=>at(270+i*230,150,rect(0,0,200,20,"#b4544a",6)+rect(0,-70,24,90,"#9b3f37",6)+rect(176,-70,24,90,"#9b3f37",6)+rect(40,-14,120,12,wood,3)+rect(92,-2,16,60,ink)))+
+     at(40,200,rect(0,0,70,90,wood,6)+rect(-6,-8,82,12,"#8a5a3c",3)+rect(16,16,38,22,paper,3));
+   case "theater":
+    // Movie theater: a glowing screen, dim rows of seats and an aisle light strip.
+    return rect(0,0,720,360,"#1e2233")+rect(60,24,600,170,"#e8eef6",6)+rect(60,24,600,170,"#bcd2f0",6).replace("/>",' opacity=".5"/>')+
+     path("M120 160Q260 70 380 120T620 90","none").replace("/>",' stroke="#9bb4d8" stroke-width="10" opacity=".6"/>')+
+     repeat(3,r=>repeat(9,j=>at(24+j*76,214+r*46,rect(0,0,64,34,"#7a2e3a",10)+rect(4,-16,56,22,"#8f3644",10))))+
+     rect(0,350,720,6,"#e0a434").replace("/>",' opacity=".7"/>');
+   case "centerhall":
+    // Community center: a bulletin board, a sign-up sheet on a table and folding chairs.
+    return base+tileFloor("#e6dccb","#d2c6b0")+window+
+     at(300,36,rect(0,0,220,130,"#c9a77a",6)+rect(8,8,204,114,"#d9b98d",4)+repeat(6,i=>rect(18+(i%3)*66,18+Math.floor(i/3)*54,54,42,[paper,"#ffd65a","#cfe3ea","#ffd6de","#d2f6d9",paper][i],2)))+
+     at(560,190,rect(0,0,140,14,wood,3)+rect(10,14,8,60,ink)+rect(122,14,8,60,ink)+rect(30,-10,60,12,paper,2))+
+     repeat(4,i=>at(40+i*60,230,rect(0,0,40,8,"#9aa3ad",3)+rect(0,-30,40,32,"#b6c6e2",4)+rect(2,8,4,40,"#9aa3ad")+rect(34,8,4,40,"#9aa3ad")));
+   case "leasing":
+    // Apartment office: a leasing desk, a rent drop box and a notice board.
+    return base+tileFloor("#dcd3c2","#c8bda8")+window+desk+rect(360,150,160,100,"#a86f4c",4)+
+     at(560,60,rect(0,0,140,110,"#c9a77a",6)+repeat(4,i=>rect(10+(i%2)*66,10+Math.floor(i/2)*50,58,40,[paper,"#ffd65a","#cfe3ea",paper][i],2)))+
+     at(200,170,rect(0,0,60,80,"#556685",6)+rect(10,12,40,6,"#2b2f36",2)+rect(16,30,28,14,paper,2));
+   case "idoffice":
+    // ID office: a ticket machine, numbered service windows and a photo spot.
+    return base+tileFloor("#e1e4e8","#cbd0d6")+rect(0,0,720,213,"#e9eef3")+
+     repeat(3,i=>at(220+i*160,40,rect(0,0,130,120,"#cfd8dc",6)+rect(10,10,110,70,"#e8f4f7",4)+rect(40,90,50,22,"#3d6cb3",4)+rect(56,96,18,10,paper,2)))+
+     at(40,120,rect(0,0,60,120,"#2b2f36",8)+rect(10,14,40,30,"#9fd3e0",3)+rect(18,56,24,8,"#e0a434",2))+
+     at(620,180,rect(0,0,80,100,"#b6c6e2",4)+circle(40,-10,10,ink));
+   case "urgentcare":
+    // Urgent care: check-in desk, waiting chairs and a doorway to an exam room.
+    return base+tileFloor("#e8eef0","#d2dade")+rect(0,0,720,213,"#eef5f6")+
+     at(30,140,rect(0,0,200,80,"#4f8fbf",6)+rect(-6,-8,212,12,"#cfd8dc",3)+rect(20,20,50,30,"#9fd3e0",3))+
+     at(250,30,rect(0,0,90,90,"#fff",8)+rect(38,16,14,58,"#d6503f")+rect(16,38,58,14,"#d6503f"))+
+     repeat(3,i=>at(380+i*70,224,rect(0,0,56,10,"#6fa35a",4)+rect(4,-34,48,36,"#86bd73",6)+rect(6,10,6,34,ink)+rect(44,10,6,34,ink)))+
+     at(610,40,rect(0,0,90,190,"#cfd8dc",4)+rect(8,8,74,182,"#e8f4f7",3));
    case "bowling":
     // Bowling alley: lanes running back to a row of pins, a ball return and a score screen.
     return base+rect(0,150,720,210,"#d9b27c")+repeat(4,i=>path(`M${120+i*130} 150H${200+i*130}L${230+i*150} 360H${40+i*150}Z`,i%2?"#e8c48e":"#f0d3a3"))+

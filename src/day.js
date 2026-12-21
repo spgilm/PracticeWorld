@@ -21,7 +21,8 @@
     "daily:laundry","daily:tidy","daily:shopping","daily:travel","daily:routine",
     "kitchen:sandwich","kitchen:fruit","kitchen:cereal",
     "skill:first-day","skill:directions","skill:bank","skill:doctor","skill:pharmacy","skill:sick",
-    "skill:food-gloves","skill:retail-dates","skill:cust-wet-floor","skill:office-mail","skill:land-gear"];
+    "skill:food-gloves","skill:retail-dates","skill:cust-wet-floor","skill:office-mail","skill:land-gear",
+    "skill:rx-pickup","skill:salon-what","skill:gym-desk","skill:rest-order","skill:movie-tickets"];
 
   const groups = [
     ["morning","Morning"],["home","Home and chores"],["food","Meals"],["work","Work and program"],
@@ -72,6 +73,11 @@
     a("cafe","community","☕","Go to the café","Order a drink or food.",["🚶 Get in line","📋 Read the menu","🗣️ Order","💳 Pay","🪑 Find a seat"],"cafe"),
     a("walk","community","🚶","Go for a walk","Get outside and come back home.",["👤 Tell someone where I am going","👟 Put on shoes","🧥 Get a jacket if needed","🚪 Go outside","🏠 Come home"]),
     a("bowling","community","🎳","Go bowling","Bowl with friends.",["👟 Get bowling shoes","⚖️ Pick a ball","🎳 Take my turn","👏 Cheer for others","👟 Return the shoes"],"bowling"),
+    a("pharmacy","community","💊","Pick up my medicine","Get my prescription at the pharmacy.",["📅 Check the time","🪪 Bring my ID and insurance card","🚶 Wait in line","💳 Pay","🧾 Check my receipt"],"skill:rx-pickup"),
+    a("haircut","community","💇","Get a haircut","Say what I want and pay with a tip.",["📅 Check the time","🗣️ Check in at the desk","🪑 Wait to be called","🪞 Check the mirror","💳 Pay"],"skill:salon-what"),
+    a("gym","community","🏋️","Go to the gym","Work out and clean up after.",["👟 Put on sneakers","🗣️ Check in at the desk","🤸 Warm up","🏃 Move my body","🧘 Cool down","💧 Drink some water"],"skill:gym-desk"),
+    a("restaurant","community","🍽️","Eat at a restaurant","Get seated, order and pay.",["🪑 Find a seat","📋 Read the menu","🗣️ Order","🍽️ Eat","💳 Pay"],"skill:rest-order"),
+    a("movie","community","🎬","Go to a movie","Buy a ticket and enjoy the show.",["📅 Check the time","🚶 Get in line","💳 Pay","🪑 Find a seat","😊 Enjoy it"],"skill:movie-tickets"),
     a("call-friend","community","📞","Call a friend","Catch up with someone I know.",["📱 Find their name","📞 Call","👋 Say hello and my name","💬 Talk and listen","👋 Say goodbye"],"friend"),
     a("wash-hands","health","🧼","Wash my hands","Wash with soap and water.",["🚰 Turn on the water","🧼 Get soap","👏 Rub hands for 20 seconds","💧 Rinse","🧻 Dry"]),
     a("break","health","⏸️","Take a break","Rest until I am ready.",["🙋 Ask for a break","🛋️ Go to a quiet place","🌬️ Breathe slowly","⏲️ Rest","✅ Come back when I am ready"]),

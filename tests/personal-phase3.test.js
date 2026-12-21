@@ -96,7 +96,7 @@ test("short reading keeps the question, never splits quotes, and authored short 
 });
 
 test("interest ranking is stable and every interest tags at least 3 real things",()=>{
-  const known=new Set([...jobs.stories.map(s=>s.id),pets.vetVisit.id,...events.events.flatMap(e=>[e.id,...e.stories.map(s=>s.id)]),"memory","find","route","sort","lemonade","chapters","album","stickers",...day.games.map(g=>g[0]),...day.catalog.map(c=>c[0])]);
+  const known=new Set([...jobs.stories.map(s=>s.id),pets.vetVisit.id,...events.events.flatMap(e=>[e.id,...e.stories.map(s=>s.id)]),"memory","find","route","sort","lemonade","chapters","album","stickers",...require("../src/town-places.js").places.map(p=>p.id),...day.games.map(g=>g[0]),...day.catalog.map(c=>c[0])]);
   assert.equal(interests.list.length,16);
   for(const i of interests.list){ assert.ok(i.items.length>=3,i.id); for(const id of i.items) assert.ok(known.has(id),i.id+" → "+id); }
   const items=["a","skill-land-gear","b","skill-land-bees","c"].map(id=>({id}));

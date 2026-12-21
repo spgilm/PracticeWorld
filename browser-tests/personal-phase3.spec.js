@@ -14,6 +14,7 @@ test("switching players swaps My day",async({page})=>{
   await expect(page.getByRole("button",{name:/Playing: .* Sam/})).toBeVisible();
   await page.evaluate(()=>dayWorkspace.openMyDay());
   await expect(page.locator("#screen")).not.toContainText(/bowling/i);
+  await page.evaluate(()=>home());
   await page.getByRole("button",{name:/Playing: .* Sam/}).click();
   await Promise.all([page.waitForEvent("load"),page.getByRole("dialog",{name:"Who's playing?"}).getByRole("button",{name:/Player 1/}).click()]);
   await page.evaluate(()=>dayWorkspace.openMyDay());
@@ -26,10 +27,10 @@ test("the supporter view needs a 3-second hold, shows a finished story and print
   await page.evaluate(()=>openSupporterView());
   const hold=page.getByRole("button",{name:"Hold to open"});
   await hold.click();
-  await expect(page.getByRole("dialog",{name:"Supporter view"})).toHaveCount(0);
+  await expect(page.getByRole("dialog",{name:"Supporter view",exact:true})).toHaveCount(0);
   const box=await hold.boundingBox();
   await page.mouse.move(box.x+box.width/2,box.y+box.height/2); await page.mouse.down(); await page.waitForTimeout(3300); await page.mouse.up();
-  const view=page.getByRole("dialog",{name:"Supporter view"});
+  const view=page.getByRole("dialog",{name:"Supporter view",exact:true});
   await expect(view).toContainText("My first day at work");
   await page.evaluate(()=>{ window.printed=null; window.printSheet=t=>{ window.printed=t; }; });
   await view.getByRole("button",{name:"Print summary"}).click();
@@ -76,13 +77,13 @@ test("short reading shows the short prompt and two choices adds More choices",as
   test.skip(!three,"no story with three choices");
 });
 
-test("picking animals moves the bees story to the top of its group",async({page})=>{
+test("picking phones and tech moves the posting story to the top of its group",async({page})=>{
   await page.goto(url);
-  await page.evaluate(()=>interestTags.save(["animals"]));
+  await page.evaluate(()=>interestTags.save(["tech"]));
   await page.evaluate(()=>openSkillsPractice());
   const d=page.locator("dialog.skills-practice");
-  await d.getByRole("button",{name:/Landscaping/i}).first().click();
-  await expect(d.locator(".lesson-entry").first()).toHaveAttribute("data-story","skill-land-bees");
+  await d.getByRole("button",{name:"Staying safe with people",exact:true}).click();
+  await expect(d.locator(".lesson-entry").first()).toHaveAttribute("data-story","skill-posting");
 });
 
 test("Try this today opens its suggestion",async({page})=>{
@@ -107,14 +108,14 @@ test("a #setup= link asks before replacing anything",async({page})=>{
   const ask=page.getByRole("dialog",{name:"Add this setup?"});
   await expect(ask).toContainText("Settings");
   expect(await page.evaluate(()=>localStorage.getItem("practiceworld.reading.v1"))).toBeNull();
-  await Promise.all([page.waitForEvent("load"),ask.getByRole("button",{name:"Add this setup"}).click()]);
+  await Promise.all([page.waitForEvent("load"),ask.getByRole("button",{name:"Add this setup",exact:true}).click()]);
   expect(await page.evaluate(()=>localStorage.getItem("practiceworld.reading.v1"))).toBe("short");
 });
 
 test("my own photo shows on a step and can be removed",async({page})=>{
   await page.goto(url);
   await page.evaluate(()=>dayWorkspace.openSteps("get-dressed"));
-  const png=Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAIAAAD91JpzAAAAFklEQVR4nGP8z8DwnwEIGBkYGBgYAAAhGAMB/zN4OgAAAABJRU5ErkJggg==","base64");
+  const png=Buffer.from((await page.evaluate(()=>{ const c=document.createElement("canvas"); c.width=40; c.height=30; const g=c.getContext("2d"); g.fillStyle="#3d6cb3"; g.fillRect(0,0,40,30); return c.toDataURL("image/png"); })).split(",")[1],"base64");
   await page.locator(".photo-picker input[type=file]").setInputFiles({name:"step.png",mimeType:"image/png",buffer:png});
   await expect(page.locator(".vs-step-card img.own-photo")).toBeVisible();
   await page.getByRole("button",{name:"Remove my photo"}).click();

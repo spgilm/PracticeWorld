@@ -58,7 +58,7 @@ function holdToOpen(label,open){
   dialog.append(note,hold);
   hold.focus();
 }
-function openSupporterView(){ holdToOpen("Supporter view",showSupporterView); }
+function openSupporterView(){ holdToOpen("Open the supporter view",showSupporterView); }
 function showSupporterView(){
   const NOTES="practiceworld.supporter-notes.v1";
   const dialog=dayWorkspace.open("Supporter view");

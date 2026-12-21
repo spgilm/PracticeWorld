@@ -2625,3 +2625,11 @@ body.pictures-first .lesson-prompt,body.pictures-first .lesson-outcome{font-size
 .setup-qr{width:min(16rem,70vw);margin:1rem 0}.setup-qr svg{width:100%;height:auto;display:block}
 .own-photo{display:block;width:min(20rem,100%);max-height:16rem;object-fit:contain;margin:0 auto .6rem;border-radius:1rem;border:3px solid #fff;box-shadow:0 .4rem 1rem -.6rem rgba(20,43,80,.5)}
 .photo-picker{display:flex;flex-wrap:wrap;gap:.4rem;justify-content:center;margin-top:.6rem}
+
+/* Main Street */
+.main-street-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(10rem,1fr));gap:.6rem}
+.main-street-place{display:flex;flex-direction:column;align-items:stretch;gap:.3rem;padding:.4rem;border-radius:.9rem;border:2px solid #b6c6e2;background:#fff;color:#142b50;font-weight:700}
+.main-street-place .practice-thumbnail{width:100%;height:auto;border-radius:.6rem}
+.place-tip{padding:.5rem .8rem;border-radius:.6rem;background:#fff0b8}
+.place-note{padding:.5rem .8rem;border-radius:.6rem;background:#ffdee4;font-weight:700}
+.main-street-link{margin-top:.6rem}

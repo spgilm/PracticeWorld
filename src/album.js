@@ -5,7 +5,7 @@
  */
 const photoAlbum=(()=>{
   const KEY="practiceworld.album.v1", MAX=200;
-  const settings=["street","park","store","cafe","home","library","garden","bowling","bus","clinic","warehouse","checkout","kitchen"];
+  const settings=["street","park","store","cafe","home","library","garden","bowling","bus","clinic","warehouse","checkout","kitchen","pharmacy","salon","gym","postoffice","restaurant","theater","centerhall","leasing","idoffice","urgentcare"];
   const pad=n=>String(n).padStart(2,"0");
   function clean(list) {
     if(!Array.isArray(list)) return [];
@@ -36,7 +36,7 @@ if(typeof module==="object"&&module.exports) module.exports=photoAlbum; else glo
 
 // In the browser, listen for moments worth a photo.
 if(typeof window!=="undefined" && globalThis.practiceEvents) {
-  const places={home:["home","home"],street:["street","the town square"],store:["store","the grocery store"],stock:["warehouse","the stockroom"],checkout:["checkout","the checkout"],bus:["bus","the bus stop"],cafe:["cafe","the café"],bowling:["bowling","the bowling alley"],apartment:["home","my apartment"]};
+  const places={home:["home","home"],street:["street","the town square"],store:["store","the grocery store"],stock:["warehouse","the stockroom"],checkout:["checkout","the checkout"],bus:["bus","the bus stop"],cafe:["cafe","the café"],bowling:["bowling","the bowling alley"],apartment:["home","my apartment"],pharmacy:["pharmacy","the pharmacy"],salon:["salon","the hair salon"],gym:["gym","the gym"],postoffice:["postoffice","the post office"],restaurant:["restaurant","the restaurant"],theater:["theater","the movie theater"],communitycenter:["centerhall","the community center"],apartmentoffice:["leasing","the apartment office"],idoffice:["idoffice","the ID office"],urgentcare:["urgentcare","urgent care"]};
   const lookup={
     event:id=>globalThis.townEvents?.find(id),
     chapter:(arcId,id)=>{ const arc=globalThis.storyChapters?.arcOf(arcId); const ch=arc?.chapters.find(c=>c.id===id); return ch?{...ch,setting:arc.setting,cast:arc.cast}:null; },
