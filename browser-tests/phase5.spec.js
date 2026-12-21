@@ -74,7 +74,8 @@ test("practice record lists courses and prints as practice, not certification",a
   await expect(dialog.locator(".academy-result")).toContainText("3 of 3 correct");
   await press(dialog,"Back to courses");
   await press(dialog,"My practice record");
-  await expect(dialog.locator(".record-table caption")).toContainText("1 of 19 courses practiced");
+  await expect(dialog.locator(".record-table caption")).toContainText("1 of 29 courses practiced");
+  await expect(dialog.locator(".record-table tbody tr")).toHaveCount(29);
   await expect(dialog.locator(".record-table")).toContainText("Seizure first aid");
   await expect(dialog.locator(".record-notice")).toContainText("not a certification");
   await dialog.getByLabel("Name to print (not saved)").fill("Pat Example");
