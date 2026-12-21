@@ -73,11 +73,13 @@ const practiceLanguage = (() => {
     return audio.readText(list.join(" "));
   }
   /** True when the translation files are loaded (always true for English). */
-  const ready = () => lang === "en" || (globalThis.staffLanguageRows || []).length > 0;
+  // A state can register its own rows before any core language files arrive.
+  let coreLoaded = false;
+  const ready = () => lang === "en" || coreLoaded;
   /** Load the translation files when a non-English language is chosen. */
   function prepare() {
     if (ready() || !globalThis.practiceLoader) return Promise.resolve();
-    return globalThis.practiceLoader.loadAll(globalThis.practiceLoader.lazy.staffLanguage);
+    return globalThis.practiceLoader.loadAll(globalThis.practiceLoader.lazy.staffLanguage).then(() => { coreLoaded = true; });
   }
   return { LANGS, KEY, ready, prepare, current: () => lang, set, t, has, locale, read, speechLang: () => info()[2], htmlLang: () => info()[2].slice(0, 2), rows: () => table() };
 })();

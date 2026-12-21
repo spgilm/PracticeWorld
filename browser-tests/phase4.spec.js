@@ -31,6 +31,7 @@ test("player screens stay English while the Staff academy switches language",asy
   await press(page,"Staff");
   await press(page,"Staff academy");
   let dialog=page.getByRole("dialog",{name:"Staff academy"});
+  await page.waitForFunction(()=>globalThis.staffLanguageRows?.length > 0);
   await dialog.locator("#staff-language").selectOption("es");
   dialog=page.getByRole("dialog",{name:"Academia del personal"});
   await expect(dialog).toHaveAttribute("lang","es");
