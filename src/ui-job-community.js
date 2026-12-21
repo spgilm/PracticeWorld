@@ -116,6 +116,9 @@ function openSkillsPractice(storyId) {
     } else {
       page.append(review(story,path));
       globalThis.practiceEvents?.emit("story-ended",{id:story.id,group:story.group});
+      // Volunteering counts as experience: offer to put it on the resume.
+      const role=globalThis.resumeKit?.volunteerRoles?.[story.id];
+      if(role) page.append(button("Add this volunteering to my resume",()=>{ resumeKit.save(resumeKit.addVolunteer(resumeKit.load(),...role)); announce("Added to your resume: "+role[1]+" at "+role[0]+"."); },"vs-primary resume-add"));
     }
     const nav=el("div",undefined,"day-actions");
     if(path.length>1) nav.append(button("Go back one step",()=>play(story,path.slice(0,-1))));

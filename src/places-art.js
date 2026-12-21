@@ -224,6 +224,26 @@ const placeArt=(()=>{
      at(250,30,rect(0,0,90,90,"#fff",8)+rect(38,16,14,58,"#d6503f")+rect(16,38,58,14,"#d6503f"))+
      repeat(3,i=>at(380+i*70,224,rect(0,0,56,10,"#6fa35a",4)+rect(4,-34,48,36,"#86bd73",6)+rect(6,10,6,34,ink)+rect(44,10,6,34,ink)))+
      at(610,40,rect(0,0,90,190,"#cfd8dc",4)+rect(8,8,74,182,"#e8f4f7",3));
+   case "hotelroom":
+    // Hotel room: a made bed with a headboard, a side table lamp, a window and a housekeeping cart.
+    return base+tileFloor("#d9cfe0","#c6bacd")+window+
+     at(250,120,rect(0,0,260,30,"#6d4232",6)+rect(-10,30,280,90,"#f4f4f0",10)+rect(-10,30,280,26,"#cfe3ea",10)+rect(20,40,70,26,"#fff",10)+rect(170,40,70,26,"#fff",10))+
+     at(540,150,rect(0,0,60,70,"#a86f4c",4)+rect(20,-40,20,40,"#ffd65a",8)+rect(28,0,4,10,ink))+
+     at(40,200,rect(0,0,120,90,"#9aa3ad",6)+rect(10,10,100,24,"#f4f4f0",4)+rect(10,40,100,24,"#cfe3ea",4)+circle(16,96,8,ink)+circle(104,96,8,ink));
+   case "kennel":
+    // Animal shelter: kennel runs with gates, a water bowl and a food bin.
+    return base+rect(0,0,720,213,"#e6efe8")+tileFloor("#cfd8cf","#b9c4b9")+
+     repeat(3,i=>at(30+i*230,60,rect(0,0,200,180,"#dfe9e0",6)+repeat(9,j=>rect(8+j*22,0,5,180,"#9aa3ad"))+rect(0,0,200,8,"#7c8690")+
+      path("M60 150Q80 120 110 130Q140 120 150 150Z",["#8a5a3c","#d08a4c","#d9d2c7"][i])+circle(130,126,14,["#8a5a3c","#d08a4c","#d9d2c7"][i])+rect(20,160,36,12,"#4f8fbf",6)))+
+     at(620,250,rect(0,0,80,60,"#6fa35a",8)+rect(10,-10,60,14,"#4f8a49",6));
+   case "carwash":
+    // Car wash: a bay with brushes and spray arches, a car and a hose reel.
+    return rect(0,0,720,360,"#dfe9f0")+rect(0,240,720,120,"#8d98a3")+rect(0,300,720,6,"#e6c34a")+
+     at(80,20,rect(0,0,560,24,"#3d6cb3",4)+rect(0,24,16,210,"#3d6cb3")+rect(544,24,16,210,"#3d6cb3")+repeat(10,i=>circle(40+i*52,38,6,"#bfe6ff")))+
+     repeat(2,i=>at(130+i*400,80,rect(0,0,40,160,"#1e8fd0",20).replace("/>",' opacity=".8"/>')))+
+     at(220,190,path("M0 60Q20 10 90 10H190Q250 10 270 60V90H0Z","#d6503f")+rect(40,20,80,32,"#cfe3ea",6)+rect(140,20,80,32,"#cfe3ea",6)+circle(56,92,20,"#2b2f36")+circle(214,92,20,"#2b2f36"))+
+     repeat(8,i=>circle(260+i*28,170+(i%3)*8,5,"#fff").replace("/>",' opacity=".8"/>'))+
+     at(650,180,circle(0,0,26,"#4f8a49")+circle(0,0,10,"#2b2f36"));
    case "bowling":
     // Bowling alley: lanes running back to a row of pins, a ball return and a score screen.
     return base+rect(0,150,720,210,"#d9b27c")+repeat(4,i=>path(`M${120+i*130} 150H${200+i*130}L${230+i*150} 360H${40+i*150}Z`,i%2?"#e8c48e":"#f0d3a3"))+

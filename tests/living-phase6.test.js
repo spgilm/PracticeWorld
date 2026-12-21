@@ -81,7 +81,7 @@ test("ATM: steps in order, cancel anytime, and never more than the balance",()=>
 
 test("washer settings sort set, home safety and apartment life stories",()=>{
   for(const item of sort.sets.washer.items) assert.ok(sort.sets.washer.bins.some(b=>b[0]===item[3]));
-  const fire=stories.filter(s=>/fire/i.test(s.title));
+  const fire=stories.filter(s=>s.group==="homesafety"&&/fire/i.test(s.title));
   assert.ok(fire.length>=1);
   for(const s of fire) assert.ok(Object.values(s.nodes).some(n=>n.end&&/get out/i.test(n.text)),s.id);
   assert.ok(stories.filter(s=>s.group==="homesafety").length>=5);

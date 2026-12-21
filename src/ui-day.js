@@ -401,6 +401,12 @@ const dayWorkspace = (() => {
       showOwnPhoto(slot,stage,"My photo: "+at.step.label);
       if(!document.body.classList.contains("setup-locked")) stage.append(photoPicker(slot,()=>renderSteps()));
     }
+    // Video modeling (item 70): a short how-to video for this step, with captions.
+    if(globalThis.videoStore) {
+      const slot="step:"+row.id+":"+at.index;
+      showStepVideo(slot,stage,at.step.label);
+      if(!document.body.classList.contains("setup-locked")) stage.append(videoPicker(slot,()=>renderSteps()));
+    }
     const nav=el("div",undefined,"vs-actions vs-step-nav");
     const back=button("Back",()=>go(-1));
     back.disabled=at.first;
