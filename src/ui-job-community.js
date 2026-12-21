@@ -65,6 +65,7 @@ function openSkillsPractice(storyId) {
     entries(items,key);
   }
 
+  let shown=false;
   function list(previous) {
     stopSpeech();
     const items=el("div"), wantedGroup=group;
@@ -75,7 +76,10 @@ function openSkillsPractice(storyId) {
     if(isTrack(wantedGroup)) { group=wantedGroup; fill(items,wantedGroup); }
     bar.classList.add("skills-groups");
     page.replaceChildren(bar,items);
-    (previous && items.querySelector('[data-story="'+previous.id+'"]') || items.querySelector("h3")).focus();
+    // The first time, stay on the dialog title so the practice groups are in view.
+    const top=!shown && dialog.querySelector("h2");
+    shown=true;
+    (previous && items.querySelector('[data-story="'+previous.id+'"]') || top || items.querySelector("h3")).focus();
   }
 
   function review(story,path) {

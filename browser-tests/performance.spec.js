@@ -3,7 +3,8 @@ test.use({storageState:{cookies:[],origins:[]},viewport:{width:1024,height:768}}
 const url="http://127.0.0.1:8000/";
 // A 4 times slower processor stands in for an older Chromebook or tablet (roadmap item 95).
 // The budgets leave room for a busy Actions runner. They catch a big step backwards, not small changes.
-const HOME_MS=9000, OPEN_MS=2500, LONG_MS=600;
+// First measured on December 21, 2026: Home 699 ms, activity 48 ms, longest task 145 ms, nothing long while idle.
+const HOME_MS=3000, OPEN_MS=600, TASK_MS=500, IDLE_MS=200;
 
 test("Home and an activity open in time on a slow device",async({page})=>{
   test.setTimeout(120000);
@@ -22,5 +23,6 @@ test("Home and an activity open in time on a slow device",async({page})=>{
   console.log("performance: Home "+home+" ms, activity "+opening+" ms, longest idle task "+idle+" ms, tasks "+JSON.stringify(all.slice(0,12)));
   expect(home).toBeLessThan(HOME_MS);
   expect(opening).toBeLessThan(OPEN_MS);
-  expect(idle).toBeLessThan(LONG_MS);
+  expect(idle).toBeLessThan(IDLE_MS);
+  expect(Math.max(0,...all.map(([,ms])=>ms))).toBeLessThan(TASK_MS);
 });

@@ -15,7 +15,8 @@ const shell = `<!doctype html><meta charset="utf-8"><title>Tour</title><style>
 html,body{margin:0;height:100%;overflow:hidden;background:#142b50}
 iframe{display:block;border:0;width:${WIDTH}px;height:${HEIGHT - BAND}px;background:#fff}
 #band{height:${BAND}px;display:grid;place-items:center;padding:0 70px;box-sizing:border-box;color:#fff;font:700 25px/1.25 A,system-ui,sans-serif;text-align:center;text-wrap:balance}
-#dot{position:fixed;left:0;top:0;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:#ffb477cc;border:3px solid #142b50;box-sizing:border-box;transform:translate(640px,420px);transition:transform .7s cubic-bezier(.4,0,.2,1)}
+#dot{position:fixed;left:0;top:0;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:#ffb477cc;border:3px solid #142b50;box-sizing:border-box;transform:translate(640px,420px);transition:transform .7s cubic-bezier(.4,0,.2,1),opacity .4s;opacity:0}
+#dot.on{opacity:1}
 #dot.press{background:#fff}
 </style><iframe id="app" src="./"></iframe><div id="band"></div><div id="dot"></div>`;
 
@@ -41,11 +42,12 @@ iframe{display:block;border:0;width:${WIDTH}px;height:${HEIGHT - BAND}px;backgro
     const node = typeof target === "string" ? app().locator(target).first() : target;
     await node.scrollIntoViewIfNeeded();
     const box = await node.boundingBox();
-    if (box) await page.evaluate(([x, y]) => { document.getElementById("dot").style.transform = "translate(" + x + "px," + y + "px)"; }, [box.x + box.width / 2, box.y + box.height / 2]);
+    if (box) await page.evaluate(([x, y]) => { const d = document.getElementById("dot"); d.classList.add("on"); d.style.transform = "translate(" + x + "px," + y + "px)"; }, [box.x + box.width / 2, box.y + box.height / 2]);
     await wait(850);
     await page.evaluate(() => { const d = document.getElementById("dot"); d.classList.add("press"); setTimeout(() => d.classList.remove("press"), 220); });
     await node.click();
     await wait(settle);
+    await page.evaluate(() => { clearTimeout(globalThis.fade); globalThis.fade = setTimeout(() => document.getElementById("dot").classList.remove("on"), 500); });
   }
   const run = (fn, arg) => app().evaluate(fn, arg);
   const close = () => run(() => document.querySelectorAll("dialog[open]").forEach(d => d.close()));
@@ -53,12 +55,12 @@ iframe{display:block;border:0;width:${WIDTH}px;height:${HEIGHT - BAND}px;backgro
 
   const act = {
     home: async () => { await wait(1500); await scroll(260); await scroll(0, 700); },
-    day: async () => { await run(() => dayWorkspace.openMyDay()); await wait(1800); await scroll(320); },
+    day: async () => { await run(() => dayWorkspace.openMyDay()); await wait(1700); await press(app().getByRole("button", { name: /^First \/ Then/ }).first(), 1500); },
     steps: async () => { await run(() => { scrollTo(0, 0); dayWorkspace.openSteps("stock-shelves"); }); await wait(1300); const next = app().getByRole("button", { name: /^(Next|Done, next|Next step)/ }).first(); if (await next.count()) await press(next); },
     story: async () => { await run(() => openSkillsPractice("skill-first-day")); await wait(1500); const pick = app().locator("dialog[open] .lesson-answer, dialog[open] .choices button, dialog[open] .story-choice").first(); if (await pick.count()) await press(pick, 1800); },
     town: async () => { await close(); await run(() => openMainStreet()); await wait(1800); await scroll(260); },
     cafe: async () => { await close(); await run(() => openCafePlay()); await wait(900); for (const n of [0, 2, 3]) await press(app().locator(".cafe-ingredient").nth(n), 350); },
-    talk: async () => { await run(() => openTalkBoard()); await wait(900); for (const word of ["I", "want", "water"]) await press(app().locator(".talk-cell").filter({ has: app().locator("span:last-child", { hasText: new RegExp("^" + word + "$") }) }).first(), 250); },
+    talk: async () => { await run(() => openTalkBoard()); await wait(900); for (const word of ["I", "want", "water"]) await press(app().locator(".talk-cell").filter({ has: app().locator("span:last-child", { hasText: new RegExp("^" + word + "$") }) }).first(), 250); await scroll(0, 1600); },
     access: async () => { await close(); await run(() => { document.getElementById("home").click(); practiceDisplay.setTheme("contrast"); practiceScanner.mode.set("step"); practiceScanner.apply(); }); await wait(900); for (let i = 0; i < 6; i++) { await run(() => practiceScanner.step()); await wait(750); } },
     academy: async () => { await run(() => { practiceScanner.mode.set("off"); practiceScanner.apply(); practiceDisplay.setTheme("standard"); return openStaffAcademy(); }); await wait(1800); await scroll(380); },
     states: async () => { await scroll(0, 500); await app().locator("#academy-state-find").pressSequentially("Ohio", { delay: 90 }); await wait(500); await run(() => openStaffAcademy("reporting")).catch(() => {}); await wait(900); const rules = app().locator(".academy-state-rules").last(); if (await rules.count()) await rules.evaluate(n => n.scrollIntoView({ behavior: "smooth", block: "center" })); await wait(1500); },

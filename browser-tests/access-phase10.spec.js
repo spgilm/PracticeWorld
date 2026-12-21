@@ -66,6 +66,15 @@ test.describe("a device that asks for more contrast",()=>{
   });
 });
 
+test("the dark theme covers dialogs and leaves the header alone",async({page})=>{
+  await page.goto(url);
+  await page.evaluate(()=>practiceDisplay.setTheme("dark"));
+  await page.locator("#shared-aac-toggle").click();
+  const look=await page.evaluate(()=>[getComputedStyle(document.getElementById("shared-aac")).filter,getComputedStyle(document.querySelector("body>header")).filter]);
+  expect(look[0]).toContain("invert");
+  expect(look[1]).toBe("none");
+});
+
 /** Presses Space until the wanted control is highlighted. */
 async function stepTo(page,selector,limit=60){
   for(let i=0;i<limit;i++){

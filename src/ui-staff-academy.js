@@ -71,7 +71,7 @@ function showStaffAcademy(courseId,assignment) {
       return entry;
   }
 
-  let courseQuery="";
+  let courseQuery="", shown=false;
   function list(previous) {
     stopSpeech();
     const done=academyCompleted();
@@ -163,7 +163,10 @@ function showStaffAcademy(courseId,assignment) {
     }
     search.addEventListener("input",filterCourses);
     filterCourses();
-    (previous && page.querySelector('[data-course="'+previous.id+'"]') || heading).focus();
+    // The first time, stay on the dialog title at the top, so the state and language choices are in view.
+    const top=!shown && dialog.querySelector("h2");
+    shown=true;
+    (previous && page.querySelector('[data-course="'+previous.id+'"]') || top || heading).focus();
   }
 
   function open(c,tab,restore) {
