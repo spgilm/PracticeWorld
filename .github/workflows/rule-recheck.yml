@@ -26,6 +26,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - if: inputs.look != ''
+        run: sudo apt-get install -y -qq poppler-utils > /dev/null
       - env:
           GITHUB_TOKEN: ${{ github.token }}
           LOOK: ${{ inputs.look }}

@@ -95,15 +95,22 @@ function matches(html, base, pattern) {
   for (const m of text.matchAll(new RegExp(pattern, "gi"))) { if (lines.length === 8) break; if (!lines.length || m.index > lines.at(-1).at + 150) lines.push({ at: m.index, text: text.slice(Math.max(0, m.index - 120), m.index + 220) }); }
   return { links: [...found].slice(0, 40), lines: lines.map(l => l.text) };
 }
+/** Text of a PDF, when pdftotext is installed (the workflow installs it for look-ups). */
+function pdfText(buffer) {
+  const file = require("node:path").join(require("node:os").tmpdir(), "look.pdf");
+  require("node:fs").writeFileSync(file, buffer);
+  try { return require("node:child_process").execFileSync("pdftotext", ["-q", file, "-"], { maxBuffer: 64e6 }).toString().replace(/[<>]/g, " "); } catch { return ""; }
+}
 async function look(list) {
   for (const row of list.split(/[\n;]+/).map(r => r.trim()).filter(Boolean)) {
     const [url, pattern] = row.split("::").map(x => x.trim());
     try {
       const res = await fetch(url, { redirect: "follow", signal: AbortSignal.timeout(25000), headers: { "User-Agent": "Mozilla/5.0 (compatible; PracticeWorld link check; +https://github.com/spgilm/PracticeWorld)" } });
       console.log("LOOK " + res.status + " " + res.url + " [" + (res.headers.get("content-type") || "") + "]");
-      if (!/html|text/.test(res.headers.get("content-type") || "")) continue;
-      const hit = matches(await res.text(), res.url, pattern || ".");
-      for (const [href, text] of hit.links) console.log("  LINK " + text + " → " + href);
+      const type = res.headers.get("content-type") || "";
+      const body = /pdf/.test(type) || /\.pdf($|[?#])/i.test(res.url) ? pdfText(Buffer.from(await res.arrayBuffer())) : /html|text/.test(type) ? await res.text() : "";
+      const hit = matches(body, res.url, pattern || ".");
+      if (process.env.LOOK_LINKS !== "no") for (const [href, text] of hit.links) console.log("  LINK " + text + " → " + href);
       for (const line of hit.lines) console.log("  TEXT …" + line + "…");
     } catch (error) { console.log("LOOK failed " + url + " " + (error.cause?.code || error.name)); }
   }
