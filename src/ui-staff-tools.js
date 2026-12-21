@@ -250,6 +250,7 @@ function renderPracticeRecord(page,back,stateKey){
     if(/^\d{4}-\d{2}-\d{2}$/.test(last||"")) practice.append(el("p",staffT("Last refresher · {date}",{date:last})));
     const label=el("label",staffT("Completed course"),"vs-field");
     const select=el("select");
+    select.setAttribute("aria-label",staffT("Completed course"));
     for(const row of finished){
       const option=el("option",row.title);
       option.value=row.id;
@@ -286,6 +287,7 @@ function renderAssignmentBuilder(page,initialState,back){
   heading.tabIndex=-1;
   const rules=el("label",staffT("Rules for"),"vs-field");
   const select=el("select");
+  select.setAttribute("aria-label",staffT("Rules for"));
   for(const region of stateRules.list){
     const option=el("option",staffT(region.name));
     option.value=region.code;
@@ -346,6 +348,7 @@ function renderAssignmentBuilder(page,initialState,back){
     const label=el("label",staffT("Practice link"),"vs-field");
     const field=el("input");
     field.type="text";
+    field.setAttribute("aria-label",staffT("Practice link"));
     field.readOnly=true;
     field.value=url;
     field.onfocus=()=>field.select();

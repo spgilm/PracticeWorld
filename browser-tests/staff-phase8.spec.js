@@ -84,6 +84,11 @@ test("a supervisor builds a paginated link and prints only the assigned courses"
   await press("Review selection");
   const field=dialog.getByLabel("Practice link",{exact:true});
   await expect(field).toHaveValue(url+"#academy=courses:person-centered,reporting&state=NY");
+  await page.evaluate(()=>Object.defineProperty(navigator,"clipboard",{value:undefined,configurable:true}));
+  await press("Copy practice link");
+  await expect(field).toBeFocused();
+  await expect(dialog.getByRole("status")).toContainText("Copy the selected link");
+  expect(await field.evaluate(input=>input.value.slice(input.selectionStart,input.selectionEnd))).toBe(await field.inputValue());
   await press("Print team checklist");
   await expect.poll(()=>page.evaluate(()=>window.__printed)).toBe(1);
   const sheet=page.locator("#print-sheet");
