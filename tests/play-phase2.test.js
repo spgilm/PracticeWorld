@@ -143,3 +143,16 @@ test("lemonade change is right for every generated customer and stays under $10"
   assert.match(lemonade.check(c,[100]).message,/Add \$1\.50 more/);
   assert.match(lemonade.check(c,[500]).message,/\$2\.50 too much/);
 });
+
+test("Find it hides the wanted things anywhere in the picture, not just the first boxes",()=>{
+  let inFirstThree=0, laterSpots=new Set();
+  for(let seed=1;seed<=60;seed++){
+    const r=find.round("kitchen",seed);
+    const spots=r.want.map(w=>r.items.findIndex(i=>i.id===w));
+    if(spots.every(i=>i<3)) inFirstThree++;
+    spots.forEach(i=>laterSpots.add(i));
+  }
+  // Chance alone puts all three in the first three boxes about once in 560 rounds.
+  assert.ok(inFirstThree<=2,"wanted items sat in the first three boxes "+inFirstThree+" of 60 times");
+  assert.ok(laterSpots.size>=12,"wanted items only ever appeared in "+laterSpots.size+" different boxes");
+});

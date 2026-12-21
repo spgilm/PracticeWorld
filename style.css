@@ -2556,7 +2556,7 @@ footer .build-note{margin:.9rem auto 0}
 .find-list li.is-found{background:#d2f6d9;text-decoration:line-through}
 .find-pic{font-size:1.4rem}
 .find-scene{display:grid;grid-template-columns:repeat(auto-fill,minmax(4.2rem,1fr));gap:.4rem;padding:.8rem;border-radius:1rem;background:#eaf4e4;margin:.6rem 0}
-.find-item{font-size:2rem;min-height:4.2rem;border-radius:.8rem;background:#fff;border:2px solid #b6c6e2;transform:rotate(var(--r,0deg))}
+.find-item{font-size:2rem;min-height:4.2rem;aspect-ratio:1;padding:0;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1;overflow:hidden;border-radius:.8rem;background:#fff;border:2px solid #b6c6e2;transform:rotate(var(--r,0deg))}
 .find-item.is-found{background:#d2f6d9;border-color:#2f7a45}
 .route-grid{display:grid;gap:.3rem;margin:.8rem 0;max-width:32rem}
 .route-row{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:.3rem}

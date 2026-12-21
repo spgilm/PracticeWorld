@@ -9,11 +9,13 @@ const findGame=(()=>{
     desk:{title:"The office desk",items:[["pen","Pen","🖊️"],["phone","Phone","📱"],["keys","Keys","🔑"],["book","Book","📘"],["glasses","Glasses","👓"],["mug","Mug","☕"],
       ["paper","Paper","📄"],["clock","Clock","⏰"],["scissors","Scissors","✂️"],["laptop","Laptop","💻"],["clip","Paper clip","📎"],["folder","Folder","📁"],["plant","Plant","🪴"],["calendar","Calendar","📅"],["ruler","Ruler","📏"],["tape","Tape","🧻"]]}
   });
-  /** A round: the scene's items in a seeded order and `count` of them to find. */
+  /** A round: the scene's items in a seeded order and `count` of them to find.
+   * The list to find comes from a second, separate shuffle, so the wanted things can be anywhere in the picture. */
   function round(sceneId,seed,count=3) {
     const scene=scenes[sceneId]; if(!scene) throw new Error("Unknown scene");
     const random=memoryGame.rng(seed), items=memoryGame.shuffle(scene.items,random);
-    return {scene:sceneId,items:items.map(([id,label,pic])=>({id,label,pic})),want:items.slice(0,Math.min(count,items.length)).map(([id])=>id).sort(),found:[]};
+    const want=memoryGame.shuffle(scene.items,random).slice(0,Math.min(count,items.length)).map(([id])=>id).sort();
+    return {scene:sceneId,items:items.map(([id,label,pic])=>({id,label,pic})),want,found:[]};
   }
   /** Picking an item: found if wanted, otherwise a gentle note. Never a penalty. */
   function pick(state,id) {

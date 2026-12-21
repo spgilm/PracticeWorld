@@ -117,3 +117,15 @@ test("the lemonade stand serves three customers",async({page})=>{
   }
   await expect(game.getByRole("heading",{name:"Sold out!"})).toBeVisible();
 });
+
+test("Find it pictures sit centered inside their boxes",async({page})=>{
+  await page.setViewportSize({width:390,height:844});
+  await page.goto("http://127.0.0.1:8000/");
+  await page.evaluate(()=>openFindGame());
+  const off=await page.evaluate(()=>[...document.querySelectorAll("dialog.game-find .find-item")].map(b=>{
+    const box=b.getBoundingClientRect(), r=document.createRange(); r.selectNodeContents(b); const pic=r.getBoundingClientRect();
+    return Math.round(Math.abs((pic.left+pic.right)/2-(box.left+box.right)/2));
+  }));
+  expect(off.length).toBeGreaterThan(10);
+  expect(Math.max(...off)).toBeLessThanOrEqual(4);
+});
