@@ -49,10 +49,21 @@ test("the screen offers only the sign-in ways the server has switched on",async(
   await expect(d.getByRole("button",{name:"Sign in with Google"})).toBeHidden();
   await expect(d.getByRole("button",{name:"Email me a sign-in link"})).toBeVisible();
   await page.keyboard.press("Escape");
+  await expect(d).toHaveCount(0);
   await page.unroute("**/auth/v1/settings");
   await page.route("**/auth/v1/settings",settings({anonymous_users:true,google:true,email:true}));
   await page.evaluate(()=>openAccount());
   const again=page.locator("dialog.account-screen[open]");
   await expect(again.getByRole("button",{name:"Sign in with Google"})).toBeVisible();
   await expect(again.getByRole("button",{name:"Try as a guest"})).toBeVisible();
+});
+
+test("a mistyped email stays in the box with a friendly message",async({page})=>{
+  await page.goto(url);
+  await page.evaluate(()=>openAccount());
+  const d=page.locator("dialog.account-screen");
+  await d.locator("#account-email").fill("avery@example");
+  await d.getByRole("button",{name:"Email me a sign-in link"}).click();
+  await expect(d.locator(".account-status")).toHaveText("Check the email address and try again.");
+  await expect(d.locator("#account-email")).toHaveValue("avery@example");
 });

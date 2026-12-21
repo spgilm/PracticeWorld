@@ -64,8 +64,9 @@ test("a newer copy from another device comes down, and Bring back undoes it",asy
   await expect.poll(()=>page.evaluate(()=>localStorage.getItem("practiceworld.goals.v2"))).toBe('["theirs"]');
   await expect(d.getByRole("button",{name:"Show the latest"})).toBeVisible();
   await page.keyboard.press("Escape");
+  await expect(d).toHaveCount(0);
   await page.evaluate(()=>openAccount());
-  await page.locator("dialog.account-screen .sync-bring-back").click();
+  await d.locator(".sync-bring-back").click();
   expect(await page.evaluate(()=>localStorage.getItem("practiceworld.goals.v2"))).toBe('["mine","changed"]');
 });
 

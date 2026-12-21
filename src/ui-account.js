@@ -33,11 +33,16 @@ function openAccount(){
   const field=(id,label)=>{ const input=el("input"); input.type="email"; input.id=id; input.autocomplete="email"; input.inputMode="email"; const l=el("label",label,"vs-field"); l.append(input); return [l,input]; };
   const busy=async(run,b)=>{ b.disabled=true; b.setAttribute("aria-busy","true"); try { await run(); } finally { b.disabled=false; b.removeAttribute("aria-busy"); } };
 
+  // Rebuild the form only when who is signed in changes. A message alone must not wipe a half-typed email.
+  let shown=null;
   function draw(s){
     status.textContent=s.message||"";
+    const who=s.status==="signed-in"&&s.user?"in:"+s.user.id+":"+s.user.guest+":"+s.user.email:"out";
+    if(who===shown) return;
+    shown=who;
     if(s.status==="signed-in"&&s.user){
-      const who=s.user.guest?"You're signed in as a guest on this device.":"You're signed in as "+s.user.email+".";
-      const parts=[el("p",who,"account-who")];
+      const whoText=s.user.guest?"You're signed in as a guest on this device.":"You're signed in as "+s.user.email+".";
+      const parts=[el("p",whoText,"account-who")];
       if(s.user.guest){
         const [label,input]=field("account-keep-email","Add an email to keep this account");
         const keep=button("Keep my account",()=>busy(()=>acct.keepWithEmail(input.value),keep),"vs-primary");

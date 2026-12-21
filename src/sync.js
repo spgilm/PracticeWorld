@@ -167,14 +167,14 @@ function syncPanel(acct){
   const toggle=el("input"); toggle.type="checkbox"; toggle.id="sync-toggle"; toggle.checked=practiceSync.enabled();
   label.append(toggle,document.createTextNode(" Keep my stuff on my other devices"));
   const status=el("p",undefined,"sync-note"); status.setAttribute("role","status");
-  const show=(s,n)=>{ if(typeof back!=="undefined") back.hidden=!practiceSync.hasKept(); status.textContent=n||({synced:"Synced.",syncing:"Syncing…",offline:"Offline.","too-big":"Too big to sync.",error:"Not synced."}[s]||"Sync is off."); reload.hidden=!/Reload/.test(n||""); };
+  let attached=false;
+  const show=(s,n)=>{ if(attached&&!box.isConnected){ off(); return; } attached=box.isConnected; if(typeof back!=="undefined") back.hidden=!practiceSync.hasKept(); status.textContent=n||({synced:"Synced.",syncing:"Syncing…",offline:"Offline.","too-big":"Too big to sync.",error:"Not synced."}[s]||"Sync is off."); reload.hidden=!/Reload/.test(n||""); };
   const reload=button("Show the latest",()=>location.reload()); reload.hidden=true;
   const now=button("Sync now",()=>practiceSync.run());
   const back=button("Bring back what this device had before syncing",()=>{ if(practiceSync.bringBack()){ back.hidden=true; status.textContent="Put back. Reload to see it."; reload.hidden=false; practiceSync.run(); } },"sync-bring-back");
   back.hidden=!practiceSync.hasKept();
   toggle.addEventListener("change",()=>practiceSync.setEnabled(toggle.checked));
   const off=practiceSync.onChange(show); show(practiceSync.state().state,practiceSync.state().note);
-  box.closest?.("dialog")?.addEventListener("close",off,{once:true});
   box.append(el("h3","Sync"),label,el("p","Syncs the player using PracticeWorld right now. Photos, videos and notes stay on this device.","vs-note"),status,now,reload,back);
   return box;
 }
