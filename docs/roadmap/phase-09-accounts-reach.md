@@ -9,6 +9,8 @@ Items 81, 82 and 84 are one project on the **Supabase Free plan**. They also sho
 - **Optional:** the app must always work with no account and no network.
 - **Database:** schema and security rules live in `supabase/migrations/*.sql`, applied with the Supabase tools. Every table has row-level security.
 
+**Status, December 21, 2026:** 81 done. 82 done except photo and video sync. 83, 86, 87 and 88 done earlier. 84 done. Next: 85, 89, 90. Details in [the handoff](../PHASE_8_HANDOFF.md).
+
 ---
 
 ## 81. Optional accounts with guest sign-in

@@ -3,6 +3,7 @@
 "use strict";
 
 function openAccount(){
+  globalThis.visitCounter?.note("account");
   const acct=globalThis.practiceAccount;
   const dialog=dayWorkspace.open("Account (optional)");
   dialog.classList.add("lessons","account-screen");

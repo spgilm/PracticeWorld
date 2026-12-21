@@ -1,4 +1,7 @@
 -- Delete my account: removes only the caller's Auth user. Profiles and sync_blobs cascade.
+-- The Supabase linter warns that signed-in users can run this SECURITY DEFINER function. That is intended:
+-- it only ever deletes auth.uid(), anon cannot run it (checked in supabase/tests/rls.sql), and it needs
+-- definer rights to remove the Auth user.
 create function public.pw_delete_my_account() returns void
 language plpgsql security definer set search_path='' as $$
 begin

@@ -2,6 +2,17 @@
 
 This checkpoint covers the transfer from Claude through the Phase 8 Codex passes. [Current main](https://github.com/spgilm/PracticeWorld/commits/main/) and [GitHub Actions](https://github.com/spgilm/PracticeWorld/actions/workflows/test.yml?query=branch%3Amain) take priority over this snapshot. Read [CLAUDE.md](../CLAUDE.md) for working preferences and [the full roadmap](ROADMAP.md) for decisions.
 
+## Update · December 21, 2026 afternoon (Claude)
+
+- **Hosting fixed.** Sean changed the Render build command to `node scripts/build.js` (publish directory `dist`). The live comparison for c86c324 matched every manifest entry, including about.html, case-study.html, sw.js and the screenshots. The deployment notes below about the old command are now history.
+- **Supabase project.** "PracticeWorld" (`ktxrgsszizdzkijzmxuy`, us-east-1) in the free B.R.I.D.G.E. organization. The two AccessFlow projects are paused and untouched. Anonymous sign-ins are on and the Site URL is https://practiceworld.onrender.com (set by Sean). Google sign-in is not configured; the button stays hidden until `/auth/v1/settings` reports it.
+- **Migrations applied** (copies in `supabase/migrations/`): 001 profiles and 002 sync_blobs (applied by the Codex pass), 003 `pw_delete_my_account` and `pw_ping`, 004 `daily_counts` with `pw_bump` and `pw_totals`. Row-level isolation and the counting rules were checked against the live database in rolled-back transactions (`supabase/tests/rls.sql`). The security linter warns that signed-in users can run `pw_delete_my_account` (SECURITY DEFINER); that is intended and documented in 003.
+- **Item 81 landed:** `src/account.js`, `src/ui-account.js`, keep-alive workflow `.github/workflows/supabase-keepalive.yml` (every 3 days, calls `pw_ping`).
+- **Item 82 landed** except photo and video sync: `src/sync.js`. The local saves are the offline queue (dirty hashes in `pw-sync-meta`), instead of a separate IndexedDB queue.
+- **Item 84 landed:** `src/visit-count.js`, `stats.html`, the "Don't count my visits" switch.
+- **Key rule:** account, sync and count bookkeeping use `pw-*` keys, never `practiceworld.*`, so backup files, demo mode and player switching never copy a login token or sync state.
+- **Next:** 85 (photo pack), then states wave B (89) and C (90), then Phase 10. Photo and video sync for 82 needs a Storage bucket plan that stays inside the free 1 GB.
+
 ## Start here
 
 1. Compare current main with [the initial 78–80 implementation](https://github.com/spgilm/PracticeWorld/commit/2cbc386c6e5a614d7f70755caf07edfc4615c440). This handoff lands in its follow-up commit together with the translation audit correction. Find that revision through [this file's history](https://github.com/spgilm/PracticeWorld/commits/main/docs/PHASE_8_HANDOFF.md). Check for newer work before continuing.

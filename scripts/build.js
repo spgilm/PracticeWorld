@@ -29,7 +29,7 @@ function staticFiles(dir) {
 const assets = [
   "index.html",
   "style.css",
-  ...["about.html", "case-study.html", "pages.css", "pages.js"].filter(name => fs.existsSync(path.join(root, name))),
+  ...["about.html", "case-study.html", "stats.html", "pages.css", "pages.js"].filter(name => fs.existsSync(path.join(root, name))),
   ...["manifest.webmanifest", "sw.js"].filter(name => fs.existsSync(path.join(root, name))),
   ...fs.readdirSync(path.join(root, "src"))
     .filter(name => name.endsWith(".js"))

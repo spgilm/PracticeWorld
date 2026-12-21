@@ -15,4 +15,4 @@ Read [the engineering handoff](docs/PHASE_8_HANDOFF.md) and [the roadmap](docs/R
 
 ## Next work
 
-Start with [Phase 9, item 81](docs/roadmap/phase-09-accounts-reach.md), planned together with 82 and 84. Check the status table in the handoff for existing portfolio features and known hosting gaps. Maintain accessibility throughout. Do not silently connect staff practice exports or private drafts to cloud sync.
+Phase 9 items 81, 82 (except photo and video sync) and 84 landed on December 21, 2026; see the update at the top of the handoff. Continue with item 85, then states waves B and C (89, 90). Check the status table in the handoff for existing portfolio features and known hosting gaps. Maintain accessibility throughout. Do not silently connect staff practice exports or private drafts to cloud sync.

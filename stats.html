@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PracticeWorld usage counts</title>
+<meta name="description" content="Anonymous daily counts of which PracticeWorld features get opened. No accounts, cookies or personal data.">
+<link rel="icon" href="src/icons/icon-192.png">
+<link rel="stylesheet" href="pages.css">
+<style>
+.stats-bars{width:100%;max-width:44rem;height:auto}
+.stats-bars rect{fill:#0d7a6f}
+.stats-table{border-collapse:collapse;margin:1rem 0;min-width:16rem}
+.stats-table th,.stats-table td{padding:.35rem .8rem;border-bottom:1px solid #d6dce8;text-align:left}
+.stats-table td.n{text-align:right;font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the counts</a>
+<header class="bar">
+  <a class="home" href="./">PracticeWorld</a>
+  <nav aria-label="Pages"><a href="./">Open the app</a><a href="about.html">About</a><a href="case-study.html">Case study</a></nav>
+</header>
+<main id="main" class="route">
+  <h1>Usage counts</h1>
+  <p class="lead">How many visits opened each part of PracticeWorld, by day, for the last 30 days.</p>
+  <p>Each visit sends, at most once, the names of the features it opened. The database adds 1 to a daily total for each name. There are no user ids, cookies or device fingerprints, and IP addresses are never stored with the counts. Visits aren't counted when Do Not Track or Global Privacy Control is on, or when someone turns on "Don't count my visits" in Play preferences. The database provider keeps its own short-lived request logs.</p>
+  <p id="stats-status" role="status">Loading the counts…</p>
+  <section id="stats-days" hidden aria-labelledby="days-title">
+    <h2 id="days-title">Visits per day</h2>
+    <svg class="stats-bars" id="stats-chart" role="img" aria-labelledby="days-title"></svg>
+    <table class="stats-table" id="days-table"><caption>Visits per day (newest first)</caption><thead><tr><th scope="col">Day</th><th scope="col">Visits</th></tr></thead><tbody></tbody></table>
+  </section>
+  <section id="stats-features" hidden aria-labelledby="features-title">
+    <h2 id="features-title">Visits that opened each part</h2>
+    <table class="stats-table" id="features-table"><caption>Last 30 days</caption><thead><tr><th scope="col">Part of the app</th><th scope="col">Visits</th></tr></thead><tbody></tbody></table>
+  </section>
+</main>
+<script>
+(function(){
+  "use strict";
+  var URL="https://ktxrgsszizdzkijzmxuy.supabase.co", KEY="sb_publishable_6lJ8wZDrfOiCogga3_VkjQ_QPbxHk06";
+  var NAMES={"visit":"Any visit","page-home":"Home","page-places":"Places","page-play":"Play","page-skills":"Life skills","page-staff":"Staff page",
+    "place":"A place","routine":"A My day routine","story":"A finished story","game":"A game","course":"A finished staff course","chapter":"A story chapter",
+    "town-event":"A town event","sticker":"A new sticker","demo":"Demo mode","account":"The Account screen"};
+  var status=document.getElementById("stats-status");
+  function row(tbody,a,b){ var tr=document.createElement("tr"), x=document.createElement("td"), y=document.createElement("td"); x.textContent=a; y.textContent=String(b); y.className="n"; tr.append(x,y); tbody.append(tr); }
+  fetch(URL+"/rest/v1/rpc/pw_totals",{method:"POST",credentials:"omit",referrerPolicy:"no-referrer",headers:{apikey:KEY,"Content-Type":"application/json"},body:JSON.stringify({days:30})})
+    .then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function(rows){
+      if(!Array.isArray(rows)||!rows.length){ status.textContent="No visits counted in the last 30 days yet."; return; }
+      var byDay={}, byFeature={};
+      rows.forEach(function(r){ if(r.feature==="visit") byDay[r.day]=r.n; byFeature[r.feature]=(byFeature[r.feature]||0)+r.n; });
+      var days=Object.keys(byDay).sort(), max=Math.max.apply(null,days.map(function(d){ return byDay[d]; }).concat([1]));
+      var svg=document.getElementById("stats-chart"), w=Math.max(days.length,1)*24;
+      svg.setAttribute("viewBox","0 0 "+w+" 120");
+      days.forEach(function(d,i){ var h=Math.max(2,Math.round(byDay[d]/max*110)), r=document.createElementNS("http://www.w3.org/2000/svg","rect");
+        r.setAttribute("x",i*24+4); r.setAttribute("y",116-h); r.setAttribute("width",16); r.setAttribute("height",h);
+        var t=document.createElementNS("http://www.w3.org/2000/svg","title"); t.textContent=d+": "+byDay[d]; r.append(t); svg.append(r); });
+      var dt=document.querySelector("#days-table tbody"); days.slice().reverse().forEach(function(d){ row(dt,d,byDay[d]); });
+      var ft=document.querySelector("#features-table tbody");
+      Object.keys(byFeature).sort(function(a,b){ return byFeature[b]-byFeature[a]; }).forEach(function(f){ row(ft,NAMES[f]||f,byFeature[f]); });
+      document.getElementById("stats-days").hidden=!days.length;
+      document.getElementById("stats-features").hidden=false;
+      status.textContent="Counts for the last 30 days.";
+    })
+    .catch(function(){ status.textContent="The counts couldn't load right now. Check your connection and try again."; });
+})();
+</script>
+</body>
+</html>
