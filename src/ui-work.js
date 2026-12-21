@@ -165,7 +165,7 @@ function showJobCoach(){
 
 /** Video modeling: a short how-to video on a My day step, with captions a supporter types. */
 function videoPicker(slot,onChange){
-  const box=el("div",undefined,"photo-picker video-picker");
+  const box=el("div",undefined,"video-picker");
   const input=el("input"); input.type="file"; input.accept="video/*"; input.setAttribute("capture","environment"); input.hidden=true; input.id="video-input-"+slot.replace(/[^a-z0-9]/g,"-");
   const add=button("Add a how-to video",()=>input.click(),"video-add");
   const has=!!videoStore.loadMap()[slot];

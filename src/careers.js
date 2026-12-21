@@ -21,7 +21,7 @@ const careerCards=(()=>{
     c("barista","Barista","cafe","Take orders, make coffee drinks and keep the counter clean.",["Remembering orders","Being friendly","Working fast and safe"],["cooking","music"],{place:["cafe"],game:["snack"]}),
     c("laundry","Laundry attendant","laundromat","Wash, dry and fold laundry for customers.",["Sorting colors","Folding","Using machines"],["fashion"],{game:["sort"],story:["skill-laundromat-pay"]}),
     c("parking","Parking attendant","street","Direct cars, hand out tickets and help drivers find spots.",["Giving directions","Paying attention","Working outside"],["cars","outdoors"],{game:["route"]}),
-    c("movers-helper","Mover's helper","home","Carry boxes and furniture with a team and protect people's things.",["Lifting safely","Teamwork","Being careful"],["sports"],{story:["skill-heavy-box","skill-pk-heavy"]}),
+    c("movers-helper","Mover's helper","warehouse","Carry boxes and furniture with a team and protect people's things.",["Lifting safely","Teamwork","Being careful"],["sports"],{story:["skill-heavy-box","skill-pk-heavy"]}),
     c("garden-worker","Community garden worker","garden","Plant, weed and water garden beds with neighbors.",["Gardening","Teamwork","Working outside"],["gardening","outdoors"],{game:["garden"],story:["ev-garden-job"]})
   ]);
   /** Cards matching any chosen interest come first. */
