@@ -1,6 +1,7 @@
 const {test,expect}=require("@playwright/test");
 test.use({storageState:{cookies:[],origins:[]}});
 const url="http://127.0.0.1:8000/";
+test.beforeEach(({page})=>page.route("**/auth/v1/settings",r=>r.fulfill({json:{external:{anonymous_users:true,google:false,email:true}}})));
 
 // A pretend Supabase library: same calls as the real one, with an in-memory table.
 const fake=()=>{

@@ -21,10 +21,12 @@ function openAccount(){
     el("p","Each player's cloud copy is capped at 100 KB. Only you can read your rows. You can delete your account and its cloud copy at any time.","vs-note"));
   dialog.append(el("p","You don't need an account. Everything in PracticeWorld works on this device without one.","vs-note"),
     el("p","An account keeps your things on more than one device."),what,status,body);
-  let unsubscribe=()=>{}, googleOn=false;
-  // Show Google only when it's switched on for this project (a public settings read; no data).
+  let unsubscribe=()=>{}, googleOn=false, guestOn=true;
+  // Offer only the sign-in ways this project has switched on (a public settings read; no data).
   if(acct&&navigator.onLine!==false&&!acct.snapshot().user) fetch(acct.CONFIG.url+"/auth/v1/settings",{headers:{apikey:acct.CONFIG.key}})
-    .then(r=>r.ok?r.json():null).then(j=>{ googleOn=!!j?.external?.google; const g=dialog.querySelector(".account-google"); if(g) g.hidden=!googleOn; }).catch(()=>{});
+    .then(r=>r.ok?r.json():null).then(j=>{ if(!j?.external) return;
+      googleOn=!!j.external.google; guestOn=j.external.anonymous_users!==false;
+      const g=dialog.querySelector(".account-google"), t=dialog.querySelector(".account-guest"); if(g) g.hidden=!googleOn; if(t) t.hidden=!guestOn; }).catch(()=>{});
   dialog.addEventListener("close",()=>unsubscribe(),{once:true});
 
   if(!acct){ status.textContent="Accounts aren't available here."; return; }
@@ -62,9 +64,10 @@ function openAccount(){
     input.addEventListener("keydown",e=>{ if(e.key==="Enter"){ e.preventDefault(); send.click(); } });
     const google=button("Sign in with Google",()=>busy(()=>acct.google(),google),"account-google");
     google.hidden=!googleOn;
-    body.replaceChildren(
-      el("p","Try as a guest signs in with no email, so you can try it in seconds."),guest,
-      el("h3","Or sign in with an email link"),label,send,
+    const guestBox=el("div",undefined,"account-guest"); guestBox.hidden=!guestOn;
+    guestBox.append(el("p","Try as a guest signs in with no email, so you can try it in seconds."),guest);
+    body.replaceChildren(guestBox,
+      el("h3","Sign in with an email link"),label,send,
       google,
       el("p","Staying signed out is always fine.","account-fine"));
   }

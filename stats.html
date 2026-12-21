@@ -52,9 +52,10 @@
       var byDay={}, byFeature={};
       rows.forEach(function(r){ if(r.feature==="visit") byDay[r.day]=r.n; byFeature[r.feature]=(byFeature[r.feature]||0)+r.n; });
       var days=Object.keys(byDay).sort(), max=Math.max.apply(null,days.map(function(d){ return byDay[d]; }).concat([1]));
-      var svg=document.getElementById("stats-chart"), w=Math.max(days.length,1)*24;
-      svg.setAttribute("viewBox","0 0 "+w+" 120");
-      days.forEach(function(d,i){ var h=Math.max(2,Math.round(byDay[d]/max*110)), r=document.createElementNS("http://www.w3.org/2000/svg","rect");
+      // Always 30 day-wide slots ending on the newest day, so a few days of data don't become giant bars.
+      var svg=document.getElementById("stats-chart"), SLOTS=30, last=days.length?Date.parse(days[days.length-1]+"T00:00:00Z"):0;
+      svg.setAttribute("viewBox","0 0 "+SLOTS*24+" 120");
+      days.forEach(function(d){ var i=SLOTS-1-Math.round((last-Date.parse(d+"T00:00:00Z"))/864e5); if(i<0) return; var h=Math.max(2,Math.round(byDay[d]/max*110)), r=document.createElementNS("http://www.w3.org/2000/svg","rect");
         r.setAttribute("x",i*24+4); r.setAttribute("y",116-h); r.setAttribute("width",16); r.setAttribute("height",h);
         var t=document.createElementNS("http://www.w3.org/2000/svg","title"); t.textContent=d+": "+byDay[d]; r.append(t); svg.append(r); });
       var dt=document.querySelector("#days-table tbody"); days.slice().reverse().forEach(function(d){ row(dt,d,byDay[d]); });

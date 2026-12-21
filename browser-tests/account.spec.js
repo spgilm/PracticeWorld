@@ -1,6 +1,8 @@
 const {test,expect}=require("@playwright/test");
 test.use({storageState:{cookies:[],origins:[]}});
 const url="http://127.0.0.1:8000/";
+// Answer the public settings read here, so these tests never depend on the live project.
+test.beforeEach(({page})=>page.route("**/auth/v1/settings",r=>r.fulfill({json:{external:{anonymous_users:true,google:false,email:true}}})));
 
 test("the Account screen explains itself and loads nothing until asked",async({page})=>{
   const requests=[];
@@ -35,4 +37,22 @@ test("Account is in Play preferences and the Staff academy",async({page})=>{
   await page.evaluate(()=>openStaffAcademy());
   await page.locator("dialog.staff-academy .academy-account").click();
   await expect(page.locator("dialog.account-screen")).toBeVisible();
+});
+
+test("the screen offers only the sign-in ways the server has switched on",async({page})=>{
+  const settings=external=>r=>r.fulfill({json:{external}});
+  await page.route("**/auth/v1/settings",settings({anonymous_users:false,google:false,email:true}));
+  await page.goto(url);
+  await page.evaluate(()=>openAccount());
+  const d=page.locator("dialog.account-screen");
+  await expect(d.getByRole("button",{name:"Try as a guest"})).toBeHidden();
+  await expect(d.getByRole("button",{name:"Sign in with Google"})).toBeHidden();
+  await expect(d.getByRole("button",{name:"Email me a sign-in link"})).toBeVisible();
+  await page.keyboard.press("Escape");
+  await page.unroute("**/auth/v1/settings");
+  await page.route("**/auth/v1/settings",settings({anonymous_users:true,google:true,email:true}));
+  await page.evaluate(()=>openAccount());
+  const again=page.locator("dialog.account-screen[open]");
+  await expect(again.getByRole("button",{name:"Sign in with Google"})).toBeVisible();
+  await expect(again.getByRole("button",{name:"Try as a guest"})).toBeVisible();
 });

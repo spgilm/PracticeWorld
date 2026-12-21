@@ -54,6 +54,9 @@ test("the stats page shows totals with a table for every chart, and passes axe",
   await page.goto(url+"stats.html");
   await expect(page.locator("#stats-status")).toHaveText("Counts for the last 30 days.");
   await expect(page.locator("#stats-chart rect")).toHaveCount(2);
+  // Two days of data stay two narrow bars, not two giant blocks.
+  const bar=await page.locator("#stats-chart rect").last().boundingBox();
+  expect(bar.width).toBeLessThan(40);
   await expect(page.locator("#days-table tbody tr").first()).toHaveText("2026-12-217");
   await expect(page.locator("#features-table")).toContainText("A finished staff course");
   expect((await new AxeBuilder({page}).analyze()).violations).toEqual([]);
