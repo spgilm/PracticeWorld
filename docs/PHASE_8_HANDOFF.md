@@ -25,6 +25,9 @@ This checkpoint covers the transfer from Claude through the Phase 8 Codex passes
 - **94 contrast and reading comfort:** `theme-contrast` in style.css, plus the reading font and spacing options in `src/display.js`. A device that asks for more contrast starts in that theme. The older "High contrast" checkbox is now "Plain game boards", because it only simplified those.
 - **95 offline and speed:** `sw.js` version 2 saves the core at install, everything else when idle (by hash from manifest.json), and dialogue voices on request (`src/ui-offline.js`). Under a 4 times slower processor in Actions, Home was ready in 699 ms and the longest task was 145 ms. That is a local server, so it leaves out network time.
 - **99 plain language and screen pictures:** `tests/plain-language.test.js`. The "Screenshots" workflow compares 46 pictures and only warns, so a change to the look never blocks a release. Run it with "Save the new pictures" to accept a new look.
+- **Look at the screens.** The Screenshots workflow has a "Photograph every screen" box: 123 screens at phone and laptop size, as a download. It found a collapsed chore chart, cropped scenes and stacked choice bars that no test had caught. Do this after any change to shared styles.
+- **Live check:** run "Deployed site smoke check" after a deploy. It opens the live site in a real browser and tries the CDN files, the recorded voice, offline use and the tour video.
+- **`[skip ci]` commits deploy at once**, without waiting for checks. Use it only for files that are not part of the site.
 - **Do not cancel checks on a main commit.** Render waits for every check, and a cancelled one could hold back the deploy.
 - **Left from the roadmap:** photo and video sync (82), which needs a Storage plan inside the free 1 GB. Guest sign-in needs "Allow anonymous sign-ins" in Supabase.
 

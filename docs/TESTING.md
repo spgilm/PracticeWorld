@@ -26,6 +26,7 @@ See [CHECKPOINT](CHECKPOINT.md) for exact revision and counts. Distinguish autho
 - Deployment: `node scripts/observe-deployment.js` after build. Compare all asset hashes and current Render revision. A reachable URL or green source CI alone is not deployment proof. A stale hash report may predate automatic deployment; rerun the observation when available. No manual deployment or spending without authorization.
 
 - Every screen: `browser-tests/axe-all.spec.js` opens each route in `browser-tests/routes.js` and runs axe. The Screenshots workflow compares key screens with saved pictures and warns.
+- Live: `scripts/live-check.js` (the "Deployed site smoke check" workflow) tries the parts that depend on hosting. It is separate from the test results.
 - Offline: `tests/offline.test.js` runs sw.js with a pretend network. `browser-tests/offline.spec.js` opens the app with the connection off.
 
 ## Performance

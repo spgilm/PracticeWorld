@@ -9,12 +9,14 @@ This is a self-check against WCAG 2.2 levels A and AA. **It is not a claim of co
 | axe on every screen | All A and AA rules axe can test, on every page, game tile, tool and dialog the app can open by itself, at phone size. The app supplies the list, so new screens are added without editing the test. | `browser-tests/axe-all.spec.js`, `browser-tests/routes.js` |
 | Contrast in the high-contrast theme | axe's contrast rule on the same screens | same file |
 | Color math | High-contrast text at least 7 to 1. Standard text at least 4.5 to 1 on every tile color. Scan colors stay apart with three kinds of color blindness. | `tests/contrast.test.js` |
-| Text spacing and overflow | No button text leaves its box on a phone, with spacing wider than WCAG asks for | `browser-tests/layout-sweep.spec.js` |
+| Text spacing and overflow | No button text leaves its box on a phone, with spacing wider than WCAG asks for. No word is split across lines on any screen. | `browser-tests/layout-sweep.spec.js` |
 | Keyboard, focus, switches, dwell | Focus moves and returns, shortcuts, one-switch and two-switch scanning, dwell | `browser-tests/access-phase10.spec.js` and the feature tests |
 | Plain language | Player text averages 12 words a sentence or fewer, and none is over 20 | `tests/plain-language.test.js` |
 | Pictures of key screens | 46 pictures in the standard, dark and high-contrast themes | `browser-tests/screens/` |
 
-The first full sweep opened 91 screens and found one serious problem: the talk board used a grid role without rows. It is fixed. The screen pictures then showed three things axe can't see, also fixed: dialogs stayed light in the dark theme, the Staff academy opened scrolled past its language and state choices, and some words broke in the middle on the talk board.
+The first full sweep opened 91 screens and found one serious problem: the talk board used a grid role without rows. A second pass went one step inside 31 activities and found one more: "Camera off" was black on dark blue in the high-contrast theme. Both are fixed.
+
+Photographs of every screen at phone and laptop size then showed problems axe can't see, also fixed: the chore chart's first column collapsed to one letter a line on phones, choice bars stacked so high that they pushed the activity off the screen, form labels ran into their boxes, wide scenes cut off people's heads, dialogs stayed light in the dark theme, the Staff academy opened scrolled past its language and state choices, and the new-sticker card covered a third of a phone. A test now fails when any word is split across two lines.
 
 ## Results by guideline
 
@@ -29,7 +31,7 @@ The first full sweep opened 91 screens and found one serious problem: the talk b
 | 2.1 Keyboard | Tested | Every action is a native button or field. Single-key shortcuts can be turned off and wait while someone types (2.1.4). |
 | 2.2 Enough time | Reviewed | Nothing has a time limit. One-switch scanning speed is adjustable and rests after three passes. Moving scenery stops with Reduce motion, Quiet space or the device setting. |
 | 2.3 Seizures | Reviewed | Nothing is designed to flash. This was not measured with a flash analysis tool. |
-| 2.4 Navigable | Tested, partly | Skip link, titles, focus order and visible focus. **Focus not obscured (2.4.11) is not tested**: the sticker card, the tour box and the avatar mirror can sit over the page on small screens. |
+| 2.4 Navigable | Tested, partly | Skip link, titles, focus order and visible focus. **Focus not obscured (2.4.11) is not tested**: the sticker card (gone after 9 seconds unless in use), the tour box and the avatar mirror can sit over the page on small screens. |
 | 2.5 Input modalities | Tested | Target size by axe. No dragging or multi-finger gestures are needed. The setup lock uses press and hold, which also works from the keyboard. |
 | 3.1 Readable | Tested | Page language, and the language of translated staff text. |
 | 3.2 Predictable | Reviewed | The same header, navigation and Help, Talk and Calm buttons everywhere. |

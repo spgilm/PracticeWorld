@@ -35,7 +35,7 @@ const base = process.env.LIVE_URL || "https://practiceworld.onrender.com/";
   await context.setOffline(false);
   await check("The case study video loads", async () => {
     await page.goto(base + "case-study.html");
-    return page.evaluate(() => new Promise((done, fail) => { const v = document.querySelector("video"); v.onloadedmetadata = () => done(v.videoWidth + "x" + v.videoHeight + ", " + Math.round(v.duration) + " s"); v.querySelector("source").onerror = () => fail(new Error("video did not load")); v.preload = "metadata"; v.load(); }));
+    return page.evaluate(() => new Promise((done, fail) => { const v = document.querySelector("video"); v.onloadedmetadata = () => done(v.videoWidth + "x" + v.videoHeight + ", " + Math.round(v.duration) + " s"); v.querySelector("source:last-of-type").onerror = () => fail(new Error("video did not load")); v.preload = "metadata"; v.load(); }));
   });
   await browser.close();
   for (const [ok, name, ms, note] of results) console.log((ok ? "ok   " : "FAIL ") + name + " (" + ms + " ms) " + note);

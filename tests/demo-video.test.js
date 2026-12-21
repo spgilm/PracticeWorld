@@ -13,7 +13,7 @@ test("the case study shows every tour caption, in order, as a transcript",()=>{
 });
 
 test("the tour video is small, has a still picture and never plays by itself",()=>{
-  assert.ok(fs.statSync(path.join(root,"media/video/tour.mp4")).size<8e6);
+  for(const name of ["tour.mp4","tour.webm"]) assert.ok(fs.statSync(path.join(root,"media/video",name)).size<8e6,name);
   assert.ok(fs.statSync(path.join(root,"media/video/tour.jpg")).size<2e5);
   const tag=/<video[^>]*>/.exec(page)[0];
   assert.match(tag,/controls/); assert.match(tag,/preload="none"/); assert.doesNotMatch(tag,/autoplay/);

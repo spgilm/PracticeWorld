@@ -22,7 +22,7 @@ function staticFiles(dir) {
   return fs.readdirSync(full, { withFileTypes: true })
     .sort((a, b) => a.name < b.name ? -1 : a.name > b.name ? 1 : 0)
     .flatMap(entry => entry.isDirectory() ? staticFiles(dir + "/" + entry.name)
-      : /\.(svg|png|webp|md|woff2|jpg|mp3|mp4)$/.test(entry.name) ? [dir + "/" + entry.name] : []);
+      : /\.(svg|png|webp|md|woff2|jpg|mp3|mp4|webm)$/.test(entry.name) ? [dir + "/" + entry.name] : []);
 }
 
 // Keep the historical deterministic manifest order; static pictures follow the scripts.
