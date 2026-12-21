@@ -51,6 +51,7 @@ function openStaffAcademy(courseId) {
     return list;
   };
 
+  let courseQuery="";
   function list(previous) {
     stopSpeech();
     const done=academyCompleted();
@@ -89,12 +90,33 @@ function openStaffAcademy(courseId) {
     if(practiceLanguage.current()!=="en") intro.push(el("p",staffT("This translation has not been checked by a native speaker yet. If anything is unclear, use English or ask your supervisor."),"vs-note academy-translation-note"));
     page.replaceChildren(...intro,language,rules,findBox,tools,
       el("p",staffT("Rules for {n} of {total} states. Always follow your agency's policies.",{n:stateRules.list.length,total:stateRules.TOTAL}),"vs-note academy-state-count"),heading);
-    for(const c of data.courses) {
+    const search=el("input");
+    search.type="search";
+    search.value=courseQuery;
+    const label=el("label",staffT("Find a course"),"vs-field academy-course-search");
+    label.append(search);
+    const count=el("p",undefined,"vs-note");
+    count.setAttribute("role","status");
+    page.append(label,count);
+    const normalize=value=>value.normalize("NFD").replace(/\p{M}/gu,"").toLowerCase().trim();
+    const entries=data.courses.map(c=>{
       const entry=button(staffT(c.title)+(done.has(c.id)?" · "+staffT("Complete"):""),()=>open(c,"learn"),"lesson-entry");
       entry.dataset.course=c.id;
       entry.prepend(sceneWithPeople(c.setting,"practice-thumbnail",c.cast));
-      page.append(entry);
+      return {entry,terms:normalize(staffT(c.title)+" "+staffT(c.summary))};
+    });
+    function filterCourses(){
+      courseQuery=search.value;
+      const query=normalize(courseQuery);
+      let n=0;
+      for(const {entry,terms} of entries){
+        if(terms.includes(query)){ page.append(entry); n++; }
+        else entry.remove();
+      }
+      count.textContent=query?staffT("Matching courses · {n}",{n}):"";
     }
+    search.addEventListener("input",filterCourses);
+    filterCourses();
     (previous && page.querySelector('[data-course="'+previous.id+'"]') || heading).focus();
   }
 

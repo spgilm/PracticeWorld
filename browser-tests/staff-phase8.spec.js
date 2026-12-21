@@ -30,3 +30,34 @@ test("Pennsylvania rules read in Haitian Creole with numbers unchanged",async({p
   await expect(dialog.locator(".academy-state-rules")).toContainText("1-800-490-8505");
   await expect(dialog.locator(".academy-state-rules")).toContainText("èdtan");
 });
+
+test("staff can find a translated course and return to their results on a phone",async({page})=>{
+  await page.setViewportSize({width:360,height:760});
+  await page.goto(url);
+  await page.evaluate(()=>openStaffAcademy());
+  const dialog=page.locator("dialog.staff-academy");
+  await dialog.locator("#staff-language").selectOption("es");
+  const search=dialog.getByRole("searchbox",{name:"Buscar un curso"});
+  await search.fill("verificacion");
+  const course=dialog.locator('[data-course="evv"]');
+  await expect(course).toContainText("Verificación electrónica");
+  await expect(dialog.locator("[data-course]")).toHaveCount(1);
+  await course.click();
+  await dialog.getByRole("button",{name:"Volver a los cursos",exact:true}).click();
+  await expect(course).toBeFocused();
+  await expect(search).toHaveValue("verificacion");
+  await search.fill("");
+  await expect(dialog.locator("[data-course]")).toHaveCount(29);
+});
+
+test("a mistaken diagnosis can be corrected during aging practice",async({page})=>{
+  await page.goto(url);
+  await page.evaluate(()=>openStaffAcademy("aging"));
+  const dialog=page.locator("dialog.staff-academy");
+  for(const name of ["Practice","Write that Rosa has dementia","Follow the correction process and describe the help Rosa needed"]){
+    await dialog.getByRole("button",{name,exact:true}).click();
+  }
+  await expect(dialog.locator(".lesson-outcome")).toContainText("specific observations");
+  await dialog.getByRole("button",{name:"Go back one step",exact:true}).click();
+  await expect(dialog.locator(".lesson-prompt")).toContainText("correct the record");
+});

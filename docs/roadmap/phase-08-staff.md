@@ -54,6 +54,8 @@ Every state wave (items 72, 89, 90, 96, 97 and 98) uses these steps:
 
 ## 73. Course pack 3a
 
+Implemented with item 74. Search the translated title or summary in Staff academy. Clearing the search restores the full list. The translations still need native-speaker review.
+
 - **See:** Five new courses:
   - aging and dementia in people with IDD
   - autism supports
@@ -70,6 +72,8 @@ Every state wave (items 72, 89, 90, 96, 97 and 98) uses these steps:
 - **Needs:** none
 
 ## 74. Course pack 3b
+
+Implemented with item 73. Each practice scene includes a recovery path.
 
 - **See:** Five more courses:
   - community inclusion

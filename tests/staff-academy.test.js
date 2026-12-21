@@ -85,3 +85,12 @@ test("the state index matches the state files, and every state passes the rule c
   assert.equal(index.TOTAL,51);
   assert.deepEqual(index.grouped("york").map(([r,l])=>[r,l.map(s=>s.code)]),[["Northeast",["NY"]]]);
 });
+
+test("course packs 3a and 3b cite sources and rotate the three answers",()=>{
+  for(const id of ["aging","autism","sensory","decisions","alternatives","inclusion","transport","infection","evv","grief"]){
+    const c=courses.find(item=>item.id===id);
+    assert.ok(c?.refs.length,id);
+    assert.deepEqual(c.check.map(row=>row[2]).sort(),[0,1,2],id);
+    assert.ok(c.check.every(row=>row[1].length===3),id);
+  }
+});

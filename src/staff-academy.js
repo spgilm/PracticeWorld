@@ -5,6 +5,16 @@
 const staffAcademy=(()=>{
  "use strict";
  const sources={
+  aging:["NIA · Alzheimer’s disease and Down syndrome","https://www.nia.nih.gov/health/alzheimers-causes-and-risk-factors/alzheimers-disease-people-down-syndrome"],
+  autism:["ASAN · Autistic access needs","https://autisticadvocacy.org/wp-content/uploads/2016/06/Autistic-Access-Needs-Notes-on-Accessibility.pdf"],
+  sensory:["ASAN · Accessibility resources","https://autisticadvocacy.org/resources/accessibility/"],
+  decisions:["ACL · Supported decision making","https://acl.gov/programs/consumer-control/supported-decision-making-program"],
+  alternatives:["ACL · Alternatives to guardianship","https://acl.gov/programs/empowering-advocacy/alternatives-guardianship"],
+  inclusion:["ACL · Community inclusion","https://acl.gov/programs/community-inclusion-integration-and-access/community-inclusion-integration-and-access"],
+  transport:["NHTSA · Seat belt safety","https://www.nhtsa.gov/vehicle-safety/seat-belts"],
+  infection:["CDC · About handwashing","https://www.cdc.gov/clean-hands/about/index.html"],
+  evv:["CMS · Electronic visit verification requirements","https://www.medicaid.gov/medicaid/home-community-based-services/downloads/evv-requirements-workshop.pdf"],
+  grief:["University of Minnesota · Grief, loss and people with IDD","https://publications.ici.umn.edu/frontline-initiative/21-2/grief-loss-and-people-with-idd-what-every-dsp-should-know"],
   cppd:["CPPD (formerly DPPC) · How to file a report","https://www.mass.gov/info-details/how-to-file-a-report-of-abuse-or-neglect"],
   aps:["Mass.gov · Mandated reporters of abuse in adults 60+","https://www.mass.gov/info-details/who-is-a-mandated-reporter-of-elder-abuse"],
   dcf:["Mass.gov · Report child abuse or neglect as a mandated reporter","https://mass.gov/how-to/report-child-abuse-or-neglect-as-a-mandated-reporter"],
@@ -398,6 +408,217 @@ const staffAcademy=(()=>{
   mix([["What is cultural humility?",["Staying curious and learning from each person, all your working life","Knowing everything about every culture","Treating everyone exactly the way you want to be treated"],0,"Cultural humility is a lifelong process of self-reflection and learning."],
    ["A family prefers Portuguese. Who should interpret at a medical meeting?",["A trained interpreter","Their 10-year-old child","Whoever is nearby"],0,"Use trained interpreters. Avoid using children as interpreters."],
    ["You make a mistake about someone’s culture. You…",["Apologize, learn and do better","Pretend it didn’t happen","Argue that you meant well"],0,"Owning mistakes builds trust."]]),["tchHumility","clas"]);
+
+
+ course("aging","Aging and dementia in people with IDD","home",["Rosa"],
+  "Notice changes in familiar routines without jumping to a diagnosis.",
+  ["Compare with the person's usual skills, not with peers.","Offer cues and leave time for a response.","Report new changes promptly for clinical review. Other conditions can look like dementia."],null,{
+  start:q("Rosa has Down syndrome. This week she needs help packing a lunch she usually makes alone.",
+    ["Ask Rosa what feels different","plan","Compare with the person's usual skills, not with peers."],
+    ["Write that Rosa has dementia","repair","Compare with the person's usual skills, not with peers."]),
+  plan:q("Rosa wants to keep packing. She asks what comes next.",
+    ["Offer a picture of the next step","first","Offer cues and leave time for a response."],
+    ["Ask if she wants to pack together","second","Report new changes promptly for clinical review. Other conditions can look like dementia."]),
+  repair:q("The nurse asks what you actually saw. How can you correct the record?",
+    ["Follow the correction process and describe the help Rosa needed","recover","Report new changes promptly for clinical review. Other conditions can look like dementia."],
+    ["Ask Rosa what feels different","plan","Compare with the person's usual skills, not with peers."]),
+  first:end("Rosa uses the picture to finish. You report the new need for cues to the nurse."),
+  second:end("Rosa packs while you read her list. You tell the nurse what changed and what helped."),
+  recover:end("The nurse now has specific observations to share with the clinician.")},
+  mix([
+   ["What is the best comparison?",["Rosa's previous routine","Her roommate's speed","Another resident's age"],0,"Compare with the person's usual skills, not with peers."],
+   ["Rosa pauses. What supports independence?",["Offer a cue and wait","Finish without asking","Rush her through lunch"],0,"Offer cues and leave time for a response."],
+   ["Who should assess the cause?",["A qualified clinician","The staff member packing lunch","Another resident"],0,"Report new changes promptly for clinical review. Other conditions can look like dementia."]
+  ]),["aging"]);
+
+ course("autism","Autism supports","cafe",["Dana"],
+  "Make changes predictable and respect how each person communicates.",
+  ["Explain what changed and what stays the same.","Keep communication tools within reach.","Allow processing time without demanding eye contact."],null,{
+  start:q("Dana is autistic. Her usual café is closed. She looks down at her speech device.",
+    ["Ask Dana to look up before you explain","repair","Explain what changed and what stays the same."],
+    ["Show the closure and wait for Dana's message","plan","Explain what changed and what stays the same."]),
+  plan:q("Dana types “still lunch?”",
+    ["Confirm lunch and show nearby options","first","Keep communication tools within reach."],
+    ["Confirm lunch and offer the packed meal","second","Allow processing time without demanding eye contact."]),
+  repair:q("Dana stops typing. How can you take the pressure off?",
+    ["Apologize and give Dana space to type","recover","Allow processing time without demanding eye contact."],
+    ["Show the closure and wait for Dana's message","plan","Explain what changed and what stays the same."]),
+  first:end("Dana points to the bakery and orders with her device."),
+  second:end("Dana chooses the packed meal and suggests a bench."),
+  recover:end("Dana asks to see the new plan in writing. You update it together.")},
+  mix([
+   ["What makes a change clearer?",["Name what is still planned","Skip the explanation","Promise nothing will change"],0,"Explain what changed and what stays the same."],
+   ["Where should the device be?",["Where Dana can use it","In the staff bag","At home during outings"],0,"Keep communication tools within reach."],
+   ["Dana is typing. What helps?",["Wait for her message","Ask for eye contact","Finish Dana's message for her"],0,"Allow processing time without demanding eye contact."]
+  ]),["autism"]);
+
+ course("sensory","Sensory needs","store",["Alex"],
+  "Adjust the environment with the person.",
+  ["Ask about sound, light or touch before guessing.","Offer quiet space without requiring anyone to stay.","Ask permission before touching a person or their equipment."],null,{
+  start:q("The store speaker crackles. Alex covers his ears and steps back.",
+    ["Show Alex the quiet exit and ask what helps","plan","Ask about sound, light or touch before guessing."],
+    ["Put headphones on Alex without asking","repair","Ask about sound, light or touch before guessing."]),
+  plan:q("Alex points outside but wants to keep the shopping list.",
+    ["Offer a break outside","first","Offer quiet space without requiring anyone to stay."],
+    ["Ask about returning at a quieter time","second","Ask permission before touching a person or their equipment."]),
+  repair:q("Alex pulls away. What needs to change?",
+    ["Stop and let Alex choose whether to use them","recover","Ask permission before touching a person or their equipment."],
+    ["Show Alex the quiet exit and ask what helps","plan","Ask about sound, light or touch before guessing."]),
+  first:end("Alex rests outside and chooses to return when the announcement ends."),
+  second:end("Alex saves the list for tomorrow morning."),
+  recover:end("Alex declines the headphones and asks to leave. You leave together.")},
+  mix([
+   ["How do you identify a sensory need?",["Ask what feels uncomfortable","Assume it is always noise","Choose based on age"],0,"Ask about sound, light or touch before guessing."],
+   ["Who decides when to resume?",["Alex decides","The cashier decides","A timer decides"],0,"Offer quiet space without requiring anyone to stay."],
+   ["Before fitting headphones, what comes first?",["Get Alex's permission","Adjust them on his head","Turn up the volume"],0,"Ask permission before touching a person or their equipment."]
+  ]),["sensory","autism"]);
+
+ course("decisions","Supported decision-making","office",["Pat"],
+  "Help someone weigh options while they keep the decision.",
+  ["Ask whom the person wants involved.","Explain tradeoffs in an accessible format.","Check the person's own preference in private."],null,{
+  start:q("Pat wants a weekend job. A friend insists weekdays are better.",
+    ["Let the friend select the shift","repair","Ask whom the person wants involved."],
+    ["Ask Pat who should help compare shifts","plan","Ask whom the person wants involved."]),
+  plan:q("Pat wants your help checking bus times first.",
+    ["Map each shift against the bus timetable","first","Explain tradeoffs in an accessible format."],
+    ["Offer to call transit together","second","Check the person's own preference in private."]),
+  repair:q("Pat whispers “I never chose Monday.” How do you respond?",
+    ["Pause the request and speak privately with Pat","recover","Check the person's own preference in private."],
+    ["Ask Pat who should help compare shifts","plan","Ask whom the person wants involved."]),
+  first:end("Pat sees that the Sunday bus runs late and picks Saturday."),
+  second:end("Pat calls and decides to try a later Sunday shift."),
+  recover:end("Pat asks to take the schedule home before deciding.")},
+  mix([
+   ["Who chooses a supporter?",["Pat chooses","The employer chooses","The whole team votes"],0,"Ask whom the person wants involved."],
+   ["What clarifies travel options?",["A side-by-side schedule","Only the preferred shift of staff","A list without times"],0,"Explain tradeoffs in an accessible format."],
+   ["Pat seems pressured. What helps?",["Time to decide privately","A group vote on Pat's job","A deadline imposed by friends"],0,"Check the person's own preference in private."]
+  ]),["decisions"]);
+
+ course("alternatives","Alternatives to guardianship","home",["Lee"],
+  "Start with the specific task where help is wanted.",
+  ["Needing help with a bill does not establish incapacity.","Explore voluntary supports that fit the task.","Legal authority varies. Refer legal questions to qualified local help."],null,{
+  start:q("Lee missed a bill. A relative asks you to arrange guardianship.",
+    ["Ask Lee what made paying difficult","plan","Needing help with a bill does not establish incapacity."],
+    ["Tell the relative guardianship is required","repair","Needing help with a bill does not establish incapacity."]),
+  plan:q("Lee says the dates are hard to track.",
+    ["Offer a private calendar reminder","first","Explore voluntary supports that fit the task."],
+    ["Ask about a trusted helper for due dates","second","Legal authority varies. Refer legal questions to qualified local help."]),
+  repair:q("Lee asks if this means losing control of all money.",
+    ["Correct your claim and offer a legal aid contact","recover","Legal authority varies. Refer legal questions to qualified local help."],
+    ["Ask Lee what made paying difficult","plan","Needing help with a bill does not establish incapacity."]),
+  first:end("Lee sets a reminder and keeps control of payments."),
+  second:end("Lee invites a cousin to review dates without sharing passwords."),
+  recover:end("Lee takes questions to a local advocate before acting.")},
+  mix([
+   ["What does a missed bill establish?",["A payment was missed","All decisions need a guardian","Lee cannot make choices"],0,"Needing help with a bill does not establish incapacity."],
+   ["What fits trouble remembering dates?",["A reminder Lee chooses","Staff control of every account","Sharing passwords with staff"],0,"Explore voluntary supports that fit the task."],
+   ["Who can explain local legal options?",["A qualified local attorney","A neighbor guessing the law","An anonymous online poll"],0,"Legal authority varies. Refer legal questions to qualified local help."]
+  ]),["alternatives"]);
+
+ course("inclusion","Community inclusion","library",["Sam"],
+  "Support belonging through roles people choose.",
+  ["Ask what participation means to this person.","Support direct conversation with permission.","Respect a change of mind about joining."],null,{
+  start:q("At the library, Sam watches a book club. The host asks you if Sam can read.",
+    ["Describe Sam's reading assessment","repair","Ask what participation means to this person."],
+    ["Invite the host to ask Sam about interests","plan","Ask what participation means to this person."]),
+  plan:q("Sam wants to contribute without reading aloud.",
+    ["Offer to help Sam suggest audiobooks","first","Support direct conversation with permission."],
+    ["Ask if Sam wants to listen today","second","Respect a change of mind about joining."]),
+  repair:q("Sam interrupts, “That's private.” What now?",
+    ["Stop, apologize and follow privacy procedures","recover","Respect a change of mind about joining."],
+    ["Invite the host to ask Sam about interests","plan","Ask what participation means to this person."]),
+  first:end("Sam suggests a mystery and gets invited to pick next month's book."),
+  second:end("Sam listens and later asks a member about a character."),
+  recover:end("Sam chooses to leave. You support that choice and report the disclosure appropriately.")},
+  mix([
+   ["What signals meaningful inclusion?",["A role Sam wants","Attendance alone","A staff photo of the event"],0,"Ask what participation means to this person."],
+   ["Who should the host address?",["Sam directly","Only support staff","Only the club president"],0,"Support direct conversation with permission."],
+   ["Sam wants to leave early. What helps?",["Support leaving safely","Insist on full attendance","Demand a public explanation"],0,"Respect a change of mind about joining."]
+  ]),["inclusion"]);
+
+ course("transport","Vehicle and transportation safety","street",["Drew"],
+  "Check seat belt fit before moving the vehicle.",
+  ["Buckle up on every trip, including short rides.","The lap belt rests across the hips, not the stomach.","The shoulder belt crosses the chest. Never route it behind the back or under an arm."],null,{
+  start:q("The van is parked. Drew says the shoulder belt rubs his neck. Work starts soon.",
+    ["Stay parked and ask Drew about the fit","plan","Buckle up on every trip, including short rides."],
+    ["Suggest putting the belt under his arm","repair","Buckle up on every trip, including short rides."]),
+  plan:q("Drew wants to try a different seat.",
+    ["Check the other seat and belt with Drew","first","The lap belt rests across the hips, not the stomach."],
+    ["Arrange another approved ride if no belt fits","second","The shoulder belt crosses the chest. Never route it behind the back or under an arm."]),
+  repair:q("Drew asks whether that is safe. You have not moved yet.",
+    ["Withdraw the suggestion and request trained help","recover","The shoulder belt crosses the chest. Never route it behind the back or under an arm."],
+    ["Stay parked and ask Drew about the fit","plan","Buckle up on every trip, including short rides."]),
+  first:end("The belt fits across chest and hips. Everyone buckles up before departure."),
+  second:end("Dispatch sends a suitable vehicle. Drew calls work about the delay."),
+  recover:end("The van stays parked while a trained colleague checks safe seating options.")},
+  mix([
+   ["When should riders buckle up?",["Before every departure","Only on highways","After the van starts moving"],0,"Buckle up on every trip, including short rides."],
+   ["Where does the lap belt sit?",["Across the hips","Over the stomach","Across the knees"],0,"The lap belt rests across the hips, not the stomach."],
+   ["Which shoulder belt position is safe?",["Across the chest","Behind the back","Under the arm"],0,"The shoulder belt crosses the chest. Never route it behind the back or under an arm."]
+  ]),["transport"]);
+
+ course("infection","Infection control and handwashing","kitchen",["Walt"],
+  "Break the route from dirty hands to shared food.",
+  ["Wash before preparing food and after handling garbage.","Use soap and clean running water. Scrub for at least 20 seconds.","Rinse and dry with a clean towel or air dryer."],null,{
+  start:q("You just took out the trash. Walt asks you to slice bread. The soap dispenser is empty.",
+    ["Rinse quickly and reach for the bread","repair","Wash before preparing food and after handling garbage."],
+    ["Pause food prep and locate soap","plan","Wash before preparing food and after handling garbage."]),
+  plan:q("Walt points to a refill and another sink.",
+    ["Refill the dispenser and wash thoroughly","first","Use soap and clean running water. Scrub for at least 20 seconds."],
+    ["Use the stocked sink and report the empty dispenser","second","Rinse and dry with a clean towel or air dryer."]),
+  repair:q("Before you touch the loaf, Walt asks about soap.",
+    ["Thank Walt and restart with soap and water","recover","Rinse and dry with a clean towel or air dryer."],
+    ["Pause food prep and locate soap","plan","Wash before preparing food and after handling garbage."]),
+  first:end("You both wash and dry your hands before making sandwiches."),
+  second:end("Lunch resumes with clean hands. A coworker restocks the first sink."),
+  recover:end("Walt's reminder prevents contact with the bread until your hands are clean.")},
+  mix([
+   ["After taking out trash, when should you wash?",["Before touching food","After slicing the bread","At the end of lunch"],0,"Wash before preparing food and after handling garbage."],
+   ["How long should you scrub with soap?",["At least 20 seconds","A quick splash","Until soap first bubbles"],0,"Use soap and clean running water. Scrub for at least 20 seconds."],
+   ["What follows rinsing?",["Dry with a clean towel","Wipe on a used apron","Wipe on a shared dishcloth"],0,"Rinse and dry with a clean towel or air dryer."]
+  ]),["infection"]);
+
+ course("evv","Electronic visit verification (EVV)","home",["Jamie"],
+  "Keep visit records accurate when technology fails.",
+  ["EVV records the service, recipient, provider, date, location and start and end times.","Record actual times. Follow agency procedures for missed entries.","Use approved secure channels for visit details."],null,{
+  start:q("Your visit with Jamie ends early. The app cannot save the end time.",
+    ["Use the approved downtime log for the actual time","plan","EVV records the service, recipient, provider, date, location and start and end times."],
+    ["Use the scheduled end time later","repair","EVV records the service, recipient, provider, date, location and start and end times."]),
+  plan:q("The connection returns. The app shows an open visit.",
+    ["Submit a correction through the approved workflow","first","Record actual times. Follow agency procedures for missed entries."],
+    ["Contact the designated supervisor securely","second","Use approved secure channels for visit details."]),
+  repair:q("The draft now shows more time than you worked. What comes next?",
+    ["Flag the discrepancy before submission","recover","Use approved secure channels for visit details."],
+    ["Use the approved downtime log for the actual time","plan","EVV records the service, recipient, provider, date, location and start and end times."]),
+  first:end("The reviewer can compare the corrected time with the downtime entry."),
+  second:end("The supervisor guides you through the exception process without duplicating the visit."),
+  recover:end("The draft stays pending while the team verifies the actual end time.")},
+  mix([
+   ["Which detail belongs in EVV?",["Service location","A personal opinion about Jamie","The provider's password"],0,"EVV records the service, recipient, provider, date, location and start and end times."],
+   ["Which time belongs in the record?",["The actual end time","The scheduled end regardless of events","When the network came back"],0,"Record actual times. Follow agency procedures for missed entries."],
+   ["Where should you discuss an error?",["An approved secure system","A personal group chat","A public waiting area"],0,"Use approved secure channels for visit details."]
+  ]),["evv"]);
+
+ course("grief","Grief and loss","home",["Morgan"],
+  "Make room for different ways of grieving.",
+  ["Use clear words like “died” instead of “went to sleep.”","Offer ways to remember without requiring participation.","Allow repeated questions and offer more support if wanted."],null,{
+  start:q("Morgan's friend died last week. Morgan asks when the next visit will be.",
+    ["Say her friend went on a long trip","repair","Use clear words like “died” instead of “went to sleep.”"],
+    ["Gently explain that her friend died and cannot visit","plan","Use clear words like “died” instead of “went to sleep.”"]),
+  plan:q("Morgan misses their music afternoons but wants to skip the memorial.",
+    ["Offer to play their favorite song","first","Offer ways to remember without requiring participation."],
+    ["Offer quiet company or time alone","second","Allow repeated questions and offer more support if wanted."]),
+  repair:q("Morgan asks about the return flight. How do you clear up the confusion?",
+    ["Apologize, explain the death clearly and pause","recover","Allow repeated questions and offer more support if wanted."],
+    ["Gently explain that her friend died and cannot visit","plan","Use clear words like “died” instead of “went to sleep.”"]),
+  first:end("Morgan plays the song and tells you a story about her friend."),
+  second:end("Morgan asks you to sit nearby. You agree to check in again after lunch."),
+  recover:end("Morgan asks again later. You repeat the explanation and offer to call a trusted person.")},
+  mix([
+   ["Which wording is clearer?",["Your friend died","Your friend went away","Your friend is sleeping"],0,"Use clear words like “died” instead of “went to sleep.”"],
+   ["Who decides about attending the memorial?",["Morgan decides","The shift team decides","Other attendees decide"],0,"Offer ways to remember without requiring participation."],
+   ["A question comes up again. What helps?",["Respond patiently each time","Set a limit on questions","Change the subject every time"],0,"Allow repeated questions and offer more support if wanted."]
+  ]),["grief"]);
 
  // State rules live in src/states/ (one file per state, loaded when picked). In Node every state loads now.
  const rules=typeof module!=="undefined"?require("./states/index.js"):null;
