@@ -2,6 +2,8 @@
 
 Back to the [roadmap](../ROADMAP.md). Shared conventions are at the top of [phase 1](phase-01-first-impression.md).
 
+**Status, December 21, 2026:** 100 done. Next: 90 (states wave C) in [phase 9](phase-09-accounts-reach.md), then 91.
+
 ---
 
 ## 91. Switch scanning 2.0 and eye-gaze

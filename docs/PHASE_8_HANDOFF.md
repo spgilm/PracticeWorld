@@ -12,8 +12,10 @@ This checkpoint covers the transfer from Claude through the Phase 8 Codex passes
 - **Item 84 landed:** `src/visit-count.js`, `stats.html`, the "Don't count my visits" switch.
 - **Key rule:** account, sync and count bookkeeping use `pw-*` keys, never `practiceworld.*`, so backup files, demo mode and player switching never copy a login token or sync state.
 - **Item 85 landed:** `src/photo-pack.js` ("Show real photos next to the drawings", off by default), `media/photos/` with `credits.json`, `credits.html`, and the manual "Fetch photo candidates" workflow (`scripts/fetch-photos.js`). Look at every candidate before committing one: searches also return recognizable people and offensive images.
+- **Item 89 landed (states wave B):** DE, MD, DC, VA, WV, NC, SC, GA and FL, 18 of 51. Rules say plainly where a time limit or a statewide number could not be confirmed (WV adult reports, NC phone number, GA incident timing) and where sources disagree (FL critical incidents, 4 hours on the current APD form, 1 hour in some published rule copies).
+- **Item 100 landed:** `scripts/rule-recheck.js` and `.github/workflows/rule-recheck.yml`. Monthly on the 3rd. It opens one issue per state 30 days before its rules turn 12 months old, and one issue listing dead source links. Run it by hand from Actions without the issues box to get a report in the log only. Sites that refuse robots are listed as "to look at by hand", not as broken.
 - **First-load budget is nearly full** (about 1,397,800 of 1,400,000 bytes). Load new features on demand through `src/loader.js`.
-- **Next:** states wave B (89) and C (90), then Phase 10. Photo and video sync for 82 needs a Storage bucket plan that stays inside the free 1 GB.
+- **Next:** states wave C (90), then the rest of Phase 10 (91–99). Photo and video sync for 82 needs a Storage bucket plan that stays inside the free 1 GB.
 
 ## Start here
 

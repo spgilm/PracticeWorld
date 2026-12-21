@@ -15,4 +15,4 @@ Read [the engineering handoff](docs/PHASE_8_HANDOFF.md) and [the roadmap](docs/R
 
 ## Next work
 
-Phase 9 items 81, 82 (except photo and video sync) and 84 landed on December 21, 2026; see the update at the top of the handoff. Item 85 (photo pack) landed the same day. Continue with states waves B and C (89, 90), then Phase 10. Check the status table in the handoff for existing portfolio features and known hosting gaps. Maintain accessibility throughout. Do not silently connect staff practice exports or private drafts to cloud sync.
+Phase 9 items 81, 82 (except photo and video sync) and 84 landed on December 21, 2026; see the update at the top of the handoff. Items 85 (photo pack), 89 (states wave B) and 100 (yearly re-check and link checker) landed the same day. Continue with states wave C (90), then the rest of Phase 10. Check the status table in the handoff for existing portfolio features and known hosting gaps. Maintain accessibility throughout. Do not silently connect staff practice exports or private drafts to cloud sync.

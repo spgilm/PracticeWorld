@@ -24,7 +24,7 @@ test("with photos on, a story and a routine show a described photo beside the dr
   await expect(d.getByRole("link",{name:/Photo credits/})).toHaveAttribute("href","credits.html#bus");
   expect((await new AxeBuilder({page}).include("dialog.skills-practice").analyze()).violations).toEqual([]);
   await page.keyboard.press("Escape");
-  await page.evaluate(()=>dayWorkspace.openSteps("movie"));
+  await page.evaluate(()=>dayWorkspace.addToDay("movie",true));
   await expect(page.getByRole("img",{name:/red seats in a dark movie theater/})).toBeVisible();
 });
 

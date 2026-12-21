@@ -15,7 +15,16 @@ const stateRules=(()=>{
   {code:"NY",name:"New York",region:"Northeast",checked:"2026-12-20"},
   {code:"PA",name:"Pennsylvania",region:"Northeast",checked:"2026-12-21"},
   {code:"RI",name:"Rhode Island",region:"Northeast",checked:"2026-12-20"},
-  {code:"VT",name:"Vermont",region:"Northeast",checked:"2026-12-21"}
+  {code:"VT",name:"Vermont",region:"Northeast",checked:"2026-12-21"},
+  {code:"DE",name:"Delaware",region:"South",checked:"2026-12-21"},
+  {code:"DC",name:"District of Columbia",region:"South",checked:"2026-12-21"},
+  {code:"FL",name:"Florida",region:"South",checked:"2026-12-21"},
+  {code:"GA",name:"Georgia",region:"South",checked:"2026-12-21"},
+  {code:"MD",name:"Maryland",region:"South",checked:"2026-12-21"},
+  {code:"NC",name:"North Carolina",region:"South",checked:"2026-12-21"},
+  {code:"SC",name:"South Carolina",region:"South",checked:"2026-12-21"},
+  {code:"VA",name:"Virginia",region:"South",checked:"2026-12-21"},
+  {code:"WV",name:"West Virginia",region:"South",checked:"2026-12-21"}
  ];
  const loaded={}, refs={};
  /** Called by each state file. */

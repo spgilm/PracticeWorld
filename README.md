@@ -8,7 +8,7 @@
 
 ## What can I do?
 - The **Staff academy** has 29 searchable courses. Each includes key points, a branching scene and a quick check. Try [supporting a change in routine](https://practiceworld.onrender.com/#go=course:autism) or [correcting a visit record](https://practiceworld.onrender.com/#go=course:evv).
-- Choose a state to view sources for reporting, incidents and medication support. The academy covers Connecticut, Maine, Massachusetts, New Hampshire, New Jersey, New York, Pennsylvania, Rhode Island and Vermont.
+- Choose a state to view sources for reporting, incidents and medication support. The academy covers all nine Northeast states, plus Delaware, Florida, Georgia, Maryland, North Carolina, South Carolina, Virginia, Washington, DC and West Virginia.
 - Use the **Note coach** to spot judgmental wording, choose a **Practice shift** (evening at home, overnight, day program, community outing or job site) or print a **practice record**. These activities do not provide certification.
 - Supervisors can select **Create a practice link** to share a state and courses or print a team checklist. A link contains no names or results. Staff can open **My practice record** after completing a course to print a practice certificate or take an untimed refresher.
 - Staff can search and learn in English, Spanish, Portuguese or Haitian Creole. Translations need native-speaker review. GitHub Actions checks the numbers and citations against the English text. Player activities stay in English.

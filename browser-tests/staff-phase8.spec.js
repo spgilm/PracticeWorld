@@ -8,8 +8,9 @@ test("state rules load on demand, grouped by region, with a search box",async({p
   expect(await loaded()).toEqual([]);
   await page.evaluate(()=>openStaffAcademy());
   const dialog=page.locator("dialog.staff-academy");
-  await expect(dialog.locator(".academy-state-count")).toHaveText("Rules for 9 of 51 states. Always follow your agency's policies.");
+  await expect(dialog.locator(".academy-state-count")).toHaveText("Rules for 18 of 51 states. Always follow your agency's policies.");
   await expect(dialog.locator('.academy-state optgroup[label="Northeast"] option')).toHaveCount(9);
+  await expect(dialog.locator('.academy-state optgroup[label="South"] option')).toHaveCount(9);
   await expect.poll(loaded).toEqual(["MA"]);
   await dialog.locator("#academy-state-find").fill("jersey");
   await expect(dialog.locator(".academy-state select")).toHaveValue("NJ");
@@ -29,6 +30,16 @@ test("Pennsylvania rules read in Haitian Creole with numbers unchanged",async({p
   await dialog.locator('[data-course="reporting"]').click();
   await expect(dialog.locator(".academy-state-rules")).toContainText("1-800-490-8505");
   await expect(dialog.locator(".academy-state-rules")).toContainText("èdtan");
+});
+
+test("Florida rules read in Spanish, with the number and the source link",async({page})=>{
+  await page.goto(url);
+  await page.evaluate(()=>{ localStorage.setItem("practiceworld.academy-state","FL"); practiceLanguage.set("es"); openStaffAcademy(); });
+  const dialog=page.locator("dialog.staff-academy");
+  await dialog.locator('[data-course="reporting"]').click();
+  await expect(dialog.locator(".academy-state-rules")).toContainText("1-800-962-2873");
+  await expect(dialog.locator(".academy-state-rules")).toContainText("línea de abuso de Florida");
+  await expect(dialog.locator('a[href="https://apd.myflorida.com/providersupports/incidentreporting.htm"]').first()).toBeVisible();
 });
 
 test("staff can find a translated course and return to their results on a phone",async({page})=>{

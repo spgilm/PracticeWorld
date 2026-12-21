@@ -1,0 +1,108 @@
+"use strict";
+/**
+ * Yearly rule re-check (roadmap item 100).
+ *   node scripts/rule-recheck.js            print what is due and which source links look broken
+ *   node scripts/rule-recheck.js --issues   also open or update GitHub issues (needs GITHUB_TOKEN and GITHUB_REPOSITORY)
+ * State rules and benefits facts must be re-read against their sources every 12 months. This warns 30 days ahead;
+ * tests/staff-academy.test.js fails once a date is actually too old.
+ */
+const DAY = 24 * 60 * 60 * 1000;
+const YEAR_DAYS = 365, WARN_DAYS = 30;
+const LINKS_TITLE = "Source links to fix";
+
+/** Everything with a checked date: [{id, name, checked, links:[[title,url]]}]. */
+function topics() {
+  const { list, loaded } = require("../src/states/index.js");
+  const benefits = require("../src/benefits.js");
+  return [
+    ...list.map(s => ({ id: s.code, name: s.name + " staff rules", checked: s.checked, links: Object.values(loaded[s.code].refs) })),
+    { id: "benefits", name: "Work and benefits facts", checked: benefits.checked, links: Object.values(benefits.sources) }
+  ];
+}
+
+/** Whole days until a checked date turns 12 months old. Negative when it is already past. */
+const daysLeft = (checked, now) => Math.ceil((Date.parse(checked + "T00:00:00Z") + YEAR_DAYS * DAY - now) / DAY);
+
+/** Topics that need a re-check within WARN_DAYS, soonest first. */
+const due = (all, now) => all.map(t => ({ ...t, left: daysLeft(t.checked, now) })).filter(t => t.left <= WARN_DAYS).sort((a, b) => a.left - b.left || a.id.localeCompare(b.id));
+
+const issueTitle = t => "Re-check " + t.name + " (last checked " + t.checked + ")";
+
+/** Issues to open: one per due topic, skipping titles that are already open. */
+function dueIssues(all, openTitles, now) {
+  return due(all, now).filter(t => !openTitles.includes(issueTitle(t))).map(t => ({
+    title: issueTitle(t),
+    body: [
+      t.name + " were last checked on " + t.checked + ". " + (t.left > 0 ? "They turn 12 months old in " + t.left + (t.left === 1 ? " day." : " days.") : "They are more than 12 months old, so the date check in the tests fails."),
+      "", "Open each source, compare it with the rules in the app, fix what changed, then update the checked date:", "",
+      ...t.links.map(([title, url]) => "- [ ] [" + title + "](" + url + ")")
+    ].join("\n")
+  }));
+}
+
+/** Every source address once, with the topics that use it. */
+function links(all, extra = []) {
+  const map = new Map();
+  const add = (url, title, where) => { const row = map.get(url) || { url, title, where: [] }; if (!row.where.includes(where)) row.where.push(where); map.set(url, row); };
+  for (const t of all) for (const [title, url] of t.links) add(url, title, t.name);
+  for (const [title, url] of extra) add(url, title, "Staff academy courses");
+  return [...map.values()];
+}
+
+/** "ok", "broken" (the page is gone) or "unsure" (the site refused a robot or timed out, so a person should look). */
+function verdict(status) {
+  if (status >= 200 && status < 400) return "ok";
+  return status === 404 || status === 410 ? "broken" : "unsure";
+}
+
+async function checkLink(url, get = fetch) {
+  const ask = method => get(url, { method, redirect: "follow", signal: AbortSignal.timeout(25000), headers: { "User-Agent": "Mozilla/5.0 (compatible; PracticeWorld link check; +https://github.com/spgilm/PracticeWorld)", Accept: "*/*" } });
+  let last = "no answer";
+  // Some sites refuse HEAD or answer it wrongly, so only a good HEAD is trusted. Everything else gets a GET.
+  for (const method of ["HEAD", "GET", "GET"]) {
+    try {
+      const res = await ask(method);
+      if (res.body && method === "GET") await res.body.cancel().catch(() => {});
+      last = res.status;
+      if (verdict(res.status) === "ok" || (method === "GET" && verdict(res.status) === "broken")) return { url, status: res.status, verdict: verdict(res.status) };
+    } catch (error) { last = error.cause?.code || error.name; }
+  }
+  return { url, status: last, verdict: last === "ENOTFOUND" ? "broken" : "unsure" };
+}
+
+/** Check links a few at a time, keeping order. */
+async function checkAll(rows, size = 6, get = fetch) {
+  const out = [];
+  for (let i = 0; i < rows.length; i += size) out.push(...await Promise.all(rows.slice(i, i + size).map(async r => ({ ...r, ...await checkLink(r.url, get) }))));
+  return out;
+}
+
+const linksBody = broken => ["These source pages are gone. Find where each one moved, and update the link in the app:", "", ...broken.map(r => "- [ ] [" + r.title + "](" + r.url + ") (" + r.status + ") · " + r.where.join(", "))].join("\n");
+
+async function github(path, options = {}) {
+  const res = await fetch("https://api.github.com/repos/" + process.env.GITHUB_REPOSITORY + path, { ...options, headers: { Authorization: "Bearer " + process.env.GITHUB_TOKEN, Accept: "application/vnd.github+json", "Content-Type": "application/json" } });
+  if (!res.ok) throw new Error("GitHub " + path + " → " + res.status);
+  return res.json();
+}
+
+async function main() {
+  const all = topics(), now = Date.now(), write = process.argv.includes("--issues");
+  const soon = due(all, now);
+  console.log(soon.length ? soon.map(t => t.name + ": " + t.left + " days left").join("\n") : "Nothing is due. Next: " + all.map(t => [daysLeft(t.checked, now), t.name]).sort((a, b) => a[0] - b[0])[0].join(" days, "));
+  const rows = links(all, Object.values(require("../src/staff-academy.js").sources).filter(([, url]) => !all.some(t => t.links.some(l => l[1] === url))));
+  const checked = await checkAll(rows);
+  for (const kind of ["broken", "unsure"]) for (const r of checked.filter(x => x.verdict === kind)) console.log(kind.toUpperCase() + " " + r.status + " " + r.url + " (" + r.where.join(", ") + ")");
+  const broken = checked.filter(r => r.verdict === "broken");
+  console.log(checked.length + " links: " + checked.filter(r => r.verdict === "ok").length + " ok, " + broken.length + " broken, " + checked.filter(r => r.verdict === "unsure").length + " to look at by hand");
+  if (!write) return;
+  const open = (await github("/issues?state=open&per_page=100")).filter(i => !i.pull_request);
+  for (const issue of dueIssues(all, open.map(i => i.title), now)) { await github("/issues", { method: "POST", body: JSON.stringify(issue) }); console.log("Opened: " + issue.title); }
+  if (broken.length) {
+    const old = open.find(i => i.title === LINKS_TITLE), body = linksBody(broken);
+    if (!old) await github("/issues", { method: "POST", body: JSON.stringify({ title: LINKS_TITLE, body }) });
+    else if (old.body !== body) await github("/issues/" + old.number, { method: "PATCH", body: JSON.stringify({ body }) });
+  }
+}
+
+module.exports = { topics, daysLeft, due, dueIssues, issueTitle, links, verdict, checkLink, checkAll, linksBody, WARN_DAYS, LINKS_TITLE };
+if (require.main === module) main().catch(error => { console.error(error); process.exit(1); });

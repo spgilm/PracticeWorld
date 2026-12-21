@@ -1,0 +1,28 @@
+# Once a month: open an issue 30 days before any state's staff rules or the benefits facts turn 12 months old,
+# and one issue listing source links that are gone. Run it by hand without issues to see a report in the log.
+name: Rule re-check
+on:
+  schedule:
+    - cron: "41 10 3 * *"
+  workflow_dispatch:
+    inputs:
+      issues:
+        description: "Open or update GitHub issues"
+        type: boolean
+        default: false
+permissions:
+  contents: read
+  issues: write
+jobs:
+  recheck:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - env:
+          GITHUB_TOKEN: ${{ github.token }}
+          FLAG: ${{ (github.event_name == 'schedule' || inputs.issues) && '--issues' || '' }}
+        run: node scripts/rule-recheck.js $FLAG
