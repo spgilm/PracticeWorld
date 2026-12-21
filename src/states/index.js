@@ -1,0 +1,43 @@
+/** State rules index. The Staff academy picker reads this list; each state's rules (src/states/<code>.js)
+ * and translations (src/states/<code>-lang.js) load only when someone picks that state.
+ * Regions follow the U.S. Census Bureau's four regions. */
+const stateRules=(()=>{
+ "use strict";
+ const TOTAL=51;
+ const regions=["Northeast","Midwest","South","West"];
+ /** States with rules so far: code, name, region and the date the rules were last checked. */
+ const list=[
+  {code:"CT",name:"Connecticut",region:"Northeast",checked:"2026-12-20"},
+  {code:"MA",name:"Massachusetts",region:"Northeast",checked:"2026-12-20"},
+  {code:"ME",name:"Maine",region:"Northeast",checked:"2026-12-21"},
+  {code:"NH",name:"New Hampshire",region:"Northeast",checked:"2026-12-20"},
+  {code:"NJ",name:"New Jersey",region:"Northeast",checked:"2026-12-21"},
+  {code:"NY",name:"New York",region:"Northeast",checked:"2026-12-20"},
+  {code:"PA",name:"Pennsylvania",region:"Northeast",checked:"2026-12-21"},
+  {code:"RI",name:"Rhode Island",region:"Northeast",checked:"2026-12-20"},
+  {code:"VT",name:"Vermont",region:"Northeast",checked:"2026-12-21"}
+ ];
+ const loaded={}, refs={};
+ /** Called by each state file. */
+ function register(state){
+  loaded[state.code]=state;
+  Object.assign(refs,state.refs);
+  if(typeof staffAcademy!=="undefined") Object.assign(staffAcademy.sources,state.refs);
+ }
+ const known=code=>list.some(s=>s.code===code);
+ /** Load a state's rules and translations. Resolves to the state, or null for an unknown code. */
+ function load(code){
+  if(loaded[code]) return Promise.resolve(loaded[code]);
+  if(!known(code)||!globalThis.practiceLoader) return Promise.resolve(null);
+  return practiceLoader.loadAll(["src/states/"+code+".js","src/states/"+code+"-lang.js"]).then(()=>loaded[code]||null);
+ }
+ /** States grouped by region, filtered by a search word. */
+ function grouped(query=""){
+  const q=String(query).trim().toLowerCase();
+  return regions.map(region=>[region,list.filter(s=>s.region===region&&(!q||s.name.toLowerCase().includes(q)||s.code.toLowerCase()===q))]).filter(([,states])=>states.length);
+ }
+ const api={TOTAL,regions,list,loaded,refs,register,known,load,grouped};
+ globalThis.stateRules=api;
+ if(typeof module!=="undefined"&&module.exports){ module.exports=api; for(const s of list) require("./"+s.code+".js"); }
+ return api;
+})();

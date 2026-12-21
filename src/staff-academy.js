@@ -6,7 +6,6 @@ const staffAcademy=(()=>{
  "use strict";
  const sources={
   cppd:["CPPD (formerly DPPC) · How to file a report","https://www.mass.gov/info-details/how-to-file-a-report-of-abuse-or-neglect"],
-  cppdHome:["Commission for the Protection of Persons with Disabilities","https://cppdmass.gov/"],
   aps:["Mass.gov · Mandated reporters of abuse in adults 60+","https://www.mass.gov/info-details/who-is-a-mandated-reporter-of-elder-abuse"],
   dcf:["Mass.gov · Report child abuse or neglect as a mandated reporter","https://mass.gov/how-to/report-child-abuse-or-neglect-as-a-mandated-reporter"],
   dds13:["115 CMR 13.00 · DDS incident reporting","https://www.mass.gov/regulations/115-CMR-13-incident-reporting"],
@@ -14,23 +13,6 @@ const staffAcademy=(()=>{
   nadsp:["NADSP · Code of ethics","https://nadsp.org/resources/the-nadsp-code-of-ethics/"],
   asha:["ASHA · Augmentative and alternative communication","https://www.asha.org/practice-portal/professional-issues/augmentative-and-alternative-communication/"],
   unitedspinal:["United Spinal · Top 10 disability etiquette tips","https://unitedspinal.org/top-10-disability-etiquette/"],
-  riQA:["RI BHDDH · Reporting abuse (developmental disabilities)","https://bhddh.ri.gov/developmental-disabilities/reporting-abuse"],
-  riLaw:["R.I. Gen. Laws § 40.1-27-2 · Duty to report","https://webserver.rilegislature.gov/statutes/TITLE40.1/40.1-27/40.1-27-2.htm"],
-  riWhere:["RI EOHHS · Where to report abuse (PDF)","https://eohhs.ri.gov/sites/g/files/xkgbur226/files/2026-02/RI%20CI%20Education%20Materials%20%281%29.pdf"],
-  riMeds:["212-RICR-10-05-1.11 · Medication in developmental disability organizations","https://regulations.justia.com/states/rhode-island/title-212/chapter-10/subchapter-05/part-1/section-212-ricr-10-05-1-11"],
-  ctProtocol:["CT DDS · Regional abuse and neglect reporting protocol","https://portal.ct.gov/dds/home/regional-abuse-and-neglect-reporting-protocol"],
-  ctFacts:["CT DDS · Abuse and neglect fact sheet (PDF)","https://portal.ct.gov/dds/-/media/dds/factsheets/ifs_abuneg_ind.pdf"],
-  ctArchive:["CT DDS · Reporting protocol (Disability Rights CT note)","https://portal.ct.gov/dds/searchable-archive/investigations/investigations/regional-abuse-and-neglect-reporting-protocol"],
-  ctMeds:["CT DDS · Medication Administration Certification Program","https://portal.ct.gov/dds/searchable-archive/educationalsupport/medication-administration/about-medication-administration-and-training-services"],
-  nhAPS:["NH DHHS · Report adult abuse","https://www.dhhs.nh.gov/report-concern/adult-abuse"],
-  nhBEAS:["NH BEAS · Abuse Hurts at Any Age (PDF)","https://Www.Dhhs.Nh.Gov/sites/g/files/ehbemt476/files/documents/2021-11/beas-abuse-hurts.pdf"],
-  nhRule:["NH He-E 701.03 · Adult protection reports","https://regulations.justia.com/states/new-hampshire/he/subtitle-he-e/chapter-he-e-700/part-he-e-701/section-he-e-701-03"],
-  nhDCYF:["NH DHHS · Report child abuse","https://dhhs.nh.gov/report-concern/report-child-abuse"],
-  nhMeds:["NH He-M 1201 · Healthcare coordination and administration of medications","https://gc.nh.gov/rules/state_agencies/he-m1200.html"],
-  nyJC:["NY Justice Center · Reporting an incident","https://www.justicecenter.ny.gov/reporting-incident"],
-  nyContact:["NY Justice Center · Contact us","https://www.justicecenter.ny.gov/contact-us"],
-  nyOPWDD:["OPWDD · Contact us (reportable incidents)","https://opwdd.ny.gov/contact-us"],
-  nySCR:["NY OCFS Pub. 1159 · Reporting child abuse (PDF)","https://www.nyc.gov/assets/acs/pdf/child_welfare/OCFSPub1159.pdf"],
   samhsaTIC:["SAMHSA · Trauma-informed approaches and programs","https://www.samhsa.gov/mental-health/trauma-violence/trauma-informed-approaches-programs"],
   hipaaMin:["HHS · HIPAA minimum necessary requirement","https://www.hhs.gov/hipaa/for-professionals/privacy/guidance/minimum-necessary-requirement/index.html"],
   cdcSeizure:["CDC · First aid for seizures","https://www.cdc.gov/epilepsy/first-aid-for-seizures/index.html"],
@@ -39,67 +21,7 @@ const staffAcademy=(()=>{
   arcSex:["The Arc and AAIDD · Position statement on sexuality","https://thearc.org/position-statements/sexuality/"],
   tchHumility:["Think Cultural Health · Cultural humility (July 2023 newsletter)","https://thinkculturalhealth.hhs.gov/resources/newsletters/202307"],
   clas:["HHS Office of Minority Health · National CLAS Standards","https://minorityhealth.hhs.gov/cultural-and-linguistic-competence"],
-  nyMeds:["NYSED · RN supervision of unlicensed staff in OPWDD settings","https://www.op.nysed.gov/professions/registered-professional-nursing/sed-omrdd-memorandum-of-understanding-for-rn-nursing-supervision"],
   ddsSwallow:["Mass.gov · DDS Safe Swallowing Campaign","https://www.mass.gov/info-details/dds-safe-swallowing-campaign"]
- };
- /** State layer. Each entry: plain-language rules and the sources they come from. */
- const states={
-  MA:{name:"Massachusetts",rules:{
-   abuse:["Adults with disabilities ages 18 to 59: call CPPD, the Commission for the Protection of Persons with Disabilities (formerly DPPC), 24 hours a day at 1-800-426-9009. Deaf and hard of hearing callers can use VRS or MassRelay 711.",
-    "Adults 60 and over living in the community: call Adult Protective Services at 1-800-922-2275.",
-    "Children under 18: report to DCF right away. Weekdays 9 to 5 call the local DCF area office. Nights, weekends and holidays call the Child-at-Risk Hotline, 1-800-792-5200.",
-    "People of any age in a long-term care facility: call the Department of Public Health at 1-800-462-5540.",
-    "Make the oral report immediately, then file the written report within 48 hours. Reporting is your own duty: do not rely on a supervisor to file it for you.",
-    "In an emergency, call 911 first."],
-   incidents:["DDS incident reports (115 CMR 13.00) are reviewed at a major or minor level. In the DDS paper process, major-level incidents are sent within 1 day of discovery and minor-level incidents within 3 days.",
-    "An incident report never replaces a mandated abuse report. If both apply, do both."],
-   medication:["In DDS, DMH, DCF and MassAbility community programs, unlicensed staff must be MAP certified before they give medication. You must be 18 or older, and you may not give medication until you pass every part of the MAP test.",
-    "MAP sites have licensed professionals available 24 hours a day for medication questions."]
-  },sources:{abuse:["cppd","cppdHome","aps","dcf"],incidents:["dds13"],medication:["map"]},checked:"2026-12-20"},
-  RI:{name:"Rhode Island",rules:{
-   abuse:["Abuse, neglect or mistreatment of a person with a developmental disability: call the BHDDH Quality Assurance hotline at 401-462-2629. It is open 24 hours a day, every day.",
-    "Rhode Island law (R.I. Gen. Laws § 40.1-27-2) also requires a written report to BHDDH within 24 hours or by the end of the next business day.",
-    "Adults 60 and over: also report to the Office of Healthy Aging Adult Protective Services, 401-462-0555, 24 hours a day.",
-    "Children under 18: also report to DCYF at 1-800-RI-CHILD (1-800-742-4453), 24 hours a day.",
-    "In an emergency, call 911 first."],
-   incidents:["Write incident reports the way your agency’s policy says. When an incident could involve abuse, neglect or mistreatment, also call the BHDDH Quality Assurance hotline, 401-462-2629.",
-    "An incident report never replaces an abuse report."],
-   medication:["In licensed developmental disability organizations, staff may give medication only after documented medication administration training by a professional nurse (212-RICR-10-05-1.11).",
-    "The medication record lists every staff member allowed to give medication. After a medication error, follow your agency’s protocol and contact the agency nurse or prescriber."]
-  },sources:{abuse:["riQA","riLaw","riWhere"],incidents:["riQA"],medication:["riMeds"]},checked:"2026-12-20"},
-  CT:{name:"Connecticut",rules:{
-   abuse:["Every DDS and qualified provider employee or volunteer must report suspected abuse or neglect of a person with an intellectual disability (Conn. Gen. Stat. § 46a-11b).",
-    "If you believe abuse or neglect happened, first act to stop it and protect the person, then report right away.",
-    "Report abuse or neglect of a person with an intellectual disability to the DDS Abuse Investigation Division (AID), 1-844-878-8923. Speak to a person: a voicemail does not count as a report.",
-    "Children 17 and under: also call the DCF Careline, 1-800-842-2288. Adults 60 and over: also call DSS Protective Services for the Elderly, 1-888-385-4225.",
-    "Follow every verbal report with a written report. DDS and provider staff use Form 255.",
-    "In an emergency, call 911 first."],
-   incidents:["A report to Disability Rights Connecticut does not meet the mandated reporting law. Report to AID or another authorized agency.",
-    "An incident report never replaces an abuse report."],
-   medication:["Non-licensed staff of DDS or its providers must complete the DDS Medication Administration Certification Program before giving medication, and recertify every two years.",
-    "A registered nurse delegates medication administration to certified non-licensed staff."]
-  },sources:{abuse:["ctProtocol","ctFacts"],incidents:["ctProtocol","ctArchive"],medication:["ctMeds"]},checked:"2026-12-20"},
-  NH:{name:"New Hampshire",rules:{
-   abuse:["Anyone who believes a vulnerable adult is being abused, neglected or exploited must report immediately to the Bureau of Elderly and Adult Services (BEAS), 1-800-949-0470 or 603-271-7014 (RSA 161-F:46).",
-    "After hours, on weekends and on holidays, call 911 or the local police.",
-    "Children under 18: report immediately to DCYF Central Intake, 1-800-894-5533 in New Hampshire or 603-271-6562, 24 hours a day.",
-    "In an emergency, call 911 first."],
-   incidents:["BEAS starts an investigation within 72 hours of a report, or right away when someone is in danger (He-E 701.03).",
-    "Follow your area agency’s incident procedures too. An incident report never replaces an abuse report."],
-   medication:["In developmental services, only authorized providers or licensed persons may give medication (He-M 1201.04).",
-    "To become an authorized provider, finish at least 8 hours of classroom training from a nurse trainer using the state curriculum, then pass the nurse trainer’s direct observation (He-M 1201.06).",
-    "Write up a medication error or refusal right away and send it to the nurse trainer within 24 hours."]
-  },sources:{abuse:["nhAPS","nhBEAS","nhDCYF"],incidents:["nhRule"],medication:["nhMeds"]},checked:"2026-12-20"},
-  NY:{name:"New York",rules:{
-   abuse:["Mandated reporters must report abuse, neglect and significant incidents immediately to the Justice Center’s Vulnerable Persons’ Central Register (VPCR), 1-855-373-2122, open 24 hours a day.",
-    "If someone is in immediate danger, call 911 first, then call the hotline.",
-    "Relay users dial 711 and give the operator 1-855-373-2122. Deaths are reported at 1-855-373-2124.",
-    "Children: mandated reporters call the Statewide Central Register at 1-800-635-1522 (public line 1-800-342-3720), then send a written report (form LDSS-2221A) within 48 hours."],
-   incidents:["All reportable incidents in programs operated or certified by OPWDD go to the Justice Center at 1-855-373-2122.",
-    "Also follow your agency’s own OPWDD incident procedures. An incident report never replaces an abuse report."],
-   medication:["In OPWDD settings, direct support staff give medication only after an OPWDD-approved medication course and certification, often called AMAP.",
-    "Medication certification is renewed every year, and a registered nurse supervises unlicensed staff doing nursing tasks."]
-  },sources:{abuse:["nyJC","nyContact","nySCR"],incidents:["nyOPWDD"],medication:["nyMeds"]},checked:"2026-12-20"}
  };
  const choice=([label,next,feedback])=>({label,next,feedback});
  const q=(text,...choices)=>({text,choices:choices.map(choice)});
@@ -477,7 +399,11 @@ const staffAcademy=(()=>{
    ["A family prefers Portuguese. Who should interpret at a medical meeting?",["A trained interpreter","Their 10-year-old child","Whoever is nearby"],0,"Use trained interpreters. Avoid using children as interpreters."],
    ["You make a mistake about someone’s culture. You…",["Apologize, learn and do better","Pretend it didn’t happen","Argue that you meant well"],0,"Owning mistakes builds trust."]]),["tchHumility","clas"]);
 
- const api={sources,states,courses};
+ // State rules live in src/states/ (one file per state, loaded when picked). In Node every state loads now.
+ const rules=typeof module!=="undefined"?require("./states/index.js"):null;
+ if(rules) Object.assign(sources,rules.refs);
+ const api={sources,courses};
+ Object.defineProperty(api,"states",{enumerable:true,get:()=>(rules||globalThis.stateRules)?.loaded||{}});
  if(typeof module!=="undefined")module.exports=api;
  return api;
 })();

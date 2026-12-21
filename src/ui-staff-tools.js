@@ -184,7 +184,7 @@ function renderShiftSim(page,back){
  */
 function renderPracticeRecord(page,back,stateKey){
   const record=practiceRecord.build({courses:staffAcademy.courses,completed:academyCompleted(),dates:academyDates(),
-    shift:academyShift(),stateName:staffAcademy.states[stateKey]?.name},{t:staffT,locale:practiceLanguage.locale()});
+    shift:academyShift(),stateName:(staffAcademy.states[stateKey]||stateRules.list.find(s=>s.code===stateKey))?.name},{t:staffT,locale:practiceLanguage.locale()});
   const heading=el("h3",staffT("My practice record"));
   heading.tabIndex=-1;
   const table=el("table",undefined,"record-table");

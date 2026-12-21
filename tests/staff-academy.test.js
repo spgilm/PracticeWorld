@@ -42,7 +42,11 @@ test("New England and New York rules name the right agencies and numbers",()=>{
     RI:["401-462-2629","24 hours","401-462-0555","1-800-742-4453","911"],
     CT:["1-844-878-8923","voicemail","1-800-842-2288","1-888-385-4225","Form 255","46a-11b"],
     NH:["1-800-949-0470","603-271-7014","1-800-894-5533","immediately","911"],
-    NY:["1-855-373-2122","immediately","711","1-800-635-1522","911"]
+    NY:["1-855-373-2122","immediately","711","1-800-635-1522","911"],
+    ME:["1-800-624-8404","immediately","1-800-452-1999","every 4 years","911"],
+    VT:["1-800-564-1612","two business days","1-800-649-5285","911"],
+    NJ:["1-800-832-9173","press 1","1-855-835-5277","1-877-652-2873","911"],
+    PA:["1-800-490-8505","48 hours","717-265-7887","1-800-932-0313","911"]
   };
   for(const [key,list] of Object.entries(facts)){
     const text=states[key].rules.abuse.join(" ");
@@ -60,4 +64,24 @@ test("every state rule set was checked in the last 12 months",()=>{
     const age=now-Date.parse(state.checked+"T00:00:00Z");
     assert.ok(age<year,key+" rules were last checked "+state.checked+". Re-check the sources and update the date.");
   }
+});
+
+test("the state index matches the state files, and every state passes the rule checks",()=>{
+  const fs=require("node:fs"),path=require("node:path");
+  const index=require("../src/states/index.js");
+  const dir=path.join(__dirname,"../src/states");
+  const files=fs.readdirSync(dir).filter(f=>/^[A-Z]{2}\.js$/.test(f)).map(f=>f.slice(0,2)).sort();
+  assert.deepEqual(index.list.map(s=>s.code).sort(),files);
+  for(const s of index.list){
+    assert.ok(fs.existsSync(path.join(dir,s.code+"-lang.js")),s.code+" needs a -lang file");
+    assert.ok(index.regions.includes(s.region),s.code);
+    assert.equal(states[s.code].name,s.name); assert.equal(states[s.code].checked,s.checked);
+    for(const rule of ["abuse","incidents","medication"]){
+      assert.ok(states[s.code].rules[rule].length,s.code+" "+rule);
+      for(const key of states[s.code].sources[rule]) assert.ok(states[s.code].refs[key]&&sources[key],s.code+" "+key);
+    }
+    for(const [,href] of Object.values(states[s.code].refs)) assert.match(href,/^https:\/\//);
+  }
+  assert.equal(index.TOTAL,51);
+  assert.deepEqual(index.grouped("york").map(([r,l])=>[r,l.map(s=>s.code)]),[["Northeast",["NY"]]]);
 });

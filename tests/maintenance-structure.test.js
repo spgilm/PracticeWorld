@@ -10,7 +10,8 @@ const scripts = () => [...read("index.html").matchAll(/<script defer src="([^"]+
 
 test("all runtime JavaScript is loaded exactly once, with shell startup last", () => {
   const loaded = scripts();
-  const actual = fs.readdirSync(path.join(root, "src")).filter(p => p.endsWith(".js")).map(p => "src/" + p);
+  // State rule files (src/states/<code>.js) load when picked; only their index is in index.html.
+  const actual = [...fs.readdirSync(path.join(root, "src")).filter(p => p.endsWith(".js")).map(p => "src/" + p), "src/states/index.js"];
   assert.equal(new Set(loaded).size, loaded.length);
   // Heavy files load on demand (src/loader.js) and are listed there instead of in index.html.
   const lazy = Object.values(require("../src/loader.js").lazy).flat();

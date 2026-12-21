@@ -6,6 +6,8 @@ const path=require("node:path");
 const root=path.join(__dirname,"..");
 const read=f=>fs.readFileSync(path.join(root,f),"utf8");
 for(const f of fs.readdirSync(path.join(root,"src")).filter(f=>/^staff-lang-.*\.js$/.test(f)).sort()) require("../src/"+f);
+for(const f of fs.readdirSync(path.join(root,"src/states")).filter(f=>/-lang\.js$/.test(f)).sort()) require("../src/states/"+f);
+const stateIndex=require("../src/states/index.js");
 const lang=require("../src/i18n.js");
 const academy=require("../src/staff-academy.js");
 const shift=require("../src/shift-sim.js");
@@ -16,6 +18,7 @@ const record=require("../src/practice-record.js");
 function staffStrings(){
   const out=new Set(), add=s=>{ if(typeof s==="string"&&s.trim()) out.add(s); };
   for(const st of Object.values(academy.states)){ add(st.name); for(const list of Object.values(st.rules)) list.forEach(add); }
+  stateIndex.regions.forEach(add); stateIndex.list.forEach(s=>add(s.name));
   for(const c of academy.courses){
     add(c.title); add(c.summary); c.points.forEach(add);
     for(const n of Object.values(c.scenario.nodes)){ add(n.text); (n.choices||[]).forEach(ch=>{ add(ch.label); add(ch.feedback); }); }

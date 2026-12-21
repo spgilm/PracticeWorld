@@ -36,11 +36,14 @@ function openStaffAcademy(courseId) {
   dialog.append(page);
   const STATE_KEY="practiceworld.academy-state";
   let stateKey="MA";
-  try { const saved=localStorage.getItem(STATE_KEY); if(saved && data.states[saved]) stateKey=saved; } catch {}
+  try { const saved=localStorage.getItem(STATE_KEY); if(saved && stateRules.known(saved)) stateKey=saved; } catch {}
+  // The chosen state's rules load on demand (src/states/). Start loading now; course pages wait for it.
+  const stateReady=()=>stateRules.load(stateKey);
+  stateReady().catch(()=>{});
   const sourceLinks=keys=>{
     const list=el("ul",undefined,"academy-sources");
     for(const key of keys){
-      const [title,href]=data.sources[key];
+      const [title,href]=data.sources[key]||stateRules.refs[key];
       const item=el("li"),link=el("a",title);
       link.href=href; link.target="_blank"; link.rel="noopener";
       item.append(link); list.append(item);
@@ -60,10 +63,22 @@ function openStaffAcademy(courseId) {
     language.append(langBox);
     const rules=el("label",staffT("Rules for"),"vs-field academy-state");
     const select=el("select");
-    for(const [key,info] of Object.entries(data.states)) { const o=el("option",staffT(info.name)); o.value=key; select.append(o); }
-    select.value=stateKey;
-    select.onchange=()=>{ stateKey=select.value; try { localStorage.setItem(STATE_KEY,stateKey); } catch {} };
+    const find=el("input"); find.type="search"; find.id="academy-state-find"; find.placeholder=staffT("Find a state"); find.setAttribute("aria-label",staffT("Find a state"));
+    const fill=()=>{
+      select.replaceChildren();
+      for(const [region,states] of stateRules.grouped(find.value)){
+        const group=el("optgroup"); group.label=staffT(region);
+        for(const info of states){ const o=el("option",staffT(info.name)); o.value=info.code; group.append(o); }
+        select.append(group);
+      }
+      if(!select.querySelector('option[value="'+stateKey+'"]')){ const o=el("option",staffT(stateRules.list.find(s=>s.code===stateKey)?.name||stateKey)); o.value=stateKey; select.prepend(o); }
+      select.value=stateKey;
+    };
+    find.addEventListener("input",()=>{ fill(); const first=select.querySelector("optgroup option"); if(find.value&&first&&first.value!==stateKey){ select.value=first.value; select.onchange(); } });
+    fill();
+    select.onchange=()=>{ stateKey=select.value; try { localStorage.setItem(STATE_KEY,stateKey); } catch {} stateReady().catch(()=>{}); };
     rules.append(select);
+    const findBox=el("div",undefined,"academy-state-find"); findBox.append(find);
     const tools=el("div",undefined,"academy-tools");
     tools.append(button(staffT("Note coach"),()=>renderNoteCoach(page,()=>list())),
       button(staffT("Practice shift"),()=>renderShiftSim(page,()=>list())),
@@ -72,8 +87,8 @@ function openStaffAcademy(courseId) {
     heading.tabIndex=-1;
     const intro=[el("p",staffT("Short courses for direct support professionals: key points, a practice scene and a quick check. Training practice only. Not a certification or legal advice."))];
     if(practiceLanguage.current()!=="en") intro.push(el("p",staffT("This translation has not been checked by a native speaker yet. If anything is unclear, use English or ask your supervisor."),"vs-note academy-translation-note"));
-    page.replaceChildren(...intro,language,rules,tools,
-      el("p",staffT("Rules for {states}. More states will be added. Always follow your agency's policies.",{states:Object.values(data.states).map(x=>staffT(x.name)).join(", ")}),"vs-note"),heading);
+    page.replaceChildren(...intro,language,rules,findBox,tools,
+      el("p",staffT("Rules for {n} of {total} states. Always follow your agency's policies.",{n:stateRules.list.length,total:stateRules.TOTAL}),"vs-note academy-state-count"),heading);
     for(const c of data.courses) {
       const entry=button(staffT(c.title)+(done.has(c.id)?" · "+staffT("Complete"):""),()=>open(c,"learn"),"lesson-entry");
       entry.dataset.course=c.id;
@@ -102,18 +117,24 @@ function openStaffAcademy(courseId) {
     for(const point of c.points) points.append(el("li",staffT(point)));
     box.append(el("p",staffT(c.summary),"lesson-prompt"),points);
     if(c.rule) {
-      const state=data.states[stateKey];
       const local=el("section",undefined,"academy-state-rules");
-      const rules=el("ul");
-      for(const rule of state.rules[c.rule]) rules.append(el("li",staffT(rule)));
-      local.append(el("h4",staffT("In {state}",{state:staffT(state.name)})),rules,sourceLinks(state.sources[c.rule]));
-      if(state.checked) local.append(el("p",staffT("Rules last checked {date}. Laws change: check the sources.",{date:new Date(state.checked+"T12:00:00").toLocaleDateString(practiceLanguage.locale(),{month:"long",day:"numeric",year:"numeric"})}),"vs-note academy-checked"));
-      if(practiceLanguage.current()!=="en") local.append(el("p",staffT("The official rules are in English. The sources below are the final word."),"vs-note"));
+      local.append(el("p",staffT("Loading the rules…"),"vs-note"));
+      stateReady().then(state=>{ if(!state) throw new Error("missing"); local.replaceChildren(); stateSection(c,state,local); })
+        .catch(()=>local.replaceChildren(el("p",staffT("The rules for this state could not load. Check your connection and try again."),"vs-note")));
       box.append(local);
     }
     if(c.refs.length) box.append(el("h4",staffT("Sources")),sourceLinks(c.refs));
     box.append(button(staffT("Read aloud"),()=>practiceLanguage.read([c.summary,...c.points])));
     return box;
+  }
+  function stateSection(c,state,local) {
+    {
+      const rules=el("ul");
+      for(const rule of state.rules[c.rule]) rules.append(el("li",staffT(rule)));
+      local.append(el("h4",staffT("In {state}",{state:staffT(state.name)})),rules,sourceLinks(state.sources[c.rule]));
+      if(state.checked) local.append(el("p",staffT("Rules last checked {date}. Laws change: check the sources.",{date:new Date(state.checked+"T12:00:00").toLocaleDateString(practiceLanguage.locale(),{month:"long",day:"numeric",year:"numeric"})}),"vs-note academy-checked"));
+      if(practiceLanguage.current()!=="en") local.append(el("p",staffT("The official rules are in English. The sources below are the final word."),"vs-note"));
+    }
   }
 
   function practice(c,path) {

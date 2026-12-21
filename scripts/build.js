@@ -35,6 +35,8 @@ const assets = [
     .filter(name => name.endsWith(".js"))
     .sort()
     .map(name => "src/" + name),
+  // State rules: one file per state plus its translations, loaded when a state is picked.
+  ...(fs.existsSync(path.join(root, "src/states")) ? fs.readdirSync(path.join(root, "src/states")).filter(name => name.endsWith(".js")).sort().map(name => "src/states/" + name) : []),
   ...staticFiles("src/symbols"),
   ...staticFiles("src/icons"),
   ...staticFiles("src/fonts"),

@@ -110,7 +110,14 @@ My practice record|Mi registro de práctica|Meu registro de prática|Dosye prati
 Courses · {done} of {total} complete|Cursos · {done} de {total} completados|Cursos · {done} de {total} concluídos|Kou · {done} sou {total} fini
 Short courses for direct support professionals: key points, a practice scene and a quick check. Training practice only. Not a certification or legal advice.|Cursos cortos para profesionales de apoyo directo: puntos clave, una escena de práctica y una revisión rápida. Solo práctica de capacitación. No es una certificación ni asesoría legal.|Cursos curtos para profissionais de apoio direto: pontos-chave, uma cena de prática e uma verificação rápida. Apenas prática de treinamento. Não é certificação nem orientação jurídica.|Kou kout pou pwofesyonèl sipò dirèk: pwen enpòtan, yon sèn pratik ak yon ti tès rapid. Se pratik fòmasyon sèlman. Se pa yon sètifikasyon ni yon konsèy legal.
 This translation has not been checked by a native speaker yet. If anything is unclear, use English or ask your supervisor.|Esta traducción todavía no la ha revisado un hablante nativo. Si algo no está claro, use el inglés o pregúntele a su supervisor.|Esta tradução ainda não foi revisada por um falante nativo. Se algo não estiver claro, use o inglês ou pergunte ao seu supervisor.|Tradiksyon sa a poko verifye pa yon moun ki pale lang nan natifnatal. Si yon bagay pa klè, sèvi ak angle oswa mande sipèvizè ou.
-Rules for {states}. More states will be added. Always follow your agency's policies.|Reglas para {states}. Se agregarán más estados. Siga siempre las políticas de su agencia.|Regras para {states}. Mais estados serão adicionados. Siga sempre as políticas da sua agência.|Règ pou {states}. N ap ajoute plis eta. Toujou swiv politik ajans ou a.
+Rules for {n} of {total} states. Always follow your agency's policies.|Reglas para {n} de {total} estados. Siga siempre las políticas de su agencia.|Regras para {n} de {total} estados. Siga sempre as políticas da sua agência.|Règ pou {n} sou {total} eta. Toujou swiv politik ajans ou a.
+Find a state|Buscar un estado|Procurar um estado|Chèche yon eta
+Northeast|Noreste|Nordeste|Nòdès
+Midwest|Medio Oeste|Centro-Oeste|Midwès
+South|Sur|Sul|Sid
+West|Oeste|Oeste|Lwès
+Loading the rules…|Cargando las reglas…|Carregando as regras…|N ap chaje règ yo…
+The rules for this state could not load. Check your connection and try again.|Las reglas de este estado no se pudieron cargar. Revise su conexión e inténtelo de nuevo.|Não foi possível carregar as regras deste estado. Verifique sua conexão e tente novamente.|Règ pou eta sa a pa t ka chaje. Tcheke koneksyon ou epi eseye ankò.
 Complete|Completado|Concluído|Fini
 Course parts|Partes del curso|Partes do curso|Pati kou a
 Learn|Aprender|Aprender|Aprann
