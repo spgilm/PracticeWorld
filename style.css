@@ -2894,3 +2894,12 @@ header #audio-start{text-align:center}
 dialog.quiet-space>button{text-align:center;justify-content:center}
 .front-door-doors{grid-template-columns:repeat(auto-fit,minmax(10.5rem,1fr))}
 .advocacy-grid{grid-template-columns:repeat(auto-fill,minmax(8.8rem,1fr))}
+.chore-table{table-layout:fixed}
+.chore-table tr>:first-child{width:31%}
+.front-door-choice{align-content:start}
+.advocacy-card button{padding-inline:.4rem;text-align:center}
+.pw-workspace button{overflow-wrap:break-word}
+.advocacy-card>*{font-size:.9rem}
+.advocacy-card>.advocacy-pic{font-size:2rem}
+#play-preferences label.vs-field{display:grid;gap:.35rem;align-items:start}
+#play-preferences label.vs-field select{width:100%;max-width:26rem}

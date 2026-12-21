@@ -58,7 +58,8 @@ const splitWords=()=>{
   const walk=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
   for(let n=walk.nextNode();n;n=walk.nextNode()){
     const parent=n.parentElement;
-    if(!parent.getClientRects().length||parent.closest("svg,a,script,style,textarea,select")) continue;
+    // Headings meant only for screen readers are one pixel wide.
+    if(!parent.getClientRects().length||parent.getBoundingClientRect().width<8||parent.closest("svg,a,script,style,textarea,select")) continue;
     for(const m of n.data.matchAll(/[A-Za-z’']{3,18}/g)){
       const range=document.createRange(); range.setStart(n,m.index); range.setEnd(n,m.index+m[0].length);
       if(new Set([...range.getClientRects()].filter(r=>r.width>1).map(r=>Math.round(r.top))).size>1) out.add(m[0]);
