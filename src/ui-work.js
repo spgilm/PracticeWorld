@@ -23,7 +23,7 @@ function openCareers(){
     for(const id of c.links.place||[]) tries.append(button("Try it: visit",()=>{ dialog.close(); launchPractice(id); },"lesson-entry"));
     const skills=el("ul"); c.skills.forEach(s=>skills.append(el("li",s)));
     const h=el("h3",c.title); h.tabIndex=-1;
-    page.replaceChildren(h,sceneWithPeople(c.setting,"role-scene",[]),el("p","A day looks like: "+c.day),el("h4","Skills you use"),skills,el("h4","Try it"),tries,button("Back to all jobs",list));
+    page.replaceChildren(h,sceneWithPeople(c.setting,"role-scene",[]),photoPack.figure(c.setting),el("p","A day looks like: "+c.day),el("h4","Skills you use"),skills,el("h4","Try it"),tries,button("Back to all jobs",list));
     h.focus();
   }
   list();

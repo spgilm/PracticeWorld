@@ -395,6 +395,8 @@ const dayWorkspace = (() => {
     row.steps.forEach((_,i)=>dots.append(el("span",undefined,i<at.index?"is-past":i===at.index?"is-current":"")));
     const stage=el("div",undefined,"vs-step-card");
     stage.append(stepPicture(at.step,"vs-pic-xxl"),el("p",at.step.label,"vs-step-label"));
+    // A real photo of the place on a routine's first step, when that setting is on (item 85).
+    if(at.index===0&&globalThis.photoPack) stage.append(photoPack.figure(row.id));
     // My own photos (item 30): a real photo of this step, kept on this device.
     if(globalThis.photoStore) {
       const slot="step:"+row.id+":"+at.index;

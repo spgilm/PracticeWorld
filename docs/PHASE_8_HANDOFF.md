@@ -11,7 +11,9 @@ This checkpoint covers the transfer from Claude through the Phase 8 Codex passes
 - **Item 82 landed** except photo and video sync: `src/sync.js`. The local saves are the offline queue (dirty hashes in `pw-sync-meta`), instead of a separate IndexedDB queue.
 - **Item 84 landed:** `src/visit-count.js`, `stats.html`, the "Don't count my visits" switch.
 - **Key rule:** account, sync and count bookkeeping use `pw-*` keys, never `practiceworld.*`, so backup files, demo mode and player switching never copy a login token or sync state.
-- **Next:** 85 (photo pack), then states wave B (89) and C (90), then Phase 10. Photo and video sync for 82 needs a Storage bucket plan that stays inside the free 1 GB.
+- **Item 85 landed:** `src/photo-pack.js` ("Show real photos next to the drawings", off by default), `media/photos/` with `credits.json`, `credits.html`, and the manual "Fetch photo candidates" workflow (`scripts/fetch-photos.js`). Look at every candidate before committing one: searches also return recognizable people and offensive images.
+- **First-load budget is nearly full** (about 1,397,800 of 1,400,000 bytes). Load new features on demand through `src/loader.js`.
+- **Next:** states wave B (89) and C (90), then Phase 10. Photo and video sync for 82 needs a Storage bucket plan that stays inside the free 1 GB.
 
 ## Start here
 

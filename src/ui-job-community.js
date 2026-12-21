@@ -100,7 +100,7 @@ function openSkillsPractice(storyId) {
     const last=state.history.at(-1);
     const heading=el("h3",story.title+(node.end?" · Outcome":" · Choice "+path.length));
     heading.tabIndex=-1;
-    page.replaceChildren(heading,sceneWithPeople(story.setting,"role-scene",story.cast),el("p",story.card,"practice-card"));
+    page.replaceChildren(heading,sceneWithPeople(story.setting,"role-scene",story.cast),path.length===1?photoPack.figure(story.setting):"",el("p",story.card,"practice-card"));
     if(last) page.append(el("p",last.feedback,"lesson-feedback"));
     const shown=globalThis.readingLevel?readingLevel.nodeText(node,readingLevel.current()):node.text;
     page.append(el("p",shown,node.end?"lesson-outcome":"lesson-prompt"));

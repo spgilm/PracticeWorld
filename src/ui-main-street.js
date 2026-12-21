@@ -22,7 +22,7 @@ function openTownPlace(id){
   dialog.addEventListener("close",stopSpeech,{once:true});
   const page=el("div"); dialog.append(page);
   function home(){
-    page.replaceChildren(sceneWithPeople(place.setting,"role-scene",place.cast));
+    page.replaceChildren(sceneWithPeople(place.setting,"role-scene",place.cast),photoPack.figure(place.setting));
     if(place.note) page.append(el("p",place.note,"place-note"));
     page.append(el("p","In this room: "+place.cast.join(" and ")+".","vs-note"),el("p","Gus says: "+place.tip,"place-tip"));
     const stories=jobCommunity.stories.filter(s=>s.group===place.id);

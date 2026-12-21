@@ -29,7 +29,7 @@ function staticFiles(dir) {
 const assets = [
   "index.html",
   "style.css",
-  ...["about.html", "case-study.html", "stats.html", "pages.css", "pages.js"].filter(name => fs.existsSync(path.join(root, name))),
+  ...["about.html", "case-study.html", "stats.html", "credits.html", "pages.css", "pages.js"].filter(name => fs.existsSync(path.join(root, name))),
   ...["manifest.webmanifest", "sw.js"].filter(name => fs.existsSync(path.join(root, name))),
   ...fs.readdirSync(path.join(root, "src"))
     .filter(name => name.endsWith(".js"))
@@ -40,7 +40,10 @@ const assets = [
   ...staticFiles("src/symbols"),
   ...staticFiles("src/icons"),
   ...staticFiles("src/fonts"),
-  ...staticFiles("screenshots")
+  ...staticFiles("screenshots"),
+  // The free photo pack and its credits (item 85). Pages load photos from the CDN first; these are the fallback.
+  ...(fs.existsSync(path.join(root, "media/photos/credits.json")) ? ["media/photos/credits.json"] : []),
+  ...staticFiles("media/photos")
 ];
 
 // Hash the same Buffer written to disk, one asset at a time to bound memory.
