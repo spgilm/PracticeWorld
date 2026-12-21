@@ -26,7 +26,7 @@ const benefitsInfo=(()=>{
     {id:"ssdi",title:"SSDI and working",facts:[
       f("SSDI has a Trial Work Period: 9 months to test working while you keep your full SSDI check.","redbookTWP"),
       f("In 2026, a month counts toward the Trial Work Period if you earn more than $1,210.","redbookTWP"),
-      f("In 2026, the earnings level called Substantial Gainful Activity (SGA) is $1,690 a month, or $2,830 for people who are blind.","sga"),
+      f("Social Security has an earnings level called Substantial Gainful Activity (SGA). In 2026 it is $1,690 a month, or $2,830 for people who are blind.","sga"),
       f("Most people who work after the Trial Work Period keep Medicare for at least 93 months.","redbookSSDI")]},
     {id:"report",title:"Reporting your work",facts:[
       f("If you get SSI or SSDI and start working, report your work and pay to Social Security. Keep your pay stubs.","redbookSSI")]}

@@ -89,6 +89,18 @@ test("two switches reach and turn a memory card",async({page})=>{
   await expect(cards.nth(index)).not.toHaveAttribute("aria-label",before);
 });
 
+test("two switches build a message on the talk board",async({page})=>{
+  await page.goto(url);
+  await page.evaluate(()=>{ practiceScanner.mode.set("step"); practiceScanner.apply(); openTalkBoard(); });
+  await stepTo(page,"dialog[open] .talk-cell");
+  await page.keyboard.press("Enter");
+  await page.keyboard.press("Space");
+  const word=await page.locator("dialog[open] .talk-cell.scan-now span").last().textContent();
+  await page.keyboard.press("Enter");
+  await expect(page.locator("dialog[open]")).toContainText(word);
+  await expect(page.locator("dialog[open]")).not.toContainText("Tap words to build a message.");
+});
+
 test("one switch: the highlight moves by itself, and nothing is picked without a press",async({page})=>{
   await page.clock.install();
   await page.goto(url);

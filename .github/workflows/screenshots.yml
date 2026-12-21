@@ -1,15 +1,23 @@
 name: Screenshots
-# Retakes the About page, case study and README screenshots from the built site and commits them.
+# Compares key screens with their saved pictures. It warns and never blocks a release, because most changes to the look are on purpose.
+# To accept the new look: Actions > Screenshots > Run workflow > tick "Save the new pictures".
 on:
-  workflow_dispatch:
   push:
     branches: [main]
-    paths: [scripts/screenshots.js]
+    paths: ['src/**', 'style.css', 'index.html', 'browser-tests/screens/*.js', 'browser-tests/routes.js']
+  workflow_dispatch:
+    inputs:
+      update:
+        description: Save the new pictures as the ones to compare with
+        type: boolean
+        default: false
 permissions:
   contents: write
-concurrency: screenshots
+concurrency:
+  group: screenshots
+  cancel-in-progress: true
 jobs:
-  shots:
+  screens:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
@@ -18,17 +26,37 @@ jobs:
           node-version: '22'
       - run: npm install --no-save --package-lock=false @playwright/test@1.51.1
       - run: npx playwright install --with-deps chromium
-      - run: |
+      - name: Compare (or save) the screens
+        env:
+          UPDATE: ${{ inputs.update }}
+        run: |
           node scripts/build.js
-          python3 -m http.server 8000 --directory dist &
+          python3 -m http.server 8000 --directory dist > /dev/null 2>&1 &
           trap 'kill $!' EXIT
-          node scripts/screenshots.js
-      - name: Commit new screenshots
+          if [ "$UPDATE" = "true" ]; then
+            rm -rf browser-tests/screens/baseline
+            npx playwright test --config playwright.screens.config.js --update-snapshots
+          elif npx playwright test --config playwright.screens.config.js | tee screens.txt; [ "${PIPESTATUS[0]}" -eq 0 ]; then
+            echo "Every screen matches its saved picture." >> "$GITHUB_STEP_SUMMARY"
+          else
+            { echo "These screens look different from their saved pictures. If that was on purpose, run this workflow with \"Save the new pictures\"."; echo; grep -E '^\s+(✘|x) ' screens.txt | sort -u | sed 's/^/- /'; } >> "$GITHUB_STEP_SUMMARY"
+            echo "::warning::Some screens look different from their saved pictures. See the run summary."
+          fi
+      - name: Keep the differences for a week
+        if: ${{ !inputs.update }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: screen-differences
+          path: screens-report
+          if-no-files-found: ignore
+          retention-days: 7
+      - name: Save the new pictures to the repository
+        if: ${{ inputs.update }}
         run: |
           git config user.name "github-actions[bot]"
-          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
-          git add screenshots
-          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
-          git commit -m "Update screenshots"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add browser-tests/screens/baseline
+          git diff --cached --quiet && exit 0
+          git commit -m "Update the saved screen pictures [skip ci]"
           git pull --rebase origin main
           git push origin HEAD:main

@@ -2844,3 +2844,8 @@ html.theme-contrast{--hc-ink:#000000;--hc-paper:#ffffff;--hc-link:#0000c4;--hc-o
 .dwell-ring{--fill:0;position:fixed;z-index:2147483000;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;pointer-events:none;display:grid;place-items:center;font:700 1.6rem/1 system-ui,sans-serif;color:#142b50;background:radial-gradient(closest-side,#fff 62%,transparent 63%),conic-gradient(#a3007a calc(var(--fill)*1turn),#fff 0);box-shadow:0 0 0 3px #142b50}
 body.dwell-on :is(button,select,summary){min-height:56px}
 .setting-group{margin-top:1rem}
+
+/* Offline note and voice download (item 95) */
+.offline-note{width:fit-content;max-width:calc(100% - 2rem);margin:.6rem auto;padding:.5rem 1rem;border:2px solid #435b74;border-radius:.7rem;background:#fff;color:#182e4d;font-weight:700;text-align:center}
+.offline-tools progress{width:min(100%,22rem);height:1.2rem;margin:.6rem auto;display:block;accent-color:#086b64}
+.offline-tools progress[hidden]{display:none}

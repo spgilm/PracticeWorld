@@ -3,7 +3,7 @@
  * list() asks the running app, so a new game tile, page or place is covered without editing this file.
  */
 const EXTRA=[
-  "openMyDay","openWhosPlaying","openAccount","openBackup","openInterests","openSetupWizard","openTour","openQuietSpace","openShortcuts",
+  "openMyDay","openWhosPlaying","openAccount","openBackup","openInterests","openSetupWizard","openTour","openQuietSpace","openShortcuts","openOffline",
   "openStickerBook","openGoals","openSupporterView","openAvatarEditor","openFeelingsPractice","openInterviewStudio","openMoneyPractice","openMyMeeting",
   "openTravelTraining","openCareers","openResume","openJobApplication","openWorkday","openBenefits","openJobCoach","openTalkBoard","openMainStreet",
   "openChapters","openPhotoAlbum","openVetVisit","openRecipes","openChores","openGroceryTrip","openMedRoutine","openTimeSkills","openMoney2",

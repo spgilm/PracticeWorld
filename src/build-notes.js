@@ -20,7 +20,7 @@ const buildNotes=(()=>{
       files:["src/staff-academy.js","src/ui-staff-academy.js","src/i18n.js"],tests:["tests/staff-academy.test.js","tests/staff-language.test.js"]},
     {id:"dialogs",selector:"dialog.front-door > .audio-tools-header",text:"This is a native dialog: focus moves inside, Escape closes it, and focus goes back to where you were.",
       files:["src/ui-front-door.js","src/ui-day.js"],tests:["browser-tests/upgrade-phase1.spec.js"]},
-    {id:"offline",selector:"footer",needs:"service-worker",text:"After the first visit the app opens offline: a service worker keeps a copy of every file and checks the network first.",
+    {id:"offline",selector:"footer",needs:"service-worker",text:"After the first visit the app opens offline: a service worker saves the core files at once and the rest when the page is idle, then checks the network first.",
       files:["sw.js","src/pwa.js"],tests:["browser-tests/phase1.spec.js"]},
     {id:"tests",selector:"footer",text:"Every change runs {unitTests} unit tests and {browserTests} browser tests in GitHub Actions; the live site only updates when they pass.",
       files:[".github/workflows/test.yml","scripts/build.js"],tests:["tests/build.test.js"]}

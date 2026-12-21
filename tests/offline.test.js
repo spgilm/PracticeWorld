@@ -1,0 +1,99 @@
+"use strict";
+/** Runs sw.js in a sandbox with a pretend network and cache store (roadmap item 95). */
+const test=require("node:test");
+const assert=require("node:assert/strict");
+const fs=require("node:fs"), path=require("node:path"), vm=require("node:vm");
+const code=fs.readFileSync(path.join(__dirname,"..","sw.js"),"utf8");
+const ORIGIN="https://site.test/";
+
+function browser(files){
+  const stores=new Map(), asked=[], handlers={};
+  const key=r=>new URL(typeof r==="string"?r:r.url,ORIGIN).href;
+  const network={up:true};
+  const fetchFile=async request=>{
+    const name=key(request).slice(ORIGIN.length)||"index.html"; asked.push(name);
+    if(!network.up) throw new TypeError("Failed to fetch");
+    return files[name]===undefined?new Response("no",{status:404}):new Response(files[name]);
+  };
+  const open=async name=>{
+    if(!stores.has(name)) stores.set(name,new Map());
+    const map=stores.get(name);
+    return {map,put:async(r,response)=>{ map.set(key(r),await response.text()); },match:async r=>map.has(key(r))?new Response(map.get(key(r))):undefined,
+      keys:async()=>[...map.keys()].map(url=>({url})),addAll:async list=>{ for(const p of list){ const r=await fetchFile(p); if(!r.ok) throw new Error(p); map.set(key(p),await r.text()); } }};
+  };
+  const caches={open,keys:async()=>[...stores.keys()],delete:async n=>stores.delete(n),match:async r=>{ for(const m of stores.values()) if(m.has(key(r))) return new Response(m.get(key(r))); }};
+  const self={location:{origin:ORIGIN.slice(0,-1)},addEventListener:(type,fn)=>{ handlers[type]=fn; },skipWaiting(){},clients:{claim(){}}};
+  vm.runInNewContext(code,{self,caches,fetch:fetchFile,Response,URL,Promise,JSON,Object,Array,RegExp,Error});
+  /** Fires an event and waits for everything it asked to wait for. */
+  async function fire(type,event={}){ const jobs=[]; handlers[type]({...event,waitUntil:p=>jobs.push(p),respondWith:p=>jobs.push(p)}); const got=await Promise.all(jobs); return got[0]; }
+  const tell=type=>{ const said=[]; return fire("message",{data:{type},ports:[{postMessage:m=>said.push(JSON.parse(JSON.stringify(m)))}]}).then(()=>said); };
+  return {stores,asked,network,fire,tell};
+}
+const list=entries=>JSON.stringify(Object.entries(entries).map(([p,sha256])=>({path:p,sha256})));
+const site=()=>({
+  "index.html":'<script defer src="src/app.js"></script>',"style.css":"css","manifest.webmanifest":"{}","src/icons/icon-192.png":"png","src/app.js":"app",
+  "src/states/MA.js":"ma","src/dialogue-clips-0.js":"voice","screenshots/home.png":"shot","about.html":"about",
+  "manifest.json":list({"index.html":"1","src/app.js":"1","src/states/MA.js":"1","src/dialogue-clips-0.js":"1","screenshots/home.png":"1","about.html":"1"})
+});
+const saved=(b,name)=>[...(b.stores.get(name)||new Map()).keys()].map(u=>u.slice(ORIGIN.length)).sort();
+
+test("installing saves the page and its scripts, and drops older saved copies but keeps voices",async()=>{
+  const b=browser(site());
+  b.stores.set("practiceworld-offline-v1",new Map()); b.stores.set("practiceworld-voices-v1",new Map());
+  await b.fire("install"); await b.fire("activate");
+  assert.deepEqual([...b.stores.keys()].sort(),["practiceworld-offline-v2","practiceworld-voices-v1"]);
+  assert.ok(saved(b,"practiceworld-offline-v2").includes("src/app.js"));
+});
+
+test("extras save states and pages, but not voices or screenshots",async()=>{
+  const b=browser(site());
+  const [answer]=await b.tell("extras");
+  assert.deepEqual(answer,{done:{total:3,saved:3,failed:0}});
+  assert.deepEqual(saved(b,"practiceworld-offline-v2"),["about.html","offline-record.json","src/app.js","src/states/MA.js"]);
+});
+
+test("a second run fetches only files that changed",async()=>{
+  const files=site(), b=browser(files);
+  await b.tell("extras"); b.asked.length=0;
+  files["src/states/MA.js"]="ma, new"; files["manifest.json"]=files["manifest.json"].replace('"src/states/MA.js","sha256":"1"','"src/states/MA.js","sha256":"2"');
+  await b.tell("extras");
+  assert.deepEqual(b.asked,["manifest.json","src/states/MA.js"]);
+  assert.equal(b.stores.get("practiceworld-offline-v2").get(ORIGIN+"src/states/MA.js"),"ma, new");
+});
+
+test("voices are saved on request, counted, kept up to date and removable",async()=>{
+  const files=site(), b=browser(files);
+  assert.deepEqual(await b.tell("status"),[{done:{voices:0}}]);
+  const said=await b.tell("voices");
+  assert.deepEqual(said.at(-1),{done:{total:1,saved:1,failed:0}});
+  assert.ok(said.some(m=>m.progress));
+  assert.deepEqual(await b.tell("status"),[{done:{voices:1}}]);
+  files["src/dialogue-clips-0.js"]="voice, new"; files["manifest.json"]=files["manifest.json"].replace('"src/dialogue-clips-0.js","sha256":"1"','"src/dialogue-clips-0.js","sha256":"2"');
+  await b.tell("extras");
+  assert.equal(b.stores.get("practiceworld-voices-v1").get(ORIGIN+"src/dialogue-clips-0.js"),"voice, new");
+  await b.tell("remove-voices");
+  assert.deepEqual(await b.tell("status"),[{done:{voices:0}}]);
+});
+
+test("a file that fails is reported and tried again next time",async()=>{
+  const files=site(), b=browser(files);
+  delete files["about.html"];
+  assert.deepEqual((await b.tell("extras"))[0].done,{total:3,saved:2,failed:1});
+  files["about.html"]="about";
+  assert.deepEqual((await b.tell("extras"))[0].done,{total:3,saved:3,failed:0});
+});
+
+test("offline, pages and saved files still open; an unknown file fails cleanly",async()=>{
+  const b=browser(site());
+  await b.fire("install"); await b.tell("extras"); b.network.up=false;
+  const get=(p,mode="no-cors")=>b.fire("fetch",{request:{method:"GET",url:ORIGIN+p,mode}});
+  assert.equal(await (await get("src/states/MA.js")).text(),"ma");
+  assert.match(await (await get("somewhere","navigate")).text(),/src\/app\.js/);
+  assert.equal((await get("src/missing.js")).type,"error");
+});
+
+test("unknown requests from a page are ignored",async()=>{
+  const b=browser(site());
+  assert.deepEqual(await b.tell("constructor"),[]);
+  assert.deepEqual(await b.tell("nothing"),[]);
+});

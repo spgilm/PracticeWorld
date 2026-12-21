@@ -158,3 +158,4 @@ vite.config.ts.timestamp-*
 
 # Playwright run metadata
 test-results/
+screens-report/

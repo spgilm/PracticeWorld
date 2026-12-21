@@ -61,7 +61,8 @@ if(typeof window!=="undefined") globalThis.practiceScanner=(()=>{
   let state=scanKit.start(), items=[], groups=[], timer=null, target=null, ring=null, startedAt=0, frame=0;
   const scope=()=>[...document.querySelectorAll("dialog[open]")].pop()||document.body;
   const TEXT="textarea,input:not([type=checkbox]):not([type=radio]):not([type=button]):not([type=range]):not([type=color]):not([type=file])";
-  const usable=n=>!n.disabled&&n.tabIndex!==-1&&n.getClientRects().length>0&&!n.closest("[hidden],[aria-hidden=true],[inert]")&&getComputedStyle(n).visibility!=="hidden"&&!(n.closest("details:not([open])")&&!n.matches("summary"));
+  // A word board keeps one button in the Tab order and the rest at tabindex -1, so tabindex is not checked here.
+  const usable=n=>!n.disabled&&n.getClientRects().length>0&&!n.closest("[hidden],[aria-hidden=true],[inert]")&&getComputedStyle(n).visibility!=="hidden"&&!(n.closest("details:not([open])")&&!n.matches("summary"));
   function gather(){
     // Text boxes need a keyboard, so the switches pass over them. Someone can still tap one to type.
     const found=[...scope().querySelectorAll(CONTROLS)].filter(n=>usable(n)&&!n.matches(TEXT));

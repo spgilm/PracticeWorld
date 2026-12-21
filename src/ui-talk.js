@@ -235,7 +235,7 @@ function openTalkBoard(){
   const draw=()=>{ bar.textContent=words.length?A.sentence(words):"Tap words to build a message."; };
   const tap=text=>{ words.push(text); draw(); practiceAudio.readText(text); };
   function gridOf(cells){
-    const grid=el("div",undefined,"talk-grid"); grid.setAttribute("role","grid"); grid.setAttribute("aria-label","Words");
+    const grid=el("div",undefined,"talk-grid"); grid.setAttribute("role","toolbar"); grid.setAttribute("aria-label","Words");
     cells.forEach((c,i)=>{ const b=button("",()=>tap(c.text),"talk-cell"); b.style.setProperty("--cell",c.color||"#fff"); b.append(el("span",c.pic,"talk-pic"),el("span",c.text)); b.tabIndex=i===0?0:-1; b.dataset.i=i; grid.append(b); });
     grid.addEventListener("keydown",e=>{
       const cols=Math.max(1,Math.round(grid.clientWidth/(grid.firstChild?.clientWidth||100)))||6;

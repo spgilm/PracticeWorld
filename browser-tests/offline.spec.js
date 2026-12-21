@@ -1,0 +1,42 @@
+const {test,expect}=require("@playwright/test");
+test.use({storageState:{cookies:[],origins:[]}});
+const url="http://127.0.0.1:8000/";
+test.beforeEach(async({page})=>{ await page.addInitScript(()=>localStorage.setItem("pw-offline-test","on")); });
+const ready=async page=>{
+  await page.goto(url);
+  await expect.poll(()=>page.evaluate(()=>practiceOffline.state()),{timeout:60000}).toBe("ready");
+  await expect.poll(()=>page.evaluate(()=>!!navigator.serviceWorker.controller)).toBe(true);
+};
+
+test("after one visit, Home, a story and the Staff academy with state rules open without internet",async({page,context})=>{
+  test.setTimeout(120000);
+  await ready(page);
+  await context.setOffline(true);
+  await page.reload();
+  await expect(page.locator(".offline-note")).toHaveText("No internet right now. PracticeWorld still works.");
+  await page.evaluate(()=>openSkillsPractice());
+  await expect(page.locator("dialog[open]")).toBeVisible();
+  await page.evaluate(()=>{ document.querySelectorAll("dialog[open]").forEach(d=>d.close()); return openStaffAcademy(); });
+  const academy=page.locator("dialog.staff-academy[open], dialog[open]").last();
+  await expect(academy.getByRole("heading").first()).toBeVisible();
+  expect(await page.evaluate(()=>practiceLoader.loadScript("src/states/WY.js").then(()=>true,()=>false))).toBe(true);
+  await context.setOffline(false);
+  await expect(page.locator(".offline-note")).toHaveCount(0);
+});
+
+test("voices download on request, show as saved, load offline and can be removed",async({page,context})=>{
+  test.setTimeout(120000);
+  await ready(page);
+  await page.evaluate(()=>openOffline());
+  const dialog=page.getByRole("dialog",{name:"Use without internet"});
+  await expect(dialog).toContainText("Voices are not saved yet.");
+  await dialog.getByRole("button",{name:"Download voices for offline"}).click();
+  await expect(dialog).toContainText("Voices are saved on this device.",{timeout:60000});
+  await context.setOffline(true);
+  await page.reload();
+  expect(await page.evaluate(()=>practiceLoader.loadScript(practiceLoader.lazy.dialogue[3]).then(()=>true,()=>false))).toBe(true);
+  await context.setOffline(false);
+  await page.evaluate(()=>openOffline());
+  await dialog.getByRole("button",{name:"Remove saved voices"}).click();
+  await expect(dialog).toContainText("Voices are not saved yet.");
+});
