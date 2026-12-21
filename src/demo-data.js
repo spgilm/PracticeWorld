@@ -13,15 +13,14 @@ const demoMode=(()=>{
     T:load(typeof myToolsKit!=="undefined"?myToolsKit:undefined,"./my-tools.js"),
     I:load(typeof interviewKit!=="undefined"?interviewKit:undefined,"./interview.js"),
     M:load(typeof meetingKit!=="undefined"?meetingKit:undefined,"./meeting.js"),
-    A:load(typeof avatarKit!=="undefined"?avatarKit:undefined,"./avatar.js"),
-    S:load(typeof staffAcademy!=="undefined"?staffAcademy:undefined,"./staff-academy.js")});
+    A:load(typeof avatarKit!=="undefined"?avatarKit:undefined,"./avatar.js")});
   const pad=n=>String(n).padStart(2,"0");
   const day=date=>date.getFullYear()+"-"+pad(date.getMonth()+1)+"-"+pad(date.getDate());
   const daysAgo=(date,n)=>day(new Date(date.getFullYear(),date.getMonth(),date.getDate()-n));
 
   /** The sample person: Avery, 27, works mornings at a grocery store and is learning the bus. */
   function entries(date=new Date()) {
-    const {D,T,I,M,A,S}=kits();
+    const {D,T,I,M,A}=kits();
     const rows=[["wake-up",true],["get-dressed",true],["breakfast",true],["bus",true],["start-shift",true],["stock-shelves",false],["work-break",false],["end-shift",false],["grocery",false],["call-friend",false],["custom-1",false],["dinner",false]];
     const plan=D.savePlan({view:"full",rows:rows.map(([id,completed])=>({id,completed})),custom:[
       {id:"custom-1",label:"Feed Biscuit",emoji:"🐾",steps:[{label:"Get the fish food",emoji:"📦"},{label:"Give one pinch",emoji:"🐾"},{label:"Put the lid back",emoji:"✅"}]}]},date);
@@ -33,8 +32,8 @@ const demoMode=(()=>{
     const meeting=M.clean({about:"I am good at stocking shelves and I like being on time.",working:"I like my job at the grocery store.",hard:"It is hard when the store gets loud.",
       goals:["Take the bus on my own","Cook simple meals","Make friends"],help:"I want help with planning meals. I would like my sister to come.",people:["Family","Job coach"]});
     const avatar=A.sanitize({...A.start(),style:"locs",hair:"black",skin:"deep",glasses:"round",top:"hoodie",outfit:"work",accessory:"headphones"});
-    const courses=S.courses.map(c=>c.id);
-    const done=["person-centered","communication","behavior","documentation","privacy","trauma"].filter(id=>courses.includes(id));
+    // Course ids; tests/demo-mode.test.js checks that each one is real.
+    const done=["person-centered","communication","behavior","documentation","privacy","trauma"];
     const dates=Object.fromEntries(done.map((id,i)=>[id,daysAgo(date,24-i*4)]));
     return [
       ["practiceworld.role.v1","player"],

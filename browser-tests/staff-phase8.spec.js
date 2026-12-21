@@ -4,7 +4,7 @@ const url="http://127.0.0.1:8000/";
 
 test("state rules load on demand, grouped by region, with a search box",async({page})=>{
   await page.goto(url);
-  const loaded=()=>page.evaluate(()=>Object.keys(stateRules.loaded).sort());
+  const loaded=()=>page.evaluate(()=>typeof stateRules==="undefined"?[]:Object.keys(stateRules.loaded).sort());
   expect(await loaded()).toEqual([]);
   await page.evaluate(()=>openStaffAcademy());
   const dialog=page.locator("dialog.staff-academy");

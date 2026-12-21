@@ -8,10 +8,12 @@ const practiceLoader=(()=>{
   dialogue:[...Array.from({length:8},(_,i)=>"src/dialogue-clips-"+i+".js"),...Array.from({length:4},(_,i)=>"src/dialogue-extra-"+i+".js")],
   staffLanguage:["src/staff-lang-rules.js","src/staff-lang-courses-a.js","src/staff-lang-courses-b.js","src/staff-lang-courses-c.js","src/staff-lang-tools.js","src/staff-lang-shifts.js","src/staff-lang-glossary.js"],
   qr:["src/qrcode-vendor.js"],
+  // The Staff academy: courses, shifts, notes, glossary and records. Most visits never open it (item 95).
+  academy:["src/refresher.js","src/academy-link.js","src/staff-academy.js","src/states/index.js","src/doc-coach.js","src/shift-sim.js","src/practice-record.js","src/course-scenes.js","src/glossary.js","src/ui-glossary.js","src/team-dashboard.js","src/ui-team-dashboard.js","src/ui-staff-academy.js","src/ui-staff-tools.js"],
   // Sync loads only once someone is signed in (item 82).
   sync:["src/sync.js"]
  };
- const pending=new Map();
+ const pending=new Map(), warmed=new Set();
  const commit=()=>{ const c=globalThis.practiceBuild?.commit; return typeof c==="string"&&/^[0-9a-f]{7,40}$/.test(c)?c:null; };
  /**
   * Where a repository file is served from.
@@ -47,7 +49,20 @@ const practiceLoader=(()=>{
  }
  /** Load several scripts in order. */
  const loadAll=paths=>paths.reduce((chain,p)=>chain.then(()=>loadScript(p)),Promise.resolve());
- const api={lazy,assetUrl,loadScript,loadAll,loaded:path=>pending.has(path)};
+ /** Start downloading files early without running them, so opening them later is quick. */
+ function warm(paths){
+  for(const path of paths){
+   const href=assetUrl(path);
+   if(pending.has(path)||warmed.has(href)) continue;
+   warmed.add(href);
+   const link=document.createElement("link");
+   link.rel="preload"; link.as="script"; link.href=href;
+   document.head.append(link);
+  }
+ }
+ /** Load a named group: all downloads start at once, then run in order. */
+ const loadGroup=name=>{ warm(lazy[name]); return loadAll(lazy[name]); };
+ const api={lazy,assetUrl,loadScript,loadAll,loadGroup,warm,loaded:path=>pending.has(path)};
  if(typeof module!=="undefined") module.exports=api;
  globalThis.practiceLoader=api;
  return api;

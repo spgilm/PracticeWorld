@@ -22,10 +22,10 @@ function academyMarkComplete(id){
  * Open the staff academy.
  * @returns {void} Mounts a native dialog owned by dayWorkspace.open.
  */
-function openStaffAcademy(courseId,assignment) {
+function showStaffAcademy(courseId,assignment) {
   // Translations load on demand; English needs nothing extra.
   if(!practiceLanguage.ready()) {
-    practiceLanguage.prepare().then(()=>openStaffAcademy(courseId,assignment)).catch(()=>{ practiceLanguage.set("en"); openStaffAcademy(courseId,assignment); announce?.("The translation could not load, so the academy opened in English."); });
+    practiceLanguage.prepare().then(()=>showStaffAcademy(courseId,assignment)).catch(()=>{ practiceLanguage.set("en"); showStaffAcademy(courseId,assignment); announce?.("The translation could not load, so the academy opened in English."); });
     return;
   }
   const data=staffAcademy, E=globalThis.practiceEngine;

@@ -26,6 +26,11 @@ const deepLink=(()=>{
 })();
 if(typeof module==="object"&&module.exports) module.exports=deepLink; else globalThis.deepLink=deepLink;
 
+/** Opens the Staff academy, loading its files the first time (src/loader.js). Resolves once it is on screen. */
+function openStaffAcademy(courseId,assignment){
+  return practiceLoader.loadGroup("academy").then(()=>showStaffAcademy(courseId,assignment))
+    .catch(error=>{ console.warn(error); announce("The Staff academy could not load. Check your internet and try again."); });
+}
 /** The ids each kind accepts on this page. */
 function deepLinkKnown(){
   return {
@@ -39,6 +44,11 @@ function deepLinkKnown(){
 /** Opens the screen a #go= link names. Returns true when it handled the link. */
 function openDeepLink(){
   if(/^#setup=/.test(location.hash) && typeof openSharedSetup==="function"){ openSharedSetup(location.hash); return true; }
+  // Course and assignment links are checked against the academy, so load it first.
+  if(/^#(?:academy=|go=course:)/i.test(location.hash) && typeof staffAcademy==="undefined"){
+    practiceLoader.loadGroup("academy").then(openDeepLink,()=>announce("The Staff academy could not load. Check your internet and try again."));
+    return true;
+  }
   if(/^#academy=/.test(location.hash)){
     const assignment=academyLink.decode(location.hash,academyLink.catalog());
     try { history.replaceState(null,"",location.pathname+location.search); } catch {}

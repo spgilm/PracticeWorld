@@ -299,6 +299,7 @@ function organizeHome(panel, {quick,games,edit,exploreChoices,dayButton,staffEnt
   const bar=pageChoices("Activity pages",pages,initial,key=>{
     for(const [node,group] of groups) node.hidden=key!=="all" && key!==group && !((node===practice || node===skills) && key==="skills");
     panel.dataset.page=key;
+    if(key==="staff") practiceLoader.warm(practiceLoader.lazy.academy);
     heading.hidden=key==="home";
     heading.textContent=prompts[key] || "";
     try { localStorage.setItem("practiceworld.homeLayout",key==="all"?"all":"pages"); } catch {}
