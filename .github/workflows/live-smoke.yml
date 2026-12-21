@@ -1,4 +1,5 @@
 name: Deployed site smoke check
+# Run by hand after Render finishes a deploy.
 on:
   workflow_dispatch:
 permissions:
@@ -12,3 +13,6 @@ jobs:
         with:
           node-version: '22'
       - run: node scripts/smoke.js
+      - run: npm install --no-save --package-lock=false @playwright/test@1.51.1
+      - run: npx playwright install --with-deps chromium
+      - run: node scripts/live-check.js
