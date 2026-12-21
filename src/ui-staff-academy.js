@@ -36,7 +36,10 @@ function openStaffAcademy(courseId,assignment) {
   dialog.querySelector(".dialog-exit")?.setAttribute("aria-label",staffT("Close Staff academy"));
   dialog.addEventListener("close",stopSpeech,{once:true});
   const page=el("div");
-  dialog.append(page);
+  const voice=staffVoiceNotice();
+  dialog.append(voice.note,page);
+  globalThis.speechSynthesis?.addEventListener?.("voiceschanged",voice.update);
+  dialog.addEventListener("close",()=>globalThis.speechSynthesis?.removeEventListener?.("voiceschanged",voice.update),{once:true});
   const STATE_KEY="practiceworld.academy-state";
   let stateKey="MA";
   try { const saved=localStorage.getItem(STATE_KEY); if(saved && stateRules.known(saved)) stateKey=saved; } catch {}
@@ -125,7 +128,9 @@ function openStaffAcademy(courseId,assignment) {
     }),"assignment-launch");
     tools.append(button(staffT("Note coach"),()=>renderNoteCoach(page,()=>list())),
       button(staffT("Practice shift"),()=>renderShiftSim(page,()=>list())),
-      button(staffT("My practice record"),()=>renderPracticeRecord(page,()=>list(),stateKey)),supervisor);
+      button(staffT("My practice record"),()=>renderPracticeRecord(page,()=>list(),stateKey)),
+      button(staffT("Staff glossary"),()=>renderGlossary(page,()=>list(),(c,restore)=>open(c,"learn",restore))),
+      supervisor,button(staffT("Team dashboard"),()=>renderTeamDashboard(page,()=>list())));
     const heading=el("h3",staffT("Courses · {done} of {total} complete",{done:done.size,total:data.courses.length}));
     heading.tabIndex=-1;
     const intro=academyIntro();
@@ -159,16 +164,16 @@ function openStaffAcademy(courseId,assignment) {
     (previous && page.querySelector('[data-course="'+previous.id+'"]') || heading).focus();
   }
 
-  function open(c,tab) {
+  function open(c,tab,restore) {
     stopSpeech();
     const heading=el("h3",staffT(c.title));
     heading.tabIndex=-1;
     const body=el("div");
     const tabs=pageChoices(staffT("Course parts"),[["learn",staffT("Learn")],["practice",staffT("Practice")],["check",staffT("Check")]],tab,key=>{
       stopSpeech();
-      body.replaceChildren(key==="learn"?learn(c):key==="practice"?practice(c,[E.begin(c.scenario)]):check(c));
+      body.replaceChildren(key==="learn"?learn(c):key==="practice"?practice(c,[E.begin(c.scenario)],true):check(c));
     });
-    page.replaceChildren(heading,tabs,body,button(staffT("Back to courses"),()=>list(c)));
+    page.replaceChildren(heading,tabs,body,restore?button(staffT("Back to glossary"),()=>{ stopSpeech(); restore(); }):button(staffT("Back to courses"),()=>list(c)));
     heading.focus();
   }
 
@@ -198,7 +203,7 @@ function openStaffAcademy(courseId,assignment) {
     }
   }
 
-  function practice(c,path) {
+  function practice(c,path,intro=false) {
     const wrap=el("section",undefined,"academy-practice");
     const story=c.scenario, state=path.at(-1), node=story.nodes[state.node], last=state.history.at(-1);
     const title=el("h4",node.end?staffT("Outcome"):staffT("Choice {n}",{n:path.length}));
@@ -211,6 +216,7 @@ function openStaffAcademy(courseId,assignment) {
       const choices=el("div",undefined,"lesson-choices");
       node.choices.forEach((option,index)=>choices.append(button(staffT(option.label),()=>redraw([...path,E.select(story,state,index)]),"lesson-answer")));
       wrap.append(choices);
+      if(intro) courseScenes.play(wrap,c.id,choices);
     }
     const nav=el("div",undefined,"day-actions");
     if(path.length>1) nav.append(button(staffT("Go back one step"),()=>redraw(path.slice(0,-1))));

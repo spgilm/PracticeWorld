@@ -2737,3 +2737,33 @@ body.pictures-first .lesson-prompt,body.pictures-first .lesson-outcome{font-size
   .practice-certificate h2{font-size:22pt}
   .practice-certificate strong{display:block;border-top:1pt solid currentColor;margin-top:1.5rem;padding-top:1rem}
 }
+
+/* Optional course introduction. Keep all controls usable throughout. */
+.course-moment{position:relative}
+.course-moment .course-cue{position:absolute;top:5%;right:3%;width:clamp(68px,22%,130px);background:#fffdfa;color:#16374c;border:2px solid #27485f;border-radius:16%;box-shadow:0 4px 10px #112b4120;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;pointer-events:none;animation:course-arrive 6s both}
+.course-moment .course-skip{position:absolute;bottom:.35rem;left:.35rem;max-width:90%;min-height:44px}
+.course-cue path:last-child{stroke:#006b60;stroke-width:4;transform-box:view-box;transform-origin:50% 50%;animation:var(--cue,course-rise) 3.8s .65s both}
+.cue-turn{--cue:course-turn}.cue-tap{--cue:course-tap}.cue-slide{--cue:course-slide}.cue-write{--cue:course-write}.cue-set{--cue:course-set}.cue-dim{--cue:course-dim}.cue-speak{--cue:course-speak}
+@keyframes course-arrive{0%,100%{opacity:0}10%,90%{opacity:1}}
+@keyframes course-rise{from{transform:translateY(8px);opacity:0}55%,100%{transform:none;opacity:1}}
+@keyframes course-turn{to{transform:rotate(90deg)}}
+@keyframes course-tap{0%,50%,100%{transform:translate(6px,6px)}25%,75%{transform:translate(-3px,-3px)}}
+@keyframes course-slide{from{transform:translateX(-17px);opacity:.15}70%,100%{transform:none;opacity:1}}
+@keyframes course-write{0%,45%{transform:translateX(-7px)}25%{transform:none}100%{transform:translateX(6px)}}
+@keyframes course-set{from{transform:translateY(-7px)}to{transform:translateY(6px)}}
+@keyframes course-dim{to{opacity:.35}}
+@keyframes course-speak{0%,55%{opacity:.35;transform:scale(.78)}30%,100%{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.course-moment .course-cue,.course-moment .course-skip{animation:none!important;display:none}}
+.staff-terms>section{border-top:1px solid #97adb7;padding:.75rem 0}
+.staff-terms h4,.staff-terms p{margin:.25rem 0 .55rem;overflow-wrap:anywhere}
+.staff-terms button{min-height:44px;margin:.2rem;max-width:100%;overflow-wrap:anywhere}
+.staff-voice{font-size:.92em;margin:.6rem 0}
+
+.team-export{margin:1rem 0}
+.team-export summary{min-height:44px;cursor:pointer;padding:.7rem;font-weight:700}
+.team-output{min-width:0;overflow-wrap:anywhere}
+.team-output table{table-layout:fixed;line-height:1.4}
+.team-output td,.team-output th{vertical-align:top}
+.team-output .day-actions [aria-pressed=true]{text-decoration:underline;text-underline-offset:.25em}
+.team-bar svg{display:block;width:100%;max-width:13rem;background:#d6e3ea;fill:#00645c;border-radius:4px}
+@media print{.team-output tr{break-inside:avoid}.team-output table{margin:1rem 0}}

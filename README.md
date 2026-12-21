@@ -41,3 +41,7 @@ Prototype only: not a validated clinical or AAC replacement, not a claim of WCAG
 Maintenance notes: feature renderers are separately organized; the current runtime manifest contains 71 assets. See the module reference and testing guide for source ownership and measured profiling methodology.
 
 Picture symbols in `src/symbols/` are Mulberry Symbols by Steve Lee, CC BY-SA 4.0 (see that folder's LICENSE.md).
+
+### Staff practice tools
+
+Open **Staff → Staff academy** for the glossary, course practice and team dashboard. Select **View sample team** to explore fictional records. Staff can download a practice file under **My practice record → Export team record**. Use a different code for each person and reuse their code on later exports. Import related files together. The newest snapshot per code wins. Imports are temporary and do not update personal records. Practice files contain training information, so share them privately. No notes, printed names or individual answers are included.

@@ -218,4 +218,43 @@ Finish refresher|Finalizar repaso|Concluir revisão|Fini revizyon an
 Back to my record|Volver a mi registro|Voltar ao meu registro|Retounen nan dosye mwen
 Refresher complete|Repaso completado|Revisão concluída|Revizyon fini
 This device could not save the date.|Este dispositivo no pudo guardar la fecha.|Este dispositivo não conseguiu salvar a data.|Aparèy sa a pa t kapab anrejistre dat la.
+Skip animation|Saltar animación|Pular animação|Sote animasyon an
+Staff glossary|Glosario del personal|Glossário da equipe|Glosè anplwaye
+Search terms|Buscar términos|Pesquisar termos|Chèche tèm
+No matching voice or English voice is available on this device.|No hay voz del idioma elegido ni en inglés en este dispositivo.|Não há voz no idioma escolhido nem em inglês neste dispositivo.|Pa gen vwa nan lang sa a ni ann anglè sou aparèy la.
+Voice on this device · {language}|Voz del dispositivo · {language}|Voz neste dispositivo · {language}|Vwa sou aparèy sa a · {language}
+No {language} voice on this device. Reading in English.|No hay voz para {language} en este dispositivo. Se leerá en inglés.|Sem voz para {language} neste dispositivo. A leitura será em inglês.|Pa gen vwa pou {language} sou aparèy sa a. Lekti ap fèt ann anglè.
+Terms {start}–{end} of {total}|Términos {start}–{end} de {total}|Termos {start}–{end} de {total}|Tèm {start}–{end} sou {total}
+No terms found. Try a shorter word.|No se encontraron términos. Pruebe una palabra más corta.|Nenhum termo encontrado. Tente uma palavra mais curta.|Pa gen tèm. Eseye yon mo ki pi kout.
+Read {term} aloud|Leer {term} en voz alta|Ler {term} em voz alta|Li {term} awotvwa
+Previous terms|Términos anteriores|Termos anteriores|Tèm anvan yo
+Next terms|Términos siguientes|Próximos termos|Tèm apre yo
+Back to glossary|Volver al glosario|Voltar ao glossário|Retounen nan glosè a
+Team dashboard|Panel del equipo|Painel da equipe|Tablo ekip la
+Export team record|Exportar registro para el equipo|Exportar registro para a equipe|Ekspòte dosye pou ekip la
+Use a unique team code, not a name. The file contains the code, state, completed courses and recent shift results. Share only with your supervisor.|Use un código único del equipo, no un nombre. El archivo incluye código, estado, cursos completados y resultados de turnos recientes. Compártalo solo con su supervisor.|Use um código único da equipe, não um nome. O arquivo inclui código, estado, cursos concluídos e resultados de turnos recentes. Compartilhe apenas com a supervisão.|Sèvi ak yon kòd ekip inik, pa yon non. Fichye a gen kòd, eta, kou fini ak rezilta dènye sèvis yo. Pataje sèlman ak sipèvizè w.
+Team code|Código del equipo|Código da equipe|Kòd ekip
+Download practice file|Descargar archivo de práctica|Baixar arquivo de prática|Telechaje fichye pratik
+Use 2 to 16 letters A–Z, digits or hyphens. Start with a letter or digit.|Use de 2 a 16 letras A–Z, dígitos o guiones. Empiece con letra o dígito.|Use de 2 a 16 letras A–Z, números ou hífens. Comece com letra ou número.|Sèvi ak 2 a 16 lèt A–Z, chif oswa tirè. Kòmanse ak yon lèt oswa yon chif.
+Could not export this record.|No se pudo exportar el registro.|Não foi possível exportar o registro.|Nou pa ka ekspòte dosye sa a.
+Download requested. Keep the file private.|Descarga solicitada. Mantenga el archivo privado.|Download solicitado. Mantenha o arquivo privado.|Telechajman mande. Kenbe fichye a prive.
+Import practice files|Importar archivos de práctica|Importar arquivos de prática|Enpòte fichye pratik
+View sample team|Ver equipo de ejemplo|Ver equipe de exemplo|Gade ekip egzanp
+Clear team|Borrar equipo de la vista|Limpar equipe da tela|Efase ekip sou ekran an
+Select up to 50 files together. The newest file per code counts. Each selection replaces this view. Nothing is uploaded.|Seleccione hasta 50 archivos juntos. Cuenta el más reciente por código. Cada selección reemplaza esta vista. No se sube nada.|Selecione até 50 arquivos juntos. Vale o mais recente por código. Cada seleção substitui esta tela. Nada é enviado.|Chwazi jiska 50 fichye ansanm. Sa ki pi resan pou chak kòd konte. Chak seleksyon ranplase sa w wè. Anyen pa voye sou entènèt.
+Choose at most 50 files.|Seleccione como máximo 50 archivos.|Escolha no máximo 50 arquivos.|Chwazi 50 fichye pou pi plis.
+Fictional sample team|Equipo ficticio de ejemplo|Equipe fictícia de exemplo|Ekip egzanp fiktif
+Imported practice|Práctica importada|Prática importada|Pratik enpòte
+People {n} · Skipped files {bad} · Duplicates {repeat} · Unknown courses {unknown}|Personas {n} · Archivos omitidos {bad} · Duplicados {repeat} · Cursos desconocidos {unknown}|Pessoas {n} · Arquivos ignorados {bad} · Duplicados {repeat} · Cursos desconhecidos {unknown}|Moun {n} · Fichye sote {bad} · Doub {repeat} · Kou enkoni {unknown}
+No records loaded.|No hay registros cargados.|Nenhum registro carregado.|Pa gen dosye ki chaje.
+Practice by person|Práctica por persona|Prática por pessoa|Pratik pa moun
+Courses completed|Cursos completados|Cursos concluídos|Kou ki fini
+Course coverage|Cobertura de cursos|Cobertura dos cursos|Kou ekip la fè
+People finished|Personas que completaron|Pessoas que concluíram|Moun ki fini
+No completions yet · {topics}|Aún sin completar · {topics}|Ainda sem conclusões · {topics}|Pèsonn poko fini · {topics}
+Recent shifts|Turnos recientes|Turnos recentes|Dènye sèvis
+Date practiced|Fecha de la práctica|Data da atividade|Dat yo pratike
+Good choices|Buenas decisiones|Boas escolhas|Bon chwa
+Up to 30 recent results per person. Older summary scores are not individual attempts.|Hasta 30 resultados recientes por persona. Los resúmenes anteriores no son intentos individuales.|Até 30 resultados recentes por pessoa. Resumos anteriores não são tentativas individuais.|Jiska 30 rezilta resan pa moun. Ansyen rezime yo pa tantativ apa.
+Print team dashboard|Imprimir panel del equipo|Imprimir painel da equipe|Enprime tablo ekip la
 `.trim().split("\n"));

@@ -61,16 +61,22 @@ const practiceLanguage = (() => {
    * Read staff text aloud: the translation when this device has a voice for that language, otherwise the English.
    * @param {string|string[]} parts English strings, translated one by one.
    */
+  function voiceRoute(){
+    try {
+      const voices=globalThis.speechSynthesis?.getVoices()||[];
+      const available=globalThis.practiceAudio?.voiceList;
+      if(!available || !globalThis.SpeechSynthesisUtterance) return null;
+      if(available(voices,info()[2]).length) return lang;
+      if(available(voices,"en").length) return "en";
+    } catch { /* Voices may not be ready on first load. */ }
+    return null;
+  }
   function read(parts) {
-    const audio = globalThis.practiceAudio, list = (Array.isArray(parts) ? parts : [parts]).filter(Boolean);
-    if (!audio) return false;
-    if (lang !== "en") {
-      try {
-        if (typeof voiceList === "function" && voiceList(window.speechSynthesis?.getVoices() || [], info()[2]).length)
-          return audio.readText(list.map(p => t(p)).join(" "), { lang: info()[2] });
-      } catch { /* fall back to English */ }
-    }
-    return audio.readText(list.join(" "));
+    const route=voiceRoute();
+    if(!route) return false;
+    const list=(Array.isArray(parts)?parts:[parts]).filter(Boolean);
+    const text=list.map(p=>t(p,undefined,route)).join(" ");
+    return globalThis.practiceAudio.readText(text,{lang:route==="en"?"en-US":info()[2]});
   }
   /** True when the translation files are loaded (always true for English). */
   // A state can register its own rows before any core language files arrive.
@@ -81,7 +87,7 @@ const practiceLanguage = (() => {
     if (ready() || !globalThis.practiceLoader) return Promise.resolve();
     return globalThis.practiceLoader.loadAll(globalThis.practiceLoader.lazy.staffLanguage).then(() => { coreLoaded = true; });
   }
-  return { LANGS, KEY, ready, prepare, current: () => lang, set, t, has, locale, read, speechLang: () => info()[2], htmlLang: () => info()[2].slice(0, 2), rows: () => table() };
+  return { LANGS, KEY, ready, prepare, voiceRoute, current: () => lang, set, t, has, locale, read, speechLang: () => info()[2], htmlLang: () => info()[2].slice(0, 2), rows: () => table() };
 })();
 /** Short global helper for staff screens. */
 function staffT(text, vars) { return practiceLanguage.t(text, vars); }

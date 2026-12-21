@@ -24,6 +24,7 @@ function staffStrings(){
     for(const n of Object.values(c.scenario.nodes)){ add(n.text); (n.choices||[]).forEach(ch=>{ add(ch.label); add(ch.feedback); }); }
     for(const [p,o,,w] of c.check){ add(p); o.forEach(add); add(w); }
   }
+  for(const term of require("../src/glossary.js").terms) add(term.line);
   for(const sim of shift.shifts){
     add(sim.title);
     for(const st of sim.steps){
@@ -34,7 +35,7 @@ function staffStrings(){
   }
   for(const r of coach.rules){ add(r.why); add(r.tip); }
   coach.samples.forEach(add);
-  for(const f of ["src/ui-staff-academy.js","src/ui-staff-tools.js","src/practice-record.js","src/doc-coach.js"]){
+  for(const f of ["src/ui-glossary.js","src/ui-team-dashboard.js","src/ui-staff-academy.js","src/ui-staff-tools.js","src/practice-record.js","src/doc-coach.js"]){
     const src=read(f);
     for(const m of src.matchAll(/(?:staffT|\bt)\("((?:[^"\\]|\\.)*)"/g)) add(JSON.parse('"'+m[1]+'"'));
     for(const m of src.matchAll(/tips\.push\("((?:[^"\\]|\\.)*)"\)/g)) add(JSON.parse('"'+m[1]+'"'));

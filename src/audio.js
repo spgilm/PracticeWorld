@@ -190,5 +190,5 @@ document.addEventListener("focusin",e=>{if((!listening&&!focusAudio.checked)||(t
 document.addEventListener("keydown",e=>{if(!listening||(toolbar.contains(e.target)||e.target.closest("#audio-quick"))||e.target.closest("#audio-start,[data-explicit-audio]")||!["Enter"," "].includes(e.key))return;const n=targetFor(e.target);if(n&&n.matches("button,a,input,textarea,select")){e.preventDefault();e.stopImmediatePropagation();say(accessibleText(n));}},true);
 /** Explicit recording request, available only for a matched authored line. */
 function readRecording(value,settings={}){return say(value,{...settings,authored:true,recorded:true});}
-globalThis.practiceAudio={stop,readFocus,readText:say,readAuthored,readRecording,readStatus,screenLines};
+globalThis.practiceAudio={voiceList,stop,readFocus,readText:say,readAuthored,readRecording,readStatus,screenLines};
 })();

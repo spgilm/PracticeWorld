@@ -24,6 +24,8 @@ function academyShift(id="evening"){
 function academySaveShift(result,id){
   const old=academyShift(id)||{runs:0,best:0};
   const next={runs:old.runs+1,best:Math.max(old.best,result.right),total:result.total,last:practiceRecord.today()};
+  const earlier=Array.isArray(old.history)?old.history:[];
+  next.history=[...earlier,{date:next.last,right:result.right,total:result.total}].slice(-teamDashboard.historyLimit);
   try { localStorage.setItem(shiftKey(id),JSON.stringify(next)); } catch {}
   return next;
 }
@@ -155,7 +157,7 @@ function runPracticeShift(page,back,sim){
     }
     page.replaceChildren(heading,progress,sceneWithPeople(step.setting,"role-scene",step.cast),el("p",staffT(step.text),"lesson-prompt"),choices,feedback,
       el("div",undefined,"day-actions"));
-    page.lastChild.append(next,button(staffT("Read aloud"),()=>practiceLanguage.read([step.text, ...order.map(j=>step.choices[j].label), feedback.textContent])),button(staffT("Back to courses"),back));
+    page.lastChild.append(next,button(staffT("Read aloud"),()=>practiceLanguage.read([step.text, ...order.map(j=>step.choices[j].label), step.choices[answers[index]]?.feedback])),button(staffT("Back to courses"),back));
     heading.focus();
   }
   function writeNote(){
@@ -271,7 +273,7 @@ function renderPracticeRecord(page,back,stateKey){
     });
     practice.append(label,certificate);
   } else practice.append(el("p",staffT("Finish a course to unlock refreshers and printable practice certificates.")));
-  page.replaceChildren(heading,notice,nameLabel,practice,print,table,shift,button(staffT("Back to courses"),back));
+  page.replaceChildren(heading,notice,nameLabel,practice,print,exportPracticeRecord(stateKey),table,shift,button(staffT("Back to courses"),back));
   heading.focus();
 }
 
@@ -410,7 +412,7 @@ function renderRefresher(page,items,back){
       next.hidden=false;
       next.focus();
     },"lesson-answer")));
-    const read=button(staffT("Read aloud"),()=>practiceLanguage.read(feedback.textContent||[prompt,...options]));
+    const read=button(staffT("Read aloud"),()=>practiceLanguage.read(feedback.textContent?[options[correct],why]:[prompt,...options]));
     const actions=el("div",undefined,"day-actions");
     actions.append(next,read,button(staffT("Back to my record"),exit));
     page.replaceChildren(heading,el("p",staffT(prompt),"lesson-prompt"),choices,feedback,actions);

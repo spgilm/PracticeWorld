@@ -149,6 +149,8 @@ Implemented under My practice record. Refreshers show up to ten unique prompts w
 
 ## 78. Animated course scenes
 
+Implemented with a six-second illustrated cue on each opening scene. Skip focuses the first response. All choices stay usable. Text-first, simple and reduced-motion views omit the cue.
+
 - **See:** Each course's practice scene opens with a short (5–8 second) animated moment, such as Dana typing on her device or Walt reaching for a hot dog. It can be skipped and is off under reduce motion.
 - **How:** Uses the item 6 animation classes plus a small timeline per course (CSS keyframes with delays). No video files.
 - **Files:**
@@ -158,6 +160,8 @@ Implemented under My practice record. Refreshers show up to ten unique prompts w
 - **Needs:** 6
 
 ## 79. Glossary and spoken translations
+
+Implemented with 80 searchable entries linked to courses. The notice uses the same local voices as narration. Translations still need native-speaker review.
 
 - **See:**
   - About 80 staff terms (MAP, ISP, mandated reporter, PRN, incident, restraint…) with plain definitions in all four languages.
@@ -175,6 +179,8 @@ Implemented under My practice record. Refreshers show up to ten unique prompts w
 - **Needs:** none
 
 ## 80. Supervisor dashboard
+
+Implemented under Staff academy → Team dashboard. The newest snapshot per team code is used. Import batches replace the view and are never saved. Export under My practice record → Export team record. Only completed course IDs, the selected state, an export timestamp, a team code and up to 30 recent shift results are shared. New shift completions retain a rolling history on this device. Earlier best scores cannot reconstruct individual attempts.
 
 - **See:**
   - A supervisor view for a team's practice:
