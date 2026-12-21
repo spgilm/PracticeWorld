@@ -10,7 +10,7 @@
   meEvents:["Maine DHHS · Reportable Events (adults with intellectual disability and autism)","https://maine.gov/dhhs/oads/providers/adults-with-intellectual-disability-and-autism/reportable-events"],
   meRule12:["14-197 C.M.R. ch. 12 · Reportable Events System","https://www.maine.gov/sos/sites/maine.gov.sos/files/content/assets/197c012.docx"],
   meRights:["34-B M.R.S. § 5604-A · Duty to report incidents and rights violations","https://legislature.maine.gov/legis/statutes/34-B/title34-Bsec5604-A.html"],
-  meCRMA:["Maine DHHS · Certified Residential Medication Aide (CRMA)","https://gateway.maine.gov/dhhs-apps/assisted/crma_overview.asp"]
+  meCRMA:["Maine DHHS · Certified Residential Medication Aide (CRMA)","https://www.maine.gov/dhhs/dlc/cna-registry/crma-training"]
  },
  rules:{
   abuse:[

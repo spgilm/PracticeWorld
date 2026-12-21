@@ -6,7 +6,7 @@
   vtCourts:["Vermont Judiciary · Abuse, neglect or exploitation of a vulnerable adult","https://www.vtcourts.gov/family/relief-abuse-neglect-or-exploitation-vulnerable-adult"],
   vtGuide:["Vermont DAIL · Adult Protective Services Guidebook (PDF)","https://dlp.vermont.gov/sites/dlp/files/documents/Vermont-APS-Guidebook_v5.pdf"],
   vtDCF:["Vermont DCF · Family Services contacts (report child abuse)","https://dcf.vermont.gov/fsd/contact"],
-  vtMandated:["Vermont DCF · Mandated reporters","https://dcf.vermont.gov/protection/reporting/mandated"],
+  vtMandated:["33 V.S.A. § 4913 · Reporting child abuse and neglect","https://legislature.vermont.gov/statutes/section/33/049/04913"],
   vtCIR:["Vermont DAIL · Critical Incident Reporting Guidelines (PDF)","https://asd.vermont.gov/sites/asd/files/documents/DAIL_CIR_Guidelines_6_2022.pdf"],
   vtNurse:["26 V.S.A. § 1572 · Nursing definitions, including delegation","https://legislature.vermont.gov/statutes/section/26/028/01572"]
  },

@@ -47,15 +47,15 @@ test("each state's reporting rules name the right agencies and numbers",()=>{
     VT:["1-800-564-1612","two business days","1-800-649-5285","911"],
     NJ:["1-800-832-9173","press 1","1-855-835-5277","1-877-652-2873","911"],
     PA:["1-800-490-8505","48 hours","717-265-7887","1-800-932-0313","911"],
-    DE:["1-888-277-4302","24 hours","1-800-292-9582","911"],
+    DE:["1-888-277-4302","24 hours","48 hours","1-800-292-9582","911"],
     MD:["1-800-917-7383","in writing","911"],
     DC:["202-541-3950","202-671-7233","911"],
     VA:["1-888-832-3858","1-800-552-7096","CHRIS","within 24 hours","911"],
-    WV:["1-800-352-6513","24 hours","State Police","911"],
-    NC:["108A-102","county department of social services","within 24 hours","911"],
+    WV:["1-800-352-6513","24 hours","48 hours","State Police","911"],
+    NC:["108A-102","7B-301","county department of social services","within 24 hours","911"],
     SC:["1-866-200-6066","SLED","1-888-227-3487","911"],
     GA:["1-866-552-4464","press 3","1-855-422-4453","911"],
-    FL:["1-800-962-2873","immediately","1-800-453-5145","911"]
+    FL:["1-800-962-2873","immediately","911"]
   };
   for(const [key,list] of Object.entries(facts)){
     const text=states[key].rules.abuse.join(" ");

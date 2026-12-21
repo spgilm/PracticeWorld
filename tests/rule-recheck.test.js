@@ -40,7 +40,8 @@ test("only a page that is really gone counts as broken",async()=>{
   assert.deepEqual(await verdict(200),["ok",200,"HEAD"]);
   assert.deepEqual(await verdict(405,200),["ok",200,"HEAD GET"]);
   assert.deepEqual(await verdict(404,200),["ok",200,"HEAD GET"]);
-  assert.deepEqual(await verdict(404,404),["broken",404,"HEAD GET"]);
+  assert.deepEqual(await verdict(404,404),["broken",404,"HEAD GET GET"]);
+  assert.deepEqual(await verdict(404,404,200),["ok",200,"HEAD GET GET"]);
   assert.deepEqual(await verdict(403,403,403),["unsure",403,"HEAD GET GET"]);
   const dns=Object.assign(new TypeError("fetch failed"),{cause:{code:"ENOTFOUND"}}), slow=Object.assign(new Error("slow"),{name:"TimeoutError"});
   assert.deepEqual(await verdict(dns),["broken","ENOTFOUND","HEAD GET GET"]);

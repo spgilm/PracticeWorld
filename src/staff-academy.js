@@ -29,7 +29,7 @@ const staffAcademy=(()=>{
   readyDis:["Ready.gov · People with disabilities","https://www.ready.gov/disability"],
   ma511:["115 CMR 5.11 · Crisis prevention, response and restraint (Massachusetts)","https://www.law.cornell.edu/regulations/massachusetts/115-CMR-5-11"],
   arcSex:["The Arc and AAIDD · Position statement on sexuality","https://thearc.org/position-statements/sexuality/"],
-  tchHumility:["Think Cultural Health · Cultural humility (July 2023 newsletter)","https://thinkculturalhealth.hhs.gov/resources/newsletters/202307"],
+  tchHumility:["Think Cultural Health · Resource library","https://thinkculturalhealth.hhs.gov/resources/library"],
   clas:["HHS Office of Minority Health · National CLAS Standards","https://minorityhealth.hhs.gov/cultural-and-linguistic-competence"],
   ddsSwallow:["Mass.gov · DDS Safe Swallowing Campaign","https://www.mass.gov/info-details/dds-safe-swallowing-campaign"]
  };

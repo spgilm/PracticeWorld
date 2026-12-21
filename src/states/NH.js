@@ -3,7 +3,7 @@
 (typeof stateRules!=="undefined"?stateRules:require("./index.js")).register({code:"NH",name:"New Hampshire",checked:"2026-12-20",
  refs:{
   nhAPS:["NH DHHS · Report adult abuse","https://www.dhhs.nh.gov/report-concern/adult-abuse"],
-  nhBEAS:["NH BEAS · Abuse Hurts at Any Age (PDF)","https://Www.Dhhs.Nh.Gov/sites/g/files/ehbemt476/files/documents/2021-11/beas-abuse-hurts.pdf"],
+  nhBEAS:["NH BEAS · Abuse Hurts at Any Age (PDF)","https://www.dhhs.nh.gov/sites/g/files/ehbemt476/files/documents/2021-11/beas-abuse-hurts.pdf"],
   nhDCYF:["NH DHHS · Report child abuse","https://dhhs.nh.gov/report-concern/report-child-abuse"],
   nhRule:["NH He-E 701.03 · Adult protection reports","https://regulations.justia.com/states/new-hampshire/he/subtitle-he-e/chapter-he-e-700/part-he-e-701/section-he-e-701-03"],
   nhMeds:["NH He-M 1201 · Healthcare coordination and administration of medications","https://gc.nh.gov/rules/state_agencies/he-m1200.html"]

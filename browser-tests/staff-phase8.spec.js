@@ -39,7 +39,7 @@ test("Florida rules read in Spanish, with the number and the source link",async(
   await dialog.locator('[data-course="reporting"]').click();
   await expect(dialog.locator(".academy-state-rules")).toContainText("1-800-962-2873");
   await expect(dialog.locator(".academy-state-rules")).toContainText("línea de abuso de Florida");
-  await expect(dialog.locator('a[href="https://apd.myflorida.com/providersupports/incidentreporting.htm"]').first()).toBeVisible();
+  await expect(dialog.locator('a[href="https://www.myflfamilies.com/services/abuse/abuse-hotline"]').first()).toBeVisible();
 });
 
 test("staff can find a translated course and return to their results on a phone",async({page})=>{

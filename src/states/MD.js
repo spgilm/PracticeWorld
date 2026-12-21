@@ -7,7 +7,7 @@
   mdSteps:["LifeBridge Health Center for Hope · Reporting vulnerable adult abuse","https://www.lifebridgehealth.org/center-for-hope/reporting-abuse/reporting-vulnerable-adult-abuse"],
   mdPORII:["Maryland DDA · Appendix G, participant safeguards (PDF)","https://health.maryland.gov/dda/Documents/Appendix%20G%20Participant%20Safeguards%20Revised%20-%20July%2017%2c%202025.pdf"],
   mdPORIItraining:["Maryland DDA · PORII training, July 2026 (PDF)","https://health.maryland.gov/dda/Documents/CCS%20PORII%20Training%20July%2029%2c%202026.pptx.pdf"],
-  mdNursing:["Maryland Board of Nursing · Developmental disabilities practice questions","https://mbon.maryland.gov/Pages/practice-dd-practice-setting-faqs.aspx"],
+  mdNursing:["Maryland Board of Nursing · Medication technician requirements","https://health.maryland.gov/mbon/Pages/medtech-requirements.aspx"],
   mdHealth:["Maryland DDA · Health and nursing","https://health.maryland.gov/dda/Pages/health_and_nursing.aspx"]
  },
  rules:{

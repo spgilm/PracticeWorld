@@ -7,10 +7,9 @@
   vaKids:["Virginia DSS · Child abuse and neglect hotline","https://dss.virginia.gov/cap"],
   vaMandated:["Campbell County · Reporting child abuse and neglect","https://www.campbellcountyva.gov/338/Reporting-Child-Abuse-Neglect"],
   vaIncidents:["Virginia DBHDS · Incident reporting requirements (PDF)","https://dojsettlementagreement.virginia.gov/dojapplication/external/documents/LIC20-Incident-Reporting-Requirements.pdf"],
-  vaModule:["Virginia DBHDS · Incident reporting module, October 2025 (PDF)","https://dbhds.virginia.gov/wp-content/uploads/2025/10/Module-12-Incident-Reporting.pdf"],
   vaCHRIS:["Virginia DBHDS · Reporting in CHRIS (PDF)","https://dbhds.virginia.gov/wp-content/uploads/2024/07/2024-Reporting-in-CHRIS-Community-Web.Final_-1.pdf"],
   vaMeds:["18VAC90-21-30 · Medication training program length","https://law.lis.virginia.gov/admincode/title18/agency90/chapter21/section30"],
-  vaProviders:["Virginia DBHDS · Provider development","https://dbhds.virginia.gov/developmental-services/provider-development/"]
+  vaProviders:["Virginia DBHDS · Training for providers of DD waiver services","https://dbhds.virginia.gov/training-resources-for-providers-of-dd-waiver-services/"]
  },
  rules:{
   abuse:[
@@ -26,5 +25,5 @@
    "Staff without a nursing license must finish a medication training program approved by the Board of Nursing before giving medication. The program is at least 32 hours long (18VAC90-21-30).",
    "Your certificate must be on file with your agency first."]
  },
- sources:{abuse:["vaAPS","vaAdults","vaKids","vaMandated","vaCHRIS"],incidents:["vaIncidents","vaModule"],medication:["vaMeds","vaProviders"]}
+ sources:{abuse:["vaAPS","vaAdults","vaKids","vaMandated","vaCHRIS"],incidents:["vaIncidents","vaCHRIS"],medication:["vaMeds","vaProviders"]}
 });

@@ -61,15 +61,16 @@ async function checkLink(url, get = fetch) {
   const ask = method => get(url, { method, redirect: "follow", signal: AbortSignal.timeout(25000), headers: { "User-Agent": "Mozilla/5.0 (compatible; PracticeWorld link check; +https://github.com/spgilm/PracticeWorld)", Accept: "*/*" } });
   let last = "no answer";
   // Some sites refuse HEAD or answer it wrongly, so only a good HEAD is trusted. Everything else gets a GET.
+  // A page has to be missing on both GETs, because some state sites drop in and out.
   for (const method of ["HEAD", "GET", "GET"]) {
     try {
       const res = await ask(method);
       if (res.body && method === "GET") await res.body.cancel().catch(() => {});
       last = res.status;
-      if (verdict(res.status) === "ok" || (method === "GET" && verdict(res.status) === "broken")) return { url, status: res.status, verdict: verdict(res.status) };
+      if (verdict(res.status) === "ok") return { url, status: res.status, verdict: "ok" };
     } catch (error) { last = error.cause?.code || error.name; }
   }
-  return { url, status: last, verdict: last === "ENOTFOUND" ? "broken" : "unsure" };
+  return { url, status: last, verdict: last === "ENOTFOUND" ? "broken" : typeof last === "number" ? verdict(last) : "unsure" };
 }
 
 /** Check links a few at a time, keeping order. */

@@ -8,7 +8,7 @@
   njAPSline:["NJ OPIA · Overview of Adult Protective Services (PDF)","https://www.nj.gov/humanservices/opia/documents/Overview%20of%20APS%209.30.2026.pdf"],
   njKids:["NJ Disabilities · Legal and advocacy resources","https://www.nj.gov/disabilities/employment-independent-living/legal-advocacy-resources"],
   njIR:["NJ DDD · Incident reporting guide (PDF)","https://nj.gov/humanservices/ddd/assets/documents/providers/incident-reporting-guide.pdf"],
-  njIRpage:["NJ DDD · Incident reporting","https://www.nj.gov/humanservices/ddd/providers/staterequirements/incidentreporting/index.shtml"],
+  njIRpage:["NJ DDD · Incident reporting","https://www.nj.gov/humanservices/ddd/providers/incident-reporting/"],
   njMeds:["N.J.A.C. 10:44A-2.7 · Staff training","https://www.law.cornell.edu/regulations/new-jersey/N-J-A-C-10-44A-2-7"],
   njTube:["NJ Office of Licensing · Medical procedures training bulletin (PDF)","https://nj.gov/humanservices/ool/documents/OOL%20Bulletin%20-7%2031%2018%20-%20Medical%20Procedures%20Training.pdf"]
  },
