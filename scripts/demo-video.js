@@ -2,7 +2,7 @@
 /**
  * Films the tour video for the case study page (roadmap item 93). Runs in GitHub Actions against the built site on port 8000.
  * The app plays inside a frame with a caption band under it, so captions never cover the app. Chrome's screencast gives the
- * pictures and FFmpeg joins them. Output: media/video/tour.mp4 and tour.jpg (its still picture).
+ * pictures and FFmpeg joins them. Output: media/video/tour.mp4, tour.webm and tour.jpg (the still picture).
  */
 const fs = require("node:fs"), os = require("node:os"), path = require("node:path"), { execFileSync } = require("node:child_process");
 const { chromium } = require("@playwright/test");
@@ -94,6 +94,8 @@ iframe{display:block;border:0;width:${WIDTH}px;height:${HEIGHT - BAND}px;backgro
   const ff = (...args) => execFileSync("ffmpeg", ["-nostdin", "-loglevel", "error", "-y", ...args], { stdio: "inherit" });
   const input = ["-f", "concat", "-safe", "0", "-i", list, "-vf", "fps=25,format=yuv420p"];
   ff(...input, "-c:v", "libx264", "-preset", "slow", "-crf", "27", "-movflags", "+faststart", path.join(out, "tour.mp4"));
+  // A second copy for browsers without H.264, such as some Linux builds of Firefox and Chromium.
+  ff(...input, "-c:v", "libvpx-vp9", "-b:v", "0", "-crf", "38", "-row-mt", "1", "-cpu-used", "2", path.join(out, "tour.webm"));
   ff("-ss", "2", "-i", path.join(out, "tour.mp4"), "-frames:v", "1", "-q:v", "5", path.join(out, "tour.jpg"));
   const seconds = execFileSync("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", path.join(out, "tour.mp4")]).toString().trim();
   console.log("tour.mp4: " + (fs.statSync(path.join(out, "tour.mp4")).size / 1e6).toFixed(2) + " MB, " + seconds + " s, " + shots.length + " pictures");
