@@ -51,3 +51,30 @@ test("Home and the footer have no spilling buttons on a phone",async({page})=>{
   const foot=await page.evaluate(()=>{ const r=[...document.querySelectorAll("footer .footer-links > *")].map(e=>e.getBoundingClientRect()); return {count:r.length,rows:new Set(r.map(x=>Math.round(x.top))).size}; });
   expect(foot).toEqual({count:3,rows:1});
 });
+
+// A word split across lines ("bathr" / "oom") is hard to read and usually means a column collapsed.
+const splitWords=()=>{
+  const root=[...document.querySelectorAll("dialog[open]")].pop()||document.querySelector("main"), out=new Set();
+  const walk=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+  for(let n=walk.nextNode();n;n=walk.nextNode()){
+    const parent=n.parentElement;
+    if(!parent.getClientRects().length||parent.closest("svg,a,script,style,textarea,select")) continue;
+    for(const m of n.data.matchAll(/[A-Za-z’']{3,18}/g)){
+      const range=document.createRange(); range.setStart(n,m.index); range.setEnd(n,m.index+m[0].length);
+      if(new Set([...range.getClientRects()].filter(r=>r.width>1).map(r=>Math.round(r.top))).size>1) out.add(m[0]);
+    }
+  }
+  return [...out].slice(0,8);
+};
+test("no word is split across two lines on a phone, on any screen",async({page})=>{
+  const routes=require("./routes.js");
+  test.setTimeout(240000);
+  await page.goto(url);
+  const problems=[];
+  for(const name of await routes.list(page)){
+    if(await routes.open(page,name)!==true) continue;
+    const found=await page.evaluate(splitWords);
+    if(found.length) problems.push(name+": "+found.join(", "));
+  }
+  expect(problems,problems.join("\n")).toEqual([]);
+});
