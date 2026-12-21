@@ -2633,3 +2633,48 @@ body.pictures-first .lesson-prompt,body.pictures-first .lesson-outcome{font-size
 .place-tip{padding:.5rem .8rem;border-radius:.6rem;background:#fff0b8}
 .place-note{padding:.5rem .8rem;border-radius:.6rem;background:#ffdee4;font-weight:700}
 .main-street-link{margin-top:.6rem}
+
+/* Talking and connecting */
+.chat-log{list-style:none;padding:0;margin:.6rem 0;display:flex;flex-direction:column;gap:.4rem;max-height:22rem;overflow:auto}
+.chat-bubble{max-width:85%;padding:.5rem .8rem;border-radius:1rem;background:#eef3fb;align-self:flex-start;display:flex;flex-direction:column;gap:.1rem}
+.chat-bubble strong{font-size:.8rem;color:#4a5a73}
+.chat-bubble.is-mine{align-self:flex-end;background:#d2f6d9}
+.chat-bubble.is-note{align-self:center;background:#fff0b8;font-style:italic}
+.chat-cue{display:inline-block;margin:.2rem 0;padding:.2rem .7rem;border-radius:999px;background:#142b50;color:#fff;font-weight:700;font-size:.9rem}
+.chat-cue:empty{display:none}
+.convo-map-box{margin:.8rem 0;padding:.6rem .8rem;border-radius:.8rem;background:#f7f9ff;border:1px dashed #b6c6e2}
+.phone-frame{width:min(22rem,100%);margin:.6rem auto;border:8px solid #142b50;border-radius:2rem;background:#fff;overflow:hidden}
+.phone-top{display:flex;justify-content:space-between;padding:.3rem .8rem;background:#142b50;color:#fff;font-size:.85rem}
+.phone-screen{padding:.8rem;min-height:18rem}
+.phone-ringing{font-weight:800;text-align:center;margin:.2rem}
+.phone-caller{font-size:1.4rem;text-align:center;margin:.4rem 0 1rem}
+.phone-voicemail{font-style:italic;padding:.6rem;border-radius:.6rem;background:#f1f3f7}
+.phone-buttons{display:flex;gap:.6rem;justify-content:center}
+.phone-answer{background:#2f7a45;color:#fff;border-color:#2f7a45}
+.phone-decline{background:#b4544a;color:#fff;border-color:#b4544a}
+.video-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(8rem,1fr));gap:.4rem}
+.video-tile{margin:0;border-radius:.6rem;overflow:hidden;background:#1e2233;color:#fff}
+.video-tile figcaption{padding:.2rem .5rem;font-size:.9rem}
+.video-face{width:100%;height:6rem}
+.video-off{display:grid;place-items:center;height:6rem}
+.video-controls{display:flex;flex-wrap:wrap;gap:.4rem;margin:.6rem 0}
+.text-threads{list-style:none;padding:0;margin:0}
+.text-thread{display:flex;flex-direction:column;align-items:flex-start;width:100%;text-align:left;margin:.2rem 0}
+.text-thread span{font-size:.85rem;color:#4a5a73;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+.tone-face{width:9rem;height:auto}
+.tone-caption{font-style:italic}
+.advocacy-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(11rem,1fr));gap:.6rem}
+.advocacy-card{display:flex;flex-direction:column;gap:.3rem;padding:.6rem;border-radius:.8rem;background:#fff;border:2px solid #d6dce8}
+.advocacy-card.is-fav{border-color:#e0a434}
+.advocacy-pic{font-size:2rem}
+.advocacy-big{text-align:center;padding:2rem 1rem;border-radius:1rem;background:#fff0b8}
+.advocacy-big-pic{font-size:5rem}
+.advocacy-big-text{font-size:clamp(1.8rem,6vw,3rem);font-weight:800;margin:.4rem 0}
+.wallet-card{display:inline-flex;align-items:center;gap:.4rem;width:3.4in;height:2.1in;margin:.1in;padding:.2in;border:1px solid #142b50;border-radius:.15in;font-size:16pt;vertical-align:top}
+.talk-message{min-height:3rem;padding:.6rem .8rem;border-radius:.8rem;border:2px solid #142b50;font-size:1.3rem;font-weight:700;background:#fff}
+.talk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(6.2rem,1fr));gap:.4rem;margin:.6rem 0}
+.talk-cell{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.2rem;min-height:5.2rem;border-radius:.7rem;border:2px solid #9aa8bf;background:var(--cell,#fff);color:#142b50;font-weight:700}
+.talk-pic{font-size:1.7rem}
+.talk-legend{display:flex;flex-wrap:wrap;gap:.3rem;list-style:none;padding:0;margin:.4rem 0;font-size:.85rem}
+.talk-legend li{padding:.1rem .5rem;border-radius:.4rem;background:var(--cell);border:1px solid #9aa8bf}
+.ai-label{padding:.5rem .8rem;border-radius:.6rem;background:#e6ddff;font-weight:700}

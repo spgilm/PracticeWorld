@@ -1,0 +1,48 @@
+/**
+ * aac-boards.js — Talk board 2.0: a core board of about 60 common words, colored by word type
+ * (a modified Fitzgerald key), phrase sets for places, and boards you make yourself.
+ */
+const aacBoards=(()=>{
+  const types=Object.freeze({people:["People","#fff0b8"],action:["Actions","#d2f6d9"],describe:["Describing","#d3efff"],thing:["Things and places","#ffe2c6"],social:["Social","#ffdee4"],little:["Little words","#f1f3f7"]});
+  const w=(word,pic,type)=>Object.freeze({word,pic,type});
+  const core=Object.freeze([
+    w("I","🙋","people"),w("you","👉","people"),w("we","👥","people"),w("he","👨","people"),w("she","👩","people"),w("they","🧑‍🤝‍🧑","people"),
+    w("want","🤲","action"),w("need","❗","action"),w("go","🚶","action"),w("stop","🛑","action"),w("like","👍","action"),w("help","🆘","action"),
+    w("eat","🍽️","action"),w("drink","🥤","action"),w("play","🎲","action"),w("work","💼","action"),w("feel","💓","action"),w("have","🫴","action"),
+    w("see","👀","action"),w("make","🛠️","action"),w("get","✋","action"),w("put","📥","action"),w("open","📂","action"),w("turn","🔄","action"),
+    w("good","😊","describe"),w("bad","😞","describe"),w("big","🐘","describe"),w("little","🐭","describe"),w("hot","🔥","describe"),w("cold","🧊","describe"),
+    w("more","➕","describe"),w("all done","✅","describe"),w("different","🔀","describe"),w("same","🟰","describe"),w("tired","😴","describe"),w("hurt","🤕","describe"),
+    w("water","💧","thing"),w("food","🍞","thing"),w("bathroom","🚻","thing"),w("home","🏠","thing"),w("bus","🚌","thing"),w("phone","📱","thing"),
+    w("music","🎵","thing"),w("break","⏸️","thing"),w("money","💵","thing"),w("time","⏰","thing"),
+    w("yes","✔️","social"),w("no","✖️","social"),w("please","🙏","social"),w("thank you","💐","social"),w("hi","👋","social"),w("bye","🫡","social"),
+    w("sorry","😔","social"),w("wait","⌛","social"),
+    w("the","▫️","little"),w("a","▪️","little"),w("to","➡️","little"),w("in","📦","little"),w("on","🔛","little"),w("not","🚫","little"),w("and","➕","little"),w("is","🟢","little")
+  ]);
+  const p=(text,pic)=>Object.freeze({text,pic});
+  const phrases=Object.freeze({
+    cafe:{title:"Café",items:[p("A coffee, please.","☕"),p("Can I see the menu?","📋"),p("How much is it?","💵"),p("For here, please.","🪑"),p("To go, please.","🥡"),p("No ice, please.","🧊")]},
+    store:{title:"Store",items:[p("Where is the milk?","🥛"),p("Can you help me find this?","🔍"),p("I'd like a bag, please.","🛍️"),p("Card, please.","💳"),p("Can I have a receipt?","🧾"),p("Thank you!","💐")]},
+    bus:{title:"Bus",items:[p("Does this bus go downtown?","🚌"),p("Please tell me when we get to Main Street.","📍"),p("Is this seat free?","🪑"),p("Next stop, please.","🔔"),p("I'm lost.","🧭"),p("Thank you, driver.","👋")]},
+    work:{title:"Work",items:[p("Can you show me how?","👀"),p("I finished my task.","✅"),p("I need a break.","⏸️"),p("Please say that slower.","🐢"),p("What should I do next?","📋"),p("Good morning!","🌅")]},
+    doctor:{title:"Doctor",items:[p("It hurts here.","🤕"),p("I feel sick.","🤒"),p("I take this medicine.","💊"),p("Can you write it down?","✍️"),p("I'm nervous.","😟"),p("Please explain again.","🔁")]}
+  });
+  const KEY="practiceworld.aac-boards.v1";
+  /** Custom boards: up to 6 boards of up to 24 cells; each cell is a short phrase and an emoji or own photo slot. */
+  function clean(raw) {
+    if(!Array.isArray(raw)) return [];
+    return raw.slice(0,6).map(b=>({name:typeof b?.name==="string"?b.name.replace(/[<>]/g,"").slice(0,30).trim():"",cells:(Array.isArray(b?.cells)?b.cells:[]).slice(0,24)
+      .map(c=>({text:typeof c?.text==="string"?c.text.replace(/[<>]/g,"").slice(0,40).trim():"",pic:typeof c?.pic==="string"&&[...c.pic].length<=4?c.pic:"⭐"})).filter(c=>c.text)}))
+      .filter(b=>b.name&&b.cells.length);
+  }
+  const load=()=>{ try { return clean(JSON.parse(localStorage.getItem(KEY)||"null")); } catch { return []; } };
+  const save=boards=>{ try { localStorage.setItem(KEY,JSON.stringify(clean(boards))); } catch {} };
+  /** Joins a message bar's words into a sentence: first letter capital, a period at the end. */
+  function sentence(words) {
+    const t=words.join(" ").replace(/\s+/g," ").trim();
+    if(!t) return "";
+    const s=t.charAt(0).toUpperCase()+t.slice(1);
+    return /[.!?]$/.test(s)?s:s+".";
+  }
+  return {types,core,phrases,KEY,clean,load,save,sentence};
+})();
+if(typeof module==="object"&&module.exports) module.exports=aacBoards; else globalThis.aacBoards=aacBoards;

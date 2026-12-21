@@ -1639,6 +1639,84 @@ const jobCommunity=(()=>{
   read:end("Reading it at home worked."),
   call:end("Calling to ask is always okay.")});
 
+ // Phase 5: making plans and talking in a group of three.
+ groups.push(["plans","Plans and group talk","Inviting, saying yes or no kindly, canceling, and joining a group chat in person."]);
+ add("plan-invite","plans","Invite a friend","cafe",["Nia","Mei"],
+  "Plans · You want to see a movie Saturday.",{
+  start:q("You want to see a movie Saturday. Nia and Mei are at the café with you.",
+   ["Ask, “Want to see a movie Saturday?”","ask","Nia says, “Yes!” Mei says, “What movie?”"],
+   ["Hope they ask me","hope","Nobody brings it up."]),
+  ask:q("Mei asks, “What time?”",
+   ["Say “The 7:00 show. Does that work?”","time","Both say yes."],
+   ["Say “Whenever”","whenever","Nobody knows when to meet."]),
+  hope:q("The café is about to close.",
+   ["Ask them now","late","Nia says, “I'd love to!”"],
+   ["Go home","home","You plan to text them later."]),
+  time:end("Clear plans: what, when and who. See you Saturday."),
+  whenever:end("You pick 7:00 later in a text. Clear times help."),
+  late:end("It's never too late to ask."),
+  home:end("You text them later, and Nia says yes.")});
+ add("plan-yes-no","plans","Say yes or no kindly","park",["Andre","Kwame"],
+  "Plans · Andre invites you to a hike Sunday.",{
+  start:q("Andre asks, “Want to hike with Kwame and me Sunday?” You don't like long walks.",
+   ["Say “No thanks, but how about lunch after?”","no","Andre says, “Great idea!”"],
+   ["Say yes even though I don't want to","yes","Sunday comes and you feel tired and grumpy."]),
+  no:q("Kwame says, “We'll be done at noon.”",
+   ["Meet them at noon for lunch","lunch","You eat together."],
+   ["Say “Maybe next time”","maybe","Andre says, “Sure!”"]),
+  yes:q("You're on the trail and want to stop.",
+   ["Tell them I need a break","break","They rest with you."],
+   ["Keep going and say nothing","quiet","You feel worse."]),
+  lunch:end("Saying no to one thing and yes to another kept the friendship."),
+  maybe:end("A kind no is still kind."),
+  break:end("Speaking up helped. Next time, say what you'd like."),
+  quiet:end("Next time, say no kindly if you don't want to go.")});
+ add("plan-cancel","plans","Cancel and reschedule","home",["Nia","Lena"],
+  "Plans · Pizza with Nia and Lena at 6. You're sick.",{
+  start:q("You have pizza plans at 6, but you feel sick.",
+   ["Text them early: “Sorry, I'm sick. Can we do Friday?”","early","Nia: “Feel better! Friday works.”"],
+   ["Just don't go","ghost","Nia and Lena wait for you."]),
+  early:q("Lena says Friday doesn't work for her.",
+   ["Ask, “What about Saturday?”","sat","Lena says Saturday works."],
+   ["Say “Then go without me Friday”","without","They plan a new night with you later."]),
+  ghost:q("Nia texts, “Are you okay?”",
+   ["Say sorry and explain","sorry","Nia says, “Thanks for telling us. Feel better!”"],
+   ["Don't answer","none","Nia is worried."]),
+  sat:end("Rescheduled for Saturday. Telling people early is kind."),
+  without:end("It's okay. They'll save the next one for you."),
+  sorry:end("Saying sorry fixed it. Next time, tell them early."),
+  none:end("Next time, send a short text. Friends worry.")});
+ add("group-join","plans","Join a group conversation","centerhall",["Mei","Andre","Lena"],
+  "Group talk · Mei, Andre and Lena are talking about music.",{
+  start:q("Mei, Andre and Lena are talking about a concert. You want to join in.",
+   ["Wait for a pause, then say “Which concert?”","pause","Lena says, “The one in the park Friday!”"],
+   ["Start talking about my weekend","jump","They stop and look at you."]),
+  pause:q("Andre asks if you like that band.",
+   ["Say yes and name my favorite song","song","“Same!” Andre says."],
+   ["Say I don't know them, but I'd like to hear them","hear","Mei plays you a song."]),
+  jump:q("The conversation feels awkward.",
+   ["Say “Sorry, what were you talking about?”","sorry","Lena says, “A concert Friday!”"],
+   ["Walk away","walk","They go back to talking."]),
+  song:end("You joined at the right time and fit right in."),
+  hear:end("Being curious is a great way to join in."),
+  sorry:end("Asking what they're talking about is a good way to join."),
+  walk:end("Next time, wait for a pause and ask about what they're saying.")});
+ add("group-subject","plans","Change the subject in a group","cafe",["Kwame","Nia","Sam"],
+  "Group talk · Kwame has talked about cars for a long time.",{
+  start:q("Kwame has talked about cars for twenty minutes. Nia looks bored.",
+   ["Wait for a pause and ask Nia about her trip","trip","Nia smiles and tells everyone about her trip."],
+   ["Say “Cars are boring”","boring","Kwame looks hurt."]),
+  trip:q("Kwame jumps in: “Did you drive there?”",
+   ["Let Nia answer","let","Nia laughs and answers. Everyone is talking."],
+   ["Ask Sam a question too","sam","Sam joins in."]),
+  boring:q("It's quiet now.",
+   ["Say sorry and ask Kwame one more question","sorry","Kwame relaxes."],
+   ["Change the subject anyway","change","The group moves on, but Kwame is quiet."]),
+  let:end("Everyone got a turn. Nicely done."),
+  sam:end("Bringing in a quiet person is kind."),
+  sorry:end("Saying sorry helped. A kind question changes the subject better."),
+  change:end("Changing the subject kindly works better than calling a topic boring.")});
+
  const placeKinds=["street","park","bus","home","cafe","kitchen","store","checkout","warehouse","library","laundromat","garden","office","classroom","bank","clinic","hallway","mailroom","yard","pharmacy","salon","gym","postoffice","restaurant","theater","centerhall","leasing","idoffice","urgentcare"];
  const api={groups,stories,placeKinds,tracks};
  if(typeof module!=="undefined")module.exports=api;
