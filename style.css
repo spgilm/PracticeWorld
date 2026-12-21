@@ -2530,7 +2530,8 @@ footer .build-notes-switch,footer .front-door-link{margin:.4rem .4rem 0 0}
 .sticker-hint{font-size:.85rem}
 .sticker-confetti{position:absolute;inset:0;pointer-events:none;overflow:visible}
 .sticker-confetti span{position:absolute;left:calc(var(--i) * 7%);top:-6px;width:8px;height:12px;border-radius:2px;background:hsl(calc(var(--i) * 47) 80% 62%);animation:pw-confetti 1.4s ease-in calc(var(--i) * 40ms) both}
-@keyframes pw-rise{from{transform:translate(-50%,1.5rem);opacity:0}to{transform:translate(-50%,0);opacity:1}}
+@keyframes pw-rise{from{transform:translate(-50%,1.5rem)}to{transform:translate(-50%,0)}}
+.sticker-card button{background:#fff;color:#142b50;border:2px solid #142b50;min-height:44px}
 @keyframes pw-confetti{to{transform:translateY(-5rem) rotate(200deg);opacity:0}}
 @media (prefers-reduced-motion:reduce){.sticker-card,.sticker-confetti span{animation:none}.sticker-confetti{display:none}}
 .mini-game .game-status{font-weight:700;min-height:1.6em}
@@ -2585,3 +2586,42 @@ footer .build-notes-switch,footer .front-door-link{margin:.4rem .4rem 0 0}
 .album-photo:nth-child(even){transform:rotate(.7deg)}
 .album-photo figcaption{margin-top:.4rem;font-size:.92rem}
 @media print{.album-photo{transform:none;break-inside:avoid}}
+
+/* Who's playing? */
+.player-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(9rem,1fr));gap:.8rem;margin:.8rem 0}
+.player-card{display:flex;flex-direction:column;align-items:center;gap:.4rem;min-height:8rem;padding:.8rem;border-radius:1rem;border:3px solid #b6c6e2;background:#fff;color:#142b50;font-weight:700}
+.player-card.is-active{border-color:#0d7a6f;background:#e6f6f2}
+.player-picture{font-size:3rem;line-height:1}
+.player-pictures{display:flex;flex-wrap:wrap;gap:.4rem;border:0;padding:0}
+.player-pic{display:inline-flex;align-items:center;gap:.2rem;font-size:1.8rem;padding:.2rem .4rem;border-radius:.6rem;border:2px solid #d6dce8}
+.player-pic:has(input:checked){border-color:#0d7a6f;background:#e6f6f2}
+.player-chip-row{margin:.4rem 0}
+.player-chip{min-height:44px}
+
+/* Simple Home, goals and supporter view */
+.simple-actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(10rem,1fr));gap:1rem;margin:1rem 0}
+.simple-action{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.6rem;min-height:10rem;border-radius:1.4rem;font-size:1.6rem;font-weight:800;border:3px solid #142b50;background:#fff0b8;color:#142b50}
+.simple-action:nth-child(2){background:#d3efff}.simple-action:nth-child(3){background:#e6ddff}
+.simple-action .tool-icon{width:3.4rem;height:3.4rem}
+.simple-more{margin:.6rem 0}
+.goal-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(9rem,1fr));gap:.6rem}
+.goal-tile{display:flex;flex-direction:column;align-items:center;gap:.3rem;min-height:6.5rem;padding:.6rem;border-radius:.9rem;border:2px solid #b6c6e2;background:#fff;color:#142b50;font-weight:700;text-align:center}
+.goal-tile.is-on{border-color:#0d7a6f;background:#e6f6f2}
+.goal-pic{font-size:2rem;line-height:1;margin:0}
+.goal-card{padding:.8rem;margin:.6rem 0;border-radius:1rem;background:#f7f9ff;border:2px solid #d6dce8}
+.goal-card h4{margin:.2rem 0}
+.goal-links{display:flex;flex-wrap:wrap;gap:.4rem;margin:.4rem 0}
+.supporter-view table{border-collapse:collapse;margin:.6rem 0;font-size:.95rem}
+.supporter-view th,.supporter-view td{padding:.3rem .6rem;border-bottom:1px solid #d6dce8;text-align:left}
+.hold-open{min-height:4rem;min-width:12rem;font-size:1.1rem}
+body.pictures-first .role-scene{max-height:none;min-height:14rem}
+body.pictures-first .lesson-prompt,body.pictures-first .lesson-outcome{font-size:1.35rem;font-weight:700}
+.setup-choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:.8rem;margin:1rem 0}
+.setup-choice{display:flex;flex-direction:column;align-items:center;gap:.5rem;min-height:8rem;border-radius:1rem;border:3px solid #b6c6e2;background:#fff;color:#142b50;font-size:1.15rem;font-weight:700}
+.setup-pic{font-size:2.6rem;line-height:1}
+.try-today{margin:1rem 0;padding:.8rem 1rem;border-radius:1rem;background:#fff0b8;border:2px solid #dfc67c}
+.try-today-go{display:block;width:100%;min-height:3.4rem;font-size:1.15rem;font-weight:800;margin:.3rem 0}
+.try-today-tools{display:flex;flex-wrap:wrap;gap:.4rem}
+.setup-qr{width:min(16rem,70vw);margin:1rem 0}.setup-qr svg{width:100%;height:auto;display:block}
+.own-photo{display:block;width:min(20rem,100%);max-height:16rem;object-fit:contain;margin:0 auto .6rem;border-radius:1rem;border:3px solid #fff;box-shadow:0 .4rem 1rem -.6rem rgba(20,43,80,.5)}
+.photo-picker{display:flex;flex-wrap:wrap;gap:.4rem;justify-content:center;margin-top:.6rem}

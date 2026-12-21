@@ -14,15 +14,12 @@ function storyPlayer(page,story,opts={}) {
     const remembered=opts.recall?.(node,path);
     if(remembered) page.append(el("p",remembered,"chapter-recall"));
     if(last) page.append(el("p",last.feedback,"lesson-feedback"));
-    page.append(el("p",node.text,node.end?"lesson-outcome":"lesson-prompt"));
+    const shown=readingLevel.nodeText(node,readingLevel.current());
+    page.append(el("p",shown,node.end?"lesson-outcome":"lesson-prompt"));
     const audio=el("div",undefined,"day-actions");
-    audio.append(button("Read aloud",()=>practiceAudio.readText([remembered,last?.feedback,node.text].filter(Boolean).join(" "))),button("Stop reading",stopSpeech));
+    audio.append(button("Read aloud",()=>practiceAudio.readText([remembered,last?.feedback,shown].filter(Boolean).join(" "))),button("Stop reading",stopSpeech));
     page.append(audio);
-    if(!node.end) {
-      const choices=el("div",undefined,"lesson-choices");
-      node.choices.forEach((option,index)=>choices.append(button(option.label,()=>play([...path,E.select(story,state,index)]),"lesson-answer")));
-      page.append(choices);
-    }
+    if(!node.end) page.append(readingLevel.choiceButtons(node,index=>play([...path,E.select(story,state,index)])));
     const nav=el("div",undefined,"day-actions");
     if(path.length>1) nav.append(button("Go back one step",()=>play(path.slice(0,-1))));
     if(node.end) nav.append(button("Try it again",()=>play([E.begin(story)])));

@@ -38,6 +38,7 @@ function deepLinkKnown(){
 }
 /** Opens the screen a #go= link names. Returns true when it handled the link. */
 function openDeepLink(){
+  if(/^#setup=/.test(location.hash) && typeof openSharedSetup==="function"){ openSharedSetup(location.hash); return true; }
   if(!/^#go=/.test(location.hash)) return false;
   const target=deepLink.parse(location.hash,deepLinkKnown());
   // Clear the hash so Back and reload behave normally.

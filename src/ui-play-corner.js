@@ -9,7 +9,8 @@ const playCorner=(()=>{
     box.setAttribute("aria-labelledby","play-corner-title");
     const h=el("h3","Games and extras"); h.id="play-corner-title";
     const grid=el("div",undefined,"world-play-grid play-corner-grid");
-    for(const t of tiles) {
+    const ordered=globalThis.interestTags?interestTags.rank(tiles,interestTags.load()):tiles;
+    for(const t of ordered) {
       const b=worldTile(t.label,t.open,t.icon,t.tone);
       b.classList.add("play-corner-tile");
       b.dataset.tile=t.id;

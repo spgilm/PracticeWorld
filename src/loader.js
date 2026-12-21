@@ -6,7 +6,8 @@ const practiceLoader=(()=>{
  // Files kept out of index.html on purpose. tests/maintenance-structure.test.js reads this list.
  const lazy={
   dialogue:[...Array.from({length:8},(_,i)=>"src/dialogue-clips-"+i+".js"),...Array.from({length:4},(_,i)=>"src/dialogue-extra-"+i+".js")],
-  staffLanguage:["src/staff-lang-rules.js","src/staff-lang-courses-a.js","src/staff-lang-courses-b.js","src/staff-lang-tools.js"]
+  staffLanguage:["src/staff-lang-rules.js","src/staff-lang-courses-a.js","src/staff-lang-courses-b.js","src/staff-lang-tools.js"],
+  qr:["src/qrcode-vendor.js"]
  };
  const pending=new Map();
  const commit=()=>{ const c=globalThis.practiceBuild?.commit; return typeof c==="string"&&/^[0-9a-f]{7,40}$/.test(c)?c:null; };

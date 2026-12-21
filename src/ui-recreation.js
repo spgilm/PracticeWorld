@@ -83,7 +83,7 @@ function installPlayPreferences(){
   const extras=practiceSettings.list();
   if(extras.length){
    const fun=el("fieldset",undefined,"fun-extras");fun.append(el("legend","Fun and extras"));
-   for(const item of extras){
+   for(const item of extras.filter(x=>!(x.lockable&&practiceDisplay.isLocked()))){
     if(item.type==="toggle"){const row=el("label",item.label),box=el("input");box.type="checkbox";box.id="setting-"+item.id;box.checked=!!item.get();box.onchange=()=>item.set(box.checked);row.prepend(box);fun.append(row);}
     else if(item.type==="select"){const row=el("label",item.label,"vs-field"),box=el("select");box.id="setting-"+item.id;for(const [v,l] of item.options){const o=el("option",l);o.value=v;box.append(o);}box.value=item.get();box.onchange=()=>item.set(box.value);row.append(box);fun.append(row);}
     else if(item.type==="action"){const b=button(item.label,()=>{root.close();item.run();});b.dataset.setting=item.id;fun.append(b);}

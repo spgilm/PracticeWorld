@@ -23,7 +23,8 @@ function openSkillsPractice(storyId) {
   const isTrack=id=>tracks.some(track=>track[0]===id);
 
   function entries(items,key) {
-    for(const story of data.stories.filter(s=>s.group===key)) {
+    const inGroup=data.stories.filter(s=>s.group===key);
+    for(const story of (globalThis.interestTags?interestTags.rank(inGroup,interestTags.load()):inGroup)) {
       const entry=button(story.title,()=>play(story,[E.begin(story)]),"lesson-entry");
       entry.dataset.story=story.id;
       entry.prepend(sceneWithPeople(story.setting,"practice-thumbnail",story.cast));
@@ -101,17 +102,17 @@ function openSkillsPractice(storyId) {
     heading.tabIndex=-1;
     page.replaceChildren(heading,sceneWithPeople(story.setting,"role-scene",story.cast),el("p",story.card,"practice-card"));
     if(last) page.append(el("p",last.feedback,"lesson-feedback"));
-    page.append(el("p",node.text,node.end?"lesson-outcome":"lesson-prompt"));
+    const shown=globalThis.readingLevel?readingLevel.nodeText(node,readingLevel.current()):node.text;
+    page.append(el("p",shown,node.end?"lesson-outcome":"lesson-prompt"));
     const audio=el("div",undefined,"day-actions");
-    audio.append(button("Read aloud",()=>{ const prompt=page.querySelector(".lesson-prompt,.lesson-outcome"); if(last) practiceAudio.readText([last.feedback,node.text].join(" ")); else readWithHighlight(prompt,node.text); }),
+    audio.append(button("Read aloud",()=>{ const prompt=page.querySelector(".lesson-prompt,.lesson-outcome"); if(last) practiceAudio.readText([last.feedback,shown].join(" ")); else readWithHighlight(prompt,shown); }),
       button("Stop reading",stopSpeech));
     page.append(audio);
     if(!node.end) {
-      const choices=el("div",undefined,"lesson-choices");
-      node.choices.forEach((option,index)=>{
-        choices.append(button(option.label,()=>play(story,[...path,E.select(story,state,index)]),"lesson-answer"));
-      });
-      page.append(choices);
+      page.append(globalThis.readingLevel?readingLevel.choiceButtons(node,index=>play(story,[...path,E.select(story,state,index)])):(()=>{
+        const choices=el("div",undefined,"lesson-choices");
+        node.choices.forEach((option,index)=>choices.append(button(option.label,()=>play(story,[...path,E.select(story,state,index)]),"lesson-answer")));
+        return choices; })());
     } else {
       page.append(review(story,path));
       globalThis.practiceEvents?.emit("story-ended",{id:story.id,group:story.group});

@@ -1,0 +1,50 @@
+/** ui-interests.js — The interests picker and the "Try this today" card on Home. */
+function openInterests(){
+  const dialog=dayWorkspace.open("My interests");
+  dialog.classList.add("interests");
+  dialog.append(el("p","Pick the things you like. Stories, games and suggestions that fit move to the top.","vs-note"));
+  const grid=el("div",undefined,"goal-grid");
+  const draw=()=>{ const chosen=interestTags.load(); grid.replaceChildren(...interestTags.list.map(i=>{ const on=chosen.includes(i.id);
+    const b=button("",()=>{ interestTags.save(on?chosen.filter(x=>x!==i.id):[...chosen,i.id]); draw(); grid.querySelector('[data-interest="'+i.id+'"]')?.focus(); },"goal-tile"+(on?" is-on":""));
+    b.dataset.interest=i.id; b.setAttribute("aria-pressed",String(on)); b.append(el("span",i.pic,"goal-pic"),el("span",i.label)); return b; })); };
+  draw(); dialog.append(grid);
+}
+practiceSettings.register({id:"interests",label:"My interests",type:"action",run:openInterests});
+
+/** Everything "Try this today" can suggest, in priority order. */
+function suggestionCandidates(){
+  const log=(()=>{ try { return activityLog.load(); } catch { return []; } })();
+  const tried=(type,id)=>log.some(e=>e.type===type&&e.id===id);
+  const out=[];
+  const next=dayWorkspace.now?.();
+  if(next&&next.label) out.push({id:"day:"+next.id,label:next.label+" (next on My day)",open:()=>dayWorkspace.openSteps(next.id),tried:false});
+  const ev=townEvents.eventFor(new Date());
+  out.push({id:ev.id,label:"This week: the "+ev.title.toLowerCase(),open:()=>openTownEvent(ev.id),tried:tried("event-joined",ev.id)});
+  const games={memory:openMemoryGame,find:openFindGame,route:openRouteGame,sort:openSortGame,lemonade:openLemonadeStand};
+  for(const [id,open] of Object.entries(games)) out.push({id,label:"Play "+(playCorner.tiles.find(t=>t.id===id)?.label||id),open:()=>open(),tried:tried("game-tried",id)});
+  for(const [id,label] of dayKit.catalog) out.push({id,label,open:()=>launchPractice(id),tried:tried("place-visited",id)});
+  for(const s of jobCommunity.stories) out.push({id:s.id,label:"Practice: "+s.title,open:()=>openSkillsPractice(s.id),tried:tried("story-ended",s.id)});
+  return out;
+}
+function suggestionCard(){
+  const S=todaySuggestion, key=activityLog.dayKey(new Date());
+  let state=S.cleanState(null,key);
+  try { state=S.cleanState(JSON.parse(localStorage.getItem(S.KEY)||"null"),key); } catch {}
+  if(state.hidden) return null;
+  const save=()=>{ try { localStorage.setItem(S.KEY,JSON.stringify(state)); } catch {} };
+  const box=el("section",undefined,"try-today");
+  box.dataset.catalog="try-today";
+  box.setAttribute("aria-label","Try this today");
+  const draw=()=>{
+    const pick=S.pick(suggestionCandidates(),key,{dismissed:state.dismissed,interests:interestTags.load()});
+    if(!pick){ box.remove(); return; }
+    const go=button(pick.label,()=>pick.open(),"try-today-go");
+    const other=button("Something else",()=>{ state.dismissed.push(pick.id); save(); draw(); box.querySelector(".try-today-go")?.focus(); });
+    const later=button("Not now",()=>{ state.hidden=true; save(); box.remove(); announce("Okay. No suggestion today."); });
+    for(const b of [go,other,later]) b.dataset.secondaryScan="true";
+    box.replaceChildren(el("p","Try this today","event-kicker"),go,el("div",undefined,"try-today-tools"));
+    box.querySelector(".try-today-tools").append(other,later);
+  };
+  draw();
+  return box;
+}

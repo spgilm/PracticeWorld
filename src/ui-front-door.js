@@ -27,6 +27,9 @@ function openFrontDoor(){
   function choose(id){
     remember(id);
     dialog.close();
+    // A player's first visit continues with the three setup questions (skippable).
+    let asked=false; try { asked=!!localStorage.getItem("practiceworld.setup-wizard.v1"); } catch {}
+    if(id==="player"&&!asked&&typeof openSetupWizard==="function"){ goToPage("home"); openSetupWizard(); return; }
     const page=frontDoor.landingFor(id);
     if(page==="staff") goToPage("staff");
     else goToPage("home");
