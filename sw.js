@@ -72,7 +72,9 @@ self.addEventListener("message", event => {
 
 self.addEventListener("fetch", event => {
   const request = event.request;
-  if (request.method !== "GET" || new URL(request.url).origin !== self.location.origin) return;
+  const url = new URL(request.url);
+  // The tour video streams in parts, which can't be saved here.
+  if (request.method !== "GET" || url.origin !== self.location.origin || /\.mp4$/.test(url.pathname)) return;
   event.respondWith(fetch(request).then(response => {
     if (response.ok) { const copy = response.clone(); event.waitUntil(caches.open(CORE).then(cache => cache.put(request, copy))); }
     return response;

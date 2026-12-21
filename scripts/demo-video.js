@@ -1,0 +1,98 @@
+"use strict";
+/**
+ * Films the tour video for the case study page (roadmap item 93). Runs in GitHub Actions against the built site on port 8000.
+ * The app plays inside a frame with a caption band under it, so captions never cover the app. Chrome's screencast gives the
+ * pictures and FFmpeg joins them. Output: media/video/tour.mp4 and tour.jpg (its still picture).
+ */
+const fs = require("node:fs"), os = require("node:os"), path = require("node:path"), { execFileSync } = require("node:child_process");
+const { chromium } = require("@playwright/test");
+const scenes = require("./demo-scenes.js");
+const base = "http://127.0.0.1:8000/", out = path.resolve(__dirname, "../media/video"), WIDTH = 1280, HEIGHT = 720, BAND = 92;
+const wait = ms => new Promise(done => setTimeout(done, ms));
+
+const shell = `<!doctype html><meta charset="utf-8"><title>Tour</title><style>
+@font-face{font-family:A;src:url(src/fonts/atkinson-hyperlegible-latin-700-normal.woff2);font-weight:700}
+html,body{margin:0;height:100%;overflow:hidden;background:#142b50}
+iframe{display:block;border:0;width:${WIDTH}px;height:${HEIGHT - BAND}px;background:#fff}
+#band{height:${BAND}px;display:grid;place-items:center;padding:0 70px;box-sizing:border-box;color:#fff;font:700 25px/1.25 A,system-ui,sans-serif;text-align:center;text-wrap:balance}
+#dot{position:fixed;left:0;top:0;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:#ffb477cc;border:3px solid #142b50;box-sizing:border-box;transform:translate(640px,420px);transition:transform .7s cubic-bezier(.4,0,.2,1)}
+#dot.press{background:#fff}
+</style><iframe id="app" src="./"></iframe><div id="band"></div><div id="dot"></div>`;
+
+(async () => {
+  fs.mkdirSync(out, { recursive: true });
+  const frames = fs.mkdtempSync(path.join(os.tmpdir(), "pw-tour-"));
+  const browser = await chromium.launch();
+  const context = await browser.newContext({ viewport: { width: WIDTH, height: HEIGHT } });
+  const page = await context.newPage();
+  page.on("pageerror", e => console.log("page error: " + e.message));
+  await context.route("**/tour-shell.html", route => route.fulfill({ contentType: "text/html", body: shell }));
+  await page.goto(base);
+  await page.evaluate(() => { localStorage.setItem("practiceworld.role.v1", "player"); demoMode.start(localStorage); });
+  await page.goto(base + "tour-shell.html");
+  const app = () => page.frames().find(f => f !== page.mainFrame());
+  await app().locator("#home").waitFor();
+  const style = () => app().addStyleTag({ content: ".demo-banner{display:none!important}" });
+  await style();
+
+  const say = text => page.evaluate(t => { document.getElementById("band").textContent = t; }, text);
+  /** Moves the dot to a control and presses it. */
+  async function press(target, settle = 900) {
+    const node = typeof target === "string" ? app().locator(target).first() : target;
+    await node.scrollIntoViewIfNeeded();
+    const box = await node.boundingBox();
+    if (box) await page.evaluate(([x, y]) => { document.getElementById("dot").style.transform = "translate(" + x + "px," + y + "px)"; }, [box.x + box.width / 2, box.y + box.height / 2]);
+    await wait(850);
+    await page.evaluate(() => { const d = document.getElementById("dot"); d.classList.add("press"); setTimeout(() => d.classList.remove("press"), 220); });
+    await node.click();
+    await wait(settle);
+  }
+  const run = (fn, arg) => app().evaluate(fn, arg);
+  const close = () => run(() => document.querySelectorAll("dialog[open]").forEach(d => d.close()));
+  const scroll = (y, ms = 1200) => run(([top]) => { const d = [...document.querySelectorAll("dialog[open]")].pop() || document.scrollingElement; d.scrollTo({ top, behavior: "smooth" }); }, [y]).then(() => wait(ms));
+
+  const act = {
+    home: async () => { await wait(1500); await scroll(260); await scroll(0, 700); },
+    day: async () => { await run(() => dayWorkspace.openMyDay()); await wait(1800); await scroll(320); },
+    steps: async () => { await run(() => { scrollTo(0, 0); dayWorkspace.openSteps("stock-shelves"); }); await wait(1300); const next = app().getByRole("button", { name: /^(Next|Done, next|Next step)/ }).first(); if (await next.count()) await press(next); },
+    story: async () => { await run(() => openSkillsPractice("skill-first-day")); await wait(1500); const pick = app().locator("dialog[open] .lesson-answer, dialog[open] .choices button, dialog[open] .story-choice").first(); if (await pick.count()) await press(pick, 1800); },
+    town: async () => { await close(); await run(() => openMainStreet()); await wait(1800); await scroll(260); },
+    cafe: async () => { await close(); await run(() => openCafePlay()); await wait(900); for (const n of [0, 2, 3]) await press(app().locator(".cafe-ingredient").nth(n), 350); },
+    talk: async () => { await run(() => openTalkBoard()); await wait(900); for (const word of ["I", "want", "water"]) await press(app().locator(".talk-cell").filter({ has: app().locator("span:last-child", { hasText: new RegExp("^" + word + "$") }) }).first(), 250); },
+    access: async () => { await close(); await run(() => { document.getElementById("home").click(); practiceDisplay.setTheme("contrast"); practiceScanner.mode.set("step"); practiceScanner.apply(); }); await wait(900); for (let i = 0; i < 6; i++) { await run(() => practiceScanner.step()); await wait(750); } },
+    academy: async () => { await run(() => { practiceScanner.mode.set("off"); practiceScanner.apply(); practiceDisplay.setTheme("standard"); return openStaffAcademy(); }); await wait(1800); await scroll(380); },
+    states: async () => { await scroll(0, 500); await app().locator("#academy-state-find").pressSequentially("Ohio", { delay: 90 }); await wait(500); await run(() => openStaffAcademy("reporting")).catch(() => {}); await wait(900); const rules = app().locator(".academy-state-rules").last(); if (await rules.count()) await rules.evaluate(n => n.scrollIntoView({ behavior: "smooth", block: "center" })); await wait(1500); },
+    language: async () => { await close(); await run(() => { practiceLanguage.set("es"); return openStaffAcademy(); }); await wait(1500); await scroll(300); },
+    end: async () => { await close(); await run(() => { practiceLanguage.set("en"); document.getElementById("home").click(); scrollTo(0, 0); }); await wait(1200); }
+  };
+
+  const client = await context.newCDPSession(page), shots = [];
+  client.on("Page.screencastFrame", ({ data, metadata, sessionId }) => {
+    client.send("Page.screencastFrameAck", { sessionId }).catch(() => {});
+    const file = path.join(frames, String(shots.length).padStart(5, "0") + ".jpg");
+    fs.writeFileSync(file, Buffer.from(data, "base64"));
+    shots.push([file, metadata.timestamp]);
+  });
+  await client.send("Page.startScreencast", { format: "jpeg", quality: 92, maxWidth: WIDTH, maxHeight: HEIGHT, everyNthFrame: 1 });
+  for (const [id, text] of scenes) {
+    const from = Date.now(), read = Math.max(4200, text.split(/\s+/).length * 330 + 1600);
+    await say(text);
+    try { await act[id](); console.log("scene " + id + ": " + (Date.now() - from) + " ms"); } catch (error) { console.log("::error::scene " + id + ": " + error.message.split("\n")[0]); process.exitCode = 1; }
+    await wait(Math.max(0, read - (Date.now() - from)));
+    if (process.env.STILLS) await page.screenshot({ path: path.join(process.env.STILLS, id + ".jpg"), type: "jpeg", quality: 70 });
+  }
+  const end = Date.now() / 1000;
+  await client.send("Page.stopScreencast");
+  await browser.close();
+
+  // Each picture stays on screen until the next one arrived.
+  const lines = shots.flatMap(([file, at], i) => ["file '" + file + "'", "duration " + Math.max(0.001, (shots[i + 1] ? shots[i + 1][1] : end) - at).toFixed(4)]);
+  const list = path.join(frames, "list.txt");
+  fs.writeFileSync(list, lines.join("\n") + "\nfile '" + shots.at(-1)[0] + "'\n");
+  const ff = (...args) => execFileSync("ffmpeg", ["-nostdin", "-loglevel", "error", "-y", ...args], { stdio: "inherit" });
+  const input = ["-f", "concat", "-safe", "0", "-i", list, "-vf", "fps=25,format=yuv420p"];
+  ff(...input, "-c:v", "libx264", "-preset", "slow", "-crf", "27", "-movflags", "+faststart", path.join(out, "tour.mp4"));
+  ff("-ss", "2", "-i", path.join(out, "tour.mp4"), "-frames:v", "1", "-q:v", "5", path.join(out, "tour.jpg"));
+  const seconds = execFileSync("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", path.join(out, "tour.mp4")]).toString().trim();
+  console.log("tour.mp4: " + (fs.statSync(path.join(out, "tour.mp4")).size / 1e6).toFixed(2) + " MB, " + seconds + " s, " + shots.length + " pictures");
+})().catch(error => { console.error(error); process.exit(1); });

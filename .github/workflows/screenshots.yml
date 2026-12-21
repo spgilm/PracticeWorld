@@ -14,8 +14,9 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: screenshots
-  cancel-in-progress: true
+  group: screenshots-${{ github.event_name }}
+  # A cancelled check could hold back the Render deploy, so a newer run waits instead.
+  cancel-in-progress: false
 jobs:
   screens:
     runs-on: ubuntu-24.04
