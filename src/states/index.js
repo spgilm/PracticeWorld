@@ -40,7 +40,24 @@ const stateRules=(()=>{
   {code:"WI",name:"Wisconsin",region:"Midwest",checked:"2026-12-21"},
   {code:"MN",name:"Minnesota",region:"Midwest",checked:"2026-12-21"},
   {code:"IA",name:"Iowa",region:"Midwest",checked:"2026-12-21"},
-  {code:"MO",name:"Missouri",region:"Midwest",checked:"2026-12-21"}
+  {code:"MO",name:"Missouri",region:"Midwest",checked:"2026-12-21"},
+  {code:"ND",name:"North Dakota",region:"Midwest",checked:"2026-12-21"},
+  {code:"SD",name:"South Dakota",region:"Midwest",checked:"2026-12-21"},
+  {code:"NE",name:"Nebraska",region:"Midwest",checked:"2026-12-21"},
+  {code:"KS",name:"Kansas",region:"Midwest",checked:"2026-12-21"},
+  {code:"MT",name:"Montana",region:"West",checked:"2026-12-21"},
+  {code:"WY",name:"Wyoming",region:"West",checked:"2026-12-21"},
+  {code:"CO",name:"Colorado",region:"West",checked:"2026-12-21"},
+  {code:"UT",name:"Utah",region:"West",checked:"2026-12-21"},
+  {code:"ID",name:"Idaho",region:"West",checked:"2026-12-21"},
+  {code:"NM",name:"New Mexico",region:"West",checked:"2026-12-21"},
+  {code:"AZ",name:"Arizona",region:"West",checked:"2026-12-21"},
+  {code:"NV",name:"Nevada",region:"West",checked:"2026-12-21"},
+  {code:"CA",name:"California",region:"West",checked:"2026-12-21"},
+  {code:"OR",name:"Oregon",region:"West",checked:"2026-12-21"},
+  {code:"WA",name:"Washington",region:"West",checked:"2026-12-21"},
+  {code:"AK",name:"Alaska",region:"West",checked:"2026-12-21"},
+  {code:"HI",name:"Hawaii",region:"West",checked:"2026-12-21"}
  ];
  const loaded={}, refs={};
  /** Called by each state file. */

@@ -63,7 +63,32 @@ test("each state's reporting rules name the right agencies and numbers",()=>{
     AR:["1-800-482-8049","1-800-482-5964","911"],
     LA:["1-800-898-4910","1-833-577-6532","1-855-452-5437","24 hours","911"],
     TX:["1-800-647-7418","1 hour","1-800-458-9858","1-800-252-5400","911"],
-    OK:["1-800-522-3511","immediately","911"]
+    OK:["1-800-522-3511","immediately","911"],
+    OH:["county board","1-855-644-6277","under 21","911"],
+    MI:["1-855-444-3911","immediately","72 hours","911"],
+    IN:["1-800-992-6978","1-800-800-5556","911"],
+    IL:["1-800-368-1463","4 hours","1-866-800-1409","1-800-252-2873","911"],
+    WI:["county","tribe","911"],
+    MN:["1-844-880-1574","immediately","911"],
+    IA:["1-800-362-2178","235B.3","911"],
+    MO:["1-800-392-0210","1-800-392-3738","immediately","911"],
+    ND:["1-855-462-5465","1-833-958-3500","protection and advocacy","911"],
+    SD:["1-833-663-9673","1-877-244-0864","911"],
+    NE:["1-800-652-1999","911"],
+    KS:["1-800-922-5330","immediately","911"],
+    MT:["1-844-277-9300","1-866-820-5437","911"],
+    WY:["1-800-457-3659","law enforcement","911"],
+    CO:["county","1-844-264-5437","911"],
+    UT:["1-800-371-7897","1-855-323-3237","911"],
+    ID:["aging.idaho.gov/apsreport","1-855-552-5437","911"],
+    NM:["1-800-445-6242","immediately","1-866-654-3219","911"],
+    AZ:["1-877-767-2385","1-888-767-2445","immediately","911"],
+    NV:["702-486-6930","1-888-729-0571","911"],
+    CA:["1-833-401-0832","zip code","county","911"],
+    OR:["1-855-503-7233","immediately","911"],
+    WA:["1-866-363-4276","immediately","911"],
+    AK:["907-269-3666","1-800-478-4444","911"],
+    HI:["808-832-5115","808-832-5300","1-888-380-3088","911"]
   };
   for(const [key,list] of Object.entries(facts)){
     const text=states[key].rules.abuse.join(" ");
@@ -101,7 +126,9 @@ test("the state index matches the state files, and every state passes the rule c
     }
     for(const [,href] of Object.values(states[s.code].refs)) assert.match(href,/^https:\/\//);
   }
-  assert.equal(index.TOTAL,51);
+  // All 50 states and DC, in the four Census regions.
+  assert.equal(index.TOTAL,51); assert.equal(index.list.length,index.TOTAL);
+  assert.deepEqual(index.grouped().map(([region,states])=>[region,states.length]),[["Northeast",9],["Midwest",12],["South",17],["West",13]]);
   assert.deepEqual(index.grouped("york").map(([r,l])=>[r,l.map(s=>s.code)]),[["Northeast",["NY"]]]);
 });
 

@@ -5,7 +5,7 @@ Open [PracticeWorld](https://practiceworld.onrender.com/), then choose **Staff â
 ## Learn or practice
 
 1. Choose the staff language. English, Spanish, Brazilian Portuguese and Haitian Creole are available. Translations await native-speaker review. The player area stays in English.
-2. Choose the state whose rules apply. Check the dates and official sources on relevant courses. If your state is absent, do not assume another state's rules apply.
+2. Choose the state whose rules apply. Check the dates and official sources on relevant courses. Where a time limit or a phone number could not be confirmed, the page says so. Ask your agency.
 3. Search for a topic, such as [sensory needs](https://practiceworld.onrender.com/#go=course:sensory), [supported decisions](https://practiceworld.onrender.com/#go=course:decisions) or [visit records](https://practiceworld.onrender.com/#go=course:evv).
 4. **Learn** shows the key points. **Practice** lets you choose what to do, see consequences and go back. Choose **Skip animation** or answer immediately. Reduced motion removes the animated opening.
 5. **Check** gives feedback. Answer all questions correctly to mark the course complete in this browser. You may try again.

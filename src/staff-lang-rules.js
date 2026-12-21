@@ -1,4 +1,4 @@
-/** Staff language: rule lines shared by several states, region names and state names not yet split out.
+/** Staff language: rule lines shared by several states, region names.
  * Each state's own rows live in src/states/<code>-lang.js. Rows are "English|Español|Português|Kreyòl ayisyen". Machine-assisted; needs native-speaker review. */
 (globalThis.staffLanguageRows ||= []).push(...String.raw`
 In an emergency, call 911 first.|En una emergencia, llame primero al 911.|Em uma emergência, ligue primeiro para o 911.|Nan yon ijans, rele 911 an premye.
@@ -12,4 +12,5 @@ A registered nurse must train you and check that you can do it safely before you
 Keep your county’s number, including the one for nights and weekends, where every shift can find it.|Tenga el número de su condado, incluido el de noches y fines de semana, donde todos los turnos puedan encontrarlo.|Deixe o número do seu condado, incluindo o de noites e fins de semana, onde todos os turnos possam encontrá-lo.|Mete nimewo konte ou a, ansanm ak sa pou lannuit ak wikenn, kote tout ekip travay yo ka jwenn li.
 We could not confirm one statewide medication certificate for disability staff.|No pudimos confirmar un único certificado estatal de medicamentos para el personal de discapacidad.|Não conseguimos confirmar um único certificado estadual de medicação para a equipe da área de deficiência.|Nou pa t ka konfime yon sèl sètifika medikaman pou tout eta a pou anplwaye andikap yo.
 Give medication only if your agency has trained you for it and authorized you.|Dé medicamentos solo si su agencia lo capacitó para ello y lo autorizó.|Só dê medicamentos se a sua agência treinou você para isso e autorizou você.|Bay medikaman sèlman si ajans ou a te fòme ou pou sa epi otorize ou.
+We could not confirm an exact time limit. Report right away and follow your agency’s policy.|No pudimos confirmar un plazo exacto. Informe de inmediato y siga la política de su agencia.|Não conseguimos confirmar um prazo exato. Relate imediatamente e siga a política da sua agência.|Nou pa t ka konfime yon limit tan egzak. Fè rapò a touswit epi swiv politik ajans ou a.
 `.trim().split("\n"));

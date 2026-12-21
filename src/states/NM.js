@@ -1,0 +1,24 @@
+/** New Mexico: reporting, incident and medication rules for direct support staff.
+ * Plain-language summary of official sources (listed in refs). Training practice only, not legal advice. */
+(typeof stateRules!=="undefined"?stateRules:require("./index.js")).register({code:"NM",name:"New Mexico",checked:"2026-12-21",
+ refs:{
+  nmRule:["N.M. Admin. Code 8.370.10.8 · Reporting for community providers","https://www.law.cornell.edu/regulations/new-mexico/N-M-Admin-Code-SS-8.370.10.8"],
+  nmHCA:["New Mexico Health Care Authority · Report abuse, neglect and exploitation","https://www.hca.nm.gov/"],
+  nmAPS:["New Mexico Aging Services · Adult Protective Services","https://www.aging.nm.gov/adult-protective-services/"]
+ },
+ rules:{
+  abuse:[
+   "In waiver services, staff and volunteers immediately call the Division of Health Improvement hotline at 1-800-445-6242 about abuse, neglect, exploitation, suspicious injuries or any death (NMAC 8.370.10.8).",
+   "Other adults: call Adult Protective Services at 1-866-654-3219.",
+   "We could not confirm the child abuse hotline number on a state page. Call local law enforcement, or ask your agency for the number.",
+   "In an emergency, call 911 first."],
+  incidents:[
+   "After the call, the written report form is due within 24 hours. The guardian or parent is also told within 24 hours, unless they are suspected.",
+   "An incident report never replaces an abuse report."],
+  medication:[
+   "We could not confirm one statewide medication certificate for disability staff.",
+   "Give medication only if your agency has trained you for it and authorized you.",
+   "Follow your agency’s medication policy and its nurse’s instructions."]
+ },
+ sources:{abuse:["nmRule","nmHCA","nmAPS"],incidents:["nmRule"],medication:["nmRule"]}
+});

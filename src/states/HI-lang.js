@@ -1,0 +1,8 @@
+/** Hawaii rules in Spanish, Portuguese and Haitian Creole. Rows are "English|Español|Português|Kreyòl ayisyen".
+ * Machine-assisted; needs native-speaker review. Rows shared by several states live in src/staff-lang-rules.js. */
+(globalThis.staffLanguageRows ||= []).push(...String.raw`
+Hawaii|Hawái|Havaí|Awayi
+Vulnerable adults: call Adult Protective Services at 808-832-5115.|Adultos vulnerables: llame a Adult Protective Services al 808-832-5115.|Adultos vulneráveis: ligue para o Adult Protective Services no 808-832-5115.|Granmoun ki vilnerab: rele Adult Protective Services nan 808-832-5115.
+Children: call 808-832-5300 on Oahu, or 1-888-380-3088 from the other islands, 24 hours a day, 7 days a week.|Niños: llame al 808-832-5300 en Oahu, o al 1-888-380-3088 desde las otras islas, las 24 horas del día, los 7 días de la semana.|Crianças: ligue para 808-832-5300 em Oahu, ou 1-888-380-3088 das outras ilhas, 24 horas por dia, 7 dias por semana.|Timoun: rele 808-832-5300 nan Oahu, oswa 1-888-380-3088 nan lòt zile yo, 24 èdtan pa jou, 7 jou pa semèn.
+Only a registered nurse can hand a nursing task, such as giving medication, to staff without a license, and the nurse must supervise it (§ 16-89-100).|Solo una enfermera registrada puede pasar una tarea de enfermería, como dar medicamentos, a personal sin licencia, y la enfermera debe supervisarla (§ 16-89-100).|Só uma enfermeira registrada pode passar uma tarefa de enfermagem, como dar medicamentos, a pessoal sem licença, e a enfermeira deve supervisioná-la (§ 16-89-100).|Se sèlman yon enfimyè ki anrejistre ki ka bay anplwaye ki pa gen lisans yon travay enfimyè, tankou bay medikaman, epi enfimyè a dwe sipèvize l (§ 16-89-100).
+`.trim().split("\n"));

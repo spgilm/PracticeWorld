@@ -1,0 +1,26 @@
+/** North Dakota: reporting, incident and medication rules for direct support staff.
+ * Plain-language summary of official sources (listed in refs). Training practice only, not legal advice. */
+(typeof stateRules!=="undefined"?stateRules:require("./index.js")).register({code:"ND",name:"North Dakota",checked:"2026-12-21",
+ refs:{
+  ndAdult:["North Dakota HHS · Report abuse of a vulnerable adult","https://www.hhs.nd.gov/adults-and-aging/reporting"],
+  ndKids:["North Dakota HHS · Child protection","https://www.hhs.nd.gov/cfs/cps"],
+  ndLaw:["N.D.C.C. ch. 25-01.3 · Protection and advocacy (PDF)","https://ndlegis.gov/cencode/t25c01-3.pdf"],
+  ndRule:["N.D.A.C. ch. 75-04-01 · Licensing of developmental disabilities programs (PDF)","https://ndlegis.gov/information/acdata/pdf/75-04-01.pdf"]
+ },
+ rules:{
+  abuse:[
+   "Vulnerable adults: call 1-855-462-5465 and press 2, weekdays from 8 a.m. to 5 p.m. Central time. After hours, leave a message with your phone number.",
+   "Professionals who suspect abuse, neglect or exploitation of a person with a developmental disability must also report it to the state’s protection and advocacy project (N.D.C.C. ch. 25-01.3).",
+   "Children: call the reporting line at 1-833-958-3500, weekdays from 8 a.m. to 5 p.m. Central time.",
+   "In an emergency, call 911 first."],
+  incidents:[
+   "An injury that needs medical care is reported inside the agency immediately. An injury that threatens life, or needs a long hospital stay, also goes to the state immediately (N.D.A.C. ch. 75-04-01).",
+   "Ask your agency who files the report and by when.",
+   "An incident report never replaces an abuse report."],
+  medication:[
+   "We could not confirm one statewide medication certificate for disability staff.",
+   "Give medication only if your agency has trained you for it and authorized you.",
+   "Follow your agency’s medication policy and its nurse’s instructions."]
+ },
+ sources:{abuse:["ndAdult","ndLaw","ndKids"],incidents:["ndRule"],medication:["ndRule"]}
+});
