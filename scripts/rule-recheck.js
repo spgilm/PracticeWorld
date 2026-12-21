@@ -92,7 +92,7 @@ function matches(html, base, pattern) {
     try { found.set(new URL(href.replace(/&amp;/g, "&"), base).href, text.slice(0, 120)); } catch { /* not a usable address */ }
   }
   const text = plain(html), lines = [];
-  for (const m of text.matchAll(new RegExp(pattern, "gi"))) { if (lines.length === 8) break; if (!lines.length || m.index > lines.at(-1).at + 150) lines.push({ at: m.index, text: text.slice(Math.max(0, m.index - 120), m.index + 220) }); }
+  for (const m of text.matchAll(new RegExp(pattern, "gi"))) { if (lines.length === 6) break; if (!lines.length || m.index > lines.at(-1).at + 150) lines.push({ at: m.index, text: text.slice(Math.max(0, m.index - 110), m.index + 200) }); }
   return { links: [...found].slice(0, 40), lines: lines.map(l => l.text) };
 }
 /** Text of a PDF, when pdftotext is installed (the workflow installs it for look-ups). */
