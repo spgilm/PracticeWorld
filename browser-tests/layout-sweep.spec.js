@@ -9,10 +9,18 @@ const spills=()=>{
   for(const b of root.querySelectorAll("button")){
     const box=b.getBoundingClientRect();
     if(!box.width||!box.height||getComputedStyle(b).visibility==="hidden") continue;
-    const range=document.createRange(); range.selectNodeContents(b);
-    const inner=range.getBoundingClientRect();
-    if(!inner.width) continue;
-    const over=Math.max(box.left-inner.left,inner.right-box.right);
+    // Text that is shortened on purpose with "…" is measured by its own box, not by the hidden part.
+    const shortened=[...b.querySelectorAll("*")].filter(e=>{ const s=getComputedStyle(e); return s.textOverflow==="ellipsis"&&s.overflowX!=="visible"; });
+    const rects=shortened.map(e=>e.getBoundingClientRect());
+    const walk=document.createTreeWalker(b,NodeFilter.SHOW_TEXT|NodeFilter.SHOW_ELEMENT);
+    for(let n=walk.nextNode();n;n=walk.nextNode()){
+      if(shortened.some(e=>e.contains(n))) continue;
+      if(n.nodeType===1){ if(/^(img|svg)$/i.test(n.nodeName)) rects.push(n.getBoundingClientRect()); continue; }
+      const range=document.createRange(); range.selectNodeContents(n); rects.push(range.getBoundingClientRect());
+    }
+    const shown=rects.filter(r=>r.width);
+    if(!shown.length) continue;
+    const over=Math.max(...shown.map(r=>Math.max(box.left-r.left,r.right-box.right)));
     if(over>3) out.push((b.getAttribute("aria-label")||b.textContent).trim().replace(/\s+/g," ").slice(0,40)+" (+"+Math.round(over)+"px)");
   }
   return out;

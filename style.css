@@ -2524,6 +2524,11 @@ footer .footer-links>a,footer .footer-links>button{flex:0 0 auto;width:auto;disp
 footer .footer-links>a:hover,footer .footer-links>button:hover{border-color:#0d7a6f}
 footer .footer-links>.build-notes-switch[aria-pressed="true"]{background:#0d7a6f;border-color:#0d7a6f;color:#fff}
 footer .build-note{margin:.9rem auto 0}
+/* Narrow phones: three equal columns, so the buttons always share one row and match in size. */
+@media (max-width:480px){
+  footer .footer-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+  footer .footer-links>a,footer .footer-links>button{white-space:normal;text-align:center;padding:.4rem .5rem;border-radius:1rem;overflow-wrap:normal}
+}
 
 /* Play corner, stickers and mini-games */
 .play-corner{margin:1rem 0}
