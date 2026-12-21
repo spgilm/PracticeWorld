@@ -569,13 +569,22 @@ const dayWorkspace = (() => {
     dialog.append(bar,notes,quiz);
   }
   /** Add a library activity to the end of today (once) and optionally open its steps. Used by job tracks. */
+  /** Adds a person-made activity (for example a recipe) to the end of My day. Pictures must come from the My day set. */
+  function addCustom(label,emoji,steps) {
+    const day=currentDay(), ok=e=>kit.pictures.some(p=>p[0]===e);
+    const item=kit.makeCustom(label,ok(emoji)?emoji:"⭐",steps.map(s=>({label:s.label,emoji:ok(s.emoji)?s.emoji:"✅"})).slice(0,12),day.custom);
+    day.custom=[...day.custom,item];
+    Object.assign(day,kit.includeActivity(day.rows,day.removed,item.id,true,day.custom));
+    persist();
+    return item;
+  }
   function addToDay(id,open=false) {
     const day=currentDay();
     if(!day.rows.some(row=>row.id===id)) { Object.assign(day,kit.includeActivity(day.rows,day.removed,id,true,day.custom)); persist(); }
     if(open) openSteps(id);
     return kit.find(id,day.custom);
   }
-  return {open,showStaff,showHelp,nowCard,openMyDay,openSteps,addToDay,render:renderMyDay,profile:()=>active,now:nextUp};
+  return {open,showStaff,showHelp,nowCard,openMyDay,openSteps,addToDay,addCustom,render:renderMyDay,profile:()=>active,now:nextUp};
 })();
 
 /** Shell dispatch target for mode "my-day". */

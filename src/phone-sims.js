@@ -113,14 +113,14 @@ const phoneSims=(()=>{
       a:line("Ray","Congrats!!! You won a $500 gift card! Tap here to claim: bit-ly-prize",[["Don't tap the link. Delete and report it.","safe","The message is gone."],["Tap the link","tap","A page asks for your bank card."]]),
       tap:line("Narrator","The page wants your card number.",[["Close it and tell someone I trust","tell","You close the page and tell your support person."],["Type my card number","type","Never type your card number on a page from a text."]],"What now?"),
       safe:end("Safe! Don't tap links from unknown numbers. Delete, report and tell someone you trust."),
-      tell:end("Closing the page and telling someone you trust keeps you safe. Don't tap links next time."),
+      tell:end("Close the page and tell someone you trust. That keeps you safe. Don't tap links next time."),
       type:end("Call your bank right away and tell someone you trust. Next time, don't tap links in texts.")}},
     {id:"text-scam-package",title:"Unknown number",cast:["Omar"],scam:true,start:"a",nodes:{
       a:line("Omar","Your package can't be delivered. Pay $1.99 here to fix it: pkg-fix-now",[["Check if I'm expecting a package","check","You aren't expecting anything."],["Pay the $1.99","pay","They ask for your card."]]),
       check:line("Narrator","You're not expecting a package.",[["Delete and report it","safe","Gone."],["Ask someone I trust","tell","They say it's a scam."]]),
       pay:line("Narrator","They want your card number.",[["Stop and tell someone I trust","stop","They help you stay safe."],["Keep going","keep","This is a scam."]],"What now?"),
       safe:end("Don't tap links from unknown numbers. Delete, report and tell someone you trust."),
-      tell:end("Asking someone you trust is always smart. Don't tap links."),
+      tell:end("Asking was smart. Whenever a text seems odd, tell someone you trust. Don't tap links."),
       stop:end("Stopping in time kept you safe. Tell someone you trust, and don't tap links."),
       keep:end("Call your bank and tell someone you trust. Next time, don't tap links in texts.")}}
   ].map(Object.freeze));
