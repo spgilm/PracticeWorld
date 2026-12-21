@@ -14,7 +14,8 @@ test("one count per session, with only the parts opened",async({page})=>{
   await page.evaluate(()=>practiceEvents.emit("course-done",{id:"seizure"}));
   await hide(page);
   await expect.poll(()=>sent.length).toBe(1);
-  expect(sent[0].features.sort()).toEqual(["course","page-staff","visit"]);
+  // Finishing a first course also earns a sticker, which counts too.
+  expect(sent[0].features.sort()).toEqual(["course","page-staff","sticker","visit"]);
   await hide(page);
   await page.waitForTimeout(300);
   expect(sent.length).toBe(1);
