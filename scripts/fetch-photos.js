@@ -95,8 +95,10 @@ async function main(out,only){
         if(seen.has(r.id)||(r.width&&r.width<640)||(r.width&&r.height&&r.height>r.width*1.1)) continue;
         seen.add(r.id);
         try {
-          const res=await fetch(r.url,{headers:{"User-Agent":AGENT},signal:AbortSignal.timeout(30000)});
-          if(!res.ok) continue;
+          await sleep(700);
+          let res=await fetch(r.url,{headers:{"User-Agent":AGENT},signal:AbortSignal.timeout(30000)});
+          if(res.status===429){ await sleep(20000); res=await fetch(r.url,{headers:{"User-Agent":AGENT},signal:AbortSignal.timeout(30000)}); }
+          if(!res.ok){ console.log(subject,"skipped, HTTP",res.status); continue; }
           const input=Buffer.from(await res.arrayBuffer());
           let webp=null;
           for(const quality of [78,68,58,48]){ webp=await sharp(input).rotate().resize({width:WIDTH,height:400,fit:"cover"}).webp({quality}).toBuffer(); if(webp.length<=MAX_BYTES) break; }
