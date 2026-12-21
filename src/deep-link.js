@@ -39,6 +39,13 @@ function deepLinkKnown(){
 /** Opens the screen a #go= link names. Returns true when it handled the link. */
 function openDeepLink(){
   if(/^#setup=/.test(location.hash) && typeof openSharedSetup==="function"){ openSharedSetup(location.hash); return true; }
+  if(/^#academy=/.test(location.hash)){
+    const assignment=academyLink.decode(location.hash,academyLink.catalog());
+    try { history.replaceState(null,"",location.pathname+location.search); } catch {}
+    if(assignment) openStaffAcademy(undefined,assignment);
+    else announce("That practice link has no available courses or state. Ask for a new link.");
+    return true;
+  }
   if(!/^#go=/.test(location.hash)) return false;
   const target=deepLink.parse(location.hash,deepLinkKnown());
   // Clear the hash so Back and reload behave normally.
@@ -54,4 +61,4 @@ function openDeepLink(){
   else if(kind==="course") openStaffAcademy(id);
   return true;
 }
-if(typeof window!=="undefined") window.addEventListener("hashchange",()=>{ if(/^#go=/.test(location.hash)) openDeepLink(); });
+if(typeof window!=="undefined") window.addEventListener("hashchange",()=>{ if(/^#(?:go|academy)=/.test(location.hash)) openDeepLink(); });

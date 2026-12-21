@@ -186,4 +186,21 @@ Add more detail: what happened before, during and after, and what you did.|Agreg
 Practice shift: 1 run, best {best} of {total} good choices.|Turno de práctica: 1 vez, mejor resultado {best} de {total} buenas decisiones.|Plantão de prática: 1 vez, melhor resultado {best} de {total} boas escolhas.|Ekip pratik: 1 fwa, pi bon rezilta {best} bon chwa sou {total}.
 Practice shift: {runs} runs, best {best} of {total} good choices.|Turno de práctica: {runs} veces, mejor resultado {best} de {total} buenas decisiones.|Plantão de prática: {runs} vezes, melhor resultado {best} de {total} boas escolhas.|Ekip pratik: {runs} fwa, pi bon rezilta {best} bon chwa sou {total}.
 Training practice only. This is not a certification, a license or proof of required training. Your agency decides what training counts.|Solo práctica de capacitación. Esto no es una certificación, una licencia ni prueba de capacitación obligatoria. Su agencia decide qué capacitación cuenta.|Apenas prática de treinamento. Isto não é certificação, licença nem comprovante de treinamento obrigatório. Sua agência decide qual treinamento vale.|Se pratik fòmasyon sèlman. Sa a se pa yon sètifikasyon, yon lisans ni prèv fòmasyon obligatwa. Se ajans ou a ki deside ki fòmasyon ki konte.
+Your assigned practice|Su práctica asignada|Sua prática atribuída|Pratik yo ba ou
+Show all courses|Mostrar todos los cursos|Mostrar todos os cursos|Montre tout kou yo
+Create a practice link|Crear un enlace de práctica|Criar um link de prática|Kreye yon lyen pratik
+Review selection|Revisar selección|Revisar seleção|Revize seleksyon an
+Courses selected · {n}|Cursos seleccionados · {n}|Cursos selecionados · {n}|Kou ou chwazi · {n}
+Courses {start}–{end} of {total}|Cursos {start}–{end} de {total}|Cursos {start}–{end} de {total}|Kou {start}–{end} sou {total}
+Previous courses|Cursos anteriores|Cursos anteriores|Kou anvan yo
+Next courses|Cursos siguientes|Próximos cursos|Kou apre yo
+Team practice checklist|Lista de práctica del equipo|Lista de prática da equipe|Lis verifikasyon pratik ekip la
+Practice link|Enlace de práctica|Link de prática|Lyen pratik
+Copy practice link|Copiar enlace de práctica|Copiar link de prática|Kopye lyen pratik la
+Practice link copied.|Enlace de práctica copiado.|Link de prática copiado.|Lyen pratik la kopye.
+Copy the selected link using your device.|Copie el enlace seleccionado con su dispositivo.|Copie o link selecionado com seu dispositivo.|Kopye lyen ki seleksyone a ak aparèy ou.
+Print team checklist|Imprimir lista del equipo|Imprimir lista da equipe|Enprime lis ekip la
+Name ________________   Date __________|Nombre ________________   Fecha __________|Nome ________________   Data __________|Non ________________   Dat __________
+Edit selection|Editar selección|Editar seleção|Chanje seleksyon an
+The link shares only courses and state. Scores stay on each device.|El enlace solo comparte cursos y estado. Los resultados quedan en cada dispositivo.|O link compartilha apenas cursos e estado. Os resultados ficam em cada dispositivo.|Lyen an pataje sèlman kou ak eta. Rezilta yo rete sou chak aparèy.
 `.trim().split("\n"));

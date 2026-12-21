@@ -239,3 +239,110 @@ function renderPracticeRecord(page,back,stateKey){
   page.replaceChildren(heading,notice,table,shift,nameLabel,print,button(staffT("Back to courses"),back));
   heading.focus();
 }
+
+
+/** Supervisor workflow. Selection lives only in this dialog. No names or scores enter the URL. */
+function renderAssignmentBuilder(page,initialState,back){
+  stopSpeech();
+  const courses=staffAcademy.courses;
+  const selected=new Set();
+  const perPage=6;
+  let state=initialState,offset=0;
+  const heading=el("h3",staffT("Create a practice link"));
+  heading.tabIndex=-1;
+  const rules=el("label",staffT("Rules for"),"vs-field");
+  const select=el("select");
+  for(const region of stateRules.list){
+    const option=el("option",staffT(region.name));
+    option.value=region.code;
+    select.append(option);
+  }
+  select.value=state;
+  select.onchange=()=>{ state=select.value; };
+  rules.append(select);
+  const count=el("p");
+  count.setAttribute("role","status");
+  const review=button(staffT("Review selection"),preview,"vs-primary");
+  function update(){
+    count.textContent=staffT("Courses selected · {n}",{n:selected.size});
+    review.disabled=!selected.size;
+  }
+  const group=el("fieldset",undefined,"assignment-options");
+  const nav=el("div",undefined,"day-actions");
+  function fill(start,focus){
+    offset=start;
+    const end=Math.min(start+perPage,courses.length);
+    const legend=el("legend",staffT("Courses {start}–{end} of {total}",{start:start+1,end,total:courses.length}));
+    legend.tabIndex=-1;
+    group.replaceChildren(legend);
+    for(const course of courses.slice(start,end)){
+      const label=el("label"),box=el("input");
+      box.type="checkbox";
+      box.checked=selected.has(course.id);
+      box.onchange=()=>{
+        if(box.checked) selected.add(course.id);
+        else selected.delete(course.id);
+        update();
+      };
+      label.append(box,el("span",staffT(course.title)));
+      group.append(label);
+    }
+    const prev=button(staffT("Previous courses"),()=>fill(start-perPage,true));
+    const next=button(staffT("Next courses"),()=>fill(end,true));
+    prev.disabled=start===0;
+    next.disabled=end===courses.length;
+    nav.replaceChildren(prev,next);
+    if(focus) legend.focus();
+  }
+  function edit(){
+    page.replaceChildren(heading,rules,count,group,nav,review,button(staffT("Back to courses"),back));
+    fill(offset,false);
+    update();
+    heading.focus();
+  }
+  function preview(){
+    const hash=academyLink.encode([...selected],state,academyLink.catalog());
+    if(!hash) return;
+    const url=location.origin+location.pathname+hash;
+    const title=el("h3",staffT("Team practice checklist"));
+    title.tabIndex=-1;
+    const region=el("p",staffT("State rules: {state}.",{state:staffT(stateRules.list.find(s=>s.code===state).name)}));
+    const list=el("ol",undefined,"assignment-review");
+    for(const id of selected) list.append(el("li",staffT(courses.find(c=>c.id===id).title)));
+    const label=el("label",staffT("Practice link"),"vs-field");
+    const field=el("input");
+    field.type="text";
+    field.readOnly=true;
+    field.value=url;
+    field.onfocus=()=>field.select();
+    label.append(field);
+    const status=el("p");
+    status.setAttribute("role","status");
+    const copy=button(staffT("Copy practice link"),async()=>{
+      try {
+        await navigator.clipboard.writeText(url);
+        status.textContent=staffT("Practice link copied.");
+      } catch {
+        field.focus();
+        field.select();
+        status.textContent=staffT("Copy the selected link using your device.");
+      }
+    },"vs-primary");
+    const print=button(staffT("Print team checklist"),()=>{
+      const parts=[region.cloneNode(true),el("p",staffT("Training practice only, not a certification."))];
+      for(const item of list.children){
+        const section=el("section",undefined,"assignment-print");
+        section.append(el("h3",item.textContent));
+        for(let i=0;i<3;i++) section.append(el("p",staffT("Name ________________   Date __________")));
+        parts.push(section);
+      }
+      printSheet(title.textContent,parts);
+    });
+    const actions=el("div",undefined,"day-actions");
+    actions.append(copy,print,button(staffT("Edit selection"),edit),button(staffT("Back to courses"),back));
+    page.replaceChildren(title,region,list,label,
+      el("p",staffT("The link shares only courses and state. Scores stay on each device."),"vs-note"),actions,status);
+    title.focus();
+  }
+  edit();
+}

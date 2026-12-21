@@ -2717,3 +2717,13 @@ body.pictures-first .lesson-prompt,body.pictures-first .lesson-outcome{font-size
 .step-video{margin:.6rem 0}
 .step-video video{width:min(22rem,100%);border-radius:.8rem;background:#000}
 .video-caption{font-weight:700;margin:.3rem 0}
+
+/* Staff assignment picker and printable team sheets */
+.assignment-options{min-width:0;margin:.5rem 0;padding:0;border:0}
+.assignment-options legend{font-weight:700;padding:.45rem 0}
+.assignment-options label{display:flex;gap:.8rem;align-items:center;min-height:48px;padding:.5rem;cursor:pointer;border-bottom:1px solid currentColor;overflow-wrap:anywhere}
+.assignment-options input[type=checkbox]{flex:none;width:1.5rem;height:1.5rem;margin:0;accent-color:#07665c}
+.assignment-options label:focus-within,.assignment-options legend:focus{outline:3px solid currentColor;outline-offset:1px}
+.assignment-options label:has(:checked){font-weight:800}
+.assignment-review{padding-inline-start:1.6rem;line-height:1.65;overflow-wrap:anywhere}
+@media print{.assignment-print{break-inside:avoid}.assignment-print p{margin:.65rem 0}}

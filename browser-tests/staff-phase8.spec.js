@@ -61,3 +61,52 @@ test("a mistaken diagnosis can be corrected during aging practice",async({page})
   await dialog.getByRole("button",{name:"Go back one step",exact:true}).click();
   await expect(dialog.locator(".lesson-prompt")).toContainText("correct the record");
 });
+
+test("a supervisor builds a paginated link and prints only the assigned courses",async({page})=>{
+  await page.setViewportSize({width:360,height:780});
+  await page.addInitScript(()=>{window.__printed=0;window.print=()=>{window.__printed++;};});
+  await page.goto(url+"?source=private");
+  await page.evaluate(()=>openStaffAcademy());
+  const dialog=page.locator("dialog.staff-academy");
+  const press=name=>dialog.getByRole("button",{name,exact:true}).click();
+  await press("Create a practice link");
+  await dialog.getByLabel("Rules for",{exact:true}).selectOption("NY");
+  await expect(dialog.getByRole("button",{name:"Review selection"})).toBeDisabled();
+  await expect(dialog.getByRole("checkbox")).toHaveCount(6);
+  await dialog.getByLabel("Person-centered support").check();
+  await press("Next courses");
+  await dialog.getByLabel("Reporting abuse and neglect").check();
+  await press("Review selection");
+  await press("Edit selection");
+  await expect(dialog.getByLabel("Reporting abuse and neglect")).toBeChecked();
+  await press("Previous courses");
+  await expect(dialog.getByLabel("Person-centered support")).toBeChecked();
+  await press("Review selection");
+  const field=dialog.getByLabel("Practice link",{exact:true});
+  await expect(field).toHaveValue(url+"#academy=courses:person-centered,reporting&state=NY");
+  await press("Print team checklist");
+  await expect.poll(()=>page.evaluate(()=>window.__printed)).toBe(1);
+  const sheet=page.locator("#print-sheet");
+  await expect(sheet).toContainText("New York");
+  await expect(sheet.locator(".assignment-print h3")).toHaveText(["Person-centered support","Reporting abuse and neglect"]);
+  await expect(sheet.locator(".assignment-print p")).toHaveCount(6);
+  await expect(sheet).not.toContainText("Seizure first aid");
+});
+
+test("assigned courses keep their state and language without changing local rules",async({page})=>{
+  await page.addInitScript(()=>localStorage.setItem("practiceworld.academy-state","RI"));
+  await page.goto(url+"#academy=courses:reporting,retired,privacy,privacy&state=NY");
+  const dialog=page.locator("dialog.staff-academy");
+  await expect(dialog.getByRole("heading",{name:"Your assigned practice"})).toBeFocused();
+  await expect(dialog.locator("[data-course]")).toHaveCount(2);
+  await dialog.locator('[data-course="reporting"]').click();
+  await expect(dialog.locator(".academy-state-rules h4")).toHaveText("In New York");
+  await dialog.getByRole("button",{name:"Back to courses"}).click();
+  await expect(dialog.locator('[data-course="reporting"]')).toBeFocused();
+  await dialog.locator("#staff-language").selectOption("es");
+  await expect(dialog.getByRole("heading",{name:"Su práctica asignada"})).toBeVisible();
+  await expect(dialog.locator("[data-course]")).toHaveCount(2);
+  await dialog.getByRole("button",{name:"Mostrar todos los cursos"}).click();
+  await expect(dialog.locator(".academy-state select")).toHaveValue("RI");
+  expect(await page.evaluate(()=>localStorage.getItem("practiceworld.academy-state"))).toBe("RI");
+});

@@ -19,10 +19,10 @@ function academyMarkComplete(id){
  * Open the staff academy.
  * @returns {void} Mounts a native dialog owned by dayWorkspace.open.
  */
-function openStaffAcademy(courseId) {
+function openStaffAcademy(courseId,assignment) {
   // Translations load on demand; English needs nothing extra.
   if(!practiceLanguage.ready()) {
-    practiceLanguage.prepare().then(()=>openStaffAcademy(courseId)).catch(()=>{ practiceLanguage.set("en"); openStaffAcademy(courseId); announce?.("The translation could not load, so the academy opened in English."); });
+    practiceLanguage.prepare().then(()=>openStaffAcademy(courseId,assignment)).catch(()=>{ practiceLanguage.set("en"); openStaffAcademy(courseId,assignment); announce?.("The translation could not load, so the academy opened in English."); });
     return;
   }
   const data=staffAcademy, E=globalThis.practiceEngine;
@@ -37,6 +37,8 @@ function openStaffAcademy(courseId) {
   const STATE_KEY="practiceworld.academy-state";
   let stateKey="MA";
   try { const saved=localStorage.getItem(STATE_KEY); if(saved && stateRules.known(saved)) stateKey=saved; } catch {}
+  const preferredState=stateKey;
+  if(assignment) stateKey=assignment.state;
   // The chosen state's rules load on demand (src/states/). Start loading now; course pages wait for it.
   const stateReady=()=>stateRules.load(stateKey);
   stateReady().catch(()=>{});
@@ -51,6 +53,18 @@ function openStaffAcademy(courseId) {
     return list;
   };
 
+  function academyIntro(){
+    const intro=[el("p",staffT("Short courses for direct support professionals: key points, a practice scene and a quick check. Training practice only. Not a certification or legal advice."))];
+    if(practiceLanguage.current()!=="en") intro.push(el("p",staffT("This translation has not been checked by a native speaker yet. If anything is unclear, use English or ask your supervisor."),"vs-note academy-translation-note"));
+    return intro;
+  }
+  function courseButton(c,done){
+      const entry=button(staffT(c.title)+(done.has(c.id)?" · "+staffT("Complete"):""),()=>open(c,"learn"),"lesson-entry");
+      entry.dataset.course=c.id;
+      entry.prepend(sceneWithPeople(c.setting,"practice-thumbnail",c.cast));
+      return entry;
+  }
+
   let courseQuery="";
   function list(previous) {
     stopSpeech();
@@ -60,8 +74,29 @@ function openStaffAcademy(courseId) {
     langBox.id="staff-language";
     for(const [code,name] of practiceLanguage.LANGS){ const o=el("option",name); o.value=code; o.lang=code; langBox.append(o); }
     langBox.value=practiceLanguage.current();
-    langBox.onchange=()=>{ practiceLanguage.set(langBox.value); dialog.close(); openStaffAcademy(); };
+    langBox.onchange=()=>{ practiceLanguage.set(langBox.value); dialog.close(); openStaffAcademy(undefined,assignment); };
     language.append(langBox);
+    // A link never writes its state to this browser's personal preferences.
+    if(assignment){
+      const heading=el("h3",staffT("Your assigned practice"));
+      heading.tabIndex=-1;
+      const region=stateRules.list.find(s=>s.code===stateKey);
+      const assigned=el("section",undefined,"assigned-courses");
+      assigned.append(heading,el("p",staffT("State rules: {state}.",{state:staffT(region.name)})));
+      for(const id of assignment.courses){
+        const course=data.courses.find(c=>c.id===id);
+        assigned.append(courseButton(course,done));
+      }
+      const all=button(staffT("Show all courses"),()=>{
+        assignment=null;
+        stateKey=preferredState;
+        stateReady().catch(()=>{});
+        list();
+      });
+      page.replaceChildren(assigned,language,...academyIntro(),all);
+      (previous && assigned.querySelector('[data-course="'+previous.id+'"]') || heading).focus();
+      return;
+    }
     const rules=el("label",staffT("Rules for"),"vs-field academy-state");
     const select=el("select");
     const find=el("input"); find.type="search"; find.id="academy-state-find"; find.placeholder=staffT("Find a state"); find.setAttribute("aria-label",staffT("Find a state"));
@@ -81,13 +116,16 @@ function openStaffAcademy(courseId) {
     rules.append(select);
     const findBox=el("div",undefined,"academy-state-find"); findBox.append(find);
     const tools=el("div",undefined,"academy-tools");
+    const supervisor=button(staffT("Create a practice link"),()=>renderAssignmentBuilder(page,stateKey,()=>{
+      list();
+      page.querySelector(".assignment-launch").focus();
+    }),"assignment-launch");
     tools.append(button(staffT("Note coach"),()=>renderNoteCoach(page,()=>list())),
       button(staffT("Practice shift"),()=>renderShiftSim(page,()=>list())),
-      button(staffT("My practice record"),()=>renderPracticeRecord(page,()=>list(),stateKey)));
+      button(staffT("My practice record"),()=>renderPracticeRecord(page,()=>list(),stateKey)),supervisor);
     const heading=el("h3",staffT("Courses · {done} of {total} complete",{done:done.size,total:data.courses.length}));
     heading.tabIndex=-1;
-    const intro=[el("p",staffT("Short courses for direct support professionals: key points, a practice scene and a quick check. Training practice only. Not a certification or legal advice."))];
-    if(practiceLanguage.current()!=="en") intro.push(el("p",staffT("This translation has not been checked by a native speaker yet. If anything is unclear, use English or ask your supervisor."),"vs-note academy-translation-note"));
+    const intro=academyIntro();
     page.replaceChildren(...intro,language,rules,findBox,tools,
       el("p",staffT("Rules for {n} of {total} states. Always follow your agency's policies.",{n:stateRules.list.length,total:stateRules.TOTAL}),"vs-note academy-state-count"),heading);
     const search=el("input");
@@ -100,9 +138,7 @@ function openStaffAcademy(courseId) {
     page.append(label,count);
     const normalize=value=>value.normalize("NFD").replace(/\p{M}/gu,"").toLowerCase().trim();
     const entries=data.courses.map(c=>{
-      const entry=button(staffT(c.title)+(done.has(c.id)?" · "+staffT("Complete"):""),()=>open(c,"learn"),"lesson-entry");
-      entry.dataset.course=c.id;
-      entry.prepend(sceneWithPeople(c.setting,"practice-thumbnail",c.cast));
+      const entry=courseButton(c,done);
       return {entry,terms:normalize(staffT(c.title)+" "+staffT(c.summary))};
     });
     function filterCourses(){

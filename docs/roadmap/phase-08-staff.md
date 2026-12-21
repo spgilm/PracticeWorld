@@ -113,6 +113,8 @@ Safety references include [CDC seizure first aid](https://www.cdc.gov/epilepsy/f
 
 ## 76. Supervisor links
 
+Implemented in Staff → Staff academy → Create a practice link. Select the state and courses, then review, copy or print. The link carries course IDs and the state only. Opening a link does not overwrite saved state preferences. Names are filled in on paper. No completion information is sent back.
+
 - **See:**
   - A supervisor picks courses and a state and gets a link (`…#academy=courses:seizure,privacy&state=NY`).
   - Staff who open it see "Your assigned practice" at the top of the academy.
