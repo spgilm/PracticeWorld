@@ -8,9 +8,11 @@ test("state rules load on demand, grouped by region, with a search box",async({p
   expect(await loaded()).toEqual([]);
   await page.evaluate(()=>openStaffAcademy());
   const dialog=page.locator("dialog.staff-academy");
-  await expect(dialog.locator(".academy-state-count")).toHaveText("Rules for 18 of 51 states. Always follow your agency's policies.");
+  await expect(dialog.locator(".academy-state-count")).toHaveText(`Rules for ${await page.evaluate(()=>stateRules.list.length)} of 51 states. Always follow your agency's policies.`);
   await expect(dialog.locator('.academy-state optgroup[label="Northeast"] option')).toHaveCount(9);
-  await expect(dialog.locator('.academy-state optgroup[label="South"] option')).toHaveCount(9);
+  const south=await dialog.locator('.academy-state optgroup[label="South"] option').allTextContents();
+  expect(south).toHaveLength(17);
+  expect(south).toEqual([...south].sort());
   await expect.poll(loaded).toEqual(["MA"]);
   await dialog.locator("#academy-state-find").fill("jersey");
   await expect(dialog.locator(".academy-state select")).toHaveValue("NJ");

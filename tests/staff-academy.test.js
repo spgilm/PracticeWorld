@@ -55,7 +55,15 @@ test("each state's reporting rules name the right agencies and numbers",()=>{
     NC:["108A-102","7B-301","county department of social services","within 24 hours","911"],
     SC:["1-866-200-6066","SLED","1-888-227-3487","911"],
     GA:["1-866-552-4464","press 3","1-855-422-4453","911"],
-    FL:["1-800-962-2873","immediately","911"]
+    FL:["1-800-962-2873","immediately","911"],
+    AL:["1-800-458-7214","county DHR","911"],
+    MS:["1-844-437-6282","within 8 hours","within 24 hours","1-800-222-8000","911"],
+    TN:["1-888-633-1313","4 hours","1-888-277-8366","1-877-237-0004","911"],
+    KY:["1-877-597-2331","911"],
+    AR:["1-800-482-8049","1-800-482-5964","911"],
+    LA:["1-800-898-4910","1-833-577-6532","1-855-452-5437","24 hours","911"],
+    TX:["1-800-647-7418","1 hour","1-800-458-9858","1-800-252-5400","911"],
+    OK:["1-800-522-3511","immediately","911"]
   };
   for(const [key,list] of Object.entries(facts)){
     const text=states[key].rules.abuse.join(" ");

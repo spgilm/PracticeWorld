@@ -24,7 +24,15 @@ const stateRules=(()=>{
   {code:"NC",name:"North Carolina",region:"South",checked:"2026-12-21"},
   {code:"SC",name:"South Carolina",region:"South",checked:"2026-12-21"},
   {code:"VA",name:"Virginia",region:"South",checked:"2026-12-21"},
-  {code:"WV",name:"West Virginia",region:"South",checked:"2026-12-21"}
+  {code:"WV",name:"West Virginia",region:"South",checked:"2026-12-21"},
+  {code:"AL",name:"Alabama",region:"South",checked:"2026-12-21"},
+  {code:"MS",name:"Mississippi",region:"South",checked:"2026-12-21"},
+  {code:"TN",name:"Tennessee",region:"South",checked:"2026-12-21"},
+  {code:"KY",name:"Kentucky",region:"South",checked:"2026-12-21"},
+  {code:"AR",name:"Arkansas",region:"South",checked:"2026-12-21"},
+  {code:"LA",name:"Louisiana",region:"South",checked:"2026-12-21"},
+  {code:"TX",name:"Texas",region:"South",checked:"2026-12-21"},
+  {code:"OK",name:"Oklahoma",region:"South",checked:"2026-12-21"}
  ];
  const loaded={}, refs={};
  /** Called by each state file. */
@@ -43,7 +51,7 @@ const stateRules=(()=>{
  /** States grouped by region, filtered by a search word. */
  function grouped(query=""){
   const q=String(query).trim().toLowerCase();
-  return regions.map(region=>[region,list.filter(s=>s.region===region&&(!q||s.name.toLowerCase().includes(q)||s.code.toLowerCase()===q))]).filter(([,states])=>states.length);
+  return regions.map(region=>[region,list.filter(s=>s.region===region&&(!q||s.name.toLowerCase().includes(q)||s.code.toLowerCase()===q)).sort((a,b)=>a.name.localeCompare(b.name))]).filter(([,states])=>states.length);
  }
  const api={TOTAL,regions,list,loaded,refs,register,known,load,grouped};
  globalThis.stateRules=api;
