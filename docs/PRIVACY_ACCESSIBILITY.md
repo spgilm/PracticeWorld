@@ -10,8 +10,10 @@
 | Character dialogue | Authored branches and bounded state, not unrestricted AI or a clinical assessment. |
 | Audio | Local voices by default; 197 embedded authored clips. Explicit authored system fallback may use platform online speech. Private typed/AAC messages never use this route. |
 | Hosting | Hosting/browser may process connection metadata. No independent provider privacy guarantee. |
+| Optional account (item 81) | Off by default. Nothing loads until someone opens Account (optional) or a sign-in is already saved. The Supabase library loads from jsDelivr, pinned with an integrity hash. The sign-in session is stored under `pw-account-session`, outside the `practiceworld.*` keys, so backup files, demo mode and player switching never copy it. Guest sign-in creates an anonymous account with no email. Tables `profiles` and `sync_blobs` use row-level security: each account reads and writes only its own rows (see `supabase/migrations` and `supabase/tests/rls.sql`). Each player's cloud copy is capped at 100 KB. Delete my account removes the account and its cloud copy; things on the device stay. Supabase keeps its own short-lived request logs. |
+| Never synced | Photos and videos (unless a later switch allows them), notes, drafts, AAC and talk board messages, names typed for printing, demo data and backups, imported team dashboard files. |
 
-No accounts, analytics, external AI runtime, camera, microphone recording or participant record collection is required. Do not enter real names, medical, educational or workplace records. Research Flite is not included in production; see [research](VOICE_ENGINE_RESEARCH.md).
+No account is required. There are no analytics, external AI runtime, camera, microphone recording or participant record collection. Do not enter real names, medical, educational or workplace records. Research Flite is not included in production; see [research](VOICE_ENGINE_RESEARCH.md).
 
 ## Accessible design
 Provide readable labels, large native buttons, visible focus, responsive layouts, manual scanning, AAC, optional local narration, simplified scenery, contrast, larger text, optional hints, and device/user reduced motion. Color and decorative art must not be the only representation of a state. Support keyboard alternatives to taps and avoid precision dragging requirements. Do not make spoken input or output compulsory.

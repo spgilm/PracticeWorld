@@ -104,6 +104,7 @@ Staff academy|Academia del personal|Academia da equipe|Akademi anplwaye
 Close Staff academy|Cerrar la Academia del personal|Fechar a Academia da equipe|Fèmen Akademi anplwaye a
 Language|Idioma|Idioma|Lang
 Rules for|Reglas de|Regras de|Règ pou
+Account (optional)|Cuenta (opcional)|Conta (opcional)|Kont (si ou vle)
 Note coach|Asesor de notas|Orientador de notas|Konseye nòt
 Practice shift|Turno de práctica|Plantão de prática|Ekip pratik
 My practice record|Mi registro de práctica|Meu registro de prática|Dosye pratik mwen

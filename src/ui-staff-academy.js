@@ -131,6 +131,8 @@ function openStaffAcademy(courseId,assignment) {
       button(staffT("My practice record"),()=>renderPracticeRecord(page,()=>list(),stateKey)),
       button(staffT("Staff glossary"),()=>renderGlossary(page,()=>list(),(c,restore)=>open(c,"learn",restore))),
       supervisor,button(staffT("Team dashboard"),()=>renderTeamDashboard(page,()=>list())));
+    // Optional account (item 81): the screen itself is in English; staff practice never syncs without asking.
+    if(typeof openAccount==="function") tools.append(button(staffT("Account (optional)"),()=>openAccount(),"academy-account"));
     const heading=el("h3",staffT("Courses · {done} of {total} complete",{done:done.size,total:data.courses.length}));
     heading.tabIndex=-1;
     const intro=academyIntro();

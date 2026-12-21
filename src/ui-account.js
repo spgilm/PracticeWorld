@@ -1,0 +1,79 @@
+/** ui-account.js — The "Account (optional)" screen. Opened from Play preferences and the Staff academy.
+ * It explains what an account does before anything loads, and staying signed out is always fine. */
+"use strict";
+
+function openAccount(){
+  const acct=globalThis.practiceAccount;
+  const dialog=dayWorkspace.open("Account (optional)");
+  dialog.classList.add("lessons","account-screen");
+  const status=el("p",undefined,"account-status"); status.setAttribute("role","status");
+  const body=el("div");
+  const what=el("details",undefined,"account-what");
+  const saved=el("ul"), notSaved=el("ul");
+  ["My day","Display and reading settings","Stickers","Goals","Staff academy progress","My resume"].forEach(t=>saved.append(el("li",t)));
+  ["Photos and videos","Notes, drafts and talk board messages","Names typed for printing","Demo data and team dashboard files"].forEach(t=>notSaved.append(el("li",t)));
+  what.append(el("summary","What an account saves"),el("p","With sync on, these are copied to your account:"),saved,
+    el("p","These stay on this device only:"),notSaved,
+    el("p","Each player's cloud copy is capped at 100 KB. Only you can read your rows. You can delete your account and its cloud copy at any time.","vs-note"));
+  dialog.append(el("p","You don't need an account. Everything in PracticeWorld works on this device without one.","vs-note"),
+    el("p","An account keeps your things on more than one device."),what,status,body);
+  let unsubscribe=()=>{}, googleOn=false;
+  // Show Google only when it's switched on for this project (a public settings read; no data).
+  if(acct&&navigator.onLine!==false&&!acct.snapshot().user) fetch(acct.CONFIG.url+"/auth/v1/settings",{headers:{apikey:acct.CONFIG.key}})
+    .then(r=>r.ok?r.json():null).then(j=>{ googleOn=!!j?.external?.google; const g=dialog.querySelector(".account-google"); if(g) g.hidden=!googleOn; }).catch(()=>{});
+  dialog.addEventListener("close",()=>unsubscribe(),{once:true});
+
+  if(!acct){ status.textContent="Accounts aren't available here."; return; }
+  const field=(id,label)=>{ const input=el("input"); input.type="email"; input.id=id; input.autocomplete="email"; input.inputMode="email"; const l=el("label",label,"vs-field"); l.append(input); return [l,input]; };
+  const busy=async(run,b)=>{ b.disabled=true; b.setAttribute("aria-busy","true"); try { await run(); } finally { b.disabled=false; b.removeAttribute("aria-busy"); } };
+
+  function draw(s){
+    status.textContent=s.message||"";
+    if(s.status==="signed-in"&&s.user){
+      const who=s.user.guest?"You're signed in as a guest on this device.":"You're signed in as "+s.user.email+".";
+      const parts=[el("p",who,"account-who")];
+      if(s.user.guest){
+        const [label,input]=field("account-keep-email","Add an email to keep this account");
+        const keep=button("Keep my account",()=>busy(()=>acct.keepWithEmail(input.value),keep),"vs-primary");
+        parts.push(el("p","Guest accounts last as long as this browser keeps them. Add an email so you can sign in on another device.","vs-note"),label,keep);
+      }
+      if(globalThis.syncPanel) parts.push(syncPanel(acct));
+      const out=button("Sign out",()=>busy(()=>acct.signOut(),out));
+      const del=button("Delete my account…",()=>{ confirmBox.hidden=false; yes.focus(); },"account-delete");
+      const confirmBox=el("div",undefined,"account-confirm"); confirmBox.hidden=true;
+      const yes=button("Yes, delete my account and its cloud copy",()=>busy(()=>acct.deleteAccount(),yes),"account-delete-yes");
+      confirmBox.append(el("p","This can't be undone. Things saved on this device stay here."),yes,button("Keep my account",()=>{ confirmBox.hidden=true; del.focus(); }));
+      const actions=el("div",undefined,"day-actions"); actions.append(out,del);
+      parts.push(actions,confirmBox);
+      body.replaceChildren(...parts);
+      return;
+    }
+    const guest=button("Try as a guest",()=>busy(()=>acct.guest(),guest),"vs-primary");
+    const [label,input]=field("account-email","Email");
+    const send=button("Email me a sign-in link",()=>busy(()=>acct.email(input.value),send));
+    input.addEventListener("keydown",e=>{ if(e.key==="Enter"){ e.preventDefault(); send.click(); } });
+    const google=button("Sign in with Google",()=>busy(()=>acct.google(),google),"account-google");
+    google.hidden=!googleOn;
+    body.replaceChildren(
+      el("p","Try as a guest signs in with no email, so you can try it in seconds."),guest,
+      el("h3","Or sign in with an email link"),label,send,
+      google,
+      el("p","Staying signed out is always fine.","account-fine"));
+  }
+  unsubscribe=acct.onChange(draw);
+  draw(acct.snapshot());
+  if(navigator.onLine===false){ status.textContent=acct.friendly("offline"); }
+  else acct.restore().then(draw).catch(()=>{});
+}
+
+practiceSettings.register({id:"account",label:"Account (optional)",type:"action",run:openAccount});
+// A sign-in link brings the person back here: finish signing in and show the Account screen.
+if(globalThis.practiceAccount&&accountKit.authReturn()){
+  practiceAccount.restore().then(s=>{
+    try { history.replaceState(null,"",location.pathname); } catch {}
+    if(s.status==="signed-in") practiceAccount.ensureProfile();
+    openAccount();
+  });
+} else if(globalThis.practiceAccount&&practiceAccount.hasSaved()){
+  practiceAccount.restore().then(s=>{ if(s.status==="signed-in") globalThis.practiceSync?.start(); });
+}

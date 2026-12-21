@@ -2767,3 +2767,13 @@ body.pictures-first .lesson-prompt,body.pictures-first .lesson-outcome{font-size
 .team-output .day-actions [aria-pressed=true]{text-decoration:underline;text-underline-offset:.25em}
 .team-bar svg{display:block;width:100%;max-width:13rem;background:#d6e3ea;fill:#00645c;border-radius:4px}
 @media print{.team-output tr{break-inside:avoid}.team-output table{margin:1rem 0}}
+
+/* Optional account */
+.account-screen .account-status{min-height:1.5em;font-weight:700;color:#0d5c54}
+.account-screen .account-who{font-size:1.1rem;font-weight:700}
+.account-screen .account-fine{margin-top:1rem;font-weight:700}
+.account-screen .account-what{margin:.6rem 0;padding:.6rem .8rem;border-radius:.8rem;background:#f7f9ff}
+.account-screen .account-what summary{cursor:pointer;font-weight:700}
+.account-screen .account-confirm{margin-top:.8rem;padding:.8rem;border:3px solid #b3261e;border-radius:.8rem;background:#fff4f2}
+.account-screen .account-delete,.account-screen .account-delete-yes{border-color:#b3261e;color:#8c1d18}
+.account-screen .account-delete-yes{background:#8c1d18;color:#fff}
