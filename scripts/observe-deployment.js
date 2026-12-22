@@ -8,6 +8,7 @@
  */
 const fs = require("node:fs");
 const crypto = require("node:crypto");
+const { execFileSync } = require("node:child_process");
 const base = process.env.LIVE_URL || "https://practiceworld.onrender.com/";
 const WAIT_MS = Number(process.env.LIVE_WAIT_MS || 15 * 60 * 1000),
   EVERY_MS = 15000;
@@ -22,6 +23,17 @@ async function liveCommit() {
     return /commit:"([0-9a-f]{40})"/.exec(await (await get("src/build-info.js")).text())?.[1] || null;
   } catch {
     return null;
+  }
+}
+/** True when `live` came after `wanted` on main, so it holds everything in it. Saved pictures and videos make such commits. */
+function movedOn(wanted, live, git = args => execFileSync("git", args, { stdio: "pipe" })) {
+  if (!wanted || !live || live === wanted) return false;
+  try {
+    git(["fetch", "-q", "origin", "main"]);
+    git(["merge-base", "--is-ancestor", wanted, live]);
+    return true;
+  } catch {
+    return false;
   }
 }
 /** Files worth downloading in full, and an even spread of the rest to ask for. */
@@ -49,6 +61,10 @@ async function main() {
   const until = Date.now() + WAIT_MS;
   let live = await liveCommit();
   while (wanted && live !== wanted && Date.now() < until) {
+    if (movedOn(wanted, live)) {
+      console.log("The live site is already on a newer commit, " + live + ". It holds everything in " + wanted + ".");
+      return;
+    }
     await sleep(EVERY_MS);
     live = await liveCommit();
   }
@@ -78,7 +94,7 @@ async function main() {
       " answered."
   );
 }
-module.exports = { choose, differences };
+module.exports = { choose, differences, movedOn };
 if (require.main === module)
   main().catch(error => {
     console.error(error.message);

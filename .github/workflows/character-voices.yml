@@ -9,6 +9,7 @@ on:
         default: false
 permissions:
   contents: write
+  actions: read
 jobs:
   voices:
     runs-on: ubuntu-24.04
@@ -30,10 +31,4 @@ jobs:
           python3 scripts/character-voices.py record lines.json clips.json
           node scripts/character-voices.js save clips.json
           rm -f lines.json clips.json *.onnx *.onnx.json
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add src docs
-          git diff --cached --quiet && exit 0
-          git commit -m "Record the characters' lines with natural voices [skip ci]"
-          git pull --rebase origin main
-          git push origin HEAD:main
+          GH_TOKEN="${{ github.token }}" scripts/save-when-ready.sh "Record the characters' lines with natural voices" src docs

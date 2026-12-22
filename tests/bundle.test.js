@@ -49,3 +49,11 @@ test("joined files leave out comments and indents, and nothing else",()=>{
     assert.equal(at,left.length,f);
   }
 });
+
+test("the live check accepts a newer commit that holds the one it was asked about",()=>{
+  const { movedOn }=require("../scripts/observe-deployment.js"), asked=[];
+  const git=args=>{ asked.push(args[0]); if(args.includes("old")) throw new Error("not an ancestor"); };
+  assert.equal(movedOn("a","b",git),true); assert.deepEqual(asked,["fetch","merge-base"]);
+  assert.equal(movedOn("a","old",git),false);
+  assert.equal(movedOn("a","a",git),false); assert.equal(movedOn("a",null,git),false);
+});
