@@ -52,7 +52,11 @@ const storyPathsChapters = (() => {
       "start+": c("Ask Alex, who owes me one", "alexhelps", "“Aisle 6!” calls Alex. “And I can cover for you while you walk them there.”", {
         needs: "helpedAlex"
       }),
-      alexhelps: end("The customer finds the rice, and you’re back before anyone else needs you. Helping people comes back around."),
+      alexhelps: n("The customer finds the rice. On the way back, you see that Alex has a long line at register 2.", [
+        c("Bag for Alex until it’s shorter", "evenup", "You two are fast. The line is gone in ten minutes."),
+        c("Say “Thanks!” and go back to my shelf", "evenup", "“Any time!” calls Alex.")
+      ]),
+      evenup: end("Helping people comes back around. Saturdays are easier with someone on your side."),
       "start.0": [or("rushed", "“I’m in a hurry,” says the customer. “Can’t you just tell me?”")],
       rushed: n("The store is so loud that it’s hard to think.", [
         c("Say “One second,” and read the signs over the aisles", "find", "“Rice, aisle 6.” You both see it."),
@@ -93,7 +97,11 @@ const storyPathsChapters = (() => {
       "start+": c("Say “I’m sorry about the price tags”", "clearair", "Pat looks up. “Thank you. I’ve been waiting to talk about that.”", {
         unless: "owned"
       }),
-      clearair: end("You talk about it for five minutes, and then it’s done. You start month two with a clean page."),
+      clearair: n("“Why didn’t you come to me?” asks Pat.", [
+        c("Say “I was scared you’d be mad”", "cleanpage", "“I get it,” says Pat. “Next time, come anyway.”"),
+        c("Say “I didn’t know how to say it”", "cleanpage", "“‘I made a mistake’ is enough,” says Pat.")
+      ]),
+      cleanpage: end("You talk for five minutes, and then it’s done. You start month two with a clean page."),
       "prep.0": [or("notyet", "“Not yet,” says Pat. “You need to be faster on Saturdays first.”")],
       notyet: n("That’s not what you wanted to hear.", [
         c("Ask “What would show you that I’m ready?”", "goal", "“Four Saturdays with no missed breaks and no wrong tags,” says Pat."),
@@ -185,7 +193,11 @@ const storyPathsChapters = (() => {
       "start+": c("Go up and thank the man from the third floor", "third", "“You’re the one with all the boxes!” he says. “Come in!”", {
         needs: "metNeighbor"
       }),
-      third: end("He makes tea. He has lived here for 30 years, and he knows everyone."),
+      third: n("He makes tea. He has lived here for 30 years. “Do you want to meet everybody?” he asks.", [
+        c("Say yes", "meetall", "You go from door to door. By the end, you’ve met nine people and two dogs."),
+        c("Say “One person at a time, please”", "meetall", "“Good idea,” he says. You start with Bea next door.")
+      ]),
+      meetall: end("Now the sounds in the building have names. Moving in is complete."),
       "hall.0": [or("snap", "“It’s only nine!” they say, and shut the door.")],
       snap: n("Your face feels hot. That wasn’t how you wanted to meet.", [
         c("Leave a kind note with my name", "note", "The next day, there’s a note on your door: “Sorry! Bad day. Coffee?”"),
@@ -385,7 +397,11 @@ const storyPathsChapters = (() => {
       "start+": c("Give her my notes to read", "written2", "“Stairs, mornings, after work,” reads Priya. “This tells me a lot.”", {
         needs: "notes"
       }),
-      written2: end("You didn’t have to remember it all in the room. Your notes did that for you."),
+      written2: n("“It says it’s worst in the morning,” says Priya to you. “What do you do in the mornings?”", [
+        c("Tell her about the stairs at work", "notesend", "“Three floors? That explains it,” says Priya."),
+        c("Show her on my phone how many steps I walk", "notesend", "“That’s a lot! Good for you,” says Priya.")
+      ]),
+      notesend: end("You didn’t have to remember it all in the room. Your notes did that for you."),
       "say.0": [or("fastdoc", "She says it again, just as fast.")],
       fastdoc: n("You still don’t understand.", [
         c("Say “Please use easy words”", "plain", "“Sorry. The part that bends is sore,” says Priya."),
@@ -412,7 +428,11 @@ const storyPathsChapters = (() => {
       "start+": c("Ask for more time to talk", "talked", "“You booked the long visit. We have 20 more minutes,” says Priya.", {
         needs: "longVisit"
       }),
-      talked: end("You ask all six questions on your list. Then you pick, and you feel sure.")
+      talked: n("You ask all six questions on your list. There’s still time.", [
+        c("Pick the exercises", "ex", "Priya shows you two of them.", { sets: { exercises: true } }),
+        c("Pick the wrap", "wrap", "You try it on. It’s blue.", { sets: { wrap: true } }),
+        c("Take both pages home", "home", "You can read them with someone you trust.")
+      ])
     },
     "hs-5": {
       "same.0": [or("sameplan", "“Priya says to give it two more weeks,” says the caller.")],
@@ -421,11 +441,11 @@ const storyPathsChapters = (() => {
         c("Ask what should change by then", "deadline2", "“You should be able to do the stairs. If not, call us that day.”"),
         c("Say okay, but tell Dana how I feel", "deadline2", "Dana types, “Let’s write down each day how it is.”")
       ]),
-      deadline2: end("Now you know what you’re waiting for, and when to stop waiting."),
+      deadline2: end("Now you know when to stop waiting. If it gets worse before then, call your own doctor or nurse."),
       "better+": c("Tell them which exercise I like", "liked", "“The one on the stairs? I’ll tell Priya!” says the caller.", {
         needs: "exercises"
       }),
-      liked: end("Priya writes it in your file. The next person with a sore knee gets that one first.")
+      liked: end("Priya writes it in your file. When something new hurts, you know that your own doctor or nurse listens.")
     },
     /* ── Speaking up ── */
     "su-1": {
