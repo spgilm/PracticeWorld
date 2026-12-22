@@ -36,7 +36,8 @@ function staffStrings(){
     }
     add(sim.note.prompt); sim.note.facts.forEach(add);
   }
-  for(const t of require("../src/staff-talks.js").talks){ add(t.title); for(const n of Object.values(t.nodes)){ add(n.text); add(n.said); (n.choices||[]).forEach(c=>{ add(c.label); add(c.feedback); }); } }
+  for(const t of require("../src/staff-talks.js").talks){ add(t.title); for(const n of Object.values(t.nodes)){ add(n.text); add(n.said); (n.choices||[]).forEach(c=>{ add(c.label); add(c.feedback); (c.or||[]).forEach(w=>add(w.feedback)); }); } }
+  add("You turned to {name} first. Then the talk went on without {name}.");
   const depth=require("../src/scenario-depth.js");
   for(const id of [...academy.courses.map(c=>c.scenario.id),...require("../src/staff-talks.js").talks.map(t=>"talk-"+t.id)]){
     for(const node of Object.values(depth.build(id).nodes)){

@@ -9,6 +9,7 @@ This checkpoint covers the transfer from Claude through the Phase 8 Codex passes
 - One choice can have more than one response (`or`), picked by `wayFor` in `src/engine.js`. It is never random.
 - A step can be another time, place or person (`time`, `at`, `with`), and the picture follows.
 - Chapters read flags from earlier chapters (`needs`, `unless`, `when`; `carries` is worked out in `src/chapters.js`).
+- All 41 staff scenarios (`src/staff-branches.js`) and the eight staff talks (`another` in `src/staff-talks.js`) can go another way, in four languages.
 - Branches live in `src/story-paths-*.js`, not in the first version of the story. `src/story-paths.js` adds them.
 - The end of a story shows a map, "Same choice, another day" and the endings found.
 - In the story player, "Explore what happens next" is only on the ten stories whose follow-up was written for them. The other follow-ups share their middle steps, and the story now goes on by itself.

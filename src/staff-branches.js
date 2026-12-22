@@ -1,6 +1,6 @@
 /**
- * staff-branches.js — Another way the shorter Staff academy scenarios can go (roadmap items 221–225). The person says no, a
- * coworker disagrees, or nobody picks up the phone. Each entry adds one response to the first choice and one step.
+ * staff-branches.js — Another way each Staff academy scenario can go (roadmap items 221–225). The person says no, a
+ * coworker disagrees, or nobody picks up the phone. Each entry adds one response and one step.
  * Every line needs a row in staff-lang-branches.js.
  */
 const staffBranches = (() => {
@@ -148,14 +148,216 @@ const staffBranches = (() => {
         "The on-call supervisor picks up. Then Jamie texts, “I’m okay. My door is locked.”"
       ],
       ["Go in to check on him", "fix", "The man steps in front of you and yells."]
+    ],
+    "person-centered": [
+      "“I don’t know,” says Rosa. “Just not now.”",
+      "“Not now” is an answer, too.",
+      [
+        "Put her plate in the fridge and check with her in an hour",
+        "ask",
+        "In an hour, Rosa says she is hungry. You note the time she chose."
+      ],
+      ["Decide for her, since she doesn’t know", "fix", "Rosa pushes the plate away and looks upset."]
+    ],
+    communication: [
+      "Dana’s device goes dark. The battery is dead.",
+      "She still has something to say, and there are people in line.",
+      ["Ask for a menu, and let Dana point", "wait", "Dana takes the menu and starts to look for what she wants."],
+      ["Order for her, so the line can move", "fix", "Dana shakes her head. She wanted something new."]
+    ],
+    teaching: [
+      "Walt looks at the scoop, and then at you. “I can’t,” he says.",
+      "He did this step last week. Today it feels hard.",
+      ["Say “Let’s do this one together,” and hold out the scoop", "gesture", "Walt takes the scoop. You keep your hands on the counter."],
+      ["Say “That’s okay, I’ll do it”", "fix", "The coffee is made, but Walt didn't practice the step."]
+    ],
+    "job-coach": [
+      "“I’m too busy to train anyone,” says the coworker.",
+      "Not everyone wants to be the person who helps.",
+      [
+        "Ask the supervisor who likes to show people things",
+        "natural",
+        "The supervisor points to Dana. Dana shows Alex where the labels are."
+      ],
+      ["Go back to answering every question yourself", "fix", "Alex does well when you're there but struggles when you leave."]
+    ],
+    documentation: [
+      "“Why does it say that?” asks Sam. He is reading over your shoulder.",
+      "The note is about him, and he wants to know.",
+      ["Read it to him, and ask if anything is missing", "fact", "“That’s right,” says Sam. “I said ‘No thanks.’”"],
+      ["Close it, and write something shorter later: “Sam was difficult.”", "fix", "That is an opinion. It doesn't say what happened."]
+    ],
+    reporting: [
+      "“Then I won’t tell you anything,” the person says, and turns away.",
+      "You have seen a bruise and heard “he.” That is already enough to report.",
+      [
+        "“You don’t have to say more. I’ll stay with you, and I’ll get help.”",
+        "safe",
+        "The person lets you sit down. You make sure that nobody can hurt them tonight."
+      ],
+      ["“Okay, I promise I won’t tell.”", "fix", "Promising secrecy may stop them from trusting you later."]
+    ],
+    mobility: [
+      "“Let’s just go home,” says Lee. “It’s always like this.”",
+      "He is tired of blocked ramps. So would you be.",
+      [
+        "“That’s not okay. Do you want me to get someone, or would you rather go?”",
+        "ask",
+        "Lee looks at the poster. “Get someone,” he says. “I want to see it.”"
+      ],
+      ["Push him up the steps before he changes his mind", "fix", "Lee says, “Stop! Don’t move my chair without asking.”"]
+    ],
+    trauma: [
+      "Riley keeps crying. She doesn’t seem to hear you.",
+      "Words may be too much for her right now.",
+      ["Sit down on the floor, not too close, and breathe slowly", "calm", "After three minutes, Riley breathes with you."],
+      ["Put your hand on her back to comfort her", "fix", "Riley yells “No!” and covers her face."]
+    ],
+    privacy: [
+      "“I’m only asking because I care,” says the neighbor. He waits.",
+      "He may mean well. It is still Sam’s information.",
+      ["“That’s kind. You can ask Sam how he’s doing.”", "sam", "“Oh. Hi, Sam,” says the neighbor. “How are you?”"],
+      ["Tell him just a little, so he stops asking", "fix", "Sam looks down and stops talking."]
+    ],
+    seizure: [
+      "A crowd comes close. “Put something in his mouth!” a man shouts.",
+      "That is an old myth, and it can hurt him.",
+      [
+        "“No. Nothing in his mouth. Please step back and give us space.”",
+        "side",
+        "They step back. You keep your eyes on Jordan and on the clock."
+      ],
+      ["Let the man hold Jordan’s arms", "fix", "Jordan’s arm hits yours hard. Holding him isn’t safe."]
+    ],
+    "emergency-prep": [
+      "The kit is there, but the flashlight has no batteries, and the list is from three years ago.",
+      "Nobody has checked the kit in a long time.",
+      [
+        "Use your phone light, and call your supervisor for the right numbers",
+        "kit",
+        "Your supervisor reads them to you. Lee writes them down."
+      ],
+      ["Put it back and wait for the power", "fix", "Two hours later, the battery is at 15 percent and the house is getting cold."]
+    ],
+    deescalation: [
+      "“NO! It took my money!” Alex shouts.",
+      "Now you know what is wrong. He is scared about his money.",
+      [
+        "“I see. We’ll get it back. Let’s find someone together.”",
+        "break",
+        "Alex stops hitting the scanner. He looks around for someone in a vest."
+      ],
+      ["Tell him to lower his voice", "fix", "Alex pulls away and shouts. People stare."]
+    ],
+    relationships: [
+      "Taylor looks at the coworker. “She says I’m not allowed.”",
+      "Two staff are telling her two different things.",
+      ["“You’re an adult. It’s your choice. I’ll talk to her later.”", "plan", "Taylor smiles. “Okay. So what time is the bus?”"],
+      ["Say nothing in front of the coworker", "fix", "Taylor stops talking and goes to her room."]
+    ],
+    culture: [
+      "“I don’t want to be a problem,” says Morgan.",
+      "She may have been told that before.",
+      [
+        "“You’re not a problem. This is your home, too. What time is good?”",
+        "ask",
+        "Morgan shows you the sunset time on her phone and names a few foods."
+      ],
+      ["“Great, then we’ll all eat at six”", "fix", "Morgan looks hurt and goes quiet."]
+    ],
+    aging: [
+      "“Nothing is different!” says Rosa. She sounds angry.",
+      "She may be scared. She may also not see it herself.",
+      [
+        "Pack your own lunch next to her, and write down which steps she needs help with",
+        "plan",
+        "Rosa packs, step by step. You see where she stops."
+      ],
+      ["Write “Rosa is confused”", "repair", "“Confused” is a guess. It doesn’t say what you saw."]
+    ],
+    autism: [
+      "Dana types, “No.” She types it again. “No no no.”",
+      "The plan broke, and that hurts.",
+      ["Say “The café is closed. We will still eat lunch,” and wait", "plan", "After a while, Dana types a question."],
+      ["Tell her to calm down and pick another place", "repair", "Two orders at once are too much right now."]
+    ],
+    sensory: [
+      "Alex shuts his eyes. He doesn’t look at the exit.",
+      "It is too loud for him to answer.",
+      [
+        "Hold up his picture card for “break” and walk slowly toward the door",
+        "plan",
+        "Alex opens one eye, sees the card and comes along."
+      ],
+      ["Pull him by the sleeve", "repair", "Touch can make it louder for him, not better."]
+    ],
+    decisions: [
+      "“You pick,” says Pat.",
+      "Pat may be tired of choosing, or may not know what the choices mean.",
+      ["“I can help you compare, and then you pick.”", "plan", "Pat pulls his chair closer. “Okay. Show me the bus times, too.”"],
+      ["Pick the shift that is easiest for staff", "repair", "That choice works for staff. Nobody asked what works for Pat."]
+    ],
+    alternatives: [
+      "“I’m just bad with money,” says Lee. “Everyone says so.”",
+      "That is a label, not a reason.",
+      ["“You paid eleven bills on time. What was different about this one?”", "plan", "Lee thinks. “It came on another day,” he says."],
+      ["Agree, and let the relative take over", "repair", "One late bill doesn’t mean Lee can’t run his own life."]
+    ],
+    inclusion: [
+      "“I don’t know how to talk to him,” whispers the host.",
+      "She is nervous, and Sam can hear her.",
+      [
+        "“Talk to him like anyone else. He’ll tell you what he needs.”",
+        "plan",
+        "“Hi, Sam. What do you like to read?” she asks. Sam holds up a comic."
+      ],
+      ["Answer for Sam, so it isn’t awkward", "repair", "Now the host talks to you, not to Sam."]
+    ],
+    transport: [
+      "“I don’t want a belt at all,” says Drew.",
+      "He may choose many things. The van still can’t move without belts.",
+      ["“I hear you. We can’t drive without it. What part hurts?”", "plan", "Drew points to his neck. “Here. It cuts.”"],
+      ["Drive slowly without it, just to work", "repair", "A slow, short trip can still end in a crash."]
+    ],
+    infection: [
+      "You look in the closet. There is no soap anywhere in the house.",
+      "Walt is hungry, and your hands touched the trash.",
+      [
+        "Ask Walt to come to the store with you, and buy soap first",
+        "plan",
+        "Walt picks the lemon kind. He knows where the second sink is, too."
+      ],
+      ["Wipe your hands on a towel. It’s only bread", "repair", "A towel moves germs around. It doesn’t take them away."]
+    ],
+    evv: [
+      "You look for the paper log. It isn’t in the folder.",
+      "You need to write down the real time now, while you remember it.",
+      [
+        "Text your supervisor the exact time, and ask what to do next",
+        "plan",
+        "“Got it: 3:40,” writes your supervisor. “I’ll send you the form.”"
+      ],
+      ["Remember it, and fill it in on Friday", "repair", "On Friday, you aren’t sure anymore. You write down the scheduled time."]
+    ],
+    grief: [
+      "“No,” says Morgan. “She’s coming on Tuesday.”",
+      "She heard you. It is too big to take in all at once.",
+      [
+        "“I know you want her to come. She died. I’m so sorry.” Then sit with her.",
+        "plan",
+        "Morgan leans on you. “We listened to music,” she says after a while."
+      ],
+      ["“Okay, maybe on Tuesday”", "repair", "On Tuesday, Morgan waits by the window with her coat on."]
     ]
   };
+  /** Courses where the second choice is the one that can go another way. The others use the first. */
+  const second = ["autism", "decisions", "inclusion", "infection", "grief"];
   /** Changes for story-paths.js, by scenario id. */
   const paths = Object.fromEntries(
     Object.entries(list).map(([course, [feedback, text, ...choices]]) => [
       "academy-" + course,
       {
-        "start.0": [{ next: "another", feedback }],
+        ["start." + (second.includes(course) ? 1 : 0)]: [{ next: "another", feedback }],
         another: { text, choices: choices.map(([label, next, said]) => ({ label, next, feedback: said })) }
       }
     ])

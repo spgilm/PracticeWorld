@@ -26,6 +26,17 @@ test("talks: the person can always be brought in, and it always helps them",()=>
     for(const n of Object.values(t.nodes)) if(n.end) assert.match(n.said,/^“.+”$/,t.id+": the person has the last word");
   }
 });
+test("talks: the best first answer can also meet a harder reply, and staying with the person still works out",()=>{
+  for(const t of S.talks){
+    const open=t.nodes[t.start].choices[0]; assert.equal(open.or.length,1,t.id); assert.equal(S.wayAfter(open,0),0); assert.equal(S.wayAfter(open,1),1); assert.equal(S.wayAfter(open,2),0); assert.equal(S.wayAfter(t.nodes[t.start].choices[1],5),0);
+    // Every ending can be reached, and the steps match what the picks say.
+    const seen=new Set([t.start]); (function walk(id){ (t.nodes[id].choices||[]).forEach(c=>[c,...(c.or||[])].forEach(w=>{ assert.ok(t.nodes[w.next],t.id+": "+w.next); if(!seen.has(w.next)){ seen.add(w.next); walk(w.next); } })); })(t.start);
+    assert.deepEqual(Object.keys(t.nodes).filter(id=>!seen.has(id)),[],t.id);
+    assert.equal(S.led(t.nodes.start,[0,1]).next,"another"); assert.equal(S.led(t.nodes.start,0).next,open.next);
+    const stay=[[0,1],0], leave=[[0,1],1]; assert.equal(S.feeling(t,stay),"happy",t.id); assert.equal(S.brought(t,stay),true,t.id); assert.equal(S.feeling(t,leave),"sad",t.id); assert.equal(S.brought(t,leave),Boolean(open.or[0].brings),t.id);
+    assert.match(t.nodes.without.said,/^“.+”$/,t.id);
+  }
+});
 test("watch, then write: good notes pass and poor notes get the right advice, in four languages",()=>{
   require("../src/staff-lang-practice.js"); const rows=new Map(globalThis.staffLanguageRows.map(r=>{ const [en,...rest]=r.split("|"); return [en,rest]; }));
   assert.equal(O.scenes.length,10);

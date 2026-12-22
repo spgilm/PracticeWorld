@@ -1,9 +1,9 @@
 /** staff-talks.js — Eight hard conversations for staff (roadmap item 185). Each one is about a person who gets support, and that
- * person can always be brought into it. `felt` is how a choice changes things for them; `said` is what they say at the end.
+ * person can always be brought into it, and the best first answer can go two ways. `felt` is how a choice changes things for them; `said` is what they say at the end.
  * People and situations are made up. Translations: staff-lang-talks.js. */
 const staffTalks = (() => {
   "use strict";
-  const talks = Object.freeze([
+  const first = [
     {
       id: "worried-parent",
       title: "A worried parent",
@@ -545,28 +545,171 @@ const staffTalks = (() => {
         }
       }
     }
-  ]);
+  ];
+  /** Another way each talk can go. The best first answer gets a harder reply: `says` is what happens then and `text` is the next step.
+   * With `stay` you keep the person in the talk. With `leave` you go on without them, and it ends with `end` (what it means, what they say).
+   * `asked` is false when nobody has asked the person yet. */
+  const another = {
+    "worried-parent": {
+      asked: true,
+      says: "Sam shakes his head. “Not now,” he says.",
+      text: "Sofia can hear him. “What are you two hiding from me?” she asks.",
+      stay: [
+        "“We’re not hiding anything. Sam will call you when he’s ready. I’ll tell him you’d love that.”",
+        "okay",
+        "That night, Sam calls her. “Mom, I had a stomachache. I’m okay.”"
+      ],
+      leave: ["“It’s only a stomachache. He didn’t want you to know.”", "Sam sits up. “I said not now!”"],
+      end: [
+        "Sam told you “not now,” and his news went out anyway. Say sorry, and ask what he wants next.",
+        "“I said not now. You told her anyway.”"
+      ]
+    },
+    "speaks-for": {
+      asked: true,
+      says: "Lee looks at Dana. He waits for her to answer.",
+      text: "Dana smiles. “See? He wants me to do it.” There are people in line.",
+      stay: ["Point to two pictures on the menu. “Lee, soup or grilled cheese?”", "in", "Lee puts his finger on the grilled cheese."],
+      leave: ["“Okay, Dana, go ahead. People are waiting.”", "Dana orders the soup. Lee eats two spoons of it."],
+      end: [
+        "You asked Lee, but you didn’t wait. Some people need an easier question, not another person to answer it.",
+        "“I was still thinking.”"
+      ]
+    },
+    "late-note": {
+      asked: false,
+      says: "Pat frowns. “The inspector comes tomorrow. It has to say Tuesday.”",
+      text: "Pat is your boss, and Pat is worried. Walt is just down the hall.",
+      stay: [
+        "“I can’t put a false date on it. Let’s ask Walt together, and mark it late.”",
+        "in",
+        "Pat sighs, then gets up. “Okay. Late is better than false.”"
+      ],
+      leave: ["Do what Pat says, just this once", "You write “Tuesday.” You never get to Walt’s room."],
+      end: ["A boss can ask for a false date. You can still say no, and tell someone above them.", "“You said you would ask me. I waited.”"]
+    },
+    doctor: {
+      asked: true,
+      says: "Robin doesn’t say anything. The doctor looks at her watch.",
+      text: "“We only have ten minutes,” she says to you. “Can you just tell me?”",
+      stay: ["“Give him a moment, please. Robin, what happens at night?”", "in", "Robin rubs both of his legs. “They jump,” he says."],
+      leave: ["Answer for him, so you don’t lose the time", "“He sleeps fine,” you say. Robin opens his mouth, then closes it."],
+      end: [
+        "The visit ended on time, but the doctor got the wrong answer. Being quiet can mean “I’m getting ready.”",
+        "“I was going to tell her about my legs.”"
+      ]
+    },
+    neighbor: {
+      asked: false,
+      says: "“I don’t want to talk to him,” says Ray. “I want you to fix it.”",
+      text: "Jordan comes to the door. He can see that Ray is angry.",
+      stay: [
+        "“It’s his home, so I can’t fix it without him. Jordan, do you want to talk to Ray?”",
+        "in",
+        "“Okay,” says Jordan. “Was it my drums?”"
+      ],
+      leave: ["“I’ll take care of it, Ray. Jordan, go back inside.”", "Jordan goes in. He can hear the two of you talking."],
+      end: [
+        "Ray got a new rule for the drums, and the drummer wasn’t there. Go in and start again with Jordan.",
+        "“It’s my house. You sent me inside.”"
+      ]
+    },
+    nickname: {
+      asked: true,
+      says: "Walt looks at Casey, then at his plate. “It doesn’t matter,” he says.",
+      text: "Casey laughs. “See? He likes it.” Walt isn’t laughing.",
+      stay: ["Ask Walt again later, when Casey isn’t there", "in", "“Walt,” he says right away. “I didn’t want to hurt her feelings.”"],
+      leave: ["Let it go. He said it doesn’t matter", "The next day it’s “honey.” Walt eats lunch in his room."],
+      end: [
+        "“It doesn’t matter” can mean “I don’t feel safe saying it here.” Ask again, in private.",
+        "“It matters. I just didn’t want any trouble.”"
+      ]
+    },
+    "money-relative": {
+      asked: true,
+      says: "Drew comes in and looks at the floor. “I don’t know,” he says.",
+      text: "Kwame holds out his hand. “Come on, Drew. We’re family.” Drew reaches for his wallet.",
+      stay: [
+        "“Drew, you don’t have to decide now. Do you want to talk first, just us?”",
+        "in",
+        "In the hall, Drew says, “I paid him back in the car.” Then he tells Kwame himself."
+      ],
+      leave: ["Say nothing. It’s Drew’s money", "Kwame leaves with the card. Drew is quiet all evening."],
+      end: [
+        "It’s Drew’s money, but pressure isn’t a choice. Help Drew call the bank, and report it today.",
+        "“I didn’t want to. I didn’t know how to say it.”"
+      ]
+    },
+    meeting: {
+      asked: true,
+      says: "You find Taylor in her room. “I’m not going,” she says. “They never listen.”",
+      text: "Six people are waiting down the hall. It’s still her right to say no.",
+      stay: [
+        "“What would make it a meeting you’d want to go to?”",
+        "in",
+        "“I talk first,” says Taylor. “And you sit next to me.” You go in together."
+      ],
+      leave: ["“Okay. I’ll tell them what you want.”", "You do your best. They ask questions that only Taylor can answer."],
+      end: [
+        "They made a plan with a guess in the middle of it. Ask to meet again, at a time and in a way Taylor picks.",
+        "“You never asked me what I want.”"
+      ]
+    }
+  };
+  const talks = Object.freeze(
+    first.map(talk => {
+      const way = another[talk.id],
+        [opening, ...rest] = talk.nodes.start.choices,
+        [label, next, feedback] = way.stay;
+      return {
+        ...talk,
+        nodes: {
+          ...talk.nodes,
+          start: {
+            ...talk.nodes.start,
+            choices: [{ ...opening, or: [{ next: "another", feedback: way.says, felt: 1, brings: way.asked }] }, ...rest]
+          },
+          another: {
+            text: way.text,
+            choices: [
+              { label, next, feedback, felt: 2, brings: true },
+              { label: way.leave[0], next: "without", feedback: way.leave[1], felt: -3 }
+            ]
+          },
+          without: { end: true, text: way.end[0], said: way.end[1] }
+        }
+      };
+    })
+  );
+  /** What a pick led to. A pick is the number of the choice, or [number, way] when the same choice went another way. */
+  function led(node, pick) {
+    const [index, way = 0] = [].concat(pick),
+      choice = node.choices[index];
+    return way ? { ...choice, ...choice.or[way - 1] } : choice;
+  }
+  /** Which way a choice goes the next time: as written first, then the others in order. */
+  const wayAfter = (choice, times) => times % (1 + (choice.or || []).length);
   const find = id => talks.find(t => t.id === id) || null;
-  /** How the person feels after these choices: "good", "okay" or "left out". */
+  /** How the person feels after these picks: "good", "okay" or "left out". */
   function feeling(talk, picks) {
     let node = talk.start,
       sum = 0;
-    for (const i of picks) {
-      const c = talk.nodes[node].choices[i];
+    for (const pick of picks) {
+      const c = led(talk.nodes[node], pick);
       sum += c.felt;
       node = c.next;
     }
     return sum >= 3 ? "happy" : sum >= 0 ? "calm" : "sad";
   }
-  /** True when any of these choices brought the person into the conversation. */
+  /** True when any of these picks brought the person into the conversation. */
   function brought(talk, picks) {
     let node = talk.start;
-    return picks.some(i => {
-      const c = talk.nodes[node].choices[i];
+    return picks.some(pick => {
+      const c = led(talk.nodes[node], pick);
       node = c.next;
       return Boolean(c.brings);
     });
   }
-  return { talks, find, feeling, brought };
+  return { talks, find, feeling, brought, led, wayAfter };
 })();
 if (typeof module === "object" && module.exports) module.exports = staffTalks;

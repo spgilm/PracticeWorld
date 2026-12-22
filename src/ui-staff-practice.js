@@ -60,6 +60,7 @@ const staffPracticeParts = (() => {
 function renderStaffTalks(page, back, start) {
   const P = staffPracticeParts,
     S = staffTalks,
+    went = new Map(),
     feelings = { happy: "This felt good to {name}", calm: "This was okay for {name}", sad: "{name} felt left out" };
   function list(focus) {
     P.show(
@@ -73,7 +74,7 @@ function renderStaffTalks(page, back, start) {
   }
   function play(talk) {
     const picks = [];
-    (function step(id, mood) {
+    (function step(id, mood, again) {
       const node = talk.nodes[id],
         scene = sceneWithPeople(talk.setting, "role-scene", [
           { name: talk.person, feeling: mood || "calm" },
@@ -83,13 +84,20 @@ function renderStaffTalks(page, back, start) {
         const mood = S.feeling(talk, picks),
           h = P.heading(staffT(feelings[mood], { name: talk.person })),
           again = button(staffT("Try it another way"), () => play(talk), mood === "happy" ? undefined : "vs-primary"),
+          first = [].concat(picks[0])[0],
           more = button(staffT("Choose another talk"), () => list(talk.id), mood === "happy" ? "vs-primary" : undefined);
         academyUsedTool("talks");
         const said = el("blockquote", staffT(node.said), "talk-said");
         said.append(el("footer", talk.person));
         const actions = el("div", undefined, "day-actions");
+        // The same first answer, met with something else.
+        const anotherDay = () => {
+          picks.length = 0;
+          step(talk.start, undefined, first);
+        };
         actions.append(
           again,
+          ...(talk.nodes[talk.start].choices[first].or ? [button(staffT("Same choice, another day"), anotherDay)] : []),
           more,
           scenarioFollowupButton("talk-" + talk.id, staffT(node.text), true),
           button(staffT("Read aloud"), () => practiceLanguage.read([node.said, node.text]))
@@ -103,9 +111,11 @@ function renderStaffTalks(page, back, start) {
           ]),
           said,
           el("p", staffT(node.text), "lesson-prompt"),
-          ...(S.brought(talk, picks)
-            ? [el("p", staffT("You brought {name} into the conversation.", { name: talk.person }), "vs-note")]
-            : [el("p", staffT("Nobody asked {name}. Try it again and turn to them first.", { name: talk.person }), "vs-note")]),
+          ...(S.brought(talk, picks) && mood === "sad"
+            ? [el("p", staffT("You turned to {name} first. Then the talk went on without {name}.", { name: talk.person }), "vs-note")]
+            : S.brought(talk, picks)
+              ? [el("p", staffT("You brought {name} into the conversation.", { name: talk.person }), "vs-note")]
+              : [el("p", staffT("Nobody asked {name}. Try it again and turn to them first.", { name: talk.person }), "vs-note")]),
           actions,
           P.back(back)
         );
@@ -116,42 +126,46 @@ function renderStaffTalks(page, back, start) {
         next = button(
           staffT("Next"),
           () => {
-            const c = node.choices[picks.at(-1)];
+            const c = S.led(node, picks.at(-1));
             step(c.next, c.felt > 0 ? "happy" : c.felt < 0 ? "sad" : "calm");
           },
           "vs-primary"
         );
       next.hidden = true;
+      const take = index => {
+        const key = talk.id + "|" + id + "|" + index,
+          times = went.get(key) || 0,
+          way = S.wayAfter(node.choices[index], times),
+          changed = times > 0 && node.choices[index].or;
+        went.set(key, times + 1);
+        picks.push(way ? [index, way] : index);
+        for (const b of choices.children) b.disabled = true;
+        say.replaceChildren(
+          ...(changed ? [el("strong", staffT("Same choice, another day. This time it goes differently.")), " "] : []),
+          staffT(S.led(node, picks.at(-1)).feedback)
+        );
+        next.hidden = false;
+        next.focus();
+      };
       // The order changes with the step, so the first answer isn't always the better one.
       const order = node.choices.map((_, i) => i);
       if ((talk.id.length + id.length) % 2) order.reverse();
       for (const i of order) {
         const c = node.choices[i];
-        choices.append(
-          button(
-            staffT(c.label),
-            () => {
-              picks.push(i);
-              for (const b of choices.children) b.disabled = true;
-              say.textContent = staffT(c.feedback);
-              next.hidden = false;
-              next.focus();
-            },
-            "lesson-answer"
-          )
-        );
+        choices.append(button(staffT(c.label), () => take(i), "lesson-answer"));
       }
       const actions = el("div", undefined, "day-actions");
       actions.append(
         next,
         button(staffT("Read aloud"), () =>
           practiceLanguage.read(
-            say.textContent ? [node.choices[picks.at(-1)].feedback] : [node.text, ...order.map(i => node.choices[i].label)]
+            say.textContent ? [S.led(node, picks.at(-1)).feedback] : [node.text, ...order.map(i => node.choices[i].label)]
           )
         ),
         button(staffT("Choose another talk"), () => list(talk.id))
       );
       P.show(page, h, scene, el("p", staffT(node.text), "lesson-prompt"), choices, say, actions);
+      if (again !== undefined) take(again);
     })("start");
   }
   const wanted = start && S.find(start);

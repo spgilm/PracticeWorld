@@ -17,6 +17,9 @@ test("a hard conversation by keyboard, ending with how it felt",async({page})=>{
   const d=await tool(page,"talks"); await expect(d.locator("[data-item]")).toHaveCount(8); await d.locator('[data-item="doctor"]').focus(); await page.keyboard.press("Enter");
   for(const name of [/Turn to Robin/,/Robin can answer that/]){ await d.getByRole("button",{name}).focus(); await page.keyboard.press("Enter"); await expect(d.getByRole("button",{name:"Next",exact:true})).toBeFocused(); await page.keyboard.press("Enter"); }
   await expect(d.getByRole("heading",{name:"This felt good to Robin"})).toBeFocused(); await expect(d.locator(".talk-said")).toContainText("She talked to ME."); await expect(d).toContainText("You brought Robin into the conversation.");
+  // The same first answer, on another day: Robin needs more time.
+  await d.getByRole("button",{name:"Same choice, another day",exact:true}).focus(); await page.keyboard.press("Enter"); await expect(d.locator(".lesson-feedback")).toContainText("This time it goes differently."); await expect(d.locator(".lesson-feedback")).toContainText("Robin doesn’t say anything."); await expect(d.getByRole("button",{name:"Next",exact:true})).toBeFocused(); await page.keyboard.press("Enter");
+  await press(d,/Answer for him/); await press(d,"Next"); await expect(d.getByRole("heading",{name:"Robin felt left out"})).toBeFocused(); await expect(d).toContainText("You turned to Robin first. Then the talk went on without Robin.");
 });
 test("watch a scene in words, write a poor note, then a good one",async({page})=>{
   await page.emulateMedia({reducedMotion:"reduce"}); const d=await tool(page,"observe"); await d.locator('[data-item="cup"]').click(); await expect(d.locator(".observe-words")).toContainText("blue cup"); await d.getByText("Read the whole scene").click(); await expect(d.locator(".observe-text li")).toHaveCount(4);

@@ -181,9 +181,9 @@ test("a saved place keeps only the choices, opens at the same step, and is let g
   assert.equal(P.open(P.save({},job,went,0),job,0).at(-1).node,"alexhelps");
 });
 
-test("17 shorter staff scenarios can go another way, and no answer leads to a new kind of ending",()=>{
-  const {courses}=require("../src/staff-academy.js"), {paths:more}=require("../src/staff-branches.js"), open=courses.filter(c=>c.scenario.nodes.start.choices[0].or);
-  assert.equal(open.length,17); assert.equal(Object.keys(more).length,17);
+test("all 41 staff scenarios can go another way, and no answer leads to a new kind of ending",()=>{
+  const {courses}=require("../src/staff-academy.js"), {paths:more}=require("../src/staff-branches.js"), open=courses.filter(c=>c.scenario.nodes.start.choices.some(x=>x.or));
+  assert.equal(open.length,41); assert.equal(Object.keys(more).length,41);
   for(const c of open){
     const report=auditGraph(c.scenario); for(const list of Object.values(report.missing)) assert.deepEqual(list,[],c.id);
     assert.equal(c.scenario.nodes.another.choices.length,2,c.id); assert.ok(report.steps.max>=3,c.id);

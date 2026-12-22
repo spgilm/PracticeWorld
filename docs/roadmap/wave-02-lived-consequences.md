@@ -19,7 +19,8 @@
 | 111 short work and community stories | 2 decisions | 3–6 decisions, 3 or more endings |
 | 123 longer work and community stories | always went the same way | each has a choice that can go another way |
 | 19 calls, texts and posts, 6 conversations | 1–2 decisions, or one way through | 30 choices that can go another way |
-| 17 shorter staff scenarios | 2 decisions | the first answer can go another way; Spanish, Brazilian Portuguese and Haitian Creole are waiting for native review |
+| 41 staff scenarios | 2 or more decisions | the best first answer can go another way; Spanish, Brazilian Portuguese and Haitian Creole are waiting for native review |
+| 8 staff talks | 2 decisions, 3 endings | the best first answer can meet a harder reply, with one more step and a fourth ending; same languages, same review |
 | 33 chapters | 2 decisions | 3 or more, and 21 choices that depend on an earlier chapter |
 
 Branches for the community stories are in `src/story-paths-life.js`, `-places.js`, `-work.js`, `-jobs.js`, `-care.js` and `-more.js`, for the chapters in `src/story-paths-chapters.js`, and for calls, texts and conversations in `src/story-paths-phone.js`. `src/story-paths.js` adds them, so the first version of each story stays readable in its own file.
@@ -46,7 +47,6 @@ Branches for the community stories are in `src/story-paths-life.js`, `-places.js
 
 ## Next
 
-1. The other 24 staff scenarios and the eight staff talks. Add lines to `src/staff-branches.js` and rows to `src/staff-lang-branches.js`.
-2. The vet visit, the situations in "Practice real situations" (`student-situations.js`), and role practice. Their screens call `E.select` without a way, so give them `wayFor` first.
-3. The follow-ups from Wave 1: only the ten pilots have text of their own in the middle steps.
-4. Run Story voices after story text changes, then raise the share in `tests/story-voice.test.js` back to .9.
+1. The vet visit, the situations in "Practice real situations" (`student-situations.js`), and role practice. Their screens call `E.select` without a way, so give them `wayFor` first.
+2. The follow-ups from Wave 1: only the ten pilots have text of their own in the middle steps.
+3. Run Story voices after story text changes, then raise the share in `tests/story-voice.test.js` back to .9.
