@@ -10,7 +10,6 @@ function worldSticker(kind){
  svg.classList.add("world-sticker","symbol-"+kind);
  return svg;
 }
-function worldAACSticker(word){return ({water:"water",help:"help",yes:"yes",no:"no",stop:"no","not now":"no","a break":"calm","somewhere quiet":"calm","more time":"time",again:"time","thank you":"talk"})[word.toLowerCase()]||null;}
 function worldTile(label,fn,kind,tone){const b=button(label,fn,"primary visual-mode world-tile tone-"+tone);b.prepend(worldSticker(kind));return b;}
 
 /* Portraits and welcome scenery are original, local SVG; no external image service. */

@@ -137,7 +137,7 @@ test("a corrupt saved day falls back to the starter day with a notice",async({pa
 test("phrases and feelings edit the private draft without taking a game action",async({page})=>{
   await page.setViewportSize({width:320,height:844});
   await page.goto(url);
-  await press(page,"Open communication tools");
+  await press(page,"Open talk board");
   const dialog=page.getByRole("dialog");
   const board=dialog.locator(".world-aac-board");
   await press(dialog,"Phrases");

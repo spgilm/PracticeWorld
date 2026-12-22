@@ -5,7 +5,7 @@
  */
 const shareSetup=(()=>{
   const MAX=2000;
-  const allowed=[/^practiceworld\.(display\.v1|larger-text\.v1|play-access\.v1|reading\.v1|choices\.v1|simple\.v1|interests\.v1|celebrate\.v1|sky|sounds\.v1|speech-rate|avatar\.v1|guide\.v1)$/,/^practiceworld\.myday\.v2\.(Sun|Moon|Star)$/];
+  const allowed=[/^practiceworld\.(display\.v1|larger-text\.v1|play-access\.v1|reading\.v1|choices\.v1|simple\.v1|interests\.v1|celebrate\.v1|sky|sounds\.v1|speech-rate|avatar\.v1|guide\.v1|talk-board\.v1)$/,/^practiceworld\.myday\.v2\.(Sun|Moon|Star)$/];
   const pick=data=>Object.fromEntries(Object.entries(data).filter(([k,v])=>typeof v==="string"&&allowed.some(r=>r.test(k))));
   const b64url={
     from:bytes=>{ let s=""; for(const b of bytes) s+=String.fromCharCode(b); return btoa(s).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,""); },

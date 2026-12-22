@@ -17,7 +17,7 @@ const practiceLoader=(()=>{
   games:["src/game-memory.js","src/game-find.js","src/game-route.js","src/game-sort.js","src/lemonade.js","src/ui-games.js"],
   chapters:["src/chapters.js","src/ui-chapters.js"],
   mainStreet:["src/ui-main-street.js"],
-  talk:["src/phone-sims.js","src/aac-boards.js","src/ai-partner.js","src/advocacy-cards.js","src/tone.js","src/ui-talk.js"],
+  talk:["src/phone-sims.js","src/ai-partner.js","src/advocacy-cards.js","src/tone.js","src/ui-talk.js"],
   tools:["src/my-tools.js","src/ui-my-tools.js"],
   living:["src/recipes.js","src/money2.js","src/chores.js","src/grocery-trip.js","src/med-routine.js","src/time-skills.js","src/ui-living.js"],
   supporter:["src/goals.js","src/ui-supporter.js"],
@@ -28,6 +28,7 @@ const practiceLoader=(()=>{
   stepVideo:["src/video-store.js","src/ui-step-video.js"],
   setup:["src/backup.js","src/ui-backup.js","src/share-setup.js","src/ui-share-setup.js","src/setup-wizard.js","src/ui-setup-wizard.js"],
   tour:["src/tour.js","src/ui-tour.js"],
+  visit:["src/visit.js","src/ui-visit.js"],
   account:["src/ui-account.js"],
   demo:["src/demo-data.js"],
   // The Staff academy: courses, shifts, notes, glossary and records. Most visits never open it (item 95).

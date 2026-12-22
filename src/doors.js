@@ -11,7 +11,7 @@ const practiceDoors=(()=>{
     games:["openMemoryGame","openFindGame","openRouteGame","openSortGame","openLemonadeStand"],
     chapters:["openChapters","openTownEvent","openVetVisit","openPhotoAlbum"],
     mainStreet:["openMainStreet","openTownPlace"],
-    talk:["openConversation","openPhoneCalls","openVideoCall","openTexting","openSocialSim","openToneGame","openAdvocacyCards","openTalkBoard","openAIPartner"],
+    talk:["openConversation","openPhoneCalls","openVideoCall","openTexting","openSocialSim","openToneGame","openAdvocacyCards","openAIPartner"],
     tools:["openMyTools"],
     living:["openRecipes","openChores","openGroceryTrip","openMedRoutine","openTimeSkills","openMoney2"],
     supporter:["openGoals","openSupporterView"],
@@ -21,6 +21,7 @@ const practiceDoors=(()=>{
     practice:["openMoneyPractice","openMyMeeting","openFeelingsPractice"],
     setup:["openBackup","openShareSetup","openSharedSetup","openSetupWizard"],
     tour:["openTour"],
+    visit:["openVisit"],
     account:["openAccount"],
     search:["openSearch"]
   });

@@ -14,7 +14,7 @@ function openSkillsPractice(storyId) {
   dialog.addEventListener("close",stopSpeech,{once:true});
   const page=el("div");
   const support=el("div",undefined,"lesson-support");
-  support.append(button("Use communication tools",()=>document.getElementById("shared-aac-toggle").click()),
+  support.append(button("Use the talk board",()=>openTalkBoard()),
     button("Quiet space",openQuietSpace));
   dialog.append(page,support);
   const wanted=storyId && data.stories.find(s=>s.id===storyId || s.id==="skill-"+storyId);

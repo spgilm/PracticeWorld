@@ -132,7 +132,7 @@ function openQuietSpace(){
   room.classList.add("quiet-space");
   const art=worldSticker("calm");
   const message=el("p","Take your time. Come back when you are ready.");
-  const talk=button("Use communication tools",()=>document.getElementById("shared-aac-toggle").click());
+  const talk=button("Use the talk board",()=>openTalkBoard());
   const plain=button("Hide picture",()=>{
     art.toggleAttribute("hidden");
     plain.textContent=art.hasAttribute("hidden")?"Show picture":"Hide picture";

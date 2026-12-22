@@ -1,11 +1,11 @@
 /**
  * deep-link.js — Links that open the app straight to one screen, so a visitor can be pointed at
  * the best parts: #go=story:bus-late, #go=place:cafe, #go=game:garden, #go=course:seizure,
- * #go=page:staff, #go=demo, #go=tour. Only known ids are accepted; anything else goes Home.
+ * #go=page:staff, #go=demo, #go=tour, #go=visit. Only known ids are accepted; anything else goes Home.
  */
 const deepLink=(()=>{
   const kinds=["story","place","game","course","page"];
-  const actions=["demo","tour","about"];
+  const actions=["demo","tour","visit","about"];
   /** Parses a location hash. `known` maps each kind to its allowed ids. Returns {kind,id} or null. */
   function parse(hash,known={}) {
     const m=/^#go=([a-z]+)(?::([a-z0-9-]{1,40}))?$/.exec(String(hash||"").trim().toLowerCase());
@@ -64,6 +64,7 @@ function openDeepLink(){
   const {kind,id}=target;
   if(kind==="demo") startDemo();
   else if(kind==="tour") openTour();
+  else if(kind==="visit") openVisit();
   else if(kind==="about") location.href="about.html";
   else if(kind==="page") document.querySelector('#screen button[data-page="'+id+'"]')?.click();
   else if(kind==="place"||kind==="game") launchPractice(id);

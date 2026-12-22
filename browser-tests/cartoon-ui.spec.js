@@ -11,23 +11,38 @@ test("illustrated home and learner cards retain native names and actions",async(
  await page.getByRole("button",{name:"I'd like a sandwich, please.",exact:true}).click();
  await expect(page.locator(".learner-speech .reply")).toHaveText("A sandwich. Would you like a drink with that?");
 });
-test("picture communication starts with eight words and retains all categories and draft",async({page})=>{
+test("the talk board starts with core words, keeps its message between pages and never sends it",async({page})=>{
  await page.goto(url);
- await page.getByRole("button",{name:"Open communication tools",exact:true}).click();
- const aac=page.locator("#shared-aac"),board=aac.locator(".world-aac-board");
- await expect(board.getByRole("button")).toHaveCount(8);
- await expect(board.locator("svg")).toHaveCount(8);
- await board.getByRole("button",{name:"water",exact:true}).click();
- await aac.getByRole("button",{name:"All",exact:true}).click();
- await expect(board.getByRole("button")).toHaveCount(24);
- await board.getByRole("button",{name:"please",exact:true}).click();
- await expect(aac.locator(".world-message")).toHaveText("water please");
- await aac.getByRole("button",{name:"Clarify",exact:true}).click();
- await expect(board.getByRole("button",{name:"again",exact:true})).toBeVisible();
- await aac.getByRole("button",{name:"Undo shared word",exact:true}).click();
- await expect(aac.locator(".world-message")).toHaveText("water");
- await aac.getByRole("button",{name:"Clear shared message",exact:true}).click();
- await expect(aac.locator(".world-message")).toHaveText("Your message is empty.");
+ await page.getByRole("button",{name:"Open talk board",exact:true}).click();
+ const board=page.getByRole("dialog",{name:"Talk board"}), bar=board.locator(".talk-message"), press=name=>board.getByRole("button",{name,exact:true}).click();
+ await expect(bar).toHaveText("Tap words to build a message.");
+ await expect(board.locator(".talk-cell")).toHaveCount(62);
+ await press("I"); await press("want");
+ await press("Quick words");
+ await expect(board.locator(".talk-cell")).toHaveCount(12);
+ await press("a break");
+ await expect(bar).toHaveText("I want a break.");
+ await press("Delete last word");
+ await expect(bar).toHaveText("I want.");
+ await press("Places"); await press("Bus");
+ await expect(board.getByRole("toolbar",{name:"Bus"}).getByRole("button")).toHaveCount(6);
+ await press("Clear");
+ await expect(bar).toHaveText("Tap words to build a message.");
+});
+test("the talk board opens on the right place list and remembers its choices",async({page})=>{
+ await page.goto(url);
+ await page.evaluate(()=>{ const s=storyList.all.find(x=>x.group==="health"); document.querySelectorAll("dialog[open]").forEach(d=>d.close()); return openSkillsPractice(s.id); });
+ await page.getByRole("button",{name:"Use the talk board"}).click();
+ const board=page.getByRole("dialog",{name:"Talk board"});
+ await board.getByText(/^Board settings/).click();
+ await board.getByLabel("Open on").selectOption("feelings");
+ await board.getByLabel("Larger tiles").check();
+ await board.getByRole("button",{name:"Close talk board"}).click();
+ await expect(page.getByRole("dialog",{name:"Work and community practice"})).toBeVisible();
+ await page.reload();
+ await page.getByRole("button",{name:"Open talk board",exact:true}).click();
+ await expect(board.getByRole("toolbar",{name:"Feelings"})).toBeVisible();
+ await expect(board.locator(".talk-page")).toHaveClass(/large-tiles/);
 });
 test("illustrated learner and AAC layouts remain within a narrow viewport",async({page})=>{
  await page.setViewportSize({width:320,height:900});
@@ -35,9 +50,9 @@ test("illustrated learner and AAC layouts remain within a narrow viewport",async
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
  await page.getByRole("button",{name:"Visit the café",exact:true}).click();
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
- await page.getByRole("button",{name:"Open communication tools",exact:true}).click();
+ await page.getByRole("button",{name:"Open talk board",exact:true}).click();
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
- expect(await page.locator(".world-aac-tile").first().evaluate(n=>n.getBoundingClientRect().height)).toBeGreaterThanOrEqual(48);
+ expect(await page.locator(".talk-cell").first().evaluate(n=>n.getBoundingClientRect().height)).toBeGreaterThanOrEqual(48);
 });
 
 test("dashboard is the immediate illustrated game entry, not an audio settings page",async({page})=>{

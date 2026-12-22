@@ -21,7 +21,7 @@ const practiceLessons = (() => {
   };
   const student=[
     {title:"Ask for a break",art:"calm",steps:[
-      ["The lunchroom is loud. You want quiet. What can you say or show?",["I want music","I need quiet"],1,"You can speak, point or use Sensory in Communication tools."],
+      ["The lunchroom is loud. You want quiet. What can you say or show?",["I want music","I need quiet"],1,"You can speak, point or use Senses on the talk board."],
       ["You are still taking a break. Someone asks if you are ready. You need more time.",["I need more time","I am ready"],0,"You can ask for more time. You decide when you feel ready."]]},
     {title:"My body, my choice",art:"talk",steps:[
       ["A friend asks for a hug. You want to wave instead.",["No thanks. I will wave.","I have to hug them."],0,"You choose how to say hello. You can also say no."],

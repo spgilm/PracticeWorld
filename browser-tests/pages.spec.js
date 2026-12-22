@@ -30,7 +30,7 @@ test("a support person can reorder the day without marking it done",async({page}
   await expect(first.getByRole("heading")).toHaveText("First Breakfast");
   await expect(control(first,"Done")).toBeVisible();
 });
-for(const [entry,exit] of [["Staff practice","Close Staff practice"],["Audio settings","Close"],["Play preferences","Close preferences"],["Open communication tools","Close communication tools"]]){
+for(const [entry,exit] of [["Staff practice","Close Staff practice"],["Audio settings","Close"],["Play preferences","Close preferences"],["Open talk board","Close talk board"]]){
   test(entry+" supports backdrop, X and Escape with focus return",async({page})=>{
     await page.goto(url);
     if(entry==="Staff practice")await press(page,"Staff");
@@ -179,7 +179,7 @@ for(const [width,height,large] of [[320,640,true],[390,844,false],[844,390,false
    if(errors.length) issues.push([screen,errors]);
   }
   const dialog=page.getByRole("dialog");
-  for(const name of ["Open communication tools","Play preferences","Audio settings","Quiet space"]){
+  for(const name of ["Open talk board","Play preferences","Audio settings","Quiet space"]){
    await press(page,name);
    await inspect(name);
    await page.keyboard.press("Escape");
@@ -244,7 +244,7 @@ for (const width of [320,768,1280]) test("fewer pictures keeps activity names an
   await press(page,"Places");
   await expect(control(page,"Visit the café")).toBeVisible();
   await expect(page.locator(".world-quick-grid svg:visible")).toHaveCount(0);
-  await press(page,"Open communication tools");
+  await press(page,"Open talk board");
   await expect(page.locator(".world-aac-board svg:visible")).toHaveCount(8);
   await page.keyboard.press("Escape");
   await press(page,"Play preferences");

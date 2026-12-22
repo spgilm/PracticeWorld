@@ -27,7 +27,7 @@ test("repeat learner cycles and report retained heap and DOM counters", async ({
     const values = [];
     for (const label of ["Start playing", "Visit the café", "I'd like a sandwich, please."]) values.push(await click(label));
     await expect(page.locator(".learner-speech .reply")).toHaveText("A sandwich. Would you like a drink with that?");
-    for (const label of ["Open communication tools", "Close communication tools", "Leave conversation",
+    for (const label of ["Open talk board", "Close talk board", "Leave conversation",
       "Make a café snack", "Add Bread"]) values.push(await click(label));
     await expect(page.locator(".cafe-stack svg")).toHaveCount(1);
     values.push(await click("Choose a scenario"));

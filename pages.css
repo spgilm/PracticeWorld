@@ -85,3 +85,5 @@ footer.page-foot{border-top:1px solid var(--line);padding:1.5rem clamp(1rem,4vw,
 .transcript summary{cursor:pointer;font-weight:700;padding:.5rem 0}
 .transcript li{margin:.35rem 0}
 .stop .note{color:var(--ink-soft);font-size:.92rem}
+.start-visit{display:inline-block;margin:0 .5rem .5rem 0;padding:.8rem 1.2rem;border-radius:999px;background:#0d7a6f;color:#fff;font-weight:700;text-decoration:none}
+.start-visit:is(:hover,:focus-visible){text-decoration:underline}

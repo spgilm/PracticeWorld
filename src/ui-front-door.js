@@ -20,7 +20,7 @@ function openFrontDoor(){
   }
   const extras=el("div",undefined,"front-door-extras");
   if(typeof startDemo==="function") extras.append(button("Just looking? Explore with sample data",()=>{ remember("player"); dialog.close(); startDemo(); },"front-door-demo"));
-  if(typeof openTour==="function") extras.append(button("Show me around",()=>{ remember("player"); dialog.close(); openTour(); }));
+  extras.append(button("See the project in 2 minutes",()=>{ remember("player"); dialog.close(); openVisit(); },"front-door-visit"),button("Show me around Home",()=>{ remember("player"); dialog.close(); openTour(); }));
   dialog.append(hero,pitch,sub,doors,extras);
   dialog.addEventListener("close",()=>{ if(!savedRole()) remember("player"); },{once:true});
   function remember(id){ try { localStorage.setItem(frontDoor.KEY,id); } catch {} }

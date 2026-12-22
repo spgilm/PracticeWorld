@@ -8,7 +8,7 @@ function openLessons(audience,practice=false) {
   dialog.addEventListener("close",stopSpeech,{once:true});
   const page=el("div");
   const support=el("div",undefined,"lesson-support");
-  support.append(button("Use communication tools",()=>document.getElementById("shared-aac-toggle").click()),
+  support.append(button("Use the talk board",()=>openTalkBoard()),
     button("Quiet space",openQuietSpace));
   dialog.append(page,support);
 

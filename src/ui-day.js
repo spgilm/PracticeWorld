@@ -505,6 +505,7 @@ const dayWorkspace = (() => {
     document.body.append(dialog);
     dialog.addEventListener("close",()=>dialog.remove(),{once:true});
     dialog.showModal();
+    arriveFrom.play(dialog);
     heading.focus();
     return dialog;
   }

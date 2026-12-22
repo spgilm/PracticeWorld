@@ -1,56 +1,13 @@
 /**
- * Shared communication panel, transient message composition and custom vocabulary. Never sends draft text to gameplay or persistence.
- * Classic deferred script: definitions are loaded before app.js; shell state is read only when called.
+ * ui-aac.js — The Talk board: one place to build and say a message, from any screen. It is in the first load, so it opens
+ * at once and works without internet. The message and words added "for now" stay in memory and clear with the session.
+ * Boards someone saves stay on this device. A message is never sent to a game, a story or a log.
  */
 "use strict";
-
-// AccessFlow authored vocabulary. Selecting a tile edits only the private draft.
-const sharedVocabulary = {
-  phrases: [
-    ["I want that", "🤲"],
-    ["I need help", "🙋"],
-    ["I need a break", "🧘"],
-    ["I don’t understand", "❓"],
-    ["Say it again", "🔁"],
-    ["Show me", "👀"],
-    ["This is too much", "🧱"],
-    ["I’m finished", "✅"],
-    ["I need a drink", "💧"],
-    ["I need the bathroom", "🚻"],
-    ["Something hurts", "⚠️"],
-    ["I need more time", "⏳"]
-  ],
-  sensory: [
-    ["I need quiet", "🤫"],
-    ["It is too loud", "🔇"],
-    ["I want headphones", "🎧"],
-    ["I need a break", "🧘"],
-    ["I need a walk", "🚶"],
-    ["I want music", "🎵"],
-    ["I need space", "↔️"],
-    ["Please dim the lights", "💡"]
-  ],
-  feelings: [
-    ["Happy", "🙂"],
-    ["Sad", "😢"],
-    ["Mad", "😠"],
-    ["Worried", "😟"],
-    ["Confused", "😕"],
-    ["Tired", "😴"],
-    ["Sick", "🤒"],
-    ["Excited", "🤩"]
-  ],
-};
-
-const aacGroups=[
-  ["quick","Quick words"],["all","All"],["core","Core"],["support","Needs"],
-  ["repair","Clarify"],["phrases","Phrases"],["feelings","Feelings"],
-  ["sensory","Sensory"],["custom","My words"]
-];
-const boardPreferences=new Map();
 const inactiveBoards=new Map();
+const boardChoiceKey="practiceworld.talk-board.v1";
 
-/** Move the live word list and both drafts together. Never write them to storage. */
+/** Move the words and the message together when the schedule profile changes. Never write them to storage. */
 function switchPracticeBoard(previous,next) {
   if(previous===next) return;
   stopSpeech();
@@ -62,84 +19,136 @@ function switchPracticeBoard(previous,next) {
   inactiveBoards.delete(next);
   document.getElementById("shared-aac")?.replaceChildren();
 }
-
-function boardSettings(profile,preferences,board) {
-  const panel=el("details",undefined,"aac-settings");
-  const select=el("select");
-  for(const [id,label] of aacGroups) {
-    const option=el("option",label);
-    option.value=id;
-    select.append(option);
-  }
-  select.value=preferences.start;
-  select.onchange=()=>{preferences.start=select.value;};
-  const start=el("label","Open next time on");
-  start.append(select);
-  const large=el("input");
-  large.type="checkbox";
-  large.checked=preferences.large;
-  large.onchange=()=>{
-    preferences.large=large.checked;
-    board.classList.toggle("large-tiles",large.checked);
-  };
-  board.classList.toggle("large-tiles",large.checked);
-  const size=el("label");
-  size.append(large,document.createTextNode("Larger tiles"));
-  panel.append(el("summary","Board settings · "+profile),start,size,
-    el("p","Switch profiles in My day. Settings last until reload. Anyone in this tab can switch profiles."));
-  return panel;
+/** Board choices for one schedule profile. */
+function boardChoices(profile) {
+  let all={};
+  try { const raw=JSON.parse(localStorage.getItem(boardChoiceKey)||"{}"); if(raw&&typeof raw==="object"&&!Array.isArray(raw)) all=raw; } catch {}
+  const mine=aacBoards.cleanChoices(Object.hasOwn(all,profile)?all[profile]:null);
+  return {...mine,save(change){ Object.assign(mine,change); all[profile]=aacBoards.cleanChoices(mine); try { localStorage.setItem(boardChoiceKey,JSON.stringify(all)); } catch {} return mine; }};
 }
 
 /**
- * Install the persistent optional AAC panel beside the navigation.
- * @returns {void} Creates DOM and binds a native toggle; call once during shell startup.
+ * Install the Talk board beside the navigation.
+ * @returns {void} Creates the dialog and its button; call once during shell startup.
  */
 function installSharedAAC(){
- const nav=document.querySelector('nav[aria-label="Practice modes"]'),root=el("dialog",undefined,"shared-aac");
- root.id="shared-aac";root.setAttribute("aria-label","Shared communication tools");
- const toggle=button("Open communication tools",()=>{if(root.open){root.close();}else{refreshSharedAAC();root.showModal();toggle.setAttribute("aria-expanded","true");root.querySelector("h2").focus();}});
- toggle.id="shared-aac-toggle";toggle.dataset.secondaryScan="true";toggle.setAttribute("aria-controls",root.id);toggle.setAttribute("aria-expanded","false");
- // A native dialog closes on Escape too (not only the two explicit close buttons), so centralize the shared cleanup here instead of duplicating it at every close path.
- root.addEventListener("close",()=>{stopSpeech();toggle.setAttribute("aria-expanded","false");restoreDialogFocus(root,toggle);});
- nav.append(toggle);nav.after(root);
+  const nav=document.querySelector('nav[aria-label="Practice modes"]'), root=el("dialog",undefined,"shared-aac talk-board");
+  root.id="shared-aac"; root.setAttribute("aria-label","Talk board");
+  const toggle=button("Open talk board",()=>root.open?root.close():openTalkBoard());
+  toggle.id="shared-aac-toggle"; toggle.dataset.secondaryScan="true"; toggle.setAttribute("aria-controls",root.id); toggle.setAttribute("aria-expanded","false");
+  // A native dialog closes on Escape too, so the shared cleanup lives here rather than at each way of closing.
+  root.addEventListener("close",()=>{ stopSpeech(); toggle.setAttribute("aria-expanded","false"); restoreDialogFocus(root,toggle); });
+  nav.append(toggle); nav.after(root);
 }
 /**
- * Close and clear the shared AAC DOM on session reset.
- * @returns {void} Hides panel and resets toggle expanded state. Clears the `open` attribute directly rather than calling close(), so a mid-session reset does not also fire the close-cleanup's focus change.
+ * Close and clear the board on session reset. Clears the `open` attribute directly rather than calling close(),
+ * so a mid-session reset does not also move focus.
  */
-function resetSharedAAC(){inactiveBoards.clear();const root=document.getElementById("shared-aac");if(root){root.open=false;root.replaceChildren();document.getElementById("shared-aac-toggle").setAttribute("aria-expanded","false");}}
-/**
- * Render the communication board using the current transient draft and vocabulary.
- * @returns {void} Rebuilds board and binds composition, local speech, break and close actions; does not persist messages.
- */
-function refreshSharedAAC(selectedGroup){
- const profile=dayWorkspace.profile();
- if(!boardPreferences.has(profile)) boardPreferences.set(profile,{start:"quick",large:false});
- const preferences=boardPreferences.get(profile);
- const root=document.getElementById("shared-aac");root.replaceChildren();const h=el("h2","Communication tools");h.tabIndex=-1;const header=el("div",undefined,"audio-tools-header");header.append(h,dialogExit(root,"Close communication tools"));root.append(header);
- const msg=el("p",sharedDraft.join(" ")||"Your message is empty.","world-message");msg.setAttribute("aria-live","polite");root.append(el("h3","My message"),msg);
- const board=el("div",undefined,"board world-aac-board");
- const sync=()=>{msg.textContent=sharedDraft.join(" ")||"Your message is empty.";};
- const categories=el("div",undefined,"world-aac-categories");let group=selectedGroup ?? preferences.start;
- const all=A.board("all",personalWords),quick=["water","a break","help","yes","no","more time","stop","thank you"];
- function draw(){
-  board.replaceChildren();
-  const extended=sharedVocabulary[group];
-  board.classList.toggle("phrase-board",Boolean(extended));
-  const entries=extended || (group==="quick"?[...quick.map(w=>all.find(([word])=>word===w)).filter(Boolean),...A.board("custom",personalWords)]:A.board(group,personalWords));
-  if(!entries.length) board.append(el("p","Add a word below to start your board."));
-  for(const [i,[word,symbol]] of entries.entries()){const b=button(word,()=>{if(sharedDraft.length<24){sharedDraft=[...sharedDraft,word];sync();}},"world-aac-tile tone-"+["sky","sun","mint","lilac","rose"][i%5]);const kind=worldAACSticker(word);if(kind)b.prepend(worldSticker(kind));else{const icon=el("span",symbol,"world-aac-symbol");icon.setAttribute("aria-hidden","true");b.prepend(icon);}b.dataset.scan="true";board.append(b);}
-  for(const b of categories.querySelectorAll("button"))b.setAttribute("aria-pressed",String(b.dataset.group===group));
- }
- categories.setAttribute("role","group");
- categories.setAttribute("aria-label","Word categories");
- for(const [id,label] of aacGroups){
-  const b=button(label,()=>{group=id;draw();});
-  b.dataset.group=id;
-  categories.append(b);
- }
- root.append(boardSettings(profile,preferences,board),categories,board);
- draw();
- const input=el("input");input.maxLength=40;input.setAttribute("aria-label","Shared custom word");
- const custom=el("div",undefined,"world-aac-custom");custom.append(input,button("Add shared word",()=>{try{personalWords=A.addCustom(personalWords,input.value);refreshSharedAAC("custom");root.querySelector("h2").focus();}catch{announce("Choose a new word up to 40 characters.");}}));const actions=el("div",undefined,"world-aac-actions");actions.append(button("Undo shared word",()=>{sharedDraft=sharedDraft.slice(0,-1);sync();}),button("Clear shared message",()=>{sharedDraft=[];sync();}),button("Speak shared message",()=>practiceAudio.readText(sharedDraft.join(" "))),button("Request a break",()=>document.getElementById("pause").click()));actions.children[2].classList.add("world-say");root.append(actions,custom,...manualScanControls(root));
+function resetSharedAAC(){
+  inactiveBoards.clear();
+  const root=document.getElementById("shared-aac");
+  if(root){ root.open=false; root.replaceChildren(); document.getElementById("shared-aac-toggle").setAttribute("aria-expanded","false"); }
+}
+/** Opens the Talk board over whatever is on screen. */
+function openTalkBoard(page){
+  const root=document.getElementById("shared-aac");
+  if(root.open) return;
+  // The place someone is in decides which place list shows first. The pages keep their order.
+  const scene=[...document.querySelectorAll("dialog[open] [data-setting],#screen [data-setting]")].pop();
+  refreshSharedAAC(typeof page==="string"?page:undefined,aacBoards.placeFor(scene?.dataset.setting));
+  root.showModal();
+  document.getElementById("shared-aac-toggle").setAttribute("aria-expanded","true");
+  root.querySelector("h2").focus();
+}
+
+/** Draws the board from the current message and words. Nothing typed here is saved unless someone chooses to. */
+function refreshSharedAAC(startPage,place="cafe"){
+  const kit=aacBoards, profile=dayWorkspace.profile(), choices=boardChoices(profile), root=document.getElementById("shared-aac");
+  const header=el("div",undefined,"audio-tools-header"), title=el("h2","Talk board"); title.tabIndex=-1;
+  header.append(title,dialogExit(root,"Close talk board"));
+  const bar=el("p",undefined,"talk-message"); bar.setAttribute("role","status"); bar.setAttribute("aria-label","My message");
+  const body=el("div",undefined,"talk-page");
+  const draw=()=>{ bar.textContent=sharedDraft.length?kit.sentence(sharedDraft):"Tap words to build a message."; };
+  const say=text=>{ if(text) practiceAudio.readText(text); };
+  const actions=el("div",undefined,"talk-actions");
+  actions.append(button("Say it",()=>say(kit.sentence(sharedDraft)),"talk-say"),button("Delete last word",()=>{ sharedDraft=sharedDraft.slice(0,-1); draw(); }),button("Clear",()=>{ sharedDraft=[]; draw(); }));
+  function tap(text){
+    if(sharedDraft.length>=24){ announce("The message is full. Say it or clear it first."); return; }
+    sharedDraft=[...sharedDraft,text]; draw();
+    if(choices.say) say(text);
+  }
+  /** Words as a grid. One Tab stop; arrow keys move between words. */
+  function gridOf(cells,label){
+    const grid=el("div",undefined,"talk-grid"); grid.setAttribute("role","toolbar"); grid.setAttribute("aria-label",label);
+    cells.forEach((c,i)=>{
+      const b=button("",()=>tap(c.text),"talk-cell"), pic=el("span",c.pic,"talk-pic");
+      pic.setAttribute("aria-hidden","true"); b.style.setProperty("--cell",c.color||"#fff"); b.append(pic,el("span",c.text));
+      b.tabIndex=i===0?0:-1; b.dataset.scan="true"; grid.append(b);
+    });
+    grid.addEventListener("keydown",e=>{
+      const all=[...grid.children], i=all.indexOf(e.target), across=all.filter(n=>n.offsetTop===all[0].offsetTop).length||1;
+      const to={ArrowRight:i+1,ArrowLeft:i-1,ArrowDown:i+across,ArrowUp:i-across,Home:0,End:all.length-1}[e.key];
+      if(i<0||to===undefined) return;
+      e.preventDefault();
+      const next=all[Math.min(all.length-1,Math.max(0,to))];
+      for(const b of all) b.tabIndex=b===next?0:-1;
+      next.focus();
+    });
+    return grid;
+  }
+  const lists={quick:["Quick words",kit.quick],feelings:["Feelings",kit.feelings],senses:["Senses",kit.senses],phrases:["Phrases",kit.sayings]};
+  function show(key){
+    body.dataset.page=key;
+    if(key==="core"){
+      const legend=el("ul",undefined,"talk-legend"); legend.setAttribute("aria-label","What the colors mean");
+      for(const [name,color] of Object.values(kit.types)){ const li=el("li",name); li.style.setProperty("--cell",color); legend.append(li); }
+      body.replaceChildren(gridOf(kit.core.map(w=>({text:w.word,pic:w.pic,color:kit.types[w.type][1]})),"Core words"),legend);
+    }
+    else if(key==="places"){
+      const words=el("div");
+      const pick=pageChoices("Place",Object.entries(kit.phrases).map(([id,p])=>[id,p.title]),place,id=>{ place=id; words.replaceChildren(gridOf(kit.phrases[id].items,kit.phrases[id].title)); });
+      body.replaceChildren(pick,words);
+    }
+    else if(key==="mine") mine();
+    else body.replaceChildren(gridOf(lists[key][1],lists[key][0]));
+  }
+  function mine(){
+    const parts=[];
+    if(personalWords.length) parts.push(el("h3","For now"),gridOf(personalWords.map(text=>({text,pic:"⭐"})),"Words for now"));
+    kit.load().forEach((board,at)=>{
+      const remove=button("Delete "+board.name,()=>{ kit.save(kit.load().filter((_,i)=>i!==at)); mine(); announce(board.name+" was deleted."); body.querySelector("input")?.focus(); },"talk-remove");
+      parts.push(el("h3",board.name),gridOf(board.cells,board.name),remove);
+    });
+    if(!parts.length) parts.push(el("p","Add your own words here.","vs-note"));
+    const word=el("input"), label=el("label","Add a word or phrase","vs-field"); word.maxLength=40; word.id="talk-word"; label.append(word);
+    const add=(where,after)=>button(where,()=>{ try { after(word.value.trim()); mine(); document.getElementById("talk-word").focus(); } catch { announce("Choose a new word up to 40 characters."); } });
+    const row=el("div",undefined,"talk-add");
+    row.append(add("Add for now",text=>{ personalWords=A.addCustom(personalWords,text); announce(text+" was added. It clears when practice starts over."); }),
+      add("Save on this device",text=>{
+        if(!text) throw new Error("empty");
+        const boards=kit.load(), own=boards.find(b=>b.name==="My words");
+        if(own){ if(own.cells.length>=24||own.cells.some(c=>c.text===text)) throw new Error("full or there"); own.cells.push({text,pic:"⭐"}); } else if(boards.length>=6) throw new Error("full"); else boards.push({name:"My words",cells:[{text,pic:"⭐"}]});
+        kit.save(boards); announce(text+" was saved.");
+      }));
+    const form=el("details",undefined,"talk-make"), name=el("input"), cells=el("textarea"); form.append(el("summary","Make my own board"));
+    name.id="board-name"; name.maxLength=30; const nameLabel=el("label","Board name","vs-field"); nameLabel.append(name);
+    cells.id="board-cells"; cells.rows=5; const cellLabel=el("label","One word or phrase per line (start with an emoji if you like)","vs-field"); cellLabel.append(cells);
+    form.append(nameLabel,cellLabel,button("Save board",()=>{
+      const list=cells.value.split("\n").map(l=>l.trim()).filter(Boolean).map(l=>{ const m=l.match(/^(\p{Extended_Pictographic}\uFE0F?)\s*(.*)$/u); return m?{pic:m[1],text:m[2]}:{pic:"⭐",text:l}; });
+      if(!name.value.trim()||!list.length){ announce("Give the board a name and at least one word."); return; }
+      if(kit.load().length>=6){ announce("There is room for six boards. Delete one first."); return; }
+      kit.save([...kit.load(),{name:name.value,cells:list}]); mine(); announce("Board saved.");
+    },"vs-primary"));
+    body.replaceChildren(...parts,label,row,form);
+  }
+  // Choices for this board, kept for each schedule profile.
+  const settings=el("details",undefined,"aac-settings"), start=el("select"), startLabel=el("label","Open on ");
+  for(const [id,name] of kit.pages){ const o=el("option",name); o.value=id; start.append(o); }
+  start.value=choices.start; start.onchange=()=>choices.save({start:start.value}); startLabel.append(start);
+  const check=(text,key,after)=>{ const box=el("input"), row=el("label"); box.type="checkbox"; box.checked=choices[key]; box.onchange=()=>{ choices.save({[key]:box.checked}); choices[key]=box.checked; after?.(); }; row.append(box,document.createTextNode(text)); return row; };
+  const size=()=>body.classList.toggle("large-tiles",choices.large);
+  settings.append(el("summary","Board settings · "+profile),startLabel,check("Larger tiles","large",size),check("Say each word when I tap it","say"),el("p","These choices belong to the "+profile+" schedule profile."));
+  root.replaceChildren(header,bar,actions,pageChoices("Boards",kit.pages,startPage||choices.start,show),body,
+    button("Request a break",()=>document.getElementById("pause").click(),"talk-break"),settings,...manualScanControls(root));
+  size(); draw();
 }

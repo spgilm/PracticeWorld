@@ -221,51 +221,6 @@ function openAdvocacyCards(){
   grid();
 }
 
-function openTalkBoard(){
-  const A=aacBoards;
-  const dialog=dayWorkspace.open("Talk board");
-  dialog.classList.add("talk-board");
-  const bar=el("div",undefined,"talk-message"); bar.setAttribute("role","status"); bar.setAttribute("aria-label","Message");
-  let words=[];
-  const tools=el("div",undefined,"day-actions");
-  const speakAll=button("Say it",()=>{ const s=A.sentence(words); if(s) practiceAudio.readText(s); }),clear=button("Clear",()=>{ words=[]; draw(); }),back=button("Delete last word",()=>{ words.pop(); draw(); });
-  tools.append(speakAll,back,clear);
-  const tabs=el("div"); const body=el("div");
-  dialog.append(bar,tools,tabs,body);
-  const draw=()=>{ bar.textContent=words.length?A.sentence(words):"Tap words to build a message."; };
-  const tap=text=>{ words.push(text); draw(); practiceAudio.readText(text); };
-  function gridOf(cells){
-    const grid=el("div",undefined,"talk-grid"); grid.setAttribute("role","toolbar"); grid.setAttribute("aria-label","Words");
-    cells.forEach((c,i)=>{ const b=button("",()=>tap(c.text),"talk-cell"); b.style.setProperty("--cell",c.color||"#fff"); b.append(el("span",c.pic,"talk-pic"),el("span",c.text)); b.tabIndex=i===0?0:-1; b.dataset.i=i; grid.append(b); });
-    grid.addEventListener("keydown",e=>{
-      const cols=Math.max(1,Math.round(grid.clientWidth/(grid.firstChild?.clientWidth||100)))||6;
-      const i=Number(e.target.dataset.i), move={ArrowRight:1,ArrowLeft:-1,ArrowDown:cols,ArrowUp:-cols}[e.key];
-      if(move===undefined) return; e.preventDefault();
-      const next=grid.children[Math.min(grid.children.length-1,Math.max(0,i+move))];
-      for(const b of grid.children) b.tabIndex=-1; next.tabIndex=0; next.focus();
-    });
-    return grid;
-  }
-  function show(key){
-    if(key==="core"){ const legend=el("ul",undefined,"talk-legend"); for(const [,[label,color]] of Object.entries(A.types)){ const li=el("li",label); li.style.setProperty("--cell",color); legend.append(li); }
-      body.replaceChildren(legend,gridOf(A.core.map(w=>({text:w.word,pic:w.pic,color:A.types[w.type][1]})))); }
-    else if(key==="mine") mine();
-    else body.replaceChildren(gridOf(A.phrases[key].items.map(p=>({text:p.text,pic:p.pic,color:"#fff"}))));
-  }
-  function mine(){
-    const boards=A.load(), box=el("div");
-    for(const b of boards){ box.append(el("h4",b.name),gridOf(b.cells.map(c=>({text:c.text,pic:c.pic,color:"#fff"})))); }
-    const form=el("details",undefined,"talk-make"); form.append(el("summary","Make my own board"));
-    const name=el("input"); name.id="board-name"; name.maxLength=30; const nl=el("label","Board name","vs-field"); nl.append(name);
-    const cells=el("textarea"); cells.id="board-cells"; cells.rows=5; const cl=el("label","One word or phrase per line (start with an emoji if you like)","vs-field"); cl.append(cells);
-    form.append(nl,cl,button("Save board",()=>{ const list=cells.value.split("\n").map(l=>l.trim()).filter(Boolean).map(l=>{ const m=l.match(/^(\p{Extended_Pictographic}\uFE0F?)\s*(.*)$/u); return m?{pic:m[1],text:m[2]}:{pic:"⭐",text:l}; });
-      A.save([...A.load(),{name:name.value,cells:list}]); announce("Board saved."); mine(); },"vs-primary"));
-    body.replaceChildren(box,form);
-  }
-  tabs.append(pageChoices("Boards",[["core","Core words"],...Object.entries(A.phrases).map(([k,v])=>[k,v.title]),["mine","My boards"]],"core",show));
-  draw();
-}
-
 function openAIPartner(){
   const P=aiPartner;
   const dialog=dayWorkspace.open("Practice partner");

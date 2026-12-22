@@ -3204,3 +3204,30 @@ main:has(.world-home) nav[aria-label="Practice modes"] :is(#home,#pause){display
  body:not(.large,.letters-wider,.big-buttons) header .world-brand .brand{font-size:0;letter-spacing:0;gap:0}
  body:not(.large,.letters-wider,.big-buttons) header .brand svg{width:46px;height:46px}
 }
+
+/* One Talk board: the message on top, then pages of words. */
+.talk-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0 14px}
+.shared-aac .talk-actions button,.shared-aac .talk-add button{margin:0;text-align:center;justify-content:center}
+.shared-aac .talk-actions .talk-say{background:var(--sea);color:#fff;border-color:var(--sea)}
+dialog.shared-aac.talk-board{max-width:820px}
+.talk-page{min-width:0}
+.talk-page.large-tiles .talk-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,9.5rem),1fr))}
+.talk-page.large-tiles .talk-cell{min-height:8rem;font-size:1.25rem}
+.talk-page.large-tiles .talk-pic{font-size:2.8rem}
+.talk-add{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0 14px}
+.shared-aac :is(.talk-remove,.talk-break){display:block;margin:6px auto 14px}
+.shared-aac .talk-legend{justify-content:center}
+
+/* The guided visit: a card at the bottom of the page or of the open window. */
+.visit-card{position:fixed;inset:auto 12px 12px;z-index:60;max-width:40rem;margin-inline:auto;padding:14px 18px;border-radius:18px;background:#142b50;color:#fff;box-shadow:0 12px 40px #0a233688}
+.visit-card.in-window{position:sticky;inset:auto auto 0;margin:16px auto 0}
+.visit-card h2{margin:0 0 4px;font-size:1.3rem;color:#fff}
+.visit-card p{margin:.2rem 0 .5rem;line-height:1.45}
+.visit-card .visit-count{margin:0;font-weight:650;color:#a8ecdc}
+.visit-card .visit-made{color:#dbe7f5;font-size:.95em}
+.visit-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.visit-card .visit-actions button{margin:0;min-height:46px}
+.visit-card .visit-actions button:not(.primary){background:#fff;color:#142b50}
+.visit-card .visit-actions .primary{background:#a8ecdc;color:#0d2b2a;border-color:#a8ecdc}
+.visit-card a{color:#fff;font-weight:700;padding:.7rem .4rem;text-underline-offset:3px}
+.visit-card :focus-visible{outline-color:#ffd66b}

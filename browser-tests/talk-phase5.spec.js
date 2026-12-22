@@ -99,15 +99,17 @@ test("talk board: arrows move through the grid, a sentence builds, and a custom 
   await d.locator(".talk-cell").filter({hasText:/^🤲want$/}).click();
   await d.locator(".talk-cell").filter({hasText:/^💧water$/}).click();
   await expect(d.locator(".talk-message")).toHaveText("I want water.");
-  await d.getByRole("button",{name:"My boards"}).click();
+  await d.getByRole("button",{name:"My words",exact:true}).click();
   await d.getByText("Make my own board").click();
   await d.getByLabel("Board name").fill("Bowling");
   await d.getByLabel(/One word or phrase per line/).fill("🎳 My turn\nNice shot!");
   await d.getByRole("button",{name:"Save board"}).click();
   await page.reload();
   await page.evaluate(()=>openTalkBoard());
-  await page.locator("dialog.talk-board").getByRole("button",{name:"My boards"}).click();
+  await page.locator("dialog.talk-board").getByRole("button",{name:"My words",exact:true}).click();
   await expect(page.locator("dialog.talk-board")).toContainText("Nice shot!");
+  await page.locator("dialog.talk-board").getByRole("button",{name:"Delete Bowling"}).click();
+  await expect(page.locator("dialog.talk-board")).not.toContainText("Nice shot!");
 });
 
 test("without WebGPU the practice partner falls back to conversations",async({page})=>{
