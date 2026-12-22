@@ -61,11 +61,12 @@ test("finish a full workday with the keyboard",async({page})=>{
 
 test("benefits basics open and read aloud",async({page})=>{
   await page.goto(url);
-  await page.evaluate(()=>{ window.read=[]; const r=practiceAudio.readText; practiceAudio.readText=t=>{ window.read.push(t); }; openBenefits(); });
+  await page.evaluate(()=>{ window.read=[]; window.privateRead=[]; practiceAudio.readAuthored=t=>{ window.read.push(t); }; practiceAudio.readText=t=>{ window.privateRead.push(t); }; openBenefits(); });
   const d=page.locator("dialog.benefits");
   await expect(d).toContainText("Talk to a free benefits counselor");
   await d.locator(".benefits-card").first().getByRole("button",{name:"Read aloud"}).click();
   expect((await page.evaluate(()=>window.read)).join(" ")).toContain("Gross pay");
+  expect(await page.evaluate(()=>window.privateRead)).toEqual([]);
 });
 
 test("job coach mode: build a set, practice it and print the checklist",async({page})=>{

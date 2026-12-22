@@ -37,3 +37,46 @@ test("recordings match the stories, stay small and are nearly complete",{skip:!O
   // jsDelivr stops serving a repository that grows past 50 MB.
   assert.ok(bytes<12e6,(bytes/1e6).toFixed(1)+" MB of story voices");
 });
+
+/** A browser-shaped audio element with no seeked event when it starts at zero. */
+function browserRecording({metadata=true}={}){
+  const vm=require("node:vm"),media=[],spoken=[],text="First line.";
+  const context=vm.createContext({
+    window:{},TextEncoder,setTimeout,clearTimeout,
+    requestAnimationFrame:fn=>setTimeout(fn,0),cancelAnimationFrame:clearTimeout,
+    CustomEvent:class{constructor(type,options){this.type=type;this.detail=options?.detail;}},
+    dispatchEvent:e=>spoken.push(e.type),document:{getElementById:()=>null},
+    practiceSettings:{choice:()=>({get:()=>"recorded"}),register(){}},
+    practiceLoader:{loadGroup:async()=>{},assetUrl:p=>p},
+    practiceAudio:{stop:()=>context.storyVoice.stop()},
+    storyVoiceIndex:{fixture:kit.keyFor(text)+",0,100"},
+    fetch:async()=>({ok:true,blob:async()=>({})}),URL:{createObjectURL:()=>"blob:fixture"},
+    Audio:class{
+      constructor(){this.currentTime=0;this.paused=true;this.ended=false;this.starts=0;media.push(this);
+        if(metadata)queueMicrotask(()=>this.onloadedmetadata?.());
+      }
+      async play(){this.starts++;this.paused=false;this.currentTime=1;}
+      pause(){this.paused=true;}
+    }
+  });
+  vm.runInContext(fs.readFileSync(path.join(__dirname,"../src/story-voice.js"),"utf8"),context);
+  return {voice:context.storyVoice,media,spoken,text};
+}
+test("recorded story can play the first line at zero without a seek event",async()=>{
+  const m=browserRecording();
+  assert.equal(await m.voice.read("fixture",[m.text]),true);
+  assert.equal(m.media[0].starts,1);
+  assert.equal(m.media[0].paused,true);
+  assert.equal(m.voice.playing(),false);
+  assert.ok(m.spoken.includes("practice-speech-end"));
+});
+test("stopping a recorded story settles its pending metadata request without starting or falling back",async()=>{
+  const m=browserRecording({metadata:false});
+  const pending=m.voice.read("fixture",[m.text]);
+  await new Promise(resolve=>setImmediate(resolve));
+  assert.equal(m.voice.playing(),true);
+  m.voice.stop();
+  assert.equal(await pending,true);
+  assert.equal(m.media[0].starts,0);
+  assert.equal(m.voice.playing(),false);
+});
