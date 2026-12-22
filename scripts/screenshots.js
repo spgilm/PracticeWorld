@@ -65,7 +65,7 @@ const shots = [
     "feature-work-week",
     async page => {
       await page.evaluate(() => openWorkWeek());
-      await page.locator("dialog[open]").getByRole("button", { name: "Food service" }).click();
+      await page.locator("dialog[open]").getByRole("button", { name: "Food service", exact: true }).first().click();
     }
   ],
   [
