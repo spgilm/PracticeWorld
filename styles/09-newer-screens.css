@@ -147,6 +147,23 @@ body:not(.large,.letters-wider) .visit-card{max-width:68rem}
 .story-path ol{display:grid;gap:12px;padding-left:1.4rem}
 .story-path .path-line{margin:.15rem 0}
 .story-path summary{min-height:44px;padding:10px 0;font-weight:700;cursor:pointer}
+.story-path .day-actions{justify-content:center}
+/* The branches of a story: a dot for each choice, a flag for each ending. */
+.story-map{display:block;width:min(100%,var(--map-width,100%));max-height:24rem;margin:14px auto}
+.map-line{fill:none;stroke:#b4c4d6;stroke-width:3}
+.map-line.is-taken{stroke:#1f6f8b;stroke-width:6;stroke-linecap:round}
+.map-dot{fill:#fff;stroke:#8a9db3;stroke-width:3}
+.map-dot.is-taken{fill:#1f6f8b;stroke:#1f6f8b}
+.map-end{fill:#fff;stroke:#8a9db3;stroke-width:3;stroke-dasharray:5 4}
+.map-end.is-found{fill:#dff2e6;stroke:#2f7d55;stroke-dasharray:none}
+.map-end.is-here{fill:#ffe9ad;stroke:#8a5a00;stroke-dasharray:none}
+.map-mark{font:700 17px/1 system-ui,sans-serif;fill:#4a5f78}
+.map-mark.is-found{fill:#1d5c3c}
+.map-mark.is-here{fill:#6b4500}
+/* "The next day": time has passed, or we are somewhere else. */
+.story-time{display:flex;align-items:center;gap:.8rem;margin:14px 0 6px;font-weight:700;color:#3f546b}
+.story-time::before,.story-time::after{content:"";flex:1;height:2px;background:#c7d8ea}
+.story-another{margin:0 0 8px;padding:.5rem .8rem;border-radius:12px;background:#fff4d6;border:1px solid #e4c878;font-weight:700}
 
 /* Someone in a story opens their mouth while their words are read aloud. */
 .scene-person .avatar-mouth-open{opacity:0}

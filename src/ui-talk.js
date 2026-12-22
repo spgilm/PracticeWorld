@@ -1,6 +1,8 @@
 /** ui-talk.js — Talking and connecting: conversations, pretend phone and video calls, texting,
  * the TownSquare social app, tone of voice, self-advocacy cards, the talk board and the practice partner. */
 
+/** Which way each choice went, until the app closes. */
+const chatWays = new Map();
 /** Plays an engine script as a chat: their lines on the left, your choices on the right.
  * opts: {bubbles: element, onEnd(path), sideNote(node)} */
 function chatPlayer(box, script, opts = {}) {
@@ -34,7 +36,11 @@ function chatPlayer(box, script, opts = {}) {
           c.label,
           () => {
             bubble("You", c.label, true);
-            state = E.select(script, state, i);
+            // The same words can get another answer the next time, like in a real talk.
+            const key = script.id + "|" + state.node + "|" + i,
+              way = E.wayFor(script, state, i, [], chatWays.get(key));
+            chatWays.set(key, [...(chatWays.get(key) || []), way]);
+            state = E.select(script, state, i, way);
             const said = state.history.at(-1).feedback;
             if (said)
               bubble(

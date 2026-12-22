@@ -9,7 +9,7 @@ const catalog = require("./scenario-catalog.js");
 
 const defaults = Object.freeze({ nodes: 1000, states: 20000, depth: 64 });
 const sorted = set => [...set].sort();
-const edgeKey = (node, choice, index) => JSON.stringify([node, choice.id || index]);
+const edgeKey = (node, choice, index, way = 0) => JSON.stringify([node, choice.id || index, ...(way ? [way] : [])]);
 const variantKey = (node, index) => JSON.stringify([node, index]);
 
 /** Enumerate actual available edges from node + fact state, not just links in the document. */
@@ -32,7 +32,7 @@ function auditGraph(graph, overrides = {}) {
     (node.when || []).forEach((_, index) => allVariants.add(variantKey(id, index)));
     (node.choices || []).forEach((choice, index) => {
       const edge = edgeKey(id, choice, index);
-      allEdges.add(edge);
+      engine.responses(choice).forEach((_, way) => allEdges.add(edgeKey(id, choice, index, way)));
       (choice.feedbackWhen || []).forEach((_, index) => allResponses.add(variantKey(edge, index)));
     });
   }
@@ -63,11 +63,13 @@ function auditGraph(graph, overrides = {}) {
     for (const choice of view.choices) {
       const edge = edgeKey(state.node, choice, choice.index),
         response = (choice.feedbackWhen || []).findIndex(variant => facts.includes(variant.has));
-      edges.add(edge);
       if (response >= 0) responses.add(variantKey(edge, response));
-      const range = visit(engine.select(graph, state, choice.index), atDepth + 1);
-      min = Math.min(min, 1 + range.min);
-      max = Math.max(max, 1 + range.max);
+      engine.responses(choice).forEach((_, way) => {
+        edges.add(edgeKey(state.node, choice, choice.index, way));
+        const range = visit(engine.select(graph, state, choice.index, way), atDepth + 1);
+        min = Math.min(min, 1 + range.min);
+        max = Math.max(max, 1 + range.max);
+      });
     }
     const range = { min, max };
     memo.set(key, range);

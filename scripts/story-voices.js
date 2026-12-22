@@ -9,6 +9,7 @@ const fs = require("node:fs"),
   path = require("node:path");
 const { stories } = require("../src/job-community.js");
 const { keyFor } = require("../src/story-voice.js");
+const { responses } = require("../src/engine.js");
 /** Story groups with recordings. The rest use the device's voice, which keeps the repository small enough for jsDelivr. */
 const GROUPS = [
   "job",
@@ -33,7 +34,7 @@ const recorded = () => stories.filter(s => GROUPS.includes(s.group));
 function linesOf(story) {
   const seen = new Map();
   for (const node of Object.values(story.nodes))
-    for (const text of [node.text, ...(node.when || []).map(w => w.text), ...(node.choices || []).map(c => c.feedback)])
+    for (const text of [node.text, ...(node.when || []).map(w => w.text), ...(node.choices || []).flatMap(responses).map(r => r.feedback)])
       if (text) seen.set(keyFor(text), text);
   return [...seen].map(([key, text]) => ({ key, text }));
 }

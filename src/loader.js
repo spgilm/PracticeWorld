@@ -74,7 +74,7 @@ const practiceLoader = (() => {
     quiet: ["src/quiet-space.js", "src/ui-quiet-space.js"],
     memoryPage: ["src/ui-memory-page.js"],
     depth: ["src/scenario-depth.js", "src/ui-scenario-depth.js"],
-    player: ["src/story-voice.js", "src/story-levels.js", "src/say-it.js", "src/acting.js", "src/ui-story-player.js"],
+    player: ["src/story-voice.js", "src/story-levels.js", "src/say-it.js", "src/acting.js", "src/story-map.js", "src/ui-story-player.js"],
     resume: ["src/resume.js", "src/job-application.js"],
     stories: [
       "src/story-deep.js",

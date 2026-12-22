@@ -8,7 +8,13 @@ const phoneSims = (() => {
     speaker,
     text,
     cue,
-    choices: choices.map(([label, next, feedback]) => ({ label, next, feedback }))
+    // A fourth part lists other answers the same choice can get: [[next, feedback], …].
+    choices: choices.map(([label, next, feedback, or]) => ({
+      label,
+      next,
+      feedback,
+      ...(or ? { or: or.map(([next, feedback]) => ({ next, feedback })) } : {})
+    }))
   });
   const end = text => ({ speaker: "Narrator", text, cue: "Call over", end: true });
   const calls = Object.freeze(
@@ -323,11 +329,41 @@ const phoneSims = (() => {
         start: "a",
         nodes: {
           a: line("Nia", "Want to get pizza tonight? 🍕", [
-            ["Yes! What time? 😊", "yes", "“7? 👍”"],
-            ["Can't tonight, maybe Friday?", "fri", "“Friday works! 🙌”"]
+            ["Yes! What time? 😊", "time", "“7? 👍”", [["busy", "“Oh wait. I have to work until 9 😩”"]]],
+            ["Can’t tonight, maybe Friday?", "fri", "“Friday works! 🙌”"],
+            ["How much will it cost?", "cost", "“About $12 each. Is that okay?”"]
           ]),
-          yes: end("You made plans. 😊 means you're happy. 👍 means okay."),
-          fri: end("Saying no and suggesting another day is a kind way to answer.")
+          time: line("Nia", "See you at 7 at Tony’s!", [
+            ["Send 👍", "late", "Nia sends a pizza back 🍕"],
+            [
+              "Can we meet at 6? My bus stops at 8",
+              "late",
+              "“6 is fine! Good that you said it.”",
+              [["ride", "“I can’t do 6. But I can drive you home!”"]]
+            ]
+          ]),
+          busy: line("Nia", "I’m so sorry! 😢", [
+            ["No problem! Tomorrow?", "fri", "“Yes!! Tomorrow. You’re the best.”"],
+            ["Okay.", "short", "“Are you mad at me?”"]
+          ]),
+          short: line("Nia", "??", [
+            ["No, just a bit sad. I wanted pizza 😄", "fri", "“Haha, me too! Friday?”"],
+            ["Don’t reply", "left", "Nia’s message sits there all night."]
+          ]),
+          cost: line("Nia", "We can also do something free 🌳", [
+            ["$12 is okay. Let’s go!", "late", "“Yay! 7 at Tony’s.”"],
+            ["Something free sounds good", "walk", "“Walk in the park? I’ll bring snacks!”"]
+          ]),
+          late: line("Narrator", "It’s 6:50. You’re still on the bus, and it’s slow.", [
+            ["Text “My bus is slow. 10 minutes late, sorry!”", "yes", "“No rush! I got us a table 😊”"],
+            ["Say nothing and hurry", "worry", "At 7:10, Nia writes, “Are you okay??”"]
+          ]),
+          yes: end("You had pizza with a friend. A short text kept her from waiting and wondering."),
+          worry: end("You had a nice time. Nia was worried, so next time send a quick text when you’re late."),
+          ride: end("You told her about the last bus, and you got a ride home. Say what you need when you make plans."),
+          fri: end("Plans change all the time. Picking another day is a kind way to answer."),
+          walk: end("You had a good night and spent nothing. It’s fine to ask about money first."),
+          left: end("“Okay.” can sound mad in a text, because nobody can hear your voice. You can still write to her today.")
         }
       },
       {
@@ -356,11 +392,37 @@ const phoneSims = (() => {
         start: "a",
         nodes: {
           a: line("Pat", "Reminder: store meeting tomorrow at 8:30.", [
-            ["Text “Got it, thanks!”", "got", "Pat replies 👍."],
-            ["Don't reply", "none", "Pat isn't sure you saw it."]
+            ["Text “Got it, thanks!”", "early", "Pat replies 👍."],
+            ["Text “My bus gets in at 8:45. Is that okay?”", "bus", "“Thanks for telling me early,” Pat writes."],
+            ["Don’t reply", "none", "Pat isn’t sure you saw it."]
           ]),
-          got: end("A short reply lets your supervisor know you saw it."),
-          none: end("Some texts are fine without an answer, but work reminders are good to answer.")
+          none: line("Pat", "Did you see my message about tomorrow?", [
+            ["Yes, sorry! I’ll be there", "early", "“Great, thanks.”"],
+            ["Don’t reply", "ask", "The next day, Pat comes to find you."]
+          ]),
+          bus: line("Pat", "You can come at 8:45, or I can ask Alex to give you a ride.", [
+            ["I’ll come at 8:45", "notes", "“Okay. I’ll save you a seat.”"],
+            ["A ride would be great", "early", "“Alex will be there at 8.”", [["notes", "“Alex can’t tomorrow. Come at 8:45, it’s fine.”"]]]
+          ]),
+          early: line("Narrator", "The next morning you wake up sick.", [
+            [
+              "Text Pat before 8:00",
+              "sick",
+              "“Feel better! Thanks for telling me.”",
+              [["call", "“Please call the store when you’re sick. That’s our rule.”"]]
+            ],
+            ["Go in anyway", "sent", "Pat looks at you. “Go home and rest!”"],
+            ["Stay home and text later", "missed", "At 9:00 Pat writes, “Where are you?”"]
+          ]),
+          call: line("Narrator", "Your store wants a call, not a text.", [
+            ["Call the store now", "sick", "“Thanks for calling. Get some rest,” says Pat."],
+            ["Ask someone to call with me", "sick", "You both talk to Pat. It takes one minute."]
+          ]),
+          notes: end("Pat tells you what you missed. You told the truth early, so it was easy to fix."),
+          sick: end("Pat knew before the meeting. Telling work early is all you have to do."),
+          sent: end("You tried hard, but nobody wants to get sick. Next time, stay home and tell Pat."),
+          missed: end("You tell Pat you were sick. “I wish I’d known,” Pat writes. Next time, tell work before you’re due in."),
+          ask: end("“Please answer work messages,” says Pat. “Even 👍 is fine.” Now you know.")
         }
       },
       {

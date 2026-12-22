@@ -40,17 +40,29 @@ const storyEndings = {
  */
 function storyPlayer(page, story, opts = {}) {
   const E = practiceEngine,
-    turn = storyEndings.of(story.id).length;
+    turn = storyEndings.of(story.id).length,
+    // Which way each choice went in this sitting, so the same choice can go another way the next time.
+    went = new Map();
+  /** Where we are now and who is there. A later part of a story can move somewhere else. */
+  function placeOf(path) {
+    let setting = story.setting,
+      cast = story.cast || [];
+    for (const step of path) {
+      setting = story.nodes[step.node].at || setting;
+      cast = story.nodes[step.node].with || cast;
+    }
+    return { setting, cast };
+  }
   /** Faces and hands follow the words. A mood written in the story wins over what the words suggest. */
-  function people(state, shown) {
-    const seen = acting.read([state.history.at(-1)?.feedback, shown].filter(Boolean).join(" "), story.cast || []);
-    return (story.cast || []).map(name => {
+  function people(state, shown, cast) {
+    const seen = acting.read([state.history.at(-1)?.feedback, shown].filter(Boolean).join(" "), cast);
+    return cast.map(name => {
       const feeling = state.mood?.[name] || seen[name]?.feeling,
         doing = seen[name]?.doing;
       return feeling || doing ? { name, ...(feeling ? { feeling } : {}), ...(doing ? { doing } : {}) } : name;
     });
   }
-  function play(path, { surprised } = {}) {
+  function play(path, { surprised, another } = {}) {
     stopSpeech();
     const state = path.at(-1),
       view = E.look(story, state),
@@ -60,7 +72,8 @@ function storyPlayer(page, story, opts = {}) {
     heading.tabIndex = -1;
     // The picture and what to remember on one side, the words and choices on the other.
     const { scene, words } = storySpread(page, heading);
-    scene.append(sceneWithPeople(story.setting, "role-scene", people(state, view.text)));
+    const now = placeOf(path);
+    scene.append(sceneWithPeople(now.setting, "role-scene", people(state, view.text, now.cast)));
     if (opts.photo && path.length === 1) {
       const photo = photoPack.figure(story.setting);
       if (photo) scene.append(photo);
@@ -68,6 +81,7 @@ function storyPlayer(page, story, opts = {}) {
     if (story.card) scene.append(el("p", story.card, "practice-card"));
     const remembered = opts.recall?.(story.nodes[state.node], path);
     if (remembered) words.append(el("p", remembered, "chapter-recall"));
+    if (another) words.append(el("p", "Same choice, another day. This time it goes differently.", "story-another"));
     if (last) words.append(el("p", last.feedback, "lesson-feedback"));
     // Like real life: one surprise, after the first choice.
     if (level === "real" && path.length === 2 && !view.end && !surprised) {
@@ -75,12 +89,18 @@ function storyPlayer(page, story, opts = {}) {
       return;
     }
     if (surprised) words.append(el("p", surprised, "lesson-feedback"));
-    const shown = readingLevel.nodeText(view, readingLevel.current());
+    const shown = readingLevel.nodeText(view, readingLevel.current()),
+      time = story.nodes[state.node].time;
+    if (time) words.append(el("p", time, "story-time"));
     words.append(
       el("p", shown, view.end ? "lesson-outcome" : "lesson-prompt"),
-      audioRow([remembered, last?.feedback, surprised, shown], last && !surprised && !remembered ? [last.feedback, shown] : [shown], shown)
+      audioRow(
+        [remembered, last?.feedback, surprised, time && time + ".", shown],
+        last && !surprised && !remembered ? [last.feedback, shown] : [shown],
+        shown
+      )
     );
-    const pick = index => play([...path, E.select(story, state, index)]);
+    const pick = index => take(path, index);
     if (!view.end) words.append(choicesFor(view, state, level, pick), sayItMyWay(view, pick));
     const nav = el("div", undefined, "day-actions");
     if (path.length > 1) nav.append(button("Go back one step", () => play(path.slice(0, -1))));
@@ -103,6 +123,19 @@ function storyPlayer(page, story, opts = {}) {
     if (!view.end) words.append(helpBox(path));
     if (view.end) opts.onEnd?.(state, nav, words);
     heading.focus();
+  }
+  /** Pick a choice. Other people don’t always answer the same way, so the same choice can go another way later. */
+  function take(path, index) {
+    const state = path.at(-1),
+      key = state.node + "|" + index,
+      before = went.get(key) || [],
+      ways = E.responses(story.nodes[state.node].choices[index]).length,
+      way =
+        storyHelp.get() === "real" && !before.length
+          ? storyLevels.seedOf(story.id + key + turn) % ways
+          : E.wayFor(story, state, index, storyEndings.of(story.id), before);
+    went.set(key, [...before, way]);
+    play([...path, E.select(story, state, index, way)], { another: before.length > 0 && before.at(-1) !== way });
   }
   function audioRow(words, recorded, shown) {
     const row = el("div", undefined, "day-actions");
@@ -264,9 +297,79 @@ function storyPlayer(page, story, opts = {}) {
             : "This story can end in " + all.length + " ways. You have found " + found + "."
         )
       );
-    if (other >= 0) box.append(button("Try a different way", () => play(path.slice(0, other + 1)), "vs-primary"));
+    if (all.length > 1) box.append(mapOf(path, seen, found, all.length));
+    const row = el("div", undefined, "day-actions"),
+      day = anotherDay(path);
+    if (other >= 0) row.append(button("Try a different way", () => play(path.slice(0, other + 1)), "vs-primary"));
+    if (day) row.append(button("Same choice, another day", day));
+    if (row.childElementCount) box.append(row);
     box.append(more);
+    if (found > 1) {
+      const list = el("ul"),
+        kept = el("details");
+      for (const id of all.filter(x => seen.includes(x))) list.append(el("li", story.nodes[id].text));
+      kept.append(el("summary", "Endings I found"), list);
+      box.append(kept);
+    }
     return box;
+  }
+  /** The latest choice that could have gone another way, ready to go that way. */
+  function anotherDay(path) {
+    for (let i = path.length - 2; i >= 0; i--) {
+      const taken = path[i + 1].history.at(-1),
+        index = story.nodes[path[i].node].choices.findIndex(c => c.label === taken.label);
+      if (index < 0 || E.responses(story.nodes[path[i].node].choices[index]).length < 2) continue;
+      const back = path.slice(0, i + 1),
+        key = path[i].node + "|" + index;
+      return () => {
+        // What just happened counts as the last time, even if the page was left and opened again.
+        went.set(key, [...(went.get(key) || []), taken.way || 0]);
+        take(back, index);
+      };
+    }
+    return null;
+  }
+  /** The branches as a picture. The same facts are in words beside it, so it is one image to a screen reader. */
+  function mapOf(path, seen, found, total) {
+    const NS = "http://www.w3.org/2000/svg",
+      map = storyMap.layout(story, path, seen),
+      step = 44,
+      across = 54,
+      svg = document.createElementNS(NS, "svg"),
+      at = Object.fromEntries(map.dots.map(d => [d.id, [d.x * across + across / 2, d.row * step + step / 2]]));
+    const add = (name, attrs, text) => {
+      const node = document.createElementNS(NS, name);
+      for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, value);
+      if (text) node.textContent = text;
+      svg.append(node);
+    };
+    svg.setAttribute("viewBox", "0 0 " + map.width * across + " " + map.rows * step);
+    svg.style.setProperty("--map-width", map.width * across + "px");
+    svg.setAttribute("class", "story-map");
+    svg.setAttribute("role", "img");
+    svg.setAttribute(
+      "aria-label",
+      "Map of this story. You made " + (path.length - 1) + " choices and found " + found + " of " + total + " endings."
+    );
+    for (const line of [...map.lines].sort((a, b) => a.taken - b.taken)) {
+      const [x1, y1] = at[line.from],
+        [x2, y2] = at[line.to],
+        mid = (y1 + y2) / 2;
+      add("path", { d: `M${x1} ${y1}C${x1} ${mid} ${x2} ${mid} ${x2} ${y2}`, class: line.taken ? "map-line is-taken" : "map-line" });
+    }
+    for (const dot of map.dots) {
+      const [x, y] = at[dot.id];
+      if (!dot.end) add("circle", { cx: x, cy: y, r: 7, class: "map-dot is-" + dot.state });
+      else {
+        add("rect", { x: x - 14, y: y - 14, width: 28, height: 28, rx: 9, class: "map-end is-" + dot.state });
+        add(
+          "text",
+          { x, y: y + 6, "text-anchor": "middle", class: "map-mark is-" + dot.state },
+          { here: "★", found: "✓", open: "?" }[dot.state] || "✓"
+        );
+      }
+    }
+    return svg;
   }
   function helpBox(path) {
     const box = el("details", undefined, "story-help"),
@@ -303,10 +406,11 @@ function storyPlayer(page, story, opts = {}) {
       removeEventListener("practice-speech-end", hush);
       return;
     }
-    const who = acting.speaker(event.detail.text, event.detail.index, story.cast || []);
+    const who = acting.speaker(event.detail.text, event.detail.index, storyCast());
     for (const person of page.querySelectorAll(".role-scene .scene-person"))
       person.toggleAttribute("data-speaking", person.dataset.character === who);
   };
+  const storyCast = () => [...new Set([...(story.cast || []), ...Object.values(story.nodes).flatMap(node => node.with || [])])];
   const hush = () => {
     for (const person of page.querySelectorAll(".role-scene [data-speaking]")) person.removeAttribute("data-speaking");
   };

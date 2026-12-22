@@ -13,6 +13,9 @@
   const text = value => typeof value === "string" && Boolean(value.trim());
   const isV1 = scenario => scenario.schemaVersion === 1;
 
+  /** Everything that can follow one choice. The first is how it goes the first time; `or` holds how else it can go. */
+  const responses = choice => [choice, ...(choice.or || [])];
+
   /** Check stable author-supplied identities, declared facts and explicit voluntary exits. */
   function validateVersion(scenario) {
     if (scenario.schemaVersion === undefined) return;
@@ -58,6 +61,7 @@
       for (const choice of node.choices) {
         if (!choice || !token(choice.id) || ids.has(choice.id)) throw Error("Invalid choice identity");
         ids.add(choice.id);
+        if (choice.or) throw Error("Versioned choices keep one response");
         if (choice.needs && choice.needs === choice.unless) throw Error("Contradictory choice conditions");
         read(choice.needs);
         read(choice.unless);
@@ -93,7 +97,8 @@
     const facts = new Set(
       Object.values(scenario.nodes)
         .flatMap(node => node?.choices || [])
-        .map(choice => choice.sets)
+        .flatMap(responses)
+        .map(response => response.sets)
         .filter(Boolean)
     );
     const known = fact => {
@@ -110,6 +115,9 @@
         known(variant.has);
         if (!variant.text?.trim()) throw Error("Invalid node");
       }
+      // Later in the story: a time ("The next day"), another place and other people. All optional.
+      for (const key of ["time", "at"]) if (node[key] !== undefined && !text(node[key])) throw Error("Invalid node");
+      if (node.with !== undefined && !(Array.isArray(node.with) && node.with.length && node.with.every(text))) throw Error("Invalid node");
       active.add(id);
       if (node.end === true) {
         if (node.choices?.length) throw Error("Terminal choices");
@@ -120,10 +128,11 @@
         for (const choice of node.choices) {
           known(choice.needs);
           known(choice.unless);
-          if (!choice.label || !choice.feedback || !Object.hasOwn(scenario.nodes, choice.next)) {
-            throw Error("Invalid choice");
+          if (!choice.label || (choice.or !== undefined && !(Array.isArray(choice.or) && choice.or.length))) throw Error("Invalid choice");
+          for (const response of responses(choice)) {
+            if (!response.feedback || !Object.hasOwn(scenario.nodes, response.next)) throw Error("Invalid choice");
+            visit(response.next);
           }
-          visit(choice.next);
         }
       }
       active.delete(id);
@@ -149,14 +158,17 @@
    * @param {object} scenario
    * @param {object} state - State belonging to this scenario.
    * @param {number} index - Zero-based choice index.
+   * @param {number} [way] - Which response follows when a choice can go more than one way. 0 is the first.
    * @returns {object} Next session state with appended feedback.
    */
-  function select(scenario, state, index) {
+  function select(scenario, state, index, way = 0) {
     if (state.id !== scenario.id || !Object.hasOwn(scenario.nodes, state.node)) throw Error("Scenario mismatch");
     const node = scenario.nodes[state.node];
     if (node.end || !Number.isInteger(index) || index < 0 || index >= node.choices.length) throw Error("Invalid transition");
     const choice = node.choices[index];
     if (!shows(choice, state.facts || [])) throw Error("Invalid transition");
+    const response = Number.isInteger(way) ? responses(choice)[way] : undefined;
+    if (!response) throw Error("Invalid transition");
     const before = state.facts || [];
     if (isV1(scenario) && choice.sets) {
       const group = scenario.factRegistry[choice.sets]?.group;
@@ -164,15 +176,20 @@
         throw Error("Conflicting scenario facts");
       }
     }
-    const facts = choice.sets ? [...new Set([...before, choice.sets])] : state.facts;
+    const facts = response.sets ? [...new Set([...before, response.sets])] : state.facts;
     const feedback = isV1(scenario) ? (choice.feedbackWhen || []).find(variant => before.includes(variant.has))?.feedback : undefined;
-    const entry = { label: choice.label, feedback: feedback || choice.feedback, ...(isV1(scenario) ? { choiceId: choice.id } : {}) };
+    const entry = {
+      label: choice.label,
+      feedback: feedback || response.feedback,
+      ...(way ? { way } : {}),
+      ...(isV1(scenario) ? { choiceId: choice.id } : {})
+    };
     return {
       id: scenario.id,
-      node: choice.next,
+      node: response.next,
       history: [...state.history, entry],
       ...(facts ? { facts } : {}),
-      ...(choice.mood ? { mood: choice.mood } : {})
+      ...(response.mood ? { mood: response.mood } : {})
     };
   }
 
@@ -217,13 +234,13 @@
         found.add(at.node);
         return;
       }
-      for (const choice of view.choices) walk(select(scenario, at, choice.index));
+      for (const choice of view.choices) responses(choice).forEach((_, way) => walk(select(scenario, at, choice.index, way)));
     })(state);
     return [...found];
   }
 
   /**
-   * The latest step where another choice leads to an ending not seen yet.
+   * The latest step where another choice, or the same choice going another way, leads to an ending not seen yet.
    * @param {object[]} path States from the first to the last.
    * @param {string[]} seen Endings found so far.
    * @returns {number} A step in the path, or -1 when every ending has been found.
@@ -232,11 +249,31 @@
     for (let i = path.length - 2; i >= 0; i--) {
       const taken = path[i + 1].history.at(-1);
       for (const choice of look(scenario, path[i]).choices) {
-        const different = taken.choiceId ? choice.id !== taken.choiceId : choice.label !== taken.label;
-        if (different && endings(scenario, select(scenario, path[i], choice.index)).some(end => !seen.includes(end))) return i;
+        const same = taken.choiceId ? choice.id === taken.choiceId : choice.label === taken.label;
+        for (let way = 0; way < responses(choice).length; way++) {
+          if (same && way === (taken.way || 0)) continue;
+          if (endings(scenario, select(scenario, path[i], choice.index, way)).some(end => !seen.includes(end))) return i;
+        }
       }
     }
     return -1;
+  }
+
+  /**
+   * How a choice goes this time. The first time it goes as written. After that it goes a way that can still end
+   * somewhere new, so picking the same thing again is worth it. The same input always gives the same answer.
+   * @param {string[]} seen Endings found so far.
+   * @param {number[]} taken Ways this choice already went in this sitting, oldest first.
+   * @returns {number} A way for select().
+   */
+  function wayFor(scenario, state, index, seen = [], taken = []) {
+    const all = responses(scenario.nodes[state.node].choices[index]).map((_, way) => way);
+    if (all.length < 2) return 0;
+    const fresh = all.filter(way => endings(scenario, select(scenario, state, index, way)).some(end => !seen.includes(end)));
+    if (!taken.length && (!fresh.length || fresh.includes(0))) return 0;
+    const pool = (fresh.length ? fresh : all).filter((way, _, list) => list.length < 2 || way !== taken.at(-1));
+    // The one that has waited longest.
+    return pool.sort((a, b) => taken.lastIndexOf(a) - taken.lastIndexOf(b) || a - b)[0];
   }
 
   /**
@@ -274,7 +311,7 @@
     return { text: "Thank you for communicating with me. You can tell me more, change the subject or stop.", paused: false };
   }
 
-  const api = { validate, begin, select, selectId, compose, reply, look, endings, otherWay };
+  const api = { validate, begin, select, selectId, compose, reply, look, responses, endings, otherWay, wayFor };
   if (typeof module !== "undefined") module.exports = api;
   else globalThis.practiceEngine = api;
 })();
