@@ -1,0 +1,42 @@
+name: Screen readers
+# NVDA on Windows and VoiceOver on a Mac read five paths out loud, and the words are kept (roadmap item 192).
+# Weekly and on request, never on a push. A failure here asks for a look; it doesn't block a release.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 9 * * 6'
+permissions:
+  contents: read
+jobs:
+  listen:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: windows-latest, reader: nvda, browser: chromium }
+          - { os: macos-14, reader: voiceover, browser: webkit }
+    name: ${{ matrix.reader }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '22'
+      - run: node scripts/build.js
+      - run: npm install --no-save --package-lock=false @guidepup/guidepup@0.41.1 @guidepup/setup@0.30.0 playwright@1.51.1
+      - run: npx playwright install ${{ matrix.browser }}
+      - name: Let the screen reader be driven
+        run: npx @guidepup/setup --ci
+      - name: Listen to five paths
+        shell: bash
+        run: |
+          npx --yes http-server@14.1.1 dist -p 8000 -s &
+          sleep 6
+          node browser-tests/screen-reader/run.js ${{ matrix.reader }}
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: screen-reader-${{ matrix.reader }}
+          path: screen-reader-${{ matrix.reader }}.md
+          if-no-files-found: ignore

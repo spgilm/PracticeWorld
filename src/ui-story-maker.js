@@ -34,8 +34,7 @@ function openStoryMaker(){
   }
   function remove(s){
     const old=store(); if(!keep(old.filter(x=>x.id!==s.id))) return;
-    list(); announce((s.title||"The story")+" was deleted.");
-    const undo=button("Undo",()=>{ if(keep(old)){ list(s.id); announce("It’s back."); } },"maker-undo"); page.prepend(undo); undo.focus();
+    list(); undoNote((s.title||"The story")+" was deleted.",()=>{ if(keep(old)) list(s.id); }); document.querySelector(".undo-go").focus();
   }
   function play(s,back={label:"Back to my stories",fn:()=>list(s.id)}){ storyPlayer(page,M.compile(s),{back}); }
   function print(s){
@@ -84,12 +83,12 @@ function openStoryMaker(){
         for(let k=i+1;k<s.parts.length;k++) next.append(new Option("Part "+(k+1),String(k)));
         next.append(new Option("The end",M.END)); next.value=String(c.next); next.onchange=()=>{ c.next=next.value===M.END?M.END:Number(next.value); touch(); }; nextLabel.append(next);
         row.append(field("Something you can do or say ("+(j+1)+")",c.label,90,v=>c.label=v),field("What happens then?",c.result,160,v=>c.result=v),nextLabel);
-        if(j===2) row.append(button("Remove this answer",()=>{ p.choices.splice(j,1); touch(); draw("part"+i); }));
+        if(j===2) row.append(button("Remove this answer",()=>{ const [gone]=p.choices.splice(j,1); touch(); draw("part"+i); undoNote("The answer was removed.",()=>{ p.choices.splice(j,0,gone); touch(); draw("part"+i); }); }));
         box.append(row);
       });
       const tools=el("div",undefined,"day-actions");
       if(p.choices.length<M.CHOICES) tools.append(button("Add a third answer to part "+(i+1),()=>{ p.choices.push(M.blankChoice()); touch(); draw("part"+i); }));
-      if(s.parts.length>1) tools.append(button("Remove part "+(i+1),()=>{ s.parts.splice(i,1); for(const q of s.parts) for(const c of q.choices) if(c.next!==M.END){ if(c.next===i) c.next=M.END; else if(c.next>i) c.next--; } touch(); draw("part"+Math.max(0,i-1)); announce("Part "+(i+1)+" was removed."); }));
+      if(s.parts.length>1) tools.append(button("Remove part "+(i+1),()=>{ const old=JSON.stringify(s.parts); s.parts.splice(i,1); for(const q of s.parts) for(const c of q.choices) if(c.next!==M.END){ if(c.next===i) c.next=M.END; else if(c.next>i) c.next--; } touch(); draw("part"+Math.max(0,i-1)); undoNote("Part "+(i+1)+" was removed.",()=>{ s.parts=JSON.parse(old); touch(); draw("part"+i); }); }));
       box.append(tools);
       return box;
     }

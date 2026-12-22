@@ -1,10 +1,10 @@
 /**
  * deep-link.js — Links that open the app straight to one screen, so a visitor can be pointed at
  * the best parts: #go=story:bus-late, #go=place:cafe, #go=game:garden, #go=course:seizure,
- * #go=page:staff, #go=demo, #go=tour, #go=visit. Only known ids are accepted; anything else goes Home.
+ * #go=page:staff, #go=open:paint, #go=demo, #go=tour, #go=visit. Only known ids are accepted; anything else goes Home.
  */
 const deepLink=(()=>{
-  const kinds=["story","place","game","course","page"];
+  const kinds=["story","place","game","course","page","open"];
   const actions=["demo","tour","visit","about"];
   /** Parses a location hash. `known` maps each kind to its allowed ids. Returns {kind,id} or null. */
   function parse(hash,known={}) {
@@ -31,6 +31,9 @@ function openStaffAcademy(courseId,assignment){
   return practiceLoader.busy(practiceLoader.loadGroup("academy"),"Opening the Staff academy…").then(()=>showStaffAcademy(courseId,assignment))
     .catch(error=>{ console.warn(error); announce("The Staff academy could not load. Check your internet and try again."); });
 }
+/** Screens that aren't tiles but have a link of their own. Every tile in the play corner can be linked, too: #go=open:paint. */
+const linkedScreens={"my-day":()=>dayWorkspace.openMyDay(),academy:()=>openStaffAcademy(),supporters:()=>openSupporterCorner(),
+  "staff-talks":()=>openStaffAcademy().then(()=>document.querySelector('dialog.staff-academy [data-tool="talks"]')?.click())};
 /** The ids each kind accepts on this page. */
 function deepLinkKnown(){
   return {
@@ -38,7 +41,8 @@ function deepLinkKnown(){
     place:(globalThis.dayKit?.catalog||[]).map(c=>c[0]),
     game:(globalThis.dayKit?.games||[]).map(g=>g[0]),
     course:(typeof staffAcademy!=="undefined"?staffAcademy.courses:[]).map(c=>c.id),
-    page:["home","places","play","skills","staff","all"]
+    page:["home","places","play","skills","staff","all"],
+    open:[...Object.keys(linkedScreens),...(globalThis.playCorner||(typeof playCorner!=="undefined"?playCorner:{tiles:[]})).tiles.map(t=>t.id)]
   };
 }
 /** Opens the screen a #go= link names. Returns true when it handled the link. */
@@ -72,6 +76,7 @@ function openDeepLink(){
   else if(kind==="place"||kind==="game") launchPractice(id);
   else if(kind==="story") openSkillsPractice(id);
   else if(kind==="course") openStaffAcademy(id);
+  else if(kind==="open") (linkedScreens[id]||playCorner.tiles.find(t=>t.id===id).open)();
   return true;
 }
-if(typeof window!=="undefined") window.addEventListener("hashchange",()=>{ if(/^#(?:go|academy|story)=/.test(location.hash)) openDeepLink(); });
+if(typeof window!=="undefined") window.addEventListener("hashchange",()=>{ if(/^#(?:go|academy|story|comic)=/.test(location.hash)) openDeepLink(); });

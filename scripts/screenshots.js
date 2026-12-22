@@ -18,6 +18,16 @@ const shots = [
   ["story", async page => { await page.evaluate(() => openSkillsPractice("skill-first-day")); }],
   ["academy", async page => { await page.evaluate(() => openStaffAcademy()); }],
   ["course", async page => { await page.evaluate(() => openStaffAcademy("communication")); }],
+  // One picture for each feature page (scripts/feature-pages.json) that doesn't use a picture above.
+  ["feature-town", async page => { await page.evaluate(() => openStreet()); }],
+  ["feature-talk-board", async page => { await page.evaluate(() => openTalkBoard()); }],
+  ["feature-work-week", async page => { await page.evaluate(() => openWorkWeek()); }],
+  ["feature-practice-phone", async page => { await page.evaluate(() => openPracticePhone()); }],
+  ["feature-paint", async page => { await page.evaluate(() => openPaint()); }],
+  ["feature-cooking", async page => { await page.evaluate(() => openCookAlong("pancakes")); }],
+  ["feature-calm-plan", async page => { await page.evaluate(() => openCalmPlan()); }],
+  ["feature-staff-talks", async page => { await page.evaluate(async () => { await openStaffAcademy(); document.querySelector('[data-tool="talks"]').click(); document.querySelector('[data-item="worried-parent"]').click(); }); }],
+  ["feature-supporters", async page => { await page.evaluate(() => openSupporterCorner()); }],
   ["avatar", async page => { await page.getByRole("button", { name: "Customize my avatar" }).click(); }]
 ];
 

@@ -29,7 +29,7 @@ function staticFiles(dir) {
 const assets = [
   "index.html",
   "style.css",
-  ...["about.html", "case-study.html", "stats.html", "credits.html", "pages.css", "pages.js"].filter(name => fs.existsSync(path.join(root, name))),
+  ...["about.html", "case-study.html", "stats.html", "credits.html", "pages.css", "pages.js", "stats.js", "credits.js"].filter(name => fs.existsSync(path.join(root, name))),
   ...["manifest.webmanifest", "sw.js"].filter(name => fs.existsSync(path.join(root, name))),
   ...fs.readdirSync(path.join(root, "src"))
     .filter(name => name.endsWith(".js"))
@@ -69,10 +69,14 @@ const inBundle = new Set(plan ? plan.bundles.flatMap(b => b.files) : []);
 const manifest = assets.map(asset => ship(asset, contentOf(asset), inBundle.has(asset)));
 if (plan) for (const b of plan.bundles) manifest.push(ship(b.path, Buffer.from(require(bundler).join(b.files, file => contentOf(file).toString("utf8")))));
 
+// One small page per feature, for sharing (scripts/build-pages.js).
+const pagesScript = path.join(__dirname, "build-pages.js");
+if (fs.existsSync(pagesScript)) for (const p of require(pagesScript).pages(root)) manifest.push(ship(p.path, Buffer.from(p.html)));
+
 fs.writeFileSync(path.join(out, "manifest.json"), JSON.stringify(manifest, null, 2) + "\n");
 // Counts for the About page, the case study and "How it's built" (skipped if the stats script is absent).
 const statsScript = path.join(__dirname, "build-stats.js");
 if (fs.existsSync(statsScript)) {
-  fs.writeFileSync(path.join(out, "build-stats.json"), JSON.stringify(require(statsScript).collect(root), null, 2) + "\n");
+  fs.writeFileSync(path.join(out, "build-stats.json"), JSON.stringify({ ...require(statsScript).collect(root), ...(plan ? { firstLoadKB: Math.round(manifest.filter(m => /^src\/bundles\/start-/.test(m.path)).reduce((n, m) => n + fs.statSync(path.join(out, m.path)).size, 0) / 1024) } : {}), counted: new Date().toISOString().slice(0, 10) }, null, 2) + "\n");
 }
 console.log("Built " + assets.length + " assets with reproducible SHA-256 manifest.");

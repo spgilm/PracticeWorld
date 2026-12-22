@@ -87,3 +87,12 @@ footer.page-foot{border-top:1px solid var(--line);padding:1.5rem clamp(1rem,4vw,
 .stop .note{color:var(--ink-soft);font-size:.92rem}
 .start-visit{display:inline-block;margin:0 .5rem .5rem 0;padding:.8rem 1.2rem;border-radius:999px;background:#0d7a6f;color:#fff;font-weight:700;text-decoration:none}
 .start-visit:is(:hover,:focus-visible){text-decoration:underline}
+
+/* One feature on a page of its own (go/*.html) */
+.feature{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2rem 3rem;align-items:start;max-width:62rem;margin:0 auto;padding:2.5rem clamp(1rem,4vw,2.5rem) 3rem}
+.feature h1::before{content:none}
+.feature figure{margin:0}.feature img{width:min(19rem,100%);height:auto;border-radius:1rem;border:.25rem solid var(--ink)}
+.feature .more{grid-column:1/-1}
+.features{columns:2;column-gap:2rem}
+.counted{margin-top:.5rem}
+@media(max-width:44rem){.feature{grid-template-columns:1fr}.features{columns:1}}

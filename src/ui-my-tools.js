@@ -285,7 +285,7 @@ const myToolsPage=(()=>{
       saved.about=kit.cleanAbout(Object.fromEntries(new FormData(form)));
       feedback.textContent=persist()?"Saved in this browser.":NO_STORAGE;
     });
-    const remove=button("Delete About me",()=>{ saved.about={}; persist(); redraw(); announce("About me deleted."); });
+    const remove=button("Delete About me",()=>{ const old=saved.about; saved.about={}; persist(); redraw(); undoNote("About me was deleted.",()=>{ saved.about=old; persist(); redraw(); }); });
     remove.dataset.setup="true";
     const read=button("Read About me aloud",()=>say(kit.aboutFields.filter(([id])=>saved.about[id]).map(([id,label])=>label+": "+saved.about[id]+".").join(" ")));
     const print=button("Print About me",()=>{
@@ -305,7 +305,7 @@ const myToolsPage=(()=>{
       box.type="checkbox"; box.checked=goal.done;
       box.addEventListener("change",()=>{ saved.goals=saved.goals.map((g,j)=>j===i?{...g,done:box.checked}:g); persist(); li.classList.toggle("is-done",box.checked); });
       label.append(box,el("span",goal.text));
-      const remove=button("Remove",()=>{ saved.goals=saved.goals.filter((_,j)=>j!==i); persist(); redraw(); document.querySelector(".mt-panel h3")?.focus(); announce("Goal removed."); });
+      const remove=button("Remove",()=>{ const old=saved.goals; saved.goals=old.filter((_,j)=>j!==i); persist(); redraw(); document.querySelector(".mt-panel h3")?.focus(); undoNote("The goal was removed.",()=>{ saved.goals=old; persist(); redraw(); }); });
       remove.setAttribute("aria-label","Remove "+goal.text);
       li.append(label,remove);
       items.append(li);

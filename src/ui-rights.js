@@ -16,7 +16,7 @@ function openVoting(){
     const label=()=>(state.answers[q.id]?"Next":"Skip this one"), last=at===V.ballot.length-1;
     if(at) nav.append(button("Back",()=>ballot(at-1)));
     const next=button(label(),()=>last?review():ballot(at+1),"vs-primary"); nav.append(next);
-    tools.append(button("Read it to me",()=>practiceAudio.readText(q.ask+" "+q.answers.map(a=>a[1]).join(". "))),button(big?"Smaller words":"Bigger words",()=>{ big=!big; ballot(at); }),button("I made a mistake. New ballot",()=>{ state=V.fresh(state); ballot(0); announce("Here is a new ballot. You can ask for a new one when you make a mistake on paper."); }));
+    tools.append(button("Read aloud",()=>practiceAudio.readText(q.ask+" "+q.answers.map(a=>a[1]).join(". "))),button(big?"Smaller words":"Bigger words",()=>{ big=!big; ballot(at); }),button("I made a mistake. New ballot",()=>{ state=V.fresh(state); ballot(0); announce("Here is a new ballot. You can ask for a new one when you make a mistake on paper."); }));
     page.replaceChildren(h,el("p",q.about),box,nav,tools); draw(); h.focus();
   }
   function review(){
@@ -39,7 +39,7 @@ function openDecide(from){
   function list(){
     const grid=el("div",undefined,"lesson-choices"), mine=D.load(localStorage), past=el("div");
     for(const e of D.examples) grid.append(button(e.pic+" "+e.title,()=>board(e),"lesson-entry"));
-    if(mine.length){ past.append(el("h3","What I decided")); mine.forEach((m,i)=>{ const box=el("section",undefined,"decision"); box.append(el("strong",m.title+": "+D.choices.find(c=>c[0]===m.choice)[1]),el("span",new Date(m.date+"T12:00").toLocaleDateString("en-US",{month:"long",day:"numeric"})),button("I changed my mind about: "+m.title,()=>choose({title:m.title},m.good,m.hard,i)),button("Delete: "+m.title,()=>{ D.save(localStorage,mine.filter((_,j)=>j!==i)); list(); page.querySelector("button").focus(); })); past.append(box); }); }
+    if(mine.length){ past.append(el("h3","What I decided")); mine.forEach((m,i)=>{ const box=el("section",undefined,"decision"); box.append(el("strong",m.title+": "+D.choices.find(c=>c[0]===m.choice)[1]),el("span",new Date(m.date+"T12:00").toLocaleDateString("en-US",{month:"long",day:"numeric"})),button("I changed my mind about: "+m.title,()=>choose({title:m.title},m.good,m.hard,i)),button("Delete: "+m.title,()=>{ D.save(localStorage,mine.filter((_,j)=>j!==i)); list(); page.querySelector("button").focus(); undoNote("“"+m.title+"” was deleted.",()=>{ D.save(localStorage,mine); list(); }); })); past.append(box); }); }
     page.replaceChildren(el("p","Pick something to think about. This page doesn’t tell you what to do. You decide."),grid,past);
   }
   function board(e){
@@ -100,7 +100,7 @@ function openLetterBuilder(to){
     const name=el("input"), nl=el("label","My name (optional)","vs-field"); name.maxLength=40; name.value=parts.name; name.autocomplete="off"; name.oninput=()=>{ parts.name=name.value; draw(); }; nl.append(name);
     const thanks=el("fieldset",undefined,"card-field"); thanks.append(el("legend","Say thank you"),pickRow("Say thank you",L.thanks.map(([pic,t])=>[t,t,pic]),()=>[parts.thanks],t=>{ parts.thanks=parts.thanks===t?"":t; draw(); }));
     const tools=el("div",undefined,"day-actions"), text=()=>L.letter(parts).join("\n\n"), ready=fn=>()=>{ if(L.letter(parts).length<3){ note.textContent="Pick what’s wrong and what you want first."; page.querySelector(".pick-chip").focus(); return; } fn(); };
-    tools.append(button("Read it out loud",ready(()=>practiceAudio.readText(L.letter(parts).join(" "))),"vs-primary"),button("Copy it",ready(async()=>{ try { await navigator.clipboard.writeText(text()); note.textContent="Copied. Paste it into an email or a message."; } catch { note.textContent="Copying didn’t work here. You can print it."; } })),button("Print it",ready(()=>printSheet("My letter",[...out.cloneNode(true).children]))),button("Pick someone else",()=>{ who(); page.querySelector("button").focus(); }));
+    tools.append(button("Read aloud",ready(()=>practiceAudio.readText(L.letter(parts).join(" "))),"vs-primary"),button("Copy it",ready(async()=>{ try { await navigator.clipboard.writeText(text()); note.textContent="Copied. Paste it into an email or a message."; } catch { note.textContent="Copying didn’t work here. You can print it."; } })),button("Print it",ready(()=>printSheet("My letter",[...out.cloneNode(true).children]))),button("Pick someone else",()=>{ who(); page.querySelector("button").focus(); }));
     page.replaceChildren(h,row("What’s wrong?",w.problems,"problems","ownProblem"),row("What do I want?",w.wants,"wants","ownWant"),thanks,nl,el("h4","My letter"),out,tools,note); draw(); h.focus();
   }
   if(L.who.some(w=>w.id===to)){ parts.who=to; build(); } else who();
@@ -118,7 +118,7 @@ function openWorkSupports(){
   }
   function say(){
     const lines=W.request(picked), h=rightsHead("What I can say"), box=el("div",undefined,"big-card"), a=el("a","Ask the Job Accommodation Network (free)"), tools=el("div",undefined,"day-actions"); for(const l of lines) box.append(el("p",l)); a.href=W.link; a.target="_blank"; a.rel="noopener";
-    tools.append(button("Read it out loud",()=>practiceAudio.readText(lines.join(" ")),"vs-primary"),button("Print it",()=>printSheet("What helps me at work",[...box.cloneNode(true).children])),button("Write it as a letter",()=>openLetterBuilder("boss")),button("Pick something else",pick));
+    tools.append(button("Read aloud",()=>practiceAudio.readText(lines.join(" ")),"vs-primary"),button("Print it",()=>printSheet("What helps me at work",[...box.cloneNode(true).children])),button("Write it as a letter",()=>openLetterBuilder("boss")),button("Pick something else",pick));
     page.replaceChildren(h,el("p","Say it to your supervisor when it’s quiet. Practice it first."),box,tools,el("p","Your job has to talk with you about it. They may offer a different idea that works, too.","place-note"),a); h.focus();
   }
   start();

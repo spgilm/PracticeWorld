@@ -83,7 +83,7 @@ function openMyMeeting() {
     const leave = () => { dialog.classList.remove("is-presenting"); summary(); };
     if (at) nav.append(button("Back", () => present(at - 1)));
     nav.append(at + 1 < pages.length ? button("Next page", () => present(at + 1), "vs-primary") : button("Write down who will do what", () => { dialog.classList.remove("is-presenting"); promises(); }, "vs-primary"),
-      button("Read it for me", () => practiceAudio.readText(title + ". " + text)), button("Someone else’s turn to talk", () => announce("Okay. Press Next page when you are ready to go on.")), button("Stop presenting", leave));
+      button("Read aloud", () => practiceAudio.readText(title + ". " + text)), button("Someone else’s turn to talk", () => announce("Okay. Press Next page when you are ready to go on.")), button("Stop presenting", leave));
     body.replaceChildren(slide, nav); heading.focus();
   }
   /** After the meeting: promises with a name and a day. */
@@ -91,7 +91,7 @@ function openMyMeeting() {
     const heading = el("h3", "Who will do what"), list = el("ul", undefined, "promise-list"), form = el("form", undefined, "meeting-part"), field = (label, name, type) => { const l = el("label", label, "vs-field"), i = el("input"); i.name = name; i.type = type || "text"; i.maxLength = name === "what" ? 120 : 40; l.append(i); return l; };
     heading.tabIndex = -1;
     const when = by => by ? " by " + new Date(by + "T12:00").toLocaleDateString("en-US", { month: "long", day: "numeric" }) : "";
-    plan.promises.forEach((p, i) => { const li = el("li"), label = el("label"), box = el("input"); box.type = "checkbox"; box.checked = p.done; box.onchange = () => { p.done = box.checked; save(); }; label.append(box, document.createTextNode(" " + (p.who || "Someone") + ": " + p.what + when(p.by))); li.append(label, button("Remove", () => { plan.promises.splice(i, 1); save(); promises(); })); li.querySelector("button").setAttribute("aria-label", "Remove: " + p.what); list.append(li); });
+    plan.promises.forEach((p, i) => { const li = el("li"), label = el("label"), box = el("input"); box.type = "checkbox"; box.checked = p.done; box.onchange = () => { p.done = box.checked; save(); }; label.append(box, document.createTextNode(" " + (p.who || "Someone") + ": " + p.what + when(p.by))); li.append(label, button("Remove", () => { const [gone] = plan.promises.splice(i, 1); save(); promises(); undoNote("That promise was removed.", () => { plan.promises.splice(i, 0, gone); save(); promises(); }); })); li.querySelector("button").setAttribute("aria-label", "Remove: " + p.what); list.append(li); });
     form.append(field("Who?", "who"), field("What will they do?", "what"), field("By when? (optional)", "by", "date"));
     const add = el("button", "Add it to the list", "vs-primary"); add.type = "submit"; form.append(add);
     form.addEventListener("submit", e => { e.preventDefault(); const data = new FormData(form); if (!String(data.get("what")).trim()) { form.elements.what.focus(); return; } plan.promises.push({ who: data.get("who"), what: data.get("what"), by: data.get("by"), done: false }); plan = K.clean(plan); save(); promises(); announce("Added."); });

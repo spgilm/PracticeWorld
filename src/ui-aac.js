@@ -116,7 +116,7 @@ function refreshSharedAAC(startPage,place="cafe"){
     const parts=[];
     if(personalWords.length) parts.push(el("h3","For now"),gridOf(personalWords.map(text=>({text,pic:"⭐"})),"Words for now"));
     kit.load().forEach((board,at)=>{
-      const remove=button("Delete "+board.name,()=>{ kit.save(kit.load().filter((_,i)=>i!==at)); mine(); announce(board.name+" was deleted."); body.querySelector("input")?.focus(); },"talk-remove");
+      const remove=button("Delete "+board.name,()=>{ const old=kit.load(); kit.save(old.filter((_,i)=>i!==at)); mine(); body.querySelector("input")?.focus(); undoNote(board.name+" was deleted.",()=>{ kit.save(old); mine(); }); },"talk-remove");
       parts.push(el("h3",board.name),gridOf(board.cells,board.name),remove);
     });
     if(!parts.length) parts.push(el("p","Add your own words here.","vs-note"));

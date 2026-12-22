@@ -38,12 +38,12 @@ test("fill and submit a pretend job application",async({page})=>{
   await page.goto(url);
   await page.evaluate(()=>openJobApplication());
   const d=page.locator("dialog.job-application");
-  await d.getByRole("button",{name:"Submit (pretend)"}).click();
+  await d.getByRole("button",{name:"Send it (pretend)"}).click();
   await expect(d.locator(".app-notes")).toContainText("Add your name");
   await d.getByLabel("Full name").fill("Avery Park");
   await d.getByLabel("Phone number").fill("555-123-4567");
   await d.getByRole("button",{name:"Mon Morning"}).click();
-  await d.getByRole("button",{name:"Submit (pretend)"}).click();
+  await d.getByRole("button",{name:"Send it (pretend)"}).click();
   await expect(d.getByRole("heading",{name:"Application sent (pretend)!"})).toBeVisible();
 });
 

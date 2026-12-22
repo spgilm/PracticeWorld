@@ -3782,3 +3782,10 @@ audio.interview-video{background:none;border:0}
 .switch-acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,8.5rem),1fr));gap:8px}
 .pw-workspace .switch-acts button{margin:0}
 @media(max-width:480px){.switch-guesses{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* "Removed. Undo": stays at the bottom of the screen until it is used or closed. */
+.undo-note{position:sticky;bottom:8px;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:14px 0 4px;padding:10px 14px;border-radius:14px;background:#142b50;color:#fff;box-shadow:0 6px 18px #0d1b3355}
+.undo-note p{flex:1 1 10rem;margin:0;font-weight:700;color:inherit}
+.undo-note button{margin:0;min-height:44px;border:2px solid #fff;background:#fff;color:#142b50;font-weight:800}
+.undo-note .undo-close{width:44px;padding:0;background:transparent;color:#fff;font-size:1.4rem}
+.high-contrast-play .undo-note{background:#000;border:3px solid #fff}

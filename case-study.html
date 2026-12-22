@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>PracticeWorld case study</title>
 <meta property="og:type" content="website">
@@ -87,7 +88,7 @@
     <p>Accessibility shaped the structure, not just the colors:</p>
     <ul>
       <li>Native buttons and form controls everywhere, with visible focus and focus returned to where you were after a dialog closes.</li>
-      <li>Switch scanning with one or two switches, row by row and then inside the row, and a dwell mode for eye gaze and head pointers. A spoken version reads each control.</li>
+      <li>Switch scanning with one or two switches, row by row and then inside the row, and a dwell mode for eye gaze and head pointers. Text boxes open a keyboard that puts the most used letters and likely words first. A spoken version reads each control.</li>
       <li>A talk board (AAC) with core words, places and your own boards, available from any screen.</li>
       <li>High contrast, dark and calm themes, a reading-friendly font, wider letter and line spacing, a Quiet space and reduced motion. Contrast and motion follow the device setting.</li>
       <li>Recorded voices for the story characters, with a speech fallback, and highlighted words while text is read aloud.</li>
@@ -142,6 +143,18 @@
     </ul>
   </section>
 
+  <section class="stop" aria-labelledby="security">
+    <h2 id="security">Security and privacy</h2>
+    <p>The safest data is data that was never collected. Nothing needs an account, and what a person makes stays in their browser.</p>
+    <ul>
+      <li>A content security policy on every page lists the few places the app may talk to. Pages have no inline scripts.</li>
+      <li>Shared links, backups and team files are treated as untrusted. They're read into new, checked objects, and a test feeds them more than 30 hostile values in 40 fields.</li>
+      <li>For people who choose an account, database rules let each person reach only their own rows.</li>
+      <li>Workflow actions are pinned to exact versions, and the account library loads with an integrity check.</li>
+    </ul>
+    <p>The <a href="https://github.com/spgilm/PracticeWorld/blob/main/SECURITY.md">security note</a> says what this doesn't cover.</p>
+  </section>
+
   <section class="stop" aria-labelledby="accessflow">
     <h2 id="accessflow">Merging AccessFlow</h2>
     <p>AccessFlow was an earlier project built around a visual schedule: first and then, and big tasks broken into small picture steps. Rather than keep two apps, its best parts moved into PracticeWorld as My day and My tools: a Now card on Home, a full day view, one-step-at-a-time steps, an adult activity library, a make-your-own activity builder, and tools for yes or no, what hurts, how I feel, I'm stuck, break plans and About me.</p>
@@ -158,7 +171,7 @@
   <section class="stop" aria-labelledby="next">
     <h2 id="next">What I'd do next</h2>
     <ul>
-      <li>Usability sessions with self-advocates, families and direct support staff, and changes based on what they find.</li>
+      <li>Usability sessions with self-advocates, families and direct support staff, and changes based on what they find. A <a href="https://github.com/spgilm/PracticeWorld/blob/main/docs/TRY_IT_SCRIPT.md">one-page script</a> is ready.</li>
       <li>Native-speaker review of every translation.</li>
       <li>A supervisor view of a team's training that uses the optional sign-in, with guest use staying the default.</li>
     </ul>

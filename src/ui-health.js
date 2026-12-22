@@ -66,7 +66,7 @@ function openHealthCards(which="visit"){
       box.append(pickRow(f.name,f.picks.map(p=>[p,p]),()=>v.picks,p=>{ v.picks=v.picks.includes(p)?v.picks.filter(x=>x!==p):[...v.picks,p]; save(); },true),label); return box; });
     const ready=fn=>()=>{ const lines=H.lines(id,data); if(!lines.length){ announce("Pick something for the card first."); return; } fn(lines); };
     const tools=el("div",undefined,"day-actions"); tools.append(button("Show it big",ready(lines=>showCardBig(c.title,lines)),"vs-primary"),button("Print it",ready(lines=>printSheet(c.title,lines.map(l=>{ const s=el("section",undefined,"card-print"), ul=el("ul"); s.append(el("h2",l.name)); for(const i of l.items) ul.append(el("li",i)); s.append(ul); return s; })))),
-      button("Clear this card",()=>{ data[id]=H.clean(null)[id]; save(); draw(id); page.querySelector("button")?.focus(); announce("The card is empty."); }));
+      button("Clear this card",()=>{ const old=data[id]; data[id]=H.clean(null)[id]; save(); draw(id); page.querySelector("button")?.focus(); undoNote("The card was cleared.",()=>{ data[id]=old; save(); draw(id); }); }));
     page.replaceChildren(el("h3",c.title),el("p",c.about),...fields,tools);
   }
 }
@@ -111,7 +111,7 @@ function openCalmPlan(){
     const lines=C.lines(plan), h=el("h3","My calm plan"), box=el("div",undefined,"big-card"), tools=el("div",undefined,"day-actions"), stories=el("div",undefined,"day-actions"); h.tabIndex=-1;
     for(const l of lines){ const s=el("section"), ul=el("ul"); s.append(el("h4",l.name)); for(const i of l.items) ul.append(el("li",i)); s.append(ul); box.append(s); }
     if(!lines.length) box.append(el("p","Your plan is empty. You can fill in one part or all four."));
-    tools.append(button("Show it big",()=>showCardBig("My calm plan",lines),"vs-primary"),button("Print a wallet card",()=>{ const w=el("div",undefined,"wallet-card calm-wallet"); for(const c of box.cloneNode(true).children) w.append(c.cloneNode(true)); printSheet("My calm plan",[w]); }),button("Change it",()=>{ at=0; draw(); h2(); }),button("Clear it",()=>{ plan=C.clean(null); save(); at=0; draw(); h2(); announce("The plan is empty."); }));
+    tools.append(button("Show it big",()=>showCardBig("My calm plan",lines),"vs-primary"),button("Print a wallet card",()=>{ const w=el("div",undefined,"wallet-card calm-wallet"); for(const c of box.cloneNode(true).children) w.append(c.cloneNode(true)); printSheet("My calm plan",[w]); }),button("Change it",()=>{ at=0; draw(); h2(); }),button("Clear it",()=>{ const old=plan; plan=C.clean(null); save(); at=0; draw(); h2(); undoNote("The plan was cleared.",()=>{ plan=old; save(); show(); }); }));
     stories.append(button("Practice at work",()=>openSkillsPractice("calm-plan-work")),button("Practice with people",()=>openSkillsPractice("calm-plan-people")));
     page.replaceChildren(h,box,tools,el("h4","Try it in a story"),stories,el("p","For supporters: this plan belongs to the person. Read it, follow it, and ask before you add to it.","vs-note"),needNow()); h.focus();
   }

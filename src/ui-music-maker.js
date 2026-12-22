@@ -60,10 +60,10 @@ function openMusicMaker(){
   function moods(){ moodBar.replaceChildren(pageChoices("Mood",Object.entries(M.moods).map(([id,m])=>[id,m.name]),song.mood,key=>{ song={...song,mood:key}; })); }
   function shelf(){
     const list=M.load(localStorage);
-    saved.replaceChildren(el("h3","My songs"),...(list.length?list.map((s,i)=>{ const row=el("div",undefined,"day-actions"); row.append(button("Open "+s.name,()=>{ song=M.clean(s); draw(); moods(); say.textContent=s.name+" is open. Press Play."; play.focus(); }),button("Delete "+s.name,()=>{ const rest=list.filter((_,j)=>j!==i); M.save(localStorage,rest); shelf(); say.textContent=s.name+" was deleted."; saved.querySelector("button")?.focus()??play.focus(); })); return row; }):[el("p","Songs you save show up here.")]));
+    saved.replaceChildren(el("h3","My songs"),...(list.length?list.map((s,i)=>{ const row=el("div",undefined,"day-actions"); row.append(button("Open "+s.name,()=>{ song=M.clean(s); draw(); moods(); say.textContent=s.name+" is open. Press Play."; play.focus(); }),button("Delete "+s.name,()=>{ const rest=list.filter((_,j)=>j!==i); M.save(localStorage,rest); shelf(); say.textContent=s.name+" was deleted."; saved.querySelector("button")?.focus()??play.focus(); undoNote(s.name+" was deleted.",()=>{ M.save(localStorage,list); shelf(); say.textContent=s.name+" is back."; }); })); return row; }):[el("p","Songs you save show up here.")]));
   }
   const tools=el("div",undefined,"day-actions");
-  tools.append(play,button("Surprise me",()=>{ song=M.idea(Math.floor(Math.random()*1e6)); draw(); moods(); say.textContent="A new song to start from. Change anything you like."; }),button("Clear all",()=>{ song={...M.empty(),mood:song.mood}; draw(); say.textContent="All clear."; }),
+  tools.append(play,button("Surprise me",()=>{ song=M.idea(Math.floor(Math.random()*1e6)); draw(); moods(); say.textContent="A new song to start from. Change anything you like."; }),button("Clear all",()=>{ const old=song; song={...M.empty(),mood:song.mood}; draw(); say.textContent="All clear."; undoNote("The song was cleared.",()=>{ song=old; draw(); }); }),
     button("Save this song",()=>{
       const list=M.load(localStorage); if(!M.count(song)){ say.textContent="Add a sound first."; return; }
       if(list.length>=M.MAX){ say.textContent="There is room for "+M.MAX+" songs. Delete one first."; return; }

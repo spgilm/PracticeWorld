@@ -147,6 +147,20 @@ function weekDays(table, names, start, keep) {
   return bar;
 }
 
+/**
+ * "Removed. Undo": a note with an Undo button after something is removed. It stays until it is used, closed or replaced,
+ * so nobody has to hurry.
+ * @param {string} text What was removed, as a sentence.
+ * @param {() => void} restore Puts it back and draws the screen again.
+ */
+function undoNote(text, restore) {
+  document.querySelector(".undo-note")?.remove();
+  const box = el("div", undefined, "undo-note"), close = button("×", () => box.remove(), "undo-close");
+  close.setAttribute("aria-label", "Close this note");
+  box.append(el("p", text), button("Undo", () => { box.remove(); restore(); announce("It’s back."); }, "undo-go"), close);
+  ([...document.querySelectorAll("dialog[open]")].pop() || document.getElementById("screen")).append(box);
+  announce(text + " There is an Undo button at the bottom.");
+}
 /** Show one set of existing nodes at a time, retaining drafts and control state. */
 function pageChoices(label, pages, initial, select) {
   const bar = el("div", undefined, "page-choices");

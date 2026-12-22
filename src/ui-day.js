@@ -223,14 +223,14 @@ const dayWorkspace = (() => {
     announce(kit.find(id,day.custom).label+" added to the end of My day.");
   }
   function deleteCustom(item) {
-    const day=currentDay();
+    const day=currentDay(), old={rows:day.rows,removed:day.removed,custom:day.custom};
     day.rows=day.rows.filter(row=>row.id!==item.id);
     day.removed=day.removed.filter(row=>row.id!==item.id);
     day.custom=day.custom.filter(other=>other.id!==item.id);
     persist();
     renderMyDay();
     document.querySelector(".vs-edit-toggle").focus();
-    announce(item.label+" deleted.");
+    undoNote(item.label+" was deleted.",()=>{ Object.assign(currentDay(),old); persist(); renderMyDay(); });
   }
 
   function pictureSelect(text) {

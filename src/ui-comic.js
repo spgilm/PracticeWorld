@@ -18,7 +18,7 @@ function openComicMaker(){
   }
   function show(c){
     const h=title(c.title||"My comic"), tools=el("div",undefined,"day-actions");
-    tools.append(button("Read aloud",()=>practiceAudio.readText(K.read(c))),button("Change it",()=>edit(copy(c))),button("Print",()=>printSheet(c.title||"My comic",[strip(c)])),button("Share",()=>share(c)),button("Turn it into a story",()=>toStory(c)),button("Delete",()=>{ if(!confirm("Delete this comic? This can’t be undone.")) return; K.save(localStorage,store().filter(x=>x.id!==c.id)); list(true); }),button("All comics",()=>list(true)));
+    tools.append(button("Read aloud",()=>practiceAudio.readText(K.read(c))),button("Change it",()=>edit(copy(c))),button("Print",()=>printSheet(c.title||"My comic",[strip(c)])),button("Share",()=>share(c)),button("Turn it into a story",()=>toStory(c)),button("Delete",()=>{ const old=store(); K.save(localStorage,old.filter(x=>x.id!==c.id)); list(true); undoNote((c.title||"Your comic")+" was deleted.",()=>{ K.save(localStorage,old); show(c); }); }),button("All comics",()=>list(true)));
     page.replaceChildren(h,strip(c),tools); h.focus();
   }
   async function toStory(c){ if(!await practiceDoors.load("storyMaker")) return; const s=storyMaker.clean(K.toStory(c,storyMaker.places.map(p=>p[0]),storyMaker.people)), all=storyMaker.load(localStorage); if(all.length>=storyMaker.MAX){ announce("There is no room. Delete one of your stories first."); return; } storyMaker.save(localStorage,[{...s,id:storyMaker.newId()},...all]); dialog.close(); await openStoryMaker(); announce("Your comic is a story now. Add things to do in each part."); }

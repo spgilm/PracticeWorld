@@ -50,7 +50,7 @@ function openTogether(which){
     const t=table("Questions to ask",ask), deck=[...T.questions].sort(()=>Math.random()-.5), card=el("div",undefined,"question-card"), text=el("p"); let i=0, p=1;
     card.append(text); const show=()=>{ text.textContent=deck[i%deck.length]; t.turn.textContent=robot?(p===1?"You answer this one.":"Ask "+robot+" this one."):nameOf(p)+" answers this one."; t.said.textContent=""; };
     const next=()=>{ i++; p=T.other(p); show(); };
-    t.board.append(card); t.more.append(button("Next question",next,"vs-primary"),button("Skip this one",()=>{ i++; show(); }),button("Read it aloud",()=>practiceAudio.readText(text.textContent))); show(); if(robot) t.more.append(button("Hear "+robot+"’s answer",()=>{ t.said.textContent=robot+" says, “"+["Good question! I’d have to think.","I like that one. Something with friends and food.","Hmm. For me, it’s music and a sunny day.","I’d say it’s the little things."][i%4]+" How about you?”"; }));
+    t.board.append(card); t.more.append(button("Next question",next,"vs-primary"),button("Skip this one",()=>{ i++; show(); }),button("Read aloud",()=>practiceAudio.readText(text.textContent))); show(); if(robot) t.more.append(button("Hear "+robot+"’s answer",()=>{ t.said.textContent=robot+" says, “"+["Good question! I’d have to think.","I like that one. Something with friends and food.","Hmm. For me, it’s music and a sunny day.","I’d say it’s the little things."][i%4]+" How about you?”"; }));
   }
   const play=id=>({four,pairs,checkers,ask})[id]();
   if(games.some(g=>g[0]===which)) play(which); else menu();

@@ -7,7 +7,7 @@ function openPaint(){
     const kept=P.load(localStorage), h=title("What will you make?"), start=el("div",undefined,"paint-starts"), mine=el("div",undefined,"paint-gallery");
     const tile=(words,doc)=>{ const b=button("",()=>paint(doc,null),"paint-start"); const s=picture(doc,"paint-thumb"); s.setAttribute("aria-hidden","true"); b.append(s,el("span",words)); return b; };
     start.append(tile("A blank page",P.blank()),...Object.entries(P.drawings).map(([id,[name]])=>tile("Color: "+name,P.blank(id))));
-    for(const k of kept){ const box=el("figure"), row=el("div",undefined,"day-actions"), n=kept.indexOf(k)+1; row.append(button("Open picture "+n,()=>paint(k.doc,k.id)),button("Print picture "+n,()=>printSheet("My picture",[picture(k.doc,"paint-print")])),button("Remove picture "+n,()=>{ if(!confirm("Remove picture "+n+"? This can’t be undone.")) return; P.save(localStorage,kept.filter(x=>x!==k)); gallery(true); announce("Picture removed."); })); box.append(picture(k.doc,"paint-kept"),row); mine.append(box); }
+    for(const k of kept){ const box=el("figure"), row=el("div",undefined,"day-actions"), n=kept.indexOf(k)+1; row.append(button("Open picture "+n,()=>paint(k.doc,k.id)),button("Print picture "+n,()=>printSheet("My picture",[picture(k.doc,"paint-print")])),button("Remove picture "+n,()=>{ P.save(localStorage,kept.filter(x=>x!==k)); gallery(true); undoNote("Picture "+n+" was removed.",()=>{ P.save(localStorage,kept); gallery(true); }); })); box.append(picture(k.doc,"paint-kept"),row); mine.append(box); }
     page.replaceChildren(h,start,...(kept.length?[el("h3","My pictures"),el("p","Kept on this device. You can hang one in My apartment.","vs-note"),mine]:[])); if(focus) h.focus();
   }
   function paint(doc,id){
