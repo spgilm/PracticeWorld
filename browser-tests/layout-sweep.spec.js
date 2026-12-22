@@ -45,6 +45,20 @@ for(const [name,options] of [["",[]],[" with extra wide text spacing",["letters-
   expect(problems).toEqual([]);
 });
 
+for(const [size,options] of [[{width:360,height:780},[]],[{width:390,height:844},["letters-wider","easy-font"]],[{width:700,height:900},[]],[{width:1280,height:800},[]]])
+test("talk board tiles hold their words, centered and all one size, at "+size.width+(options.length?" with wide letters":""),async({page})=>{
+  await page.setViewportSize(size);
+  await page.goto(url);
+  await page.evaluate(list=>list.forEach(o=>practiceDisplay.setOption(o,true)),options);
+  for(const id of ["core","quick","feelings","senses","phrases","places","mine"]){
+    await page.evaluate(id=>{ document.getElementById("shared-aac").close(); openTalkBoard(id); },id);
+    expect(await page.evaluate(spills),id).toEqual([]);
+    const tiles=await page.locator(".talk-cell").evaluateAll(all=>all.map(b=>{ const r=b.getBoundingClientRect(), t=document.createRange(); t.selectNodeContents(b.lastElementChild); const w=t.getBoundingClientRect(); return {size:Math.round(r.width)+"x"+Math.round(r.height),off:Math.abs((w.left+w.right)/2-(r.left+r.right)/2),align:getComputedStyle(b).textAlign}; }));
+    expect(tiles.filter(t=>t.off>2||t.align!=="center"),id).toEqual([]);
+    if(id==="phrases"||id==="places") expect(new Set(tiles.map(t=>t.size)).size,id).toBe(1);
+  }
+});
+
 test("Home and the footer have no spilling buttons on a phone",async({page})=>{
   await page.goto(url);
   expect(await page.evaluate(spills)).toEqual([]);

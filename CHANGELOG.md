@@ -24,7 +24,8 @@ The second hundred planned items, on top of version 1. A few are partly built or
 ### Access
 - A keyboard for people who type with one or two switches.
 - A dark theme with colors of its own. Pictures, paint and game boards keep their real colors. "Match my device" follows the device between light and dark.
-- On a laptop, stories and places show the picture beside the words, so every choice fits on the screen.
+- On a laptop, stories, places, games and hobbies show the picture beside the words and buttons, so every choice fits on the screen.
+- Phrases on the talk board have wider tiles, all the same size, with the words centered.
 - Every screen is checked by keyboard, at 320 pixels, with larger text and in each theme.
 - NVDA and VoiceOver read five everyday paths in GitHub Actions.
 

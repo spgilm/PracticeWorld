@@ -65,7 +65,11 @@ function openFrontDoor() {
       openTour();
     })
   );
-  dialog.append(hero, pitch, sub, doors, extras);
+  const page = el("div"),
+    { scene, words } = storySpread(page);
+  scene.append(hero, pitch, sub);
+  words.append(doors, extras);
+  dialog.append(page);
   dialog.addEventListener(
     "close",
     () => {

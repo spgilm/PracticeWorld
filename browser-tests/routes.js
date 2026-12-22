@@ -32,14 +32,14 @@ const DEEP={
   chapter:[["openChapters","first-job",0]],
   "staff-talk":[["openStaffAcademy"],'[data-tool="talks"]',"[data-item]"], shift:[["openStaffAcademy"],'[data-tool="shift"]',"[data-shift]"]
 };
-/** Route names: "page:places", "tile:memory", "fn:openMyDay", "place:library", "talk", "prefs", "academy", "academy:talks" (a tool), "academy:path-lead", "deep:situation". */
+/** Route names: "page:places", "tile:memory", "fn:openMyDay", "place:library", "talk", "talk:phrases", "prefs", "academy", "academy:talks" (a tool), "academy:path-lead", "deep:situation". */
 const list=page=>page.evaluate(([extra,inside,deep])=>[
   ...[...document.querySelectorAll("#screen button[data-page]")].map(b=>"page:"+b.dataset.page),
   ...playCorner.tiles.map(t=>"tile:"+t.id),
   // These are classic scripts, so their functions are on window.
   ...extra.filter(name=>typeof window[name]==="function"||name==="openMyDay").map(name=>"fn:"+name),
   ...inside.map(([name,id])=>"in:"+name+":"+id),
-  "town:street","talk","prefs","academy",...["talks","observe","plan","huddle","path-first-week"].map(id=>"academy:"+id),"typing",
+  "town:street","talk",...["quick","feelings","senses","phrases","places","mine"].map(id=>"talk:"+id),"prefs","academy",...["talks","observe","plan","huddle","path-first-week"].map(id=>"academy:"+id),"typing",
   ...deep.map(id=>"deep:"+id)
 ],[EXTRA,INSIDE,Object.keys(DEEP)]);
 /** Opens one screen from a clean start. Returns false when it can't open on its own. */
@@ -56,7 +56,7 @@ async function open(page,route){
         const press=name=>[...document.querySelectorAll("button")].find(b=>(b.querySelector("strong")||b).textContent.trim().endsWith(name)).click();
         document.getElementById("home").click(); document.querySelector('#screen button[data-page="home"]')?.click(); press("Explore the town"); press("Go to Town square");
       }
-      else if(kind==="talk") document.getElementById("shared-aac-toggle").click();
+      else if(kind==="talk") id?openTalkBoard(id):document.getElementById("shared-aac-toggle").click();
       else if(kind==="prefs") document.querySelector("[aria-controls=play-preferences]").click();
       else if(kind==="typing"){ await openSearch(); await openSwitchKeyboard(document.querySelector("dialog[open] input[type=search]")); }
       else if(kind==="academy"){ await openStaffAcademy(); if(id) [...document.querySelectorAll("dialog[open]")].pop().querySelector(id.startsWith("path-")?'[data-path="'+id.slice(5)+'"]':'[data-tool="'+id+'"]').click(); }

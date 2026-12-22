@@ -55,10 +55,9 @@ function openFeelingsPractice() {
       b.prepend(mark);
       choices.append(b);
     }
-    body.replaceChildren(
-      heading,
-      stage,
-      el("p", item.context, "lesson-prompt"),
+    const { scene, words } = storySpread(body, heading);
+    scene.append(stage, el("p", item.context, "lesson-prompt"));
+    words.append(
       el("p", "How does " + item.name + " feel?", "feelings-question"),
       choices,
       feedback,

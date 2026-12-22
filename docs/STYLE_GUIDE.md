@@ -18,6 +18,15 @@ The dark theme is a separate file, `dark.css`, that the build makes from these n
 
 A later rule wins over an earlier one of the same strength, so don't move rules between files. Add new ones at the end of the last file that fits. CSS layers were considered and left out: many later rules rely on being more specific than earlier ones, and layers would change which rule wins.
 
+## A picture and something to do
+
+On a screen 1000px wide or more, a picture sits beside what the person can do, so nothing hides below the fold. On a phone the two stack. Don't build this by hand:
+
+- In a window: `const { scene, words } = storySpread(page, heading)`. Put the picture in `scene` and the rest in `words`.
+- On the page (games and hobbies): `playSpread(left, right)`. A side can be one element or a list.
+
+Both live in `src/ui-utils.js`. They keep one column with Larger text, extra-wide letters or Fewer pictures. A list of six or more `.lesson-entry` buttons inside `.lesson-choices` becomes two columns by itself.
+
 The first 32 parts are numbered inside files 01 to 03:
 
 - 01 · Base layout, typography and native controls

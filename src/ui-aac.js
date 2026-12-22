@@ -134,6 +134,11 @@ function refreshSharedAAC(startPage, place = "cafe") {
     const grid = el("div", undefined, "talk-grid");
     grid.setAttribute("role", "toolbar");
     grid.setAttribute("aria-label", label);
+    // Whole phrases need wider tiles than single words do.
+    grid.classList.toggle(
+      "is-phrases",
+      cells.some(c => c.text.length > 10)
+    );
     cells.forEach((c, i) => {
       const b = button("", () => tap(c.text), "talk-cell"),
         pic = el("span", c.pic, "talk-pic");
