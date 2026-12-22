@@ -170,6 +170,10 @@ const rolePractice = (() => {
       pressure: end("Sam moves farther away. Reduce stimulation and revisit the support plan with Sam.")
     })
   ];
-  return { student, staff };
+  // The first step can go another way (practice-paths.js).
+  const node = typeof module !== "undefined",
+    paths = node ? require("./story-paths.js") : storyPaths,
+    more = node ? require("./practice-paths.js") : practicePaths;
+  return { student: paths.grow(student, more), staff: paths.grow(staff, more) };
 })();
 if (typeof module !== "undefined") module.exports = rolePractice;

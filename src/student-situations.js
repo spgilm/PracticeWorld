@@ -1293,6 +1293,11 @@ const studentSituations = (() => {
     ]
   });
 
-  return { tracks, stories };
+  // The first step can go another way (practice-paths.js).
+  const node = typeof module !== "undefined";
+  return {
+    tracks,
+    stories: (node ? require("./story-paths.js") : storyPaths).grow(stories, node ? require("./practice-paths.js") : practicePaths)
+  };
 })();
 if (typeof module !== "undefined") module.exports = studentSituations;

@@ -105,6 +105,7 @@ const practiceLoader = (() => {
     conversations: ["src/story-paths-phone.js", "src/convo.js"],
     lessons: [
       "src/lessons.js",
+      "src/practice-paths.js",
       "src/role-practice.js",
       "src/student-situations.js",
       "src/practice-tools.js",
@@ -207,7 +208,7 @@ const practiceLoader = (() => {
     health: ["picks"],
     rights: ["picks", "games", "townArt"],
     celebrations: ["picks"],
-    lessons: ["conversations"],
+    lessons: ["conversations", "storyPaths"],
     conversations: ["storyPaths"],
     academy: ["storyPaths"],
     talk: ["conversations"],

@@ -137,6 +137,12 @@ function openLessons(audience, practice = false) {
     return tips;
   }
 
+  /** The choice that led from this step to the next one. Its label can be the player’s own line, so go by what happened. */
+  const pickedAt = (story, path, i) =>
+    story.nodes[path[i].node].choices.find(c =>
+      E.responses(c).some(r => r.next === path[i + 1].node && r.feedback === path[i + 1].history.at(-1).feedback)
+    );
+
   function reviewPath(story, path) {
     const review = el("details");
     review.append(el("summary", "Review my choices"));
@@ -152,20 +158,32 @@ function openLessons(audience, practice = false) {
     return review;
   }
 
+  // Which way each choice went, until this window closes.
+  const went = new Map();
+
   /** Keep prior immutable states only while this branch is on screen. */
-  function play(story, path) {
+  function play(story, path, another = false) {
     stopSpeech();
     const state = path.at(-1);
     const node = story.nodes[state.node];
     const last = state.history.at(-1);
     const heading = el("h3", story.title + (node.end ? " · Outcome" : " · Choice " + path.length));
     heading.tabIndex = -1;
-    function choose(index, label) {
-      const next = E.select(story, state, index);
+    /** People don’t always answer the same way. The first time goes as written (engine.js, wayFor). */
+    function take(before, index, label) {
+      const from = before.at(-1),
+        key = story.id + "|" + from.node + "|" + index,
+        taken = went.get(key) || [],
+        way = E.wayFor(story, from, index, [], taken),
+        next = E.select(story, from, index, way);
+      went.set(key, [...taken, way]);
       // Only the new history entry belongs to this decision.
       if (label) next.history.at(-1).label = label;
-      play(story, [...path, next]);
+      play(story, [...before, next], taken.length > 0 && taken.at(-1) !== way);
     }
+    const choose = (index, label) => take(path, index, label);
+    // The first choice here that can go another way, for the end.
+    const again = node.end ? path.findIndex((step, i) => i < path.length - 1 && pickedAt(story, path, i)?.or) : -1;
     const kind = story.id.split("-")[1],
       setting = { work: "cafe", bus: "bus", photo: "home", break: "classroom" }[kind],
       people = { work: ["Robin"], bus: ["Drew"], photo: ["Taylor"], break: ["Sam", "Alex"] }[kind];
@@ -176,6 +194,7 @@ function openLessons(audience, practice = false) {
     const prop = story.track && practiceTools.prop(story.id.slice("practice-".length), state.node);
     const reference = !prop || node.end ? "" : prop.updated ? "Update · " + prop.lines.split("|").join(". ") : last ? "" : story.card;
     if (reference) scene.append(el("p", reference, "practice-card"));
+    if (another) words.append(el("p", "Same choice, another day. This time it goes differently.", "story-another"));
     if (last) words.append(el("p", last.feedback, "lesson-feedback"));
     words.append(
       el("p", node.text, "lesson-question"),
@@ -184,6 +203,17 @@ function openLessons(audience, practice = false) {
     if (node.end) {
       words.append(
         reviewPath(story, path),
+        ...(again >= 0
+          ? [
+              button("Same choice, another day", () =>
+                take(
+                  path.slice(0, again + 1),
+                  story.nodes[path[again].node].choices.indexOf(pickedAt(story, path, again)),
+                  path[again + 1].history.at(-1).label
+                )
+              )
+            ]
+          : []),
         button("Start over", () => play(story, [E.begin(story)])),
         scenarioFollowupButton(story.id, node.text)
       );

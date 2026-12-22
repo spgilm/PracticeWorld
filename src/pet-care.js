@@ -51,7 +51,23 @@ const petCare = (() => {
       start: {
         text: "It's your pet's yearly checkup. Your pet doesn't want to go in the carrier.",
         choices: [
-          { label: "Put a favorite blanket in the carrier", next: "calm", feedback: "Your pet sniffs the blanket and walks in." },
+          {
+            label: "Put a favorite blanket in the carrier",
+            next: "calm",
+            feedback: "Your pet sniffs the blanket and walks in.",
+            or: [{ next: "nope", feedback: "Your pet sniffs the blanket and walks away." }]
+          },
+          { label: "Push your pet in quickly", next: "scared", feedback: "Your pet gets scared and hides under the bed." }
+        ]
+      },
+      nope: {
+        text: "Your appointment is in 40 minutes. The ride takes 20.",
+        choices: [
+          {
+            label: "Put a treat inside and wait next to it",
+            next: "calm",
+            feedback: "After a few minutes, your pet walks in for the treat."
+          },
           { label: "Push your pet in quickly", next: "scared", feedback: "Your pet gets scared and hides under the bed." }
         ]
       },
@@ -61,21 +77,123 @@ const petCare = (() => {
           {
             label: "Say yes, and mention it drinks a lot of water lately",
             next: "tell",
-            feedback: "Priya writes that down. “Good to know. We'll check it.”"
+            feedback: "Priya writes that down. “Good to know. We'll check it.”",
+            or: [{ next: "test", feedback: "Priya feels your pet's belly and thinks for a moment." }]
           },
-          { label: "Just say yes", next: "short", feedback: "Priya nods and starts the checkup." }
+          {
+            label: "Just say yes",
+            next: "short",
+            feedback: "Priya nods and starts the checkup.",
+            or: [{ next: "remember", feedback: "Priya finds nothing. At home, you remember all the water your pet drank." }]
+          }
         ]
       },
       scared: {
         text: "You're running late now.",
         choices: [
           { label: "Call the vet and say you'll be 15 minutes late", next: "call", feedback: "The front desk says that's fine." },
+          {
+            label: "Sit on the floor and wait",
+            next: "calm",
+            feedback: "You talk softly. Your pet comes out, and you get there just in time."
+          },
           { label: "Skip the appointment", next: "skip", feedback: "You'll need to book a new time." }
+        ]
+      },
+      test: {
+        text: "“I'd like to do a blood test,” says Priya. “It costs $60 more.”",
+        choices: [
+          {
+            label: "Ask what the test is for",
+            next: "why",
+            feedback: "“It shows if the kidneys work well,” says Priya. “It's good to know early.”"
+          },
+          {
+            label: "Say you need to think about the money",
+            next: "money",
+            feedback: "“That's okay,” says Priya. “It can wait until next week.”"
+          },
+          {
+            label: "Do the test today",
+            next: "result",
+            feedback: "It is one small needle. Your pet gets a treat.",
+            or: [{ next: "clear", feedback: "It is one small needle. Your pet doesn't even look up." }]
+          }
+        ]
+      },
+      why: {
+        text: "Now you know what the test is for. It's your decision.",
+        choices: [
+          { label: "Do the test today", next: "result", feedback: "It is one small needle. Your pet gets a treat." },
+          { label: "Come back for it next week", next: "money", feedback: "“No problem,” says Priya. She writes down the price for you." }
+        ]
+      },
+      money: {
+        time: "That evening",
+        at: "home",
+        with: ["Player"],
+        text: "You look at your money. You have $45 for your pet this month.",
+        choices: [
+          {
+            label: "Ask the clinic if you can pay in two parts",
+            next: "parts",
+            feedback: "“Yes. $30 now and $30 next month,” says the front desk."
+          },
+          {
+            label: "Ask someone you trust to help you plan it",
+            next: "parts",
+            feedback: "You look at the numbers together. You can save the rest by Friday."
+          },
+          {
+            label: "Wait, and write down how much your pet drinks",
+            next: "watch",
+            feedback: "You fill the bowl to the same line every morning."
+          }
+        ]
+      },
+      result: {
+        time: "Two days later",
+        at: "home",
+        with: ["Player"],
+        text: "Priya calls. “The kidneys are a little weak. Special food helps a lot.”",
+        choices: [
+          { label: "Ask what food to buy, and write it down", next: "food", feedback: "Priya spells the name for you." },
+          { label: "Say you need a minute", next: "minute", feedback: "“Of course,” says Priya. “It's a lot to hear.”" }
+        ]
+      },
+      minute: {
+        text: "You sit down next to your pet. Priya is still on the phone.",
+        choices: [
+          {
+            label: "Ask, “Will my pet be okay?”",
+            next: "food",
+            feedback: "“With the right food, most pets do well for years,” says Priya."
+          },
+          {
+            label: "Ask her to send it in a message",
+            next: "food",
+            feedback: "The message comes a few minutes later. You can read it slowly."
+          }
+        ]
+      },
+      remember: {
+        at: "home",
+        with: ["Player"],
+        text: "The water bowl is empty again. The clinic is still open.",
+        choices: [
+          { label: "Call the clinic now", next: "monday", feedback: "“I'm glad you called,” says Priya. “Can you come on Monday?”" },
+          { label: "Wait for the next checkup", next: "waited", feedback: "The next checkup is a year away." }
         ]
       },
       tell: { text: "Priya checks everything. Your pet is healthy, and the water is normal for the hot weather.", end: true },
       short: { text: "The checkup goes well. Next time you'll mention anything new you notice.", end: true },
       call: { text: "You arrive a little late. The checkup goes fine.", end: true },
+      clear: { text: "Two days later, Priya calls. Everything is normal. Now you know for sure.", end: true },
+      parts: { text: "The test is next week. You have a plan to pay for it, and your pet has you.", end: true },
+      watch: { text: "It gets cooler, and your pet drinks less. You keep your notes and show Priya next time.", end: true },
+      food: { text: "Your pet likes the new food. You found it early because you told Priya what you saw.", end: true },
+      monday: { text: "Priya checks your pet again on Monday. It's fine to call when you remember something later.", end: true },
+      waited: { text: "Two weeks later you call after all. Priya says you can always call between checkups.", end: true },
       skip: { text: "You book a new appointment for next week, and try the blanket trick.", end: true }
     }
   });

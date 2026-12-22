@@ -20,12 +20,12 @@ for(const story of stories)test(story.title+" supports different outcomes and re
   }
   assert.equal(new Set(node.choices.map(c=>c.label)).size,node.choices.length);
   const before=state.history.slice();
-  node.choices.forEach((choice,i)=>{
-   const next=engine.select(story,state,i);
-   assert.deepEqual(next.history.at(-1),{label:choice.label,feedback:choice.feedback});
+  node.choices.forEach((choice,i)=>engine.responses(choice).forEach((response,way)=>{
+   const next=engine.select(story,state,i,way);
+   assert.deepEqual(next.history.at(-1),{label:choice.label,feedback:response.feedback,...(way?{way}:{})});
    visit(next);
    assert.deepEqual(before,state.history);
-  });
+  }));
  }
  assert.ok(story.card && story.hint && story.phrase);
  visit(engine.begin(story));

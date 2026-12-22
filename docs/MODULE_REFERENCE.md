@@ -217,6 +217,7 @@ One line from the top of each file. Most of these load only when someone opens t
 - [photo-store.js](../src/photo-store.js) — The person's own photos, kept on this device in IndexedDB.
 - [photo-sync.js](../src/photo-sync.js) — "Also save my photos" (roadmap item 198).
 - [place-sounds.js](../src/place-sounds.js) — What each place sounds like, and how loud (roadmap item 130).
+- [practice-paths.js](../src/practice-paths.js) — Another way the first step can go in "Practice real situations" and role practice.
 - [practice-phone.js](../src/practice-phone.js) — The practice phone (roadmap item 131): its apps, and small messages that arrive.
 - [practice-record.js](../src/practice-record.js) — Staff practice record: what this browser has practiced in the Staff academy.
 - [practice-tools.js](../src/practice-tools.js) — Fictional props.

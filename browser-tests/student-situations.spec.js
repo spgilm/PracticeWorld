@@ -30,6 +30,18 @@ test("practice with a friend, revisit a decision and clear history on exit",asyn
  await expect(d.locator(".lesson-feedback")).toHaveCount(0);
 });
 
+test("the same first choice goes another way the next time",async({page})=>{
+ const d=await start(page);
+ await click(d,"Join a conversation");
+ for(const name of ["Ask to join","Talk about the music","Keep my phone with me","Write the title"])await click(d,name);
+ await click(d,"Same choice, another day");
+ await expect(d.locator(".story-another")).toBeVisible();
+ await expect(d.locator(".lesson-feedback")).toContainText("doesn’t hear you");
+ await click(d,"Wave and sit down");
+ await expect(d.locator(".lesson-question")).toContainText("Please don’t tell me how it ends");
+ expect(await d.evaluate(el=>el.scrollWidth<=el.clientWidth+1)).toBe(true);
+});
+
 test("school practice supports two different changes and a hint on a narrow screen",async({page})=>{
  const d=await start(page);
  await click(d,"Education");

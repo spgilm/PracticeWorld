@@ -195,12 +195,12 @@ test("every role practice branch reaches an outcome with a replayable history",(
           return;
         }
         const before=state.history.slice();
-        node.choices.forEach((choice,index)=>{
-          const next=engine.select(story,state,index);
-          assert.equal(next.history.at(-1).feedback,choice.feedback);
+        node.choices.forEach((choice,index)=>engine.responses(choice).forEach((response,way)=>{
+          const next=engine.select(story,state,index,way);
+          assert.equal(next.history.at(-1).feedback,response.feedback);
           visit(next);
           assert.deepEqual(state.history,before);
-        });
+        }));
       }
       visit(engine.begin(story));
       assert.ok(outcomes.size>=2);
