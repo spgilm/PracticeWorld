@@ -11,7 +11,7 @@ const storiesJobs=(()=>{
     ["laundryjob","Laundry attendant","Sort, wash and fold, and keep each person’s things apart.","laundry-shift","laundromat",["Rosa"]],
     ["gardenjob","Garden center worker","Water plants, load carts and help shoppers.","garden-shift","garden",["Ray"]],
     ["hospitaljob","Hospital food service","Match each tray to the right person and keep food safe.","hospital-shift","kitchen",["Mei"]],
-    ["recyclejob","Recycling sorter","Sort safely, wear your gear and stop the line when you need to.","recycling-shift","warehouse",["Kwame"]]
+    ["recyclejob","Recycling sorter","Sort safely, wear your gear and stop the line when you need to.","recycling-shift","sortline",["Kwame"]]
   ];
   const list=[];
   const add=(id,group,title,setting,cast,card,nodes)=>list.push({id:"skill-"+id,group,title,setting,cast,card,start:"start",nodes});
@@ -234,7 +234,7 @@ const storiesJobs=(()=>{
     listen:end("Rosa eats half her soup. Remember to tell the nurse how much she ate.")});
 
   // ── Recycling sorter ──
-  add("recy-gear","recyclejob","No gloves today?","warehouse",["Kwame"],"Gear · Gloves, vest, safety glasses, ear covers.",{
+  add("recy-gear","recyclejob","No gloves today?","sortline",["Kwame"],"Gear · Gloves, vest, safety glasses, ear covers.",{
     start:n("Your gloves have a hole. The line starts in two minutes.",
       c("Ask Kwame for new gloves","new","Kwame hands you a new pair."),
       c("Tell Kwame I can’t start yet","new","Kwame says, “Right. Gloves first.”"),
@@ -250,7 +250,7 @@ const storiesJobs=(()=>{
     ready:end("You’re safe and ready. The line can wait two minutes."),
     swap:end("You kept working and stayed safe. After lunch you have new gloves."),
     spare:end("Now you can fix it yourself next time.")});
-  add("recy-stop","recyclejob","The big red button","warehouse",["Kwame","Andre"],"Rule · Anyone can stop the line.",{
+  add("recy-stop","recyclejob","The big red button","sortline",["Kwame","Andre"],"Rule · Anyone can stop the line.",{
     start:n("Andre’s sleeve is caught in the moving belt!",
       c("Hit the big red button","stop","The belt stops right away."),
       c("Yell “Stop!”","yell","Kwame hears you and hits the button."),
@@ -267,7 +267,7 @@ const storiesJobs=(()=>{
     okay:end("Andre says, “You saved my arm.” No one is ever in trouble for stopping the line."),
     wait:end("Kwame checks everything. Then he starts it. That’s his job, not yours."),
     practice:end("Next time your hand will know what to do.")});
-  add("recy-needle","recyclejob","Something sharp on the line","warehouse",["Kwame"],"Rule · Never touch needles. Stop and tell someone.",{
+  add("recy-needle","recyclejob","Something sharp on the line","sortline",["Kwame"],"Rule · Never touch needles. Stop and tell someone.",{
     start:n("There’s a needle on the belt. It’s coming toward you.",
       c("Stop the line","stop","The belt stops. The needle is right in front of you."),
       c("Step back and call Kwame","kwame","Kwame stops the line."),

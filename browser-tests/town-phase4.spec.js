@@ -23,6 +23,7 @@ test("walk from the town square to the pharmacy, finish a story and add the rout
 
 test("every new scene draws without ids and stays small",async({page})=>{
   await page.goto(url);
+  await page.evaluate(()=>practiceLoader.loadGroup("townArt"));
   const sizes=await page.evaluate(()=>townPlaces.places.map(p=>{ const svg=placeArt.draw(p.setting,"x"); return {id:p.id,ids:svg.querySelectorAll("[id]").length,size:svg.outerHTML.length,setting:svg.dataset.setting}; }));
   for(const s of sizes){ expect(s.ids,s.id).toBe(0); expect(s.size,s.id).toBeLessThan(40000); }
 });

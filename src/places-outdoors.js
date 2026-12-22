@@ -90,12 +90,12 @@ const outdoorArt=(()=>{
  ];
  const walls=["#1f7a73","#c86a4c","#e6a95c","#5d7196","#7fa28f"];
  function shop(i,winter,sells){
-  const wall=walls[i], stripe=mix(wall,"#ffffff",.82), low=134-(i%2)*8;
+  const wall=walls[i%5], stripe=mix(wall,"#ffffff",.82), low=134-(i%2)*8;
   return rect(0,0,132,low,wall)+rect(0,0,132,low,"#000000",0,see(.03))+rect(-4,-6,140,11,mix(wall,"#000000",.28),2)+
-   rect(18,7,96,33,paper,4)+signs[sells]+
+   rect(18,7,96,33,paper,4)+(sells.sign||signs[sells])+
    // Awning, window with things for sale, door and step.
    repeat(8,j=>path(`M${j*17.5-4} 46H${j*17.5+13.5}L${j*17.5+14.5} 61Q${j*17.5+5.5} 69 ${j*17.5-5} 61Z`,j%2?stripe:mix(wall,"#000000",.12)))+
-   rect(9,68,66,52,"#dcebee",2)+goods[sells]+rect(9,68,66,52,"#ffffff",2,see(.1))+line("M9 68H75V120H9ZM42 68V120",mix(wall,"#000000",.35),3)+
+   rect(9,68,66,52,"#dcebee",2)+(sells.goods||goods[sells])+rect(9,68,66,52,"#ffffff",2,see(.1))+line("M9 68H75V120H9ZM42 68V120",mix(wall,"#000000",.35),3)+
    rect(84,68,38,low-68,mix(wall,"#000000",.4),2)+rect(90,75,26,34,"#dcebee",2)+circle(116,118,2.4,gold)+rect(80,low-5,46,6,"#b9b0a2")+
    (winter?path("M-5 -5Q0 -15 20 -13Q44 -19 66 -13Q96 -19 116 -13Q138 -14 137 -4Z",snow)+path("M-5 46Q30 39 66 43Q104 39 138 46L138 50H-5Z",snow):"");
  }
@@ -164,7 +164,7 @@ const outdoorArt=(()=>{
   return lampLight(226).replace(/270/g,"286");
  }
  /** Things in a lit window show as soft shapes. */
- const goodsShadow=i=>`<g opacity=".55">${goods[i]}</g>`;
+ const goodsShadow=i=>`<g opacity=".55">${i.goods||goods[i]}</g>`;
  function weather(season,phase){
   if(season==="winter") return `<g class="anim-snow">${repeat(46,i=>circle((i*71+13)%720,(i*53)%352,i%4?1.9:3,"#ffffff",see(phase==="night"?.8:.95)))}</g>`;
   if(season==="fall") return repeat(20,i=>oval((i*83)%720,300+(i*17)%54,6,3.4,["#d9732f","#c2452d","#e2a23b"][i%3],` transform="rotate(${(i*47)%180} ${(i*83)%720} ${300+(i*17)%54})"`));
@@ -192,9 +192,11 @@ const outdoorArt=(()=>{
   // Shops hide the lower windows of the city behind them, so those are not drawn.
   return '<g class="scene-sky">'+sky(phase)+clouds(phase)+skyline(phase,season,kind==="street"||kind==="yard"?1:3)+'</g>'+shade(fronts[kind](season,shops)+extra+trees,phase)+lights(kind,phase,shops)+traffic(kind,phase)+weather(season,phase);
  }
+ /** The street in layers, for walking along it (ui-street.js): what is far away, and one block of shops. */
+ const layers=(phase="day",season="none",shops=[0,1,2,3,4])=>({far:sky(phase)+clouds(phase),hills:skyline(phase,season,1),near:shade(street(season,shops)+tree(120,season,.62,1,136)+tree(552,season,.62,2,136),phase)+lights("street",phase,shops)});
  /** The view through a window indoors. */
  const view=(phase="day",season="none")=>sky(phase)+skyline(phase,season);
  const shopKinds=Object.freeze({cafe:0,library:1,store:2,salon:3,pets:4,home:5,bus:6,center:7});
- return {draw,view,mix,shade,shopKinds,kinds:Object.keys(fronts),hours:Object.keys(hours)};
+ return {draw,layers,view,mix,shade,shopKinds,kinds:Object.keys(fronts),hours:Object.keys(hours)};
 })();
 if(typeof module==="object"&&module.exports) module.exports=outdoorArt;

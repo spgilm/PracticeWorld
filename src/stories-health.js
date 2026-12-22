@@ -13,7 +13,7 @@ const storiesHealth=(()=>{
   const list=[];
   const add=(id,group,title,setting,cast,card,nodes)=>list.push({id:"skill-"+id,group,title,setting,cast,card,start:"start",nodes,...(group==="loss"?{quiet:true}:{})});
 
-  add("eye-visit","visits","An eye exam","clinic",["Priya"],"Eye clinic · 10:00 · Bring my glasses.",{
+  add("eye-visit","visits","An eye exam","eyeclinic",["Priya"],"Eye clinic · 10:00 · Bring my glasses.",{
     start:n("Priya checks eyes. She says, “First you’ll look at letters. If you don’t read letters, we can use pictures.”",
       c("Say “Pictures, please”","chart","Priya puts up a chart with a house, an apple and a star."),
       c("Try the letters","chart","You read the big ones. The small ones are blurry. That’s okay.")),

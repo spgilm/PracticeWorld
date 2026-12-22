@@ -3,7 +3,7 @@ function openMainStreet(){
   const dialog=dayWorkspace.open("Main Street");
   dialog.classList.add("lessons","main-street");
   dialog.addEventListener("close",stopSpeech,{once:true});
-  dialog.append(el("p","Ten more places in town. Pick one to visit.","vs-note"));
+  dialog.append(el("p","Fourteen places in town. Pick one to visit, or walk there.","vs-note"),(()=>{ const row=el("div",undefined,"day-actions"); row.append(button("Walk down the street",()=>{ dialog.close(); openStreet(); }),button("Town map",()=>{ dialog.close(); openTownMap(); })); return row; })());
   const grid=el("div",undefined,"main-street-grid");
   for(const place of townPlaces.places){
     const b=button("",()=>{ dialog.close(); openTownPlace(place.id); },"main-street-place");
@@ -28,6 +28,7 @@ function openTownPlace(id){
     const stories=jobCommunity.stories.filter(s=>s.group===place.id);
     const list=el("div",undefined,"lesson-choices");
     for(const s of stories) list.append(button(s.title,()=>storyPlayer(page,s,{back:{label:"Back to "+place.title,fn:home},onEnd:()=>globalThis.practiceEvents?.emit("story-ended",{id:s.id,group:s.group})}),"lesson-entry"));
+    if(id==="rides") page.append(button("Book a practice ride",()=>openRideBooking(),"vs-primary"));
     page.append(el("h3","Practice here"),list);
     if(place.routine){ const a=dayKit.find(place.routine);
       page.append(button("Add “"+a.label+"” to My day",()=>{ dayWorkspace.addToDay(a.id); announce(a.label+" is on your day."); },"place-routine")); }

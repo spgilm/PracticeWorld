@@ -35,6 +35,7 @@ const placeArt=(()=>{
  function tileFloor(color,line){
   return rect(0,240,720,120,color)+repeat(9,i=>path(`M${i*90-2} 240H${i*90+2}L${i*120-80} 360H${i*120-84}Z`,line))+rect(0,286,720,3,line)+rect(0,330,720,3,line);
  }
+ const added={};
  function inside(kind,phase,season){
   const base=rect(0,0,720,360,"#ede3d1")+rect(0,213,720,28,"#74999a")+rect(0,240,720,120,"#c8b194")+
    path("M0 252H720V273H0ZM0 322H720V325H0ZM166 240H170L87 360H80ZM550 240H554L640 360H633Z","#b59b80")+
@@ -42,6 +43,8 @@ const placeArt=(()=>{
   const window=at(42,38,windowView(phase,season));
   const counter=rect(340,166,369,95,teal)+rect(331,157,387,14,wood,3)+repeat(9,i=>rect(349+40*i,174,4,83,"#175858"));
   const desk=rect(368,137,140,13,wood)+rect(382,150,110,12,ink);
+  // Rooms that load with their feature (town-art.js).
+  if(Object.hasOwn(added,kind)) return added[kind]({repeat,rect,path,circle,oval,at,tileFloor,plant,shelf,windowView,base,window,counter,ink,wood,teal,paper,gold},phase,season);
   switch(kind){
    case "store":
     // Grocery aisle: produce bins on the left, a drinks cooler on the right, an aisle sign overhead.
@@ -288,5 +291,7 @@ const placeArt=(()=>{
   }
   const copy=cache.get(key).cloneNode(true);copy.classList.add(...cls.split(" "));return copy;
  }
- return {draw};
+ /** Adds rooms: {name:(tools,phase,season)=>svg}. */
+ const add=rooms=>Object.assign(added,rooms);
+ return {draw,add,has:kind=>Object.hasOwn(added,kind)};
 })();

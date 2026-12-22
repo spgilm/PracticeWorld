@@ -51,7 +51,11 @@ const storyList=(()=>{
   "gardenjob":[["skill-gard-water","Too much water?"],["skill-gard-load","Heavy bags of soil"],["skill-gard-ask","A question I can’t answer"]],
   "hospitaljob":[["skill-hosp-tray","The right tray for the right person"],["skill-hosp-sick","I woke up sick"],["skill-hosp-sad","Someone is sad in room 9"]],
   "recyclejob":[["skill-recy-gear","No gloves today?"],["skill-recy-stop","The big red button"],["skill-recy-needle","Something sharp on the line"]],
-  "moving":[["skill-more-hours","Asking for more hours"],["skill-ask-raise","Asking for a raise"],["skill-new-task","A new task"],["skill-give-notice","Leaving a job the right way"],["skill-let-go","I lost my job"],["skill-start-over","Starting over"]]
+  "moving":[["skill-more-hours","Asking for more hours"],["skill-ask-raise","Asking for a raise"],["skill-new-task","A new task"],["skill-give-notice","Leaving a job the right way"],["skill-let-go","I lost my job"],["skill-start-over","Starting over"]],
+  "bankbranch":[["skill-bank-open","Opening my own account"],["skill-bank-cash","Putting in cash"],["skill-bank-fee","What is this fee?"],["skill-bank-lost","I lost my bank card"]],
+  "thrift":[["skill-thrift-size","Finding my size"],["skill-thrift-damage","Is it broken?"],["skill-thrift-room","The changing room"],["skill-thrift-give","Giving things away"]],
+  "station":[["skill-train-ticket","Buying a train ticket"],["skill-train-platform","Which platform?"],["skill-train-late","The train is late"],["skill-train-loud","Too much noise"]],
+  "rides":[["skill-ride-book","Booking a ride"],["skill-ride-wait","Waiting for my ride"],["skill-ride-cancel","I don’t need the ride"],["skill-ride-noshow","My ride didn’t come"]]
  };
  const all=Object.entries(groups).flatMap(([group,list])=>list.map(([id,title])=>({id,title,group})));
  // Hard topics: people can open them, but Home never offers them by itself.

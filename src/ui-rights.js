@@ -8,7 +8,7 @@ function openVoting(){
     const s=V.steps[at], h=rightsHead((at+1)+" of "+(V.steps.length+1)+": "+s.title), nav=el("div",undefined,"day-actions");
     if(at) nav.append(button("Back",()=>step(at-1)));
     nav.append(button(at<V.steps.length-1?"Next":"Go to my ballot",()=>at<V.steps.length-1?step(at+1):ballot(0),"vs-primary"));
-    page.replaceChildren(h,sceneWithPeople(at===0?"home":at===1?"street":"centerhall","role-scene",at<2?["Player"]:["Player",{name:"Dana",doing:"clipboard"}]),el("p",s.pic,"fix-pic"),el("p",s.text,"fix-text"),el("p",s.tip,"place-note"),button("Read aloud",()=>practiceAudio.readText(s.text+" "+s.tip)),nav); h.focus();
+    page.replaceChildren(h,sceneWithPeople(at===0?"home":at===1?"street":"townhall","role-scene",at<2?["Player"]:["Player",{name:"Dana",doing:"clipboard"}]),el("p",s.pic,"fix-pic"),el("p",s.text,"fix-text"),el("p",s.tip,"place-note"),button("Read aloud",()=>practiceAudio.readText(s.text+" "+s.tip)),nav); h.focus();
   }
   function ballot(at){
     const q=V.ballot[at], h=rightsHead("Question "+(at+1)+" of "+V.ballot.length+": "+q.ask), box=el("div",undefined,"ballot"+(big?" is-big":"")), nav=el("div",undefined,"day-actions"), tools=el("div",undefined,"day-actions");

@@ -53,6 +53,7 @@ function toolIcon(key) {
     box:"M2 7l10-5 10 5v11l-10 4-10-4zM2 7l10 5 10-5M12 12v10M7 5l10 5v4",
     pen:"M4 16 17 3l4 4-13 13-5 1zM14 6l4 4",
     calendar:"M3 5h18v16H3ZM7 3v4m10-4v4M3 10h18M8 15l3 3 5-5",
+    bank:"M3 10 12 4l9 6ZM5 10v8m5-8v8m4-8v8m5-8v8M3 21h18",
     home:"M3 11 12 3l9 8M5 10v11h5v-7h4v7h5V10",
     pause:"M9 9v6m6-6v6M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0",
     talk:"M7 18H5a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3h14a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3h-7l-5 4zM7 11h.2m4.8 0h.2m4.8 0h.2",

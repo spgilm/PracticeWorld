@@ -3337,9 +3337,11 @@ body.no-play-motion .scene-person .avatar-mouth-open{animation:none}
 .pack-slip{margin:0 auto 12px;padding:14px 18px;width:min(100%,20rem);border:2px dashed #6b7f99;background:#fffdf4;color:#142b50}
 .pack-slip ul{margin:.4rem 0 0;padding-left:1.2rem;font-size:1.1rem}
 .pack-shelf{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-.pack-shelf li{display:grid;grid-template-columns:auto minmax(0,1fr) 3rem 2rem 3rem;align-items:center;gap:8px;padding:8px 10px;border:1px solid #c3d2e4;border-radius:12px;background:#fff}
+.pack-shelf li{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 10px;border:1px solid #c3d2e4;border-radius:12px;background:#fff}
 .pw-workspace .pack-shelf button{margin:0;padding:0;width:3rem;min-height:48px;text-align:center;justify-content:center;font-size:1.4rem}
-.pack-count{text-align:center;font-size:1.2rem}
+.pack-shelf li>span:nth-child(2){flex:1 1 7rem;min-width:min-content}
+.pack-count{min-width:2rem;text-align:center;font-size:1.2rem}
+.job-tasks .picture-row-small{grid-template-columns:repeat(auto-fill,minmax(min(100%,11rem),1fr))}
 .bag-inside{display:flex;flex-direction:column-reverse}
 .receipt{list-style:none;width:min(100%,20rem);margin:10px auto;padding:12px 16px;background:#fffdf4;color:#142b50;border:1px solid #cbbf9a}
 .receipt:empty{display:none}
@@ -3349,6 +3351,7 @@ body.no-play-motion .scene-person .avatar-mouth-open{animation:none}
 .song-stage .role-scene{border-radius:16px}
 .song-lights,.song-pads{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}
 .song-lights{margin:14px 0 8px}
+@media (max-width:560px){.song-pads,.song-lights{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .song-lights span{display:grid;place-items:center;min-height:1.7rem;border-radius:999px;background:#dfe8f3;color:#142b50;font-weight:800;font-size:.9rem}
 .song-lights .is-on{background:#142b50;color:#fff}
 .song-row{margin:0 0 10px}
@@ -3453,7 +3456,8 @@ html.theme-contrast .phone-app-icon svg{color:var(--hc-ink)}
 .celebrate-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,15rem),1fr));gap:12px;margin:12px 0}
 .celebrate-card{padding:14px;border:2px solid #cddae6;border-radius:18px;background:#fff;color:#142b50}
 .celebrate-card:has(input:checked){border-color:#214f84;background:#eef5fd}
-.celebrate-card label{display:flex;align-items:center;gap:10px;min-height:44px;font-size:1.1rem}
+.celebrate-card label{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;min-height:44px;font-size:1.1rem}
+.celebrate-card label strong{min-width:min-content;flex:1 1 7rem}
 .celebrate-card p{margin:.4rem 0 0}
 .birthday-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .birthday-row label{display:block}.birthday-row select{width:100%;min-height:48px}
@@ -3467,3 +3471,42 @@ html.theme-contrast .phone-app-icon svg{color:var(--hc-ink)}
 .promise-list{list-style:none;padding:0;display:grid;gap:8px}
 .promise-list li{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border:1px solid #c3d2e4;border-radius:12px;background:#fff;color:#142b50}
 .promise-list label{display:flex;align-items:center;gap:10px;flex:1 1 12rem;min-height:44px}
+
+/* Walk down Main Street, the town map and the pretend map app */
+.street-view{overflow:hidden;border-radius:18px;border:2px solid #142b50;background:#b1dcee}
+.street-scene{display:block;width:100%;height:auto}
+.street-slide{transition:transform .75s ease-in-out}
+.street-scene.is-still .street-slide{transition:none}
+.is-walking>g{animation:street-walk .25s ease-in-out 3 alternate}
+@keyframes street-walk{from{translate:0 0}to{translate:0 -6px}}
+.street-scene.is-still .is-walking>g{animation:none}
+.weather-rain{animation:weather-fall .9s linear infinite}
+.weather-snow{animation:weather-snow 9s linear infinite}
+.weather-wind{animation:weather-blow 5s ease-in-out infinite alternate}
+@keyframes weather-fall{from{translate:6px -20px}to{translate:-6px 20px}}
+@keyframes weather-snow{from{translate:0 -40px}to{translate:0 40px}}
+@keyframes weather-blow{from{translate:-30px 0}to{translate:30px 0}}
+@media (prefers-reduced-motion:reduce){.weather-art g,.street-slide,.is-walking>g{animation:none!important;transition:none!important}}
+body.reduce-motion .weather-art g{animation:none}
+.street-controls{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.pw-workspace .street-controls button{margin:0;min-height:56px;font-size:1.1rem;text-align:center;justify-content:center}
+.street-info{padding:14px;border:2px solid #cddae6;border-radius:18px;background:#fff;color:#142b50}
+.street-info :is(h3,p){margin:.2rem 0 .5rem}
+.street-hello{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 10px}
+.pw-workspace .street-hello button{margin:0}
+.street-says:empty{display:none}.street-says{flex:1 1 100%;font-weight:700}
+.street-doors{margin:12px 0}
+.street-doors summary{min-height:48px;padding:12px;font-weight:800;cursor:pointer;box-sizing:border-box}
+.street-door-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,9.5rem),1fr));gap:8px}
+.pw-workspace .street-door-list button{margin:0}
+.map-picture{position:relative;margin:10px 0;border:2px solid #142b50;border-radius:18px;overflow:hidden}
+.map-picture>svg{display:block;width:100%;height:auto}
+.pw-workspace .map-pin{position:absolute;display:grid;place-items:center;width:46px;height:46px;min-height:44px;margin:0;padding:6px;transform:translate(-50%,-50%);border:3px solid #142b50;border-radius:14px;background:#fff6df;color:#142b50}
+.map-pin svg{width:100%;height:100%}
+.pw-workspace .map-pin.is-here{background:#142b50;color:#fff;box-shadow:0 0 0 5px #ffd34d}
+.pw-workspace .map-pin.is-here svg{background:#fff6df;color:#142b50;border-radius:6px}
+.map-pin.is-visited::after{content:"";position:absolute;top:-9px;right:-7px;width:16px;height:14px;background:#c9302c;clip-path:polygon(0 0,100% 50%,0 100%);}
+@media (max-width:520px){.map-picture{aspect-ratio:3/4}.map-picture>svg{height:100%;object-fit:fill}}
+.route-map{display:block;width:100%;height:auto;margin:10px 0}
+.map-share{margin-top:12px}
+.decide .sort-items{grid-template-columns:repeat(auto-fill,minmax(min(100%,11.5rem),1fr))}

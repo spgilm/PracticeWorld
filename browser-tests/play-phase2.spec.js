@@ -92,6 +92,7 @@ test("Sort it can be finished tap-then-tap",async({page})=>{
   await play(page);
   await page.locator('[data-tile="sort"]').click();
   const game=page.locator("dialog.game-sort");
+  await expect(game.locator(".sort-item").first()).toBeVisible();
   const plan=await page.evaluate(()=>sortGame.sets.laundry.items.map(i=>[i[1],sortGame.sets.laundry.bins.find(b=>b[0]===i[3])[1]]));
   await game.locator(".sort-item").filter({hasText:"Blue jeans"}).click();
   await game.locator(".sort-bin-button").filter({hasText:"Lights"}).click();

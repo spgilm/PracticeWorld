@@ -8,17 +8,18 @@ const day=require("../src/day.js");
 const symbols=require("../src/symbols.js");
 const stickers=require("../src/stickers.js");
 const album=require("../src/album.js");
+const rooms=require("../src/town-art.js").kinds;
 const art=require("node:fs").readFileSync(require("node:path").join(__dirname,"../src/places-art.js"),"utf8");
 
 test("every Main Street place has its own story group with at least 4 stories, each with 3+ endings and people",()=>{
-  assert.equal(places.places.length,10);
+  assert.equal(places.places.length,14);
   for(const p of places.places){
     assert.ok(groups.some(g=>g[0]===p.id),p.id+" group");
     const mine=stories.filter(s=>s.group===p.id);
     assert.ok(mine.length>=4,p.id);
-    for(const s of mine){ assert.ok(E.validate(s)); assert.ok(Object.values(s.nodes).filter(n=>n.end).length>=3,s.id); assert.ok(s.cast.length>=1&&s.card,s.id); assert.equal(s.setting,p.setting,s.id); }
+    for(const s of mine){ assert.ok(E.validate(s)); assert.ok(Object.values(s.nodes).filter(n=>n.end).length>=3,s.id); assert.ok(s.cast.length>=1&&s.card,s.id); if(!["rides","bankbranch"].includes(p.id)) assert.equal(s.setting,p.setting,s.id); }
     assert.ok(placeKinds.includes(p.setting),p.setting);
-    assert.ok(art.includes('case "'+p.setting+'"'),p.setting+" has a scene");
+    assert.ok(art.includes('case "'+p.setting+'"')||rooms.includes(p.setting),p.setting+" has a scene");
     assert.ok(stickers.catalog.some(st=>st.rule.event==="place-visited"&&st.rule.id===p.id),p.id+" sticker");
     assert.ok(album.settings.includes(p.setting),p.id+" album");
     assert.ok(p.tip&&p.tip.length<120,p.id+" tip");

@@ -16,6 +16,8 @@ const practiceLoader=(()=>{
   musicMaker:["src/music-maker.js","src/ui-music-maker.js"],
   health:["src/body-map.js","src/health-cards.js","src/food-labels.js","src/calm-plan.js","src/ui-health.js"],
   picks:["src/ui-pick-row.js"],
+  townArt:["src/town-art.js"],
+  street:["src/street.js","src/street-art.js","src/town-people.js","src/weather.js","src/town-map.js","src/ride-booking.js","src/ui-street.js"],
   rights:["src/voting.js","src/decide.js","src/home-choice.js","src/letter-builder.js","src/work-supports.js","src/ui-rights.js"],
   celebrations:["src/celebrations.js","src/ui-celebrations.js"],
   movement:["src/movement.js","src/ui-movement.js"],
@@ -23,7 +25,7 @@ const practiceLoader=(()=>{
   memoryPage:["src/ui-memory-page.js"],
   player:["src/story-voice.js","src/story-levels.js","src/say-it.js","src/acting.js","src/ui-story-player.js"],
   resume:["src/resume.js","src/job-application.js"],
-  stories:["src/story-deep.js","src/stories-online.js","src/stories-health.js","src/stories-people.js","src/stories-jobs.js","src/job-community.js","src/ui-job-community.js"],
+  stories:["src/story-deep.js","src/stories-online.js","src/stories-health.js","src/stories-people.js","src/stories-jobs.js","src/stories-town.js","src/job-community.js","src/ui-job-community.js"],
   conversations:["src/convo.js"],
   lessons:["src/lessons.js","src/role-practice.js","src/student-situations.js","src/practice-tools.js","src/ui-practice-scene.js","src/ui-lessons.js"],
   games:["src/game-memory.js","src/game-find.js","src/game-route.js","src/game-sort.js","src/ui-sort-board.js","src/lemonade.js","src/ui-games.js"],
@@ -52,7 +54,7 @@ const practiceLoader=(()=>{
  };
  /** Groups whose code uses another group's data. Those load first. */
  const needs={
-  stories:["resume","player"], chapters:["player"], storyMaker:["player"], phone:["games","talk"], jobTasks:["games"], movement:["musicMaker"], health:["picks"], rights:["picks","games"], celebrations:["picks"], lessons:["conversations"], talk:["conversations"], mainStreet:["stories","chapters"],
+  stories:["resume","player","townArt"], chapters:["player"], storyMaker:["player"], phone:["games","talk"], jobTasks:["games","townArt"], movement:["musicMaker"], street:["games","picks","stories","mainStreet"], health:["picks"], rights:["picks","games","townArt"], celebrations:["picks"], lessons:["conversations"], talk:["conversations"], mainStreet:["stories","chapters"],
   living:["talk","tools","games"], supporter:["stories","chapters"], work:["stories","resume","supporter"],
   travel:["stories"], demo:["tools","interview","practice"]
  };

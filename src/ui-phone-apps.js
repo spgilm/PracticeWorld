@@ -185,7 +185,7 @@ const phoneApps=(()=>{
     calls:opens("Calls","Answer a call, make one, or listen to a voicemail.","Practice phone calls",()=>openPhoneCalls()),
     texts:opens("Texts","Write back, or don’t. It’s okay to take your time.","Practice texting",()=>openTexting()),
     video:opens("Video","Mute, turn the camera on or off, and say goodbye.","Practice video calls",()=>openVideoCall()),
-    maps:opens("Maps","Plan a trip, read a bus schedule and find your stop.","Practice getting there",()=>openTravelTraining()),
+    maps:opens("Maps","Type a place, follow the steps, and see what to do after a wrong turn.","Open the pretend map",()=>openMapApp()),
     mail,message,passwords,fix,shop,bills,bank,sharing,helper
   };
 })();
