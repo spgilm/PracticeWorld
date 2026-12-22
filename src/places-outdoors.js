@@ -1,0 +1,191 @@
+/**
+ * places-outdoors.js — Outdoor scenes (street, bus stop, park, garden, yard) for every time of day and season.
+ * Pure: it returns SVG markup with no ids, remote images or player text. places-art.js wraps it in an <svg>.
+ * Everything in front of the sky is drawn in daylight colors, then tinted for the hour. Lit windows, lamps and
+ * headlights are added after the tint, so light always sits where a window or a lamp really is.
+ */
+const outdoorArt=(()=>{
+ "use strict";
+ const repeat=(n,draw)=>Array.from({length:n},(_,i)=>draw(i)).join("");
+ const rect=(x,y,w,h,color,r=0,more="")=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${color}"${more}/>`;
+ const path=(d,color,more="")=>`<path d="${d}" fill="${color}"${more}/>`;
+ const line=(d,color,width,more="")=>`<path d="${d}" fill="none" stroke="${color}" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round"${more}/>`;
+ const circle=(cx,cy,r,color,more="")=>`<circle cx="${cx}" cy="${cy}" r="${r}" fill="${color}"${more}/>`;
+ const oval=(cx,cy,rx,ry,color,more="")=>`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${color}"${more}/>`;
+ const at=(x,y,art,scale=1)=>`<g transform="translate(${x} ${y}) scale(${scale})">${art}</g>`;
+ const see=v=>` opacity="${v}"`;
+ const ink="#213951",wood="#b77954",teal="#196c69",paper="#fff6df",gold="#edb26e",snow="#f3f8fb",lit="#ffd98a";
+
+ // ---- Color ----
+ const bytes=hex=>[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16));
+ const mix=(a,b,t)=>{ const x=bytes(a),y=bytes(b); return "#"+x.map((v,i)=>Math.round(v+(y[i]-v)*t).toString(16).padStart(2,"0")).join(""); };
+ /** For each time of day: sky colors from top to bottom, hills, far buildings, and the tint for what is in front. */
+ const hours={
+  morning:{sky:["#8fb9dc","#c4d6e8","#fbdcc0"],hill:"#a9b9cc",far:["#8ba0b6","#768fa8"],pane:"#dfe9ee",tint:["#ffd2a0",.1]},
+  day:{sky:["#86c5e4","#b1dcee","#e2f3f3"],hill:"#93bac6",far:["#7199ab","#5b8599"],pane:"#cfe7ec",tint:null},
+  evening:{sky:["#3d3a78","#a9577f","#ffb27a"],hill:"#7a5284",far:["#584677","#48396a"],pane:lit,tint:["#6a2f5c",.26]},
+  night:{sky:["#0c1636","#172a55","#2d4a80"],hill:"#22355f",far:["#1c2c52","#15233f"],pane:lit,tint:["#0f1c45",.56]}
+ };
+ const hour=phase=>hours[phase]||hours.day, dark=phase=>phase==="evening"||phase==="night";
+ /** Mixes every solid color in a piece of art toward the tint for this time of day. */
+ function shade(art,phase){
+  const tint=hour(phase).tint;
+  return tint?art.replace(/(fill|stroke)="(#[0-9a-f]{6})"/g,(_,kind,color)=>`${kind}="${mix(color,tint[0],tint[1])}"`):art;
+ }
+
+ // ---- Far away ----
+ function sky(phase){
+  const {sky:[top,middle,low]}=hour(phase), bands=16, high=17;
+  let art=repeat(bands,i=>{ const t=i/(bands-1); return rect(0,i*high,720,high+1,t<.5?mix(top,middle,t*2):mix(middle,low,t*2-1)); })+rect(0,bands*high,720,360-bands*high,low);
+  if(phase==="night") art+=repeat(44,i=>circle((i*149+31)%720,(i*47)%150+6,i%5?1.1:1.9,"#fff8d8",see(i%3?.75:1)))+
+   circle(548,66,62,"#dfe6ff",see(.08))+circle(548,66,46,"#dfe6ff",see(.1))+circle(548,66,32,"#f4efd9")+circle(538,58,6,"#ddd6bb")+circle(557,76,4.5,"#ddd6bb")+circle(560,56,3,"#ddd6bb");
+  else { const [x,y,r,color]={morning:[548,120,40,"#fff1c4"],evening:[548,132,46,"#ffe0a0"]}[phase]||[548,74,40,"#fff3c9"];
+   art+=circle(x,y,r*2.3,color,see(.14))+circle(x,y,r*1.55,color,see(.22))+circle(x,y,r,color); }
+  return art;
+ }
+ function skyline(phase,season,rows=3){
+  const h=hour(phase), white=season==="winter"?mix(h.hill,"#ffffff",dark(phase)?.35:.75):null;
+  return path("M0 166L121 80L215 138L320 68L470 154L598 111L720 160V300H0Z",h.hill)+
+   (white?path("M121 80L90 102L108 98L121 108L138 98L160 104ZM320 68L286 90L304 90L320 104L338 92L366 95ZM598 111L566 122L586 122L600 130L628 121Z",white):"")+
+   repeat(14,i=>{ const y=95+(i*41)%87, x=i*54-15;
+    return rect(x,y,53,300-y,h.far[i%2])+(white?rect(x,y-3,53,5,white,2):"")+
+     repeat(3,j=>repeat(rows,k=>{ const on=!dark(phase)||(i*5+j*3+k*7)%5<(phase==="night"?2:3); return rect(x+9+j*13,y+12+k*24,7,14,on?h.pane:mix(h.far[i%2],"#000000",.22),1,dark(phase)?"":see(.75)); })); });
+ }
+
+ // ---- Things ----
+ const leaves={spring:["#4f9b73","#79bd8c","#a5d6a4"],summer:["#2f7a63","#4f9a78","#7cb98d"],fall:["#bf5a2c","#df8537","#f3b750"],none:["#347972","#579480","#7fb397"]};
+ /** A tree 218 high at size 1. y moves it down, so a small street tree still stands on the sidewalk. */
+ function tree(x,season,size=1,seed=0,y=0){
+  const trunk=path("M31 218L35 96H45L49 218Z","#6a5044")+path("M41 96H45L49 218H42Z","#574036");
+  if(season==="winter") return at(x,y,trunk+line("M40 130L12 84M40 122L66 74M40 112L38 48M22 101L4 92M55 95L74 96M38 70L24 48M39 80L54 54","#6a5044",6)+
+   line("M12 80L18 90M66 70L58 84M38 44L38 56M3 89L16 95M75 92L62 94","#f3f8fb",7)+oval(40,217,34,7,snow),size);
+  const [deep,mid,light]=leaves[season]||leaves.none;
+  return at(x,y,trunk+oval(40,72,48,62,deep)+oval(12,92,28,32,deep)+oval(68,94,28,32,deep)+oval(28,58,34,44,mid)+oval(60,78,22,28,mid,see(.75))+oval(22,42,18,22,light,see(.85))+
+   (season==="spring"?repeat(13,i=>circle(2+((i*37+seed*11)%78),32+((i*29)%80),4.5,i%3?"#f9c3d6":"#ffffff")):"")+
+   (season==="fall"?repeat(7,i=>circle(6+((i*41+seed*7)%70),48+((i*31)%66),4,"#8f3d20",see(.6))):""),size);
+ }
+ const lamp=x=>at(x,150,rect(-2,14,5,100,"#33465c",2)+rect(-8,112,17,6,"#33465c",2)+line("M0 16Q0 4 14 4","#33465c",4)+rect(7,3,16,9,"#33465c",4));
+ const lampLight=x=>circle(x+15,163,34,"#ffe7a8",see(.13))+circle(x+15,163,18,"#ffe7a8",see(.22))+oval(x+15,163,8,5,"#fff3cf")+oval(x+15,270,50,9,"#ffe7a8",see(.16));
+ const signs=[
+  // Café cup, open book, apple, scissors, paw. Pictures instead of words, so every shop reads without reading.
+  line("M66 21H76Q80 21 80 26Q80 31 74 31",ink,3)+path("M50 17H69V28Q69 35 59 35Q50 35 50 28Z",ink)+line("M55 13Q53 10 55 7M62 13Q60 10 62 7",ink,2),
+  path("M46 12Q56 9 65 14V35Q56 30 46 33Z","#bf674c")+path("M84 12Q74 9 66 14V35Q74 30 84 33Z","#8f4632"),
+  circle(60,24,10,"#c9503f")+circle(69,24,10,"#c9503f")+line("M65 15Q65 9 70 7",ink,2.5)+oval(73,11,5,3,"#4f8a49"),
+  line("M56 12L76 32M76 12L56 32","#556685",3.5)+`<circle cx="53" cy="34" r="4.5" fill="none" stroke="#556685" stroke-width="3"/><circle cx="79" cy="34" r="4.5" fill="none" stroke="#556685" stroke-width="3"/>`,
+  oval(65,28,10,8,"#7a5a3c")+circle(52,20,4,"#7a5a3c")+circle(60,13,4.4,"#7a5a3c")+circle(70,13,4.4,"#7a5a3c")+circle(78,20,4,"#7a5a3c")
+ ];
+ const goods=[
+  repeat(3,i=>at(17+i*17,103,rect(0,0,11,12,i%2?"#ffffff":gold,2)+line("M11 3Q16 6 11 9",ink,1.5))),
+  repeat(7,i=>rect(16+i*7.5,96-(i%3)*3,6,20+(i%3)*3,["#c9503f","#e9b949","#3d6cb3","#4f8a49"][i%4],1)),
+  repeat(8,i=>circle(20+(i%4)*14,110-Math.floor(i/4)*9,6,["#c9503f","#e8963a","#6fa35a"][i%3]))+rect(13,114,56,5,wood),
+  repeat(3,i=>at(18+i*17,92,rect(2,8,9,16,["#a5d6e4","#f2b3c9","#cbb6ec"][i],3)+rect(4,2,5,6,ink,1))),
+  at(20,92,path("M4 24Q0 8 14 8Q22 0 30 8Q40 10 38 24Z","#c78c54")+circle(10,14,1.8,ink)+circle(20,14,1.8,ink)+oval(15,18,3,2,ink))
+ ];
+ const walls=["#1f7a73","#c86a4c","#e6a95c","#5d7196","#7fa28f"];
+ function shop(i,winter){
+  const wall=walls[i], stripe=mix(wall,"#ffffff",.82), low=134-(i%2)*8;
+  return rect(0,0,132,low,wall)+rect(0,0,132,low,"#000000",0,see(.03))+rect(-4,-6,140,11,mix(wall,"#000000",.28),2)+
+   rect(18,7,96,33,paper,4)+signs[i]+
+   // Awning, window with things for sale, door and step.
+   repeat(8,j=>path(`M${j*17.5-4} 46H${j*17.5+13.5}L${j*17.5+14.5} 61Q${j*17.5+5.5} 69 ${j*17.5-5} 61Z`,j%2?stripe:mix(wall,"#000000",.12)))+
+   rect(9,68,66,52,"#dcebee",2)+goods[i]+rect(9,68,66,52,"#ffffff",2,see(.1))+line("M9 68H75V120H9ZM42 68V120",mix(wall,"#000000",.35),3)+
+   rect(84,68,38,low-68,mix(wall,"#000000",.4),2)+rect(90,75,26,34,"#dcebee",2)+circle(116,118,2.4,gold)+rect(80,low-5,46,6,"#b9b0a2")+
+   (winter?path("M-5 -5Q0 -15 20 -13Q44 -19 66 -13Q96 -19 116 -13Q138 -14 137 -4Z",snow)+path("M-5 46Q30 39 66 43Q104 39 138 46L138 50H-5Z",snow):"");
+ }
+ const shopAt=i=>[6+i*144,101+(i%2)*16];
+ function street(season){
+  const winter=season==="winter";
+  return rect(0,224,720,70,winter?"#e6edf2":"#d9cfc0")+repeat(12,i=>line(`M${i*66-20} 230L${i*66-44} 290`,winter?"#d3dde4":"#c5b9a6",2))+
+   repeat(5,i=>at(...shopAt(i),shop(i,winter)))+
+   rect(0,288,720,9,winter?"#cfd9e0":"#b7ad9f")+rect(0,297,720,63,"#4f6073")+repeat(8,i=>rect(i*96+10,326,56,6,"#f5e6b8",3))+
+   (winter?path("M0 297Q60 306 130 299T270 300T420 299T560 301T720 298V290H0Z",snow)+path("M0 360V350Q70 340 150 351T330 349T520 351T720 346V360Z",snow):"")+
+   at(196,258,rect(0,0,30,22,"#8a5a3c",4)+(winter?oval(15,-1,16,6,snow):repeat(6,i=>circle(3+i*5,-3-(i%2)*4,5,season==="fall"?["#e08a3c","#c9503f"][i%2]:["#f2a6c2","#ffd65a","#c39bff"][i%3]))))+
+   lamp(286)+lamp(430);
+ }
+ function busStop(season){
+  const winter=season==="winter";
+  return rect(0,224,720,70,winter?"#e6edf2":"#d9cfc0")+rect(0,288,720,9,winter?"#cfd9e0":"#b7ad9f")+rect(0,297,720,63,"#4f6073")+repeat(8,i=>rect(i*96+10,326,56,6,"#f5e6b8",3))+
+   // Shelter with a bench and a route map.
+   rect(54,88,214,150,"#b7dbe4",0,see(.72))+rect(76,196,120,10,wood,3)+rect(86,206,6,30,ink)+rect(180,206,6,30,ink)+rect(212,108,40,58,paper,3)+line("M219 122H232V138H245M219 152H245","#c86a4c",3)+circle(232,130,3.5,teal)+
+   rect(42,72,238,16,ink,4)+repeat(3,i=>rect(50+104*i,86,9,156,ink))+(winter?path("M40 74Q80 58 160 64T284 74Z",snow):"")+
+   rect(300,94,8,150,"#7c8f98")+rect(284,82,40,34,"#2f6fb0",6)+rect(292,90,24,14,"#ffffff",3)+circle(298,108,2.6,"#ffffff")+circle(310,108,2.6,"#ffffff")+
+   // The bus.
+   rect(383,112,312,136,teal,22)+rect(383,186,312,16,gold)+rect(395,120,180,12,"#12514f",5)+repeat(5,i=>rect(401+i*50,137,42,42,"#d5ebf0",5))+rect(652,134,36,96,"#d5ebf0",6)+rect(668,134,4,96,"#12514f")+
+   circle(444,248,25,"#203145")+circle(444,248,10,"#9fb1bd")+circle(612,248,25,"#203145")+circle(612,248,10,"#9fb1bd")+rect(380,214,12,14,"#ffe9b0",4)+
+   (winter?path("M392 113Q470 100 540 106T690 114Z",snow):"");
+ }
+ const snowman=(x,y)=>at(x,y,oval(30,92,34,7,"#c8d6e0")+circle(30,72,24,"#ffffff")+circle(30,36,17,"#ffffff")+circle(24,32,2.4,ink)+circle(36,32,2.4,ink)+path("M30 36L46 40L30 41Z","#e8833a")+line("M23 44Q30 49 37 44",ink,2)+circle(30,64,2.6,ink)+circle(30,76,2.6,ink)+line("M8 66L-10 52M52 66L70 50","#6a5044",3.5)+rect(17,50,27,7,"#c9503f",3)+rect(36,54,8,18,"#c9503f",3)+rect(16,14,28,8,ink,2)+rect(20,-2,20,18,ink,2));
+ function park(season){
+  const winter=season==="winter", grass=winter?["#dfe9ef","#eef4f8"]:season==="fall"?["#a79a58","#8c9a5c"]:season==="spring"?["#74b27f","#62a573"]:["#679987","#5b9078"];
+  return path("M0 205Q147 150 336 216Q553 160 720 208V300H0Z",grass[0])+path("M0 262Q190 232 380 262T720 252V360H0Z",grass[1])+
+   path("M234 360Q469 281 311 219Q541 285 444 360Z",winter?"#cfd3d4":"#e2c6a1")+
+   // Pond with a duck, a bench and a drinking fountain.
+   oval(596,262,86,20,winter?"#c7dde8":"#79b7cf")+oval(590,259,60,11,winter?"#dcebf2":"#97cbdd")+
+   (winter?"":at(570,240,oval(16,14,15,8,"#fff6df")+circle(30,5,7,"#fff6df")+path("M35 4L45 7L35 9Z","#e8833a")+circle(32,3,1.4,ink)))+
+   rect(30,216,165,32,wood,5)+rect(30,230,165,4,"#9b6244")+rect(24,256,178,10,wood,3)+rect(43,264,8,30,ink)+rect(172,264,8,30,ink)+(winter?path("M22 257Q80 244 204 257Z",snow)+path("M28 217Q100 206 197 217Z",snow):"")+
+   (season==="spring"?repeat(16,i=>at(20+(i*83)%680,300+(i*17)%46,line("M0 0V9","#3f7f4a",2)+circle(0,-2,4.5,["#f2779c","#ffd65a","#b48be8"][i%3]))):"");
+ }
+ function garden(season){
+  const winter=season==="winter", grass=winter?"#eef4f8":season==="fall"?"#93a069":"#7da06f", leaf=["#4f8a49","#6aa35a"];
+  return rect(0,212,720,148,grass)+repeat(16,i=>rect(i*46+6,166,16,70,"#efe4cc",4)+(winter?oval(i*46+14,166,10,4,snow):""))+rect(0,182,720,8,"#d9c9a6")+rect(0,214,720,8,"#d9c9a6")+
+   path("M250 360Q300 300 330 236H390Q420 300 470 360Z",winter?"#d5d9da":"#c9a77c")+
+   at(560,70,rect(0,60,140,112,"#9b5d44",4)+repeat(4,i=>rect(0,76+i*24,140,2,"#87503a"))+path("M-12 66L70 10L152 66Z","#5c3b30")+rect(52,104,38,68,"#6d4232",3)+circle(84,140,2.6,gold)+rect(16,86,26,24,"#dcebee",3)+rect(100,86,26,24,"#dcebee",3)+(winter?path("M-16 68L70 4L156 68L146 66L70 18L-4 66Z",snow):""))+
+   (winter?"":season==="fall"?repeat(3,i=>at(40+i*58,206,oval(20,18,22,17,"#d9732f")+oval(20,18,10,17,"#e88f45")+rect(18,-4,5,8,"#4f7a3f",2)))
+    :repeat(3,i=>at(34+i*62,96,rect(9,30,6,120,"#4f7a3f")+oval(24,90,14,6,"#5c8c4a")+repeat(10,j=>{const x=(12+Math.cos(j*.63)*20).toFixed(1),y=(22+Math.sin(j*.63)*20).toFixed(1);return oval(x,y,9,5,"#f2c443",` transform="rotate(${j*36} ${x} ${y})"`);})+circle(12,22,12,"#7a4a26"))))+
+   [[12,262],[478,262]].map(([x,y])=>at(x,y,rect(0,0,230,58,wood,6)+rect(0,28,230,3,"#9b6244")+rect(8,-10,214,18,winter?snow:"#5d4433",8)+
+    (winter?"":repeat(7,i=>circle(22+i*31,-16,13,leaf[i%2])+circle(28+i*31,-8,5,season==="spring"?["#f2779c","#ffffff","#b48be8"][i%3]:i%3===0?"#d6503f":"#e9b949"))))).join("")+
+   (winter?snowman(96,170):"");
+ }
+ function yard(season){
+  const winter=season==="winter", hedge=winter?["#8fa9a0","#a5bab2"]:season==="fall"?["#a8663a","#c07f45"]:["#3f7a46","#4c8a50"], lawn=winter?["#eaf1f6","#f5f9fb"]:season==="fall"?["#a3ab60","#b1b86c"]:["#7fb069","#8cbc74"];
+  return rect(0,40,720,190,"#d9c3a0")+repeat(9,i=>rect(0,52+i*20,720,3,"#c7ae88"))+rect(0,30,720,16,"#7d4f3a")+(winter?path("M0 34Q120 16 260 28T520 26T720 32V44H0Z",snow):"")+
+   rect(80,80,120,90,"#dcebee",4)+line("M140 80V170M80 125H200","#8b6b4f",4)+rect(74,74,132,9,"#8b6b4f",2)+rect(72,168,136,9,"#8b6b4f",2)+rect(520,70,110,150,"#7d4f3a",4)+rect(540,90,70,44,"#935f46",3)+circle(616,150,4,gold)+
+   repeat(18,i=>circle(20+i*41,214,30,hedge[i%2]))+(winter?repeat(18,i=>oval(20+i*41,190,24,8,snow)):"")+rect(0,226,720,134,lawn[0])+repeat(8,i=>rect(i*90,226,45,134,lawn[1]))+
+   at(40,250,rect(0,40,110,40,"#c0392b",8)+rect(6,30,98,14,"#a93226",6)+circle(16,86,13,"#203145")+circle(16,86,5,"#c9d6dc")+circle(94,86,13,"#203145")+circle(94,86,5,"#c9d6dc")+path("M100 40L150 -40L158 -36L110 44Z","#555555"))+
+   at(600,236,path("M0 30H100L84 74H16Z","#5f7f8f")+circle(50,86,12,"#203145")+repeat(6,i=>circle(14+i*15,24-(i%2)*6,10,winter?snow:["#c9763a","#d99a3a","#b5562f"][i%3]))+rect(96,40,46,6,"#555555"))+
+   at(470,180,rect(0,0,6,130,"#8a5a3c")+repeat(6,i=>rect(-14+i*6,128,4,22,"#777777")));
+ }
+
+ // ---- Light and weather ----
+ function lights(kind,phase){
+  if(!dark(phase)) return "";
+  const glow=phase==="night"?.95:.8;
+  if(kind==="street") return repeat(5,i=>{ const [x,y]=shopAt(i); return at(x,y,rect(10.5,69.5,30,49,lit,1,see(glow*.72))+rect(43.5,69.5,30,49,lit,1,see(glow*.72))+rect(90,75,26,34,lit,2,see(glow))+goodsShadow(i))+path(`M${x+6} 240H${x+78}L${x+92} 276H${x-8}Z`,lit,see(.2)); })+lampLight(286)+lampLight(430);
+  if(kind==="bus") return repeat(5,i=>rect(401+i*50,137,42,42,lit,5,see(glow)))+rect(652,134,16,96,lit,5,see(glow*.8))+rect(672,134,16,96,lit,5,see(glow*.8))+path("M382 214L250 250V286L382 228Z","#ffe9b0",see(.2))+rect(380,214,12,14,"#fff6d8",4)+rect(62,90,196,100,"#fff0c0",0,see(.13))+rect(212,108,40,58,paper,3,see(.75));
+  if(kind==="garden") return at(560,70,rect(16,86,26,24,lit,3,see(glow))+rect(100,86,26,24,lit,3,see(glow)))+repeat(9,i=>circle(260+i*26,150+Math.sin(i*.8)*8,4,"#ffe7a8")+circle(260+i*26,150+Math.sin(i*.8)*8,9,"#ffe7a8",see(.2)));
+  if(kind==="yard") return rect(82,83,56,85,lit,2,see(glow))+rect(142,83,56,85,lit,2,see(glow));
+  return lampLight(226).replace(/270/g,"286");
+ }
+ /** Things in a lit window show as soft shapes. */
+ const goodsShadow=i=>`<g opacity=".55">${goods[i]}</g>`;
+ function weather(season,phase){
+  if(season==="winter") return `<g class="anim-snow">${repeat(46,i=>circle((i*71+13)%720,(i*53)%352,i%4?1.9:3,"#ffffff",see(phase==="night"?.8:.95)))}</g>`;
+  if(season==="fall") return repeat(20,i=>oval((i*83)%720,300+(i*17)%54,6,3.4,["#d9732f","#c2452d","#e2a23b"][i%3],` transform="rotate(${(i*47)%180} ${(i*83)%720} ${300+(i*17)%54})"`));
+  return "";
+ }
+ function clouds(phase){
+  const cloud="M0 60Q14 40 34 50Q48 32 68 46Q88 44 86 62Z", color=phase==="night"?"#5a72a6":phase==="evening"?"#ffc3a6":"#ffffff";
+  return `<g class="anim-drift">${at(20,-6,path(cloud,color,see(.75)),1.15)}${at(260,22,path(cloud,color,see(.55)),.9)}</g>`;
+ }
+ /** A school bus that passes on the road. */
+ function traffic(kind,phase){
+  return kind!=="street"&&kind!=="bus"?"":`<g class="anim-pass"><g transform="translate(0 34)">${shade(rect(0,240,150,52,"#e0a434",10)+rect(0,268,150,5,ink)+rect(140,262,14,18,"#c98f28",4)+circle(30,293,11,ink)+circle(30,293,4,"#c9d6dc")+circle(118,293,11,ink)+circle(118,293,4,"#c9d6dc"),phase)}${repeat(4,i=>rect(12+i*32,248,24,17,dark(phase)?lit:"#d5ebf0",3))}${dark(phase)?path("M152 266L230 280V298L152 276Z","#ffe9b0",see(.25))+circle(151,270,4,"#fff3c0"):""}</g></g>`;
+ }
+ const fronts={street,bus:busStop,park,garden,yard};
+ /**
+  * A whole outdoor scene, 720 by 360.
+  * @param {string} kind street, bus, park, garden or yard.
+  * @param {string} phase morning, day, evening or night.
+  * @param {string} season winter, spring, summer, fall or none.
+  * @param {string} extra Art for things the town has gained, drawn in front of the shops.
+  */
+ function draw(kind,phase="day",season="none",extra=""){
+  const trees=kind==="street"?tree(120,season,.62,1,136)+tree(552,season,.62,2,136):kind==="park"?tree(24,season,1.02,1)+tree(224,season,.8,3)+tree(632,season,1.02,2)+lamp(226):"";
+  // Shops hide the lower windows of the city behind them, so those are not drawn.
+  return '<g class="scene-sky">'+sky(phase)+clouds(phase)+skyline(phase,season,kind==="street"||kind==="yard"?1:3)+'</g>'+shade(fronts[kind](season)+extra+trees,phase)+lights(kind,phase)+traffic(kind,phase)+weather(season,phase);
+ }
+ /** The view through a window indoors. */
+ const view=(phase="day",season="none")=>sky(phase)+skyline(phase,season);
+ return {draw,view,mix,shade,kinds:Object.keys(fronts),hours:Object.keys(hours)};
+})();
+if(typeof module==="object"&&module.exports) module.exports=outdoorArt;

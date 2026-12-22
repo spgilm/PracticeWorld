@@ -6,25 +6,19 @@ const placeArt=(()=>{
   apartment:"home",residence:"home",daily:"home",living:"home",quiet:"home",entry:"home",
   "cafe-interior":"cafe",sandwich:"kitchen",fruit:"kitchen",till:"checkout",register:"checkout",market:"store",laundry:"laundromat",custodial:"hallway",janitor:"hallway",mail:"mailroom",lawn:"yard",landscaping:"yard",
   shopping:"store",stock:"warehouse",work:"warehouse",school:"classroom",gallery:"library",
-  atm:"bank",teller:"bank",doctor:"clinic",health:"clinic",appointment:"clinic"
+  arcade:"gameroom",atm:"bank",teller:"bank",doctor:"clinic",health:"clinic",appointment:"clinic"
  };
  const repeat=(n,draw)=>Array.from({length:n},(_,i)=>draw(i)).join("");
  const rect=(x,y,w,h,color,r=0)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${color}"/>`;
  const path=(d,color)=>`<path d="${d}" fill="${color}"/>`;
  const circle=(cx,cy,r,color)=>`<circle cx="${cx}" cy="${cy}" r="${r}" fill="${color}"/>`;
+ const oval=(cx,cy,rx,ry,color)=>`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${color}"/>`;
  const at=(x,y,art,scale=1)=>`<g transform="translate(${x} ${y}) scale(${scale})">${art}</g>`;
  const ink="#213951",wood="#b77954",teal="#196c69",paper="#fff6df",gold="#edb26e";
  const covers=[teal,"#bf674c",gold,"#556685","#789d90"];
- function skyline(){
-  return rect(0,0,720,360,"#b7d8df")+'<circle cx="526" cy="78" r="45" fill="#fff0c4"/>'+
-   path("M0 166L121 80L215 138L320 68L470 154L598 111L720 160V300H0Z","#94b3bf")+
-   repeat(14,i=>{
-    const y=95+(i*41)%87;
-    return at(i*54-15,y,rect(0,0,53,180,i%2?"#688b9e":"#50788e")+repeat(3,j=>rect(8+j*14,13,7,24,"#bad8da")));
-   });
- }
- function windowView(){
-  return rect(0,0,216,170,ink,4)+at(7,7,skyline(),.28)+rect(7,105,202,58,"#80a6ab")+
+ /** A window that shows the same hour and season as the street outside. */
+ function windowView(phase,season){
+  return rect(0,0,216,170,ink,4)+at(7,7,outdoorArt.view(phase,season),.28)+rect(7,105,202,58,phase==="night"?"#1d3157":phase==="evening"?"#7b5687":season==="winter"?"#dbe7ee":"#80a6ab")+
    path("M7 7H97L32 163H7ZM118 7H143L78 163H53Z","#ffffff33")+rect(103,4,8,163,ink)+rect(0,91,215,6,ink)+rect(-6,165,228,10,wood);
  }
  function plant(){
@@ -38,47 +32,14 @@ const placeArt=(()=>{
     repeat(12,j=>{const h=29+(j*13+row*7)%22;return rect(j*14,55-h,12,h,covers[(j+row)%5])+rect(j*14+2,46,8,3,paper);}))+
    rect(-6,55,182,7,wood)));
  }
- function outside(kind){
-  let art=skyline()+rect(0,210,720,150,"#8fae9c");
-  if(kind==="garden"){
-   // Community garden: picket fence, raised beds, sunflowers and a tool shed. Middle ground stays clear for people.
-   art+=repeat(16,i=>rect(i*46+6,166,16,70,"#efe4cc",4))+rect(0,182,720,8,"#d9c9a6")+rect(0,214,720,8,"#d9c9a6")+
-    rect(0,236,720,124,"#7da06f")+path("M250 360Q300 300 330 236H390Q420 300 470 360Z","#c9a77c")+
-    at(560,70,rect(0,60,140,112,"#9b5d44",4)+path("M-12 66L70 10L152 66Z","#5c3b30")+rect(52,104,38,68,"#6d4232",3)+rect(16,86,26,24,"#cfe3e4",3)+rect(100,86,26,24,"#cfe3e4",3))+
-    repeat(3,i=>at(34+i*62,96,rect(9,30,6,120,"#4f7a3f")+repeat(10,j=>`<ellipse cx="${12+Math.cos(j*0.63)*20}" cy="${22+Math.sin(j*0.63)*20}" rx="9" ry="5" transform="rotate(${j*36} ${12+Math.cos(j*0.63)*20} ${22+Math.sin(j*0.63)*20})" fill="#f2c443"/>`)+circle(12,22,12,"#7a4a26")))+
-    [[12,262],[478,262]].map(([x,y])=>at(x,y,rect(0,0,230,58,wood,6)+rect(8,-10,214,18,"#5d4433",8)+
-     repeat(7,i=>circle(22+i*31,-16,13,i%2?"#4f8a49":"#6aa35a")+circle(28+i*31,-8,5,i%3===0?"#d6503f":"#e9b949")))).join("");
-   return art;
-  }
-  if(kind==="yard"){
-   // Landscaping job: a house wall and hedge behind a striped lawn, a push mower, a rake and a wheelbarrow of leaves.
-   art+=rect(0,40,720,190,"#d9c3a0")+repeat(9,i=>rect(0,52+i*20,720,3,"#c7ae88"))+rect(80,80,120,90,"#cfe3e4",4)+rect(76,76,128,8,"#8b6b4f")+rect(520,70,110,150,"#7d4f3a",4)+
-    repeat(18,i=>circle(20+i*41,214,30,i%2?"#3f7a46":"#4c8a50"))+rect(0,226,720,134,"#7fb069")+repeat(8,i=>rect(i*90,226,45,134,"#8cbc74"))+
-    at(40,250,rect(0,40,110,40,"#c0392b",8)+rect(6,30,98,14,"#a93226",6)+circle(16,86,13,"#203145")+circle(94,86,13,"#203145")+path("M100 40L150 -40L158 -36L110 44Z","#555"))+
-    at(600,236,path("M0 30H100L84 74H16Z","#5f7f8f")+circle(50,86,12,"#203145")+repeat(6,i=>circle(14+i*15,24-(i%2)*6,10,["#c9763a","#d99a3a","#b5562f"][i%3]))+rect(96,40,46,6,"#555"))+
-    at(470,180,rect(0,0,6,130,"#8a5a3c")+repeat(6,i=>rect(-14+i*6,128,4,22,"#777")));
-   return art;
-  }
-  if(kind==="park")art+=path("M0 198Q147 146 336 214Q553 158 720 205V287H0Z","#679987")+
-   path("M234 360Q469 271 311 211Q541 277 444 360Z","#e2c6a1")+rect(30,216,165,39,wood,5)+rect(25,260,176,9,ink)+rect(43,269,8,25,ink)+rect(172,269,8,25,ink);
-  else {
-   art+=rect(0,228,720,132,"#d3c8b9")+rect(0,290,720,70,"#546578")+repeat(8,i=>rect(i*96,324,60,6,paper));
-   if(kind==="bus")art+=rect(50,80,222,158,"#acced9")+rect(42,69,238,14,ink)+repeat(3,i=>rect(50+104*i,83,10,170,ink))+
-    rect(383,112,310,135,teal,20)+rect(383,186,310,18,gold)+repeat(5,i=>rect(401+i*56,129,46,46,"#bee0e6",5))+
-    '<circle cx="442" cy="246" r="23" fill="#203145"/><circle cx="636" cy="246" r="23" fill="#203145"/>';
-   else art+=repeat(5,i=>at(6+i*144,101+i%2*16,rect(0,0,132,134,covers[i])+rect(7,8,118,32,paper)+rect(10,61,64,62,"#a7cbd0")+rect(82,56,39,78,ink)+rect(87,62,29,43,"#94bac4")+rect(-3,42,138,13,ink)+rect(39,61,5,62,ink)));
-  }
-  return art+(kind==="bus"?"": [32,619].map(x=>at(x,50,rect(33,84,12,127,"#6a5044")+
-   '<ellipse cx="39" cy="65" rx="47" ry="68" fill="#347972"/><ellipse cx="25" cy="48" rx="32" ry="49" fill="#579480"/>')).join(""));
- }
  function tileFloor(color,line){
   return rect(0,240,720,120,color)+repeat(9,i=>path(`M${i*90-2} 240H${i*90+2}L${i*120-80} 360H${i*120-84}Z`,line))+rect(0,286,720,3,line)+rect(0,330,720,3,line);
  }
- function inside(kind){
+ function inside(kind,phase,season){
   const base=rect(0,0,720,360,"#ede3d1")+rect(0,213,720,28,"#74999a")+rect(0,240,720,120,"#c8b194")+
    path("M0 252H720V273H0ZM0 322H720V325H0ZM166 240H170L87 360H80ZM550 240H554L640 360H633Z","#b59b80")+
    path("M0 0H720V22H0ZM0 0L132 242H0Z","#283b5114");
-  const window=at(42,38,windowView());
+  const window=at(42,38,windowView(phase,season));
   const counter=rect(340,166,369,95,teal)+rect(331,157,387,14,wood,3)+repeat(9,i=>rect(349+40*i,174,4,83,"#175858"));
   const desk=rect(368,137,140,13,wood)+rect(382,150,110,12,ink);
   switch(kind){
@@ -159,7 +120,31 @@ const placeArt=(()=>{
      repeat(3,i=>rect(442+i*86,184,64,6,"#c3dde5",3))+rect(470,140,40,20,paper,3)+
      repeat(3,i=>rect(36+i*78,192,62,46,teal,8)+rect(36+i*78,232,62,14,"#15504e",5)+rect(42+i*78,246,6,40,ink)+rect(86+i*78,246,6,40,ink))+
      at(268,166,plant(),.8)+rect(36,40,170,104,"#ffffff",8)+rect(46,52,150,8,"#7fb3c2")+repeat(4,i=>rect(46,70+i*16,120-i*18,6,"#c3d1d9"));
-   case "cafe":case "kitchen":
+   case "kitchen":
+    // Home kitchen: cabinets, a window over the sink, a stove with a pot, a fruit bowl and a fridge with notes on it.
+    return rect(0,0,720,360,"#f1e7d3")+rect(0,120,720,100,"#dfe9e4")+repeat(18,i=>rect(i*42,120,2,100,"#c9d8d1"))+rect(0,168,720,2,"#c9d8d1")+tileFloor("#d9cdb8","#c4b59c")+
+     repeat(3,i=>at(8+i*74+(i===2?342:0),14,rect(0,0,70,88,"#2c8079",4)+rect(6,6,58,76,"#37918a",3)+circle(i%2?14:56,68,3.4,gold)))+at(168,8,windowView(phase,season),.88)+
+     path("M392 14H474L492 62H374Z","#8fa0aa")+rect(374,62,118,12,"#76868f",3)+
+     rect(0,206,560,14,"#8a5a3c",3)+rect(0,220,560,86,"#2c8079")+repeat(4,i=>rect(10+i*90,230,80,66,"#37918a",4)+rect(42+i*90,238,18,4,gold,2))+
+     rect(376,214,112,92,"#e9eef0",4)+rect(388,244,88,50,"#2f3b45",5)+rect(394,250,76,38,phase==="night"||phase==="evening"?"#ffb866":"#4b5a66",4)+repeat(4,i=>circle(394+i*25,230,5,ink))+rect(376,208,112,8,"#3d4a55",2)+
+     rect(398,176,56,32,"#c9503f",5)+rect(392,174,68,7,"#a93f31",3)+rect(420,166,12,8,"#a93f31",3)+rect(384,184,14,5,ink,2)+rect(454,184,14,5,ink,2)+
+     `<g class="anim-sway">${path("M414 160Q406 148 414 138T412 116","none").replace("/>",' stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity=".75"/>')}${path("M434 160Q426 146 435 134T432 108","none").replace("/>",' stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity=".75"/>')}</g>`+
+     path("M232 206V178Q232 166 246 166T260 178","none").replace("/>",' stroke="#9fb1bd" stroke-width="7" stroke-linecap="round"/>')+rect(210,202,86,8,"#b9c7cf",3)+
+     path("M70 206Q74 182 40 182H142Q108 182 112 206Z","#e6d7bb")+circle(62,174,13,"#c9503f")+circle(86,170,14,"#e8963a")+circle(110,174,13,"#6fa35a")+path("M78 158Q98 140 122 156Q104 154 92 168Z","#f2cf52")+
+     rect(520,176,26,32,"#e0a434",3)+rect(520,184,26,14,paper)+
+     rect(574,50,132,256,"#e3ebee",10)+rect(574,140,132,5,"#b4c3ca")+rect(588,84,7,40,"#8fa0aa",3)+rect(588,158,7,56,"#8fa0aa",3)+rect(622,74,30,34,"#fff3a8",2)+rect(660,84,32,24,"#f7c9d6",2)+rect(626,164,54,40,paper,2)+path("M632 198L646 178L656 190L664 182L674 198Z",teal);
+   case "gameroom":
+    // Game room: two arcade machines, a big screen, a table game and floor cushions under string lights.
+    return rect(0,0,720,360,"#3a3668")+rect(0,0,720,120,"#443f7a")+repeat(9,i=>rect(i*84,0,3,240,"#4c4786"))+rect(0,236,720,10,"#2a2750")+rect(0,246,720,114,"#584f91")+repeat(5,i=>oval(90+i*140,318,58,16,i%2?"#6a60a8":"#4b4482"))+
+     repeat(2,i=>at(26+i*96,72,rect(0,0,82,192,i?"#1f7a73":"#c86a4c",8)+rect(6,6,70,24,i?"#ffd65a":"#fff0b8",4)+(i?path("M41 9L45 16H53L47 21L49 28L41 24L33 28L35 21L29 16H37Z",ink):repeat(3,j=>circle(24+j*17,18,6,["#c9503f","#3d6cb3","#4f8a49"][j])))+
+      rect(10,38,62,56,"#15233f",4)+(i?rect(18,72,46,5,"#8fe0d4")+circle(34,58,6,"#ffd65a")+rect(48,50,9,22,"#ff9fb2",2):repeat(3,r=>repeat(5,j=>rect(16+j*11,46+r*9,8,5,["#ff9fb2","#ffd65a","#8fe0d4"][r],1)))+rect(32,84,18,4,"#ffffff",2))+
+      path("M2 104H80L90 126H-8Z",i?"#175e58":"#a24f36")+rect(18,98,5,16,ink,2)+circle(20.5,96,6,"#c9503f")+circle(46,115,5,"#ffd65a")+circle(60,115,5,"#8fe0d4")+rect(14,140,54,40,i?"#175e58":"#a24f36",4)+rect(36,150,10,16,"#15233f",2)))+
+     rect(262,54,206,122,"#1a1838",8)+rect(270,62,190,106,"#7fc4e9",4)+path("M270 140Q310 110 350 132T460 122V168H270Z","#6fa35a")+circle(428,84,12,"#ffe9a8")+at(318,100,rect(0,0,30,24,"#556685",6)+rect(5,6,20,9,"#d5ebf0",3)+rect(4,24,7,6,ink,2)+rect(19,24,7,6,ink,2)+rect(14,-7,3,7,ink)+circle(15.5,-8,3,"#ff9fb2"))+repeat(3,i=>path("M0 -7L2 -2L7 -2L3 1L5 7L0 3L-5 7L-3 1L-7 -2L-2 -2Z","#ffffff").replace("/>",` transform="translate(${374+i*22} ${112-i*8})"/>`))+rect(344,176,42,10,"#1a1838")+rect(322,186,86,7,"#1a1838",3)+
+     at(512,166,rect(0,0,190,20,"#fff6df",5)+rect(8,-6,174,14,"#5fb7c9",4)+rect(93,-6,4,14,"#ffffff")+circle(52,1,6,"#c9503f")+circle(140,1,6,"#ffd65a")+path("M12 20H178L166 82H24Z","#2f6f8f")+rect(26,82,14,24,ink,3)+rect(150,82,14,24,ink,3))+
+     rect(536,62,138,48,"#2a2750",10)+path("M560 86a10 10 0 0 1 10-10h22a10 10 0 0 1 10 10l3 14a7 7 0 0 1-13 4l-3-5h-16l-3 5a7 7 0 0 1-13-4z","#ffd65a")+circle(622,86,13,"#ff9fb2")+path("M642 98L654 74L666 98Z","#8fe0d4")+
+     '<path d="M0 22Q90 58 180 26T360 26T540 26T720 22" fill="none" stroke="#241f4a" stroke-width="3"/>'+repeat(17,i=>{const x=16+i*43,y=34+Math.sin(i*1.35)*9;return circle(x,y,12,["#ffd65a","#ff9fb2","#8fe0d4"][i%3]).replace("/>",' opacity=".2"/>')+circle(x,y,5.5,["#ffd65a","#ff9fb2","#8fe0d4"][i%3]);})+
+     path("M226 330Q222 286 262 288Q306 288 300 330Z","#e8833a")+path("M226 330Q224 306 262 306T300 330Z","#f19a55");
+   case "cafe":
     return base+window+counter+desk+rect(377,46,267,76,ink,4)+repeat(3,i=>rect(393,59+i*20,177-i*14,5,paper)+rect(598,59+i*20,25,5,gold))+
      at(600,78,plant(),.7)+repeat(3,i=>at(78+105*i,0,rect(0,0,3,47,ink)+path("M-25 64L-10 42H12L27 64Z",gold)))+
      rect(39,215,201,13,wood,6)+rect(115,228,19,66,ink)+rect(82,289,84,8,ink);
@@ -262,24 +247,6 @@ const placeArt=(()=>{
    rect(0,312,720,48,ink).replace("/>",' opacity=".09"/>')+rect(0,0,28,360,ink).replace("/>",' opacity=".05"/>')+rect(692,0,28,360,ink).replace("/>",' opacity=".05"/>')+
    (outdoor?"":path("M120 40L250 40L420 360L210 360Z","#fff5d6").replace("/>",' opacity=".07"/>'))+'</g>';
  }
- // Time of day and seasons, for outdoor scenes only.
- function skyLayer(phase,season){
-  const tint={morning:["#ffcf96",".16"],evening:["#f07a3c",".22"],night:["#0d1a36",".55"]}[phase];
-  let layer=tint?rect(0,0,720,360,tint[0]).replace("/>",` opacity="${tint[1]}"/>`):"";
-  if(phase==="night") layer+=repeat(26,i=>circle((i*97)%720,(i*53)%150+8,i%3?1.4:2.2,"#fff8d8"))+repeat(18,i=>rect((i*41)%700+8,120+(i*29)%90,6,9,"#ffd873"));
-  if(season==="winter") layer+=rect(0,300,720,60,"#f4f8fb").replace("/>",' opacity=".75"/>')+repeat(40,i=>circle((i*71)%720,(i*37)%300,i%2?2:3,"#ffffff"));
-  if(season==="fall") layer+=repeat(28,i=>circle((i*83)%720,250+(i*17)%100,4,["#d9732f","#c2452d","#e2a23b"][i%3]));
-  if(season==="spring") layer+=repeat(30,i=>circle((i*59)%720,300+(i*13)%55,3,["#f2a6c2","#fff1a0","#c9a2f2"][i%3]));
-  if(season==="summer"&&phase!=="night") layer+=circle(526,78,70,"#fff3b0").replace("/>",' opacity=".35"/>');
-  return '<g class="scene-sky" pointer-events="none">'+layer+'</g>';
- }
- // Gentle motion: clouds drift outdoors; a bus passes on the street. Off with reduce motion (CSS).
- function life(kind,outdoor,phase){
-  if(!outdoor) return "";
-  let g='<g class="anim-drift">'+path("M0 60Q14 40 34 50Q48 32 68 46Q88 44 86 62Z","#ffffff").replace("/>",' opacity=".75"/>')+at(260,30,path("M0 60Q14 40 34 50Q48 32 68 46Q88 44 86 62Z","#ffffff"),.8).replace("<g ",'<g opacity=".6" ')+'</g>';
-  if(kind==="street"||kind==="bus") g+='<g class="anim-pass">'+rect(0,236,150,52,"#e0a434",10)+repeat(4,i=>rect(12+i*32,246,24,18,"#bfe0ea",3))+circle(30,290,10,ink)+circle(118,290,10,ink)+(phase==="night"?circle(148,270,5,"#fff3a8"):"")+'</g>';
-  return g;
- }
  // Town growth: things the town gains as stickers add up (town-growth.js). Drawn at the edges so the
  // middle ground stays clear for people.
  function growth(ids){
@@ -296,17 +263,17 @@ const placeArt=(()=>{
  const cache=new Map();
  function draw(setting,cls="avatar-backdrop",when){
   const kind=Object.hasOwn(aliases,setting)?aliases[setting]:setting;
-  const outdoor=["street","park","bus","garden","yard"].includes(kind);
+  const outdoor=outdoorArt.kinds.includes(kind);
   const sky=when||globalThis.practiceSky?.now()||{phase:"day",season:"none"};
   const grown=kind==="street"?(globalThis.townGrowth?.current()||[]).map(f=>f.id):[];
-  const key=outdoor?kind+"|"+sky.phase+"|"+sky.season+"|"+grown.join(","):kind;
+  const key=[kind,sky.phase,sky.season,...grown].join("|");
   if(!cache.has(key)){
    const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");
    svg.setAttribute("viewBox","0 0 720 360");svg.setAttribute("preserveAspectRatio","xMidYMid slice");
    svg.setAttribute("aria-hidden","true");svg.dataset.setting=kind;
    if(outdoor){svg.dataset.phase=sky.phase;svg.dataset.season=sky.season;}
    if(grown.length) svg.dataset.growth=grown.join(" ");
-   svg.innerHTML=(outdoor?outside(kind)+growth(grown)+life(kind,true,sky.phase)+skyLayer(sky.phase,sky.season):inside(kind))+finish(outdoor);
+   svg.innerHTML=(outdoor?outdoorArt.draw(kind,sky.phase,sky.season,growth(grown)):inside(kind,sky.phase,sky.season))+finish(outdoor);
    cache.set(key,svg);
   }
   const copy=cache.get(key).cloneNode(true);copy.classList.add(cls);return copy;

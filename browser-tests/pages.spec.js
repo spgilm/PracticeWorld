@@ -134,7 +134,7 @@ for(const width of [320,768,1280]) test("illustrated home cards reflow without c
   await page.goto(url);
   const cards=page.locator(".launch-deck button");
   await expect(cards).toHaveCount(4);
-  const harbor=page.locator(".harbor");
+  const harbor=page.locator(".town-hero-scene");
   await expect(harbor).toBeVisible();
   expect(await harbor.evaluate(art=>art.getBoundingClientRect().top>=art.parentElement.getBoundingClientRect().top-1)).toBe(true);
   expect(await page.locator("#audio-quick button").evaluateAll(items=>items.every(item=>getComputedStyle(item).textAlign==="center"))).toBe(true);
@@ -151,7 +151,7 @@ for(const width of [320,768,1280]) test("illustrated home cards reflow without c
   }
   await press(page,"Play preferences");
   await press(page,"Simplify scenery");
-  await expect(page.locator(".harbor")).toBeHidden();
+  await expect(page.locator(".town-hero-scene")).toBeHidden();
 });
 
 /** Exercise live routes at phone, landscape, tablet and desktop sizes without
@@ -237,7 +237,7 @@ for (const width of [320,768,1280]) test("fewer pictures keeps activity names an
   await press(page,"Play preferences");
   await page.getByLabel("Fewer pictures",{exact:true}).check();
   await page.keyboard.press("Escape");
-  await expect(page.locator(".harbor")).toBeHidden();
+  await expect(page.locator(".town-hero-scene")).toBeHidden();
   await expect(page.locator(".launch-figure:visible")).toHaveCount(0);
   for(const label of ["Start playing","Explore the town","My day","Customize my avatar"])
     await expect(control(page,label)).toBeVisible();
@@ -251,6 +251,34 @@ for (const width of [320,768,1280]) test("fewer pictures keeps activity names an
   await page.getByLabel("Fewer pictures",{exact:true}).uncheck();
   await page.keyboard.press("Escape");
   await press(page,"Home");
-  await expect(page.locator(".harbor")).toBeVisible();
+  await expect(page.locator(".town-hero-scene")).toBeVisible();
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+});
+
+test("main pages show places as pictures, drawn only as they come near the screen",async({page})=>{
+  await page.setViewportSize({width:1280,height:800});
+  await page.goto(url);
+  const pictures=page.locator("#screen .picture-tile .picture-scene");
+  await expect(page.locator(".picture-row-lead .picture-scene").first()).toBeAttached();
+  const early=await pictures.count(), all=await page.locator("#screen .picture-tile .picture-figure").count();
+  expect(all).toBeGreaterThan(40);
+  expect(early).toBeLessThan(12);
+  await press(page,"Places");
+  await expect(page.locator(".world-quick-grid .picture-scene")).toHaveCount(4);
+  await expect(page.locator(".street-place .picture-scene").first()).toBeAttached();
+  await press(page,"Pharmacy");
+  await expect(page.getByRole("dialog",{name:"Pharmacy"})).toBeVisible();
+});
+test("the Now card and this week's event sit side by side on a wide screen and stack on a phone",async({page})=>{
+  await page.setViewportSize({width:1280,height:900});
+  await page.goto(url);
+  const boxes=()=>page.evaluate(()=>[".vs-now",".guide-card",".town-event-banner"].map(s=>{ const r=document.querySelector(s).getBoundingClientRect(); return {left:r.left,right:r.right,top:r.top,bottom:r.bottom}; }));
+  let [now,gus,event]=await boxes();
+  expect(gus.left).toBeGreaterThan(now.right);
+  expect(event.left).toBeGreaterThan(now.right);
+  expect(event.top).toBeGreaterThanOrEqual(gus.bottom);
+  await page.setViewportSize({width:390,height:844});
+  [now,gus,event]=await boxes();
+  expect(gus.top).toBeGreaterThanOrEqual(now.bottom);
+  expect(event.top).toBeGreaterThanOrEqual(gus.bottom);
 });

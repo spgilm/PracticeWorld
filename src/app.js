@@ -123,7 +123,7 @@ function stopSpeech(){globalThis.practiceAudio?.stop();}
  * @returns {void} Clears active world state and private drafts; retains explicitly supported appearance/preferences.
  * @sideEffects Stops speech, resets in-memory feature models, creates new dashboard controls.
  */
-function home(){resetPracticeSession();const p=panel("Choose a practice experience");p.classList.add("world-home");p.append(worldWelcome());const exploreChoices=el("div",undefined,"grid visual-launcher"),staffChoices=el("div",undefined,"grid visual-launcher");for(const [role,label] of [["learner","Explore the town"],["staff","Explore the staff residence"]]){const b=button(label,()=>{exploration=X.start(role,Math.floor(Math.random()*4294967296));roomGame=newAvatarRoom(role);mode="explore";render();focusTitle();},"primary visual-mode");b.prepend(V.art(role==="learner"?"town":"residence"));if(role==="learner"){const start=button("Start playing",startLearnerPlay,"primary visual-mode world-tile tone-lilac");start.replaceChildren(launchArt("play"),document.createTextNode("Start playing"));start.classList.add("guided-launch");const townArt=launchArt("town");townArt.classList.add("mode-art");b.replaceChildren(townArt,document.createTextNode(label));b.classList.add("world-tile","tone-sky");exploreChoices.classList.add("world-home-tiles");exploreChoices.append(start,b);}else staffChoices.append(b);}p.append(exploreChoices);
+function home(){resetPracticeSession();const p=panel("Choose a practice experience");p.classList.add("world-home");p.append(townHero());const exploreChoices=el("div",undefined,"grid visual-launcher"),staffChoices=el("div",undefined,"grid visual-launcher");for(const [role,label] of [["learner","Explore the town"],["staff","Explore the staff residence"]]){const b=button(label,()=>{exploration=X.start(role,Math.floor(Math.random()*4294967296));roomGame=newAvatarRoom(role);mode="explore";render();focusTitle();},"primary visual-mode");b.prepend(V.art(role==="learner"?"town":"residence"));if(role==="learner"){const start=button("Start playing",startLearnerPlay,"primary visual-mode world-tile tone-lilac");start.replaceChildren(launchArt("play"),document.createTextNode("Start playing"));start.classList.add("guided-launch");const townArt=launchArt("town");townArt.classList.add("mode-art");b.replaceChildren(townArt,document.createTextNode(label));b.classList.add("world-tile","tone-sky");exploreChoices.classList.add("world-home-tiles");exploreChoices.append(start,b);}else staffChoices.append(b);}p.append(exploreChoices);
 const quick=el("div",undefined,"world-quick-grid");
 const launchDayActivity=launchPractice;
 const dayButton=button("My day",()=>dayWorkspace.openMyDay(),"primary day-entry");
@@ -235,59 +235,78 @@ function organizeHome(panel, {quick,games,edit,exploreChoices,dayButton,staffEnt
   const deck=el("div",undefined,"launch-deck");
   exploreChoices.before(deck);
   deck.append(exploreChoices,dayButton,edit);
-  for(const card of deck.querySelectorAll("button")){
-    const art=card.querySelector("svg");
-    const label=el("span",card.lastChild.textContent.trim(),"launch-label");
-    const figure=el("span",undefined,"launch-figure");
-    if(card===edit)cropCharacter(art,"0 0 240 232");
-    figure.append(art);
-    card.replaceChildren(figure,label);
-  }
-  const practice=button("Practice real situations",()=>openLessons("student",true),"student-practice");
+  const [startPlaying,exploreTown]=exploreChoices.querySelectorAll("button");
+  pictureTiles.dress(startPlaying,"play");
+  pictureTiles.dress(exploreTown,"town");
+  pictureTiles.dress(dayButton,"day");
+  // The avatar tile shows the player up close instead of a place.
+  const me=cropCharacter(edit.querySelector("svg"),"0 0 240 200"), meBox=el("span",undefined,"launch-figure avatar-figure"), meLabel=el("span",undefined,"launch-label");
+  meBox.append(me); meLabel.append(el("strong","Customize my avatar"));
+  edit.replaceChildren(meBox,meLabel); edit.classList.add("picture-tile");
+  const practice=button("Practice real situations",()=>openLessons("student",true),"lead-tile");
   practice.setAttribute("aria-label","Practice real situations");
   const description=el("span","Social · Education · Work");
   description.id="practice-areas";
   practice.setAttribute("aria-describedby",description.id);
-  practice.replaceChildren(toolIcon("book"),el("strong","Practice real situations"),description);
+  pictureTiles.dress(practice,"practice",{icon:toolIcon("book"),note:description});
   practice.dataset.secondaryScan="true";
-  deck.before(practice);
-  const skills=button("Work and community skills",()=>openSkillsPractice(),"student-practice skills-practice-entry");
+  const skills=button("Work and community skills",()=>openSkillsPractice(),"lead-tile");
   const skillsNote=el("span","Jobs · Money · Safety");
   skillsNote.id="skills-areas";
   skills.setAttribute("aria-label","Work and community skills");
   skills.setAttribute("aria-describedby",skillsNote.id);
-  skills.replaceChildren(toolIcon("bag"),el("strong","Work and community skills"),skillsNote);
+  pictureTiles.dress(skills,"skills",{icon:toolIcon("bag"),note:skillsNote});
   skills.dataset.secondaryScan="true";
-  practice.after(skills);
+  const lead=el("div",undefined,"picture-row picture-row-lead");
+  lead.append(practice,skills);
+  deck.before(lead);
   // Practice tools for work and everyday life; each appears once its module is loaded.
   const lifeTools=el("section",undefined,"life-tools");
-  const lifeGrid=el("div",undefined,"life-tool-grid");
+  const lifeGrid=el("div",undefined,"picture-row life-tool-grid");
+  studentLessons.classList.remove("day-entry","primary");
+  lifeGrid.append(pictureTiles.dress(studentLessons,"lessons"));
   for(const [label,fn,icon] of [["Interview studio","openInterviewStudio","💼"],["Money practice","openMoneyPractice","💵"],["Travel training","openTravelTraining","🚌"],["My meeting","openMyMeeting","🗣️"],["How do they feel?","openFeelingsPractice","🙂"]]){
     if(typeof globalThis[fn]!=="function")continue;
     const tile=button(label,()=>globalThis[fn](),"life-tool");
     tile.dataset.tool=fn;tile.dataset.secondaryScan="true";
-    const mark=el("span",icon,"life-tool-icon");mark.setAttribute("aria-hidden","true");tile.prepend(mark);
-    lifeGrid.append(tile);
+    const mark=el("span",icon,"life-tool-icon");
+    lifeGrid.append(pictureTiles.dress(tile,fn,{icon:mark}));
   }
   lifeTools.append(el("h3","Tools for work and life"),lifeGrid);
-  skills.after(lifeTools);
+  lead.after(lifeTools);
   // AccessFlow's visual schedule leads the home page: Now, Next and support before everything else.
   const now=dayWorkspace.nowCard();
-  (panel.querySelector(".world-welcome") || practice).before(now);
-  const academy=button("Staff academy",()=>openStaffAcademy(),"primary staff-entry academy-entry");
-  academy.prepend(toolIcon("book"));
-  staffLessons.before(academy);
+  panel.querySelector(".town-hero").after(now);
+  const academy=button("Staff academy",()=>openStaffAcademy(),"staff-entry academy-entry");
+  const academyNote=el("span","Courses, practice shifts and a note coach, with rules for every state. In four languages.");
+  academyNote.id="academy-about"; academy.setAttribute("aria-label","Staff academy"); academy.setAttribute("aria-describedby",academyNote.id);
+  const staffRow=el("div",undefined,"picture-row staff-row");
+  staffLessons.before(staffRow);
+  for(const b of [staffLessons,staffEntry]) b.classList.remove("primary");
+  staffRow.append(pictureTiles.dress(academy,"academy",{icon:toolIcon("book"),note:academyNote}),pictureTiles.dress(staffLessons,"staff-lessons"),pictureTiles.dress(staffEntry,"staff-practice"));
+  for(const [box,ids] of [[quick,dayKit.catalog],[games,dayKit.games]]) [...box.children].forEach((b,i)=>pictureTiles.dress(b,ids[i][0]));
+  // Main Street's places, one tap away.
+  const street=el("section",undefined,"street-places"), streetGrid=el("div",undefined,"picture-row picture-row-small");
+  for(const place of townPlaces.places){
+    const b=button(place.title,()=>openTownPlace(place.id),"street-place"); b.dataset.secondaryScan="true";
+    streetGrid.append(pictureTiles.dress(b,[place.setting,...place.cast.slice(0,1)]));
+  }
+  street.append(el("h3","On Main Street"),streetGrid);
+  quick.after(street);
   // Gus, the town guide, sits under the Now card.
   const guide=typeof guideCard==="function"?guideCard():null;
   if(guide) now.after(guide);
-  const groups = new Map([...(guide?[[guide,"home"]]:[]),[now,"home"],[practice,"home"],[skills,"home"],[lifeTools,"skills"],[academy,"staff"],[quick,"places"],[games,"play"],[deck,"home"],
-    [studentLessons,"skills"],[staffLessons,"staff"],[staffEntry,"staff"],[foldAll,"all"]]);
+  // This week's event sits beside the Now card on a wide screen, right after Gus.
+  const event=panel.querySelector(".town-event-banner");
+  if(event) (guide||now).after(event);
+  const groups = new Map([...(guide?[[guide,"home"]]:[]),[now,"home"],[lead,"home"],[lifeTools,"skills"],[staffRow,"staff"],[quick,"places"],[street,"places"],[games,"play"],[deck,"home"],
+    [foldAll,"all"]]);
   const categories = {"staff-training":"staff","dsp-academy":"staff",adventures:"play",
     "hands-on":"play",workplace:"skills","life-skills":"skills",conversations:"places","communication-lab":"skills","play-corner":"play","town-event":"home","player-chip":"home","try-today":"home"};
   const title=panel.querySelector("#screen-title");
   for (const node of panel.children) {
     if(node===title || groups.has(node)) continue;
-    if(node.matches(".world-welcome")) groups.set(node,"home");
+    if(node.matches(".town-hero")) groups.set(node,"home");
     else if(node.matches(".world-catalog-heading,.world-catalog-caption")) groups.set(node,"all");
     else groups.set(node,categories[node.dataset.catalog] || "skills");
   }
@@ -297,7 +316,7 @@ function organizeHome(panel, {quick,games,edit,exploreChoices,dayButton,staffEnt
   heading.setAttribute("aria-live","polite");
   const prompts={places:"Where would you like to go?",play:"Choose a game",skills:"What would you like to learn?",staff:"Staff training and practice",all:"All activities"};
   const bar=pageChoices("Activity pages",pages,initial,key=>{
-    for(const [node,group] of groups) node.hidden=key!=="all" && key!==group && !((node===practice || node===skills) && key==="skills");
+    for(const [node,group] of groups) node.hidden=key!=="all" && key!==group && !(node===lead && key==="skills");
     panel.dataset.page=key;
     if(key==="staff") practiceLoader.warm(practiceLoader.lazy.academy);
     heading.hidden=key==="home";

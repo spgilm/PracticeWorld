@@ -20,6 +20,14 @@ function worldMorgan(){
  return svg;
 }
 function worldWelcome(){const card=el("section",undefined,"world-welcome");card.append(harborArt());const person=el("div",undefined,"world-welcome-person");person.append(worldMorgan());const copy=el("div",undefined,"world-welcome-copy");copy.append(el("h3","Welcome to PracticeWorld"),el("p","What would you like to do?"));card.append(person,copy);return card;}
+/** The top of Home: the town right now, at this hour and in this season, with the player and two neighbors in it. */
+function townHero(){
+  const card=el("section",undefined,"town-hero"), copy=el("div",undefined,"town-hero-copy");
+  const scene=sceneWithPeople("street","town-hero-scene",["Player","Morgan","Priya"]);
+  copy.append(el("h3","Welcome to PracticeWorld"),el("p","What would you like to do?"));
+  card.append(scene,copy);
+  return card;
+}
 function worldQuickTile(label,fn,kind,tone,activity){
   const symbol={garden:"quiet",shop:"shop",pet:"pet"}[activity] || kind;
   const b=button(label,fn,"primary visual-mode world-tile world-quick-tile tone-"+tone);

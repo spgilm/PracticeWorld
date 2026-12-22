@@ -42,8 +42,9 @@ test("illustrated learner and AAC layouts remain within a narrow viewport",async
 
 test("dashboard is the immediate illustrated game entry, not an audio settings page",async({page})=>{
  await page.setViewportSize({width:390,height:844});await page.goto(url);
- const welcome=page.locator(".world-welcome"),first=page.getByRole("button",{name:"Start playing",exact:true});
- await expect(welcome.locator(".world-morgan")).toBeVisible();
+ const welcome=page.locator(".town-hero"),first=page.getByRole("button",{name:"Start playing",exact:true});
+ // The player and two neighbors stand on the street.
+ await expect(welcome.locator("[data-character=Player],[data-character=Morgan],[data-character=Priya]")).toHaveCount(3);
  await expect(page.locator(".world-home-tiles button")).toHaveCount(2);
  await expect(page.locator(".world-quick-grid button")).toHaveCount(4);
  // My day (AccessFlow merge) now leads the dashboard: Now must be in the first screen; play follows it.
