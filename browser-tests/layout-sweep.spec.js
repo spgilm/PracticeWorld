@@ -2,29 +2,7 @@ const {test,expect}=require("@playwright/test");
 test.use({storageState:{cookies:[],origins:[]},viewport:{width:390,height:844}});
 const url="http://127.0.0.1:8000/";
 
-// For every visible button on the open screen: does its content (text, emoji, pictures) stay inside its box?
-const spills=()=>{
-  const root=[...document.querySelectorAll("dialog[open]")].pop()||document.querySelector("main");
-  const out=[];
-  for(const b of root.querySelectorAll("button")){
-    const box=b.getBoundingClientRect();
-    if(!box.width||!box.height||getComputedStyle(b).visibility==="hidden") continue;
-    // Text that is shortened on purpose with "…" is measured by its own box, not by the hidden part.
-    const shortened=[...b.querySelectorAll("*")].filter(e=>{ const s=getComputedStyle(e); return s.textOverflow==="ellipsis"&&s.overflowX!=="visible"; });
-    const rects=shortened.map(e=>e.getBoundingClientRect());
-    const walk=document.createTreeWalker(b,NodeFilter.SHOW_TEXT|NodeFilter.SHOW_ELEMENT);
-    for(let n=walk.nextNode();n;n=walk.nextNode()){
-      if(shortened.some(e=>e.contains(n))) continue;
-      if(n.nodeType===1){ if(/^(img|svg)$/i.test(n.nodeName)) rects.push(n.getBoundingClientRect()); continue; }
-      const range=document.createRange(); range.selectNodeContents(n); rects.push(range.getBoundingClientRect());
-    }
-    const shown=rects.filter(r=>r.width);
-    if(!shown.length) continue;
-    const over=Math.max(...shown.map(r=>Math.max(box.left-r.left,r.right-box.right)));
-    if(over>3) out.push((b.getAttribute("aria-label")||b.textContent).trim().replace(/\s+/g," ").slice(0,40)+" (+"+Math.round(over)+"px)");
-  }
-  return out;
-};
+const {spills,crooked,everyTab}=require("./access-kit.js");
 
 // The second pass is wider than the WCAG 1.4.12 text spacing: letters, words, lines and the reading font at once.
 for(const [name,options] of [["",[]],[" with extra wide text spacing",["letters-wider","lines-wider","easy-font"]]]) test("no button's content spills out of its box on a phone, on any Play corner screen"+name,async({page})=>{

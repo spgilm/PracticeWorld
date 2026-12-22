@@ -113,4 +113,65 @@ const fixedText=()=>{
   return [...new Set(list.filter((n,i)=>big[i]<small[i]*1.08&&big[i]<21).map((n)=>n.nodeName.toLowerCase()+"."+String(n.className).split(" ")[0]+" \""+n.textContent.trim().slice(0,24)+"\" "+size(n)+"px"))].slice(0,8);
 };
 
-module.exports={overflow,sizes,tabThrough,splitWords,fixedText};
+/** Buttons whose text, emoji or pictures stick out of their box. Runs in the page. */
+const spills=()=>{
+  const root=[...document.querySelectorAll("dialog[open]")].pop()||document.querySelector("main");
+  const out=[];
+  for(const b of root.querySelectorAll("button")){
+    const box=b.getBoundingClientRect();
+    if(!box.width||!box.height||getComputedStyle(b).visibility==="hidden") continue;
+    // Text that is shortened on purpose with "…" is measured by its own box, not by the hidden part.
+    const shortened=[...b.querySelectorAll("*")].filter(e=>{ const s=getComputedStyle(e); return s.textOverflow==="ellipsis"&&s.overflowX!=="visible"; });
+    const rects=shortened.map(e=>e.getBoundingClientRect());
+    const walk=document.createTreeWalker(b,NodeFilter.SHOW_TEXT|NodeFilter.SHOW_ELEMENT);
+    for(let n=walk.nextNode();n;n=walk.nextNode()){
+      if(shortened.some(e=>e.contains(n))) continue;
+      if(n.nodeType===1){ if(/^(img|svg)$/i.test(n.nodeName)) rects.push(n.getBoundingClientRect()); continue; }
+      const range=document.createRange(); range.selectNodeContents(n); rects.push(range.getBoundingClientRect());
+    }
+    const shown=rects.filter(r=>r.width);
+    if(!shown.length) continue;
+    const over=Math.max(...shown.map(r=>Math.max(box.left-r.left,r.right-box.right)));
+    if(over>3) out.push((b.getAttribute("aria-label")||b.textContent).trim().replace(/\s+/g," ").slice(0,40)+" (+"+Math.round(over)+"px)");
+  }
+  return out;
+};
+
+/** Buttons with a picture over centered words where the words that wrap line up on the left instead. Runs in the page. */
+const crooked=()=>{
+  const root=[...document.querySelectorAll("dialog[open]")].pop()||document.querySelector("main"), out=[];
+  for(const b of root.querySelectorAll("button")){
+    const s=getComputedStyle(b);
+    if(!b.getClientRects().length||!s.display.includes("flex")||s.flexDirection!=="column"||s.alignItems!=="center"||/center/.test(s.textAlign)) continue;
+    const lines=[...b.querySelectorAll("*"),b].filter(e=>[...e.childNodes].some(n=>n.nodeType===3&&n.data.trim())).some(e=>{ const r=document.createRange(); r.selectNodeContents(e); return new Set([...r.getClientRects()].map(x=>Math.round(x.top))).size>1; });
+    if(lines) out.push(b.textContent.trim().replace(/\s+/g," ").slice(0,40));
+  }
+  return out;
+};
+
+/**
+ * Presses every tab in the open window, inner ones too, and calls work(name) on each. The sweeps used to look only at the
+ * page a window opens on. Pass the same `seen` set for all windows, so a tab shared by two of them is done once.
+ */
+const everyTab=async(page,seen,work)=>{
+  for(let i=0;i<120;i++){
+    const name=await page.evaluate(done=>{
+      const d=[...document.querySelectorAll("dialog[open]")].pop(), title=d?.querySelector("h2")?.textContent||"";
+      // Inner groups first: pressing an outer tab changes what is in them.
+      for(const group of [...d?.querySelectorAll(".page-choices")||[]].reverse())
+        for(const b of group.children){
+          const key=title+" / "+group.getAttribute("aria-label")+" / "+b.textContent.trim();
+          if(!b.getClientRects().length||done.includes(key)) continue;
+          b.click();
+          return key;
+        }
+      return null;
+    },[...seen]);
+    if(!name) return;
+    seen.add(name);
+    await page.waitForTimeout(120);
+    await work(name);
+  }
+};
+
+module.exports={overflow,sizes,tabThrough,splitWords,fixedText,spills,crooked,everyTab};

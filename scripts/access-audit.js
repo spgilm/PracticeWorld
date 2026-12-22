@@ -2,7 +2,7 @@
 /**
  * A wide accessibility audit of every screen, for a person to read. Runs in the "Accessibility audit" workflow against the
  * built site on port 8000. The tests in browser-tests/ keep what this finds from coming back; this looks for new kinds of problems.
- *   node scripts/access-audit.js <report folder> [part ...]     parts: rules themes reflow keyboard sizes photos
+ *   node scripts/access-audit.js <report folder> [part ...]     parts: rules themes reflow keyboard sizes tabs photos
  */
 const fs = require("node:fs"),
   path = require("node:path");
@@ -134,6 +134,40 @@ const note = (part, text) => {
         for (const problem of await look.tabThrough(page)) note("keyboard " + label, name + ": " + problem);
       });
     }
+  // The other pages of every window, which the sweeps don't open on their own.
+  if (want("tabs"))
+    for (const [label, size] of [
+      ["phone", { width: 360, height: 780 }],
+      ["laptop", { width: 1280, height: 800 }]
+    ]) {
+      const page = await open(size),
+        folder = path.join(out, "tabs", label),
+        seen = new Set();
+      fs.mkdirSync(folder, { recursive: true });
+      const check = async (name, photo) => {
+        for (const [what, test] of [
+          ["spills", look.spills],
+          ["split words", look.splitWords],
+          ["wider", look.overflow],
+          ["left lines", look.crooked]
+        ]) {
+          const found = await page.evaluate(test);
+          if (found.length) note("tabs", label + " " + name + ": " + what + ": " + found.slice(0, 5).join("; "));
+        }
+        if (photo)
+          await page.screenshot({
+            path: path.join(folder, name.replace(/[^a-z0-9-]+/gi, "_").slice(0, 90) + ".jpg"),
+            type: "jpeg",
+            quality: 60
+          });
+      };
+      await each(page, "tabs", async name => {
+        await check(name);
+        await look.everyTab(page, seen, tab => check(tab, true));
+      });
+      note("tabs", label + ": " + seen.size + " tabs");
+    }
+
   if (want("photos"))
     for (const [label, setup, options] of [
       ["dark", () => practiceDisplay.setTheme("dark")],

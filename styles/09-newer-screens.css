@@ -72,9 +72,10 @@ main:has(.world-home) nav[aria-label="Practice modes"] :is(#home,#pause){display
 .talk-cell>span{max-width:100%}
 .talk-grid.is-phrases{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr}
 .talk-board .is-phrases .talk-cell{padding:.5rem .3rem;font-size:1rem;line-height:1.3}
+@media(max-width:380px){.talk-board .is-phrases .talk-cell{padding-inline:.2rem;font-size:.92rem}}
 @media(max-width:350px){
  .talk-grid.is-phrases{grid-template-columns:minmax(0,1fr)}
- .talk-board .is-phrases .talk-cell{flex-direction:row;gap:.6rem;min-height:3.5rem}
+ .talk-board .is-phrases .talk-cell{flex-direction:row;gap:.6rem;min-height:3.5rem;font-size:1rem}
 }
 @media(min-width:601px){
  .talk-grid.is-phrases{grid-template-columns:repeat(4,minmax(0,1fr))}
