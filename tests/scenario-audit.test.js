@@ -171,5 +171,24 @@ for (const id of D.pilotIds) test("individualized immediate and later consequenc
   assert.equal(E.look(graph, doneA).outcomeId, "resolved");
   assert.equal(E.look(graph, doneB).outcomeId, "resolved");
   assert.notEqual(E.look(graph, E.selectId(graph, E.selectId(graph, a, "own-alternative"), "alternative-change")).text, E.look(graph, doneA).text);
+  const laterA = E.selectId(graph, checkA, "check-defer");
+  const laterB = E.selectId(graph, E.selectId(graph, a, "own-alternative"), "alternative-defer");
+  assert.equal(E.look(graph, laterA).outcomeId, "later");
+  assert.equal(E.look(graph, laterB).outcomeId, "later");
+  assert.notEqual(E.look(graph, laterA).text, "You chose to leave the decision open. You can revisit it whenever you want.");
+  assert.notEqual(E.look(graph, laterA).text, E.look(graph, doneA).text);
   assert.equal(requireCoverage(graph).responses.length, 1);
+});
+
+test("changing a bus outing is a changed plan, not an unresolved decision", () => {
+  const graph = D.build("skill-bus-late");
+  const a = E.selectId(graph, E.begin(graph), "start-own");
+  const alternative = E.selectId(graph, a, "own-alternative");
+  const chosen = E.look(graph, alternative).choices.find(c => c.label === "Change my outing plan");
+  const result = E.look(graph, E.selectId(graph, alternative, chosen.id));
+  assert.equal(result.outcomeId, "changed");
+  assert.match(result.text, /Later in the day/);
+  const deferred = E.look(graph, E.selectId(graph, alternative, "alternative-defer"));
+  assert.equal(deferred.outcomeId, "later");
+  assert.match(deferred.text, /kept the trip decision open/);
 });

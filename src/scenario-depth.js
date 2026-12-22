@@ -939,8 +939,8 @@ academy-working-alone|staff|After a fictional safety concern is addressed, the n
       "Use a confirmed route that feels right for me",
       "Wait for a route I know",
       "The replacement route may not work for you today.",
-      "Tell the person expecting me that I may arrive later",
       "Change my outing plan",
+      "Tell the person expecting me that I may arrive later",
       "You chose a route based on confirmed information.",
       "You changed the plan when the route did not fit your needs.",
       "The driver explained an alternative; you can decide whether the transfer is right for you.",
@@ -1025,61 +1025,71 @@ academy-working-alone|staff|After a fictional safety concern is addressed, the n
       "The employer notes the hours you can work.",
       "The hiring contact checks the earlier shift with you.",
       "Two days later, the employer offers an interview for the earlier shift. You still decide whether to accept it.",
-      "The next week, you find another job listing with hours that fit the ride."
+      "The next week, you find another job listing with hours that fit the ride.",
+      "You kept your job options open. You can review hours and transportation before deciding on another opening."
     ],
     "skill-application": [
       "The draft remains ready to send when you have permission.",
       "The hiring contact says a reference can be added after you confirm permission.",
       "The next day, a former coworker agrees to be a reference. You can decide when to submit the draft.",
-      "A few days later, you find another opening and still have your draft ready."
+      "A few days later, you find another opening and still have your draft ready.",
+      "Your application is still yours to finish. You can wait for permission or decide not to submit it."
     ],
     "skill-interview": [
       "The interviewer listens to your example and asks what happened next.",
       "The interviewer repeats the key part of the question and listens to your example.",
       "After the interview, you can remember which way of answering felt comfortable. You can choose to ask for that again.",
-      "The interview moves on. Later, you decide which examples you would like to practice before another interview."
+      "The interview moves on. Later, you decide which examples you would like to practice before another interview.",
+      "You left the example unfinished for now. You can return to it if you want, or move on."
     ],
     "skill-customer": [
       "The customer decides whether to wait for another check.",
       "Your coworker confirms the stock list with you; the customer chooses what to do.",
       "Later that shift, the customer returns for the item after finding it with another worker. You can update the directory if the lead asks.",
-      "The customer decides to look elsewhere. Later, your lead checks the directory so another worker has clearer information."
+      "The customer decides to look elsewhere. Later, your lead checks the directory so another worker has clearer information.",
+      "The customer can decide whether to wait or shop elsewhere. You can return to your own task without promising an answer."
     ],
     "skill-bank": [
       "The teller gives you the account summary and finishes your deposit.",
       "Your trusted person reviews the summary with you, without deciding for you.",
       "At home later, you compare the two summaries. The current account is unchanged while you decide.",
-      "Later in the week, you choose whether to make another appointment. Your current account is still open."
+      "Later in the week, you choose whether to make another appointment. Your current account is still open.",
+      "Your current account is unchanged. You can keep the written details for a decision another day."
     ],
     "skill-checkout": [
       "The worker gives you the correction details.",
       "The desk worker reviews the receipt with you and explains when the change may show.",
       "A few days later, you can compare the correction with your record. You know who to contact if it is not there.",
-      "When you have time, you can return with the receipt and ask about the charge. The issue did not have to be settled during your first visit."
+      "When you have time, you can return with the receipt and ask about the charge. The issue did not have to be settled during your first visit.",
+      "You still have the receipt. You can follow up when you have time."
     ],
     "skill-bus-late": [
       "You choose one of the confirmed travel options.",
       "The transit worker explains where the route goes before you choose.",
       "Later, you reach the destination or update your arrival plan. You can save the confirmed route for future trips.",
-      "Later in the day, you decide whether the outing still works with the changed travel plan."
+      "Later in the day, you decide whether the outing still works with the changed travel plan.",
+      "You kept the trip decision open. You can wait for a confirmed route or make another plan later."
     ],
     "skill-ask-out": [
       "Dana hears that you respect her choice.",
       "Dana says she appreciates that she does not have to give an answer today.",
       "Later in the week, you make plans you enjoy. Dana can decide whether she wants to be in touch.",
-      "A few days later, you decide whether you would like to spend time with friends or on your own. Dana does not owe an answer."
+      "A few days later, you decide whether you would like to spend time with friends or on your own. Dana does not owe an answer.",
+      "You left the invitation with Dana. You can make your own plans without asking her again."
     ],
     "skill-new-friend": [
       "Your friend knows the invitation is optional.",
       "Your friend says they will let you know when they are free.",
       "The weekend comes and you enjoy your own plan. Your friend can make an invitation another time.",
-      "A few days later, you have your own plans and decide whether to leave the conversation open."
+      "A few days later, you have your own plans and decide whether to leave the conversation open.",
+      "You left the next invitation open. Your friend can decide whether to get in touch."
     ],
     "skill-library-card": [
       "The desk worker explains when the card check can be completed.",
       "The worker checks the fictional card with you and tells you what remains to do.",
       "On your next library visit, you can ask about the card or pick up the book if it is still held.",
-      "Later in the week, you decide whether to return. You still have other ways to enjoy the library."
+      "Later in the week, you decide whether to return. You still have other ways to enjoy the library.",
+      "You left borrowing for another visit. You can return when it works for your schedule."
     ]
   };
   const entries = rows.map(row => {
@@ -1151,6 +1161,7 @@ academy-working-alone|staff|After a fictional safety concern is addressed, the n
     ];
     const checkWhen = [{ has: "support", text: pilot ? pilot[20] : check + " You can use support without taking away anyone's choice." }];
     const alternativeWhen = [{ has: "own", text: pilot ? pilot[21] : alternative + " The first approach is not the only option." }];
+    const later = consequences ? consequences[4] : "You chose to leave the decision open. You can revisit it whenever you want.";
     return {
       id: "depth-" + id,
       schemaVersion: 1,
@@ -1164,7 +1175,7 @@ academy-working-alone|staff|After a fictional safety concern is addressed, the n
         alternative: n(alternative, alternativeChoices, alternativeWhen),
         resolved: end("resolved", consequences ? consequences[2] : resolved),
         changed: end("changed", consequences ? consequences[3] : changed),
-        later: end("later", "You chose to leave the decision open. You can revisit it whenever you want."),
+        later: end("later", later),
         stopped: end("stopped", "You stopped this practice. Nothing else is required.")
       }
     };
