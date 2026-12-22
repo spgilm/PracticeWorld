@@ -2991,3 +2991,9 @@ body.reduce-motion .town-hero .anim-snow{animation:none!important}
 body.reduce-motion #screen .picture-scene{transition:none}
 /* Only the big scenes move. A page of small ones stays still. */
 .picture-scene :is(.anim-pass,.anim-drift,.anim-sway,.anim-snow,.avatar-lid){animation:none!important}
+@media(min-width:1000px){
+ #screen .vs-now-main{gap:30px;padding:18px 28px}
+ #screen .vs-now-main .vs-pic-xl{width:clamp(120px,14vw,184px);height:auto;aspect-ratio:1;flex:none}
+ #screen .vs-now-main .vs-now-text strong{font-size:clamp(2.1rem,3.2vw,2.9rem)}
+ #screen .vs-now-main .vs-hint{font-size:1.15rem}
+}

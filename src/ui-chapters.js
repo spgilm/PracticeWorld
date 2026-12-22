@@ -113,7 +113,7 @@ function townEventBanner() {
   text.append(el("p","This week in town","event-kicker"),el("strong",event.title),el("p",event.blurb,"event-blurb"));
   const go=button("Go to the "+event.title.toLowerCase(),()=>openTownEvent(event.id),"vs-primary town-event-go");
   go.dataset.secondaryScan="true";
-  box.append(pictureTiles.figure([event.setting,"Gus"],{wide:true,phase:event.id==="lights"?"evening":"day"}),text,go);
+  box.append(pictureTiles.figure([event.setting,"Gus/wave"],{wide:true,phase:event.id==="lights"?"evening":"day"}),text,go);
   return box;
 }
 

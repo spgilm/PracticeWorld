@@ -8,7 +8,7 @@ function openFrontDoor(){
   const dialog=dayWorkspace.open("Welcome to PracticeWorld");
   dialog.classList.add("front-door");
   const hero=el("div",undefined,"front-door-hero");
-  hero.append(sceneWithPeople("street","front-door-scene",["Gus",{name:"Sofia",feeling:"happy"},{name:"Morgan",feeling:"happy"}]));
+  hero.append(sceneWithPeople("street","front-door-scene",[{name:"Gus",doing:"wave"},{name:"Sofia",feeling:"happy"},{name:"Morgan",feeling:"happy",doing:"cup"}]));
   const pitch=el("p","Practice life skills at your own pace.","front-door-pitch");
   const sub=el("p","Plan your day, explore a friendly town, and practice work and community situations. Free, with no account needed.","front-door-sub");
   const doors=el("div",undefined,"front-door-doors");

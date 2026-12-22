@@ -4,6 +4,7 @@ const assert=require("node:assert/strict");
 const fs=require("node:fs"), path=require("node:path");
 const art=require("../src/places-outdoors.js");
 const read=f=>fs.readFileSync(path.join(__dirname,"..",f),"utf8");
+const props=require("../src/character-props.js");
 const seasons=["winter","spring","summer","fall","none"];
 
 test("every outdoor scene draws for every hour and season, with no ids, blanks or broken numbers",()=>{
@@ -41,6 +42,21 @@ test("every picture tile uses a scene and people that exist",()=>{
   assert.ok(rows.length>40);
   for(const [setting,...people] of rows){
     assert.ok(art.kinds.includes(setting)||setting==="home"||inside.includes('case "'+setting+'"'),setting);
-    for(const name of people.filter(p=>!p.startsWith("pet:"))) assert.match(cast,new RegExp("^\\s+"+name+": ?\\[","m"),name);
+    for(const person of people.filter(p=>!p.startsWith("pet:"))){
+      const [name,doing]=person.split("/");
+      assert.match(cast,new RegExp("^\\s+"+name+": ?\\[","m"),name);
+      if(doing) assert.ok(props.known(doing),person);
+    }
   }
+});
+
+test("things people hold are drawn cleanly, and each place suggests one that exists",()=>{
+  for(const [name,art] of Object.entries(props.things)) assert.doesNotMatch(art,/undefined|NaN|\sid=/,name);
+  for(const [place,thing] of Object.entries(props.suits)) assert.ok(Object.hasOwn(props.things,thing),place);
+  assert.equal(props.known("wave"),true);
+  assert.equal(props.known("constructor"),false);
+  assert.equal(props.known(undefined),false);
+  assert.match(props.arm("wave","#111111","#222222",false),/#111111/);
+  assert.match(props.held("cup",true),/data-prop="cup"/);
+  assert.equal(props.held("wave",true),"");
 });

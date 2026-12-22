@@ -44,6 +44,7 @@ jobs:
           elif [ "$UPDATE" = "true" ]; then
             rm -rf browser-tests/screens/baseline
             npx playwright test --config playwright.screens.config.js --update-snapshots
+            node scripts/screenshots.js
           elif npx playwright test --config playwright.screens.config.js | tee screens.txt; [ "${PIPESTATUS[0]}" -eq 0 ]; then
             echo "Every screen matches its saved picture." >> "$GITHUB_STEP_SUMMARY"
           else
@@ -63,7 +64,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add browser-tests/screens/baseline
+          git add browser-tests/screens/baseline screenshots
           git diff --cached --quiet && exit 0
           git commit -m "Update the saved screen pictures [skip ci]"
           git pull --rebase origin main

@@ -5,19 +5,19 @@
  */
 const pictureTiles=(()=>{
   "use strict";
-  /** What each activity looks like: a scene from places-art.js and who is there. */
+  /** What each activity looks like: a scene from places-art.js and who is there. "Riley/cup" is Riley holding a cup. */
   const scenes=Object.freeze({
-    cafe:["cafe","Riley"],friend:["park","Morgan"],bowling:["bowling","Player","Sam"],apartment:["home","Player"],
-    snack:["kitchen","Player"],garden:["garden","Ray"],shop:["store","Player"],pet:["park","Nia","pet:dog","pet:cat"],
-    play:["gameroom","Player","Nia"],town:["street","Priya"],day:["home","Player","Dana"],practice:["cafe","Player","Sofia"],skills:["warehouse","Robin","Player"],
-    chapters:["office","Robin"],event:["street","Gus"],album:["library","Mei"],memory:["gameroom","Lena"],find:["home","Omar"],route:["bus","Andre"],sort:["laundromat","Casey"],
-    lemonade:["park","Kwame"],"main-street":["street","Rosa"],stickers:["classroom","Jamie"],"ai-partner":["cafe","Lee"],
-    recipes:["kitchen","Casey"],chores:["hallway","Pat"],"grocery-trip":["store","Taylor"],meds:["pharmacy","Mei"],time:["bus","Walt"],money2:["bank","Omar"],washer:["laundromat","Lena"],
-    careers:["library","Jordan"],resume:["office","Priya"],application:["office","Jamie"],workday:["warehouse","Andre"],benefits:["bank","Drew"],
-    conversations:["restaurant","Sam","Taylor"],phone:["home","Rosa"],video:["office","Lee"],texting:["home","Nia"],social:["library","Alex"],tone:["classroom","Jamie"],
+    cafe:["cafe","Riley"],friend:["park","Morgan/wave"],bowling:["bowling","Player/ball","Sam/wave"],apartment:["home","Player/wave"],
+    snack:["kitchen","Player"],garden:["garden","Ray"],shop:["store","Player"],pet:["park","Nia/wave","pet:dog","pet:cat"],
+    play:["gameroom","Player/controller","Nia/wave"],town:["street","Priya/wave"],day:["home","Player/cup","Dana"],practice:["cafe","Player/wave","Sofia/cup"],skills:["warehouse","Robin/clipboard","Player/box"],
+    chapters:["office","Robin/clipboard"],event:["street","Gus/wave"],album:["library","Mei/phone"],memory:["gameroom","Lena"],find:["home","Omar"],route:["bus","Andre/phone"],sort:["laundromat","Casey"],
+    lemonade:["park","Kwame/cup"],"main-street":["street","Rosa/bag"],stickers:["classroom","Jamie/book"],"ai-partner":["cafe","Lee"],
+    recipes:["kitchen","Casey"],chores:["hallway","Pat/basket"],"grocery-trip":["store","Taylor"],meds:["pharmacy","Mei"],time:["bus","Walt/cup"],money2:["bank","Omar"],washer:["laundromat","Lena"],
+    careers:["library","Jordan/book"],resume:["office","Priya/clipboard"],application:["office","Jamie"],workday:["warehouse","Andre/box"],benefits:["bank","Drew/clipboard"],
+    conversations:["restaurant","Sam/cup","Taylor/wave"],phone:["home","Rosa/phone"],video:["office","Lee/wave"],texting:["home","Nia/phone"],social:["library","Alex/phone"],tone:["classroom","Jamie/wave"],
     advocacy:["centerhall","Dana"],"talk-board":["classroom","Lena"],
-    openInterviewStudio:["office","Robin","Player"],openMoneyPractice:["bank","Omar"],openTravelTraining:["bus","Player"],openMyMeeting:["centerhall","Player","Dana"],openFeelingsPractice:["park","Sofia","Kwame"],
-    lessons:["classroom","Jordan","Alex"],academy:["classroom","Jamie","Pat"],"staff-lessons":["home","Pat","Walt"],"staff-practice":["kitchen","Casey","Rosa"]
+    openInterviewStudio:["office","Robin/clipboard","Player"],openMoneyPractice:["bank","Omar"],openTravelTraining:["bus","Player/phone"],openMyMeeting:["centerhall","Player/clipboard","Dana"],openFeelingsPractice:["park","Sofia","Kwame"],
+    lessons:["classroom","Jordan/book","Alex"],academy:["classroom","Jamie/clipboard","Pat/wave"],"staff-lessons":["home","Pat/clipboard","Walt/cup"],"staff-practice":["kitchen","Casey/bowl","Rosa"]
   });
   let watcher=null;
   const waiting=new WeakMap();
@@ -39,7 +39,8 @@ const pictureTiles=(()=>{
     if(icon) box.append(icon);
     whenNear(box,()=>{
       const crowd=people.filter(p=>!p.startsWith("pet:")), pets=people.filter(p=>p.startsWith("pet:"));
-      const scene=sceneWithPeople(setting,"picture-scene",crowd,{phase,season:practiceSky.now().season});
+      const named=crowd.map(p=>{ const [name,doing]=p.split("/"); return doing?{name,doing}:name; });
+      const scene=sceneWithPeople(setting,"picture-scene",named,{phase,season:practiceSky.now().season});
       // Closer in, so faces read at tile size. The floor stays in view, and nobody's head is cut off.
       scene.setAttribute("viewBox",wide?"20 40 680 320":crowd.length>1?"110 60 500 300":"62 60 500 300");
       pets.forEach((pet,i)=>{

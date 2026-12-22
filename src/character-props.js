@@ -1,0 +1,56 @@
+/**
+ * character-props.js — What people in scenes do with their hands: wave, or hold something that fits the place.
+ * Pure SVG strings in the standing figure's coordinates (240 by 680). ui-character.js draws them.
+ */
+const characterProps=(()=>{
+  "use strict";
+  const r=(x,y,w,h,c,q=0)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${q}" fill="${c}"/>`;
+  const p=(d,c)=>`<path d="${d}" fill="${c}"/>`;
+  const l=(d,c,w)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const o=(x,y,q,c)=>`<circle cx="${x}" cy="${y}" r="${q}" fill="${c}"/>`;
+  const ink="#213951",paper="#fff6df";
+  /** Each thing is drawn around the hand, which is at 0,0. */
+  const things={
+    cup:p("M-17 -34H17L13 6Q12 14 4 14H-4Q-12 14 -13 6Z","#ffffff")+r(-20,-40,40,9,"#8a5a3c",4)+r(-15,-22,30,16,"#c86a4c",2),
+    book:p("M-34 -34L0 -26V26L-34 18Z","#bf674c")+p("M34 -34L0 -26V26L34 18Z","#a5543c")+p("M-29 -29L0 -22V19L-29 12Z",paper)+p("M29 -29L0 -22V19L29 12Z",paper)+l("M-22 -17L-7 -13M-22 -7L-7 -3M7 -13L22 -17M7 -3L22 -7","#b9ad95",3),
+    phone:r(-15,-46,30,56,"#1f2d44",7)+r(-11,-40,22,42,"#8fd0e0",3)+r(-7,-34,14,6,"#ffffff",3)+r(-7,-24,9,6,"#ffd65a",3),
+    clipboard:r(-30,-50,60,76,"#9b6244",5)+r(-24,-40,48,60,paper,3)+r(-12,-56,24,12,"#8fa0aa",3)+l("M-14 -26H16M-14 -12H16M-14 2H8","#9fb0bd",4)+l("M-19 -26l2 2 3 -5M-19 -12l2 2 3 -5","#196c69",3),
+    bag:p("M-28 -30H28L23 40H-23Z","#c99a63")+p("M-28 -30H28L26 -16H-26Z","#b48450")+l("M-13 -30Q-13 -52 0 -52T13 -30","#8a6236",5)+p("M-16 -32Q-22 -54 -8 -50Q-4 -40 -8 -30Z","#5c9a5a")+o(12,-36,9,"#c9503f"),
+    box:r(-48,-46,96,70,"#cb9061",4)+r(-9,-46,18,70,"#e3b98c")+r(-48,-46,96,9,"#b67c4e",3)+r(18,-4,24,18,paper,2),
+    bowl:p("M-32 -14H32Q30 18 0 18T-32 -14Z","#6aa7c4")+p("M-28 -14Q-10 -30 6 -20T28 -14Z","#e9b949")+l("M12 -20L30 -54","#b77954",6),
+    can:p("M-26 -26H18V20H-26Z","#e0a434")+l("M18 0L44 -24M38 -30L52 -18","#b98325",8)+l("M-20 -26Q-4 -56 14 -26","#b98325",6),
+    ball:o(0,-10,25,"#3d6cb3")+o(-6,-20,3.2,"#15233f")+o(4,-22,3.2,"#15233f")+o(0,-13,3.2,"#15233f"),
+    controller:p("M-34 -10Q-32 -24 -16 -24H16Q32 -24 34 -10L38 10Q34 22 24 14L14 4H-14L-24 14Q-34 22 -38 10Z","#f2f4f7")+l("M-20 -16V-4M-26 -10H-14",ink,4)+o(16,-14,3.6,"#c9503f")+o(23,-7,3.6,"#4f8a49"),
+    basket:p("M-36 -14H36L28 26H-28Z","#d9b27c")+l("M-30 0H30M-28 12H28M-14 -14L-11 26M14 -14L11 26","#b98d54",3)+p("M-28 -14Q-20 -34 -6 -22Q6 -40 28 -14Z","#6aa7c4")+p("M-4 -14Q8 -30 24 -14Z","#ffffff"),
+    bottle:r(-9,-40,18,48,"#8fd0e0",6)+r(-5,-50,10,12,ink,3)+r(-9,-22,18,12,"#ffffff"),
+    money:r(-32,-24,58,30,"#6fae78",3)+r(-26,-30,58,30,"#8cc394",3)+o(3,-15,8,"#5f9b69"),
+    tray:r(-46,-8,92,8,"#5d7196",4)+p("M-34 -26H-10L-13 -8H-31Z","#ffffff")+p("M4 -8Q6 -28 22 -28T40 -8Z","#e8b05c")+r(2,-13,40,5,"#5c9a5a",2)
+  };
+  /** Which place suggests which thing. Places that are not listed leave hands free. */
+  const suits=Object.freeze({cafe:"cup",library:"book",classroom:"book",office:"clipboard",warehouse:"box",store:"bag",checkout:"bag",kitchen:"bowl",garden:"can",bowling:"ball",gameroom:"controller",laundromat:"basket",gym:"bottle",bank:"money",restaurant:"tray",mailroom:"box"});
+  const twoHands=new Set(["box","basket","controller","book","tray"]);
+  /**
+   * One arm, bent across the front or raised to wave. Drawn for the left side; the caller mirrors it.
+   * @param {string} doing "wave" or a thing in `things`.
+   */
+  function arm(doing,skin,shirt,long){
+    const shade="#0b1631";
+    if(doing==="wave") return p("M66 136Q38 134 26 158L-10 202Q-18 222 0 228Q14 230 24 220L74 178Z",shirt)+
+      p("M-14 212Q-10 230 6 226Q20 220 18 204L8 112L-14 112Z",long?shirt:skin)+
+      p("M-17 118Q-22 92 -17 74Q-13 68 -10 76L-9 92L-8 66Q-4 58 0 66L1 91L5 68Q10 61 13 70L11 95L18 84Q25 80 25 88L15 116Q8 128 -8 126Z",skin)+
+      `<path d="M26 158L-10 202Q-18 222 0 228L30 196Z" fill="${shade}" opacity=".16"/>`;
+    return p("M62 135Q33 140 27 169L6 242Q0 268 22 274L62 240L74 166Z",shirt)+
+      p("M6 248Q4 278 30 276L96 256Q112 250 108 236Q102 224 88 228L42 240Z",long?shirt:skin)+
+      p("M84 230Q100 220 111 229Q120 240 111 251Q99 262 87 255Z",skin)+
+      `<path d="M6 250Q4 278 30 276L92 257L88 249L34 264Q14 266 14 246Z" fill="${shade}" opacity=".17"/>`;
+  }
+  /** The thing itself, where the hands meet it. `right` is the side of the holding arm. */
+  function held(doing,right){
+    if(!Object.hasOwn(things,doing)) return "";
+    const both=twoHands.has(doing), x=both?120:right?140:100;
+    return `<g class="scene-prop" data-prop="${doing}" transform="translate(${x} ${both?226:228})">${things[doing]}</g>`;
+  }
+  const isWave=doing=>doing==="wave", known=doing=>isWave(doing)||Object.hasOwn(things,doing);
+  return {things,suits,twoHands,arm,held,known};
+})();
+if(typeof module==="object"&&module.exports) module.exports=characterProps;

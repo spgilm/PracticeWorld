@@ -48,6 +48,9 @@ p,li{max-width:62ch}
 /* Phone screenshots */
 .phone{margin:0;width:min(17rem,70vw);border:.55rem solid var(--ink);border-radius:1.6rem;overflow:hidden;background:var(--sky);box-shadow:0 1.2rem 2.4rem -1.4rem rgba(20,43,80,.55)}
 .phone img{display:block;width:100%;height:auto;aspect-ratio:390/844;object-fit:cover;object-position:top}
+.laptop{margin:0 0 3.5rem;border:.5rem solid var(--ink);border-radius:1.1rem;overflow:hidden;background:var(--ink)}
+.laptop img{display:block;width:100%;height:auto;aspect-ratio:1280/900}
+.laptop figcaption{color:#fff;font-size:.88rem;padding:.45rem .8rem .2rem;text-align:center;max-width:none}
 .phone figcaption{background:var(--ink);color:#fff;font-size:.8rem;padding:.35rem .6rem .1rem;text-align:center}
 .shelf{display:flex;gap:1.25rem;overflow-x:auto;padding:.5rem .25rem 1.25rem;scroll-snap-type:x mandatory}
 .shelf .phone{flex:none;width:12.5rem;scroll-snap-align:start;box-shadow:none}

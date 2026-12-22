@@ -297,6 +297,10 @@ function organizeHome(panel, {quick,games,edit,exploreChoices,dayButton,staffEnt
   // Gus, the town guide, sits under the Now card.
   const guide=typeof guideCard==="function"?guideCard():null;
   if(guide) now.after(guide);
+  // Picture groups come before the older fold-out groups on their pages.
+  const corner=name=>panel.querySelector('[data-catalog="'+name+'"]');
+  if(corner("play-corner")) games.after(corner("play-corner"));
+  if(corner("skill-corner")) lifeTools.after(corner("skill-corner"));
   // This week's event sits beside the Now card on a wide screen, right after Gus.
   const event=panel.querySelector(".town-event-banner");
   if(event) (guide||now).after(event);

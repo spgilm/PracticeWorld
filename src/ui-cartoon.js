@@ -23,7 +23,7 @@ function worldWelcome(){const card=el("section",undefined,"world-welcome");card.
 /** The top of Home: the town right now, at this hour and in this season, with the player and two neighbors in it. */
 function townHero(){
   const card=el("section",undefined,"town-hero"), copy=el("div",undefined,"town-hero-copy");
-  const scene=sceneWithPeople("street","town-hero-scene",["Player","Morgan","Priya"]);
+  const scene=sceneWithPeople("street","town-hero-scene",[{name:"Player",doing:"wave"},{name:"Morgan",doing:"cup"},{name:"Priya"}]);
   copy.append(el("h3","Welcome to PracticeWorld"),el("p","What would you like to do?"));
   card.append(scene,copy);
   return card;

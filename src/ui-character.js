@@ -58,9 +58,11 @@ const outfitColors = Object.freeze({teal:"#286c62",blue:"#385a93",plum:"#85476d"
  * @param {string} name Authored character identity.
  * @param {string} pose Authored display pose, not an inferred emotion.
  * @param {string} outfit Optional participant avatar outfit ID.
+ * @param {object} draft Optional unsaved avatar, for the editor.
+ * @param {string} doing Optional: "wave", or a thing to hold from character-props.js.
  * @returns {SVGElement} Decorative original artwork, with a speech-driven mouth.
  */
-function characterIllustration(name, pose = "listening", outfit, draft) {
+function characterIllustration(name, pose = "listening", outfit, draft, doing) {
   const key = Object.hasOwn(avatarPalettes,name) ? name : "Jordan";
   let [skin,hair,defaultShirt,trousers,style] = avatarPalettes[key];
   const profile=key==="Player"?avatarKit.sanitize(draft||globalThis.practiceAvatarProfile):null;
@@ -114,6 +116,14 @@ function characterIllustration(name, pose = "listening", outfit, draft) {
   const shoes=profile ? avatarKit.color(profile,"shoes") : "#253448";
   const accessory=traits.accessory;
   if(accessory && accessory!=="none")svg.dataset.accessory=accessory;
+  // Someone who already uses their hands (a talk device, a board) keeps them there. A cane or a guide dog keeps its side.
+  const handsFull=accessory==="device"||accessory==="board";
+  const busy=characterProps.known(doing)&&!handsFull?doing:null, both=busy&&characterProps.twoHands.has(busy)&&!["cane","guide-dog"].includes(accessory);
+  const busyRight=!["cane","guide-dog"].includes(accessory);
+  if(busy) svg.dataset.doing=busy;
+  const mirrored=(art,right)=>right?`<g transform="translate(240 0) scale(-1 1)">${art}</g>`:art;
+  const busyArms=busy?[...(both?[false,true]:[busyRight])].map(right=>mirrored(characterProps.arm(busy,skin,shirt,top!=="tee"),right)).join("")+"":"";
+  const isBusy=right=>busy&&(both||right===busyRight);
   // Draw paired limbs in local coordinates so the sleeve follows the speaking hand.
   function arm(right){
     return `<g transform="${right?"translate(240 0) scale(-1 1)":"translate(0 0)"}">
@@ -149,7 +159,7 @@ function characterIllustration(name, pose = "listening", outfit, draft) {
     <path fill="${trousers}" d="M57 289H183L194 384L187 477L199 604L194 621H144L132 491L119 375L105 484L98 609L91 621H41L47 490L44 443Z"/>
     <path fill="#071524" opacity=".3" d="M51 319L47 388L87 334L114 355L74 467L89 459L68 490L86 498L69 600L44 606L41 621H91L98 609L105 484L119 375L132 491L144 621H194L199 604L157 599L147 497L171 490L144 477L152 401L134 342L185 359L184 312Z"/>
     <path d="M47 603H96M144 603H198M80 331L51 356M160 331L187 356" stroke="#fff" stroke-width="3" opacity=".31"/>`;
-  const upper=`${arm(false)}${arm(true)}
+  const upper=`${isBusy(false)?"":arm(false)}${isBusy(true)?"":arm(true)}
     <path fill="${shirt}" d="M95 117L50 139L57 227L48 300L53 319Q120 332 187 319L192 300L183 227L190 139L145 117Z"/>
     <path fill="#0b1631" opacity=".23" d="M50 139L68 211L62 274L84 265L58 294L102 303L56 306L53 319L48 300L57 227ZM190 139L167 225L179 273L145 259L190 299L183 227Z"/>
     <path fill="#fff" opacity=".1" d="M56 142L96 120L169 134L71 167Z"/>
@@ -162,7 +172,8 @@ function characterIllustration(name, pose = "listening", outfit, draft) {
     ${accessory==="cane" && !seated?'<path d="M197 378Q206 358 224 368L214 652" fill="none" stroke="#5b3a29" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M211 640L217 654" stroke="#1d1d22" stroke-width="11" stroke-linecap="round"/>':""}
     ${accessory==="necklace"?'<path d="M98 122Q120 150 142 122" stroke="#e8b84a" stroke-width="3" fill="none"/><circle cx="120" cy="140" r="5" fill="#5fb3a6"/>':""}
     ${accessory==="badge"?'<rect x="146" y="170" width="30" height="38" rx="4" fill="#f4efe2" stroke="#33465e" stroke-width="3"/><rect x="152" y="178" width="18" height="6" fill="#4f86c6"/><rect x="152" y="190" width="18" height="3" fill="#33465e"/>':""}
-    ${accessory==="scarf"?'<path fill="#bb5735" d="M81 107Q120 135 159 107L169 140L135 163L154 251L117 260L107 163L71 142Z"/><path d="M82 131L112 150L161 124M117 242L151 234" stroke="#ffd6a2" stroke-width="6" fill="none"/>':""}`;
+    ${accessory==="scarf"?'<path fill="#bb5735" d="M81 107Q120 135 159 107L169 140L135 163L154 251L117 260L107 163L71 142Z"/><path d="M82 131L112 150L161 124M117 242L151 234" stroke="#ffd6a2" stroke-width="6" fill="none"/>':""}
+    ${busy?(both?characterProps.held(busy,true)+busyArms:busyArms+characterProps.held(busy,busyRight)):""}`;
   const jaw={
     oval:"Q158 116 131 130Q120 135 109 130Q82 116 78 86",
     angled:"L155 112L133 130H107L85 112L78 86",
@@ -297,9 +308,11 @@ function sceneWithPeople(setting, cls, people = [], when) {
   if (people.length) svg.setAttribute("preserveAspectRatio", "xMidYMax slice");
   const spots = [[262, 120], [372, 126], [482, 122]];
   people.slice(0, 3).forEach((person, i) => {
-    // A person is a cast name, or {name, feeling} to show a feeling on their face.
+    // A person is a cast name, or {name, feeling, doing} for a face and something to do with their hands.
     const name = typeof person === "string" ? person : person.name;
-    const figure = characterIllustration(name, "listening");
+    // The first person holds something that fits the place, unless the scene is about how someone feels.
+    const suits = i === 0 && !people.some(p => typeof p === "object") ? characterProps.suits[svg.dataset.setting] : undefined;
+    const figure = characterIllustration(name, "listening", undefined, undefined, typeof person === "object" ? person.doing : suits);
     if (typeof person === "object" && person.feeling) setExpression(figure, person.feeling);
     const group = document.createElementNS("http://www.w3.org/2000/svg", "g");
     group.setAttribute("transform", "translate(" + spots[i][0] + " " + spots[i][1] + ") scale(.34)");
@@ -308,6 +321,7 @@ function sceneWithPeople(setting, cls, people = [], when) {
     group.dataset.age = figure.dataset.age;
     group.dataset.mobility = figure.dataset.mobility;
     if (figure.dataset.feeling) group.dataset.feeling = figure.dataset.feeling;
+    if (figure.dataset.doing) group.dataset.doing = figure.dataset.doing;
     group.innerHTML = figure.innerHTML;
     group.querySelectorAll(".avatar-mouth-open").forEach(node => node.remove());
     svg.append(group);
