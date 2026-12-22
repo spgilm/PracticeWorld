@@ -14,7 +14,7 @@ jobs:
       matrix:
         include:
           - { os: windows-latest, reader: nvda, browser: chromium }
-          - { os: macos-14, reader: voiceover, browser: webkit }
+          - { os: macos-15, reader: voiceover, browser: webkit }
     name: ${{ matrix.reader }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 25
@@ -27,7 +27,7 @@ jobs:
       - run: npm install --no-save --package-lock=false @guidepup/guidepup@0.41.1 @guidepup/setup@0.30.0 playwright@1.51.1
       - run: npx playwright install ${{ matrix.browser }}
       - name: Let the screen reader be driven
-        run: npx @guidepup/setup --ci
+        run: npx @guidepup/setup setup --ci
       - name: Listen to five paths
         shell: bash
         run: |
