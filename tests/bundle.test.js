@@ -57,3 +57,10 @@ test("the live check accepts a newer commit that holds the one it was asked abou
   assert.equal(movedOn("a","old",git),false);
   assert.equal(movedOn("a","a",git),false); assert.equal(movedOn("a",null,git),false);
 });
+test("the live check never holds up the deploy it is waiting for, and still fails when a checked commit stays off the site",()=>{
+  const { plan, PATIENCE }=require("../scripts/live-plan.js"), now=Date.parse("2026-12-22T22:00:00Z"), run={sha:"a".repeat(40),finished:"2026-12-22T21:50:00Z"}, old={...run,finished:new Date(now-PATIENCE-1000).toISOString()};
+  assert.deepEqual(plan({event:"workflow_run",run,since:[],now}),{sha:run.sha,letGo:true}); assert.equal(plan({event:"workflow_run",run:old,since:[],now}).letGo,true);
+  assert.equal(plan({event:"schedule",run,since:[],now}).letGo,true,"Render may still be deploying"); assert.equal(plan({event:"schedule",run:old,since:["Record story narration [skip ci]"],now}).letGo,false);
+  assert.match(plan({event:"schedule",run:old,since:["Another change"],now}).why,/newer commit/); assert.match(plan({event:"schedule",run:null,since:[],now}).why,/No commit/);
+  const flow=fs.readFileSync(path.join(__dirname,"../.github/workflows/live-site.yml"),"utf8"); assert.match(flow,/head_sha == github\.sha/); assert.match(flow,/timeout-minutes: 6\b/); assert.match(flow,/LIVE_WAIT_MS: .*'40000'/);
+});

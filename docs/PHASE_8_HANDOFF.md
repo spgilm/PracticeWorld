@@ -21,7 +21,9 @@ This checkpoint covers the transfer from Claude through the Phase 8 Codex passes
 
 **After story text changes:** run the Story voices workflow with "Save the recordings" (about 20 minutes). New lines use the device's voice until then, and `tests/story-voice.test.js` fails once more than a tenth are missing. It last ran on December 22 (`e111c81`), after all the branches were written.
 
-**Check first:** the newest commit's checks. `dad8a82` passed all eight, and `4e10311` was checked on the live site.
+**Check first:** the newest commit's checks, then whether it is live. `eba3d54` passed all eight ([run 51183118025](https://github.com/spgilm/PracticeWorld/actions/runs/51183118025)).
+
+**A green commit that doesn't go live.** Render deploys when every job on a commit has finished well. The Live site workflow put its own job on that commit and waited for the deploy, so the two waited for each other. `4e10311`, `dad8a82` and `eba3d54` got stuck this way on December 22, and `eba3d54` was deployed with the Render plugin after its checks passed. The workflow now lets go after about 40 seconds and checks again every three hours (`scripts/live-plan.js`). Two things to know: a job started by hand (voices, pictures) also holds the deploy until it ends, and the `[skip ci]` commits `73280b1` and `e111c81` did not start a deploy of their own.
 
 ## Before that · December 22, 2026, noon (Claude to ChatGPT)
 

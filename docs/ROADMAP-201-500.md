@@ -23,7 +23,7 @@ Planned December 22, 2026, after Sean requested realistic decision trees and a r
 
 [Wave 4, being understood](roadmap/wave-04-being-understood.md): seven stories about saying it again, showing it, taking time and ending a talk.
 
-**What a check mark means.** 32 items are checked. Each is built, passed all eight jobs in [run 51176151728](https://github.com/spgilm/PracticeWorld/actions/runs/51176151728), and is live at `4e10311`. Claude opened the main screens on the live site. Nobody has confirmed them on a real phone or with a screen reader yet. An item with only part of its acceptance built stays unchecked, and its wave page says what is missing.
+**What a check mark means.** 32 items are checked. Each is built, passed all eight jobs in [run 51183118025](https://github.com/spgilm/PracticeWorld/actions/runs/51183118025), and is live at `eba3d54`. Claude opened the main screens on the live site. Nobody has confirmed them on a real phone or with a screen reader yet. An item with only part of its acceptance built stays unchecked, and its wave page says what is missing.
 
 ## Backlog
 

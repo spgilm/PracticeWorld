@@ -102,6 +102,7 @@ The earlier inventory below groups modules by ownership. Domain and UI contracts
 - [index.html](../index.html): shell and explicit script load order.
 - [styles/](../styles/): nine style files by subject, applied in the order of their numbers. `scripts/styles.js` joins them into one `style.css` for visitors.
 - [scripts/build.js](../scripts/build.js): deterministic static copy and hash manifest.
+- [scripts/live-plan.js](../scripts/live-plan.js): which commit the live site should be on, for the Live site workflow.
 - [scripts/observe-deployment.js](../scripts/observe-deployment.js): read-only public asset check.
 - [scripts/smoke.js](../scripts/smoke.js): reachability check.
 - [scripts/generate-dialogue.js](../scripts/generate-dialogue.js): the older generator; it decided which character lines to record. The recordings now come from the "Character voices" workflow.

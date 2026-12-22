@@ -2,7 +2,9 @@
 /**
  * Confirms that the live site is serving this commit. Read-only: no deployment, sign-in or participant data.
  *  1. Waits until src/build-info.js on the site names the expected commit. Render deploys after the checks pass.
+ *     With LIVE_LET_GO it says "not yet" and ends well, because Render may be waiting for this very job (live-site.yml).
  *  2. Compares the site's manifest.json with the one built here. It holds a hash for every published file.
+ *     With LIVE_LIGHT it stops there, so the regular check costs almost no bandwidth.
  *  3. Downloads the files the app starts with and checks their hashes, and asks for a spread of others by name only.
  * It used to download every file on every push, about 24 MB of the 5 GB the free plan allows in a month.
  */
@@ -10,8 +12,10 @@ const fs = require("node:fs");
 const crypto = require("node:crypto");
 const { execFileSync } = require("node:child_process");
 const base = process.env.LIVE_URL || "https://practiceworld.onrender.com/";
-const WAIT_MS = Number(process.env.LIVE_WAIT_MS || 15 * 60 * 1000),
-  EVERY_MS = 15000;
+const WAIT_MS = Number(process.env.LIVE_WAIT_MS ?? 40000),
+  EVERY_MS = 10000,
+  LET_GO = process.env.LIVE_LET_GO === "true",
+  LIGHT = process.env.LIVE_LIGHT === "true";
 
 const get = (file, options = {}) => fetch(new URL(file, base), { signal: AbortSignal.timeout(20000), cache: "no-store", ...options });
 const hash = bytes => crypto.createHash("sha256").update(bytes).digest("hex");
@@ -60,18 +64,31 @@ async function main() {
     wanted = process.env.RENDER_GIT_COMMIT || "";
   const until = Date.now() + WAIT_MS;
   let live = await liveCommit();
+  const newer = () => {
+    if (!movedOn(wanted, live)) return false;
+    console.log("The live site is already on a newer commit, " + live + ". It holds everything in " + wanted + ".");
+    return true;
+  };
+  if (newer()) return;
   while (wanted && live !== wanted && Date.now() < until) {
-    if (movedOn(wanted, live)) {
-      console.log("The live site is already on a newer commit, " + live + ". It holds everything in " + wanted + ".");
-      return;
-    }
     await sleep(EVERY_MS);
     live = await liveCommit();
+    if (newer()) return;
+  }
+  if (wanted && live !== wanted && LET_GO) {
+    console.log(
+      "::warning::Not confirmed yet. The site is on " +
+        (live || "an unknown commit") +
+        ". This job ends now so Render can deploy " +
+        wanted +
+        "."
+    );
+    return;
   }
   if (wanted && live !== wanted)
     throw new Error("The site is on " + (live || "an unknown commit") + ", not " + wanted + ". Check the deploy in Render.");
   const wrong = differences(manifest, await (await get("manifest.json")).json());
-  const { full, named } = choose(manifest),
+  const { full, named } = LIGHT ? { full: [], named: [] } : choose(manifest),
     expected = new Map(manifest.map(f => [f.path, f.sha256]));
   for (const file of full) {
     const r = await get(file);

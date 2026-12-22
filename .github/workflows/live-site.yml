@@ -1,30 +1,52 @@
 name: Live site
-# Runs after the checks pass on main. Render deploys at that point, so this waits for the new version and confirms it.
+# Confirms that the live site is serving the newest checked version.
+#
+# Render deploys a commit when every job on it has finished well, and this workflow's job is one of them. So it must never
+# wait for the deploy while it is attached to that commit: the two would wait for each other, and nothing would go live.
+# That happened three times on December 22, 2026. Now it works in two parts:
+#  1. After the checks pass, it looks for about 40 seconds. If the new version isn't there yet, it says so and ends well,
+#     which lets Render deploy.
+#  2. Every three hours, and by hand, it checks again. If a checked commit still isn't live after 30 minutes, it fails.
 on:
   workflow_run:
     workflows: [PracticeWorld checks]
     types: [completed]
     branches: [main]
+  schedule:
+    - cron: '23 */3 * * *'
   workflow_dispatch:
 permissions:
   contents: read
+  actions: read
 concurrency:
-  group: live-site
-  cancel-in-progress: true
+  group: live-site-${{ github.event_name }}
+  cancel-in-progress: false
 jobs:
   live:
-    if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push')
+    # A run for an older commit would attach its job to the newest one, so only the newest commit counts.
+    if: github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push' && github.event.workflow_run.head_sha == github.sha)
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
-    env:
-      SHA: ${{ github.event.workflow_run.head_sha || github.sha }}
+    timeout-minutes: 6
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
-          ref: ${{ env.SHA }}
           fetch-depth: 0
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+      - id: plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/live-plan.js
+      - if: steps.plan.outputs.sha
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: '22'
-      - run: RENDER_GIT_COMMIT=$SHA node scripts/build.js
-      - run: RENDER_GIT_COMMIT=$SHA node scripts/observe-deployment.js
+      - if: steps.plan.outputs.sha
+        env:
+          RENDER_GIT_COMMIT: ${{ steps.plan.outputs.sha }}
+          LIVE_WAIT_MS: ${{ github.event_name == 'workflow_run' && '40000' || '0' }}
+          LIVE_LET_GO: ${{ steps.plan.outputs.let_go }}
+          LIVE_LIGHT: ${{ github.event_name == 'schedule' }}
+        run: |
+          cp scripts/observe-deployment.js "$RUNNER_TEMP/observe.js"
+          git checkout -q "$RENDER_GIT_COMMIT"
+          node scripts/build.js
+          node "$RUNNER_TEMP/observe.js"
