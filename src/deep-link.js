@@ -44,6 +44,7 @@ function deepLinkKnown(){
 /** Opens the screen a #go= link names. Returns true when it handled the link. */
 function openDeepLink(){
   if(/^#setup=/.test(location.hash) && typeof openSharedSetup==="function"){ openSharedSetup(location.hash); return true; }
+  if(/^#story=/.test(location.hash)){ openSharedStory(location.hash); return true; }
   // Course and assignment links are checked against the academy, so load it first.
   if(/^#(?:academy=|go=course:)/i.test(location.hash) && typeof staffAcademy==="undefined"){
     practiceLoader.busy(practiceLoader.loadGroup("academy"),"Opening the Staff academy…").then(openDeepLink,()=>announce("The Staff academy could not load. Check your internet and try again."));
@@ -72,4 +73,4 @@ function openDeepLink(){
   else if(kind==="course") openStaffAcademy(id);
   return true;
 }
-if(typeof window!=="undefined") window.addEventListener("hashchange",()=>{ if(/^#(?:go|academy)=/.test(location.hash)) openDeepLink(); });
+if(typeof window!=="undefined") window.addEventListener("hashchange",()=>{ if(/^#(?:go|academy|story)=/.test(location.hash)) openDeepLink(); });

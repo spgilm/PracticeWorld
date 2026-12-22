@@ -10,7 +10,8 @@ const practiceLoader=(()=>{
   qr:["src/qrcode-vendor.js"],
   // Big features. The first load holds only their doors (src/doors.js); the rest arrives when a door opens (item 194).
   search:["src/search-index.js","src/search-list.js","src/ui-search.js"],
-  player:["src/story-voice.js","src/story-levels.js","src/say-it.js","src/ui-story-player.js"],
+  storyMaker:["src/link-code.js","src/story-maker.js","src/ui-story-maker.js"],
+  player:["src/story-voice.js","src/story-levels.js","src/say-it.js","src/acting.js","src/ui-story-player.js"],
   resume:["src/resume.js","src/job-application.js"],
   stories:["src/story-deep.js","src/job-community.js","src/ui-job-community.js"],
   conversations:["src/convo.js"],
@@ -41,7 +42,7 @@ const practiceLoader=(()=>{
  };
  /** Groups whose code uses another group's data. Those load first. */
  const needs={
-  stories:["resume","player"], chapters:["player"], lessons:["conversations"], talk:["conversations"], mainStreet:["stories","chapters"],
+  stories:["resume","player"], chapters:["player"], storyMaker:["player"], lessons:["conversations"], talk:["conversations"], mainStreet:["stories","chapters"],
   living:["talk","tools","games"], supporter:["stories","chapters"], work:["stories","resume","supporter"],
   travel:["stories"], demo:["tools","interview","practice"]
  };

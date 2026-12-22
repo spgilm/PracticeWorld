@@ -3252,3 +3252,28 @@ dialog.shared-aac.talk-board{max-width:820px}
 .story-path ol{display:grid;gap:12px;padding-left:1.4rem}
 .story-path .path-line{margin:.15rem 0}
 .story-path summary{min-height:44px;padding:10px 0;font-weight:700;cursor:pointer}
+
+/* Someone in a story opens their mouth while their words are read aloud. */
+.scene-person .avatar-mouth-open{opacity:0}
+.scene-person[data-speaking] .avatar-mouth-open{opacity:1;animation:avatar-talk .24s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
+.scene-person[data-speaking] .avatar-mouth-closed{opacity:0}
+body.no-play-motion .scene-person .avatar-mouth-open{animation:none}
+@media(prefers-reduced-motion:reduce){.scene-person .avatar-mouth-open{animation:none!important}}
+
+/* Make a story */
+.maker-templates{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,13rem),1fr));gap:12px;margin:10px 0}
+.pw-workspace .maker-template{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:.25rem;margin:0;padding:12px;text-align:center}
+.maker-template span{font-weight:500;color:#3f546b}
+.maker-template svg{width:100%;height:auto;aspect-ratio:2;border-radius:10px}
+.maker-row{display:grid;grid-template-columns:96px minmax(0,1fr);gap:8px 14px;align-items:center;padding:12px;margin:10px 0;border:2px solid #cddae6;border-radius:16px;background:#fff}
+.maker-row>svg{width:96px;height:auto;aspect-ratio:4/3;border-radius:10px}
+.maker-row>.day-actions{grid-column:1/-1;margin:0}
+.maker-part{margin:14px 0;padding:14px;border:2px solid #9bafd0;border-radius:16px}
+.maker-part legend{font-weight:800;padding-inline:8px}
+.maker-choice{margin:12px 0;padding:12px;border-radius:12px;background:#f2f7fc}
+.story-maker :is(input:not([type=checkbox]),textarea,select){width:100%;min-height:48px}
+.maker-cast{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,11rem),1fr));gap:8px;border:0;padding:0;margin:12px 0}
+.maker-qr svg{width:min(100%,260px);height:auto;margin:12px auto;display:block;background:#fff}
+.maker-undo{display:block;margin:0 auto 12px}
+.maker-print{break-inside:avoid;margin:0 0 18px}
+.maker-print svg{width:3.2in;height:auto}

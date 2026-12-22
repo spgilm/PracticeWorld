@@ -17,12 +17,16 @@ const storyEndings={
  */
 function storyPlayer(page,story,opts={}) {
   const E=practiceEngine, turn=storyEndings.of(story.id).length;
-  const people=mood=>(story.cast||[]).map(name=>mood?.[name]?{name,feeling:mood[name]}:name);
+  /** Faces and hands follow the words. A mood written in the story wins over what the words suggest. */
+  function people(state,shown){
+    const seen=acting.read([state.history.at(-1)?.feedback,shown].filter(Boolean).join(" "),story.cast||[]);
+    return (story.cast||[]).map(name=>{ const feeling=state.mood?.[name]||seen[name]?.feeling, doing=seen[name]?.doing; return feeling||doing?{name,...(feeling?{feeling}:{}),...(doing?{doing}:{})}:name; });
+  }
   function play(path,{surprised}={}) {
     stopSpeech();
     const state=path.at(-1), view=E.look(story,state), last=state.history.at(-1), level=storyHelp.get();
     const heading=el("h3",story.title+(view.end?" · Outcome":" · Choice "+path.length)); heading.tabIndex=-1;
-    page.replaceChildren(heading,sceneWithPeople(story.setting,"role-scene",people(state.mood)));
+    page.replaceChildren(heading,sceneWithPeople(story.setting,"role-scene",people(state,view.text)));
     if(opts.photo&&path.length===1){ const photo=photoPack.figure(story.setting); if(photo) page.append(photo); }
     if(story.card) page.append(el("p",story.card,"practice-card"));
     const remembered=opts.recall?.(story.nodes[state.node],path);
@@ -115,7 +119,8 @@ function storyPlayer(page,story,opts={}) {
       steps.append(line);
     });
     const more=el("details"); more.append(el("summary","See my choices"),steps);
-    box.append(h,el("p",found===all.length?"You have found all "+all.length+" ways this can end.":"This story can end in "+all.length+" ways. You have found "+found+"."));
+    box.append(h);
+    if(all.length>1) box.append(el("p",found===all.length?"You have found all "+all.length+" ways this can end.":"This story can end in "+all.length+" ways. You have found "+found+"."));
     if(other>=0) box.append(button("Try a different way",()=>play(path.slice(0,other+1)),"vs-primary"));
     box.append(more);
     return box;
@@ -131,5 +136,13 @@ function storyPlayer(page,story,opts={}) {
     box.append(row);
     return box;
   }
+  // While a line is read aloud, whoever is quoted moves their mouth.
+  const talk=event=>{
+    if(!page.isConnected){ removeEventListener("practice-speech-word",talk); removeEventListener("practice-speech-end",hush); return; }
+    const who=acting.speaker(event.detail.text,event.detail.index,story.cast||[]);
+    for(const person of page.querySelectorAll(".role-scene .scene-person")) person.toggleAttribute("data-speaking",person.dataset.character===who);
+  };
+  const hush=()=>{ for(const person of page.querySelectorAll(".role-scene [data-speaking]")) person.removeAttribute("data-speaking"); };
+  addEventListener("practice-speech-word",talk); addEventListener("practice-speech-end",hush);
   play([E.begin(story)]);
 }

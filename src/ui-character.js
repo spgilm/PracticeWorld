@@ -325,7 +325,8 @@ function sceneWithPeople(setting, cls, people = [], when, state) {
     if (figure.dataset.feeling) group.dataset.feeling = figure.dataset.feeling;
     if (figure.dataset.doing) group.dataset.doing = figure.dataset.doing;
     group.innerHTML = figure.innerHTML;
-    group.querySelectorAll(".avatar-mouth-open").forEach(node => node.remove());
+    // In a story the mouth can open while that person's words are read aloud (acting.js).
+    if (!/role-scene/.test(cls)) group.querySelectorAll(".avatar-mouth-open").forEach(node => node.remove());
     // Neighbors wear a scarf outdoors in winter. The player's own look never changes by itself.
     if (svg.dataset.season === "winter" && figure.dataset.character !== "Player") {
       const scarf = document.createElementNS("http://www.w3.org/2000/svg", "g"), colors = ["#c9503f", "#e0a434", "#4f8fd0", "#6a62a6", "#3f8f76"];

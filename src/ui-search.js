@@ -20,7 +20,7 @@ function openSetting(label){
 /** Everything search can open here: the saved list, the game and tool tiles, and the settings. */
 function searchEntries(){
   const rows=searchList.map(([type,id,title,words,scene])=>({type,id,title,words,scene}));
-  const extra={"talk-board":"aac speak communication words pictures",memory:"cards pairs",find:"look hidden",route:"road map",chores:"cleaning tidy",meds:"medicine pills",money2:"bank atm bills savings pin",time:"clock late",resume:"cv job",advocacy:"help rights speak up",stickers:"rewards badges",album:"pictures photos","ai-partner":"computer chat"};
+  const extra={"talk-board":"aac speak communication words pictures","make-story":"write own custom create",memory:"cards pairs",find:"look hidden",route:"road map",chores:"cleaning tidy",meds:"medicine pills",money2:"bank atm bills savings pin",time:"clock late",resume:"cv job",advocacy:"help rights speak up",stickers:"rewards badges",album:"pictures photos","ai-partner":"computer chat"};
   const skills=playCorner.groups.filter(g=>g.page==="skills").flatMap(g=>g.ids);
   for(const t of playCorner.tiles) rows.push({type:skills.includes(t.id)?"skill":"tile",id:t.id,title:t.label,words:(extra[t.id]||"")+(skills.includes(t.id)?" practice":" game play"),scene:"@"+t.id});
   for(const [id,title,words] of [["openInterviewStudio","Interview studio","job questions strengths"],["openMoneyPractice","Money practice","pay budget change stub"],["openTravelTraining","Travel training","bus route trip"],["openMyMeeting","My meeting","plan goals team"],["openFeelingsPractice","How do they feel?","feelings faces emotions sad angry happy"]]) rows.push({type:"tool",id,title,words,scene:"@"+id});

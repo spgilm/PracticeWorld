@@ -35,10 +35,10 @@ const characterProps=(()=>{
   };
   /** Which place suggests which thing. Places that are not listed leave hands free. */
   const suits=Object.freeze({cafe:"cup",library:"book",classroom:"book",office:"clipboard",warehouse:"box",store:"bag",checkout:"bag",kitchen:"bowl",garden:"can",bowling:"ball",gameroom:"controller",laundromat:"basket",gym:"bottle",bank:"money",restaurant:"tray",mailroom:"box",lake:"rod",golf:"putter",studio:"brush",alley:"ball"});
-  const twoHands=new Set(["box","basket","controller","book","tray","putter","camera","guitar"]);
+  const twoHands=new Set(["shrug","box","basket","controller","book","tray","putter","camera","guitar"]);
   /**
    * One arm, bent across the front or raised to wave. Drawn for the left side; the caller mirrors it.
-   * @param {string} doing "wave" or a thing in `things`.
+   * @param {string} doing A gesture, or a thing in `things`.
    */
   function arm(doing,skin,shirt,long){
     const shade="#0b1631";
@@ -46,6 +46,18 @@ const characterProps=(()=>{
       p("M-14 212Q-10 230 6 226Q20 220 18 204L8 112L-14 112Z",long?shirt:skin)+
       p("M-17 118Q-22 92 -17 74Q-13 68 -10 76L-9 92L-8 66Q-4 58 0 66L1 91L5 68Q10 61 13 70L11 95L18 84Q25 80 25 88L15 116Q8 128 -8 126Z",skin)+
       `<path d="M26 158L-10 202Q-18 222 0 228L30 196Z" fill="${shade}" opacity=".16"/>`;
+    if(doing==="point") return p("M66 134Q36 136 28 158L4 190Q-6 206 8 214Q22 218 32 206L76 174Z",shirt)+
+      p("M-4 214Q-18 208 -18 196L-62 164L-52 146L20 186Z",long?shirt:skin)+
+      p("M-60 167Q-76 164 -78 153L-106 144Q-113 136 -102 133L-74 137Q-66 134 -52 143L-46 152Z",skin)+
+      `<path d="M4 190Q-6 206 8 214Q22 218 32 206L26 186Z" fill="${shade}" opacity=".16"/>`;
+    if(doing==="shrug") return p("M64 135Q35 138 28 164L4 216Q-4 234 12 242Q26 246 38 232L76 172Z",shirt)+
+      p("M2 242Q-14 238 -16 226L-40 186L-22 172L26 218Z",long?shirt:skin)+
+      p("M-40 190Q-62 190 -70 178Q-72 169 -60 170L-46 172L-58 158Q-58 149 -48 152L-22 170Q-16 182 -26 190Z",skin)+
+      `<path d="M4 216Q-4 234 12 242Q26 246 38 232L30 206Z" fill="${shade}" opacity=".16"/>`;
+    if(doing==="think") return p("M62 135Q33 140 27 169L10 232Q6 256 28 260Q42 262 50 248L74 170Z",shirt)+
+      p("M12 252Q20 266 40 258L106 172L90 156L30 222Z",long?shirt:skin)+
+      p("M88 174Q82 150 98 138Q116 130 122 140Q124 148 112 152Q118 162 106 176Z",skin)+
+      `<path d="M10 232Q6 256 28 260Q42 262 50 248L36 226Z" fill="${shade}" opacity=".16"/><path d="M30 222L90 156" stroke="${shade}" stroke-width="3" opacity=".22"/>`;
     return p("M62 135Q33 140 27 169L6 242Q0 268 22 274L62 240L74 166Z",shirt)+
       p("M6 248Q4 278 30 276L96 256Q112 250 108 236Q102 224 88 228L42 240Z",long?shirt:skin)+
       p("M84 230Q100 220 111 229Q120 240 111 251Q99 262 87 255Z",skin)+
@@ -57,7 +69,9 @@ const characterProps=(()=>{
     const both=twoHands.has(doing), x=both?120:right?140:100;
     return `<g class="scene-prop" data-prop="${doing}" transform="translate(${x} ${both?226:228})">${seated&&doing==="putter"?things.putter.replaceAll("398","216").replace("M72 388H122V410H78Z","M72 206H122V228H78Z"):things[doing]}</g>`;
   }
-  const isWave=doing=>doing==="wave", known=doing=>isWave(doing)||Object.hasOwn(things,doing);
-  return {things,suits,twoHands,arm,held,known};
+  /** What people do with empty hands. */
+  const gestures=Object.freeze(["wave","point","shrug","think"]);
+  const known=doing=>gestures.includes(doing)||Object.hasOwn(things,doing);
+  return {things,suits,twoHands,gestures,arm,held,known};
 })();
 if(typeof module==="object"&&module.exports) module.exports=characterProps;

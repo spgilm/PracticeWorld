@@ -99,6 +99,8 @@ test("a volunteering story adds to the resume",async({page})=>{
   const d=page.locator("dialog.skills-practice");
   await d.getByRole("button",{name:"Check dates and sort by type"}).click();
   await d.getByRole("button",{name:"Put it in the expired bin"}).click();
+  await d.getByRole("button",{name:/^Say “Welcome\. I can show you around”/}).click();
+  await d.getByRole("button",{name:"Say yes",exact:true}).click();
   await d.getByRole("button",{name:"Add this volunteering to my resume"}).click();
   expect(await page.evaluate(()=>resumeKit.load().experience.map(e=>e.place))).toContain("Town food pantry");
 });

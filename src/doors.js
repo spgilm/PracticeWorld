@@ -7,6 +7,7 @@ const practiceDoors=(()=>{
   /** Group -> the functions that open something in it. tests/doors.test.js checks each one exists there. */
   const groups=Object.freeze({
     stories:["openSkillsPractice"],
+    storyMaker:["openStoryMaker","openSharedStory"],
     lessons:["openLessons"],
     games:["openMemoryGame","openFindGame","openRouteGame","openSortGame","openLemonadeStand"],
     chapters:["openChapters","openTownEvent","openVetVisit","openPhotoAlbum"],
@@ -55,7 +56,7 @@ if(typeof window!=="undefined"){
   const tiles=[
     ["memory","Memory match","adjust","lilac",()=>openMemoryGame()],["find","Find it","help","sky",()=>openFindGame()],["route","Bus route puzzle","bus","mint",()=>openRouteGame()],
     ["sort","Sort it","box","sun",()=>openSortGame()],["lemonade","Lemonade stand","water","rose",()=>openLemonadeStand()],
-    ["chapters","Story chapters","book","sky",()=>openChapters()],["event","This week's town event","town","rose",()=>openTownEvent()],["album","Photo album","heart","mint",()=>openPhotoAlbum()],
+    ["chapters","Story chapters","book","sky",()=>openChapters()],["event","This week's town event","town","rose",()=>openTownEvent()],["album","Photo album","heart","mint",()=>openPhotoAlbum()],["make-story","Make a story","pen","lilac",()=>openStoryMaker()],
     ["main-street","Main Street","town","sun",()=>openMainStreet()],
     ["conversations","Conversations","talk","sky",()=>openConversation()],["phone","Phone calls","help","mint",()=>openPhoneCalls()],["video","Video calls","sound","lilac",()=>openVideoCall()],
     ["texting","Texting","note","sun",()=>openTexting()],["social","TownSquare (pretend social app)","town","rose",()=>openSocialSim()],["tone","Tone of voice","sound","sky",()=>openToneGame()],
