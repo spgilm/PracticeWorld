@@ -76,7 +76,9 @@ function auditGraph(graph, overrides = {}) {
   const range = visit(initial, 0);
   if (range.max > limit.depth) throw Error("Scenario depth budget exceeded: " + graph.id);
   const missing = {
-    nodes: Object.keys(graph.nodes).filter(id => !nodes.has(id)).sort(),
+    nodes: Object.keys(graph.nodes)
+      .filter(id => !nodes.has(id))
+      .sort(),
     edges: sorted(allEdges).filter(id => !edges.has(id)),
     variants: sorted(allVariants).filter(id => !variants.has(id)),
     responses: sorted(allResponses).filter(id => !responses.has(id))

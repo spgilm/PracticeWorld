@@ -97,7 +97,13 @@ function sources() {
   add("pet-care", [require("../src/pet-care.js").vetVisit], "ui-chapters", "graph", ["ui-story-player"]);
   add("data", require("../src/data.js").scenarios, "ui-legacy");
   add("workplace", [require("../src/workplace.js").partner], "ui-legacy");
-  add("staff-academy", require("../src/staff-academy.js").courses.map(c => c.scenario), "ui-staff-academy", "graph", ["i18n", "staff-courses-more"]);
+  add(
+    "staff-academy",
+    require("../src/staff-academy.js").courses.map(c => c.scenario),
+    "ui-staff-academy",
+    "graph",
+    ["i18n", "staff-courses-more"]
+  );
   add(
     "staff-talks",
     require("../src/staff-talks.js").talks.map(talk => ({ ...talk, id: "talk-" + talk.id })),

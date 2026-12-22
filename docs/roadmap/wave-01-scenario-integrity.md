@@ -29,6 +29,10 @@ For each future graph revision:
 - [ ] Never collect real personal, health, employment, banking, contact or communication information. No new telemetry, remote dependencies or cost. Do not connect private content to authored speech.
 - [ ] CI inventory, unit, accessibility and browser jobs green; deployed revision and live verification separately confirmed. Log exceptions with the affected IDs and an owner decision.
 
+## First-run evidence
+
+At revision `2d94ce50`, [CI run 51156707247](https://github.com/spgilm/PracticeWorld/actions/runs/51156707247) passed all 2,532 unit tests (zero failures/skips), ran the deterministic build, and generated the scenario-coverage artifact. The ledger found 424 original sources, 424 follow-ups, ten pilots, 3,395 original decision states, 6,784 follow-up states and no unreachable legacy conditions. The tidy job flagged two formatting differences; these are corrected in the next commit. The full corrected CI and live deployment must still be checked.
+
 ## Next work
 
 Review the ledger for unreachable legacy conditionals (do not relax the check), compare and refine the ten pilots, then extend the same individualized depth to the remaining sources. Features 217–230 remain planned except for pilot-level contributions. Native speaker, actual Android speech and manual screen-reader review remain separate tasks.
