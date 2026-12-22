@@ -6,25 +6,28 @@
  * player switching never copy it. The publishable key is safe to ship: row-level security limits
  * every row to its owner (see supabase/migrations).
  */
-const accountKit=(()=>{
+const accountKit = (() => {
   "use strict";
-  const CONFIG=Object.freeze({
-    url:"https://ktxrgsszizdzkijzmxuy.supabase.co",
-    key:"sb_publishable_6lJ8wZDrfOiCogga3_VkjQ_QPbxHk06",
-    lib:"https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js",
-    integrity:"sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p",
-    storageKey:"pw-account-session"
+  const CONFIG = Object.freeze({
+    url: "https://ktxrgsszizdzkijzmxuy.supabase.co",
+    key: "sb_publishable_6lJ8wZDrfOiCogga3_VkjQ_QPbxHk06",
+    lib: "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js",
+    integrity: "sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p",
+    storageKey: "pw-account-session"
   });
-  const EMAIL=/^[^\s@]{1,64}@[^\s@]{1,190}\.[^\s@]{2,24}$/;
+  const EMAIL = /^[^\s@]{1,64}@[^\s@]{1,190}\.[^\s@]{2,24}$/;
 
   /** Friendly words for errors from Auth. Never shows raw server text. */
-  function friendly(error){
-    const m=String(error?.message||error||"").toLowerCase();
-    if(/anonymous sign-ins are disabled|anonymous.*disabled/.test(m)) return "Guest sign-in isn't turned on yet. You can use an email link instead, or keep using PracticeWorld without an account.";
-    if(/provider is not enabled|unsupported provider/.test(m)) return "Google sign-in isn't set up yet. You can use an email link instead.";
-    if(/rate limit|too many|seconds/.test(m)) return "Too many sign-in emails were sent. Wait a few minutes and try again.";
-    if(/failed to fetch|network|offline|load failed/.test(m)) return "You're offline. PracticeWorld still works on this device. Try again when you're back online.";
-    if(/invalid.*email|email.*invalid/.test(m)) return "Check the email address and try again.";
+  function friendly(error) {
+    const m = String(error?.message || error || "").toLowerCase();
+    if (/anonymous sign-ins are disabled|anonymous.*disabled/.test(m))
+      return "Guest sign-in isn't turned on yet. You can use an email link instead, or keep using PracticeWorld without an account.";
+    if (/provider is not enabled|unsupported provider/.test(m))
+      return "Google sign-in isn't set up yet. You can use an email link instead.";
+    if (/rate limit|too many|seconds/.test(m)) return "Too many sign-in emails were sent. Wait a few minutes and try again.";
+    if (/failed to fetch|network|offline|load failed/.test(m))
+      return "You're offline. PracticeWorld still works on this device. Try again when you're back online.";
+    if (/invalid.*email|email.*invalid/.test(m)) return "Check the email address and try again.";
     return "Something went wrong with the account. PracticeWorld still works on this device.";
   }
 
@@ -32,106 +35,223 @@ const accountKit=(()=>{
    * Make an account controller. Everything it touches is passed in, so tests can mock it.
    * @param {{storage:Storage,online:()=>boolean,loadLibrary:()=>Promise<{createClient:Function}>,redirect:()=>string,hasAuthReturn?:()=>boolean,demo?:()=>boolean}} deps
    */
-  function create(deps){
-    let client=null, loading=null, user=null, status="signed-out", message="";
-    const listeners=new Set();
-    const set=(next,msg="")=>{ status=next; message=msg; for(const f of listeners) try { f(snapshot()); } catch {} };
-    const snapshot=()=>({status,message,user:user?{id:user.id,guest:!!user.is_anonymous,email:user.email||""}:null,loaded:!!client});
-    const hasSaved=()=>{ try { return !!deps.storage.getItem(CONFIG.storageKey); } catch { return false; } };
+  function create(deps) {
+    let client = null,
+      loading = null,
+      user = null,
+      status = "signed-out",
+      message = "";
+    const listeners = new Set();
+    const set = (next, msg = "") => {
+      status = next;
+      message = msg;
+      for (const f of listeners)
+        try {
+          f(snapshot());
+        } catch {}
+    };
+    const snapshot = () => ({
+      status,
+      message,
+      user: user ? { id: user.id, guest: !!user.is_anonymous, email: user.email || "" } : null,
+      loaded: !!client
+    });
+    const hasSaved = () => {
+      try {
+        return !!deps.storage.getItem(CONFIG.storageKey);
+      } catch {
+        return false;
+      }
+    };
 
-    async function ensure(){
-      if(client) return client;
-      if(deps.demo?.()) throw new Error("demo");
-      if(!deps.online()) throw new Error("offline");
-      loading ||= deps.loadLibrary().then(lib=>{
-        client=lib.createClient(CONFIG.url,CONFIG.key,{auth:{storageKey:CONFIG.storageKey,storage:deps.storage,persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:"pkce"}});
-        client.auth.onAuthStateChange((event,session)=>{ user=session?.user||null; set(user?"signed-in":"signed-out"); });
-        return client;
-      }).catch(e=>{ loading=null; throw e; });
+    async function ensure() {
+      if (client) return client;
+      if (deps.demo?.()) throw new Error("demo");
+      if (!deps.online()) throw new Error("offline");
+      loading ||= deps
+        .loadLibrary()
+        .then(lib => {
+          client = lib.createClient(CONFIG.url, CONFIG.key, {
+            auth: {
+              storageKey: CONFIG.storageKey,
+              storage: deps.storage,
+              persistSession: true,
+              autoRefreshToken: true,
+              detectSessionInUrl: true,
+              flowType: "pkce"
+            }
+          });
+          client.auth.onAuthStateChange((event, session) => {
+            user = session?.user || null;
+            set(user ? "signed-in" : "signed-out");
+          });
+          return client;
+        })
+        .catch(e => {
+          loading = null;
+          throw e;
+        });
       return loading;
     }
-    async function guard(run){
-      if(deps.demo?.()){ set(status,"Accounts are off in demo mode. Leave the demo to use your own account."); return snapshot(); }
-      if(!deps.online()){ set(status==="signed-in"?"signed-in":"offline",friendly("offline")); return snapshot(); }
-      try { const c=await ensure(); const {error}=(await run(c))||{}; if(error) set(user?"signed-in":"signed-out",friendly(error)); }
-      catch(e){ set(user?"signed-in":(deps.online()?"error":"offline"),friendly(e)); }
+    async function guard(run) {
+      if (deps.demo?.()) {
+        set(status, "Accounts are off in demo mode. Leave the demo to use your own account.");
+        return snapshot();
+      }
+      if (!deps.online()) {
+        set(status === "signed-in" ? "signed-in" : "offline", friendly("offline"));
+        return snapshot();
+      }
+      try {
+        const c = await ensure();
+        const { error } = (await run(c)) || {};
+        if (error) set(user ? "signed-in" : "signed-out", friendly(error));
+      } catch (e) {
+        set(user ? "signed-in" : deps.online() ? "error" : "offline", friendly(e));
+      }
       return snapshot();
     }
     /** Called at startup: only loads the library when a sign-in is saved here or a sign-in link just returned. */
-    async function restore(){
-      if(!hasSaved()&&!deps.hasAuthReturn?.()) return snapshot();
-      return guard(async c=>{ const {data,error}=await c.auth.getSession(); user=data?.session?.user||null; set(user?"signed-in":"signed-out"); return {error}; });
+    async function restore() {
+      if (!hasSaved() && !deps.hasAuthReturn?.()) return snapshot();
+      return guard(async c => {
+        const { data, error } = await c.auth.getSession();
+        user = data?.session?.user || null;
+        set(user ? "signed-in" : "signed-out");
+        return { error };
+      });
     }
     /** Make sure this user has a profile row (no name needed). */
-    const ensureProfile=c=>user?c.from("profiles").upsert({id:user.id},{onConflict:"id",ignoreDuplicates:true}):null;
-    async function dropPhotos(c){
-      const store=c.storage.from("pw-photos");
-      for(let n=1;n<=8;n++){
-        const folder=user.id+"/p"+n, {data,error}=await store.list(folder,{limit:1000});
-        if(error) throw error;
-        if(data?.length){ const r=await store.remove(data.map(f=>folder+"/"+f.name)); if(r.error) throw r.error; }
+    const ensureProfile = c => (user ? c.from("profiles").upsert({ id: user.id }, { onConflict: "id", ignoreDuplicates: true }) : null);
+    async function dropPhotos(c) {
+      const store = c.storage.from("pw-photos");
+      for (let n = 1; n <= 8; n++) {
+        const folder = user.id + "/p" + n,
+          { data, error } = await store.list(folder, { limit: 1000 });
+        if (error) throw error;
+        if (data?.length) {
+          const r = await store.remove(data.map(f => folder + "/" + f.name));
+          if (r.error) throw r.error;
+        }
       }
     }
-    const api={
-      CONFIG,friendly,snapshot,hasSaved,restore,
-      onChange:f=>{ listeners.add(f); return ()=>listeners.delete(f); },
+    const api = {
+      CONFIG,
+      friendly,
+      snapshot,
+      hasSaved,
+      restore,
+      onChange: f => {
+        listeners.add(f);
+        return () => listeners.delete(f);
+      },
       /** The loaded client, or null. Sync uses it only when someone is signed in. */
-      client:()=>user?client:null,
-      guest:()=>guard(async c=>{ const {data,error}=await c.auth.signInAnonymously(); if(!error){ user=data.user; set("signed-in"); await ensureProfile(c); } return {error}; }),
-      email:address=>{
-        const value=String(address||"").trim();
-        if(!EMAIL.test(value)){ set(status,"Check the email address and try again."); return Promise.resolve(snapshot()); }
-        return guard(async c=>{ const {error}=await c.auth.signInWithOtp({email:value,options:{emailRedirectTo:deps.redirect()}}); if(!error) set(status,"Check your email for a sign-in link. It works in this browser."); return {error}; });
+      client: () => (user ? client : null),
+      guest: () =>
+        guard(async c => {
+          const { data, error } = await c.auth.signInAnonymously();
+          if (!error) {
+            user = data.user;
+            set("signed-in");
+            await ensureProfile(c);
+          }
+          return { error };
+        }),
+      email: address => {
+        const value = String(address || "").trim();
+        if (!EMAIL.test(value)) {
+          set(status, "Check the email address and try again.");
+          return Promise.resolve(snapshot());
+        }
+        return guard(async c => {
+          const { error } = await c.auth.signInWithOtp({ email: value, options: { emailRedirectTo: deps.redirect() } });
+          if (!error) set(status, "Check your email for a sign-in link. It works in this browser.");
+          return { error };
+        });
       },
-      google:()=>guard(c=>c.auth.signInWithOAuth({provider:"google",options:{redirectTo:deps.redirect()}})),
+      google: () => guard(c => c.auth.signInWithOAuth({ provider: "google", options: { redirectTo: deps.redirect() } })),
       /** A guest keeps their account by adding an email. */
-      keepWithEmail:address=>{
-        const value=String(address||"").trim();
-        if(!EMAIL.test(value)){ set(status,"Check the email address and try again."); return Promise.resolve(snapshot()); }
-        return guard(async c=>{ const {error}=await c.auth.updateUser({email:value}); if(!error) set("signed-in","Check your email to confirm. Then this account is yours to keep."); return {error}; });
+      keepWithEmail: address => {
+        const value = String(address || "").trim();
+        if (!EMAIL.test(value)) {
+          set(status, "Check the email address and try again.");
+          return Promise.resolve(snapshot());
+        }
+        return guard(async c => {
+          const { error } = await c.auth.updateUser({ email: value });
+          if (!error) set("signed-in", "Check your email to confirm. Then this account is yours to keep.");
+          return { error };
+        });
       },
-      signOut:()=>guard(async c=>{ const {error}=await c.auth.signOut(); if(!error){ user=null; set("signed-out","You're signed out. Everything on this device is still here."); } return {error}; }),
+      signOut: () =>
+        guard(async c => {
+          const { error } = await c.auth.signOut();
+          if (!error) {
+            user = null;
+            set("signed-out", "You're signed out. Everything on this device is still here.");
+          }
+          return { error };
+        }),
       /** Deletes every saved photo copy. Storage files don't go with the account by themselves, so this comes first. */
-      removePhotos:()=>user&&client?.storage?dropPhotos(client):Promise.resolve(),
+      removePhotos: () => (user && client?.storage ? dropPhotos(client) : Promise.resolve()),
       /** Deletes the account and its cloud copy. Things on this device stay. */
-      deleteAccount:()=>guard(async c=>{
-        if(c.storage) await dropPhotos(c);
-        const {error}=await c.rpc("pw_delete_my_account");
-        if(error) return {error};
-        await c.auth.signOut({scope:"local"});
-        user=null; set("signed-out","Your account and its cloud copy are deleted. Everything on this device is still here.");
-        return {};
-      }),
-      ensureProfile:()=>client&&user?ensureProfile(client):null
+      deleteAccount: () =>
+        guard(async c => {
+          if (c.storage) await dropPhotos(c);
+          const { error } = await c.rpc("pw_delete_my_account");
+          if (error) return { error };
+          await c.auth.signOut({ scope: "local" });
+          user = null;
+          set("signed-out", "Your account and its cloud copy are deleted. Everything on this device is still here.");
+          return {};
+        }),
+      ensureProfile: () => (client && user ? ensureProfile(client) : null)
     };
     return api;
   }
 
   /** Load the pinned library with a script tag and an integrity check. */
-  function loadLibrary(doc=globalThis.document){
-    if(globalThis.supabase?.createClient) return Promise.resolve(globalThis.supabase);
-    return new Promise((resolve,reject)=>{
-      const s=doc.createElement("script");
-      s.src=CONFIG.lib; s.integrity=CONFIG.integrity; s.crossOrigin="anonymous"; s.referrerPolicy="no-referrer";
-      s.onload=()=>globalThis.supabase?.createClient?resolve(globalThis.supabase):reject(new Error("network"));
-      s.onerror=()=>{ s.remove(); reject(new Error("network")); };
+  function loadLibrary(doc = globalThis.document) {
+    if (globalThis.supabase?.createClient) return Promise.resolve(globalThis.supabase);
+    return new Promise((resolve, reject) => {
+      const s = doc.createElement("script");
+      s.src = CONFIG.lib;
+      s.integrity = CONFIG.integrity;
+      s.crossOrigin = "anonymous";
+      s.referrerPolicy = "no-referrer";
+      s.onload = () => (globalThis.supabase?.createClient ? resolve(globalThis.supabase) : reject(new Error("network")));
+      s.onerror = () => {
+        s.remove();
+        reject(new Error("network"));
+      };
       doc.head.append(s);
     });
   }
   /** True when the page was opened from a sign-in link (PKCE ?code= or an error back from Auth). */
-  const authReturn=(loc=globalThis.location)=>/[?&]code=[\w-]{10,}/.test(loc?.search||"")||/error_description=/.test((loc?.search||"")+(loc?.hash||""));
+  const authReturn = (loc = globalThis.location) =>
+    /[?&]code=[\w-]{10,}/.test(loc?.search || "") || /error_description=/.test((loc?.search || "") + (loc?.hash || ""));
 
-  return {CONFIG,EMAIL,friendly,create,loadLibrary,authReturn};
+  return { CONFIG, EMAIL, friendly, create, loadLibrary, authReturn };
 })();
-if(typeof module==="object"&&module.exports) module.exports=accountKit; else globalThis.accountKit=accountKit;
+if (typeof module === "object" && module.exports) module.exports = accountKit;
+else globalThis.accountKit = accountKit;
 
 /** The page's one account controller. */
-const practiceAccount=typeof window==="undefined"?null:accountKit.create({
-  storage:localStorage,
-  online:()=>navigator.onLine!==false,
-  loadLibrary:()=>accountKit.loadLibrary(),
-  redirect:()=>location.origin+location.pathname,
-  hasAuthReturn:()=>accountKit.authReturn(),
-  demo:()=>{ try { return !!localStorage.getItem("practiceworld.demo.v1"); } catch { return false; } }
-});
-if(typeof window!=="undefined") globalThis.practiceAccount=practiceAccount;
+const practiceAccount =
+  typeof window === "undefined"
+    ? null
+    : accountKit.create({
+        storage: localStorage,
+        online: () => navigator.onLine !== false,
+        loadLibrary: () => accountKit.loadLibrary(),
+        redirect: () => location.origin + location.pathname,
+        hasAuthReturn: () => accountKit.authReturn(),
+        demo: () => {
+          try {
+            return !!localStorage.getItem("practiceworld.demo.v1");
+          } catch {
+            return false;
+          }
+        }
+      });
+if (typeof window !== "undefined") globalThis.practiceAccount = practiceAccount;

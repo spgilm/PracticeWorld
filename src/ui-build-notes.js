@@ -1,63 +1,118 @@
 /** ui-build-notes.js — The "How it's built" switch: adds small labeled notes beside screens, each
  * linking to its source and tests on GitHub. Off by default; remembered in this browser. */
-const buildNotesView=(()=>{
-  const KEY="practiceworld.build-notes.v1";
-  let on=false, stats={}, observer=null, queued=false, swReady=false;
-  try { on=localStorage.getItem(KEY)==="on"; } catch {}
-  navigator.serviceWorker?.getRegistration?.().then(r=>{ swReady=!!r; if(on) schedule(); }).catch(()=>{});
-  fetch("build-stats.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(s=>{ if(s&&typeof s==="object"){ stats=s; if(on){ clear(); schedule(); } } }).catch(()=>{});
+const buildNotesView = (() => {
+  const KEY = "practiceworld.build-notes.v1";
+  let on = false,
+    stats = {},
+    observer = null,
+    queued = false,
+    swReady = false;
+  try {
+    on = localStorage.getItem(KEY) === "on";
+  } catch {}
+  navigator.serviceWorker
+    ?.getRegistration?.()
+    .then(r => {
+      swReady = !!r;
+      if (on) schedule();
+    })
+    .catch(() => {});
+  fetch("build-stats.json", { cache: "no-cache" })
+    .then(r => (r.ok ? r.json() : null))
+    .then(s => {
+      if (s && typeof s === "object") {
+        stats = s;
+        if (on) {
+          clear();
+          schedule();
+        }
+      }
+    })
+    .catch(() => {});
 
   function noteFor(note) {
-    const box=el("aside",undefined,"build-note");
-    box.dataset.note=note.id;
-    box.setAttribute("aria-label","How it's built");
-    const head=el("strong","How it's built");
-    const text=el("p",buildNotes.fill(note.text,stats));
-    const links=el("p",undefined,"build-note-links");
-    const add=(label,path)=>{ const a=el("a",label); a.href=buildNotes.link(path); a.target="_blank"; a.rel="noopener"; links.append(a); };
-    note.files.forEach(path=>add(path.split("/").pop(),path));
-    note.tests.forEach(path=>add("tests: "+path.split("/").pop(),path));
-    box.append(head,text,links);
+    const box = el("aside", undefined, "build-note");
+    box.dataset.note = note.id;
+    box.setAttribute("aria-label", "How it's built");
+    const head = el("strong", "How it's built");
+    const text = el("p", buildNotes.fill(note.text, stats));
+    const links = el("p", undefined, "build-note-links");
+    const add = (label, path) => {
+      const a = el("a", label);
+      a.href = buildNotes.link(path);
+      a.target = "_blank";
+      a.rel = "noopener";
+      links.append(a);
+    };
+    note.files.forEach(path => add(path.split("/").pop(), path));
+    note.tests.forEach(path => add("tests: " + path.split("/").pop(), path));
+    box.append(head, text, links);
     return box;
   }
   function render() {
-    queued=false;
-    if(!on) return;
+    queued = false;
+    if (!on) return;
     observer?.disconnect();
-    for(const note of buildNotes.notes) {
-      if(note.needs==="service-worker" && !swReady) continue;
-      for(const target of document.querySelectorAll(note.selector)) {
-        if(target.closest(".build-note") || target.getClientRects().length===0) continue;
+    for (const note of buildNotes.notes) {
+      if (note.needs === "service-worker" && !swReady) continue;
+      for (const target of document.querySelectorAll(note.selector)) {
+        if (target.closest(".build-note") || target.getClientRects().length === 0) continue;
         // Inside the footer the note goes at the end; elsewhere right after the thing it explains.
-        const inside=target.matches("footer"), mark='.build-note[data-note="'+note.id+'"]';
-        if(inside ? target.querySelector(mark) : target.nextElementSibling?.matches(mark)) continue;
-        if(inside) target.append(noteFor(note)); else target.after(noteFor(note));
+        const inside = target.matches("footer"),
+          mark = '.build-note[data-note="' + note.id + '"]';
+        if (inside ? target.querySelector(mark) : target.nextElementSibling?.matches(mark)) continue;
+        if (inside) target.append(noteFor(note));
+        else target.after(noteFor(note));
       }
     }
-    observer?.observe(document.body,{childList:true,subtree:true});
+    observer?.observe(document.body, { childList: true, subtree: true });
   }
-  function schedule(){ if(!queued){ queued=true; requestAnimationFrame(render); } }
-  function clear(){ document.querySelectorAll(".build-note").forEach(n=>n.remove()); }
+  function schedule() {
+    if (!queued) {
+      queued = true;
+      requestAnimationFrame(render);
+    }
+  }
+  function clear() {
+    document.querySelectorAll(".build-note").forEach(n => n.remove());
+  }
   function set(value) {
-    on=value===true;
-    try { localStorage.setItem(KEY,on?"on":"off"); } catch {}
-    document.body.classList.toggle("build-notes-on",on);
-    const sw=document.querySelector(".build-notes-switch");
-    if(sw) sw.setAttribute("aria-pressed",String(on));
-    if(on){ observer ||= new MutationObserver(list=>{ if(list.some(m=>[...m.addedNodes].some(n=>n.nodeType===1&&!n.classList?.contains("build-note")))) schedule(); }); schedule(); announce("How it's built notes are on."); }
-    else { observer?.disconnect(); clear(); announce("How it's built notes are off."); }
+    on = value === true;
+    try {
+      localStorage.setItem(KEY, on ? "on" : "off");
+    } catch {}
+    document.body.classList.toggle("build-notes-on", on);
+    const sw = document.querySelector(".build-notes-switch");
+    if (sw) sw.setAttribute("aria-pressed", String(on));
+    if (on) {
+      observer ||= new MutationObserver(list => {
+        if (list.some(m => [...m.addedNodes].some(n => n.nodeType === 1 && !n.classList?.contains("build-note")))) schedule();
+      });
+      schedule();
+      announce("How it's built notes are on.");
+    } else {
+      observer?.disconnect();
+      clear();
+      announce("How it's built notes are off.");
+    }
   }
   /** Adds the footer switch and turns notes on if they were on last time (or #built is in the address). */
   function start() {
-    const foot=document.querySelector("footer");
-    if(foot && !foot.querySelector(".build-notes-switch")) {
-      const sw=button("How it's built",()=>set(!on),"build-notes-switch");
-      sw.setAttribute("aria-pressed",String(on));
-      sw.dataset.secondaryScan="true";
-      (foot.querySelector(".footer-links")||foot).append(sw);
+    const foot = document.querySelector("footer");
+    if (foot && !foot.querySelector(".build-notes-switch")) {
+      const sw = button("How it's built", () => set(!on), "build-notes-switch");
+      sw.setAttribute("aria-pressed", String(on));
+      sw.dataset.secondaryScan = "true";
+      (foot.querySelector(".footer-links") || foot).append(sw);
     }
-    if(on) set(true);
+    if (on) set(true);
   }
-  return {start,set,isOn:()=>on};
+  return { start, set, isOn: () => on };
 })();
-practiceSettings.register({id:"build-notes",label:"Show how it's built (notes for developers)",type:"toggle",get:()=>buildNotesView.isOn(),set:v=>buildNotesView.set(v)});
+practiceSettings.register({
+  id: "build-notes",
+  label: "Show how it's built (notes for developers)",
+  type: "toggle",
+  get: () => buildNotesView.isOn(),
+  set: v => buildNotesView.set(v)
+});

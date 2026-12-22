@@ -80,9 +80,7 @@ function authoredLineButton(label, value) {
  * @returns {void} Moves focus only; does not commit gameplay state.
  */
 function restoreFeatureActionFocus(root, selector, datasetKey, previous, fallback) {
-  const next = [...root.querySelectorAll(selector)].find(control =>
-    control.dataset[datasetKey] === previous && !control.disabled
-  );
+  const next = [...root.querySelectorAll(selector)].find(control => control.dataset[datasetKey] === previous && !control.disabled);
   if (next) next.focus();
   else fallback();
 }
@@ -106,18 +104,31 @@ if (typeof document !== "undefined") {
     const node = event.target;
     if (node.tagName !== "DIALOG" || !node.open) return null;
     const box = node.getBoundingClientRect();
-    return event.clientX < box.left || event.clientX >= box.right ||
-      event.clientY < box.top || event.clientY >= box.bottom ? node : null;
+    return event.clientX < box.left || event.clientX >= box.right || event.clientY < box.top || event.clientY >= box.bottom ? node : null;
   }
-  document.addEventListener("pointerdown", event => {
-    backdrop = event.isPrimary && event.button === 0 ? outside(event) : null;
-  }, true);
-  document.addEventListener("pointercancel", () => { backdrop = null; }, true);
-  document.addEventListener("click", event => {
-    const start = backdrop;
-    backdrop = null;
-    if (start && start === outside(event)) start.close();
-  }, true);
+  document.addEventListener(
+    "pointerdown",
+    event => {
+      backdrop = event.isPrimary && event.button === 0 ? outside(event) : null;
+    },
+    true
+  );
+  document.addEventListener(
+    "pointercancel",
+    () => {
+      backdrop = null;
+    },
+    true
+  );
+  document.addEventListener(
+    "click",
+    event => {
+      const start = backdrop;
+      backdrop = null;
+      if (start && start === outside(event)) start.close();
+    },
+    true
+  );
 }
 
 /** Column and row headings for a table built with th and td, so a screen reader can say where a cell is. */
@@ -142,7 +153,13 @@ function weekDays(table, names, start, keep) {
     [...bar.children].forEach((b, i) => b.setAttribute("aria-pressed", String(i === day)));
     keep(day);
   };
-  names.forEach((name, i) => { const b = el("button", name.slice(0, 3)); b.type = "button"; b.setAttribute("aria-label", name); b.addEventListener("click", () => pick(i)); bar.append(b); });
+  names.forEach((name, i) => {
+    const b = el("button", name.slice(0, 3));
+    b.type = "button";
+    b.setAttribute("aria-label", name);
+    b.addEventListener("click", () => pick(i));
+    bar.append(b);
+  });
   pick(start);
   return bar;
 }
@@ -155,38 +172,55 @@ function weekDays(table, names, start, keep) {
  */
 function undoNote(text, restore) {
   document.querySelector(".undo-note")?.remove();
-  const box = el("div", undefined, "undo-note"), close = button("×", () => box.remove(), "undo-close");
+  const box = el("div", undefined, "undo-note"),
+    close = button("×", () => box.remove(), "undo-close");
   close.setAttribute("aria-label", "Close this note");
-  box.append(el("p", text), button("Undo", () => { box.remove(); restore(); announce("It’s back."); }, "undo-go"), close);
+  box.append(
+    el("p", text),
+    button(
+      "Undo",
+      () => {
+        box.remove();
+        restore();
+        announce("It’s back.");
+      },
+      "undo-go"
+    ),
+    close
+  );
   ([...document.querySelectorAll("dialog[open]")].pop() || document.getElementById("screen")).append(box);
   announce(text + " There is an Undo button at the bottom.");
 }
 /** Show one set of existing nodes at a time, retaining drafts and control state. */
 function pageChoices(label, pages, initial, select) {
   const bar = el("div", undefined, "page-choices");
-  bar.setAttribute("role","group");
-  bar.setAttribute("aria-label",label);
+  bar.setAttribute("role", "group");
+  bar.setAttribute("aria-label", label);
   function show(key) {
-    for (const item of bar.children) item.setAttribute("aria-pressed",String(item.dataset.page === key));
+    for (const item of bar.children) item.setAttribute("aria-pressed", String(item.dataset.page === key));
     select(key);
   }
-  for (const [key,title] of pages) {
+  for (const [key, title] of pages) {
     // Plain text keeps every page label centered without decorative action icons.
-    const item = el("button",title);
+    const item = el("button", title);
     item.type = "button";
-    item.addEventListener("click",()=>show(key));
+    item.addEventListener("click", () => show(key));
     item.dataset.page = key;
     bar.append(item);
   }
   // Arrow keys move focus only. All buttons retain native Tab, Enter and Space.
-  bar.addEventListener("keydown",event=>{
+  bar.addEventListener("keydown", event => {
     if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
     const items = [...bar.children];
     const index = items.indexOf(event.target);
     if (index < 0) return;
-    const targets = {Home:0,End:items.length-1,ArrowLeft:(index+items.length-1)%items.length,
-      ArrowRight:(index+1)%items.length};
-    if (!Object.hasOwn(targets,event.key)) return;
+    const targets = {
+      Home: 0,
+      End: items.length - 1,
+      ArrowLeft: (index + items.length - 1) % items.length,
+      ArrowRight: (index + 1) % items.length
+    };
+    if (!Object.hasOwn(targets, event.key)) return;
     event.preventDefault();
     items[targets[event.key]].focus();
   });

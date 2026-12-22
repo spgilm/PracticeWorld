@@ -16,17 +16,34 @@ const countIn = (dir, filter, pattern) => {
 const TEST_CALL = /(^|[^.\w])test\(\s*["'`]/gm;
 
 function collect(root) {
-  const want = file => { try { return require(path.join(root, file)); } catch { return null; } };
+  const want = file => {
+    try {
+      return require(path.join(root, file));
+    } catch {
+      return null;
+    }
+  };
   const unit = countIn(path.join(root, "tests"), f => f.endsWith(".js"), TEST_CALL);
   const browser = countIn(path.join(root, "browser-tests"), f => f.endsWith(".spec.js"), TEST_CALL);
-  const src = fs.existsSync(path.join(root, "src")) ? fs.readdirSync(path.join(root, "src")).filter(f => f.endsWith(".js")).sort() : [];
+  const src = fs.existsSync(path.join(root, "src"))
+    ? fs
+        .readdirSync(path.join(root, "src"))
+        .filter(f => f.endsWith(".js"))
+        .sort()
+    : [];
   const lines = src.reduce((n, f) => n + fs.readFileSync(path.join(root, "src", f), "utf8").split("\n").length, 0);
-  const day = want("src/day.js"), jobs = want("src/job-community.js"), academy = want("src/staff-academy.js"), voice = want("src/dialogue-index.js");
+  const day = want("src/day.js"),
+    jobs = want("src/job-community.js"),
+    academy = want("src/staff-academy.js"),
+    voice = want("src/dialogue-index.js");
   return {
-    unitTests: unit.tests, unitTestFiles: unit.files,
-    browserTests: browser.tests, browserTestFiles: browser.files,
+    unitTests: unit.tests,
+    unitTestFiles: unit.files,
+    browserTests: browser.tests,
+    browserTestFiles: browser.files,
     browsers: ["Chromium", "WebKit"],
-    sourceFiles: src.length, sourceLines: lines,
+    sourceFiles: src.length,
+    sourceLines: lines,
     stories: jobs ? jobs.stories.length : 0,
     activities: day ? day.library.length : 0,
     courses: academy ? academy.courses.length : 0,

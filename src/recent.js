@@ -1,42 +1,66 @@
 /** recent.js — "Do it again" on Home: the last three things someone practiced, newest first. It reads the activity
  * log that already exists, so nothing new is saved. Things that no longer exist are skipped. */
-const recentThings=(()=>{
+const recentThings = (() => {
   "use strict";
-  const SHOWN=3;
+  const SHOWN = 3;
   /**
    * @param {object[]} log Entries from activity-log.js, oldest first.
    * @param {object} look Finders by event type: (id, group) -> {label, scene, open} or null.
    * @returns {object[]} Up to three things, each once.
    */
-  function pick(log,look,shown=SHOWN){
-    const out=[], seen=new Set();
-    for(const e of [...log].reverse()){
-      const found=look[e.type]?.(e.id,e.group);
-      if(!found||seen.has(found.label)) continue;
-      seen.add(found.label); out.push(found);
-      if(out.length===shown) break;
+  function pick(log, look, shown = SHOWN) {
+    const out = [],
+      seen = new Set();
+    for (const e of [...log].reverse()) {
+      const found = look[e.type]?.(e.id, e.group);
+      if (!found || seen.has(found.label)) continue;
+      seen.add(found.label);
+      out.push(found);
+      if (out.length === shown) break;
     }
     return out;
   }
-  return {pick,SHOWN};
+  return { pick, SHOWN };
 })();
-if(typeof module==="object"&&module.exports) module.exports=recentThings;
+if (typeof module === "object" && module.exports) module.exports = recentThings;
 
 /** The row on Home, or null before anything has been practiced. */
-function recentRow(){
-  const tile=id=>{ const t=playCorner.tiles.find(x=>x.id===id); return t&&{label:t.label,scene:id,open:()=>t.open()}; };
-  const launch=id=>{ const k=[...dayKit.catalog,...dayKit.games].find(x=>x[0]===id); return k&&{label:k[1],scene:id,open:()=>launchPractice(id)}; };
-  const things=recentThings.pick(activityLog.load(),{
-    "story-ended":id=>{ const s=storyList.all.find(x=>x.id===id); return s&&{label:s.title,scene:"practice",open:()=>openSkillsPractice(id)}; },
-    "chapter-done":(id,arc)=>({label:"Story chapters",scene:"chapters",open:()=>openChapters(arc)}),
-    "routine-done":id=>{ const a=dayKit.find(id); return a&&{label:a.label,scene:"day",open:()=>dayWorkspace.openSteps(id)}; },
-    "game-tried":id=>tile(id)||launch(id),
-    "place-visited":id=>{ const p=townPlaces.find(id); return p?{label:p.title,scene:[p.setting,p.cast[0]],open:()=>openTownPlace(id)}:launch(id); }
+function recentRow() {
+  const tile = id => {
+    const t = playCorner.tiles.find(x => x.id === id);
+    return t && { label: t.label, scene: id, open: () => t.open() };
+  };
+  const launch = id => {
+    const k = [...dayKit.catalog, ...dayKit.games].find(x => x[0] === id);
+    return k && { label: k[1], scene: id, open: () => launchPractice(id) };
+  };
+  const things = recentThings.pick(activityLog.load(), {
+    "story-ended": id => {
+      const s = storyList.all.find(x => x.id === id);
+      return s && { label: s.title, scene: "practice", open: () => openSkillsPractice(id) };
+    },
+    "chapter-done": (id, arc) => ({ label: "Story chapters", scene: "chapters", open: () => openChapters(arc) }),
+    "routine-done": id => {
+      const a = dayKit.find(id);
+      return a && { label: a.label, scene: "day", open: () => dayWorkspace.openSteps(id) };
+    },
+    "game-tried": id => tile(id) || launch(id),
+    "place-visited": id => {
+      const p = townPlaces.find(id);
+      return p ? { label: p.title, scene: [p.setting, p.cast[0]], open: () => openTownPlace(id) } : launch(id);
+    }
   });
-  if(!things.length) return null;
-  const row=el("section",undefined,"recent-row"), grid=el("div",undefined,"recent-grid"), h=el("h3","Do it again");
-  h.id="recent-title"; row.setAttribute("aria-labelledby",h.id);
-  for(const t of things){ const b=button(t.label,t.open,"recent-tile"); b.dataset.secondaryScan="true"; grid.append(pictureTiles.dress(b,t.scene)); }
-  row.append(h,grid);
+  if (!things.length) return null;
+  const row = el("section", undefined, "recent-row"),
+    grid = el("div", undefined, "recent-grid"),
+    h = el("h3", "Do it again");
+  h.id = "recent-title";
+  row.setAttribute("aria-labelledby", h.id);
+  for (const t of things) {
+    const b = button(t.label, t.open, "recent-tile");
+    b.dataset.secondaryScan = "true";
+    grid.append(pictureTiles.dress(b, t.scene));
+  }
+  row.append(h, grid);
   return row;
 }

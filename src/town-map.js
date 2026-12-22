@@ -1,48 +1,117 @@
 /** town-map.js — A map of the town and ways to get around it (roadmap items 129 and 138). Main Street winds back and forth in four rows, with crossings between the rows. */
-const townMap=(()=>{
+const townMap = (() => {
   "use strict";
-  const PER=5, STOPS=Object.freeze(["library","bankbranch","center","rides"]);
-  const doors=()=>(typeof module==="object"&&module.exports?require("./street.js"):townStreet).doors;
-  const index=id=>doors().findIndex(d=>d.id===id), nameOf=id=>doors()[index(id)]?.name||"";
+  const PER = 5,
+    STOPS = Object.freeze(["library", "bankbranch", "center", "rides"]);
+  const doors = () => (typeof module === "object" && module.exports ? require("./street.js") : townStreet).doors;
+  const index = id => doors().findIndex(d => d.id === id),
+    nameOf = id => doors()[index(id)]?.name || "";
   /** Row and column on the map. Odd rows run the other way, so neighbors on the street are neighbors here. */
-  const spot=i=>{ const row=Math.floor(i/PER), n=i%PER; return {row,col:row%2?PER-1-n:n}; };
+  const spot = i => {
+    const row = Math.floor(i / PER),
+      n = i % PER;
+    return { row, col: row % 2 ? PER - 1 - n : n };
+  };
   /** Percent across and down a 720 by 480 picture. */
-  const place=i=>{ const {row,col}=spot(i); return {x:12+col*19,y:15+row*23.5}; };
+  const place = i => {
+    const { row, col } = spot(i);
+    return { x: 12 + col * 19, y: 15 + row * 23.5 };
+  };
   /** Doors next to this one: along the street, and over a crossing at the ends and the middle. */
-  function next(i){
-    const out=[]; if(i>0) out.push(i-1); if(i<doors().length-1) out.push(i+1);
-    const {row,col}=spot(i); if(col%2===0) doors().forEach((_,j)=>{ const s=spot(j); if(s.col===col&&Math.abs(s.row-row)===1&&!out.includes(j)) out.push(j); });
+  function next(i) {
+    const out = [];
+    if (i > 0) out.push(i - 1);
+    if (i < doors().length - 1) out.push(i + 1);
+    const { row, col } = spot(i);
+    if (col % 2 === 0)
+      doors().forEach((_, j) => {
+        const s = spot(j);
+        if (s.col === col && Math.abs(s.row - row) === 1 && !out.includes(j)) out.push(j);
+      });
     return out;
   }
   /** The shortest way, as a list of door ids. `not` leaves out one step, for finding a new way after a wrong turn. */
-  function way(from,to){
-    const a=index(from), b=index(to); if(a<0||b<0) return [];
-    const came=new Map([[a,-1]]), line=[a];
-    while(line.length){ const i=line.shift(); if(i===b) break; for(const j of next(i)) if(!came.has(j)){ came.set(j,i); line.push(j); } }
-    const out=[]; for(let i=b;i>=0;i=came.get(i)) out.unshift(doors()[i].id); return out;
-  }
-  const crosses=(a,b)=>spot(index(a)).row!==spot(index(b)).row&&Math.abs(index(a)-index(b))!==1;
-  /** Directions in words, one step at a time. Each has the door it ends at. */
-  function directions(from,to){
-    const path=way(from,to), out=[]; if(path.length<2) return [{text:"You’re already here: "+nameOf(to)+".",at:to}];
-    let run=0;
-    for(let i=1;i<path.length;i++){
-      const here=path[i], last=i===path.length-1;
-      if(crosses(path[i-1],here)){ if(run) out.push({text:"Walk to "+the(path[i-1])+".",at:path[i-1]}); out.push({text:"Wait for the walk sign. Cross to "+the(here)+".",at:here}); run=0; }
-      else { run++; if(last||run===3){ out.push({text:(run>1?"Walk past "+the(path[i-1])+" to ":"Walk next door to ")+the(here)+".",at:here}); run=0; } }
+  function way(from, to) {
+    const a = index(from),
+      b = index(to);
+    if (a < 0 || b < 0) return [];
+    const came = new Map([[a, -1]]),
+      line = [a];
+    while (line.length) {
+      const i = line.shift();
+      if (i === b) break;
+      for (const j of next(i))
+        if (!came.has(j)) {
+          came.set(j, i);
+          line.push(j);
+        }
     }
-    out.push({text:"You’re there: "+nameOf(to)+".",at:to}); return out;
+    const out = [];
+    for (let i = b; i >= 0; i = came.get(i)) out.unshift(doors()[i].id);
+    return out;
+  }
+  const crosses = (a, b) => spot(index(a)).row !== spot(index(b)).row && Math.abs(index(a) - index(b)) !== 1;
+  /** Directions in words, one step at a time. Each has the door it ends at. */
+  function directions(from, to) {
+    const path = way(from, to),
+      out = [];
+    if (path.length < 2) return [{ text: "You’re already here: " + nameOf(to) + ".", at: to }];
+    let run = 0;
+    for (let i = 1; i < path.length; i++) {
+      const here = path[i],
+        last = i === path.length - 1;
+      if (crosses(path[i - 1], here)) {
+        if (run) out.push({ text: "Walk to " + the(path[i - 1]) + ".", at: path[i - 1] });
+        out.push({ text: "Wait for the walk sign. Cross to " + the(here) + ".", at: here });
+        run = 0;
+      } else {
+        run++;
+        if (last || run === 3) {
+          out.push({ text: (run > 1 ? "Walk past " + the(path[i - 1]) + " to " : "Walk next door to ") + the(here) + ".", at: here });
+          run = 0;
+        }
+      }
+    }
+    out.push({ text: "You’re there: " + nameOf(to) + ".", at: to });
+    return out;
   }
   /** "the café", "the ID office" or "my apartment". */
-  const the=id=>{ const n=nameOf(id); return /^My /.test(n)?"my "+n.slice(3):"the "+(/^ID/.test(n)?n:n[0].toLowerCase()+n.slice(1)); };
+  const the = id => {
+    const n = nameOf(id);
+    return /^My /.test(n) ? "my " + n.slice(3) : "the " + (/^ID/.test(n) ? n : n[0].toLowerCase() + n.slice(1));
+  };
   /** A door just off the line, to practice a wrong turn. Null when there is none. */
-  function wrongTurn(from,to){ const path=way(from,to); if(path.length<3) return null; const at=index(path[1]); const off=next(at).map(i=>doors()[i].id).find(id=>!path.includes(id)); return off?{after:path[1],at:off}:null; }
-  const nearestStop=id=>STOPS.map(s=>[s,way(id,s).length-1]).sort((a,b)=>a[1]-b[1])[0];
-  /** Three ways to go, with about how long each takes. */
-  function options(from,to){
-    const walk=way(from,to).length-1, [a,near]=nearestStop(from), [b,far]=nearestStop(to), ride=Math.abs(STOPS.indexOf(a)-STOPS.indexOf(b));
-    return [{id:"walk",name:"On foot",minutes:walk*3,text:"It’s free. You walk the whole way."},...(ride?[{id:"bus",name:"By bus",minutes:near*3+8+ride*4+far*3,text:"Get on at "+the(a)+". Get off at "+the(b)+"."}]:[]),{id:"ride",name:"Ride service",minutes:Math.max(6,walk*1),text:"Door to door. Book it the day before."}];
+  function wrongTurn(from, to) {
+    const path = way(from, to);
+    if (path.length < 3) return null;
+    const at = index(path[1]);
+    const off = next(at)
+      .map(i => doors()[i].id)
+      .find(id => !path.includes(id));
+    return off ? { after: path[1], at: off } : null;
   }
-  return {STOPS,index,nameOf,the,spot,place,next,way,directions,wrongTurn,options};
+  const nearestStop = id => STOPS.map(s => [s, way(id, s).length - 1]).sort((a, b) => a[1] - b[1])[0];
+  /** Three ways to go, with about how long each takes. */
+  function options(from, to) {
+    const walk = way(from, to).length - 1,
+      [a, near] = nearestStop(from),
+      [b, far] = nearestStop(to),
+      ride = Math.abs(STOPS.indexOf(a) - STOPS.indexOf(b));
+    return [
+      { id: "walk", name: "On foot", minutes: walk * 3, text: "It’s free. You walk the whole way." },
+      ...(ride
+        ? [
+            {
+              id: "bus",
+              name: "By bus",
+              minutes: near * 3 + 8 + ride * 4 + far * 3,
+              text: "Get on at " + the(a) + ". Get off at " + the(b) + "."
+            }
+          ]
+        : []),
+      { id: "ride", name: "Ride service", minutes: Math.max(6, walk * 1), text: "Door to door. Book it the day before." }
+    ];
+  }
+  return { STOPS, index, nameOf, the, spot, place, next, way, directions, wrongTurn, options };
 })();
-if(typeof module==="object"&&module.exports) module.exports=townMap;
+if (typeof module === "object" && module.exports) module.exports = townMap;

@@ -6,24 +6,35 @@
  * Templates use {name} placeholders, for example "Step {n} of {total}".
  */
 const practiceLanguage = (() => {
-  const LANGS = [["en", "English", "en-US"], ["es", "Español", "es-US"], ["pt", "Português", "pt-BR"], ["ht", "Kreyòl ayisyen", "ht-HT"]];
+  const LANGS = [
+    ["en", "English", "en-US"],
+    ["es", "Español", "es-US"],
+    ["pt", "Português", "pt-BR"],
+    ["ht", "Kreyòl ayisyen", "ht-HT"]
+  ];
   const KEY = "practiceworld.staff-language";
   const OLD_PLAYER_KEY = "practiceworld.language";
-  let lang = "en", words = null;
+  let lang = "en",
+    words = null;
   if (typeof localStorage !== "undefined") {
     try {
       // The player side went back to English only; drop the old whole-app language choice.
       localStorage.removeItem(OLD_PLAYER_KEY);
       const saved = localStorage.getItem(KEY);
       if (LANGS.some(([code]) => code === saved)) lang = saved;
-    } catch { /* default English */ }
+    } catch {
+      /* default English */
+    }
   }
   const column = code => ({ es: 0, pt: 1, ht: 2 })[code];
   let rowCount = -1;
   function table() {
     // Translation files load on demand (src/loader.js), so rebuild when more rows arrive.
     const rows = globalThis.staffLanguageRows || [];
-    if (rows.length !== rowCount) { words = null; rowCount = rows.length; }
+    if (rows.length !== rowCount) {
+      words = null;
+      rowCount = rows.length;
+    }
     if (!words) {
       words = new Map();
       for (const row of globalThis.staffLanguageRows || []) {
@@ -33,7 +44,8 @@ const practiceLanguage = (() => {
     }
     return words;
   }
-  const fill = (text, vars) => vars ? String(text).replace(/\{(\w+)\}/g, (all, name) => Object.hasOwn(vars, name) ? String(vars[name]) : all) : String(text);
+  const fill = (text, vars) =>
+    vars ? String(text).replace(/\{(\w+)\}/g, (all, name) => (Object.hasOwn(vars, name) ? String(vars[name]) : all)) : String(text);
   /**
    * Staff text in the chosen language.
    * @param {string} text English text or template.
@@ -52,29 +64,35 @@ const practiceLanguage = (() => {
   function set(code) {
     if (!LANGS.some(([c]) => c === code)) return false;
     lang = code;
-    try { localStorage.setItem(KEY, code); } catch { /* not saved */ }
+    try {
+      localStorage.setItem(KEY, code);
+    } catch {
+      /* not saved */
+    }
     return true;
   }
   /** Locale for dates in staff text. */
   const locale = () => info()[2];
   /** Choose only a supported on-device language, or null if none is available. */
-  function voiceRoute(){
+  function voiceRoute() {
     try {
-      const voices=globalThis.speechSynthesis?.getVoices()||[];
-      const available=globalThis.practiceAudio?.voiceList;
-      if(!available || !globalThis.SpeechSynthesisUtterance) return null;
-      if(available(voices,info()[2]).length) return lang;
-      if(available(voices,"en").length) return "en";
-    } catch { /* Voices may not be ready on first load. */ }
+      const voices = globalThis.speechSynthesis?.getVoices() || [];
+      const available = globalThis.practiceAudio?.voiceList;
+      if (!available || !globalThis.SpeechSynthesisUtterance) return null;
+      if (available(voices, info()[2]).length) return lang;
+      if (available(voices, "en").length) return "en";
+    } catch {
+      /* Voices may not be ready on first load. */
+    }
     return null;
   }
   /** Read authored English strings, translating each for the selected voice. */
   function read(parts) {
-    const route=voiceRoute();
-    if(!route) return false;
-    const list=(Array.isArray(parts)?parts:[parts]).filter(Boolean);
-    const text=list.map(p=>t(p,undefined,route)).join(" ");
-    return globalThis.practiceAudio.readText(text,{lang:route==="en"?"en-US":info()[2]});
+    const route = voiceRoute();
+    if (!route) return false;
+    const list = (Array.isArray(parts) ? parts : [parts]).filter(Boolean);
+    const text = list.map(p => t(p, undefined, route)).join(" ");
+    return globalThis.practiceAudio.readText(text, { lang: route === "en" ? "en-US" : info()[2] });
   }
   /** True when the translation files are loaded (always true for English). */
   // A state can register its own rows before any core language files arrive.
@@ -83,12 +101,31 @@ const practiceLanguage = (() => {
   /** Load the translation files when a non-English language is chosen. */
   function prepare() {
     if (ready() || !globalThis.practiceLoader) return Promise.resolve();
-    return globalThis.practiceLoader.loadAll(globalThis.practiceLoader.lazy.staffLanguage).then(() => { coreLoaded = true; });
+    return globalThis.practiceLoader.loadAll(globalThis.practiceLoader.lazy.staffLanguage).then(() => {
+      coreLoaded = true;
+    });
   }
-  return { LANGS, KEY, ready, prepare, voiceRoute, current: () => lang, set, t, has, locale, read, speechLang: () => info()[2], htmlLang: () => info()[2].slice(0, 2), rows: () => table() };
+  return {
+    LANGS,
+    KEY,
+    ready,
+    prepare,
+    voiceRoute,
+    current: () => lang,
+    set,
+    t,
+    has,
+    locale,
+    read,
+    speechLang: () => info()[2],
+    htmlLang: () => info()[2].slice(0, 2),
+    rows: () => table()
+  };
 })();
 /** Short global helper for staff screens. */
-function staffT(text, vars) { return practiceLanguage.t(text, vars); }
+function staffT(text, vars) {
+  return practiceLanguage.t(text, vars);
+}
 if (typeof module === "object" && module.exports) module.exports = practiceLanguage;
 globalThis.practiceLanguage = practiceLanguage;
 globalThis.staffT = staffT;

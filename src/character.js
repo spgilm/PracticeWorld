@@ -17,8 +17,12 @@
    * Callers validate that the input is a string before invoking this helper.
    */
   function normalizeChoice(value) {
-    return value.trim().toLowerCase().replace(/[’]/g, "'")
-      .replace(/[.!?,]+$/g, "").replace(/\s+/g, " ");
+    return value
+      .trim()
+      .toLowerCase()
+      .replace(/[’]/g, "'")
+      .replace(/[.!?,]+$/g, "")
+      .replace(/\s+/g, " ");
   }
 
   /**
@@ -42,19 +46,29 @@
     const kind = intent(value);
     if (kind === "repeat") return { text: state.reply, pose: "listening", paused: false, kind };
     if (kind === "rephrase") return { text: context.explanation, pose: "listening", paused: false, kind };
-    if (kind === "repair") return {
-      text: "Thank you for correcting me. You can say it another way, use pictures or words, or stop.",
-      pose: "thinking", paused: false, kind
-    };
-    if (kind === "independent" && context.role !== "staff") return {
-      text: "Of course. You can try independently. I am here if you ask.",
-      pose: "listening", paused: false, kind
-    };
-    if (kind === "stop") return {
-      text: context.withdrawal ? "Okay. We can stop talking. I still do not want the book."
-        : "Of course. No response is required. You can return whenever you choose.",
-      pose: "waiting", paused: true, kind
-    };
+    if (kind === "repair")
+      return {
+        text: "Thank you for correcting me. You can say it another way, use pictures or words, or stop.",
+        pose: "thinking",
+        paused: false,
+        kind
+      };
+    if (kind === "independent" && context.role !== "staff")
+      return {
+        text: "Of course. You can try independently. I am here if you ask.",
+        pose: "listening",
+        paused: false,
+        kind
+      };
+    if (kind === "stop")
+      return {
+        text: context.withdrawal
+          ? "Okay. We can stop talking. I still do not want the book."
+          : "Of course. No response is required. You can return whenever you choose.",
+        pose: "waiting",
+        paused: true,
+        kind
+      };
     return null;
   }
 
@@ -78,7 +92,12 @@
 
   /** @returns {string[][]} Fresh authored repair vocabulary, independent of custom words. */
   function vocabulary() {
-    return [["please repeat that", "🔁"], ["another way", "💬"], ["I meant something else", "↩"], ["I would like to stop", "⏸"]];
+    return [
+      ["please repeat that", "🔁"],
+      ["another way", "💬"],
+      ["I meant something else", "↩"],
+      ["I would like to stop", "⏸"]
+    ];
   }
 
   /** @param {object} state Current conversation. @returns {string} Bounded authored speech style. */

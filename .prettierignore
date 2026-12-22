@@ -1,0 +1,26 @@
+# Drawings and generated files. Formatting them adds lines without making them easier to read.
+dist/
+docs/
+media/
+screenshots/
+*.html
+*.css
+*.md
+*.yml
+src/dialogue-*.js
+src/staff-lang-*.js
+src/qrcode-vendor.js
+src/story-voice-index.js
+src/story-list.js
+src/search-list.js
+src/hobby-art.js
+src/places-art.js
+src/town-art.js
+src/street-art.js
+src/ui-character.js
+src/ui-cartoon.js
+src/ui-picture-tiles.js
+src/states/
+tests/
+browser-tests/
+research/

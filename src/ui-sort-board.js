@@ -5,32 +5,79 @@
  * @param {string|object} from A set name from game-sort.js, or a set of the same shape.
  * @param {{tell?:Function,onDone?:Function,onTry?:Function,done?:string,again?:string}} [opts] `tell` says what happened. `onTry` hears about each wrong place.
  */
-function sortBoard(host,from,opts={}) {
-  let state=sortGame.start(from);
-  const set=sortGame.setOf(state), items=el("div",undefined,"sort-items"), bins=el("div",undefined,"sort-bins");
-  const say=el("p",undefined,"vs-note"); say.setAttribute("role","status");
-  const tell=opts.tell||(text=>{ say.textContent=text; });
-  items.setAttribute("role","group"); items.setAttribute("aria-label",opts.itemsLabel||"Things to sort");
-  bins.setAttribute("role","group"); bins.setAttribute("aria-label",opts.binsLabel||"Where they go");
-  host.replaceChildren(items,bins,...(opts.tell?[]:[say]));
+function sortBoard(host, from, opts = {}) {
+  let state = sortGame.start(from);
+  const set = sortGame.setOf(state),
+    items = el("div", undefined, "sort-items"),
+    bins = el("div", undefined, "sort-bins");
+  const say = el("p", undefined, "vs-note");
+  say.setAttribute("role", "status");
+  const tell =
+    opts.tell ||
+    (text => {
+      say.textContent = text;
+    });
+  items.setAttribute("role", "group");
+  items.setAttribute("aria-label", opts.itemsLabel || "Things to sort");
+  bins.setAttribute("role", "group");
+  bins.setAttribute("aria-label", opts.binsLabel || "Where they go");
+  host.replaceChildren(items, bins, ...(opts.tell ? [] : [say]));
   function draw() {
-    items.replaceChildren(...set.items.filter(x=>!state.placed[x[0]]).map(([id,label,pic])=>{
-      const b=button("",()=>{ state=sortGame.hold(state,id); draw(); tell(label+". Now pick where it goes."); bins.querySelector("button")?.focus(); },"sort-item");
-      b.append(el("span",pic,"sort-pic"),el("span",label)); b.setAttribute("aria-pressed",String(state.held===id)); return b; }));
-    bins.replaceChildren(...set.bins.map(([id,label,pic])=>{ const box=el("div",undefined,"sort-bin");
-      const b=button("",()=>drop(id),"sort-bin-button"); b.append(el("span",pic,"sort-pic"),el("span",label));
-      const inside=el("ul",undefined,"sort-inside"); inside.setAttribute("aria-label","In "+label);
-      for(const [itemId,binId] of Object.entries(state.placed)) if(binId===id){ const it=set.items.find(x=>x[0]===itemId); inside.append(el("li",it[2]+" "+it[1])); }
-      box.append(b,inside); return box; }));
+    items.replaceChildren(
+      ...set.items
+        .filter(x => !state.placed[x[0]])
+        .map(([id, label, pic]) => {
+          const b = button(
+            "",
+            () => {
+              state = sortGame.hold(state, id);
+              draw();
+              tell(label + ". Now pick where it goes.");
+              bins.querySelector("button")?.focus();
+            },
+            "sort-item"
+          );
+          b.append(el("span", pic, "sort-pic"), el("span", label));
+          b.setAttribute("aria-pressed", String(state.held === id));
+          return b;
+        })
+    );
+    bins.replaceChildren(
+      ...set.bins.map(([id, label, pic]) => {
+        const box = el("div", undefined, "sort-bin");
+        const b = button("", () => drop(id), "sort-bin-button");
+        b.append(el("span", pic, "sort-pic"), el("span", label));
+        const inside = el("ul", undefined, "sort-inside");
+        inside.setAttribute("aria-label", "In " + label);
+        for (const [itemId, binId] of Object.entries(state.placed))
+          if (binId === id) {
+            const it = set.items.find(x => x[0] === itemId);
+            inside.append(el("li", it[2] + " " + it[1]));
+          }
+        box.append(b, inside);
+        return box;
+      })
+    );
   }
   function drop(binId) {
-    const held=set.items.find(x=>x[0]===state.held);
-    if(!held){ tell("Pick a thing first."); items.querySelector("button")?.focus(); return; }
-    state=sortGame.drop(state,binId);
+    const held = set.items.find(x => x[0] === state.held);
+    if (!held) {
+      tell("Pick a thing first.");
+      items.querySelector("button")?.focus();
+      return;
+    }
+    state = sortGame.drop(state, binId);
     draw();
-    if(state.event==="try"){ tell("Try another place. "+state.hint); opts.onTry?.(held,binId); }
-    else if(state.event==="done"){ tell(opts.done||"All sorted!"); opts.onDone?.(state); }
-    else { tell(held[1]+" is in. Pick the next thing."); items.querySelector("button")?.focus(); }
+    if (state.event === "try") {
+      tell("Try another place. " + state.hint);
+      opts.onTry?.(held, binId);
+    } else if (state.event === "done") {
+      tell(opts.done || "All sorted!");
+      opts.onDone?.(state);
+    } else {
+      tell(held[1] + " is in. Pick the next thing.");
+      items.querySelector("button")?.focus();
+    }
   }
   draw();
 }

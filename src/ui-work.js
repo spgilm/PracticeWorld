@@ -1,124 +1,512 @@
 /** ui-work.js — Work and careers: career explorer, resume builder, job application, a full workday,
  * benefits basics, job coach mode and video modeling on My day steps. */
 
-const workTracks=()=>jobCommunity.tracks;
-function openCareers(id){
-  const dialog=dayWorkspace.open("Career explorer");
-  dialog.classList.add("lessons","careers");
-  const page=el("div"); dialog.append(page);
-  let chosen=[], likes=jobShadow.load(localStorage);
-  const feels=Object.fromEntries(jobShadow.answers.map(([v,words,pic])=>[v,pic+" "+words]));
-  function list(){
-    const chips=el("div",undefined,"career-filter"); chips.setAttribute("role","group"); chips.setAttribute("aria-label","Filter by interest");
-    for(const i of interestTags.list.filter(x=>careerCards.cards.some(c=>c.tags.includes(x.id)))){ const on=chosen.includes(i.id); const b=button(i.pic+" "+i.label,()=>{ chosen=on?chosen.filter(x=>x!==i.id):[...chosen,i.id]; list(); },"career-chip"); b.setAttribute("aria-pressed",String(on)); chips.append(b); }
-    const grid=el("div",undefined,"main-street-grid");
-    for(const c of jobShadow.sort(careerCards.filter(chosen),likes)){ const b=button("",()=>card(c),"main-street-place"); b.dataset.career=c.id; b.append(sceneWithPeople(c.setting,"practice-thumbnail",[]),el("span",c.title)); if(likes[c.id]) b.append(el("span",feels[likes[c.id]],"career-feel")); grid.append(b); }
-    page.replaceChildren(el("p",careerCards.cards.length+" jobs to explore. Pick interests to narrow the list.","vs-note"),chips,grid);
+const workTracks = () => jobCommunity.tracks;
+function openCareers(id) {
+  const dialog = dayWorkspace.open("Career explorer");
+  dialog.classList.add("lessons", "careers");
+  const page = el("div");
+  dialog.append(page);
+  let chosen = [],
+    likes = jobShadow.load(localStorage);
+  const feels = Object.fromEntries(jobShadow.answers.map(([v, words, pic]) => [v, pic + " " + words]));
+  function list() {
+    const chips = el("div", undefined, "career-filter");
+    chips.setAttribute("role", "group");
+    chips.setAttribute("aria-label", "Filter by interest");
+    for (const i of interestTags.list.filter(x => careerCards.cards.some(c => c.tags.includes(x.id)))) {
+      const on = chosen.includes(i.id);
+      const b = button(
+        i.pic + " " + i.label,
+        () => {
+          chosen = on ? chosen.filter(x => x !== i.id) : [...chosen, i.id];
+          list();
+        },
+        "career-chip"
+      );
+      b.setAttribute("aria-pressed", String(on));
+      chips.append(b);
+    }
+    const grid = el("div", undefined, "main-street-grid");
+    for (const c of jobShadow.sort(careerCards.filter(chosen), likes)) {
+      const b = button("", () => card(c), "main-street-place");
+      b.dataset.career = c.id;
+      b.append(sceneWithPeople(c.setting, "practice-thumbnail", []), el("span", c.title));
+      if (likes[c.id]) b.append(el("span", feels[likes[c.id]], "career-feel"));
+      grid.append(b);
+    }
+    page.replaceChildren(
+      el("p", careerCards.cards.length + " jobs to explore. Pick interests to narrow the list.", "vs-note"),
+      chips,
+      grid
+    );
   }
-  function card(c){
-    const tries=el("div",undefined,"lesson-choices");
-    if(jobShadow.find(c.id)) tries.append(button("Follow a day in this job",()=>openJobShadow(c.id),"lesson-entry"));
-    for(const id of c.links.task||[]) tries.append(button("Try it with your hands",()=>openJobTasks(id),"lesson-entry"));
-    for(const t of c.links.track||[]){ const track=workTracks().find(x=>x[0]===t); if(track) tries.append(button("Try it: "+track[1]+" job track",()=>{ dialog.close(); openSkillsPractice(); setTimeout(()=>{ const d=document.querySelector("dialog.skills-practice"); d?.querySelector('button[data-page="tracks"]')?.click(); d?.querySelector('[data-track="'+t+'"]')?.click(); },0); },"lesson-entry")); }
-    for(const id of c.links.story||[]){ const s=jobCommunity.stories.find(x=>x.id===id); if(s) tries.append(button("Try it: "+s.title,()=>{ dialog.close(); openSkillsPractice(id); },"lesson-entry")); }
-    const games={memory:openMemoryGame,find:openFindGame,route:openRouteGame,sort:openSortGame,lemonade:openLemonadeStand};
-    for(const id of c.links.game||[]) if(games[id]) tries.append(button("Try it: "+playCorner.tiles.find(t=>t.id===id)?.label,()=>{ dialog.close(); games[id](); },"lesson-entry")); else if(dayKit.practiceTargets.includes(id)) tries.append(button("Try it: "+id,()=>{ dialog.close(); launchPractice(id); },"lesson-entry"));
-    for(const id of c.links.place||[]) tries.append(button("Try it: visit",()=>{ dialog.close(); launchPractice(id); },"lesson-entry"));
-    const skills=el("ul"); c.skills.forEach(s=>skills.append(el("li",s)));
-    const h=el("h3",c.title); h.tabIndex=-1;
-    page.replaceChildren(h,sceneWithPeople(c.setting,"role-scene",[]),photoPack.figure(c.setting),el("p","A day looks like: "+c.day),el("h4","Skills you use"),skills,el("h4","Try it"),tries,el("h4","What do you think?"),feel(c),button("Back to all jobs",list));
+  function card(c) {
+    const tries = el("div", undefined, "lesson-choices");
+    if (jobShadow.find(c.id)) tries.append(button("Follow a day in this job", () => openJobShadow(c.id), "lesson-entry"));
+    for (const id of c.links.task || []) tries.append(button("Try it with your hands", () => openJobTasks(id), "lesson-entry"));
+    for (const t of c.links.track || []) {
+      const track = workTracks().find(x => x[0] === t);
+      if (track)
+        tries.append(
+          button(
+            "Try it: " + track[1] + " job track",
+            () => {
+              dialog.close();
+              openSkillsPractice();
+              setTimeout(() => {
+                const d = document.querySelector("dialog.skills-practice");
+                d?.querySelector('button[data-page="tracks"]')?.click();
+                d?.querySelector('[data-track="' + t + '"]')?.click();
+              }, 0);
+            },
+            "lesson-entry"
+          )
+        );
+    }
+    for (const id of c.links.story || []) {
+      const s = jobCommunity.stories.find(x => x.id === id);
+      if (s)
+        tries.append(
+          button(
+            "Try it: " + s.title,
+            () => {
+              dialog.close();
+              openSkillsPractice(id);
+            },
+            "lesson-entry"
+          )
+        );
+    }
+    const games = { memory: openMemoryGame, find: openFindGame, route: openRouteGame, sort: openSortGame, lemonade: openLemonadeStand };
+    for (const id of c.links.game || [])
+      if (games[id])
+        tries.append(
+          button(
+            "Try it: " + playCorner.tiles.find(t => t.id === id)?.label,
+            () => {
+              dialog.close();
+              games[id]();
+            },
+            "lesson-entry"
+          )
+        );
+      else if (dayKit.practiceTargets.includes(id))
+        tries.append(
+          button(
+            "Try it: " + id,
+            () => {
+              dialog.close();
+              launchPractice(id);
+            },
+            "lesson-entry"
+          )
+        );
+    for (const id of c.links.place || [])
+      tries.append(
+        button(
+          "Try it: visit",
+          () => {
+            dialog.close();
+            launchPractice(id);
+          },
+          "lesson-entry"
+        )
+      );
+    const skills = el("ul");
+    c.skills.forEach(s => skills.append(el("li", s)));
+    const h = el("h3", c.title);
+    h.tabIndex = -1;
+    page.replaceChildren(
+      h,
+      sceneWithPeople(c.setting, "role-scene", []),
+      photoPack.figure(c.setting),
+      el("p", "A day looks like: " + c.day),
+      el("h4", "Skills you use"),
+      skills,
+      el("h4", "Try it"),
+      tries,
+      el("h4", "What do you think?"),
+      feel(c),
+      button("Back to all jobs", list)
+    );
     h.focus();
   }
   /** Say what you think of a job. Tapping the same answer again takes it back. */
-  function feel(c){ return pickRow("What do you think?",jobShadow.answers,()=>likes[c.id]?[likes[c.id]]:[],v=>{ likes=jobShadow.say(likes,c.id,likes[c.id]===v?"":v); jobShadow.save(localStorage,likes); announce(likes[c.id]?"Saved. This changes where the job is in your list.":"Taken back."); }); }
-  const wanted=careerCards.find(id);
-  if(wanted) card(wanted); else list();
+  function feel(c) {
+    return pickRow(
+      "What do you think?",
+      jobShadow.answers,
+      () => (likes[c.id] ? [likes[c.id]] : []),
+      v => {
+        likes = jobShadow.say(likes, c.id, likes[c.id] === v ? "" : v);
+        jobShadow.save(localStorage, likes);
+        announce(likes[c.id] ? "Saved. This changes where the job is in your list." : "Taken back.");
+      }
+    );
+  }
+  const wanted = careerCards.find(id);
+  if (wanted) card(wanted);
+  else list();
 }
 
-function openResume(){
-  const R=resumeKit;
-  const dialog=dayWorkspace.open("My resume");
-  dialog.classList.add("lessons","resume");
-  const body=el("div"); dialog.append(el("p","Nothing is required. Your resume stays on this device.","vs-note"),body);
-  let r=R.load(), step=0;
-  const save=()=>R.save(r);
-  const steps=[
-    ["Your name (optional)",()=>{ const box=el("div"); const name=el("input"); name.id="resume-name"; name.value=r.name; name.maxLength=R.LIMITS.name; name.oninput=()=>{ r.name=name.value; save(); };
-      const contact=el("input"); contact.id="resume-contact"; contact.value=r.contact; contact.maxLength=R.LIMITS.ref; contact.oninput=()=>{ r.contact=contact.value; save(); };
-      const l1=el("label","Name","vs-field"); l1.append(name); const l2=el("label","Phone or email (optional)","vs-field"); l2.append(contact); box.append(l1,l2); return box; }],
-    ["Skills",()=>{ const box=el("div",undefined,"goal-grid"); for(const s of R.skillChips){ const on=r.skills.includes(s); const b=button(s,()=>{ r.skills=on?r.skills.filter(x=>x!==s):[...r.skills,s]; r=R.clean(r); save(); draw(); },"goal-tile"+(on?" is-on":"")); b.setAttribute("aria-pressed",String(on)); box.append(b); } return box; }],
-    ["Experience",()=>{ const box=el("div"); for(const [i,e] of r.experience.entries()) box.append(el("p",[e.role,e.place,e.when].filter(Boolean).join(", "),"resume-line"),button("Remove",()=>{ const [gone]=r.experience.splice(i,1); save(); draw(); undoNote("That experience was removed.",()=>{ r.experience.splice(i,0,gone); save(); draw(); }); }));
-      const kind=el("select"); kind.id="exp-kind"; for(const [k,l] of R.kinds){ const o=el("option",l); o.value=k; kind.append(o); }
-      const inputs={place:"Where",role:"What I did (job title)",when:"When",what:"Tasks"}; const form=el("div"); const fields={};
-      const kl=el("label","Kind","vs-field"); kl.append(kind); form.append(kl);
-      for(const [k,label] of Object.entries(inputs)){ const i=el("input"); i.id="exp-"+k; fields[k]=i; const l=el("label",label,"vs-field"); l.append(i); form.append(l); }
-      form.append(button("Add",()=>{ r.experience.push({kind:kind.value,...Object.fromEntries(Object.entries(fields).map(([k,i])=>[k,i.value]))}); r=R.clean(r); save(); draw(); },"vs-primary"));
-      box.append(form); return box; }],
-    ["References (optional)",()=>{ const box=el("div"); const t=el("textarea"); t.id="resume-refs"; t.rows=3; t.value=r.references.join("\n"); t.oninput=()=>{ r.references=t.value.split("\n"); save(); }; const l=el("label","One person per line, with how to reach them. Ask them first.","vs-field"); l.append(t); box.append(l); return box; }],
-    ["Print",()=>{ const box=el("div",undefined,"resume-preview"); for(const sec of R.toPrintable(r)){ box.append(el("h4",sec.heading)); for(const line of sec.lines) box.append(el("p",line)); } return box; }]
+function openResume() {
+  const R = resumeKit;
+  const dialog = dayWorkspace.open("My resume");
+  dialog.classList.add("lessons", "resume");
+  const body = el("div");
+  dialog.append(el("p", "Nothing is required. Your resume stays on this device.", "vs-note"), body);
+  let r = R.load(),
+    step = 0;
+  const save = () => R.save(r);
+  const steps = [
+    [
+      "Your name (optional)",
+      () => {
+        const box = el("div");
+        const name = el("input");
+        name.id = "resume-name";
+        name.value = r.name;
+        name.maxLength = R.LIMITS.name;
+        name.oninput = () => {
+          r.name = name.value;
+          save();
+        };
+        const contact = el("input");
+        contact.id = "resume-contact";
+        contact.value = r.contact;
+        contact.maxLength = R.LIMITS.ref;
+        contact.oninput = () => {
+          r.contact = contact.value;
+          save();
+        };
+        const l1 = el("label", "Name", "vs-field");
+        l1.append(name);
+        const l2 = el("label", "Phone or email (optional)", "vs-field");
+        l2.append(contact);
+        box.append(l1, l2);
+        return box;
+      }
+    ],
+    [
+      "Skills",
+      () => {
+        const box = el("div", undefined, "goal-grid");
+        for (const s of R.skillChips) {
+          const on = r.skills.includes(s);
+          const b = button(
+            s,
+            () => {
+              r.skills = on ? r.skills.filter(x => x !== s) : [...r.skills, s];
+              r = R.clean(r);
+              save();
+              draw();
+            },
+            "goal-tile" + (on ? " is-on" : "")
+          );
+          b.setAttribute("aria-pressed", String(on));
+          box.append(b);
+        }
+        return box;
+      }
+    ],
+    [
+      "Experience",
+      () => {
+        const box = el("div");
+        for (const [i, e] of r.experience.entries())
+          box.append(
+            el("p", [e.role, e.place, e.when].filter(Boolean).join(", "), "resume-line"),
+            button("Remove", () => {
+              const [gone] = r.experience.splice(i, 1);
+              save();
+              draw();
+              undoNote("That experience was removed.", () => {
+                r.experience.splice(i, 0, gone);
+                save();
+                draw();
+              });
+            })
+          );
+        const kind = el("select");
+        kind.id = "exp-kind";
+        for (const [k, l] of R.kinds) {
+          const o = el("option", l);
+          o.value = k;
+          kind.append(o);
+        }
+        const inputs = { place: "Where", role: "What I did (job title)", when: "When", what: "Tasks" };
+        const form = el("div");
+        const fields = {};
+        const kl = el("label", "Kind", "vs-field");
+        kl.append(kind);
+        form.append(kl);
+        for (const [k, label] of Object.entries(inputs)) {
+          const i = el("input");
+          i.id = "exp-" + k;
+          fields[k] = i;
+          const l = el("label", label, "vs-field");
+          l.append(i);
+          form.append(l);
+        }
+        form.append(
+          button(
+            "Add",
+            () => {
+              r.experience.push({ kind: kind.value, ...Object.fromEntries(Object.entries(fields).map(([k, i]) => [k, i.value])) });
+              r = R.clean(r);
+              save();
+              draw();
+            },
+            "vs-primary"
+          )
+        );
+        box.append(form);
+        return box;
+      }
+    ],
+    [
+      "References (optional)",
+      () => {
+        const box = el("div");
+        const t = el("textarea");
+        t.id = "resume-refs";
+        t.rows = 3;
+        t.value = r.references.join("\n");
+        t.oninput = () => {
+          r.references = t.value.split("\n");
+          save();
+        };
+        const l = el("label", "One person per line, with how to reach them. Ask them first.", "vs-field");
+        l.append(t);
+        box.append(l);
+        return box;
+      }
+    ],
+    [
+      "Print",
+      () => {
+        const box = el("div", undefined, "resume-preview");
+        for (const sec of R.toPrintable(r)) {
+          box.append(el("h4", sec.heading));
+          for (const line of sec.lines) box.append(el("p", line));
+        }
+        return box;
+      }
+    ]
   ];
-  function draw(){
-    r=R.clean(r);
-    const [title,render]=steps[step];
-    const h=el("h3","Step "+(step+1)+" of "+steps.length+": "+title); h.tabIndex=-1;
-    const nav=el("div",undefined,"vs-actions");
-    const back=button("Back",()=>{ step--; draw(); }); back.disabled=step===0;
-    nav.append(back,step<steps.length-1?button("Next",()=>{ step++; draw(); },"vs-primary"):button("Print my resume",()=>{ const sheet=el("div",undefined,"resume-print"); for(const sec of R.toPrintable(r)){ sheet.append(el("h3",sec.heading)); for(const line of sec.lines) sheet.append(el("p",line)); } printSheet("Resume",[sheet]); },"vs-primary"));
-    body.replaceChildren(h,render(),nav);
+  function draw() {
+    r = R.clean(r);
+    const [title, render] = steps[step];
+    const h = el("h3", "Step " + (step + 1) + " of " + steps.length + ": " + title);
+    h.tabIndex = -1;
+    const nav = el("div", undefined, "vs-actions");
+    const back = button("Back", () => {
+      step--;
+      draw();
+    });
+    back.disabled = step === 0;
+    nav.append(
+      back,
+      step < steps.length - 1
+        ? button(
+            "Next",
+            () => {
+              step++;
+              draw();
+            },
+            "vs-primary"
+          )
+        : button(
+            "Print my resume",
+            () => {
+              const sheet = el("div", undefined, "resume-print");
+              for (const sec of R.toPrintable(r)) {
+                sheet.append(el("h3", sec.heading));
+                for (const line of sec.lines) sheet.append(el("p", line));
+              }
+              printSheet("Resume", [sheet]);
+            },
+            "vs-primary"
+          )
+    );
+    body.replaceChildren(h, render(), nav);
   }
   draw();
 }
 
-function openJobApplication(){
-  const J=jobApplication;
-  const dialog=dayWorkspace.open("Job application (pretend)");
-  dialog.classList.add("lessons","job-application");
-  const KEY="practiceworld.application.v1";
-  let form=(()=>{ try { return JSON.parse(localStorage.getItem(KEY)||"null")||{}; } catch { return {}; } })();
-  form.availability ||= {};
-  let shownDay=0;
-  const save=()=>{ try { localStorage.setItem(KEY,JSON.stringify(form)); } catch {} };
-  const body=el("div"); dialog.append(el("p","Practice only: nothing is sent. Greenway Market (pretend) · Stocker.","vs-note"),body);
-  function draw(){
-    const wrap=el("div");
-    wrap.append(button("Fill from my resume",()=>{ Object.assign(form,J.fromResume(resumeKit.load())); save(); draw(); }));
-    for(const f of J.fields){
-      const input=f.id==="history"||f.id==="references"?el("textarea"):el("input");
-      input.id="app-"+f.id; input.value=form[f.id]||""; input.oninput=()=>{ form[f.id]=input.value; save(); };
-      const l=el("label",f.label,"vs-field"); l.append(input);
-      const tip=el("details",undefined,"app-tip"); tip.append(el("summary","What if I don't know?"),el("p",f.tip));
-      wrap.append(l,tip);
+function openJobApplication() {
+  const J = jobApplication;
+  const dialog = dayWorkspace.open("Job application (pretend)");
+  dialog.classList.add("lessons", "job-application");
+  const KEY = "practiceworld.application.v1";
+  let form = (() => {
+    try {
+      return JSON.parse(localStorage.getItem(KEY) || "null") || {};
+    } catch {
+      return {};
     }
-    const grid=el("table",undefined,"chore-table"); grid.append(el("caption","When can you work?"));
-    const head=el("tr"); head.append(el("th","Time of day"),...J.days.map(d=>el("th",d))); grid.append(head);
-    for(const p of J.parts){ const tr=el("tr"); tr.append(el("th",p)); for(const d of J.days){ const on=(form.availability[d]||[]).includes(p); const b=button(on?"✓":"",()=>{ const list=form.availability[d]||[]; form.availability[d]=on?list.filter(x=>x!==p):[...list,p]; save(); draw(); body.querySelector('[data-slot="'+d+p+'"]')?.focus(); },"chore-cell"+(on?" is-on":"")); b.dataset.slot=d+p; b.setAttribute("aria-label",d+" "+p); b.setAttribute("aria-pressed",String(on)); const td=el("td"); td.append(b); tr.append(td); } grid.append(tr); }
-    const notes=el("ul",undefined,"app-notes"); notes.setAttribute("aria-live","polite");
-    const submit=button("Send it (pretend)",()=>{ const c=J.check(form); notes.replaceChildren(...c.notes.map(n=>el("li",n))); if(c.ready){ body.replaceChildren(el("h3","Application sent (pretend)!"),el("p","In real life, you'd get an email or call. Write down where you applied and the date.","vs-note"),button("Start a new application",()=>{ form={availability:{}}; save(); draw(); })); } },"vs-primary");
-    wrap.append(weekDays(tableScopes(grid),J.days,shownDay,day=>{ shownDay=day; }),grid,notes,submit,button("Print a paper version",()=>{ const sheet=el("div"); for(const f of J.fields){ sheet.append(el("p",f.label+": ______________________________")); } printSheet("Job application",[sheet]); }));
+  })();
+  form.availability ||= {};
+  let shownDay = 0;
+  const save = () => {
+    try {
+      localStorage.setItem(KEY, JSON.stringify(form));
+    } catch {}
+  };
+  const body = el("div");
+  dialog.append(el("p", "Practice only: nothing is sent. Greenway Market (pretend) · Stocker.", "vs-note"), body);
+  function draw() {
+    const wrap = el("div");
+    wrap.append(
+      button("Fill from my resume", () => {
+        Object.assign(form, J.fromResume(resumeKit.load()));
+        save();
+        draw();
+      })
+    );
+    for (const f of J.fields) {
+      const input = f.id === "history" || f.id === "references" ? el("textarea") : el("input");
+      input.id = "app-" + f.id;
+      input.value = form[f.id] || "";
+      input.oninput = () => {
+        form[f.id] = input.value;
+        save();
+      };
+      const l = el("label", f.label, "vs-field");
+      l.append(input);
+      const tip = el("details", undefined, "app-tip");
+      tip.append(el("summary", "What if I don't know?"), el("p", f.tip));
+      wrap.append(l, tip);
+    }
+    const grid = el("table", undefined, "chore-table");
+    grid.append(el("caption", "When can you work?"));
+    const head = el("tr");
+    head.append(el("th", "Time of day"), ...J.days.map(d => el("th", d)));
+    grid.append(head);
+    for (const p of J.parts) {
+      const tr = el("tr");
+      tr.append(el("th", p));
+      for (const d of J.days) {
+        const on = (form.availability[d] || []).includes(p);
+        const b = button(
+          on ? "✓" : "",
+          () => {
+            const list = form.availability[d] || [];
+            form.availability[d] = on ? list.filter(x => x !== p) : [...list, p];
+            save();
+            draw();
+            body.querySelector('[data-slot="' + d + p + '"]')?.focus();
+          },
+          "chore-cell" + (on ? " is-on" : "")
+        );
+        b.dataset.slot = d + p;
+        b.setAttribute("aria-label", d + " " + p);
+        b.setAttribute("aria-pressed", String(on));
+        const td = el("td");
+        td.append(b);
+        tr.append(td);
+      }
+      grid.append(tr);
+    }
+    const notes = el("ul", undefined, "app-notes");
+    notes.setAttribute("aria-live", "polite");
+    const submit = button(
+      "Send it (pretend)",
+      () => {
+        const c = J.check(form);
+        notes.replaceChildren(...c.notes.map(n => el("li", n)));
+        if (c.ready) {
+          body.replaceChildren(
+            el("h3", "Application sent (pretend)!"),
+            el("p", "In real life, you'd get an email or call. Write down where you applied and the date.", "vs-note"),
+            button("Start a new application", () => {
+              form = { availability: {} };
+              save();
+              draw();
+            })
+          );
+        }
+      },
+      "vs-primary"
+    );
+    wrap.append(
+      weekDays(tableScopes(grid), J.days, shownDay, day => {
+        shownDay = day;
+      }),
+      grid,
+      notes,
+      submit,
+      button("Print a paper version", () => {
+        const sheet = el("div");
+        for (const f of J.fields) {
+          sheet.append(el("p", f.label + ": ______________________________"));
+        }
+        printSheet("Job application", [sheet]);
+      })
+    );
     body.replaceChildren(wrap);
   }
   draw();
 }
 
-function openWorkday(){
-  const dialog=dayWorkspace.open("A full workday");
-  dialog.classList.add("lessons","workday");
-  const page=el("div"); dialog.append(page);
-  function pick(){
-    const grid=el("div",undefined,"lesson-choices");
-    for(const t of workTracks()) grid.append(button(t[1],()=>play(t),"lesson-entry"));
-    page.replaceChildren(el("p","Pick a job. You'll get there, clock in, do four tasks, take a break, handle a change, ask for help and clock out.","vs-note"),grid);
+function openWorkday() {
+  const dialog = dayWorkspace.open("A full workday");
+  dialog.classList.add("lessons", "workday");
+  const page = el("div");
+  dialog.append(page);
+  function pick() {
+    const grid = el("div", undefined, "lesson-choices");
+    for (const t of workTracks()) grid.append(button(t[1], () => play(t), "lesson-entry"));
+    page.replaceChildren(
+      el(
+        "p",
+        "Pick a job. You'll get there, clock in, do four tasks, take a break, handle a change, ask for help and clock out.",
+        "vs-note"
+      ),
+      grid
+    );
   }
-  function play(track){
-    const day=workdaySim.build(track,dayKit.find(track[3]),Date.now()%3), picks=[];
-    const show=i=>{
-      if(i>=day.steps.length){ const s=workdaySim.summary(day,picks); const list=el("ol"); day.steps.forEach((st,k)=>list.append(el("li",st.prompt+" "+(st.choices[picks[k]].good?"✓":"Try this next time: "+st.choices.find(c=>c.good).label)))); page.replaceChildren(el("h3","End of the day"),el("p",s.message),list,button("Another day",pick)); globalThis.practiceEvents?.emit("game-tried",{id:"workday"}); return; }
-      const st=day.steps[i], h=el("h3","Step "+(i+1)+" of "+day.steps.length); h.tabIndex=-1;
-      const fb=el("p",undefined,"lesson-feedback"); fb.setAttribute("role","status");
-      const choices=el("div",undefined,"lesson-choices");
-      st.choices.forEach((c,k)=>choices.append(button(c.label,()=>{ picks[i]=k; fb.textContent=(c.good?"Good choice. ":"Hmm. ")+st.why; choices.querySelectorAll("button").forEach(b=>b.disabled=true); next.hidden=false; next.focus(); },"lesson-answer")));
-      const next=button(i===day.steps.length-1?"Finish the day":"Next",()=>show(i+1),"vs-primary"); next.hidden=true;
-      page.replaceChildren(h,sceneWithPeople(track[4],"role-scene",track[5]),el("p",st.prompt,"lesson-prompt"),choices,fb,next);
+  function play(track) {
+    const day = workdaySim.build(track, dayKit.find(track[3]), Date.now() % 3),
+      picks = [];
+    const show = i => {
+      if (i >= day.steps.length) {
+        const s = workdaySim.summary(day, picks);
+        const list = el("ol");
+        day.steps.forEach((st, k) =>
+          list.append(
+            el("li", st.prompt + " " + (st.choices[picks[k]].good ? "✓" : "Try this next time: " + st.choices.find(c => c.good).label))
+          )
+        );
+        page.replaceChildren(el("h3", "End of the day"), el("p", s.message), list, button("Another day", pick));
+        globalThis.practiceEvents?.emit("game-tried", { id: "workday" });
+        return;
+      }
+      const st = day.steps[i],
+        h = el("h3", "Step " + (i + 1) + " of " + day.steps.length);
+      h.tabIndex = -1;
+      const fb = el("p", undefined, "lesson-feedback");
+      fb.setAttribute("role", "status");
+      const choices = el("div", undefined, "lesson-choices");
+      st.choices.forEach((c, k) =>
+        choices.append(
+          button(
+            c.label,
+            () => {
+              picks[i] = k;
+              fb.textContent = (c.good ? "Good choice. " : "Hmm. ") + st.why;
+              choices.querySelectorAll("button").forEach(b => (b.disabled = true));
+              next.hidden = false;
+              next.focus();
+            },
+            "lesson-answer"
+          )
+        )
+      );
+      const next = button(i === day.steps.length - 1 ? "Finish the day" : "Next", () => show(i + 1), "vs-primary");
+      next.hidden = true;
+      page.replaceChildren(h, sceneWithPeople(track[4], "role-scene", track[5]), el("p", st.prompt, "lesson-prompt"), choices, fb, next);
       h.focus();
     };
     show(0);
@@ -126,46 +514,130 @@ function openWorkday(){
   pick();
 }
 
-function openBenefits(){
-  const B=benefitsInfo;
-  const dialog=dayWorkspace.open("Work and benefits basics");
-  dialog.classList.add("lessons","benefits");
-  dialog.addEventListener("close",stopSpeech,{once:true});
-  const counsel=el("aside",undefined,"benefits-counselor");
-  const [ct,cu]=B.sources[B.counselor.source]; const cl=el("a",ct); cl.href=cu; cl.target="_blank"; cl.rel="noopener";
-  counsel.append(el("strong",B.counselor.title),el("p",B.counselor.text),cl);
-  dialog.append(counsel,el("p","General information, checked "+B.checked+". Rules change every year. This is not advice.","vs-note"));
-  for(const e of B.explainers){
-    const box=el("section",undefined,"benefits-card");
-    const list=el("ul");
-    for(const f of e.facts){ const li=el("li"); const [t,u]=B.sources[f.source]; const a=el("a","Source: "+t); a.href=u; a.target="_blank"; a.rel="noopener"; li.append(el("p",f.text),a); list.append(li); }
-    box.append(el("h3",e.title),list,button("Read aloud",()=>practiceAudio.readText(e.facts.map(f=>f.text).join(" "))));
+function openBenefits() {
+  const B = benefitsInfo;
+  const dialog = dayWorkspace.open("Work and benefits basics");
+  dialog.classList.add("lessons", "benefits");
+  dialog.addEventListener("close", stopSpeech, { once: true });
+  const counsel = el("aside", undefined, "benefits-counselor");
+  const [ct, cu] = B.sources[B.counselor.source];
+  const cl = el("a", ct);
+  cl.href = cu;
+  cl.target = "_blank";
+  cl.rel = "noopener";
+  counsel.append(el("strong", B.counselor.title), el("p", B.counselor.text), cl);
+  dialog.append(
+    counsel,
+    el("p", "General information, checked " + B.checked + ". Rules change every year. This is not advice.", "vs-note")
+  );
+  for (const e of B.explainers) {
+    const box = el("section", undefined, "benefits-card");
+    const list = el("ul");
+    for (const f of e.facts) {
+      const li = el("li");
+      const [t, u] = B.sources[f.source];
+      const a = el("a", "Source: " + t);
+      a.href = u;
+      a.target = "_blank";
+      a.rel = "noopener";
+      li.append(el("p", f.text), a);
+      list.append(li);
+    }
+    box.append(
+      el("h3", e.title),
+      list,
+      button("Read aloud", () => practiceAudio.readText(e.facts.map(f => f.text).join(" ")))
+    );
     dialog.append(box);
   }
 }
 
-function openJobCoach(){ holdToOpen("Open job coach mode",showJobCoach); }
-function showJobCoach(){
-  const dialog=dayWorkspace.open("Job coach mode");
-  dialog.classList.add("lessons","job-coach");
-  const body=el("div"); dialog.append(el("p","Pick a job track and the tasks to practice. Then print a checklist for the real job. Add the person's own photos to My day steps to put them on the checklist.","vs-note"),body);
-  function pickTrack(){
-    const grid=el("div",undefined,"lesson-choices");
-    for(const t of workTracks()) grid.append(button(t[1],()=>pickTasks(t),"lesson-entry"));
+function openJobCoach() {
+  holdToOpen("Open job coach mode", showJobCoach);
+}
+function showJobCoach() {
+  const dialog = dayWorkspace.open("Job coach mode");
+  dialog.classList.add("lessons", "job-coach");
+  const body = el("div");
+  dialog.append(
+    el(
+      "p",
+      "Pick a job track and the tasks to practice. Then print a checklist for the real job. Add the person's own photos to My day steps to put them on the checklist.",
+      "vs-note"
+    ),
+    body
+  );
+  function pickTrack() {
+    const grid = el("div", undefined, "lesson-choices");
+    for (const t of workTracks()) grid.append(button(t[1], () => pickTasks(t), "lesson-entry"));
     body.replaceChildren(grid);
   }
-  function pickTasks(track){
-    const routine=dayKit.find(track[3]);
-    const boxes=el("fieldset"); boxes.append(el("legend","Tasks to practice"));
-    for(const s of routine.steps){ const l=el("label",undefined,"interview-check"), c=el("input"); c.type="checkbox"; c.value=s.label; c.checked=true; l.append(c,document.createTextNode(" "+s.emoji+" "+s.label)); boxes.append(l); }
-    const make=button("Make the practice set",()=>{ const set=jobCoach.buildSet(track,routine,[...boxes.querySelectorAll("input:checked")].map(i=>i.value)); show(set); },"vs-primary");
-    body.replaceChildren(el("h3",track[1]),boxes,make,button("Pick another track",pickTrack));
+  function pickTasks(track) {
+    const routine = dayKit.find(track[3]);
+    const boxes = el("fieldset");
+    boxes.append(el("legend", "Tasks to practice"));
+    for (const s of routine.steps) {
+      const l = el("label", undefined, "interview-check"),
+        c = el("input");
+      c.type = "checkbox";
+      c.value = s.label;
+      c.checked = true;
+      l.append(c, document.createTextNode(" " + s.emoji + " " + s.label));
+      boxes.append(l);
+    }
+    const make = button(
+      "Make the practice set",
+      () => {
+        const set = jobCoach.buildSet(
+          track,
+          routine,
+          [...boxes.querySelectorAll("input:checked")].map(i => i.value)
+        );
+        show(set);
+      },
+      "vs-primary"
+    );
+    body.replaceChildren(el("h3", track[1]), boxes, make, button("Pick another track", pickTrack));
   }
-  function show(set){
-    const lines=jobCoach.checklist(set,photoStore.loadMap());
-    const list=el("ol",undefined,"coach-list"); for(const l of lines) list.append(el("li",l.emoji+" "+l.text+(l.photo?" (has a photo)":"")));
-    const sheet=async()=>{ const s=el("div",undefined,"coach-sheet"); s.append(el("h2",set.title+" checklist")); for(const l of lines){ const row=el("div",undefined,"recipe-card"); row.append(el("span","☐")); if(l.photo){ const src=await photoStore.url(l.photo).catch(()=>null); if(src){ const img=el("img",undefined,"coach-photo"); img.src=src; img.alt=""; row.append(img); } } row.append(el("strong",l.emoji+" "+l.text)); s.append(row); } printSheet(set.title+" checklist",[s]); };
-    body.replaceChildren(el("h3",set.title+": practice set"),list,button("Practice these steps",()=>{ dialog.close(); dayWorkspace.addToDay(set.routine); dayWorkspace.openSteps(set.routine); },"vs-primary"),button("Print the checklist",sheet),button("Start over",pickTrack));
+  function show(set) {
+    const lines = jobCoach.checklist(set, photoStore.loadMap());
+    const list = el("ol", undefined, "coach-list");
+    for (const l of lines) list.append(el("li", l.emoji + " " + l.text + (l.photo ? " (has a photo)" : "")));
+    const sheet = async () => {
+      const s = el("div", undefined, "coach-sheet");
+      s.append(el("h2", set.title + " checklist"));
+      for (const l of lines) {
+        const row = el("div", undefined, "recipe-card");
+        row.append(el("span", "☐"));
+        if (l.photo) {
+          const src = await photoStore.url(l.photo).catch(() => null);
+          if (src) {
+            const img = el("img", undefined, "coach-photo");
+            img.src = src;
+            img.alt = "";
+            row.append(img);
+          }
+        }
+        row.append(el("strong", l.emoji + " " + l.text));
+        s.append(row);
+      }
+      printSheet(set.title + " checklist", [s]);
+    };
+    body.replaceChildren(
+      el("h3", set.title + ": practice set"),
+      list,
+      button(
+        "Practice these steps",
+        () => {
+          dialog.close();
+          dayWorkspace.addToDay(set.routine);
+          dayWorkspace.openSteps(set.routine);
+        },
+        "vs-primary"
+      ),
+      button("Print the checklist", sheet),
+      button("Start over", pickTrack)
+    );
   }
   pickTrack();
 }

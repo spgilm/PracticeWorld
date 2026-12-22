@@ -1,49 +1,285 @@
 /** ui-jigsaw.js — Jigsaw puzzles: drag a piece, or pick a piece and then a space (roadmap item 173). */
-function openJigsaw(){
-  const J=jigsaw, NS="http://www.w3.org/2000/svg", dialog=dayWorkspace.open("Jigsaw puzzles"), page=el("div"); dialog.classList.add("lessons","jigsaw"); dialog.append(page);
-  let count="6", own=null; const urls=[]; dialog.addEventListener("close",()=>{ for(const u of urls) URL.revokeObjectURL(u); },{once:true});
-  const title=t=>{ const h=el("h3",t); h.tabIndex=-1; return h; };
-  const make=(tag,attrs,html="")=>{ const n=document.createElementNS(NS,tag); for(const [k,v] of Object.entries(attrs)) n.setAttribute(k,v); n.innerHTML=html; return n; };
+function openJigsaw() {
+  const J = jigsaw,
+    NS = "http://www.w3.org/2000/svg",
+    dialog = dayWorkspace.open("Jigsaw puzzles"),
+    page = el("div");
+  dialog.classList.add("lessons", "jigsaw");
+  dialog.append(page);
+  let count = "6",
+    own = null;
+  const urls = [];
+  dialog.addEventListener(
+    "close",
+    () => {
+      for (const u of urls) URL.revokeObjectURL(u);
+    },
+    { once: true }
+  );
+  const title = t => {
+    const h = el("h3", t);
+    h.tabIndex = -1;
+    return h;
+  };
+  const make = (tag, attrs, html = "") => {
+    const n = document.createElementNS(NS, tag);
+    for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
+    n.innerHTML = html;
+    return n;
+  };
   /** A town scene as an image, so every piece can show its own part of it. */
-  function sceneUrl([,,setting,people]){
-    const s=sceneWithPeople(setting,"jigsaw-scene",people.map(p=>{ const [name,doing]=p.split("/"); return doing?{name,doing}:name; })); s.setAttribute("xmlns",NS); s.setAttribute("width",J.W); s.setAttribute("height",J.H); s.setAttribute("preserveAspectRatio","xMidYMax slice"); s.querySelectorAll(".avatar-lid").forEach(n=>n.remove());
-    const url=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(s)],{type:"image/svg+xml"})); urls.push(url); return url;
+  function sceneUrl([, , setting, people]) {
+    const s = sceneWithPeople(
+      setting,
+      "jigsaw-scene",
+      people.map(p => {
+        const [name, doing] = p.split("/");
+        return doing ? { name, doing } : name;
+      })
+    );
+    s.setAttribute("xmlns", NS);
+    s.setAttribute("width", J.W);
+    s.setAttribute("height", J.H);
+    s.setAttribute("preserveAspectRatio", "xMidYMax slice");
+    s.querySelectorAll(".avatar-lid").forEach(n => n.remove());
+    const url = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(s)], { type: "image/svg+xml" }));
+    urls.push(url);
+    return url;
   }
   /** Your own photo, made smaller and cut to the shape of the puzzle. It is never saved. */
-  async function photoUrl(file){ const image=await createImageBitmap(file), c=el("canvas"), k=Math.max(J.W*2/image.width,J.H*2/image.height); c.width=J.W*2; c.height=J.H*2; c.getContext("2d").drawImage(image,(c.width-image.width*k)/2,(c.height-image.height*k)/2,image.width*k,image.height*k); const blob=await new Promise(done=>c.toBlob(done,"image/jpeg",.85)), url=URL.createObjectURL(blob); urls.push(url); return url; }
-  function menu(focus){
-    const h=title("Pick a picture"), grid=el("div",undefined,"main-street-grid"), file=el("input"), label=el("label","Use my own photo","vs-field"), note=el("p",undefined,"vs-note"); note.setAttribute("role","status");
-    for(const p of J.pictures){ const b=button("",()=>play(p[1],sceneUrl(p)),"main-street-place"); b.append(sceneWithPeople(p[2],"practice-thumbnail",p[3].map(x=>x.split("/")[0])),el("span",p[1])); grid.append(b); }
-    file.type="file"; file.accept="image/*"; file.onchange=async()=>{ if(!file.files[0]) return; note.textContent="Cutting your photo…"; try { play("My photo",await photoUrl(file.files[0])); } catch { note.textContent="That picture could not be opened. Try another one."; } }; label.append(file);
-    page.replaceChildren(h,el("h4","How many pieces?"),pickRow("How many pieces",Object.keys(J.sizes).map(n=>[n,n+" pieces"]),()=>[count],v=>{ count=v; }),grid,label,el("p","Your photo stays on this device and is not kept.","vs-note"),note); if(focus) h.focus();
+  async function photoUrl(file) {
+    const image = await createImageBitmap(file),
+      c = el("canvas"),
+      k = Math.max((J.W * 2) / image.width, (J.H * 2) / image.height);
+    c.width = J.W * 2;
+    c.height = J.H * 2;
+    c.getContext("2d").drawImage(
+      image,
+      (c.width - image.width * k) / 2,
+      (c.height - image.height * k) / 2,
+      image.width * k,
+      image.height * k
+    );
+    const blob = await new Promise(done => c.toBlob(done, "image/jpeg", 0.85)),
+      url = URL.createObjectURL(blob);
+    urls.push(url);
+    return url;
   }
-  function play(name,url){
-    let s=J.start(Number(count),Math.floor(Math.random()*1e6)), held=null; const z=s.z, pad=Math.min(z.w,z.h)*.22, h=title(name+" · "+count+" pieces"), say=el("p",undefined,"jigsaw-say"), board=el("div",undefined,"jigsaw-board"), tray=el("div",undefined,"jigsaw-tray"), tools=el("div",undefined,"day-actions");
-    say.setAttribute("role","status"); tray.setAttribute("role","group"); tray.setAttribute("aria-label","Pieces"); board.setAttribute("role","group"); board.setAttribute("aria-label","Puzzle"); board.style.setProperty("--across",z.cols);
-    const clip="jig"+Date.now().toString(36);
+  function menu(focus) {
+    const h = title("Pick a picture"),
+      grid = el("div", undefined, "main-street-grid"),
+      file = el("input"),
+      label = el("label", "Use my own photo", "vs-field"),
+      note = el("p", undefined, "vs-note");
+    note.setAttribute("role", "status");
+    for (const p of J.pictures) {
+      const b = button("", () => play(p[1], sceneUrl(p)), "main-street-place");
+      b.append(
+        sceneWithPeople(
+          p[2],
+          "practice-thumbnail",
+          p[3].map(x => x.split("/")[0])
+        ),
+        el("span", p[1])
+      );
+      grid.append(b);
+    }
+    file.type = "file";
+    file.accept = "image/*";
+    file.onchange = async () => {
+      if (!file.files[0]) return;
+      note.textContent = "Cutting your photo…";
+      try {
+        play("My photo", await photoUrl(file.files[0]));
+      } catch {
+        note.textContent = "That picture could not be opened. Try another one.";
+      }
+    };
+    label.append(file);
+    page.replaceChildren(
+      h,
+      el("h4", "How many pieces?"),
+      pickRow(
+        "How many pieces",
+        Object.keys(J.sizes).map(n => [n, n + " pieces"]),
+        () => [count],
+        v => {
+          count = v;
+        }
+      ),
+      grid,
+      label,
+      el("p", "Your photo stays on this device and is not kept.", "vs-note"),
+      note
+    );
+    if (focus) h.focus();
+  }
+  function play(name, url) {
+    let s = J.start(Number(count), Math.floor(Math.random() * 1e6)),
+      held = null;
+    const z = s.z,
+      pad = Math.min(z.w, z.h) * 0.22,
+      h = title(name + " · " + count + " pieces"),
+      say = el("p", undefined, "jigsaw-say"),
+      board = el("div", undefined, "jigsaw-board"),
+      tray = el("div", undefined, "jigsaw-tray"),
+      tools = el("div", undefined, "day-actions");
+    say.setAttribute("role", "status");
+    tray.setAttribute("role", "group");
+    tray.setAttribute("aria-label", "Pieces");
+    board.setAttribute("role", "group");
+    board.setAttribute("aria-label", "Puzzle");
+    board.style.setProperty("--across", z.cols);
+    const clip = "jig" + Date.now().toString(36);
     /** One piece, drawn a little larger than its space so the bumps show. */
-    const art=p=>make("svg",{viewBox:[p.x-pad,p.y-pad,z.w+pad*2,z.h+pad*2].join(" "),"aria-hidden":"true",class:"jigsaw-art"},'<clipPath id="'+clip+"-"+p.i+'"><path d="'+J.outline(p,z)+'"/></clipPath><image href="'+url+'" width="'+J.W+'" height="'+J.H+'" preserveAspectRatio="none" clip-path="url(#'+clip+"-"+p.i+')"/><path d="'+J.outline(p,z)+'" fill="none" stroke="#1f2d44" stroke-width="'+(count==="48"?1.6:2.4)+'" stroke-linejoin="round"/>');
-    const nameOf=i=>"Piece "+(i+1)+", "+J.kind(z.pieces[i],z);
-    const spaces=z.pieces.map(p=>{ const b=button("",()=>try_(p.i),"jigsaw-space"); b.dataset.space=p.i; b.setAttribute("aria-label","Space, row "+(p.r+1)+", number "+(p.c+1)); board.append(b); return b; });
-    function hold(i){ held=held===i?null:i; for(const b of tray.children) b.setAttribute("aria-pressed",String(Number(b.dataset.piece)===held)); say.textContent=held===null?"Put down.":nameOf(held)+". Now pick a space."; }
-    function try_(space,piece=held){
-      if(piece===null){ say.textContent="Pick a piece first."; return false; }
-      const r=J.put(s,piece,space); if(!r.fits){ say.textContent="Not there. "+J.tip(z,piece,space); return false; }
-      s=r.state; held=null; const b=tray.querySelector('[data-piece="'+piece+'"]'), next=b.nextElementSibling||b.previousElementSibling, focus=tray.contains(document.activeElement)||spaces.includes(document.activeElement); b.remove(); const cell=spaces[space]; cell.disabled=true; cell.classList.add("is-full"); cell.setAttribute("aria-label",nameOf(piece)+", in place"); cell.append(art(z.pieces[piece]));
-      if(J.done(s)) finish(); else { say.textContent="It fits! "+s.tray.length+" to go."; if(focus) next?.focus(); } return true;
+    const art = p =>
+      make(
+        "svg",
+        { viewBox: [p.x - pad, p.y - pad, z.w + pad * 2, z.h + pad * 2].join(" "), "aria-hidden": "true", class: "jigsaw-art" },
+        '<clipPath id="' +
+          clip +
+          "-" +
+          p.i +
+          '"><path d="' +
+          J.outline(p, z) +
+          '"/></clipPath><image href="' +
+          url +
+          '" width="' +
+          J.W +
+          '" height="' +
+          J.H +
+          '" preserveAspectRatio="none" clip-path="url(#' +
+          clip +
+          "-" +
+          p.i +
+          ')"/><path d="' +
+          J.outline(p, z) +
+          '" fill="none" stroke="#1f2d44" stroke-width="' +
+          (count === "48" ? 1.6 : 2.4) +
+          '" stroke-linejoin="round"/>'
+      );
+    const nameOf = i => "Piece " + (i + 1) + ", " + J.kind(z.pieces[i], z);
+    const spaces = z.pieces.map(p => {
+      const b = button("", () => try_(p.i), "jigsaw-space");
+      b.dataset.space = p.i;
+      b.setAttribute("aria-label", "Space, row " + (p.r + 1) + ", number " + (p.c + 1));
+      board.append(b);
+      return b;
+    });
+    function hold(i) {
+      held = held === i ? null : i;
+      for (const b of tray.children) b.setAttribute("aria-pressed", String(Number(b.dataset.piece) === held));
+      say.textContent = held === null ? "Put down." : nameOf(held) + ". Now pick a space.";
     }
-    function finish(){ say.textContent="You finished the puzzle!"; board.classList.add("is-done"); tray.remove(); globalThis.practiceEvents?.emit("game-tried",{id:"jigsaw"}); tools.replaceChildren(button("Do it again",()=>{ play(name,url); page.querySelector("h3").focus(); },"vs-primary"),button("Pick another picture",()=>menu(true))); tools.firstChild.focus(); }
-    for(const i of s.tray){
-      const b=button("",()=>{ if(!b.dataset.moved) hold(i); delete b.dataset.moved; },"jigsaw-piece"); b.dataset.piece=i; b.setAttribute("aria-pressed","false"); b.setAttribute("aria-label",nameOf(i)); b.append(art(z.pieces[i])); tray.append(b);
+    function try_(space, piece = held) {
+      if (piece === null) {
+        say.textContent = "Pick a piece first.";
+        return false;
+      }
+      const r = J.put(s, piece, space);
+      if (!r.fits) {
+        say.textContent = "Not there. " + J.tip(z, piece, space);
+        return false;
+      }
+      s = r.state;
+      held = null;
+      const b = tray.querySelector('[data-piece="' + piece + '"]'),
+        next = b.nextElementSibling || b.previousElementSibling,
+        focus = tray.contains(document.activeElement) || spaces.includes(document.activeElement);
+      b.remove();
+      const cell = spaces[space];
+      cell.disabled = true;
+      cell.classList.add("is-full");
+      cell.setAttribute("aria-label", nameOf(piece) + ", in place");
+      cell.append(art(z.pieces[piece]));
+      if (J.done(s)) finish();
+      else {
+        say.textContent = "It fits! " + s.tray.length + " to go.";
+        if (focus) next?.focus();
+      }
+      return true;
+    }
+    function finish() {
+      say.textContent = "You finished the puzzle!";
+      board.classList.add("is-done");
+      tray.remove();
+      globalThis.practiceEvents?.emit("game-tried", { id: "jigsaw" });
+      tools.replaceChildren(
+        button(
+          "Do it again",
+          () => {
+            play(name, url);
+            page.querySelector("h3").focus();
+          },
+          "vs-primary"
+        ),
+        button("Pick another picture", () => menu(true))
+      );
+      tools.firstChild.focus();
+    }
+    for (const i of s.tray) {
+      const b = button(
+        "",
+        () => {
+          if (!b.dataset.moved) hold(i);
+          delete b.dataset.moved;
+        },
+        "jigsaw-piece"
+      );
+      b.dataset.piece = i;
+      b.setAttribute("aria-pressed", "false");
+      b.setAttribute("aria-label", nameOf(i));
+      b.append(art(z.pieces[i]));
+      tray.append(b);
       // Drag: follow the finger or mouse, and click in when it lands on the right space.
-      let from=null; b.addEventListener("pointerdown",e=>{ if(e.button) return; from=[e.clientX,e.clientY]; });
-      b.addEventListener("pointermove",e=>{ if(!from) return; const dx=e.clientX-from[0], dy=e.clientY-from[1]; if(!b.classList.contains("is-moving")){ if(Math.hypot(dx,dy)<10||e.pointerType==="touch"&&Math.abs(dx)>Math.abs(dy)) return; b.setPointerCapture(e.pointerId); b.classList.add("is-moving"); } b.style.transform="translate("+dx+"px,"+dy+"px)"; });
-      const drop=e=>{ if(!from) return; from=null; if(!b.classList.contains("is-moving")) return; b.classList.remove("is-moving"); b.style.transform=""; b.dataset.moved="1"; setTimeout(()=>delete b.dataset.moved,0); if(e.type==="pointercancel") return; const cell=document.elementsFromPoint(e.clientX,e.clientY).find(n=>n.classList?.contains("jigsaw-space")); if(cell) try_(Number(cell.dataset.space),i); };
-      b.addEventListener("pointerup",drop); b.addEventListener("pointercancel",drop);
+      let from = null;
+      b.addEventListener("pointerdown", e => {
+        if (e.button) return;
+        from = [e.clientX, e.clientY];
+      });
+      b.addEventListener("pointermove", e => {
+        if (!from) return;
+        const dx = e.clientX - from[0],
+          dy = e.clientY - from[1];
+        if (!b.classList.contains("is-moving")) {
+          if (Math.hypot(dx, dy) < 10 || (e.pointerType === "touch" && Math.abs(dx) > Math.abs(dy))) return;
+          b.setPointerCapture(e.pointerId);
+          b.classList.add("is-moving");
+        }
+        b.style.transform = "translate(" + dx + "px," + dy + "px)";
+      });
+      const drop = e => {
+        if (!from) return;
+        from = null;
+        if (!b.classList.contains("is-moving")) return;
+        b.classList.remove("is-moving");
+        b.style.transform = "";
+        b.dataset.moved = "1";
+        setTimeout(() => delete b.dataset.moved, 0);
+        if (e.type === "pointercancel") return;
+        const cell = document.elementsFromPoint(e.clientX, e.clientY).find(n => n.classList?.contains("jigsaw-space"));
+        if (cell) try_(Number(cell.dataset.space), i);
+      };
+      b.addEventListener("pointerup", drop);
+      b.addEventListener("pointercancel", drop);
     }
-    tools.append(button("Show me one",()=>{ const i=J.hint(s); try_(i,i); }),button("See the picture",()=>{ peek.hidden=!peek.hidden; }),button("Pick another picture",()=>menu(true)));
-    const peek=el("img",undefined,"jigsaw-peek"); peek.src=url; peek.alt="The finished picture: "+name; peek.hidden=true;
-    page.replaceChildren(h,say,board,tray,tools,peek); say.textContent="Pick a piece, then pick its space. You can also drag it."; h.focus();
+    tools.append(
+      button("Show me one", () => {
+        const i = J.hint(s);
+        try_(i, i);
+      }),
+      button("See the picture", () => {
+        peek.hidden = !peek.hidden;
+      }),
+      button("Pick another picture", () => menu(true))
+    );
+    const peek = el("img", undefined, "jigsaw-peek");
+    peek.src = url;
+    peek.alt = "The finished picture: " + name;
+    peek.hidden = true;
+    page.replaceChildren(h, say, board, tray, tools, peek);
+    say.textContent = "Pick a piece, then pick its space. You can also drag it.";
+    h.focus();
   }
   menu();
 }

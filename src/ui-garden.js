@@ -1,30 +1,139 @@
 /** ui-garden.js — My garden: plant, water, pick, then keep, share or sell (roadmap item 177). */
-function openMyGarden(){
-  const G=myGarden, dialog=dayWorkspace.open("My garden"), page=el("div"); dialog.classList.add("lessons","my-garden"); dialog.append(page);
-  const NS="http://www.w3.org/2000/svg", fmt=c=>"$"+(c/100).toFixed(2), today=new Date(), when=G.season(today), v=G.visit(G.load(localStorage),today); let s=v.state;
-  const keep=()=>{ if(!G.save(localStorage,s)) announce("This browser is not saving right now."); }; keep();
-  const say=el("p",undefined,"lesson-feedback"); say.setAttribute("role","status"); say.textContent=G.away(v.days);
-  const picture=p=>{ const a=document.createElementNS(NS,"svg"); a.setAttribute("viewBox","0 0 120 130"); a.setAttribute("aria-hidden","true"); a.innerHTML=G.art(p,when==="winter"); return a; };
-  function draw(focus){
-    const beds=el("div",undefined,"garden-beds"), basket=el("section",undefined,"garden-basket");
-    s.plots.forEach((p,i)=>{
-      const x=p&&G.find(p.k), bed=el("div",undefined,"garden-bed"), h=el("h4",p?x.name:"Empty bed"), tools=el("div",undefined,"day-actions"); bed.dataset.bed=i;
-      if(!p) tools.append(button("Plant in bed "+(i+1),()=>seeds(i),"vs-primary"));
-      else if(G.ready(p)) tools.append(button("Pick the "+x.name.toLowerCase(),()=>{ s=G.pick(s,i); keep(); say.textContent="You picked "+x.gives+" "+x.name.toLowerCase()+"."; draw(i); },"vs-primary"));
-      else { const wet=p.w===G.dayOf(today), b=button(wet?"Watered today":"Water the "+x.name.toLowerCase(),()=>{ s=G.water(s,i,today); keep(); say.textContent="The "+x.name.toLowerCase()+" got water."; draw(i); }); b.disabled=wet; tools.append(b); }
-      bed.append(picture(p),h,el("p",p?G.words[G.stage(p)]:"Ready for seeds","vs-note"),tools); beds.append(bed);
+function openMyGarden() {
+  const G = myGarden,
+    dialog = dayWorkspace.open("My garden"),
+    page = el("div");
+  dialog.classList.add("lessons", "my-garden");
+  dialog.append(page);
+  const NS = "http://www.w3.org/2000/svg",
+    fmt = c => "$" + (c / 100).toFixed(2),
+    today = new Date(),
+    when = G.season(today),
+    v = G.visit(G.load(localStorage), today);
+  let s = v.state;
+  const keep = () => {
+    if (!G.save(localStorage, s)) announce("This browser is not saving right now.");
+  };
+  keep();
+  const say = el("p", undefined, "lesson-feedback");
+  say.setAttribute("role", "status");
+  say.textContent = G.away(v.days);
+  const picture = p => {
+    const a = document.createElementNS(NS, "svg");
+    a.setAttribute("viewBox", "0 0 120 130");
+    a.setAttribute("aria-hidden", "true");
+    a.innerHTML = G.art(p, when === "winter");
+    return a;
+  };
+  function draw(focus) {
+    const beds = el("div", undefined, "garden-beds"),
+      basket = el("section", undefined, "garden-basket");
+    s.plots.forEach((p, i) => {
+      const x = p && G.find(p.k),
+        bed = el("div", undefined, "garden-bed"),
+        h = el("h4", p ? x.name : "Empty bed"),
+        tools = el("div", undefined, "day-actions");
+      bed.dataset.bed = i;
+      if (!p) tools.append(button("Plant in bed " + (i + 1), () => seeds(i), "vs-primary"));
+      else if (G.ready(p))
+        tools.append(
+          button(
+            "Pick the " + x.name.toLowerCase(),
+            () => {
+              s = G.pick(s, i);
+              keep();
+              say.textContent = "You picked " + x.gives + " " + x.name.toLowerCase() + ".";
+              draw(i);
+            },
+            "vs-primary"
+          )
+        );
+      else {
+        const wet = p.w === G.dayOf(today),
+          b = button(wet ? "Watered today" : "Water the " + x.name.toLowerCase(), () => {
+            s = G.water(s, i, today);
+            keep();
+            say.textContent = "The " + x.name.toLowerCase() + " got water.";
+            draw(i);
+          });
+        b.disabled = wet;
+        tools.append(b);
+      }
+      bed.append(picture(p), h, el("p", p ? G.words[G.stage(p)] : "Ready for seeds", "vs-note"), tools);
+      beds.append(bed);
     });
-    basket.append(el("h3","My basket"));
-    const list=Object.entries(s.basket); if(!list.length) basket.append(el("p","Your basket is empty. Things you pick go here."));
-    for(const [id,n] of list){ const x=G.find(id), row=el("div",undefined,"garden-row"), name=x.name.toLowerCase(); row.append(el("strong",x.pic+" "+n+" "+name),button("Share the "+name,()=>{ s=G.share(s,id); keep(); say.textContent="“Thank you! These look great,” says your neighbor."; draw("basket"); }),button("Sell the "+name+" for "+fmt(n*x.price),()=>{ s=G.sell(s,id); keep(); say.textContent="You sold them at the market for "+fmt(n*x.price)+"."; draw("basket"); })); basket.append(row); }
-    basket.append(el("p","Money jar: "+fmt(s.jar)+". Shared with neighbors: "+s.shared+"."));
-    page.replaceChildren(el("p","Plants grow between your visits. You can come back tomorrow or next month. Nothing dies."),el("p",{winter:"It’s winter, so most plants grow slowly. Kale likes the cold.",spring:"It’s spring. Lettuce, carrots and strawberries grow fast.",summer:"It’s summer. Tomatoes and sunflowers grow fast.",fall:"It’s fall. Pumpkins and kale grow fast."}[when],"vs-note"),say,beds,basket);
-    if(focus==="basket") (basket.querySelector("button")||basket.querySelector("h3")).focus?.(); else if(focus!==undefined) (beds.children[focus].querySelector("button:not(:disabled)")||beds.children[(focus+1)%G.PLOTS].querySelector("button"))?.focus();
+    basket.append(el("h3", "My basket"));
+    const list = Object.entries(s.basket);
+    if (!list.length) basket.append(el("p", "Your basket is empty. Things you pick go here."));
+    for (const [id, n] of list) {
+      const x = G.find(id),
+        row = el("div", undefined, "garden-row"),
+        name = x.name.toLowerCase();
+      row.append(
+        el("strong", x.pic + " " + n + " " + name),
+        button("Share the " + name, () => {
+          s = G.share(s, id);
+          keep();
+          say.textContent = "“Thank you! These look great,” says your neighbor.";
+          draw("basket");
+        }),
+        button("Sell the " + name + " for " + fmt(n * x.price), () => {
+          s = G.sell(s, id);
+          keep();
+          say.textContent = "You sold them at the market for " + fmt(n * x.price) + ".";
+          draw("basket");
+        })
+      );
+      basket.append(row);
+    }
+    basket.append(el("p", "Money jar: " + fmt(s.jar) + ". Shared with neighbors: " + s.shared + "."));
+    page.replaceChildren(
+      el("p", "Plants grow between your visits. You can come back tomorrow or next month. Nothing dies."),
+      el(
+        "p",
+        {
+          winter: "It’s winter, so most plants grow slowly. Kale likes the cold.",
+          spring: "It’s spring. Lettuce, carrots and strawberries grow fast.",
+          summer: "It’s summer. Tomatoes and sunflowers grow fast.",
+          fall: "It’s fall. Pumpkins and kale grow fast."
+        }[when],
+        "vs-note"
+      ),
+      say,
+      beds,
+      basket
+    );
+    if (focus === "basket") (basket.querySelector("button") || basket.querySelector("h3")).focus?.();
+    else if (focus !== undefined)
+      (
+        beds.children[focus].querySelector("button:not(:disabled)") || beds.children[(focus + 1) % G.PLOTS].querySelector("button")
+      )?.focus();
   }
-  function seeds(i){
-    const h=el("h3","What will you plant?"); h.tabIndex=-1; const list=el("div",undefined,"garden-seeds");
-    for(const x of G.kinds){ const b=button("",()=>{ s=G.plant(s,i,x.id); keep(); say.textContent="You planted "+x.name.toLowerCase()+" in bed "+(i+1)+"."; draw(i); }), days=Math.ceil(x.need/G.speed(x,when)); b.append(picture({k:x.id,g:x.need,w:""}),el("strong",x.name),el("span","About "+days+" days"+(x.like.includes(when)?". Likes this season":""))); list.append(b); }
-    page.replaceChildren(h,list,button("Back to my garden",()=>draw(i))); h.focus();
+  function seeds(i) {
+    const h = el("h3", "What will you plant?");
+    h.tabIndex = -1;
+    const list = el("div", undefined, "garden-seeds");
+    for (const x of G.kinds) {
+      const b = button("", () => {
+          s = G.plant(s, i, x.id);
+          keep();
+          say.textContent = "You planted " + x.name.toLowerCase() + " in bed " + (i + 1) + ".";
+          draw(i);
+        }),
+        days = Math.ceil(x.need / G.speed(x, when));
+      b.append(
+        picture({ k: x.id, g: x.need, w: "" }),
+        el("strong", x.name),
+        el("span", "About " + days + " days" + (x.like.includes(when) ? ". Likes this season" : ""))
+      );
+      list.append(b);
+    }
+    page.replaceChildren(
+      h,
+      list,
+      button("Back to my garden", () => draw(i))
+    );
+    h.focus();
   }
   draw();
 }

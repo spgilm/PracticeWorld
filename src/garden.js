@@ -1,73 +1,253 @@
 /** garden.js — A garden that grows between visits (roadmap item 177). Growth comes from dates, and only ever goes up.
  * Nothing dies: when you are away, a neighbor waters. All of it stays on this device. */
-const myGarden=(()=>{
+const myGarden = (() => {
   "use strict";
-  const KEY="practiceworld.garden.v1", PLOTS=6, DAY=864e5, MOST_DAYS=60;
+  const KEY = "practiceworld.garden.v1",
+    PLOTS = 6,
+    DAY = 864e5,
+    MOST_DAYS = 60;
   // need: growing days. like: the seasons it grows fastest in. gives: how many you pick.
-  const k=(id,name,pic,need,like,gives,price)=>Object.freeze({id,name,pic,need,like,gives,price});
-  const kinds=Object.freeze([
-    k("lettuce","Lettuce","🥬",4,["spring","fall"],2,100),k("radish","Radishes","🌱",3,["spring","fall"],4,50),k("tomato","Tomatoes","🍅",8,["summer"],5,75),k("sunflower","Sunflowers","🌻",9,["summer"],2,200),
-    k("carrot","Carrots","🥕",7,["spring","fall"],5,50),k("strawberry","Strawberries","🍓",6,["spring","summer"],8,50),k("pumpkin","Pumpkins","🎃",12,["fall","summer"],1,500),k("kale","Kale","🥬",5,["fall","winter"],3,100)
+  const k = (id, name, pic, need, like, gives, price) => Object.freeze({ id, name, pic, need, like, gives, price });
+  const kinds = Object.freeze([
+    k("lettuce", "Lettuce", "🥬", 4, ["spring", "fall"], 2, 100),
+    k("radish", "Radishes", "🌱", 3, ["spring", "fall"], 4, 50),
+    k("tomato", "Tomatoes", "🍅", 8, ["summer"], 5, 75),
+    k("sunflower", "Sunflowers", "🌻", 9, ["summer"], 2, 200),
+    k("carrot", "Carrots", "🥕", 7, ["spring", "fall"], 5, 50),
+    k("strawberry", "Strawberries", "🍓", 6, ["spring", "summer"], 8, 50),
+    k("pumpkin", "Pumpkins", "🎃", 12, ["fall", "summer"], 1, 500),
+    k("kale", "Kale", "🥬", 5, ["fall", "winter"], 3, 100)
   ]);
-  const find=id=>kinds.find(x=>x.id===id)||null;
-  const pad=n=>String(n).padStart(2,"0"), dayOf=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
-  const daysBetween=(a,b)=>{ const [y,m,d]=a.split("-").map(Number), [Y,M,D]=b.split("-").map(Number); return Math.round((Date.UTC(Y,M-1,D)-Date.UTC(y,m-1,d))/DAY); };
-  const season=d=>["winter","winter","spring","spring","spring","summer","summer","summer","fall","fall","fall","winter"][d.getMonth()];
+  const find = id => kinds.find(x => x.id === id) || null;
+  const pad = n => String(n).padStart(2, "0"),
+    dayOf = d => d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+  const daysBetween = (a, b) => {
+    const [y, m, d] = a.split("-").map(Number),
+      [Y, M, D] = b.split("-").map(Number);
+    return Math.round((Date.UTC(Y, M - 1, D) - Date.UTC(y, m - 1, d)) / DAY);
+  };
+  const season = d =>
+    ["winter", "winter", "spring", "spring", "spring", "summer", "summer", "summer", "fall", "fall", "fall", "winter"][d.getMonth()];
   /** How much a plant grows in one day: faster in a season it likes, slowly in winter, never backward. */
-  const isDay=v=>typeof v==="string"&&/^\d{4}-\d\d-\d\d$/.test(v);
-  const speed=(plant,when)=>plant.like.includes(when)?1.5:when==="winter"?.5:1;
-  const fresh=()=>({plots:Array(PLOTS).fill(null),basket:{},jar:0,shared:0,last:""});
-  function clean(raw){
-    const s=fresh(); if(!raw||typeof raw!=="object") return s;
-    if(Array.isArray(raw.plots)) raw.plots.slice(0,PLOTS).forEach((p,i)=>{ if(p&&find(p.k)&&Number.isFinite(p.g)) s.plots[i]={k:p.k,g:Math.min(99,Math.max(0,p.g)),w:isDay(p.w)?p.w:""}; });
-    for(const x of kinds) if(Number.isInteger(raw.basket?.[x.id])&&raw.basket[x.id]>0) s.basket[x.id]=Math.min(999,raw.basket[x.id]);
-    for(const f of ["jar","shared"]) if(Number.isInteger(raw[f])&&raw[f]>=0) s[f]=Math.min(1e7,raw[f]);
-    if(isDay(raw.last)) s.last=raw.last; return s;
+  const isDay = v => typeof v === "string" && /^\d{4}-\d\d-\d\d$/.test(v);
+  const speed = (plant, when) => (plant.like.includes(when) ? 1.5 : when === "winter" ? 0.5 : 1);
+  const fresh = () => ({ plots: Array(PLOTS).fill(null), basket: {}, jar: 0, shared: 0, last: "" });
+  function clean(raw) {
+    const s = fresh();
+    if (!raw || typeof raw !== "object") return s;
+    if (Array.isArray(raw.plots))
+      raw.plots.slice(0, PLOTS).forEach((p, i) => {
+        if (p && find(p.k) && Number.isFinite(p.g)) s.plots[i] = { k: p.k, g: Math.min(99, Math.max(0, p.g)), w: isDay(p.w) ? p.w : "" };
+      });
+    for (const x of kinds)
+      if (Number.isInteger(raw.basket?.[x.id]) && raw.basket[x.id] > 0) s.basket[x.id] = Math.min(999, raw.basket[x.id]);
+    for (const f of ["jar", "shared"]) if (Number.isInteger(raw[f]) && raw[f] >= 0) s[f] = Math.min(1e7, raw[f]);
+    if (isDay(raw.last)) s.last = raw.last;
+    return s;
   }
   /**
    * Brings the garden up to today. Each day since the last visit counts in its own season, up to 60 days.
    * If the device’s date went back, nothing changes.
    * @returns {{state:object, days:number}} `days` is how long you were away.
    */
-  function visit(raw,date=new Date()){
-    const s=clean(raw), today=dayOf(date), days=s.last?daysBetween(s.last,today):0; if(!s.last||days<0) return {state:{...s,last:s.last&&days<0?s.last:today},days:0};
-    if(!days) return {state:s,days:0};
-    const plots=s.plots.map(p=>{ if(!p) return null; let g=p.g; for(let i=Math.min(days,MOST_DAYS)-1;i>=0;i--) g+=speed(find(p.k),season(new Date(date.getFullYear(),date.getMonth(),date.getDate()-i))); return {...p,g:Math.min(99,g)}; });
-    return {state:{...s,plots,last:today},days};
+  function visit(raw, date = new Date()) {
+    const s = clean(raw),
+      today = dayOf(date),
+      days = s.last ? daysBetween(s.last, today) : 0;
+    if (!s.last || days < 0) return { state: { ...s, last: s.last && days < 0 ? s.last : today }, days: 0 };
+    if (!days) return { state: s, days: 0 };
+    const plots = s.plots.map(p => {
+      if (!p) return null;
+      let g = p.g;
+      for (let i = Math.min(days, MOST_DAYS) - 1; i >= 0; i--)
+        g += speed(find(p.k), season(new Date(date.getFullYear(), date.getMonth(), date.getDate() - i)));
+      return { ...p, g: Math.min(99, g) };
+    });
+    return { state: { ...s, plots, last: today }, days };
   }
-  const set=(s,i,p)=>({...s,plots:s.plots.map((x,n)=>n===i?p:x)});
-  const plant=(s,i,id)=>s.plots[i]||!find(id)?s:set(s,i,{k:id,g:0,w:""});
+  const set = (s, i, p) => ({ ...s, plots: s.plots.map((x, n) => (n === i ? p : x)) });
+  const plant = (s, i, id) => (s.plots[i] || !find(id) ? s : set(s, i, { k: id, g: 0, w: "" }));
   /** Water once a day. It helps a little, and forgetting never hurts. */
-  function water(s,i,date=new Date()){ const p=s.plots[i], today=dayOf(date); return !p||p.w===today||ready(p)?s:set(s,i,{...p,g:p.g+.5,w:today}); }
-  const ready=p=>Boolean(p)&&p.g>=find(p.k).need;
-  /** 0 seed, 1 sprout, 2 small, 3 tall, 4 ready to pick. */
-  const stage=p=>!p?0:ready(p)?4:Math.min(3,Math.floor(p.g/find(p.k).need*4));
-  const words=Object.freeze(["Just planted","A small sprout","Growing","Almost there","Ready to pick!"]);
-  function pick(s,i){ const p=s.plots[i]; if(!ready(p)) return s; const x=find(p.k); return {...set(s,i,null),basket:{...s.basket,[p.k]:(s.basket[p.k]||0)+x.gives}}; }
-  const drop=(s,id)=>{ const basket={...s.basket}; delete basket[id]; return basket; };
-  const share=(s,id)=>s.basket[id]?{...s,basket:drop(s,id),shared:s.shared+s.basket[id]}:s;
-  const sell=(s,id)=>s.basket[id]?{...s,basket:drop(s,id),jar:s.jar+s.basket[id]*find(id).price}:s;
-  const neighbors=Object.freeze(["Walt","Rosa","Ray","Amina","Tomas"]);
-  const away=days=>days>=3?neighbors[days%neighbors.length]+" watered your garden while you were away.":days===2?"It rained yesterday. Everything looks good.":"";
-  // ── Art: one plant on its soil, 120 by 130 ──
-  const e=(x,y,a,b,c,t="")=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${c}"${t}/>`, d=(p,c)=>`<path d="${p}" fill="${c}"/>`, l=(p,c,w)=>`<path d="${p}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`;
-  const G="#4f9a4b", G2="#2f7a3f", leaf=(x,y,s,a)=>`<path d="M0 0Q-14 -14 0 -34Q14 -14 0 0Z" fill="${G}" transform="translate(${x} ${y}) rotate(${a}) scale(${s})"/>`;
-  const grown={
-    lettuce:n=>[-60,-35,35,60].map(a=>leaf(60,100,.7+n*.2,a)).join("")+e(60,92,10+n*5,8+n*4,"#8fc46a")+e(60,88,6+n*3,5+n*2,"#b4dd8e"),
-    kale:n=>[-70,-40,-12,12,40,70].map(a=>leaf(60,102,.8+n*.24,a)).join("").replaceAll(G,G2),
-    radish:n=>[-30,0,30].map(a=>leaf(60,98,.6+n*.18,a)).join("")+(n>3?e(60,102,13,11,"#d6336c")+d("M57 111L60 122L63 111Z","#f7d1de"):""),
-    carrot:n=>[-34,-16,0,16,34].map(a=>l(`M60 98L${60+a} ${88-n*11}`,G,3+n*.5)).join("")+(n>3?d("M50 98H70L60 124Z","#e8743b"):""),
-    tomato:n=>l(`M60 102V${92-n*16}`,G2,5)+[1,2,3].slice(0,n).map(i=>leaf(60,100-i*16,.9,-65)+leaf(60,96-i*16,.9,65)).join("")+(n>3?[[44,66],[74,58],[50,40],[70,84],[62,48]].map(([x,y])=>e(x,y,8.5,8,"#c9302c")+e(x-2,y-3,2.4,1.8,"#f0938f")).join(""):n>2?[[44,66],[74,58]].map(([x,y])=>e(x,y,5,5,"#a9c94f")).join(""):""),
-    sunflower:n=>l(`M60 102V${94-n*17}`,G2,5)+leaf(60,86,.9,-70)+(n>1?leaf(60,72,.9,70):"")+(n>3?Array.from({length:12},(_,i)=>`<ellipse cx="60" cy="10" rx="5" ry="13" fill="#f2b632" transform="rotate(${i*30} 60 26)"/>`).join("")+e(60,26,10,10,"#6d4232"):n>2?e(60,42,9,11,G):""),
-    strawberry:n=>[-70,-40,40,70].map(a=>leaf(60,100,.6+n*.16,a)).join("")+(n>3?[[40,96],[60,104],[80,95],[52,86],[72,84]].map(([x,y])=>d(`M${x-7} ${y-6}Q${x} ${y-11} ${x+7} ${y-6}Q${x+6} ${y+5} ${x} ${y+9}Q${x-6} ${y+5} ${x-7} ${y-6}Z`,"#c9302c")+l(`M${x-4} ${y-8}H${x+4}`,G2,3)).join(""):n>2?[[44,92],[76,90]].map(([x,y])=>e(x,y,5,5,"#fff")+e(x,y,2,2,"#f2b632")).join(""):""),
-    pumpkin:n=>l("M22 104Q50 88 98 102",G2,4)+leaf(36,98,.7+n*.12,-20)+leaf(84,98,.7+n*.12,25)+(n>3?e(60,92,28,20,"#e8743b")+e(60,92,14,20,"#f08c4a")+l("M60 73Q60 64 68 62",G2,6):n>2?e(60,96,11,8,"#a9c94f"):"")
-  };
-  function art(p,snow=false){
-    const n=stage(p), soil=d("M6 104Q60 88 114 104V124Q60 132 6 124Z","#7a4f34")+d("M6 104Q60 90 114 104Q60 114 6 104Z","#8f6243")+(snow?e(28,103,16,3.4,"#fff")+e(90,105,20,3.6,"#fff"):"");
-    return soil+(!p?"":n===0?e(60,101,8,4,"#5d3a24"):n===1&&!["kale","lettuce"].includes(p.k)?l("M60 102V88",G2,4)+leaf(60,90,.45,-55)+leaf(60,90,.45,55):grown[p.k](n));
+  function water(s, i, date = new Date()) {
+    const p = s.plots[i],
+      today = dayOf(date);
+    return !p || p.w === today || ready(p) ? s : set(s, i, { ...p, g: p.g + 0.5, w: today });
   }
-  const load=storage=>{ try { return clean(JSON.parse(storage.getItem(KEY)||"null")); } catch { return fresh(); } };
-  const save=(storage,s)=>{ try { storage.setItem(KEY,JSON.stringify(clean(s))); return true; } catch { return false; } };
-  return {KEY,PLOTS,kinds,find,season,speed,fresh,clean,visit,plant,water,ready,stage,words,pick,share,sell,away,art,dayOf,load,save};
+  const ready = p => Boolean(p) && p.g >= find(p.k).need;
+  /** 0 seed, 1 sprout, 2 small, 3 tall, 4 ready to pick. */
+  const stage = p => (!p ? 0 : ready(p) ? 4 : Math.min(3, Math.floor((p.g / find(p.k).need) * 4)));
+  const words = Object.freeze(["Just planted", "A small sprout", "Growing", "Almost there", "Ready to pick!"]);
+  function pick(s, i) {
+    const p = s.plots[i];
+    if (!ready(p)) return s;
+    const x = find(p.k);
+    return { ...set(s, i, null), basket: { ...s.basket, [p.k]: (s.basket[p.k] || 0) + x.gives } };
+  }
+  const drop = (s, id) => {
+    const basket = { ...s.basket };
+    delete basket[id];
+    return basket;
+  };
+  const share = (s, id) => (s.basket[id] ? { ...s, basket: drop(s, id), shared: s.shared + s.basket[id] } : s);
+  const sell = (s, id) => (s.basket[id] ? { ...s, basket: drop(s, id), jar: s.jar + s.basket[id] * find(id).price } : s);
+  const neighbors = Object.freeze(["Walt", "Rosa", "Ray", "Amina", "Tomas"]);
+  const away = days =>
+    days >= 3
+      ? neighbors[days % neighbors.length] + " watered your garden while you were away."
+      : days === 2
+        ? "It rained yesterday. Everything looks good."
+        : "";
+  // ── Art: one plant on its soil, 120 by 130 ──
+  const e = (x, y, a, b, c, t = "") => `<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${c}"${t}/>`,
+    d = (p, c) => `<path d="${p}" fill="${c}"/>`,
+    l = (p, c, w) => `<path d="${p}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`;
+  const G = "#4f9a4b",
+    G2 = "#2f7a3f",
+    leaf = (x, y, s, a) =>
+      `<path d="M0 0Q-14 -14 0 -34Q14 -14 0 0Z" fill="${G}" transform="translate(${x} ${y}) rotate(${a}) scale(${s})"/>`;
+  const grown = {
+    lettuce: n =>
+      [-60, -35, 35, 60].map(a => leaf(60, 100, 0.7 + n * 0.2, a)).join("") +
+      e(60, 92, 10 + n * 5, 8 + n * 4, "#8fc46a") +
+      e(60, 88, 6 + n * 3, 5 + n * 2, "#b4dd8e"),
+    kale: n =>
+      [-70, -40, -12, 12, 40, 70]
+        .map(a => leaf(60, 102, 0.8 + n * 0.24, a))
+        .join("")
+        .replaceAll(G, G2),
+    radish: n =>
+      [-30, 0, 30].map(a => leaf(60, 98, 0.6 + n * 0.18, a)).join("") +
+      (n > 3 ? e(60, 102, 13, 11, "#d6336c") + d("M57 111L60 122L63 111Z", "#f7d1de") : ""),
+    carrot: n =>
+      [-34, -16, 0, 16, 34].map(a => l(`M60 98L${60 + a} ${88 - n * 11}`, G, 3 + n * 0.5)).join("") +
+      (n > 3 ? d("M50 98H70L60 124Z", "#e8743b") : ""),
+    tomato: n =>
+      l(`M60 102V${92 - n * 16}`, G2, 5) +
+      [1, 2, 3]
+        .slice(0, n)
+        .map(i => leaf(60, 100 - i * 16, 0.9, -65) + leaf(60, 96 - i * 16, 0.9, 65))
+        .join("") +
+      (n > 3
+        ? [
+            [44, 66],
+            [74, 58],
+            [50, 40],
+            [70, 84],
+            [62, 48]
+          ]
+            .map(([x, y]) => e(x, y, 8.5, 8, "#c9302c") + e(x - 2, y - 3, 2.4, 1.8, "#f0938f"))
+            .join("")
+        : n > 2
+          ? [
+              [44, 66],
+              [74, 58]
+            ]
+              .map(([x, y]) => e(x, y, 5, 5, "#a9c94f"))
+              .join("")
+          : ""),
+    sunflower: n =>
+      l(`M60 102V${94 - n * 17}`, G2, 5) +
+      leaf(60, 86, 0.9, -70) +
+      (n > 1 ? leaf(60, 72, 0.9, 70) : "") +
+      (n > 3
+        ? Array.from(
+            { length: 12 },
+            (_, i) => `<ellipse cx="60" cy="10" rx="5" ry="13" fill="#f2b632" transform="rotate(${i * 30} 60 26)"/>`
+          ).join("") + e(60, 26, 10, 10, "#6d4232")
+        : n > 2
+          ? e(60, 42, 9, 11, G)
+          : ""),
+    strawberry: n =>
+      [-70, -40, 40, 70].map(a => leaf(60, 100, 0.6 + n * 0.16, a)).join("") +
+      (n > 3
+        ? [
+            [40, 96],
+            [60, 104],
+            [80, 95],
+            [52, 86],
+            [72, 84]
+          ]
+            .map(
+              ([x, y]) =>
+                d(
+                  `M${x - 7} ${y - 6}Q${x} ${y - 11} ${x + 7} ${y - 6}Q${x + 6} ${y + 5} ${x} ${y + 9}Q${x - 6} ${y + 5} ${x - 7} ${y - 6}Z`,
+                  "#c9302c"
+                ) + l(`M${x - 4} ${y - 8}H${x + 4}`, G2, 3)
+            )
+            .join("")
+        : n > 2
+          ? [
+              [44, 92],
+              [76, 90]
+            ]
+              .map(([x, y]) => e(x, y, 5, 5, "#fff") + e(x, y, 2, 2, "#f2b632"))
+              .join("")
+          : ""),
+    pumpkin: n =>
+      l("M22 104Q50 88 98 102", G2, 4) +
+      leaf(36, 98, 0.7 + n * 0.12, -20) +
+      leaf(84, 98, 0.7 + n * 0.12, 25) +
+      (n > 3
+        ? e(60, 92, 28, 20, "#e8743b") + e(60, 92, 14, 20, "#f08c4a") + l("M60 73Q60 64 68 62", G2, 6)
+        : n > 2
+          ? e(60, 96, 11, 8, "#a9c94f")
+          : "")
+  };
+  function art(p, snow = false) {
+    const n = stage(p),
+      soil =
+        d("M6 104Q60 88 114 104V124Q60 132 6 124Z", "#7a4f34") +
+        d("M6 104Q60 90 114 104Q60 114 6 104Z", "#8f6243") +
+        (snow ? e(28, 103, 16, 3.4, "#fff") + e(90, 105, 20, 3.6, "#fff") : "");
+    return (
+      soil +
+      (!p
+        ? ""
+        : n === 0
+          ? e(60, 101, 8, 4, "#5d3a24")
+          : n === 1 && !["kale", "lettuce"].includes(p.k)
+            ? l("M60 102V88", G2, 4) + leaf(60, 90, 0.45, -55) + leaf(60, 90, 0.45, 55)
+            : grown[p.k](n))
+    );
+  }
+  const load = storage => {
+    try {
+      return clean(JSON.parse(storage.getItem(KEY) || "null"));
+    } catch {
+      return fresh();
+    }
+  };
+  const save = (storage, s) => {
+    try {
+      storage.setItem(KEY, JSON.stringify(clean(s)));
+      return true;
+    } catch {
+      return false;
+    }
+  };
+  return {
+    KEY,
+    PLOTS,
+    kinds,
+    find,
+    season,
+    speed,
+    fresh,
+    clean,
+    visit,
+    plant,
+    water,
+    ready,
+    stage,
+    words,
+    pick,
+    share,
+    sell,
+    away,
+    art,
+    dayOf,
+    load,
+    save
+  };
 })();
-if(typeof module==="object"&&module.exports) module.exports=myGarden;
+if (typeof module === "object" && module.exports) module.exports = myGarden;

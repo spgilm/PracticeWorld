@@ -1,80 +1,294 @@
 /** ui-music-maker.js — Tap pads to build a song and play it (roadmap item 171). A light moves over the beats for people who don't hear it. */
-const songPlayer=(()=>{
+const songPlayer = (() => {
   "use strict";
-  let ctx=null, timer=null, noise=null, out=null;
-  function hit(id,step,when,mood){
-    const gain=ctx.createGain(); gain.connect(out);
-    const env=(peak,length)=>{ gain.gain.setValueAtTime(0,when); gain.gain.linearRampToValueAtTime(peak,when+.008); gain.gain.exponentialRampToValueAtTime(.0001,when+length); };
-    const tone=(type,from,to,length,peak)=>{ const o=ctx.createOscillator(); o.type=type; o.frequency.setValueAtTime(from,when); if(to!==from) o.frequency.exponentialRampToValueAtTime(to,when+length*.6); env(peak,length); o.connect(gain); o.start(when); o.stop(when+length+.03); };
-    const hiss=(freq,length,peak)=>{ const s=ctx.createBufferSource(), f=ctx.createBiquadFilter(); s.buffer=noise; f.type="bandpass"; f.frequency.value=freq; f.Q.value=.8; env(peak,length); s.connect(f).connect(gain); s.start(when); s.stop(when+length+.03); };
-    if(id==="drum") tone("sine",150,48,.32,.55); else if(id==="clap") hiss(1700,.16,.5); else if(id==="shaker") hiss(6500,.07,.2);
-    else if(id==="bass") tone("triangle",mood.root*(step>=4?1.125:1)/2*1,mood.root*(step>=4?1.125:1)/2,.34,.42);
-    else tone(mood.wave,mood[id][step],mood[id][step],id==="low"?.4:.3,mood.wave==="sawtooth"||mood.wave==="square"?.07:.17);
+  let ctx = null,
+    timer = null,
+    noise = null,
+    out = null;
+  function hit(id, step, when, mood) {
+    const gain = ctx.createGain();
+    gain.connect(out);
+    const env = (peak, length) => {
+      gain.gain.setValueAtTime(0, when);
+      gain.gain.linearRampToValueAtTime(peak, when + 0.008);
+      gain.gain.exponentialRampToValueAtTime(0.0001, when + length);
+    };
+    const tone = (type, from, to, length, peak) => {
+      const o = ctx.createOscillator();
+      o.type = type;
+      o.frequency.setValueAtTime(from, when);
+      if (to !== from) o.frequency.exponentialRampToValueAtTime(to, when + length * 0.6);
+      env(peak, length);
+      o.connect(gain);
+      o.start(when);
+      o.stop(when + length + 0.03);
+    };
+    const hiss = (freq, length, peak) => {
+      const s = ctx.createBufferSource(),
+        f = ctx.createBiquadFilter();
+      s.buffer = noise;
+      f.type = "bandpass";
+      f.frequency.value = freq;
+      f.Q.value = 0.8;
+      env(peak, length);
+      s.connect(f).connect(gain);
+      s.start(when);
+      s.stop(when + length + 0.03);
+    };
+    if (id === "drum") tone("sine", 150, 48, 0.32, 0.55);
+    else if (id === "clap") hiss(1700, 0.16, 0.5);
+    else if (id === "shaker") hiss(6500, 0.07, 0.2);
+    else if (id === "bass")
+      tone("triangle", ((mood.root * (step >= 4 ? 1.125 : 1)) / 2) * 1, (mood.root * (step >= 4 ? 1.125 : 1)) / 2, 0.34, 0.42);
+    else
+      tone(
+        mood.wave,
+        mood[id][step],
+        mood[id][step],
+        id === "low" ? 0.4 : 0.3,
+        mood.wave === "sawtooth" || mood.wave === "square" ? 0.07 : 0.17
+      );
   }
   /** Loops the song until stop(). `get` returns the song as it is now, so changes are heard right away. */
-  function start(get,onStep){
+  function start(get, onStep) {
     stop();
-    const Kind=globalThis.AudioContext||globalThis.webkitAudioContext;
-    let step=0, next=0;
-    if(Kind){
-      ctx??=new Kind(); ctx.resume?.(); out=ctx.createGain(); out.gain.value=.5; out.connect(ctx.destination);
-      if(!noise){ noise=ctx.createBuffer(1,ctx.sampleRate/2,ctx.sampleRate); const d=noise.getChannelData(0); for(let i=0;i<d.length;i++) d[i]=Math.random()*2-1; }
-      next=ctx.currentTime+.08;
+    const Kind = globalThis.AudioContext || globalThis.webkitAudioContext;
+    let step = 0,
+      next = 0;
+    if (Kind) {
+      ctx ??= new Kind();
+      ctx.resume?.();
+      out = ctx.createGain();
+      out.gain.value = 0.5;
+      out.connect(ctx.destination);
+      if (!noise) {
+        noise = ctx.createBuffer(1, ctx.sampleRate / 2, ctx.sampleRate);
+        const d = noise.getChannelData(0);
+        for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+      }
+      next = ctx.currentTime + 0.08;
     }
-    const tick=()=>{
-      const song=get(), mood=musicMaker.moods[song.mood], gap=30/mood.bpm;
-      if(ctx&&out) for(const [id] of musicMaker.sounds) if(song.beats[id][step]) hit(id,step,Math.max(next,ctx.currentTime),mood);
-      onStep(step); step=(step+1)%musicMaker.STEPS; next+=gap;
-      timer=setTimeout(tick,ctx?Math.max(0,(next-ctx.currentTime-.05)*1000):gap*1000);
+    const tick = () => {
+      const song = get(),
+        mood = musicMaker.moods[song.mood],
+        gap = 30 / mood.bpm;
+      if (ctx && out) for (const [id] of musicMaker.sounds) if (song.beats[id][step]) hit(id, step, Math.max(next, ctx.currentTime), mood);
+      onStep(step);
+      step = (step + 1) % musicMaker.STEPS;
+      next += gap;
+      timer = setTimeout(tick, ctx ? Math.max(0, (next - ctx.currentTime - 0.05) * 1000) : gap * 1000);
     };
     tick();
   }
-  function stop(){ clearTimeout(timer); timer=null; if(out&&ctx){ out.gain.setTargetAtTime(0,ctx.currentTime,.02); out=null; } }
-  return {start,stop,get playing(){ return timer!==null; }};
+  function stop() {
+    clearTimeout(timer);
+    timer = null;
+    if (out && ctx) {
+      out.gain.setTargetAtTime(0, ctx.currentTime, 0.02);
+      out = null;
+    }
+  }
+  return {
+    start,
+    stop,
+    get playing() {
+      return timer !== null;
+    }
+  };
 })();
-function openMusicMaker(){
-  const M=musicMaker, dialog=dayWorkspace.open("Music maker"), page=el("div");
-  dialog.classList.add("lessons","music-maker"); dialog.append(page);
-  let song=M.idea(3), beat=-1;
-  const say=el("p","Tap the pads to add or take away a sound. Then press Play.","vs-note"); say.setAttribute("role","status");
-  const stage=el("div",undefined,"song-stage"), lights=el("div",undefined,"song-lights"), grid=el("div",undefined,"song-grid"), moodBar=el("div"), saved=el("div",undefined,"song-saved");
-  lights.setAttribute("aria-hidden","true"); for(let i=0;i<M.STEPS;i++) lights.append(el("span",String(i+1)));
-  const play=button("Play",()=>songPlayer.playing?halt():begin(),"vs-primary song-play");
-  function halt(){ songPlayer.stop(); beat=-1; light(); play.textContent="Play"; stage.classList.remove("is-playing"); }
-  function begin(){ stopSpeech(); songPlayer.start(()=>song,step=>{ beat=step; light(); }); play.textContent="Stop"; stage.classList.add("is-playing"); say.textContent=M.count(song)?"Playing. You can change it while it plays.":"It’s quiet. Tap some pads to add sounds."; }
-  function light(){ [...lights.children].forEach((s,i)=>s.classList.toggle("is-on",i===beat)); for(const b of grid.querySelectorAll(".song-pad")) b.classList.toggle("is-now",+b.dataset.step===beat); }
-  function draw(){
-    grid.replaceChildren(...M.sounds.map(([id,name,color])=>{
-      const row=el("div",undefined,"song-row pad-"+color); row.setAttribute("role","group"); row.setAttribute("aria-label",name); row.append(el("span",name,"song-name"));
-      const pads=el("div",undefined,"song-pads");
-      for(let i=0;i<M.STEPS;i++){ const b=button("",()=>{ song=M.toggle(song,id,i); b.setAttribute("aria-pressed",String(song.beats[id][i])); paint(); },"song-pad"); b.dataset.step=i; b.setAttribute("aria-label",name+", beat "+(i+1)); b.setAttribute("aria-pressed",String(song.beats[id][i])); pads.append(b); }
-      row.append(pads); return row; }));
-    light(); paint();
+function openMusicMaker() {
+  const M = musicMaker,
+    dialog = dayWorkspace.open("Music maker"),
+    page = el("div");
+  dialog.classList.add("lessons", "music-maker");
+  dialog.append(page);
+  let song = M.idea(3),
+    beat = -1;
+  const say = el("p", "Tap the pads to add or take away a sound. Then press Play.", "vs-note");
+  say.setAttribute("role", "status");
+  const stage = el("div", undefined, "song-stage"),
+    lights = el("div", undefined, "song-lights"),
+    grid = el("div", undefined, "song-grid"),
+    moodBar = el("div"),
+    saved = el("div", undefined, "song-saved");
+  lights.setAttribute("aria-hidden", "true");
+  for (let i = 0; i < M.STEPS; i++) lights.append(el("span", String(i + 1)));
+  const play = button("Play", () => (songPlayer.playing ? halt() : begin()), "vs-primary song-play");
+  function halt() {
+    songPlayer.stop();
+    beat = -1;
+    light();
+    play.textContent = "Play";
+    stage.classList.remove("is-playing");
+  }
+  function begin() {
+    stopSpeech();
+    songPlayer.start(
+      () => song,
+      step => {
+        beat = step;
+        light();
+      }
+    );
+    play.textContent = "Stop";
+    stage.classList.add("is-playing");
+    say.textContent = M.count(song) ? "Playing. You can change it while it plays." : "It’s quiet. Tap some pads to add sounds.";
+  }
+  function light() {
+    [...lights.children].forEach((s, i) => s.classList.toggle("is-on", i === beat));
+    for (const b of grid.querySelectorAll(".song-pad")) b.classList.toggle("is-now", +b.dataset.step === beat);
+  }
+  function draw() {
+    grid.replaceChildren(
+      ...M.sounds.map(([id, name, color]) => {
+        const row = el("div", undefined, "song-row pad-" + color);
+        row.setAttribute("role", "group");
+        row.setAttribute("aria-label", name);
+        row.append(el("span", name, "song-name"));
+        const pads = el("div", undefined, "song-pads");
+        for (let i = 0; i < M.STEPS; i++) {
+          const b = button(
+            "",
+            () => {
+              song = M.toggle(song, id, i);
+              b.setAttribute("aria-pressed", String(song.beats[id][i]));
+              paint();
+            },
+            "song-pad"
+          );
+          b.dataset.step = i;
+          b.setAttribute("aria-label", name + ", beat " + (i + 1));
+          b.setAttribute("aria-pressed", String(song.beats[id][i]));
+          pads.append(b);
+        }
+        row.append(pads);
+        return row;
+      })
+    );
+    light();
+    paint();
   }
   /** The band on stage; the screen behind it shows the tune. */
-  function paint(){
-    const notes=[]; for(let i=0;i<M.STEPS;i++){ if(song.beats.low[i]) notes.push("CDEGAGED"[i]); if(song.beats.high[i]) notes.push("GAECDEGA"[i]); }
-    const people=[{name:"Nia",feeling:"happy"},{name:"Kwame",feeling:"excited"}];
-    stage.replaceChildren(sceneWithPeople("music","role-scene",people,{phase:"evening"},{notes}));
+  function paint() {
+    const notes = [];
+    for (let i = 0; i < M.STEPS; i++) {
+      if (song.beats.low[i]) notes.push("CDEGAGED"[i]);
+      if (song.beats.high[i]) notes.push("GAECDEGA"[i]);
+    }
+    const people = [
+      { name: "Nia", feeling: "happy" },
+      { name: "Kwame", feeling: "excited" }
+    ];
+    stage.replaceChildren(sceneWithPeople("music", "role-scene", people, { phase: "evening" }, { notes }));
   }
-  function moods(){ moodBar.replaceChildren(pageChoices("Mood",Object.entries(M.moods).map(([id,m])=>[id,m.name]),song.mood,key=>{ song={...song,mood:key}; })); }
-  function shelf(){
-    const list=M.load(localStorage);
-    saved.replaceChildren(el("h3","My songs"),...(list.length?list.map((s,i)=>{ const row=el("div",undefined,"day-actions"); row.append(button("Open "+s.name,()=>{ song=M.clean(s); draw(); moods(); say.textContent=s.name+" is open. Press Play."; play.focus(); }),button("Delete "+s.name,()=>{ const rest=list.filter((_,j)=>j!==i); M.save(localStorage,rest); shelf(); say.textContent=s.name+" was deleted."; saved.querySelector("button")?.focus()??play.focus(); undoNote(s.name+" was deleted.",()=>{ M.save(localStorage,list); shelf(); say.textContent=s.name+" is back."; }); })); return row; }):[el("p","Songs you save show up here.")]));
+  function moods() {
+    moodBar.replaceChildren(
+      pageChoices(
+        "Mood",
+        Object.entries(M.moods).map(([id, m]) => [id, m.name]),
+        song.mood,
+        key => {
+          song = { ...song, mood: key };
+        }
+      )
+    );
   }
-  const tools=el("div",undefined,"day-actions");
-  tools.append(play,button("Surprise me",()=>{ song=M.idea(Math.floor(Math.random()*1e6)); draw(); moods(); say.textContent="A new song to start from. Change anything you like."; }),button("Clear all",()=>{ const old=song; song={...M.empty(),mood:song.mood}; draw(); say.textContent="All clear."; undoNote("The song was cleared.",()=>{ song=old; draw(); }); }),
-    button("Save this song",()=>{
-      const list=M.load(localStorage); if(!M.count(song)){ say.textContent="Add a sound first."; return; }
-      if(list.length>=M.MAX){ say.textContent="There is room for "+M.MAX+" songs. Delete one first."; return; }
-      let n=list.length+1; while(list.some(s=>s.name==="Song "+n)) n++;
-      if(!M.save(localStorage,[{...song,name:"Song "+n},...list])){ say.textContent="This browser is not saving right now."; return; }
-      photoAlbum.save(photoAlbum.add(photoAlbum.load(),{key:"song:"+n,setting:"music",cast:["Player","Nia"],caption:"Made “Song "+n+"” with the band"}));
-      shelf(); say.textContent="Saved as “Song "+n+".” There is a picture of it in your album, too.";
-    }));
-  page.append(stage,tools,say,moodBar,lights,grid,saved);
-  moods(); draw(); shelf();
-  const quiet=()=>{ if(songPlayer.playing) halt(); };
-  addEventListener("practice-speech-end",quiet); document.getElementById("audio-stop")?.addEventListener("click",quiet);
-  dialog.addEventListener("close",()=>{ songPlayer.stop(); removeEventListener("practice-speech-end",quiet); document.getElementById("audio-stop")?.removeEventListener("click",quiet); },{once:true});
+  function shelf() {
+    const list = M.load(localStorage);
+    saved.replaceChildren(
+      el("h3", "My songs"),
+      ...(list.length
+        ? list.map((s, i) => {
+            const row = el("div", undefined, "day-actions");
+            row.append(
+              button("Open " + s.name, () => {
+                song = M.clean(s);
+                draw();
+                moods();
+                say.textContent = s.name + " is open. Press Play.";
+                play.focus();
+              }),
+              button("Delete " + s.name, () => {
+                const rest = list.filter((_, j) => j !== i);
+                M.save(localStorage, rest);
+                shelf();
+                say.textContent = s.name + " was deleted.";
+                saved.querySelector("button")?.focus() ?? play.focus();
+                undoNote(s.name + " was deleted.", () => {
+                  M.save(localStorage, list);
+                  shelf();
+                  say.textContent = s.name + " is back.";
+                });
+              })
+            );
+            return row;
+          })
+        : [el("p", "Songs you save show up here.")])
+    );
+  }
+  const tools = el("div", undefined, "day-actions");
+  tools.append(
+    play,
+    button("Surprise me", () => {
+      song = M.idea(Math.floor(Math.random() * 1e6));
+      draw();
+      moods();
+      say.textContent = "A new song to start from. Change anything you like.";
+    }),
+    button("Clear all", () => {
+      const old = song;
+      song = { ...M.empty(), mood: song.mood };
+      draw();
+      say.textContent = "All clear.";
+      undoNote("The song was cleared.", () => {
+        song = old;
+        draw();
+      });
+    }),
+    button("Save this song", () => {
+      const list = M.load(localStorage);
+      if (!M.count(song)) {
+        say.textContent = "Add a sound first.";
+        return;
+      }
+      if (list.length >= M.MAX) {
+        say.textContent = "There is room for " + M.MAX + " songs. Delete one first.";
+        return;
+      }
+      let n = list.length + 1;
+      while (list.some(s => s.name === "Song " + n)) n++;
+      if (!M.save(localStorage, [{ ...song, name: "Song " + n }, ...list])) {
+        say.textContent = "This browser is not saving right now.";
+        return;
+      }
+      photoAlbum.save(
+        photoAlbum.add(photoAlbum.load(), {
+          key: "song:" + n,
+          setting: "music",
+          cast: ["Player", "Nia"],
+          caption: "Made “Song " + n + "” with the band"
+        })
+      );
+      shelf();
+      say.textContent = "Saved as “Song " + n + ".” There is a picture of it in your album, too.";
+    })
+  );
+  page.append(stage, tools, say, moodBar, lights, grid, saved);
+  moods();
+  draw();
+  shelf();
+  const quiet = () => {
+    if (songPlayer.playing) halt();
+  };
+  addEventListener("practice-speech-end", quiet);
+  document.getElementById("audio-stop")?.addEventListener("click", quiet);
+  dialog.addEventListener(
+    "close",
+    () => {
+      songPlayer.stop();
+      removeEventListener("practice-speech-end", quiet);
+      document.getElementById("audio-stop")?.removeEventListener("click", quiet);
+    },
+    { once: true }
+  );
 }

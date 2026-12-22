@@ -12,7 +12,9 @@ const safe = text => String(text).replace(/&/g, "&amp;").replace(/</g, "&lt;").r
 /** One page. `hasPicture` is false until the Screenshots workflow has taken that picture; the town picture stands in. */
 function page(feature, others, hasPicture = true) {
   const picture = hasPicture ? "screenshots/" + feature.shot + ".jpg" : "screenshots/share.jpg";
-  const alt = hasPicture ? feature.alt : "Three people on a small-town street in the evening. The words say: Practice everyday life at your own pace.";
+  const alt = hasPicture
+    ? feature.alt
+    : "Three people on a small-town street in the evening. The words say: Practice everyday life at your own pace.";
   const size = hasPicture ? 'width="390" height="844"' : 'width="1200" height="630"';
   const next = others.map(o => '<li><a href="' + o.id + '.html">' + safe(o.title) + "</a></li>").join("");
   return `<!doctype html>
@@ -54,6 +56,13 @@ function page(feature, others, hasPicture = true) {
 /** Every page as {path, html}. Each one links to the next four features. */
 function pages(root) {
   const all = list();
-  return all.map((f, i) => ({ path: "go/" + f.id + ".html", html: page(f, [1, 2, 3, 4].map(k => all[(i + k) % all.length]), fs.existsSync(path.join(root, "screenshots", f.shot + ".jpg"))) }));
+  return all.map((f, i) => ({
+    path: "go/" + f.id + ".html",
+    html: page(
+      f,
+      [1, 2, 3, 4].map(k => all[(i + k) % all.length]),
+      fs.existsSync(path.join(root, "screenshots", f.shot + ".jpg"))
+    )
+  }));
 }
 module.exports = { list, page, pages };

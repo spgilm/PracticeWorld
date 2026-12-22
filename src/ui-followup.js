@@ -16,9 +16,12 @@ function followupBackdrop(id) {
   svg.setAttribute("preserveAspectRatio", "none");
   svg.setAttribute("aria-hidden", "true");
   svg.classList.add("followup-backdrop");
-  const common = '<rect width="800" height="300" fill="#e4eee8"/><path d="M0 200H800V300H0Z" fill="#d0bc9c"/><path d="M0 250H800M100 200L50 300M300 200L280 300M500 200L520 300M700 200L750 300" stroke="#b5a184" stroke-width="2"/>';
-  const laundry = '<rect x="55" y="10" width="180" height="90" rx="6" fill="#b9d5dc" stroke="#f7f2df" stroke-width="6"/><path d="M145 10V100M55 55H235" stroke="#f7f2df" stroke-width="5"/><rect x="295" y="110" width="220" height="85" rx="8" fill="#c0a481"/><path d="M320 195V280M490 195V280" stroke="#836a4f" stroke-width="12"/><rect x="580" y="15" width="200" height="230" rx="8" fill="#b59672" stroke="#87674c" stroke-width="4"/><path d="M590 90H770M590 155H770M640 50H720M640 120H720M640 188H720" stroke="#87674c" stroke-width="5"/>';
-  const shopping = '<rect x="20" y="15" width="230" height="85" rx="6" fill="#b8cfc6"/><path d="M135 15V100" stroke="#739587" stroke-width="4"/><rect x="280" y="110" width="235" height="105" rx="10" fill="#c3aa85"/><path d="M300 215V290M490 215V290" stroke="#876c4e" stroke-width="12"/><rect x="565" y="10" width="215" height="235" rx="10" fill="#f1e8d1" stroke="#b29c7f" stroke-width="4"/><path d="M575 80H770M575 155H770" stroke="#a78d6a" stroke-width="6"/><rect x="600" y="22" width="55" height="50" rx="6" fill="#b6cbd4"/><rect x="670" y="24" width="60" height="48" rx="6" fill="#d0b28d"/>';
+  const common =
+    '<rect width="800" height="300" fill="#e4eee8"/><path d="M0 200H800V300H0Z" fill="#d0bc9c"/><path d="M0 250H800M100 200L50 300M300 200L280 300M500 200L520 300M700 200L750 300" stroke="#b5a184" stroke-width="2"/>';
+  const laundry =
+    '<rect x="55" y="10" width="180" height="90" rx="6" fill="#b9d5dc" stroke="#f7f2df" stroke-width="6"/><path d="M145 10V100M55 55H235" stroke="#f7f2df" stroke-width="5"/><rect x="295" y="110" width="220" height="85" rx="8" fill="#c0a481"/><path d="M320 195V280M490 195V280" stroke="#836a4f" stroke-width="12"/><rect x="580" y="15" width="200" height="230" rx="8" fill="#b59672" stroke="#87674c" stroke-width="4"/><path d="M590 90H770M590 155H770M640 50H720M640 120H720M640 188H720" stroke="#87674c" stroke-width="5"/>';
+  const shopping =
+    '<rect x="20" y="15" width="230" height="85" rx="6" fill="#b8cfc6"/><path d="M135 15V100" stroke="#739587" stroke-width="4"/><rect x="280" y="110" width="235" height="105" rx="10" fill="#c3aa85"/><path d="M300 215V290M490 215V290" stroke="#876c4e" stroke-width="12"/><rect x="565" y="10" width="215" height="235" rx="10" fill="#f1e8d1" stroke="#b29c7f" stroke-width="4"/><path d="M575 80H770M575 155H770" stroke="#a78d6a" stroke-width="6"/><rect x="600" y="22" width="55" height="50" rx="6" fill="#b6cbd4"/><rect x="670" y="24" width="60" height="48" rx="6" fill="#d0b28d"/>';
   svg.innerHTML = common + (id === "laundry" ? laundry : shopping);
   return svg;
 }
@@ -84,8 +87,11 @@ function followupStations(room, state) {
       }
     }
     if (index > 0) {
-      const place = button(room.verbs[index - 1] + " carried item at " + name,
-        () => followupAct({ type: "place", station: index }), "primary");
+      const place = button(
+        room.verbs[index - 1] + " carried item at " + name,
+        () => followupAct({ type: "place", station: index }),
+        "primary"
+      );
       place.disabled = !held || held.station + 1 !== index;
       station.append(place);
     }
@@ -125,8 +131,12 @@ function renderFollowup(parent, session) {
   const hear = button("Hear follow-up room", () => practiceAudio.readAuthored(followupKit.describe(state), { character: room.person }));
   hear.dataset.explicitAudio = "true";
   const actions = el("div", undefined, "actions");
-  actions.append(putBack, hear, button("Reset follow-up room", () => followupAct({ type: "reset" })),
-    button("Leave follow-up room", () => followupAct({ type: "close" })));
+  actions.append(
+    putBack,
+    hear,
+    button("Reset follow-up room", () => followupAct({ type: "reset" })),
+    button("Leave follow-up room", () => followupAct({ type: "close" }))
+  );
   section.append(inventory, actions);
   parent.append(section);
 }

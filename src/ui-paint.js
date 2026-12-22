@@ -1,50 +1,350 @@
 /** ui-paint.js — The paint studio: draw by hand, or place and color everything with buttons (roadmap item 172). */
-function openPaint(){
-  const P=paintKit, NS="http://www.w3.org/2000/svg", dialog=dayWorkspace.open("Paint studio"), page=el("div"); dialog.classList.add("lessons","paint-studio"); dialog.append(page);
-  const title=t=>{ const h=el("h3",t); h.tabIndex=-1; return h; };
-  const picture=(doc,cls)=>{ const s=document.createElementNS(NS,"svg"); s.setAttribute("viewBox","0 0 "+P.W+" "+P.H); s.setAttribute("class",cls); s.setAttribute("role","img"); s.setAttribute("aria-label",P.say(doc)); s.innerHTML=P.draw(doc); return s; };
-  function gallery(focus){
-    const kept=P.load(localStorage), h=title("What will you make?"), start=el("div",undefined,"paint-starts"), mine=el("div",undefined,"paint-gallery");
-    const tile=(words,doc)=>{ const b=button("",()=>paint(doc,null),"paint-start"); const s=picture(doc,"paint-thumb"); s.setAttribute("aria-hidden","true"); b.append(s,el("span",words)); return b; };
-    start.append(tile("A blank page",P.blank()),...Object.entries(P.drawings).map(([id,[name]])=>tile("Color: "+name,P.blank(id))));
-    for(const k of kept){ const box=el("figure"), row=el("div",undefined,"day-actions"), n=kept.indexOf(k)+1; row.append(button("Open picture "+n,()=>paint(k.doc,k.id)),button("Print picture "+n,()=>printSheet("My picture",[picture(k.doc,"paint-print")])),button("Remove picture "+n,()=>{ P.save(localStorage,kept.filter(x=>x!==k)); gallery(true); undoNote("Picture "+n+" was removed.",()=>{ P.save(localStorage,kept); gallery(true); }); })); box.append(picture(k.doc,"paint-kept"),row); mine.append(box); }
-    page.replaceChildren(h,start,...(kept.length?[el("h3","My pictures"),el("p","Kept on this device. You can hang one in My apartment.","vs-note"),mine]:[])); if(focus) h.focus();
-  }
-  function paint(doc,id){
-    let h=P.open(doc), tool=doc.drawing?"fill":"line", color=P.colors[doc.drawing?1:0][0], width=12, shape="circle", stamp="flower", size=1, spot={x:300,y:200}, from=null, line=null, saved=true;
-    const head=title(doc.drawing?P.drawings[doc.drawing][0]:"My picture"), stage=el("div",undefined,"paint-stage"), art=picture(h.doc,"paint-page"), live=document.createElementNS(NS,"g"), mark=document.createElementNS(NS,"g"), say=el("p",undefined,"vs-note"); say.setAttribute("role","status"); mark.setAttribute("class","paint-mark");
-    const point=e=>{ const r=art.getBoundingClientRect(); return [Math.max(0,Math.min(P.W,(e.clientX-r.left)*P.W/r.width)),Math.max(0,Math.min(P.H,(e.clientY-r.top)*P.H/r.height))]; };
-    function show(){ art.innerHTML=P.draw(h.doc); art.setAttribute("aria-label",P.say(h.doc)); mark.innerHTML=from?`<circle cx="${from.x}" cy="${from.y}" r="7" fill="${color}" stroke="#fff" stroke-width="3"/>`:""; mark.innerHTML+=tool==="fill"?"":`<path d="M${spot.x-22} ${spot.y}H${spot.x+22}M${spot.x} ${spot.y-22}V${spot.y+22}" stroke="#fff" stroke-width="8"/><path d="M${spot.x-20} ${spot.y}H${spot.x+20}M${spot.x} ${spot.y-20}V${spot.y+20}" stroke="#1f2d44" stroke-width="3"/>`; art.append(live,mark); back.disabled=!h.doc.items.length; again.disabled=!h.undone.length; }
-    function put(item,words){ const next=P.add(h,item); if(next===h){ say.textContent="The page is full. Undo something first."; return; } h=next; saved=false; show(); if(words) say.textContent=words; }
-    const nameOf=c=>P.colors.find(x=>x[0]===c)[1].toLowerCase();
-    const place=(x,y)=>{ if(tool==="shape") put({t:"shape",id:shape,c:color,x,y,s:size},"A "+nameOf(color)+" "+P.shapes[shape][0].toLowerCase()+"."); else if(tool==="stamp") put({t:"stamp",id:stamp,x,y,s:size},"A "+P.stamps[stamp][0].toLowerCase()+"."); };
-    // By hand: draw a line, or tap to place something or to color a part.
-    art.addEventListener("pointerdown",e=>{ if(e.button) return; e.preventDefault(); const [x,y]=point(e); if(tool==="line"){ art.setPointerCapture(e.pointerId); line=[x,y]; } else if(tool==="fill"){ const r=e.target.dataset?.part; if(r!==undefined) fill(Number(r)); } else { spot={x:Math.round(x),y:Math.round(y)}; place(x,y); } });
-    art.addEventListener("pointermove",e=>{ if(!line) return; line.push(...point(e)); live.innerHTML='<path d="M'+line.reduce((s,v,i)=>s+(i%2?" ":i?"L":"")+v.toFixed(0),"")+'" fill="none" stroke="'+color+'" stroke-width="'+width+'" stroke-linecap="round" stroke-linejoin="round"/>'; });
-    const lift=()=>{ if(!line) return; const p=line; line=null; live.innerHTML=""; put({t:"line",c:color,w:width,p}); }; art.addEventListener("pointerup",lift); art.addEventListener("pointercancel",()=>{ line=null; live.innerHTML=""; });
-    const fill=r=>put({t:"fill",r,c:color},P.drawings[h.doc.drawing][1][r][0]+" is "+nameOf(color)+".");
-    const back=button("Undo",()=>{ h=P.undo(h); saved=false; show(); say.textContent="Undone."; }), again=button("Redo",()=>{ h=P.redo(h); saved=false; show(); say.textContent="Put back."; });
-    // With buttons: move the cross, then press Put it here. Lines go from one spot to the next.
-    const step=(dx,dy)=>{ spot={x:Math.max(0,Math.min(P.W,spot.x+dx)),y:Math.max(0,Math.min(P.H,spot.y+dy))}; show(); say.textContent="Across "+Math.round(spot.x/P.W*10)+" of 10, down "+Math.round(spot.y/P.H*10)+" of 10."; };
-    const here=()=>{ if(tool!=="line") return place(spot.x,spot.y); if(!from){ from={...spot}; show(); say.textContent="The line starts here. Move, then press Put it here again."; } else { put({t:"line",c:color,w:width,p:[from.x,from.y,spot.x,spot.y]},"A "+nameOf(color)+" line."); from={...spot}; show(); } };
-    const pad=el("div",undefined,"paint-pad"); pad.setAttribute("role","group"); pad.setAttribute("aria-label","Move the cross");
-    for(const [words,cls,dx,dy] of [["Up","is-up",0,-40],["Left","is-left",-40,0],["Right","is-right",40,0],["Down","is-down",0,40]]) pad.append(button(words,()=>step(dx,dy),cls)); pad.append(button("Put it here",here,"vs-primary is-mid"));
-    dialog.onkeydown=e=>{ const d={ArrowUp:[0,-20],ArrowDown:[0,20],ArrowLeft:[-20,0],ArrowRight:[20,0]}[e.key]; if(!d||!pad.isConnected||pad.hidden||e.target.closest("input,select,textarea")||e.altKey||e.ctrlKey||e.metaKey) return; e.preventDefault(); step(...d); };
-    const tools=el("div",undefined,"paint-tools"), choice=el("div");
-    const swatches=()=>{ const row=pickRow("Color",P.colors.map(([c,n])=>[c,n]),()=>[color],c=>{ color=c; say.textContent=P.colors.find(x=>x[0]===c)[1]+"."; show(); }); row.classList.add("paint-colors"); for(const b of row.children){ const d=el("span",undefined,"color-dot"); d.style.background=b.dataset.value; d.setAttribute("aria-hidden","true"); b.prepend(d); } return row; };
-    const art2=(kind,id)=>{ const s=document.createElementNS(NS,"svg"); s.setAttribute("viewBox","-50 -50 100 100"); s.setAttribute("aria-hidden","true"); s.setAttribute("class","paint-pic"); s.innerHTML=P[kind][id][1](color); return s; };
-    function options(){
-      const list=[]; pad.hidden=tool==="fill";
-      if(tool!=="stamp") list.push(el("h4","Color"),swatches());
-      if(tool==="line") list.push(el("h4","How thick?"),pickRow("How thick",P.sizes.map(([n,w])=>[String(n),w]),()=>[String(width)],v=>{ width=Number(v); }));
-      if(tool==="shape"||tool==="stamp"){ const kind=tool==="shape"?"shapes":"stamps", row=pickRow(tool==="shape"?"Shape":"Stamp",Object.entries(P[kind]).map(([id,[n]])=>[id,n]),()=>[tool==="shape"?shape:stamp],v=>{ if(tool==="shape") shape=v; else stamp=v; }); for(const b of row.children) b.prepend(art2(kind,b.dataset.value)); list.push(el("h4",tool==="shape"?"Shape":"Stamp"),row,el("h4","How big?"),pickRow("How big",[["0.6","Small"],["1","Medium"],["1.8","Big"]],()=>[String(size)],v=>{ size=Number(v); })); }
-      if(tool==="fill"){ const parts=el("details",undefined,"paint-parts"), box=el("div",undefined,"street-door-list"); P.drawings[h.doc.drawing][1].forEach(([n],i)=>box.append(button(n,()=>fill(i)))); parts.append(el("summary","Pick a part from a list"),box); list.push(el("p","Pick a color, then tap a part of the picture."),parts); }
-      from=null; choice.replaceChildren(...list); show();
+function openPaint() {
+  const P = paintKit,
+    NS = "http://www.w3.org/2000/svg",
+    dialog = dayWorkspace.open("Paint studio"),
+    page = el("div");
+  dialog.classList.add("lessons", "paint-studio");
+  dialog.append(page);
+  const title = t => {
+    const h = el("h3", t);
+    h.tabIndex = -1;
+    return h;
+  };
+  const picture = (doc, cls) => {
+    const s = document.createElementNS(NS, "svg");
+    s.setAttribute("viewBox", "0 0 " + P.W + " " + P.H);
+    s.setAttribute("class", cls);
+    s.setAttribute("role", "img");
+    s.setAttribute("aria-label", P.say(doc));
+    s.innerHTML = P.draw(doc);
+    return s;
+  };
+  function gallery(focus) {
+    const kept = P.load(localStorage),
+      h = title("What will you make?"),
+      start = el("div", undefined, "paint-starts"),
+      mine = el("div", undefined, "paint-gallery");
+    const tile = (words, doc) => {
+      const b = button("", () => paint(doc, null), "paint-start");
+      const s = picture(doc, "paint-thumb");
+      s.setAttribute("aria-hidden", "true");
+      b.append(s, el("span", words));
+      return b;
+    };
+    start.append(tile("A blank page", P.blank()), ...Object.entries(P.drawings).map(([id, [name]]) => tile("Color: " + name, P.blank(id))));
+    for (const k of kept) {
+      const box = el("figure"),
+        row = el("div", undefined, "day-actions"),
+        n = kept.indexOf(k) + 1;
+      row.append(
+        button("Open picture " + n, () => paint(k.doc, k.id)),
+        button("Print picture " + n, () => printSheet("My picture", [picture(k.doc, "paint-print")])),
+        button("Remove picture " + n, () => {
+          P.save(
+            localStorage,
+            kept.filter(x => x !== k)
+          );
+          gallery(true);
+          undoNote("Picture " + n + " was removed.", () => {
+            P.save(localStorage, kept);
+            gallery(true);
+          });
+        })
+      );
+      box.append(picture(k.doc, "paint-kept"), row);
+      mine.append(box);
     }
-    tools.append(pickRow("Tool",[...(doc.drawing?[["fill","Color a part","🎨"]]:[]),["line","Draw","🖍️"],["shape","Shapes","🔷"],["stamp","Stamps","🌼"]],()=>[tool],t=>{ tool=t; options(); }),choice);
-    const keep=button("Keep my picture",()=>{ const list=P.load(localStorage), at=list.findIndex(x=>x.id===id); if(at<0&&list.length>=P.MOST_PICTURES){ say.textContent="You have "+P.MOST_PICTURES+" pictures. Remove one first."; return; } if(at<0){ id="p"+Date.now(); list.unshift({id,doc:h.doc}); } else list[at]={id,doc:h.doc}; const why=P.save(localStorage,list); saved=!why; say.textContent=why||"Kept on this device."; },"vs-primary");
-    const actions=el("div",undefined,"day-actions"); actions.append(back,again,keep,button("Print",()=>printSheet("My picture",[picture(h.doc,"paint-print")])),button("All pictures",()=>{ if(!saved&&!confirm("Leave without keeping this picture?")) return; dialog.onkeydown=null; gallery(true); }));
-    stage.append(art); page.replaceChildren(head,stage,pad,say,actions,tools); options(); head.focus();
+    page.replaceChildren(
+      h,
+      start,
+      ...(kept.length ? [el("h3", "My pictures"), el("p", "Kept on this device. You can hang one in My apartment.", "vs-note"), mine] : [])
+    );
+    if (focus) h.focus();
+  }
+  function paint(doc, id) {
+    let h = P.open(doc),
+      tool = doc.drawing ? "fill" : "line",
+      color = P.colors[doc.drawing ? 1 : 0][0],
+      width = 12,
+      shape = "circle",
+      stamp = "flower",
+      size = 1,
+      spot = { x: 300, y: 200 },
+      from = null,
+      line = null,
+      saved = true;
+    const head = title(doc.drawing ? P.drawings[doc.drawing][0] : "My picture"),
+      stage = el("div", undefined, "paint-stage"),
+      art = picture(h.doc, "paint-page"),
+      live = document.createElementNS(NS, "g"),
+      mark = document.createElementNS(NS, "g"),
+      say = el("p", undefined, "vs-note");
+    say.setAttribute("role", "status");
+    mark.setAttribute("class", "paint-mark");
+    const point = e => {
+      const r = art.getBoundingClientRect();
+      return [
+        Math.max(0, Math.min(P.W, ((e.clientX - r.left) * P.W) / r.width)),
+        Math.max(0, Math.min(P.H, ((e.clientY - r.top) * P.H) / r.height))
+      ];
+    };
+    function show() {
+      art.innerHTML = P.draw(h.doc);
+      art.setAttribute("aria-label", P.say(h.doc));
+      mark.innerHTML = from ? `<circle cx="${from.x}" cy="${from.y}" r="7" fill="${color}" stroke="#fff" stroke-width="3"/>` : "";
+      mark.innerHTML +=
+        tool === "fill"
+          ? ""
+          : `<path d="M${spot.x - 22} ${spot.y}H${spot.x + 22}M${spot.x} ${spot.y - 22}V${spot.y + 22}" stroke="#fff" stroke-width="8"/><path d="M${spot.x - 20} ${spot.y}H${spot.x + 20}M${spot.x} ${spot.y - 20}V${spot.y + 20}" stroke="#1f2d44" stroke-width="3"/>`;
+      art.append(live, mark);
+      back.disabled = !h.doc.items.length;
+      again.disabled = !h.undone.length;
+    }
+    function put(item, words) {
+      const next = P.add(h, item);
+      if (next === h) {
+        say.textContent = "The page is full. Undo something first.";
+        return;
+      }
+      h = next;
+      saved = false;
+      show();
+      if (words) say.textContent = words;
+    }
+    const nameOf = c => P.colors.find(x => x[0] === c)[1].toLowerCase();
+    const place = (x, y) => {
+      if (tool === "shape")
+        put({ t: "shape", id: shape, c: color, x, y, s: size }, "A " + nameOf(color) + " " + P.shapes[shape][0].toLowerCase() + ".");
+      else if (tool === "stamp") put({ t: "stamp", id: stamp, x, y, s: size }, "A " + P.stamps[stamp][0].toLowerCase() + ".");
+    };
+    // By hand: draw a line, or tap to place something or to color a part.
+    art.addEventListener("pointerdown", e => {
+      if (e.button) return;
+      e.preventDefault();
+      const [x, y] = point(e);
+      if (tool === "line") {
+        art.setPointerCapture(e.pointerId);
+        line = [x, y];
+      } else if (tool === "fill") {
+        const r = e.target.dataset?.part;
+        if (r !== undefined) fill(Number(r));
+      } else {
+        spot = { x: Math.round(x), y: Math.round(y) };
+        place(x, y);
+      }
+    });
+    art.addEventListener("pointermove", e => {
+      if (!line) return;
+      line.push(...point(e));
+      live.innerHTML =
+        '<path d="M' +
+        line.reduce((s, v, i) => s + (i % 2 ? " " : i ? "L" : "") + v.toFixed(0), "") +
+        '" fill="none" stroke="' +
+        color +
+        '" stroke-width="' +
+        width +
+        '" stroke-linecap="round" stroke-linejoin="round"/>';
+    });
+    const lift = () => {
+      if (!line) return;
+      const p = line;
+      line = null;
+      live.innerHTML = "";
+      put({ t: "line", c: color, w: width, p });
+    };
+    art.addEventListener("pointerup", lift);
+    art.addEventListener("pointercancel", () => {
+      line = null;
+      live.innerHTML = "";
+    });
+    const fill = r => put({ t: "fill", r, c: color }, P.drawings[h.doc.drawing][1][r][0] + " is " + nameOf(color) + ".");
+    const back = button("Undo", () => {
+        h = P.undo(h);
+        saved = false;
+        show();
+        say.textContent = "Undone.";
+      }),
+      again = button("Redo", () => {
+        h = P.redo(h);
+        saved = false;
+        show();
+        say.textContent = "Put back.";
+      });
+    // With buttons: move the cross, then press Put it here. Lines go from one spot to the next.
+    const step = (dx, dy) => {
+      spot = { x: Math.max(0, Math.min(P.W, spot.x + dx)), y: Math.max(0, Math.min(P.H, spot.y + dy)) };
+      show();
+      say.textContent = "Across " + Math.round((spot.x / P.W) * 10) + " of 10, down " + Math.round((spot.y / P.H) * 10) + " of 10.";
+    };
+    const here = () => {
+      if (tool !== "line") return place(spot.x, spot.y);
+      if (!from) {
+        from = { ...spot };
+        show();
+        say.textContent = "The line starts here. Move, then press Put it here again.";
+      } else {
+        put({ t: "line", c: color, w: width, p: [from.x, from.y, spot.x, spot.y] }, "A " + nameOf(color) + " line.");
+        from = { ...spot };
+        show();
+      }
+    };
+    const pad = el("div", undefined, "paint-pad");
+    pad.setAttribute("role", "group");
+    pad.setAttribute("aria-label", "Move the cross");
+    for (const [words, cls, dx, dy] of [
+      ["Up", "is-up", 0, -40],
+      ["Left", "is-left", -40, 0],
+      ["Right", "is-right", 40, 0],
+      ["Down", "is-down", 0, 40]
+    ])
+      pad.append(button(words, () => step(dx, dy), cls));
+    pad.append(button("Put it here", here, "vs-primary is-mid"));
+    dialog.onkeydown = e => {
+      const d = { ArrowUp: [0, -20], ArrowDown: [0, 20], ArrowLeft: [-20, 0], ArrowRight: [20, 0] }[e.key];
+      if (!d || !pad.isConnected || pad.hidden || e.target.closest("input,select,textarea") || e.altKey || e.ctrlKey || e.metaKey) return;
+      e.preventDefault();
+      step(...d);
+    };
+    const tools = el("div", undefined, "paint-tools"),
+      choice = el("div");
+    const swatches = () => {
+      const row = pickRow(
+        "Color",
+        P.colors.map(([c, n]) => [c, n]),
+        () => [color],
+        c => {
+          color = c;
+          say.textContent = P.colors.find(x => x[0] === c)[1] + ".";
+          show();
+        }
+      );
+      row.classList.add("paint-colors");
+      for (const b of row.children) {
+        const d = el("span", undefined, "color-dot");
+        d.style.background = b.dataset.value;
+        d.setAttribute("aria-hidden", "true");
+        b.prepend(d);
+      }
+      return row;
+    };
+    const art2 = (kind, id) => {
+      const s = document.createElementNS(NS, "svg");
+      s.setAttribute("viewBox", "-50 -50 100 100");
+      s.setAttribute("aria-hidden", "true");
+      s.setAttribute("class", "paint-pic");
+      s.innerHTML = P[kind][id][1](color);
+      return s;
+    };
+    function options() {
+      const list = [];
+      pad.hidden = tool === "fill";
+      if (tool !== "stamp") list.push(el("h4", "Color"), swatches());
+      if (tool === "line")
+        list.push(
+          el("h4", "How thick?"),
+          pickRow(
+            "How thick",
+            P.sizes.map(([n, w]) => [String(n), w]),
+            () => [String(width)],
+            v => {
+              width = Number(v);
+            }
+          )
+        );
+      if (tool === "shape" || tool === "stamp") {
+        const kind = tool === "shape" ? "shapes" : "stamps",
+          row = pickRow(
+            tool === "shape" ? "Shape" : "Stamp",
+            Object.entries(P[kind]).map(([id, [n]]) => [id, n]),
+            () => [tool === "shape" ? shape : stamp],
+            v => {
+              if (tool === "shape") shape = v;
+              else stamp = v;
+            }
+          );
+        for (const b of row.children) b.prepend(art2(kind, b.dataset.value));
+        list.push(
+          el("h4", tool === "shape" ? "Shape" : "Stamp"),
+          row,
+          el("h4", "How big?"),
+          pickRow(
+            "How big",
+            [
+              ["0.6", "Small"],
+              ["1", "Medium"],
+              ["1.8", "Big"]
+            ],
+            () => [String(size)],
+            v => {
+              size = Number(v);
+            }
+          )
+        );
+      }
+      if (tool === "fill") {
+        const parts = el("details", undefined, "paint-parts"),
+          box = el("div", undefined, "street-door-list");
+        P.drawings[h.doc.drawing][1].forEach(([n], i) => box.append(button(n, () => fill(i))));
+        parts.append(el("summary", "Pick a part from a list"), box);
+        list.push(el("p", "Pick a color, then tap a part of the picture."), parts);
+      }
+      from = null;
+      choice.replaceChildren(...list);
+      show();
+    }
+    tools.append(
+      pickRow(
+        "Tool",
+        [
+          ...(doc.drawing ? [["fill", "Color a part", "🎨"]] : []),
+          ["line", "Draw", "🖍️"],
+          ["shape", "Shapes", "🔷"],
+          ["stamp", "Stamps", "🌼"]
+        ],
+        () => [tool],
+        t => {
+          tool = t;
+          options();
+        }
+      ),
+      choice
+    );
+    const keep = button(
+      "Keep my picture",
+      () => {
+        const list = P.load(localStorage),
+          at = list.findIndex(x => x.id === id);
+        if (at < 0 && list.length >= P.MOST_PICTURES) {
+          say.textContent = "You have " + P.MOST_PICTURES + " pictures. Remove one first.";
+          return;
+        }
+        if (at < 0) {
+          id = "p" + Date.now();
+          list.unshift({ id, doc: h.doc });
+        } else list[at] = { id, doc: h.doc };
+        const why = P.save(localStorage, list);
+        saved = !why;
+        say.textContent = why || "Kept on this device.";
+      },
+      "vs-primary"
+    );
+    const actions = el("div", undefined, "day-actions");
+    actions.append(
+      back,
+      again,
+      keep,
+      button("Print", () => printSheet("My picture", [picture(h.doc, "paint-print")])),
+      button("All pictures", () => {
+        if (!saved && !confirm("Leave without keeping this picture?")) return;
+        dialog.onkeydown = null;
+        gallery(true);
+      })
+    );
+    stage.append(art);
+    page.replaceChildren(head, stage, pad, say, actions, tools);
+    options();
+    head.focus();
   }
   gallery();
 }

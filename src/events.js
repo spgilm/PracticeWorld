@@ -1,15 +1,33 @@
 /** events.js — A tiny publish/subscribe hub. Features announce what happened (a place visited, a
  * story ended); stickers, the album and town growth listen. A listener's error never stops others. */
-const practiceEvents=(()=>{
-  const listeners=new Map();
-  const types=["place-visited","routine-done","story-ended","game-tried","course-done","event-joined","chapter-done","sticker-earned"];
-  function on(type,fn){ if(!listeners.has(type)) listeners.set(type,new Set()); listeners.get(type).add(fn); return ()=>listeners.get(type)?.delete(fn); }
-  function emit(type,detail={}) {
-    if(!types.includes(type)) throw new Error("Unknown event "+type);
-    for(const fn of [...(listeners.get(type)||[]),...(listeners.get("*")||[])]) {
-      try { fn(detail,type); } catch(error) { if(typeof console!=="undefined") console.error(error); }
+const practiceEvents = (() => {
+  const listeners = new Map();
+  const types = [
+    "place-visited",
+    "routine-done",
+    "story-ended",
+    "game-tried",
+    "course-done",
+    "event-joined",
+    "chapter-done",
+    "sticker-earned"
+  ];
+  function on(type, fn) {
+    if (!listeners.has(type)) listeners.set(type, new Set());
+    listeners.get(type).add(fn);
+    return () => listeners.get(type)?.delete(fn);
+  }
+  function emit(type, detail = {}) {
+    if (!types.includes(type)) throw new Error("Unknown event " + type);
+    for (const fn of [...(listeners.get(type) || []), ...(listeners.get("*") || [])]) {
+      try {
+        fn(detail, type);
+      } catch (error) {
+        if (typeof console !== "undefined") console.error(error);
+      }
     }
   }
-  return {types,on,emit};
+  return { types, on, emit };
 })();
-if(typeof module==="object"&&module.exports) module.exports=practiceEvents; else globalThis.practiceEvents=practiceEvents;
+if (typeof module === "object" && module.exports) module.exports = practiceEvents;
+else globalThis.practiceEvents = practiceEvents;

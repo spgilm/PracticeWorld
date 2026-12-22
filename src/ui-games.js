@@ -1,184 +1,390 @@
 /** ui-games.js — Memory match, Find it, Bus route puzzle, Sort it and the Lemonade stand. Each game
  * opens in its own dialog, works by tap, mouse or keyboard, and has no timer and no score. */
-function gameFrame(id,title,intro) {
-  globalThis.practiceEvents?.emit("game-tried",{id});
-  const dialog=dayWorkspace.open(title);
-  dialog.classList.add("mini-game","game-"+id);
-  dialog.addEventListener("close",stopSpeech,{once:true});
-  const status=el("p",intro,"game-status");
-  status.setAttribute("role","status");
-  const body=el("div",undefined,"game-body");
-  dialog.append(status,body);
-  const tell=text=>{ status.textContent=text; announce(text); };
-  return {dialog,status,body,tell};
+function gameFrame(id, title, intro) {
+  globalThis.practiceEvents?.emit("game-tried", { id });
+  const dialog = dayWorkspace.open(title);
+  dialog.classList.add("mini-game", "game-" + id);
+  dialog.addEventListener("close", stopSpeech, { once: true });
+  const status = el("p", intro, "game-status");
+  status.setAttribute("role", "status");
+  const body = el("div", undefined, "game-body");
+  dialog.append(status, body);
+  const tell = text => {
+    status.textContent = text;
+    announce(text);
+  };
+  return { dialog, status, body, tell };
 }
-const gameSeed=()=>Math.floor(Math.random()*2**31);
+const gameSeed = () => Math.floor(Math.random() * 2 ** 31);
 
-function openMemoryGame(size=8,seed=gameSeed()) {
-  const f=gameFrame("memory","Memory match","Flip two cards to find a pair. Take your time.");
-  let state=memoryGame.deal(seed,size);
-  const grid=el("div",undefined,"memory-grid");
+function openMemoryGame(size = 8, seed = gameSeed()) {
+  const f = gameFrame("memory", "Memory match", "Flip two cards to find a pair. Take your time.");
+  let state = memoryGame.deal(seed, size);
+  const grid = el("div", undefined, "memory-grid");
   // pageChoices selects its first page right away; that first call needs no new deal.
-  const sizes=pageChoices("How many cards",memoryGame.sizes.map(n=>[String(n),n+" cards"]),String(size),key=>{ if(Number(key)!==state.cards.length){ state=memoryGame.deal(gameSeed(),Number(key)); f.body.querySelector(".memory-again")?.remove(); draw(); f.tell("New game with "+key+" cards."); } });
-  f.body.append(sizes,grid);
+  const sizes = pageChoices(
+    "How many cards",
+    memoryGame.sizes.map(n => [String(n), n + " cards"]),
+    String(size),
+    key => {
+      if (Number(key) !== state.cards.length) {
+        state = memoryGame.deal(gameSeed(), Number(key));
+        f.body.querySelector(".memory-again")?.remove();
+        draw();
+        f.tell("New game with " + key + " cards.");
+      }
+    }
+  );
+  f.body.append(sizes, grid);
   function draw(focus) {
     grid.replaceChildren();
-    grid.dataset.size=state.cards.length;
-    state.cards.forEach((card,i)=>{
-      const open=state.up.includes(i)||state.matched.includes(i);
-      const b=button("",()=>pick(i),"memory-card"+(open?" is-open":"")+(state.matched.includes(i)?" is-matched":""));
-      b.setAttribute("aria-label","Card "+(i+1)+", "+(open?card.label:"face down"));
-      if(open){ const icon=toolIcon(card.key); icon.classList.add("memory-icon"); b.append(icon,el("span",card.label)); }
-      else b.append(el("span","?","memory-back"));
-      if(state.matched.includes(i)) b.setAttribute("aria-disabled","true");
+    grid.dataset.size = state.cards.length;
+    state.cards.forEach((card, i) => {
+      const open = state.up.includes(i) || state.matched.includes(i);
+      const b = button("", () => pick(i), "memory-card" + (open ? " is-open" : "") + (state.matched.includes(i) ? " is-matched" : ""));
+      b.setAttribute("aria-label", "Card " + (i + 1) + ", " + (open ? card.label : "face down"));
+      if (open) {
+        const icon = toolIcon(card.key);
+        icon.classList.add("memory-icon");
+        b.append(icon, el("span", card.label));
+      } else b.append(el("span", "?", "memory-back"));
+      if (state.matched.includes(i)) b.setAttribute("aria-disabled", "true");
       grid.append(b);
     });
-    if(focus!==undefined) grid.children[focus]?.focus();
+    if (focus !== undefined) grid.children[focus]?.focus();
   }
   function pick(i) {
-    const before=state; state=memoryGame.flip(state,i);
-    const card=state.cards[i];
-    if(state.event==="first") f.tell(card.label+". Find the other one.");
-    else if(state.event==="miss") f.tell(state.cards[state.up[0]].label+" and "+card.label+" are different. Flip another card.");
-    else if(state.event==="match") f.tell("A pair: two "+card.label+"s.");
-    else if(state.event==="done") { f.tell("You found all the pairs!"); f.body.append(button("Play again",()=>{ state=memoryGame.deal(gameSeed(),state.cards.length); f.body.querySelector(".memory-again")?.remove(); draw(0); f.tell("New game."); },"vs-primary memory-again")); }
-    if(before!==state) draw(i);
+    const before = state;
+    state = memoryGame.flip(state, i);
+    const card = state.cards[i];
+    if (state.event === "first") f.tell(card.label + ". Find the other one.");
+    else if (state.event === "miss") f.tell(state.cards[state.up[0]].label + " and " + card.label + " are different. Flip another card.");
+    else if (state.event === "match") f.tell("A pair: two " + card.label + "s.");
+    else if (state.event === "done") {
+      f.tell("You found all the pairs!");
+      f.body.append(
+        button(
+          "Play again",
+          () => {
+            state = memoryGame.deal(gameSeed(), state.cards.length);
+            f.body.querySelector(".memory-again")?.remove();
+            draw(0);
+            f.tell("New game.");
+          },
+          "vs-primary memory-again"
+        )
+      );
+    }
+    if (before !== state) draw(i);
   }
   draw();
 }
 
-function openFindGame(sceneId="kitchen",seed=gameSeed()) {
-  const f=gameFrame("find","Find it","Find the things on the list.");
-  let state=findGame.round(sceneId,seed);
-  const list=el("ul",undefined,"find-list"), field=el("div",undefined,"find-scene");
-  const scenes=pageChoices("Places",Object.entries(findGame.scenes).map(([id,s])=>[id,s.title]),sceneId,key=>{ if(key===state.scene) return; state=findGame.round(key,gameSeed()); f.body.querySelector(".find-again")?.remove(); draw(); f.tell("Now: "+findGame.scenes[key].title+"."); });
-  field.setAttribute("role","group"); field.setAttribute("aria-label","Things in the picture");
-  f.body.append(scenes,el("h3","Find these","find-heading"),list,field);
+function openFindGame(sceneId = "kitchen", seed = gameSeed()) {
+  const f = gameFrame("find", "Find it", "Find the things on the list.");
+  let state = findGame.round(sceneId, seed);
+  const list = el("ul", undefined, "find-list"),
+    field = el("div", undefined, "find-scene");
+  const scenes = pageChoices(
+    "Places",
+    Object.entries(findGame.scenes).map(([id, s]) => [id, s.title]),
+    sceneId,
+    key => {
+      if (key === state.scene) return;
+      state = findGame.round(key, gameSeed());
+      f.body.querySelector(".find-again")?.remove();
+      draw();
+      f.tell("Now: " + findGame.scenes[key].title + ".");
+    }
+  );
+  field.setAttribute("role", "group");
+  field.setAttribute("aria-label", "Things in the picture");
+  f.body.append(scenes, el("h3", "Find these", "find-heading"), list, field);
   function draw() {
-    list.replaceChildren(...state.want.map(id=>{ const it=state.items.find(x=>x.id===id), li=el("li",undefined,state.found.includes(id)?"is-found":"");
-      li.append(el("span",it.pic,"find-pic"),el("span",it.label+(state.found.includes(id)?" (found)":""))); return li; }));
-    field.dataset.scene=state.scene;
-    field.replaceChildren(...state.items.map((it,i)=>{ const b=button(it.pic,()=>choose(it.id),"find-item"+(state.found.includes(it.id)?" is-found":""));
-      b.setAttribute("aria-label",it.label); b.style.setProperty("--r",(i*37%11-5)+"deg"); return b; }));
+    list.replaceChildren(
+      ...state.want.map(id => {
+        const it = state.items.find(x => x.id === id),
+          li = el("li", undefined, state.found.includes(id) ? "is-found" : "");
+        li.append(el("span", it.pic, "find-pic"), el("span", it.label + (state.found.includes(id) ? " (found)" : "")));
+        return li;
+      })
+    );
+    field.dataset.scene = state.scene;
+    field.replaceChildren(
+      ...state.items.map((it, i) => {
+        const b = button(it.pic, () => choose(it.id), "find-item" + (state.found.includes(it.id) ? " is-found" : ""));
+        b.setAttribute("aria-label", it.label);
+        b.style.setProperty("--r", ((i * 37) % 11) - 5 + "deg");
+        return b;
+      })
+    );
   }
   function choose(id) {
-    state=findGame.pick(state,id);
-    const left=state.want.filter(x=>!state.found.includes(x)).map(x=>state.items.find(i=>i.id===x).label);
-    if(state.event==="found") f.tell("Found the "+state.item.label.toLowerCase()+". Still to find: "+left.join(", ")+".");
-    else if(state.event==="other") f.tell("That's the "+state.item.label.toLowerCase()+". Look for: "+left.join(", ")+".");
-    else if(state.event==="again") f.tell("You already found the "+state.item.label.toLowerCase()+".");
-    else if(state.event==="done") f.tell("You found everything on the list!");
-    const at=[...field.children].findIndex(b=>b.getAttribute("aria-label")===state.item?.label);
-    draw(); field.children[at]?.focus();
-    if(state.event==="done") f.body.append(button("Find more",()=>{ state=findGame.round(state.scene,gameSeed()); f.body.querySelector(".find-again")?.remove(); draw(); f.tell("A new list."); },"vs-primary find-again"));
+    state = findGame.pick(state, id);
+    const left = state.want.filter(x => !state.found.includes(x)).map(x => state.items.find(i => i.id === x).label);
+    if (state.event === "found") f.tell("Found the " + state.item.label.toLowerCase() + ". Still to find: " + left.join(", ") + ".");
+    else if (state.event === "other") f.tell("That's the " + state.item.label.toLowerCase() + ". Look for: " + left.join(", ") + ".");
+    else if (state.event === "again") f.tell("You already found the " + state.item.label.toLowerCase() + ".");
+    else if (state.event === "done") f.tell("You found everything on the list!");
+    const at = [...field.children].findIndex(b => b.getAttribute("aria-label") === state.item?.label);
+    draw();
+    field.children[at]?.focus();
+    if (state.event === "done")
+      f.body.append(
+        button(
+          "Find more",
+          () => {
+            state = findGame.round(state.scene, gameSeed());
+            f.body.querySelector(".find-again")?.remove();
+            draw();
+            f.tell("A new list.");
+          },
+          "vs-primary find-again"
+        )
+      );
   }
   draw();
 }
 
-function openRouteGame(levelIndex=0) {
-  const f=gameFrame("route","Bus route puzzle","Lay road from home to the place. Pick a square to add or remove road.");
-  let state=routeGame.start(levelIndex), cursor=0;
-  const heading=el("h3"), grid=el("div",undefined,"route-grid"), tools=el("div",undefined,"day-actions");
-  grid.setAttribute("role","grid");
-  f.body.append(heading,grid,tools);
-  const names={H:"Home",D:"Destination","#":"Building","=":"Road already there"};
+function openRouteGame(levelIndex = 0) {
+  const f = gameFrame("route", "Bus route puzzle", "Lay road from home to the place. Pick a square to add or remove road.");
+  let state = routeGame.start(levelIndex),
+    cursor = 0;
+  const heading = el("h3"),
+    grid = el("div", undefined, "route-grid"),
+    tools = el("div", undefined, "day-actions");
+  grid.setAttribute("role", "grid");
+  f.body.append(heading, grid, tools);
+  const names = { H: "Home", D: "Destination", "#": "Building", "=": "Road already there" };
   function draw(focus) {
-    const level=routeGame.levels[state.level], {rows,cols}=routeGame.size(level);
-    heading.textContent="Level "+(state.level+1)+" of "+routeGame.levels.length+": get to "+level.to;
-    grid.style.setProperty("--cols",cols);
+    const level = routeGame.levels[state.level],
+      { rows, cols } = routeGame.size(level);
+    heading.textContent = "Level " + (state.level + 1) + " of " + routeGame.levels.length + ": get to " + level.to;
+    grid.style.setProperty("--cols", cols);
     grid.replaceChildren();
-    grid.setAttribute("aria-label","Town map, "+rows+" rows by "+cols+" columns");
-    for(let r=0;r<rows;r++){
-      const row=el("div",undefined,"route-row"); row.setAttribute("role","row");
-      for(let c=0;c<cols;c++){
-        const i=r*cols+c, kind=routeGame.cell(level,i), road=state.roads.includes(i);
-        const b=button(kind==="H"?"🏠":kind==="D"?"⭐":kind==="#"?"🏢":"",()=>place(i),"route-cell kind-"+(kind==="."?"empty":{H:"home","D":"goal","#":"building","=":"road"}[kind])+(road?" is-road":""));
-        b.setAttribute("role","gridcell");
-        b.setAttribute("aria-label",(kind==="."?(road?"Road":"Empty"):names[kind])+", row "+(r+1)+", column "+(c+1));
-        b.tabIndex=i===cursor?0:-1;
-        b.dataset.cell=i;
-        if(kind!==".") b.setAttribute("aria-disabled","true");
+    grid.setAttribute("aria-label", "Town map, " + rows + " rows by " + cols + " columns");
+    for (let r = 0; r < rows; r++) {
+      const row = el("div", undefined, "route-row");
+      row.setAttribute("role", "row");
+      for (let c = 0; c < cols; c++) {
+        const i = r * cols + c,
+          kind = routeGame.cell(level, i),
+          road = state.roads.includes(i);
+        const b = button(
+          kind === "H" ? "🏠" : kind === "D" ? "⭐" : kind === "#" ? "🏢" : "",
+          () => place(i),
+          "route-cell kind-" +
+            (kind === "." ? "empty" : { H: "home", D: "goal", "#": "building", "=": "road" }[kind]) +
+            (road ? " is-road" : "")
+        );
+        b.setAttribute("role", "gridcell");
+        b.setAttribute("aria-label", (kind === "." ? (road ? "Road" : "Empty") : names[kind]) + ", row " + (r + 1) + ", column " + (c + 1));
+        b.tabIndex = i === cursor ? 0 : -1;
+        b.dataset.cell = i;
+        if (kind !== ".") b.setAttribute("aria-disabled", "true");
         row.append(b);
       }
       grid.append(row);
     }
-    if(focus) grid.querySelector('[data-cell="'+cursor+'"]')?.focus();
-    tools.replaceChildren(button("Show a hint",hint),button("Clear the road",()=>{ state={...state,roads:[]}; draw(); f.tell("Road cleared."); }));
+    if (focus) grid.querySelector('[data-cell="' + cursor + '"]')?.focus();
+    tools.replaceChildren(
+      button("Show a hint", hint),
+      button("Clear the road", () => {
+        state = { ...state, roads: [] };
+        draw();
+        f.tell("Road cleared.");
+      })
+    );
   }
   function place(i) {
-    cursor=i;
-    const level=routeGame.levels[state.level];
-    if(routeGame.cell(level,i)!=="."){ f.tell("Road goes on empty squares."); draw(true); return; }
-    state=routeGame.toggle(state,i);
+    cursor = i;
+    const level = routeGame.levels[state.level];
+    if (routeGame.cell(level, i) !== ".") {
+      f.tell("Road goes on empty squares.");
+      draw(true);
+      return;
+    }
+    state = routeGame.toggle(state, i);
     draw(true);
-    if(routeGame.isConnected(level,state.roads)) {
-      f.tell("The bus can get to "+level.to+"!");
-      const next=state.level+1<routeGame.levels.length;
-      tools.append(next?button("Next level",()=>{ state=routeGame.start(state.level+1); cursor=0; draw(true); f.tell("Level "+(state.level+1)+"."); },"vs-primary"):el("p","You finished every level.","vs-note"));
-    } else f.tell(state.roads.includes(i)?"Road added.":"Road removed.");
+    if (routeGame.isConnected(level, state.roads)) {
+      f.tell("The bus can get to " + level.to + "!");
+      const next = state.level + 1 < routeGame.levels.length;
+      tools.append(
+        next
+          ? button(
+              "Next level",
+              () => {
+                state = routeGame.start(state.level + 1);
+                cursor = 0;
+                draw(true);
+                f.tell("Level " + (state.level + 1) + ".");
+              },
+              "vs-primary"
+            )
+          : el("p", "You finished every level.", "vs-note")
+      );
+    } else f.tell(state.roads.includes(i) ? "Road added." : "Road removed.");
   }
   function hint() {
-    const i=routeGame.hint(state);
-    if(i===null){ f.tell("Your road already follows a good route. Check for gaps."); return; }
-    cursor=i; draw(true);
-    grid.querySelector('[data-cell="'+i+'"]')?.classList.add("is-hint");
-    const {cols}=routeGame.size(routeGame.levels[state.level]);
-    f.tell("Try row "+(Math.floor(i/cols)+1)+", column "+(i%cols+1)+".");
+    const i = routeGame.hint(state);
+    if (i === null) {
+      f.tell("Your road already follows a good route. Check for gaps.");
+      return;
+    }
+    cursor = i;
+    draw(true);
+    grid.querySelector('[data-cell="' + i + '"]')?.classList.add("is-hint");
+    const { cols } = routeGame.size(routeGame.levels[state.level]);
+    f.tell("Try row " + (Math.floor(i / cols) + 1) + ", column " + ((i % cols) + 1) + ".");
   }
-  grid.addEventListener("keydown",event=>{
-    const {rows,cols}=routeGame.size(routeGame.levels[state.level]);
-    const move={ArrowRight:[0,1],ArrowLeft:[0,-1],ArrowDown:[1,0],ArrowUp:[-1,0]}[event.key];
-    if(!move) return;
+  grid.addEventListener("keydown", event => {
+    const { rows, cols } = routeGame.size(routeGame.levels[state.level]);
+    const move = { ArrowRight: [0, 1], ArrowLeft: [0, -1], ArrowDown: [1, 0], ArrowUp: [-1, 0] }[event.key];
+    if (!move) return;
     event.preventDefault();
-    const r=Math.min(rows-1,Math.max(0,Math.floor(cursor/cols)+move[0])), c=Math.min(cols-1,Math.max(0,cursor%cols+move[1]));
-    cursor=r*cols+c;
-    for(const b of grid.querySelectorAll(".route-cell")) b.tabIndex=Number(b.dataset.cell)===cursor?0:-1;
-    grid.querySelector('[data-cell="'+cursor+'"]')?.focus();
+    const r = Math.min(rows - 1, Math.max(0, Math.floor(cursor / cols) + move[0])),
+      c = Math.min(cols - 1, Math.max(0, (cursor % cols) + move[1]));
+    cursor = r * cols + c;
+    for (const b of grid.querySelectorAll(".route-cell")) b.tabIndex = Number(b.dataset.cell) === cursor ? 0 : -1;
+    grid.querySelector('[data-cell="' + cursor + '"]')?.focus();
   });
   draw();
 }
 
-function openSortGame(setId="laundry") {
-  const f=gameFrame("sort","Sort it","Pick a thing, then pick where it goes."), board=el("div");
-  let shown=setId;
-  const again=()=>{ const b=button("Sort again",()=>draw(shown),"vs-primary sort-again"); board.append(b); };
-  const draw=key=>{ shown=key; sortBoard(board,key,{tell:f.tell,onDone:again}); };
-  f.body.append(pageChoices("What to sort",Object.entries(sortGame.sets).map(([id,s])=>[id,s.title]),setId,key=>{ if(key===shown&&board.children.length) return; const first=!board.children.length; draw(key); if(!first) f.tell(sortGame.sets[key].title+"."); }),board);
+function openSortGame(setId = "laundry") {
+  const f = gameFrame("sort", "Sort it", "Pick a thing, then pick where it goes."),
+    board = el("div");
+  let shown = setId;
+  const again = () => {
+    const b = button("Sort again", () => draw(shown), "vs-primary sort-again");
+    board.append(b);
+  };
+  const draw = key => {
+    shown = key;
+    sortBoard(board, key, { tell: f.tell, onDone: again });
+  };
+  f.body.append(
+    pageChoices(
+      "What to sort",
+      Object.entries(sortGame.sets).map(([id, s]) => [id, s.title]),
+      setId,
+      key => {
+        if (key === shown && board.children.length) return;
+        const first = !board.children.length;
+        draw(key);
+        if (!first) f.tell(sortGame.sets[key].title + ".");
+      }
+    ),
+    board
+  );
 }
 
-function openLemonadeStand(seed=gameSeed()) {
-  const f=gameFrame("lemonade","Lemonade stand","Make lemonade first, or go straight to the stand.");
-  const L=lemonadeStand;
-  let line=L.customers(seed,3), served=0, picked=[];
-  f.body.append(sceneWithPeople("park","lemonade-scene",["Player"]));
-  const stage=el("div",undefined,"lemonade-stage");
+function openLemonadeStand(seed = gameSeed()) {
+  const f = gameFrame("lemonade", "Lemonade stand", "Make lemonade first, or go straight to the stand.");
+  const L = lemonadeStand;
+  let line = L.customers(seed, 3),
+    served = 0,
+    picked = [];
+  f.body.append(sceneWithPeople("park", "lemonade-scene", ["Player"]));
+  const stage = el("div", undefined, "lemonade-stage");
   f.body.append(stage);
-  function recipe(step=0) {
-    const [text,pic]=L.recipe[step];
-    stage.replaceChildren(el("h3","Make the lemonade · Step "+(step+1)+" of "+L.recipe.length),el("p",pic,"lemon-pic"),el("p",text,"lemon-step"));
-    const nav=el("div",undefined,"day-actions");
-    if(step>0) nav.append(button("Back",()=>recipe(step-1)));
-    nav.append(step<L.recipe.length-1?button("Next step",()=>recipe(step+1),"vs-primary"):button("Open the stand",serve,"vs-primary"));
-    stage.append(nav); f.tell(text);
+  function recipe(step = 0) {
+    const [text, pic] = L.recipe[step];
+    stage.replaceChildren(
+      el("h3", "Make the lemonade · Step " + (step + 1) + " of " + L.recipe.length),
+      el("p", pic, "lemon-pic"),
+      el("p", text, "lemon-step")
+    );
+    const nav = el("div", undefined, "day-actions");
+    if (step > 0) nav.append(button("Back", () => recipe(step - 1)));
+    nav.append(
+      step < L.recipe.length - 1 ? button("Next step", () => recipe(step + 1), "vs-primary") : button("Open the stand", serve, "vs-primary")
+    );
+    stage.append(nav);
+    f.tell(text);
   }
   function serve() {
-    picked=[];
-    if(served>=line.length){ stage.replaceChildren(el("h3","Sold out!"),el("p","You served "+line.length+" customers.","vs-note"),button("Serve more customers",()=>{ line=L.customers(gameSeed(),3); served=0; serve(); },"vs-primary")); f.tell("You served everyone."); return; }
-    const c=line[served];
-    const head=el("h3",c.name+" wants "+c.cups+" cup"+(c.cups>1?"s":"")+" ("+L.fmt(c.total)+")");
-    const paid=el("p",c.name+" pays "+L.fmt(c.paid)+". "+(c.change?"Give "+L.fmt(c.change)+" in change.":"No change needed."),"lemon-paid");
-    const tray=el("p","Change so far: $0.00","lemon-tray"); tray.setAttribute("aria-live","polite");
-    const coins=el("div",undefined,"lemon-money"); coins.setAttribute("role","group"); coins.setAttribute("aria-label","Bills and coins");
-    for(const [value,label] of L.money){ const b=button(label,()=>{ picked.push(value); update(); },"lemon-coin"); b.dataset.value=value; coins.append(b); }
-    const result=el("p",undefined,"vs-note"); result.setAttribute("role","status");
-    const tools=el("div",undefined,"day-actions");
-    tools.append(button("Hand over the change",check,"vs-primary"),button("Take one back",()=>{ picked.pop(); update(); }),button("Count up for me",help));
-    const helper=el("ol",undefined,"lemon-help");
-    stage.replaceChildren(head,paid,tray,coins,tools,result,helper);
-    function update(){ tray.textContent="Change so far: "+L.fmt(picked.reduce((a,b)=>a+b,0))+(picked.length?" ("+picked.map(v=>L.money.find(m=>m[0]===v)[1]).join(", ")+")":""); }
-    function check(){ const r=L.check(c,picked); result.textContent=r.message; f.tell(r.message); if(r.ok){ served++; tools.replaceChildren(button(served<line.length?"Next customer":"Finish",serve,"vs-primary")); tools.querySelector("button").focus(); } }
-    function help(){ helper.replaceChildren(el("li","Start at "+L.fmt(c.total)+"."),...L.countUp(c).map(([,label,at])=>el("li","Add a "+label.replace(/^\$/,"$")+" to make "+L.fmt(at)+"."))); }
-    f.tell(head.textContent+". "+paid.textContent);
+    picked = [];
+    if (served >= line.length) {
+      stage.replaceChildren(
+        el("h3", "Sold out!"),
+        el("p", "You served " + line.length + " customers.", "vs-note"),
+        button(
+          "Serve more customers",
+          () => {
+            line = L.customers(gameSeed(), 3);
+            served = 0;
+            serve();
+          },
+          "vs-primary"
+        )
+      );
+      f.tell("You served everyone.");
+      return;
+    }
+    const c = line[served];
+    const head = el("h3", c.name + " wants " + c.cups + " cup" + (c.cups > 1 ? "s" : "") + " (" + L.fmt(c.total) + ")");
+    const paid = el(
+      "p",
+      c.name + " pays " + L.fmt(c.paid) + ". " + (c.change ? "Give " + L.fmt(c.change) + " in change." : "No change needed."),
+      "lemon-paid"
+    );
+    const tray = el("p", "Change so far: $0.00", "lemon-tray");
+    tray.setAttribute("aria-live", "polite");
+    const coins = el("div", undefined, "lemon-money");
+    coins.setAttribute("role", "group");
+    coins.setAttribute("aria-label", "Bills and coins");
+    for (const [value, label] of L.money) {
+      const b = button(
+        label,
+        () => {
+          picked.push(value);
+          update();
+        },
+        "lemon-coin"
+      );
+      b.dataset.value = value;
+      coins.append(b);
+    }
+    const result = el("p", undefined, "vs-note");
+    result.setAttribute("role", "status");
+    const tools = el("div", undefined, "day-actions");
+    tools.append(
+      button("Hand over the change", check, "vs-primary"),
+      button("Take one back", () => {
+        picked.pop();
+        update();
+      }),
+      button("Count up for me", help)
+    );
+    const helper = el("ol", undefined, "lemon-help");
+    stage.replaceChildren(head, paid, tray, coins, tools, result, helper);
+    function update() {
+      tray.textContent =
+        "Change so far: " +
+        L.fmt(picked.reduce((a, b) => a + b, 0)) +
+        (picked.length ? " (" + picked.map(v => L.money.find(m => m[0] === v)[1]).join(", ") + ")" : "");
+    }
+    function check() {
+      const r = L.check(c, picked);
+      result.textContent = r.message;
+      f.tell(r.message);
+      if (r.ok) {
+        served++;
+        tools.replaceChildren(button(served < line.length ? "Next customer" : "Finish", serve, "vs-primary"));
+        tools.querySelector("button").focus();
+      }
+    }
+    function help() {
+      helper.replaceChildren(
+        el("li", "Start at " + L.fmt(c.total) + "."),
+        ...L.countUp(c).map(([, label, at]) => el("li", "Add a " + label.replace(/^\$/, "$") + " to make " + L.fmt(at) + "."))
+      );
+    }
+    f.tell(head.textContent + ". " + paid.textContent);
   }
-  stage.append(button("Make the lemonade",()=>recipe(0),"vs-primary"),button("Go straight to the stand",serve));
+  stage.append(
+    button("Make the lemonade", () => recipe(0), "vs-primary"),
+    button("Go straight to the stand", serve)
+  );
 }

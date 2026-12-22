@@ -1,145 +1,672 @@
 /** ui-work-more.js — A whole work week, pay from the first form to payday, applying online, and following someone through a day (roadmap items 161, 165, 168 and 170). */
 /** Shared by these screens: a heading that takes focus, and buttons that each answer once. */
-const workScreens={
-  title(text){ const h=el("h3",text); h.tabIndex=-1; return h; },
+const workScreens = {
+  title(text) {
+    const h = el("h3", text);
+    h.tabIndex = -1;
+    return h;
+  },
   /** @param {[string, Function, string?][]} list */
-  choices(list){ const box=el("div",undefined,"lesson-choices"); for(const [words,run,cls] of list) box.append(button(words,run,cls||"lesson-entry")); return box; },
-  table(caption,rows,total){ const t=el("table",undefined,"pay-table"), body=el("tbody"); t.append(el("caption",caption),body); for(const [name,value,cls] of rows){ const tr=el("tr",undefined,cls), th=el("th",name); th.scope="row"; tr.append(th,el("td",value)); body.append(tr); } if(total){ const tr=el("tr",undefined,"pay-total"), th=el("th",total[0]); th.scope="row"; tr.append(th,el("td",total[1])); body.append(tr); } return t; },
-  link([title,url]){ const a=el("a",title); a.href=url; a.target="_blank"; a.rel="noopener"; const p=el("p"); p.append(a); return p; }
+  choices(list) {
+    const box = el("div", undefined, "lesson-choices");
+    for (const [words, run, cls] of list) box.append(button(words, run, cls || "lesson-entry"));
+    return box;
+  },
+  table(caption, rows, total) {
+    const t = el("table", undefined, "pay-table"),
+      body = el("tbody");
+    t.append(el("caption", caption), body);
+    for (const [name, value, cls] of rows) {
+      const tr = el("tr", undefined, cls),
+        th = el("th", name);
+      th.scope = "row";
+      tr.append(th, el("td", value));
+      body.append(tr);
+    }
+    if (total) {
+      const tr = el("tr", undefined, "pay-total"),
+        th = el("th", total[0]);
+      th.scope = "row";
+      tr.append(th, el("td", total[1]));
+      body.append(tr);
+    }
+    return t;
+  },
+  link([title, url]) {
+    const a = el("a", title);
+    a.href = url;
+    a.target = "_blank";
+    a.rel = "noopener";
+    const p = el("p");
+    p.append(a);
+    return p;
+  }
 };
 
-function openWorkWeek(){
-  const W=workWeek, dialog=dayWorkspace.open("A whole work week"), page=el("div"); dialog.classList.add("lessons","work-week"); dialog.append(page);
-  const S=workScreens, fmt=moneyKit.fmt; let state=W.load(localStorage);
-  const track=()=>workTracks().find(t=>t[0]===state.job)||workTracks()[0];
-  const keep=()=>{ if(!W.save(localStorage,state)) announce("This browser is not saving right now."); };
-  const strip=()=>{ const ol=el("ol",undefined,"week-strip"), now=W.now(state)?.day??5; W.days.forEach((d,i)=>{ const li=el("li",undefined,i<now?"is-done":i===now?"is-now":""), m=W.minutes(state,i); li.append(el("strong",d.name.slice(0,3)),el("span",i<now?(m.sick&&!m.worked?"Sick day":W.hours(m.worked)):i===now?"Now":"")); if(i===now) li.setAttribute("aria-current","step"); ol.append(li); }); ol.setAttribute("aria-label","My week"); return ol; };
-  function pick(){
-    page.replaceChildren(el("p","Five short days in one job. What you choose changes your hours and your pay. You can stop on any day and come back later."),el("h3","Pick a job"),S.choices(workTracks().map(t=>[t[1],()=>{ state=W.start(t[0]); keep(); intro(); }])));
+function openWorkWeek() {
+  const W = workWeek,
+    dialog = dayWorkspace.open("A whole work week"),
+    page = el("div");
+  dialog.classList.add("lessons", "work-week");
+  dialog.append(page);
+  const S = workScreens,
+    fmt = moneyKit.fmt;
+  let state = W.load(localStorage);
+  const track = () => workTracks().find(t => t[0] === state.job) || workTracks()[0];
+  const keep = () => {
+    if (!W.save(localStorage, state)) announce("This browser is not saving right now.");
+  };
+  const strip = () => {
+    const ol = el("ol", undefined, "week-strip"),
+      now = W.now(state)?.day ?? 5;
+    W.days.forEach((d, i) => {
+      const li = el("li", undefined, i < now ? "is-done" : i === now ? "is-now" : ""),
+        m = W.minutes(state, i);
+      li.append(
+        el("strong", d.name.slice(0, 3)),
+        el("span", i < now ? (m.sick && !m.worked ? "Sick day" : W.hours(m.worked)) : i === now ? "Now" : "")
+      );
+      if (i === now) li.setAttribute("aria-current", "step");
+      ol.append(li);
+    });
+    ol.setAttribute("aria-label", "My week");
+    return ol;
+  };
+  function pick() {
+    page.replaceChildren(
+      el("p", "Five short days in one job. What you choose changes your hours and your pay. You can stop on any day and come back later."),
+      el("h3", "Pick a job"),
+      S.choices(
+        workTracks().map(t => [
+          t[1],
+          () => {
+            state = W.start(t[0]);
+            keep();
+            intro();
+          }
+        ])
+      )
+    );
   }
-  function intro(){
-    const at=W.now(state); if(!at) return friday();
-    const d=W.days[at.day], t=track(), h=S.title(d.name+": "+d.title);
-    page.replaceChildren(strip(),h,sceneWithPeople(at.day===3?"home":t[4],"role-scene",at.day===3?["Player"]:["Player",...(d.people.length?d.people:t[5])]),ask(at)); h.focus();
+  function intro() {
+    const at = W.now(state);
+    if (!at) return friday();
+    const d = W.days[at.day],
+      t = track(),
+      h = S.title(d.name + ": " + d.title);
+    page.replaceChildren(
+      strip(),
+      h,
+      sceneWithPeople(
+        at.day === 3 ? "home" : t[4],
+        "role-scene",
+        at.day === 3 ? ["Player"] : ["Player", ...(d.people.length ? d.people : t[5])]
+      ),
+      ask(at)
+    );
+    h.focus();
   }
-  function ask(at){
-    const box=el("div"), say=el("p",undefined,"lesson-feedback"); say.setAttribute("role","status");
-    const list=S.choices(at.choices.map((c,i)=>[c.label,()=>{
-      state=W.choose(state,i); keep(); for(const b of list.children) b.disabled=true; say.textContent=c.happens;
-      const next=W.now(state), nav=el("div",undefined,"day-actions");
-      if(!next) nav.append(button("See my pay",friday,"vs-primary"));
-      else if(next.day===at.day) nav.append(button("Next",()=>{ const more=ask(next); box.replaceWith(more); more.querySelector("button").focus(); },"vs-primary"));
-      else nav.append(button("Go on to "+W.days[next.day].name,intro,"vs-primary"),button("Stop here for today",()=>{ dialog.close(); announce("Your week is saved. It starts again on "+W.days[next.day].name+"."); }));
-      box.append(nav); nav.firstChild.focus();
-    }]));
-    box.append(el("p",at.ask,"lesson-prompt"),list,say); return box;
+  function ask(at) {
+    const box = el("div"),
+      say = el("p", undefined, "lesson-feedback");
+    say.setAttribute("role", "status");
+    const list = S.choices(
+      at.choices.map((c, i) => [
+        c.label,
+        () => {
+          state = W.choose(state, i);
+          keep();
+          for (const b of list.children) b.disabled = true;
+          say.textContent = c.happens;
+          const next = W.now(state),
+            nav = el("div", undefined, "day-actions");
+          if (!next) nav.append(button("See my pay", friday, "vs-primary"));
+          else if (next.day === at.day)
+            nav.append(
+              button(
+                "Next",
+                () => {
+                  const more = ask(next);
+                  box.replaceWith(more);
+                  more.querySelector("button").focus();
+                },
+                "vs-primary"
+              )
+            );
+          else
+            nav.append(
+              button("Go on to " + W.days[next.day].name, intro, "vs-primary"),
+              button("Stop here for today", () => {
+                dialog.close();
+                announce("Your week is saved. It starts again on " + W.days[next.day].name + ".");
+              })
+            );
+          box.append(nav);
+          nav.firstChild.focus();
+        }
+      ])
+    );
+    box.append(el("p", at.ask, "lesson-prompt"), list, say);
+    return box;
   }
-  function friday(){
-    const p=W.pay(state), t=W.talk(state), h=S.title("Payday"), good=el("ul");
-    for(const g of t.good) good.append(el("li",g));
-    globalThis.practiceEvents?.emit("game-tried",{id:"work-week"});
-    page.replaceChildren(strip(),h,
-      S.table("My pay stub",[["Hours I worked",W.hours(p.worked)],...(p.sick?[["Sick time I was paid for",W.hours(p.sick)]]:[]),["Pay for one hour",fmt(W.RATE)],["All my pay",fmt(p.gross)],...p.taken.map(([n,v])=>[n,"− "+fmt(v),"is-less"])],["What I take home",fmt(p.net)]),
-      el("h3","A short talk with my supervisor"),el("p","“Here’s what went well this week:”"),good,el("p","“One thing for next week: "+t.next+" "+t.last+"”"),
-      S.choices([["“Thank you. Can I tell you what would help me?”",()=>openWorkSupports()],["Why is my pay smaller than I thought?",()=>openPayBasics("week")]]),
-      button("Start a new week",()=>{ state=null; W.save(localStorage,null); pick(); },"vs-primary")); h.focus();
+  function friday() {
+    const p = W.pay(state),
+      t = W.talk(state),
+      h = S.title("Payday"),
+      good = el("ul");
+    for (const g of t.good) good.append(el("li", g));
+    globalThis.practiceEvents?.emit("game-tried", { id: "work-week" });
+    page.replaceChildren(
+      strip(),
+      h,
+      S.table(
+        "My pay stub",
+        [
+          ["Hours I worked", W.hours(p.worked)],
+          ...(p.sick ? [["Sick time I was paid for", W.hours(p.sick)]] : []),
+          ["Pay for one hour", fmt(W.RATE)],
+          ["All my pay", fmt(p.gross)],
+          ...p.taken.map(([n, v]) => [n, "− " + fmt(v), "is-less"])
+        ],
+        ["What I take home", fmt(p.net)]
+      ),
+      el("h3", "A short talk with my supervisor"),
+      el("p", "“Here’s what went well this week:”"),
+      good,
+      el("p", "“One thing for next week: " + t.next + " " + t.last + "”"),
+      S.choices([
+        ["“Thank you. Can I tell you what would help me?”", () => openWorkSupports()],
+        ["Why is my pay smaller than I thought?", () => openPayBasics("week")]
+      ]),
+      button(
+        "Start a new week",
+        () => {
+          state = null;
+          W.save(localStorage, null);
+          pick();
+        },
+        "vs-primary"
+      )
+    );
+    h.focus();
   }
-  if(state) intro(); else pick();
+  if (state) intro();
+  else pick();
 }
 
 /** @param {"papers"|"clock"|"week"} [part] */
-function openPayBasics(part="papers"){
-  const P=payBasics, S=workScreens, fmt=moneyKit.fmt, dialog=dayWorkspace.open("My pay, step by step"), page=el("div"); dialog.classList.add("lessons","pay-basics");
-  dialog.append(pageChoices("Parts",[["papers","First-day papers"],["clock","The time clock"],["week","My hours and pay"]],part,key=>({papers,clock,week})[key]()),page,el("p","Practice only. The papers and the numbers are made up. The real forms change every year, so use the official page.","vs-note"));
-  function papers(){ page.replaceChildren(S.title("First-day papers"),el("p","Your first day comes with papers. You can take your time, ask questions and bring someone to help."),S.choices(P.papers.map(p=>[p.pic+" "+p.name,()=>paper(p)]))); }
-  function paper(p){
-    const h=S.title(p.name), dl=el("dl",undefined,"paper-boxes");
-    for(const [name,answer,means] of p.boxes){ const row=el("div"); row.append(el("dt",name),el("dd",answer,"paper-answer"),el("dd",means)); dl.append(row); }
-    page.replaceChildren(h,el("p",p.why),dl,button("Read aloud",()=>practiceAudio.readText(p.why+" "+p.boxes.map(b=>b[0]+". "+b[2]).join(" "))),...(p.source?[S.link(P.sources[p.source])]:[]),button("All papers",papers)); h.focus();
+function openPayBasics(part = "papers") {
+  const P = payBasics,
+    S = workScreens,
+    fmt = moneyKit.fmt,
+    dialog = dayWorkspace.open("My pay, step by step"),
+    page = el("div");
+  dialog.classList.add("lessons", "pay-basics");
+  dialog.append(
+    pageChoices(
+      "Parts",
+      [
+        ["papers", "First-day papers"],
+        ["clock", "The time clock"],
+        ["week", "My hours and pay"]
+      ],
+      part,
+      key => ({ papers, clock, week })[key]()
+    ),
+    page,
+    el("p", "Practice only. The papers and the numbers are made up. The real forms change every year, so use the official page.", "vs-note")
+  );
+  function papers() {
+    page.replaceChildren(
+      S.title("First-day papers"),
+      el("p", "Your first day comes with papers. You can take your time, ask questions and bring someone to help."),
+      S.choices(P.papers.map(p => [p.pic + " " + p.name, () => paper(p)]))
+    );
   }
-  function clock(at=0){
-    const [what,choices]=P.clock[at], h=S.title("At the time clock · "+(at+1)+" of "+P.clock.length), say=el("p",undefined,"lesson-feedback"), nav=el("div",undefined,"day-actions"); say.setAttribute("role","status");
-    const order=at%2?[...choices].reverse():choices;
-    page.replaceChildren(h,el("p",what,"lesson-prompt"),S.choices(order.map(([words,right,why])=>[words,()=>{ say.textContent=(right?"Yes. ":"Try the other one. ")+why; if(right&&!nav.children.length){ nav.append(at<P.clock.length-1?button("Next",()=>{ clock(at+1); page.querySelector("h3").focus(); },"vs-primary"):button("See my hours and pay",()=>dialog.querySelector('button[data-page="week"]')?.click()??week(),"vs-primary")); } }])),say,nav);
-  }
-  function week(id="part"){
-    const row=P.weeks.find(w=>w[0]===id), w=P.week(row[2]), days=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"], chart=el("div",undefined,"hours-chart"), h=S.title("My hours and pay");
-    chart.setAttribute("role","img"); chart.setAttribute("aria-label",row[2].map((n,i)=>days[i]+": "+n+" hours").join(", "));
-    row[2].forEach((n,i)=>{ const c=el("div"); const bar=el("span",undefined,"hours-bar"); bar.style.height=n*10+"px"; c.append(el("span",String(n)),bar,el("strong",days[i])); chart.append(c); });
-    page.replaceChildren(h,pickRow("Week",P.weeks.map(x=>[x[0],x[1]]),()=>[id],v=>{ week(v); page.querySelector('[data-value="'+v+'"]').focus(); }),chart,
-      S.table("Where the money goes",[[w.regular+" hours at "+fmt(P.RATE),fmt(w.base)],...(w.extra?[[w.extra+" hours of overtime at "+fmt(P.RATE*1.5),fmt(w.over)]]:[]),["All my pay",fmt(w.gross),"is-sum"],...w.taken.map(([n,v])=>[n,"− "+fmt(v),"is-less"])],["What I take home",fmt(w.net)]),
-      el("h4","Why is it smaller?"),(()=>{ const ul=el("ul"); for(const [n,,why] of w.taken) ul.append(el("li",n.replace(" (pretend)","")+": "+why)); return ul; })(),
-      el("p","Overtime: at most jobs, hours past "+P.FULL+" in one week pay one and a half times as much. Some states have more rules."),S.link(P.sources.overtime),button("Practice reading a pay stub",()=>openMoneyPractice()));
-  }
-}
-
-function openJobSite(id){
-  const J=jobSite, S=workScreens, dialog=dayWorkspace.open("Apply for a job online"), page=el("div"); dialog.classList.add("lessons","job-site");
-  dialog.append(el("p","A pretend job site. The businesses are made up and nothing is sent.","vs-note"),page);
-  const look={words:"",miles:0,when:"",type:""}; const fits=()=>J.search(look);
-  function list(focus){
-    const box=el("input"), label=el("label","What kind of job?","vs-field"), out=el("div",undefined,"job-list"), count=el("p",undefined,"vs-note"), h=S.title("Find a job"); count.setAttribute("role","status");
-    box.type="search"; box.value=look.words; box.oninput=()=>{ look.words=box.value; draw(); }; label.append(box);
-    const one=(name,key,options)=>{ const f=el("div",undefined,"job-filter"); f.append(el("h4",name),pickRow(name,options,()=>[String(look[key])],v=>{ look[key]=key==="miles"?Number(v):v; draw(); })); return f; };
-    const filters=el("details",undefined,"job-filters"); filters.append(el("summary","How far, when and how much"),one("How far away?","miles",[["0","Any"],["2","2 miles"],["5","5 miles"]]),one("When can I work?","when",[["","Any time"],...J.whens.map(w=>[w,w])]),one("How much?","type",[["","Any"],...J.types.map(t=>[t,t])]));
-    function draw(){
-      const found=fits(); count.textContent=found.length?found.length+(found.length===1?" job":" jobs")+", the nearest first.":"No jobs match. Try fewer words, or look farther away.";
-      out.replaceChildren(...found.map(x=>{ const b=button("",()=>job(x),"job-card"); b.append(el("strong",x.title),el("span",x.place+" · "+x.miles+(x.miles===1?" mile":" miles")),el("span",x.type+" · $"+x.pay+" an hour")); return b; }));
+  function paper(p) {
+    const h = S.title(p.name),
+      dl = el("dl", undefined, "paper-boxes");
+    for (const [name, answer, means] of p.boxes) {
+      const row = el("div");
+      row.append(el("dt", name), el("dd", answer, "paper-answer"), el("dd", means));
+      dl.append(row);
     }
-    draw(); page.replaceChildren(h,label,filters,count,out); if(focus) h.focus();
+    page.replaceChildren(
+      h,
+      el("p", p.why),
+      dl,
+      button("Read aloud", () => practiceAudio.readText(p.why + " " + p.boxes.map(b => b[0] + ". " + b[2]).join(" "))),
+      ...(p.source ? [S.link(P.sources[p.source])] : []),
+      button("All papers", papers)
+    );
+    h.focus();
   }
-  function job(x){
-    const h=S.title(x.title+" at "+x.place), needs=el("ul"); for(const n of x.needs) needs.append(el("li",n));
-    page.replaceChildren(h,el("p",x.about),el("p",x.type+", "+x.when.join(", ").toLowerCase()+". $"+x.pay+" an hour. "+x.miles+(x.miles===1?" mile":" miles")+" away."),el("h4","What the job asks for"),needs,
-      el("p","You don’t have to do every part alone. You can ask for a change that helps you do the job.","vs-note"),button("Apply for this job",()=>apply(x),"vs-primary"),button("Read aloud",()=>practiceAudio.readText(x.about+" "+x.needs.join(". "))),button("Back to the list",()=>list(true))); h.focus();
+  function clock(at = 0) {
+    const [what, choices] = P.clock[at],
+      h = S.title("At the time clock · " + (at + 1) + " of " + P.clock.length),
+      say = el("p", undefined, "lesson-feedback"),
+      nav = el("div", undefined, "day-actions");
+    say.setAttribute("role", "status");
+    const order = at % 2 ? [...choices].reverse() : choices;
+    page.replaceChildren(
+      h,
+      el("p", what, "lesson-prompt"),
+      S.choices(
+        order.map(([words, right, why]) => [
+          words,
+          () => {
+            say.textContent = (right ? "Yes. " : "Try the other one. ") + why;
+            if (right && !nav.children.length) {
+              nav.append(
+                at < P.clock.length - 1
+                  ? button(
+                      "Next",
+                      () => {
+                        clock(at + 1);
+                        page.querySelector("h3").focus();
+                      },
+                      "vs-primary"
+                    )
+                  : button("See my hours and pay", () => dialog.querySelector('button[data-page="week"]')?.click() ?? week(), "vs-primary")
+              );
+            }
+          }
+        ])
+      ),
+      say,
+      nav
+    );
   }
-  function apply(x){
-    const form={...J.prefill(resumeKit.load())}, h=S.title("Apply: "+x.title), fields=el("div"), errors={}, sum=el("p",undefined,"form-summary"); sum.setAttribute("role","alert");
-    const part=(key,name,node)=>{ const f=el("div",undefined,"form-part"), err=el("p",undefined,"form-error"); err.id="err-"+key; errors[key]=[err,node]; f.append(...(name?[el("h4",name)]:[]),node,err); fields.append(f); };
-    const text=(key,name,auto)=>{ const i=el("input"), l=el("label",name,"vs-field"); i.value=form[key]||""; i.maxLength=60; i.autocomplete=auto; i.oninput=()=>{ form[key]=i.value; if(i.value.trim()) fix(key); }; l.append(i); part(key,"",l); };
-    const fix=key=>{ errors[key][0].textContent=""; errors[key][1].querySelector("input")?.removeAttribute("aria-invalid"); };
-    const pickOne=(key,name,options)=>part(key,name,pickRow(name,options,()=>[form[key]],v=>{ form[key]=v; fix(key); }));
-    text("name","Your name","off"); text("contact","Phone or email","off");
-    pickOne("resume","Your resume",[["mine","Use my resume"],["short","Write a short note"],["none","I don’t have one yet"]]);
-    if(!form.resume) fields.lastChild.append(button("Make my resume",()=>openResume()));
-    x.asks.forEach((q,i)=>pickOne("ask"+i,q,[["yes","Yes"],["no","No"],["ask","I’d like to talk about it"]]));
-    pickOne("disability","Do you have a disability? You don’t have to answer.",[["yes","Yes"],["no","No"],["skip","I don’t want to answer"]]);
-    fields.lastChild.append(el("p","Some companies ask this to count, not to choose. It’s up to you. You can also ask for help with the interview without saying why here.","vs-note"));
-    const send=button("Send my application",()=>{
-      const m=J.missing(form,x), keys=Object.keys(m);
-      for(const [key,[err,node]] of Object.entries(errors)){ err.textContent=m[key]||""; const target=node.querySelector("input")||node; if(m[key]){ target.setAttribute("aria-describedby",err.id); if(target.tagName==="INPUT") target.setAttribute("aria-invalid","true"); } else target.removeAttribute("aria-describedby"); }
-      sum.textContent=keys.length?(keys.length===1?"One box needs":keys.length+" boxes need")+" an answer. There is a note under each one.":"";
-      if(keys.length){ const node=errors[keys[0]][1]; (node.querySelector("input,button")||node).focus(); return; }
-      sent(x);
-    },"vs-primary");
-    page.replaceChildren(h,el("p","A resume you made here fills in what it can."),fields,sum,send,button("Back to the job",()=>job(x))); h.focus();
+  function week(id = "part") {
+    const row = P.weeks.find(w => w[0] === id),
+      w = P.week(row[2]),
+      days = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+      chart = el("div", undefined, "hours-chart"),
+      h = S.title("My hours and pay");
+    chart.setAttribute("role", "img");
+    chart.setAttribute("aria-label", row[2].map((n, i) => days[i] + ": " + n + " hours").join(", "));
+    row[2].forEach((n, i) => {
+      const c = el("div");
+      const bar = el("span", undefined, "hours-bar");
+      bar.style.height = n * 10 + "px";
+      c.append(el("span", String(n)), bar, el("strong", days[i]));
+      chart.append(c);
+    });
+    page.replaceChildren(
+      h,
+      pickRow(
+        "Week",
+        P.weeks.map(x => [x[0], x[1]]),
+        () => [id],
+        v => {
+          week(v);
+          page.querySelector('[data-value="' + v + '"]').focus();
+        }
+      ),
+      chart,
+      S.table(
+        "Where the money goes",
+        [
+          [w.regular + " hours at " + fmt(P.RATE), fmt(w.base)],
+          ...(w.extra ? [[w.extra + " hours of overtime at " + fmt(P.RATE * 1.5), fmt(w.over)]] : []),
+          ["All my pay", fmt(w.gross), "is-sum"],
+          ...w.taken.map(([n, v]) => [n, "− " + fmt(v), "is-less"])
+        ],
+        ["What I take home", fmt(w.net)]
+      ),
+      el("h4", "Why is it smaller?"),
+      (() => {
+        const ul = el("ul");
+        for (const [n, , why] of w.taken) ul.append(el("li", n.replace(" (pretend)", "") + ": " + why));
+        return ul;
+      })(),
+      el(
+        "p",
+        "Overtime: at most jobs, hours past " + P.FULL + " in one week pay one and a half times as much. Some states have more rules."
+      ),
+      S.link(P.sources.overtime),
+      button("Practice reading a pay stub", () => openMoneyPractice())
+    );
   }
-  function sent(x){ const h=S.title("Sent! (pretend)"); page.replaceChildren(h,el("p","Write down where you applied and the date. Many places take a week or more to answer."),S.table("My list",[[x.place,x.title+", today"]]),button("See what happens after a week",()=>reply(x),"vs-primary")); h.focus(); globalThis.practiceEvents?.emit("game-tried",{id:"job-site"}); }
-  function reply(x){
-    const r=J.replies[x.reply], h=S.title(r.title), say=el("p",undefined,"lesson-feedback"); say.setAttribute("role","status");
-    page.replaceChildren(h,sceneWithPeople("home","role-scene",[{name:"Player",doing:"phone"}]),el("p",r.text,"lesson-prompt"),el("h4","What do you do?"),S.choices(r.choices.map(([words,then])=>[words,()=>{ say.textContent=then; }])),say,
-      ...(x.reply==="interview"?[button("Practice the interview",()=>openInterviewStudio())]:[]),button("Find another job",()=>list(true),"vs-primary")); h.focus();
-  }
-  const wanted=J.find(id); if(wanted) job(wanted); else list();
 }
 
-function openJobShadow(id){
-  const D=jobShadow, S=workScreens, dialog=dayWorkspace.open("Follow a day at work"), page=el("div"); dialog.classList.add("lessons","job-shadow"); dialog.append(page);
-  const card=d=>careerCards.find(d.id);
-  function list(){
-    const grid=el("div",undefined,"main-street-grid"); for(const d of D.days){ const c=card(d), b=button("",()=>show(d,0),"main-street-place"); b.append(sceneWithPeople(c.setting,"practice-thumbnail",[{name:d.person,doing:d.doing}]),el("span",d.person+", "+c.title.toLowerCase())); grid.append(b); }
-    page.replaceChildren(el("p","See a whole day before you try a job. Every job has a good part and a hard part."),grid);
+function openJobSite(id) {
+  const J = jobSite,
+    S = workScreens,
+    dialog = dayWorkspace.open("Apply for a job online"),
+    page = el("div");
+  dialog.classList.add("lessons", "job-site");
+  dialog.append(el("p", "A pretend job site. The businesses are made up and nothing is sent.", "vs-note"), page);
+  const look = { words: "", miles: 0, when: "", type: "" };
+  const fits = () => J.search(look);
+  function list(focus) {
+    const box = el("input"),
+      label = el("label", "What kind of job?", "vs-field"),
+      out = el("div", undefined, "job-list"),
+      count = el("p", undefined, "vs-note"),
+      h = S.title("Find a job");
+    count.setAttribute("role", "status");
+    box.type = "search";
+    box.value = look.words;
+    box.oninput = () => {
+      look.words = box.value;
+      draw();
+    };
+    label.append(box);
+    const one = (name, key, options) => {
+      const f = el("div", undefined, "job-filter");
+      f.append(
+        el("h4", name),
+        pickRow(
+          name,
+          options,
+          () => [String(look[key])],
+          v => {
+            look[key] = key === "miles" ? Number(v) : v;
+            draw();
+          }
+        )
+      );
+      return f;
+    };
+    const filters = el("details", undefined, "job-filters");
+    filters.append(
+      el("summary", "How far, when and how much"),
+      one("How far away?", "miles", [
+        ["0", "Any"],
+        ["2", "2 miles"],
+        ["5", "5 miles"]
+      ]),
+      one("When can I work?", "when", [["", "Any time"], ...J.whens.map(w => [w, w])]),
+      one("How much?", "type", [["", "Any"], ...J.types.map(t => [t, t])])
+    );
+    function draw() {
+      const found = fits();
+      count.textContent = found.length
+        ? found.length + (found.length === 1 ? " job" : " jobs") + ", the nearest first."
+        : "No jobs match. Try fewer words, or look farther away.";
+      out.replaceChildren(
+        ...found.map(x => {
+          const b = button("", () => job(x), "job-card");
+          b.append(
+            el("strong", x.title),
+            el("span", x.place + " · " + x.miles + (x.miles === 1 ? " mile" : " miles")),
+            el("span", x.type + " · $" + x.pay + " an hour")
+          );
+          return b;
+        })
+      );
+    }
+    draw();
+    page.replaceChildren(h, label, filters, count, out);
+    if (focus) h.focus();
   }
-  function show(d,i){
-    const c=card(d), k=d.cards[i], h=S.title(d.person+"’s day · "+k.time), nav=el("div",undefined,"day-actions"), names={hard:"The hard part",good:"The good part",busy:"The busy part"};
-    const back=button("Back",()=>show(d,i-1)); back.disabled=!i;
-    nav.append(back,i<d.cards.length-1?button("Next",()=>show(d,i+1),"vs-primary"):button("What do I think?",()=>think(d),"vs-primary"));
-    page.replaceChildren(h,sceneWithPeople(c.setting,"role-scene",[{name:d.person,...(i<5?{doing:d.doing}:{doing:"wave"}),...(k.kind==="hard"?{feeling:"tired"}:k.kind==="good"?{feeling:"happy"}:{})}]),...(names[k.kind]?[el("p",names[k.kind],"shadow-kind is-"+k.kind)]:[]),el("p",k.text,"lesson-prompt"),nav,button("Read aloud",()=>practiceAudio.readText(k.text))); h.focus();
+  function job(x) {
+    const h = S.title(x.title + " at " + x.place),
+      needs = el("ul");
+    for (const n of x.needs) needs.append(el("li", n));
+    page.replaceChildren(
+      h,
+      el("p", x.about),
+      el(
+        "p",
+        x.type +
+          ", " +
+          x.when.join(", ").toLowerCase() +
+          ". $" +
+          x.pay +
+          " an hour. " +
+          x.miles +
+          (x.miles === 1 ? " mile" : " miles") +
+          " away."
+      ),
+      el("h4", "What the job asks for"),
+      needs,
+      el("p", "You don’t have to do every part alone. You can ask for a change that helps you do the job.", "vs-note"),
+      button("Apply for this job", () => apply(x), "vs-primary"),
+      button("Read aloud", () => practiceAudio.readText(x.about + " " + x.needs.join(". "))),
+      button("Back to the list", () => list(true))
+    );
+    h.focus();
   }
-  function think(d){
-    const c=card(d), h=S.title("Would I like this job?"), hard=d.cards.find(k=>k.kind==="hard"), good=d.cards.find(k=>k.kind==="good"), say=el("p",undefined,"vs-note"); say.setAttribute("role","status"); let likes=D.load(localStorage);
-    page.replaceChildren(h,el("p","The good part: "+good.text),el("p","The hard part: "+hard.text),pickRow("What do you think?",D.answers,()=>likes[d.id]?[likes[d.id]]:[],v=>{ likes=D.say(likes,d.id,likes[d.id]===v?"":v); D.save(localStorage,likes); say.textContent=likes[d.id]==="no"?"Good to know. This job goes to the end of your list. You can change your mind.":likes[d.id]?"Saved. This job moves up in your list.":"Taken back."; }),say,
-      button("See this job in the Career explorer",()=>{ dialog.close(); openCareers(c.id); },"vs-primary"),button("Follow someone else",list)); h.focus();
+  function apply(x) {
+    const form = { ...J.prefill(resumeKit.load()) },
+      h = S.title("Apply: " + x.title),
+      fields = el("div"),
+      errors = {},
+      sum = el("p", undefined, "form-summary");
+    sum.setAttribute("role", "alert");
+    const part = (key, name, node) => {
+      const f = el("div", undefined, "form-part"),
+        err = el("p", undefined, "form-error");
+      err.id = "err-" + key;
+      errors[key] = [err, node];
+      f.append(...(name ? [el("h4", name)] : []), node, err);
+      fields.append(f);
+    };
+    const text = (key, name, auto) => {
+      const i = el("input"),
+        l = el("label", name, "vs-field");
+      i.value = form[key] || "";
+      i.maxLength = 60;
+      i.autocomplete = auto;
+      i.oninput = () => {
+        form[key] = i.value;
+        if (i.value.trim()) fix(key);
+      };
+      l.append(i);
+      part(key, "", l);
+    };
+    const fix = key => {
+      errors[key][0].textContent = "";
+      errors[key][1].querySelector("input")?.removeAttribute("aria-invalid");
+    };
+    const pickOne = (key, name, options) =>
+      part(
+        key,
+        name,
+        pickRow(
+          name,
+          options,
+          () => [form[key]],
+          v => {
+            form[key] = v;
+            fix(key);
+          }
+        )
+      );
+    text("name", "Your name", "off");
+    text("contact", "Phone or email", "off");
+    pickOne("resume", "Your resume", [
+      ["mine", "Use my resume"],
+      ["short", "Write a short note"],
+      ["none", "I don’t have one yet"]
+    ]);
+    if (!form.resume) fields.lastChild.append(button("Make my resume", () => openResume()));
+    x.asks.forEach((q, i) =>
+      pickOne("ask" + i, q, [
+        ["yes", "Yes"],
+        ["no", "No"],
+        ["ask", "I’d like to talk about it"]
+      ])
+    );
+    pickOne("disability", "Do you have a disability? You don’t have to answer.", [
+      ["yes", "Yes"],
+      ["no", "No"],
+      ["skip", "I don’t want to answer"]
+    ]);
+    fields.lastChild.append(
+      el(
+        "p",
+        "Some companies ask this to count, not to choose. It’s up to you. You can also ask for help with the interview without saying why here.",
+        "vs-note"
+      )
+    );
+    const send = button(
+      "Send my application",
+      () => {
+        const m = J.missing(form, x),
+          keys = Object.keys(m);
+        for (const [key, [err, node]] of Object.entries(errors)) {
+          err.textContent = m[key] || "";
+          const target = node.querySelector("input") || node;
+          if (m[key]) {
+            target.setAttribute("aria-describedby", err.id);
+            if (target.tagName === "INPUT") target.setAttribute("aria-invalid", "true");
+          } else target.removeAttribute("aria-describedby");
+        }
+        sum.textContent = keys.length
+          ? (keys.length === 1 ? "One box needs" : keys.length + " boxes need") + " an answer. There is a note under each one."
+          : "";
+        if (keys.length) {
+          const node = errors[keys[0]][1];
+          (node.querySelector("input,button") || node).focus();
+          return;
+        }
+        sent(x);
+      },
+      "vs-primary"
+    );
+    page.replaceChildren(
+      h,
+      el("p", "A resume you made here fills in what it can."),
+      fields,
+      sum,
+      send,
+      button("Back to the job", () => job(x))
+    );
+    h.focus();
   }
-  const wanted=D.find(id); if(wanted) show(wanted,0); else list();
+  function sent(x) {
+    const h = S.title("Sent! (pretend)");
+    page.replaceChildren(
+      h,
+      el("p", "Write down where you applied and the date. Many places take a week or more to answer."),
+      S.table("My list", [[x.place, x.title + ", today"]]),
+      button("See what happens after a week", () => reply(x), "vs-primary")
+    );
+    h.focus();
+    globalThis.practiceEvents?.emit("game-tried", { id: "job-site" });
+  }
+  function reply(x) {
+    const r = J.replies[x.reply],
+      h = S.title(r.title),
+      say = el("p", undefined, "lesson-feedback");
+    say.setAttribute("role", "status");
+    page.replaceChildren(
+      h,
+      sceneWithPeople("home", "role-scene", [{ name: "Player", doing: "phone" }]),
+      el("p", r.text, "lesson-prompt"),
+      el("h4", "What do you do?"),
+      S.choices(
+        r.choices.map(([words, then]) => [
+          words,
+          () => {
+            say.textContent = then;
+          }
+        ])
+      ),
+      say,
+      ...(x.reply === "interview" ? [button("Practice the interview", () => openInterviewStudio())] : []),
+      button("Find another job", () => list(true), "vs-primary")
+    );
+    h.focus();
+  }
+  const wanted = J.find(id);
+  if (wanted) job(wanted);
+  else list();
+}
+
+function openJobShadow(id) {
+  const D = jobShadow,
+    S = workScreens,
+    dialog = dayWorkspace.open("Follow a day at work"),
+    page = el("div");
+  dialog.classList.add("lessons", "job-shadow");
+  dialog.append(page);
+  const card = d => careerCards.find(d.id);
+  function list() {
+    const grid = el("div", undefined, "main-street-grid");
+    for (const d of D.days) {
+      const c = card(d),
+        b = button("", () => show(d, 0), "main-street-place");
+      b.append(
+        sceneWithPeople(c.setting, "practice-thumbnail", [{ name: d.person, doing: d.doing }]),
+        el("span", d.person + ", " + c.title.toLowerCase())
+      );
+      grid.append(b);
+    }
+    page.replaceChildren(el("p", "See a whole day before you try a job. Every job has a good part and a hard part."), grid);
+  }
+  function show(d, i) {
+    const c = card(d),
+      k = d.cards[i],
+      h = S.title(d.person + "’s day · " + k.time),
+      nav = el("div", undefined, "day-actions"),
+      names = { hard: "The hard part", good: "The good part", busy: "The busy part" };
+    const back = button("Back", () => show(d, i - 1));
+    back.disabled = !i;
+    nav.append(
+      back,
+      i < d.cards.length - 1 ? button("Next", () => show(d, i + 1), "vs-primary") : button("What do I think?", () => think(d), "vs-primary")
+    );
+    page.replaceChildren(
+      h,
+      sceneWithPeople(c.setting, "role-scene", [
+        {
+          name: d.person,
+          ...(i < 5 ? { doing: d.doing } : { doing: "wave" }),
+          ...(k.kind === "hard" ? { feeling: "tired" } : k.kind === "good" ? { feeling: "happy" } : {})
+        }
+      ]),
+      ...(names[k.kind] ? [el("p", names[k.kind], "shadow-kind is-" + k.kind)] : []),
+      el("p", k.text, "lesson-prompt"),
+      nav,
+      button("Read aloud", () => practiceAudio.readText(k.text))
+    );
+    h.focus();
+  }
+  function think(d) {
+    const c = card(d),
+      h = S.title("Would I like this job?"),
+      hard = d.cards.find(k => k.kind === "hard"),
+      good = d.cards.find(k => k.kind === "good"),
+      say = el("p", undefined, "vs-note");
+    say.setAttribute("role", "status");
+    let likes = D.load(localStorage);
+    page.replaceChildren(
+      h,
+      el("p", "The good part: " + good.text),
+      el("p", "The hard part: " + hard.text),
+      pickRow(
+        "What do you think?",
+        D.answers,
+        () => (likes[d.id] ? [likes[d.id]] : []),
+        v => {
+          likes = D.say(likes, d.id, likes[d.id] === v ? "" : v);
+          D.save(localStorage, likes);
+          say.textContent =
+            likes[d.id] === "no"
+              ? "Good to know. This job goes to the end of your list. You can change your mind."
+              : likes[d.id]
+                ? "Saved. This job moves up in your list."
+                : "Taken back.";
+        }
+      ),
+      say,
+      button(
+        "See this job in the Career explorer",
+        () => {
+          dialog.close();
+          openCareers(c.id);
+        },
+        "vs-primary"
+      ),
+      button("Follow someone else", list)
+    );
+    h.focus();
+  }
+  const wanted = D.find(id);
+  if (wanted) show(wanted, 0);
+  else list();
 }

@@ -4,151 +4,345 @@
  * Boards someone saves stay on this device. A message is never sent to a game, a story or a log.
  */
 "use strict";
-const inactiveBoards=new Map();
-const boardChoiceKey="practiceworld.talk-board.v1";
+const inactiveBoards = new Map();
+const boardChoiceKey = "practiceworld.talk-board.v1";
 
 /** Move the words and the message together when the schedule profile changes. Never write them to storage. */
-function switchPracticeBoard(previous,next) {
-  if(previous===next) return;
+function switchPracticeBoard(previous, next) {
+  if (previous === next) return;
   stopSpeech();
-  inactiveBoards.set(previous,{personalWords,personalDraft,sharedDraft});
-  const saved=inactiveBoards.get(next);
-  personalWords=saved?.personalWords ?? [];
-  personalDraft=saved?.personalDraft ?? [];
-  sharedDraft=saved?.sharedDraft ?? [];
+  inactiveBoards.set(previous, { personalWords, personalDraft, sharedDraft });
+  const saved = inactiveBoards.get(next);
+  personalWords = saved?.personalWords ?? [];
+  personalDraft = saved?.personalDraft ?? [];
+  sharedDraft = saved?.sharedDraft ?? [];
   inactiveBoards.delete(next);
   document.getElementById("shared-aac")?.replaceChildren();
 }
 /** Board choices for one schedule profile. */
 function boardChoices(profile) {
-  let all={};
-  try { const raw=JSON.parse(localStorage.getItem(boardChoiceKey)||"{}"); if(raw&&typeof raw==="object"&&!Array.isArray(raw)) all=raw; } catch {}
-  const mine=aacBoards.cleanChoices(Object.hasOwn(all,profile)?all[profile]:null);
-  return {...mine,save(change){ Object.assign(mine,change); all[profile]=aacBoards.cleanChoices(mine); try { localStorage.setItem(boardChoiceKey,JSON.stringify(all)); } catch {} return mine; }};
+  let all = {};
+  try {
+    const raw = JSON.parse(localStorage.getItem(boardChoiceKey) || "{}");
+    if (raw && typeof raw === "object" && !Array.isArray(raw)) all = raw;
+  } catch {}
+  const mine = aacBoards.cleanChoices(Object.hasOwn(all, profile) ? all[profile] : null);
+  return {
+    ...mine,
+    save(change) {
+      Object.assign(mine, change);
+      all[profile] = aacBoards.cleanChoices(mine);
+      try {
+        localStorage.setItem(boardChoiceKey, JSON.stringify(all));
+      } catch {}
+      return mine;
+    }
+  };
 }
 
 /**
  * Install the Talk board beside the navigation.
  * @returns {void} Creates the dialog and its button; call once during shell startup.
  */
-function installSharedAAC(){
-  const nav=document.querySelector('nav[aria-label="Practice modes"]'), root=el("dialog",undefined,"shared-aac talk-board");
-  root.id="shared-aac"; root.setAttribute("aria-label","Talk board");
-  const toggle=button("Open talk board",()=>root.open?root.close():openTalkBoard());
-  toggle.id="shared-aac-toggle"; toggle.dataset.secondaryScan="true"; toggle.setAttribute("aria-controls",root.id); toggle.setAttribute("aria-expanded","false");
+function installSharedAAC() {
+  const nav = document.querySelector('nav[aria-label="Practice modes"]'),
+    root = el("dialog", undefined, "shared-aac talk-board");
+  root.id = "shared-aac";
+  root.setAttribute("aria-label", "Talk board");
+  const toggle = button("Open talk board", () => (root.open ? root.close() : openTalkBoard()));
+  toggle.id = "shared-aac-toggle";
+  toggle.dataset.secondaryScan = "true";
+  toggle.setAttribute("aria-controls", root.id);
+  toggle.setAttribute("aria-expanded", "false");
   // A native dialog closes on Escape too, so the shared cleanup lives here rather than at each way of closing.
-  root.addEventListener("close",()=>{ stopSpeech(); toggle.setAttribute("aria-expanded","false"); restoreDialogFocus(root,toggle); });
-  nav.append(toggle); nav.after(root);
+  root.addEventListener("close", () => {
+    stopSpeech();
+    toggle.setAttribute("aria-expanded", "false");
+    restoreDialogFocus(root, toggle);
+  });
+  nav.append(toggle);
+  nav.after(root);
 }
 /**
  * Close and clear the board on session reset. Clears the `open` attribute directly rather than calling close(),
  * so a mid-session reset does not also move focus.
  */
-function resetSharedAAC(){
+function resetSharedAAC() {
   inactiveBoards.clear();
-  const root=document.getElementById("shared-aac");
-  if(root){ root.open=false; root.replaceChildren(); document.getElementById("shared-aac-toggle").setAttribute("aria-expanded","false"); }
+  const root = document.getElementById("shared-aac");
+  if (root) {
+    root.open = false;
+    root.replaceChildren();
+    document.getElementById("shared-aac-toggle").setAttribute("aria-expanded", "false");
+  }
 }
 /** Opens the Talk board over whatever is on screen. */
-function openTalkBoard(page){
-  const root=document.getElementById("shared-aac");
-  if(root.open) return;
+function openTalkBoard(page) {
+  const root = document.getElementById("shared-aac");
+  if (root.open) return;
   // The place someone is in decides which place list shows first. The pages keep their order.
-  const scene=[...document.querySelectorAll("dialog[open] [data-setting],#screen [data-setting]")].pop();
-  refreshSharedAAC(typeof page==="string"?page:undefined,aacBoards.placeFor(scene?.dataset.setting));
+  const scene = [...document.querySelectorAll("dialog[open] [data-setting],#screen [data-setting]")].pop();
+  refreshSharedAAC(typeof page === "string" ? page : undefined, aacBoards.placeFor(scene?.dataset.setting));
   root.showModal();
-  document.getElementById("shared-aac-toggle").setAttribute("aria-expanded","true");
+  document.getElementById("shared-aac-toggle").setAttribute("aria-expanded", "true");
   root.querySelector("h2").focus();
 }
 
 /** Draws the board from the current message and words. Nothing typed here is saved unless someone chooses to. */
-function refreshSharedAAC(startPage,place="cafe"){
-  const kit=aacBoards, profile=dayWorkspace.profile(), choices=boardChoices(profile), root=document.getElementById("shared-aac");
-  const header=el("div",undefined,"audio-tools-header"), title=el("h2","Talk board"); title.tabIndex=-1;
-  header.append(title,dialogExit(root,"Close talk board"));
-  const bar=el("p",undefined,"talk-message"); bar.setAttribute("role","status"); bar.setAttribute("aria-label","My message");
-  const body=el("div",undefined,"talk-page");
-  const draw=()=>{ bar.textContent=sharedDraft.length?kit.sentence(sharedDraft):"Tap words to build a message."; };
-  const say=text=>{ if(text) practiceAudio.readText(text); };
-  const actions=el("div",undefined,"talk-actions");
-  actions.append(button("Say it",()=>say(kit.sentence(sharedDraft)),"talk-say"),button("Delete last word",()=>{ sharedDraft=sharedDraft.slice(0,-1); draw(); }),button("Clear",()=>{ sharedDraft=[]; draw(); }));
-  function tap(text){
-    if(sharedDraft.length>=24){ announce("The message is full. Say it or clear it first."); return; }
-    sharedDraft=[...sharedDraft,text]; draw();
-    if(choices.say) say(text);
+function refreshSharedAAC(startPage, place = "cafe") {
+  const kit = aacBoards,
+    profile = dayWorkspace.profile(),
+    choices = boardChoices(profile),
+    root = document.getElementById("shared-aac");
+  const header = el("div", undefined, "audio-tools-header"),
+    title = el("h2", "Talk board");
+  title.tabIndex = -1;
+  header.append(title, dialogExit(root, "Close talk board"));
+  const bar = el("p", undefined, "talk-message");
+  bar.setAttribute("role", "status");
+  bar.setAttribute("aria-label", "My message");
+  const body = el("div", undefined, "talk-page");
+  const draw = () => {
+    bar.textContent = sharedDraft.length ? kit.sentence(sharedDraft) : "Tap words to build a message.";
+  };
+  const say = text => {
+    if (text) practiceAudio.readText(text);
+  };
+  const actions = el("div", undefined, "talk-actions");
+  actions.append(
+    button("Say it", () => say(kit.sentence(sharedDraft)), "talk-say"),
+    button("Delete last word", () => {
+      sharedDraft = sharedDraft.slice(0, -1);
+      draw();
+    }),
+    button("Clear", () => {
+      sharedDraft = [];
+      draw();
+    })
+  );
+  function tap(text) {
+    if (sharedDraft.length >= 24) {
+      announce("The message is full. Say it or clear it first.");
+      return;
+    }
+    sharedDraft = [...sharedDraft, text];
+    draw();
+    if (choices.say) say(text);
   }
   /** Words as a grid. One Tab stop; arrow keys move between words. */
-  function gridOf(cells,label){
-    const grid=el("div",undefined,"talk-grid"); grid.setAttribute("role","toolbar"); grid.setAttribute("aria-label",label);
-    cells.forEach((c,i)=>{
-      const b=button("",()=>tap(c.text),"talk-cell"), pic=el("span",c.pic,"talk-pic");
-      pic.setAttribute("aria-hidden","true"); b.style.setProperty("--cell",c.color||"#fff"); b.append(pic,el("span",c.text));
-      b.tabIndex=i===0?0:-1; b.dataset.scan="true"; grid.append(b);
+  function gridOf(cells, label) {
+    const grid = el("div", undefined, "talk-grid");
+    grid.setAttribute("role", "toolbar");
+    grid.setAttribute("aria-label", label);
+    cells.forEach((c, i) => {
+      const b = button("", () => tap(c.text), "talk-cell"),
+        pic = el("span", c.pic, "talk-pic");
+      pic.setAttribute("aria-hidden", "true");
+      b.style.setProperty("--cell", c.color || "#fff");
+      b.append(pic, el("span", c.text));
+      b.tabIndex = i === 0 ? 0 : -1;
+      b.dataset.scan = "true";
+      grid.append(b);
     });
-    grid.addEventListener("keydown",e=>{
-      const all=[...grid.children], i=all.indexOf(e.target), across=all.filter(n=>n.offsetTop===all[0].offsetTop).length||1;
-      const to={ArrowRight:i+1,ArrowLeft:i-1,ArrowDown:i+across,ArrowUp:i-across,Home:0,End:all.length-1}[e.key];
-      if(i<0||to===undefined) return;
+    grid.addEventListener("keydown", e => {
+      const all = [...grid.children],
+        i = all.indexOf(e.target),
+        across = all.filter(n => n.offsetTop === all[0].offsetTop).length || 1;
+      const to = { ArrowRight: i + 1, ArrowLeft: i - 1, ArrowDown: i + across, ArrowUp: i - across, Home: 0, End: all.length - 1 }[e.key];
+      if (i < 0 || to === undefined) return;
       e.preventDefault();
-      const next=all[Math.min(all.length-1,Math.max(0,to))];
-      for(const b of all) b.tabIndex=b===next?0:-1;
+      const next = all[Math.min(all.length - 1, Math.max(0, to))];
+      for (const b of all) b.tabIndex = b === next ? 0 : -1;
       next.focus();
     });
     return grid;
   }
-  const lists={quick:["Quick words",kit.quick],feelings:["Feelings",kit.feelings],senses:["Senses",kit.senses],phrases:["Phrases",kit.sayings]};
-  function show(key){
-    body.dataset.page=key;
-    if(key==="core"){
-      const legend=el("ul",undefined,"talk-legend"); legend.setAttribute("aria-label","What the colors mean");
-      for(const [name,color] of Object.values(kit.types)){ const li=el("li",name); li.style.setProperty("--cell",color); legend.append(li); }
-      body.replaceChildren(gridOf(kit.core.map(w=>({text:w.word,pic:w.pic,color:kit.types[w.type][1]})),"Core words"),legend);
-    }
-    else if(key==="places"){
-      const words=el("div");
-      const pick=pageChoices("Place",Object.entries(kit.phrases).map(([id,p])=>[id,p.title]),place,id=>{ place=id; words.replaceChildren(gridOf(kit.phrases[id].items,kit.phrases[id].title)); });
-      body.replaceChildren(pick,words);
-    }
-    else if(key==="mine") mine();
-    else body.replaceChildren(gridOf(lists[key][1],lists[key][0]));
+  const lists = {
+    quick: ["Quick words", kit.quick],
+    feelings: ["Feelings", kit.feelings],
+    senses: ["Senses", kit.senses],
+    phrases: ["Phrases", kit.sayings]
+  };
+  function show(key) {
+    body.dataset.page = key;
+    if (key === "core") {
+      const legend = el("ul", undefined, "talk-legend");
+      legend.setAttribute("aria-label", "What the colors mean");
+      for (const [name, color] of Object.values(kit.types)) {
+        const li = el("li", name);
+        li.style.setProperty("--cell", color);
+        legend.append(li);
+      }
+      body.replaceChildren(
+        gridOf(
+          kit.core.map(w => ({ text: w.word, pic: w.pic, color: kit.types[w.type][1] })),
+          "Core words"
+        ),
+        legend
+      );
+    } else if (key === "places") {
+      const words = el("div");
+      const pick = pageChoices(
+        "Place",
+        Object.entries(kit.phrases).map(([id, p]) => [id, p.title]),
+        place,
+        id => {
+          place = id;
+          words.replaceChildren(gridOf(kit.phrases[id].items, kit.phrases[id].title));
+        }
+      );
+      body.replaceChildren(pick, words);
+    } else if (key === "mine") mine();
+    else body.replaceChildren(gridOf(lists[key][1], lists[key][0]));
   }
-  function mine(){
-    const parts=[];
-    if(personalWords.length) parts.push(el("h3","For now"),gridOf(personalWords.map(text=>({text,pic:"⭐"})),"Words for now"));
-    kit.load().forEach((board,at)=>{
-      const remove=button("Delete "+board.name,()=>{ const old=kit.load(); kit.save(old.filter((_,i)=>i!==at)); mine(); body.querySelector("input")?.focus(); undoNote(board.name+" was deleted.",()=>{ kit.save(old); mine(); }); },"talk-remove");
-      parts.push(el("h3",board.name),gridOf(board.cells,board.name),remove);
+  function mine() {
+    const parts = [];
+    if (personalWords.length)
+      parts.push(
+        el("h3", "For now"),
+        gridOf(
+          personalWords.map(text => ({ text, pic: "⭐" })),
+          "Words for now"
+        )
+      );
+    kit.load().forEach((board, at) => {
+      const remove = button(
+        "Delete " + board.name,
+        () => {
+          const old = kit.load();
+          kit.save(old.filter((_, i) => i !== at));
+          mine();
+          body.querySelector("input")?.focus();
+          undoNote(board.name + " was deleted.", () => {
+            kit.save(old);
+            mine();
+          });
+        },
+        "talk-remove"
+      );
+      parts.push(el("h3", board.name), gridOf(board.cells, board.name), remove);
     });
-    if(!parts.length) parts.push(el("p","Add your own words here.","vs-note"));
-    const word=el("input"), label=el("label","Add a word or phrase","vs-field"); word.maxLength=40; word.id="talk-word"; label.append(word);
-    const add=(where,after)=>button(where,()=>{ try { after(word.value.trim()); mine(); document.getElementById("talk-word").focus(); } catch { announce("Choose a new word up to 40 characters."); } });
-    const row=el("div",undefined,"talk-add");
-    row.append(add("Add for now",text=>{ personalWords=A.addCustom(personalWords,text); announce(text+" was added. It clears when practice starts over."); }),
-      add("Save on this device",text=>{
-        if(!text) throw new Error("empty");
-        const boards=kit.load(), own=boards.find(b=>b.name==="My words");
-        if(own){ if(own.cells.length>=24||own.cells.some(c=>c.text===text)) throw new Error("full or there"); own.cells.push({text,pic:"⭐"}); } else if(boards.length>=6) throw new Error("full"); else boards.push({name:"My words",cells:[{text,pic:"⭐"}]});
-        kit.save(boards); announce(text+" was saved.");
-      }));
-    const form=el("details",undefined,"talk-make"), name=el("input"), cells=el("textarea"); form.append(el("summary","Make my own board"));
-    name.id="board-name"; name.maxLength=30; const nameLabel=el("label","Board name","vs-field"); nameLabel.append(name);
-    cells.id="board-cells"; cells.rows=5; const cellLabel=el("label","One word or phrase per line (start with an emoji if you like)","vs-field"); cellLabel.append(cells);
-    form.append(nameLabel,cellLabel,button("Save board",()=>{
-      const list=cells.value.split("\n").map(l=>l.trim()).filter(Boolean).map(l=>{ const m=l.match(/^(\p{Extended_Pictographic}\uFE0F?)\s*(.*)$/u); return m?{pic:m[1],text:m[2]}:{pic:"⭐",text:l}; });
-      if(!name.value.trim()||!list.length){ announce("Give the board a name and at least one word."); return; }
-      if(kit.load().length>=6){ announce("There is room for six boards. Delete one first."); return; }
-      kit.save([...kit.load(),{name:name.value,cells:list}]); mine(); announce("Board saved.");
-    },"vs-primary"));
-    body.replaceChildren(...parts,label,row,form);
+    if (!parts.length) parts.push(el("p", "Add your own words here.", "vs-note"));
+    const word = el("input"),
+      label = el("label", "Add a word or phrase", "vs-field");
+    word.maxLength = 40;
+    word.id = "talk-word";
+    label.append(word);
+    const add = (where, after) =>
+      button(where, () => {
+        try {
+          after(word.value.trim());
+          mine();
+          document.getElementById("talk-word").focus();
+        } catch {
+          announce("Choose a new word up to 40 characters.");
+        }
+      });
+    const row = el("div", undefined, "talk-add");
+    row.append(
+      add("Add for now", text => {
+        personalWords = A.addCustom(personalWords, text);
+        announce(text + " was added. It clears when practice starts over.");
+      }),
+      add("Save on this device", text => {
+        if (!text) throw new Error("empty");
+        const boards = kit.load(),
+          own = boards.find(b => b.name === "My words");
+        if (own) {
+          if (own.cells.length >= 24 || own.cells.some(c => c.text === text)) throw new Error("full or there");
+          own.cells.push({ text, pic: "⭐" });
+        } else if (boards.length >= 6) throw new Error("full");
+        else boards.push({ name: "My words", cells: [{ text, pic: "⭐" }] });
+        kit.save(boards);
+        announce(text + " was saved.");
+      })
+    );
+    const form = el("details", undefined, "talk-make"),
+      name = el("input"),
+      cells = el("textarea");
+    form.append(el("summary", "Make my own board"));
+    name.id = "board-name";
+    name.maxLength = 30;
+    const nameLabel = el("label", "Board name", "vs-field");
+    nameLabel.append(name);
+    cells.id = "board-cells";
+    cells.rows = 5;
+    const cellLabel = el("label", "One word or phrase per line (start with an emoji if you like)", "vs-field");
+    cellLabel.append(cells);
+    form.append(
+      nameLabel,
+      cellLabel,
+      button(
+        "Save board",
+        () => {
+          const list = cells.value
+            .split("\n")
+            .map(l => l.trim())
+            .filter(Boolean)
+            .map(l => {
+              const m = l.match(/^(\p{Extended_Pictographic}\uFE0F?)\s*(.*)$/u);
+              return m ? { pic: m[1], text: m[2] } : { pic: "⭐", text: l };
+            });
+          if (!name.value.trim() || !list.length) {
+            announce("Give the board a name and at least one word.");
+            return;
+          }
+          if (kit.load().length >= 6) {
+            announce("There is room for six boards. Delete one first.");
+            return;
+          }
+          kit.save([...kit.load(), { name: name.value, cells: list }]);
+          mine();
+          announce("Board saved.");
+        },
+        "vs-primary"
+      )
+    );
+    body.replaceChildren(...parts, label, row, form);
   }
   // Choices for this board, kept for each schedule profile.
-  const settings=el("details",undefined,"aac-settings"), start=el("select"), startLabel=el("label","Open on ");
-  for(const [id,name] of kit.pages){ const o=el("option",name); o.value=id; start.append(o); }
-  start.value=choices.start; start.onchange=()=>choices.save({start:start.value}); startLabel.append(start);
-  const check=(text,key,after)=>{ const box=el("input"), row=el("label"); box.type="checkbox"; box.checked=choices[key]; box.onchange=()=>{ choices.save({[key]:box.checked}); choices[key]=box.checked; after?.(); }; row.append(box,document.createTextNode(text)); return row; };
-  const size=()=>body.classList.toggle("large-tiles",choices.large);
-  settings.append(el("summary","Board settings · "+profile),startLabel,check("Larger tiles","large",size),check("Say each word when I tap it","say"),el("p","These choices belong to the "+profile+" schedule profile."));
-  root.replaceChildren(header,bar,actions,pageChoices("Boards",kit.pages,startPage||choices.start,show),body,
-    button("Request a break",()=>document.getElementById("pause").click(),"talk-break"),settings,...manualScanControls(root));
-  size(); draw();
+  const settings = el("details", undefined, "aac-settings"),
+    start = el("select"),
+    startLabel = el("label", "Open on ");
+  for (const [id, name] of kit.pages) {
+    const o = el("option", name);
+    o.value = id;
+    start.append(o);
+  }
+  start.value = choices.start;
+  start.onchange = () => choices.save({ start: start.value });
+  startLabel.append(start);
+  const check = (text, key, after) => {
+    const box = el("input"),
+      row = el("label");
+    box.type = "checkbox";
+    box.checked = choices[key];
+    box.onchange = () => {
+      choices.save({ [key]: box.checked });
+      choices[key] = box.checked;
+      after?.();
+    };
+    row.append(box, document.createTextNode(text));
+    return row;
+  };
+  const size = () => body.classList.toggle("large-tiles", choices.large);
+  settings.append(
+    el("summary", "Board settings · " + profile),
+    startLabel,
+    check("Larger tiles", "large", size),
+    check("Say each word when I tap it", "say"),
+    el("p", "These choices belong to the " + profile + " schedule profile.")
+  );
+  root.replaceChildren(
+    header,
+    bar,
+    actions,
+    pageChoices("Boards", kit.pages, startPage || choices.start, show),
+    body,
+    button("Request a break", () => document.getElementById("pause").click(), "talk-break"),
+    settings,
+    ...manualScanControls(root)
+  );
+  size();
+  draw();
 }

@@ -10,10 +10,14 @@ function readWithHighlight(element, text, speak = () => globalThis.practiceAudio
   if (!element) return;
   if (!element.querySelector(".read-word")) {
     const words = element.textContent.split(/(\s+)/);
-    element.replaceChildren(...words.map(part => /\s+/.test(part) || !part ? document.createTextNode(part) : el("span", part, "read-word")));
+    element.replaceChildren(
+      ...words.map(part => (/\s+/.test(part) || !part ? document.createTextNode(part) : el("span", part, "read-word")))
+    );
   }
-  const spans = [...element.querySelectorAll(".read-word")], norm = w => w.toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
-  let at = 0, begun = false;
+  const spans = [...element.querySelectorAll(".read-word")],
+    norm = w => w.toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
+  let at = 0,
+    begun = false;
   const clear = () => spans.forEach(s => s.classList.remove("is-reading"));
   const onWord = event => {
     // Another line, such as the reply before this one, may be read first.
@@ -22,11 +26,20 @@ function readWithHighlight(element, text, speak = () => globalThis.practiceAudio
     if (!word) return;
     const found = spans.findIndex((s, i) => i >= at && norm(s.textContent) === word);
     if (found < 0) return;
-    begun = true; clear(); spans[found].classList.add("is-reading"); at = found + 1;
+    begun = true;
+    clear();
+    spans[found].classList.add("is-reading");
+    at = found + 1;
   };
-  const done = () => { clear(); removeEventListener("practice-speech-word", onWord); removeEventListener("practice-speech-end", onEnd); };
+  const done = () => {
+    clear();
+    removeEventListener("practice-speech-word", onWord);
+    removeEventListener("practice-speech-end", onEnd);
+  };
   // Starting a voice first ends whatever was speaking, so an end only counts once a word has been said.
-  const onEnd = () => { if (begun) done(); };
+  const onEnd = () => {
+    if (begun) done();
+  };
   addEventListener("practice-speech-word", onWord);
   addEventListener("practice-speech-end", onEnd);
   setTimeout(done, 60000);

@@ -1,144 +1,662 @@
 /** ui-street.js — Walk down Main Street, look at the town map, plan a trip with a pretend map app, pack for the weather and book a ride (roadmap items 121–123, 128, 129 and 138). */
 /** What each door opens. Everything else is a place on Main Street with its own page. */
-function openDoor(id){
-  document.querySelector("dialog.street-walk[open]")?.close(); document.querySelector("dialog.town-map[open]")?.close();
-  if(townPlaces.find(id)) return openTownPlace(id);
-  if(id==="home") return typeof openApartment==="function"?openApartment():launchPractice("apartment");
-  if(id==="cafe") return launchPractice("cafe");
-  if(id==="store") return launchPractice("shop");
-  if(id==="library") return openSkillsPractice("library-card");
-  if(id==="center") return openCenter();
-  if(id==="bus") return openTravelTraining();
+function openDoor(id) {
+  document.querySelector("dialog.street-walk[open]")?.close();
+  document.querySelector("dialog.town-map[open]")?.close();
+  if (townPlaces.find(id)) return openTownPlace(id);
+  if (id === "home") return typeof openApartment === "function" ? openApartment() : launchPractice("apartment");
+  if (id === "cafe") return launchPractice("cafe");
+  if (id === "store") return launchPractice("shop");
+  if (id === "library") return openSkillsPractice("library-card");
+  if (id === "center") return openCenter();
+  if (id === "bus") return openTravelTraining();
 }
-const streetNow=()=>{ const sky=practiceSky.now(), on=townWeather.isOn(localStorage)&&practiceSky.mode()!=="day"; return {phase:sky.phase,season:sky.season,weather:on?townWeather.on(new Date()):townWeather.kinds.sun,event:townEvents.eventFor(new Date())?.title||""}; };
-const svgNode=(tag,attrs={},html="")=>{ const n=document.createElementNS("http://www.w3.org/2000/svg",tag); for(const [k,v] of Object.entries(attrs)) n.setAttribute(k,v); n.innerHTML=html; return n; };
+const streetNow = () => {
+  const sky = practiceSky.now(),
+    on = townWeather.isOn(localStorage) && practiceSky.mode() !== "day";
+  return {
+    phase: sky.phase,
+    season: sky.season,
+    weather: on ? townWeather.on(new Date()) : townWeather.kinds.sun,
+    event: townEvents.eventFor(new Date())?.title || ""
+  };
+};
+const svgNode = (tag, attrs = {}, html = "") => {
+  const n = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
+  n.innerHTML = html;
+  return n;
+};
 /** Where the player stands on the street, kept while the page is open. */
-let streetState=null;
-function openStreet(at){
-  const S=townStreet, dialog=dayWorkspace.open("Walk down Main Street"), view=el("div",undefined,"street-view"), info=el("div",undefined,"street-info"), controls=el("div",undefined,"street-controls"), list=el("details",undefined,"street-doors");
-  dialog.classList.add("lessons","street-walk");
-  const now=streetNow(), still=reduceMotion||matchMedia("(prefers-reduced-motion: reduce)").matches||document.body.classList.contains("reduce-motion"), narrow=matchMedia("(max-width: 640px)").matches, W=narrow?430:720, day=Math.floor(Date.now()/864e5);
-  streetState=S.goTo(streetState||S.start(),at||"");
-  let packed=streetState.packed||"";
-  const svg=svgNode("svg",{viewBox:"0 50 "+W+" 300","aria-hidden":"true",class:"street-scene"}), first=outdoorArt.layers(now.phase,now.season,streetArt.block(S.shopsOf(0)));
-  const far=svgNode("g",{},first.far), hills=svgNode("g",{class:"street-slide"},[0,1,2].map(i=>'<g transform="translate('+i*720+' 0)">'+first.hills+"</g>").join("")), near=svgNode("g",{class:"street-slide"}), me=svgNode("g",{class:"street-slide street-me"}), front=svgNode("g",{class:"street-weather"},townWeather.art(now.weather));
-  svg.append(far,hills,near,me,front); if(still) svg.classList.add("is-still");
+let streetState = null;
+function openStreet(at) {
+  const S = townStreet,
+    dialog = dayWorkspace.open("Walk down Main Street"),
+    view = el("div", undefined, "street-view"),
+    info = el("div", undefined, "street-info"),
+    controls = el("div", undefined, "street-controls"),
+    list = el("details", undefined, "street-doors");
+  dialog.classList.add("lessons", "street-walk");
+  const now = streetNow(),
+    still = reduceMotion || matchMedia("(prefers-reduced-motion: reduce)").matches || document.body.classList.contains("reduce-motion"),
+    narrow = matchMedia("(max-width: 640px)").matches,
+    W = narrow ? 430 : 720,
+    day = Math.floor(Date.now() / 864e5);
+  streetState = S.goTo(streetState || S.start(), at || "");
+  let packed = streetState.packed || "";
+  const svg = svgNode("svg", { viewBox: "0 50 " + W + " 300", "aria-hidden": "true", class: "street-scene" }),
+    first = outdoorArt.layers(now.phase, now.season, streetArt.block(S.shopsOf(0)));
+  const far = svgNode("g", {}, first.far),
+    hills = svgNode(
+      "g",
+      { class: "street-slide" },
+      [0, 1, 2].map(i => '<g transform="translate(' + i * 720 + ' 0)">' + first.hills + "</g>").join("")
+    ),
+    near = svgNode("g", { class: "street-slide" }),
+    me = svgNode("g", { class: "street-slide street-me" }),
+    front = svgNode("g", { class: "street-weather" }, townWeather.art(now.weather));
+  svg.append(far, hills, near, me, front);
+  if (still) svg.classList.add("is-still");
   // Out walking: the people whose day has them on the street now, between the doors.
-  const out=townPeople.at("street",now.phase), spots=out.map((name,i)=>({name,door:(i*7+day)%S.doors.length}));
-  const body=(name,doing)=>{ const p=characterIllustration(name,"listening",undefined,undefined,doing); p.querySelectorAll(".avatar-mouth-open").forEach(n=>n.remove()); return p.innerHTML; };
-  const drawn=new Set();
-  function block(b){
-    if(drawn.has(b)) return; drawn.add(b);
-    const art=outdoorArt.layers(now.phase,now.season,streetArt.block(S.shopsOf(b))).near;
-    const people=spots.filter(s=>Math.floor(s.door/S.PER)===b).map(s=>'<g transform="translate('+(S.xOf(s.door)-b*S.BLOCK+34)+' 118) scale(.25)">'+body(s.name,"wave")+"</g>").join("");
-    near.append(svgNode("g",{transform:"translate("+b*S.BLOCK+" 0)","data-block":b},art+people));
+  const out = townPeople.at("street", now.phase),
+    spots = out.map((name, i) => ({ name, door: (i * 7 + day) % S.doors.length }));
+  const body = (name, doing) => {
+    const p = characterIllustration(name, "listening", undefined, undefined, doing);
+    p.querySelectorAll(".avatar-mouth-open").forEach(n => n.remove());
+    return p.innerHTML;
+  };
+  const drawn = new Set();
+  function block(b) {
+    if (drawn.has(b)) return;
+    drawn.add(b);
+    const art = outdoorArt.layers(now.phase, now.season, streetArt.block(S.shopsOf(b))).near;
+    const people = spots
+      .filter(s => Math.floor(s.door / S.PER) === b)
+      .map(s => '<g transform="translate(' + (S.xOf(s.door) - b * S.BLOCK + 34) + ' 118) scale(.25)">' + body(s.name, "wave") + "</g>")
+      .join("");
+    near.append(svgNode("g", { transform: "translate(" + b * S.BLOCK + " 0)", "data-block": b }, art + people));
   }
-  const place=()=>{ const cam=S.camera(streetState,W); for(const b of S.inView(streetState,W)) block(b);
-    near.style.transform="translateX("+-cam+"px)"; hills.style.transform="translateX("+-cam*.3+"px)"; me.style.transform="translateX("+(S.xOf(streetState.at)-cam-34)+"px)"; };
-  me.innerHTML='<g transform="translate(0 132) scale(.27)">'+body("Player",packed||undefined)+"</g>";
-  function step(change,focus){
-    const old=streetState.at; streetState={...change(streetState),packed}; place();
-    if(!still&&old!==streetState.at){ me.classList.remove("is-walking"); void me.getBoundingClientRect(); me.classList.add("is-walking"); }
-    draw(); if(focus) info.querySelector("h3").focus();
+  const place = () => {
+    const cam = S.camera(streetState, W);
+    for (const b of S.inView(streetState, W)) block(b);
+    near.style.transform = "translateX(" + -cam + "px)";
+    hills.style.transform = "translateX(" + -cam * 0.3 + "px)";
+    me.style.transform = "translateX(" + (S.xOf(streetState.at) - cam - 34) + "px)";
+  };
+  me.innerHTML = '<g transform="translate(0 132) scale(.27)">' + body("Player", packed || undefined) + "</g>";
+  function step(change, focus) {
+    const old = streetState.at;
+    streetState = { ...change(streetState), packed };
+    place();
+    if (!still && old !== streetState.at) {
+      me.classList.remove("is-walking");
+      void me.getBoundingClientRect();
+      me.classList.add("is-walking");
+    }
+    draw();
+    if (focus) info.querySelector("h3").focus();
   }
-  const left=button("Walk left",()=>step(s=>S.walk(s,-1)),"street-step"), right=button("Walk right",()=>step(s=>S.walk(s,1)),"street-step");
-  function draw(){
-    const door=S.doors[streetState.at], open=townPeople.isOpen(door.id,now.phase), who=townPeople.at(door.id,now.phase), near=spots.filter(s=>s.door===streetState.at).map(s=>s.name), h=el("h3",door.name); h.tabIndex=-1;
-    left.disabled=streetState.at===0; right.disabled=streetState.at===S.doors.length-1;
-    const lines=[]; if(who.length) lines.push(el("p",(who.length>1?who.slice(0,-1).join(", ")+" and "+who.at(-1)+" are":who[0]+" is")+" here now."));
-    if(!open) lines.push(el("p","It’s closed at this hour. You can still go in to practice.","vs-note"));
-    for(const name of near){ const box=el("div",undefined,"street-hello"), say=el("p",undefined,"street-says"); say.setAttribute("role","status"); box.append(el("strong",name+" is walking by."),button("Say hi to "+name,()=>{ const [a,b]=townPeople.greeting(name,{phase:now.phase,weather:now.weather.id,event:now.event},day); say.textContent=name+" says, “"+a+" "+b+"”"; practiceAudio.readText(a+" "+b); }),say); lines.push(box); }
-    info.replaceChildren(h,...lines,button(door.id==="home"?"Go home":"Go in",()=>openDoor(door.id),"vs-primary street-enter"));
+  const left = button("Walk left", () => step(s => S.walk(s, -1)), "street-step"),
+    right = button("Walk right", () => step(s => S.walk(s, 1)), "street-step");
+  function draw() {
+    const door = S.doors[streetState.at],
+      open = townPeople.isOpen(door.id, now.phase),
+      who = townPeople.at(door.id, now.phase),
+      near = spots.filter(s => s.door === streetState.at).map(s => s.name),
+      h = el("h3", door.name);
+    h.tabIndex = -1;
+    left.disabled = streetState.at === 0;
+    right.disabled = streetState.at === S.doors.length - 1;
+    const lines = [];
+    if (who.length)
+      lines.push(el("p", (who.length > 1 ? who.slice(0, -1).join(", ") + " and " + who.at(-1) + " are" : who[0] + " is") + " here now."));
+    if (!open) lines.push(el("p", "It’s closed at this hour. You can still go in to practice.", "vs-note"));
+    for (const name of near) {
+      const box = el("div", undefined, "street-hello"),
+        say = el("p", undefined, "street-says");
+      say.setAttribute("role", "status");
+      box.append(
+        el("strong", name + " is walking by."),
+        button("Say hi to " + name, () => {
+          const [a, b] = townPeople.greeting(name, { phase: now.phase, weather: now.weather.id, event: now.event }, day);
+          say.textContent = name + " says, “" + a + " " + b + "”";
+          practiceAudio.readText(a + " " + b);
+        }),
+        say
+      );
+      lines.push(box);
+    }
+    info.replaceChildren(
+      h,
+      ...lines,
+      button(door.id === "home" ? "Go home" : "Go in", () => openDoor(door.id), "vs-primary street-enter")
+    );
   }
   view.append(svg);
-  controls.append(left,right); controls.setAttribute("role","group"); controls.setAttribute("aria-label","Walk");
-  const doors=el("div",undefined,"street-door-list"); list.append(el("summary","All the doors"),doors); for(const d of S.doors) doors.append(button(d.name,()=>{ step(s=>S.goTo(s,d.id),true); view.scrollIntoView?.({block:"nearest"}); }));
-  const sky=el("p",now.weather.pic+" "+now.weather.say+" ","street-sky"), tools=el("div",undefined,"day-actions");
-  tools.append(button("What should I bring?",()=>openPacking(now.weather,thing=>{ packed=thing||""; streetState={...streetState,packed}; me.innerHTML='<g transform="translate(0 132) scale(.27)">'+body("Player",packed||undefined)+"</g>"; })),button("Town map",()=>openTownMap()),button("The sound of each place",()=>openPlaceSounds("bus")));
-  dialog.append(sky,view,controls,info,list,tools);
-  dialog.addEventListener("keydown",e=>{ if(e.target.closest("input,select,textarea,.sort-items")||!["ArrowLeft","ArrowRight"].includes(e.key)||e.altKey||e.ctrlKey||e.metaKey) return; e.preventDefault(); step(s=>S.walk(s,e.key==="ArrowRight"?1:-1),true); });
-  soundFx.ambient("street",{recipe:placeSounds.recipe(now.weather.id==="rain"?"rain":"street")});
-  dialog.addEventListener("close",()=>{ stopSpeech(); soundFx.stopAmbient(); },{once:true});
-  place(); draw();
+  controls.append(left, right);
+  controls.setAttribute("role", "group");
+  controls.setAttribute("aria-label", "Walk");
+  const doors = el("div", undefined, "street-door-list");
+  list.append(el("summary", "All the doors"), doors);
+  for (const d of S.doors)
+    doors.append(
+      button(d.name, () => {
+        step(s => S.goTo(s, d.id), true);
+        view.scrollIntoView?.({ block: "nearest" });
+      })
+    );
+  const sky = el("p", now.weather.pic + " " + now.weather.say + " ", "street-sky"),
+    tools = el("div", undefined, "day-actions");
+  tools.append(
+    button("What should I bring?", () =>
+      openPacking(now.weather, thing => {
+        packed = thing || "";
+        streetState = { ...streetState, packed };
+        me.innerHTML = '<g transform="translate(0 132) scale(.27)">' + body("Player", packed || undefined) + "</g>";
+      })
+    ),
+    button("Town map", () => openTownMap()),
+    button("The sound of each place", () => openPlaceSounds("bus"))
+  );
+  dialog.append(sky, view, controls, info, list, tools);
+  dialog.addEventListener("keydown", e => {
+    if (
+      e.target.closest("input,select,textarea,.sort-items") ||
+      !["ArrowLeft", "ArrowRight"].includes(e.key) ||
+      e.altKey ||
+      e.ctrlKey ||
+      e.metaKey
+    )
+      return;
+    e.preventDefault();
+    step(s => S.walk(s, e.key === "ArrowRight" ? 1 : -1), true);
+  });
+  soundFx.ambient("street", { recipe: placeSounds.recipe(now.weather.id === "rain" ? "rain" : "street") });
+  dialog.addEventListener(
+    "close",
+    () => {
+      stopSpeech();
+      soundFx.stopAmbient();
+    },
+    { once: true }
+  );
+  place();
+  draw();
 }
 /** Pack for today's weather. A storm has nothing to pack: staying in is the plan. */
-function openPacking(kind,done){
-  const dialog=dayWorkspace.open("What should I bring?"), host=el("div"), say=el("p",undefined,"task-say"); dialog.classList.add("lessons","packing"); say.setAttribute("role","status");
-  dialog.append(el("p",kind.pic+" "+kind.say+(kind.plan?" "+kind.plan:""),"fix-text"));
-  if(kind.id==="storm"){ dialog.append(el("p","A change of plan keeps you safe. Call the place, and pick another day."),button("Stay in today",()=>{ done?.(null); dialog.close(); },"vs-primary")); return; }
-  dialog.append(host,say);
-  sortBoard(host,townWeather.bring(kind),{tell:t=>{ say.textContent=t; },itemsLabel:"Things",binsLabel:"Bring or leave",done:"You’re ready to go.",onDone:()=>{ done?.(townWeather.holds(kind)); dialog.append(button("Go outside",()=>dialog.close(),"vs-primary")); dialog.lastChild.focus(); }});
+function openPacking(kind, done) {
+  const dialog = dayWorkspace.open("What should I bring?"),
+    host = el("div"),
+    say = el("p", undefined, "task-say");
+  dialog.classList.add("lessons", "packing");
+  say.setAttribute("role", "status");
+  dialog.append(el("p", kind.pic + " " + kind.say + (kind.plan ? " " + kind.plan : ""), "fix-text"));
+  if (kind.id === "storm") {
+    dialog.append(
+      el("p", "A change of plan keeps you safe. Call the place, and pick another day."),
+      button(
+        "Stay in today",
+        () => {
+          done?.(null);
+          dialog.close();
+        },
+        "vs-primary"
+      )
+    );
+    return;
+  }
+  dialog.append(host, say);
+  sortBoard(host, townWeather.bring(kind), {
+    tell: t => {
+      say.textContent = t;
+    },
+    itemsLabel: "Things",
+    binsLabel: "Bring or leave",
+    done: "You’re ready to go.",
+    onDone: () => {
+      done?.(townWeather.holds(kind));
+      dialog.append(button("Go outside", () => dialog.close(), "vs-primary"));
+      dialog.lastChild.focus();
+    }
+  });
 }
 /** @param {string} [from] Where you are. */
-function openTownMap(from){
-  const M=townMap, S=townStreet, dialog=dayWorkspace.open("Town map"), page=el("div"); dialog.classList.add("lessons","town-map"); dialog.append(page);
-  const here=from||S.doors[streetState?.at??S.start().at].id, been=new Set(activityLog.load().filter(e=>e.type==="place-visited").map(e=>e.id)), phase=practiceSky.now().phase;
-  function roads(){
-    const at=i=>{ const p=M.place(i); return [p.x*7.2,p.y*4.8]; }, n=S.doors.length; let main="";
-    for(let i=0;i<n;i++){ const [x,y]=at(i); main+=i?(M.spot(i).row!==M.spot(i-1).row?"C"+(M.spot(i).col?700:20)+" "+at(i-1)[1]+" "+(M.spot(i).col?700:20)+" "+y+" "+x+" "+y:"L"+x+" "+y):"M"+x+" "+y; }
-    let cross=""; for(let i=0;i<n;i++) for(const j of M.next(i)) if(j>i+1){ const [x,y]=at(i),[,b]=at(j); cross+="M"+x+" "+y+"V"+b; }
-    return '<rect width="720" height="480" fill="#dcebd3"/><path d="M0 60Q200 20 380 70T720 40V0H0Z" fill="#cfe3c4"/><ellipse cx="560" cy="438" rx="96" ry="30" fill="#8fc6de"/><path d="'+cross+'" stroke="#c9b896" stroke-width="13" stroke-dasharray="7 6" fill="none"/><path d="'+main+'" stroke="#7c8b9c" stroke-width="26" fill="none" stroke-linejoin="round"/><path d="'+main+'" stroke="#fff3c9" stroke-width="2.4" stroke-dasharray="12 12" fill="none"/>'
-      +[[60,196],[660,140],[212,420],[430,132],[360,350],[668,300]].map(([x,y])=>'<g transform="translate('+x+" "+y+')"><circle r="17" fill="#6fa77c"/><circle cx="-6" cy="-6" r="8" fill="#8cc199"/></g>').join("");
+function openTownMap(from) {
+  const M = townMap,
+    S = townStreet,
+    dialog = dayWorkspace.open("Town map"),
+    page = el("div");
+  dialog.classList.add("lessons", "town-map");
+  dialog.append(page);
+  const here = from || S.doors[streetState?.at ?? S.start().at].id,
+    been = new Set(
+      activityLog
+        .load()
+        .filter(e => e.type === "place-visited")
+        .map(e => e.id)
+    ),
+    phase = practiceSky.now().phase;
+  function roads() {
+    const at = i => {
+        const p = M.place(i);
+        return [p.x * 7.2, p.y * 4.8];
+      },
+      n = S.doors.length;
+    let main = "";
+    for (let i = 0; i < n; i++) {
+      const [x, y] = at(i);
+      main += i
+        ? M.spot(i).row !== M.spot(i - 1).row
+          ? "C" + (M.spot(i).col ? 700 : 20) + " " + at(i - 1)[1] + " " + (M.spot(i).col ? 700 : 20) + " " + y + " " + x + " " + y
+          : "L" + x + " " + y
+        : "M" + x + " " + y;
+    }
+    let cross = "";
+    for (let i = 0; i < n; i++)
+      for (const j of M.next(i))
+        if (j > i + 1) {
+          const [x, y] = at(i),
+            [, b] = at(j);
+          cross += "M" + x + " " + y + "V" + b;
+        }
+    return (
+      '<rect width="720" height="480" fill="#dcebd3"/><path d="M0 60Q200 20 380 70T720 40V0H0Z" fill="#cfe3c4"/><ellipse cx="560" cy="438" rx="96" ry="30" fill="#8fc6de"/><path d="' +
+      cross +
+      '" stroke="#c9b896" stroke-width="13" stroke-dasharray="7 6" fill="none"/><path d="' +
+      main +
+      '" stroke="#7c8b9c" stroke-width="26" fill="none" stroke-linejoin="round"/><path d="' +
+      main +
+      '" stroke="#fff3c9" stroke-width="2.4" stroke-dasharray="12 12" fill="none"/>' +
+      [
+        [60, 196],
+        [660, 140],
+        [212, 420],
+        [430, 132],
+        [360, 350],
+        [668, 300]
+      ]
+        .map(
+          ([x, y]) =>
+            '<g transform="translate(' +
+            x +
+            " " +
+            y +
+            ')"><circle r="17" fill="#6fa77c"/><circle cx="-6" cy="-6" r="8" fill="#8cc199"/></g>'
+        )
+        .join("")
+    );
   }
-  function map(focus){
-    const box=el("div",undefined,"map-picture"), svg=svgNode("svg",{viewBox:"0 0 720 480","aria-hidden":"true"},roads()), list=el("div",undefined,"street-door-list"), h=el("h3","Where do you want to go?"); h.tabIndex=-1; box.append(svg);
-    S.doors.forEach((d,i)=>{ const p=M.place(i), b=button("",()=>card(d.id),"map-pin"); b.dataset.pin=d.id; b.style.left=p.x+"%"; b.style.top=p.y+"%"; const sign=streetArt.shops[d.id]?.sign; b.append(sign?svgNode("svg",{viewBox:"44 6 44 34","aria-hidden":"true"},sign):toolIcon({home:"home",cafe:"cafe",library:"book",center:"play",bus:"bus"}[d.id]||"town")); b.setAttribute("aria-label",d.name+(d.id===here?", you are here":"")+(been.has(d.id)?", visited":"")); if(been.has(d.id)) b.classList.add("is-visited"); if(d.id===here) b.classList.add("is-here"); box.append(b);
-      list.append(button(d.name+(d.id===here?" (you are here)":""),()=>card(d.id))); });
-    page.replaceChildren(h,el("p","Tap a place on the map, or pick it from the list. A flag means you’ve been there."),box,el("h4","The same places as a list"),list); (focus&&box.querySelector('[data-pin="'+focus+'"]')||h).focus();
+  function map(focus) {
+    const box = el("div", undefined, "map-picture"),
+      svg = svgNode("svg", { viewBox: "0 0 720 480", "aria-hidden": "true" }, roads()),
+      list = el("div", undefined, "street-door-list"),
+      h = el("h3", "Where do you want to go?");
+    h.tabIndex = -1;
+    box.append(svg);
+    S.doors.forEach((d, i) => {
+      const p = M.place(i),
+        b = button("", () => card(d.id), "map-pin");
+      b.dataset.pin = d.id;
+      b.style.left = p.x + "%";
+      b.style.top = p.y + "%";
+      const sign = streetArt.shops[d.id]?.sign;
+      b.append(
+        sign
+          ? svgNode("svg", { viewBox: "44 6 44 34", "aria-hidden": "true" }, sign)
+          : toolIcon({ home: "home", cafe: "cafe", library: "book", center: "play", bus: "bus" }[d.id] || "town")
+      );
+      b.setAttribute("aria-label", d.name + (d.id === here ? ", you are here" : "") + (been.has(d.id) ? ", visited" : ""));
+      if (been.has(d.id)) b.classList.add("is-visited");
+      if (d.id === here) b.classList.add("is-here");
+      box.append(b);
+      list.append(button(d.name + (d.id === here ? " (you are here)" : ""), () => card(d.id)));
+    });
+    page.replaceChildren(
+      h,
+      el("p", "Tap a place on the map, or pick it from the list. A flag means you’ve been there."),
+      box,
+      el("h4", "The same places as a list"),
+      list
+    );
+    ((focus && box.querySelector('[data-pin="' + focus + '"]')) || h).focus();
   }
-  function card(id){
-    const h=el("h3",M.nameOf(id)), who=townPeople.at(id,phase), ways=el("div",undefined,"lesson-choices"), count=globalThis.storyList?.groups[id]?.length||0; h.tabIndex=-1;
-    for(const o of M.options(here,id)) ways.append(button({walk:"🚶 ",bus:"🚌 ",ride:"🚐 "}[o.id]+o.name+" · about "+o.minutes+" minutes. "+o.text,()=>go(o.id,id),"lesson-answer"));
-    page.replaceChildren(h,...(who.length?[el("p","Here now: "+who.join(", ")+".")]:[]),...(count?[el("p","Stories to practice: "+count+".")]:[]),...(id===here?[el("p","You’re already here."),button("Go in",()=>openDoor(id),"vs-primary")]:[el("h4","How will you go?"),ways]),button("Back to the map",()=>map(id))); h.focus();
+  function card(id) {
+    const h = el("h3", M.nameOf(id)),
+      who = townPeople.at(id, phase),
+      ways = el("div", undefined, "lesson-choices"),
+      count = globalThis.storyList?.groups[id]?.length || 0;
+    h.tabIndex = -1;
+    for (const o of M.options(here, id))
+      ways.append(
+        button(
+          { walk: "🚶 ", bus: "🚌 ", ride: "🚐 " }[o.id] + o.name + " · about " + o.minutes + " minutes. " + o.text,
+          () => go(o.id, id),
+          "lesson-answer"
+        )
+      );
+    page.replaceChildren(
+      h,
+      ...(who.length ? [el("p", "Here now: " + who.join(", ") + ".")] : []),
+      ...(count ? [el("p", "Stories to practice: " + count + ".")] : []),
+      ...(id === here
+        ? [el("p", "You’re already here."), button("Go in", () => openDoor(id), "vs-primary")]
+        : [el("h4", "How will you go?"), ways]),
+      button("Back to the map", () => map(id))
+    );
+    h.focus();
   }
-  function go(way,id){
-    if(way==="walk"){ dialog.close(); openStreet(here); openMapApp(here,id); return; }
-    if(way==="ride"){ openRideBooking(); return; }
-    const o=M.options(here,id).find(x=>x.id==="bus"), h=el("h3","By bus to "+M.the(id)), ol=el("ol"); h.tabIndex=-1; for(const t of ["Walk to the stop. "+o.text.split(". ")[0]+".","Check the number on the bus.","Pay or show your pass.",o.text.split(". ")[1],"Walk to "+M.the(id)+"."]) ol.append(el("li",t));
-    page.replaceChildren(h,ol,button("I’m there. Go in",()=>openDoor(id),"vs-primary"),button("Practice reading a bus schedule",()=>openTravelTraining()),button("Back to the map",()=>map(id))); h.focus();
+  function go(way, id) {
+    if (way === "walk") {
+      dialog.close();
+      openStreet(here);
+      openMapApp(here, id);
+      return;
+    }
+    if (way === "ride") {
+      openRideBooking();
+      return;
+    }
+    const o = M.options(here, id).find(x => x.id === "bus"),
+      h = el("h3", "By bus to " + M.the(id)),
+      ol = el("ol");
+    h.tabIndex = -1;
+    for (const t of [
+      "Walk to the stop. " + o.text.split(". ")[0] + ".",
+      "Check the number on the bus.",
+      "Pay or show your pass.",
+      o.text.split(". ")[1],
+      "Walk to " + M.the(id) + "."
+    ])
+      ol.append(el("li", t));
+    page.replaceChildren(
+      h,
+      ol,
+      button("I’m there. Go in", () => openDoor(id), "vs-primary"),
+      button("Practice reading a bus schedule", () => openTravelTraining()),
+      button("Back to the map", () => map(id))
+    );
+    h.focus();
   }
   map();
 }
 /** A pretend map app: pick a place, follow the steps, notice a wrong turn and tell someone where you are. */
-function openMapApp(from="home",to){
-  const M=townMap, S=townStreet, dialog=dayWorkspace.open("Maps (pretend)"), page=el("div"); dialog.classList.add("lessons","map-app"); dialog.append(page);
-  let shared=false;
-  function pick(){
-    const h=el("h3","Where to?"), input=el("input"), label=el("label","Type a place","vs-field"), found=el("div",undefined,"street-door-list"); h.tabIndex=-1; input.autocomplete="off"; label.append(input);
-    const draw=()=>{ const t=input.value.trim().toLowerCase(), hits=S.doors.filter(d=>d.id!==from&&(!t||d.name.toLowerCase().includes(t))); found.replaceChildren(...(hits.length?hits.map(d=>button(d.name,()=>follow(d.id))):[el("p","No place by that name. Try fewer letters.")])); }; input.oninput=draw; draw();
-    page.replaceChildren(h,el("p","You are at "+M.the(from)+"."),label,found); h.focus();
+function openMapApp(from = "home", to) {
+  const M = townMap,
+    S = townStreet,
+    dialog = dayWorkspace.open("Maps (pretend)"),
+    page = el("div");
+  dialog.classList.add("lessons", "map-app");
+  dialog.append(page);
+  let shared = false;
+  function pick() {
+    const h = el("h3", "Where to?"),
+      input = el("input"),
+      label = el("label", "Type a place", "vs-field"),
+      found = el("div", undefined, "street-door-list");
+    h.tabIndex = -1;
+    input.autocomplete = "off";
+    label.append(input);
+    const draw = () => {
+      const t = input.value.trim().toLowerCase(),
+        hits = S.doors.filter(d => d.id !== from && (!t || d.name.toLowerCase().includes(t)));
+      found.replaceChildren(
+        ...(hits.length ? hits.map(d => button(d.name, () => follow(d.id))) : [el("p", "No place by that name. Try fewer letters.")])
+      );
+    };
+    input.oninput = draw;
+    draw();
+    page.replaceChildren(h, el("p", "You are at " + M.the(from) + "."), label, found);
+    h.focus();
   }
-  function line(path,at){ const pts=path.map(id=>{ const p=M.place(M.index(id)); return p.x*7.2+","+p.y*4.8; }), dot=M.place(M.index(at)); return svgNode("svg",{viewBox:"0 0 720 480","aria-hidden":"true",class:"route-map"},'<rect width="720" height="480" rx="18" fill="#e6eedf"/>'+[0,1,2,3].map(r=>'<path d="M60 '+(72+r*112.8)+'H660" stroke="#c6d0da" stroke-width="18" stroke-linecap="round"/>').join("")+'<polyline points="'+pts.join(" ")+'" fill="none" stroke="#1f5fa8" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><circle cx="'+pts.at(-1).split(",")[0]+'" cy="'+pts.at(-1).split(",")[1]+'" r="15" fill="#c9302c" stroke="#fff" stroke-width="5"/><circle cx="'+dot.x*7.2+'" cy="'+dot.y*4.8+'" r="22" fill="#2f80ed" opacity=".25"/><circle cx="'+dot.x*7.2+'" cy="'+dot.y*4.8+'" r="12" fill="#2f80ed" stroke="#fff" stroke-width="4"/>'); }
-  function follow(goal,begin=from,mayTurn=true){
-    let steps=M.directions(begin,goal), at=0, here=begin; const wrong=mayTurn?M.wrongTurn(begin,goal):null;
-    const show=()=>{
-      const s=steps[at], end=at===steps.length-1, h=el("h3",end?"You’re there!":"Step "+(at+1)+" of "+(steps.length-1)), nav=el("div",undefined,"day-actions"), all=el("details"), ol=el("ol"); h.tabIndex=-1; for(const x of steps) ol.append(el("li",x.text)); all.append(el("summary","All the steps as a list"),ol);
-      if(end) nav.append(button("Go in",()=>{ dialog.close(); streetState=S.goTo(streetState||S.start(),goal); openDoor(goal); },"vs-primary"),button("Go somewhere else",()=>{ from=goal; pick(); }));
-      else nav.append(button("I walked there",()=>{ here=s.at; if(at===0&&wrong&&wrong.at!==s.at) return lost(goal,wrong); at++; show(); },"vs-primary"));
-      page.replaceChildren(h,line(M.way(begin,goal),here),el("p",s.text,"fix-text"),button("Read aloud",()=>practiceAudio.readText(s.text)),nav,all,share()); h.focus();
-    }; show();
+  function line(path, at) {
+    const pts = path.map(id => {
+        const p = M.place(M.index(id));
+        return p.x * 7.2 + "," + p.y * 4.8;
+      }),
+      dot = M.place(M.index(at));
+    return svgNode(
+      "svg",
+      { viewBox: "0 0 720 480", "aria-hidden": "true", class: "route-map" },
+      '<rect width="720" height="480" rx="18" fill="#e6eedf"/>' +
+        [0, 1, 2, 3]
+          .map(r => '<path d="M60 ' + (72 + r * 112.8) + 'H660" stroke="#c6d0da" stroke-width="18" stroke-linecap="round"/>')
+          .join("") +
+        '<polyline points="' +
+        pts.join(" ") +
+        '" fill="none" stroke="#1f5fa8" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><circle cx="' +
+        pts.at(-1).split(",")[0] +
+        '" cy="' +
+        pts.at(-1).split(",")[1] +
+        '" r="15" fill="#c9302c" stroke="#fff" stroke-width="5"/><circle cx="' +
+        dot.x * 7.2 +
+        '" cy="' +
+        dot.y * 4.8 +
+        '" r="22" fill="#2f80ed" opacity=".25"/><circle cx="' +
+        dot.x * 7.2 +
+        '" cy="' +
+        dot.y * 4.8 +
+        '" r="12" fill="#2f80ed" stroke="#fff" stroke-width="4"/>'
+    );
   }
-  function lost(goal,wrong){
-    const h=el("h3","The blue dot left the line"), say=el("p",undefined,"task-say"), picks=el("div",undefined,"lesson-choices"); h.tabIndex=-1; say.setAttribute("role","status");
-    picks.append(button("Stop and look at the map",()=>follow(goal,wrong.at,false),"lesson-answer"),button("Ask someone the way",()=>{ say.textContent="“You’re at "+M.the(wrong.at)+",” they say. Now press “Stop and look at the map” for the new way."; },"lesson-answer"),button("Keep going",()=>{ say.textContent="The dot gets farther from the line. Stopping is a good idea."; },"lesson-answer"));
-    page.replaceChildren(h,line(M.way(from,goal),wrong.at),el("p","You turned the wrong way. It happens to everyone. What do you do?","fix-text"),picks,say,share()); h.focus();
+  function follow(goal, begin = from, mayTurn = true) {
+    let steps = M.directions(begin, goal),
+      at = 0,
+      here = begin;
+    const wrong = mayTurn ? M.wrongTurn(begin, goal) : null;
+    const show = () => {
+      const s = steps[at],
+        end = at === steps.length - 1,
+        h = el("h3", end ? "You’re there!" : "Step " + (at + 1) + " of " + (steps.length - 1)),
+        nav = el("div", undefined, "day-actions"),
+        all = el("details"),
+        ol = el("ol");
+      h.tabIndex = -1;
+      for (const x of steps) ol.append(el("li", x.text));
+      all.append(el("summary", "All the steps as a list"), ol);
+      if (end)
+        nav.append(
+          button(
+            "Go in",
+            () => {
+              dialog.close();
+              streetState = S.goTo(streetState || S.start(), goal);
+              openDoor(goal);
+            },
+            "vs-primary"
+          ),
+          button("Go somewhere else", () => {
+            from = goal;
+            pick();
+          })
+        );
+      else
+        nav.append(
+          button(
+            "I walked there",
+            () => {
+              here = s.at;
+              if (at === 0 && wrong && wrong.at !== s.at) return lost(goal, wrong);
+              at++;
+              show();
+            },
+            "vs-primary"
+          )
+        );
+      page.replaceChildren(
+        h,
+        line(M.way(begin, goal), here),
+        el("p", s.text, "fix-text"),
+        button("Read aloud", () => practiceAudio.readText(s.text)),
+        nav,
+        all,
+        share()
+      );
+      h.focus();
+    };
+    show();
   }
-  const share=()=>{ const b=button(shared?"Stop sharing where I am":"Share where I am with someone I trust",()=>{ shared=!shared; b.textContent=shared?"Stop sharing where I am":"Share where I am with someone I trust"; note.textContent=shared?"Pretend: Taylor can see your dot for one hour.":"No one can see your dot now."; }), note=el("p",shared?"Pretend: Taylor can see your dot for one hour.":"","vs-note"), box=el("div",undefined,"map-share"); note.setAttribute("role","status"); box.append(b,note); return box; };
-  to?follow(to):pick();
+  function lost(goal, wrong) {
+    const h = el("h3", "The blue dot left the line"),
+      say = el("p", undefined, "task-say"),
+      picks = el("div", undefined, "lesson-choices");
+    h.tabIndex = -1;
+    say.setAttribute("role", "status");
+    picks.append(
+      button("Stop and look at the map", () => follow(goal, wrong.at, false), "lesson-answer"),
+      button(
+        "Ask someone the way",
+        () => {
+          say.textContent = "“You’re at " + M.the(wrong.at) + ",” they say. Now press “Stop and look at the map” for the new way.";
+        },
+        "lesson-answer"
+      ),
+      button(
+        "Keep going",
+        () => {
+          say.textContent = "The dot gets farther from the line. Stopping is a good idea.";
+        },
+        "lesson-answer"
+      )
+    );
+    page.replaceChildren(
+      h,
+      line(M.way(from, goal), wrong.at),
+      el("p", "You turned the wrong way. It happens to everyone. What do you do?", "fix-text"),
+      picks,
+      say,
+      share()
+    );
+    h.focus();
+  }
+  const share = () => {
+    const b = button(shared ? "Stop sharing where I am" : "Share where I am with someone I trust", () => {
+        shared = !shared;
+        b.textContent = shared ? "Stop sharing where I am" : "Share where I am with someone I trust";
+        note.textContent = shared ? "Pretend: Taylor can see your dot for one hour." : "No one can see your dot now.";
+      }),
+      note = el("p", shared ? "Pretend: Taylor can see your dot for one hour." : "", "vs-note"),
+      box = el("div", undefined, "map-share");
+    note.setAttribute("role", "status");
+    box.append(b, note);
+    return box;
+  };
+  to ? follow(to) : pick();
 }
 /** Book a pretend ride, see the half hour when the van can come, and cancel it. */
-function openRideBooking(){
-  const R=rideBooking, dialog=dayWorkspace.open("Book a practice ride"), page=el("div"); dialog.classList.add("lessons","ride-booking"); dialog.append(page); let place="clinic", arrive=600, needs=[];
-  function form(){
-    const h=el("h3","Where are you going?"), to=el("select"), tl=el("label","Place","vs-field"), when=el("select"), wl=el("label","I need to be there at","vs-field"); h.tabIndex=-1;
-    for(const [id,name] of R.places) to.append(new Option(name,id)); to.value=place; to.onchange=()=>{ place=to.value; }; for(let m=480;m<=1020;m+=30) when.append(new Option(R.clock(m),String(m))); when.value=String(arrive); when.onchange=()=>{ arrive=Number(when.value); }; tl.append(to); wl.append(when);
-    page.replaceChildren(h,tl,wl,el("h4","What do you need?"),pickRow("What I need",R.needs,()=>needs,id=>{ needs=needs.includes(id)?needs.filter(x=>x!==id):[...needs,id]; },true),button("Book it",booked,"vs-primary"),el("p","This is practice. No van will come.","vs-note")); h.focus();
+function openRideBooking() {
+  const R = rideBooking,
+    dialog = dayWorkspace.open("Book a practice ride"),
+    page = el("div");
+  dialog.classList.add("lessons", "ride-booking");
+  dialog.append(page);
+  let place = "clinic",
+    arrive = 600,
+    needs = [];
+  function form() {
+    const h = el("h3", "Where are you going?"),
+      to = el("select"),
+      tl = el("label", "Place", "vs-field"),
+      when = el("select"),
+      wl = el("label", "I need to be there at", "vs-field");
+    h.tabIndex = -1;
+    for (const [id, name] of R.places) to.append(new Option(name, id));
+    to.value = place;
+    to.onchange = () => {
+      place = to.value;
+    };
+    for (let m = 480; m <= 1020; m += 30) when.append(new Option(R.clock(m), String(m)));
+    when.value = String(arrive);
+    when.onchange = () => {
+      arrive = Number(when.value);
+    };
+    tl.append(to);
+    wl.append(when);
+    page.replaceChildren(
+      h,
+      tl,
+      wl,
+      el("h4", "What do you need?"),
+      pickRow(
+        "What I need",
+        R.needs,
+        () => needs,
+        id => {
+          needs = needs.includes(id) ? needs.filter(x => x !== id) : [...needs, id];
+        },
+        true
+      ),
+      button("Book it", booked, "vs-primary"),
+      el("p", "This is practice. No van will come.", "vs-note")
+    );
+    h.focus();
   }
-  function booked(){
-    const win=R.pickup(place,arrive), h=el("h3","Your ride is booked"), card=el("div",undefined,"big-card"), out=el("p",undefined,"task-say"), picks=el("div",undefined,"lesson-choices"), name=R.places.find(p=>p[0]===place)[1]; h.tabIndex=-1; out.setAttribute("role","status");
-    card.append(el("p","To: "+name),el("p","The van comes between "+R.clock(win.from)+" and "+R.clock(win.to)+"."),el("p","It waits "+R.WAIT+" minutes."),...(needs.length?[el("p","I need: "+needs.map(n=>R.needs.find(x=>x[0]===n)[1].toLowerCase().replace(/^my /,"my ")).join(", ")+".")]:[]));
-    for(const [label,late] of [["When do I go to the door?",()=>"Be at the door at "+R.clock(win.from)+". The van can come any time until "+R.clock(win.to)+"."],["What if it’s "+R.clock(win.to+10)+" and no van?",()=>"It’s late. Go inside where it’s warm, and call them."],["What if it comes and I’m not there?",()=>"It leaves after "+R.WAIT+" minutes. That counts as a missed ride."]]) picks.append(button(label,()=>{ out.textContent=late(); },"lesson-answer"));
-    page.replaceChildren(h,card,picks,out,button("Print it",()=>printSheet("My ride",[...card.cloneNode(true).children])),button("Cancel the ride",()=>{ const top=el("h3","Canceled"); top.tabIndex=-1; page.replaceChildren(top,el("p","You told them more than two hours before, so it doesn’t count as a missed ride."),button("Book another one",form,"vs-primary")); top.focus(); }),button("Change it",form)); h.focus();
+  function booked() {
+    const win = R.pickup(place, arrive),
+      h = el("h3", "Your ride is booked"),
+      card = el("div", undefined, "big-card"),
+      out = el("p", undefined, "task-say"),
+      picks = el("div", undefined, "lesson-choices"),
+      name = R.places.find(p => p[0] === place)[1];
+    h.tabIndex = -1;
+    out.setAttribute("role", "status");
+    card.append(
+      el("p", "To: " + name),
+      el("p", "The van comes between " + R.clock(win.from) + " and " + R.clock(win.to) + "."),
+      el("p", "It waits " + R.WAIT + " minutes."),
+      ...(needs.length
+        ? [
+            el(
+              "p",
+              "I need: " +
+                needs
+                  .map(n =>
+                    R.needs
+                      .find(x => x[0] === n)[1]
+                      .toLowerCase()
+                      .replace(/^my /, "my ")
+                  )
+                  .join(", ") +
+                "."
+            )
+          ]
+        : [])
+    );
+    for (const [label, late] of [
+      [
+        "When do I go to the door?",
+        () => "Be at the door at " + R.clock(win.from) + ". The van can come any time until " + R.clock(win.to) + "."
+      ],
+      ["What if it’s " + R.clock(win.to + 10) + " and no van?", () => "It’s late. Go inside where it’s warm, and call them."],
+      ["What if it comes and I’m not there?", () => "It leaves after " + R.WAIT + " minutes. That counts as a missed ride."]
+    ])
+      picks.append(
+        button(
+          label,
+          () => {
+            out.textContent = late();
+          },
+          "lesson-answer"
+        )
+      );
+    page.replaceChildren(
+      h,
+      card,
+      picks,
+      out,
+      button("Print it", () => printSheet("My ride", [...card.cloneNode(true).children])),
+      button("Cancel the ride", () => {
+        const top = el("h3", "Canceled");
+        top.tabIndex = -1;
+        page.replaceChildren(
+          top,
+          el("p", "You told them more than two hours before, so it doesn’t count as a missed ride."),
+          button("Book another one", form, "vs-primary")
+        );
+        top.focus();
+      }),
+      button("Change it", form)
+    );
+    h.focus();
   }
   form();
 }

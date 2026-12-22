@@ -4,142 +4,558 @@
  */
 "use strict";
 // Original vector artwork and untimed recreation controls. No external image or audio requests.
-const recreationTitles={transit:"Town bus",golf:"Miniature golf",fishing:"Lakeside fishing",music:"Music studio",photo:"Photography walk",wardrobe:"Wardrobe",gallery:"Artwork gallery"};
+const recreationTitles = {
+  transit: "Town bus",
+  golf: "Miniature golf",
+  fishing: "Lakeside fishing",
+  music: "Music studio",
+  photo: "Photography walk",
+  wardrobe: "Wardrobe",
+  gallery: "Artwork gallery"
+};
 /** A picture of a hobby or place. Pets and hobbies come from ui-hobby.js. */
-function recreationArt(kind){
- if(["pet","dog","rabbit"].includes(kind))return hobbyStage.pet(kind==="pet"?"cat":kind);
- if(kind==="photo")return sceneWithPeople("park","recreation-art hobby-scene",[{name:"Player",doing:"camera"}]);
- if(hobbyArt.kinds.includes(kind))return hobbyStage.stage(kind,["Player"]);
- return placeArt.draw(kind,"recreation-art");
+function recreationArt(kind) {
+  if (["pet", "dog", "rabbit"].includes(kind)) return hobbyStage.pet(kind === "pet" ? "cat" : kind);
+  if (kind === "photo") return sceneWithPeople("park", "recreation-art hobby-scene", [{ name: "Player", doing: "camera" }]);
+  if (hobbyArt.kinds.includes(kind)) return hobbyStage.stage(kind, ["Player"]);
+  return placeArt.draw(kind, "recreation-art");
 }
 /** The scene for each recreation room, drawn from what has happened there so far. */
-let golfFrom=0;
-function recreationScene(){
- const wave={name:"Player",doing:"wave"};
- switch(recRoom){
- case "transit":return sceneWithPeople("bus","recreation-art hobby-scene",rec.riding?[]:["Player","Priya"]);
- case "golf":{const from=golfFrom;golfFrom=rec.golf;return hobbyStage.stage("golf",[rec.golf===6?wave:{name:"Player",doing:"putter"}],{ball:rec.golf,from});}
- case "fishing":return hobbyStage.stage("lake",[{name:"Player",doing:"rod"}],{cast:rec.cast,fish:rec.fish.length});
- case "music":return hobbyStage.stage("music",downtownReturn&&townWalk.invitation==="join"?[{name:"Player"},{name:"Morgan"}]:[{name:"Player"}],{notes:rec.music});
- case "wardrobe":return hobbyStage.stage("wardrobe",[{name:"Player"}],{outfits:personalWorld.outfits.map(id=>outfitColors[id])});
- case "gallery":return hobbyStage.stage("gallery",[{name:"Player",doing:rec.art.length?"wave":undefined},{name:"Rosa"}],{art:rec.art});
- default:return recreationArt("photo");
- }
+let golfFrom = 0;
+function recreationScene() {
+  const wave = { name: "Player", doing: "wave" };
+  switch (recRoom) {
+    case "transit":
+      return sceneWithPeople("bus", "recreation-art hobby-scene", rec.riding ? [] : ["Player", "Priya"]);
+    case "golf": {
+      const from = golfFrom;
+      golfFrom = rec.golf;
+      return hobbyStage.stage("golf", [rec.golf === 6 ? wave : { name: "Player", doing: "putter" }], { ball: rec.golf, from });
+    }
+    case "fishing":
+      return hobbyStage.stage("lake", [{ name: "Player", doing: "rod" }], { cast: rec.cast, fish: rec.fish.length });
+    case "music":
+      return hobbyStage.stage(
+        "music",
+        downtownReturn && townWalk.invitation === "join" ? [{ name: "Player" }, { name: "Morgan" }] : [{ name: "Player" }],
+        { notes: rec.music }
+      );
+    case "wardrobe":
+      return hobbyStage.stage("wardrobe", [{ name: "Player" }], { outfits: personalWorld.outfits.map(id => outfitColors[id]) });
+    case "gallery":
+      return hobbyStage.stage("gallery", [{ name: "Player", doing: rec.art.length ? "wave" : undefined }, { name: "Rosa" }], {
+        art: rec.art
+      });
+    default:
+      return recreationArt("photo");
+  }
 }
-let toneContext=null,toneNodes=[],toneGeneration=0;
-function stopRecreationTone(){toneGeneration++;for(const n of toneNodes){try{n.stop();}catch{}}toneNodes=[];}
-function playRecreationNotes(notes){
- stopRecreationTone();if(!notes.length)return;const owner=toneGeneration;
- try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;toneContext=toneContext||new AC();
- const run=()=>{if(owner!==toneGeneration||toneContext.state!=="running")return;const f={C:261.63,D:293.66,E:329.63,G:392,A:440};notes.forEach((note,i)=>{const o=toneContext.createOscillator(),g=toneContext.createGain(),t=toneContext.currentTime+i*.24;o.frequency.value=f[note];g.gain.setValueAtTime(.065,t);g.gain.exponentialRampToValueAtTime(.001,t+.20);o.connect(g).connect(toneContext.destination);toneNodes.push(o);o.onended=()=>{o.disconnect();g.disconnect();toneNodes=toneNodes.filter(n=>n!==o);};o.start(t);o.stop(t+.21);});};
- if(toneContext.state==="running")run();else Promise.resolve(toneContext.resume()).then(run,()=>{});
- }catch{announce("Music audio is unavailable. You can still arrange notes.");}
+let toneContext = null,
+  toneNodes = [],
+  toneGeneration = 0;
+function stopRecreationTone() {
+  toneGeneration++;
+  for (const n of toneNodes) {
+    try {
+      n.stop();
+    } catch {}
+  }
+  toneNodes = [];
 }
-function openRecreation(id){if(!Object.hasOwn(recreationTitles,id))return;recRoom=id;recPaused=false;mode="recreation";render();focusTitle();}
-function renderRecreation(){
- const p=panel(recreationTitles[recRoom]),back=()=>{recPaused=false;if(recRoom==="transit")rec=recreation.transition(rec,{type:"leave"});returnFromVenue();},act=(type,id,extra={})=>{rec=recreation.transition(rec,{type,id,...extra});if(type==="accessory")syncAvatar(avatarKit.update(avatarProfile,"accessory",id));render();focusTitle();if(!reduceMotion&&!matchMedia("(prefers-reduced-motion: reduce)").matches){if(type==="putt")screen.querySelector(".golf-ball")?.animate([{transform:"scale(.75)"},{transform:"scale(1)"}],{duration:230});if(type==="advance")screen.querySelector(".recreation-art")?.animate([{opacity:.7},{opacity:1}],{duration:250});}};
- if(recPaused){p.append(el("p","Take as much time as you need."),button("Resume recreation",()=>{recPaused=false;render();focusTitle();},"primary"),button("Return to town",back));return;}
- const scene=el("section",undefined,"recreation-scene");scene.append(recreationScene());const board=el("div",undefined,"grid");const add=(label,fn,pressed)=>{const b=button(label,fn,"primary");b.dataset.scan="true";if(pressed!==undefined)b.setAttribute("aria-pressed",String(pressed));board.append(b);return b;};
- if(recRoom==="transit"){scene.append(el("p","Current stop: "+recreation.stops[rec.stop]),el("p","Destination: "+(rec.destination||"Not selected")));for(const id of recreation.stops)add("Choose "+id,()=>act("destination",id),rec.destination===id).disabled=rec.riding;add("Board bus",()=>act("board")).disabled=rec.riding||!rec.destination||rec.destination===recreation.stops[rec.stop];add("Next stop",()=>act("advance")).disabled=!rec.riding;add("Leave bus",()=>act("leave"));if(!rec.riding&&rec.destination===recreation.stops[rec.stop]){const stop=recreation.stops[rec.stop];add("Visit "+stop,()=>{rec=recreation.transition(rec,{type:"leave"});if(X.current(exploration).id==="bus"){exploration=X.move(exploration,"street");spatial=null;sceneSelection=null;}if(stop==="Garden")openPersonal("garden");else if(stop==="Lakeside")openRecreation("fishing");else if(stop==="Arts center")openPersonal("studio");else back();});}if(rec.access.help)p.append(el("p","Choose a destination, board, then move one stop at a time."));}
- if(recRoom==="golf"){const track=el("div",undefined,"golf-track");for(let i=0;i<7;i++)track.append(el("span",i===rec.golf?"●":i===6?"⚑":"·",i===rec.golf?"golf-ball":undefined));scene.append(track,el("p",rec.golf===6?"Ball reached the hole.":"Ball position: "+rec.golf+" of 6"));for(const id of ["short","medium","long"])add(id+" putt",()=>act("putt",id)).disabled=rec.golf===6;add("Reset course",()=>act("resetGolf"));if(rec.access.help)p.append(el("p","A longer putt moves the ball farther. Try any distance."));}
- if(recRoom==="fishing"){scene.append(el("p",rec.cast?"Line in the water.":"Line is out of the water."),el("p","Fictional fish collection: "+(rec.fish.join(", ")||"Empty")));add("Cast line",()=>act("cast")).disabled=rec.cast;add("Reel in",()=>act("reel")).disabled=!rec.cast;add("Bring line back without catching",()=>act("release")).disabled=!rec.cast;}
- if(recRoom==="music"){if(downtownReturn&&townWalk.invitation==="join"){scene.append(el("p","Morgan: We can make a melody together, or you can play on your own."));add("Add Morgan’s three notes",()=>{for(const id of ["C","E","G"])rec=recreation.transition(rec,{type:"note",id});render();focusTitle();});add("Play on my own",()=>{townWalk=downtown.transition(townWalk,{type:"invite",id:null});render();focusTitle();});}scene.append(el("p","Your melody: "+(rec.music.join(" · ")||"Empty")));for(const id of recreation.notes)add("Add note "+id,()=>act("note",id));const play=add("Play my melody",()=>playRecreationNotes(rec.music));play.dataset.explicitAudio="true";play.disabled=!rec.music.length;add("Stop melody",stopRecreationTone);add("Clear melody",()=>act("clearMusic"));}
- if(recRoom==="photo"){scene.append(el("p","Fictional scenery collection: "+(rec.photos.join(", ")||"Empty")));for(const id of recreation.views){if(rec.photos.includes(id)){const card=el("div",undefined,"memory-card");card.classList.add("photo-print");card.append(id==="Town square"||id==="Garden"?placeArt.draw(id==="Garden"?"garden":"street","recreation-art hobby-scene"):hobbyStage.stage(id==="Lakeside"?"lake":"gallery",[]),el("p",id));scene.append(card);}add(rec.photos.includes(id)?"Remove photo of "+id:"Take illustrated photo of "+id,()=>act(rec.photos.includes(id)?"removePhoto":"photo",id));}}
- if(recRoom==="wardrobe"){add("Customize my avatar",openAvatarEditor);scene.append(el("p","Accessory: "+rec.accessory));for(const id of personalWorld.outfits)add(id+" outfit",()=>{personal=personalWorld.transition(personal,{type:"outfit",id});syncAvatar(avatarKit.update(avatarProfile,"outfit",id));render();focusTitle();},personal.outfit===id);for(const id of ["none","hat","scarf","bag","headphones"])add("Accessory: "+id,()=>act("accessory",id),rec.accessory===id);}
- if(recRoom==="gallery"){for(const [i,tiles] of rec.art.entries()){const frame=el("div",undefined,"gallery-frame");frame.setAttribute("aria-label","Artwork "+(i+1));tiles.forEach(c=>frame.append(el("span",undefined,"paint-"+c)));scene.append(frame);add("Remove artwork "+(i+1),()=>act("removeArt",null,{index:i}));}if(!rec.art.length)scene.append(el("p","Save a painting from the creative studio to display it here."));}
- p.append(scene,board,...manualScanControls(board),button("Take a break",()=>{recPaused=true;render();focusTitle();}),button("Return to town",back),guidance("Fictional play only. No timer or required response."));
+function playRecreationNotes(notes) {
+  stopRecreationTone();
+  if (!notes.length) return;
+  const owner = toneGeneration;
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    toneContext = toneContext || new AC();
+    const run = () => {
+      if (owner !== toneGeneration || toneContext.state !== "running") return;
+      const f = { C: 261.63, D: 293.66, E: 329.63, G: 392, A: 440 };
+      notes.forEach((note, i) => {
+        const o = toneContext.createOscillator(),
+          g = toneContext.createGain(),
+          t = toneContext.currentTime + i * 0.24;
+        o.frequency.value = f[note];
+        g.gain.setValueAtTime(0.065, t);
+        g.gain.exponentialRampToValueAtTime(0.001, t + 0.2);
+        o.connect(g).connect(toneContext.destination);
+        toneNodes.push(o);
+        o.onended = () => {
+          o.disconnect();
+          g.disconnect();
+          toneNodes = toneNodes.filter(n => n !== o);
+        };
+        o.start(t);
+        o.stop(t + 0.21);
+      });
+    };
+    if (toneContext.state === "running") run();
+    else Promise.resolve(toneContext.resume()).then(run, () => {});
+  } catch {
+    announce("Music audio is unavailable. You can still arrange notes.");
+  }
 }
-const PLAY_ACCESS="practiceworld.play-access.v1";
+function openRecreation(id) {
+  if (!Object.hasOwn(recreationTitles, id)) return;
+  recRoom = id;
+  recPaused = false;
+  mode = "recreation";
+  render();
+  focusTitle();
+}
+function renderRecreation() {
+  const p = panel(recreationTitles[recRoom]),
+    back = () => {
+      recPaused = false;
+      if (recRoom === "transit") rec = recreation.transition(rec, { type: "leave" });
+      returnFromVenue();
+    },
+    act = (type, id, extra = {}) => {
+      rec = recreation.transition(rec, { type, id, ...extra });
+      if (type === "accessory") syncAvatar(avatarKit.update(avatarProfile, "accessory", id));
+      render();
+      focusTitle();
+      if (!reduceMotion && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        if (type === "putt")
+          screen.querySelector(".golf-ball")?.animate([{ transform: "scale(.75)" }, { transform: "scale(1)" }], { duration: 230 });
+        if (type === "advance") screen.querySelector(".recreation-art")?.animate([{ opacity: 0.7 }, { opacity: 1 }], { duration: 250 });
+      }
+    };
+  if (recPaused) {
+    p.append(
+      el("p", "Take as much time as you need."),
+      button(
+        "Resume recreation",
+        () => {
+          recPaused = false;
+          render();
+          focusTitle();
+        },
+        "primary"
+      ),
+      button("Return to town", back)
+    );
+    return;
+  }
+  const scene = el("section", undefined, "recreation-scene");
+  scene.append(recreationScene());
+  const board = el("div", undefined, "grid");
+  const add = (label, fn, pressed) => {
+    const b = button(label, fn, "primary");
+    b.dataset.scan = "true";
+    if (pressed !== undefined) b.setAttribute("aria-pressed", String(pressed));
+    board.append(b);
+    return b;
+  };
+  if (recRoom === "transit") {
+    scene.append(el("p", "Current stop: " + recreation.stops[rec.stop]), el("p", "Destination: " + (rec.destination || "Not selected")));
+    for (const id of recreation.stops) add("Choose " + id, () => act("destination", id), rec.destination === id).disabled = rec.riding;
+    add("Board bus", () => act("board")).disabled = rec.riding || !rec.destination || rec.destination === recreation.stops[rec.stop];
+    add("Next stop", () => act("advance")).disabled = !rec.riding;
+    add("Leave bus", () => act("leave"));
+    if (!rec.riding && rec.destination === recreation.stops[rec.stop]) {
+      const stop = recreation.stops[rec.stop];
+      add("Visit " + stop, () => {
+        rec = recreation.transition(rec, { type: "leave" });
+        if (X.current(exploration).id === "bus") {
+          exploration = X.move(exploration, "street");
+          spatial = null;
+          sceneSelection = null;
+        }
+        if (stop === "Garden") openPersonal("garden");
+        else if (stop === "Lakeside") openRecreation("fishing");
+        else if (stop === "Arts center") openPersonal("studio");
+        else back();
+      });
+    }
+    if (rec.access.help) p.append(el("p", "Choose a destination, board, then move one stop at a time."));
+  }
+  if (recRoom === "golf") {
+    const track = el("div", undefined, "golf-track");
+    for (let i = 0; i < 7; i++)
+      track.append(el("span", i === rec.golf ? "●" : i === 6 ? "⚑" : "·", i === rec.golf ? "golf-ball" : undefined));
+    scene.append(track, el("p", rec.golf === 6 ? "Ball reached the hole." : "Ball position: " + rec.golf + " of 6"));
+    for (const id of ["short", "medium", "long"]) add(id + " putt", () => act("putt", id)).disabled = rec.golf === 6;
+    add("Reset course", () => act("resetGolf"));
+    if (rec.access.help) p.append(el("p", "A longer putt moves the ball farther. Try any distance."));
+  }
+  if (recRoom === "fishing") {
+    scene.append(
+      el("p", rec.cast ? "Line in the water." : "Line is out of the water."),
+      el("p", "Fictional fish collection: " + (rec.fish.join(", ") || "Empty"))
+    );
+    add("Cast line", () => act("cast")).disabled = rec.cast;
+    add("Reel in", () => act("reel")).disabled = !rec.cast;
+    add("Bring line back without catching", () => act("release")).disabled = !rec.cast;
+  }
+  if (recRoom === "music") {
+    if (downtownReturn && townWalk.invitation === "join") {
+      scene.append(el("p", "Morgan: We can make a melody together, or you can play on your own."));
+      add("Add Morgan’s three notes", () => {
+        for (const id of ["C", "E", "G"]) rec = recreation.transition(rec, { type: "note", id });
+        render();
+        focusTitle();
+      });
+      add("Play on my own", () => {
+        townWalk = downtown.transition(townWalk, { type: "invite", id: null });
+        render();
+        focusTitle();
+      });
+    }
+    scene.append(el("p", "Your melody: " + (rec.music.join(" · ") || "Empty")));
+    for (const id of recreation.notes) add("Add note " + id, () => act("note", id));
+    const play = add("Play my melody", () => playRecreationNotes(rec.music));
+    play.dataset.explicitAudio = "true";
+    play.disabled = !rec.music.length;
+    add("Stop melody", stopRecreationTone);
+    add("Clear melody", () => act("clearMusic"));
+  }
+  if (recRoom === "photo") {
+    scene.append(el("p", "Fictional scenery collection: " + (rec.photos.join(", ") || "Empty")));
+    for (const id of recreation.views) {
+      if (rec.photos.includes(id)) {
+        const card = el("div", undefined, "memory-card");
+        card.classList.add("photo-print");
+        card.append(
+          id === "Town square" || id === "Garden"
+            ? placeArt.draw(id === "Garden" ? "garden" : "street", "recreation-art hobby-scene")
+            : hobbyStage.stage(id === "Lakeside" ? "lake" : "gallery", []),
+          el("p", id)
+        );
+        scene.append(card);
+      }
+      add(rec.photos.includes(id) ? "Remove photo of " + id : "Take illustrated photo of " + id, () =>
+        act(rec.photos.includes(id) ? "removePhoto" : "photo", id)
+      );
+    }
+  }
+  if (recRoom === "wardrobe") {
+    add("Customize my avatar", openAvatarEditor);
+    scene.append(el("p", "Accessory: " + rec.accessory));
+    for (const id of personalWorld.outfits)
+      add(
+        id + " outfit",
+        () => {
+          personal = personalWorld.transition(personal, { type: "outfit", id });
+          syncAvatar(avatarKit.update(avatarProfile, "outfit", id));
+          render();
+          focusTitle();
+        },
+        personal.outfit === id
+      );
+    for (const id of ["none", "hat", "scarf", "bag", "headphones"])
+      add("Accessory: " + id, () => act("accessory", id), rec.accessory === id);
+  }
+  if (recRoom === "gallery") {
+    for (const [i, tiles] of rec.art.entries()) {
+      const frame = el("div", undefined, "gallery-frame");
+      frame.setAttribute("aria-label", "Artwork " + (i + 1));
+      tiles.forEach(c => frame.append(el("span", undefined, "paint-" + c)));
+      scene.append(frame);
+      add("Remove artwork " + (i + 1), () => act("removeArt", null, { index: i }));
+    }
+    if (!rec.art.length) scene.append(el("p", "Save a painting from the creative studio to display it here."));
+  }
+  p.append(
+    scene,
+    board,
+    ...manualScanControls(board),
+    button("Take a break", () => {
+      recPaused = true;
+      render();
+      focusTitle();
+    }),
+    button("Return to town", back),
+    guidance("Fictional play only. No timer or required response.")
+  );
+}
+const PLAY_ACCESS = "practiceworld.play-access.v1";
 /** Motion, scenery, hints and plain boards from the last visit. Anything unreadable falls back to the start values. */
-function savedPlayAccess(start){
- let state={...recreation.start(),access:start};
- try{for(const [key,value] of Object.entries(JSON.parse(localStorage.getItem(PLAY_ACCESS)||"{}")))try{state=recreation.transition(state,{type:"access",key,value});}catch{/* an older or changed setting */}}catch{/* nothing saved */}
- return state.access;
+function savedPlayAccess(start) {
+  let state = { ...recreation.start(), access: start };
+  try {
+    for (const [key, value] of Object.entries(JSON.parse(localStorage.getItem(PLAY_ACCESS) || "{}")))
+      try {
+        state = recreation.transition(state, { type: "access", key, value });
+      } catch {
+        /* an older or changed setting */
+      }
+  } catch {
+    /* nothing saved */
+  }
+  return state.access;
 }
-function savePlayAccess(){try{localStorage.setItem(PLAY_ACCESS,JSON.stringify(rec.access));}catch{/* not saved */}}
-function applyPlayPreferences(){document.body.classList.toggle("simple-play",rec.access.density==="simple");document.body.classList.toggle("high-contrast-play",rec.access.contrast);document.body.classList.toggle("no-play-motion",!rec.access.motion);reduceMotion=!rec.access.motion||matchMedia("(prefers-reduced-motion: reduce)").matches;}
-function installPlayPreferences(){
- const nav=document.querySelector('nav[aria-label="Practice modes"]'),root=el("dialog",undefined,"shared-aac");root.id="play-preferences";root.setAttribute("aria-label","Play preferences");
- const toggle=button("Play preferences",()=>{if(root.open){root.close();}else{show();root.showModal();toggle.setAttribute("aria-expanded","true");root.querySelector("h2").focus();}});toggle.dataset.secondaryScan="true";toggle.setAttribute("aria-controls",root.id);toggle.setAttribute("aria-expanded","false");
- // A native dialog closes on Escape too, so centralize the shared cleanup here instead of duplicating it at every close path.
- root.addEventListener("close",()=>{toggle.setAttribute("aria-expanded","false");restoreDialogFocus(root,toggle);});
- nav.append(toggle);nav.after(root);
- function show(){
-  const h=el("h2","Play preferences");h.tabIndex=-1;const header=el("div",undefined,"audio-tools-header");header.append(h,dialogExit(root,"Close preferences"));
-  root.replaceChildren(header);
-  const reading=el("fieldset");
-  reading.append(el("legend","Reading and touch"));
-  for(const [key,label] of [["text-first","Fewer pictures"],["roomy","More space between words and lines"],["wide-controls","One column for activity choices"]]){
-    const row=el("label",label),box=el("input");
-    box.type="checkbox";
-    box.checked=document.body.classList.contains(key);
-    box.onchange=()=>practiceDisplay.setOption(key,box.checked);
-    row.prepend(box);
-    reading.append(row);
+function savePlayAccess() {
+  try {
+    localStorage.setItem(PLAY_ACCESS, JSON.stringify(rec.access));
+  } catch {
+    /* not saved */
   }
-  const display=el("fieldset");
-  display.append(el("legend","Visuals and play"));
-  root.append(reading,display);
-  for(const [key,label] of [["motion","Allow motion"],["help","Show recreation hints"],["contrast","Plain game boards"]]){const l=el("label",label),input=el("input");input.type="checkbox";input.checked=rec.access[key];input.addEventListener("change",()=>{rec=recreation.transition(rec,{type:"access",key,value:input.checked});savePlayAccess();applyPlayPreferences();if(mode!=="home"){render();}input.focus();});l.prepend(input);display.append(l);}
-  const b=button(rec.access.density==="simple"?"Show full scenery":"Simplify scenery",()=>{rec=recreation.transition(rec,{type:"access",key:"density",value:rec.access.density==="simple"?"full":"simple"});savePlayAccess();applyPlayPreferences();show();root.querySelector(".play-density-toggle").focus();});
-  b.classList.add("play-density-toggle");root.append(b);
-  const saves=el("fieldset");saves.append(el("legend","Saved things and offline"),button("Back up or move my data",()=>{root.close();openBackup();}),button("Use without internet",()=>{root.close();openOffline();}));
-  if(practiceInstallPrompt)saves.append(button("Install PracticeWorld as an app",async()=>{const prompt=practiceInstallPrompt;practiceInstallPrompt=null;prompt.prompt();await prompt.userChoice.catch(()=>{});show();}));
-  saves.append(el("p","After your first visit, PracticeWorld also opens without internet.","vs-note"));root.append(saves);
-  const looks=el("fieldset");looks.append(el("legend","Look and feel"));
-  const themeLabel=el("label","Theme","vs-field"),themeBox=el("select");themeBox.id="practice-theme";
-  for(const [key,name] of practiceDisplay.themes){const o=el("option",name);o.value=key;themeBox.append(o);}
-  themeBox.value=practiceDisplay.get().theme;themeBox.addEventListener("change",()=>practiceDisplay.setTheme(themeBox.value));themeLabel.append(themeBox);looks.append(themeLabel);
-  for(const [key,label] of practiceDisplay.toggles){const row=el("label",label),box=el("input");box.type="checkbox";box.checked=practiceDisplay.get().on.includes(key);box.onchange=()=>practiceDisplay.setOption(key,box.checked);row.prepend(box);looks.append(row);}
-  root.append(looks);
-  // Settings added by individual features (Gus, sounds, celebrations, sky…).
-  const extras=practiceSettings.list();
-  if(extras.length){
-   // Features can name a group; everything else goes under Fun and extras.
-   const groups=new Map();
-   const groupFor=name=>{if(!groups.has(name)){const set=el("fieldset",undefined,name?"setting-group":"fun-extras");set.append(el("legend",name||"Fun and extras"));groups.set(name,set);}return groups.get(name);};
-   for(const item of extras.filter(x=>!(x.lockable&&practiceDisplay.isLocked()))){
-    const fun=groupFor(item.group||"");
-    if(item.type==="toggle"){const row=el("label",item.label),box=el("input");box.type="checkbox";box.id="setting-"+item.id;box.checked=!!item.get();box.onchange=()=>item.set(box.checked);row.prepend(box);fun.append(row);}
-    else if(item.type==="select"){const row=el("label",item.label,"vs-field"),box=el("select");box.id="setting-"+item.id;for(const [v,l] of item.options){const o=el("option",l);o.value=v;box.append(o);}box.value=item.get();box.onchange=()=>item.set(box.value);row.append(box);fun.append(row);}
-    else if(item.type==="action"){const b=button(item.label,()=>{root.close();item.run();});b.dataset.setting=item.id;fun.append(b);}
-   }
-   for(const name of [...groups.keys()].sort((a,b)=>!a-!b))root.append(groups.get(name));
+}
+function applyPlayPreferences() {
+  document.body.classList.toggle("simple-play", rec.access.density === "simple");
+  document.body.classList.toggle("high-contrast-play", rec.access.contrast);
+  document.body.classList.toggle("no-play-motion", !rec.access.motion);
+  reduceMotion = !rec.access.motion || matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+function installPlayPreferences() {
+  const nav = document.querySelector('nav[aria-label="Practice modes"]'),
+    root = el("dialog", undefined, "shared-aac");
+  root.id = "play-preferences";
+  root.setAttribute("aria-label", "Play preferences");
+  const toggle = button("Play preferences", () => {
+    if (root.open) {
+      root.close();
+    } else {
+      show();
+      root.showModal();
+      toggle.setAttribute("aria-expanded", "true");
+      root.querySelector("h2").focus();
+    }
+  });
+  toggle.dataset.secondaryScan = "true";
+  toggle.setAttribute("aria-controls", root.id);
+  toggle.setAttribute("aria-expanded", "false");
+  // A native dialog closes on Escape too, so centralize the shared cleanup here instead of duplicating it at every close path.
+  root.addEventListener("close", () => {
+    toggle.setAttribute("aria-expanded", "false");
+    restoreDialogFocus(root, toggle);
+  });
+  nav.append(toggle);
+  nav.after(root);
+  function show() {
+    const h = el("h2", "Play preferences");
+    h.tabIndex = -1;
+    const header = el("div", undefined, "audio-tools-header");
+    header.append(h, dialogExit(root, "Close preferences"));
+    root.replaceChildren(header);
+    const reading = el("fieldset");
+    reading.append(el("legend", "Reading and touch"));
+    for (const [key, label] of [
+      ["text-first", "Fewer pictures"],
+      ["roomy", "More space between words and lines"],
+      ["wide-controls", "One column for activity choices"]
+    ]) {
+      const row = el("label", label),
+        box = el("input");
+      box.type = "checkbox";
+      box.checked = document.body.classList.contains(key);
+      box.onchange = () => practiceDisplay.setOption(key, box.checked);
+      row.prepend(box);
+      reading.append(row);
+    }
+    const display = el("fieldset");
+    display.append(el("legend", "Visuals and play"));
+    root.append(reading, display);
+    for (const [key, label] of [
+      ["motion", "Allow motion"],
+      ["help", "Show recreation hints"],
+      ["contrast", "Plain game boards"]
+    ]) {
+      const l = el("label", label),
+        input = el("input");
+      input.type = "checkbox";
+      input.checked = rec.access[key];
+      input.addEventListener("change", () => {
+        rec = recreation.transition(rec, { type: "access", key, value: input.checked });
+        savePlayAccess();
+        applyPlayPreferences();
+        if (mode !== "home") {
+          render();
+        }
+        input.focus();
+      });
+      l.prepend(input);
+      display.append(l);
+    }
+    const b = button(rec.access.density === "simple" ? "Show full scenery" : "Simplify scenery", () => {
+      rec = recreation.transition(rec, { type: "access", key: "density", value: rec.access.density === "simple" ? "full" : "simple" });
+      savePlayAccess();
+      applyPlayPreferences();
+      show();
+      root.querySelector(".play-density-toggle").focus();
+    });
+    b.classList.add("play-density-toggle");
+    root.append(b);
+    const saves = el("fieldset");
+    saves.append(
+      el("legend", "Saved things and offline"),
+      button("Back up or move my data", () => {
+        root.close();
+        openBackup();
+      }),
+      button("Use without internet", () => {
+        root.close();
+        openOffline();
+      })
+    );
+    if (practiceInstallPrompt)
+      saves.append(
+        button("Install PracticeWorld as an app", async () => {
+          const prompt = practiceInstallPrompt;
+          practiceInstallPrompt = null;
+          prompt.prompt();
+          await prompt.userChoice.catch(() => {});
+          show();
+        })
+      );
+    saves.append(el("p", "After your first visit, PracticeWorld also opens without internet.", "vs-note"));
+    root.append(saves);
+    const looks = el("fieldset");
+    looks.append(el("legend", "Look and feel"));
+    const themeLabel = el("label", "Theme", "vs-field"),
+      themeBox = el("select");
+    themeBox.id = "practice-theme";
+    for (const [key, name] of practiceDisplay.themes) {
+      const o = el("option", name);
+      o.value = key;
+      themeBox.append(o);
+    }
+    themeBox.value = practiceDisplay.get().theme;
+    themeBox.addEventListener("change", () => practiceDisplay.setTheme(themeBox.value));
+    themeLabel.append(themeBox);
+    looks.append(themeLabel);
+    for (const [key, label] of practiceDisplay.toggles) {
+      const row = el("label", label),
+        box = el("input");
+      box.type = "checkbox";
+      box.checked = practiceDisplay.get().on.includes(key);
+      box.onchange = () => practiceDisplay.setOption(key, box.checked);
+      row.prepend(box);
+      looks.append(row);
+    }
+    root.append(looks);
+    // Settings added by individual features (Gus, sounds, celebrations, sky…).
+    const extras = practiceSettings.list();
+    if (extras.length) {
+      // Features can name a group; everything else goes under Fun and extras.
+      const groups = new Map();
+      const groupFor = name => {
+        if (!groups.has(name)) {
+          const set = el("fieldset", undefined, name ? "setting-group" : "fun-extras");
+          set.append(el("legend", name || "Fun and extras"));
+          groups.set(name, set);
+        }
+        return groups.get(name);
+      };
+      for (const item of extras.filter(x => !(x.lockable && practiceDisplay.isLocked()))) {
+        const fun = groupFor(item.group || "");
+        if (item.type === "toggle") {
+          const row = el("label", item.label),
+            box = el("input");
+          box.type = "checkbox";
+          box.id = "setting-" + item.id;
+          box.checked = !!item.get();
+          box.onchange = () => item.set(box.checked);
+          row.prepend(box);
+          fun.append(row);
+        } else if (item.type === "select") {
+          const row = el("label", item.label, "vs-field"),
+            box = el("select");
+          box.id = "setting-" + item.id;
+          for (const [v, l] of item.options) {
+            const o = el("option", l);
+            o.value = v;
+            box.append(o);
+          }
+          box.value = item.get();
+          box.onchange = () => item.set(box.value);
+          row.append(box);
+          fun.append(row);
+        } else if (item.type === "action") {
+          const b = button(item.label, () => {
+            root.close();
+            item.run();
+          });
+          b.dataset.setting = item.id;
+          fun.append(b);
+        }
+      }
+      for (const name of [...groups.keys()].sort((a, b) => !a - !b)) root.append(groups.get(name));
+    }
+    const setup = el("fieldset", undefined, "setup-lock");
+    setup.append(el("legend", "Supporter setup"));
+    const lockNote = el("p", undefined, "vs-note");
+    lockNote.setAttribute("role", "status");
+    if (practiceDisplay.isLocked()) {
+      lockNote.textContent = "Setup is locked. Changing My day and other setup tools are hidden.";
+      const unlock = button("Hold to unlock setup", () => {}, "setup-unlock");
+      let timer = null;
+      const startHold = () => {
+        if (timer) return;
+        unlock.classList.add("is-holding");
+        lockNote.textContent = "Keep holding…";
+        timer = setTimeout(() => {
+          timer = null;
+          practiceDisplay.setLocked(false);
+          show();
+          root.querySelector("h2")?.focus();
+          announce("Setup unlocked.");
+        }, 3000);
+      };
+      const stopHold = () => {
+        if (!timer) return;
+        clearTimeout(timer);
+        timer = null;
+        unlock.classList.remove("is-holding");
+        lockNote.textContent = "Hold the button for 3 seconds to unlock.";
+      };
+      unlock.addEventListener("pointerdown", startHold);
+      unlock.addEventListener("pointerup", stopHold);
+      unlock.addEventListener("pointerleave", stopHold);
+      unlock.addEventListener("keydown", e => {
+        if ((e.key === " " || e.key === "Enter") && !e.repeat) {
+          e.preventDefault();
+          startHold();
+        }
+      });
+      unlock.addEventListener("keyup", e => {
+        if (e.key === " " || e.key === "Enter") stopHold();
+      });
+      setup.append(unlock, lockNote);
+    } else {
+      lockNote.textContent =
+        "A supporter can lock setup so My day and other settings aren’t changed by accident. Unlock by holding a button for 3 seconds.";
+      setup.append(
+        button("Lock setup", () => {
+          practiceDisplay.setLocked(true);
+          show();
+          root.querySelector(".setup-lock button")?.focus();
+        }),
+        lockNote
+      );
+    }
+    root.append(setup);
   }
-  const setup=el("fieldset",undefined,"setup-lock");setup.append(el("legend","Supporter setup"));
-  const lockNote=el("p",undefined,"vs-note");lockNote.setAttribute("role","status");
-  if(practiceDisplay.isLocked()){
-   lockNote.textContent="Setup is locked. Changing My day and other setup tools are hidden.";
-   const unlock=button("Hold to unlock setup",()=>{},"setup-unlock");let timer=null;
-   const startHold=()=>{if(timer)return;unlock.classList.add("is-holding");lockNote.textContent="Keep holding…";timer=setTimeout(()=>{timer=null;practiceDisplay.setLocked(false);show();root.querySelector("h2")?.focus();announce("Setup unlocked.");},3000);};
-   const stopHold=()=>{if(!timer)return;clearTimeout(timer);timer=null;unlock.classList.remove("is-holding");lockNote.textContent="Hold the button for 3 seconds to unlock.";};
-   unlock.addEventListener("pointerdown",startHold);unlock.addEventListener("pointerup",stopHold);unlock.addEventListener("pointerleave",stopHold);
-   unlock.addEventListener("keydown",e=>{if((e.key===" "||e.key==="Enter")&&!e.repeat){e.preventDefault();startHold();}});unlock.addEventListener("keyup",e=>{if(e.key===" "||e.key==="Enter")stopHold();});
-   setup.append(unlock,lockNote);
-  }else{
-   lockNote.textContent="A supporter can lock setup so My day and other settings aren’t changed by accident. Unlock by holding a button for 3 seconds.";
-   setup.append(button("Lock setup",()=>{practiceDisplay.setLocked(true);show();root.querySelector(".setup-lock button")?.focus();}),lockNote);
-  }
-  root.append(setup);
- }
 }
 
 /** A voluntary visual break. Leave the underlying activity and drafts intact. */
-function openQuietSpace(){
+function openQuietSpace() {
   stopSpeech();
   stopRecreationTone();
   globalThis.soundFx?.stopAmbient();
-  const room=dayWorkspace.open("Quiet space");
+  const room = dayWorkspace.open("Quiet space");
   room.classList.add("quiet-space");
-  const art=worldSticker("calm");
-  const message=el("p","Take your time. Come back when you are ready.");
-  const talk=button("Use the talk board",()=>openTalkBoard());
-  const plain=button("Hide picture",()=>{
+  const art = worldSticker("calm");
+  const message = el("p", "Take your time. Come back when you are ready.");
+  const talk = button("Use the talk board", () => openTalkBoard());
+  const plain = button("Hide picture", () => {
     art.toggleAttribute("hidden");
-    plain.textContent=art.hasAttribute("hidden")?"Show picture":"Hide picture";
+    plain.textContent = art.hasAttribute("hidden") ? "Show picture" : "Hide picture";
   });
-  const leave=button("Return to activity",()=>room.close(),"primary");
-  room.append(art,message,leave,talk,plain);
+  const leave = button("Return to activity", () => room.close(), "primary");
+  room.append(art, message, leave, talk, plain);
   // The room is ready right away. Calm things to look at arrive a moment later (ui-quiet-space.js).
-  practiceLoader.loadGroup("quiet").then(()=>{ if(room.open){ art.remove(); plain.remove(); fillQuietSpace(room,leave); } }).catch(()=>{});
+  practiceLoader
+    .loadGroup("quiet")
+    .then(() => {
+      if (room.open) {
+        art.remove();
+        plain.remove();
+        fillQuietSpace(room, leave);
+      }
+    })
+    .catch(() => {});
 }

@@ -29,7 +29,8 @@
    */
   function available(session) {
     return session?.stage === "done" && Object.hasOwn(rooms, session.id) && Array.isArray(session.chosen) && session.chosen.length
-      ? rooms[session.id] : null;
+      ? rooms[session.id]
+      : null;
   }
 
   /**
@@ -75,7 +76,9 @@
     if (!room || session.paused || !action || typeof action.type !== "string") return unchanged;
     const state = session.followup;
     const result = (next, cue = null) => ({
-      session: { ...session, followup: next }, accepted: true, cue
+      session: { ...session, followup: next },
+      accepted: true,
+      cue
     });
     if (action.type === "open") return result(state ? { ...state, open: true } : start(session));
     if (!state?.open) return unchanged;
@@ -84,7 +87,10 @@
     const item = items(state).find(item => item.id === (action.type === "pick" ? action.id : state.held));
     if (action.type === "pick") {
       if (!item || item.station >= 2 || state.held) return unchanged;
-      return result({ ...state, held: item.id, notice: "Carrying " + item.label + ". Choose " + room.stations[item.station + 1] + "." }, "pick");
+      return result(
+        { ...state, held: item.id, notice: "Carrying " + item.label + ". Choose " + room.stations[item.station + 1] + "." },
+        "pick"
+      );
     }
     if (!item || !state.held) return unchanged;
     if (action.type === "return") {
@@ -92,12 +98,23 @@
     }
     if (action.type === "place") {
       if (item.station >= 2 || action.station !== item.station + 1) return unchanged;
-      const next = state.items.map(entry => entry.id === item.id ? { ...entry, station: action.station } : entry);
-      return result({
-        ...state, items: next, held: null,
-        notice: item.label + " is at " + room.stations[action.station] + ". " +
-          (next.every(entry => entry.station === 2) ? "All chosen items are put away. You can stay or leave." : "Choose another item or stop whenever you want.")
-      }, "place");
+      const next = state.items.map(entry => (entry.id === item.id ? { ...entry, station: action.station } : entry));
+      return result(
+        {
+          ...state,
+          items: next,
+          held: null,
+          notice:
+            item.label +
+            " is at " +
+            room.stations[action.station] +
+            ". " +
+            (next.every(entry => entry.station === 2)
+              ? "All chosen items are put away. You can stay or leave."
+              : "Choose another item or stop whenever you want.")
+        },
+        "place"
+      );
     }
     return unchanged;
   }
@@ -110,10 +127,22 @@
     const room = rooms[state.id];
     const all = items(state);
     const held = all.find(item => item.id === state.held);
-    const locations = room.stations.map((station, index) =>
-      station + ": " + (all.filter(item => item.station === index && item.id !== state.held).map(item => item.label).join(", ") || "empty")
+    const locations = room.stations.map(
+      (station, index) =>
+        station +
+        ": " +
+        (all
+          .filter(item => item.station === index && item.id !== state.held)
+          .map(item => item.label)
+          .join(", ") || "empty")
     );
-    return locations.join(". ") + ". " + (held ? "Carrying " + held.label + ". Next: " + room.stations[held.station + 1] + "." : "Hands empty. You can choose an item or stop.");
+    return (
+      locations.join(". ") +
+      ". " +
+      (held
+        ? "Carrying " + held.label + ". Next: " + room.stations[held.station + 1] + "."
+        : "Hands empty. You can choose an item or stop.")
+    );
   }
 
   /**
@@ -122,9 +151,7 @@
    */
   function vocabulary(session) {
     const room = available(session);
-    return room && session.followup?.open
-      ? [...room.stations.map(label => [label, "📍"]), ...room.verbs.map(label => [label, "✋"])]
-      : [];
+    return room && session.followup?.open ? [...room.stations.map(label => [label, "📍"]), ...room.verbs.map(label => [label, "✋"])] : [];
   }
 
   /**

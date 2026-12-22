@@ -12,6 +12,9 @@ module.exports = [
   ["access", "High contrast and switch scanning are built in. Here the highlight moves row by row."],
   ["academy", "Staff have their own academy: courses, shift practice, a note coach and a practice record."],
   ["states", "Staff rules cover all 50 states and Washington, DC, with links to the official sources."],
-  ["language", "Staff text also comes in Spanish, Portuguese and Haitian Creole. The app says these still need a review by fluent speakers."],
+  [
+    "language",
+    "Staff text also comes in Spanish, Portuguese and Haitian Creole. The app says these still need a review by fluent speakers."
+  ],
   ["end", "It is free, needs no account and opens without internet after the first visit. Try it at practiceworld.onrender.com."]
 ];

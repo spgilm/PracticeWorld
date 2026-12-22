@@ -1,336 +1,596 @@
 /** My tools page: picture-first self-advocacy tools merged from AccessFlow. Messages are shown large and
  * read aloud on request; nothing is sent. About me, goals and wheel choices are saved in this browser only. */
 "use strict";
-const myToolsPage=(()=>{
-  const kit=globalThis.myToolsKit;
-  const KEY="practiceworld.mytools.v1";
-  const NO_STORAGE="Browser storage is unavailable here. Changes last until you close this page.";
-  let saved=null, storageNote="", tool=null, picks={}, timer=null, ticking=null, spinning=null, wheelResult=null, editingWheel=false;
-  const say=text=>text && globalThis.practiceAudio?.readText(text);
-  const symbolUrl=name=>name?globalThis.symbolKit.url(name):null;
+const myToolsPage = (() => {
+  const kit = globalThis.myToolsKit;
+  const KEY = "practiceworld.mytools.v1";
+  const NO_STORAGE = "Browser storage is unavailable here. Changes last until you close this page.";
+  let saved = null,
+    storageNote = "",
+    tool = null,
+    picks = {},
+    timer = null,
+    ticking = null,
+    spinning = null,
+    wheelResult = null,
+    editingWheel = false;
+  const say = text => text && globalThis.practiceAudio?.readText(text);
+  const symbolUrl = name => (name ? globalThis.symbolKit.url(name) : null);
 
   function data() {
-    if(!saved) {
-      try { saved=kit.restoreTools(localStorage.getItem(KEY)); }
-      catch { saved=kit.restoreTools(null); storageNote=NO_STORAGE; }
+    if (!saved) {
+      try {
+        saved = kit.restoreTools(localStorage.getItem(KEY));
+      } catch {
+        saved = kit.restoreTools(null);
+        storageNote = NO_STORAGE;
+      }
     }
     return saved;
   }
   function persist() {
-    try { localStorage.setItem(KEY,kit.saveTools(saved.about,saved.goals,saved.wheel)); storageNote=""; return true; }
-    catch { storageNote=NO_STORAGE; return false; }
+    try {
+      localStorage.setItem(KEY, kit.saveTools(saved.about, saved.goals, saved.wheel));
+      storageNote = "";
+      return true;
+    } catch {
+      storageNote = NO_STORAGE;
+      return false;
+    }
   }
 
   /** Picture plus words. The picture is decorative; the emoji appears if the symbol cannot load. */
-  function pic(emoji,symbol) {
-    const span=el("span",undefined,"vs-pic");
-    span.setAttribute("aria-hidden","true");
-    if(symbol) {
-      const img=el("img"); img.alt=""; img.decoding="async";
-      img.addEventListener("error",()=>{ span.classList.remove("has-symbol"); span.textContent=emoji||""; },{once:true});
-      img.src=symbolUrl(symbol); span.classList.add("has-symbol"); span.append(img);
-    } else if(emoji) span.textContent=emoji;
+  function pic(emoji, symbol) {
+    const span = el("span", undefined, "vs-pic");
+    span.setAttribute("aria-hidden", "true");
+    if (symbol) {
+      const img = el("img");
+      img.alt = "";
+      img.decoding = "async";
+      img.addEventListener(
+        "error",
+        () => {
+          span.classList.remove("has-symbol");
+          span.textContent = emoji || "";
+        },
+        { once: true }
+      );
+      img.src = symbolUrl(symbol);
+      span.classList.add("has-symbol");
+      span.append(img);
+    } else if (emoji) span.textContent = emoji;
     return span;
   }
   /** A labelled group of single-choice buttons. Pressing the selected one again clears it. */
-  function choices(title,list,key,after,withPictures=false) {
-    const box=el("div",undefined,"mt-group");
-    const heading=el("h4",title);
-    const grid=el("div",undefined,"mt-choices"+(withPictures?" has-pictures":""));
-    grid.setAttribute("role","group");
-    grid.setAttribute("aria-label",title);
-    for(const [id,label,emoji,symbol] of list) {
-      const b=button(label,()=>{
-        picks[key]=picks[key]===id?null:id;
-        after();
-        focusChoice(key,id);
-      },"mt-choice");
-      if(withPictures) b.replaceChildren(pic(emoji,symbol),el("span",label));
-      b.dataset.choice=key+":"+id;
-      b.setAttribute("aria-pressed",String(picks[key]===id));
+  function choices(title, list, key, after, withPictures = false) {
+    const box = el("div", undefined, "mt-group");
+    const heading = el("h4", title);
+    const grid = el("div", undefined, "mt-choices" + (withPictures ? " has-pictures" : ""));
+    grid.setAttribute("role", "group");
+    grid.setAttribute("aria-label", title);
+    for (const [id, label, emoji, symbol] of list) {
+      const b = button(
+        label,
+        () => {
+          picks[key] = picks[key] === id ? null : id;
+          after();
+          focusChoice(key, id);
+        },
+        "mt-choice"
+      );
+      if (withPictures) b.replaceChildren(pic(emoji, symbol), el("span", label));
+      b.dataset.choice = key + ":" + id;
+      b.setAttribute("aria-pressed", String(picks[key] === id));
       grid.append(b);
     }
-    box.append(heading,grid);
+    box.append(heading, grid);
     return box;
   }
-  const focusChoice=(key,id)=>document.querySelector('[data-choice="'+key+":"+id+'"]')?.focus();
+  const focusChoice = (key, id) => document.querySelector('[data-choice="' + key + ":" + id + '"]')?.focus();
   /** The large message a person can show to someone or have read aloud. */
-  function message(text,placeholder) {
-    const box=el("div",undefined,"mt-message-box");
-    const line=el("p",text||placeholder,"vs-help-message mt-message"+(text?"":" is-empty"));
-    line.setAttribute("role","status");
+  function message(text, placeholder) {
+    const box = el("div", undefined, "mt-message-box");
+    const line = el("p", text || placeholder, "vs-help-message mt-message" + (text ? "" : " is-empty"));
+    line.setAttribute("role", "status");
     box.append(line);
-    if(text) box.append(button("Read aloud",()=>say(text)));
+    if (text) box.append(button("Read aloud", () => say(text)));
     return box;
   }
 
   function open(id) {
     stopTimer();
-    tool=id||null; picks={}; timer=null; wheelResult=null; editingWheel=false;
-    mode="my-tools";
+    tool = id || null;
+    picks = {};
+    timer = null;
+    wheelResult = null;
+    editingWheel = false;
+    mode = "my-tools";
     render();
-    if(tool) document.querySelector(".mt-panel h3")?.focus();
+    if (tool) document.querySelector(".mt-panel h3")?.focus();
     else focusTitle();
   }
-  function stopTimer() { if(ticking) clearInterval(ticking); ticking=null; if(spinning) clearInterval(spinning); spinning=null; }
+  function stopTimer() {
+    if (ticking) clearInterval(ticking);
+    ticking = null;
+    if (spinning) clearInterval(spinning);
+    spinning = null;
+  }
 
   function renderPage() {
     data();
-    const p=panel("My tools");
-    p.classList.add("vs-page","mt-page");
-    if(storageNote) p.append(el("p",storageNote,"vs-warning"));
-    const grid=el("div",undefined,"mt-tools");
-    grid.setAttribute("role","group");
-    grid.setAttribute("aria-label","Choose a tool");
-    for(const [id,label,emoji,symbol] of kit.tools) {
-      const b=button(label,()=>{ open(id); },"mt-tool");
-      b.replaceChildren(pic(emoji,symbol),el("span",label));
-      b.dataset.tool=id;
-      b.setAttribute("aria-pressed",String(tool===id));
+    const p = panel("My tools");
+    p.classList.add("vs-page", "mt-page");
+    if (storageNote) p.append(el("p", storageNote, "vs-warning"));
+    const grid = el("div", undefined, "mt-tools");
+    grid.setAttribute("role", "group");
+    grid.setAttribute("aria-label", "Choose a tool");
+    for (const [id, label, emoji, symbol] of kit.tools) {
+      const b = button(
+        label,
+        () => {
+          open(id);
+        },
+        "mt-tool"
+      );
+      b.replaceChildren(pic(emoji, symbol), el("span", label));
+      b.dataset.tool = id;
+      b.setAttribute("aria-pressed", String(tool === id));
       grid.append(b);
     }
-    p.append(el("p","Choose a tool. Messages show here in big letters and can be read aloud. Nothing is sent.","vs-note"),grid);
-    if(tool) p.append(toolPanel());
-    p.append(button("Back to My day",()=>dayWorkspace.openMyDay(),"vs-open"),button("Back up or move my data",()=>openBackup(),"vs-open mt-backup"));
-    p.querySelector(".mt-backup").dataset.setup="true";
+    p.append(el("p", "Choose a tool. Messages show here in big letters and can be read aloud. Nothing is sent.", "vs-note"), grid);
+    if (tool) p.append(toolPanel());
+    p.append(
+      button("Back to My day", () => dayWorkspace.openMyDay(), "vs-open"),
+      button("Back up or move my data", () => openBackup(), "vs-open mt-backup")
+    );
+    p.querySelector(".mt-backup").dataset.setup = "true";
   }
 
   function toolPanel() {
-    const [id,label]=kit.tools.find(([key])=>key===tool);
-    const section=el("section",undefined,"mt-panel");
-    section.dataset.panel=id;
-    const heading=el("h3",label);
-    heading.tabIndex=-1;
-    section.append(heading,...({yesno,hurt,feel,stuck,change,break:breakPlan,wheel,checkin,about,goals}[id])());
+    const [id, label] = kit.tools.find(([key]) => key === tool);
+    const section = el("section", undefined, "mt-panel");
+    section.dataset.panel = id;
+    const heading = el("h3", label);
+    heading.tabIndex = -1;
+    section.append(heading, ...{ yesno, hurt, feel, stuck, change, break: breakPlan, wheel, checkin, about, goals }[id]());
     return section;
   }
   /** Redraw only the open tool so focus and scroll stay put. */
   function redraw() {
-    const old=document.querySelector(".mt-panel");
-    if(old) old.replaceWith(toolPanel());
+    const old = document.querySelector(".mt-panel");
+    if (old) old.replaceWith(toolPanel());
   }
 
   function yesno() {
-    const answer=()=>kit.answers.find(([id])=>id===picks.answer);
-    const text=answer()?answer()[1]+".":"";
-    return [choices("My answer",kit.answers,"answer",()=>{ redraw(); if(answer()) say(answer()[1]+"."); },true),message(text,"Choose an answer.")];
+    const answer = () => kit.answers.find(([id]) => id === picks.answer);
+    const text = answer() ? answer()[1] + "." : "";
+    return [
+      choices(
+        "My answer",
+        kit.answers,
+        "answer",
+        () => {
+          redraw();
+          if (answer()) say(answer()[1] + ".");
+        },
+        true
+      ),
+      message(text, "Choose an answer.")
+    ];
   }
   function hurt() {
-    const {text,emergency}=kit.painMessage(picks.part,picks.sensation,picks.level);
-    const nodes=[choices("Where?",kit.body,"part",redraw,true),choices("How does it feel?",kit.sensations,"sensation",redraw),
-      choices("How much?",kit.painLevels,"level",redraw),message(text,"Choose where it hurts.")];
-    if(emergency) {
-      const urgent=el("div",undefined,"mt-emergency");
-      urgent.setAttribute("role","alert");
-      urgent.append(el("strong","Show this to someone now."),el("p","If no one can help, call 911."));
+    const { text, emergency } = kit.painMessage(picks.part, picks.sensation, picks.level);
+    const nodes = [
+      choices("Where?", kit.body, "part", redraw, true),
+      choices("How does it feel?", kit.sensations, "sensation", redraw),
+      choices("How much?", kit.painLevels, "level", redraw),
+      message(text, "Choose where it hurts.")
+    ];
+    if (emergency) {
+      const urgent = el("div", undefined, "mt-emergency");
+      urgent.setAttribute("role", "alert");
+      urgent.append(el("strong", "Show this to someone now."), el("p", "If no one can help, call 911."));
       nodes.push(urgent);
     }
-    nodes.push(el("p","This tells someone how you feel. It is not a diagnosis.","vs-note"));
+    nodes.push(el("p", "This tells someone how you feel. It is not a diagnosis.", "vs-note"));
     return nodes;
   }
   function feel() {
-    const {text,calm}=kit.feelingMessage(picks.feeling,picks.strength);
-    const nodes=[choices("Feeling",kit.feelings,"feeling",redraw,true),choices("How strong?",kit.intensity,"strength",redraw),message(text,"Choose a feeling.")];
-    if(calm) {
-      const next=el("div",undefined,"vs-actions");
-      next.append(button("Calm",()=>openQuietSpace()),button("Break plan",()=>open("break")));
+    const { text, calm } = kit.feelingMessage(picks.feeling, picks.strength);
+    const nodes = [
+      choices("Feeling", kit.feelings, "feeling", redraw, true),
+      choices("How strong?", kit.intensity, "strength", redraw),
+      message(text, "Choose a feeling.")
+    ];
+    if (calm) {
+      const next = el("div", undefined, "vs-actions");
+      next.append(
+        button("Calm", () => openQuietSpace()),
+        button("Break plan", () => open("break"))
+      );
       nodes.push(next);
     }
     return nodes;
   }
   function stuck() {
-    const text=picks.reason||picks.help?kit.stuckMessage(picks.reason,picks.help):"";
-    const after=el("div",undefined,"vs-actions");
-    after.append(button("Break plan",()=>open("break")),button("I need help",()=>dayWorkspace.showHelp()));
-    return [choices("I'm stuck because",kit.stuckReasons,"reason",redraw),choices("What might help",kit.stuckHelps,"help",redraw),
-      message(text,"Choose what is hard."),after];
+    const text = picks.reason || picks.help ? kit.stuckMessage(picks.reason, picks.help) : "";
+    const after = el("div", undefined, "vs-actions");
+    after.append(
+      button("Break plan", () => open("break")),
+      button("I need help", () => dayWorkspace.showHelp())
+    );
+    return [
+      choices("I'm stuck because", kit.stuckReasons, "reason", redraw),
+      choices("What might help", kit.stuckHelps, "help", redraw),
+      message(text, "Choose what is hard."),
+      after
+    ];
   }
   function change() {
-    const now=dayWorkspace.now();
-    const text=picks.change?kit.changeMessage(picks.change,now?.label):"";
-    return [el("p",now?"Now: "+now.label:"Nothing is planned right now.","mt-now"),choices("I would like to",kit.changes,"change",redraw),
-      message(text,"Choose what you would like to change."),
-      el("p","This asks your support person. Your schedule only changes when you and your team change it.","vs-note"),
-      button("Open My day",()=>dayWorkspace.openMyDay())];
+    const now = dayWorkspace.now();
+    const text = picks.change ? kit.changeMessage(picks.change, now?.label) : "";
+    return [
+      el("p", now ? "Now: " + now.label : "Nothing is planned right now.", "mt-now"),
+      choices("I would like to", kit.changes, "change", redraw),
+      message(text, "Choose what you would like to change."),
+      el("p", "This asks your support person. Your schedule only changes when you and your team change it.", "vs-note"),
+      button("Open My day", () => dayWorkspace.openMyDay())
+    ];
   }
 
   function breakPlan() {
-    if(timer) return breakRunning();
-    const minutes=picks.minutes;
-    const start=button("Start my break",()=>{
-      timer={plan:picks.activity,...kit.startBreak(Number(picks.minutes),Date.now())};
-      redraw();
-      document.querySelector(".mt-timer")?.focus();
-      tick();
-      ticking=setInterval(tick,1000);
-    },"vs-primary");
-    start.disabled=!minutes;
-    return [choices("What helps me",kit.breakChoices,"activity",redraw,true),
-      choices("How long?",kit.breakMinutes.map(n=>[String(n),n+" minutes"]),"minutes",redraw),start,
-      el("p","The timer is a guide. You can add time or end your break whenever you want.","vs-note")];
+    if (timer) return breakRunning();
+    const minutes = picks.minutes;
+    const start = button(
+      "Start my break",
+      () => {
+        timer = { plan: picks.activity, ...kit.startBreak(Number(picks.minutes), Date.now()) };
+        redraw();
+        document.querySelector(".mt-timer")?.focus();
+        tick();
+        ticking = setInterval(tick, 1000);
+      },
+      "vs-primary"
+    );
+    start.disabled = !minutes;
+    return [
+      choices("What helps me", kit.breakChoices, "activity", redraw, true),
+      choices(
+        "How long?",
+        kit.breakMinutes.map(n => [String(n), n + " minutes"]),
+        "minutes",
+        redraw
+      ),
+      start,
+      el("p", "The timer is a guide. You can add time or end your break whenever you want.", "vs-note")
+    ];
   }
   function breakRunning() {
-    const left=kit.remaining(timer,Date.now());
-    const activity=kit.breakChoices.find(([id])=>id===timer.plan);
-    const clock=el("p",kit.clock(left),"mt-timer");
-    clock.tabIndex=-1;
-    clock.setAttribute("aria-label","Break time left "+kit.clock(left));
-    const nodes=[el("p",activity?"Break: "+activity[1]:"Break","mt-now"),clock];
-    const actions=el("div",undefined,"vs-actions");
-    if(left>0) actions.append(button("Add 2 minutes",()=>{ timer={...timer,...kit.extend(timer,2,Date.now())}; tick(); }),
-      button("End my break",endBreak),button("I need help",()=>dayWorkspace.showHelp()));
+    const left = kit.remaining(timer, Date.now());
+    const activity = kit.breakChoices.find(([id]) => id === timer.plan);
+    const clock = el("p", kit.clock(left), "mt-timer");
+    clock.tabIndex = -1;
+    clock.setAttribute("aria-label", "Break time left " + kit.clock(left));
+    const nodes = [el("p", activity ? "Break: " + activity[1] : "Break", "mt-now"), clock];
+    const actions = el("div", undefined, "vs-actions");
+    if (left > 0)
+      actions.append(
+        button("Add 2 minutes", () => {
+          timer = { ...timer, ...kit.extend(timer, 2, Date.now()) };
+          tick();
+        }),
+        button("End my break", endBreak),
+        button("I need help", () => dayWorkspace.showHelp())
+      );
     else {
-      nodes.push(el("p","Break time is up. Are you ready to go back?","lesson-prompt"));
-      actions.append(button("I'm ready",endBreak,"vs-primary"),button("Not yet, 2 more minutes",()=>{
-        timer={...timer,...kit.extend(timer,2,Date.now())}; redraw(); ticking=ticking||setInterval(tick,1000); document.querySelector(".mt-timer")?.focus();
-      }),button("I need help",()=>dayWorkspace.showHelp()));
+      nodes.push(el("p", "Break time is up. Are you ready to go back?", "lesson-prompt"));
+      actions.append(
+        button("I'm ready", endBreak, "vs-primary"),
+        button("Not yet, 2 more minutes", () => {
+          timer = { ...timer, ...kit.extend(timer, 2, Date.now()) };
+          redraw();
+          ticking = ticking || setInterval(tick, 1000);
+          document.querySelector(".mt-timer")?.focus();
+        }),
+        button("I need help", () => dayWorkspace.showHelp())
+      );
     }
     nodes.push(actions);
     return nodes;
   }
   function tick() {
-    if(mode!=="my-tools" || !timer) { stopTimer(); return; }
-    const left=kit.remaining(timer,Date.now());
-    const clock=document.querySelector(".mt-timer");
-    if(clock && left>0) { clock.textContent=kit.clock(left); clock.setAttribute("aria-label","Break time left "+kit.clock(left)); }
-    if(left===0) {
+    if (mode !== "my-tools" || !timer) {
+      stopTimer();
+      return;
+    }
+    const left = kit.remaining(timer, Date.now());
+    const clock = document.querySelector(".mt-timer");
+    if (clock && left > 0) {
+      clock.textContent = kit.clock(left);
+      clock.setAttribute("aria-label", "Break time left " + kit.clock(left));
+    }
+    if (left === 0) {
       stopTimer();
       redraw();
       document.querySelector(".mt-panel .vs-primary")?.focus();
       announce("Break time is up. Are you ready to go back?");
     }
   }
-  function endBreak() { stopTimer(); timer=null; picks={}; redraw(); document.querySelector(".mt-panel h3")?.focus(); announce("Break ended."); }
+  function endBreak() {
+    stopTimer();
+    timer = null;
+    picks = {};
+    redraw();
+    document.querySelector(".mt-panel h3")?.focus();
+    announce("Break ended.");
+  }
 
   function wheel() {
-    const list=data().wheel;
-    if(editingWheel) return wheelEditor(list);
-    const items=el("ol",undefined,"mt-wheel");
-    items.setAttribute("aria-label","Wheel choices");
-    list.forEach((name,i)=>{ const li=el("li",name); if(wheelResult===i) li.classList.add("is-picked"); items.append(li); });
-    const result=el("p",wheelResult===null?"Spin for an idea.":"Your choice: "+list[wheelResult]+". You can use this idea or choose something else.","mt-message");
-    result.setAttribute("role","status");
-    const actions=el("div",undefined,"vs-actions");
-    const change=button("Change the choices",()=>{ editingWheel=true; redraw(); document.querySelector(".mt-wheel-edit input")?.focus(); });
-    change.dataset.setup="true";
-    actions.append(button("Spin the wheel",spinWheel,"vs-primary"),change);
-    return [items,result,actions];
+    const list = data().wheel;
+    if (editingWheel) return wheelEditor(list);
+    const items = el("ol", undefined, "mt-wheel");
+    items.setAttribute("aria-label", "Wheel choices");
+    list.forEach((name, i) => {
+      const li = el("li", name);
+      if (wheelResult === i) li.classList.add("is-picked");
+      items.append(li);
+    });
+    const result = el(
+      "p",
+      wheelResult === null
+        ? "Spin for an idea."
+        : "Your choice: " + list[wheelResult] + ". You can use this idea or choose something else.",
+      "mt-message"
+    );
+    result.setAttribute("role", "status");
+    const actions = el("div", undefined, "vs-actions");
+    const change = button("Change the choices", () => {
+      editingWheel = true;
+      redraw();
+      document.querySelector(".mt-wheel-edit input")?.focus();
+    });
+    change.dataset.setup = "true";
+    actions.append(button("Spin the wheel", spinWheel, "vs-primary"), change);
+    return [items, result, actions];
   }
   function spinWheel() {
-    const list=data().wheel, final=kit.spin(list,Math.random());
-    const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches || document.body.classList.contains("simple-play");
-    if(spinning) return;
-    if(reduce) { wheelResult=final; redraw(); say("Your choice: "+list[final]); return; }
-    let step=0; const rounds=list.length*2+final;
-    spinning=setInterval(()=>{
-      const items=document.querySelectorAll(".mt-wheel li");
-      items.forEach((li,i)=>li.classList.toggle("is-spinning",i===step%list.length));
-      if(++step>rounds) { clearInterval(spinning); spinning=null; wheelResult=final; redraw(); document.querySelector(".mt-panel .vs-primary")?.focus(); say("Your choice: "+list[final]); }
-    },90);
+    const list = data().wheel,
+      final = kit.spin(list, Math.random());
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches || document.body.classList.contains("simple-play");
+    if (spinning) return;
+    if (reduce) {
+      wheelResult = final;
+      redraw();
+      say("Your choice: " + list[final]);
+      return;
+    }
+    let step = 0;
+    const rounds = list.length * 2 + final;
+    spinning = setInterval(() => {
+      const items = document.querySelectorAll(".mt-wheel li");
+      items.forEach((li, i) => li.classList.toggle("is-spinning", i === step % list.length));
+      if (++step > rounds) {
+        clearInterval(spinning);
+        spinning = null;
+        wheelResult = final;
+        redraw();
+        document.querySelector(".mt-panel .vs-primary")?.focus();
+        say("Your choice: " + list[final]);
+      }
+    }, 90);
   }
   function wheelEditor(list) {
-    const form=el("form",undefined,"mt-wheel-edit");
-    form.setAttribute("aria-label","Wheel choices");
-    const rows=el("ol");
-    const addRow=value=>{
-      if(rows.children.length>=8) return null;
-      const li=el("li"),label=el("label","Choice "+(rows.children.length+1),"vs-field"),input=el("input");
-      input.maxLength=30; input.value=value||""; input.autocomplete="off";
-      label.append(input); li.append(label); rows.append(li);
-      more.disabled=rows.children.length>=8; less.disabled=rows.children.length<=2;
+    const form = el("form", undefined, "mt-wheel-edit");
+    form.setAttribute("aria-label", "Wheel choices");
+    const rows = el("ol");
+    const addRow = value => {
+      if (rows.children.length >= 8) return null;
+      const li = el("li"),
+        label = el("label", "Choice " + (rows.children.length + 1), "vs-field"),
+        input = el("input");
+      input.maxLength = 30;
+      input.value = value || "";
+      input.autocomplete = "off";
+      label.append(input);
+      li.append(label);
+      rows.append(li);
+      more.disabled = rows.children.length >= 8;
+      less.disabled = rows.children.length <= 2;
       return input;
     };
-    const more=button("Add a choice",()=>addRow("")?.focus());
-    const less=button("Remove the last choice",()=>{ if(rows.children.length>2) rows.lastElementChild.remove(); more.disabled=false; less.disabled=rows.children.length<=2; });
+    const more = button("Add a choice", () => addRow("")?.focus());
+    const less = button("Remove the last choice", () => {
+      if (rows.children.length > 2) rows.lastElementChild.remove();
+      more.disabled = false;
+      less.disabled = rows.children.length <= 2;
+    });
     list.forEach(addRow);
-    const save=el("button","Save choices","vs-primary"); save.type="submit";
-    const feedback=el("p",undefined,"vs-note"); feedback.setAttribute("role","status");
-    form.append(rows,more,less,save,button("Cancel",()=>{ editingWheel=false; redraw(); }),feedback);
-    form.addEventListener("submit",event=>{
+    const save = el("button", "Save choices", "vs-primary");
+    save.type = "submit";
+    const feedback = el("p", undefined, "vs-note");
+    feedback.setAttribute("role", "status");
+    form.append(
+      rows,
+      more,
+      less,
+      save,
+      button("Cancel", () => {
+        editingWheel = false;
+        redraw();
+      }),
+      feedback
+    );
+    form.addEventListener("submit", event => {
       event.preventDefault();
       try {
-        saved.wheel=kit.wheelChoices([...rows.querySelectorAll("input")].map(input=>input.value));
-        persist(); editingWheel=false; wheelResult=null; redraw(); document.querySelector(".mt-panel .vs-primary")?.focus(); announce("Wheel choices saved.");
-      } catch(error) { feedback.textContent=error.message; }
+        saved.wheel = kit.wheelChoices([...rows.querySelectorAll("input")].map(input => input.value));
+        persist();
+        editingWheel = false;
+        wheelResult = null;
+        redraw();
+        document.querySelector(".mt-panel .vs-primary")?.focus();
+        announce("Wheel choices saved.");
+      } catch (error) {
+        feedback.textContent = error.message;
+      }
     });
     return [form];
   }
 
   function checkin() {
-    const text=kit.checkInMessage(picks.mood,picks.energy,picks.need);
-    const nodes=[choices("How am I?",kit.moods,"mood",redraw),choices("My energy",kit.energy,"energy",redraw),
-      choices("I need",kit.needs,"need",redraw),message(text,"Choose how you are.")];
-    const next=el("div",undefined,"vs-actions");
-    if(picks.mood==="help" || picks.need==="help") next.append(button("I need help",()=>dayWorkspace.showHelp()));
-    if(picks.need==="break") next.append(button("Break plan",()=>open("break")));
-    if(picks.need==="quiet") next.append(button("Calm",()=>openQuietSpace()));
-    if(next.children.length) nodes.push(next);
+    const text = kit.checkInMessage(picks.mood, picks.energy, picks.need);
+    const nodes = [
+      choices("How am I?", kit.moods, "mood", redraw),
+      choices("My energy", kit.energy, "energy", redraw),
+      choices("I need", kit.needs, "need", redraw),
+      message(text, "Choose how you are.")
+    ];
+    const next = el("div", undefined, "vs-actions");
+    if (picks.mood === "help" || picks.need === "help") next.append(button("I need help", () => dayWorkspace.showHelp()));
+    if (picks.need === "break") next.append(button("Break plan", () => open("break")));
+    if (picks.need === "quiet") next.append(button("Calm", () => openQuietSpace()));
+    if (next.children.length) nodes.push(next);
     return nodes;
   }
 
   function about() {
-    const info=data().about;
-    const form=el("form",undefined,"mt-about");
-    form.setAttribute("aria-label","About me");
-    for(const [id,label] of kit.aboutFields) {
-      const field=el("label",label,"vs-field"), area=el("textarea");
-      area.name=id; area.maxLength=200; area.rows=2; area.value=info[id]||"";
-      field.append(area); form.append(field);
+    const info = data().about;
+    const form = el("form", undefined, "mt-about");
+    form.setAttribute("aria-label", "About me");
+    for (const [id, label] of kit.aboutFields) {
+      const field = el("label", label, "vs-field"),
+        area = el("textarea");
+      area.name = id;
+      area.maxLength = 200;
+      area.rows = 2;
+      area.value = info[id] || "";
+      field.append(area);
+      form.append(field);
     }
-    const save=el("button","Save About me","vs-primary"); save.type="submit";
-    const feedback=el("p",undefined,"vs-note"); feedback.setAttribute("role","status");
-    form.append(save,feedback);
-    form.addEventListener("submit",event=>{
+    const save = el("button", "Save About me", "vs-primary");
+    save.type = "submit";
+    const feedback = el("p", undefined, "vs-note");
+    feedback.setAttribute("role", "status");
+    form.append(save, feedback);
+    form.addEventListener("submit", event => {
       event.preventDefault();
-      saved.about=kit.cleanAbout(Object.fromEntries(new FormData(form)));
-      feedback.textContent=persist()?"Saved in this browser.":NO_STORAGE;
+      saved.about = kit.cleanAbout(Object.fromEntries(new FormData(form)));
+      feedback.textContent = persist() ? "Saved in this browser." : NO_STORAGE;
     });
-    const remove=button("Delete About me",()=>{ const old=saved.about; saved.about={}; persist(); redraw(); undoNote("About me was deleted.",()=>{ saved.about=old; persist(); redraw(); }); });
-    remove.dataset.setup="true";
-    const read=button("Read About me aloud",()=>say(kit.aboutFields.filter(([id])=>saved.about[id]).map(([id,label])=>label+": "+saved.about[id]+".").join(" ")));
-    const print=button("Print About me",()=>{
-      const list=el("dl",undefined,"print-about");
-      for(const [id,label] of kit.aboutFields) if(saved.about[id]) list.append(el("dt",label),el("dd",saved.about[id]));
-      printSheet("About me",[list.childElementCount?list:el("p","Nothing written yet.")]);
+    const remove = button("Delete About me", () => {
+      const old = saved.about;
+      saved.about = {};
+      persist();
+      redraw();
+      undoNote("About me was deleted.", () => {
+        saved.about = old;
+        persist();
+        redraw();
+      });
     });
-    return [el("p","Write what you want people to know. It is saved only in this browser, and anyone using this browser can see it. Leave out private health details.","vs-note"),form,read,print,remove];
+    remove.dataset.setup = "true";
+    const read = button("Read About me aloud", () =>
+      say(
+        kit.aboutFields
+          .filter(([id]) => saved.about[id])
+          .map(([id, label]) => label + ": " + saved.about[id] + ".")
+          .join(" ")
+      )
+    );
+    const print = button("Print About me", () => {
+      const list = el("dl", undefined, "print-about");
+      for (const [id, label] of kit.aboutFields) if (saved.about[id]) list.append(el("dt", label), el("dd", saved.about[id]));
+      printSheet("About me", [list.childElementCount ? list : el("p", "Nothing written yet.")]);
+    });
+    return [
+      el(
+        "p",
+        "Write what you want people to know. It is saved only in this browser, and anyone using this browser can see it. Leave out private health details.",
+        "vs-note"
+      ),
+      form,
+      read,
+      print,
+      remove
+    ];
   }
 
   function goals() {
-    const list=data().goals;
-    const items=el("ul",undefined,"mt-goals");
-    list.forEach((goal,i)=>{
-      const li=el("li",undefined,goal.done?"is-done":"");
-      const label=el("label"),box=el("input");
-      box.type="checkbox"; box.checked=goal.done;
-      box.addEventListener("change",()=>{ saved.goals=saved.goals.map((g,j)=>j===i?{...g,done:box.checked}:g); persist(); li.classList.toggle("is-done",box.checked); });
-      label.append(box,el("span",goal.text));
-      const remove=button("Remove",()=>{ const old=saved.goals; saved.goals=old.filter((_,j)=>j!==i); persist(); redraw(); document.querySelector(".mt-panel h3")?.focus(); undoNote("The goal was removed.",()=>{ saved.goals=old; persist(); redraw(); }); });
-      remove.setAttribute("aria-label","Remove "+goal.text);
-      li.append(label,remove);
+    const list = data().goals;
+    const items = el("ul", undefined, "mt-goals");
+    list.forEach((goal, i) => {
+      const li = el("li", undefined, goal.done ? "is-done" : "");
+      const label = el("label"),
+        box = el("input");
+      box.type = "checkbox";
+      box.checked = goal.done;
+      box.addEventListener("change", () => {
+        saved.goals = saved.goals.map((g, j) => (j === i ? { ...g, done: box.checked } : g));
+        persist();
+        li.classList.toggle("is-done", box.checked);
+      });
+      label.append(box, el("span", goal.text));
+      const remove = button("Remove", () => {
+        const old = saved.goals;
+        saved.goals = old.filter((_, j) => j !== i);
+        persist();
+        redraw();
+        document.querySelector(".mt-panel h3")?.focus();
+        undoNote("The goal was removed.", () => {
+          saved.goals = old;
+          persist();
+          redraw();
+        });
+      });
+      remove.setAttribute("aria-label", "Remove " + goal.text);
+      li.append(label, remove);
       items.append(li);
     });
-    const form=el("form",undefined,"mt-goal-add");
-    form.setAttribute("aria-label","Add a goal");
-    const field=el("label","New goal","vs-field"),input=el("input");
-    input.maxLength=80; input.autocomplete="off";
+    const form = el("form", undefined, "mt-goal-add");
+    form.setAttribute("aria-label", "Add a goal");
+    const field = el("label", "New goal", "vs-field"),
+      input = el("input");
+    input.maxLength = 80;
+    input.autocomplete = "off";
     field.append(input);
-    const add=el("button","Add goal","vs-primary"); add.type="submit";
-    add.disabled=list.length>=kit.MAX_GOALS;
-    form.append(field,add);
-    form.addEventListener("submit",event=>{
+    const add = el("button", "Add goal", "vs-primary");
+    add.type = "submit";
+    add.disabled = list.length >= kit.MAX_GOALS;
+    form.append(field, add);
+    form.addEventListener("submit", event => {
       event.preventDefault();
-      const next=kit.cleanGoals([...saved.goals,{text:input.value}]);
-      if(next.length===saved.goals.length) { announce(saved.goals.length>=kit.MAX_GOALS?"You can have up to five goals.":"Write a goal first."); return; }
-      saved.goals=next; persist(); redraw(); document.querySelector(".mt-goal-add input")?.focus(); announce("Goal added.");
+      const next = kit.cleanGoals([...saved.goals, { text: input.value }]);
+      if (next.length === saved.goals.length) {
+        announce(saved.goals.length >= kit.MAX_GOALS ? "You can have up to five goals." : "Write a goal first.");
+        return;
+      }
+      saved.goals = next;
+      persist();
+      redraw();
+      document.querySelector(".mt-goal-add input")?.focus();
+      announce("Goal added.");
     });
-    return [el("p",list.length?"Check a goal when you reach it. You can change your goals any time.":"No goals yet. Choose what matters to you, with support if you want.","vs-note"),items,form];
+    return [
+      el(
+        "p",
+        list.length
+          ? "Check a goal when you reach it. You can change your goals any time."
+          : "No goals yet. Choose what matters to you, with support if you want.",
+        "vs-note"
+      ),
+      items,
+      form
+    ];
   }
 
-  return {open,render:renderPage};
+  return { open, render: renderPage };
 })();
 
 /** Shell dispatch target for mode "my-tools". */
-function renderMyTools(){ myToolsPage.render(); }
+function renderMyTools() {
+  myToolsPage.render();
+}
 /** Opens My tools from anywhere. */
-function openMyTools(){ myToolsPage.open(); }
+function openMyTools() {
+  myToolsPage.open();
+}

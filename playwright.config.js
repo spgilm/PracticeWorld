@@ -14,6 +14,6 @@
 // covers the actual fresh-visit folded behavior with a clean storage state.
 module.exports = {
   use: {
-    storageState: require("path").join(__dirname, "browser-tests/fixtures/catalog-open-state.json"),
-  },
+    storageState: require("path").join(__dirname, "browser-tests/fixtures/catalog-open-state.json")
+  }
 };

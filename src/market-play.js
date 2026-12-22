@@ -26,9 +26,16 @@
    */
   function start() {
     return {
-      basket: [], pantry: [], picnic: [], served: [],
-      paused: false, review: false, notice: "Choose something from the shelf.",
-      pet: null, petToy: null, petPose: "rest"
+      basket: [],
+      pantry: [],
+      picnic: [],
+      served: [],
+      paused: false,
+      review: false,
+      notice: "Choose something from the shelf.",
+      pet: null,
+      petToy: null,
+      petPose: "rest"
     };
   }
 
@@ -72,13 +79,21 @@
     switch (a.type) {
       // Shopping: a reviewed basket must be reopened before editing.
       case "add":
-        return s.review || s.basket.length >= maxCount ? s : {
-          ...s, basket: [...s.basket, a.id], notice: "Added " + a.id + "."
-        };
+        return s.review || s.basket.length >= maxCount
+          ? s
+          : {
+              ...s,
+              basket: [...s.basket, a.id],
+              notice: "Added " + a.id + "."
+            };
       case "remove":
-        return s.review || !s.basket.includes(a.id) ? s : {
-          ...s, basket: without(s.basket, a.id), notice: "Returned " + a.id + "."
-        };
+        return s.review || !s.basket.includes(a.id)
+          ? s
+          : {
+              ...s,
+              basket: without(s.basket, a.id),
+              notice: "Returned " + a.id + "."
+            };
       case "review":
         return s.basket.length ? { ...s, review: true, notice: "Check your basket before paying." } : s;
       case "back":
@@ -86,18 +101,30 @@
 
       // Packing moves one unit between containers; it cannot create inventory.
       case "pack":
-        return !s.pantry.includes(a.id) || s.picnic.length >= maxCount ? s : {
-          ...s, pantry: without(s.pantry, a.id), picnic: [...s.picnic, a.id]
-        };
+        return !s.pantry.includes(a.id) || s.picnic.length >= maxCount
+          ? s
+          : {
+              ...s,
+              pantry: without(s.pantry, a.id),
+              picnic: [...s.picnic, a.id]
+            };
       case "unpack":
-        return !s.picnic.includes(a.id) ? s : {
-          ...s, picnic: without(s.picnic, a.id), pantry: [...s.pantry, a.id]
-        };
+        return !s.picnic.includes(a.id)
+          ? s
+          : {
+              ...s,
+              picnic: without(s.picnic, a.id),
+              pantry: [...s.pantry, a.id]
+            };
       case "serve":
         // Serving consumes packed stock, retaining only bounded creation history.
-        return !s.picnic.length ? s : {
-          ...s, served: [...s.served.slice(-(historyLimit - 1)), [...s.picnic]], picnic: []
-        };
+        return !s.picnic.length
+          ? s
+          : {
+              ...s,
+              served: [...s.served.slice(-(historyLimit - 1)), [...s.picnic]],
+              picnic: []
+            };
 
       // Pets are optional. Selecting a toy alone does not perform the interaction.
       case "pet":
@@ -107,9 +134,13 @@
         if (!["ball", "brush", "blanket"].includes(a.id)) throw Error("Unknown toy");
         return !s.pet ? s : { ...s, petToy: a.id };
       case "interact":
-        return !s.pet || !s.petToy ? s : {
-          ...s, petPose: { ball: "play", brush: "brush", blanket: "rest" }[s.petToy], petToy: null
-        };
+        return !s.pet || !s.petToy
+          ? s
+          : {
+              ...s,
+              petPose: { ball: "play", brush: "brush", blanket: "rest" }[s.petToy],
+              petToy: null
+            };
       default:
         throw Error("Unknown play action");
     }
@@ -131,22 +162,28 @@
     if (s.pantry.length + s.picnic.length + s.basket.length > storageCapacity) {
       return {
         state: { ...s, notice: "Your cupboard and bag are full. You can use some groceries first." },
-        world, accepted: false
+        world,
+        accepted: false
       };
     }
     const paid = purchase(world, "store", total(s));
     if (!paid.accepted) {
       return {
         state: { ...s, notice: "You do not have enough practice money. You can return items or leave." },
-        world, accepted: false
+        world,
+        accepted: false
       };
     }
     return {
       state: {
-        ...s, pantry: [...s.pantry, ...s.basket], basket: [], review: false,
+        ...s,
+        pantry: [...s.pantry, ...s.basket],
+        basket: [],
+        review: false,
         notice: "Groceries are now in your cupboard."
       },
-      world: paid.state, accepted: true
+      world: paid.state,
+      accepted: true
     };
   }
 

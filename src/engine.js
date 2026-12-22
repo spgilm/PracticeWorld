@@ -19,8 +19,15 @@
     const seen = new Set();
     const active = new Set();
     // Facts a choice can set. A condition on a fact nobody sets would never come true.
-    const facts = new Set(Object.values(scenario.nodes).flatMap(node => node?.choices || []).map(choice => choice.sets).filter(Boolean));
-    const known = fact => { if (fact !== undefined && !facts.has(fact)) throw Error("Unknown fact"); };
+    const facts = new Set(
+      Object.values(scenario.nodes)
+        .flatMap(node => node?.choices || [])
+        .map(choice => choice.sets)
+        .filter(Boolean)
+    );
+    const known = fact => {
+      if (fact !== undefined && !facts.has(fact)) throw Error("Unknown fact");
+    };
 
     // The active DFS path detects cycles; seen prevents revisiting shared branches.
     function visit(id) {
@@ -28,7 +35,10 @@
       if (seen.has(id)) return;
       const node = scenario.nodes[id];
       if (!node || typeof node.text !== "string" || !node.text.trim()) throw Error("Invalid node");
-      for (const variant of node.when || []) { known(variant.has); if (!variant.text?.trim()) throw Error("Invalid node"); }
+      for (const variant of node.when || []) {
+        known(variant.has);
+        if (!variant.text?.trim()) throw Error("Invalid node");
+      }
       active.add(id);
       if (node.end === true) {
         if (node.choices?.length) throw Error("Terminal choices");
@@ -37,7 +47,8 @@
         // Two choices are always there, whatever happened before.
         if (node.choices.filter(choice => !choice.needs && !choice.unless).length < 2) throw Error("Missing choices");
         for (const choice of node.choices) {
-          known(choice.needs); known(choice.unless);
+          known(choice.needs);
+          known(choice.unless);
           if (!choice.label || !choice.feedback || !Object.hasOwn(scenario.nodes, choice.next)) {
             throw Error("Invalid choice");
           }
@@ -93,10 +104,12 @@
    * @returns {{text:string,end:boolean,short?:string,choices:object[]}} Each choice keeps its original `index` for select().
    */
   function look(scenario, state) {
-    const node = scenario.nodes[state.node], facts = state.facts || [];
+    const node = scenario.nodes[state.node],
+      facts = state.facts || [];
     const variant = (node.when || []).find(w => facts.includes(w.has));
     return {
-      text: variant ? variant.text : node.text, end: node.end === true,
+      text: variant ? variant.text : node.text,
+      end: node.end === true,
       ...(!variant && node.short ? { short: node.short } : {}),
       choices: (node.choices || []).map((choice, index) => ({ ...choice, index })).filter(choice => shows(choice, facts))
     };
@@ -104,13 +117,17 @@
 
   /** Every ending that can be reached from a state, in reading order. */
   function endings(scenario, state = begin(scenario)) {
-    const found = new Set(), seen = new Set();
+    const found = new Set(),
+      seen = new Set();
     (function walk(at) {
       const key = at.node + "|" + [...(at.facts || [])].sort().join();
       if (seen.has(key)) return;
       seen.add(key);
       const view = look(scenario, at);
-      if (view.end) { found.add(at.node); return; }
+      if (view.end) {
+        found.add(at.node);
+        return;
+      }
       for (const choice of view.choices) walk(select(scenario, at, choice.index));
     })(state);
     return [...found];

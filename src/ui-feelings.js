@@ -9,33 +9,62 @@ function openFeelingsPractice() {
   const emoji = { happy: "🙂", sad: "😢", mad: "😠", worried: "😟", confused: "😕", tired: "😴", excited: "🤩", calm: "😌" };
   function show(index) {
     if (index >= K.items.length) {
-      const heading = el("h3", "You finished!"); heading.tabIndex = -1;
-      body.replaceChildren(heading, el("p", "Faces, eyebrows and what is happening are all clues to how someone feels. If you aren’t sure, you can ask: “Are you okay?”", "lesson-outcome"),
-        button("Start again", () => show(0), "vs-primary"));
-      heading.focus(); return;
+      const heading = el("h3", "You finished!");
+      heading.tabIndex = -1;
+      body.replaceChildren(
+        heading,
+        el(
+          "p",
+          "Faces, eyebrows and what is happening are all clues to how someone feels. If you aren’t sure, you can ask: “Are you okay?”",
+          "lesson-outcome"
+        ),
+        button("Start again", () => show(0), "vs-primary")
+      );
+      heading.focus();
+      return;
     }
     const item = K.items[index];
-    const heading = el("h3", "Picture " + (index + 1) + " of " + K.items.length); heading.tabIndex = -1;
+    const heading = el("h3", "Picture " + (index + 1) + " of " + K.items.length);
+    heading.tabIndex = -1;
     const face = setExpression(characterIllustration(item.name, "listening"), item.feeling);
     cropCharacter(face, "10 0 220 208");
-    face.classList.add("feelings-face"); face.setAttribute("aria-hidden", "true");
+    face.classList.add("feelings-face");
+    face.setAttribute("aria-hidden", "true");
     const stage = el("div", undefined, "feelings-stage");
     stage.append(sceneWithPeople(item.setting, "practice-thumbnail", [{ name: item.name, feeling: item.feeling }]), face);
-    const feedback = el("p", undefined, "lesson-feedback"); feedback.setAttribute("role", "status");
+    const feedback = el("p", undefined, "lesson-feedback");
+    feedback.setAttribute("role", "status");
     const choices = el("div", undefined, "lesson-choices");
     const next = button(index + 1 < K.items.length ? "Next picture" : "Finish", () => show(index + 1), "vs-primary");
     next.hidden = true;
     for (const option of item.options) {
-      const b = button(K.names[option], () => {
-        const r = K.check(item, option);
-        feedback.textContent = r.message + (r.right ? " You could say: " + item.say : "");
-        if (r.right) { next.hidden = false; next.focus(); }
-      }, "lesson-answer");
-      const mark = el("span", emoji[option], "feelings-emoji"); mark.setAttribute("aria-hidden", "true"); b.prepend(mark);
+      const b = button(
+        K.names[option],
+        () => {
+          const r = K.check(item, option);
+          feedback.textContent = r.message + (r.right ? " You could say: " + item.say : "");
+          if (r.right) {
+            next.hidden = false;
+            next.focus();
+          }
+        },
+        "lesson-answer"
+      );
+      const mark = el("span", emoji[option], "feelings-emoji");
+      mark.setAttribute("aria-hidden", "true");
+      b.prepend(mark);
       choices.append(b);
     }
-    body.replaceChildren(heading, stage, el("p", item.context, "lesson-prompt"), el("p", "How does " + item.name + " feel?", "feelings-question"), choices, feedback, next,
-      button("Read aloud", () => practiceAudio.readText(item.context + " How does " + item.name + " feel?")));
+    body.replaceChildren(
+      heading,
+      stage,
+      el("p", item.context, "lesson-prompt"),
+      el("p", "How does " + item.name + " feel?", "feelings-question"),
+      choices,
+      feedback,
+      next,
+      button("Read aloud", () => practiceAudio.readText(item.context + " How does " + item.name + " feel?"))
+    );
     heading.focus();
   }
   show(0);

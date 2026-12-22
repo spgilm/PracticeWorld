@@ -6,114 +6,599 @@
 // Exploration, spatial scenes, contextual encounters and inventory.
 // Definitions only: app.js owns session state and startup.
 
-function renderExplore(){
- const p=panel(exploration.role==="learner"?"Town · Explore":"Staff residence · Explore"),here=X.current(exploration),learner=exploration.role==="learner",nodes=X.map(exploration.role);
- const where=el("p","You are at "+here.label+".","explore-where");
- globalThis.soundFx?.ambient(here.id);
- if(learner) globalThis.practiceEvents?.emit("place-visited",{id:here.id});
- if(exploration.paused){p.append(where,el("p","No response is required."),button("Resume exploration",()=>{exploration=X.resume(exploration);render();focusTitle();}),button("End practice",()=>{home();focusTitle();}));return;}
- // The page reads top to bottom: where you are and who is here, walking around, things to do, where to go, your things.
- const part=(cls,title)=>{const box=el("section",undefined,"explore-section "+cls);if(title)box.append(el("h3",title));p.append(box);return box;};
- const hero=part("explore-hero"),heroActions=el("div",undefined,"explore-hero-actions");
- hero.append(where,guidance("Choose an adjacent place to move. You decide whether to approach anyone."));
- if(!spatialEnabled)hero.append(characterLocationPreview(here,roomGame.avatar));
- if(here.person)heroActions.append(button("Talk to "+here.person,()=>{if(spatialEnabled)spatial=S.approach(spatial,"person");openEncounter();},"primary explore-talk"));
- heroActions.append(button("Play in game view",()=>{spatialEnabled=true;document.body.classList.add("picture-view","game-view");document.getElementById("picture-view").setAttribute("aria-pressed","true");render();focusTitle();globalThis.practiceAudio.readAuthored("Tap a person or object to approach it. Choose a picture below the room to interact.");},"primary game-entry"),button(spatialEnabled?"Use location controls only":"Explore on foot",()=>{spatialEnabled=!spatialEnabled;render();focusTitle();},"explore-walk-toggle"));
- hero.append(heroActions);
- if(!here.person)hero.append(el("p","No one is here to talk to right now. You can explore or rest.","muted"));
- if(spatialEnabled){if(!spatial||spatial.id!==here.id||spatial.role!==exploration.role)spatial=S.start(exploration.role,here.id);renderSpatial(part("explore-walk"));}
- if(learner){
-  const choices=Y.available(exploration.role,here.id),activity=townLeisure.places.find(d=>d.id===here.id),doing=el("section",undefined,"explore-section explore-do"),places=el("div",undefined,"explore-place-grid");
-  doing.append(el("h3","Things to do here"));
-  if(choices.length||here.id==="home"){const cards=el("div",undefined,"grid visual-launcher skill-links");for(const d of choices)cards.append(skillCard(d.title,d.art,()=>openDaily(d.id,true)));if(here.id==="home")for(const r of J.recipes)cards.append(skillCard(r.name,({sandwich:"sandwich",fruit:"fruitbowl",cereal:"cerealbowl"})[r.id]||"plate",()=>{skillReturn=true;kitchen=skillCache["kitchen-"+r.id]||J.start(r.id);mode="kitchen";render();focusTitle();}));doing.append(cards);}
-  if(activity){places.append(pictureTiles.dress(button(activity.title,()=>openLeisure(activity.id),"primary visual-mode"),here.id==="street"?["kitchen","Player/basket"]:[here.id,"Player"]));}
-  if(here.id==="home")places.append(pictureTiles.dress(worldTile("Open my kitchen cupboard",()=>openMarketPlay("pantry"),"home","mint"),"snack"));
-  if(here.id==="store")places.append(pictureTiles.dress(worldTile("Go grocery shopping",()=>openMarketPlay("shop"),"town","sky"),"shop"));
-  if(here.id==="street"){
-   const market=id=>()=>openMarketPlay(id),venue=id=>()=>openPersonal(id),hobby=id=>()=>openRecreation(id);
-   for(const [title,scene,open] of [["Picnic in the park","picnic",market("picnic")],["Play with a pet","pet",market("pet")],["Walkable downtown","town",()=>openDowntown()],["Recreation center","center",()=>openCenter()],["Community garden","garden",venue("garden")],["Bowling lounge","lane",venue("bowling")],["Creative studio","studio",venue("studio")],["Pet lounge","pets",venue("pets")],["Community events","festival",venue("festival")],...["golf","fishing","music","photo","gallery"].map(id=>[recreationTitles[id],id,hobby(id)])])
-    places.append(pictureTiles.dress(button(title,open,"primary visual-mode"),scene));
+function renderExplore() {
+  const p = panel(exploration.role === "learner" ? "Town · Explore" : "Staff residence · Explore"),
+    here = X.current(exploration),
+    learner = exploration.role === "learner",
+    nodes = X.map(exploration.role);
+  const where = el("p", "You are at " + here.label + ".", "explore-where");
+  globalThis.soundFx?.ambient(here.id);
+  if (learner) globalThis.practiceEvents?.emit("place-visited", { id: here.id });
+  if (exploration.paused) {
+    p.append(
+      where,
+      el("p", "No response is required."),
+      button("Resume exploration", () => {
+        exploration = X.resume(exploration);
+        render();
+        focusTitle();
+      }),
+      button("End practice", () => {
+        home();
+        focusTitle();
+      })
+    );
+    return;
   }
-  if(here.id==="bus")places.append(pictureTiles.dress(button("Town bus",()=>openRecreation("transit"),"primary"),"route"));
-  if(places.childElementCount)doing.append(places);
-  if(doing.childElementCount>1)p.append(doing);
- }
- // Places you can walk to now come first; farther places say which stop leads there.
- const go=part("explore-go","Go somewhere"),map=el("div",undefined,"explore-map");
- if(learner){map.classList.add("illustrated-town");map.setAttribute("aria-label","Connected town map");}
- const ordered=[...nodes.filter(n=>n.id===here.id),...nodes.filter(n=>here.links.includes(n.id)),...nodes.filter(n=>n.id!==here.id&&!here.links.includes(n.id))];
- for(const n of ordered){const cell=el("div",undefined,"map-tile");if(learner)cell.dataset.place=n.id;cell.append(n.person?sceneWithPeople(n.id,"mode-art",[n.person]):placeArt.draw(n.id,"mode-art"),el("strong",n.label));if(n.id===here.id){cell.classList.add("here");cell.setAttribute("aria-current","location");cell.append(el("p","You are here"));}else if(here.links.includes(n.id)){cell.append(button("Go to "+n.label,()=>{exploration=X.move(exploration,n.id);spatial=null;sceneSelection=null;render();focusTitle();}));}else{const via=nodes.find(m=>here.links.includes(m.id)&&m.links.includes(n.id));cell.classList.add("far");cell.append(el("small",via?"Go through "+via.label+" first.":"Farther away.","optional-guidance"));}map.append(cell);}
- go.append(map);
- // Main Street (Phase 4): ten more places, a short walk from the town square.
- if(learner&&here.id==="street"&&typeof openMainStreet==="function"){const ms=button("Walk to Main Street",()=>openMainStreet(),"main-street-link");ms.dataset.secondaryScan="true";go.append(ms);}
- if(learner){const mine=part("explore-mine","My things"),row=el("div",undefined,"explore-mine-row");row.append(el("p","Town wallet: $"+personal.wallet,"wallet-chip"));if(here.id==="home")row.append(button("My apartment",()=>openPersonal("apartment"),"primary"),button("Wardrobe",()=>openRecreation("wardrobe")));row.append(button("Adventure album",()=>openPersonal("album")));mine.append(row);}
- const exit=el("div",undefined,"actions explore-exit");exit.append(button("Take a break",()=>{exploration=X.pause(exploration);render();focusTitle();}),button("End practice",()=>{home();focusTitle();}));p.append(exit);
+  // The page reads top to bottom: where you are and who is here, walking around, things to do, where to go, your things.
+  const part = (cls, title) => {
+    const box = el("section", undefined, "explore-section " + cls);
+    if (title) box.append(el("h3", title));
+    p.append(box);
+    return box;
+  };
+  const hero = part("explore-hero"),
+    heroActions = el("div", undefined, "explore-hero-actions");
+  hero.append(where, guidance("Choose an adjacent place to move. You decide whether to approach anyone."));
+  if (!spatialEnabled) hero.append(characterLocationPreview(here, roomGame.avatar));
+  if (here.person)
+    heroActions.append(
+      button(
+        "Talk to " + here.person,
+        () => {
+          if (spatialEnabled) spatial = S.approach(spatial, "person");
+          openEncounter();
+        },
+        "primary explore-talk"
+      )
+    );
+  heroActions.append(
+    button(
+      "Play in game view",
+      () => {
+        spatialEnabled = true;
+        document.body.classList.add("picture-view", "game-view");
+        document.getElementById("picture-view").setAttribute("aria-pressed", "true");
+        render();
+        focusTitle();
+        globalThis.practiceAudio.readAuthored("Tap a person or object to approach it. Choose a picture below the room to interact.");
+      },
+      "primary game-entry"
+    ),
+    button(
+      spatialEnabled ? "Use location controls only" : "Explore on foot",
+      () => {
+        spatialEnabled = !spatialEnabled;
+        render();
+        focusTitle();
+      },
+      "explore-walk-toggle"
+    )
+  );
+  hero.append(heroActions);
+  if (!here.person) hero.append(el("p", "No one is here to talk to right now. You can explore or rest.", "muted"));
+  if (spatialEnabled) {
+    if (!spatial || spatial.id !== here.id || spatial.role !== exploration.role) spatial = S.start(exploration.role, here.id);
+    renderSpatial(part("explore-walk"));
+  }
+  if (learner) {
+    const choices = Y.available(exploration.role, here.id),
+      activity = townLeisure.places.find(d => d.id === here.id),
+      doing = el("section", undefined, "explore-section explore-do"),
+      places = el("div", undefined, "explore-place-grid");
+    doing.append(el("h3", "Things to do here"));
+    if (choices.length || here.id === "home") {
+      const cards = el("div", undefined, "grid visual-launcher skill-links");
+      for (const d of choices) cards.append(skillCard(d.title, d.art, () => openDaily(d.id, true)));
+      if (here.id === "home")
+        for (const r of J.recipes)
+          cards.append(
+            skillCard(r.name, { sandwich: "sandwich", fruit: "fruitbowl", cereal: "cerealbowl" }[r.id] || "plate", () => {
+              skillReturn = true;
+              kitchen = skillCache["kitchen-" + r.id] || J.start(r.id);
+              mode = "kitchen";
+              render();
+              focusTitle();
+            })
+          );
+      doing.append(cards);
+    }
+    if (activity) {
+      places.append(
+        pictureTiles.dress(
+          button(activity.title, () => openLeisure(activity.id), "primary visual-mode"),
+          here.id === "street" ? ["kitchen", "Player/basket"] : [here.id, "Player"]
+        )
+      );
+    }
+    if (here.id === "home")
+      places.append(
+        pictureTiles.dress(
+          worldTile("Open my kitchen cupboard", () => openMarketPlay("pantry"), "home", "mint"),
+          "snack"
+        )
+      );
+    if (here.id === "store")
+      places.append(
+        pictureTiles.dress(
+          worldTile("Go grocery shopping", () => openMarketPlay("shop"), "town", "sky"),
+          "shop"
+        )
+      );
+    if (here.id === "street") {
+      const market = id => () => openMarketPlay(id),
+        venue = id => () => openPersonal(id),
+        hobby = id => () => openRecreation(id);
+      for (const [title, scene, open] of [
+        ["Picnic in the park", "picnic", market("picnic")],
+        ["Play with a pet", "pet", market("pet")],
+        ["Walkable downtown", "town", () => openDowntown()],
+        ["Recreation center", "center", () => openCenter()],
+        ["Community garden", "garden", venue("garden")],
+        ["Bowling lounge", "lane", venue("bowling")],
+        ["Creative studio", "studio", venue("studio")],
+        ["Pet lounge", "pets", venue("pets")],
+        ["Community events", "festival", venue("festival")],
+        ...["golf", "fishing", "music", "photo", "gallery"].map(id => [recreationTitles[id], id, hobby(id)])
+      ])
+        places.append(pictureTiles.dress(button(title, open, "primary visual-mode"), scene));
+    }
+    if (here.id === "bus")
+      places.append(
+        pictureTiles.dress(
+          button("Town bus", () => openRecreation("transit"), "primary"),
+          "route"
+        )
+      );
+    if (places.childElementCount) doing.append(places);
+    if (doing.childElementCount > 1) p.append(doing);
+  }
+  // Places you can walk to now come first; farther places say which stop leads there.
+  const go = part("explore-go", "Go somewhere"),
+    map = el("div", undefined, "explore-map");
+  if (learner) {
+    map.classList.add("illustrated-town");
+    map.setAttribute("aria-label", "Connected town map");
+  }
+  const ordered = [
+    ...nodes.filter(n => n.id === here.id),
+    ...nodes.filter(n => here.links.includes(n.id)),
+    ...nodes.filter(n => n.id !== here.id && !here.links.includes(n.id))
+  ];
+  for (const n of ordered) {
+    const cell = el("div", undefined, "map-tile");
+    if (learner) cell.dataset.place = n.id;
+    cell.append(n.person ? sceneWithPeople(n.id, "mode-art", [n.person]) : placeArt.draw(n.id, "mode-art"), el("strong", n.label));
+    if (n.id === here.id) {
+      cell.classList.add("here");
+      cell.setAttribute("aria-current", "location");
+      cell.append(el("p", "You are here"));
+    } else if (here.links.includes(n.id)) {
+      cell.append(
+        button("Go to " + n.label, () => {
+          exploration = X.move(exploration, n.id);
+          spatial = null;
+          sceneSelection = null;
+          render();
+          focusTitle();
+        })
+      );
+    } else {
+      const via = nodes.find(m => here.links.includes(m.id) && m.links.includes(n.id));
+      cell.classList.add("far");
+      cell.append(el("small", via ? "Go through " + via.label + " first." : "Farther away.", "optional-guidance"));
+    }
+    map.append(cell);
+  }
+  go.append(map);
+  // Main Street (Phase 4): ten more places, a short walk from the town square.
+  if (learner && here.id === "street" && typeof openMainStreet === "function") {
+    const ms = button("Walk to Main Street", () => openMainStreet(), "main-street-link");
+    ms.dataset.secondaryScan = "true";
+    go.append(ms);
+  }
+  if (learner) {
+    const mine = part("explore-mine", "My things"),
+      row = el("div", undefined, "explore-mine-row");
+    row.append(el("p", "Town wallet: $" + personal.wallet, "wallet-chip"));
+    if (here.id === "home")
+      row.append(
+        button("My apartment", () => openPersonal("apartment"), "primary"),
+        button("Wardrobe", () => openRecreation("wardrobe"))
+      );
+    row.append(button("Adventure album", () => openPersonal("album")));
+    mine.append(row);
+  }
+  const exit = el("div", undefined, "actions explore-exit");
+  exit.append(
+    button("Take a break", () => {
+      exploration = X.pause(exploration);
+      render();
+      focusTitle();
+    }),
+    button("End practice", () => {
+      home();
+      focusTitle();
+    })
+  );
+  p.append(exit);
 }
-function openEncounter(){sceneSelection=null;stopSpeech();const result=X.encounter(exploration);exploration=result.world;life=result.conversation;lifeMethod="choice";lifeCategory="all";tokens=[];typed="";mode="life";render();focusTitle();}
-function renderSpatial(p){
- const r=S.current(spatial);p.append(el("h3","Walk around "+r.label),guidance("Select an open tile or use direction buttons. Focus the map to move with arrow keys. Approach a character to talk."));
- const map=el("div",undefined,"spatial-map theme-"+r.theme);map.tabIndex=0;map.setAttribute("role","group");map.setAttribute("aria-label","Room movement map");
- function change(next,focusMap=false){
- const previous=spatial,previousRoom=S.current(previous),path=S.route(previousRoom,previous,next),beforeNpc=previousRoom.npc;
- const active=document.activeElement,control=active?.dataset?.roomControl;
- spatial=next;render();
- if(focusMap)document.querySelector(".spatial-map")?.focus();else if(control){const target=[...document.querySelectorAll("[data-room-control]")].find(b=>b.dataset.roomControl===control);if(target&&!target.disabled)target.focus();else focusTitle();}else focusTitle();
- if(!reduceMotion&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches){
-  const sprite=document.querySelector(".spatial-tile.avatar .room-sprite"),newMap=document.querySelector(".spatial-map");
-  if(sprite&&path?.length&&typeof sprite.animate==="function"){const tile=newMap.querySelector(".spatial-tile"),gap=parseFloat(getComputedStyle(newMap).columnGap)||0,dx=tile.offsetWidth+gap,dy=tile.offsetHeight+gap;const frames=[previous,...path].map(q=>({transform:"translate("+((q.x-next.x)*dx)+"px,"+((q.y-next.y)*dy)+"px)"}));sprite.animate(frames,{duration:Math.min(700,90*path.length),easing:"linear"});}
-  const afterNpc=S.current(next).npc,npcSprite=document.querySelector(".spatial-tile.npc .room-sprite");
-  if(npcSprite&&beforeNpc&&afterNpc&&typeof npcSprite.animate==="function"&&(beforeNpc.x!==afterNpc.x||beforeNpc.y!==afterNpc.y)){const tile=newMap.querySelector(".spatial-tile"),gap=parseFloat(getComputedStyle(newMap).columnGap)||0;npcSprite.animate([{transform:"translate("+((beforeNpc.x-afterNpc.x)*(tile.offsetWidth+gap))+"px,"+((beforeNpc.y-afterNpc.y)*(tile.offsetHeight+gap))+"px)"},{transform:"translate(0,0)"}],{duration:180});}
- }
- animatePerspective(previous,next);
- announce(spatial.notice);
- }
- const status=el("div",undefined,"walk-status");status.append(el("p","Avatar position: column "+(spatial.x+1)+", row "+(spatial.y+1)+"."));const motionLabel=el("label"," Reduce motion"),motion=el("input");motion.type="checkbox";motion.checked=reduceMotion;motion.addEventListener("change",()=>{rec=recreation.transition(rec,{type:"access",key:"motion",value:!motion.checked});applyPlayPreferences();motion.checked=reduceMotion;document.querySelectorAll(".room-sprite").forEach(n=>n.getAnimations?.().forEach(a=>a.cancel()));});motionLabel.prepend(motion);status.append(motionLabel);p.append(status);
- const keys={ArrowUp:"north",ArrowDown:"south",ArrowLeft:"west",ArrowRight:"east"};
- map.addEventListener("keydown",e=>{if(e.target===map&&Object.hasOwn(keys,e.key)){e.preventDefault();change(S.step(spatial,keys[e.key]),true);}});
- for(let y=0;y<r.height;y++)for(let x=0;x<r.width;x++){const here=spatial.x===x&&spatial.y===y,o=r.props.find(a=>a.x===x&&a.y===y),npc=r.npc&&r.npc.x===x&&r.npc.y===y;
- const b=button(here?"You":o?"▦":npc?"●":"·",()=>{if(o||npc){const next=D.select(spatial,o?o.id:"person");sceneSelection=next.selection;change(next.spatial);if(document.body.classList.contains("game-view")){const v=D.describe(roomGame,spatial,sceneSelection);if(v)globalThis.practiceAudio.readAuthored(v.name+". "+v.actions.map(a=>a.label).join(". "));}}else{sceneSelection=null;change(S.walk(spatial,{x,y}));}},"spatial-tile"+(here?" avatar":o?" furniture":npc?" npc":""));
- b.setAttribute("aria-label",here?"Your avatar, column "+(x+1)+", row "+(y+1):o?"Approach "+o.label:npc?"Approach "+r.npc.name:"Move to column "+(x+1)+", row "+(y+1));if(here)b.setAttribute("aria-current","location");if(sceneSelection?.room===r.id&&sceneSelection?.id===(o?o.id:npc?"person":null))b.classList.add("scene-selected");if(here||npc||o){const art=el("span",undefined,"room-sprite "+(here?"sprite-player":npc?"sprite-person":"sprite-object object-"+o.id));art.setAttribute("aria-hidden","true");if(o)art.dataset.object=o.label;if(here)art.dataset.avatar=roomGame.avatar;if(npc)art.dataset.person=r.npc.name.toLowerCase();if(here||npc)art.append(characterIllustration(here?"Player":r.npc.name,"waiting",here?roomGame.avatar:undefined));const cap=el("span",here?"You":npc?r.npc.name:o.label,"tile-caption");cap.setAttribute("aria-hidden","true");b.replaceChildren(art,cap);}b.tabIndex=-1;map.append(b);}
- if(document.body.classList.contains("game-view")){renderPerspectiveRoom(p,change,id=>{const next=D.select(spatial,id);sceneSelection=next.selection;change(next.spatial);},id=>{exploration=X.move(exploration,id);spatial=null;sceneSelection=null;render();focusTitle();});}
- p.append(map);renderSceneActions(p,change);
- const directions=el("div",undefined,"actions walk-pad");for(const dir of Object.keys(S.dirs)){const b=button("Move "+dir,()=>change(S.step(spatial,dir)),"pad-"+dir);b.dataset.roomControl=dir;directions.append(b);}const advance=button("See what happens next",()=>change(S.advance(spatial)));advance.dataset.roomControl="advance";advance.classList.add("pad-advance");directions.append(advance);p.append(directions,el("p",spatial.notice,"muted"));if(r.npc)p.append(el("p",r.npc.name+" · "+r.npc.routine,"muted"));
- const objects=el("section",undefined,"room-objects");objects.append(el("h4","In this room"));const row=()=>{const r0=el("div",undefined,"room-object-row");objects.append(r0);return r0;};for(const o of r.props){row().append(button("Approach "+o.label,()=>change(S.approach(spatial,o.id))),button("Inspect "+o.label,()=>change(S.inspect(spatial,o.id))));}
- if(r.npc){const npcRow=row();npcRow.append(button("Approach "+r.npc.name,()=>change(S.approach(spatial,"person"))));const talk=button("Start nearby conversation",()=>{if(S.canTalk(spatial))openEncounter();});talk.disabled=!S.canTalk(spatial);npcRow.append(talk);}objects.classList.add("extended-room-controls");p.append(objects);renderContextOffer(p,change);renderRoomActivities(p,r,change);
+function openEncounter() {
+  sceneSelection = null;
+  stopSpeech();
+  const result = X.encounter(exploration);
+  exploration = result.world;
+  life = result.conversation;
+  lifeMethod = "choice";
+  lifeCategory = "all";
+  tokens = [];
+  typed = "";
+  mode = "life";
+  render();
+  focusTitle();
 }
-function openContext(id){stopSpeech();const out=C.open(exploration,roomGame,spatial,id);exploration=out.world;roomGame=out.game;life=out.conversation;sceneSelection=null;lifeMethod="choice";lifeCategory="all";tokens=[];typed="";mode="life";render();focusTitle();}
-function renderSceneActions(p,change){
- const inv=D.inventory(roomGame),strip=el("section",undefined,"scene-actions");strip.setAttribute("aria-label","Scene interactions");
- const bag=el("div",undefined,"scene-inventory"),symbol=el("span",inv.symbol);symbol.setAttribute("aria-hidden","true");bag.append(roomInventoryArt(roomViewKit.carried(roomGame)),el("span",inv.label));strip.append(bag);
- const view=D.describe(roomGame,spatial,sceneSelection);
- if(view){strip.append(el("h3",view.name));const row=el("div",undefined,"scene-action-row");for(const a of view.actions){
-  const b=button(a.label,()=>{const out=D.dispatch(roomGame,spatial,sceneSelection,a.type,a.id);if(!out.accepted)return;if(out.conversation){try{if(out.encounter)openContext(out.encounter);else openEncounter();}catch(err){announce(err.message);}return;}roomGame=out.game;change(out.spatial);const msg=a.type==="inspect"?spatial.notice:roomGame.notice;announce(msg);if(document.body.classList.contains("game-view"))globalThis.practiceAudio.readText(msg);},"scene-action");
-  b.setAttribute("aria-label","Scene: "+a.label);b.dataset.roomControl="scene-"+a.type+"-"+a.id;const icon=el("span",a.symbol,"scene-action-icon");icon.setAttribute("aria-hidden","true");b.replaceChildren(icon,el("span",a.label));row.append(b);
- }strip.append(row);if(!view.near)strip.append(el("p","Move closer to interact."));}
- else strip.append(guidance("Tap a person or object in the room to interact."));
- p.append(strip);
+function renderSpatial(p) {
+  const r = S.current(spatial);
+  p.append(
+    el("h3", "Walk around " + r.label),
+    guidance("Select an open tile or use direction buttons. Focus the map to move with arrow keys. Approach a character to talk.")
+  );
+  const map = el("div", undefined, "spatial-map theme-" + r.theme);
+  map.tabIndex = 0;
+  map.setAttribute("role", "group");
+  map.setAttribute("aria-label", "Room movement map");
+  function change(next, focusMap = false) {
+    const previous = spatial,
+      previousRoom = S.current(previous),
+      path = S.route(previousRoom, previous, next),
+      beforeNpc = previousRoom.npc;
+    const active = document.activeElement,
+      control = active?.dataset?.roomControl;
+    spatial = next;
+    render();
+    if (focusMap) document.querySelector(".spatial-map")?.focus();
+    else if (control) {
+      const target = [...document.querySelectorAll("[data-room-control]")].find(b => b.dataset.roomControl === control);
+      if (target && !target.disabled) target.focus();
+      else focusTitle();
+    } else focusTitle();
+    if (!reduceMotion && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const sprite = document.querySelector(".spatial-tile.avatar .room-sprite"),
+        newMap = document.querySelector(".spatial-map");
+      if (sprite && path?.length && typeof sprite.animate === "function") {
+        const tile = newMap.querySelector(".spatial-tile"),
+          gap = parseFloat(getComputedStyle(newMap).columnGap) || 0,
+          dx = tile.offsetWidth + gap,
+          dy = tile.offsetHeight + gap;
+        const frames = [previous, ...path].map(q => ({
+          transform: "translate(" + (q.x - next.x) * dx + "px," + (q.y - next.y) * dy + "px)"
+        }));
+        sprite.animate(frames, { duration: Math.min(700, 90 * path.length), easing: "linear" });
+      }
+      const afterNpc = S.current(next).npc,
+        npcSprite = document.querySelector(".spatial-tile.npc .room-sprite");
+      if (
+        npcSprite &&
+        beforeNpc &&
+        afterNpc &&
+        typeof npcSprite.animate === "function" &&
+        (beforeNpc.x !== afterNpc.x || beforeNpc.y !== afterNpc.y)
+      ) {
+        const tile = newMap.querySelector(".spatial-tile"),
+          gap = parseFloat(getComputedStyle(newMap).columnGap) || 0;
+        npcSprite.animate(
+          [
+            {
+              transform:
+                "translate(" +
+                (beforeNpc.x - afterNpc.x) * (tile.offsetWidth + gap) +
+                "px," +
+                (beforeNpc.y - afterNpc.y) * (tile.offsetHeight + gap) +
+                "px)"
+            },
+            { transform: "translate(0,0)" }
+          ],
+          { duration: 180 }
+        );
+      }
+    }
+    animatePerspective(previous, next);
+    announce(spatial.notice);
+  }
+  const status = el("div", undefined, "walk-status");
+  status.append(el("p", "Avatar position: column " + (spatial.x + 1) + ", row " + (spatial.y + 1) + "."));
+  const motionLabel = el("label", " Reduce motion"),
+    motion = el("input");
+  motion.type = "checkbox";
+  motion.checked = reduceMotion;
+  motion.addEventListener("change", () => {
+    rec = recreation.transition(rec, { type: "access", key: "motion", value: !motion.checked });
+    applyPlayPreferences();
+    motion.checked = reduceMotion;
+    document.querySelectorAll(".room-sprite").forEach(n => n.getAnimations?.().forEach(a => a.cancel()));
+  });
+  motionLabel.prepend(motion);
+  status.append(motionLabel);
+  p.append(status);
+  const keys = { ArrowUp: "north", ArrowDown: "south", ArrowLeft: "west", ArrowRight: "east" };
+  map.addEventListener("keydown", e => {
+    if (e.target === map && Object.hasOwn(keys, e.key)) {
+      e.preventDefault();
+      change(S.step(spatial, keys[e.key]), true);
+    }
+  });
+  for (let y = 0; y < r.height; y++)
+    for (let x = 0; x < r.width; x++) {
+      const here = spatial.x === x && spatial.y === y,
+        o = r.props.find(a => a.x === x && a.y === y),
+        npc = r.npc && r.npc.x === x && r.npc.y === y;
+      const b = button(
+        here ? "You" : o ? "▦" : npc ? "●" : "·",
+        () => {
+          if (o || npc) {
+            const next = D.select(spatial, o ? o.id : "person");
+            sceneSelection = next.selection;
+            change(next.spatial);
+            if (document.body.classList.contains("game-view")) {
+              const v = D.describe(roomGame, spatial, sceneSelection);
+              if (v) globalThis.practiceAudio.readAuthored(v.name + ". " + v.actions.map(a => a.label).join(". "));
+            }
+          } else {
+            sceneSelection = null;
+            change(S.walk(spatial, { x, y }));
+          }
+        },
+        "spatial-tile" + (here ? " avatar" : o ? " furniture" : npc ? " npc" : "")
+      );
+      b.setAttribute(
+        "aria-label",
+        here
+          ? "Your avatar, column " + (x + 1) + ", row " + (y + 1)
+          : o
+            ? "Approach " + o.label
+            : npc
+              ? "Approach " + r.npc.name
+              : "Move to column " + (x + 1) + ", row " + (y + 1)
+      );
+      if (here) b.setAttribute("aria-current", "location");
+      if (sceneSelection?.room === r.id && sceneSelection?.id === (o ? o.id : npc ? "person" : null)) b.classList.add("scene-selected");
+      if (here || npc || o) {
+        const art = el(
+          "span",
+          undefined,
+          "room-sprite " + (here ? "sprite-player" : npc ? "sprite-person" : "sprite-object object-" + o.id)
+        );
+        art.setAttribute("aria-hidden", "true");
+        if (o) art.dataset.object = o.label;
+        if (here) art.dataset.avatar = roomGame.avatar;
+        if (npc) art.dataset.person = r.npc.name.toLowerCase();
+        if (here || npc) art.append(characterIllustration(here ? "Player" : r.npc.name, "waiting", here ? roomGame.avatar : undefined));
+        const cap = el("span", here ? "You" : npc ? r.npc.name : o.label, "tile-caption");
+        cap.setAttribute("aria-hidden", "true");
+        b.replaceChildren(art, cap);
+      }
+      b.tabIndex = -1;
+      map.append(b);
+    }
+  if (document.body.classList.contains("game-view")) {
+    renderPerspectiveRoom(
+      p,
+      change,
+      id => {
+        const next = D.select(spatial, id);
+        sceneSelection = next.selection;
+        change(next.spatial);
+      },
+      id => {
+        exploration = X.move(exploration, id);
+        spatial = null;
+        sceneSelection = null;
+        render();
+        focusTitle();
+      }
+    );
+  }
+  p.append(map);
+  renderSceneActions(p, change);
+  const directions = el("div", undefined, "actions walk-pad");
+  for (const dir of Object.keys(S.dirs)) {
+    const b = button("Move " + dir, () => change(S.step(spatial, dir)), "pad-" + dir);
+    b.dataset.roomControl = dir;
+    directions.append(b);
+  }
+  const advance = button("See what happens next", () => change(S.advance(spatial)));
+  advance.dataset.roomControl = "advance";
+  advance.classList.add("pad-advance");
+  directions.append(advance);
+  p.append(directions, el("p", spatial.notice, "muted"));
+  if (r.npc) p.append(el("p", r.npc.name + " · " + r.npc.routine, "muted"));
+  const objects = el("section", undefined, "room-objects");
+  objects.append(el("h4", "In this room"));
+  const row = () => {
+    const r0 = el("div", undefined, "room-object-row");
+    objects.append(r0);
+    return r0;
+  };
+  for (const o of r.props) {
+    row().append(
+      button("Approach " + o.label, () => change(S.approach(spatial, o.id))),
+      button("Inspect " + o.label, () => change(S.inspect(spatial, o.id)))
+    );
+  }
+  if (r.npc) {
+    const npcRow = row();
+    npcRow.append(button("Approach " + r.npc.name, () => change(S.approach(spatial, "person"))));
+    const talk = button("Start nearby conversation", () => {
+      if (S.canTalk(spatial)) openEncounter();
+    });
+    talk.disabled = !S.canTalk(spatial);
+    npcRow.append(talk);
+  }
+  objects.classList.add("extended-room-controls");
+  p.append(objects);
+  renderContextOffer(p, change);
+  renderRoomActivities(p, r, change);
 }
-function renderContextOffer(p,change){
- const e=C.candidate(roomGame,spatial);if(!e)return;
- const card=el("section",undefined,"context-offer");card.append(el("h3","Something happening nearby"),el("p",e.role==="staff"?"Jordan would like to update their preference.":e.name+" has something to ask you."));
- const engage=button("Listen to "+e.name,()=>{
-  try{openContext(e.id);}catch(err){announce(err.message);}
- },"primary");engage.disabled=!S.canTalk(spatial);card.append(button("Move closer to "+e.name,()=>change(S.approach(spatial,"person"))),engage);
- if(C.canDefer(e.id))card.append(button("Skip this encounter",()=>{roomGame=C.defer(roomGame,spatial,e.id);change(spatial);announce(roomGame.notice);}));
- else card.append(el("p","You may listen now, leave the activity or take a break. Once Jordan communicates a changed preference, it is respected independently of your reply."));
- p.append(card);
+function openContext(id) {
+  stopSpeech();
+  const out = C.open(exploration, roomGame, spatial, id);
+  exploration = out.world;
+  roomGame = out.game;
+  life = out.conversation;
+  sceneSelection = null;
+  lifeMethod = "choice";
+  lifeCategory = "all";
+  tokens = [];
+  typed = "";
+  mode = "life";
+  render();
+  focusTitle();
 }
-function renderRoomActivities(p,r,change){
- const g=roomGame,actions=el("div",undefined,"actions");p.append(el("h3","Avatar appearance"));
- for(const name of G.avatars){const b=button(name+" outfit",()=>{roomGame=G.transition(roomGame,spatial,{type:"avatar",id:name});syncAvatar(avatarKit.update(avatarProfile,"outfit",name));change(spatial);});b.setAttribute("aria-pressed",String(g.avatar===name));actions.append(b);}p.append(actions);
- p.append(el("h3","Optional room activities"),el("p",g.held?"Carrying: "+G.task(g.role,g.held).label:"Carrying: nothing"),el("p",g.notice,"room-activity-notice"));
- const tasks=G.relevant(g,spatial);if(!tasks.length){p.append(el("p","No activity here. You can explore or talk."));return;}
- function act(type,id){roomGame=G.transition(roomGame,spatial,{type,id});change(spatial);announce(roomGame.notice);}
- if(g.role==="staff"&&spatial.id==="living"){
-  p.append(el("p",g.permission?"Jordan has requested a book near the sofa.":"No current request to prepare a book."));
-  const ask=button("Ask Jordan about a book",()=>act("ask"));ask.disabled=!S.canTalk(spatial);const check=button("Check for a changed preference",()=>act("withdraw"));check.disabled=!S.canTalk(spatial)||!g.permission;p.append(ask,check);
- }
- for(const t of tasks){const box=el("section",undefined,"room-task");box.append(el("h4",t.title),el("p",g.placed.includes(t.id)?t.label+" is placed.":t.label+" is available for optional practice."));
-  const row=el("div",undefined,"actions");
-  for(const [type,label,where] of [["pick","Pick up "+t.label,t.source],["return","Return "+t.label,t.source],["place","Place "+t.label,t.dest],["retrieve","Retrieve "+t.label,t.dest]])if(spatial.id===where){const b=button(label,()=>act(type,t.id));b.disabled=!G.can(roomGame,spatial,type,t.id);row.append(b);}
-  box.append(row);p.append(box);
- }
+function renderSceneActions(p, change) {
+  const inv = D.inventory(roomGame),
+    strip = el("section", undefined, "scene-actions");
+  strip.setAttribute("aria-label", "Scene interactions");
+  const bag = el("div", undefined, "scene-inventory"),
+    symbol = el("span", inv.symbol);
+  symbol.setAttribute("aria-hidden", "true");
+  bag.append(roomInventoryArt(roomViewKit.carried(roomGame)), el("span", inv.label));
+  strip.append(bag);
+  const view = D.describe(roomGame, spatial, sceneSelection);
+  if (view) {
+    strip.append(el("h3", view.name));
+    const row = el("div", undefined, "scene-action-row");
+    for (const a of view.actions) {
+      const b = button(
+        a.label,
+        () => {
+          const out = D.dispatch(roomGame, spatial, sceneSelection, a.type, a.id);
+          if (!out.accepted) return;
+          if (out.conversation) {
+            try {
+              if (out.encounter) openContext(out.encounter);
+              else openEncounter();
+            } catch (err) {
+              announce(err.message);
+            }
+            return;
+          }
+          roomGame = out.game;
+          change(out.spatial);
+          const msg = a.type === "inspect" ? spatial.notice : roomGame.notice;
+          announce(msg);
+          if (document.body.classList.contains("game-view")) globalThis.practiceAudio.readText(msg);
+        },
+        "scene-action"
+      );
+      b.setAttribute("aria-label", "Scene: " + a.label);
+      b.dataset.roomControl = "scene-" + a.type + "-" + a.id;
+      const icon = el("span", a.symbol, "scene-action-icon");
+      icon.setAttribute("aria-hidden", "true");
+      b.replaceChildren(icon, el("span", a.label));
+      row.append(b);
+    }
+    strip.append(row);
+    if (!view.near) strip.append(el("p", "Move closer to interact."));
+  } else strip.append(guidance("Tap a person or object in the room to interact."));
+  p.append(strip);
+}
+function renderContextOffer(p, change) {
+  const e = C.candidate(roomGame, spatial);
+  if (!e) return;
+  const card = el("section", undefined, "context-offer");
+  card.append(
+    el("h3", "Something happening nearby"),
+    el("p", e.role === "staff" ? "Jordan would like to update their preference." : e.name + " has something to ask you.")
+  );
+  const engage = button(
+    "Listen to " + e.name,
+    () => {
+      try {
+        openContext(e.id);
+      } catch (err) {
+        announce(err.message);
+      }
+    },
+    "primary"
+  );
+  engage.disabled = !S.canTalk(spatial);
+  card.append(
+    button("Move closer to " + e.name, () => change(S.approach(spatial, "person"))),
+    engage
+  );
+  if (C.canDefer(e.id))
+    card.append(
+      button("Skip this encounter", () => {
+        roomGame = C.defer(roomGame, spatial, e.id);
+        change(spatial);
+        announce(roomGame.notice);
+      })
+    );
+  else
+    card.append(
+      el(
+        "p",
+        "You may listen now, leave the activity or take a break. Once Jordan communicates a changed preference, it is respected independently of your reply."
+      )
+    );
+  p.append(card);
+}
+function renderRoomActivities(p, r, change) {
+  const g = roomGame,
+    actions = el("div", undefined, "actions");
+  p.append(el("h3", "Avatar appearance"));
+  for (const name of G.avatars) {
+    const b = button(name + " outfit", () => {
+      roomGame = G.transition(roomGame, spatial, { type: "avatar", id: name });
+      syncAvatar(avatarKit.update(avatarProfile, "outfit", name));
+      change(spatial);
+    });
+    b.setAttribute("aria-pressed", String(g.avatar === name));
+    actions.append(b);
+  }
+  p.append(actions);
+  p.append(
+    el("h3", "Optional room activities"),
+    el("p", g.held ? "Carrying: " + G.task(g.role, g.held).label : "Carrying: nothing"),
+    el("p", g.notice, "room-activity-notice")
+  );
+  const tasks = G.relevant(g, spatial);
+  if (!tasks.length) {
+    p.append(el("p", "No activity here. You can explore or talk."));
+    return;
+  }
+  function act(type, id) {
+    roomGame = G.transition(roomGame, spatial, { type, id });
+    change(spatial);
+    announce(roomGame.notice);
+  }
+  if (g.role === "staff" && spatial.id === "living") {
+    p.append(el("p", g.permission ? "Jordan has requested a book near the sofa." : "No current request to prepare a book."));
+    const ask = button("Ask Jordan about a book", () => act("ask"));
+    ask.disabled = !S.canTalk(spatial);
+    const check = button("Check for a changed preference", () => act("withdraw"));
+    check.disabled = !S.canTalk(spatial) || !g.permission;
+    p.append(ask, check);
+  }
+  for (const t of tasks) {
+    const box = el("section", undefined, "room-task");
+    box.append(
+      el("h4", t.title),
+      el("p", g.placed.includes(t.id) ? t.label + " is placed." : t.label + " is available for optional practice.")
+    );
+    const row = el("div", undefined, "actions");
+    for (const [type, label, where] of [
+      ["pick", "Pick up " + t.label, t.source],
+      ["return", "Return " + t.label, t.source],
+      ["place", "Place " + t.label, t.dest],
+      ["retrieve", "Retrieve " + t.label, t.dest]
+    ])
+      if (spatial.id === where) {
+        const b = button(label, () => act(type, t.id));
+        b.disabled = !G.can(roomGame, spatial, type, t.id);
+        row.append(b);
+      }
+    box.append(row);
+    p.append(box);
+  }
 }

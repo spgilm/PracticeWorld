@@ -1,167 +1,348 @@
 /** On-demand script loading. Heavy files (recorded voices, staff translations) load only when a screen needs them,
  * from the jsDelivr CDN for this exact commit when known, with the same site as the fallback. Features come from this site. */
-const practiceLoader=(()=>{
- "use strict";
- const REPO="spgilm/PracticeWorld";
- // Files kept out of index.html on purpose. tests/maintenance-structure.test.js reads this list.
- const lazy={
-  dialogue:[...Array.from({length:8},(_,i)=>"src/dialogue-clips-"+i+".js"),...Array.from({length:4},(_,i)=>"src/dialogue-extra-"+i+".js")],
-  staffLanguage:["src/staff-lang-rules.js","src/staff-lang-courses-a.js","src/staff-lang-courses-b.js","src/staff-lang-courses-c.js","src/staff-lang-courses-d.js","src/staff-lang-talks.js","src/staff-lang-practice.js","src/staff-lang-tools.js","src/staff-lang-shifts.js","src/staff-lang-glossary.js","src/staff-lang-ethics.js"],
-  qr:["src/qrcode-vendor.js"],
-  // Big features. The first load holds only their doors (src/doors.js); the rest arrives when a door opens (item 194).
-  search:["src/search-index.js","src/search-list.js","src/ui-search.js"],
-  linkCode:["src/link-code.js"],
-  switchKeyboard:["src/switch-keyboard.js","src/ui-switch-keyboard.js"],
-  storyMaker:["src/story-maker.js","src/ui-story-maker.js"],
-  phone:["src/practice-phone.js","src/scam-check.js","src/sign-in-practice.js","src/fix-it.js","src/online-shop.js","src/pay-list.js","src/bank-app.js","src/ai-smarts.js","src/sharing-circles.js","src/ui-phone-apps.js","src/ui-practice-phone.js"],
-  jobTasks:["src/job-tasks.js","src/ui-job-tasks.js"],
-  musicMaker:["src/music-maker.js","src/ui-music-maker.js"],
-  health:["src/body-map.js","src/health-cards.js","src/food-labels.js","src/calm-plan.js","src/ui-health.js"],
-  picks:["src/ui-pick-row.js"],
-  paint:["src/paint.js"],
-  paintStudio:["src/ui-paint.js"],
-  jigsaw:["src/jigsaw.js","src/ui-jigsaw.js"],
-  words:["src/word-games.js","src/ui-word-games.js"],
-  together:["src/together.js","src/ui-together.js"],
-  cookAlong:["src/cook-along.js","src/ui-cook-along.js"],
-  garden:["src/garden.js","src/ui-garden.js"],
-  comic:["src/comic.js","src/ui-comic.js"],
-  surprise:["src/daily-surprise.js","src/ui-surprise.js"],
-  petSchool:["src/pet-school.js","src/ui-pet-school.js"],
-  placeSounds:["src/place-sounds.js","src/ui-place-sounds.js"],
-  apartment:["src/apartment.js","src/ui-apartment.js"],
-  townArt:["src/town-art.js"],
-  street:["src/street.js","src/street-art.js","src/town-people.js","src/weather.js","src/town-map.js","src/ride-booking.js","src/ui-street.js"],
-  rights:["src/voting.js","src/decide.js","src/home-choice.js","src/letter-builder.js","src/work-supports.js","src/ui-rights.js"],
-  celebrations:["src/celebrations.js","src/ui-celebrations.js"],
-  movement:["src/movement.js","src/ui-movement.js"],
-  quiet:["src/quiet-space.js","src/ui-quiet-space.js"],
-  memoryPage:["src/ui-memory-page.js"],
-  player:["src/story-voice.js","src/story-levels.js","src/say-it.js","src/acting.js","src/ui-story-player.js"],
-  resume:["src/resume.js","src/job-application.js"],
-  stories:["src/story-deep.js","src/stories-online.js","src/stories-health.js","src/stories-people.js","src/stories-jobs.js","src/stories-town.js","src/job-community.js","src/ui-job-community.js"],
-  conversations:["src/convo.js"],
-  lessons:["src/lessons.js","src/role-practice.js","src/student-situations.js","src/practice-tools.js","src/ui-practice-scene.js","src/ui-lessons.js"],
-  games:["src/game-memory.js","src/game-find.js","src/game-route.js","src/game-sort.js","src/ui-sort-board.js","src/lemonade.js","src/ui-games.js"],
-  chapters:["src/town-event-stories.js","src/chapters-more.js","src/chapters.js","src/ui-chapters.js"],
-  mainStreet:["src/ui-main-street.js"],
-  talk:["src/phone-sims.js","src/ai-partner.js","src/advocacy-cards.js","src/tone.js","src/ui-talk.js"],
-  tools:["src/my-tools.js","src/ui-my-tools.js"],
-  living:["src/recipes.js","src/money2.js","src/chores.js","src/grocery-trip.js","src/med-routine.js","src/time-skills.js","src/ui-living.js"],
-  supporter:["src/goals.js","src/ui-supporter.js"],
-  supporterCorner:["src/supporter-tips.js","src/ui-supporter-corner.js"],
-  work:["src/careers.js","src/job-shadow.js","src/benefits.js","src/workday-sim.js","src/job-coach.js","src/ui-work.js"],
-  workMore:["src/work-week.js","src/pay-basics.js","src/job-site.js","src/ui-work-more.js"],
-  business:["src/small-business.js","src/ui-small-business.js"],
-  interview:["src/interview-studio.js","src/interview.js","src/ui-interview.js"],
-  travel:["src/travel.js","src/ui-travel.js"],
-  practice:["src/money.js","src/ui-money.js","src/meeting.js","src/ui-meeting.js","src/feelings.js","src/ui-feelings.js"],
-  stepVideo:["src/video-store.js","src/ui-step-video.js"],
-  setup:["src/backup.js","src/ui-backup.js","src/share-setup.js","src/ui-share-setup.js","src/setup-wizard.js","src/ui-setup-wizard.js"],
-  tour:["src/tour.js","src/ui-tour.js"],
-  visit:["src/visit.js","src/ui-visit.js"],
-  account:["src/ui-account.js"],
-  demo:["src/demo-data.js"],
-  // The Staff academy: courses, shifts, notes, glossary and records. Most visits never open it (item 95).
-  academy:["src/refresher.js","src/academy-link.js","src/staff-courses-more.js","src/staff-academy.js","src/ethics-code.js","src/states/index.js","src/doc-coach.js","src/shift-sim.js","src/practice-record.js","src/course-scenes.js","src/glossary.js","src/ui-glossary.js","src/team-dashboard.js","src/ui-team-dashboard.js","src/ui-ethics.js","src/learning-paths.js","src/staff-talks.js","src/observe.js","src/teaching-plan.js","src/team-plan.js","src/ui-staff-practice.js","src/ui-learning-paths.js","src/ui-staff-academy.js","src/ui-staff-tools.js"],
-  // Where each story line starts in its recording (item 93). Made by scripts/story-voices.js.
-  storyVoice:["src/story-voice-index.js"],
-  // Sync loads only once someone is signed in (item 82).
-  sync:["src/sync.js","src/photo-sync.js"]
- };
- /** Groups whose code uses another group's data. Those load first. */
- const needs={
-  stories:["resume","player","townArt"], chapters:["player","townArt"], storyMaker:["player","linkCode"], phone:["games","talk"], jobTasks:["games","townArt"], movement:["musicMaker"], apartment:["picks","paint"], paintStudio:["picks","paint"], jigsaw:["picks"], words:["picks"], together:["picks"], cookAlong:["living"], comic:["picks","linkCode"], placeSounds:["picks","townArt"], street:["placeSounds","games","picks","stories","mainStreet"], health:["picks"], rights:["picks","games","townArt"], celebrations:["picks"], lessons:["conversations"], talk:["conversations"], mainStreet:["placeSounds","stories","chapters"],
-  living:["talk","tools","games"], supporter:["stories","chapters"], supporterCorner:["supporter","stories"], work:["picks","stories","resume","supporter"], workMore:["work","practice"], business:["picks"],
-  interview:["picks"], travel:["stories"], demo:["tools","interview","practice"]
- };
- /** A group and everything it needs, in loading order, each once. */
- function order(name,list=[]){
-  for(const other of needs[name]||[]) if(!list.includes(other)) order(other,list);
-  if(!list.includes(name)) list.push(name);
-  return list;
- }
- const pending=new Map(), warmed=new Set();
- // The build joins each group into one file (scripts/bundle.js) and lists the names in build-info.js.
- const bundled=name=>Array.isArray(globalThis.practiceBuild?.bundles)&&globalThis.practiceBuild.bundles.includes(name);
- const bundlePath=name=>"src/bundles/"+name+".js";
- const commit=()=>{ const c=globalThis.practiceBuild?.commit; return typeof c==="string"&&/^[0-9a-f]{7,40}$/.test(c)?c:null; };
- /**
-  * Where a repository file is served from.
-  * @param {string} path Repository-relative path such as "src/dialogue-clips-0.js".
-  * @param {{cdn?:boolean}} [options] Use the CDN when a commit is known (default true).
-  * @returns {string}
-  */
- function assetUrl(path,options={}){
-  const clean=String(path).replace(/^\/+/,"");
-  const c=commit();
-  return options.cdn!==false&&c?"https://cdn.jsdelivr.net/gh/"+REPO+"@"+c+"/"+clean:clean;
- }
- function inject(src){
-  return new Promise((resolve,reject)=>{
-   const s=document.createElement("script");
-   s.src=src; s.async=true;
-   s.onload=()=>resolve();
-   s.onerror=()=>{ s.remove(); reject(new Error("Could not load "+src)); };
-   document.head.append(s);
-  });
- }
- /**
-  * Load a classic script once. Tries the CDN, then the same site.
-  * @param {string} path Repository-relative path.
-  * @returns {Promise<void>}
-  */
- function loadScript(path){
-  if(pending.has(path)) return pending.get(path);
-  const cdn=assetUrl(path), local=assetUrl(path,{cdn:false});
-  const job=inject(cdn).catch(()=>cdn===local?Promise.reject(new Error("Could not load "+path)):inject(local));
-  pending.set(path,job.catch(error=>{ pending.delete(path); throw error; }));
-  return pending.get(path);
- }
- /** Load several scripts in order. */
- const loadAll=paths=>paths.reduce((chain,p)=>chain.then(()=>loadScript(p)),Promise.resolve());
- /** Start downloading files early without running them, so opening them later is quick. */
- function warm(paths,options={}){
-  for(const path of paths){
-   const href=assetUrl(path,options);
-   if(pending.has(path)||warmed.has(href)) continue;
-   warmed.add(href);
-   const link=document.createElement("link");
-   link.rel="preload"; link.as="script"; link.href=href;
-   document.head.append(link);
+const practiceLoader = (() => {
+  "use strict";
+  const REPO = "spgilm/PracticeWorld";
+  // Files kept out of index.html on purpose. tests/maintenance-structure.test.js reads this list.
+  const lazy = {
+    dialogue: [
+      ...Array.from({ length: 8 }, (_, i) => "src/dialogue-clips-" + i + ".js"),
+      ...Array.from({ length: 4 }, (_, i) => "src/dialogue-extra-" + i + ".js")
+    ],
+    staffLanguage: [
+      "src/staff-lang-rules.js",
+      "src/staff-lang-courses-a.js",
+      "src/staff-lang-courses-b.js",
+      "src/staff-lang-courses-c.js",
+      "src/staff-lang-courses-d.js",
+      "src/staff-lang-talks.js",
+      "src/staff-lang-practice.js",
+      "src/staff-lang-tools.js",
+      "src/staff-lang-shifts.js",
+      "src/staff-lang-glossary.js",
+      "src/staff-lang-ethics.js"
+    ],
+    qr: ["src/qrcode-vendor.js"],
+    // Big features. The first load holds only their doors (src/doors.js); the rest arrives when a door opens (item 194).
+    search: ["src/search-index.js", "src/search-list.js", "src/ui-search.js"],
+    linkCode: ["src/link-code.js"],
+    switchKeyboard: ["src/switch-keyboard.js", "src/ui-switch-keyboard.js"],
+    storyMaker: ["src/story-maker.js", "src/ui-story-maker.js"],
+    phone: [
+      "src/practice-phone.js",
+      "src/scam-check.js",
+      "src/sign-in-practice.js",
+      "src/fix-it.js",
+      "src/online-shop.js",
+      "src/pay-list.js",
+      "src/bank-app.js",
+      "src/ai-smarts.js",
+      "src/sharing-circles.js",
+      "src/ui-phone-apps.js",
+      "src/ui-practice-phone.js"
+    ],
+    jobTasks: ["src/job-tasks.js", "src/ui-job-tasks.js"],
+    musicMaker: ["src/music-maker.js", "src/ui-music-maker.js"],
+    health: ["src/body-map.js", "src/health-cards.js", "src/food-labels.js", "src/calm-plan.js", "src/ui-health.js"],
+    picks: ["src/ui-pick-row.js"],
+    paint: ["src/paint.js"],
+    paintStudio: ["src/ui-paint.js"],
+    jigsaw: ["src/jigsaw.js", "src/ui-jigsaw.js"],
+    words: ["src/word-games.js", "src/ui-word-games.js"],
+    together: ["src/together.js", "src/ui-together.js"],
+    cookAlong: ["src/cook-along.js", "src/ui-cook-along.js"],
+    garden: ["src/garden.js", "src/ui-garden.js"],
+    comic: ["src/comic.js", "src/ui-comic.js"],
+    surprise: ["src/daily-surprise.js", "src/ui-surprise.js"],
+    petSchool: ["src/pet-school.js", "src/ui-pet-school.js"],
+    placeSounds: ["src/place-sounds.js", "src/ui-place-sounds.js"],
+    apartment: ["src/apartment.js", "src/ui-apartment.js"],
+    townArt: ["src/town-art.js"],
+    street: [
+      "src/street.js",
+      "src/street-art.js",
+      "src/town-people.js",
+      "src/weather.js",
+      "src/town-map.js",
+      "src/ride-booking.js",
+      "src/ui-street.js"
+    ],
+    rights: ["src/voting.js", "src/decide.js", "src/home-choice.js", "src/letter-builder.js", "src/work-supports.js", "src/ui-rights.js"],
+    celebrations: ["src/celebrations.js", "src/ui-celebrations.js"],
+    movement: ["src/movement.js", "src/ui-movement.js"],
+    quiet: ["src/quiet-space.js", "src/ui-quiet-space.js"],
+    memoryPage: ["src/ui-memory-page.js"],
+    player: ["src/story-voice.js", "src/story-levels.js", "src/say-it.js", "src/acting.js", "src/ui-story-player.js"],
+    resume: ["src/resume.js", "src/job-application.js"],
+    stories: [
+      "src/story-deep.js",
+      "src/stories-online.js",
+      "src/stories-health.js",
+      "src/stories-people.js",
+      "src/stories-jobs.js",
+      "src/stories-town.js",
+      "src/job-community.js",
+      "src/ui-job-community.js"
+    ],
+    conversations: ["src/convo.js"],
+    lessons: [
+      "src/lessons.js",
+      "src/role-practice.js",
+      "src/student-situations.js",
+      "src/practice-tools.js",
+      "src/ui-practice-scene.js",
+      "src/ui-lessons.js"
+    ],
+    games: [
+      "src/game-memory.js",
+      "src/game-find.js",
+      "src/game-route.js",
+      "src/game-sort.js",
+      "src/ui-sort-board.js",
+      "src/lemonade.js",
+      "src/ui-games.js"
+    ],
+    chapters: ["src/town-event-stories.js", "src/chapters-more.js", "src/chapters.js", "src/ui-chapters.js"],
+    mainStreet: ["src/ui-main-street.js"],
+    talk: ["src/phone-sims.js", "src/ai-partner.js", "src/advocacy-cards.js", "src/tone.js", "src/ui-talk.js"],
+    tools: ["src/my-tools.js", "src/ui-my-tools.js"],
+    living: [
+      "src/recipes.js",
+      "src/money2.js",
+      "src/chores.js",
+      "src/grocery-trip.js",
+      "src/med-routine.js",
+      "src/time-skills.js",
+      "src/ui-living.js"
+    ],
+    supporter: ["src/goals.js", "src/ui-supporter.js"],
+    supporterCorner: ["src/supporter-tips.js", "src/ui-supporter-corner.js"],
+    work: ["src/careers.js", "src/job-shadow.js", "src/benefits.js", "src/workday-sim.js", "src/job-coach.js", "src/ui-work.js"],
+    workMore: ["src/work-week.js", "src/pay-basics.js", "src/job-site.js", "src/ui-work-more.js"],
+    business: ["src/small-business.js", "src/ui-small-business.js"],
+    interview: ["src/interview-studio.js", "src/interview.js", "src/ui-interview.js"],
+    travel: ["src/travel.js", "src/ui-travel.js"],
+    practice: ["src/money.js", "src/ui-money.js", "src/meeting.js", "src/ui-meeting.js", "src/feelings.js", "src/ui-feelings.js"],
+    stepVideo: ["src/video-store.js", "src/ui-step-video.js"],
+    setup: [
+      "src/backup.js",
+      "src/ui-backup.js",
+      "src/share-setup.js",
+      "src/ui-share-setup.js",
+      "src/setup-wizard.js",
+      "src/ui-setup-wizard.js"
+    ],
+    tour: ["src/tour.js", "src/ui-tour.js"],
+    visit: ["src/visit.js", "src/ui-visit.js"],
+    account: ["src/ui-account.js"],
+    demo: ["src/demo-data.js"],
+    // The Staff academy: courses, shifts, notes, glossary and records. Most visits never open it (item 95).
+    academy: [
+      "src/refresher.js",
+      "src/academy-link.js",
+      "src/staff-courses-more.js",
+      "src/staff-academy.js",
+      "src/ethics-code.js",
+      "src/states/index.js",
+      "src/doc-coach.js",
+      "src/shift-sim.js",
+      "src/practice-record.js",
+      "src/course-scenes.js",
+      "src/glossary.js",
+      "src/ui-glossary.js",
+      "src/team-dashboard.js",
+      "src/ui-team-dashboard.js",
+      "src/ui-ethics.js",
+      "src/learning-paths.js",
+      "src/staff-talks.js",
+      "src/observe.js",
+      "src/teaching-plan.js",
+      "src/team-plan.js",
+      "src/ui-staff-practice.js",
+      "src/ui-learning-paths.js",
+      "src/ui-staff-academy.js",
+      "src/ui-staff-tools.js"
+    ],
+    // Where each story line starts in its recording (item 93). Made by scripts/story-voices.js.
+    storyVoice: ["src/story-voice-index.js"],
+    // Sync loads only once someone is signed in (item 82).
+    sync: ["src/sync.js", "src/photo-sync.js"]
+  };
+  /** Groups whose code uses another group's data. Those load first. */
+  const needs = {
+    stories: ["resume", "player", "townArt"],
+    chapters: ["player", "townArt"],
+    storyMaker: ["player", "linkCode"],
+    phone: ["games", "talk"],
+    jobTasks: ["games", "townArt"],
+    movement: ["musicMaker"],
+    apartment: ["picks", "paint"],
+    paintStudio: ["picks", "paint"],
+    jigsaw: ["picks"],
+    words: ["picks"],
+    together: ["picks"],
+    cookAlong: ["living"],
+    comic: ["picks", "linkCode"],
+    placeSounds: ["picks", "townArt"],
+    street: ["placeSounds", "games", "picks", "stories", "mainStreet"],
+    health: ["picks"],
+    rights: ["picks", "games", "townArt"],
+    celebrations: ["picks"],
+    lessons: ["conversations"],
+    talk: ["conversations"],
+    mainStreet: ["placeSounds", "stories", "chapters"],
+    living: ["talk", "tools", "games"],
+    supporter: ["stories", "chapters"],
+    supporterCorner: ["supporter", "stories"],
+    work: ["picks", "stories", "resume", "supporter"],
+    workMore: ["work", "practice"],
+    business: ["picks"],
+    interview: ["picks"],
+    travel: ["stories"],
+    demo: ["tools", "interview", "practice"]
+  };
+  /** A group and everything it needs, in loading order, each once. */
+  function order(name, list = []) {
+    for (const other of needs[name] || []) if (!list.includes(other)) order(other, list);
+    if (!list.includes(name)) list.push(name);
+    return list;
   }
- }
- const groups=new Map();
- /** One group on its own: the joined file from this site, or its separate files if that fails. */
- function loadOne(name){
-  if(!groups.has(name)){
-   const separate=()=>{ warm(lazy[name]); return loadAll(lazy[name]); };
-   const job=bundled(name)?inject(bundlePath(name)).then(()=>{ for(const path of lazy[name]) pending.set(path,Promise.resolve()); },separate):separate();
-   groups.set(name,job.catch(error=>{ groups.delete(name); throw error; }));
+  const pending = new Map(),
+    warmed = new Set();
+  // The build joins each group into one file (scripts/bundle.js) and lists the names in build-info.js.
+  const bundled = name => Array.isArray(globalThis.practiceBuild?.bundles) && globalThis.practiceBuild.bundles.includes(name);
+  const bundlePath = name => "src/bundles/" + name + ".js";
+  const commit = () => {
+    const c = globalThis.practiceBuild?.commit;
+    return typeof c === "string" && /^[0-9a-f]{7,40}$/.test(c) ? c : null;
+  };
+  /**
+   * Where a repository file is served from.
+   * @param {string} path Repository-relative path such as "src/dialogue-clips-0.js".
+   * @param {{cdn?:boolean}} [options] Use the CDN when a commit is known (default true).
+   * @returns {string}
+   */
+  function assetUrl(path, options = {}) {
+    const clean = String(path).replace(/^\/+/, "");
+    const c = commit();
+    return options.cdn !== false && c ? "https://cdn.jsdelivr.net/gh/" + REPO + "@" + c + "/" + clean : clean;
   }
-  return groups.get(name);
- }
- /** Load a named group and what it needs: all downloads start at once, then run in order. */
- const loadGroup=name=>{ warmGroup(name); return order(name).reduce((chain,n)=>chain.then(()=>loadOne(n)),Promise.resolve()); };
- /** Start downloading a group early, without running it. */
- function warmGroup(name){
-  for(const n of order(name)) if(!groups.has(n)){ if(bundled(n)) warm([bundlePath(n)],{cdn:false}); else warm(lazy[n]); }
- }
- /** Shows a small "Opening…" note when a job takes longer than a moment. Returns the same promise. */
- function busy(job,text){
-  let note=null;
-  const timer=setTimeout(()=>{
-   note=document.createElement("p");
-   note.className="loading-note"; note.setAttribute("role","status"); note.textContent=text;
-   // An open dialog covers the page, so the note goes inside it.
-   ([...document.querySelectorAll("dialog[open]")].pop()||document.body).append(note);
-  },350);
-  const done=()=>{ clearTimeout(timer); note?.remove(); };
-  job.then(done,done);
-  return job;
- }
- const api={lazy,needs,order,busy,assetUrl,bundlePath,loadScript,loadAll,loadGroup,warm,warmGroup,loaded:path=>pending.has(path)};
- if(typeof module!=="undefined") module.exports=api;
- globalThis.practiceLoader=api;
- return api;
+  function inject(src) {
+    return new Promise((resolve, reject) => {
+      const s = document.createElement("script");
+      s.src = src;
+      s.async = true;
+      s.onload = () => resolve();
+      s.onerror = () => {
+        s.remove();
+        reject(new Error("Could not load " + src));
+      };
+      document.head.append(s);
+    });
+  }
+  /**
+   * Load a classic script once. Tries the CDN, then the same site.
+   * @param {string} path Repository-relative path.
+   * @returns {Promise<void>}
+   */
+  function loadScript(path) {
+    if (pending.has(path)) return pending.get(path);
+    const cdn = assetUrl(path),
+      local = assetUrl(path, { cdn: false });
+    const job = inject(cdn).catch(() => (cdn === local ? Promise.reject(new Error("Could not load " + path)) : inject(local)));
+    pending.set(
+      path,
+      job.catch(error => {
+        pending.delete(path);
+        throw error;
+      })
+    );
+    return pending.get(path);
+  }
+  /** Load several scripts in order. */
+  const loadAll = paths => paths.reduce((chain, p) => chain.then(() => loadScript(p)), Promise.resolve());
+  /** Start downloading files early without running them, so opening them later is quick. */
+  function warm(paths, options = {}) {
+    for (const path of paths) {
+      const href = assetUrl(path, options);
+      if (pending.has(path) || warmed.has(href)) continue;
+      warmed.add(href);
+      const link = document.createElement("link");
+      link.rel = "preload";
+      link.as = "script";
+      link.href = href;
+      document.head.append(link);
+    }
+  }
+  const groups = new Map();
+  /** One group on its own: the joined file from this site, or its separate files if that fails. */
+  function loadOne(name) {
+    if (!groups.has(name)) {
+      const separate = () => {
+        warm(lazy[name]);
+        return loadAll(lazy[name]);
+      };
+      const job = bundled(name)
+        ? inject(bundlePath(name)).then(() => {
+            for (const path of lazy[name]) pending.set(path, Promise.resolve());
+          }, separate)
+        : separate();
+      groups.set(
+        name,
+        job.catch(error => {
+          groups.delete(name);
+          throw error;
+        })
+      );
+    }
+    return groups.get(name);
+  }
+  /** Load a named group and what it needs: all downloads start at once, then run in order. */
+  const loadGroup = name => {
+    warmGroup(name);
+    return order(name).reduce((chain, n) => chain.then(() => loadOne(n)), Promise.resolve());
+  };
+  /** Start downloading a group early, without running it. */
+  function warmGroup(name) {
+    for (const n of order(name))
+      if (!groups.has(n)) {
+        if (bundled(n)) warm([bundlePath(n)], { cdn: false });
+        else warm(lazy[n]);
+      }
+  }
+  /** Shows a small "Opening…" note when a job takes longer than a moment. Returns the same promise. */
+  function busy(job, text) {
+    let note = null;
+    const timer = setTimeout(() => {
+      note = document.createElement("p");
+      note.className = "loading-note";
+      note.setAttribute("role", "status");
+      note.textContent = text;
+      // An open dialog covers the page, so the note goes inside it.
+      ([...document.querySelectorAll("dialog[open]")].pop() || document.body).append(note);
+    }, 350);
+    const done = () => {
+      clearTimeout(timer);
+      note?.remove();
+    };
+    job.then(done, done);
+    return job;
+  }
+  const api = {
+    lazy,
+    needs,
+    order,
+    busy,
+    assetUrl,
+    bundlePath,
+    loadScript,
+    loadAll,
+    loadGroup,
+    warm,
+    warmGroup,
+    loaded: path => pending.has(path)
+  };
+  if (typeof module !== "undefined") module.exports = api;
+  globalThis.practiceLoader = api;
+  return api;
 })();

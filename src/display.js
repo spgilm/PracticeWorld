@@ -5,35 +5,109 @@
  * the reading options from Play preferences. The setup lock hides schedule editing and other setup controls.
  */
 const practiceDisplay = (() => {
-  const KEY = "practiceworld.display.v1", LOCK = "practiceworld.setup-lock";
-  const themes = [["standard", "Standard"], ["calm", "Calm"], ["dark", "Dark"], ["contrast", "High contrast"]];
-  const toggles = [["reduce-motion", "Reduce motion everywhere"], ["big-buttons", "Bigger buttons"], ["easy-font", "Reading-friendly font"]];
+  const KEY = "practiceworld.display.v1",
+    LOCK = "practiceworld.setup-lock";
+  const themes = [
+    ["standard", "Standard"],
+    ["calm", "Calm"],
+    ["dark", "Dark"],
+    ["contrast", "High contrast"]
+  ];
+  const toggles = [
+    ["reduce-motion", "Reduce motion everywhere"],
+    ["big-buttons", "Bigger buttons"],
+    ["easy-font", "Reading-friendly font"]
+  ];
   const reading = ["text-first", "roomy", "wide-controls", "letters-wide", "letters-wider", "lines-wide", "lines-wider"];
   // Someone whose device asks for more contrast starts with the high-contrast theme until they choose one.
   const wantsContrast = typeof matchMedia === "function" && matchMedia("(prefers-contrast: more)").matches;
   let state = { theme: wantsContrast ? "contrast" : "standard", on: [] };
-  try { const saved = JSON.parse(localStorage.getItem(KEY) || "null"); if (saved && themes.some(([t]) => t === saved.theme) && Array.isArray(saved.on)) state = { theme: saved.theme, on: saved.on.filter(c => [...toggles.map(([c]) => c), ...reading].includes(c)) }; } catch { /* defaults */ }
+  try {
+    const saved = JSON.parse(localStorage.getItem(KEY) || "null");
+    if (saved && themes.some(([t]) => t === saved.theme) && Array.isArray(saved.on))
+      state = { theme: saved.theme, on: saved.on.filter(c => [...toggles.map(([c]) => c), ...reading].includes(c)) };
+  } catch {
+    /* defaults */
+  }
   let locked = false;
-  try { locked = localStorage.getItem(LOCK) === "on"; } catch { /* unlocked */ }
+  try {
+    locked = localStorage.getItem(LOCK) === "on";
+  } catch {
+    /* unlocked */
+  }
   function apply() {
-    const html = document.documentElement, body = document.body;
+    const html = document.documentElement,
+      body = document.body;
     for (const [t] of themes) html.classList.toggle("theme-" + t, state.theme === t && t !== "standard");
     if (body) {
       for (const c of [...toggles.map(([c]) => c), ...reading]) body.classList.toggle(c, state.on.includes(c));
       body.classList.toggle("setup-locked", locked);
     }
   }
-  function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch { /* not saved */ } }
-  function setTheme(theme) { if (themes.some(([t]) => t === theme)) { state.theme = theme; save(); apply(); } }
-  function setOption(cls, on) { state.on = state.on.filter(c => c !== cls); if (on) state.on.push(cls); save(); apply(); }
-  function setLocked(value) { locked = value === true; try { localStorage.setItem(LOCK, locked ? "on" : "off"); } catch { /* not saved */ } apply(); }
-  if (typeof document !== "undefined") { apply(); if (!document.body) document.addEventListener("DOMContentLoaded", apply, { once: true }); }
-  return { themes, toggles, get: () => ({ theme: state.theme, on: [...state.on] }), isLocked: () => locked, setTheme, setOption, setLocked, apply };
+  function save() {
+    try {
+      localStorage.setItem(KEY, JSON.stringify(state));
+    } catch {
+      /* not saved */
+    }
+  }
+  function setTheme(theme) {
+    if (themes.some(([t]) => t === theme)) {
+      state.theme = theme;
+      save();
+      apply();
+    }
+  }
+  function setOption(cls, on) {
+    state.on = state.on.filter(c => c !== cls);
+    if (on) state.on.push(cls);
+    save();
+    apply();
+  }
+  function setLocked(value) {
+    locked = value === true;
+    try {
+      localStorage.setItem(LOCK, locked ? "on" : "off");
+    } catch {
+      /* not saved */
+    }
+    apply();
+  }
+  if (typeof document !== "undefined") {
+    apply();
+    if (!document.body) document.addEventListener("DOMContentLoaded", apply, { once: true });
+  }
+  return {
+    themes,
+    toggles,
+    get: () => ({ theme: state.theme, on: [...state.on] }),
+    isLocked: () => locked,
+    setTheme,
+    setOption,
+    setLocked,
+    apply
+  };
 })();
 globalThis.practiceDisplay = practiceDisplay;
 // Letter and line spacing (item 94): one choice each, stored as display classes.
-if (typeof practiceSettings !== "undefined") for (const [id, label, wide, wider] of [["letters", "Space between letters", "letters-wide", "letters-wider"], ["lines", "Space between lines", "lines-wide", "lines-wider"]]) {
-  practiceSettings.register({ id, group: "Reading comfort", label, type: "select", options: [["", "Standard"], [wide, "Wide"], [wider, "Extra wide"]],
-    get: () => [wide, wider].find(c => practiceDisplay.get().on.includes(c)) || "",
-    set: v => { for (const c of [wide, wider]) practiceDisplay.setOption(c, c === v); } });
-}
+if (typeof practiceSettings !== "undefined")
+  for (const [id, label, wide, wider] of [
+    ["letters", "Space between letters", "letters-wide", "letters-wider"],
+    ["lines", "Space between lines", "lines-wide", "lines-wider"]
+  ]) {
+    practiceSettings.register({
+      id,
+      group: "Reading comfort",
+      label,
+      type: "select",
+      options: [
+        ["", "Standard"],
+        [wide, "Wide"],
+        [wider, "Extra wide"]
+      ],
+      get: () => [wide, wider].find(c => practiceDisplay.get().on.includes(c)) || "",
+      set: v => {
+        for (const c of [wide, wider]) practiceDisplay.setOption(c, c === v);
+      }
+    });
+  }

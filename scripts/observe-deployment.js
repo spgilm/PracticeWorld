@@ -9,7 +9,8 @@
 const fs = require("node:fs");
 const crypto = require("node:crypto");
 const base = process.env.LIVE_URL || "https://practiceworld.onrender.com/";
-const WAIT_MS = Number(process.env.LIVE_WAIT_MS || 15 * 60 * 1000), EVERY_MS = 15000;
+const WAIT_MS = Number(process.env.LIVE_WAIT_MS || 15 * 60 * 1000),
+  EVERY_MS = 15000;
 
 const get = (file, options = {}) => fetch(new URL(file, base), { signal: AbortSignal.timeout(20000), cache: "no-store", ...options });
 const hash = bytes => crypto.createHash("sha256").update(bytes).digest("hex");
@@ -17,32 +18,69 @@ const sleep = ms => new Promise(done => setTimeout(done, ms));
 
 /** The commit the site says it was built from, or null. */
 async function liveCommit() {
-  try { return /commit:"([0-9a-f]{40})"/.exec(await (await get("src/build-info.js")).text())?.[1] || null; } catch { return null; }
+  try {
+    return /commit:"([0-9a-f]{40})"/.exec(await (await get("src/build-info.js")).text())?.[1] || null;
+  } catch {
+    return null;
+  }
 }
 /** Files worth downloading in full, and an even spread of the rest to ask for. */
 function choose(manifest, spread = 40) {
-  const full = manifest.filter(f => /^(index|about|case-study)\.html$|^style\.css$|^sw\.js$|^src\/bundles\/start-\d\.js$/.test(f.path)).map(f => f.path);
-  const rest = manifest.map(f => f.path).filter(p => !full.includes(p)), step = Math.max(1, Math.floor(rest.length / spread));
+  const full = manifest
+    .filter(f => /^(index|about|case-study)\.html$|^style\.css$|^sw\.js$|^src\/bundles\/start-\d\.js$/.test(f.path))
+    .map(f => f.path);
+  const rest = manifest.map(f => f.path).filter(p => !full.includes(p)),
+    step = Math.max(1, Math.floor(rest.length / spread));
   return { full, named: rest.filter((_, i) => i % step === 0) };
 }
 /** What differs between two manifests, as short lines. */
 function differences(ours, theirs) {
-  const a = new Map(ours.map(f => [f.path, f.sha256])), b = new Map(theirs.map(f => [f.path, f.sha256]));
-  return [...[...a].filter(([p]) => !b.has(p)).map(([p]) => "missing " + p), ...[...b].filter(([p]) => !a.has(p)).map(([p]) => "extra " + p),
-    ...[...a].filter(([p, h]) => b.has(p) && b.get(p) !== h).map(([p]) => "different " + p)];
+  const a = new Map(ours.map(f => [f.path, f.sha256])),
+    b = new Map(theirs.map(f => [f.path, f.sha256]));
+  return [
+    ...[...a].filter(([p]) => !b.has(p)).map(([p]) => "missing " + p),
+    ...[...b].filter(([p]) => !a.has(p)).map(([p]) => "extra " + p),
+    ...[...a].filter(([p, h]) => b.has(p) && b.get(p) !== h).map(([p]) => "different " + p)
+  ];
 }
 async function main() {
-  const manifest = JSON.parse(fs.readFileSync("dist/manifest.json", "utf8")), wanted = process.env.RENDER_GIT_COMMIT || "";
+  const manifest = JSON.parse(fs.readFileSync("dist/manifest.json", "utf8")),
+    wanted = process.env.RENDER_GIT_COMMIT || "";
   const until = Date.now() + WAIT_MS;
   let live = await liveCommit();
-  while (wanted && live !== wanted && Date.now() < until) { await sleep(EVERY_MS); live = await liveCommit(); }
-  if (wanted && live !== wanted) throw new Error("The site is on " + (live || "an unknown commit") + ", not " + wanted + ". Check the deploy in Render.");
+  while (wanted && live !== wanted && Date.now() < until) {
+    await sleep(EVERY_MS);
+    live = await liveCommit();
+  }
+  if (wanted && live !== wanted)
+    throw new Error("The site is on " + (live || "an unknown commit") + ", not " + wanted + ". Check the deploy in Render.");
   const wrong = differences(manifest, await (await get("manifest.json")).json());
-  const { full, named } = choose(manifest), expected = new Map(manifest.map(f => [f.path, f.sha256]));
-  for (const file of full) { const r = await get(file); if (!r.ok || hash(Buffer.from(await r.arrayBuffer())) !== expected.get(file)) wrong.push("wrong content " + file); }
-  for (const file of named) { const r = await get(file, { method: "HEAD" }); if (!r.ok) wrong.push(r.status + " " + file); }
+  const { full, named } = choose(manifest),
+    expected = new Map(manifest.map(f => [f.path, f.sha256]));
+  for (const file of full) {
+    const r = await get(file);
+    if (!r.ok || hash(Buffer.from(await r.arrayBuffer())) !== expected.get(file)) wrong.push("wrong content " + file);
+  }
+  for (const file of named) {
+    const r = await get(file, { method: "HEAD" });
+    if (!r.ok) wrong.push(r.status + " " + file);
+  }
   if (wrong.length) throw new Error(wrong.length + " problems:\n" + wrong.slice(0, 30).join("\n"));
-  console.log("The live site is " + (live || "unknown") + ": " + manifest.length + " files match by hash list, " + full.length + " checked in full, " + named.length + " answered.");
+  console.log(
+    "The live site is " +
+      (live || "unknown") +
+      ": " +
+      manifest.length +
+      " files match by hash list, " +
+      full.length +
+      " checked in full, " +
+      named.length +
+      " answered."
+  );
 }
 module.exports = { choose, differences };
-if (require.main === module) main().catch(error => { console.error(error.message); process.exitCode = 1; });
+if (require.main === module)
+  main().catch(error => {
+    console.error(error.message);
+    process.exitCode = 1;
+  });

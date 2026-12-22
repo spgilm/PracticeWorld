@@ -1,134 +1,636 @@
 /** ui-health.js — Health tools: where it hurts, cards for a visit and the hospital, food labels, my calm plan and winding down (roadmap items 141, 142, 145, 147 and 148). */
 /** One big card, full screen, to show to someone. */
-function showCardBig(title,lines,back){
-  const dialog=dayWorkspace.open(title), box=el("div",undefined,"big-card"); dialog.classList.add("lessons","show-card");
-  for(const line of lines) box.append(typeof line==="string"?el("p",line):(()=>{ const s=el("section"), ul=el("ul"); s.append(el("h3",line.name)); for(const i of line.items) ul.append(el("li",i)); s.append(ul); return s; })());
-  const words=lines.map(l=>typeof l==="string"?l:l.name+": "+l.items.join(", ")+".").join(" ");
-  const tools=el("div",undefined,"day-actions"); tools.append(button("Read aloud",()=>practiceAudio.readText(words)),button("Print it",()=>printSheet(title,[...box.cloneNode(true).children])),button(back||"Done",()=>dialog.close(),"vs-primary"));
-  dialog.append(box,tools);
+function showCardBig(title, lines, back) {
+  const dialog = dayWorkspace.open(title),
+    box = el("div", undefined, "big-card");
+  dialog.classList.add("lessons", "show-card");
+  for (const line of lines)
+    box.append(
+      typeof line === "string"
+        ? el("p", line)
+        : (() => {
+            const s = el("section"),
+              ul = el("ul");
+            s.append(el("h3", line.name));
+            for (const i of line.items) ul.append(el("li", i));
+            s.append(ul);
+            return s;
+          })()
+    );
+  const words = lines.map(l => (typeof l === "string" ? l : l.name + ": " + l.items.join(", ") + ".")).join(" ");
+  const tools = el("div", undefined, "day-actions");
+  tools.append(
+    button("Read aloud", () => practiceAudio.readText(words)),
+    button("Print it", () => printSheet(title, [...box.cloneNode(true).children])),
+    button(back || "Done", () => dialog.close(), "vs-primary")
+  );
+  dialog.append(box, tools);
 }
-function bodyPicture(side){
-  const svg=document.createElementNS("http://www.w3.org/2000/svg","svg"); svg.setAttribute("viewBox","0 0 200 440"); svg.setAttribute("aria-hidden","true"); svg.classList.add("body-picture");
-  const skin="#d9a27c", shade="#b9805c", hair="#4b3529", shirt="#7fa6c9", pants="#53677f";
-  svg.innerHTML='<ellipse cx="100" cy="430" rx="62" ry="7" fill="#142b50" opacity=".12"/>'
-    +`<path d="M58 104Q34 112 30 150L18 214Q14 232 24 236Q34 238 38 222L56 160ZM142 104Q166 112 170 150L182 214Q186 232 176 236Q166 238 162 222L144 160Z" fill="${skin}"/>`
-    +`<path d="M66 216H98V404Q96 418 78 420Q60 420 62 410L68 396ZM134 216H102V404Q104 418 122 420Q140 420 138 410L132 396Z" fill="${skin}"/>`
-    +`<path d="M86 70H114V100H86Z" fill="${skin}"/><path d="M62 98Q100 88 138 98Q160 104 166 140L146 156L142 134V226H58V134L54 156L34 140Q40 104 62 98Z" fill="${shirt}"/>`
-    +`<path d="M58 210H142L140 300H106L100 244L94 300H60Z" fill="${pants}"/>`
-    +`<ellipse cx="100" cy="44" rx="29" ry="34" fill="${skin}"/><ellipse cx="70" cy="46" rx="6" ry="9" fill="${skin}"/><ellipse cx="130" cy="46" rx="6" ry="9" fill="${skin}"/>`
-    +(side==="front"?`<path d="M70 38Q70 8 100 8T130 38Q118 24 100 26T70 38Z" fill="${hair}"/><circle cx="89" cy="44" r="3" fill="#2b2320"/><circle cx="111" cy="44" r="3" fill="#2b2320"/><path d="M100 48L97 57H102" fill="none" stroke="${shade}" stroke-width="2"/><path d="M90 65Q100 71 110 65" fill="none" stroke="#7a3f34" stroke-width="2.6" stroke-linecap="round"/><path d="M84 98Q100 112 116 98" fill="none" stroke="#5f88ad" stroke-width="3"/>`
-      :`<path d="M68 52Q66 8 100 8T132 52Q128 74 100 76T68 52Z" fill="${hair}"/><path d="M100 104V206" stroke="#5f88ad" stroke-width="2.5" opacity=".6"/><path d="M100 226V244" stroke="#3c4d62" stroke-width="2.5"/>`);
+function bodyPicture(side) {
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  svg.setAttribute("viewBox", "0 0 200 440");
+  svg.setAttribute("aria-hidden", "true");
+  svg.classList.add("body-picture");
+  const skin = "#d9a27c",
+    shade = "#b9805c",
+    hair = "#4b3529",
+    shirt = "#7fa6c9",
+    pants = "#53677f";
+  svg.innerHTML =
+    '<ellipse cx="100" cy="430" rx="62" ry="7" fill="#142b50" opacity=".12"/>' +
+    `<path d="M58 104Q34 112 30 150L18 214Q14 232 24 236Q34 238 38 222L56 160ZM142 104Q166 112 170 150L182 214Q186 232 176 236Q166 238 162 222L144 160Z" fill="${skin}"/>` +
+    `<path d="M66 216H98V404Q96 418 78 420Q60 420 62 410L68 396ZM134 216H102V404Q104 418 122 420Q140 420 138 410L132 396Z" fill="${skin}"/>` +
+    `<path d="M86 70H114V100H86Z" fill="${skin}"/><path d="M62 98Q100 88 138 98Q160 104 166 140L146 156L142 134V226H58V134L54 156L34 140Q40 104 62 98Z" fill="${shirt}"/>` +
+    `<path d="M58 210H142L140 300H106L100 244L94 300H60Z" fill="${pants}"/>` +
+    `<ellipse cx="100" cy="44" rx="29" ry="34" fill="${skin}"/><ellipse cx="70" cy="46" rx="6" ry="9" fill="${skin}"/><ellipse cx="130" cy="46" rx="6" ry="9" fill="${skin}"/>` +
+    (side === "front"
+      ? `<path d="M70 38Q70 8 100 8T130 38Q118 24 100 26T70 38Z" fill="${hair}"/><circle cx="89" cy="44" r="3" fill="#2b2320"/><circle cx="111" cy="44" r="3" fill="#2b2320"/><path d="M100 48L97 57H102" fill="none" stroke="${shade}" stroke-width="2"/><path d="M90 65Q100 71 110 65" fill="none" stroke="#7a3f34" stroke-width="2.6" stroke-linecap="round"/><path d="M84 98Q100 112 116 98" fill="none" stroke="#5f88ad" stroke-width="3"/>`
+      : `<path d="M68 52Q66 8 100 8T132 52Q128 74 100 76T68 52Z" fill="${hair}"/><path d="M100 104V206" stroke="#5f88ad" stroke-width="2.5" opacity=".6"/><path d="M100 226V244" stroke="#3c4d62" stroke-width="2.5"/>`);
   return svg;
 }
-function openBodyMap(){
-  const B=bodyMap, dialog=dayWorkspace.open("Show where it hurts"), page=el("div"); dialog.classList.add("lessons","body-map"); dialog.append(page); dialog.addEventListener("close",stopSpeech,{once:true});
-  let card=B.clean(null), side="front";
-  const kept=(()=>{ try { const v=B.clean(JSON.parse(localStorage.getItem(B.KEY)||"null")); return v.area?v:null; } catch { return null; } })();
-  function urgent(){
-    const box=el("details",undefined,"urgent-box"), out=el("p",undefined,"urgent-now"); out.setAttribute("role","alert"); box.append(el("summary","Is it one of these?"));
-    const list=el("div",undefined,"lesson-choices"); for(const [,text] of B.urgent) list.append(button(text,()=>{ out.textContent=B.hurry; practiceAudio.readText(text+". "+B.hurry); },"lesson-answer")); box.append(list,out); return box;
+function openBodyMap() {
+  const B = bodyMap,
+    dialog = dayWorkspace.open("Show where it hurts"),
+    page = el("div");
+  dialog.classList.add("lessons", "body-map");
+  dialog.append(page);
+  dialog.addEventListener("close", stopSpeech, { once: true });
+  let card = B.clean(null),
+    side = "front";
+  const kept = (() => {
+    try {
+      const v = B.clean(JSON.parse(localStorage.getItem(B.KEY) || "null"));
+      return v.area ? v : null;
+    } catch {
+      return null;
+    }
+  })();
+  function urgent() {
+    const box = el("details", undefined, "urgent-box"),
+      out = el("p", undefined, "urgent-now");
+    out.setAttribute("role", "alert");
+    box.append(el("summary", "Is it one of these?"));
+    const list = el("div", undefined, "lesson-choices");
+    for (const [, text] of B.urgent)
+      list.append(
+        button(
+          text,
+          () => {
+            out.textContent = B.hurry;
+            practiceAudio.readText(text + ". " + B.hurry);
+          },
+          "lesson-answer"
+        )
+      );
+    box.append(list, out);
+    return box;
   }
-  function where(){
-    const h=el("h3","Where does it hurt?"), picture=el("div",undefined,"body-frame"), list=el("div",undefined,"body-list"); h.tabIndex=-1;
-    const pick=id=>{ card.area=id; more(); };
-    const draw=key=>{ side=key; const here=B.areas.filter(a=>a.side===side);
-      picture.replaceChildren(bodyPicture(side),...here.map(a=>{ const b=button("",()=>pick(a.id),"body-dot"); b.setAttribute("aria-label",a.name); b.title=a.name; b.style.left=a.x+"%"; b.style.top=a.y+"%"; return b; }));
-      list.replaceChildren(...here.map(a=>button(a.name,()=>pick(a.id)))); };
-    const both=el("div",undefined,"body-both"); both.append(picture,list);
-    page.replaceChildren(urgent(),h,el("p","Tap the picture, or pick from the list."),pageChoices("Side of the body",[["front","Front"],["back","Back"]],side,draw),both,...(kept?[button("Open the card I kept",()=>{ card={...kept}; show(); })]:[]));
+  function where() {
+    const h = el("h3", "Where does it hurt?"),
+      picture = el("div", undefined, "body-frame"),
+      list = el("div", undefined, "body-list");
+    h.tabIndex = -1;
+    const pick = id => {
+      card.area = id;
+      more();
+    };
+    const draw = key => {
+      side = key;
+      const here = B.areas.filter(a => a.side === side);
+      picture.replaceChildren(
+        bodyPicture(side),
+        ...here.map(a => {
+          const b = button("", () => pick(a.id), "body-dot");
+          b.setAttribute("aria-label", a.name);
+          b.title = a.name;
+          b.style.left = a.x + "%";
+          b.style.top = a.y + "%";
+          return b;
+        })
+      );
+      list.replaceChildren(...here.map(a => button(a.name, () => pick(a.id))));
+    };
+    const both = el("div", undefined, "body-both");
+    both.append(picture, list);
+    page.replaceChildren(
+      urgent(),
+      h,
+      el("p", "Tap the picture, or pick from the list."),
+      pageChoices(
+        "Side of the body",
+        [
+          ["front", "Front"],
+          ["back", "Back"]
+        ],
+        side,
+        draw
+      ),
+      both,
+      ...(kept
+        ? [
+            button("Open the card I kept", () => {
+              card = { ...kept };
+              show();
+            })
+          ]
+        : [])
+    );
   }
-  function more(){
-    const a=B.find(card.area), h=el("h3",a.name); h.tabIndex=-1;
-    const one=key=>[()=>[card[key]],v=>{ card[key]=card[key]===v?"":v; warn(); }];
-    const alarm=el("p",undefined,"urgent-now"); alarm.setAttribute("role","alert"); const warn=()=>{ alarm.textContent=B.isUrgent(card)?B.hurry:""; };
-    page.replaceChildren(h,alarm,el("h4","How does it feel? Pick up to three."),pickRow("How it feels",B.feels,()=>card.feels,v=>{ card.feels=card.feels.includes(v)?card.feels.filter(x=>x!==v):[...card.feels,v].slice(-3); },true),
-      el("h4","How much does it hurt?"),pickRow("How much it hurts",B.amounts,...one("amount")),el("h4","When did it start?"),pickRow("When it started",B.starts,...one("start")),
-      button("Make my card",show,"vs-primary"),button("Pick another place",where));
-    warn(); h.focus();
+  function more() {
+    const a = B.find(card.area),
+      h = el("h3", a.name);
+    h.tabIndex = -1;
+    const one = key => [
+      () => [card[key]],
+      v => {
+        card[key] = card[key] === v ? "" : v;
+        warn();
+      }
+    ];
+    const alarm = el("p", undefined, "urgent-now");
+    alarm.setAttribute("role", "alert");
+    const warn = () => {
+      alarm.textContent = B.isUrgent(card) ? B.hurry : "";
+    };
+    page.replaceChildren(
+      h,
+      alarm,
+      el("h4", "How does it feel? Pick up to three."),
+      pickRow(
+        "How it feels",
+        B.feels,
+        () => card.feels,
+        v => {
+          card.feels = card.feels.includes(v) ? card.feels.filter(x => x !== v) : [...card.feels, v].slice(-3);
+        },
+        true
+      ),
+      el("h4", "How much does it hurt?"),
+      pickRow("How much it hurts", B.amounts, ...one("amount")),
+      el("h4", "When did it start?"),
+      pickRow("When it started", B.starts, ...one("start")),
+      button("Make my card", show, "vs-primary"),
+      button("Pick another place", where)
+    );
+    warn();
+    h.focus();
   }
-  function show(){
-    const lines=B.sentences(card), h=el("h3","My card"), box=el("div",undefined,"big-card"); h.tabIndex=-1; for(const l of lines) box.append(el("p",l));
-    const note=el("p",undefined,"vs-note"); note.setAttribute("role","status");
-    const tools=el("div",undefined,"day-actions"); tools.append(button("Show it big",()=>showCardBig("It hurts here",lines),"vs-primary"),button("Read aloud",()=>practiceAudio.readText(lines.join(" "))),button("Print it",()=>printSheet("It hurts here",[...box.cloneNode(true).children])),
-      button("Keep this",()=>{ try { localStorage.setItem(B.KEY,JSON.stringify(card)); note.textContent="Kept on this device."; } catch { note.textContent="This browser is not saving right now."; } }),button("Change it",more),button("Start again",()=>{ card=B.clean(null); try { localStorage.removeItem(B.KEY); } catch {} where(); page.querySelector("h3").focus(); }));
-    page.replaceChildren(h,...(B.isUrgent(card)?[el("p",B.hurry,"urgent-now")]:[]),box,tools,note,el("p","This card helps you tell someone. It can’t tell you what is wrong.","vs-note")); h.focus();
+  function show() {
+    const lines = B.sentences(card),
+      h = el("h3", "My card"),
+      box = el("div", undefined, "big-card");
+    h.tabIndex = -1;
+    for (const l of lines) box.append(el("p", l));
+    const note = el("p", undefined, "vs-note");
+    note.setAttribute("role", "status");
+    const tools = el("div", undefined, "day-actions");
+    tools.append(
+      button("Show it big", () => showCardBig("It hurts here", lines), "vs-primary"),
+      button("Read aloud", () => practiceAudio.readText(lines.join(" "))),
+      button("Print it", () => printSheet("It hurts here", [...box.cloneNode(true).children])),
+      button("Keep this", () => {
+        try {
+          localStorage.setItem(B.KEY, JSON.stringify(card));
+          note.textContent = "Kept on this device.";
+        } catch {
+          note.textContent = "This browser is not saving right now.";
+        }
+      }),
+      button("Change it", more),
+      button("Start again", () => {
+        card = B.clean(null);
+        try {
+          localStorage.removeItem(B.KEY);
+        } catch {}
+        where();
+        page.querySelector("h3").focus();
+      })
+    );
+    page.replaceChildren(
+      h,
+      ...(B.isUrgent(card) ? [el("p", B.hurry, "urgent-now")] : []),
+      box,
+      tools,
+      note,
+      el("p", "This card helps you tell someone. It can’t tell you what is wrong.", "vs-note")
+    );
+    h.focus();
   }
   where();
 }
-function openHealthCards(which="visit"){
-  const H=healthCards, dialog=dayWorkspace.open("My health cards"), page=el("div"); dialog.classList.add("lessons","health-cards");
-  let data=(()=>{ try { return H.clean(JSON.parse(localStorage.getItem(H.KEY)||"null")); } catch { return H.clean(null); } })();
-  const save=()=>{ try { localStorage.setItem(H.KEY,JSON.stringify(H.clean(data))); } catch { announce("This browser is not saving right now."); } };
-  dialog.append(el("p","You pick what goes on each card. It stays on this device until you print or show it.","vs-note"));
-  dialog.append(pageChoices("Which card",Object.entries(H.cards).map(([id,c])=>[id,c.title]),which,draw),page);
-  function draw(id){
-    const c=H.cards[id], fields=c.fields.map(f=>{ const v=data[id][f.id], box=el("fieldset",undefined,"card-field"), own=el("input"), label=el("label","In my own words","vs-field"); box.append(el("legend",f.name)); own.maxLength=H.TEXT; own.value=v.own; own.oninput=()=>{ v.own=own.value; save(); }; label.append(own);
-      box.append(pickRow(f.name,f.picks.map(p=>[p,p]),()=>v.picks,p=>{ v.picks=v.picks.includes(p)?v.picks.filter(x=>x!==p):[...v.picks,p]; save(); },true),label); return box; });
-    const ready=fn=>()=>{ const lines=H.lines(id,data); if(!lines.length){ announce("Pick something for the card first."); return; } fn(lines); };
-    const tools=el("div",undefined,"day-actions"); tools.append(button("Show it big",ready(lines=>showCardBig(c.title,lines)),"vs-primary"),button("Print it",ready(lines=>printSheet(c.title,lines.map(l=>{ const s=el("section",undefined,"card-print"), ul=el("ul"); s.append(el("h2",l.name)); for(const i of l.items) ul.append(el("li",i)); s.append(ul); return s; })))),
-      button("Clear this card",()=>{ const old=data[id]; data[id]=H.clean(null)[id]; save(); draw(id); page.querySelector("button")?.focus(); undoNote("The card was cleared.",()=>{ data[id]=old; save(); draw(id); }); }));
-    page.replaceChildren(el("h3",c.title),el("p",c.about),...fields,tools);
+function openHealthCards(which = "visit") {
+  const H = healthCards,
+    dialog = dayWorkspace.open("My health cards"),
+    page = el("div");
+  dialog.classList.add("lessons", "health-cards");
+  let data = (() => {
+    try {
+      return H.clean(JSON.parse(localStorage.getItem(H.KEY) || "null"));
+    } catch {
+      return H.clean(null);
+    }
+  })();
+  const save = () => {
+    try {
+      localStorage.setItem(H.KEY, JSON.stringify(H.clean(data)));
+    } catch {
+      announce("This browser is not saving right now.");
+    }
+  };
+  dialog.append(el("p", "You pick what goes on each card. It stays on this device until you print or show it.", "vs-note"));
+  dialog.append(
+    pageChoices(
+      "Which card",
+      Object.entries(H.cards).map(([id, c]) => [id, c.title]),
+      which,
+      draw
+    ),
+    page
+  );
+  function draw(id) {
+    const c = H.cards[id],
+      fields = c.fields.map(f => {
+        const v = data[id][f.id],
+          box = el("fieldset", undefined, "card-field"),
+          own = el("input"),
+          label = el("label", "In my own words", "vs-field");
+        box.append(el("legend", f.name));
+        own.maxLength = H.TEXT;
+        own.value = v.own;
+        own.oninput = () => {
+          v.own = own.value;
+          save();
+        };
+        label.append(own);
+        box.append(
+          pickRow(
+            f.name,
+            f.picks.map(p => [p, p]),
+            () => v.picks,
+            p => {
+              v.picks = v.picks.includes(p) ? v.picks.filter(x => x !== p) : [...v.picks, p];
+              save();
+            },
+            true
+          ),
+          label
+        );
+        return box;
+      });
+    const ready = fn => () => {
+      const lines = H.lines(id, data);
+      if (!lines.length) {
+        announce("Pick something for the card first.");
+        return;
+      }
+      fn(lines);
+    };
+    const tools = el("div", undefined, "day-actions");
+    tools.append(
+      button(
+        "Show it big",
+        ready(lines => showCardBig(c.title, lines)),
+        "vs-primary"
+      ),
+      button(
+        "Print it",
+        ready(lines =>
+          printSheet(
+            c.title,
+            lines.map(l => {
+              const s = el("section", undefined, "card-print"),
+                ul = el("ul");
+              s.append(el("h2", l.name));
+              for (const i of l.items) ul.append(el("li", i));
+              s.append(ul);
+              return s;
+            })
+          )
+        )
+      ),
+      button("Clear this card", () => {
+        const old = data[id];
+        data[id] = H.clean(null)[id];
+        save();
+        draw(id);
+        page.querySelector("button")?.focus();
+        undoNote("The card was cleared.", () => {
+          data[id] = old;
+          save();
+          draw(id);
+        });
+      })
+    );
+    page.replaceChildren(el("h3", c.title), el("p", c.about), ...fields, tools);
   }
 }
-function openFoodLabels(){
-  const F=foodLabels, dialog=dayWorkspace.open("Read a food label"), page=el("div"); dialog.classList.add("lessons","food-labels"); dialog.append(page);
+function openFoodLabels() {
+  const F = foodLabels,
+    dialog = dayWorkspace.open("Read a food label"),
+    page = el("div");
+  dialog.classList.add("lessons", "food-labels");
+  dialog.append(page);
   // Starts with an allergy from "About me" when there is one.
-  const about=(()=>{ try { return Object.values(myToolsKit.restoreTools(localStorage.getItem("practiceworld.mytools.v1")).about).join(" ").toLowerCase(); } catch { return ""; } })();
-  let mine=F.allergies.find(([,name])=>about.includes(name.toLowerCase().replace(/s$/,"")))?.[0]||"peanuts";
-  function shelf(from){
-    const grid=el("div",undefined,"label-shelf"), pick=el("select"), label=el("label","Practice looking for","vs-field"); for(const [id,name] of F.allergies) pick.append(new Option(name,id)); pick.value=mine; pick.onchange=()=>{ mine=pick.value; }; label.append(pick);
-    for(const f of F.foods){ const b=button("",()=>read(f),"label-food"); b.dataset.food=f.id; b.append(el("span",f.pic,"fix-pic"),el("strong",f.name)); grid.append(b); }
-    page.replaceChildren(el("p","Pick a food and read its label. For your real food, ask someone you trust if you aren’t sure."),label,grid); if(from) grid.querySelector('[data-food="'+from+'"]')?.focus();
+  const about = (() => {
+    try {
+      return Object.values(myToolsKit.restoreTools(localStorage.getItem("practiceworld.mytools.v1")).about)
+        .join(" ")
+        .toLowerCase();
+    } catch {
+      return "";
+    }
+  })();
+  let mine = F.allergies.find(([, name]) => about.includes(name.toLowerCase().replace(/s$/, "")))?.[0] || "peanuts";
+  function shelf(from) {
+    const grid = el("div", undefined, "label-shelf"),
+      pick = el("select"),
+      label = el("label", "Practice looking for", "vs-field");
+    for (const [id, name] of F.allergies) pick.append(new Option(name, id));
+    pick.value = mine;
+    pick.onchange = () => {
+      mine = pick.value;
+    };
+    label.append(pick);
+    for (const f of F.foods) {
+      const b = button("", () => read(f), "label-food");
+      b.dataset.food = f.id;
+      b.append(el("span", f.pic, "fix-pic"), el("strong", f.name));
+      grid.append(b);
+    }
+    page.replaceChildren(
+      el("p", "Pick a food and read its label. For your real food, ask someone you trust if you aren’t sure."),
+      label,
+      grid
+    );
+    if (from) grid.querySelector('[data-food="' + from + '"]')?.focus();
   }
-  function read(f){
-    const h=el("h3",f.name), box=el("div",undefined,"food-label"), dl=el("dl"), names=ids=>ids.map(i=>F.allergies.find(a=>a[0]===i)[1]).join(", "), asks=el("div"), say=el("p",undefined,"task-say"); h.tabIndex=-1; say.setAttribute("role","status");
-    for(const [a,b] of [["What’s in it",f.inside],["Contains",f.has.length?names(f.has):"None of the foods people are often allergic to"],...(f.may.length?[["May contain",names(f.may)]]:[]),["Use by",F.date(f,new Date())],["Keep it",f.keep],["How to cook",f.cook]]) dl.append(el("dt",a),el("dd",b));
-    box.append(el("p",f.pic,"fix-pic"),dl);
-    const list=F.questions(f,mine); let at=0;
-    const ask=()=>{ const q=list[at], picks=el("div",undefined,"lesson-choices"), top=el("h4",(at+1)+" of "+list.length+": "+q.ask); top.tabIndex=-1;
+  function read(f) {
+    const h = el("h3", f.name),
+      box = el("div", undefined, "food-label"),
+      dl = el("dl"),
+      names = ids => ids.map(i => F.allergies.find(a => a[0] === i)[1]).join(", "),
+      asks = el("div"),
+      say = el("p", undefined, "task-say");
+    h.tabIndex = -1;
+    say.setAttribute("role", "status");
+    for (const [a, b] of [
+      ["What’s in it", f.inside],
+      ["Contains", f.has.length ? names(f.has) : "None of the foods people are often allergic to"],
+      ...(f.may.length ? [["May contain", names(f.may)]] : []),
+      ["Use by", F.date(f, new Date())],
+      ["Keep it", f.keep],
+      ["How to cook", f.cook]
+    ])
+      dl.append(el("dt", a), el("dd", b));
+    box.append(el("p", f.pic, "fix-pic"), dl);
+    const list = F.questions(f, mine);
+    let at = 0;
+    const ask = () => {
+      const q = list[at],
+        picks = el("div", undefined, "lesson-choices"),
+        top = el("h4", at + 1 + " of " + list.length + ": " + q.ask);
+      top.tabIndex = -1;
       // The right answer isn't always first.
-      const order=q.answers.map((_,i)=>i); if((at+f.name.length)%2&&q.answers.length>2) order.reverse();
-      for(const i of order) picks.append(button(q.answers[i],()=>{ say.textContent=(i===q.right?"Yes. ":"Look again. ")+q.why; if(i!==q.right) return; for(const b of picks.children) b.disabled=true; at++; const next=button(at<list.length?"Next question":"Pick another food",()=>at<list.length?ask():shelf(f.id),"vs-primary"); asks.append(next); next.focus(); },"lesson-answer"));
-      asks.replaceChildren(top,picks); if(at){ say.textContent=""; top.focus(); } };
-    page.replaceChildren(h,box,asks,say,button("Back to the shelf",()=>shelf(f.id))); ask(); h.focus();
+      const order = q.answers.map((_, i) => i);
+      if ((at + f.name.length) % 2 && q.answers.length > 2) order.reverse();
+      for (const i of order)
+        picks.append(
+          button(
+            q.answers[i],
+            () => {
+              say.textContent = (i === q.right ? "Yes. " : "Look again. ") + q.why;
+              if (i !== q.right) return;
+              for (const b of picks.children) b.disabled = true;
+              at++;
+              const next = button(
+                at < list.length ? "Next question" : "Pick another food",
+                () => (at < list.length ? ask() : shelf(f.id)),
+                "vs-primary"
+              );
+              asks.append(next);
+              next.focus();
+            },
+            "lesson-answer"
+          )
+        );
+      asks.replaceChildren(top, picks);
+      if (at) {
+        say.textContent = "";
+        top.focus();
+      }
+    };
+    page.replaceChildren(
+      h,
+      box,
+      asks,
+      say,
+      button("Back to the shelf", () => shelf(f.id))
+    );
+    ask();
+    h.focus();
   }
   shelf();
 }
-function openCalmPlan(){
-  const C=calmPlan, dialog=dayWorkspace.open("My calm plan"), page=el("div"); dialog.classList.add("lessons","calm-plan"); dialog.append(page);
-  let plan=C.load(localStorage), at=0;
-  const save=()=>{ if(!C.save(localStorage,plan)) announce("This browser is not saving right now."); };
-  const needNow=()=>{ const box=el("details",undefined,"urgent-box"), ol=el("ol"); for(const s of C.now.steps) ol.append(el("li",s)); box.append(el("summary",C.now.ask),ol,button("Read aloud",()=>practiceAudio.readText(C.now.steps.join(" ")))); return box; };
-  function draw(){
-    const p=C.parts[at], v=plan[p.id], h=el("h3",(at+1)+" of 4: "+p.name), own=el("input"), label=el("label","In my own words","vs-field"), nav=el("div",undefined,"day-actions"); h.tabIndex=-1;
-    own.maxLength=C.TEXT; own.value=v.own; own.oninput=()=>{ v.own=own.value; save(); }; label.append(own);
-    const back=button("Back",()=>{ at--; draw(); h2(); }); back.disabled=!at;
-    nav.append(back,button(at<3?"Next":"See my plan",()=>{ if(at<3){ at++; draw(); h2(); } else show(); },"vs-primary"));
-    page.replaceChildren(h,el("p",p.about),pickRow(p.name,p.picks.map(([pic,t])=>[t,t,pic]),()=>v.picks,t=>{ v.picks=v.picks.includes(t)?v.picks.filter(x=>x!==t):[...v.picks,t].slice(-6); save(); },true),label,nav,needNow());
+function openCalmPlan() {
+  const C = calmPlan,
+    dialog = dayWorkspace.open("My calm plan"),
+    page = el("div");
+  dialog.classList.add("lessons", "calm-plan");
+  dialog.append(page);
+  let plan = C.load(localStorage),
+    at = 0;
+  const save = () => {
+    if (!C.save(localStorage, plan)) announce("This browser is not saving right now.");
+  };
+  const needNow = () => {
+    const box = el("details", undefined, "urgent-box"),
+      ol = el("ol");
+    for (const s of C.now.steps) ol.append(el("li", s));
+    box.append(
+      el("summary", C.now.ask),
+      ol,
+      button("Read aloud", () => practiceAudio.readText(C.now.steps.join(" ")))
+    );
+    return box;
+  };
+  function draw() {
+    const p = C.parts[at],
+      v = plan[p.id],
+      h = el("h3", at + 1 + " of 4: " + p.name),
+      own = el("input"),
+      label = el("label", "In my own words", "vs-field"),
+      nav = el("div", undefined, "day-actions");
+    h.tabIndex = -1;
+    own.maxLength = C.TEXT;
+    own.value = v.own;
+    own.oninput = () => {
+      v.own = own.value;
+      save();
+    };
+    label.append(own);
+    const back = button("Back", () => {
+      at--;
+      draw();
+      h2();
+    });
+    back.disabled = !at;
+    nav.append(
+      back,
+      button(
+        at < 3 ? "Next" : "See my plan",
+        () => {
+          if (at < 3) {
+            at++;
+            draw();
+            h2();
+          } else show();
+        },
+        "vs-primary"
+      )
+    );
+    page.replaceChildren(
+      h,
+      el("p", p.about),
+      pickRow(
+        p.name,
+        p.picks.map(([pic, t]) => [t, t, pic]),
+        () => v.picks,
+        t => {
+          v.picks = v.picks.includes(t) ? v.picks.filter(x => x !== t) : [...v.picks, t].slice(-6);
+          save();
+        },
+        true
+      ),
+      label,
+      nav,
+      needNow()
+    );
   }
-  const h2=()=>page.querySelector("h3").focus();
-  function show(){
-    const lines=C.lines(plan), h=el("h3","My calm plan"), box=el("div",undefined,"big-card"), tools=el("div",undefined,"day-actions"), stories=el("div",undefined,"day-actions"); h.tabIndex=-1;
-    for(const l of lines){ const s=el("section"), ul=el("ul"); s.append(el("h4",l.name)); for(const i of l.items) ul.append(el("li",i)); s.append(ul); box.append(s); }
-    if(!lines.length) box.append(el("p","Your plan is empty. You can fill in one part or all four."));
-    tools.append(button("Show it big",()=>showCardBig("My calm plan",lines),"vs-primary"),button("Print a wallet card",()=>{ const w=el("div",undefined,"wallet-card calm-wallet"); for(const c of box.cloneNode(true).children) w.append(c.cloneNode(true)); printSheet("My calm plan",[w]); }),button("Change it",()=>{ at=0; draw(); h2(); }),button("Clear it",()=>{ const old=plan; plan=C.clean(null); save(); at=0; draw(); h2(); undoNote("The plan was cleared.",()=>{ plan=old; save(); show(); }); }));
-    stories.append(button("Practice at work",()=>openSkillsPractice("calm-plan-work")),button("Practice with people",()=>openSkillsPractice("calm-plan-people")));
-    page.replaceChildren(h,box,tools,el("h4","Try it in a story"),stories,el("p","For supporters: this plan belongs to the person. Read it, follow it, and ask before you add to it.","vs-note"),needNow()); h.focus();
+  const h2 = () => page.querySelector("h3").focus();
+  function show() {
+    const lines = C.lines(plan),
+      h = el("h3", "My calm plan"),
+      box = el("div", undefined, "big-card"),
+      tools = el("div", undefined, "day-actions"),
+      stories = el("div", undefined, "day-actions");
+    h.tabIndex = -1;
+    for (const l of lines) {
+      const s = el("section"),
+        ul = el("ul");
+      s.append(el("h4", l.name));
+      for (const i of l.items) ul.append(el("li", i));
+      s.append(ul);
+      box.append(s);
+    }
+    if (!lines.length) box.append(el("p", "Your plan is empty. You can fill in one part or all four."));
+    tools.append(
+      button("Show it big", () => showCardBig("My calm plan", lines), "vs-primary"),
+      button("Print a wallet card", () => {
+        const w = el("div", undefined, "wallet-card calm-wallet");
+        for (const c of box.cloneNode(true).children) w.append(c.cloneNode(true));
+        printSheet("My calm plan", [w]);
+      }),
+      button("Change it", () => {
+        at = 0;
+        draw();
+        h2();
+      }),
+      button("Clear it", () => {
+        const old = plan;
+        plan = C.clean(null);
+        save();
+        at = 0;
+        draw();
+        h2();
+        undoNote("The plan was cleared.", () => {
+          plan = old;
+          save();
+          show();
+        });
+      })
+    );
+    stories.append(
+      button("Practice at work", () => openSkillsPractice("calm-plan-work")),
+      button("Practice with people", () => openSkillsPractice("calm-plan-people"))
+    );
+    page.replaceChildren(
+      h,
+      box,
+      tools,
+      el("h4", "Try it in a story"),
+      stories,
+      el("p", "For supporters: this plan belongs to the person. Read it, follow it, and ask before you add to it.", "vs-note"),
+      needNow()
+    );
+    h.focus();
   }
-  C.lines(plan).length?show():draw();
+  C.lines(plan).length ? show() : draw();
 }
 /** An evening routine from pictures, one at a time, while the screen gets warmer and darker. */
-function openWindDown(){
-  const steps=[["📵","Put the phone away"],["🌙","Dim the lights"],["🧼","Wash up"],["📖","Read or listen to something"],["🌬️","Breathe slowly"]];
-  const dialog=dayWorkspace.open("Winding down"), page=el("div"), scene=el("div"), row=el("ol",undefined,"wind-steps"), say=el("p",undefined,"wind-say"), tools=el("div",undefined,"day-actions"); say.setAttribute("role","status");
-  dialog.classList.add("lessons","wind-down"); dialog.append(page); page.append(scene,say,row,tools);
-  let done=0;
-  steps.forEach(([pic,text],i)=>{ const li=el("li"), b=button("",()=>{ done=done===i+1?i:i+1; draw(); },"wind-step"); b.append(el("span",pic,"pick-pic"),el("span",text)); li.append(b); row.append(li); });
-  tools.append(button("Add these five steps to My day",()=>{ try { dayWorkspace.addCustom("Winding down","🌙",steps.map(([emoji,label])=>({label,emoji}))); announce("Winding down is on your day."); } catch(error){ announce(error.message); } }),button("A noisy night (story)",()=>openSkillsPractice("noisy-night")),button("Quiet space",()=>openQuietSpace()));
-  function draw(){
-    dialog.dataset.dim=String(done); scene.replaceChildren(sceneWithPeople("home","role-scene",[{name:"Player",feeling:done>3?"tired":"calm"}],{phase:done>1?"night":"evening",season:practiceSky.now().season}));
-    [...row.querySelectorAll("button")].forEach((b,i)=>b.setAttribute("aria-pressed",String(i<done)));
-    say.textContent=done===0?"Do these in any order that works for you.":done<steps.length?"Next: "+steps[done][1].toLowerCase()+".":"Good night. You can close this now.";
+function openWindDown() {
+  const steps = [
+    ["📵", "Put the phone away"],
+    ["🌙", "Dim the lights"],
+    ["🧼", "Wash up"],
+    ["📖", "Read or listen to something"],
+    ["🌬️", "Breathe slowly"]
+  ];
+  const dialog = dayWorkspace.open("Winding down"),
+    page = el("div"),
+    scene = el("div"),
+    row = el("ol", undefined, "wind-steps"),
+    say = el("p", undefined, "wind-say"),
+    tools = el("div", undefined, "day-actions");
+  say.setAttribute("role", "status");
+  dialog.classList.add("lessons", "wind-down");
+  dialog.append(page);
+  page.append(scene, say, row, tools);
+  let done = 0;
+  steps.forEach(([pic, text], i) => {
+    const li = el("li"),
+      b = button(
+        "",
+        () => {
+          done = done === i + 1 ? i : i + 1;
+          draw();
+        },
+        "wind-step"
+      );
+    b.append(el("span", pic, "pick-pic"), el("span", text));
+    li.append(b);
+    row.append(li);
+  });
+  tools.append(
+    button("Add these five steps to My day", () => {
+      try {
+        dayWorkspace.addCustom(
+          "Winding down",
+          "🌙",
+          steps.map(([emoji, label]) => ({ label, emoji }))
+        );
+        announce("Winding down is on your day.");
+      } catch (error) {
+        announce(error.message);
+      }
+    }),
+    button("A noisy night (story)", () => openSkillsPractice("noisy-night")),
+    button("Quiet space", () => openQuietSpace())
+  );
+  function draw() {
+    dialog.dataset.dim = String(done);
+    scene.replaceChildren(
+      sceneWithPeople("home", "role-scene", [{ name: "Player", feeling: done > 3 ? "tired" : "calm" }], {
+        phase: done > 1 ? "night" : "evening",
+        season: practiceSky.now().season
+      })
+    );
+    [...row.querySelectorAll("button")].forEach((b, i) => b.setAttribute("aria-pressed", String(i < done)));
+    say.textContent =
+      done === 0
+        ? "Do these in any order that works for you."
+        : done < steps.length
+          ? "Next: " + steps[done][1].toLowerCase() + "."
+          : "Good night. You can close this now.";
   }
   draw();
 }

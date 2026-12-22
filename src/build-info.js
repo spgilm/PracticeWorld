@@ -1,1 +1,1 @@
-globalThis.practiceBuild={commit:null};
+globalThis.practiceBuild = { commit: null };

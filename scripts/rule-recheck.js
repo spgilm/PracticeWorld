@@ -9,7 +9,8 @@
  * tests/staff-academy.test.js fails once a date is actually too old.
  */
 const DAY = 24 * 60 * 60 * 1000;
-const YEAR_DAYS = 365, WARN_DAYS = 30;
+const YEAR_DAYS = 365,
+  WARN_DAYS = 30;
 const LINKS_TITLE = "Source links to fix";
 
 /** Everything with a checked date: [{id, name, checked, links:[[title,url]]}]. */
@@ -26,26 +27,44 @@ function topics() {
 const daysLeft = (checked, now) => Math.ceil((Date.parse(checked + "T00:00:00Z") + YEAR_DAYS * DAY - now) / DAY);
 
 /** Topics that need a re-check within WARN_DAYS, soonest first. */
-const due = (all, now) => all.map(t => ({ ...t, left: daysLeft(t.checked, now) })).filter(t => t.left <= WARN_DAYS).sort((a, b) => a.left - b.left || a.id.localeCompare(b.id));
+const due = (all, now) =>
+  all
+    .map(t => ({ ...t, left: daysLeft(t.checked, now) }))
+    .filter(t => t.left <= WARN_DAYS)
+    .sort((a, b) => a.left - b.left || a.id.localeCompare(b.id));
 
 const issueTitle = t => "Re-check " + t.name + " (last checked " + t.checked + ")";
 
 /** Issues to open: one per due topic, skipping titles that are already open. */
 function dueIssues(all, openTitles, now) {
-  return due(all, now).filter(t => !openTitles.includes(issueTitle(t))).map(t => ({
-    title: issueTitle(t),
-    body: [
-      t.name + " were last checked on " + t.checked + ". " + (t.left > 0 ? "They turn 12 months old in " + t.left + (t.left === 1 ? " day." : " days.") : "They are more than 12 months old, so the date check in the tests fails."),
-      "", "Open each source, compare it with the rules in the app, fix what changed, then update the checked date:", "",
-      ...t.links.map(([title, url]) => "- [ ] [" + title + "](" + url + ")")
-    ].join("\n")
-  }));
+  return due(all, now)
+    .filter(t => !openTitles.includes(issueTitle(t)))
+    .map(t => ({
+      title: issueTitle(t),
+      body: [
+        t.name +
+          " were last checked on " +
+          t.checked +
+          ". " +
+          (t.left > 0
+            ? "They turn 12 months old in " + t.left + (t.left === 1 ? " day." : " days.")
+            : "They are more than 12 months old, so the date check in the tests fails."),
+        "",
+        "Open each source, compare it with the rules in the app, fix what changed, then update the checked date:",
+        "",
+        ...t.links.map(([title, url]) => "- [ ] [" + title + "](" + url + ")")
+      ].join("\n")
+    }));
 }
 
 /** Every source address once, with the topics that use it. */
 function links(all, extra = []) {
   const map = new Map();
-  const add = (url, title, where) => { const row = map.get(url) || { url, title, where: [] }; if (!row.where.includes(where)) row.where.push(where); map.set(url, row); };
+  const add = (url, title, where) => {
+    const row = map.get(url) || { url, title, where: [] };
+    if (!row.where.includes(where)) row.where.push(where);
+    map.set(url, row);
+  };
   for (const t of all) for (const [title, url] of t.links) add(url, title, t.name);
   for (const [title, url] of extra) add(url, title, "Staff academy courses");
   return [...map.values()];
@@ -58,7 +77,16 @@ function verdict(status) {
 }
 
 async function checkLink(url, get = fetch) {
-  const ask = method => get(url, { method, redirect: "follow", signal: AbortSignal.timeout(25000), headers: { "User-Agent": "Mozilla/5.0 (compatible; PracticeWorld link check; +https://github.com/spgilm/PracticeWorld)", Accept: "*/*" } });
+  const ask = method =>
+    get(url, {
+      method,
+      redirect: "follow",
+      signal: AbortSignal.timeout(25000),
+      headers: {
+        "User-Agent": "Mozilla/5.0 (compatible; PracticeWorld link check; +https://github.com/spgilm/PracticeWorld)",
+        Accept: "*/*"
+      }
+    });
   let last = "no answer";
   // Some sites refuse HEAD or answer it wrongly, so only a good HEAD is trusted. Everything else gets a GET.
   // A page has to be missing on both GETs, because some state sites drop in and out.
@@ -68,7 +96,9 @@ async function checkLink(url, get = fetch) {
       if (res.body && method === "GET") await res.body.cancel().catch(() => {});
       last = res.status;
       if (verdict(res.status) === "ok") return { url, status: res.status, verdict: "ok" };
-    } catch (error) { last = error.cause?.code || error.name; }
+    } catch (error) {
+      last = error.cause?.code || error.name;
+    }
   }
   return { url, status: last, verdict: last === "ENOTFOUND" ? "broken" : typeof last === "number" ? verdict(last) : "unsure" };
 }
@@ -76,71 +106,170 @@ async function checkLink(url, get = fetch) {
 /** Check links a few at a time, keeping order. */
 async function checkAll(rows, size = 6, get = fetch) {
   const out = [];
-  for (let i = 0; i < rows.length; i += size) out.push(...await Promise.all(rows.slice(i, i + size).map(async r => ({ ...r, ...await checkLink(r.url, get) }))));
+  for (let i = 0; i < rows.length; i += size)
+    out.push(...(await Promise.all(rows.slice(i, i + size).map(async r => ({ ...r, ...(await checkLink(r.url, get)) })))));
   return out;
 }
 
-const linksBody = broken => ["These source pages are gone. Find where each one moved, and update the link in the app:", "", ...broken.map(r => "- [ ] [" + r.title + "](" + r.url + ") (" + r.status + ") · " + r.where.join(", "))].join("\n");
+const linksBody = broken =>
+  [
+    "These source pages are gone. Find where each one moved, and update the link in the app:",
+    "",
+    ...broken.map(r => "- [ ] [" + r.title + "](" + r.url + ") (" + r.status + ") · " + r.where.join(", "))
+  ].join("\n");
 
-const plain = html => html.replace(/<(script|style)\b[\s\S]*?<\/\1>/gi, " ").replace(/<[^>]+>/g, " ").replace(/&nbsp;|&#160;/g, " ").replace(/&amp;/g, "&").replace(/&#0?39;|&rsquo;/g, "'").replace(/\s+/g, " ").trim();
+const plain = html =>
+  html
+    .replace(/<(script|style)\b[\s\S]*?<\/\1>/gi, " ")
+    .replace(/<[^>]+>/g, " ")
+    .replace(/&nbsp;|&#160;/g, " ")
+    .replace(/&amp;/g, "&")
+    .replace(/&#0?39;|&rsquo;/g, "'")
+    .replace(/\s+/g, " ")
+    .trim();
 /** Links and short lines on a page that match a pattern, to find where a source moved. */
 function matches(html, base, pattern) {
-  const want = new RegExp(pattern, "i"), found = new Map();
+  const want = new RegExp(pattern, "i"),
+    found = new Map();
   for (const [, , href, label] of html.matchAll(/<a\b[^>]*?href\s*=\s*(["'])(.*?)\1[^>]*>([\s\S]*?)<\/a>/gi)) {
     const text = plain(label);
     if (!want.test(href) && !want.test(text)) continue;
-    try { found.set(new URL(href.replace(/&amp;/g, "&"), base).href, text.slice(0, 120)); } catch { /* not a usable address */ }
+    try {
+      found.set(new URL(href.replace(/&amp;/g, "&"), base).href, text.slice(0, 120));
+    } catch {
+      /* not a usable address */
+    }
   }
-  const text = plain(html), lines = [];
-  for (const m of text.matchAll(new RegExp(pattern, "gi"))) { if (lines.length === 6) break; if (!lines.length || m.index > lines.at(-1).at + 150) lines.push({ at: m.index, text: text.slice(Math.max(0, m.index - 110), m.index + 200) }); }
+  const text = plain(html),
+    lines = [];
+  for (const m of text.matchAll(new RegExp(pattern, "gi"))) {
+    if (lines.length === 6) break;
+    if (!lines.length || m.index > lines.at(-1).at + 150)
+      lines.push({ at: m.index, text: text.slice(Math.max(0, m.index - 110), m.index + 200) });
+  }
   return { links: [...found].slice(0, 40), lines: lines.map(l => l.text) };
 }
 /** Text of a PDF, when pdftotext is installed (the workflow installs it for look-ups). */
 function pdfText(buffer) {
   const file = require("node:path").join(require("node:os").tmpdir(), "look.pdf");
   require("node:fs").writeFileSync(file, buffer);
-  try { return require("node:child_process").execFileSync("pdftotext", ["-q", file, "-"], { maxBuffer: 64e6 }).toString().replace(/[<>]/g, " "); } catch { return ""; }
+  try {
+    return require("node:child_process").execFileSync("pdftotext", ["-q", file, "-"], { maxBuffer: 64e6 }).toString().replace(/[<>]/g, " ");
+  } catch {
+    return "";
+  }
 }
 async function look(list) {
-  for (const row of list.split(/[\n;]+/).map(r => r.trim()).filter(Boolean)) {
+  for (const row of list
+    .split(/[\n;]+/)
+    .map(r => r.trim())
+    .filter(Boolean)) {
     const [url, pattern] = row.split("::").map(x => x.trim());
     try {
-      const res = await fetch(url, { redirect: "follow", signal: AbortSignal.timeout(25000), headers: { "User-Agent": "Mozilla/5.0 (compatible; PracticeWorld link check; +https://github.com/spgilm/PracticeWorld)" } });
+      const res = await fetch(url, {
+        redirect: "follow",
+        signal: AbortSignal.timeout(25000),
+        headers: { "User-Agent": "Mozilla/5.0 (compatible; PracticeWorld link check; +https://github.com/spgilm/PracticeWorld)" }
+      });
       console.log("LOOK " + res.status + " " + res.url + " [" + (res.headers.get("content-type") || "") + "]");
       const type = res.headers.get("content-type") || "";
-      const body = /pdf/.test(type) || /\.pdf($|[?#])/i.test(res.url) ? pdfText(Buffer.from(await res.arrayBuffer())) : /html|text/.test(type) ? await res.text() : "";
+      const body =
+        /pdf/.test(type) || /\.pdf($|[?#])/i.test(res.url)
+          ? pdfText(Buffer.from(await res.arrayBuffer()))
+          : /html|text/.test(type)
+            ? await res.text()
+            : "";
       const hit = matches(body, res.url, pattern || ".");
       if (process.env.LOOK_LINKS !== "no") for (const [href, text] of hit.links) console.log("  LINK " + text + " → " + href);
       for (const line of hit.lines) console.log("  TEXT …" + line + "…");
-    } catch (error) { console.log("LOOK failed " + url + " " + (error.cause?.code || error.name)); }
+    } catch (error) {
+      console.log("LOOK failed " + url + " " + (error.cause?.code || error.name));
+    }
   }
 }
 
 async function github(path, options = {}) {
-  const res = await fetch("https://api.github.com/repos/" + process.env.GITHUB_REPOSITORY + path, { ...options, headers: { Authorization: "Bearer " + process.env.GITHUB_TOKEN, Accept: "application/vnd.github+json", "Content-Type": "application/json" } });
+  const res = await fetch("https://api.github.com/repos/" + process.env.GITHUB_REPOSITORY + path, {
+    ...options,
+    headers: {
+      Authorization: "Bearer " + process.env.GITHUB_TOKEN,
+      Accept: "application/vnd.github+json",
+      "Content-Type": "application/json"
+    }
+  });
   if (!res.ok) throw new Error("GitHub " + path + " → " + res.status);
   return res.json();
 }
 
 async function main() {
   if (process.env.LOOK) return look(process.env.LOOK);
-  const all = topics(), now = Date.now(), write = process.argv.includes("--issues");
+  const all = topics(),
+    now = Date.now(),
+    write = process.argv.includes("--issues");
   const soon = due(all, now);
-  console.log(soon.length ? soon.map(t => t.name + ": " + t.left + " days left").join("\n") : "Nothing is due. Next: " + all.map(t => [daysLeft(t.checked, now), t.name]).sort((a, b) => a[0] - b[0])[0].join(" days, "));
-  const rows = links(all, Object.values(require("../src/staff-academy.js").sources).filter(([, url]) => !all.some(t => t.links.some(l => l[1] === url))));
+  console.log(
+    soon.length
+      ? soon.map(t => t.name + ": " + t.left + " days left").join("\n")
+      : "Nothing is due. Next: " +
+          all
+            .map(t => [daysLeft(t.checked, now), t.name])
+            .sort((a, b) => a[0] - b[0])[0]
+            .join(" days, ")
+  );
+  const rows = links(
+    all,
+    Object.values(require("../src/staff-academy.js").sources).filter(([, url]) => !all.some(t => t.links.some(l => l[1] === url)))
+  );
   const checked = await checkAll(rows);
-  for (const kind of ["broken", "unsure"]) for (const r of checked.filter(x => x.verdict === kind)) console.log(kind.toUpperCase() + " " + r.status + " " + r.url + " (" + r.where.join(", ") + ")");
+  for (const kind of ["broken", "unsure"])
+    for (const r of checked.filter(x => x.verdict === kind))
+      console.log(kind.toUpperCase() + " " + r.status + " " + r.url + " (" + r.where.join(", ") + ")");
   const broken = checked.filter(r => r.verdict === "broken");
-  console.log(checked.length + " links: " + checked.filter(r => r.verdict === "ok").length + " ok, " + broken.length + " broken, " + checked.filter(r => r.verdict === "unsure").length + " to look at by hand");
+  console.log(
+    checked.length +
+      " links: " +
+      checked.filter(r => r.verdict === "ok").length +
+      " ok, " +
+      broken.length +
+      " broken, " +
+      checked.filter(r => r.verdict === "unsure").length +
+      " to look at by hand"
+  );
   if (!write) return;
   const open = (await github("/issues?state=open&per_page=100")).filter(i => !i.pull_request);
-  for (const issue of dueIssues(all, open.map(i => i.title), now)) { await github("/issues", { method: "POST", body: JSON.stringify(issue) }); console.log("Opened: " + issue.title); }
+  for (const issue of dueIssues(
+    all,
+    open.map(i => i.title),
+    now
+  )) {
+    await github("/issues", { method: "POST", body: JSON.stringify(issue) });
+    console.log("Opened: " + issue.title);
+  }
   if (broken.length) {
-    const old = open.find(i => i.title === LINKS_TITLE), body = linksBody(broken);
+    const old = open.find(i => i.title === LINKS_TITLE),
+      body = linksBody(broken);
     if (!old) await github("/issues", { method: "POST", body: JSON.stringify({ title: LINKS_TITLE, body }) });
     else if (old.body !== body) await github("/issues/" + old.number, { method: "PATCH", body: JSON.stringify({ body }) });
   }
 }
 
-module.exports = { topics, daysLeft, due, dueIssues, issueTitle, links, verdict, checkLink, checkAll, linksBody, matches, WARN_DAYS, LINKS_TITLE };
-if (require.main === module) main().catch(error => { console.error(error); process.exit(1); });
+module.exports = {
+  topics,
+  daysLeft,
+  due,
+  dueIssues,
+  issueTitle,
+  links,
+  verdict,
+  checkLink,
+  checkAll,
+  linksBody,
+  matches,
+  WARN_DAYS,
+  LINKS_TITLE
+};
+if (require.main === module)
+  main().catch(error => {
+    console.error(error);
+    process.exit(1);
+  });

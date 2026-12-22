@@ -1,8 +1,28 @@
 /** ui-pick-row.js — Buttons that can be picked, one or many, with a picture on each. Shared by the health, rights and celebration tools. */
 /** `options` are [value, words, picture]. `picked()` returns the values picked now; `change(value)` is told after each tap. */
-function pickRow(label,options,picked,change,many){
-  const box=el("div",undefined,"pick-row"); box.setAttribute("role","group"); box.setAttribute("aria-label",label);
-  for(const [value,text,pic] of options){ const b=button("",()=>{ change(value); for(const x of box.children) x.setAttribute("aria-pressed",String(picked().includes(x.dataset.value))); },"pick-chip"); b.dataset.value=value; if(pic){ const p=el("span",pic,"pick-pic"); p.setAttribute("aria-hidden","true"); b.append(p); } b.append(el("span",text)); b.setAttribute("aria-pressed",String(picked().includes(value))); box.append(b); }
-  if(many) box.classList.add("is-many");
+function pickRow(label, options, picked, change, many) {
+  const box = el("div", undefined, "pick-row");
+  box.setAttribute("role", "group");
+  box.setAttribute("aria-label", label);
+  for (const [value, text, pic] of options) {
+    const b = button(
+      "",
+      () => {
+        change(value);
+        for (const x of box.children) x.setAttribute("aria-pressed", String(picked().includes(x.dataset.value)));
+      },
+      "pick-chip"
+    );
+    b.dataset.value = value;
+    if (pic) {
+      const p = el("span", pic, "pick-pic");
+      p.setAttribute("aria-hidden", "true");
+      b.append(p);
+    }
+    b.append(el("span", text));
+    b.setAttribute("aria-pressed", String(picked().includes(value)));
+    box.append(b);
+  }
+  if (many) box.classList.add("is-many");
   return box;
 }

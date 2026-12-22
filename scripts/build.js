@@ -19,24 +19,39 @@ fs.mkdirSync(path.join(out, "src"), { recursive: true });
 function staticFiles(dir) {
   const full = path.join(root, dir);
   if (!fs.existsSync(full)) return [];
-  return fs.readdirSync(full, { withFileTypes: true })
-    .sort((a, b) => a.name < b.name ? -1 : a.name > b.name ? 1 : 0)
-    .flatMap(entry => entry.isDirectory() ? staticFiles(dir + "/" + entry.name)
-      : /\.(svg|png|webp|md|woff2|jpg|mp3|mp4|webm)$/.test(entry.name) ? [dir + "/" + entry.name] : []);
+  return fs
+    .readdirSync(full, { withFileTypes: true })
+    .sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0))
+    .flatMap(entry =>
+      entry.isDirectory()
+        ? staticFiles(dir + "/" + entry.name)
+        : /\.(svg|png|webp|md|woff2|jpg|mp3|mp4|webm)$/.test(entry.name)
+          ? [dir + "/" + entry.name]
+          : []
+    );
 }
 
 // Keep the historical deterministic manifest order; static pictures follow the scripts.
 const assets = [
   "index.html",
   "style.css",
-  ...["about.html", "case-study.html", "stats.html", "credits.html", "pages.css", "pages.js", "stats.js", "credits.js"].filter(name => fs.existsSync(path.join(root, name))),
+  ...["about.html", "case-study.html", "stats.html", "credits.html", "pages.css", "pages.js", "stats.js", "credits.js"].filter(name =>
+    fs.existsSync(path.join(root, name))
+  ),
   ...["manifest.webmanifest", "sw.js"].filter(name => fs.existsSync(path.join(root, name))),
-  ...fs.readdirSync(path.join(root, "src"))
+  ...fs
+    .readdirSync(path.join(root, "src"))
     .filter(name => name.endsWith(".js"))
     .sort()
     .map(name => "src/" + name),
   // State rules: one file per state plus its translations, loaded when a state is picked.
-  ...(fs.existsSync(path.join(root, "src/states")) ? fs.readdirSync(path.join(root, "src/states")).filter(name => name.endsWith(".js")).sort().map(name => "src/states/" + name) : []),
+  ...(fs.existsSync(path.join(root, "src/states"))
+    ? fs
+        .readdirSync(path.join(root, "src/states"))
+        .filter(name => name.endsWith(".js"))
+        .sort()
+        .map(name => "src/states/" + name)
+    : []),
   ...staticFiles("src/symbols"),
   ...staticFiles("src/icons"),
   ...staticFiles("src/fonts"),
@@ -55,10 +70,15 @@ const commit = /^[0-9a-f]{40}$/.test(process.env.RENDER_GIT_COMMIT || "") ? proc
 // Scripts are also joined into a few files, so a phone asks for four instead of a hundred (scripts/bundle.js).
 const bundler = path.join(__dirname, "bundle.js");
 const plan = fs.existsSync(bundler) ? require(bundler).plan(root) : null;
-const buildInfo = Buffer.from("globalThis.practiceBuild={commit:" + JSON.stringify(commit) + (plan ? ",bundles:" + JSON.stringify(plan.groups) : "") + "};\n");
-const contentOf = asset => asset === "src/build-info.js" ? buildInfo
-  : asset === "index.html" && plan ? Buffer.from(plan.html)
-  : fs.readFileSync(path.join(root, asset));
+const buildInfo = Buffer.from(
+  "globalThis.practiceBuild={commit:" + JSON.stringify(commit) + (plan ? ",bundles:" + JSON.stringify(plan.groups) : "") + "};\n"
+);
+const contentOf = asset =>
+  asset === "src/build-info.js"
+    ? buildInfo
+    : asset === "index.html" && plan
+      ? Buffer.from(plan.html)
+      : fs.readFileSync(path.join(root, asset));
 /** Writes one file and returns its manifest entry. `joined` marks a script whose code is also in a bundle, so offline saving skips it. */
 function ship(asset, bytes, joined) {
   fs.mkdirSync(path.dirname(path.join(out, asset)), { recursive: true });
@@ -67,7 +87,9 @@ function ship(asset, bytes, joined) {
 }
 const inBundle = new Set(plan ? plan.bundles.flatMap(b => b.files) : []);
 const manifest = assets.map(asset => ship(asset, contentOf(asset), inBundle.has(asset)));
-if (plan) for (const b of plan.bundles) manifest.push(ship(b.path, Buffer.from(require(bundler).join(b.files, file => contentOf(file).toString("utf8")))));
+if (plan)
+  for (const b of plan.bundles)
+    manifest.push(ship(b.path, Buffer.from(require(bundler).join(b.files, file => contentOf(file).toString("utf8")))));
 
 // One small page per feature, for sharing (scripts/build-pages.js).
 const pagesScript = path.join(__dirname, "build-pages.js");
@@ -77,6 +99,25 @@ fs.writeFileSync(path.join(out, "manifest.json"), JSON.stringify(manifest, null,
 // Counts for the About page, the case study and "How it's built" (skipped if the stats script is absent).
 const statsScript = path.join(__dirname, "build-stats.js");
 if (fs.existsSync(statsScript)) {
-  fs.writeFileSync(path.join(out, "build-stats.json"), JSON.stringify({ ...require(statsScript).collect(root), ...(plan ? { firstLoadKB: Math.round(manifest.filter(m => /^src\/bundles\/start-/.test(m.path)).reduce((n, m) => n + fs.statSync(path.join(out, m.path)).size, 0) / 1024) } : {}), counted: new Date().toISOString().slice(0, 10) }, null, 2) + "\n");
+  fs.writeFileSync(
+    path.join(out, "build-stats.json"),
+    JSON.stringify(
+      {
+        ...require(statsScript).collect(root),
+        ...(plan
+          ? {
+              firstLoadKB: Math.round(
+                manifest
+                  .filter(m => /^src\/bundles\/start-/.test(m.path))
+                  .reduce((n, m) => n + fs.statSync(path.join(out, m.path)).size, 0) / 1024
+              )
+            }
+          : {}),
+        counted: new Date().toISOString().slice(0, 10)
+      },
+      null,
+      2
+    ) + "\n"
+  );
 }
 console.log("Built " + assets.length + " assets with reproducible SHA-256 manifest.");

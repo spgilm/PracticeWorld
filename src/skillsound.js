@@ -2,31 +2,110 @@
  * skillsound.js — Local optional synthesized activity cues. Stop pending sound on pause or screen changes; never require audio to complete an action.
  * See docs/ARCHITECTURE.md and docs/MODULE_REFERENCE.md for ownership.
  */
-(()=>{
-"use strict";
-// Optional local Web Audio cues. Generation ownership prevents delayed audio unlock from playing stale sounds.
-const frequencies={pick:330,place:440,remove:290,return:260,test:523.25};
-function frequency(action){return Object.hasOwn(frequencies,action)?frequencies[action]:null;}
-function player(factory,enabled=()=>true,notify=()=>{}){
- let context=null,active=null,generation=0;
- // Invalidate both pending resume callbacks and active oscillators.
- function stop(){generation++;if(active){try{active.stop();}catch{}active=null;}}
- function play(action){
- const f=frequency(action);if(!f||!enabled())return false;
- stop();const owner=generation;
- try{context=context||factory();if(!context){notify("Sound effects are unavailable in this browser.");return false;}
- function cue(){if(owner!==generation||!enabled())return false;if(context.state!=="running"){notify("Sound is still blocked. Tap Test sounds again.");return false;}
- try{const o=context.createOscillator(),g=context.createGain(),now=context.currentTime,duration=action==="test"?.35:.16;o.type="sine";o.frequency.value=f;g.gain.setValueAtTime(action==="test"?.15:.10,now);g.gain.exponentialRampToValueAtTime(.001,now+duration);o.connect(g).connect(context.destination);active=o;o.onended=()=>{try{o.disconnect();g.disconnect();}catch{}if(active===o)active=null;};o.start(now);o.stop(now+duration+.01);if(action==="test")notify("Test tone requested. If silent, check device media volume and audio output.");return true;}catch{notify("Sound effects could not start.");return false;}}
- if(context.state==="running")return cue();
- Promise.resolve(context.resume()).then(cue,()=>{if(owner===generation)notify("Sound playback was blocked. Tap Test sounds again.");});return true;
- }catch{notify("Sound effects are unavailable in this browser.");return false;}
- }
- return {play,stop};
-}
-if(typeof module!=="undefined"){module.exports={frequency,player};return;}
-const enabled=document.getElementById("scene-sound"),status=document.getElementById("sound-status");
-const p=player(()=>{const AC=window.AudioContext||window.webkitAudioContext;return AC?new AC():null;},()=>enabled.checked,t=>status.textContent=t);
-enabled.addEventListener("change",()=>{if(enabled.checked)p.play("test");else{p.stop();status.textContent="Activity sounds off.";}});
-document.getElementById("audio-test-sound").addEventListener("click",()=>{enabled.checked=true;p.play("test");});
-document.addEventListener("visibilitychange",()=>{if(document.hidden)p.stop();});globalThis.skillSound=p;
+(() => {
+  "use strict";
+  // Optional local Web Audio cues. Generation ownership prevents delayed audio unlock from playing stale sounds.
+  const frequencies = { pick: 330, place: 440, remove: 290, return: 260, test: 523.25 };
+  function frequency(action) {
+    return Object.hasOwn(frequencies, action) ? frequencies[action] : null;
+  }
+  function player(factory, enabled = () => true, notify = () => {}) {
+    let context = null,
+      active = null,
+      generation = 0;
+    // Invalidate both pending resume callbacks and active oscillators.
+    function stop() {
+      generation++;
+      if (active) {
+        try {
+          active.stop();
+        } catch {}
+        active = null;
+      }
+    }
+    function play(action) {
+      const f = frequency(action);
+      if (!f || !enabled()) return false;
+      stop();
+      const owner = generation;
+      try {
+        context = context || factory();
+        if (!context) {
+          notify("Sound effects are unavailable in this browser.");
+          return false;
+        }
+        function cue() {
+          if (owner !== generation || !enabled()) return false;
+          if (context.state !== "running") {
+            notify("Sound is still blocked. Tap Test sounds again.");
+            return false;
+          }
+          try {
+            const o = context.createOscillator(),
+              g = context.createGain(),
+              now = context.currentTime,
+              duration = action === "test" ? 0.35 : 0.16;
+            o.type = "sine";
+            o.frequency.value = f;
+            g.gain.setValueAtTime(action === "test" ? 0.15 : 0.1, now);
+            g.gain.exponentialRampToValueAtTime(0.001, now + duration);
+            o.connect(g).connect(context.destination);
+            active = o;
+            o.onended = () => {
+              try {
+                o.disconnect();
+                g.disconnect();
+              } catch {}
+              if (active === o) active = null;
+            };
+            o.start(now);
+            o.stop(now + duration + 0.01);
+            if (action === "test") notify("Test tone requested. If silent, check device media volume and audio output.");
+            return true;
+          } catch {
+            notify("Sound effects could not start.");
+            return false;
+          }
+        }
+        if (context.state === "running") return cue();
+        Promise.resolve(context.resume()).then(cue, () => {
+          if (owner === generation) notify("Sound playback was blocked. Tap Test sounds again.");
+        });
+        return true;
+      } catch {
+        notify("Sound effects are unavailable in this browser.");
+        return false;
+      }
+    }
+    return { play, stop };
+  }
+  if (typeof module !== "undefined") {
+    module.exports = { frequency, player };
+    return;
+  }
+  const enabled = document.getElementById("scene-sound"),
+    status = document.getElementById("sound-status");
+  const p = player(
+    () => {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      return AC ? new AC() : null;
+    },
+    () => enabled.checked,
+    t => (status.textContent = t)
+  );
+  enabled.addEventListener("change", () => {
+    if (enabled.checked) p.play("test");
+    else {
+      p.stop();
+      status.textContent = "Activity sounds off.";
+    }
+  });
+  document.getElementById("audio-test-sound").addEventListener("click", () => {
+    enabled.checked = true;
+    p.play("test");
+  });
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) p.stop();
+  });
+  globalThis.skillSound = p;
 })();

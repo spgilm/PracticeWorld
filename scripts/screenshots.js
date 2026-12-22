@@ -12,23 +12,107 @@ const out = path.resolve(__dirname, "../screenshots");
 
 const shots = [
   ["home", async page => {}],
-  ["my-day", async page => { await page.evaluate(() => dayWorkspace.openMyDay()); }],
-  ["steps", async page => { await page.evaluate(() => dayWorkspace.openSteps("stock-shelves")); }],
-  ["town", async page => { await page.getByRole("button", { name: "Explore the town" }).click(); }],
-  ["story", async page => { await page.evaluate(() => openSkillsPractice("skill-first-day")); }],
-  ["academy", async page => { await page.evaluate(() => openStaffAcademy()); }],
-  ["course", async page => { await page.evaluate(() => openStaffAcademy("communication")); }],
+  [
+    "my-day",
+    async page => {
+      await page.evaluate(() => dayWorkspace.openMyDay());
+    }
+  ],
+  [
+    "steps",
+    async page => {
+      await page.evaluate(() => dayWorkspace.openSteps("stock-shelves"));
+    }
+  ],
+  [
+    "town",
+    async page => {
+      await page.getByRole("button", { name: "Explore the town" }).click();
+    }
+  ],
+  [
+    "story",
+    async page => {
+      await page.evaluate(() => openSkillsPractice("skill-first-day"));
+    }
+  ],
+  [
+    "academy",
+    async page => {
+      await page.evaluate(() => openStaffAcademy());
+    }
+  ],
+  [
+    "course",
+    async page => {
+      await page.evaluate(() => openStaffAcademy("communication"));
+    }
+  ],
   // One picture for each feature page (scripts/feature-pages.json) that doesn't use a picture above.
-  ["feature-town", async page => { await page.evaluate(() => openStreet()); }],
-  ["feature-talk-board", async page => { await page.evaluate(() => openTalkBoard()); }],
-  ["feature-work-week", async page => { await page.evaluate(() => openWorkWeek()); }],
-  ["feature-practice-phone", async page => { await page.evaluate(() => openPracticePhone()); }],
-  ["feature-paint", async page => { await page.evaluate(() => openPaint()); }],
-  ["feature-cooking", async page => { await page.evaluate(() => openCookAlong("pancakes")); }],
-  ["feature-calm-plan", async page => { await page.evaluate(() => openCalmPlan()); }],
-  ["feature-staff-talks", async page => { await page.evaluate(async () => { await openStaffAcademy(); document.querySelector('[data-tool="talks"]').click(); document.querySelector('[data-item="worried-parent"]').click(); }); }],
-  ["feature-supporters", async page => { await page.evaluate(() => openSupporterCorner()); }],
-  ["avatar", async page => { await page.getByRole("button", { name: "Customize my avatar" }).click(); }]
+  [
+    "feature-town",
+    async page => {
+      await page.evaluate(() => openStreet());
+    }
+  ],
+  [
+    "feature-talk-board",
+    async page => {
+      await page.evaluate(() => openTalkBoard());
+    }
+  ],
+  [
+    "feature-work-week",
+    async page => {
+      await page.evaluate(() => openWorkWeek());
+    }
+  ],
+  [
+    "feature-practice-phone",
+    async page => {
+      await page.evaluate(() => openPracticePhone());
+    }
+  ],
+  [
+    "feature-paint",
+    async page => {
+      await page.evaluate(() => openPaint());
+    }
+  ],
+  [
+    "feature-cooking",
+    async page => {
+      await page.evaluate(() => openCookAlong("pancakes"));
+    }
+  ],
+  [
+    "feature-calm-plan",
+    async page => {
+      await page.evaluate(() => openCalmPlan());
+    }
+  ],
+  [
+    "feature-staff-talks",
+    async page => {
+      await page.evaluate(async () => {
+        await openStaffAcademy();
+        document.querySelector('[data-tool="talks"]').click();
+        document.querySelector('[data-item="worried-parent"]').click();
+      });
+    }
+  ],
+  [
+    "feature-supporters",
+    async page => {
+      await page.evaluate(() => openSupporterCorner());
+    }
+  ],
+  [
+    "avatar",
+    async page => {
+      await page.getByRole("button", { name: "Customize my avatar" }).click();
+    }
+  ]
 ];
 
 (async () => {
@@ -37,7 +121,11 @@ const shots = [
   const page = await context.newPage();
   await page.clock.setFixedTime(new Date(2026, 5, 15, 10, 30));
   await page.goto(base);
-  await page.evaluate(async () => { localStorage.setItem("practiceworld.role.v1", "player"); await practiceLoader.loadGroup("demo"); demoMode.start(localStorage); });
+  await page.evaluate(async () => {
+    localStorage.setItem("practiceworld.role.v1", "player");
+    await practiceLoader.loadGroup("demo");
+    demoMode.start(localStorage);
+  });
   for (const [name, open] of shots) {
     await page.goto(base);
     await page.addStyleTag({ content: ".demo-banner{display:none!important}" });
@@ -56,16 +144,34 @@ const shots = [
   // The link preview: the town, with the name and what it is for.
   await page.setViewportSize({ width: 1200, height: 630 });
   await page.evaluate(() => {
-    const card = document.createElement("div"), art = sceneWithPeople("street", "share-art", [{ name: "Player", doing: "wave" }, { name: "Sofia", doing: "cup" }, { name: "Kwame", doing: "clipboard" }], { phase: "evening", season: "summer" });
-    card.style.cssText = "position:fixed;inset:0;z-index:99999;overflow:hidden;background:#101f3b;font-family:'Atkinson Hyperlegible',sans-serif";
-    art.style.cssText = "position:absolute;right:-130px;top:0;width:1010px;height:630px;-webkit-mask-image:linear-gradient(90deg,transparent 19%,#000 35%)";
+    const card = document.createElement("div"),
+      art = sceneWithPeople(
+        "street",
+        "share-art",
+        [
+          { name: "Player", doing: "wave" },
+          { name: "Sofia", doing: "cup" },
+          { name: "Kwame", doing: "clipboard" }
+        ],
+        { phase: "evening", season: "summer" }
+      );
+    card.style.cssText =
+      "position:fixed;inset:0;z-index:99999;overflow:hidden;background:#101f3b;font-family:'Atkinson Hyperlegible',sans-serif";
+    art.style.cssText =
+      "position:absolute;right:-130px;top:0;width:1010px;height:630px;-webkit-mask-image:linear-gradient(90deg,transparent 19%,#000 35%)";
     const text = document.createElement("div");
-    text.style.cssText = "position:absolute;left:64px;top:0;bottom:0;width:470px;display:flex;flex-direction:column;justify-content:center;gap:18px;color:#fff";
-    text.innerHTML = '<div style="font-size:34px;font-weight:700;color:#a8e9de">PracticeWorld</div><div style="font-size:62px;line-height:1.05;font-weight:700;letter-spacing:-.02em">Practice everyday life at your own pace.</div><div style="font-size:27px;line-height:1.35;color:#d5e2f2">Life, work and community skills for adults with IDD, and training for support staff.</div>';
-    card.append(art, text); document.body.append(card);
+    text.style.cssText =
+      "position:absolute;left:64px;top:0;bottom:0;width:470px;display:flex;flex-direction:column;justify-content:center;gap:18px;color:#fff";
+    text.innerHTML =
+      '<div style="font-size:34px;font-weight:700;color:#a8e9de">PracticeWorld</div><div style="font-size:62px;line-height:1.05;font-weight:700;letter-spacing:-.02em">Practice everyday life at your own pace.</div><div style="font-size:27px;line-height:1.35;color:#d5e2f2">Life, work and community skills for adults with IDD, and training for support staff.</div>';
+    card.append(art, text);
+    document.body.append(card);
   });
   await page.evaluate(() => Promise.all([400, 700].map(w => document.fonts.load(w + ' 40px "Atkinson Hyperlegible"'))));
   await page.waitForTimeout(500);
   await page.screenshot({ path: path.join(out, "share.jpg"), type: "jpeg", quality: 82 });
   await browser.close();
-})().catch(error => { console.error(error); process.exit(1); });
+})().catch(error => {
+  console.error(error);
+  process.exit(1);
+});

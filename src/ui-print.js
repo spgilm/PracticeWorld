@@ -14,7 +14,7 @@ async function printSheet(title, parts) {
   sheet.append(el("h1", title), ...parts, el("p", "Made with PracticeWorld · " + new Date().toLocaleDateString(), "print-foot"));
   document.body.append(sheet);
   document.body.classList.add("printing");
-  const pictures = [...sheet.querySelectorAll("img")].map(img => img.decode ? img.decode().catch(() => {}) : null);
+  const pictures = [...sheet.querySelectorAll("img")].map(img => (img.decode ? img.decode().catch(() => {}) : null));
   await Promise.race([Promise.all(pictures), new Promise(done => setTimeout(done, 1500))]);
   addEventListener("afterprint", () => document.body.classList.remove("printing"), { once: true });
   window.print();

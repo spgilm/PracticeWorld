@@ -20,14 +20,25 @@ const SEPARATE = ["dialogue", "qr", "storyVoice", "sync"];
  */
 function slim(code) {
   const out = [];
-  let open = false, block = false;
+  let open = false,
+    block = false;
   for (const line of code.split("\n")) {
     const text = line.trim();
-    if (block) { if (text.includes("*/")) { block = false; const rest = text.slice(text.indexOf("*/") + 2); if (rest.trim()) out.push(rest); } continue; }
+    if (block) {
+      if (text.includes("*/")) {
+        block = false;
+        const rest = text.slice(text.indexOf("*/") + 2);
+        if (rest.trim()) out.push(rest);
+      }
+      continue;
+    }
     if (!open && text.startsWith("//")) continue;
     if (!open && text.startsWith("/*")) {
       const end = text.indexOf("*/", 2);
-      if (end < 0) { block = true; continue; }
+      if (end < 0) {
+        block = true;
+        continue;
+      }
       if (end === text.length - 2) continue;
     }
     out.push(line);
@@ -39,11 +50,13 @@ const join = (files, read) => "void 0;\n" + files.map(f => "/* " + f + " */\n" +
 
 /** Splits a list into `count` runs of about the same size, keeping the order. */
 function runs(files, sizeOf, count) {
-  const total = files.reduce((n, f) => n + sizeOf(f), 0), out = [[]];
+  const total = files.reduce((n, f) => n + sizeOf(f), 0),
+    out = [[]];
   let sum = 0;
   for (const f of files) {
-    if (sum >= total * out.length / count && out.length < count) out.push([]);
-    out.at(-1).push(f); sum += sizeOf(f);
+    if (sum >= (total * out.length) / count && out.length < count) out.push([]);
+    out.at(-1).push(f);
+    sum += sizeOf(f);
   }
   return out;
 }
@@ -52,12 +65,17 @@ function plan(root) {
   const page = fs.readFileSync(path.join(root, "index.html"), "utf8");
   const first = [...page.matchAll(TAG)].map(m => m[1]);
   const { lazy } = require(path.join(root, "src/loader.js"));
-  const starts = runs(first, f => fs.statSync(path.join(root, f)).size, STARTS).map((files, i) => ({ path: "src/bundles/start-" + (i + 1) + ".js", files }));
+  const starts = runs(first, f => fs.statSync(path.join(root, f)).size, STARTS).map((files, i) => ({
+    path: "src/bundles/start-" + (i + 1) + ".js",
+    files
+  }));
   const groups = Object.keys(lazy).filter(name => !SEPARATE.includes(name));
   const bundles = [...starts, ...groups.map(name => ({ path: "src/bundles/" + name + ".js", files: lazy[name] }))];
   // The first script of each run becomes the joined file; the others go.
   const heads = new Map(starts.map(b => [b.files[0], b.path]));
-  const html = page.replace(TAG, (tag, file) => heads.has(file) ? '<script defer src="' + heads.get(file) + '"></script>' : "").replace(/\n\s*\n(?=[\s\S]*<\/head>)/g, "\n");
+  const html = page
+    .replace(TAG, (tag, file) => (heads.has(file) ? '<script defer src="' + heads.get(file) + '"></script>' : ""))
+    .replace(/\n\s*\n(?=[\s\S]*<\/head>)/g, "\n");
   return { html, groups, bundles };
 }
 module.exports = { plan, join, runs, slim };

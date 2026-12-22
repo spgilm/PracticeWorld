@@ -1,71 +1,231 @@
 /** ui-search.js — "Find something": one search for stories, places, routines, recipes, games, jobs, staff courses and settings. */
-const searchKinds=Object.freeze({
-  story:["Practice stories",id=>openSkillsPractice(id)],place:["Places",id=>openTownPlace(id)],go:["Places",id=>launchPractice(id)],
-  hobby:["Games and hobbies",id=>openRecreation(id)],room:["Games and hobbies",id=>openPersonal(id)],tile:["Games and hobbies",id=>playCorner.tiles.find(t=>t.id===id).open()],
-  tool:["Tools",id=>globalThis[id]()],skill:["Tools",id=>playCorner.tiles.find(t=>t.id===id).open()],
-  recipe:["Recipes",id=>openRecipes(id)],steps:["Picture steps",id=>dayWorkspace.openSteps(id)],chapter:["Practice stories",id=>openChapters(id)],
-  conversation:["Talking and phone",id=>openConversation(id)],call:["Talking and phone",id=>openPhoneCalls(id)],video:["Talking and phone",id=>openVideoCall(id)],social:["Talking and phone",id=>openSocialSim(id)],
-  job:["Jobs to explore",id=>openCareers(id)],course:["Staff courses",id=>openStaffAcademy(id)],setting:["Settings",id=>openSetting(id)]
+const searchKinds = Object.freeze({
+  story: ["Practice stories", id => openSkillsPractice(id)],
+  place: ["Places", id => openTownPlace(id)],
+  go: ["Places", id => launchPractice(id)],
+  hobby: ["Games and hobbies", id => openRecreation(id)],
+  room: ["Games and hobbies", id => openPersonal(id)],
+  tile: ["Games and hobbies", id => playCorner.tiles.find(t => t.id === id).open()],
+  tool: ["Tools", id => globalThis[id]()],
+  skill: ["Tools", id => playCorner.tiles.find(t => t.id === id).open()],
+  recipe: ["Recipes", id => openRecipes(id)],
+  steps: ["Picture steps", id => dayWorkspace.openSteps(id)],
+  chapter: ["Practice stories", id => openChapters(id)],
+  conversation: ["Talking and phone", id => openConversation(id)],
+  call: ["Talking and phone", id => openPhoneCalls(id)],
+  video: ["Talking and phone", id => openVideoCall(id)],
+  social: ["Talking and phone", id => openSocialSim(id)],
+  job: ["Jobs to explore", id => openCareers(id)],
+  course: ["Staff courses", id => openStaffAcademy(id)],
+  setting: ["Settings", id => openSetting(id)]
 });
 /** Opens Play preferences at one setting, or runs it if it is an action. */
-function openSetting(label){
-  const action=practiceSettings.list().find(s=>s.label===label&&s.type==="action");
-  if(action){ action.run(); return; }
-  if(label==="Larger text"){ document.getElementById("large").focus(); return; }
+function openSetting(label) {
+  const action = practiceSettings.list().find(s => s.label === label && s.type === "action");
+  if (action) {
+    action.run();
+    return;
+  }
+  if (label === "Larger text") {
+    document.getElementById("large").focus();
+    return;
+  }
   document.querySelector("[aria-controls=play-preferences]").click();
-  const row=[...document.querySelectorAll("#play-preferences label,#play-preferences button")].find(n=>n.textContent.trim().startsWith(label));
-  const control=row?.matches("button")?row:row?.querySelector("input,select");
-  if(control){ row.scrollIntoView({block:"center"}); control.focus(); }
+  const row = [...document.querySelectorAll("#play-preferences label,#play-preferences button")].find(n =>
+    n.textContent.trim().startsWith(label)
+  );
+  const control = row?.matches("button") ? row : row?.querySelector("input,select");
+  if (control) {
+    row.scrollIntoView({ block: "center" });
+    control.focus();
+  }
 }
 /** Everything search can open here: the saved list, the game and tool tiles, and the settings. */
-function searchEntries(){
-  const rows=searchList.map(([type,id,title,words,scene])=>({type,id,title,words,scene}));
-  const extra={"talk-board":"aac speak communication words pictures","make-story":"write own custom create",paint:"draw color art brush stamp coloring picture",comic:"cartoon draw speech bubbles joke funny",jigsaw:"puzzle pieces photo",words:"crossword odd one out letters spelling",together:"two players friend checkers four in a row connect turn","my-garden":"plant grow water vegetables flowers","pet-school":"dog train teach tricks bird turtle guinea pig",surprise:"joke riddle fact daily","cook-along":"cook kitchen stove recipe","work-week":"schedule coworker sick payday monday friday","pay-basics":"w-4 i-9 direct deposit time clock overtime taxes paycheck forms","job-site":"online search apply form follow up","job-shadow":"career day watch","small-business":"sell price craft market money","place-sounds":"noise loud quiet hear listen headphones rain bus kitchen","my-apartment":"decorate room furniture kitchen bedroom","street-walk":"shops doors town weather","town-map":"directions find my way bus walk",decide:"choice choose decision",voting:"vote ballot election",letters:"complain email message landlord","home-choice":"apartment roommate move rent",celebrate:"holiday birthday party","work-supports":"accommodation disability headphones","body-map":"pain sick doctor body","health-cards":"doctor hospital visit communicate","calm-plan":"angry upset stress worried",movement:"exercise stretch dance","wind-down":"sleep night bed","food-labels":"allergy date cook read","job-tasks":"cashier bag groceries mail table shelf work hands on","music-maker":"song beat drum band","practice-phone":"scam password code bank app shopping wifi battery subscription ai fake",memory:"cards pairs",find:"look hidden",route:"road map",chores:"cleaning tidy",meds:"medicine pills",money2:"bank atm bills savings pin",time:"clock late",resume:"cv job",advocacy:"help rights speak up",stickers:"rewards badges",album:"pictures photos","ai-partner":"computer chat"};
-  const skills=playCorner.groups.filter(g=>g.page==="skills").flatMap(g=>g.ids);
-  for(const t of playCorner.tiles) rows.push({type:skills.includes(t.id)?"skill":"tile",id:t.id,title:t.label,words:(extra[t.id]||"")+(skills.includes(t.id)?" practice":" game play"),scene:"@"+t.id});
-  for(const [id,title,words] of [["openInterviewStudio","Interview studio","job questions strengths"],["openMoneyPractice","Money practice","pay budget change stub"],["openTravelTraining","Travel training","bus route trip"],["openSupporterCorner","For supporters","family friends staff tips plans ten minutes help someone"],["openMyMeeting","My meeting","plan goals team"],["openFeelingsPractice","How do they feel?","feelings faces emotions sad angry happy"]]) rows.push({type:"tool",id,title,words,scene:"@"+id});
-  rows.push({type:"tool",id:"openMyTools",title:"My tools",words:"about me goals break plan hurts choice wheel",scene:"@day"});
-  const settings=["Larger text","Fewer pictures","More space between words and lines","One column for activity choices","Allow motion","Show recreation hints","Simplify scenery","Theme","Back up or move my data","Use without internet",...practiceDisplay.toggles.map(t=>t[1]),...practiceSettings.list().map(s=>s.label)];
-  for(const label of new Set(settings)) rows.push({type:"setting",id:label,title:label,words:"setting settings preferences"+(label==="Theme"?" dark light color calm contrast":""),scene:""});
+function searchEntries() {
+  const rows = searchList.map(([type, id, title, words, scene]) => ({ type, id, title, words, scene }));
+  const extra = {
+    "talk-board": "aac speak communication words pictures",
+    "make-story": "write own custom create",
+    paint: "draw color art brush stamp coloring picture",
+    comic: "cartoon draw speech bubbles joke funny",
+    jigsaw: "puzzle pieces photo",
+    words: "crossword odd one out letters spelling",
+    together: "two players friend checkers four in a row connect turn",
+    "my-garden": "plant grow water vegetables flowers",
+    "pet-school": "dog train teach tricks bird turtle guinea pig",
+    surprise: "joke riddle fact daily",
+    "cook-along": "cook kitchen stove recipe",
+    "work-week": "schedule coworker sick payday monday friday",
+    "pay-basics": "w-4 i-9 direct deposit time clock overtime taxes paycheck forms",
+    "job-site": "online search apply form follow up",
+    "job-shadow": "career day watch",
+    "small-business": "sell price craft market money",
+    "place-sounds": "noise loud quiet hear listen headphones rain bus kitchen",
+    "my-apartment": "decorate room furniture kitchen bedroom",
+    "street-walk": "shops doors town weather",
+    "town-map": "directions find my way bus walk",
+    decide: "choice choose decision",
+    voting: "vote ballot election",
+    letters: "complain email message landlord",
+    "home-choice": "apartment roommate move rent",
+    celebrate: "holiday birthday party",
+    "work-supports": "accommodation disability headphones",
+    "body-map": "pain sick doctor body",
+    "health-cards": "doctor hospital visit communicate",
+    "calm-plan": "angry upset stress worried",
+    movement: "exercise stretch dance",
+    "wind-down": "sleep night bed",
+    "food-labels": "allergy date cook read",
+    "job-tasks": "cashier bag groceries mail table shelf work hands on",
+    "music-maker": "song beat drum band",
+    "practice-phone": "scam password code bank app shopping wifi battery subscription ai fake",
+    memory: "cards pairs",
+    find: "look hidden",
+    route: "road map",
+    chores: "cleaning tidy",
+    meds: "medicine pills",
+    money2: "bank atm bills savings pin",
+    time: "clock late",
+    resume: "cv job",
+    advocacy: "help rights speak up",
+    stickers: "rewards badges",
+    album: "pictures photos",
+    "ai-partner": "computer chat"
+  };
+  const skills = playCorner.groups.filter(g => g.page === "skills").flatMap(g => g.ids);
+  for (const t of playCorner.tiles)
+    rows.push({
+      type: skills.includes(t.id) ? "skill" : "tile",
+      id: t.id,
+      title: t.label,
+      words: (extra[t.id] || "") + (skills.includes(t.id) ? " practice" : " game play"),
+      scene: "@" + t.id
+    });
+  for (const [id, title, words] of [
+    ["openInterviewStudio", "Interview studio", "job questions strengths"],
+    ["openMoneyPractice", "Money practice", "pay budget change stub"],
+    ["openTravelTraining", "Travel training", "bus route trip"],
+    ["openSupporterCorner", "For supporters", "family friends staff tips plans ten minutes help someone"],
+    ["openMyMeeting", "My meeting", "plan goals team"],
+    ["openFeelingsPractice", "How do they feel?", "feelings faces emotions sad angry happy"]
+  ])
+    rows.push({ type: "tool", id, title, words, scene: "@" + id });
+  rows.push({ type: "tool", id: "openMyTools", title: "My tools", words: "about me goals break plan hurts choice wheel", scene: "@day" });
+  const settings = [
+    "Larger text",
+    "Fewer pictures",
+    "More space between words and lines",
+    "One column for activity choices",
+    "Allow motion",
+    "Show recreation hints",
+    "Simplify scenery",
+    "Theme",
+    "Back up or move my data",
+    "Use without internet",
+    ...practiceDisplay.toggles.map(t => t[1]),
+    ...practiceSettings.list().map(s => s.label)
+  ];
+  for (const label of new Set(settings))
+    rows.push({
+      type: "setting",
+      id: label,
+      title: label,
+      words: "setting settings preferences" + (label === "Theme" ? " dark light color calm contrast" : ""),
+      scene: ""
+    });
   return rows;
 }
-function openSearch(text=""){
-  if(document.querySelector("dialog.find-anything[open]")) return;
-  const dialog=dayWorkspace.open("Find something");
+function openSearch(text = "") {
+  if (document.querySelector("dialog.find-anything[open]")) return;
+  const dialog = dayWorkspace.open("Find something");
   dialog.classList.add("find-anything");
-  const prepared=searchIndex.prepare(searchEntries()), SHOWN=5;
-  const box=el("input"), label=el("label","What are you looking for?","vs-field"), count=el("p",undefined,"vs-note"), results=el("div",undefined,"find-results");
-  box.type="search"; box.id="find-box"; box.value=text; box.autocomplete="off"; box.maxLength=60; label.append(box);
-  count.setAttribute("role","status");
-  const ideas=el("div",undefined,"find-ideas");
-  for(const word of ["Bus","Money","Friends","Cooking","Work","Doctor","Games"]) ideas.append(button(word,()=>{ box.value=word; draw(); box.focus(); },"find-idea"));
-  dialog.append(label,ideas,count,results);
-  const go=entry=>{ dialog.close(); searchKinds[entry.type][1](entry.id); };
-  function row(entry){
-    const b=button("",()=>go(entry),"find-result"); b.dataset.find=entry.type+":"+entry.id;
-    const scene=entry.scene.startsWith("@")?pictureTiles.scenes[entry.scene.slice(1)]:entry.scene?entry.scene.split(","):null;
-    if(scene) b.append(pictureTiles.figure(scene));
-    b.append(el("span",entry.title,"find-title"));
+  const prepared = searchIndex.prepare(searchEntries()),
+    SHOWN = 5;
+  const box = el("input"),
+    label = el("label", "What are you looking for?", "vs-field"),
+    count = el("p", undefined, "vs-note"),
+    results = el("div", undefined, "find-results");
+  box.type = "search";
+  box.id = "find-box";
+  box.value = text;
+  box.autocomplete = "off";
+  box.maxLength = 60;
+  label.append(box);
+  count.setAttribute("role", "status");
+  const ideas = el("div", undefined, "find-ideas");
+  for (const word of ["Bus", "Money", "Friends", "Cooking", "Work", "Doctor", "Games"])
+    ideas.append(
+      button(
+        word,
+        () => {
+          box.value = word;
+          draw();
+          box.focus();
+        },
+        "find-idea"
+      )
+    );
+  dialog.append(label, ideas, count, results);
+  const go = entry => {
+    dialog.close();
+    searchKinds[entry.type][1](entry.id);
+  };
+  function row(entry) {
+    const b = button("", () => go(entry), "find-result");
+    b.dataset.find = entry.type + ":" + entry.id;
+    const scene = entry.scene.startsWith("@") ? pictureTiles.scenes[entry.scene.slice(1)] : entry.scene ? entry.scene.split(",") : null;
+    if (scene) b.append(pictureTiles.figure(scene));
+    b.append(el("span", entry.title, "find-title"));
     return b;
   }
-  let first=null;
-  function draw(){
-    const found=searchIndex.find(prepared,box.value), asked=box.value.trim();
-    first=found[0]||null;
-    ideas.hidden=!!asked;
-    count.textContent=!asked?"":found.length?found.length+(found.length===1?" match":" matches"):"Nothing matched. Try one word, like “bus”.";
+  let first = null;
+  function draw() {
+    const found = searchIndex.find(prepared, box.value),
+      asked = box.value.trim();
+    first = found[0] || null;
+    ideas.hidden = !!asked;
+    count.textContent = !asked
+      ? ""
+      : found.length
+        ? found.length + (found.length === 1 ? " match" : " matches")
+        : "Nothing matched. Try one word, like “bus”.";
     // Groups follow their best match, so what fits most is on top.
-    const groups=new Map();
-    for(const e of found){ const name=searchKinds[e.type][0]; if(!groups.has(name)) groups.set(name,[]); groups.get(name).push(e); }
-    results.replaceChildren(...[...groups].map(([name,list])=>{
-      const part=el("section"), grid=el("div",undefined,"find-grid");
-      grid.append(...list.slice(0,SHOWN).map(row));
-      part.append(el("h3",name),grid);
-      if(list.length>SHOWN) part.append(button("Show "+(list.length-SHOWN)+" more: "+name,event=>{ const at=grid.children.length; grid.append(...list.slice(SHOWN).map(row)); event.currentTarget.remove(); grid.children[at].focus(); },"find-more"));
-      return part;
-    }));
+    const groups = new Map();
+    for (const e of found) {
+      const name = searchKinds[e.type][0];
+      if (!groups.has(name)) groups.set(name, []);
+      groups.get(name).push(e);
+    }
+    results.replaceChildren(
+      ...[...groups].map(([name, list]) => {
+        const part = el("section"),
+          grid = el("div", undefined, "find-grid");
+        grid.append(...list.slice(0, SHOWN).map(row));
+        part.append(el("h3", name), grid);
+        if (list.length > SHOWN)
+          part.append(
+            button(
+              "Show " + (list.length - SHOWN) + " more: " + name,
+              event => {
+                const at = grid.children.length;
+                grid.append(...list.slice(SHOWN).map(row));
+                event.currentTarget.remove();
+                grid.children[at].focus();
+              },
+              "find-more"
+            )
+          );
+        return part;
+      })
+    );
   }
-  box.addEventListener("input",draw);
-  box.addEventListener("keydown",event=>{ if(event.key==="Enter"&&first){ event.preventDefault(); go(first); } });
-  draw(); box.focus();
+  box.addEventListener("input", draw);
+  box.addEventListener("keydown", event => {
+    if (event.key === "Enter" && first) {
+      event.preventDefault();
+      go(first);
+    }
+  });
+  draw();
+  box.focus();
 }

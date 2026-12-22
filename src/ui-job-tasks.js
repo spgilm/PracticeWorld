@@ -1,86 +1,347 @@
 /** ui-job-tasks.js — Hands-on job tasks: do the job, not just talk about it (roadmap items 162 and 163). Rules are in job-tasks.js. */
 /** @param {string} [taskId] Opens one task straight away. */
-function openJobTasks(taskId){
-  const T=jobTasks, dialog=dayWorkspace.open("Hands-on job tasks"), page=el("div");
-  dialog.classList.add("lessons","job-tasks"); dialog.append(page);
-  dialog.addEventListener("close",stopSpeech,{once:true});
-  const today=()=>activityLog.dayKey(new Date());
-  function list(from){
-    const grid=el("div",undefined,"picture-row picture-row-small");
-    for(const t of T.tasks){ const b=button(t.title,()=>play(t),""); b.dataset.task=t.id; pictureTiles.dress(b,t.scene); grid.append(b); }
-    page.replaceChildren(el("p","Pick a job and try it. There is no clock, and you can’t break anything.","vs-note"),grid,button("What needed help",coach));
-    if(from) grid.querySelector('[data-task="'+from+'"]')?.focus();
+function openJobTasks(taskId) {
+  const T = jobTasks,
+    dialog = dayWorkspace.open("Hands-on job tasks"),
+    page = el("div");
+  dialog.classList.add("lessons", "job-tasks");
+  dialog.append(page);
+  dialog.addEventListener("close", stopSpeech, { once: true });
+  const today = () => activityLog.dayKey(new Date());
+  function list(from) {
+    const grid = el("div", undefined, "picture-row picture-row-small");
+    for (const t of T.tasks) {
+      const b = button(t.title, () => play(t), "");
+      b.dataset.task = t.id;
+      pictureTiles.dress(b, t.scene);
+      grid.append(b);
+    }
+    page.replaceChildren(
+      el("p", "Pick a job and try it. There is no clock, and you can’t break anything.", "vs-note"),
+      grid,
+      button("What needed help", coach)
+    );
+    if (from) grid.querySelector('[data-task="' + from + '"]')?.focus();
   }
-  function play(t){
-    const h=el("h3",t.title), box=el("div",undefined,"task-box"), say=el("p",undefined,"task-say"); h.tabIndex=-1; say.setAttribute("role","status");
-    const helped=new Set(), tell=text=>{ say.textContent=text; };
-    const done=text=>{
-      const log=T.load(localStorage); T.save(localStorage,[{id:t.id,date:today(),helped:[...helped]},...log]);
-      globalThis.practiceEvents?.emit("game-tried",{id:"job-"+t.id});
+  function play(t) {
+    const h = el("h3", t.title),
+      box = el("div", undefined, "task-box"),
+      say = el("p", undefined, "task-say");
+    h.tabIndex = -1;
+    say.setAttribute("role", "status");
+    const helped = new Set(),
+      tell = text => {
+        say.textContent = text;
+      };
+    const done = text => {
+      const log = T.load(localStorage);
+      T.save(localStorage, [{ id: t.id, date: today(), helped: [...helped] }, ...log]);
+      globalThis.practiceEvents?.emit("game-tried", { id: "job-" + t.id });
       tell(text);
-      const next=T.tasks[(T.tasks.indexOf(t)+1)%T.tasks.length], end=el("div",undefined,"task-end"), top=el("h4","Job done"); top.tabIndex=-1;
-      end.append(top,el("p",helped.size?"These took another try: "+[...helped].join(", ")+". That’s how people learn.":"You did each step on your own."),button("Do it again",()=>play(t),"vs-primary"),button("Next job: "+next.title,()=>play(next)));
-      box.append(end); top.focus();
+      const next = T.tasks[(T.tasks.indexOf(t) + 1) % T.tasks.length],
+        end = el("div", undefined, "task-end"),
+        top = el("h4", "Job done");
+      top.tabIndex = -1;
+      end.append(
+        top,
+        el(
+          "p",
+          helped.size
+            ? "These took another try: " + [...helped].join(", ") + ". That’s how people learn."
+            : "You did each step on your own."
+        ),
+        button("Do it again", () => play(t), "vs-primary"),
+        button("Next job: " + next.title, () => play(next))
+      );
+      box.append(end);
+      top.focus();
     };
-    page.replaceChildren(h,sceneWithPeople(t.scene[0],"role-scene",t.scene.slice(1).map(p=>{ const [name,doing]=p.split("/"); return doing?{name,doing}:name; })),el("p",t.about,"task-about"),box,say,button("All jobs",()=>list(t.id),"task-back"));
-    ({sort,pack,bag,register})[t.kind](t,box,{tell,done,helped});
+    page.replaceChildren(
+      h,
+      sceneWithPeople(
+        t.scene[0],
+        "role-scene",
+        t.scene.slice(1).map(p => {
+          const [name, doing] = p.split("/");
+          return doing ? { name, doing } : name;
+        })
+      ),
+      el("p", t.about, "task-about"),
+      box,
+      say,
+      button("All jobs", () => list(t.id), "task-back")
+    );
+    ({ sort, pack, bag, register })[t.kind](t, box, { tell, done, helped });
     h.focus();
   }
-  function sort(t,box,{tell,done,helped}){
-    const board=el("div"); box.append(board);
-    sortBoard(board,t.set,{tell,itemsLabel:"Things to do",onTry:item=>helped.add(item[1]),done:"All done.",onDone:()=>done("All done.")});
+  function sort(t, box, { tell, done, helped }) {
+    const board = el("div");
+    box.append(board);
+    sortBoard(board, t.set, {
+      tell,
+      itemsLabel: "Things to do",
+      onTry: item => helped.add(item[1]),
+      done: "All done.",
+      onDone: () => done("All done.")
+    });
   }
-  function pack(t,box,{tell,done,helped}){
-    const have={}, slip=el("div",undefined,"pack-slip"), ul=el("ul"), shelf=el("ul",undefined,"pack-shelf");
-    for(const [id,n] of Object.entries(t.want)) ul.append(el("li",n+" × "+t.shelf.find(x=>x[0]===id)[1])); slip.append(el("strong",t.slip),ul);
-    for(const [id,name,pic] of t.shelf){
-      const li=el("li"), count=el("strong","0","pack-count"), set=n=>{ have[id]=Math.max(0,Math.min(9,n)); count.textContent=String(have[id]); less.disabled=!have[id]; tell(name+": "+have[id]+" in the box."); };
-      const less=button("−",()=>set((have[id]||0)-1)), more=button("+",()=>set((have[id]||0)+1)); less.setAttribute("aria-label","Take out one: "+name); more.setAttribute("aria-label","Add one: "+name); less.disabled=true;
-      li.append(el("span",pic,"sort-pic"),el("span",name),less,count,more); shelf.append(li);
+  function pack(t, box, { tell, done, helped }) {
+    const have = {},
+      slip = el("div", undefined, "pack-slip"),
+      ul = el("ul"),
+      shelf = el("ul", undefined, "pack-shelf");
+    for (const [id, n] of Object.entries(t.want)) ul.append(el("li", n + " × " + t.shelf.find(x => x[0] === id)[1]));
+    slip.append(el("strong", t.slip), ul);
+    for (const [id, name, pic] of t.shelf) {
+      const li = el("li"),
+        count = el("strong", "0", "pack-count"),
+        set = n => {
+          have[id] = Math.max(0, Math.min(9, n));
+          count.textContent = String(have[id]);
+          less.disabled = !have[id];
+          tell(name + ": " + have[id] + " in the box.");
+        };
+      const less = button("−", () => set((have[id] || 0) - 1)),
+        more = button("+", () => set((have[id] || 0) + 1));
+      less.setAttribute("aria-label", "Take out one: " + name);
+      more.setAttribute("aria-label", "Add one: " + name);
+      less.disabled = true;
+      li.append(el("span", pic, "sort-pic"), el("span", name), less, count, more);
+      shelf.append(li);
     }
-    const check=button("Check it against the slip",()=>{ const r=T.checkPack(t,have); if(r.ok){ check.disabled=true; done(r.message); } else { helped.add("Checking the slip"); tell(r.message); } },"vs-primary");
-    box.append(slip,shelf,check);
+    const check = button(
+      "Check it against the slip",
+      () => {
+        const r = T.checkPack(t, have);
+        if (r.ok) {
+          check.disabled = true;
+          done(r.message);
+        } else {
+          helped.add("Checking the slip");
+          tell(r.message);
+        }
+      },
+      "vs-primary"
+    );
+    box.append(slip, shelf, check);
   }
-  function bag(t,box,{tell,done,helped}){
-    let held=null; const bags=[[],[]], items=el("div",undefined,"sort-items"), two=el("div",undefined,"sort-bins"), of=id=>t.items.find(x=>x[0]===id);
-    items.setAttribute("role","group"); items.setAttribute("aria-label","Groceries"); two.setAttribute("role","group"); two.setAttribute("aria-label","Bags");
-    box.append(items,two); draw();
-    function draw(){
-      items.replaceChildren(...t.items.filter(x=>!bags.flat().includes(x[0])).map(([id,name,pic])=>{ const b=button("",()=>{ held=id; draw(); tell(name+". Which bag?"); two.querySelector("button").focus(); },"sort-item"); b.append(el("span",pic,"sort-pic"),el("span",name)); b.setAttribute("aria-pressed",String(held===id)); return b; }));
-      two.replaceChildren(...bags.map((bag,i)=>{ const wrap=el("div",undefined,"sort-bin"), b=button("Bag "+(i+1),()=>put(i),"sort-bin-button"), inside=el("ol",undefined,"sort-inside bag-inside"); inside.setAttribute("aria-label","In bag "+(i+1)+", bottom first");
-        for(const id of bag) inside.append(el("li",of(id)[2]+" "+of(id)[1])); wrap.append(b,inside);
-        if(bag.length) wrap.append(button("Take out the top one",()=>{ const id=bag.pop(); held=null; draw(); tell(of(id)[1]+" is back on the counter."); items.querySelector("button").focus(); })); return wrap; }));
+  function bag(t, box, { tell, done, helped }) {
+    let held = null;
+    const bags = [[], []],
+      items = el("div", undefined, "sort-items"),
+      two = el("div", undefined, "sort-bins"),
+      of = id => t.items.find(x => x[0] === id);
+    items.setAttribute("role", "group");
+    items.setAttribute("aria-label", "Groceries");
+    two.setAttribute("role", "group");
+    two.setAttribute("aria-label", "Bags");
+    box.append(items, two);
+    draw();
+    function draw() {
+      items.replaceChildren(
+        ...t.items
+          .filter(x => !bags.flat().includes(x[0]))
+          .map(([id, name, pic]) => {
+            const b = button(
+              "",
+              () => {
+                held = id;
+                draw();
+                tell(name + ". Which bag?");
+                two.querySelector("button").focus();
+              },
+              "sort-item"
+            );
+            b.append(el("span", pic, "sort-pic"), el("span", name));
+            b.setAttribute("aria-pressed", String(held === id));
+            return b;
+          })
+      );
+      two.replaceChildren(
+        ...bags.map((bag, i) => {
+          const wrap = el("div", undefined, "sort-bin"),
+            b = button("Bag " + (i + 1), () => put(i), "sort-bin-button"),
+            inside = el("ol", undefined, "sort-inside bag-inside");
+          inside.setAttribute("aria-label", "In bag " + (i + 1) + ", bottom first");
+          for (const id of bag) inside.append(el("li", of(id)[2] + " " + of(id)[1]));
+          wrap.append(b, inside);
+          if (bag.length)
+            wrap.append(
+              button("Take out the top one", () => {
+                const id = bag.pop();
+                held = null;
+                draw();
+                tell(of(id)[1] + " is back on the counter.");
+                items.querySelector("button").focus();
+              })
+            );
+          return wrap;
+        })
+      );
     }
-    function put(i){
-      if(!held){ tell("Pick something from the counter first."); items.querySelector("button")?.focus(); return; }
-      if(bags[i].length>=T.BAG_MAX){ tell("This bag is full. It would be hard to carry."); return; }
-      const r=T.canBag(t,bags[i],held); if(!r.ok){ helped.add("Heavy things first"); tell(r.message); return; }
-      const name=of(held)[1]; bags[i].push(held); held=null; draw();
-      if(bags.flat().length===t.items.length) done("Nothing is squashed. The customer says thank you!"); else { tell(name+" is in bag "+(i+1)+"."); items.querySelector("button").focus(); }
+    function put(i) {
+      if (!held) {
+        tell("Pick something from the counter first.");
+        items.querySelector("button")?.focus();
+        return;
+      }
+      if (bags[i].length >= T.BAG_MAX) {
+        tell("This bag is full. It would be hard to carry.");
+        return;
+      }
+      const r = T.canBag(t, bags[i], held);
+      if (!r.ok) {
+        helped.add("Heavy things first");
+        tell(r.message);
+        return;
+      }
+      const name = of(held)[1];
+      bags[i].push(held);
+      held = null;
+      draw();
+      if (bags.flat().length === t.items.length) done("Nothing is squashed. The customer says thank you!");
+      else {
+        tell(name + " is in bag " + (i + 1) + ".");
+        items.querySelector("button").focus();
+      }
     }
   }
-  function register(t,box,{tell,done,helped}){
-    const s=T.sale(), L=lemonadeStand, scanned=new Set(), items=el("div",undefined,"sort-items"), ul=el("ul",undefined,"receipt"), stage=el("div");
-    items.setAttribute("role","group"); items.setAttribute("aria-label","Things to scan"); box.append(items,ul,stage);
-    s.items.forEach(([name,pic,price],i)=>{ const b=button("",()=>{ scanned.add(i); b.disabled=true; const li=el("li"); li.append(el("span",name),el("strong",L.fmt(price))); ul.append(li); globalThis.soundFx?.play?.("chime"); tell("Beep! "+name+", "+L.fmt(price)+"."); const next=items.querySelector("button:not(:disabled)"); next?next.focus():pay(); },"sort-item"); b.append(el("span",pic,"sort-pic"),el("span","Scan the "+name.toLowerCase())); items.append(b); });
-    function pay(){
-      let given=[]; const line=el("li",undefined,"is-total"); line.append(el("span","Total"),el("strong",L.fmt(s.total))); ul.append(line);
-      const h=el("h4",s.name+" gives you "+L.fmt(s.paid)), tray=el("p",undefined,"lemon-tray"), money=el("div",undefined,"lemon-money"), tools=el("div",undefined,"day-actions"), help=el("ol",undefined,"lemon-help"); h.tabIndex=-1; tray.setAttribute("aria-live","polite");
-      money.setAttribute("role","group"); money.setAttribute("aria-label","Bills and coins");
-      const draw=()=>{ tray.textContent="Change so far: "+L.fmt(given.reduce((a,b)=>a+b,0)); };
-      for(const [value,label] of L.money){ const b=button(label,()=>{ given.push(value); draw(); },"lemon-coin"); b.dataset.value=value; money.append(b); }
-      const hand=button("Hand over the change",()=>{ const r=L.check(s,given); if(r.ok){ hand.disabled=true; done(r.message); } else { helped.add("Giving change"); tell(r.message); } },"vs-primary");
-      tools.append(hand,button("Take one back",()=>{ given.pop(); draw(); }),button("Count up for me",()=>{ helped.add("Counting the change"); help.replaceChildren(...L.countUp(s).map(([,label,at])=>el("li",label+" makes "+L.fmt(at)))); }));
-      stage.replaceChildren(h,el("p",s.change?"How much change do you give back?":"That’s just right. No change this time."),tray,money,tools,help); draw(); h.focus();
+  function register(t, box, { tell, done, helped }) {
+    const s = T.sale(),
+      L = lemonadeStand,
+      scanned = new Set(),
+      items = el("div", undefined, "sort-items"),
+      ul = el("ul", undefined, "receipt"),
+      stage = el("div");
+    items.setAttribute("role", "group");
+    items.setAttribute("aria-label", "Things to scan");
+    box.append(items, ul, stage);
+    s.items.forEach(([name, pic, price], i) => {
+      const b = button(
+        "",
+        () => {
+          scanned.add(i);
+          b.disabled = true;
+          const li = el("li");
+          li.append(el("span", name), el("strong", L.fmt(price)));
+          ul.append(li);
+          globalThis.soundFx?.play?.("chime");
+          tell("Beep! " + name + ", " + L.fmt(price) + ".");
+          const next = items.querySelector("button:not(:disabled)");
+          next ? next.focus() : pay();
+        },
+        "sort-item"
+      );
+      b.append(el("span", pic, "sort-pic"), el("span", "Scan the " + name.toLowerCase()));
+      items.append(b);
+    });
+    function pay() {
+      let given = [];
+      const line = el("li", undefined, "is-total");
+      line.append(el("span", "Total"), el("strong", L.fmt(s.total)));
+      ul.append(line);
+      const h = el("h4", s.name + " gives you " + L.fmt(s.paid)),
+        tray = el("p", undefined, "lemon-tray"),
+        money = el("div", undefined, "lemon-money"),
+        tools = el("div", undefined, "day-actions"),
+        help = el("ol", undefined, "lemon-help");
+      h.tabIndex = -1;
+      tray.setAttribute("aria-live", "polite");
+      money.setAttribute("role", "group");
+      money.setAttribute("aria-label", "Bills and coins");
+      const draw = () => {
+        tray.textContent = "Change so far: " + L.fmt(given.reduce((a, b) => a + b, 0));
+      };
+      for (const [value, label] of L.money) {
+        const b = button(
+          label,
+          () => {
+            given.push(value);
+            draw();
+          },
+          "lemon-coin"
+        );
+        b.dataset.value = value;
+        money.append(b);
+      }
+      const hand = button(
+        "Hand over the change",
+        () => {
+          const r = L.check(s, given);
+          if (r.ok) {
+            hand.disabled = true;
+            done(r.message);
+          } else {
+            helped.add("Giving change");
+            tell(r.message);
+          }
+        },
+        "vs-primary"
+      );
+      tools.append(
+        hand,
+        button("Take one back", () => {
+          given.pop();
+          draw();
+        }),
+        button("Count up for me", () => {
+          helped.add("Counting the change");
+          help.replaceChildren(...L.countUp(s).map(([, label, at]) => el("li", label + " makes " + L.fmt(at))));
+        })
+      );
+      stage.replaceChildren(
+        h,
+        el("p", s.change ? "How much change do you give back?" : "That’s just right. No change this time."),
+        tray,
+        money,
+        tools,
+        help
+      );
+      draw();
+      h.focus();
     }
   }
   /** For the person and their job coach: what they did, and what took more tries. */
-  function coach(){
-    const log=T.load(localStorage), h=el("h3","What needed help"), rows=[]; h.tabIndex=-1;
-    for(const t of T.tasks){ const s=T.summary(log,t.id); if(!s.times) continue; const box=el("section",undefined,"maker-print"); box.append(el("h4",t.title),el("p","Done "+s.times+" time"+(s.times>1?"s":"")+". On my own: "+s.alone+".")); if(s.help.length){ const ul=el("ul"); for(const x of s.help) ul.append(el("li",x.text+" ("+x.times+")")); box.append(el("p","Took another try:"),ul); } rows.push(box); }
-    page.replaceChildren(h,el("p","This list stays on this device. Show it to your job coach if you want to."),...(rows.length?rows:[el("p","Nothing here yet. Try a job first.")]),
-      ...(rows.length?[button("Print it",()=>printSheet("My job practice",rows.map(r=>r.cloneNode(true)))),button("Clear this list",()=>{ T.save(localStorage,[]); coach(); })]:[]),button("All jobs",()=>list()));
+  function coach() {
+    const log = T.load(localStorage),
+      h = el("h3", "What needed help"),
+      rows = [];
+    h.tabIndex = -1;
+    for (const t of T.tasks) {
+      const s = T.summary(log, t.id);
+      if (!s.times) continue;
+      const box = el("section", undefined, "maker-print");
+      box.append(el("h4", t.title), el("p", "Done " + s.times + " time" + (s.times > 1 ? "s" : "") + ". On my own: " + s.alone + "."));
+      if (s.help.length) {
+        const ul = el("ul");
+        for (const x of s.help) ul.append(el("li", x.text + " (" + x.times + ")"));
+        box.append(el("p", "Took another try:"), ul);
+      }
+      rows.push(box);
+    }
+    page.replaceChildren(
+      h,
+      el("p", "This list stays on this device. Show it to your job coach if you want to."),
+      ...(rows.length ? rows : [el("p", "Nothing here yet. Try a job first.")]),
+      ...(rows.length
+        ? [
+            button("Print it", () =>
+              printSheet(
+                "My job practice",
+                rows.map(r => r.cloneNode(true))
+              )
+            ),
+            button("Clear this list", () => {
+              T.save(localStorage, []);
+              coach();
+            })
+          ]
+        : []),
+      button("All jobs", () => list())
+    );
     h.focus();
   }
-  const wanted=T.find(taskId); if(wanted) play(wanted); else list();
+  const wanted = T.find(taskId);
+  if (wanted) play(wanted);
+  else list();
 }

@@ -2,314 +2,590 @@
  * Browser records include course ids and dates, the last refresher date, state and shift summaries.
  * No names, answers or notes are stored. */
 "use strict";
-const academyStore="practiceworld.academy.v1";
-function academyExplanation(ok,answer,why){
-  return (ok?staffT("Correct."):staffT("Not quite. The answer is “{answer}”.",{answer:staffT(answer)}))+" "+staffT(why);
+const academyStore = "practiceworld.academy.v1";
+function academyExplanation(ok, answer, why) {
+  return (ok ? staffT("Correct.") : staffT("Not quite. The answer is “{answer}”.", { answer: staffT(answer) })) + " " + staffT(why);
 }
-function academyCompleted(){
-  try { const ids=JSON.parse(localStorage.getItem(academyStore) || "[]"); return new Set(Array.isArray(ids)?ids.filter(id=>typeof id==="string"):[]); }
-  catch { return new Set(); }
+function academyCompleted() {
+  try {
+    const ids = JSON.parse(localStorage.getItem(academyStore) || "[]");
+    return new Set(Array.isArray(ids) ? ids.filter(id => typeof id === "string") : []);
+  } catch {
+    return new Set();
+  }
 }
-function academyMarkComplete(id){
-  const done=academyCompleted(); done.add(id);
-  globalThis.practiceEvents?.emit("course-done",{id});
-  if(typeof academyRememberDate==="function") academyRememberDate(id);
-  try { localStorage.setItem(academyStore,JSON.stringify([...done].filter(key=>staffAcademy.courses.some(c=>c.id===key)))); return true; }
-  catch { return false; }
+function academyMarkComplete(id) {
+  const done = academyCompleted();
+  done.add(id);
+  globalThis.practiceEvents?.emit("course-done", { id });
+  if (typeof academyRememberDate === "function") academyRememberDate(id);
+  try {
+    localStorage.setItem(academyStore, JSON.stringify([...done].filter(key => staffAcademy.courses.some(c => c.id === key))));
+    return true;
+  } catch {
+    return false;
+  }
 }
 
 /**
  * Open the staff academy.
  * @returns {void} Mounts a native dialog owned by dayWorkspace.open.
  */
-function showStaffAcademy(courseId,assignment) {
+function showStaffAcademy(courseId, assignment) {
   // Translations load on demand; English needs nothing extra.
-  if(!practiceLanguage.ready()) {
-    practiceLoader.busy(practiceLanguage.prepare(),"Opening the Staff academy…").then(()=>showStaffAcademy(courseId,assignment)).catch(()=>{ practiceLanguage.set("en"); showStaffAcademy(courseId,assignment); announce?.("The translation could not load, so the academy opened in English."); });
+  if (!practiceLanguage.ready()) {
+    practiceLoader
+      .busy(practiceLanguage.prepare(), "Opening the Staff academy…")
+      .then(() => showStaffAcademy(courseId, assignment))
+      .catch(() => {
+        practiceLanguage.set("en");
+        showStaffAcademy(courseId, assignment);
+        announce?.("The translation could not load, so the academy opened in English.");
+      });
     return;
   }
-  const data=staffAcademy, E=globalThis.practiceEngine;
-  const dialog=dayWorkspace.open(staffT("Staff academy"));
-  dialog.classList.add("lessons","staff-academy");
+  const data = staffAcademy,
+    E = globalThis.practiceEngine;
+  const dialog = dayWorkspace.open(staffT("Staff academy"));
+  dialog.classList.add("lessons", "staff-academy");
   // Staff text follows the staff language; the player side stays English.
-  dialog.lang=practiceLanguage.htmlLang();
-  dialog.querySelector(".dialog-exit")?.setAttribute("aria-label",staffT("Close Staff academy"));
-  dialog.addEventListener("close",stopSpeech,{once:true});
-  const page=el("div");
-  const voice=staffVoiceNotice();
-  dialog.append(voice.note,page);
-  globalThis.speechSynthesis?.addEventListener?.("voiceschanged",voice.update);
-  dialog.addEventListener("close",()=>globalThis.speechSynthesis?.removeEventListener?.("voiceschanged",voice.update),{once:true});
-  const STATE_KEY="practiceworld.academy-state";
-  let stateKey="MA";
-  try { const saved=localStorage.getItem(STATE_KEY); if(saved && stateRules.known(saved)) stateKey=saved; } catch {}
-  const preferredState=stateKey;
-  if(assignment) stateKey=assignment.state;
+  dialog.lang = practiceLanguage.htmlLang();
+  dialog.querySelector(".dialog-exit")?.setAttribute("aria-label", staffT("Close Staff academy"));
+  dialog.addEventListener("close", stopSpeech, { once: true });
+  const page = el("div");
+  const voice = staffVoiceNotice();
+  dialog.append(voice.note, page);
+  globalThis.speechSynthesis?.addEventListener?.("voiceschanged", voice.update);
+  dialog.addEventListener("close", () => globalThis.speechSynthesis?.removeEventListener?.("voiceschanged", voice.update), { once: true });
+  const STATE_KEY = "practiceworld.academy-state";
+  let stateKey = "MA";
+  try {
+    const saved = localStorage.getItem(STATE_KEY);
+    if (saved && stateRules.known(saved)) stateKey = saved;
+  } catch {}
+  const preferredState = stateKey;
+  if (assignment) stateKey = assignment.state;
   // The chosen state's rules load on demand (src/states/). Start loading now; course pages wait for it.
-  const stateReady=()=>stateRules.load(stateKey);
-  stateReady().catch(()=>{});
-  const sourceLinks=keys=>{
-    const list=el("ul",undefined,"academy-sources");
-    for(const key of keys){
-      const [title,href]=data.sources[key]||stateRules.refs[key];
-      const item=el("li"),link=el("a",title);
-      link.href=href; link.target="_blank"; link.rel="noopener";
-      item.append(link); list.append(item);
+  const stateReady = () => stateRules.load(stateKey);
+  stateReady().catch(() => {});
+  const sourceLinks = keys => {
+    const list = el("ul", undefined, "academy-sources");
+    for (const key of keys) {
+      const [title, href] = data.sources[key] || stateRules.refs[key];
+      const item = el("li"),
+        link = el("a", title);
+      link.href = href;
+      link.target = "_blank";
+      link.rel = "noopener";
+      item.append(link);
+      list.append(item);
     }
     return list;
   };
 
-  function academyIntro(){
-    const intro=[el("p",staffT("Short courses for direct support professionals: key points, a practice scene and a quick check. Training practice only. Not a certification or legal advice."))];
-    if(practiceLanguage.current()!=="en") intro.push(el("p",staffT("This translation has not been checked by a native speaker yet. If anything is unclear, use English or ask your supervisor."),"vs-note academy-translation-note"));
+  function academyIntro() {
+    const intro = [
+      el(
+        "p",
+        staffT(
+          "Short courses for direct support professionals: key points, a practice scene and a quick check. Training practice only. Not a certification or legal advice."
+        )
+      )
+    ];
+    if (practiceLanguage.current() !== "en")
+      intro.push(
+        el(
+          "p",
+          staffT(
+            "This translation has not been checked by a native speaker yet. If anything is unclear, use English or ask your supervisor."
+          ),
+          "vs-note academy-translation-note"
+        )
+      );
     return intro;
   }
-  function courseButton(c,done){
-      const entry=button(staffT(c.title)+(done.has(c.id)?" · "+staffT("Complete"):""),()=>open(c,"learn"),"academy-tile"+(done.has(c.id)?" is-done":""));
-      entry.dataset.course=c.id;
-      entry.prepend(pictureTiles.figure([c.setting,...c.cast]));
-      return entry;
+  function courseButton(c, done) {
+    const entry = button(
+      staffT(c.title) + (done.has(c.id) ? " · " + staffT("Complete") : ""),
+      () => open(c, "learn"),
+      "academy-tile" + (done.has(c.id) ? " is-done" : "")
+    );
+    entry.dataset.course = c.id;
+    entry.prepend(pictureTiles.figure([c.setting, ...c.cast]));
+    return entry;
   }
   /** A tool: its name, and one line about what it's for. */
-  function toolButton(name,about,run,cls){
-    const b=button("",run,"academy-tool"+(cls?" "+cls:"")), note=el("span",about);
-    note.id="tool-about-"+(++toolCount); b.setAttribute("aria-label",name); b.setAttribute("aria-describedby",note.id);
-    b.append(el("strong",name),note);
+  function toolButton(name, about, run, cls) {
+    const b = button("", run, "academy-tool" + (cls ? " " + cls : "")),
+      note = el("span", about);
+    note.id = "tool-about-" + ++toolCount;
+    b.setAttribute("aria-label", name);
+    b.setAttribute("aria-describedby", note.id);
+    b.append(el("strong", name), note);
     return b;
   }
 
   // Every tool, by id. Learning paths open them, too, and come back to the path.
-  const tool={
-    ethics:back=>renderEthics(page,back,(c,restore)=>open(c,"learn",restore,staffT("Back to the ethics code"))),
-    note:back=>renderNoteCoach(page,back), shift:back=>renderShiftSim(page,back),
-    talks:back=>renderStaffTalks(page,back), observe:back=>renderObserve(page,back), plan:back=>renderTeachingPlan(page,back),
-    team:back=>renderTeamDashboard(page,back), huddle:back=>renderTeamPlan(page,back), link:back=>renderAssignmentBuilder(page,stateKey,back)
+  const tool = {
+    ethics: back => renderEthics(page, back, (c, restore) => open(c, "learn", restore, staffT("Back to the ethics code"))),
+    note: back => renderNoteCoach(page, back),
+    shift: back => renderShiftSim(page, back),
+    talks: back => renderStaffTalks(page, back),
+    observe: back => renderObserve(page, back),
+    plan: back => renderTeachingPlan(page, back),
+    team: back => renderTeamDashboard(page, back),
+    huddle: back => renderTeamPlan(page, back),
+    link: back => renderAssignmentBuilder(page, stateKey, back)
   };
-  const useTool=(id,back)=>{ if(id!=="talks"&&id!=="observe"&&id!=="plan") academyUsedTool(id); tool[id](back); };
+  const useTool = (id, back) => {
+    if (id !== "talks" && id !== "observe" && id !== "plan") academyUsedTool(id);
+    tool[id](back);
+  };
   /** What a path needs: it opens a course or a tool, then comes back with the focus where it was. */
-  const pathOpen=again=>({course:id=>open(data.courses.find(c=>c.id===id),"learn",()=>again('[data-course="'+id+'"]'),staffT("Back to the path")),tool:id=>useTool(id,()=>again('[data-tool="'+id+'"]'))});
-  function openPath(path,focus){ renderLearningPath(page,path,stateKey,pathOpen(f=>openPath(path,f)),()=>{ list(); page.querySelector('[data-path="'+path.id+'"]')?.focus(); },focus); }
-
-  let courseQuery="", shown=false, tab="courses", toolCount=0;
-  function list(previous) {
-    stopSpeech();
-    const done=academyCompleted();
-    const language=el("label",staffT("Language"),"vs-field academy-language");
-    const langBox=el("select");
-    langBox.id="staff-language";
-    for(const [code,name] of practiceLanguage.LANGS){ const o=el("option",name); o.value=code; o.lang=code; langBox.append(o); }
-    langBox.value=practiceLanguage.current();
-    langBox.onchange=()=>{ practiceLanguage.set(langBox.value); dialog.close(); openStaffAcademy(undefined,assignment); };
-    language.append(langBox);
-    // A link never writes its state to this browser's personal preferences.
-    if(assignment){
-      const path=assignment.path?learningPaths.find(assignment.path):null;
-      const heading=el("h3",path?staffT(path.title):staffT("Your assigned practice"));
-      heading.tabIndex=-1;
-      const region=stateRules.list.find(s=>s.code===stateKey);
-      const assigned=el("section",undefined,"assigned-courses");
-      assigned.append(heading,el("p",staffT("State rules: {state}.",{state:staffT(region.name)})));
-      if(path) assigned.append(el("p",staffT(path.about)),learningPathSteps(path,pathOpen(f=>{ list(); page.querySelector(f)?.focus(); })));
-      else for(const id of assignment.courses){
-        const course=data.courses.find(c=>c.id===id);
-        assigned.append(courseButton(course,done));
-      }
-      const all=button(staffT("Show all courses"),()=>{
-        assignment=null;
-        stateKey=preferredState;
-        stateReady().catch(()=>{});
+  const pathOpen = again => ({
+    course: id =>
+      open(
+        data.courses.find(c => c.id === id),
+        "learn",
+        () => again('[data-course="' + id + '"]'),
+        staffT("Back to the path")
+      ),
+    tool: id => useTool(id, () => again('[data-tool="' + id + '"]'))
+  });
+  function openPath(path, focus) {
+    renderLearningPath(
+      page,
+      path,
+      stateKey,
+      pathOpen(f => openPath(path, f)),
+      () => {
         list();
-      });
-      page.replaceChildren(assigned,language,...academyIntro(),all);
-      (previous && assigned.querySelector('[data-course="'+previous.id+'"]') || heading).focus();
-      return;
-    }
-    const rules=el("label",staffT("Rules for"),"vs-field academy-state");
-    const select=el("select");
-    const find=el("input"); find.type="search"; find.id="academy-state-find"; find.placeholder=staffT("Find a state"); find.setAttribute("aria-label",staffT("Find a state"));
-    const fill=()=>{
-      select.replaceChildren();
-      for(const [region,states] of stateRules.grouped(find.value)){
-        const group=el("optgroup"); group.label=staffT(region);
-        for(const info of states){ const o=el("option",staffT(info.name)); o.value=info.code; group.append(o); }
-        select.append(group);
-      }
-      if(!select.querySelector('option[value="'+stateKey+'"]')){ const o=el("option",staffT(stateRules.list.find(s=>s.code===stateKey)?.name||stateKey)); o.value=stateKey; select.prepend(o); }
-      select.value=stateKey;
-    };
-    find.addEventListener("input",()=>{ fill(); const first=select.querySelector("optgroup option"); if(find.value&&first&&first.value!==stateKey){ select.value=first.value; select.onchange(); } });
-    fill();
-    select.onchange=()=>{ stateKey=select.value; try { localStorage.setItem(STATE_KEY,stateKey); } catch {} stateReady().catch(()=>{}); };
-    rules.append(select);
-    const findBox=el("div",undefined,"academy-state-find"); findBox.append(find);
-    // Language and state are chosen once, then fold into one line.
-    const setup=el("details",undefined,"academy-setup"), chosen=el("summary"), now=el("strong");
-    const sayNow=()=>{ now.textContent=staffT(stateRules.list.find(s=>s.code===stateKey)?.name||stateKey)+" · "+practiceLanguage.LANGS.find(([code])=>code===practiceLanguage.current())[1]; };
-    chosen.append(now,el("span",staffT("Change")));
-    sayNow(); select.addEventListener("change",sayNow);
-    let chose=false; try { chose=localStorage.getItem(STATE_KEY)!==null; } catch {}
-    setup.open=!shown&&!chose;
-    setup.append(chosen,language,rules,findBox,
-      el("p",staffT("Rules for {n} of {total} states. Always follow your agency's policies.",{n:stateRules.list.length,total:stateRules.TOTAL}),"vs-note academy-state-count"));
-    const tools=el("div",undefined,"academy-tools");
-    const supervisor=toolButton(staffT("Create a practice link"),staffT("Send someone courses to do"),()=>renderAssignmentBuilder(page,stateKey,()=>{
-      list();
-      page.querySelector(".assignment-launch").focus();
-    }),"assignment-launch");
-    const plain=(id,about)=>{ const b=toolButton(staffT(learningPaths.tools[id]),about,()=>useTool(id,()=>{ list(); page.querySelector('[data-tool="'+id+'"]')?.focus(); })); b.dataset.tool=id; return b; };
-    tools.append(plain("talks",staffT("Eight hard conversations, and how they feel")),plain("observe",staffT("See a short scene, then write the facts")),
-      plain("shift",staffT("Work through a shift, choice by choice")),plain("plan",staffT("Teach a skill, then help less each time")),
-      plain("note",staffT("Write a note and get tips")),plain("ethics",staffT("Nine parts, with a situation for each")),
-      toolButton(staffT("Staff glossary"),staffT("Work words and what they mean"),()=>renderGlossary(page,()=>list(),(c,restore)=>open(c,"learn",restore))),
-      toolButton(staffT("My practice record"),staffT("See and print what you finished"),()=>renderPracticeRecord(page,()=>list(),stateKey)),
-      supervisor,plain("team",staffT("Look at results your team shares")),plain("huddle",staffT("Three months of training and 15-minute team talks")));
-    // Optional account (item 81): the screen itself is in English; staff practice never syncs without asking.
-    if(typeof openAccount==="function") tools.append(toolButton(staffT("Account (optional)"),staffT("Save your place on more than one device"),()=>openAccount(),"academy-account"));
-    const heading=el("h3",staffT("Courses · {done} of {total} complete",{done:done.size,total:data.courses.length}));
-    heading.tabIndex=-1;
-    const intro=academyIntro();
-    const courses=el("section",undefined,"academy-courses");
-    courses.append(heading);
-    const bar=pageChoices(staffT("Courses and tools"),[["courses",staffT("Courses")],["tools",staffT("Tools")]],tab,key=>{ tab=key; courses.hidden=key!=="courses"; tools.hidden=key!=="tools"; });
-    page.replaceChildren(...intro,setup,bar,courses,tools);
-    const search=el("input");
-    search.type="search";
-    search.value=courseQuery;
-    const label=el("label",staffT("Find a course"),"vs-field academy-course-search");
-    label.append(search);
-    const count=el("p",undefined,"vs-note");
-    count.setAttribute("role","status");
-    courses.append(label,count);
-    const normalize=value=>value.normalize("NFD").replace(/\p{M}/gu,"").toLowerCase().trim();
-    courses.insertBefore(learningPathCards(path=>openPath(path)),label);
-    const groups=ethicsCode.groups.map(([name,ids])=>{
-      const box=el("section",undefined,"academy-group"), grid=el("div",undefined,"academy-grid");
-      box.append(el("h4",staffT(name)),grid); courses.append(box);
-      return {box,grid,entries:ids.map(id=>{ const c=data.courses.find(x=>x.id===id); return {entry:courseButton(c,done),terms:normalize(staffT(c.title)+" "+staffT(c.summary)+" "+staffT(name))}; })};
-    });
-    function filterCourses(){
-      courseQuery=search.value;
-      const query=normalize(courseQuery);
-      let n=0;
-      for(const {box,grid,entries} of groups){
-        const fits=entries.filter(e=>e.terms.includes(query));
-        grid.replaceChildren(...fits.map(e=>e.entry)); box.hidden=!fits.length; n+=fits.length;
-      }
-      count.textContent=query?staffT("Matching courses · {n}",{n}):"";
-    }
-    search.addEventListener("input",filterCourses);
-    filterCourses();
-    // The first time, stay on the dialog title at the top, so the state and language choices are in view.
-    const top=!shown && dialog.querySelector("h2");
-    shown=true;
-    (previous && page.querySelector('[data-course="'+previous.id+'"]') || top || (tab==="tools"?bar.querySelector('[data-page="tools"]'):heading)).focus();
+        page.querySelector('[data-path="' + path.id + '"]')?.focus();
+      },
+      focus
+    );
   }
 
-  function open(c,part,restore,backLabel) {
+  let courseQuery = "",
+    shown = false,
+    tab = "courses",
+    toolCount = 0;
+  function list(previous) {
     stopSpeech();
-    const heading=el("h3",staffT(c.title));
-    heading.tabIndex=-1;
-    const body=el("div");
-    const tabs=pageChoices(staffT("Course parts"),[["learn",staffT("Learn")],["practice",staffT("Practice")],["check",staffT("Check")]],part,key=>{
-      stopSpeech();
-      body.replaceChildren(key==="learn"?learn(c):key==="practice"?practice(c,[E.begin(c.scenario)],true):check(c));
+    const done = academyCompleted();
+    const language = el("label", staffT("Language"), "vs-field academy-language");
+    const langBox = el("select");
+    langBox.id = "staff-language";
+    for (const [code, name] of practiceLanguage.LANGS) {
+      const o = el("option", name);
+      o.value = code;
+      o.lang = code;
+      langBox.append(o);
+    }
+    langBox.value = practiceLanguage.current();
+    langBox.onchange = () => {
+      practiceLanguage.set(langBox.value);
+      dialog.close();
+      openStaffAcademy(undefined, assignment);
+    };
+    language.append(langBox);
+    // A link never writes its state to this browser's personal preferences.
+    if (assignment) {
+      const path = assignment.path ? learningPaths.find(assignment.path) : null;
+      const heading = el("h3", path ? staffT(path.title) : staffT("Your assigned practice"));
+      heading.tabIndex = -1;
+      const region = stateRules.list.find(s => s.code === stateKey);
+      const assigned = el("section", undefined, "assigned-courses");
+      assigned.append(heading, el("p", staffT("State rules: {state}.", { state: staffT(region.name) })));
+      if (path)
+        assigned.append(
+          el("p", staffT(path.about)),
+          learningPathSteps(
+            path,
+            pathOpen(f => {
+              list();
+              page.querySelector(f)?.focus();
+            })
+          )
+        );
+      else
+        for (const id of assignment.courses) {
+          const course = data.courses.find(c => c.id === id);
+          assigned.append(courseButton(course, done));
+        }
+      const all = button(staffT("Show all courses"), () => {
+        assignment = null;
+        stateKey = preferredState;
+        stateReady().catch(() => {});
+        list();
+      });
+      page.replaceChildren(assigned, language, ...academyIntro(), all);
+      ((previous && assigned.querySelector('[data-course="' + previous.id + '"]')) || heading).focus();
+      return;
+    }
+    const rules = el("label", staffT("Rules for"), "vs-field academy-state");
+    const select = el("select");
+    const find = el("input");
+    find.type = "search";
+    find.id = "academy-state-find";
+    find.placeholder = staffT("Find a state");
+    find.setAttribute("aria-label", staffT("Find a state"));
+    const fill = () => {
+      select.replaceChildren();
+      for (const [region, states] of stateRules.grouped(find.value)) {
+        const group = el("optgroup");
+        group.label = staffT(region);
+        for (const info of states) {
+          const o = el("option", staffT(info.name));
+          o.value = info.code;
+          group.append(o);
+        }
+        select.append(group);
+      }
+      if (!select.querySelector('option[value="' + stateKey + '"]')) {
+        const o = el("option", staffT(stateRules.list.find(s => s.code === stateKey)?.name || stateKey));
+        o.value = stateKey;
+        select.prepend(o);
+      }
+      select.value = stateKey;
+    };
+    find.addEventListener("input", () => {
+      fill();
+      const first = select.querySelector("optgroup option");
+      if (find.value && first && first.value !== stateKey) {
+        select.value = first.value;
+        select.onchange();
+      }
     });
-    page.replaceChildren(heading,tabs,body,restore?button(backLabel||staffT("Back to glossary"),()=>{ stopSpeech(); restore(); }):button(staffT("Back to courses"),()=>list(c)));
+    fill();
+    select.onchange = () => {
+      stateKey = select.value;
+      try {
+        localStorage.setItem(STATE_KEY, stateKey);
+      } catch {}
+      stateReady().catch(() => {});
+    };
+    rules.append(select);
+    const findBox = el("div", undefined, "academy-state-find");
+    findBox.append(find);
+    // Language and state are chosen once, then fold into one line.
+    const setup = el("details", undefined, "academy-setup"),
+      chosen = el("summary"),
+      now = el("strong");
+    const sayNow = () => {
+      now.textContent =
+        staffT(stateRules.list.find(s => s.code === stateKey)?.name || stateKey) +
+        " · " +
+        practiceLanguage.LANGS.find(([code]) => code === practiceLanguage.current())[1];
+    };
+    chosen.append(now, el("span", staffT("Change")));
+    sayNow();
+    select.addEventListener("change", sayNow);
+    let chose = false;
+    try {
+      chose = localStorage.getItem(STATE_KEY) !== null;
+    } catch {}
+    setup.open = !shown && !chose;
+    setup.append(
+      chosen,
+      language,
+      rules,
+      findBox,
+      el(
+        "p",
+        staffT("Rules for {n} of {total} states. Always follow your agency's policies.", {
+          n: stateRules.list.length,
+          total: stateRules.TOTAL
+        }),
+        "vs-note academy-state-count"
+      )
+    );
+    const tools = el("div", undefined, "academy-tools");
+    const supervisor = toolButton(
+      staffT("Create a practice link"),
+      staffT("Send someone courses to do"),
+      () =>
+        renderAssignmentBuilder(page, stateKey, () => {
+          list();
+          page.querySelector(".assignment-launch").focus();
+        }),
+      "assignment-launch"
+    );
+    const plain = (id, about) => {
+      const b = toolButton(staffT(learningPaths.tools[id]), about, () =>
+        useTool(id, () => {
+          list();
+          page.querySelector('[data-tool="' + id + '"]')?.focus();
+        })
+      );
+      b.dataset.tool = id;
+      return b;
+    };
+    tools.append(
+      plain("talks", staffT("Eight hard conversations, and how they feel")),
+      plain("observe", staffT("See a short scene, then write the facts")),
+      plain("shift", staffT("Work through a shift, choice by choice")),
+      plain("plan", staffT("Teach a skill, then help less each time")),
+      plain("note", staffT("Write a note and get tips")),
+      plain("ethics", staffT("Nine parts, with a situation for each")),
+      toolButton(staffT("Staff glossary"), staffT("Work words and what they mean"), () =>
+        renderGlossary(
+          page,
+          () => list(),
+          (c, restore) => open(c, "learn", restore)
+        )
+      ),
+      toolButton(staffT("My practice record"), staffT("See and print what you finished"), () =>
+        renderPracticeRecord(page, () => list(), stateKey)
+      ),
+      supervisor,
+      plain("team", staffT("Look at results your team shares")),
+      plain("huddle", staffT("Three months of training and 15-minute team talks"))
+    );
+    // Optional account (item 81): the screen itself is in English; staff practice never syncs without asking.
+    if (typeof openAccount === "function")
+      tools.append(
+        toolButton(staffT("Account (optional)"), staffT("Save your place on more than one device"), () => openAccount(), "academy-account")
+      );
+    const heading = el("h3", staffT("Courses · {done} of {total} complete", { done: done.size, total: data.courses.length }));
+    heading.tabIndex = -1;
+    const intro = academyIntro();
+    const courses = el("section", undefined, "academy-courses");
+    courses.append(heading);
+    const bar = pageChoices(
+      staffT("Courses and tools"),
+      [
+        ["courses", staffT("Courses")],
+        ["tools", staffT("Tools")]
+      ],
+      tab,
+      key => {
+        tab = key;
+        courses.hidden = key !== "courses";
+        tools.hidden = key !== "tools";
+      }
+    );
+    page.replaceChildren(...intro, setup, bar, courses, tools);
+    const search = el("input");
+    search.type = "search";
+    search.value = courseQuery;
+    const label = el("label", staffT("Find a course"), "vs-field academy-course-search");
+    label.append(search);
+    const count = el("p", undefined, "vs-note");
+    count.setAttribute("role", "status");
+    courses.append(label, count);
+    const normalize = value => value.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().trim();
+    courses.insertBefore(
+      learningPathCards(path => openPath(path)),
+      label
+    );
+    const groups = ethicsCode.groups.map(([name, ids]) => {
+      const box = el("section", undefined, "academy-group"),
+        grid = el("div", undefined, "academy-grid");
+      box.append(el("h4", staffT(name)), grid);
+      courses.append(box);
+      return {
+        box,
+        grid,
+        entries: ids.map(id => {
+          const c = data.courses.find(x => x.id === id);
+          return { entry: courseButton(c, done), terms: normalize(staffT(c.title) + " " + staffT(c.summary) + " " + staffT(name)) };
+        })
+      };
+    });
+    function filterCourses() {
+      courseQuery = search.value;
+      const query = normalize(courseQuery);
+      let n = 0;
+      for (const { box, grid, entries } of groups) {
+        const fits = entries.filter(e => e.terms.includes(query));
+        grid.replaceChildren(...fits.map(e => e.entry));
+        box.hidden = !fits.length;
+        n += fits.length;
+      }
+      count.textContent = query ? staffT("Matching courses · {n}", { n }) : "";
+    }
+    search.addEventListener("input", filterCourses);
+    filterCourses();
+    // The first time, stay on the dialog title at the top, so the state and language choices are in view.
+    const top = !shown && dialog.querySelector("h2");
+    shown = true;
+    (
+      (previous && page.querySelector('[data-course="' + previous.id + '"]')) ||
+      top ||
+      (tab === "tools" ? bar.querySelector('[data-page="tools"]') : heading)
+    ).focus();
+  }
+
+  function open(c, part, restore, backLabel) {
+    stopSpeech();
+    const heading = el("h3", staffT(c.title));
+    heading.tabIndex = -1;
+    const body = el("div");
+    const tabs = pageChoices(
+      staffT("Course parts"),
+      [
+        ["learn", staffT("Learn")],
+        ["practice", staffT("Practice")],
+        ["check", staffT("Check")]
+      ],
+      part,
+      key => {
+        stopSpeech();
+        body.replaceChildren(key === "learn" ? learn(c) : key === "practice" ? practice(c, [E.begin(c.scenario)], true) : check(c));
+      }
+    );
+    page.replaceChildren(
+      heading,
+      tabs,
+      body,
+      restore
+        ? button(backLabel || staffT("Back to glossary"), () => {
+            stopSpeech();
+            restore();
+          })
+        : button(staffT("Back to courses"), () => list(c))
+    );
     heading.focus();
   }
 
   function learn(c) {
-    const box=el("section",undefined,"academy-learn");
-    const points=el("ul",undefined,"academy-points");
-    for(const point of c.points) points.append(el("li",staffT(point)));
-    box.append(el("p",staffT(c.summary),"lesson-prompt"),points);
-    if(c.rule) {
-      const local=el("section",undefined,"academy-state-rules");
-      local.append(el("p",staffT("Loading the rules…"),"vs-note"));
-      stateReady().then(state=>{ if(!state) throw new Error("missing"); local.replaceChildren(); stateSection(c,state,local); })
-        .catch(()=>local.replaceChildren(el("p",staffT("The rules for this state could not load. Check your connection and try again."),"vs-note")));
+    const box = el("section", undefined, "academy-learn");
+    const points = el("ul", undefined, "academy-points");
+    for (const point of c.points) points.append(el("li", staffT(point)));
+    box.append(el("p", staffT(c.summary), "lesson-prompt"), points);
+    if (c.rule) {
+      const local = el("section", undefined, "academy-state-rules");
+      local.append(el("p", staffT("Loading the rules…"), "vs-note"));
+      stateReady()
+        .then(state => {
+          if (!state) throw new Error("missing");
+          local.replaceChildren();
+          stateSection(c, state, local);
+        })
+        .catch(() =>
+          local.replaceChildren(el("p", staffT("The rules for this state could not load. Check your connection and try again."), "vs-note"))
+        );
       box.append(local);
     }
     // Which parts of the national ethics code this course practices (item 181).
-    const ethics=el("p",undefined,"academy-ethics");
-    ethics.append(el("strong",staffT("This course practices")+": "),document.createTextNode(ethicsCode.practices[c.id].map(id=>staffT(ethicsCode.find(id).name)).join(" · ")));
+    const ethics = el("p", undefined, "academy-ethics");
+    ethics.append(
+      el("strong", staffT("This course practices") + ": "),
+      document.createTextNode(ethicsCode.practices[c.id].map(id => staffT(ethicsCode.find(id).name)).join(" · "))
+    );
     box.append(ethics);
-    if(c.refs.length) box.append(el("h4",staffT("Sources")),sourceLinks(c.refs));
-    box.append(button(staffT("Read aloud"),()=>practiceLanguage.read([c.summary,...c.points])));
+    if (c.refs.length) box.append(el("h4", staffT("Sources")), sourceLinks(c.refs));
+    box.append(button(staffT("Read aloud"), () => practiceLanguage.read([c.summary, ...c.points])));
     return box;
   }
-  function stateSection(c,state,local) {
+  function stateSection(c, state, local) {
     {
-      const rules=el("ul");
-      for(const rule of state.rules[c.rule]) rules.append(el("li",staffT(rule)));
-      local.append(el("h4",staffT("In {state}",{state:staffT(state.name)})),rules,sourceLinks(state.sources[c.rule]));
-      if(state.checked) local.append(el("p",staffT("Rules last checked {date}. Laws change: check the sources.",{date:new Date(state.checked+"T12:00:00").toLocaleDateString(practiceLanguage.locale(),{month:"long",day:"numeric",year:"numeric"})}),"vs-note academy-checked"));
-      if(practiceLanguage.current()!=="en") local.append(el("p",staffT("The official rules are in English. The sources below are the final word."),"vs-note"));
+      const rules = el("ul");
+      for (const rule of state.rules[c.rule]) rules.append(el("li", staffT(rule)));
+      local.append(el("h4", staffT("In {state}", { state: staffT(state.name) })), rules, sourceLinks(state.sources[c.rule]));
+      if (state.checked)
+        local.append(
+          el(
+            "p",
+            staffT("Rules last checked {date}. Laws change: check the sources.", {
+              date: new Date(state.checked + "T12:00:00").toLocaleDateString(practiceLanguage.locale(), {
+                month: "long",
+                day: "numeric",
+                year: "numeric"
+              })
+            }),
+            "vs-note academy-checked"
+          )
+        );
+      if (practiceLanguage.current() !== "en")
+        local.append(el("p", staffT("The official rules are in English. The sources below are the final word."), "vs-note"));
     }
   }
 
-  function practice(c,path,intro=false) {
-    const wrap=el("section",undefined,"academy-practice");
-    const story=c.scenario, state=path.at(-1), node=story.nodes[state.node], last=state.history.at(-1);
-    const title=el("h4",node.end?staffT("Outcome"):staffT("Choice {n}",{n:path.length}));
-    title.tabIndex=-1;
-    wrap.append(sceneWithPeople(c.setting,"role-scene",c.cast),title);
-    if(last) wrap.append(el("p",staffT(last.feedback),"lesson-feedback"));
-    wrap.append(el("p",staffT(node.text),node.end?"lesson-outcome":"lesson-prompt"));
-    const redraw=next=>{ const fresh=practice(c,next); wrap.replaceWith(fresh); fresh.querySelector("h4").focus(); };
-    if(!node.end) {
-      const choices=el("div",undefined,"lesson-choices");
-      node.choices.forEach((option,index)=>choices.append(button(staffT(option.label),()=>redraw([...path,E.select(story,state,index)]),"lesson-answer")));
+  function practice(c, path, intro = false) {
+    const wrap = el("section", undefined, "academy-practice");
+    const story = c.scenario,
+      state = path.at(-1),
+      node = story.nodes[state.node],
+      last = state.history.at(-1);
+    const title = el("h4", node.end ? staffT("Outcome") : staffT("Choice {n}", { n: path.length }));
+    title.tabIndex = -1;
+    wrap.append(sceneWithPeople(c.setting, "role-scene", c.cast), title);
+    if (last) wrap.append(el("p", staffT(last.feedback), "lesson-feedback"));
+    wrap.append(el("p", staffT(node.text), node.end ? "lesson-outcome" : "lesson-prompt"));
+    const redraw = next => {
+      const fresh = practice(c, next);
+      wrap.replaceWith(fresh);
+      fresh.querySelector("h4").focus();
+    };
+    if (!node.end) {
+      const choices = el("div", undefined, "lesson-choices");
+      node.choices.forEach((option, index) =>
+        choices.append(button(staffT(option.label), () => redraw([...path, E.select(story, state, index)]), "lesson-answer"))
+      );
       wrap.append(choices);
-      if(intro) courseScenes.play(wrap,c.id,choices);
+      if (intro) courseScenes.play(wrap, c.id, choices);
     }
-    const nav=el("div",undefined,"day-actions");
-    if(path.length>1) nav.append(button(staffT("Go back one step"),()=>redraw(path.slice(0,-1))));
-    if(node.end) nav.append(button(staffT("Try it again"),()=>redraw([E.begin(story)])));
-    nav.append(button(staffT("Read aloud"),()=>practiceLanguage.read([last?.feedback,node.text])));
+    const nav = el("div", undefined, "day-actions");
+    if (path.length > 1) nav.append(button(staffT("Go back one step"), () => redraw(path.slice(0, -1))));
+    if (node.end) nav.append(button(staffT("Try it again"), () => redraw([E.begin(story)])));
+    nav.append(button(staffT("Read aloud"), () => practiceLanguage.read([last?.feedback, node.text])));
     wrap.append(nav);
     return wrap;
   }
 
   function check(c) {
-    const form=el("form",undefined,"academy-check");
-    form.setAttribute("aria-label",staffT("Quick check"));
-    c.check.forEach(([prompt,options],i)=>{
-      const field=el("fieldset");
-      field.append(el("legend",(i+1)+". "+staffT(prompt)));
-      options.forEach((option,j)=>{
-        const label=el("label"),input=el("input");
-        input.type="radio"; input.name="q"+i; input.value=String(j); input.required=true;
-        label.append(input,document.createTextNode(" "+staffT(option)));
+    const form = el("form", undefined, "academy-check");
+    form.setAttribute("aria-label", staffT("Quick check"));
+    c.check.forEach(([prompt, options], i) => {
+      const field = el("fieldset");
+      field.append(el("legend", i + 1 + ". " + staffT(prompt)));
+      options.forEach((option, j) => {
+        const label = el("label"),
+          input = el("input");
+        input.type = "radio";
+        input.name = "q" + i;
+        input.value = String(j);
+        input.required = true;
+        label.append(input, document.createTextNode(" " + staffT(option)));
         field.append(label);
       });
-      field.append(el("p",undefined,"academy-why"));
+      field.append(el("p", undefined, "academy-why"));
       form.append(field);
     });
-    const submit=el("button",staffT("Check my answers"),"vs-primary");
-    submit.type="submit";
-    const result=el("p",undefined,"academy-result");
-    result.setAttribute("role","status");
-    form.append(submit,result);
-    form.addEventListener("submit",event=>{
+    const submit = el("button", staffT("Check my answers"), "vs-primary");
+    submit.type = "submit";
+    const result = el("p", undefined, "academy-result");
+    result.setAttribute("role", "status");
+    form.append(submit, result);
+    form.addEventListener("submit", event => {
       event.preventDefault();
-      const values=new FormData(form);
-      let right=0;
-      c.check.forEach(([,options,correct,why],i)=>{
-        const ok=Number(values.get("q"+i))===correct;
-        if(ok) right++;
-        const note=form.querySelectorAll(".academy-why")[i];
-        note.textContent=academyExplanation(ok,options[correct],why);
-        note.dataset.result=ok?"correct":"retry";
+      const values = new FormData(form);
+      let right = 0;
+      c.check.forEach(([, options, correct, why], i) => {
+        const ok = Number(values.get("q" + i)) === correct;
+        if (ok) right++;
+        const note = form.querySelectorAll(".academy-why")[i];
+        note.textContent = academyExplanation(ok, options[correct], why);
+        note.dataset.result = ok ? "correct" : "retry";
       });
-      const all=right===c.check.length;
-      const saved=all && academyMarkComplete(c.id);
-      result.textContent=staffT("{right} of {total} correct.",{right,total:c.check.length})+" "+(all?(saved?staffT("Course complete in this browser."):staffT("Course complete."))+" "+staffT("Training practice only, not a certification."):staffT("Review the notes and try again."));
+      const all = right === c.check.length;
+      const saved = all && academyMarkComplete(c.id);
+      result.textContent =
+        staffT("{right} of {total} correct.", { right, total: c.check.length }) +
+        " " +
+        (all
+          ? (saved ? staffT("Course complete in this browser.") : staffT("Course complete.")) +
+            " " +
+            staffT("Training practice only, not a certification.")
+          : staffT("Review the notes and try again."));
     });
     return form;
   }
 
   // A deep link (#go=course:id) opens one course straight away.
-  const wanted=typeof courseId==="string" && data.courses.find(c=>c.id===courseId);
-  if(wanted) open(wanted,"learn"); else list();
+  const wanted = typeof courseId === "string" && data.courses.find(c => c.id === courseId);
+  if (wanted) open(wanted, "learn");
+  else list();
 }

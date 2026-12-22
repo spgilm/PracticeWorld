@@ -5,128 +5,282 @@
  * A photo on this device is never deleted by syncing.
  */
 "use strict";
-const photoSyncKit=(()=>{
-  const BUCKET="pw-photos", MAX_FILE=204800, ROOM=20*1024*1024;
-  const SLOT=/^(activity|step|place|talk):[a-z0-9:-]{1,60}$/, FILE=/^(activity|step|place|talk)_[a-z0-9_-]{1,60}\.jpg$/;
-  const allowed=slot=>SLOT.test(slot);
+const photoSyncKit = (() => {
+  const BUCKET = "pw-photos",
+    MAX_FILE = 204800,
+    ROOM = 20 * 1024 * 1024;
+  const SLOT = /^(activity|step|place|talk):[a-z0-9:-]{1,60}$/,
+    FILE = /^(activity|step|place|talk)_[a-z0-9_-]{1,60}\.jpg$/;
+  const allowed = slot => SLOT.test(slot);
   /** "step:bus:0" and "step_bus_0.jpg" are the same photo. Ids never hold an underscore, so this works both ways. */
-  const fileName=slot=>slot.replace(/:/g,"_")+".jpg";
-  const slotOf=file=>FILE.test(file)?file.slice(0,-4).replace(/_/g,":"):null;
+  const fileName = slot => slot.replace(/:/g, "_") + ".jpg";
+  const slotOf = file => (FILE.test(file) ? file.slice(0, -4).replace(/_/g, ":") : null);
   /**
    * Decide what to do with each photo. Pure.
    * @param {{local:Object<string,string>,remote:Object<string,string>,meta:Object<string,{id:string,at:string}>}} now
    *   local: slot → photo id here; remote: slot → when the copy last changed; meta: how both looked after the last sync.
    * @returns {{up:string[],down:string[],removeCopy:string[],meta:Object}} meta keeps only slots that need no work.
    */
-  function plan({local,remote,meta}){
-    const up=[], down=[], removeCopy=[], keep={};
-    const slots=new Set([...Object.keys(local),...Object.keys(remote),...Object.keys(meta)].filter(allowed));
-    for(const slot of [...slots].sort()){
-      const here=local[slot], there=remote[slot], last=meta[slot];
-      if(here&&!there){ if(last&&last.id===here) keep[slot]=last; else up.push(slot); }
-      else if(!here&&there){ if(last&&last.at===there) removeCopy.push(slot); else down.push(slot); }
-      else if(here&&there){
-        const changedHere=!!last&&last.id!==here, changedThere=!!last&&last.at!==there;
-        if(changedHere&&!changedThere) up.push(slot);
-        else if(changedThere&&!changedHere) down.push(slot);
-        else keep[slot]={id:here,at:there};
+  function plan({ local, remote, meta }) {
+    const up = [],
+      down = [],
+      removeCopy = [],
+      keep = {};
+    const slots = new Set([...Object.keys(local), ...Object.keys(remote), ...Object.keys(meta)].filter(allowed));
+    for (const slot of [...slots].sort()) {
+      const here = local[slot],
+        there = remote[slot],
+        last = meta[slot];
+      if (here && !there) {
+        if (last && last.id === here) keep[slot] = last;
+        else up.push(slot);
+      } else if (!here && there) {
+        if (last && last.at === there) removeCopy.push(slot);
+        else down.push(slot);
+      } else if (here && there) {
+        const changedHere = !!last && last.id !== here,
+          changedThere = !!last && last.at !== there;
+        if (changedHere && !changedThere) up.push(slot);
+        else if (changedThere && !changedHere) down.push(slot);
+        else keep[slot] = { id: here, at: there };
       }
     }
-    return {up,down,removeCopy,meta:keep};
+    return { up, down, removeCopy, meta: keep };
   }
-  const roomText=bytes=>(Math.max(0,bytes)/1048576).toFixed(1)+" MB of 20 MB left.";
-  return {BUCKET,MAX_FILE,ROOM,allowed,fileName,slotOf,plan,roomText};
+  const roomText = bytes => (Math.max(0, bytes) / 1048576).toFixed(1) + " MB of 20 MB left.";
+  return { BUCKET, MAX_FILE, ROOM, allowed, fileName, slotOf, plan, roomText };
 })();
-if(typeof module==="object"&&module.exports) module.exports=photoSyncKit; else globalThis.photoSyncKit=photoSyncKit;
+if (typeof module === "object" && module.exports) module.exports = photoSyncKit;
+else globalThis.photoSyncKit = photoSyncKit;
 
 /** Browser controller. Runs only when signed in with an email, with sync on and photos on. */
-const photoSync=typeof window==="undefined"?null:(()=>{
-  const ON="pw-photo-sync-on", META="pw-photo-sync-meta", EVERY=300000;
-  const K=photoSyncKit, listeners=new Set();
-  let note="", room=null, running=null, last="", lastAt=0;
-  const say=text=>{ note=text; for(const f of listeners) try { f({note,room}); } catch {} };
-  const user=()=>practiceAccount.snapshot().user;
-  const enabled=()=>{ try { return localStorage.getItem(ON)==="true"; } catch { return false; } };
-  const readMeta=()=>{ try { return JSON.parse(localStorage.getItem(META)||"{}")||{}; } catch { return {}; } };
-  const bucket=()=>practiceAccount.client()?.storage?.from(K.BUCKET);
-  const inDemo=()=>{ try { return !!localStorage.getItem("practiceworld.demo.v1"); } catch { return true; } };
-  const mine=()=>Object.fromEntries(Object.entries(photoStore.loadMap()).filter(([slot])=>K.allowed(slot)));
-  const good=r=>{ if(r?.error) throw r.error; return r?.data; };
+const photoSync =
+  typeof window === "undefined"
+    ? null
+    : (() => {
+        const ON = "pw-photo-sync-on",
+          META = "pw-photo-sync-meta",
+          EVERY = 300000;
+        const K = photoSyncKit,
+          listeners = new Set();
+        let note = "",
+          room = null,
+          running = null,
+          last = "",
+          lastAt = 0;
+        const say = text => {
+          note = text;
+          for (const f of listeners)
+            try {
+              f({ note, room });
+            } catch {}
+        };
+        const user = () => practiceAccount.snapshot().user;
+        const enabled = () => {
+          try {
+            return localStorage.getItem(ON) === "true";
+          } catch {
+            return false;
+          }
+        };
+        const readMeta = () => {
+          try {
+            return JSON.parse(localStorage.getItem(META) || "{}") || {};
+          } catch {
+            return {};
+          }
+        };
+        const bucket = () => practiceAccount.client()?.storage?.from(K.BUCKET);
+        const inDemo = () => {
+          try {
+            return !!localStorage.getItem("practiceworld.demo.v1");
+          } catch {
+            return true;
+          }
+        };
+        const mine = () => Object.fromEntries(Object.entries(photoStore.loadMap()).filter(([slot]) => K.allowed(slot)));
+        const good = r => {
+          if (r?.error) throw r.error;
+          return r?.data;
+        };
 
-  async function readRoom(){ room=Number(good(await practiceAccount.client().rpc("pw_photo_room"))); return room; }
-  async function run(){
-    const who=user(), store=bucket();
-    if(!enabled()||!practiceSync.enabled()||!who||who.guest||!store||inDemo()) return;
-    if(navigator.onLine===false) return say("You're offline. Photos will be saved when you're back online.");
-    if(running) return running;
-    running=(async()=>{
-      say("Saving photos…");
-      try {
-        const player=playerProfiles.list(localStorage).active, folder=who.id+"/"+player, slotKey=who.id+":"+player;
-        const files=good(await store.list(folder,{limit:1000}))||[];
-        const remote={}; for(const f of files){ const slot=K.slotOf(f.name); if(slot) remote[slot]=f.updated_at; }
-        const all=readMeta(), work=K.plan({local:mine(),remote,meta:all[slotKey]||{}});
-        let left=await readRoom(), skipped=0, came=0;
-        for(const slot of work.up){
-          const id=photoStore.loadMap()[slot], blob=id&&await photoStore.get(id);
-          if(!blob) continue;
-          if(blob.size>K.MAX_FILE||left<=K.MAX_FILE){ skipped++; continue; }
-          good(await store.upload(folder+"/"+K.fileName(slot),blob,{upsert:true,contentType:"image/jpeg",cacheControl:"0"}));
-          left-=blob.size; work.meta[slot]={id,at:""};
+        async function readRoom() {
+          room = Number(good(await practiceAccount.client().rpc("pw_photo_room")));
+          return room;
         }
-        for(const slot of work.down){
-          const blob=good(await store.download(folder+"/"+K.fileName(slot)));
-          if(!blob) continue;
-          const id=await photoStore.put(blob), map=photoStore.loadMap(), old=map[slot];
-          map[slot]=id; photoStore.saveMap(map); if(old) photoStore.remove(old).catch(()=>{});
-          work.meta[slot]={id,at:remote[slot]}; came++;
+        async function run() {
+          const who = user(),
+            store = bucket();
+          if (!enabled() || !practiceSync.enabled() || !who || who.guest || !store || inDemo()) return;
+          if (navigator.onLine === false) return say("You're offline. Photos will be saved when you're back online.");
+          if (running) return running;
+          running = (async () => {
+            say("Saving photos…");
+            try {
+              const player = playerProfiles.list(localStorage).active,
+                folder = who.id + "/" + player,
+                slotKey = who.id + ":" + player;
+              const files = good(await store.list(folder, { limit: 1000 })) || [];
+              const remote = {};
+              for (const f of files) {
+                const slot = K.slotOf(f.name);
+                if (slot) remote[slot] = f.updated_at;
+              }
+              const all = readMeta(),
+                work = K.plan({ local: mine(), remote, meta: all[slotKey] || {} });
+              let left = await readRoom(),
+                skipped = 0,
+                came = 0;
+              for (const slot of work.up) {
+                const id = photoStore.loadMap()[slot],
+                  blob = id && (await photoStore.get(id));
+                if (!blob) continue;
+                if (blob.size > K.MAX_FILE || left <= K.MAX_FILE) {
+                  skipped++;
+                  continue;
+                }
+                good(
+                  await store.upload(folder + "/" + K.fileName(slot), blob, { upsert: true, contentType: "image/jpeg", cacheControl: "0" })
+                );
+                left -= blob.size;
+                work.meta[slot] = { id, at: "" };
+              }
+              for (const slot of work.down) {
+                const blob = good(await store.download(folder + "/" + K.fileName(slot)));
+                if (!blob) continue;
+                const id = await photoStore.put(blob),
+                  map = photoStore.loadMap(),
+                  old = map[slot];
+                map[slot] = id;
+                photoStore.saveMap(map);
+                if (old) photoStore.remove(old).catch(() => {});
+                work.meta[slot] = { id, at: remote[slot] };
+                came++;
+              }
+              if (work.removeCopy.length) good(await store.remove(work.removeCopy.map(s => folder + "/" + K.fileName(s))));
+              if (work.up.length) {
+                for (const f of good(await store.list(folder, { limit: 1000 })) || []) {
+                  const m = work.meta[K.slotOf(f.name)];
+                  if (m && !m.at) m.at = f.updated_at;
+                }
+                await readRoom();
+              }
+              all[slotKey] = work.meta;
+              localStorage.setItem(META, JSON.stringify(all));
+              last = JSON.stringify(mine());
+              lastAt = Date.now();
+              say(
+                (skipped
+                  ? skipped + (skipped === 1 ? " photo has" : " photos have") + " no room. "
+                  : came
+                    ? came + (came === 1 ? " photo" : " photos") + " came from your other device. "
+                    : "Your photos are saved. ") + K.roomText(room)
+              );
+            } catch {
+              say(
+                navigator.onLine === false
+                  ? "You're offline. Photos will be saved when you're back online."
+                  : "Your photos didn't save this time. They are still on this device."
+              );
+            } finally {
+              running = null;
+            }
+          })();
+          return running;
         }
-        if(work.removeCopy.length) good(await store.remove(work.removeCopy.map(s=>folder+"/"+K.fileName(s))));
-        if(work.up.length){ for(const f of good(await store.list(folder,{limit:1000}))||[]){ const m=work.meta[K.slotOf(f.name)]; if(m&&!m.at) m.at=f.updated_at; } await readRoom(); }
-        all[slotKey]=work.meta; localStorage.setItem(META,JSON.stringify(all));
-        last=JSON.stringify(mine()); lastAt=Date.now();
-        say((skipped?skipped+(skipped===1?" photo has":" photos have")+" no room. ":came?came+(came===1?" photo":" photos")+" came from your other device. ":"Your photos are saved. ")+K.roomText(room));
-      } catch { say(navigator.onLine===false?"You're offline. Photos will be saved when you're back online.":"Your photos didn't save this time. They are still on this device."); }
-      finally { running=null; }
-    })();
-    return running;
-  }
-  /** After each ordinary sync: go again only if a photo changed here, or five minutes have passed. */
-  practiceSync.onChange(state=>{ if(state==="synced"&&enabled()&&(JSON.stringify(mine())!==last||Date.now()-lastAt>EVERY)) run(); });
+        /** After each ordinary sync: go again only if a photo changed here, or five minutes have passed. */
+        practiceSync.onChange(state => {
+          if (state === "synced" && enabled() && (JSON.stringify(mine()) !== last || Date.now() - lastAt > EVERY)) run();
+        });
 
-  /** Delete every copy in the account, for all players. Photos on devices stay. */
-  async function deleteCopies(){
-    try { await practiceAccount.removePhotos(); }
-    catch { say("The copies couldn't be deleted. Try again when you're online."); return false; }
-    localStorage.setItem(ON,"false"); localStorage.removeItem(META); last=""; room=null;
-    say("The copies are deleted. Your photos are still on this device.");
-    return true;
-  }
-  return {
-    ON,META,enabled,run,deleteCopies,
-    state:()=>({note,room}),
-    onChange:f=>{ listeners.add(f); return ()=>listeners.delete(f); },
-    setEnabled(on){ localStorage.setItem(ON,on?"true":"false"); if(on) return run(); say("Photo saving is off. Copies you made are still in your account."); }
-  };
-})();
-if(typeof window!=="undefined") globalThis.photoSync=photoSync;
+        /** Delete every copy in the account, for all players. Photos on devices stay. */
+        async function deleteCopies() {
+          try {
+            await practiceAccount.removePhotos();
+          } catch {
+            say("The copies couldn't be deleted. Try again when you're online.");
+            return false;
+          }
+          localStorage.setItem(ON, "false");
+          localStorage.removeItem(META);
+          last = "";
+          room = null;
+          say("The copies are deleted. Your photos are still on this device.");
+          return true;
+        }
+        return {
+          ON,
+          META,
+          enabled,
+          run,
+          deleteCopies,
+          state: () => ({ note, room }),
+          onChange: f => {
+            listeners.add(f);
+            return () => listeners.delete(f);
+          },
+          setEnabled(on) {
+            localStorage.setItem(ON, on ? "true" : "false");
+            if (on) return run();
+            say("Photo saving is off. Copies you made are still in your account.");
+          }
+        };
+      })();
+if (typeof window !== "undefined") globalThis.photoSync = photoSync;
 
 /** The photo part of the Account screen, under Sync. */
-function photoSyncPanel(acct){
-  const box=el("div",undefined,"photo-sync-panel"), guest=!!acct.snapshot().user?.guest;
-  const label=el("label",undefined,"interview-check"), toggle=el("input");
-  toggle.type="checkbox"; toggle.id="photo-sync-toggle"; toggle.checked=photoSync.enabled(); toggle.disabled=guest;
-  label.append(toggle,document.createTextNode(" Also save my photos"));
-  const about=el("p",guest?"Add an email to your account first. Then you can save photos too.":"This saves the photos on your My day steps. Only you can open them. Memory page photos, videos and recordings stay on this device.","vs-note");
-  const status=el("p",photoSync.state().note,"photo-sync-note"); status.setAttribute("role","status");
-  const sure=el("div",undefined,"account-confirm"); sure.hidden=true;
-  const del=button("Delete my saved photos…",()=>{ sure.hidden=false; yes.focus(); });
-  const yes=button("Yes, delete the copies",async()=>{ yes.disabled=true; const done=await photoSync.deleteCopies(); yes.disabled=false; sure.hidden=true; if(done) toggle.checked=false; toggle.focus(); });
-  sure.append(el("p","This deletes the copies in your account. Photos on your devices stay."),yes,button("Keep them",()=>{ sure.hidden=true; del.focus(); }));
-  del.hidden=guest;
-  toggle.addEventListener("change",()=>photoSync.setEnabled(toggle.checked));
-  let attached=false;
-  const off=photoSync.onChange(s=>{ if(attached&&!box.isConnected){ off(); return; } attached=box.isConnected; status.textContent=s.note; });
-  box.append(label,about,status,del,sure);
+function photoSyncPanel(acct) {
+  const box = el("div", undefined, "photo-sync-panel"),
+    guest = !!acct.snapshot().user?.guest;
+  const label = el("label", undefined, "interview-check"),
+    toggle = el("input");
+  toggle.type = "checkbox";
+  toggle.id = "photo-sync-toggle";
+  toggle.checked = photoSync.enabled();
+  toggle.disabled = guest;
+  label.append(toggle, document.createTextNode(" Also save my photos"));
+  const about = el(
+    "p",
+    guest
+      ? "Add an email to your account first. Then you can save photos too."
+      : "This saves the photos on your My day steps. Only you can open them. Memory page photos, videos and recordings stay on this device.",
+    "vs-note"
+  );
+  const status = el("p", photoSync.state().note, "photo-sync-note");
+  status.setAttribute("role", "status");
+  const sure = el("div", undefined, "account-confirm");
+  sure.hidden = true;
+  const del = button("Delete my saved photos…", () => {
+    sure.hidden = false;
+    yes.focus();
+  });
+  const yes = button("Yes, delete the copies", async () => {
+    yes.disabled = true;
+    const done = await photoSync.deleteCopies();
+    yes.disabled = false;
+    sure.hidden = true;
+    if (done) toggle.checked = false;
+    toggle.focus();
+  });
+  sure.append(
+    el("p", "This deletes the copies in your account. Photos on your devices stay."),
+    yes,
+    button("Keep them", () => {
+      sure.hidden = true;
+      del.focus();
+    })
+  );
+  del.hidden = guest;
+  toggle.addEventListener("change", () => photoSync.setEnabled(toggle.checked));
+  let attached = false;
+  const off = photoSync.onChange(s => {
+    if (attached && !box.isConnected) {
+      off();
+      return;
+    }
+    attached = box.isConnected;
+    status.textContent = s.note;
+  });
+  box.append(label, about, status, del, sure);
   return box;
 }

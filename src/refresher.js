@@ -1,30 +1,31 @@
 /** Mix completed courses, taking one question per course before revisiting one.
  * The caller supplies the completed subset. No prompts, seeds or answers are persisted. */
-const refresher=(()=>{
-  function pick(completedCourses,seed=Date.now()){
-    let state=seed>>>0;
-    const shuffle=items=>{
-      const copy=items.slice();
-      for(let i=copy.length-1;i>0;i--){
-        state=(Math.imul(state,1664525)+1013904223)>>>0;
-        const j=Math.floor((state/4294967296)*(i+1));
-        [copy[i],copy[j]]=[copy[j],copy[i]];
+const refresher = (() => {
+  function pick(completedCourses, seed = Date.now()) {
+    let state = seed >>> 0;
+    const shuffle = items => {
+      const copy = items.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        state = (Math.imul(state, 1664525) + 1013904223) >>> 0;
+        const j = Math.floor((state / 4294967296) * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
       }
       return copy;
     };
-    const pool=shuffle(completedCourses).map(c=>({course:c,questions:shuffle(c.check)}));
-    const seen=new Set(),items=[];
-    while(pool.some(p=>p.questions.length)){
-      for(const {course,questions} of pool){
-        const check=questions.pop();
-        if(!check || seen.has(check[0])) continue;
+    const pool = shuffle(completedCourses).map(c => ({ course: c, questions: shuffle(c.check) }));
+    const seen = new Set(),
+      items = [];
+    while (pool.some(p => p.questions.length)) {
+      for (const { course, questions } of pool) {
+        const check = questions.pop();
+        if (!check || seen.has(check[0])) continue;
         seen.add(check[0]);
-        items.push({id:course.id,title:course.title,check});
-        if(items.length===10) return items;
+        items.push({ id: course.id, title: course.title, check });
+        if (items.length === 10) return items;
       }
     }
     return items;
   }
-  return {pick};
+  return { pick };
 })();
-if(typeof module==="object"&&module.exports) module.exports=refresher;
+if (typeof module === "object" && module.exports) module.exports = refresher;
