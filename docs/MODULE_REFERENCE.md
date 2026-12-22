@@ -203,6 +203,7 @@ One line from the top of each file. Most of these load only when someone opens t
 - [money.js](../src/money.js) — Money practice: paying with the next-dollar strategy, reading a fictional paystub and planning a week.
 - [money2.js](../src/money2.js) — Money 2.0: a pretend ATM, paying a pretend bill and a savings jar.
 - [movement.js](../src/movement.js) — Sixteen friendly moves (roadmap item 146).
+- [my-stories.js](../src/my-stories.js) — "My stories": a list, notes to oneself, and two ways of one story side by side.
 - [music-maker.js](../src/music-maker.js) — A song is six sounds over eight beats (roadmap item 171).
 - [my-tools.js](../src/my-tools.js) — My tools: AccessFlow's remaining self-advocacy tools (yes/no, what hurts, how I feel, I'm stuck, change my plan, break plan, choice wheel, check in, About me, goals).
 - [observe.js](../src/observe.js) — Watch a short scene, then write what you saw and heard (roadmap item 186).

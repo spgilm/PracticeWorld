@@ -1,5 +1,5 @@
 /** Work and community practice dialog: choose a group, play a scenario with people in the scene,
- * review choices and retry any step. Nothing is saved; closing the dialog discards progress. */
+ * review choices and retry any step. Only what someone asks to keep is saved: a place, a list, a note, and which endings they found. */
 "use strict";
 /**
  * Open the work and community practice dialog.
@@ -28,11 +28,195 @@ function openSkillsPractice(storyId) {
   function entries(items, key) {
     const inGroup = data.stories.filter(s => s.group === key);
     for (const story of globalThis.interestTags ? interestTags.rank(inGroup, interestTags.load()) : inGroup) {
-      const entry = button(story.title, () => play(story), "lesson-entry");
-      entry.dataset.story = story.id;
-      entry.prepend(sceneWithPeople(story.setting, "practice-thumbnail", story.cast));
-      items.append(entry);
+      items.append(storyEntry(story, () => play(story)));
     }
+  }
+  /** A story with its picture, and how many ways it can end. */
+  function storyEntry(story, open) {
+    const entry = button("", open, "lesson-entry"),
+      words = el("span", undefined, "entry-words"),
+      all = practiceEngine.endings(story, practiceEngine.begin(story)),
+      found = storyEndings.of(story.id).filter(id => all.includes(id)).length,
+      ends = el("small", found ? found + " of " + all.length + " endings found" : all.length + " ways it can end");
+    ends.id = "ends-" + story.id;
+    // The name stays short. How many ways it can end is read after it.
+    ends.setAttribute("aria-hidden", "true");
+    entry.setAttribute("aria-describedby", ends.id);
+    entry.dataset.story = story.id;
+    words.append(el("span", story.title), ends);
+    entry.append(sceneWithPeople(story.setting, "practice-thumbnail", story.cast), words);
+    return entry;
+  }
+  const byId = id => data.stories.find(story => story.id === id);
+  /** Places, list, notes and endings that belong to the stories in this window. */
+  function shelf() {
+    const mine = storyShelf.load();
+    return {
+      places: data.stories.filter(story => storyPlaces.open(savedPlaces.load(), story, Date.now())),
+      list: mine.list.map(byId).filter(Boolean),
+      notes: data.stories.filter(story => mine.notes[story.id]),
+      ended: data.stories.filter(story => storyEndings.of(story.id).length)
+    };
+  }
+  /** "My stories": go on, the next one on the list, notes and endings. It is there once something is in it. */
+  function shelfButton() {
+    const now = shelf(),
+      parts = [
+        now.places.length && now.places.length + (now.places.length === 1 ? " saved place" : " saved places"),
+        now.list.length && now.list.length + " on your list",
+        now.notes.length && now.notes.length + (now.notes.length === 1 ? " note" : " notes"),
+        now.ended.length && now.ended.length + " played"
+      ].filter(Boolean);
+    if (!parts.length) return null;
+    const bar = el("div", undefined, "my-stories-bar");
+    bar.append(
+      button("My stories", () => showShelf()),
+      el("span", parts.join(", "))
+    );
+    return bar;
+  }
+  function showShelf(focus) {
+    stopSpeech();
+    const now = shelf(),
+      mine = storyShelf.load(),
+      heading = el("h3", "My stories"),
+      parts = [];
+    heading.tabIndex = -1;
+    const section = (title, about, ...rest) => {
+      const box = el("section", undefined, "my-stories-part"),
+        h = el("h4", title);
+      h.id = "mine-" + parts.length;
+      box.setAttribute("aria-labelledby", h.id);
+      box.append(h, el("p", about), ...rest);
+      parts.push(box);
+    };
+    const row = (story, ...actions) => {
+      const line = el("div", undefined, "my-story"),
+        side = el("div", undefined, "day-actions");
+      side.append(...actions.filter(Boolean));
+      line.append(
+        storyEntry(story, () => play(story)),
+        side
+      );
+      return line;
+    };
+    const change = (next, said) => {
+      storyShelf.keep(next);
+      announce(said);
+    };
+    if (now.places.length)
+      section(
+        "Go on where you stopped",
+        "Your place is kept for " + storyPlaces.DAYS + " days.",
+        ...now.places.map(story =>
+          row(
+            story,
+            named("Let go of this place", story, () => {
+              savedPlaces.drop(story.id);
+              announce("Your place in " + story.title + " is gone.");
+              showShelf(true);
+            })
+          )
+        )
+      );
+    if (now.list.length)
+      section(
+        "My list",
+        "Play them in any order. After each one you can go on to the next.",
+        button("Start my list", () => play(now.list[0]), "vs-primary"),
+        ...now.list.map((story, i) =>
+          row(
+            story,
+            i &&
+              named("Move up", story, () => {
+                change(myStories.up(storyShelf.load(), story.id), story.title + " is number " + i + " now.");
+                showShelf(true);
+              }),
+            named("Take off my list", story, () => {
+              change(myStories.take(storyShelf.load(), story.id), story.title + " is off your list.");
+              showShelf(true);
+            })
+          )
+        )
+      );
+    if (now.notes.length)
+      section(
+        "My notes",
+        "They stay on this device.",
+        ...now.notes.map(story => {
+          const box = el("div", undefined, "my-note");
+          box.append(
+            el("strong", story.title),
+            el("p", mine.notes[story.id]),
+            named("Delete this note", story, () => {
+              change(myStories.note(storyShelf.load(), story.id, ""), "Your note is gone.");
+              showShelf(true);
+            })
+          );
+          return box;
+        })
+      );
+    if (now.ended.length) {
+      const endings = now.ended.reduce((sum, story) => sum + storyEndings.of(story.id).length, 0),
+        clear = button("Forget the endings I found", () => {
+          const sure = el("div", undefined, "day-actions"),
+            no = button("Keep them", () => {
+              sure.replaceWith(clear);
+              clear.focus();
+            });
+          sure.append(
+            button("Yes, forget them", () => {
+              storyEndings.forget(now.ended.map(story => story.id));
+              announce("The endings are forgotten. The stories are new again.");
+              showShelf(true);
+            }),
+            no
+          );
+          clear.replaceWith(sure);
+          no.focus();
+        });
+      section(
+        "Endings I found",
+        "You played " +
+          now.ended.length +
+          (now.ended.length === 1 ? " story" : " stories") +
+          " and found " +
+          endings +
+          (endings === 1 ? " ending." : " endings.") +
+          " There is no right number.",
+        clear
+      );
+    }
+    if (!parts.length) parts.push(el("p", "Nothing is here now. You can put a story on your list when you open it."));
+    page.replaceChildren(
+      heading,
+      ...parts,
+      button("Back to scenarios", () => list())
+    );
+    heading.focus();
+    if (!focus) dialog.scrollTop = 0;
+  }
+  /** Buttons with the same words on every line say which story they are for. */
+  function named(label, story, fn) {
+    const b = button(label, fn);
+    b.setAttribute("aria-label", label + ": " + story.title);
+    return b;
+  }
+  /** On or off the list, from inside the story. */
+  function listButton(story) {
+    const label = () => (myStories.has(storyShelf.load(), story.id) ? "Take off my list" : "Put on my list"),
+      b = button(label(), () => {
+        const now = storyShelf.load(),
+          on = myStories.has(now, story.id);
+        if (!on && myStories.isFull(now)) {
+          announce("Your list is full. Take one off first.");
+          return;
+        }
+        const kept = storyShelf.keep(on ? myStories.take(now, story.id) : myStories.add(now, story.id));
+        b.textContent = label();
+        announce(!kept ? "This device can’t keep a list." : on ? "It’s off your list." : "It’s on your list. Look in My stories.");
+      });
+    return b;
   }
   /** Job tracks: pick a kind of job, then practice its routine in My day and its stories here. */
   function showTracks(items) {
@@ -137,6 +321,8 @@ function openSkillsPractice(storyId) {
     scene.parentElement.classList.add("is-library");
     scene.append(outer, inner);
     words.append(items);
+    const mine = shelfButton();
+    if (mine) page.prepend(mine);
     ready = true;
     // The first time, stay on the dialog title so the practice groups are in view.
     const top = !shown && dialog.querySelector("h2");
@@ -149,7 +335,12 @@ function openSkillsPractice(storyId) {
       authored: true,
       photo: true,
       back: { label: "Back to scenarios", fn: () => list(story) },
+      onStart: nav => nav.prepend(listButton(story)),
       onEnd: (state, nav, where) => {
+        // Someone who made a list can go straight on to the next one.
+        const next = byId(myStories.after(storyShelf.load(), story.id));
+        if (next) nav.prepend(button("Next on my list: " + next.title, () => play(next), "vs-primary"));
+        if (myStories.has(storyShelf.load(), story.id)) nav.append(listButton(story));
         globalThis.practiceEvents?.emit("story-ended", { id: story.id, group: story.group });
         // Volunteering counts as experience: offer to put it on the resume.
         const role = globalThis.resumeKit?.volunteerRoles?.[story.id];

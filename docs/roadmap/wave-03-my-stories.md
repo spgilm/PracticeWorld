@@ -1,0 +1,32 @@
+# Wave 3 · Coming back to a story (items 231–245)
+
+Started December 22, 2026, after the stories began to branch ([Wave 2](wave-02-lived-consequences.md)). A story with several ways through it is worth coming back to. This page says what is built and what is left. CI and the live site are recorded in the handoff.
+
+## Built
+
+- **"My stories"** in Work and community practice (`src/my-stories.js`, `showShelf` in `src/ui-job-community.js`). A bar at the top opens it, and it is only there once something is in it. It holds four things:
+  - **Go on where you stopped.** Every saved place, with a button to let go of it (231, 232, 234).
+  - **My list.** Up to 12 stories. "Put on my list" is on the first step of a story. After a story on the list, "Next on my list" goes on, and anyone can leave at any time (236, 241).
+  - **My notes.** "A note for myself" at the end of a story: up to 300 letters, never required, with "Delete my note" (242).
+  - **Endings I found.** How many, with no goal, and "Forget the endings I found", which asks once before it does it (part of 239).
+- **Two ways side by side** (229). After two different times through a story, the ending offers them next to each other: what was the same, and where they went apart. When the choice was the same and the answer wasn't, it says so.
+- **My choices so far** (235). From the third step on, every choice with what followed and a button back to it. The same list is at the end.
+- **How many ways a story can end** is under its name in the list, and how many of them someone has found.
+
+## What is stored, and where
+
+| Key | What | Kept |
+| --- | --- | --- |
+| `practiceworld.story-places.v1` | which choices were picked, only after "Save my place" | 60 days, newest 20 |
+| `practiceworld.my-stories.v1` | the list and the notes, only what someone put there | newest 40 notes |
+| `practiceworld.story-endings.v1` | which endings were seen | newest 200 stories |
+
+None of these are in the sync list (`KEYS` in `src/sync.js`), so they never leave the device by themselves. A backup file someone makes includes them (245, not yet shown to the person on a screen of its own).
+
+## Next
+
+1. **239** reset one chapter or one series, not only the endings of the stories in this window.
+2. **237** start from a later step, with a line that says what happened before.
+3. **240** a way from an ending to the place in town where it happened.
+4. **243 / 244** checks that the help, audio and display choices stay the same after a story is closed, repeated and opened again.
+5. "My stories" for chapters, town events and Main Street. Their places are kept, but they are opened from their own screens.

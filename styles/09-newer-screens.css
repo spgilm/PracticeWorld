@@ -148,6 +148,37 @@ body:not(.large,.letters-wider) .visit-card{max-width:68rem}
 .story-path .path-line{margin:.15rem 0}
 .story-path summary{min-height:44px;padding:10px 0;font-weight:700;cursor:pointer}
 .story-path .day-actions{justify-content:center}
+.story-steps{margin:10px 0}
+.story-steps ol{display:grid;gap:12px;padding-left:1.4rem}
+.story-steps .path-line{margin:.15rem 0}
+.story-steps summary,.story-note summary{min-height:44px;padding:10px 0;font-weight:700;cursor:pointer}
+.story-note textarea{width:100%;box-sizing:border-box;font:inherit;padding:.6rem;border-radius:12px;border:2px solid #7f9bb0}
+/* Two ways of one story. Side by side when there is room, one above the other on a phone. */
+.two-ways{display:grid;gap:14px;margin:12px 0 16px}
+.two-ways section{padding:14px;border-radius:16px;border:1px solid #c7d8ea;background:#eef6ff}
+.two-ways section:last-child{border-color:#a9d3c9;background:#eaf7f3}
+.two-ways h4,.my-stories-part h4{margin:0 0 6px}
+:is(.two-ways,.ways-start) ol{display:grid;gap:10px;margin:0 0 10px;padding-left:1.4rem}
+:is(.two-ways,.ways-start) .path-line{margin:.15rem 0}
+.way-end{margin:0;padding-top:10px;border-top:2px solid currentColor;font-weight:700}
+.ways-note{font-weight:700}
+@media (min-width:640px){
+ body:not(.large,.letters-wider) .two-ways{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+/* A story in a list: its name, and how many ways it can end. */
+.entry-words{display:grid;gap:2px;min-width:0}
+.entry-words small{font-size:.82em;font-weight:500;opacity:.85}
+.my-stories-bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:0 0 14px;padding:8px 12px;border-radius:14px;background:#fff4d6;border:1px solid #e4c878}
+.my-stories-bar button{margin:0;min-height:44px}
+.my-stories-part{margin:0 0 18px;padding:14px;border-radius:16px;border:1px solid #c7d8ea;background:#f7fbff}
+.my-stories-part>p{margin:0 0 10px}
+.my-story{display:grid;gap:6px;margin:0 0 12px}
+.my-story .lesson-entry{margin:0;width:100%}
+.my-note{margin:0 0 12px;padding:10px 12px;border-radius:12px;border:1px solid #d9cfa4;background:#fffbe9}
+.my-note p{margin:.3rem 0 .6rem;white-space:pre-wrap;overflow-wrap:anywhere}
+@media (min-width:760px){
+ body:not(.large,.letters-wider) .my-story{grid-template-columns:minmax(0,1fr) auto;align-items:center}
+}
 /* The branches of a story: a dot for each choice, a flag for each ending. */
 .story-map{display:block;width:min(100%,var(--map-width,100%));max-height:24rem;margin:14px auto}
 .map-line{fill:none;stroke:#b4c4d6;stroke-width:3}

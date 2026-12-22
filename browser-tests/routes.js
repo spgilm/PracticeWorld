@@ -30,7 +30,7 @@ const INSIDE=[
 const DEEP={
   "lessons-student":[["openLessons","student"]], "lessons-staff":[["openLessons","staff"]], situations:[["openLessons","student",true]],
   situation:[["openLessons","student",true],"Join a conversation"], "staff-practice":[["showStaff"]], workday:[["openWorkday"],"Food service"],
-  chapter:[["openChapters","first-job",0]],
+  chapter:[["openChapters","first-job",0]], "my-stories":[["openSkillsPractice","skill-first-day"],"Put on my list","Back to scenarios","My stories"],
   "staff-talk":[["openStaffAcademy"],'[data-tool="talks"]',"[data-item]"], shift:[["openStaffAcademy"],'[data-tool="shift"]',"[data-shift]"]
 };
 /** Route names: "page:places", "tile:memory", "fn:openMyDay", "place:library", "talk", "talk:phrases", "prefs", "academy", "academy:talks" (a tool), "academy:path-lead", "deep:situation". */

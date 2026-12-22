@@ -40,6 +40,12 @@ const storyEndings = {
       localStorage.setItem(this.KEY, JSON.stringify(Object.fromEntries(Object.entries(all).slice(-200))));
     } catch {}
     return now;
+  },
+  /** Forget which endings were found in these stories. */
+  forget(ids) {
+    try {
+      localStorage.setItem(this.KEY, JSON.stringify(Object.fromEntries(Object.entries(this.load()).filter(([id]) => !ids.includes(id)))));
+    } catch {}
   }
 };
 /** Places saved in stories, on this device only (story-places.js). */
@@ -64,16 +70,36 @@ const savedPlaces = {
     if (Object.hasOwn(all, id)) this.keep(storyPlaces.drop(all, id));
   }
 };
+/** The list and the notes someone keeps for themselves, on this device only (my-stories.js). */
+const storyShelf = {
+  load() {
+    try {
+      return myStories.clean(JSON.parse(localStorage.getItem(myStories.KEY) || "{}"));
+    } catch {
+      return myStories.clean({});
+    }
+  },
+  keep(data) {
+    try {
+      localStorage.setItem(myStories.KEY, JSON.stringify(data));
+      return true;
+    } catch {
+      return false;
+    }
+  }
+};
 /**
  * @param {HTMLElement} page Where to draw. Its contents are replaced at each step.
  * @param {object} story A story for engine.js with `title`, `setting`, `cast` and an optional `card`.
- * @param {{facts?:string[],recall?:Function,onEnd?:Function,back?:{label:string,fn:Function},voice?:boolean,photo?:boolean,authored?:boolean}} [opts]
+ * @param {{facts?:string[],recall?:Function,onStart?:Function,onEnd?:Function,back?:{label:string,fn:Function},voice?:boolean,photo?:boolean,authored?:boolean}} [opts]
  */
 function storyPlayer(page, story, opts = {}) {
   const E = practiceEngine,
     turn = storyEndings.of(story.id).length,
     // Which way each choice went in this sitting, so the same choice can go another way the next time.
-    went = new Map();
+    went = new Map(),
+    // Each way that was finished in this sitting, to look at two of them side by side.
+    finished = [];
   /** The start, with what an earlier chapter left behind. */
   const begin = () => E.begin(story, opts.facts);
   /** Where we are now and who is there. A later part of a story can move somewhere else. */
@@ -147,6 +173,7 @@ function storyPlayer(page, story, opts = {}) {
     if (path.length > 1 && !view.end && opts.authored === true) nav.append(saveButton(path));
     if (view.end) {
       savedPlaces.drop(story.id);
+      if (!finished.includes(path)) finished.push(path);
       // On a laptop the map goes under the picture and the buttons under the words. On a phone they follow the words.
       words.parentElement.classList.add("is-end");
       words.after(pathBox(path, storyEndings.add(story.id, state.node)));
@@ -164,7 +191,8 @@ function storyPlayer(page, story, opts = {}) {
     }
     if (opts.back) nav.append(button(opts.back.label, opts.back.fn));
     if (view.end) words.parentElement.append(nav);
-    else words.append(nav, helpBox(path));
+    else words.append(nav, ...(path.length > 2 ? [choicesSoFar(path, "My choices so far")] : []), helpBox(path));
+    if (path.length === 1 && !view.end) opts.onStart?.(nav);
     if (view.end) opts.onEnd?.(state, nav, words);
     heading.focus();
   }
@@ -343,6 +371,110 @@ function storyPlayer(page, story, opts = {}) {
       note.textContent = "The microphone isn’t ready. You can type it.";
     }
   }
+  /** Each choice with what followed, and a way back to it. During a story the list is only made when someone opens it. */
+  function choicesSoFar(path, title, now = false) {
+    const more = el("details", undefined, "story-steps"),
+      steps = el("ol");
+    more.append(el("summary", title), steps);
+    const fill = () =>
+      path.at(-1).history.forEach((item, i) => {
+        const line = el("li");
+        line.append(
+          el("p", E.look(story, path[i]).text, "path-line"),
+          el("strong", item.label),
+          el("p", item.feedback, "path-line"),
+          button("Go back to choice " + (i + 1), () => play(path.slice(0, i + 1)))
+        );
+        steps.append(line);
+      });
+    if (now) fill();
+    else more.addEventListener("toggle", fill, { once: true });
+    return more;
+  }
+  /** Two ways through the story, one beside the other. The ending stays as it was, so the way back is quick. */
+  function sideBySide(first, second, opener) {
+    stopSpeech();
+    const kept = [...page.childNodes],
+      found = myStories.compare(first, second),
+      heading = el("h3", story.title + " · Two ways"),
+      both = el("div", undefined, "two-ways"),
+      steps = list => {
+        const ol = el("ol");
+        for (const item of list) {
+          const line = el("li");
+          line.append(el("strong", item.label), el("p", item.feedback, "path-line"));
+          ol.append(line);
+        }
+        return ol;
+      };
+    heading.tabIndex = -1;
+    for (const [title, path, list] of [
+      ["The way before", first, found.one],
+      ["The way you just went", second, found.two]
+    ]) {
+      const way = el("section"),
+        h = el("h4", title);
+      h.id = "way-" + both.childElementCount;
+      way.setAttribute("aria-labelledby", h.id);
+      way.append(h, steps(list), el("p", E.look(story, path.at(-1)).text, "way-end"));
+      both.append(way);
+    }
+    const start = el("div", undefined, "ways-start");
+    if (found.same.length) start.append(el("p", "Both ways start like this:"), steps(found.same));
+    start.append(
+      el(
+        "p",
+        found.sameChoice
+          ? "Then you chose the same thing both times, and it went differently. That happens. It isn’t up to you alone."
+          : "Then you chose something else.",
+        "ways-note"
+      )
+    );
+    page.replaceChildren(
+      heading,
+      start,
+      both,
+      button(
+        "Back to the ending",
+        () => {
+          page.replaceChildren(...kept);
+          opener.focus();
+        },
+        "vs-primary"
+      )
+    );
+    heading.focus();
+  }
+  /** Something to remember, in their own words. It stays on this device, and nobody checks it. */
+  function noteBox() {
+    const box = el("details", undefined, "story-note"),
+      label = el("label", "What do you want to remember?", "vs-field"),
+      field = el("textarea"),
+      status = el("p", undefined, "vs-note"),
+      row = el("div", undefined, "day-actions"),
+      put = (text, said) => {
+        const kept = storyShelf.keep(myStories.note(storyShelf.load(), story.id, text));
+        status.textContent = kept ? said : "This device can’t save your note.";
+      };
+    field.rows = 3;
+    field.maxLength = myStories.LONG;
+    field.value = storyShelf.load().notes[story.id] || "";
+    label.append(field);
+    status.setAttribute("role", "status");
+    row.append(
+      button("Save my note", () => {
+        if (field.value.trim()) put(field.value, "Saved on this device. You can find it in My stories.");
+        else status.textContent = "Type something first.";
+      }),
+      button("Delete my note", () => {
+        field.value = "";
+        put("", "Your note is gone.");
+        field.focus();
+      })
+    );
+    box.append(el("summary", "A note for myself"), el("p", "Only you see this. You don’t have to write anything."), label, row, status);
+    return box;
+  }
   /** What was chosen, step by step, and another way to try. */
   function pathBox(path, seen) {
     const box = el("section", undefined, "story-path"),
@@ -352,19 +484,6 @@ function storyPlayer(page, story, opts = {}) {
       h = el("h4", "The way you went");
     h.id = "story-path-title";
     box.setAttribute("aria-labelledby", h.id);
-    const steps = el("ol");
-    path.at(-1).history.forEach((item, i) => {
-      const line = el("li");
-      line.append(
-        el("p", E.look(story, path[i]).text, "path-line"),
-        el("strong", item.label),
-        el("p", item.feedback, "path-line"),
-        button("Go back to choice " + (i + 1), () => play(path.slice(0, i + 1)))
-      );
-      steps.append(line);
-    });
-    const more = el("details");
-    more.append(el("summary", "See my choices"), steps);
     box.append(h);
     if (all.length > 1)
       box.append(
@@ -383,8 +502,13 @@ function storyPlayer(page, story, opts = {}) {
       day = anotherDay(path);
     if (other >= 0) row.append(button("Try a different way", () => play(path.slice(0, other + 1)), "vs-primary"));
     if (day) row.append(button("Same choice, another day", day));
+    const before = [...finished].reverse().find(old => old !== path && myStories.compare(old, path));
+    if (before) {
+      const two = button("See two ways side by side", () => sideBySide(before, path, two));
+      row.append(two);
+    }
     if (row.childElementCount) box.append(row);
-    box.append(more);
+    box.append(choicesSoFar(path, "See my choices", true));
     if (found > 1) {
       const list = el("ul"),
         kept = el("details");
@@ -392,6 +516,7 @@ function storyPlayer(page, story, opts = {}) {
       kept.append(el("summary", "Endings I found"), list);
       box.append(kept);
     }
+    if (opts.authored === true) box.append(noteBox());
     return box;
   }
   /** The latest choice that could have gone another way, ready to go that way. */

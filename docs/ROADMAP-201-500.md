@@ -19,6 +19,8 @@ Planned December 22, 2026, after Sean requested realistic decision trees and a r
 
 [Wave 2, stories that really branch](roadmap/wave-02-lived-consequences.md): the stories themselves now branch, for 405 of the 424 sources. That page says what each item covers and what is left.
 
+[Wave 3, coming back to a story](roadmap/wave-03-my-stories.md): "My stories", two ways side by side and "My choices so far".
+
 ## Backlog
 
 ### Wave 1 · Scenario engine and content integrity (201–215)

@@ -12,6 +12,8 @@ This checkpoint covers the transfer from Claude through the Phase 8 Codex passes
 - All 41 staff scenarios (`src/staff-branches.js`) and the eight staff talks (`another` in `src/staff-talks.js`) can go another way, in four languages.
 - Branches live in `src/story-paths-*.js`, not in the first version of the story. `src/story-paths.js` adds them.
 - The end of a story shows a map, "Same choice, another day" and the endings found.
+- "Practice real situations", role practice (`src/practice-paths.js`) and the vet visit go different ways, too. Of the 424 sources, 405 branch now. The rest are the older DSP scenarios, the town adventures and the phone fixing exercises.
+- [Wave 3](roadmap/wave-03-my-stories.md) has begun: "My stories" (saved places, a list, notes, endings), two ways side by side, and "My choices so far".
 - In the story player, "Explore what happens next" is only on the ten stories whose follow-up was written for them. The other follow-ups share their middle steps, and the story now goes on by itself.
 
 **After story text changes:** run the Story voices workflow with "Save the recordings". New lines use the device's voice until then. `tests/story-voice.test.js` allows a share of .6 while the new lines wait. Put it back to .9 once they are recorded.

@@ -83,6 +83,7 @@ const practiceLoader = (() => {
       "src/acting.js",
       "src/story-map.js",
       "src/story-places.js",
+      "src/my-stories.js",
       "src/ui-story-player.js"
     ],
     resume: ["src/resume.js", "src/job-application.js"],

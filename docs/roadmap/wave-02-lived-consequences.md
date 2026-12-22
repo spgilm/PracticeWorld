@@ -42,7 +42,7 @@ Branches for the community stories are in `src/story-paths-life.js`, `-places.js
 - **216** delayed consequences, **219** repairs with more than one step, **220** reversible choices, **221** uncertain information, **222** refusals, **223** help escalation, **224** negotiation, **225** other people's choices, **226** limits, **227** open endings: in the stories above. The sources that still have the first version are listed under "Next".
 - **217 / 218** more than one good way and trade-offs: in many stories, not yet reviewed one by one.
 - **228** recap: "See my choices" lists each choice and what followed, without a grade.
-- **229** comparing: the map and "Endings I found". Two full paths side by side is not built.
+- **229** comparing: the map, "Endings I found", and two ways side by side (see [Wave 3](wave-03-my-stories.md)).
 - **230** review: the automatic checks run in CI. A person still has to read the stories.
 - **231 / 232 / 234** save my place: a button from the second step on. It keeps the picked choices only, on this device, shows where it was before going on, and lets go after 60 days, at the end, or when the story has changed (`src/story-places.js`).
 - **238** choices across chapters: built, with flags kept per series.
