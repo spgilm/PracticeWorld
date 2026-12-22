@@ -15,10 +15,12 @@ async function main() {
   const browser = await (reader === "nvda" ? playwright.chromium : playwright.webkit).launch({ headless: false });
   const page = await browser.newPage(), report = ["# What " + (reader === "nvda" ? "NVDA" : "VoiceOver") + " said", "", new Date().toISOString().slice(0, 10) + " · commit " + (process.env.GITHUB_SHA || "local").slice(0, 7), ""];
   let missed = 0;
+  // VoiceOver starts on the desktop, so it has to be led into the browser window and then into the page.
+  const enter = reader === "voiceover" ? () => require("@guidepup/playwright/lib/navigateVoiceOverToWebContent").navigateVoiceOverToWebContent({ voiceOver, page, applicationId: "org.webkit.Playwright" }) : async () => {};
   await speech.start();
   try {
     for (const path of paths) {
-      await page.goto(url); await page.bringToFront(); await page.waitForTimeout(1500);
+      await page.goto(url); await page.bringToFront(); await page.waitForTimeout(1500); await enter();
       // Cleared before opening, so the title that is read when a screen opens counts too.
       await speech.clearSpokenPhraseLog();
       await page.evaluate(path.open); await page.waitForTimeout(1500);
