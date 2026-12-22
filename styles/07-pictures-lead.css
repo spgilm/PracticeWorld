@@ -118,7 +118,7 @@ body.reduce-motion #screen .picture-scene{transition:none}
 #screen .play-choice:where(:not(.world-tile)){min-height:54px;margin:0;padding:10px 12px;border:2px solid #7d9bc0;border-radius:14px;background:#fff;color:#142b50;font-weight:750;text-align:center;overflow-wrap:break-word}
 #screen .play-choice:where(:not(.world-tile)):hover:not(:disabled){background:#eaf3ff;border-color:#214f84}
 #screen .play-choice:where(:not(.world-tile))[aria-pressed="true"]{background:#163e64;border-color:#163e64;color:#fff;outline:0}
-#screen .play-choice:where(:not(.world-tile))[aria-pressed="true"]::before{content:"✓ ";content:"✓ " / ""}
+#screen .play-choice:where(:not(.world-tile))[aria-pressed="true"]::before{content:"";display:inline-block;width:.34em;height:.68em;margin:0 .6em .12em .1em;border:solid currentColor;border-width:0 .17em .17em 0;rotate:42deg}
 #screen .play-choice:where(:not(.world-tile)):focus-visible{outline:4px solid #a14300;outline-offset:3px}
 body.high-contrast-play #screen .play-choice:where(:not(.world-tile)){border-color:#000;color:#000}
 body.high-contrast-play #screen .play-choice:where(:not(.world-tile))[aria-pressed="true"]{background:#000;color:#fff}

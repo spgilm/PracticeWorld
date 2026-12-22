@@ -378,10 +378,10 @@ function installPlayPreferences() {
       root.querySelector(".play-density-toggle").focus();
     });
     b.classList.add("play-density-toggle");
-    root.append(b);
+    display.append(b);
     const saves = el("fieldset");
     saves.append(
-      el("legend", "Saved things and offline"),
+      el("legend", practiceSettings.DEVICE),
       button("Back up or move my data", () => {
         root.close();
         openBackup();
@@ -402,7 +402,6 @@ function installPlayPreferences() {
         })
       );
     saves.append(el("p", "After your first visit, PracticeWorld also opens without internet.", "vs-note"));
-    root.append(saves);
     const looks = el("fieldset");
     looks.append(el("legend", "Look and feel"));
     const themeLabel = el("label", "Theme", "vs-field"),
@@ -427,21 +426,16 @@ function installPlayPreferences() {
       looks.append(row);
     }
     root.append(looks);
-    // Settings added by individual features (Gus, sounds, celebrations, sky…).
-    const extras = practiceSettings.list();
-    if (extras.length) {
-      // Features can name a group; everything else goes under Fun and extras.
-      const groups = new Map();
-      const groupFor = name => {
-        if (!groups.has(name)) {
-          const set = el("fieldset", undefined, name ? "setting-group" : "fun-extras");
-          set.append(el("legend", name || "Fun and extras"));
-          groups.set(name, set);
-        }
-        return groups.get(name);
-      };
-      for (const item of extras.filter(x => !(x.lockable && practiceDisplay.isLocked()))) {
-        const fun = groupFor(item.group || "");
+    // Settings added by individual features (Gus, sounds, celebrations, sky…), each under its own heading.
+    for (const name of practiceSettings.order) {
+      const items = practiceSettings.inGroup(name).filter(x => !(x.lockable && practiceDisplay.isLocked()));
+      const fun = name === practiceSettings.DEVICE ? saves : el("fieldset", undefined, "setting-group");
+      if (fun !== saves) {
+        if (!items.length) continue;
+        fun.append(el("legend", name));
+      }
+      root.append(fun);
+      for (const item of items) {
         if (item.type === "toggle") {
           const row = el("label", item.label),
             box = el("input");
@@ -473,7 +467,6 @@ function installPlayPreferences() {
           fun.append(b);
         }
       }
-      for (const name of [...groups.keys()].sort((a, b) => !a - !b)) root.append(groups.get(name));
     }
     const setup = el("fieldset", undefined, "setup-lock");
     setup.append(el("legend", "Supporter setup"));
@@ -527,6 +520,19 @@ function installPlayPreferences() {
         lockNote
       );
     }
+    // A short list at the top, so nobody has to scroll through every setting to find one.
+    const jump = el("nav", undefined, "pref-jump");
+    jump.setAttribute("aria-label", "Groups of settings");
+    for (const legend of root.querySelectorAll("fieldset>legend")) {
+      legend.tabIndex = -1;
+      jump.append(
+        button(legend.textContent, () => {
+          legend.scrollIntoView({ block: "start" });
+          legend.focus({ preventScroll: true });
+        })
+      );
+    }
+    header.after(jump);
     root.append(setup);
   }
 }

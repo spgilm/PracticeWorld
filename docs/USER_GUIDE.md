@@ -143,8 +143,8 @@ record is created.
 
 ### Access and sensory preferences
 
-Use the first keyboard link to skip to the activity. Play preferences offers
-extra reading space, a single column for main activity choices, themes (calm,
+Use the first keyboard link to skip to the activity. Play preferences starts with
+a list of its groups; pick one to jump to it. It offers extra reading space, a single column for main activity choices, themes (calm,
 dark and high contrast), a reading-friendly font, wider letter and line spacing,
 motion settings and simpler scenery.
 Quiet space covers the current screen without resetting the activity. Hide the

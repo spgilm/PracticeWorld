@@ -14,7 +14,8 @@ jobs:
       matrix:
         include:
           - { os: windows-latest, reader: nvda, browser: chromium }
-          - { os: macos-15, reader: voiceover, browser: webkit }
+          # The Intel Macs are free for public repositories too, and their line is shorter than the Apple silicon one.
+          - { os: macos-15-intel, reader: voiceover, browser: webkit }
     name: ${{ matrix.reader }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 25

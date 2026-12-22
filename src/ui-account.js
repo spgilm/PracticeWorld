@@ -48,7 +48,7 @@ function openAccount() {
   );
   let unsubscribe = () => {},
     googleOn = false,
-    guestOn = true;
+    guestOn = false; // Hidden until the server says it is on, so it never shows and then vanishes.
   // Offer only the sign-in ways this project has switched on (a public settings read; no data).
   if (acct && navigator.onLine !== false && !acct.snapshot().user)
     fetch(acct.CONFIG.url + "/auth/v1/settings", { headers: { apikey: acct.CONFIG.key } })

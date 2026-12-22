@@ -73,7 +73,19 @@ body.dwell-on :is(button,select,summary){min-height:56px}
 
 /* Small layout fixes found by the screen pictures (item 99) */
 header #audio-start{text-align:center}
-#play-preferences fieldset>button+button{margin-top:.5rem}
+/* Play preferences: a short list of groups first, then two columns where there is room. */
+#play-preferences .pref-jump{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 6px}
+#play-preferences .pref-jump button{flex:1 1 9.5rem;min-height:48px;margin:0;padding:8px 10px;text-align:center;font-size:.95em;background:#eef4fb;overflow-wrap:break-word}
+#play-preferences fieldset{padding:10px 0 4px}
+#play-preferences fieldset>button{margin:0 8px 8px 0}
+#play-preferences legend:focus-visible{outline:4px solid #a14300;outline-offset:3px;border-radius:4px}
+@media(min-width:760px){
+ body:not(.large,.letters-wider,.wide-controls) #play-preferences{width:min(94vw,60rem)}
+ body:not(.large,.letters-wider,.wide-controls) #play-preferences fieldset{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;align-items:start}
+ body:not(.large,.letters-wider,.wide-controls) #play-preferences fieldset>:is(label,button){margin:0}
+ body:not(.large,.letters-wider,.wide-controls) #play-preferences fieldset>button{text-align:center;min-height:52px}
+ body:not(.large,.letters-wider,.wide-controls) #play-preferences fieldset>:is(.vs-note,p){grid-column:1/-1;margin:.2rem 0}
+}
 .talk-board .talk-cell{padding:.35rem .25rem;font-size:.94rem;overflow-wrap:break-word;hyphens:none}
 .staff-academy :is(.academy-course-search,.academy-state-find){display:grid;gap:.3rem;max-width:24rem;margin:0 0 .75rem}
 #academy-state-find{font:inherit;min-height:48px;padding:.4em .6em;border:2px solid #9bafd0;border-radius:12px;background:#fff;min-width:0;max-width:100%}

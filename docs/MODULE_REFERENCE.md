@@ -231,7 +231,7 @@ One line from the top of each file. Most of these load only when someone opens t
 - [scam-check.js](../src/scam-check.js) — Real or scam? (roadmap item 133).
 - [scanner.js](../src/scanner.js) — Switch scanning and dwell (roadmap item 91), for people who use one or two switches, a head mouse or eye gaze.
 - [search-index.js](../src/search-index.js) — Finds activities by everyday words.
-- [settings-registry.js](../src/settings-registry.js) — Extra settings that features add to Play preferences ("Fun and extras").
+- [settings-registry.js](../src/settings-registry.js) — Extra settings that features add to Play preferences, and the group each one goes under.
 - [setup-wizard.js](../src/setup-wizard.js) — "Who's using this?": three picture questions that set reading level, choice count and a few display options.
 - [share-setup.js](../src/share-setup.js) — "Set up another device": settings and My day travel in a link (#setup=…), never through a server.
 - [sharing-circles.js](../src/sharing-circles.js) — What I share, and who sees it (roadmap item 140).

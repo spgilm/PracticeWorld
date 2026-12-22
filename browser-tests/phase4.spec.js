@@ -98,3 +98,17 @@ test("reading aloud highlights the word being spoken and speed can be very slow"
   await page.evaluate(()=>dispatchEvent(new CustomEvent("practice-speech-end")));
   await expect(page.locator(".read-word.is-reading")).toHaveCount(0);
 });
+
+test("Play preferences starts with a list of its groups, and each one jumps to its settings",async({page})=>{
+  await page.goto(url);
+  const root=await prefs(page), list=root.getByRole("navigation",{name:"Groups of settings"});
+  const names=await list.getByRole("button").allTextContents(), legends=await root.locator("fieldset>legend").allTextContents();
+  expect(names).toEqual(legends.slice(0,names.length));
+  expect(names).toEqual(expect.arrayContaining(["Reading and touch","Stories","Sounds","Supporters","About PracticeWorld"]));
+  await list.getByRole("button",{name:"Sounds",exact:true}).click();
+  const sounds=root.locator("legend",{hasText:/^Sounds$/});
+  await expect(sounds).toBeFocused();
+  await expect(sounds).toBeInViewport();
+  // Every setting a feature adds is under a heading that was chosen for it.
+  expect(await page.evaluate(()=>practiceSettings.order.flatMap(n=>practiceSettings.inGroup(n)).length===practiceSettings.list().length)).toBe(true);
+});

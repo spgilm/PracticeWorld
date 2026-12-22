@@ -212,6 +212,7 @@ body.pictures-first .lesson-prompt,body.pictures-first .lesson-outcome{font-size
 .phone-caller{font-size:1.4rem;text-align:center;margin:.4rem 0 1rem}
 .phone-voicemail{font-style:italic;padding:.6rem;border-radius:.6rem;background:#f1f3f7}
 .phone-buttons{display:flex;gap:.6rem;justify-content:center}
+.phone-answer,.phone-decline{text-align:center}
 .phone-answer{background:#2f7a45;color:#fff;border-color:#2f7a45}
 .phone-decline{background:#b4544a;color:#fff;border-color:#b4544a}
 .video-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(8rem,1fr));gap:.4rem}

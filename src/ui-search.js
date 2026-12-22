@@ -31,7 +31,7 @@ function openSetting(label) {
     return;
   }
   document.querySelector("[aria-controls=play-preferences]").click();
-  const row = [...document.querySelectorAll("#play-preferences label,#play-preferences button")].find(n =>
+  const row = [...document.querySelectorAll("#play-preferences :is(label,button:not(.pref-jump *))")].find(n =>
     n.textContent.trim().startsWith(label)
   );
   const control = row?.matches("button") ? row : row?.querySelector("input,select");

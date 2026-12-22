@@ -1,8 +1,28 @@
-/** Extra settings that features add to Play preferences ("Fun and extras").
+/** Extra settings that features add to Play preferences, and the group each one goes under.
  * Each entry: {id, label, type:"toggle"|"select"|"action", get(), set(value), options?:[[value,label]], run?(), group?: heading in Play preferences} */
 const practiceSettings = (() => {
   "use strict";
   const entries = [];
+  const DEVICE = "Saved things and this device";
+  // Groups in the order they appear. A setting that names its own group, or isn't listed, still gets a place.
+  const places = {
+    "Reading comfort": [],
+    Stories: ["reading", "choices", "story-help"],
+    Sounds: ["sounds", "sound-volume"],
+    "Home and town": ["simple", "guide", "interests", "goals", "celebrate", "sky", "real-photos"],
+    "Keyboard, switch and eye gaze": [],
+    [DEVICE]: ["players", "account", "share-setup", "no-count"],
+    Supporters: ["supporter-corner", "supporter", "job-coach", "setup", "ai-partner"],
+    "About PracticeWorld": ["tour", "demo", "build-notes"]
+  };
+  const order = Object.keys(places);
+  /** The heading a setting goes under. */
+  const placeOf = entry => entry.group || order.find(name => places[name].includes(entry.id)) || "Home and town";
+  /** Settings of one group, in the order written above. */
+  const inGroup = name => {
+    const at = entry => places[name].indexOf(entry.id) + 1 || 99;
+    return entries.filter(e => placeOf(e) === name).sort((a, b) => at(a) - at(b));
+  };
   /** Add or replace a setting by id. */
   function register(entry) {
     if (!entry || typeof entry.id !== "string" || typeof entry.label !== "string") throw new Error("Setting needs an id and label");
@@ -46,7 +66,7 @@ const practiceSettings = (() => {
       }
     };
   }
-  const api = { register, list: () => entries.slice(), flag, choice };
+  const api = { register, list: () => entries.slice(), flag, choice, order, placeOf, inGroup, DEVICE };
   if (typeof module !== "undefined") module.exports = api;
   globalThis.practiceSettings = api;
   return api;

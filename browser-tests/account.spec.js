@@ -23,8 +23,9 @@ test("the Account screen explains itself and loads nothing until asked",async({p
 test("offline: a friendly message and the app keeps working",async({page,context})=>{
   await page.goto(url);
   await page.evaluate(()=>openAccount());
-  await context.setOffline(true);
   const d=page.locator("dialog.account-screen");
+  await expect(d.getByRole("button",{name:"Try as a guest"})).toBeVisible();
+  await context.setOffline(true);
   await d.getByRole("button",{name:"Try as a guest"}).click();
   await expect(d.locator(".account-status")).toHaveText("You're offline. PracticeWorld still works on this device. Try again when you're back online.");
   await page.keyboard.press("Escape");

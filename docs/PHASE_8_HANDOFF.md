@@ -11,6 +11,8 @@ This checkpoint covers the transfer from Claude through the Phase 8 Codex passes
 - **`dark.css` loads only when someone picks Dark** (`wantDark()` in `src/display.js`). On a visit that starts dark, the page waits for it so it doesn't flash white.
 - **Every screen was looked at again** at phone and laptop size. To do that yourself, run the Screenshots workflow with "all": it keeps a picture of all 235 screens. Fixed: words split in the middle inside narrow buttons, the town map's roads and pins that didn't line up on phones, bus map names cut off at the edge, and the hobby pages' picked choices, which looked the same as the others.
 - **Hobby pages use `play-choice` buttons**, not a wall of `primary` ones. The picked one is dark with a check mark.
+- **Play preferences has named groups.** `places` in `src/settings-registry.js` says which group a setting goes under. Add a new setting's id there. The list at the top is made from the headings.
+- **Try as a guest** stays hidden until the server says guests are allowed, so it no longer shows for a second and disappears.
 - **State rules:** North Dakota, New Mexico and Delaware are settled from official pages. Ten states still have an open note.
 
 ## Update · December 22, 2026 midday (Claude): rounds 9 and 10
