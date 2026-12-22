@@ -5,7 +5,8 @@
 const scenarioDepth = (() => {
   "use strict";
   // Each row is ID, domain, new complication, and two plausible first responses. No generated user text.
-  // prettier-ignore -- keep one authored record per line for review and coverage diffs.
+  // Keep one authored record per line for review and coverage diffs.
+  // prettier-ignore
   const rows = String.raw`
 skill-find|work|A job you like has hours that overlap your ride home.|Compare hours with my travel plan|Ask the employer about another shift
 skill-application|work|The application asks for a reference you haven't contacted yet.|Save the draft and ask permission|Ask the hiring contact what references they accept
@@ -54,7 +55,7 @@ skill-land-bees|safety|A second work area also has insects near the equipment.|S
 skill-call-911|safety|After the fictional emergency is handed over to responders, someone asks what happened.|Describe only what I saw|Ask the responder what information they need
 skill-fire-alarm|safety|After everyone is outside, someone suggests returning before the all-clear.|Stay at the designated safe area|Ask the responsible person for official updates
 skill-lost-phone|safety|Someone messages a friend claiming to have your phone and asks for a code.|Do not share codes or meet alone|Use known official recovery channels with support
-skill-lost-place|safety|Your first directions don't match the street sign.|Wait somewhere safe and check the place name|Ask a trusted public worker for assistance
+skill-lost-place|safety|Your first directions don't match the street sign.|Wait somewhere safe and check the place name|Ask a trusted public worker for help
 skill-storm|safety|The weather update changes before your planned trip.|Recheck official updates before deciding|Ask the person expecting me about changing the plan
 skill-retail-find|work|The product is available in two sizes and the shopper hasn't chosen one.|Show both sizes without choosing for them|Ask the shopper which one they want
 skill-cust-checklist|work|Your relief worker arrives before the remaining room is finished.|Make a clear list of completed and pending work|Ask the lead to agree on the handoff
@@ -91,7 +92,7 @@ skill-gym-locker|service|Someone starts filming in a shared changing area.|Move 
 skill-post-package|service|The package is weighed and the price is higher than expected.|Compare shipping options before choosing|Ask the clerk about a less expensive option
 skill-post-stamps|service|You are unsure whether a bigger envelope needs more postage.|Keep it ready for a check|Ask a postal worker to confirm the postage
 skill-post-pickup|service|The clerk says another document is needed to release the package.|Check the pickup notice|Ask which document to bring next time
-skill-post-suspicious|service|Another unexpected parcel is delivered with unclear sender information.|Leave it alone and wait for official information|Ask the appropriate postal or building contact for assistance
+skill-post-suspicious|service|Another unexpected parcel is delivered with unclear sender information.|Leave it alone and wait for official information|Ask the appropriate postal or building contact for help
 skill-rest-seat|service|The available table is difficult for you to use.|Say what seating would work for me|Ask staff to show another accessible table
 skill-rest-order|service|The server cannot verify a new ingredient.|Wait for clear information or decline the item|Ask the server for a confirmed suitable alternative
 skill-rest-wrong|service|The replacement meal is offered but you are no longer hungry.|Decide whether I want to accept it|Ask about another way to resolve the order
@@ -274,8 +275,9 @@ staff-photo|staff|A coworker asks to use the photo from a previous activity agai
 staff-break|staff|Sam requests more time just as the group starts a new song.|Respect the break without requiring a return|Ask Sam if they want a different activity later
 choice|staff|Jordan chooses a different activity when a coworker asks about the old plan.|Acknowledge the new preference without pressure|Ask Jordan what coordination support they want
 handoff|staff|A second record is incomplete and the next shift needs a status update.|Record only verified facts and unresolved items|Ask the authorized observer or supervisor to clarify
-access|staff|The larger controls work, but Sam wants to try a different arrangement.|Offer to let Sam test and reverse the setting|Ask which assistance or input method Sam prefers
+access|staff|The larger controls work, but Sam wants to try a different arrangement.|Offer to let Sam test and reverse the setting|Ask which help or input method Sam prefers
 support|staff|A form is still missing after the first follow-up.|State the verified status without filling gaps|Ask the responsible person about the approved follow-up process
+partner|staff|A coworker starts a new message on their communication device, then pauses to think.|Wait and give the coworker control of their message|Ask whether they want help or more time
 partner-repair|staff|The coworker returns and chooses a different communication method.|Wait and acknowledge their chosen method|Ask whether there is anything they want me to clarify
 fj-1|work|The supervisor has a different checklist on your next morning.|Compare it with my previous checklist|Ask Pat which steps have changed
 fj-2|work|A new stockroom item has no clear location.|Set it aside for checking|Ask Pat or Alex where it belongs
@@ -773,14 +775,11 @@ academy-working-alone|staff|After a fictional safety concern is addressed, the n
       "You kept your information safe while considering next steps."
     ]
   };
-  const catalog = Object.freeze(
-    Object.fromEntries(
-      rows.map(row => {
-        const [id, profile, prompt, first, second] = row.split("|");
-        return [id, Object.freeze({ profile, prompt, first, second })];
-      })
-    )
-  );
+  const entries = rows.map(row => {
+    const [id, profile, prompt, first, second] = row.split("|");
+    return [id, Object.freeze({ profile, prompt, first, second })];
+  });
+  const catalog = Object.freeze(Object.fromEntries(entries));
   const ids = Object.freeze(Object.keys(catalog));
   const stop = "Stop here";
   const c = (label, next, feedback, sets) => ({ label, next, feedback, ...(sets ? { sets } : {}) });
@@ -818,31 +817,26 @@ academy-working-alone|staff|After a fictional safety concern is addressed, the n
       changed
     ] = profiles[record.profile];
     const pause = () => c(stop, "stopped", "Stopping is a valid choice.");
+    const startChoices = [c(record.first, "own", ownBefore, "own"), c(record.second, "supported", supportBefore, "support"), pause()];
+    const ownChoices = [c(ownA, "check", ownFeedbackA), c(ownB, "alternative", ownFeedbackB), pause()];
+    const supportChoices = [c(supportA, "check", supportFeedbackA), c(supportB, "alternative", supportFeedbackB), pause()];
+    const checkChoices = [c(checkA, "resolved", resolved), c(checkB, "later", "You can ask for more time or information."), pause()];
+    const alternativeChoices = [
+      c(alternativeA, "changed", changed),
+      c(alternativeB, "later", "You can leave this decision open."),
+      pause()
+    ];
+    const checkWhen = [{ has: "support", text: check + " You can use support without taking away anyone's choice." }];
+    const alternativeWhen = [{ has: "own", text: alternative + " The first approach is not the only option." }];
     return {
       id: "depth-" + id,
       start: "start",
       nodes: {
-        start: n(record.prompt, [
-          c(record.first, "own", ownBefore, "own"),
-          c(record.second, "supported", supportBefore, "support"),
-          pause()
-        ]),
-        own: n("What if the first step is not enough?", [c(ownA, "check", ownFeedbackA), c(ownB, "alternative", ownFeedbackB), pause()]),
-        supported: n("What would you like to happen next?", [
-          c(supportA, "check", supportFeedbackA),
-          c(supportB, "alternative", supportFeedbackB),
-          pause()
-        ]),
-        check: n(
-          check,
-          [c(checkA, "resolved", resolved), c(checkB, "later", "You can ask for more time or information."), pause()],
-          [{ has: "support", text: check + " You can use support without taking away anyone's choice." }]
-        ),
-        alternative: n(
-          alternative,
-          [c(alternativeA, "changed", changed), c(alternativeB, "later", "You can leave this decision open."), pause()],
-          [{ has: "own", text: alternative + " The first approach is not the only option." }]
-        ),
+        start: n(record.prompt, startChoices),
+        own: n("What if the first step is not enough?", ownChoices),
+        supported: n("What would you like to happen next?", supportChoices),
+        check: n(check, checkChoices, checkWhen),
+        alternative: n(alternative, alternativeChoices, alternativeWhen),
         resolved: end(resolved),
         changed: end(changed),
         later: end("You chose to leave the decision open. You can revisit it whenever you want."),

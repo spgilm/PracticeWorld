@@ -3,7 +3,8 @@
  * completion, recordings, private text, chapter flags and scores are never changed here.
  */
 function openScenarioFollowup(id, trigger, previous = "", staff = false) {
-  if (trigger && (!trigger.isConnected || (trigger.closest("dialog") && !trigger.closest("dialog").open))) return;
+  const owner = trigger?.closest("dialog");
+  if (trigger && (!trigger.isConnected || (owner && !owner.open))) return;
   const graph = scenarioDepth.build(id),
     E = practiceEngine,
     t = text => (staff ? staffT(text) : text),
@@ -12,14 +13,11 @@ function openScenarioFollowup(id, trigger, previous = "", staff = false) {
   dialog.classList.add("lessons");
   if (staff) dialog.lang = practiceLanguage.htmlLang();
   dialog.append(page);
-  dialog.addEventListener(
-    "close",
-    () => {
-      stopSpeech();
-      if (trigger?.isConnected) restoreDialogFocus(dialog, trigger);
-    },
-    { once: true }
-  );
+  function close() {
+    stopSpeech();
+    if (trigger?.isConnected) restoreDialogFocus(dialog, trigger);
+  }
+  dialog.addEventListener("close", close, { once: true });
 
   /** Replace exactly the follow-up view; the path contains only authored choices. */
   function show(path) {
@@ -52,15 +50,18 @@ function openScenarioFollowup(id, trigger, previous = "", staff = false) {
       const choices = el("div", undefined, "lesson-choices");
       choices.setAttribute("role", "group");
       choices.setAttribute("aria-label", t("Choices"));
-      for (const choice of view.choices)
-        choices.append(button(t(choice.label), () => show([...path, E.select(graph, state, choice.index)]), "lesson-answer"));
+      for (const choice of view.choices) {
+        const choose = () => show([...path, E.select(graph, state, choice.index)]);
+        choices.append(button(t(choice.label), choose, "lesson-answer"));
+      }
       page.append(choices);
     }
     const nav = el("div", undefined, "day-actions");
     if (path.length > 1) nav.append(button(t("Go back one step"), () => show(path.slice(0, -1))));
     if (view.end) nav.append(button(t("Try it again"), () => show([E.begin(graph)])));
     nav.append(button(t("Return to original practice"), () => dialog.close()));
-    page.append(nav, button(t("Use the talk board"), () => openTalkBoard()), button(t("Quiet space"), openQuietSpace));
+    page.append(nav);
+    page.append(button(t("Use the talk board"), () => openTalkBoard()), button(t("Quiet space"), openQuietSpace));
     heading.focus();
     dialog.scrollTop = 0;
   }

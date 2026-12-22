@@ -57,7 +57,13 @@ jobs:
           node-version: '22'
       - run: npm install --no-save --package-lock=false prettier@3.10.3 eslint@10.17.0 @eslint/js@10.0.1 espree@11.2.0 globals@17.15.1 typescript@5.9.3 @types/node@22
       - name: Layout
+        id: layout
         run: npx prettier --check --log-level warn "src/*.js" "scripts/*.js" "*.js"
+      - name: Formatting diff for review
+        if: failure() && steps.layout.outcome == 'failure'
+        run: |
+          npx prettier --write --log-level warn "src/*.js" "scripts/*.js" "*.js"
+          git diff -- src scripts "*.js"
       - name: Likely mistakes
         run: npx eslint src scripts eslint.config.js
       - name: Types
