@@ -15,4 +15,10 @@ test("pages carry their own preview, run no script, and escape text",()=>{
   for(const {path:file,html} of P.pages(root)){ assert.match(file,/^go\/[a-z-]+\.html$/); for(const part of ['property="og:title"','property="og:image"','og:image:alt"',"<h1>",'<main id="main"','lang="en"']) assert.ok(html.includes(part),file+" "+part); assert.doesNotMatch(html,/<script|\son\w+=/); assert.equal((html.match(/class="start-visit"/g)||[]).length,1); for(const [,pic] of html.matchAll(/src="\.\.\/(screenshots\/[^"]+)"/g)) assert.ok(fs.existsSync(path.join(root,pic)),pic); }
   assert.match(P.page({id:"x",title:'<b>"&',open:"page:home",shot:"home",alt:"a",text:["<i>","b"]},[]),/&lt;b&gt;&quot;&amp;/);
 });
-test("the About page lists every feature page",()=>{ const html=read("about.html"); for(const f of list) assert.ok(html.includes('<a href="go/'+f.id+'.html">'+f.title+"</a>"),f.id); });
+test("the About page shows every feature page with its own picture",()=>{
+  const html=read("about.html");
+  for(const f of list){
+    const card=html.match(new RegExp('<li><a href="go/'+f.id+'\\.html">(.*?)</a></li>'))?.[1]||"";
+    assert.ok(card.includes('src="screenshots/'+f.shot+'.jpg"')&&card.includes("<span>"+f.title+"</span>"),f.id);
+  }
+});

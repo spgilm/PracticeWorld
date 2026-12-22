@@ -14,5 +14,5 @@ jobs:
           node-version: '22'
       - run: node scripts/smoke.js
       - run: npm install --no-save --package-lock=false @playwright/test@1.51.1
-      - run: npx playwright install --with-deps chromium
+      - run: bash scripts/install-browsers.sh chromium
       - run: node scripts/live-check.js

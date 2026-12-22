@@ -60,7 +60,7 @@ function renderDowntown() {
   scene.append(downtownArt());
   const entrances = el("div", undefined, "downtown-entrances");
   for (const b of downtown.buildings) {
-    const approach = button("Approach " + b.label, () => act("approach", { id: b.id }));
+    const approach = button("Walk to " + b.label, () => act("approach", { id: b.id }));
     approach.dataset.scan = "true";
     approach.setAttribute("aria-pressed", String(downtown.near(townWalk, b.id)));
     entrances.append(approach);

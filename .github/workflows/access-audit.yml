@@ -19,7 +19,7 @@ jobs:
         with:
           node-version: '22'
       - run: npm install --no-save --package-lock=false @playwright/test@1.51.1 @axe-core/playwright@4.10.2
-      - run: npx playwright install --with-deps chromium
+      - run: bash scripts/install-browsers.sh chromium
       - name: Audit
         env:
           PARTS: ${{ inputs.parts }}

@@ -16,6 +16,8 @@ This checkpoint covers the transfer from Claude through the Phase 8 Codex passes
 - **VoiceOver works (192)** on `macos-15-intel`. The Apple silicon runners gave up after 15 minutes in line.
 - **Stories have two sides on a laptop.** `storySpread(page, heading)` in `src/ui-utils.js` returns a side for the picture and one for the words. Use it for any screen that shows a scene and asks a question. Phones stack the two.
 - **More screens in the sweep.** `DEEP` in `browser-tests/routes.js` opens screens that have no door of their own, by pressing buttons in order.
+- **Browser downloads can't hang a job.** Workflows install through `scripts/install-browsers.sh`, which gives up after four minutes and tries again. One hung download had cost a job its whole 40 minutes.
+- **The About page shows its twelve features as picture cards** instead of a list of links.
 - **State rules:** North Dakota, New Mexico and Delaware are settled from official pages. Ten states still have an open note.
 
 ## Update · December 22, 2026 midday (Claude): rounds 9 and 10

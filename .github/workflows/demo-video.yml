@@ -21,7 +21,7 @@ jobs:
         with:
           node-version: '22'
       - run: npm install --no-save --package-lock=false @playwright/test@1.51.1
-      - run: npx playwright install --with-deps chromium
+      - run: bash scripts/install-browsers.sh chromium
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
       - name: Film
         env:

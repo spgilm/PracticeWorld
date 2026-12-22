@@ -20,7 +20,7 @@ jobs:
       - run: bash research/build-flite.sh
       - run: node research/flite-smoke.mjs
       - run: npm install --no-save --package-lock=false @playwright/test@1.51.1
-      - run: npx playwright install --with-deps chromium webkit
+      - run: bash scripts/install-browsers.sh chromium webkit
       - run: |
           python3 -m http.server 8001 --bind 127.0.0.1 &
           trap 'kill $!' EXIT

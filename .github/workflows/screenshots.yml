@@ -33,7 +33,7 @@ jobs:
         with:
           node-version: '22'
       - run: npm install --no-save --package-lock=false @playwright/test@1.51.1
-      - run: npx playwright install --with-deps chromium
+      - run: bash scripts/install-browsers.sh chromium
       - name: Compare (or save) the screens
         env:
           UPDATE: ${{ inputs.update }}

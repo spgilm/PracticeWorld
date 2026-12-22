@@ -77,7 +77,7 @@ jobs:
         with:
           node-version: '22'
       - run: npm install --no-save --package-lock=false @playwright/test@1.51.1 @axe-core/playwright@4.10.2
-      - run: npx playwright install --with-deps chromium
+      - run: bash scripts/install-browsers.sh chromium
       - run: |
           node scripts/build.js
           python3 -m http.server 8000 --directory dist &
@@ -95,7 +95,7 @@ jobs:
         with:
           node-version: '22'
       - run: npm install --no-save --package-lock=false @playwright/test@1.51.1 @axe-core/playwright@4.10.2
-      - run: npx playwright install --with-deps chromium
+      - run: bash scripts/install-browsers.sh chromium
       - run: |
           node scripts/build.js
           python3 -m http.server 8000 --directory dist &
@@ -113,7 +113,7 @@ jobs:
         with:
           node-version: '22'
       - run: npm install --no-save --package-lock=false @playwright/test@1.51.1 @axe-core/playwright@4.10.2
-      - run: npx playwright install --with-deps webkit
+      - run: bash scripts/install-browsers.sh webkit
       - run: |
           node scripts/build.js
           python3 -m http.server 8000 --directory dist &

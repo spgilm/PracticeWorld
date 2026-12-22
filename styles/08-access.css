@@ -53,6 +53,8 @@ body.large nav[aria-label="Practice modes"] button{overflow-wrap:normal;word-bre
 @media(max-width:379px){
  main nav[aria-label="Practice modes"] :is(#shared-aac-toggle,[aria-controls="play-preferences"]){grid-column:1/-1}
  body dialog.pw-workspace .page-choices:not(#a#b){grid-template-columns:repeat(2,minmax(0,1fr))}
+ /* Two choices stack when a long word such as "Documentation" would not fit beside the other one. */
+ body dialog.pw-workspace .page-choices:not(#a#b):has(>:nth-child(2):last-child){grid-template-columns:repeat(auto-fit,minmax(min(100%,8.8rem),1fr))}
  body #screen .avatar-studio .avatar-editor-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
  .phone-buttons{flex-wrap:wrap}
  .phone-buttons button{flex:1 1 7rem;padding-inline:.6rem;text-align:center;justify-content:center}
