@@ -52,7 +52,7 @@ function guideCard() {
     tip.textContent = (current?.isNew ? "What's new: " : "") + (current?.text || "");
   };
   show();
-  const read = button("Read aloud", () => practiceAudio.readText(tip.textContent));
+  const read = authoredLineButton("Read aloud", () => tip.textContent);
   const next = button("Next tip", () => {
     const v = guideState.load();
     v.seen = townGuide.markSeen(v.seen, current.id, role);

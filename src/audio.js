@@ -277,7 +277,7 @@
       globalThis.characterSpeechState?.(null);
     },
     fallback(text, settings) {
-      if (dialogueBank.lookup(clean(text), settings)) playDialogueRecording(clean(text), settings);
+      if (!settings.skipRecordingFallback && dialogueBank.lookup(clean(text), settings)) playDialogueRecording(clean(text), settings);
     }
   });
   // Authored narration always permits the device system voice; private text remains local-only.
@@ -298,7 +298,10 @@
       globalThis.characterSpeechState?.(null);
       notify("");
     },
-    error: notify
+    error(message, text, settings) {
+      notify(message);
+      if (settings?.authored === true && text) ctl.speak(text, { ...settings, systemDefault: true, skipRecordingFallback: true });
+    }
   });
   const preferRecordings = document.getElementById("audio-recordings");
   /** Whether the platform currently reports an eligible local English speech voice. */
@@ -609,6 +612,7 @@
   document.getElementById("audio-stop").addEventListener("click", () => {
     bank.stop();
     recorded.stop();
+    globalThis.storyVoice?.stop();
     ctl.stop();
     globalThis.skillSound?.stop();
     globalThis.soundFx?.stopAmbient();

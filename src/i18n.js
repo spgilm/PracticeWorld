@@ -86,13 +86,18 @@ const practiceLanguage = (() => {
     }
     return null;
   }
+  /** The platform may still speak without enumerating local voices (notably Android Chrome). */
+  function systemVoiceAvailable() {
+    return !!globalThis.speechSynthesis && !!globalThis.SpeechSynthesisUtterance;
+  }
   /** Read authored English strings, translating each for the selected voice. */
   function read(parts) {
     const route = voiceRoute();
-    if (!route) return false;
+    if (!route && !systemVoiceAvailable()) return false;
+    const language = route || lang;
     const list = (Array.isArray(parts) ? parts : [parts]).filter(Boolean);
-    const text = list.map(p => t(p, undefined, route)).join(" ");
-    return globalThis.practiceAudio.readText(text, { lang: route === "en" ? "en-US" : info()[2] });
+    const text = list.map(p => t(p, undefined, language)).join(" ");
+    return globalThis.practiceAudio.readAuthored(text, { lang: language === "en" ? "en-US" : info()[2], systemDefault: !route });
   }
   /** True when the translation files are loaded (always true for English). */
   // A state can register its own rows before any core language files arrive.
@@ -111,6 +116,7 @@ const practiceLanguage = (() => {
     ready,
     prepare,
     voiceRoute,
+    systemVoiceAvailable,
     current: () => lang,
     set,
     t,

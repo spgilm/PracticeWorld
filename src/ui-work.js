@@ -548,7 +548,7 @@ function openBenefits() {
     box.append(
       el("h3", e.title),
       list,
-      button("Read aloud", () => practiceAudio.readText(e.facts.map(f => f.text).join(" ")))
+      authoredLineButton("Read aloud", () => e.facts.map(f => f.text).join(" "))
     );
     dialog.append(box);
   }

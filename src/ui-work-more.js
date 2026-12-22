@@ -235,7 +235,7 @@ function openPayBasics(part = "papers") {
       h,
       el("p", p.why),
       dl,
-      button("Read aloud", () => practiceAudio.readText(p.why + " " + p.boxes.map(b => b[0] + ". " + b[2]).join(" "))),
+      authoredLineButton("Read aloud", () => p.why + " " + p.boxes.map(b => b[0] + ". " + b[2]).join(" ")),
       ...(p.source ? [S.link(P.sources[p.source])] : []),
       button("All papers", papers)
     );
@@ -424,7 +424,7 @@ function openJobSite(id) {
       needs,
       el("p", "You don’t have to do every part alone. You can ask for a change that helps you do the job.", "vs-note"),
       button("Apply for this job", () => apply(x), "vs-primary"),
-      button("Read aloud", () => practiceAudio.readText(x.about + " " + x.needs.join(". "))),
+      authoredLineButton("Read aloud", () => x.about + " " + x.needs.join(". ")),
       button("Back to the list", () => list(true))
     );
     h.focus();
@@ -622,7 +622,7 @@ function openJobShadow(id) {
       ...(names[k.kind] ? [el("p", names[k.kind], "shadow-kind is-" + k.kind)] : []),
       el("p", k.text, "lesson-prompt"),
       nav,
-      button("Read aloud", () => practiceAudio.readText(k.text))
+      authoredLineButton("Read aloud", () => k.text)
     );
     h.focus();
   }

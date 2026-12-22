@@ -41,8 +41,8 @@
      if(src.startsWith("lazy:")){
        stop();const waiting=generation;
        events.loading?.();
-       ready(text,settings).then(found=>{ if(waiting!==generation)return; if(found)play(text,settings,rate);else events.error?.("Recorded dialogue is unavailable."); })
-         .catch(()=>{ if(waiting===generation)events.error?.("Recorded dialogue could not load. Check your connection and try again."); });
+       ready(text,settings).then(found=>{ if(waiting!==generation)return; if(found)play(text,settings,rate);else events.error?.("Recorded dialogue is unavailable.",text,settings); })
+         .catch(()=>{ if(waiting===generation)events.error?.("Recorded dialogue could not load. Check your connection and try again.",text,settings); });
        return true;
      }
      stop();const owner=generation;
@@ -50,7 +50,7 @@
      function owns(){return owner===generation&&active===media;}
      function failed(){
        if(!owns())return;
-       stop();events.error?.("Recorded dialogue could not play. Tap the character again or check your audio output.");
+       stop();events.error?.("Recorded dialogue could not play. Tap the character again or check your audio output.",text,settings);
      }
      try{
        media=factory(src);active=media;

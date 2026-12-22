@@ -95,7 +95,7 @@ function openInterviewStudio() {
     const main = button(words(), () => (how === "none" ? listen() : start()), "vs-primary");
     const clips = el("section", undefined, "interview-clips");
     function listen() {
-      practiceAudio.readText(question.q);
+      practiceAudio.readAuthored(question.q);
       note.textContent = "Say your answer out loud. Nobody is recording. " + question.tip;
     }
     async function start() {
@@ -283,7 +283,7 @@ function openInterviewStudio() {
       label,
       ways,
       main,
-      button("Read the question aloud", () => practiceAudio.readText(question.q)),
+      authoredLineButton("Read the question aloud", () => question.q),
       note,
       clips
     );
@@ -336,7 +336,7 @@ function openInterviewStudio() {
       heading,
       wrap,
       button("Check my answer", () => showNotes(feedback, question.id, area.value), "vs-primary"),
-      button("Read the question aloud", () => practiceAudio.readText(question.q)),
+      authoredLineButton("Read the question aloud", () => question.q),
       feedback
     );
     words.append(box);
@@ -363,7 +363,7 @@ function openInterviewStudio() {
           },
           "vs-primary"
         ),
-        button("Read the question aloud", () => practiceAudio.readText(question.q))
+        authoredLineButton("Read the question aloud", () => question.q)
       );
       heading.focus();
     }

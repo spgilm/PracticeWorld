@@ -146,6 +146,7 @@ function openSkillsPractice(storyId) {
 
   function play(story) {
     storyPlayer(page, story, {
+      authored: true,
       photo: true,
       back: { label: "Back to scenarios", fn: () => list(story) },
       onEnd: (state, nav, where) => {

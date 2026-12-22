@@ -61,12 +61,13 @@
 /**
  * Create an explicit authored narration button, independent of private draft speech.
  * @param {string} label Visible native control label.
- * @param {string} value Fixed authored line to read.
+ * @param {string|(()=>string)} value Authored line or getter; never a private draft.
  * @returns {HTMLButtonElement} Button marked for explicit audio routing.
  */
 function authoredLineButton(label, value) {
-  const control = button(label, () => practiceAudio.readAuthored(value));
+  const control = button(label, () => practiceAudio.readAuthored(typeof value === "function" ? value() : value));
   control.dataset.explicitAudio = "true";
+  control.dataset.authoredAudio = "true";
   return control;
 }
 

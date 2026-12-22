@@ -50,7 +50,7 @@ function chatPlayer(box, script, opts = {}) {
         )
       )
     );
-    if (opts.readAloud) practiceAudio.readText(node.text);
+    if (opts.readAloud) practiceAudio.readAuthored(node.text);
   }
   show();
   return { restart: () => chatPlayer(box, script, opts) };
@@ -151,7 +151,7 @@ function openPhoneCalls(id) {
     screen.replaceChildren(el("p", "Voicemail", "phone-ringing"), el("p", "“" + c.voicemail + "”", "phone-voicemail"));
     const row = el("div", undefined, "phone-buttons");
     row.append(
-      button("Play it aloud", () => practiceAudio.readText(c.voicemail)),
+      authoredLineButton("Play it aloud", () => c.voicemail),
       button("Call back", () => talk(c, screen), "phone-answer")
     );
     screen.append(row);

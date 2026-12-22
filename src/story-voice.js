@@ -42,11 +42,13 @@ if (typeof window !== "undefined")
     const on = practiceSettings.choice("practiceworld.story-voice.v1", "recorded", ["recorded", "device"]);
     let media = null,
       run = 0,
-      frame = 0;
+      frame = 0,
+      cancelLine = null;
     const files = new Map();
     function stop() {
       run++;
       cancelAnimationFrame(frame);
+      cancelLine?.();
       if (media) {
         media.pause();
         media = null;
@@ -76,28 +78,52 @@ if (typeof window !== "undefined")
         const sound = media;
         sound.preservesPitch = true;
         sound.playbackRate = Math.max(0.6, Math.min(1.4, Number(document.getElementById("audio-rate")?.value) || 1));
-        let last = -1;
+        let last = -1,
+          settled = false,
+          requested = false;
+        const timer = setTimeout(() => finish(new Error("audio start timed out")), 8000);
+        function finish(error) {
+          if (settled) return;
+          settled = true;
+          clearTimeout(timer);
+          cancelAnimationFrame(frame);
+          sound.onloadedmetadata = sound.onseeked = sound.onerror = null;
+          sound.pause();
+          if (cancelLine === cancel) cancelLine = null;
+          if (media === sound) media = null;
+          if (error) reject(error);
+          else resolve();
+        }
+        function cancel() {
+          finish();
+        }
+        cancelLine = cancel;
         const tick = () => {
-          if (mine !== run) return resolve();
+          if (mine !== run) return finish();
           const part = (sound.currentTime - at.start) / at.length,
             index = storyVoiceKit.wordAt(text, Math.max(0, Math.min(0.999, part)));
           if (index !== last && !sound.paused) {
             last = index;
             tell("practice-speech-word", { text, index });
           }
-          if (part >= 1 || sound.ended) {
-            sound.pause();
-            return resolve();
-          }
+          if (part >= 1 || sound.ended) return finish();
           frame = requestAnimationFrame(tick);
         };
-        sound.onerror = () => reject(new Error("audio"));
-        sound.onloadedmetadata = () => {
-          sound.currentTime = at.start;
+        const start = () => {
+          if (requested || settled || mine !== run) return;
+          requested = true;
+          sound.play().then(() => {
+            if (settled) return;
+            clearTimeout(timer);
+            tick();
+          }, finish);
         };
-        sound.onseeked = () => {
-          sound.onseeked = null;
-          sound.play().then(tick, reject);
+        sound.onerror = () => finish(new Error("audio"));
+        sound.onseeked = start;
+        sound.onloadedmetadata = () => {
+          // The first slice can start at zero, when seeking emits no event.
+          if (Math.abs(sound.currentTime - at.start) < 0.02) start();
+          else sound.currentTime = at.start;
         };
       });
     }
@@ -112,9 +138,11 @@ if (typeof window !== "undefined")
       const mine = run;
       try {
         await practiceLoader.loadGroup("storyVoice");
+        if (mine !== run) return true;
         const found = texts.map(t => storyVoiceKit.find(globalThis.storyVoiceIndex[id], t));
         if (found.some(f => !f)) return false;
         const url = await source(id);
+        if (mine !== run) return true;
         for (let i = 0; i < texts.length && mine === run; i++) await play(url, found[i], texts[i], mine);
         if (mine === run) {
           media = null;

@@ -222,6 +222,7 @@ This device could not save the date.|Este dispositivo no pudo guardar la fecha.|
 Skip animation|Saltar animación|Pular animação|Sote animasyon an
 Staff glossary|Glosario del personal|Glossário da equipe|Glosè anplwaye
 Search terms|Buscar términos|Pesquisar termos|Chèche tèm
+No local voice is available. The device may read authored training text using its system voice.|No hay una voz local disponible. El dispositivo puede leer el texto de formación con su voz del sistema.|Nenhuma voz local está disponível. O dispositivo pode ler o texto de treinamento usando a voz do sistema.|Pa gen vwa lokal ki disponib. Aparèy la ka li tèks fòmasyon an ak vwa sistèm li.
 No matching voice or English voice is available on this device.|No hay voz del idioma elegido ni en inglés en este dispositivo.|Não há voz no idioma escolhido nem em inglês neste dispositivo.|Pa gen vwa nan lang sa a ni ann anglè sou aparèy la.
 Voice on this device · {language}|Voz del dispositivo · {language}|Voz neste dispositivo · {language}|Vwa sou aparèy sa a · {language}
 No {language} voice on this device. Reading in English.|No hay voz para {language} en este dispositivo. Se leerá en inglés.|Sem voz para {language} neste dispositivo. A leitura será em inglês.|Pa gen vwa pou {language} sou aparèy sa a. Lekti ap fèt ann anglè.

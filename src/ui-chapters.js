@@ -75,6 +75,7 @@ function openChapters(arcId, chapterIndex) {
     const chapter = arc.chapters[index],
       before = { ...chapterProgress.load()[arc.id]?.flags, ...cardsMade() };
     storyPlayer(page, chapter, {
+      authored: true,
       recall: (node, path) => (path.length === 1 ? storyChapters.recall(node, before) : null),
       back: { label: "Back to chapters", fn: () => list(arc.id) },
       onEnd: (state, nav) => {
@@ -112,6 +113,7 @@ function openTownEvent(eventId) {
           s.title,
           () =>
             storyPlayer(page, s, {
+              authored: true,
               back: { label: "Back to " + event.title, fn: home },
               onEnd: () => globalThis.practiceEvents?.emit("story-ended", { id: s.id, group: "town" })
             }),
@@ -148,6 +150,7 @@ function openVetVisit() {
   const page = el("div");
   dialog.append(page);
   storyPlayer(page, petCare.vetVisit, {
+    authored: true,
     onEnd: () => globalThis.practiceEvents?.emit("story-ended", { id: petCare.vetVisit.id, group: "town" })
   });
 }

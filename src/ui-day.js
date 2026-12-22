@@ -579,8 +579,16 @@ const dayWorkspace = (() => {
     });
     all.setAttribute("aria-pressed", String(stepping.all));
     const tools = el("div", undefined, "vs-actions vs-step-tools");
+    const authored = kit.find(row.id)?.steps[at.index]?.label === at.step.label;
+    const read = button("Read aloud", () =>
+      readWithHighlight(stage.querySelector(".vs-step-label"), at.step.label, () =>
+        authored ? practiceAudio.readAuthored(at.step.label) : practiceAudio.readText(at.step.label)
+      )
+    );
+    read.dataset.explicitAudio = "true";
+    if (authored) read.dataset.authoredAudio = "true";
     tools.append(
-      button("Read aloud", () => readWithHighlight(stage.querySelector(".vs-step-label"), at.step.label)),
+      read,
       all,
       button("Print these steps", () => printSteps(row)),
       button("Stop for now", openMyDay)

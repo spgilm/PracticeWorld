@@ -60,7 +60,7 @@ function openWordGames() {
           button(o, e => {
             if (o === r.word) {
               say.textContent = "Yes! " + o + ".";
-              practiceAudio.readText?.(o);
+              practiceAudio.readAuthored?.(o);
               for (const b of list.children) b.disabled = true;
               const n = button(i < rounds.length - 1 ? "Next" : "Finish", () => ask(i + 1), "vs-primary");
               say.after(n);
@@ -77,7 +77,7 @@ function openWordGames() {
         p,
         list,
         say,
-        button("Read the words to me", () => practiceAudio.readText(r.options.join(". ")))
+        authoredLineButton("Read the words to me", () => r.options.join(". "))
       );
       if (i) h.focus();
     })(0);
@@ -240,7 +240,7 @@ function openWordGames() {
         say.textContent = "Letter " + (W.cellsOf(at).indexOf(k) + 1) + " of " + name(at) + " is " + c.cells[k].toUpperCase() + ".";
         check();
       }),
-      button("Say this word", () => practiceAudio.readText(at.word))
+      authoredLineButton("Say this word", () => at.word)
     );
     page.replaceChildren(setRow(), h, el("p", "Each picture is a clue. Tap one to go to its boxes."), clues, table, tools, say);
     paint();

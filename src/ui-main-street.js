@@ -68,6 +68,7 @@ function openTownPlace(id) {
           s.title,
           () =>
             storyPlayer(page, s, {
+              authored: true,
               back: { label: "Back to " + place.title, fn: home },
               onEnd: () => globalThis.practiceEvents?.emit("story-ended", { id: s.id, group: s.group })
             }),

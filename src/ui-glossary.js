@@ -6,7 +6,9 @@ function staffVoiceNotice() {
     const route = practiceLanguage.voiceRoute();
     const label = practiceLanguage.LANGS.find(row => row[0] === practiceLanguage.current())[1];
     note.textContent = !route
-      ? staffT("No matching voice or English voice is available on this device.")
+      ? practiceLanguage.systemVoiceAvailable()
+        ? staffT("No local voice is available. The device may read authored training text using its system voice.")
+        : staffT("No matching voice or English voice is available on this device.")
       : route === practiceLanguage.current()
         ? staffT("Voice on this device · {language}", { language: label })
         : staffT("No {language} voice on this device. Reading in English.", { language: label });

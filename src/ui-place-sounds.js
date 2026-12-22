@@ -64,7 +64,7 @@ function openPlaceSounds(first) {
       box = el("div", undefined, "lesson-choices"),
       note = el("p");
     note.setAttribute("role", "status");
-    const hear = button("Hear " + who, () => practiceAudio.readText(line)),
+    const hear = authoredLineButton("Hear " + who, () => line),
       read = button("Read it instead", () => {
         say.textContent = who + ": “" + line + "”";
       });
@@ -89,7 +89,7 @@ function openPlaceSounds(first) {
         () => {
           if (level > 0) shift(-1);
           note.textContent = "You: “" + P.say[1] + "” " + who + " comes closer and says it again.";
-          practiceAudio.readText(line);
+          practiceAudio.readAuthored(line);
         },
         "lesson-entry"
       )

@@ -38,7 +38,7 @@ function openVoting() {
       el("p", s.pic, "fix-pic"),
       el("p", s.text, "fix-text"),
       el("p", s.tip, "place-tip"),
-      button("Read aloud", () => practiceAudio.readText(s.text + " " + s.tip)),
+      authoredLineButton("Read aloud", () => s.text + " " + s.tip),
       nav
     );
     h.focus();
@@ -74,7 +74,7 @@ function openVoting() {
     const next = button(label(), () => (last ? review() : ballot(at + 1)), "vs-primary");
     nav.append(next);
     tools.append(
-      button("Read aloud", () => practiceAudio.readText(q.ask + " " + q.answers.map(a => a[1]).join(". "))),
+      authoredLineButton("Read aloud", () => q.ask + " " + q.answers.map(a => a[1]).join(". ")),
       button(big ? "Smaller words" : "Bigger words", () => {
         big = !big;
         ballot(at);
@@ -396,7 +396,7 @@ function openHomeChoice() {
       el("p", "Bring this list when you visit."),
       ul,
       button("Print the list", () => printSheet("Questions about a home", [ul.cloneNode(true)])),
-      button("Read aloud", () => practiceAudio.readText(H.questions.join(" "))),
+      authoredLineButton("Read aloud", () => H.questions.join(" ")),
       button("Back to the homes", () => homes())
     );
     h.focus();

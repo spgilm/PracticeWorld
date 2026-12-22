@@ -54,7 +54,7 @@ function openTour() {
         : button("Finish", finish, "primary")
     );
     actions.append(
-      button("Read aloud", () => practiceAudio.readText(step.title + ". " + step.text)),
+      authoredLineButton("Read aloud", () => step.title + ". " + step.text),
       button("Skip tour", finish)
     );
     box.replaceChildren(count, title, el("p", step.text), actions);

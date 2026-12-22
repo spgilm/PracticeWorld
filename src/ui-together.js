@@ -332,7 +332,7 @@ function openTogether(which) {
         i++;
         show();
       }),
-      button("Read aloud", () => practiceAudio.readText(text.textContent))
+      authoredLineButton("Read aloud", () => text.textContent)
     );
     show();
     if (robot)

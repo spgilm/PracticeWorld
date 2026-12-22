@@ -62,7 +62,7 @@ function openFeelingsPractice() {
       choices,
       feedback,
       next,
-      button("Read aloud", () => practiceAudio.readText(item.context + " How does " + item.name + " feel?"))
+      authoredLineButton("Read aloud", () => item.context + " How does " + item.name + " feel?")
     );
     heading.focus();
   }

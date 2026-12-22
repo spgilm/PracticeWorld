@@ -142,7 +142,7 @@ function openMovement() {
       h,
       stage,
       el("p", say, "move-say"),
-      button("Read aloud", () => practiceAudio.readText(say)),
+      authoredLineButton("Read aloud", () => say),
       nav,
       ...(moves.length > 1 ? [el("p", "Move " + (at + 1) + " of " + moves.length, "vs-note")] : [])
     );

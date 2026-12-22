@@ -63,7 +63,7 @@ function practiceScene(story, state, choose) {
         words.setAttribute("aria-live", "polite");
         draft.replaceChildren(
           words,
-          button("Hear this option", () => practiceAudio.readText(line)),
+          authoredLineButton("Hear this option", () => line),
           button("Use this option", () => (typeof target === "number" ? choose(target) : confirm(target, line)), "primary")
         );
       });
@@ -135,7 +135,7 @@ function practiceScene(story, state, choose) {
   toggle(prop, icon, () => {
     sheet.append(el("h4", updated ? "Updated · " + prop : first ? prop : "Original information · " + prop));
     for (const line of info.split("|")) sheet.append(el("div", line, "prop-line"));
-    sheet.append(button("Read information", () => practiceAudio.readText(info.replaceAll("|", ". "))));
+    sheet.append(authoredLineButton("Read information", () => info.replaceAll("|", ". ")));
     if (currentCounter) counter(currentCounter);
     else if (first && practiceTools.choices[id]) {
       const [title, ...lines] = practiceTools.choices[id];

@@ -131,7 +131,7 @@ function openCookAlong(id) {
     nav.append(
       back,
       skip,
-      button("Read aloud", () => practiceAudio.readText(what.textContent.replace("🛡️ ", ""))),
+      authoredLineButton("Read aloud", () => what.textContent.replace("🛡️ ", "")),
       button("Pick another recipe", () => {
         clearInterval(timer);
         list(true);

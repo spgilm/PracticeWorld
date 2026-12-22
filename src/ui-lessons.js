@@ -65,7 +65,7 @@ function openLessons(audience, practice = false) {
   function readingControls(text) {
     const audio = el("div", undefined, "day-actions");
     audio.append(
-      button("Read aloud", () => practiceAudio.readText(text())),
+      authoredLineButton("Read aloud", () => text()),
       button("Stop reading", stopSpeech)
     );
     return audio;
@@ -127,7 +127,7 @@ function openLessons(audience, practice = false) {
 
   function practiceHelp(story) {
     const tips = el("details");
-    const model = button("Hear example", () => practiceAudio.readText(story.phrase));
+    const model = authoredLineButton("Hear example", () => story.phrase);
     tips.append(
       el("summary", "Show a hint and example"),
       el("p", story.hint),

@@ -120,7 +120,7 @@ function openStreet(at) {
         button("Say hi to " + name, () => {
           const [a, b] = townPeople.greeting(name, { phase: now.phase, weather: now.weather.id, event: now.event }, day);
           say.textContent = name + " says, “" + a + " " + b + "”";
-          practiceAudio.readText(a + " " + b);
+          practiceAudio.readAuthored(a + " " + b);
         }),
         say
       );
@@ -484,7 +484,7 @@ function openMapApp(from = "home", to) {
         h,
         line(M.way(begin, goal), here),
         el("p", s.text, "fix-text"),
-        button("Read aloud", () => practiceAudio.readText(s.text)),
+        authoredLineButton("Read aloud", () => s.text),
         nav,
         all,
         share()

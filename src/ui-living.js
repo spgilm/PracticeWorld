@@ -43,7 +43,7 @@ function openRecipes(id) {
     );
     const tools = el("div", undefined, "day-actions");
     tools.append(
-      button("Read aloud", () => practiceAudio.readText(step.text)),
+      authoredLineButton("Read aloud", () => step.text),
       button("Add to My day", () => {
         dayWorkspace.addCustom(
           r.title,

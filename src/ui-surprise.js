@@ -32,7 +32,7 @@ function openSurprise() {
             answer.textContent = item.answer;
             const p = card.querySelector(".surprise-picture");
             if (p) p.hidden = false;
-            practiceAudio.readText(item.answer);
+            practiceAudio.readAuthored(item.answer);
           },
           "vs-primary"
         )
@@ -90,7 +90,7 @@ function openSurprise() {
       el("p", at ? dayName(date) : "Today, " + dayName(date), "vs-note"),
       h,
       card,
-      button("Read aloud", () => practiceAudio.readText(item.ask)),
+      authoredLineButton("Read aloud", () => item.ask),
       old,
       el("p", "There’s a new one each day. If you miss a day, it’s still here for a week.", "vs-note")
     );

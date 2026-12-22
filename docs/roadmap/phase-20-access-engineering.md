@@ -154,3 +154,6 @@ Back to the [roadmap](../ROADMAP.md). Shared conventions are at the top of [phas
 - **Tests:** The full set, plus the smoke check on the live site.
 - **Size:** M
 - **Needs:** all phases that were built
+
+
+**Mobile narration follow-up (December 22, 2026):** Explicit authored read-aloud controls now use the shared system-voice fallback when Android Chrome reports no local voices. Custom stories, AAC and private drafts stay local-only. Recorded-story cancellation and zero-offset playback, bounded recording fallback, and a new phone route/tab regression are covered by this change; live-device audibility remains to be confirmed.

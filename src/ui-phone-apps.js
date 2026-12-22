@@ -17,7 +17,7 @@ const phoneApps = (() => {
     if (detail) b.append(el("span", detail));
     return b;
   };
-  const readButton = text => button("Read aloud", () => practiceAudio.readText(text));
+  const readButton = text => authoredLineButton("Read aloud", () => text);
   /** Practice that opens in its own window, on top of the phone. */
   const opens = (title, note, label, fn) => phone => phone.go(title, s => s.append(el("p", note), button(label, fn, "vs-primary")));
 

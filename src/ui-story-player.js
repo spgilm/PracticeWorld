@@ -36,7 +36,7 @@ const storyEndings = {
 /**
  * @param {HTMLElement} page Where to draw. Its contents are replaced at each step.
  * @param {object} story A story for engine.js with `title`, `setting`, `cast` and an optional `card`.
- * @param {{recall?:Function,onEnd?:Function,back?:{label:string,fn:Function},voice?:boolean,photo?:boolean}} [opts]
+ * @param {{recall?:Function,onEnd?:Function,back?:{label:string,fn:Function},voice?:boolean,photo?:boolean,authored?:boolean}} [opts]
  */
 function storyPlayer(page, story, opts = {}) {
   const E = practiceEngine,
@@ -105,15 +105,18 @@ function storyPlayer(page, story, opts = {}) {
   }
   function audioRow(words, recorded, shown) {
     const row = el("div", undefined, "day-actions");
-    row.append(
-      button("Read aloud", () =>
-        readWithHighlight(page.querySelector(".lesson-prompt,.lesson-outcome"), shown, async () => {
-          // The recorded voice when this story has one, otherwise the device's voice.
-          if (!(await storyVoice.read(story.id, recorded))) practiceAudio.readText(words.filter(Boolean).join(" "));
-        })
-      ),
-      button("Stop reading", stopSpeech)
+    const read = button("Read aloud", () =>
+      readWithHighlight(page.querySelector(".lesson-prompt,.lesson-outcome"), shown, async () => {
+        const text = words.filter(Boolean).join(" ");
+        // Only curated stories may use the recorded or system voice routes. Custom stories stay private.
+        if (opts.authored === true) {
+          if (!(await storyVoice.read(story.id, recorded))) practiceAudio.readAuthored(text);
+        } else practiceAudio.readText(text);
+      })
     );
+    read.dataset.explicitAudio = "true";
+    if (opts.authored === true) read.dataset.authoredAudio = "true";
+    row.append(read, button("Stop reading", stopSpeech));
     return row;
   }
   function choicesFor(view, state, level, pick) {
