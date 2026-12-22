@@ -81,6 +81,10 @@ Checked December 22, 2026. Check again before any service change.
 ### [Phase 20: Access, engineering and version 2](roadmap/phase-20-access-engineering.md)
 191. Typing with switches · 192. Tests with real screen readers · 193. Easier to understand · 194. A much lighter first load · 195. Code that's easy to read · 196. Styles in layers · 197. Safer by default · 198. Photos on a second device · 199. Checks that pass the first time · 200. Version 2
 
+## Built so far
+
+101–106, 111–114, 119, 120, 125, 181, 194 and 199. The [handoff](PHASE_8_HANDOFF.md) says how they work.
+
 ## Build order
 
 The numbers group items by subject. Build in this order instead, because some items make room for others.

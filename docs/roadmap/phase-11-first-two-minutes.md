@@ -16,6 +16,8 @@ Shared conventions for phases 11–20. They extend the ones at the top of [phase
 
 ## 101. A guided visit for employers
 
+**Built December 22, 2026.** The guided visit does not switch on demo mode; it opens each stop as it really is.
+
 - **See:** "Show me around" on the front door. Six stops, about two minutes:
   1. The Home picture and a story
   2. The talk board
@@ -39,6 +41,8 @@ Shared conventions for phases 11–20. They extend the ones at the top of [phase
 
 ## 102. One search for everything
 
+**Built December 22, 2026.**
+
 - **See:** A search box on Home, also opened with "/". It finds stories, places, routines, recipes, games, jobs, courses and settings. Results show a picture and a short label, grouped, five at a time.
 - **How:**
   - `search-index.js` builds its list from the data that already exists, so new content is included without extra work.
@@ -56,6 +60,8 @@ Shared conventions for phases 11–20. They extend the ones at the top of [phase
 
 ## 103. One talk board
 
+**Built December 22, 2026.**
+
 - **See:** One board instead of two. Today "Talk board" and "Communication tools" overlap. The new one has the sentence bar on top, picture words with the color key, and pages for phrases, feelings, senses and my own words.
 - **How:**
   - `aac-boards.js` becomes the only word list and takes in the groups from `ui-aac.js`.
@@ -71,6 +77,8 @@ Shared conventions for phases 11–20. They extend the ones at the top of [phase
 - **Watch:** People rely on word positions. Core words keep the places they have now.
 
 ## 104. A calmer Home
+
+**Built December 22, 2026.** The old picture board and the talk board are now one.
 
 - **See:** The Home picture, Now and Next, "Keep going" with the last three things opened, and one suggestion. The rest sits behind the existing tabs and search. On phones the header is one row.
 - **How:**
@@ -88,6 +96,8 @@ Shared conventions for phases 11–20. They extend the ones at the top of [phase
 
 ## 105. Smooth moves between places
 
+**Built December 22, 2026.**
+
 - **See:** Opening a place feels like going there: the tile grows into the scene and shrinks back on the way home. Doors open, and the bus rolls in for trips.
 - **How:** `transitions.js` wraps screen changes in the browser's View Transitions feature. Without support, or with reduced motion or Quiet space, the change is instant.
 - **Files:**
@@ -99,6 +109,8 @@ Shared conventions for phases 11–20. They extend the ones at the top of [phase
 - **Needs:** none
 
 ## 106. A new look for the Staff academy
+
+**Built December 22, 2026.**
 
 - **See:** The academy matches the rest of the app. Course tiles have a scene, a time and a "done" mark. Language and state are chosen once and shown as one line with "Change". Tools (note coach, shifts, glossary, record) get their own tab.
 - **How:** Reuses `ui-picture-tiles.js` and `course-scenes.js`. Courses are grouped as Start here, Health and safety, Rights, Communication, and Everyday support.

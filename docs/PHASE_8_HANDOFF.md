@@ -2,9 +2,22 @@
 
 This checkpoint covers the transfer from Claude through the Phase 8 Codex passes. [Current main](https://github.com/spgilm/PracticeWorld/commits/main/) and [GitHub Actions](https://github.com/spgilm/PracticeWorld/actions/workflows/test.yml?query=branch%3Amain) take priority over this snapshot. Read [CLAUDE.md](../CLAUDE.md) for working preferences and [the full roadmap](ROADMAP.md) for decisions.
 
+## Update · December 22, 2026 morning (Claude): rounds 1 to 3 and the start of round 4
+
+Built: 194, 199, 181 · 101–106 · 111–114, 119 · 120 and 125. Each phase file notes where the result differs from its plan.
+
+- **The first load holds doors, not features (194).** `src/doors.js` puts a stand-in function in place of each big feature. Calling it loads the feature's group (`lazy` in `src/loader.js`), then runs the real function. To add a feature: list its files in a group, its functions in `doors.js`, its tile in the same file, a scene in `src/ui-picture-tiles.js` and a place in `playCorner.groups`. A file belongs to one group, and index.html must not list it too. Tests that use a feature's data must load its group first.
+- **The build joins files.** `scripts/bundle.js` makes `src/bundles/*.js` in `dist` only. The repository and a plain local copy still use the separate files. The first load has an 800,000 byte limit in `tests/bundle.test.js`.
+- **The live check no longer downloads the site.** It waits for the deploy, then compares manifests. The old check used most of the month's bandwidth: about 2.8 GB of the free 5 GB by December 22.
+- **Lists that must be made again after content changes:** `node scripts/story-list.js` and `node scripts/search-list.js`. Tests fail when they are out of date. After story text changes, run Story voices, too.
+- **Stories can remember (111).** A choice can set a fact (`sets`), and later lines and choices can depend on it (`when`, `needs`, `unless`). Always show a story through `engine.look`; the index it returns is the one `select` wants. All stories play in `src/ui-story-player.js`.
+- **Faces and gestures come from the words (125).** `src/acting.js` reads “Rosa smiles” or “Walt points” and `src/character-props.js` draws it. A `mood` written in the story wins.
+- **Made-up stories (120)** stay on the device. A shared story is packed into the link after `#story=`, which browsers don't send to the server. Everything in a link is cleaned before use.
+- **One talk board.** `src/ui-aac.js` is the only one. Its choices are in `practiceworld.talk-board.v1`.
+
 ## Update · December 22, 2026 (Claude): the next 100 items are planned
 
-- [The roadmap](ROADMAP.md) now holds items 101–200, with a build-ready plan for each in [roadmap/](roadmap/). **None of them is built yet.** Items 1–100 moved to the [archive](archive/ROADMAP-100-steps-2026-12.md).
+- [The roadmap](ROADMAP.md) now holds items 101–200, with a build-ready plan for each in [roadmap/](roadmap/). Items 1–100 moved to the [archive](archive/ROADMAP-100-steps-2026-12.md).
 - Build in the order given in the roadmap, not by number. Start with 194 (lighter first load), 199 (checks that pass the first time) and 181 (the 2026 ethics code).
 - Photo and video sync, formerly item 82, is item 198.
 

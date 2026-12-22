@@ -8,6 +8,8 @@ Today there are 151 stories. Each has 6 to 8 steps, and most have one main path.
 
 ## 111. Stories that remember
 
+**Built December 22, 2026.**
+
 - **See:** What you say changes what happens. A coworker you helped offers help later. If you ask for a quieter table, the scene changes. Most stories get two or three good endings.
 - **How:**
   - `story-engine.js` adds optional fields to a step: `sets` (something to remember), `needs` (only show when true), `mood` and `time`.
@@ -24,6 +26,8 @@ Today there are 151 stories. Each has 6 to 8 steps, and most have one main path.
 - **Needs:** 194
 
 ## 112. Pick how much help
+
+**Built December 22, 2026.**
 
 - **See:** Three ways to play any story:
   - **With help:** a hint and a picture on each choice.
@@ -44,6 +48,8 @@ Today there are 151 stories. Each has 6 to 8 steps, and most have one main path.
 
 ## 113. Try it another way
 
+**Built December 22, 2026.**
+
 - **See:** At the end, a picture path of what you chose. Tap any step to go back there and try something else. "What if I say no?" is always one of the paths worth trying.
 - **How:** The engine keeps the steps taken. `ui-story-path.js` draws them as small scene cards. Going back restores what the story remembered at that point.
 - **Files:**
@@ -56,6 +62,8 @@ Today there are 151 stories. Each has 6 to 8 steps, and most have one main path.
 - **Needs:** 111
 
 ## 114. Say it my way
+
+**Built December 22, 2026.**
 
 - **See:** In any story, answer in your own words: type, build it on the talk board, or speak. The character answers what you meant. If it isn't sure, it asks kindly and shows the choices again.
 - **How:**
@@ -110,6 +118,8 @@ Today there are 151 stories. Each has 6 to 8 steps, and most have one main path.
 
 ## 119. Practice comes back later
 
+**Built December 22, 2026.**
+
 - **See:** A few days after a story, "Want to try this again?" appears on Home with a new version: another place, another person, different words. "Not now" hides it. There are no streaks, scores or overdue items.
 - **How:**
   - `come-back.js` suggests a skill again after about 2, 7 and 21 days. Choosing "too easy" or "too hard" changes that.
@@ -122,6 +132,8 @@ Today there are 151 stories. Each has 6 to 8 steps, and most have one main path.
 - **Needs:** 111
 
 ## 120. Story maker
+
+**Built December 22, 2026.** Up to 8 parts and 20 stories. Parts only lead forward, so every story ends.
 
 - **See:** Make a story about your own life. Pick a place, people and what they say, add choices and what happens next, then play it. Share it with a link or QR code, or print it as a picture story. A supporter can build one the day before a real event, such as "Tuesday: my dentist visit".
 - **How:**

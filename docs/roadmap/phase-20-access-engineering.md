@@ -43,6 +43,8 @@ Back to the [roadmap](../ROADMAP.md). Shared conventions are at the top of [phas
 
 ## 194. A much lighter first load
 
+**Built December 22, 2026.** The limit is 800,000 bytes, not 700,000.
+
 - **See:** The app opens noticeably faster on a slow phone. Measure before and after, and report the real numbers.
 - **How:**
   - The first load is now 173 script files and about 1.33 MB. Move stories, student situations, work, living, travel, games and hobby scenes into on-demand groups in `src/loader.js`.
@@ -111,6 +113,8 @@ Back to the [roadmap](../ROADMAP.md). Shared conventions are at the top of [phas
 - **Watch:** Confirm the free limits again on the day. Only the PracticeWorld project is changed.
 
 ## 199. Checks that pass the first time
+
+**Built December 22, 2026.**
 
 - **See:** A green check on every commit, which is what an employer sees first on GitHub.
 - **How:**

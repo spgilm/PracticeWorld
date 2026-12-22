@@ -57,6 +57,8 @@ Back to the [roadmap](../ROADMAP.md). Shared conventions are at the top of [phas
 
 ## 125. Faces and hands that match the words
 
+**Built December 22, 2026.** Faces and gestures are read from the words, so older stories have them, too.
+
 - **See:** Characters blink, nod, shrug, point and look at whoever is talking. Mouths move while a voice line plays. Tired, worried, pleased and annoyed look clearly different.
 - **How:** `acting.js` maps a line's mood to a face, a gesture and where the eyes go. Mouth shapes follow the word timings in `story-voice-index.js`.
 - **Files:**

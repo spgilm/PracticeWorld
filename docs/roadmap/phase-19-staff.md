@@ -8,6 +8,8 @@ Everything here is practice, not certification. Examples are fictional. Practice
 
 ## 181. The 2026 ethics code
 
+**Built December 22, 2026.** Our own summary of the June 2026 code, with links to the courses and to NADSP.
+
 - **See:** Every course says which part of the new national code for direct support professionals it practices. A short course walks through all nine parts with a dilemma for each.
 - **Why now:** The National Alliance for Direct Support Professionals (NADSP) released a revised [Code of Ethics](https://nadsp.org/resources/the-nadsp-code-of-ethics/) in June 2026. The academy links to the code, but no one has compared the courses with the new version.
 - **How:**
