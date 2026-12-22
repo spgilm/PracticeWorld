@@ -712,6 +712,11 @@ audio.interview-video{background:none;border:0}
  body:not(.large,.letters-wider,.text-first) .story-spread{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:0 30px;align-items:start}
  body:not(.large,.letters-wider,.text-first) .story-spread .role-scene{width:100%;margin-top:0}
  body:not(.large,.letters-wider,.text-first) .story-spread .story-words>:first-child{margin-top:0}
+ /* The end of a story: the map sits under the picture, the buttons under the words. */
+ body:not(.large,.letters-wider,.text-first) .story-spread.is-end{grid-template-rows:auto 1fr}
+ body:not(.large,.letters-wider,.text-first) .story-spread.is-end>.story-path{grid-area:2/1}
+ body:not(.large,.letters-wider,.text-first) .story-spread.is-end>.day-actions{grid-area:2/2;align-content:start;margin-top:16px}
+ body:not(.large,.letters-wider,.text-first) .story-spread.is-end>.day-actions button{flex-basis:9rem}
  body:not(.large,.letters-wider,.text-first) .story-spread .situation-stage{height:min(40vh,300px)}
  body:not(.large,.letters-wider,.text-first) .story-spread:has(>.story-scene:empty){grid-template-columns:minmax(0,44rem);justify-content:center}
 }

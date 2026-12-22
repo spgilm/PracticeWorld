@@ -147,7 +147,9 @@ function storyPlayer(page, story, opts = {}) {
     if (path.length > 1 && !view.end && opts.authored === true) nav.append(saveButton(path));
     if (view.end) {
       savedPlaces.drop(story.id);
-      words.append(pathBox(path, storyEndings.add(story.id, state.node)));
+      // On a laptop the map goes under the picture and the buttons under the words. On a phone they follow the words.
+      words.parentElement.classList.add("is-end");
+      words.after(pathBox(path, storyEndings.add(story.id, state.node)));
       nav.append(button("Try it again", () => play([begin()])));
       if (opts.authored === true && ownFollowups.has(story.id)) nav.append(scenarioFollowupButton(story.id, view.text, false, now));
       // The same thing in real life, as picture steps for My day.
@@ -161,8 +163,8 @@ function storyPlayer(page, story, opts = {}) {
         );
     }
     if (opts.back) nav.append(button(opts.back.label, opts.back.fn));
-    words.append(nav);
-    if (!view.end) words.append(helpBox(path));
+    if (view.end) words.parentElement.append(nav);
+    else words.append(nav, helpBox(path));
     if (view.end) opts.onEnd?.(state, nav, words);
     heading.focus();
   }
