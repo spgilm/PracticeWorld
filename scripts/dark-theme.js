@@ -202,8 +202,12 @@ const KEEP = [
   /(^|[\s>+~(])(svg|img|video|canvas|picture|path|circle|rect|text)([.:#[][^\s>+~]*)?$/,
   /\.(vs-pic|own-photo|swatch|color-dot|qr|talk-cell)\b[^\s>+~]*$/,
   /\.talk-legend li$/,
-  /(^|[\s>+~])header\b/
+  /(^|[\s>+~])header\b/,
+  // Game boards, paint, and the pins and dots that sit on top of a picture.
+  /\.(map-pin|room-spot|body-dot|four-board|checkers-board|paint-(cream|teal|blue|plum|gold|green|tile|page|thumb|kept)|gallery-frame)\b/
 ];
+/** The selector without what it leaves out or only peeks at, so ":not(.paint-tile)" is not taken for a paint tile. */
+const bare = selector => selector.replace(/:(not|where|has)\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\)/g, "");
 /** Other themes, and the note for printing: they never meet the dark theme. */
 const SKIP = /theme-(calm|contrast|dark)|::backdrop|\.print-sheet/;
 const lastPart = selector =>
@@ -218,7 +222,7 @@ function twin({ head, body }, variables) {
   const selectors = split(head, ",").filter(s => !SKIP.test(s));
   if (!selectors.length) return "";
   const groups = { keep: [], page: [], turn: [] };
-  for (const s of selectors) groups[KEEP.some(k => k.test(s)) ? "keep" : /^(html|body)$/.test(lastPart(s)) ? "page" : "turn"].push(s);
+  for (const s of selectors) groups[KEEP.some(k => k.test(bare(s))) ? "keep" : /^(html|body)$/.test(lastPart(s)) ? "page" : "turn"].push(s);
   let out = "";
   for (const [kind, list] of Object.entries(groups)) {
     if (!list.length) continue;

@@ -120,6 +120,7 @@ footer .build-note{margin:.9rem auto 0}
 .sort-item,.sort-bin-button{display:flex;align-items:center;gap:.4rem;min-height:48px}
 .sort-item[aria-pressed="true"]{outline:4px solid #0d7a6f}
 .sort-pic{font-size:1.5rem}
+.sort-bin-button{width:100%;margin:0;justify-content:center;text-align:center}
 .sort-bin{flex:1 1 10rem;padding:.5rem;border:2px dashed #b6c6e2;border-radius:.8rem}
 .sort-inside{margin:.3rem 0 0;padding-left:1rem;font-size:.95rem}
 .lemonade-scene{width:100%;height:auto}
@@ -176,6 +177,7 @@ footer .build-note{margin:.9rem auto 0}
 .hold-open{min-height:4rem;min-width:12rem;font-size:1.1rem}
 body.pictures-first .role-scene{max-height:none;min-height:14rem}
 body.pictures-first .lesson-prompt,body.pictures-first .lesson-outcome{font-size:1.35rem;font-weight:700}
+.setup-choices button{text-align:center}
 .setup-choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:.8rem;margin:1rem 0}
 .setup-choice{display:flex;flex-direction:column;align-items:center;gap:.5rem;min-height:8rem;border-radius:1rem;border:3px solid #b6c6e2;background:#fff;color:#142b50;font-size:1.15rem;font-weight:700}
 .setup-pic{font-size:2.6rem;line-height:1}
@@ -262,7 +264,7 @@ body.pictures-first .lesson-prompt,body.pictures-first .lesson-outcome{font-size
 .jar-fill{position:absolute;left:0;right:0;bottom:0;background:#9bd57f}
 
 /* Work and careers */
-.career-filter{display:flex;flex-wrap:wrap;gap:.4rem;margin:.6rem 0}
+.career-filter{display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem;margin:.6rem 0}
 .career-chip[aria-pressed="true"]{background:#e6f6f2;border-color:#0d7a6f}
 .resume-preview{padding:.8rem;border:1px solid #d6dce8;border-radius:.6rem;background:#fff}
 .resume-preview h4{margin:.6rem 0 .2rem}

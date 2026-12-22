@@ -43,7 +43,7 @@
     if (/^Place /i.test(label)) return icon("place");
     if (/^(Return |Retrieve )/i.test(label)) return icon("return");
     if (/^(Talk to |Approach |Move closer to )/i.test(label)) return icon("person");
-    if (/^(Go to |Move |Explore on foot)/i.test(label)) return icon("move");
+    if (/^(Go to |Move (?!my )|Explore on foot)/i.test(label)) return icon("move");
     if (/^(Take a break|Pause practice)$/i.test(label)) return icon("pause");
     if (/^Resume /i.test(label)) return icon("resume");
     if (/^(End practice|Choose a scenario)$/i.test(label)) return icon("back");

@@ -112,7 +112,7 @@ Everything here is practice, not certification. Examples are fictional. Practice
 
 ## 189. Settle the open state rules
 
-**Built December 22, 2026.** Fourteen states were updated from official pages. Thirteen still have an open note, because the state's own page doesn't settle the question: AR, DE, GA, IA, MI, NC, ND, NM, NV, OR, TX, UT and VT. The academy shows each note to staff.
+**Built December 22, 2026.** Seventeen states were updated from official pages. Ten still have an open note, because the state's own page doesn't settle the question: AR, GA, IA, MI, NC, NV, OR, TX, UT and VT. The academy shows each note to staff.
 
 - **See:** Fewer "ask your agency" notes. 22 states have at least one point marked "couldn't confirm" or "ask your agency".
 - **How:**

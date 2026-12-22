@@ -80,7 +80,7 @@ function renderMarketPlay() {
         shop: "Choose food you like. Tap a shelf item to put it in your basket.",
         pantry: "Your groceries are here! Choose what to take on a picnic.",
         picnic: "Spread out your picnic, or put things back in your cupboard.",
-        pet: "Choose a companion and something to play with. Your pet can rest whenever you want."
+        pet: "Choose a pet and something to play with. Your pet can rest whenever you want."
       }[marketRoom]
     )
   );
@@ -181,16 +181,14 @@ function renderMarketPlay() {
         pet,
         el(
           "p",
-          { play: "Your companion played with the ball.", brush: "You brushed your companion.", rest: "Your companion is resting." }[
-            marketGame.petPose
-          ]
+          { play: "Your pet played with the ball.", brush: "You brushed your pet.", rest: "Your pet is resting." }[marketGame.petPose]
         )
       );
       if (marketGame.petToy) {
         const item = el("div", { ball: "⚾", brush: "🪮", blanket: "🧺" }[marketGame.petToy], "pet-held-item");
         item.setAttribute("aria-hidden", "true");
         scene.append(item);
-        const b = button("Use " + marketGame.petToy + " with companion", () => act("interact"), "primary");
+        const b = button("Use the " + marketGame.petToy + " with my pet", () => act("interact"), "primary");
         b.dataset.scan = "true";
         scene.append(b);
       }
@@ -216,7 +214,7 @@ function renderMarketPlay() {
       p.append(
         el("h3", "Choose a toy or care item"),
         toys,
-        button("No companion", () => act("pet", null))
+        button("No pet", () => act("pet", null))
       );
     }
   }

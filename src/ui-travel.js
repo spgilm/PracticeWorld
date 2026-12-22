@@ -49,10 +49,12 @@ function openTravelTraining() {
       html += '<circle cx="' + x + '" cy="' + y + '" r="11" fill="#fff" stroke="#203145" stroke-width="4"/>';
       html +=
         '<text x="' +
-        x +
+        (x > 520 ? 610 : x) +
         '" y="' +
-        (y - 18) +
-        '" text-anchor="middle" font-size="16" font-weight="700" fill="#203145">' +
+        (y - 19) +
+        '" text-anchor="' +
+        (x > 520 ? "end" : "middle") +
+        '" font-size="17" font-weight="700" fill="#203145" stroke="#f6faf3" stroke-width="6" stroke-linejoin="round" paint-order="stroke">' +
         T.stops[id] +
         "</text>";
     }

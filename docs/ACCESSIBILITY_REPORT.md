@@ -10,7 +10,7 @@ This is a self-check against WCAG 2.2 levels A and AA. **It is not a claim of co
 | Contrast in the high-contrast theme | axe's contrast rule on the same screens | same file |
 | Keyboard on every screen | The Tab key reaches every control, the outline shows, and nothing covers the control in use. Also checked at laptop size zoomed to 200% in the audit. | `browser-tests/access-everywhere.spec.js` |
 | Small phone and larger text | At 320 pixels, with and without Larger text: no sideways scrolling and no split words on any screen. Larger text makes all text larger. | same file |
-| Every theme | Contrast on every screen in the calm and dark themes. The dark theme turns colors around with a filter, which axe can't see, so the test does the same math first. | same file, `browser-tests/access-kit.js` |
+| Every theme | Contrast on every screen in the calm and dark themes. The dark theme has real colors of its own, so axe and the contrast check read it directly. | same file, `browser-tests/access-kit.js` |
 | Sizes | Controls at least 44 by 44 pixels, words at least 13 pixels | same file |
 | Color math | High-contrast text at least 7 to 1. Standard text at least 4.5 to 1 on every tile color. Scan colors stay apart with three kinds of color blindness. | `tests/contrast.test.js` |
 | Text spacing and overflow | No button text leaves its box on a phone, with spacing wider than WCAG asks for. No word is split across lines on any screen. | `browser-tests/layout-sweep.spec.js` |
@@ -35,7 +35,7 @@ The "Accessibility audit" workflow (`scripts/access-audit.js`) opened every scre
 - Main buttons in the calm theme had a contrast of 2.6 to 1. Some pictures were negatives in the dark theme.
 - Each screen now has its own page title, and table headings say whether they name a row or a column.
 
-One result was a false alarm: axe reported dark theme headings at 1.3 to 1 because it can't see the filter. The real value is 11 to 1.
+One result was a false alarm: axe reported dark theme headings at 1.3 to 1 because the dark theme was a color filter then, and axe can't see a filter. Since December 22 the dark theme has its own colors, so this can't happen again.
 
 ### What a screen reader says
 

@@ -288,7 +288,7 @@ function openTownMap(from) {
   }
   function map(focus) {
     const box = el("div", undefined, "map-picture"),
-      svg = svgNode("svg", { viewBox: "0 0 720 480", "aria-hidden": "true" }, roads()),
+      svg = svgNode("svg", { viewBox: "0 0 720 480", preserveAspectRatio: "none", "aria-hidden": "true" }, roads()),
       list = el("div", undefined, "street-door-list"),
       h = el("h3", "Where do you want to go?");
     h.tabIndex = -1;

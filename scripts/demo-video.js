@@ -142,7 +142,7 @@ iframe{display:block;border:0;width:${WIDTH}px;height:${HEIGHT - BAND}px;backgro
         scrollTo(0, 150);
       });
       await wait(1200);
-      for (const name of ["medium putt", "long putt"]) {
+      for (const name of ["Medium putt", "Long putt"]) {
         await app().getByRole("button", { name, exact: true }).click();
         await run(() => scrollTo(0, 150));
         await wait(1400);

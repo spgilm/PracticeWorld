@@ -7,12 +7,14 @@ The app's styles are in `styles/`, nine files split by subject. The build joins 
 | `01-base.css` | Page layout, type, native controls, the grid, sound and the launcher |
 | `02-rooms-and-scenes.css` | Rooms, hands-on activities, avatars, the town and scene art |
 | `03-picture-theme.css` | The illustrated look that covers the whole app |
-| `04-my-day-and-staff.css` | My day, My tools, work and money, the Staff academy, the calm and dark looks |
+| `04-my-day-and-staff.css` | My day, My tools, work and money, the Staff academy, the calm look |
 | `05-play-and-living.css` | Welcome screen, games, chapters, town life, talking, living, work |
 | `06-comfort.css` | Accounts, photos, reading comfort, high contrast, switches, offline |
 | `07-pictures-lead.css` | Home and the main pages with pictures first, moving scenes, hobbies |
 | `08-access.css` | Sizes, focus, narrow phones and larger text, on every screen |
 | `09-newer-screens.css` | Screens added with roadmap items 101 to 200 |
+
+The dark theme is a separate file, `dark.css`, that the build makes from these nine (`scripts/dark-theme.js`). `styles/dark.css` holds the few rules only the dark theme needs. A new color here gets its dark twin by itself. If a color belongs to a picture or a game, add its class to `KEEP` in the script so it stays as drawn.
 
 A later rule wins over an earlier one of the same strength, so don't move rules between files. Add new ones at the end of the last file that fits. CSS layers were considered and left out: many later rules rely on being more specific than earlier ones, and layers would change which rule wins.
 

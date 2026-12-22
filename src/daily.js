@@ -68,7 +68,7 @@
       intro: "Choose any personal routine you want to practice. You can change your choices.",
       items: [
         ["brush", "Brush teeth", "brush"],
-        ["shirt", "Choose clothes", "shirt"],
+        ["shirt", "Get dressed", "shirt"],
         ["bag", "Pack a bag", "bag"]
       ],
       destination: "My routine",

@@ -141,16 +141,16 @@ function renderRecreation() {
   }
   const scene = el("section", undefined, "recreation-scene");
   scene.append(recreationScene());
-  const board = el("div", undefined, "grid");
+  const board = el("div", undefined, "grid play-board");
   const add = (label, fn, pressed) => {
-    const b = button(label, fn, "primary");
+    const b = button(label[0].toUpperCase() + label.slice(1), fn, "play-choice");
     b.dataset.scan = "true";
     if (pressed !== undefined) b.setAttribute("aria-pressed", String(pressed));
     board.append(b);
     return b;
   };
   if (recRoom === "transit") {
-    scene.append(el("p", "Current stop: " + recreation.stops[rec.stop]), el("p", "Destination: " + (rec.destination || "Not selected")));
+    scene.append(el("p", "Current stop: " + recreation.stops[rec.stop]), el("p", "Destination: " + (rec.destination || "not picked yet")));
     for (const id of recreation.stops) add("Choose " + id, () => act("destination", id), rec.destination === id).disabled = rec.riding;
     add("Board bus", () => act("board")).disabled = rec.riding || !rec.destination || rec.destination === recreation.stops[rec.stop];
     add("Next stop", () => act("advance")).disabled = !rec.riding;
@@ -184,7 +184,7 @@ function renderRecreation() {
   if (recRoom === "fishing") {
     scene.append(
       el("p", rec.cast ? "Line in the water." : "Line is out of the water."),
-      el("p", "Fictional fish collection: " + (rec.fish.join(", ") || "Empty"))
+      el("p", "Fish you caught: " + (rec.fish.join(", ") || "none yet"))
     );
     add("Cast line", () => act("cast")).disabled = rec.cast;
     add("Reel in", () => act("reel")).disabled = !rec.cast;
@@ -204,7 +204,7 @@ function renderRecreation() {
         focusTitle();
       });
     }
-    scene.append(el("p", "Your melody: " + (rec.music.join(" · ") || "Empty")));
+    scene.append(el("p", "Your melody: " + (rec.music.join(" · ") || "no notes yet")));
     for (const id of recreation.notes) add("Add note " + id, () => act("note", id));
     const play = add("Play my melody", () => playRecreationNotes(rec.music));
     play.dataset.explicitAudio = "true";
@@ -213,7 +213,7 @@ function renderRecreation() {
     add("Clear melody", () => act("clearMusic"));
   }
   if (recRoom === "photo") {
-    scene.append(el("p", "Fictional scenery collection: " + (rec.photos.join(", ") || "Empty")));
+    scene.append(el("p", "Your photos: " + (rec.photos.join(", ") || "none yet")));
     for (const id of recreation.views) {
       if (rec.photos.includes(id)) {
         const card = el("div", undefined, "memory-card");
@@ -226,7 +226,7 @@ function renderRecreation() {
         );
         scene.append(card);
       }
-      add(rec.photos.includes(id) ? "Remove photo of " + id : "Take illustrated photo of " + id, () =>
+      add(rec.photos.includes(id) ? "Remove photo of " + id : "Take a photo of " + id, () =>
         act(rec.photos.includes(id) ? "removePhoto" : "photo", id)
       );
     }

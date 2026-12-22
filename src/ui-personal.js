@@ -68,9 +68,9 @@ function renderPersonal() {
   p.append(el("p", "Town wallet: $" + personal.wallet));
   const scene = el("section", undefined, "personal-scene theme-" + personal.theme);
   scene.setAttribute("aria-label", titles[personalRoom] + " illustration");
-  const board = el("div", undefined, "grid");
+  const board = el("div", undefined, "grid play-board");
   const add = (label, fn, pressed) => {
-    const b = button(label, fn, "primary");
+    const b = button(label[0].toUpperCase() + label.slice(1), fn, "play-choice");
     b.dataset.scan = "true";
     if (pressed !== undefined) b.setAttribute("aria-pressed", String(pressed));
     board.append(b);
@@ -185,7 +185,7 @@ function renderPersonal() {
         "div",
         personal.pet
           ? { cat: "🐈", dog: "🐕", rabbit: "🐇", bird: "🐦", "guinea pig": "🐹", turtle: "🐢" }[personal.pet] + " " + personal.pet
-          : "Choose a fictional companion, or just visit.",
+          : "Choose a pet, or just visit.",
         "pet-display"
       )
     );
@@ -193,21 +193,19 @@ function renderPersonal() {
       scene.append(
         el(
           "p",
-          { play: "Your companion played with you.", brush: "You gently brushed your companion.", rest: "Your companion is resting." }[
-            personal.petAction
-          ]
+          { play: "Your pet played with you.", brush: "You gently brushed your pet.", rest: "Your pet is resting." }[personal.petAction]
         )
       );
     for (const id of personalWorld.pets) add("Choose " + id, () => act("pet", id), personal.pet === id);
     if (personal.pet) {
       for (const id of ["play", "brush", "rest"])
-        add(id + " with companion", () => {
+        add({ play: "Play with my pet", brush: "Brush my pet", rest: "Let my pet rest" }[id], () => {
           const r = petCare.care(petCare.load(), id);
           petCare.save(r.state);
           if (r.trick) announce("Your " + personal.pet + " learned a trick: " + r.trick[1] + "!");
           act("petAction", id);
         });
-      add("No companion", () => act("pet", null));
+      add("No pet", () => act("pet", null));
       const grown = petCare.stage(pet.careDays.length),
         known = petCare.learned(pet.plays);
       const info = el("div", undefined, "pet-growth");
@@ -266,19 +264,21 @@ function renderPersonal() {
   p.append(scene, board);
   if (!guidedReturn) {
     const mission = el("section");
-    mission.append(el("h3", "Optional plans"));
+    const plans = el("div", undefined, "actions");
+    mission.append(el("h3", "Optional plans"), plans);
     for (const [id, label] of personalWorld.missions) {
       const b = button(label, () => act("mission", id));
       b.setAttribute("aria-pressed", String(personal.mission === id));
-      mission.append(b);
+      plans.append(b);
     }
-    mission.append(button("No plan", () => act("mission", null)));
+    plans.append(button("No plan", () => act("mission", null)));
     p.append(mission);
     const comm = el("section");
     comm.append(el("h3", "Communication board"));
     const msg = el("p", personalDraft.join(" ") || "Your message is empty.");
     msg.setAttribute("aria-live", "polite");
-    comm.append(msg);
+    const words = el("div", undefined, "actions");
+    comm.append(msg, words);
     for (const [word, symbol] of A.board("all", personalWords)) {
       const b = button(symbol + " " + word, () => {
         if (personalDraft.length < 24) {
@@ -288,7 +288,7 @@ function renderPersonal() {
         }
       });
       b.dataset.scan = "true";
-      comm.append(b);
+      words.append(b);
     }
     const input = el("input");
     input.maxLength = 40;

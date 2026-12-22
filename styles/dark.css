@@ -3,4 +3,10 @@
 html.theme-dark{color-scheme:dark;background:#091019}
 /* Picture symbols are black line drawings, so each one gets a light plate. */
 html.theme-dark .vs-pic.has-symbol{background:#fff;border-radius:10px}
+/* The word groups on the talk board keep their colors, so their names stay dark. */
+html.theme-dark .talk-legend li{color:#142b50}
+html.theme-dark :where(textarea){background-color:#131c2b}
+/* A pretend phone and the welcome picture stay calm frames instead of bright ones. */
+html.theme-dark .phone-frame{border-color:#3b5679}
+html.theme-dark .town-hero{background:#132442}
 }

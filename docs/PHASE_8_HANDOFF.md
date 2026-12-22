@@ -2,9 +2,20 @@
 
 This checkpoint covers the transfer from Claude through the Phase 8 Codex passes. [Current main](https://github.com/spgilm/PracticeWorld/commits/main/) and [GitHub Actions](https://github.com/spgilm/PracticeWorld/actions/workflows/test.yml?query=branch%3Amain) take priority over this snapshot. Read [CLAUDE.md](../CLAUDE.md) for working preferences and [the full roadmap](ROADMAP.md) for decisions.
 
+## Update · December 22, 2026 afternoon (Claude): a real dark theme and a look at every screen
+
+- **The dark theme is made, not filtered.** `scripts/dark-theme.js` reads the light styles at build time and writes `dark.css`. It keeps each hue and changes the lightness by job: page, surface, words, line or shadow. So a new light rule gets its dark twin by itself. Three things to know:
+  - Colors that belong to a picture must stay (paint, game boards, pins on a map). Add their class to `KEEP`.
+  - Rules that only the dark theme needs go in `styles/dark.css`.
+  - Colors set from a script or in an SVG are not turned. Draw SVG icons with `currentColor`, or keep the light plate behind them.
+- **`dark.css` loads only when someone picks Dark** (`wantDark()` in `src/display.js`). On a visit that starts dark, the page waits for it so it doesn't flash white.
+- **Every screen was looked at again** at phone and laptop size. To do that yourself, run the Screenshots workflow with "all": it keeps a picture of all 235 screens. Fixed: words split in the middle inside narrow buttons, the town map's roads and pins that didn't line up on phones, bus map names cut off at the edge, and the hobby pages' picked choices, which looked the same as the others.
+- **Hobby pages use `play-choice` buttons**, not a wall of `primary` ones. The picked one is dark with a check mark.
+- **State rules:** North Dakota, New Mexico and Delaware are settled from official pages. Ten states still have an open note.
+
 ## Update · December 22, 2026 midday (Claude): rounds 9 and 10
 
-Built: 107–109 · 182–193 · 195, 197, 198 and most of 196. Still open: 110 (Sean checks the wording first), the rest of 196, and 200's GitHub release, which this kind of session can't create. VoiceOver (192) has not had a full run: GitHub's Mac computers were busy.
+Built: 107–109 · 182–193 · 195, 197, 198 and most of 196. Still open: 110 (Sean checks the wording first) and 200's GitHub release, which this kind of session can't create. VoiceOver (192) has not had a full run: GitHub's Mac computers were busy.
 
 - **Deploys and saved files.** Render deploys a commit once all its checks pass. A commit marked `[skip ci]` has none. On December 22 Render deployed two such commits at once and left two others alone. So workflows that save pictures, video or voices wait until main has passed (`scripts/save-when-ready.sh`). Push a normal commit after them to be sure the site gets the files. Don't push your own `[skip ci]` commits on top of unchecked work. A workflow started by hand counts as a check of the newest commit, too, so start one after the deploy.
 - **Source is laid out by Prettier** (`.prettierrc.json`). Run `npx prettier@3.10.3 --write "src/*.js" "scripts/*.js" "*.js"` before a commit; the `tidy` job fails otherwise. Drawings and generated files are left out (`.prettierignore`). `eslint.config.js` collects the names all scripts share, so an unknown name is a real mistake. `jsconfig.json` lists the modules whose comment types are checked. Add to that list when you write a new pure module.

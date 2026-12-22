@@ -19,10 +19,11 @@ The second hundred planned items, on top of version 1. A few are partly built or
 - **41 courses**, up from 29, in three learning paths, with the 2026 ethics code.
 - **Hard conversations**, watch-then-write scenes, teaching plans and a supervisor's toolkit.
 - **A supporter corner** with a ten-minute plan and tips for each kind of activity.
-- State rules checked again on official pages. Thirteen states still have an open question, and the app says so.
+- State rules checked again on official pages. Ten states still have an open question, and the app says so.
 
 ### Access
 - A keyboard for people who type with one or two switches.
+- A dark theme with colors of its own. Pictures, paint and game boards keep their real colors.
 - Every screen is checked by keyboard, at 320 pixels, with larger text and in each theme.
 - NVDA reads five everyday paths in GitHub Actions.
 

@@ -88,8 +88,8 @@ Checked December 22, 2026. Check again before any service change.
 Partly built or waiting (five items):
 
 - **110, one-page project sheet:** drafted. Sean checks the wording before it goes on the site.
-- **189, state rules:** thirteen states still have a question their official pages don't settle.
-- **196, styles in layers:** split by subject. CSS layers and a dark theme without the filter are not done.
+- **189, state rules:** ten states still have a question their official pages don't settle.
+- **196, styles in layers:** split by subject, and the dark theme has its own colors. CSS layers are not used, because they would change which rules win.
 - **192, screen readers:** NVDA reads all five paths. VoiceOver is set up but has not had a full run yet, because GitHub's Mac computers were busy. It tries again every week.
 - **200, version 2:** everything but the GitHub release, which Claude's sessions aren't allowed to create. Sean can make it from the changelog.
 

@@ -165,16 +165,21 @@ function renderDaily() {
     return;
   }
   const scene = el("div", undefined, "daily-scene daily-" + d.id);
+  // Routine steps are already verbs, so they don't get "Choose" in front.
+  const routine = d.id === "routine",
+    things = { brush: "toothbrush", shirt: "clothes", bag: "bag" };
   for (const [id, label, art, price] of d.items) {
     const chosen = daily.chosen.includes(id),
-      b = skillCard((chosen ? "Remove " : "Choose ") + label, art, () =>
+      thing = routine ? things[id] : label,
+      ask = routine ? (chosen ? "Undo: " : "") : chosen ? "Remove " : "Choose ",
+      b = skillCard(ask + label, art, () =>
         hands.enabled ? skillAct(chosen ? "remove" : "pick", id) : act(chosen ? "remove" : "select", id)
       );
     b.classList.add("daily-object");
     b.dataset.sceneSlot = id;
     if (hands.enabled) {
-      b.setAttribute("aria-label", "Scene: " + (chosen ? "Retrieve " : "Pick up ") + label);
-      b.lastChild.textContent = (chosen ? "Retrieve " : "Pick up ") + label;
+      b.setAttribute("aria-label", "Scene: " + (chosen ? "Retrieve " : "Pick up ") + thing);
+      b.lastChild.textContent = (chosen ? "Retrieve " : "Pick up ") + thing;
     }
     b.setAttribute("aria-pressed", String(chosen));
     b.disabled = daily.stage !== "choosing" || (hands.enabled && !!hands.held);

@@ -81,7 +81,7 @@ Back to the [roadmap](../ROADMAP.md). Shared conventions are at the top of [phas
 
 ## 196. Styles in layers
 
-**Partly built December 22, 2026.** The styles are in nine files by subject, and the build joins them. 135 selectors that nothing used are gone. Not done: CSS layers, because they would change which rules win, and a dark theme without the filter.
+**Partly built December 22, 2026.** The styles are in nine files by subject, and the build joins them. 135 selectors that nothing used are gone. The dark theme no longer turns the screen inside out with a filter: `scripts/dark-theme.js` works out a dark color for every light one at build time, by what the color is for (page, surface, words or line), and `styles/dark.css` holds the few rules written by hand. The browser loads `dark.css` only when someone picks Dark. Not done: CSS layers, because they would change which rules win.
 
 - **See:** Nothing on screen, apart from small fixes where screens were slightly different from each other.
 - **How:** Split the 3,151-line `style.css` into base, components, scenes, themes and comfort settings, using CSS layers. The build joins them. Remove rules nothing uses. Draw the dark theme with real colors instead of the inverting filter.

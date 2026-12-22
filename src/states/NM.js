@@ -5,7 +5,8 @@
   nmRule:["N.M. Admin. Code 8.370.10.8 · Reporting for community providers","https://www.law.cornell.edu/regulations/new-mexico/N-M-Admin-Code-SS-8.370.10.8"],
   nmHCA:["New Mexico Health Care Authority · Report abuse, neglect and exploitation","https://www.hca.nm.gov/"],
   nmAPS:["New Mexico Aging Services · Adult Protective Services","https://www.aging.nm.gov/adult-protective-services/"],
-  nmKids:["New Mexico CYFD · Child abuse and neglect","https://www.cyfd.nm.gov/protective-services/child-abuse-and-neglect/"]
+  nmKids:["New Mexico CYFD · Child abuse and neglect","https://www.cyfd.nm.gov/protective-services/child-abuse-and-neglect/"],
+  nmTraining:["UNM Center for Development and Disability · DDSD training by job (PDF)","https://cdd.unm.edu/cddlearn/ddsd/JobRequirementsByJobClassification.pdf"]
  },
  rules:{
   abuse:[
@@ -17,9 +18,10 @@
    "After the call, the written report form is due within 24 hours. The guardian or parent is also told within 24 hours, unless they are suspected.",
    "An incident report never replaces an abuse report."],
   medication:[
-   "We could not confirm one statewide medication certificate for disability staff.",
+   "In DD Waiver services, a nurse’s medication assessment (the MAAT) says what help a person needs. If it calls for help with medication, staff must take the state’s Assisting with Medication Delivery (AWMD) class.",
+   "The state’s training list gives new staff 90 days to finish AWMD. Don’t help with medication until your agency says you are ready.",
    "Give medication only if your agency has trained you for it and authorized you.",
    "Follow your agency’s medication policy and its nurse’s instructions."]
  },
- sources:{abuse:["nmRule","nmHCA","nmAPS","nmKids"],incidents:["nmRule"],medication:["nmRule"]}
+ sources:{abuse:["nmRule","nmHCA","nmAPS","nmKids"],incidents:["nmRule"],medication:["nmTraining"]}
 });
