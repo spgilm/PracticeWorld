@@ -83,14 +83,14 @@ Checked December 22, 2026. Check again before any service change.
 
 ## Built so far
 
-101–109, 111–195 and 197–199. The [handoff](PHASE_8_HANDOFF.md) says how they work.
+101–109, 111–195 and 197–200. The [handoff](PHASE_8_HANDOFF.md) says how they work.
 
 Partly built or waiting:
 
 - **110, one-page project sheet:** drafted. Sean checks the wording before it goes on the site.
 - **189, state rules:** thirteen states still have a question their official pages don't settle.
 - **196, styles in layers:** split by subject. CSS layers and a dark theme without the filter are not done.
-- **200, version 2:** the changelog, What's new page, pictures and clips are done. The GitHub release waits for Sean.
+- **192, screen readers:** NVDA reads all five paths. VoiceOver is set up but has not had a full run yet, because GitHub's Mac computers were busy. It tries again every week.
 
 ## Build order
 

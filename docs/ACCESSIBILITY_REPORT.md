@@ -51,7 +51,7 @@ The "Screen readers" workflow opens five everyday paths with a real screen reade
 
 It led to one change: "First / Then" was read as "First slash Then", so the button now says "First, then". NVDA says the app's name as "Practice World", which is fine.
 
-These runs show that the words are there and in order. They don't show whether the app is comfortable to use with a screen reader. That needs someone who uses one every day. VoiceOver is in the same workflow, but no Mac has been free to run it yet, so there are no VoiceOver results.
+These runs show that the words are there and in order. They don't show whether the app is comfortable to use with a screen reader. That needs someone who uses one every day. VoiceOver is in the same workflow. Its one run so far stayed on the Mac's desktop instead of entering the browser. That is fixed, but no Mac has been free since, so there are no VoiceOver results yet.
 
 ## Results by guideline
 
