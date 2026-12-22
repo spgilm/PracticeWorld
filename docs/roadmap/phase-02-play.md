@@ -1,6 +1,6 @@
 # Phase 2: Play and fun (items 11–20)
 
-Back to the [roadmap](../ROADMAP.md). Shared conventions are at the top of [phase 1](phase-01-first-impression.md).
+Back to the [finished roadmap](../archive/ROADMAP-100-steps-2026-12.md). Shared conventions are at the top of [phase 1](phase-01-first-impression.md).
 
 The rule for this phase: rewards are for trying, exploring and finishing. They are never for picking the "right" answer, never lost, never timed and never ranked.
 

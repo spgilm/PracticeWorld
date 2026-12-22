@@ -1,6 +1,6 @@
 # Phase 6: Living on my own (items 51–60)
 
-Back to the [roadmap](../ROADMAP.md). Shared conventions are at the top of [phase 1](phase-01-first-impression.md).
+Back to the [finished roadmap](../archive/ROADMAP-100-steps-2026-12.md). Shared conventions are at the top of [phase 1](phase-01-first-impression.md).
 
 Routines in this phase use the My day format: activities in `src/day.js`, picture steps with symbols in `src/symbols.js`, "Add to My day" buttons and printable step cards. Every item ships its routines with symbol checks (`tests/symbols.test.js`) and a browser test that adds the routine to My day and steps through it.
 

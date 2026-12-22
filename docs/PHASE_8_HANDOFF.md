@@ -2,6 +2,12 @@
 
 This checkpoint covers the transfer from Claude through the Phase 8 Codex passes. [Current main](https://github.com/spgilm/PracticeWorld/commits/main/) and [GitHub Actions](https://github.com/spgilm/PracticeWorld/actions/workflows/test.yml?query=branch%3Amain) take priority over this snapshot. Read [CLAUDE.md](../CLAUDE.md) for working preferences and [the full roadmap](ROADMAP.md) for decisions.
 
+## Update · December 22, 2026 (Claude): the next 100 items are planned
+
+- [The roadmap](ROADMAP.md) now holds items 101–200, with a build-ready plan for each in [roadmap/](roadmap/). **None of them is built yet.** Items 1–100 moved to the [archive](archive/ROADMAP-100-steps-2026-12.md).
+- Build in the order given in the roadmap, not by number. Start with 194 (lighter first load), 199 (checks that pass the first time) and 181 (the 2026 ethics code).
+- Photo and video sync, formerly item 82, is item 198.
+
 ## Update · December 21, 2026 afternoon (Claude)
 
 - **Hosting fixed.** Sean changed the Render build command to `node scripts/build.js` (publish directory `dist`). The live comparison for c86c324 matched every manifest entry, including about.html, case-study.html, sw.js and the screenshots. The deployment notes below about the old command are now history.

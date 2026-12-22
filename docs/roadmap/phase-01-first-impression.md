@@ -1,6 +1,6 @@
 # Phase 1: Front door and first impression (items 1–10)
 
-Back to the [roadmap](../ROADMAP.md).
+Back to the [finished roadmap](../archive/ROADMAP-100-steps-2026-12.md).
 
 Shared conventions for every phase:
 - Pure logic goes in `src/<name>.js`, exported with `module.exports` and `globalThis`. Screens go in `src/ui-<name>.js`.

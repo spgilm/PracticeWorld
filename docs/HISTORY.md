@@ -33,3 +33,5 @@ This narrative is a summary, not a replacement for exact CI logs. No actual part
 - December 20: Re-aimed the 100-step plan at its real audience. PracticeWorld is a portfolio project, so the likely visitors are potential employers. Bandwidth is no longer a worry, and five items that needed a real user base became portfolio items: demo mode, a "How it's built" mode, a case study page, a supervisor dashboard and a demo video.
 
 - December 21, 2026. Completed the Phase 8 implementation through the local supervisor dashboard. See the [handoff](PHASE_8_HANDOFF.md) for commit links, QA evidence, remaining deployment gaps and Phase 9 priorities.
+
+- December 22, 2026. Planned items 101–200 in build-ready detail ([roadmap](ROADMAP.md)). The finished items 1–100 moved to the [archive](archive/ROADMAP-100-steps-2026-12.md).

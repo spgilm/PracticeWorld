@@ -1,6 +1,6 @@
 # Phase 9: Accounts, demo and showing the work (items 81–90)
 
-Back to the [roadmap](../ROADMAP.md). Shared conventions are at the top of [phase 1](phase-01-first-impression.md).
+Back to the [finished roadmap](../archive/ROADMAP-100-steps-2026-12.md). Shared conventions are at the top of [phase 1](phase-01-first-impression.md).
 
 Items 81, 82 and 84 are one project on the **Supabase Free plan**. They also show full-stack work to employers: authentication, row-level security and offline sync.
 - **Project:** a new project named "PracticeWorld". The two AccessFlow projects are paused, and paused projects don't count toward the 2-active-project limit. If AccessFlow is ever restored, check that limit first. AccessFlow itself is not touched.

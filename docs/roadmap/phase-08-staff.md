@@ -1,6 +1,6 @@
 # Phase 8: Staff side 2.0 (items 71–80)
 
-Back to the [roadmap](../ROADMAP.md). Shared conventions are at the top of [phase 1](phase-01-first-impression.md).
+Back to the [finished roadmap](../archive/ROADMAP-100-steps-2026-12.md). Shared conventions are at the top of [phase 1](phase-01-first-impression.md).
 
 Every staff string goes through `staffT` with Spanish, Portuguese and Haitian Creole rows. `tests/staff-language.test.js` fails if a translation is missing or changes a number, citation, time or placeholder.
 

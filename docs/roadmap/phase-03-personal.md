@@ -1,6 +1,6 @@
 # Phase 3: Getting started and making it yours (items 21–30)
 
-Back to the [roadmap](../ROADMAP.md). Shared conventions are at the top of [phase 1](phase-01-first-impression.md).
+Back to the [finished roadmap](../archive/ROADMAP-100-steps-2026-12.md). Shared conventions are at the top of [phase 1](phase-01-first-impression.md).
 
 Build item 26 (several players) early in this phase, because it changes how every module saves data.
 
