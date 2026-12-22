@@ -78,6 +78,12 @@ const practiceLoader = (() => {
     resume: ["src/resume.js", "src/job-application.js"],
     stories: [
       "src/story-deep.js",
+      "src/story-paths.js",
+      "src/story-paths-life.js",
+      "src/story-paths-places.js",
+      "src/story-paths-work.js",
+      "src/story-paths-jobs.js",
+      "src/story-paths-care.js",
       "src/stories-online.js",
       "src/stories-health.js",
       "src/stories-people.js",

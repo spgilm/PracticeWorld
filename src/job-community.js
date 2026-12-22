@@ -3588,6 +3588,17 @@ const jobCommunity = (() => {
   ];
   // Twelve stories have a longer version that remembers what you did (story-deep.js).
   (typeof module !== "undefined" ? require("./story-deep.js") : deepStories).apply(stories);
+  // The short ones get more ways to go (story-paths.js).
+  if (typeof module !== "undefined")
+    require("./story-paths.js").apply(
+      stories,
+      require("./story-paths-life.js"),
+      require("./story-paths-places.js"),
+      require("./story-paths-work.js"),
+      require("./story-paths-jobs.js"),
+      require("./story-paths-care.js")
+    );
+  else storyPaths.apply(stories, storyPathsLife, storyPathsPlaces, storyPathsWork, storyPathsJobs, storyPathsCare);
   const api = { groups, sections, stories, placeKinds, tracks };
   if (typeof module !== "undefined") module.exports = api;
   else globalThis.jobCommunity = api;

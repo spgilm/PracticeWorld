@@ -1,0 +1,45 @@
+/**
+ * story-paths.js — Adds more ways a story can go (roadmap items 216–230) without copying the story. The branches are in
+ * story-paths-life.js, -places.js and -work.js. Lines that stay the same keep their recorded voice.
+ */
+const storyPaths = (() => {
+  "use strict";
+  /**
+   * @param {object[]} stories Stories for engine.js. Changed in place.
+   * @param {...Object<string,object>} sets Changes by story id. The keys are explained in story-paths-life.js.
+   * @returns {object[]} The same list.
+   */
+  function apply(stories, ...sets) {
+    const byId = new Map(stories.map(s => [s.id, s]));
+    for (const [id, changes] of sets.flatMap(set => Object.entries(set))) {
+      const story = byId.get(id);
+      if (!story) throw Error("No story to change: " + id);
+      // Whole steps first, so the other keys can change those, too.
+      const [steps, parts] = [[], []];
+      for (const entry of Object.entries(changes)) (/[.+~]/.test(entry[0]) ? parts : steps).push(entry);
+      story.nodes = Object.fromEntries(Object.entries({ ...story.nodes, ...Object.fromEntries(steps) }).filter(([, node]) => node));
+      for (const [key, value] of parts) {
+        const [, step, index] = /^([\w-]+)(?:\.(\d+)|\+|~)$/.exec(key) || [],
+          node = story.nodes[step];
+        if (!node || (index && !node.choices?.[index])) throw Error("No such step: " + id + " " + key);
+        if (key.endsWith("+")) story.nodes[step] = { ...node, choices: [...node.choices, value] };
+        else if (key.endsWith("~")) story.nodes[step] = { ...node, ...value };
+        else
+          story.nodes[step] = {
+            ...node,
+            choices: node.choices.map((choice, i) =>
+              i !== Number(index)
+                ? choice
+                : Array.isArray(value)
+                  ? { ...choice, or: [...(choice.or || []), ...value] }
+                  : { ...choice, ...value }
+            )
+          };
+      }
+      story.branched = true;
+    }
+    return stories;
+  }
+  return { apply };
+})();
+if (typeof module === "object" && module.exports) module.exports = storyPaths;

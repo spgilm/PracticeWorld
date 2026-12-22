@@ -2,7 +2,8 @@
 /** Stories that can go more than one way (roadmap items 216–230): the engine, the map of a story and the authored branches. */
 const test=require("node:test"), assert=require("node:assert/strict");
 const E=require("../src/engine.js"), M=require("../src/story-map.js"), {auditGraph}=require("../scripts/scenario-audit.js");
-const {placeKinds}=require("../src/job-community.js"), eventStories=Object.values(require("../src/town-event-stories.js")).flat(), texts=require("../src/phone-sims.js").texts;
+const {placeKinds,stories}=require("../src/job-community.js"), paths=require("../src/story-paths.js"), sets=["life","places","work","jobs","care"].map(name=>require("../src/story-paths-"+name+".js"));
+const eventStories=Object.values(require("../src/town-event-stories.js")).flat(), texts=require("../src/phone-sims.js").texts;
 
 const pick=(label,next,feedback,more)=>({label,next,feedback,...more});
 const story=()=>({id:"walk",title:"A walk",setting:"park",cast:["Nia"],start:"a",nodes:{
@@ -90,4 +91,39 @@ test("the text threads with a friend and a supervisor go on for several turns an
     assert.ok(report.steps.max>=3&&report.endings.length>=5,id); assert.deepEqual(report.missing.edges,[]);
     assert.ok(Object.values(s.nodes).some(n=>n.choices?.some(c=>c.or)),id);
   }
+});
+
+test("every short work and community story was given more ways to go, and each change belongs to one set",()=>{
+  const ids=sets.flatMap(set=>Object.keys(set));
+  assert.equal(new Set(ids).size,ids.length); assert.ok(ids.length>=111,ids.length+" stories");
+  const names=new Set([...stories,...eventStories].flatMap(s=>s.cast));
+  let other=0;
+  for(const s of stories){
+    const report=auditGraph(s), nodes=Object.values(s.nodes);
+    for(const list of Object.values(report.missing)) assert.deepEqual(list,[],s.id);
+    for(const n of nodes){
+      if(n.at) assert.ok([...placeKinds,"bowling"].includes(n.at),s.id+" "+n.at);
+      for(const who of n.with||[]) assert.ok(names.has(who),s.id+" "+who);
+      if(n.end) continue;
+      assert.ok(n.choices.length<=4,s.id); assert.equal(new Set(n.choices.map(c=>c.label)).size,n.choices.length,s.id);
+    }
+    if(!ids.includes(s.id)) continue;
+    assert.ok(s.branched,s.id); assert.ok(report.steps.max>=3,s.id+" is "+report.steps.max+" steps"); assert.ok(report.endings.length>=3,s.id+" has "+report.endings.length+" endings");
+    // Loss has no surprises. Everything else can go another way.
+    if(s.group==="loss") assert.ok(nodes.every(n=>(n.choices||[]).every(c=>!c.or)),s.id);
+    else assert.ok(nodes.some(n=>n.choices?.some(c=>c.or)),s.id+" always goes the same way");
+    other+=nodes.flatMap(n=>n.choices||[]).filter(c=>c.or).length;
+  }
+  assert.ok(other>=105,other+" choices can go another way");
+});
+
+test("a change names a story and a step that exist, and leaves the first story as it was",()=>{
+  const plain=()=>({id:"s",nodes:{a:{text:"A",choices:[pick("1","b","f"),pick("2","b","f")]},b:{text:"B",end:true}}}), first=plain(), before=JSON.stringify(first.nodes), kept=first.nodes;
+  paths.apply([first],{s:{"a.0":[{next:"c",feedback:"g"}],"a.1":{sets:"x"},"a+":pick("3","b","f"),"b~":{time:"Later"},c:{text:"C",end:true}}});
+  assert.equal(JSON.stringify(kept),before);
+  assert.deepEqual(first.nodes.a.choices.map(c=>[c.label,c.or?.length,c.sets]),[["1",1,undefined],["2",undefined,"x"],["3",undefined,undefined]]);
+  assert.equal(first.nodes.b.time,"Later");
+  paths.apply([first],{s:{c:null}}); assert.ok(!("c" in first.nodes));
+  assert.throws(()=>paths.apply([plain()],{other:{}}),/No story/);
+  for(const key of ["z+","a.7","z~"]) assert.throws(()=>paths.apply([plain()],{s:{[key]:{}}}),/No such step/);
 });
