@@ -27,7 +27,8 @@ jobs:
       - run: npm install --no-save --package-lock=false @guidepup/guidepup@0.41.1 @guidepup/setup@0.30.0 playwright@1.51.1
       - run: npx playwright install ${{ matrix.browser }}
       - name: Let the screen reader be driven
-        run: npx @guidepup/setup setup --ci
+        run: npx @guidepup/setup setup --ci && npx @guidepup/setup install ${{ matrix.reader }}
+        shell: bash
       - name: Listen to five paths
         shell: bash
         run: |
