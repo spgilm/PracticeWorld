@@ -75,8 +75,8 @@ async function tabThrough(page,limit=260){
   for(let i=0;i<limit;i++){
     await page.keyboard.press("Tab");
     let at=await page.evaluate(stop);
-    // A window that is still scrolling to the control gets a moment to arrive.
-    if(at?.covered){ await page.waitForTimeout(250); at=await page.evaluate(stop); }
+    // A window that is still scrolling to the control gets a moment to arrive: up to a second on a busy test computer.
+    for(let tries=0;at?.covered&&tries<4;tries++){ await page.waitForTimeout(250); at=await page.evaluate(stop); }
     if(!at){ if(++turns>1) break; continue; }
     if(!at.ring) rings.add(at.label);
     if(at.covered) covers.add(at.label+" by "+at.by);

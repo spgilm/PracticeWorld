@@ -24,7 +24,7 @@ jobs:
         with:
           node-version: '24' # guidepup needs 24
       - run: node scripts/build.js
-      - run: npm install --no-save --package-lock=false @guidepup/guidepup@0.41.1 @guidepup/setup@0.30.0 @guidepup/playwright@0.21.0 playwright@1.51.1 @playwright/test@1.51.1
+      - run: npm install --no-save --package-lock=false @guidepup/guidepup@0.41.1 @guidepup/setup@0.30.0 @guidepup/playwright@0.21.0 playwright@1.62.1 @playwright/test@1.62.1
       - run: npx playwright install ${{ matrix.browser }}
       - name: Let the screen reader be driven
         run: npx @guidepup/setup setup --ci && npx @guidepup/setup install ${{ matrix.reader }}

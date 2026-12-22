@@ -6,7 +6,7 @@ This checkpoint covers the transfer from Claude through the Phase 8 Codex passes
 
 Built: 107–109 · 182–193 · 195, 197, 198 and most of 196. Still open: 110 (Sean checks the wording first), the rest of 196, and 200's release tag.
 
-- **A commit without checks deploys at once.** Render deploys a commit once its checks pass, and a commit marked `[skip ci]` has none. Workflows that save pictures, video or voices make such commits, so they now wait until main has passed (`scripts/save-when-ready.sh`). Don't push your own `[skip ci]` commits on top of unchecked work.
+- **A commit without checks deploys at once.** Render deploys a commit once its checks pass, and a commit marked `[skip ci]` has none. Workflows that save pictures, video or voices make such commits, so they now wait until main has passed (`scripts/save-when-ready.sh`). Don't push your own `[skip ci]` commits on top of unchecked work. A workflow started by hand counts as a check of the newest commit, too. Start one after the deploy, not before, or Render waits for it.
 - **Source is laid out by Prettier** (`.prettierrc.json`). Run `npx prettier@3.10.3 --write "src/*.js" "scripts/*.js" "*.js"` before a commit; the `tidy` job fails otherwise. Drawings and generated files are left out (`.prettierignore`). `eslint.config.js` collects the names all scripts share, so an unknown name is a real mistake. `jsconfig.json` lists the modules whose comment types are checked. Add to that list when you write a new pure module.
 - **Tests that read source text** must not depend on spacing. Use `\s*` in patterns.
 - **Styles are in `styles/`** (nine files). See [STYLE_GUIDE](STYLE_GUIDE.md). There is no `style.css` in the repository; the build makes it.
