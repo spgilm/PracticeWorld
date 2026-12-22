@@ -7,6 +7,76 @@
   "use strict";
   const words = typeof module !== "undefined" ? require("./data.js").words : globalThis.practiceWords;
 
+  // Unversioned stories retain their original format, recordings and history shape.
+  // Version 1 is opt-in for new authored graphs; facts are bounded boolean flags (absent = false).
+  const token = value => typeof value === "string" && /^[a-z][a-z0-9-]{0,63}$/.test(value);
+  const text = value => typeof value === "string" && Boolean(value.trim());
+  const isV1 = scenario => scenario.schemaVersion === 1;
+
+  /** Check stable author-supplied identities, declared facts and explicit voluntary exits. */
+  function validateVersion(scenario) {
+    if (scenario.schemaVersion === undefined) return;
+    if (!isV1(scenario)) throw Error("Unsupported scenario schema");
+    const registry = scenario.factRegistry;
+    if (!token(scenario.id) || !registry || typeof registry !== "object" || Array.isArray(registry)) throw Error("Invalid schema");
+    const facts = Object.keys(registry);
+    if (facts.length > 16) throw Error("Fact budget exceeded");
+    for (const [key, fact] of Object.entries(registry)) {
+      if (!token(key) || fact?.type !== "boolean" || (fact.group !== undefined && !token(fact.group))) {
+        throw Error("Invalid fact declaration");
+      }
+    }
+    const set = new Set(),
+      used = new Set(),
+      ids = new Set(),
+      outcomes = new Set();
+    function read(fact) {
+      if (fact === undefined) return;
+      if (!token(fact) || !Object.hasOwn(registry, fact)) throw Error("Undeclared fact");
+      used.add(fact);
+    }
+    function variants(list, field) {
+      if (list === undefined) return;
+      if (!Array.isArray(list)) throw Error("Invalid conditional variant");
+      const guards = new Set();
+      for (const variant of list) {
+        if (!variant || !token(variant.has) || guards.has(variant.has) || !text(variant[field])) throw Error("Invalid conditional variant");
+        guards.add(variant.has);
+        read(variant.has);
+      }
+    }
+    for (const [key, node] of Object.entries(scenario.nodes || {})) {
+      if (!token(key) || !node || !text(node.text)) throw Error("Invalid versioned node");
+      variants(node.when, "text");
+      if (node.end === true) {
+        if (!token(node.outcomeId) || outcomes.has(node.outcomeId)) throw Error("Invalid outcome identity");
+        outcomes.add(node.outcomeId);
+        continue;
+      }
+      if (!Array.isArray(node.choices)) throw Error("Missing choices");
+      let canStop = false;
+      for (const choice of node.choices) {
+        if (!choice || !token(choice.id) || ids.has(choice.id)) throw Error("Invalid choice identity");
+        ids.add(choice.id);
+        if (choice.needs && choice.needs === choice.unless) throw Error("Contradictory choice conditions");
+        read(choice.needs);
+        read(choice.unless);
+        if (choice.sets !== undefined) {
+          if (!token(choice.sets) || !Object.hasOwn(registry, choice.sets)) throw Error("Undeclared fact");
+          set.add(choice.sets);
+        }
+        variants(choice.feedbackWhen, "feedback");
+        if (choice.exit === true) {
+          const target = scenario.nodes[choice.next];
+          if (choice.needs || choice.unless || !target?.end || target.outcomeId !== "stopped") throw Error("Invalid voluntary exit");
+          canStop = true;
+        }
+      }
+      if (!canStop) throw Error("Missing voluntary exit");
+    }
+    if (facts.some(fact => !set.has(fact) || !used.has(fact))) throw Error("Unused or unset declared fact");
+  }
+
   /**
    * Validate a finite branching scenario before admitting it to practice.
    * @param {object} scenario - Authored graph with a stable ID, start node and node dictionary.
@@ -16,6 +86,7 @@
     if (!scenario || !scenario.id || !scenario.nodes || !Object.hasOwn(scenario.nodes, scenario.start)) {
       throw Error("Invalid start");
     }
+    validateVersion(scenario);
     const seen = new Set();
     const active = new Set();
     // Facts a choice can set. A condition on a fact nobody sets would never come true.
@@ -86,14 +157,31 @@
     if (node.end || !Number.isInteger(index) || index < 0 || index >= node.choices.length) throw Error("Invalid transition");
     const choice = node.choices[index];
     if (!shows(choice, state.facts || [])) throw Error("Invalid transition");
-    const facts = choice.sets ? [...new Set([...(state.facts || []), choice.sets])] : state.facts;
+    const before = state.facts || [];
+    if (isV1(scenario) && choice.sets) {
+      const group = scenario.factRegistry[choice.sets]?.group;
+      if (group && before.some(fact => fact !== choice.sets && scenario.factRegistry[fact]?.group === group)) {
+        throw Error("Conflicting scenario facts");
+      }
+    }
+    const facts = choice.sets ? [...new Set([...before, choice.sets])] : state.facts;
+    const feedback = isV1(scenario) ? (choice.feedbackWhen || []).find(variant => before.includes(variant.has))?.feedback : undefined;
+    const entry = { label: choice.label, feedback: feedback || choice.feedback, ...(isV1(scenario) ? { choiceId: choice.id } : {}) };
     return {
       id: scenario.id,
       node: choice.next,
-      history: [...state.history, { label: choice.label, feedback: choice.feedback }],
+      history: [...state.history, entry],
       ...(facts ? { facts } : {}),
       ...(choice.mood ? { mood: choice.mood } : {})
     };
+  }
+
+  /** Select a versioned choice by identity rather than by its position or translated label. */
+  function selectId(scenario, state, id) {
+    if (!isV1(scenario)) throw Error("Choice identity requires schema 1");
+    if (state.id !== scenario.id || !Object.hasOwn(scenario.nodes, state.node)) throw Error("Scenario mismatch");
+    const index = (scenario.nodes[state.node].choices || []).findIndex(choice => choice.id === id);
+    return select(scenario, state, index);
   }
 
   /** Whether a choice is offered, given what has happened so far. */
@@ -110,6 +198,7 @@
     return {
       text: variant ? variant.text : node.text,
       end: node.end === true,
+      ...(isV1(scenario) && node.end === true ? { outcomeId: node.outcomeId } : {}),
       ...(!variant && node.short ? { short: node.short } : {}),
       choices: (node.choices || []).map((choice, index) => ({ ...choice, index })).filter(choice => shows(choice, facts))
     };
@@ -141,9 +230,10 @@
    */
   function otherWay(scenario, path, seen) {
     for (let i = path.length - 2; i >= 0; i--) {
-      const taken = path[i + 1].history.at(-1).label;
+      const taken = path[i + 1].history.at(-1);
       for (const choice of look(scenario, path[i]).choices) {
-        if (choice.label !== taken && endings(scenario, select(scenario, path[i], choice.index)).some(end => !seen.includes(end))) return i;
+        const different = taken.choiceId ? choice.id !== taken.choiceId : choice.label !== taken.label;
+        if (different && endings(scenario, select(scenario, path[i], choice.index)).some(end => !seen.includes(end))) return i;
       }
     }
     return -1;
@@ -184,7 +274,7 @@
     return { text: "Thank you for communicating with me. You can tell me more, change the subject or stop.", paused: false };
   }
 
-  const api = { validate, begin, select, compose, reply, look, endings, otherWay };
+  const api = { validate, begin, select, selectId, compose, reply, look, endings, otherWay };
   if (typeof module !== "undefined") module.exports = api;
   else globalThis.practiceEngine = api;
 })();

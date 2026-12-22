@@ -38,6 +38,19 @@ jobs:
         with:
           node-version: '22'
       - run: node --test tests/*.test.js
+      - name: Generate deterministic authored scenario coverage ledger
+        if: always()
+        run: |
+          node scripts/scenario-audit.js > scenario-coverage.json
+          node -e 'const report = require("./scenario-coverage.json"); console.log(JSON.stringify(report.totals)); console.log("Legacy findings:", JSON.stringify(report.legacyFindings))'
+      - name: Retain scenario coverage ledger
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: scenario-coverage
+          path: scenario-coverage.json
+          if-no-files-found: error
+          retention-days: 7
       - name: Syntax-check all JavaScript source, test and build scripts
         run: |
           find src scripts tests browser-tests -name '*.js' -print0 | xargs -0 -n 1 node --check

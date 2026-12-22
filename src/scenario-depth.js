@@ -775,6 +775,313 @@ academy-working-alone|staff|After a fictional safety concern is addressed, the n
       "You kept your information safe while considering next steps."
     ]
   };
+  // Ten player pilots use scene-specific later decisions, not just scene-specific introductions.
+  // Each contains the same profile fields plus the two second-stage prompts and conditional guidance.
+  const pilots = {
+    "skill-find": [
+      "The ride timetable ends before the shift would finish.",
+      "The hiring contact says they can review other shifts tomorrow.",
+      "The last shared ride leaves at 6, and the job ends at 7.",
+      "The employer offers an earlier shift with fewer hours.",
+      "Check whether an earlier shift fits my week",
+      "It could fit, but you want time to compare the hours.",
+      "Leave this opening aside while I look at other jobs",
+      "You keep looking without agreeing to a ride you do not have.",
+      "Ask for the proposed hours in writing",
+      "You can compare the actual hours and your ride.",
+      "Ask if a later start on another day is possible",
+      "The employer says they will check the schedule.",
+      "You have some possible hours, but nothing has been agreed yet.",
+      "Accept the next conversation about hours",
+      "Keep looking before I make a decision",
+      "The first opening may not match your travel plans.",
+      "Look at a different opening that fits my ride",
+      "Leave the search for another day",
+      "You have a plan to discuss a shift that fits your travel needs.",
+      "You kept your options open rather than taking a shift without a ride.",
+      "Because you asked about hours, you can compare the proposed shift with the ride timetable.",
+      "The ride is still a real part of the decision."
+    ],
+    "skill-application": [
+      "Your reference replies that they are busy this week.",
+      "The hiring contact says a different reference may be fine.",
+      "You have the person's permission to ask, but not their answer yet.",
+      "The hiring contact asks whether a former coworker knows your work.",
+      "Save the application until I hear back",
+      "The draft stays ready without sharing their details.",
+      "Ask another person whether they would be comfortable",
+      "They say they need to check their schedule first.",
+      "Ask what kind of reference the employer needs",
+      "You know what information to request.",
+      "Ask for extra time to finish the application",
+      "The employer offers to hold the draft for a few days.",
+      "A possible reference is available, but they have not yet said yes.",
+      "Wait for their permission before sending",
+      "Leave the reference field for a later conversation",
+      "The first person may not be available by the deadline.",
+      "Use another reference after they agree",
+      "Save the draft for another opening",
+      "You can finish when your reference has agreed.",
+      "You did not share another person's details without their permission.",
+      "The employer clarified the kind of reference they need; you can check permission next.",
+      "You can ask someone else without assuming they will agree."
+    ],
+    "skill-interview": [
+      "The interviewer waits while you think.",
+      "The interviewer asks the question with a simpler example.",
+      "The question is about a time you changed plans at work.",
+      "The new question is clearer, but you still want to think.",
+      "Describe one real example in my own words",
+      "The interviewer asks what you did next.",
+      "Say I need a little more time to think",
+      "The interviewer moves to another question for now.",
+      "Ask if a school or volunteer example counts",
+      "The interviewer says either is fine.",
+      "Ask to return to this question after the next one",
+      "The interviewer agrees to come back to it.",
+      "You have an example and a chance to explain what you learned.",
+      "Finish the example in my own way",
+      "Ask if I can add the detail later",
+      "You do not have to think of an example immediately.",
+      "Offer a different example I feel comfortable sharing",
+      "Move on to the next question",
+      "You communicated in your own words at your own pace.",
+      "You chose what and when to share during the interview.",
+      "The interviewer clarified the question; you can decide which example fits.",
+      "Taking more time is another way to answer."
+    ],
+    "skill-customer": [
+      "The directory says aisle 6, but the shelf is empty.",
+      "Your coworker says the item might be in seasonal stock.",
+      "The customer says they need the item today.",
+      "The coworker offers to check the stock list while you stay with the customer.",
+      "Explain that the directory may be out of date",
+      "The customer asks whether any similar item is available.",
+      "Ask before involving another coworker",
+      "The customer says they would like another check.",
+      "Tell the customer what we know so far",
+      "The customer appreciates the update.",
+      "Offer to check with the service desk",
+      "The customer says they have only a few minutes.",
+      "The item may be available, but its location is still uncertain.",
+      "Let the customer choose whether to wait or look elsewhere",
+      "Offer to direct them to customer service",
+      "The customer may prefer a different item or another store.",
+      "Show options if the customer wants them",
+      "Let the customer continue on their own",
+      "The customer received a clear update and could choose their next step.",
+      "You offered another route without promising stock you could not confirm.",
+      "Your coworker checked the list; tell the customer what is confirmed and what is not.",
+      "The directory was not enough, and that is okay."
+    ],
+    "skill-bank": [
+      "The written account summary lists a different monthly fee.",
+      "Your trusted person notices that some benefits depend on how the account is used.",
+      "You only came to make a deposit; changing accounts can wait.",
+      "The teller offers a side-by-side account summary.",
+      "Keep my current account for today",
+      "Your deposit continues as planned.",
+      "Take the information home to compare later",
+      "The teller gives you a copy.",
+      "Ask the teller to explain the fee in plain words",
+      "You have a clearer account summary.",
+      "Ask for time to review without signing anything",
+      "The teller says you can decide another day.",
+      "You now have information about both accounts; no change has been made.",
+      "Review the differences before deciding",
+      "Keep my current account while I think",
+      "You might find that your current account suits you.",
+      "Keep using my current account",
+      "Make another appointment if I want",
+      "You made space to review the account options before deciding.",
+      "You kept control of whether and when to make an account change.",
+      "Your trusted person helped compare; the decision still belongs to you.",
+      "There is no need to change accounts during a deposit."
+    ],
+    "skill-checkout": [
+      "The receipt shows the same item twice.",
+      "The service desk asks to see the receipt and the item.",
+      "The store worker says they need to check the register.",
+      "The worker finds the second charge and checks the return process.",
+      "Wait while the worker checks the receipt",
+      "The worker confirms the duplicate charge.",
+      "Ask when I could return if I cannot wait",
+      "The worker explains the desk hours.",
+      "Ask how the duplicate charge will be corrected",
+      "The worker explains the store's process.",
+      "Ask if I can keep a record of the question",
+      "The worker offers a note with the next step.",
+      "The duplicate charge has been identified; a correction may take time.",
+      "Review the correction before leaving",
+      "Ask when to check again",
+      "There is still a question about when the correction will appear.",
+      "Keep the receipt and follow up later",
+      "Leave the question open for now",
+      "You know what was corrected or when to follow up.",
+      "You kept a record of the issue without having to settle it immediately.",
+      "The service desk confirmed the charge; you can review the proposed correction.",
+      "The receipt is useful if the first conversation does not settle it."
+    ],
+    "skill-bus-late": [
+      "The destination sign shows a different final stop.",
+      "The driver says this bus passes near, but not at, your usual stop.",
+      "The printed timetable and the bus sign do not match.",
+      "The driver points out a transfer stop you do not know.",
+      "Wait and check the route information",
+      "The next bus is shown as arriving later.",
+      "Ask about a familiar route instead",
+      "You learn another route is still running.",
+      "Ask the driver where the bus stops and how to transfer",
+      "You get the stop names, but must decide if that plan works.",
+      "Ask transit staff when the usual bus is due",
+      "You learn there is a delay.",
+      "You have two possible routes, with different arrival times.",
+      "Use a confirmed route that feels right for me",
+      "Wait for a route I know",
+      "The replacement route may not work for you today.",
+      "Tell the person expecting me that I may arrive later",
+      "Change my outing plan",
+      "You chose a route based on confirmed information.",
+      "You changed the plan when the route did not fit your needs.",
+      "The driver explained an alternative; you can decide whether the transfer is right for you.",
+      "It is okay to wait for a familiar route."
+    ],
+    "skill-ask-out": [
+      "Dana says she appreciates having space.",
+      "Dana says she would rather not set a time to discuss it yet.",
+      "A few days pass and Dana has not brought up the invitation.",
+      "Dana says she enjoys being friends, but is not ready for a date.",
+      "Make my own plans without waiting for an answer",
+      "You enjoy your afternoon without expecting a reply.",
+      "Leave the invitation with Dana",
+      "Dana can decide if she wants to return to it.",
+      "Say I respect her answer and ask what feels comfortable",
+      "Dana says being friends is fine for now.",
+      "Let her know she does not need to explain",
+      "Dana thanks you for respecting her choice.",
+      "You have different preferences about the invitation.",
+      "Let the invitation go and keep my own plans",
+      "Give both of us more space",
+      "You might want time before deciding how to stay in touch.",
+      "Take some time for myself",
+      "Leave the conversation without another invitation",
+      "You respected Dana's choice and made your own plans.",
+      "You gave both people room to decide what comes next.",
+      "Dana answered in her own time; you can respect that and choose your own next step.",
+      "You can choose how to spend your time without asking again."
+    ],
+    "skill-new-friend": [
+      "You make weekend plans on your own.",
+      "Your friend replies that they have been busy and may be free later.",
+      "You wonder whether to invite them to an event next week.",
+      "Your friend says they cannot promise a date yet.",
+      "Make an invitation with no pressure to answer",
+      "Your friend can decide when they know their plans.",
+      "Enjoy the event on my own or with another friend",
+      "Your afternoon does not depend on a reply.",
+      "Ask whether they would prefer to plan another time",
+      "Your friend says they will reach out when free.",
+      "Say no worries and keep my own plans",
+      "You both have room for your own schedules.",
+      "You have not agreed on a time to meet.",
+      "Make a plan that does not require their answer",
+      "Leave the invitation open without checking again",
+      "Your friend may not be free for this event.",
+      "Do something I enjoy with my time",
+      "Wait to hear from them another day",
+      "You kept your plans flexible while respecting your friend's time.",
+      "You chose how to spend your time without pressuring your friend.",
+      "Your friend shared their schedule; you can leave room for their choice.",
+      "Making your own plans does not mean the friendship is over."
+    ],
+    "skill-library-card": [
+      "The card number looks right, but the scanner still does not accept it.",
+      "The desk worker says the card may not be activated yet.",
+      "The library desk is busy and you have another appointment soon.",
+      "The worker offers to look up the fictional account while you wait.",
+      "Ask whether the book can be held while I return later",
+      "The desk worker puts the book aside for you.",
+      "Choose to browse now and borrow another time",
+      "You can stay without checking anything out.",
+      "Ask what information the library needs to activate the card",
+      "The worker explains the next step.",
+      "Ask how long the check might take",
+      "The worker estimates a few minutes.",
+      "The library is checking the card, and you can choose whether to wait.",
+      "Wait if I have time and feel comfortable",
+      "Ask if I can come back another day",
+      "The card question may take longer than your visit.",
+      "Keep my book on hold if that is available",
+      "Return another day",
+      "You know how the library can help with your card.",
+      "You kept your own schedule and left borrowing for later.",
+      "The desk worker explained the check; you can decide how much time to spend.",
+      "You can use the library even while the card question is open."
+    ]
+  };
+  // Immediate response and later consequence are distinct. The middle feedback is based on the remembered route.
+  const pilotConsequences = {
+    "skill-find": [
+      "The employer notes the hours you can work.",
+      "The hiring contact checks the earlier shift with you.",
+      "Two days later, the employer offers an interview for the earlier shift. You still decide whether to accept it.",
+      "The next week, you find another job listing with hours that fit the ride."
+    ],
+    "skill-application": [
+      "The draft remains ready to send when you have permission.",
+      "The hiring contact says a reference can be added after you confirm permission.",
+      "The next day, a former coworker agrees to be a reference. You can decide when to submit the draft.",
+      "A few days later, you find another opening and still have your draft ready."
+    ],
+    "skill-interview": [
+      "The interviewer listens to your example and asks what happened next.",
+      "The interviewer repeats the key part of the question and listens to your example.",
+      "After the interview, you can remember which way of answering felt comfortable. You can choose to ask for that again.",
+      "The interview moves on. Later, you decide which examples you would like to practice before another interview."
+    ],
+    "skill-customer": [
+      "The customer decides whether to wait for another check.",
+      "Your coworker confirms the stock list with you; the customer chooses what to do.",
+      "Later that shift, the customer returns for the item after finding it with another worker. You can update the directory if the lead asks.",
+      "The customer decides to look elsewhere. Later, your lead checks the directory so another worker has clearer information."
+    ],
+    "skill-bank": [
+      "The teller gives you the account summary and finishes your deposit.",
+      "Your trusted person reviews the summary with you, without deciding for you.",
+      "At home later, you compare the two summaries. The current account is unchanged while you decide.",
+      "Later in the week, you choose whether to make another appointment. Your current account is still open."
+    ],
+    "skill-checkout": [
+      "The worker gives you the correction details.",
+      "The desk worker reviews the receipt with you and explains when the change may show.",
+      "A few days later, you can compare the correction with your record. You know who to contact if it is not there.",
+      "When you have time, you can return with the receipt and ask about the charge. The issue did not have to be settled during your first visit."
+    ],
+    "skill-bus-late": [
+      "You choose one of the confirmed travel options.",
+      "The transit worker explains where the route goes before you choose.",
+      "Later, you reach the destination or update your arrival plan. You can save the confirmed route for future trips.",
+      "Later in the day, you decide whether the outing still works with the changed travel plan."
+    ],
+    "skill-ask-out": [
+      "Dana hears that you respect her choice.",
+      "Dana says she appreciates that she does not have to give an answer today.",
+      "Later in the week, you make plans you enjoy. Dana can decide whether she wants to be in touch.",
+      "A few days later, you decide whether you would like to spend time with friends or on your own. Dana does not owe an answer."
+    ],
+    "skill-new-friend": [
+      "Your friend knows the invitation is optional.",
+      "Your friend says they will let you know when they are free.",
+      "The weekend comes and you enjoy your own plan. Your friend can make an invitation another time.",
+      "A few days later, you have your own plans and decide whether to leave the conversation open."
+    ],
+    "skill-library-card": [
+      "The desk worker explains when the card check can be completed.",
+      "The worker checks the fictional card with you and tells you what remains to do.",
+      "On your next library visit, you can ask about the card or pick up the book if it is still held.",
+      "Later in the week, you decide whether to return. You still have other ways to enjoy the library."
+    ]
+  };
   const entries = rows.map(row => {
     const [id, profile, prompt, first, second] = row.split("|");
     return [id, Object.freeze({ profile, prompt, first, second })];
@@ -782,9 +1089,9 @@ academy-working-alone|staff|After a fictional safety concern is addressed, the n
   const catalog = Object.freeze(Object.fromEntries(entries));
   const ids = Object.freeze(Object.keys(catalog));
   const stop = "Stop here";
-  const c = (label, next, feedback, sets) => ({ label, next, feedback, ...(sets ? { sets } : {}) });
+  const c = (id, label, next, feedback, sets) => ({ id, label, next, feedback, ...(sets ? { sets } : {}) });
   const n = (text, choices, when) => ({ text, choices, ...(when ? { when } : {}) });
-  const end = text => ({ text, end: true });
+  const end = (outcomeId, text) => ({ outcomeId, text, end: true });
 
   /**
    * Build a new finite graph from a curated source ID. The base outcome remains complete.
@@ -796,6 +1103,9 @@ academy-working-alone|staff|After a fictional safety concern is addressed, the n
   function build(id) {
     if (!Object.hasOwn(catalog, id)) throw Error("Unknown curated follow-up");
     const record = catalog[id];
+    const pilot = pilots[id];
+    const consequences = pilotConsequences[id];
+    const profile = pilot ? [...pilot.slice(0, 2), ...pilot.slice(4, 20)] : profiles[record.profile];
     const [
       ownBefore,
       supportBefore,
@@ -815,37 +1125,52 @@ academy-working-alone|staff|After a fictional safety concern is addressed, the n
       alternativeB,
       resolved,
       changed
-    ] = profiles[record.profile];
-    const pause = () => c(stop, "stopped", "Stopping is a valid choice.");
-    const startChoices = [c(record.first, "own", ownBefore, "own"), c(record.second, "supported", supportBefore, "support"), pause()];
-    const ownChoices = [c(ownA, "check", ownFeedbackA), c(ownB, "alternative", ownFeedbackB), pause()];
-    const supportChoices = [c(supportA, "check", supportFeedbackA), c(supportB, "alternative", supportFeedbackB), pause()];
-    const checkChoices = [c(checkA, "resolved", resolved), c(checkB, "later", "You can ask for more time or information."), pause()];
-    const alternativeChoices = [
-      c(alternativeA, "changed", changed),
-      c(alternativeB, "later", "You can leave this decision open."),
-      pause()
+    ] = profile;
+    const pause = from => ({ ...c(from + "-stop", stop, "stopped", "Stopping is a valid choice."), exit: true });
+    const startChoices = [
+      c("start-own", record.first, "own", ownBefore, "own"),
+      c("start-support", record.second, "supported", supportBefore, "support"),
+      pause("start")
     ];
-    const checkWhen = [{ has: "support", text: check + " You can use support without taking away anyone's choice." }];
-    const alternativeWhen = [{ has: "own", text: alternative + " The first approach is not the only option." }];
+    const ownChoices = [c("own-check", ownA, "check", ownFeedbackA), c("own-alternative", ownB, "alternative", ownFeedbackB), pause("own")];
+    const supportChoices = [
+      c("support-check", supportA, "check", supportFeedbackA),
+      c("support-alternative", supportB, "alternative", supportFeedbackB),
+      pause("support")
+    ];
+    const checkChoices = [
+      c("check-resolve", checkA, "resolved", consequences ? consequences[0] : resolved),
+      c("check-defer", checkB, "later", "You can ask for more time or information."),
+      pause("check")
+    ];
+    if (consequences) checkChoices[0].feedbackWhen = [{ has: "support", feedback: consequences[1] }];
+    const alternativeChoices = [
+      c("alternative-change", alternativeA, "changed", changed),
+      c("alternative-defer", alternativeB, "later", "You can leave this decision open."),
+      pause("alternative")
+    ];
+    const checkWhen = [{ has: "support", text: pilot ? pilot[20] : check + " You can use support without taking away anyone's choice." }];
+    const alternativeWhen = [{ has: "own", text: pilot ? pilot[21] : alternative + " The first approach is not the only option." }];
     return {
       id: "depth-" + id,
+      schemaVersion: 1,
+      factRegistry: { own: { type: "boolean", group: "approach" }, support: { type: "boolean", group: "approach" } },
       start: "start",
       nodes: {
         start: n(record.prompt, startChoices),
-        own: n("What if the first step is not enough?", ownChoices),
-        supported: n("What would you like to happen next?", supportChoices),
+        own: n(pilot ? pilot[2] : "What if the first step is not enough?", ownChoices),
+        supported: n(pilot ? pilot[3] : "What would you like to happen next?", supportChoices),
         check: n(check, checkChoices, checkWhen),
         alternative: n(alternative, alternativeChoices, alternativeWhen),
-        resolved: end(resolved),
-        changed: end(changed),
-        later: end("You chose to leave the decision open. You can revisit it whenever you want."),
-        stopped: end("You stopped this practice. Nothing else is required.")
+        resolved: end("resolved", consequences ? consequences[2] : resolved),
+        changed: end("changed", consequences ? consequences[3] : changed),
+        later: end("later", "You chose to leave the decision open. You can revisit it whenever you want."),
+        stopped: end("stopped", "You stopped this practice. Nothing else is required.")
       }
     };
   }
 
-  return { catalog, ids, build };
+  return { catalog, ids, pilotIds: Object.freeze(Object.keys(pilots)), build };
 })();
 if (typeof module === "object" && module.exports) module.exports = scenarioDepth;
 else globalThis.scenarioDepth = scenarioDepth;

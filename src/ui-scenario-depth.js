@@ -51,7 +51,7 @@ function openScenarioFollowup(id, trigger, previous = "", staff = false) {
       choices.setAttribute("role", "group");
       choices.setAttribute("aria-label", t("Choices"));
       for (const choice of view.choices) {
-        const choose = () => show([...path, E.select(graph, state, choice.index)]);
+        const choose = () => show([...path, E.selectId(graph, state, choice.id)]);
         choices.append(button(t(choice.label), choose, "lesson-answer"));
       }
       page.append(choices);

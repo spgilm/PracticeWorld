@@ -13,6 +13,10 @@ Planned December 22, 2026, after Sean requested realistic decision trees and a r
 - Every item must have scope, tests, source/asset impact, accessibility and privacy checks, docs, and a rollback/recovery path where applicable. Update the handoff and record actual CI/live evidence.
 - Prioritize by benefit to adults with IDD, reliability, user autonomy, feasibility at zero cost, and portfolio clarity. Do not inflate test counts by duplicating equivalent assertions.
 
+## Implementation checkpoint · December 22, 2026
+
+[Wave 1 scenario integrity and ten individualized pilots](roadmap/wave-01-scenario-integrity.md): implementation committed for 201–210 and pilot 216; 211–215 have partial coverage as detailed in that checkpoint. CI / live verification and manual review are separate gates, so the checklist remains unchecked until evidence is recorded. 217–230 remain planned.
+
 ## Backlog
 
 ### Wave 1 · Scenario engine and content integrity (201–215)

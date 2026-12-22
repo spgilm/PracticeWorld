@@ -394,3 +394,11 @@ A learner graph fixes the player and partner roles. The current node supplies th
 - `src/ui-scenario-depth.js` — lazy native dialog renderer with optional narrated choices, separate earlier outcome recap, transient history, replay, stop, focus return, AAC and Quiet space. The original player stays open. The staff variant translates curated text only; translations require native-speaker review.
 - `src/loader.js` / `src/doors.js` — the `depth` group ships only when a follow-up opens, keeping the first-load catalog unchanged.
 - `tests/scenario-depth.test.js` and `browser-tests/scenario-depth.spec.js` — derive coverage from actual source catalogs and test stateful paths, refusal, immutability, mobile speech, focus and localization.
+
+
+## Wave 1 scenario integrity
+
+- [engine.js](../src/engine.js) — Opt-in schema 1: author-stable choice and outcome IDs, declared bounded boolean facts, exclusive route groups, explicit voluntary exits, conditional feedback and ID-based selection. Legacy history fields and recorded-story keys are unchanged.
+- [scenario-catalog.js](../scripts/scenario-catalog.js) — CI-only source ownership and forward-flow adapters for the actual 424 curated sources. Activities using separate state machines retain their actual UI and transition functions.
+- [scenario-audit.js](../scripts/scenario-audit.js) — Bounded state-aware traversal and deterministic coverage ledger; reports unreachable conditional edges and variants with IDs and rejects over-budget graphs. Does not collect user behavior.
+- [Wave 1 authoring checklist](roadmap/wave-01-scenario-integrity.md) — Review boundaries, pilot inventory, remaining gaps and evidence gates.

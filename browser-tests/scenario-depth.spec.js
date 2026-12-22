@@ -44,3 +44,27 @@ test("staff course follow-up renders translated authored content and can stop wi
   await d.getByRole("button",{name:"Parar aquí",exact:true}).tap();
   await expect(d.getByText("Terminó esta práctica. No se requiere nada más.")).toBeVisible();
 });
+
+test("mobile bus follow-up has different immediate responses, confirmed alternative and later consequences",async({page})=>{
+  await page.goto(url);
+  await page.evaluate(()=>openScenarioFollowup("skill-bus-late",null));
+  const d=page.getByRole("dialog",{name:"Another situation"});
+  await d.getByRole("button",{name:"Ask the driver or transit staff about my stop",exact:true}).tap();
+  await expect(d.locator(".lesson-prompt")).toContainText("driver points out a transfer stop");
+  await expect(d.getByRole("button",{name:"Stop here",exact:true})).toBeVisible();
+  await d.getByRole("button",{name:"Ask the driver where the bus stops and how to transfer",exact:true}).tap();
+  await expect(d.locator(".lesson-prompt")).toContainText("driver explained an alternative");
+  await d.getByRole("button",{name:"Use a confirmed route that feels right for me",exact:true}).tap();
+  await expect(d.locator(".lesson-feedback")).toContainText("transit worker explains");
+  await expect(d.locator(".lesson-outcome")).toContainText("Later, you reach the destination or update your arrival plan");
+  await d.getByRole("button",{name:"Try it again",exact:true}).tap();
+  await d.getByRole("button",{name:"Check its destination before boarding",exact:true}).tap();
+  await expect(d.locator(".lesson-feedback")).toContainText("destination sign shows a different final stop");
+  await expect(d.locator(".lesson-prompt")).toContainText("printed timetable and the bus sign");
+  await d.getByRole("button",{name:"Ask about a familiar route instead",exact:true}).tap();
+  await expect(d.locator(".lesson-prompt")).toContainText("okay to wait for a familiar route");
+  await d.getByRole("button",{name:"Change my outing plan",exact:true}).tap();
+  await expect(d.locator(".lesson-outcome")).toContainText("Later in the day");
+  await expect(d.getByRole("button",{name:"Use the talk board",exact:true})).toBeVisible();
+  await expect(d.getByRole("button",{name:"Quiet space",exact:true})).toBeVisible();
+});

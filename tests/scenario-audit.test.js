@@ -1,0 +1,175 @@
+"use strict";
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const E = require("../src/engine.js");
+const D = require("../src/scenario-depth.js");
+const { auditGraph, requireCoverage, inventory } = require("../scripts/scenario-audit.js");
+
+// A small versioned fork: two histories converge at one node. Only the support route can ask a follow-up.
+const choice = (id, next, more = {}) => ({ id, label: id, next, feedback: "A fictional response.", ...more });
+const stop = id => choice(id, "stopped", { exit: true });
+const end = outcomeId => ({ text: "A fictional outcome.", end: true, outcomeId });
+function fork() {
+  return {
+    id: "fixture",
+    schemaVersion: 1,
+    start: "start",
+    factRegistry: { own: { type: "boolean", group: "route" }, support: { type: "boolean", group: "route" } },
+    nodes: {
+      start: { text: "Choose how to start.", choices: [choice("by-myself", "gate", { sets: "own" }), choice("with-support", "gate", { sets: "support" }), stop("start-stop")] },
+      gate: {
+        text: "You can decide what to do.",
+        when: [{ has: "support", text: "Someone is available if you wish." }],
+        choices: [
+          choice("finish", "done", { feedbackWhen: [{ has: "own", feedback: "You finished in your own way." }] }),
+          choice("ask", "help", { needs: "support" }),
+          stop("gate-stop")
+        ]
+      },
+      done: end("complete"),
+      help: end("asked"),
+      stopped: end("stopped")
+    }
+  };
+}
+
+test("conditional coverage distinguishes two histories converging at the same node", () => {
+  const g = fork(), report = requireCoverage(g);
+  assert.deepEqual(report.endings, ["asked", "complete", "stopped"]);
+  assert.deepEqual(report.steps, { min: 1, max: 2 });
+  assert.equal(report.edgeCount, 6);
+  assert.equal(report.edges.length, 6);
+  assert.equal(report.variants.length, 1);
+  assert.equal(report.responses.length, 1);
+  assert.equal(report.states.filter(key => JSON.parse(key)[0] === "gate").length, 2);
+  const start = E.begin(g), a = E.selectId(g, start, "by-myself"), b = E.selectId(g, start, "with-support");
+  assert.equal(E.look(g, a).choices.some(c => c.id === "ask"), false);
+  assert.equal(E.look(g, b).choices.some(c => c.id === "ask"), true);
+  assert.throws(() => E.selectId(g, a, "ask"), /Invalid transition/);
+  assert.equal(E.selectId(g, a, "finish").history.at(-1).feedback, "You finished in your own way.");
+  assert.equal(E.selectId(g, b, "finish").history.at(-1).feedback, "A fictional response.");
+  assert.deepEqual(a.facts, ["own"]);
+  assert.deepEqual(b.facts, ["support"]);
+  assert.equal(E.look(g, E.selectId(g, b, "ask")).outcomeId, "asked");
+});
+
+test("a structurally valid graph with an impossible choice is rejected by conditional coverage", () => {
+  const g = fork();
+  // Support never reaches the gate now, but its fact still appears in the graph and all structural links are intact.
+  g.nodes.start.choices[1].next = "done";
+  assert.equal(E.validate(g), true);
+  const report = auditGraph(g);
+  assert.ok(report.missing.edges.some(key => JSON.parse(key)[1] === "ask"));
+  assert.deepEqual(report.missing.nodes, ["help"]);
+  assert.equal(report.missing.variants.length, 1);
+  assert.throws(() => requireCoverage(g, report), /Unreachable/);
+});
+
+test("an impossible conditional feedback clause is detected even if its edge and terminal are reachable", () => {
+  const g = fork();
+  g.nodes.start.choices[0].next = "done";
+  const report = auditGraph(g);
+  assert.deepEqual(report.missing.edges, []);
+  assert.deepEqual(report.missing.nodes, []);
+  assert.equal(report.missing.responses.length, 1);
+  assert.throws(() => requireCoverage(g, report), /Unreachable responses/);
+});
+
+test("versioned identity survives reordering and changed wording while history and semantic ending stay interpretable", () => {
+  const g = fork(), initial = E.begin(g);
+  const a = E.selectId(g, initial, "with-support");
+  const revised = structuredClone(g);
+  revised.nodes.start.choices.reverse();
+  revised.nodes.start.choices.find(c => c.id === "with-support").label = "Ask someone to join me";
+  const b = E.selectId(revised, E.begin(revised), a.history[0].choiceId);
+  assert.equal(a.node, b.node);
+  assert.deepEqual(a.facts, b.facts);
+  assert.equal(a.history[0].choiceId, b.history[0].choiceId);
+  assert.notEqual(a.history[0].label, b.history[0].label);
+  assert.equal(E.look(revised, E.selectId(revised, b, "ask")).outcomeId, "asked");
+  assert.throws(() => E.selectId(revised, { ...b, id: "different" }, "ask"), /Scenario mismatch/);
+  assert.throws(() => E.selectId(revised, b, "removed-choice"), /Invalid transition/);
+});
+
+test("unknown schemas, duplicate IDs, undeclared facts, contradictory guards, and missing exit are refused", () => {
+  const cases = [
+    [g => {g.schemaVersion = 2;}, /Unsupported scenario schema/],
+    [g => {g.nodes.start.choices[1].id = "by-myself";}, /Invalid choice identity/],
+    [g => {g.nodes.help.outcomeId = "complete";}, /Invalid outcome identity/],
+    [g => {g.nodes.gate.choices[1].needs = "unregistered";}, /Undeclared fact/],
+    [g => {g.nodes.gate.choices[1].unless = "support";}, /Contradictory choice conditions/],
+    [g => {g.nodes.gate.choices[2].exit = false;}, /Missing voluntary exit/],
+    [g => {g.factRegistry.unused = {type:"boolean"};}, /Unused or unset/]
+  ];
+  for (const [change, error] of cases) {
+    const g = fork();
+    change(g);
+    assert.throws(() => E.begin(g), error);
+  }
+});
+
+test("exclusive facts cannot both become true, including on a later transition", () => {
+  const g = fork();
+  g.nodes.gate.choices[0].sets = "support";
+  const a = E.selectId(g, E.begin(g), "by-myself");
+  assert.throws(() => E.selectId(g, a, "finish"), /Conflicting scenario facts/);
+  assert.throws(() => auditGraph(g), /Conflicting scenario facts/);
+});
+
+test("node, state and depth budgets refuse a report instead of truncating reachable choices", () => {
+  const g = fork();
+  assert.throws(() => auditGraph(g, {nodes: 2}), /node budget/);
+  assert.throws(() => auditGraph(g, {states: 2}), /state budget/);
+  assert.throws(() => auditGraph(g, {depth: 1}), /depth budget/);
+  assert.throws(() => auditGraph(g, {states: 0}), /Invalid scenario budget/);
+  assert.equal(auditGraph(g, {nodes: 5, states: 20, depth: 2}).edgeCount, 6);
+});
+
+test("old unversioned graph history does not gain fields or change its label mapping", () => {
+  const graph = require("../src/data.js").scenarios[0], before = JSON.stringify(graph);
+  const start = E.begin(graph), next = E.select(graph, start, 0);
+  assert.deepEqual(Object.keys(start).sort(), ["history", "id", "node"]);
+  assert.deepEqual(next.history[0], {label: graph.nodes[start.node].choices[0].label, feedback: graph.nodes[start.node].choices[0].feedback});
+  assert.equal(JSON.stringify(graph), before);
+  assert.throws(() => E.selectId(graph, start, "new"), /requires schema 1/);
+});
+
+test("every catalog source, adapter and continuation is audited and the report is deterministic", () => {
+  const report = inventory();
+  assert.deepEqual(inventory(), report);
+  assert.equal(report.totals.sources, D.ids.length);
+  assert.equal(report.totals.continuations, D.ids.length);
+  assert.equal(report.totals.pilots, 10);
+  assert.deepEqual(report.legacyFindings, [], JSON.stringify(report.legacyFindings));
+  for (const item of report.entries) {
+    for (const file of [item.owner, item.renderer, ...item.dependencies, item.followup.owner, item.followup.renderer, item.recording?.asset].filter(Boolean)) {
+      assert.ok(fs.existsSync(path.join(__dirname, "..", file)), item.id + ": " + file);
+    }
+    assert.ok(item.original.edgeCount > 0);
+    assert.ok(item.original.endings.length);
+    assert.equal(item.continuation.schemaVersion, 1);
+    assert.deepEqual(item.continuation.withoutExplicitExit, []);
+    assert.equal(item.continuation.edges.length, item.continuation.edgeCount);
+  }
+  assert.equal(report.entries.filter(e => e.format === "adventure-forward").length, 4);
+  assert.equal(report.entries.filter(e => e.format === "troubleshooting-forward").length, 6);
+});
+
+for (const id of D.pilotIds) test("individualized immediate and later consequences: " + id, () => {
+  const graph = D.build(id), initial = E.begin(graph);
+  const a = E.selectId(graph, initial, "start-own"), b = E.selectId(graph, initial, "start-support");
+  const checkA = E.selectId(graph, a, "own-check"), checkB = E.selectId(graph, b, "support-check");
+  assert.notEqual(E.look(graph, a).text, "What if the first step is not enough?");
+  assert.notEqual(E.look(graph, b).text, "What would you like to happen next?");
+  assert.notEqual(E.look(graph, checkA).text, E.look(graph, checkB).text);
+  const doneA = E.selectId(graph, checkA, "check-resolve"), doneB = E.selectId(graph, checkB, "check-resolve");
+  assert.notEqual(doneA.history.at(-1).feedback, doneB.history.at(-1).feedback);
+  assert.notEqual(doneA.history.at(-1).feedback, E.look(graph, doneA).text);
+  assert.notEqual(doneB.history.at(-1).feedback, E.look(graph, doneB).text);
+  assert.equal(E.look(graph, doneA).outcomeId, "resolved");
+  assert.equal(E.look(graph, doneB).outcomeId, "resolved");
+  assert.notEqual(E.look(graph, E.selectId(graph, E.selectId(graph, a, "own-alternative"), "alternative-change")).text, E.look(graph, doneA).text);
+  assert.equal(requireCoverage(graph).responses.length, 1);
+});
