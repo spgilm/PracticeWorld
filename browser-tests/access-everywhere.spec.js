@@ -141,7 +141,7 @@ test("larger text, motion and scenery choices are kept for the next visit",async
 test("closing the sticker card from the keyboard goes back to the control before it",async({page})=>{
   await page.goto(url);
   await page.evaluate(()=>practiceEvents.emit("place-visited",{id:"library"}));
-  const card=page.getByRole("complementary",{name:"New sticker"}), home=page.locator("#home");
+  const card=page.getByRole("complementary",{name:"New sticker"}), home=page.locator("#shared-aac-toggle");
   await expect(card).toBeVisible();
   await home.focus();
   await card.getByRole("button",{name:"Close sticker"}).focus();

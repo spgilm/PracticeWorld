@@ -7,6 +7,8 @@ const todaySuggestion=(()=>{
   function pick(candidates,dateKey,{dismissed=[],interests=[]}={}) {
     const open=candidates.filter(c=>!dismissed.includes(c.id));
     if(!open.length) return null;
+    // Practice that is coming back goes first.
+    const back=open.find(c=>c.due); if(back) return back;
     const fresh=open.filter(c=>!c.tried), pool=(fresh.length?fresh:open);
     const ranked=globalThis.interestTags?interestTags.rank(pool,interests):pool;
     const top=ranked.slice(0,Math.min(5,ranked.length));

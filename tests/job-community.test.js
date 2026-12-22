@@ -22,8 +22,8 @@ for(const story of stories) test(story.title+" reaches several outcomes with a r
     if(node.end){ outcomes.add(state.node); assert.ok(state.history.length>=2); return; }
     assert.equal(new Set(node.choices.map(c=>c.label)).size,node.choices.length);
     const before=state.history.slice();
-    node.choices.forEach((choice,index)=>{
-      const next=engine.select(story,state,index);
+    engine.look(story,state).choices.forEach(choice=>{
+      const next=engine.select(story,state,choice.index);
       assert.equal(next.history.at(-1).feedback,choice.feedback);
       visit(next);
       assert.deepEqual(state.history,before);

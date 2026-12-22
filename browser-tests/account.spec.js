@@ -1,4 +1,5 @@
 const {test,expect}=require("@playwright/test");
+const {tool}=require("./academy-kit.js");
 test.use({storageState:{cookies:[],origins:[]}});
 const url="http://127.0.0.1:8000/";
 // Answer the public settings read here, so these tests never depend on the live project.
@@ -21,8 +22,8 @@ test("the Account screen explains itself and loads nothing until asked",async({p
 
 test("offline: a friendly message and the app keeps working",async({page,context})=>{
   await page.goto(url);
-  await context.setOffline(true);
   await page.evaluate(()=>openAccount());
+  await context.setOffline(true);
   const d=page.locator("dialog.account-screen");
   await d.getByRole("button",{name:"Try as a guest"}).click();
   await expect(d.locator(".account-status")).toHaveText("You're offline. PracticeWorld still works on this device. Try again when you're back online.");
@@ -35,7 +36,7 @@ test("Account is in Play preferences and the Staff academy",async({page})=>{
   await page.goto(url);
   expect(await page.evaluate(()=>practiceSettings.list().some(s=>s.id==="account"))).toBe(true);
   await page.evaluate(()=>openStaffAcademy());
-  await page.locator("dialog.staff-academy .academy-account").click();
+  await tool(page.locator("dialog.staff-academy"),"Account (optional)");
   await expect(page.locator("dialog.account-screen")).toBeVisible();
 });
 

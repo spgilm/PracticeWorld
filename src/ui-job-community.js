@@ -8,7 +8,6 @@
  */
 function openSkillsPractice(storyId) {
   const data=globalThis.jobCommunity;
-  const E=globalThis.practiceEngine;
   const dialog=dayWorkspace.open("Work and community practice");
   dialog.classList.add("lessons","skills-practice");
   dialog.addEventListener("close",stopSpeech,{once:true});
@@ -25,7 +24,7 @@ function openSkillsPractice(storyId) {
   function entries(items,key) {
     const inGroup=data.stories.filter(s=>s.group===key);
     for(const story of (globalThis.interestTags?interestTags.rank(inGroup,interestTags.load()):inGroup)) {
-      const entry=button(story.title,()=>play(story,[E.begin(story)]),"lesson-entry");
+      const entry=button(story.title,()=>play(story),"lesson-entry");
       entry.dataset.story=story.id;
       entry.prepend(sceneWithPeople(story.setting,"practice-thumbnail",story.cast));
       items.append(entry);
@@ -82,60 +81,15 @@ function openSkillsPractice(storyId) {
     (previous && items.querySelector('[data-story="'+previous.id+'"]') || top || items.querySelector("h3")).focus();
   }
 
-  function review(story,path) {
-    const box=el("details");
-    box.append(el("summary","Review my choices"));
-    const steps=el("ol");
-    path.at(-1).history.forEach((item,i)=>{
-      const line=el("li");
-      line.append(el("p",story.nodes[path[i].node].text),el("strong",item.label),el("p",item.feedback),
-        button("Retry choice "+(i+1),()=>play(story,path.slice(0,i+1))));
-      steps.append(line);
-    });
-    box.append(steps);
-    return box;
-  }
-
-  /** Previous immutable states stay in memory only while the story is open. */
-  function play(story,path) {
-    stopSpeech();
-    const state=path.at(-1);
-    const node=story.nodes[state.node];
-    const last=state.history.at(-1);
-    const heading=el("h3",story.title+(node.end?" · Outcome":" · Choice "+path.length));
-    heading.tabIndex=-1;
-    page.replaceChildren(heading,sceneWithPeople(story.setting,"role-scene",story.cast),path.length===1?photoPack.figure(story.setting):"",el("p",story.card,"practice-card"));
-    if(last) page.append(el("p",last.feedback,"lesson-feedback"));
-    const shown=globalThis.readingLevel?readingLevel.nodeText(node,readingLevel.current()):node.text;
-    page.append(el("p",shown,node.end?"lesson-outcome":"lesson-prompt"));
-    const audio=el("div",undefined,"day-actions");
-    audio.append(button("Read aloud",()=>readWithHighlight(page.querySelector(".lesson-prompt,.lesson-outcome"),shown,async()=>{
-        // The recorded voice when this story has one, otherwise the device's voice.
-        const lines=last?[last.feedback,shown]:[shown];
-        if(!(await storyVoice.read(story.id,lines))) practiceAudio.readText(lines.join(" "));
-      })),
-      button("Stop reading",stopSpeech));
-    page.append(audio);
-    if(!node.end) {
-      page.append(globalThis.readingLevel?readingLevel.choiceButtons(node,index=>play(story,[...path,E.select(story,state,index)])):(()=>{
-        const choices=el("div",undefined,"lesson-choices");
-        node.choices.forEach((option,index)=>choices.append(button(option.label,()=>play(story,[...path,E.select(story,state,index)]),"lesson-answer")));
-        return choices; })());
-    } else {
-      page.append(review(story,path));
+  function play(story) {
+    storyPlayer(page,story,{photo:true,back:{label:"Back to scenarios",fn:()=>list(story)},onEnd:(state,nav,where)=>{
       globalThis.practiceEvents?.emit("story-ended",{id:story.id,group:story.group});
       // Volunteering counts as experience: offer to put it on the resume.
       const role=globalThis.resumeKit?.volunteerRoles?.[story.id];
-      if(role) page.append(button("Add this volunteering to my resume",()=>{ resumeKit.save(resumeKit.addVolunteer(resumeKit.load(),...role)); announce("Added to your resume: "+role[1]+" at "+role[0]+"."); },"vs-primary resume-add"));
-    }
-    const nav=el("div",undefined,"day-actions");
-    if(path.length>1) nav.append(button("Go back one step",()=>play(story,path.slice(0,-1))));
-    if(node.end) nav.append(button("Try it again",()=>play(story,[E.begin(story)])));
-    nav.append(button("Back to scenarios",()=>list(story)));
-    page.append(nav);
-    heading.focus();
+      if(role) where.append(button("Add this volunteering to my resume",()=>{ resumeKit.save(resumeKit.addVolunteer(resumeKit.load(),...role)); announce("Added to your resume: "+role[1]+" at "+role[0]+"."); },"vs-primary resume-add"));
+    }});
   }
 
-  if(wanted) play(wanted,[E.begin(wanted)]);
+  if(wanted) play(wanted);
   else list();
 }

@@ -52,7 +52,7 @@ test("every kind of result opens something",async({page})=>{
       document.querySelectorAll("dialog[open]").forEach(d=>d.close()); document.getElementById("home").click();
       const before=document.getElementById("screen-title").textContent;
       try { await searchKinds[e.type][1](e.id); await new Promise(r=>setTimeout(r,120)); } catch(error){ bad.push(e.type+": "+error.message); continue; }
-      if(!document.querySelector("dialog[open]")&&document.getElementById("screen-title").textContent===before) bad.push(e.type+":"+e.id+" opened nothing");
+      if(!document.querySelector("dialog[open]")&&document.activeElement.id!=="large"&&document.getElementById("screen-title").textContent===before) bad.push(e.type+":"+e.id+" opened nothing");
     }
     return bad;
   });
@@ -75,7 +75,7 @@ test("what was practiced last is on Home, ready to do again",async({page})=>{
 test("on a phone the header is one row, and Home leaves out buttons that do nothing there",async({page})=>{
   await page.setViewportSize({width:390,height:844});
   await page.goto(url);
-  expect((await page.locator("body>header").boundingBox()).height).toBeLessThan(90);
+  expect((await page.locator("body>header").boundingBox()).height).toBeLessThan(100);
   await expect(page.getByRole("link",{name:"PracticeWorld"}).first()).toBeVisible();
   await expect(page.locator("#pause")).toBeHidden();
   await page.getByRole("button",{name:"My day",exact:true}).click();

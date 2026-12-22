@@ -14,7 +14,7 @@ const recorded = () => stories.filter(s => GROUPS.includes(s.group));
 /** Every line of a story that can be read aloud: what happens, and what follows each choice. */
 function linesOf(story) {
   const seen = new Map();
-  for (const node of Object.values(story.nodes)) for (const text of [node.text, ...(node.choices || []).map(c => c.feedback)]) if (text) seen.set(keyFor(text), text);
+  for (const node of Object.values(story.nodes)) for (const text of [node.text, ...(node.when || []).map(w => w.text), ...(node.choices || []).map(c => c.feedback)]) if (text) seen.set(keyFor(text), text);
   return [...seen].map(([key, text]) => ({ key, text }));
 }
 if (require.main === module) {

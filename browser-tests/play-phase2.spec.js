@@ -67,6 +67,7 @@ test("Find it works with Tab and Enter",async({page})=>{
   await play(page);
   await page.locator('[data-tile="find"]').click();
   const game=page.locator("dialog.game-find");
+  await expect(game.locator(".find-list li").first()).toBeVisible();
   const want=await page.evaluate(()=>[...document.querySelectorAll("dialog.game-find .find-list li span:last-child")].map(n=>n.textContent));
   for(const name of want){ await game.getByRole("button",{name,exact:true}).focus(); await page.keyboard.press("Enter"); }
   await expect(game.locator(".game-status")).toHaveText("You found everything on the list!");

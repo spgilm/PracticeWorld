@@ -72,6 +72,8 @@ if(typeof window!=="undefined"){
     ["workday","A full workday","calendar","lilac",()=>openWorkday()],["benefits","Work and benefits basics","bank","rose",()=>openBenefits()]
   ];
   for(const [id,label,icon,tone,open] of tiles) playCorner.register({id,label,icon,tone,open});
+  const help=practiceSettings.choice("practiceworld.story-help.v1","own",["help","own","real"]);
+  practiceSettings.register({id:"story-help",label:"Help in stories",type:"select",options:[["help","With help"],["own","On my own"],["real","Like real life"]],get:help.get,set:help.set});
   practiceSettings.register({id:"ai-partner",label:"Computer practice partner (supporter setting)",type:"toggle",lockable:true,get:partner.get,set:partner.set});
   const actions=[["tour","Show me around",()=>openTour()],["setup","Run the setup questions again",()=>openSetupWizard()],["job-coach","Job coach mode",()=>openJobCoach()],
     ["goals","My goals",()=>openGoals()],["supporter","Supporter view",()=>openSupporterView()],["account","Account (optional)",()=>openAccount()]];

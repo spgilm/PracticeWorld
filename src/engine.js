@@ -18,6 +18,9 @@
     }
     const seen = new Set();
     const active = new Set();
+    // Facts a choice can set. A condition on a fact nobody sets would never come true.
+    const facts = new Set(Object.values(scenario.nodes).flatMap(node => node?.choices || []).map(choice => choice.sets).filter(Boolean));
+    const known = fact => { if (fact !== undefined && !facts.has(fact)) throw Error("Unknown fact"); };
 
     // The active DFS path detects cycles; seen prevents revisiting shared branches.
     function visit(id) {
@@ -25,12 +28,16 @@
       if (seen.has(id)) return;
       const node = scenario.nodes[id];
       if (!node || typeof node.text !== "string" || !node.text.trim()) throw Error("Invalid node");
+      for (const variant of node.when || []) { known(variant.has); if (!variant.text?.trim()) throw Error("Invalid node"); }
       active.add(id);
       if (node.end === true) {
         if (node.choices?.length) throw Error("Terminal choices");
       } else {
         if (!Array.isArray(node.choices) || node.choices.length < 2) throw Error("Missing choices");
+        // Two choices are always there, whatever happened before.
+        if (node.choices.filter(choice => !choice.needs && !choice.unless).length < 2) throw Error("Missing choices");
         for (const choice of node.choices) {
+          known(choice.needs); known(choice.unless);
           if (!choice.label || !choice.feedback || !Object.hasOwn(scenario.nodes, choice.next)) {
             throw Error("Invalid choice");
           }
@@ -67,11 +74,62 @@
     const node = scenario.nodes[state.node];
     if (node.end || !Number.isInteger(index) || index < 0 || index >= node.choices.length) throw Error("Invalid transition");
     const choice = node.choices[index];
+    if (!shows(choice, state.facts || [])) throw Error("Invalid transition");
+    const facts = choice.sets ? [...new Set([...(state.facts || []), choice.sets])] : state.facts;
     return {
       id: scenario.id,
       node: choice.next,
-      history: [...state.history, { label: choice.label, feedback: choice.feedback }]
+      history: [...state.history, { label: choice.label, feedback: choice.feedback }],
+      ...(facts ? { facts } : {}),
+      ...(choice.mood ? { mood: choice.mood } : {})
     };
+  }
+
+  /** Whether a choice is offered, given what has happened so far. */
+  const shows = (choice, facts) => (!choice.needs || facts.includes(choice.needs)) && (!choice.unless || !facts.includes(choice.unless));
+
+  /**
+   * What to show for a state: the line that fits what happened before, and the choices on offer.
+   * @returns {{text:string,end:boolean,short?:string,choices:object[]}} Each choice keeps its original `index` for select().
+   */
+  function look(scenario, state) {
+    const node = scenario.nodes[state.node], facts = state.facts || [];
+    const variant = (node.when || []).find(w => facts.includes(w.has));
+    return {
+      text: variant ? variant.text : node.text, end: node.end === true,
+      ...(!variant && node.short ? { short: node.short } : {}),
+      choices: (node.choices || []).map((choice, index) => ({ ...choice, index })).filter(choice => shows(choice, facts))
+    };
+  }
+
+  /** Every ending that can be reached from a state, in reading order. */
+  function endings(scenario, state = begin(scenario)) {
+    const found = new Set(), seen = new Set();
+    (function walk(at) {
+      const key = at.node + "|" + [...(at.facts || [])].sort().join();
+      if (seen.has(key)) return;
+      seen.add(key);
+      const view = look(scenario, at);
+      if (view.end) { found.add(at.node); return; }
+      for (const choice of view.choices) walk(select(scenario, at, choice.index));
+    })(state);
+    return [...found];
+  }
+
+  /**
+   * The latest step where another choice leads to an ending not seen yet.
+   * @param {object[]} path States from the first to the last.
+   * @param {string[]} seen Endings found so far.
+   * @returns {number} A step in the path, or -1 when every ending has been found.
+   */
+  function otherWay(scenario, path, seen) {
+    for (let i = path.length - 2; i >= 0; i--) {
+      const taken = path[i + 1].history.at(-1).label;
+      for (const choice of look(scenario, path[i]).choices) {
+        if (choice.label !== taken && endings(scenario, select(scenario, path[i], choice.index)).some(end => !seen.includes(end))) return i;
+      }
+    }
+    return -1;
   }
 
   /**
@@ -109,7 +167,7 @@
     return { text: "Thank you for communicating with me. You can tell me more, change the subject or stop.", paused: false };
   }
 
-  const api = { validate, begin, select, compose, reply };
+  const api = { validate, begin, select, compose, reply, look, endings, otherWay };
   if (typeof module !== "undefined") module.exports = api;
   else globalThis.practiceEngine = api;
 })();

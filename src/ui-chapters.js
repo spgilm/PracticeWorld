@@ -1,35 +1,4 @@
-/** ui-chapters.js — A shared story player, plus Story chapters, Town events, the vet visit and the
- * Photo album screens. Stories use the same engine and the same look as work and community practice. */
-
-/** Plays one engine story inside `page`. opts: {recall(node, path) -> line|null, onEnd(state), back:{label,fn}} */
-function storyPlayer(page,story,opts={}) {
-  const E=practiceEngine;
-  function play(path) {
-    stopSpeech();
-    const state=path.at(-1), node=story.nodes[state.node], last=state.history.at(-1);
-    const heading=el("h3",story.title+(node.end?" · Outcome":" · Choice "+path.length));
-    heading.tabIndex=-1;
-    page.replaceChildren(heading,sceneWithPeople(story.setting,"role-scene",story.cast||[]));
-    if(story.card) page.append(el("p",story.card,"practice-card"));
-    const remembered=opts.recall?.(node,path);
-    if(remembered) page.append(el("p",remembered,"chapter-recall"));
-    if(last) page.append(el("p",last.feedback,"lesson-feedback"));
-    const shown=readingLevel.nodeText(node,readingLevel.current());
-    page.append(el("p",shown,node.end?"lesson-outcome":"lesson-prompt"));
-    const audio=el("div",undefined,"day-actions");
-    audio.append(button("Read aloud",()=>practiceAudio.readText([remembered,last?.feedback,shown].filter(Boolean).join(" "))),button("Stop reading",stopSpeech));
-    page.append(audio);
-    if(!node.end) page.append(readingLevel.choiceButtons(node,index=>play([...path,E.select(story,state,index)])));
-    const nav=el("div",undefined,"day-actions");
-    if(path.length>1) nav.append(button("Go back one step",()=>play(path.slice(0,-1))));
-    if(node.end) nav.append(button("Try it again",()=>play([E.begin(story)])));
-    if(opts.back) nav.append(button(opts.back.label,opts.back.fn));
-    page.append(nav);
-    if(node.end) opts.onEnd?.(state,nav);
-    heading.focus();
-  }
-  play([E.begin(story)]);
-}
+/** ui-chapters.js — Story chapters, Town events, the vet visit and the Photo album. Stories play in ui-story-player.js. */
 
 const chapterProgress={
   KEY:"practiceworld.chapters.v1",

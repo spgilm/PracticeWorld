@@ -2265,6 +2265,8 @@ const jobCommunity=(()=>{
   keep:end("Always wear gloves at a cleanup.")});
 
  const placeKinds=["street","park","bus","home","cafe","kitchen","store","checkout","warehouse","library","laundromat","garden","office","classroom","bank","clinic","hallway","mailroom","yard","pharmacy","salon","gym","postoffice","restaurant","theater","centerhall","leasing","idoffice","urgentcare","hotelroom","kennel","carwash"];
+ // Twelve stories have a longer version that remembers what you did (story-deep.js).
+ (typeof module!=="undefined"?require("./story-deep.js"):deepStories).apply(stories);
  const api={groups,stories,placeKinds,tracks};
  if(typeof module!=="undefined")module.exports=api;
  else globalThis.jobCommunity=api;

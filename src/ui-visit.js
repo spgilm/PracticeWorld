@@ -14,7 +14,7 @@ function openVisit(){
     (room||document.body).append(card);
     card.classList.toggle("in-window",!!room);
     // Closing the window keeps the visit going on the page.
-    room?.addEventListener("close",()=>{ if(!moving&&!over){ document.body.append(card); card.classList.remove("in-window"); card.querySelector("h2").focus(); } },{once:true});
+    room?.addEventListener("close",()=>{ if(!over&&card.parentElement===room){ document.body.append(card); card.classList.remove("in-window"); card.querySelector("h2").focus(); } },{once:true});
   }
   function draw(){
     const stop=stops[at], title=el("h2",stop.title), code=el("a","See the code"), row=el("div",undefined,"visit-actions");

@@ -245,7 +245,7 @@ for (const width of [320,768,1280]) test("fewer pictures keeps activity names an
   await expect(control(page,"Visit the café")).toBeVisible();
   await expect(page.locator(".world-quick-grid svg:visible")).toHaveCount(0);
   await press(page,"Open talk board");
-  await expect(page.locator(".world-aac-board svg:visible")).toHaveCount(8);
+  await expect(page.locator(".talk-pic:visible")).toHaveCount(62);
   await page.keyboard.press("Escape");
   await press(page,"Play preferences");
   await page.getByLabel("Fewer pictures",{exact:true}).uncheck();
