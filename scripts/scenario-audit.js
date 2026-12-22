@@ -1,7 +1,7 @@
 "use strict";
 /**
  * Bounded CI-only state traversal. Coverage is about authored fictional decisions, not participant telemetry.
- * Legacy chapter recall flags and staff feelings affect presentation, not outgoing choice eligibility.
+ * Chapters also start with what an earlier chapter left behind. Staff feelings affect presentation, not which choices show.
  */
 const engine = require("../src/engine.js");
 const depth = require("../src/scenario-depth.js");
@@ -39,7 +39,6 @@ function auditGraph(graph, overrides = {}) {
 
   function visit(state, atDepth) {
     if (atDepth > limit.depth) throw Error("Scenario depth budget exceeded: " + graph.id);
-    // Chapter objects are carried by the chapter player, not engine.needs/unless/when.
     const facts = sorted(new Set((state.facts || []).filter(fact => typeof fact === "string")));
     const key = JSON.stringify([state.node, facts]);
     if (memo.has(key)) return memo.get(key);
@@ -76,6 +75,9 @@ function auditGraph(graph, overrides = {}) {
     return range;
   }
   const range = visit(initial, 0);
+  // A later chapter can start with any one thing remembered from before, or with all of it.
+  const carries = graph.carries || [];
+  for (const facts of [...carries.map(fact => [fact]), carries]) if (facts.length) visit(engine.begin(graph, facts), 0);
   if (range.max > limit.depth) throw Error("Scenario depth budget exceeded: " + graph.id);
   const missing = {
     nodes: Object.keys(graph.nodes)

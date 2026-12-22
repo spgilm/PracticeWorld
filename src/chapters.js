@@ -361,15 +361,17 @@ const storyChapters = (() => {
     for (const [flag, line] of Object.entries(node.recall || {})) if (flags?.[flag] === true) return line;
     return null;
   }
-  /** Flags set by the choices along a played path. `history` is the engine's list of {label}. */
+  /** Flags set by the choices along a played path. `history` is the engine's list of {label, way}. */
   function flagsFrom(chapter, history) {
     const out = {};
     let at = chapter.start;
     for (const step of history) {
       const choice = chapter.nodes[at]?.choices?.find(x => x.label === step.label);
       if (!choice) break;
-      Object.assign(out, choice.sets || {});
-      at = choice.next;
+      // The same choice can go more than one way (engine.js), and each way has its own flags and next step.
+      const response = step.way ? choice.or[step.way - 1] : choice;
+      Object.assign(out, response.sets || {});
+      at = response.next;
     }
     return out;
   }

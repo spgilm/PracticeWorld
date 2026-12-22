@@ -5,7 +5,6 @@ const storyPathsPlaces = (() => {
   const n = (text, choices, more) => ({ text, choices, ...more });
   const end = (text, more) => ({ text, end: true, ...more });
   const or = (next, feedback, more) => ({ next, feedback, ...more });
-  const has = (fact, text) => ({ has: fact, text });
   const me = ["Player"];
   return Object.freeze({
     /* ── Pharmacy ── */

@@ -15,6 +15,9 @@
 
   /** Everything that can follow one choice. The first is how it goes the first time; `or` holds how else it can go. */
   const responses = choice => [choice, ...(choice.or || [])];
+  /** The facts a response makes true. Chapters write {name: true}, and {name: false} takes a fact back. */
+  const setsOf = sets => (typeof sets === "string" ? [sets] : Object.keys(sets || {}).filter(name => sets[name]));
+  const undoes = sets => (typeof sets === "string" ? [] : Object.keys(sets || {}).filter(name => sets[name] === false));
 
   /** Check stable author-supplied identities, declared facts and explicit voluntary exits. */
   function validateVersion(scenario) {
@@ -98,8 +101,9 @@
       Object.values(scenario.nodes)
         .flatMap(node => node?.choices || [])
         .flatMap(responses)
-        .map(response => response.sets)
-        .filter(Boolean)
+        .flatMap(response => setsOf(response.sets))
+        // What an earlier chapter can have set (chapters.js fills this in).
+        .concat(scenario.carries || [])
     );
     const known = fact => {
       if (fact !== undefined && !facts.has(fact)) throw Error("Unknown fact");
@@ -146,11 +150,13 @@
 
   /**
    * @param {object} scenario - Authored scenario; validated before use.
+   * @param {string[]} [facts] - What is already true, such as choices from an earlier chapter.
    * @returns {object} Fresh session state with an empty choice history.
    */
-  function begin(scenario) {
+  function begin(scenario, facts = []) {
     validate(scenario);
-    return { id: scenario.id, node: scenario.start, history: [] };
+    const known = facts.filter(fact => (scenario.carries || []).includes(fact));
+    return { id: scenario.id, node: scenario.start, history: [], ...(known.length ? { facts: known } : {}) };
   }
 
   /**
@@ -176,7 +182,9 @@
         throw Error("Conflicting scenario facts");
       }
     }
-    const facts = response.sets ? [...new Set([...before, response.sets])] : state.facts;
+    const facts = response.sets
+      ? [...new Set([...before.filter(fact => !undoes(response.sets).includes(fact)), ...setsOf(response.sets)])]
+      : state.facts;
     const feedback = isV1(scenario) ? (choice.feedbackWhen || []).find(variant => before.includes(variant.has))?.feedback : undefined;
     const entry = {
       label: choice.label,
