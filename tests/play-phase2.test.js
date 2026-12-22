@@ -64,7 +64,7 @@ test("the town only grows, and every feature is drawn",()=>{
   assert.equal(growth.decorOpen("plant",0),true);
   assert.equal(growth.decorOpen("lights",29),false);
   assert.equal(growth.decorOpen("lights",30),true);
-  for(const [id] of personal.decor) assert.match(art,new RegExp("\\b"+id+":'"),id+" furniture art");
+  for(const [id] of personal.decor) assert.match(art,new RegExp("\\b"+id+"\"?:\\s*['\"]"),id+" furniture art");
 });
 
 test("memory deals always hold pairs and the flip rules are kind",()=>{

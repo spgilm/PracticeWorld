@@ -100,7 +100,7 @@ The earlier inventory below groups modules by ownership. Domain and UI contracts
 
 ## Entry, styling, tooling
 - [index.html](../index.html): shell and explicit script load order.
-- [style.css](../style.css): responsive, accessibility and illustrated-theme cascade.
+- [styles/](../styles/): nine style files by subject, applied in the order of their numbers. `scripts/styles.js` joins them into one `style.css` for visitors.
 - [scripts/build.js](../scripts/build.js): deterministic static copy and hash manifest.
 - [scripts/observe-deployment.js](../scripts/observe-deployment.js): read-only public asset check.
 - [scripts/smoke.js](../scripts/smoke.js): reachability check.

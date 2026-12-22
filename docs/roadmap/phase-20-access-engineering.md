@@ -6,6 +6,8 @@ Back to the [roadmap](../ROADMAP.md). Shared conventions are at the top of [phas
 
 ## 191. Typing with switches
 
+**Built December 22, 2026.** An average of 21.6 presses for the ten test sentences.
+
 - **See:** A picture keyboard for one or two switches: rows, then letters, with likely words offered first. This closes a gap in the accessibility report: today switch scanning skips text boxes.
 - **How:** `switch-keyboard.js` orders letters by how often they're used and predicts words from the talk board list plus the person's own words. `scanner.js` runs it. It opens when scanning reaches a text box.
 - **Files:**
@@ -16,6 +18,8 @@ Back to the [roadmap](../ROADMAP.md). Shared conventions are at the top of [phas
 - **Needs:** 103
 
 ## 192. Tests with real screen readers
+
+**Built December 22, 2026.** NVDA reads all five paths. VoiceOver runs in the same workflow; see [the accessibility report](../ACCESSIBILITY_REPORT.md) for what each one said.
 
 - **See:** Nothing new on screen. The report can then say that key paths are checked with NVDA on Windows and VoiceOver on Mac, with the words each one spoke.
 - **How:** A new workflow uses the free Guidepup tools on GitHub's Windows and Mac machines. It follows five paths: Home, a story, a pop-up window, My day and the talk board. It runs weekly and on request, not on every push.
@@ -28,6 +32,8 @@ Back to the [roadmap](../ROADMAP.md). Shared conventions are at the top of [phas
 - **Watch:** These tools can be slow and unsteady. A failure opens a note for review and doesn't block a release.
 
 ## 193. Easier to understand
+
+**Built December 22, 2026.** The review is in [COGNITIVE_REVIEW](../COGNITIVE_REVIEW.md), and the script for trying it with people is in [TRY_IT_SCRIPT](../TRY_IT_SCRIPT.md).
 
 - **See:** The same words for the same actions everywhere, one clear next step per screen, "Undo" wherever something is removed, and "Where am I?" help on every page.
 - **How:**
@@ -58,6 +64,8 @@ Back to the [roadmap](../ROADMAP.md). Shared conventions are at the top of [phas
 
 ## 195. Code that's easy to read
 
+**Built December 22, 2026.** Prettier lays out every hand-written file, ESLint looks for mistakes and TypeScript checks the types written in comments. Drawings and generated files are left as they are. The formatted files were compared with the old ones as syntax trees, so behavior is the same.
+
 - **See:** Nothing on screen. An employer who opens any file finds short functions, clear names and checked types.
 - **How:**
   - Reformat the old dense files, including `life.js`, `contextplay.js`, `app.js`, `ui-downtown.js`, `ui-recreation.js` and `ui-life.js`, with no change in behavior.
@@ -73,6 +81,8 @@ Back to the [roadmap](../ROADMAP.md). Shared conventions are at the top of [phas
 
 ## 196. Styles in layers
 
+**Partly built December 22, 2026.** The styles are in nine files by subject, and the build joins them. 135 selectors that nothing used are gone. Not done: CSS layers, because they would change which rules win, and a dark theme without the filter.
+
 - **See:** Nothing on screen, apart from small fixes where screens were slightly different from each other.
 - **How:** Split the 3,151-line `style.css` into base, components, scenes, themes and comfort settings, using CSS layers. The build joins them. Remove rules nothing uses. Draw the dark theme with real colors instead of the inverting filter.
 - **Files:**
@@ -83,6 +93,8 @@ Back to the [roadmap](../ROADMAP.md). Shared conventions are at the top of [phas
 - **Needs:** 194
 
 ## 197. Safer by default
+
+**Built December 22, 2026.**
 
 - **See:** A short "Security and privacy" part in the case study.
 - **How:**
@@ -98,6 +110,8 @@ Back to the [roadmap](../ROADMAP.md). Shared conventions are at the top of [phas
 - **Needs:** none
 
 ## 198. Photos and videos on a second device
+
+**Built December 22, 2026.** Photos on My day steps only. Videos stay on the device. Syncing never deletes a photo from a device.
 
 - **See:** Signed-in people can turn on "Also save my photos". It shows how much room is left and has a delete button. This finishes item 82.
 - **How:**

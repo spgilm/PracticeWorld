@@ -15,8 +15,8 @@ const STARTS = 4;
 const SEPARATE = ["dialogue", "qr", "storyVoice", "sync"];
 
 /**
- * Leaves out whole-line comments, which are about an eighth of the code. Everything else stays exactly as written.
- * A line inside a template string is never touched: an odd number of backticks so far means one is open.
+ * Leaves out whole-line comments and the spaces at the start of lines. Together they are about a sixth of the code.
+ * Everything else stays exactly as written. A line inside a template string is never touched: an odd number of backticks so far means one is open.
  */
 function slim(code) {
   const out = [];
@@ -41,7 +41,7 @@ function slim(code) {
       }
       if (end === text.length - 2) continue;
     }
-    out.push(line);
+    out.push(open ? line : line.trimStart());
     if ((line.match(/`/g) || []).length % 2) open = !open;
   }
   return out.join("\n");

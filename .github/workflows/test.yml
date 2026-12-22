@@ -46,6 +46,24 @@ jobs:
           cp dist/manifest.json /tmp/practiceworld-manifest.json
           node scripts/build.js
           cmp /tmp/practiceworld-manifest.json dist/manifest.json
+  tidy:
+    # The same layout in every file, likely mistakes, and types in the modules that describe them in comments.
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --package-lock=false prettier@3.10.3 eslint@10.17.0 @eslint/js@10.0.1 espree@11.2.0 globals@17.15.1 typescript@5.9.3 @types/node@22
+      - name: Layout
+        run: npx prettier --check --log-level warn "src/*.js" "scripts/*.js" "*.js"
+      - name: Likely mistakes
+        continue-on-error: true
+        run: npx eslint src scripts eslint.config.js
+      - name: Types
+        continue-on-error: true
+        run: npx tsc -p jsconfig.json
   browser:
     needs: changes
     if: needs.changes.outputs.app == 'true'

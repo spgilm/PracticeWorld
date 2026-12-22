@@ -1,0 +1,570 @@
+/* 02-rooms-and-scenes.css · Rooms, hands-on activities, avatars, the town and scene art.
+   The files load in the order of their numbers, and a later rule wins. Keep new rules at the end of the last file that fits. */
+
+/* 10 · Scene actions and independent living activities */
+.scene-actions{
+border:2px solid #557b66;
+background:#f2f6e9;
+border-radius:16px;
+padding:10px;
+margin:10px 0}
+.scene-inventory{
+display:flex;
+align-items:center;
+gap:10px;
+font-weight:600}
+.scene-inventory span:first-child{
+font-size:2rem}
+.scene-action-row{
+display:flex;
+flex-wrap:wrap;
+gap:8px}
+.scene-action{
+min-height:76px;
+min-width:100px;
+flex:1;
+display:flex;
+align-items:center;
+justify-content:center;
+flex-direction:column;
+gap:5px}
+.scene-action-icon{
+font-size:2rem}
+.spatial-tile.scene-selected{
+outline:4px solid #b86c08;
+outline-offset:-3px}
+.game-view .spatial-map{
+max-width:760px;
+width:100%;
+margin:0 auto}
+.game-view .spatial-tile{
+border-radius:4px}
+.game-view .room-sprite{
+width:76%;
+height:75%}
+.game-view .scene-actions{
+max-width:760px;
+margin:10px auto}
+.game-view .hero h1{
+font-size:1rem}
+.game-view .extended-room-controls{
+margin-top:12px}
+.game-view .tile-caption{
+font-size:clamp(8px,1.6vw,13px)}
+.game-view .room-sprite{
+filter:drop-shadow(1px 3px 1px #0003)}
+@media(min-width:900px) and (orientation:landscape){
+.game-view .spatial-map{
+max-width:680px}
+.game-view .scene-actions{
+max-width:680px}
+}
+
+.kitchen-launch-icon{
+font-size:3.8rem;
+line-height:1.2;
+display:block;
+padding:12px}
+.kitchen-scene{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(min(100%,125px),1fr));
+gap:10px;
+background:repeating-linear-gradient(90deg,#e9d7bb 0 30px,#e0cbae 30px 32px);
+border:3px solid #947855;
+border-radius:15px;
+padding:12px}
+.kitchen-tile{
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+min-height:88px;
+gap:6px;
+padding:10px;
+text-align:center}
+.kitchen-symbol{
+font-size:clamp(2rem,7vw,3.8rem);
+display:block}
+.kitchen-tile[aria-pressed=true]{
+background:#d1e7d8;
+border:3px solid #155b4f}
+.kitchen-plate{
+grid-column:1/-1;
+text-align:center;
+border-radius:14px;
+background:#fff;
+border:2px solid #a5b9ae;
+padding:12px}
+.kitchen-plate h3{
+margin:0}
+.kitchen-plate p{
+margin:6px 0}
+
+.daily-art{
+display:block;
+width:min(100%,110px);
+height:90px;
+margin:auto;
+flex:none}
+.skill-card .daily-art{
+height:100px}
+.skill-links{
+grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr))}
+.daily-scene{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(min(100%,135px),1fr));
+gap:12px;
+background:repeating-linear-gradient(90deg,#e9d7bb 0 30px,#e0cbae 30px 32px);
+padding:14px;
+border:3px solid #947855;
+border-radius:16px}
+.daily-shopping,.daily-travel{
+background:#d9e8de;
+border-color:#648778}
+.daily-object{
+min-height:130px;
+background:#fff;
+color:#254239}
+.daily-object[aria-pressed=true]{
+border:3px solid #155b4f;
+background:#cce5d7;
+color:#254239}
+.daily-destination{
+grid-column:1/-1;
+min-width:0;
+padding:12px;
+border:2px solid #72988b;
+border-radius:14px;
+background:#f5f8ef;
+text-align:center;
+color:#254239}
+.daily-destination h3{
+margin:4px}
+.daily-selected,.plate-food{
+display:flex;
+align-items:center;
+justify-content:center;
+flex-wrap:wrap;
+gap:4px}
+.daily-selected .daily-art,.plate-food .daily-art{
+width:64px;
+height:64px;
+margin:0}
+.plate-food .daily-art:first-child{
+width:100px;
+height:100px}
+.kitchen-tile .daily-art{
+height:80px}
+.picture-view .daily-scene{
+padding:9px}
+.picture-view .daily-object{
+min-height:110px}
+@media(max-width:450px){
+.daily-scene{
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:7px;
+padding:8px}
+.daily-object .daily-art{
+height:70px}
+.daily-object{
+min-height:108px}
+}
+
+
+/* 11 · Hands-on selection and destinations */
+.immersive-kitchen{
+position:relative;
+isolation:isolate;
+background:linear-gradient(#dbe8e5 0 28%,#b5c9c3 28% 30%,#e4c99f 30% 65%,#b89570 65% 68%,#e9dbc5 68%);
+padding:16px;
+grid-template-columns:repeat(4,minmax(0,1fr));
+align-items:stretch}
+.immersive-kitchen .scene-sink{
+background:#dbe9ec}
+.immersive-kitchen .scene-ingredient{
+background:#fff3d8}
+.immersive-kitchen .kitchen-tile{
+min-height:126px;
+color:#233f36;
+border:2px solid #84988b}
+.immersive-kitchen .kitchen-plate{
+background:#f3efe2;
+border-radius:28px;
+border:3px solid #a1815e}
+.plate-food{
+position:relative;
+min-height:110px;
+isolation:isolate}
+.plate-food .daily-art:first-child{
+width:160px;
+height:110px;
+position:absolute;
+inset:0;
+margin:auto;
+z-index:-1}
+.plate-food .daily-art:not(:first-child){
+width:52px;
+height:52px;
+filter:drop-shadow(1px 2px 1px #0003)}
+.hands-panel{
+padding:10px;
+border:2px solid #789889;
+border-radius:14px;
+background:#edf4ec;
+margin:10px 0}
+.hands-inventory{
+display:flex;
+align-items:center;
+gap:12px;
+min-height:60px}
+.hands-inventory .daily-art{
+width:70px;
+height:65px;
+margin:0}
+.skill-helper{
+margin:12px 0;
+border-radius:14px;
+padding:10px;
+background:#e8f0e9}
+.skill-helper .spoken-choice{
+margin:6px 0}
+.skill-helper .life-portrait{
+min-height:150px}
+.skill-helper-reply{
+font-size:1.1em}
+.daily-laundry{
+background:linear-gradient(#d7e3e6 0 35%,#b4c8cc 35% 38%,#e3d6c5 38%)}
+.daily-tidy,.daily-routine{
+background:linear-gradient(#e9e1ca 0 34%,#bfaa8d 34% 38%,#dbc7aa 38%)}
+.daily-destination{
+box-shadow:0 4px 0 #77958a33}
+.picture-view .skill-helper .life-scene{
+margin-bottom:8px}
+@media(max-width:540px){
+.immersive-kitchen{
+grid-template-columns:repeat(2,minmax(0,1fr));
+padding:8px}
+.immersive-kitchen .kitchen-tile{
+min-height:110px}
+.skill-helper .life-portrait{
+min-height:120px}
+}
+
+.scene-destination-action{
+min-height:52px;
+margin:8px auto 0;
+width:min(100%,280px)}
+.ready-to-receive{
+outline:4px solid #287568;
+outline-offset:2px}
+.hands-panel .actions{
+margin-top:6px}
+.hands-inventory p{
+font-weight:600}
+.immersive-kitchen .scene-ingredient:focus-visible,.daily-object:focus-visible{
+outline:3px solid #155b4f;
+outline-offset:3px}
+
+/* 12 · Spatial scene: illustrations remain decorative; existing native controls are the hotspots. */
+.skill-room{
+position:relative;
+isolation:isolate;
+display:grid;
+grid-template-columns:repeat(4,minmax(0,1fr));
+grid-template-rows:clamp(40px,9vw,85px) minmax(120px,auto) minmax(130px,auto);
+gap:10px;
+padding:12px;
+overflow:hidden;
+background:#dce7db;
+align-items:stretch}
+.skill-room-art{
+position:absolute;
+inset:0;
+width:100%;
+height:100%;
+z-index:-1;
+pointer-events:none}
+.skill-room [data-scene-slot]{
+min-width:0;
+z-index:1;
+align-self:stretch;
+box-shadow:0 3px 7px #433c2526}
+.skill-room button[data-scene-slot]{
+background:#fff9e6e8;
+color:#24463b;
+border:2px solid #8e9d85;
+padding:6px;
+min-height:104px}
+.skill-room button[data-scene-slot][aria-pressed=true]{
+background:#d9ecce;
+border-color:#236c51}
+.skill-room .scene-sink{
+background:#dcebee}
+.skill-room .kitchen-plate,.skill-room .daily-destination{
+min-width:0;
+padding:8px;
+background:#f8f3e1e8}
+.skill-room .daily-art{
+max-width:100%;
+height:clamp(44px,9vw,100px)}
+.skill-room .ready-to-receive{
+outline:4px solid #367e54;
+outline-offset:-4px}
+.skill-transfer{
+position:fixed!important;
+width:64px!important;
+height:64px!important;
+margin:0!important;
+z-index:9999;
+pointer-events:none;
+filter:drop-shadow(2px 4px 3px #0005)}
+.skill-helper .board .daily-art{
+height:54px;
+width:54px}
+.picture-view .skill-room button[data-scene-slot]{
+font-size:.8rem}
+@media(max-width:540px){
+.skill-room{
+gap:4px;
+padding:5px;
+grid-template-rows:42px minmax(108px,auto) minmax(130px,auto)}
+.skill-room button[data-scene-slot]{
+padding:4px;
+font-size:.74rem;
+overflow-wrap:anywhere;
+min-height:105px}
+.skill-room .daily-art{
+height:47px}
+.skill-room .daily-destination,.skill-room .kitchen-plate{
+padding:6px;
+font-size:.85rem}
+.skill-room .scene-destination-action{
+min-width:0;
+width:100%;
+padding:6px;
+overflow-wrap:anywhere}
+}
+@media(prefers-reduced-motion:reduce){
+.skill-transfer{
+display:none}
+}
+
+
+/* 13 · Audio diagnostic status */
+.audio-diagnostic{
+margin:4px 0;
+color:#39483d;
+font-size:.9rem}
+.audio-diagnostic:empty{
+display:none}
+
+/* 14 · Optional multi-step rooms: decorative scene behind native accessible controls. */
+.followup-room {
+  border: 2px solid #668a75;
+  border-radius: 14px;
+  padding: 12px;
+  margin: 16px 0;
+  background: #f1f6ef;
+}
+.followup-board {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  padding: 12px;
+  overflow: hidden;
+  border-radius: 12px;
+  border: 1px solid #8caa95;
+}
+.followup-backdrop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+}
+.followup-station {
+  min-width: 0;
+  background: #fffaf0ee;
+  border: 1px solid #9d9e85;
+  border-radius: 10px;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: stretch;
+  overflow-wrap: anywhere;
+}
+.followup-station h4 { margin: 0; }
+.followup-station button { min-width: 0; min-height: 48px; overflow-wrap: anywhere; }
+.followup-station .daily-art, .followup-inventory .daily-art { width: 68px; max-width: 100%; height: 68px; }
+.followup-stored { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.followup-stored .daily-art { margin: 0; }
+.followup-inventory { display: flex; align-items: center; gap: 12px; margin: 8px 0; }
+.followup-inventory .daily-art { margin: 0; }
+.followup-notice { font-weight: 600; }
+@media (max-width: 600px) {
+  .followup-board { grid-template-columns: minmax(0, 1fr); }
+  .followup-station button { width: 100%; }
+}
+
+/* 15 · Optional repair commands retain native focus, wrapping and touch targets. */
+.character-repair { padding: 8px; border: 1px solid #8caa95; border-radius: 10px; }
+.character-repair button { min-height: 44px; }
+
+/* 16 · Shared original character portraits use authored poses without timed animation. */
+.character-illustration { display: block; width: 100%; height: 100%; max-height: 260px; object-fit: contain; }
+
+/* 17 · Immersive avatar stages. Original SVG backgrounds and full-body characters remain responsive. */
+.avatar-conversation.life-scene { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 10px; background: #e3efe8; }
+.avatar-stage { min-width: 0; width: 100%; }
+.avatar-stage-control { display: block; width: 100%; padding: 0; overflow: hidden; background: #244941; color: #fff; border: 2px solid #365f55; border-radius: 16px; text-align: center; }
+.avatar-stage-control .action-symbol { display: none; }
+.avatar-stage-control .avatar-stage-art.life-portrait { display: block; position: relative; width: 100%; max-width: none; min-height: 0; height: clamp(230px, 48vw, 380px); margin: 0; overflow: hidden; background: #dfe8dc; border-radius: 12px 12px 0 0; }
+.avatar-backdrop { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
+.avatar-stage-art .character-illustration { position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); height: 97%; width: auto; max-width: 64%; max-height: none; overflow: visible; }
+.avatar-stage-label { display: block; padding: 10px; font-weight: 700; color: #fff; }
+.avatar-conversation .life-dialog,.avatar-conversation .skill-dialog { min-width: 0; background: #fff; padding: 12px; border: 1px solid #a9c2b4; border-radius: 14px; }
+.avatar-conversation .reply,.avatar-conversation .skill-helper-reply { color: #173d35; background: #f1f7ef; padding: 12px; border-radius: 9px; overflow-wrap: anywhere; }
+.avatar-location-preview { position: relative; isolation: isolate; overflow: hidden; min-height: 220px; height: clamp(220px, 42vw, 340px); border: 2px solid #769287; border-radius: 16px; background: #dfe8dc; }
+.avatar-location-preview .character-illustration { position: absolute; bottom: 2%; height: 82%; width: auto; max-width: 47%; max-height: none; }
+.avatar-location-preview .preview-player { left: 22%; transform: translateX(-35%); }
+.avatar-location-preview .preview-npc { right: 17%; transform: translateX(25%); }
+.room-sprite.sprite-player:has(.character-illustration),.room-sprite.sprite-person:has(.character-illustration) { background: none; width: 78%; height: 78%; overflow: visible; }
+.room-sprite .character-illustration { width: 100%; height: 100%; max-height: none; }
+.avatar-partner-launch { display: flex; align-items: center; gap: 12px; justify-content: flex-start; min-height: 110px; width: min(100%,340px); }
+.avatar-partner-launch .character-illustration { width: 76px; height: 106px; flex-shrink: 0; }
+.character-illustration .avatar-mouth-open { opacity: 0; }
+.character-illustration .avatar-mouth-closed { opacity: 1; }
+.character-illustration[data-speaking="true"] .avatar-mouth-open { opacity: 1; animation: avatar-talk .24s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: center; }
+.character-illustration[data-speaking="true"] .avatar-mouth-closed { opacity: 0; }
+@keyframes avatar-talk { from { transform: scaleY(.38); } to { transform: scaleY(1); } }
+.avatar-stage-art[data-reduced-motion="true"] .avatar-mouth-open { animation: none; }
+@media (prefers-reduced-motion: reduce) { .character-illustration .avatar-mouth-open { animation: none !important; } }
+@media (min-width: 850px) { .avatar-conversation.life-scene { grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); align-items: start; } .avatar-stage-control .avatar-stage-art.life-portrait { height: 340px; } }
+
+/* 18 · Perspective room: graphical interaction over the authoritative accessible grid. */
+.perspective-room {position:relative;isolation:isolate;overflow:hidden;height:clamp(270px,54vw,450px);border:2px solid #57796e;border-radius:16px;background:#dce8de;}
+.perspective-room .avatar-backdrop {opacity:.85;}
+.perspective-floor {position:absolute;inset:44% 4% 0;clip-path:polygon(20% 0,80% 0,100% 100%,0 100%);background:repeating-linear-gradient(0deg,#dcc8adbb 0 28px,#c4ab8fbb 29px 31px);}
+.perspective-entity {position:absolute;transform:translate(-50%,-100%) scale(var(--depth-scale,1));transform-origin:bottom center;width:clamp(72px,14vw,134px);height:auto;min-height:0;padding:0;border:0;background:transparent;display:flex;flex-direction:column;align-items:center;gap:3px;color:#173d35;overflow:visible;}
+.perspective-entity .character-illustration {width:100%;height:clamp(100px,22vw,205px);max-height:none;}
+.perspective-entity .room-furniture-art {width:100%;height:clamp(65px,13vw,118px);}
+.perspective-caption {font-size:clamp(10px,1.7vw,14px);font-weight:700;padding:3px 6px;max-width:100%;overflow-wrap:anywhere;background:#fff9ed;border:1px solid #879f8f;border-radius:8px;box-shadow:0 2px 5px #0002;}
+.perspective-entity[aria-pressed="true"] .perspective-caption {background:#d4edc6;outline:2px solid #267759;}
+.perspective-entity:focus-visible {outline:3px solid #155b4f;outline-offset:3px;border-radius:10px;}
+.perspective-player {pointer-events:none;}
+.perspective-carried {position:absolute;right:0;bottom:30%;width:42%;background:#fff9ed;border-radius:10px;}
+.perspective-carried svg {width:100%;height:auto;}
+.perspective-exits {display:flex;gap:8px;flex-wrap:wrap;padding:8px 0;}
+.perspective-door {display:flex;align-items:center;gap:6px;min-height:48px;}
+.perspective-door svg {width:32px;height:32px;}
+.room-inventory-art {display:inline-flex;width:48px;height:48px;align-items:center;justify-content:center;}
+.room-inventory-art svg {width:48px;height:48px;}
+.game-view .perspective-room+.perspective-exits+.spatial-map {max-width:460px;}
+@media(max-width:450px){.perspective-entity {width:76px;}.perspective-entity .character-illustration{height:108px;}.perspective-entity .room-furniture-art{height:64px;}}
+
+/* 19 · Subtle conversational gesture; motion is visual feedback, not inferred emotion. */
+.character-illustration .avatar-gesture { transform-box: view-box; transform-origin: 51px 151px; }
+.character-illustration[data-speaking="true"] .avatar-gesture { animation: avatar-gesture 1.6s ease-in-out infinite alternate; }
+@keyframes avatar-gesture { 0%,25% { transform: rotate(0deg); } 75%,100% { transform: rotate(4deg); } }
+.avatar-stage-art[data-reduced-motion="true"] .avatar-gesture { animation: none; }
+@media (prefers-reduced-motion: reduce) { .character-illustration .avatar-gesture { animation: none !important; } }
+
+/* 20 · Explicit recorded playback is visible beside the platform speech option. */
+.recorded-dialogue-control { margin-top: 6px; min-height: 44px; border: 2px solid #557e70; }
+
+/* 21 · Leisure scenes: static, high contrast, responsive; no mandatory animation. */
+.leisure-scene{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:12px;padding:16px;border:2px solid #52766b;border-radius:20px;background:linear-gradient(180deg,#e5eee5 0 62%,#c8b99f 62%);color:#173d35}
+.leisure-cafe{background:linear-gradient(180deg,#f4e1c9 0 62%,#bba38a 62%)}
+.leisure-store{background:linear-gradient(180deg,#dbe9ef 0 62%,#aebfc4 62%)}
+.leisure-street{background:linear-gradient(180deg,#cbe6ef 0 62%,#a9c49d 62%)}
+.leisure-partner{display:flex;flex-direction:column;align-items:center;justify-content:end;min-width:0}
+.leisure-partner .character-illustration{width:100%;height:clamp(100px,22vw,200px)}
+.leisure-tray{align-self:end;background:#fffaf1;border:2px solid #8b785c;border-radius:14px;padding:12px;min-width:0}
+.leisure-display{display:flex;flex-wrap:wrap;gap:10px}
+.leisure-object{display:flex;flex-direction:column;align-items:center;min-width:64px;padding:6px;border-radius:8px;background:#f2eadc}
+.leisure-object span{font-size:clamp(32px,6vw,54px);line-height:1.2}
+.leisure-inventory{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;background:#173d35;color:#fff;padding:12px;border-radius:10px}
+@media(max-width:420px){.leisure-scene{padding:10px;gap:8px;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}.leisure-object{min-width:48px}}
+
+.personal-scene{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px;min-height:200px;padding:18px;border:2px solid #597a70;border-radius:18px;background:linear-gradient(#dce8d5 65%,#bca78e 65%);color:#173d35}
+.personal-scene.theme-ocean{background:linear-gradient(#d2e9f1 65%,#a7bac3 65%)}.personal-scene.theme-sand{background:linear-gradient(#f2e5cc 65%,#c9aa80 65%)}
+.personal-scene .character-illustration{width:120px;height:180px}.personal-decor{display:flex;flex-wrap:wrap;gap:10px;flex:1;min-width:120px}.personal-decor>div{background:#fffaf0;border:2px solid #7a8871;border-radius:12px;padding:16px;font-size:1.15rem}
+
+/* 22 · Connected town, quiet visual play and keyboard-accessible creative spaces. */
+.illustrated-town .map-tile{overflow:hidden;display:flex;flex-direction:column;gap:8px;align-items:stretch;min-width:0}
+.illustrated-town .mode-art{width:100%;height:auto;display:block;border-radius:10px}
+.illustrated-town .here{outline:3px solid #267759;outline-offset:-3px}
+.furniture-layout{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:6px;min-width:0;flex:1 1 240px}
+.furniture-layout>div{overflow-wrap:anywhere;padding:8px;min-width:0}.furniture-layout>[data-slot="left"]{grid-column:1}.furniture-layout>[data-slot="middle"]{grid-column:2}.furniture-layout>[data-slot="right"]{grid-column:3}
+.paint-canvas{display:grid;grid-template-columns:repeat(4,minmax(44px,1fr));gap:6px;width:min(100%,400px);padding:8px;background:#fffaf0;border:3px solid #7f796b;border-radius:12px}
+.paint-tile{min-height:64px;aspect-ratio:1;overflow-wrap:anywhere;font-size:0.78rem;padding:4px;border:2px solid #34483e}
+.paint-cream{background:#fff4dc;color:#173d35}.paint-teal{background:#216c62;color:#fff}.paint-blue{background:#305f91;color:#fff}.paint-plum{background:#754d81;color:#fff}.paint-gold{background:#edc461;color:#173d35}.paint-green{background:#a8c599;color:#173d35}
+.pet-display,.memory-card{padding:18px;background:#fffaf0;border:2px solid #798c7f;border-radius:12px;font-size:1.2rem;overflow-wrap:anywhere}
+.shared-aac{border:2px solid #57796e;border-radius:14px;padding:12px;margin:12px 0}.shared-aac .board{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:6px}.shared-aac button{min-height:48px}.shared-aac input{max-width:100%}
+/* Communication tools and Play preferences are native <dialog>s (like Audio settings): a focused modal instead of a panel that pushes the rest of the home screen down. */
+dialog.shared-aac{max-width:560px;width:calc(100% - 32px);max-height:calc(100vh - 32px);overflow-y:auto;margin:auto}
+dialog.shared-aac::backdrop{background:rgba(20,30,40,.55)}
+@media(max-width:400px){.furniture-layout>div{font-size:.9rem;padding:4px}.paint-tile{min-height:48px}}
+
+/* 23 · Original local vector art and preference-controlled visual density. */
+.recreation-art{display:block;width:100%;max-width:420px;height:auto;border-radius:12px}
+.recreation-scene{display:flex;flex-direction:column;align-items:center;gap:10px;border:2px solid #52776d;background:#edf3eb;color:#173d35;border-radius:16px;padding:14px;overflow-wrap:anywhere}
+.recreation-scene .character-illustration{width:120px;height:180px}
+.golf-track{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));width:100%;max-width:420px;gap:3px}
+.golf-track span{display:grid;place-items:center;min-height:36px;background:#d4e7b6;color:#173d35;border:1px solid #557a58;border-radius:6px}
+.gallery-frame{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:min(100%,260px);border:5px solid #826b54;aspect-ratio:4/3}
+.gallery-frame span{display:block;min-width:0}
+.simple-play .recreation-art,.simple-play .illustrated-town .mode-art,.simple-play .personal-scene>.recreation-art{display:none}
+.high-contrast-play .recreation-scene,.high-contrast-play .personal-scene,.high-contrast-play .leisure-scene{background:#fff;color:#000;border:3px solid #000}
+.high-contrast-play .panel button:not(.paint-tile){background:#fff;color:#000;border:2px solid #000}
+.high-contrast-play button:focus-visible{outline:3px solid #1145b8;outline-offset:3px}
+.no-play-motion *{animation-duration:0s!important;transition-duration:0s!important;scroll-behavior:auto!important}
+#play-preferences label{display:flex;align-items:center;gap:10px;min-height:48px}
+
+/* 24 · A continuous, illustrated town footpath with an accessible control equivalent. */
+.downtown-scene{position:relative;border:2px solid #55796b;border-radius:16px;background:#dce9dd;overflow:hidden;padding:0 0 8px;color:#173d35}
+.downtown-art{display:block;width:100%;height:auto}
+.downtown-track{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));align-items:end;min-height:78px;margin:0 8px;gap:2px}
+.downtown-step{display:grid;place-items:center;min-height:54px;background:#e9dfcf;border-bottom:2px solid #a9957a;color:#173d35}
+.downtown-step[aria-current="location"]{outline:3px solid #28756a;outline-offset:-3px;background:#f9f3e3}
+.downtown-step .character-illustration{width:100%;max-width:60px;height:76px}
+.downtown-social{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:12px;border:2px solid #55796b;border-radius:12px}
+.downtown-social .character-illustration{width:68px;height:100px}
+.apartment-furniture{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}.furniture-art{width:100%;max-width:88px;height:auto}
+.simple-play .downtown-art,.simple-play .furniture-art{display:none}
+.high-contrast-play .downtown-scene,.high-contrast-play .downtown-step{background:#fff;color:#000;border-color:#000}
+
+.downtown-entrances{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;padding:6px}.downtown-entrances button{min-height:52px;padding:5px;overflow-wrap:anywhere;font-size:.88rem}.downtown-entrances button[aria-pressed="true"]{outline:3px solid #267759;outline-offset:-3px}@media(max-width:600px){.downtown-entrances{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* 25 · Walkable storefront and consistent room composition. */
+.downtown-scene{isolation:isolate;overflow:hidden}
+.downtown-track{margin-top:0;background:#d3c2a8;border-top:2px solid #8d806d;padding:5px;align-items:center}
+.downtown-step{min-height:76px;background:transparent;border-bottom:2px solid #9b8d77}
+.downtown-step[aria-current="location"]{background:#f9f3e3;outline-offset:-3px}
+.downtown-step .character-illustration{position:relative;z-index:2;overflow:visible}
+.downtown-entrances{background:#edf2e7}
+.furniture-layout{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;flex:1 1 100%;width:100%}
+.furniture-layout>.furniture-zone{display:flex;flex-direction:column;align-items:center;min-width:0;min-height:85px;padding:6px;background:#fffaf0;border:1px solid #8c9a88;border-radius:8px;overflow-wrap:anywhere}
+.furniture-zone small{color:#344b40;font-size:.76rem}.furniture-zone .apartment-furniture{width:100%;max-width:88px;padding:3px;color:#173d35}
+.leisure-scene>.recreation-art{grid-column:1/-1;max-width:100%}.cafe-seat-label{grid-column:1/-1;font-weight:700}
+.cafe-menu{border:2px solid #716b55;border-radius:12px;background:#fff8e9;color:#173d35;padding:12px;margin:8px 0}
+.cafe-menu-item{display:flex;gap:8px;justify-content:space-between;border-top:1px solid #c4b69d;padding:8px 0}
+.high-contrast-play .cafe-menu,.high-contrast-play .furniture-layout>.furniture-zone,.high-contrast-play .downtown-entrances{background:#fff;color:#000;border-color:#000}
+
+/* 26 · Learner-first play: visible turn ownership, one clear question, large reply targets. */
+.player-role{padding:12px 14px;border-left:5px solid #28756a;background:#eaf4ec;color:#173d35;border-radius:6px;font-weight:650}
+.guided-launch{border:3px solid #28756a;box-shadow:0 3px 0 #28756a}
+.learner-places{grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:14px}
+.learner-places button{min-height:96px;font-size:1.15rem}
+.learner-chat-scene{display:grid;grid-template-columns:minmax(70px,130px) minmax(0,1fr);align-items:center;gap:12px;padding:14px;border:2px solid #aab9ad;border-radius:16px;background:#f2f5ef;color:#173d35}
+.learner-chat-scene .character-illustration{width:100%;height:auto;max-height:170px}
+.learner-speech{min-width:0;overflow-wrap:anywhere}.learner-speech h3{margin-top:0}.learner-speech .reply{font-size:1.2rem}
+.player-turn{margin:8px 0;padding:10px 14px;border:1px solid #9ba9c6;border-radius:10px;background:#eef2fa;color:#203753;overflow-wrap:anywhere}
+.learner-replies{display:flex;flex-direction:column;gap:10px}.learner-replies .choice-response{min-height:62px;white-space:normal;overflow-wrap:anywhere;font-size:1.1rem;text-align:left}
+.learner-more{margin-top:18px;padding:12px;border:1px solid #a9b7ad;border-radius:10px}.learner-more summary{cursor:pointer;min-height:44px;display:list-item;font-weight:650}.learner-more input{max-width:100%}
+.high-contrast-play .player-role,.high-contrast-play .learner-chat-scene,.high-contrast-play .player-turn{background:#fff;color:#000;border-color:#000}
+@media(max-width:480px){.learner-chat-scene{grid-template-columns:72px minmax(0,1fr);padding:8px;gap:8px}.learner-speech .reply{font-size:1.05rem}}

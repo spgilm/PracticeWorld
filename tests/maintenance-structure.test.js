@@ -6,6 +6,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const root = path.resolve(__dirname, "..");
 const read = p => fs.readFileSync(path.join(root, p), "utf8");
+const styles = require("../scripts/styles.js");
 const scripts = () => [...read("index.html").matchAll(/<script defer src="([^"]+)"><\/script>/g)].map(m => m[1]);
 
 test("all runtime JavaScript is loaded exactly once, with shell startup last", () => {
@@ -44,6 +45,17 @@ test("extracted renderer ownership is unique and each feature loads after its do
 });
 
 test("stylesheet navigation retains contiguous numbered cascade sections", () => {
-  const sections = [...read("style.css").matchAll(/^\/\* (\d{2}) · /gm)].map(m => Number(m[1]));
+  const sections = [...styles.read(root).matchAll(/^\/\* (\d{2}) · /gm)].map(m => Number(m[1]));
   assert.deepEqual(sections, Array.from({length: 32}, (_, i) => i + 1));
+});
+
+test("the page lists every style file in order, and the build swaps them for one", () => {
+  const html = read("index.html"), listed = [...html.matchAll(/<link rel="stylesheet" href="([^"]+)">/g)].map(m => m[1]);
+  assert.ok(listed.length >= 8);
+  assert.deepEqual(listed, styles.files(root));
+  const built = styles.link(html);
+  assert.deepEqual([...built.matchAll(/<link rel="stylesheet" href="([^"]+)">/g)].map(m => m[1]), ["style.css"]);
+  assert.equal(built.replace(/<link rel="stylesheet"[^>]*>\n/, ""), html.replace(/<link rel="stylesheet"[^>]*>\n/g, ""));
+  // Each brace that opens in a file closes in the same file, so no rule is cut in two.
+  for (const file of listed) { const css = read(file).replace(/\/\*[\s\S]*?\*\//g, "").replace(/"[^"]*"/g, ""); assert.equal(css.split("{").length, css.split("}").length, file); }
 });

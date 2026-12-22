@@ -1,0 +1,325 @@
+/* 04-my-day-and-staff.css · My day, My tools, work and money practice, the Staff academy, and the calm and dark looks.
+   The files load in the order of their numbers, and a later rule wins. Keep new rules at the end of the last file that fits. */
+
+/* My day visual schedule (AccessFlow merge): Now/Next, picture cards and one step at a time. Large targets, no overflow at 320px. */
+.vs-pic {font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;font-size:1.6em;line-height:1;flex:none;display:inline-grid;place-items:center}
+.vs-pic-lg {font-size:2.6rem;width:4.2rem;height:4.2rem;border-radius:16px;background:#eef5f9}
+.vs-pic-xl {font-size:clamp(3.2rem,9vw,4.6rem);width:clamp(5.2rem,14vw,7rem);height:clamp(5.2rem,14vw,7rem);border-radius:22px;background:#ffffffcc}
+.vs-pic-xxl {font-size:clamp(5rem,22vw,8.5rem);line-height:1.1}
+.vs-badge {display:inline-block;margin:0 0 .5rem;padding:.2em .8em;border-radius:999px;background:#163b63;color:#fff;font-weight:800;font-size:1.05rem}
+.vs-badge-small {font-size:.875rem;padding:.15em .6em;margin:0;vertical-align:.15em}
+.vs-now {margin:0 0 18px;padding:clamp(12px,2.5vw,20px);border-radius:22px;background:linear-gradient(160deg,#e8f4ff,#f6f1ff);border:1px solid #c7d8ea;box-shadow:var(--lift);min-width:0}
+button.vs-now-main {display:flex;align-items:center;gap:clamp(12px,3vw,24px);width:100%;margin:0 0 12px;padding:clamp(10px,2.4vw,18px);background:#fff;color:var(--ink);border:2px solid #9cc0de;border-radius:20px;text-align:left}
+button.vs-now-main:hover {background:#f3f9ff}
+.vs-now-text {display:flex;flex-direction:column;gap:.25rem;min-width:0}
+.vs-now-text strong {font-size:clamp(1.45rem,4.6vw,2.2rem);line-height:1.15;overflow-wrap:anywhere}
+.vs-hint {font-weight:600;color:#245a8a}
+.vs-empty {font-size:1.2rem;font-weight:700;margin:.25rem 0 .75rem}
+.vs-support {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 12px}
+button.vs-support-button {display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.3rem;margin:0;min-height:72px;padding:.5em .25em;text-align:center;border-width:2px;color:var(--ink)}
+button.vs-support-button.tone-sun {background:#fff3cf;border-color:#d9b65a}
+button.vs-support-button.tone-sky {background:#e1f0ff;border-color:#8db7e0}
+button.vs-support-button.tone-mint {background:#dcf5e3;border-color:#87c79a}
+.vs-next {display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;margin:0 0 10px;padding:.6rem .8rem;border-radius:14px;background:#f2ecff;font-weight:700;min-width:0}
+.vs-next-label {overflow-wrap:anywhere;min-width:0}
+button.vs-open {width:100%;margin:0;text-align:center}
+.vs-page .vs-views {margin:0 0 14px}
+.vs-warning {padding:.6rem .8rem;border-radius:12px;background:#fff1d6;border:1px solid #d9a441;font-weight:600}
+.vs-list {display:grid;gap:12px;margin:0 0 14px}
+.vs-card {padding:12px;border-radius:18px;background:#fff;border:1px solid #c9d9e6;box-shadow:var(--lift);min-width:0;scroll-margin-block:1rem}
+.vs-card.is-done {background:#f1f6f3;border-color:#a9cdb6}
+.vs-card.is-done .vs-pic-lg {opacity:.6}
+.vs-card.is-done h3 {text-decoration:line-through;text-decoration-thickness:2px}
+.vs-card.is-next {background:#faf8ff}
+.vs-card-head {display:flex;align-items:center;gap:12px;min-width:0}
+.vs-card-text {min-width:0}
+.vs-card h3 {margin:0;font-size:clamp(1.15rem,3.6vw,1.4rem);overflow-wrap:anywhere}
+.vs-meta {margin:.15rem 0 0;color:var(--muted);font-weight:600}
+.vs-actions {display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+.vs-actions > button {flex:1 1 8.5rem;margin:0;text-align:center;justify-content:center}
+.vs-page button.vs-primary,.vs-page button.vs-done:not(:disabled) {background:#0d6a61;border-color:#0b5a52;color:#fff}
+.vs-page button.vs-primary:hover,.vs-page button.vs-done:not(:disabled):hover {background:#095149}
+.vs-card.is-done button.vs-done {background:#fff;color:var(--ink);border-color:#9bafd0}
+button.vs-edit-toggle {width:100%;margin:0 0 14px;text-align:center}
+.vs-edit {padding:14px;border-radius:18px;background:#f5f8fb;border:1px solid #cfdbe6;min-width:0}
+.vs-edit h3 {margin:.4rem 0 .6rem}
+.vs-field {display:grid;gap:.3rem;margin:0 0 .75rem;font-weight:700;min-width:0}
+.vs-field :is(input,select) {font:inherit;min-height:48px;padding:.4em .6em;border:2px solid #9bafd0;border-radius:12px;background:#fff;min-width:0;max-width:100%}
+.vs-note {color:var(--muted);font-weight:500}
+.vs-group {margin:0 0 8px;border:1px solid #cfdbe6;border-radius:14px;background:#fff}
+.vs-group summary {padding:.75rem .9rem;font-weight:800;cursor:pointer;min-height:48px;box-sizing:border-box}
+.vs-library {display:grid;gap:6px;padding:0 .6rem .6rem}
+.vs-library-item {display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;padding:.35rem .4rem;border-radius:12px;background:#f7fafc;min-width:0}
+.vs-library-label {flex:1 1 8rem;font-weight:700;min-width:0;overflow-wrap:anywhere}
+.vs-library-item button {margin:0;min-width:5.5rem;text-align:center}
+.vs-make {margin:14px 0;padding:12px;border-radius:14px;background:#fff;border:1px solid #cfdbe6}
+.vs-make-steps {padding-left:1.4rem;margin:0 0 .5rem}
+.vs-make-steps li {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));gap:.5rem;margin:0 0 .4rem}
+.vs-make > button {width:100%;margin:.35rem 0 0;text-align:center}
+.vs-confirm {display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.vs-confirm > button {flex:1 1 9rem;margin:0;text-align:center}
+.vs-edit > button {width:100%;margin:8px 0 0;text-align:center}
+.vs-progress {margin:0 0 .4rem;font-weight:800;font-size:1.15rem;color:#163b63}
+.vs-dots {display:flex;gap:6px;margin:0 0 12px}
+.vs-dots span {flex:1;height:8px;border-radius:999px;background:#d7e2ec}
+.vs-dots .is-past {background:#7fb8a8}
+.vs-dots .is-current {background:#0d6a61}
+.vs-step-card {display:grid;justify-items:center;gap:.5rem;padding:clamp(14px,4vw,28px);border-radius:24px;background:#fff;border:2px solid #b9d1e4;box-shadow:var(--lift);text-align:center}
+.vs-step-label {margin:0;font-size:clamp(1.5rem,5.5vw,2.3rem);font-weight:800;line-height:1.2;overflow-wrap:anywhere;color:var(--ink)}
+.vs-step-nav > button {min-height:60px;font-size:1.15rem}
+.vs-finish {margin:14px 0 0;padding:12px;border-radius:16px;background:#e4f5ec;border:2px solid #86c4a1;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.vs-finish-question {flex:1 1 100%;margin:0;font-size:1.25rem;font-weight:800}
+.vs-finish > button {flex:1 1 9rem;margin:0;text-align:center}
+.vs-steps .vs-support {margin-top:12px}
+.vs-checklist {display:grid;gap:6px;padding:0;margin:12px 0 0;list-style:none}
+.vs-checklist li {display:flex;align-items:center;gap:.6rem;padding:.45rem .6rem;border-radius:12px;background:#fff;border:1px solid #d6e2ec;font-weight:600;overflow-wrap:anywhere;min-width:0}
+.vs-checklist li.is-current {border:2px solid #0d6a61;background:#e7f6f2}
+.vs-help-options {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,9.5rem),1fr));gap:8px;margin:.5rem 0}
+button.vs-help-choice {display:flex;flex-direction:column;align-items:center;gap:.3rem;margin:0;text-align:center}
+.vs-help-message {font-size:clamp(1.3rem,5vw,1.8rem);font-weight:800;padding:.8rem;border-radius:14px;background:#fff6d8;border:2px solid #e0bd59;color:#3d2c00;overflow-wrap:anywhere}
+.high-contrast-play :is(.vs-now,.vs-card,.vs-step-card,.vs-edit,.vs-group,.vs-make,.vs-finish,.vs-next,.vs-help-message) {background:#fff;color:#000;border:2px solid #000;box-shadow:none}
+.high-contrast-play .vs-page button.vs-primary,.high-contrast-play .vs-page button.vs-done:not(:disabled) {background:#000;color:#fff;border-color:#000}
+.wide-controls .vs-actions > button {flex-basis:100%}
+@media (max-width:420px){
+ .vs-support {gap:6px}
+ .vs-pic-lg {width:3.4rem;height:3.4rem;font-size:2.1rem}
+ .vs-actions > button {flex-basis:calc(50% - 4px)}
+}
+/* My day pictures: bundled Mulberry AAC symbols (adult-appropriate, high-contrast line art) with emoji fallback. */
+.vs-pic.has-symbol {width:2em;height:2em;font-size:1em}
+.vs-pic.has-symbol img {display:block;width:100%;height:100%;object-fit:contain}
+.vs-pic-lg.has-symbol {width:4.2rem;height:4.2rem;padding:.3rem;box-sizing:border-box;background:#fff;border:1px solid #d6e2ec}
+.vs-pic-xl.has-symbol {width:clamp(5.2rem,14vw,7rem);height:clamp(5.2rem,14vw,7rem);padding:.4rem;box-sizing:border-box;background:#fff;border:1px solid #d6e2ec}
+.vs-pic-xxl.has-symbol {width:clamp(9rem,42vw,15rem);height:clamp(9rem,42vw,15rem)}
+button.vs-support-button .vs-pic.has-symbol {width:2.4rem;height:2.4rem}
+.vs-help-choice .vs-pic.has-symbol {width:3rem;height:3rem}
+.vs-checklist .vs-pic.has-symbol {width:2.4rem;height:2.4rem}
+.vs-library-item .vs-pic.has-symbol {width:2.6rem;height:2.6rem}
+@media (max-width:420px){ .vs-pic-lg.has-symbol {width:3.4rem;height:3.4rem} }
+/* Work and community practice: a second practice banner and scenario text. */
+.skills-practice .lesson-prompt {font-size:1.15rem;font-weight:700;line-height:1.4;overflow-wrap:anywhere}
+.skills-practice .lesson-outcome {font-size:1.15rem;font-weight:700;line-height:1.4;padding:.8rem;border-radius:12px;background:#e4f5ec;border:2px solid #86c4a1;overflow-wrap:anywhere}
+.skills-practice .lesson-choices {display:grid;gap:8px}
+.skills-practice .lesson-choices .lesson-answer {width:100%;margin:0;text-align:left}
+dialog.pw-workspace .skills-groups {grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr))}
+/* Staff academy: key points, state rules with sources, and quick-check feedback. */
+.staff-academy .academy-points {display:grid;gap:.4rem;padding-left:1.2rem;line-height:1.45}
+.staff-academy .academy-state-rules {margin:12px 0;padding:12px;border-radius:14px;background:#eef6ff;border:2px solid #8db7e0}
+.staff-academy .academy-state-rules h4 {margin:0 0 .4rem}
+.staff-academy .academy-state-rules ul {display:grid;gap:.4rem;padding-left:1.2rem;line-height:1.45;overflow-wrap:anywhere}
+.staff-academy .academy-sources a {overflow-wrap:anywhere}
+.staff-academy .academy-check fieldset label {display:flex;gap:.5rem;align-items:flex-start}
+.staff-academy .academy-why:not(:empty) {padding:.6rem;border-radius:10px;background:#dfedff;line-height:1.45}
+.staff-academy .academy-why[data-result="correct"] {background:#d4f5df}
+.staff-academy .academy-result:not(:empty) {font-weight:800}
+.staff-academy .academy-check > button {width:100%}
+/* My tools (AccessFlow self-advocacy tools): picture tiles, single-choice groups, large messages, break timer, choice wheel. */
+.vs-more {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr));gap:8px}
+.vs-more > button,.vs-page > button.vs-tools-link {width:100%;margin:0;text-align:center}
+.vs-page > button.vs-tools-link {margin:0 0 14px}
+.mt-tools {display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,8.5rem),1fr));gap:8px;margin:0 0 14px}
+button.mt-tool {display:flex;flex-direction:column;align-items:center;gap:.35rem;margin:0;min-height:96px;text-align:center;justify-content:center}
+button.mt-tool .vs-pic.has-symbol {width:3rem;height:3rem}
+button.mt-tool[aria-pressed="true"],button.mt-choice[aria-pressed="true"] {background:#163b63;border-color:#163b63;color:#fff}
+button.mt-tool[aria-pressed="true"] .vs-pic.has-symbol,button.mt-choice[aria-pressed="true"] .vs-pic.has-symbol {background:#fff;border-radius:10px}
+.mt-panel {padding:14px;border-radius:18px;background:#fff;border:1px solid #c9d9e6;box-shadow:var(--lift);margin:0 0 14px;min-width:0}
+.mt-panel h3 {margin:0 0 .5rem}
+.mt-group h4 {margin:.8rem 0 .4rem}
+.mt-choices {display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,8rem),1fr));gap:8px}
+button.mt-choice {margin:0;text-align:center;justify-content:center;overflow-wrap:anywhere}
+.mt-choices.has-pictures button.mt-choice {display:flex;flex-direction:column;align-items:center;gap:.3rem;min-height:84px}
+.mt-choices.has-pictures .vs-pic.has-symbol {width:2.8rem;height:2.8rem}
+.mt-message-box {margin:12px 0 0;display:grid;gap:8px}
+.mt-message.is-empty {background:#f3f6f9;border-color:#d6e2ec;color:var(--muted);font-weight:600;font-size:1.1rem}
+.mt-emergency {margin:10px 0 0;padding:12px;border-radius:14px;background:#ffe1e1;border:3px solid #b3261e;color:#5c0c08;font-size:1.15rem}
+.mt-emergency p {margin:.2rem 0 0}
+.mt-now {font-weight:800;font-size:1.15rem;margin:0 0 .4rem}
+.mt-timer {font-size:clamp(3rem,16vw,5.5rem);font-weight:800;text-align:center;margin:.3rem 0;font-variant-numeric:tabular-nums;color:#163b63}
+.mt-wheel {display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,8rem),1fr));gap:8px;padding:0;list-style:none}
+.mt-wheel li {padding:.8rem;border-radius:14px;border:2px solid #c9d9e6;background:#f7fafc;text-align:center;font-weight:700;overflow-wrap:anywhere}
+.mt-wheel li.is-spinning {background:#fff3cf;border-color:#d9b65a}
+.mt-wheel li.is-picked {background:#0d6a61;border-color:#0b5a52;color:#fff}
+.mt-wheel-edit ol {padding-left:1.4rem}
+.mt-wheel-edit > button,.mt-about > button,.mt-panel > button {width:100%;margin:8px 0 0;text-align:center}
+.mt-about textarea {font:inherit;min-height:3.2em;padding:.4em .6em;border:2px solid #9bafd0;border-radius:12px;width:100%;box-sizing:border-box}
+.mt-goals {display:grid;gap:8px;padding:0;list-style:none}
+.mt-goals li {display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:.5rem .7rem;border-radius:12px;background:#f7fafc;border:1px solid #d6e2ec}
+.mt-goals li label {display:flex;gap:.6rem;align-items:center;flex:1 1 12rem;font-weight:700;overflow-wrap:anywhere;min-width:0}
+.mt-goals li label input {width:1.6rem;height:1.6rem;flex:none}
+.mt-goals li.is-done span {text-decoration:line-through}
+.mt-goals li button {margin:0}
+.mt-goal-add {display:grid;gap:8px;margin-top:12px}
+.high-contrast-play :is(.mt-panel,.mt-wheel li,.mt-goals li) {background:#fff;color:#000;border:2px solid #000;box-shadow:none}
+@media (prefers-reduced-motion:reduce){ .mt-wheel li {transition:none} }
+/* Compact welcome banner on phones so Now and the practice choices stay near the top. */
+/* Game and activity stages: a wide scene with people above the activity, keeping the art's 2:1 shape. */
+.game-stage{border-radius:16px;overflow:hidden;line-height:0;background:#d5e8e3}
+.game-stage svg{display:block;width:100%;height:auto;aspect-ratio:2/1;max-height:min(30vh,280px)}
+.world-panel>.game-stage{margin:0 0 12px}
+.cafe-play-welcome.has-stage{flex-direction:column;align-items:stretch;gap:0;padding:0;overflow:hidden}
+.cafe-play-welcome.has-stage .game-stage{border-radius:0}
+.cafe-play-welcome.has-stage p{padding:10px 14px 12px}
+.map-tile svg.mode-art .scene-person,.game-stage .scene-person{pointer-events:none}
+/* The snack is built on a wooden café counter top that matches the café scene above it. */
+body:not(.high-contrast-play) .cafe-counter{background:linear-gradient(180deg,#ede3d1 0 26%,#b77954 26% 31%,#d9b48c 31% 100%);box-shadow:0 4px 0 #9c6646}
+body:not(.high-contrast-play) .interactive-garden{background:linear-gradient(#cfe7c3,#a9cf98)}
+/* Town · Explore: grouped sections that read top to bottom (where you are, walking, things to do, where to go, your things). */
+.explore-section{margin:0 0 16px;padding:clamp(10px,2.4vw,18px);border-radius:18px;background:#f5f9f8;border:1px solid #d5e2de}
+.explore-section>h3{margin:0 0 10px}
+.explore-hero{background:#edf5f2}
+.explore-where{font-size:clamp(1.15rem,3.4vw,1.45rem);font-weight:800;margin:0 0 4px}
+.explore-hero .avatar-location-preview{margin:10px 0 0}
+.explore-hero-actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:10px;margin-top:12px}
+.explore-hero-actions button{margin:0;min-height:56px;justify-content:center;text-align:center}
+.explore-hero>.muted{margin:10px 0 0}
+.explore-place-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr));gap:10px;margin-top:12px}
+.explore-place-grid>button{width:100%;margin:0;min-height:64px}
+.explore-go .explore-map{margin:0}
+.illustrated-town .map-tile.far{opacity:.86}
+.illustrated-town .map-tile.far .mode-art{filter:saturate(.55)}
+.explore-mine-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.explore-mine-row button{margin:0}
+.wallet-chip{margin:0;padding:8px 14px;border-radius:999px;background:#dff3e6;border:1px solid #9fcdb1;font-weight:700}
+.explore-exit{margin:4px 0 0}
+.explore-walk .walk-status{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;justify-content:space-between;margin:0 0 10px}
+.explore-walk .walk-status p{margin:0}
+.explore-walk .walk-pad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-areas:". n ." "w . e" ". s ." "adv adv adv";gap:8px;max-width:420px;margin:12px auto}
+.explore-walk .walk-pad button{margin:0;justify-content:center;text-align:center}
+.walk-pad .pad-north{grid-area:n}.walk-pad .pad-south{grid-area:s}.walk-pad .pad-west{grid-area:w}.walk-pad .pad-east{grid-area:e}.walk-pad .pad-advance{grid-area:adv}
+.explore-walk .room-objects{display:grid;gap:8px;margin:12px 0 0;padding:12px;border-radius:14px;background:#fff;border:1px solid #d5e2de}
+.explore-walk .room-objects h4{margin:0}
+.room-object-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px}
+.room-object-row button{margin:0}
+.high-contrast-play .explore-section,.high-contrast-play .explore-walk .room-objects{background:white;border-color:black}
+.high-contrast-play .illustrated-town .map-tile.far{opacity:1}
+.explore-walk .walk-status label{display:inline-flex;align-items:center;gap:8px;margin:0}
+.explore-walk .walk-status input[type=checkbox]{width:24px;height:24px;margin:0}
+/* Game view: the square grid becomes a small map under the room picture. It still moves you with keyboard and switch. */
+.game-view .explore-walk .perspective-room~.spatial-map{max-width:min(100%,280px);margin:10px 0 0 auto;gap:2px;padding:4px;border-radius:12px}
+.game-view .explore-walk .perspective-room~.spatial-map .tile-caption{display:none}
+.game-view .explore-walk .perspective-room~.spatial-map .spatial-tile{font-size:.7rem;border-radius:3px}
+.game-view .explore-walk .perspective-room~.spatial-map .room-sprite{width:90%;height:90%}
+/* Back up or move my data. */
+.backup-body{display:grid;gap:12px}
+.backup-body>button,.backup-confirm button{justify-self:start}
+.backup-pick input{display:block;margin-top:8px;font:inherit}
+.backup-confirm{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.backup-confirm p{flex-basis:100%;margin:0}
+/* Paper copies: only the sheet prints. */
+.print-sheet{display:none}
+@media print{
+ body.printing>*:not(.print-sheet){display:none!important}
+ body.printing .print-sheet{display:block;color:#000;background:#fff;font-size:14pt;line-height:1.35}
+ .print-sheet h1{font-size:24pt;margin:0 0 12pt}
+ .print-list{list-style:none;padding:0;margin:0}
+ .print-list li{display:flex;align-items:center;gap:14pt;padding:8pt 0;border-bottom:1pt solid #999;break-inside:avoid}
+ .print-sheet .vs-pic{display:inline-flex;align-items:center;justify-content:center;width:56pt;height:56pt;font-size:36pt;flex:none}
+ .print-sheet .vs-pic img{width:100%;height:100%;object-fit:contain}
+ .print-box{width:20pt;height:20pt;border:2pt solid #000;margin-left:auto;flex:none}
+ .print-steps{display:grid;grid-template-columns:1fr 1fr;gap:12pt;list-style:none;padding:0;margin:0}
+ .print-steps li{border:2pt solid #000;border-radius:10pt;padding:10pt;text-align:center;break-inside:avoid}
+ .print-steps .vs-pic{width:96pt;height:96pt;font-size:60pt}
+ .print-steps p{margin:6pt 0 0;font-size:16pt;font-weight:700}
+ .print-about dt{font-weight:700;margin-top:10pt}
+ .print-about dd{margin:2pt 0 0}
+ .print-foot{margin-top:18pt;font-size:10pt;color:#333}
+}
+/* Tools for work and life (Skills page). */
+.life-tools{margin:14px 0}
+.life-tools h3{margin:0 0 10px}
+/* Job tracks. */
+.track-routine{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:10px 12px;margin:0 0 12px;border-radius:14px;background:#eef6f2}
+.track-routine p{margin:0;font-weight:700}
+.track-back{margin-top:12px}
+/* Interview studio. */
+.interview-questions{display:grid;gap:8px}
+.interview-questions .is-current{outline:3px solid #126961}
+.interview-card{margin-top:14px;padding:14px;border-radius:16px;background:#f5f9f8;border:1px solid #d5e2de}
+.interview-card h4{margin:0 0 8px;font-size:1.15rem}
+.interview-starters{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.interview-starters button{margin:0}
+.interview-answer textarea{width:100%;font:inherit}
+.interview-feedback{margin-top:10px}
+.interview-feedback:empty{display:none}
+.interview-feedback ul{margin:6px 0 0}
+.interview-summary li{margin-bottom:12px}
+.interview-strengths fieldset{display:flex;flex-wrap:wrap;gap:8px;border:1px solid #d5e2de;border-radius:12px;margin:0 0 12px}
+.interview-check{display:inline-flex;align-items:center;gap:6px;padding:8px 10px;border-radius:10px;background:#fff;border:1px solid #c8d8d3;min-height:44px}
+.interview-strengths textarea{width:100%;font:inherit}
+/* Money practice. */
+.money-price{font-size:1.4rem;font-weight:800;margin:10px 0}
+.money-bills{display:flex;flex-wrap:wrap;gap:6px;min-height:40px;margin:6px 0}
+.money-bill{display:inline-flex;align-items:center;justify-content:center;width:64px;height:32px;border-radius:5px;background:#9cc58f;border:2px solid #4f7a3f;color:#1f3d17;font-weight:800}
+.money-count{font-weight:700}
+.money-stub{border-collapse:collapse;width:100%;max-width:480px;margin:8px 0 16px;background:#fff}
+.money-stub caption{text-align:left;font-weight:700;padding:6px 0}
+.money-stub th,.money-stub td{border:1px solid #b9c9c4;padding:8px;text-align:left}
+.money-stub tr:last-child{font-weight:800;background:#eef6f2}
+.money-question{border:1px solid #d5e2de;border-radius:12px;margin:0 0 12px;display:flex;flex-wrap:wrap;gap:8px}
+.money-question legend{font-weight:700}
+.money-question .lesson-feedback{flex-basis:100%}
+.money-budget{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr));gap:10px}
+.money-budget input{display:block;width:100%;font:inherit;margin-top:4px}
+.money-left{font-weight:800;font-size:1.1rem}
+.money-left.is-over{color:#9b1c1c}
+/* Travel training. */
+.travel-map-box{border-radius:16px;overflow:hidden;margin:8px 0}
+.travel-map{display:block;width:100%;height:auto}
+.travel-fields{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr));gap:10px;margin:8px 0}
+.travel-fields select{display:block;width:100%;font:inherit;min-height:44px;margin-top:4px}
+.travel-steps ol{padding-left:1.4em;line-height:1.6}
+.travel-arrive{font-weight:800}
+.travel-table{border-collapse:collapse;margin:8px 0 14px;background:#fff}
+.travel-table caption{text-align:left;font-weight:700;padding:4px 0}
+.travel-table td{border:1px solid #b9c9c4;padding:8px 12px}
+/* My meeting. */
+.meeting-part textarea,.meeting-part input{width:100%;font:inherit;margin-top:4px}
+.meeting-summary dt{font-weight:800;margin-top:10px}
+.meeting-summary dd{margin:2px 0 0}
+/* How do they feel? */
+.feelings-stage{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:10px;align-items:center}
+.feelings-practice .feelings-stage svg.practice-thumbnail{width:100%;height:auto;max-width:none;border-radius:14px}
+.feelings-face{width:100%;height:auto;max-height:220px;background:#eef5f3;border-radius:50%}
+.feelings-question{font-weight:800;font-size:1.15rem}
+.feelings-emoji{font-size:1.6rem;margin-right:6px}
+@media(max-width:520px){.feelings-stage{grid-template-columns:1fr}.feelings-face{max-width:200px;justify-self:center}}
+/* Reading highlight while a voice reads aloud. */
+.read-word.is-reading{background:#ffe27a;border-radius:4px;box-shadow:0 0 0 2px #ffe27a}
+/* Supporter setup lock: setup-only controls are hidden while locked. */
+body.setup-locked [data-setup]{display:none!important}
+.setup-unlock.is-holding{outline:4px solid #b86c08;background:#fff3dc}
+/* Reduce motion everywhere and bigger buttons. */
+body.reduce-motion *,body.reduce-motion *::before,body.reduce-motion *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+body.big-buttons button,body.big-buttons select{min-height:60px;font-size:1.1em;padding:.85em 1.15em}
+/* Calm theme: softer colors and no movement. */
+html.theme-calm body{background:#f1f0ec}
+html.theme-calm body *{animation:none!important;transition:none!important;box-shadow:none!important}
+html.theme-calm #screen svg,html.theme-calm dialog svg{filter:saturate(.55) brightness(1.03)}
+html.theme-calm button.primary,html.theme-calm .vs-primary{background:#4f6f73;border-color:#4f6f73}
+/* Dark theme: the page is inverted for dark backgrounds and pictures are inverted back so art keeps its colors. */
+@media screen{
+ html.theme-dark,html.theme-dark body{background:#121417}
+ html.theme-dark body>*:not(script):not(.print-sheet){filter:invert(.92) hue-rotate(180deg)}
+ html.theme-dark body>* :is(img,svg,video,.vs-pic){filter:invert(1) hue-rotate(180deg)}
+ html.theme-dark body>* :is(img,svg,video,.vs-pic) :is(img,svg){filter:none}
+ /* The header is dark already. An open dialog inside another box is drawn on its own layer, so it needs its own filter. */
+ html.theme-dark body>header,html.theme-dark body>header :is(img,svg){filter:none!important}
+ html.theme-dark body>* dialog[open]{filter:invert(.92) hue-rotate(180deg)}
+}
+
+/* Staff academy tools: Note coach, Practice shift and My practice record */
+
+.coach-box{display:grid;gap:.6rem;margin:.75rem 0}
+.coach-box textarea{width:100%;min-height:7rem;font:inherit;padding:.6rem;border:2px solid #556685;border-radius:10px;box-sizing:border-box}
+.coach-preview{padding:.6rem .8rem;border-radius:10px;background:#f6f1e4;line-height:1.7}
+.coach-preview mark{background:#ffd59a;color:#3b2203;border-radius:4px;padding:0 .15em;text-decoration:underline wavy #b24d1f}
+.coach-flags,.coach-tips,.shift-facts{display:grid;gap:.4rem;padding-left:1.2rem}
+.coach-tip{display:block;color:#2b5b4a}
+.coach-ok{font-weight:700;color:#1f6b3c}
+.shift-progress{font-weight:700;color:#196c69;margin:.25rem 0}
+.record-table{width:100%;border-collapse:collapse;margin:.75rem 0}
+.record-table caption{text-align:left;font-weight:700;padding:.4rem 0}
+.record-table th,.record-table td{border-bottom:1px solid #c9c1ad;padding:.45rem .3rem;text-align:left}
+.record-notice{border-left:4px solid #bf674c;padding:.4rem .7rem;background:#fff6df}
+.academy-checked{margin-top:.5rem}
+#print-sheet .record-table{font-size:11pt}

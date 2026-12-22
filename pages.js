@@ -55,3 +55,109 @@
     })
     .catch(function () {});
 })();
+
+/* The clips on the About page. Each plays once when it's fully in view, one at a time. They never start by themselves when
+   the device asks for less motion, or after someone has pressed Pause. */
+(function () {
+  "use strict";
+  var figures = [].slice.call(document.querySelectorAll("figure.clip"));
+  if (!figures.length) return;
+  var calm = matchMedia("(prefers-reduced-motion: reduce)"),
+    auto = !calm.matches && "IntersectionObserver" in window,
+    playing = null,
+    clips = [];
+  function next() {
+    if (!auto || playing) return;
+    var c = clips.filter(function (x) {
+      return x.seen && !x.done;
+    })[0];
+    if (c) start(c, true);
+  }
+  function start(c, byItself) {
+    if (playing && playing !== c) playing.video.pause();
+    playing = c;
+    c.done = true;
+    var p = c.video.play();
+    if (p && p.catch)
+      p.catch(function () {
+        if (playing === c) playing = null;
+        if (byItself) auto = false;
+      });
+  }
+  function label(c) {
+    var on = !c.video.paused && !c.video.ended;
+    c.button.textContent = on ? "Pause" : c.video.ended ? "Play again" : "Play";
+    c.button.setAttribute("aria-label", c.button.textContent + ": " + c.title);
+  }
+  figures.forEach(function (f) {
+    var c = {
+      video: f.querySelector("video"),
+      title: f.querySelector("strong").textContent,
+      button: document.createElement("button"),
+      seen: false,
+      done: false
+    };
+    c.video.controls = false;
+    c.button.type = "button";
+    c.button.className = "button clip-button";
+    c.button.addEventListener("click", function () {
+      if (c.video.paused || c.video.ended) start(c, false);
+      else {
+        auto = false;
+        c.video.pause();
+      }
+    });
+    ["play", "pause", "ended"].forEach(function (e) {
+      c.video.addEventListener(e, function () {
+        if (e !== "play" && playing === c) playing = null;
+        label(c);
+        if (e !== "play") next();
+      });
+    });
+    f.insertBefore(c.button, f.querySelector("figcaption"));
+    label(c);
+    clips.push(c);
+  });
+  function posters(c) {
+    if (c.video.dataset.poster) {
+      c.video.poster = c.video.dataset.poster;
+      c.video.removeAttribute("data-poster");
+    }
+  }
+  if (!("IntersectionObserver" in window)) {
+    clips.forEach(posters);
+    return;
+  }
+  var near = new IntersectionObserver(
+    function (list) {
+      list.forEach(function (x) {
+        if (x.isIntersecting) {
+          posters(
+            clips.filter(function (c) {
+              return c.video === x.target;
+            })[0]
+          );
+          near.unobserve(x.target);
+        }
+      });
+    },
+    { rootMargin: "500px" }
+  );
+  var view = new IntersectionObserver(
+    function (list) {
+      list.forEach(function (x) {
+        var c = clips.filter(function (k) {
+          return k.video === x.target;
+        })[0];
+        c.seen = x.intersectionRatio >= 0.9;
+        if (!x.isIntersecting && !c.video.paused) c.video.pause();
+      });
+      next();
+    },
+    { threshold: [0, 0.9] }
+  );
+  clips.forEach(function (c) {
+    near.observe(c.video);
+    view.observe(c.video);
+  });
+})();

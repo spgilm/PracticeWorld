@@ -124,6 +124,8 @@ Shared conventions for phases 11–20. They extend the ones at the top of [phase
 
 ## 107. Feature pages that preview well
 
+**Built December 22, 2026.** The pages are made at build time into `go/`, from `scripts/feature-pages.json`.
+
 - **See:** A short page for each of 12 features, with its own picture and text when the link is shared. One button opens that screen in the app.
 - **How:** `scripts/build-pages.js` makes `go/<id>.html` from one list at build time. Each has link preview tags, one screenshot and plain text.
 - **Files:**
@@ -137,6 +139,8 @@ Shared conventions for phases 11–20. They extend the ones at the top of [phase
 
 ## 108. Live project numbers
 
+**Built December 22, 2026.** The numbers also include the size of the first load and the day they were counted.
+
 - **See:** A small panel on the About and case study pages: checks passing, screens tested, first-load size, stories, courses and states, with the date they were counted.
 - **How:** The build counts content from the source. The test workflow saves its test totals to a small file. The page shows only numbers that were counted, never typed in by hand.
 - **Files:**
@@ -149,6 +153,8 @@ Shared conventions for phases 11–20. They extend the ones at the top of [phase
 
 ## 109. Short feature clips
 
+**Built December 22, 2026.** The clips are about eight seconds each. They play once, one at a time, instead of all together.
+
 - **See:** Six silent clips of about eight seconds on the About page: a story, fishing, the talk board, a work shift, a staff course and switch scanning. Each has a pause button and a text description.
 - **How:** The Tour video workflow films them from a fixed list. They load only when scrolled into view and don't start by themselves with reduced motion.
 - **Files:**
@@ -160,6 +166,8 @@ Shared conventions for phases 11–20. They extend the ones at the top of [phase
 - **Needs:** 105, 106
 
 ## 110. A one-page project sheet
+
+**Draft only.** The page is not built or linked. Sean checks the wording first.
 
 - **See:** "Download the one-page summary" on the About page: a PDF with what the app does, three pictures, the skills it shows and the links. It suits a job application.
 - **How:** Written as `project-sheet.html` with print styles. Actions prints it to a tagged PDF, so a screen reader can read it.

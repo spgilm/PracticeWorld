@@ -11,7 +11,7 @@ test("every stop of the guided visit has words, a real source file and a screen"
   for(const s of stops){
     assert.ok(s.title&&s.text&&s.made,s.id);
     assert.ok(fs.existsSync(path.join(root,s.file)),s.file);
-    assert.match(runner,new RegExp("\\b"+s.id+":\\(\\)=>"),s.id+" has a screen");
+    assert.match(runner,new RegExp("\\b"+s.id+"\"?:\\s*(async )?\\(\\)\\s*=>"),s.id+" has a screen");
     assert.doesNotMatch(notes.fill(s.text+s.made,{}),/[{}]/);
   }
 });

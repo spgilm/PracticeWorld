@@ -1,6 +1,22 @@
 # Stylesheet component map
 
-The runtime uses one stylesheet, style.css. Sections are listed in their exact cascade order below. This pass does not modify declarations, selectors, specificity, media queries or asset loading. Later overrides deliberately refine earlier feature styles. Do not reorder or remove them based on matching names alone.
+The app's styles are in `styles/`, nine files split by subject. The build joins them into one `style.css` in the order of their numbers (`scripts/styles.js`), so a visitor downloads one file.
+
+| File | What it covers |
+|---|---|
+| `01-base.css` | Page layout, type, native controls, the grid, sound and the launcher |
+| `02-rooms-and-scenes.css` | Rooms, hands-on activities, avatars, the town and scene art |
+| `03-picture-theme.css` | The illustrated look that covers the whole app |
+| `04-my-day-and-staff.css` | My day, My tools, work and money, the Staff academy, the calm and dark looks |
+| `05-play-and-living.css` | Welcome screen, games, chapters, town life, talking, living, work |
+| `06-comfort.css` | Accounts, photos, reading comfort, high contrast, switches, offline |
+| `07-pictures-lead.css` | Home and the main pages with pictures first, moving scenes, hobbies |
+| `08-access.css` | Sizes, focus, narrow phones and larger text, on every screen |
+| `09-newer-screens.css` | Screens added with roadmap items 101 to 200 |
+
+A later rule wins over an earlier one of the same strength, so don't move rules between files. Add new ones at the end of the last file that fits. CSS layers were considered and left out: many later rules rely on being more specific than earlier ones, and layers would change which rule wins.
+
+The first 32 parts are numbered inside files 01 to 03:
 
 - 01 · Base layout, typography and native controls
 - 02 · Workplace map and illustrated locations

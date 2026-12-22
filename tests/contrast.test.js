@@ -1,8 +1,8 @@
 "use strict";
-/** Contrast and color-blindness checks for the color tokens in style.css (roadmap item 94). */
+/** Contrast and color-blindness checks for the color tokens in styles/ (roadmap item 94). */
 const test=require("node:test");
 const assert=require("node:assert/strict");
-const css=require("node:fs").readFileSync(require("node:path").join(__dirname,"..","style.css"),"utf8");
+const css=require("../scripts/styles.js").read(require("node:path").join(__dirname,".."));
 const tokens=Object.fromEntries([...css.matchAll(/(--[a-z-]+):\s*(#[0-9a-f]{3,6})\b/gi)].map(m=>[m[1],m[2]]));
 const rgb=hex=>{ let h=hex.slice(1); if(h.length===3) h=[...h].map(c=>c+c).join(""); return [0,2,4].map(i=>parseInt(h.slice(i,i+2),16)); };
 const linear=v=>{ v/=255; return v<=0.04045?v/12.92:((v+0.055)/1.055)**2.4; };

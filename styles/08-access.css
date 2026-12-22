@@ -1,0 +1,99 @@
+/* 08-access.css · Sizes, focus, narrow phones and larger text, on every screen.
+   The files load in the order of their numbers, and a later rule wins. Keep new rules at the end of the last file that fits. */
+
+/* ---- Accessibility pass, December 22, 2026 ---- */
+/* The sticker card and the tour box float over the bottom of the page. Whatever has the focus scrolls up above them. */
+html:has(.sticker-card),dialog[open]:has(.sticker-card){scroll-padding-bottom:13rem}
+html:has(.tour-box[open]){scroll-padding-bottom:19rem}
+body:has(>.sticker-card),dialog[open]:has(>.sticker-card){padding-bottom:12rem}
+.only-heard{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+dialog:focus-visible{outline:4px solid #873600;outline-offset:-4px}
+/* Pictures keep their colors in the dark theme, whatever an earlier rule says about filters. */
+@media screen{
+ html.theme-dark body>:not(header) :is(img,svg,video,.vs-pic,.town-hero,.paint-canvas,.gallery-frame):not(:is(svg,.vs-pic,.town-hero) *){filter:invert(1) hue-rotate(180deg)!important}
+ html.theme-dark body>:not(header) :is(svg,.vs-pic,.town-hero) :is(img,svg){filter:none!important}
+}
+html.theme-calm .vs-primary,html.theme-calm button.primary:not(.world-tile,.picture-tile){color:#fff}
+html.theme-calm #screen .garden-pot-button{background:#fff;border-color:#4f6f73;color:#142b50}
+/* Selected buttons in Windows contrast themes, where our own colors are replaced. */
+@media (forced-colors:active){
+ button[aria-pressed="true"],button[aria-selected="true"],[aria-current]:not(.downtown-step){forced-color-adjust:none;background:Highlight!important;color:HighlightText!important;border-color:Highlight!important}
+}
+/* At least 14 pixels for words, 44 for controls. */
+.skill-room button[data-scene-slot],.skill-room button[data-scene-slot] small{font-size:max(.875rem,1em)}
+@media(max-width:600px){#screen .skill-room button[data-scene-slot]{font-size:.875rem;line-height:1.25;padding:6px 3px}}
+.vs-next .vs-badge{font-size:.875rem}
+#screen .furniture-zone small{font-size:.875rem}
+header a.brand{min-height:44px}
+dialog details>summary{padding-block:.7rem}
+body.big-buttons .route-cell{min-height:44px;padding:0}
+body.large nav[aria-label="Practice modes"] button{overflow-wrap:normal;word-break:normal;hyphens:manual}
+@media(max-width:600px){body.large nav[aria-label="Practice modes"] :is(#shared-aac-toggle,[aria-controls="play-preferences"]){grid-column:1/-1}}
+/* Week tables on a phone show one day at a time, so each box is big enough to tap. */
+.week-days{display:none}
+@media(max-width:600px){
+ .week-days{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.4rem;margin:.6rem 0}
+ .week-days button{margin:0;min-height:44px;padding:.4rem .2rem;text-align:center;justify-content:center}
+ .chore-table[data-day]{font-size:1rem}
+ .chore-table[data-day] tr>:first-child{width:62%}
+ .chore-table[data-day] th{padding:.5rem;font-size:1rem}
+ .chore-table[data-day="0"] tr>:not(:first-child,:nth-child(2)){display:none}
+ .chore-table[data-day="1"] tr>:not(:first-child,:nth-child(3)){display:none}
+ .chore-table[data-day="2"] tr>:not(:first-child,:nth-child(4)){display:none}
+ .chore-table[data-day="3"] tr>:not(:first-child,:nth-child(5)){display:none}
+ .chore-table[data-day="4"] tr>:not(:first-child,:nth-child(6)){display:none}
+ .chore-table[data-day="5"] tr>:not(:first-child,:nth-child(7)){display:none}
+ .chore-table[data-day="6"] tr>:not(:first-child,:nth-child(8)){display:none}
+}
+/* Everyday activity cards on a phone: the room on top, the cards in a row, then the place to put things. */
+@media(max-width:480px){
+ #screen .skill-room,#screen .skill-room:not(.skill-room-kitchen){grid-template-columns:repeat(var(--cards,3),minmax(0,1fr));grid-template-rows:none;grid-auto-rows:auto;padding-top:clamp(84px,28vw,140px);gap:8px}
+ #screen .skill-room [data-scene-slot]{grid-column:auto!important;grid-row:auto!important}
+ #screen .skill-room [data-scene-slot="destination"]{grid-column:1/-1!important}
+ #screen .skill-room .skill-room-art{height:auto;aspect-ratio:2/1;inset:0 0 auto}
+ body:is(.large,.letters-wider,.big-buttons) #screen .skill-room{grid-template-columns:repeat(auto-fill,minmax(min(100%,7.2rem),1fr))}
+}
+/* The smallest phones, and comfort settings on any phone: fewer columns, so no word is cut in two.
+   :not(#a#b) matches everything; it only puts these rules ahead of the page and dialog ones above. */
+@media(max-width:379px){
+ main nav[aria-label="Practice modes"] :is(#shared-aac-toggle,[aria-controls="play-preferences"]){grid-column:1/-1}
+ body dialog.pw-workspace .page-choices:not(#a#b){grid-template-columns:repeat(2,minmax(0,1fr))}
+ body #screen .avatar-studio .avatar-editor-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .phone-buttons{flex-wrap:wrap}
+ .phone-buttons button{flex:1 1 7rem;padding-inline:.6rem;text-align:center;justify-content:center}
+ .phone-frame{border-width:5px}
+ .phone-screen{padding:.6rem}
+}
+@media(max-width:600px){
+ body:is(.large,.letters-wider,.big-buttons) dialog.pw-workspace .page-choices:not(#a#b){grid-template-columns:repeat(auto-fit,minmax(min(100%,8rem),1fr))}
+ body:is(.large,.letters-wider,.big-buttons) #screen :is(.vs-views,.avatar-editor-tabs):not(#a#b){grid-template-columns:repeat(auto-fit,minmax(min(100%,8rem),1fr))}
+ body:is(.letters-wider,.big-buttons) .world-home .page-choices:not(#a#b){grid-template-columns:repeat(auto-fit,minmax(min(100%,8.6rem),1fr))}
+ body:is(.large,.letters-wider,.big-buttons) #screen .vs-now-main{flex-wrap:wrap}
+ body:is(.large,.letters-wider,.big-buttons) .vs-now-text{flex:1 1 9rem}
+ body:is(.large,.letters-wider,.big-buttons) .vs-now-text strong,body:is(.large,.letters-wider,.big-buttons) .vs-card h3{overflow-wrap:break-word}
+ body:is(.large,.letters-wider,.big-buttons) .vs-support{grid-template-columns:repeat(auto-fit,minmax(min(100%,4.7rem),1fr))}
+ body:is(.large,.letters-wider,.big-buttons) .vs-actions>button{flex-basis:11rem}
+ body:is(.large,.letters-wider,.big-buttons) #screen .try-today-tools{flex-wrap:wrap}
+ body:is(.large,.letters-wider,.big-buttons) #screen .try-today-tools button{flex:1 1 11rem}
+ body:is(.large,.letters-wider,.big-buttons) .week-days{grid-template-columns:repeat(auto-fit,minmax(4.6rem,1fr))}
+ body:is(.large,.letters-wider,.big-buttons) .phone-buttons{flex-direction:column}
+ body:is(.large,.letters-wider,.big-buttons) #screen .avatar-partner-launch{flex-direction:column;justify-content:center;text-align:center;width:100%}
+ body:is(.large,.letters-wider,.big-buttons) .lessons .lesson-entry:has(>svg){flex-direction:column;align-items:flex-start}
+ body:is(.large,.letters-wider,.big-buttons) dialog .audio-tools-header h2{font-size:1.1em;letter-spacing:-.01em}
+ .album-photo{max-width:calc(100% - 10px);margin-inline:auto}
+}
+@media(max-width:600px){body:is(.large,.letters-wider,.big-buttons) footer .footer-links{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:379px){
+ body #screen .vs-views:not(#a#b){grid-template-columns:repeat(2,minmax(0,1fr))}
+ body dialog.pw-workspace .page-choices.skills-groups:not(#a#b) button{padding-inline:.2rem;font-size:.92rem;letter-spacing:-.01em}
+ body.large dialog .audio-tools-header h2{font-size:.94em;letter-spacing:-.02em}
+ body.large .lessons .lesson-entry{padding-inline:.6em}
+ body.large dialog{padding-inline:10px}
+}
+.week-days button[aria-pressed="true"]{background:#163b63;border-color:#163b63;color:#fff}
+@media(max-width:379px){
+ body .lessons .lesson-entry .practice-thumbnail{width:62px;height:2.6em}
+ .quiet-space button{padding-inline:.6rem}
+ body:is(.letters-wider,.big-buttons) .guide-card{grid-template-columns:minmax(0,1fr)}
+ body:is(.letters-wider,.big-buttons) #screen .avatar-mirror{display:block}
+}

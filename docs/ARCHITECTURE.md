@@ -40,7 +40,7 @@ Pause blocks feature transitions where supported. Returning to a venue preserves
 Native controls are authoritative. Focus a replacement control when practical, otherwise the screen title. Rebuilds cancel detached animations and prior narration. Reduced motion must suppress optional animation without blocking an action. Do not place private participant text in HTML markup, logs, recordings or storage. Use textContent for user data. Static authored SVG strings are separate from private input.
 
 ## Build and deployment
-scripts/build.js copies index.html, style.css and sorted src JavaScript into dist, recording a SHA-256 manifest. Research, docs and tests are not served. CI checks source syntax, Node tests, deterministic builds, Chromium and a historical WebKit subset. Public asset observation compares manifest bytes; it can lag automatic Render deployments. See [TESTING](TESTING.md).
+scripts/build.js joins the files in styles/ into style.css, joins the scripts, and copies both with index.html into dist, recording a SHA-256 manifest. Research, docs and tests are not served. CI checks source syntax, Node tests, deterministic builds, Chromium and a historical WebKit subset. Public asset observation compares manifest bytes; it can lag automatic Render deployments. See [TESTING](TESTING.md).
 
 ## Further reading
 [Complete module reference](MODULE_REFERENCE.md), [maintenance](MAINTENANCE.md), [historical architecture and prior evidence](archive/pre-maintenance/ARCHITECTURE.md).

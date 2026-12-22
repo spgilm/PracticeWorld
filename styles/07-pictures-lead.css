@@ -1,0 +1,159 @@
+/* 07-pictures-lead.css · Home and the main pages with pictures first, moving scenes, hobbies and the walkable town.
+   The files load in the order of their numbers, and a later rule wins. Keep new rules at the end of the last file that fits. */
+
+/* ---- Home and the main pages lead with pictures (December 2026) ----
+   The town sits on top, then today, then a picture of each thing to do. #screen keeps these ahead of older tile rules. */
+.town-hero{position:relative;isolation:isolate;display:grid;align-items:center;overflow:hidden;min-height:348px;margin:0 0 20px;border-radius:22px;background:#101f3b;box-shadow:var(--lift)}
+.town-hero-scene{position:absolute;inset:0 0 0 auto;z-index:-1;width:68%;height:100%;-webkit-mask-image:linear-gradient(90deg,transparent 2%,#000 30%);mask-image:linear-gradient(90deg,transparent 2%,#000 30%)}
+.town-hero-copy{max-width:37%;padding:30px 0 30px 38px}
+.town-hero-copy h3{margin:0 0 .5rem;font-size:1.02em;font-weight:650;letter-spacing:-.01em;color:#a8e9de}
+.town-hero-copy p{margin:0;font-size:clamp(1.7em,3.5vw,2.6em);font-weight:780;line-height:1.1;letter-spacing:-.035em;text-wrap:balance;color:#fff}
+.picture-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:0 0 22px}
+.picture-row-lead{grid-template-columns:repeat(2,minmax(0,1fr))}
+.picture-row-small{grid-template-columns:repeat(auto-fill,minmax(166px,1fr));gap:14px}
+.staff-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+.staff-row .academy-entry{grid-column:1/-1}
+.world-home :is(.world-quick-grid,.world-play-grid):has(.picture-tile){grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin:0 0 22px}
+#screen .picture-tile{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:0;width:100%;max-width:100%;min-width:0;min-height:0;height:auto;margin:0;padding:0;overflow:hidden;text-align:center;font-size:1.05em;font-weight:650;line-height:1.3;color:var(--ink);background:#fff;border:1px solid #cddae6;border-radius:18px;outline-offset:3px;box-shadow:var(--lift)}
+#screen .picture-tile:hover{border-color:var(--sea);box-shadow:0 0 0 2px var(--sea),var(--lift);background:#fff}
+#screen .picture-figure,#screen .avatar-figure{position:relative;display:block;width:100%;height:auto;aspect-ratio:5/3;overflow:hidden;background:#dceaf0}
+#screen :is(.picture-row-lead .picture-figure,.academy-entry .picture-figure,.town-event-banner .picture-figure){aspect-ratio:17/8}
+#screen .picture-scene{position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;transition:transform .35s ease}
+#screen .picture-tile:hover .picture-scene{transform:scale(1.04)}
+#screen .picture-figure>:is(.world-sticker,.tool-icon,.life-tool-icon,.action-symbol){display:none}
+#screen .avatar-figure{background:linear-gradient(#cfe9e2,#a9d6cb)}
+#screen .avatar-figure .character-illustration{position:absolute;inset:6% 0 0;width:100%;height:94%;max-width:none;max-height:none;margin:0}
+#screen .picture-tile .launch-label{flex-direction:column;gap:.15rem;flex:none;min-height:62px;padding:11px 12px;overflow-wrap:break-word}
+#screen .picture-tile .launch-label strong{font-weight:750}
+#screen .picture-tile .launch-label span{font-size:.92em;font-weight:500;color:#3f546b}
+#screen .picture-row-lead .launch-label{font-size:1.12em}
+#screen .picture-row-small .picture-tile{font-size:.98em;border-radius:15px}
+#screen .picture-row-small .launch-label{min-height:54px;padding:8px}
+#screen :is(.street-places>h3,.play-corner h3,.life-tools>h3){margin:.4rem 0 .8rem;font-size:1.2em}
+/* Event, Gus and the daily idea are quieter than the pictures. */
+#screen .town-event-banner{display:flex;flex-direction:column;flex-wrap:nowrap;align-items:stretch;justify-content:flex-start;gap:0;margin:0 0 18px;padding:0;overflow:hidden;border:1px solid #cddae6;border-radius:18px;background:#fff;box-shadow:var(--lift)}
+#screen .town-event-banner>div{padding:12px 16px 4px}
+#screen .town-event-banner .event-kicker{color:#5a4a18;font-weight:650}
+#screen .town-event-banner .event-blurb{margin:.2rem 0 .4rem;font-size:.95em}
+#screen .town-event-banner .town-event-go{margin:4px 16px 14px}
+#screen .guide-card{margin:0 0 18px}
+#screen .vs-now{display:flex;flex-direction:column;align-items:stretch;margin-bottom:18px}
+#screen .vs-now>.vs-badge{align-self:flex-start}
+/* When the card is taller than its content, the activity itself takes the extra room. */
+#screen .vs-now-main{flex:1}
+#screen .try-today{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:.5rem 1rem;margin:0 0 20px;padding:12px 16px;border:1px solid #ead9a4;border-radius:18px;background:#fff6db}
+#screen .try-today-go{margin:0;min-height:52px;font-size:1.08em}
+#screen .try-today-tools{flex-wrap:nowrap}
+#screen .try-today-tools button{margin:0}
+@media(min-width:1000px){
+ body:not(.large,.letters-wider) .world-home[data-page=home]:not(.simple-home){display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);grid-auto-rows:auto;column-gap:20px}
+ body:not(.large,.letters-wider) .world-home[data-page=home]:not(.simple-home)>*{grid-column:1/-1;min-width:0}
+ body:not(.large,.letters-wider) .world-home[data-page=home]:not(.simple-home)>.vs-now{grid-column:1;grid-row:span 2}
+ body:not(.large,.letters-wider) .world-home[data-page=home]:not(.simple-home)>:is(.guide-card,.town-event-banner){grid-column:2}
+ body:not(.large,.letters-wider) .world-home[data-page=home]:not(.simple-home)>.vs-now+.town-event-banner{grid-row:span 2}
+}
+@media(max-width:999px){
+ .world-home :is(.world-quick-grid,.world-play-grid):has(.picture-tile){grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(min-width:701px){
+ /* The academy tile runs across the page: picture on the left, what it is on the right. */
+ #screen .staff-row .academy-entry{flex-direction:row}
+ #screen .staff-row .academy-entry .picture-figure{width:52%;flex:none}
+ #screen .staff-row .academy-entry .launch-label{flex:1;padding:20px 28px;gap:.5rem;font-size:1.1em}
+ #screen .staff-row .academy-entry strong{font-size:1.35em}
+}
+@media(max-width:700px){
+ main nav[aria-label="Practice modes"] button{min-height:50px}
+ .town-hero{min-height:0;margin-bottom:14px;border-radius:18px}
+ .town-hero-scene{position:static;width:100%;height:auto;aspect-ratio:2.35;-webkit-mask-image:none;mask-image:none}
+ .town-hero-copy{max-width:none;padding:11px 16px 14px}
+ .town-hero-copy h3{margin:0 0 .1rem;font-size:.92em}
+ .town-hero-copy p{font-size:1.38em;letter-spacing:-.02em}
+ .picture-row,.world-home :is(.world-quick-grid,.world-play-grid):has(.picture-tile){grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:16px}
+ .picture-row-lead{grid-template-columns:minmax(0,1fr)}
+ #screen .picture-tile .launch-label{min-height:56px;padding:9px 6px}
+ #screen .try-today{grid-template-columns:minmax(0,1fr)}
+}
+body.wide-controls .picture-row,body.wide-controls .world-home :is(.world-quick-grid,.world-play-grid):has(.picture-tile){grid-template-columns:minmax(0,1fr)}
+@media(max-width:600px){body.large .picture-row,body.large .world-home :is(.world-quick-grid,.world-play-grid):has(.picture-tile){grid-template-columns:minmax(0,1fr)}}
+/* Simplify scenery and plain game boards: a plain symbol instead of a scene. */
+body:is(.simple-play,.high-contrast-play) :is(.town-hero-scene,.picture-scene){display:none}
+body:is(.simple-play,.high-contrast-play) .town-hero-copy{max-width:none}
+body.high-contrast-play .town-hero{background:#fff;border:2px solid #000;box-shadow:none}
+body.high-contrast-play .town-hero-copy :is(h3,p){color:#000}
+body:is(.simple-play,.high-contrast-play) #screen .picture-figure{display:grid;place-items:center;aspect-ratio:auto;flex:none;min-height:0;height:84px;color:#14506b;background:#eef5f8}
+body:is(.simple-play,.high-contrast-play) #screen .picture-figure:not(:has(.world-sticker,.tool-icon,.life-tool-icon,.action-symbol)){display:none}
+body:is(.simple-play,.high-contrast-play) #screen .picture-figure>:is(.world-sticker,.tool-icon,.life-tool-icon,.action-symbol){display:block;width:auto;height:58px;max-width:80px;font-size:2.4rem;line-height:58px}
+/* Fewer pictures: words only. */
+body.text-first :is(.town-hero-scene,.picture-figure,.avatar-figure){display:none!important}
+body.text-first .town-hero{min-height:0}
+body.text-first .town-hero-copy{max-width:none;padding:20px}
+/* Snow drifts down a little and back. */
+@keyframes pw-snow{from{transform:translate(0,-12px)}to{transform:translate(-14px,22px)}}
+.town-hero .anim-snow{animation:pw-snow 11s ease-in-out infinite alternate}
+@media(prefers-reduced-motion:reduce){.town-hero .anim-snow{animation:none!important}#screen .picture-scene{transition:none}}
+body.reduce-motion .town-hero .anim-snow{animation:none!important}
+body.reduce-motion #screen .picture-scene{transition:none}
+/* Only the big scenes move. A page of small ones stays still. */
+.picture-scene :is(.anim-pass,.anim-drift,.anim-sway,.anim-snow,.avatar-lid){animation:none!important}
+@media(min-width:1000px){
+ #screen .vs-now-main{gap:30px;padding:18px 28px}
+ #screen .vs-now-main .vs-pic-xl{width:clamp(120px,14vw,184px);height:auto;aspect-ratio:1;flex:none}
+ #screen .vs-now-main .vs-now-text strong{font-size:clamp(2.1rem,3.2vw,2.9rem)}
+ #screen .vs-now-main .vs-hint{font-size:1.15rem}
+}
+/* ---- Hobby scenes: the lake, golf, music, art, pets and bowling (hobby-art.js) ---- */
+#screen .hobby-scene{flex:1 0 100%;width:100%;max-width:100%;height:auto;max-height:min(52dvh,420px);aspect-ratio:2/1;margin:0;border-radius:14px}
+#screen :is(.recreation-scene,.personal-scene):has(>.hobby-scene){padding:8px 8px 14px}
+#screen .golf-track{display:none}
+body:is(.simple-play,.high-contrast-play,.text-first) #screen .golf-track{display:grid}
+body:is(.high-contrast-play,.text-first) #screen .hobby-scene{display:none}
+#screen .pet-play-scene>.hobby-scene{margin:0 0 10px}
+#screen .pet-display{padding:10px 16px;font-size:1.05em}
+#screen .photo-print{width:min(100%,360px);padding:10px 10px 12px;background:#fff;color:var(--ink);border:1px solid #d6dfe6;border-radius:6px;box-shadow:var(--lift);font-weight:650}
+#screen .photo-print .hobby-scene{border-radius:3px}
+#screen .photo-print p{margin:.4rem 0 0}
+#screen .paint-tile{font-size:.95rem;font-weight:650}
+#screen .gallery-frame{border:7px solid #6d4b34;box-shadow:inset 0 0 0 4px #fff,var(--lift)}
+#screen .explore-place-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:14px}
+@media(max-width:700px){#screen .explore-place-grid:has(.picture-tile){grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+body.wide-controls #screen .explore-place-grid{grid-template-columns:minmax(0,1fr)}
+@media(max-width:600px){body.large #screen .explore-place-grid{grid-template-columns:minmax(0,1fr)}}
+@keyframes pw-roll{from{transform:translateX(var(--roll,0px))}to{transform:none}}
+.anim-roll{animation:pw-roll .9s cubic-bezier(.2,.7,.3,1) both}
+@keyframes pw-ripple{from{transform:scale(.55);opacity:1}to{transform:scale(1.5);opacity:0}}
+.anim-ripple{transform-origin:470px 308px;animation:pw-ripple 2.8s ease-out infinite}
+@keyframes pw-spin{to{transform:rotate(360deg)}}
+.anim-spin{animation:pw-spin 26s linear infinite}
+@keyframes pw-hop{0%,100%{transform:none}50%{transform:translateY(-16px)}}
+.anim-hop{animation:pw-hop .7s ease-in-out 2}
+.picture-scene :is(.anim-roll,.anim-ripple,.anim-spin,.anim-hop){animation:none!important}
+body:is(.no-play-motion,.reduce-motion) :is(.anim-roll,.anim-ripple,.anim-spin,.anim-hop){animation:none!important}
+@media(prefers-reduced-motion:reduce){:is(.anim-roll,.anim-ripple,.anim-spin,.anim-hop){animation:none!important}}
+.lane-ball{transform-box:fill-box;transform-origin:center}
+#screen .paint-tile{display:grid;place-items:center;text-align:center}
+/* Walkable downtown: you walk on the sidewalk in the picture, so the path lies on top of it. */
+body:not(.simple-play,.high-contrast-play,.text-first) .downtown-scene{display:grid;grid-template-columns:minmax(0,1fr)}
+body:not(.simple-play,.high-contrast-play,.text-first) .downtown-scene>:is(.downtown-art,.downtown-track){grid-area:1/1}
+body:not(.simple-play,.high-contrast-play,.text-first) .downtown-track{z-index:1;min-height:0;margin:0;padding:0 1.5% 2.6%;gap:0;align-items:end;background:none;border:0;pointer-events:none}
+body:not(.simple-play,.high-contrast-play,.text-first) .downtown-step,body:not(.simple-play,.high-contrast-play,.text-first) .downtown-step[aria-current="location"]{position:relative;min-height:0;place-items:end center;background:none;border:0;outline:0}
+body:not(.simple-play,.high-contrast-play,.text-first) .downtown-step span{visibility:hidden}
+body:not(.simple-play,.high-contrast-play,.text-first) .downtown-step:not([aria-current])::after{content:"";position:absolute;bottom:3px;left:calc(50% - 5px);width:10px;height:5px;border-radius:50%;background:#fff;opacity:.8}
+body:not(.simple-play,.high-contrast-play,.text-first) .downtown-step .character-illustration{width:auto;max-width:none;height:clamp(76px,20vw,190px);max-height:36dvh;filter:drop-shadow(0 0 4px #fff9)}
+/* Everyday activities happen in the real places of the town: the room shows above and between the cards. */
+#screen .skill-room:not(.skill-room-kitchen){grid-template-rows:clamp(70px,17vw,170px) minmax(120px,auto) minmax(130px,auto)}
+#screen .skill-room .skill-room-art{height:100%;max-width:none;max-height:none}
+#screen .skill-room:not(.skill-room-kitchen) button[data-scene-slot]{background:#fff}
+#screen .skill-room:not(.skill-room-kitchen) button[data-scene-slot][aria-pressed=true]{background:#d9ecce}
+#screen .skill-room:not(.skill-room-kitchen) .daily-destination{background:#fffdf6}
+#screen .learner-places{margin:0 0 18px}
+/* My apartment is one room: a wall with a baseboard behind, a wood floor in front. */
+body:not(.high-contrast-play) #screen .furniture-layout{gap:0;overflow:hidden;border-radius:14px;border:1px solid #b9a88e}
+body:not(.high-contrast-play) #screen .furniture-zone{min-height:118px;justify-content:flex-end;margin:0;border:0;border-left:1px dashed #a08f76;border-radius:0;box-shadow:none}
+body:not(.high-contrast-play) #screen .furniture-zone:nth-child(3n+1){border-left:0}
+body:not(.high-contrast-play) #screen .furniture-zone[data-zone^=back]{background:linear-gradient(#efe6d5 0 calc(100% - 13px),#74999a 0);padding-bottom:16px}
+body:not(.high-contrast-play) #screen .furniture-zone[data-zone^=front]{background:repeating-linear-gradient(#d8c2a4 0 26px,#c9b08f 26px 28px)}
+#screen .furniture-zone small{order:-1;margin-bottom:auto;color:#2f3d36;font-size:.82rem}
+body:not(.simple-play,.high-contrast-play,.text-first) #screen .is-apartment{display:grid;grid-template-columns:minmax(0,1fr)}
+body:not(.simple-play,.high-contrast-play,.text-first) #screen .is-apartment>:is(.hobby-scene,.character-illustration){grid-area:1/1}
+body:not(.simple-play,.high-contrast-play,.text-first) #screen .is-apartment>.character-illustration{z-index:1;align-self:end;justify-self:start;width:11.4%;height:auto;margin:0 0 1.6% 32%}

@@ -29,7 +29,7 @@ test("overtime starts after 40 hours at one and a half times the pay, and take-h
   for(const [,choices] of P.clock) assert.equal(choices.filter(c=>c[1]).length,1);
 });
 test("no pay screen has a box to type in, and every official link is a government page",()=>{
-  const ui=src("ui-work-more.js"), pay=ui.slice(ui.indexOf("function openPayBasics"),ui.indexOf("function openJobSite")); assert.doesNotMatch(pay,/el\("(input|textarea)"/);
+  const ui=src("ui-work-more.js"), pay=ui.slice(ui.indexOf("function openPayBasics"),ui.indexOf("function openJobSite")); assert.doesNotMatch(pay,/el\(\s*"(input|textarea)"/);
   for(const [,url] of Object.values(P.sources)) assert.match(url,/^https:\/\/(www\.)?[a-z]+\.gov\//);
   assert.match(P.papers[0].boxes[1][1],/Not shown/); assert.match(P.checked,/^\d{4}-\d\d-\d\d$/);
 });

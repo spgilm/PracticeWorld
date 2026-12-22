@@ -142,18 +142,10 @@ function renderStaffTalks(page, back, start) {
           practiceLanguage.read(
             say.textContent ? [node.choices[picks.at(-1)].feedback] : [node.text, ...order.map(i => node.choices[i].label)]
           )
-        )
-      );
-      P.show(
-        page,
-        h,
-        scene,
-        el("p", staffT(node.text), "lesson-prompt"),
-        choices,
-        say,
-        actions,
+        ),
         button(staffT("Choose another talk"), () => list(talk.id))
       );
+      P.show(page, h, scene, el("p", staffT(node.text), "lesson-prompt"), choices, say, actions);
     })("start");
   }
   const wanted = start && S.find(start);

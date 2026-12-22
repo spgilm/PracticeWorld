@@ -65,6 +65,7 @@ const shots = [
     "feature-work-week",
     async page => {
       await page.evaluate(() => openWorkWeek());
+      await page.locator("dialog[open]").getByRole("button", { name: "Food service" }).click();
     }
   ],
   [
@@ -77,6 +78,16 @@ const shots = [
     "feature-paint",
     async page => {
       await page.evaluate(() => openPaint());
+      await page.getByRole("button", { name: "Color: Sailboat" }).click();
+      // Sky, sun, hills, both sails, boat, flag and water.
+      await page.evaluate(() => {
+        const colors = ["#8c97a3", "#f2b632", "#4f9a4b", "#e8743b", "#ffffff", "#8a5a3c", "#c9302c", "#3a7bd0"];
+        colors.forEach((color, part) => {
+          document.querySelector('.paint-colors [data-value="' + color + '"]').click();
+          document.querySelectorAll(".paint-parts .street-door-list button")[part].click();
+        });
+        document.querySelector("dialog[open]").scrollTo(0, 0);
+      });
     }
   ],
   [
@@ -128,7 +139,10 @@ const shots = [
   });
   for (const [name, open] of shots) {
     await page.goto(base);
-    await page.addStyleTag({ content: ".demo-banner{display:none!important}" });
+    // No demo bar, no focus ring from opening a screen by script, and no note about voices: this computer has none.
+    await page.addStyleTag({
+      content: ".demo-banner,.staff-voice{display:none!important}:focus-visible{outline-color:transparent!important}"
+    });
     await open(page);
     await page.waitForTimeout(600);
     await page.screenshot({ path: path.join(out, name + ".jpg"), type: "jpeg", quality: 72 });

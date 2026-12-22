@@ -12,8 +12,8 @@ const { chromium } = require("@playwright/test");
 const clips = require("./clips.json");
 const base = "http://127.0.0.1:8000/",
   out = path.resolve(__dirname, "../media/video"),
-  WIDTH = 880,
-  HEIGHT = 550,
+  WIDTH = 900,
+  HEIGHT = 720,
   SECONDS = 8;
 const wait = ms => new Promise(done => setTimeout(done, ms));
 
@@ -35,7 +35,7 @@ const wait = ms => new Promise(done => setTimeout(done, ms));
     await page.locator("#home").waitFor({ state: "attached" });
     await page.addStyleTag({
       content:
-        ".demo-banner{display:none!important}#film-dot{position:fixed;z-index:99999;left:0;top:0;width:28px;height:28px;margin:-14px 0 0 -14px;border-radius:50%;background:#ffb477cc;border:3px solid #142b50;box-sizing:border-box;pointer-events:none;transition:transform .5s ease;transform:translate(440px,500px)}"
+        ".demo-banner,.staff-voice{display:none!important}:focus-visible:not([class*=scan]){outline-color:transparent!important}#film-dot{position:fixed;z-index:99999;left:0;top:0;width:28px;height:28px;margin:-14px 0 0 -14px;border-radius:50%;background:#ffb477cc;border:3px solid #142b50;box-sizing:border-box;pointer-events:none;transition:transform .5s ease;transform:translate(450px,660px)}"
     });
     /** A dot shows where the tap lands. It sits in the open dialog, so the dialog can't cover it. */
     const press = async (node, settle) => {
@@ -105,7 +105,8 @@ const wait = ms => new Promise(done => setTimeout(done, ms));
       shift: [
         () => openCafePlay(),
         async () => {
-          await wait(700);
+          await page.evaluate(() => document.querySelector(".cafe-counter").scrollIntoView({ block: "start" }));
+          await wait(900);
           for (const n of [0, 2, 3]) await press(page.locator(".cafe-ingredient").nth(n), 900);
         }
       ],
@@ -167,7 +168,7 @@ const wait = ms => new Promise(done => setTimeout(done, ms));
     );
     const ff = (...args) => execFileSync("ffmpeg", ["-nostdin", "-loglevel", "error", "-y", ...args], { stdio: "inherit" });
     const file = ext => path.join(out, "clip-" + id + "." + ext),
-      input = ["-f", "concat", "-safe", "0", "-i", list, "-t", "10", "-vf", "fps=20,scale=720:450:flags=lanczos,format=yuv420p"];
+      input = ["-f", "concat", "-safe", "0", "-i", list, "-t", "10", "-vf", "fps=20,scale=720:576:flags=lanczos,format=yuv420p"];
     ff(...input, "-c:v", "libx264", "-preset", "slow", "-crf", "29", "-movflags", "+faststart", file("mp4"));
     ff(...input, "-c:v", "libvpx-vp9", "-b:v", "0", "-crf", "41", "-row-mt", "1", "-cpu-used", "2", file("webm"));
     ff("-i", file("mp4"), "-vf", "select=eq(n\\,8)", "-frames:v", "1", "-q:v", "6", file("jpg"));

@@ -137,7 +137,7 @@ function tableScopes(table) {
   return table;
 }
 /**
- * Day buttons for a week table. On a phone the table shows only the chosen day (style.css, .week-days).
+ * Day buttons for a week table. On a phone the table shows only the chosen day (styles/08-access.css, .week-days).
  * @param {HTMLTableElement} table First column is the row name, then one column for each day.
  * @param {string[]} names Day names in column order.
  * @param {number} start The day to show first.

@@ -109,7 +109,7 @@ const townWeather = (() => {
   }
   /** What the player holds after packing. */
   const holds = kind => ({ rain: "umbrella", heat: "bottle", sun: "bottle" })[kind.id] || null;
-  /** Shapes over an outdoor scene, 720 by 360. Movement is in style.css and stops with reduced motion. */
+  /** Shapes over an outdoor scene, 720 by 360. Movement is in styles/ and stops with reduced motion. */
   function art(kind) {
     const repeat = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join("");
     if (kind.id === "rain" || kind.id === "storm")

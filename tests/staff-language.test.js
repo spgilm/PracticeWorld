@@ -46,10 +46,10 @@ function staffStrings(){
   coach.samples.forEach(add);
   for(const f of ["src/course-scenes.js","src/ui-glossary.js","src/ui-team-dashboard.js","src/ui-staff-academy.js","src/ui-ethics.js","src/ui-staff-tools.js","src/ui-staff-practice.js","src/ui-learning-paths.js","src/practice-record.js","src/doc-coach.js"]){
     const src=read(f);
-    for(const m of src.matchAll(/(?:staffT|\bt)\("((?:[^"\\]|\\.)*)"/g)) add(JSON.parse('"'+m[1]+'"'));
-    for(const m of src.matchAll(/tips\.push\("((?:[^"\\]|\\.)*)"\)/g)) add(JSON.parse('"'+m[1]+'"'));
+    for(const m of src.matchAll(/(?:staffT|\bt)\(\s*"((?:[^"\\]|\\.)*)"/g)) add(JSON.parse('"'+m[1]+'"'));
+    for(const m of src.matchAll(/tips\.push\(\s*"((?:[^"\\]|\\.)*)"\)/g)) add(JSON.parse('"'+m[1]+'"'));
   }
-  for(const m of read("src/practice-record.js").matchAll(/s\.runs===1\?"([^"]*)":"([^"]*)"/g)){ add(m[1]); add(m[2]); }
+  for(const m of read("src/practice-record.js").matchAll(/s\.runs\s*===\s*1\s*\?\s*"([^"]*)"\s*:\s*"([^"]*)"/g)){ add(m[1]); add(m[2]); }
   add(record.notice);
   return [...out];
 }

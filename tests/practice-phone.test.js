@@ -9,7 +9,7 @@ const {stories}=require("../src/job-community.js");
 test("every app on the phone opens something, and saved phone data is cleaned",()=>{
   const code=fs.readFileSync(path.join(__dirname,"../src/ui-phone-apps.js"),"utf8"), made=code.slice(code.lastIndexOf("return {"));
   for(const [id] of P.apps) assert.match(made,new RegExp("\\b"+id+"\\b"),id);
-  for(const [,id] of code.matchAll(/openSkillsPractice\("([a-z-]+)"\)/g)) assert.ok(stories.some(s=>s.id==="skill-"+id),id);
+  for(const [,id] of code.matchAll(/openSkillsPractice\(\s*"([a-z-]+)"\)/g)) assert.ok(stories.some(s=>s.id==="skill-"+id),id);
   assert.deepEqual(P.clean({seen:["ok-1",5,"<b>","ok-1"],waiting:"<x>"}),{seen:["ok-1"],waiting:""});
   assert.deepEqual(P.clean("junk"),{seen:[],waiting:""});
 });

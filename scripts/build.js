@@ -73,12 +73,15 @@ const plan = fs.existsSync(bundler) ? require(bundler).plan(root) : null;
 const buildInfo = Buffer.from(
   "globalThis.practiceBuild={commit:" + JSON.stringify(commit) + (plan ? ",bundles:" + JSON.stringify(plan.groups) : "") + "};\n"
 );
-const contentOf = asset =>
-  asset === "src/build-info.js"
-    ? buildInfo
-    : asset === "index.html" && plan
-      ? Buffer.from(plan.html)
-      : fs.readFileSync(path.join(root, asset));
+// The style files are joined into one (scripts/styles.js).
+const stylesScript = path.join(__dirname, "styles.js");
+const styles = fs.existsSync(stylesScript) ? require(stylesScript) : null;
+function contentOf(asset) {
+  if (asset === "src/build-info.js") return buildInfo;
+  if (asset === "style.css" && styles) return Buffer.from(styles.read(root));
+  if (asset === "index.html" && plan) return Buffer.from(styles ? styles.link(plan.html) : plan.html);
+  return fs.readFileSync(path.join(root, asset));
+}
 /** Writes one file and returns its manifest entry. `joined` marks a script whose code is also in a bundle, so offline saving skips it. */
 function ship(asset, bytes, joined) {
   fs.mkdirSync(path.dirname(path.join(out, asset)), { recursive: true });
