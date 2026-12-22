@@ -104,6 +104,8 @@ function panel(title){notePlace();stopRecreationTone();globalThis.soundFx?.stopA
 function isPracticePaused() {
   return marketGame.paused||cafeGame.paused||avatarPaused||learnerPaused||learnerChat?.paused||paused||townWalk.paused||centerPaused||recPaused||personalPaused||leisure?.paused||adventure?.paused||life?.paused||exploration?.paused||activity?.paused||grocery?.paused||kitchen?.paused||daily?.paused||helper?.paused;
 }
+// Heard by screen readers only: what an action changed. The same words are already on the screen for everyone else.
+const changes=el("p",undefined,"only-heard");changes.id="changes";changes.setAttribute("role","status");status.after(changes);
 // Where the person was before this redraw. It only counts until the current action is done.
 let placeBefore=null;
 /** Remembers the control in use and the one the board highlight was on. See keep-place.js. */
@@ -127,15 +129,29 @@ function focusTitle(){
   if(!next){document.getElementById("screen-title").focus();if(!(isPracticePaused()))globalThis.practiceAudio?.readFocus();return;}
   next.focus({preventScroll:true});keepPlace.show(root,next);
   const news=keepPlace.news(was.lines,keepPlace.linesOf(root));
-  if(document.getElementById("audio-auto").checked){if(news)status.textContent=news;if(!(isPracticePaused()))globalThis.practiceAudio?.readFocus();}
-  else if(news)announce(news);
+  sayIn(changes,news);
+  if(isPracticePaused())return;
+  if(document.getElementById("audio-auto").checked)globalThis.practiceAudio?.readFocus();
+  else if(news)globalThis.practiceAudio?.readStatus(news);
+}
+/** Screen readers skip a message that is the same as before, so a repeat gets an invisible difference. */
+function sayIn(line,text){line.textContent=text&&line.textContent===text?text+"\u00a0":text;}
+/** An open dialog hides the rest of the page from screen readers, the status line too. The words also go inside it. */
+function sayInDialog(text){
+  const room=[...document.querySelectorAll("dialog[open]")].pop();
+  if(!room?.matches(":modal"))return;
+  let line=room.querySelector(":scope>.only-heard[role=status]");
+  if(line){sayIn(line,text);return;}
+  line=el("p",undefined,"only-heard");line.setAttribute("role","status");room.append(line);
+  // A new status line has to be there for a moment before its words are noticed.
+  setTimeout(()=>sayIn(line,text),80);
 }
 /**
  * Publish transient feedback without retaining a message log.
  * @param {string} t Status text to announce.
  * @returns {void} Updates the live region and may request speech.
  */
-function announce(t){status.textContent=t;if(!(isPracticePaused()))globalThis.practiceAudio?.readStatus(t);}
+function announce(t){if(changes.textContent.includes(t))changes.textContent="";sayIn(status,t);sayInDialog(t);if(!(isPracticePaused()))globalThis.practiceAudio?.readStatus(t);}
 /** Cancel current narration through the central audio owner. */
 function stopSpeech(){globalThis.practiceAudio?.stop();}
 // Explicitly start a fresh session; saved fictional task state is handled separately.

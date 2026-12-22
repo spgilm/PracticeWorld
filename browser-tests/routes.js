@@ -17,7 +17,7 @@ const INSIDE=[
   ["openTownPlace","pharmacy"],["openTownPlace","restaurant"],["openTownPlace","urgentcare"],
   ["openLearnerChat","cafe"],["openLearnerChat","friend"],["openPersonal","apartment"],["openPersonal","bowling"],["openPersonal","garden"],["openPersonal","pets"],
   ["openPersonal","studio"],["openPersonal","festival"],["openRecreation","transit"],["openRecreation","golf"],["openRecreation","fishing"],["openRecreation","music"],
-  ["openRecreation","wardrobe"],["openRecreation","gallery"],["openRecreation","photo"],["openPersonal","album"],["openCenter",""],["openMarketPlay","pet"],["openMarketPlay","picnic"],["openDaily","tidy"],["openDaily","routine"],["openDaily","laundry"],["openDaily","shopping"],["openDaily","travel"],["startLearnerPlay",""],["openDowntown",""]
+  ["openRecreation","wardrobe"],["openRecreation","gallery"],["openRecreation","photo"],["openPersonal","album"],["openCenter",""],["openMarketPlay","pet"],["openMarketPlay","picnic"],["launchPractice","kitchen:sandwich"],["openDaily","tidy"],["openDaily","routine"],["openDaily","laundry"],["openDaily","shopping"],["openDaily","travel"],["startLearnerPlay",""],["openDowntown",""]
 ];
 /** Route names: "page:places", "tile:memory", "fn:openMyDay", "place:library", "talk", "prefs", "academy". */
 const list=page=>page.evaluate(([extra,inside])=>[
@@ -32,7 +32,7 @@ const list=page=>page.evaluate(([extra,inside])=>[
 async function open(page,route){
   const ok=await page.evaluate(async name=>{
     document.querySelectorAll("dialog[open]").forEach(d=>d.close());
-    const [kind,id,thing]=name.split(":");
+    const [kind,id,...rest]=name.split(":"), thing=rest.join(":");
     try {
       if(kind==="page") document.querySelector('#screen button[data-page="'+id+'"]').click();
       else if(kind==="tile") await playCorner.tiles.find(t=>t.id===id).open();

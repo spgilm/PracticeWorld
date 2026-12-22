@@ -28,10 +28,10 @@ test("the Tab key reaches every control, the outline shows, and nothing covers i
   await everywhere(page,()=>kit.tabThrough(page));
 });
 
-test("larger text fits a narrow phone: no sideways scrolling and no split words",async({page})=>{
+for(const large of [false,true]) test("a 320 pixel phone"+(large?" with larger text":"")+" has no sideways scrolling and no split words",async({page})=>{
   await page.setViewportSize({width:320,height:640});
   await page.goto(url);
-  await page.getByLabel("Larger text",{exact:true}).check();
+  if(large) await page.getByLabel("Larger text",{exact:true}).check();
   await everywhere(page,async()=>{
     const wide=await page.evaluate(kit.overflow), split=await page.evaluate(kit.splitWords);
     return [...wide,...split.map(w=>"split word "+w)];
@@ -91,7 +91,7 @@ test("after an action the keyboard stays there, and the change is announced",asy
   await page.getByRole("button",{name:"Cast line",exact:true}).focus();
   await page.keyboard.press("Enter");
   await expect(page.getByRole("button",{name:"Reel in",exact:true})).toBeFocused();
-  await expect(page.locator("#announcement")).toHaveText("Line in the water.");
+  await expect(page.locator("#changes")).toHaveText("Line in the water.");
   await page.evaluate(()=>openPersonal("studio"));
   await page.getByRole("button",{name:"Paint tile 3 (cream)",exact:true}).focus();
   await page.keyboard.press("Enter");
@@ -101,6 +101,18 @@ test("after an action the keyboard stays there, and the change is announced",asy
   await expect(page.locator("#screen-title")).toBeFocused();
 });
 
+test("messages are also said inside an open dialog, where screen readers can hear them",async({page})=>{
+  await page.goto(url);
+  await page.evaluate(()=>openChores());
+  await page.getByRole("button",{name:"Add today's chores to My day",exact:true}).click();
+  const heard=page.locator("dialog[open]>.only-heard[role=status]");
+  await expect(heard).toHaveText("No chores picked for today.");
+  // The same message twice is still news to a screen reader.
+  const first=await heard.evaluate(n=>n.textContent);
+  await page.getByRole("button",{name:"Add today's chores to My day",exact:true}).click();
+  await expect.poll(()=>heard.evaluate(n=>n.textContent)).not.toBe(first);
+});
+
 test("the board highlight for switch users survives each action",async({page})=>{
   await page.goto(url);
   await page.evaluate(()=>openRecreation("music"));
@@ -108,7 +120,7 @@ test("the board highlight for switch users survives each action",async({page})=>
   await page.getByRole("button",{name:"Next board control",exact:true}).click();
   for(const melody of ["D","D · D"]){
     await page.getByRole("button",{name:"Activate selected control",exact:true}).click();
-    await expect(page.getByText("Your melody: "+melody,{exact:true})).toBeVisible();
+    await expect(page.locator(".recreation-scene").getByText("Your melody: "+melody,{exact:true})).toBeVisible();
     await expect(page.locator(".scan-target")).toHaveText(/Add note D/);
   }
 });
@@ -151,10 +163,11 @@ test("week tables show one day at a time on a phone, with boxes big enough to ta
   expect(size.width).toBeGreaterThanOrEqual(44); expect(size.height).toBeGreaterThanOrEqual(44);
 });
 
+// The highlight colors of the test browser are plain, so this compares the selected page with the others.
 test("Windows contrast themes keep borders, focus and the selected page visible",async({page})=>{
   await page.emulateMedia({forcedColors:"active"});
   await page.goto(url);
-  const look=await page.evaluate(()=>{ const s=n=>getComputedStyle(document.querySelector(n)); return {on:s('[data-page=home]').backgroundColor,off:s('[data-page=play]').backgroundColor,border:parseFloat(s('[data-page=play]').borderTopWidth)}; });
+  const look=await page.evaluate(()=>{ const s=n=>getComputedStyle(document.querySelector(n)); return {on:s('#screen button[data-page=home]').backgroundColor,off:s('#screen button[data-page=play]').backgroundColor,border:parseFloat(s('#screen button[data-page=play]').borderTopWidth)}; });
   expect(look.on).not.toBe(look.off);
   expect(look.border).toBeGreaterThan(0);
 });

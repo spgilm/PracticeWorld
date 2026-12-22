@@ -2122,7 +2122,7 @@ body:not(.high-contrast-play) .world-panel :is(.skill-card,.visual-mode,.kitchen
 .vs-pic-xl {font-size:clamp(3.2rem,9vw,4.6rem);width:clamp(5.2rem,14vw,7rem);height:clamp(5.2rem,14vw,7rem);border-radius:22px;background:#ffffffcc}
 .vs-pic-xxl {font-size:clamp(5rem,22vw,8.5rem);line-height:1.1}
 .vs-badge {display:inline-block;margin:0 0 .5rem;padding:.2em .8em;border-radius:999px;background:#163b63;color:#fff;font-weight:800;font-size:1.05rem}
-.vs-badge-small {font-size:.8rem;padding:.15em .6em;margin:0;vertical-align:.15em}
+.vs-badge-small {font-size:.875rem;padding:.15em .6em;margin:0;vertical-align:.15em}
 .vs-now {margin:0 0 18px;padding:clamp(12px,2.5vw,20px);border-radius:22px;background:linear-gradient(160deg,#e8f4ff,#f6f1ff);border:1px solid #c7d8ea;box-shadow:var(--lift);min-width:0}
 button.vs-now-main {display:flex;align-items:center;gap:clamp(12px,3vw,24px);width:100%;margin:0 0 12px;padding:clamp(10px,2.4vw,18px);background:#fff;color:var(--ink);border:2px solid #9cc0de;border-radius:20px;text-align:left}
 button.vs-now-main:hover {background:#f3f9ff}
@@ -2641,7 +2641,7 @@ body.pictures-first .lesson-prompt,body.pictures-first .lesson-outcome{font-size
 /* Talking and connecting */
 .chat-log{list-style:none;padding:0;margin:.6rem 0;display:flex;flex-direction:column;gap:.4rem;max-height:22rem;overflow:auto}
 .chat-bubble{max-width:85%;padding:.5rem .8rem;border-radius:1rem;background:#eef3fb;align-self:flex-start;display:flex;flex-direction:column;gap:.1rem}
-.chat-bubble strong{font-size:.8rem;color:#4a5a73}
+.chat-bubble strong{font-size:.875rem;color:#4a5a73}
 .chat-bubble.is-mine{align-self:flex-end;background:#d2f6d9}
 .chat-bubble.is-note{align-self:center;background:#fff0b8;font-style:italic}
 .chat-cue{display:inline-block;margin:.2rem 0;padding:.2rem .7rem;border-radius:999px;background:#142b50;color:#fff;font-weight:700;font-size:.9rem}
@@ -3057,7 +3057,8 @@ body:not(.simple-play,.high-contrast-play,.text-first) #screen .is-apartment>.ch
 /* The sticker card and the tour box float over the bottom of the page. Whatever has the focus scrolls up above them. */
 html:has(.sticker-card),dialog[open]:has(.sticker-card){scroll-padding-bottom:13rem}
 html:has(.tour-box[open]){scroll-padding-bottom:19rem}
-body:has(>.sticker-card){padding-bottom:12rem}
+body:has(>.sticker-card),dialog[open]:has(>.sticker-card){padding-bottom:12rem}
+.only-heard{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 dialog:focus-visible{outline:4px solid #873600;outline-offset:-4px}
 /* Pictures keep their colors in the dark theme, whatever an earlier rule says about filters. */
 @media screen{
@@ -3096,3 +3097,41 @@ body.large nav[aria-label="Practice modes"] button{overflow-wrap:normal;word-bre
  .chore-table[data-day="5"] tr>:not(:first-child,:nth-child(7)){display:none}
  .chore-table[data-day="6"] tr>:not(:first-child,:nth-child(8)){display:none}
 }
+/* Everyday activity cards on a phone: the room on top, the cards in a row, then the place to put things. */
+@media(max-width:480px){
+ #screen .skill-room,#screen .skill-room:not(.skill-room-kitchen){grid-template-columns:repeat(var(--cards,3),minmax(0,1fr));grid-template-rows:none;grid-auto-rows:auto;padding-top:clamp(84px,28vw,140px);gap:8px}
+ #screen .skill-room [data-scene-slot]{grid-column:auto!important;grid-row:auto!important}
+ #screen .skill-room [data-scene-slot="destination"]{grid-column:1/-1!important}
+ #screen .skill-room .skill-room-art{height:auto;aspect-ratio:2/1;inset:0 0 auto}
+ body:is(.large,.letters-wider,.big-buttons) #screen .skill-room{grid-template-columns:repeat(auto-fill,minmax(min(100%,7.2rem),1fr))}
+}
+/* The smallest phones, and comfort settings on any phone: fewer columns, so no word is cut in two.
+   :not(#a#b) matches everything; it only puts these rules ahead of the page and dialog ones above. */
+@media(max-width:379px){
+ main nav[aria-label="Practice modes"] :is(#shared-aac-toggle,[aria-controls="play-preferences"]){grid-column:1/-1}
+ body dialog.pw-workspace .page-choices:not(#a#b){grid-template-columns:repeat(2,minmax(0,1fr))}
+ body #screen .avatar-studio .avatar-editor-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .phone-buttons{flex-wrap:wrap}
+ .phone-buttons button{flex:1 1 7rem;padding-inline:.6rem;text-align:center;justify-content:center}
+ .phone-frame{border-width:5px}
+ .phone-screen{padding:.6rem}
+}
+@media(max-width:600px){
+ body:is(.large,.letters-wider,.big-buttons) dialog.pw-workspace .page-choices:not(#a#b){grid-template-columns:repeat(auto-fit,minmax(min(100%,8rem),1fr))}
+ body:is(.large,.letters-wider,.big-buttons) #screen :is(.vs-views,.avatar-editor-tabs):not(#a#b){grid-template-columns:repeat(auto-fit,minmax(min(100%,8rem),1fr))}
+ body:is(.letters-wider,.big-buttons) .world-home .page-choices:not(#a#b){grid-template-columns:repeat(auto-fit,minmax(min(100%,8.6rem),1fr))}
+ body:is(.large,.letters-wider,.big-buttons) #screen .vs-now-main{flex-wrap:wrap}
+ body:is(.large,.letters-wider,.big-buttons) .vs-now-text{flex:1 1 9rem}
+ body:is(.large,.letters-wider,.big-buttons) .vs-now-text strong,body:is(.large,.letters-wider,.big-buttons) .vs-card h3{overflow-wrap:break-word}
+ body:is(.large,.letters-wider,.big-buttons) .vs-support{grid-template-columns:repeat(auto-fit,minmax(min(100%,6.4rem),1fr))}
+ body:is(.large,.letters-wider,.big-buttons) .vs-actions>button{flex-basis:11rem}
+ body:is(.large,.letters-wider,.big-buttons) #screen .try-today-tools{flex-wrap:wrap}
+ body:is(.large,.letters-wider,.big-buttons) #screen .try-today-tools button{flex:1 1 11rem}
+ body:is(.large,.letters-wider,.big-buttons) .week-days{grid-template-columns:repeat(auto-fit,minmax(4.6rem,1fr))}
+ body:is(.large,.letters-wider,.big-buttons) .phone-buttons{flex-direction:column}
+ body:is(.large,.letters-wider,.big-buttons) #screen .avatar-partner-launch{flex-direction:column;justify-content:center;text-align:center;width:100%}
+ body:is(.large,.letters-wider,.big-buttons) .lessons .lesson-entry:has(>svg){flex-direction:column;align-items:flex-start}
+ body:is(.large,.letters-wider,.big-buttons) dialog .audio-tools-header h2{font-size:1.1em;letter-spacing:-.01em}
+ .album-photo{max-width:calc(100% - 10px);margin-inline:auto}
+}
+@media(max-width:600px){body:is(.large,.letters-wider,.big-buttons) footer .footer-links{grid-template-columns:minmax(0,1fr)}}

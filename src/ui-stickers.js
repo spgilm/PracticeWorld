@@ -50,7 +50,13 @@ const stickerView=(()=>{
     if(mode==="full") confetti(card);
     (document.querySelector("dialog[open]")||document.body).append(card);
     // It leaves by itself, but never while someone is pointing at it or using it.
-    const leave=()=>{ if(!card.isConnected) return; if(card.matches(":focus-within,:hover")) setTimeout(leave,4000); else card.remove(); };
+    // A finger leaves a "hover" behind on touch screens, so pointing only counts once and only with a mouse.
+    let waited=false;
+    const leave=()=>{
+      if(!card.isConnected) return;
+      const pointing=!waited&&matchMedia("(hover:hover)").matches&&card.matches(":hover");
+      if(card.contains(document.activeElement)||pointing){ waited=waited||pointing; setTimeout(leave,6000); } else card.remove();
+    };
     setTimeout(leave,9000);
   }
   function record(detail,type) {
