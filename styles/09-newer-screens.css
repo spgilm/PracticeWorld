@@ -725,6 +725,9 @@ audio.interview-video{background:none;border:0}
 .high-contrast-play :is(.ten-list li,.tip-card,.supporter-ask){background:#fff;color:#000;border-color:#000}
 .high-contrast-play :is(.tip-card dt,.plan-card span){color:inherit}
 
+.say-it-maybe{display:grid;gap:8px;margin-top:8px}
+.say-it-maybe:empty{display:none}
+.say-it-maybe>button{margin:0}
 /* Talk board, Places: the list for this place first, the others behind one button. */
 .talk-places{margin:14px 0}
 .talk-places summary{min-height:44px;padding:10px 0;font-weight:700;cursor:pointer;box-sizing:border-box}

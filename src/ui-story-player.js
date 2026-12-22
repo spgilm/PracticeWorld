@@ -286,20 +286,40 @@ function storyPlayer(page, story, opts = {}) {
     const box = el("details", undefined, "say-it"),
       input = el("input"),
       label = el("label", "What would you say or do?", "vs-field"),
-      note = el("p", undefined, "vs-note");
+      note = el("p", undefined, "vs-note"),
+      ask = el("div", undefined, "say-it-maybe");
     box.append(el("summary", "Say it my way"));
     input.maxLength = 160;
     input.autocomplete = "off";
     label.append(input);
     note.setAttribute("role", "status");
     const send = () => {
+      ask.replaceChildren();
       if (!input.value.trim()) {
         note.textContent = "Type something first, or pick an answer above.";
         return;
       }
       const found = sayIt.match(view.choices, input.value);
-      if (found) pick(view.choices[found.at].index);
-      else note.textContent = "I’m not sure what you mean. Try a few other words, or pick an answer above.";
+      if (found) {
+        pick(view.choices[found.at].index);
+        return;
+      }
+      // Not sure: ask, and never choose for the person.
+      const close = sayIt.maybe(view.choices, input.value);
+      note.textContent = close.length
+        ? close.length > 1
+          ? "I’m not sure which one you mean. Is it one of these?"
+          : "I’m not sure. Is this what you mean?"
+        : "I’m not sure what you mean. Try a few other words, or pick an answer above.";
+      if (!close.length) return;
+      ask.append(
+        ...close.map(at => button(view.choices[at].label, () => pick(view.choices[at].index), "lesson-answer")),
+        button("No, something else", () => {
+          ask.replaceChildren();
+          note.textContent = "Okay. Try other words, or pick an answer above.";
+          input.focus();
+        })
+      );
     };
     input.addEventListener("keydown", e => {
       if (e.key === "Enter") {
@@ -320,7 +340,7 @@ function storyPlayer(page, story, opts = {}) {
     );
     const Listen = window.SpeechRecognition || window.webkitSpeechRecognition;
     if (Listen) row.append(button("Speak", () => speak(Listen, input, note, send, box)));
-    box.append(label, row, note);
+    box.append(label, row, note, ask);
     return box;
   }
   /** Some browsers send speech to a company to turn it into words, so ask once before the first time. */

@@ -2,7 +2,7 @@
 
 This checkpoint covers the transfer from Claude through the Phase 8 Codex passes. [Current main](https://github.com/spgilm/PracticeWorld/commits/main/) and [GitHub Actions](https://github.com/spgilm/PracticeWorld/actions/workflows/test.yml?query=branch%3Amain) take priority over this snapshot. Read [CLAUDE.md](../CLAUDE.md) for working preferences and [the full roadmap](ROADMAP.md) for decisions.
 
-## Start here · December 22, 2026, 4 pm (Claude)
+## Start here · December 22, 2026, 5 pm (Claude)
 
 **What changed.** Sean asked for stories that can go several realistic ways. Wave 1 had added a follow-up window after each story. Now **the stories themselves branch**. Read [Wave 2](roadmap/wave-02-lived-consequences.md) first: how a branch is written, the rules for it, what is done and what is next.
 
@@ -19,9 +19,9 @@ This checkpoint covers the transfer from Claude through the Phase 8 Codex passes
 - [Wave 3](roadmap/wave-03-my-stories.md) has begun: "My stories" (saved places, a list, notes, endings), two ways side by side, and "My choices so far".
 - In the story player, "Explore what happens next" is only on the ten stories whose follow-up was written for them. The other follow-ups share their middle steps, and the story now goes on by itself.
 
-**After story text changes:** run the Story voices workflow with "Save the recordings". New lines use the device's voice until then. `tests/story-voice.test.js` allows a share of .6 while the new lines wait. Put it back to .9 once they are recorded.
+**After story text changes:** run the Story voices workflow with "Save the recordings" (about 20 minutes). New lines use the device's voice until then, and `tests/story-voice.test.js` fails once more than a tenth are missing. It last ran on December 22 (`e111c81`), after all the branches were written.
 
-**Check first:** the newest commit's checks. `86de773` passed all eight and was live. What came after it is listed in Wave 2.
+**Check first:** the newest commit's checks. `dad8a82` passed all eight, and `4e10311` was checked on the live site.
 
 ## Before that · December 22, 2026, noon (Claude to ChatGPT)
 

@@ -18,6 +18,8 @@ Started December 22, 2026.
 
 Each has a way that goes harder the second time. Nobody is blamed for a mix-up, and "nothing, thanks" and "not today" have good endings.
 
+**"Is it one of these?"** (254). In "Say it my way", an answer that could mean two things now gets a question with one or two choices and "No, something else". Before, it only said it wasn't sure. It still never picks for the person.
+
 **Words for where you are** (246, `src/aac-boards.js`). The talk board had lists for five places and showed the café list for everything else, such as a gym or a bank. It has twelve now, and every place in a story, a chapter or the town has one that fits (a test checks this). In a story, Places shows that list first and the others behind "Another place". Someone's own boards stay as they are.
 
 ## Next

@@ -107,3 +107,9 @@ test("what comes back is offered first, and Something else still moves on",()=>{
   assert.equal(suggest.pick(c,"2026-12-22").id,"again:b");
   assert.equal(suggest.pick(c,"2026-12-22",{dismissed:["again:b"]}).id,"x");
 });
+test("an unclear answer offers one or two close choices, and a clear or strange one offers none",()=>{
+  const choices=stories.find(s=>s.id==="skill-roommate").nodes.start.choices, near=text=>say.maybe(choices,text).map(at=>choices[at].label);
+  assert.deepEqual(near("write a note about the dishes"),["Leave a mean note","Ask Sam to talk about a dish plan"]); assert.equal(say.match(choices,"write a note about the dishes"),null);
+  for(const text of ["wash them","purple elephants","",null]) assert.deepEqual(near(text),[],String(text));
+  for(const s of stories) for(const n of Object.values(s.nodes)) if(n.choices) assert.ok(say.maybe(n.choices,n.choices.map(c=>c.label).join(" ")).length<=2);
+});

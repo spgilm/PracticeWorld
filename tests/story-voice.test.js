@@ -33,8 +33,7 @@ test("recordings match the stories, stay small and are nearly complete",{skip:!O
   for(const story of recorded()) for(const line of linesOf(story)){ lines++; if(kit.find(index[story.id],line.text)) found++; }
   for(const id of Object.keys(index)) bytes+=fs.statSync(path.join(folder,id+".mp3")).size;
   // A changed line falls back to the device's voice. Past a tenth, run the Story voices workflow again.
-  // It saves only on top of a commit that passed, so this waits at .6 until the new branches (216–230) are recorded.
-  assert.ok(found/lines>=.6,found+" of "+lines+" lines have a recording");
+  assert.ok(found/lines>=.9,found+" of "+lines+" lines have a recording");
   // jsDelivr stops serving a repository that grows past 50 MB.
   assert.ok(bytes<19e6,(bytes/1e6).toFixed(1)+" MB of story voices");
 });

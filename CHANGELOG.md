@@ -11,6 +11,7 @@ The first of [items 201 to 500](docs/ROADMAP-201-500.md).
 - **Choices carry on** from one chapter to the next, and later scenes can be another day, place or person.
 - **My stories:** saved places, a list, notes to oneself, and two ways of one story side by side.
 - **Being understood:** seven stories about saying it again, showing it, taking your time and ending a talk.
+- **"Say it my way" asks when it isn't sure:** it shows one or two answers someone may have meant, and they decide.
 - **The talk board knows more places:** home, a bank or office, a library, a salon, a gym, a theater and outside. In a story, the words for that place come first.
 - **What is saved here** lists everything the browser keeps, in plain words, with a way to delete one kind or all of it.
 - **Chapters say what they remember,** and one series can start again without the others.

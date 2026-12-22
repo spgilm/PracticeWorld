@@ -7,16 +7,16 @@ const E = require("../src/engine.js");
 const { sources } = require("./scenario-catalog.js");
 const storyMap = require("../src/story-map.js");
 
-/** What to show, in this order: [id, kind of practice, the link that opens it in the app]. */
+/** What to show, in this order: [id, kind of practice, the link that opens it in the app, a clearer name]. */
 const PICKS = [
   ["skill-rx-pickup", "A community story", "#go=story:rx-pickup"],
   ["skill-roommate", "A story about home", "#go=story:roommate"],
   ["skill-cw-equipment", "A work story", "#go=story:cw-equipment"],
   ["skill-boss-schedule", "A work story", "#go=story:boss-schedule"],
-  ["nf-5", "A chapter about friends", null],
-  ["su-4", "A chapter about speaking up", null],
+  ["nf-5", "A chapter about friends", null, "The birthday party"],
+  ["su-4", "A chapter about speaking up", null, "Speaking at the meeting"],
   ["ev-lights-gift", "A town event", null],
-  ["text-friend", "A text conversation", null],
+  ["text-friend", "A text conversation", null, "Texting with Nia"],
   ["call-interview", "A phone call", null],
   ["pet-vet", "A story about a pet", null],
   ["academy-families", "A staff course", "#go=course:families"],
@@ -32,14 +32,14 @@ function collect() {
       else totals.decisions++;
       for (const choice of node.choices || []) totals.otherWays += E.responses(choice).length - 1;
     }
-  const stories = PICKS.map(([id, kind, link]) => {
+  const stories = PICKS.map(([id, kind, link, name]) => {
     const story = all.find(graph => graph.id === id);
     if (!story) throw Error("No such situation: " + id);
     const map = storyMap.layout(story, [E.begin(story)], []);
     return {
       id,
       kind,
-      title: story.title,
+      title: name || story.title,
       link,
       start: story.start,
       rows: map.rows,

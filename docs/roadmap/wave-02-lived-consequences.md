@@ -52,4 +52,4 @@ Branches for the community stories are in `src/story-paths-life.js`, `-places.js
 ## Next
 
 1. The follow-ups from Wave 1: only the ten pilots have text of their own in the middle steps.
-2. Run Story voices after story text changes, then raise the share in `tests/story-voice.test.js` back to .9.
+2. Run Story voices after story text changes. It ran on December 22 after the branches were written, so every line of the 68 recorded stories has its recording again.

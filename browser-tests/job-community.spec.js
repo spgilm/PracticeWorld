@@ -91,6 +91,16 @@ test("an answer in your own words moves the story on, and an unclear one asks ag
   expect(await page.evaluate(()=>JSON.stringify(localStorage))).not.toContain("hello to Walt");
 });
 
+test("when two answers fit, it asks which one, and the person decides",async({page})=>{
+  await page.setViewportSize({width:360,height:780}); await page.goto(url);
+  await page.evaluate(()=>openSkillsPractice("skill-roommate"));
+  const dialog=page.getByRole("dialog",{name:"Work and community practice"}), mine=dialog.locator(".say-it"), box=dialog.getByLabel("What would you say or do?");
+  await dialog.getByText("Say it my way").click(); await box.fill("write a note about the dishes"); await box.press("Enter");
+  await expect(mine.getByRole("status")).toContainText("Is it one of these?"); await expect(mine.locator(".lesson-answer")).toHaveCount(2);
+  await mine.getByRole("button",{name:"No, something else"}).click(); await expect(box).toBeFocused(); await expect(mine.locator(".lesson-answer")).toHaveCount(0);
+  await box.press("Enter"); await mine.getByRole("button",{name:"Ask Sam to talk about a dish plan"}).click(); await expect(dialog.getByRole("heading",{name:/Choice 2/})).toBeFocused();
+});
+
 test("Try a different way goes to a choice with an ending not seen yet",async({page})=>{
   await page.goto(url);
   await page.evaluate(()=>openSkillsPractice("skill-co-feedback"));

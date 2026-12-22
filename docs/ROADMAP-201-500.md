@@ -23,22 +23,24 @@ Planned December 22, 2026, after Sean requested realistic decision trees and a r
 
 [Wave 4, being understood](roadmap/wave-04-being-understood.md): seven stories about saying it again, showing it, taking time and ending a talk.
 
+**What a check mark means.** 32 items are checked. Each is built, passed all eight jobs in [run 51176151728](https://github.com/spgilm/PracticeWorld/actions/runs/51176151728), and is live at `4e10311`. Claude opened the main screens on the live site. Nobody has confirmed them on a real phone or with a screen reader yet. An item with only part of its acceptance built stays unchecked, and its wave page says what is missing.
+
 ## Backlog
 
 ### Wave 1 · Scenario engine and content integrity (201–215)
 
 **Dependency / gate:** Start here; prerequisite for all later story waves.
 
-- [ ] **201. Unified graph inventory.** Acceptance: Every authored catalog enumerates stable source IDs, owner, domain, node/edge count and current depth from a reproducible CI report.
-- [ ] **202. Conditional reachability.** Acceptance: Traverse node plus fact state; reject branches that are structurally reachable but never available in a real play path.
-- [ ] **203. Graph schema versioning.** Acceptance: Validate versioned scenario documents and refuse unknown versions without corrupting existing sessions.
-- [ ] **204. Scenario fixtures.** Acceptance: Create reusable small graphs for forks, repairs, convergence, refusal, ambiguous input and stale references.
-- [ ] **205. Path budget.** Acceptance: Set configurable depth and state limits; report excessive paths without silently dropping choices.
-- [ ] **206. Choice identity.** Acceptance: Assign stable choice IDs independent of wording or display order; old saved progress stays interpretable.
-- [ ] **207. Outcome identity.** Acceptance: Give outcomes stable semantic IDs rather than relying on transient presentation labels.
-- [ ] **208. Fact registry.** Acceptance: Declare typed, bounded fictional facts; detect missing, contradictory and unused facts at authoring time.
-- [ ] **209. State-aware feedback.** Acceptance: Support explicit conditional consequence text while retaining an unambiguous default.
-- [ ] **210. Branch coverage ledger.** Acceptance: Produce per-scenario edge, outcome and conditional-state coverage in CI.
+- [x] **201. Unified graph inventory.** Acceptance: Every authored catalog enumerates stable source IDs, owner, domain, node/edge count and current depth from a reproducible CI report.
+- [x] **202. Conditional reachability.** Acceptance: Traverse node plus fact state; reject branches that are structurally reachable but never available in a real play path.
+- [x] **203. Graph schema versioning.** Acceptance: Validate versioned scenario documents and refuse unknown versions without corrupting existing sessions.
+- [x] **204. Scenario fixtures.** Acceptance: Create reusable small graphs for forks, repairs, convergence, refusal, ambiguous input and stale references.
+- [x] **205. Path budget.** Acceptance: Set configurable depth and state limits; report excessive paths without silently dropping choices.
+- [x] **206. Choice identity.** Acceptance: Assign stable choice IDs independent of wording or display order; old saved progress stays interpretable.
+- [x] **207. Outcome identity.** Acceptance: Give outcomes stable semantic IDs rather than relying on transient presentation labels.
+- [x] **208. Fact registry.** Acceptance: Declare typed, bounded fictional facts; detect missing, contradictory and unused facts at authoring time.
+- [x] **209. State-aware feedback.** Acceptance: Support explicit conditional consequence text while retaining an unambiguous default.
+- [x] **210. Branch coverage ledger.** Acceptance: Produce per-scenario edge, outcome and conditional-state coverage in CI.
 - [ ] **211. No forced completion.** Acceptance: Automatically verify every scenario has a discoverable stop or defer route at every active decision.
 - [ ] **212. Revision compatibility.** Acceptance: Keep old recordings and completion metadata readable when a story version changes.
 - [ ] **213. Story duration estimates.** Acceptance: Derive optional short/medium/long labels from step ranges, never from timers or performance grades.
@@ -49,41 +51,41 @@ Planned December 22, 2026, after Sean requested realistic decision trees and a r
 
 **Dependency / gate:** Build after graph identity and reachability.
 
-- [ ] **216. Immediate vs delayed consequences.** Acceptance: Model the difference between a decision's current response and its later outcome in at least ten pilot stories.
+- [x] **216. Immediate vs delayed consequences.** Acceptance: Model the difference between a decision's current response and its later outcome in at least ten pilot stories.
 - [ ] **217. Multiple reasonable routes.** Acceptance: Add two non-punitive viable choices to every audited decision that currently has a single sanctioned answer.
 - [ ] **218. Choice trade-offs.** Acceptance: Show time, comfort, cost or effort differences before decisions without steering people toward one lifestyle.
-- [ ] **219. Multi-step repairs.** Acceptance: Add paths where miscommunication can be corrected after more than one attempt.
-- [ ] **220. Reversible choices.** Acceptance: Offer an explicit opportunity to change course when the fictional situation allows it.
-- [ ] **221. Uncertain information.** Acceptance: Add decisions where asking for clarification, waiting or declining is a legitimate choice.
-- [ ] **222. Context-sensitive refusals.** Acceptance: Respect no, not now and changed minds within stories rather than treating refusal as a failed ending.
+- [x] **219. Multi-step repairs.** Acceptance: Add paths where miscommunication can be corrected after more than one attempt.
+- [x] **220. Reversible choices.** Acceptance: Offer an explicit opportunity to change course when the fictional situation allows it.
+- [x] **221. Uncertain information.** Acceptance: Add decisions where asking for clarification, waiting or declining is a legitimate choice.
+- [x] **222. Context-sensitive refusals.** Acceptance: Respect no, not now and changed minds within stories rather than treating refusal as a failed ending.
 - [ ] **223. Help escalation.** Acceptance: Distinguish self-directed help, trusted support and authorized staff assistance in consequences.
-- [ ] **224. Negotiation paths.** Acceptance: Practice proposing a compromise and declining it without forcing agreement.
-- [ ] **225. Third-party autonomy.** Acceptance: Simulate a second person choosing differently without treating their refusal as an obstacle to overcome.
-- [ ] **226. Resource limitations.** Acceptance: Introduce realistic fictional constraints such as a closed location or unavailable item, with alternatives.
-- [ ] **227. Deferred outcomes.** Acceptance: Allow a branch to end with an unresolved question and optional later continuation.
+- [x] **224. Negotiation paths.** Acceptance: Practice proposing a compromise and declining it without forcing agreement.
+- [x] **225. Third-party autonomy.** Acceptance: Simulate a second person choosing differently without treating their refusal as an obstacle to overcome.
+- [x] **226. Resource limitations.** Acceptance: Introduce realistic fictional constraints such as a closed location or unavailable item, with alternatives.
+- [x] **227. Deferred outcomes.** Acceptance: Allow a branch to end with an unresolved question and optional later continuation.
 - [ ] **228. Contextual recaps.** Acceptance: Summarize selected actions and unresolved questions accurately without evaluative labels.
-- [ ] **229. Branch comparisons.** Acceptance: Show two voluntarily explored paths side by side, using only authored consequences.
+- [x] **229. Branch comparisons.** Acceptance: Show two voluntarily explored paths side by side, using only authored consequences.
 - [ ] **230. Scenario quality review.** Acceptance: Sample every catalog's new paths for implausible outcomes, duplicate choices and unsupported safety claims.
 
 ### Wave 3 · Multi-session story experience (231–245)
 
 **Dependency / gate:** Depends on scenario identity; opt-in local storage only.
 
-- [ ] **231. Optional save point.** Acceptance: Save only approved fictional choice IDs at a user-selected checkpoint; reload resumes that exact state.
-- [ ] **232. Resume preview.** Acceptance: Display the story and next decision before continuing; allow start over or discard.
+- [x] **231. Optional save point.** Acceptance: Save only approved fictional choice IDs at a user-selected checkpoint; reload resumes that exact state.
+- [x] **232. Resume preview.** Acceptance: Display the story and next decision before continuing; allow start over or discard.
 - [ ] **233. Local scenario journals.** Acceptance: Offer a user-controlled summary of selected authored outcomes, default off and deletable.
-- [ ] **234. Session expiration.** Acceptance: Expire stale replay checkpoints safely and explain their status without losing other preferences.
-- [ ] **235. Branch history timeline.** Acceptance: Navigate visited decisions with stable IDs and keyboard support.
-- [ ] **236. Bookmark a dilemma.** Acceptance: Allow one fictional scenario node to be bookmarked without recording private text.
+- [x] **234. Session expiration.** Acceptance: Expire stale replay checkpoints safely and explain their status without losing other preferences.
+- [x] **235. Branch history timeline.** Acceptance: Navigate visited decisions with stable IDs and keyboard support.
+- [x] **236. Bookmark a dilemma.** Acceptance: Allow one fictional scenario node to be bookmarked without recording private text.
 - [ ] **237. Alternate starting points.** Acceptance: Offer shortened practice from a selected challenge with clear missing-context assumptions.
-- [ ] **238. Cross-chapter facts.** Acceptance: Carry explicitly named fictional flags into later chapters with isolated series namespaces.
+- [x] **238. Cross-chapter facts.** Acceptance: Carry explicitly named fictional flags into later chapters with isolated series namespaces.
 - [ ] **239. Chapter reset scopes.** Acceptance: Reset one chapter, an arc or all fictional story progress with confirmation.
 - [ ] **240. Return-to-world links.** Acceptance: Link a scenario outcome back to the appropriate fictional location or routine without duplicate navigation.
-- [ ] **241. Optional practice sequence.** Acceptance: Let users assemble a short sequence of stories and leave it whenever they choose.
-- [ ] **242. My-way ending notes.** Acceptance: Allow optional local-only reflection with clear clear/delete controls and no external narration.
+- [x] **241. Optional practice sequence.** Acceptance: Let users assemble a short sequence of stories and leave it whenever they choose.
+- [x] **242. My-way ending notes.** Acceptance: Allow optional local-only reflection with clear clear/delete controls and no external narration.
 - [ ] **243. Replay accessibility preferences.** Acceptance: Persist separately the person's help, audio and display choices without coupling them to story success.
 - [ ] **244. Behavioral consistency tests.** Acceptance: Check expected state after navigating backward, repeating, quitting and reopening a chapter.
-- [ ] **245. Branch-session privacy audit.** Acceptance: Show which identifiers are stored and confirm no drafted messages or transcripts leave the device.
+- [x] **245. Branch-session privacy audit.** Acceptance: Show which identifiers are stored and confirm no drafted messages or transcripts leave the device.
 
 ### Wave 4 · Communication and self-advocacy (246–260)
 
@@ -91,8 +93,8 @@ Planned December 22, 2026, after Sean requested realistic decision trees and a r
 
 - [ ] **246. Context AAC packs.** Acceptance: Expose optional vocabulary for each story domain without overwriting personal boards.
 - [ ] **247. Personally relevant phrases.** Acceptance: Allow local custom phrases to be organized by activity with deletion and export support.
-- [ ] **248. Communication repair scripts.** Acceptance: Practice asking for repetition, clarification or a different format across five everyday contexts.
-- [ ] **249. Conversation choices without speech.** Acceptance: Offer pointing, typing, gesture and AAC as equal participation options.
+- [x] **248. Communication repair scripts.** Acceptance: Practice asking for repetition, clarification or a different format across five everyday contexts.
+- [x] **249. Conversation choices without speech.** Acceptance: Offer pointing, typing, gesture and AAC as equal participation options.
 - [ ] **250. Partner wait time.** Acceptance: Let a practice partner wait for input without counting down or prompting repeatedly.
 - [ ] **251. Consent to assistance.** Acceptance: Add clear ask-before-help patterns to interactions that currently assume help.
 - [ ] **252. Direct-person address.** Acceptance: Audit dialogue in supported scenarios so characters address the person, not the supporter.
@@ -377,7 +379,7 @@ Planned December 22, 2026, after Sean requested realistic decision trees and a r
 - [ ] **461. Backup schema validation.** Acceptance: Reject corrupted, oversized and unknown-version imports before modifying any data.
 - [ ] **462. Backup conflict preview.** Acceptance: Show which settings would change and require explicit confirmation before replacing.
 - [ ] **463. Selective local export.** Acceptance: Allow users to choose data categories and preview what will leave the browser.
-- [ ] **464. Deletion confirmation scopes.** Acceptance: Remove a selected category or profile without deleting unrelated data.
+- [x] **464. Deletion confirmation scopes.** Acceptance: Remove a selected category or profile without deleting unrelated data.
 - [ ] **465. Sync opt-in transparency.** Acceptance: Explain data categories and network destination before enabling optional sync.
 - [ ] **466. Sync collision handling.** Acceptance: Reconcile conflicting fictional preferences without silently replacing a newer local edit.
 - [ ] **467. Account-free parity.** Acceptance: Test every learner feature with no account, guest disabled and no network.

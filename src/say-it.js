@@ -76,14 +76,10 @@ const sayIt = (() => {
     const all = plain(t).filter(w => !small.has(w));
     return all.map(w => ({ word: stem(w), group: root.get(w) || root.get(stem(w)) || null }));
   };
-  /**
-   * @param {{label:string}[]} choices What the story offers now.
-   * @param {string} text What the person said.
-   * @returns {{at:number}|null} The position in `choices`, or null when it isn't clear.
-   */
-  function match(choices, text) {
+  /** Every choice with how close it is, the closest first. Empty when there is nothing to compare. */
+  function rank(choices, text) {
     const said = tokens(text);
-    if (!said.length) return null;
+    if (!said.length) return [];
     const have = choices.map(c => tokens(c.label));
     // A word that only one choice has says more than a word they all share.
     const weight = t => {
@@ -98,11 +94,27 @@ const sayIt = (() => {
       }
       return sum / Math.sqrt(Math.max(1, Math.min(said.length, list.length)));
     });
-    const order = scores.map((s, at) => ({ s, at })).sort((a, b) => b.s - a.s),
-      [best, next] = order;
-    if (best.s < 0.45 || (next && best.s < next.s * 1.25)) return null;
+    return scores.map((s, at) => ({ s, at })).sort((a, b) => b.s - a.s || a.at - b.at);
+  }
+  /**
+   * @param {{label:string}[]} choices What the story offers now.
+   * @param {string} text What the person said.
+   * @returns {{at:number}|null} The position in `choices`, or null when it isn't clear.
+   */
+  function match(choices, text) {
+    const [best, next] = rank(choices, text);
+    if (!best || best.s < 0.45 || (next && best.s < next.s * 1.25)) return null;
     return { at: best.at };
   }
-  return { match, tokens };
+  /** When it isn't clear: one or two choices to ask about, so the person decides what they meant (item 254). */
+  function maybe(choices, text) {
+    if (match(choices, text)) return [];
+    const order = rank(choices, text);
+    return order
+      .filter(x => x.s >= 0.25 && x.s >= order[0].s * 0.6)
+      .slice(0, 2)
+      .map(x => x.at);
+  }
+  return { match, maybe, tokens };
 })();
 if (typeof module === "object" && module.exports) module.exports = sayIt;
