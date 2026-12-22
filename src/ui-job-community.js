@@ -123,7 +123,7 @@ function openSkillsPractice(storyId) {
       section(
         "My list",
         "Play them in any order. After each one you can go on to the next.",
-        button("Start my list", () => play(now.list[0]), "vs-primary"),
+        ...(now.list.length > 1 ? [button("Start my list", () => play(now.list[0]), "vs-primary")] : []),
         ...now.list.map((story, i) =>
           row(
             story,

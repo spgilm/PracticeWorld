@@ -81,7 +81,10 @@ function openTalkBoard(page) {
   const root = document.getElementById("shared-aac");
   if (root.open) return;
   // The place someone is in decides which place list shows first. The pages keep their order.
-  const scene = [...document.querySelectorAll("dialog[open] [data-setting],#screen [data-setting]")].pop();
+  // A picture on a button, or on Home, shows somewhere to go. It doesn't say where someone is now.
+  const scene = [...document.querySelectorAll("dialog[open] [data-setting],#screen [data-setting]")]
+    .filter(picture => !picture.closest("button,.practice-thumbnail,.world-home"))
+    .pop();
   refreshSharedAAC(typeof page === "string" ? page : undefined, aacBoards.placeFor(scene?.dataset.setting));
   root.showModal();
   document.getElementById("shared-aac-toggle").setAttribute("aria-expanded", "true");
@@ -89,7 +92,7 @@ function openTalkBoard(page) {
 }
 
 /** Draws the board from the current message and words. Nothing typed here is saved unless someone chooses to. */
-function refreshSharedAAC(startPage, place = "cafe") {
+function refreshSharedAAC(startPage, near = null) {
   const kit = aacBoards,
     profile = dayWorkspace.profile(),
     choices = boardChoices(profile),
@@ -163,6 +166,7 @@ function refreshSharedAAC(startPage, place = "cafe") {
     });
     return grid;
   }
+  let place = near || "cafe";
   const lists = {
     quick: ["Quick words", kit.quick],
     feelings: ["Feelings", kit.feelings],
@@ -187,17 +191,23 @@ function refreshSharedAAC(startPage, place = "cafe") {
         legend
       );
     } else if (key === "places") {
-      const words = el("div");
+      // The words for where someone is come first. The other places are one tap away.
+      const words = el("div"),
+        title = el("h3"),
+        others = el("details", undefined, "talk-places");
       const pick = pageChoices(
         "Place",
         Object.entries(kit.phrases).map(([id, p]) => [id, p.title]),
         place,
         id => {
           place = id;
+          title.textContent = kit.phrases[id].title;
           words.replaceChildren(gridOf(kit.phrases[id].items, kit.phrases[id].title));
         }
       );
-      body.replaceChildren(pick, words);
+      others.open = !near;
+      others.append(el("summary", near ? "Another place" : "Choose a place"), pick);
+      body.replaceChildren(...(near ? [title, words, others] : [others, title, words]));
     } else if (key === "mine") mine();
     else body.replaceChildren(gridOf(lists[key][1], lists[key][0]));
   }

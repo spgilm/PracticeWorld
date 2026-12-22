@@ -55,7 +55,10 @@ test("talk board: every core word has a picture and a word type; custom boards v
   assert.ok(boards.core.length>=60);
   for(const w of boards.core){ assert.ok(w.pic,w.word); assert.ok(boards.types[w.type],w.word); }
   assert.equal(new Set(boards.core.map(w=>w.word)).size,boards.core.length);
-  for(const k of ["cafe","store","bus","work","doctor"]) assert.ok(boards.phrases[k].items.length>=5,k);
+  for(const [k,list] of Object.entries(boards.phrases)){ assert.ok(list.items.length===6&&list.title,k); assert.equal(new Set(list.items.map(i=>i.text)).size,6,k); for(const i of list.items) assert.ok(i.text.length<=44&&/[.!?]$/.test(i.text)&&i.pic,i.text); }
+  // Every place in a story, a chapter or the town has words that fit it.
+  const places=new Set(require("../src/town-places.js").places.map(p=>p.setting)); for(const {graph:g} of require("../scripts/scenario-catalog.js").sources()){ if(g.setting) places.add(g.setting); for(const n of Object.values(g.nodes)) if(n.at) places.add(n.at); }
+  assert.deepEqual([...places].filter(place=>!boards.placeFor(place)),[]); assert.equal(boards.placeFor("the moon"),null); assert.equal(boards.placeFor("restaurant"),"cafe");
   assert.deepEqual(boards.clean([{name:"<b>Mine</b>",cells:[{text:"Hi",pic:"👋"},{text:"",pic:"x"},{text:"Bye",pic:"too-long-pic"}]},{name:"",cells:[{text:"x"}]}]),[{name:"bMine/b",cells:[{text:"Hi",pic:"👋"},{text:"Bye",pic:"⭐"}]}]);
   assert.equal(boards.sentence(["i","want","water"]),"I want water.");
   assert.equal(boards.sentence([]),"");

@@ -18,9 +18,10 @@ Started December 22, 2026.
 
 Each has a way that goes harder the second time. Nobody is blamed for a mix-up, and "nothing, thanks" and "not today" have good endings.
 
+**Words for where you are** (246, `src/aac-boards.js`). The talk board had lists for five places and showed the café list for everything else, such as a gym or a bank. It has twelve now, and every place in a story, a chapter or the town has one that fits (a test checks this). In a story, Places shows that list first and the others behind "Another place". Someone's own boards stay as they are.
+
 ## Next
 
-1. **246** words for each kind of story on the talk board, offered and not added by themselves.
-2. **255** undo, clear and edit before sending, checked on every place to write.
-3. **257** a separate word list for the staff side.
-4. **260** the talk board test list: 24 words, privacy, switching, keyboard, touch, contrast and focus.
+1. **255** undo, clear and edit before sending, checked on every place to write.
+2. **257** a separate word list for the staff side.
+3. **260** the talk board test list: 24 words, privacy, switching, keyboard, touch, contrast and focus.

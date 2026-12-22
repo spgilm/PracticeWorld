@@ -133,6 +133,83 @@ const aacBoards = (() => {
         p("I'm nervous.", "😟"),
         p("Please explain again.", "🔁")
       ]
+    },
+    home: {
+      title: "Home",
+      items: [
+        p("Not now, please.", "✋"),
+        p("Can we talk later?", "🕒"),
+        p("I want to do it myself.", "💪"),
+        p("Something is broken.", "🔧"),
+        p("Can you turn it down?", "🔉"),
+        p("Please knock first.", "🚪")
+      ]
+    },
+    desk: {
+      title: "Bank or office",
+      items: [
+        p("I have an appointment.", "📅"),
+        p("Can you help me with this form?", "📝"),
+        p("What does this mean?", "❓"),
+        p("Can I read it at home first?", "🏠"),
+        p("Please talk to me, not to them.", "🙋"),
+        p("Can we go somewhere private?", "🔒")
+      ]
+    },
+    center: {
+      title: "Library or center",
+      items: [
+        p("Can I join?", "🙋"),
+        p("When does it start?", "🕒"),
+        p("I'd like to sign up.", "📝"),
+        p("I just want to watch.", "👀"),
+        p("Can I borrow this?", "📚"),
+        p("Where is a quiet spot?", "🤫")
+      ]
+    },
+    salon: {
+      title: "Hair salon",
+      items: [
+        p("Just a little shorter, please.", "✂️"),
+        p("Please stop for a minute.", "✋"),
+        p("That's too hot.", "🥵"),
+        p("Can I see a mirror?", "🪞"),
+        p("Leave this part long.", "💇"),
+        p("I love it!", "😍")
+      ]
+    },
+    gym: {
+      title: "Gym",
+      items: [
+        p("How does this work?", "❓"),
+        p("Is anyone using this?", "👀"),
+        p("I'm taking a break.", "⏸️"),
+        p("I want to go slower.", "🐢"),
+        p("Where is the locker room?", "🚪"),
+        p("That's enough for today.", "✅")
+      ]
+    },
+    theater: {
+      title: "Theater",
+      items: [
+        p("One ticket, please.", "🎟️"),
+        p("I need a seat with more space.", "💺"),
+        p("Where is my seat?", "🔍"),
+        p("Is it very loud?", "🔊"),
+        p("I need to step out.", "🚪"),
+        p("Popcorn, please.", "🍿")
+      ]
+    },
+    outside: {
+      title: "Outside",
+      items: [
+        p("Do you want to walk?", "🚶"),
+        p("Can I pet your dog?", "🐕"),
+        p("Let's sit down.", "🪑"),
+        p("I need some shade.", "🌳"),
+        p("I need some water.", "💧"),
+        p("I want to go home.", "🏠")
+      ]
     }
   });
   const quick = Object.freeze([
@@ -207,13 +284,20 @@ const aacBoards = (() => {
   ]);
   const near = {
     cafe: ["cafe", "restaurant", "cafeteria"],
-    store: ["store", "checkout", "thrift"],
-    bus: ["bus", "street", "station"],
-    work: ["office", "warehouse", "stock", "kitchen", "carwash"],
-    doctor: ["doctor", "dentist", "pharmacy", "urgentcare", "hospital"]
+    store: ["store", "checkout", "thrift", "thriftstore", "laundromat"],
+    bus: ["bus", "street", "station", "trainstation"],
+    work: ["office", "warehouse", "stock", "kitchen", "carwash", "mailroom", "hotelroom", "kennel", "sortline"],
+    doctor: ["doctor", "dentist", "pharmacy", "urgentcare", "hospital", "clinic", "eyeclinic", "ward"],
+    home: ["home", "hallway"],
+    desk: ["bank", "idoffice", "leasing", "postoffice", "townhall"],
+    center: ["library", "centerhall", "classroom"],
+    salon: ["salon"],
+    gym: ["gym", "bowling"],
+    theater: ["theater"],
+    outside: ["park", "yard", "garden"]
   };
-  /** The place list that fits a scene, such as "cafe" for a restaurant. The café is the first one otherwise. */
-  const placeFor = setting => Object.keys(near).find(k => near[k].includes(setting)) || "cafe";
+  /** The place list that fits a scene, such as "cafe" for a restaurant, or null when no list fits. */
+  const placeFor = setting => Object.keys(near).find(k => near[k].includes(setting)) || null;
   /** What someone chose for their board: the first page, tile size, and whether a word is spoken when tapped. */
   const cleanChoices = raw => ({
     start: pages.some(([id]) => id === raw?.start) ? raw.start : "core",
