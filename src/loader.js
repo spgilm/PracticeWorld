@@ -9,6 +9,7 @@ const practiceLoader=(()=>{
   staffLanguage:["src/staff-lang-rules.js","src/staff-lang-courses-a.js","src/staff-lang-courses-b.js","src/staff-lang-courses-c.js","src/staff-lang-tools.js","src/staff-lang-shifts.js","src/staff-lang-glossary.js","src/staff-lang-ethics.js"],
   qr:["src/qrcode-vendor.js"],
   // Big features. The first load holds only their doors (src/doors.js); the rest arrives when a door opens (item 194).
+  search:["src/search-index.js","src/search-list.js","src/ui-search.js"],
   resume:["src/resume.js","src/job-application.js"],
   stories:["src/job-community.js","src/story-voice.js","src/ui-job-community.js"],
   conversations:["src/convo.js"],

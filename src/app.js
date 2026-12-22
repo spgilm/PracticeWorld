@@ -340,10 +340,15 @@ function organizeHome(panel, {quick,games,edit,exploreChoices,dayButton,staffEnt
   const corner=name=>panel.querySelector('[data-catalog="'+name+'"]');
   if(corner("play-corner")) games.after(corner("play-corner"));
   if(corner("skill-corner")) lifeTools.after(corner("skill-corner"));
-  // This week's event sits beside the Now card on a wide screen, right after Gus.
+  // What was practiced last comes right after the Now card. Until there is something, Gus has that spot.
+  const again=recentRow();
+  if(again){ now.after(again); if(guide) deck.after(guide); }
+  // This week's event sits beside the Now card on a wide screen.
   const event=panel.querySelector(".town-event-banner");
-  if(event) (guide||now).after(event);
-  const groups = new Map([...(guide?[[guide,"home"]]:[]),[now,"home"],[lead,"home"],[lifeTools,"skills"],[staffRow,"staff"],[quick,"places"],[street,"places"],[games,"play"],[deck,"home"],
+  if(event) (again||guide||now).after(event);
+  const finder=button("Find something",()=>openSearch(),"find-open");
+  finder.dataset.secondaryScan="true";
+  const groups = new Map([...(guide?[[guide,"home"]]:[]),...(again?[[again,"home"]]:[]),[now,"home"],[lead,"home"],[lifeTools,"skills"],[staffRow,"staff"],[quick,"places"],[street,"places"],[games,"play"],[deck,"home"],
     [foldAll,"all"]]);
   const categories = {"staff-training":"staff","dsp-academy":"staff",adventures:"play",
     "hands-on":"play",workplace:"skills","life-skills":"skills",conversations:"places","communication-lab":"skills","play-corner":"play","skill-corner":"skills","town-event":"home","player-chip":"home","try-today":"home"};
@@ -369,6 +374,6 @@ function organizeHome(panel, {quick,games,edit,exploreChoices,dayButton,staffEnt
   });
   // Keep the primary play and town controls first in manual spoken scanning.
   for (const item of bar.children) item.dataset.secondaryScan="true";
-  title.after(bar,heading);
+  title.after(bar,finder,heading);
   if(typeof simpleHome!=="undefined") simpleHome.apply(panel);
 }

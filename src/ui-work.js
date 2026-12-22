@@ -2,7 +2,7 @@
  * benefits basics, job coach mode and video modeling on My day steps. */
 
 const workTracks=()=>jobCommunity.tracks;
-function openCareers(){
+function openCareers(id){
   const dialog=dayWorkspace.open("Career explorer");
   dialog.classList.add("lessons","careers");
   const page=el("div"); dialog.append(page);
@@ -26,7 +26,8 @@ function openCareers(){
     page.replaceChildren(h,sceneWithPeople(c.setting,"role-scene",[]),photoPack.figure(c.setting),el("p","A day looks like: "+c.day),el("h4","Skills you use"),skills,el("h4","Try it"),tries,button("Back to all jobs",list));
     h.focus();
   }
-  list();
+  const wanted=careerCards.find(id);
+  if(wanted) card(wanted); else list();
 }
 
 function openResume(){

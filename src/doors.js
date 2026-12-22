@@ -21,7 +21,8 @@ const practiceDoors=(()=>{
     practice:["openMoneyPractice","openMyMeeting","openFeelingsPractice"],
     setup:["openBackup","openShareSetup","openSharedSetup","openSetupWizard"],
     tour:["openTour"],
-    account:["openAccount"]
+    account:["openAccount"],
+    search:["openSearch"]
   });
   /** Loads a group with a small "Opening…" note, and says so if it can't. Resolves to true when it is ready. */
   function load(group){

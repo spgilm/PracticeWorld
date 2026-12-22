@@ -8,7 +8,7 @@ const shortcutKit=(()=>{
     Object.freeze({key:"d",id:"day",label:"Open My day"}),
     Object.freeze({key:"t",id:"talk",label:"Open Talk"}),
     Object.freeze({key:"s",id:"stop",label:"Stop audio",always:true}),
-    Object.freeze({key:"/",id:"search",label:"Go to the search box, when there is one",always:true})
+    Object.freeze({key:"/",id:"search",label:"Find something",always:true})
   ]);
   /** The shortcut for a key press, or null. `state`: {on, typing, dialog}. */
   function match(event,state={}){
@@ -32,7 +32,7 @@ if(typeof window!=="undefined"){
     stop:()=>{ stopSpeech(); announce("Audio stopped."); },
     search:()=>{
       const box=[...(topDialog()||document.querySelector("main")||document).querySelectorAll('input[type="search"],[role="searchbox"]')].find(n=>n.getClientRects().length);
-      if(box) box.focus(); else announce("There is no search box on this screen.");
+      if(box) box.focus(); else if(topDialog()) announce("There is no search box in this window."); else openSearch();
     }
   };
   /** The list of shortcuts, with the switch to turn them off. */

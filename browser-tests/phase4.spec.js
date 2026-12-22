@@ -45,8 +45,7 @@ test("player screens stay English while the Staff academy switches language",asy
   await setup(dialog);
   await dialog.locator("#staff-language").selectOption("ht");
   dialog=page.getByRole("dialog",{name:"Akademi anplwaye"});
-  await expect(dialog.getByRole("button",{name:"Konseye nòt",exact:true})).toBeVisible();
-  await dialog.getByRole("button",{name:"Konseye nòt",exact:true}).click();
+  await tool(dialog,"Konseye nòt");
   await dialog.getByLabel("Nòt pratik mwen").fill("Sam te parese epi li refize leve.");
   await dialog.getByRole("button",{name:"Tcheke nòt mwen",exact:true}).click();
   await expect(dialog.locator(".coach-preview mark")).toHaveText(["parese","refize"]);
