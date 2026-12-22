@@ -3035,3 +3035,17 @@ body:not(.simple-play,.high-contrast-play,.text-first) .downtown-step,body:not(.
 body:not(.simple-play,.high-contrast-play,.text-first) .downtown-step span{visibility:hidden}
 body:not(.simple-play,.high-contrast-play,.text-first) .downtown-step:not([aria-current])::after{content:"";position:absolute;bottom:3px;left:calc(50% - 5px);width:10px;height:5px;border-radius:50%;background:#fff;opacity:.8}
 body:not(.simple-play,.high-contrast-play,.text-first) .downtown-step .character-illustration{width:auto;max-width:none;height:clamp(76px,20vw,190px);max-height:36dvh;filter:drop-shadow(0 0 4px #fff9)}
+/* Everyday activities happen in the real places of the town: the room shows above and between the cards. */
+#screen .skill-room:not(.skill-room-kitchen){grid-template-rows:clamp(70px,17vw,170px) minmax(120px,auto) minmax(130px,auto)}
+#screen .skill-room .skill-room-art{height:100%;max-width:none;max-height:none}
+#screen .skill-room:not(.skill-room-kitchen) button[data-scene-slot]{background:#fff}
+#screen .skill-room:not(.skill-room-kitchen) button[data-scene-slot][aria-pressed=true]{background:#d9ecce}
+#screen .skill-room:not(.skill-room-kitchen) .daily-destination{background:#fffdf6}
+#screen .learner-places{margin:0 0 18px}
+/* My apartment is one room: a wall with a baseboard behind, a wood floor in front. */
+body:not(.high-contrast-play) #screen .furniture-layout{gap:0;overflow:hidden;border-radius:14px;border:1px solid #b9a88e}
+body:not(.high-contrast-play) #screen .furniture-zone{min-height:118px;justify-content:flex-end;margin:0;border:0;border-left:1px dashed #a08f76;border-radius:0;box-shadow:none}
+body:not(.high-contrast-play) #screen .furniture-zone:nth-child(3n+1){border-left:0}
+body:not(.high-contrast-play) #screen .furniture-zone[data-zone^=back]{background:linear-gradient(#efe6d5 0 calc(100% - 13px),#74999a 0);padding-bottom:16px}
+body:not(.high-contrast-play) #screen .furniture-zone[data-zone^=front]{background:repeating-linear-gradient(#d8c2a4 0 26px,#c9b08f 26px 28px)}
+#screen .furniture-zone small{order:-1;margin-bottom:auto;color:#2f3d36;font-size:.82rem}

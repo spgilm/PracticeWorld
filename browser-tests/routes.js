@@ -17,7 +17,7 @@ const INSIDE=[
   ["openTownPlace","pharmacy"],["openTownPlace","restaurant"],["openTownPlace","urgentcare"],
   ["openLearnerChat","cafe"],["openLearnerChat","friend"],["openPersonal","apartment"],["openPersonal","bowling"],["openPersonal","garden"],["openPersonal","pets"],
   ["openPersonal","studio"],["openPersonal","festival"],["openRecreation","transit"],["openRecreation","golf"],["openRecreation","fishing"],["openRecreation","music"],
-  ["openRecreation","wardrobe"],["openRecreation","gallery"],["openRecreation","photo"],["openPersonal","album"],["openCenter",""],["openDaily","laundry"],["openDaily","shopping"],["openDaily","travel"],["startLearnerPlay",""],["openDowntown",""]
+  ["openRecreation","wardrobe"],["openRecreation","gallery"],["openRecreation","photo"],["openPersonal","album"],["openCenter",""],["openMarketPlay","pet"],["openMarketPlay","picnic"],["openDaily","tidy"],["openDaily","routine"],["openDaily","laundry"],["openDaily","shopping"],["openDaily","travel"],["startLearnerPlay",""],["openDowntown",""]
 ];
 /** Route names: "page:places", "tile:memory", "fn:openMyDay", "place:library", "talk", "prefs", "academy". */
 const list=page=>page.evaluate(([extra,inside])=>[

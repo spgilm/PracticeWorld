@@ -19,8 +19,7 @@ function worldMorgan(){
  svg.classList.add("world-morgan");
  return svg;
 }
-function worldWelcome(){const card=el("section",undefined,"world-welcome");card.append(harborArt());const person=el("div",undefined,"world-welcome-person");person.append(worldMorgan());const copy=el("div",undefined,"world-welcome-copy");copy.append(el("h3","Welcome to PracticeWorld"),el("p","What would you like to do?"));card.append(person,copy);return card;}
-/** The top of Home: the town right now, at this hour and in this season, with the player and two neighbors in it. */
+/** The top of Home and of Start playing: the town right now, at this hour and in this season, with the player and two neighbors in it. */
 function townHero(){
   const card=el("section",undefined,"town-hero"), copy=el("div",undefined,"town-hero-copy");
   const scene=sceneWithPeople("street","town-hero-scene",[{name:"Player",doing:"wave"},{name:"Morgan",doing:"cup"},{name:"Priya"}]);
@@ -35,66 +34,6 @@ function worldQuickTile(label,fn,kind,tone,activity){
   icon.classList.add("world-sticker");
   b.replaceChildren(icon,document.createTextNode(label));
   return b;
-}
-
-/** A static dusk skyline. The foreground train, bridge and buildings are
- * decorative. The text and controls remain independent of the scene. */
-function harborArt(){
-  const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");
-  svg.setAttribute("aria-hidden","true");
-  svg.setAttribute("viewBox","0 0 800 300");
-  svg.setAttribute("preserveAspectRatio","xMaxYMax meet");
-  svg.classList.add("harbor");
-  const towers=(data,fill,lit=false)=>data.map(([x,w,h],i)=>{
-    const y=211-h;
-    let windows="";
-    if(lit) for(let col=0;col<Math.floor((w-5)/9);col++){
-      for(let row=0;row<Math.floor((h-7)/12);row++){
-        if((row*7+col*3+i)%9<4)continue;
-        windows+='<rect x="'+(x+5+col*9)+'" y="'+(y+7+row*12)+'" width="5" height="3" fill="'+((i+col+row)%4?"#87c9df":"#ffcf8a")+'"/>';
-      }
-    }
-    return `<path fill="${fill}" d="M${x} 211v-${h}h${w}v${h}z"/><rect x="${x}" y="${y}" width="3" height="${h}" fill="#ffbe9c" opacity=".32"/>${windows}`;
-  }).join("");
-  const cables=Array.from({length:21},(_,i)=>{
-    const x=273+i*13;
-    return '<path d="M'+x+' 220V'+(129+78*(1-((x-403)/130)**2))+'"/>';
-  }).join("");
-  const trainWindows=Array.from({length:12},(_,i)=>'<rect x="'+(541+i*19)+'" y="239" width="14" height="10" rx="2" fill="'+(i%4===0?'#a0c7df':'#fff1bf')+'"/>').join("");
-  svg.innerHTML=`<defs>
-    <linearGradient id="pw-sunset" x2="0" y2="1">
-      <stop stop-color="#233775"/><stop offset=".32" stop-color="#8867a6"/><stop offset=".61" stop-color="#ff9988"/><stop offset=".82" stop-color="#ffd095"/>
-    </linearGradient>
-    <linearGradient id="pw-river" x2=".1" y2="1"><stop stop-color="#495e92"/><stop offset="1" stop-color="#112947"/></linearGradient>
-    <linearGradient id="pw-fade"><stop stop-color="#101f3b"/><stop offset=".43" stop-color="#101f3b" stop-opacity="0"/></linearGradient>
-    <radialGradient id="pw-light"><stop stop-color="#ffdf98"/><stop offset="1" stop-color="#ffac83" stop-opacity="0"/></radialGradient>
-  </defs>
-  <path fill="url(#pw-sunset)" d="M0 0h800v300H0z"/>
-  <circle cx="436" cy="145" r="139" fill="url(#pw-light)"/><circle cx="436" cy="145" r="57" fill="#ffdfab"/>
-  <g fill="#fff4d1">${Array.from({length:47},(_,i)=>'<circle cx="'+(74+i*149%722)+'" cy="'+(i*31%88+5)+'" r="'+(i%5===0?1.35:.65)+'"/>').join("")}</g>
-  <path d="M233 107h133l-46-6h-44zm204-34h151l-62-7h-35zm-70 56h-136l42-5h60zm78 21h126l-45-5h-53z" fill="#ffcab8" opacity=".5"/>
-  <path fill="#996496" d="M0 160L161 103l99 47 70-21 88 38 122-46 58 18 124-70 78 34v120H0z"/>
-  <path fill="#645988" d="M0 138l222 39 63-22 125 37 111-41 59 12 178-46 42 15v88H0z"/>
-  ${towers([[145,45,92],[192,21,107],[214,50,76],[275,37,56],[327,27,39],[358,25,29],[384,19,46],[410,26,32],[442,32,45],[475,25,68],[508,35,94],[554,41,60],[597,39,126],[636,44,86],[688,60,139],[746,54,88]],"#444577")}
-  <path fill="#192f55" d="M545 210V97l13-8V73l6-5V40h3v28l7 5v16l12 8v113zm110 0V49l50-24v185z"/>
-  <path fill="#81d5db" d="M656 51l48-23v3l-48 23zM546 98l13-8h14l12 8v3h-39z"/>
-  <g stroke="#83a0c4" stroke-width="2" opacity=".6"><path d="M555 105v75m10-75v75m10-75v75M665 57v118m10-122v122m10-127v127m10-132v132"/></g>
-  ${towers([[105,36,113],[146,35,88],[182,48,139],[233,24,64],[251,35,49],[305,21,38],[446,29,35],[476,31,53],[510,39,78],[556,31,52],[591,48,105],[640,36,62],[679,34,87],[717,27,119],[750,60,154]],"#172d51",true)}
-  <path fill="url(#pw-river)" d="M0 210h800v90H0z"/>
-  <g stroke-linecap="round">${Array.from({length:62},(_,i)=>'<path stroke="'+(i%3?'#84bacc':'#f7bd9a')+'" opacity=".48" stroke-width="'+(1+i%2)+'" d="M'+(110+i*71%630)+' '+(214+i*13%86)+'h'+(5+i*19%30)+'"/>').join("")}</g>
-  <g stroke="#172b4b" fill="none"><path d="M82 209Q208 213 273 129Q403 285 533 129Q656 235 800 201" stroke-width="4"/>${cables}
-    <path d="M273 121v132m260-132v132" stroke-width="9"/><path d="M0 222h800" stroke-width="8"/>
-    <path stroke="#ffcf91" stroke-width="2" d="M130 218h670"/></g>
-  <path fill="#10243e" d="M369 300l83-30h348v30z"/>
-  <path d="M415 272h385" stroke="#0a1d34" stroke-width="9"/>
-  <path d="M493 262l24-23q6-6 20-6h243q12 0 20 12v18H493z" fill="#cadcde"/>
-  <path fill="#193653" d="M507 251l12-11q2-2 15-2l-8 13zm31-14h235v15H538z"/>
-  ${trainWindows}
-  <path stroke="#00877f" stroke-width="6" d="M499 258h301"/>
-  <path stroke="#142a48" stroke-width="3" d="M613 233v30m74-30v30m76-30v30"/>
-  <path fill="#fff4bb" d="M494 260l-108 9 118-5v-4z" opacity=".75"/>
-  <path fill="url(#pw-fade)" d="M0 0h800v300H0z"/>`;
-  return svg;
 }
 
 /** Matching line icons for the permanent tool row. */
