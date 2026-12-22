@@ -84,7 +84,6 @@ function renderMarketPlay() {
       }[marketRoom]
     )
   );
-  p.append(intro);
   const board = el("div", undefined, "market-object-grid");
   const add = (label, fn, id, art) => {
     const b = button(label, fn, "world-tile tone-" + ["sky", "sun", "mint", "lilac", "rose"][board.children.length % 5]);
@@ -119,16 +118,15 @@ function renderMarketPlay() {
   if (marketRoom === "shop") {
     const status = el("p", "Town wallet: $" + personal.wallet + " · Basket: $" + marketPlay.total(marketGame), "market-wallet");
     status.setAttribute("role", "status");
-    p.append(status, el("p", marketGame.notice, "reply"));
+    const sides = [[intro, status, el("p", marketGame.notice, "reply")]],
+      basket = [objects(marketGame.basket, "Your basket", "remove")];
     if (!marketGame.review) {
-      p.append(el("h3", "Food shelf"));
+      sides.push([el("h3", "Food shelf"), board]);
       for (const [id, name, price, art] of marketPlay.goods)
         add("Add " + name + " · $" + price, () => act("add", id), id, foodArt(art)).disabled = marketGame.basket.length >= 8;
-      p.append(board);
     }
-    p.append(objects(marketGame.basket, "Your basket", "remove"));
     if (marketGame.review) {
-      p.append(
+      basket.push(
         button(
           "Pay $" + marketPlay.total(marketGame),
           () => {
@@ -145,22 +143,25 @@ function renderMarketPlay() {
         ),
         button("Change basket", () => act("back"))
       );
-    } else p.append(button("Review basket", () => act("review"), "primary"));
-    p.append(button("Visit my cupboard", () => visit("pantry")));
+    } else basket.push(button("Review basket", () => act("review"), "primary"));
+    basket.push(button("Visit my cupboard", () => visit("pantry")));
+    p.append(playSpread(...sides, basket));
   } else if (marketRoom === "pantry") {
     p.append(
-      objects(marketGame.pantry, "Your cupboard", "pack"),
-      objects(marketGame.picnic, "Picnic bag", "unpack"),
-      button("Go to the park", () => visit("picnic"), "primary"),
-      button("Back to supermarket", () => visit("shop"))
+      playSpread(
+        [intro, objects(marketGame.pantry, "Your cupboard", "pack")],
+        [
+          objects(marketGame.picnic, "Picnic bag", "unpack"),
+          button("Go to the park", () => visit("picnic"), "primary"),
+          button("Back to supermarket", () => visit("shop"))
+        ]
+      )
     );
   } else if (marketRoom === "picnic") {
     const mat = el("div", undefined, "picnic-mat");
     mat.append(objects(marketGame.picnic, "Picnic bag", "unpack"));
-    p.append(mat);
     const spread = button("Spread out picnic", () => act("serve"), "primary");
     spread.disabled = !marketGame.picnic.length;
-    p.append(spread);
     const collection = el("section", undefined, "market-container");
     collection.append(el("h3", "Picnics you made"));
     if (!marketGame.served.length) collection.append(el("p", "Your picnic creations will appear here."));
@@ -169,11 +170,10 @@ function renderMarketPlay() {
       for (const id of meal) row.append(foodArt(id));
       collection.append(row, el("p", meal.join(", ")));
     }
-    p.append(
-      collection,
-      button("Return to cupboard", () => visit("pantry"))
-    );
+    p.append(playSpread([intro, mat, spread], [collection, button("Return to cupboard", () => visit("pantry"))]));
   } else {
+    const stage = [intro],
+      choices = [board];
     if (marketGame.pet) {
       const scene = el("div", undefined, "pet-play-scene");
       const pet = hobbyStage.petRoom(marketGame.pet, marketGame.petPose);
@@ -192,13 +192,12 @@ function renderMarketPlay() {
         b.dataset.scan = "true";
         scene.append(b);
       }
-      p.append(scene);
+      stage.push(scene);
     }
     for (const id of ["cat", "dog", "rabbit"]) {
       const b = add("Choose " + id, () => act("pet", id), id, recreationArt(id === "cat" ? "pet" : id));
       b.setAttribute("aria-pressed", String(marketGame.pet === id));
     }
-    p.append(board);
     if (marketGame.pet) {
       const toys = el("div", undefined, "grid");
       for (const [id, label, icon] of [
@@ -211,12 +210,13 @@ function renderMarketPlay() {
         b.dataset.scan = "true";
         toys.append(b);
       }
-      p.append(
+      choices.push(
         el("h3", "Choose a toy or care item"),
         toys,
         button("No pet", () => act("pet", null))
       );
     }
+    p.append(playSpread(stage, choices));
   }
   p.append(
     ...manualScanControls(p),

@@ -56,8 +56,8 @@ function openJobTasks(taskId) {
       box.append(end);
       top.focus();
     };
-    page.replaceChildren(
-      h,
+    const { scene, words } = storySpread(page, h);
+    scene.append(
       sceneWithPeople(
         t.scene[0],
         "role-scene",
@@ -66,7 +66,9 @@ function openJobTasks(taskId) {
           return doing ? { name, doing } : name;
         })
       ),
-      el("p", t.about, "task-about"),
+      el("p", t.about, "task-about")
+    );
+    words.append(
       box,
       say,
       button("All jobs", () => list(t.id), "task-back")

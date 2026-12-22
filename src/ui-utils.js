@@ -239,6 +239,20 @@ function storySpread(page, heading) {
   page.replaceChildren(...(heading ? [heading] : []), spread);
   return { scene, words };
 }
+/** A game's picture and what you can do there: side by side on a laptop, one above the other on a phone. A side can be a list of parts. */
+function playSpread(...sides) {
+  const spread = el("div", undefined, "play-spread");
+  for (const side of sides) {
+    if (!Array.isArray(side)) {
+      spread.append(side);
+      continue;
+    }
+    const part = el("div", undefined, "play-side");
+    part.append(...side.filter(Boolean));
+    spread.append(part);
+  }
+  return spread;
+}
 /** Native close usually restores focus synchronously. Its later close event
  * must respect a user who has already focused another control. */
 function restoreDialogFocus(dialog, trigger) {

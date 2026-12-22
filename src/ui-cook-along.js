@@ -110,9 +110,9 @@ function openCookAlong(id) {
     function finish() {
       const end = title(r.title + " is ready!");
       globalThis.practiceEvents?.emit("game-tried", { id: "cook" });
-      page.replaceChildren(
-        end,
-        svg,
+      const { scene, words } = storySpread(page, end);
+      scene.append(svg);
+      words.append(
         el("p", r.level === "stove" ? "The stove is off. Good cooking!" : "Good cooking!"),
         button(
           "Make it for real with picture steps",
@@ -137,17 +137,11 @@ function openCookAlong(id) {
         list(true);
       })
     );
-    page.replaceChildren(
-      h,
-      ...(warn.length
-        ? [el("p", "Allergy reminder: this recipe has " + warn.join(" and ") + ". Check your real plan.", "place-note")]
-        : []),
-      svg,
-      bar,
-      card,
-      say,
-      nav
-    );
+    const { scene, words } = storySpread(page, h);
+    if (warn.length)
+      scene.append(el("p", "Allergy reminder: this recipe has " + warn.join(" and ") + ". Check your real plan.", "place-note"));
+    scene.append(svg, bar);
+    words.append(card, say, nav);
     draw();
     say.textContent = "Step 1 of " + s.plan.steps.length;
     h.focus();

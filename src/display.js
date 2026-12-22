@@ -1,7 +1,7 @@
 "use strict";
 /**
  * Look-and-feel settings and the supporter setup lock, saved in this browser.
- * Themes: standard, calm (softer colors, no movement), dark and high contrast. Plus reduce motion, bigger buttons and
+ * Themes: standard, match my device, calm (softer colors, no movement), dark and high contrast. Plus reduce motion, bigger buttons and
  * the reading options from Play preferences. The dark theme's colors are a file of their own (scripts/dark-theme.js). The setup lock hides schedule editing and other setup controls.
  */
 const practiceDisplay = (() => {
@@ -9,6 +9,7 @@ const practiceDisplay = (() => {
     LOCK = "practiceworld.setup-lock";
   const themes = [
     ["standard", "Standard"],
+    ["device", "Match my device"],
     ["calm", "Calm"],
     ["dark", "Dark"],
     ["contrast", "High contrast"]
@@ -20,8 +21,8 @@ const practiceDisplay = (() => {
   ];
   const reading = ["text-first", "roomy", "wide-controls", "letters-wide", "letters-wider", "lines-wide", "lines-wider"];
   // Someone whose device asks for more contrast starts with the high-contrast theme until they choose one.
-  const wantsContrast = typeof matchMedia === "function" && matchMedia("(prefers-contrast: more)").matches;
-  let state = { theme: wantsContrast ? "contrast" : "standard", on: [] };
+  const asks = query => typeof matchMedia === "function" && matchMedia(query).matches;
+  let state = { theme: asks("(prefers-contrast: more)") ? "contrast" : "standard", on: [] };
   try {
     const saved = JSON.parse(localStorage.getItem(KEY) || "null");
     if (saved && themes.some(([t]) => t === saved.theme) && Array.isArray(saved.on))
@@ -35,9 +36,18 @@ const practiceDisplay = (() => {
   } catch {
     /* unlocked */
   }
+  /** The theme on screen. "Match my device" follows the device's own dark and contrast settings. */
+  const shown = () =>
+    state.theme !== "device"
+      ? state.theme
+      : asks("(prefers-contrast: more)")
+        ? "contrast"
+        : asks("(prefers-color-scheme: dark)")
+          ? "dark"
+          : "standard";
   /** Asks for the dark colors the first time they are needed. While the app starts, the page waits for them, so it never flashes white. */
   function wantDark(html) {
-    if (state.theme !== "dark" || document.getElementById("dark-colors")) return;
+    if (shown() !== "dark" || document.getElementById("dark-colors")) return;
     const link = document.createElement("link"),
       show = () => html.classList.remove("theme-wait");
     link.id = "dark-colors";
@@ -54,7 +64,8 @@ const practiceDisplay = (() => {
     const html = document.documentElement,
       body = document.body;
     wantDark(html);
-    for (const [t] of themes) html.classList.toggle("theme-" + t, state.theme === t && t !== "standard");
+    const theme = shown();
+    for (const [t] of themes) html.classList.toggle("theme-" + t, theme === t && t !== "standard");
     if (body) {
       for (const c of [...toggles.map(([c]) => c), ...reading]) body.classList.toggle(c, state.on.includes(c));
       body.classList.toggle("setup-locked", locked);
@@ -92,6 +103,9 @@ const practiceDisplay = (() => {
   if (typeof document !== "undefined") {
     apply();
     if (!document.body) document.addEventListener("DOMContentLoaded", apply, { once: true });
+    if (typeof matchMedia === "function")
+      for (const query of ["(prefers-color-scheme: dark)", "(prefers-contrast: more)"])
+        matchMedia(query).addEventListener?.("change", apply);
   }
   return {
     themes,

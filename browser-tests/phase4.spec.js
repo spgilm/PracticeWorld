@@ -69,6 +69,23 @@ test("themes and bigger buttons are saved",async({page})=>{
   await expect(page.locator("body")).toHaveClass(/big-buttons/);
 });
 
+test("Match my device follows the device between light and dark, and keeps following",async({page})=>{
+  await page.emulateMedia({colorScheme:"dark"});
+  await page.goto(url);
+  const html=page.locator("html"), box=await prefs(page);
+  // Nothing changes until someone asks for it.
+  await expect(html).not.toHaveClass(/theme-dark/);
+  await box.locator("#practice-theme").selectOption("device");
+  await expect(html).toHaveClass(/theme-dark/);
+  await page.emulateMedia({colorScheme:"light"});
+  await expect(html).not.toHaveClass(/theme-dark/);
+  await page.emulateMedia({colorScheme:"dark"});
+  await expect(html).toHaveClass(/theme-dark/);
+  await page.reload();
+  await expect(html).toHaveClass(/theme-dark/);
+  await expect(page.locator("body")).toHaveCSS("background-color","rgb(9, 16, 25)");
+});
+
 test("supporter setup lock hides schedule changes until held to unlock",async({page})=>{
   await page.goto(url);
   let box=await prefs(page);

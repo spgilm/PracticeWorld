@@ -660,3 +660,13 @@ audio.interview-video{background:none;border:0}
 @media(min-width:1000px){
  body:not(.large,.letters-wider,.text-first) .story-spread :is(.room-picture,.map-picture,.chat-stage){margin-top:0}
 }
+/* Games and hobbies on a wide screen: the picture on one side, what you can do on the other. */
+@media(min-width:1000px){
+ body:not(.large,.letters-wider,.text-first,.high-contrast-play) main:has(.play-spread){max-width:1160px}
+ body:not(.large,.letters-wider,.text-first,.high-contrast-play) .play-spread{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:0 24px;align-items:start;margin-bottom:14px}
+ body:not(.large,.letters-wider,.text-first,.high-contrast-play) #screen .play-spread>:is(.play-board,.interactive-garden),body:not(.large,.letters-wider,.text-first,.high-contrast-play) .play-side>:first-child{margin-top:0}
+ /* A third part goes under the picture, beside a long list. */
+ .play-spread:has(>:nth-child(3)){grid-template-rows:auto 1fr}
+ .play-spread:has(>:nth-child(3))>:nth-child(2){grid-area:1/2/span 2}
+}
+.play-side>button{margin:4px}

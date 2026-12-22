@@ -110,7 +110,6 @@ function renderPersonal() {
     for (const id of personalWorld.outfits) add(id + " outfit", () => act("outfit", id), personal.outfit === id);
     for (const id of personalWorld.themes) add(id + " room theme", () => act("theme", id), personal.theme === id);
   } else if (personalRoom === "garden") {
-    p.append(gameStage("garden", ["Walt", "Player"]));
     scene.classList.add("interactive-garden");
     const pots = el("div", undefined, "garden-pot-grid");
     for (const id of personalWorld.crops) {
@@ -261,7 +260,10 @@ function renderPersonal() {
     );
   if (personalWorld.memoryPlaces.includes(personalRoom))
     add("Save a memory", () => act("memory", personalRoom), personal.memories.includes(personalRoom));
-  p.append(scene, board);
+  // On a laptop the picture sits beside what you can do. The garden puts Walt beside the pots; the album is a plain list.
+  if (personalRoom === "garden") p.append(playSpread(gameStage("garden", ["Walt", "Player"]), scene), board);
+  else if (personalRoom === "album") p.append(scene, board);
+  else p.append(playSpread(scene, board));
   if (!guidedReturn) {
     const mission = el("section");
     const plans = el("div", undefined, "actions");

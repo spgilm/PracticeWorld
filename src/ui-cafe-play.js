@@ -88,7 +88,6 @@ function renderCafePlay() {
     gameStage("cafe", ["Morgan", "Player"]),
     el("p", "Morgan: Make any snack you like! Tap ingredients to stack them on your plate. You can try different combinations.")
   );
-  p.append(welcome);
   const scene = el("div", undefined, "cafe-counter"),
     plate = el("div", undefined, "cafe-plate");
   plate.setAttribute("aria-label", "Your snack");
@@ -104,14 +103,12 @@ function renderCafePlay() {
   if (cafeGame.drink) drink.append(foodArt(cafeGame.drink), el("p", cafeGame.drink));
   else drink.append(el("p", "No drink"));
   scene.append(plate, drink);
-  p.append(scene);
   const summary = el(
     "p",
     cafeGame.layers.length ? "On your plate: " + cafeGame.layers.join(", ") : "Choose something to put on your plate.",
     "cafe-summary"
   );
   summary.setAttribute("role", "status");
-  p.append(summary);
   const board = el("div", undefined, "cafe-ingredient-grid");
   const add = (id, label, fn) => {
     const b = button(label, fn, "world-tile cafe-ingredient tone-" + ["sun", "mint", "sky", "rose", "lilac"][board.children.length % 5]);
@@ -121,9 +118,7 @@ function renderCafePlay() {
     board.append(b);
     return b;
   };
-  p.append(el("h3", "Choose ingredients"));
   for (const [id, label] of cafePlay.ingredients) add(id, "Add " + label, () => act("add", { id })).disabled = cafeGame.layers.length >= 8;
-  p.append(board, el("h3", "Choose a drink"));
   const drinks = el("div", undefined, "grid cafe-drinks");
   for (const [id, label] of cafePlay.drinks) {
     const b = button(label, () => act("drink", { id }), "world-tile tone-sky");
@@ -136,7 +131,6 @@ function renderCafePlay() {
   const none = button("No drink", () => act("drink", { id: null }));
   none.dataset.scan = "true";
   drinks.append(none);
-  p.append(drinks);
   const actions = el("div", undefined, "world-support");
   const undo = button("Remove last ingredient", () => act("undo"));
   undo.disabled = !cafeGame.layers.length;
@@ -144,8 +138,10 @@ function renderCafePlay() {
   serve.disabled = !cafeGame.layers.length && !cafeGame.drink;
   actions.append(undo, serve);
   p.append(
-    actions,
-    button("Clear plate", () => act("clear"))
+    playSpread(
+      [welcome, scene, summary],
+      [el("h3", "Choose ingredients"), board, el("h3", "Choose a drink"), drinks, actions, button("Clear plate", () => act("clear"))]
+    )
   );
   const collection = el("section", undefined, "cafe-servings");
   collection.append(el("h3", "Snacks you made"));

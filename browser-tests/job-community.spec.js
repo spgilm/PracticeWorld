@@ -119,10 +119,26 @@ test("on a laptop a story shows its picture beside the words, and every choice w
   expect(await sides()).toEqual({beside:false,under:true});
 });
 
-test("places, talks, rooms, the street and the map also put the picture beside the words on a laptop",async({page})=>{
+test("on a laptop a game's picture and its buttons fit side by side; a phone stacks them",async({page})=>{
   await page.setViewportSize({width:1280,height:800});
   await page.goto(url);
-  for(const [open,what] of [["openTownPlace","pharmacy"],["openConversation","cv-lunch"],["openApartment","kitchen"],["openStreet","thrift"],["openTownMap",undefined]]){
+  const beside=()=>page.locator(".play-spread").evaluate(s=>{ const [a,b]=[...s.children].map(c=>c.getBoundingClientRect()); return b.left>=a.right&&Math.abs(b.top-a.top)<2; });
+  for(const [open,what,words] of [["openPersonal","bowling",["Roll left","Reset lane"]],["openRecreation","golf",["Short putt","Reset course"]],["openPersonal","garden",["Plant basil"]],["openMarketPlay","shop",["Add Bread · $2"]],["openCafePlay",undefined,["Add Bread"]]]){
+    await page.evaluate(([f,id])=>window[f](id),[open,what]);
+    await expect(page.locator(".play-spread svg").first()).toBeVisible();
+    expect(await beside(),open+" "+what).toBe(true);
+    await page.evaluate(()=>scrollTo(0,0));
+    for(const name of words) await expect(page.locator(".play-spread").getByRole("button",{name,exact:true}).first(),name).toBeInViewport();
+  }
+  await page.setViewportSize({width:390,height:844});
+  expect(await beside()).toBe(false);
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBeLessThanOrEqual(0);
+});
+
+test("places, talks, rooms, the street, the map, job tasks and cooking also put the picture beside the words on a laptop",async({page})=>{
+  await page.setViewportSize({width:1280,height:800});
+  await page.goto(url);
+  for(const [open,what] of [["openTownPlace","pharmacy"],["openConversation","cv-lunch"],["openApartment","kitchen"],["openStreet","thrift"],["openTownMap",undefined],["openJobTasks","bag"],["openCookAlong","pancakes"]]){
     await page.evaluate(([f,id])=>window[f](id),[open,what]);
     const dialog=page.getByRole("dialog").last();
     await expect(dialog.locator(".story-scene svg").first()).toBeVisible();

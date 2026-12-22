@@ -50,7 +50,7 @@ const townPlaces = (() => {
       "urgentcare",
       ["Nia", "Priya"],
       "help",
-      "Practice only. For a real emergency, call 911.",
+      "Bring your ID, your insurance card and a list of your medicines.",
       null,
       "Practice only. For a real emergency, call 911. This is not medical advice."
     ),

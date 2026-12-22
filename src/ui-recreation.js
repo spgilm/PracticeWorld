@@ -259,8 +259,7 @@ function renderRecreation() {
     if (!rec.art.length) scene.append(el("p", "Save a painting from the creative studio to display it here."));
   }
   p.append(
-    scene,
-    board,
+    playSpread(scene, board),
     ...manualScanControls(board),
     button("Take a break", () => {
       recPaused = true;

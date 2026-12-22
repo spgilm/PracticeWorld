@@ -14,7 +14,9 @@ This checkpoint covers the transfer from Claude through the Phase 8 Codex passes
 - **Play preferences has named groups.** `places` in `src/settings-registry.js` says which group a setting goes under. Add a new setting's id there. The list at the top is made from the headings.
 - **Try as a guest** stays hidden until the server says guests are allowed, so it no longer shows for a second and disappears.
 - **VoiceOver works (192)** on `macos-15-intel`. The Apple silicon runners gave up after 15 minutes in line.
-- **Stories have two sides on a laptop.** `storySpread(page, heading)` in `src/ui-utils.js` returns a side for the picture and one for the words. Stories, situations, shifts, staff talks, workdays, conversations, places in town, My apartment, the street and the town map use it. Use it for any screen with a picture and something to do. Phones stack the two.
+- **Stories have two sides on a laptop.** `storySpread(page, heading)` in `src/ui-utils.js` returns a side for the picture and one for the words. Stories, situations, shifts, staff talks, workdays, conversations, places in town, My apartment, the street, the town map, job tasks and cooking use it. Use it for any screen with a picture and something to do. Phones stack the two.
+- **Games in the page do the same** with `playSpread(...sides)`: hobbies, the café, the market and the personal rooms. The page gets wider while one is open. High contrast play keeps one column.
+- **"Match my device" is a theme choice.** It follows the device's dark and contrast settings while the app is open. Nobody gets it without picking it.
 - **More screens in the sweep.** `DEEP` in `browser-tests/routes.js` opens screens that have no door of their own, by pressing buttons in order.
 - **A slow package server can't hang a job.** Workflows install browsers through `scripts/install-browsers.sh`. It gives up after three minutes, tries again, and then installs the browser alone. On December 22 one slow download cost a job its whole 40 minutes.
 - **The About page shows its twelve features as picture cards** instead of a list of links.
