@@ -8,6 +8,22 @@ const storyChapters = (() => {
   const n = (text, choices, extra = {}) => ({ text, choices, ...extra });
   const end = text => ({ text, end: true });
   const c = (label, next, feedback, sets) => (sets ? { label, next, feedback, sets } : { label, next, feedback });
+  const node = typeof module === "object" && module.exports;
+  const paths = node ? require("./story-paths.js") : storyPaths,
+    branches = node ? require("./story-paths-chapters.js") : storyPathsChapters;
+  /** Adds the branches in story-paths-chapters.js, and lists what each chapter reads from an earlier one (`carries`). */
+  function withPaths(chapters) {
+    const mine = Object.fromEntries(Object.entries(branches).filter(([id]) => chapters.some(ch => ch.id === id)));
+    for (const ch of paths.apply(chapters, mine)) {
+      const steps = Object.values(ch.nodes),
+        choices = steps.flatMap(step => step.choices || []),
+        own = choices.flatMap(choice => [choice, ...(choice.or || [])]).flatMap(r => Object.keys(r.sets || {})),
+        reads = [...steps.flatMap(step => (step.when || []).map(w => w.has)), ...choices.flatMap(choice => [choice.needs, choice.unless])];
+      const carries = [...new Set(reads.filter(fact => fact && !own.includes(fact)))];
+      if (carries.length) ch.carries = carries;
+    }
+    return chapters;
+  }
   const arcs = Object.freeze(
     [
       {
@@ -330,7 +346,7 @@ const storyChapters = (() => {
     ].map(arc =>
       Object.freeze({
         ...arc,
-        chapters: arc.chapters.map(ch => Object.freeze({ setting: arc.setting, cast: arc.cast, ...ch, group: "chapters" }))
+        chapters: withPaths(arc.chapters).map(ch => Object.freeze({ setting: arc.setting, cast: arc.cast, ...ch, group: "chapters" }))
       })
     )
   );

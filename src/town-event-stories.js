@@ -11,7 +11,18 @@ const townEventStories = (() => {
   /** Another way the same choice can go. */
   const or = (next, feedback, more) => ({ next, feedback, ...more });
   const has = (fact, text) => ({ has: fact, text });
-  const story = (id, title, setting, cast, nodes) => ({ id, title, group: "town", setting, cast, card: "", start: "start", nodes });
+  /** `hour` is for a story whose words don't say that it is morning or night (acting.js). */
+  const story = (id, title, setting, cast, nodes, hour) => ({
+    id,
+    title,
+    group: "town",
+    setting,
+    cast,
+    card: "",
+    start: "start",
+    nodes,
+    ...(hour ? { hour } : {})
+  });
   return Object.freeze({
     market: [
       story("ev-market-pay", "Paying at a stall", "park", ["Mei"], {
@@ -131,46 +142,53 @@ const townEventStories = (() => {
         changed: end("You watched the rest with Nia. You can say yes and then change your mind."),
         left: end("Nia finds you. “That was brave,” she says. You can try again, or not. It’s up to you.")
       }),
-      story("ev-talent-cheer", "Cheering for a friend", "street", ["Andre"], {
-        start: n("Andre is about to juggle for the crowd. He looks nervous.", [
-          c("Say “You’ve got this!”", "show", "Andre takes a deep breath and smiles.", {
-            or: [or("quiet", "Andre shakes his head. “Please don’t talk to me right now.”")]
-          }),
-          c("Ask “What would help?”", "show", "“Just stand where I can see you,” says Andre.", { sets: "asked" }),
-          c("Give him a thumbs-up", "show", "Andre gives you a thumbs-up back.")
-        ]),
-        quiet: n("He isn’t mad at you. He needs quiet.", [
-          c("Nod and give him space", "show", "Andre closes his eyes. He looks calmer.", { sets: "asked" }),
-          c("Say “I was only trying to help!”", "show", "Andre looks at the ground. Now he has two things to worry about.", {
-            mood: { Andre: "sad" }
-          })
-        ]),
-        show: n(
-          "In the middle of his act, Andre drops a ball. A few people laugh.",
-          [
-            c("Clap and cheer", "after", "Andre hears you. He picks up the ball and starts again."),
-            c("Stay quiet and watch", "after", "Andre picks up the ball and starts again."),
-            c("Laugh, too", "hurt", "Andre sees you laughing.", { mood: { Andre: "sad" } })
-          ],
-          {
-            when: [has("asked", "Andre drops a ball. A few people laugh. He looks for you in the crowd.")]
-          }
-        ),
-        hurt: n("After the show, Andre walks past you.", [
-          c("Say “I’m sorry I laughed”", "mended", "Andre stops. “It hurt when you did that. Thanks for saying it.”"),
-          c("Say “It was only a joke”", "apart", "“It wasn’t funny to me,” says Andre. He goes home."),
-          c("Send a sorry message tonight", "mended", "He answers in the morning: “Okay. Thank you.”")
-        ]),
-        after: n("After the show, Andre asks, “How was it? Tell me the truth.”", [
-          c("Say “You dropped one, and you kept going”", "true", "Andre laughs. “I did keep going!”"),
-          c("Say “It was perfect!”", "perfect", "Andre says, “I dropped a ball. You saw it.”"),
-          c("Ask how he feels about it", "true", "“Better than I thought,” says Andre.")
-        ]),
-        true: end("You were honest and kind at the same time. Andre asks you to come to the next one."),
-        perfect: end("Andre knows you meant well. Next time you can say one true thing you liked."),
-        mended: end("Saying sorry didn’t undo it, but it helped. You and Andre are okay."),
-        apart: end("Andre doesn’t call for a few days. You can still say sorry. It’s not too late.", { time: "Later that week" })
-      })
+      story(
+        "ev-talent-cheer",
+        "Cheering for a friend",
+        "street",
+        ["Andre"],
+        {
+          start: n("Andre is about to juggle for the crowd. He looks nervous.", [
+            c("Say “You’ve got this!”", "show", "Andre takes a deep breath and smiles.", {
+              or: [or("quiet", "Andre shakes his head. “Please don’t talk to me right now.”")]
+            }),
+            c("Ask “What would help?”", "show", "“Just stand where I can see you,” says Andre.", { sets: "asked" }),
+            c("Give him a thumbs-up", "show", "Andre gives you a thumbs-up back.")
+          ]),
+          quiet: n("He isn’t mad at you. He needs quiet.", [
+            c("Nod and give him space", "show", "Andre closes his eyes. He looks calmer.", { sets: "asked" }),
+            c("Say “I was only trying to help!”", "show", "Andre looks at the ground. Now he has two things to worry about.", {
+              mood: { Andre: "sad" }
+            })
+          ]),
+          show: n(
+            "In the middle of his act, Andre drops a ball. A few people laugh.",
+            [
+              c("Clap and cheer", "after", "Andre hears you. He picks up the ball and starts again."),
+              c("Stay quiet and watch", "after", "Andre picks up the ball and starts again."),
+              c("Laugh, too", "hurt", "Andre sees you laughing.", { mood: { Andre: "sad" } })
+            ],
+            {
+              when: [has("asked", "Andre drops a ball. A few people laugh. He looks for you in the crowd.")]
+            }
+          ),
+          hurt: n("After the show, Andre walks past you.", [
+            c("Say “I’m sorry I laughed”", "mended", "Andre stops. “It hurt when you did that. Thanks for saying it.”"),
+            c("Say “It was only a joke”", "apart", "“It wasn’t funny to me,” says Andre. He goes home."),
+            c("Send a sorry message tonight", "mended", "He answers in the morning: “Okay. Thank you.”")
+          ]),
+          after: n("After the show, Andre asks, “How was it? Tell me the truth.”", [
+            c("Say “You dropped one, and you kept going”", "true", "Andre laughs. “I did keep going!”"),
+            c("Say “It was perfect!”", "perfect", "Andre says, “I dropped a ball. You saw it.”"),
+            c("Ask how he feels about it", "true", "“Better than I thought,” says Andre.")
+          ]),
+          true: end("You were honest and kind at the same time. Andre asks you to come to the next one."),
+          perfect: end("Andre knows you meant well. Next time you can say one true thing you liked."),
+          mended: end("Saying sorry didn’t undo it, but it helped. You and Andre are okay."),
+          apart: end("Andre doesn’t call for a few days. You can still say sorry. It’s not too late.", { time: "Later that week" })
+        },
+        "evening"
+      )
     ],
     bowling: [
       story("ev-bowling-shoes", "Renting shoes", "bowling", ["Ray"], {
@@ -479,48 +497,55 @@ const townEventStories = (() => {
       })
     ],
     snow: [
-      story("ev-snow-bus", "The bus is late", "street", ["Kwame"], {
-        start: n("The bus app says the bus is 25 minutes late because of snow. You start work at 9.", [
-          c("Text my supervisor that I’ll be late", "sent", "Pat replies, “Thanks for letting me know. Be safe.”", {
-            sets: "told",
-            or: [or("noreply", "Ten minutes go by. Pat doesn’t answer.")]
+      story(
+        "ev-snow-bus",
+        "The bus is late",
+        "street",
+        ["Kwame"],
+        {
+          start: n("The bus app says the bus is 25 minutes late because of snow. You start work at 9.", [
+            c("Text my supervisor that I’ll be late", "sent", "Pat replies, “Thanks for letting me know. Be safe.”", {
+              sets: "told",
+              or: [or("noreply", "Ten minutes go by. Pat doesn’t answer.")]
+            }),
+            c("Walk instead", "ice", "The sidewalk is icy. Your feet slide."),
+            c("Just wait and see", "sent", "You stamp your feet to keep warm.")
+          ]),
+          noreply: n("You don’t know if Pat saw your message.", [
+            c("Call the store", "sent", "Alex answers. “I’ll tell Pat right now.”", { sets: "told" }),
+            c("Send it again", "sent", "This time Pat writes back: “Got it!”", { sets: "told" }),
+            c("Hope for the best", "sent", "You put your phone away.")
+          ]),
+          ice: n("You nearly fall. It’s still a mile to work.", [
+            c("Go back to the bus stop", "sent", "You walk back slowly. Kwame waves you over."),
+            c("Walk slowly on the snowy grass", "worklate", "It’s less slippery there. It takes a long time."),
+            c("Call my support person", "ride", "“Stay there,” she says. “I can pick you up.”")
+          ]),
+          sent: n("The bus comes, but it’s full. The driver says, “Next one is in 15 minutes.”", [
+            c("Wait inside the café", "worklate", "You wait where it’s warm and watch for the bus."),
+            c("Ask Kwame to share a ride", "ride", "Kwame has a ride coming. “Sure, hop in.”"),
+            c("Go home", "gohome", "You turn around. Work won’t know where you are.")
+          ]),
+          ride: end("You get to work, warm and safe. You say thank you and offer to pay for gas.", {
+            time: "Half an hour later",
+            at: "store",
+            with: ["Pat"]
           }),
-          c("Walk instead", "ice", "The sidewalk is icy. Your feet slide."),
-          c("Just wait and see", "sent", "You stamp your feet to keep warm.")
-        ]),
-        noreply: n("You don’t know if Pat saw your message.", [
-          c("Call the store", "sent", "Alex answers. “I’ll tell Pat right now.”", { sets: "told" }),
-          c("Send it again", "sent", "This time Pat writes back: “Got it!”", { sets: "told" }),
-          c("Hope for the best", "sent", "You put your phone away.")
-        ]),
-        ice: n("You nearly fall. It’s still a mile to work.", [
-          c("Go back to the bus stop", "sent", "You walk back slowly. Kwame waves you over."),
-          c("Walk slowly on the snowy grass", "worklate", "It’s less slippery there. It takes a long time."),
-          c("Call my support person", "ride", "“Stay there,” she says. “I can pick you up.”")
-        ]),
-        sent: n("The bus comes, but it’s full. The driver says, “Next one is in 15 minutes.”", [
-          c("Wait inside the café", "worklate", "You wait where it’s warm and watch for the bus."),
-          c("Ask Kwame to share a ride", "ride", "Kwame has a ride coming. “Sure, hop in.”"),
-          c("Go home", "gohome", "You turn around. Work won’t know where you are.")
-        ]),
-        ride: end("You get to work, warm and safe. You say thank you and offer to pay for gas.", {
-          time: "Half an hour later",
-          at: "store",
-          with: ["Pat"]
-        }),
-        worklate: end("You get in 50 minutes late. Pat asks, “What happened? I was worried.” You explain about the snow.", {
-          time: "Almost an hour later",
-          at: "store",
-          with: ["Pat"],
-          when: [has("told", "You get in 50 minutes late. Pat says, “Thanks for telling me. Get warm first.”")]
-        }),
-        gohome: end("Pat calls. “Where are you?” Snow is a good reason to stay home, but you have to tell work.", {
-          time: "At 10 o’clock",
-          at: "home",
-          with: ["Player"],
-          when: [has("told", "You call Pat and say you can’t get there. “I understand,” says Pat. “See you tomorrow.”")]
-        })
-      }),
+          worklate: end("You get in 50 minutes late. Pat asks, “What happened? I was worried.” You explain about the snow.", {
+            time: "Almost an hour later",
+            at: "store",
+            with: ["Pat"],
+            when: [has("told", "You get in 50 minutes late. Pat says, “Thanks for telling me. Get warm first.”")]
+          }),
+          gohome: end("Pat calls. “Where are you?” Snow is a good reason to stay home, but you have to tell work.", {
+            time: "At 10 o’clock",
+            at: "home",
+            with: ["Player"],
+            when: [has("told", "You call Pat and say you can’t get there. “I understand,” says Pat. “See you tomorrow.”")]
+          })
+        },
+        "morning"
+      ),
       story("ev-snow-shovel", "Shoveling the steps", "street", ["Lena"], {
         start: n("Your neighbor Lena is shoveling snow off the steps.", [
           c("Offer to help", "dig", "“Thanks! Grab the other shovel,” Lena says.", {
@@ -754,64 +779,78 @@ const townEventStories = (() => {
       })
     ],
     movie: [
-      story("ev-movie-spot", "Finding a spot", "park", ["Amina"], {
-        start: n("People are sitting on blankets. You want to see the screen.", [
-          c("Ask Amina “Is this spot free?”", "sit", "“It’s yours!” says Amina.", {
-            or: [or("saved", "“Sorry, I’m saving it for my sister,” says Amina.")]
+      story(
+        "ev-movie-spot",
+        "Finding a spot",
+        "park",
+        ["Amina"],
+        {
+          start: n("People are sitting on blankets. You want to see the screen.", [
+            c("Ask Amina “Is this spot free?”", "sit", "“It’s yours!” says Amina.", {
+              or: [or("saved", "“Sorry, I’m saving it for my sister,” says Amina.")]
+            }),
+            c("Pick a place at the side", "side", "It’s quieter here, and easy to leave."),
+            c("Sit down next to her without asking", "saved", "Amina looks up. “Um, my sister is sitting there.”")
+          ]),
+          saved: n("That spot is taken.", [
+            c("Say “No problem” and look for another", "side", "You find a place near a tree."),
+            c("Ask if she knows another good spot", "sit", "“You can squeeze in on this side!” says Amina. She moves over."),
+            c("Say “You can’t save spots!”", "side", "Amina looks away. You find another place, and it feels a bit awkward.")
+          ]),
+          sit: n("The movie starts. A tall man sits down right in front of you.", [
+            c("Ask “Could you move over a little?”", "see", "“Oh, sorry!” he says. He slides over.", {
+              or: [or("wontmove", "“There’s no room,” he says.")]
+            }),
+            c("Move my blanket", "see", "You move two steps. Now you can see everything."),
+            c("Try to look around him", "neck", "You lean left. You lean right.")
+          ]),
+          wontmove: n("He won’t move, and you can’t see.", [
+            c("Ask Amina to trade places", "see", "“Sure, I’m taller than you,” she says."),
+            c("Go to the side", "side", "It’s easy to see from there."),
+            c("Say it again, louder", "see", "People say “Shh!” Amina tells you there is room next to her.")
+          ]),
+          side: end("Nobody is in your way, and you can stretch your legs. A side spot is a good spot."),
+          see: end("You can see the whole screen. Amina shares her popcorn with you."),
+          neck: end("The movie was good, and your neck hurts. It’s okay to ask, or to move.", { time: "Two hours later" })
+        },
+        "night"
+      ),
+      story(
+        "ev-movie-loud",
+        "It’s too loud",
+        "park",
+        ["Lee"],
+        {
+          start: n("The movie is louder than you thought. You came with Lee.", [
+            c("Put on my headphones", "better", "The sound is softer now.", {
+              or: [or("still", "It’s a bit softer, but it still hurts your ears.")]
+            }),
+            c("Tell Lee “It’s too loud for me”", "still", "“Thanks for telling me,” Lee whispers. “What do you want to do?”"),
+            c("Try not to think about it", "toomuch", "Your body gets tight. You can’t follow the movie.")
+          ]),
+          still: n("Lee really likes the movie.", [
+            c("Move farther back together", "better", "Lee moves back with you. You can still see."),
+            c("Go to the edge, and meet Lee at the end", "apart", "You pick a bench. “I’ll come and find you there,” says Lee."),
+            c("Ask to go home", "ask", "Lee looks at the screen, then at you.")
+          ]),
+          ask: n("Lee drove you here.", [
+            c("Offer to wait on a bench until the end", "apart", "“Are you sure? Thank you,” says Lee."),
+            c("Say “I really need to go now”", "gohome", "Lee gets the keys. “Okay. Your ears matter more.”"),
+            c("Call my own ride", "gohome", "Your support person can come. Lee stays for the end.")
+          ]),
+          toomuch: n("Everything is too much now. You want to cry or yell.", [
+            c("Walk away to a quiet place", "apart", "You find a tree far from the speakers. You breathe."),
+            c("Squeeze Lee’s arm", "gohome", "Lee sees your face. “Come on, let’s go,” says Lee."),
+            c("Yell “Turn it down!”", "gohome", "People look at you. Lee walks you to the car. “It’s okay,” says Lee.")
+          ]),
+          better: end("You watch the whole movie. Headphones and space made it work."),
+          apart: end("Lee finds you after the movie and tells you how it ended. You both had a good night.", {
+            time: "After the movie"
           }),
-          c("Pick a place at the side", "side", "It’s quieter here, and easy to leave."),
-          c("Sit down next to her without asking", "saved", "Amina looks up. “Um, my sister is sitting there.”")
-        ]),
-        saved: n("That spot is taken.", [
-          c("Say “No problem” and look for another", "side", "You find a place near a tree."),
-          c("Ask if she knows another good spot", "sit", "“You can squeeze in on this side!” says Amina. She moves over."),
-          c("Say “You can’t save spots!”", "side", "Amina looks away. You find another place, and it feels a bit awkward.")
-        ]),
-        sit: n("The movie starts. A tall man sits down right in front of you.", [
-          c("Ask “Could you move over a little?”", "see", "“Oh, sorry!” he says. He slides over.", {
-            or: [or("wontmove", "“There’s no room,” he says.")]
-          }),
-          c("Move my blanket", "see", "You move two steps. Now you can see everything."),
-          c("Try to look around him", "neck", "You lean left. You lean right.")
-        ]),
-        wontmove: n("He won’t move, and you can’t see.", [
-          c("Ask Amina to trade places", "see", "“Sure, I’m taller than you,” she says."),
-          c("Go to the side", "side", "It’s easy to see from there."),
-          c("Say it again, louder", "see", "People say “Shh!” Amina tells you there is room next to her.")
-        ]),
-        side: end("Nobody is in your way, and you can stretch your legs. A side spot is a good spot."),
-        see: end("You can see the whole screen. Amina shares her popcorn with you."),
-        neck: end("The movie was good, and your neck hurts. It’s okay to ask, or to move.", { time: "Two hours later" })
-      }),
-      story("ev-movie-loud", "It’s too loud", "park", ["Lee"], {
-        start: n("The movie is louder than you thought. You came with Lee.", [
-          c("Put on my headphones", "better", "The sound is softer now.", {
-            or: [or("still", "It’s a bit softer, but it still hurts your ears.")]
-          }),
-          c("Tell Lee “It’s too loud for me”", "still", "“Thanks for telling me,” Lee whispers. “What do you want to do?”"),
-          c("Try not to think about it", "toomuch", "Your body gets tight. You can’t follow the movie.")
-        ]),
-        still: n("Lee really likes the movie.", [
-          c("Move farther back together", "better", "Lee moves back with you. You can still see."),
-          c("Go to the edge, and meet Lee at the end", "apart", "You pick a bench. “I’ll come and find you there,” says Lee."),
-          c("Ask to go home", "ask", "Lee looks at the screen, then at you.")
-        ]),
-        ask: n("Lee drove you here.", [
-          c("Offer to wait on a bench until the end", "apart", "“Are you sure? Thank you,” says Lee."),
-          c("Say “I really need to go now”", "gohome", "Lee gets the keys. “Okay. Your ears matter more.”"),
-          c("Call my own ride", "gohome", "Your support person can come. Lee stays for the end.")
-        ]),
-        toomuch: n("Everything is too much now. You want to cry or yell.", [
-          c("Walk away to a quiet place", "apart", "You find a tree far from the speakers. You breathe."),
-          c("Squeeze Lee’s arm", "gohome", "Lee sees your face. “Come on, let’s go,” says Lee."),
-          c("Yell “Turn it down!”", "gohome", "People look at you. Lee walks you to the car. “It’s okay,” says Lee.")
-        ]),
-        better: end("You watch the whole movie. Headphones and space made it work."),
-        apart: end("Lee finds you after the movie and tells you how it ended. You both had a good night.", {
-          time: "After the movie"
-        }),
-        gohome: end("It’s quiet in the car. You and Lee pick a movie to watch at home next time.", { time: "On the way home" })
-      })
+          gohome: end("It’s quiet in the car. You and Lee pick a movie to watch at home next time.", { time: "On the way home" })
+        },
+        "night"
+      )
     ],
     chili: [
       story("ev-chili-taste", "Is it spicy?", "centerhall", ["Harjit"], {
@@ -1172,45 +1211,52 @@ const townEventStories = (() => {
           with: ["Ray"]
         })
       }),
-      story("ev-block-dance", "Do you want to dance?", "street", ["Amina"], {
-        start: n("The music starts. Amina asks, “Do you want to dance?”", [
-          c("Say “Yes!”", "dance", "You both dance to the first song."),
-          c("Say “No, thanks. I’ll watch”", "watch", "“Okay!” says Amina. She waves at you while she dances.", {
-            or: [or("pull", "“Oh, come on!” says Amina. She takes your hand.")]
-          }),
-          c("Say “I don’t know how”", "dance", "“Nobody here does!” says Amina. You both laugh and start.")
-        ]),
-        pull: n("You said no, and she’s pulling your hand.", [
-          c("Pull back and say “I said no”", "sorry", "Amina lets go. “You’re right. I’m sorry.”"),
-          c("Dance anyway", "forced", "You dance, but you don’t like it."),
-          c("Say “Maybe later” and sit down", "watch", "“Okay, later!” says Amina.")
-        ]),
-        forced: n("The song isn’t even half done.", [
-          c("Stop and say “I’m going to sit down now”", "sorry", "“Oh. You didn’t want to dance, did you? Sorry,” says Amina."),
-          c("Wait for the song to end", "tired", "Three long minutes. Then you sit down.")
-        ]),
-        dance: n("The next song is slow. Amina asks, “One more?”", [
-          c("Say yes, and ask where to put my hands", "slow", "“On my shoulders is good,” says Amina."),
-          c("Say “I need a break”", "watch", "You sit down and drink some lemonade."),
-          c("Ask someone else to dance", "ask", "You see Lee by the wall. “Do you want to dance?” you ask.", {
-            or: [or("lee", "You see Lee by the wall. “Do you want to dance?” you ask. “Yes!” says Lee.")]
-          })
-        ]),
-        ask: n(
-          "Lee says, “No, thank you.”",
-          [
-            c("Say “Okay” and smile", "watch", "“You dance well,” says Lee. You sit down together."),
-            c("Ask “Why not?”", "why", "Lee looks at the floor. “I just don’t want to.”")
-          ],
-          { with: ["Lee"] }
-        ),
-        why: end("Lee doesn’t need a reason, and neither do you. You say, “That’s okay,” and get two lemonades."),
-        slow: end("You turn slowly under the lights. You asked before you touched, and so did she."),
-        lee: end("You and Lee dance until the last song. You both have sore feet.", { with: ["Lee"] }),
-        watch: end("You tap your foot and eat a cupcake. You can enjoy a party sitting down."),
-        sorry: end("Amina brings you a drink. No means no, even when it’s about dancing, and even with a friend."),
-        tired: end("You go home early. Next time, you can stop in the middle of a song.")
-      })
+      story(
+        "ev-block-dance",
+        "Do you want to dance?",
+        "street",
+        ["Amina"],
+        {
+          start: n("The music starts. Amina asks, “Do you want to dance?”", [
+            c("Say “Yes!”", "dance", "You both dance to the first song."),
+            c("Say “No, thanks. I’ll watch”", "watch", "“Okay!” says Amina. She waves at you while she dances.", {
+              or: [or("pull", "“Oh, come on!” says Amina. She takes your hand.")]
+            }),
+            c("Say “I don’t know how”", "dance", "“Nobody here does!” says Amina. You both laugh and start.")
+          ]),
+          pull: n("You said no, and she’s pulling your hand.", [
+            c("Pull back and say “I said no”", "sorry", "Amina lets go. “You’re right. I’m sorry.”"),
+            c("Dance anyway", "forced", "You dance, but you don’t like it."),
+            c("Say “Maybe later” and sit down", "watch", "“Okay, later!” says Amina.")
+          ]),
+          forced: n("The song isn’t even half done.", [
+            c("Stop and say “I’m going to sit down now”", "sorry", "“Oh. You didn’t want to dance, did you? Sorry,” says Amina."),
+            c("Wait for the song to end", "tired", "Three long minutes. Then you sit down.")
+          ]),
+          dance: n("The next song is slow. Amina asks, “One more?”", [
+            c("Say yes, and ask where to put my hands", "slow", "“On my shoulders is good,” says Amina."),
+            c("Say “I need a break”", "watch", "You sit down and drink some lemonade."),
+            c("Ask someone else to dance", "ask", "You see Lee by the wall. “Do you want to dance?” you ask.", {
+              or: [or("lee", "You see Lee by the wall. “Do you want to dance?” you ask. “Yes!” says Lee.")]
+            })
+          ]),
+          ask: n(
+            "Lee says, “No, thank you.”",
+            [
+              c("Say “Okay” and smile", "watch", "“You dance well,” says Lee. You sit down together."),
+              c("Ask “Why not?”", "why", "Lee looks at the floor. “I just don’t want to.”")
+            ],
+            { with: ["Lee"] }
+          ),
+          why: end("Lee doesn’t need a reason, and neither do you. You say, “That’s okay,” and get two lemonades."),
+          slow: end("You turn slowly under the lights. You asked before you touched, and so did she."),
+          lee: end("You and Lee dance until the last song. You both have sore feet.", { with: ["Lee"] }),
+          watch: end("You tap your foot and eat a cupcake. You can enjoy a party sitting down."),
+          sorry: end("Amina brings you a drink. No means no, even when it’s about dancing, and even with a friend."),
+          tired: end("You go home early. Next time, you can stop in the middle of a song.")
+        },
+        "evening"
+      )
     ],
     cleanup: [
       story("ev-clean-glass", "Broken glass", "park", ["Walt"], {

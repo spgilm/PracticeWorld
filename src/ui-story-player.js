@@ -36,13 +36,15 @@ const storyEndings = {
 /**
  * @param {HTMLElement} page Where to draw. Its contents are replaced at each step.
  * @param {object} story A story for engine.js with `title`, `setting`, `cast` and an optional `card`.
- * @param {{recall?:Function,onEnd?:Function,back?:{label:string,fn:Function},voice?:boolean,photo?:boolean,authored?:boolean}} [opts]
+ * @param {{facts?:string[],recall?:Function,onEnd?:Function,back?:{label:string,fn:Function},voice?:boolean,photo?:boolean,authored?:boolean}} [opts]
  */
 function storyPlayer(page, story, opts = {}) {
   const E = practiceEngine,
     turn = storyEndings.of(story.id).length,
     // Which way each choice went in this sitting, so the same choice can go another way the next time.
     went = new Map();
+  /** The start, with what an earlier chapter left behind. */
+  const begin = () => E.begin(story, opts.facts);
   /** Where we are now and who is there. A later part of a story can move somewhere else. */
   function placeOf(path) {
     let setting = story.setting,
@@ -72,8 +74,15 @@ function storyPlayer(page, story, opts = {}) {
     heading.tabIndex = -1;
     // The picture and what to remember on one side, the words and choices on the other.
     const { scene, words } = storySpread(page, heading);
-    const now = placeOf(path);
-    scene.append(sceneWithPeople(now.setting, "role-scene", people(state, view.text, now.cast)));
+    const now = placeOf(path),
+      sky = {
+        phase: acting.hour(
+          story,
+          path.map(step => step.node)
+        ),
+        season: practiceSky.now().season
+      };
+    scene.append(sceneWithPeople(now.setting, "role-scene", people(state, view.text, now.cast), sky));
     if (opts.photo && path.length === 1) {
       const photo = photoPack.figure(story.setting);
       if (photo) scene.append(photo);
@@ -106,7 +115,7 @@ function storyPlayer(page, story, opts = {}) {
     if (path.length > 1) nav.append(button("Go back one step", () => play(path.slice(0, -1))));
     if (view.end) {
       words.append(pathBox(path, storyEndings.add(story.id, state.node)));
-      nav.append(button("Try it again", () => play([E.begin(story)])));
+      nav.append(button("Try it again", () => play([begin()])));
       if (opts.authored === true) nav.append(scenarioFollowupButton(story.id, view.text));
       // The same thing in real life, as picture steps for My day.
       const routine = dayKit.library.find(a => a.practice === story.id.replace("skill-", "skill:"));
@@ -268,7 +277,7 @@ function storyPlayer(page, story, opts = {}) {
   /** What was chosen, step by step, and another way to try. */
   function pathBox(path, seen) {
     const box = el("section", undefined, "story-path"),
-      all = E.endings(story),
+      all = E.endings(story, begin()),
       found = seen.filter(x => all.includes(x)).length,
       other = E.otherWay(story, path, seen),
       h = el("h4", "The way you went");
@@ -297,6 +306,9 @@ function storyPlayer(page, story, opts = {}) {
             : "This story can end in " + all.length + " ways. You have found " + found + "."
         )
       );
+    // Some choices in a later chapter are only there because of an earlier one.
+    if (Object.values(story.nodes).filter(node => node.end).length > all.length)
+      box.append(el("p", "It can end in other ways, too, if you choose something else in an earlier chapter."));
     if (all.length > 1) box.append(mapOf(path, seen, found, all.length));
     const row = el("div", undefined, "day-actions"),
       day = anotherDay(path);
@@ -416,5 +428,5 @@ function storyPlayer(page, story, opts = {}) {
   };
   addEventListener("practice-speech-word", talk);
   addEventListener("practice-speech-end", hush);
-  play([E.begin(story)]);
+  play([begin()]);
 }

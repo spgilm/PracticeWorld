@@ -73,12 +73,12 @@ const practiceLoader = (() => {
     movement: ["src/movement.js", "src/ui-movement.js"],
     quiet: ["src/quiet-space.js", "src/ui-quiet-space.js"],
     memoryPage: ["src/ui-memory-page.js"],
+    storyPaths: ["src/story-paths.js"],
     depth: ["src/scenario-depth.js", "src/ui-scenario-depth.js"],
     player: ["src/story-voice.js", "src/story-levels.js", "src/say-it.js", "src/acting.js", "src/story-map.js", "src/ui-story-player.js"],
     resume: ["src/resume.js", "src/job-application.js"],
     stories: [
       "src/story-deep.js",
-      "src/story-paths.js",
       "src/story-paths-life.js",
       "src/story-paths-places.js",
       "src/story-paths-work.js",
@@ -110,7 +110,7 @@ const practiceLoader = (() => {
       "src/lemonade.js",
       "src/ui-games.js"
     ],
-    chapters: ["src/town-event-stories.js", "src/chapters-more.js", "src/chapters.js", "src/ui-chapters.js"],
+    chapters: ["src/town-event-stories.js", "src/story-paths-chapters.js", "src/chapters-more.js", "src/chapters.js", "src/ui-chapters.js"],
     mainStreet: ["src/ui-main-street.js"],
     talk: ["src/phone-sims.js", "src/ai-partner.js", "src/advocacy-cards.js", "src/tone.js", "src/ui-talk.js"],
     tools: ["src/my-tools.js", "src/ui-my-tools.js"],
@@ -178,8 +178,8 @@ const practiceLoader = (() => {
   };
   /** Groups whose code uses another group's data. Those load first. */
   const needs = {
-    stories: ["resume", "player", "townArt"],
-    chapters: ["player", "townArt"],
+    stories: ["resume", "player", "townArt", "storyPaths"],
+    chapters: ["player", "townArt", "storyPaths"],
     storyMaker: ["player", "linkCode"],
     phone: ["games", "talk"],
     jobTasks: ["games", "townArt"],

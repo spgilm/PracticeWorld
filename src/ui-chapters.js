@@ -76,6 +76,7 @@ function openChapters(arcId, chapterIndex) {
       before = { ...chapterProgress.load()[arc.id]?.flags, ...cardsMade() };
     storyPlayer(page, chapter, {
       authored: true,
+      facts: Object.keys(before).filter(name => before[name] === true),
       recall: (node, path) => (path.length === 1 ? storyChapters.recall(node, before) : null),
       back: { label: "Back to chapters", fn: () => list(arc.id) },
       onEnd: (state, nav) => {

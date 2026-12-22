@@ -127,3 +127,27 @@ test("a change names a story and a step that exist, and leaves the first story a
   assert.throws(()=>paths.apply([plain()],{other:{}}),/No story/);
   for(const key of ["z+","a.7","z~"]) assert.throws(()=>paths.apply([plain()],{s:{[key]:{}}}),/No such step/);
 });
+
+test("a choice in one chapter opens or closes a choice in a later one",()=>{
+  const {arcs,flagsFrom,arcOf}=require("../src/chapters.js"), job=arcOf("first-job").chapters, labels=(ch,facts)=>E.look(ch,E.begin(ch,facts)).choices.map(c=>c.label);
+  assert.ok(!labels(job[2],[]).some(l=>/owes me one/.test(l))); assert.ok(labels(job[2],["helpedAlex"]).some(l=>/owes me one/.test(l)));
+  assert.ok(labels(job[4],[]).some(l=>/sorry about the price tags/.test(l))); assert.ok(!labels(job[4],["owned"]).some(l=>/sorry about the price tags/.test(l)));
+  // Only what the chapter reads comes along, and a false flag takes a fact back.
+  assert.deepEqual(E.begin(job[2],["helpedAlex","nothing"]).facts,["helpedAlex"]);
+  const undo={id:"u",start:"a",carries:["x"],nodes:{a:{text:"A",choices:[pick("no","b","f",{sets:{x:false,y:true}}),pick("stay","b","f")]},b:{text:"B",end:true,when:[{has:"x",text:"X"},{has:"y",text:"Y"}]}}};
+  assert.equal(E.look(undo,E.select(undo,E.begin(undo,["x"]),0)).text,"Y"); assert.equal(E.look(undo,E.select(undo,E.begin(undo,["x"]),1)).text,"X");
+  // The flags of the way it went are the ones that are kept.
+  const first=job[0], went=E.select(first,E.begin(first),0,1), met=E.select(first,went,1);
+  assert.deepEqual(flagsFrom(first,met.history),{metAlex:true});
+  let carried=0;
+  for(const arc of arcs){
+    const before=new Set(["visitCard","hospitalCard"]);
+    for(const ch of arc.chapters){
+      const report=auditGraph(ch); for(const list of Object.values(report.missing)) assert.deepEqual(list,[],ch.id);
+      assert.ok(report.steps.max>=3,ch.id); assert.ok(Object.values(ch.nodes).some(n=>n.choices?.some(c=>c.or)),ch.id+" always goes the same way");
+      for(const fact of ch.carries||[]){ carried++; assert.ok(before.has(fact),ch.id+" reads "+fact+", which no earlier chapter sets"); }
+      for(const n of Object.values(ch.nodes)) for(const c of n.choices||[]) for(const r of E.responses(c)) for(const [name,on] of Object.entries(r.sets||{})) if(on) before.add(name);
+    }
+  }
+  assert.ok(carried>=20,carried+" choices carry into a later chapter");
+});

@@ -17,6 +17,8 @@ Planned December 22, 2026, after Sean requested realistic decision trees and a r
 
 [Wave 1 scenario integrity and ten individualized pilots](roadmap/wave-01-scenario-integrity.md): implementation committed for 201–210 and pilot 216; 211–215 have partial coverage as detailed in that checkpoint. CI / live verification and manual review are separate gates, so the checklist remains unchecked until evidence is recorded. 217–230 remain planned.
 
+[Wave 2, stories that really branch](roadmap/wave-02-lived-consequences.md): the stories themselves now branch, for 178 of the 424 sources. That page says what each item covers and what is left.
+
 ## Backlog
 
 ### Wave 1 · Scenario engine and content integrity (201–215)

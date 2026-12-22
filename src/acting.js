@@ -63,6 +63,33 @@ const acting = (() => {
     if (at) return at[1];
     return cast.length === 1 && !/\byou (?:say|tell|ask)\b[^.]*$/i.test(lead) ? cast[0] : null;
   }
-  return { read, speaker };
+  /** Words that tell the time of day. The first that fits wins. */
+  const times = [
+    ["night", /\b(?:night|midnight|dark|(?:9|1[01])(?::\d\d)? ?p\.?m)\b/i],
+    ["evening", /\b(?:evening|sunset|dinner|movie starts|(?:[5-8])(?::\d\d)? ?p\.?m)\b/i],
+    ["morning", /\b(?:morning|breakfast|wake up|woke up|(?:[5-9])(?::\d\d)? ?a\.?m)\b/i],
+    [
+      "day",
+      /\b(?:noon|afternoon|lunch|(?:days?|weeks?|months?) later|next (?:day|week|month)|(?:mon|tues|wednes|thurs|fri|satur|sun)day|(?:1[0-2]) ?a\.?m|[1-4](?::\d\d)? ?p\.?m)\b/i
+    ]
+  ];
+  const timeOf = text => times.find(([, cue]) => cue.test(text || ""))?.[0] || null;
+  /**
+   * The time of day in a story's pictures. The story's own `hour` or its start says it, or a line such as "The next morning" or "It’s 10 pm" does.
+   * Without a clue it is day, so a trip to work doesn't happen under the moon because someone plays late.
+   * @param {object} story
+   * @param {string[]} walked Steps so far, from the first to the last.
+   * @returns {"morning"|"day"|"evening"|"night"}
+   */
+  function hour(story, walked) {
+    let phase = story.hour || timeOf([story.card, story.nodes[story.start].text].filter(Boolean).join(" ")) || "day";
+    for (const id of walked) {
+      const node = story.nodes[id];
+      if (node.time) phase = timeOf(node.time) || phase;
+      else if (/\bIt[’']s (?:\d|dark|midnight|late\b|the middle of the night)/.test(node.text)) phase = timeOf(node.text) || phase;
+    }
+    return phase;
+  }
+  return { read, speaker, timeOf, hour };
 })();
 if (typeof module === "object" && module.exports) module.exports = acting;
