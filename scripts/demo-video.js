@@ -28,6 +28,8 @@ iframe{display:block;border:0;width:${WIDTH}px;height:${HEIGHT - BAND}px;backgro
   const page = await context.newPage();
   page.on("pageerror", e => console.log("page error: " + e.message));
   await context.route("**/tour-shell.html", route => route.fulfill({ contentType: "text/html", body: shell }));
+  // A summer morning, so the town is bright whenever this is filmed.
+  await page.clock.setFixedTime(new Date(2026, 5, 15, 10, 30));
   await page.goto(base);
   await page.evaluate(() => { localStorage.setItem("practiceworld.role.v1", "player"); demoMode.start(localStorage); });
   await page.goto(base + "tour-shell.html");
@@ -60,6 +62,7 @@ iframe{display:block;border:0;width:${WIDTH}px;height:${HEIGHT - BAND}px;backgro
     story: async () => { await run(() => openSkillsPractice("skill-first-day")); await wait(1500); const pick = app().locator("dialog[open] .lesson-answer, dialog[open] .choices button, dialog[open] .story-choice").first(); if (await pick.count()) await press(pick, 1800); },
     town: async () => { await close(); await run(() => openMainStreet()); await wait(1800); await scroll(260); },
     cafe: async () => { await close(); await run(() => openCafePlay()); await wait(900); for (const n of [0, 2, 3]) await press(app().locator(".cafe-ingredient").nth(n), 350); },
+    hobby: async () => { await run(() => { openRecreation("golf"); scrollTo(0, 150); }); await wait(1200); for (const name of ["medium putt", "long putt"]) { await app().getByRole("button", { name, exact: true }).click(); await run(() => scrollTo(0, 150)); await wait(1400); } },
     talk: async () => { await run(() => openTalkBoard()); await wait(900); for (const word of ["I", "want", "water"]) await press(app().locator(".talk-cell").filter({ has: app().locator("span:last-child", { hasText: new RegExp("^" + word + "$") }) }).first(), 250); await scroll(0, 1600); },
     access: async () => { await close(); await run(() => { document.getElementById("home").click(); practiceDisplay.setTheme("contrast"); practiceScanner.mode.set("step"); practiceScanner.apply(); }); await wait(900); for (let i = 0; i < 6; i++) { await run(() => practiceScanner.step()); await wait(750); } },
     academy: async () => { await run(() => { practiceScanner.mode.set("off"); practiceScanner.apply(); practiceDisplay.setTheme("standard"); return openStaffAcademy(); }); await wait(1800); await scroll(380); },
