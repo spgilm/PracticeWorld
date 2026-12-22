@@ -27,6 +27,7 @@ The second hundred planned items, on top of version 1. A few are partly built or
 - On a laptop, stories, places, games and hobbies show the picture beside the words and buttons, so every choice fits on the screen.
 - Phrases on the talk board have wider tiles, all the same size, with the words centered.
 - The story library shows what to practice beside its stories. On a phone, picking a group brings its stories into view.
+- The Staff academy uses the whole window on a laptop. The state and language sit beside the courses, and each course shows its key points beside the state's rules.
 - The guided visit is a low bar on a laptop, so the screen it talks about stays in view.
 - Every screen is checked by keyboard, at 320 pixels, with larger text and in each theme.
 - NVDA and VoiceOver read five everyday paths in GitHub Actions.

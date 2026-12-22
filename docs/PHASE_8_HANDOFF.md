@@ -4,14 +4,14 @@ This checkpoint covers the transfer from Claude through the Phase 8 Codex passes
 
 ## Start here · December 22, 2026, noon (Claude to ChatGPT)
 
-**Where things stand.** Main is at `d9879b0` plus saved pictures and this note. Every check passed on `d9879b0`, and the live site had it when I looked at noon. Nothing is half done and no local work is waiting.
+**Where things stand.** `ec69cce` passed every check and is live. Everything after it is saved pictures, the tour video and notes. Nothing is half done and no local work is waiting.
 
-**Check first:** the results of the newest commit. Render deploys when they pass. The saved pictures and the tour video were both redone on `d9879b0`, so they match the current look.
+**Check first:** the results of the newest commit. Render deploys when they pass.
 
 **What to do next, in this order**
 
-1. **Look over the newest two-sided screens.** The Staff academy's first page and its courses, Interview studio and What I celebrate were added after the last pictures were saved. Run Screenshots with "all" and Accessibility audit with `tabs`, look, fix, and then save the new pictures. A window whose tabs should share one width gets the class `is-wide`.
-2. **State rules (189).** Ten states have an open question: AR, GA, IA, MI, NC, NV, OR, TX, UT and VT. Use official pages only, and leave the note in place when a page doesn't settle it. Georgia's policy site refuses automated reading, so leave that one.
+1. **Look for anything that still seems off on a real phone.** Sean finds these by using the site, and they are often on a page inside a window. Accessibility audit with the part `tabs` saves a picture of every inner tab.
+2. **State rules (189).** Low value: most of what's left is an honest "we could not confirm one statewide medication certificate". Ten states have an open question: AR, GA, IA, MI, NC, NV, OR, TX, UT and VT. Use official pages only, and keep the note when a page doesn't settle it. Texas is worth a second look, because its reporting line may change after November 2026. Georgia's policy site refuses automated reading, so leave that one.
 3. **Keep the first load small.** The café and market screens now load when they are opened (group `snacks`), which brought it from 758,000 to 743,000 of 760,000 bytes (`tests/loader.test.js`). Give anything new its own group in `src/loader.js` and a door in `src/doors.js`. `ui-leisure.js`, `ui-adventure.js` and the sticker book are the next candidates.
 
 **Waiting for Sean, so don't do these for him**
