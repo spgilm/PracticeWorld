@@ -1,65 +1,65 @@
 {
-  "sourceCommit": "91af37db3316079590a3b347f81ec1915421d5bd",
-  "workflowRun": 49295341428,
-  "generator": "eSpeak and FFmpeg, original authored dialogue",
-  "total": 154,
-  "approximateMp3Bytes": 1843866,
-  "groups": [
-    {
-      "group": 0,
-      "groups": 8,
-      "count": 20,
-      "total": 154,
-      "sha256": "7830c300e67d80458b5a18f7865092212609a600c9f266cc7e54616201eda8ff"
-    },
-    {
-      "group": 1,
-      "groups": 8,
-      "count": 20,
-      "total": 154,
-      "sha256": "5b1f8d706340d39eca36ed0bf56f3f70222ace08229e8c8be677ceac3bf68d22"
-    },
-    {
-      "group": 2,
-      "groups": 8,
-      "count": 19,
-      "total": 154,
-      "sha256": "7cd5f54b2ce7c27bc637d40092195c15d78c9737aab6c9b2d3b160e385606873"
-    },
-    {
-      "group": 3,
-      "groups": 8,
-      "count": 19,
-      "total": 154,
-      "sha256": "89f119b4ebe64352986a620d0572bec7474ed7a40080ac8c977a20b767af2b56"
-    },
-    {
-      "group": 4,
-      "groups": 8,
-      "count": 19,
-      "total": 154,
-      "sha256": "7c66f4bb2398bebc13f0e5c6eb9f3085bb43b8c3f4d98fd0366ef2ececa3bbd0"
-    },
-    {
-      "group": 5,
-      "groups": 8,
-      "count": 19,
-      "total": 154,
-      "sha256": "2f2b73f3fc6683710ca3583542b9bfd9dad23bed3357c8df1620b56ae3dbb16b"
-    },
-    {
-      "group": 6,
-      "groups": 8,
-      "count": 19,
-      "total": 154,
-      "sha256": "f1fcf5bc732cfa969749be22929f507cb29e111cb18b5b2b046c5dac4cd836a3"
-    },
-    {
-      "group": 7,
-      "groups": 8,
-      "count": 19,
-      "total": 154,
-      "sha256": "aec9c90586653a9531d8483cb82f14568343a75b4dd88122b5113850d3dd7973"
-    }
-  ]
+ "sourceCommit": "91af37db3316079590a3b347f81ec1915421d5bd",
+ "workflowRun": 49295341428,
+ "generator": "scripts/character-voices.py (Piper text to speech and FFmpeg, in GitHub Actions)",
+ "total": 154,
+ "approximateMp3Bytes": 1843866,
+ "groups": [
+  {
+   "group": 0,
+   "groups": 8,
+   "count": 20,
+   "total": 154,
+   "sha256": "c0bc0d3307e05047eb3cec360eda5392f30aa7524879c9f1d2ace5691c096e01"
+  },
+  {
+   "group": 1,
+   "groups": 8,
+   "count": 20,
+   "total": 154,
+   "sha256": "e87abbe115abdf941120a3249b8f3bb6771c21addf1b8e243fdb1f94d196a84b"
+  },
+  {
+   "group": 2,
+   "groups": 8,
+   "count": 19,
+   "total": 154,
+   "sha256": "9436a37b83960af69fe627a30b2ea7ec406623601e9d86cc64b656a7d3ad04ab"
+  },
+  {
+   "group": 3,
+   "groups": 8,
+   "count": 19,
+   "total": 154,
+   "sha256": "b8f0e96999734f1051d3ea31982902d58c289ca0709909f8c2f8050710846966"
+  },
+  {
+   "group": 4,
+   "groups": 8,
+   "count": 19,
+   "total": 154,
+   "sha256": "f912af33231f9a7ede712763087c3a5fc3ef0bece7f2f4be107f51ea7d0b6612"
+  },
+  {
+   "group": 5,
+   "groups": 8,
+   "count": 19,
+   "total": 154,
+   "sha256": "06d90630dc907de6f4e367d9de57213c29aaf88a313eaf52a76a1f1df2ca0fe0"
+  },
+  {
+   "group": 6,
+   "groups": 8,
+   "count": 19,
+   "total": 154,
+   "sha256": "4c3295c3e79bd8fc03a0b4d84f1004918db0c502f00ad157bf67592c21766369"
+  },
+  {
+   "group": 7,
+   "groups": 8,
+   "count": 19,
+   "total": 154,
+   "sha256": "383305eea628238f859f5df648204e53e6a4805cbb842090aaf327b8b9c8078a"
+  }
+ ]
 }

@@ -1,38 +1,39 @@
 {
-  "sourceCommit": "b1b87036d0a0aea39c86b94c884c17dacd40dab5",
-  "workflowRun": 49333940871,
-  "originalCount": 154,
-  "total": 43,
-  "combinedCount": 197,
-  "approximateMp3Bytes": 1004247,
-  "groups": [
-    {
-      "group": 0,
-      "groups": 4,
-      "count": 11,
-      "total": 43,
-      "sha256": "205f35c028cea33837f913c612ec59e431dfb1e880f3e8a693d47770304de69c"
-    },
-    {
-      "group": 1,
-      "groups": 4,
-      "count": 11,
-      "total": 43,
-      "sha256": "65fe19db0e9f5f90ec0bccd1ce89c81be6a33185f77a1712d9f5d6dbbc9e5568"
-    },
-    {
-      "group": 2,
-      "groups": 4,
-      "count": 11,
-      "total": 43,
-      "sha256": "9cb8272a7f6bcc15db8087ec9e516f299016ef58b062b0b875e19d9af250458f"
-    },
-    {
-      "group": 3,
-      "groups": 4,
-      "count": 10,
-      "total": 43,
-      "sha256": "453ede0dadcf1dedc5a3d5ed87aae5be5e1af1944e8655b3cb91770bf616c0cb"
-    }
-  ]
+ "sourceCommit": "b1b87036d0a0aea39c86b94c884c17dacd40dab5",
+ "workflowRun": 49333940871,
+ "originalCount": 154,
+ "total": 43,
+ "combinedCount": 197,
+ "approximateMp3Bytes": 1004247,
+ "groups": [
+  {
+   "group": 0,
+   "groups": 4,
+   "count": 11,
+   "total": 43,
+   "sha256": "d3cab510457c305404ff5ee4a4c299eae9bcbeae88c982dedf84f7de689a0fc5"
+  },
+  {
+   "group": 1,
+   "groups": 4,
+   "count": 11,
+   "total": 43,
+   "sha256": "b775e8f6e0b57218429d183fcf016c31ad93bedfc3edb97c4b42a403f239235a"
+  },
+  {
+   "group": 2,
+   "groups": 4,
+   "count": 11,
+   "total": 43,
+   "sha256": "f119db4b0740460baa5eb70132a3e7a19a4695580f9ff53289e12262e99fd384"
+  },
+  {
+   "group": 3,
+   "groups": 4,
+   "count": 10,
+   "total": 43,
+   "sha256": "26005cf162de02857bd0c44fca3f8186fad22fc0d2d1f49b4384ff1773905e08"
+  }
+ ],
+ "generator": "scripts/character-voices.py (Piper text to speech and FFmpeg, in GitHub Actions)"
 }
