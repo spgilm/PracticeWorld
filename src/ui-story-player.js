@@ -87,6 +87,7 @@ function storyPlayer(page, story, opts = {}) {
     if (view.end) {
       words.append(pathBox(path, storyEndings.add(story.id, state.node)));
       nav.append(button("Try it again", () => play([E.begin(story)])));
+      if (opts.authored === true) nav.append(scenarioFollowupButton(story.id, view.text));
       // The same thing in real life, as picture steps for My day.
       const routine = dayKit.library.find(a => a.practice === story.id.replace("skill-", "skill:"));
       if (routine)

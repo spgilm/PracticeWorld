@@ -25,6 +25,7 @@ function chatPlayer(box, script, opts = {}) {
     actions.replaceChildren();
     if (node.end) {
       opts.onEnd?.(state);
+      actions.append(scenarioFollowupButton(script.id, node.text));
       return;
     }
     node.choices.forEach((c, i) =>

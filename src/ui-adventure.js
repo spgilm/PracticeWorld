@@ -42,6 +42,7 @@ function renderAdventure() {
         "Your adventure is finished. You explored " + adventure.history.length + " situations. You can try another adventure or stop."
       ),
       button("Play again", () => act("reset"), "primary"),
+      scenarioFollowupButton("adventure-" + d.id),
       button("Choose another adventure", end)
     );
     return;

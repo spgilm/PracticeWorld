@@ -324,6 +324,7 @@ const phoneApps = (() => {
                   at = 0;
                   draw();
                 }),
+                scenarioFollowupButton("fix-" + p.id, r.text),
                 ...extras()
               );
               done.focus();

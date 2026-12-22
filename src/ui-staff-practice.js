@@ -91,6 +91,7 @@ function renderStaffTalks(page, back, start) {
         actions.append(
           again,
           more,
+          scenarioFollowupButton("talk-" + talk.id, staffT(node.text), true),
           button(staffT("Read aloud"), () => practiceLanguage.read([node.said, node.text]))
         );
         return P.show(

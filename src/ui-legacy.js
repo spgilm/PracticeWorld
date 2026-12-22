@@ -24,6 +24,7 @@ function renderDSP() {
         render();
         focusTitle();
       }),
+      scenarioFollowupButton(scenario.id, n.text),
       button("Choose another scenario", () => {
         home();
         focusTitle();

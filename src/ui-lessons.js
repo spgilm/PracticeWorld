@@ -184,7 +184,8 @@ function openLessons(audience, practice = false) {
     if (node.end) {
       words.append(
         reviewPath(story, path),
-        button("Start over", () => play(story, [E.begin(story)]))
+        button("Start over", () => play(story, [E.begin(story)])),
+        scenarioFollowupButton(story.id, node.text)
       );
     } else {
       if (story.track && !last) words.append(practiceHelp(story));

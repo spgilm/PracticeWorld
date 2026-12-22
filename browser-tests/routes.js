@@ -18,6 +18,7 @@ const INSIDE=[
   ["openHealthCards","hospital"],
   ["openJobTasks","register"],["openJobTasks","bag"],["openJobTasks","pack"],["openJobTasks","table"],
   ["openPracticePhone","mail"],["openPracticePhone","passwords"],["openPracticePhone","bank"],["openPracticePhone","bills"],["openPracticePhone","shop"],["openPracticePhone","sharing"],["openPracticePhone","helper"],["openPracticePhone","fix"],
+  ["openScenarioFollowup","skill-first-day"],["openScenarioFollowup","skill-rest-order"],["openScenarioFollowup","talk-worried-parent"],
   ["openSkillsPractice","skill-first-day"],["openSkillsPractice","skill-call-911"],["openStaffAcademy","reporting"],["openRecipes","sandwich"],["openConversation","cv-lunch"],
   ["openPhoneCalls","call-reminder"],["openVideoCall","video-team"],["openTexting","text-friend"],["openSocialSim","social-mean"],
   ["openTownPlace","pharmacy"],["openTownPlace","restaurant"],["openTownPlace","urgentcare"],

@@ -386,3 +386,11 @@ A learner graph fixes the player and partner roles. The current node supplies th
 
 - [day.js](../src/day.js) — Schedule transitions, reporting quiz and structured fictional examples.
 - [ui-day.js](../src/ui-day.js) — Client and staff dialogs with separate state lifetimes.
+
+
+### Optional scenario transfer practice
+
+- `src/scenario-depth.js` — curated source-ID index and immutable graph builder. `build(id)` rejects unknown IDs; each record supplies a unique complication and two concrete starting responses, then domain-sensitive later decisions and outcomes. It does not accept a participant draft, persist state, or change an existing scenario. All new graphs use `engine.js`.
+- `src/ui-scenario-depth.js` — lazy native dialog renderer with optional narrated choices, separate earlier outcome recap, transient history, replay, stop, focus return, AAC and Quiet space. The original player stays open. The staff variant translates curated text only; translations require native-speaker review.
+- `src/loader.js` / `src/doors.js` — the `depth` group ships only when a follow-up opens, keeping the first-load catalog unchanged.
+- `tests/scenario-depth.test.js` and `browser-tests/scenario-depth.spec.js` — derive coverage from actual source catalogs and test stateful paths, refusal, immutability, mobile speech, focus and localization.

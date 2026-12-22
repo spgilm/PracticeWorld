@@ -7,6 +7,7 @@ const practiceDoors = (() => {
   /** Group -> the functions that open something in it. tests/doors.test.js checks each one exists there. */
   const groups = Object.freeze({
     stories: ["openSkillsPractice"],
+    depth: ["openScenarioFollowup"],
     storyMaker: ["openStoryMaker", "openSharedStory"],
     phone: ["openPracticePhone"],
     jobTasks: ["openJobTasks"],

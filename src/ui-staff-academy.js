@@ -539,7 +539,11 @@ function showStaffAcademy(courseId, assignment) {
     }
     const nav = el("div", undefined, "day-actions");
     if (path.length > 1) nav.append(button(staffT("Go back one step"), () => redraw(path.slice(0, -1))));
-    if (node.end) nav.append(button(staffT("Try it again"), () => redraw([E.begin(story)])));
+    if (node.end)
+      nav.append(
+        button(staffT("Try it again"), () => redraw([E.begin(story)])),
+        scenarioFollowupButton(story.id, staffT(node.text), true)
+      );
     nav.append(button(staffT("Read aloud"), () => practiceLanguage.read([last?.feedback, node.text])));
     words.append(nav);
     return wrap;

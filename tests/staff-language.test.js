@@ -37,6 +37,15 @@ function staffStrings(){
     add(sim.note.prompt); sim.note.facts.forEach(add);
   }
   for(const t of require("../src/staff-talks.js").talks){ add(t.title); for(const n of Object.values(t.nodes)){ add(n.text); add(n.said); (n.choices||[]).forEach(c=>{ add(c.label); add(c.feedback); }); } }
+  const depth=require("../src/scenario-depth.js");
+  for(const id of [...academy.courses.map(c=>c.scenario.id),...require("../src/staff-talks.js").talks.map(t=>"talk-"+t.id)]){
+    for(const node of Object.values(depth.build(id).nodes)){
+      add(node.text); (node.when||[]).forEach(w=>add(w.text));
+      (node.choices||[]).forEach(c=>{add(c.label);add(c.feedback);});
+    }
+  }
+  ["Explore what happens next","Another situation","What happens next?","Previous outcome","Choices","Return to original practice",
+    "Outcome","Read aloud","Stop reading","Go back one step","Try it again","Use the talk board","Quiet space"].forEach(add);
   for(const s of require("../src/observe.js").scenes){ add(s.title); add(s.sample); s.beats.forEach(b=>{ add(b.see); add(b.say); }); s.facts.forEach(f=>add(f.name)); }
   const paths=require("../src/learning-paths.js"), teach=require("../src/teaching-plan.js");
   for(const p of paths.paths){ add(p.title); add(p.about); p.steps.forEach(s=>add(s.title)); } Object.values(paths.tools).forEach(add);
