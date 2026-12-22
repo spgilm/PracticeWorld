@@ -117,6 +117,7 @@ The earlier inventory below groups modules by ownership. Domain and UI contracts
 |---|---|
 | src/scanner.js | Switch scanning and dwell. `scanKit` is pure; `practiceScanner` finds controls on the open screen and paints the highlight. |
 | src/shortcuts.js | One-key shortcuts. `shortcutKit.match` decides; the list dialog has the off switch. |
+| src/keep-place.js | After a redraw, keeps the focus on the control that was used and says what changed. `match` and `news` are pure. |
 | src/story-voice.js | Plays recorded story lines found by a hash of their words. Falls back to device speech. |
 | src/story-voice-index.js | Generated line positions. Loaded on demand. Do not edit by hand. |
 | src/ui-offline.js, src/pwa.js, sw.js | Offline note, saving in the background and the voice download. |

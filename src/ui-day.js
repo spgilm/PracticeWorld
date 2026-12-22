@@ -82,7 +82,7 @@ const dayWorkspace = (() => {
       const text=el("span",undefined,"vs-now-text");
       text.append(el("strong",first.label),el("span","Show steps","vs-hint"));
       main.replaceChildren(activityPicture(first,"vs-pic-xl"),text);
-      main.setAttribute("aria-label","Show steps for "+first.label);
+      main.setAttribute("aria-label",first.label+": Show steps");
       card.append(main);
     } else {
       card.append(el("p",allDone?"All done for today.":"Nothing planned yet.","vs-empty"));

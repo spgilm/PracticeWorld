@@ -10,7 +10,7 @@ test("home leads with Now, Next and Help, Talk and Calm",async({page})=>{
   await page.setViewportSize({width:320,height:844});
   await page.goto(url);
   const now=page.getByRole("region",{name:"Now and next"});
-  await expect(control(now,"Show steps for Get dressed")).toBeVisible();
+  await expect(control(now,"Get dressed: Show steps")).toBeVisible();
   await expect(now.locator(".vs-next")).toContainText("Breakfast");
   for(const name of ["Help","Talk","Calm"]) await expect(control(now,name)).toBeVisible();
   const symbol=now.locator(".vs-now-main img");
@@ -32,7 +32,7 @@ test("home leads with Now, Next and Help, Talk and Calm",async({page})=>{
 test("steps go one at a time and finishing offers, but does not force, Done",async({page})=>{
   await page.setViewportSize({width:390,height:844});
   await page.goto(url);
-  await press(page,"Show steps for Get dressed");
+  await press(page,"Get dressed: Show steps");
   await expect(page.getByRole("heading",{name:"Get dressed",level:2})).toBeFocused();
   await expect(page.locator(".vs-progress")).toHaveText("Step 1 of 5");
   await expect(page.locator(".vs-step-label")).toHaveText("Choose a shirt");
@@ -51,7 +51,7 @@ test("steps go one at a time and finishing offers, but does not force, Done",asy
   await expect(card(page,"get-dressed")).toHaveClass(/is-done/);
   await expect(page.locator("#announcement")).toContainText("Get dressed done. Now: Breakfast.");
   await press(page,"Choose a scenario");
-  await expect(control(page,"Show steps for Breakfast")).toBeVisible();
+  await expect(control(page,"Breakfast: Show steps")).toBeVisible();
   expect(await fits(page)).toBe(true);
 });
 

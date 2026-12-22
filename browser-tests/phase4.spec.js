@@ -90,7 +90,7 @@ test("supporter setup lock hides schedule changes until held to unlock",async({p
 test("reading aloud highlights the word being spoken and speed can be very slow",async({page})=>{
   await page.goto(url);
   await expect(page.locator('#audio-rate option[value="0.6"]')).toHaveText("Very slow");
-  await press(page,"Show steps for Get dressed");
+  await press(page,"Get dressed: Show steps");
   await press(page,"Read aloud");
   await page.evaluate(()=>dispatchEvent(new CustomEvent("practice-speech-word",{detail:{text:"Choose a shirt",index:9}})));
   await expect(page.locator(".vs-step-label .read-word.is-reading")).toHaveText("shirt");

@@ -42,6 +42,14 @@ This checkpoint covers the transfer from Claude through the Phase 8 Codex passes
 - **Link previews and page pictures:** the Screenshots workflow's "Save the new pictures" box now also refreshes `screenshots/`, including `share.jpg` (the picture shown when someone shares a link) and `laptop.jpg` on the About page.
 - First-load scripts are about 1.32 MB of the 1.4 MB budget. Put the next large feature in an on-demand group in `src/loader.js`.
 
+## Update · December 22, 2026 (Claude): accessibility pass
+
+- **What it found and fixed** is in [the accessibility report](ACCESSIBILITY_REPORT.md). New: `src/keep-place.js`, `browser-tests/access-kit.js`, `browser-tests/access-everywhere.spec.js`, `scripts/access-audit.js` and the "Accessibility audit" workflow.
+- **`focusTitle()` may not go to the title.** After an action on the same screen it returns to the control that was used. Call `render(); focusTitle();` as before. A test that looks for changed text should look inside `#screen`, because `#changes` holds the same words for screen readers.
+- **`announce()` also speaks inside an open dialog.** Do not add another live region for the same message.
+- **Sizes in rem or em** grow with Larger text (`html.large-text`). Avoid pixel font sizes.
+- **CI has an "access" job** with the axe sweep and the every-screen checks. Render waits for it too.
+
 ## Start here
 
 1. Compare current main with [the initial 78–80 implementation](https://github.com/spgilm/PracticeWorld/commit/2cbc386c6e5a614d7f70755caf07edfc4615c440). This handoff lands in its follow-up commit together with the translation audit correction. Find that revision through [this file's history](https://github.com/spgilm/PracticeWorld/commits/main/docs/PHASE_8_HANDOFF.md). Check for newer work before continuing.

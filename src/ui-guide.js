@@ -13,7 +13,7 @@ function guideCard(){
   const state=guideState.load();
   if(state.hidden) return null;
   const role=(()=>{ try { return localStorage.getItem("practiceworld.role.v1")||"player"; } catch { return "player"; } })();
-  const card=el("aside",undefined,"guide-card");
+  const card=el("section",undefined,"guide-card");
   card.setAttribute("aria-label","Gus, the town guide");
   const figure=el("div",undefined,"guide-figure");
   const art=characterIllustration("Gus","speaking");

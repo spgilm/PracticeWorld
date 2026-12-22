@@ -21,7 +21,7 @@ test("front door opens with #welcome, routes staff and can be reopened",async({p
 
 test("Gus gives tips, moves to the next one and can be hidden",async({page})=>{
   await page.goto(url);
-  const gus=page.getByRole("complementary",{name:"Gus, the town guide"});
+  const gus=page.getByRole("region",{name:"Gus, the town guide"});
   await expect(gus).toBeVisible();
   const first=await gus.locator(".guide-tip").textContent();
   expect(first).toContain("What's new");
@@ -30,7 +30,7 @@ test("Gus gives tips, moves to the next one and can be hidden",async({page})=>{
   await gus.getByRole("button",{name:"Hide Gus",exact:true}).click();
   await expect(gus).toHaveCount(0);
   await page.reload();
-  await expect(page.getByRole("complementary",{name:"Gus, the town guide"})).toHaveCount(0);
+  await expect(page.getByRole("region",{name:"Gus, the town guide"})).toHaveCount(0);
   await press(page,"Play preferences");
   await expect(page.locator("#setting-guide")).not.toBeChecked();
 });
