@@ -42,7 +42,7 @@ const sizes=()=>{
 /** Where the keyboard is now: which control, whether its outline shows and whether something covers it. Runs in the page. */
 const stop=()=>{
   const node=document.activeElement;
-  if(!node||node===document.body) return null;
+  if(!node||node===document.body||node===document.documentElement) return null;
   node.dataset.tabSeen="1";
   const s=getComputedStyle(node), box=node.getBoundingClientRect(), label=(node.getAttribute("aria-label")||node.textContent||node.name||node.id||node.nodeName).trim().replace(/\s+/g," ").slice(0,40);
   const ring=s.outlineStyle!=="none"&&parseFloat(s.outlineWidth)>=2;
@@ -62,7 +62,7 @@ const missed=()=>{
     const seen=node.dataset.tabSeen; delete node.dataset.tabSeen;
     if(node.type==="radio"&&seen) groups.add(node.name);
     if(seen||node.disabled||node.tabIndex<0||node.closest("[inert],[aria-hidden=true]")||!node.getClientRects().length||getComputedStyle(node).visibility==="hidden") continue;
-    if(node.type==="radio") continue;
+    if(node.type==="radio"||[...document.querySelectorAll("details:not([open])")].some(d=>d.contains(node)&&!d.querySelector("summary")?.contains(node))) continue;
     out.push(node.nodeName.toLowerCase()+" \""+(node.getAttribute("aria-label")||node.textContent||node.name).trim().slice(0,40)+"\"");
   }
   return out;
@@ -86,4 +86,39 @@ async function tabThrough(page,limit=260){
   if(left.length) problems.push("Tab never reaches "+left.length+": "+left.slice(0,5).join(", "));
   return problems;
 }
-module.exports={overflow,sizes,tabThrough};
+/** Words split across two lines, such as "communicatio" and "n". Runs in the page. */
+const splitWords=()=>{
+  const root=[...document.querySelectorAll("dialog[open]")].pop()||document.body, out=new Set();
+  const walk=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+  for(let n=walk.nextNode();n;n=walk.nextNode()){
+    const parent=n.parentElement;
+    // Headings meant only for screen readers are one pixel wide.
+    if(!parent.getClientRects().length||parent.getBoundingClientRect().width<8||parent.closest("svg,a,script,style,textarea,select")) continue;
+    for(const m of n.data.matchAll(/[A-Za-z’']{3,18}/g)){
+      const range=document.createRange(); range.setStart(n,m.index); range.setEnd(n,m.index+m[0].length);
+      if(new Set([...range.getClientRects()].filter(r=>r.width>1).map(r=>Math.round(r.top))).size>1) out.add(m[0]);
+    }
+  }
+  return [...out].slice(0,8);
+};
+/** Text that stays the same size when "Larger text" is on. Runs in the page. */
+const fixedText=()=>{
+  const root=[...document.querySelectorAll("dialog[open]")].pop()||document.body, html=document.documentElement, nodes=new Set();
+  const walk=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+  for(let n=walk.nextNode();n;n=walk.nextNode()) if(n.data.trim()&&n.parentElement.getClientRects().length&&!n.parentElement.closest("svg,script,style,option,.sticker-card")) nodes.add(n.parentElement);
+  const size=node=>parseFloat(getComputedStyle(node).fontSize), set=on=>{ html.classList.toggle("large-text",on); document.body.classList.toggle("large",on); };
+  const list=[...nodes], had=html.classList.contains("large-text"); set(false); const small=list.map(size); set(true); const big=list.map(size); set(had);
+  return [...new Set(list.filter((n,i)=>big[i]<small[i]*1.08&&big[i]<21).map((n)=>n.nodeName.toLowerCase()+"."+String(n.className).split(" ")[0]+" \""+n.textContent.trim().slice(0,24)+"\" "+size(n)+"px"))].slice(0,8);
+};
+
+/** The dark theme inverts the page, which axe can't see. These are the same steps the browser takes: invert(.92), then hue-rotate(180deg). */
+function darkened([r,g,b]){
+  const [x,y,z]=[r,g,b].map(c=>.92*(255-c)+.08*c), keep=c=>Math.max(0,Math.min(255,c));
+  return [keep(-.574*x+1.43*y+.144*z),keep(.426*x+.43*y+.144*z),keep(.426*x+1.43*y-.856*z)];
+}
+const rgb=hex=>[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16));
+const light=color=>{ const [r,g,b]=color.map(c=>{ c/=255; return c<=.04045?c/12.92:((c+.055)/1.055)**2.4; }); return .2126*r+.7152*g+.0722*b; };
+const ratio=(a,b)=>{ const [x,y]=[light(a),light(b)].sort((p,q)=>q-p); return (x+.05)/(y+.05); };
+/** Contrast in the dark theme for one pair that axe measured. The page behind everything is not inverted. */
+const darkRatio=(fg,bg)=>ratio(darkened(rgb(fg)),bg.toLowerCase()==="#121417"?rgb(bg):darkened(rgb(bg)));
+module.exports={overflow,sizes,tabThrough,splitWords,fixedText,darkened,ratio,darkRatio};

@@ -70,6 +70,7 @@ function openJobApplication(){
   const KEY="practiceworld.application.v1";
   let form=(()=>{ try { return JSON.parse(localStorage.getItem(KEY)||"null")||{}; } catch { return {}; } })();
   form.availability ||= {};
+  let shownDay=0;
   const save=()=>{ try { localStorage.setItem(KEY,JSON.stringify(form)); } catch {} };
   const body=el("div"); dialog.append(el("p","Practice only: nothing is sent. Greenway Market (pretend) · Stocker.","vs-note"),body);
   function draw(){
@@ -83,11 +84,11 @@ function openJobApplication(){
       wrap.append(l,tip);
     }
     const grid=el("table",undefined,"chore-table"); grid.append(el("caption","When can you work?"));
-    const head=el("tr"); head.append(el("th",""),...J.days.map(d=>el("th",d))); grid.append(head);
+    const head=el("tr"); head.append(el("th","Time of day"),...J.days.map(d=>el("th",d))); grid.append(head);
     for(const p of J.parts){ const tr=el("tr"); tr.append(el("th",p)); for(const d of J.days){ const on=(form.availability[d]||[]).includes(p); const b=button(on?"✓":"",()=>{ const list=form.availability[d]||[]; form.availability[d]=on?list.filter(x=>x!==p):[...list,p]; save(); draw(); body.querySelector('[data-slot="'+d+p+'"]')?.focus(); },"chore-cell"+(on?" is-on":"")); b.dataset.slot=d+p; b.setAttribute("aria-label",d+" "+p); b.setAttribute("aria-pressed",String(on)); const td=el("td"); td.append(b); tr.append(td); } grid.append(tr); }
     const notes=el("ul",undefined,"app-notes"); notes.setAttribute("aria-live","polite");
     const submit=button("Submit (pretend)",()=>{ const c=J.check(form); notes.replaceChildren(...c.notes.map(n=>el("li",n))); if(c.ready){ body.replaceChildren(el("h3","Application sent (pretend)!"),el("p","In real life, you'd get an email or call. Write down where you applied and the date.","vs-note"),button("Start a new application",()=>{ form={availability:{}}; save(); draw(); })); } },"vs-primary");
-    wrap.append(grid,notes,submit,button("Print a paper version",()=>{ const sheet=el("div"); for(const f of J.fields){ sheet.append(el("p",f.label+": ______________________________")); } printSheet("Job application",[sheet]); }));
+    wrap.append(weekDays(tableScopes(grid),J.days,shownDay,day=>{ shownDay=day; }),grid,notes,submit,button("Print a paper version",()=>{ const sheet=el("div"); for(const f of J.fields){ sheet.append(el("p",f.label+": ______________________________")); } printSheet("Job application",[sheet]); }));
     body.replaceChildren(wrap);
   }
   draw();

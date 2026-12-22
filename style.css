@@ -19,9 +19,10 @@ body{
 margin:0;
 background:#f2f5f4;
 color:#17332f;
-font:17px/1.55 system-ui,sans-serif}
-body.large{
-font-size:22px}
+font:1.0625rem/1.55 system-ui,sans-serif}
+/* "Larger text" grows the root size, so every size in em or rem follows. */
+html.large-text{
+font-size:129.4%}
 header{
 display:flex;
 align-items:center;
@@ -3052,3 +3053,46 @@ body:not(.high-contrast-play) #screen .furniture-zone[data-zone^=front]{backgrou
 body:not(.simple-play,.high-contrast-play,.text-first) #screen .is-apartment{display:grid;grid-template-columns:minmax(0,1fr)}
 body:not(.simple-play,.high-contrast-play,.text-first) #screen .is-apartment>:is(.hobby-scene,.character-illustration){grid-area:1/1}
 body:not(.simple-play,.high-contrast-play,.text-first) #screen .is-apartment>.character-illustration{z-index:1;align-self:end;justify-self:start;width:11.4%;height:auto;margin:0 0 1.6% 32%}
+/* ---- Accessibility pass, December 22, 2026 ---- */
+/* The sticker card and the tour box float over the bottom of the page. Whatever has the focus scrolls up above them. */
+html:has(.sticker-card),dialog[open]:has(.sticker-card){scroll-padding-bottom:13rem}
+html:has(.tour-box[open]){scroll-padding-bottom:19rem}
+body:has(>.sticker-card){padding-bottom:12rem}
+dialog:focus-visible{outline:4px solid #873600;outline-offset:-4px}
+/* Pictures keep their colors in the dark theme, whatever an earlier rule says about filters. */
+@media screen{
+ html.theme-dark body>:not(header) :is(img,svg,video,.vs-pic,.town-hero,.paint-canvas,.gallery-frame):not(:is(svg,.vs-pic,.town-hero) *){filter:invert(1) hue-rotate(180deg)!important}
+ html.theme-dark body>:not(header) :is(svg,.vs-pic,.town-hero) :is(img,svg){filter:none!important}
+}
+html.theme-calm .vs-primary,html.theme-calm button.primary:not(.world-tile,.picture-tile){color:#fff}
+html.theme-calm #screen .garden-pot-button{background:#fff;border-color:#4f6f73;color:#142b50}
+/* Selected buttons in Windows contrast themes, where our own colors are replaced. */
+@media (forced-colors:active){
+ button[aria-pressed="true"],button[aria-selected="true"],[aria-current]:not(.downtown-step){forced-color-adjust:none;background:Highlight!important;color:HighlightText!important;border-color:Highlight!important}
+}
+/* At least 14 pixels for words, 44 for controls. */
+.skill-room button[data-scene-slot],.skill-room button[data-scene-slot] small{font-size:max(.875rem,1em)}
+@media(max-width:600px){#screen .skill-room button[data-scene-slot]{font-size:.875rem;line-height:1.25;padding:6px 3px}}
+.vs-next .vs-badge{font-size:.875rem}
+#screen .furniture-zone small{font-size:.875rem}
+header a.brand{min-height:44px}
+dialog details>summary{padding-block:.7rem}
+body.big-buttons .route-cell{min-height:44px;padding:0}
+body.large nav[aria-label="Practice modes"] button{overflow-wrap:normal;word-break:normal;hyphens:manual}
+@media(max-width:600px){body.large nav[aria-label="Practice modes"] :is(#shared-aac-toggle,[aria-controls="play-preferences"]){grid-column:1/-1}}
+/* Week tables on a phone show one day at a time, so each box is big enough to tap. */
+.week-days{display:none}
+@media(max-width:600px){
+ .week-days{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.4rem;margin:.6rem 0}
+ .week-days button{margin:0;min-height:44px;padding:.4rem .2rem;text-align:center;justify-content:center}
+ .chore-table[data-day]{font-size:1rem}
+ .chore-table[data-day] tr>:first-child{width:62%}
+ .chore-table[data-day] th{padding:.5rem;font-size:1rem}
+ .chore-table[data-day="0"] tr>:not(:first-child,:nth-child(2)){display:none}
+ .chore-table[data-day="1"] tr>:not(:first-child,:nth-child(3)){display:none}
+ .chore-table[data-day="2"] tr>:not(:first-child,:nth-child(4)){display:none}
+ .chore-table[data-day="3"] tr>:not(:first-child,:nth-child(5)){display:none}
+ .chore-table[data-day="4"] tr>:not(:first-child,:nth-child(6)){display:none}
+ .chore-table[data-day="5"] tr>:not(:first-child,:nth-child(7)){display:none}
+ .chore-table[data-day="6"] tr>:not(:first-child,:nth-child(8)){display:none}
+}

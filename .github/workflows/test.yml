@@ -34,7 +34,23 @@ jobs:
           node scripts/build.js
           python3 -m http.server 8000 --directory dist &
           trap 'kill $!' EXIT
-          npx playwright test browser-tests --workers=1
+          npx playwright test $(ls browser-tests/*.spec.js | grep -v -e axe-all -e access-everywhere) --workers=1
+
+  access:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --package-lock=false @playwright/test@1.51.1 @axe-core/playwright@4.10.2
+      - run: npx playwright install --with-deps chromium
+      - run: |
+          node scripts/build.js
+          python3 -m http.server 8000 --directory dist &
+          trap 'kill $!' EXIT
+          npx playwright test browser-tests/axe-all.spec.js browser-tests/access-everywhere.spec.js --fully-parallel --workers=4
 
   webkit:
     runs-on: ubuntu-24.04

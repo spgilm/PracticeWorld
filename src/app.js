@@ -94,7 +94,7 @@ function browseSection(id,title,...nodes){
  * @returns {HTMLDivElement} Mounted panel containing a focusable heading.
  * @sideEffects Stops recreation tones, speech and animation; replaces screen DOM only.
  */
-function panel(title){stopRecreationTone();globalThis.soundFx?.stopAmbient();R.cancel();globalThis.practiceAudio?.stop();globalThis.skillSound?.stop();screen.getAnimations?.({subtree:true}).forEach(a=>a.cancel());screen.replaceChildren();const p=el("div",undefined,"panel world-panel"),h=el("h2",title);p.dataset.screenMode=mode;h.id="screen-title";h.tabIndex=-1;p.append(h);screen.append(p);return p;}
+function panel(title){notePlace();stopRecreationTone();globalThis.soundFx?.stopAmbient();R.cancel();globalThis.practiceAudio?.stop();globalThis.skillSound?.stop();screen.getAnimations?.({subtree:true}).forEach(a=>a.cancel());screen.replaceChildren();const p=el("div",undefined,"panel world-panel"),h=el("h2",title);p.dataset.screenMode=mode;h.id="screen-title";h.tabIndex=-1;document.title=mode==="home"?"PracticeWorld | Interactive learning":title+" | PracticeWorld";p.append(h);screen.append(p);return p;}
 // Suppress automatic narration during all active pauses, including nested helpers.
 /**
  * Read all active pause flags, including nested helpers.
@@ -104,11 +104,32 @@ function panel(title){stopRecreationTone();globalThis.soundFx?.stopAmbient();R.c
 function isPracticePaused() {
   return marketGame.paused||cafeGame.paused||avatarPaused||learnerPaused||learnerChat?.paused||paused||townWalk.paused||centerPaused||recPaused||personalPaused||leisure?.paused||adventure?.paused||life?.paused||exploration?.paused||activity?.paused||grocery?.paused||kitchen?.paused||daily?.paused||helper?.paused;
 }
+// Where the person was before this redraw. It only counts until the current action is done.
+let placeBefore=null;
+/** Remembers the control in use and the one the board highlight was on. See keep-place.js. */
+function notePlace(){
+  const old=screen.querySelector(".panel"), focused=keepPlace.note(old,document.activeElement), marked=keepPlace.note(old,old?.querySelector(".scan-target"));
+  if(!focused&&!marked) return;
+  placeBefore={focused:focused||placeBefore?.focused,marked:marked||placeBefore?.marked};
+  queueMicrotask(()=>{
+    if(!placeBefore) return;
+    const next=placeBefore.marked&&!screen.querySelector(".scan-target")&&keepPlace.find(screen.querySelector(".panel"),placeBefore.marked);
+    if(next?.matches("[data-scan]")) next.classList.add("scan-target");
+    placeBefore=null;
+  });
+}
 /**
- * Focus the current screen title and respect the narration pause policy.
- * @returns {void} Changes focus and may request optional authored narration.
+ * After a redraw, stay on the control that was used and say what changed. On a new screen, focus its title.
+ * @returns {void} Changes focus and may request optional authored narration, within the pause policy.
  */
-function focusTitle(){document.getElementById("screen-title").focus();if(!(isPracticePaused()))globalThis.practiceAudio?.readFocus();}
+function focusTitle(){
+  const root=screen.querySelector(".panel"), was=placeBefore?.focused, next=keepPlace.find(root,was);
+  if(!next){document.getElementById("screen-title").focus();if(!(isPracticePaused()))globalThis.practiceAudio?.readFocus();return;}
+  next.focus({preventScroll:true});keepPlace.show(root,next);
+  const news=keepPlace.news(was.lines,keepPlace.linesOf(root));
+  if(document.getElementById("audio-auto").checked){if(news)status.textContent=news;if(!(isPracticePaused()))globalThis.practiceAudio?.readFocus();}
+  else if(news)announce(news);
+}
 /**
  * Publish transient feedback without retaining a message log.
  * @param {string} t Status text to announce.
@@ -208,7 +229,8 @@ function render(){
 }
 document.getElementById("home").addEventListener("click",()=>{home();focusTitle();});
 document.getElementById("pause").addEventListener("click",pausePracticeSession);
-document.getElementById("large").addEventListener("change",e=>document.body.classList.toggle("large",e.target.checked));
+// Larger text stays on for the next visit, like the other comfort settings.
+{const box=document.getElementById("large"),saved=practiceSettings.flag("practiceworld.larger-text.v1",false),apply=()=>{document.body.classList.toggle("large",box.checked);document.documentElement.classList.toggle("large-text",box.checked);};box.checked=saved.get();apply();box.addEventListener("change",()=>{saved.set(box.checked);apply();});}
 
 document.getElementById("quiet-space").addEventListener("click",openQuietSpace);
 installSharedAAC();
@@ -218,6 +240,7 @@ for(const [selector,kind] of [["#home","home"],["#pause","pause"],["#shared-aac-
   control.querySelector("span")?.remove();
   control.prepend(toolIcon(kind));
 }
+rec={...rec,access:savedPlayAccess(rec.access)};
 applyPlayPreferences();
 document.getElementById("audio-stop").addEventListener("click",stopRecreationTone);
 document.addEventListener("visibilitychange",()=>{if(document.hidden)stopRecreationTone();});

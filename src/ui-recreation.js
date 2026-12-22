@@ -49,6 +49,14 @@ function renderRecreation(){
  if(recRoom==="gallery"){for(const [i,tiles] of rec.art.entries()){const frame=el("div",undefined,"gallery-frame");frame.setAttribute("aria-label","Artwork "+(i+1));tiles.forEach(c=>frame.append(el("span",undefined,"paint-"+c)));scene.append(frame);add("Remove artwork "+(i+1),()=>act("removeArt",null,{index:i}));}if(!rec.art.length)scene.append(el("p","Save a painting from the creative studio to display it here."));}
  p.append(scene,board,...manualScanControls(board),button("Take a break",()=>{recPaused=true;render();focusTitle();}),button("Return to town",back),guidance("Fictional play only. No timer or required response."));
 }
+const PLAY_ACCESS="practiceworld.play-access.v1";
+/** Motion, scenery, hints and plain boards from the last visit. Anything unreadable falls back to the start values. */
+function savedPlayAccess(start){
+ let state={...recreation.start(),access:start};
+ try{for(const [key,value] of Object.entries(JSON.parse(localStorage.getItem(PLAY_ACCESS)||"{}")))try{state=recreation.transition(state,{type:"access",key,value});}catch{/* an older or changed setting */}}catch{/* nothing saved */}
+ return state.access;
+}
+function savePlayAccess(){try{localStorage.setItem(PLAY_ACCESS,JSON.stringify(rec.access));}catch{/* not saved */}}
 function applyPlayPreferences(){document.body.classList.toggle("simple-play",rec.access.density==="simple");document.body.classList.toggle("high-contrast-play",rec.access.contrast);document.body.classList.toggle("no-play-motion",!rec.access.motion);reduceMotion=!rec.access.motion||matchMedia("(prefers-reduced-motion: reduce)").matches;}
 function installPlayPreferences(){
  const nav=document.querySelector('nav[aria-label="Practice modes"]'),root=el("dialog",undefined,"shared-aac");root.id="play-preferences";root.setAttribute("aria-label","Play preferences");
@@ -72,8 +80,8 @@ function installPlayPreferences(){
   const display=el("fieldset");
   display.append(el("legend","Visuals and play"));
   root.append(reading,display);
-  for(const [key,label] of [["motion","Allow motion"],["help","Show recreation hints"],["contrast","Plain game boards"]]){const l=el("label",label),input=el("input");input.type="checkbox";input.checked=rec.access[key];input.addEventListener("change",()=>{rec=recreation.transition(rec,{type:"access",key,value:input.checked});applyPlayPreferences();if(mode!=="home"){render();}input.focus();});l.prepend(input);display.append(l);}
-  const b=button(rec.access.density==="simple"?"Show full scenery":"Simplify scenery",()=>{rec=recreation.transition(rec,{type:"access",key:"density",value:rec.access.density==="simple"?"full":"simple"});applyPlayPreferences();show();root.querySelector(".play-density-toggle").focus();});
+  for(const [key,label] of [["motion","Allow motion"],["help","Show recreation hints"],["contrast","Plain game boards"]]){const l=el("label",label),input=el("input");input.type="checkbox";input.checked=rec.access[key];input.addEventListener("change",()=>{rec=recreation.transition(rec,{type:"access",key,value:input.checked});savePlayAccess();applyPlayPreferences();if(mode!=="home"){render();}input.focus();});l.prepend(input);display.append(l);}
+  const b=button(rec.access.density==="simple"?"Show full scenery":"Simplify scenery",()=>{rec=recreation.transition(rec,{type:"access",key:"density",value:rec.access.density==="simple"?"full":"simple"});savePlayAccess();applyPlayPreferences();show();root.querySelector(".play-density-toggle").focus();});
   b.classList.add("play-density-toggle");root.append(b);
   const saves=el("fieldset");saves.append(el("legend","Saved things and offline"),button("Back up or move my data",()=>{root.close();openBackup();}),button("Use without internet",()=>{root.close();openOffline();}));
   if(practiceInstallPrompt)saves.append(button("Install PracticeWorld as an app",async()=>{const prompt=practiceInstallPrompt;practiceInstallPrompt=null;prompt.prompt();await prompt.userChoice.catch(()=>{});show();}));

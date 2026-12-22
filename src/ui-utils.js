@@ -120,6 +120,33 @@ if (typeof document !== "undefined") {
   }, true);
 }
 
+/** Column and row headings for a table built with th and td, so a screen reader can say where a cell is. */
+function tableScopes(table) {
+  for (const cell of table.querySelectorAll("th")) cell.scope = cell.parentElement.querySelector("td") ? "row" : "col";
+  return table;
+}
+/**
+ * Day buttons for a week table. On a phone the table shows only the chosen day (style.css, .week-days).
+ * @param {HTMLTableElement} table First column is the row name, then one column for each day.
+ * @param {string[]} names Day names in column order.
+ * @param {number} start The day to show first.
+ * @param {function(number):void} keep Called with the chosen day, so a redraw can start there.
+ * @returns {HTMLElement} The group of buttons, to put before the table.
+ */
+function weekDays(table, names, start, keep) {
+  const bar = el("div", undefined, "week-days");
+  bar.setAttribute("role", "group");
+  bar.setAttribute("aria-label", "Day to show");
+  const pick = day => {
+    table.dataset.day = day;
+    [...bar.children].forEach((b, i) => b.setAttribute("aria-pressed", String(i === day)));
+    keep(day);
+  };
+  names.forEach((name, i) => { const b = el("button", name.slice(0, 3)); b.type = "button"; b.setAttribute("aria-label", name); b.addEventListener("click", () => pick(i)); bar.append(b); });
+  pick(start);
+  return bar;
+}
+
 /** Show one set of existing nodes at a time, retaining drafts and control state. */
 function pageChoices(label, pages, initial, select) {
   const bar = el("div", undefined, "page-choices");

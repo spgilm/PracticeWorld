@@ -53,6 +53,7 @@ function openChores(){
   const dialog=dayWorkspace.open("Chore chart");
   dialog.classList.add("lessons","chores");
   const body=el("div"); dialog.append(body);
+  let shown=choreChart.days.findIndex(([d])=>d===["sun","mon","tue","wed","thu","fri","sat"][new Date().getDay()]);
   function draw(){
     const chart=choreChart.load();
     const table=el("table",undefined,"chore-table"); table.append(el("caption","My weekly chores"));
@@ -64,8 +65,8 @@ function openChores(){
     const today=["sun","mon","tue","wed","thu","fri","sat"][new Date().getDay()];
     const tools=el("div",undefined,"day-actions");
     tools.append(button("Add today's chores to My day",()=>{ const list=choreChart.load()[today]; list.forEach(id=>dayWorkspace.addToDay(id)); announce(list.length?"Today's chores are on your day.":"No chores picked for today."); }),
-      button("Print chore chart",()=>printSheet("Chore chart",[table.cloneNode(true)])));
-    body.replaceChildren(el("p","Tap a box to pick a chore for that day.","vs-note"),table,tools);
+      button("Print chore chart",()=>{ const sheet=table.cloneNode(true); delete sheet.dataset.day; printSheet("Chore chart",[sheet]); }));
+    body.replaceChildren(el("p","Tap a box to pick a chore for that day.","vs-note"),weekDays(tableScopes(table),choreChart.days.map(d=>d[1]),Math.max(0,shown),day=>{ shown=day; }),table,tools);
   }
   draw();
 }

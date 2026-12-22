@@ -38,13 +38,20 @@ const stickerView=(()=>{
     row.append(art(B.find(ids[0])),el("p",(ids.length>1?"New stickers: ":"New sticker: ")+names.join(", ")));
     const tools=el("div",undefined,"sticker-card-tools");
     // Short words keep the card to two rows on a phone, so it covers less of the activity.
-    const book=button("Sticker book",()=>{ card.remove(); openStickerBook(); }), close=button("Close",()=>card.remove());
+    let before=null;
+    // Closing from the keyboard goes back to where the person was, not to the top of the page.
+    const shut=()=>{ const inside=card.contains(document.activeElement); card.remove(); if(inside) (before?.isConnected?before:document.getElementById("screen-title"))?.focus(); };
+    const book=button("Sticker book",()=>{ card.remove(); openStickerBook(); }), close=button("Close",shut);
+    card.addEventListener("focusin",e=>{ if(e.relatedTarget&&!card.contains(e.relatedTarget)) before=e.relatedTarget; });
+    card.addEventListener("keydown",e=>{ if(e.key==="Escape"){ e.stopPropagation(); e.preventDefault(); shut(); } });
     book.setAttribute("aria-label","Open sticker book"); close.setAttribute("aria-label","Close sticker");
     tools.append(button("Read aloud",()=>practiceAudio.readText(names.join(". "))),book,close);
     card.append(row,tools);
     if(mode==="full") confetti(card);
     (document.querySelector("dialog[open]")||document.body).append(card);
-    setTimeout(()=>card.isConnected&&!card.matches(":focus-within")&&card.remove(),9000);
+    // It leaves by itself, but never while someone is pointing at it or using it.
+    const leave=()=>{ if(!card.isConnected) return; if(card.matches(":focus-within,:hover")) setTimeout(leave,4000); else card.remove(); };
+    setTimeout(leave,9000);
   }
   function record(detail,type) {
     if(type==="sticker-earned") return;

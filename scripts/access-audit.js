@@ -47,11 +47,11 @@ const note = (part, text) => { (report[part] ||= []).push(text); };
   }
   if (want("reflow")) for (const [label, setup] of [["320", null], ["320 larger text", () => document.getElementById("large").click()], ["320 all comfort options", () => { document.getElementById("large").click(); for (const o of ["letters-wider", "lines-wider", "easy-font", "big-buttons"]) practiceDisplay.setOption(o, true); }]]) {
     const page = await open({ width: 320, height: 640 }, setup);
-    await each(page, "reflow " + label, async name => { const found = await page.evaluate(look.overflow); if (found.length) note("reflow " + label, name + ": " + found.join(" ; ")); });
+    await each(page, "reflow " + label, async name => { const found = [...await page.evaluate(look.overflow), ...(await page.evaluate(look.splitWords)).map(w => "split " + w)]; if (found.length) note("reflow " + label, name + ": " + found.join(" ; ")); });
   }
   if (want("sizes")) {
     const page = await open(phone);
-    await each(page, "sizes", async name => { const { targets, text } = await page.evaluate(look.sizes); if (targets.length) note("small targets", name + ": " + targets.join(" ; ")); if (text.length) note("small text", name + ": " + text.join(" ; ")); });
+    await each(page, "sizes", async name => { const { targets, text } = await page.evaluate(look.sizes); if (targets.length) note("small targets", name + ": " + targets.join(" ; ")); if (text.length) note("small text", name + ": " + text.join(" ; ")); const fixed = await page.evaluate(look.fixedText); if (fixed.length) note("text that does not grow", name + ": " + fixed.join(" ; ")); });
   }
   if (want("keyboard")) for (const [label, size] of [["phone", phone], ["zoomed laptop", { width: 640, height: 400 }]]) {
     const page = await open(size);

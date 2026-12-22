@@ -72,7 +72,7 @@ function showSupporterView(){
   const head=el("tr"); head.append(el("th","Week of"),...areas.map(a=>el("th",a)),el("th","Total")); table.append(head);
   for(const w of weeks){ const tr=el("tr"); const [y,m,d]=w.week.split("-").map(Number);
     tr.append(el("th",new Date(y,m-1,d).toLocaleDateString("en-US",{month:"short",day:"numeric"})),...areas.map(a=>el("td",String(w.areas[a]||0))),el("td",String(w.total))); table.append(tr); }
-  summary.append(table);
+  summary.append(tableScopes(table));
   const recent=activityLog.load().slice(-8).reverse();
   const names=e=>e.type==="story-ended"?(jobCommunity.stories.find(s=>s.id===e.id)?.title||townEvents.events.flatMap(x=>x.stories).find(s=>s.id===e.id)?.title||e.id)
     :e.type==="routine-done"?(dayKit.find(e.id)?.label||"An activity of their own"):e.type==="game-tried"?(playCorner.tiles.find(t=>t.id===e.id)?.label||e.id)
