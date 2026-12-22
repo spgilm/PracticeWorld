@@ -60,3 +60,13 @@ test("things people hold are drawn cleanly, and each place suggests one that exi
   assert.match(props.held("cup",true),/data-prop="cup"/);
   assert.equal(props.held("wave",true),"");
 });
+
+test("the street in Walkable downtown shows the buildings you can walk to",()=>{
+  const ids=require("../src/downtown.js").buildings.map(b=>b.id);
+  assert.equal(ids.length,5);
+  for(const id of ids) assert.ok(Object.hasOwn(art.shopKinds,id),id);
+  for(const phase of art.hours){
+    const mine=art.draw("street",phase,"winter","",ids.map(id=>art.shopKinds[id]));
+    assert.doesNotMatch(mine,/undefined|NaN/); assert.notEqual(mine,art.draw("street",phase,"winter"));
+  }
+});

@@ -5,7 +5,8 @@
 "use strict";
 // Accessible downtown: native controls drive the authoritative path; SVG is decorative.
 function downtownArt(){
- const svg=placeArt.draw("street","downtown-art");
+ // Each building's sign and window match its name, so "Café" is under the cup.
+ const svg=placeArt.draw("street","downtown-art",undefined,{shops:downtown.buildings.map(b=>b.id)});
  svg.setAttribute("viewBox","0 36 720 270");
  return svg;
 }

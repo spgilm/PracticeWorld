@@ -72,31 +72,38 @@ const outdoorArt=(()=>{
   path("M46 12Q56 9 65 14V35Q56 30 46 33Z","#bf674c")+path("M84 12Q74 9 66 14V35Q74 30 84 33Z","#8f4632"),
   circle(60,24,10,"#c9503f")+circle(69,24,10,"#c9503f")+line("M65 15Q65 9 70 7",ink,2.5)+oval(73,11,5,3,"#4f8a49"),
   line("M56 12L76 32M76 12L56 32","#556685",3.5)+`<circle cx="53" cy="34" r="4.5" fill="none" stroke="#556685" stroke-width="3"/><circle cx="79" cy="34" r="4.5" fill="none" stroke="#556685" stroke-width="3"/>`,
-  oval(65,28,10,8,"#7a5a3c")+circle(52,20,4,"#7a5a3c")+circle(60,13,4.4,"#7a5a3c")+circle(70,13,4.4,"#7a5a3c")+circle(78,20,4,"#7a5a3c")
+  oval(65,28,10,8,"#7a5a3c")+circle(52,20,4,"#7a5a3c")+circle(60,13,4.4,"#7a5a3c")+circle(70,13,4.4,"#7a5a3c")+circle(78,20,4,"#7a5a3c"),
+  // A house, a bus and a basketball, for the buildings of Walkable downtown.
+  path("M45 24L66 9L87 24Z","#a4513c")+rect(51,22,30,15,"#c98a5a")+rect(62,26,8,11,"#6d4232")+rect(54,26,6,6,lit)+rect(73,26,6,6,lit),
+  rect(44,11,44,21,"#196c69",5)+repeat(3,i=>rect(48+i*11,15,8,8,"#ffffff",1))+rect(81,15,5,12,"#ffffff",1)+circle(54,33,4,ink)+circle(77,33,4,ink),
+  circle(66,23,13.5,"#d9793c")+line("M66 9.5V36.5M52.5 23H79.5M57 13Q64 23 57 33M75 13Q68 23 75 33","#7a3a1c",1.8)
  ];
  const goods=[
   repeat(3,i=>at(17+i*17,103,rect(0,0,11,12,i%2?"#ffffff":gold,2)+line("M11 3Q16 6 11 9",ink,1.5))),
   repeat(7,i=>rect(16+i*7.5,96-(i%3)*3,6,20+(i%3)*3,["#c9503f","#e9b949","#3d6cb3","#4f8a49"][i%4],1)),
   repeat(8,i=>circle(20+(i%4)*14,110-Math.floor(i/4)*9,6,["#c9503f","#e8963a","#6fa35a"][i%3]))+rect(13,114,56,5,wood),
   repeat(3,i=>at(18+i*17,92,rect(2,8,9,16,["#a5d6e4","#f2b3c9","#cbb6ec"][i],3)+rect(4,2,5,6,ink,1))),
-  at(20,92,path("M4 24Q0 8 14 8Q22 0 30 8Q40 10 38 24Z","#c78c54")+circle(10,14,1.8,ink)+circle(20,14,1.8,ink)+oval(15,18,3,2,ink))
+  at(20,92,path("M4 24Q0 8 14 8Q22 0 30 8Q40 10 38 24Z","#c78c54")+circle(10,14,1.8,ink)+circle(20,14,1.8,ink)+oval(15,18,3,2,ink)),
+  path("M10 69H38Q36 92 18 104L10 106ZM74 69H46Q48 92 66 104L74 106Z","#e9927a")+at(31,96,rect(4,12,14,12,"#cd734b",2)+oval(11,7,9,9,"#4f8a49")),
+  rect(16,78,52,24,paper,2)+line("M20 96H32V86H48V92H64","#c9503f",2.5)+circle(32,86,2.4,ink)+circle(48,92,2.4,ink)+rect(14,108,56,5,wood),
+  circle(24,110,9,"#d9793c")+circle(43,110,9,"#3d6cb3")+circle(62,110,9,"#4f8a49")+path("M34 78H52L49 92H37Z",gold)+rect(40,92,6,6,gold)
  ];
  const walls=["#1f7a73","#c86a4c","#e6a95c","#5d7196","#7fa28f"];
- function shop(i,winter){
+ function shop(i,winter,sells){
   const wall=walls[i], stripe=mix(wall,"#ffffff",.82), low=134-(i%2)*8;
   return rect(0,0,132,low,wall)+rect(0,0,132,low,"#000000",0,see(.03))+rect(-4,-6,140,11,mix(wall,"#000000",.28),2)+
-   rect(18,7,96,33,paper,4)+signs[i]+
+   rect(18,7,96,33,paper,4)+signs[sells]+
    // Awning, window with things for sale, door and step.
    repeat(8,j=>path(`M${j*17.5-4} 46H${j*17.5+13.5}L${j*17.5+14.5} 61Q${j*17.5+5.5} 69 ${j*17.5-5} 61Z`,j%2?stripe:mix(wall,"#000000",.12)))+
-   rect(9,68,66,52,"#dcebee",2)+goods[i]+rect(9,68,66,52,"#ffffff",2,see(.1))+line("M9 68H75V120H9ZM42 68V120",mix(wall,"#000000",.35),3)+
+   rect(9,68,66,52,"#dcebee",2)+goods[sells]+rect(9,68,66,52,"#ffffff",2,see(.1))+line("M9 68H75V120H9ZM42 68V120",mix(wall,"#000000",.35),3)+
    rect(84,68,38,low-68,mix(wall,"#000000",.4),2)+rect(90,75,26,34,"#dcebee",2)+circle(116,118,2.4,gold)+rect(80,low-5,46,6,"#b9b0a2")+
    (winter?path("M-5 -5Q0 -15 20 -13Q44 -19 66 -13Q96 -19 116 -13Q138 -14 137 -4Z",snow)+path("M-5 46Q30 39 66 43Q104 39 138 46L138 50H-5Z",snow):"");
  }
  const shopAt=i=>[6+i*144,101+(i%2)*16];
- function street(season){
+ function street(season,shops){
   const winter=season==="winter";
   return rect(0,224,720,70,winter?"#e6edf2":"#d9cfc0")+repeat(12,i=>line(`M${i*66-20} 230L${i*66-44} 290`,winter?"#d3dde4":"#c5b9a6",2))+
-   repeat(5,i=>at(...shopAt(i),shop(i,winter)))+
+   repeat(5,i=>at(...shopAt(i),shop(i,winter,shops[i])))+
    rect(0,288,720,9,winter?"#cfd9e0":"#b7ad9f")+rect(0,297,720,63,"#4f6073")+repeat(8,i=>rect(i*96+10,326,56,6,"#f5e6b8",3))+
    (winter?path("M0 297Q60 306 130 299T270 300T420 299T560 301T720 298V290H0Z",snow)+path("M0 360V350Q70 340 150 351T330 349T520 351T720 346V360Z",snow):"")+
    at(196,258,rect(0,0,30,22,"#8a5a3c",4)+(winter?oval(15,-1,16,6,snow):repeat(6,i=>circle(3+i*5,-3-(i%2)*4,5,season==="fall"?["#e08a3c","#c9503f"][i%2]:["#f2a6c2","#ffd65a","#c39bff"][i%3]))))+
@@ -147,10 +154,10 @@ const outdoorArt=(()=>{
  }
 
  // ---- Light and weather ----
- function lights(kind,phase){
+ function lights(kind,phase,shops){
   if(!dark(phase)) return "";
   const glow=phase==="night"?.95:.8;
-  if(kind==="street") return repeat(5,i=>{ const [x,y]=shopAt(i); return at(x,y,rect(10.5,69.5,30,49,lit,1,see(glow*.72))+rect(43.5,69.5,30,49,lit,1,see(glow*.72))+rect(90,75,26,34,lit,2,see(glow))+goodsShadow(i))+path(`M${x+6} 240H${x+78}L${x+92} 276H${x-8}Z`,lit,see(.2)); })+lampLight(286)+lampLight(430);
+  if(kind==="street") return repeat(5,i=>{ const [x,y]=shopAt(i); return at(x,y,rect(10.5,69.5,30,49,lit,1,see(glow*.72))+rect(43.5,69.5,30,49,lit,1,see(glow*.72))+rect(90,75,26,34,lit,2,see(glow))+goodsShadow(shops[i]))+path(`M${x+6} 240H${x+78}L${x+92} 276H${x-8}Z`,lit,see(.2)); })+lampLight(286)+lampLight(430);
   if(kind==="bus") return repeat(5,i=>rect(401+i*50,137,42,42,lit,5,see(glow)))+rect(652,134,16,96,lit,5,see(glow*.8))+rect(672,134,16,96,lit,5,see(glow*.8))+path("M382 214L250 250V286L382 228Z","#ffe9b0",see(.2))+rect(380,214,12,14,"#fff6d8",4)+rect(62,90,196,100,"#fff0c0",0,see(.13))+rect(212,108,40,58,paper,3,see(.75));
   if(kind==="garden") return at(560,70,rect(16,86,26,24,lit,3,see(glow))+rect(100,86,26,24,lit,3,see(glow)))+repeat(9,i=>circle(260+i*26,150+Math.sin(i*.8)*8,4,"#ffe7a8")+circle(260+i*26,150+Math.sin(i*.8)*8,9,"#ffe7a8",see(.2)));
   if(kind==="yard") return rect(82,83,56,85,lit,2,see(glow))+rect(142,83,56,85,lit,2,see(glow));
@@ -178,14 +185,16 @@ const outdoorArt=(()=>{
   * @param {string} phase morning, day, evening or night.
   * @param {string} season winter, spring, summer, fall or none.
   * @param {string} extra Art for things the town has gained, drawn in front of the shops.
+  * @param {number[]} shops What each of the five buildings on the street is; see `shopKinds`.
   */
- function draw(kind,phase="day",season="none",extra=""){
+ function draw(kind,phase="day",season="none",extra="",shops=[0,1,2,3,4]){
   const trees=kind==="street"?tree(120,season,.62,1,136)+tree(552,season,.62,2,136):kind==="park"?tree(24,season,1.02,1)+tree(224,season,.8,3)+tree(632,season,1.02,2)+lamp(226):"";
   // Shops hide the lower windows of the city behind them, so those are not drawn.
-  return '<g class="scene-sky">'+sky(phase)+clouds(phase)+skyline(phase,season,kind==="street"||kind==="yard"?1:3)+'</g>'+shade(fronts[kind](season)+extra+trees,phase)+lights(kind,phase)+traffic(kind,phase)+weather(season,phase);
+  return '<g class="scene-sky">'+sky(phase)+clouds(phase)+skyline(phase,season,kind==="street"||kind==="yard"?1:3)+'</g>'+shade(fronts[kind](season,shops)+extra+trees,phase)+lights(kind,phase,shops)+traffic(kind,phase)+weather(season,phase);
  }
  /** The view through a window indoors. */
  const view=(phase="day",season="none")=>sky(phase)+skyline(phase,season);
- return {draw,view,mix,shade,kinds:Object.keys(fronts),hours:Object.keys(hours)};
+ const shopKinds=Object.freeze({cafe:0,library:1,store:2,salon:3,pets:4,home:5,bus:6,center:7});
+ return {draw,view,mix,shade,shopKinds,kinds:Object.keys(fronts),hours:Object.keys(hours)};
 })();
 if(typeof module==="object"&&module.exports) module.exports=outdoorArt;

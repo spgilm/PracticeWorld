@@ -261,7 +261,7 @@ const placeArt=(()=>{
   return g?'<g class="scene-growth">'+g+'</g>':"";
  }
  const cache=new Map();
- /** `state` is what a hobby scene should show; see hobby-art.js. */
+ /** `state` is what a hobby scene should show (hobby-art.js), or {shops} for the street: the five buildings from left to right. */
  function draw(setting,cls="avatar-backdrop",when,state){
   const kind=Object.hasOwn(aliases,setting)?aliases[setting]:setting;
   const outdoor=outdoorArt.kinds.includes(kind);
@@ -275,14 +275,15 @@ const placeArt=(()=>{
    return svg;
   }
   const grown=kind==="street"?(globalThis.townGrowth?.current()||[]).map(f=>f.id):[];
-  const key=[kind,sky.phase,sky.season,...grown].join("|");
+  const shops=kind==="street"&&state?.shops?.map(id=>outdoorArt.shopKinds[id]);
+  const key=[kind,sky.phase,sky.season,shops||"",...grown].join("|");
   if(!cache.has(key)){
    const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");
    svg.setAttribute("viewBox","0 0 720 360");svg.setAttribute("preserveAspectRatio","xMidYMid slice");
    svg.setAttribute("aria-hidden","true");svg.dataset.setting=kind;
    if(outdoor){svg.dataset.phase=sky.phase;svg.dataset.season=sky.season;}
    if(grown.length) svg.dataset.growth=grown.join(" ");
-   svg.innerHTML=(outdoor?outdoorArt.draw(kind,sky.phase,sky.season,growth(grown)):inside(kind,sky.phase,sky.season))+finish(outdoor);
+   svg.innerHTML=(outdoor?outdoorArt.draw(kind,sky.phase,sky.season,growth(grown),shops||undefined):inside(kind,sky.phase,sky.season))+finish(outdoor);
    cache.set(key,svg);
   }
   const copy=cache.get(key).cloneNode(true);copy.classList.add(...cls.split(" "));return copy;
