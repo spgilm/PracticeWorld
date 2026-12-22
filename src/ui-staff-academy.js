@@ -511,7 +511,11 @@ function showStaffAcademy(courseId, assignment) {
     }
   }
 
-  function practice(c, path, intro = false) {
+  /** The choice made at a step of a path. */
+  const picked = (story, path, i) => story.nodes[path[i].node].choices.find(choice => choice.label === path[i + 1].history.at(-1).label);
+  /** Which way each choice went in this visit, so the same choice can go another way the next time. */
+  const went = new Map();
+  function practice(c, path, intro = false, another = false) {
     const wrap = el("section", undefined, "academy-practice");
     const story = c.scenario,
       state = path.at(-1),
@@ -522,23 +526,39 @@ function showStaffAcademy(courseId, assignment) {
     const { scene, words } = storySpread(wrap);
     scene.append(sceneWithPeople(c.setting, "role-scene", c.cast));
     words.append(title);
+    if (another) words.append(el("p", staffT("Same choice, another day. This time it goes differently."), "story-another"));
     if (last) words.append(el("p", staffT(last.feedback), "lesson-feedback"));
     words.append(el("p", staffT(node.text), node.end ? "lesson-outcome" : "lesson-prompt"));
-    const redraw = next => {
-      const fresh = practice(c, next);
+    const redraw = (next, changed = false) => {
+      const fresh = practice(c, next, false, changed);
       wrap.replaceWith(fresh);
       fresh.querySelector("h4").focus();
     };
+    /** People don’t always answer the same way. The first time goes as written (engine.js, wayFor). */
+    const take = (before, index) => {
+      const from = before.at(-1),
+        key = story.id + "|" + from.node + "|" + index,
+        taken = went.get(key) || [],
+        way = E.wayFor(story, from, index, [], taken);
+      went.set(key, [...taken, way]);
+      redraw([...before, E.select(story, from, index, way)], taken.length > 0 && taken.at(-1) !== way);
+    };
     if (!node.end) {
       const choices = el("div", undefined, "lesson-choices");
-      node.choices.forEach((option, index) =>
-        choices.append(button(staffT(option.label), () => redraw([...path, E.select(story, state, index)]), "lesson-answer"))
-      );
+      node.choices.forEach((option, index) => choices.append(button(staffT(option.label), () => take(path, index), "lesson-answer")));
       words.append(choices);
       if (intro) courseScenes.play(wrap, c.id, choices);
     }
     const nav = el("div", undefined, "day-actions");
     if (path.length > 1) nav.append(button(staffT("Go back one step"), () => redraw(path.slice(0, -1))));
+    // The first choice here that can go another way.
+    const again = path.findIndex((step, i) => i < path.length - 1 && picked(story, path, i).or);
+    if (node.end && again >= 0)
+      nav.append(
+        button(staffT("Same choice, another day"), () =>
+          take(path.slice(0, again + 1), story.nodes[path[again].node].choices.indexOf(picked(story, path, again)))
+        )
+      );
     if (node.end)
       nav.append(
         button(staffT("Try it again"), () => redraw([E.begin(story)])),

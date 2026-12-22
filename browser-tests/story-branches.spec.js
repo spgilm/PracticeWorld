@@ -65,3 +65,26 @@ test("a place saved in a story is there after a reload, can go on or start over,
   await expect(dialog.getByRole("heading",{name:/Outcome/})).toBeVisible();
   expect(await page.evaluate(()=>localStorage.getItem("practiceworld.story-places.v1"))).toBe("{}");
 });
+
+test("a staff scenario answers another way the second time, in the staff language too",async({page})=>{
+  await page.emulateMedia({reducedMotion:"reduce"});
+  await page.setViewportSize({width:1280,height:800});
+  await page.goto(url);
+  await page.evaluate(()=>openStaffAcademy("falls"));
+  const dialog=page.locator("dialog.staff-academy"), first="Turn on another light, move the basket and offer to walk with her";
+  await press(dialog,"Practice");
+  await press(dialog,first);
+  await expect(dialog.locator(".lesson-feedback")).toContainText("Rosa takes your arm");
+  await press(dialog,"Ask when it started, and tell the nurse today");
+  await press(dialog,"Same choice, another day");
+  await expect(dialog.locator(".story-another")).toContainText("This time it goes differently");
+  await expect(dialog.locator(".lesson-feedback")).toContainText("“Leave me alone. I can walk,” says Rosa.");
+  await press(dialog,"Walk ahead of her, turn on the light and clear the way");
+  await expect(dialog.locator(".lesson-prompt")).toContainText("dizzy all week");
+  await page.keyboard.press("Escape");
+  await page.evaluate(()=>{ practiceLanguage.set("es"); return practiceLanguage.prepare(); });
+  await page.evaluate(()=>openStaffAcademy("falls"));
+  await press(dialog,"Practicar");
+  await press(dialog,await page.evaluate(label=>staffT(label),first));
+  await expect(dialog.locator(".lesson-feedback")).toBeVisible();
+});

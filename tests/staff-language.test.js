@@ -21,7 +21,7 @@ function staffStrings(){
   stateIndex.regions.forEach(add); stateIndex.list.forEach(s=>add(s.name));
   for(const c of academy.courses){
     add(c.title); add(c.summary); c.points.forEach(add);
-    for(const n of Object.values(c.scenario.nodes)){ add(n.text); (n.choices||[]).forEach(ch=>{ add(ch.label); add(ch.feedback); }); }
+    for(const n of Object.values(c.scenario.nodes)){ add(n.text); (n.choices||[]).forEach(ch=>{ add(ch.label); add(ch.feedback); (ch.or||[]).forEach(r=>add(r.feedback)); }); }
     for(const [p,o,,w] of c.check){ add(p); o.forEach(add); add(w); }
   }
   const ethics=require("../src/ethics-code.js");

@@ -1835,6 +1835,14 @@ const staffAcademy = (() => {
   Object.assign(sources, more.sources);
   more.add({ course, q, end, mix });
 
+  // The shorter scenarios can go another way (staff-branches.js).
+  const node = typeof module !== "undefined",
+    paths = node ? require("./story-paths.js") : storyPaths;
+  paths.apply(
+    courses.map(c => c.scenario),
+    (node ? require("./staff-branches.js") : staffBranches).paths
+  );
+
   // State rules live in src/states/ (one file per state, loaded when picked). In Node every state loads now.
   const rules = typeof module !== "undefined" ? require("./states/index.js") : null;
   if (rules) Object.assign(sources, rules.refs);
