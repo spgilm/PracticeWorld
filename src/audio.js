@@ -31,9 +31,11 @@
     return out;
   }
   function localVoice(voices, lang = "en") {
+    const normalize = value => value.toLowerCase().replaceAll("_", "-");
+    const target = normalize(lang);
     return (
-      voices.find(v => v.localService && v.lang.toLowerCase() === lang.toLowerCase()) ||
-      voices.find(v => v.localService && v.lang.toLowerCase().split("-")[0] === lang.toLowerCase().split("-")[0]) ||
+      voices.find(v => v.localService && normalize(v.lang) === target) ||
+      voices.find(v => v.localService && normalize(v.lang).split("-")[0] === target.split("-")[0]) ||
       null
     );
   }
@@ -57,7 +59,11 @@
   function chooseVoice(voices, name = "", lang = "en-US") {
     const english = /^en/i.test(lang),
       available = voiceList(voices, lang);
-    return (english && available.find(v => name && v.voiceURI === name)) || localVoice(available, english ? "en-US" : lang);
+    return (
+      (english && available.find(v => name && v.voiceURI === name)) ||
+      available.find(v => v.default === true) ||
+      localVoice(available, english ? "en-US" : lang)
+    );
   }
   function voiceStatus(voices) {
     const count = voiceList(voices).length;
@@ -125,10 +131,24 @@
       }
       const permitted = allowSystem && settings.authored === true;
       let voice = null,
-        voices = [];
+        voices = [],
+        alternatives = [];
       try {
         voices = synth.getVoices();
         voice = chooseVoice(voices, voiceId, settings.lang || "en-US");
+        // Some Android voices are listed as local but never start. Only other eligible local voices
+        // may retry private speech. Bound the number of distinct attempts, even with a long inventory.
+        if (voice) {
+          const seen = new Set([voice.voiceURI || voice]);
+          alternatives = voiceList(voices, settings.lang || "en-US")
+            .filter(v => {
+              const key = v.voiceURI || v;
+              if (seen.has(key)) return false;
+              seen.add(key);
+              return true;
+            })
+            .slice(0, 4);
+        }
       } catch {
         if (!permitted) {
           notify("Unable to inspect local speech voices.");
@@ -178,8 +198,9 @@
         function retry() {
           if (settled || owner !== generation) return;
           settled = true;
-          if (permitted && !defaultRoute && !started) {
-            defaultRoute = true;
+          if (!defaultRoute && !started && (alternatives.length || permitted)) {
+            if (alternatives.length) voice = alternatives.shift();
+            else defaultRoute = true;
             try {
               synth.cancel();
             } catch {}
@@ -192,7 +213,7 @@
         u.onstart = () => {
           if (owner === generation && !settled) {
             started = true;
-            events.start?.(settings);
+            events.start?.(settings, !defaultRoute && voice?.localService === true ? voice : null);
           }
         };
         u.onend = () => {
@@ -205,7 +226,7 @@
         try {
           // Resume even when a platform incorrectly reports paused=false.
           synth.resume?.();
-          events.request?.(retry);
+          events.request?.(retry, !defaultRoute && alternatives.length > 0);
           synth.speak(u);
         } catch {
           retry();
@@ -259,13 +280,14 @@
     }
   }
   const ctl = controller(window.speechSynthesis, window.SpeechSynthesisUtterance, notify, {
-    request(retry) {
+    request(retry, anotherLocalVoice) {
       clearWatch();
       globalThis.characterSpeechState?.(null);
-      watchdog = setTimeout(retry, 4500);
+      watchdog = setTimeout(retry, anotherLocalVoice ? 3000 : 4500);
     },
-    start(settings) {
+    start(settings, voice) {
       clearWatch();
+      rememberRecoveredVoice(voice);
       globalThis.characterSpeechState?.(settings.authored === true ? settings.character : null);
     },
     complete() {
@@ -345,6 +367,32 @@
     focusAudio = document.getElementById("audio-focus"),
     scanAudio = document.getElementById("audio-scan"),
     voiceSelect = document.getElementById("audio-voice");
+  const VOICE_KEY = "practiceworld.speech-voice.v1";
+  const validVoiceId = id => typeof id === "string" && id.length > 0 && id.length <= 512;
+  let rememberedVoice = "";
+  try {
+    const saved = localStorage.getItem(VOICE_KEY);
+    if (validVoiceId(saved)) rememberedVoice = saved;
+  } catch {}
+  /** Keep a device-specific preference even when the voice inventory is temporarily empty. */
+  function rememberVoice(id) {
+    rememberedVoice = validVoiceId(id) ? id : "";
+    try {
+      if (rememberedVoice) localStorage.setItem(VOICE_KEY, rememberedVoice);
+      else localStorage.removeItem(VOICE_KEY);
+    } catch {}
+  }
+  /** If a listed local voice failed and another starts, make the recovered choice visible and reusable. */
+  function rememberRecoveredVoice(voice) {
+    const id = voice?.voiceURI;
+    if (!validVoiceId(id) || voice.localService !== true || !/^en(?:[-_]|$)/i.test(voice.lang)) return;
+    if (![...voiceSelect.options].some(o => o.value === id)) refreshVoices();
+    if (voiceSelect.value !== id && [...voiceSelect.options].some(o => o.value === id)) {
+      voiceSelect.value = id;
+      ctl.setVoice(id);
+      rememberVoice(id);
+    }
+  }
   let listening = false,
     last = null,
     lastAutomatic = "",
@@ -505,15 +553,16 @@
     try {
       voices = voiceList(window.speechSynthesis?.getVoices() || []);
     } catch {}
-    const selected = voiceSelect.value;
+    const named = voices.filter(v => validVoiceId(v.voiceURI));
+    const selected = chooseVoice(named, rememberedVoice || voiceSelect.value);
     voiceSelect.replaceChildren(new Option("Automatic local voice", ""));
-    for (const v of voices) {
-      if (typeof v.voiceURI === "string" && v.voiceURI) voiceSelect.add(new Option(v.name || v.lang, v.voiceURI));
-    }
-    if ([...voiceSelect.options].some(o => o.value === selected)) voiceSelect.value = selected;
-    else ctl.setVoice("");
+    for (const v of named) voiceSelect.add(new Option(v.name || v.lang, v.voiceURI));
+    // Android can report voices only after a gesture or after the first voiceschanged event.
+    // When a named local voice appears, select it explicitly rather than leaving the automatic placeholder.
+    voiceSelect.value = selected?.voiceURI || "";
+    ctl.setVoice(voiceSelect.value);
     document.getElementById("audio-availability").textContent = voices.length
-      ? voiceStatus(voices)
+      ? voiceStatus(voices) + " If one is silent, choose another. Your selection is remembered on this device."
       : "Game narration uses the system voice. Private messages still need a local English voice.";
     return voices;
   }
@@ -576,6 +625,7 @@
     );
   });
   document.getElementById("audio-settings").addEventListener("click", () => {
+    refreshVoices();
     toolbar.showModal();
     document.getElementById("audio-listen").focus();
     readAuthored("Audio settings. Choose listen mode, voice, speed, or spoken scanning.");
@@ -636,10 +686,18 @@
     bank.stop();
     ctl.stop();
     ctl.setVoice(voiceSelect.value);
+    rememberVoice(voiceSelect.value);
     say("Voice selected.");
   });
   window.speechSynthesis?.addEventListener?.("voiceschanged", refreshVoices);
-  refreshVoices();
+  if (!refreshVoices().length) {
+    // A few Android engines populate the inventory late without firing voiceschanged reliably.
+    for (const delay of [500, 1500, 4000, 8000]) {
+      setTimeout(() => {
+        if (voiceSelect.options.length === 1) refreshVoices();
+      }, delay);
+    }
+  }
   auto.addEventListener("change", () => {
     if (auto.checked) readFocus();
     else stop();

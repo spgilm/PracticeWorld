@@ -71,3 +71,65 @@ test("authored staff training uses the system voice when local voices are not li
   await page.evaluate(()=>practiceLanguage.read("Staff academy"));
   expect(await page.evaluate(()=>window.mobileSpoken)).toEqual([{text:"Staff academy",lang:"en-US"}]);
 });
+
+/** A mobile inventory can appear late, and a listed default voice can fail to start. */
+async function namedVoices(page,{late=false,stall=false}={}){
+  await page.addInitScript(({late,stall})=>{
+    window.voiceRequests=[];
+    window.phoneVoices=Array.from({length:5},(_,i)=>({localService:true,lang:"en-US",voiceURI:"phone-"+i,name:"Phone voice "+(i+1),default:i===0}));
+    window.phoneVoices.push({localService:false,lang:"en-US",voiceURI:"remote",name:"Remote voice"});
+    window.availablePhoneVoices=late?[]:window.phoneVoices;
+    const synth=new EventTarget();
+    Object.assign(synth,{
+      getVoices:()=>window.availablePhoneVoices,cancel(){},resume(){},
+      speak(u){
+        window.voiceRequests.push({text:u.text,voice:u.voice?.voiceURI||null,local:u.voice?.localService===true});
+        if(stall&&u.voice?.voiceURI==="phone-0") return;
+        u.onstart?.();u.onend?.();
+      }
+    });
+    Object.defineProperty(window,"speechSynthesis",{value:synth});
+    window.SpeechSynthesisUtterance=class{constructor(text){this.text=text;}};
+  },{late,stall});
+  await page.goto(url);
+}
+async function revealPhoneVoices(page){
+  await page.evaluate(()=>{
+    window.availablePhoneVoices=window.phoneVoices;
+    speechSynthesis.dispatchEvent(new Event("voiceschanged"));
+  });
+}
+test("Android selects a named local default when voices arrive and remembers a manually chosen local voice",async({page})=>{
+  await namedVoices(page,{late:true});
+  await expect(page.locator("#audio-voice")).toHaveValue("");
+  await revealPhoneVoices(page);
+  await expect(page.locator("#audio-voice")).toHaveValue("phone-0");
+  await expect(page.locator("#audio-voice option")).toHaveCount(6);
+  await page.getByRole("button",{name:/Audio settings/}).tap();
+  await page.getByLabel("Local speech voice").selectOption("phone-3");
+  expect(await page.evaluate(()=>localStorage.getItem("practiceworld.speech-voice.v1"))).toBe("phone-3");
+  await page.reload();
+  await expect(page.locator("#audio-voice")).toHaveValue("");
+  await revealPhoneVoices(page);
+  await expect(page.locator("#audio-voice")).toHaveValue("phone-3");
+  await page.getByRole("button",{name:"Open talk board",exact:true}).tap();
+  const talk=page.locator("#shared-aac");
+  await talk.getByRole("button",{name:"I",exact:true}).tap();
+  await talk.getByRole("button",{name:"Say it",exact:true}).tap();
+  expect(await page.evaluate(()=>window.voiceRequests.filter(x=>x.text==="I.").at(-1))).toEqual({text:"I.",voice:"phone-3",local:true});
+});
+test("Android retries a stalled named local voice, selects the recovered one and keeps private AAC local",async({page})=>{
+  await namedVoices(page,{stall:true});
+  await expect(page.locator("#audio-voice")).toHaveValue("phone-0");
+  await page.getByRole("button",{name:"Start with audio"}).tap();
+  await expect(page.locator("#audio-voice")).toHaveValue("phone-1",{timeout:8000});
+  expect(await page.evaluate(()=>localStorage.getItem("practiceworld.speech-voice.v1"))).toBe("phone-1");
+  expect(await page.evaluate(()=>window.voiceRequests.map(x=>x.voice).slice(0,2))).toEqual(["phone-0","phone-1"]);
+  await page.getByRole("button",{name:"Open talk board",exact:true}).tap();
+  const talk=page.locator("#shared-aac");
+  await talk.getByRole("button",{name:"I",exact:true}).tap();
+  await talk.getByRole("button",{name:"Say it",exact:true}).tap();
+  const requests=await page.evaluate(()=>window.voiceRequests.filter(x=>x.text==="I."));
+  expect(requests.length).toBeGreaterThan(0);
+  expect(requests.every(x=>x.voice==="phone-1"&&x.local)).toBe(true);
+});

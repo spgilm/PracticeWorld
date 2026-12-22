@@ -157,3 +157,5 @@ Back to the [roadmap](../ROADMAP.md). Shared conventions are at the top of [phas
 
 
 **Mobile narration follow-up (December 22, 2026):** Explicit authored read-aloud controls now use the shared system-voice fallback when Android Chrome reports no local voices. Custom stories, AAC and private drafts stay local-only. Recorded-story cancellation and zero-offset playback, bounded recording fallback, and a new phone route/tab regression are covered by this change; live-device audibility remains to be confirmed.
+
+**Android named voice follow-up (December 22, 2026):** after a real-device report that a manually selected local voice works while automatic selection can be silent, the audio controller explicitly selects a named local default, remembers the chosen voice, refreshes delayed inventories and tries distinct eligible local voices on startup failure. Test actual phone playback after CI and deployment; private drafts still cannot use system fallback.

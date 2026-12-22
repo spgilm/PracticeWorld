@@ -39,3 +39,45 @@ test("reported English system voice remains first fallback and can recover to de
  ctl.setSystemVoice(true);ctl.speak("Authored",{authored:true});
  assert.equal(queue[0].voice,remote);queue[0].onerror();assert.equal(queue[1].voice,undefined);
 });
+
+test("reported default local English voice is preferred, unless a named local voice was chosen",()=>{
+ const first={localService:true,lang:"en-US",voiceURI:"first"},preferred={localService:true,lang:"en_GB",voiceURI:"preferred",default:true},remote={localService:false,lang:"en-US",voiceURI:"remote",default:true};
+ assert.equal(A.chooseVoice([first,remote,preferred]),preferred);
+ assert.equal(A.chooseVoice([first,remote,preferred],"first"),first);
+ assert.equal(A.chooseVoice([preferred],"remote"),preferred);
+ assert.equal(A.chooseVoice([{localService:true,lang:"en_US"}]).lang,"en_US");
+});
+function multi(voices){
+ const queue=[],requests=[],started=[],notices=[];
+ const ctl=A.controller({getVoices:()=>voices,cancel(){},resume(){},speak:u=>queue.push(u)},class U{constructor(text){this.text=text;}},t=>notices.push(t),{request:(retry,hasAlternative)=>requests.push({retry,hasAlternative}),start:(_,voice)=>started.push(voice)});
+ return {ctl,queue,requests,started,notices};
+}
+const local=id=>({localService:true,lang:"en-US",voiceURI:id});
+test("private speech retries another named local voice if the first does not start",()=>{
+ const a=local("a"),b=local("b"),remote={localService:false,lang:"en-US",voiceURI:"remote"};
+ const m=multi([a,remote,b]);m.ctl.setSystemVoice(true);m.ctl.setVoice("a");m.ctl.speak("Private");
+ assert.equal(m.queue[0].voice,a);assert.equal(m.requests[0].hasAlternative,true);
+ m.requests[0].retry();assert.equal(m.queue[1].voice,b);
+ m.queue[0].onerror();assert.equal(m.queue.length,2);
+ m.queue[1].onstart();assert.deepEqual(m.started,[b]);
+ m.queue[1].onend();assert.equal(m.ctl.isActive(),false);
+});
+test("exhausting local voices never sends a private message to a default or remote route",()=>{
+ const a=local("a"),b=local("b");const m=multi([a,b,{localService:false,lang:"en-US",default:true}]);
+ m.ctl.setSystemVoice(true);m.ctl.speak("Private",{systemDefault:true});
+ m.queue[0].onerror();m.queue[1].onerror();
+ assert.deepEqual(m.queue.map(u=>u.voice),[a,b]);assert.equal(m.ctl.isActive(),false);
+});
+test("a started utterance is not repeated on another voice, and stop invalidates retries",()=>{
+ const m=multi([local("a"),local("b")]);m.ctl.speak("Private");
+ m.queue[0].onstart();m.queue[0].onerror();assert.equal(m.queue.length,1);
+ m.ctl.speak("Next");const retry=m.requests[1].retry;m.ctl.stop();retry();assert.equal(m.queue.length,2);
+});
+test("local retries are distinct and bounded to five voices, then authored default",()=>{
+ const voices=Array.from({length:9},(_,i)=>local(String(i)));
+ const m=multi([voices[0],{...voices[0]},...voices.slice(1)]);
+ m.ctl.setSystemVoice(true);m.ctl.speak("Authored",{authored:true});
+ for(let i=0;i<6;i++)m.queue[i].onerror();
+ assert.deepEqual(m.queue.map(u=>u.voice?.voiceURI),["0","1","2","3","4",undefined]);
+ assert.equal(m.ctl.isActive(),false);
+});
