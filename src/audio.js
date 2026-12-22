@@ -116,7 +116,7 @@
     }
     /**
      * Speak bounded chunks. Authored speech may use system default only after opt-in.
-     * A failed explicit voice gets one system-default retry; private speech never does.
+     * Failed startups try bounded eligible local alternatives; only authored speech may retry with the system default.
      * @param {string} text Transient message.
      * @param {object} settings Authored flag, character, tone and optional explicit system route.
      * @returns {boolean} Whether a playback request was admitted (not proof of audibility).
