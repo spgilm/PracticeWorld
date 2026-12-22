@@ -29,7 +29,7 @@ test("an unknown deep link goes Home",async({page})=>{
 test("the About page has live numbers, working buttons and no axe violations",async({page})=>{
   await page.goto(url+"about.html");
   await expect(page.getByRole("heading",{level:1})).toHaveText("Practice everyday life at your own pace.");
-  await expect(page.locator("#facts li")).toHaveCount(6);
+  await expect(page.locator("#facts li")).toHaveCount(7);
   await expect(page.locator("#facts li").first().locator("strong")).toHaveText(/^\d[\d,]*$/);
   const results=await new AxeBuilder({page}).exclude(".phone img").analyze();
   expect(results.violations.map(v=>v.id)).toEqual([]);

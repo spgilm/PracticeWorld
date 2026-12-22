@@ -2785,6 +2785,7 @@ body.pictures-first .lesson-prompt,body.pictures-first .lesson-outcome{font-size
 #sync-status[data-state="offline"],#sync-status[data-state="error"]{background:#fff4d6;color:#6b4a00}
 #sync-status[data-state="too-big"]{background:#fff4f2;color:#8c1d18}
 .account-screen .sync-panel{margin:1rem 0;padding:.8rem;border:2px solid #cfe3dc;border-radius:.8rem}
+.account-screen .photo-sync-panel{margin-top:1rem;padding-top:.8rem;border-top:2px solid #cfe3dc}
 
 /* Real photos beside the drawings (off by default) */
 .real-photo{margin:.6rem 0}

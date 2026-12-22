@@ -72,8 +72,10 @@ function openInterviewStudio() {
       for (const c of kept) {
         const box = el("article", undefined, "interview-clip"), row = el("div", undefined, "day-actions"), days = V.daysLeft(c), q = K.find(c.question);
         if (!q) continue;
-        row.append(button(c.keep ? "Stop keeping it" : "Keep it longer", async () => { await V.change(c, { keep: !c.keep }); record(id); }), button("Delete this recording", async () => { await V.remove(c.id); record(id); announce("Deleted."); }));
-        box.append(el("h4", q.q), media(c), ...(c.liked ? [el("p", "I liked: " + c.liked)] : []), ...(c.trying ? [el("p", "Next time: " + c.trying)] : []), el("p", c.keep ? "Kept until you delete it." : "Deleted in " + days + (days === 1 ? " day." : " days."), "vs-note"), row);
+        row.append(button(c.keep ? "Stop keeping it" : "Keep it longer", async () => { await V.change(c, { keep: !c.keep }); record(id); }), button("Delete this recording", event => { sure.hidden = false; event.currentTarget.hidden = true; sure.querySelector("button").focus(); }));
+        const sure = el("div", undefined, "day-actions"); sure.hidden = true;
+        sure.append(el("p", "Delete this recording? It can't be brought back."), button("Yes, delete it", async () => { await V.remove(c.id); record(id); announce("Deleted."); }), button("Keep it", () => { sure.hidden = true; row.lastElementChild.hidden = false; row.lastElementChild.focus(); }));
+        box.append(el("h4", q.q), media(c), ...(c.liked ? [el("p", "I liked: " + c.liked)] : []), ...(c.trying ? [el("p", "Next time: " + c.trying)] : []), el("p", c.keep ? "Kept until you delete it." : "Deleted in " + days + (days === 1 ? " day." : " days."), "vs-note"), row, sure);
         clips.append(box);
       }
     }

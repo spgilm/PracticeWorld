@@ -14,14 +14,15 @@ const myGarden=(()=>{
   const daysBetween=(a,b)=>{ const [y,m,d]=a.split("-").map(Number), [Y,M,D]=b.split("-").map(Number); return Math.round((Date.UTC(Y,M-1,D)-Date.UTC(y,m-1,d))/DAY); };
   const season=d=>["winter","winter","spring","spring","spring","summer","summer","summer","fall","fall","fall","winter"][d.getMonth()];
   /** How much a plant grows in one day: faster in a season it likes, slowly in winter, never backward. */
+  const isDay=v=>typeof v==="string"&&/^\d{4}-\d\d-\d\d$/.test(v);
   const speed=(plant,when)=>plant.like.includes(when)?1.5:when==="winter"?.5:1;
   const fresh=()=>({plots:Array(PLOTS).fill(null),basket:{},jar:0,shared:0,last:""});
   function clean(raw){
     const s=fresh(); if(!raw||typeof raw!=="object") return s;
-    if(Array.isArray(raw.plots)) raw.plots.slice(0,PLOTS).forEach((p,i)=>{ if(p&&find(p.k)&&Number.isFinite(p.g)) s.plots[i]={k:p.k,g:Math.min(99,Math.max(0,p.g)),w:/^\d{4}-\d\d-\d\d$/.test(p.w)?p.w:""}; });
+    if(Array.isArray(raw.plots)) raw.plots.slice(0,PLOTS).forEach((p,i)=>{ if(p&&find(p.k)&&Number.isFinite(p.g)) s.plots[i]={k:p.k,g:Math.min(99,Math.max(0,p.g)),w:isDay(p.w)?p.w:""}; });
     for(const x of kinds) if(Number.isInteger(raw.basket?.[x.id])&&raw.basket[x.id]>0) s.basket[x.id]=Math.min(999,raw.basket[x.id]);
     for(const f of ["jar","shared"]) if(Number.isInteger(raw[f])&&raw[f]>=0) s[f]=Math.min(1e7,raw[f]);
-    if(/^\d{4}-\d\d-\d\d$/.test(raw.last)) s.last=raw.last; return s;
+    if(isDay(raw.last)) s.last=raw.last; return s;
   }
   /**
    * Brings the garden up to today. Each day since the last visit counts in its own season, up to 60 days.

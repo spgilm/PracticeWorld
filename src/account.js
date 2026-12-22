@@ -64,6 +64,14 @@ const accountKit=(()=>{
     }
     /** Make sure this user has a profile row (no name needed). */
     const ensureProfile=c=>user?c.from("profiles").upsert({id:user.id},{onConflict:"id",ignoreDuplicates:true}):null;
+    async function dropPhotos(c){
+      const store=c.storage.from("pw-photos");
+      for(let n=1;n<=8;n++){
+        const folder=user.id+"/p"+n, {data,error}=await store.list(folder,{limit:1000});
+        if(error) throw error;
+        if(data?.length){ const r=await store.remove(data.map(f=>folder+"/"+f.name)); if(r.error) throw r.error; }
+      }
+    }
     const api={
       CONFIG,friendly,snapshot,hasSaved,restore,
       onChange:f=>{ listeners.add(f); return ()=>listeners.delete(f); },
@@ -83,8 +91,11 @@ const accountKit=(()=>{
         return guard(async c=>{ const {error}=await c.auth.updateUser({email:value}); if(!error) set("signed-in","Check your email to confirm. Then this account is yours to keep."); return {error}; });
       },
       signOut:()=>guard(async c=>{ const {error}=await c.auth.signOut(); if(!error){ user=null; set("signed-out","You're signed out. Everything on this device is still here."); } return {error}; }),
+      /** Deletes every saved photo copy. Storage files don't go with the account by themselves, so this comes first. */
+      removePhotos:()=>user&&client?.storage?dropPhotos(client):Promise.resolve(),
       /** Deletes the account and its cloud copy. Things on this device stay. */
       deleteAccount:()=>guard(async c=>{
+        if(c.storage) await dropPhotos(c);
         const {error}=await c.rpc("pw_delete_my_account");
         if(error) return {error};
         await c.auth.signOut({scope:"local"});

@@ -4,7 +4,7 @@ const test=require("node:test"), assert=require("node:assert/strict"), fs=requir
 const root=path.join(__dirname,".."), read=f=>fs.readFileSync(path.join(root,f),"utf8"), need=n=>require("../src/"+n+".js");
 const deep={}; let at=deep; for(let i=0;i<4000;i++) at=at.a={};
 const XSS=['<script>alert(1)</script>','"><img src=x onerror=alert(1)>','javascript:alert(1)','</svg><script>alert(1)</script>','" onload="alert(1)','url(javascript:alert(1))','&lt;script&gt;','${alert(1)}','{{constructor.constructor("alert(1)")()}}','\u202Eevil','\u0000\u0001','A'.repeat(200000)];
-const SHAPES=[undefined,null,true,0,-1,NaN,Infinity,1e308,"",[],{},[[]],[null],{length:1e9},JSON.parse('{"__proto__":{"polluted":true}}'),JSON.parse('{"constructor":{"prototype":{"polluted":true}}}'),deep,()=>1,Symbol.iterator,new Date(NaN),Object.create(null)];
+const SHAPES=[undefined,null,true,0,-1,NaN,Infinity,1e308,"",[],{},[[]],[null],{length:1e9},JSON.parse('{"__proto__":{"polluted":true}}'),JSON.parse('{"constructor":{"prototype":{"polluted":true}}}'),deep,()=>1,Symbol.iterator,JSON.parse('{"toString":1,"valueOf":1}'),["my-abcdef"],new Date(NaN),Object.create(null)];
 const hostile=[...XSS,...SHAPES];
 /** The same hostile value in every field a cleaner looks at. */
 const fields=["id","title","place","text","who","say","ending","parts","choices","label","result","next","cast","boxes","items","drawing","t","c","w","p","x","y","s","r","plots","basket","jar","shared","last","k","g","months","codes","month","courses","huddle","history","code","state","created","format","about","goals","wheel","version","picks","own"];

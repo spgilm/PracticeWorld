@@ -16,7 +16,7 @@ const comicKit=(()=>{
   function clean(raw){
     if(!raw||typeof raw!=="object"||!Array.isArray(raw.boxes)||!raw.boxes.length) return null;
     const boxes=raw.boxes.slice(0,BOXES).map(b=>({place:one(b?.place,places,"home"),text:line(b?.text,LINE),who:(Array.isArray(b?.who)?b.who:[]).filter(p=>people.includes(p?.n)).slice(0,2).map(p=>({n:p.n,m:one(p.m,moods,""),d:one(p.d,doings,""),say:line(p.say,SAY)}))}));
-    return {id:/^c\d{1,15}$/.test(raw.id)?raw.id:"",title:line(raw.title,TITLE),boxes};
+    return {id:typeof raw.id==="string"&&/^c\d{1,15}$/.test(raw.id)?raw.id:"",title:line(raw.title,TITLE),boxes};
   }
   const nameOf=n=>n==="Player"?"Me":n, wordFor=(list,v)=>(list.find(x=>x[0]===v)||["","",""])[1];
   /** One box in words, for screen readers, reading aloud and printing. */

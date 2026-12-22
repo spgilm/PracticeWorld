@@ -1,7 +1,8 @@
 /**
  * photo-store.js — The person's own photos, kept on this device in IndexedDB. Photos are made
  * smaller first (at most 512 pixels on the long side), so each is roughly 60 KB. Which photo goes
- * with which step is a small map in localStorage; the pictures themselves never leave the device.
+ * with which step is a small map in localStorage; the pictures stay on the device
+ * unless someone signed in turns on "Also save my photos" (photo-sync.js).
  */
 const photoStore=(()=>{
   const DB="practiceworld-photos", STORE="photos", MAP="practiceworld.photos.v1", MAX_SIDE=512;

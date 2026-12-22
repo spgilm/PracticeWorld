@@ -34,7 +34,7 @@ test("never sent with the switch on, Do Not Track, Global Privacy Control or aut
 });
 
 test("the stats page reads totals only and stays small",()=>{
-  const html=fs.readFileSync(path.join(__dirname,"../stats.html"),"utf8");
+  const html=["stats.html","stats.js"].map(f=>fs.readFileSync(path.join(__dirname,"..",f),"utf8")).join("\n");
   assert.match(html,/rpc\/pw_totals/); assert.doesNotMatch(html,/pw_bump|sync_blobs|profiles/);
   assert.ok(Buffer.byteLength(html)<20000);
 });

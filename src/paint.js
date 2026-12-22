@@ -21,15 +21,15 @@ const paintKit=(()=>{
     guitar:["Guitar",[["Back","M0 0H600V400H0Z"],["Floor","M0 330H600V400H0Z"],["Neck","M330 176L540 86L550 108L342 204Z"],["Head","M536 78L584 54L598 86L552 112Z"],["Body","M320 160Q280 110 220 140Q190 160 150 160Q80 170 74 246Q84 330 166 326Q220 326 244 290Q264 262 310 260Q370 240 352 190Q340 170 320 160Z"],["Hole","M250 190A30 30 0 1 0 250.1 190Z"],["Bridge","M150 236L176 280L186 274L160 230Z"]]]
   });
   const part=(id,i)=>drawings[id]?.[1][i];
-  const blank=(drawing="")=>({v:1,drawing:drawings[drawing]?drawing:"",paper:"#ffffff",items:[]});
+  const blank=(drawing="")=>({v:1,drawing:typeof drawing==="string"&&Object.hasOwn(drawings,drawing)?drawing:"",paper:"#ffffff",items:[]});
   const num=(v,max)=>Number.isFinite(v)?Math.round(Math.min(max,Math.max(0,v))):0, hue=c=>colors.some(x=>x[0]===c)?c:colors[0][0];
   /** One thing on the page, or null when it makes no sense. */
   function cleanItem(raw,drawing){
     if(!raw||typeof raw!=="object") return null;
     if(raw.t==="line"){ if(!Array.isArray(raw.p)||raw.p.length<2) return null; const p=raw.p.slice(0,MOST_POINTS*2); if(p.length%2) p.pop(); return {t:"line",c:hue(raw.c),w:sizes.some(s=>s[0]===raw.w)?raw.w:4,p:p.map((v,i)=>num(v,i%2?H:W))}; }
-    if(raw.t==="shape"&&Object.hasOwn(shapes,raw.id)) return {t:"shape",id:raw.id,c:hue(raw.c),x:num(raw.x,W),y:num(raw.y,H),s:[.6,1,1.8].includes(raw.s)?raw.s:1};
-    if(raw.t==="stamp"&&Object.hasOwn(stamps,raw.id)) return {t:"stamp",id:raw.id,x:num(raw.x,W),y:num(raw.y,H),s:[.6,1,1.8].includes(raw.s)?raw.s:1};
-    if(raw.t==="fill"&&part(drawing,raw.r)) return {t:"fill",r:raw.r,c:hue(raw.c)};
+    if(raw.t==="shape"&&typeof raw.id==="string"&&Object.hasOwn(shapes,raw.id)) return {t:"shape",id:raw.id,c:hue(raw.c),x:num(raw.x,W),y:num(raw.y,H),s:[.6,1,1.8].includes(raw.s)?raw.s:1};
+    if(raw.t==="stamp"&&typeof raw.id==="string"&&Object.hasOwn(stamps,raw.id)) return {t:"stamp",id:raw.id,x:num(raw.x,W),y:num(raw.y,H),s:[.6,1,1.8].includes(raw.s)?raw.s:1};
+    if(raw.t==="fill"&&Number.isInteger(raw.r)&&part(drawing,raw.r)) return {t:"fill",r:raw.r,c:hue(raw.c)};
     if(raw.t==="paper") return {t:"paper",c:hue(raw.c)};
     return null;
   }
@@ -54,7 +54,7 @@ const paintKit=(()=>{
   }
   /** What is on the page, in words. */
   function say(raw){ const d=clean(raw), n={}; for(const i of d.items){ const k=i.t==="line"?"line":i.t==="fill"?"colored part":i.t==="paper"?"":(i.t==="shape"?shapes:stamps)[i.id][0].toLowerCase(); if(k) n[k]=(n[k]||0)+1; } const list=Object.entries(n).map(([k,v])=>v+" "+k+(v>1?"s":"")); return (d.drawing?drawings[d.drawing][0]+". ":"")+(list.length?list.join(", ")+".":"Nothing on the page yet."); }
-  const cleanAll=raw=>(Array.isArray(raw)?raw:[]).filter(p=>p&&/^p\d{1,15}$/.test(p.id)).slice(0,MOST_PICTURES).map(p=>({id:p.id,doc:clean(p.doc)}));
+  const cleanAll=raw=>(Array.isArray(raw)?raw:[]).filter(p=>typeof p?.id==="string"&&/^p\d{1,15}$/.test(p.id)).slice(0,MOST_PICTURES).map(p=>({id:p.id,doc:clean(p.doc)}));
   const load=storage=>{ try { return cleanAll(JSON.parse(storage.getItem(KEY)||"null")); } catch { return []; } };
   /** Keeps the list. Returns why not, or an empty string when it worked. */
   function save(storage,list){ const text=JSON.stringify(cleanAll(list)); if(text.length>MOST_SIZE) return "Your pictures take up too much space. Remove one, then keep this one."; try { storage.setItem(KEY,text); return ""; } catch { return "This browser is not saving right now."; } }

@@ -15,7 +15,7 @@ test("the Account screen explains itself and loads nothing until asked",async({p
   await expect(d.getByRole("button",{name:"Try as a guest"})).toBeVisible();
   await expect(d.getByText("Staying signed out is always fine.")).toBeVisible();
   await d.locator("summary",{hasText:"What an account saves"}).click();
-  await expect(d.locator(".account-what")).toContainText("Photos and videos");
+  await expect(d.locator(".account-what")).toContainText("Photos, unless you also turn on photo saving");
   expect(requests.filter(u=>/@supabase\/supabase-js/.test(u))).toEqual([]);
   expect(await page.evaluate(()=>Object.keys(localStorage).filter(k=>k.startsWith("pw-account")))).toEqual([]);
 });

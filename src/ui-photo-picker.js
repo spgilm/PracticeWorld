@@ -7,7 +7,7 @@ function photoPicker(slot,onChange){
   remove.hidden=!photoStore.loadMap()[slot];
   input.addEventListener("change",async()=>{
     const file=input.files?.[0]; if(!file) return;
-    try { await photoStore.attach(slot,file); photoStore.persist(); onChange?.(); announce("Photo added. It stays on this device."); }
+    try { await photoStore.attach(slot,file); photoStore.persist(); onChange?.(); announce(globalThis.photoSync?.enabled()?"Photo added. A copy goes to your account.":"Photo added. It stays on this device."); }
     catch { announce("That photo couldn't be added. Try a different picture."); }
   });
   box.append(input,add,remove);

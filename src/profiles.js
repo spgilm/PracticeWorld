@@ -13,7 +13,7 @@ const playerProfiles=(()=>{
   const liveKeys=storage=>{ const out=[]; for(let i=0;i<storage.length;i++){ const k=storage.key(i); if(k&&k.startsWith(PREFIX)&&!isDevice(k)) out.push(k); } return out.sort(); };
   const cleanName=v=>typeof v==="string"?v.replace(/[\u0000-\u001f<>]/g,"").trim().slice(0,20):"";
   function clean(raw) {
-    const players=(Array.isArray(raw?.players)?raw.players:[]).filter(p=>p&&/^p\d{1,3}$/.test(p.id)).slice(0,MAX)
+    const players=(Array.isArray(raw?.players)?raw.players:[]).filter(p=>typeof p?.id==="string"&&/^p\d{1,3}$/.test(p.id)).slice(0,MAX)
       .map(p=>({id:p.id,name:cleanName(p.name),picture:pictures.includes(p.picture)?p.picture:pictures[0]}));
     const unique=players.filter((p,i)=>players.findIndex(q=>q.id===p.id)===i);
     if(!unique.length) unique.push({id:"p1",name:"",picture:pictures[0]});

@@ -20,7 +20,7 @@ const teamPlan=(()=>{
   /** Keeps only months, known ids and team codes. Anything else in a saved plan is dropped. */
   function clean(raw,catalog,talks,codeOK){
     if(!raw||!Array.isArray(raw.months)||!Array.isArray(raw.codes)) return null;
-    const months=raw.months.slice(0,MONTHS).filter(m=>/^\d{4}-(0[1-9]|1[0-2])$/.test(m?.month)&&Array.isArray(m.courses)).map(m=>({month:m.month,courses:[...new Set(m.courses.filter(id=>catalog.courses.includes(id)))].slice(0,6),huddle:talks.includes(m.huddle)?m.huddle:""}));
+    const months=raw.months.slice(0,MONTHS).filter(m=>typeof m?.month==="string"&&/^\d{4}-(0[1-9]|1[0-2])$/.test(m.month)&&Array.isArray(m.courses)).map(m=>({month:m.month,courses:[...new Set(m.courses.filter(id=>catalog.courses.includes(id)))].slice(0,6),huddle:talks.includes(m.huddle)?m.huddle:""}));
     return months.length?{months,codes:raw.codes.filter(codeOK).slice(0,50)}:null;
   }
   /** Put a course in a month, or take it out. */

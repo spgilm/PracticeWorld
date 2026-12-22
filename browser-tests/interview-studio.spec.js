@@ -9,7 +9,7 @@ test("record, watch, keep, find it again and delete it",async({page})=>{
   await expect(d.getByRole("button",{name:"Stop recording"})).toBeFocused(); await page.waitForTimeout(1500); await press(d,"Stop recording");
   await expect(d.getByRole("heading",{name:"How did it go?"})).toBeFocused(); expect(await page.evaluate(()=>globalThis.stopped)).toBeGreaterThan(0); await press(d,"I took my time"); await press(d,"Give one example"); await press(d,"Keep it for a week");
   await expect(d.locator(".interview-clip")).toContainText("I liked: I took my time"); await expect(d.locator(".interview-clip")).toContainText("Deleted in 7 days.");
-  await page.reload(); await page.evaluate(()=>openInterviewStudio()); await press(d,"See myself"); await press(d,"Delete this recording"); await expect(d.locator(".interview-clip")).toHaveCount(0);
+  await page.reload(); await page.evaluate(()=>openInterviewStudio()); await press(d,"See myself"); await press(d,"Delete this recording"); await press(d,"Yes, delete it"); await expect(d.locator(".interview-clip")).toHaveCount(0);
 });
 test("saying no to the camera still gives the full practice",async({page})=>{
   await page.addInitScript(()=>Object.defineProperty(navigator,"mediaDevices",{value:{getUserMedia:()=>Promise.reject(new DOMException("no","NotAllowedError"))}}));

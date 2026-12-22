@@ -173,8 +173,11 @@ function syncPanel(acct){
   const now=button("Sync now",()=>practiceSync.run());
   const back=button("Bring back what this device had before syncing",()=>{ if(practiceSync.bringBack()){ back.hidden=true; status.textContent="Put back. Reload to see it."; reload.hidden=false; practiceSync.run(); } },"sync-bring-back");
   back.hidden=!practiceSync.hasKept();
-  toggle.addEventListener("change",()=>practiceSync.setEnabled(toggle.checked));
+  const photos=globalThis.photoSyncPanel?photoSyncPanel(acct):null;
+  if(photos) photos.hidden=!toggle.checked;
+  toggle.addEventListener("change",()=>{ practiceSync.setEnabled(toggle.checked); if(photos) photos.hidden=!toggle.checked; });
   const off=practiceSync.onChange(show); show(practiceSync.state().state,practiceSync.state().note);
-  box.append(el("h3","Sync"),label,el("p","Syncs the player using PracticeWorld right now. Photos, videos and notes stay on this device.","vs-note"),status,now,reload,back);
+  box.append(el("h3","Sync"),label,el("p","Syncs the player using PracticeWorld right now. Videos and notes stay on this device.","vs-note"),status,now,reload,back);
+  if(photos) box.append(photos);
   return box;
 }

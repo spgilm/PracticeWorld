@@ -14,7 +14,7 @@ const musicMaker=(()=>{
   const empty=()=>({mood:"happy",beats:Object.fromEntries(sounds.map(([id])=>[id,Array(STEPS).fill(false)]))});
   function clean(raw){
     const song=empty(); if(!raw||typeof raw!=="object") return song;
-    if(Object.hasOwn(moods,raw.mood)) song.mood=raw.mood;
+    if(typeof raw.mood==="string"&&Object.hasOwn(moods,raw.mood)) song.mood=raw.mood;
     for(const [id] of sounds) if(Array.isArray(raw.beats?.[id])) song.beats[id]=song.beats[id].map((_,i)=>raw.beats[id][i]===true);
     return song;
   }

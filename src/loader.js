@@ -67,7 +67,7 @@ const practiceLoader=(()=>{
   // Where each story line starts in its recording (item 93). Made by scripts/story-voices.js.
   storyVoice:["src/story-voice-index.js"],
   // Sync loads only once someone is signed in (item 82).
-  sync:["src/sync.js"]
+  sync:["src/sync.js","src/photo-sync.js"]
  };
  /** Groups whose code uses another group's data. Those load first. */
  const needs={

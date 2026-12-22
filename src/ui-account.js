@@ -15,10 +15,10 @@ function openAccount(){
   const what=el("details",undefined,"account-what");
   const saved=el("ul"), notSaved=el("ul");
   ["My day","Display and reading settings","Stickers","Goals","Staff academy progress","My resume"].forEach(t=>saved.append(el("li",t)));
-  ["Photos and videos","Notes, drafts and talk board messages","Names typed for printing","Demo data and team dashboard files"].forEach(t=>notSaved.append(el("li",t)));
+  ["Photos, unless you also turn on photo saving","Videos and recordings","Memory pages and health cards","Notes, drafts and talk board messages","Names typed for printing","Demo data and team dashboard files"].forEach(t=>notSaved.append(el("li",t)));
   what.append(el("summary","What an account saves"),el("p","With sync on, these are copied to your account:"),saved,
     el("p","These stay on this device only:"),notSaved,
-    el("p","Each player's cloud copy is capped at 100 KB. Only you can read your rows. You can delete your account and its cloud copy at any time.","vs-note"));
+    el("p","Each player's cloud copy is capped at 100 KB, plus 20 MB of photos if you turn those on. Only you can open your copies. You can delete your account and its cloud copy at any time.","vs-note"));
   dialog.append(el("p","You don't need an account. Everything in PracticeWorld works on this device without one.","vs-note"),
     el("p","An account keeps your things on more than one device."),what,status,body);
   let unsubscribe=()=>{}, googleOn=false, guestOn=true;

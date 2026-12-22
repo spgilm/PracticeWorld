@@ -20,7 +20,7 @@ const storyMaker=(()=>{
     if(!parts.length) return null;
     for(const p of parts) while(p.choices.length<2) p.choices.push(blankChoice());
     const cast=[...new Set((Array.isArray(raw.cast)?raw.cast:[]).filter(n=>people.includes(n)))].slice(0,2);
-    return {id:/^my-[a-z0-9]{4,12}$/.test(raw.id)?raw.id:"",title:line(raw.title,60),place:places.some(([id])=>id===raw.place)?raw.place:"home",cast,parts,ending:line(raw.ending,200)};
+    return {id:typeof raw.id==="string"&&/^my-[a-z0-9]{4,12}$/.test(raw.id)?raw.id:"",title:line(raw.title,60),place:places.some(([id])=>id===raw.place)?raw.place:"home",cast,parts,ending:line(raw.ending,200)};
   }
   /** What still needs filling in, as {part, field, text}. Empty when the story can be played. */
   function problems(story){
