@@ -1,0 +1,37 @@
+name: Accessibility audit
+# A wide look at every screen in every theme, for a person to read. Run it by hand after a big change to the look.
+on:
+  workflow_dispatch:
+    inputs:
+      parts:
+        description: "Parts to run, with spaces: rules themes reflow keyboard sizes photos (empty means all)"
+        type: string
+        default: ''
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --package-lock=false @playwright/test@1.51.1 @axe-core/playwright@4.10.2
+      - run: npx playwright install --with-deps chromium
+      - name: Audit
+        env:
+          PARTS: ${{ inputs.parts }}
+        run: |
+          node scripts/build.js
+          python3 -m http.server 8000 --directory dist > /dev/null 2>&1 &
+          trap 'kill $!' EXIT
+          node scripts/access-audit.js access-audit $PARTS
+          { echo '```'; head -c 60000 access-audit/report.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: access-audit
+          path: access-audit
+          retention-days: 7
