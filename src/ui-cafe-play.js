@@ -1,5 +1,5 @@
 /**
- * ui-cafe-play.js — Illustrated ingredient stacking and interactive garden art. Native controls commit state before optional animation; restore focus after redraw.
+ * ui-cafe-play.js — Illustrated ingredient stacking. Loaded the first time the café or the market opens (src/doors.js); the plate itself lives in app.js. Native controls commit state before optional animation; restore focus after redraw.
  * See docs/ARCHITECTURE.md and docs/MODULE_REFERENCE.md for ownership.
  */
 "use strict";
@@ -34,8 +34,7 @@ function foodArt(id) {
   svg.innerHTML = art[id] || "";
   return svg;
 }
-let cafeGame = cafePlay.start(),
-  cafeOrigin = "home";
+let cafeOrigin = "home";
 /**
  * Open the snack sandbox without resetting its state.
  * @returns {void} Captures originating mode, changes mode, renders and restores focus.
@@ -164,30 +163,4 @@ function renderCafePlay() {
     ...manualScanControls(p),
     guidance("Free play. No score or recipe to get right.")
   );
-}
-/**
- * Draw the current garden growth stage.
- * @param {string} id Authored crop ID.
- * @param {number|undefined} stage Undefined for empty pot; 0–2 for growth.
- * @returns {SVGElement} Decorative plant artwork.
- */
-function gardenPlantArt(id, stage) {
-  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-  svg.setAttribute("viewBox", "0 0 140 130");
-  svg.setAttribute("aria-hidden", "true");
-  svg.classList.add("garden-plant-art");
-  const flower = { basil: "#92bd60", sunflower: "#ffd356", tomato: "#ef7469", mint: "#8fd3aa", lavender: "#b99ae3" }[id];
-  svg.innerHTML =
-    '<ellipse cx="70" cy="115" rx="45" ry="10" fill="#829d70" opacity=".3"/><path d="M30 81H110L98 119H42Z" fill="#cf8c63" stroke="#8e5942" stroke-width="3"/><ellipse cx="70" cy="81" rx="40" ry="9" fill="#6c5140" stroke="#8e5942" stroke-width="3"/>' +
-    (stage === undefined
-      ? ""
-      : stage === 0
-        ? '<path d="M70 81V61M70 71Q45 63 47 52Q69 51 70 71" fill="#7bc77a" stroke="#36764b" stroke-width="4"/>'
-        : '<path d="M70 81V25M70 58Q30 56 34 37Q60 33 70 58M70 48Q104 30 111 46Q96 64 70 48" fill="#78c87b" stroke="#397d50" stroke-width="4"/>' +
-          (stage === 2
-            ? '<circle cx="70" cy="24" r="19" fill="' +
-              flower +
-              '" stroke="#50714b" stroke-width="3"/><circle cx="70" cy="24" r="7" fill="#e6b96a"/>'
-            : ""));
-  return svg;
 }

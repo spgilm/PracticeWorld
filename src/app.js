@@ -75,6 +75,9 @@ let grocery = null,
   customWords = [];
 const K = globalThis.workplaceKit;
 let W = K.world("grocery");
+// What is on the café plate and in the basket. The screens for them load when they are opened (src/doors.js).
+let cafeGame = cafePlay.start(),
+  marketGame = marketPlay.start();
 let stepControlsOpen = false;
 /**
  * Build voluntary two-switch scanning controls for a single rendered board. They stay folded until someone opens them.

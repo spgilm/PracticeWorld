@@ -706,7 +706,10 @@ audio.interview-video{background:none;border:0}
  .interview-studio .interview-questions .lesson-entry{margin:0}
  .story-words>:is(.academy-state-rules,.interview-card,.celebrate-list):first-child{margin-top:0}
  /* Long lines are hard to read, so plain text keeps a comfortable width in a wide window. */
- .is-wide :is(.academy-learn>:not(.story-spread),.academy-check,.lesson-prompt){max-width:48rem}
+ .is-wide :is(.academy-learn>:not(.story-spread),.lesson-prompt){max-width:48rem}
+ body:not(.large,.letters-wider) .is-wide .academy-check{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 20px;align-items:start}
+ .is-wide .academy-check>:not(fieldset){grid-column:1/-1}
+ .is-wide .academy-check>fieldset{margin:0}
  /* The town stays in view while the list of days scrolls. */
  .celebrations .story-scene{position:sticky;top:0}
 }
@@ -729,6 +732,7 @@ audio.interview-video{background:none;border:0}
 @media(min-width:1000px){
  body:not(.large,.letters-wider,.text-first) .story-spread.is-library{grid-template-columns:minmax(0,21rem) minmax(0,1fr)}
  body:not(.large,.letters-wider,.text-first) .is-library .page-choices:not(#a){grid-template-columns:repeat(2,minmax(0,1fr))}
+ body:not(.large,.letters-wider,.text-first) .is-library .page-choices:not(#a):has(>:nth-child(2):last-child){margin-top:0}
  body:not(.large,.letters-wider,.text-first) .is-library .story-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px;align-content:start}
  body:not(.large,.letters-wider,.text-first) .is-library .story-list>*{margin:0}
  body:not(.large,.letters-wider,.text-first) .is-library .story-list>:not(.lesson-entry){grid-column:1/-1}

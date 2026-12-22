@@ -10,6 +10,7 @@ const practiceDoors = (() => {
     storyMaker: ["openStoryMaker", "openSharedStory"],
     phone: ["openPracticePhone"],
     jobTasks: ["openJobTasks"],
+    snacks: ["openCafePlay", "openMarketPlay"],
     health: ["openBodyMap", "openHealthCards", "openFoodLabels", "openCalmPlan", "openWindDown"],
     movement: ["openMovement"],
     apartment: ["openApartment"],

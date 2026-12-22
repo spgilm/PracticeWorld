@@ -42,6 +42,7 @@ const practiceLoader = (() => {
       "src/ui-practice-phone.js"
     ],
     jobTasks: ["src/job-tasks.js", "src/ui-job-tasks.js"],
+    snacks: ["src/ui-cafe-play.js", "src/ui-market-play.js"],
     musicMaker: ["src/music-maker.js", "src/ui-music-maker.js"],
     health: ["src/body-map.js", "src/health-cards.js", "src/food-labels.js", "src/calm-plan.js", "src/ui-health.js"],
     picks: ["src/ui-pick-row.js"],

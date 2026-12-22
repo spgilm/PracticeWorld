@@ -3,8 +3,7 @@
  * See docs/ARCHITECTURE.md and docs/MODULE_REFERENCE.md for ownership.
  */
 "use strict";
-let marketGame = marketPlay.start(),
-  marketRoom = "shop",
+let marketRoom = "shop",
   marketOrigin = "learner-hub";
 /**
  * Open a connected room and remember the originating mode.

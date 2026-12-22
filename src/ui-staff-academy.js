@@ -365,7 +365,11 @@ function showStaffAcademy(courseId, assignment) {
       }
     );
     dialog.classList.remove("is-wide");
-    page.replaceChildren(...intro, setup, bar, courses, tools);
+    // On a laptop the language and state sit beside the courses, so the courses show right away.
+    const { scene, words } = storySpread(page);
+    scene.parentElement.classList.add("is-library");
+    scene.append(...intro, setup);
+    words.append(bar, courses, tools);
     const search = el("input");
     search.type = "search";
     search.value = courseQuery;

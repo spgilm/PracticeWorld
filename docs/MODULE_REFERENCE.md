@@ -66,7 +66,7 @@ The earlier inventory below groups modules by ownership. Domain and UI contracts
 - [recreation.js](../src/recreation.js) — Bus, golf, fishing, melody, photos, art gallery, accessories and access preferences.
 - [ui-recreation.js](../src/ui-recreation.js) — Illustrated recreation, local note playback, optional hints; access preferences open as a modal `<dialog>` (same pattern as Audio settings), not an inline panel.
 - [cafe-play.js](../src/cafe-play.js) — Free snack layers, optional drinks, independent bounded serving history.
-- [ui-cafe-play.js](../src/ui-cafe-play.js) — Interactive ingredient and drink art, plate, serving collection and plant graphics.
+- [ui-cafe-play.js](../src/ui-cafe-play.js) — Loaded when first opened. Interactive ingredient and drink art, plate and serving collection. (Plant art is in `ui-personal.js`.)
 - [market-play.js](../src/market-play.js) — Basket, pantry, bag, picnic history, pet interactions and transactional checkout.
 - [ui-market-play.js](../src/ui-market-play.js) — Shelf, basket, cupboard, picnic and companion UI; invokes wallet and pet synchronization.
 

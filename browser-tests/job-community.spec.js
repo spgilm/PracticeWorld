@@ -138,7 +138,7 @@ test("on a laptop a game's picture and its buttons fit side by side; a phone sta
 test("every other screen with a picture and something to do also puts them side by side on a laptop",async({page})=>{
   await page.setViewportSize({width:1280,height:800});
   await page.goto(url);
-  for(const [open,what] of [["openTownPlace","pharmacy"],["openConversation","cv-lunch"],["openApartment","kitchen"],["openStreet","thrift"],["openTownMap",undefined],["openJobTasks","bag"],["openCookAlong","pancakes"],["openVoting"],["openWindDown"],["openTownEvent"],["openMusicMaker"],["openPlaceSounds"],["openToneGame"],["openFeelingsPractice"],["openFrontDoor"],["openStaffAcademy","reporting"],["openCelebrations"]]){
+  for(const [open,what] of [["openTownPlace","pharmacy"],["openConversation","cv-lunch"],["openApartment","kitchen"],["openStreet","thrift"],["openTownMap",undefined],["openJobTasks","bag"],["openCookAlong","pancakes"],["openVoting"],["openWindDown"],["openTownEvent"],["openMusicMaker"],["openPlaceSounds"],["openToneGame"],["openFeelingsPractice"],["openFrontDoor"],["openStaffAcademy","reporting"],["openStaffAcademy"],["openCelebrations"]]){
     await page.evaluate(([f,id])=>window[f](id),[open,what]);
     const dialog=page.getByRole("dialog").last();
     await expect(dialog.locator(".story-scene").first()).toBeVisible();

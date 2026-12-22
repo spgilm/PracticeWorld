@@ -27,7 +27,9 @@ test("no sound until Play is pressed, and every stop button stops it",async({pag
   await press(d,"Read it instead"); await expect(d.locator(".noise-said")).toContainText("Pine Street");
   await press(d,"Vine Street"); await expect(d.locator(".noise-listen")).toContainText("You can ask Kwame to say it again");
   await press(d,"Pine Street"); await expect(d.locator(".noise-listen")).toContainText("Yes. Kwame said");
-  await press(d,"Play the sound"); await page.keyboard.press("Escape"); await expect(d).toBeHidden(); expect(await page.evaluate(()=>soundFx.playing())).toBe(false);
+  await press(d,"Play the sound"); await page.keyboard.press("Escape"); await expect(d).toBeHidden();
+  // The close event comes a moment after the window hides.
+  await expect.poll(()=>page.evaluate(()=>soundFx.playing())).toBe(false);
 });
 test("the avatar studio has a walker, a prosthetic arm and a hijab, and keeps them together",async({page})=>{
   await page.goto(url); await page.evaluate(()=>openAvatarEditor());
