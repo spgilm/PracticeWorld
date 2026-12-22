@@ -57,30 +57,36 @@ test("text keeps its contrast in the calm theme",async({page})=>{
   });
 });
 
-test("text keeps its contrast in the dark theme, after the colors are turned around",async({page})=>{
-  await page.goto(url);
+/** Turns the dark theme on and waits for its colors, which are a file of their own. */
+async function goDark(page){
   await page.evaluate(()=>practiceDisplay.setTheme("dark"));
+  await page.waitForFunction(()=>getComputedStyle(document.body).backgroundColor==="rgb(9, 16, 25)");
+}
+test("text keeps its contrast in the dark theme",async({page})=>{
+  await page.goto(url);
+  await goDark(page);
   await everywhere(page,async()=>{
-    const {violations,passes}=await new AxeBuilder({page}).withRules(["color-contrast"]).exclude("header").exclude(".town-hero").exclude(".paint-canvas").analyze();
-    const found=new Set();
-    for(const node of [...violations,...passes].flatMap(r=>r.nodes)){
-      const data=node.any[0]?.data;
-      if(!data?.fgColor||!data.bgColor) continue;
-      const got=kit.darkRatio(data.fgColor,data.bgColor), need=parseFloat(data.expectedContrastRatio)||4.5;
-      if(got<need-.05) found.add(node.target.join(" ")+" "+got.toFixed(2)+" ("+data.fgColor+" on "+data.bgColor+")");
-    }
-    return [...found].slice(0,4);
+    const {violations}=await new AxeBuilder({page}).withRules(["color-contrast"]).analyze();
+    return violations.flatMap(v=>v.nodes).slice(0,6).map(n=>{ const d=n.any[0]?.data||{}; return n.target.join(" ")+" "+d.contrastRatio+" ("+d.fgColor+" on "+d.bgColor+")"; });
   });
 });
 
-test("pictures and paint keep their real colors in the dark theme",async({page})=>{
+test("the dark theme recolors the page and leaves pictures alone",async({page})=>{
+  const asked=[]; page.on("request",r=>{ if(/dark\.css$/.test(r.url())) asked.push(r.url()); });
   await page.goto(url);
-  await page.evaluate(()=>{ practiceDisplay.setTheme("dark"); openRecreation("fishing"); });
-  // Turned around once by the page and once by the picture is back to normal. A picture inside a picture must not turn again.
-  const turns=()=>page.evaluate(()=>[...document.querySelectorAll("#screen svg")].filter(s=>s.getClientRects().length).map(s=>{ let n=0; for(let p=s;p;p=p.parentElement) if(/invert/.test(getComputedStyle(p).filter)) n++; return n; }));
-  expect(new Set(await turns())).toEqual(new Set([2]));
-  await page.evaluate(()=>document.getElementById("home").click());
-  expect(new Set(await turns())).toEqual(new Set([2]));
+  expect(asked).toEqual([]);
+  await goDark(page);
+  await page.evaluate(()=>openRecreation("fishing"));
+  expect(await page.evaluate(()=>[...document.querySelectorAll("body *")].filter(n=>/invert|hue-rotate/.test(getComputedStyle(n).filter)).length)).toBe(0);
+  await page.evaluate(()=>dayWorkspace.openMyDay());
+  const plate=page.locator(".vs-pic.has-symbol").first();
+  await expect(plate).toHaveCSS("background-color","rgb(255, 255, 255)");
+  // The choice is remembered, and the page never shows its light colors first.
+  await page.reload();
+  await expect(page.locator("html")).toHaveClass(/theme-dark/);
+  await expect(page.locator("body")).toHaveCSS("background-color","rgb(9, 16, 25)");
+  await expect(page.locator("body")).toBeVisible();
+  expect(asked.length).toBe(2);
 });
 
 test("after an action the keyboard stays there, and the change is announced",async({page})=>{

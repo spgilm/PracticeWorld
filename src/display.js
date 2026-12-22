@@ -2,7 +2,7 @@
 /**
  * Look-and-feel settings and the supporter setup lock, saved in this browser.
  * Themes: standard, calm (softer colors, no movement), dark and high contrast. Plus reduce motion, bigger buttons and
- * the reading options from Play preferences. The setup lock hides schedule editing and other setup controls.
+ * the reading options from Play preferences. The dark theme's colors are a file of their own (scripts/dark-theme.js). The setup lock hides schedule editing and other setup controls.
  */
 const practiceDisplay = (() => {
   const KEY = "practiceworld.display.v1",
@@ -35,9 +35,25 @@ const practiceDisplay = (() => {
   } catch {
     /* unlocked */
   }
+  /** Asks for the dark colors the first time they are needed. While the app starts, the page waits for them, so it never flashes white. */
+  function wantDark(html) {
+    if (state.theme !== "dark" || document.getElementById("dark-colors")) return;
+    const link = document.createElement("link"),
+      show = () => html.classList.remove("theme-wait");
+    link.id = "dark-colors";
+    link.rel = "stylesheet";
+    link.href = "dark.css";
+    link.onload = link.onerror = show;
+    if (document.readyState === "loading") {
+      html.classList.add("theme-wait");
+      setTimeout(show, 3000);
+    }
+    document.head.append(link);
+  }
   function apply() {
     const html = document.documentElement,
       body = document.body;
+    wantDark(html);
     for (const [t] of themes) html.classList.toggle("theme-" + t, state.theme === t && t !== "standard");
     if (body) {
       for (const c of [...toggles.map(([c]) => c), ...reading]) body.classList.toggle(c, state.on.includes(c));

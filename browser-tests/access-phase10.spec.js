@@ -70,9 +70,9 @@ test("the dark theme covers dialogs and leaves the header alone",async({page})=>
   await page.goto(url);
   await page.evaluate(()=>practiceDisplay.setTheme("dark"));
   await page.locator("#shared-aac-toggle").click();
-  const look=await page.evaluate(()=>[getComputedStyle(document.getElementById("shared-aac")).filter,getComputedStyle(document.querySelector("body>header")).filter]);
-  expect(look[0]).toContain("invert");
-  expect(look[1]).toBe("none");
+  const shade=n=>n.evaluate(x=>{ const [r,g,b]=getComputedStyle(x).backgroundColor.match(/\d+/g).map(Number); return (r+g+b)/3; });
+  await expect.poll(()=>shade(page.locator("#shared-aac"))).toBeLessThan(60);
+  expect(await shade(page.locator("body>header"))).toBeLessThan(60);
 });
 
 /** Presses Space until the wanted control is highlighted. */

@@ -113,14 +113,4 @@ const fixedText=()=>{
   return [...new Set(list.filter((n,i)=>big[i]<small[i]*1.08&&big[i]<21).map((n)=>n.nodeName.toLowerCase()+"."+String(n.className).split(" ")[0]+" \""+n.textContent.trim().slice(0,24)+"\" "+size(n)+"px"))].slice(0,8);
 };
 
-/** The dark theme inverts the page, which axe can't see. These are the same steps the browser takes: invert(.92), then hue-rotate(180deg). */
-function darkened([r,g,b]){
-  const [x,y,z]=[r,g,b].map(c=>.92*(255-c)+.08*c), keep=c=>Math.max(0,Math.min(255,c));
-  return [keep(-.574*x+1.43*y+.144*z),keep(.426*x+.43*y+.144*z),keep(.426*x+1.43*y-.856*z)];
-}
-const rgb=hex=>[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16));
-const light=color=>{ const [r,g,b]=color.map(c=>{ c/=255; return c<=.04045?c/12.92:((c+.055)/1.055)**2.4; }); return .2126*r+.7152*g+.0722*b; };
-const ratio=(a,b)=>{ const [x,y]=[light(a),light(b)].sort((p,q)=>q-p); return (x+.05)/(y+.05); };
-/** Contrast in the dark theme for one pair that axe measured. The page behind everything is not inverted. */
-const darkRatio=(fg,bg)=>ratio(darkened(rgb(fg)),bg.toLowerCase()==="#121417"?rgb(bg):darkened(rgb(bg)));
-module.exports={overflow,sizes,tabThrough,splitWords,fixedText,darkened,ratio,darkRatio};
+module.exports={overflow,sizes,tabThrough,splitWords,fixedText};

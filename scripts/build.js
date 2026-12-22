@@ -102,6 +102,10 @@ if (plan)
   for (const b of plan.bundles)
     manifest.push(ship(b.path, Buffer.from(require(bundler).join(b.files, file => contentOf(file).toString("utf8")))));
 
+// The dark theme's colors, made from the light ones. The app asks for them only when someone picks Dark.
+const darkScript = path.join(__dirname, "dark-theme.js");
+if (fs.existsSync(darkScript)) manifest.push(ship("dark.css", Buffer.from(require(darkScript).read(root))));
+
 // One small page per feature, for sharing (scripts/build-pages.js).
 const pagesScript = path.join(__dirname, "build-pages.js");
 if (fs.existsSync(pagesScript)) for (const p of require(pagesScript).pages(root)) manifest.push(ship(p.path, Buffer.from(p.html)));

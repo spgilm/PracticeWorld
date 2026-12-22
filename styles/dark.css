@@ -1,0 +1,6 @@
+/* What the dark theme needs beyond turned colors. scripts/dark-theme.js puts this after them in dark.css. */
+@media screen{
+html.theme-dark{color-scheme:dark;background:#091019}
+/* Picture symbols are black line drawings, so each one gets a light plate. */
+html.theme-dark .vs-pic.has-symbol{background:#fff;border-radius:10px}
+}

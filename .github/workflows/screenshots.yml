@@ -4,7 +4,7 @@ name: Screenshots
 on:
   push:
     branches: [main]
-    paths: ['src/**', 'style.css', 'index.html', 'browser-tests/screens/*.js', 'browser-tests/routes.js']
+    paths: ['src/**', 'styles/**', 'index.html', 'browser-tests/screens/*.js', 'browser-tests/routes.js']
   workflow_dispatch:
     inputs:
       update:

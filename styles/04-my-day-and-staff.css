@@ -296,16 +296,8 @@ html.theme-calm body{background:#f1f0ec}
 html.theme-calm body *{animation:none!important;transition:none!important;box-shadow:none!important}
 html.theme-calm #screen svg,html.theme-calm dialog svg{filter:saturate(.55) brightness(1.03)}
 html.theme-calm button.primary,html.theme-calm .vs-primary{background:#4f6f73;border-color:#4f6f73}
-/* Dark theme: the page is inverted for dark backgrounds and pictures are inverted back so art keeps its colors. */
-@media screen{
- html.theme-dark,html.theme-dark body{background:#121417}
- html.theme-dark body>*:not(script):not(.print-sheet){filter:invert(.92) hue-rotate(180deg)}
- html.theme-dark body>* :is(img,svg,video,.vs-pic){filter:invert(1) hue-rotate(180deg)}
- html.theme-dark body>* :is(img,svg,video,.vs-pic) :is(img,svg){filter:none}
- /* The header is dark already. An open dialog inside another box is drawn on its own layer, so it needs its own filter. */
- html.theme-dark body>header,html.theme-dark body>header :is(img,svg){filter:none!important}
- html.theme-dark body>* dialog[open]{filter:invert(.92) hue-rotate(180deg)}
-}
+/* The dark theme's colors are in dark.css, made by scripts/dark-theme.js. This hides the page for a moment while it loads. */
+html.theme-wait body{visibility:hidden}
 
 /* Staff academy tools: Note coach, Practice shift and My practice record */
 
