@@ -4,12 +4,12 @@ const switchKeyboard=(()=>{
   "use strict";
   // Letters by how often they are used, placed along the diagonals: the fewer steps to reach a key, the more often it is needed.
   const ROWS=Object.freeze([
-    ["space","e","a","n","d","y"],
+    ["space","e","a","n","d"], // Space is as wide as two keys
     ["t","o","s","l","c","p"],
     ["i","r","u","f","b","x"],
     ["h","m","w","v","j","z"],
-    ["g","k","q","’",",","?"],
-    [".","!","1","2","3","4"],
+    ["g","y","k","q","’",","],
+    [".","?","1","2","3","4"],
     ["5","6","7","8","9","0"]
   ].map(r=>Object.freeze(r)));
   const GUESSES=4;

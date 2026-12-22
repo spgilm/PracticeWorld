@@ -3656,7 +3656,7 @@ dialog.pw-workspace button.vs-primary:not(:disabled):hover{background:#095149}
 .together-score{font-weight:800;text-align:center}
 .checkers-board{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));max-width:34rem;margin:10px auto;border:3px solid #142b50}
 /* On a phone the board uses the space beside the page, so each square stays big enough to touch. */
-@media(max-width:480px){.checkers-board{margin-inline:-15px;border-width:2px}}
+@media(min-width:360px) and (max-width:480px){body:not(.large) .checkers-board{margin-inline:-15px;border-width:2px}}
 .checkers-board>span{background:#f4e7cf}
 .pw-workspace .checkers-board button{position:relative;aspect-ratio:1;min-width:0;min-height:0;margin:0;padding:0;border:0;border-radius:0;background:#7d5a43;box-shadow:none;opacity:1}
 .checkers-board .is-1::before,.checkers-board .is-2::before{content:"";position:absolute;inset:13%;border:3px solid #142b50;border-radius:50%;background:#ffd34d}
@@ -3730,6 +3730,7 @@ audio.interview-video{background:none;border:0}
 .path-steps progress{display:block;width:100%;height:16px;margin:4px 0 12px;accent-color:#0d6a61}
 .path-list{display:grid;gap:8px;margin:0 0 14px;padding:0;list-style:none}
 .staff-academy .path-item{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;margin:0;padding:10px 14px;text-align:left}
+.path-item{flex-wrap:wrap}.path-item>span:first-child{flex:1 1 auto;min-width:min-content;max-width:100%}
 .path-item.is-done{border-color:#1d7a52;background:#effaf3}
 .path-mark{flex:none;font-size:.9rem;font-weight:700;color:#3f546b}
 .path-item.is-done .path-mark{color:#17633f}
@@ -3776,7 +3777,7 @@ audio.interview-video{background:none;border:0}
 .switch-guesses{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 10px}
 .switch-keys{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:0 0 10px}
 .pw-workspace :is(.switch-guess,.switch-key){min-width:0;min-height:52px;margin:0;padding:4px;font-size:1.25rem;font-weight:800;text-transform:none;overflow-wrap:anywhere}
-.pw-workspace .switch-key[data-key="space"]{font-size:.95rem}
+.pw-workspace .switch-key[data-key="space"]{grid-column:span 2;font-size:1.05rem}
 .pw-workspace .switch-guess{background:#e4f3ea;border-color:#17633f;font-size:1.05rem}
 .switch-guess.is-empty{opacity:.45}
 .switch-acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,8.5rem),1fr));gap:8px}

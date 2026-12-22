@@ -3,7 +3,7 @@
 const test=require("node:test"), assert=require("node:assert/strict");
 const K=require("../src/switch-keyboard.js");
 test("keys: every letter, number and mark once, and the most used letters are the fewest steps away",()=>{
-  const all=K.ROWS.flat(); assert.equal(new Set(all).size,all.length); for(const c of "abcdefghijklmnopqrstuvwxyz0123456789.,?!’") assert.ok(all.includes(c),c); assert.ok(K.ROWS.every(r=>r.length===6));
+  const all=K.ROWS.flat(); assert.equal(new Set(all).size,all.length); for(const c of "abcdefghijklmnopqrstuvwxyz0123456789.,?’") assert.ok(all.includes(c),c); assert.ok(K.ROWS.every((r,i)=>r.length===(i?6:5)),"Space is as wide as two keys");
   const mean=s=>[...s].reduce((n,c)=>n+K.reach(c),0)/s.length; assert.ok(mean("etaoinsr")<mean("dlucmhfg")&&mean("dlucmhfg")<mean("kjxqzvbp"));
 });
 test("typing: capitals at the start of a sentence, a big I, marks close up, and words are deleted whole",()=>{

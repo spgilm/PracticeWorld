@@ -11,7 +11,7 @@ function openSwitchKeyboard(field){
   }
   const put=(next,spoken)=>{ if(next.length>limit){ draw("That box is full."); return; } text=next; capital=false; shift.setAttribute("aria-pressed","false"); draw(spoken); };
   for(let i=0;i<K.GUESSES;i++) likely.append(button("…",()=>{ const w=K.guesses(text,own)[i]; if(w) put(K.accept(text,w),w); },"switch-guess"));
-  const names={space:"Space",".":"Period",",":"Comma","?":"Question mark","!":"Exclamation mark","’":"Apostrophe"};
+  const names={space:"Space",".":"Period",",":"Comma","?":"Question mark","’":"Apostrophe"};
   for(const row of K.ROWS) for(const key of row){ const b=button(key==="space"?"Space":key,()=>put(secret&&key.length===1?text+(capital?key.toUpperCase():key):K.type(text,key,capital),secret?"Added":names[key]||key),"switch-key"); if(names[key]) b.setAttribute("aria-label",names[key]); b.dataset.key=key; grid.append(b); }
   const acts=el("div",undefined,"switch-acts"), shift=button("Capital letter",()=>{ capital=!capital; shift.setAttribute("aria-pressed",String(capital)); say.textContent=capital?"The next letter is a capital.":"Small letters."; }), done=button("Done",()=>{ const set=Object.getOwnPropertyDescriptor(Object.getPrototypeOf(field),"value").set; set.call(field,text.replace(/\s+$/,"")); for(const t of ["input","change"]) field.dispatchEvent(new Event(t,{bubbles:true})); dialog.close(); field.focus(); },"vs-primary");
   shift.setAttribute("aria-pressed","false"); acts.append(done,shift,button("Delete a letter",()=>put(K.type(text,"delete"),"Deleted")),button("Delete a word",()=>put(K.type(text,"word"),"Deleted a word")));
