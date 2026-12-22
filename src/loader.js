@@ -147,6 +147,8 @@ const practiceLoader = (() => {
     setup: [
       "src/backup.js",
       "src/ui-backup.js",
+      "src/saved-things.js",
+      "src/ui-saved-things.js",
       "src/share-setup.js",
       "src/ui-share-setup.js",
       "src/setup-wizard.js",

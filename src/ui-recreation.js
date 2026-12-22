@@ -385,6 +385,10 @@ function installPlayPreferences() {
         root.close();
         openBackup();
       }),
+      button("What is saved here", () => {
+        root.close();
+        openSavedThings();
+      }),
       button("Use without internet", () => {
         root.close();
         openOffline();

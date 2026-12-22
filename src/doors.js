@@ -54,7 +54,7 @@ const practiceDoors = (() => {
     interview: ["openInterviewStudio"],
     travel: ["openTravelTraining"],
     practice: ["openMoneyPractice", "openMyMeeting", "openFeelingsPractice"],
-    setup: ["openBackup", "openShareSetup", "openSharedSetup", "openSetupWizard"],
+    setup: ["openBackup", "openSavedThings", "openShareSetup", "openSharedSetup", "openSetupWizard"],
     tour: ["openTour"],
     visit: ["openVisit"],
     account: ["openAccount"],

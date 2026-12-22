@@ -233,6 +233,7 @@ One line from the top of each file. Most of these load only when someone opens t
 - [resume.js](../src/resume.js) — A simple picture resume.
 - [ride-booking.js](../src/ride-booking.js) — Booking a door-to-door ride (roadmap item 128).
 - [role-practice.js](../src/role-practice.js) — Parallel perspectives on fictional situations.
+- [saved-things.js](../src/saved-things.js) — "What is saved here": every kind of thing kept in the browser, in plain words.
 - [say-it.js](../src/say-it.js) — "Say it my way": matches what someone typed, built or said to the closest choice in a story (roadmap item 114).
 - [scam-check.js](../src/scam-check.js) — Real or scam? (roadmap item 133).
 - [scanner.js](../src/scanner.js) — Switch scanning and dwell (roadmap item 91), for people who use one or two switches, a head mouse or eye gaze.
@@ -333,6 +334,7 @@ One line from the top of each file. Most of these load only when someone opens t
 - [ui-profiles.js](../src/ui-profiles.js) — The "Who's playing?" screen.
 - [ui-quiet-space.js](../src/ui-quiet-space.js) — Fills the open Quiet space with calm things to look at (roadmap item 150).
 - [ui-rights.js](../src/ui-rights.js) — My rights and choices: voting practice, help me decide, choosing a home, letters and supports at work (roadmap items 151, 153, 159, 160 and 166).
+- [ui-saved-things.js](../src/ui-saved-things.js) — Shows each kind of saved thing and deletes it after asking once.
 - [ui-search.js](../src/ui-search.js) — "Find something": one search for stories, places, routines, recipes, games, jobs, staff courses and settings.
 - [ui-setup-wizard.js](../src/ui-setup-wizard.js) — Runs the three setup questions as big picture choices.
 - [ui-share-setup.js](../src/ui-share-setup.js) — Make a setup link and QR code, and ask before adding a setup someone opened.

@@ -90,7 +90,11 @@ function openBackup() {
     save,
     pickLabel,
     confirm,
-    status
+    status,
+    button("See what is saved here", () => {
+      dialog.close();
+      openSavedThings();
+    })
   );
   dialog.append(body);
 }

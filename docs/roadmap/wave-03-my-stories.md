@@ -22,7 +22,9 @@ Started December 22, 2026, after the stories began to branch ([Wave 2](wave-02-l
 | `practiceworld.my-stories.v1` | the list and the notes, only what someone put there | newest 40 notes |
 | `practiceworld.story-endings.v1` | which endings were seen | newest 200 stories |
 
-None of these are in the sync list (`KEYS` in `src/sync.js`), so they never leave the device by themselves. A backup file someone makes includes them (245, not yet shown to the person on a screen of its own).
+None of these are in the sync list (`KEYS` in `src/sync.js`), so they never leave the device by themselves. A backup file someone makes includes them.
+
+**"What is saved here"** (245, 456, 464; `src/saved-things.js`) shows a person every kind of thing this browser keeps, in plain words, with its size and its technical names. One kind can be deleted without the others, and "Start fresh" deletes all of them. It asks once each time, and the setup lock hides the delete buttons. Privacy choices, other people on the device, and pictures and videos are changed where they were made. `tests/saved-things.test.js` compares the list with every key in the code, so a new key fails until someone says what it is.
 
 ## Next
 

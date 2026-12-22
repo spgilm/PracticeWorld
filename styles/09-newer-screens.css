@@ -723,6 +723,20 @@ audio.interview-video{background:none;border:0}
 .high-contrast-play :is(.ten-list li,.tip-card,.supporter-ask){background:#fff;color:#000;border-color:#000}
 .high-contrast-play :is(.tip-card dt,.plan-card span){color:inherit}
 
+/* "What is saved here": one box for each kind of saved thing. */
+.saved-list{display:grid;gap:12px;margin:0 0 18px}
+:is(.saved-kind,.saved-all){padding:14px;border-radius:16px;border:1px solid #c7d8ea;background:#f7fbff}
+:is(.saved-kind,.saved-all) h3{margin:0 0 4px}
+:is(.saved-kind,.saved-all) p{margin:0 0 8px}
+.saved-kind summary{min-height:44px;padding:10px 0;font-weight:700;cursor:pointer;box-sizing:border-box}
+.saved-names{overflow-wrap:anywhere;font-size:.92em}
+.saved-all{border-color:#d9b5a4;background:#fff6f1}
+.saved-ask>p{font-weight:700}
+.high-contrast-play :is(.saved-kind,.saved-all){background:#fff;color:#000;border-color:#000}
+@media (min-width:760px){
+ body:not(.large,.letters-wider) .saved-list{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+}
+
 /* Typing with switches (roadmap item 191). Rows line up, so row scanning is easy to follow. */
 .switch-text{min-height:3.2em;max-height:9em;overflow:auto;margin:0 0 10px;padding:12px 14px;border:3px solid #142b50;border-radius:12px;background:#fff;color:#142b50;font-size:1.5rem;font-weight:700;white-space:pre-wrap;overflow-wrap:anywhere}
 .switch-guesses{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 10px}
