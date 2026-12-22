@@ -56,6 +56,9 @@ function rows() {
   for (const a of from("chapters").arcs)
     add("chapter", a.id, a.title, "chapters long story " + a.chapters.map(c => c.title).join(" "), "@chapters");
   for (const a of day.library) add("steps", a.id, a.label, "steps routine my day pictures", "");
+  for (const area of from("kit-areas").areas)
+    for (const kit of area.kits)
+      add("kit", kit.id, kit.title, area.title + " " + kit.kind + " practice", kit.setting + (kit.cast[0] ? "," + kit.cast[0] : ""));
   for (const c of from("careers").cards) add("job", c.id, c.title, "job career work " + c.tags.join(" "), c.setting);
   for (const c of from("staff-academy").courses) add("course", c.id, c.title, "staff training course", c.setting + "," + c.cast[0]);
   return out;

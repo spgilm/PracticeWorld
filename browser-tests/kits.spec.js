@@ -1,0 +1,59 @@
+/** Hands-on activities on a phone (roadmap items 321–410). */
+const {test,expect}=require("@playwright/test");
+test.use({storageState:{cookies:[],origins:[]},viewport:{width:390,height:844}});
+const url="http://127.0.0.1:8000/";
+const press=(root,name)=>root.getByRole("button",{name,exact:typeof name==="string"}).click();
+const start=async(page,id)=>{ await page.goto(url); await page.evaluate(id=>openKits(id),id); return page.locator("dialog.kits"); };
+
+test("sort the mail with the keyboard, then decide about the letter with a date",async({page})=>{
+  const d=await start(page,"mail");
+  for(const [thing,place] of [["Electric bill","Do something"],["Pizza ad","Recycle it"],["You won a car","Recycle it"],["A letter about your benefits","Ask someone I trust"],["Birthday card","Keep it"],["Clinic","Do something"],["A letter for someone","Do something"]]){
+    await d.locator(".sort-item",{hasText:thing}).focus(); await page.keyboard.press("Enter"); await d.locator(".sort-bin-button",{hasText:place}).focus(); await page.keyboard.press("Enter");
+  }
+  await expect(d.locator(".kit-said")).toHaveText("All sorted. The ones with dates come first.");
+  await press(d,"Go on"); await press(d,"Put it where I’ll see it tomorrow"); await expect(d.locator(".kit-done")).toContainText("fridge");
+  await press(d,"Try another answer"); await press(d,"Read it with someone I trust today"); await press(d,"Go on"); await expect(d.getByRole("button",{name:"Do it again"})).toBeVisible();
+});
+test("find lines on a receipt, with a hint and “Show me”",async({page})=>{
+  const d=await start(page,"receipt");
+  await d.locator(".kit-line",{hasText:"Milk"}).click(); await expect(d.locator(".kit-said")).toHaveText("Look for the word “Total.”");
+  await press(d,"Show me"); await expect(d.locator(".kit-line",{hasText:"Total"})).toBeFocused(); await page.keyboard.press("Enter");
+  await d.locator(".kit-line",{hasText:"Apples"}).last().click(); await d.locator(".kit-line",{hasText:"Questions?"}).click();
+  await press(d,"Go on"); await press(d,"Let it go this time"); await expect(d.locator(".kit-done")).toContainText("That’s your choice.");
+});
+test("make a card, change it, keep it, and find it again after a reload",async({page})=>{
+  let d=await start(page,"meals");
+  await press(d,"Skip this part"); await d.locator(".pick-chip",{hasText:"Toast"}).click(); await press(d,"Next"); await press(d,"Skip this part");
+  await d.locator(".pick-chip",{hasText:"Tacos"}).click(); await press(d,"Next"); await press(d,"See my card");
+  await expect(d.locator(".kit-card li")).toHaveCount(2);
+  await press(d,"Then something changes"); await expect(d.locator(".kit-ask")).toContainText("no taco shells"); await press(d,"Have pasta instead"); await press(d,"Go on");
+  await expect(d.locator(".kit-card")).toContainText("Pasta"); await expect(d.locator(".kit-card")).not.toContainText("Tacos");
+  await press(d,"Take off: Toast"); await expect(d.locator(".kit-card li")).toHaveCount(1); await press(d,"Keep it on this device"); await expect(d.getByRole("button",{name:"Forget this card"})).toBeVisible();
+  await page.reload(); await page.evaluate(()=>openKits()); d=page.locator("dialog.kits"); await expect(d.locator('[data-kit="meals"]')).toContainText("Kept on this device");
+  await d.locator('[data-kit="meals"]').click(); await expect(d.locator(".kit-card")).toContainText("Pasta"); await press(d,"Forget this card"); expect(await page.evaluate(()=>localStorage.getItem("practiceworld.kits.v1"))).toBe("{}");
+});
+test("compare two homes on what matters, and think again when something changes",async({page})=>{
+  const d=await start(page,"homes");
+  await d.locator(".pick-chip",{hasText:"It’s quiet"}).click(); await press(d,"Go and look"); await expect(d.locator(".shop-facts dt")).toHaveCount(1); await press(d,"Look at the next one"); await press(d,"See them side by side");
+  await expect(d.locator(".kit-option")).toHaveCount(2); await press(d,"I pick 12 Elm Street"); await expect(d.locator(".kit-ask")).toContainText("until midnight"); await expect(d.locator(".kit-option").first()).toContainText("louder than you thought");
+  await press(d,"None of these"); await expect(d.locator(".kit-done")).toContainText("You don’t have to pick");
+});
+test("shop with pretend money, go over, and give one thing back",async({page})=>{
+  const d=await start(page,"swap");
+  await press(d,/bigger one/); await press(d,/Buy it anyway/); await press(d,/Ask Kwame/); await press(d,/Get apples/); await press(d,/Get them for/);
+  await expect(d.locator(".place-note")).toContainText("$17.60"); await press(d,"Give back: Cookies"); await expect(d.locator(".vs-note")).toContainText("$14.10"); await press(d,"I’m done"); await expect(d.locator(".kit-done")).toContainText("It fits your money.");
+});
+test("sort out a full day and add a rest; leaving is always possible",async({page})=>{
+  const d=await start(page,"fullday");
+  await expect(d.locator(".is-clash")).toHaveCount(5);
+  await d.locator('[data-item="wash"]').click(); await press(d,"Not today"); await d.locator('[data-item="lunch"]').click(); await press(d,"Move it to 12:30 PM"); await d.locator('[data-item="favor"]').click(); await press(d,"Move it to 5:00 PM");
+  await expect(d.locator(".is-clash")).toHaveCount(0); await expect(d.locator('[data-item="favor"]')).toBeFocused();
+  await press(d,"Add a rest"); await expect(d.locator('[data-item="rest"]')).toBeVisible(); await press(d,"This is my day"); await expect(d.locator(".kit-done")).toContainText("This day fits.");
+  await press(d,"Stop and pick something else"); await expect(d.locator('[data-kit="fullday"]')).toBeFocused();
+});
+test("the stories and the activities lead to each other, and things can be moved later",async({page})=>{
+  let d=await start(page,"home"); await press(d,"Stories about this"); const s=page.locator("dialog.skills-practice"); await expect(s.locator('[data-story="skill-hl-out"]')).toBeVisible();
+  await press(s,"Try it yourself: shop, plan and sort"); d=page.locator("dialog.kits").last(); await d.locator('[data-kit="places"]').click();
+  for(let i=0;i<7;i++){ await d.locator(".sort-item").first().click(); await d.locator(".sort-bin-button").nth(i%6).click(); }
+  await press(d,"Go on"); await expect(d.locator(".kit-rows li")).toHaveCount(7); await press(d,"Move: Keys"); await d.locator(".pick-chip",{hasText:"In my bag"}).click(); await expect(d.locator(".kit-rows li").first()).toContainText("In my bag"); await expect(d.locator('[data-move="keys"]')).toBeFocused();
+});

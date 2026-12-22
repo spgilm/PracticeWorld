@@ -19,6 +19,8 @@ This checkpoint covers the transfer from Claude through the Phase 8 Codex passes
 - [Wave 3](roadmap/wave-03-my-stories.md) has begun: "My stories" (saved places, a list, notes, endings), two ways side by side, and "My choices so far".
 - In the story player, "Explore what happens next" is only on the ten stories whose follow-up was written for them. The other follow-ups share their middle steps, and the story now goes on by itself.
 
+**What to build next.** Sean chose the order on December 22 and said to push through all 300: new real-life practice first (Waves 9–12: home, town, relationships, health), then work, phone safety and games (13–15), then staff training (16–17). Checks go along with the work they belong to. Phone layout, sound and looks (5, 6, 8) come last unless he reports a problem. See "The order from here" in [items 201–500](ROADMAP-201-500.md).
+
 **After story text changes:** run the Story voices workflow with "Save the recordings" (about 20 minutes). New lines use the device's voice until then, and `tests/story-voice.test.js` fails once more than a tenth are missing. It last ran on December 22 (`e111c81`), after all the branches were written.
 
 **Check first:** the newest commit's checks, then whether it is live. `eba3d54` passed all eight ([run 51183118025](https://github.com/spgilm/PracticeWorld/actions/runs/51183118025)).
@@ -47,7 +49,7 @@ This checkpoint covers the transfer from Claude through the Phase 8 Codex passes
 2. **State rules (189).** Low value: most of what's left is an honest "we could not confirm one statewide medication certificate". Ten states have an open question: AR, GA, IA, MI, NC, NV, OR, TX, UT and VT. Use official pages only, and keep the note when a page doesn't settle it. Texas is worth a second look, because its reporting line may change after November 2026. Georgia's policy site refuses automated reading, so leave that one.
 3. **Keep the first load small.** The café and market screens now load when they are opened (group `snacks`), which brought it from 758,000 to 743,000 of 760,000 bytes (`tests/loader.test.js`). Give anything new its own group in `src/loader.js` and a door in `src/doors.js`. `ui-leisure.js`, `ui-adventure.js` and the sticker book are the next candidates.
 
-**Nothing is waiting for Sean.** On December 22 he dropped the one-page project sheet (110) and the `v2.0.0` release (200), so don't make or suggest either. He also turned on anonymous sign-ins: `/auth/v1/settings` reads `anonymous_users: true`, and "Try as a guest" shows on the live Account screen. Database rules were read again afterward: each person, guests included, reaches only their own rows, and guests can't add photos. No real guest account has been made to test it.
+**Nothing is waiting for Sean.** On December 22 he dropped the one-page project sheet (110) and the `v2.0.0` release (200), so don't make or suggest either. He also turned on anonymous sign-ins: `/auth/v1/settings` reads `anonymous_users: true`, and "Try as a guest" shows on the live Account screen. Database rules were read again afterward: each person, guests included, reaches only their own rows, and guests can't add photos. Tested on the live site the same day: a guest signed in, synced one copy, and was deleted with its cloud copy from the Account screen. The database had no accounts left afterward. Signing in by email link has not been tried on the live site.
 
 **Easy to get wrong**
 

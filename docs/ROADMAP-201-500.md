@@ -13,6 +13,16 @@ Planned December 22, 2026, after Sean requested realistic decision trees and a r
 - Every item must have scope, tests, source/asset impact, accessibility and privacy checks, docs, and a rollback/recovery path where applicable. Update the handoff and record actual CI/live evidence.
 - Prioritize by benefit to adults with IDD, reliability, user autonomy, feasibility at zero cost, and portfolio clarity. Do not inflate test counts by duplicating equivalent assertions.
 
+## The order from here (Sean, December 22, 2026)
+
+Sean read the short version of this plan, chose the order, and said to push through all 300. This replaces "in ID order" above. The plain-words version of the whole list is in a Claude doc he has; this file is the one to build from.
+
+1. **Real-life practice:** Waves 9–12 (321–380). He wants all four: living at home, getting around town, relationships and health visits. New situations branch from the start.
+2. **Work, phone safety and games:** Waves 13–15 (381–425).
+3. **Staff training:** Waves 16–17 (426–455).
+4. **Along the way:** what is left of Waves 1–4, and Waves 7 and 18–20. Do each one with the work it belongs to, not as a block of its own.
+5. **Last:** Waves 5, 6 and 8 (261–290, 306–320). Sean believes the phone sound is fixed. A real problem he reports still comes first.
+
 ## Implementation checkpoint · December 22, 2026
 
 [Wave 1 scenario integrity and ten individualized pilots](roadmap/wave-01-scenario-integrity.md): implementation committed for 201–210 and pilot 216; 211–215 have partial coverage as detailed in that checkpoint. CI / live verification and manual review are separate gates, so the checklist remains unchecked until evidence is recorded. 217–230 remain planned.
@@ -23,7 +33,9 @@ Planned December 22, 2026, after Sean requested realistic decision trees and a r
 
 [Wave 4, being understood](roadmap/wave-04-being-understood.md): seven stories about saying it again, showing it, taking time and ending a talk.
 
-**What a check mark means.** 32 items are checked. Each is built, passed all eight jobs in [run 51183118025](https://github.com/spgilm/PracticeWorld/actions/runs/51183118025), and is live at `eba3d54`. Claude opened the main screens on the live site. Nobody has confirmed them on a real phone or with a screen reader yet. An item with only part of its acceptance built stays unchecked, and its wave page says what is missing.
+[Wave 9, running my home](roadmap/wave-09-running-my-home.md): eleven stories and eleven hands-on activities.
+
+**What a check mark means.** 34 items are checked. Each is built, passed all eight jobs in [run 51183118025](https://github.com/spgilm/PracticeWorld/actions/runs/51183118025), and is live at `eba3d54`. Claude opened the main screens on the live site. Nobody has confirmed them on a real phone or with a screen reader yet. An item with only part of its acceptance built stays unchecked, and its wave page says what is missing.
 
 ## Backlog
 
@@ -91,7 +103,7 @@ Planned December 22, 2026, after Sean requested realistic decision trees and a r
 
 **Dependency / gate:** Preserve the shared AAC board; do not grade communication.
 
-- [ ] **246. Context AAC packs.** Acceptance: Expose optional vocabulary for each story domain without overwriting personal boards.
+- [x] **246. Context AAC packs.** Acceptance: Expose optional vocabulary for each story domain without overwriting personal boards.
 - [ ] **247. Personally relevant phrases.** Acceptance: Allow local custom phrases to be organized by activity with deletion and export support.
 - [x] **248. Communication repair scripts.** Acceptance: Practice asking for repetition, clarification or a different format across five everyday contexts.
 - [x] **249. Conversation choices without speech.** Acceptance: Offer pointing, typing, gesture and AAC as equal participation options.
@@ -99,7 +111,7 @@ Planned December 22, 2026, after Sean requested realistic decision trees and a r
 - [ ] **251. Consent to assistance.** Acceptance: Add clear ask-before-help patterns to interactions that currently assume help.
 - [ ] **252. Direct-person address.** Acceptance: Audit dialogue in supported scenarios so characters address the person, not the supporter.
 - [ ] **253. Mixed communication modes.** Acceptance: Allow switching among AAC, text and authored selection within the same fictional dialogue.
-- [ ] **254. False-match recovery.** Acceptance: When own-words matching is uncertain, offer clarification rather than choosing on the person's behalf.
+- [x] **254. False-match recovery.** Acceptance: When own-words matching is uncertain, offer clarification rather than choosing on the person's behalf.
 - [ ] **255. Explicit message editing.** Acceptance: Provide undo, clear and edit-before-send consistently at every text/AAC composer.
 - [ ] **256. Conversation exit phrase.** Acceptance: Offer a quick local phrase for ending or pausing a conversation without explanation.
 - [ ] **257. Role-specific talk boards.** Acceptance: Separate learner and fictional staff vocabulary while keeping the same core AAC access.

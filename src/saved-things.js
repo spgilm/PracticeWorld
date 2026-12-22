@@ -20,6 +20,12 @@ const savedThings = (() => {
         about: "Saved places, your list, your notes, endings you found and chapters.",
         keys: ["story-places.v1", "my-stories.v1", "story-endings.v1", "story-help.v1", "story-voice.v1", "chapters.v1"]
       },
+      {
+        id: "kits",
+        title: "Hands-on activities",
+        about: "Cards and lists you asked to keep, such as meals and where things go.",
+        keys: ["kits.v1"]
+      },
       { id: "talk", title: "Talk board", about: "Your own boards and phrases.", keys: ["aac-boards.v1", "talk-board.v1"] },
       {
         id: "health",

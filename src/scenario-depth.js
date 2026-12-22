@@ -190,6 +190,17 @@ skill-um-tone|boundary|A coworker sends you a message with only one word and no 
 skill-um-wait|social|In a video call, two people talk at the same time and you lose your turn.|Use the raised hand button|Type my idea in the chat
 skill-um-wrong|service|Your phone battery is low, and your talk board won't open.|Point to things and use my hands|Ask for paper and a pen
 skill-um-stop|boundary|Ray waves at you the next evening, and you don't want to talk.|Wave back and keep walking|Say that I'd like some quiet tonight
+skill-hl-out|home|The next week, the store has your bread but the price went up.|Keep my usual bread and change something else|Try the other bread this week
+skill-hl-receipt|money|On your next trip, the price at the register is higher than the shelf tag.|Point to the shelf tag and ask|Decide if I still want it at that price
+skill-hl-dinner|social|A friend picks the next restaurant, and you don’t know what it’s like there.|Look at the menu and photos first|Ask my friend for a quiet time to go
+skill-hl-washer|home|Someone is waiting for your washer and your clothes aren’t done.|Tell them how many minutes are left|Move my dry things out as soon as they’re done
+skill-hl-leak|home|A week after the repair, there is a small drip again.|Send a new picture with the date|Call and ask for the same worker
+skill-hl-turns|home|Omar forgets his turn two nights in a row.|Ask him what got in the way|Look at the chart together and change it
+skill-hl-double|home|Two weeks later, someone asks you to do something on a day that’s already full.|Check my calendar before I answer|Offer a different day
+skill-hl-shower|health|A new person comes to help and hasn’t read what you like.|Tell or show them my list|Ask for someone I know today
+skill-hl-meals|home|Someone new moves in and can’t eat eggs.|Ask them what they like to cook|Keep a list of what each person eats
+skill-hl-notice|money|Another letter comes, this time from a company you don’t know.|Show it to someone I trust|Look up the company’s real number myself
+skill-hl-moved|home|You can’t find your keys, and nobody has moved them this time.|Look in the places I use most|Ask Drew to look with me
 skill-dating-app|boundary|The person suggests a last-minute change to a private location.|Keep my public plan or cancel|Talk with someone I trust before deciding
 skill-jealous|boundary|You feel jealous again when your partner makes other plans.|Take time to notice my feeling without controlling them|Ask to talk when we both want to
 skill-break-up|boundary|Your former partner sends another message asking to meet.|Choose whether I want to respond|Ask a trusted person to help me set a boundary

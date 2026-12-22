@@ -70,6 +70,7 @@ const practiceLoader = (() => {
       "src/ui-street.js"
     ],
     rights: ["src/voting.js", "src/decide.js", "src/home-choice.js", "src/letter-builder.js", "src/work-supports.js", "src/ui-rights.js"],
+    kits: ["src/kit.js", "src/kits-home.js", "src/kit-areas.js", "src/ui-kits.js"],
     celebrations: ["src/celebrations.js", "src/ui-celebrations.js"],
     movement: ["src/movement.js", "src/ui-movement.js"],
     quiet: ["src/quiet-space.js", "src/ui-quiet-space.js"],
@@ -101,6 +102,7 @@ const practiceLoader = (() => {
       "src/stories-jobs.js",
       "src/stories-town.js",
       "src/stories-understood.js",
+      "src/stories-living.js",
       "src/job-community.js",
       "src/ui-job-community.js"
     ],
@@ -211,6 +213,7 @@ const practiceLoader = (() => {
     street: ["placeSounds", "games", "picks", "stories", "mainStreet"],
     health: ["picks"],
     rights: ["picks", "games", "townArt"],
+    kits: ["picks", "games"],
     celebrations: ["picks"],
     lessons: ["conversations", "storyPaths"],
     conversations: ["storyPaths"],

@@ -8,6 +8,7 @@ const searchKinds = Object.freeze({
   tile: ["Games and hobbies", id => playCorner.tiles.find(t => t.id === id).open()],
   tool: ["Tools", id => globalThis[id]()],
   skill: ["Tools", id => playCorner.tiles.find(t => t.id === id).open()],
+  kit: ["Hands-on activities", id => openKits(id)],
   recipe: ["Recipes", id => openRecipes(id)],
   steps: ["Picture steps", id => dayWorkspace.openSteps(id)],
   chapter: ["Practice stories", id => openChapters(id)],

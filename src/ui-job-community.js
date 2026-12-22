@@ -3,7 +3,7 @@
 "use strict";
 /**
  * Open the work and community practice dialog.
- * @param {string} [storyId] Optional "skill-…" or bare id to open a scenario directly (from My day).
+ * @param {string} [storyId] Optional "skill-…" or bare id to open a scenario directly (from My day), or a group such as "homelife".
  * @returns {void} Mounts a native dialog owned by dayWorkspace.open.
  */
 function openSkillsPractice(storyId) {
@@ -21,7 +21,9 @@ function openSkillsPractice(storyId) {
   body.append(page, support);
   dialog.append(body);
   const wanted = storyId && data.stories.find(s => s.id === storyId || s.id === "skill-" + storyId);
-  let group = wanted?.group || data.groups[0][0];
+  let group = wanted?.group || data.groups.find(g => g[0] === storyId)?.[0] || data.groups[0][0];
+  /** Story groups with hands-on activities (kits-*.js), and what the button to them says. */
+  const handsOn = { homelife: ["home", "Try it yourself: shop, plan and sort"] };
   const tracks = data.tracks || [];
   const isTrack = id => tracks.some(track => track[0] === id);
 
@@ -273,6 +275,7 @@ function openSkillsPractice(storyId) {
     heading.tabIndex = -1;
     items.replaceChildren(heading, el("p", goal), ...(note ? [el("p", note, "place-note")] : []));
     entries(items, key);
+    if (handsOn[key]) items.append(button(handsOn[key][1], () => openKits(handsOn[key][0]), "track-back"));
     if (key === "loss") items.append(button("Make a memory page", () => openMemoryPage(), "track-back"));
   }
 

@@ -27,6 +27,7 @@ const practiceDoors = (() => {
     petSchool: ["openPetSchool"],
     street: ["openStreet", "openTownMap", "openMapApp", "openRideBooking"],
     rights: ["openVoting", "openDecide", "openHomeChoice", "openLetterBuilder", "openWorkSupports"],
+    kits: ["openKits"],
     celebrations: ["openCelebrations"],
     memoryPage: ["openMemoryPage"],
     musicMaker: ["openMusicMaker"],
@@ -138,6 +139,7 @@ if (typeof window !== "undefined") {
         announce("The practice partner is off. A supporter can turn it on in Play preferences. Here are practice conversations instead.");
       }
     ],
+    ["my-home", "Running my home", "home", "rose", () => openKits("home")],
     ["recipes", "Recipes", "cafe", "sun", () => openRecipes()],
     ["chores", "Chore chart", "calendar", "mint", () => openChores()],
     ["grocery-trip", "Grocery trip", "shop", "sky", () => openGroceryTrip()],

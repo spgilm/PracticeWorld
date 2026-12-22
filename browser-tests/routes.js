@@ -14,6 +14,7 @@ const EXTRA=[
 const INSIDE=[
   ["openApartment","kitchen"],["openApartment","bathroom"],["openTogether","four"],["openTogether","checkers"],["openTogether","pairs"],["openCookAlong","pancakes"],
   ["openTownPlace","station"],["openTownPlace","rides"],["openStreet","thrift"],
+  ["openKits","swap"],["openKits","receipt"],["openKits","meals"],["openKits","mail"],["openKits","places"],["openKits","homes"],["openKits","fullday"],["openKits","plan"],
   ["openDecide","job"],["openLetterBuilder","landlord"],
   ["openHealthCards","hospital"],
   ["openJobTasks","register"],["openJobTasks","bag"],["openJobTasks","pack"],["openJobTasks","table"],
@@ -31,6 +32,7 @@ const DEEP={
   "lessons-student":[["openLessons","student"]], "lessons-staff":[["openLessons","staff"]], situations:[["openLessons","student",true]],
   situation:[["openLessons","student",true],"Join a conversation"], "staff-practice":[["showStaff"]], workday:[["openWorkday"],"Food service"],
   chapter:[["openChapters","first-job",0]], "my-stories":[["openSkillsPractice","skill-first-day"],"Put on my list","Back to scenarios","My stories"],
+  "kit-card":[["openKits","care"],"Knock and wait for my answer","Next","Skip this part","Skip this part","See my card"], "kit-compare":[["openKits","homes"],"Go and look","Look at the next one","See them side by side"],
   "staff-talk":[["openStaffAcademy"],'[data-tool="talks"]',"[data-item]"], shift:[["openStaffAcademy"],'[data-tool="shift"]',"[data-shift]"]
 };
 /** Route names: "page:places", "tile:memory", "fn:openMyDay", "place:library", "talk", "talk:phrases", "prefs", "academy", "academy:talks" (a tool), "academy:path-lead", "deep:situation". */

@@ -1,0 +1,76 @@
+"use strict";
+/** Hands-on activities (roadmap items 321–410): the rules, and what every activity has to have. */
+const test=require("node:test"), assert=require("node:assert/strict");
+const K=require("../src/kit.js"), {areas,kits,areaOf}=require("../src/kit-areas.js"), {placeKinds,groups,stories}=require("../src/job-community.js"), cast=new Set(stories.flatMap(s=>s.cast));
+const by=id=>kits.find(k=>k.id===id), of=kind=>kits.filter(k=>k.kind===kind);
+
+test("every activity is complete, and every area leads to stories",()=>{
+  assert.equal(new Set(kits.map(k=>k.id)).size,kits.length);
+  for(const a of areas){ assert.ok(a.title&&a.about&&placeKinds.includes(a.setting),a.id); assert.ok(groups.some(g=>g[0]===a.group),a.id); assert.equal(areaOf(a.id),a); assert.ok(!kits.some(k=>k.id===a.id),a.id+" is also an activity"); assert.ok(a.kits.length>=6,a.id); }
+  for(const k of kits){
+    assert.ok(K.KINDS.includes(k.kind),k.id); assert.ok(k.title&&k.pic&&/\.$/.test(k.about),k.id); assert.ok(placeKinds.includes(k.setting),k.id);
+    for(const who of k.cast) assert.ok(cast.has(who)||who==="Player",k.id+" "+who);
+    for(const s of k.sources||[]) assert.match(s[1],/^https:\/\/(www\.)?([a-z0-9-]+\.)*(gov|org)\//,k.id);
+    assert.equal(areaOf(k.id).kits.includes(k),true);
+  }
+});
+test("nothing is scored, called wrong or timed",()=>{
+  for(const k of kits) assert.doesNotMatch(JSON.stringify(k),/\b(wrong answer|incorrect|your score|hurry up|you failed|calories?|lose weight|diet)\b/i,k.id);
+});
+test("a decision has two to four different answers, and each says what happens",()=>{
+  const steps=kits.flatMap(k=>[k.then,...(k.changes||[]),...(k.rounds||[])].filter(Boolean).map(s=>[k,s]));
+  assert.ok(steps.length>=15);
+  for(const [k,s] of steps){ assert.ok(s.ask||s.text,k.id); assert.ok(s.choices.length>=2&&s.choices.length<=4,k.id); assert.equal(new Set(s.choices.map(c=>c.label)).size,s.choices.length,k.id); for(const c of s.choices) assert.match(c.say,/[.!?”]$/,k.id+": "+c.label); }
+});
+test("things to sort have a place and a hint, and most activities let more than one place be right",()=>{
+  for(const k of of("sort")){ for(const [id,label,pic,where,hint] of k.items){ assert.ok(label&&pic&&hint,id); assert.ok(where.length&&where.every(b=>K.find(k.bins,b)),id); } assert.ok(k.items.some(i=>i[3].length>1),k.id); for(const b of k.bins) assert.ok(k.items.some(i=>i[3].includes(b[0])),k.id+" "+b[0]); }
+  for(const k of of("place")) for(const item of K.board(k).items) assert.equal(item[3].length,k.bins.length,"anywhere is fine");
+});
+test("each line to find is on the paper, and a tap elsewhere gives a hint",()=>{
+  for(const k of of("read")){ const ids=k.paper.lines.map(l=>l[0]); assert.equal(new Set(ids).size,ids.length); k.tasks.forEach((t,i)=>{ assert.ok(t.ok.every(id=>ids.includes(id)),k.id+" "+t.ask); assert.equal(K.tap(k,i,t.ok[0]).ok,true); assert.deepEqual(K.tap(k,i,"nope"),{ok:false,say:t.hint}); }); }
+  const r=by("receipt").paper.lines, cents=t=>Math.round(Number(t.slice(1))*100); assert.equal(r.filter(l=>/^\$/.test(l[2])&&l[0]!=="total").reduce((n,l)=>n+cents(l[2]),0),cents(r.find(l=>l[0]==="total")[2]),"the receipt adds up");
+});
+test("a card holds only what was picked, and a change can swap one thing",()=>{
+  for(const k of of("make")){
+    const options=k.parts.flatMap(p=>p.options.map(o=>o[0])); assert.equal(new Set(options).size,options.length,k.id+" has two parts with the same option");
+    assert.deepEqual(K.lines(k,K.start(k)),[]); assert.ok((k.changes||[]).some(c=>!c.when),k.id+" needs a change that fits any card");
+    for(const c of k.changes){ if(c.when) assert.ok(options.includes(c.when),k.id+" "+c.when); for(const x of c.choices){ if(x.off) assert.ok(options.includes(x.off)); if(x.on) assert.ok(K.find(K.find(k.parts,x.on[0]).options,x.on[1]),k.id+" "+x.label); } }
+    for(const p of k.parts) assert.ok(p.options.length>=2&&p.options.length<=9,k.id+" "+p.id);
+  }
+  const m=by("meals"); let p=K.start(m); for(const id of ["oats","toast","eggs-b","yogurt"]) p=K.pick(m,p,"morning",id);
+  assert.deepEqual(p.morning,["oats","toast","eggs-b"],"three at most"); p=K.pick(m,p,"morning","toast"); assert.deepEqual(p.morning,["oats","eggs-b"]); assert.equal(K.pick(m,p,"morning","nope"),p);
+  p=K.pick(m,p,"evening","tacos"); const c=K.change(m,p); assert.equal(c.when,"tacos"); const after=K.settle(m,p,c.choices[1]); assert.deepEqual(after.evening,["pasta"]); assert.deepEqual(p.evening,["tacos"],"the old card stays as it was");
+  assert.equal(K.change(m,K.start(m)).when,undefined);
+  const a=by("agree"); assert.deepEqual(K.pick(a,K.pick(a,K.start(a),"quiet","nine"),"quiet","ten").quiet,["ten"],"one at a time swaps");
+});
+test("every choice has good and hard sides on the things that matter, and something can change after picking it",()=>{
+  for(const k of of("compare")){
+    assert.ok(k.options.length>=2&&k.options.length<=3,k.id); assert.ok(k.neither&&k.questions.length>=3,k.id);
+    for(const o of k.options){ assert.deepEqual(Object.keys(o.facts).sort(),k.matters.map(m=>m[0]).sort(),o.id); const all=Object.values(o.facts).map(f=>f[0]); assert.ok(all.includes("yes")&&all.some(x=>x!=="yes"),o.id+" is all good or all bad"); assert.ok(placeKinds.includes(o.setting),o.id); for(const f of Object.values(o.facts)) assert.ok(K.WORDS[f[0]]&&/\.$/.test(f[1]),o.id); }
+    for(const [id,t] of Object.entries(k.twists)){ const o=K.find(k.options,id); assert.ok(o&&t.text,id); for(const fact of Object.keys(t.facts)) assert.ok(o.facts[fact],id+" "+fact); }
+    assert.doesNotMatch(JSON.stringify(k),/\bbest\b/i);
+  }
+  const k=by("homes"), hill=K.find(k.options,"hill"); assert.equal(K.facts(hill,k.twists.hill).step[0],"some"); assert.equal(hill.facts.step[0],"yes"); assert.equal(K.rows(k,["bus"]).length,1); assert.equal(K.rows(k,[]).length,k.matters.length);
+});
+test("shopping keeps a list and a total, and a thing can go back",()=>{
+  for(const k of of("rounds")){
+    let low=Infinity, high=0; (function walk(s,n){ assert.ok(n<20); if(K.finished(k,s)){ low=Math.min(low,s.spent); high=Math.max(high,s.spent); assert.equal(s.spent,s.got.reduce((t,g)=>t+g.cost,0)); return; } k.rounds[s.at].choices.forEach((_,i)=>walk(K.choose(k,s,i),n+1)); })(K.begin(k),0);
+    if(k.money){ assert.ok(low<k.money&&high>k.money,k.id+" can go over and can stay under"); assert.ok(k.over); } assert.ok(k.under,k.id);
+    for(const r of k.rounds) if(r.after) assert.ok(k.rounds.some(x=>x.choices.some(c=>c.id===r.after)),k.id+" "+r.after);
+  }
+  const k=by("swap"); let s=K.choose(k,K.begin(k),0); assert.deepEqual([s.at,s.spent,s.got.length],[1,450,1]); assert.equal(K.choose(k,s,9),s); s=K.giveBack(s,0); assert.deepEqual([s.spent,s.got],[0,[]]); assert.equal(K.giveBack(s,3),s);
+  const later={rounds:[{choices:[{id:"a",say:"."},{say:"."}]},{after:"a",choices:[{say:"."}]},{choices:[{say:"."}]}]}; assert.equal(K.choose(later,K.begin(later),0).at,1); assert.equal(K.choose(later,K.begin(later),1).at,2);
+});
+test("a full day starts with a clash and can always be sorted out, with room for a rest",()=>{
+  for(const k of of("day")){
+    assert.ok(K.clashes(k.items).length,k.id); let fits=0;
+    (function walk(items,i){ if(!K.clashes(items).length) fits++; if(i>=k.items.length) return; walk(items,i+1); for(const [action,,value] of K.moves(k.items[i])) walk(K.adjust(items,k.items[i].id,action,value),i+1); })(k.items,0);
+    assert.ok(fits>=2,k.id+" has "+fits+" ways to fit"); for(const x of k.items) assert.ok(K.moves(x).length||x.fixed,x.id);
+  }
+  const a=[{id:"a",at:600,len:60},{id:"b",at:660,len:30,skip:true},{id:"c",at:780,len:30}]; assert.deepEqual(K.clashes(a),[],"one ends as the next starts"); assert.equal(K.room(a),690); assert.equal(K.room(a.slice(0,2)),null);
+  assert.equal(K.adjust(a,"b","skip").length,2); assert.equal(K.adjust(a,"a","skip").length,3,"only what can be skipped"); assert.deepEqual([K.clock(720),K.clock(605),K.clock(0),K.span(90),K.span(60),K.span(30)],["12:00 PM","10:05 AM","12:00 AM","1 hour and 30 minutes","1 hour","30 minutes"]);
+});
+test("only cards and lists are kept, and anything unknown is left out",()=>{
+  const c=K.clean({meals:{evening:["tacos","tacos","<b>"],x:["y"]},places:{keys:"door",phone:"moon"},mail:{bill:"do"},evil:{a:1},agree:{dishes:[]}},kits);
+  assert.deepEqual(Object.keys(c).sort(),["meals","places"]); assert.deepEqual(c.places,{keys:"door"}); assert.deepEqual(c.meals.evening,["tacos"]); for(const raw of [null,"x",[],{meals:"x"},{places:null}]) assert.deepEqual(K.clean(raw,kits),{});
+});

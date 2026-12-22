@@ -3564,8 +3564,8 @@ const jobCommunity = (() => {
   // More stories live in their own files, one for each part of life.
   const more =
     typeof module !== "undefined"
-      ? ["online", "health", "people", "jobs", "town", "understood"].map(f => require("./stories-" + f + ".js"))
-      : [storiesOnline, storiesHealth, storiesPeople, storiesJobs, storiesTown, storiesUnderstood];
+      ? ["online", "health", "people", "jobs", "town", "understood", "living"].map(f => require("./stories-" + f + ".js"))
+      : [storiesOnline, storiesHealth, storiesPeople, storiesJobs, storiesTown, storiesUnderstood, storiesLiving];
   for (const file of more) {
     groups.push(...file.groups);
     tracks.push(...(file.tracks || []));
@@ -3583,7 +3583,7 @@ const jobCommunity = (() => {
       ["town", "travel", "money", "restaurant", "salon", "gym", "postoffice", "theater", "communitycenter", "idoffice"]
     ],
     ["trips", "More places", ["bankbranch", "thrift", "station", "rides"]],
-    ["home", "At home", ["apartmentlife", "apartmentoffice", "myhome"]],
+    ["home", "At home", ["homelife", "apartmentlife", "apartmentoffice", "myhome"]],
     ["online", "Phones and online", ["online"]]
   ];
   // Twelve stories have a longer version that remembers what you did (story-deep.js).
