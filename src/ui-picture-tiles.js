@@ -29,24 +29,27 @@ const pictureTiles=(()=>{
     },{rootMargin:"500px"});
     waiting.set(node,job); watcher.observe(node);
   }
-  /** The picture part of a tile. `icon` shows instead when someone picks Simplify scenery. */
-  function figure([setting,...people],icon){
+  /**
+   * The picture part of a tile. `icon` shows instead when someone picks Simplify scenery.
+   * Tiles stay in daylight, so a place is easy to recognize at any hour. `wide` shows the whole scene.
+   */
+  function figure([setting,...people],{icon,wide=false,phase="day"}={}){
     const box=el("span",undefined,"launch-figure picture-figure");
     box.setAttribute("aria-hidden","true"); box.dataset.setting=setting;
     if(icon) box.append(icon);
     whenNear(box,()=>{
-      const scene=sceneWithPeople(setting,"picture-scene",people);
-      // Closer in, so faces read at tile size. The floor stays in view.
-      scene.setAttribute("viewBox",people.length>1?"120 44 474 316":"66 44 474 316");
+      const scene=sceneWithPeople(setting,"picture-scene",people,{phase,season:practiceSky.now().season});
+      // Closer in, so faces read at tile size. The floor stays in view, and nobody's head is cut off.
+      scene.setAttribute("viewBox",wide?"20 40 680 320":people.length>1?"110 60 500 300":"62 60 500 300");
       box.append(scene);
     });
     return box;
   }
   /** Turns a button into a picture tile and keeps its action, name and data. */
-  function dress(button,scene,{icon,note}={}){
+  function dress(button,scene,{icon,note,wide}={}){
     const name=button.getAttribute("aria-label")||button.textContent.trim(), label=el("span",undefined,"launch-label");
     label.append(el("strong",name)); if(note) label.append(note);
-    button.replaceChildren(figure(typeof scene==="string"?scenes[scene]||["street"]:scene,icon||button.querySelector("svg")),label);
+    button.replaceChildren(figure(typeof scene==="string"?scenes[scene]||["street"]:scene,{icon:icon||button.querySelector("svg"),wide}),label);
     button.classList.add("picture-tile");
     return button;
   }

@@ -79,3 +79,28 @@ test("no word is split across two lines on a phone, on any screen",async({page})
   }
   expect(problems,problems.join("\n")).toEqual([]);
 });
+
+// Scenes are cropped to fit their box. People should never lose their heads to that.
+const cutHeads=()=>{
+  const root=[...document.querySelectorAll("dialog[open]")].pop()||document.querySelector("main"), out=[];
+  for(const svg of root.querySelectorAll("svg:has(.scene-person)")){
+    const box=svg.getBoundingClientRect(), frame=svg.parentElement.getBoundingClientRect();
+    if(!box.width||getComputedStyle(svg).display==="none") continue;
+    const top=Math.max(box.top,getComputedStyle(svg.parentElement).overflow==="hidden"?frame.top:-1e9);
+    for(const person of svg.querySelectorAll(".scene-person")){ const r=person.getBoundingClientRect(); if(r.height&&r.top<top-2) out.push(person.dataset.character+" in "+(svg.dataset.setting||"?")+" by "+Math.round(top-r.top)+"px"); }
+  }
+  return out.slice(0,6);
+};
+for(const [name,width,height] of [["phone",390,844],["laptop",1280,800]]) test("no one's head is cut off in any scene on a "+name,async({page})=>{
+  const routes=require("./routes.js");
+  test.setTimeout(240000);
+  await page.setViewportSize({width,height});
+  await page.goto(url);
+  const problems=[];
+  for(const route of await routes.list(page)){
+    if(await routes.open(page,route)!==true) continue;
+    const found=await page.evaluate(cutHeads);
+    if(found.length) problems.push(route+": "+found.join(", "));
+  }
+  expect(problems,problems.join("\n")).toEqual([]);
+});

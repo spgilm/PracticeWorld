@@ -2898,21 +2898,21 @@ body:is(.large,.letters-wider,.big-buttons) .sticker-card-tools{grid-template-co
 
 /* ---- Home and the main pages lead with pictures (December 2026) ----
    The town sits on top, then today, then a picture of each thing to do. #screen keeps these ahead of older tile rules. */
-.town-hero{position:relative;isolation:isolate;display:grid;align-items:center;overflow:hidden;min-height:312px;margin:0 0 20px;border-radius:22px;background:#101f3b;box-shadow:var(--lift)}
-.town-hero-scene{position:absolute;inset:0 0 0 auto;z-index:-1;width:76%;height:100%;-webkit-mask-image:linear-gradient(90deg,transparent 2%,#000 30%);mask-image:linear-gradient(90deg,transparent 2%,#000 30%)}
+.town-hero{position:relative;isolation:isolate;display:grid;align-items:center;overflow:hidden;min-height:348px;margin:0 0 20px;border-radius:22px;background:#101f3b;box-shadow:var(--lift)}
+.town-hero-scene{position:absolute;inset:0 0 0 auto;z-index:-1;width:68%;height:100%;-webkit-mask-image:linear-gradient(90deg,transparent 2%,#000 30%);mask-image:linear-gradient(90deg,transparent 2%,#000 30%)}
 .town-hero-copy{max-width:37%;padding:30px 0 30px 38px}
 .town-hero-copy h3{margin:0 0 .5rem;font-size:1.02em;font-weight:650;letter-spacing:-.01em;color:#a8e9de}
 .town-hero-copy p{margin:0;font-size:clamp(1.7em,3.5vw,2.6em);font-weight:780;line-height:1.1;letter-spacing:-.035em;text-wrap:balance;color:#fff}
 .picture-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:0 0 22px}
 .picture-row-lead{grid-template-columns:repeat(2,minmax(0,1fr))}
 .picture-row-small{grid-template-columns:repeat(auto-fill,minmax(166px,1fr));gap:14px}
-.staff-row{grid-template-columns:1.7fr 1fr 1fr}
+.staff-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+.staff-row .academy-entry{grid-column:1/-1}
 .world-home :is(.world-quick-grid,.world-play-grid):has(.picture-tile){grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin:0 0 22px}
 #screen .picture-tile{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:0;width:100%;max-width:100%;min-width:0;min-height:0;height:auto;margin:0;padding:0;overflow:hidden;text-align:center;font-size:1.05em;font-weight:650;line-height:1.3;color:var(--ink);background:#fff;border:1px solid #cddae6;border-radius:18px;outline-offset:3px;box-shadow:var(--lift)}
 #screen .picture-tile:hover{border-color:var(--sea);box-shadow:0 0 0 2px var(--sea),var(--lift);background:#fff}
-#screen .picture-figure,#screen .avatar-figure{position:relative;display:block;width:100%;height:auto;aspect-ratio:16/9.4;overflow:hidden;background:#dceaf0}
-#screen .picture-row-lead .picture-figure{aspect-ratio:21/8.6}
-#screen .staff-row .academy-entry .picture-figure{aspect-ratio:auto;flex:1;min-height:190px}
+#screen .picture-figure,#screen .avatar-figure{position:relative;display:block;width:100%;height:auto;aspect-ratio:5/3;overflow:hidden;background:#dceaf0}
+#screen :is(.picture-row-lead .picture-figure,.academy-entry .picture-figure,.town-event-banner .picture-figure){aspect-ratio:17/8}
 #screen .picture-scene{position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;transition:transform .35s ease}
 #screen .picture-tile:hover .picture-scene{transform:scale(1.04)}
 #screen .picture-figure>:is(.world-sticker,.tool-icon,.life-tool-icon,.action-symbol){display:none}
@@ -2927,7 +2927,6 @@ body:is(.large,.letters-wider,.big-buttons) .sticker-card-tools{grid-template-co
 #screen :is(.street-places,.play-corner,.life-tools)>h3{margin:.4rem 0 .8rem;font-size:1.2em}
 /* Event, Gus and the daily idea are quieter than the pictures. */
 #screen .town-event-banner{display:flex;flex-direction:column;flex-wrap:nowrap;align-items:stretch;justify-content:flex-start;gap:0;margin:0 0 18px;padding:0;overflow:hidden;border:1px solid #cddae6;border-radius:18px;background:#fff;box-shadow:var(--lift)}
-#screen .town-event-banner .picture-figure{aspect-ratio:auto;flex:1;min-height:124px}
 #screen .town-event-banner>div{padding:12px 16px 4px}
 #screen .town-event-banner .event-kicker{color:#5a4a18;font-weight:650}
 #screen .town-event-banner .event-blurb{margin:.2rem 0 .4rem;font-size:.95em}
@@ -2947,8 +2946,13 @@ body:is(.large,.letters-wider,.big-buttons) .sticker-card-tools{grid-template-co
 }
 @media(max-width:999px){
  .world-home :is(.world-quick-grid,.world-play-grid):has(.picture-tile){grid-template-columns:repeat(2,minmax(0,1fr))}
- .staff-row{grid-template-columns:repeat(2,minmax(0,1fr))}
- .staff-row .academy-entry{grid-column:1/-1}
+}
+@media(min-width:701px){
+ /* The academy tile runs across the page: picture on the left, what it is on the right. */
+ #screen .staff-row .academy-entry{flex-direction:row}
+ #screen .staff-row .academy-entry .picture-figure{width:52%;flex:none}
+ #screen .staff-row .academy-entry .launch-label{flex:1;padding:20px 28px;gap:.5rem;font-size:1.1em}
+ #screen .staff-row .academy-entry strong{font-size:1.35em}
 }
 @media(max-width:700px){
  main nav[aria-label="Practice modes"] button{min-height:50px}

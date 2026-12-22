@@ -248,14 +248,14 @@ function organizeHome(panel, {quick,games,edit,exploreChoices,dayButton,staffEnt
   const description=el("span","Social · Education · Work");
   description.id="practice-areas";
   practice.setAttribute("aria-describedby",description.id);
-  pictureTiles.dress(practice,"practice",{icon:toolIcon("book"),note:description});
+  pictureTiles.dress(practice,"practice",{icon:toolIcon("book"),note:description,wide:true});
   practice.dataset.secondaryScan="true";
   const skills=button("Work and community skills",()=>openSkillsPractice(),"lead-tile");
   const skillsNote=el("span","Jobs · Money · Safety");
   skillsNote.id="skills-areas";
   skills.setAttribute("aria-label","Work and community skills");
   skills.setAttribute("aria-describedby",skillsNote.id);
-  pictureTiles.dress(skills,"skills",{icon:toolIcon("bag"),note:skillsNote});
+  pictureTiles.dress(skills,"skills",{icon:toolIcon("bag"),note:skillsNote,wide:true});
   skills.dataset.secondaryScan="true";
   const lead=el("div",undefined,"picture-row picture-row-lead");
   lead.append(practice,skills);
@@ -264,6 +264,7 @@ function organizeHome(panel, {quick,games,edit,exploreChoices,dayButton,staffEnt
   const lifeTools=el("section",undefined,"life-tools");
   const lifeGrid=el("div",undefined,"picture-row life-tool-grid");
   studentLessons.classList.remove("day-entry","primary");
+  studentLessons.dataset.secondaryScan="true";
   lifeGrid.append(pictureTiles.dress(studentLessons,"lessons"));
   for(const [label,fn,icon] of [["Interview studio","openInterviewStudio","💼"],["Money practice","openMoneyPractice","💵"],["Travel training","openTravelTraining","🚌"],["My meeting","openMyMeeting","🗣️"],["How do they feel?","openFeelingsPractice","🙂"]]){
     if(typeof globalThis[fn]!=="function")continue;
@@ -283,7 +284,7 @@ function organizeHome(panel, {quick,games,edit,exploreChoices,dayButton,staffEnt
   const staffRow=el("div",undefined,"picture-row staff-row");
   staffLessons.before(staffRow);
   for(const b of [staffLessons,staffEntry]) b.classList.remove("primary");
-  staffRow.append(pictureTiles.dress(academy,"academy",{icon:toolIcon("book"),note:academyNote}),pictureTiles.dress(staffLessons,"staff-lessons"),pictureTiles.dress(staffEntry,"staff-practice"));
+  staffRow.append(pictureTiles.dress(academy,"academy",{icon:toolIcon("book"),note:academyNote,wide:true}),pictureTiles.dress(staffLessons,"staff-lessons"),pictureTiles.dress(staffEntry,"staff-practice"));
   for(const [box,ids] of [[quick,dayKit.catalog],[games,dayKit.games]]) [...box.children].forEach((b,i)=>pictureTiles.dress(b,ids[i][0]));
   // Main Street's places, one tap away.
   const street=el("section",undefined,"street-places"), streetGrid=el("div",undefined,"picture-row picture-row-small");

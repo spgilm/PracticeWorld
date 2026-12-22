@@ -290,8 +290,9 @@ function setExpression(svg, feeling) {
   return svg;
 }
 
-function sceneWithPeople(setting, cls, people = []) {
-  const svg = placeArt.draw(setting, cls);
+function sceneWithPeople(setting, cls, people = [], when) {
+  // `when` fixes the hour and season, {phase, season}. Without it, the scene follows the clock.
+  const svg = placeArt.draw(setting, cls, when);
   // People stand on the floor, so a cropped scene keeps the floor (feet, wheels) and trims the ceiling.
   if (people.length) svg.setAttribute("preserveAspectRatio", "xMidYMax slice");
   const spots = [[262, 120], [372, 126], [482, 122]];

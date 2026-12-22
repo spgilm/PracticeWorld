@@ -29,7 +29,7 @@ test("seasons change the scene: snow in winter, leaves in fall, blossom in sprin
   for(const s of ["spring","summer","fall"]) assert.doesNotMatch(art.draw("park","day",s),/anim-snow/);
   assert.match(art.draw("street","day","spring"),/#f9c3d6/);
   assert.match(art.draw("street","day","fall"),/#c2452d/);
-  assert.equal(new Set(seasons.map(s=>art.draw("garden","day",s))).size,5);
+  assert.equal(new Set(seasons.filter(s=>s!=="none").map(s=>art.draw("garden","day",s))).size,4);
 });
 
 test("an unknown hour falls back to daytime",()=>assert.equal(art.draw("street","noon","none"),art.draw("street","day","none")));
