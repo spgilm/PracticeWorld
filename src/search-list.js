@@ -439,6 +439,18 @@ const searchList=[
 ["course","transport","Vehicle and transportation safety","staff training course","street,Drew"],
 ["course","infection","Infection control and handwashing","staff training course","kitchen,Walt"],
 ["course","evv","Electronic visit verification (EVV)","staff training course","home,Jamie"],
-["course","grief","Grief and loss","staff training course","home,Morgan"]
+["course","grief","Grief and loss","staff training course","home,Morgan"],
+["course","falls","Preventing falls","staff training course","home,Rosa"],
+["course","skin","Skin care and pressure injuries","staff training course","home,Lee"],
+["course","lifting","Lifting and protecting your back","staff training course","home,Drew"],
+["course","hydration","Drinking enough and spotting dehydration","staff training course","kitchen,Walt"],
+["course","mental-health","Mental health and IDD together","staff training course","home,Taylor"],
+["course","pain","Recognizing pain in someone who doesn’t use words","staff training course","home,Lena"],
+["course","families","Working with families","staff training course","home,Nia"],
+["course","assistive-tech","Assistive technology","staff training course","kitchen,Lee"],
+["course","stepping-back","Stepping back so skills grow","staff training course","cafe,Alex"],
+["course","faith-culture","Supporting someone’s faith and culture","staff training course","home,Amina"],
+["course","social-media","Social media and the people you support","staff training course","office,Robin"],
+["course","working-alone","Working alone safely","staff training course","home,Jamie"]
 ];
 if(typeof module==="object"&&module.exports) module.exports=searchList;

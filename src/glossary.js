@@ -80,7 +80,23 @@ const staffGlossary=(()=>{
     {"id":"emergency-prep","line":"Backup plan — What to do if the usual plan cannot work"},
     {"id":"infection","line":"PPE — Protective gear such as gloves and masks"},
     {"id":"aging","line":"Dementia — Changes in thinking or memory that interfere with daily life"},
-    {"id":"grief","line":"Grief — A person's response to loss"}
+    {"id":"grief","line":"Grief — A person's response to loss"},
+    {"id":"falls","line":"Fall protocol — The steps your agency follows after any fall"},
+    {"id":"falls","line":"Gait belt — A belt around the waist that helps steady someone who is walking"},
+    {"id":"skin","line":"Pressure injury — Skin damage from staying in one position too long"},
+    {"id":"skin","line":"Reposition — To help someone change how they sit or lie"},
+    {"id":"lifting","line":"Transfer — Moving from one place to another, such as bed to chair"},
+    {"id":"lifting","line":"Mechanical lift — A machine with a sling that lifts a person safely"},
+    {"id":"hydration","line":"Thickened liquid — A drink made thicker so it is safer to swallow"},
+    {"id":"mental-health","line":"Diagnostic overshadowing — Blaming a disability for a new symptom and missing the real cause"},
+    {"id":"mental-health","line":"Baseline — What is usual for this person"},
+    {"id":"pain","line":"Body map — A drawing someone can point to and show where it hurts"},
+    {"id":"families","line":"Natural support — Help from family, friends or neighbors, not paid staff"},
+    {"id":"assistive-tech","line":"Assistive technology — Any tool that helps someone do something themselves"},
+    {"id":"stepping-back","line":"Fading — Giving less help over time as a skill grows"},
+    {"id":"stepping-back","line":"Prompt — A hint that helps someone take the next step"},
+    {"id":"social-media","line":"Authorization — Written permission to share someone’s private information"},
+    {"id":"working-alone","line":"Check-in — A set time to call or text and say you are safe"}
   ];
   function normalize(text){ return text.normalize("NFD").replace(/\p{M}/gu,"").trim().toLowerCase(); }
   function search(query,translate){

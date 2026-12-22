@@ -143,7 +143,7 @@ function renderTeamDashboard(page,back){
       window.addEventListener("afterprint",()=>report.remove(),{once:true});
       printSheet(staffT("Team dashboard"),[report]);
     });
-    output.append(nav,content,print);
+    output.append(nav,content,print,button(staffT("Plan training for this team"),()=>renderTeamPlan(page,()=>renderTeamDashboard(page,back),people)));
   }
   if(demoIsOn()) display(teamDashboard.examples(),true);
 }

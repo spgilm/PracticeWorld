@@ -48,15 +48,16 @@ const ethicsCode=(()=>{
   documentation:["professional","privacy"],reporting:["wellbeing","advocacy"],incidents:["professional","wellbeing"],medication:["wellbeing","professional"],boundaries:["professional","relationships"],
   mobility:["respect","fairness"],mealtime:["wellbeing"],trauma:["wellbeing","respect"],privacy:["privacy"],seizure:["wellbeing"],"emergency-prep":["wellbeing"],deescalation:["wellbeing","respect"],
   relationships:["relationships","choice"],culture:["fairness","respect"],aging:["wellbeing","respect"],autism:["respect","person"],sensory:["person","respect"],decisions:["choice","advocacy"],
-  alternatives:["choice","advocacy"],inclusion:["fairness","relationships"],transport:["wellbeing"],infection:["wellbeing"],evv:["professional"],grief:["relationships","wellbeing"]
+  alternatives:["choice","advocacy"],inclusion:["fairness","relationships"],transport:["wellbeing"],infection:["wellbeing"],evv:["professional"],grief:["relationships","wellbeing"],
+  falls:["wellbeing","respect"],skin:["wellbeing","respect"],lifting:["wellbeing","professional"],hydration:["wellbeing"],"mental-health":["wellbeing","advocacy"],pain:["wellbeing","advocacy"],families:["relationships","choice"],"assistive-tech":["choice","fairness"],"stepping-back":["person","professional"],"faith-culture":["respect","choice"],"social-media":["privacy","professional"],"working-alone":["wellbeing","professional"]
  });
  /** How the course list is grouped. Every course is in one group. */
  const groups=Object.freeze([
   ["Start here",["person-centered","communication","boundaries","privacy","reporting","incidents"]],
-  ["Health and safety",["medication","seizure","mealtime","infection","transport","emergency-prep","mobility","aging"]],
-  ["Rights and choices",["decisions","alternatives","relationships","culture","inclusion"]],
-  ["Feelings and behavior",["behavior","deescalation","trauma","sensory","autism","grief"]],
-  ["Teaching, work and records",["teaching","job-coach","documentation","evv"]]
+  ["Health and safety",["medication","seizure","mealtime","infection","transport","emergency-prep","mobility","aging","falls","skin","lifting","hydration","pain","working-alone"]],
+  ["Rights and choices",["decisions","alternatives","relationships","culture","inclusion","faith-culture","assistive-tech","families","social-media"]],
+  ["Feelings and behavior",["behavior","deescalation","trauma","sensory","autism","grief","mental-health"]],
+  ["Teaching, work and records",["teaching","job-coach","documentation","evv","stepping-back"]]
  ]);
  const find=id=>parts.find(p=>p.id===id)||null;
  return {source:["NADSP · Code of ethics","https://nadsp.org/resources/the-nadsp-code-of-ethics/"],parts,practices,groups,find,

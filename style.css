@@ -3720,3 +3720,34 @@ audio.interview-video{background:none;border:0}
 .interview-sound{padding:30px;border:3px solid #142b50;border-radius:18px;background:#fff6df;font-size:1.3rem;font-weight:800}
 .interview-time{font-weight:800}
 .interview-clip{margin:12px 0;padding:12px;border:2px solid #bfd3d1;border-radius:16px;background:#fff}
+
+/* Staff practice: paths, talks, watch-then-write, teaching plans and team plans (roadmap items 182, 185-187, 190). */
+.path-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:12px}
+.staff-academy .path-card{display:flex;flex-direction:column;align-items:flex-start;gap:4px;margin:0;padding:14px 16px;text-align:left;border-left:8px solid #0d6a61;min-height:96px}
+.path-card strong{font-size:1.15rem}.path-card span{font-weight:500;color:#33475f}.path-card .path-count,.path-count{font-weight:800;color:#0d5a52}
+.path-steps progress{display:block;width:100%;height:16px;margin:4px 0 12px;accent-color:#0d6a61}
+.path-list{display:grid;gap:8px;margin:0 0 14px;padding:0;list-style:none}
+.staff-academy .path-item{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;margin:0;padding:10px 14px;text-align:left}
+.path-item.is-done{border-color:#1d7a52;background:#effaf3}
+.path-mark{flex:none;font-size:.9rem;font-weight:700;color:#3f546b}
+.path-item.is-done .path-mark{color:#17633f}
+.path-share,.observe-text,.observe-sample{margin:12px 0}
+.staff-academy details>summary{min-height:44px;padding:10px 0;box-sizing:border-box;cursor:pointer;font-weight:700}
+.talk-said{margin:14px 0;padding:14px 18px;border-left:8px solid #e0a33a;background:#fff8e8;font-size:1.2rem;font-weight:700}
+.talk-said footer{margin-top:6px;font-size:1rem;font-weight:600;color:#4b4432}
+.observe-words{min-height:4.6em;margin:10px 0;padding:12px 16px;border-radius:12px;background:#eef4fb;font-size:1.12rem;font-weight:600}
+.observe-facts{padding:0;list-style:none}.observe-facts li{padding:6px 0}.observe-facts .is-in{color:#17633f;font-weight:700}
+.help-levels{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,9.5rem),1fr));gap:10px;margin:12px 0}
+.staff-academy .help-level{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:3px;margin:0;padding:12px 10px;text-align:center}
+.help-level span{font-weight:500;color:#33475f;font-size:.95rem}
+.help-level.is-next{border-width:3px;border-color:#0d6a61}
+.help-level:disabled{opacity:.6}
+.table-scroll{overflow-x:auto;max-width:100%}
+.help-bar{display:block;height:12px;width:100%;min-width:3rem;border-radius:6px;background:linear-gradient(90deg,#0d6a61 var(--amount),#dbe5ea var(--amount));forced-color-adjust:none}
+.plan-months{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:14px;margin:12px 0}
+.plan-month{padding:12px 14px;border:2px solid #b7c9da;border-radius:14px;background:#fff}
+.plan-month ul{padding-left:1.1rem}.plan-month li{margin:4px 0}
+.staff-academy .plan-remove{display:inline-grid;place-items:center;width:44px;height:44px;min-height:44px;margin:0;padding:0;font-size:1.3rem;vertical-align:middle}
+.huddle-parts li{margin:8px 0}
+.high-contrast-play :is(.talk-said,.observe-words,.plan-month,.path-item.is-done){background:#fff;color:#000;border-color:#000}
+.high-contrast-play :is(.path-card span,.path-mark,.help-level span,.observe-facts .is-in){color:inherit}

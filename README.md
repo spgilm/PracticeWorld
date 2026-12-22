@@ -17,7 +17,7 @@
 - A monthly job checks the links behind the staff rules and opens an issue when a state's rules are a year old.
 
 ## What can I do?
-- The **Staff academy** has 29 searchable courses. Each includes key points, a branching scene and a quick check. Try [supporting a change in routine](https://practiceworld.onrender.com/#go=course:autism) or [correcting a visit record](https://practiceworld.onrender.com/#go=course:evv).
+- The **Staff academy** has 41 searchable courses. Each includes key points, a branching scene and a quick check. Try [supporting a change in routine](https://practiceworld.onrender.com/#go=course:autism) or [correcting a visit record](https://practiceworld.onrender.com/#go=course:evv).
 - Choose a state to view sources for reporting, incidents and medication support. The academy covers all 50 states and Washington, DC. Where a rule could not be confirmed on an official page, it says so.
 - Use the **Note coach** to spot judgmental wording, choose a **Practice shift** (evening at home, overnight, day program, community outing or job site) or print a **practice record**. These activities do not provide certification.
 - Supervisors can select **Create a practice link** to share a state and courses or print a team checklist. A link contains no names or results. Staff can open **My practice record** after completing a course to print a practice certificate or take an untimed refresher.

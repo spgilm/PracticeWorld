@@ -45,7 +45,7 @@ const practiceDocCoach=(()=>{
   ["opinion","Opinions don’t belong in a factual note.","Remove the opinion, or tell your supervisor your concern separately.",
    {en:"I think|I feel like|I believe|probably|obviously",es:"creo que|pienso que|probablemente|obviamente",pt:"acho que|penso que|acredito que|provavelmente|obviamente",ht:"mwen panse|mwen kwè|petèt|evidamman"}],
   ["always or never","“Always” and “never” are rarely accurate.","Write what happened this time, with the time.",
-   {en:"always|never",es:"siempre|nunca",pt:"sempre|nunca",ht:"toujou|pa janm|janm"}]
+   {en:"always|never",es:"siempre|nunca",pt:"sempre|nunca",ht:"toujou|pa janm|janm pa"}]
  ];
  const LANG_CODES=["en","es","pt","ht"];
  // Letter-aware word edges, so accented words like “negó” or “difícil” match whole.

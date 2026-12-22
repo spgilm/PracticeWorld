@@ -1,0 +1,124 @@
+/** ui-staff-practice.js — Three staff practice screens: talks (roadmap item 185), watch, then write (186) and teaching plans (187).
+ * They draw into the academy page. Notes, plans and choices stay on the screen. The one thing saved is which tools were used. */
+"use strict";
+const academyToolsStore="practiceworld.academy-tools.v1";
+/** Tools this browser has used, for learning paths. */
+function academyTools(){ try { const v=JSON.parse(localStorage.getItem(academyToolsStore)||"[]"); return new Set(Array.isArray(v)?v.filter(id=>Object.hasOwn(learningPaths.tools,id)):[]); } catch { return new Set(); } }
+function academyUsedTool(id){ const all=academyTools(); all.add(id); try { localStorage.setItem(academyToolsStore,JSON.stringify([...all])); } catch {} }
+
+const staffPracticeParts=(()=>{
+  const heading=text=>{ const h=el("h3",text); h.tabIndex=-1; return h; };
+  const status=cls=>{ const p=el("p",undefined,cls); p.setAttribute("role","status"); return p; };
+  const show=(page,h,...parts)=>{ stopSpeech(); page.replaceChildren(h,...parts); h.focus(); };
+  const back=(run,text)=>button(staffT(text||"Back to courses"),run);
+  /** A list of things to pick from, each with a small scene. */
+  const cards=(list,pick,done)=>{ const grid=el("div",undefined,"academy-grid"); for(const x of list){ const b=button(staffT(x.title),()=>pick(x),"academy-tile"); b.dataset.item=x.id; b.prepend(pictureTiles.figure([x.setting,...(x.person?[x.person,x.other]:x.beats[0].people.map(p=>p.name))])); if(done?.has(x.id)) b.classList.add("is-done"); grid.append(b); } return grid; };
+  return {heading,status,show,back,cards};
+})();
+
+/** Eight hard conversations. After each one: how it felt to the person it was about. */
+function renderStaffTalks(page,back,start){
+  const P=staffPracticeParts, S=staffTalks, feelings={happy:"This felt good to {name}",calm:"This was okay for {name}",sad:"{name} felt left out"};
+  function list(focus){ P.show(page,P.heading(staffT("Staff talks")),el("p",staffT("Eight hard conversations. Every one is about someone who gets support. See if you can bring them into it.")),P.cards(S.talks,t=>play(t)),P.back(back)); if(focus) page.querySelector('[data-item="'+focus+'"]')?.focus(); }
+  function play(talk){
+    const picks=[];
+    (function step(id,mood){
+      const node=talk.nodes[id], scene=sceneWithPeople(talk.setting,"role-scene",[{name:talk.person,feeling:mood||"calm"},{name:talk.other,feeling:id==="start"?"worried":"calm",doing:id==="start"?"shrug":undefined}]);
+      if(node.end){
+        const mood=S.feeling(talk,picks), h=P.heading(staffT(feelings[mood],{name:talk.person})), again=button(staffT("Try it another way"),()=>play(talk),mood==="happy"?undefined:"vs-primary"), more=button(staffT("Choose another talk"),()=>list(talk.id),mood==="happy"?"vs-primary":undefined);
+        academyUsedTool("talks");
+        const said=el("blockquote",staffT(node.said),"talk-said"); said.append(el("footer",talk.person));
+        const actions=el("div",undefined,"day-actions"); actions.append(again,more,button(staffT("Read aloud"),()=>practiceLanguage.read([node.said,node.text])));
+        return P.show(page,h,sceneWithPeople(talk.setting,"role-scene",[{name:talk.person,feeling:mood},{name:talk.other,feeling:"calm"}]),said,el("p",staffT(node.text),"lesson-prompt"),...(S.brought(talk,picks)?[el("p",staffT("You brought {name} into the conversation.",{name:talk.person}),"vs-note")]:[el("p",staffT("Nobody asked {name}. Try it again and turn to them first.",{name:talk.person}),"vs-note")]),actions,P.back(back));
+      }
+      const h=P.heading(staffT(talk.title)), say=P.status("lesson-feedback"), choices=el("div",undefined,"lesson-choices"), next=button(staffT("Next"),()=>{ const c=node.choices[picks.at(-1)]; step(c.next,c.felt>0?"happy":c.felt<0?"sad":"calm"); },"vs-primary"); next.hidden=true;
+      // The order changes with the step, so the first answer isn't always the better one.
+      const order=node.choices.map((_,i)=>i); if((talk.id.length+id.length)%2) order.reverse();
+      for(const i of order){ const c=node.choices[i]; choices.append(button(staffT(c.label),()=>{ picks.push(i); for(const b of choices.children) b.disabled=true; say.textContent=staffT(c.feedback); next.hidden=false; next.focus(); },"lesson-answer")); }
+      const actions=el("div",undefined,"day-actions"); actions.append(next,button(staffT("Read aloud"),()=>practiceLanguage.read(say.textContent?[node.choices[picks.at(-1)].feedback]:[node.text,...order.map(i=>node.choices[i].label)])));
+      P.show(page,h,scene,el("p",staffT(node.text),"lesson-prompt"),choices,say,actions,button(staffT("Choose another talk"),()=>list(talk.id)));
+    })("start");
+  }
+  const wanted=start&&S.find(start); if(wanted) play(wanted); else list();
+}
+
+/** Watch four moments, then write a note about them. Every moment is in words, too. */
+function renderObserve(page,back){
+  const P=staffPracticeParts, O=observeScenes, still=()=>matchMedia("(prefers-reduced-motion: reduce)").matches||document.body.classList.contains("reduce-motion");
+  function list(focus){ P.show(page,P.heading(staffT("Watch, then write")),el("p",staffT("Watch a short scene. Then write what happened, like a note at work. You can watch it again, or read it.")),P.cards(O.scenes,s=>watch(s)),P.back(back)); if(focus) page.querySelector('[data-item="'+focus+'"]')?.focus(); }
+  const line=b=>staffT(b.see)+(b.say?" "+staffT("{name} says: “{words}”",{name:b.who,words:staffT(b.say)}):"");
+  function watch(scene){
+    let at=0, timer=null; const h=P.heading(staffT(scene.title)), stage=el("div",undefined,"observe-stage"), words=P.status("observe-words"), count=el("p",undefined,"shift-progress");
+    const next=button(staffT("Next moment"),()=>{ stop(); move(1); }), play=button("",()=>{ timer?stop():go(); }), write=button(staffT("Write what happened"),()=>{ stop(); note(scene); },"vs-primary");
+    const label=()=>{ play.textContent=timer?staffT("Pause"):at?staffT("Watch again"):staffT("Play"); };
+    function draw(){ const b=scene.beats[at]; stage.replaceChildren(sceneWithPeople(scene.setting,"role-scene",b.people)); words.textContent=line(b); count.textContent=scene.time+" · "+staffT("Moment {n} of {total}",{n:at+1,total:scene.beats.length}); next.disabled=at===scene.beats.length-1; }
+    function move(by){ at=Math.min(scene.beats.length-1,at+by); draw(); if(at===scene.beats.length-1){ stop(); write.focus(); } }
+    function stop(){ clearInterval(timer); timer=null; label(); }
+    function go(){ at=0; draw(); timer=setInterval(()=>{ if(!stage.isConnected) return stop(); move(1); },7000); label(); }
+    const all=el("details",undefined,"observe-text"), ol=el("ol"); all.append(el("summary",staffT("Read the whole scene")),ol); for(const b of scene.beats) ol.append(el("li",line(b)));
+    const actions=el("div",undefined,"day-actions"); actions.append(play,next,write);
+    draw(); label(); P.show(page,h,count,stage,words,actions,all,button(staffT("Choose another scene"),()=>{ stop(); list(scene.id); })); if(!still()) go();
+  }
+  function note(scene){
+    const h=P.heading(staffT(scene.title)), result=P.status("observe-result"), box=coachBox(staffT("My practice note"),coach=>{
+      const r=O.review(scene,box.textArea.value,practiceLanguage.current(),coach), ul=el("ul",undefined,"observe-facts");
+      for(const f of r.facts) ul.append(el("li",(f.found?"✓ ":"○ ")+staffT(f.name)+" · "+(f.found?staffT("in your note"):staffT("missing")),f.found?"is-in":""));
+      result.replaceChildren(el("h4",staffT("Facts from the scene")),ul,...(r.guess?[el("p",staffT("“{word}” tells why. You can’t see why. Write what the person did and said.",{word:r.guess}),"coach-tip")]:[]),...(r.ok?[el("p",staffT("Every fact is in, with no guesses. Someone who wasn’t there could picture it."),"coach-ok")]:[]));
+      academyUsedTool("observe");
+    });
+    const sample=el("details"); sample.append(el("summary",staffT("See a sample note")),el("p",staffT(scene.sample),"observe-sample"));
+    const actions=el("div",undefined,"day-actions"); actions.append(button(staffT("Watch again"),()=>watch(scene)),button(staffT("Choose another scene"),()=>list(scene.id)));
+    P.show(page,h,el("p",staffT("It is {time}. Write who, what you saw, what you heard and what happened next. Your note is never saved.",{time:scene.time}),"lesson-prompt"),box,result,sample,actions,P.back(back));
+  }
+  list();
+}
+
+/** Teach a skill to a made-up learner over five tries, and see help fade. The skill's own steps stay in English, as they are in My day. */
+function renderTeachingPlan(page,back){
+  const P=staffPracticeParts, T=teachingPlan, skills=["brush-teeth","breakfast","laundry","make-bed","dishes","get-dressed"].map(id=>dayKit.library.find(a=>a.id===id)).filter(Boolean);
+  let skill=null, steps=[], learner=T.learners[0], state=null;
+  function pick(){
+    const own=el("details"), area=el("textarea"), label=el("label",staffT("One step on each line, up to 8"),"vs-field"), grid=el("div",undefined,"lesson-choices"), select=el("select"), more=el("label",staffT("More routines"),"vs-field"); area.rows=5; area.maxLength=500; label.append(area);
+    own.append(el("summary",staffT("Write my own steps")),el("p",staffT("Practice only. Don’t type a real person’s name or anything about them."),"vs-note"),label,button(staffT("Use these steps"),()=>{ const list=T.parse(area.value); if(!list.length){ area.focus(); return; } skill=staffT("My own steps"); steps=list; who(); }));
+    for(const a of skills) grid.append(button(a.emoji+" "+a.label,()=>{ skill=a.label; steps=a.steps.map(s=>s.label).slice(0,8); who(); },"lesson-answer"));
+    select.append(el("option",staffT("Choose one"))); dayKit.library.forEach(a=>{ if(!skills.includes(a)&&a.steps.length>2){ const o=el("option",a.label); o.value=a.id; select.append(o); } }); more.append(select);
+    select.onchange=()=>{ const a=dayKit.library.find(x=>x.id===select.value); if(a){ skill=a.label; steps=a.steps.map(s=>s.label).slice(0,8); who(); } };
+    P.show(page,P.heading(staffT("Build a teaching plan")),el("p",staffT("Pick a skill, choose how to help, and practice with a made-up learner. Good help gets smaller each time.")),el("h4",staffT("Which skill?")),grid,more,own,P.back(back));
+  }
+  function who(){
+    const grid=el("div",undefined,"academy-grid"); for(const l of T.learners){ const b=button("",()=>{ learner=l; state=T.start(steps); go(); },"academy-tile"); b.append(pictureTiles.figure(["home",l.id]),el("strong",l.id),el("span",staffT(l.line))); grid.append(b); }
+    P.show(page,P.heading(staffT("Who is learning?")),el("p",skill+" · "+staffT("{n} steps",{n:steps.length}),"lesson-prompt"),grid,button(staffT("Choose another skill"),pick));
+  }
+  function go(){
+    const i=state.at, best=T.suggest(state,i), h=P.heading(staffT("Try {n} of {total}",{n:state.tries+1,total:T.TRIES})+" · "+skill), say=P.status("lesson-feedback"), levels=el("div",undefined,"help-levels"), scene=el("div");
+    const face=(feeling,doing)=>scene.replaceChildren(sceneWithPeople("home","role-scene",[{name:learner.id,feeling,doing}])); face("calm");
+    const step=el("p",staffT("Step {n} of {total}",{n:i+1,total:steps.length})+": "+state.steps[i],"lesson-prompt"), tip=el("p",state.tries?staffT("Last time this step took: {help}. Try a little less.",{help:staffT(T.levels[state.used.at(-1)[i]??0].name)}):staffT("Start with the least help. Wait first."),"vs-note");
+    const after=()=>{ for(const b of levels.children) b.disabled=true; const n=button(state.at<state.steps.length?staffT("Next step"):staffT("See how it went"),()=>{ if(state.at<state.steps.length) go(); else { state=T.finish(state); results(); } },"vs-primary"); say.after(n); n.focus(); };
+    T.levels.forEach((l,k)=>{ const b=button("",()=>{
+      const r=T.help(state,k); state=r.state;
+      if(r.result==="ask") return ask(b);
+      if(r.result==="stuck"){ face("confused","shrug"); b.disabled=true; say.textContent=staffT("{name} isn’t sure yet. Give it time, then try one more step of help.",{name:learner.id}); (levels.children[T.more(k,state.yes)]||levels.querySelector("button:not([disabled])"))?.focus(); return; }
+      face(r.result==="done"?"happy":"calm","up"); say.textContent=r.result==="done"?staffT("{name} did it!",{name:learner.id}):staffT("It got done, but that was more help than {name} needed. The step stays as hard as before.",{name:learner.id}); after();
+    },"help-level"); b.append(el("strong",staffT(l.name)),el("span",staffT(l.about))); if(k===best) b.classList.add("is-next"); levels.append(b); });
+    function ask(from){
+      const box=el("div",undefined,"day-actions"), said=(yes)=>{ box.remove(); if(yes){ state={...state,yes:true}; say.textContent=staffT("“Okay,” {name} says. Go slowly, and stop if that changes.",{name:learner.id}); from.focus(); } else { face("worried","out"); say.textContent=staffT("“No.” Then your hands stay where they are. Show it instead.",{name:learner.id}); levels.children[T.MOST].disabled=true; levels.children[T.MOST-1].focus(); } };
+      say.textContent=staffT("Ask first: “Can I guide your hand?”"); box.append(button(staffT("Ask {name}",{name:learner.id}),()=>said(learner.id==="Lena"),"vs-primary"),button(staffT("Choose other help"),()=>{ box.remove(); say.textContent=""; levels.children[T.MOST-1].focus(); })); say.after(box); box.querySelector("button").focus();
+    }
+    const actions=el("div",undefined,"day-actions"); actions.append(button(staffT("{name} says no",{name:learner.id}),()=>{ state=T.sayNo(state); P.show(page,P.heading(staffT("{name} said no, so you stopped.",{name:learner.id})),sceneWithPeople("home","role-scene",[{name:learner.id,feeling:"calm",doing:"out"}]),el("p",staffT("That is how it should go. Ask what would make it better: another time, another way, or not at all."),"lesson-prompt"),button(state.over?staffT("See how it went"):staffT("Try again another day"),()=>state.over?results():go(),"vs-primary"),button(staffT("Choose another skill"),pick)); },"secondary-action"));
+    P.show(page,h,scene,step,tip,levels,say,actions,button(staffT("Choose another skill"),pick));
+  }
+  function table(){
+    const t=el("table",undefined,"record-table teach-table"), head=el("tr"), amounts=T.amounts(state); t.append(el("caption",staffT("Help at each step")),head); head.append(el("th",staffT("Step"))); state.used.forEach((_,k)=>head.append(el("th",staffT("Try {n}",{n:k+1}))));
+    state.steps.forEach((s,i)=>{ const row=el("tr"); row.append(el("th",s)); for(const used of state.used) row.append(el("td",used[i]===null?"–":staffT(T.levels[used[i]].name))); t.append(row); });
+    const total=el("tr"); total.append(el("th",staffT("How much help"))); for(const a of amounts){ const c=el("td"), bar=el("span",undefined,"help-bar"); bar.style.setProperty("--amount",a+"%"); bar.setAttribute("aria-hidden","true"); c.append(bar,el("span",a+"%")); total.append(c); } t.append(total); return tableScopes(t);
+  }
+  function results(){
+    academyUsedTool("plan"); const a=T.amounts(state), less=a.length>1&&a.at(-1)<a[0], h=P.heading(state.over?staffT("Five tries done"):staffT("Try {n} is done",{n:state.tries}));
+    const wrap=el("div",undefined,"table-scroll"); wrap.tabIndex=0; wrap.setAttribute("role","region"); wrap.setAttribute("aria-label",staffT("Help at each step")); wrap.append(table());
+    const actions=el("div",undefined,"day-actions"); if(!state.over) actions.append(button(staffT("Start try {n}",{n:state.tries+1}),go,"vs-primary"));
+    actions.append(button(staffT("Print this plan"),()=>{ const plan=el("ol"); state.steps.forEach((s,i)=>plan.append(el("li",s+": "+staffT("start with “{help}”",{help:staffT(T.levels[T.suggest(state,i)].name)})))); printSheet(staffT("Teaching plan")+": "+skill,[el("p",staffT("Practice only. The learner is made up.")),plan,table()]); }),
+      button(staffT("Send the steps to My day"),e=>{ dayWorkspace.addCustom(skill,"⭐",state.steps.map(label=>({label,emoji:"✅"}))); announce(staffT("The steps are on My day.")); const note=el("p",staffT("The steps are on My day."),"vs-note"); note.setAttribute("role","status"); actions.after(note); actions.querySelectorAll("button").forEach(b=>{ if(b.textContent===staffT("Send the steps to My day")) b.disabled=true; }); }),button(staffT("Choose another skill"),pick));
+    P.show(page,h,el("p",less?staffT("Help went down from {a}% to {b}%. That is fading.",{a:a[0],b:a.at(-1)}):a.length>1?staffT("Help stayed about the same. Next time, wait a little longer first."):staffT("Now try it again with a little less help."),"lesson-prompt"),wrap,actions,P.back(back));
+  }
+  pick();
+}

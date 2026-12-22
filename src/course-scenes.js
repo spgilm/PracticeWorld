@@ -14,6 +14,18 @@ const courseScenes=(()=>{
   const calendar="M19 12h58v43H19z M19 23h58 M32 6v11 M64 6v11";
   const plate="M48 7a25 25 0 1 0 .1 0 M11 10v18h9V10 M16 10v44 M83 54V10q-10 14 0 24";
   const scenes={
+    falls:["M14 54h20V42h20V30h20V18h12","M22 34l20-14 M36 18h8v8","slide"],
+    skin:["M14 50h68 M20 50V34q0-6 6-6h44q6 0 6 6v16","M34 20q14-12 28 0 M58 12l5 8-10 2","turn"],
+    lifting:["M20 56h56 M48 10v14 M30 24h36","M34 24v14q14 14 28 0V24","rise"],
+    hydration:["M32 10h32l-5 44H37z","M36 28h24l-3 23H39z","rise"],
+    "mental-health":["M30 54V44q-10-4-10-18Q20 8 44 8q24 0 24 22l8 12h-8v6q0 6-10 6v6","M44 20q-10-6-12 4 0 6 12 14 12-8 12-14-2-10-12-4","rise"],
+    pain:["M24 54V26q0-16 24-16t24 16v28","M50 16l-10 18h12l-8 18","rise"],
+    families:["M12 32l36-24 36 24 M20 28v26h56V28","M38 54V42q10-10 20 0v12 M48 30v2","rise"],
+    "assistive-tech":["M26 6h44v52H26z M44 52h8","M36 20h24 M36 30h24 M36 40h14","write"],
+    "stepping-back":["M8 54h22V42h22V30h22V18h14","M20 38v-8 M20 24a4 4 0 1 0 .1 0 M42 26v-8 M42 12a4 4 0 1 0 .1 0","slide"],
+    "faith-culture":["M16 54h64 M22 54V30h52v24","M48 8l22 22H26z M42 54V42h12v12","rise"],
+    "social-media":["M32 5h32v54H32z M45 52h6","M40 22a8 8 0 1 0 16 0 8 8 0 1 0-16 0 M38 42h20","dim"],
+    "working-alone":["M20 58V26l28-18 28 18v32","M48 24a7 7 0 0 1 7 7q0 5-7 12-7-7-7-12a7 7 0 0 1 7-7","dim"],
     "person-centered":[clock,"M48 13v19l15 6","turn"],
     communication:[tablet,"M53 54V34l17 14-10 1","tap"],
     behavior:["M9 8h64v40H9z M33 55h16","M27 21h27l-7-6 M55 34H28l6 6","slide"],

@@ -597,7 +597,14 @@ const dayWorkspace = (() => {
     if(open) openSteps(id);
     return kit.find(id,day.custom);
   }
-  return {open,showStaff,showHelp,nowCard,openMyDay,openSteps,addToDay,addCustom,render:renderMyDay,profile:()=>active,now:nextUp};
+  /** Takes library activities off today, for undo. */
+  function removeFromDay(ids) {
+    const day=currentDay();
+    for(const id of ids) Object.assign(day,kit.includeActivity(day.rows,day.removed,id,false,day.custom));
+    persist();
+  }
+  const hasToday=id=>currentDay().rows.some(row=>row.id===id);
+  return {open,showStaff,showHelp,nowCard,openMyDay,openSteps,addToDay,removeFromDay,hasToday,addCustom,render:renderMyDay,profile:()=>active,now:nextUp};
 })();
 
 /** Shell dispatch target for mode "my-day". */

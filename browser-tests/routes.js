@@ -25,14 +25,14 @@ const INSIDE=[
   ["openPersonal","studio"],["openPersonal","festival"],["openRecreation","transit"],["openRecreation","golf"],["openRecreation","fishing"],["openRecreation","music"],
   ["openRecreation","wardrobe"],["openRecreation","gallery"],["openRecreation","photo"],["openPersonal","album"],["openCenter",""],["openMarketPlay","pet"],["openMarketPlay","picnic"],["launchPractice","kitchen:sandwich"],["openDaily","tidy"],["openDaily","routine"],["openDaily","laundry"],["openDaily","shopping"],["openDaily","travel"],["startLearnerPlay",""],["openDowntown",""]
 ];
-/** Route names: "page:places", "tile:memory", "fn:openMyDay", "place:library", "talk", "prefs", "academy". */
+/** Route names: "page:places", "tile:memory", "fn:openMyDay", "place:library", "talk", "prefs", "academy", "academy:talks" (a tool), "academy:path-lead". */
 const list=page=>page.evaluate(([extra,inside])=>[
   ...[...document.querySelectorAll("#screen button[data-page]")].map(b=>"page:"+b.dataset.page),
   ...playCorner.tiles.map(t=>"tile:"+t.id),
   // These are classic scripts, so their functions are on window.
   ...extra.filter(name=>typeof window[name]==="function"||name==="openMyDay").map(name=>"fn:"+name),
   ...inside.map(([name,id])=>"in:"+name+":"+id),
-  "town:street","talk","prefs","academy"
+  "town:street","talk","prefs","academy",...["talks","observe","plan","huddle","path-first-week"].map(id=>"academy:"+id)
 ],[EXTRA,INSIDE]);
 /** Opens one screen from a clean start. Returns false when it can't open on its own. */
 async function open(page,route){
@@ -50,7 +50,7 @@ async function open(page,route){
       }
       else if(kind==="talk") document.getElementById("shared-aac-toggle").click();
       else if(kind==="prefs") document.querySelector("[aria-controls=play-preferences]").click();
-      else if(kind==="academy") await openStaffAcademy();
+      else if(kind==="academy"){ await openStaffAcademy(); if(id) [...document.querySelectorAll("dialog[open]")].pop().querySelector(id.startsWith("path-")?'[data-path="'+id.slice(5)+'"]':'[data-tool="'+id+'"]').click(); }
       return true;
     } catch(error){ return String(error); }
   },route);

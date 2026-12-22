@@ -620,6 +620,10 @@ const staffAcademy=(()=>{
    ["A question comes up again. What helps?",["Respond patiently each time","Set a limit on questions","Change the subject every time"],0,"Allow repeated questions and offer more support if wanted."]
   ]),["grief"]);
 
+ // Twelve more courses (staff-courses-more.js) are added with the same helpers.
+ const more=typeof module!=="undefined"?require("./staff-courses-more.js"):staffCoursesMore;
+ Object.assign(sources,more.sources); more.add({course,q,end,mix});
+
  // State rules live in src/states/ (one file per state, loaded when picked). In Node every state loads now.
  const rules=typeof module!=="undefined"?require("./states/index.js"):null;
  if(rules) Object.assign(sources,rules.refs);

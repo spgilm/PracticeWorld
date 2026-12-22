@@ -5,6 +5,9 @@ function openInterviewStudio() {
   const dialog = dayWorkspace.open("Interview studio");
   dialog.classList.add("lessons", "interview-studio");
   const body = el("div");
+  // The camera and the clock, used by "See myself". They are set up before the tabs, which open a page right away.
+  let live = null, clock = null;
+  const urls = [];
   let profile = K.cleanProfile(null);
   try { profile = K.cleanProfile(JSON.parse(localStorage.getItem(KEY) || "null")); } catch { /* not saved */ }
   const status = () => { const s = el("div", undefined, "interview-feedback"); s.setAttribute("role", "status"); return s; };
@@ -14,8 +17,6 @@ function openInterviewStudio() {
   dialog.append(tabs, body);
 
   // ── See myself: record an answer, watch it, and pick one thing you liked and one to try. ──
-  let live = null, clock = null;
-  const urls = [];
   /** Turns the camera and microphone off. The light on the device goes out. */
   function stopCamera() {
     clearInterval(clock);

@@ -78,6 +78,18 @@ function showStaffAcademy(courseId,assignment) {
     return b;
   }
 
+  // Every tool, by id. Learning paths open them, too, and come back to the path.
+  const tool={
+    ethics:back=>renderEthics(page,back,(c,restore)=>open(c,"learn",restore,staffT("Back to the ethics code"))),
+    note:back=>renderNoteCoach(page,back), shift:back=>renderShiftSim(page,back),
+    talks:back=>renderStaffTalks(page,back), observe:back=>renderObserve(page,back), plan:back=>renderTeachingPlan(page,back),
+    team:back=>renderTeamDashboard(page,back), huddle:back=>renderTeamPlan(page,back), link:back=>renderAssignmentBuilder(page,stateKey,back)
+  };
+  const useTool=(id,back)=>{ if(id!=="talks"&&id!=="observe"&&id!=="plan") academyUsedTool(id); tool[id](back); };
+  /** What a path needs: it opens a course or a tool, then comes back with the focus where it was. */
+  const pathOpen=again=>({course:id=>open(data.courses.find(c=>c.id===id),"learn",()=>again('[data-course="'+id+'"]'),staffT("Back to the path")),tool:id=>useTool(id,()=>again('[data-tool="'+id+'"]'))});
+  function openPath(path,focus){ renderLearningPath(page,path,stateKey,pathOpen(f=>openPath(path,f)),()=>{ list(); page.querySelector('[data-path="'+path.id+'"]')?.focus(); },focus); }
+
   let courseQuery="", shown=false, tab="courses", toolCount=0;
   function list(previous) {
     stopSpeech();
@@ -91,12 +103,14 @@ function showStaffAcademy(courseId,assignment) {
     language.append(langBox);
     // A link never writes its state to this browser's personal preferences.
     if(assignment){
-      const heading=el("h3",staffT("Your assigned practice"));
+      const path=assignment.path?learningPaths.find(assignment.path):null;
+      const heading=el("h3",path?staffT(path.title):staffT("Your assigned practice"));
       heading.tabIndex=-1;
       const region=stateRules.list.find(s=>s.code===stateKey);
       const assigned=el("section",undefined,"assigned-courses");
       assigned.append(heading,el("p",staffT("State rules: {state}.",{state:staffT(region.name)})));
-      for(const id of assignment.courses){
+      if(path) assigned.append(el("p",staffT(path.about)),learningPathSteps(path,pathOpen(f=>{ list(); page.querySelector(f)?.focus(); })));
+      else for(const id of assignment.courses){
         const course=data.courses.find(c=>c.id===id);
         assigned.append(courseButton(course,done));
       }
@@ -142,12 +156,13 @@ function showStaffAcademy(courseId,assignment) {
       list();
       page.querySelector(".assignment-launch").focus();
     }),"assignment-launch");
-    tools.append(toolButton(staffT("Ethics code"),staffT("Nine parts, with a situation for each"),()=>renderEthics(page,()=>list(),(c,restore)=>open(c,"learn",restore,staffT("Back to the ethics code")))),
-      toolButton(staffT("Note coach"),staffT("Write a note and get tips"),()=>renderNoteCoach(page,()=>list())),
-      toolButton(staffT("Practice shift"),staffT("Work through a shift, choice by choice"),()=>renderShiftSim(page,()=>list())),
+    const plain=(id,about)=>{ const b=toolButton(staffT(learningPaths.tools[id]),about,()=>useTool(id,()=>{ list(); page.querySelector('[data-tool="'+id+'"]')?.focus(); })); b.dataset.tool=id; return b; };
+    tools.append(plain("talks",staffT("Eight hard conversations, and how they feel")),plain("observe",staffT("See a short scene, then write the facts")),
+      plain("shift",staffT("Work through a shift, choice by choice")),plain("plan",staffT("Teach a skill, then help less each time")),
+      plain("note",staffT("Write a note and get tips")),plain("ethics",staffT("Nine parts, with a situation for each")),
       toolButton(staffT("Staff glossary"),staffT("Work words and what they mean"),()=>renderGlossary(page,()=>list(),(c,restore)=>open(c,"learn",restore))),
       toolButton(staffT("My practice record"),staffT("See and print what you finished"),()=>renderPracticeRecord(page,()=>list(),stateKey)),
-      supervisor,toolButton(staffT("Team dashboard"),staffT("Look at results your team shares"),()=>renderTeamDashboard(page,()=>list())));
+      supervisor,plain("team",staffT("Look at results your team shares")),plain("huddle",staffT("Three months of training and 15-minute team talks")));
     // Optional account (item 81): the screen itself is in English; staff practice never syncs without asking.
     if(typeof openAccount==="function") tools.append(toolButton(staffT("Account (optional)"),staffT("Save your place on more than one device"),()=>openAccount(),"academy-account"));
     const heading=el("h3",staffT("Courses · {done} of {total} complete",{done:done.size,total:data.courses.length}));
@@ -166,6 +181,7 @@ function showStaffAcademy(courseId,assignment) {
     count.setAttribute("role","status");
     courses.append(label,count);
     const normalize=value=>value.normalize("NFD").replace(/\p{M}/gu,"").toLowerCase().trim();
+    courses.insertBefore(learningPathCards(path=>openPath(path)),label);
     const groups=ethicsCode.groups.map(([name,ids])=>{
       const box=el("section",undefined,"academy-group"), grid=el("div",undefined,"academy-grid");
       box.append(el("h4",staffT(name)),grid); courses.append(box);

@@ -36,9 +36,15 @@ function staffStrings(){
     }
     add(sim.note.prompt); sim.note.facts.forEach(add);
   }
+  for(const t of require("../src/staff-talks.js").talks){ add(t.title); for(const n of Object.values(t.nodes)){ add(n.text); add(n.said); (n.choices||[]).forEach(c=>{ add(c.label); add(c.feedback); }); } }
+  for(const s of require("../src/observe.js").scenes){ add(s.title); add(s.sample); s.beats.forEach(b=>{ add(b.see); add(b.say); }); s.facts.forEach(f=>add(f.name)); }
+  const paths=require("../src/learning-paths.js"), teach=require("../src/teaching-plan.js");
+  for(const p of paths.paths){ add(p.title); add(p.about); p.steps.forEach(s=>add(s.title)); } Object.values(paths.tools).forEach(add);
+  teach.levels.forEach(l=>{ add(l.name); add(l.about); }); teach.learners.forEach(l=>add(l.line)); require("../src/team-plan.js").huddle.forEach(([,text])=>add(text));
+  ["This felt good to {name}","This was okay for {name}","{name} felt left out"].forEach(add);
   for(const r of coach.rules){ add(r.why); add(r.tip); }
   coach.samples.forEach(add);
-  for(const f of ["src/course-scenes.js","src/ui-glossary.js","src/ui-team-dashboard.js","src/ui-staff-academy.js","src/ui-ethics.js","src/ui-staff-tools.js","src/practice-record.js","src/doc-coach.js"]){
+  for(const f of ["src/course-scenes.js","src/ui-glossary.js","src/ui-team-dashboard.js","src/ui-staff-academy.js","src/ui-ethics.js","src/ui-staff-tools.js","src/ui-staff-practice.js","src/ui-learning-paths.js","src/practice-record.js","src/doc-coach.js"]){
     const src=read(f);
     for(const m of src.matchAll(/(?:staffT|\bt)\("((?:[^"\\]|\\.)*)"/g)) add(JSON.parse('"'+m[1]+'"'));
     for(const m of src.matchAll(/tips\.push\("((?:[^"\\]|\\.)*)"\)/g)) add(JSON.parse('"'+m[1]+'"'));

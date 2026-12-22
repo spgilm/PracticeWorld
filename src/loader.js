@@ -6,7 +6,7 @@ const practiceLoader=(()=>{
  // Files kept out of index.html on purpose. tests/maintenance-structure.test.js reads this list.
  const lazy={
   dialogue:[...Array.from({length:8},(_,i)=>"src/dialogue-clips-"+i+".js"),...Array.from({length:4},(_,i)=>"src/dialogue-extra-"+i+".js")],
-  staffLanguage:["src/staff-lang-rules.js","src/staff-lang-courses-a.js","src/staff-lang-courses-b.js","src/staff-lang-courses-c.js","src/staff-lang-tools.js","src/staff-lang-shifts.js","src/staff-lang-glossary.js","src/staff-lang-ethics.js"],
+  staffLanguage:["src/staff-lang-rules.js","src/staff-lang-courses-a.js","src/staff-lang-courses-b.js","src/staff-lang-courses-c.js","src/staff-lang-courses-d.js","src/staff-lang-talks.js","src/staff-lang-practice.js","src/staff-lang-tools.js","src/staff-lang-shifts.js","src/staff-lang-glossary.js","src/staff-lang-ethics.js"],
   qr:["src/qrcode-vendor.js"],
   // Big features. The first load holds only their doors (src/doors.js); the rest arrives when a door opens (item 194).
   search:["src/search-index.js","src/search-list.js","src/ui-search.js"],
@@ -61,7 +61,7 @@ const practiceLoader=(()=>{
   account:["src/ui-account.js"],
   demo:["src/demo-data.js"],
   // The Staff academy: courses, shifts, notes, glossary and records. Most visits never open it (item 95).
-  academy:["src/refresher.js","src/academy-link.js","src/staff-academy.js","src/ethics-code.js","src/states/index.js","src/doc-coach.js","src/shift-sim.js","src/practice-record.js","src/course-scenes.js","src/glossary.js","src/ui-glossary.js","src/team-dashboard.js","src/ui-team-dashboard.js","src/ui-ethics.js","src/ui-staff-academy.js","src/ui-staff-tools.js"],
+  academy:["src/refresher.js","src/academy-link.js","src/staff-courses-more.js","src/staff-academy.js","src/ethics-code.js","src/states/index.js","src/doc-coach.js","src/shift-sim.js","src/practice-record.js","src/course-scenes.js","src/glossary.js","src/ui-glossary.js","src/team-dashboard.js","src/ui-team-dashboard.js","src/ui-ethics.js","src/learning-paths.js","src/staff-talks.js","src/observe.js","src/teaching-plan.js","src/team-plan.js","src/ui-staff-practice.js","src/ui-learning-paths.js","src/ui-staff-academy.js","src/ui-staff-tools.js"],
   // Where each story line starts in its recording (item 93). Made by scripts/story-voices.js.
   storyVoice:["src/story-voice-index.js"],
   // Sync loads only once someone is signed in (item 82).
