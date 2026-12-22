@@ -6,7 +6,8 @@ const playCorner=(()=>{
   const groups=[
     {page:"play",title:"Games",ids:["memory","find","route","sort","lemonade","stickers"]},
     {page:"play",title:"Stories and town",ids:["chapters","make-story","event","main-street","album"]},
-    {page:"skills",title:"Talking with people",ids:["conversations","phone","video","texting","social","tone","advocacy","talk-board","ai-partner"]},
+    {page:"skills",title:"Talking with people",ids:["conversations","tone","advocacy","talk-board","ai-partner"]},
+    {page:"skills",title:"Phones and online",ids:["practice-phone","phone","video","texting","social"]},
     {page:"skills",title:"At home",ids:["recipes","chores","grocery-trip","meds","time","money2","washer"]},
     {page:"skills",title:"Work",ids:["careers","resume","application","workday","benefits"]}
   ];

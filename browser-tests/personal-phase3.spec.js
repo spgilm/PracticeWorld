@@ -1,4 +1,5 @@
 const {test,expect}=require("@playwright/test");
+const {group}=require("./skills-kit");
 test.use({storageState:{cookies:[],origins:[]}});
 const url="http://127.0.0.1:8000/";
 const prefs=async page=>{ await page.getByRole("button",{name:"Play preferences",exact:true}).click(); };
@@ -82,7 +83,7 @@ test("picking phones and tech moves the posting story to the top of its group",a
   await page.evaluate(()=>interestTags.save(["tech"]));
   await page.evaluate(()=>openSkillsPractice());
   const d=page.locator("dialog.skills-practice");
-  await d.getByRole("button",{name:"Staying safe with people",exact:true}).click();
+  await group(d,"Staying safe with people");
   await expect(d.locator(".lesson-entry").first()).toHaveAttribute("data-story","skill-posting");
 });
 

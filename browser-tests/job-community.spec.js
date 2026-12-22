@@ -1,4 +1,5 @@
 const {test,expect}=require("@playwright/test");
+const {group}=require("./skills-kit");
 test.use({storageState:{cookies:[],origins:[]}});
 const url="http://127.0.0.1:8000/";
 const press=(root,name)=>root.getByRole("button",{name,exact:true}).click();
@@ -8,7 +9,7 @@ test("work and community practice plays a scenario to an outcome and back",async
   await page.goto(url);
   await press(page,"Work and community skills");
   const dialog=page.getByRole("dialog",{name:"Work and community practice"});
-  await press(dialog,"On the job");
+  await group(dialog,"On the job");
   await expect(dialog.locator(".lesson-entry")).toHaveCount(9);
   await press(dialog,"Help a customer");
   await expect(dialog.locator(".role-scene .scene-person")).toHaveCount(1);
@@ -45,7 +46,7 @@ test("around town practice uses the checkout and laundromat scenes",async({page}
   await page.goto(url);
   await press(page,"Work and community skills");
   const dialog=page.getByRole("dialog",{name:"Work and community practice"});
-  await press(dialog,"Around town");
+  await group(dialog,"Around town");
   await expect(dialog.locator(".lesson-entry")).toHaveCount(5);
   await press(dialog,"Pay at the checkout");
   await expect(dialog.locator('.role-scene[data-setting="checkout"] .scene-person')).toHaveCount(1);

@@ -14,7 +14,7 @@ const pictureTiles=(()=>{
     lemonade:["park","Kwame/cup"],"main-street":["street","Rosa/bag"],stickers:["classroom","Jamie/book"],"ai-partner":["cafe","Lee"],
     recipes:["kitchen","Casey"],chores:["hallway","Pat/basket"],"grocery-trip":["store","Taylor"],meds:["pharmacy","Mei"],time:["bus","Walt/cup"],money2:["bank","Omar"],washer:["laundromat","Lena"],
     careers:["library","Jordan/book"],resume:["office","Priya/clipboard"],application:["office","Jamie"],workday:["warehouse","Andre/box"],benefits:["bank","Drew/clipboard"],
-    conversations:["restaurant","Sam/cup","Taylor/wave"],phone:["home","Rosa/phone"],video:["office","Lee/wave"],texting:["home","Nia/phone"],social:["library","Alex/phone"],tone:["classroom","Jamie/wave"],
+    "practice-phone":["cafe","Player/phone"],conversations:["restaurant","Sam/cup","Taylor/wave"],phone:["home","Rosa/phone"],video:["office","Lee/wave"],texting:["home","Nia/phone"],social:["library","Alex/phone"],tone:["classroom","Jamie/wave"],
     advocacy:["centerhall","Dana"],"talk-board":["classroom","Lena"],
     openInterviewStudio:["office","Robin/clipboard","Player"],openMoneyPractice:["bank","Omar"],openTravelTraining:["bus","Player/phone"],openMyMeeting:["centerhall","Player/clipboard","Dana"],openFeelingsPractice:["park","Sofia","Kwame"],
     picnic:["park","Player/basket","Morgan"],center:["centerhall","Dana/wave"],lane:["alley","Kwame/ball"],studio:["studio","Lena/wave"],pets:["park","Omar/wave","pet:rabbit","pet:cat"],festival:["square","Morgan/wave","Nia"],

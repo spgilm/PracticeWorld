@@ -8,6 +8,7 @@ const practiceDoors=(()=>{
   const groups=Object.freeze({
     stories:["openSkillsPractice"],
     storyMaker:["openStoryMaker","openSharedStory"],
+    phone:["openPracticePhone"],
     lessons:["openLessons"],
     games:["openMemoryGame","openFindGame","openRouteGame","openSortGame","openLemonadeStand"],
     chapters:["openChapters","openTownEvent","openVetVisit","openPhotoAlbum"],
@@ -58,6 +59,7 @@ if(typeof window!=="undefined"){
     ["sort","Sort it","box","sun",()=>openSortGame()],["lemonade","Lemonade stand","water","rose",()=>openLemonadeStand()],
     ["chapters","Story chapters","book","sky",()=>openChapters()],["event","This week's town event","town","rose",()=>openTownEvent()],["album","Photo album","heart","mint",()=>openPhotoAlbum()],["make-story","Make a story","pen","lilac",()=>openStoryMaker()],
     ["main-street","Main Street","town","sun",()=>openMainStreet()],
+    ["practice-phone","Practice phone","play","mint",()=>openPracticePhone()],
     ["conversations","Conversations","talk","sky",()=>openConversation()],["phone","Phone calls","help","mint",()=>openPhoneCalls()],["video","Video calls","sound","lilac",()=>openVideoCall()],
     ["texting","Texting","note","sun",()=>openTexting()],["social","TownSquare (pretend social app)","town","rose",()=>openSocialSim()],["tone","Tone of voice","sound","sky",()=>openToneGame()],
     ["advocacy","Speak-up cards","yes","mint",()=>openAdvocacyCards()],["talk-board","Talk board","talk","sun",()=>openTalkBoard()],

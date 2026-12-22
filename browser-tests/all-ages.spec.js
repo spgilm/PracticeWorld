@@ -1,4 +1,5 @@
 const {test,expect}=require("@playwright/test");
+const {group}=require("./skills-kit");
 test.use({storageState:{cookies:[],origins:[]}});
 const url="http://127.0.0.1:8000/";
 const press=(root,name)=>root.getByRole("button",{name,exact:true}).click();
@@ -51,9 +52,9 @@ test("wheelchair users appear in scenes and can be chosen in the avatar studio",
   await page.goto(url);
   await press(page,"Work and community skills");
   const dialog=page.getByRole("dialog",{name:"Work and community practice"});
-  await press(dialog,"On the job");
+  await group(dialog,"On the job");
   await expect(dialog.locator('[data-story="skill-first-day"] .scene-person[data-mobility="wheelchair"]')).toHaveCount(1);
-  await press(dialog,"Money and errands");
+  await group(dialog,"Money and errands");
   await press(dialog,"Deposit my paycheck");
   const scene=dialog.locator('.role-scene[data-setting="bank"]');
   await expect(scene).toBeVisible();

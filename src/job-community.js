@@ -2265,9 +2265,22 @@ const jobCommunity=(()=>{
   keep:end("Always wear gloves at a cleanup.")});
 
  const placeKinds=["street","park","bus","home","cafe","kitchen","store","checkout","warehouse","library","laundromat","garden","office","classroom","bank","clinic","hallway","mailroom","yard","pharmacy","salon","gym","postoffice","restaurant","theater","centerhall","leasing","idoffice","urgentcare","hotelroom","kennel","carwash"];
+ // More stories live in their own files, one for each part of life.
+ const more=typeof module!=="undefined"?["online","health","people","jobs"].map(f=>require("./stories-"+f+".js")):[storiesOnline,storiesHealth,storiesPeople,storiesJobs];
+ for(const file of more){ groups.push(...file.groups); tracks.push(...file.tracks||[]); stories.push(...file.stories); }
+ /** Groups by part of life, so there are never too many buttons at once. "tracks" is the list of job tracks. */
+ const sections=[
+  ["work","Work",["job","work","boss","coworkers","rights","moving","volunteer","tracks"]],
+  ["people","People",["friends","plans","dating","family","people","bullying"]],
+  ["body","Body and health",["health","visits","feeling","pharmacy","urgentcare","loss"]],
+  ["safe","Staying safe",["emergency","homesafety","helpers"]],
+  ["out","Out and about",["town","travel","money","restaurant","salon","gym","postoffice","theater","communitycenter","idoffice"]],
+  ["home","At home",["apartmentlife","apartmentoffice","myhome"]],
+  ["online","Phones and online",["online"]]
+ ];
  // Twelve stories have a longer version that remembers what you did (story-deep.js).
  (typeof module!=="undefined"?require("./story-deep.js"):deepStories).apply(stories);
- const api={groups,stories,placeKinds,tracks};
+ const api={groups,sections,stories,placeKinds,tracks};
  if(typeof module!=="undefined")module.exports=api;
  else globalThis.jobCommunity=api;
  return api;

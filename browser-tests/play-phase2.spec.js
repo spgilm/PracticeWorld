@@ -95,7 +95,7 @@ test("Sort it can be finished tap-then-tap",async({page})=>{
   const plan=await page.evaluate(()=>sortGame.sets.laundry.items.map(i=>[i[1],sortGame.sets.laundry.bins.find(b=>b[0]===i[3])[1]]));
   await game.locator(".sort-item").filter({hasText:"Blue jeans"}).click();
   await game.locator(".sort-bin-button").filter({hasText:"Lights"}).click();
-  await expect(game.locator(".game-status")).toContainText("Try another bin");
+  await expect(game.locator(".game-status")).toContainText("Try another place");
   for(const [item,bin] of plan){
     await game.locator(".sort-item").filter({hasText:item}).click();
     await game.locator(".sort-bin-button").filter({hasText:bin}).click();

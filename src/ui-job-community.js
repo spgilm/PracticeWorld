@@ -57,10 +57,10 @@ function openSkillsPractice(storyId) {
   function fill(items,key) {
     if(key==="tracks") return showTracks(items);
     if(isTrack(key)) return showTrack(items,key);
-    const [,title,goal]=data.groups.find(([id])=>id===key);
+    const [,title,goal,note]=data.groups.find(([id])=>id===key);
     const heading=el("h3",title);
     heading.tabIndex=-1;
-    items.replaceChildren(heading,el("p",goal));
+    items.replaceChildren(heading,el("p",goal),...(note?[el("p",note,"place-note")]:[]));
     entries(items,key);
   }
 
@@ -68,13 +68,20 @@ function openSkillsPractice(storyId) {
   function list(previous) {
     stopSpeech();
     const items=el("div"), wantedGroup=group;
-    const bar=pageChoices("Practice group",[...data.groups.map(([id,title])=>[id,title]),...(tracks.length?[["tracks","Job tracks"]]:[])],isTrack(group)?"tracks":group,key=>{
-      group=key;
-      fill(items,key);
+    const names=new Map([...data.groups.map(([id,title])=>[id,title]),["tracks","Job tracks"]]), shownAs=id=>isTrack(id)?"tracks":id;
+    const sectionOf=id=>data.sections.find(([,,ids])=>ids.includes(shownAs(id)))||data.sections[0];
+    // Two short rows of choices: a part of life, then what to practice.
+    const inner=el("div");
+    const outer=pageChoices("Part of life",data.sections,sectionOf(group)[0],key=>{
+      const [,,ids]=data.sections.find(s=>s[0]===key);
+      if(!ids.includes(shownAs(group))) group=ids[0];
+      const bar=pageChoices("Practice group",ids.map(id=>[id,names.get(id)]),shownAs(group),id=>{ group=id; fill(items,id); });
+      bar.classList.add("skills-groups"); bar.hidden=ids.length<2;
+      inner.replaceChildren(bar);
     });
+    outer.classList.add("skills-sections");
     if(isTrack(wantedGroup)) { group=wantedGroup; fill(items,wantedGroup); }
-    bar.classList.add("skills-groups");
-    page.replaceChildren(bar,items);
+    page.replaceChildren(outer,inner,items);
     // The first time, stay on the dialog title so the practice groups are in view.
     const top=!shown && dialog.querySelector("h2");
     shown=true;

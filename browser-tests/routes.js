@@ -8,10 +8,11 @@ const EXTRA=[
   "openTravelTraining","openCareers","openResume","openJobApplication","openWorkday","openBenefits","openJobCoach","openTalkBoard","openMainStreet",
   "openChapters","openPhotoAlbum","openVetVisit","openRecipes","openChores","openGroceryTrip","openMedRoutine","openTimeSkills","openMoney2",
   "openConversation","openPhoneCalls","openVideoCall","openTexting","openSocialSim","openToneGame","openAdvocacyCards",
-  "openMemoryGame","openFindGame","openRouteGame","openSortGame","openLemonadeStand","openCafePlay","openMarketPlay","openSkillsPractice","openFrontDoor","openStoryMaker"
+  "openMemoryGame","openFindGame","openRouteGame","openSortGame","openLemonadeStand","openCafePlay","openMarketPlay","openSkillsPractice","openFrontDoor","openStoryMaker","openPracticePhone"
 ];
 /** One step deeper: a function and the thing it opens. */
 const INSIDE=[
+  ["openPracticePhone","mail"],["openPracticePhone","passwords"],["openPracticePhone","bank"],["openPracticePhone","bills"],["openPracticePhone","shop"],["openPracticePhone","sharing"],["openPracticePhone","helper"],["openPracticePhone","fix"],
   ["openSkillsPractice","skill-first-day"],["openSkillsPractice","skill-call-911"],["openStaffAcademy","reporting"],["openRecipes","sandwich"],["openConversation","cv-lunch"],
   ["openPhoneCalls","call-reminder"],["openVideoCall","video-team"],["openTexting","text-friend"],["openSocialSim","social-mean"],
   ["openTownPlace","pharmacy"],["openTownPlace","restaurant"],["openTownPlace","urgentcare"],

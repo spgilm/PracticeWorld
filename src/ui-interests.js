@@ -19,14 +19,14 @@ function suggestionCandidates(){
   const next=dayWorkspace.now?.();
   if(next&&next.label) out.push({id:"day:"+next.id,label:next.label+" (next on My day)",open:()=>dayWorkspace.openSteps(next.id),tried:false});
   // Something like a story from a few days ago, in a new place (item 119).
-  const again=comeBack.due(log,storyList.all,activityLog.dayKey(new Date()));
+  const again=comeBack.due(log,storyList.offered,activityLog.dayKey(new Date()));
   if(again) out.push({id:"again:"+again.id,label:"Practice again: "+again.title,due:true,open:()=>openSkillsPractice(again.id),tried:false});
   const ev=townEvents.eventFor(new Date());
   out.push({id:ev.id,label:"This week: the "+ev.title.toLowerCase(),open:()=>openTownEvent(ev.id),tried:tried("event-joined",ev.id)});
   const games={memory:openMemoryGame,find:openFindGame,route:openRouteGame,sort:openSortGame,lemonade:openLemonadeStand};
   for(const [id,open] of Object.entries(games)) out.push({id,label:"Play "+(playCorner.tiles.find(t=>t.id===id)?.label||id),open:()=>open(),tried:tried("game-tried",id)});
   for(const [id,label] of dayKit.catalog) out.push({id,label,open:()=>launchPractice(id),tried:tried("place-visited",id)});
-  for(const s of storyList.all) out.push({id:s.id,label:"Practice: "+s.title,open:()=>openSkillsPractice(s.id),tried:tried("story-ended",s.id)});
+  for(const s of storyList.offered) out.push({id:s.id,label:"Practice: "+s.title,open:()=>openSkillsPractice(s.id),tried:tried("story-ended",s.id)});
   return out;
 }
 function suggestionCard(){

@@ -36,9 +36,26 @@ const storyList=(()=>{
   "carwash":[["skill-cw-customer","A customer is in a hurry"],["skill-cw-equipment","The sprayer won't stop"],["skill-cw-tip","A customer gives a tip"]],
   "prep":[["skill-prep-knife","Cutting safely"],["skill-prep-labels","Label and date"],["skill-prep-allergy","An allergy order"]],
   "boss":[["skill-boss-problem","Reporting a problem"],["skill-boss-dayoff","Asking for a day off"],["skill-boss-schedule","A schedule change I don't like"],["skill-boss-feedback","Feedback: good and hard"],["skill-boss-confused","Asking when I'm confused"]],
-  "volunteer":[["skill-vol-pantry","Food pantry"],["skill-vol-shelter","Animal shelter"],["skill-vol-park","Park cleanup"]]
+  "volunteer":[["skill-vol-pantry","Food pantry"],["skill-vol-shelter","Animal shelter"],["skill-vol-park","Park cleanup"]],
+  "online":[["skill-password-friend","A friend wants my password"],["skill-code-call","Someone asks for my code"],["skill-ai-voice","Is that really my cousin?"],["skill-free-trial","The free week"],["skill-in-game","Buying gems in a game"],["skill-wrong-charge","A charge I don’t know"],["skill-photo-ask","May I post this picture?"],["skill-photo-of-me","A picture of me is online"],["skill-location","Who can see where I am"]],
+  "visits":[["skill-eye-visit","An eye exam"],["skill-blood-test","A blood test"],["skill-vaccine","Getting a vaccine"]],
+  "feeling":[["skill-noisy-night","A noisy night"],["skill-calm-plan-work","Using my calm plan at work"],["skill-calm-plan-people","When people help too much"]],
+  "loss":[["skill-staff-leaves","Someone I like is leaving"],["skill-moving-away","Moving to a new home"],["skill-pet-died","My cat died"],["skill-someone-died","My grandfather died"],["skill-friend-moves","My friend is moving away"],["skill-program-closes","My day program is closing"]],
+  "dating":[["skill-ask-kiss","Asking before a kiss"],["skill-change-mind","I changed my mind"],["skill-hear-no","When someone says no to me"],["skill-dating-app","Meeting someone from an app"],["skill-jealous","I feel jealous"],["skill-break-up","Breaking up kindly"],["skill-broken-up","Someone breaks up with me"],["skill-good-partner","Is this a good relationship?"]],
+  "bullying":[["skill-bully-work","Mean jokes at work"],["skill-bully-not-believed","I told, and they didn’t listen"],["skill-bully-online","Mean messages"],["skill-bully-bus","Someone bothers me on the bus"],["skill-bully-help","I see someone being bullied"],["skill-staff-mean","A staff person is mean to me"]],
+  "helpers":[["skill-officer-question","An officer asks me a question"],["skill-lost-officer","Lost, and an officer helps"],["skill-saw-crash","I saw a car crash"],["skill-helper-home","First responders at my home"]],
+  "family":[["skill-family-no","Telling my family no"],["skill-long-visit","A visit that’s too long"],["skill-aging-parent","My mother needs help"],["skill-takes-over","My sister takes over"],["skill-holiday","The holiday is too much"],["skill-more-say","I want more say in my life"]],
+  "myhome":[["skill-meet-roommate","Meeting someone who might live with me"],["skill-home-tour","Looking at an apartment"],["skill-new-rules","House rules that don’t feel fair"]],
+  "libraryjob":[["skill-lib-shelve","Where does this book go?"],["skill-lib-loud","Someone is loud in the library"],["skill-lib-story","Helping at story hour"]],
+  "laundryjob":[["skill-laun-mix","Whose shirt is this?"],["skill-laun-pocket","Something in the pocket"],["skill-laun-machine","The washer is making a noise"]],
+  "gardenjob":[["skill-gard-water","Too much water?"],["skill-gard-load","Heavy bags of soil"],["skill-gard-ask","A question I can’t answer"]],
+  "hospitaljob":[["skill-hosp-tray","The right tray for the right person"],["skill-hosp-sick","I woke up sick"],["skill-hosp-sad","Someone is sad in room 9"]],
+  "recyclejob":[["skill-recy-gear","No gloves today?"],["skill-recy-stop","The big red button"],["skill-recy-needle","Something sharp on the line"]],
+  "moving":[["skill-more-hours","Asking for more hours"],["skill-ask-raise","Asking for a raise"],["skill-new-task","A new task"],["skill-give-notice","Leaving a job the right way"],["skill-let-go","I lost my job"],["skill-start-over","Starting over"]]
  };
  const all=Object.entries(groups).flatMap(([group,list])=>list.map(([id,title])=>({id,title,group})));
- return {groups,all};
+ // Hard topics: people can open them, but Home never offers them by itself.
+ const quiet=["loss","bullying","helpers"];
+ return {groups,all,offered:all.filter(s=>!quiet.includes(s.group))};
 })();
 if(typeof module==="object"&&module.exports) module.exports=storyList;

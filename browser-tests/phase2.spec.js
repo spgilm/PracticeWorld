@@ -1,4 +1,5 @@
 const {test,expect}=require("@playwright/test");
+const {group}=require("./skills-kit");
 test.use({storageState:{cookies:[],origins:[]}});
 const url="http://127.0.0.1:8000/";
 const press=(root,name)=>root.getByRole("button",{name,exact:true}).click();
@@ -7,7 +8,7 @@ test("job tracks show a routine and stories, and the routine opens in My day",as
   await page.goto(url);
   await press(page,"Work and community skills");
   const dialog=page.getByRole("dialog",{name:"Work and community practice"});
-  await press(dialog,"Job tracks");
+  await group(dialog,"Job tracks");
   await expect(dialog.locator(".track-entry")).toHaveCount(10);
   await press(dialog,"Custodial");
   await expect(dialog.locator(".track-routine")).toContainText("Clean a restroom");
@@ -27,12 +28,12 @@ test("rights at work and coworker groups are there",async({page})=>{
   await page.goto(url);
   await press(page,"Work and community skills");
   const dialog=page.getByRole("dialog",{name:"Work and community practice"});
-  await press(dialog,"Rights at work");
+  await group(dialog,"Rights at work");
   await expect(dialog.locator(".lesson-entry")).toHaveCount(5);
   await press(dialog,"My meal break");
   await expect(dialog.locator(".lesson-prompt")).toContainText("30-minute meal break");
   await press(dialog,"Back to scenarios");
-  await press(dialog,"Getting along at work");
+  await group(dialog,"Getting along at work");
   await expect(dialog.locator(".lesson-entry")).toHaveCount(5);
 });
 

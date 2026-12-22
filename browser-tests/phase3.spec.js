@@ -1,4 +1,5 @@
 const {test,expect}=require("@playwright/test");
+const {group}=require("./skills-kit");
 test.use({storageState:{cookies:[],origins:[]}});
 const url="http://127.0.0.1:8000/";
 const press=(root,name)=>root.getByRole("button",{name,exact:true}).click();
@@ -7,7 +8,7 @@ test("emergency practice walks through a 911 call",async({page})=>{
   await page.goto(url);
   await press(page,"Work and community skills");
   const dialog=page.getByRole("dialog",{name:"Work and community practice"});
-  await press(dialog,"Emergencies");
+  await group(dialog,"Emergencies");
   await expect(dialog.locator(".lesson-entry")).toHaveCount(5);
   await press(dialog,"Practice a 911 call");
   await expect(dialog.locator(".practice-card")).toContainText("Never call 911 to test it");
@@ -16,8 +17,8 @@ test("emergency practice walks through a 911 call",async({page})=>{
   await press(dialog,"Say my full address, then stay on the line");
   await expect(dialog.locator(".lesson-outcome")).toContainText("stayed on the line");
   await press(dialog,"Back to scenarios");
-  for(const [group,count] of [["Getting around",3],["Friends and dating",4],["Health",6],["Staying safe with people",5]]){
-    await press(dialog,group);
+  for(const [name,count] of [["Getting around",3],["Friends and dating",4],["Health",6],["Staying safe with people",5]]){
+    await group(dialog,name);
     await expect(dialog.locator(".lesson-entry")).toHaveCount(count);
   }
 });

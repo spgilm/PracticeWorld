@@ -11,12 +11,13 @@ const practiceLoader=(()=>{
   // Big features. The first load holds only their doors (src/doors.js); the rest arrives when a door opens (item 194).
   search:["src/search-index.js","src/search-list.js","src/ui-search.js"],
   storyMaker:["src/link-code.js","src/story-maker.js","src/ui-story-maker.js"],
+  phone:["src/practice-phone.js","src/scam-check.js","src/sign-in-practice.js","src/fix-it.js","src/online-shop.js","src/pay-list.js","src/bank-app.js","src/ai-smarts.js","src/sharing-circles.js","src/ui-phone-apps.js","src/ui-practice-phone.js"],
   player:["src/story-voice.js","src/story-levels.js","src/say-it.js","src/acting.js","src/ui-story-player.js"],
   resume:["src/resume.js","src/job-application.js"],
-  stories:["src/story-deep.js","src/job-community.js","src/ui-job-community.js"],
+  stories:["src/story-deep.js","src/stories-online.js","src/stories-health.js","src/stories-people.js","src/stories-jobs.js","src/job-community.js","src/ui-job-community.js"],
   conversations:["src/convo.js"],
   lessons:["src/lessons.js","src/role-practice.js","src/student-situations.js","src/practice-tools.js","src/ui-practice-scene.js","src/ui-lessons.js"],
-  games:["src/game-memory.js","src/game-find.js","src/game-route.js","src/game-sort.js","src/lemonade.js","src/ui-games.js"],
+  games:["src/game-memory.js","src/game-find.js","src/game-route.js","src/game-sort.js","src/ui-sort-board.js","src/lemonade.js","src/ui-games.js"],
   chapters:["src/chapters.js","src/ui-chapters.js"],
   mainStreet:["src/ui-main-street.js"],
   talk:["src/phone-sims.js","src/ai-partner.js","src/advocacy-cards.js","src/tone.js","src/ui-talk.js"],
@@ -42,7 +43,7 @@ const practiceLoader=(()=>{
  };
  /** Groups whose code uses another group's data. Those load first. */
  const needs={
-  stories:["resume","player"], chapters:["player"], storyMaker:["player"], lessons:["conversations"], talk:["conversations"], mainStreet:["stories","chapters"],
+  stories:["resume","player"], chapters:["player"], storyMaker:["player"], phone:["games","talk"], lessons:["conversations"], talk:["conversations"], mainStreet:["stories","chapters"],
   living:["talk","tools","games"], supporter:["stories","chapters"], work:["stories","resume","supporter"],
   travel:["stories"], demo:["tools","interview","practice"]
  };

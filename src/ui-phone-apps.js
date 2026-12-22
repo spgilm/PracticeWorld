@@ -1,0 +1,192 @@
+/** ui-phone-apps.js — The apps on the practice phone (roadmap items 131–137, 139 and 140). Each one gets `phone` from ui-practice-phone.js and draws inside it. */
+const phoneApps=(()=>{
+  "use strict";
+  const status=()=>{ const p=el("p",undefined,"phone-say"); p.setAttribute("role","status"); return p; };
+  const list=(...rows)=>{ const box=el("div",undefined,"phone-list"); box.append(...rows); return box; };
+  const row=(title,detail,fn,cls="")=>{ const b=button("",fn,"phone-row "+cls); b.append(el("strong",title)); if(detail) b.append(el("span",detail)); return b; };
+  const readButton=text=>button("Read aloud",()=>practiceAudio.readText(text));
+  /** Practice that opens in its own window, on top of the phone. */
+  const opens=(title,note,label,fn)=>phone=>phone.go(title,s=>s.append(el("p",note),button(label,fn,"vs-primary")));
+
+  // ── Real or scam ──
+  const M=()=>scamCheck;
+  function mail(phone){
+    phone.go("Messages to check",s=>{
+      s.append(el("p","Some of these are real. Some are tricks. “Not sure” is always a good answer."),
+        list(...M().messages.map(m=>row(m.from,M().kinds[m.kind]+" · "+m.text,()=>message(phone,m)))));
+      s.append(button("I got tricked. What now?",()=>tricked(phone)));
+    });
+  }
+  function message(phone,m){
+    phone.go(M().kinds[m.kind],s=>{
+      const card=el("div",undefined,"message-card kind-"+m.kind), out=el("div"), say=status(), picks=el("div",undefined,"lesson-choices");
+      card.append(el("strong","From: "+m.from),el("p",m.text));
+      for(const [key,label] of M().choices) picks.append(button(label,()=>{
+        const r=M().check(m,key); say.textContent=r.message;
+        for(const b of picks.children) b.setAttribute("aria-pressed",String(b.textContent===label));
+        const next=M().messages[(M().messages.indexOf(m)+1)%M().messages.length];
+        out.replaceChildren(...(r.clues.length?[el("h4","The clues"),(()=>{ const ul=el("ul",undefined,"clue-list"); for(const c of r.clues) ul.append(el("li",c)); return ul; })()]:[]),
+          button("Next message",()=>{ phone.back(); message(phone,next); },"vs-primary"),...(m.answer==="scam"?[button("What if I got tricked?",()=>tricked(phone))]:[]));
+      },"lesson-answer"));
+      s.append(card,readButton("From "+m.from+". "+m.text),el("h4","What do you think?"),picks,say,out);
+    });
+  }
+  function tricked(phone){
+    phone.go("If I got tricked",s=>{ const ol=el("ol"); for(const t of M().tricked) ol.append(el("li",t));
+      s.append(el("p","It happens to many people. It’s not your fault. Here is what helps."),ol,readButton(M().tricked.join(" ")),button("Print these steps",()=>{ const copy=ol.cloneNode(true); printSheet("If I got tricked",[copy]); })); });
+  }
+
+  // ── Passwords ──
+  function passwords(phone){
+    const K=signInPractice;
+    phone.go("Passwords",s=>s.append(el("p","Practice making a password, using a code, and keeping both private."),
+      list(row("Make a strong password","Tap three pictures",make),row("Sign in with a code","Try it with a pretend code",()=>signIn([0,3,6])),row("Who may have my code?","Four people ask",askers),row("Good to know","Four short tips",()=>phone.go("Good to know",x=>{ const ul=el("ul"); for(const t of K.tips) ul.append(el("li",t)); x.append(ul,readButton(K.tips.join(" "))); }))),
+      el("h4","Stories"),list(row("A friend wants my password","",()=>openSkillsPractice("password-friend")),row("Someone asks for my code","",()=>openSkillsPractice("code-call")))));
+    function pad(picks,onPick){ const grid=el("div",undefined,"picture-pad"); grid.setAttribute("role","group"); grid.setAttribute("aria-label","Pictures"); K.pictures.forEach(([pic,word],i)=>{ const b=button("",()=>onPick(i),"picture-key"); b.append(el("span",pic),el("span",word)); b.disabled=picks.length>=3; grid.append(b); }); return grid; }
+    function make(){
+      let picks=[];
+      phone.go("Make a strong password",s=>{
+        const shown=el("p",undefined,"made-password"), say=status(), keys=el("div"), tools=el("div",undefined,"day-actions");
+        const draw=()=>{ const r=K.strength(picks); shown.textContent=K.password(picks)||"Your pretend password"; say.textContent=r.text; keys.replaceChildren(pad(picks,i=>{ const at=[...keys.querySelectorAll("button")].indexOf(document.activeElement); picks=[...picks,i]; draw(); (keys.querySelectorAll("button:not(:disabled)")[Math.max(0,at)]||tools.querySelector("button")).focus(); }));
+          tools.replaceChildren(button("Start again",()=>{ picks=[]; draw(); keys.querySelector("button").focus(); }),...(r.level===3?[button("Sign in with it",()=>signIn(picks),"vs-primary")]:[])); };
+        s.append(shown,say,keys,tools); draw();
+      });
+    }
+    function signIn(secret){
+      let picks=[], show=false;
+      phone.go("Pretend sign-in",s=>{
+        const box=el("p",undefined,"made-password"), say=status(), keys=el("div"), tools=el("div",undefined,"day-actions");
+        box.setAttribute("aria-live","polite");
+        const draw=()=>{ box.textContent=picks.length?(show?K.password(picks):"● ".repeat(picks.length)+"("+picks.length+" of 3)"):"Password"; keys.replaceChildren(pad(picks,i=>{ picks=[...picks,i]; draw(); if(picks.length===3) tools.querySelector("button").focus(); else keys.querySelectorAll("button")[i].focus(); }));
+          tools.replaceChildren(button("Sign in",()=>{ if(K.password(picks)===K.password(secret)) code(); else { say.textContent="That’s not it. Try again, or look at the hint."; picks=[]; draw(); keys.querySelector("button").focus(); } },"vs-primary"),
+            button(show?"Hide it":"Show it",()=>{ show=!show; draw(); }),button("Let the password manager fill it in",()=>{ picks=[...secret]; draw(); say.textContent="A password manager remembers it for you. Now press “Sign in.”"; tools.querySelector("button").focus(); })); };
+        s.append(el("p","Hint for practice: "+K.words(secret).join(", ")),box,keys,tools,say); draw();
+      });
+    }
+    function code(){
+      const right=K.code(); let typed="";
+      phone.go("Enter your code",s=>{
+        const box=el("p","_ _ _  _ _ _","made-password"), say=status(), keys=el("div",undefined,"code-keys");
+        box.setAttribute("aria-live","polite");
+        const draw=()=>{ box.textContent=(typed+"______".slice(typed.length)).replace(/(...)/,"$1 "); };
+        for(const n of ["1","2","3","4","5","6","7","8","9","0"]) keys.append(button(n,()=>{ if(typed.length<6) typed+=n; draw(); if(typed.length===6){ if(typed===right){ phone.back(); phone.go("You’re in!",x=>x.append(el("p","The code shows it’s really you. It works one time and then it’s gone."),el("p","No one should ever ask you to read a code to them."),button("Who may have my code?",askers,"vs-primary"))); } else { typed=""; draw(); say.textContent="That’s not the code. Look at the text again."; } } }));
+        keys.append(button("Delete",()=>{ typed=typed.slice(0,-1); draw(); }));
+        s.append(el("p","New text: Your pretend code is "+K.pretty(right)+". Don’t share it.","phone-notice"),box,keys,say);
+      });
+    }
+    function askers(){
+      let i=0;
+      phone.go("Who may have my code?",s=>{ const box=el("div"); s.append(box); (function next(){
+        const a=K.askers[i], say=status(), picks=el("div",undefined,"lesson-choices");
+        const pick=yes=>{ const right=yes===a.share; say.textContent=(right?"Yes. ":"Look again. ")+a.why; if(right){ i++; more.hidden=false; more.focus(); } };
+        picks.append(button("Share it here",()=>pick(true),"lesson-answer"),button("Keep it private",()=>pick(false),"lesson-answer"));
+        const more=button(i+1<K.askers.length?"Next":"Done",()=>i<K.askers.length?next():phone.back(),"vs-primary"); more.hidden=true;
+        const h=el("h4",(i+1)+" of "+K.askers.length+": "+a.who); h.tabIndex=-1;
+        box.replaceChildren(h,el("p","“"+a.says+"”","message-card"),picks,say,more); if(i) h.focus();
+      })(); });
+    }
+  }
+
+  // ── Fix it ──
+  function fix(phone){
+    phone.go("Fix it",s=>s.append(el("p","What’s wrong?"),list(...fixIt.problems.map(p=>row(p.pic+" "+p.title,p.steps.length+" things to try",()=>steps(p)))),el("h4","Make a phone easier"),list(...fixIt.easier.map(([name,pic,how])=>row(pic+" "+name,how,()=>phone.go(name,x=>x.append(el("p",pic,"fix-pic"),el("p",how),readButton(how))))))));
+    function steps(p,at=0){
+      phone.go(p.title,s=>{ const box=el("div"); s.append(box); (function draw(){
+        const [text,pic]=p.steps[at], h=el("h4","Step "+(at+1)+" of "+p.steps.length); h.tabIndex=-1;
+        const go=fixed=>{ const r=fixIt.answer(p,at,fixed); if(r.end){ const done=el("h4",r.end==="fixed"?"Fixed!":"Ask for help"); done.tabIndex=-1; box.replaceChildren(done,el("p",r.text),button("Start again",()=>{ at=0; draw(); }),...extras()); done.focus(); } else { at=r.step; draw(); box.querySelector("h4").focus(); } };
+        const picks=el("div",undefined,"day-actions"); picks.append(button("Yes, it works",()=>go(true),"vs-primary"),button("No, what’s next?",()=>go(false)));
+        box.replaceChildren(h,el("p",pic,"fix-pic"),el("p",text,"fix-text"),readButton(text),el("p","Did that fix it?"),picks);
+      })(); function extras(){ return [button("Add these steps to My day",()=>{ try { dayWorkspace.addCustom("Fix: "+p.title,p.pic,p.steps.map(([label,emoji])=>({label:label.slice(0,40),emoji}))); phone.tell("“Fix: "+p.title+"” is on your day."); } catch(error){ phone.tell(error.message); } }),
+        button("Print these steps",()=>{ const ol=el("ol"); for(const [t] of p.steps) ol.append(el("li",t)); ol.append(el("li",fixIt.help)); printSheet("Fix it: "+p.title,[ol]); })]; } });
+    }
+  }
+
+  // ── Shop ──
+  function shop(phone){
+    const S=onlineShop; let cart=[], limit=4000;
+    const leave=()=>button("Not today",()=>{ cart=[]; phone.home(); phone.tell("You didn’t buy anything. That’s always okay."); });
+    phone.go("Shop",front);
+    function front(s){
+      s.append(el("p","You have "+S.fmt(limit)+" of pretend money. Look around. You don’t have to buy anything."),list(...S.items.map(x=>row(x.pic+" "+x.name,S.fmt(x.price)+" · "+x.stars+" out of 5 stars",()=>phone.go(x.name,y=>item(y,x))))),
+        button("Compare the two headphones",()=>phone.go("Compare",compare)),...(cart.length?[button("Cart ("+cart.length+")",()=>phone.go("Cart",basket),"vs-primary")]:[]),leave());
+    }
+    function facts(x){ const dl=el("dl",undefined,"shop-facts"); for(const [a,b] of [["Price",S.fmt(x.price)],["Stars",x.stars+" out of 5"],["The shop says",x.about],["A buyer liked",x.good],["A buyer didn’t like",x.bad]]) dl.append(el("dt",a),el("dd",b)); return dl; }
+    function item(s,x){ s.append(el("p",x.pic,"fix-pic"),facts(x),button("Put it in my cart",()=>{ if(!cart.includes(x.id)) cart=[...cart,x.id]; phone.go("Cart",basket); },"vs-primary"),leave()); }
+    function compare(s){ const two=el("div",undefined,"shop-compare"); for(const id of ["phones-soft","phones-cheap"]){ const x=S.find(id), c=el("section"); c.append(el("h4",x.name),facts(x)); two.append(c); } s.append(two,el("p","One costs less. Which one would last?"),leave()); }
+    function basket(s){
+      const t=S.total(cart), ul=el("ul",undefined,"phone-lines");
+      for(const id of cart){ const x=S.find(id), li=el("li"); li.append(el("span",x.pic+" "+x.name),el("strong",S.fmt(x.price)),button("Take out "+x.name,()=>{ cart=cart.filter(i=>i!==id); phone.again(); })); ul.append(li); }
+      if(!cart.length){ s.append(el("p","Your cart is empty."),button("Back to the shop",()=>phone.back())); return; }
+      const ship=el("li"); ship.append(el("span","Shipping"),el("strong",t.shipping?S.fmt(t.shipping):"Free")); const sum=el("li",undefined,"is-total"); sum.append(el("span","Total"),el("strong",S.fmt(t.total))); ul.append(ship,sum);
+      const ask=el("ul"); for(const c of S.checks) ask.append(el("li",c));
+      const b=S.budget(cart,limit), buy=button("Buy with pretend money",()=>phone.go("Your order",done),"vs-primary"); buy.disabled=!b.ok;
+      s.append(ul,el("p",b.text),el("h4","Before I buy"),ask,buy,leave());
+    }
+    function done(s){
+      const wrong=S.find(cart[0]), say=status(), out=el("div");
+      s.append(el("p","Three days later, a box comes. You open it. It’s the wrong color, and there’s a crack."),el("h4","Why do you want to send it back?"),out,say);
+      const picks=el("div",undefined,"lesson-choices");
+      for(const [,label,mistake] of S.reasons) picks.append(button(label,()=>{ say.textContent="The shop writes: “We’re sorry. We will send back "+S.fmt(S.refund(cart,wrong.id,mistake))+".”"+(mistake?" It was their mistake.":" You can change your mind, but you may pay for shipping."); },"lesson-answer"));
+      picks.append(button("Keep it",()=>{ say.textContent="That’s up to you. Keep the paper for 30 days in case you change your mind."; },"lesson-answer"));
+      out.append(picks,button("Go to the home screen",()=>phone.home()));
+    }
+  }
+
+  // ── What I pay for ──
+  function bills(phone){
+    const L=payList; let kept=L.list.map(x=>x.id);
+    phone.go("What I pay for",s=>{
+      const t=L.totals(kept), ul=el("ul",undefined,"phone-lines");
+      for(const x of L.list){ const on=kept.includes(x.id), li=el("li",undefined,on?"":"is-off"); li.append(el("span",x.pic+" "+x.name),el("strong",on?L.fmt(x.month)+" a month":"Canceled"),el("span",x.used,"phone-small"),button((on?"Cancel ":"Start again ")+x.name,()=>{ kept=on?kept.filter(i=>i!==x.id):[...kept,x.id]; phone.again(); phone.tell(x.name+(on?" is canceled. You save "+L.fmt(x.month*12)+" a year.":" is on again.")); })); ul.append(li); }
+      s.append(el("p","You pay "+L.fmt(t.month)+" a month. That is "+L.fmt(t.year)+" a year.","phone-total"),ul,button("Read the small print",()=>phone.go("The small print",small)),
+        button("Remind me before the free week ends",()=>{ const d=L.remindOn(new Date(),7); phone.go("My reminder",x=>x.append(el("p","🔔","fix-pic"),el("p","If your free week starts today, set your reminder for "+d.toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric"})+". That is one day before you have to pay."))); }),
+        el("h4","Stories"),list(row("The free week","",()=>openSkillsPractice("free-trial")),row("Buying gems in a game","",()=>openSkillsPractice("in-game")),row("A charge I don’t know","",()=>openSkillsPractice("wrong-charge"))));
+    });
+    function small(s){
+      const ad=el("div",undefined,"trial-ad"); ad.append(el("strong",L.small.big),el("span",L.small.print)); s.append(ad);
+      for(const [question,answers,right] of L.small.questions){ const say=status(), box=el("div",undefined,"lesson-choices"); answers.forEach((a,i)=>box.append(button(a,()=>{ say.textContent=i===right?"Yes. It’s in the small print.":"Look at the tiny words again."; },"lesson-answer"))); s.append(el("h4",question),box,say); }
+    }
+  }
+
+  // ── Bank ──
+  let account=null;
+  function bank(phone){
+    const B=bankApp; account??=B.first();
+    phone.go("Pretend bank",s=>{
+      const ul=el("ul",undefined,"phone-lines");
+      for(const x of [...account.lines].reverse()){ const li=el("li"); li.append(el("span",x.name),el("strong",(x.amount>0?"+":"")+B.fmt(x.amount)),...(x.note?[el("span",x.note,"phone-small")]:[])); if(x.id==="odd"&&!account.reported) li.append(button("I don’t know this charge",()=>phone.go("Report a charge",report))); ul.append(li); }
+      s.append(el("p","You have "+B.fmt(B.balance(account)),"phone-total"),list(row("Send money to a friend","Check the name first",()=>phone.go("Send money",send)),row("Debit or credit?","What’s the difference?",()=>phone.go("Debit or credit?",x=>{ for(const [name,text] of B.cards) x.append(el("h4",name),el("p",text)); }))),el("h4","What came in and went out"),ul,button("Start this practice again",()=>{ account=B.first(); phone.again(); }));
+    });
+    function report(s){ s.append(el("p","ZZ GAMES 4 U took $29.99. You don’t remember it."),el("p","First, ask yourself: did I buy a game? Did someone use my card?"),
+      button("I didn’t buy this. Report it",()=>{ account=B.report(account); phone.back(); phone.tell("Reported. The bank put $29.99 back while it checks. It will send you a new card."); },"vs-primary"),button("Wait, I remember. It was me",()=>phone.back())); }
+    function send(s){
+      const box=el("div"), say=status(); s.append(el("p","You owe your friend Sam $12 for pizza."),box,say); let who=null;
+      (function people(){ box.replaceChildren(el("h4","Who gets it?"),list(...B.people.map(p=>row(p.name,"",()=>{ who=p; confirm(); })))); })();
+      function confirm(){ const r=B.checkSend(account,1200), h=el("h4","Send $12.00 to "+who.name+"?"); h.tabIndex=-1; box.replaceChildren(h,el("p","About this person: "+who.hint),el("p",r.message),button("Yes, send it",()=>{ if(who.id!=="sam-r"){ say.textContent="Stop and look. Is this your friend Sam? You can’t take money back easily."; return; } account=B.send(account,who.id,1200); phone.back(); phone.tell("You sent $12.00 to Sam Rivera. You checked the name first."); },"vs-primary"),button("No, pick someone else",()=>{ say.textContent=""; phone.again(); })); h.focus(); }
+    }
+  }
+
+  // ── Who sees it ──
+  function sharing(phone){
+    phone.go("Who sees it",s=>{ const board=el("div"); s.append(el("p","Pick a thing. Then pick who can see it."),board,el("h4","Stories"),list(row("May I post this picture?","",()=>openSkillsPractice("photo-ask")),row("A picture of me is online","",()=>openSkillsPractice("photo-of-me")),row("Who can see where I am","",()=>openSkillsPractice("location"))));
+      sortBoard(board,sharingCircles.set,{itemsLabel:"Things to share",binsLabel:"Who can see it",done:"All done. You can change who sees things at any time."}); });
+  }
+
+  // ── AI helper ──
+  function helper(phone){
+    const A=aiSmarts;
+    phone.go("AI helper",s=>{
+      s.append(el("p","AI is a computer that writes and draws. It can help. It can also be wrong and sound sure."),list(row("Chat with a pretend helper","It makes a mistake. Can you find it?",()=>phone.go("Pretend helper",x=>{ const box=el("div"); x.append(el("p","This helper is pretend. Its words were written by a person.","vs-note"),box); chatPlayer(box,A.chat,{onEnd:()=>box.append(button("Try it again",()=>phone.again()))}); }))));
+      s.append(el("h4","Check it"),list(...A.examples.map(x=>row(x.pic+" "+x.title,x.text,()=>phone.go(x.title,y=>y.append(el("p",x.pic,"fix-pic"),el("p",x.text),el("h4","How to check"),el("p",x.check),readButton(x.text+" "+x.check)))))),el("h4","Story"),list(row("Is that really my cousin?","",()=>openSkillsPractice("ai-voice"))));
+    });
+  }
+
+  return {
+    calls:opens("Calls","Answer a call, make one, or listen to a voicemail.","Practice phone calls",()=>openPhoneCalls()),
+    texts:opens("Texts","Write back, or don’t. It’s okay to take your time.","Practice texting",()=>openTexting()),
+    video:opens("Video","Mute, turn the camera on or off, and say goodbye.","Practice video calls",()=>openVideoCall()),
+    maps:opens("Maps","Plan a trip, read a bus schedule and find your stop.","Practice getting there",()=>openTravelTraining()),
+    mail,message,passwords,fix,shop,bills,bank,sharing,helper
+  };
+})();
+if(typeof module==="object"&&module.exports) module.exports=phoneApps;

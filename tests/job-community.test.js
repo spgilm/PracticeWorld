@@ -44,7 +44,7 @@ test("every story belongs to a group or a job track, and each track has a routin
   const {tracks}=require("../src/job-community.js"),day=require("../src/day.js");
   const homes=new Set([...groups.map(g=>g[0]),...tracks.map(t=>t[0])]);
   for(const s of stories) assert.ok(homes.has(s.group),s.id);
-  assert.equal(tracks.length,10);
+  assert.equal(tracks.length,15);
   for(const [id,title,goal,routine,setting,cast] of tracks){
     assert.ok(title&&goal,id);
     assert.ok(day.find(routine)&&day.find(routine).steps.length>=5,routine);

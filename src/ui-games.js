@@ -139,33 +139,11 @@ function openRouteGame(levelIndex=0) {
 }
 
 function openSortGame(setId="laundry") {
-  const f=gameFrame("sort","Sort it","Pick a thing, then pick where it goes.");
-  let state=sortGame.start(setId);
-  const items=el("div",undefined,"sort-items"), bins=el("div",undefined,"sort-bins");
-  const sets=pageChoices("What to sort",Object.entries(sortGame.sets).map(([id,s])=>[id,s.title]),setId,key=>{ if(key===state.set) return; state=sortGame.start(key); f.body.querySelector(".sort-again")?.remove(); draw(); f.tell(sortGame.sets[key].title+"."); });
-  items.setAttribute("role","group"); items.setAttribute("aria-label","Things to sort");
-  bins.setAttribute("role","group"); bins.setAttribute("aria-label","Where they go");
-  f.body.append(sets,items,bins);
-  function draw() {
-    const set=sortGame.sets[state.set];
-    items.replaceChildren(...set.items.filter(x=>!state.placed[x[0]]).map(([id,label,pic])=>{ const b=button("",()=>{ state=sortGame.hold(state,id); draw(); f.tell(label+". Now pick where it goes."); bins.querySelector("button")?.focus(); },"sort-item");
-      b.append(el("span",pic,"sort-pic"),el("span",label)); b.setAttribute("aria-pressed",String(state.held===id)); return b; }));
-    bins.replaceChildren(...set.bins.map(([id,label,pic])=>{ const box=el("div",undefined,"sort-bin");
-      const b=button("",()=>drop(id),"sort-bin-button"); b.append(el("span",pic,"sort-pic"),el("span",label));
-      const inside=el("ul",undefined,"sort-inside"); inside.setAttribute("aria-label","In "+label);
-      for(const [itemId,binId] of Object.entries(state.placed)) if(binId===id){ const it=set.items.find(x=>x[0]===itemId); inside.append(el("li",it[2]+" "+it[1])); }
-      box.append(b,inside); return box; }));
-  }
-  function drop(binId) {
-    const held=sortGame.sets[state.set].items.find(x=>x[0]===state.held);
-    if(!held){ f.tell("Pick a thing to sort first."); items.querySelector("button")?.focus(); return; }
-    state=sortGame.drop(state,binId);
-    draw();
-    if(state.event==="try") f.tell("Try another bin. "+state.hint);
-    else if(state.event==="done") { f.tell("All sorted!"); f.body.append(button("Sort again",()=>{ state=sortGame.start(state.set); f.body.querySelector(".sort-again")?.remove(); draw(); },"vs-primary sort-again")); }
-    else { f.tell(held[1]+" is in. Pick the next thing."); items.querySelector("button")?.focus(); }
-  }
-  draw();
+  const f=gameFrame("sort","Sort it","Pick a thing, then pick where it goes."), board=el("div");
+  let shown=setId;
+  const again=()=>{ const b=button("Sort again",()=>draw(shown),"vs-primary sort-again"); board.append(b); };
+  const draw=key=>{ shown=key; sortBoard(board,key,{tell:f.tell,onDone:again}); };
+  f.body.append(pageChoices("What to sort",Object.entries(sortGame.sets).map(([id,s])=>[id,s.title]),setId,key=>{ if(key===shown&&board.children.length) return; const first=!board.children.length; draw(key); if(!first) f.tell(sortGame.sets[key].title+"."); }),board);
 }
 
 function openLemonadeStand(seed=gameSeed()) {

@@ -1,5 +1,5 @@
-/** game-sort.js — Sort it: put things where they go. Each item has exactly one bin. A wrong bin is
- * never a fail: it says "Try another bin" with a hint. Shared by laundry and grocery practice. */
+/** game-sort.js — Sort it: put things where they go. Most items have one right bin. A wrong bin is
+ * never a fail: it says to try another place, with a hint. Shared by laundry and grocery practice. */
 const sortGame=(()=>{
   const sets=Object.freeze({
     laundry:{title:"Laundry: lights and darks",bins:[["lights","Lights","🤍"],["darks","Darks","🖤"],["colors","Colors","🌈"]],
@@ -18,16 +18,18 @@ const sortGame=(()=>{
         ["yogurt","Yogurt","🍦","dairy","Yogurt is made from milk."],["bagels","Bagels","🥯","bakery","Bagels are baked."],["apples","Apples","🍎","produce","Apples are fruit."],
         ["cheese","Cheese","🧀","dairy","Cheese is made from milk."],["muffins","Muffins","🧁","bakery","Muffins are baked."]]}
   });
-  const start=setId=>{ if(!sets[setId]) throw new Error("Unknown set"); return {set:setId,placed:{},held:null}; };
-  const hold=(state,itemId)=>sets[state.set].items.some(x=>x[0]===itemId)&&!state.placed[itemId]?{...state,held:itemId}:state;
+  /** @param {string|object} from A set's name, or a set of the same shape from another feature. An item's place can be a list when more than one is right. */
+  const start=from=>{ if(typeof from!=="object"&&!sets[from]) throw new Error("Unknown set"); return {set:from,placed:{},held:null}; };
+  const setOf=state=>typeof state.set==="object"?state.set:sets[state.set];
+  const hold=(state,itemId)=>setOf(state).items.some(x=>x[0]===itemId)&&!state.placed[itemId]?{...state,held:itemId}:state;
   /** Put the held item in a bin. Right bin: it stays there. Other bin: a hint, and it stays held. */
   function drop(state,binId) {
-    const item=sets[state.set].items.find(x=>x[0]===state.held);
+    const item=setOf(state).items.find(x=>x[0]===state.held);
     if(!item) return {...state,event:"none"};
-    if(item[3]!==binId) return {...state,event:"try",hint:item[4]};
+    if(![item[3]].flat().includes(binId)) return {...state,event:"try",hint:item[4]};
     const placed={...state.placed,[item[0]]:binId};
-    return {...state,placed,held:null,event:Object.keys(placed).length===sets[state.set].items.length?"done":"placed"};
+    return {...state,placed,held:null,event:Object.keys(placed).length===setOf(state).items.length?"done":"placed"};
   }
-  return {sets,start,hold,drop};
+  return {sets,start,setOf,hold,drop};
 })();
 if(typeof module==="object"&&module.exports) module.exports=sortGame; else globalThis.sortGame=sortGame;
