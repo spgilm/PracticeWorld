@@ -39,7 +39,7 @@ One result was a false alarm: axe reported dark theme headings at 1.3 to 1 becau
 
 ### What a screen reader says
 
-The "Screen readers" workflow opens five everyday paths with a real screen reader and writes down every phrase. The first run with NVDA on Windows was on December 22, 2026.
+The "Screen readers" workflow opens five everyday paths with a real screen reader and writes down every phrase. NVDA on Windows first ran on December 22, 2026. After one fix it heard the key words on all five paths.
 
 | Path | What NVDA said, in short |
 |---|---|
