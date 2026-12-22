@@ -698,7 +698,18 @@ audio.interview-video{background:none;border:0}
  body:not(.large,.letters-wider,.text-first) .story-spread .situation-stage{height:min(40vh,300px)}
  body:not(.large,.letters-wider,.text-first) .story-spread:has(>.story-scene:empty){grid-template-columns:minmax(0,44rem);justify-content:center}
 }
-.story-scene:empty{display:none}
+.story-scene:empty,.story-words:empty{display:none}
+@media(min-width:1000px){
+ body:not(.large,.letters-wider,.text-first) dialog.pw-workspace.is-wide{width:min(94vw,68rem)}
+ body:not(.large,.letters-wider,.text-first) .story-spread:has(>.story-words:empty){grid-template-columns:minmax(0,1fr)}
+ body:not(.large,.letters-wider,.text-first) .story-spread:has(>.story-words:empty) .interview-questions{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .interview-studio .interview-questions .lesson-entry{margin:0}
+ .story-words>:is(.academy-state-rules,.interview-card,.celebrate-list):first-child{margin-top:0}
+ /* Long lines are hard to read, so plain text keeps a comfortable width in a wide window. */
+ .is-wide :is(.academy-learn>:not(.story-spread),.academy-check,.lesson-prompt){max-width:48rem}
+ /* The town stays in view while the list of days scrolls. */
+ .celebrations .story-scene{position:sticky;top:0}
+}
 /* Tone of voice: the person is the picture, so they stand large in the middle. */
 .tone-game .story-scene{text-align:center}
 @media(min-width:1000px){

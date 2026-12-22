@@ -4,7 +4,7 @@ function openInterviewStudio() {
   const K = interviewKit,
     KEY = "practiceworld.interview.v1";
   const dialog = dayWorkspace.open("Interview studio");
-  dialog.classList.add("lessons", "interview-studio");
+  dialog.classList.add("lessons", "interview-studio", "is-wide");
   const body = el("div");
   // The camera and the clock, used by "See myself". They are set up before the tabs, which open a page right away.
   let live = null,
@@ -276,13 +276,12 @@ function openInterviewStudio() {
         clips.append(box);
       }
     }
-    body.replaceChildren(
-      heading,
+    const { scene, words: side } = storySpread(body, heading);
+    scene.append(stage, say);
+    side.append(
       el("p", "Only you can see this. Recordings stay on this device, and are deleted after a week unless you keep them."),
       label,
       ways,
-      stage,
-      say,
       main,
       button("Read the question aloud", () => practiceAudio.readText(question.q)),
       note,
@@ -324,11 +323,8 @@ function openInterviewStudio() {
     const list = el("div", undefined, "interview-questions");
     for (const question of K.questions)
       list.append(button(question.q, () => practice(question.id), "lesson-entry" + (question.id === selected ? " is-current" : "")));
-    body.replaceChildren(
-      el("h3", "Practice questions"),
-      el("p", "Pick a question. Type an answer or tap a starter, then check it.", "vs-note"),
-      list
-    );
+    const { scene, words } = storySpread(body, el("h3", "Practice questions"));
+    scene.append(el("p", "Pick a question. Type an answer or tap a starter, then check it.", "vs-note"), list);
     if (!selected) return;
     const question = K.find(selected),
       box = el("section", undefined, "interview-card"),
@@ -343,7 +339,7 @@ function openInterviewStudio() {
       button("Read the question aloud", () => practiceAudio.readText(question.q)),
       feedback
     );
-    body.append(box);
+    words.append(box);
     heading.focus();
   }
 
@@ -355,10 +351,9 @@ function openInterviewStudio() {
       const heading = el("h3", "Mock interview · Question " + (i + 1) + " of " + K.mock.length);
       heading.tabIndex = -1;
       const { wrap, area } = answerBox(question);
-      body.replaceChildren(
-        heading,
-        sceneWithPeople("office", "role-scene", ["Pat"]),
-        el("p", "Pat asks: “" + question.q + "”", "lesson-prompt"),
+      const { scene, words } = storySpread(body, heading);
+      scene.append(sceneWithPeople("office", "role-scene", ["Pat"]), el("p", "Pat asks: “" + question.q + "”", "lesson-prompt"));
+      words.append(
         wrap,
         button(
           i + 1 < K.mock.length ? "Next question" : "Finish the interview",

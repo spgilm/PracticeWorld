@@ -10,7 +10,7 @@ This checkpoint covers the transfer from Claude through the Phase 8 Codex passes
 
 **What to do next, in this order**
 
-1. **More screens with a picture beside the choices.** These still stack on a laptop: the Practice tab of a Staff academy course, Interview studio (Mock interview and See myself), Time skills (the clock) and What I celebrate. Use `storySpread` and add each one to the list in the "side by side on a laptop" test in `browser-tests/job-community.spec.js`.
+1. **Look over the newest two-sided screens.** Staff academy courses (Learn and Practice), Interview studio and What I celebrate were added after the last pictures were saved. Run Screenshots with "all" and Accessibility audit with `tabs`, look, fix, and then save the new pictures. A window whose tabs should share one width gets the class `is-wide`.
 2. **State rules (189).** Ten states have an open question: AR, GA, IA, MI, NC, NV, OR, TX, UT and VT. Use official pages only, and leave the note in place when a page doesn't settle it. Georgia's policy site refuses automated reading, so leave that one.
 3. **A smaller first load.** It is about 758,000 of 760,000 bytes (`tests/loader.test.js`). Give anything new its own group in `src/loader.js` and a door in `src/doors.js`. The café and market games are good candidates to move out.
 

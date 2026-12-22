@@ -364,6 +364,7 @@ function showStaffAcademy(courseId, assignment) {
         tools.hidden = key !== "tools";
       }
     );
+    dialog.classList.remove("is-wide");
     page.replaceChildren(...intro, setup, bar, courses, tools);
     const search = el("input");
     search.type = "search";
@@ -418,6 +419,8 @@ function showStaffAcademy(courseId, assignment) {
 
   function open(c, part, restore, backLabel) {
     stopSpeech();
+    // All three parts of a course share one width, so the window doesn't jump between them.
+    dialog.classList.add("is-wide");
     const heading = el("h3", staffT(c.title));
     heading.tabIndex = -1;
     const body = el("div");
@@ -452,8 +455,12 @@ function showStaffAcademy(courseId, assignment) {
     const box = el("section", undefined, "academy-learn");
     const points = el("ul", undefined, "academy-points");
     for (const point of c.points) points.append(el("li", staffT(point)));
-    box.append(el("p", staffT(c.summary), "lesson-prompt"), points);
-    if (c.rule) {
+    const prompt = el("p", staffT(c.summary), "lesson-prompt");
+    if (!c.rule) box.append(prompt, points);
+    else {
+      // The key points on one side, this state's rules on the other.
+      const { scene, words } = storySpread(box, prompt);
+      scene.append(points);
       const local = el("section", undefined, "academy-state-rules");
       local.append(el("p", staffT("Loading the rules…"), "vs-note"));
       stateReady()
@@ -465,7 +472,7 @@ function showStaffAcademy(courseId, assignment) {
         .catch(() =>
           local.replaceChildren(el("p", staffT("The rules for this state could not load. Check your connection and try again."), "vs-note"))
         );
-      box.append(local);
+      words.append(local);
     }
     // Which parts of the national ethics code this course practices (item 181).
     const ethics = el("p", undefined, "academy-ethics");
@@ -510,9 +517,11 @@ function showStaffAcademy(courseId, assignment) {
       last = state.history.at(-1);
     const title = el("h4", node.end ? staffT("Outcome") : staffT("Choice {n}", { n: path.length }));
     title.tabIndex = -1;
-    wrap.append(sceneWithPeople(c.setting, "role-scene", c.cast), title);
-    if (last) wrap.append(el("p", staffT(last.feedback), "lesson-feedback"));
-    wrap.append(el("p", staffT(node.text), node.end ? "lesson-outcome" : "lesson-prompt"));
+    const { scene, words } = storySpread(wrap);
+    scene.append(sceneWithPeople(c.setting, "role-scene", c.cast));
+    words.append(title);
+    if (last) words.append(el("p", staffT(last.feedback), "lesson-feedback"));
+    words.append(el("p", staffT(node.text), node.end ? "lesson-outcome" : "lesson-prompt"));
     const redraw = next => {
       const fresh = practice(c, next);
       wrap.replaceWith(fresh);
@@ -523,14 +532,14 @@ function showStaffAcademy(courseId, assignment) {
       node.choices.forEach((option, index) =>
         choices.append(button(staffT(option.label), () => redraw([...path, E.select(story, state, index)]), "lesson-answer"))
       );
-      wrap.append(choices);
+      words.append(choices);
       if (intro) courseScenes.play(wrap, c.id, choices);
     }
     const nav = el("div", undefined, "day-actions");
     if (path.length > 1) nav.append(button(staffT("Go back one step"), () => redraw(path.slice(0, -1))));
     if (node.end) nav.append(button(staffT("Try it again"), () => redraw([E.begin(story)])));
     nav.append(button(staffT("Read aloud"), () => practiceLanguage.read([last?.feedback, node.text])));
-    wrap.append(nav);
+    words.append(nav);
     return wrap;
   }
 

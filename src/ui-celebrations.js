@@ -107,13 +107,12 @@ function openCelebrations() {
       g.innerHTML = C.art(shown);
       scene.append(g);
     }
-    page.replaceChildren(
-      el("p", "Pick any, or none. Your town stays plain until you choose. Decorations go up a week before."),
-      scene,
-      ...(shown ? [el("p", "This is how " + shown.name + " looks in your town.", "vs-note")] : []),
-      grid,
-      button("Plan a small party", party, "vs-primary")
+    const { scene: side, words } = storySpread(
+      page,
+      el("p", "Pick any, or none. Your town stays plain until you choose. Decorations go up a week before.")
     );
+    side.append(scene, ...(shown ? [el("p", "This is how " + shown.name + " looks in your town.", "vs-note")] : []));
+    words.append(grid, button("Plan a small party", party, "vs-primary"));
     if (focus) grid.querySelector('[data-celebration="' + focus + '"]').focus();
   }
   function party() {
