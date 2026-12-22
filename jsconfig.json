@@ -8,11 +8,12 @@
     "moduleResolution": "node",
     "lib": ["ES2023", "DOM", "DOM.Iterable"],
     "types": ["node"],
-    "skipLibCheck": true
+    "skipLibCheck": true,
+    "maxNodeModuleJsDepth": 0
   },
   "files": [
     "src/account.js", "src/advocacy-cards.js", "src/backup.js", "src/calm-plan.js", "src/comic.js", "src/daily-surprise.js", "src/day.js",
-    "src/deep-link.js", "src/garden.js", "src/goals.js", "src/jigsaw.js", "src/learning-paths.js", "src/link-code.js", "src/meeting.js",
+    "src/garden.js", "src/goals.js", "src/jigsaw.js", "src/learning-paths.js", "src/link-code.js", "src/meeting.js",
     "src/money.js", "src/movement.js", "src/observe.js", "src/paint.js", "src/profiles.js", "src/story-levels.js", "src/story-maker.js",
     "src/switch-keyboard.js", "src/teaching-plan.js", "src/team-plan.js", "src/time-skills.js", "src/together.js", "src/word-games.js", "src/work-week.js"
   ]

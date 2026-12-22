@@ -37,3 +37,5 @@ This narrative is a summary, not a replacement for exact CI logs. No actual part
 - December 22, 2026. Planned items 101–200 in build-ready detail ([roadmap](ROADMAP.md)). The finished items 1–100 moved to the [archive](archive/ROADMAP-100-steps-2026-12.md).
 
 - December 22, 2026. Built items 101–106 and 111–181 of the second hundred: stories that remember, a story maker, a practice phone, health and rights tools, a street to walk, an apartment, five more jobs, a work week, a job site, a paint studio, puzzles, games for two, cooking on screen, a garden, comics and pet school. See the [handoff](PHASE_8_HANDOFF.md).
+
+- December 22, 2026. Version 2: finished the second hundred apart from four items that are partly built or waiting. Added learning paths, 12 staff courses, hard conversations, a supporter corner, a switch keyboard, screen reader checks, photo copies for people who turn them on, feature pages, clips and a What's new page. Laid out all source files, split the styles and added lint and type checks. See the [changelog](../CHANGELOG.md).

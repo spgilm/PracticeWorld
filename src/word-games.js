@@ -295,8 +295,8 @@ const wordGames = (() => {
         if (entries.some(e => e.word === w.word)) continue;
         let best = null;
         for (const [k, c] of Object.entries(grid))
-          [...w.word].forEach((letter, i) => {
-            if (letter !== c) return;
+          for (const [i, letter] of [...w.word].entries()) {
+            if (letter !== c) continue;
             const [X, Y] = k.split(",").map(Number);
             for (const dir of ["across", "down"]) {
               const [dx, dy] = step(dir),
@@ -311,7 +311,7 @@ const wordGames = (() => {
               const score = n * 10 - wide - tall;
               if (!best || score > best.score) best = { x, y, dir, score };
             }
-          });
+          }
         if (best) place(w, best.x, best.y, best.dir);
       }
     const s = size(),

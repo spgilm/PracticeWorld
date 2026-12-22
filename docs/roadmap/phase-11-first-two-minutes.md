@@ -167,7 +167,7 @@ Shared conventions for phases 11–20. They extend the ones at the top of [phase
 
 ## 110. A one-page project sheet
 
-**Draft only.** The page is not built or linked. Sean checks the wording first.
+**Drafted, not published.** The draft went to Sean as a PDF. It goes on the site once he has checked the wording.
 
 - **See:** "Download the one-page summary" on the About page: a PDF with what the app does, three pictures, the skills it shows and the links. It suits a job application.
 - **How:** Written as `project-sheet.html` with print styles. Actions prints it to a tagged PDF, so a screen reader can read it.

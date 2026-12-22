@@ -1,7 +1,7 @@
 /** street-art.js — Signs and windows for the shops on the walking street. Pictures, not words, so each door reads without reading. places-outdoors.js draws the rest. */
 const streetArt=(()=>{
   "use strict";
-  const ink="#213951", gold="#edb26e", wood="#b77954";
+  const ink="#213951", wood="#b77954";
   const r=(x,y,w,h,c,q=0)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${q}" fill="${c}"/>`;
   const p=(d,c)=>`<path d="${d}" fill="${c}"/>`;
   const l=(d,c,w)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;

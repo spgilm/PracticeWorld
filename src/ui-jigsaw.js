@@ -6,8 +6,7 @@ function openJigsaw() {
     page = el("div");
   dialog.classList.add("lessons", "jigsaw");
   dialog.append(page);
-  let count = "6",
-    own = null;
+  let count = "6";
   const urls = [];
   dialog.addEventListener(
     "close",

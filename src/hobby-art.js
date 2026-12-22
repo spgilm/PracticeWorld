@@ -8,7 +8,7 @@
 const hobbyArt=(()=>{
  "use strict";
  const outdoor=typeof module==="object"&&module.exports?require("./places-outdoors.js"):outdoorArt;
- const {mix,shade,view}=outdoor;
+ const {shade,view}=outdoor;
  const repeat=(n,draw)=>Array.from({length:n},(_,i)=>draw(i)).join("");
  const rect=(x,y,w,h,c,r=0,more="")=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${c}"${more}/>`;
  const path=(d,c,more="")=>`<path d="${d}" fill="${c}"${more}/>`;

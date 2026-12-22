@@ -811,7 +811,7 @@
       ["🌳", "Tree"],
       ["🌙", "Moon"],
       ["📅", "Calendar"]
-    ].map(Object.freeze)
+    ].map(pair => Object.freeze(pair))
   );
   const pictureSet = new Set(pictures.map(([emoji]) => emoji));
   const MAX_TEXT = 40,

@@ -211,4 +211,10 @@ Nothing here has a timer or a way to lose. All of it works by touch, keyboard an
 | Skills → Finding a job, On the job | Follow a day at work, apply on a pretend job site, a whole work week, my pay step by step, hands-on tasks and what helps me at work. |
 | Interview studio → See myself | Record an answer on video or sound, watch it, and keep it for a week or delete it. |
 
+| Staff → For supporters | Ten minutes together, tips for each kind of activity, and ready-made plans for My day. |
+| Any list you made | After **Delete** or **Remove**, choose **Undo** to put it back. |
+| Any text box, with switch scanning on | A picture keyboard opens. Likely words come first. |
+
 **What is kept.** Pictures, comics, the garden, the apartment, health cards, the calm plan and recordings stay on this device. They are not sent anywhere, even when someone is signed in.
+
+**Photos on a second device.** Someone signed in with an email can turn on **Also save my photos** under **Account (optional)**. It copies the photos on My day steps, and only that account can open them. **Delete my saved photos** removes the copies. Photos on your devices stay.

@@ -95,6 +95,8 @@
       rate = 1,
       voiceId = "",
       allowSystem = false,
+      // Kept so the browser doesn't drop a sentence halfway through.
+      // eslint-disable-next-line no-unused-vars
       utterance = null;
     function stop() {
       generation++;

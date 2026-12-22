@@ -37,6 +37,19 @@ test("the About page has live numbers, working buttons and no axe violations",as
   await expect(page.getByRole("region",{name:"Demo data"})).toBeVisible();
 });
 
+test("What's new has pictures that load, links that open a screen and no axe violations",async({page})=>{
+  await page.goto(url+"about.html");
+  await page.getByRole("navigation",{name:"Pages"}).getByRole("link",{name:"What's new"}).click();
+  await expect(page.getByRole("heading",{level:1})).toHaveText("What's new");
+  const pictures=page.locator(".shelf img");
+  await expect(pictures).toHaveCount(6);
+  for(let i=0;i<6;i++){ await pictures.nth(i).scrollIntoViewIfNeeded(); await expect.poll(()=>pictures.nth(i).evaluate(n=>n.naturalWidth)).toBeGreaterThan(300); }
+  const results=await new AxeBuilder({page}).exclude(".phone img").analyze();
+  expect(results.violations.map(v=>v.id)).toEqual([]);
+  await page.getByRole("link",{name:"Open the phone"}).click();
+  await expect(page.getByRole("dialog",{name:"Practice phone"})).toBeVisible();
+});
+
 test("the case study loads its numbers and passes axe",async({page})=>{
   await page.goto(url+"case-study.html");
   await expect(page.locator('[data-stat="unitTests"]')).toHaveText(/^\d[\d,]*$/);

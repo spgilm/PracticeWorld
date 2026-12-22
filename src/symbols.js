@@ -220,7 +220,6 @@
     "Throw out trash": "put_in_bin_to",
     "Sweep or vacuum": "hoover_to",
     "Look around": "look_to",
-    "Fill the watering can": "watering_can",
     "Water each plant": "water_plants_to",
     "Check the soil": "plant",
     "Put the can away": "put_away_to",

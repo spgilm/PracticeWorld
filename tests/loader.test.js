@@ -38,7 +38,7 @@ test("first-load scripts stay inside the size budget",()=>{
 });
 
 test("the build writes a commit only when Render provides a full one",()=>{
-  assert.equal(fs.readFileSync(path.join(root,"src/build-info.js"),"utf8"),"globalThis.practiceBuild={commit:null};\n");
+  assert.match(fs.readFileSync(path.join(root,"src/build-info.js"),"utf8"),/^globalThis\.practiceBuild\s*=\s*\{\s*commit:\s*null\s*\};\n$/);
 });
 
 test("a group loads what it needs first, each group once, and the needs never go in a circle",()=>{

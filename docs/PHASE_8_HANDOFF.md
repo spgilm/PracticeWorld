@@ -2,6 +2,23 @@
 
 This checkpoint covers the transfer from Claude through the Phase 8 Codex passes. [Current main](https://github.com/spgilm/PracticeWorld/commits/main/) and [GitHub Actions](https://github.com/spgilm/PracticeWorld/actions/workflows/test.yml?query=branch%3Amain) take priority over this snapshot. Read [CLAUDE.md](../CLAUDE.md) for working preferences and [the full roadmap](ROADMAP.md) for decisions.
 
+## Update · December 22, 2026 midday (Claude): rounds 9 and 10
+
+Built: 107–109 · 182–193 · 195, 197, 198 and most of 196. Still open: 110 (Sean checks the wording first), the rest of 196, and 200's release tag.
+
+- **Two ways to break the live site by accident.** Render deploys a commit once its checks pass. A commit marked `[skip ci]` has no checks, so Render deploys it at once. The Screenshots, Tour video and Story voices workflows make such commits when asked to save. Run them only when the newest commit on main has passed.
+- **Source is laid out by Prettier** (`.prettierrc.json`). Run `npx prettier@3.10.3 --write "src/*.js" "scripts/*.js" "*.js"` before a commit; the `tidy` job fails otherwise. Drawings and generated files are left out (`.prettierignore`). `eslint.config.js` collects the names all scripts share, so an unknown name is a real mistake. `jsconfig.json` lists the modules whose comment types are checked. Add to that list when you write a new pure module.
+- **Tests that read source text** must not depend on spacing. Use `\s*` in patterns.
+- **Styles are in `styles/`** (nine files). See [STYLE_GUIDE](STYLE_GUIDE.md). There is no `style.css` in the repository; the build makes it.
+- **The first load has two limits** in `tests/loader.test.js`: 760,000 bytes of code and 235,000 bytes compressed. About 6,000 are left of each.
+- **Photo copies (198):** `src/photo-sync.js` has a pure `plan()` and a small controller. The server sets the limits (`supabase/migrations/005` and `006`). A photo on a device is never deleted by syncing. Memory page photos are refused by the server, too.
+- **Deleting an account** removes its photo files first, because Storage files don't go with the user row.
+- **Screen readers (192):** the "Screen readers" workflow drives NVDA and VoiceOver and keeps what they said. It needs Node 24. It runs weekly and on request, never on a push.
+- **Undo (193):** `undoNote(text, restore)` in `src/ui-utils.js`. Use it whenever something a person made is removed. Recordings, photos and players ask first instead.
+- **Security (197):** every page has a content security policy. A new outside address must be added to it in `index.html`, or the browser blocks it. Pages have no inline scripts. Workflow actions are pinned to a commit.
+- **Saved data is checked with `typeof` before a pattern.** `/^x$/.test(["x"])` is true, so an array could pass as an id.
+- **Clips and pictures:** `scripts/clips.json` lists the clips, and `scripts/feature-pages.json` the feature pages. Demo mode loads on demand now, so scripts call `practiceLoader.loadGroup("demo")` first.
+
 ## Update · December 22, 2026 daytime (Claude): rounds 4 to 8
 
 Built: 115–118 · 121–124, 126–180. Each phase file notes where the result differs from its plan. Still open: 107–110, 182–193, 195–198 and 200.
@@ -10,7 +27,7 @@ Built: 115–118 · 121–124, 126–180. Each phase file notes where the result
 - **Story voices cover only the older groups.** New groups use the device's voice. Check the month's traffic before recording more.
 - **Chapters:** seven series. `src/chapters-more.js` holds the newer five. A chapter can have its own `setting`, `cast` and `more` (buttons at the end). `visitCard` and `hospitalCard` are true when the person has made those cards; only that fact is read.
 - **Town events** keep their stories in `src/town-event-stories.js`, which loads with the chapters. The event list itself is in the first load.
-- **Comments don't count toward the first load.** `scripts/bundle.js` leaves whole-line comments out of what visitors download. The limit in `tests/loader.test.js` is 740,000 bytes, and about 6,000 are left. Put new features in a group.
+- **Comments don't count toward the first load.** `scripts/bundle.js` leaves whole-line comments out of what visitors download. The limits are in `tests/loader.test.js`. Put new features in a group.
 - **Shared pieces for new screens:** `pickRow(label, options, picked, change, many)` for choices, `sortBoard(host, set, how)` for putting things where they go, `showCardBig(title, lines)` for a card to show someone, `placeArt.add(rooms)` for rooms that load later (`src/town-art.js`), and `outdoorArt.layers(phase, season, shops)` for the walking street.
 - **People:** every look is an option in `src/avatar.js` and is drawn by `characterIllustration`. `tests/people.test.js` draws each option in each pose. Someone with a walker or crutches never holds a prop. `cropCharacter` moves with where the head is.
 - **Sound:** `soundFx.ambient(place, {asked: true})` plays even when Gentle sounds is off, so use it only right after a tap. Every Stop audio button, Quiet space and closing the window stop it.

@@ -30,8 +30,9 @@ const meetingKit = (() => {
   const text = (v, n) => (typeof v === "string" ? v.slice(0, n) : "");
   /** Keep only expected fields and short text. */
   function clean(o) {
-    const src = o && typeof o === "object" ? o : {},
-      plan = {};
+    const src = o && typeof o === "object" ? o : {};
+    /** @type {Record<string, any>} */
+    const plan = {};
     for (const [id] of parts) if (id !== "goals" && id !== "people") plan[id] = text(src[id], 400);
     plan.goals = Array.isArray(src.goals) ? goalIdeas.filter(g => src.goals.includes(g)).slice(0, 5) : [];
     plan.otherGoal = text(src.otherGoal, 80);

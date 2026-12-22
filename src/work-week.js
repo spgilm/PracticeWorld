@@ -212,6 +212,7 @@ const workWeek = (() => {
     const regular = cents((worked / 60) * RATE),
       sickPay = cents((sick / 60) * RATE),
       gross = regular + sickPay;
+    /** @type {[string, number][]} */
     const taken = [
       ["Social Security", Math.round(gross * 0.062)],
       ["Medicare", Math.round(gross * 0.0145)],

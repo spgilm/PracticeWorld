@@ -49,6 +49,7 @@ const playerProfiles = (() => {
   }
   const write = (storage, state) => storage.setItem(LIST, JSON.stringify(clean(state)));
   const label = p => p.picture + " " + (p.name || "Player " + p.id.slice(1));
+  /** @param {Storage} storage @param {{name?: string, picture?: string}} [who] */
   function add(storage, { name, picture } = {}) {
     const state = list(storage);
     if (state.players.length >= MAX) throw new Error("This device has room for " + MAX + " players.");

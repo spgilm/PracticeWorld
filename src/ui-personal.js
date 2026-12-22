@@ -90,7 +90,7 @@ function renderPersonal() {
         zones[row + "-" + slot] = zone;
         display.append(zone);
       }
-    for (const [id, label, icon] of personalWorld.decor.filter(([id]) => townGrowth.decorOpen(id, townGrowth.count()))) {
+    for (const [id, label] of personalWorld.decor.filter(([id]) => townGrowth.decorOpen(id, townGrowth.count()))) {
       if (personal.decor.includes(id)) {
         const item = el("div", undefined, "apartment-furniture");
         item.append(furnitureArt(id), el("span", label));
@@ -246,7 +246,7 @@ function renderPersonal() {
       scene.append(el("div", titles[id] || id, "memory-card"));
       add("Remove memory: " + titles[id], () => act("forgetMemory", id));
     }
-    for (const [id, label] of personalWorld.souvenirs.filter(i => personal.souvenirs.includes(i[0])))
+    for (const [, label] of personalWorld.souvenirs.filter(i => personal.souvenirs.includes(i[0])))
       scene.append(el("div", "Souvenir: " + label, "memory-card"));
     if (!personal.memories.length) scene.append(el("p", "Your album is empty. Save a memory whenever you visit a place you like."));
     scene.append(button("Open my photo album", () => openPhotoAlbum()));

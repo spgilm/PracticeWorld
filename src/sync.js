@@ -41,7 +41,7 @@ const syncKit = (() => {
       return null;
     }
   };
-  const bytes = s => (typeof TextEncoder !== "undefined" ? new TextEncoder().encode(s).length : Buffer.byteLength(s));
+  const bytes = s => (typeof TextEncoder !== "undefined" ? new TextEncoder().encode(s).length : globalThis.Buffer.byteLength(s));
   const union = (a, b) => [...new Set([...(Array.isArray(a) ? a : []), ...(Array.isArray(b) ? b : [])])];
 
   /** Merge two values of one key. Sets combine; anything else keeps the newer one. */

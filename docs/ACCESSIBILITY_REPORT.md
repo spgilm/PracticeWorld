@@ -37,6 +37,22 @@ The "Accessibility audit" workflow (`scripts/access-audit.js`) opened every scre
 
 One result was a false alarm: axe reported dark theme headings at 1.3 to 1 because it can't see the filter. The real value is 11 to 1.
 
+### What a screen reader says
+
+The "Screen readers" workflow opens five everyday paths with a real screen reader and writes down every phrase. The first run with NVDA on Windows was on December 22, 2026.
+
+| Path | What NVDA said, in short |
+|---|---|
+| Home | Every landmark, heading and button, with "pressed" or "not pressed" on the page tabs |
+| A story | The scene, the question, each choice as a button, and the way out |
+| A pop-up window | The close button with the window's name, then what is in it |
+| My day | The three views, then each activity as a heading with its buttons |
+| Talk board | The hint, the message buttons, then the word pages |
+
+It led to one change: "First / Then" was read as "First slash Then", so the button now says "First, then". NVDA says the app's name as "Practice World", which is fine.
+
+These runs show that the words are there and in order. They don't show whether the app is comfortable to use with a screen reader. That needs someone who uses one every day. VoiceOver is in the same workflow, but no Mac has been free to run it yet, so there are no VoiceOver results.
+
 ## Results by guideline
 
 **Tested** means an automated test covers it. **Reviewed** means the code or screens were read for it and no automated test proves it. **Needs people** means only real use can answer it.
@@ -59,7 +75,7 @@ One result was a false alarm: axe reported dark theme headings at 1.3 to 1 becau
 
 ## Known gaps
 
-- No testing with JAWS, NVDA, VoiceOver, TalkBack, a real switch or an eye-gaze device. The scanning and dwell tests use keys and a mouse.
+- No testing by people who use a screen reader, and none at all with JAWS, VoiceOver, TalkBack, a real switch or an eye-gaze device. The scanning and dwell tests use keys and a mouse.
 - With every comfort setting on at once on a 320 pixel phone, a word may still split in a few places.
 - Switch scanning passes over date and time boxes. Other text boxes open a switch keyboard with likely words first.
 - Dwell uses the pointer, so it needs an eye-gaze or head-mouse device that moves the system pointer.

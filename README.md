@@ -8,10 +8,10 @@
 
 [![Watch the 80-second tour on the case study page. It has no sound, and a transcript is below it.](media/video/tour.jpg)](https://practiceworld.onrender.com/case-study.html#tour)
 
-[Watch the tour and read the case study](https://practiceworld.onrender.com/case-study.html) | [Accessibility report](docs/ACCESSIBILITY_REPORT.md)
+[Watch the tour and read the case study](https://practiceworld.onrender.com/case-study.html) | [What's new](https://practiceworld.onrender.com/whats-new.html) | [Accessibility report](docs/ACCESSIBILITY_REPORT.md)
 
 ## How it's kept working
-- Every push runs unit tests, about 385 browser tests in Chromium and a WebKit set in GitHub Actions. Render deploys only after they pass.
+- Every push runs unit tests, about 450 browser tests in Chromium and a WebKit set in GitHub Actions. Render deploys only after they pass.
 - One test opens every screen the app can reach by itself and runs axe on it, in the standard and high-contrast themes.
 - Others check reading level, words split across lines, use with the connection off, and speed on a slowed-down processor.
 - A monthly job checks the links behind the staff rules and opens an issue when a state's rules are a year old.
@@ -22,9 +22,9 @@
 - Use the **Note coach** to spot judgmental wording, choose a **Practice shift** (evening at home, overnight, day program, community outing or job site) or print a **practice record**. These activities do not provide certification.
 - Supervisors can select **Create a practice link** to share a state and courses or print a team checklist. A link contains no names or results. Staff can open **My practice record** after completing a course to print a practice certificate or take an untimed refresher.
 - Staff can search and learn in English, Spanish, Portuguese or Haitian Creole. Translations need native-speaker review. GitHub Actions checks the numbers and citations against the English text. Player activities stay in English.
-- Practice **work and community skills**: 151 short stories in groups such as getting a job, on the job, job tracks (food service, retail, custodial, office and landscaping), rights at work, getting along at work, money and errands, health, getting around, emergencies, friends and dating, and around town. Tools for work and life add an **Interview studio**, **Money practice**, **Travel training** with a bus map, **My meeting** and **How do they feel?**
+- Practice **work and community skills**: more than 230 short stories in groups such as getting a job, on the job, job tracks (food service, retail, custodial, office and landscaping), rights at work, getting along at work, money and errands, health, getting around, emergencies, friends and dating, and around town. Tools for work and life add an **Interview studio**, **Money practice**, **Travel training** with a bus map, **My meeting** and **How do they feel?**
 - Use it your way: calm, dark and high-contrast themes, a reading-friendly font and wider spacing, bigger buttons, switch scanning and dwell, a recorded story voice or your own device's voice with word highlighting, a supporter setup lock, printing, backup to a file and offline install.
-- Follow **My day**, the visual schedule carried over from AccessFlow: a big Now card with Next, picture steps one at a time, First, then, and your own activities. It saves in this browser only.
+- Follow **My day**, the visual schedule carried over from AccessFlow: a big Now card with Next, picture steps one at a time, a First, then view, and your own activities. It saves in this browser only.
 - Use **My tools**: yes/no, what hurts, how I feel, I'm stuck, change my plan, a break timer, a choice wheel, check in, About me and goals. Messages show in big letters and can be read aloud.
 - Start playing: choose a simple activity, talk with Morgan, visit a café or go bowling.
 - Make a snack by stacking illustrated ingredients; plant, water and harvest a garden.

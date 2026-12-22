@@ -1,0 +1,46 @@
+# What changed
+
+The short version for visitors is the [What's new](https://practiceworld.onrender.com/whats-new.html) page. Details for each piece are in [the roadmap](docs/ROADMAP.md) and [the handoff](docs/PHASE_8_HANDOFF.md).
+
+## Version 2 · December 22, 2026
+
+The second hundred planned items, on top of version 1. A few are partly built or waiting, and [the roadmap](docs/ROADMAP.md) says which.
+
+### For people practicing
+- **Stories that remember.** A choice in one scene can come back later. 236 stories, seven chapter series, faces and gestures that follow the words, and a story maker.
+- **A town to walk around.** Main Street with doors to open, weather, a bank, a thrift store, a train station, a dentist and more, and neighbors who are home at different times.
+- **A pretend phone** for spotting scams, signing in, shopping, bills and a bank app.
+- **Health and rights.** Show where it hurts, health cards, a calm plan that prints as a wallet card, help with decisions, voting practice, letters and choosing where to live.
+- **Work.** A whole work week from the first form to payday, a job site, five more kinds of jobs, asking for changes at work, and seeing yourself in an interview.
+- **Things to make and play.** Paint, music, comics, jigsaw puzzles, word games, games for two, cooking on screen, a garden and pet school.
+- **Find something** searches everything. Anything someone made can be put back after it is removed.
+
+### For staff and supporters
+- **41 courses**, up from 29, in three learning paths, with the 2026 ethics code.
+- **Hard conversations**, watch-then-write scenes, teaching plans and a supervisor's toolkit.
+- **A supporter corner** with a ten-minute plan and tips for each kind of activity.
+- State rules checked again on official pages. Thirteen states still have an open question, and the app says so.
+
+### Access
+- A keyboard for people who type with one or two switches.
+- Every screen is checked by keyboard, at 320 pixels, with larger text and in each theme.
+- NVDA reads five everyday paths in GitHub Actions.
+
+### How it's built
+- The first load holds only the doors to big features. Each one loads when it opens.
+- A content security policy on every page, hostile-input tests, and pinned workflow actions.
+- Photos can be saved to a second device by people who turn that on.
+- Formatting, lint and type checks. Styles are split by subject.
+
+## Version 1 · December 19 to 21, 2026
+
+- My day, the picture schedule from AccessFlow, moved in. So did My tools and the talk board.
+- An all-ages redesign: adults, varied bodies and mobility aids, and plain wording that doesn't talk down.
+- The Staff academy, with reporting rules for every state and Washington, DC, in four languages.
+- Work and community stories, money, travel, health, interviews and meetings.
+- Demo mode, a guided visit, "How it's built" notes and a case study.
+- Offline use, optional accounts and sync, switch scanning, dwell, and high-contrast and dark looks.
+
+## Before that · December 14 to 18, 2026
+
+The first playable town: a café, a supermarket, a garden, pets, hobbies, avatars and conversations.

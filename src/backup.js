@@ -21,6 +21,7 @@ const practiceBackup = (() => {
   }
   /** @returns {{app:string,format:number,exported:string,data:Object<string,string>}} */
   function collect(storage, now = new Date()) {
+    /** @type {Record<string, string>} */
     const data = {};
     for (const k of keys(storage)) {
       const v = storage.getItem(k);
@@ -46,6 +47,7 @@ const practiceBackup = (() => {
     if (o.format !== FORMAT) return { ok: false, error: "This backup was made by a different version of PracticeWorld." };
     const entries = Object.entries(o.data);
     if (entries.length > MAX_KEYS) return { ok: false, error: "This backup has too many items." };
+    /** @type {Record<string, string>} */
     const data = {};
     for (const [k, v] of entries) {
       if (!KEY.test(k) || typeof v !== "string" || v.length > MAX_VALUE)

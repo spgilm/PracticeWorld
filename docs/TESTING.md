@@ -27,6 +27,10 @@ See [CHECKPOINT](CHECKPOINT.md) for exact revision and counts. Distinguish autho
 
 - Every screen: `browser-tests/axe-all.spec.js` opens each route in `browser-tests/routes.js` and runs axe. The Screenshots workflow compares key screens with saved pictures and warns.
 - Live: `scripts/live-check.js` (the "Deployed site smoke check" workflow) tries the parts that depend on hosting. It is separate from the test results.
+- Layout, mistakes and types: the `tidy` job runs Prettier, ESLint and TypeScript. The settings are in `.prettierrc.json`, `eslint.config.js` and `jsconfig.json`.
+- Screen readers: the "Screen readers" workflow opens five paths with NVDA and VoiceOver and keeps every phrase as a file. It runs weekly and on request. A miss asks for a look; it doesn't block a release.
+- Hostile input: `tests/hostile-input.test.js` gives broken and hostile data to everything that reads links, backups, imports and saves. `browser-tests/security.spec.js` fails if any screen breaks the security policy.
+- Database rules: `supabase/tests/rls.sql` describes the checks and when they were last run.
 - Offline: `tests/offline.test.js` runs sw.js with a pretend network. `browser-tests/offline.spec.js` opens the app with the connection off.
 
 ## Performance

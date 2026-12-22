@@ -12,6 +12,16 @@ Open [PracticeWorld](https://practiceworld.onrender.com/), then choose **Staff â
 
 **Staff glossary** explains terms. Search by acronym or a translated word. Try PRN, AAC or MAP. Open a related course and choose **Back to glossary** to return. The voice notice identifies local speech availability. If no voice is available, you can still read every prompt.
 
+## Follow a learning path
+
+Choose **Learning paths**. **First week** has seven courses and two tools. **First 90 days** and **Lead staff** come after it. Finished courses are marked. A path can be sent as a link; the link holds only the path and the state.
+
+## Practice a hard conversation
+
+Choose **Staff talks**. There are eight, such as a worried parent or a doctor who speaks only to staff. Afterwards you see how it felt for the person at the center of it, and you can try it another way.
+
+**Watch, then write** shows a short scene in words and pictures. Write what you saw and heard, and the note coach points out opinions. **Build a teaching plan** helps you plan how to teach a skill with help that fades. The people in both are made up.
+
 ## Work through a shift
 
 Choose **Practice shift**. Pick evening at home, overnight, day program, community outing or job site. At the end, write a fictional note using only the listed facts. **Check my note** gives suggestions. **Finish my shift** reviews the latest draft. Individual answers and the draft are not stored. The practice record keeps scores and dates on this browser.
@@ -27,6 +37,10 @@ Try [two assigned courses with New York rules](https://practiceworld.onrender.co
 ## Review and print
 
 Under **My practice record**, completed courses unlock a **5-minute refresher** and printable certificates of practice. The refresher is untimed. It uses up to ten different questions from completed courses and keeps only its last finish date. A printed name is optional. It stays out of the downloaded team record.
+
+## Plan training for a team
+
+Supervisors can choose **Training plan and huddles** to set up to three months of courses, print a sign-in sheet and run a 15-minute huddle. Plans hold team codes, never names.
 
 ## Review team practice locally
 

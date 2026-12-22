@@ -48,7 +48,7 @@ function goalLinkButtons(goal) {
             games[id]();
           };
         } else if (dayKit.practiceTargets.includes(id)) {
-          label = (dayKit.games.find(x => x[0] === id) || [, id])[1];
+          label = (dayKit.games.find(x => x[0] === id) || [id, id])[1];
           run = () => {
             close();
             launchPractice(id);

@@ -224,7 +224,7 @@ function openInterviewStudio() {
       return m;
     }
     async function showClips() {
-      let kept = [];
+      let kept;
       try {
         kept = await V.tidy();
       } catch {

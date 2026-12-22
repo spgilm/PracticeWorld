@@ -22,7 +22,7 @@ const generated = [
 function sharedNames() {
   const names = {};
   const add = name => (names[name] = "writable");
-  for (const file of fs.readdirSync(path.join(__dirname, "src")).filter(f => f.endsWith(".js"))) {
+  for (const file of [...fs.readdirSync(path.join(__dirname, "src")).filter(f => f.endsWith(".js")), "states/index.js"]) {
     const code = fs.readFileSync(path.join(__dirname, "src", file), "utf8");
     for (const part of espree.parse(code, { ecmaVersion: "latest" }).body) {
       if (part.type === "VariableDeclaration") for (const one of part.declarations) for (const name of namesIn(one.id)) add(name);
@@ -46,6 +46,9 @@ const rules = {
   "no-unused-vars": ["error", { vars: "local", args: "none", caughtErrors: "none", ignoreRestSiblings: true }],
   "no-redeclare": ["error", { builtinGlobals: false }],
   "no-empty": ["error", { allowEmptyCatch: true }],
+  // Off: other files may read a shared name later, and hidden characters are stripped from typed text on purpose.
+  "no-useless-assignment": "off",
+  "no-control-regex": "off",
   "no-self-compare": "error",
   "no-unreachable-loop": "error",
   "no-template-curly-in-string": "error",

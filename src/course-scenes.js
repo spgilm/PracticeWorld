@@ -6,7 +6,6 @@ const courseScenes = (() => {
   const tablet = "M15 8h66v48H15z M23 18h13v10H23z M42 18h13v10H42z M61 18h12v10H61z M23 36h13v10H23z M42 36h13v10H42z";
   const bubble = "M13 9h69v37H42L27 56V46H13z";
   const dots = "M32 28h1 M47 28h1 M62 28h1";
-  const tick = "M42 42l8 7 17-20";
   const sound = "M56 23q10 9 0 18 M65 14q20 18 0 36 M74 6q28 26 0 52";
   const phone = "M32 5h32v54H32z M45 52h6";
   const lock = "M39 30v-7a9 9 0 0 1 18 0v7 M33 30h30v20H33z";

@@ -106,7 +106,7 @@ function renderLeisure() {
           }[leisure.arrival]
         )
       );
-      for (const [id, label, icon, price] of d.items) {
+      for (const [, label, , price] of d.items) {
         const row = el("div", undefined, "cafe-menu-item");
         row.append(el("span", label), el("strong", "$" + price));
         menu.append(row);

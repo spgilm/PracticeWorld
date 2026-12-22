@@ -47,7 +47,7 @@ test("build stats count test calls and content",()=>{
 
 test("About and case study pages link only to things that exist, and stay small",()=>{
   const shots=fs.readFileSync(path.join(root,"scripts/screenshots.js"),"utf8");
-  for(const page of ["about.html","case-study.html","stats.html","credits.html"]){
+  for(const page of ["about.html","whats-new.html","case-study.html","stats.html","credits.html"]){
     const html=fs.readFileSync(path.join(root,page),"utf8");
     assert.ok(Buffer.byteLength(html)<40000,page+" size");
     assert.match(html,/<html lang="en">/);

@@ -135,8 +135,9 @@ const storyMaker = (() => {
     nodes[END] = { text: story.ending, end: true };
     return { id: story.id || "my-story", title: story.title, setting: story.place, cast: story.cast, start: "p0", nodes };
   }
-  const c = (label, result, next = END) => ({ label, result, next }),
-    t = (text, ...choices) => ({ text, choices });
+  /** @type {(label: string, result: string, next?: number | string) => {label: string, result: string, next: number | string}} */
+  const c = (label, result, next = END) => ({ label, result, next });
+  const t = (text, ...choices) => ({ text, choices });
   /** Four starting points. Everything in them can be changed. */
   const templates = Object.freeze([
     {
