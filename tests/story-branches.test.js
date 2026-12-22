@@ -2,7 +2,7 @@
 /** Stories that can go more than one way (roadmap items 216–230): the engine, the map of a story and the authored branches. */
 const test=require("node:test"), assert=require("node:assert/strict");
 const E=require("../src/engine.js"), M=require("../src/story-map.js"), {auditGraph}=require("../scripts/scenario-audit.js");
-const {placeKinds,stories}=require("../src/job-community.js"), paths=require("../src/story-paths.js"), sets=["life","places","work","jobs","care"].map(name=>require("../src/story-paths-"+name+".js"));
+const {placeKinds,stories}=require("../src/job-community.js"), paths=require("../src/story-paths.js"), sets=["life","places","work","jobs","care","more"].map(name=>require("../src/story-paths-"+name+".js"));
 const eventStories=Object.values(require("../src/town-event-stories.js")).flat(), texts=require("../src/phone-sims.js").texts;
 
 const pick=(label,next,feedback,more)=>({label,next,feedback,...more});
@@ -93,9 +93,9 @@ test("the text threads with a friend and a supervisor go on for several turns an
   }
 });
 
-test("every short work and community story was given more ways to go, and each change belongs to one set",()=>{
+test("every work and community story was given more ways to go, and each change belongs to one set",()=>{
   const ids=sets.flatMap(set=>Object.keys(set));
-  assert.equal(new Set(ids).size,ids.length); assert.ok(ids.length>=111,ids.length+" stories");
+  assert.equal(new Set(ids).size,ids.length); assert.ok(ids.length>=234,ids.length+" of "+stories.length+" stories");
   const names=new Set([...stories,...eventStories].flatMap(s=>s.cast));
   let other=0;
   for(const s of stories){
@@ -114,7 +114,7 @@ test("every short work and community story was given more ways to go, and each c
     else assert.ok(nodes.some(n=>n.choices?.some(c=>c.or)),s.id+" always goes the same way");
     other+=nodes.flatMap(n=>n.choices||[]).filter(c=>c.or).length;
   }
-  assert.ok(other>=105,other+" choices can go another way");
+  assert.ok(other>=240,other+" choices can go another way");
 });
 
 test("a change names a story and a step that exist, and leaves the first story as it was",()=>{

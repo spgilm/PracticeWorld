@@ -3596,9 +3596,10 @@ const jobCommunity = (() => {
       require("./story-paths-places.js"),
       require("./story-paths-work.js"),
       require("./story-paths-jobs.js"),
-      require("./story-paths-care.js")
+      require("./story-paths-care.js"),
+      require("./story-paths-more.js")
     );
-  else storyPaths.apply(stories, storyPathsLife, storyPathsPlaces, storyPathsWork, storyPathsJobs, storyPathsCare);
+  else storyPaths.apply(stories, storyPathsLife, storyPathsPlaces, storyPathsWork, storyPathsJobs, storyPathsCare, storyPathsMore);
   const api = { groups, sections, stories, placeKinds, tracks };
   if (typeof module !== "undefined") module.exports = api;
   else globalThis.jobCommunity = api;

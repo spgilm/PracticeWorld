@@ -84,6 +84,7 @@ const practiceLoader = (() => {
       "src/story-paths-work.js",
       "src/story-paths-jobs.js",
       "src/story-paths-care.js",
+      "src/story-paths-more.js",
       "src/stories-online.js",
       "src/stories-health.js",
       "src/stories-people.js",

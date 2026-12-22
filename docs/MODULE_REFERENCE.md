@@ -131,7 +131,7 @@ One line from the top of each file. Most of these load only when someone opens t
 - [account.js](../src/account.js) — Optional accounts (roadmap item 81).
 - [acting.js](../src/acting.js) — Faces and hands that match the words (roadmap item 125).
 - [story-map.js](../src/story-map.js) — Lays out the branches of a story as rows of dots and endings (roadmap item 229).
-- [story-paths.js](../src/story-paths.js) — Adds more ways a short story can go. The branches are in [story-paths-life.js](../src/story-paths-life.js), [-places.js](../src/story-paths-places.js), [-work.js](../src/story-paths-work.js), [-jobs.js](../src/story-paths-jobs.js) and [-care.js](../src/story-paths-care.js) (roadmap items 216–230).
+- [story-paths.js](../src/story-paths.js) — Adds more ways a short story can go. The branches are in [story-paths-life.js](../src/story-paths-life.js), [-places.js](../src/story-paths-places.js), [-work.js](../src/story-paths-work.js), [-jobs.js](../src/story-paths-jobs.js), [-care.js](../src/story-paths-care.js), [-more.js](../src/story-paths-more.js) and, for chapters, [-chapters.js](../src/story-paths-chapters.js) (roadmap items 216–230).
 - [activity-log.js](../src/activity-log.js) — What was practiced, for the supporter view and goals: {date, type, id, group} for each practice event, newest last, at most 1,000 entries per player.
 - [advocacy-cards.js](../src/advocacy-cards.js) — Self-advocacy cards: a picture and a short phrase each.
 - [ai-partner.js](../src/ai-partner.js) — An optional on-device practice partner.

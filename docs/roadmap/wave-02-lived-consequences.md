@@ -17,9 +17,10 @@
 | 32 town event stories | 1 decision, 2 endings each | 3–5 decisions, 3 or more endings |
 | 2 text threads (friend, supervisor) | 1 decision | 3–4 decisions, 5–6 endings |
 | 111 short work and community stories | 2 decisions | 3–6 decisions, 3 or more endings |
+| 123 longer work and community stories | always went the same way | each has a choice that can go another way |
 | 33 chapters | 2 decisions | 3 or more, and 21 choices that depend on an earlier chapter |
 
-Branches for the community stories are in `src/story-paths-life.js`, `-places.js`, `-work.js`, `-jobs.js` and `-care.js`, and for the chapters in `src/story-paths-chapters.js`. `src/story-paths.js` adds them, so the first version of each story stays readable in its own file.
+Branches for the community stories are in `src/story-paths-life.js`, `-places.js`, `-work.js`, `-jobs.js`, `-care.js` and `-more.js`, and for the chapters in `src/story-paths-chapters.js`. `src/story-paths.js` adds them, so the first version of each story stays readable in its own file.
 
 ## Rules for writing a branch
 
@@ -42,8 +43,7 @@ Branches for the community stories are in `src/story-paths-life.js`, `-places.js
 
 ## Next
 
-1. Give the remaining community stories (three or more decisions already) a choice that can go another way.
-2. Staff academy scenarios and staff talks. These need Spanish, Brazilian Portuguese and Haitian Creole, marked as waiting for review.
-3. Phone and video calls, conversations and the vet visit.
-4. The follow-ups from Wave 1: only the ten pilots have text of their own in the middle steps.
-5. Run Story voices after story text changes, then raise the share in `tests/story-voice.test.js` back to .9.
+1. Staff academy scenarios and staff talks. These need Spanish, Brazilian Portuguese and Haitian Creole, marked as waiting for review.
+2. Phone and video calls, conversations and the vet visit.
+3. The follow-ups from Wave 1: only the ten pilots have text of their own in the middle steps.
+4. Run Story voices after story text changes, then raise the share in `tests/story-voice.test.js` back to .9.
