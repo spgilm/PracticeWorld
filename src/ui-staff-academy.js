@@ -29,12 +29,12 @@ function academyMarkComplete(id) {
 
 /**
  * Open the staff academy.
- * @returns {void} Mounts a native dialog owned by dayWorkspace.open.
+ * @returns {Promise<void>|undefined} A promise when a translation has to load first, so a caller (the guided visit) can wait for the window. Mounts a native dialog owned by dayWorkspace.open.
  */
 function showStaffAcademy(courseId, assignment) {
   // Translations load on demand; English needs nothing extra.
   if (!practiceLanguage.ready()) {
-    practiceLoader
+    return practiceLoader
       .busy(practiceLanguage.prepare(), "Opening the Staff academy…")
       .then(() => showStaffAcademy(courseId, assignment))
       .catch(() => {
@@ -42,7 +42,6 @@ function showStaffAcademy(courseId, assignment) {
         showStaffAcademy(courseId, assignment);
         announce?.("The translation could not load, so the academy opened in English.");
       });
-    return;
   }
   const data = staffAcademy,
     E = globalThis.practiceEngine;

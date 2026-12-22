@@ -260,13 +260,13 @@ function renderRecreation() {
   }
   p.append(
     playSpread(scene, board),
-    ...manualScanControls(board),
     button("Take a break", () => {
       recPaused = true;
       render();
       focusTitle();
     }),
     button("Return to town", back),
+    ...manualScanControls(board),
     guidance("Fictional play only. No timer or required response.")
   );
 }
@@ -469,8 +469,7 @@ function installPlayPreferences() {
         }
       }
     }
-    const setup = el("fieldset", undefined, "setup-lock");
-    setup.append(el("legend", "Supporter setup"));
+    const setup = el("div", undefined, "setup-lock");
     const lockNote = el("p", undefined, "vs-note");
     lockNote.setAttribute("role", "status");
     if (practiceDisplay.isLocked()) {
@@ -521,6 +520,15 @@ function installPlayPreferences() {
         lockNote
       );
     }
+    // The lock ends the supporters' group, which it may have to itself.
+    const title = "Supporters";
+    let group = [...root.querySelectorAll("fieldset")].find(f => f.querySelector("legend")?.textContent === title);
+    if (!group) {
+      group = el("fieldset", undefined, "setting-group");
+      group.append(el("legend", title));
+      root.append(group);
+    }
+    group.append(setup);
     // A short list at the top, so nobody has to scroll through every setting to find one.
     const jump = el("nav", undefined, "pref-jump");
     jump.setAttribute("aria-label", "Groups of settings");
@@ -534,7 +542,6 @@ function installPlayPreferences() {
       );
     }
     header.after(jump);
-    root.append(setup);
   }
 }
 

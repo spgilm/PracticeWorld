@@ -171,6 +171,8 @@ In **Play preferences**, find **Keyboard, switch and eye gaze**:
 - **Two switches:** Space moves the highlight, Enter picks.
 - **Dwell:** rest the pointer on a button until the ring fills. This works with eye-gaze and head-mouse devices that move the pointer.
 
+Boards and games also have **Use two buttons** at the end, with nothing to turn on first. One button moves to the next choice and the other picks it. It stays open while you move around the app.
+
 Rows are highlighted first, then each button inside the row. Text boxes are
 skipped, so typing needs a keyboard or a supporter.
 

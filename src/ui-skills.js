@@ -511,7 +511,7 @@ function renderSkillHelper(p, kind, s) {
     section.append(board, undo, clear, speak, submit);
     const scan = el("div", undefined, "actions");
     scan.append(...manualScanControls(section));
-    section.append(el("h4", "Manual activity board scanning"), scan);
+    section.append(scan);
     sync();
     const label = el("label", "Add activity word");
     label.htmlFor = "skill-word";

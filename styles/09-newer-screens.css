@@ -63,6 +63,10 @@ main:has(.world-home) nav[aria-label="Practice modes"] :is(#home,#pause){display
 .shared-aac .page-choices{display:flex;flex-wrap:wrap}
 .shared-aac .page-choices button{flex:1 1 7.4rem}
 .shared-aac .page-choices button{padding-inline:4px}
+@media(min-width:601px){
+ body:not(.large,.letters-wider,.big-buttons) .shared-aac .page-choices{justify-content:center}
+ body:not(.large,.letters-wider,.big-buttons) .shared-aac .page-choices button{flex:0 1 calc(25% - 6px)}
+}
 .shared-aac .talk-actions button,.shared-aac .talk-add button{margin:0;text-align:center;justify-content:center}
 .shared-aac .talk-actions .talk-say{background:var(--sea);color:#fff;border-color:var(--sea)}
 dialog.shared-aac.talk-board{max-width:820px}
@@ -87,6 +91,16 @@ dialog.shared-aac.talk-board{max-width:820px}
 .visit-card .visit-actions .primary{background:#a8ecdc;color:#0d2b2a;border-color:#a8ecdc}
 .visit-card a{color:#fff;font-weight:700;padding:.7rem .4rem;text-underline-offset:3px}
 .visit-card :focus-visible{outline-color:#ffd66b}
+/* Tabbing never leaves the focused button hidden behind the card. */
+html:has(body>.visit-card),dialog:has(>.visit-card){scroll-padding-bottom:17rem}
+/* On a wide screen the card is a low bar, so the screen it talks about stays in view. */
+@media(min-width:1000px){
+ body:not(.large,.letters-wider) .visit-card{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 28px;align-items:center;max-width:68rem;padding:12px 20px}
+ body:not(.large,.letters-wider) .visit-card>*{grid-column:1}
+ body:not(.large,.letters-wider) .visit-card p{margin:0}
+ body:not(.large,.letters-wider) .visit-card h2{margin:0}
+ body:not(.large,.letters-wider) .visit-card .visit-actions{grid-area:1/2/span 4;justify-content:flex-end;max-width:17.5rem}
+}
 
 /* Story player: help levels, own words, and the way someone went. */
 .gus-pick{display:block;margin:-2px 0 6px;font-weight:650;color:#5a4a18}
@@ -660,11 +674,21 @@ audio.interview-video{background:none;border:0}
 @media(min-width:1000px){
  body:not(.large,.letters-wider,.text-first) .story-spread :is(.room-picture,.map-picture,.chat-stage){margin-top:0}
 }
+/* Scroll bars in windows are rounded and stay clear of the round corners. Phones keep their own. */
+@media (hover:hover) and (pointer:fine) and (forced-colors:none){
+ dialog::-webkit-scrollbar{width:16px}
+ dialog::-webkit-scrollbar-track{margin-block:18px;background:transparent}
+ dialog::-webkit-scrollbar-thumb{border:4px solid transparent;border-radius:999px;background:#66809c padding-box}
+ dialog::-webkit-scrollbar-thumb:hover{background-color:#3e5a78}
+}
 /* Games and hobbies on a wide screen: the picture on one side, what you can do on the other. */
 @media(min-width:1000px){
  body:not(.large,.letters-wider,.text-first,.high-contrast-play) main:has(.play-spread){max-width:1160px}
  body:not(.large,.letters-wider,.text-first,.high-contrast-play) .play-spread{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:0 24px;align-items:start;margin-bottom:14px}
  body:not(.large,.letters-wider,.text-first,.high-contrast-play) #screen .play-spread>:is(.play-board,.interactive-garden),body:not(.large,.letters-wider,.text-first,.high-contrast-play) .play-side>:first-child{margin-top:0}
+ /* Food and pets three to a row, and a shorter café, so the plate and every choice are on the screen together. */
+ body:not(.large,.letters-wider,.text-first,.high-contrast-play,.wide-controls) #screen .play-side :is(.market-object-grid,.cafe-ingredient-grid,.cafe-drinks){grid-template-columns:repeat(3,minmax(0,1fr))}
+ body:not(.large,.letters-wider,.text-first,.high-contrast-play) .cafe-play .game-stage{display:flex;align-items:flex-end;aspect-ratio:11/4;overflow:hidden}
  /* A third part goes under the picture, beside a long list. */
  .play-spread:has(>:nth-child(3)){grid-template-rows:auto 1fr}
  .play-spread:has(>:nth-child(3))>:nth-child(2){grid-area:1/2/span 2}

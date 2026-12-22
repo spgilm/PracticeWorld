@@ -147,7 +147,7 @@ function renderGrocery() {
   sync();
   const scan = el("div", undefined, "actions");
   scan.append(...manualScanControls(p));
-  p.append(el("h3", "Manual board scanning"), el("p", "Use two controls to move and activate. No automatic timing."), scan);
+  p.append(scan);
   const customLabel = el("label", "Add a temporary practice word");
   customLabel.htmlFor = "custom-word";
   const custom = el("input");
@@ -320,7 +320,7 @@ function renderActivity() {
   sync();
   const scan = el("div", undefined, "actions");
   scan.append(...manualScanControls(p));
-  p.append(el("h3", "Manual board scanning"), scan);
+  p.append(scan);
   const customLabel = el("label", "Add a temporary practice word");
   customLabel.htmlFor = "activity-custom";
   const custom = el("input");

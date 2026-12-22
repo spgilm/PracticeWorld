@@ -78,6 +78,15 @@ header #audio-start{text-align:center}
 #play-preferences .pref-jump button{flex:1 1 9.5rem;min-height:48px;margin:0;padding:8px 10px;text-align:center;font-size:.95em;background:#eef4fb;overflow-wrap:break-word}
 #play-preferences fieldset{padding:10px 0 4px}
 #play-preferences fieldset>button{margin:0 8px 8px 0}
+#play-preferences{background:#fff;border:2px solid #537b91;box-shadow:none}
+/* Two-button use of a board: folded, for the people who want it. */
+.step-controls{margin:12px 0 4px}
+.step-controls>summary{display:list-item;width:fit-content;min-height:44px;padding:10px 8px;cursor:pointer;font-weight:700;color:#164777}
+.step-controls>p{margin:0 0 8px}
+.actions>.step-controls{flex:1 1 100%;margin:0}
+.setup-lock{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:6px;padding:12px;border:2px solid #a6bac8;border-radius:14px}
+.setup-lock>*{margin:0}
+.setup-lock .vs-note{flex:1 1 16rem}
 #play-preferences legend:focus-visible{outline:4px solid #a14300;outline-offset:3px;border-radius:4px}
 @media(min-width:760px){
  body:not(.large,.letters-wider,.wide-controls) #play-preferences{width:min(94vw,60rem)}

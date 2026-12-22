@@ -120,7 +120,7 @@ test("Play preferences starts with a list of its groups, and each one jumps to i
   await page.goto(url);
   const root=await prefs(page), list=root.getByRole("navigation",{name:"Groups of settings"});
   const names=await list.getByRole("button").allTextContents(), legends=await root.locator("fieldset>legend").allTextContents();
-  expect(names).toEqual(legends.slice(0,names.length));
+  expect(names).toEqual(legends);
   expect(names).toEqual(expect.arrayContaining(["Reading and touch","Stories","Sounds","Supporters","About PracticeWorld"]));
   await list.getByRole("button",{name:"Sounds",exact:true}).click();
   const sounds=root.locator("legend",{hasText:/^Sounds$/});

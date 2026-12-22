@@ -86,7 +86,7 @@ function renderCafePlay() {
   const welcome = el("div", undefined, "cafe-play-welcome has-stage");
   welcome.append(
     gameStage("cafe", ["Morgan", "Player"]),
-    el("p", "Morgan: Make any snack you like! Tap ingredients to stack them on your plate. You can try different combinations.")
+    el("p", "Morgan: Make any snack you like. Tap a food to stack it on your plate.")
   );
   const scene = el("div", undefined, "cafe-counter"),
     plate = el("div", undefined, "cafe-plate");
@@ -159,9 +159,9 @@ function renderCafePlay() {
   });
   p.append(collection);
   p.append(
-    ...manualScanControls(p),
     button("Take a break", () => act("pause")),
     button("Leave café", leave),
+    ...manualScanControls(p),
     guidance("Free play. No score or recipe to get right.")
   );
 }

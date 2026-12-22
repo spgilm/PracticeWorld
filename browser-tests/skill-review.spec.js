@@ -24,11 +24,12 @@ test("activity partner AAC can be manually scanned without sending a message",as
  await page.getByRole("button",{name:"Do laundry",exact:true}).click();
  await page.getByRole("button",{name:"Talk with Jordan"}).click();
  await page.getByRole("button",{name:"Build an activity AAC sentence"}).click();
- await page.getByRole("button",{name:"Next board control"}).click();
+ await page.getByText("Use two buttons",{exact:true}).click();
+ await page.getByRole("button",{name:"Next choice"}).click();
  const target=page.locator(".skill-helper .scan-target");
  await expect(target).toHaveCount(1);
  const word=await target.textContent();
- await page.getByRole("button",{name:"Activate selected control"}).click();
+ await page.getByRole("button",{name:"Pick this choice"}).click();
  await expect(page.locator(".skill-helper .message")).not.toHaveText("Your message is empty.");
  expect(word.trim().length).toBeGreaterThan(0);
 });

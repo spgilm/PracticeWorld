@@ -219,9 +219,9 @@ function renderMarketPlay() {
     p.append(playSpread(stage, choices));
   }
   p.append(
-    ...manualScanControls(p),
     button("Take a break", () => act("pause")),
     button("Leave activity", leave),
+    ...manualScanControls(p),
     guidance("Fictional free play. No real purchases or required tasks.")
   );
 }

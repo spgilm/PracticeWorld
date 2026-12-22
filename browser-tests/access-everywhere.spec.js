@@ -122,10 +122,11 @@ test("messages are also said inside an open dialog, where screen readers can hea
 test("the board highlight for switch users survives each action",async({page})=>{
   await page.goto(url);
   await page.evaluate(()=>openRecreation("music"));
-  await page.getByRole("button",{name:"Next board control",exact:true}).click();
-  await page.getByRole("button",{name:"Next board control",exact:true}).click();
+  await page.getByText("Use two buttons",{exact:true}).click();
+  await page.getByRole("button",{name:"Next choice",exact:true}).click();
+  await page.getByRole("button",{name:"Next choice",exact:true}).click();
   for(const melody of ["D","D · D"]){
-    await page.getByRole("button",{name:"Activate selected control",exact:true}).click();
+    await page.getByRole("button",{name:"Pick this choice",exact:true}).click();
     await expect(page.locator(".recreation-scene").getByText("Your melody: "+melody,{exact:true})).toBeVisible();
     await expect(page.locator(".scan-target")).toHaveText(/Add note D/);
   }

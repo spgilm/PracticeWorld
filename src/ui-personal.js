@@ -321,13 +321,13 @@ function renderPersonal() {
     p.append(comm);
   }
   p.append(
-    ...manualScanControls(p),
     button("Take a break", () => {
       personalPaused = true;
       render();
       focusTitle();
     }),
     button("Return to town", back),
+    ...manualScanControls(p),
     guidance("Play at your own pace. No score, timer or real money.")
   );
 }

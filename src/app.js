@@ -75,16 +75,19 @@ let grocery = null,
   customWords = [];
 const K = globalThis.workplaceKit;
 let W = K.world("grocery");
+let stepControlsOpen = false;
 /**
- * Build voluntary two-switch scanning controls for a single rendered board.
+ * Build voluntary two-switch scanning controls for a single rendered board. They stay folded until someone opens them.
  * The root owns selection via its CSS marker; no persistent scan index is needed.
  * @param {HTMLElement} root - Current board container.
  * @param {boolean} announceMissing - Preserve each screen's empty-activation policy.
- * @returns {HTMLButtonElement[]} Native navigation and activation buttons.
+ * @returns {HTMLElement[]} One folded section with a button to move and a button to pick.
  */
 function manualScanControls(root, announceMissing = true) {
-  return [
-    button("Next board control", () => {
+  const box = el("details", undefined, "step-controls"),
+    row = el("div", undefined, "actions");
+  row.append(
+    button("Next choice", () => {
       const controls = [...root.querySelectorAll("[data-scan]")].filter(b => !b.disabled);
       const previous = root.querySelector(".scan-target");
       previous?.classList.remove("scan-target");
@@ -94,12 +97,23 @@ function manualScanControls(root, announceMissing = true) {
         announce("Selected: " + (next.getAttribute("aria-label") || next.textContent));
       }
     }),
-    button("Activate selected control", () => {
+    button("Pick this choice", () => {
       const target = root.querySelector(".scan-target");
       if (target && !target.disabled) target.click();
-      else if (announceMissing) announce("Choose the next board control first.");
+      else if (announceMissing) announce("Press Next choice first.");
     })
-  ];
+  );
+  box.append(
+    el("summary", "Use two buttons"),
+    el("p", "One button moves to the next choice. The other picks it. Nothing moves on its own."),
+    row
+  );
+  // Someone who opened it keeps it open, on this screen and the next.
+  box.open = stepControlsOpen;
+  box.addEventListener("toggle", () => {
+    stepControlsOpen = box.open;
+  });
+  return [box];
 }
 
 /**

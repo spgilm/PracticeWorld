@@ -53,7 +53,7 @@ It led to one change: "First / Then" was read as "First slash Then", so the butt
 
 These runs show that the words are there and in order. They don't show whether the app is comfortable to use with a screen reader. That needs someone who uses one every day.
 
-VoiceOver on a Mac, with Safari's engine, had its first full run the same day. It heard the key words on four paths. On Home it read everything in order, but the script stopped just before the page tabs, so that path was made longer. VoiceOver also says what kind of thing each control is and how it stands: "Schedule selected toggle button", "Play preferences collapsed button", "end of Practice modes navigation".
+VoiceOver on a Mac, with Safari's engine, had its first full run the same day. It now hears the key words on all five paths (run 51091464169). VoiceOver also says what kind of thing each control is and how it stands: "Schedule selected toggle button", "Play preferences collapsed button", "end of Practice modes navigation".
 
 ## Results by guideline
 

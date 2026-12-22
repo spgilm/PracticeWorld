@@ -35,6 +35,20 @@ test("closing a window during the visit keeps the visit going, and it can end ea
   await expect(page.locator("dialog[open]")).toHaveCount(0);
 });
 
+test("on a laptop the visit is a low bar, and it waits for the academy in another language",async({page})=>{
+  await page.setViewportSize({width:1280,height:800});
+  await page.addInitScript(()=>localStorage.setItem("practiceworld.staff-language","ht"));
+  await page.goto(url+"#go=visit");
+  const card=page.getByRole("region",{name:"Guided visit"});
+  for(let stop=1;stop<=7;stop++){
+    await expect(card).toContainText("Stop "+stop+" of 7");
+    expect((await card.boundingBox()).height,"stop "+stop).toBeLessThan(215);
+    // The card sits in the open window, where it can be used.
+    if(stop===5) await expect(page.locator("dialog.staff-academy .visit-card")).toBeVisible();
+    if(stop<7) await card.getByRole("button",{name:"Next"}).click();
+  }
+});
+
 test("a window opens from its tile, and stays still with reduced motion",async({page})=>{
   await page.emulateMedia({reducedMotion:"no-preference"});
   await page.goto(url);
