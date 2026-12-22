@@ -4,7 +4,7 @@ const assert=require("node:assert/strict");
 const fs=require("node:fs"), path=require("node:path");
 const art=require("../src/places-outdoors.js");
 const read=f=>fs.readFileSync(path.join(__dirname,"..",f),"utf8");
-const props=require("../src/character-props.js");
+const props=require("../src/character-props.js"),hobby=require("../src/hobby-art.js");
 const seasons=["winter","spring","summer","fall","none"];
 
 test("every outdoor scene draws for every hour and season, with no ids, blanks or broken numbers",()=>{
@@ -41,7 +41,7 @@ test("every picture tile uses a scene and people that exist",()=>{
   const rows=[...block.matchAll(/\[("[^\]]+")\]/g)].map(m=>JSON.parse("["+m[1]+"]"));
   assert.ok(rows.length>40);
   for(const [setting,...people] of rows){
-    assert.ok(art.kinds.includes(setting)||setting==="home"||inside.includes('case "'+setting+'"'),setting);
+    assert.ok(art.kinds.includes(setting)||hobby.kinds.includes(setting)||setting==="home"||inside.includes('case "'+setting+'"'),setting);
     for(const person of people.filter(p=>!p.startsWith("pet:"))){
       const [name,doing]=person.split("/");
       assert.match(cast,new RegExp("^\\s+"+name+": ?\\[","m"),name);

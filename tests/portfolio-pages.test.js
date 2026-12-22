@@ -56,7 +56,7 @@ test("About and case study pages link only to things that exist, and stay small"
       if(/^https:\/\//.test(ref)) continue;
       const [file,hash]=ref.split("#");
       const local=file===""||file==="./"?"index.html":file;
-      if(local.startsWith("screenshots/")){ assert.match(shots,new RegExp('\\["'+path.basename(local,".jpg")+'"'),page+" → "+ref); continue; }
+      if(local.startsWith("screenshots/")){ assert.match(shots,new RegExp('"'+path.basename(local,".jpg")+'(\\.jpg)?"'),page+" → "+ref); continue; }
       assert.ok(fs.existsSync(path.join(root,local)),page+" → "+ref);
       if(hash&&hash.startsWith("go=")&&local==="index.html") assert.ok(deepLink.parse("#"+hash,known),page+" → #"+hash);
     }

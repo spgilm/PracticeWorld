@@ -26,7 +26,7 @@ const list=page=>page.evaluate(([extra,inside])=>[
   // These are classic scripts, so their functions are on window.
   ...extra.filter(name=>typeof window[name]==="function"||name==="openMyDay").map(name=>"fn:"+name),
   ...inside.map(([name,id])=>"in:"+name+":"+id),
-  "talk","prefs","academy"
+  "town:street","talk","prefs","academy"
 ],[EXTRA,INSIDE]);
 /** Opens one screen from a clean start. Returns false when it can't open on its own. */
 async function open(page,route){
@@ -38,6 +38,10 @@ async function open(page,route){
       else if(kind==="tile") await playCorner.tiles.find(t=>t.id===id).open();
       else if(kind==="fn") await (id==="openMyDay"?dayWorkspace.openMyDay:window[id])();
       else if(kind==="in") await window[id](thing||undefined);
+      else if(kind==="town"){
+        const press=name=>[...document.querySelectorAll("button")].find(b=>b.textContent.trim()===name).click();
+        document.getElementById("home").click(); press("Explore the town"); press("Go to Town square");
+      }
       else if(kind==="talk") document.getElementById("shared-aac-toggle").click();
       else if(kind==="prefs") document.querySelector("[aria-controls=play-preferences]").click();
       else if(kind==="academy") await openStaffAcademy();

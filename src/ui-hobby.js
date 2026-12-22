@@ -34,7 +34,8 @@ const hobbyStage=(()=>{
   function reflect(svg){
     const {mirror}=hobbyArt.draw("wardrobe"), me=characterIllustration("Player"), glass=document.createElementNS(ns,"svg");
     for(const [k,v] of Object.entries({x:mirror.x,y:mirror.y,width:mirror.w,height:mirror.h,viewBox:"20 -10 200 685"})) glass.setAttribute(k,v);
-    glass.innerHTML='<g transform="translate(240 0) scale(-1 1)">'+me.innerHTML+"</g>";
+    if(me.dataset.accessory) glass.dataset.accessory=me.dataset.accessory;
+    glass.innerHTML='<g transform="translate(240 0) scale(-1 1)">'+me.innerHTML+"</g>"; glass.querySelectorAll(".avatar-mouth-open").forEach(node=>node.remove());
     svg.querySelector(".scene-people").before(glass);
     const shine=document.createElementNS(ns,"g"); shine.innerHTML=hobbyArt.mirrorShine(mirror); glass.after(shine);
   }

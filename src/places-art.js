@@ -285,7 +285,7 @@ const placeArt=(()=>{
    svg.innerHTML=(outdoor?outdoorArt.draw(kind,sky.phase,sky.season,growth(grown)):inside(kind,sky.phase,sky.season))+finish(outdoor);
    cache.set(key,svg);
   }
-  const copy=cache.get(key).cloneNode(true);copy.classList.add(cls);return copy;
+  const copy=cache.get(key).cloneNode(true);copy.classList.add(...cls.split(" "));return copy;
  }
  return {draw};
 })();
