@@ -104,6 +104,7 @@ function refreshSharedAAC(startPage, place = "cafe") {
   const body = el("div", undefined, "talk-page");
   const draw = () => {
     bar.textContent = sharedDraft.length ? kit.sentence(sharedDraft) : "Tap words to build a message.";
+    bar.classList.toggle("is-empty", !sharedDraft.length);
   };
   const say = text => {
     if (text) practiceAudio.readText(text);

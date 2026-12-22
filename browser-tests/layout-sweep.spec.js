@@ -53,10 +53,18 @@ test("talk board tiles hold their words, centered and all one size, at "+size.wi
   for(const id of ["core","quick","feelings","senses","phrases","places","mine"]){
     await page.evaluate(id=>{ document.getElementById("shared-aac").close(); openTalkBoard(id); },id);
     expect(await page.evaluate(spills),id).toEqual([]);
+    expect(await page.evaluate(splitWords),id).toEqual([]);
     const tiles=await page.locator(".talk-cell").evaluateAll(all=>all.map(b=>{ const r=b.getBoundingClientRect(), t=document.createRange(); t.selectNodeContents(b.lastElementChild); const w=t.getBoundingClientRect(); return {size:Math.round(r.width)+"x"+Math.round(r.height),off:Math.abs((w.left+w.right)/2-(r.left+r.right)/2),align:getComputedStyle(b).textAlign}; }));
     expect(tiles.filter(t=>t.off>2||t.align!=="center"),id).toEqual([]);
     if(id==="phrases"||id==="places") expect(new Set(tiles.map(t=>t.size)).size,id).toBe(1);
   }
+});
+
+test("a phone shows at least three rows of words when the talk board opens",async({page})=>{
+  await page.goto(url);
+  await page.evaluate(()=>openTalkBoard("core"));
+  const rows=await page.locator(".talk-cell").evaluateAll(all=>new Set(all.map(b=>b.getBoundingClientRect()).filter(r=>r.bottom<=innerHeight-12).map(r=>Math.round(r.top))).size);
+  expect(rows).toBeGreaterThanOrEqual(3);
 });
 
 test("Home and the footer have no spilling buttons on a phone",async({page})=>{

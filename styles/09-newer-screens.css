@@ -71,10 +71,23 @@ main:has(.world-home) nav[aria-label="Practice modes"] :is(#home,#pause){display
 .talk-board .talk-cell{text-align:center}
 .talk-cell>span{max-width:100%}
 .talk-grid.is-phrases{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr}
-.talk-board .is-phrases .talk-cell{padding:.5rem;font-size:1rem;line-height:1.3}
+.talk-board .is-phrases .talk-cell{padding:.5rem .3rem;font-size:1rem;line-height:1.3}
+@media(max-width:350px){
+ .talk-grid.is-phrases{grid-template-columns:minmax(0,1fr)}
+ .talk-board .is-phrases .talk-cell{flex-direction:row;gap:.6rem;min-height:3.5rem}
+}
 @media(min-width:601px){
  .talk-grid.is-phrases{grid-template-columns:repeat(4,minmax(0,1fr))}
  .talk-grid.is-phrases:has(>:nth-child(6):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+/* On a phone the top of the board is shorter, so more words show without scrolling. */
+@media(min-width:351px) and (max-width:600px){
+ body:not(.large,.letters-wider,.big-buttons) .talk-message{margin:.6rem 0}
+ body:not(.large,.letters-wider,.big-buttons) .talk-message.is-empty{font-size:1.02rem;font-weight:650}
+ body:not(.large,.letters-wider,.big-buttons) .talk-actions{gap:6px;margin:8px 0 10px}
+ body:not(.large,.letters-wider,.big-buttons) .talk-board .talk-actions button{flex:1 1 calc(33.333% - 4px);min-width:0;padding:6px;font-size:.98rem;line-height:1.2}
+ body:not(.large,.letters-wider,.big-buttons) .talk-board .page-choices{justify-content:center;gap:6px;padding:6px;margin-bottom:8px}
+ body:not(.large,.letters-wider,.big-buttons) .talk-board .page-choices button{flex:0 1 calc(33.333% - 4px);padding:4px 3px;font-size:.95rem;line-height:1.2}
 }
 body:is(.large,.letters-wider) .talk-grid.is-phrases{grid-template-columns:repeat(auto-fill,minmax(min(100%,11rem),1fr))}
 .shared-aac .talk-actions button,.shared-aac .talk-add button{margin:0;text-align:center;justify-content:center}
