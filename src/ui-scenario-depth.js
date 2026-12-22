@@ -61,7 +61,10 @@ function openScenarioFollowup(id, trigger, previous = "", staff = false) {
     if (view.end) nav.append(button(t("Try it again"), () => show([E.begin(graph)])));
     nav.append(button(t("Return to original practice"), () => dialog.close()));
     page.append(nav);
-    page.append(button(t("Use the talk board"), () => openTalkBoard()), button(t("Quiet space"), openQuietSpace));
+    page.append(
+      button(t("Use the talk board"), () => openTalkBoard()),
+      button(t("Quiet space"), openQuietSpace)
+    );
     heading.focus();
     dialog.scrollTop = 0;
   }
