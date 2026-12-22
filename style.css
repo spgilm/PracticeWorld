@@ -2997,3 +2997,32 @@ body.reduce-motion #screen .picture-scene{transition:none}
  #screen .vs-now-main .vs-now-text strong{font-size:clamp(2.1rem,3.2vw,2.9rem)}
  #screen .vs-now-main .vs-hint{font-size:1.15rem}
 }
+/* ---- Hobby scenes: the lake, golf, music, art, pets and bowling (hobby-art.js) ---- */
+#screen .hobby-scene{flex:1 0 100%;width:100%;max-width:100%;height:auto;max-height:min(52dvh,420px);aspect-ratio:2/1;margin:0;border-radius:14px}
+#screen :is(.recreation-scene,.personal-scene):has(>.hobby-scene){padding:8px 8px 14px}
+#screen .golf-track{display:none}
+body:is(.simple-play,.high-contrast-play,.text-first) #screen .golf-track{display:grid}
+body:is(.high-contrast-play,.text-first) #screen .hobby-scene{display:none}
+#screen .pet-play-scene>.hobby-scene{margin:0 0 10px}
+#screen .pet-display{padding:10px 16px;font-size:1.05em}
+#screen .photo-print{width:min(100%,360px);padding:10px 10px 12px;background:#fff;color:var(--ink);border:1px solid #d6dfe6;border-radius:6px;box-shadow:var(--lift);font-weight:650}
+#screen .photo-print .hobby-scene{border-radius:3px}
+#screen .photo-print p{margin:.4rem 0 0}
+#screen .paint-tile{font-size:.95rem;font-weight:650}
+#screen .gallery-frame{border:7px solid #6d4b34;box-shadow:inset 0 0 0 4px #fff,var(--lift)}
+#screen .explore-place-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:14px}
+@media(max-width:700px){#screen .explore-place-grid:has(.picture-tile){grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+body.wide-controls #screen .explore-place-grid{grid-template-columns:minmax(0,1fr)}
+@media(max-width:600px){body.large #screen .explore-place-grid{grid-template-columns:minmax(0,1fr)}}
+@keyframes pw-roll{from{transform:translateX(var(--roll,0px))}to{transform:none}}
+.anim-roll{animation:pw-roll .9s cubic-bezier(.2,.7,.3,1) both}
+@keyframes pw-ripple{from{transform:scale(.55);opacity:1}to{transform:scale(1.5);opacity:0}}
+.anim-ripple{transform-origin:470px 308px;animation:pw-ripple 2.8s ease-out infinite}
+@keyframes pw-spin{to{transform:rotate(360deg)}}
+.anim-spin{animation:pw-spin 26s linear infinite}
+@keyframes pw-hop{0%,100%{transform:none}50%{transform:translateY(-16px)}}
+.anim-hop{animation:pw-hop .7s ease-in-out 2}
+.picture-scene :is(.anim-roll,.anim-ripple,.anim-spin,.anim-hop){animation:none!important}
+body:is(.no-play-motion,.reduce-motion) :is(.anim-roll,.anim-ripple,.anim-spin,.anim-hop){animation:none!important}
+@media(prefers-reduced-motion:reduce){:is(.anim-roll,.anim-ripple,.anim-spin,.anim-hop){animation:none!important}}
+.lane-ball{transform-box:fill-box;transform-origin:center}

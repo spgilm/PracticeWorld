@@ -173,7 +173,7 @@ function characterIllustration(name, pose = "listening", outfit, draft, doing) {
     ${accessory==="necklace"?'<path d="M98 122Q120 150 142 122" stroke="#e8b84a" stroke-width="3" fill="none"/><circle cx="120" cy="140" r="5" fill="#5fb3a6"/>':""}
     ${accessory==="badge"?'<rect x="146" y="170" width="30" height="38" rx="4" fill="#f4efe2" stroke="#33465e" stroke-width="3"/><rect x="152" y="178" width="18" height="6" fill="#4f86c6"/><rect x="152" y="190" width="18" height="3" fill="#33465e"/>':""}
     ${accessory==="scarf"?'<path fill="#bb5735" d="M81 107Q120 135 159 107L169 140L135 163L154 251L117 260L107 163L71 142Z"/><path d="M82 131L112 150L161 124M117 242L151 234" stroke="#ffd6a2" stroke-width="6" fill="none"/>':""}
-    ${busy?(both?characterProps.held(busy,true)+busyArms:busyArms+characterProps.held(busy,busyRight)):""}`;
+    ${busy?(both?characterProps.held(busy,true,seated)+busyArms:busyArms+characterProps.held(busy,busyRight,seated)):""}`;
   const jaw={
     oval:"Q158 116 131 130Q120 135 109 130Q82 116 78 86",
     angled:"L155 112L133 130H107L85 112L78 86",
@@ -301,13 +301,15 @@ function setExpression(svg, feeling) {
   return svg;
 }
 
-function sceneWithPeople(setting, cls, people = [], when) {
+function sceneWithPeople(setting, cls, people = [], when, state) {
   // `when` fixes the hour and season, {phase, season}. Without it, the scene follows the clock.
-  const svg = placeArt.draw(setting, cls, when);
+  // `state` is for hobby scenes, such as where the golf ball is (hobby-art.js).
+  const svg = placeArt.draw(setting, cls, when, state);
   // People stand on the floor, so a cropped scene keeps the floor (feet, wheels) and trims the ceiling.
   if (people.length) svg.setAttribute("preserveAspectRatio", "xMidYMax slice");
-  const spots = [[262, 120], [372, 126], [482, 122]];
-  people.slice(0, 3).forEach((person, i) => {
+  const spots = hobbyArt.spots(svg.dataset.setting, people.length, state) || [[262, 120], [372, 126], [482, 122]];
+  const floor = svg.querySelector(".scene-people") || svg;
+  people.slice(0, spots.length).forEach((person, i) => {
     // A person is a cast name, or {name, feeling, doing} for a face and something to do with their hands.
     const name = typeof person === "string" ? person : person.name;
     // The first person holds something that fits the place, unless the scene is about how someone feels.
@@ -315,7 +317,7 @@ function sceneWithPeople(setting, cls, people = [], when) {
     const figure = characterIllustration(name, "listening", undefined, undefined, typeof person === "object" ? person.doing : suits);
     if (typeof person === "object" && person.feeling) setExpression(figure, person.feeling);
     const group = document.createElementNS("http://www.w3.org/2000/svg", "g");
-    group.setAttribute("transform", "translate(" + spots[i][0] + " " + spots[i][1] + ") scale(.34)");
+    group.setAttribute("transform", "translate(" + spots[i][0] + " " + spots[i][1] + ") scale(" + (spots[i][2] || .34) + ")");
     group.setAttribute("class", "scene-person");
     group.dataset.character = figure.dataset.character;
     group.dataset.age = figure.dataset.age;
@@ -324,7 +326,15 @@ function sceneWithPeople(setting, cls, people = [], when) {
     if (figure.dataset.doing) group.dataset.doing = figure.dataset.doing;
     group.innerHTML = figure.innerHTML;
     group.querySelectorAll(".avatar-mouth-open").forEach(node => node.remove());
-    svg.append(group);
+    // Neighbors wear a scarf outdoors in winter. The player's own look never changes by itself.
+    if (svg.dataset.season === "winter" && figure.dataset.character !== "Player") {
+      const scarf = document.createElementNS("http://www.w3.org/2000/svg", "g"), colors = ["#c9503f", "#e0a434", "#4f8fd0", "#6a62a6", "#3f8f76"];
+      scarf.setAttribute("class", "scene-scarf");
+      scarf.setAttribute("transform", "translate(0 " + (/chair/.test(figure.dataset.mobility) ? 182 : 0) + ")");
+      scarf.innerHTML = '<path fill="' + colors[(name.charCodeAt(0) + name.length) % colors.length] + '" d="M80 110Q120 140 160 110L168 136Q146 156 116 157L108 216L82 211L88 153Q78 148 72 138Z"/><path d="M84 128Q120 152 158 126M83 201L109 206" fill="none" stroke="#fff6df" stroke-width="5" stroke-linecap="round" opacity=".8"/>';
+      group.append(scarf);
+    }
+    floor.append(group);
   });
   // Pets 2.0: a pet that comes along on outings stands at the edge of outdoor scenes.
   const pet=globalThis.petCare?.load?.();
@@ -343,11 +353,11 @@ function sceneWithPeople(setting, cls, people = [], when) {
  * @param {string[]} people Cast names; "Player" draws the person's own avatar.
  * @returns {HTMLElement} div.game-stage holding the scene.
  */
-function gameStage(setting, people) {
+function gameStage(setting, people, state) {
   const stage = document.createElement("div");
   stage.className = "game-stage";
   stage.setAttribute("aria-hidden", "true");
-  stage.append(sceneWithPeople(setting, "game-scene", people));
+  stage.append(sceneWithPeople(setting, "game-scene", people, undefined, state));
   return stage;
 }
 

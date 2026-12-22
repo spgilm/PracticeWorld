@@ -36,8 +36,8 @@ function renderDowntown(){
 }
 function renderCenter(){
  const p=panel("Recreation center");if(centerPaused){p.append(el("p","Take as much time as you need."),button("Resume center",()=>{centerPaused=false;render();focusTitle();}),button("Return to town map",()=>{centerPaused=false;mode="explore";render();focusTitle();}));return;}
- p.append(recreationArt("gallery"),el("p","Choose a hobby. You can leave at any time."));const board=el("div",undefined,"grid visual-launcher");
- for(const [id,title,kind,art] of [["bowling","Bowling lounge","personal","golf"],["golf","Miniature golf","rec","golf"],["studio","Creative studio","personal","gallery"],["music","Music studio","rec","music"],["gallery","Artwork gallery","rec","gallery"]]){const b=button(title,()=>{centerReturn=true;if(kind==="personal")openPersonal(id);else openRecreation(id);},"primary visual-mode");b.prepend(recreationArt(art));b.dataset.scan="true";board.append(b);}
+ p.append(gameStage("centerhall",["Dana","Player"]),el("p","Choose a hobby. You can leave at any time."));const board=el("div",undefined,"grid visual-launcher picture-row");
+ for(const [id,title,kind] of [["bowling","Bowling lounge","personal"],["golf","Miniature golf","rec"],["studio","Creative studio","personal"],["music","Music studio","rec"],["gallery","Artwork gallery","rec"]]){const b=button(title,()=>{centerReturn=true;if(kind==="personal")openPersonal(id);else openRecreation(id);},"primary visual-mode");pictureTiles.dress(b,id==="bowling"?"lane":id);b.dataset.scan="true";board.append(b);}
  p.append(board,...manualScanControls(board),button("Take a break",()=>{centerPaused=true;render();focusTitle();}),button("Return to downtown",()=>{mode="downtown";render();focusTitle();}),button("Return to town map",()=>{mode="explore";render();focusTitle();}));
 }
 

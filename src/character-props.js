@@ -24,11 +24,18 @@ const characterProps=(()=>{
     basket:p("M-36 -14H36L28 26H-28Z","#d9b27c")+l("M-30 0H30M-28 12H28M-14 -14L-11 26M14 -14L11 26","#b98d54",3)+p("M-28 -14Q-20 -34 -6 -22Q6 -40 28 -14Z","#6aa7c4")+p("M-4 -14Q8 -30 24 -14Z","#ffffff"),
     bottle:r(-9,-40,18,48,"#8fd0e0",6)+r(-5,-50,10,12,ink,3)+r(-9,-22,18,12,"#ffffff"),
     money:r(-32,-24,58,30,"#6fae78",3)+r(-26,-30,58,30,"#8cc394",3)+o(3,-15,8,"#5f9b69"),
-    tray:r(-46,-8,92,8,"#5d7196",4)+p("M-34 -26H-10L-13 -8H-31Z","#ffffff")+p("M4 -8Q6 -28 22 -28T40 -8Z","#e8b05c")+r(2,-13,40,5,"#5c9a5a",2)
+    tray:r(-46,-8,92,8,"#5d7196",4)+p("M-34 -26H-10L-13 -8H-31Z","#ffffff")+p("M4 -8Q6 -28 22 -28T40 -8Z","#e8b05c")+r(2,-13,40,5,"#5c9a5a",2),
+    rod:l("M-26 22L14 -16","#4a2d20",11)+l("M14 -16L230 -190","#c89a5a",5)+o(6,-2,10,"#5d6f80")+o(6,-2,4,"#c9d6dc"),
+    putter:l("M-4 -22L0 20",ink,9)+l("M0 20L88 398","#c9d6dc",6)+p("M72 388H122V410H78Z","#5d6f80"),
+    camera:r(-40,-34,80,54,"#2b3446",9)+r(-14,-44,28,14,"#2b3446",4)+o(0,-7,20,"#8d9aa8")+o(0,-7,13,"#1c2433")+o(-4,-11,4,"#8fd0e0")+r(22,-28,11,8,"#ffd65a",2),
+    brush:l("M-10 24L12 -30","#b77954",8)+l("M12 -30L16 -40","#8d9aa8",9)+p("M9 -40L24 -36Q30 -56 24 -66Q10 -58 9 -40Z","#305f91"),
+    petbrush:l("M-22 6L-4 0","#5d6f80",9)+r(-8,-12,36,15,"#6a62a6",6)+l("M-3 4V12M4 4V12M11 4V12M18 4V12M24 4V12","#dfe6ee",3),
+    guitar:'<g transform="scale(1.35)">'+l("M20 -14L128 -72","#6d4232",13)+p("M120 -80L146 -94L152 -80L128 -62Z","#4a2d20")+p("M-66 4Q-74 -38 -34 -38Q-20 -36 -8 -38Q22 -48 28 -16Q30 8 12 16Q2 22 -6 32Q-24 52 -46 40Q-64 28 -66 4Z","#d9793c")+o(-8,-8,12,"#4a2d20")+l("M-44 8L122 -76","#f4e6c8",2)+"</g>",
+    mic:l("M-6 26L4 -26","#33465c",9)+o(6,-38,14,"#8d9aa8")+o(2,-42,4,"#dfe6ee")
   };
   /** Which place suggests which thing. Places that are not listed leave hands free. */
-  const suits=Object.freeze({cafe:"cup",library:"book",classroom:"book",office:"clipboard",warehouse:"box",store:"bag",checkout:"bag",kitchen:"bowl",garden:"can",bowling:"ball",gameroom:"controller",laundromat:"basket",gym:"bottle",bank:"money",restaurant:"tray",mailroom:"box"});
-  const twoHands=new Set(["box","basket","controller","book","tray"]);
+  const suits=Object.freeze({cafe:"cup",library:"book",classroom:"book",office:"clipboard",warehouse:"box",store:"bag",checkout:"bag",kitchen:"bowl",garden:"can",bowling:"ball",gameroom:"controller",laundromat:"basket",gym:"bottle",bank:"money",restaurant:"tray",mailroom:"box",lake:"rod",golf:"putter",studio:"brush",alley:"ball"});
+  const twoHands=new Set(["box","basket","controller","book","tray","putter","camera","guitar"]);
   /**
    * One arm, bent across the front or raised to wave. Drawn for the left side; the caller mirrors it.
    * @param {string} doing "wave" or a thing in `things`.
@@ -44,11 +51,11 @@ const characterProps=(()=>{
       p("M84 230Q100 220 111 229Q120 240 111 251Q99 262 87 255Z",skin)+
       `<path d="M6 250Q4 278 30 276L92 257L88 249L34 264Q14 266 14 246Z" fill="${shade}" opacity=".17"/>`;
   }
-  /** The thing itself, where the hands meet it. `right` is the side of the holding arm. */
-  function held(doing,right){
+  /** The thing itself, where the hands meet it. `right` is the side of the holding arm. A seated golfer gets a shorter club. */
+  function held(doing,right,seated=false){
     if(!Object.hasOwn(things,doing)) return "";
     const both=twoHands.has(doing), x=both?120:right?140:100;
-    return `<g class="scene-prop" data-prop="${doing}" transform="translate(${x} ${both?226:228})">${things[doing]}</g>`;
+    return `<g class="scene-prop" data-prop="${doing}" transform="translate(${x} ${both?226:228})">${seated&&doing==="putter"?things.putter.replaceAll("398","216").replace("M72 388H122V410H78Z","M72 206H122V228H78Z"):things[doing]}</g>`;
   }
   const isWave=doing=>doing==="wave", known=doing=>isWave(doing)||Object.hasOwn(things,doing);
   return {things,suits,twoHands,arm,held,known};

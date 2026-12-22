@@ -5,7 +5,7 @@ const placeArt=(()=>{
   town:"street",community:"street",outdoor:"park",picnic:"park",concert:"street",travel:"bus",transit:"bus",
   apartment:"home",residence:"home",daily:"home",living:"home",quiet:"home",entry:"home",
   "cafe-interior":"cafe",sandwich:"kitchen",fruit:"kitchen",till:"checkout",register:"checkout",market:"store",laundry:"laundromat",custodial:"hallway",janitor:"hallway",mail:"mailroom",lawn:"yard",landscaping:"yard",
-  shopping:"store",stock:"warehouse",work:"warehouse",school:"classroom",gallery:"library",
+  shopping:"store",stock:"warehouse",work:"warehouse",school:"classroom",
   arcade:"gameroom",atm:"bank",teller:"bank",doctor:"clinic",health:"clinic",appointment:"clinic"
  };
  const repeat=(n,draw)=>Array.from({length:n},(_,i)=>draw(i)).join("");
@@ -261,10 +261,19 @@ const placeArt=(()=>{
   return g?'<g class="scene-growth">'+g+'</g>':"";
  }
  const cache=new Map();
- function draw(setting,cls="avatar-backdrop",when){
+ /** `state` is what a hobby scene should show; see hobby-art.js. */
+ function draw(setting,cls="avatar-backdrop",when,state){
   const kind=Object.hasOwn(aliases,setting)?aliases[setting]:setting;
   const outdoor=outdoorArt.kinds.includes(kind);
   const sky=when||globalThis.practiceSky?.now()||{phase:"day",season:"none"};
+  if(hobbyArt.kinds.includes(kind)){
+   const svg=document.createElementNS("http://www.w3.org/2000/svg","svg"), {back,front}=hobbyArt.draw(kind,state,sky);
+   svg.setAttribute("viewBox","0 0 720 360");svg.setAttribute("preserveAspectRatio","xMidYMid slice");
+   svg.setAttribute("aria-hidden","true");svg.dataset.setting=kind;svg.classList.add(...cls.split(" "));
+   if(["lake","golf","square"].includes(kind)){svg.dataset.phase=sky.phase;svg.dataset.season=sky.season;}
+   svg.innerHTML=back+'<g class="scene-people"></g>'+front;
+   return svg;
+  }
   const grown=kind==="street"?(globalThis.townGrowth?.current()||[]).map(f=>f.id):[];
   const key=[kind,sky.phase,sky.season,...grown].join("|");
   if(!cache.has(key)){

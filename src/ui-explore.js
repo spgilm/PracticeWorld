@@ -29,7 +29,11 @@ function renderExplore(){
   if(activity){const b=button(activity.title,()=>openLeisure(activity.id),"primary visual-mode");const art=placeArt.draw(here.id,"mode-art");art.setAttribute("aria-hidden","true");b.prepend(art);places.append(b);}
   if(here.id==="home")places.append(worldTile("Open my kitchen cupboard",()=>openMarketPlay("pantry"),"home","mint"));
   if(here.id==="store")places.append(worldTile("Go grocery shopping",()=>openMarketPlay("shop"),"town","sky"));
-  if(here.id==="street"){places.append(worldTile("Picnic in the park",()=>openMarketPlay("picnic"),"cafe","sun"),worldTile("Play with a pet",()=>openMarketPlay("pet"),"home","lilac"),button("Walkable downtown",()=>openDowntown(),"primary"),button("Recreation center",()=>openCenter(),"primary"),button("Community garden",()=>openPersonal("garden"),"primary"),button("Bowling lounge",()=>openPersonal("bowling"),"primary"),button("Creative studio",()=>openPersonal("studio"),"primary"),button("Pet lounge",()=>openPersonal("pets"),"primary"),button("Community events",()=>openPersonal("festival"),"primary"));for(const id of ["golf","fishing","music","photo","gallery"]){const b=button(recreationTitles[id],()=>openRecreation(id),"primary visual-mode");b.prepend(recreationArt(id));places.append(b);}}
+  if(here.id==="street"){
+   const market=id=>()=>openMarketPlay(id),venue=id=>()=>openPersonal(id),hobby=id=>()=>openRecreation(id);
+   for(const [title,scene,open] of [["Picnic in the park","picnic",market("picnic")],["Play with a pet","pet",market("pet")],["Walkable downtown","town",()=>openDowntown()],["Recreation center","center",()=>openCenter()],["Community garden","garden",venue("garden")],["Bowling lounge","lane",venue("bowling")],["Creative studio","studio",venue("studio")],["Pet lounge","pets",venue("pets")],["Community events","festival",venue("festival")],...["golf","fishing","music","photo","gallery"].map(id=>[recreationTitles[id],id,hobby(id)])])
+    places.append(pictureTiles.dress(button(title,open,"primary visual-mode"),scene));
+  }
   if(here.id==="bus")places.append(button("Town bus",()=>openRecreation("transit"),"primary"));
   if(places.childElementCount)doing.append(places);
   if(doing.childElementCount>1)p.append(doing);

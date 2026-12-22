@@ -17,7 +17,7 @@ function openPersonal(id){personalRoom=id;personalPaused=false;personalDraft=[];
 function renderPersonal(){
  const titles={apartment:"My apartment",garden:"Community garden",bowling:"Bowling lounge",studio:"Creative studio",pets:"Pet lounge",festival:"Community events",album:"Adventure album"},p=panel(titles[personalRoom]);
  const back=()=>{personalPaused=false;personalDraft=[];returnFromVenue();};
- const act=(type,id,extra={})=>{personal=personalWorld.transition(personal,{type,id,...extra});if(type==="outfit")syncAvatar(avatarKit.update(avatarProfile,"outfit",id));render();focusTitle();if(type==="roll"&&!reduceMotion&&!matchMedia("(prefers-reduced-motion: reduce)").matches){const ball=screen.querySelector(".bowling-ball");ball?.animate([{transform:"translate(0,0)"},{transform:"translate("+({left:-55,center:0,right:55}[id])+"px,-65px) scale(.65)"}],{duration:personal.rollPower==="gentle"?700:450,easing:"ease-out"});}};
+ const act=(type,id,extra={})=>{personal=personalWorld.transition(personal,{type,id,...extra});if(type==="outfit")syncAvatar(avatarKit.update(avatarProfile,"outfit",id));render();focusTitle();if(type==="roll"&&!reduceMotion&&!matchMedia("(prefers-reduced-motion: reduce)").matches){const ball=screen.querySelector(".lane-ball");ball?.animate([{transform:"translate(0,0) scale(1)",opacity:1},{transform:"translate("+({left:-26,center:0,right:26}[id])+"px,-158px) scale(.42)",opacity:1}],{duration:personal.rollPower==="gentle"?1000:650,easing:"ease-out"});}};
  if(personalPaused){p.append(el("p","Take as much time as you need."),button("Resume play",()=>{personalPaused=false;render();focusTitle();}),button("Return to town",back));return;}
  p.append(el("p","Town wallet: $"+personal.wallet));
  const scene=el("section",undefined,"personal-scene theme-"+personal.theme);scene.setAttribute("aria-label",titles[personalRoom]+" illustration");
@@ -30,10 +30,10 @@ function renderPersonal(){
  }else if(personalRoom==="garden"){
  p.append(gameStage("garden",["Walt","Player"]));scene.classList.add("interactive-garden");const pots=el("div",undefined,"garden-pot-grid");for(const id of personalWorld.crops){const stage=personal.garden[id],action=stage===undefined?"Plant":stage<2?"Water":"Harvest",type=action.toLowerCase();const pot=add(action+" "+id,()=>act(type,id));pot.classList.add("world-tile","garden-pot-button","tone-mint");pot.prepend(gardenPlantArt(id,stage));pot.append(el("small",stage===undefined?"Empty pot":stage===0?"Seedling":stage===1?"Growing":"Ready to harvest"));pot.setAttribute("aria-label",action+" "+id);pots.append(pot);}scene.append(pots);
  }else if(personalRoom==="bowling"){
- const pins=el("div",undefined,"bowling-pins illustrated-pins");for(let i=0;i<10;i++){const slot=el("span",undefined,"bowling-pin-slot");slot.dataset.standing=String(personal.standing.includes(i));slot.setAttribute("aria-hidden","true");if(personal.standing.includes(i)){const pin=document.createElementNS("http://www.w3.org/2000/svg","svg");pin.setAttribute("viewBox","0 0 36 72");pin.innerHTML='<path d="M13 4Q5 15 13 24L8 48Q1 68 18 68Q35 68 28 48L23 24Q31 15 23 4Z" fill="#fff8e8" stroke="#284567" stroke-width="2"/><path d="M12 23H24M11 29H25" stroke="#e66d71" stroke-width="4"/>';slot.append(pin);}pins.append(slot);}const ball=el("div","●","bowling-ball");ball.setAttribute("aria-hidden","true");scene.append(pins,ball,el("p",personal.pins+" pins standing"),el("p","Roll strength: "+personal.rollPower));add("Gentle roll",()=>act("rollPower","gentle"),personal.rollPower==="gentle");add("Standard roll",()=>act("rollPower","standard"),personal.rollPower==="standard");for(const id of ["left","center","right"])add("Roll "+id,()=>act("roll",id)).disabled=!personal.pins;add("Reset lane",()=>act("resetLane"));
+ scene.append(hobbyStage.stage("alley",[{name:"Player",doing:personal.pins?"ball":"wave"}],{standing:personal.standing}),el("p",personal.pins+" pins standing"),el("p","Roll strength: "+personal.rollPower));add("Gentle roll",()=>act("rollPower","gentle"),personal.rollPower==="gentle");add("Standard roll",()=>act("rollPower","standard"),personal.rollPower==="standard");for(const id of ["left","center","right"])add("Roll "+id,()=>act("roll",id)).disabled=!personal.pins;add("Reset lane",()=>act("resetLane"));
  }else if(personalRoom==="studio"){
  const canvas=el("div",undefined,"paint-canvas");canvas.setAttribute("aria-label","Painting canvas");
- personal.painting.forEach((color,cell)=>{const b=button("Paint tile "+(cell+1)+" ("+color+")",()=>act("paint",null,{cell,color:paintColor}),"paint-tile paint-"+color);b.dataset.scan="true";canvas.append(b);});scene.append(canvas);
+ personal.painting.forEach((color,cell)=>{const b=button("Paint tile "+(cell+1)+" ("+color+")",()=>act("paint",null,{cell,color:paintColor}),"paint-tile paint-"+color);b.dataset.scan="true";b.setAttribute("aria-label",b.textContent);b.textContent=String(cell+1);canvas.append(b);});scene.append(hobbyStage.stage("studio",[{name:"Player",doing:"brush"}],{painting:personal.painting}),canvas);
  for(const color of personalWorld.palette)add("Choose "+color,()=>{paintColor=color;render();focusTitle();},paintColor===color);
  add("Clear painting",()=>act("clearPainting"));add("Save painting to gallery",()=>{rec=recreation.transition(rec,{type:"saveArt",tiles:personal.painting});announce("Painting saved to your gallery.");});
  }else if(personalRoom==="pets"){
@@ -41,7 +41,7 @@ function renderPersonal(){
  let pet=petCare.load();
  if(!personal.pet&&pet.kind)personal=personalWorld.transition(personal,{type:"pet",id:pet.kind});
  if(personal.pet!==pet.kind){pet=petCare.choose(pet,personal.pet);petCare.save(pet);}
- if(personal.pet)scene.append(recreationArt(personal.pet==="cat"?"pet":personal.pet));scene.append(el("div",personal.pet?({cat:"🐈",dog:"🐕",rabbit:"🐇"}[personal.pet])+" "+personal.pet:"Choose a fictional companion, or just visit.","pet-display"));
+ scene.append(hobbyStage.petRoom(personal.pet,personal.petAction));scene.append(el("div",personal.pet?({cat:"🐈",dog:"🐕",rabbit:"🐇"}[personal.pet])+" "+personal.pet:"Choose a fictional companion, or just visit.","pet-display"));
  if(personal.petAction)scene.append(el("p",({play:"Your companion played with you.",brush:"You gently brushed your companion.",rest:"Your companion is resting."})[personal.petAction]));
  for(const id of personalWorld.pets)add("Choose "+id,()=>act("pet",id),personal.pet===id);
  if(personal.pet){
@@ -56,7 +56,7 @@ function renderPersonal(){
   scene.append(info);
  }
  }else if(personalRoom==="festival"){
- scene.append(characterIllustration("Morgan","waiting"),el("p",personal.event||"Morgan: Would you like to explore a community event?"));
+ scene.append(hobbyStage.event(personal.event),el("p",personal.event||"Morgan: Would you like to explore a community event?"));
  for(const id of personalWorld.events)add(id,()=>act("event",id),personal.event===id);
  add("Leave event",()=>act("event",null));for(const [id,label,price] of personalWorld.souvenirs){const owned=personal.souvenirs.includes(id);add(owned?label+" collected":"Buy "+label+" · $"+price,()=>act("souvenir",id)).disabled=owned||personal.wallet<price;}
  }else if(personalRoom==="album"){

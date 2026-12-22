@@ -73,9 +73,11 @@ on reload. Anyone with the tab can open this area. Use only fictional examples.
 
 ## Finding activities
 
-Home keeps My day, avatar customization and the main play and town shortcuts together.
-Places groups outings and conversations. Play has games and adventures. Skills
-contains daily living, work and communication practice. Staff has the training
+Every page leads with pictures of what you can do. Home starts with the town, which
+follows the time of day and the season. Under it are My day, Gus and this week's town
+event, then practice, play and avatar pictures. Places has the town and Main Street.
+Play has games, stories and adventures. Skills has talking with people, home and work
+practice. Staff has the training
 simulators and Staff practice. Choose All activities for the original long view.
 Choosing a different page turns off the remembered long view.
 
@@ -179,6 +181,13 @@ Press **?** for the list of one-key shortcuts. You can turn them off there.
 After the first visit PracticeWorld saves itself on the device. **Play
 preferences → Use without internet** shows what is saved and can also save the
 recorded character voices (about 4 MB).
+
+### Hobbies
+
+In the **Town square** you can fish, play mini golf, make music, paint, bowl, visit pets
+and go to town events. The picture shows what you do: the ball rolls, the line goes in
+the water, and your paintings hang in the gallery. The same facts are always written
+under the picture. **Play preferences → Simplify scenery** hides the pictures.
 
 ### Story voice
 

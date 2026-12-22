@@ -11,6 +11,12 @@ The earlier inventory below groups modules by ownership. Domain and UI contracts
 - [visual.js](../src/visual.js) — Shared authored illustrations and action decoration; accessible names remain native text.
 - [ui-cartoon.js](../src/ui-cartoon.js) — Cartoon stickers, Morgan portrait, scenic welcome and visual tiles.
 - [ui-character.js](../src/ui-character.js) — Shared character illustration, player appearance projection, repair controls and location preview.
+- [places-outdoors.js](../src/places-outdoors.js) — Street, bus stop, park, garden and yard for every hour and season. Pure SVG strings.
+- [places-art.js](../src/places-art.js) — Indoor places, setting names and the shared `placeArt.draw`. Windows show the same hour and season.
+- [hobby-art.js](../src/hobby-art.js) — Lake, golf, music, gallery, wardrobe, pets, art studio, bowling lane and town square. Each scene is drawn from the activity's state. Pure, with a back and a front so people stand in between.
+- [ui-hobby.js](../src/ui-hobby.js) — Puts people and pets into hobby scenes, ties the fishing line to the rod and fills the mirror.
+- [character-props.js](../src/character-props.js) — What people do with their hands: wave, or hold something that suits the place. People whose hands are full (talk device, board) keep them free.
+- [ui-picture-tiles.js](../src/ui-picture-tiles.js) — Turns a button into a picture tile and keeps its name and action. Scenes are drawn when they come near the screen.
 - [dailyart.js](../src/dailyart.js) — Decorative illustrations for daily skills.
 - [skillroom.js](../src/skillroom.js) — Interactive room scenes and disposable object transfer effects.
 
@@ -98,7 +104,9 @@ The earlier inventory below groups modules by ownership. Domain and UI contracts
 - [scripts/build.js](../scripts/build.js): deterministic static copy and hash manifest.
 - [scripts/observe-deployment.js](../scripts/observe-deployment.js): read-only public asset check.
 - [scripts/smoke.js](../scripts/smoke.js): reachability check.
-- [scripts/generate-dialogue.js](../scripts/generate-dialogue.js): development-only generation; no participant input.
+- [scripts/generate-dialogue.js](../scripts/generate-dialogue.js): the older generator; it decided which character lines to record. The recordings now come from the "Character voices" workflow.
+- [scripts/character-voices.py](../scripts/character-voices.py), [.js](../scripts/character-voices.js): records the characters' lines with Piper voices, listens back with a speech recognizer and keeps the clearest take. Voices and licenses are in credits.html.
+- [scripts/screenshots.js](../scripts/screenshots.js): the pictures on the About page and the link preview.
 - [workflows](../.github/workflows/): test, deployment observation, voice generation and isolated research.
 - [tests](../tests/), [browser-tests](../browser-tests/): Node and Playwright regressions.
 - [research](../research/): isolated Flite candidate and notices, not production assets.

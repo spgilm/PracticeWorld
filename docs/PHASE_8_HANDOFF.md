@@ -31,6 +31,16 @@ This checkpoint covers the transfer from Claude through the Phase 8 Codex passes
 - **Do not cancel checks on a main commit.** Render waits for every check, and a cancelled one could hold back the deploy.
 - **Left from the roadmap:** photo and video sync (82), which needs a Storage plan inside the free 1 GB. Guest sign-in needs "Allow anonymous sign-ins" in Supabase.
 
+## Update · December 21, 2026 night (Claude): pictures first, and natural voices
+
+- **Home and the main pages lead with pictures.** `townHero()` in `src/ui-cartoon.js`, `organizeHome` in `src/app.js`, tiles from `src/ui-picture-tiles.js`. Tiles keep the old button names and actions. The scenes in tiles stay in daylight, so a place looks the same at any hour.
+- **Outdoor art redrawn** for four times of day and four seasons: `src/places-outdoors.js`. Light is added after the tint, so it sits on windows and lamps.
+- **Hobby scenes** (`src/hobby-art.js`, `src/ui-hobby.js`): fishing, golf, music, gallery, wardrobe, pets, studio, bowling and town events are drawn from the activity's own state. A new scene needs an entry in `scenes`, a spot for people in `spots`, and a state in `tests/hobby-art.test.js`.
+- **People hold things and wave** (`src/character-props.js`). Neighbors wear scarves outdoors in winter. The player's own look never changes by itself.
+- **Character voices** are recorded with six Piper voices instead of eSpeak: 197 lines, 3.4 MB. "Character voices" workflow, `record` box. It commits with `[skip ci]`, so follow it with a normal commit to run the tests on the new files.
+- **Link previews and page pictures:** the Screenshots workflow's "Save the new pictures" box now also refreshes `screenshots/`, including `share.jpg` (the picture shown when someone shares a link) and `laptop.jpg` on the About page.
+- First-load scripts are about 1.32 MB of the 1.4 MB budget. Put the next large feature in an on-demand group in `src/loader.js`.
+
 ## Start here
 
 1. Compare current main with [the initial 78–80 implementation](https://github.com/spgilm/PracticeWorld/commit/2cbc386c6e5a614d7f70755caf07edfc4615c440). This handoff lands in its follow-up commit together with the translation audit correction. Find that revision through [this file's history](https://github.com/spgilm/PracticeWorld/commits/main/docs/PHASE_8_HANDOFF.md). Check for newer work before continuing.

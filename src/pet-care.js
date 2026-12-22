@@ -47,15 +47,23 @@ const petCare=(()=>{
     call:{text:"You arrive a little late. The checkup goes fine.",end:true},
     skip:{text:"You book a new appointment for next week, and try the blanket trick.",end:true}}});
   /** Small SVG art for a pet, sized by stage. Shapes only; no user text. */
-  function art(kind,stageName="grown") {
-    const scale={young:.7,grown:.9,older:1}[stageName]||.9, fur={cat:"#d08a4c",dog:"#8a5a3c",rabbit:"#d9d2c7"}[kind]||"#8a5a3c";
-    const ears={cat:'<path d="M-20 -50L-12 -70L-4 -52M4 -52L12 -70L20 -50" fill="'+fur+'"/>',dog:'<ellipse cx="-22" cy="-44" rx="8" ry="16" fill="#5a3a28"/><ellipse cx="22" cy="-44" rx="8" ry="16" fill="#5a3a28"/>',
-      rabbit:'<ellipse cx="-9" cy="-78" rx="6" ry="22" fill="'+fur+'"/><ellipse cx="9" cy="-78" rx="6" ry="22" fill="'+fur+'"/>'}[kind]||"";
-    return '<g class="scene-pet" data-pet="'+kind+'" data-stage="'+stageName+'" transform="scale('+scale+')">'+
-      '<ellipse cx="0" cy="6" rx="38" ry="22" fill="'+fur+'"/><circle cx="0" cy="-40" r="22" fill="'+fur+'"/>'+ears+
-      '<circle cx="-8" cy="-43" r="3" fill="#213951"/><circle cx="8" cy="-43" r="3" fill="#213951"/><ellipse cx="0" cy="-34" rx="4" ry="3" fill="#213951"/>'+
-      (stageName==="older"?'<path d="M-14 -56Q0 -62 14 -56" stroke="#fff" stroke-width="2" fill="none" opacity=".7"/>':"")+
-      '<rect x="-30" y="22" width="9" height="14" rx="4" fill="'+fur+'"/><rect x="20" y="22" width="9" height="14" rx="4" fill="'+fur+'"/></g>';
+  function art(kind,stageName="grown",asleep=false) {
+    const scale={young:.7,grown:.9,older:1}[stageName]||.9;
+    const [fur,light,deep]={cat:["#d08a4c","#f2cfa2","#a8652f"],dog:["#8a5a3c","#d9b48c","#5a3a28"],rabbit:["#d9d2c7","#ffffff","#b3a899"]}[kind]||["#8a5a3c","#d9b48c","#5a3a28"];
+    const ink="#213951", shape=(d,c)=>'<path d="'+d+'" fill="'+c+'"/>', dot=(x,y,rx,ry,c)=>'<ellipse cx="'+x+'" cy="'+y+'" rx="'+rx+'" ry="'+ry+'" fill="'+c+'"/>', stroke=(d,c,w)=>'<path d="'+d+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round"/>';
+    const tail={cat:stroke("M26 26Q54 24 48 -2Q44 -16 52 -24",fur,9)+stroke("M49 -16Q48 -20 52 -24",deep,9),dog:stroke("M24 20Q46 14 48 -8",fur,10),rabbit:dot(27,20,11,10,light)}[kind]||"";
+    const ears={cat:shape("M-22 -48L-20 -74L-3 -60ZM22 -48L20 -74L3 -60Z",fur)+shape("M-18 -55L-17 -67L-8 -60ZM18 -55L17 -67L8 -60Z","#f0a8a0"),
+      dog:shape("M-18 -58Q-36 -56 -34 -30Q-32 -16 -22 -24Q-18 -40 -14 -52ZM18 -58Q36 -56 34 -30Q32 -16 22 -24Q18 -40 14 -52Z",deep),
+      rabbit:dot(-10,-80,8,26,fur)+dot(10,-80,8,26,fur)+dot(-10,-78,4,19,"#f0b7b7")+dot(10,-78,4,19,"#f0b7b7")}[kind]||"";
+    const marks={cat:stroke("M-6 -61V-54M0 -62V-54M6 -61V-54",deep,2.6)+stroke("M-15 -34L-31 -37M-15 -31L-30 -29M15 -34L31 -37M15 -31L30 -29","#7a4a26",1.3),dog:shape("M6 -56Q22 -58 20 -38Q12 -34 5 -42Z",light),rabbit:dot(-13,-32,5,3,"#f0b7b7")+dot(13,-32,5,3,"#f0b7b7")}[kind]||"";
+    // Sitting up and looking at you: body, chest, front legs, then the head.
+    return '<g class="scene-pet" data-pet="'+kind+'" data-stage="'+stageName+'" transform="scale('+scale+')">'+dot(0,37,38,6,"#10233822")+tail+
+      shape("M-30 34Q-40 8 -22 -12Q-10 -24 0 -24T22 -12Q40 8 30 34Q0 42 -30 34Z",fur)+shape("M-13 28Q-17 0 0 -16Q17 0 13 28Z",light)+
+      stroke("M-10 10V31M10 10V31",fur,12)+dot(-11,34,9,5,light)+dot(11,34,9,5,light)+
+      (kind==="dog"||kind==="rabbit"?ears:"")+dot(0,-41,24,21,fur)+(kind==="cat"?ears:"")+marks+dot(0,-32,12,9,stageName==="older"?"#fffaf0":light)+
+      (asleep?stroke("M-13 -43Q-9 -39 -5 -43M5 -43Q9 -39 13 -43",ink,2.2):dot(-9,-44,3.6,4.2,ink)+dot(9,-44,3.6,4.2,ink)+'<circle cx="-7.8" cy="-45.6" r="1.3" fill="#ffffff"/><circle cx="10.2" cy="-45.6" r="1.3" fill="#ffffff"/>')+
+      dot(0,-36,kind==="dog"?4.6:3.2,kind==="dog"?3.4:2.4,kind==="dog"?ink:"#c9605a")+stroke("M0 -33Q-1 -29 -5 -29M0 -33Q1 -29 5 -29",ink,1.6)+
+      shape("M-17 -23Q0 -13 17 -23L15 -17Q0 -8 -15 -17Z",{cat:"#305f91",dog:"#c9503f",rabbit:"#196c69"}[kind]||"#c9503f")+'<circle cx="0" cy="-12" r="4" fill="#edc461"/></g>';
   }
   const load=()=>{ try { return clean(JSON.parse(localStorage.getItem(KEY)||"null")); } catch { return fresh(); } };
   const save=state=>{ try { localStorage.setItem(KEY,JSON.stringify(clean(state))); } catch {} };

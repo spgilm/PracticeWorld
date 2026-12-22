@@ -17,6 +17,8 @@ const pictureTiles=(()=>{
     conversations:["restaurant","Sam/cup","Taylor/wave"],phone:["home","Rosa/phone"],video:["office","Lee/wave"],texting:["home","Nia/phone"],social:["library","Alex/phone"],tone:["classroom","Jamie/wave"],
     advocacy:["centerhall","Dana"],"talk-board":["classroom","Lena"],
     openInterviewStudio:["office","Robin/clipboard","Player"],openMoneyPractice:["bank","Omar"],openTravelTraining:["bus","Player/phone"],openMyMeeting:["centerhall","Player/clipboard","Dana"],openFeelingsPractice:["park","Sofia","Kwame"],
+    picnic:["park","Player/basket","Morgan"],center:["centerhall","Dana/wave"],lane:["alley","Kwame/ball"],studio:["studio","Lena/wave"],pets:["park","Omar/wave","pet:rabbit","pet:cat"],festival:["square","Morgan/wave","Nia"],
+    golf:["golf","Andre/putter"],fishing:["lake","Walt/rod"],music:["music","Nia/wave"],photo:["park","Mei/camera"],gallery:["gallery","Rosa/wave"],
     lessons:["classroom","Jordan/book","Alex"],academy:["classroom","Jamie/clipboard","Pat/wave"],"staff-lessons":["home","Pat/clipboard","Walt/cup"],"staff-practice":["kitchen","Casey/bowl","Rosa"]
   });
   let watcher=null;
@@ -42,7 +44,8 @@ const pictureTiles=(()=>{
       const named=crowd.map(p=>{ const [name,doing]=p.split("/"); return doing?{name,doing}:name; });
       const scene=sceneWithPeople(setting,"picture-scene",named,{phase,season:practiceSky.now().season});
       // Closer in, so faces read at tile size. The floor stays in view, and nobody's head is cut off.
-      scene.setAttribute("viewBox",wide?"20 40 680 320":crowd.length>1?"110 60 500 300":"62 60 500 300");
+      const [x]=hobbyArt.spots(scene.dataset.setting,crowd.length)?.[0]||[262];
+      scene.setAttribute("viewBox",wide?"20 40 680 320":crowd.length>1?"110 60 500 300":Math.max(0,Math.min(220,x-200))+" 60 500 300");
       pets.forEach((pet,i)=>{
         const holder=document.createElementNS("http://www.w3.org/2000/svg","g");
         holder.setAttribute("transform","translate("+(388+i*78)+" 322)");
