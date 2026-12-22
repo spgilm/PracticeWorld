@@ -6,6 +6,13 @@ const chapterProgress={
   save(p){ try { localStorage.setItem(this.KEY,JSON.stringify(p)); } catch {} }
 };
 
+/** Which health cards have something on them: {visitCard:true, hospitalCard:true}. Only that fact is read, never the words. */
+function cardsMade(){
+  const out={}; let saved={}; try { saved=JSON.parse(localStorage.getItem("practiceworld.health-cards.v1")||"{}")||{}; } catch {}
+  for(const id of ["visit","hospital"]) if(Object.values(saved[id]||{}).some(f=>f?.picks?.length||f?.own)) out[id+"Card"]=true;
+  return out;
+}
+
 function openChapters(arcId,chapterIndex) {
   const dialog=dayWorkspace.open("Story chapters");
   dialog.classList.add("lessons","story-chapters");
@@ -15,11 +22,14 @@ function openChapters(arcId,chapterIndex) {
   function list(focusArc) {
     const progress=chapterProgress.load();
     page.replaceChildren(el("p","Stories in parts, with the same people each time. Later chapters remember what you chose before.","vs-note"));
+    // One series is open: the one you just played, the one you are in the middle of, or the first you have not finished.
+    const count=arc=>progress[arc.id]?.done.length||0, open=storyChapters.arcOf(focusArc)||storyChapters.arcs.find(a=>count(a)&&count(a)<a.chapters.length)||storyChapters.arcs.find(a=>!count(a))||storyChapters.arcs[0];
     for(const arc of storyChapters.arcs) {
-      const box=el("section",undefined,"chapter-arc");
+      const box=el("details",undefined,"chapter-arc"), summary=el("summary"); box.open=arc===open; box.name="chapter-series";
       const h=el("h3",arc.title); h.tabIndex=-1; h.dataset.arc=arc.id;
       const done=progress[arc.id]?.done||[];
-      box.append(h,sceneWithPeople(arc.setting,"chapter-scene",arc.cast),el("p",arc.blurb),el("p",done.length+" of "+arc.chapters.length+" chapters finished.","vs-note"));
+      summary.append(h,el("span",done.length+" of "+arc.chapters.length+" chapters finished","chapter-count"));
+      box.append(summary,sceneWithPeople(arc.setting,"chapter-scene",arc.cast),el("p",arc.blurb));
       const ol=el("ol",undefined,"chapter-list");
       arc.chapters.forEach((ch,i)=>{
         const li=el("li"), open=storyChapters.isOpen(progress,arc.id,i);
@@ -30,10 +40,11 @@ function openChapters(arcId,chapterIndex) {
       box.append(ol);
       page.append(box);
     }
-    (focusArc?page.querySelector('[data-arc="'+focusArc+'"]'):page.querySelector("h3"))?.focus();
+    page.querySelector('[data-arc="'+open.id+'"]')?.focus();
   }
   function play(arc,index) {
-    const chapter=arc.chapters[index], before=chapterProgress.load()[arc.id]?.flags||{};
+    // Cards the person made in the health tools count as remembered, so people in the story have read them.
+    const chapter=arc.chapters[index], before={...chapterProgress.load()[arc.id]?.flags,...cardsMade()};
     storyPlayer(page,chapter,{
       recall:(node,path)=>path.length===1?storyChapters.recall(node,before):null,
       back:{label:"Back to chapters",fn:()=>list(arc.id)},
@@ -43,6 +54,7 @@ function openChapters(arcId,chapterIndex) {
         globalThis.practiceEvents?.emit("chapter-done",{id:chapter.id,group:arc.id});
         if(index+1<arc.chapters.length) nav.prepend(button("Next chapter: "+arc.chapters[index+1].title,()=>play(arc,index+1),"vs-primary"));
         else nav.prepend(el("p","You finished "+arc.title+"!","chapter-finale"));
+        for(const [label,open] of chapter.more||[]) nav.append(button(label,()=>globalThis[open]()));
       }});
   }
   const arc=arcId&&storyChapters.arcOf(arcId);

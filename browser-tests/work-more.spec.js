@@ -1,0 +1,45 @@
+/** A work week, pay, applying online, following a day and the market stall (roadmap items 161, 165, 168–170). */
+const {test,expect}=require("@playwright/test");
+test.use({storageState:{cookies:[],origins:[]},viewport:{width:390,height:844}});
+const url="http://127.0.0.1:8000/";
+const press=(root,name)=>root.getByRole("button",{name,exact:typeof name==="string"}).click();
+
+test("stop the work week on Wednesday and carry on after a reload, to payday",async({page})=>{
+  await page.goto(url); await page.evaluate(()=>openWorkWeek());
+  const d=page.getByRole("dialog",{name:"A whole work week"}), answer=async()=>{ await d.locator(".lesson-choices button:not([disabled])").first().click(); };
+  await press(d,"Retail and stocking"); await expect(d.locator("h3")).toHaveText("Monday: A new schedule");
+  await answer(); await press(d,"Next"); await answer(); await press(d,"Go on to Tuesday");
+  await answer(); await press(d,"Next"); await answer(); await press(d,"Stop here for today");
+  await expect(d).toBeHidden(); await page.reload(); await page.evaluate(()=>openWorkWeek());
+  await expect(d.locator("h3")).toHaveText("Wednesday: A busy day"); await expect(d.locator('[aria-current="step"]')).toContainText("Wed");
+  for(const next of ["Go on to Thursday","Go on to Friday","See my pay"]){ await answer(); await press(d,"Next"); await answer(); await press(d,next); }
+  await expect(d.getByRole("table",{name:"My pay stub"})).toContainText("What I take home"); await expect(d.locator(".week-strip")).toContainText("Sick day");
+});
+test("an empty application points out each missing box in words, then goes through",async({page})=>{
+  await page.goto(url); await page.evaluate(()=>openJobSite());
+  const d=page.getByRole("dialog",{name:"Apply for a job online"});
+  await d.getByRole("searchbox",{name:"What kind of job?"}).fill("shelves"); await expect(d.locator(".job-card")).toHaveCount(1); await d.locator(".job-card").click();
+  await press(d,"Apply for this job"); await press(d,"Send my application");
+  const name=d.getByRole("textbox",{name:"Your name"}); await expect(name).toBeFocused(); await expect(name).toHaveAccessibleDescription(/Add your name/); await expect(d.locator(".form-error:not(:empty)")).toHaveCount(6);
+  await name.fill("Ava"); await d.getByRole("textbox",{name:"Phone or email"}).fill("ava@example.com"); await expect(d.locator(".form-error:not(:empty)")).toHaveCount(4);
+  await press(d,"I don’t have one yet"); await press(d,"I don’t want to answer"); for(const q of ["Can you work on Mondays?","Can you lift boxes, with help if you need it?"]) await press(d.getByRole("group",{name:q}),"Yes");
+  await press(d,"Send my application"); await expect(d.locator("h3")).toHaveText("Sent! (pretend)"); await press(d,"See what happens after a week"); await expect(d.locator("h3")).toHaveText("They want to meet you");
+});
+test("follow a day, say it’s not for me, and take it back",async({page})=>{
+  await page.goto(url); await page.evaluate(()=>openJobShadow("stocker"));
+  const d=page.getByRole("dialog",{name:"Follow a day at work"});
+  for(let i=0;i<5;i++) await press(d,"Next"); await press(d,"What do I think?"); await press(d,"Not for me"); await press(d,"See this job in the Career explorer");
+  const c=page.getByRole("dialog",{name:"Career explorer"}); await press(c,"Back to all jobs"); await expect(c.locator("[data-career]").last()).toContainText("Stocker"); await expect(c.locator("[data-career]").last()).toContainText("Not for me");
+  await c.locator('[data-career="stocker"]').click(); await press(c,"Not for me"); await press(c,"Back to all jobs"); await expect(c.locator("[data-career]").last()).not.toContainText("Stocker");
+});
+test("a whole market day by keyboard",async({page})=>{
+  await page.goto(url); await page.evaluate(()=>openSmallBusiness());
+  const d=page.getByRole("dialog",{name:"My market stall"}), key=async name=>{ await d.getByRole("button",{name}).first().focus(); await page.keyboard.press("Enter"); };
+  await key("Greeting cards"); await key(/^2 packs/); await key("$3.00"); await d.locator(".lesson-choices button").first().focus(); await page.keyboard.press("Enter"); await page.keyboard.press("Enter");
+  await expect(d.getByRole("table",{name:"Market day 1"})).toContainText("What I made today"); await key("Next market day"); await expect(d.locator(".stall-bar")).toContainText("2 of 4");
+});
+test("no pay screen has a box to type in",async({page})=>{
+  await page.goto(url); await page.evaluate(()=>openPayBasics()); const d=page.getByRole("dialog",{name:"My pay, step by step"});
+  await press(d,/Form W-4/); await expect(d).toContainText("Never text it or email it"); await expect(d.locator("input,textarea")).toHaveCount(0);
+  await press(d,"My hours and pay"); await press(d,"A week with overtime"); await expect(d.getByRole("table")).toContainText("4 hours of overtime");
+});

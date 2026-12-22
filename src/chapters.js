@@ -158,8 +158,9 @@ const storyChapters=(()=>{
         go:end("You have friends in the building."),
         ask:end("Kind words worked. You can sleep."),
         bang:end("Tomorrow you'll try asking kindly instead.")}}
-    ]}
-  ].map(arc=>Object.freeze({...arc,chapters:arc.chapters.map(ch=>Object.freeze({...ch,setting:arc.setting,cast:arc.cast,group:"chapters"}))})));
+    ]},
+    ...(typeof module==="object"&&module.exports?require("./chapters-more.js"):moreChapters)
+  ].map(arc=>Object.freeze({...arc,chapters:arc.chapters.map(ch=>Object.freeze({setting:arc.setting,cast:arc.cast,...ch,group:"chapters"}))})));
   const fresh=()=>({});
   /** Saved progress: {arcId:{done:[chapterIds], flags:{name:true|false}}}. Unknown parts are dropped. */
   function clean(raw) {

@@ -40,3 +40,17 @@ test("a pet set to come along appears in a park scene",async({page})=>{
   expect(pet).toEqual({pet:"dog",stage:"grown"});
   expect(await page.evaluate(()=>!!sceneWithPeople("store","x",[]).querySelector(".scene-pet"))).toBe(false);
 });
+
+test("a hospital card made in the health tools has been read by the nurse in the story",async({page})=>{
+  await page.goto("http://127.0.0.1:8000/");
+  await page.evaluate(()=>{ localStorage.setItem("practiceworld.health-cards.v1",JSON.stringify({hospital:{helps:{picks:["Quiet"],own:""}}})); openChapters("hospital-stay",0); });
+  const d=page.locator("dialog.story-chapters");
+  await expect(d.locator(".chapter-recall")).toContainText("I have your hospital card");
+  await d.getByRole("button",{name:"“What happens first?”"}).click();
+  await d.getByRole("button",{name:"Ask for pictures of each step"}).click();
+  await expect(d.getByRole("button",{name:"Next chapter: The night"})).toBeVisible();
+  await expect(d.getByRole("button",{name:"Make my hospital card"})).toBeVisible();
+  await d.getByRole("button",{name:"Back to chapters"}).click();
+  await expect(d.locator('[data-arc="hospital-stay"]')).toBeFocused();
+  await expect(d.locator("details[open]")).toHaveCount(1);
+});

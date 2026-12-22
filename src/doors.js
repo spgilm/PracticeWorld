@@ -28,6 +28,8 @@ const practiceDoors=(()=>{
     living:["openRecipes","openChores","openGroceryTrip","openMedRoutine","openTimeSkills","openMoney2"],
     supporter:["openGoals","openSupporterView"],
     work:["openCareers","openResume","openJobApplication","openWorkday","openBenefits","openJobCoach"],
+    workMore:["openWorkWeek","openPayBasics","openJobSite","openJobShadow"],
+    business:["openSmallBusiness"],
     interview:["openInterviewStudio"],
     travel:["openTravelTraining"],
     practice:["openMoneyPractice","openMyMeeting","openFeelingsPractice"],
@@ -85,7 +87,8 @@ if(typeof window!=="undefined"){
     ["movement","Move my way","play","sun",()=>openMovement()],["wind-down","Winding down","quiet","lilac",()=>openWindDown()],["food-labels","Read a food label","shop","mint",()=>openFoodLabels()],["place-sounds","The sound of each place","sound","sky",()=>openPlaceSounds()],
     ["decide","Help me decide","help","sky",()=>openDecide()],["voting","Voting practice","yes","mint",()=>openVoting()],["letters","Write a letter","pen","sun",()=>openLetterBuilder()],["home-choice","Choosing where I live","home","rose",()=>openHomeChoice()],["celebrate","What I celebrate","town","lilac",()=>openCelebrations()],
     ["job-tasks","Hands-on job tasks","box","sun",()=>openJobTasks()],["careers","Career explorer","bag","sky",()=>openCareers()],["resume","My resume","note","mint",()=>openResume()],["application","Job application","pen","sun",()=>openJobApplication()],
-    ["workday","A full workday","calendar","lilac",()=>openWorkday()],["work-supports","What helps me at work","adjust","mint",()=>openWorkSupports()],["benefits","Work and benefits basics","bank","rose",()=>openBenefits()]
+    ["workday","A full workday","calendar","lilac",()=>openWorkday()],["work-week","A whole work week","calendar","sky",()=>openWorkWeek()],["pay-basics","My pay, step by step","bank","mint",()=>openPayBasics()],
+    ["job-site","Apply for a job online","help","rose",()=>openJobSite()],["job-shadow","Follow a day at work","town","sun",()=>openJobShadow()],["small-business","My market stall","shop","mint",()=>openSmallBusiness()],["work-supports","What helps me at work","adjust","mint",()=>openWorkSupports()],["benefits","Work and benefits basics","bank","rose",()=>openBenefits()]
   ];
   for(const [id,label,icon,tone,open] of tiles) playCorner.register({id,label,icon,tone,open});
   const help=practiceSettings.choice("practiceworld.story-help.v1","own",["help","own","real"]);

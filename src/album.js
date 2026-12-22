@@ -5,7 +5,7 @@
  */
 const photoAlbum=(()=>{
   const KEY="practiceworld.album.v1", MAX=200;
-  const settings=["street","park","store","cafe","home","library","garden","bowling","bus","clinic","warehouse","checkout","kitchen","pharmacy","salon","gym","postoffice","restaurant","theater","centerhall","leasing","idoffice","urgentcare","music","bank","thriftstore","trainstation"];
+  const settings=["street","park","store","cafe","home","library","garden","bowling","bus","clinic","warehouse","checkout","kitchen","pharmacy","salon","gym","postoffice","restaurant","theater","centerhall","leasing","idoffice","urgentcare","music","bank","thriftstore","trainstation","ward","office"];
   const pad=n=>String(n).padStart(2,"0");
   function clean(list) {
     if(!Array.isArray(list)) return [];
@@ -23,7 +23,7 @@ const photoAlbum=(()=>{
   /** Which moments become photos, and how they look. Returns null for everything else. */
   function photoFor(type,detail,lookup={}) {
     if(type==="event-joined"){ const e=lookup.event?.(detail.id); return e?{key:"event:"+e.id,setting:e.setting,cast:["Player",...e.cast].slice(0,3),caption:"At the "+e.title.toLowerCase()}:null; }
-    if(type==="chapter-done"){ const c=lookup.chapter?.(detail.group,detail.id); return c?{key:"chapter:"+detail.id,setting:c.setting,cast:["Player",...c.cast].slice(0,3),caption:"Finished “"+c.title+"”"}:null; }
+    if(type==="chapter-done"){ const c=lookup.chapter?.(detail.group,detail.id); return c?{key:"chapter:"+detail.id,setting:c.setting,cast:["Player",...c.cast.filter(name=>name!=="Player")].slice(0,3),caption:"Finished “"+c.title+"”"}:null; }
     if(type==="place-visited"){ const p=lookup.place?.(detail.id); return p?{key:"place:"+detail.id,setting:p.setting,cast:["Player"],caption:"Visited "+p.label}:null; }
     return null;
   }
@@ -39,7 +39,7 @@ if(typeof window!=="undefined" && globalThis.practiceEvents) {
   const places={home:["home","home"],street:["street","the town square"],store:["store","the grocery store"],stock:["warehouse","the stockroom"],checkout:["checkout","the checkout"],bus:["bus","the bus stop"],cafe:["cafe","the café"],bowling:["bowling","the bowling alley"],apartment:["home","my apartment"],pharmacy:["pharmacy","the pharmacy"],salon:["salon","the hair salon"],gym:["gym","the gym"],postoffice:["postoffice","the post office"],restaurant:["restaurant","the restaurant"],theater:["theater","the movie theater"],communitycenter:["centerhall","the community center"],apartmentoffice:["leasing","the apartment office"],idoffice:["idoffice","the ID office"],urgentcare:["urgentcare","urgent care"],bankbranch:["bank","the bank"],thrift:["thriftstore","the thrift store"],station:["trainstation","the train station"],rides:["leasing","the ride service"]};
   const lookup={
     event:id=>globalThis.townEvents?.find(id),
-    chapter:(arcId,id)=>{ const arc=globalThis.storyChapters?.arcOf(arcId); const ch=arc?.chapters.find(c=>c.id===id); return ch?{...ch,setting:arc.setting,cast:arc.cast}:null; },
+    chapter:(arcId,id)=>{ const arc=globalThis.storyChapters?.arcOf(arcId); const ch=arc?.chapters.find(c=>c.id===id); return ch||null; },
     place:id=>places[id]?{setting:places[id][0],label:places[id][1]}:null
   };
   practiceEvents.on("*",(detail,type)=>{ const photo=photoAlbum.photoFor(type,detail,lookup); if(photo) photoAlbum.save(photoAlbum.add(photoAlbum.load(),photo)); });

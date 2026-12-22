@@ -6,16 +6,19 @@ function openCareers(id){
   const dialog=dayWorkspace.open("Career explorer");
   dialog.classList.add("lessons","careers");
   const page=el("div"); dialog.append(page);
-  let chosen=[];
+  let chosen=[], likes=jobShadow.load(localStorage);
+  const feels=Object.fromEntries(jobShadow.answers.map(([v,words,pic])=>[v,pic+" "+words]));
   function list(){
     const chips=el("div",undefined,"career-filter"); chips.setAttribute("role","group"); chips.setAttribute("aria-label","Filter by interest");
     for(const i of interestTags.list.filter(x=>careerCards.cards.some(c=>c.tags.includes(x.id)))){ const on=chosen.includes(i.id); const b=button(i.pic+" "+i.label,()=>{ chosen=on?chosen.filter(x=>x!==i.id):[...chosen,i.id]; list(); },"career-chip"); b.setAttribute("aria-pressed",String(on)); chips.append(b); }
     const grid=el("div",undefined,"main-street-grid");
-    for(const c of careerCards.filter(chosen)){ const b=button("",()=>card(c),"main-street-place"); b.dataset.career=c.id; b.append(sceneWithPeople(c.setting,"practice-thumbnail",[]),el("span",c.title)); grid.append(b); }
-    page.replaceChildren(el("p","20 jobs to explore. Pick interests to narrow the list.","vs-note"),chips,grid);
+    for(const c of jobShadow.sort(careerCards.filter(chosen),likes)){ const b=button("",()=>card(c),"main-street-place"); b.dataset.career=c.id; b.append(sceneWithPeople(c.setting,"practice-thumbnail",[]),el("span",c.title)); if(likes[c.id]) b.append(el("span",feels[likes[c.id]],"career-feel")); grid.append(b); }
+    page.replaceChildren(el("p",careerCards.cards.length+" jobs to explore. Pick interests to narrow the list.","vs-note"),chips,grid);
   }
   function card(c){
     const tries=el("div",undefined,"lesson-choices");
+    if(jobShadow.find(c.id)) tries.append(button("Follow a day in this job",()=>openJobShadow(c.id),"lesson-entry"));
+    for(const id of c.links.task||[]) tries.append(button("Try it with your hands",()=>openJobTasks(id),"lesson-entry"));
     for(const t of c.links.track||[]){ const track=workTracks().find(x=>x[0]===t); if(track) tries.append(button("Try it: "+track[1]+" job track",()=>{ dialog.close(); openSkillsPractice(); setTimeout(()=>{ const d=document.querySelector("dialog.skills-practice"); d?.querySelector('button[data-page="tracks"]')?.click(); d?.querySelector('[data-track="'+t+'"]')?.click(); },0); },"lesson-entry")); }
     for(const id of c.links.story||[]){ const s=jobCommunity.stories.find(x=>x.id===id); if(s) tries.append(button("Try it: "+s.title,()=>{ dialog.close(); openSkillsPractice(id); },"lesson-entry")); }
     const games={memory:openMemoryGame,find:openFindGame,route:openRouteGame,sort:openSortGame,lemonade:openLemonadeStand};
@@ -23,9 +26,11 @@ function openCareers(id){
     for(const id of c.links.place||[]) tries.append(button("Try it: visit",()=>{ dialog.close(); launchPractice(id); },"lesson-entry"));
     const skills=el("ul"); c.skills.forEach(s=>skills.append(el("li",s)));
     const h=el("h3",c.title); h.tabIndex=-1;
-    page.replaceChildren(h,sceneWithPeople(c.setting,"role-scene",[]),photoPack.figure(c.setting),el("p","A day looks like: "+c.day),el("h4","Skills you use"),skills,el("h4","Try it"),tries,button("Back to all jobs",list));
+    page.replaceChildren(h,sceneWithPeople(c.setting,"role-scene",[]),photoPack.figure(c.setting),el("p","A day looks like: "+c.day),el("h4","Skills you use"),skills,el("h4","Try it"),tries,el("h4","What do you think?"),feel(c),button("Back to all jobs",list));
     h.focus();
   }
+  /** Say what you think of a job. Tapping the same answer again takes it back. */
+  function feel(c){ return pickRow("What do you think?",jobShadow.answers,()=>likes[c.id]?[likes[c.id]]:[],v=>{ likes=jobShadow.say(likes,c.id,likes[c.id]===v?"":v); jobShadow.save(localStorage,likes); announce(likes[c.id]?"Saved. This changes where the job is in your list.":"Taken back."); }); }
   const wanted=careerCards.find(id);
   if(wanted) card(wanted); else list();
 }

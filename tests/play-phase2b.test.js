@@ -12,16 +12,16 @@ const endings=story=>Object.values(story.nodes).filter(n=>n.end).length;
 const paths=story=>{ const out=[]; const walk=(id,path)=>{ const node=story.nodes[id]; if(node.end){ out.push(path); return; } node.choices.forEach(ch=>walk(ch.next,[...path,ch])); }; walk(story.start,[]); return out; };
 
 test("every chapter is a valid story with at least 3 endings",()=>{
-  assert.equal(chapters.arcs.length,2);
+  assert.equal(chapters.arcs.length,7);
   for(const arc of chapters.arcs){
-    assert.equal(arc.chapters.length,5,arc.id);
+    assert.equal(arc.chapters.length,arc.id==="hospital-stay"?3:5,arc.id);
     for(const ch of arc.chapters){ assert.ok(E.validate(ch),ch.id); assert.ok(endings(ch)>=3,ch.id); }
   }
 });
 
 test("every flag a chapter remembers is set by a choice in an earlier chapter of the same series",()=>{
   for(const arc of chapters.arcs){
-    const setSoFar=new Set();
+    const setSoFar=new Set(["visitCard","hospitalCard"]); // made in the health tools, not in a chapter
     for(const ch of arc.chapters){
       for(const node of Object.values(ch.nodes)) for(const flag of Object.keys(node.recall||{})) assert.ok(setSoFar.has(flag),ch.id+" reads "+flag);
       for(const node of Object.values(ch.nodes)) for(const choice of node.choices||[]) for(const flag of Object.keys(choice.sets||{})) setSoFar.add(flag);

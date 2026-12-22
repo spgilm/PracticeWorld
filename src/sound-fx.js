@@ -10,7 +10,7 @@ const soundFx=(()=>{
   whoosh:["sine",320,140,.22,.035],
   ring:["square",880,880,.18,.03],
   // Small sounds inside a place (place-sounds.js). All softer than a chime.
-  clatter:["triangle",2300,1500,.08,.016], beep:["square",1040,1040,.09,.008], ding:["sine",1180,880,.6,.022], bird:["sine",2300,3100,.16,.014],
+  clatter:["triangle",2300,1500,.08,.016], beep:["square",1040,1040,.09,.008], ding:["sine",1180,880,.5,.022], bird:["sine",2300,3100,.16,.014],
   tick:["triangle",1500,900,.03,.01], thud:["sine",92,48,.16,.04], murmur:["triangle",190,150,.3,.016]
  };
  // Ambient beds per place: filtered noise (center Hz, Q, gain) plus optional chirps for birds.

@@ -23,7 +23,7 @@ const placeSounds=(()=>{
   /** Every place and scene, with its kind of sound. */
   const at=Object.freeze({
     cafe:"busyroom",restaurant:"busyroom",kitchen:"kitchen",store:"shop",checkout:"shop",thrift:"shop",thriftstore:"shop",pharmacy:"shop",salon:"machines",laundromat:"machines",warehouse:"machines",sortline:"machines",
-    library:"quiet",classroom:"quiet",postoffice:"office",bankbranch:"office",bank:"office",office:"office",idoffice:"office",apartmentoffice:"office",townhall:"office",
+    library:"quiet",classroom:"quiet",postoffice:"office",bankbranch:"office",bank:"office",office:"office",leasing:"office",idoffice:"office",apartmentoffice:"office",townhall:"office",
     bus:"engine",rides:"engine",station:"station",trainstation:"station",street:"street",park:"outside",garden:"outside",yard:"outside",farm:"outside",
     gym:"gym",bowling:"gym",center:"busyroom",communitycenter:"busyroom",centerhall:"busyroom",urgentcare:"clinic",clinic:"clinic",eyeclinic:"clinic",ward:"clinic",theater:"show",home:"home",rain:"rain"
   });

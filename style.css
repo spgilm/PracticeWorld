@@ -3537,3 +3537,53 @@ dialog.pw-workspace button.vs-primary:not(:disabled):hover{background:#095149}
 .noise-said:empty{display:none}.noise-said{font-weight:800}
 .high-contrast-play :is(.noise-panel,.noise-listen,.noise-help){border-color:#000}
 .high-contrast-play .noise-meter .is-on{background:#000}
+
+/* Story chapters, one series open at a time */
+.chapter-arc{margin:10px 0;border:2px solid #bfd3d1;border-radius:18px;background:#fff;padding:0 14px}
+.chapter-arc[open]{padding-bottom:14px}
+.chapter-arc>summary{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 12px;min-height:56px;padding:8px 0;cursor:pointer;box-sizing:border-box}
+.chapter-arc>summary::after{content:"";flex:none;width:12px;height:12px;border:solid #142b50;border-width:0 3px 3px 0;transform:rotate(45deg)}
+.chapter-arc[open]>summary::after{transform:rotate(-135deg)}
+.chapter-arc>summary h3{flex:1 1 10rem;margin:0}
+.chapter-count{color:#3c4d63;font-weight:700}
+.high-contrast-play .chapter-arc{border-color:#000}
+@media (max-width:360px){.phone-apps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Work: a week, pay, applying online, following a day, a market stall */
+.week-strip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:10px 0;padding:0;list-style:none}
+.week-strip li{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:62px;padding:8px 2px;border:2px solid #bfd3d1;border-radius:12px;background:#fff;text-align:center;font-size:.86rem;line-height:1.2}
+.week-strip .is-done{background:#e4f3ea}
+.week-strip .is-now{border-color:#0d6a61;box-shadow:0 0 0 2px #0d6a61}
+.pay-table{width:100%;margin:12px 0;border-collapse:collapse;background:#fff;border:2px solid #142b50}
+.pay-table caption{padding:6px 0;font-weight:800;text-align:left}
+.pay-table :is(th,td){padding:10px;border-top:1px solid #bfd3d1;text-align:left;font-weight:600}
+.pay-table td{text-align:right;white-space:nowrap}
+.pay-table .is-less td{color:#8a2b1e}
+.pay-table .pay-total :is(th,td){border-top:3px solid #142b50;font-size:1.12rem;font-weight:800}
+.paper-boxes{display:grid;gap:10px;margin:12px 0}
+.paper-boxes>div{padding:12px;border:2px solid #142b50;border-radius:10px;background:#fff}
+.paper-boxes :is(dt,dd){margin:0}.paper-boxes dt{font-weight:800}
+.paper-answer{margin:6px 0!important;padding:8px 10px;border-bottom:3px solid #142b50;background:#f4f7fb;font-style:italic}
+.hours-chart{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;align-items:end;margin:12px 0;padding:10px;border:2px solid #bfd3d1;border-radius:14px;background:#fff}
+.hours-chart>div{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:.9rem}
+.hours-bar{display:block;width:70%;border-radius:6px 6px 0 0;background:#0d6a61}
+.job-list{display:grid;gap:10px;margin:10px 0}
+.pw-workspace .job-card{display:flex;flex-direction:column;align-items:flex-start;gap:4px;width:100%;margin:0;padding:12px 14px;text-align:left}
+.job-card strong{font-size:1.1rem}
+.job-filters summary{min-height:48px;padding:12px 0;font-weight:800;cursor:pointer;box-sizing:border-box}
+.form-part{margin:14px 0}
+.form-error:empty,.form-summary:empty{display:none}
+.form-error,.form-summary{margin:6px 0;padding:8px 10px;border-left:5px solid #a3271b;background:#fdeeea;color:#7a1d13;font-weight:700}
+.shadow-kind{display:inline-block;margin:10px 0 0;padding:4px 12px;border:2px solid currentColor;border-radius:999px;font-weight:800;background:#fff}
+.shadow-kind.is-hard{color:#8a2b1e}.shadow-kind.is-good{color:#0b5a52}.shadow-kind.is-busy{color:#214f84}
+.career-feel{font-size:.9rem;font-weight:700}
+.stall-bar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 12px}
+.stall-bar>div{display:flex;flex-direction:column;padding:8px;border:2px solid #bfd3d1;border-radius:12px;background:#fff;text-align:center}
+.stall-bar strong{font-size:1.12rem}
+.stall{max-width:26rem;margin:12px auto}
+.stall-roof{height:34px;border:3px solid #142b50;border-radius:14px 14px 0 0;background:repeating-linear-gradient(90deg,#c9503f 0 28px,#fff 28px 56px)}
+.stall-goods{display:flex;flex-wrap:wrap;align-content:flex-end;justify-content:center;gap:2px 6px;min-height:84px;padding:8px;border:solid #142b50;border-width:0 3px;background:#fff6e0;font-size:1.6rem;line-height:1.2}
+.stall-front{height:40px;border:3px solid #142b50;border-radius:0 0 8px 8px;background:#b77954}
+.stall-steps{display:flex;flex-wrap:wrap;gap:8px 28px;padding-left:22px}
+.high-contrast-play :is(.week-strip li,.pay-table,.paper-boxes>div,.hours-chart,.stall-bar>div){border-color:#000}
+.high-contrast-play :is(.hours-bar){background:#000}
