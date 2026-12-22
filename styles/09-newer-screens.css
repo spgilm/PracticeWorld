@@ -474,7 +474,7 @@ dialog.pw-workspace button.vs-primary:not(:disabled):hover{background:#095149}
 /* Word and picture games */
 .word-picture{font-size:6rem;line-height:1.2;text-align:center}
 .word-choices,.odd-choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,8.5rem),1fr));gap:10px;margin:10px 0}
-.pw-workspace .word-choices button{margin:0;font-size:1.35rem}
+.pw-workspace .word-choices button{margin:0;padding-inline:.35em;font-size:1.35rem;text-align:center}
 .pw-workspace .odd-choices button{display:flex;flex-direction:column;align-items:center;margin:0;padding:10px}
 .odd-picture{font-size:3.4rem;line-height:1.2}
 @media(max-width:480px){body dialog.word-games .page-choices:not(#a#b){grid-template-columns:repeat(2,minmax(0,1fr))}.word-games .page-choices>:last-child{grid-column:1/-1}}

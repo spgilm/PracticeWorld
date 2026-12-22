@@ -22,7 +22,9 @@ async function main() {
       // Cleared before opening, so the title that is read when a screen opens counts too.
       await speech.clearSpokenPhraseLog();
       await page.evaluate(path.open); await page.waitForTimeout(1500);
-      for (let i = 0; i < path.press; i++) { await speech.next(); }
+      // One step back first: opening a screen puts the focus on its title, and going on from there would skip it.
+      await speech.previous();
+      for (let i = 0; i <= path.press; i++) { await speech.next(); }
       const said = (await speech.spokenPhraseLog()).filter(Boolean), all = said.join(" ").toLowerCase().replace(/practice world/g, "practiceworld"), missing = path.words.filter(w => !all.includes(w));
       if (missing.length) missed++;
       report.push("## " + path.name, "", missing.length ? "**Not heard:** " + missing.join(", ") : "Every key word was heard.", "", ...said.map(s => "- " + s), "");

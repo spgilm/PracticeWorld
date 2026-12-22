@@ -1,6 +1,7 @@
 "use strict";
 /** My meeting: plan to lead your own planning meeting (ISP or IEP) and print a one-page summary. Pure data and cleaning. */
 const meetingKit = (() => {
+  /** Each part: id, title, question and sentence starters. @type {[string, string, string, string[]][]} */
   const parts = [
     [
       "about",

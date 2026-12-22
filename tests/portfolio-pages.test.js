@@ -8,7 +8,8 @@ const deepLink=require("../src/deep-link.js");
 const notes=require("../src/build-notes.js");
 const stats=require("../scripts/build-stats.js");
 const day=require("../src/day.js"),jobs=require("../src/job-community.js"),academy=require("../src/staff-academy.js");
-const known={story:jobs.stories.map(s=>s.id),place:day.catalog.map(c=>c[0]),game:day.games.map(g=>g[0]),course:academy.courses.map(c=>c.id),page:["home","places","play","skills","staff","all"]};
+const known={story:jobs.stories.map(s=>s.id),place:day.catalog.map(c=>c[0]),game:day.games.map(g=>g[0]),course:academy.courses.map(c=>c.id),page:["home","places","play","skills","staff","all"],
+  open:[...fs.readFileSync(path.join(root,"src/doors.js"),"utf8").matchAll(/\[\s*"([a-z0-9-]+)",\s*"/g)].map(m=>m[1]).concat(["my-day","academy","supporters","staff-talks"])};
 
 test("deep links accept only known screens",()=>{
   assert.deepEqual(deepLink.parse("#go=story:bus-late",known),{kind:"story",id:"skill-bus-late"});

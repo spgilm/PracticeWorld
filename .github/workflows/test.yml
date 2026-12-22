@@ -61,7 +61,6 @@ jobs:
       - name: Likely mistakes
         run: npx eslint src scripts eslint.config.js
       - name: Types
-        continue-on-error: true
         run: npx tsc -p jsconfig.json
   browser:
     needs: changes
