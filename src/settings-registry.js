@@ -3,10 +3,11 @@
 const practiceSettings = (() => {
   "use strict";
   const entries = [];
-  const DEVICE = "Saved things and this device";
+  const DEVICE = "Saved things and this device",
+    READING = "Reading and touch";
   // Groups in the order they appear. A setting that names its own group, or isn't listed, still gets a place.
   const places = {
-    "Reading comfort": [],
+    [READING]: [],
     Stories: ["reading", "choices", "story-help"],
     Sounds: ["sounds", "sound-volume"],
     "Home and town": ["simple", "guide", "interests", "goals", "celebrate", "sky", "real-photos"],
@@ -66,7 +67,7 @@ const practiceSettings = (() => {
       }
     };
   }
-  const api = { register, list: () => entries.slice(), flag, choice, order, placeOf, inGroup, DEVICE };
+  const api = { register, list: () => entries.slice(), flag, choice, order, placeOf, inGroup, DEVICE, READING };
   if (typeof module !== "undefined") module.exports = api;
   globalThis.practiceSettings = api;
   return api;

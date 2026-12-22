@@ -27,7 +27,7 @@ function openLessons(audience, practice = false) {
       "Lesson type",
       [
         ["topics", "Short lessons"],
-        ["more", audience === "student" ? "Daily living" : "Workplace safety"],
+        ["more", audience === "student" ? "Daily living" : "Safety at work"],
         ["stories", "Try a scenario"]
       ],
       mode,

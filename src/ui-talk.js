@@ -81,7 +81,9 @@ function openConversation(id) {
     const stage = el("div", undefined, "chat-stage"),
       chat = el("div");
     stage.append(sceneWithPeople(c.setting, "role-scene", c.cast));
-    page.replaceChildren(el("h3", c.title), stage, chat, button("Back to conversations", list));
+    const { scene, words } = storySpread(page, el("h3", c.title));
+    scene.append(stage);
+    words.append(chat, button("Back to conversations", list));
     chatPlayer(chat, c, {
       onEnd: state => {
         chat.append(

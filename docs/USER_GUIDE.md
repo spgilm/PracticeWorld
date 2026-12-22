@@ -192,7 +192,7 @@ under the picture. **Play preferences → Simplify scenery** hides the pictures.
 ### Story voice
 
 Many work and community stories have a recorded voice. Choose **My device's
-voice** under **Reading comfort** to use the device's voice instead.
+voice** under **Reading and touch** to use the device's voice instead.
 
 ## New on December 22, 2026
 

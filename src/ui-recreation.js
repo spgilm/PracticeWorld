@@ -332,7 +332,7 @@ function installPlayPreferences() {
     header.append(h, dialogExit(root, "Close preferences"));
     root.replaceChildren(header);
     const reading = el("fieldset");
-    reading.append(el("legend", "Reading and touch"));
+    reading.append(el("legend", practiceSettings.READING));
     for (const [key, label] of [
       ["text-first", "Fewer pictures"],
       ["roomy", "More space between words and lines"],
@@ -429,12 +429,14 @@ function installPlayPreferences() {
     // Settings added by individual features (Gus, sounds, celebrations, sky…), each under its own heading.
     for (const name of practiceSettings.order) {
       const items = practiceSettings.inGroup(name).filter(x => !(x.lockable && practiceDisplay.isLocked()));
-      const fun = name === practiceSettings.DEVICE ? saves : el("fieldset", undefined, "setting-group");
-      if (fun !== saves) {
+      // Two groups start with settings of their own.
+      const own = { [practiceSettings.DEVICE]: saves, [practiceSettings.READING]: reading }[name],
+        fun = own || el("fieldset", undefined, "setting-group");
+      if (!own) {
         if (!items.length) continue;
         fun.append(el("legend", name));
       }
-      root.append(fun);
+      if (own !== reading) root.append(fun);
       for (const item of items) {
         if (item.type === "toggle") {
           const row = el("label", item.label),

@@ -14,9 +14,9 @@ This checkpoint covers the transfer from Claude through the Phase 8 Codex passes
 - **Play preferences has named groups.** `places` in `src/settings-registry.js` says which group a setting goes under. Add a new setting's id there. The list at the top is made from the headings.
 - **Try as a guest** stays hidden until the server says guests are allowed, so it no longer shows for a second and disappears.
 - **VoiceOver works (192)** on `macos-15-intel`. The Apple silicon runners gave up after 15 minutes in line.
-- **Stories have two sides on a laptop.** `storySpread(page, heading)` in `src/ui-utils.js` returns a side for the picture and one for the words. Use it for any screen that shows a scene and asks a question. Phones stack the two.
+- **Stories have two sides on a laptop.** `storySpread(page, heading)` in `src/ui-utils.js` returns a side for the picture and one for the words. Stories, situations, shifts, staff talks, workdays, conversations, places in town, My apartment, the street and the town map use it. Use it for any screen with a picture and something to do. Phones stack the two.
 - **More screens in the sweep.** `DEEP` in `browser-tests/routes.js` opens screens that have no door of their own, by pressing buttons in order.
-- **Browser downloads can't hang a job.** Workflows install through `scripts/install-browsers.sh`, which gives up after four minutes and tries again. One hung download had cost a job its whole 40 minutes.
+- **A slow package server can't hang a job.** Workflows install browsers through `scripts/install-browsers.sh`. It gives up after three minutes, tries again, and then installs the browser alone. On December 22 one slow download cost a job its whole 40 minutes.
 - **The About page shows its twelve features as picture cards** instead of a list of links.
 - **State rules:** North Dakota, New Mexico and Delaware are settled from official pages. Ten states still have an open note.
 

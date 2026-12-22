@@ -116,5 +116,8 @@ function openDeepLink() {
 }
 if (typeof window !== "undefined")
   window.addEventListener("hashchange", () => {
-    if (/^#(?:go|academy|story|comic)=/.test(location.hash)) openDeepLink();
+    if (!/^#(?:go|academy|story|comic)=/.test(location.hash)) return;
+    // A link followed while a window is open replaces that window. It doesn't open behind or on top of it.
+    for (const open of [...document.querySelectorAll("dialog[open]")].reverse()) open.close();
+    openDeepLink();
   });

@@ -229,13 +229,14 @@ function pageChoices(label, pages, initial, select) {
 }
 
 /** A picture beside its words on wide screens, one above the other on phones.
- * Fills the page with the heading and the two sides, and returns the sides. */
+ * Fills the page with the heading, if there is one, and the two sides. Returns the sides.
+ * With nothing beside the words, they stay in the middle and the window keeps its size. */
 function storySpread(page, heading) {
   const spread = el("div", undefined, "story-spread"),
     scene = el("div", undefined, "story-scene"),
     words = el("div", undefined, "story-words");
   spread.append(scene, words);
-  page.replaceChildren(heading, spread);
+  page.replaceChildren(...(heading ? [heading] : []), spread);
   return { scene, words };
 }
 /** Native close usually restores focus synchronously. Its later close event

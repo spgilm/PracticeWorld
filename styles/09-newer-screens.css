@@ -657,3 +657,6 @@ audio.interview-video{background:none;border:0}
  body:not(.large,.letters-wider,.text-first) .story-spread:has(>.story-scene:empty){grid-template-columns:minmax(0,44rem);justify-content:center}
 }
 .story-scene:empty{display:none}
+@media(min-width:1000px){
+ body:not(.large,.letters-wider,.text-first) .story-spread :is(.room-picture,.map-picture,.chat-stage){margin-top:0}
+}

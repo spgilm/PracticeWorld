@@ -105,6 +105,8 @@ function openApartment(room = "living") {
     }
     if (id === "living") things.append(button("Paint studio", () => openPaint()));
     if (id === "kitchen") things.append(button("Cook it on screen", () => openCookAlong()));
-    page.replaceChildren(picture, el("h3", r.name), el("p", "Tap something in the picture, or pick from this list."), things, edit, say);
+    const { scene, words } = storySpread(page);
+    scene.append(picture);
+    words.append(el("h3", r.name), el("p", "Tap something in the picture, or pick from this list."), things, edit, say);
   }
 }

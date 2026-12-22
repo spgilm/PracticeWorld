@@ -56,9 +56,10 @@ function openTownPlace(id) {
   const page = el("div");
   dialog.append(page);
   function home() {
-    page.replaceChildren(sceneWithPeople(place.setting, "role-scene", place.cast), photoPack.figure(place.setting));
-    if (place.note) page.append(el("p", place.note, "place-note"));
-    page.append(el("p", "In this room: " + place.cast.join(" and ") + ".", "vs-note"), el("p", "Gus says: " + place.tip, "place-tip"));
+    const { scene, words } = storySpread(page);
+    scene.append(sceneWithPeople(place.setting, "role-scene", place.cast), photoPack.figure(place.setting));
+    if (place.note) scene.append(el("p", place.note, "place-note"));
+    scene.append(el("p", "In this room: " + place.cast.join(" and ") + ".", "vs-note"), el("p", "Gus says: " + place.tip, "place-tip"));
     const stories = jobCommunity.stories.filter(s => s.group === place.id);
     const list = el("div", undefined, "lesson-choices");
     for (const s of stories)
@@ -73,11 +74,11 @@ function openTownPlace(id) {
           "lesson-entry"
         )
       );
-    if (id === "rides") page.append(button("Book a practice ride", () => openRideBooking(), "vs-primary"));
-    page.append(el("h3", "Practice here"), list);
+    if (id === "rides") words.append(button("Book a practice ride", () => openRideBooking(), "vs-primary"));
+    words.append(el("h3", "Practice here"), list);
     if (place.routine) {
       const a = dayKit.find(place.routine);
-      page.append(
+      words.append(
         button(
           "Add “" + a.label + "” to My day",
           () => {
@@ -88,7 +89,7 @@ function openTownPlace(id) {
         )
       );
     }
-    page.append(
+    words.append(
       button("Back to Main Street", () => {
         dialog.close();
         openMainStreet();

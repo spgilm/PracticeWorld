@@ -78,3 +78,11 @@ test("How it's built notes switch on, are keyboard reachable and switch off",asy
   await page.getByRole("button",{name:"How it's built",exact:true}).click();
   await expect(page.locator(".build-note")).toHaveCount(0);
 });
+
+test("a link followed while a window is open replaces that window",async({page})=>{
+  await fresh(page,"#go=open:paint");
+  await expect(page.locator("dialog[open]")).toHaveCount(1);
+  await page.evaluate(()=>{ location.hash="#go=story:first-day"; });
+  await expect(page.getByRole("dialog",{name:"Work and community practice"})).toBeVisible();
+  await expect(page.locator("dialog[open]")).toHaveCount(1);
+});

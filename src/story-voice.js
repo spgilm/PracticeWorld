@@ -128,7 +128,7 @@ if (typeof window !== "undefined")
     // Any other speech or the Stop button ends the recording.
     practiceSettings.register({
       id: "story-voice",
-      group: "Reading comfort",
+      group: "Reading and touch",
       label: "Story voice",
       type: "select",
       options: [

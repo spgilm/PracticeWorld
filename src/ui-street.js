@@ -158,7 +158,11 @@ function openStreet(at) {
     button("Town map", () => openTownMap()),
     button("The sound of each place", () => openPlaceSounds("bus"))
   );
-  dialog.append(sky, view, controls, info, list, tools);
+  const page = el("div"),
+    { scene, words } = storySpread(page);
+  scene.append(sky, view, controls);
+  words.append(info, list, tools);
+  dialog.append(page);
   dialog.addEventListener("keydown", e => {
     if (
       e.target.closest("input,select,textarea,.sort-items") ||
@@ -311,13 +315,9 @@ function openTownMap(from) {
       box.append(b);
       list.append(button(d.name + (d.id === here ? " (you are here)" : ""), () => card(d.id)));
     });
-    page.replaceChildren(
-      h,
-      el("p", "Tap a place on the map, or pick it from the list. A flag means you’ve been there."),
-      box,
-      el("h4", "The same places as a list"),
-      list
-    );
+    const { scene, words } = storySpread(page, h);
+    scene.append(el("p", "Tap a place on the map, or pick it from the list. A flag means you’ve been there."), box);
+    words.append(el("h4", "The same places as a list"), list);
     ((focus && box.querySelector('[data-pin="' + focus + '"]')) || h).focus();
   }
   function card(id) {
@@ -334,8 +334,7 @@ function openTownMap(from) {
           "lesson-answer"
         )
       );
-    page.replaceChildren(
-      h,
+    storySpread(page, h).words.append(
       ...(who.length ? [el("p", "Here now: " + who.join(", ") + ".")] : []),
       ...(count ? [el("p", "Stories to practice: " + count + ".")] : []),
       ...(id === here
@@ -368,8 +367,7 @@ function openTownMap(from) {
       "Walk to " + M.the(id) + "."
     ])
       ol.append(el("li", t));
-    page.replaceChildren(
-      h,
+    storySpread(page, h).words.append(
       ol,
       button("I’m there. Go in", () => openDoor(id), "vs-primary"),
       button("Practice reading a bus schedule", () => openTravelTraining()),

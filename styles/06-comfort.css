@@ -138,6 +138,11 @@ dialog.quiet-space>button{text-align:center;justify-content:center}
 .sticker-card-tools button{margin:0;padding:.35rem .5rem;min-height:44px;font-size:.92rem;text-align:center;justify-content:center}
 body:is(.large,.letters-wider,.big-buttons) .sticker-card-tools{grid-template-columns:1fr}
 .daily-object small{display:block;font-weight:800;font-size:1em}
+/* Two or three choices fill the row instead of leaving an empty place beside them. */
+@media(min-width:481px){
+ body:not(.large,.letters-wider) dialog.pw-workspace .page-choices:not(.skills-groups):has(>:nth-child(2):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
+ body:not(.large,.letters-wider) #screen .panel .page-choices:has(>:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}
+}
 /* Four or seven choices sit four to a row, so one is never left alone underneath. */
 @media(min-width:601px){
  body:not(.large,.letters-wider,.big-buttons) dialog.pw-workspace .page-choices:not(.skills-groups):is(:has(>:nth-child(4):last-child),:has(>:nth-child(7):last-child)){grid-template-columns:repeat(4,minmax(0,1fr))}

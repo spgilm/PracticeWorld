@@ -1,11 +1,15 @@
 #!/usr/bin/env bash
-# Installs the browsers a workflow needs. A download that hangs is stopped after four minutes and tried again,
-# so one bad connection can't hold a job until its own time limit.
+# Installs the browsers a workflow needs. Ubuntu's package server is sometimes so slow that a job hangs until its
+# own time limit, so each try has three minutes. If the extra system packages still don't come, the browser alone
+# is enough: GitHub's computers already have what Chromium needs.
 # Usage: bash scripts/install-browsers.sh chromium
 set -u
-for try in 1 2 3; do
-  timeout --kill-after=10 240 npx playwright install --with-deps "$@" && exit 0
+printf 'Acquire::Retries "3";\nAcquire::http::Timeout "20";\nDPkg::Lock::Timeout "60";\n' | sudo tee /etc/apt/apt.conf.d/99-patient >/dev/null
+for try in 1 2; do
+  timeout --kill-after=10 180 npx playwright install --with-deps "$@" && exit 0
   echo "::warning::Installing $* did not finish on try $try."
-  sleep 5
+  # A stopped install can leave the package tool running and holding its lock.
+  sudo pkill -9 -x apt-get
+  sudo dpkg --configure -a
 done
-exit 1
+timeout --kill-after=10 300 npx playwright install "$@"

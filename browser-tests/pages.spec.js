@@ -204,7 +204,7 @@ for(const [width,height,large] of [[320,640,true],[390,844,false],[844,390,false
    await inspect(name);
    if(name==="Skills" || name==="Staff"){
     await press(page,name==="Skills"?"Everyday lessons":"Staff lessons");
-    await press(dialog,name==="Skills"?"Daily living":"Workplace safety");
+    await press(dialog,name==="Skills"?"Daily living":"Safety at work");
     await inspect(name+" lessons");
     await page.keyboard.press("Escape");
    }

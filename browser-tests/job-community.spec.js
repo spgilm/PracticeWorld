@@ -118,3 +118,15 @@ test("on a laptop a story shows its picture beside the words, and every choice w
   await page.setViewportSize({width:390,height:844});
   expect(await sides()).toEqual({beside:false,under:true});
 });
+
+test("places, talks, rooms, the street and the map also put the picture beside the words on a laptop",async({page})=>{
+  await page.setViewportSize({width:1280,height:800});
+  await page.goto(url);
+  for(const [open,what] of [["openTownPlace","pharmacy"],["openConversation","cv-lunch"],["openApartment","kitchen"],["openStreet","thrift"],["openTownMap",undefined]]){
+    await page.evaluate(([f,id])=>window[f](id),[open,what]);
+    const dialog=page.getByRole("dialog").last();
+    await expect(dialog.locator(".story-scene svg").first()).toBeVisible();
+    expect(await dialog.evaluate(d=>{ const at=q=>d.querySelector(q).getBoundingClientRect(); return at(".story-words").left>=at(".story-scene").right; }),open).toBe(true);
+    await dialog.locator(".dialog-exit").click();
+  }
+});

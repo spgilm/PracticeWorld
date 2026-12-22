@@ -253,7 +253,7 @@ dialog.pw-workspace .page-choices { grid-template-columns:repeat(3,minmax(0,1fr)
 dialog.pw-workspace .page-choices button { margin:0; max-width:100% }
 .pw-workspace li { margin-block:.5rem; overflow-wrap:anywhere }
 .pw-workspace li button { margin-left:.75rem }
-.pw-workspace select { width:100%; min-width:0; border:2px solid #64809f; border-radius:10px; background:white; color:#183652 }
+.pw-workspace select { width:100%; min-width:0; min-height:48px; border:2px solid #64809f; border-radius:10px; background:white; color:#183652 }
 .pw-workspace section h3 {margin:0 0 .5rem}
 .pw-workspace .world-quick-tile {margin:0 0 6px; gap:12px}
 .pw-workspace .world-quick-tile .world-sticker {width:60px;height:48px}

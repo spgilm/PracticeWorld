@@ -113,7 +113,7 @@ if (typeof practiceSettings !== "undefined")
   ]) {
     practiceSettings.register({
       id,
-      group: "Reading comfort",
+      group: "Reading and touch",
       label,
       type: "select",
       options: [
