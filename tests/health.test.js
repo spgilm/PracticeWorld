@@ -39,6 +39,13 @@ test("every allergy in a food is on its label, dates compare, and each question 
   assert.doesNotMatch(JSON.stringify(F.foods),/calorie|gram|weight|diet/i);
   assert.ok(allergiesFrom("I am allergic to peanuts").length);
 });
+test("someone who can’t point, or doesn’t want to, has a card to show",()=>{
+  assert.equal(B.other.length,3); for(const [name,lines] of B.other){ assert.ok(name&&lines.length>=2); for(const l of lines) assert.match(l,/[.?]$/); } assert.ok(B.other.some(o=>/rather not say/.test(o[0])));
+});
+test("ideas for right now come from the plan, own words first, and an empty plan has none",()=>{
+  assert.deepEqual(C.ideas(C.clean(null)),[]);
+  assert.deepEqual(C.ideas(C.clean({helps:{picks:["A walk","My music"],own:"My blue blanket"},people:{picks:["Talk less"]},bothers:{picks:["Loud noise"]}})),["My blue blanket","A walk","My music","Talk less"]);
+});
 test("the calm plan is cleaned, and danger always leads to a person, 988 and 911",()=>{
   const plan=C.clean({helps:{picks:["A walk","Something else"],own:"my <i>cat</i>"},evil:1});
   assert.deepEqual(C.lines(plan),[{name:"What helps me",items:["A walk","my i cat /i"]}]);

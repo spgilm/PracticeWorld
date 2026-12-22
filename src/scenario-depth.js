@@ -215,6 +215,29 @@ skill-out-vote|privacy|At dinner, someone asks who you voted for.|Say it’s pri
 skill-out-crossing|safety|The new light works, but cars still turn in front of you.|Wait until the cars have stopped|Tell the town what I see
 skill-out-visit|health|The clinic calls. They want to move your next visit to the morning.|Say mornings don’t work for me|Ask about a ride for that time
 skill-out-storm|safety|Another day, you’re out on your own when the sky gets dark.|Go into the nearest building|Check the alert on my phone
+skill-tg-invite|social|Two weeks later, Jordan invites you to something you don’t like.|Say no kindly, and thank her|Offer something we’d both like
+skill-tg-changed|boundary|Next time, you’re the one who wants to let go.|Say “I need a break”|Let go and step back
+skill-tg-pace|social|A new friend sends you twenty messages a day.|Tell them how many I like|Answer once, in the evening
+skill-tg-meant|social|The next plan says “the usual place.”|Ask which one, and send a picture|Say the street name
+skill-tg-hugs|boundary|At the next party, a new person asks “Hug?” first.|Say no thanks, and wave|Say yes if I want to this time
+skill-tg-date|safety|Before the second date, plans change at the last minute.|Tell my friend the new place|Say I’d like to keep the first plan
+skill-tg-over|safety|A month later, you see Alex at the bus stop.|Stand near other people|Nod and take the next bus
+skill-tg-plan|boundary|At work, someone asks why your hair is blue.|Say “Because I like it”|Change the subject
+skill-tg-birthday|social|A friend asks why they weren’t invited.|Say it was a small one this year|Offer to do something, just us two
+skill-tg-copy|safety|A few days later, you hear the same voices on the bus.|Sit near the driver|Get off and call someone I trust
+skill-tg-sad|boundary|A friend wants to help you, and gives you ten ideas.|Say “I just want company”|Pick one and leave the rest
+skill-tg-holiday|grief|In January, a song comes on that she loved.|Listen to it all|Turn it off, and that’s okay, too
+skill-hv-list|health|At the next visit, there’s a new doctor who doesn’t know you.|Give them my list first|Ask for a minute to say who I am
+skill-hv-move|health|On Thursday, your ride is late.|Call the clinic and say so|Ask for a later time the same day
+skill-hv-unclear|health|On Friday, your ankle still hurts.|Call and ask what to do next|Read my paper again first
+skill-hv-notice|health|Two days later, you remember the name of the cream.|Call and tell them|Write it down for the next visit
+skill-hv-who|privacy|Your aunt asks what the doctor said.|Say it’s private|Tell her only one thing
+skill-hv-hospital|health|In the afternoon, a new nurse starts her shift.|Show her my card|Ask her to read the front of my file
+skill-hv-worse|health|A few weeks later, you wait at the dentist and feel sick.|Tell the desk right away|Ask to lie down
+skill-hv-home|health|After three days, two parts of your paper say different things.|Call the number and ask|Ask someone to read it with me, then call
+skill-hv-label|health|Next month, the pills are white and round again, but smaller.|Ask the pharmacist before I take one|Put the old bottle next to it and ask
+skill-hv-dentist|health|Next time, another dentist is there.|Tell her my stop sign before we start|Ask for Alex
+skill-hv-cake|food|A week later, a coworker brings cookies with a label.|Read the label myself|Ask someone to read it to me
 skill-dating-app|boundary|The person suggests a last-minute change to a private location.|Keep my public plan or cancel|Talk with someone I trust before deciding
 skill-jealous|boundary|You feel jealous again when your partner makes other plans.|Take time to notice my feeling without controlling them|Ask to talk when we both want to
 skill-break-up|boundary|Your former partner sends another message asking to meet.|Choose whether I want to respond|Ask a trusted person to help me set a boundary

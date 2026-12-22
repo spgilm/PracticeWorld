@@ -64,3 +64,7 @@ test("a weather plan goes on from what was picked, and the town remembers a stor
   await page.evaluate(async()=>{ practiceSettings.flag("practiceworld.town-memory.v1",true).set(false); document.querySelectorAll("dialog[open]").forEach(x=>x.close()); await openTownPlace("communitycenter"); });
   await expect(page.locator("dialog.town-place")).toBeVisible(); await expect(page.locator(".place-memory")).toHaveCount(0);
 });
+test("a feeling can stay without a word, and someone else’s guess can be wrong",async({page})=>{
+  const d=await start(page,"feelings"); await d.locator(".pick-chip",{hasText:"I’d rather not say"}).click(); await press(d,"Next"); await press(d,"Skip this part"); await press(d,"See my card");
+  await expect(d.locator(".kit-card li")).toHaveCount(1); await press(d,"Then something changes"); await expect(d.locator(".kit-ask")).toContainText("rather not say"); await press(d,"“Maybe later”"); await press(d,"Go on"); await expect(d.locator(".kit-card")).toContainText("I’d rather not say");
+});

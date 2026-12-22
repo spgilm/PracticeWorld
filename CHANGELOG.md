@@ -14,6 +14,8 @@ The first of [items 201 to 500](docs/ROADMAP-201-500.md).
 - **"Say it my way" asks when it isn't sure:** it shows one or two answers someone may have meant, and they decide.
 - **Running my home:** eleven stories and eleven hands-on activities, such as shopping when things are sold out, checking a receipt, sorting mail, planning meals, comparing apartments and fixing a full day.
 - **Out in town:** fourteen stories and fourteen hands-on activities, from a wrong platform to a town meeting and a voting plan. People in town can remember a story you finished.
+- **People and feelings:** twelve stories and twelve hands-on activities about invitations, a changed mind, space, dates, breaking up, bullying, helping a friend and missing someone. My calm plan can offer one idea at a time.
+- **Health visits, my way:** eleven stories and ten hands-on activities about asking, privacy, the hospital desk, going home, the pharmacy, the dentist and a food allergy.
 - **The talk board knows more places:** home, a bank or office, a library, a salon, a gym, a theater and outside. In a story, the words for that place come first.
 - **What is saved here** lists everything the browser keeps, in plain words, with a way to delete one kind or all of it.
 - **Chapters say what they remember,** and one series can start again without the others.

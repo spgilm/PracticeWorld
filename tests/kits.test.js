@@ -81,3 +81,22 @@ test("people in town remember a finished story, the newest first, and only in th
   const found={"skill-out-try":["wait","drum"],"skill-cc-club":["visit"],"skill-loss":["x"]}; assert.match(M.says("communitycenter",found).text,/club asked/); delete found["skill-cc-club"]; assert.match(M.says("communitycenter",found).text,/drums start/); assert.equal(M.says("communitycenter",{"skill-out-try":["wait"]}).who,"Gus");
   for(const f of [{},null,{"skill-out-try":[]},{"skill-out-try":"x"}]) assert.equal(M.says("communitycenter",f),null); assert.equal(M.says("nowhere",found),null);
 });
+
+test("the people activities give help lines where they matter, and always a way to say nothing",()=>{
+  const people=areas.find(a=>a.id==="people"), okay=by("okay"); assert.ok(okay.items.filter(i=>/hurts|takes my money|can’t see/.test(i[1])).every(i=>i[3].join()==="help"),"danger isn’t a thing to talk over with the person who does it");
+  assert.ok(okay.then.choices.some(c=>/1-800-799-7233/.test(c.say))&&okay.then.choices.some(c=>/don’t want to say/.test(c.label))); assert.match(by("feelings").done,/988/);
+  assert.ok(by("feelings").parts[0].options.some(o=>o[0]==="unsure")&&by("feelings").parts[0].options.some(o=>o[0]==="private"));
+  assert.doesNotMatch(JSON.stringify(people),/\b(therapy|therapist|diagnos|disorder|get over it|cheer up|should feel)\b/i);
+  const together=stories.filter(s=>s.group==="together"); assert.equal(together.length,11);
+  for(const s of together) assert.doesNotMatch(JSON.stringify(s.nodes),/\b(your fault that|you deserved|cure|heal)\b/i,s.id);
+  const over=stories.find(s=>s.id==="skill-tg-over"); assert.match(over.nodes.safe.text,/wasn’t your fault/); assert.match(over.nodes.hotline.text,/1-800-799-7233/);
+});
+
+test("the health activities and stories only practice talking: no illness is named as an answer, no dose, no test call",()=>{
+  const health=areas.find(a=>a.id==="health"), text=JSON.stringify(health), talk=stories.filter(s=>s.group==="healthtalk"); assert.equal(talk.length,11);
+  for(const t of [text,...talk.map(s=>JSON.stringify(s))]){ assert.doesNotMatch(t,/\b\d+ ?(mg|ml|milligrams|pills|tablets|doses)\b/i); assert.doesNotMatch(t,/\b(you have|you’ve got) (a |an )?(infection|disease|illness|fever|condition)\b/i); assert.doesNotMatch(t,/practice (a )?call(ing)? 911|test 911/i); }
+  for(const id of ["goinghome","label","allergy","private"]) assert.ok(by(id).sources?.length,id+" says where it comes from");
+  assert.ok(by("private").parts[0].options.some(o=>o[0]==="alone")); assert.match(JSON.stringify(by("allergy").items.find(i=>i[0]==="think")),/isn’t sure/);
+  // Medicine that looks different is always a question for the pharmacist, before it is taken.
+  assert.match(talk.find(s=>s.id==="skill-hv-label").nodes.phone.text,/ask first/);
+});

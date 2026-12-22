@@ -878,10 +878,13 @@ audio.interview-video{background:none;border:0}
 .kits .kit-paper .kit-line>:nth-child(2){font-weight:800}
 .kits .kit-paper .kit-line.is-found{background:#d6f0e4;outline:2px solid #0d7a6f}
 .kit-paper.is-sheet .kit-line>*{flex:1 1 10rem}
+.kits .kit-paper.is-label{background:#fff;border:3px solid #214f84;border-radius:14px}
 .kits .kit-paper.is-board{background:#12243f;border-color:#12243f;color:#ffe08a;border-radius:12px}
 .kits .kit-paper.is-board .kit-line{color:#ffe08a;border-bottom-color:#4a628a}
 .kits .kit-paper.is-board .kit-line:hover{background:#1f3961}
 .kits .kit-paper.is-board .kit-line.is-found{background:#0d5b52;color:#fff;outline-color:#ffe08a}
+.calm-idea{margin:14px 0;padding:22px 18px;border-radius:18px;background:#e6f1fb;color:#142b50;text-align:center;font-size:1.5rem;font-weight:800}
+.high-contrast-play .calm-idea{background:#fff;color:#000;border:2px solid #000}
 .place-memory{padding:10px 14px;border-left:5px solid #0d7a6f;border-radius:0 12px 12px 0;background:#e6f6f2;color:#123f3a}
 .kit-card{margin:12px 0;padding:14px 18px;border:3px solid #0d7a6f;border-radius:18px;background:#fff;color:#142b50}
 .kit-card h4{margin:.5rem 0 .1rem}

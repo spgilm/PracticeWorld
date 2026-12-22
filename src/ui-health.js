@@ -126,6 +126,13 @@ function openBodyMap() {
         draw
       ),
       both,
+      // Pointing isn't the only answer, and not answering is one, too (item 370).
+      el("h4", "Or say it another way"),
+      (() => {
+        const box = el("div", undefined, "day-actions");
+        for (const [name, lines] of B.other) box.append(button(name, () => showCardBig("Show this card", lines)));
+        return box;
+      })(),
       ...(kept
         ? [
             button("Open the card I kept", () => {
@@ -237,7 +244,9 @@ function openHealthCards(which = "visit") {
       announce("This browser is not saving right now.");
     }
   };
-  dialog.append(el("p", "You pick what goes on each card. It stays on this device until you print or show it.", "vs-note"));
+  dialog.append(
+    el("p", "You pick what goes on each card. Every part can stay empty. It stays on this device until you print or show it.", "vs-note")
+  );
   dialog.append(
     pageChoices(
       "Which card",
@@ -262,6 +271,21 @@ function openHealthCards(which = "visit") {
           save();
         };
         label.append(own);
+        // Each part can go on its own, without touching the rest of the card (item 378).
+        const clear = button("Clear this part", () => {
+          const old = data[id][f.id];
+          data[id][f.id] = H.clean(null)[id][f.id];
+          save();
+          draw(id);
+          page.querySelector('[data-clear="' + f.id + '"]')?.focus();
+          undoNote("“" + f.name + "” was cleared.", () => {
+            data[id][f.id] = old;
+            save();
+            draw(id);
+          });
+        });
+        clear.setAttribute("aria-label", "Clear this part: " + f.name);
+        clear.dataset.clear = f.id;
         box.append(
           pickRow(
             f.name,
@@ -273,7 +297,8 @@ function openHealthCards(which = "visit") {
             },
             true
           ),
-          label
+          label,
+          clear
         );
         return box;
       });
@@ -459,12 +484,15 @@ function openCalmPlan() {
       h = el("h3", at + 1 + " of 4: " + p.name),
       own = el("input"),
       label = el("label", "In my own words", "vs-field"),
-      nav = el("div", undefined, "day-actions");
+      nav = el("div", undefined, "day-actions"),
+      // Any part can stay empty, and nothing is said about it.
+      forward = () => (at === 3 ? "See my plan" : v.picks.length || v.own.trim() ? "Next" : "Skip this part");
     h.tabIndex = -1;
     own.maxLength = C.TEXT;
     own.value = v.own;
     own.oninput = () => {
       v.own = own.value;
+      next.textContent = forward();
       save();
     };
     label.append(own);
@@ -474,20 +502,18 @@ function openCalmPlan() {
       h2();
     });
     back.disabled = !at;
-    nav.append(
-      back,
-      button(
-        at < 3 ? "Next" : "See my plan",
-        () => {
-          if (at < 3) {
-            at++;
-            draw();
-            h2();
-          } else show();
-        },
-        "vs-primary"
-      )
+    const next = button(
+      forward(),
+      () => {
+        if (at < 3) {
+          at++;
+          draw();
+          h2();
+        } else show();
+      },
+      "vs-primary"
     );
+    nav.append(back, next);
     page.replaceChildren(
       h,
       el("p", p.about),
@@ -497,6 +523,7 @@ function openCalmPlan() {
         () => v.picks,
         t => {
           v.picks = v.picks.includes(t) ? v.picks.filter(x => x !== t) : [...v.picks, t].slice(-6);
+          next.textContent = forward();
           save();
         },
         true
@@ -507,6 +534,34 @@ function openCalmPlan() {
     );
   }
   const h2 = () => page.querySelector("h3").focus();
+  /** One idea at a time. Any of them can be passed over, and stopping is an answer, too. */
+  function use(turn = 0) {
+    const ideas = C.ideas(plan),
+      idea = ideas[turn % ideas.length],
+      h = el("h3", "Right now"),
+      tools = el("div", undefined, "day-actions");
+    h.tabIndex = -1;
+    const rest = text => {
+      const top = el("h3", "Okay"),
+        more = el("div", undefined, "day-actions");
+      top.tabIndex = -1;
+      more.append(
+        button("Quiet space", openQuietSpace),
+        button("Show me another idea", () => use(turn + 1)),
+        button("Back to my plan", show)
+      );
+      page.replaceChildren(top, el("p", text, "calm-idea"), more, needNow());
+      top.focus();
+    };
+    tools.append(
+      button("I’ll do this", () => rest("Take all the time you need. You can stop whenever you like."), "vs-primary"),
+      ...(ideas.length > 1 ? [button("Another idea", () => use(turn + 1))] : []),
+      button("None of these", () => rest("That’s fine. You don’t have to do anything right now.")),
+      button("Back to my plan", show)
+    );
+    page.replaceChildren(h, el("p", "You could try this:"), el("p", idea, "calm-idea"), tools, needNow());
+    h.focus();
+  }
   function show() {
     const lines = C.lines(plan),
       h = el("h3", "My calm plan"),
@@ -524,6 +579,7 @@ function openCalmPlan() {
     }
     if (!lines.length) box.append(el("p", "Your plan is empty. You can fill in one part or all four."));
     tools.append(
+      ...(C.ideas(plan).length ? [button("I’d like to use it now", () => use(), "vs-primary")] : []),
       button("Show it big", () => showCardBig("My calm plan", lines), "vs-primary"),
       button("Print a wallet card", () => {
         const w = el("div", undefined, "wallet-card calm-wallet");

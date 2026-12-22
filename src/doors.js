@@ -141,6 +141,8 @@ if (typeof window !== "undefined") {
     ],
     ["my-home", "Running my home", "home", "rose", () => openKits("home")],
     ["out-in-town", "Out in town", "bus", "sky", () => openKits("town")],
+    ["people-feelings", "People and feelings", "heart", "lilac", () => openKits("people")],
+    ["health-visits", "Health visits, my way", "heart", "mint", () => openKits("health")],
     ["recipes", "Recipes", "cafe", "sun", () => openRecipes()],
     ["chores", "Chore chart", "calendar", "mint", () => openChores()],
     ["grocery-trip", "Grocery trip", "shop", "sky", () => openGroceryTrip()],

@@ -18,7 +18,8 @@ function openFeelingsPractice() {
           "Faces, eyebrows and what is happening are all clues to how someone feels. If you aren’t sure, you can ask: “Are you okay?”",
           "lesson-outcome"
         ),
-        button("Start again", () => show(0), "vs-primary")
+        button("Start again", () => show(0), "vs-primary"),
+        button("Find words for how I feel", () => openKits("feelings"))
       );
       heading.focus();
       return;

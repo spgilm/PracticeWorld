@@ -82,6 +82,8 @@ const calmPlan = (() => {
     parts
       .map(p => ({ name: p.name, items: [...plan[p.id].picks, ...(plan[p.id].own ? [plan[p.id].own] : [])] }))
       .filter(x => x.items.length);
+  /** Ideas to try now, one at a time: what helps, then what people can do. The person's own words come first (item 364). */
+  const ideas = plan => ["helps", "people"].flatMap(id => [...(plan[id].own ? [plan[id].own] : []), ...plan[id].picks]);
   /** If someone may get hurt, a person comes first. */
   const now = Object.freeze({
     ask: "I might hurt myself, or someone is hurting me",
@@ -106,6 +108,6 @@ const calmPlan = (() => {
       return false;
     }
   };
-  return { KEY, TEXT, parts, clean, lines, now, load, save };
+  return { KEY, TEXT, parts, clean, lines, ideas, now, load, save };
 })();
 if (typeof module === "object" && module.exports) module.exports = calmPlan;

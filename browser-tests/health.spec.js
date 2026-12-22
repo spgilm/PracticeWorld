@@ -47,6 +47,18 @@ test("a calm plan is made with pictures only and stays after a reload",async({pa
   await expect(d.locator(".big-card li")).toHaveCount(4);
   await d.locator(".urgent-box summary").click(); await expect(d.locator(".urgent-box")).toContainText("988");
 });
+test("where it hurts can be said without pointing, and one part of a card can go on its own",async({page})=>{
+  await page.goto(url); await page.evaluate(()=>openBodyMap()); await press(page.getByRole("dialog",{name:"Show where it hurts"}),"I’d rather not say here"); await expect(page.locator("dialog.show-card")).toContainText("somewhere private");
+  await page.evaluate(()=>{ document.querySelectorAll("dialog[open]").forEach(d=>d.close()); return openHealthCards(); });
+  const d=page.getByRole("dialog",{name:"My health cards"}); await d.locator(".pick-chip",{hasText:"A check-up"}).click(); await d.locator(".pick-chip",{hasText:"Will it hurt?"}).click();
+  await press(d,"Clear this part: Why I’m here"); await expect(d.locator('.pick-chip[aria-pressed="true"]')).toHaveCount(1); await expect(d.getByRole("button",{name:"Clear this part: Why I’m here"})).toBeFocused();
+});
+test("the calm plan shows one idea at a time, and passing on all of them is fine",async({page})=>{
+  await page.goto(url); await page.evaluate(()=>{ localStorage.setItem("practiceworld.calm-plan.v1",JSON.stringify({helps:{picks:["A walk","My music"],own:""}})); return openCalmPlan(); });
+  const d=page.getByRole("dialog",{name:"My calm plan"});
+  await press(d,"I’d like to use it now"); await expect(d.locator(".calm-idea")).toHaveText("A walk"); await press(d,"Another idea"); await expect(d.locator(".calm-idea")).toHaveText("My music");
+  await press(d,"None of these"); await expect(d.locator(".calm-idea")).toContainText("You don’t have to do anything"); await press(d,"Back to my plan"); await press(d,"Change it"); await expect(d.getByRole("button",{name:"Skip this part"})).toBeVisible();
+});
 test("with reduced motion each move is two still pictures; seated has its own words",async({page})=>{
   await page.emulateMedia({reducedMotion:"reduce"});
   await page.goto(url); await page.evaluate(()=>openMovement());

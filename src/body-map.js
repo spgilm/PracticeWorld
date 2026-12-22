@@ -32,6 +32,12 @@ const bodyMap = (() => {
       ["heel", "Heel", "back", 36, 96]
     ].map(a => Object.freeze({ id: a[0], name: a[1], side: a[2], x: a[3], y: a[4] }))
   );
+  /** For someone who can't point to it or doesn't want to: what the button says, and the card it shows. */
+  const other = Object.freeze([
+    ["It’s all over", ["I feel it all over my body.", "Please ask me questions I can answer with yes or no."]],
+    ["I’m not sure where", ["Something is wrong, and I can’t say where.", "Please ask me questions I can answer with yes or no."]],
+    ["I’d rather not say here", ["I’d rather not say this here.", "Can we talk somewhere private?"]]
+  ]);
   const feels = Object.freeze([
     ["sharp", "Sharp", "📌"],
     ["sore", "Sore", "🥊"],
@@ -84,6 +90,6 @@ const bodyMap = (() => {
     start: label(starts, raw?.start) ? raw.start : "",
     amount: label(amounts, raw?.amount) ? raw.amount : ""
   });
-  return { KEY, areas, feels, starts, amounts, urgent, hurry, find, isUrgent, sentences, clean };
+  return { other, KEY, areas, feels, starts, amounts, urgent, hurry, find, isUrgent, sentences, clean };
 })();
 if (typeof module === "object" && module.exports) module.exports = bodyMap;
