@@ -1,0 +1,29 @@
+name: Live site
+# Runs after the checks pass on main. Render deploys at that point, so this waits for the new version and confirms it.
+on:
+  workflow_run:
+    workflows: [PracticeWorld checks]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: live-site
+  cancel-in-progress: true
+jobs:
+  live:
+    if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      SHA: ${{ github.event.workflow_run.head_sha || github.sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.SHA }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: RENDER_GIT_COMMIT=$SHA node scripts/build.js
+      - run: RENDER_GIT_COMMIT=$SHA node scripts/observe-deployment.js

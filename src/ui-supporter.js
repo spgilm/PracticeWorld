@@ -95,5 +95,3 @@ function showSupporterView(){
   tools.append(button("Print summary",()=>printSheet("Practice summary"+(who?" for "+who:""),[summary.cloneNode(true),goalBox.cloneNode(true),stickers.cloneNode(true)])),button("Open goals",()=>{ dialog.close(); openGoals(); }));
   dialog.append(summary,el("h3","Recently"),recent.length?list:el("p","Nothing practiced yet.","vs-note"),goalBox,stickers,notesLabel,lock,tools);
 }
-practiceSettings.register({id:"goals",label:"My goals",type:"action",run:openGoals});
-practiceSettings.register({id:"supporter",label:"Supporter view",type:"action",run:openSupporterView});

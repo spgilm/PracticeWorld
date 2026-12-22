@@ -52,14 +52,22 @@ const assets = [
 // Hash the same Buffer written to disk, one asset at a time to bound memory.
 // Render sets RENDER_GIT_COMMIT during its build. With a commit, heavy files load from jsDelivr for that exact commit.
 const commit = /^[0-9a-f]{40}$/.test(process.env.RENDER_GIT_COMMIT || "") ? process.env.RENDER_GIT_COMMIT : null;
-const manifest = assets.map(asset => {
-  const bytes = asset === "src/build-info.js"
-    ? Buffer.from("globalThis.practiceBuild={commit:" + JSON.stringify(commit) + "};\n")
-    : fs.readFileSync(path.join(root, asset));
+// Scripts are also joined into a few files, so a phone asks for four instead of a hundred (scripts/bundle.js).
+const bundler = path.join(__dirname, "bundle.js");
+const plan = fs.existsSync(bundler) ? require(bundler).plan(root) : null;
+const buildInfo = Buffer.from("globalThis.practiceBuild={commit:" + JSON.stringify(commit) + (plan ? ",bundles:" + JSON.stringify(plan.groups) : "") + "};\n");
+const contentOf = asset => asset === "src/build-info.js" ? buildInfo
+  : asset === "index.html" && plan ? Buffer.from(plan.html)
+  : fs.readFileSync(path.join(root, asset));
+/** Writes one file and returns its manifest entry. `joined` marks a script whose code is also in a bundle, so offline saving skips it. */
+function ship(asset, bytes, joined) {
   fs.mkdirSync(path.dirname(path.join(out, asset)), { recursive: true });
   fs.writeFileSync(path.join(out, asset), bytes);
-  return { path: asset, sha256: crypto.createHash("sha256").update(bytes).digest("hex") };
-});
+  return { path: asset, sha256: crypto.createHash("sha256").update(bytes).digest("hex"), ...(joined ? { joined: true } : {}) };
+}
+const inBundle = new Set(plan ? plan.bundles.flatMap(b => b.files) : []);
+const manifest = assets.map(asset => ship(asset, contentOf(asset), inBundle.has(asset)));
+if (plan) for (const b of plan.bundles) manifest.push(ship(b.path, Buffer.from(require(bundler).join(b.files, file => contentOf(file).toString("utf8")))));
 
 fs.writeFileSync(path.join(out, "manifest.json"), JSON.stringify(manifest, null, 2) + "\n");
 // Counts for the About page, the case study and "How it's built" (skipped if the stats script is absent).

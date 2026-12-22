@@ -82,7 +82,6 @@ function openAccount(){
   else acct.restore().then(draw).catch(()=>{});
 }
 
-practiceSettings.register({id:"account",label:"Account (optional)",type:"action",run:openAccount});
 // A sign-in link brings the person back here: finish signing in and show the Account screen.
 if(globalThis.practiceAccount&&accountKit.authReturn()){
   practiceAccount.restore().then(s=>{

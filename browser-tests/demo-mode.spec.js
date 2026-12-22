@@ -18,7 +18,7 @@ test("demo mode fills every main screen and leaving restores the visitor's own d
   await page.evaluate(()=>dayWorkspace.openMyDay());
   await expect(page.locator("#screen")).toContainText("Feed Biscuit");
   // 3 My tools → About me is filled in.
-  await page.evaluate(()=>myToolsPage.open());
+  await page.evaluate(()=>openMyTools());
   await expect(page.locator("#screen")).toContainText("My tools");
   // 4 Interview studio → strengths picked.
   await page.evaluate(()=>openInterviewStudio());

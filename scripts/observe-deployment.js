@@ -1,33 +1,48 @@
-// Read-only production observation. Match every expected asset against the local manifest; never trigger a deployment or treat HTTP reachability as byte identity.
 "use strict";
-// Read-only observation; no deployment operation, credentials, or participant data.
+/**
+ * Confirms that the live site is serving this commit. Read-only: no deployment, sign-in or participant data.
+ *  1. Waits until src/build-info.js on the site names the expected commit. Render deploys after the checks pass.
+ *  2. Compares the site's manifest.json with the one built here. It holds a hash for every published file.
+ *  3. Downloads the files the app starts with and checks their hashes, and asks for a spread of others by name only.
+ * It used to download every file on every push, about 24 MB of the 5 GB the free plan allows in a month.
+ */
 const fs = require("node:fs");
 const crypto = require("node:crypto");
-const base = "https://practiceworld.onrender.com/";
-/**
- * Fetch the exact public asset and compare it with the local deterministic manifest.
- * @param {{path:string,sha256:string}} asset Authored build asset.
- * @returns {Promise<object>} Observation, not a deployment action.
- */
-async function observe(asset) {
-  try {
-    const response = await fetch(new URL(asset.path, base), { signal: AbortSignal.timeout(12000), cache: "no-store" });
-    if (!response.ok) return { path: asset.path, status: response.status, match: false };
-    const bytes = Buffer.from(await response.arrayBuffer());
-    const sha256 = crypto.createHash("sha256").update(bytes).digest("hex");
-    return { path: asset.path, status: response.status, match: sha256 === asset.sha256, sha256 };
-  } catch (error) {
-    return { path: asset.path, match: false, error: error.message };
-  }
+const base = process.env.LIVE_URL || "https://practiceworld.onrender.com/";
+const WAIT_MS = Number(process.env.LIVE_WAIT_MS || 15 * 60 * 1000), EVERY_MS = 15000;
+
+const get = (file, options = {}) => fetch(new URL(file, base), { signal: AbortSignal.timeout(20000), cache: "no-store", ...options });
+const hash = bytes => crypto.createHash("sha256").update(bytes).digest("hex");
+const sleep = ms => new Promise(done => setTimeout(done, ms));
+
+/** The commit the site says it was built from, or null. */
+async function liveCommit() {
+  try { return /commit:"([0-9a-f]{40})"/.exec(await (await get("src/build-info.js")).text())?.[1] || null; } catch { return null; }
 }
-(async () => {
-  const manifest = JSON.parse(fs.readFileSync("dist/manifest.json", "utf8"));
-  const required=["index.html","style.css","src/audio.js","src/recorded-voice.js","src/ui-character.js","src/ui-roomview.js","src/roomview.js","src/dialogue-bank.js",...Array.from({length:8},(_,i)=>"src/dialogue-clips-"+i+".js"),...Array.from({length:4},(_,i)=>"src/dialogue-extra-"+i+".js")];
-  const critical=manifest;
-  const results = await Promise.all(critical.map(observe));
-  console.log("PW_LIVE_OBSERVATION " + JSON.stringify(results));
-  if (!required.every(path=>results.some(item=>item.path===path)) || results.length !== manifest.length || !results.every(item => item.match)) {
-    console.log("Live revision not confirmed; check hosting/deployment status. This is a read-only observation.");
-    process.exitCode = 1;
-  }
-})();
+/** Files worth downloading in full, and an even spread of the rest to ask for. */
+function choose(manifest, spread = 40) {
+  const full = manifest.filter(f => /^(index|about|case-study)\.html$|^style\.css$|^sw\.js$|^src\/bundles\/start-\d\.js$/.test(f.path)).map(f => f.path);
+  const rest = manifest.map(f => f.path).filter(p => !full.includes(p)), step = Math.max(1, Math.floor(rest.length / spread));
+  return { full, named: rest.filter((_, i) => i % step === 0) };
+}
+/** What differs between two manifests, as short lines. */
+function differences(ours, theirs) {
+  const a = new Map(ours.map(f => [f.path, f.sha256])), b = new Map(theirs.map(f => [f.path, f.sha256]));
+  return [...[...a].filter(([p]) => !b.has(p)).map(([p]) => "missing " + p), ...[...b].filter(([p]) => !a.has(p)).map(([p]) => "extra " + p),
+    ...[...a].filter(([p, h]) => b.has(p) && b.get(p) !== h).map(([p]) => "different " + p)];
+}
+async function main() {
+  const manifest = JSON.parse(fs.readFileSync("dist/manifest.json", "utf8")), wanted = process.env.RENDER_GIT_COMMIT || "";
+  const until = Date.now() + WAIT_MS;
+  let live = await liveCommit();
+  while (wanted && live !== wanted && Date.now() < until) { await sleep(EVERY_MS); live = await liveCommit(); }
+  if (wanted && live !== wanted) throw new Error("The site is on " + (live || "an unknown commit") + ", not " + wanted + ". Check the deploy in Render.");
+  const wrong = differences(manifest, await (await get("manifest.json")).json());
+  const { full, named } = choose(manifest), expected = new Map(manifest.map(f => [f.path, f.sha256]));
+  for (const file of full) { const r = await get(file); if (!r.ok || hash(Buffer.from(await r.arrayBuffer())) !== expected.get(file)) wrong.push("wrong content " + file); }
+  for (const file of named) { const r = await get(file, { method: "HEAD" }); if (!r.ok) wrong.push(r.status + " " + file); }
+  if (wrong.length) throw new Error(wrong.length + " problems:\n" + wrong.slice(0, 30).join("\n"));
+  console.log("The live site is " + (live || "unknown") + ": " + manifest.length + " files match by hash list, " + full.length + " checked in full, " + named.length + " answered.");
+}
+module.exports = { choose, differences };
+if (require.main === module) main().catch(error => { console.error(error.message); process.exitCode = 1; });

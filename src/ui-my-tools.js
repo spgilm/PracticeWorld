@@ -332,3 +332,5 @@ const myToolsPage=(()=>{
 
 /** Shell dispatch target for mode "my-tools". */
 function renderMyTools(){ myToolsPage.render(); }
+/** Opens My tools from anywhere. */
+function openMyTools(){ myToolsPage.open(); }

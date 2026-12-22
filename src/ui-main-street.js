@@ -35,4 +35,3 @@ function openTownPlace(id){
   }
   home();
 }
-playCorner.register({id:"main-street",label:"Main Street",icon:"town",tone:"sun",open:openMainStreet});

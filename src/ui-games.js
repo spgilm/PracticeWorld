@@ -204,8 +204,3 @@ function openLemonadeStand(seed=gameSeed()) {
   }
   stage.append(button("Make the lemonade",()=>recipe(0),"vs-primary"),button("Go straight to the stand",serve));
 }
-playCorner.register({id:"memory",label:"Memory match",icon:"adjust",tone:"lilac",open:()=>openMemoryGame()});
-playCorner.register({id:"find",label:"Find it",icon:"help",tone:"sky",open:()=>openFindGame()});
-playCorner.register({id:"route",label:"Bus route puzzle",icon:"bus",tone:"mint",open:()=>openRouteGame()});
-playCorner.register({id:"sort",label:"Sort it",icon:"box",tone:"sun",open:()=>openSortGame()});
-playCorner.register({id:"lemonade",label:"Lemonade stand",icon:"water",tone:"rose",open:()=>openLemonadeStand()});

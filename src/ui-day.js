@@ -96,7 +96,7 @@ const dayWorkspace = (() => {
       card.append(next);
     }
     const more=el("div",undefined,"vs-more");
-    more.append(button("See my whole day",openMyDay,"vs-open"),button("My tools",()=>myToolsPage.open(),"vs-open"));
+    more.append(button("See my whole day",openMyDay,"vs-open"),button("My tools",()=>openMyTools(),"vs-open"));
     card.append(more);
     // Spoken scanning reaches Now first, then the main play choices, then support and the full day.
     for(const control of card.querySelectorAll("button:not(.vs-now-main)")) control.dataset.secondaryScan="true";
@@ -128,7 +128,7 @@ const dayWorkspace = (() => {
     },"vs-edit-toggle");
     edit.setAttribute("aria-pressed",String(editing));
     edit.dataset.setup="true";
-    p.append(views,list,edit,button("My tools",()=>myToolsPage.open(),"vs-open vs-tools-link"),button("Print my day",printDay,"vs-open vs-print"));
+    p.append(views,list,edit,button("My tools",()=>openMyTools(),"vs-open vs-tools-link"),button("Print my day",printDay,"vs-open vs-print"));
     if(editing) p.append(editTools());
   }
 
@@ -404,10 +404,14 @@ const dayWorkspace = (() => {
       if(!document.body.classList.contains("setup-locked")) stage.append(photoPicker(slot,()=>renderSteps()));
     }
     // Video modeling (item 70): a short how-to video for this step, with captions.
-    if(globalThis.videoStore) {
+    {
       const slot="step:"+row.id+":"+at.index;
-      showStepVideo(slot,stage,at.step.label);
-      if(!document.body.classList.contains("setup-locked")) stage.append(videoPicker(slot,()=>renderSteps()));
+      const spot=el("div",undefined,"step-video-spot");
+      stage.append(spot);
+      practiceLoader.loadGroup("stepVideo").then(()=>{
+        showStepVideo(slot,spot,at.step.label);
+        if(!document.body.classList.contains("setup-locked")) spot.append(videoPicker(slot,()=>renderSteps()));
+      }).catch(()=>{ /* The step works without a video. */ });
     }
     const nav=el("div",undefined,"vs-actions vs-step-nav");
     const back=button("Back",()=>go(-1));

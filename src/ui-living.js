@@ -237,6 +237,3 @@ function openMoney2(){
     draw();
   }
 }
-
-for(const [id,label,icon,tone,open] of [["recipes","Recipes","cafe","sun",()=>openRecipes()],["chores","Chore chart","calendar","mint",()=>openChores()],["grocery-trip","Grocery trip","shop","sky",()=>openGroceryTrip()],
-  ["meds","Pill organizer practice","heart","rose",()=>openMedRoutine()],["time","Time skills","time","lilac",()=>openTimeSkills()],["money2","Everyday money","bag","sun",()=>openMoney2()],["washer","Washer settings","box","mint",()=>openSortGame("washer")]]) playCorner.register({id,label,icon,tone,open});

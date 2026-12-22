@@ -1,5 +1,5 @@
 /** On-demand script loading. Heavy files (recorded voices, staff translations) load only when a screen needs them,
- * from the jsDelivr CDN for this exact commit when known, with the same site as the fallback. */
+ * from the jsDelivr CDN for this exact commit when known, with the same site as the fallback. Features come from this site. */
 const practiceLoader=(()=>{
  "use strict";
  const REPO="spgilm/PracticeWorld";
@@ -8,6 +8,27 @@ const practiceLoader=(()=>{
   dialogue:[...Array.from({length:8},(_,i)=>"src/dialogue-clips-"+i+".js"),...Array.from({length:4},(_,i)=>"src/dialogue-extra-"+i+".js")],
   staffLanguage:["src/staff-lang-rules.js","src/staff-lang-courses-a.js","src/staff-lang-courses-b.js","src/staff-lang-courses-c.js","src/staff-lang-tools.js","src/staff-lang-shifts.js","src/staff-lang-glossary.js"],
   qr:["src/qrcode-vendor.js"],
+  // Big features. The first load holds only their doors (src/doors.js); the rest arrives when a door opens (item 194).
+  resume:["src/resume.js","src/job-application.js"],
+  stories:["src/job-community.js","src/story-voice.js","src/ui-job-community.js"],
+  conversations:["src/convo.js"],
+  lessons:["src/lessons.js","src/role-practice.js","src/student-situations.js","src/practice-tools.js","src/ui-practice-scene.js","src/ui-lessons.js"],
+  games:["src/game-memory.js","src/game-find.js","src/game-route.js","src/game-sort.js","src/lemonade.js","src/ui-games.js"],
+  chapters:["src/chapters.js","src/ui-chapters.js"],
+  mainStreet:["src/ui-main-street.js"],
+  talk:["src/phone-sims.js","src/aac-boards.js","src/ai-partner.js","src/advocacy-cards.js","src/tone.js","src/ui-talk.js"],
+  tools:["src/my-tools.js","src/ui-my-tools.js"],
+  living:["src/recipes.js","src/money2.js","src/chores.js","src/grocery-trip.js","src/med-routine.js","src/time-skills.js","src/ui-living.js"],
+  supporter:["src/goals.js","src/ui-supporter.js"],
+  work:["src/careers.js","src/benefits.js","src/workday-sim.js","src/job-coach.js","src/ui-work.js"],
+  interview:["src/interview.js","src/ui-interview.js"],
+  travel:["src/travel.js","src/ui-travel.js"],
+  practice:["src/money.js","src/ui-money.js","src/meeting.js","src/ui-meeting.js","src/feelings.js","src/ui-feelings.js"],
+  stepVideo:["src/video-store.js","src/ui-step-video.js"],
+  setup:["src/backup.js","src/ui-backup.js","src/share-setup.js","src/ui-share-setup.js","src/setup-wizard.js","src/ui-setup-wizard.js"],
+  tour:["src/tour.js","src/ui-tour.js"],
+  account:["src/ui-account.js"],
+  demo:["src/demo-data.js"],
   // The Staff academy: courses, shifts, notes, glossary and records. Most visits never open it (item 95).
   academy:["src/refresher.js","src/academy-link.js","src/staff-academy.js","src/states/index.js","src/doc-coach.js","src/shift-sim.js","src/practice-record.js","src/course-scenes.js","src/glossary.js","src/ui-glossary.js","src/team-dashboard.js","src/ui-team-dashboard.js","src/ui-staff-academy.js","src/ui-staff-tools.js"],
   // Where each story line starts in its recording (item 93). Made by scripts/story-voices.js.
@@ -15,7 +36,22 @@ const practiceLoader=(()=>{
   // Sync loads only once someone is signed in (item 82).
   sync:["src/sync.js"]
  };
+ /** Groups whose code uses another group's data. Those load first. */
+ const needs={
+  stories:["resume"], lessons:["conversations"], talk:["conversations"], mainStreet:["stories","chapters"],
+  living:["talk","tools","games"], supporter:["stories","chapters"], work:["stories","resume","supporter"],
+  travel:["stories"], demo:["tools","interview","practice"]
+ };
+ /** A group and everything it needs, in loading order, each once. */
+ function order(name,list=[]){
+  for(const other of needs[name]||[]) if(!list.includes(other)) order(other,list);
+  if(!list.includes(name)) list.push(name);
+  return list;
+ }
  const pending=new Map(), warmed=new Set();
+ // The build joins each group into one file (scripts/bundle.js) and lists the names in build-info.js.
+ const bundled=name=>Array.isArray(globalThis.practiceBuild?.bundles)&&globalThis.practiceBuild.bundles.includes(name);
+ const bundlePath=name=>"src/bundles/"+name+".js";
  const commit=()=>{ const c=globalThis.practiceBuild?.commit; return typeof c==="string"&&/^[0-9a-f]{7,40}$/.test(c)?c:null; };
  /**
   * Where a repository file is served from.
@@ -52,9 +88,9 @@ const practiceLoader=(()=>{
  /** Load several scripts in order. */
  const loadAll=paths=>paths.reduce((chain,p)=>chain.then(()=>loadScript(p)),Promise.resolve());
  /** Start downloading files early without running them, so opening them later is quick. */
- function warm(paths){
+ function warm(paths,options={}){
   for(const path of paths){
-   const href=assetUrl(path);
+   const href=assetUrl(path,options);
    if(pending.has(path)||warmed.has(href)) continue;
    warmed.add(href);
    const link=document.createElement("link");
@@ -62,8 +98,22 @@ const practiceLoader=(()=>{
    document.head.append(link);
   }
  }
- /** Load a named group: all downloads start at once, then run in order. */
- const loadGroup=name=>{ warm(lazy[name]); return loadAll(lazy[name]); };
+ const groups=new Map();
+ /** One group on its own: the joined file from this site, or its separate files if that fails. */
+ function loadOne(name){
+  if(!groups.has(name)){
+   const separate=()=>{ warm(lazy[name]); return loadAll(lazy[name]); };
+   const job=bundled(name)?inject(bundlePath(name)).then(()=>{ for(const path of lazy[name]) pending.set(path,Promise.resolve()); },separate):separate();
+   groups.set(name,job.catch(error=>{ groups.delete(name); throw error; }));
+  }
+  return groups.get(name);
+ }
+ /** Load a named group and what it needs: all downloads start at once, then run in order. */
+ const loadGroup=name=>{ warmGroup(name); return order(name).reduce((chain,n)=>chain.then(()=>loadOne(n)),Promise.resolve()); };
+ /** Start downloading a group early, without running it. */
+ function warmGroup(name){
+  for(const n of order(name)) if(!groups.has(n)){ if(bundled(n)) warm([bundlePath(n)],{cdn:false}); else warm(lazy[n]); }
+ }
  /** Shows a small "Opening…" note when a job takes longer than a moment. Returns the same promise. */
  function busy(job,text){
   let note=null;
@@ -77,7 +127,7 @@ const practiceLoader=(()=>{
   job.then(done,done);
   return job;
  }
- const api={lazy,busy,assetUrl,loadScript,loadAll,loadGroup,warm,loaded:path=>pending.has(path)};
+ const api={lazy,needs,order,busy,assetUrl,bundlePath,loadScript,loadAll,loadGroup,warm,warmGroup,loaded:path=>pending.has(path)};
  if(typeof module!=="undefined") module.exports=api;
  globalThis.practiceLoader=api;
  return api;

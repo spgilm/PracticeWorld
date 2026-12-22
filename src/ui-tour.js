@@ -31,4 +31,3 @@ function openTour(){
   box.addEventListener("close",()=>{ ring.remove(); box.remove(); if(opener?.isConnected) opener.focus(); },{once:true});
   place();
 }
-practiceSettings.register({id:"tour",label:"Show me around",type:"action",run:()=>openTour()});

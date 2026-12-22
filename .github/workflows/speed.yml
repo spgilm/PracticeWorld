@@ -1,0 +1,30 @@
+name: Page speed
+# Measures the built site on this machine with a phone-like connection, so it uses no hosting traffic.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "23 7 * * 1"
+permissions:
+  contents: read
+jobs:
+  speed:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/build.js
+      - run: npm install --no-save --package-lock=false lighthouse@12
+      - run: |
+          node scripts/serve.js 8000 &
+          sleep 2
+          for page in index about case-study; do
+            npx lighthouse http://127.0.0.1:8000/$page.html --quiet --chrome-flags="--headless=new --no-sandbox" --output=json --output-path=/tmp/$page.json || true
+          done
+          node scripts/speed-report.js /tmp/index.json /tmp/about.json /tmp/case-study.json | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: page-speed
+          path: /tmp/*.json

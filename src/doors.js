@@ -1,0 +1,80 @@
+/**
+ * doors.js — The first load holds only a door for each big feature. Opening one loads its files
+ * (groups in src/loader.js), then calls the real function, which has the same name and takes the
+ * door's place. Tiles and settings that lead to a feature are registered here for the same reason.
+ */
+const practiceDoors=(()=>{
+  /** Group -> the functions that open something in it. tests/doors.test.js checks each one exists there. */
+  const groups=Object.freeze({
+    stories:["openSkillsPractice"],
+    lessons:["openLessons"],
+    games:["openMemoryGame","openFindGame","openRouteGame","openSortGame","openLemonadeStand"],
+    chapters:["openChapters","openTownEvent","openVetVisit","openPhotoAlbum"],
+    mainStreet:["openMainStreet","openTownPlace"],
+    talk:["openConversation","openPhoneCalls","openVideoCall","openTexting","openSocialSim","openToneGame","openAdvocacyCards","openTalkBoard","openAIPartner"],
+    tools:["openMyTools"],
+    living:["openRecipes","openChores","openGroceryTrip","openMedRoutine","openTimeSkills","openMoney2"],
+    supporter:["openGoals","openSupporterView"],
+    work:["openCareers","openResume","openJobApplication","openWorkday","openBenefits","openJobCoach"],
+    interview:["openInterviewStudio"],
+    travel:["openTravelTraining"],
+    practice:["openMoneyPractice","openMyMeeting","openFeelingsPractice"],
+    setup:["openBackup","openShareSetup","openSharedSetup","openSetupWizard"],
+    tour:["openTour"],
+    account:["openAccount"]
+  });
+  /** Loads a group with a small "Opening…" note, and says so if it can't. Resolves to true when it is ready. */
+  function load(group){
+    return practiceLoader.busy(practiceLoader.loadGroup(group),"Opening…").then(()=>true,error=>{
+      console.warn(error); announce("That could not load. Check your internet and try again."); return false;
+    });
+  }
+  /** A stand-in for one function. A second tap while it is loading does nothing. */
+  function door(name,group){
+    let opening=null;
+    const stand=(...args)=>opening||=load(group).then(ok=>{
+      opening=null;
+      const real=globalThis[name];
+      return ok&&real!==stand?real(...args):undefined;
+    });
+    return stand;
+  }
+  function install(){
+    for(const [group,names] of Object.entries(groups)) for(const name of names) globalThis[name]=door(name,group);
+  }
+  return {groups,load,door,install};
+})();
+if(typeof module==="object"&&module.exports) module.exports=practiceDoors;
+
+if(typeof window!=="undefined"){
+  practiceDoors.install();
+  // The practice partner is off until a supporter turns it on; the switch hides while setup is locked.
+  const partner=practiceSettings.flag("practiceworld.ai-partner.v1",false);
+  const tiles=[
+    ["memory","Memory match","adjust","lilac",()=>openMemoryGame()],["find","Find it","help","sky",()=>openFindGame()],["route","Bus route puzzle","bus","mint",()=>openRouteGame()],
+    ["sort","Sort it","box","sun",()=>openSortGame()],["lemonade","Lemonade stand","water","rose",()=>openLemonadeStand()],
+    ["chapters","Story chapters","book","sky",()=>openChapters()],["event","This week's town event","town","rose",()=>openTownEvent()],["album","Photo album","heart","mint",()=>openPhotoAlbum()],
+    ["main-street","Main Street","town","sun",()=>openMainStreet()],
+    ["conversations","Conversations","talk","sky",()=>openConversation()],["phone","Phone calls","help","mint",()=>openPhoneCalls()],["video","Video calls","sound","lilac",()=>openVideoCall()],
+    ["texting","Texting","note","sun",()=>openTexting()],["social","TownSquare (pretend social app)","town","rose",()=>openSocialSim()],["tone","Tone of voice","sound","sky",()=>openToneGame()],
+    ["advocacy","Speak-up cards","yes","mint",()=>openAdvocacyCards()],["talk-board","Talk board","talk","sun",()=>openTalkBoard()],
+    ["ai-partner","Practice partner","talk","lilac",async()=>{
+      if(partner.get()) return openAIPartner();
+      await openConversation();
+      announce("The practice partner is off. A supporter can turn it on in Play preferences. Here are practice conversations instead.");
+    }],
+    ["recipes","Recipes","cafe","sun",()=>openRecipes()],["chores","Chore chart","calendar","mint",()=>openChores()],["grocery-trip","Grocery trip","shop","sky",()=>openGroceryTrip()],
+    ["meds","Pill organizer practice","heart","rose",()=>openMedRoutine()],["time","Time skills","time","lilac",()=>openTimeSkills()],["money2","Everyday money","bag","sun",()=>openMoney2()],
+    ["washer","Washer settings","box","mint",()=>openSortGame("washer")],
+    ["careers","Career explorer","bag","sky",()=>openCareers()],["resume","My resume","note","mint",()=>openResume()],["application","Job application","pen","sun",()=>openJobApplication()],
+    ["workday","A full workday","calendar","lilac",()=>openWorkday()],["benefits","Work and benefits basics","bank","rose",()=>openBenefits()]
+  ];
+  for(const [id,label,icon,tone,open] of tiles) playCorner.register({id,label,icon,tone,open});
+  practiceSettings.register({id:"ai-partner",label:"Computer practice partner (supporter setting)",type:"toggle",lockable:true,get:partner.get,set:partner.set});
+  const actions=[["tour","Show me around",()=>openTour()],["setup","Run the setup questions again",()=>openSetupWizard()],["job-coach","Job coach mode",()=>openJobCoach()],
+    ["goals","My goals",()=>openGoals()],["supporter","Supporter view",()=>openSupporterView()],["account","Account (optional)",()=>openAccount()]];
+  for(const [id,label,run] of actions) practiceSettings.register({id,label,type:"action",run});
+  practiceSettings.register({id:"share-setup",label:"Set up another device",type:"action",lockable:true,run:()=>openShareSetup()});
+  // Someone who is signed in, or coming back from a sign-in link, needs the account files now.
+  if(globalThis.practiceAccount&&(accountKit.authReturn()||practiceAccount.hasSaved())) practiceDoors.load("account");
+}

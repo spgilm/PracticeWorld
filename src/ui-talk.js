@@ -310,11 +310,3 @@ function openAIPartner(){
     input.focus();
   }
 }
-
-// The practice partner is off until a supporter turns it on; the switch hides while setup is locked.
-const aiPartnerSwitch=practiceSettings.flag("practiceworld.ai-partner.v1",false);
-practiceSettings.register({id:"ai-partner",label:"Computer practice partner (supporter setting)",type:"toggle",lockable:true,get:aiPartnerSwitch.get,set:aiPartnerSwitch.set});
-for(const [id,label,icon,tone,open] of [["conversations","Conversations","talk","sky",()=>openConversation()],["phone","Phone calls","help","mint",()=>openPhoneCalls()],["video","Video calls","sound","lilac",()=>openVideoCall()],
-  ["texting","Texting","note","sun",()=>openTexting()],["social","TownSquare (pretend social app)","town","rose",()=>openSocialSim()],["tone","Tone of voice","sound","sky",()=>openToneGame()],
-  ["advocacy","Speak-up cards","yes","mint",()=>openAdvocacyCards()],["talk-board","Talk board","talk","sun",()=>openTalkBoard()]]) playCorner.register({id,label,icon,tone,open});
-playCorner.register({id:"ai-partner",label:"Practice partner",icon:"talk",tone:"lilac",open:()=>{ if(aiPartnerSwitch.get()) openAIPartner(); else { openConversation(); announce("The practice partner is off. A supporter can turn it on in Play preferences. Here are practice conversations instead."); } }});

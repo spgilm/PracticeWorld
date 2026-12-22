@@ -1,0 +1,42 @@
+"use strict";
+/**
+ * Joins scripts for the published site. The source stays one file per topic; visitors download a few joined files.
+ *  - The scripts index.html starts with become src/bundles/start-1.js to start-4.js, in the same order.
+ *  - Each on-demand group in src/loader.js becomes src/bundles/<group>.js.
+ * Classic scripts share one global scope, so joining keeps their behavior. Each joined file starts with a plain
+ * statement: a "use strict" line from the first script would otherwise apply to all of them.
+ */
+const fs = require("node:fs");
+const path = require("node:path");
+
+const TAG = /<script defer src="(src\/[^"]+\.js)"><\/script>/g;
+const STARTS = 4;
+/** Groups that stay separate: big voice files loaded one at a time, and single files that load on their own. */
+const SEPARATE = ["dialogue", "qr", "storyVoice", "sync"];
+
+const join = (files, read) => "void 0;\n" + files.map(f => "/* " + f + " */\n" + read(f).trimEnd() + "\n;\n").join("");
+
+/** Splits a list into `count` runs of about the same size, keeping the order. */
+function runs(files, sizeOf, count) {
+  const total = files.reduce((n, f) => n + sizeOf(f), 0), out = [[]];
+  let sum = 0;
+  for (const f of files) {
+    if (sum >= total * out.length / count && out.length < count) out.push([]);
+    out.at(-1).push(f); sum += sizeOf(f);
+  }
+  return out;
+}
+
+function plan(root) {
+  const page = fs.readFileSync(path.join(root, "index.html"), "utf8");
+  const first = [...page.matchAll(TAG)].map(m => m[1]);
+  const { lazy } = require(path.join(root, "src/loader.js"));
+  const starts = runs(first, f => fs.statSync(path.join(root, f)).size, STARTS).map((files, i) => ({ path: "src/bundles/start-" + (i + 1) + ".js", files }));
+  const groups = Object.keys(lazy).filter(name => !SEPARATE.includes(name));
+  const bundles = [...starts, ...groups.map(name => ({ path: "src/bundles/" + name + ".js", files: lazy[name] }))];
+  // The first script of each run becomes the joined file; the others go.
+  const heads = new Map(starts.map(b => [b.files[0], b.path]));
+  const html = page.replace(TAG, (tag, file) => heads.has(file) ? '<script defer src="' + heads.get(file) + '"></script>' : "").replace(/\n\s*\n(?=[\s\S]*<\/head>)/g, "\n");
+  return { html, groups, bundles };
+}
+module.exports = { plan, join, runs };

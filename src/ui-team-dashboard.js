@@ -145,5 +145,5 @@ function renderTeamDashboard(page,back){
     });
     output.append(nav,content,print);
   }
-  try { if(globalThis.demoMode?.active(localStorage)) display(teamDashboard.examples(),true); } catch {}
+  if(demoIsOn()) display(teamDashboard.examples(),true);
 }

@@ -29,4 +29,3 @@ function applySetup(s){
   if(s.role==="staff") document.querySelector('#screen button[data-page="staff"]')?.click();
   announce("All set. You can change these any time in Play preferences.");
 }
-practiceSettings.register({id:"setup",label:"Run the setup questions again",type:"action",run:()=>openSetupWizard()});

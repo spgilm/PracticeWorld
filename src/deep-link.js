@@ -34,7 +34,7 @@ function openStaffAcademy(courseId,assignment){
 /** The ids each kind accepts on this page. */
 function deepLinkKnown(){
   return {
-    story:(globalThis.jobCommunity?.stories||[]).map(s=>s.id),
+    story:storyList.all.map(s=>s.id),
     place:(globalThis.dayKit?.catalog||[]).map(c=>c[0]),
     game:(globalThis.dayKit?.games||[]).map(g=>g[0]),
     course:(typeof staffAcademy!=="undefined"?staffAcademy.courses:[]).map(c=>c.id),

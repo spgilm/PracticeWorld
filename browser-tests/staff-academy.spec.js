@@ -33,7 +33,7 @@ test("staff academy teaches, practices and checks a Massachusetts reporting cour
 });
 
 test("a slow connection shows that the Staff academy is opening",async({page})=>{
-  await page.route("**/src/staff-academy.js",async route=>{ await new Promise(done=>setTimeout(done,1500)); await route.continue(); });
+  await page.route("**/src/bundles/academy.js",async route=>{ await new Promise(done=>setTimeout(done,1500)); await route.continue(); });
   await page.goto(url);
   await page.evaluate(()=>{ location.hash="#go=course:reporting"; });
   await expect(page.locator(".loading-note")).toHaveText("Opening the Staff academy…");

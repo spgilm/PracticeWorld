@@ -31,4 +31,3 @@ async function openSharedSetup(hash){
     button("No thanks",()=>{ dialog.close(); announce("Nothing was changed."); }));
   dialog.append(tools);
 }
-practiceSettings.register({id:"share-setup",label:"Set up another device",type:"action",lockable:true,run:openShareSetup});

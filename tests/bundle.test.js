@@ -1,0 +1,38 @@
+"use strict";
+const test=require("node:test");
+const assert=require("node:assert/strict");
+const fs=require("node:fs"), path=require("node:path"), vm=require("node:vm");
+const root=path.join(__dirname,"..");
+const bundler=require("../scripts/bundle.js"), loader=require("../src/loader.js");
+const plan=bundler.plan(root);
+const read=f=>fs.readFileSync(path.join(root,f),"utf8");
+const first=[...read("index.html").matchAll(/<script defer src="([^"]+)"><\/script>/g)].map(m=>m[1]);
+
+test("the published page starts with four joined files that hold every first-load script in order",()=>{
+  const tags=[...plan.html.matchAll(/<script defer src="([^"]+)"/g)].map(m=>m[1]);
+  assert.deepEqual(tags,[1,2,3,4].map(n=>"src/bundles/start-"+n+".js"));
+  const starts=plan.bundles.filter(b=>/start-/.test(b.path));
+  assert.deepEqual(starts.flatMap(b=>b.files),first);
+  assert.equal(plan.html.replace(/<head>[\s\S]*<\/head>/,""),read("index.html").replace(/<head>[\s\S]*<\/head>/,""),"only the head changes");
+});
+
+test("each on-demand group is one joined file, apart from the ones kept separate",()=>{
+  for(const name of plan.groups) assert.deepEqual(plan.bundles.find(b=>b.path===loader.bundlePath(name)).files,loader.lazy[name]);
+  assert.ok(!plan.groups.includes("dialogue"),"voices load one file at a time");
+});
+
+test("every joined file is valid, and a strict script doesn't make its neighbors strict",()=>{
+  for(const b of plan.bundles) new vm.Script(bundler.join(b.files,read),{filename:b.path});
+  const files={"a.js":'"use strict"; const a=1;',"b.js":"loose=2; globalThis.sum=a+loose;"}, box={};
+  vm.runInNewContext(bundler.join(["a.js","b.js"],f=>files[f]),box);
+  assert.equal(box.sum,3);
+});
+
+test("the live check reads the main files in full and spreads the rest",()=>{
+  const { choose, differences }=require("../scripts/observe-deployment.js");
+  const manifest=["index.html","style.css","src/bundles/start-1.js",...Array.from({length:400},(_,i)=>"src/x"+i+".svg")].map(p=>({path:p,sha256:"h"}));
+  const { full, named }=choose(manifest);
+  assert.deepEqual(full,["index.html","style.css","src/bundles/start-1.js"]);
+  assert.ok(named.length>=40&&named.length<=45);
+  assert.deepEqual(differences([{path:"a",sha256:"1"},{path:"b",sha256:"1"}],[{path:"b",sha256:"2"},{path:"c",sha256:"1"}]),["missing a","extra c","different b"]);
+});

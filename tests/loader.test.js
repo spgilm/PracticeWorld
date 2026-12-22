@@ -30,9 +30,22 @@ test("first-load scripts stay inside the size budget",()=>{
   const html=fs.readFileSync(path.join(root,"index.html"),"utf8");
   const files=[...html.matchAll(/<script defer src="([^"]+)"><\/script>/g)].map(m=>m[1]);
   const bytes=files.reduce((sum,f)=>sum+fs.statSync(path.join(root,f)).size,0);
-  assert.ok(bytes<=1_400_000,"index.html scripts are "+bytes+" bytes; budget is 1,400,000. Load heavy files on demand.");
+  assert.ok(bytes<=800_000,"index.html scripts are "+bytes+" bytes; the budget is 800,000. Give the feature a group in src/loader.js and a door in src/doors.js.");
 });
 
 test("the build writes a commit only when Render provides a full one",()=>{
   assert.equal(fs.readFileSync(path.join(root,"src/build-info.js"),"utf8"),"globalThis.practiceBuild={commit:null};\n");
+});
+
+test("a group loads what it needs first, each group once, and the needs never go in a circle",()=>{
+  for(const [name,others] of Object.entries(loader.needs)){
+    assert.ok(loader.lazy[name],name);
+    for(const other of others) assert.ok(loader.lazy[other],name+" needs "+other);
+  }
+  for(const name of Object.keys(loader.lazy)){
+    const order=loader.order(name);
+    assert.equal(order.at(-1),name);
+    assert.equal(new Set(order).size,order.length);
+    for(const n of order) for(const other of loader.needs[n]||[]) assert.ok(order.indexOf(other)<order.indexOf(n),other+" before "+n);
+  }
 });

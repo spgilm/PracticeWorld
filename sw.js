@@ -3,7 +3,7 @@
  * Offline support. Network first, so the live site always wins when online; the saved copy is the fallback.
  *  1. On install, the page and every script it loads are saved, so PracticeWorld opens without a connection.
  *  2. Once the page is idle it asks for "extras": the Staff academy, state rules, translations, pictures and other pages.
- *     Only files whose hash changed in manifest.json are fetched again.
+ *     Only files whose hash changed in manifest.json are fetched again. Scripts that are also in a joined file are skipped.
  *  3. Recorded voices are bigger, so they are saved only when someone asks for them.
  */
 const CORE = "practiceworld-offline-v2", VOICES = "practiceworld-voices-v1", RECORD = "offline-record.json";
@@ -28,7 +28,7 @@ self.addEventListener("activate", event => {
 /** Saves every wanted file into a cache, skipping ones that have not changed. Returns {total, saved, failed}. */
 async function save(name, wanted, report = () => {}) {
   const cache = await caches.open(name);
-  const list = (await (await fetch("manifest.json", { cache: "no-cache" })).json()).filter(file => wanted(file.path));
+  const list = (await (await fetch("manifest.json", { cache: "no-cache" })).json()).filter(file => !file.joined && wanted(file.path));
   const old = await cache.match(RECORD), record = old ? await old.json() : {};
   let saved = 0, failed = 0, at = 0;
   const worker = async () => {

@@ -6,7 +6,7 @@ function openWhosPlaying(){
   try { state=P.list(localStorage); } catch { announce("This browser is not saving right now, so players can't be switched."); return; }
   const dialog=dayWorkspace.open("Who's playing?");
   dialog.classList.add("whos-playing");
-  const demo=(()=>{ try { return demoMode.active(localStorage); } catch { return false; } })();
+  const demo=demoIsOn();
   const locked=globalThis.practiceDisplay?.isLocked?.()===true;
   const note=el("p",undefined,"vs-note"); note.setAttribute("role","status");
   if(demo) note.textContent="Leave the demo first to switch players.";
