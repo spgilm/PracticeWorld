@@ -85,12 +85,11 @@ Checked December 22, 2026. Check again before any service change.
 
 101–109, 111–195 and 197–200. The [handoff](PHASE_8_HANDOFF.md) says how they work.
 
-Partly built or waiting (five items):
+Partly built or waiting (four items):
 
 - **110, one-page project sheet:** drafted. Sean checks the wording before it goes on the site.
 - **189, state rules:** ten states still have a question their official pages don't settle.
 - **196, styles in layers:** split by subject, and the dark theme has its own colors. CSS layers are not used, because they would change which rules win.
-- **192, screen readers:** NVDA reads all five paths. VoiceOver is set up but has not had a full run yet, because GitHub's Mac computers were busy. It tries again every week.
 - **200, version 2:** everything but the GitHub release, which Claude's sessions aren't allowed to create. Sean can make it from the changelog.
 
 ## Build order

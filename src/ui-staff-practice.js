@@ -32,7 +32,12 @@ const staffPracticeParts = (() => {
   };
   const show = (page, h, ...parts) => {
     stopSpeech();
-    page.replaceChildren(h, ...parts);
+    // A page that starts with a scene puts it beside the words on wide screens.
+    if (parts[0]?.matches(".role-scene")) {
+      const { scene, words } = storySpread(page, h);
+      scene.append(parts[0]);
+      words.append(...parts.slice(1));
+    } else page.replaceChildren(h, ...parts);
     h.focus();
   };
   const back = (run, text) => button(staffT(text || "Back to courses"), run);

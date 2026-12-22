@@ -51,7 +51,9 @@ The "Screen readers" workflow opens five everyday paths with a real screen reade
 
 It led to one change: "First / Then" was read as "First slash Then", so the button now says "First, then". NVDA says the app's name as "Practice World", which is fine.
 
-These runs show that the words are there and in order. They don't show whether the app is comfortable to use with a screen reader. That needs someone who uses one every day. VoiceOver is in the same workflow. Its one run so far stayed on the Mac's desktop instead of entering the browser. That is fixed, but no Mac has been free since, so there are no VoiceOver results yet.
+These runs show that the words are there and in order. They don't show whether the app is comfortable to use with a screen reader. That needs someone who uses one every day.
+
+VoiceOver on a Mac, with Safari's engine, had its first full run the same day. It heard the key words on four paths. On Home it read everything in order, but the script stopped just before the page tabs, so that path was made longer. VoiceOver also says what kind of thing each control is and how it stands: "Schedule selected toggle button", "Play preferences collapsed button", "end of Practice modes navigation".
 
 ## Results by guideline
 
@@ -75,7 +77,7 @@ These runs show that the words are there and in order. They don't show whether t
 
 ## Known gaps
 
-- No testing by people who use a screen reader, and none at all with JAWS, VoiceOver, TalkBack, a real switch or an eye-gaze device. The scanning and dwell tests use keys and a mouse.
+- NVDA and VoiceOver have only been driven by a script. No testing by people who use a screen reader, and none at all with JAWS or TalkBack, a real switch or an eye-gaze device. The scanning and dwell tests use keys and a mouse.
 - With every comfort setting on at once on a 320 pixel phone, a word may still split in a few places.
 - Switch scanning passes over date and time boxes. Other text boxes open a switch keyboard with likely words first.
 - Dwell uses the pointer, so it needs an eye-gaze or head-mouse device that moves the system pointer.

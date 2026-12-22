@@ -25,7 +25,7 @@ The second hundred planned items, on top of version 1. A few are partly built or
 - A keyboard for people who type with one or two switches.
 - A dark theme with colors of its own. Pictures, paint and game boards keep their real colors.
 - Every screen is checked by keyboard, at 320 pixels, with larger text and in each theme.
-- NVDA reads five everyday paths in GitHub Actions.
+- NVDA and VoiceOver read five everyday paths in GitHub Actions.
 
 ### How it's built
 - The first load holds only the doors to big features. Each one loads when it opens.

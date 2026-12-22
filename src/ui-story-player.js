@@ -58,32 +58,34 @@ function storyPlayer(page, story, opts = {}) {
       level = storyHelp.get();
     const heading = el("h3", story.title + (view.end ? " · Outcome" : " · Choice " + path.length));
     heading.tabIndex = -1;
-    page.replaceChildren(heading, sceneWithPeople(story.setting, "role-scene", people(state, view.text)));
+    // The picture and what to remember on one side, the words and choices on the other.
+    const { scene, words } = storySpread(page, heading);
+    scene.append(sceneWithPeople(story.setting, "role-scene", people(state, view.text)));
     if (opts.photo && path.length === 1) {
       const photo = photoPack.figure(story.setting);
-      if (photo) page.append(photo);
+      if (photo) scene.append(photo);
     }
-    if (story.card) page.append(el("p", story.card, "practice-card"));
+    if (story.card) scene.append(el("p", story.card, "practice-card"));
     const remembered = opts.recall?.(story.nodes[state.node], path);
-    if (remembered) page.append(el("p", remembered, "chapter-recall"));
-    if (last) page.append(el("p", last.feedback, "lesson-feedback"));
+    if (remembered) words.append(el("p", remembered, "chapter-recall"));
+    if (last) words.append(el("p", last.feedback, "lesson-feedback"));
     // Like real life: one surprise, after the first choice.
     if (level === "real" && path.length === 2 && !view.end && !surprised) {
-      interrupt(path, heading);
+      interrupt(path, heading, words);
       return;
     }
-    if (surprised) page.append(el("p", surprised, "lesson-feedback"));
+    if (surprised) words.append(el("p", surprised, "lesson-feedback"));
     const shown = readingLevel.nodeText(view, readingLevel.current());
-    page.append(
+    words.append(
       el("p", shown, view.end ? "lesson-outcome" : "lesson-prompt"),
       audioRow([remembered, last?.feedback, surprised, shown], last && !surprised && !remembered ? [last.feedback, shown] : [shown], shown)
     );
     const pick = index => play([...path, E.select(story, state, index)]);
-    if (!view.end) page.append(choicesFor(view, state, level, pick), sayItMyWay(view, pick));
+    if (!view.end) words.append(choicesFor(view, state, level, pick), sayItMyWay(view, pick));
     const nav = el("div", undefined, "day-actions");
     if (path.length > 1) nav.append(button("Go back one step", () => play(path.slice(0, -1))));
     if (view.end) {
-      page.append(pathBox(path, storyEndings.add(story.id, state.node)));
+      words.append(pathBox(path, storyEndings.add(story.id, state.node)));
       nav.append(button("Try it again", () => play([E.begin(story)])));
       // The same thing in real life, as picture steps for My day.
       const routine = dayKit.library.find(a => a.practice === story.id.replace("skill-", "skill:"));
@@ -96,9 +98,9 @@ function storyPlayer(page, story, opts = {}) {
         );
     }
     if (opts.back) nav.append(button(opts.back.label, opts.back.fn));
-    page.append(nav);
-    if (!view.end) page.append(helpBox(path));
-    if (view.end) opts.onEnd?.(state, nav, page);
+    words.append(nav);
+    if (!view.end) words.append(helpBox(path));
+    if (view.end) opts.onEnd?.(state, nav, words);
     heading.focus();
   }
   function audioRow(words, recorded, shown) {
@@ -127,12 +129,12 @@ function storyPlayer(page, story, opts = {}) {
     }
     return box;
   }
-  function interrupt(path, heading) {
+  function interrupt(path, heading, words) {
     const s = storyLevels.surprise(story, turn),
       box = el("div", undefined, "lesson-choices");
-    page.append(el("p", s.text, "lesson-prompt story-surprise"), audioRow([s.text], [s.text], s.text));
+    words.append(el("p", s.text, "lesson-prompt story-surprise"), audioRow([s.text], [s.text], s.text));
     for (const c of s.choices) box.append(button(c.label, () => play(path, { surprised: c.feedback }), "lesson-answer"));
-    page.append(box);
+    words.append(box);
     heading.textContent = story.title + " · Something happens";
     heading.focus();
   }

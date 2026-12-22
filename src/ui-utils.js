@@ -228,6 +228,16 @@ function pageChoices(label, pages, initial, select) {
   return bar;
 }
 
+/** A picture beside its words on wide screens, one above the other on phones.
+ * Fills the page with the heading and the two sides, and returns the sides. */
+function storySpread(page, heading) {
+  const spread = el("div", undefined, "story-spread"),
+    scene = el("div", undefined, "story-scene"),
+    words = el("div", undefined, "story-words");
+  spread.append(scene, words);
+  page.replaceChildren(heading, spread);
+  return { scene, words };
+}
 /** Native close usually restores focus synchronously. Its later close event
  * must respect a user who has already focused another control. */
 function restoreDialogFocus(dialog, trigger) {

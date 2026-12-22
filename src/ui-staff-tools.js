@@ -198,16 +198,11 @@ function runPracticeShift(page, back, sim) {
         )
       );
     }
-    page.replaceChildren(
-      heading,
-      progress,
-      sceneWithPeople(step.setting, "role-scene", step.cast),
-      el("p", staffT(step.text), "lesson-prompt"),
-      choices,
-      feedback,
-      el("div", undefined, "day-actions")
-    );
-    page.lastChild.append(
+    const { scene, words } = storySpread(page, heading),
+      actions = el("div", undefined, "day-actions");
+    scene.append(sceneWithPeople(step.setting, "role-scene", step.cast), progress);
+    words.append(el("p", staffT(step.text), "lesson-prompt"), choices, feedback, actions);
+    actions.append(
       next,
       button(staffT("Read aloud"), () =>
         practiceLanguage.read([step.text, ...order.map(j => step.choices[j].label), step.choices[answers[index]]?.feedback])

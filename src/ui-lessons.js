@@ -160,44 +160,43 @@ function openLessons(audience, practice = false) {
     const last = state.history.at(-1);
     const heading = el("h3", story.title + (node.end ? " · Outcome" : " · Choice " + path.length));
     heading.tabIndex = -1;
-    page.replaceChildren(heading);
     function choose(index, label) {
       const next = E.select(story, state, index);
       // Only the new history entry belongs to this decision.
       if (label) next.history.at(-1).label = label;
       play(story, [...path, next]);
     }
-    if (!node.end) {
-      const kind = story.id.split("-")[1];
-      const setting = { work: "cafe", bus: "bus", photo: "home", break: "classroom" }[kind];
-      const people = { work: ["Robin"], bus: ["Drew"], photo: ["Taylor"], break: ["Sam", "Alex"] }[kind];
-      if (story.track) page.append(practiceScene(story, state, choose));
-      else if (setting) page.append(sceneWithPeople(setting, "role-scene", people));
-    }
+    const kind = story.id.split("-")[1],
+      setting = { work: "cafe", bus: "bus", photo: "home", break: "classroom" }[kind],
+      people = { work: ["Robin"], bus: ["Drew"], photo: ["Taylor"], break: ["Sam", "Alex"] }[kind];
+    // An ending has only words, but keeps the same window so nothing jumps.
+    const { scene, words } = storySpread(page, heading);
+    if (!node.end && story.track) scene.append(practiceScene(story, state, choose));
+    else if (!node.end && setting) scene.append(sceneWithPeople(setting, "role-scene", people));
     const prop = story.track && practiceTools.prop(story.id.slice("practice-".length), state.node);
     const reference = !prop || node.end ? "" : prop.updated ? "Update · " + prop.lines.split("|").join(". ") : last ? "" : story.card;
-    if (reference) page.append(el("p", reference, "practice-card"));
-    if (last) page.append(el("p", last.feedback, "lesson-feedback"));
-    page.append(
+    if (reference) scene.append(el("p", reference, "practice-card"));
+    if (last) words.append(el("p", last.feedback, "lesson-feedback"));
+    words.append(
       el("p", node.text, "lesson-question"),
       readingControls(() => [reference, last?.feedback, node.text, ...(node.choices || []).map(c => c.label)].filter(Boolean).join(". "))
     );
     if (node.end) {
-      page.append(
+      words.append(
         reviewPath(story, path),
         button("Start over", () => play(story, [E.begin(story)]))
       );
     } else {
-      if (story.track && !last) page.append(practiceHelp(story));
+      if (story.track && !last) words.append(practiceHelp(story));
       node.choices.forEach((choice, index) => {
-        page.append(button(choice.label, () => choose(index), "lesson-answer"));
+        words.append(button(choice.label, () => choose(index), "lesson-answer"));
       });
     }
-    if (last) page.append(button("Try another choice", () => play(story, path.slice(0, -1))));
+    if (last) words.append(button("Try another choice", () => play(story, path.slice(0, -1))));
     if (story.track) {
-      if (last && !node.end) page.append(reviewPath(story, path));
-      page.append(button("Back to scenarios", () => library(story)));
-    } else page.append(button("Back to topics", () => menu(story)));
+      if (last && !node.end) words.append(reviewPath(story, path));
+      words.append(button("Back to scenarios", () => library(story)));
+    } else words.append(button("Back to topics", () => menu(story)));
     heading.focus();
     dialog.scrollTop = 0;
   }

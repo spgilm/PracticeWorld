@@ -506,7 +506,9 @@ function openWorkday() {
       );
       const next = button(i === day.steps.length - 1 ? "Finish the day" : "Next", () => show(i + 1), "vs-primary");
       next.hidden = true;
-      page.replaceChildren(h, sceneWithPeople(track[4], "role-scene", track[5]), el("p", st.prompt, "lesson-prompt"), choices, fb, next);
+      const { scene, words } = storySpread(page, h);
+      scene.append(sceneWithPeople(track[4], "role-scene", track[5]));
+      words.append(el("p", st.prompt, "lesson-prompt"), choices, fb, next);
       h.focus();
     };
     show(0);

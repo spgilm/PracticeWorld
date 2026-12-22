@@ -19,7 +19,7 @@ Back to the [roadmap](../ROADMAP.md). Shared conventions are at the top of [phas
 
 ## 192. Tests with real screen readers
 
-**Built December 22, 2026.** NVDA reads all five paths. VoiceOver is set up in the same workflow but has not had a full run yet. See [the accessibility report](../ACCESSIBILITY_REPORT.md) for what each one said.
+**Built December 22, 2026.** NVDA reads all five paths. VoiceOver runs in the same workflow, on an Intel Mac, because the line for the newer ones is too long. Its first full run was on December 22. See [the accessibility report](../ACCESSIBILITY_REPORT.md) for what each one said.
 
 - **See:** Nothing new on screen. The report can then say that key paths are checked with NVDA on Windows and VoiceOver on Mac, with the words each one spoke.
 - **How:** A new workflow uses the free Guidepup tools on GitHub's Windows and Mac machines. It follows five paths: Home, a story, a pop-up window, My day and the talk board. It runs weekly and on request, not on every push.

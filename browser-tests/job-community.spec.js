@@ -102,3 +102,19 @@ test("Try a different way goes to a choice with an ending not seen yet",async({p
   await expect(dialog.locator(".story-path")).toContainText("You have found all 3 ways this can end.");
   await expect(dialog.getByRole("button",{name:"Try a different way"})).toHaveCount(0);
 });
+
+test("on a laptop a story shows its picture beside the words, and every choice without scrolling",async({page})=>{
+  await page.setViewportSize({width:1280,height:800});
+  await page.goto(url);
+  await page.evaluate(()=>openSkillsPractice("skill-first-day"));
+  const dialog=page.getByRole("dialog",{name:"Work and community practice"});
+  const sides=()=>dialog.evaluate(d=>{ const at=q=>d.querySelector(q).getBoundingClientRect(), a=at(".story-scene"), b=at(".story-words"); return {beside:b.left>=a.right,under:b.top>=a.bottom-1}; });
+  for(const choice of ["Find Walt and say hello","Ask where my things go"]){
+    expect(await sides()).toEqual({beside:true,under:false});
+    for(const answer of await dialog.locator(".lesson-answer").all()) await expect(answer).toBeInViewport({ratio:1});
+    await press(dialog,choice);
+  }
+  // A phone puts one above the other.
+  await page.setViewportSize({width:390,height:844});
+  expect(await sides()).toEqual({beside:false,under:true});
+});

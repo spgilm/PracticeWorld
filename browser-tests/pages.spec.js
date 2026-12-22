@@ -101,6 +101,8 @@ for(const width of [320,390,768,1280]) test("page labels center and scale at "+w
   enlarged.forEach((size,index)=>expect(size).toBeGreaterThan(normal[index]));
   await press(bar,"Staff");
   await press(page,"Staff practice");
+  // The window grows out of its tile. Measure once it has arrived.
+  await page.getByRole("dialog").evaluate(d=>Promise.all(d.getAnimations().map(a=>a.finished)));
   await checkPageLabels(page.getByRole("group",{name:"Staff tools"}),2);
   const dialog=page.getByRole("dialog");
   expect(await dialog.evaluate(d=>d.scrollWidth<=d.clientWidth+1)).toBe(true);

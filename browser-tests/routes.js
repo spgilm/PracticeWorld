@@ -25,18 +25,26 @@ const INSIDE=[
   ["openPersonal","studio"],["openPersonal","festival"],["openRecreation","transit"],["openRecreation","golf"],["openRecreation","fishing"],["openRecreation","music"],
   ["openRecreation","wardrobe"],["openRecreation","gallery"],["openRecreation","photo"],["openPersonal","album"],["openCenter",""],["openMarketPlay","pet"],["openMarketPlay","picnic"],["launchPractice","kitchen:sandwich"],["openDaily","tidy"],["openDaily","routine"],["openDaily","laundry"],["openDaily","shopping"],["openDaily","travel"],["startLearnerPlay",""],["openDowntown",""]
 ];
-/** Route names: "page:places", "tile:memory", "fn:openMyDay", "place:library", "talk", "prefs", "academy", "academy:talks" (a tool), "academy:path-lead". */
-const list=page=>page.evaluate(([extra,inside])=>[
+/** Screens with no door of their own: what to call, then which buttons to press, in order. A press is a label or a selector. */
+const DEEP={
+  "lessons-student":[["openLessons","student"]], "lessons-staff":[["openLessons","staff"]], situations:[["openLessons","student",true]],
+  situation:[["openLessons","student",true],"Join a conversation"], "staff-practice":[["showStaff"]], workday:[["openWorkday"],"Food service"],
+  chapter:[["openChapters","first-job",0]],
+  "staff-talk":[["openStaffAcademy"],'[data-tool="talks"]',"[data-item]"], shift:[["openStaffAcademy"],'[data-tool="shift"]',"[data-shift]"]
+};
+/** Route names: "page:places", "tile:memory", "fn:openMyDay", "place:library", "talk", "prefs", "academy", "academy:talks" (a tool), "academy:path-lead", "deep:situation". */
+const list=page=>page.evaluate(([extra,inside,deep])=>[
   ...[...document.querySelectorAll("#screen button[data-page]")].map(b=>"page:"+b.dataset.page),
   ...playCorner.tiles.map(t=>"tile:"+t.id),
   // These are classic scripts, so their functions are on window.
   ...extra.filter(name=>typeof window[name]==="function"||name==="openMyDay").map(name=>"fn:"+name),
   ...inside.map(([name,id])=>"in:"+name+":"+id),
-  "town:street","talk","prefs","academy",...["talks","observe","plan","huddle","path-first-week"].map(id=>"academy:"+id),"typing"
-],[EXTRA,INSIDE]);
+  "town:street","talk","prefs","academy",...["talks","observe","plan","huddle","path-first-week"].map(id=>"academy:"+id),"typing",
+  ...deep.map(id=>"deep:"+id)
+],[EXTRA,INSIDE,Object.keys(DEEP)]);
 /** Opens one screen from a clean start. Returns false when it can't open on its own. */
 async function open(page,route){
-  const ok=await page.evaluate(async name=>{
+  const ok=await page.evaluate(async ([name,deep])=>{
     document.querySelectorAll("dialog[open]").forEach(d=>d.close());
     const [kind,id,...rest]=name.split(":"), thing=rest.join(":");
     try {
@@ -52,9 +60,17 @@ async function open(page,route){
       else if(kind==="prefs") document.querySelector("[aria-controls=play-preferences]").click();
       else if(kind==="typing"){ await openSearch(); await openSwitchKeyboard(document.querySelector("dialog[open] input[type=search]")); }
       else if(kind==="academy"){ await openStaffAcademy(); if(id) [...document.querySelectorAll("dialog[open]")].pop().querySelector(id.startsWith("path-")?'[data-path="'+id.slice(5)+'"]':'[data-tool="'+id+'"]').click(); }
+      else if(kind==="deep"){
+        const [[fn,...args],...presses]=deep[id], top=()=>[...document.querySelectorAll("dialog[open]")].pop();
+        await (fn==="showStaff"?dayWorkspace.showStaff:window[fn])(...args);
+        for(const press of presses){
+          await new Promise(done=>setTimeout(done,150));
+          (/^[.[]/.test(press)?top().querySelector(press):[...top().querySelectorAll("button")].find(b=>b.textContent.trim().endsWith(press))).click();
+        }
+      }
       return true;
     } catch(error){ return String(error); }
-  },route);
+  },[route,DEEP]);
   await page.waitForTimeout(250);
   // Back to Home if a route left it, so the next one starts from the same place.
   return ok;
