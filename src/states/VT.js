@@ -1,6 +1,6 @@
 /** Vermont: reporting, incident and medication rules for direct support staff.
  * Plain-language summary of official sources (listed in refs). Training practice only, not legal advice. */
-(typeof stateRules!=="undefined"?stateRules:require("./index.js")).register({code:"VT",name:"Vermont",checked:"2026-12-21",
+(typeof stateRules!=="undefined"?stateRules:require("./index.js")).register({code:"VT",name:"Vermont",checked:"2026-12-22",
  refs:{
   vtLaw:["33 V.S.A. § 6903 · Reporting suspected abuse of vulnerable adults","https://legislature.vermont.gov/statutes/section/33/069/06903"],
   vtCourts:["Vermont Judiciary · Abuse, neglect or exploitation of a vulnerable adult","https://www.vtcourts.gov/family/relief-abuse-neglect-or-exploitation-vulnerable-adult"],
@@ -17,7 +17,7 @@
    "Children under 18: mandated reporters call the DCF Child Protection Line at 1-800-649-5285, 24 hours a day, within 24 hours of first learning about the concern.",
    "In an emergency, call 911 first."],
   incidents:[
-   "Developmental services agencies follow the DAIL Critical Incident Reporting Guidelines. Ask your agency who files the report and by when.",
+   "Developmental services agencies follow the DAIL Critical Incident Reporting Guidelines. The agency phones the state about the most serious incidents, and sends a written report within two business days.",
    "An incident report never replaces an abuse report."],
   medication:[
    "We could not confirm a single statewide medication certificate for developmental services staff in Vermont. Follow your agency’s policy and its nurse’s instructions.",

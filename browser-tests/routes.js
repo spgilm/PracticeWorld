@@ -4,7 +4,7 @@
  */
 const EXTRA=[
   "openMyDay","openWhosPlaying","openAccount","openBackup","openInterests","openSetupWizard","openTour","openQuietSpace","openShortcuts","openOffline",
-  "openStickerBook","openSearch","openGoals","openSupporterView","openAvatarEditor","openFeelingsPractice","openInterviewStudio","openMoneyPractice","openMyMeeting",
+  "openStickerBook","openSearch","openGoals","openSupporterView","openSupporterCorner","openAvatarEditor","openFeelingsPractice","openInterviewStudio","openMoneyPractice","openMyMeeting",
   "openTravelTraining","openCareers","openResume","openJobApplication","openWorkday","openBenefits","openJobCoach","openTalkBoard","openMainStreet",
   "openChapters","openPhotoAlbum","openVetVisit","openRecipes","openChores","openGroceryTrip","openMedRoutine","openTimeSkills","openMoney2",
   "openConversation","openPhoneCalls","openVideoCall","openTexting","openSocialSim","openToneGame","openAdvocacyCards",

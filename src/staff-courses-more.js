@@ -273,8 +273,9 @@ const staffCoursesMore=(()=>{
    ["Ask Amina who she’d like to sit with","belong","She wants to sit with her friend, without staff beside her."]),
   fix:q("How do you make this right?",
    ["Knock, say sorry and ask how to help her get there today","belong","You find a ride. She wants to sit with her friend, without staff beside her."],
-   ["Ask the team to move groceries to Thursday","plan","The van is free every Friday now. Amina adds prayer to her schedule."]),
+   ["Ask the team to move groceries to Thursday","moved","The van is free every Friday now. Amina adds prayer to her schedule."]),
   plan:end("When it’s on the plan, Amina doesn’t have to ask every week."),
+  moved:end("The barrier was a schedule, not Amina. Changing it once helps every week."),
   belong:end("She goes as a member and a friend, not as someone’s client.")},
   mix([
    ["You don’t share the person’s faith. What do you do?",["Support what they choose","Suggest your own place of worship","Say you don’t do religion"],0,"It’s their faith and their day. You help make it possible."],

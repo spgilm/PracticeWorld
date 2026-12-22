@@ -1,11 +1,12 @@
 /** North Dakota: reporting, incident and medication rules for direct support staff.
  * Plain-language summary of official sources (listed in refs). Training practice only, not legal advice. */
-(typeof stateRules!=="undefined"?stateRules:require("./index.js")).register({code:"ND",name:"North Dakota",checked:"2026-12-21",
+(typeof stateRules!=="undefined"?stateRules:require("./index.js")).register({code:"ND",name:"North Dakota",checked:"2026-12-22",
  refs:{
   ndAdult:["North Dakota HHS · Report abuse of a vulnerable adult","https://www.hhs.nd.gov/adults-and-aging/reporting"],
   ndKids:["North Dakota HHS · Child protection","https://www.hhs.nd.gov/cfs/cps"],
   ndLaw:["N.D.C.C. ch. 25-01.3 · Protection and advocacy (PDF)","https://ndlegis.gov/cencode/t25c01-3.pdf"],
-  ndRule:["N.D.A.C. ch. 75-04-01 · Licensing of developmental disabilities programs (PDF)","https://ndlegis.gov/information/acdata/pdf/75-04-01.pdf"]
+  ndRule:["N.D.A.C. ch. 75-04-01 · Licensing of developmental disabilities programs (PDF)","https://ndlegis.gov/information/acdata/pdf/75-04-01.pdf"],
+  ndPolicy:["North Dakota HHS · Policy issuance 18-04, incident reporting, October 2025 (PDF)","https://www.nd.gov/dhs/policymanuals/816/Content/PI's/PI%2018-04%2010.1.2025.pdf"]
  },
  rules:{
   abuse:[
@@ -15,12 +16,12 @@
    "In an emergency, call 911 first."],
   incidents:[
    "An injury that needs medical care is reported inside the agency immediately. An injury that threatens life, or needs a long hospital stay, also goes to the state immediately (N.D.A.C. ch. 75-04-01).",
-   "Ask your agency who files the report and by when.",
+   "The provider reports abuse, neglect, exploitation and serious events to Protection and Advocacy within 24 hours. The written report follows in the Therap system within 1 working day of that report.",
    "An incident report never replaces an abuse report."],
   medication:[
    "We could not confirm one statewide medication certificate for disability staff.",
    "Give medication only if your agency has trained you for it and authorized you.",
    "Follow your agency’s medication policy and its nurse’s instructions."]
  },
- sources:{abuse:["ndAdult","ndLaw","ndKids"],incidents:["ndRule"],medication:["ndRule"]}
+ sources:{abuse:["ndAdult","ndLaw","ndKids"],incidents:["ndRule","ndPolicy"],medication:["ndRule"]}
 });

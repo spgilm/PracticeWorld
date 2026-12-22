@@ -323,7 +323,7 @@ function organizeHome(panel, {quick,games,edit,exploreChoices,dayButton,staffEnt
   const staffRow=el("div",undefined,"picture-row staff-row");
   staffLessons.before(staffRow);
   for(const b of [staffLessons,staffEntry]) b.classList.remove("primary");
-  staffRow.append(pictureTiles.dress(academy,"academy",{icon:toolIcon("book"),note:academyNote,wide:true}),pictureTiles.dress(staffLessons,"staff-lessons"),pictureTiles.dress(staffEntry,"staff-practice"));
+  staffRow.append(pictureTiles.dress(academy,"academy",{icon:toolIcon("book"),note:academyNote,wide:true}),pictureTiles.dress(staffLessons,"staff-lessons"),pictureTiles.dress(staffEntry,"staff-practice"),pictureTiles.dress(button("For supporters",()=>openSupporterCorner(),"staff-entry"),"supporter-corner"));
   for(const [box,ids] of [[quick,dayKit.catalog],[games,dayKit.games]]) [...box.children].forEach((b,i)=>pictureTiles.dress(b,ids[i][0]));
   // Main Street's places, one tap away.
   const street=el("section",undefined,"street-places"), streetGrid=el("div",undefined,"picture-row picture-row-small");

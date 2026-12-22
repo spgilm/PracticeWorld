@@ -19,7 +19,7 @@ const pictureTiles=(()=>{
     openInterviewStudio:["office","Robin/clipboard","Player"],openMoneyPractice:["bank","Omar"],openTravelTraining:["bus","Player/phone"],openMyMeeting:["centerhall","Player/clipboard","Dana"],openFeelingsPractice:["park","Sofia","Kwame"],
     picnic:["park","Player/basket","Morgan"],center:["centerhall","Dana/wave"],lane:["alley","Kwame/ball"],studio:["studio","Lena/wave"],pets:["park","Omar/wave","pet:rabbit","pet:cat"],festival:["square","Morgan/wave","Nia"],
     golf:["golf","Andre/putter"],fishing:["lake","Walt/rod"],music:["music","Nia/wave"],photo:["park","Mei/camera"],gallery:["gallery","Rosa/wave"],
-    lessons:["classroom","Jordan/book","Alex"],academy:["classroom","Jamie/clipboard","Pat/wave"],"staff-lessons":["home","Pat/clipboard","Walt/cup"],"staff-practice":["kitchen","Casey/bowl","Rosa"]
+    lessons:["classroom","Jordan/book","Alex"],academy:["classroom","Jamie/clipboard","Pat/wave"],"staff-lessons":["home","Pat/clipboard","Walt/cup"],"staff-practice":["kitchen","Casey/bowl","Rosa"],"supporter-corner":["home","Rosa","Nia/book"]
   });
   let watcher=null;
   const waiting=new WeakMap();

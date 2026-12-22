@@ -36,6 +36,7 @@ const practiceDoors=(()=>{
     tools:["openMyTools"],
     living:["openRecipes","openChores","openGroceryTrip","openMedRoutine","openTimeSkills","openMoney2"],
     supporter:["openGoals","openSupporterView"],
+    supporterCorner:["openSupporterCorner"],
     work:["openCareers","openResume","openJobApplication","openWorkday","openBenefits","openJobCoach"],
     workMore:["openWorkWeek","openPayBasics","openJobSite","openJobShadow"],
     business:["openSmallBusiness"],
@@ -106,7 +107,7 @@ if(typeof window!=="undefined"){
   practiceSettings.register({id:"story-help",label:"Help in stories",type:"select",options:[["help","With help"],["own","On my own"],["real","Like real life"]],get:help.get,set:help.set});
   practiceSettings.register({id:"ai-partner",label:"Computer practice partner (supporter setting)",type:"toggle",lockable:true,get:partner.get,set:partner.set});
   const actions=[["tour","Show me around",()=>openTour()],["setup","Run the setup questions again",()=>openSetupWizard()],["job-coach","Job coach mode",()=>openJobCoach()],
-    ["goals","My goals",()=>openGoals()],["supporter","Supporter view",()=>openSupporterView()],["account","Account (optional)",()=>openAccount()]];
+    ["goals","My goals",()=>openGoals()],["supporter-corner","For supporters: tips and plans",()=>openSupporterCorner()],["supporter","Supporter view",()=>openSupporterView()],["account","Account (optional)",()=>openAccount()]];
   for(const [id,label,run] of actions) practiceSettings.register({id,label,type:"action",run});
   practiceSettings.register({id:"share-setup",label:"Set up another device",type:"action",lockable:true,run:()=>openShareSetup()});
   // Someone who is signed in, or coming back from a sign-in link, needs the account files now.

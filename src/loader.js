@@ -48,6 +48,7 @@ const practiceLoader=(()=>{
   tools:["src/my-tools.js","src/ui-my-tools.js"],
   living:["src/recipes.js","src/money2.js","src/chores.js","src/grocery-trip.js","src/med-routine.js","src/time-skills.js","src/ui-living.js"],
   supporter:["src/goals.js","src/ui-supporter.js"],
+  supporterCorner:["src/supporter-tips.js","src/ui-supporter-corner.js"],
   work:["src/careers.js","src/job-shadow.js","src/benefits.js","src/workday-sim.js","src/job-coach.js","src/ui-work.js"],
   workMore:["src/work-week.js","src/pay-basics.js","src/job-site.js","src/ui-work-more.js"],
   business:["src/small-business.js","src/ui-small-business.js"],
@@ -70,7 +71,7 @@ const practiceLoader=(()=>{
  /** Groups whose code uses another group's data. Those load first. */
  const needs={
   stories:["resume","player","townArt"], chapters:["player","townArt"], storyMaker:["player","linkCode"], phone:["games","talk"], jobTasks:["games","townArt"], movement:["musicMaker"], apartment:["picks","paint"], paintStudio:["picks","paint"], jigsaw:["picks"], words:["picks"], together:["picks"], cookAlong:["living"], comic:["picks","linkCode"], placeSounds:["picks","townArt"], street:["placeSounds","games","picks","stories","mainStreet"], health:["picks"], rights:["picks","games","townArt"], celebrations:["picks"], lessons:["conversations"], talk:["conversations"], mainStreet:["placeSounds","stories","chapters"],
-  living:["talk","tools","games"], supporter:["stories","chapters"], work:["picks","stories","resume","supporter"], workMore:["work","practice"], business:["picks"],
+  living:["talk","tools","games"], supporter:["stories","chapters"], supporterCorner:["supporter","stories"], work:["picks","stories","resume","supporter"], workMore:["work","practice"], business:["picks"],
   interview:["picks"], travel:["stories"], demo:["tools","interview","practice"]
  };
  /** A group and everything it needs, in loading order, each once. */

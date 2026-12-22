@@ -10,7 +10,7 @@ test("staff academy teaches, practices and checks a Massachusetts reporting cour
   await press(page,"Staff");
   await press(page,"Staff academy");
   const dialog=page.getByRole("dialog",{name:"Staff academy"});
-  await expect(dialog.getByRole("heading",{name:"Courses · 0 of 29 complete"})).toBeVisible();
+  await expect(dialog.getByRole("heading",{name:"Courses · 0 of 41 complete"})).toBeVisible();
   await expect(dialog.getByRole("heading",{name:"Staff academy",exact:true})).toBeFocused();
   await expect(dialog.locator("#staff-language")).toBeInViewport();
   await press(dialog,"Reporting abuse and neglect");
@@ -52,7 +52,7 @@ test("the ethics code has nine parts with a situation each, and leads to the cou
   await press(dialog,"All nine parts");
   await expect(dialog.locator('[data-part="privacy"]')).toBeFocused();
   await press(dialog,"Back to courses");
-  await expect(dialog.locator('.page-choices [data-page="tools"]')).toBeFocused();
+  await expect(dialog.locator('[data-tool="ethics"]')).toBeFocused();
 });
 
 test("the state and language fold into one line once chosen",async({page})=>{

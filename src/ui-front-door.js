@@ -34,7 +34,7 @@ function openFrontDoor(){
     if(page==="staff") goToPage("staff");
     else goToPage("home");
     if(page==="supporter"){
-      if(typeof openSupporterView==="function") openSupporterView();
+      if(typeof openSupporterCorner==="function") openSupporterCorner();
       else announce("Supporters: Play preferences has reading, display and the setup lock.");
     }
   }
