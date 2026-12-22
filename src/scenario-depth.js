@@ -201,6 +201,20 @@ skill-hl-shower|health|A new person comes to help and hasn’t read what you lik
 skill-hl-meals|home|Someone new moves in and can’t eat eggs.|Ask them what they like to cook|Keep a list of what each person eats
 skill-hl-notice|money|Another letter comes, this time from a company you don’t know.|Show it to someone I trust|Look up the company’s real number myself
 skill-hl-moved|home|You can’t find your keys, and nobody has moved them this time.|Look in the places I use most|Ask Drew to look with me
+skill-out-three|schedule|The next day, the bank is open, but the line goes out the door.|Come back later in the morning|Do my other stop first
+skill-out-route|travel|On the way home, the ramp has a parked bike in front of it.|Ask someone to move it|Go around by the park
+skill-out-platform|travel|The next week, the sign and your ticket show two different numbers.|Ask a worker which one is right|Wait where I can see the big sign
+skill-out-missed|travel|Two days later, bus 4 is slow again.|Take bus 12 from the start|Leave ten minutes earlier
+skill-out-pickup|travel|The next driver parks across a busy street.|Ask them to come to my side|Call and say I can’t cross here
+skill-out-concert|social|Lena asks you to a concert indoors, where you can’t sit outside.|Ask about breaks and quiet rooms first|Say no, and offer something else
+skill-out-library|service|The text says your book is ready, but the library closes in ten minutes.|Ask them to hold it until tomorrow|Ask how many days I have to pick it up
+skill-out-volunteer|boundary|A month later, Sam asks for one more day again.|Say what I can do|Say no, and that Tuesdays are still good
+skill-out-try|social|The class you liked moves to a time when you work.|Ask if there’s another group|Try something new from the list
+skill-out-meeting|service|A week later, a neighbor says your idea costs too much.|Tell him why it matters to me|Say we don’t have to agree
+skill-out-vote|privacy|At dinner, someone asks who you voted for.|Say it’s private|Tell them only if I want to
+skill-out-crossing|safety|The new light works, but cars still turn in front of you.|Wait until the cars have stopped|Tell the town what I see
+skill-out-visit|health|The clinic calls. They want to move your next visit to the morning.|Say mornings don’t work for me|Ask about a ride for that time
+skill-out-storm|safety|Another day, you’re out on your own when the sky gets dark.|Go into the nearest building|Check the alert on my phone
 skill-dating-app|boundary|The person suggests a last-minute change to a private location.|Keep my public plan or cancel|Talk with someone I trust before deciding
 skill-jealous|boundary|You feel jealous again when your partner makes other plans.|Take time to notice my feeling without controlling them|Ask to talk when we both want to
 skill-break-up|boundary|Your former partner sends another message asking to meet.|Choose whether I want to respond|Ask a trusted person to help me set a boundary

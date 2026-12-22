@@ -18,7 +18,7 @@ const savedThings = (() => {
         id: "stories",
         title: "Stories",
         about: "Saved places, your list, your notes, endings you found and chapters.",
-        keys: ["story-places.v1", "my-stories.v1", "story-endings.v1", "story-help.v1", "story-voice.v1", "chapters.v1"]
+        keys: ["town-memory.v1", "story-places.v1", "my-stories.v1", "story-endings.v1", "story-help.v1", "story-voice.v1", "chapters.v1"]
       },
       {
         id: "kits",

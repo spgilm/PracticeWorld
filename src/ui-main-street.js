@@ -59,6 +59,12 @@ function openTownPlace(id) {
     const { scene, words } = storySpread(page);
     scene.append(sceneWithPeople(place.setting, "role-scene", place.cast), photoPack.figure(place.setting));
     if (place.note) scene.append(el("p", place.note, "place-note"));
+    const seen = practiceSettings.flag(townMemory.FLAG, true).get() && townMemory.says(place.id, storyEndings.load());
+    if (seen) {
+      const line = el("p", undefined, "place-memory");
+      line.append(el("strong", seen.who + " remembers you: "), "“" + seen.text + "”");
+      scene.append(line);
+    }
     scene.append(el("p", "In this room: " + place.cast.join(" and ") + ".", "vs-note"), el("p", "Gus says: " + place.tip, "place-tip"));
     const stories = jobCommunity.stories.filter(s => s.group === place.id);
     const list = el("div", undefined, "lesson-choices");

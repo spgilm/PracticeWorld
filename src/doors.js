@@ -140,6 +140,7 @@ if (typeof window !== "undefined") {
       }
     ],
     ["my-home", "Running my home", "home", "rose", () => openKits("home")],
+    ["out-in-town", "Out in town", "bus", "sky", () => openKits("town")],
     ["recipes", "Recipes", "cafe", "sun", () => openRecipes()],
     ["chores", "Chore chart", "calendar", "mint", () => openChores()],
     ["grocery-trip", "Grocery trip", "shop", "sky", () => openGroceryTrip()],
@@ -193,6 +194,15 @@ if (typeof window !== "undefined") {
     lockable: true,
     get: partner.get,
     set: partner.set
+  });
+  // Someone in a town place can mention a finished story (town-memory.js).
+  const remember = practiceSettings.flag("practiceworld.town-memory.v1", true);
+  practiceSettings.register({
+    id: "town-memory",
+    label: "People in town remember my stories",
+    type: "toggle",
+    get: remember.get,
+    set: remember.set
   });
   const actions = [
     ["tour", "Show me around", () => openTour()],

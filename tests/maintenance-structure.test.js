@@ -19,7 +19,7 @@ test("all runtime JavaScript is loaded exactly once, with shell startup last", (
   assert.equal(lazy.filter(file => loaded.includes(file)).length, 0, "lazy files must not also be in index.html");
   assert.deepEqual([...loaded, ...lazy].sort(), actual.sort());
   assert.equal(loaded.at(-1), "src/app.js");
-  for (const dep of ["ui-utils", "adventures", "town-leisure", "personal-world", "activities", "audio"]) {
+  for (const dep of ["ui-utils", "town-leisure", "personal-world", "activities", "audio"]) {
     assert.ok(loaded.indexOf("src/" + dep + ".js") < loaded.indexOf("src/app.js"));
   }
 });
@@ -28,7 +28,6 @@ test("extracted renderer ownership is unique and each feature loads after its do
   const loaded = scripts();
   const shell = read("src/app.js");
   const modules = [
-    ["ui-adventure", "adventures", ["renderAdventure"]],
     ["ui-leisure", "town-leisure", ["openLeisure", "renderLeisure"]],
     ["ui-personal", "personal-world", ["openPersonal", "renderPersonal"]],
     ["ui-aac", "activities", ["installSharedAAC", "resetSharedAAC", "refreshSharedAAC"]]
@@ -42,6 +41,13 @@ test("extracted renderer ownership is unique and each feature loads after its do
       assert.doesNotMatch(shell, declaration);
     }
   }
+});
+
+test("the adventures load when one is picked, and Home lists each one by its real name", () => {
+  const { lazy } = require("../src/loader.js"), { adventures } = require("../src/adventures.js"), shell = read("src/app.js");
+  assert.deepEqual(lazy.adventures, ["src/adventures.js", "src/ui-adventure.js"]);
+  assert.match(read("src/ui-adventure.js"), /^function renderAdventure\(/m);
+  for (const a of adventures) assert.ok(shell.includes('["' + a.id + '", "' + a.title + '"]'), a.id);
 });
 
 test("stylesheet navigation retains contiguous numbered cascade sections", () => {

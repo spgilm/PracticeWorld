@@ -35,6 +35,8 @@ Sean read the short version of this plan, chose the order, and said to push thro
 
 [Wave 9, running my home](roadmap/wave-09-running-my-home.md): eleven stories and eleven hands-on activities.
 
+[Wave 10, getting around and joining in](roadmap/wave-10-out-in-town.md): fourteen stories, fourteen hands-on activities, and people in town who remember a finished story.
+
 **What a check mark means.** 34 items are checked. Each is built, passed all eight jobs in [run 51183118025](https://github.com/spgilm/PracticeWorld/actions/runs/51183118025), and is live at `eba3d54`. Claude opened the main screens on the live site. Nobody has confirmed them on a real phone or with a screen reader yet. An item with only part of its acceptance built stays unchecked, and its wave page says what is missing.
 
 ## Backlog

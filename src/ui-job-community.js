@@ -23,7 +23,11 @@ function openSkillsPractice(storyId) {
   const wanted = storyId && data.stories.find(s => s.id === storyId || s.id === "skill-" + storyId);
   let group = wanted?.group || data.groups.find(g => g[0] === storyId)?.[0] || data.groups[0][0];
   /** Story groups with hands-on activities (kits-*.js), and what the button to them says. */
-  const handsOn = { homelife: ["home", "Try it yourself: shop, plan and sort"] };
+  const handsOn = {
+    homelife: ["home", "Try it yourself: shop, plan and sort"],
+    trips: ["town", "Try it yourself: plan a trip and read the signs"],
+    joinin: ["town", "Try it yourself: pick, plan and speak up"]
+  };
   const tracks = data.tracks || [];
   const isTrack = id => tracks.some(track => track[0] === id);
 

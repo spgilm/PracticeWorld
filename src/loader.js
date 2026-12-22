@@ -24,6 +24,7 @@ const practiceLoader = (() => {
       "src/staff-lang-ethics.js"
     ],
     qr: ["src/qrcode-vendor.js"],
+    adventures: ["src/adventures.js", "src/ui-adventure.js"],
     // Big features. The first load holds only their doors (src/doors.js); the rest arrives when a door opens (item 194).
     search: ["src/search-index.js", "src/search-list.js", "src/ui-search.js"],
     linkCode: ["src/link-code.js"],
@@ -70,7 +71,7 @@ const practiceLoader = (() => {
       "src/ui-street.js"
     ],
     rights: ["src/voting.js", "src/decide.js", "src/home-choice.js", "src/letter-builder.js", "src/work-supports.js", "src/ui-rights.js"],
-    kits: ["src/kit.js", "src/kits-home.js", "src/kit-areas.js", "src/ui-kits.js"],
+    kits: ["src/kit.js", "src/kits-home.js", "src/kits-town.js", "src/kit-areas.js", "src/ui-kits.js"],
     celebrations: ["src/celebrations.js", "src/ui-celebrations.js"],
     movement: ["src/movement.js", "src/ui-movement.js"],
     quiet: ["src/quiet-space.js", "src/ui-quiet-space.js"],
@@ -103,6 +104,7 @@ const practiceLoader = (() => {
       "src/stories-town.js",
       "src/stories-understood.js",
       "src/stories-living.js",
+      "src/stories-outings.js",
       "src/job-community.js",
       "src/ui-job-community.js"
     ],
@@ -126,7 +128,7 @@ const practiceLoader = (() => {
       "src/ui-games.js"
     ],
     chapters: ["src/town-event-stories.js", "src/story-paths-chapters.js", "src/chapters-more.js", "src/chapters.js", "src/ui-chapters.js"],
-    mainStreet: ["src/ui-main-street.js"],
+    mainStreet: ["src/town-memory.js", "src/ui-main-street.js"],
     talk: ["src/phone-sims.js", "src/ai-partner.js", "src/advocacy-cards.js", "src/tone.js", "src/ui-talk.js"],
     tools: ["src/my-tools.js", "src/ui-my-tools.js"],
     living: [

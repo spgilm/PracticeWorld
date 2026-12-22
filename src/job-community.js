@@ -3564,8 +3564,8 @@ const jobCommunity = (() => {
   // More stories live in their own files, one for each part of life.
   const more =
     typeof module !== "undefined"
-      ? ["online", "health", "people", "jobs", "town", "understood", "living"].map(f => require("./stories-" + f + ".js"))
-      : [storiesOnline, storiesHealth, storiesPeople, storiesJobs, storiesTown, storiesUnderstood, storiesLiving];
+      ? ["online", "health", "people", "jobs", "town", "understood", "living", "outings"].map(f => require("./stories-" + f + ".js"))
+      : [storiesOnline, storiesHealth, storiesPeople, storiesJobs, storiesTown, storiesUnderstood, storiesLiving, storiesOutings];
   for (const file of more) {
     groups.push(...file.groups);
     tracks.push(...(file.tracks || []));
@@ -3582,7 +3582,7 @@ const jobCommunity = (() => {
       "Out and about",
       ["town", "travel", "money", "restaurant", "salon", "gym", "postoffice", "theater", "communitycenter", "idoffice"]
     ],
-    ["trips", "More places", ["bankbranch", "thrift", "station", "rides"]],
+    ["trips", "More places", ["trips", "joinin", "bankbranch", "thrift", "station", "rides"]],
     ["home", "At home", ["homelife", "apartmentlife", "apartmentoffice", "myhome"]],
     ["online", "Phones and online", ["online"]]
   ];

@@ -8,7 +8,7 @@ test("every activity is complete, and every area leads to stories",()=>{
   assert.equal(new Set(kits.map(k=>k.id)).size,kits.length);
   for(const a of areas){ assert.ok(a.title&&a.about&&placeKinds.includes(a.setting),a.id); assert.ok(groups.some(g=>g[0]===a.group),a.id); assert.equal(areaOf(a.id),a); assert.ok(!kits.some(k=>k.id===a.id),a.id+" is also an activity"); assert.ok(a.kits.length>=6,a.id); }
   for(const k of kits){
-    assert.ok(K.KINDS.includes(k.kind),k.id); assert.ok(k.title&&k.pic&&/\.$/.test(k.about),k.id); assert.ok(placeKinds.includes(k.setting),k.id);
+    assert.ok(K.KINDS.includes(k.kind),k.id); assert.ok(k.title&&k.pic&&/[.?]$/.test(k.about),k.id); assert.ok(placeKinds.includes(k.setting),k.id);
     for(const who of k.cast) assert.ok(cast.has(who)||who==="Player",k.id+" "+who);
     for(const s of k.sources||[]) assert.match(s[1],/^https:\/\/(www\.)?([a-z0-9-]+\.)*(gov|org)\//,k.id);
     assert.equal(areaOf(k.id).kits.includes(k),true);
@@ -73,4 +73,11 @@ test("a full day starts with a clash and can always be sorted out, with room for
 test("only cards and lists are kept, and anything unknown is left out",()=>{
   const c=K.clean({meals:{evening:["tacos","tacos","<b>"],x:["y"]},places:{keys:"door",phone:"moon"},mail:{bill:"do"},evil:{a:1},agree:{dishes:[]}},kits);
   assert.deepEqual(Object.keys(c).sort(),["meals","places"]); assert.deepEqual(c.places,{keys:"door"}); assert.deepEqual(c.meals.evening,["tacos"]); for(const raw of [null,"x",[],{meals:"x"},{places:null}]) assert.deepEqual(K.clean(raw,kits),{});
+});
+
+test("people in town remember a finished story, the newest first, and only in the right place",()=>{
+  const M=require("../src/town-memory.js"), {places}=require("../src/town-places.js"), people=new Set(places.flatMap(p=>p.cast));
+  for(const [place,set] of Object.entries(M.lines)){ const at=places.find(p=>p.id===place); assert.ok(at,place); for(const [id,ends] of Object.entries(set)){ const s=stories.find(x=>x.id==="skill-"+id); assert.ok(s,id); for(const [end,[who,text]] of Object.entries(ends)){ assert.ok(end==="*"||s.nodes[end]?.end,id+" "+end); assert.ok(at.cast.includes(who)&&people.has(who),place+" "+who); assert.match(text,/[.!?]$/); } } }
+  const found={"skill-out-try":["wait","drum"],"skill-cc-club":["visit"],"skill-loss":["x"]}; assert.match(M.says("communitycenter",found).text,/club asked/); delete found["skill-cc-club"]; assert.match(M.says("communitycenter",found).text,/drums start/); assert.equal(M.says("communitycenter",{"skill-out-try":["wait"]}).who,"Gus");
+  for(const f of [{},null,{"skill-out-try":[]},{"skill-out-try":"x"}]) assert.equal(M.says("communitycenter",f),null); assert.equal(M.says("nowhere",found),null);
 });

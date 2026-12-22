@@ -409,18 +409,25 @@ function home() {
     foldAll
   );
   const adventureCards = el("div", undefined, "grid visual-launcher");
-  for (const d of adventureKit.adventures) {
+  // The adventures themselves load when one is picked (group "adventures" in src/loader.js).
+  for (const [id, title] of [
+    ["picnic", "Plan a park picnic"],
+    ["market", "Visit the weekend market"],
+    ["library", "Find a new hobby"],
+    ["concert", "Catch a live show"]
+  ]) {
     const b = button(
-      d.title,
-      () => {
-        adventure = adventureKit.start(d.id);
+      title,
+      async () => {
+        if (!(await practiceDoors.load("adventures"))) return;
+        adventure = adventureKit.start(id);
         mode = "adventure";
         render();
         focusTitle();
       },
       "primary visual-mode"
     );
-    const icon = placeArt.draw(d.id, "mode-art");
+    const icon = placeArt.draw(id, "mode-art");
     icon.setAttribute("aria-hidden", "true");
     b.prepend(icon);
     adventureCards.append(b);

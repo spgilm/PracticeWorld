@@ -14,7 +14,7 @@ const EXTRA=[
 const INSIDE=[
   ["openApartment","kitchen"],["openApartment","bathroom"],["openTogether","four"],["openTogether","checkers"],["openTogether","pairs"],["openCookAlong","pancakes"],
   ["openTownPlace","station"],["openTownPlace","rides"],["openStreet","thrift"],
-  ["openKits","swap"],["openKits","receipt"],["openKits","meals"],["openKits","mail"],["openKits","places"],["openKits","homes"],["openKits","fullday"],["openKits","plan"],
+  ["openKits","swap"],["openKits","receipt"],["openKits","meals"],["openKits","mail"],["openKits","places"],["openKits","homes"],["openKits","fullday"],["openKits","plan"],["openKits","stops"],["openKits","route"],["openKits","board"],["openKits","booking"],["openKits","voteplan"],["openKits","clinicday"],["openKits","weather"],
   ["openDecide","job"],["openLetterBuilder","landlord"],
   ["openHealthCards","hospital"],
   ["openJobTasks","register"],["openJobTasks","bag"],["openJobTasks","pack"],["openJobTasks","table"],
