@@ -10,6 +10,8 @@
 - **Choices carry into later chapters.** A chapter's `needs`, `unless` and `when` can read a flag from an earlier chapter. `src/chapters.js` works out which ones (`carries`), and the audit starts a chapter with each of them.
 - **The end shows a map** (`src/story-map.js`): where you went, the endings you found, and the ones that are still open. "Same choice, another day" goes back to the last choice that can go another way. "Endings I found" lists them side by side in words.
 
+- **"Inside a story"** (`branches.html`, `branches.js`, data from `scripts/build-branches.js`) is a public page that draws every branch of twelve situations and walks through them. The build makes its data from the stories, so it can't fall behind.
+
 ## What was written
 
 | Source | Before | Now |

@@ -2,6 +2,17 @@
 
 The short version for visitors is the [What's new](https://practiceworld.onrender.com/whats-new.html) page. Details for each piece are in [the roadmap](docs/ROADMAP.md) and [the handoff](docs/PHASE_8_HANDOFF.md).
 
+## After version 2 · December 22, 2026
+
+The first of [items 201 to 500](docs/ROADMAP-201-500.md).
+
+- **Stories branch.** Of 424 practice situations, 405 can now go more than one realistic way, on the player side and in staff training. The same choice can go differently on another day. People say no, get busy or change their minds, and a bad turn can be fixed later.
+- **A map at the end of a story** shows the way someone went, the endings they found and the ones still open.
+- **Choices carry on** from one chapter to the next, and later scenes can be another day, place or person.
+- **My stories:** saved places, a list, notes to oneself, and two ways of one story side by side.
+- **[Inside a story](https://practiceworld.onrender.com/branches.html):** a page that shows every branch of twelve situations.
+- Named voices work on Android Chrome, and story windows keep their title and X in view on a phone.
+
 ## Version 2 · December 22, 2026
 
 The second hundred planned items, on top of version 1. A few are partly built or waiting, and [the roadmap](docs/ROADMAP.md) says which.

@@ -13,7 +13,7 @@ const isVoice = path => /^src\/dialogue-(clips|extra)-\d+\.js$/.test(path);
 const isExtra = path =>
   !isVoice(path) &&
   (/^(src|media\/photos)\/.+\.(js|svg|png|jpg|webp|woff2|json)$/.test(path) ||
-    /^(about|whats-new|case-study|credits|stats)\.html$|^pages\.(css|js)$|^dark\.css$/.test(path));
+    /^(about|whats-new|case-study|credits|stats|branches)\.html$|^(pages\.(css|js)|branches\.js(on)?|dark\.css)$/.test(path));
 
 self.addEventListener("install", event => {
   event.waitUntil(

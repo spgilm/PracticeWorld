@@ -50,7 +50,7 @@ test("backups: only this app’s keys, only text, and never too much",()=>{
   assert.equal(B.parse(wrap({"practiceworld.sky":"day"})).ok,true);
 });
 test("every page has a security policy, no inline script, and lists each place the code talks to",()=>{
-  const pages=["index.html","about.html","whats-new.html","case-study.html","stats.html","credits.html"];
+  const pages=["index.html","about.html","whats-new.html","case-study.html","stats.html","branches.html","credits.html"];
   for(const p of pages){ const html=read(p), policy=(html.match(/http-equiv="Content-Security-Policy" content="([^"]+)"/)||[])[1]; assert.ok(policy,p); assert.doesNotMatch(policy,/script-src[^;]*'unsafe-(inline|eval)'|\*(?![.])/,p); for(const part of ["default-src 'self'","object-src 'none'","base-uri 'self'"]) assert.ok(policy.includes(part),p+" "+part);
     assert.doesNotMatch(html,/<script(?![^>]*\bsrc=)[^>]*>/,p+" has no inline script"); assert.doesNotMatch(html,/\son[a-z]+="/,p+" has no inline handlers"); }
   const policy=read("index.html").match(/Content-Security-Policy" content="([^"]+)"/)[1];

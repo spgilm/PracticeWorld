@@ -8,7 +8,7 @@
 
 [![Watch the 80-second tour on the case study page. It has no sound, and a transcript is below it.](media/video/tour.jpg)](https://practiceworld.onrender.com/case-study.html#tour)
 
-[Watch the tour and read the case study](https://practiceworld.onrender.com/case-study.html) | [What's new](https://practiceworld.onrender.com/whats-new.html) | [Accessibility report](docs/ACCESSIBILITY_REPORT.md)
+[Watch the tour and read the case study](https://practiceworld.onrender.com/case-study.html) | [Inside a story](https://practiceworld.onrender.com/branches.html) | [What's new](https://practiceworld.onrender.com/whats-new.html) | [Accessibility report](docs/ACCESSIBILITY_REPORT.md)
 
 ## How it's kept working
 - Every push runs unit tests, about 450 browser tests in Chromium and a WebKit set in GitHub Actions. Render deploys only after they pass.

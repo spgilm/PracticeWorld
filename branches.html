@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Inside a PracticeWorld story</title>
+<meta name="description" content="See every way a PracticeWorld story can go. Pick one and walk through its branches, one choice at a time.">
+<link rel="icon" href="src/icons/icon-192.png">
+<link rel="stylesheet" href="pages.css">
+<style>
+.pick{display:flex;flex-wrap:wrap;align-items:end;gap:.6rem 1.2rem;margin:0 0 1.2rem}
+.pick label{font-weight:700;display:grid;gap:.3rem}
+.pick select{font:inherit;min-height:48px;max-width:100%;padding:.4rem .8rem;border:2px solid var(--ink);border-radius:.6rem;background:#fff;color:var(--ink)}
+.pick p{margin:0 0 .6rem;color:var(--ink-soft)}
+.tree{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:1.5rem 2.5rem;align-items:start}
+.tree[hidden]{display:none}
+.tree figure{margin:0;padding:1rem;border:1px solid var(--line);border-radius:1rem;background:#fff;text-align:center}
+#map{display:block;width:100%;height:auto;margin:0 auto}
+.branch{fill:none;stroke:#b3c3da;stroke-width:3}
+.branch.is-taken{stroke:var(--route);stroke-width:7;stroke-linecap:round}
+.fork{fill:#fff;stroke:#5f7898;stroke-width:3}
+.leaf{fill:var(--sky);stroke:#5f7898;stroke-width:3}
+:is(.fork,.leaf).is-taken{fill:var(--route);stroke:var(--route)}
+:is(.fork,.leaf).is-here{fill:var(--sun);stroke:var(--ink);stroke-width:4}
+.key{display:flex;flex-wrap:wrap;justify-content:center;gap:.3rem 1.2rem;margin:.8rem 0 0;padding:0;list-style:none;font-size:.9rem}
+.key li{display:flex;align-items:center;gap:.4rem}
+.key svg{width:1.3rem;height:1.3rem}
+#here h3{margin-top:0;font-size:1.25rem}
+.says{padding:.7rem 1rem;border-radius:.7rem;background:var(--sky)}
+.when{color:var(--ink-soft);font-weight:700}
+.ask,.says-end{font-size:1.2rem;font-weight:700}
+.says-end{padding:.8rem 1rem;border-left:.4rem solid var(--route);background:#fff}
+.picks{display:grid;gap:1.1rem;margin:1rem 0 1.4rem;padding:0;list-style:none}
+.ways{display:grid;gap:.5rem;margin-top:.4rem}
+.way{display:grid;grid-template-columns:7.2rem minmax(0,1fr);gap:.2rem .8rem;width:100%;min-height:48px;padding:.6rem .9rem;border:2px solid #7f95b3;border-radius:.7rem;background:#fff;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.way:hover{background:var(--sky);border-color:var(--ink)}
+.way .day{color:var(--route);font-weight:700}
+#here .button{font:inherit;font-weight:700;cursor:pointer}
+.lead{max-width:60ch}
+@media(max-width:56rem){.tree{grid-template-columns:1fr}#here{order:-1}}
+@media(max-width:30rem){.way{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the story</a>
+<header class="bar">
+  <a class="home" href="./">PracticeWorld</a>
+  <nav aria-label="Pages"><a href="./">Open the app</a><a href="about.html">About</a><a href="case-study.html">Case study</a><a href="https://github.com/spgilm/PracticeWorld">Source code</a></nav>
+</header>
+<main id="main" class="route">
+  <section class="stop" aria-labelledby="title">
+    <h1 id="title">Every choice goes somewhere.</h1>
+    <p class="lead">Real situations don't have one right answer. PracticeWorld has <span data-stat="scenarios">over 400</span> practice situations, with <span data-stat="decisions">over 2,000</span> decisions and <span data-stat="endings">over 1,500</span> endings between them. Pick one, and see every way it can go.</p>
+  </section>
+
+  <section class="stop" aria-labelledby="walk">
+    <h2 id="walk">Walk through one</h2>
+    <p id="tree-status" role="status">Loading the stories…</p>
+    <div class="pick">
+      <label for="which">Story <select id="which"></select></label>
+      <p id="about-story"></p>
+    </div>
+    <div class="tree" id="tree" hidden>
+      <figure>
+        <svg id="map" aria-hidden="true"></svg>
+        <ul class="key">
+          <li><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="11" class="fork"/></svg>A decision</li>
+          <li><svg viewBox="0 0 30 30" aria-hidden="true"><rect x="3" y="3" width="24" height="24" rx="7" class="leaf"/></svg>An ending</li>
+          <li><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="11" class="fork is-here"/></svg>You are here</li>
+        </ul>
+      </figure>
+      <div id="here"></div>
+    </div>
+  </section>
+
+  <section class="stop" aria-labelledby="rules">
+    <h2 id="rules">How the stories are written</h2>
+    <h3>Other people decide for themselves</h3>
+    <p>They can be busy, say no, or have a bad day. The same choice can go one way today and another way tomorrow, and that isn't the player's fault. There are <span data-stat="otherWays">over 400</span> of these second ways.</p>
+    <h3>Nothing is random</h3>
+    <p>The first time, a story goes the way it was written. The next time, the app picks a way that hasn't been seen, so a person can practice the harder version on purpose. A setting called "Like real life" mixes it up from the start.</p>
+    <h3>A bad turn can be fixed</h3>
+    <p>"No", "not now" and "I changed my mind" are choices like any other. When something goes wrong, there is a next step or a next day to fix it. No ending marks an answer wrong.</p>
+    <h3>Every branch is checked</h3>
+    <p>On every update, a program walks through every way in every story. It fails if a step can't be reached, a path has no end, or a sentence is over 20 words. The code is in <a href="https://github.com/spgilm/PracticeWorld/blob/main/src/engine.js">engine.js</a>, <a href="https://github.com/spgilm/PracticeWorld/blob/main/src/story-map.js">story-map.js</a> and <a href="https://github.com/spgilm/PracticeWorld/blob/main/scripts/scenario-audit.js">scenario-audit.js</a>.</p>
+  </section>
+</main>
+<footer class="page-foot"><p>All people and places are made up. <a href="about.html">About this project</a>.</p></footer>
+<script src="pages.js"></script>
+<script src="branches.js"></script>
+</body>
+</html>

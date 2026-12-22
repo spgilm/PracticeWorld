@@ -40,10 +40,12 @@ const assets = [
     "whats-new.html",
     "case-study.html",
     "stats.html",
+    "branches.html",
     "credits.html",
     "pages.css",
     "pages.js",
     "stats.js",
+    "branches.js",
     "credits.js"
   ].filter(name => fs.existsSync(path.join(root, name))),
   ...["manifest.webmanifest", "sw.js"].filter(name => fs.existsSync(path.join(root, name))),
@@ -110,6 +112,11 @@ if (fs.existsSync(darkScript)) manifest.push(ship("dark.css", Buffer.from(requir
 const pagesScript = path.join(__dirname, "build-pages.js");
 if (fs.existsSync(pagesScript)) for (const p of require(pagesScript).pages(root)) manifest.push(ship(p.path, Buffer.from(p.html)));
 
+// The branches of twelve stories, for branches.html (scripts/build-branches.js).
+const branchesScript = path.join(__dirname, "build-branches.js"),
+  branches = fs.existsSync(branchesScript) ? require(branchesScript).collect() : null;
+if (branches) manifest.push(ship("branches.json", Buffer.from(JSON.stringify({ stories: branches.stories }))));
+
 fs.writeFileSync(path.join(out, "manifest.json"), JSON.stringify(manifest, null, 2) + "\n");
 // Counts for the About page, the case study and "How it's built" (skipped if the stats script is absent).
 const statsScript = path.join(__dirname, "build-stats.js");
@@ -119,6 +126,7 @@ if (fs.existsSync(statsScript)) {
     JSON.stringify(
       {
         ...require(statsScript).collect(root),
+        ...branches?.totals,
         ...(plan
           ? {
               firstLoadKB: Math.round(

@@ -42,7 +42,7 @@ test("a choice comes back later: another day, another place, and words that reme
   // The map is under the picture, and the buttons are under the words.
   const at=q=>dialog.locator(q).evaluate(el=>{ const r=el.getBoundingClientRect(); return {left:r.left,right:r.right,top:r.top,bottom:r.bottom}; });
   const picture=await at(".story-scene"), map=await at(".story-path"), words=await at(".story-words"), nav=await at(".is-end>.day-actions");
-  expect(map.top).toBeGreaterThanOrEqual(picture.bottom); expect(map.right).toBeLessThanOrEqual(words.left); expect(nav.top).toBeGreaterThanOrEqual(words.bottom); expect(nav.left).toBeGreaterThanOrEqual(map.right);
+  expect(map.top).toBeGreaterThanOrEqual(picture.bottom); expect(map.right).toBeLessThanOrEqual(words.left); expect(nav.top).toBeGreaterThanOrEqual(words.bottom); expect(nav.top-words.bottom).toBeLessThan(40); expect(nav.left).toBeGreaterThanOrEqual(map.right);
   await press(dialog,"Try it again");
   await press(dialog,"Just wait and see");
   await press(dialog,"Wait inside the café");

@@ -50,6 +50,21 @@ test("What's new has pictures that load, links that open a screen and no axe vio
   await expect(page.getByRole("dialog",{name:"Practice phone"})).toBeVisible();
 });
 
+for(const width of [360,1280]) test("Inside a story: walk down one way and back by keyboard, at "+width,async({page})=>{
+  await page.setViewportSize({width,height:800});
+  await page.goto(url+"branches.html#pet-vet");
+  const here=page.locator("#here"), map=page.locator("#map");
+  await expect(here.getByRole("heading",{name:"The start"})).toBeVisible(); await expect(page.locator("#about-story")).toHaveText("A story about a pet. 10 decisions and 10 endings.");
+  await expect(map.locator(".leaf")).toHaveCount(10); await expect(page.locator('[data-stat="decisions"]')).toHaveText(/^\d,\d{3}$/);
+  await here.getByRole("button",{name:/Another day.*walks away/}).focus(); await page.keyboard.press("Enter");
+  await expect(here.getByRole("heading",{name:"Step 2"})).toBeFocused(); await expect(here).toContainText("The ride takes 20."); await expect(map.locator(".branch.is-taken")).toHaveCount(1); await expect(map.locator(".is-here")).toHaveCount(1);
+  await here.getByRole("button",{name:/hides under the bed/}).click(); await here.getByRole("button",{name:/book a new time/}).click(); await expect(here.getByRole("heading",{name:"An ending"})).toBeFocused();
+  await here.getByRole("button",{name:"Back to the start"}).click(); await expect(here.getByRole("heading",{name:"The start"})).toBeFocused();
+  await page.getByRole("combobox",{name:"Story"}).selectOption("skill-roommate"); await expect(page).toHaveURL(/#skill-roommate$/); await expect(here.getByRole("link",{name:"Play it in the app"})).toHaveAttribute("href","./#go=story:roommate");
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
+  const results=await new AxeBuilder({page}).analyze(); expect(results.violations.map(v=>v.id)).toEqual([]);
+});
+
 test("the case study loads its numbers and passes axe",async({page})=>{
   await page.goto(url+"case-study.html");
   await expect(page.locator('[data-stat="unitTests"]')).toHaveText(/^\d[\d,]*$/);

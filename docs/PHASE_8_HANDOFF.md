@@ -13,6 +13,7 @@ This checkpoint covers the transfer from Claude through the Phase 8 Codex passes
 - Branches live in `src/story-paths-*.js`, not in the first version of the story. `src/story-paths.js` adds them.
 - The end of a story shows a map, "Same choice, another day" and the endings found.
 - "Practice real situations", role practice (`src/practice-paths.js`) and the vet visit go different ways, too. Of the 424 sources, 405 branch now. The rest are the older DSP scenarios, the town adventures and the phone fixing exercises.
+- `branches.html` ("Inside a story") shows visitors every branch of twelve situations. The totals on it come from the build.
 - [Wave 3](roadmap/wave-03-my-stories.md) has begun: "My stories" (saved places, a list, notes, endings), two ways side by side, and "My choices so far".
 - In the story player, "Explore what happens next" is only on the ten stories whose follow-up was written for them. The other follow-ups share their middle steps, and the story now goes on by itself.
 
