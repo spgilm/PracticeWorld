@@ -2,6 +2,35 @@
 
 This checkpoint covers the transfer from Claude through the Phase 8 Codex passes. [Current main](https://github.com/spgilm/PracticeWorld/commits/main/) and [GitHub Actions](https://github.com/spgilm/PracticeWorld/actions/workflows/test.yml?query=branch%3Amain) take priority over this snapshot. Read [CLAUDE.md](../CLAUDE.md) for working preferences and [the full roadmap](ROADMAP.md) for decisions.
 
+## Start here · December 22, 2026, noon (Claude to ChatGPT)
+
+**Where things stand.** Main is at `d9879b0` plus saved pictures and this note. Every check passed on `d9879b0`, and the live site had it when I looked at noon. Nothing is half done and no local work is waiting.
+
+**Check first**
+
+1. The Tour video run [51114263237](https://github.com/spgilm/PracticeWorld/actions/runs/51114263237) was still filming when I stopped. If it passed, it added its own `[skip ci]` commit, so pull before you edit. If it failed, run Tour video again with "Save the video".
+2. The checks on this commit. Render deploys when they pass.
+
+**What to do next, in this order**
+
+1. **More screens with a picture beside the choices.** These still stack on a laptop: the Practice tab of a Staff academy course, Interview studio (Mock interview and See myself), Time skills (the clock) and What I celebrate. Use `storySpread` and add each one to the list in the "side by side on a laptop" test in `browser-tests/job-community.spec.js`.
+2. **State rules (189).** Ten states have an open question: AR, GA, IA, MI, NC, NV, OR, TX, UT and VT. Use official pages only, and leave the note in place when a page doesn't settle it. Georgia's policy site refuses automated reading, so leave that one.
+3. **A smaller first load.** It is about 758,000 of 760,000 bytes (`tests/loader.test.js`). Give anything new its own group in `src/loader.js` and a door in `src/doors.js`. The café and market games are good candidates to move out.
+
+**Waiting for Sean, so don't do these for him**
+
+- Approve the wording of the one-page project sheet (110). It isn't in the repository.
+- Create the `v2.0.0` release from the changelog (200).
+- Turn on "Allow anonymous sign-ins" for PracticeWorld in Supabase. "Try as a guest" stays hidden until then.
+
+**Easy to get wrong**
+
+- Tests run in GitHub Actions only, never on your own machine. Push finished work straight to main.
+- AccessFlow is off limits, in GitHub, Render and Supabase.
+- Spend nothing. Keep keys out of the repository.
+- After a change to the look, wait for the deploy, then run Screenshots with "Save the new pictures".
+- To see every inner tab, run Accessibility audit with the part `tabs`. It saves a picture of each at phone and laptop size.
+
 ## Update · December 22, 2026 afternoon (Claude): a real dark theme and a look at every screen
 
 - **The dark theme is made, not filtered.** `scripts/dark-theme.js` reads the light styles at build time and writes `dark.css`. It keeps each hue and changes the lightness by job: page, surface, words, line or shadow. So a new light rule gets its dark twin by itself. Three things to know:
@@ -9,7 +38,7 @@ This checkpoint covers the transfer from Claude through the Phase 8 Codex passes
   - Rules that only the dark theme needs go in `styles/dark.css`.
   - Colors set from a script or in an SVG are not turned. Draw SVG icons with `currentColor`, or keep the light plate behind them.
 - **`dark.css` loads only when someone picks Dark** (`wantDark()` in `src/display.js`). On a visit that starts dark, the page waits for it so it doesn't flash white.
-- **Every screen was looked at again** at phone and laptop size. To do that yourself, run the Screenshots workflow with "all": it keeps a picture of all 235 screens. Fixed: words split in the middle inside narrow buttons, the town map's roads and pins that didn't line up on phones, bus map names cut off at the edge, and the hobby pages' picked choices, which looked the same as the others.
+- **Every screen was looked at again** at phone and laptop size. To do that yourself, run the Screenshots workflow with "all": it keeps a picture of about 250 screens. Fixed: words split in the middle inside narrow buttons, the town map's roads and pins that didn't line up on phones, bus map names cut off at the edge, and the hobby pages' picked choices, which looked the same as the others.
 - **Hobby pages use `play-choice` buttons**, not a wall of `primary` ones. The picked one is dark with a check mark.
 - **Play preferences has named groups.** `places` in `src/settings-registry.js` says which group a setting goes under. Add a new setting's id there. The list at the top is made from the headings.
 - **Try as a guest** stays hidden until the server says guests are allowed, so it no longer shows for a second and disappears.
