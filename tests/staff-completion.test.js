@@ -24,7 +24,7 @@ test("staff narration selects a local matching voice or local English and report
   const spoken=[],voices=[{localService:false,lang:"es-ES"}];
   globalThis.speechSynthesis={getVoices:()=>voices};
   globalThis.SpeechSynthesisUtterance=function(){};
-  globalThis.practiceAudio={voiceList:require("../src/audio.js").voiceList,readText:(...args)=>spoken.push(args)};
+  globalThis.practiceAudio={voiceList:require("../src/audio.js").voiceList,readAuthored:(...args)=>{spoken.push(args);return true;}};
   language.set("es");
   assert.equal(language.voiceRoute(),null);
   voices.push({localService:true,lang:"en-US"});
@@ -36,6 +36,17 @@ test("staff narration selects a local matching voice or local English and report
   language.read(line);
   assert.match(spoken[1][0],/Discapacidades/);
   assert.equal(spoken[1][1].lang,"es-US");
+  assert.equal(spoken[0][1].systemDefault,false);
+  assert.equal(spoken[1][1].systemDefault,false);
+  voices.length=0;
+  assert.equal(language.voiceRoute(),null);
+  assert.equal(language.read(line),true);
+  assert.match(spoken[2][0],/Discapacidades/);
+  assert.deepEqual(spoken[2][1],{lang:"es-US",systemDefault:true});
+  delete globalThis.speechSynthesis;
+  assert.equal(language.systemVoiceAvailable(),false);
+  assert.equal(language.read(line),false);
+  assert.equal(spoken.length,3);
 });
 
 test("team counts use newest records, ignore unknown and repeated courses, and exclude extra fields",()=>{
