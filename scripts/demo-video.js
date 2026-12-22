@@ -34,7 +34,7 @@ iframe{display:block;border:0;width:${WIDTH}px;height:${HEIGHT - BAND}px;backgro
   await page.evaluate(async () => { localStorage.setItem("practiceworld.role.v1", "player"); await practiceLoader.loadGroup("demo"); demoMode.start(localStorage); });
   await page.goto(base + "tour-shell.html");
   const app = () => page.frames().find(f => f !== page.mainFrame());
-  await app().locator("#home").waitFor();
+  await app().locator("#home").waitFor({ state: "attached" });
   const style = () => app().addStyleTag({ content: ".demo-banner{display:none!important}" });
   await style();
 

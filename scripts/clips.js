@@ -20,7 +20,7 @@ const wait = ms => new Promise(done => setTimeout(done, ms));
     await page.goto(base);
     await page.evaluate(async () => { localStorage.setItem("practiceworld.role.v1", "player"); await practiceLoader.loadGroup("demo"); demoMode.start(localStorage); });
     await page.goto(base);
-    await page.locator("#home").waitFor();
+    await page.locator("#home").waitFor({ state: "attached" });
     await page.addStyleTag({ content: ".demo-banner{display:none!important}#film-dot{position:fixed;z-index:99999;left:0;top:0;width:28px;height:28px;margin:-14px 0 0 -14px;border-radius:50%;background:#ffb477cc;border:3px solid #142b50;box-sizing:border-box;pointer-events:none;transition:transform .5s ease;transform:translate(440px,500px)}" });
     /** A dot shows where the tap lands. It sits in the open dialog, so the dialog can't cover it. */
     const press = async (node, settle) => {
