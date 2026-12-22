@@ -26,15 +26,15 @@ function renderExplore(){
   const choices=Y.available(exploration.role,here.id),activity=townLeisure.places.find(d=>d.id===here.id),doing=el("section",undefined,"explore-section explore-do"),places=el("div",undefined,"explore-place-grid");
   doing.append(el("h3","Things to do here"));
   if(choices.length||here.id==="home"){const cards=el("div",undefined,"grid visual-launcher skill-links");for(const d of choices)cards.append(skillCard(d.title,d.art,()=>openDaily(d.id,true)));if(here.id==="home")for(const r of J.recipes)cards.append(skillCard(r.name,({sandwich:"sandwich",fruit:"fruitbowl",cereal:"cerealbowl"})[r.id]||"plate",()=>{skillReturn=true;kitchen=skillCache["kitchen-"+r.id]||J.start(r.id);mode="kitchen";render();focusTitle();}));doing.append(cards);}
-  if(activity){const b=button(activity.title,()=>openLeisure(activity.id),"primary visual-mode");const art=placeArt.draw(here.id,"mode-art");art.setAttribute("aria-hidden","true");b.prepend(art);places.append(b);}
-  if(here.id==="home")places.append(worldTile("Open my kitchen cupboard",()=>openMarketPlay("pantry"),"home","mint"));
-  if(here.id==="store")places.append(worldTile("Go grocery shopping",()=>openMarketPlay("shop"),"town","sky"));
+  if(activity){places.append(pictureTiles.dress(button(activity.title,()=>openLeisure(activity.id),"primary visual-mode"),here.id==="street"?["kitchen","Player/basket"]:[here.id,"Player"]));}
+  if(here.id==="home")places.append(pictureTiles.dress(worldTile("Open my kitchen cupboard",()=>openMarketPlay("pantry"),"home","mint"),"snack"));
+  if(here.id==="store")places.append(pictureTiles.dress(worldTile("Go grocery shopping",()=>openMarketPlay("shop"),"town","sky"),"shop"));
   if(here.id==="street"){
    const market=id=>()=>openMarketPlay(id),venue=id=>()=>openPersonal(id),hobby=id=>()=>openRecreation(id);
    for(const [title,scene,open] of [["Picnic in the park","picnic",market("picnic")],["Play with a pet","pet",market("pet")],["Walkable downtown","town",()=>openDowntown()],["Recreation center","center",()=>openCenter()],["Community garden","garden",venue("garden")],["Bowling lounge","lane",venue("bowling")],["Creative studio","studio",venue("studio")],["Pet lounge","pets",venue("pets")],["Community events","festival",venue("festival")],...["golf","fishing","music","photo","gallery"].map(id=>[recreationTitles[id],id,hobby(id)])])
     places.append(pictureTiles.dress(button(title,open,"primary visual-mode"),scene));
   }
-  if(here.id==="bus")places.append(button("Town bus",()=>openRecreation("transit"),"primary"));
+  if(here.id==="bus")places.append(pictureTiles.dress(button("Town bus",()=>openRecreation("transit"),"primary"),"route"));
   if(places.childElementCount)doing.append(places);
   if(doing.childElementCount>1)p.append(doing);
  }
