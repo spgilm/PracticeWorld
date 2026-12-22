@@ -26,13 +26,15 @@ function openVoting() {
     nav.append(
       button(at < V.steps.length - 1 ? "Next" : "Go to my ballot", () => (at < V.steps.length - 1 ? step(at + 1) : ballot(0)), "vs-primary")
     );
-    page.replaceChildren(
-      h,
+    const { scene, words } = storySpread(page, h);
+    scene.append(
       sceneWithPeople(
         at === 0 ? "home" : at === 1 ? "street" : "townhall",
         "role-scene",
         at < 2 ? ["Player"] : ["Player", { name: "Dana", doing: "clipboard" }]
-      ),
+      )
+    );
+    words.append(
       el("p", s.pic, "fix-pic"),
       el("p", s.text, "fix-text"),
       el("p", s.tip, "place-tip"),

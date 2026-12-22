@@ -42,7 +42,7 @@ test("on a laptop the visit is a low bar, and it waits for the academy in anothe
   const card=page.getByRole("region",{name:"Guided visit"});
   for(let stop=1;stop<=7;stop++){
     await expect(card).toContainText("Stop "+stop+" of 7");
-    expect((await card.boundingBox()).height,"stop "+stop).toBeLessThan(215);
+    expect((await card.boundingBox()).height,"stop "+stop).toBeLessThan(stop===5?270:215);
     // The card sits in the open window, where it can be used.
     if(stop===5) await expect(page.locator("dialog.staff-academy .visit-card")).toBeVisible();
     if(stop<7) await card.getByRole("button",{name:"Next"}).click();

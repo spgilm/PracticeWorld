@@ -93,13 +93,13 @@ dialog.shared-aac.talk-board{max-width:820px}
 .visit-card :focus-visible{outline-color:#ffd66b}
 /* Tabbing never leaves the focused button hidden behind the card. */
 html:has(body>.visit-card),dialog:has(>.visit-card){scroll-padding-bottom:17rem}
-/* On a wide screen the card is a low bar, so the screen it talks about stays in view. */
-@media(min-width:1000px){
- body:not(.large,.letters-wider) .visit-card{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 28px;align-items:center;max-width:68rem;padding:12px 20px}
- body:not(.large,.letters-wider) .visit-card>*{grid-column:1}
- body:not(.large,.letters-wider) .visit-card p{margin:0}
- body:not(.large,.letters-wider) .visit-card h2{margin:0}
- body:not(.large,.letters-wider) .visit-card .visit-actions{grid-area:1/2/span 4;justify-content:flex-end;max-width:17.5rem}
+/* Where there is room the card is a low bar, so the screen it talks about stays in view. */
+.visit-card{container:visit/inline-size}
+body:not(.large,.letters-wider) .visit-card{max-width:68rem}
+@container visit (min-width:42rem){
+ body:not(.large,.letters-wider) .visit-inner{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 28px;align-items:center}
+ body:not(.large,.letters-wider) .visit-inner>*{grid-column:1;margin:0}
+ body:not(.large,.letters-wider) .visit-inner>.visit-actions{grid-area:1/2/span 4;justify-content:flex-end;max-width:17.5rem}
 }
 
 /* Story player: help levels, own words, and the way someone went. */
@@ -673,6 +673,12 @@ audio.interview-video{background:none;border:0}
 .story-scene:empty{display:none}
 @media(min-width:1000px){
  body:not(.large,.letters-wider,.text-first) .story-spread :is(.room-picture,.map-picture,.chat-stage){margin-top:0}
+}
+/* A list of six or more goes in two columns, so most of it shows at once. */
+@media(min-width:700px){
+ body:not(.large,.letters-wider,.wide-controls,.big-buttons) dialog.lessons .lesson-choices:not(.story-words *):has(>.lesson-entry:nth-child(6)){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0}
+ body:not(.large,.letters-wider,.wide-controls,.big-buttons) dialog.lessons .lesson-choices:not(.story-words *):has(>.lesson-entry:nth-child(6))>*{margin:0}
+ body:not(.large,.letters-wider,.wide-controls,.big-buttons) dialog.lessons .lesson-choices:not(.story-words *):has(>.lesson-entry:nth-child(6))>:not(.lesson-entry){grid-column:1/-1}
 }
 /* Scroll bars in windows are rounded and stay clear of the round corners. Phones keep their own. */
 @media (hover:hover) and (pointer:fine) and (forced-colors:none){

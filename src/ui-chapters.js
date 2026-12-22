@@ -103,7 +103,8 @@ function openTownEvent(eventId) {
   const page = el("div");
   dialog.append(page);
   function home() {
-    page.replaceChildren(sceneWithPeople(event.setting, "role-scene", event.cast), el("p", event.blurb, "event-blurb"));
+    const { scene, words } = storySpread(page);
+    scene.append(sceneWithPeople(event.setting, "role-scene", event.cast), el("p", event.blurb, "event-blurb"));
     const pick = el("div", undefined, "lesson-choices");
     for (const s of event.stories)
       pick.append(
@@ -117,7 +118,7 @@ function openTownEvent(eventId) {
           "lesson-entry"
         )
       );
-    page.append(el("h3", "Things to do"), pick);
+    words.append(el("h3", "Things to do"), pick);
     const past = T.recent(new Date()).filter(r => r.event.id !== event.id);
     if (past.length) {
       const box = el("details", undefined, "past-events");
@@ -134,7 +135,7 @@ function openTownEvent(eventId) {
         ul.append(li);
       }
       box.append(ul);
-      page.append(box);
+      words.append(box);
     }
   }
   home();

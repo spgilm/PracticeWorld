@@ -53,13 +53,15 @@ function openVisit() {
       row.append(study);
     }
     row.append(code, button(at < stops.length - 1 ? "End the visit" : "Finish", end));
-    card.replaceChildren(
+    const inner = el("div", undefined, "visit-inner");
+    inner.append(
       el("p", "Stop " + (at + 1) + " of " + stops.length, "visit-count"),
       title,
       el("p", buildNotes.fill(stop.text, stats)),
       el("p", buildNotes.fill(stop.made, stats), "visit-made"),
       row
     );
+    card.replaceChildren(inner);
   }
   async function go(next) {
     if (moving) return;

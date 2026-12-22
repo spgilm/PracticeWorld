@@ -140,12 +140,14 @@ function openPlaceSounds(first) {
     lines,
     button("Open my calm plan", () => openCalmPlan())
   );
+  const page = el("div"),
+    spread = storySpread(page);
+  spread.scene.append(scene, panelBox);
+  spread.words.append(listen);
   dialog.append(
     el("p", "Some places are loud. Practice at a level that feels okay. Nothing plays until you press Play, and you can stop at any time."),
     picks,
-    scene,
-    panelBox,
-    listen,
+    page,
     help
   );
   // The sound stops with the window, with Quiet space and with every Stop audio button.

@@ -584,7 +584,9 @@ function openWindDown() {
   say.setAttribute("role", "status");
   dialog.classList.add("lessons", "wind-down");
   dialog.append(page);
-  page.append(scene, say, row, tools);
+  const spread = storySpread(page);
+  spread.scene.append(scene, say);
+  spread.words.append(row, tools);
   let done = 0;
   steps.forEach(([pic, text], i) => {
     const li = el("li"),

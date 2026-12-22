@@ -273,7 +273,10 @@ function openMusicMaker() {
       say.textContent = "Saved as “Song " + n + ".” There is a picture of it in your album, too.";
     })
   );
-  page.append(stage, tools, say, moodBar, lights, grid, saved);
+  const { scene, words } = storySpread(page);
+  scene.append(stage, tools, say, moodBar);
+  words.append(lights, grid);
+  page.append(saved);
   moods();
   draw();
   shelf();

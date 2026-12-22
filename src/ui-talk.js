@@ -400,16 +400,9 @@ function openToneGame() {
       "vs-primary"
     );
     next.hidden = true;
-    page.replaceChildren(
-      el("h3", item.who + " says: “" + item.text + "”"),
-      face,
-      el("p", "Caption: " + item.caption, "tone-caption"),
-      button("Hear it", say),
-      el("p", "How did they mean it?", "vs-note"),
-      picks,
-      result,
-      next
-    );
+    const { scene, words } = storySpread(page, el("h3", item.who + " says: “" + item.text + "”"));
+    scene.append(face, el("p", "Caption: " + item.caption, "tone-caption"), button("Hear it", say));
+    words.append(el("p", "How did they mean it?", "vs-note"), picks, result, next);
   }
   show();
 }

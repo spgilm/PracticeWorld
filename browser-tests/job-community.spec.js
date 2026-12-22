@@ -135,10 +135,10 @@ test("on a laptop a game's picture and its buttons fit side by side; a phone sta
   expect(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBeLessThanOrEqual(0);
 });
 
-test("places, talks, rooms, the street, the map, job tasks and cooking also put the picture beside the words on a laptop",async({page})=>{
+test("every other screen with a picture and something to do also puts them side by side on a laptop",async({page})=>{
   await page.setViewportSize({width:1280,height:800});
   await page.goto(url);
-  for(const [open,what] of [["openTownPlace","pharmacy"],["openConversation","cv-lunch"],["openApartment","kitchen"],["openStreet","thrift"],["openTownMap",undefined],["openJobTasks","bag"],["openCookAlong","pancakes"]]){
+  for(const [open,what] of [["openTownPlace","pharmacy"],["openConversation","cv-lunch"],["openApartment","kitchen"],["openStreet","thrift"],["openTownMap",undefined],["openJobTasks","bag"],["openCookAlong","pancakes"],["openVoting"],["openWindDown"],["openTownEvent"],["openMusicMaker"],["openPlaceSounds"],["openToneGame"]]){
     await page.evaluate(([f,id])=>window[f](id),[open,what]);
     const dialog=page.getByRole("dialog").last();
     await expect(dialog.locator(".story-scene svg").first()).toBeVisible();
