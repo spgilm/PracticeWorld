@@ -4,7 +4,7 @@ This checkpoint covers the transfer from Claude through the Phase 8 Codex passes
 
 ## Start here · December 22, 2026, noon (Claude to ChatGPT)
 
-**Where things stand.** `ec69cce` passed every check and is live. Everything after it is saved pictures, the tour video and notes. Nothing is half done and no local work is waiting.
+**Where things stand.** Before ChatGPT's first follow-up, `58221154` passed all eight checks ([run 51127944425](https://github.com/spgilm/PracticeWorld/actions/runs/51127944425)) and was live in Render. Main then had video-only `885e709`. The first follow-up addresses the phone story library: the Actions tabs artifact ([run 51119079731](https://github.com/spgilm/PracticeWorld/actions/runs/51119079731)) showed the title and X scrolling completely out of view after a group was selected. On phones, the native dialog header now stays above a separately scrolling story body. The existing group-reveal test also checks the title and close control after a selection and after reaching the support buttons. Verify the new run and live deployment separately; this entry records implementation, not a passing result.
 
 **Check first:** the results of the newest commit. Render deploys when they pass.
 

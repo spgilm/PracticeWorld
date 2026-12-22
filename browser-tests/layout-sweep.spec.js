@@ -111,6 +111,14 @@ test("picking a practice group on a phone brings its stories into view",async({p
   await dialog.getByRole("button",{name:"Restaurant",exact:true}).click();
   await expect(dialog.getByRole("heading",{name:"Restaurant",exact:true})).toBeInViewport();
   await expect(dialog.locator(".lesson-entry").first()).toBeInViewport();
+  // Revealing the stories must not scroll the native close control out of reach.
+  const close=dialog.getByRole("button",{name:"Close Work and community practice"});
+  await expect(close).toBeInViewport({ratio:1});
+  await expect(dialog.getByRole("heading",{name:"Work and community practice"})).toBeInViewport({ratio:1});
+  await dialog.getByRole("button",{name:"Quiet space",exact:true}).scrollIntoViewIfNeeded();
+  await expect(close).toBeInViewport({ratio:1});
+  await close.click();
+  await expect(dialog).not.toBeVisible();
 });
 
 // Scenes are cropped to fit their box. People should never lose their heads to that.

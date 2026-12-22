@@ -11,13 +11,15 @@ function openSkillsPractice(storyId) {
   const dialog = dayWorkspace.open("Work and community practice");
   dialog.classList.add("lessons", "skills-practice");
   dialog.addEventListener("close", stopSpeech, { once: true });
+  const body = el("div", undefined, "skills-practice-body");
   const page = el("div");
   const support = el("div", undefined, "lesson-support");
   support.append(
     button("Use the talk board", () => openTalkBoard()),
     button("Quiet space", openQuietSpace)
   );
-  dialog.append(page, support);
+  body.append(page, support);
+  dialog.append(body);
   const wanted = storyId && data.stories.find(s => s.id === storyId || s.id === "skill-" + storyId);
   let group = wanted?.group || data.groups[0][0];
   const tracks = data.tracks || [];
