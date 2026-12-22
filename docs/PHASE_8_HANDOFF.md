@@ -2,7 +2,22 @@
 
 This checkpoint covers the transfer from Claude through the Phase 8 Codex passes. [Current main](https://github.com/spgilm/PracticeWorld/commits/main/) and [GitHub Actions](https://github.com/spgilm/PracticeWorld/actions/workflows/test.yml?query=branch%3Amain) take priority over this snapshot. Read [CLAUDE.md](../CLAUDE.md) for working preferences and [the full roadmap](ROADMAP.md) for decisions.
 
-## Start here · December 22, 2026, noon (Claude to ChatGPT)
+## Start here · December 22, 2026, 4 pm (Claude)
+
+**What changed.** Sean asked for stories that can go several realistic ways. Wave 1 had added a follow-up window after each story. Now **the stories themselves branch**. Read [Wave 2](roadmap/wave-02-lived-consequences.md) first: how a branch is written, the rules for it, what is done and what is next.
+
+- One choice can have more than one response (`or`), picked by `wayFor` in `src/engine.js`. It is never random.
+- A step can be another time, place or person (`time`, `at`, `with`), and the picture follows.
+- Chapters read flags from earlier chapters (`needs`, `unless`, `when`; `carries` is worked out in `src/chapters.js`).
+- Branches live in `src/story-paths-*.js`, not in the first version of the story. `src/story-paths.js` adds them.
+- The end of a story shows a map, "Same choice, another day" and the endings found.
+- In the story player, "Explore what happens next" is only on the ten stories whose follow-up was written for them. The other follow-ups share their middle steps, and the story now goes on by itself.
+
+**After story text changes:** run the Story voices workflow with "Save the recordings". New lines use the device's voice until then. `tests/story-voice.test.js` allows a share of .6 while the new lines wait. Put it back to .9 once they are recorded.
+
+**Check first:** the newest commit's checks. `86de773` passed all eight and was live. What came after it is listed in Wave 2.
+
+## Before that · December 22, 2026, noon (Claude to ChatGPT)
 
 **Where things stand.** Before ChatGPT's first follow-up, `58221154` passed all eight checks ([run 51127944425](https://github.com/spgilm/PracticeWorld/actions/runs/51127944425)) and was live in Render. Main then had video-only `885e709`. The first follow-up addresses the phone story library: the Actions tabs artifact ([run 51119079731](https://github.com/spgilm/PracticeWorld/actions/runs/51119079731)) showed the title and X scrolling completely out of view after a group was selected. On phones, the native dialog header now stays above a separately scrolling story body. The existing group-reveal test also checks the title and close control after a selection and after reaching the support buttons. Verify the new run and live deployment separately; this entry records implementation, not a passing result.
 

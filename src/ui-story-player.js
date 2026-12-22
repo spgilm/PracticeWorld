@@ -7,6 +7,15 @@ const storyHelp = practiceSettings.choice(
   "own",
   storyLevels.levels.map(l => l[0])
 );
+/**
+ * Stories with a follow-up written just for them (the pilots in scenario-depth.js). The other follow-ups share their middle
+ * steps, and these stories now go on by themselves, so they don't offer one.
+ */
+const ownFollowups = new Set(
+  ["find", "application", "interview", "customer", "bank", "checkout", "bus-late", "ask-out", "new-friend", "library-card"].map(
+    id => "skill-" + id
+  )
+);
 /** Endings found on this device, by story. Kept small: the newest 200 stories. */
 const storyEndings = {
   KEY: "practiceworld.story-endings.v1",
@@ -31,6 +40,28 @@ const storyEndings = {
       localStorage.setItem(this.KEY, JSON.stringify(Object.fromEntries(Object.entries(all).slice(-200))));
     } catch {}
     return now;
+  }
+};
+/** Places saved in stories, on this device only (story-places.js). */
+const savedPlaces = {
+  load() {
+    try {
+      return JSON.parse(localStorage.getItem(storyPlaces.KEY) || "{}") || {};
+    } catch {
+      return {};
+    }
+  },
+  keep(all) {
+    try {
+      localStorage.setItem(storyPlaces.KEY, JSON.stringify(all));
+      return true;
+    } catch {
+      return false;
+    }
+  },
+  drop(id) {
+    const all = this.load();
+    if (Object.hasOwn(all, id)) this.keep(storyPlaces.drop(all, id));
   }
 };
 /**
@@ -113,10 +144,12 @@ function storyPlayer(page, story, opts = {}) {
     if (!view.end) words.append(choicesFor(view, state, level, pick), sayItMyWay(view, pick));
     const nav = el("div", undefined, "day-actions");
     if (path.length > 1) nav.append(button("Go back one step", () => play(path.slice(0, -1))));
+    if (path.length > 1 && !view.end && opts.authored === true) nav.append(saveButton(path));
     if (view.end) {
+      savedPlaces.drop(story.id);
       words.append(pathBox(path, storyEndings.add(story.id, state.node)));
       nav.append(button("Try it again", () => play([begin()])));
-      if (opts.authored === true) nav.append(scenarioFollowupButton(story.id, view.text));
+      if (opts.authored === true && ownFollowups.has(story.id)) nav.append(scenarioFollowupButton(story.id, view.text, false, now));
       // The same thing in real life, as picture steps for My day.
       const routine = dayKit.library.find(a => a.practice === story.id.replace("skill-", "skill:"));
       if (routine)
@@ -131,6 +164,40 @@ function storyPlayer(page, story, opts = {}) {
     words.append(nav);
     if (!view.end) words.append(helpBox(path));
     if (view.end) opts.onEnd?.(state, nav, words);
+    heading.focus();
+  }
+  /** Close the story now and go on from here another day. Only the choices are kept. */
+  function saveButton(path) {
+    const save = button("Save my place", () => {
+      const kept = savedPlaces.keep(storyPlaces.save(savedPlaces.load(), story, path, Date.now()));
+      save.textContent = kept ? "Place saved" : "This device can’t save it";
+      announce(kept ? "Place saved. You can close this story and go on later." : "This device can’t save your place.");
+    });
+    return save;
+  }
+  /** Opened again after a saved place: see where it was, then go on or start over. */
+  function welcomeBack(path) {
+    stopSpeech();
+    const state = path.at(-1),
+      now = placeOf(path),
+      heading = el("h3", story.title + " · Your saved place"),
+      nav = el("div", undefined, "day-actions"),
+      { scene, words } = storySpread(page, heading);
+    heading.tabIndex = -1;
+    scene.append(sceneWithPeople(now.setting, "role-scene", now.cast));
+    nav.append(
+      button("Go on from here", () => play(path), "vs-primary"),
+      button("Start over", () => {
+        savedPlaces.drop(story.id);
+        play([begin()]);
+      })
+    );
+    if (opts.back) nav.append(button(opts.back.label, opts.back.fn));
+    words.append(
+      el("p", "You made " + (path.length - 1) + (path.length === 2 ? " choice." : " choices.") + " This is where you stopped:"),
+      el("p", E.look(story, state).text, "lesson-prompt"),
+      nav
+    );
     heading.focus();
   }
   /** Pick a choice. Other people don’t always answer the same way, so the same choice can go another way later. */
@@ -428,5 +495,7 @@ function storyPlayer(page, story, opts = {}) {
   };
   addEventListener("practice-speech-word", talk);
   addEventListener("practice-speech-end", hush);
-  play([begin()]);
+  const place = opts.authored === true ? storyPlaces.open(savedPlaces.load(), story, Date.now()) : null;
+  if (place) welcomeBack(place);
+  else play([begin()]);
 }

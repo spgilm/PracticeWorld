@@ -40,6 +40,12 @@ const storyPaths = (() => {
     }
     return stories;
   }
-  return { apply };
+  /** The same for a finished list: gives back new stories and leaves the old ones as they were. Ids that aren't in the list are skipped. */
+  function grow(list, set) {
+    const copies = list.map(story => ({ ...story })),
+      mine = Object.fromEntries(Object.entries(set).filter(([id]) => copies.some(story => story.id === id)));
+    return Object.freeze(apply(copies, mine).map(Object.freeze));
+  }
+  return { apply, grow };
 })();
 if (typeof module === "object" && module.exports) module.exports = storyPaths;

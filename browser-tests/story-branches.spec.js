@@ -44,3 +44,24 @@ test("a choice comes back later: another day, another place, and words that reme
   await press(dialog,"Wait inside the café");
   await expect(dialog.locator(".lesson-outcome")).toContainText("I was worried");
 });
+
+test("a place saved in a story is there after a reload, can go on or start over, and is gone at the end",async({page})=>{
+  await page.setViewportSize({width:390,height:844});
+  await page.goto(url);
+  await page.evaluate(()=>openSkillsPractice("skill-roommate"));
+  const dialog=page.locator("dialog[open]").last();
+  await expect(dialog.getByRole("button",{name:"Save my place"})).toHaveCount(0);
+  await press(dialog,"Ask Sam to talk about a dish plan");
+  await press(dialog,"Save my place");
+  await expect(dialog.getByRole("button",{name:"Place saved"})).toBeVisible();
+  expect(await page.evaluate(()=>localStorage.getItem("practiceworld.story-places.v1"))).toContain('"picks":[[0,0]]');
+  await page.reload();
+  await page.evaluate(()=>openSkillsPractice("skill-roommate"));
+  await expect(dialog.getByRole("heading",{name:/Your saved place/})).toBeFocused();
+  await expect(dialog.locator(".lesson-prompt")).toHaveText("What plan do you suggest?");
+  await press(dialog,"Go on from here");
+  await expect(dialog.getByRole("heading",{name:/Choice 2/})).toBeFocused();
+  await press(dialog,"Take turns by day of the week");
+  await expect(dialog.getByRole("heading",{name:/Outcome/})).toBeVisible();
+  expect(await page.evaluate(()=>localStorage.getItem("practiceworld.story-places.v1"))).toBe("{}");
+});

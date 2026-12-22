@@ -650,8 +650,21 @@ const phoneSims = (() => {
       }
     ].map(Object.freeze)
   );
-  const all = () => [...calls, ...videos, ...texts, ...social];
-  return { calls, videos, texts, social, emojiCards, all, find: id => all().find(x => x.id === id) || null };
+  // More ways each one can go (story-paths-phone.js).
+  const node = typeof module === "object" && module.exports,
+    paths = node ? require("./story-paths.js") : storyPaths,
+    more = node ? require("./story-paths-phone.js") : storyPathsPhone;
+  const [grownCalls, grownVideos, grownTexts, grownSocial] = [calls, videos, texts, social].map(list => paths.grow(list, more.sims));
+  const all = () => [...grownCalls, ...grownVideos, ...grownTexts, ...grownSocial];
+  return {
+    calls: grownCalls,
+    videos: grownVideos,
+    texts: grownTexts,
+    social: grownSocial,
+    emojiCards,
+    all,
+    find: id => all().find(x => x.id === id) || null
+  };
 })();
 if (typeof module === "object" && module.exports) module.exports = phoneSims;
 else globalThis.phoneSims = phoneSims;

@@ -151,3 +151,32 @@ test("a choice in one chapter opens or closes a choice in a later one",()=>{
   }
   assert.ok(carried>=20,carried+" choices carry into a later chapter");
 });
+
+test("the follow-up button is only on stories whose follow-up was written for them",()=>{
+  const code=require("node:fs").readFileSync(require("node:path").join(__dirname,"../src/ui-story-player.js"),"utf8"), list=/ownFollowups = new Set\(\s*(\[[^\]]*\])/.exec(code)[1];
+  assert.deepEqual(JSON.parse(list).map(id=>"skill-"+id).sort(),[...require("../src/scenario-depth.js").pilotIds].sort());
+});
+
+test("every pretend call, text, post and conversation can go another way, with a cue and a speaker on each step",()=>{
+  const sims=require("../src/phone-sims.js").all(), talks=require("../src/convo.js").list;
+  for(const s of [...sims,...talks]){
+    const report=auditGraph(s); for(const list of Object.values(report.missing)) assert.deepEqual(list,[],s.id);
+    assert.ok(Object.values(s.nodes).some(n=>n.choices?.some(c=>c.or)),s.id+" always goes the same way");
+    for(const n of Object.values(s.nodes)){ assert.ok(n.cue,s.id); assert.ok(n.speaker==="Narrator"||s.cast.includes(n.speaker),s.id+" "+n.speaker); }
+  }
+});
+
+test("a saved place keeps only the choices, opens at the same step, and is let go when it is old or the story has changed",()=>{
+  const P=require("../src/story-places.js"), day=86400000, s=story(), start=E.begin(s), path=[start,E.select(s,start,0,2)], all=P.save({},s,path,100*day);
+  assert.deepEqual(all.walk,{picks:[[0,2]],at:"b",facts:[],day:100});
+  const back=P.open(all,s,130*day); assert.deepEqual(back,path); assert.equal(E.look(s,back.at(-1)).text,"An hour later, you walk together.");
+  assert.equal(P.open(all,s,161*day),null,"61 days later");
+  assert.equal(P.open({},s,0),null); assert.equal(P.open({walk:{picks:[[9,0]],at:"b",day:100}},s,100*day),null); assert.equal(P.open({walk:{picks:"x"}},s,100*day),null); assert.equal(P.open([],s,0),null);
+  const changed=story(); changed.nodes.a.choices[0].or.pop(); changed.nodes.b.when=undefined; assert.equal(P.open(all,changed,100*day),null);
+  assert.equal(P.open(P.save({},s,[start,E.select(s,start,0,1)],0),s,0),null,"a finished story has no place to go back to");
+  let many={}; for(let i=0;i<30;i++) many=P.save(many,{...s,id:"s"+i},path,0); assert.equal(Object.keys(many).length,P.MOST); assert.ok(many.s29&&!many.s0);
+  assert.deepEqual(Object.keys(P.drop(all,"walk")),[]);
+  // A chapter keeps what it started with.
+  const job=require("../src/chapters.js").arcOf("first-job").chapters[2], begun=E.begin(job,["helpedAlex"]), went=[begun,E.select(job,begun,job.nodes.start.choices.findIndex(c=>c.needs==="helpedAlex"))];
+  assert.equal(P.open(P.save({},job,went,0),job,0).at(-1).node,"alexhelps");
+});

@@ -263,8 +263,8 @@ function restoreDialogFocus(dialog, trigger) {
 }
 
 /** Open a curated follow-up only when chosen; the original practice stays in place. */
-function scenarioFollowupButton(id, previous, staff = false) {
+function scenarioFollowupButton(id, previous, staff = false, place) {
   const label = "Explore what happens next";
-  const control = button(staff ? staffT(label) : label, () => openScenarioFollowup(id, control, previous, staff));
+  const control = button(staff ? staffT(label) : label, () => openScenarioFollowup(id, control, previous, staff, place));
   return control;
 }

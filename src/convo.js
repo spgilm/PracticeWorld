@@ -272,8 +272,13 @@ const conversations = (() => {
       }
     ].map(Object.freeze)
   );
-  const find = id => list.find(c => c.id === id) || null;
-  return { list, find };
+  // More ways each one can go (story-paths-phone.js).
+  const node = typeof module === "object" && module.exports,
+    paths = node ? require("./story-paths.js") : storyPaths,
+    more = node ? require("./story-paths-phone.js") : storyPathsPhone,
+    grown = paths.grow(list, more.talks);
+  const find = id => grown.find(c => c.id === id) || null;
+  return { list: grown, find };
 })();
 if (typeof module === "object" && module.exports) module.exports = conversations;
 else globalThis.conversations = conversations;

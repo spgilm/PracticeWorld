@@ -18,9 +18,10 @@
 | 2 text threads (friend, supervisor) | 1 decision | 3–4 decisions, 5–6 endings |
 | 111 short work and community stories | 2 decisions | 3–6 decisions, 3 or more endings |
 | 123 longer work and community stories | always went the same way | each has a choice that can go another way |
+| 19 calls, texts and posts, 6 conversations | 1–2 decisions, or one way through | 30 choices that can go another way |
 | 33 chapters | 2 decisions | 3 or more, and 21 choices that depend on an earlier chapter |
 
-Branches for the community stories are in `src/story-paths-life.js`, `-places.js`, `-work.js`, `-jobs.js`, `-care.js` and `-more.js`, and for the chapters in `src/story-paths-chapters.js`. `src/story-paths.js` adds them, so the first version of each story stays readable in its own file.
+Branches for the community stories are in `src/story-paths-life.js`, `-places.js`, `-work.js`, `-jobs.js`, `-care.js` and `-more.js`, for the chapters in `src/story-paths-chapters.js`, and for calls, texts and conversations in `src/story-paths-phone.js`. `src/story-paths.js` adds them, so the first version of each story stays readable in its own file.
 
 ## Rules for writing a branch
 
@@ -39,11 +40,12 @@ Branches for the community stories are in `src/story-paths-life.js`, `-places.js
 - **228** recap: "See my choices" lists each choice and what followed, without a grade.
 - **229** comparing: the map and "Endings I found". Two full paths side by side is not built.
 - **230** review: the automatic checks run in CI. A person still has to read the stories.
+- **231 / 232 / 234** save my place: a button from the second step on. It keeps the picked choices only, on this device, shows where it was before going on, and lets go after 60 days, at the end, or when the story has changed (`src/story-places.js`).
 - **238** choices across chapters: built, with flags kept per series.
 
 ## Next
 
 1. Staff academy scenarios and staff talks. These need Spanish, Brazilian Portuguese and Haitian Creole, marked as waiting for review.
-2. Phone and video calls, conversations and the vet visit.
+2. The vet visit, the situations in "Practice real situations" (`student-situations.js`), and role practice. Their screens call `E.select` without a way, so give them `wayFor` first.
 3. The follow-ups from Wave 1: only the ten pilots have text of their own in the middle steps.
 4. Run Story voices after story text changes, then raise the share in `tests/story-voice.test.js` back to .9.

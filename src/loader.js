@@ -75,7 +75,15 @@ const practiceLoader = (() => {
     memoryPage: ["src/ui-memory-page.js"],
     storyPaths: ["src/story-paths.js"],
     depth: ["src/scenario-depth.js", "src/ui-scenario-depth.js"],
-    player: ["src/story-voice.js", "src/story-levels.js", "src/say-it.js", "src/acting.js", "src/story-map.js", "src/ui-story-player.js"],
+    player: [
+      "src/story-voice.js",
+      "src/story-levels.js",
+      "src/say-it.js",
+      "src/acting.js",
+      "src/story-map.js",
+      "src/story-places.js",
+      "src/ui-story-player.js"
+    ],
     resume: ["src/resume.js", "src/job-application.js"],
     stories: [
       "src/story-deep.js",
@@ -93,7 +101,7 @@ const practiceLoader = (() => {
       "src/job-community.js",
       "src/ui-job-community.js"
     ],
-    conversations: ["src/convo.js"],
+    conversations: ["src/story-paths-phone.js", "src/convo.js"],
     lessons: [
       "src/lessons.js",
       "src/role-practice.js",
@@ -198,6 +206,7 @@ const practiceLoader = (() => {
     rights: ["picks", "games", "townArt"],
     celebrations: ["picks"],
     lessons: ["conversations"],
+    conversations: ["storyPaths"],
     talk: ["conversations"],
     mainStreet: ["placeSounds", "stories", "chapters"],
     living: ["talk", "tools", "games"],

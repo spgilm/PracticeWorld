@@ -21,6 +21,7 @@ function chatPlayer(box, script, opts = {}) {
   };
   function show() {
     const node = script.nodes[state.node];
+    if (node.time) (bubble("", node.time, false), log.lastChild.classList.add("is-note"));
     if (node.speaker && node.speaker !== "Narrator") bubble(node.speaker, node.text, false);
     else (bubble("", node.text, false), log.lastChild.classList.add("is-note"));
     cue.textContent = node.cue || "";
