@@ -1,11 +1,4 @@
 /** ui-health.js — Health tools: where it hurts, cards for a visit and the hospital, food labels, my calm plan and winding down (roadmap items 141, 142, 145, 147 and 148). */
-/** Rows of buttons that can be picked, one or many. `picked()` returns the list; `change(value)` is told after each tap. */
-function pickRow(label,options,picked,change,many){
-  const box=el("div",undefined,"pick-row"); box.setAttribute("role","group"); box.setAttribute("aria-label",label);
-  for(const [value,text,pic] of options){ const b=button("",()=>{ change(value); for(const x of box.children) x.setAttribute("aria-pressed",String(picked().includes(x.dataset.value))); },"pick-chip"); b.dataset.value=value; if(pic) b.append(el("span",pic,"pick-pic")); b.append(el("span",text)); b.setAttribute("aria-pressed",String(picked().includes(value))); box.append(b); }
-  if(many) box.classList.add("is-many");
-  return box;
-}
 /** One big card, full screen, to show to someone. */
 function showCardBig(title,lines,back){
   const dialog=dayWorkspace.open(title), box=el("div",undefined,"big-card"); dialog.classList.add("lessons","show-card");

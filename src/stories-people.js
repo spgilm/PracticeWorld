@@ -226,7 +226,7 @@ const storiesPeople=(()=>{
     saved:n("You have pictures of the messages.",
       c("Block and report the person","blocked","The app says thank you for telling them."),
       c("Show someone I trust","jordan","They read all of them with you."),
-      c("Tell my support person that I feel scared","person","They stay with you and help you report it.")),
+      c("Tell my support person that I feel scared","person","Your support person stays with you and helps you report it.")),
     jordan:n("Jordan asks what you want to do.",
       c("Block them together","blocked","You press the button. Jordan cheers."),
       c("Tell the program staff","staff","The staff know this person. They will talk with them.")),

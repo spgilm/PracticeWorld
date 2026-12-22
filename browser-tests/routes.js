@@ -8,10 +8,11 @@ const EXTRA=[
   "openTravelTraining","openCareers","openResume","openJobApplication","openWorkday","openBenefits","openJobCoach","openTalkBoard","openMainStreet",
   "openChapters","openPhotoAlbum","openVetVisit","openRecipes","openChores","openGroceryTrip","openMedRoutine","openTimeSkills","openMoney2",
   "openConversation","openPhoneCalls","openVideoCall","openTexting","openSocialSim","openToneGame","openAdvocacyCards",
-  "openMemoryGame","openFindGame","openRouteGame","openSortGame","openLemonadeStand","openCafePlay","openMarketPlay","openSkillsPractice","openFrontDoor","openStoryMaker","openPracticePhone","openJobTasks","openMusicMaker","openBodyMap","openHealthCards","openCalmPlan","openMovement","openWindDown","openFoodLabels","openMemoryPage"
+  "openMemoryGame","openFindGame","openRouteGame","openSortGame","openLemonadeStand","openCafePlay","openMarketPlay","openSkillsPractice","openFrontDoor","openStoryMaker","openPracticePhone","openJobTasks","openMusicMaker","openBodyMap","openHealthCards","openCalmPlan","openMovement","openWindDown","openFoodLabels","openMemoryPage","openVoting","openDecide","openLetterBuilder","openHomeChoice","openCelebrations","openWorkSupports"
 ];
 /** One step deeper: a function and the thing it opens. */
 const INSIDE=[
+  ["openDecide","job"],["openLetterBuilder","landlord"],
   ["openHealthCards","hospital"],
   ["openJobTasks","register"],["openJobTasks","bag"],["openJobTasks","pack"],["openJobTasks","table"],
   ["openPracticePhone","mail"],["openPracticePhone","passwords"],["openPracticePhone","bank"],["openPracticePhone","bills"],["openPracticePhone","shop"],["openPracticePhone","sharing"],["openPracticePhone","helper"],["openPracticePhone","fix"],

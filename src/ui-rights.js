@@ -1,0 +1,125 @@
+/** ui-rights.js — My rights and choices: voting practice, help me decide, choosing a home, letters and supports at work (roadmap items 151, 153, 159, 160 and 166). */
+const rightsPage=(title,cls)=>{ const dialog=dayWorkspace.open(title), page=el("div"); dialog.classList.add("lessons",cls); dialog.append(page); dialog.addEventListener("close",stopSpeech,{once:true}); return {dialog,page}; };
+const rightsHead=(text,level="h3")=>{ const h=el(level,text); h.tabIndex=-1; return h; };
+
+function openVoting(){
+  const V=votingKit, {page}=rightsPage("Voting practice","voting"); let state=V.start(), big=false;
+  function step(at){
+    const s=V.steps[at], h=rightsHead((at+1)+" of "+(V.steps.length+1)+": "+s.title), nav=el("div",undefined,"day-actions");
+    if(at) nav.append(button("Back",()=>step(at-1)));
+    nav.append(button(at<V.steps.length-1?"Next":"Go to my ballot",()=>at<V.steps.length-1?step(at+1):ballot(0),"vs-primary"));
+    page.replaceChildren(h,sceneWithPeople(at===0?"home":at===1?"street":"centerhall","role-scene",at<2?["Player"]:["Player",{name:"Dana",doing:"clipboard"}]),el("p",s.pic,"fix-pic"),el("p",s.text,"fix-text"),el("p",s.tip,"place-note"),button("Read aloud",()=>practiceAudio.readText(s.text+" "+s.tip)),nav); h.focus();
+  }
+  function ballot(at){
+    const q=V.ballot[at], h=rightsHead("Question "+(at+1)+" of "+V.ballot.length+": "+q.ask), box=el("div",undefined,"ballot"+(big?" is-big":"")), nav=el("div",undefined,"day-actions"), tools=el("div",undefined,"day-actions");
+    const draw=()=>box.replaceChildren(...q.answers.map(([id,text,pic])=>{ const b=button("",()=>{ state=V.pick(state,q.id,id); draw(); box.querySelector('[data-answer="'+id+'"]').focus(); next.textContent=label(); },"ballot-row"); b.dataset.answer=id; b.setAttribute("aria-pressed",String(state.answers[q.id]===id)); b.append(el("span","","ballot-mark"),el("span",pic,"pick-pic"),el("span",text)); return b; }));
+    const label=()=>(state.answers[q.id]?"Next":"Skip this one"), last=at===V.ballot.length-1;
+    if(at) nav.append(button("Back",()=>ballot(at-1)));
+    const next=button(label(),()=>last?review():ballot(at+1),"vs-primary"); nav.append(next);
+    tools.append(button("Read it to me",()=>practiceAudio.readText(q.ask+" "+q.answers.map(a=>a[1]).join(". "))),button(big?"Smaller words":"Bigger words",()=>{ big=!big; ballot(at); }),button("I made a mistake. New ballot",()=>{ state=V.fresh(state); ballot(0); announce("Here is a new ballot. You can ask for a new one when you make a mistake on paper."); }));
+    page.replaceChildren(h,el("p",q.about),box,nav,tools); draw(); h.focus();
+  }
+  function review(){
+    const h=rightsHead("Look it over"), dl=el("dl",undefined,"shop-facts"); for(const r of V.review(state)) dl.append(el("dt",r.ask),el("dd",r.answer));
+    page.replaceChildren(h,el("p","You can still change anything. Your vote is private. You never have to tell anyone."),dl,button("Go back and change it",()=>ballot(0)),button("Cast my pretend ballot",done,"vs-primary")); h.focus();
+  }
+  function done(){
+    state=V.cast(state); globalThis.practiceEvents?.emit("game-tried",{id:"voting"});
+    const h=rightsHead("You voted!"), sticker=el("p","★ I practiced voting ★","vote-sticker"), links=el("p"), a=el("a","vote.gov"), b=el("a","eac.gov"); a.href="https://vote.gov"; b.href="https://www.eac.gov/voters/voting-accessibility"; for(const x of [a,b]){ x.target="_blank"; x.rel="noopener"; }
+    links.append("To sign up for real, go to ",a,". To read about your rights as a voter with a disability, go to ",b,".");
+    page.replaceChildren(h,sticker,el("p","This ballot was pretend. Nothing was sent."),links,el("p","Each state has its own rules, also about guardians. Your election office can tell you what is true for you.","place-note"),button("Do it again",()=>{ state=V.start(); step(0); }),button("Go back to the first question",()=>{ state={...V.start(),answers:state.answers}; ballot(0); })); h.focus();
+  }
+  step(0);
+}
+
+/** @param {string|object} [from] An example id, or {title, cards:[[picture,text]]} made by another feature. */
+function openDecide(from){
+  const D=decideKit, {page}=rightsPage("Help me decide","decide");
+  const today=()=>activityLog.dayKey(new Date());
+  function list(){
+    const grid=el("div",undefined,"lesson-choices"), mine=D.load(localStorage), past=el("div");
+    for(const e of D.examples) grid.append(button(e.pic+" "+e.title,()=>board(e),"lesson-entry"));
+    if(mine.length){ past.append(el("h3","What I decided")); mine.forEach((m,i)=>{ const box=el("section",undefined,"decision"); box.append(el("strong",m.title+": "+D.choices.find(c=>c[0]===m.choice)[1]),el("span",new Date(m.date+"T12:00").toLocaleDateString("en-US",{month:"long",day:"numeric"})),button("I changed my mind about: "+m.title,()=>choose({title:m.title},m.good,m.hard,i)),button("Delete: "+m.title,()=>{ D.save(localStorage,mine.filter((_,j)=>j!==i)); list(); page.querySelector("button").focus(); })); past.append(box); }); }
+    page.replaceChildren(el("p","Pick something to think about. This page doesn’t tell you what to do. You decide."),grid,past);
+  }
+  function board(e){
+    const h=rightsHead(e.title), host=el("div"), own=el("input"), label=el("label","Add my own card","vs-field"), cards=[...e.cards]; own.maxLength=60; label.append(own);
+    const draw=()=>{ page.querySelector(".decide-next")?.remove(); const set={...D.board({...e,cards})}; sortBoard(host,set,{itemsLabel:"Things to think about",binsLabel:"What it means to me",done:"All placed. Look at both sides.",onDone:state=>{ const of=bin=>cards.filter(c=>state.placed[c[0]]===bin).map(c=>c[1]); page.append(next(of("good"),of("hard"))); page.lastChild.querySelector("button").focus(); }}); };
+    const next=(good,hard)=>{ const box=el("div",undefined,"day-actions decide-next"); box.append(button("Who can I ask?",()=>ask(e,good,hard),"vs-primary")); return box; };
+    page.replaceChildren(h,el("p","Put each card where it fits for you. There is no right place."),host,label,button("Add the card",()=>{ const t=own.value.replace(/[<>]/g,"").trim(); if(!t){ own.focus(); return; } if(cards.length>=12){ announce("Twelve cards is a lot. Decide with these first."); return; } cards.push(["own"+cards.length,t,"✏️"]); own.value=""; draw(); host.querySelector("button").focus(); announce("Your card is on the board."); }),button("All decisions",list));
+    draw(); h.focus();
+  }
+  function ask(e,good,hard){
+    const h=rightsHead("Who could help me think?"); let who=[];
+    page.replaceChildren(h,el("p","Asking for ideas is fine. You still decide."),pickRow("Who to ask",D.ask.map(([id,t,pic])=>[id,t,pic]),()=>who,id=>{ who=who.includes(id)?who.filter(x=>x!==id):[...who,id]; },true),button("I’m ready to decide",()=>choose(e,good,hard),"vs-primary")); h.focus();
+  }
+  function choose(e,good,hard,at){
+    const h=rightsHead(e.title+": what do I want?"), two=el("div",undefined,"shop-compare"), picks=el("div",undefined,"lesson-choices");
+    for(const [name,items] of [["👍 Good for me",good],["👎 Hard for me",hard]]){ const s=el("section"), ul=el("ul"); s.append(el("h4",name)); for(const i of items) ul.append(el("li",i)); s.append(items.length?ul:el("p","Nothing here.")); two.append(s); }
+    for(const [id,text,pic] of D.choices) picks.append(button(pic+" "+text,()=>{ const all=D.load(localStorage), entry={title:e.title,choice:id,date:today(),good,hard}; if(at===undefined) all.unshift(entry); else all[at]=entry; D.save(localStorage,all); list(); announce("You decided: "+text+". You can change your mind later."); page.querySelector(".decision button")?.focus(); },"lesson-answer"));
+    page.replaceChildren(h,two,picks,button("Not today",list)); h.focus();
+  }
+  if(from&&typeof from==="object") board({id:"mine",title:from.title,cards:from.cards.map(([pic,text],i)=>["c"+i,text,pic])});
+  else D.find(from)?board(D.find(from)):list();
+}
+
+function openHomeChoice(){
+  const H=homeChoice, {page}=rightsPage("Choosing where I live","home-choice"); let picked=[];
+  function start(){
+    const h=rightsHead("What matters to me?");
+    page.replaceChildren(h,el("p","Pick as many as you like."),pickRow("What matters",H.matters,()=>picked,id=>{ picked=picked.includes(id)?picked.filter(x=>x!==id):[...picked,id]; },true),button("Visit three homes",homes,"vs-primary"),el("h4","Stories"),(()=>{ const d=el("div",undefined,"day-actions"); d.append(button("Meet a roommate",()=>openSkillsPractice("meet-roommate")),button("Look at an apartment",()=>openSkillsPractice("home-tour")),button("House rules",()=>openSkillsPractice("new-rules"))); return d; })());
+  }
+  function homes(from){
+    const h=rightsHead("Three homes"), grid=el("div",undefined,"main-street-grid");
+    for(const x of H.homes){ const b=button("",()=>visit(x),"main-street-place"); b.dataset.home=x.id; b.append(sceneWithPeople(x.setting,"practice-thumbnail",x.cast),el("span",x.name)); grid.append(b); }
+    page.replaceChildren(h,el("p","None of these is the best one. It depends on you."),grid,button("Compare all three",compare,"vs-primary"),button("Questions to ask",ask),button("Change what matters",start)); (typeof from==="string"&&grid.querySelector('[data-home="'+from+'"]')||h).focus();
+  }
+  const rows=()=>picked.length?H.matters.filter(m=>picked.includes(m[0])):H.matters;
+  function visit(x){
+    const h=rightsHead(x.name), dl=el("dl",undefined,"shop-facts"); for(const [id,name,pic] of rows()){ const [yes,why]=x.facts[id]; dl.append(el("dt",pic+" "+name),el("dd",H.words[yes]+". "+why)); }
+    page.replaceChildren(h,sceneWithPeople(x.setting,"role-scene",x.cast),el("p",x.about),el("p","Rent: "+x.rent),dl,button("Think it over on the board",()=>openDecide({title:x.name,cards:H.cards(x,picked)}),"vs-primary"),button("Back to the homes",()=>homes(x.id))); h.focus();
+  }
+  function compare(){
+    const h=rightsHead("Side by side"), wrap=el("div",undefined,"table-wrap"), table=el("table",undefined,"home-table"), head=el("tr"); wrap.tabIndex=0; wrap.setAttribute("role","region"); wrap.setAttribute("aria-label","Three homes, side by side");
+    head.append(el("th","What matters"),...H.homes.map(x=>el("th",x.name))); for(const th of head.children) th.scope="col"; table.append(head);
+    for(const [id,name,pic] of rows()){ const tr=el("tr"), th=el("th",pic+" "+name); th.scope="row"; tr.append(th,...H.homes.map(x=>{ const td=el("td",H.words[x.facts[id][0]]); td.dataset.fit=x.facts[id][0]; return td; })); table.append(tr); }
+    wrap.append(table); page.replaceChildren(h,wrap,button("Back to the homes",()=>homes())); h.focus();
+  }
+  function ask(){ const h=rightsHead("Questions to ask"), ul=el("ul"); for(const q of H.questions) ul.append(el("li",q)); page.replaceChildren(h,el("p","Bring this list when you visit."),ul,button("Print the list",()=>printSheet("Questions about a home",[ul.cloneNode(true)])),button("Read aloud",()=>practiceAudio.readText(H.questions.join(" "))),button("Back to the homes",()=>homes())); h.focus(); }
+  start();
+}
+
+/** @param {string} [to] Who it's for. */
+function openLetterBuilder(to){
+  const L=letterKit, {page}=rightsPage("Write a letter","letter-builder"), parts={who:"",problems:[],wants:[],ownProblem:"",ownWant:"",thanks:"",name:""};
+  function who(){ const h=rightsHead("Who is it for?"), grid=el("div",undefined,"lesson-choices"); for(const w of L.who) grid.append(button(w.pic+" "+w.name,()=>{ Object.assign(parts,{who:w.id,problems:[],wants:[]}); build(); },"lesson-entry")); page.replaceChildren(h,el("p","Build a short letter. This page never sends it. You do, when you’re ready."),grid); }
+  function build(){
+    const w=L.who.find(x=>x.id===parts.who), h=rightsHead("To: "+w.name), out=el("div",undefined,"letter-paper"), note=el("p",undefined,"vs-note"); note.setAttribute("role","status"); out.setAttribute("aria-label","My letter"); out.setAttribute("role","region");
+    const draw=()=>out.replaceChildren(...L.letter(parts).map(p=>el("p",p)));
+    const row=(title,list,key,own)=>{ const f=el("fieldset",undefined,"card-field"), input=el("input"), label=el("label","In my own words","vs-field"); f.append(el("legend",title)); input.maxLength=L.TEXT; input.value=parts[own]; input.oninput=()=>{ parts[own]=input.value; draw(); }; label.append(input); f.append(pickRow(title,list.map(([pic,t])=>[t,t,pic]),()=>parts[key],t=>{ parts[key]=parts[key].includes(t)?parts[key].filter(x=>x!==t):[...parts[key],t]; draw(); },true),label); return f; };
+    const name=el("input"), nl=el("label","My name (optional)","vs-field"); name.maxLength=40; name.value=parts.name; name.autocomplete="off"; name.oninput=()=>{ parts.name=name.value; draw(); }; nl.append(name);
+    const thanks=el("fieldset",undefined,"card-field"); thanks.append(el("legend","Say thank you"),pickRow("Say thank you",L.thanks.map(([pic,t])=>[t,t,pic]),()=>[parts.thanks],t=>{ parts.thanks=parts.thanks===t?"":t; draw(); }));
+    const tools=el("div",undefined,"day-actions"), text=()=>L.letter(parts).join("\n\n"), ready=fn=>()=>{ if(L.letter(parts).length<3){ note.textContent="Pick what’s wrong and what you want first."; page.querySelector(".pick-chip").focus(); return; } fn(); };
+    tools.append(button("Read it out loud",ready(()=>practiceAudio.readText(L.letter(parts).join(" "))),"vs-primary"),button("Copy it",ready(async()=>{ try { await navigator.clipboard.writeText(text()); note.textContent="Copied. Paste it into an email or a message."; } catch { note.textContent="Copying didn’t work here. You can print it."; } })),button("Print it",ready(()=>printSheet("My letter",[...out.cloneNode(true).children]))),button("Pick someone else",()=>{ who(); page.querySelector("button").focus(); }));
+    page.replaceChildren(h,row("What’s wrong?",w.problems,"problems","ownProblem"),row("What do I want?",w.wants,"wants","ownWant"),thanks,nl,el("h4","My letter"),out,tools,note); draw(); h.focus();
+  }
+  if(L.who.some(w=>w.id===to)){ parts.who=to; build(); } else who();
+}
+
+function openWorkSupports(){
+  const W=workSupports, {page}=rightsPage("What helps me at work","work-supports"); let picked=[];
+  function start(){
+    const h=rightsHead("Do I want to tell?"), when=el("ul"); for(const t of W.tellWhen) when.append(el("li",t));
+    page.replaceChildren(h,el("p","You can tell your job about your disability, or not. Both are fine. You may need to tell them if you want a change because of it. You can use plain words."),button("Think it over on the board",()=>openDecide("tell"),"vs-primary"),el("h4","When could I tell?"),when,el("h4","Who could I tell?"),(()=>{ const ul=el("ul"); for(const t of W.tellWho) ul.append(el("li",t)); return ul; })(),button("Pick what would help me",pick)); }
+  function pick(){
+    const h=rightsHead("What would help me?"), out=el("div"), refresh=()=>{ count.textContent=picked.length?"Picked: "+picked.length+" of 3":"Pick up to three."; }, count=el("p",undefined,"vs-note"); count.setAttribute("role","status");
+    for(const [id,name] of W.groups) out.append(el("h4",name),pickRow(name,W.list.filter(x=>x.group===id).map(x=>[x.id,x.name,x.pic]),()=>picked,v=>{ picked=picked.includes(v)?picked.filter(x=>x!==v):[...picked,v]; if(picked.length>3){ const gone=picked.shift(); page.querySelector('[data-value="'+gone+'"]')?.setAttribute("aria-pressed","false"); } refresh(); },true));
+    page.replaceChildren(h,count,out,button("Show me what to say",()=>picked.length?say():(count.textContent="Pick one first."),"vs-primary"),button("Back",start)); refresh(); h.focus();
+  }
+  function say(){
+    const lines=W.request(picked), h=rightsHead("What I can say"), box=el("div",undefined,"big-card"), a=el("a","Ask the Job Accommodation Network (free)"), tools=el("div",undefined,"day-actions"); for(const l of lines) box.append(el("p",l)); a.href=W.link; a.target="_blank"; a.rel="noopener";
+    tools.append(button("Read it out loud",()=>practiceAudio.readText(lines.join(" ")),"vs-primary"),button("Print it",()=>printSheet("What helps me at work",[...box.cloneNode(true).children])),button("Write it as a letter",()=>openLetterBuilder("boss")),button("Pick something else",pick));
+    page.replaceChildren(h,el("p","Say it to your supervisor when it’s quiet. Practice it first."),box,tools,el("p","Your job has to talk with you about it. They may offer a different idea that works, too.","place-note"),a); h.focus();
+  }
+  start();
+}

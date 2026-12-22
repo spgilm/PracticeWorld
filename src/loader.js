@@ -15,6 +15,9 @@ const practiceLoader=(()=>{
   jobTasks:["src/job-tasks.js","src/ui-job-tasks.js"],
   musicMaker:["src/music-maker.js","src/ui-music-maker.js"],
   health:["src/body-map.js","src/health-cards.js","src/food-labels.js","src/calm-plan.js","src/ui-health.js"],
+  picks:["src/ui-pick-row.js"],
+  rights:["src/voting.js","src/decide.js","src/home-choice.js","src/letter-builder.js","src/work-supports.js","src/ui-rights.js"],
+  celebrations:["src/celebrations.js","src/ui-celebrations.js"],
   movement:["src/movement.js","src/ui-movement.js"],
   quiet:["src/quiet-space.js","src/ui-quiet-space.js"],
   memoryPage:["src/ui-memory-page.js"],
@@ -49,7 +52,7 @@ const practiceLoader=(()=>{
  };
  /** Groups whose code uses another group's data. Those load first. */
  const needs={
-  stories:["resume","player"], chapters:["player"], storyMaker:["player"], phone:["games","talk"], jobTasks:["games"], movement:["musicMaker"], lessons:["conversations"], talk:["conversations"], mainStreet:["stories","chapters"],
+  stories:["resume","player"], chapters:["player"], storyMaker:["player"], phone:["games","talk"], jobTasks:["games"], movement:["musicMaker"], health:["picks"], rights:["picks","games"], celebrations:["picks"], lessons:["conversations"], talk:["conversations"], mainStreet:["stories","chapters"],
   living:["talk","tools","games"], supporter:["stories","chapters"], work:["stories","resume","supporter"],
   travel:["stories"], demo:["tools","interview","practice"]
  };

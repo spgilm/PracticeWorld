@@ -12,6 +12,8 @@ const practiceDoors=(()=>{
     jobTasks:["openJobTasks"],
     health:["openBodyMap","openHealthCards","openFoodLabels","openCalmPlan","openWindDown"],
     movement:["openMovement"],
+    rights:["openVoting","openDecide","openHomeChoice","openLetterBuilder","openWorkSupports"],
+    celebrations:["openCelebrations"],
     memoryPage:["openMemoryPage"],
     musicMaker:["openMusicMaker"],
     lessons:["openLessons"],
@@ -78,8 +80,9 @@ if(typeof window!=="undefined"){
     ["washer","Washer settings","box","mint",()=>openSortGame("washer")],
     ["body-map","Show where it hurts","heart","rose",()=>openBodyMap()],["health-cards","My health cards","note","sky",()=>openHealthCards()],["calm-plan","My calm plan","calm","mint",()=>openCalmPlan()],
     ["movement","Move my way","play","sun",()=>openMovement()],["wind-down","Winding down","quiet","lilac",()=>openWindDown()],["food-labels","Read a food label","shop","mint",()=>openFoodLabels()],
+    ["decide","Help me decide","help","sky",()=>openDecide()],["voting","Voting practice","yes","mint",()=>openVoting()],["letters","Write a letter","pen","sun",()=>openLetterBuilder()],["home-choice","Choosing where I live","home","rose",()=>openHomeChoice()],["celebrate","What I celebrate","town","lilac",()=>openCelebrations()],
     ["job-tasks","Hands-on job tasks","box","sun",()=>openJobTasks()],["careers","Career explorer","bag","sky",()=>openCareers()],["resume","My resume","note","mint",()=>openResume()],["application","Job application","pen","sun",()=>openJobApplication()],
-    ["workday","A full workday","calendar","lilac",()=>openWorkday()],["benefits","Work and benefits basics","bank","rose",()=>openBenefits()]
+    ["workday","A full workday","calendar","lilac",()=>openWorkday()],["work-supports","What helps me at work","adjust","mint",()=>openWorkSupports()],["benefits","Work and benefits basics","bank","rose",()=>openBenefits()]
   ];
   for(const [id,label,icon,tone,open] of tiles) playCorner.register({id,label,icon,tone,open});
   const help=practiceSettings.choice("practiceworld.story-help.v1","own",["help","own","real"]);

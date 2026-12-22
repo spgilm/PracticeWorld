@@ -6,12 +6,13 @@ const playCorner=(()=>{
   const groups=[
     {page:"play",title:"Games",ids:["memory","find","route","sort","lemonade","stickers"]},
     {page:"play",title:"Make things",ids:["music-maker","make-story"]},
-    {page:"play",title:"Stories and town",ids:["chapters","event","main-street","album"]},
+    {page:"play",title:"Stories and town",ids:["chapters","event","main-street","album","celebrate"]},
     {page:"skills",title:"Talking with people",ids:["conversations","tone","advocacy","talk-board","ai-partner"]},
     {page:"skills",title:"Phones and online",ids:["practice-phone","phone","video","texting","social"]},
     {page:"skills",title:"At home",ids:["recipes","chores","grocery-trip","meds","time","money2","washer"]},
     {page:"skills",title:"Health and feeling well",ids:["body-map","health-cards","calm-plan","movement","wind-down","food-labels"]},
-    {page:"skills",title:"Work",ids:["job-tasks","careers","resume","application","workday","benefits"]}
+    {page:"skills",title:"My rights and choices",ids:["decide","voting","letters","home-choice"]},
+    {page:"skills",title:"Work",ids:["job-tasks","careers","resume","application","workday","work-supports","benefits"]}
   ];
   function register(tile){ const i=tiles.findIndex(t=>t.id===tile.id); if(i>=0) tiles[i]=tile; else tiles.push(tile); }
   const groupOf=id=>groups.find(g=>g.ids.includes(id))||groups[0];

@@ -20,6 +20,8 @@ const meetingKit = (() => {
     plan.otherGoal = text(src.otherGoal, 80);
     plan.people = Array.isArray(src.people) ? peopleIdeas.filter(p => src.people.includes(p)) : [];
     plan.otherPeople = text(src.otherPeople, 120);
+    // After the meeting: who said they would do what, and by when.
+    plan.promises = (Array.isArray(src.promises) ? src.promises : []).map(p => ({ who: text(p?.who, 40).trim(), what: text(p?.what, 120).trim(), by: /^\d{4}-\d{2}-\d{2}$/.test(p?.by) ? p.by : "", done: p?.done === true })).filter(p => p.who || p.what).slice(0, 12);
     return plan;
   }
   /** [heading, text] lines for the summary, skipping empty parts. */
@@ -31,7 +33,16 @@ const meetingKit = (() => {
     }
     return out;
   }
-  return { parts, goalIdeas, peopleIdeas, clean, summary };
+  /** One idea on each page to present: a hello, each filled part (goals one at a time), and a thank you. */
+  function slides(plan, name = "") {
+    const out = [["Welcome", name ? "Hi. I’m " + name + ". This is my meeting." : "This is my meeting. Thank you for coming."]];
+    for (const [title, value] of summary(plan)) {
+      if (title === "My goals") value.split("; ").forEach((goal, i, all) => out.push([all.length > 1 ? "Goal " + (i + 1) + " of " + all.length : "My goal", goal]));
+      else if (title !== "Who I want there") out.push([title, value]);
+    }
+    return [...out, ["Your turn", "What questions do you have? Then let’s write down who will do what."]];
+  }
+  return { parts, goalIdeas, peopleIdeas, clean, summary, slides };
 })();
 if (typeof module === "object" && module.exports) module.exports = meetingKit;
 globalThis.meetingKit = meetingKit;

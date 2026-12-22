@@ -19,7 +19,7 @@ function openJobTasks(taskId){
       globalThis.practiceEvents?.emit("game-tried",{id:"job-"+t.id});
       tell(text);
       const next=T.tasks[(T.tasks.indexOf(t)+1)%T.tasks.length], end=el("div",undefined,"task-end"), top=el("h4","Job done"); top.tabIndex=-1;
-      end.append(top,el("p",helped.size?"These took another try: "+[...helped].join(", ")+". That’s how people learn.":"You did each step on your own."),button("Do it again",()=>play(t),"vs-primary"),button("Next job: "+next.title,()=>play(next)),button("All jobs",()=>list(t.id)));
+      end.append(top,el("p",helped.size?"These took another try: "+[...helped].join(", ")+". That’s how people learn.":"You did each step on your own."),button("Do it again",()=>play(t),"vs-primary"),button("Next job: "+next.title,()=>play(next)));
       box.append(end); top.focus();
     };
     page.replaceChildren(h,sceneWithPeople(t.scene[0],"role-scene",t.scene.slice(1).map(p=>{ const [name,doing]=p.split("/"); return doing?{name,doing}:name; })),el("p",t.about,"task-about"),box,say,button("All jobs",()=>list(t.id),"task-back"));
