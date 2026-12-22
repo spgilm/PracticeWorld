@@ -39,8 +39,8 @@ async function open(page,route){
       else if(kind==="fn") await (id==="openMyDay"?dayWorkspace.openMyDay:window[id])();
       else if(kind==="in") await window[id](thing||undefined);
       else if(kind==="town"){
-        const press=name=>[...document.querySelectorAll("button")].find(b=>b.textContent.trim()===name).click();
-        document.getElementById("home").click(); press("Explore the town"); press("Go to Town square");
+        const press=name=>[...document.querySelectorAll("button")].find(b=>(b.querySelector("strong")||b).textContent.trim()===name).click();
+        document.getElementById("home").click(); document.querySelector('#screen button[data-page="home"]')?.click(); press("Explore the town"); press("Go to Town square");
       }
       else if(kind==="talk") document.getElementById("shared-aac-toggle").click();
       else if(kind==="prefs") document.querySelector("[aria-controls=play-preferences]").click();

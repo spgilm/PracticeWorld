@@ -3027,11 +3027,11 @@ body:is(.no-play-motion,.reduce-motion) :is(.anim-roll,.anim-ripple,.anim-spin,.
 @media(prefers-reduced-motion:reduce){:is(.anim-roll,.anim-ripple,.anim-spin,.anim-hop){animation:none!important}}
 .lane-ball{transform-box:fill-box;transform-origin:center}
 #screen .paint-tile{display:grid;place-items:center;text-align:center}
-/* Walkable downtown: you walk on the sidewalk in the picture. */
-@media screen{
- body:not(.simple-play,.high-contrast-play,.text-first) .downtown-track{position:absolute;inset:0 0 auto;aspect-ratio:2/1;min-height:0;margin:0;padding:0 1.5% 8%;gap:0;align-items:end;background:none;border:0;pointer-events:none}
- body:not(.simple-play,.high-contrast-play,.text-first) .downtown-step,body:not(.simple-play,.high-contrast-play,.text-first) .downtown-step[aria-current="location"]{position:relative;height:100%;min-height:0;place-items:end center;background:none;border:0;outline:0}
- body:not(.simple-play,.high-contrast-play,.text-first) .downtown-step span{visibility:hidden}
- body:not(.simple-play,.high-contrast-play,.text-first) .downtown-step:not([aria-current])::after{content:"";position:absolute;bottom:3px;left:calc(50% - 4px);width:8px;height:5px;border-radius:50%;background:#fff;opacity:.75}
- body:not(.simple-play,.high-contrast-play,.text-first) .downtown-step .character-illustration{width:auto;max-width:none;height:56%;filter:drop-shadow(0 0 5px #fff8)}
-}
+/* Walkable downtown: you walk on the sidewalk in the picture, so the path lies on top of it. */
+body:not(.simple-play,.high-contrast-play,.text-first) .downtown-scene{display:grid;grid-template-columns:minmax(0,1fr)}
+body:not(.simple-play,.high-contrast-play,.text-first) .downtown-scene>:is(.downtown-art,.downtown-track){grid-area:1/1}
+body:not(.simple-play,.high-contrast-play,.text-first) .downtown-track{z-index:1;min-height:0;margin:0;padding:0 1.5% 2.6%;gap:0;align-items:end;background:none;border:0;pointer-events:none}
+body:not(.simple-play,.high-contrast-play,.text-first) .downtown-step,body:not(.simple-play,.high-contrast-play,.text-first) .downtown-step[aria-current="location"]{position:relative;min-height:0;place-items:end center;background:none;border:0;outline:0}
+body:not(.simple-play,.high-contrast-play,.text-first) .downtown-step span{visibility:hidden}
+body:not(.simple-play,.high-contrast-play,.text-first) .downtown-step:not([aria-current])::after{content:"";position:absolute;bottom:3px;left:calc(50% - 5px);width:10px;height:5px;border-radius:50%;background:#fff;opacity:.8}
+body:not(.simple-play,.high-contrast-play,.text-first) .downtown-step .character-illustration{width:auto;max-width:none;height:clamp(76px,20vw,190px);max-height:36dvh;filter:drop-shadow(0 0 4px #fff9)}
