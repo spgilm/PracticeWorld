@@ -36,3 +36,15 @@ test("the live check reads the main files in full and spreads the rest",()=>{
   assert.ok(named.length>=40&&named.length<=45);
   assert.deepEqual(differences([{path:"a",sha256:"1"},{path:"b",sha256:"1"}],[{path:"b",sha256:"2"},{path:"c",sha256:"1"}]),["missing a","extra c","different b"]);
 });
+
+test("joined files leave out comments and nothing else",()=>{
+  const {slim}=bundler;
+  assert.equal(slim("// a\nlet x=1; // stays\n/** b\n * c */\nlet y=`\n// text\n`;\n/* d */\nx+y;"),"let x=1; // stays\nlet y=`\n// text\n`;\nx+y;");
+  for(const f of plan.bundles.flatMap(b=>b.files)){
+    const code=read(f), kept=slim(code), left=kept.split("\n"); let at=0;
+    new vm.Script(kept,{filename:f});
+    // Each line is either still there, in order, or it was a comment.
+    for(const line of code.split("\n")){ if(line===left[at]){ at++; continue; } assert.match(line.trim(),/^(\/\/|\/\*|\*|$)|\*\/$/,f+": "+line.trim().slice(0,80)); }
+    assert.equal(at,left.length,f);
+  }
+});

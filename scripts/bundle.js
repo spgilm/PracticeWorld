@@ -14,7 +14,28 @@ const STARTS = 4;
 /** Groups that stay separate: big voice files loaded one at a time, and single files that load on their own. */
 const SEPARATE = ["dialogue", "qr", "storyVoice", "sync"];
 
-const join = (files, read) => "void 0;\n" + files.map(f => "/* " + f + " */\n" + read(f).trimEnd() + "\n;\n").join("");
+/**
+ * Leaves out whole-line comments, which are about an eighth of the code. Everything else stays exactly as written.
+ * A line inside a template string is never touched: an odd number of backticks so far means one is open.
+ */
+function slim(code) {
+  const out = [];
+  let open = false, block = false;
+  for (const line of code.split("\n")) {
+    const text = line.trim();
+    if (block) { if (text.includes("*/")) { block = false; const rest = text.slice(text.indexOf("*/") + 2); if (rest.trim()) out.push(rest); } continue; }
+    if (!open && text.startsWith("//")) continue;
+    if (!open && text.startsWith("/*")) {
+      const end = text.indexOf("*/", 2);
+      if (end < 0) { block = true; continue; }
+      if (end === text.length - 2) continue;
+    }
+    out.push(line);
+    if ((line.match(/`/g) || []).length % 2) open = !open;
+  }
+  return out.join("\n");
+}
+const join = (files, read) => "void 0;\n" + files.map(f => "/* " + f + " */\n" + slim(read(f)).trimEnd() + "\n;\n").join("");
 
 /** Splits a list into `count` runs of about the same size, keeping the order. */
 function runs(files, sizeOf, count) {
@@ -39,4 +60,4 @@ function plan(root) {
   const html = page.replace(TAG, (tag, file) => heads.has(file) ? '<script defer src="' + heads.get(file) + '"></script>' : "").replace(/\n\s*\n(?=[\s\S]*<\/head>)/g, "\n");
   return { html, groups, bundles };
 }
-module.exports = { plan, join, runs };
+module.exports = { plan, join, runs, slim };

@@ -1,0 +1,32 @@
+/**
+ * quiet-space.js — Calm things to look at in Quiet space (roadmap item 150). frame(kind, seconds) returns simple shapes on
+ * a 100 by 60 picture, so the same moment always looks the same and can be held still. Everything moves slowly and nothing flashes.
+ */
+const quietSpace=(()=>{
+  "use strict";
+  const KEY="practiceworld.quiet-choice.v1";
+  const kinds=Object.freeze([["breathe","Breathing shape"],["lights","Floating lights"],["rain","Rain"],["fish","Fish tank"],["stars","Night sky"],["leaves","Falling leaves"],["waves","Slow waves"],["tray","Sorting tray"],["none","Nothing at all"]]);
+  const IN=4, OUT=6;
+  /** 0 is empty lungs and 1 is full. */
+  const breath=t=>{ const s=t%(IN+OUT); return s<IN?(1-Math.cos(Math.PI*s/IN))/2:(1+Math.cos(Math.PI*(s-IN)/OUT))/2; };
+  const breathWord=t=>t%(IN+OUT)<IN?"Breathe in":"Breathe out";
+  /** A steady number from 0 to 1 for each item, so nothing jumps between frames. */
+  const steady=(i,salt)=>{ let h=Math.imul(i+1,2654435769)^Math.imul(salt+7,1597334677); h=Math.imul(h^h>>>15,2246822519); h^=h>>>13; return (h>>>0)/4294967296; };
+  const wrap=(v,max)=>((v%max)+max)%max;
+  const back=Object.freeze({breathe:"#12343b",lights:"#1b2745",rain:"#24394a",fish:"#0f4c5c",stars:"#0e1530",leaves:"#e9e2cf",waves:"#cfe4e8",none:"#20323a"});
+  /** Shapes: circle {x,y,r}, line {x,y,x2,y2}, fish {x,y,r,turn}, leaf {x,y,r,angle} and wave {points}. */
+  function frame(kind,t){
+    if(kind==="breathe"){ const b=breath(t); return [0,1,2].map(i=>({type:"circle",x:50,y:30,r:(7+b*15)*(1-i*.26),color:["#4f9d94","#7cc2b6","#b9e4d9"][i],alpha:.75})); }
+    if(kind==="lights") return Array.from({length:14},(_,i)=>({type:"circle",x:6+steady(i,1)*88+Math.sin(t*.16+i)*5,y:6+steady(i,2)*48+Math.cos(t*.13+i*2)*4,r:2+steady(i,3)*4,color:["#ffd98a","#9fd0ff","#c9b3ff","#9be0c0"][i%4],alpha:.34}));
+    if(kind==="rain") return Array.from({length:46},(_,i)=>{ const x=steady(i,1)*104-2, y=wrap(steady(i,2)*70+t*(13+steady(i,3)*8),70)-5; return {type:"line",x,y,x2:x-.5,y2:y+3.2,color:"#a9c9da",alpha:.5}; });
+    if(kind==="fish") return [...Array.from({length:6},(_,i)=>{ const way=i%2?1:-1, x=wrap(steady(i,1)*120+way*t*(1.6+steady(i,2)*1.6),124)-12; return {type:"fish",x,y:9+i*7.6+Math.sin(t*.5+i)*1.2,r:2.6+steady(i,3)*2,turn:way,color:["#f2a65a","#e8738a","#f4d35e","#7ec4cf","#c8b6e2","#ffffff"][i],alpha:1}; }),
+      ...Array.from({length:9},(_,i)=>({type:"circle",x:10+steady(i,4)*80+Math.sin(t*.6+i)*.8,y:62-wrap(steady(i,5)*66+t*2.2,66),r:.5+steady(i,6)*.9,color:"#d8f3f5",alpha:.5}))];
+    if(kind==="stars") return Array.from({length:60},(_,i)=>({type:"circle",x:wrap(steady(i,1)*104+t*.18,104)-2,y:steady(i,2)*60,r:.18+steady(i,3)*.42,color:i%7?"#ffffff":"#ffe2a8",alpha:.85}));
+    if(kind==="leaves") return Array.from({length:12},(_,i)=>({type:"leaf",x:8+steady(i,1)*84+Math.sin(t*.45+i*1.7)*6,y:wrap(steady(i,2)*72+t*(1.7+steady(i,3)*1.3),72)-6,r:1.8+steady(i,4)*1.4,angle:Math.sin(t*.4+i)*.9+i,color:["#c4622d","#d99a2b","#8f9a3a","#a8452f"][i%4],alpha:.95}));
+    if(kind==="waves") return [0,1,2].map(i=>({type:"wave",points:Array.from({length:26},(_,k)=>[k*4,26+i*10+Math.sin(k*.42+t*(.32-i*.06)+i*2)*(3.4-i*.6)]),color:["#8fbfc9","#5f9fae","#3b7d8f"][i],alpha:.9}));
+    return [];
+  }
+  const clean=value=>kinds.some(k=>k[0]===value)?value:"breathe";
+  return {KEY,IN,OUT,kinds,back,breath,breathWord,frame,clean};
+})();
+if(typeof module==="object"&&module.exports) module.exports=quietSpace;

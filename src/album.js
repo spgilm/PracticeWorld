@@ -5,7 +5,7 @@
  */
 const photoAlbum=(()=>{
   const KEY="practiceworld.album.v1", MAX=200;
-  const settings=["street","park","store","cafe","home","library","garden","bowling","bus","clinic","warehouse","checkout","kitchen","pharmacy","salon","gym","postoffice","restaurant","theater","centerhall","leasing","idoffice","urgentcare"];
+  const settings=["street","park","store","cafe","home","library","garden","bowling","bus","clinic","warehouse","checkout","kitchen","pharmacy","salon","gym","postoffice","restaurant","theater","centerhall","leasing","idoffice","urgentcare","music"];
   const pad=n=>String(n).padStart(2,"0");
   function clean(list) {
     if(!Array.isArray(list)) return [];

@@ -39,7 +39,7 @@ test("after bullying, every way through reaches someone who helps, and no line b
     for(const line of lines(s)) assert.doesNotMatch(line,/you should have|your own fault|you made (him|her|them)|ignore it/i,s.id+": "+line);
     for(const path of paths(s)){
       const text=path.map(id=>s.nodes[id].text).join(" ")+" "+path.slice(0,-1).map((id,i)=>s.nodes[id].choices.find(c=>c.next===path[i+1]).feedback).join(" ");
-      assert.match(text,/Drew|coach|Dana|Pat|Jordan|staff|driver|Walt|Mei|Rosa|tell someone|call|program/,s.id+": "+path.join(" > "));
+      assert.match(text,/Drew|coach|Dana|Pat|Jordan|staff|driver|Walt|Mei|Rosa|tell someone|call|program|support person/,s.id+": "+path.join(" > "));
     }
   }
 });

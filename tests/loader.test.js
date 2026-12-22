@@ -29,8 +29,9 @@ test("the recorded-line index matches the clip files exactly",()=>{
 test("first-load scripts stay inside the size budget",()=>{
   const html=fs.readFileSync(path.join(root,"index.html"),"utf8");
   const files=[...html.matchAll(/<script defer src="([^"]+)"><\/script>/g)].map(m=>m[1]);
-  const bytes=files.reduce((sum,f)=>sum+fs.statSync(path.join(root,f)).size,0);
-  assert.ok(bytes<=800_000,"index.html scripts are "+bytes+" bytes; the budget is 800,000. Give the feature a group in src/loader.js and a door in src/doors.js.");
+  // What visitors download: the joined files leave comments out (scripts/bundle.js).
+  const {slim}=require("../scripts/bundle.js"), bytes=files.reduce((sum,f)=>sum+Buffer.byteLength(slim(fs.readFileSync(path.join(root,f),"utf8"))),0);
+  assert.ok(bytes<=740_000,"The first load is "+bytes+" bytes; the budget is 740,000. Give the feature a group in src/loader.js and a door in src/doors.js.");
 });
 
 test("the build writes a commit only when Render provides a full one",()=>{

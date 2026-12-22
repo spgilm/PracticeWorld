@@ -12,6 +12,12 @@ const practiceLoader=(()=>{
   search:["src/search-index.js","src/search-list.js","src/ui-search.js"],
   storyMaker:["src/link-code.js","src/story-maker.js","src/ui-story-maker.js"],
   phone:["src/practice-phone.js","src/scam-check.js","src/sign-in-practice.js","src/fix-it.js","src/online-shop.js","src/pay-list.js","src/bank-app.js","src/ai-smarts.js","src/sharing-circles.js","src/ui-phone-apps.js","src/ui-practice-phone.js"],
+  jobTasks:["src/job-tasks.js","src/ui-job-tasks.js"],
+  musicMaker:["src/music-maker.js","src/ui-music-maker.js"],
+  health:["src/body-map.js","src/health-cards.js","src/food-labels.js","src/calm-plan.js","src/ui-health.js"],
+  movement:["src/movement.js","src/ui-movement.js"],
+  quiet:["src/quiet-space.js","src/ui-quiet-space.js"],
+  memoryPage:["src/ui-memory-page.js"],
   player:["src/story-voice.js","src/story-levels.js","src/say-it.js","src/acting.js","src/ui-story-player.js"],
   resume:["src/resume.js","src/job-application.js"],
   stories:["src/story-deep.js","src/stories-online.js","src/stories-health.js","src/stories-people.js","src/stories-jobs.js","src/job-community.js","src/ui-job-community.js"],
@@ -43,7 +49,7 @@ const practiceLoader=(()=>{
  };
  /** Groups whose code uses another group's data. Those load first. */
  const needs={
-  stories:["resume","player"], chapters:["player"], storyMaker:["player"], phone:["games","talk"], lessons:["conversations"], talk:["conversations"], mainStreet:["stories","chapters"],
+  stories:["resume","player"], chapters:["player"], storyMaker:["player"], phone:["games","talk"], jobTasks:["games"], movement:["musicMaker"], lessons:["conversations"], talk:["conversations"], mainStreet:["stories","chapters"],
   living:["talk","tools","games"], supporter:["stories","chapters"], work:["stories","resume","supporter"],
   travel:["stories"], demo:["tools","interview","practice"]
  };

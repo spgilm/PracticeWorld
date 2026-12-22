@@ -62,6 +62,7 @@ function openSkillsPractice(storyId) {
     heading.tabIndex=-1;
     items.replaceChildren(heading,el("p",goal),...(note?[el("p",note,"place-note")]:[]));
     entries(items,key);
+    if(key==="loss") items.append(button("Make a memory page",()=>openMemoryPage(),"track-back"));
   }
 
   let shown=false;

@@ -53,7 +53,7 @@ test("job application: friendly notes that explain, and fill from resume",()=>{
 });
 
 test("every track gives a valid workday with exactly one good choice per step",()=>{
-  assert.equal(tracks.length,10);
+  assert.equal(tracks.length,15);
   for(const t of tracks){
     const d=workday.build(t,day.find(t[3]),2);
     assert.equal(d.steps.length,10,t[0]);

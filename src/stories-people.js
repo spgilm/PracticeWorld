@@ -108,7 +108,10 @@ const storiesPeople=(()=>{
     rule:n("Nia needs friends, just like you do.",
       c("Say “You’re right. I felt left out”","talk","Nia’s face gets softer. “Thank you for telling me.”"),
       c("Take some time to calm down","calm","You take a walk. Then you feel ready to talk.")),
-    join:end("You had a good time, all three of you. The hot feeling got smaller."),
+    join:n("You talk about tacos. The hot feeling gets smaller.",
+      c("Stay and talk with them both","fun","Sam wants your taco recipe."),
+      c("Tell Nia later how I felt","talk","Nia says, “I’m glad you told me. Sam is my friend.”")),
+    fun:end("You had a good time, all three of you."),
     talk:end("You told her how you feel. You didn’t tell her what to do. That’s fair to both of you."),
     calm:end("Feeling jealous is okay. Telling someone who they can see is not.")});
 

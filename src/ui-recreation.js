@@ -137,5 +137,8 @@ function openQuietSpace(){
     art.toggleAttribute("hidden");
     plain.textContent=art.hasAttribute("hidden")?"Show picture":"Hide picture";
   });
-  room.append(art,message,button("Return to activity",()=>room.close(),"primary"),talk,plain);
+  const leave=button("Return to activity",()=>room.close(),"primary");
+  room.append(art,message,leave,talk,plain);
+  // The room is ready right away. Calm things to look at arrive a moment later (ui-quiet-space.js).
+  practiceLoader.loadGroup("quiet").then(()=>{ if(room.open){ art.remove(); plain.remove(); fillQuietSpace(room,leave); } }).catch(()=>{});
 }

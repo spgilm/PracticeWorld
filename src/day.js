@@ -22,7 +22,8 @@
     "kitchen:sandwich","kitchen:fruit","kitchen:cereal",
     "skill:first-day","skill:directions","skill:bank","skill:doctor","skill:pharmacy","skill:sick",
     "skill:food-gloves","skill:retail-dates","skill:cust-wet-floor","skill:office-mail","skill:land-gear",
-    "skill:rx-pickup","skill:salon-what","skill:gym-desk","skill:rest-order","skill:movie-tickets"];
+    "skill:rx-pickup","skill:salon-what","skill:gym-desk","skill:rest-order","skill:movie-tickets",
+    "skill:lib-shelve","skill:laun-mix","skill:gard-water","skill:hosp-tray","skill:recy-gear"];
 
   const groups = [
     ["morning","Morning"],["home","Home and chores"],["food","Meals"],["work","Work and program"],

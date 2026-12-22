@@ -1,0 +1,47 @@
+"use strict";
+const test=require("node:test");
+const assert=require("node:assert/strict");
+const T=require("../src/job-tasks.js"), G=require("../src/game-sort.js"), {tracks}=require("../src/job-community.js");
+require("../src/game-memory.js"); const L=require("../src/lemonade.js");
+
+test("each job task can be finished, and belongs to a job track",()=>{
+  for(const t of T.tasks){
+    assert.ok(tracks.some(x=>x[0]===t.track),t.id);
+    if(t.kind!=="sort") continue;
+    let s=G.start(t.set);
+    for(const item of t.set.items){ assert.ok(item[4].length>8,item[1]); s=G.drop(G.hold(s,item[0]),[item[3]].flat()[0]); }
+    assert.equal(s.event,"done",t.id);
+    for(const bin of t.set.bins) assert.ok(t.set.items.some(i=>[i[3]].flat().includes(bin[0])),t.id+" "+bin[1]);
+  }
+  for(const id of ["libraryjob","laundryjob","gardenjob","hospitaljob","recyclejob"]) assert.ok(T.tasks.some(t=>t.track===id),id);
+});
+test("bagging has more than one right order, and nothing heavy sits on something soft",()=>{
+  const t=T.find("bag");
+  assert.ok(T.canBag(t,[],"eggs").ok); assert.ok(T.canBag(t,["milk","apples"],"bread").ok); assert.ok(T.canBag(t,["soup"],"milk").ok);
+  const no=T.canBag(t,["bread"],"milk"); assert.ok(!no.ok); assert.match(no.message,/squash the bread/);
+  // Heavy first always works: all eight fit in two bags.
+  const bags=[[],[]]; t.items.forEach((x,i)=>{ const bag=bags[i%2]; assert.ok(bag.length<T.BAG_MAX&&T.canBag(t,bag,x[0]).ok,x[0]); bag.push(x[0]); });
+});
+test("packing says the first thing to fix, and food a person can't have comes first",()=>{
+  const p=T.find("pack");
+  assert.match(T.checkPack(p,{}).message,/Blue mug. You need 2 more/);
+  assert.match(T.checkPack(p,{mugblue:2,mugred:1,towel:1,candle:3}).message,/Red mug isn’t on the slip/);
+  assert.match(T.checkPack(p,{mugblue:3}).message,/Too many: Blue mug/);
+  assert.ok(T.checkPack(p,{...p.want}).ok);
+  const tray=T.find("tray"); assert.match(T.checkPack(tray,{...tray.want,milk:1}).message,/no milk/); assert.ok(T.checkPack(tray,{...tray.want}).ok);
+});
+test("change is always right, and can always be counted up",()=>{
+  let seed=1; const random=()=>{ seed=(seed*16807)%2147483647; return seed/2147483647; };
+  for(let i=0;i<500;i++){
+    const s=T.sale(random); assert.equal(s.total,s.items.reduce((n,x)=>n+x[2],0)); assert.equal(s.total+s.change,s.paid); assert.ok(s.change>=0&&s.change<=1000);
+    assert.equal(new Set(s.items.map(x=>x[0])).size,3);
+    const steps=L.countUp(s); assert.equal(steps.reduce((n,x)=>n+x[0],0),s.change);
+    assert.ok(L.check(s,steps.map(x=>x[0])).ok);
+  }
+});
+test("the coach list keeps only known tasks, and counts what needed help",()=>{
+  const list=T.clean([{id:"bag",date:"2026-12-22",helped:["Heavy <b>things</b> first",7]},{id:"nope",date:"2026-12-22"},{id:"bag",date:"bad"},{id:"bag",date:"2026-12-21",helped:[]}]);
+  assert.equal(list.length,2); assert.doesNotMatch(JSON.stringify(list),/[<>]/);
+  assert.deepEqual(T.summary(list,"bag"),{times:2,alone:1,help:[{text:list[0].helped[0],times:1}]});
+  assert.deepEqual(T.clean("junk"),[]);
+});

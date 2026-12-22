@@ -58,6 +58,18 @@ const characterProps=(()=>{
       p("M12 252Q20 266 40 258L106 172L90 156L30 222Z",long?shirt:skin)+
       p("M88 174Q82 150 98 138Q116 130 122 140Q124 148 112 152Q118 162 106 176Z",skin)+
       `<path d="M10 232Q6 256 28 260Q42 262 50 248L36 226Z" fill="${shade}" opacity=".16"/><path d="M30 222L90 156" stroke="${shade}" stroke-width="3" opacity=".22"/>`;
+    if(doing==="up") return p("M72 138Q46 134 32 110L2 54Q-6 36 10 28Q26 22 36 36L88 116Z",shirt)+
+      p("M4 46L6 -30Q8 -42 20 -42Q32 -40 32 -28L36 38Q20 54 4 46Z",long?shirt:skin)+
+      p("M4 -34Q-6 -52 0 -66Q5 -70 8 -62L9 -84Q14 -92 18 -84L19 -88Q24 -95 27 -86L28 -80Q33 -84 35 -76L35 -48Q36 -34 26 -30Z",skin)+
+      `<path d="M2 54Q-6 36 10 28L58 118L32 110Z" fill="${shade}" opacity=".16"/>`;
+    if(doing==="out") return p("M70 126Q44 122 22 126L-20 130Q-36 134 -36 148Q-34 164 -18 166L72 178Z",shirt)+
+      p("M-22 131L-86 136Q-98 138 -98 148Q-98 158 -86 160L-20 165Z",long?shirt:skin)+
+      p("M-88 136Q-104 126 -112 130Q-116 134 -108 138L-128 138Q-136 142 -128 147L-132 148Q-138 153 -129 156L-122 158Q-124 163 -114 163L-92 162Q-82 158 -82 146Z",skin)+
+      `<path d="M-36 148Q-34 164 -18 166L72 178L66 164Z" fill="${shade}" opacity=".16"/>`;
+    if(doing==="hip") return p("M62 135Q34 140 26 168L-12 220Q-22 240 -4 250Q12 254 24 240L76 174Z",shirt)+
+      p("M-14 232Q-10 252 6 252L56 292L74 272L22 222Q0 214 -14 232Z",long?shirt:skin)+
+      p("M52 270Q70 258 84 268Q92 280 82 290Q68 300 54 292Z",skin)+
+      `<path d="M-12 220Q-22 240 -4 250Q12 254 24 240L14 226Z" fill="${shade}" opacity=".16"/>`;
     return p("M62 135Q33 140 27 169L6 242Q0 268 22 274L62 240L74 166Z",shirt)+
       p("M6 248Q4 278 30 276L96 256Q112 250 108 236Q102 224 88 228L42 240Z",long?shirt:skin)+
       p("M84 230Q100 220 111 229Q120 240 111 251Q99 262 87 255Z",skin)+
@@ -71,7 +83,9 @@ const characterProps=(()=>{
   }
   /** What people do with empty hands. */
   const gestures=Object.freeze(["wave","point","shrug","think"]);
+  /** Arm poses for movement. Each arm can have its own (see "pair" in ui-character.js). */
+  const poses=Object.freeze(["up","out","hip","wave","shrug","point"]);
   const known=doing=>gestures.includes(doing)||Object.hasOwn(things,doing);
-  return {things,suits,twoHands,gestures,arm,held,known};
+  return {things,suits,twoHands,gestures,poses,arm,held,known};
 })();
 if(typeof module==="object"&&module.exports) module.exports=characterProps;
