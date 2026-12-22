@@ -143,7 +143,7 @@ Back to the [roadmap](../ROADMAP.md). Shared conventions are at the top of [phas
 
 ## 200. Version 2
 
-**Built December 22, 2026.** The What's new page, changelog, release, pictures, clips and tour video.
+**Built December 22, 2026.** The What's new page, changelog, pictures, clips and tour video. The GitHub release is left for Sean to create.
 
 - **See:** A "What's new" page, a tagged release on GitHub, a new tour video, fresh pictures, and a case study that tells the story from the first version to this one.
 - **How:** Write `CHANGELOG.md` from the history, retake everything with the existing workflows, check every link and read every page once more by hand.
