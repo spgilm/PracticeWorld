@@ -13,7 +13,11 @@ test("walk from the town square to the pharmacy, finish a story and add the rout
   await place.getByRole("button",{name:"Pick up a prescription"}).click();
   await place.getByRole("button",{name:"Say my date of birth"}).click();
   await place.getByRole("button",{name:"Ask when to take it"}).click();
-  await expect(place.locator(".lesson-outcome")).toContainText("You know when to take it");
+  // The story goes on at home, in another place.
+  await expect(place.locator(".story-time")).toHaveText("Later, at home");
+  await expect(place.locator(".role-scene")).toHaveAttribute("data-setting","home");
+  await place.getByRole("button",{name:"Call Priya before I take one"}).click();
+  await expect(place.locator(".lesson-outcome")).toContainText("call first");
   await place.getByRole("button",{name:"Back to Pharmacy"}).click();
   await place.getByRole("button",{name:"Add “Pick up my medicine” to My day"}).click();
   await page.keyboard.press("Escape");
