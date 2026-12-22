@@ -9,6 +9,7 @@ const townPeople=(()=>{
   const where=Object.freeze({
     Alex:["store","store","theater","home2"],Andre:["bus","salon","gym","home2"],Casey:["home2","restaurant","restaurant","home2"],Dana:["communitycenter","communitycenter","street","home2"],
     Drew:["apartmentoffice","apartmentoffice","store","apartmentoffice"],Jamie:["street","idoffice","library","home2"],Jordan:["library","library","cafe","home2"],Kwame:["station","station","theater","station"],
+    Amina:["library","library","street","home2"],Harjit:["street","bankbranch","restaurant","home2"],Ines:["thrift","thrift","center","home2"],Tomas:["cafe","street","communitycenter","home2"],Bea:["gym","street","theater","home2"],Kofi:["station","store","gym","home2"],
     Lee:["cafe","street","communitycenter","home2"],Lena:["gym","gym","theater","home2"],Mei:["pharmacy","pharmacy","salon","home2"],Morgan:["cafe","cafe","street","home2"],
     Nia:["postoffice","postoffice","center","home2"],Omar:["bankbranch","bankbranch","gym","home2"],Pat:["rides","rides","rides","home2"],Priya:["urgentcare","urgentcare","pharmacy","home2"],
     Ray:["street","postoffice","communitycenter","home2"],Riley:["cafe","cafe","center","home2"],Robin:["center","center","bus","home2"],Rosa:["thrift","thrift","restaurant","home2"],

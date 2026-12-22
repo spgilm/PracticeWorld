@@ -23,7 +23,8 @@
     "skill:first-day","skill:directions","skill:bank","skill:doctor","skill:pharmacy","skill:sick",
     "skill:food-gloves","skill:retail-dates","skill:cust-wet-floor","skill:office-mail","skill:land-gear",
     "skill:rx-pickup","skill:salon-what","skill:gym-desk","skill:rest-order","skill:movie-tickets",
-    "skill:lib-shelve","skill:laun-mix","skill:gard-water","skill:hosp-tray","skill:recy-gear"];
+    "skill:lib-shelve","skill:laun-mix","skill:gard-water","skill:hosp-tray","skill:recy-gear",
+    "skill:eye-visit","skill:blood-test","skill:vaccine"];
 
   const groups = [
     ["morning","Morning"],["home","Home and chores"],["food","Meals"],["work","Work and program"],
@@ -71,6 +72,9 @@
     a("grocery","community","🛒","Grocery shopping","Buy what is on my list.",["📝 Make a list","💵 Bring money or my card","🛒 Get a cart","✅ Find items on my list","💳 Pay at the register"],"shop"),
     a("bank","community","🏦","Go to the bank","Do my banking safely.",["🪪 Bring my ID and card","🚶 Wait in line","👋 Tell the teller what I need","🧾 Check my receipt","👛 Put money away safely"],"skill:bank"),
     a("doctor","community","🩺","Doctor appointment","Check in and talk about my health.",["📅 Check the time","🪪 Bring my ID and insurance card","🗣️ Check in at the desk","🪑 Wait to be called","💬 Tell the doctor how I feel"],"skill:doctor"),
+    a("eye-visit","community","👓","Eye exam","See how well I see.",["📅 Check the time","👓 Bring my glasses","🗣️ Check in at the desk","🔤 Read the letters I can see","🔅 Look at the light","💧 Say yes or no to eye drops","🕶️ Wear dark glasses home"],"skill:eye-visit"),
+    a("blood-test","community","💪","Blood test","A short test for my health.",["💧 Drink water if my doctor says it’s okay","🪪 Bring my ID and insurance card","🗣️ Check in at the desk","💬 Say what helps me","🪑 Sit or lie down","🌬️ Look away and breathe","🩹 Hold the cotton on my arm","🍎 Have a snack"],"skill:blood-test"),
+    a("vaccine-visit","community","🩹","Vaccine visit","I ask, I decide, then I rest.",["💬 Ask my questions","✅ Say yes, no or not today","👕 Pull up my sleeve","🌬️ Look away and breathe","🩹 Get a bandage","⏱️ Sit for 15 minutes","🗣️ Tell someone if I feel sick"],"skill:vaccine"),
     a("cafe","community","☕","Go to the café","Order a drink or food.",["🚶 Get in line","📋 Read the menu","🗣️ Order","💳 Pay","🪑 Find a seat"],"cafe"),
     a("walk","community","🚶","Go for a walk","Get outside and come back home.",["👤 Tell someone where I am going","👟 Put on shoes","🧥 Get a jacket if needed","🚪 Go outside","🏠 Come home"]),
     a("bowling","community","🎳","Go bowling","Bowl with friends.",["👟 Get bowling shoes","⚖️ Pick a ball","🎳 Take my turn","👏 Cheer for others","👟 Return the shoes"],"bowling"),

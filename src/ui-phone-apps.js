@@ -11,7 +11,7 @@ const phoneApps=(()=>{
   // ── Real or scam ──
   const M=()=>scamCheck;
   function mail(phone){
-    phone.go("Messages to check",s=>{
+    phone.go("Real or scam?",s=>{
       s.append(el("p","Some of these are real. Some are tricks. “Not sure” is always a good answer."),
         list(...M().messages.map(m=>row(m.from,M().kinds[m.kind]+" · "+m.text,()=>message(phone,m)))));
       s.append(button("I got tricked. What now?",()=>tricked(phone)));

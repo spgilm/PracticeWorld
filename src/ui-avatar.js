@@ -10,11 +10,11 @@ let avatarDraft=null,avatarCategory="skin",avatarOrigin="home",avatarPaused=fals
 let avatarUndo=[],avatarRedo=[],avatarPortrait=false;
 // Preview windows use the same drawing coordinates as characterIllustration.
 const avatarCategories=[
- ["age","Age look"],["mobility","Mobility"],["build","Body"],["skin","Skin tone"],["face","Face shape"],["eyes","Eye color"],["glasses","Glasses"],
+ ["age","Age look"],["mobility","Mobility"],["arms","Arms"],["build","Body"],["skin","Skin tone"],["face","Face shape"],["eyes","Eye color"],["glasses","Glasses"],
  ["style","Hair style"],["hair","Hair color"],["facial","Facial hair"],["accessory","Accessory"],
  ["top","Top style"],["outfit","Clothing color"],["pants","Pants color"],["shoes","Shoes"]
 ];
-const avatarCrops={mobility:"-8 0 256 680",accessory:"-8 0 256 356",top:"-8 115 256 230",face:"35 0 170 165",portrait:"0 0 240 248"};
+const avatarCrops={mobility:"-8 0 256 680",build:"-8 0 256 680",arms:"-8 110 256 300",accessory:"-8 0 256 356",top:"-8 110 256 340",face:"35 0 170 165",portrait:"0 0 240 248"};
 function syncAvatar(profile){
  avatarProfile=avatarKit.sanitize(profile);globalThis.practiceAvatarProfile=avatarProfile;globalThis.practiceAvatarAccessory=avatarProfile.accessory;
  personal={...personal,outfit:avatarProfile.outfit};rec={...rec,accessory:avatarProfile.accessory};
@@ -71,7 +71,7 @@ function renderAvatarEditor(){
  const tabs=el("div",undefined,"avatar-editor-tabs");tabs.setAttribute("role","group");tabs.setAttribute("aria-label","Appearance categories");
  const choices=el("section",undefined,"avatar-editor-choices");
  const draw=()=>{
-  choices.replaceChildren(el("h3",avatarCategories.find(c=>c[0]===avatarCategory)[1]));const grid=el("div",undefined,"avatar-option-grid");
+  choices.replaceChildren(el("h3",avatarCategory==="hair"&&["hijab","turban"].includes(avatarDraft.style)?"Head covering color":avatarCategories.find(c=>c[0]===avatarCategory)[1]));const grid=el("div",undefined,"avatar-option-grid");
   const swatchesOnly=avatarCategory==="skin";
   if(swatchesOnly) grid.classList.add("skin-swatches");
   for(const [id,label,color] of avatarKit.options[avatarCategory]){

@@ -4,7 +4,7 @@ const practicePhone=(()=>{
   const KEY="practiceworld.practice-phone.v1";
   /** id, name, icon, color. Each one opens something: see phoneApps in ui-phone-apps.js. */
   const apps=Object.freeze([
-    ["calls","Calls","audio","green"],["texts","Texts","talk","green"],["video","Video","play","blue"],["mail","Messages to check","note","blue"],
+    ["calls","Calls","audio","green"],["texts","Texts","talk","green"],["video","Video","play","blue"],["mail","Real or scam","note","blue"],
     ["passwords","Passwords","yes","slate"],["bank","Bank","bag","slate"],["bills","What I pay for","calendar","rose"],["shop","Shop","shop","rose"],
     ["sharing","Who sees it","heart","plum"],["helper","AI helper","quiet","plum"],["fix","Fix it","adjust","gold"],["maps","Maps","bus","gold"]
   ]);

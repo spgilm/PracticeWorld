@@ -19,7 +19,9 @@ function openTownPlace(id){
   const dialog=dayWorkspace.open(place.title);
   dialog.classList.add("lessons","town-place");
   dialog.dataset.place=place.id;
-  dialog.addEventListener("close",stopSpeech,{once:true});
+  dialog.addEventListener("close",()=>{ stopSpeech(); soundFx.stopAmbient(); },{once:true});
+  // Plays only if Gentle sounds is turned on in Play preferences.
+  soundFx.ambient(place.id,{recipe:placeSounds.recipe(place.id)});
   const page=el("div"); dialog.append(page);
   function home(){
     page.replaceChildren(sceneWithPeople(place.setting,"role-scene",place.cast),photoPack.figure(place.setting));

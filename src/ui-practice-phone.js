@@ -8,7 +8,7 @@ function openPracticePhone(appId){
   const say=el("p",undefined,"vs-note"); say.setAttribute("role","status");
   top.append(el("span",new Date().toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"})),el("strong","Practice phone"),el("span","Pretend"));
   frame.append(top,screen,bar);
-  dialog.append(el("p","A pretend phone to practice with. Never type a real password, card number or code here.","place-note"),frame,say);
+  dialog.append(frame,say,el("p","A pretend phone to practice with. Never type a real password, card number or code here.","place-note"));
   let state=P.load(localStorage), stack=[];
   const save=()=>P.save(localStorage,state);
   const phone={

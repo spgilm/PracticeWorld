@@ -44,6 +44,9 @@ function storyPlayer(page,story,opts={}) {
     if(view.end){
       page.append(pathBox(path,storyEndings.add(story.id,state.node)));
       nav.append(button("Try it again",()=>play([E.begin(story)])));
+      // The same thing in real life, as picture steps for My day.
+      const routine=dayKit.library.find(a=>a.practice===story.id.replace("skill-","skill:"));
+      if(routine) nav.append(button("Add “"+routine.label+"” to My day",()=>{ dayWorkspace.addToDay(routine.id); announce(routine.label+" is on your day."); }));
     }
     if(opts.back) nav.append(button(opts.back.label,opts.back.fn));
     page.append(nav);

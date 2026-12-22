@@ -49,6 +49,13 @@ const avatarPalettes = Object.freeze({
   Ray:["#c99572","#e2ded8","#5b6e4f","#4b4b55","sweep",{age:"older",accessory:"cane"}],
   Nia:["#8d5a3e","#2a2224","#e0a33a","#344b5a","coils",{age:"younger"}],
   Omar:["#c48d68","#2d2626","#526e8f","#3a3f4c","short",{build:"broad",glasses:"square",facial:"beard"}],
+  // More neighbors, out and about in town.
+  Amina:["#a8714f","#2f6f77","#8a5f9e","#3a3f4c","hijab"],
+  Harjit:["#a5714d","#c27a2c","#33507c","#3d4152","turban",{facial:"beard"}],
+  Ines:["#e2b18d","#4a3226","#c9503f","#344b5a","bob",{face:"soft",glasses:"round"}],
+  Tomas:["#c48d68","#cfcac4","#5b6e4f","#4b4b55","short",{age:"older",mobility:"walker"}],
+  Bea:["#f0caa8","#aa5336","#2c736c","#344b5a","longwaves",{mobility:"crutches"}],
+  Kofi:["#5e3b2b","#1f1a1a","#526e8f","#2f3b55","fade",{arms:"short-arm"}],
   Player: ["#dca878","#47352b","#286c62","#344b5a","short"]
 });
 const outfitColors = Object.freeze({teal:"#286c62",blue:"#385a93",plum:"#85476d",gold:"#94601e",work:"#2f4f6f",sports:"#b23a3a",dressy:"#26262e",winter:"#2f6b4a",summer:"#e07a5f",weekend:"#4a6d94"});
@@ -69,7 +76,7 @@ function characterIllustration(name, pose = "listening", outfit, draft, doing) {
   if(profile){trousers=avatarKit.color(profile,"pants");skin=avatarKit.color(profile,"skin");hair=avatarKit.color(profile,"hair");style=profile.style;}
   const eyes=profile?avatarKit.color(profile,"eyes"):"#302b28";
   // Authored cast traits (age look, glasses, facial hair, aids) mirror the player's allowlisted choices.
-  const traits=profile?{age:profile.age,glasses:profile.glasses,facial:profile.facial,accessory:profile.accessory,mobility:profile.mobility,build:profile.build}:(avatarPalettes[key][5]||{});
+  const traits=profile?{age:profile.age,glasses:profile.glasses,facial:profile.facial,accessory:profile.accessory,mobility:profile.mobility,build:profile.build,arms:profile.arms}:(avatarPalettes[key][5]||{});
   // Wheelchair users are drawn seated: the upper body lowers into a front-view chair.
   const seated=traits.mobility==="wheelchair"||traits.mobility==="power-chair";
   const power=traits.mobility==="power-chair", prosthetic=traits.mobility==="prosthetic"&&!seated;
@@ -86,7 +93,7 @@ function characterIllustration(name, pose = "listening", outfit, draft, doing) {
   svg.dataset.speaking = "false";
   svg.dataset.age = traits.age || "adult";
   svg.dataset.mobility = power ? "power-chair" : seated ? "wheelchair" : prosthetic ? "prosthetic" : "walking";
-  if(traits.build==="broad") svg.dataset.build="broad";
+  if(traits.build&&traits.build!=="average") svg.dataset.build=traits.build;
   // All SVG markup is authored; only finite palette values enter attribute strings.
   const hairShapes = {
     waves:'<path d="M69 87Q48 43 76 28Q96 8 122 25Q148 8 168 32Q187 53 169 87L158 70Q142 72 124 49Q104 77 75 78Z"/>',
@@ -110,6 +117,8 @@ function characterIllustration(name, pose = "listening", outfit, draft, doing) {
     mohawk:'<path d="M104 64Q100 20 112 6Q120 -2 128 6Q140 20 136 64Q120 54 104 64Z"/>',
     pigtails:'<path d="M70 82Q60 22 120 22Q178 22 170 82L156 62Q122 64 104 46L84 68Z"/><path d="M66 70Q40 78 44 112Q48 128 60 124Q56 100 72 84Z"/><path d="M174 70Q200 78 196 112Q192 128 180 124Q184 100 168 84Z"/>',
     longwaves:'<path d="M64 116Q54 90 66 60Q66 20 120 20Q176 20 176 62Q188 92 176 118L184 150L156 140L160 72Q126 66 110 44Q92 66 82 72L84 140L58 148Z"/>',
+    hijab:'<path fill-rule="evenodd" d="M60 98Q52 16 120 11Q188 16 180 98Q188 134 164 152Q120 178 76 152Q52 134 60 98ZM82 86Q80 44 120 42Q160 44 158 86Q155 117 120 129Q85 117 82 86Z"/><path d="M70 60Q88 26 122 22M84 128Q104 150 142 154M160 122Q160 142 142 160" stroke="#fff" stroke-width="2.6" fill="none" opacity=".25" stroke-linecap="round"/>',
+    turban:'<path d="M63 68Q48 6 120 0Q192 6 177 68Q150 42 120 42Q90 42 63 68Z"/><path d="M66 58Q92 14 150 6M80 48Q112 18 170 24M100 43Q136 28 176 48" stroke="#fff" stroke-width="2.6" fill="none" opacity=".3" stroke-linecap="round"/>',
     cap:'<path d="M65 61Q65 26 120 23Q173 25 174 63H65Z"/><path d="M66 61H187Q190 67 176 71H69Z"/>'
   };
   const top=profile?.top || ({Sam:"bomber",Morgan:"denim",Riley:"hoodie",Alex:"denim"})[key] || "tee";
@@ -117,8 +126,9 @@ function characterIllustration(name, pose = "listening", outfit, draft, doing) {
   const accessory=traits.accessory;
   if(accessory && accessory!=="none")svg.dataset.accessory=accessory;
   // Someone who already uses their hands (a talk device, a board) keeps them there. A cane or a guide dog keeps its side.
-  const handsFull=accessory==="device"||accessory==="board";
-  const busy=characterProps.known(doing)&&!handsFull?doing:null, both=busy&&characterProps.twoHands.has(busy)&&!["cane","guide-dog"].includes(accessory);
+  const walkAid=traits.mobility==="walker"||traits.mobility==="crutches";
+  const handsFull=accessory==="device"||accessory==="board"||walkAid;
+  const busy=characterProps.known(doing)&&!handsFull?doing:null, both=busy&&characterProps.twoHands.has(busy)&&!["cane","guide-dog"].includes(accessory)&&traits.arms!=="short-arm";
   const busyRight=!["cane","guide-dog"].includes(accessory);
   if(busy) svg.dataset.doing=busy;
   // "up|hip" gives each arm its own pose, for movement (movement.js). "rest" is an arm that hangs down.
@@ -128,9 +138,12 @@ function characterIllustration(name, pose = "listening", outfit, draft, doing) {
   const isBusy=right=>pair?pair[right?1:0]!=="rest":busy&&(both||right===busyRight);
   // Draw paired limbs in local coordinates so the sleeve follows the speaking hand.
   function arm(right){
+    // A shorter arm ends below the sleeve. A prosthetic arm has a gray forearm and hand.
+    if(!right&&traits.arms==="short-arm") return `<path fill="${skin}" d="M20 210Q14 246 34 250Q54 250 56 216Z"/><path fill="${shirt}" d="M62 135Q33 140 27 169L15 211L58 224L74 166Z"/><path fill="#081d34" opacity=".28" d="M17 206L59 218L58 224L15 211Z"/>`;
+    const hand=!right&&traits.arms==="prosthetic-arm"?"#8d9aa8":skin;
     return `<g transform="${right?"translate(240 0) scale(-1 1)":"translate(0 0)"}">
       <g class="${right?"avatar-gesture":"resting-arm"}">
-       <path fill="${skin}" d="M46 169L24 222Q15 243 17 264L21 337Q12 370 28 388Q38 397 41 383L38 360Q48 375 48 363L41 333L49 253L68 184Z"/>
+       <path fill="${hand}" d="M46 169L24 222Q15 243 17 264L21 337Q12 370 28 388Q38 397 41 383L38 360Q48 375 48 363L41 333L49 253L68 184Z"/>
        <path fill="#401d28" opacity=".18" d="M44 207L25 254L30 329L23 354L33 390L40 385L38 359L41 333L49 253L65 199Z"/>
        <path fill="${shirt}" d="M62 135Q33 140 27 169L15 211${top==="tee"?"L58 224":"L10 262L13 314L18 332L45 331L52 312L59 233"}L74 166Z"/>
        <path fill="#081d34" opacity=".28" d="${top==="tee"?"M17 206L59 218L58 224L15 211Z":"M57 194L34 247L48 240L23 270L39 264L28 303L14 310L18 332L45 331L52 312L59 233Z"}"/>
@@ -145,13 +158,21 @@ function characterIllustration(name, pose = "listening", outfit, draft, doing) {
       <path d="M45 620L61 624M38 625L54 630M31 630L47 635" stroke="#eef3ff" stroke-width="3"/>
     </g>`;
   }
+  // Long clothes end at the knees or the ankles, and higher up when the person is sitting.
+  const long=seated?384:432, floor=seated?440:604;
   const layers={
     tee:'<path d="M87 124Q120 177 153 124" fill="none" stroke="#102033" opacity=".32" stroke-width="9"/><path d="M136 185H170V221L153 228L136 221Z" fill="#071832" opacity=".16"/><path d="M136 189H170" stroke="#fff" opacity=".42" stroke-width="2"/>',
     hoodie:`<path fill="${shirt}" d="M49 141Q22 89 100 100L120 138L140 100Q218 89 191 141L120 172Z"/>
       <path fill="#10203c" opacity=".28" d="M51 112L120 161L189 112L121 173ZM81 240H159L180 279V292H60V279Z"/>
       <path d="M99 151V208M141 151V191M81 242L62 278M160 242L178 278" fill="none" stroke="#efe9de" stroke-width="4" stroke-linecap="round"/>`,
     bomber:'<path fill="#ece7dc" d="M90 120L105 309H136L150 120Z"/><path fill="#13233c" d="M88 115L99 125L112 316H101ZM152 115L141 125L129 316H140ZM52 296Q113 306 188 296V318H52Z"/><path stroke="#c7d5db" stroke-width="3" d="M54 305H186M65 272L86 243M175 272L154 243"/><path fill="#f5ba70" d="M148 179L173 173V190L160 199L148 192Z"/>',
-    denim:'<path fill="#fdf5e4" d="M78 127L99 318H141L162 127Z"/><path fill="#0d2038" opacity=".46" d="M94 108L67 145L97 171L109 145ZM146 108L173 145L143 171L131 145ZM55 185H88V220L71 227L55 220ZM152 185H185V220L168 227L152 220Z"/><path d="M54 185L71 196L89 185M151 185L168 196L186 185" stroke="#fff" stroke-width="2" opacity=".62" fill="none"/>'
+    denim:'<path fill="#fdf5e4" d="M78 127L99 318H141L162 127Z"/><path fill="#0d2038" opacity=".46" d="M94 108L67 145L97 171L109 145ZM146 108L173 145L143 171L131 145ZM55 185H88V220L71 227L55 220ZM152 185H185V220L168 227L152 220Z"/><path d="M54 185L71 196L89 185M151 185L168 196L186 185" stroke="#fff" stroke-width="2" opacity=".62" fill="none"/>',
+    kurta:`<path fill="${shirt}" d="M56 280H184L198 ${long}Q120 ${long+14} 42 ${long}Z"/><path fill="#0d2038" opacity=".16" d="M160 282H184L198 ${long}L170 ${long+4}Z"/>
+      <path d="M100 116Q120 136 140 116L132 132H108Z" fill="#fff" opacity=".22"/><path d="M120 132V226" stroke="#f0d48a" stroke-width="7"/><path d="M120 140V220" stroke="#7a5a1e" stroke-width="3" stroke-dasharray="3 17" stroke-linecap="round"/>
+      <path d="M44 ${long-8}Q120 ${long+6} 196 ${long-8}" fill="none" stroke="#f0d48a" stroke-width="5"/>`,
+    sari:`<path fill="${shirt}" d="M56 280H184L206 ${floor}Q120 ${floor+18} 34 ${floor}Z"/><path fill="none" opacity=".16" d="M120 290L98 ${floor+8}M140 290L128 ${floor+12}M160 290L158 ${floor+8}" stroke="#fff" stroke-width="4"/>
+      <path fill="${shirt}" d="M60 300L176 118L198 146L186 214L92 330Z"/><path d="M60 300L176 118M92 330L188 208" fill="none" stroke="#f0d48a" stroke-width="6" stroke-linecap="round"/>
+      <path d="M36 ${floor-10}Q120 ${floor+8} 204 ${floor-10}" fill="none" stroke="#f0d48a" stroke-width="8"/><path d="M56 282H184" stroke="#f0d48a" stroke-width="5"/>`
   };
   const shadow='<ellipse cx="120" cy="654" rx="118" ry="15" fill="#102338" opacity=".24"/>';
   const prostheticLeg=prosthetic?`<path fill="#5d6875" d="M140 486H188L182 528H146Z"/><rect x="157" y="524" width="13" height="84" rx="4" fill="#a9b4bf"/><rect x="157" y="524" width="4" height="84" fill="#fff" opacity=".35"/>`:"";
@@ -179,17 +200,20 @@ function characterIllustration(name, pose = "listening", outfit, draft, doing) {
   const jaw={
     oval:"Q158 116 131 130Q120 135 109 130Q82 116 78 86",
     angled:"L155 112L133 130H107L85 112L78 86",
-    round:"Q163 132 120 132Q77 132 78 86"
+    round:"Q163 132 120 132Q77 132 78 86",
+    soft:"Q165 134 120 134Q75 134 78 86"
   };
-  const shape=profile?.face || ({Alex:"angled",Sam:"round",Riley:"angled"})[key] || "oval";
+  const shape=profile?.face || traits.face || ({Alex:"angled",Sam:"round",Riley:"angled"})[key] || "oval";
+  // A head covering has the hair color choice, so brows and a beard keep a dark color of their own.
+  const covered=style==="hijab"||style==="turban", strand=covered?"#2b2326":hair;
   function eye(right){
-    return `<g transform="${right?"translate(240 0) scale(-1 1)":"translate(0 0)"}">
-      <path d="M86 75Q94 67 110 73L110 77Q96 72 86 75" fill="${hair}"/>
+    return `<g transform="${right?"translate(240 0) scale(-1 1)":"translate(0 0)"}${shape==="soft"?" rotate(9 99 82)":""}">
+      <path d="M86 75Q94 67 110 73L110 77Q96 72 86 75" fill="${strand}"/>
       <path d="M89 83Q98 75 110 83Q101 90 89 83" fill="#fff7eb"/>
       <circle cx="100" cy="82" r="4.3" fill="${eyes}"/><circle cx="100" cy="82" r="2.1" fill="#151929"/>
       <circle cx="101" cy="81" r="1.1" fill="white"/>
       <path d="M87 81L91 81Q100 75 110 82Q99 77 91 84Z" fill="#30232a"/>
-      <path d="M86 89L107 90L92 95Z" fill="#8f3833" opacity=".13"/>
+      <path d="M86 89L107 90L92 95Z" fill="#8f3833" opacity=".13"/>${shape==="soft"?'<path d="M109 77Q113 82 109 87" fill="none" stroke="#58212e" stroke-width="1.6" opacity=".5"/>':""}
       <ellipse class="avatar-lid" style="transform:scaleY(0)" cx="99" cy="80" rx="13" ry="9" fill="${skin}"/>
     </g>`;
   }
@@ -199,14 +223,14 @@ function characterIllustration(name, pose = "listening", outfit, draft, doing) {
     <path fill="#562332" opacity=".2" d="M78 86L83 61L110 44L149 48L93 66L89 86L96 108L112 129L88 111Z"/>
     <path fill="#fff2d0" opacity=".15" d="M124 49L151 59L156 84L146 78L142 68L118 63Z"/>
     <g fill="${hair}">${hairShapes[style]}</g>
-    ${style==="bald"?"":'<path d="M86 39Q107 22 133 30M94 41Q109 31 121 34" fill="none" stroke="white" opacity=".16" stroke-linecap="round" stroke-width="3"/>'}
+    ${["bald","hijab","turban"].includes(style)?"":'<path d="M86 39Q107 22 133 30M94 41Q109 31 121 34" fill="none" stroke="white" opacity=".16" stroke-linecap="round" stroke-width="3"/>'}
     ${eye(false)}${eye(true)}
-    <path d="M119 81L113 98L125 97Z" fill="#58212e" opacity=".24"/>
-    <path d="M114 98Q119 101 124 98" fill="none" stroke="#411f23" stroke-width="1.5"/>
+    ${shape==="soft"?'<path d="M112 97Q120 102 128 97" fill="none" stroke="#411f23" stroke-width="1.7"/><path d="M116 91Q120 88 124 91L123 96H117Z" fill="#58212e" opacity=".14"/>':`<path d="M119 81L113 98L125 97Z" fill="#58212e" opacity=".24"/>
+    <path d="M114 98Q119 101 124 98" fill="none" stroke="#411f23" stroke-width="1.5"/>`}
     ${traits.age==="older"?'<path d="M97 52Q120 46 143 52M100 59Q120 54 140 59M88 93Q96 97 104 94M136 94Q144 97 152 93M104 99Q99 108 104 117M136 99Q141 108 136 117" fill="none" stroke="#4a2730" stroke-width="1.6" opacity=".34" stroke-linecap="round"/>':""}
     ${traits.age==="adult"?'<path d="M90 92Q98 95 105 93M135 93Q142 95 150 92" fill="none" stroke="#4a2730" stroke-width="1.3" opacity=".2" stroke-linecap="round"/>':""}
-    ${traits.facial==="beard"?`<path d="M78 86Q91 119 107 111Q120 124 133 111Q149 119 162 86L156 114L135 133Q120 140 105 133L84 114Z" fill="${hair}"/>`:""}
-    ${traits.facial==="mustache"?`<path fill="${hair}" d="M120 103Q107 99 99 111L120 106L141 111Q133 99 120 103"/>`:""}
+    ${traits.facial==="beard"?`<path d="M78 86Q91 119 107 111Q120 124 133 111Q149 119 162 86L156 114L135 133Q120 140 105 133L84 114Z" fill="${strand}"/>`:""}
+    ${traits.facial==="mustache"?`<path fill="${strand}" d="M120 103Q107 99 99 111L120 106L141 111Q133 99 120 103"/>`:""}
     <path class="avatar-mouth-closed" d="M107 109Q119 118 134 108Q120 123 107 109" fill="#aa594c"/>
     <path class="avatar-mouth-closed" d="M107 109Q119 116 134 108" stroke="#401d27" stroke-width="2.3" stroke-linecap="round" fill="none"/>
     <ellipse class="avatar-mouth-open" cx="120" cy="112" rx="11" ry="6" fill="#52212a"/>
@@ -216,7 +240,9 @@ function characterIllustration(name, pose = "listening", outfit, draft, doing) {
     ${accessory==="earrings"?'<circle cx="70" cy="104" r="4" fill="#e8b84a"/><circle cx="170" cy="104" r="4" fill="#e8b84a"/>':""}
     ${accessory==="beanie"?'<path d="M68 62Q66 14 120 12Q174 14 172 62Z" fill="#b5523b"/><path d="M66 56H174V68H66Z" fill="#8e3d2b"/><circle cx="120" cy="10" r="9" fill="#f0d9b5"/>':""}
     ${accessory==="cap"?'<path d="M70 58Q68 22 120 20Q172 22 170 58Z" fill="#24385a"/><path d="M68 54H172V64H68Z" fill="#16243c"/><path d="M60 62Q120 56 182 66L176 74Q120 66 64 70Z" fill="#101a2d"/><circle cx="120" cy="40" r="7" fill="#e8b84a"/>':""}
-    ${accessory==="hearing-aid"?'<path d="M70 72Q60 80 64 94" fill="none" stroke="#c9a27e" stroke-width="5" stroke-linecap="round"/><ellipse cx="66" cy="97" rx="5" ry="6" fill="#d8b892"/>':""}
+    ${/^hearing-aid/.test(accessory||"")?'<path d="M70 72Q60 80 64 94" fill="none" stroke="'+(accessory==="hearing-aid-blue"?"#2f6fd0":"#c9a27e")+'" stroke-width="5" stroke-linecap="round"/><ellipse cx="66" cy="97" rx="5" ry="6" fill="'+(accessory==="hearing-aid-blue"?"#5b93e6":"#d8b892")+'"/>':""}
+    ${accessory==="cochlear"?'<path d="M70 72Q61 80 65 93M66 74Q58 62 66 54" fill="none" stroke="#5d6f80" stroke-width="4.4" stroke-linecap="round"/><circle cx="70" cy="50" r="8" fill="#5d6f80"/><circle cx="70" cy="50" r="3.4" fill="#c9d6dc"/>':""}
+    ${accessory==="kippah"?'<path d="M84 31Q92 8 120 7Q148 8 156 31Q120 42 84 31Z" fill="#2b3c66"/><path d="M88 27Q120 36 152 27" fill="none" stroke="#c9b06a" stroke-width="2.4"/>':""}
     ${accessory==="hat"?'<path d="M66 55Q64 12 120 11Q176 12 174 55Z" fill="#213451"/><path d="M65 50Q120 42 189 57L181 63L65 57Z" fill="#425979"/>':""}
     ${accessory==="headphones"?'<path d="M64 88V62Q64 10 120 10Q176 10 176 62V88" fill="none" stroke="#233149" stroke-width="9"/><path d="M68 77V99M172 77V99" stroke="#22324c" stroke-width="21" stroke-linecap="round"/><path d="M63 77V99M177 77V99" stroke="#66c9c6" stroke-width="6" stroke-linecap="round"/>':""}
   </g>`;
@@ -235,14 +261,21 @@ function characterIllustration(name, pose = "listening", outfit, draft, doing) {
     ${[70,170].map(x=>`<ellipse cx="${x}" cy="652" rx="9" ry="12" fill="#1d2633"/>`).join("")}
     <path d="M22 502H66M174 502H218" stroke="${frame}" stroke-width="10" stroke-linecap="round"/>`;
   const powerParts=power?'<rect x="64" y="548" width="112" height="46" rx="8" fill="#26303c"/><rect x="186" y="470" width="12" height="34" rx="4" fill="#1b222b"/><circle cx="192" cy="466" r="8" fill="#c0563f"/>':"";
-  const guideDog=accessory==="guide-dog"&&!seated?`<g class="guide-dog"><path d="M205 392L196 580" stroke="#3a2a1e" stroke-width="5" stroke-linecap="round"/>
+  const guideDog=accessory==="guide-dog"&&!seated?`<g class="guide-dog"><path d="M205 388L184 566M213 388L196 566" stroke="#3a2a1e" stroke-width="5" stroke-linecap="round"/><g transform="translate(-78 -228) scale(1.35)">
     <ellipse cx="182" cy="612" rx="42" ry="21" fill="#c98b4b"/><circle cx="216" cy="590" r="16" fill="#c98b4b"/><path d="M224 580L236 596L226 600Z" fill="#8a5a2e"/>
     <path d="M150 626V652M166 628V652M196 628V652M210 624V652" stroke="#a8713b" stroke-width="7" stroke-linecap="round"/><path d="M142 606Q128 596 126 584" stroke="#c98b4b" stroke-width="6" fill="none" stroke-linecap="round"/>
-    <rect x="166" y="594" width="34" height="14" rx="4" fill="#d9a520"/><circle cx="222" cy="588" r="2.4" fill="#1b1b1b"/></g>`:"";
-  const body=traits.build==="broad"?'<g class="build-broad" transform="translate(-16.8 0) scale(1.14 1)">':"<g>";
+    <rect x="166" y="594" width="34" height="14" rx="4" fill="#d9a520"/><circle cx="222" cy="588" r="2.4" fill="#1b1b1b"/></g></g>`:"";
+  const wide={broad:1.14,large:1.27,small:.9}[traits.build];
+  const body=wide?'<g class="build-'+traits.build+'" transform="translate('+(120-120*wide).toFixed(1)+' 0) scale('+wide+' 1)">':"<g>";
+  // What someone walks with stands in front of them, where their hands rest.
+  const metal="#8d9aa8", walkWith=seated?"":traits.mobility==="walker"?`<g class="walk-with"><path d="M34 386V640M206 386V640M34 452H206M34 540H206" fill="none" stroke="${metal}" stroke-width="9" stroke-linecap="round"/><path d="M34 378V400M206 378V400" stroke="#26303c" stroke-width="15" stroke-linecap="round"/><circle cx="34" cy="644" r="12" fill="#26303c"/><circle cx="206" cy="644" r="12" fill="#26303c"/></g>`:traits.mobility==="crutches"?`<g class="walk-with"><path d="M26 300V648M214 300V648" stroke="${metal}" stroke-width="8" stroke-linecap="round"/><path d="M14 306Q26 292 40 304M200 304Q214 292 226 306" fill="none" stroke="#26303c" stroke-width="9" stroke-linecap="round"/><path d="M20 384H44M196 384H220" stroke="#26303c" stroke-width="11" stroke-linecap="round"/><path d="M26 640V652M214 640V652" stroke="#26303c" stroke-width="13" stroke-linecap="round"/></g>`:"";
+  const serviceDog=accessory==="service-dog"?`<g class="service-dog" transform="translate(${seated?20:-34} -228) scale(1.35)"><ellipse cx="182" cy="612" rx="42" ry="21" fill="#e0c79a"/><circle cx="216" cy="588" r="17" fill="#e0c79a"/><path d="M226 578Q238 590 230 602L222 590Z" fill="#b99a68"/><path d="M150 626V652M166 628V652M196 628V652M210 624V652" stroke="#cfb383" stroke-width="7" stroke-linecap="round"/><path d="M142 606Q128 596 126 584" stroke="#e0c79a" stroke-width="6" fill="none" stroke-linecap="round"/><rect x="160" y="592" width="42" height="24" rx="6" fill="#2f6fb0"/><path d="M181 597V611M174 604H188" stroke="#fff" stroke-width="4"/><circle cx="222" cy="585" r="2.4" fill="#1b1b1b"/></g>`:"";
+  if(serviceDog) svg.setAttribute("overflow","visible");
+  if(traits.build==="short"&&!seated) svg.dataset.short="true";
+  const small=traits.build==="short"&&!seated, wrap=art=>small?'<g transform="translate(16.8 91.6) scale(.86)">'+art+"</g>":art;
   svg.innerHTML=seated
-    ? shadow+chairBack+powerParts+seatedLegs+'<g class="seated-upper" transform="translate(0 182)">'+body+upper+"</g>"+face+"</g>"
-    : shadow+body+legs+upper+"</g>"+face+guideDog;
+    ? shadow+chairBack+powerParts+seatedLegs+'<g class="seated-upper" transform="translate(0 182)">'+body+upper+"</g>"+face+"</g>"+serviceDog
+    : wrap(shadow+body+legs+upper+"</g>"+face+walkWith+guideDog+serviceDog);
 
   return svg;
 }
@@ -377,7 +410,8 @@ function characterBackdrop(setting) {
  */
 function cropCharacter(svg, box){
   const [x,y,w,h]=box.split(" ").map(Number);
-  const shift=svg.dataset.mobility==="wheelchair" && h<600 ? 182 : 0;
+  const shift=h>=600 ? 0 : /chair/.test(svg.dataset.mobility) ? 182 : svg.dataset.short ? 80 : 0;
+  svg.setAttribute("overflow","hidden");
   svg.setAttribute("viewBox",[x,y+shift,w,h].join(" "));
   return svg;
 }

@@ -54,10 +54,11 @@ function openStreet(at){
   controls.append(left,right); controls.setAttribute("role","group"); controls.setAttribute("aria-label","Walk");
   const doors=el("div",undefined,"street-door-list"); list.append(el("summary","All the doors"),doors); for(const d of S.doors) doors.append(button(d.name,()=>{ step(s=>S.goTo(s,d.id),true); view.scrollIntoView?.({block:"nearest"}); }));
   const sky=el("p",now.weather.pic+" "+now.weather.say+" ","street-sky"), tools=el("div",undefined,"day-actions");
-  tools.append(button("What should I bring?",()=>openPacking(now.weather,thing=>{ packed=thing||""; streetState={...streetState,packed}; me.innerHTML='<g transform="translate(0 132) scale(.27)">'+body("Player",packed||undefined)+"</g>"; })),button("Town map",()=>openTownMap()));
+  tools.append(button("What should I bring?",()=>openPacking(now.weather,thing=>{ packed=thing||""; streetState={...streetState,packed}; me.innerHTML='<g transform="translate(0 132) scale(.27)">'+body("Player",packed||undefined)+"</g>"; })),button("Town map",()=>openTownMap()),button("The sound of each place",()=>openPlaceSounds("bus")));
   dialog.append(sky,view,controls,info,list,tools);
   dialog.addEventListener("keydown",e=>{ if(e.target.closest("input,select,textarea,.sort-items")||!["ArrowLeft","ArrowRight"].includes(e.key)||e.altKey||e.ctrlKey||e.metaKey) return; e.preventDefault(); step(s=>S.walk(s,e.key==="ArrowRight"?1:-1),true); });
-  dialog.addEventListener("close",stopSpeech,{once:true});
+  soundFx.ambient("street",{recipe:placeSounds.recipe(now.weather.id==="rain"?"rain":"street")});
+  dialog.addEventListener("close",()=>{ stopSpeech(); soundFx.stopAmbient(); },{once:true});
   place(); draw();
 }
 /** Pack for today's weather. A storm has nothing to pack: staying in is the plan. */

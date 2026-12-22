@@ -1,0 +1,34 @@
+"use strict";
+/** Every way a person can look, drawn in every pose (roadmap item 126). Uses a tiny stand-in for the browser's SVG element. */
+const test=require("node:test"), assert=require("node:assert/strict"), fs=require("node:fs"), path=require("node:path"), vm=require("node:vm");
+const avatarKit=require("../src/avatar.js"), characterProps=require("../src/character-props.js"), townPeople=require("../src/town-people.js");
+class Node{ constructor(){ this.dataset={}; this.attrs={}; this.innerHTML=""; this.classList={add(){},remove(){}}; this.style={setProperty(){}}; } setAttribute(k,v){ this.attrs[k]=v; } }
+const box=vm.createContext({document:{createElementNS:()=>new Node()},avatarKit,characterProps,console});
+vm.runInContext(fs.readFileSync(path.join(__dirname,"..","src","ui-character.js"),"utf8")+"\n;globalThis.draw=characterIllustration;globalThis.crop=cropCharacter;globalThis.cast=avatarPalettes;",box);
+const figure=(change={},doing)=>box.draw("Player","listening",undefined,{...avatarKit.start(),...change},doing);
+const clean=(svg,note)=>{ assert.ok(svg.innerHTML.length>1500,note); assert.doesNotMatch(svg.innerHTML,/undefined|NaN|null/,note); };
+const poses=[undefined,"wave","cup","box","umbrella","up|hip"];
+
+test("every option draws in every pose, standing and sitting",()=>{
+  for(const [key,list] of Object.entries(avatarKit.options)) for(const [id] of list) for(const mobility of ["walking","wheelchair","walker"]) for(const doing of poses)
+    clean(figure({mobility,[key]:id},doing),key+" "+id+" "+mobility+" "+doing);
+});
+test("hands that hold a walker or crutches never hold a prop too",()=>{
+  for(const mobility of ["walker","crutches"]) assert.equal(figure({mobility},"cup").dataset.doing,undefined,mobility);
+  assert.equal(figure({},"cup").dataset.doing,"cup");
+  assert.match(figure({mobility:"walker"}).innerHTML,/walk-with/); assert.doesNotMatch(figure({mobility:"wheelchair"}).innerHTML,/walk-with/);
+});
+test("a service dog can sit beside a wheelchair, and close-ups move with where the head is",()=>{
+  const dog=figure({mobility:"wheelchair",accessory:"service-dog"}); assert.match(dog.innerHTML,/service-dog/); assert.equal(dog.attrs.overflow,"visible");
+  assert.equal(box.crop(dog,"0 0 240 248").attrs.viewBox,"0 182 240 248"); assert.equal(dog.attrs.overflow,"hidden","a close-up shows only the close-up");
+  assert.equal(box.crop(figure({mobility:"power-chair"}),"0 0 240 248").attrs.viewBox,"0 182 240 248");
+  assert.equal(box.crop(figure({build:"short"}),"0 0 240 248").attrs.viewBox,"0 80 240 248"); assert.equal(box.crop(figure(),"0 0 240 248").attrs.viewBox,"0 0 240 248");
+});
+test("brows and beards keep their own color under a head covering",()=>{
+  for(const style of ["hijab","turban"]){ const art=figure({style,hair:"purple",facial:"beard"}).innerHTML; assert.ok(art.includes("#2b2326")); assert.ok(art.includes("#7755aa")); }
+});
+test("at least a third of the people in town have a disability, an aid, a head covering or a build you can see",()=>{
+  const seen=n=>{ const [,,,,style,more={}]=box.cast[n]; return Boolean(more.mobility||more.arms||more.build||more.face||["device","board","hearing-aid","guide-dog","cane"].includes(more.accessory)||["hijab","turban"].includes(style)); };
+  for(const n of townPeople.names) assert.ok(box.cast[n],n);
+  const some=townPeople.names.filter(seen); assert.ok(some.length*3>=townPeople.names.length,some.length+" of "+townPeople.names.length);
+});

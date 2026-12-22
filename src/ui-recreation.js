@@ -128,6 +128,7 @@ function installPlayPreferences(){
 function openQuietSpace(){
   stopSpeech();
   stopRecreationTone();
+  globalThis.soundFx?.stopAmbient();
   const room=dayWorkspace.open("Quiet space");
   room.classList.add("quiet-space");
   const art=worldSticker("calm");
