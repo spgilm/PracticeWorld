@@ -2,7 +2,7 @@ const {test,expect}=require("@playwright/test");
 test.use({storageState:{cookies:[],origins:[]},viewport:{width:390,height:844}});
 const url="http://127.0.0.1:8000/";
 
-const {spills,crooked,everyTab}=require("./access-kit.js");
+const {spills,crooked,everyTab,overflow}=require("./access-kit.js");
 
 // The second pass is wider than the WCAG 1.4.12 text spacing: letters, words, lines and the reading font at once.
 for(const [name,options] of [["",[]],[" with extra wide text spacing",["letters-wider","lines-wider","easy-font"]]]) test("no button's content spills out of its box on a phone, on any Play corner screen"+name,async({page})=>{
@@ -78,6 +78,39 @@ test("no word is split across two lines on a phone, on any screen",async({page})
     if(found.length) problems.push(name+": "+found.join(", "));
   }
   expect(problems,problems.join("\n")).toEqual([]);
+});
+
+// The sweeps open each window on its first page. This presses every other tab too, inner ones included (found by Sean on the
+// talk board: long phrases sat to the left and one ran out of its box).
+for(const [name,size] of [["a small phone",{width:360,height:780}],["a laptop",{width:1280,height:800}]])
+test("every tab in every window keeps its words whole, centered and inside their buttons on "+name,async({page})=>{
+  const routes=require("./routes.js"), problems=[], seen=new Set();
+  test.setTimeout(300000);
+  await page.setViewportSize(size);
+  await page.goto(url);
+  for(const route of await routes.list(page)){
+    if(await routes.open(page,route)!==true) continue;
+    await everyTab(page,seen,async tab=>{
+      for(const [what,check] of [["spills",spills],["split words",splitWords],["to the left",crooked],["too wide",overflow]]){
+        const found=await page.evaluate(check);
+        if(found.length) problems.push(tab+": "+what+": "+found.slice(0,4).join("; "));
+      }
+    });
+  }
+  expect(seen.size).toBeGreaterThan(100);
+  expect(problems,problems.join("\n")).toEqual([]);
+});
+
+test("picking a practice group on a phone brings its stories into view",async({page})=>{
+  await page.setViewportSize({width:360,height:780});
+  await page.goto(url);
+  await page.evaluate(()=>openSkillsPractice());
+  const dialog=page.getByRole("dialog",{name:"Work and community practice"});
+  await dialog.getByRole("button",{name:"Out and about",exact:true}).click();
+  await expect(dialog.getByRole("button",{name:"Restaurant",exact:true})).toBeInViewport();
+  await dialog.getByRole("button",{name:"Restaurant",exact:true}).click();
+  await expect(dialog.getByRole("heading",{name:"Restaurant",exact:true})).toBeInViewport();
+  await expect(dialog.locator(".lesson-entry").first()).toBeInViewport();
 });
 
 // Scenes are cropped to fit their box. People should never lose their heads to that.

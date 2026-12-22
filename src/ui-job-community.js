@@ -93,8 +93,14 @@ function openSkillsPractice(storyId) {
   let shown = false;
   function list(previous) {
     stopSpeech();
-    const items = el("div"),
+    const items = el("div", undefined, "story-list"),
       wantedGroup = group;
+    let ready = false;
+    // On a phone the choices fill the screen. After one is picked, bring what it changed into view.
+    const reveal = part => {
+      const box = dialog.getBoundingClientRect();
+      if (ready && items.getBoundingClientRect().top > box.top + box.height * 0.6) part.scrollIntoView({ block: "start" });
+    };
     const names = new Map([...data.groups.map(([id, title]) => [id, title]), ["tracks", "Job tracks"]]),
       shownAs = id => (isTrack(id) ? "tracks" : id);
     const sectionOf = id => data.sections.find(([, , ids]) => ids.includes(shownAs(id))) || data.sections[0];
@@ -103,6 +109,7 @@ function openSkillsPractice(storyId) {
     const outer = pageChoices("Part of life", data.sections, sectionOf(group)[0], key => {
       const [, , ids] = data.sections.find(s => s[0] === key);
       if (!ids.includes(shownAs(group))) group = ids[0];
+      let built = false;
       const bar = pageChoices(
         "Practice group",
         ids.map(id => [id, names.get(id)]),
@@ -110,18 +117,25 @@ function openSkillsPractice(storyId) {
         id => {
           group = id;
           fill(items, id);
+          if (built) reveal(items);
         }
       );
+      built = true;
       bar.classList.add("skills-groups");
       bar.hidden = ids.length < 2;
       inner.replaceChildren(bar);
+      reveal(bar.hidden ? items : inner);
     });
     outer.classList.add("skills-sections");
     if (isTrack(wantedGroup)) {
       group = wantedGroup;
       fill(items, wantedGroup);
     }
-    page.replaceChildren(outer, inner, items);
+    const { scene, words } = storySpread(page);
+    scene.parentElement.classList.add("is-library");
+    scene.append(outer, inner);
+    words.append(items);
+    ready = true;
     // The first time, stay on the dialog title so the practice groups are in view.
     const top = !shown && dialog.querySelector("h2");
     shown = true;

@@ -126,7 +126,7 @@ function openTravelTraining() {
     heading.tabIndex = -1;
     const routeOptions = Object.entries(T.routes).map(([id, r]) => [id, r.name]);
     const [routeField, route] = select("Bus route", routeOptions, "1");
-    const stopBox = el("div"),
+    const stopBox = el("div", undefined, "travel-stops"),
       table = el("div");
     let stopSelect, dirSelect;
     const fillStops = () => {

@@ -19,6 +19,8 @@ This checkpoint covers the transfer from Claude through the Phase 8 Codex passes
 - **"Match my device" is a theme choice.** It follows the device's dark and contrast settings while the app is open. Nobody gets it without picking it.
 - **The guided visit is a low bar on a laptop**, so the screen behind it stays in view. It also waits for the academy when the staff language isn't English; before, the card was left behind the window.
 - **Phrases on the talk board** (Sean's report): tiles were sized for single words, so long phrases shifted left and "misunderstood" ran out of its box. A grid with any text over ten letters is now `is-phrases`: wider tiles, all one size, words centered. Every page of the board is in `routes.js`, and `layout-sweep.spec.js` measures the tiles at four widths.
+- **Every tab is checked now.** The sweeps used to see only the page a window opens on. `everyTab` in `browser-tests/access-kit.js` presses the rest (140 of them), in a test at 360 and 1280 pixels and in the Accessibility audit as the part `tabs`, which also saves a picture of each.
+- **The story library has two sides on a laptop**: what to practice, then the stories in two columns. On a phone, picking a group scrolls its stories into view.
 - **"Use two buttons"** is a folded section made by `manualScanControls` in `src/app.js`. It holds the old "Next board control" and "Activate selected control", now "Next choice" and "Pick this choice".
 - **The setup lock** is at the end of the Supporters group in Play preferences.
 - **More screens in the sweep.** `DEEP` in `browser-tests/routes.js` opens screens that have no door of their own, by pressing buttons in order.

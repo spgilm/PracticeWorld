@@ -81,6 +81,13 @@ body.large nav[aria-label="Practice modes"] button{overflow-wrap:normal;word-bre
 }
 @media(max-width:600px){body:is(.large,.letters-wider,.big-buttons) footer .footer-links{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:379px){
+ /* Two to a row, and the odd one out fills the last row. */
+ body:not(.large,.letters-wider,.big-buttons) dialog.pw-workspace .page-choices>:last-child:nth-child(odd){grid-column:1/-1}
+ body:not(.large,.letters-wider,.big-buttons) dialog.pw-workspace .page-choices:not(#a#b) button{padding-inline:.15rem;font-size:.92rem;letter-spacing:-.01em}
+ body:not(.large,.letters-wider,.big-buttons) .sort-items .sort-item{padding-inline:.4rem;font-size:.92rem}
+ body:not(.large,.letters-wider,.big-buttons) .advocacy-card{padding-inline:.4rem}
+ body:not(.large,.letters-wider,.big-buttons) .advocacy-card>:not(.advocacy-pic){font-size:.86rem}
+ .world-panel :is(.actions,.scene-action-row)>button{min-width:min-content;overflow-wrap:break-word}
  body #screen .vs-views:not(#a#b){grid-template-columns:repeat(2,minmax(0,1fr))}
  body dialog.pw-workspace .page-choices.skills-groups:not(#a#b) button{padding-inline:.2rem;font-size:.92rem;letter-spacing:-.01em}
  body.large dialog .audio-tools-header h2{font-size:.94em;letter-spacing:-.02em}

@@ -265,7 +265,8 @@ body:not(.high-contrast-play) .interactive-garden{background:linear-gradient(#cf
 /* Travel training. */
 .travel-map-box{border-radius:16px;overflow:hidden;margin:8px 0}
 .travel-map{display:block;width:100%;height:auto}
-.travel-fields{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr));gap:10px;margin:8px 0}
+.travel-stops{display:contents}
+.travel-fields{align-items:start;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr));gap:10px;margin:8px 0}
 .travel-fields select{display:block;width:100%;font:inherit;min-height:44px;margin-top:4px}
 .travel-steps ol{padding-left:1.4em;line-height:1.6}
 .travel-arrive{font-weight:800}
