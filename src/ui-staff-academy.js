@@ -46,7 +46,8 @@ function showStaffAcademy(courseId, assignment) {
   const data = staffAcademy,
     E = globalThis.practiceEngine;
   const dialog = dayWorkspace.open(staffT("Staff academy"));
-  dialog.classList.add("lessons", "staff-academy");
+  // One width for every page, so the window doesn't jump between them.
+  dialog.classList.add("lessons", "staff-academy", "is-wide");
   // Staff text follows the staff language; the player side stays English.
   dialog.lang = practiceLanguage.htmlLang();
   dialog.querySelector(".dialog-exit")?.setAttribute("aria-label", staffT("Close Staff academy"));
@@ -364,7 +365,6 @@ function showStaffAcademy(courseId, assignment) {
         tools.hidden = key !== "tools";
       }
     );
-    dialog.classList.remove("is-wide");
     // On a laptop the language and state sit beside the courses, so the courses show right away.
     const { scene, words } = storySpread(page);
     scene.parentElement.classList.add("is-library");
@@ -423,8 +423,6 @@ function showStaffAcademy(courseId, assignment) {
 
   function open(c, part, restore, backLabel) {
     stopSpeech();
-    // All three parts of a course share one width, so the window doesn't jump between them.
-    dialog.classList.add("is-wide");
     const heading = el("h3", staffT(c.title));
     heading.tabIndex = -1;
     const body = el("div");

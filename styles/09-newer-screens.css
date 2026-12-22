@@ -708,6 +708,9 @@ audio.interview-video{background:none;border:0}
  /* Long lines are hard to read, so plain text keeps a comfortable width in a wide window. */
  .is-wide :is(.academy-learn>:not(.story-spread),.lesson-prompt){max-width:48rem}
  body:not(.large,.letters-wider) .is-wide .academy-check{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 20px;align-items:start}
+ body:not(.large,.letters-wider,.wide-controls) .is-wide .lesson-choices:not(.story-words *):has(>.lesson-answer:nth-child(6)){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .is-wide .lesson-choices:has(>.lesson-answer:nth-child(6))>.lesson-answer{margin:0}
+ body:not(.large,.letters-wider,.wide-controls) .is-wide .path-list{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
  .is-wide .academy-check>:not(fieldset){grid-column:1/-1}
  .is-wide .academy-check>fieldset{margin:0}
  /* The town stays in view while the list of days scrolls. */
