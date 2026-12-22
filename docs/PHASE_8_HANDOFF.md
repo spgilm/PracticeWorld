@@ -6,10 +6,7 @@ This checkpoint covers the transfer from Claude through the Phase 8 Codex passes
 
 **Where things stand.** Main is at `d9879b0` plus saved pictures and this note. Every check passed on `d9879b0`, and the live site had it when I looked at noon. Nothing is half done and no local work is waiting.
 
-**Check first**
-
-1. The Tour video run [51114263237](https://github.com/spgilm/PracticeWorld/actions/runs/51114263237) was still filming when I stopped. If it passed, it added its own `[skip ci]` commit, so pull before you edit. If it failed, run Tour video again with "Save the video".
-2. The checks on this commit. Render deploys when they pass.
+**Check first:** the results of the newest commit. Render deploys when they pass. The saved pictures and the tour video were both redone on `d9879b0`, so they match the current look.
 
 **What to do next, in this order**
 
