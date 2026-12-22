@@ -372,6 +372,75 @@ const storyChapters = (() => {
     const arc = arcOf(arcId);
     return index === 0 || !!progress[arcId]?.done.includes(arc.chapters[index - 1].id);
   }
+  /** What each choice leaves behind, in words, for "What this series remembers". */
+  const memories = {
+    "first-job": {
+      checklist: "You work with a list of the steps.",
+      metAlex: "You and Alex know each other’s names.",
+      lunchCrew: "You ate lunch with the team.",
+      quietBench: "Alex knows that you like a quiet lunch sometimes.",
+      askedHelp: "You ask how to use a tool before you start.",
+      helpedAlex: "You helped Alex.",
+      toldPat: "You told Pat that the shelf was low.",
+      owned: "You told Pat about a mistake."
+    },
+    apartment: {
+      askedLaundry: "You know where the laundry is.",
+      knowsRent: "You know how much the rent is, and when it’s due.",
+      readLease: "You know what your lease says.",
+      hasEmail: "You have Ray’s email address.",
+      labeledBoxes: "Your boxes have labels.",
+      metNeighbor: "A neighbor helped you move in.",
+      reportedRepair: "You told Ray about the sink."
+    },
+    "getting-around": {
+      card: "The steps of your trip are on a card.",
+      number: "You have Robin’s number with you.",
+      picture: "You have a picture of the part you need.",
+      askedDriver: "You asked the driver about your stop.",
+      toldRobin: "Robin knows when you start your trip."
+    },
+    "new-friend": {
+      shared: "You shared your pens.",
+      slow: "You said that you like to take it slowly.",
+      music: "You two talk about music.",
+      noNight: "You don’t text after eight.",
+      pond: "You picked a quiet place to meet.",
+      told: "You said how you felt."
+    },
+    "health-say": {
+      bodyMap: "You showed where it hurts on a picture.",
+      notes: "You write down when it hurts.",
+      longVisit: "You asked for more time.",
+      exercises: "You are trying the exercises.",
+      wrap: "You are trying the wrap."
+    },
+    "speaking-up": {
+      lee: "Lee is helping you.",
+      wrote: "You wrote down what’s wrong.",
+      whoDecides: "You know who can change it.",
+      names: "Other people are with you.",
+      niaNote: "Nia wrote a note for you to read.",
+      speakCard: "You have a card with your main point.",
+      letter: "You wrote a letter.",
+      oneNight: "You asked to try it one night a month.",
+      board: "You asked who decides about the money."
+    },
+    "hospital-stay": { person: "You asked for someone to be with you.", pillow: "Your own pillow is coming with you." }
+  };
+  /** The lines for what a series remembers now, in the order it happened. */
+  const remembered = (progress, arcId) => {
+    const flags = clean(progress)[arcId]?.flags || {};
+    return Object.entries(memories[arcId] || {})
+      .filter(([flag]) => flags[flag] === true)
+      .map(([, line]) => line);
+  };
+  /** Forgets one series: which chapters are finished and what was chosen. The others stay. */
+  function restart(progress, arcId) {
+    const now = clean(progress);
+    delete now[arcId];
+    return now;
+  }
   /** The remembered line for a node: the first flag that is set wins. */
   function recall(node, flags) {
     for (const [flag, line] of Object.entries(node.recall || {})) if (flags?.[flag] === true) return line;
@@ -400,7 +469,7 @@ const storyChapters = (() => {
     now[arcId] = { done, flags: { ...entry.flags, ...flags } };
     return now;
   }
-  return { arcs, fresh, clean, isOpen, recall, flagsFrom, finish, arcOf };
+  return { arcs, fresh, clean, isOpen, recall, memories, remembered, restart, flagsFrom, finish, arcOf };
 })();
 if (typeof module === "object" && module.exports) module.exports = storyChapters;
 else globalThis.storyChapters = storyChapters;

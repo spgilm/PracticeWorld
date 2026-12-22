@@ -11,6 +11,7 @@ Started December 22, 2026, after the stories began to branch ([Wave 2](wave-02-l
   - **Endings I found.** How many, with no goal, and "Forget the endings I found", which asks once before it does it (part of 239).
 - **Two ways side by side** (229). After two different times through a story, the ending offers them next to each other: what was the same, and where they went apart. When the choice was the same and the answer wasn't, it says so.
 - **My choices so far** (235). From the third step on, every choice with what followed and a button back to it. The same list is at the end.
+- **What this series remembers** (238, 239). Under each chapter series someone has begun: the choices that come back later, in words (`memories` in `src/chapters.js`), and "Start this series again", which asks once. The other series stay as they are.
 - **How many ways a story can end** is under its name in the list, and how many of them someone has found.
 
 ## What is stored, and where
@@ -25,8 +26,7 @@ None of these are in the sync list (`KEYS` in `src/sync.js`), so they never leav
 
 ## Next
 
-1. **239** reset one chapter or one series, not only the endings of the stories in this window.
-2. **237** start from a later step, with a line that says what happened before.
-3. **240** a way from an ending to the place in town where it happened.
-4. **243 / 244** checks that the help, audio and display choices stay the same after a story is closed, repeated and opened again.
-5. "My stories" for chapters, town events and Main Street. Their places are kept, but they are opened from their own screens.
+1. **237** start from a later step, with a line that says what happened before.
+2. **240** a way from an ending to the place in town where it happened.
+3. **243 / 244** checks that the help, audio and display choices stay the same after a story is closed, repeated and opened again.
+4. "My stories" for chapters, town events and Main Street. Their places are kept, but they are opened from their own screens.

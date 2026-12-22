@@ -66,9 +66,42 @@ function openChapters(arcId, chapterIndex) {
         ol.append(li);
       });
       box.append(ol);
+      if (done.length) box.append(memoryOf(arc, progress));
       page.append(box);
     }
     page.querySelector('[data-arc="' + open.id + '"]')?.focus();
+  }
+  /** What the series remembers, in words, and a way to start it over. */
+  function memoryOf(arc, progress) {
+    const box = el("section", undefined, "chapter-memory"),
+      h = el("h4", "What this series remembers"),
+      lines = storyChapters.remembered(progress, arc.id),
+      again = button("Start this series again", () => {
+        const sure = el("div", undefined, "day-actions"),
+          no = button("Keep it", () => {
+            sure.replaceWith(again);
+            again.focus();
+          });
+        sure.append(
+          button("Yes, start again", () => {
+            chapterProgress.save(storyChapters.restart(chapterProgress.load(), arc.id));
+            announce(arc.title + " starts from chapter 1 again.");
+            list(arc.id);
+          }),
+          no
+        );
+        again.replaceWith(sure);
+        no.focus();
+      });
+    h.id = "remembers-" + arc.id;
+    box.setAttribute("aria-labelledby", h.id);
+    if (lines.length) {
+      const ul = el("ul");
+      for (const line of lines) ul.append(el("li", line));
+      box.append(h, ul);
+    } else box.append(h, el("p", "Nothing yet. Some choices come back in a later chapter."));
+    box.append(again);
+    return box;
   }
   function play(arc, index) {
     // Cards the person made in the health tools count as remembered, so people in the story have read them.

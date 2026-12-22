@@ -493,6 +493,10 @@ dialog.pw-workspace button.vs-primary:not(:disabled):hover{background:#095149}
 .chapter-arc>summary h3{flex:1 1 10rem;margin:0}
 .chapter-count{color:#3c4d63;font-weight:700}
 .high-contrast-play .chapter-arc{border-color:#000}
+.chapter-memory{margin:14px 0 0;padding:12px 14px;border-radius:14px;background:#fff4d6;border:1px solid #e4c878}
+.chapter-memory h4{margin:0 0 6px}
+.chapter-memory ul{margin:0 0 10px;padding-left:1.3rem}
+.high-contrast-play .chapter-memory{background:#fff;color:#000;border-color:#000}
 @media (max-width:360px){.phone-apps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* Work: a week, pay, applying online, following a day, a market stall */

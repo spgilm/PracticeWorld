@@ -35,3 +35,12 @@ test("a hospital card changes every hospital chapter, and each one has a way to 
 test("each series has its own sticker, and each chapter can go in the album",()=>{
   for(const a of C.arcs){ assert.ok(stickers.catalog.some(s=>s.rule.group===a.id&&s.rule.count===a.chapters.length),a.id); for(const ch of a.chapters) assert.ok(album.settings.includes(ch.setting),ch.setting); }
 });
+test("everything a choice leaves behind has words, and one series can start again without the others",()=>{
+  for(const a of C.arcs){
+    const flags=new Set(a.chapters.flatMap(ch=>Object.values(ch.nodes).flatMap(n=>(n.choices||[]).flatMap(c=>[c,...(c.or||[])].flatMap(x=>Object.entries(x.sets||{}).filter(([,on])=>on).map(([k])=>k))))));
+    assert.deepEqual(Object.keys(C.memories[a.id]).sort(),[...flags].sort(),a.id); for(const line of Object.values(C.memories[a.id])) assert.match(line,/^[A-Z].{8,70}\.$/);
+  }
+  let p=C.finish({}, "first-job","fj-1",{checklist:true,metAlex:false}); p=C.finish(p,"apartment","ap-1",{knowsRent:true});
+  assert.deepEqual(C.remembered(p,"first-job"),["You work with a list of the steps."]); assert.deepEqual(C.remembered(p,"new-friend"),[]);
+  const after=C.restart(p,"first-job"); assert.equal(after["first-job"],undefined); assert.equal(C.isOpen(after,"first-job",1),false); assert.deepEqual(after.apartment,p.apartment);
+});

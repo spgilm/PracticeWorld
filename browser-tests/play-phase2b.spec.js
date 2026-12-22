@@ -14,6 +14,13 @@ test("a choice in chapter 1 changes a line in chapter 2",async({page})=>{
   await d.getByRole("button",{name:"Next chapter: Learning the stockroom"}).click();
   await expect(d.locator(".chapter-recall")).toContainText("asked Pat for a checklist");
   await expect(page.locator(".sticker-card")).toContainText("Chapter one");
+  // The series says what it remembers, and can start again.
+  await d.getByRole("button",{name:"Back to chapters"}).click();
+  const memory=d.getByRole("region",{name:"What this series remembers"});
+  await expect(memory).toContainText("You work with a list of the steps.");
+  await memory.getByRole("button",{name:"Start this series again"}).click(); await expect(memory.getByRole("button",{name:"Keep it"})).toBeFocused();
+  await memory.getByRole("button",{name:"Yes, start again"}).click(); await expect(memory).toHaveCount(0);
+  await expect(d.getByText("2. Learning the stockroom · Opens after chapter 1")).toBeVisible();
 });
 
 test("a forced date shows the right town event banner, and going adds a photo",async({page})=>{
