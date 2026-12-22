@@ -3049,3 +3049,6 @@ body:not(.high-contrast-play) #screen .furniture-zone:nth-child(3n+1){border-lef
 body:not(.high-contrast-play) #screen .furniture-zone[data-zone^=back]{background:linear-gradient(#efe6d5 0 calc(100% - 13px),#74999a 0);padding-bottom:16px}
 body:not(.high-contrast-play) #screen .furniture-zone[data-zone^=front]{background:repeating-linear-gradient(#d8c2a4 0 26px,#c9b08f 26px 28px)}
 #screen .furniture-zone small{order:-1;margin-bottom:auto;color:#2f3d36;font-size:.82rem}
+body:not(.simple-play,.high-contrast-play,.text-first) #screen .is-apartment{display:grid;grid-template-columns:minmax(0,1fr)}
+body:not(.simple-play,.high-contrast-play,.text-first) #screen .is-apartment>:is(.hobby-scene,.character-illustration){grid-area:1/1}
+body:not(.simple-play,.high-contrast-play,.text-first) #screen .is-apartment>.character-illustration{z-index:1;align-self:end;justify-self:start;width:11.4%;height:auto;margin:0 0 1.6% 32%}
