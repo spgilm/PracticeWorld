@@ -22,7 +22,7 @@ test("a forced date shows the right town event banner, and going adds a photo",a
   const expected=await page.evaluate(()=>townEvents.eventFor(new Date()).title);
   const banner=page.getByRole("region",{name:"This week in town"});
   await expect(banner).toContainText(expected);
-  await banner.getByRole("button").click();
+  await banner.getByRole("button",{name:/^Go to/}).click();
   await expect(page.locator("dialog.town-event")).toBeVisible();
   await page.keyboard.press("Escape");
   await page.evaluate(()=>openPhotoAlbum());

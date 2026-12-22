@@ -9,7 +9,7 @@ function openRecipes(id){
   const about=(()=>{ try { return myToolsKit.restoreTools(localStorage.getItem("practiceworld.mytools.v1")).about; } catch { return {}; } })();
   const allergies=recipeBook.allergiesFrom(Object.values(about).join(" "));
   function list(){
-    page.replaceChildren(el("p","Ten picture recipes. Safety steps are marked with a shield.","vs-note"));
+    page.replaceChildren(el("p","Twenty picture recipes. Safety steps are marked with a shield.","vs-note"));
     for(const [level,label] of Object.entries(recipeBook.levels)){
       const box=el("section"); box.append(el("h3",label));
       const grid=el("div",undefined,"lesson-choices");
@@ -31,7 +31,7 @@ function openRecipes(id){
       button("Add to My day",()=>{ dayWorkspace.addCustom(r.title,"🍽️",r.steps.map(s=>({label:s.text.slice(0,40),emoji:s.pic}))); announce(r.title+" is on your day."); }),
       button("Print recipe cards",()=>{ const sheet=el("div",undefined,"recipe-print"); sheet.append(el("h2",r.title),el("p","You need: "+r.ingredients.map(i=>i[1]+" "+i[0]).join(", ")));
         r.steps.forEach((s,i)=>{ const c=el("div",undefined,"recipe-card"); c.append(el("span",s.pic),el("strong",(i+1)+". "+(s.safety?"Safety: ":"")+s.text)); sheet.append(c); }); printSheet(r.title,[sheet]); }),
-      button("All recipes",list));
+      button("Cook it on screen",()=>openCookAlong(r.id)),button("All recipes",list));
     page.replaceChildren(head);
     if(warn.length) page.append(el("p","Allergy reminder: this recipe has "+warn.join(" and ")+". Check About me and your real plan.","place-note"));
     page.append(el("p","You need: "+r.ingredients.map(i=>i[1]+" "+i[0]).join(", "),"vs-note"),card,nav,tools);

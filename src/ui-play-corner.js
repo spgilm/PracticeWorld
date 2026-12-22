@@ -4,12 +4,13 @@ const playCorner=(()=>{
   const tiles=[];
   /** Small groups with a name are easier to choose from than one long list. A tile that no group names lands in Games. */
   const groups=[
-    {page:"play",title:"Games",ids:["memory","find","route","sort","lemonade","small-business","stickers"]},
-    {page:"play",title:"Make things",ids:["music-maker","make-story"]},
+    {page:"play",title:"Games",ids:["surprise","memory","find","route","sort","jigsaw","words","together","stickers"]},
+    {page:"play",title:"Make things",ids:["paint","comic","music-maker","make-story"]},
+    {page:"play",title:"Garden, pets and a stand",ids:["my-garden","pet-school","lemonade","small-business"]},
     {page:"play",title:"Stories and town",ids:["street-walk","my-apartment","town-map","chapters","event","main-street","album","celebrate"]},
     {page:"skills",title:"Talking with people",ids:["conversations","tone","advocacy","talk-board","ai-partner"]},
     {page:"skills",title:"Phones and online",ids:["practice-phone","phone","video","texting","social"]},
-    {page:"skills",title:"At home",ids:["recipes","chores","grocery-trip","meds","time","money2","washer"]},
+    {page:"skills",title:"At home",ids:["recipes","cook-along","chores","grocery-trip","meds","time","money2","washer"]},
     {page:"skills",title:"Health and feeling well",ids:["body-map","health-cards","calm-plan","movement","wind-down","place-sounds","food-labels"]},
     {page:"skills",title:"My rights and choices",ids:["decide","voting","letters","home-choice"]},
     {page:"skills",title:"Finding a job",ids:["careers","job-shadow","resume","job-site","application"]},

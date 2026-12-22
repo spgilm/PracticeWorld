@@ -7,7 +7,7 @@ const storyMaker=(()=>{
   "use strict";
   const KEY="practiceworld.my-stories.v1", MAX=20, PARTS=8, CHOICES=3;
   const places=Object.freeze([["home","Home"],["kitchen","Kitchen"],["street","Street"],["bus","Bus stop"],["park","Park"],["cafe","Café"],["restaurant","Restaurant"],["store","Store"],["checkout","Checkout"],["warehouse","Stockroom"],["office","Office"],["classroom","Classroom"],["library","Library"],["bank","Bank"],["clinic","Clinic"],["urgentcare","Urgent care"],["pharmacy","Pharmacy"],["salon","Hair salon"],["gym","Gym"],["theater","Movie theater"],["laundromat","Laundromat"],["garden","Garden"],["centerhall","Community center"],["leasing","Apartment office"]]);
-  const people=Object.freeze(["Alex","Andre","Casey","Dana","Drew","Jamie","Jordan","Lee","Lena","Mei","Morgan","Nia","Omar","Pat","Priya","Ray","Riley","Robin","Rosa","Sam","Sofia","Taylor","Walt"]);
+  const people=Object.freeze(["Alex","Amina","Andre","Bea","Casey","Dana","Drew","Harjit","Ines","Jamie","Jordan","Kofi","Lee","Lena","Mei","Morgan","Nia","Omar","Pat","Priya","Ray","Riley","Robin","Rosa","Sam","Sofia","Taylor","Tomas","Walt"]);
   const line=(value,max)=>typeof value==="string"?value.replace(/[\u0000-\u001f\u007f<>]/g," ").replace(/\s+/g," ").trim().slice(0,max):"";
   const END="end";
   const blankChoice=()=>({label:"",result:"",next:END});

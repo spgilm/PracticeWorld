@@ -13,13 +13,13 @@ const {stories}=require("../src/job-community.js");
 const E=require("../src/engine.js");
 
 test("recipes: every step has a picture and every stove recipe has a safety step",()=>{
-  assert.equal(recipes.recipes.length,10);
+  assert.equal(recipes.recipes.length,20);
   for(const r of recipes.recipes){
     assert.ok(recipes.levels[r.level],r.id);
     for(const s of r.steps){ assert.ok(s.pic&&s.text,r.id); assert.ok(s.text.length<=60,r.id+": "+s.text); }
     if(r.level!=="no-cook") assert.ok(r.steps.some(s=>s.safety),r.id);
   }
-  assert.ok(recipes.recipes.filter(r=>r.level==="stove").every(r=>r.steps.some(s=>/stove off/i.test(s.text))));
+  assert.ok(recipes.recipes.filter(r=>r.level==="stove").every(r=>{ const on=r.steps.findLastIndex(s=>/heat|boil|warm|melt|cook|until/i.test(s.text)&&!/off/i.test(s.text)), off=r.steps.findIndex(s=>/stove off/i.test(s.text)); return off>on; }));
   assert.deepEqual(recipes.allergiesFrom("I'm allergic to dairy and eggs"),["milk","egg"]);
   assert.deepEqual(recipes.allergyWarnings(recipes.find("eggs"),["egg"]),["egg"]);
 });

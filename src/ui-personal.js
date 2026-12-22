@@ -41,7 +41,7 @@ function renderPersonal(){
  let pet=petCare.load();
  if(!personal.pet&&pet.kind)personal=personalWorld.transition(personal,{type:"pet",id:pet.kind});
  if(personal.pet!==pet.kind){pet=petCare.choose(pet,personal.pet);petCare.save(pet);}
- scene.append(hobbyStage.petRoom(personal.pet,personal.petAction));scene.append(el("div",personal.pet?({cat:"🐈",dog:"🐕",rabbit:"🐇"}[personal.pet])+" "+personal.pet:"Choose a fictional companion, or just visit.","pet-display"));
+ scene.append(hobbyStage.petRoom(personal.pet,personal.petAction));scene.append(el("div",personal.pet?({cat:"🐈",dog:"🐕",rabbit:"🐇",bird:"🐦","guinea pig":"🐹",turtle:"🐢"}[personal.pet])+" "+personal.pet:"Choose a fictional companion, or just visit.","pet-display"));
  if(personal.petAction)scene.append(el("p",({play:"Your companion played with you.",brush:"You gently brushed your companion.",rest:"Your companion is resting."})[personal.petAction]));
  for(const id of personalWorld.pets)add("Choose "+id,()=>act("pet",id),personal.pet===id);
  if(personal.pet){
@@ -52,7 +52,7 @@ function renderPersonal(){
   info.append(el("p","Stage: "+grown+" · Cared for on "+pet.careDays.length+" day"+(pet.careDays.length===1?"":"s")+"."),el("p",known.length?"Tricks: "+known.map(t=>t[1]).join(", ")+".":"Play together to teach a first trick.","vs-note"));
   const bring=el("label","Bring my pet on outings to the park and town"),box=el("input");box.type="checkbox";box.id="pet-bring";box.checked=pet.bring;
   box.onchange=()=>{petCare.save({...petCare.load(),bring:box.checked});announce(box.checked?"Your pet will come along on outings.":"Your pet will stay home.");};
-  bring.prepend(box);info.append(bring,button("A visit to the vet",openVetVisit));
+  bring.prepend(box);info.append(bring,button("Pet school",()=>openPetSchool()),button("A visit to the vet",openVetVisit));
   scene.append(info);
  }
  }else if(personalRoom==="festival"){

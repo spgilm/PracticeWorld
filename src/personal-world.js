@@ -53,6 +53,6 @@ function transition(s,a){
 // Simplified directional pin paths, not a real bowling physics model.
 const pinPaths={left:[1,3,6,0,4,7,2,5,8,9],center:[0,1,2,4,7,3,5,6,8,9],right:[2,5,9,0,4,8,1,3,7,6]};
 const souvenirs=[["postcard","Town postcard",2],["model","Miniature town model",4],["vase","Decorative vase",3]];
-const palette=["cream","teal","blue","plum","gold","green"],pets=["cat","dog","rabbit"],memoryPlaces=["apartment","garden","bowling","studio","pets","festival"],events=["Music in the square","Art exhibition","Garden gathering"];
+const palette=["cream","teal","blue","plum","gold","green"],pets=["cat","dog","rabbit","bird","guinea pig","turtle"],memoryPlaces=["apartment","garden","bowling","studio","pets","festival"],events=["Music in the square","Art exhibition","Garden gathering"];
 const api={souvenirs,pinPaths,palette,pets,memoryPlaces,events,decor,outfits,themes,crops,missions,start,purchase,transition};if(typeof module!=="undefined")module.exports=api;else globalThis.personalWorld=api;
 })();

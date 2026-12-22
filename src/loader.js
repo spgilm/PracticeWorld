@@ -10,12 +10,23 @@ const practiceLoader=(()=>{
   qr:["src/qrcode-vendor.js"],
   // Big features. The first load holds only their doors (src/doors.js); the rest arrives when a door opens (item 194).
   search:["src/search-index.js","src/search-list.js","src/ui-search.js"],
-  storyMaker:["src/link-code.js","src/story-maker.js","src/ui-story-maker.js"],
+  linkCode:["src/link-code.js"],
+  storyMaker:["src/story-maker.js","src/ui-story-maker.js"],
   phone:["src/practice-phone.js","src/scam-check.js","src/sign-in-practice.js","src/fix-it.js","src/online-shop.js","src/pay-list.js","src/bank-app.js","src/ai-smarts.js","src/sharing-circles.js","src/ui-phone-apps.js","src/ui-practice-phone.js"],
   jobTasks:["src/job-tasks.js","src/ui-job-tasks.js"],
   musicMaker:["src/music-maker.js","src/ui-music-maker.js"],
   health:["src/body-map.js","src/health-cards.js","src/food-labels.js","src/calm-plan.js","src/ui-health.js"],
   picks:["src/ui-pick-row.js"],
+  paint:["src/paint.js"],
+  paintStudio:["src/ui-paint.js"],
+  jigsaw:["src/jigsaw.js","src/ui-jigsaw.js"],
+  words:["src/word-games.js","src/ui-word-games.js"],
+  together:["src/together.js","src/ui-together.js"],
+  cookAlong:["src/cook-along.js","src/ui-cook-along.js"],
+  garden:["src/garden.js","src/ui-garden.js"],
+  comic:["src/comic.js","src/ui-comic.js"],
+  surprise:["src/daily-surprise.js","src/ui-surprise.js"],
+  petSchool:["src/pet-school.js","src/ui-pet-school.js"],
   placeSounds:["src/place-sounds.js","src/ui-place-sounds.js"],
   apartment:["src/apartment.js","src/ui-apartment.js"],
   townArt:["src/town-art.js"],
@@ -31,7 +42,7 @@ const practiceLoader=(()=>{
   conversations:["src/convo.js"],
   lessons:["src/lessons.js","src/role-practice.js","src/student-situations.js","src/practice-tools.js","src/ui-practice-scene.js","src/ui-lessons.js"],
   games:["src/game-memory.js","src/game-find.js","src/game-route.js","src/game-sort.js","src/ui-sort-board.js","src/lemonade.js","src/ui-games.js"],
-  chapters:["src/chapters-more.js","src/chapters.js","src/ui-chapters.js"],
+  chapters:["src/town-event-stories.js","src/chapters-more.js","src/chapters.js","src/ui-chapters.js"],
   mainStreet:["src/ui-main-street.js"],
   talk:["src/phone-sims.js","src/ai-partner.js","src/advocacy-cards.js","src/tone.js","src/ui-talk.js"],
   tools:["src/my-tools.js","src/ui-my-tools.js"],
@@ -58,7 +69,7 @@ const practiceLoader=(()=>{
  };
  /** Groups whose code uses another group's data. Those load first. */
  const needs={
-  stories:["resume","player","townArt"], chapters:["player","townArt"], storyMaker:["player"], phone:["games","talk"], jobTasks:["games","townArt"], movement:["musicMaker"], apartment:["picks"], placeSounds:["picks","townArt"], street:["placeSounds","games","picks","stories","mainStreet"], health:["picks"], rights:["picks","games","townArt"], celebrations:["picks"], lessons:["conversations"], talk:["conversations"], mainStreet:["placeSounds","stories","chapters"],
+  stories:["resume","player","townArt"], chapters:["player","townArt"], storyMaker:["player","linkCode"], phone:["games","talk"], jobTasks:["games","townArt"], movement:["musicMaker"], apartment:["picks","paint"], paintStudio:["picks","paint"], jigsaw:["picks"], words:["picks"], together:["picks"], cookAlong:["living"], comic:["picks","linkCode"], placeSounds:["picks","townArt"], street:["placeSounds","games","picks","stories","mainStreet"], health:["picks"], rights:["picks","games","townArt"], celebrations:["picks"], lessons:["conversations"], talk:["conversations"], mainStreet:["placeSounds","stories","chapters"],
   living:["talk","tools","games"], supporter:["stories","chapters"], work:["picks","stories","resume","supporter"], workMore:["work","practice"], business:["picks"],
   travel:["stories"], demo:["tools","interview","practice"]
  };

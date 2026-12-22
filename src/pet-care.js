@@ -5,7 +5,7 @@
  */
 const petCare=(()=>{
   const KEY="practiceworld.pet.v1";
-  const kinds=["cat","dog","rabbit"];
+  const kinds=["cat","dog","rabbit","bird","guinea pig","turtle"];
   const tricks=Object.freeze([["sit","Sit",2],["wave","Wave a paw",4],["spin","Spin around",6],["fetch","Fetch a toy",8],["high-five","High five",10]]);
   const pad=n=>String(n).padStart(2,"0");
   const dayKey=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
@@ -46,9 +46,18 @@ const petCare=(()=>{
     short:{text:"The checkup goes well. Next time you'll mention anything new you notice.",end:true},
     call:{text:"You arrive a little late. The checkup goes fine.",end:true},
     skip:{text:"You book a new appointment for next week, and try the blanket trick.",end:true}}});
+  const E=(x,y,rx,ry,c,t="")=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${c}"${t}/>`, P=(d,c)=>`<path d="${d}" fill="${c}"/>`, L=(d,c,w)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`;
+  const eye=(x,y,shut,r=3.6)=>shut?L(`M${x-4} ${y}Q${x} ${y+4} ${x+4} ${y}`,"#213951",2.2):E(x,y,r,r*1.15,"#213951")+E(x+1.2,y-1.5,1.3,1.3,"#ffffff");
+  /** Pets with a shape of their own. Each sits on the same floor line as the others. */
+  const small={
+    bird:shut=>L("M-22 36H22","#8a5a3c",5)+P("M8 10Q26 34 20 52L4 26Z","#1f7a5c")+E(0,0,20,27,"#3fa66b")+E(-2,8,13,17,"#c9e88f")+E(0,-32,17,16,"#f2d64b")+P("M-14 -6Q-28 12 -14 24Q-4 12 -14 -6Z","#2b8a57")+P("M-4 -31L-13 -25L-3 -22Z","#e8743b")+eye(-7,-36,shut,2.8)+eye(6,-36,shut,2.8)+E(12,-27,4,3,"#e08ab0")+L("M-6 27V35M6 27V35","#c98a4b",3.4),
+    "guinea pig":shut=>E(6,14,36,23,"#f4efe6")+P("M6 -9Q42 -8 42 14Q42 34 20 36Q6 20 6 -9Z","#c98a4b")+E(-22,2,22,20,"#8a5a3c")+P("M-26 -18Q-20 -10 -21 20Q-34 20 -40 8Q-40 -10 -26 -18Z","#f4efe6")+E(-8,-13,8,7,"#c98a4b")+E(-8,-12,5,4,"#f0a8a0")+eye(-15,-2,shut)+eye(-32,-1,shut,3)+E(-36,7,4,3,"#e79a93")+L("M-36 11Q-33 14 -29 12","#213951",1.6)+E(-14,35,7,4,"#e8b3a4")+E(24,36,7,4,"#e8b3a4"),
+    turtle:shut=>E(30,30,10,7,"#6fa35a")+E(-18,31,10,8,"#6fa35a")+P("M36 22L50 28L36 30Z","#6fa35a")+P("M-34 24Q-32 -20 4 -22Q40 -20 42 24Q4 34 -34 24Z","#8a5a3c")+P("M-26 18Q-22 -12 4 -14Q30 -12 34 18Q4 25 -26 18Z","#a8713b")+L("M4 -14V20M-14 -4L22 -4M-12 14L-6 -8M20 14L14 -8","#6d4232",3)+E(-42,4,15,13,"#7fb56a")+P("M-36 12Q-28 20 -30 26L-40 22Z","#7fb56a")+eye(-46,1,shut,3)+L("M-52 9Q-47 13 -41 11","#213951",1.7)
+  };
   /** Small SVG art for a pet, sized by stage. Shapes only; no user text. */
   function art(kind,stageName="grown",asleep=false) {
     const scale={young:.7,grown:.9,older:1}[stageName]||.9;
+    if(small[kind]) return '<g class="scene-pet" data-pet="'+kind+'" data-stage="'+stageName+'" transform="scale('+scale+')">'+E(0,38,38,6,"#10233822")+small[kind](asleep)+"</g>";
     const [fur,light,deep]={cat:["#d08a4c","#f2cfa2","#a8652f"],dog:["#8a5a3c","#d9b48c","#5a3a28"],rabbit:["#d9d2c7","#ffffff","#b3a899"]}[kind]||["#8a5a3c","#d9b48c","#5a3a28"];
     const ink="#213951", shape=(d,c)=>'<path d="'+d+'" fill="'+c+'"/>', dot=(x,y,rx,ry,c)=>'<ellipse cx="'+x+'" cy="'+y+'" rx="'+rx+'" ry="'+ry+'" fill="'+c+'"/>', stroke=(d,c,w)=>'<path d="'+d+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round"/>';
     const tail={cat:stroke("M26 26Q54 24 48 -2Q44 -16 52 -24",fur,9)+stroke("M49 -16Q48 -20 52 -24",deep,9),dog:stroke("M24 20Q46 14 48 -8",fur,10),rabbit:dot(27,20,11,10,light)}[kind]||"";

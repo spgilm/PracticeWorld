@@ -42,7 +42,7 @@ const hobbyStage=(()=>{
   /** The pet room with the chosen pet, or with three pets to meet. */
   function petRoom(kind,action){
     const size=petCare.stage(petCare.load().careDays.length);
-    const animals=kind?[{art:petCare.art(kind,size,action==="rest"),...hobbyArt.petSpot(action),size:1.6}]:petCare.kinds.map(k=>({art:petCare.art(k,"older"),...hobbyArt.visitors[k]}));
+    const animals=kind?[{art:petCare.art(kind,size,action==="rest"),...hobbyArt.petSpot(action),size:1.6}]:Object.keys(hobbyArt.visitors).map(k=>({art:petCare.art(k,"older"),...hobbyArt.visitors[k]}));
     return stage("pets",[{name:"Player",doing:action==="brush"?"petbrush":kind?undefined:"wave"}],{animals,action:kind?action:null});
   }
   /** What a town event looks like. */

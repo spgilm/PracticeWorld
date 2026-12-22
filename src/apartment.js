@@ -8,7 +8,7 @@ const apartment=(()=>{
   /** x and y are percent across and down the picture. */
   const spot=(id,name,x,y,open)=>Object.freeze({id,name,x,y,open});
   const rooms=Object.freeze({
-    living:{name:"Living room",changes:[change("wall",wall[0],wall.slice(1)),change("sofa","Sofa",strong),change("art","Wall art",["hills","fish","shapes","none"]),change("rug","Rug",[...strong,"none"]),change("extra","In the corner",["plant","lamp","guitar","none"])],
+    living:{name:"Living room",changes:[change("wall",wall[0],wall.slice(1)),change("sofa","Sofa",strong),change("art","Wall art",["hills","fish","shapes","mine","none"]),change("rug","Rug",[...strong,"none"]),change("extra","In the corner",["plant","lamp","guitar","none"])],
       spots:[spot("phone","Practice phone",30,66,"openPracticePhone"),spot("album","Photo album",52,29,"openPhotoAlbum"),spot("books","Stories to play",87,29,"openChapters"),spot("door","Go outside",8,48,"openStreet")]},
     kitchen:{name:"Kitchen",changes:[change("wall",wall[0],wall.slice(1)),change("cabinets","Cabinets",strong),change("counter","On the counter",["fruit","coffee","flowers","none"]),change("towel","Towel",strong)],
       spots:[spot("stove","Recipes",39,56,"openRecipes"),spot("fridge","Food labels",88,45,"openFoodLabels"),spot("sink","Chore chart",62,55,"openChores"),spot("list","Grocery trip",13,34,"openGroceryTrip")]},
@@ -17,7 +17,7 @@ const apartment=(()=>{
     bathroom:{name:"Bathroom",changes:[change("wall",wall[0],wall.slice(1)),change("curtain","Shower curtain",strong),change("mat","Mat",strong),change("shelf","On the shelf",["duck","candle","plant","none"])],
       spots:[spot("mirror","Brush my teeth",46,34,"brush-teeth"),spot("pills","Pill organizer",67,20,"openMedRoutine"),spot("shower","Take a shower",17,50,"shower"),spot("basket","Laundry",88,72,"openSortGame")]}
   });
-  const names=Object.freeze({hills:"Hills",fish:"A fish",shapes:"Shapes",none:"Nothing",plant:"A plant",lamp:"A lamp",guitar:"A guitar",fruit:"Fruit bowl",coffee:"Coffee maker",flowers:"Flowers",string:"String lights",moon:"A moon light",cat:"A cat",bear:"A teddy bear",book:"A book",duck:"A rubber duck",candle:"A candle"});
+  const names=Object.freeze({hills:"Hills",fish:"A fish",shapes:"Shapes",mine:"My own painting",none:"Nothing",plant:"A plant",lamp:"A lamp",guitar:"A guitar",fruit:"Fruit bowl",coffee:"Coffee maker",flowers:"Flowers",string:"String lights",moon:"A moon light",cat:"A cat",bear:"A teddy bear",book:"A book",duck:"A rubber duck",candle:"A candle"});
   const nameOf=id=>colors[id]?.[0]||names[id]||id;
   const clean=raw=>Object.fromEntries(Object.entries(rooms).map(([id,room])=>[id,Object.fromEntries(room.changes.map(c=>[c.id,c.options.includes(raw?.[id]?.[c.id])?raw[id][c.id]:c.options[0]]))]));
   const load=storage=>{ try { return clean(JSON.parse(storage.getItem(KEY)||"null")); } catch { return clean(null); } };
@@ -36,10 +36,10 @@ const apartment=(()=>{
   const windowPane=(x,y,w,h,view)=>r(x-8,y-8,w+16,h+16,"#ffffff",4)+(view||r(x,y,w,h,"#a9d8ec"))+l(`M${x+w/2} ${y}V${y+h}M${x} ${y+h/2}H${x+w}`,"#ffffff",5)+r(x-14,y+h+8,w+28,9,"#ffffff",3);
   const plant=(x,y,k=1)=>at(x,y,p("M30 60Q-10 40 4 8Q36 22 32 56Q18 6 42 0Q56 24 36 58Q46 20 72 26Q70 54 34 64","#2f7a5c")+p("M10 60H60L52 112H18Z","#cd734b"),k);
   const extras={plant:plant(604,176,1.25),lamp:l("M640 326V150","#5a4a3a",7)+p("M600 152H680L664 96H616Z","#f6e3a6")+o(640,330,30,7,"#5a4a3a"),guitar:at(618,150,l("M30 -40V60","#6d4232",11)+p("M30 50Q-4 50 4 86Q12 100 2 118Q-6 160 30 162Q66 160 58 118Q48 100 56 86Q64 50 30 50Z","#d9793c")+o(30,112,12,12,"#4a2d20")),none:""};
-  const arts={hills:r(0,0,120,84,"#cfe6ee")+o(92,22,10,10,"#ffd98a")+p("M0 62L34 26L62 54L86 36L120 66V84H0Z","#5d8f86"),fish:r(0,0,120,84,"#1f5f7a")+o(58,42,28,17,"#f2a65a")+p("M34 42L14 26V58Z","#f2a65a")+o(72,37,3,3,"#17303a")+o(96,20,4,4,"#bfe6f0")+o(102,34,3,3,"#bfe6f0"),shapes:r(0,0,120,84,"#f7e3c4")+o(44,42,24,24,"#c9503f")+r(58,24,42,42,"#305f91",0,' opacity=".86"')+p("M20 74L58 14L74 74Z","#edc461",' opacity=".86"')};
+  const arts={mine:r(0,0,120,84,"#ffffff")+p("M44 30L60 46L76 30L82 36L66 52L82 68L76 74L60 58L44 74L38 68L54 52L38 36Z","#dfe6ee"),hills:r(0,0,120,84,"#cfe6ee")+o(92,22,10,10,"#ffd98a")+p("M0 62L34 26L62 54L86 36L120 66V84H0Z","#5d8f86"),fish:r(0,0,120,84,"#1f5f7a")+o(58,42,28,17,"#f2a65a")+p("M34 42L14 26V58Z","#f2a65a")+o(72,37,3,3,"#17303a")+o(96,20,4,4,"#bfe6f0")+o(102,34,3,3,"#bfe6f0"),shapes:r(0,0,120,84,"#f7e3c4")+o(44,42,24,24,"#c9503f")+r(58,24,42,42,"#305f91",0,' opacity=".86"')+p("M20 74L58 14L74 74Z","#edc461",' opacity=".86"')};
   const draw={
-    living:h=>shell(hex(h.wall),"#c9a27c")+at(0,0,r(26,96,86,184,"#6d4232",4)+r(36,108,66,72,"#8a5a3c",3)+r(36,190,66,80,"#8a5a3c",3)+o(100,196,5,5,"#e6bd55"))+
-      (h.art==="none"?"":r(312,62,136,100,dark,3)+at(320,70,arts[h.art]))+
+    living:(h,sky,painting)=>shell(hex(h.wall),"#c9a27c")+at(0,0,r(26,96,86,184,"#6d4232",4)+r(36,108,66,72,"#8a5a3c",3)+r(36,190,66,80,"#8a5a3c",3)+o(100,196,5,5,"#e6bd55"))+
+      (h.art==="none"?"":r(312,62,136,100,dark,3)+(h.art==="mine"&&painting?`<svg x="320" y="70" width="120" height="84" viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice">${painting}</svg>`:at(320,70,arts[h.art])))+
       (h.rug==="none"?"":o(330,356,230,32,hex(h.rug))+o(330,356,196,24,shade(hex(h.rug),.35))+o(330,356,160,17,hex(h.rug)))+
       r(196,196,330,92,hex(h.sofa),26)+r(180,226,60,86,shade(hex(h.sofa),-.14),20)+r(482,226,60,86,shade(hex(h.sofa),-.14),20)+r(232,244,260,58,shade(hex(h.sofa),.14),14)+l("M362 246V300",shade(hex(h.sofa),-.12),3)+r(210,308,14,20,dark)+r(498,308,14,20,dark)+at(262,212,p("M0 6L44 0L50 44L6 50Z","#f0c86a"))+
       // Phone on a small table, and a bookshelf.
