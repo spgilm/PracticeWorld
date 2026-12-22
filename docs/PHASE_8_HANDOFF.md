@@ -47,11 +47,7 @@ This checkpoint covers the transfer from Claude through the Phase 8 Codex passes
 2. **State rules (189).** Low value: most of what's left is an honest "we could not confirm one statewide medication certificate". Ten states have an open question: AR, GA, IA, MI, NC, NV, OR, TX, UT and VT. Use official pages only, and keep the note when a page doesn't settle it. Texas is worth a second look, because its reporting line may change after November 2026. Georgia's policy site refuses automated reading, so leave that one.
 3. **Keep the first load small.** The café and market screens now load when they are opened (group `snacks`), which brought it from 758,000 to 743,000 of 760,000 bytes (`tests/loader.test.js`). Give anything new its own group in `src/loader.js` and a door in `src/doors.js`. `ui-leisure.js`, `ui-adventure.js` and the sticker book are the next candidates.
 
-**Waiting for Sean, so don't do these for him**
-
-- Approve the wording of the one-page project sheet (110). It isn't in the repository.
-- Create the `v2.0.0` release from the changelog (200).
-- Turn on "Allow anonymous sign-ins" for PracticeWorld in Supabase. "Try as a guest" stays hidden until then.
+**Nothing is waiting for Sean.** On December 22 he dropped the one-page project sheet (110) and the `v2.0.0` release (200), so don't make or suggest either. He also turned on anonymous sign-ins: `/auth/v1/settings` reads `anonymous_users: true`, and "Try as a guest" shows on the live Account screen. Database rules were read again afterward: each person, guests included, reaches only their own rows, and guests can't add photos. No real guest account has been made to test it.
 
 **Easy to get wrong**
 
@@ -142,7 +138,7 @@ Built: 194, 199, 181 · 101–106 · 111–114, 119 · 120 and 125. Each phase f
 ## Update · December 21, 2026 afternoon (Claude)
 
 - **Hosting fixed.** Sean changed the Render build command to `node scripts/build.js` (publish directory `dist`). The live comparison for c86c324 matched every manifest entry, including about.html, case-study.html, sw.js and the screenshots. The deployment notes below about the old command are now history.
-- **Supabase project.** "PracticeWorld" (`ktxrgsszizdzkijzmxuy`, us-east-1) in the free B.R.I.D.G.E. organization. The two AccessFlow projects are paused and untouched. Email links are on. **Anonymous sign-ins read as off** in `/auth/v1/settings` on December 21 at 3:05 PM ET, even though Sean had just changed the dashboard, so the change may not have saved. Google is not configured. The Account screen reads those public settings and shows only the ways that are on. The Site URL should be https://practiceworld.onrender.com; it can't be read from here, and no live sign-in has been tested yet.
+- **Supabase project.** "PracticeWorld" (`ktxrgsszizdzkijzmxuy`, us-east-1) in the free B.R.I.D.G.E. organization. The two AccessFlow projects are paused and untouched. Email links are on. **Anonymous sign-ins are on** (read from `/auth/v1/settings` on December 22). Google is not configured. The Account screen reads those public settings and shows only the ways that are on. The Site URL should be https://practiceworld.onrender.com; it can't be read from here, and no live sign-in has been tested yet.
 - **Migrations applied** (copies in `supabase/migrations/`): 001 profiles and 002 sync_blobs (applied by the Codex pass), 003 `pw_delete_my_account` and `pw_ping`, 004 `daily_counts` with `pw_bump` and `pw_totals`. Row-level isolation and the counting rules were checked against the live database in rolled-back transactions (`supabase/tests/rls.sql`). The security linter warns that signed-in users can run `pw_delete_my_account` (SECURITY DEFINER); that is intended and documented in 003.
 - **Item 81 landed:** `src/account.js`, `src/ui-account.js`, keep-alive workflow `.github/workflows/supabase-keepalive.yml` (every 3 days, calls `pw_ping`).
 - **Item 82 landed** except photo and video sync: `src/sync.js`. The local saves are the offline queue (dirty hashes in `pw-sync-meta`), instead of a separate IndexedDB queue.
@@ -166,7 +162,7 @@ Built: 194, 199, 181 · 101–106 · 111–114, 119 · 120 and 125. Each phase f
 - **Live check:** run "Deployed site smoke check" after a deploy. It opens the live site in a real browser and tries the CDN files, the recorded voice, offline use and the tour video.
 - **`[skip ci]` commits are not reliable for deploys.** One on December 21 afternoon went live without waiting for checks. Four later that night did not deploy at all. After a workflow saves pictures, a video or voices, push a normal commit so the checks run and the site updates.
 - **Do not cancel checks on a main commit.** Render waits for every check, and a cancelled one could hold back the deploy.
-- **Left from the roadmap:** photo and video sync (82), which needs a Storage plan inside the free 1 GB. Guest sign-in needs "Allow anonymous sign-ins" in Supabase.
+- **Left from the roadmap:** photo and video sync (82), which needs a Storage plan inside the free 1 GB.
 
 ## Update · December 21, 2026 night (Claude): pictures first, and natural voices
 
