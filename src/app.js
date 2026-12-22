@@ -150,7 +150,7 @@ const deletePractice=button("Delete saved practice",()=>{try{K.forget(localStora
   if(typeof playerChip==="function"){ const chip=playerChip(); if(chip) p.append(chip); }
   if(typeof suggestionCard==="function"){ const card=suggestionCard(); if(card) p.append(card); }
   if(typeof townEventBanner==="function") p.append(townEventBanner());
-  if(typeof playCorner!=="undefined") p.append(playCorner.section());
+  if(typeof playCorner!=="undefined") p.append(playCorner.section("play"),playCorner.section("skills"));
   p.append(deletePractice);
   organizeHome(p, {quick,games,edit,exploreChoices,dayButton,staffEntry,studentLessons,staffLessons,foldAll});
   announce("");
@@ -303,7 +303,7 @@ function organizeHome(panel, {quick,games,edit,exploreChoices,dayButton,staffEnt
   const groups = new Map([...(guide?[[guide,"home"]]:[]),[now,"home"],[lead,"home"],[lifeTools,"skills"],[staffRow,"staff"],[quick,"places"],[street,"places"],[games,"play"],[deck,"home"],
     [foldAll,"all"]]);
   const categories = {"staff-training":"staff","dsp-academy":"staff",adventures:"play",
-    "hands-on":"play",workplace:"skills","life-skills":"skills",conversations:"places","communication-lab":"skills","play-corner":"play","town-event":"home","player-chip":"home","try-today":"home"};
+    "hands-on":"play",workplace:"skills","life-skills":"skills",conversations:"places","communication-lab":"skills","play-corner":"play","skill-corner":"skills","town-event":"home","player-chip":"home","try-today":"home"};
   const title=panel.querySelector("#screen-title");
   for (const node of panel.children) {
     if(node===title || groups.has(node)) continue;

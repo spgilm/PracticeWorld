@@ -259,10 +259,12 @@ test("main pages show places as pictures, drawn only as they come near the scree
   await page.setViewportSize({width:1280,height:800});
   await page.goto(url);
   const pictures=page.locator("#screen .picture-tile .picture-scene");
-  await expect(page.locator(".picture-row-lead .picture-scene").first()).toBeAttached();
+  await expect(page.locator(".town-event-banner .picture-scene")).toBeAttached();
   const early=await pictures.count(), all=await page.locator("#screen .picture-tile .picture-figure").count();
   expect(all).toBeGreaterThan(40);
   expect(early).toBeLessThan(12);
+  await page.locator(".picture-row-lead").scrollIntoViewIfNeeded();
+  await expect(page.locator(".picture-row-lead .picture-scene")).toHaveCount(2);
   await press(page,"Places");
   await expect(page.locator(".world-quick-grid .picture-scene")).toHaveCount(4);
   await expect(page.locator(".street-place .picture-scene").first()).toBeAttached();

@@ -41,6 +41,6 @@ test("every picture tile uses a scene and people that exist",()=>{
   assert.ok(rows.length>40);
   for(const [setting,...people] of rows){
     assert.ok(art.kinds.includes(setting)||setting==="home"||inside.includes('case "'+setting+'"'),setting);
-    for(const name of people) assert.match(cast,new RegExp("^\\s+"+name+": ?\\[","m"),name);
+    for(const name of people.filter(p=>!p.startsWith("pet:"))) assert.match(cast,new RegExp("^\\s+"+name+": ?\\[","m"),name);
   }
 });

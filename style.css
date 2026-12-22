@@ -2924,7 +2924,7 @@ body:is(.large,.letters-wider,.big-buttons) .sticker-card-tools{grid-template-co
 #screen .picture-row-lead .launch-label{font-size:1.12em}
 #screen .picture-row-small .picture-tile{font-size:.98em;border-radius:15px}
 #screen .picture-row-small .launch-label{min-height:54px;padding:8px}
-#screen :is(.street-places,.play-corner,.life-tools)>h3{margin:.4rem 0 .8rem;font-size:1.2em}
+#screen :is(.street-places>h3,.play-corner h3,.life-tools>h3){margin:.4rem 0 .8rem;font-size:1.2em}
 /* Event, Gus and the daily idea are quieter than the pictures. */
 #screen .town-event-banner{display:flex;flex-direction:column;flex-wrap:nowrap;align-items:stretch;justify-content:flex-start;gap:0;margin:0 0 18px;padding:0;overflow:hidden;border:1px solid #cddae6;border-radius:18px;background:#fff;box-shadow:var(--lift)}
 #screen .town-event-banner>div{padding:12px 16px 4px}
@@ -2932,7 +2932,10 @@ body:is(.large,.letters-wider,.big-buttons) .sticker-card-tools{grid-template-co
 #screen .town-event-banner .event-blurb{margin:.2rem 0 .4rem;font-size:.95em}
 #screen .town-event-banner .town-event-go{margin:4px 16px 14px}
 #screen .guide-card{margin:0 0 18px}
-#screen .vs-now{margin-bottom:18px}
+#screen .vs-now{display:flex;flex-direction:column;align-items:stretch;margin-bottom:18px}
+#screen .vs-now>.vs-badge{align-self:flex-start}
+/* When the card is taller than its content, the activity itself takes the extra room. */
+#screen .vs-now-main{flex:1}
 #screen .try-today{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:.5rem 1rem;margin:0 0 20px;padding:12px 16px;border:1px solid #ead9a4;border-radius:18px;background:#fff6db}
 #screen .try-today-go{margin:0;min-height:52px;font-size:1.08em}
 #screen .try-today-tools{flex-wrap:nowrap}

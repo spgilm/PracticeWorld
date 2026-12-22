@@ -1,25 +1,38 @@
-/** ui-play-corner.js — "Games and extras" on the Play page. Features register a tile; app.js asks
- * for the section while building Home. */
+/** ui-play-corner.js — Game and tool tiles on the Play and Skills pages. Features register a tile; app.js asks
+ * for each page's section while building Home. */
 const playCorner=(()=>{
   const tiles=[];
+  /** Small groups with a name are easier to choose from than one long list. A tile that no group names lands in Games. */
+  const groups=[
+    {page:"play",title:"Games",ids:["memory","find","route","sort","lemonade","stickers"]},
+    {page:"play",title:"Stories and town",ids:["chapters","event","main-street","album"]},
+    {page:"skills",title:"Talking with people",ids:["conversations","phone","video","texting","social","tone","advocacy","talk-board","ai-partner"]},
+    {page:"skills",title:"At home",ids:["recipes","chores","grocery-trip","meds","time","money2","washer"]},
+    {page:"skills",title:"Work",ids:["careers","resume","application","workday","benefits"]}
+  ];
   function register(tile){ const i=tiles.findIndex(t=>t.id===tile.id); if(i>=0) tiles[i]=tile; else tiles.push(tile); }
-  function section() {
-    const box=el("section",undefined,"play-corner");
-    box.dataset.catalog="play-corner";
-    box.setAttribute("aria-labelledby","play-corner-title");
-    const h=el("h3","Games and extras"); h.id="play-corner-title";
-    const grid=el("div",undefined,"picture-row picture-row-small play-corner-grid");
+  const groupOf=id=>groups.find(g=>g.ids.includes(id))||groups[0];
+  /** One page's groups. @param {string} page "play" or "skills". */
+  function section(page="play") {
+    const box=el("div",undefined,"play-corner");
+    box.dataset.catalog=page==="play"?"play-corner":"skill-corner";
+    // What someone likes comes first, inside each group.
     const ordered=globalThis.interestTags?interestTags.rank(tiles,interestTags.load()):tiles;
-    for(const t of ordered) {
-      const b=worldTile(t.label,t.open,t.icon,t.tone);
-      b.classList.add("play-corner-tile");
-      b.dataset.tile=t.id;
-      b.dataset.secondaryScan="true";
-      if(pictureTiles.has(t.id)) pictureTiles.dress(b,t.id);
-      grid.append(b);
+    for(const group of groups.filter(g=>g.page===page)) {
+      const part=el("section"), h=el("h3",group.title), grid=el("div",undefined,"picture-row picture-row-small play-corner-grid");
+      h.id="group-"+group.title.toLowerCase().replaceAll(" ","-"); part.setAttribute("aria-labelledby",h.id);
+      for(const t of ordered.filter(t=>groupOf(t.id)===group)) {
+        const b=worldTile(t.label,t.open,t.icon,t.tone);
+        b.classList.add("play-corner-tile");
+        b.dataset.tile=t.id;
+        b.dataset.secondaryScan="true";
+        if(pictureTiles.has(t.id)) pictureTiles.dress(b,t.id);
+        grid.append(b);
+      }
+      if(!grid.children.length) continue;
+      part.append(h,grid); box.append(part);
     }
-    box.append(h,grid);
     return box;
   }
-  return {register,section,tiles};
+  return {register,section,tiles,groups};
 })();

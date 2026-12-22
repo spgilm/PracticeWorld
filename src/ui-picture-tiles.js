@@ -8,7 +8,7 @@ const pictureTiles=(()=>{
   /** What each activity looks like: a scene from places-art.js and who is there. */
   const scenes=Object.freeze({
     cafe:["cafe","Riley"],friend:["park","Morgan"],bowling:["bowling","Player","Sam"],apartment:["home","Player"],
-    snack:["kitchen","Player"],garden:["garden","Ray"],shop:["store","Player"],pet:["kennel","Nia"],
+    snack:["kitchen","Player"],garden:["garden","Ray"],shop:["store","Player"],pet:["park","Nia","pet:dog","pet:cat"],
     play:["gameroom","Player","Nia"],town:["street","Priya"],day:["home","Player","Dana"],practice:["cafe","Player","Sofia"],skills:["warehouse","Robin","Player"],
     chapters:["office","Robin"],event:["street","Gus"],album:["library","Mei"],memory:["gameroom","Lena"],find:["home","Omar"],route:["bus","Andre"],sort:["laundromat","Casey"],
     lemonade:["park","Kwame"],"main-street":["street","Rosa"],stickers:["classroom","Jamie"],"ai-partner":["cafe","Lee"],
@@ -38,9 +38,15 @@ const pictureTiles=(()=>{
     box.setAttribute("aria-hidden","true"); box.dataset.setting=setting;
     if(icon) box.append(icon);
     whenNear(box,()=>{
-      const scene=sceneWithPeople(setting,"picture-scene",people,{phase,season:practiceSky.now().season});
+      const crowd=people.filter(p=>!p.startsWith("pet:")), pets=people.filter(p=>p.startsWith("pet:"));
+      const scene=sceneWithPeople(setting,"picture-scene",crowd,{phase,season:practiceSky.now().season});
       // Closer in, so faces read at tile size. The floor stays in view, and nobody's head is cut off.
-      scene.setAttribute("viewBox",wide?"20 40 680 320":people.length>1?"110 60 500 300":"62 60 500 300");
+      scene.setAttribute("viewBox",wide?"20 40 680 320":crowd.length>1?"110 60 500 300":"62 60 500 300");
+      pets.forEach((pet,i)=>{
+        const holder=document.createElementNS("http://www.w3.org/2000/svg","g");
+        holder.setAttribute("transform","translate("+(388+i*78)+" 322)");
+        holder.innerHTML=petCare.art(pet.slice(4),"older"); scene.append(holder);
+      });
       box.append(scene);
     });
     return box;

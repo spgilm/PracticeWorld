@@ -196,7 +196,7 @@ function openTimeSkills(){
 
 function openMoney2(){
   const M=money2;
-  const dialog=dayWorkspace.open("Money practice 2.0");
+  const dialog=dayWorkspace.open("Everyday money");
   dialog.classList.add("lessons","money2");
   const body=el("div"); dialog.append(el("p","Pretend money only. Keep your real PIN private: never tell anyone, and cover the keypad.","place-note"),body);
   dialog.insertBefore(pageChoices("Money practice",[["atm","ATM"],["bill","Pay a bill"],["jar","Savings jar"]],"atm",k=>({atm,bill,jar})[k]()),body);
@@ -238,4 +238,4 @@ function openMoney2(){
 }
 
 for(const [id,label,icon,tone,open] of [["recipes","Recipes","cafe","sun",()=>openRecipes()],["chores","Chore chart","calendar","mint",()=>openChores()],["grocery-trip","Grocery trip","shop","sky",()=>openGroceryTrip()],
-  ["meds","Pill organizer practice","heart","rose",()=>openMedRoutine()],["time","Time skills","time","lilac",()=>openTimeSkills()],["money2","Money practice 2.0","bag","sun",()=>openMoney2()],["washer","Washer settings","box","mint",()=>openSortGame("washer")]]) playCorner.register({id,label,icon,tone,open});
+  ["meds","Pill organizer practice","heart","rose",()=>openMedRoutine()],["time","Time skills","time","lilac",()=>openTimeSkills()],["money2","Everyday money","bag","sun",()=>openMoney2()],["washer","Washer settings","box","mint",()=>openSortGame("washer")]]) playCorner.register({id,label,icon,tone,open});

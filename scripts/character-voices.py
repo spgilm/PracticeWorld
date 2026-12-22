@@ -36,7 +36,12 @@ def pitch(sound, rate):
     return float(np.median(found)) if found else 0.0
 
 # Six people who should be easy to tell apart. Filled in from the audition's numbers.
-CAST = {}
+# (voice, speaker, pace). Pitch rises from Alex to Morgan, as in the first recordings, and all six are slow and clear.
+CROWD = "en_US-libritts_r-medium"
+CAST = {
+    "Alex": ("en_US-norman-medium", None, 1.12), "Jordan": ("en_US-bryce-medium", None, .96), "Riley": ("en_US-kristin-medium", None, 1.0),
+    "Casey": (CROWD, 777, 1.16), "Sam": (CROWD, 170, 1.16), "Morgan": (CROWD, 656, 1.16),
+}
 
 if sys.argv[1] == "audition":
     lines = ["Hello again. Where should we put the warm towels?", "Of course. You can return whenever you choose, and no answer is required.", "Check the prices and your remaining practice money before you pay."]
