@@ -24,7 +24,7 @@
 - Staff can search and learn in English, Spanish, Portuguese or Haitian Creole. Translations need native-speaker review. GitHub Actions checks the numbers and citations against the English text. Player activities stay in English.
 - Practice **work and community skills**: 151 short stories in groups such as getting a job, on the job, job tracks (food service, retail, custodial, office and landscaping), rights at work, getting along at work, money and errands, health, getting around, emergencies, friends and dating, and around town. Tools for work and life add an **Interview studio**, **Money practice**, **Travel training** with a bus map, **My meeting** and **How do they feel?**
 - Use it your way: calm, dark and high-contrast themes, a reading-friendly font and wider spacing, bigger buttons, switch scanning and dwell, a recorded story voice or your own device's voice with word highlighting, a supporter setup lock, printing, backup to a file and offline install.
-- Follow **My day**, the visual schedule carried over from AccessFlow: a big Now card with Next, picture steps one at a time, First / Then, and your own activities. It saves in this browser only.
+- Follow **My day**, the visual schedule carried over from AccessFlow: a big Now card with Next, picture steps one at a time, First, then, and your own activities. It saves in this browser only.
 - Use **My tools**: yes/no, what hurts, how I feel, I'm stuck, change my plan, a break timer, a choice wheel, check in, About me and goals. Messages show in big letters and can be read aloud.
 - Start playing: choose a simple activity, talk with Morgan, visit a café or go bowling.
 - Make a snack by stacking illustrated ingredients; plant, water and harvest a garden.

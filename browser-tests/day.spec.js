@@ -63,7 +63,7 @@ test("views, Later and Undo keep the day reversible and survive a reload the sam
   await expect(page.locator(".vs-card").last()).toHaveAttribute("data-activity","get-dressed");
   await press(card(page,"breakfast"),"Done");
   await expect(control(card(page,"breakfast"),"Undo")).toBeFocused();
-  await press(page,"First / Then");
+  await press(page,"First, then");
   await expect(page.locator(".vs-card")).toHaveCount(2);
   await expect(page.locator(".vs-card").first()).toHaveAttribute("data-activity","brush-teeth");
   await press(page,"One at a time");

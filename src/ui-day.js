@@ -115,7 +115,7 @@ const dayWorkspace = (() => {
     const note=day.warning || storageNote;
     if(note) p.append(el("p",note,"vs-warning"));
     const list=el("div",undefined,"vs-list");
-    const views=pageChoices("Schedule view",[["full","Schedule"],["pair","First / Then"],["focus","One at a time"]],day.view,key=>{
+    const views=pageChoices("Schedule view",[["full","Schedule"],["pair","First, then"],["focus","One at a time"]],day.view,key=>{
       if(day.view!==key) { day.view=key; persist(); }
       drawList(list);
     });

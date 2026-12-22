@@ -59,7 +59,7 @@ remain future work. The static build now contains 71 assets.
 
 AccessFlow's core feature now lives in PracticeWorld as **My day** (`src/day.js`, `src/ui-day.js`):
 the home page opens with a Now card, Next preview and Help / Talk / Calm; My day is a full page with
-Schedule, First / Then and One at a time views; every activity has picture steps shown one at a time,
+Schedule, First, then and One at a time views; every activity has picture steps shown one at a time,
 and finishing the steps offers (never forces) Done. AccessFlow's ten task-analysis templates were
 reworded for adults and extended to a 45-activity library in seven groups, plus person-made activities.
 The day, view, done marks (same calendar day only) and person-made activities are saved in this

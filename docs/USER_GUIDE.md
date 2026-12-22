@@ -47,7 +47,7 @@ Most gameplay, wallet, collections and communications are in memory and reset wi
 
 ## My day and staff practice
 
-From home, open **My day** for four illustrated activities. **First / Then**
+From home, open **My day** for four illustrated activities. **First, then**
 shows the first unfinished activity and its immediate neighbor. **Daily focus** shows the first two unfinished activities
 as Now and Next. Your view stays selected when you return in this tab.
 Choose **Show full schedule** to see everything. Reset returns to the full view.

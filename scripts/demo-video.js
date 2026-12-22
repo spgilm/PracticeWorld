@@ -31,7 +31,7 @@ iframe{display:block;border:0;width:${WIDTH}px;height:${HEIGHT - BAND}px;backgro
   // A summer morning, so the town is bright whenever this is filmed.
   await page.clock.setFixedTime(new Date(2026, 5, 15, 10, 30));
   await page.goto(base);
-  await page.evaluate(() => { localStorage.setItem("practiceworld.role.v1", "player"); demoMode.start(localStorage); });
+  await page.evaluate(async () => { localStorage.setItem("practiceworld.role.v1", "player"); await practiceLoader.loadGroup("demo"); demoMode.start(localStorage); });
   await page.goto(base + "tour-shell.html");
   const app = () => page.frames().find(f => f !== page.mainFrame());
   await app().locator("#home").waitFor();
@@ -57,7 +57,7 @@ iframe{display:block;border:0;width:${WIDTH}px;height:${HEIGHT - BAND}px;backgro
 
   const act = {
     home: async () => { await wait(1500); await scroll(260); await scroll(0, 700); },
-    day: async () => { await run(() => dayWorkspace.openMyDay()); await wait(1700); await press(app().getByRole("button", { name: /^First \/ Then/ }).first(), 1500); },
+    day: async () => { await run(() => dayWorkspace.openMyDay()); await wait(1700); await press(app().getByRole("button", { name: /^First, then/ }).first(), 1500); },
     steps: async () => { await run(() => { scrollTo(0, 0); dayWorkspace.openSteps("stock-shelves"); }); await wait(1300); const next = app().getByRole("button", { name: /^(Next|Done, next|Next step)/ }).first(); if (await next.count()) await press(next); },
     story: async () => { await run(() => openSkillsPractice("skill-first-day")); await wait(1500); const pick = app().locator("dialog[open] .lesson-answer, dialog[open] .choices button, dialog[open] .story-choice").first(); if (await pick.count()) await press(pick, 1800); },
     town: async () => { await close(); await run(() => openMainStreet()); await wait(1800); await scroll(260); },

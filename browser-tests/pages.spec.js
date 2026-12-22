@@ -24,7 +24,7 @@ test("a support person can reorder the day without marking it done",async({page}
   await press(page,"Move up Breakfast");
   await expect(control(page,"Move down Breakfast")).toBeFocused();
   await press(page,"Change my day");
-  await press(page,"First / Then");
+  await press(page,"First, then");
   const first=page.locator(".vs-card").first();
   await expect(first).toHaveAttribute("data-activity","breakfast");
   await expect(first.getByRole("heading")).toHaveText("First Breakfast");
@@ -189,7 +189,7 @@ for(const [width,height,large] of [[320,640,true],[390,844,false],[844,390,false
   await press(page,"Change my day");
   await page.locator(".vs-group summary").first().click();
   await inspect("Change my day");
-  await press(page,"First / Then");
+  await press(page,"First, then");
   await page.locator(".vs-card .vs-primary").first().click();
   await press(page,"See all steps");
   await inspect("Steps");

@@ -19,10 +19,11 @@ async function main() {
   try {
     for (const path of paths) {
       await page.goto(url); await page.bringToFront(); await page.waitForTimeout(1500);
-      await page.evaluate(path.open); await page.waitForTimeout(1500);
+      // Cleared before opening, so the title that is read when a screen opens counts too.
       await speech.clearSpokenPhraseLog();
+      await page.evaluate(path.open); await page.waitForTimeout(1500);
       for (let i = 0; i < path.press; i++) { await speech.next(); }
-      const said = (await speech.spokenPhraseLog()).filter(Boolean), all = said.join(" ").toLowerCase(), missing = path.words.filter(w => !all.includes(w));
+      const said = (await speech.spokenPhraseLog()).filter(Boolean), all = said.join(" ").toLowerCase().replace(/practice world/g, "practiceworld"), missing = path.words.filter(w => !all.includes(w));
       if (missing.length) missed++;
       report.push("## " + path.name, "", missing.length ? "**Not heard:** " + missing.join(", ") : "Every key word was heard.", "", ...said.map(s => "- " + s), "");
       console.log((missing.length ? "MISSED " : "ok     ") + path.name + (missing.length ? ": " + missing.join(", ") : ""));

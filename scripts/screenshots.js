@@ -37,7 +37,7 @@ const shots = [
   const page = await context.newPage();
   await page.clock.setFixedTime(new Date(2026, 5, 15, 10, 30));
   await page.goto(base);
-  await page.evaluate(() => { localStorage.setItem("practiceworld.role.v1", "player"); demoMode.start(localStorage); });
+  await page.evaluate(async () => { localStorage.setItem("practiceworld.role.v1", "player"); await practiceLoader.loadGroup("demo"); demoMode.start(localStorage); });
   for (const [name, open] of shots) {
     await page.goto(base);
     await page.addStyleTag({ content: ".demo-banner{display:none!important}" });
