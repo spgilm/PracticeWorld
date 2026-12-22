@@ -65,13 +65,20 @@ function showStaffAcademy(courseId,assignment) {
     return intro;
   }
   function courseButton(c,done){
-      const entry=button(staffT(c.title)+(done.has(c.id)?" · "+staffT("Complete"):""),()=>open(c,"learn"),"lesson-entry");
+      const entry=button(staffT(c.title)+(done.has(c.id)?" · "+staffT("Complete"):""),()=>open(c,"learn"),"academy-tile"+(done.has(c.id)?" is-done":""));
       entry.dataset.course=c.id;
-      entry.prepend(sceneWithPeople(c.setting,"practice-thumbnail",c.cast));
+      entry.prepend(pictureTiles.figure([c.setting,...c.cast]));
       return entry;
   }
+  /** A tool: its name, and one line about what it's for. */
+  function toolButton(name,about,run,cls){
+    const b=button("",run,"academy-tool"+(cls?" "+cls:"")), note=el("span",about);
+    note.id="tool-about-"+(++toolCount); b.setAttribute("aria-label",name); b.setAttribute("aria-describedby",note.id);
+    b.append(el("strong",name),note);
+    return b;
+  }
 
-  let courseQuery="", shown=false;
+  let courseQuery="", shown=false, tab="courses", toolCount=0;
   function list(previous) {
     stopSpeech();
     const done=academyCompleted();
@@ -121,23 +128,35 @@ function showStaffAcademy(courseId,assignment) {
     select.onchange=()=>{ stateKey=select.value; try { localStorage.setItem(STATE_KEY,stateKey); } catch {} stateReady().catch(()=>{}); };
     rules.append(select);
     const findBox=el("div",undefined,"academy-state-find"); findBox.append(find);
+    // Language and state are chosen once, then fold into one line.
+    const setup=el("details",undefined,"academy-setup"), chosen=el("summary"), now=el("strong");
+    const sayNow=()=>{ now.textContent=staffT(stateRules.list.find(s=>s.code===stateKey)?.name||stateKey)+" · "+practiceLanguage.LANGS.find(([code])=>code===practiceLanguage.current())[1]; };
+    chosen.append(now,el("span",staffT("Change")));
+    sayNow(); select.addEventListener("change",sayNow);
+    let chose=false; try { chose=localStorage.getItem(STATE_KEY)!==null; } catch {}
+    setup.open=!shown&&!chose;
+    setup.append(chosen,language,rules,findBox,
+      el("p",staffT("Rules for {n} of {total} states. Always follow your agency's policies.",{n:stateRules.list.length,total:stateRules.TOTAL}),"vs-note academy-state-count"));
     const tools=el("div",undefined,"academy-tools");
-    const supervisor=button(staffT("Create a practice link"),()=>renderAssignmentBuilder(page,stateKey,()=>{
+    const supervisor=toolButton(staffT("Create a practice link"),staffT("Send someone courses to do"),()=>renderAssignmentBuilder(page,stateKey,()=>{
       list();
       page.querySelector(".assignment-launch").focus();
     }),"assignment-launch");
-    tools.append(button(staffT("Note coach"),()=>renderNoteCoach(page,()=>list())),
-      button(staffT("Practice shift"),()=>renderShiftSim(page,()=>list())),
-      button(staffT("My practice record"),()=>renderPracticeRecord(page,()=>list(),stateKey)),
-      button(staffT("Staff glossary"),()=>renderGlossary(page,()=>list(),(c,restore)=>open(c,"learn",restore))),
-      supervisor,button(staffT("Team dashboard"),()=>renderTeamDashboard(page,()=>list())));
+    tools.append(toolButton(staffT("Ethics code"),staffT("Nine parts, with a situation for each"),()=>renderEthics(page,()=>list(),(c,restore)=>open(c,"learn",restore,staffT("Back to the ethics code")))),
+      toolButton(staffT("Note coach"),staffT("Write a note and get tips"),()=>renderNoteCoach(page,()=>list())),
+      toolButton(staffT("Practice shift"),staffT("Work through a shift, choice by choice"),()=>renderShiftSim(page,()=>list())),
+      toolButton(staffT("Staff glossary"),staffT("Work words and what they mean"),()=>renderGlossary(page,()=>list(),(c,restore)=>open(c,"learn",restore))),
+      toolButton(staffT("My practice record"),staffT("See and print what you finished"),()=>renderPracticeRecord(page,()=>list(),stateKey)),
+      supervisor,toolButton(staffT("Team dashboard"),staffT("Look at results your team shares"),()=>renderTeamDashboard(page,()=>list())));
     // Optional account (item 81): the screen itself is in English; staff practice never syncs without asking.
-    if(typeof openAccount==="function") tools.append(button(staffT("Account (optional)"),()=>openAccount(),"academy-account"));
+    if(typeof openAccount==="function") tools.append(toolButton(staffT("Account (optional)"),staffT("Save your place on more than one device"),()=>openAccount(),"academy-account"));
     const heading=el("h3",staffT("Courses · {done} of {total} complete",{done:done.size,total:data.courses.length}));
     heading.tabIndex=-1;
     const intro=academyIntro();
-    page.replaceChildren(...intro,language,rules,findBox,tools,
-      el("p",staffT("Rules for {n} of {total} states. Always follow your agency's policies.",{n:stateRules.list.length,total:stateRules.TOTAL}),"vs-note academy-state-count"),heading);
+    const courses=el("section",undefined,"academy-courses");
+    courses.append(heading);
+    const bar=pageChoices(staffT("Courses and tools"),[["courses",staffT("Courses")],["tools",staffT("Tools")]],tab,key=>{ tab=key; courses.hidden=key!=="courses"; tools.hidden=key!=="tools"; });
+    page.replaceChildren(...intro,setup,bar,courses,tools);
     const search=el("input");
     search.type="search";
     search.value=courseQuery;
@@ -145,19 +164,20 @@ function showStaffAcademy(courseId,assignment) {
     label.append(search);
     const count=el("p",undefined,"vs-note");
     count.setAttribute("role","status");
-    page.append(label,count);
+    courses.append(label,count);
     const normalize=value=>value.normalize("NFD").replace(/\p{M}/gu,"").toLowerCase().trim();
-    const entries=data.courses.map(c=>{
-      const entry=courseButton(c,done);
-      return {entry,terms:normalize(staffT(c.title)+" "+staffT(c.summary))};
+    const groups=ethicsCode.groups.map(([name,ids])=>{
+      const box=el("section",undefined,"academy-group"), grid=el("div",undefined,"academy-grid");
+      box.append(el("h4",staffT(name)),grid); courses.append(box);
+      return {box,grid,entries:ids.map(id=>{ const c=data.courses.find(x=>x.id===id); return {entry:courseButton(c,done),terms:normalize(staffT(c.title)+" "+staffT(c.summary)+" "+staffT(name))}; })};
     });
     function filterCourses(){
       courseQuery=search.value;
       const query=normalize(courseQuery);
       let n=0;
-      for(const {entry,terms} of entries){
-        if(terms.includes(query)){ page.append(entry); n++; }
-        else entry.remove();
+      for(const {box,grid,entries} of groups){
+        const fits=entries.filter(e=>e.terms.includes(query));
+        grid.replaceChildren(...fits.map(e=>e.entry)); box.hidden=!fits.length; n+=fits.length;
       }
       count.textContent=query?staffT("Matching courses · {n}",{n}):"";
     }
@@ -166,19 +186,19 @@ function showStaffAcademy(courseId,assignment) {
     // The first time, stay on the dialog title at the top, so the state and language choices are in view.
     const top=!shown && dialog.querySelector("h2");
     shown=true;
-    (previous && page.querySelector('[data-course="'+previous.id+'"]') || top || heading).focus();
+    (previous && page.querySelector('[data-course="'+previous.id+'"]') || top || (tab==="tools"?bar.querySelector('[data-page="tools"]'):heading)).focus();
   }
 
-  function open(c,tab,restore) {
+  function open(c,part,restore,backLabel) {
     stopSpeech();
     const heading=el("h3",staffT(c.title));
     heading.tabIndex=-1;
     const body=el("div");
-    const tabs=pageChoices(staffT("Course parts"),[["learn",staffT("Learn")],["practice",staffT("Practice")],["check",staffT("Check")]],tab,key=>{
+    const tabs=pageChoices(staffT("Course parts"),[["learn",staffT("Learn")],["practice",staffT("Practice")],["check",staffT("Check")]],part,key=>{
       stopSpeech();
       body.replaceChildren(key==="learn"?learn(c):key==="practice"?practice(c,[E.begin(c.scenario)],true):check(c));
     });
-    page.replaceChildren(heading,tabs,body,restore?button(staffT("Back to glossary"),()=>{ stopSpeech(); restore(); }):button(staffT("Back to courses"),()=>list(c)));
+    page.replaceChildren(heading,tabs,body,restore?button(backLabel||staffT("Back to glossary"),()=>{ stopSpeech(); restore(); }):button(staffT("Back to courses"),()=>list(c)));
     heading.focus();
   }
 
@@ -194,6 +214,10 @@ function showStaffAcademy(courseId,assignment) {
         .catch(()=>local.replaceChildren(el("p",staffT("The rules for this state could not load. Check your connection and try again."),"vs-note")));
       box.append(local);
     }
+    // Which parts of the national ethics code this course practices (item 181).
+    const ethics=el("p",undefined,"academy-ethics");
+    ethics.append(el("strong",staffT("This course practices")+": "),document.createTextNode(ethicsCode.practices[c.id].map(id=>staffT(ethicsCode.find(id).name)).join(" · ")));
+    box.append(ethics);
     if(c.refs.length) box.append(el("h4",staffT("Sources")),sourceLinks(c.refs));
     box.append(button(staffT("Read aloud"),()=>practiceLanguage.read([c.summary,...c.points])));
     return box;

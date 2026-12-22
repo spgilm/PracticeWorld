@@ -1,4 +1,5 @@
 const {test,expect}=require("@playwright/test");
+const {tool,setup}=require("./academy-kit.js");
 const AxeBuilder=require("@axe-core/playwright").default;
 const team=require("../src/team-dashboard.js");
 test.use({storageState:{cookies:[],origins:[]},viewport:{width:390,height:844}});
@@ -29,7 +30,7 @@ test("reduced motion has a static scene and no skip control",async({page})=>{
 test("staff glossary searches and restores the result after reading a course",async({page})=>{
   const dialog=await academy(page);
   await expect(dialog.locator(".staff-voice")).not.toBeEmpty();
-  await press(dialog,"Staff glossary");
+  await tool(dialog,"Staff glossary");
   await expect(dialog.locator(".staff-terms section")).toHaveCount(5);
   const search=dialog.getByRole("searchbox",{name:"Search terms"});
   await search.fill("PRN");
@@ -39,15 +40,16 @@ test("staff glossary searches and restores the result after reading a course",as
   await expect(search).toHaveValue("PRN");
   await expect(dialog.getByRole("button",{name:"Medication support",exact:true})).toBeFocused();
   await press(dialog,"Back to courses");
+  await setup(dialog);
   await dialog.locator("#staff-language").selectOption("es");
-  await press(dialog,"Glosario del personal");
+  await tool(dialog,"Glosario del personal");
   await dialog.getByRole("searchbox").fill("PRN");
   await expect(dialog.locator(".staff-terms")).toContainText("Según necesidad");
 });
 test("a local team import displays accessible charts, gaps, history and printable detail",async({page})=>{
   await page.addInitScript(()=>{window.print=()=>{window.__printed=true;};});
   const dialog=await academy(page);
-  await press(dialog,"Team dashboard");
+  await tool(dialog,"Team dashboard");
   await press(dialog,"View sample team");
   await expect(dialog).toContainText("Fictional sample team");
   await dialog.locator('input[type=file]').setInputFiles(team.examples().map((p,i)=>({
@@ -73,7 +75,7 @@ test("a local team import displays accessible charts, gaps, history and printabl
 });
 test("team file excludes the print name, notes and answers",async({page})=>{
   const dialog=await academy(page);
-  await press(dialog,"My practice record");
+  await tool(dialog,"My practice record");
   await dialog.getByLabel("Name to print (not saved)").fill("Private Name");
   await dialog.locator(".team-export summary").click();
   await dialog.getByLabel("Team code").fill("T-01");

@@ -1,4 +1,5 @@
 const {test,expect}=require("@playwright/test");
+const {tool,setup}=require("./academy-kit.js");
 test.use({storageState:{cookies:[],origins:[]}});
 const url="http://127.0.0.1:8000/";
 const press=(root,name)=>root.getByRole("button",{name,exact:true}).click();
@@ -24,7 +25,7 @@ test("state rules switch to New York and the choice is remembered",async({page})
 
 test("note coach marks judgment words and praises an objective note",async({page})=>{
   const dialog=await academy(page);
-  await press(dialog,"Note coach");
+  await tool(dialog,"Note coach");
   await expect(dialog.getByRole("heading",{name:"Note coach"})).toBeFocused();
   const box=dialog.getByLabel("My practice note");
   await box.fill("Sam was lazy and refused to get up.");
@@ -38,7 +39,7 @@ test("note coach marks judgment words and praises an objective note",async({page
 
 test("practice shift runs from handoff to the note and saves a score",async({page})=>{
   const dialog=await academy(page);
-  await press(dialog,"Practice shift");
+  await tool(dialog,"Practice shift");
   await press(dialog,"Evening at home");
   await expect(dialog.locator(".shift-progress")).toContainText("Step 1 of 7");
   const good=[
@@ -74,7 +75,7 @@ test("practice record lists courses and prints as practice, not certification",a
   await press(dialog,"Check my answers");
   await expect(dialog.locator(".academy-result")).toContainText("3 of 3 correct");
   await press(dialog,"Back to courses");
-  await press(dialog,"My practice record");
+  await tool(dialog,"My practice record");
   await expect(dialog.locator(".record-table caption")).toContainText("1 of 29 courses practiced");
   await expect(dialog.locator(".record-table tbody tr")).toHaveCount(29);
   await expect(dialog.locator(".record-table")).toContainText("Seizure first aid");
@@ -93,7 +94,7 @@ test("overnight on a phone preserves the evening record and reviews the final dr
   const key="practiceworld.academy-shift.v1";
   const prior={runs:3,best:5,total:6,last:"2026-12-01"};
   await page.evaluate(({key,prior})=>localStorage.setItem(key,JSON.stringify(prior)),{key,prior});
-  await press(dialog,"Practice shift");
+  await tool(dialog,"Practice shift");
   await expect(dialog.locator("[data-shift]")).toHaveCount(5);
   await press(dialog,"Overnight");
   const answers=["Follow her plan and record what you observe now","Ask what would help and offer quiet company","Follow the evacuation plan, call 911 from outside and stay out"];
@@ -116,7 +117,7 @@ test("overnight on a phone preserves the evening record and reviews the final dr
   expect(await page.evaluate(k=>JSON.parse(localStorage.getItem(k)),key)).toEqual(prior);
   expect(await page.evaluate(()=>JSON.stringify(localStorage))).not.toContain("private-draft-only");
   await press(dialog,"Back to courses");
-  await press(dialog,"My practice record");
+  await tool(dialog,"My practice record");
   const rows=dialog.locator(".record-shifts p");
   await expect(rows.filter({hasText:"Evening at home"})).toContainText("3 runs, best 5 of 6");
   await expect(rows.filter({hasText:"Overnight"})).toContainText("1 run, best 3 of 3");

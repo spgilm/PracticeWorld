@@ -2429,7 +2429,7 @@ html.theme-calm button.primary,html.theme-calm .vs-primary{background:#4f6f73;bo
 }
 
 /* Staff academy tools: Note coach, Practice shift and My practice record */
-.academy-tools{display:flex;flex-wrap:wrap;gap:.5rem;margin:.75rem 0}
+
 .coach-box{display:grid;gap:.6rem;margin:.75rem 0}
 .coach-box textarea{width:100%;min-height:7rem;font:inherit;padding:.6rem;border:2px solid #556685;border-radius:10px;box-sizing:border-box}
 .coach-preview{padding:.6rem .8rem;border-radius:10px;background:#f6f1e4;line-height:1.7}
@@ -3149,3 +3149,28 @@ body.large nav[aria-label="Practice modes"] button{overflow-wrap:normal;word-bre
  body:is(.letters-wider,.big-buttons) .guide-card{grid-template-columns:minmax(0,1fr)}
  body:is(.letters-wider,.big-buttons) #screen .avatar-mirror{display:block}
 }
+
+/* Staff academy, December 22, 2026: one line for state and language, picture tiles by group, and tools on their own page. */
+.academy-setup{margin:0 0 14px;border:2px solid #9bafd0;border-radius:14px;background:#fff}
+.academy-setup>summary{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.25rem .75rem;min-height:48px;padding:10px 14px;border-radius:12px;cursor:pointer;list-style:none}
+.academy-setup>summary::-webkit-details-marker{display:none}
+.academy-setup>summary span{font-weight:700;color:var(--sea);text-decoration:underline;text-underline-offset:3px}
+.academy-setup[open]>summary{border-bottom:2px solid #d5e0ee;border-radius:12px 12px 0 0;margin-bottom:10px}
+.academy-setup>:not(summary){margin-inline:14px}
+.academy-courses>h3{margin-top:14px}
+.academy-group h4{margin:18px 0 8px;font-size:1.05rem}
+.academy-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,9.5rem),1fr));gap:12px}
+.staff-academy .academy-tile{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:0;margin:0;padding:0 0 10px;overflow:hidden;text-align:center;border-radius:15px;background:#fff;line-height:1.3}
+.academy-tile .picture-figure{display:block;width:100%;aspect-ratio:5/3;margin:0 0 8px;overflow:hidden;background:#e6eef6}
+.academy-tile .picture-figure svg{display:block;width:100%;height:100%}
+.academy-tile.is-done{border-color:#1d7a52;background:#effaf3}
+.academy-tools{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,15rem),1fr));gap:12px;margin:14px 0}
+.staff-academy .academy-tool{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.2rem;margin:0;padding:14px 12px;text-align:center;min-height:84px}
+.academy-tool span{font-weight:500;color:#3f546b}
+.academy-tools[hidden],.academy-courses[hidden],.academy-group[hidden]{display:none}
+.academy-ethics{padding:10px 12px;border-radius:12px;background:#f3eefb}
+.ethics-parts{display:grid;gap:10px;margin:12px 0;padding:0;list-style:none}
+.staff-academy .ethics-part{display:flex;flex-direction:column;align-items:center;gap:.2rem;width:100%;margin:0;padding:12px;text-align:center}
+.ethics-part span{font-weight:500;color:#3f546b}
+.ethics-courses{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.staff-academy .lesson-answer[aria-pressed=true]{border-color:#142b50;box-shadow:inset 0 0 0 2px #142b50}

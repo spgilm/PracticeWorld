@@ -102,7 +102,7 @@ test("Try this today opens its suggestion",async({page})=>{
 
 test("a #setup= link asks before replacing anything",async({page})=>{
   await page.goto(url);
-  const code=await page.evaluate(async()=>shareSetup.encode({"practiceworld.reading.v1":"short"}));
+  const code=await page.evaluate(async()=>{ await practiceLoader.loadGroup("setup"); return shareSetup.encode({"practiceworld.reading.v1":"short"}); });
   await page.goto("about:blank");
   await page.goto(url+"#setup="+code);
   const ask=page.getByRole("dialog",{name:"Add this setup?"});

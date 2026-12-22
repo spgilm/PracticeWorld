@@ -31,7 +31,7 @@ test("build a resume, print it and find it after a reload",async({page})=>{
   await d.getByRole("button",{name:"Print my resume"}).click();
   expect(await page.evaluate(()=>window.printed)).toBe("Resume");
   await page.reload();
-  expect(await page.evaluate(()=>resumeKit.load().name)).toBe("Avery");
+  expect(await page.evaluate(async()=>{ await practiceLoader.loadGroup("resume"); return resumeKit.load().name; })).toBe("Avery");
 });
 
 test("fill and submit a pretend job application",async({page})=>{
@@ -70,7 +70,7 @@ test("benefits basics open and read aloud",async({page})=>{
 
 test("job coach mode: build a set, practice it and print the checklist",async({page})=>{
   await page.goto(url);
-  await page.evaluate(()=>{ window.printed=null; window.printSheet=t=>{ window.printed=t; }; showJobCoach(); });
+  await page.evaluate(async()=>{ window.printed=null; window.printSheet=t=>{ window.printed=t; }; await practiceLoader.loadGroup("work"); showJobCoach(); });
   const d=page.locator("dialog.job-coach");
   await d.getByRole("button",{name:"Custodial"}).click();
   await d.locator("fieldset input").nth(0).uncheck();

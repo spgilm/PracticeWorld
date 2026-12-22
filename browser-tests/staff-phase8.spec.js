@@ -1,4 +1,5 @@
 const {test,expect}=require("@playwright/test");
+const {tool,setup}=require("./academy-kit.js");
 test.use({storageState:{cookies:[],origins:[]}});
 const url="http://127.0.0.1:8000/";
 
@@ -84,7 +85,7 @@ test("a supervisor builds a paginated link and prints only the assigned courses"
   await page.evaluate(()=>openStaffAcademy());
   const dialog=page.locator("dialog.staff-academy");
   const press=name=>dialog.getByRole("button",{name,exact:true}).click();
-  await press("Create a practice link");
+  await tool(dialog,"Create a practice link");
   await dialog.getByLabel("Rules for",{exact:true}).selectOption("NY");
   await expect(dialog.getByRole("button",{name:"Review selection"})).toBeDisabled();
   await expect(dialog.getByRole("checkbox")).toHaveCount(6);
@@ -142,7 +143,7 @@ test("practice certificates and self-paced refreshers use only completed courses
   });
   const dialog=page.locator("dialog.staff-academy");
   const press=name=>dialog.getByRole("button",{name,exact:true}).click();
-  await press("My practice record");
+  await tool(dialog,"My practice record");
   await expect(dialog.locator("select option")).toHaveCount(4);
   await dialog.getByLabel("Completed course").selectOption("seizure");
   await dialog.getByLabel("Name to print (not saved)").fill("Example Staff");

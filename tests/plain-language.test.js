@@ -1,13 +1,14 @@
 "use strict";
 /**
  * Plain-language check for everything the player side can say (roadmap item 99).
- * Reads the data of every module in index.html that exports text. Staff text has its own style and is not checked here.
+ * Reads the data of every player module that exports text, from index.html and the groups that load on demand. Staff text has its own style and is not checked here.
  */
 const test=require("node:test");
 const assert=require("node:assert/strict");
 const fs=require("node:fs"), path=require("node:path");
 const root=path.join(__dirname,"..");
-const files=[...fs.readFileSync(path.join(root,"index.html"),"utf8").matchAll(/src="(src\/[^"]+\.js)"/g)].map(m=>m[1])
+const {lazy}=require("../src/loader.js"), staffOnly=["dialogue","staffLanguage","qr","academy","storyVoice","sync"];
+const files=[...[...fs.readFileSync(path.join(root,"index.html"),"utf8").matchAll(/src="(src\/[^"]+\.js)"/g)].map(m=>m[1]),...Object.keys(lazy).filter(g=>!staffOnly.includes(g)).flatMap(g=>lazy[g])]
   // "How it's built" notes are written for visitors who read code.
   .filter(f=>!/dialogue-(clips|extra|bank)|staff|vendor|build-notes/.test(f)&&/module\.exports/.test(fs.readFileSync(path.join(root,f),"utf8")));
 

@@ -1,4 +1,5 @@
 const {test,expect}=require("@playwright/test");
+const {tool,setup}=require("./academy-kit.js");
 test.use({storageState:{cookies:[],origins:[]}});
 const url="http://127.0.0.1:8000/";
 const press=(root,name)=>root.getByRole("button",{name,exact:true}).click();
@@ -41,6 +42,7 @@ test("player screens stay English while the Staff academy switches language",asy
   await expect(dialog.locator(".academy-state-rules h4")).toHaveText("En Massachusetts");
   await expect(dialog.locator(".academy-state-rules")).toContainText("1-800-426-9009");
   await dialog.getByRole("button",{name:"Volver a los cursos",exact:true}).click();
+  await setup(dialog);
   await dialog.locator("#staff-language").selectOption("ht");
   dialog=page.getByRole("dialog",{name:"Akademi anplwaye"});
   await expect(dialog.getByRole("button",{name:"Konseye nòt",exact:true})).toBeVisible();

@@ -24,6 +24,9 @@ function staffStrings(){
     for(const n of Object.values(c.scenario.nodes)){ add(n.text); (n.choices||[]).forEach(ch=>{ add(ch.label); add(ch.feedback); }); }
     for(const [p,o,,w] of c.check){ add(p); o.forEach(add); add(w); }
   }
+  const ethics=require("../src/ethics-code.js");
+  for(const p of ethics.parts){ add(p.name); add(p.about); add(p.text); p.choices.forEach(c=>{ add(c.label); add(c.why); }); }
+  ethics.groups.forEach(([name])=>add(name));
   for(const term of require("../src/glossary.js").terms) add(term.line);
   for(const sim of shift.shifts){
     add(sim.title);
@@ -35,7 +38,7 @@ function staffStrings(){
   }
   for(const r of coach.rules){ add(r.why); add(r.tip); }
   coach.samples.forEach(add);
-  for(const f of ["src/course-scenes.js","src/ui-glossary.js","src/ui-team-dashboard.js","src/ui-staff-academy.js","src/ui-staff-tools.js","src/practice-record.js","src/doc-coach.js"]){
+  for(const f of ["src/course-scenes.js","src/ui-glossary.js","src/ui-team-dashboard.js","src/ui-staff-academy.js","src/ui-ethics.js","src/ui-staff-tools.js","src/practice-record.js","src/doc-coach.js"]){
     const src=read(f);
     for(const m of src.matchAll(/(?:staffT|\bt)\("((?:[^"\\]|\\.)*)"/g)) add(JSON.parse('"'+m[1]+'"'));
     for(const m of src.matchAll(/tips\.push\("((?:[^"\\]|\\.)*)"\)/g)) add(JSON.parse('"'+m[1]+'"'));
