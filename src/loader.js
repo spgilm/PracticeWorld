@@ -100,6 +100,7 @@ const practiceLoader = (() => {
       "src/stories-people.js",
       "src/stories-jobs.js",
       "src/stories-town.js",
+      "src/stories-understood.js",
       "src/job-community.js",
       "src/ui-job-community.js"
     ],

@@ -6,10 +6,11 @@ The short version for visitors is the [What's new](https://practiceworld.onrende
 
 The first of [items 201 to 500](docs/ROADMAP-201-500.md).
 
-- **Stories branch.** Of 424 practice situations, 405 can now go more than one realistic way, on the player side and in staff training. The same choice can go differently on another day. People say no, get busy or change their minds, and a bad turn can be fixed later.
+- **Stories branch.** Of 431 practice situations, 412 can now go more than one realistic way, on the player side and in staff training. The same choice can go differently on another day. People say no, get busy or change their minds, and a bad turn can be fixed later.
 - **A map at the end of a story** shows the way someone went, the endings they found and the ones still open.
 - **Choices carry on** from one chapter to the next, and later scenes can be another day, place or person.
 - **My stories:** saved places, a list, notes to oneself, and two ways of one story side by side.
+- **Being understood:** seven stories about saying it again, showing it, taking your time and ending a talk.
 - **What is saved here** lists everything the browser keeps, in plain words, with a way to delete one kind or all of it.
 - **Chapters say what they remember,** and one series can start again without the others.
 - **[Inside a story](https://practiceworld.onrender.com/branches.html):** a page that shows every branch of twelve situations.

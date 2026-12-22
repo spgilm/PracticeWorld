@@ -55,7 +55,8 @@ const storyList=(()=>{
   "bankbranch":[["skill-bank-open","Opening my own account"],["skill-bank-cash","Putting in cash"],["skill-bank-fee","What is this fee?"],["skill-bank-lost","I lost my bank card"]],
   "thrift":[["skill-thrift-size","Finding my size"],["skill-thrift-damage","Is it broken?"],["skill-thrift-room","The changing room"],["skill-thrift-give","Giving things away"]],
   "station":[["skill-train-ticket","Buying a train ticket"],["skill-train-platform","Which platform?"],["skill-train-late","The train is late"],["skill-train-loud","Too much noise"]],
-  "rides":[["skill-ride-book","Booking a ride"],["skill-ride-wait","Waiting for my ride"],["skill-ride-cancel","I don’t need the ride"],["skill-ride-noshow","My ride didn’t come"]]
+  "rides":[["skill-ride-book","Booking a ride"],["skill-ride-wait","Waiting for my ride"],["skill-ride-cancel","I don’t need the ride"],["skill-ride-noshow","My ride didn’t come"]],
+  "understood":[["skill-um-again","They didn’t hear me"],["skill-um-direct","They ask the wrong person"],["skill-um-fast","Too fast for me"],["skill-um-tone","Was that a joke?"],["skill-um-wait","Give me a minute"],["skill-um-wrong","That’s not what I meant"],["skill-um-stop","I’m done talking now"]]
  };
  const all=Object.entries(groups).flatMap(([group,list])=>list.map(([id,title])=>({id,title,group})));
  // Hard topics: people can open them, but Home never offers them by itself.

@@ -183,6 +183,13 @@ skill-program-closes|grief|You are offered a visit to a different program.|Decid
 skill-ask-kiss|boundary|Later, a person asks for another kind of affection.|Ask and wait for their answer|Suggest spending time together without touching
 skill-change-mind|boundary|The other person looks disappointed when you change your mind.|Repeat what I want now|Ask for space or help leaving if I choose
 skill-hear-no|boundary|The person says they would still like to be friends.|Respect their answer and give them space|Ask what kind of contact they are comfortable with
+skill-um-again|service|At another counter, the worker writes your name wrong on the cup.|Spell it or show it on my phone|Keep the cup and say my name once more
+skill-um-direct|health|At the next visit, a new person at the desk asks Rosa your birthday.|Answer it myself|Show my card that says to talk to me
+skill-um-fast|health|A nurse calls and leaves a fast message with a phone number.|Play it again and write the number down|Ask the clinic to send it in writing
+skill-um-tone|boundary|A coworker sends you a message with only one word and no picture.|Ask what they mean|Wait until I see them in person
+skill-um-wait|social|In a video call, two people talk at the same time and you lose your turn.|Use the raised hand button|Type my idea in the chat
+skill-um-wrong|service|Your phone battery is low, and your talk board won't open.|Point to things and use my hands|Ask for paper and a pen
+skill-um-stop|boundary|Ray waves at you the next evening, and you don't want to talk.|Wave back and keep walking|Say that I'd like some quiet tonight
 skill-dating-app|boundary|The person suggests a last-minute change to a private location.|Keep my public plan or cancel|Talk with someone I trust before deciding
 skill-jealous|boundary|You feel jealous again when your partner makes other plans.|Take time to notice my feeling without controlling them|Ask to talk when we both want to
 skill-break-up|boundary|Your former partner sends another message asking to meet.|Choose whether I want to respond|Ask a trusted person to help me set a boundary

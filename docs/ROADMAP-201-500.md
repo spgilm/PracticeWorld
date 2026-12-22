@@ -17,9 +17,11 @@ Planned December 22, 2026, after Sean requested realistic decision trees and a r
 
 [Wave 1 scenario integrity and ten individualized pilots](roadmap/wave-01-scenario-integrity.md): implementation committed for 201–210 and pilot 216; 211–215 have partial coverage as detailed in that checkpoint. CI / live verification and manual review are separate gates, so the checklist remains unchecked until evidence is recorded. 217–230 remain planned.
 
-[Wave 2, stories that really branch](roadmap/wave-02-lived-consequences.md): the stories themselves now branch, for 405 of the 424 sources. That page says what each item covers and what is left.
+[Wave 2, stories that really branch](roadmap/wave-02-lived-consequences.md): the stories themselves now branch, for 412 of the 431 sources. That page says what each item covers and what is left.
 
-[Wave 3, coming back to a story](roadmap/wave-03-my-stories.md): "My stories", two ways side by side and "My choices so far".
+[Wave 3, coming back to a story](roadmap/wave-03-my-stories.md): "My stories", two ways side by side, "My choices so far", what a chapter series remembers, and "What is saved here".
+
+[Wave 4, being understood](roadmap/wave-04-being-understood.md): seven stories about saying it again, showing it, taking time and ending a talk.
 
 ## Backlog
 

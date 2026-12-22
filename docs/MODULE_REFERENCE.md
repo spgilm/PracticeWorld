@@ -130,6 +130,7 @@ One line from the top of each file. Most of these load only when someone opens t
 - [academy-link.js](../src/academy-link.js) — Account-free practice assignments.
 - [account.js](../src/account.js) — Optional accounts (roadmap item 81).
 - [acting.js](../src/acting.js) — Faces and hands that match the words (roadmap item 125).
+- [stories-understood.js](../src/stories-understood.js) — Seven stories about being understood: say it again, show it, take your time, or stop a talk.
 - [story-map.js](../src/story-map.js) — Lays out the branches of a story as rows of dots and endings (roadmap item 229).
 - [story-places.js](../src/story-places.js) — Saves a place in a story when someone asks for it, and opens it again (roadmap items 231, 232 and 234).
 - [staff-branches.js](../src/staff-branches.js) — Another way the shorter Staff academy scenarios can go. Its lines are translated in [staff-lang-branches.js](../src/staff-lang-branches.js) (roadmap items 221–225).
