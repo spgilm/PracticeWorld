@@ -61,11 +61,12 @@ if(typeof window!=="undefined") globalThis.practiceScanner=(()=>{
   let state=scanKit.start(), items=[], groups=[], timer=null, target=null, ring=null, startedAt=0, frame=0;
   const scope=()=>[...document.querySelectorAll("dialog[open]")].pop()||document.body;
   const TEXT="textarea,input:not([type=checkbox]):not([type=radio]):not([type=button]):not([type=range]):not([type=color]):not([type=file])";
+  const DATES="input[type=date],input[type=time],input[type=datetime-local],input[type=month]";
   // A word board keeps one button in the Tab order and the rest at tabindex -1, so tabindex is not checked here.
   const usable=n=>!n.disabled&&n.getClientRects().length>0&&!n.closest("[hidden],[aria-hidden=true],[inert]")&&getComputedStyle(n).visibility!=="hidden"&&!(n.closest("details:not([open])")&&!n.matches("summary"));
   function gather(){
-    // Text boxes need a keyboard, so the switches pass over them. Someone can still tap one to type.
-    const found=[...scope().querySelectorAll(CONTROLS)].filter(n=>usable(n)&&!n.matches(TEXT));
+    // A text box opens the switch keyboard (ui-switch-keyboard.js). Boxes that can't be typed in, and dates, are passed over.
+    const found=[...scope().querySelectorAll(CONTROLS)].filter(n=>usable(n)&&(!n.matches(TEXT)||(!n.readOnly&&!n.matches(DATES))));
     if(found.length===items.length&&found.every((n,i)=>n===items[i])) return;
     // The list changed (a new screen or dialog): begin again at the top. Rows are measured once, so scrolling can't reorder them.
     items=found; state=scanKit.start();
@@ -83,7 +84,7 @@ if(typeof window!=="undefined") globalThis.practiceScanner=(()=>{
   function step(){ gather(); state=scanKit.next(state,groups); paint(); }
   function activate(node){
     if(node.matches("select")){ node.selectedIndex=(node.selectedIndex+1)%node.options.length; for(const t of ["input","change"]) node.dispatchEvent(new Event(t,{bubbles:true})); }
-    else if(node.matches(TEXT)) node.focus();
+    else if(node.matches(TEXT)){ if(["auto","step"].includes(mode.get())) openSwitchKeyboard(node); else node.focus(); }
     else node.click();
   }
   function press(){

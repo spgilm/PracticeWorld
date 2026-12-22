@@ -61,7 +61,7 @@ One result was a false alarm: axe reported dark theme headings at 1.3 to 1 becau
 
 - No testing with JAWS, NVDA, VoiceOver, TalkBack, a real switch or an eye-gaze device. The scanning and dwell tests use keys and a mouse.
 - With every comfort setting on at once on a 320 pixel phone, a word may still split in a few places.
-- Switch scanning passes over text boxes. Typing needs a keyboard, a supporter or the device's own on-screen keyboard.
+- Switch scanning passes over date and time boxes. Other text boxes open a switch keyboard with likely words first.
 - Dwell uses the pointer, so it needs an eye-gaze or head-mouse device that moves the system pointer.
 - Rows for scanning come from where controls sit on the screen, not from a hand-made order.
 - Spanish, Portuguese and Haitian Creole staff text has not been reviewed by fluent speakers.

@@ -11,6 +11,7 @@ const practiceLoader=(()=>{
   // Big features. The first load holds only their doors (src/doors.js); the rest arrives when a door opens (item 194).
   search:["src/search-index.js","src/search-list.js","src/ui-search.js"],
   linkCode:["src/link-code.js"],
+  switchKeyboard:["src/switch-keyboard.js","src/ui-switch-keyboard.js"],
   storyMaker:["src/story-maker.js","src/ui-story-maker.js"],
   phone:["src/practice-phone.js","src/scam-check.js","src/sign-in-practice.js","src/fix-it.js","src/online-shop.js","src/pay-list.js","src/bank-app.js","src/ai-smarts.js","src/sharing-circles.js","src/ui-phone-apps.js","src/ui-practice-phone.js"],
   jobTasks:["src/job-tasks.js","src/ui-job-tasks.js"],

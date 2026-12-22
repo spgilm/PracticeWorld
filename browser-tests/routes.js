@@ -32,7 +32,7 @@ const list=page=>page.evaluate(([extra,inside])=>[
   // These are classic scripts, so their functions are on window.
   ...extra.filter(name=>typeof window[name]==="function"||name==="openMyDay").map(name=>"fn:"+name),
   ...inside.map(([name,id])=>"in:"+name+":"+id),
-  "town:street","talk","prefs","academy",...["talks","observe","plan","huddle","path-first-week"].map(id=>"academy:"+id)
+  "town:street","talk","prefs","academy",...["talks","observe","plan","huddle","path-first-week"].map(id=>"academy:"+id),"typing"
 ],[EXTRA,INSIDE]);
 /** Opens one screen from a clean start. Returns false when it can't open on its own. */
 async function open(page,route){
@@ -50,6 +50,7 @@ async function open(page,route){
       }
       else if(kind==="talk") document.getElementById("shared-aac-toggle").click();
       else if(kind==="prefs") document.querySelector("[aria-controls=play-preferences]").click();
+      else if(kind==="typing"){ await openSearch(); await openSwitchKeyboard(document.querySelector("dialog[open] input[type=search]")); }
       else if(kind==="academy"){ await openStaffAcademy(); if(id) [...document.querySelectorAll("dialog[open]")].pop().querySelector(id.startsWith("path-")?'[data-path="'+id.slice(5)+'"]':'[data-tool="'+id+'"]').click(); }
       return true;
     } catch(error){ return String(error); }

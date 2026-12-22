@@ -47,7 +47,8 @@ const practiceDoors=(()=>{
     tour:["openTour"],
     visit:["openVisit"],
     account:["openAccount"],
-    search:["openSearch"]
+    search:["openSearch"],
+    switchKeyboard:["openSwitchKeyboard"]
   });
   /** Loads a group with a small "Opening…" note, and says so if it can't. Resolves to true when it is ready. */
   function load(group){

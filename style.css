@@ -3770,3 +3770,15 @@ audio.interview-video{background:none;border:0}
 .supporter-ask{padding:12px 16px;border-radius:12px;background:#eef4fb;font-size:1.1rem;font-weight:600}
 .high-contrast-play :is(.ten-list li,.tip-card,.supporter-ask){background:#fff;color:#000;border-color:#000}
 .high-contrast-play :is(.tip-card dt,.plan-card span){color:inherit}
+
+/* Typing with switches (roadmap item 191). Rows line up, so row scanning is easy to follow. */
+.switch-text{min-height:3.2em;max-height:9em;overflow:auto;margin:0 0 10px;padding:12px 14px;border:3px solid #142b50;border-radius:12px;background:#fff;color:#142b50;font-size:1.5rem;font-weight:700;white-space:pre-wrap;overflow-wrap:anywhere}
+.switch-guesses{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 10px}
+.switch-keys{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:0 0 10px}
+.pw-workspace :is(.switch-guess,.switch-key){min-width:0;min-height:52px;margin:0;padding:4px;font-size:1.25rem;font-weight:800;text-transform:none;overflow-wrap:anywhere}
+.pw-workspace .switch-key[data-key="space"]{font-size:.95rem}
+.pw-workspace .switch-guess{background:#e4f3ea;border-color:#17633f;font-size:1.05rem}
+.switch-guess.is-empty{opacity:.45}
+.switch-acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,8.5rem),1fr));gap:8px}
+.pw-workspace .switch-acts button{margin:0}
+@media(max-width:480px){.switch-guesses{grid-template-columns:repeat(2,minmax(0,1fr))}}
