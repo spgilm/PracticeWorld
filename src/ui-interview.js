@@ -8,10 +8,77 @@ function openInterviewStudio() {
   let profile = K.cleanProfile(null);
   try { profile = K.cleanProfile(JSON.parse(localStorage.getItem(KEY) || "null")); } catch { /* not saved */ }
   const status = () => { const s = el("div", undefined, "interview-feedback"); s.setAttribute("role", "status"); return s; };
-  const tabs = pageChoices("Interview studio parts", [["practice", "Practice questions"], ["mock", "Mock interview"], ["strengths", "My strengths"]], "practice", key => {
-    ({ practice, mock, strengths })[key]();
+  const tabs = pageChoices("Interview studio parts", [["practice", "Practice questions"], ["mock", "Mock interview"], ["record", "See myself"], ["strengths", "My strengths"]], "practice", key => {
+    stopCamera(); ({ practice, mock, record, strengths })[key]();
   });
   dialog.append(tabs, body);
+
+  // ── See myself: record an answer, watch it, and pick one thing you liked and one to try. ──
+  let live = null, clock = null;
+  const urls = [];
+  /** Turns the camera and microphone off. The light on the device goes out. */
+  function stopCamera() {
+    clearInterval(clock);
+    live?.getTracks().forEach(track => track.stop());
+    live = null;
+  }
+  dialog.addEventListener("close", () => { stopCamera(); stopSpeech(); for (const u of urls) URL.revokeObjectURL(u); }, { once: true });
+
+  /** @param {string} [id] The question to answer. */
+  function record(id = "about") {
+    const V = interviewClips, question = K.find(id), heading = el("h3", "See myself answer"), note = status(), stage = el("div", undefined, "interview-stage"), say = el("p", "Pat asks: “" + question.q + "”", "lesson-prompt");
+    let how = "video";
+    heading.tabIndex = -1;
+    const pick = el("select"), label = el("label", "Question", "vs-field"), ways = pickRow("How do I want to practice?", [["video", "Video", "🎥"], ["sound", "Sound only", "🎙️"], ["none", "No recording", "🙂"]], () => [how], value => { how = value; stopCamera(); stage.replaceChildren(sceneWithPeople("office", "role-scene", ["Pat"])); main.textContent = words(); });
+    for (const q of K.questions) pick.append(new Option(q.q, q.id));
+    pick.value = id; pick.onchange = () => { stopCamera(); record(pick.value); heading.focus(); };
+    label.append(pick);
+    stage.append(sceneWithPeople("office", "role-scene", ["Pat"]));
+    const words = () => how === "none" ? "Ask me the question" : how === "sound" ? "Start recording sound" : "Turn on the camera and record";
+    const main = button(words(), () => how === "none" ? listen() : start(), "vs-primary");
+    const clips = el("section", undefined, "interview-clips");
+    function listen() { practiceAudio.readText(question.q); note.textContent = "Say your answer out loud. Nobody is recording. " + question.tip; }
+    async function start() {
+      if (!globalThis.MediaRecorder || !navigator.mediaDevices?.getUserMedia) { note.textContent = "This browser can’t record. You can still practice out loud."; return; }
+      main.disabled = true; note.textContent = "Your browser will ask first. You can say no.";
+      try { live = await navigator.mediaDevices.getUserMedia(how === "sound" ? { audio: true } : { audio: true, video: { facingMode: "user", width: { ideal: 640 } } }); }
+      catch { main.disabled = false; note.textContent = "The camera or microphone is off. That’s fine. You can still practice out loud."; how = "none"; for (const b of ways.children) b.setAttribute("aria-pressed", String(b.dataset.value === how)); main.textContent = words(); return; }
+      main.disabled = false;
+      const type = V.kind(how === "sound"), recorder = new MediaRecorder(live, { ...(type ? { mimeType: type } : {}), videoBitsPerSecond: 600000, audioBitsPerSecond: 64000 }), parts = [], sound = how === "sound", began = Date.now();
+      if (!sound) { const view = el("video", undefined, "interview-video"); view.muted = true; view.playsInline = true; view.srcObject = live; view.setAttribute("aria-label", "What the camera sees"); stage.replaceChildren(view); view.play().catch(() => {}); }
+      else stage.replaceChildren(el("p", "🎙️ Recording sound", "interview-sound"));
+      const left = el("p", undefined, "interview-time"), stop = button("Stop recording", () => recorder.state === "recording" && recorder.stop(), "vs-primary");
+      stage.append(left, stop); main.hidden = true; practiceAudio.stop?.(); stop.focus(); note.textContent = "Recording. Take your time.";
+      const tick = () => { const s = (Date.now() - began) / 1000; left.textContent = V.time(s) + " of " + V.time(V.MOST_SECONDS); if (s >= V.MOST_SECONDS && recorder.state === "recording") recorder.stop(); };
+      tick(); clock = setInterval(tick, 500);
+      recorder.ondataavailable = e => { if (e.data.size) parts.push(e.data); };
+      recorder.onstop = () => { const seconds = Math.round((Date.now() - began) / 1000), blob = new Blob(parts, { type: recorder.mimeType || type }); stopCamera(); if (dialog.open && body.contains(stage)) watch({ blob, seconds, sound, question: id }); };
+      recorder.start(1000);
+    }
+    /** Watch it back before anything is kept. */
+    function watch(raw) {
+      const h = el("h3", "How did it go?"), actions = el("div", undefined, "day-actions"), player = media(raw), told = status(); let liked = "", trying = "";
+      h.tabIndex = -1;
+      actions.append(button("Keep it for a week", async () => { try { const saved = await V.add(raw); await V.change(saved, { liked, trying }); record(id); announce("Kept on this device for a week."); } catch (error) { told.textContent = error.message || "It could not be kept."; } }, "vs-primary"), button("Record again", () => record(id)), button("Delete it", () => { record(id); announce("Deleted."); }));
+      body.replaceChildren(h, player, el("h4", "One thing I liked"), pickRow("One thing I liked", V.liked.map(t => [t, t]), () => [liked], v => { liked = v; }), el("h4", "One thing to try next time"), pickRow("One thing to try next time", V.trying.map(t => [t, t]), () => [trying], v => { trying = v; }), actions, told);
+      h.focus();
+    }
+    function media(raw) { const m = el(raw.sound ? "audio" : "video", undefined, "interview-video"), url = URL.createObjectURL(raw.blob); urls.push(url); m.controls = true; m.playsInline = true; m.src = url; m.setAttribute("aria-label", "My answer to: " + K.find(raw.question).q); return m; }
+    async function showClips() {
+      let kept = []; try { kept = await V.tidy(); } catch { return; }
+      if (!kept.length || !clips.isConnected) return;
+      clips.append(el("h3", "My recordings"));
+      for (const c of kept) {
+        const box = el("article", undefined, "interview-clip"), row = el("div", undefined, "day-actions"), days = V.daysLeft(c), q = K.find(c.question);
+        if (!q) continue;
+        row.append(button(c.keep ? "Stop keeping it" : "Keep it longer", async () => { await V.change(c, { keep: !c.keep }); record(id); }), button("Delete this recording", async () => { await V.remove(c.id); record(id); announce("Deleted."); }));
+        box.append(el("h4", q.q), media(c), ...(c.liked ? [el("p", "I liked: " + c.liked)] : []), ...(c.trying ? [el("p", "Next time: " + c.trying)] : []), el("p", c.keep ? "Kept until you delete it." : "Deleted in " + days + (days === 1 ? " day." : " days."), "vs-note"), row);
+        clips.append(box);
+      }
+    }
+    body.replaceChildren(heading, el("p", "Only you can see this. Recordings stay on this device, and are deleted after a week unless you keep them."), label, ways, stage, say, main, button("Read the question aloud", () => practiceAudio.readText(question.q)), note, clips);
+    showClips();
+  }
 
   /** One answer box with starters that add words to the answer. */
   function answerBox(question, value = "") {

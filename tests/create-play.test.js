@@ -45,7 +45,8 @@ test("together: four in a row finds lines each way, and the character always pla
 });
 test("together: checkers moves are legal, jumps take a piece, kings go both ways, and every game ends",()=>{
   const X=T.checkers, blank=()=>({cells:Array(64).fill(0),turn:1,must:null,quiet:0});
-  assert.equal(X.moves(X.start()).length,7); const s=blank(); s.cells[44]=1; s.cells[35]=2; s.cells[17]=2; const jump=X.moves(s).find(m=>m.took===35); assert.ok(jump); const n=X.play(s,jump); assert.equal(n.cells[35],0); assert.equal(n.turn,2);
+  assert.equal(X.moves(X.start()).length,7); const s=blank(); s.cells[44]=1; s.cells[35]=2; s.cells[1]=2; const jump=X.moves(s).find(m=>m.took===35); assert.ok(jump); const n=X.play(s,jump); assert.equal(n.cells[35],0); assert.equal(n.turn,2);
+  const two=blank(); two.cells[44]=1; two.cells[35]=2; two.cells[17]=2; const mid=X.play(two,X.moves(two).find(m=>m.took===35)); assert.equal(mid.turn,1,"a second jump is waiting"); assert.equal(mid.must,26); assert.equal(X.stop(mid).turn,2,"and it is a choice");
   const k=blank(); k.cells[27]=3; assert.equal(X.moves(k).length,4); assert.equal(X.play(k,{from:27,to:28}),k,"an illegal move changes nothing");
   for(let seed=1;seed<25;seed++){ const r=dice(seed); let g=X.start(), i=0; while(!X.result(g)){ const m=X.think(g,r); assert.ok(X.moves(g).some(a=>a.from===m.move.from&&a.to===m.move.to)); g=X.play(g,m.move); assert.ok(++i<3000); } }
 });

@@ -6,6 +6,8 @@ Back to the [roadmap](../ROADMAP.md). Shared conventions are at the top of [phas
 
 ## 151. Voting practice
 
+**Built December 22, 2026.**
+
 - **See:** The whole path: register, find the place, ask for help, use an accessible machine, mark a pretend ballot, fix a mistake and get a sticker. The ballot asks things like "Which mural should the park have?"
 - **How:**
   - `voting.js` holds the ballot and steps. A town hall scene is added.
@@ -20,6 +22,8 @@ Back to the [roadmap](../ROADMAP.md). Shared conventions are at the top of [phas
 
 ## 152. I run my meeting
 
+**Built December 22, 2026.**
+
 - **See:** Turn "My meeting" into something to present: big picture slides with one idea each. The person moves them on, plays a recorded message or hands over to someone. Afterwards, note who will do what.
 - **How:** Uses `meeting.js` for the content and adds a present mode, plus a promise list with names and dates that can be printed.
 - **Files:**
@@ -29,6 +33,8 @@ Back to the [roadmap](../ROADMAP.md). Shared conventions are at the top of [phas
 - **Needs:** none
 
 ## 153. Help me decide
+
+**Built December 22, 2026.**
 
 - **See:** Pick a decision, put pictures in "good things" and "hard things", choose who to ask, and decide: yes, no, try it for a week, or not yet. You can change your mind later.
 - **How:** `decide.js` holds the board and six examples, such as a new job, a roommate, a haircut and a trip. The staff course on supported decisions links to it.
@@ -41,6 +47,8 @@ Back to the [roadmap](../ROADMAP.md). Shared conventions are at the top of [phas
 
 ## 154. Dating, consent and breaking up
 
+**Built December 22, 2026.**
+
 - **See:** Eight stories for adults: asking what someone wants, hearing no, changing your mind, dating apps, meeting safely, jealousy, breaking up kindly and being broken up with.
 - **How:** New stories in the friends group, some with both people's points of view. "Yes", "No" and "I'm not sure" are shown as clearly different answers.
 - **Files:** Changed: `src/job-community.js`, `src/phone-sims.js`, `src/goals.js`
@@ -51,6 +59,8 @@ Back to the [roadmap](../ROADMAP.md). Shared conventions are at the top of [phas
 
 ## 155. Bullying and harassment
 
+**Built December 22, 2026.**
+
 - **See:** Six stories, at work, online, on the bus and in a program: noticing it, saying stop, getting away, telling someone, and being the person who helps. One is about someone who tells and isn't believed at first.
 - **How:** New group with `needs` paths, so telling a second person always works. Links to the rights stories and the speak-up cards.
 - **Files:** Changed: `src/job-community.js`, `src/advocacy-cards.js`
@@ -59,6 +69,8 @@ Back to the [roadmap](../ROADMAP.md). Shared conventions are at the top of [phas
 - **Needs:** 111
 
 ## 156. Talking with police and first responders
+
+**Built December 22, 2026.**
 
 - **See:** Four calm stories: an officer asks a question, being lost, a crash you saw, and a helper who comes to your home. Practice keeping hands in view, saying "I have a disability", showing a card and asking for a support person.
 - **How:** One street scene and one home scene, plus a card to print. The staff side gets a matching tip sheet.
@@ -70,6 +82,8 @@ Back to the [roadmap](../ROADMAP.md). Shared conventions are at the top of [phas
 
 ## 157. Family life
 
+**Built December 22, 2026.**
+
 - **See:** Six stories: telling family no, a visit that's too long, helping an aging parent, a brother or sister who takes over, holidays, and asking for more independence.
 - **How:** New group with a home scene for family. Several endings are "we don't agree, and that's OK".
 - **Files:** Changed: `src/job-community.js`, `src/places-art.js`
@@ -78,6 +92,8 @@ Back to the [roadmap](../ROADMAP.md). Shared conventions are at the top of [phas
 - **Needs:** 111
 
 ## 158. Celebrations
+
+**Built December 22, 2026.**
 
 - **See:** Choose what you celebrate and it shows in your town: birthdays, Lunar New Year, Eid, Diwali, Hanukkah, Christmas, Juneteenth, Pride, Día de los Muertos, or nothing. Plan a small party: invite, food, music, quiet corner, clean up.
 - **How:** `celebrations.js` holds the list and decorations. Nothing is assumed: the town stays plain until you choose. Party planning uses the sort and list tools.
@@ -91,6 +107,8 @@ Back to the [roadmap](../ROADMAP.md). Shared conventions are at the top of [phas
 
 ## 159. Choosing where I live
 
+**Built December 22, 2026.**
+
 - **See:** Visit three homes: alone, with a roommate, and a shared home with staff. Mark what matters to you (quiet, pets, near the bus, my own bathroom), compare, and ask the questions that count.
 - **How:** `home-choice.js` holds the homes and what matters. The decide board (153) does the comparing. Three stories cover meeting a possible roommate.
 - **Files:**
@@ -101,6 +119,8 @@ Back to the [roadmap](../ROADMAP.md). Shared conventions are at the top of [phas
 - **Needs:** 153
 
 ## 160. Write a letter, ask for change
+
+**Built December 22, 2026.**
 
 - **See:** Build a short letter or message with pictures and sentence starters: who it's for, what's wrong, what I want, thank you. Uses include a landlord, a boss, a program or a town leader. Print it, copy it or read it out loud.
 - **How:** `letter-builder.js` puts the parts together. It never sends anything.

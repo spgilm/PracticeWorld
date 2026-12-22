@@ -3624,6 +3624,7 @@ dialog.pw-workspace button.vs-primary:not(:disabled):hover{background:#095149}
 .pw-workspace .word-choices button{margin:0;font-size:1.35rem}
 .pw-workspace .odd-choices button{display:flex;flex-direction:column;align-items:center;margin:0;padding:10px}
 .odd-picture{font-size:3.4rem;line-height:1.2}
+@media(max-width:480px){body dialog.word-games .page-choices:not(#a#b){grid-template-columns:repeat(2,minmax(0,1fr))}.word-games .page-choices>:last-child{grid-column:1/-1}}
 .cross-grid{margin:12px auto;border-collapse:collapse}
 .cross-grid td{position:relative;width:min(10.4vw,46px);height:min(10.4vw,46px);padding:0;border:2px solid #142b50;background:#fff}
 .cross-grid td.is-empty{border:0;background:none}
@@ -3641,6 +3642,7 @@ dialog.pw-workspace button.vs-primary:not(:disabled):hover{background:#095149}
 .together-said{min-height:1.6em}
 .four-drops,.four-board{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;max-width:28rem;margin:0 auto}
 .pw-workspace .four-drops button{margin:0 0 6px;padding:0;min-width:0}
+@media(max-width:420px){.four-drops,.four-board{gap:2px}}
 .four-board{padding:8px;border:3px solid #142b50;border-radius:16px;background:#2f63a8}
 .four-board span{aspect-ratio:1;border-radius:50%;background:#e9f1fa;border:2px solid #142b50}
 .four-board .is-1{background:#ffd34d}.four-board .is-2{background:#d6413a;box-shadow:inset 0 0 0 5px #fff6}
@@ -3711,3 +3713,10 @@ dialog.pw-workspace button.vs-primary:not(:disabled):hover{background:#095149}
 .surprise-beat{display:flex;justify-content:center;gap:10px;margin:10px 0;font-size:2.2rem}
 .surprise-beat .is-now{transform:scale(1.35)}
 .high-contrast-play :is(.garden-bed,.cook-card,.comic-box,.surprise-card,.question-card){background:#fff;border-color:#000}
+/* See myself in an interview */
+.interview-stage{margin:10px 0;text-align:center}
+.interview-video{display:block;width:min(100%,30rem);margin:8px auto;border:2px solid #142b50;border-radius:16px;background:#0d1b33}
+audio.interview-video{background:none;border:0}
+.interview-sound{padding:30px;border:3px solid #142b50;border-radius:18px;background:#fff6df;font-size:1.3rem;font-weight:800}
+.interview-time{font-weight:800}
+.interview-clip{margin:12px 0;padding:12px;border:2px solid #bfd3d1;border-radius:16px;background:#fff}

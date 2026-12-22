@@ -8,6 +8,8 @@ Nothing here has a timer, a score to beat or a way to lose. Everything works for
 
 ## 171. Music maker
 
+**Built December 22, 2026.**
+
 - **See:** Tap big pads to build a beat, add bass and a tune, choose a mood and play it back. The band on the bandstand plays your song. Save it to your album.
 - **How:** `music-maker.js` holds an eight-step pattern for six sounds. Web Audio makes them, so nothing is downloaded. Notes come from one scale, so it always sounds good.
 - **Files:**
@@ -18,6 +20,8 @@ Nothing here has a timer, a score to beat or a way to lose. Everything works for
 - **Needs:** none
 
 ## 172. Paint studio
+
+**Built December 22, 2026.** A picture is a list of strokes, drawn as SVG, so printing stays sharp.
 
 - **See:** A real canvas with brushes, colors, shapes, stamps and undo. It includes line drawings to color, some made for grown-ups. Print it, save it or hang it in your apartment.
 - **How:** `paint.js` keeps strokes as data, so undo and high-quality printing work. People who don't draw by hand can place stamps and fill shapes using buttons.
@@ -30,6 +34,8 @@ Nothing here has a timer, a score to beat or a way to lose. Everything works for
 
 ## 173. Jigsaw puzzles
 
+**Built December 22, 2026.**
+
 - **See:** Town scenes, hobby scenes or your own photo as a puzzle with 6, 12, 24 or 48 pieces. Pieces click in when they're close. "Show me one" helps.
 - **How:** `jigsaw.js` cuts any picture into pieces. Moving is by drag, or by picking a piece and then a space.
 - **Files:**
@@ -40,6 +46,8 @@ Nothing here has a timer, a score to beat or a way to lose. Everything works for
 - **Needs:** none
 
 ## 174. Word and picture games
+
+**Built December 22, 2026.** The pictures are emoji, not the symbol library.
 
 - **See:** Three games: match a word to a picture, a small crossword with picture clues, and "odd one out". Word sets include town signs, kitchen, work and feelings.
 - **How:** `word-games.js` uses the symbol library and the talk board's word list. The reading level setting picks shorter or longer words.
@@ -52,6 +60,8 @@ Nothing here has a timer, a score to beat or a way to lose. Everything works for
 
 ## 175. Play together
 
+**Built December 22, 2026.** All four games are in `together.js`.
+
 - **See:** Two people, one device: four in a row, a matching race without a clock, checkers and a question deck for getting to know each other. Practice "your turn", "good game" and stopping when you want to. A character can be the other player.
 - **How:** `together.js` handles turns and names. Each game is a small rule file. The character plays kindly and says what it's thinking.
 - **Files:**
@@ -62,6 +72,8 @@ Nothing here has a timer, a score to beat or a way to lose. Everything works for
 - **Needs:** none
 
 ## 176. Cook it on screen
+
+**Built December 22, 2026.** The kitchen is drawn in `cook-along.js`.
 
 - **See:** Cook a recipe in your kitchen: get things out, chop, stir, wait, serve. Ten more recipes, some from different cultures, some no-cook. Then make it for real with the picture steps.
 - **How:** `cook-along.js` turns recipe steps into actions in the kitchen scene. Safety steps can't be skipped: wash hands, turn the handle in, turn off the stove.
@@ -74,6 +86,8 @@ Nothing here has a timer, a score to beat or a way to lose. Everything works for
 
 ## 177. A garden that keeps growing
 
+**Built December 22, 2026.** “My garden” is a new screen. The older community garden is unchanged. Selling fills a money jar.
+
 - **See:** Plants grow between visits and change with the seasons. Pick, share with a neighbor, or sell at the market. If you're away for a month, a neighbor watered it.
 - **How:** `garden.js` works out growth from the dates it was planted and visited. Nothing ever dies.
 - **Files:**
@@ -84,6 +98,8 @@ Nothing here has a timer, a score to beat or a way to lose. Everything works for
 - **Needs:** 169 for selling
 
 ## 178. Comic maker
+
+**Built December 22, 2026.**
 
 - **See:** Make a comic of up to six boxes: choose places, people, faces and speech bubbles. Tell what happened today, a joke or how you'd like something to go. Print it or share it.
 - **How:** `comic.js` uses the same scenes and moods as the stories. A finished comic can start a story in the story maker (120).
@@ -96,6 +112,8 @@ Nothing here has a timer, a score to beat or a way to lose. Everything works for
 
 ## 179. A new surprise every day
 
+**Built December 22, 2026.** The surprises are words and small pictures. There are no photos to guess.
+
 - **See:** One small thing a day: a joke, a photo to guess, a question to ask someone, a song pattern, a town surprise. The town gets eight more events, such as a repair fair, movie in the park, chili cook-off and pet parade.
 - **How:** `daily-surprise.js` picks from 120 items by date. Missing a day loses nothing, and past ones can be opened.
 - **Files:**
@@ -106,6 +124,8 @@ Nothing here has a timer, a score to beat or a way to lose. Everything works for
 - **Needs:** none
 
 ## 180. Pet school and new pets
+
+**Built December 22, 2026.**
 
 - **See:** Teach your pet to sit, wait, walk on a lead and spin, using treats and patience. New pets: rabbit, bird, guinea pig and turtle. Take your pet to the vet and the park.
 - **How:** `pet-school.js` has short tries that always end well. The pet learns at your pace. New pets are drawn in `pet-care.js`.

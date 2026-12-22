@@ -51,7 +51,7 @@ const practiceLoader=(()=>{
   work:["src/careers.js","src/job-shadow.js","src/benefits.js","src/workday-sim.js","src/job-coach.js","src/ui-work.js"],
   workMore:["src/work-week.js","src/pay-basics.js","src/job-site.js","src/ui-work-more.js"],
   business:["src/small-business.js","src/ui-small-business.js"],
-  interview:["src/interview.js","src/ui-interview.js"],
+  interview:["src/interview-studio.js","src/interview.js","src/ui-interview.js"],
   travel:["src/travel.js","src/ui-travel.js"],
   practice:["src/money.js","src/ui-money.js","src/meeting.js","src/ui-meeting.js","src/feelings.js","src/ui-feelings.js"],
   stepVideo:["src/video-store.js","src/ui-step-video.js"],
@@ -71,7 +71,7 @@ const practiceLoader=(()=>{
  const needs={
   stories:["resume","player","townArt"], chapters:["player","townArt"], storyMaker:["player","linkCode"], phone:["games","talk"], jobTasks:["games","townArt"], movement:["musicMaker"], apartment:["picks","paint"], paintStudio:["picks","paint"], jigsaw:["picks"], words:["picks"], together:["picks"], cookAlong:["living"], comic:["picks","linkCode"], placeSounds:["picks","townArt"], street:["placeSounds","games","picks","stories","mainStreet"], health:["picks"], rights:["picks","games","townArt"], celebrations:["picks"], lessons:["conversations"], talk:["conversations"], mainStreet:["placeSounds","stories","chapters"],
   living:["talk","tools","games"], supporter:["stories","chapters"], work:["picks","stories","resume","supporter"], workMore:["work","practice"], business:["picks"],
-  travel:["stories"], demo:["tools","interview","practice"]
+  interview:["picks"], travel:["stories"], demo:["tools","interview","practice"]
  };
  /** A group and everything it needs, in loading order, each once. */
  function order(name,list=[]){

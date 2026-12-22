@@ -1,6 +1,22 @@
-# PracticeWorld engineering handoff · December 21, 2026
+# PracticeWorld engineering handoff · December 22, 2026
 
 This checkpoint covers the transfer from Claude through the Phase 8 Codex passes. [Current main](https://github.com/spgilm/PracticeWorld/commits/main/) and [GitHub Actions](https://github.com/spgilm/PracticeWorld/actions/workflows/test.yml?query=branch%3Amain) take priority over this snapshot. Read [CLAUDE.md](../CLAUDE.md) for working preferences and [the full roadmap](ROADMAP.md) for decisions.
+
+## Update · December 22, 2026 daytime (Claude): rounds 4 to 8
+
+Built: 115–118 · 121–124, 126–180. Each phase file notes where the result differs from its plan. Still open: 107–110, 182–193, 195–198 and 200.
+
+- **Stories are in five files now.** `stories-online.js`, `stories-health.js`, `stories-people.js`, `stories-jobs.js` and `stories-town.js` join the older ones in `src/job-community.js`. `sections` there groups them by part of life; tests open a group with `browser-tests/skills-kit.js`. A story marked `quiet` (loss, bullying, police and first responders) opens from its list, and Home never offers it.
+- **Story voices cover only the older groups.** New groups use the device's voice. Check the month's traffic before recording more.
+- **Chapters:** seven series. `src/chapters-more.js` holds the newer five. A chapter can have its own `setting`, `cast` and `more` (buttons at the end). `visitCard` and `hospitalCard` are true when the person has made those cards; only that fact is read.
+- **Town events** keep their stories in `src/town-event-stories.js`, which loads with the chapters. The event list itself is in the first load.
+- **Comments don't count toward the first load.** `scripts/bundle.js` leaves whole-line comments out of what visitors download. The limit in `tests/loader.test.js` is 740,000 bytes, and about 6,000 are left. Put new features in a group.
+- **Shared pieces for new screens:** `pickRow(label, options, picked, change, many)` for choices, `sortBoard(host, set, how)` for putting things where they go, `showCardBig(title, lines)` for a card to show someone, `placeArt.add(rooms)` for rooms that load later (`src/town-art.js`), and `outdoorArt.layers(phase, season, shops)` for the walking street.
+- **People:** every look is an option in `src/avatar.js` and is drawn by `characterIllustration`. `tests/people.test.js` draws each option in each pose. Someone with a walker or crutches never holds a prop. `cropCharacter` moves with where the head is.
+- **Sound:** `soundFx.ambient(place, {asked: true})` plays even when Gentle sounds is off, so use it only right after a tap. Every Stop audio button, Quiet space and closing the window stop it.
+- **CSS marks in button names:** write `content: "✓"; content: "✓" / "";`, so a check mark drawn by CSS doesn't become part of the button's name.
+- **What stays on the device, and is never synced:** health cards, body map, calm plan, decisions, letters, paintings, comics, the garden, the market stall, the work week, what someone thinks of a job, and interview recordings. The sync list in `src/sync.js` names what may leave; nothing else does.
+- **Interview recordings** (`src/interview-studio.js`) have their own IndexedDB store and are deleted after a week unless kept.
 
 ## Update · December 22, 2026 morning (Claude): rounds 1 to 3 and the start of round 4
 

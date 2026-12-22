@@ -122,6 +122,226 @@ The earlier inventory below groups modules by ownership. Domain and UI contracts
 | src/story-voice-index.js | Generated line positions. Loaded on demand. Do not edit by hand. |
 | src/ui-offline.js, src/pwa.js, sw.js | Offline note, saving in the background and the voice download. |
 
+## Features added since item 20
+
+One line from the top of each file. Most of these load only when someone opens them (`src/loader.js`).
+
+- [aac-boards.js](../src/aac-boards.js) — The words on the Talk board: about 60 core words colored by word type (a modified Fitzgerald key), quick words, feelings, senses, whole phrases, phrases for places, and boards people make themselves.
+- [academy-link.js](../src/academy-link.js) — Account-free practice assignments.
+- [account.js](../src/account.js) — Optional accounts (roadmap item 81).
+- [acting.js](../src/acting.js) — Faces and hands that match the words (roadmap item 125).
+- [activity-log.js](../src/activity-log.js) — What was practiced, for the supporter view and goals: {date, type, id, group} for each practice event, newest last, at most 1,000 entries per player.
+- [advocacy-cards.js](../src/advocacy-cards.js) — Self-advocacy cards: a picture and a short phrase each.
+- [ai-partner.js](../src/ai-partner.js) — An optional on-device practice partner.
+- [ai-smarts.js](../src/ai-smarts.js) — AI helpers and fake pictures (roadmap item 139).
+- [album.js](../src/album.js) — The photo album saves fun moments as descriptions, not pictures: {key, setting, cast, caption, date}.
+- [apartment.js](../src/apartment.js) — My apartment (roadmap item 124): four rooms, what can be changed in each, and the pictures.
+- [backup.js](../src/backup.js) — Back up and move PracticeWorld's browser-only saves (My day, My tools, avatar, course progress) as one file.
+- [bank-app.js](../src/bank-app.js) — A pretend bank app (roadmap item 137).
+- [benefits.js](../src/benefits.js) — Work and benefits basics, in plain words, with sources.
+- [body-map.js](../src/body-map.js) — Show where it hurts (roadmap item 141): body areas, words for a feeling, and a card to show.
+- [build-notes.js](../src/build-notes.js) — "How it's built" notes: short callouts that explain the engineering behind a screen, each pointing at its source file and tests. {name} placeholders are filled from build-stats.json when it is available.
+- [calm-plan.js](../src/calm-plan.js) — My calm plan (roadmap item 148).
+- [careers.js](../src/careers.js) — Career explorer: 22 job cards with a workplace scene, "A day looks like…", the skills used and "Try it" links to job tracks and stories.
+- [celebrations.js](../src/celebrations.js) — What I celebrate (roadmap item 158).
+- [chapters-more.js](../src/chapters-more.js) — Five more story series: riding the bus alone, a new friend, health, speaking up and a hospital stay (roadmap items 115–118 and 144).
+- [chapters.js](../src/chapters.js) — Story series with the same people each time.
+- [chores.js](../src/chores.js) — Weekly chore chart: which chore on which day.
+- [come-back.js](../src/come-back.js) — Practice comes back later (roadmap item 119).
+- [comic.js](../src/comic.js) — A comic of up to six boxes (roadmap item 178): a place, one or two people with a face and something to do, what they say, and a line under the box.
+- [convo.js](../src/convo.js) — Longer conversations (10–20 turns) with cues like "Your turn", "Listen" and "They changed the topic".
+- [cook-along.js](../src/cook-along.js) — Turns a recipe into things to do in a kitchen on screen: get out, wash, cut, stir, wait, serve (roadmap item 176).
+- [course-scenes.js](../src/course-scenes.js) — Silent six-second vignettes.
+- [daily-surprise.js](../src/daily-surprise.js) — One small thing for each day (roadmap item 179): a joke, a picture riddle, a question to ask someone, something small to do, a clapping pattern or a fact.
+- [decide.js](../src/decide.js) — Help me decide (roadmap item 153).
+- [deep-link.js](../src/deep-link.js) — Links that open the app straight to one screen, so a visitor can be pointed at the best parts: #go=story:bus-late, #go=place:cafe, #go=game:garden, #go=course:seizure, #go=page:staff, #go=demo, #go=tour, #go=visit.
+- [demo-data.js](../src/demo-data.js) — Demo mode: a fixed, fictional sample person so a visitor can see every feature with something in it.
+- [display.js](../src/display.js) — Look-and-feel settings and the supporter setup lock, saved in this browser.
+- [doc-coach.js](../src/doc-coach.js) — Documentation coach: flags judgment words in practice notes and suggests objective wording.
+- [ethics-code.js](../src/ethics-code.js) — The nine parts of the national ethics code for direct support professionals (NADSP, revised June 2026), explained in our own words, each with a short situation.
+- [events.js](../src/events.js) — A tiny publish/subscribe hub.
+- [feelings.js](../src/feelings.js) — "How do they feel?" practice: a face, a short situation, and three feelings to choose from.
+- [fix-it.js](../src/fix-it.js) — Common phone problems, one step at a time, and settings that make a phone easier (roadmap item 134).
+- [food-labels.js](../src/food-labels.js) — Reading a food label (roadmap item 145): is my allergy in it, is it still good, how do I store it and how long do I cook it?
+- [front-door.js](../src/front-door.js) — Front door: who is visiting, and where they land.
+- [game-find.js](../src/game-find.js) — Find it: a busy scene and a short picture list.
+- [game-memory.js](../src/game-memory.js) — Memory match: find pairs of town pictures.
+- [game-route.js](../src/game-route.js) — Bus route puzzle: lay road on a small town grid to connect home (H) to a place (D).
+- [game-sort.js](../src/game-sort.js) — Sort it: put things where they go.
+- [garden.js](../src/garden.js) — A garden that grows between visits (roadmap item 177).
+- [glossary.js](../src/glossary.js) — Plain-language staff terms.
+- [goals.js](../src/goals.js) — Goals 2.0: 30 picture goals.
+- [grocery-trip.js](../src/grocery-trip.js) — Groceries start to finish: a picture list, a budget check, shopping, paying and putting things away.
+- [guide.js](../src/guide.js) — Gus, the town guide: tips and what's new.
+- [health-cards.js](../src/health-cards.js) — A card for a visit and a card for the hospital (roadmap item 142).
+- [home-choice.js](../src/home-choice.js) — Three places to live, and what matters to me (roadmap item 159).
+- [i18n.js](../src/i18n.js) — Staff language: Spanish, Portuguese (Brazil) and Haitian Creole for the Staff academy.
+- [interests.js](../src/interests.js) — Favorite things.
+- [interview-studio.js](../src/interview-studio.js) — See yourself in an interview (roadmap item 164).
+- [interview.js](../src/interview.js) — Interview studio content and plain-language answer feedback.
+- [jigsaw.js](../src/jigsaw.js) — Cuts a picture into pieces that fit back together (roadmap item 173).
+- [job-application.js](../src/job-application.js) — A pretend online job application.
+- [job-coach.js](../src/job-coach.js) — Job coach mode: a supporter picks a job track and the tasks to practice; the app makes a practice set and a printable checklist for the real job (with the person's own photos).
+- [job-community.js](../src/job-community.js) — Work and community practice: short branching scenarios for adults with IDD.
+- [job-shadow.js](../src/job-shadow.js) — Follow someone through a day at work before you try it (roadmap item 170).
+- [job-site.js](../src/job-site.js) — A pretend job site: search, read, apply and hear back (roadmap item 165).
+- [job-tasks.js](../src/job-tasks.js) — Hands-on job tasks (roadmap items 162 and 163).
+- [lemonade.js](../src/lemonade.js) — Lemonade stand: customers order 1 to 3 cups and pay; you hand back change by picking bills and coins.
+- [lessons.js](../src/lessons.js) — Fictional practice only.
+- [letter-builder.js](../src/letter-builder.js) — Build a short letter from pictures and sentence starters (roadmap items 160 and 166).
+- [link-code.js](../src/link-code.js) — Packs a small object into the part of a link after "#", which browsers don't send to the server. "z." is compressed, "b." is plain.
+- [loader.js](../src/loader.js) — On-demand script loading.
+- [med-routine.js](../src/med-routine.js) — Pill organizer practice with pretend medicine only ("Pill A", "Pill B").
+- [meeting.js](../src/meeting.js) — My meeting: plan to lead your own planning meeting (ISP or IEP) and print a one-page summary.
+- [money.js](../src/money.js) — Money practice: paying with the next-dollar strategy, reading a fictional paystub and planning a week.
+- [money2.js](../src/money2.js) — Money 2.0: a pretend ATM, paying a pretend bill and a savings jar.
+- [movement.js](../src/movement.js) — Sixteen friendly moves (roadmap item 146).
+- [music-maker.js](../src/music-maker.js) — A song is six sounds over eight beats (roadmap item 171).
+- [my-tools.js](../src/my-tools.js) — My tools: AccessFlow's remaining self-advocacy tools (yes/no, what hurts, how I feel, I'm stuck, change my plan, break plan, choice wheel, check in, About me, goals).
+- [online-shop.js](../src/online-shop.js) — A pretend online shop (roadmap item 135): compare, read reviews, check the total, and send something back.
+- [paint.js](../src/paint.js) — The paint studio (roadmap item 172).
+- [pay-basics.js](../src/pay-basics.js) — From the first-day papers to payday (roadmap item 168).
+- [pay-list.js](../src/pay-list.js) — "What I pay for": free trials and subscriptions (roadmap item 136).
+- [pet-care.js](../src/pet-care.js) — Pets 2.0: your companion grows (young, grown, older) as you care for it on different days, learns tricks through play, has a vet visit story and can come along on outings.
+- [pet-school.js](../src/pet-school.js) — Teach a pet at its own pace (roadmap item 180).
+- [phone-sims.js](../src/phone-sims.js) — Pretend phone calls, video calls, text threads and a pretend social app ("TownSquare", fictional, no real platform).
+- [photo-pack.js](../src/photo-pack.js) — "Show real photos" (roadmap item 85): a free photo beside the drawing of a place, off by default.
+- [photo-store.js](../src/photo-store.js) — The person's own photos, kept on this device in IndexedDB.
+- [place-sounds.js](../src/place-sounds.js) — What each place sounds like, and how loud (roadmap item 130).
+- [practice-phone.js](../src/practice-phone.js) — The practice phone (roadmap item 131): its apps, and small messages that arrive.
+- [practice-record.js](../src/practice-record.js) — Staff practice record: what this browser has practiced in the Staff academy.
+- [practice-tools.js](../src/practice-tools.js) — Fictional props.
+- [profiles.js](../src/profiles.js) — Several players on one device.
+- [quiet-space.js](../src/quiet-space.js) — Calm things to look at in Quiet space (roadmap item 150). frame(kind, seconds) returns simple shapes on a 100 by 60 picture, so the same moment always looks the same and can be held still.
+- [read-highlight.js](../src/read-highlight.js) — Read text aloud and highlight each word on screen as it is spoken, when the device's voice reports word positions.
+- [reading.js](../src/reading.js) — Reading level and choice count for stories. - Pictures first: big pictures, one short line, and screens are read aloud on their own. - Short: one sentence.
+- [recent.js](../src/recent.js) — "Do it again" on Home: the last three things someone practiced, newest first.
+- [recipes.js](../src/recipes.js) — Cooking 2.0: twenty picture recipes from no-cook to stovetop.
+- [refresher.js](../src/refresher.js) — Mix completed courses, taking one question per course before revisiting one.
+- [resume.js](../src/resume.js) — A simple picture resume.
+- [ride-booking.js](../src/ride-booking.js) — Booking a door-to-door ride (roadmap item 128).
+- [role-practice.js](../src/role-practice.js) — Parallel perspectives on fictional situations.
+- [say-it.js](../src/say-it.js) — "Say it my way": matches what someone typed, built or said to the closest choice in a story (roadmap item 114).
+- [scam-check.js](../src/scam-check.js) — Real or scam? (roadmap item 133).
+- [search-index.js](../src/search-index.js) — Finds activities by everyday words.
+- [settings-registry.js](../src/settings-registry.js) — Extra settings that features add to Play preferences ("Fun and extras").
+- [setup-wizard.js](../src/setup-wizard.js) — "Who's using this?": three picture questions that set reading level, choice count and a few display options.
+- [share-setup.js](../src/share-setup.js) — "Set up another device": settings and My day travel in a link (#setup=…), never through a server.
+- [sharing-circles.js](../src/sharing-circles.js) — What I share, and who sees it (roadmap item 140).
+- [shift-sim.js](../src/shift-sim.js) — Five practice shifts.
+- [sign-in-practice.js](../src/sign-in-practice.js) — Passwords and sign-in codes (roadmap item 132).
+- [sky.js](../src/sky.js) — Time of day and season for outdoor scenes.
+- [small-business.js](../src/small-business.js) — A market stall of your own (roadmap item 169).
+- [sound-fx.js](../src/sound-fx.js) — Gentle interface and place sounds made with the Web Audio API: no sound files, nothing to download.
+- [staff-academy.js](../src/staff-academy.js) — Staff academy: short courses for direct support professionals working with people with IDD.
+- [stickers.js](../src/stickers.js) — The sticker book.
+- [stories-health.js](../src/stories-health.js) — Stories about new health visits, feeling well, and loss (roadmap items 143, 147, 148 and 149).
+- [stories-jobs.js](../src/stories-jobs.js) — Five more job tracks, and stories about moving up and moving on (roadmap items 163 and 167).
+- [stories-online.js](../src/stories-online.js) — Stories about phones, passwords, money online, sharing and AI (roadmap items 132, 136, 139 and 140).
+- [stories-people.js](../src/stories-people.js) — Stories about dating and consent, bullying, police and first responders, family, and choosing a home (roadmap items 154–157 and 159).
+- [stories-town.js](../src/stories-town.js) — Stories for the bank, the thrift store, the train station and the ride service (roadmap items 127 and 128).
+- [story-deep.js](../src/story-deep.js) — Twelve stories that remember (roadmap item 111).
+- [story-levels.js](../src/story-levels.js) — How much help a story gives (roadmap item 112). - With help: choices keep their order, and Gus points at one that is good to try first. - On my own: the order is mixed, so the best answer isn't always on top. - Like real life:…
+- [story-maker.js](../src/story-maker.js) — Stories people make themselves (roadmap item 120).
+- [street-art.js](../src/street-art.js) — Signs and windows for the shops on the walking street.
+- [street.js](../src/street.js) — One long street of four blocks and twenty doors (roadmap item 121).
+- [student-situations.js](../src/student-situations.js) — Fictional role plays.
+- [suggest.js](../src/suggest.js) — "Try this today": one suggestion a day from My day, interests, things not tried yet and this week's event.
+- [symbols.js](../src/symbols.js) — Picture symbols for My day: activity, step and person-made picture keys mapped to bundled Mulberry AAC symbol files in src/symbols (CC BY-SA 4.0, Steve Lee; see src/symbols/LICENSE.md).
+- [sync.js](../src/sync.js) — "Keep my stuff on my other devices" (roadmap item 82).
+- [team-dashboard.js](../src/team-dashboard.js) — Local practice snapshots.
+- [time-skills.js](../src/time-skills.js) — Clock and calendar helpers: hand angles, times in words, and when to leave.
+- [together.js](../src/together.js) — Two people, one device: whose turn it is, four in a row, checkers, a matching game and questions to ask each other (roadmap item 175).
+- [tone.js](../src/tone.js) — Tone of voice: the same words said different ways.
+- [tour.js](../src/tour.js) — "Show me around": a short guided tour of Home.
+- [town-art.js](../src/town-art.js) — More rooms, added to places-art.js when stories load: a thrift store, a train station, an eye clinic, a hospital room, a recycling line and a town hall.
+- [town-event-stories.js](../src/town-event-stories.js) — Two short stories for each town event, in the engine's format. town-events.js reads them by event id.
+- [town-events.js](../src/town-events.js) — A different town event each week, chosen by the ISO week number.
+- [town-growth.js](../src/town-growth.js) — The town grows as stickers add up.
+- [town-map.js](../src/town-map.js) — A map of the town and ways to get around it (roadmap items 129 and 138).
+- [town-people.js](../src/town-people.js) — Where people are at each part of the day, and what they say (roadmap item 122).
+- [town-places.js](../src/town-places.js) — Main Street: fourteen more places in town.
+- [travel.js](../src/travel.js) — Travel training: a small fictional bus network with two routes, timetables and a trip planner.
+- [ui-account.js](../src/ui-account.js) — The "Account (optional)" screen.
+- [ui-apartment.js](../src/ui-apartment.js) — My apartment: look around four rooms, change them, and tap things to open tools (roadmap item 124).
+- [ui-arrive.js](../src/ui-arrive.js) — A window opens from the picture that was tapped, so it's clear where it came from (roadmap item 105).
+- [ui-backup.js](../src/ui-backup.js) — Back up or move my data: one file saved to and loaded from this device.
+- [ui-build-notes.js](../src/ui-build-notes.js) — The "How it's built" switch: adds small labeled notes beside screens, each linking to its source and tests on GitHub.
+- [ui-celebrations.js](../src/ui-celebrations.js) — Pick what you celebrate, see it in your town, and plan a small party (roadmap item 158).
+- [ui-chapters.js](../src/ui-chapters.js) — Story chapters, Town events, the vet visit and the Photo album.
+- [ui-comic.js](../src/ui-comic.js) — The comic maker: make up to six boxes, read, print or share them (roadmap item 178).
+- [ui-cook-along.js](../src/ui-cook-along.js) — Cook a recipe in a kitchen on screen, then make it for real with the picture steps (roadmap item 176).
+- [ui-demo.js](../src/ui-demo.js) — Starts and leaves demo mode, and shows the "Demo data" banner while it is on.
+- [ui-ethics.js](../src/ui-ethics.js) — The ethics code screen in the Staff academy: nine parts, one situation each, and the courses that practice it.
+- [ui-event-banner.js](../src/ui-event-banner.js) — "This week in town" on Home.
+- [ui-feelings.js](../src/ui-feelings.js) — How do they feel?
+- [ui-front-door.js](../src/ui-front-door.js) — The welcome screen for first-time visitors, and the "Welcome screen" link in the footer.
+- [ui-games.js](../src/ui-games.js) — Memory match, Find it, Bus route puzzle, Sort it and the Lemonade stand.
+- [ui-garden.js](../src/ui-garden.js) — My garden: plant, water, pick, then keep, share or sell (roadmap item 177).
+- [ui-glossary.js](../src/ui-glossary.js) — Show the same local voice route used for staff narration.
+- [ui-guide.js](../src/ui-guide.js) — Gus on Home: one tip at a time, read aloud, next tip, hide.
+- [ui-health.js](../src/ui-health.js) — Health tools: where it hurts, cards for a visit and the hospital, food labels, my calm plan and winding down (roadmap items 141, 142, 145, 147 and 148).
+- [ui-interests.js](../src/ui-interests.js) — The interests picker and the "Try this today" card on Home.
+- [ui-interview.js](../src/ui-interview.js) — Interview studio: practice questions with starters and feedback, a mock interview, and a printable strengths sheet.
+- [ui-jigsaw.js](../src/ui-jigsaw.js) — Jigsaw puzzles: drag a piece, or pick a piece and then a space (roadmap item 173).
+- [ui-job-community.js](../src/ui-job-community.js) — Work and community practice dialog: choose a group, play a scenario with people in the scene, review choices and retry any step.
+- [ui-job-tasks.js](../src/ui-job-tasks.js) — Hands-on job tasks: do the job, not just talk about it (roadmap items 162 and 163).
+- [ui-lessons.js](../src/ui-lessons.js) — One question at a time.
+- [ui-living.js](../src/ui-living.js) — Living on my own: recipes, chores, a grocery trip, a pill organizer (pretend), time skills and money 2.0.
+- [ui-main-street.js](../src/ui-main-street.js) — The Main Street screen and each place's own screen.
+- [ui-meeting.js](../src/ui-meeting.js) — My meeting: six short parts, saved in this browser, then a one-page summary to print or read aloud.
+- [ui-memory-page.js](../src/ui-memory-page.js) — Memory pages: a photo and some words about someone, a pet or a place (roadmap item 149).
+- [ui-money.js](../src/ui-money.js) — Money practice: pay with dollars (next-dollar strategy), read a paystub, plan a week.
+- [ui-movement.js](../src/ui-movement.js) — Move my way: your character shows each move (roadmap item 146).
+- [ui-music-maker.js](../src/ui-music-maker.js) — Tap pads to build a song and play it (roadmap item 171).
+- [ui-my-tools.js](../src/ui-my-tools.js) — My tools page: picture-first self-advocacy tools merged from AccessFlow.
+- [ui-paint.js](../src/ui-paint.js) — The paint studio: draw by hand, or place and color everything with buttons (roadmap item 172).
+- [ui-pet-school.js](../src/ui-pet-school.js) — Pet school: pick a pet, teach four things, then go to the park (roadmap item 180).
+- [ui-phone-apps.js](../src/ui-phone-apps.js) — The apps on the practice phone (roadmap items 131–137, 139 and 140).
+- [ui-photo-picker.js](../src/ui-photo-picker.js) — "Use my own photo" for a My day step: take one with the camera or pick a file.
+- [ui-pick-row.js](../src/ui-pick-row.js) — Buttons that can be picked, one or many, with a picture on each.
+- [ui-place-sounds.js](../src/ui-place-sounds.js) — Hear a place at your own level, listen to someone over the noise, and pick what helps (roadmap item 130).
+- [ui-play-corner.js](../src/ui-play-corner.js) — Game and tool tiles on the Play and Skills pages.
+- [ui-practice-phone.js](../src/ui-practice-phone.js) — The practice phone: a home screen of apps, with Back and Home that always work (roadmap item 131).
+- [ui-practice-scene.js](../src/ui-practice-scene.js) — The scene stays on the current decision while the learner tries an object, rehearses a message or asks to hear one option.
+- [ui-print.js](../src/ui-print.js) — Print a clean paper sheet (a schedule, step cards, About me, a summary).
+- [ui-profiles.js](../src/ui-profiles.js) — The "Who's playing?" screen.
+- [ui-quiet-space.js](../src/ui-quiet-space.js) — Fills the open Quiet space with calm things to look at (roadmap item 150).
+- [ui-rights.js](../src/ui-rights.js) — My rights and choices: voting practice, help me decide, choosing a home, letters and supports at work (roadmap items 151, 153, 159, 160 and 166).
+- [ui-search.js](../src/ui-search.js) — "Find something": one search for stories, places, routines, recipes, games, jobs, staff courses and settings.
+- [ui-setup-wizard.js](../src/ui-setup-wizard.js) — Runs the three setup questions as big picture choices.
+- [ui-share-setup.js](../src/ui-share-setup.js) — Make a setup link and QR code, and ask before adding a setup someone opened.
+- [ui-simple-home.js](../src/ui-simple-home.js) — Simple mode: Home shows three huge buttons (My day, Talk, Play) and Gus.
+- [ui-small-business.js](../src/ui-small-business.js) — My market stall: make, price, sell, count and decide what to change (roadmap item 169).
+- [ui-sort-board.js](../src/ui-sort-board.js) — Things on one side, places on the other: pick a thing, then pick where it goes.
+- [ui-staff-academy.js](../src/ui-staff-academy.js) — Staff academy dialog: course list, then Learn, Practice and Check for each course.
+- [ui-staff-tools.js](../src/ui-staff-tools.js) — Staff academy tools: Note coach, Practice shift and My practice record.
+- [ui-step-video.js](../src/ui-step-video.js) — A how-to video on a My day step: add, watch, caption and delete (item 70).
+- [ui-stickers.js](../src/ui-stickers.js) — Earns stickers from practice events, shows a calm card when one is new, and opens the sticker book.
+- [ui-story-maker.js](../src/ui-story-maker.js) — Make, play, share and print your own practice stories.
+- [ui-story-player.js](../src/ui-story-player.js) — Plays one story inside a window: work and community stories, chapters, town events and places.
+- [ui-street.js](../src/ui-street.js) — Walk down Main Street, look at the town map, plan a trip with a pretend map app, pack for the weather and book a ride (roadmap items 121–123, 128, 129 and 138).
+- [ui-supporter.js](../src/ui-supporter.js) — Goals 2.0 and the supporter view (behind a 3-second hold).
+- [ui-surprise.js](../src/ui-surprise.js) — Today’s surprise, and the six before it (roadmap item 179).
+- [ui-talk.js](../src/ui-talk.js) — Talking and connecting: conversations, pretend phone and video calls, texting, the TownSquare social app, tone of voice, self-advocacy cards, the talk board and the practice partner.
+- [ui-team-dashboard.js](../src/ui-team-dashboard.js) — Supervisor data stays in this view.
+- [ui-together.js](../src/ui-together.js) — Play together: two people on one device, or one person and a character (roadmap item 175).
+- [ui-tour.js](../src/ui-tour.js) — The guided tour overlay: highlight ring plus a small dialog with Back, Next and Skip.
+- [ui-travel.js](../src/ui-travel.js) — Travel training: plan a bus trip on a map, read a timetable, and practice what to do on the bus.
+- [ui-visit.js](../src/ui-visit.js) — Runs the guided visit.
+- [ui-word-games.js](../src/ui-word-games.js) — Word and picture games (roadmap item 174).
+- [ui-work-more.js](../src/ui-work-more.js) — A whole work week, pay from the first form to payday, applying online, and following someone through a day (roadmap items 161, 165, 168 and 170).
+- [ui-work.js](../src/ui-work.js) — Work and careers: career explorer, resume builder, job application, a full workday, benefits basics, job coach mode and video modeling on My day steps.
+- [video-store.js](../src/video-store.js) — Video modeling: short videos (up to 30 seconds, 15 MB) of real tasks, attached to a My day step, with captions a supporter types.
+- [visit-count.js](../src/visit-count.js) — Private visit counts (roadmap item 84).
+- [visit.js](../src/visit.js) — "See the project in 2 minutes": seven stops for someone looking at the work, such as an employer.
+- [voting.js](../src/voting.js) — Voting practice (roadmap item 151): the path from signing up to the sticker, and a pretend town ballot.
+- [weather.js](../src/weather.js) — Made-up weather for the town (roadmap item 123).
+- [word-games.js](../src/word-games.js) — Match a word to a picture, a small crossword with picture clues, and odd one out (roadmap item 174).
+- [work-supports.js](../src/work-supports.js) — Changes people ask for at work, each with words to say (roadmap item 166).
+- [work-week.js](../src/work-week.js) — Five short days in one job (roadmap item 161).
+- [workday-sim.js](../src/workday-sim.js) — A full workday: get there, clock in, four tasks from your job track, a break, a change, asking for help and clocking out.
+
 ## How to trace an action
 
 1. Identify the active mode in app.js and the feature renderer that owns the button.

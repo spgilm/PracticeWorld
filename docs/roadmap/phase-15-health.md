@@ -11,6 +11,8 @@ Rules for this phase:
 
 ## 141. Show where it hurts
 
+**Built December 22, 2026.**
+
 - **See:** A body picture, front and back. Tap where it hurts, then pick what it feels like (sharp, sore, itchy, tight), when it started and how much, using faces or words. Show it full screen or print it for a real visit.
 - **How:** `body-map.js` holds the areas and words. The picture is a plain figure in neutral clothes, with a list of body parts for people who don't use the picture.
 - **Files:**
@@ -23,6 +25,8 @@ Rules for this phase:
 
 ## 142. My visit card and hospital card
 
+**Built December 22, 2026.**
+
 - **See:** Two cards to fill in with pictures. The visit card has my questions and what I want to talk about. The hospital card has how I communicate, what helps me, what upsets me, and who to call.
 - **How:** Starts from "About me" in `my-tools.js`. The person picks what goes on each card. Prints on one page.
 - **Files:**
@@ -34,6 +38,8 @@ Rules for this phase:
 
 ## 143. Three new visits: eyes, a blood test and a vaccine
 
+**Built December 22, 2026.** The three visits are also picture routines in My day. A story now offers its routine when it ends.
+
 - **See:** What each visit looks like, step by step, with real photos where free ones exist. You can ask for a break, a numbing cream, a support person or another day.
 - **How:** Three stories, three step-by-step previews that can be added to My day, and one eye clinic scene.
 - **Files:** Changed: `src/job-community.js`, `src/places-art.js`, `src/day.js`, `src/photo-pack.js`, `scripts/fetch-photos.js`
@@ -44,6 +50,8 @@ Rules for this phase:
 
 ## 144. A stay in the hospital
 
+**Built December 22, 2026.** Three chapters in `chapters-more.js`. A hospital card changes a line in each one.
+
 - **See:** Three short chapters: getting ready and packing, a night on the ward (call button, noise, strangers) and going home with instructions.
 - **How:** A short arc in `chapters.js` with one new scene. The hospital card from 142 changes how staff speak to you.
 - **Files:** Changed: `src/chapters.js`, `src/places-art.js`
@@ -52,6 +60,8 @@ Rules for this phase:
 - **Needs:** 111, 142
 
 ## 145. Reading a food label
+
+**Built December 22, 2026.**
 
 - **See:** Find what matters on a label: is my allergy in it, is it still good, how do I store it, how long do I cook it? Practice at the store shelf and in your own fridge.
 - **How:** `food-labels.js` holds 12 made-up products. The allergy check uses `recipes.allergiesFrom`. Calories and weight are not part of it.
@@ -64,6 +74,8 @@ Rules for this phase:
 
 ## 146. Move my way
 
+**Built December 22, 2026.**
+
 - **See:** Short, friendly movement: stretches, chair moves, dancing, a walk around the block. Your character does each move. Pick standing or seated and slow or lively. Stop whenever you like.
 - **How:** `movement.js` holds 16 moves as poses for the character. Music is made with Web Audio. It doesn't count, time or score anything.
 - **Files:**
@@ -75,6 +87,8 @@ Rules for this phase:
 
 ## 147. Winding down
 
+**Built December 22, 2026.** It is a screen of its own.
+
 - **See:** Build an evening routine from pictures: put the phone away, dim the lights, wash, read, breathe. The screen turns warm and quiet as you go. A story covers a noisy night and asking for quiet.
 - **How:** A My day template plus a "Good night" view that uses the evening sky and the quiet sounds.
 - **Files:** Changed: `src/day.js`, `src/ui-day.js`, `src/sky.js`, `src/job-community.js`
@@ -83,6 +97,8 @@ Rules for this phase:
 - **Needs:** none
 
 ## 148. My calm plan
+
+**Built December 22, 2026.**
 
 - **See:** A picture plan with four parts: what bothers me, how I look when it builds up, what helps me, and what I want people to do. Practice using it in two stories. Show it full screen or print it as a wallet card.
 - **How:** `calm-plan.js` builds on the feelings check. The person writes it and owns it. Supporters see tips on helping without taking over.
@@ -96,6 +112,8 @@ Rules for this phase:
 
 ## 149. Big changes and loss
 
+**Built December 22, 2026.** The memory page has its own file.
+
 - **See:** Six gentle stories: a favorite staff person leaves, moving, a pet dies, someone in the family dies, a friend moves away, a program closes. There's a memory page for photos and words.
 - **How:** Stories with no right answer: every feeling is fine. The memory page uses `photo-store.js`. The staff course on grief links to them.
 - **Files:** Changed: `src/job-community.js`, `src/album.js`, `src/staff-academy.js`
@@ -104,6 +122,8 @@ Rules for this phase:
 - **Needs:** 111
 
 ## 150. A better Quiet space
+
+**Built December 22, 2026.**
 
 - **See:** Choose what helps: slow breathing shapes, floating lights, rain, a fish tank, a sorting tray, or nothing at all. Dim the screen. Leave when you're ready.
 - **How:** `quiet-space.js` holds eight calm activities drawn on canvas or with Web Audio. The last choice is remembered. It opens from every screen and returns to the same spot.

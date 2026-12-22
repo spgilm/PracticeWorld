@@ -30,7 +30,7 @@ test("follow a day, say it’s not for me, and take it back",async({page})=>{
   const d=page.getByRole("dialog",{name:"Follow a day at work"});
   for(let i=0;i<5;i++) await press(d,"Next"); await press(d,"What do I think?"); await press(d,"Not for me"); await press(d,"See this job in the Career explorer");
   const c=page.getByRole("dialog",{name:"Career explorer"}); await press(c,"Back to all jobs"); await expect(c.locator("[data-career]").last()).toContainText("Stocker"); await expect(c.locator("[data-career]").last()).toContainText("Not for me");
-  await c.locator('[data-career="stocker"]').click(); await press(c,"Not for me"); await press(c,"Back to all jobs"); await expect(c.locator("[data-career]").last()).not.toContainText("Stocker");
+  await c.locator('[data-career="stocker"]').click(); await press(c.getByRole("group",{name:"What do you think?"}),/Not for me/); await press(c,"Back to all jobs"); await expect(c.locator("[data-career]").last()).not.toContainText("Stocker");
 });
 test("a whole market day by keyboard",async({page})=>{
   await page.goto(url); await page.evaluate(()=>openSmallBusiness());

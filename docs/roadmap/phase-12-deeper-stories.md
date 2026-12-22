@@ -81,6 +81,8 @@ Today there are 151 stories. Each has 6 to 8 steps, and most have one main path.
 
 ## 115. Story chapters: Getting around on my own
 
+**Built December 22, 2026.** The chapters are in `chapters-more.js`. A card or a picture of the map from chapter 1 helps in chapter 4.
+
 - **See:** Five connected chapters: planning a first trip with a coach, riding with someone, riding alone, a detour, and teaching a friend the route.
 - **How:** A new arc in `chapters.js`, using the map in `travel.js` and the bus, street and station scenes. Choices carry over: a card you made in chapter 1 helps in chapter 4.
 - **Files:** Changed: `src/chapters.js`, `src/ui-chapters.js`, `src/travel.js`
@@ -89,6 +91,8 @@ Today there are 151 stories. Each has 6 to 8 steps, and most have one main path.
 - **Needs:** 111
 
 ## 116. Story chapters: A new friendship
+
+**Built December 22, 2026.** The texts are told in the story. A button at the end opens the texting practice.
 
 - **See:** Five chapters: meeting at a club, texting, making plans, a misunderstanding and repairing it, and a birthday.
 - **How:** Uses the text, call and conversation screens inside the arc. Saying no, needing space and ending a friendship are all respected endings.
@@ -99,6 +103,8 @@ Today there are 151 stories. Each has 6 to 8 steps, and most have one main path.
 
 ## 117. Story chapters: My health, my say
 
+**Built December 22, 2026.** A visit card made in the health tools counts, so the doctor has read it.
+
 - **See:** Five chapters: noticing something is wrong, booking a visit, telling the doctor, choosing between two options, and following up.
 - **How:** The body map and question card (141, 142) made in chapter 1 are used in chapter 3. A support person can be there, and the player decides when they speak.
 - **Files:** Changed: `src/chapters.js`, `src/places-art.js`
@@ -108,6 +114,8 @@ Today there are 151 stories. Each has 6 to 8 steps, and most have one main path.
 - **Watch:** No real medical advice. Symptoms stay ordinary, and the story ends with asking a real clinician.
 
 ## 118. Story chapters: Speaking up
+
+**Built December 22, 2026.**
 
 - **See:** Five chapters: something isn't fair, finding others who agree, planning what to say, the meeting, and what changed.
 - **How:** Uses the speak-up cards and the letter builder (160). The result is partly good, partly "keep trying", as in real life.

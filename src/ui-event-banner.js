@@ -9,6 +9,7 @@ function townEventBanner() {
   const go=button("Go to the "+event.title.toLowerCase(),()=>openTownEvent(event.id),"vs-primary town-event-go");
   go.dataset.secondaryScan="true";
   const gift=button("Today’s surprise",()=>openSurprise(),"town-event-gift");
+  gift.dataset.secondaryScan="true";
   box.append(pictureTiles.figure([event.setting,"Gus/wave"],{wide:true,phase:event.id==="lights"?"evening":"day"}),text,go,gift);
   return box;
 }

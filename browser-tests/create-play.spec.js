@@ -32,12 +32,12 @@ test("fill a crossword with hints, and each box says where it is",async({page})=
 });
 test("two people take turns, and whose turn it is gets said",async({page})=>{
   await page.goto(url); await page.evaluate(()=>openTogether()); const d=page.getByRole("dialog",{name:"Play together"}); await d.getByRole("textbox",{name:"First name (optional)"}).fill("Ava"); await d.getByRole("textbox",{name:"Second name (optional)"}).fill("Leo");
-  await d.getByRole("button",{name:/Four in a row/}).click(); const turn=d.getByRole("status"); await expect(turn).toHaveText("Ava, it’s your turn."); await press(d,"Drop in column 1"); await expect(turn).toHaveText("Leo, it’s your turn.");
+  await d.getByRole("button",{name:/Four in a row/}).click(); const turn=d.locator(".together-turn"); await expect(turn).toHaveText("Ava, it’s your turn."); await press(d,"Drop in column 1"); await expect(turn).toHaveText("Leo, it’s your turn.");
   for(const c of [2,1,2,1,2,1]) await press(d,"Drop in column "+c); await expect(turn).toContainText("Ava won. Good game");
 });
 test("a character answers in checkers and says what it is thinking",async({page})=>{
   await page.goto(url); await page.evaluate(()=>openTogether()); const d=page.getByRole("dialog",{name:"Play together"}); await press(d,"Me and Bea"); await d.getByRole("button",{name:/Checkers/}).click();
-  await d.locator(".checkers-board button:not([disabled])").first().click(); await d.locator(".checkers-board .is-to").first().click(); await expect(d.locator(".together-said")).toContainText("Bea: “"); await expect(d.getByRole("status")).toHaveText("Your turn.");
+  await d.locator(".checkers-board button:not([disabled])").first().click(); await d.locator(".checkers-board .is-to").first().click(); await expect(d.locator(".together-said")).toContainText("Bea: “"); await expect(d.locator(".together-turn")).toHaveText("Your turn.");
 });
 test("cook pancakes: safety steps have no skip, and the stove is off at the end",async({page})=>{
   await page.emulateMedia({reducedMotion:"reduce"}); await page.goto(url); await page.evaluate(()=>openCookAlong("pancakes")); const d=page.getByRole("dialog",{name:"Cook it on screen"}), act=d.locator(".cook-act");
@@ -54,6 +54,6 @@ test("make a comic, and every box has words for screen readers",async({page})=>{
   await page.goto("about:blank"); await page.goto(link); await expect(page.getByRole("dialog",{name:"A shared comic"})).toContainText("The end");
 });
 test("teach a turtle to sit, in words as well as pictures; and open today’s surprise from Home",async({page})=>{
-  await page.goto(url); await page.evaluate(()=>openPetSchool()); const d=page.getByRole("dialog",{name:"Pet school"}); await press(d,"Turtle"); await press(d,"Sit"); await press(d,"Say it louder"); await expect(d.getByRole("status")).toContainText("Loud words don’t help"); for(const t of ["Take a short break","Show it with a treat","Say the word once, then wait","Say “Good!” right away and give a treat"]) await press(d,t); await expect(d.getByRole("status")).toContainText("learned “Sit”");
+  await page.goto(url); await page.evaluate(()=>openPetSchool()); const d=page.getByRole("dialog",{name:"Pet school"}); await press(d,"Turtle"); await press(d,"Sit"); await press(d,"Say it louder"); await expect(d.locator(".lesson-feedback")).toContainText("Loud words don’t help"); for(const t of ["Take a short break","Show it with a treat","Say the word once, then wait","Say “Good!” right away and give a treat"]) await press(d,t); await expect(d.locator(".lesson-feedback")).toContainText("learned “Sit”");
   await page.keyboard.press("Escape"); await page.evaluate(()=>openSurprise()); const s=page.getByRole("dialog",{name:"Today’s surprise"}); await s.locator("summary").click(); await expect(s.locator("details .lesson-entry")).toHaveCount(6);
 });

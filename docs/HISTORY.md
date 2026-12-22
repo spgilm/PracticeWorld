@@ -35,3 +35,5 @@ This narrative is a summary, not a replacement for exact CI logs. No actual part
 - December 21, 2026. Completed the Phase 8 implementation through the local supervisor dashboard. See the [handoff](PHASE_8_HANDOFF.md) for commit links, QA evidence, remaining deployment gaps and Phase 9 priorities.
 
 - December 22, 2026. Planned items 101–200 in build-ready detail ([roadmap](ROADMAP.md)). The finished items 1–100 moved to the [archive](archive/ROADMAP-100-steps-2026-12.md).
+
+- December 22, 2026. Built items 101–106 and 111–181 of the second hundred: stories that remember, a story maker, a practice phone, health and rights tools, a street to walk, an apartment, five more jobs, a work week, a job site, a paint studio, puzzles, games for two, cooking on screen, a garden, comics and pet school. See the [handoff](PHASE_8_HANDOFF.md).
