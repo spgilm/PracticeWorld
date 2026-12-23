@@ -32,6 +32,7 @@ const DEEP={
   "lessons-student":[["openLessons","student"]], "lessons-staff":[["openLessons","staff"]], situations:[["openLessons","student",true]],
   situation:[["openLessons","student",true],"Join a conversation"], "staff-practice":[["showStaff"]], workday:[["openWorkday"],"Food service"],
   "picture-edit":[["openSceneMaker"],"Surprise me"], "picture-kept":[["openSceneMaker"],"Start with the park","Keep my picture"], "street-clues":[["openStreet","cafe"],"Follow some clues"],
+  "story-takes":[["openSkillsPractice","skill-dg-answer"],".story-takes summary"], "story-later":[["openSkillsPractice","skill-out-three"],"Start later in this story"],
   chapter:[["openChapters","first-job",0]], "my-stories":[["openSkillsPractice","skill-first-day"],"Put on my list","Back to scenarios","My stories"],
   "kit-card":[["openKits","care"],"Knock and wait for my answer","Next","Skip this part","Skip this part","See my card"], "kit-compare":[["openKits","homes"],"Go and look","Look at the next one","See them side by side"],
   "staff-task":[["openStaffAcademy"],'[data-tool="desk"]','[data-item="handover"]'], "staff-note":[["openStaffAcademy"],'[data-tool="desk"]','[data-item="late-note"]'],

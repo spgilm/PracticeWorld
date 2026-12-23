@@ -441,6 +441,22 @@ const storyChapters = (() => {
     delete now[arcId];
     return now;
   }
+  /** Goes back to one chapter: that one and the later ones are open to finish again, and what they left behind is forgotten. */
+  function rewind(progress, arcId, index) {
+    const now = clean(progress),
+      arc = arcOf(arcId);
+    if (!arc || !now[arcId] || !(index > 0)) return restart(progress, arcId);
+    const gone = arc.chapters.slice(index),
+      sets = gone.flatMap(ch =>
+        Object.values(ch.nodes).flatMap(n => (n.choices || []).flatMap(c => [c, ...(c.or || [])].flatMap(r => Object.keys(r.sets || {}))))
+      ),
+      ids = gone.map(ch => ch.id);
+    now[arcId] = {
+      done: now[arcId].done.filter(id => !ids.includes(id)),
+      flags: Object.fromEntries(Object.entries(now[arcId].flags).filter(([name]) => !sets.includes(name)))
+    };
+    return now;
+  }
   /** The remembered line for a node: the first flag that is set wins. */
   function recall(node, flags) {
     for (const [flag, line] of Object.entries(node.recall || {})) if (flags?.[flag] === true) return line;
@@ -469,7 +485,7 @@ const storyChapters = (() => {
     now[arcId] = { done, flags: { ...entry.flags, ...flags } };
     return now;
   }
-  return { arcs, fresh, clean, isOpen, recall, memories, remembered, restart, flagsFrom, finish, arcOf };
+  return { arcs, fresh, clean, isOpen, recall, memories, remembered, restart, rewind, flagsFrom, finish, arcOf };
 })();
 if (typeof module === "object" && module.exports) module.exports = storyChapters;
 else globalThis.storyChapters = storyChapters;

@@ -946,3 +946,12 @@ audio.interview-video{background:none;border:0}
 ol.desk-sheet{padding:12px 16px 12px 2.4em;border:2px solid #c9b48a;border-radius:14px;background:#fffaf0;color:#2b2a26}
 .desk-sheet .is-now{font-weight:700}
 .shift-before{padding:10px 14px;border-left:6px solid #d2a63c;border-radius:0 12px 12px 0;background:#fff8e2;color:#2b2a26}
+
+/* Stories: length, what each choice takes, what came first, who helped (roadmap items 213–237). */
+.story-size{display:block;opacity:.9}
+.story-takes{margin:10px 0}
+.story-takes summary,.chapter-rewind summary{min-height:48px;padding:12px 0;font-weight:800;cursor:pointer;box-sizing:border-box}
+.story-takes li,.story-helped li{margin:6px 0}
+.story-before{padding-left:1.4em}
+.story-before li{margin:10px 0}
+.story-before p{margin:2px 0}

@@ -69,6 +69,18 @@ function openChapters(arcId, chapterIndex) {
       if (done.length) box.append(memoryOf(arc, progress));
       page.append(box);
     }
+    if (Object.values(progress).some(a => a.done.length)) {
+      const all = button("Start every series again", () => {
+        const old = chapterProgress.load();
+        chapterProgress.save(storyChapters.fresh());
+        list();
+        undoNote("Every series starts from chapter 1.", () => {
+          chapterProgress.save(old);
+          list();
+        });
+      });
+      page.append(all);
+    }
     page.querySelector('[data-arc="' + open.id + '"]')?.focus();
   }
   /** What the series remembers, in words, and a way to start it over. */
@@ -101,6 +113,27 @@ function openChapters(arcId, chapterIndex) {
       box.append(h, ul);
     } else box.append(h, el("p", "Nothing yet. Some choices come back in a later chapter."));
     box.append(again);
+    // Back to one chapter (item 239). The chapters before it stay finished.
+    const finished = arc.chapters.map((ch, i) => [ch, i]).filter(([ch, i]) => i > 0 && progress[arc.id].done.includes(ch.id));
+    if (finished.length) {
+      const back = el("details", undefined, "chapter-rewind");
+      back.append(
+        el("summary", "Go back to one chapter"),
+        el("p", "That chapter and the later ones start fresh. The ones before it stay as they are.", "vs-note"),
+        ...finished.map(([ch, i]) =>
+          button("Go back to chapter " + (i + 1) + ": " + ch.title, () => {
+            const old = chapterProgress.load();
+            chapterProgress.save(storyChapters.rewind(old, arc.id, i));
+            list(arc.id);
+            undoNote("You are back at chapter " + (i + 1) + ".", () => {
+              chapterProgress.save(old);
+              list(arc.id);
+            });
+          })
+        )
+      );
+      box.append(back);
+    }
     return box;
   }
   function play(arc, index) {

@@ -88,6 +88,46 @@ const storyShelf = {
     }
   }
 };
+/** A journal of endings, only when someone turned it on (story-extras.js). */
+const storyJournal = {
+  load() {
+    try {
+      return storyExtras.clean(JSON.parse(localStorage.getItem(storyExtras.KEY) || "{}"));
+    } catch {
+      return storyExtras.clean({});
+    }
+  },
+  keep(data) {
+    try {
+      localStorage.setItem(storyExtras.KEY, JSON.stringify(data));
+      return true;
+    } catch {
+      return false;
+    }
+  },
+  write(id, end) {
+    const now = this.load();
+    if (now.on) this.keep(storyExtras.write(now, id, end, activityLog.dayKey(new Date())));
+  }
+};
+/** Story places that have a door on Main Street: [door, its name in a sentence]. */
+const townDoors = Object.freeze({
+  cafe: ["cafe", "café"],
+  library: ["library", "library"],
+  store: ["store", "grocery store"],
+  thrift: ["thrift", "thrift store"],
+  pharmacy: ["pharmacy", "pharmacy"],
+  postoffice: ["postoffice", "post office"],
+  restaurant: ["restaurant", "restaurant"],
+  bank: ["bankbranch", "bank"],
+  salon: ["salon", "hair salon"],
+  gym: ["gym", "gym"],
+  theater: ["theater", "movie theater"],
+  urgentcare: ["urgentcare", "urgent care"],
+  station: ["station", "train station"],
+  centerhall: ["communitycenter", "community center"],
+  idoffice: ["idoffice", "ID office"]
+});
 /**
  * @param {HTMLElement} page Where to draw. Its contents are replaced at each step.
  * @param {object} story A story for engine.js with `title`, `setting`, `cast` and an optional `card`.
@@ -167,18 +207,26 @@ function storyPlayer(page, story, opts = {}) {
       )
     );
     const pick = index => take(path, index);
-    if (!view.end) words.append(choicesFor(view, state, level, pick), sayItMyWay(view, pick));
+    if (!view.end) words.append(choicesFor(view, state, level, pick), ...takesBox(state.node), sayItMyWay(view, pick));
     const nav = el("div", undefined, "day-actions");
     if (path.length > 1) nav.append(button("Go back one step", () => play(path.slice(0, -1))));
     if (path.length > 1 && !view.end && opts.authored === true) nav.append(saveButton(path));
+    if (path.length === 1 && !view.end && opts.authored === true) {
+      const middle = storyExtras.later(story, E, opts.facts);
+      if (middle) nav.append(button("Start later in this story", () => startLater(middle)));
+    }
     if (view.end) {
       savedPlaces.drop(story.id);
       if (!finished.includes(path)) finished.push(path);
+      if (opts.authored === true) storyJournal.write(story.id, state.node);
       // On a laptop the map goes under the picture and the buttons under the words. On a phone they follow the words.
       words.parentElement.classList.add("is-end");
       words.after(pathBox(path, storyEndings.add(story.id, state.node)));
       nav.append(button("Try it again", () => play([begin()])));
       if (opts.authored === true && ownFollowups.has(story.id)) nav.append(scenarioFollowupButton(story.id, view.text, false, now));
+      // The place itself, on Main Street (item 240).
+      const door = opts.authored === true && townDoors[now.setting];
+      if (door) nav.append(button("Go to the " + door[1] + " on Main Street", () => openStreet(door[0])));
       // The same thing in real life, as picture steps for My day.
       const routine = dayKit.library.find(a => a.practice === story.id.replace("skill-", "skill:"));
       if (routine)
@@ -194,6 +242,43 @@ function storyPlayer(page, story, opts = {}) {
     else words.append(nav, ...(path.length > 2 ? [choicesSoFar(path, "My choices so far")] : []), helpBox(path));
     if (path.length === 1 && !view.end) opts.onStart?.(nav);
     if (view.end) opts.onEnd?.(state, nav, words);
+    heading.focus();
+  }
+  /** What each choice takes, for the steps where we wrote it down. It is there to open, and no choice is marked as better (item 218). */
+  function takesBox(node) {
+    const rows = opts.authored === true ? storyExtras.takes(story, node) : [];
+    if (!rows.length) return [];
+    const box = el("details", undefined, "story-takes"),
+      list = el("ul");
+    for (const r of rows) {
+      const li = el("li");
+      li.append(el("strong", r.label + ": "), document.createTextNode(r.takes));
+      list.append(li);
+    }
+    box.append(el("summary", "What does each one take?"), list);
+    return [box];
+  }
+  /** A shorter practice: what happened first, in words, and then the last big choice (item 237). */
+  function startLater(path) {
+    stopSpeech();
+    const now = placeOf(path),
+      heading = el("h3", story.title + " · What happened first"),
+      list = el("ol", undefined, "story-before"),
+      nav = el("div", undefined, "day-actions"),
+      { scene, words } = storySpread(page, heading);
+    heading.tabIndex = -1;
+    scene.append(sceneWithPeople(now.setting, "role-scene", now.cast));
+    path.at(-1).history.forEach((h, i) => {
+      const li = el("li");
+      li.append(el("p", E.look(story, path[i]).text), el("p", "You chose: " + h.label), el("p", h.feedback));
+      list.append(li);
+    });
+    nav.append(
+      button("Start here", () => play(path), "vs-primary"),
+      button("Start at the beginning", () => play([begin()]))
+    );
+    if (opts.back) nav.append(button(opts.back.label, opts.back.fn));
+    words.append(el("p", "This is one way it could have started. You can go back and change it."), list, nav);
     heading.focus();
   }
   /** Close the story now and go on from here another day. Only the choices are kept. */
@@ -280,116 +365,6 @@ function storyPlayer(page, story, opts = {}) {
     words.append(box);
     heading.textContent = story.title + " · Something happens";
     heading.focus();
-  }
-  /** Answer in your own words. The words stay on this screen. */
-  function sayItMyWay(view, pick) {
-    const box = el("details", undefined, "say-it"),
-      input = el("input"),
-      label = el("label", "What would you say or do?", "vs-field"),
-      note = el("p", undefined, "vs-note"),
-      ask = el("div", undefined, "say-it-maybe");
-    box.append(el("summary", "Say it my way"));
-    input.maxLength = 160;
-    input.autocomplete = "off";
-    label.append(input);
-    note.setAttribute("role", "status");
-    const send = () => {
-      ask.replaceChildren();
-      if (!input.value.trim()) {
-        note.textContent = "Type something first, or pick an answer above.";
-        return;
-      }
-      const found = sayIt.match(view.choices, input.value);
-      if (found) {
-        pick(view.choices[found.at].index);
-        return;
-      }
-      // Not sure: ask, and never choose for the person.
-      const close = sayIt.maybe(view.choices, input.value);
-      note.textContent = close.length
-        ? close.length > 1
-          ? "I’m not sure which one you mean. Is it one of these?"
-          : "I’m not sure. Is this what you mean?"
-        : "I’m not sure what you mean. Try a few other words, or pick an answer above.";
-      if (!close.length) return;
-      ask.append(
-        ...close.map(at => button(view.choices[at].label, () => pick(view.choices[at].index), "lesson-answer")),
-        button("No, something else", () => {
-          ask.replaceChildren();
-          note.textContent = "Okay. Try other words, or pick an answer above.";
-          input.focus();
-        })
-      );
-    };
-    input.addEventListener("keydown", e => {
-      if (e.key === "Enter") {
-        e.preventDefault();
-        send();
-      }
-    });
-    const row = el("div", undefined, "day-actions");
-    row.append(button("Say it", send, "vs-primary"));
-    row.append(
-      button("Use my talk board message", () => {
-        const text = aacBoards.sentence(sharedDraft);
-        if (text) {
-          input.value = text;
-          input.focus();
-        } else openTalkBoard();
-      })
-    );
-    const Listen = window.SpeechRecognition || window.webkitSpeechRecognition;
-    if (Listen) row.append(button("Speak", () => speak(Listen, input, note, send, box)));
-    box.append(label, row, note, ask);
-    return box;
-  }
-  /** Some browsers send speech to a company to turn it into words, so ask once before the first time. */
-  function speak(Listen, input, note, send, box) {
-    const allowed = practiceSettings.flag("practiceworld.speech-input.v1", false);
-    if (!allowed.get()) {
-      const ask = el("div", undefined, "speech-ask");
-      ask.append(
-        el("p", "Your browser may send your voice to its maker to turn it into words. PracticeWorld doesn’t keep it."),
-        button(
-          "Okay, use my voice",
-          () => {
-            allowed.set(true);
-            ask.remove();
-            speak(Listen, input, note, send, box);
-          },
-          "vs-primary"
-        ),
-        button("No, I’ll type", () => {
-          ask.remove();
-          input.focus();
-        })
-      );
-      if (!box.querySelector(".speech-ask")) box.append(ask);
-      ask.querySelector("button").focus();
-      return;
-    }
-    stopSpeech();
-    const ear = new Listen();
-    ear.lang = "en-US";
-    ear.interimResults = false;
-    ear.maxAlternatives = 1;
-    note.textContent = "Listening…";
-    ear.onresult = e => {
-      input.value = e.results[0][0].transcript;
-      note.textContent = "";
-      send();
-    };
-    ear.onerror = () => {
-      note.textContent = "I didn’t hear that. Try again, or type it.";
-    };
-    ear.onend = () => {
-      if (note.textContent === "Listening…") note.textContent = "I didn’t hear anything. Try again, or type it.";
-    };
-    try {
-      ear.start();
-    } catch {
-      note.textContent = "The microphone isn’t ready. You can type it.";
-    }
   }
   /** Each choice with what followed, and a way back to it. During a story the list is only made when someone opens it. */
   function choicesSoFar(path, title, now = false) {
@@ -528,6 +503,13 @@ function storyPlayer(page, story, opts = {}) {
       row.append(two);
     }
     if (row.childElementCount) box.append(row);
+    // Who helped, in the person's own story. Doing it alone and getting help are both fine (items 223 and 228).
+    const help = storyExtras.helped(path.at(-1).history.map(h => h.label));
+    if (opts.authored === true && help.length) {
+      const list = el("ul", undefined, "story-helped");
+      for (const h of help) list.append(el("li", h.name));
+      box.append(el("p", "This time:"), list);
+    }
     box.append(choicesSoFar(path, "See my choices", true));
     if (found > 1) {
       const list = el("ul"),

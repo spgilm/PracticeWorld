@@ -53,7 +53,11 @@ function openSkillsPractice(storyId) {
     ends.setAttribute("aria-hidden", "true");
     entry.setAttribute("aria-describedby", ends.id);
     entry.dataset.story = story.id;
-    words.append(el("span", story.title), ends);
+    const size = el("small", storyExtras.length(story), "story-size");
+    size.id = "size-" + story.id;
+    size.setAttribute("aria-hidden", "true");
+    entry.setAttribute("aria-describedby", ends.id + " " + size.id);
+    words.append(el("span", story.title), ends, size);
     entry.append(sceneWithPeople(story.setting, "practice-thumbnail", story.cast), words);
     return entry;
   }
@@ -84,6 +88,50 @@ function openSkillsPractice(storyId) {
       el("span", parts.join(", "))
     );
     return bar;
+  }
+  /** Endings by day, if someone wants to keep them (item 233). Off until they turn it on, and it holds no words of theirs. */
+  function journal(section) {
+    const data = storyJournal.load(),
+      keep = (next, said) => {
+        storyJournal.keep(next);
+        announce(said);
+        showShelf(true);
+      };
+    if (!data.on) {
+      section(
+        "My story journal",
+        "Off. If you turn it on, this device keeps the day and the ending of each story.",
+        button("Turn on my journal", () => keep({ ...data, on: true }, "Your journal is on."))
+      );
+      return;
+    }
+    const lines = data.days
+      .map((d, at) => ({ ...d, at, story: byId(d.id) }))
+      .filter(d => d.story?.nodes[d.end])
+      .reverse()
+      .map(d => {
+        const box = el("div", undefined, "my-note");
+        box.append(
+          el(
+            "strong",
+            new Date(d.day + "T12:00:00").toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" }) +
+              " · " +
+              d.story.title
+          ),
+          el("p", d.story.nodes[d.end].text),
+          named("Delete this line", d.story, () => keep(storyExtras.drop(data, d.at), "That line is gone."))
+        );
+        return box;
+      });
+    section(
+      "My story journal",
+      lines.length ? "Only on this device." : "Your journal is on. Play a story, and its ending shows up here.",
+      ...lines,
+      button("Turn off my journal", () =>
+        keep({ ...data, on: false }, "Your journal is off. What you kept is still here if you turn it on again.")
+      ),
+      ...(lines.length ? [button("Delete my whole journal", () => keep({ on: true, days: [] }, "Your journal is empty."))] : [])
+    );
   }
   function showShelf(focus) {
     stopSpeech();
@@ -166,6 +214,7 @@ function openSkillsPractice(storyId) {
           return box;
         })
       );
+    journal(section);
     if (now.ended.length) {
       const endings = now.ended.reduce((sum, story) => sum + storyEndings.of(story.id).length, 0),
         clear = button("Forget the endings I found", () => {

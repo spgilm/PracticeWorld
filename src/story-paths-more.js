@@ -453,7 +453,11 @@ const storyPathsMore = (() => {
       "ready.0": [or("twice", "It pinches. “I’m sorry,” says Casey. “I missed. I need to try again.”")],
       twice: n("You were brave, and now it’s going to happen again.", [
         c("Say “Okay. The other arm, please”", "done", "This time it works. Two seconds."),
-        c("Ask for someone else to do it", "hand", "“Of course,” says Casey. Someone new comes, and your support person holds your hand."),
+        c(
+          "Ask for someone else to do it",
+          "hand",
+          "“Of course,” says Casey. Someone new comes. “Want my hand?” asks your support person. You take it."
+        ),
         c("Say “No more today”", "notoday", "“Okay,” says Casey. “You can say that.”")
       ])
     },

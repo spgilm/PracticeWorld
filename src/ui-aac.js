@@ -108,29 +108,39 @@ function refreshSharedAAC(startPage, near = null) {
   const draw = () => {
     bar.textContent = sharedDraft.length ? kit.sentence(sharedDraft) : "Tap words to build a message.";
     bar.classList.toggle("is-empty", !sharedDraft.length);
+    undo.setAttribute("aria-disabled", String(!before.length));
   };
   const say = text => {
     if (text) practiceAudio.readText(text);
   };
+  /** Every change can be taken back, a cleared message too (item 255). The old messages go away with the board. */
+  const before = [],
+    undo = button("Undo", () => {
+      if (!before.length) return;
+      sharedDraft = before.pop();
+      draw();
+      announce(sharedDraft.length ? "Your message is back." : "Your message is empty.");
+    });
+  const change = next => {
+    if (next.length === sharedDraft.length) return;
+    before.push(sharedDraft);
+    if (before.length > 30) before.shift();
+    sharedDraft = next;
+    draw();
+  };
   const actions = el("div", undefined, "talk-actions");
   actions.append(
     button("Say it", () => say(kit.sentence(sharedDraft)), "talk-say"),
-    button("Delete last word", () => {
-      sharedDraft = sharedDraft.slice(0, -1);
-      draw();
-    }),
-    button("Clear", () => {
-      sharedDraft = [];
-      draw();
-    })
+    button("Delete last word", () => change(sharedDraft.slice(0, -1))),
+    button("Clear", () => change([])),
+    undo
   );
   function tap(text) {
     if (sharedDraft.length >= 24) {
       announce("The message is full. Say it or clear it first.");
       return;
     }
-    sharedDraft = [...sharedDraft, text];
-    draw();
+    change([...sharedDraft, text]);
     if (choices.say) say(text);
   }
   /** Words as a grid. One Tab stop; arrow keys move between words. */
@@ -171,7 +181,8 @@ function refreshSharedAAC(startPage, near = null) {
     quick: ["Quick words", kit.quick],
     feelings: ["Feelings", kit.feelings],
     senses: ["Senses", kit.senses],
-    phrases: ["Phrases", kit.sayings]
+    phrases: ["Phrases", kit.sayings],
+    partner: ["Words for the person I’m talking with", kit.partner]
   };
   function show(key) {
     body.dataset.page = key;
@@ -254,6 +265,12 @@ function refreshSharedAAC(startPage, near = null) {
           announce("Choose a new word up to 40 characters.");
         }
       });
+    // Which board a saved word goes on: one for each activity, if someone likes (item 247).
+    const where = el("select"),
+      whereLabel = el("label", "Save it on", "vs-field"),
+      names = [...new Set(["My words", ...kit.load().map(b => b.name), ...kit.activities])];
+    for (const n of names) where.append(new Option(n, n));
+    whereLabel.append(where);
     const row = el("div", undefined, "talk-add");
     row.append(
       add("Add for now", text => {
@@ -263,14 +280,14 @@ function refreshSharedAAC(startPage, near = null) {
       add("Save on this device", text => {
         if (!text) throw new Error("empty");
         const boards = kit.load(),
-          own = boards.find(b => b.name === "My words");
+          own = boards.find(b => b.name === where.value);
         if (own) {
           if (own.cells.length >= 24 || own.cells.some(c => c.text === text)) throw new Error("full or there");
           own.cells.push({ text, pic: "⭐" });
         } else if (boards.length >= 6) throw new Error("full");
-        else boards.push({ name: "My words", cells: [{ text, pic: "⭐" }] });
+        else boards.push({ name: where.value, cells: [{ text, pic: "⭐" }] });
         kit.save(boards);
-        announce(text + " was saved.");
+        announce(text + " was saved on " + where.value + ".");
       })
     );
     const form = el("details", undefined, "talk-make"),
@@ -314,7 +331,20 @@ function refreshSharedAAC(startPage, near = null) {
         "vs-primary"
       )
     );
-    body.replaceChildren(...parts, label, row, form);
+    const own = kit.load(),
+      print = button("Print my words", () =>
+        printSheet(
+          "My words",
+          own.map(b => {
+            const box = el("section"),
+              ul = el("ul");
+            for (const c of b.cells) ul.append(el("li", c.pic + " " + c.text));
+            box.append(el("h3", b.name), ul);
+            return box;
+          })
+        )
+      );
+    body.replaceChildren(...parts, label, whereLabel, row, ...(own.length ? [print] : []), form);
   }
   // Choices for this board, kept for each schedule profile.
   const settings = el("details", undefined, "aac-settings"),
@@ -341,20 +371,36 @@ function refreshSharedAAC(startPage, near = null) {
     row.append(box, document.createTextNode(text));
     return row;
   };
+  // One tap to end a talk, with no reason given (item 256). The words can be changed.
+  const leave = button("I want to stop talking", () => say(choices.bye), "talk-break"),
+    bye = el("input"),
+    byeLabel = el("label", "What “I want to stop talking” says", "vs-field");
+  bye.maxLength = 80;
+  bye.value = choices.bye;
+  bye.onchange = () => {
+    choices.bye = bye.value.trim() || kit.BYE;
+    bye.value = choices.bye;
+    choices.save({ bye: choices.bye });
+  };
+  byeLabel.append(bye);
+  const first = startPage && (startPage !== "partner" || choices.partner) ? startPage : choices.start;
   const size = () => body.classList.toggle("large-tiles", choices.large);
   settings.append(
     el("summary", "Board settings · " + profile),
     startLabel,
     check("Larger tiles", "large", size),
     check("Say each word when I tap it", "say"),
+    byeLabel,
+    check("Show a page for the person I’m talking with", "partner", () => refreshSharedAAC(body.dataset.page, near)),
     el("p", "These choices belong to the " + profile + " schedule profile.")
   );
   root.replaceChildren(
     header,
     bar,
     actions,
-    pageChoices("Boards", kit.pages, startPage || choices.start, show),
+    pageChoices("Boards", choices.partner ? [...kit.pages, ["partner", "For my partner"]] : kit.pages, first, show),
     body,
+    leave,
     button("Request a break", () => document.getElementById("pause").click(), "talk-break"),
     settings,
     ...manualScanControls(root)

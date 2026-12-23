@@ -21,6 +21,8 @@ The first of [items 201 to 500](docs/ROADMAP-201-500.md).
 - **Games and making things:** a picture maker that saves a file on the device, a café game for two, another ending for a comic, clues on Main Street, first letters, seasons in the garden, and "Pick something for me". Games for two ask both people before going on.
 - **Staff academy:** seven more staff talks (fifteen now), seven hands-on tasks about facts, notes and roles, shifts that remember earlier choices and end with a handoff, and follow-ups written for each of the 41 courses. The language can be changed inside a course.
 - **Sources and reviews:** where each course gets its facts, which state questions are still open, and a sheet for someone who can check a translation.
+- **Stories tell more about themselves:** how many choices they have, what each choice takes, and who helped. You can start later in a story, keep a journal of endings, or go back to one chapter.
+- **Talks take any answer:** tap, type, speak or use the talk board. The board has Undo, "I want to stop talking", and an extra page for a partner.
 - **The talk board knows more places:** home, a bank or office, a library, a salon, a gym, a theater and outside. In a story, the words for that place come first.
 - **What is saved here** lists everything the browser keeps, in plain words, with a way to delete one kind or all of it.
 - **Chapters say what they remember,** and one series can start again without the others.

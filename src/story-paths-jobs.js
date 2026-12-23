@@ -310,7 +310,11 @@ const storyPathsJobs = (() => {
         with: ["Mei"]
       }),
       wipe: n("Now your eyes really burn. You can’t see.", [
-        c("Say “I can’t see. Can someone help me?”", "rinse", "Mei takes your arm and walks you to the sink."),
+        c(
+          "Say “I can’t see. Can someone help me?”",
+          "rinse",
+          "“Can I take your arm?” asks Mei. You nod, and you walk to the sink together."
+        ),
         c("Find the sink by myself", "bump", "You bump into the counter with the knives on it.")
       ]),
       rinse: end("Cold water, two minutes, and you’re fine. Wash your hands before you touch your eyes."),

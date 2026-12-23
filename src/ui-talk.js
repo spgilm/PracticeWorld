@@ -31,33 +31,29 @@ function chatPlayer(box, script, opts = {}) {
       actions.append(scenarioFollowupButton(script.id, node.text));
       return;
     }
-    node.choices.forEach((c, i) =>
-      actions.append(
-        button(
-          c.label,
-          () => {
-            bubble("You", c.label, true);
-            // The same words can get another answer the next time, like in a real talk.
-            const key = script.id + "|" + state.node + "|" + i,
-              way = E.wayFor(script, state, i, [], chatWays.get(key));
-            chatWays.set(key, [...(chatWays.get(key) || []), way]);
-            state = E.select(script, state, i, way);
-            const said = state.history.at(-1).feedback;
-            if (said)
-              bubble(
-                script.nodes[state.node].speaker && script.nodes[state.node].speaker !== "Narrator"
-                  ? script.nodes[state.node].speaker
-                  : script.cast?.[0] || "",
-                said,
-                false
-              );
-            show();
-            actions.querySelector("button")?.focus();
-          },
-          "lesson-answer"
-        )
-      )
-    );
+    const say = i => {
+      const c = node.choices[i];
+      bubble("You", c.label, true);
+      // The same words can get another answer the next time, like in a real talk.
+      const key = script.id + "|" + state.node + "|" + i,
+        way = E.wayFor(script, state, i, [], chatWays.get(key));
+      chatWays.set(key, [...(chatWays.get(key) || []), way]);
+      state = E.select(script, state, i, way);
+      const said = state.history.at(-1).feedback;
+      if (said)
+        bubble(
+          script.nodes[state.node].speaker && script.nodes[state.node].speaker !== "Narrator"
+            ? script.nodes[state.node].speaker
+            : script.cast?.[0] || "",
+          said,
+          false
+        );
+      show();
+      actions.querySelector("button")?.focus();
+    };
+    node.choices.forEach((c, i) => actions.append(button(c.label, () => say(i), "lesson-answer")));
+    // Typed, spoken or from the talk board: the same turn, any way someone likes (item 253). Nobody hurries them.
+    if (node.choices.length) actions.append(sayItMyWay({ choices: node.choices.map((c, index) => ({ label: c.label, index })) }, say));
     if (opts.readAloud) practiceAudio.readAuthored(node.text);
   }
   show();
@@ -68,7 +64,12 @@ function conversationMap(state) {
   const ol = el("ol", undefined, "convo-map");
   state.history.forEach(h => ol.append(el("li", h.label)));
   const box = el("section", undefined, "convo-map-box");
-  box.append(el("h4", "Conversation map"), ol);
+  box.append(
+    el("h4", "Conversation map"),
+    ol,
+    // What was said is known. What someone thought is not (item 259).
+    el("p", "You know what they said. You don’t know what they were thinking, unless they told you. You can ask.", "vs-note")
+  );
   return box;
 }
 
@@ -393,7 +394,7 @@ function openToneGame() {
           t.label,
           () => {
             const r = toneGame.check(item, key);
-            result.textContent = r.message;
+            result.textContent = [r.message, r.other].filter(Boolean).join(" ");
             if (r.ok) next.hidden = false;
           },
           "lesson-answer"
@@ -410,7 +411,7 @@ function openToneGame() {
     next.hidden = true;
     const { scene, words } = storySpread(page, el("h3", item.who + " says: “" + item.text + "”"));
     scene.append(face, el("p", "Caption: " + item.caption, "tone-caption"), button("Hear it", say));
-    words.append(el("p", "How did they mean it?", "vs-note"), picks, result, next);
+    words.append(el("p", "How could they mean it?", "vs-note"), picks, result, next);
   }
   show();
 }

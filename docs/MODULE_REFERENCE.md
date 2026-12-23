@@ -12,6 +12,8 @@ The earlier inventory below groups modules by ownership. Domain and UI contracts
 - [staff-desk.js](../src/staff-desk.js) — Facts, notes and roles: seven hands-on tasks for staff (items 427–449).
 - [staff-lang-support.js](../src/staff-lang-support.js) — Staff text in three languages for the seven newer talks, the course follow-ups, the tasks and the shift results.
 - [staff-talks-more.js](../src/staff-talks-more.js) — Seven more staff talks: a no during care, a talk board, a family call, too much help, a break, someone’s own agenda and coaching.
+- [story-extras.js](../src/story-extras.js) — How long a story is, a start in the middle, what each choice takes, who helped, and the journal of endings.
+- [ui-say-it.js](../src/ui-say-it.js) — Answer in your own words: typed, spoken or from the talk board. Stories and pretend talks share it.
 - [ui-scene-maker.js](../src/ui-scene-maker.js) — The picture maker’s screens, and the PNG file made on the device (items 421 and 425).
 - [ui-staff-desk.js](../src/ui-staff-desk.js) — The screens for facts, notes and roles, and for sources and reviews.
 - [ui-utils.js](../src/ui-utils.js) — Pure scan next-control selection, message command enabled state and per-traversal visibility caching; browser-only authored speech button and action-focus recovery helpers.

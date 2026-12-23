@@ -42,6 +42,14 @@ const staffAcademy = (() => {
     dds13: ["115 CMR 13.00 · DDS incident reporting", "https://www.mass.gov/regulations/115-CMR-13-incident-reporting"],
     map: ["Mass.gov · Become MAP certified", "https://www.mass.gov/info-details/become-map-certified"],
     nadsp: ["NADSP · Code of ethics", "https://nadsp.org/resources/the-nadsp-code-of-ethics/"],
+    umnNotes: [
+      "University of Minnesota · Doing documentation “write”",
+      "https://publications.ici.umn.edu/frontline-initiative/5-4/doing-documentation-write"
+    ],
+    vcuNotes: [
+      "VCU · Documentation: what’s your role?",
+      "https://dsporientation.partnership.vcu.edu/section-iii/documentation-whats-your-role/"
+    ],
     asha: [
       "ASHA · Augmentative and alternative communication",
       "https://www.asha.org/practice-portal/professional-issues/augmentative-and-alternative-communication/"
@@ -312,7 +320,7 @@ const staffAcademy = (() => {
         "The goal is independence."
       ]
     ],
-    []
+    ["prompting", "ciFade"]
   );
 
   course(
@@ -368,7 +376,7 @@ const staffAcademy = (() => {
         "The person helps set their own goals."
       ]
     ],
-    []
+    ["ciFade", "prompting"]
   );
 
   course(
@@ -424,7 +432,7 @@ const staffAcademy = (() => {
         "Never change or backdate records. Use your agency's correction process."
       ]
     ],
-    []
+    ["umnNotes", "vcuNotes", "nadsp"]
   );
 
   course(

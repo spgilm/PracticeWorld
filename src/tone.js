@@ -23,11 +23,22 @@ const toneGame = (() => {
     it("See you later.", "kind", 1, 1.1, "Gus"),
     it("See you later.", "sad", 0.75, 0.7, "Omar")
   ]);
+  /** Something else that can sound the same. A voice never proves what someone feels (item 258). */
+  const others = Object.freeze({
+    kind: "someone who is being polite.",
+    annoyed: "someone who is tired or in a hurry.",
+    joking: "someone who is nervous.",
+    sad: "someone who is sick, or just quiet."
+  });
   const check = (item, pick) =>
     pick === item.tone
-      ? { ok: true, message: "Yes. That was " + tones[item.tone].label.toLowerCase() + ": " + item.caption + "." }
-      : { ok: false, message: "Listen again. Look at the face and listen to the speed and pitch." };
-  return { tones, items, check };
+      ? {
+          ok: true,
+          message: "It could be " + tones[item.tone].label.toLowerCase() + ": " + item.caption + ".",
+          other: "It could also be this: " + others[item.tone] + " If it matters, ask: “How did you mean that?”"
+        }
+      : { ok: false, message: "It could be. Listen to the speed and look at the face, then try one more.", other: "" };
+  return { tones, items, others, check };
 })();
 if (typeof module === "object" && module.exports) module.exports = toneGame;
 else globalThis.toneGame = toneGame;

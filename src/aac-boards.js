@@ -282,6 +282,24 @@ const aacBoards = (() => {
     ["places", "Places"],
     ["mine", "My words"]
   ]);
+  /** A page that a supporter or friend can use, only when someone turns it on. The person's own pages stay the same (item 257). */
+  const partner = Object.freeze([
+    p("Do you want help?", "🙋"),
+    p("Take your time", "⏳"),
+    p("Show me", "👉"),
+    p("Did I get that right?", "✅"),
+    p("Yes, no or not sure?", "🤷"),
+    p("I’m listening", "👂"),
+    p("Do you want a break?", "⏸️"),
+    p("Where do you want to go?", "🚪"),
+    p("I don’t understand yet", "🔁"),
+    p("Can I show you?", "👐"),
+    p("Thank you for telling me", "🙏"),
+    p("We can stop", "🛑")
+  ]);
+  /** Names for boards that go with something people do. */
+  const activities = Object.freeze(["At work", "At the doctor", "Out in town", "At home", "With friends"]);
+  const BYE = "I want to stop talking now. See you later.";
   const near = {
     cafe: ["cafe", "restaurant", "cafeteria"],
     store: ["store", "checkout", "thrift", "thriftstore", "laundromat"],
@@ -290,7 +308,7 @@ const aacBoards = (() => {
     doctor: ["doctor", "dentist", "pharmacy", "urgentcare", "hospital", "clinic", "eyeclinic", "ward"],
     home: ["home", "hallway"],
     desk: ["bank", "idoffice", "leasing", "postoffice", "townhall"],
-    center: ["library", "centerhall", "classroom"],
+    center: ["library", "centerhall", "classroom", "music"],
     salon: ["salon"],
     gym: ["gym", "bowling"],
     theater: ["theater"],
@@ -302,7 +320,15 @@ const aacBoards = (() => {
   const cleanChoices = raw => ({
     start: pages.some(([id]) => id === raw?.start) ? raw.start : "core",
     large: raw?.large === true,
-    say: raw?.say !== false
+    say: raw?.say !== false,
+    partner: raw?.partner === true,
+    bye:
+      typeof raw?.bye === "string" && raw.bye.trim()
+        ? raw.bye
+            .replace(/[<>\u0000-\u001f]/g, "")
+            .trim()
+            .slice(0, 80)
+        : BYE
   });
   const KEY = "practiceworld.aac-boards.v1";
   /** Custom boards: up to 6 boards of up to 24 cells; each cell is a short phrase and an emoji or own photo slot. */
@@ -341,7 +367,26 @@ const aacBoards = (() => {
     const s = t.charAt(0).toUpperCase() + t.slice(1);
     return /[.!?]$/.test(s) ? s : s + ".";
   }
-  return { types, core, phrases, quick, feelings, senses, sayings, pages, placeFor, cleanChoices, KEY, clean, load, save, sentence };
+  return {
+    types,
+    core,
+    phrases,
+    quick,
+    feelings,
+    senses,
+    sayings,
+    partner,
+    activities,
+    BYE,
+    pages,
+    placeFor,
+    cleanChoices,
+    KEY,
+    clean,
+    load,
+    save,
+    sentence
+  };
 })();
 if (typeof module === "object" && module.exports) module.exports = aacBoards;
 else globalThis.aacBoards = aacBoards;

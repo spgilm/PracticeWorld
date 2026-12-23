@@ -29,7 +29,6 @@ test("extracted renderer ownership is unique and each feature loads after its do
   const shell = read("src/app.js");
   const modules = [
     ["ui-leisure", "town-leisure", ["openLeisure", "renderLeisure"]],
-    ["ui-personal", "personal-world", ["openPersonal", "renderPersonal"]],
     ["ui-aac", "activities", ["installSharedAAC", "resetSharedAAC", "refreshSharedAAC"]]
   ];
   for (const [name, domain, functions] of modules) {
@@ -48,6 +47,15 @@ test("the adventures load when one is picked, and Home lists each one by its rea
   assert.deepEqual(lazy.adventures, ["src/adventures.js", "src/ui-adventure.js"]);
   assert.match(read("src/ui-adventure.js"), /^function renderAdventure\(/m);
   for (const a of adventures) assert.ok(shell.includes('["' + a.id + '", "' + a.title + '"]'), a.id);
+});
+
+test("the personal rooms load when one is opened, and the shell keeps no copy of them", () => {
+  const { lazy } = require("../src/loader.js"), shell = read("src/app.js"), rooms = read("src/ui-personal.js");
+  assert.deepEqual(lazy.personalRooms, ["src/ui-personal.js"]);
+  for (const fn of ["openPersonal", "renderPersonal"]) {
+    assert.match(rooms, new RegExp("^function " + fn + "\\(", "m"));
+    assert.doesNotMatch(shell, new RegExp("^function " + fn + "\\(", "m"));
+  }
 });
 
 test("stylesheet navigation retains contiguous numbered cascade sections", () => {

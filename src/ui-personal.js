@@ -1,6 +1,6 @@
 /**
  * Personal venue rendering: apartment, gardening, bowling, creative studio, pets, events and memories. The shell owns session state.
- * Classic deferred script: definitions are loaded before app.js; shell state is read only when called.
+ * Loads when one of the rooms is opened (group "personalRooms" in src/loader.js); shell state is read only when called.
  */
 "use strict";
 

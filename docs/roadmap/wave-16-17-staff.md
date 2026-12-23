@@ -34,6 +34,8 @@ Started December 22, 2026. Training practice only, not a certification. The Span
 | 454 | A test checks that only the list of finished courses can sync, and only for someone who signed in. | `tests/wave-16-staff.test.js` |
 | 455 | The new screens are in `browser-tests/routes.js`, so the access, zoom, contrast and switch checks open them. A person with a screen reader has not tried them. | `browser-tests/staff-desk.spec.js` |
 
+Three courses had no source before (documentation, teaching and job coaching). They have one now. Checked December 22, 2026: [University of Minnesota, documentation](https://publications.ici.umn.edu/frontline-initiative/5-4/doing-documentation-write) and [VCU, documentation](https://dsporientation.partnership.vcu.edu/section-iii/documentation-whats-your-role/), for one line through a mistake, initials and dated late entries.
+
 ## Still open
 
 - Native-speaker review of all three languages (442).

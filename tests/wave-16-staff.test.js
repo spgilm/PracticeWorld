@@ -11,7 +11,8 @@ const D = require("../src/staff-desk.js"),
   R = require("../src/source-register.js"),
   sync = require("../src/sync.js"),
   depth = require("../src/scenario-depth.js"),
-  { courses, sources } = require("../src/staff-academy.js");
+  { courses, sources } = require("../src/staff-academy.js"),
+  { staffStrings } = require("./staff-language.test.js");
 
 test("sorting tasks: every line has one group, every group is used, and every answer says why", () => {
   for (const t of D.tasks.filter(t => t.kind === "sort")) {
@@ -103,8 +104,7 @@ test("every screen with a staff score says that it is practice, not a certificat
   assert.match(require("../src/practice-record.js").notice, /not a certification/);
 });
 test("no translation row is left over from text that is gone", () => {
-  const { staffStrings } = require("./staff-language.test.js"),
-    used = new Set(staffStrings()),
+  const used = new Set(staffStrings()),
     files = [...fs.readdirSync(path.join(root, "src")).filter(f => f.endsWith(".js") && !f.startsWith("staff-lang")).map(f => "src/" + f), ...fs.readdirSync(path.join(root, "src/states")).filter(f => !f.includes("-lang")).map(f => "src/states/" + f)],
     text = files.map(read).join("\n"),
     rows = require("../src/i18n.js").rows();
