@@ -71,19 +71,21 @@ So the activities were fine, and the way to them wasn't.
 | Page, on a phone | Things to press | On the page itself | Screens long |
 | --- | --- | --- | --- |
 | Home | 21, was 40 | 7, was 21 | 1.4, was 4.0 |
-| Practice, was Skills | 25, was 79 | 11, was 60 | 1.2, was 8.5 |
-| Play | 23, was 53 | 9, was 34 | 1.3, was 4.8 |
-| Town, was Places | 21, was 39 | 6, was 20 | 1.3, was 3.0 |
+| Practice, was Skills | 19, was 79 | 5, was 60 | 1.1, was 8.5 |
+| Play | 19, was 53 | 5, was 34 | 1.1, was 4.8 |
+| Town, was Places | 20, was 39 | 5, was 20 | 1.1, was 3.0 |
 | Staff | 20, was 26 | 5, was 7 | 1.1, was 2.1 |
-| The nine parts of life | 20 to 24 | 5 to 9 | 1.2 to 1.5 |
+| Each part of life, and each kind of fun | 20 | 5 | 1.1 |
 | My day | 44, was 49 | | 3.0, was 3.5 |
 | Settings | 19, was 68 | | 1.9, was 7.1 |
 
-"On the page itself" leaves out the frame: the tools, the menu, Back, the sound tools and the links at the very bottom. The frame is 14 or 15 buttons and is always the same, where it used to be 19 that came and went. The part of a page below one screen is the sound tools and the small print.
+"On the page itself" leaves out the frame: the tools, the menu, Back, the sound tools and the links at the very bottom. The frame is 14 or 15 buttons and is always the same, where it used to be 19 that came and went.
+
+Four pictures and See more make five, on every page. All of it shows before scrolling, on a phone and on a laptop. The part of a page below one screen is the sound tools and the small print. With See more open, the longest page (Practice) is 1.8 screens.
 
 ### What it costs
 
-Most activities are now three presses from Home (Practice, a part of life, the activity). Before, many were two presses with a long scroll between them. The studies above say scrolling was one of the hard parts, so this trade was made on purpose. Find and "Again" on Home are the short cuts.
+Most activities are now three presses from Home (Practice, a part of life, the activity), or four when they are under See more. Before, many were two presses with a long scroll between them. The studies above say scrolling was one of the hard parts, so this trade was made on purpose. Find, "Again" on Home, favorites and "most used first" are the short cuts.
 
 ## Most used first
 

@@ -515,6 +515,8 @@ dialog.shared-aac::backdrop{background:rgba(20,30,40,.55)}
 .recreation-scene .character-illustration{width:120px;height:180px}
 .gallery-frame{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:min(100%,260px);border:5px solid #826b54;aspect-ratio:4/3}
 .gallery-frame span{display:block;min-width:0}
+.gallery-painting{display:block;margin:0 0 12px;aspect-ratio:3/2;overflow:hidden}
+.gallery-painting svg{display:block;width:100%;height:100%}
 .simple-play .recreation-art,.simple-play .illustrated-town .mode-art,.simple-play .personal-scene>.recreation-art{display:none}
 .high-contrast-play .recreation-scene,.high-contrast-play .personal-scene,.high-contrast-play .leisure-scene{background:#fff;color:#000;border:3px solid #000}
 .high-contrast-play .panel button:not(.paint-tile){background:#fff;color:#000;border:2px solid #000}

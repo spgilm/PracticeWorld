@@ -8,6 +8,7 @@ The short version for visitors is the [What's new](https://practiceworld.onrende
 - **Four pictures on every page, most used first.** "See more" has the rest. What someone opens twice moves to the front the next time the app opens, and favorites they picked come before that. Nothing moves during a visit, the counts stay on the device, and a setting turns it off.
 - **Fishing, mini golf and bowling are played by touch.** They used to be a row of buttons. Now you tap the water to cast, tap where the ball should go, and tap the pins you want to hit. There are eight kinds of fish to meet, six golf holes with a hint for each, and bowling alone or taking turns with Morgan. Nothing is timed. The buttons are still there for a keyboard, a switch or eye gaze.
 - **The sound board leads in music.** Music maker, where you tap boxes and it loops, is under Play, Hobbies. The older one that adds notes one at a time is under See more there.
+- **The artwork gallery hangs your Paint studio pictures.** Before, it only had room for the small tile paintings.
 - **The guitars look like guitars.** The one to color, the one people play and the one in My apartment have an even body, a neck with strings, and a head that fits on the page. The fish to color got an eye, and its stripes stay on.
 - **Paint studio has more room.** The cross and the arrow buttons are for a keyboard, a switch or eye gaze. They stay folded for a finger or a mouse.
 - **The phone's own Back button works.** It closes a window first, then goes back a page.

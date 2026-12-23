@@ -96,11 +96,16 @@ function openRecreation(id) {
   // These two are windows of their own.
   if (id === "fishing") return openFishing();
   if (id === "golf") return openMiniGolf();
-  recRoom = id;
-  recPaused = false;
-  mode = "recreation";
-  render();
-  focusTitle();
+  const show = () => {
+    recRoom = id;
+    recPaused = false;
+    mode = "recreation";
+    render();
+    focusTitle();
+  };
+  // The gallery also hangs what was painted in Paint studio.
+  if (id === "gallery") return practiceLoader.loadGroup("paint").then(show, show);
+  show();
 }
 /** Draws the hobby in `recRoom`. The rules are in recreation.js; each button sends one action there. */
 function renderRecreation() {
@@ -236,7 +241,20 @@ function renderRecreation() {
       scene.append(frame);
       add("Remove artwork " + (i + 1), () => act("removeArt", null, { index: i }));
     }
-    if (!rec.art.length) scene.append(el("p", "Save a painting from the creative studio to display it here."));
+    // Pictures from Paint studio hang here, too. They are kept on this device.
+    const kept = typeof paintKit === "undefined" ? [] : paintKit.load(localStorage);
+    for (const [i, { doc }] of kept.entries()) {
+      const frame = el("figure", undefined, "gallery-frame gallery-painting"),
+        picture = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      picture.setAttribute("viewBox", "0 0 " + paintKit.W + " " + paintKit.H);
+      picture.setAttribute("role", "img");
+      picture.setAttribute("aria-label", "Your picture " + (i + 1) + ". " + paintKit.say(doc));
+      picture.innerHTML = paintKit.draw(doc);
+      frame.append(picture);
+      scene.append(frame);
+    }
+    if (!rec.art.length && !kept.length) scene.append(el("p", "Nothing of yours yet. Keep a picture in Paint studio, and it hangs here."));
+    add("Paint something", () => openPaint());
   }
   p.append(
     playSpread(scene, board),

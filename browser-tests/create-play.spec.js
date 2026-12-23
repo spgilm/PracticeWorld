@@ -23,6 +23,11 @@ test("a finger or a mouse paints on the page, and the buttons for keyboards and 
   await press(d,"Put it here"); await expect(d.locator(".paint-page")).toHaveAccessibleName("2 flowers.");
   await d.getByText("Paint with buttons",{exact:true}).click(); await expect(d.locator(".paint-mark path")).toHaveCount(0);
 });
+test("a picture kept in Paint studio hangs in the gallery",async({page})=>{
+  await page.goto(url); await page.evaluate(()=>openRecreation("gallery")); await expect(page.getByText("Nothing of yours yet.",{exact:false})).toBeVisible();
+  await press(page,"Paint something"); const d=page.getByRole("dialog",{name:"Paint studio"}); await press(d,"A blank page"); await press(d,"Stamps"); await press(d,"Sun"); await d.locator(".paint-page").click({position:{x:80,y:60}}); await press(d,"Keep my picture");
+  await page.keyboard.press("Escape"); await page.evaluate(()=>openRecreation("gallery")); await expect(page.getByRole("img",{name:"Your picture 1. 1 sun."})).toBeVisible();
+});
 test("color a part of a drawing from the list",async({page})=>{
   await page.goto(url); await page.evaluate(()=>openPaint()); const d=page.getByRole("dialog",{name:"Paint studio"});
   await press(d,"Color: Sailboat"); await press(d,"Blue"); await d.locator(".paint-parts summary").click(); await press(d,"Water"); await expect(d.locator('.paint-page [data-part="7"]')).toHaveAttribute("fill","#3a7bd0"); await d.locator('.paint-page [data-part="3"]').click({position:{x:60,y:90}}); await expect(d.locator('.paint-page [data-part="3"]')).toHaveAttribute("fill","#3a7bd0");

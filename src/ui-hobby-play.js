@@ -54,7 +54,7 @@ const hobbyPlay = (() => {
       side = el("div", undefined, "hobby-side"),
       say = el("p", undefined, "hobby-say"),
       keys = el("details", undefined, "setting-fold hobby-keys");
-    dialog.classList.add("lessons", "hobby-play", cls);
+    dialog.classList.add("lessons", "is-wide", "hobby-play", cls);
     say.setAttribute("role", "status");
     keys.append(el("summary", "Play with buttons"));
     keys.open = pressedBy.buttons();
