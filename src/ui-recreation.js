@@ -197,7 +197,6 @@ function renderRecreation() {
     add("Bring line back without catching", () => act("release")).disabled = !rec.cast;
   }
   if (recRoom === "music") {
-    add("Open the sound board", () => openMusicMaker());
     if (downtownReturn && townWalk.invitation === "join") {
       scene.append(el("p", "Morgan: We can make a melody together, or you can play on your own."));
       add("Add Morgan’s three notes", () => {
@@ -267,6 +266,8 @@ function renderRecreation() {
   }
   p.append(
     playSpread(scene, board),
+    // Another way to make music: tap boxes and it loops.
+    ...(recRoom === "music" ? [button("Open the sound board", () => openMusicMaker())] : []),
     button("Take a break", () => {
       recPaused = true;
       render();

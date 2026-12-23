@@ -14,6 +14,15 @@ test("make a picture with only the keyboard, keep it, and find it after a reload
   await page.reload(); await page.evaluate(()=>openPaint()); await expect(d.locator(".paint-kept")).toHaveAccessibleName("1 tree, 1 line.");
   await page.keyboard.press("Escape"); await page.evaluate(()=>openApartment()); const a=page.getByRole("dialog",{name:"My apartment"}); await a.locator(".room-edit summary").click(); await press(a,"My own painting"); await expect(a.locator(".room-picture svg svg")).toHaveCount(1);
 });
+test("a finger or a mouse paints on the page, and the buttons for keyboards and switches stay folded",async({page})=>{
+  await page.goto(url); await page.evaluate(()=>openPaint()); const d=page.getByRole("dialog",{name:"Paint studio"});
+  await press(d,"A blank page"); await press(d,"Stamps");
+  await expect(d.getByRole("button",{name:"Put it here"})).toBeHidden(); await expect(d.locator(".paint-mark path")).toHaveCount(0);
+  await d.locator(".paint-page").click({position:{x:90,y:70}}); await expect(d.locator(".paint-page")).toHaveAccessibleName("1 flower.");
+  await d.getByText("Paint with buttons",{exact:true}).click(); await expect(d.locator(".paint-mark path")).toHaveCount(2);
+  await press(d,"Put it here"); await expect(d.locator(".paint-page")).toHaveAccessibleName("2 flowers.");
+  await d.getByText("Paint with buttons",{exact:true}).click(); await expect(d.locator(".paint-mark path")).toHaveCount(0);
+});
 test("color a part of a drawing from the list",async({page})=>{
   await page.goto(url); await page.evaluate(()=>openPaint()); const d=page.getByRole("dialog",{name:"Paint studio"});
   await press(d,"Color: Sailboat"); await press(d,"Blue"); await d.locator(".paint-parts summary").click(); await press(d,"Water"); await expect(d.locator('.paint-page [data-part="7"]')).toHaveAttribute("fill","#3a7bd0"); await d.locator('.paint-page [data-part="3"]').click({position:{x:60,y:90}}); await expect(d.locator('.paint-page [data-part="3"]')).toHaveAttribute("fill","#3a7bd0");

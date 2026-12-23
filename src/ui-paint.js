@@ -1,4 +1,5 @@
-/** ui-paint.js — The paint studio: draw by hand, or place and color everything with buttons (roadmap item 172). */
+/** ui-paint.js — The paint studio: draw by hand, or place and color everything with buttons (roadmap item 172). The buttons are for a
+ * keyboard, a switch or eye gaze. They are folded away for a finger or a mouse, which can touch the page itself. */
 function openPaint() {
   const P = paintKit,
     NS = "http://www.w3.org/2000/svg",
@@ -11,6 +12,8 @@ function openPaint() {
     h.tabIndex = -1;
     return h;
   };
+  /** A press from a keyboard, a switch or eye gaze has no finger or mouse behind it. */
+  const noPointer = press => press?.detail === 0;
   /** A painting as an svg element. */
   const picture = (doc, cls) => {
     const s = document.createElementNS(NS, "svg");
@@ -28,7 +31,7 @@ function openPaint() {
       mine = el("div", undefined, "paint-gallery");
     /** A painting to start from. */
     const tile = (words, doc) => {
-      const b = button("", () => paint(doc, null), "paint-start");
+      const b = button("", e => paint(doc, null, noPointer(e)), "paint-start");
       const s = picture(doc, "paint-thumb");
       s.setAttribute("aria-hidden", "true");
       b.append(s, el("span", words));
@@ -40,7 +43,7 @@ function openPaint() {
         row = el("div", undefined, "day-actions"),
         n = kept.indexOf(k) + 1;
       row.append(
-        button("Open picture " + n, () => paint(k.doc, k.id)),
+        button("Open picture " + n, e => paint(k.doc, k.id, noPointer(e))),
         button("Print picture " + n, () => printSheet("My picture", [picture(k.doc, "paint-print")])),
         button("Remove picture " + n, () => {
           P.save(
@@ -64,7 +67,7 @@ function openPaint() {
     );
     if (focus) h.focus();
   }
-  function paint(doc, id) {
+  function paint(doc, id, byButtons) {
     let h = P.open(doc),
       tool = doc.drawing ? "fill" : "line",
       color = P.colors[doc.drawing ? 1 : 0][0],
@@ -98,7 +101,7 @@ function openPaint() {
       art.setAttribute("aria-label", P.say(h.doc));
       mark.innerHTML = from ? `<circle cx="${from.x}" cy="${from.y}" r="7" fill="${color}" stroke="#fff" stroke-width="3"/>` : "";
       mark.innerHTML +=
-        tool === "fill"
+        tool === "fill" || !keys.open
           ? ""
           : `<path d="M${spot.x - 22} ${spot.y}H${spot.x + 22}M${spot.x} ${spot.y - 22}V${spot.y + 22}" stroke="#fff" stroke-width="8"/><path d="M${spot.x - 20} ${spot.y}H${spot.x + 20}M${spot.x} ${spot.y - 20}V${spot.y + 20}" stroke="#1f2d44" stroke-width="3"/>`;
       art.append(live, mark);
@@ -196,7 +199,10 @@ function openPaint() {
         show();
       }
     };
-    const pad = el("div", undefined, "paint-pad");
+    const keys = el("details", undefined, "setting-fold paint-keys"),
+      pad = el("div", undefined, "paint-pad");
+    keys.open = byButtons;
+    keys.append(el("summary", "Paint with buttons"), pad);
     pad.setAttribute("role", "group");
     pad.setAttribute("aria-label", "Move the cross");
     for (const [words, cls, dx, dy] of [
@@ -209,7 +215,18 @@ function openPaint() {
     pad.append(button("Put it here", here, "vs-primary is-mid"));
     dialog.onkeydown = e => {
       const d = { ArrowUp: [0, -20], ArrowDown: [0, 20], ArrowLeft: [-20, 0], ArrowRight: [20, 0] }[e.key];
-      if (!d || !pad.isConnected || pad.hidden || e.target.closest("input,select,textarea") || e.altKey || e.ctrlKey || e.metaKey) return;
+      // The arrows scroll the page, unless someone paints with buttons.
+      if (
+        !d ||
+        !keys.isConnected ||
+        keys.hidden ||
+        !keys.open ||
+        e.target.closest("input,select,textarea") ||
+        e.altKey ||
+        e.ctrlKey ||
+        e.metaKey
+      )
+        return;
       e.preventDefault();
       step(...d);
     };
@@ -248,7 +265,7 @@ function openPaint() {
     /** The choices that fit the tool: colors, thickness, stamps or sizes. */
     function options() {
       const list = [];
-      pad.hidden = tool === "fill";
+      keys.hidden = tool === "fill";
       if (tool !== "stamp") list.push(el("h4", "Color"), swatches());
       if (tool === "line")
         list.push(
@@ -352,8 +369,14 @@ function openPaint() {
       })
     );
     stage.append(art);
-    page.replaceChildren(head, stage, pad, say, actions, tools);
+    // Beside the picture for someone who needs them, out of the way for everyone else.
+    page.replaceChildren(head, stage, ...(byButtons ? [keys] : []), say, actions, tools, ...(byButtons ? [] : [keys]));
     options();
+    // After the page is drawn once, so opening the buttons shows the cross and closing them takes it away.
+    keys.addEventListener("toggle", () => {
+      if (!keys.open) from = null;
+      show();
+    });
     head.focus();
   }
   gallery();

@@ -296,7 +296,7 @@ A file named `ui-….js` draws screens. The others hold rules, words or pictures
 
 | File | What it is |
 | --- | --- |
-| [ui-paint.js](../src/ui-paint.js) | The paint studio: draw by hand, or place and color everything with buttons (roadmap item 172). |
+| [ui-paint.js](../src/ui-paint.js) | The paint studio: draw by hand, or place and color everything with buttons (roadmap item 172). The buttons are for a keyboard, a switch or eye gaze. They are folded away for a finger or a mouse, which can touch the page itself. |
 
 ### Jigsaw puzzles (`jigsaw`)
 

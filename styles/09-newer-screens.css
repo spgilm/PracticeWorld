@@ -555,7 +555,8 @@ body.large .chapter-words{grid-column:1/3}
 .paint-page{touch-action:none;cursor:crosshair}
 .paint-page [data-part]{cursor:pointer}
 .paint-pad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;max-width:20rem;margin:12px auto}
-.paint-pad[hidden]{display:none}
+.paint-keys{max-width:46rem;margin-inline:auto}
+.paint-keys[hidden]{display:none}
 .pw-workspace .paint-pad button{margin:0;padding:8px 4px}
 .paint-pad .is-up{grid-area:1/2}.paint-pad .is-left{grid-area:2/1}.paint-pad .is-mid{grid-area:2/2}.paint-pad .is-right{grid-area:2/3}.paint-pad .is-down{grid-area:3/2}
 .paint-pic{width:2rem;height:2rem}

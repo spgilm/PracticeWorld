@@ -19,6 +19,13 @@ test("paint: only known things get on the page, long lines get thinner, and ther
 });
 test("paint: every drawing has named parts that each take a color",()=>{
   for(const [id,[name,parts]] of Object.entries(P.drawings)){ assert.ok(name); assert.equal(new Set(parts.map(p=>p[0])).size,parts.length,id); parts.forEach((_,i)=>assert.match(P.draw(P.add(P.open(P.blank(id)),{t:"fill",r:i,c:"#7a4fb0"}).doc),new RegExp('data-part="'+i+'"[^>]*fill="#7a4fb0"'))); }
+test("ink lies on top and lets a tap through, and a part keeps its number wherever it is drawn",()=>{
+  const g=P.draw(P.blank("guitar")), at=n=>g.indexOf('data-part="'+n+'"'), names=P.drawings.guitar[1].map(p=>p[0]);
+  assert.ok(at(names.indexOf("Neck"))>at(names.indexOf("Body")),"the neck is over the body");
+  assert.match(g,/pointer-events="none">.*<\/g><\/g>$/);
+  // Pictures that were kept before the new drawing: these numbers can't change.
+  assert.deepEqual(names.slice(2,7),["Neck","Head","Body","Hole","Bridge"]);
+});
 });
 test("jigsaw: neighbors share one edge, so pieces always fit back together",()=>{
   for(const n of Object.keys(J.sizes).map(Number)) for(let seed=1;seed<6;seed++){

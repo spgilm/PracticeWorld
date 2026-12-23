@@ -97,7 +97,18 @@ const paintKit = (() => {
     });
   const petal = (l, w) => `M0 0Q${-w} ${-l * 0.55} 0 ${-l}Q${w} ${-l * 0.55} 0 0Z`,
     move = (d, a) => ({ d, t: `translate(300 200) rotate(${a})` });
-  /** Line drawings to color. Each part has a name, so it can be picked from a list. [name, path or {d, t}] */
+  /** A circle as a path, so it can be a part to color. */
+  const circle = (x, y, r) => `M${x} ${y - r}A${r} ${r} 0 1 0 ${x + 0.1} ${y - r}Z`;
+  /** The guitar is drawn upright around its middle line, then leaned over. */
+  const lean = "translate(204 236) rotate(60)";
+  /** A part of the guitar. A higher layer is drawn later, so it covers the ones below. */
+  const wood = (name, d, layer) => [name, { d, t: lean, layer }];
+  /** How far down the neck each metal bar sits: each one is a twelfth of a doubling closer to the bridge, as on a real guitar. */
+  const frets = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 14, 16].map(n => Math.round(-300 + 376 * (1 - 2 ** (-n / 12))));
+  /**
+   * Line drawings to color: [name, parts, ink]. A part is [name, path or {d, t, layer}]. It has a name, so it can be picked from a list.
+   * A saved picture remembers a part by its number, so add new parts at the end. Ink is lines on top that aren't colored.
+   */
   const drawings = Object.freeze({
     sail: [
       "Sailboat",
@@ -142,17 +153,19 @@ const paintKit = (() => {
       [
         ["Water", "M0 0H600V400H0Z"],
         ["Sand", "M0 340Q150 310 300 340T600 336V400H0Z"],
-        ["Fish body", "M190 200Q300 90 420 200Q300 310 190 200Z"],
-        ["Tail", "M412 200L500 130Q480 200 500 270Z"],
-        ["Top fin", "M260 146Q310 80 360 150Q310 130 260 146Z"],
-        ["Bottom fin", "M270 258Q310 320 350 254Q310 272 270 258Z"],
-        ["Stripe one", "M286 134Q262 200 286 266Q306 268 316 268Q290 200 316 132Z"],
-        ["Stripe two", "M346 142Q326 200 346 258Q360 252 372 244Q352 200 372 156Z"],
-        ["Left plant", "M80 360Q40 280 84 200Q70 280 110 220Q90 300 108 360Z"],
-        ["Right plant", "M520 356Q500 300 540 250Q528 300 566 270Q540 320 552 356Z"],
+        ["Fish body", { d: "M190 200Q300 90 420 200Q300 310 190 200Z", layer: 1 }],
+        ["Tail", "M396 200L500 124Q476 200 500 276Z"],
+        ["Top fin", "M246 164Q292 74 388 118Q356 140 364 172Z"],
+        ["Bottom fin", "M268 240Q300 318 358 304Q338 274 348 236Z"],
+        ["Stripe one", { d: "M286 146Q262 200 286 254Q302 256 316 254Q292 200 316 146Q302 144 286 146Z", layer: 2 }],
+        ["Stripe two", { d: "M346 153Q326 200 346 247Q360 242 372 235Q352 200 372 165Q360 158 346 153Z", layer: 2 }],
+        ["Left plant", "M84 362C58 330 104 312 80 280C58 250 98 236 84 190C124 230 100 252 112 284C124 314 94 334 112 362Z"],
+        ["Right plant", "M516 358C492 330 532 318 512 290C496 266 530 254 520 222C554 252 532 268 542 294C552 320 526 334 542 358Z"],
         ["Bubble one", "M170 90A18 18 0 1 0 170.1 90Z"],
-        ["Bubble two", "M136 46A13 13 0 1 0 136.1 46Z"]
-      ]
+        ["Bubble two", "M136 46A13 13 0 1 0 136.1 46Z"],
+        ["Eye", { d: circle(236, 188, 11), layer: 2 }]
+      ],
+      `<path d="M206 210Q220 218 232 212"/><path d="${circle(234, 188, 3)}" fill="#1f2d44"/>`
     ],
     quilt: [
       "Quilt",
@@ -172,17 +185,29 @@ const paintKit = (() => {
     guitar: [
       "Guitar",
       [
-        ["Back", "M0 0H600V400H0Z"],
-        ["Floor", "M0 330H600V400H0Z"],
-        ["Neck", "M330 176L540 86L550 108L342 204Z"],
-        ["Head", "M536 78L584 54L598 86L552 112Z"],
-        [
+        ["Wall", "M0 0H600V400H0Z"],
+        ["Floor", "M0 300H600V400H0Z"],
+        wood("Neck", "M-12 -302H12L15 -40H-15Z", 3),
+        wood("Head", "M-12 -300L-21 -318L-18 -374Q0 -384 18 -374L21 -318L12 -300Z", 3),
+        wood(
           "Body",
-          "M320 160Q280 110 220 140Q190 160 150 160Q80 170 74 246Q84 330 166 326Q220 326 244 290Q264 262 310 260Q370 240 352 190Q340 170 320 160Z"
-        ],
-        ["Hole", "M250 190A30 30 0 1 0 250.1 190Z"],
-        ["Bridge", "M150 236L176 280L186 274L160 230Z"]
-      ]
+          "M0 -106C42 -112 76 -98 76 -60C76 -32 60 -24 60 -2C60 22 98 24 100 66C102 110 60 134 0 134C-60 134 -102 110 -100 66C-98 24 -60 22 -60 -2C-60 -24 -76 -32 -76 -60C-76 -98 -42 -112 0 -106Z",
+          1
+        ),
+        wood("Hole", circle(0, -8, 25), 2),
+        wood("Bridge", "M-42 72Q-42 68 -38 68H38Q42 68 42 72V80Q42 84 38 84H-38Q-42 84 -42 80Z", 2),
+        // Three on each side of the head.
+        wood("Tuning pegs", [-1, 1].flatMap(side => [-326, -344, -362].map(y => circle(side * 28, y, 7))).join(""), 2),
+        wood("Ring", circle(0, -8, 36) + "M0 -33A25 25 0 1 1 -0.1 -33Z", 2),
+        wood("Pick guard", "M36 -8C58 -2 68 22 60 46C46 52 28 42 18 23.2A36 36 0 0 0 36 -8Z", 2),
+        ["Rug", "M40 356A230 32 0 1 0 500 356A230 32 0 1 0 40 356Z"],
+        ["Big note", "M92 118V48L150 34V104A17 13 0 1 1 142 93V60L100 70V130A17 13 0 1 1 92 119Z"],
+        ["Small note", "M486 236V178Q512 186 510 210Q504 196 494 196V246A15 11 0 1 1 486 236Z"]
+      ],
+      // The strings, the metal bars and the dots on the neck.
+      `<g transform="${lean}" stroke-width="1.6">` +
+        [-2.5, -1.5, -0.5, 0.5, 1.5, 2.5].map(n => `<path d="M${n * 3.6} -300L${n * 5} 76"/>`).join("") +
+        `<path stroke-width="2.4" d="M-12 -300H12${frets.map(y => `M${(-12 - (3 * (y + 302)) / 262).toFixed(1)} ${y}H${(12 + (3 * (y + 302)) / 262).toFixed(1)}`).join("")}"/></g>`
     ]
   });
   const part = (id, i) => drawings[id]?.[1][i];
@@ -254,13 +279,18 @@ const paintKit = (() => {
       paper = d.items.filter(i => i.t === "paper").at(-1)?.c || d.paper,
       fills = {};
     for (const i of d.items) if (i.t === "fill") fills[i.r] = i.c;
-    const lines = (drawings[d.drawing]?.[1] || [])
-      .map(([, p], i) => {
-        const o = typeof p === "string" ? { d: p } : p;
-        return `<path data-part="${i}" d="${o.d}"${o.t ? ` transform="${o.t}"` : ""} fill="${fills[i] || "#ffffff"}" stroke="#1f2d44" stroke-width="3" stroke-linejoin="round"/>`;
-      })
+    const [, parts = [], ink] = drawings[d.drawing] || [];
+    const lines = parts
+      .map(([, p], i) => ({ i, layer: 0, ...(typeof p === "string" ? { d: p } : p) }))
+      .sort((a, b) => a.layer - b.layer)
+      .map(
+        o =>
+          `<path data-part="${o.i}" d="${o.d}"${o.t ? ` transform="${o.t}"` : ""} fill="${fills[o.i] || "#ffffff"}" stroke="#1f2d44" stroke-width="3" stroke-linejoin="round"/>`
+      )
       .join("");
-    return `<rect width="${W}" height="${H}" fill="${paper}"/>` + lines + d.items.map(item).join("");
+    // A tap goes through the ink to the part under it.
+    const top = ink ? `<g fill="none" stroke="#1f2d44" stroke-width="3" stroke-linecap="round" pointer-events="none">${ink}</g>` : "";
+    return `<rect width="${W}" height="${H}" fill="${paper}"/>` + lines + top + d.items.map(item).join("");
   }
   /** What is on the page, in words. */
   function say(raw) {

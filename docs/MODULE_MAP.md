@@ -6,7 +6,7 @@ Sizes are what a visitor downloads: without comments, and after compression. The
 
 | At the start | Files | Size | Compressed |
 | --- | --- | --- | --- |
-| Scripts | 111 (joined into 4) | 730.8 KB | 225.9 KB |
+| Scripts | 111 (joined into 4) | 731.0 KB | 226.0 KB |
 | Styles | 11 (joined into 1) | 260.1 KB | 52.8 KB |
 
 | Group | Loads first | Files | Size | Compressed |
@@ -28,8 +28,8 @@ Sizes are what a visitor downloads: without comments, and after compression. The
 | **musicMaker** | – | [music-maker.js](../src/music-maker.js), [ui-music-maker.js](../src/ui-music-maker.js) | 11.2 KB | 4.3 KB |
 | **health** | picks | [body-map.js](../src/body-map.js), [health-cards.js](../src/health-cards.js), [food-labels.js](../src/food-labels.js), [calm-plan.js](../src/calm-plan.js), [ui-health.js](../src/ui-health.js) | 30.5 KB | 10.7 KB |
 | **picks** | – | [ui-pick-row.js](../src/ui-pick-row.js) | 0.7 KB | 0.3 KB |
-| **paint** | – | [paint.js](../src/paint.js) | 11.0 KB | 4.5 KB |
-| **paintStudio** | picks, paint | [ui-paint.js](../src/ui-paint.js) | 9.4 KB | 3.5 KB |
+| **paint** | – | [paint.js](../src/paint.js) | 12.8 KB | 5.3 KB |
+| **paintStudio** | picks, paint | [ui-paint.js](../src/ui-paint.js) | 9.8 KB | 3.7 KB |
 | **jigsaw** | picks | [jigsaw.js](../src/jigsaw.js), [ui-jigsaw.js](../src/ui-jigsaw.js) | 11.0 KB | 4.5 KB |
 | **words** | picks | [word-games.js](../src/word-games.js), [ui-word-games.js](../src/ui-word-games.js) | 14.7 KB | 5.3 KB |
 | **together** | picks | [together.js](../src/together.js), [ui-together-games.js](../src/ui-together-games.js), [ui-together.js](../src/ui-together.js) | 23.6 KB | 8.0 KB |
@@ -40,7 +40,7 @@ Sizes are what a visitor downloads: without comments, and after compression. The
 | **surprise** | – | [daily-surprise.js](../src/daily-surprise.js), [ui-surprise.js](../src/ui-surprise.js) | 10.6 KB | 4.5 KB |
 | **petSchool** | – | [pet-school.js](../src/pet-school.js), [ui-pet-school.js](../src/ui-pet-school.js) | 9.3 KB | 3.8 KB |
 | **placeSounds** | picks, townArt | [place-sounds.js](../src/place-sounds.js), [ui-place-sounds.js](../src/ui-place-sounds.js) | 9.5 KB | 3.7 KB |
-| **apartment** | picks, paint | [apartment.js](../src/apartment.js), [ui-apartment.js](../src/ui-apartment.js) | 16.0 KB | 6.7 KB |
+| **apartment** | picks, paint | [apartment.js](../src/apartment.js), [ui-apartment.js](../src/ui-apartment.js) | 16.3 KB | 6.8 KB |
 | **townArt** | – | [town-art.js](../src/town-art.js) | 6.1 KB | 2.5 KB |
 | **street** | placeSounds, games, picks, stories, mainStreet | [street.js](../src/street.js), [street-art.js](../src/street-art.js), [town-people.js](../src/town-people.js), [weather.js](../src/weather.js), [town-map.js](../src/town-map.js), [ride-booking.js](../src/ride-booking.js), [ui-street.js](../src/ui-street.js) | 40.1 KB | 14.3 KB |
 | **rights** | picks, games, townArt | [voting.js](../src/voting.js), [decide.js](../src/decide.js), [home-choice.js](../src/home-choice.js), [letter-builder.js](../src/letter-builder.js), [work-supports.js](../src/work-supports.js), [ui-rights.js](../src/ui-rights.js) | 32.5 KB | 11.4 KB |
