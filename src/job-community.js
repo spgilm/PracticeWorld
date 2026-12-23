@@ -3580,7 +3580,8 @@ const jobCommunity = (() => {
           "years",
           "support",
           "messages",
-          "morejobs"
+          "morejobs",
+          "choices"
         ].map(f => require("./stories-" + f + ".js"))
       : [
           storiesOnline,
@@ -3598,7 +3599,8 @@ const jobCommunity = (() => {
           storiesYears,
           storiesSupport,
           storiesMessages,
-          storiesMorejobs
+          storiesMorejobs,
+          storiesChoices
         ];
   for (const file of more) {
     groups.push(...file.groups);
@@ -3617,7 +3619,7 @@ const jobCommunity = (() => {
       ["town", "travel", "money", "restaurant", "salon", "gym", "postoffice", "theater", "communitycenter", "idoffice"]
     ],
     ["trips", "More places", ["trips", "joinin", "bankbranch", "thrift", "station", "rides"]],
-    ["home", "At home", ["homelife", "livewith", "mystaff", "apartmentlife", "apartmentoffice", "myhome"]],
+    ["home", "At home", ["mychoice", "homelife", "livewith", "mystaff", "apartmentlife", "apartmentoffice", "myhome"]],
     ["online", "Phones and online", ["digital", "messages", "online"]]
   ];
   // Twelve stories have a longer version that remembers what you did (story-deep.js).

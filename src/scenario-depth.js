@@ -323,6 +323,18 @@ skill-fw-talker|access|Your device's battery is low, and you have two hours left
 skill-fw-fade|work|Robin is sick on a Friday.|Write down my questions for next week|Ask Pat or Drew
 skill-fw-party|social|There's a lunch for someone's birthday during work.|Go and stay for ten minutes|Sign the card and eat on my own
 skill-fw-change|work|The front desk is harder than you thought.|Tell Lee what's hard|Ask for more days next to Priya
+skill-mc-drink|health|At a wedding, everyone gets a glass for a toast.|Lift my glass with water in it|Ask for something without alcohol
+skill-mc-vape|health|Drew stopped a month ago. Today he's in a bad mood.|Ask if he wants company|Give him some space
+skill-mc-tattoo|boundary|A stranger says that tattoos are ugly.|Say that I like mine|Walk on and say nothing
+skill-mc-ticket|money|You win $50 on your one ticket for the week.|Put it in my savings|Spend some and save some
+skill-mc-later|money|The store offers a card with 20% off today.|Ask what it costs if I pay late|Say no, and pay the full price
+skill-mc-dog|home|Biscuit is sick on a day when you work.|Ask someone I trust to take him to the vet|Call work and say what happened
+skill-mc-drive|travel|A friend asks for a ride before you have your license.|Say not yet|Look up the bus together
+skill-mc-faith|boundary|Your aunt is upset that you went somewhere new.|Tell her what I liked about it|Say that it's my choice
+skill-mc-jury|service|A friend says that jury duty is only for smart people.|Say that everybody can be asked|Tell them what I learned about it
+skill-mc-sign|money|A new phone plan has five pages of small print.|Ask for a page with the main points|Take it home and read it with someone
+skill-mc-baby|boundary|Your mother says that you can't be parents.|Tell her what we found out|Say that we'll talk when we're ready
+skill-mc-alone|travel|The next concert ends at eleven, after the last bus.|Book a ride before I go|Leave early and take the last bus
 skill-dating-app|boundary|The person suggests a last-minute change to a private location.|Keep my public plan or cancel|Talk with someone I trust before deciding
 skill-jealous|boundary|You feel jealous again when your partner makes other plans.|Take time to notice my feeling without controlling them|Ask to talk when we both want to
 skill-break-up|boundary|Your former partner sends another message asking to meet.|Choose whether I want to respond|Ask a trusted person to help me set a boundary

@@ -49,4 +49,4 @@ A short checklist for anything new (roadmap items 212, 215 and 230). The tests c
 Write an exception here with its reason. Known ones:
 
 - The group "Loss and change" has stories without an `or`, because nothing should surprise someone there.
-- Some short stories (103 of 376) end after two or three choices. That is on purpose: short practice is useful.
+- Some short stories (106 of 388) end after two or three choices. That is on purpose: short practice is useful.

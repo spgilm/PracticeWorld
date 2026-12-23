@@ -152,6 +152,7 @@ One line from the top of each file. Most of these load only when someone opens t
 - [kits-work.js](../src/kits-work.js) — Ten hands-on activities for work and money: three jobs, a job form, shifts, a payslip, a month of money and leaving well.
 - [kits-phone.js](../src/kits-phone.js) — Fifteen hands-on activities for phones: an inbox, callers, permissions, sign-in help, a pretend settings screen and a plan for a lost phone.
 - [kits-support.js](../src/kits-support.js) — Seven hands-on activities for living with someone and working with support staff.
+- [kits-choice.js](../src/kits-choice.js) — Hands-on activities for adult decisions: who decides, papers to sign, paying later, an animal, getting around.
 - [skills-tried.js](../src/skills-tried.js) — What someone practiced in work stories, in interview words.
 - [ui-skills-tried.js](../src/ui-skills-tried.js) — The page for it: leave things out, read it, print it.
 - [kit-areas.js](../src/kit-areas.js) — All hands-on activities in one list.
@@ -166,6 +167,7 @@ One line from the top of each file. Most of these load only when someone opens t
 - [stories-support.js](../src/stories-support.js) — Sixteen stories about being the one who helps, and about support staff.
 - [stories-messages.js](../src/stories-messages.js) — Seven stories about messages, screens and talk apps that go wrong.
 - [stories-morejobs.js](../src/stories-morejobs.js) — Six more job tracks (bakery, café, theater, child care, delivery, scanning) and work that fits me.
+- [stories-choices.js](../src/stories-choices.js) — My life, my choice: twelve stories about things adults decide for themselves.
 - [stories-living.js](../src/stories-living.js) — Eleven stories about running my home: shopping, a receipt, meals, mail, repairs, chores, a full day and help with care.
 - [stories-understood.js](../src/stories-understood.js) — Seven stories about being understood: say it again, show it, take your time, or stop a talk.
 - [story-map.js](../src/story-map.js) — Lays out the branches of a story as rows of dots and endings (roadmap item 229).

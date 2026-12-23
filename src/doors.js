@@ -148,6 +148,7 @@ if (typeof window !== "undefined") {
     ["cook-along", "Cook it on screen", "cafe", "rose", () => openCookAlong()],
     ["phone-safety", "Phone and online, hands on", "play", "sky", () => openKits("phone")],
     ["my-people", "Living together and getting help", "heart", "mint", () => openKits("support")],
+    ["my-choice", "My life, my choice", "yes", "rose", () => openKits("mylife")],
     ["practice-phone", "Practice phone", "play", "mint", () => openPracticePhone()],
     ["conversations", "Conversations", "talk", "sky", () => openConversation()],
     ["phone", "Phone calls", "help", "mint", () => openPhoneCalls()],

@@ -600,3 +600,20 @@ Hands-on activities: Try it yourself: an inbox, settings and permissions.
 | My coach comes less now | 2–3 | 6 | warehouse | Robin, Pat | work | F |
 | Everyone’s going out after work | 2–4 | 6 | hallway, restaurant | Alex, Taylor | home, cafe | F |
 | My task is going away | 2–4 | 4 | office | Priya, Lee | work | F |
+
+## My life, my choice
+
+| Story | Choices | Endings | Places | People | Talk board | Also |
+| --- | --- | --- | --- | --- | --- | --- |
+| Do you want a beer? | 2–4 | 6 | restaurant | Alex, Taylor | cafe | F |
+| “It’s only flavor” | 2–3 | 4 | park | Drew | outside | F |
+| I want a tattoo | 2–4 | 6 | home, salon | Casey | home, salon | F |
+| One more ticket | 2–5 | 6 | store | Omar | store | F |
+| Four easy payments | 2–3 | 7 | home | just you | home | F |
+| I want a dog | 2–4 | 5 | kennel, home | Rosa, Jordan | work, home | F |
+| I want to learn to drive | 2–5 | 5 | idoffice, home, street | Walt, Robin | desk, home, bus | F |
+| “Come with us on Sunday” | 2–4 | 8 | home, centerhall | Lena, Casey | home, center | F |
+| A letter from the court | 2–7 | 3 | home, townhall | Nia | home, desk | F |
+| “Just sign here” | 2–4 | 5 | gym, home | Robin | gym, home | F |
+| We’re thinking about a baby | 2–3 | 7 | home, centerhall, clinic | Jordan, Priya | home, center, doctor | F |
+| I want to go alone | 2–4 | 4 | home, park, street | Casey | home, outside, bus | F |

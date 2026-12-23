@@ -5,6 +5,7 @@ The short version for visitors is the [What's new](https://practiceworld.onrende
 ## December 23, 2026
 
 - **Getting older, living together, helping, and my staff:** 39 new stories and twelve hands-on activities. They cover small print and hearing, working less, moving in with a partner, first aid for a seizure, a favorite staff person leaving, and a talk app that won't open.
+- **My life, my choice:** twelve stories and seven hands-on activities about things adults decide: a drink, a tattoo, a dog, a contract, "pay later," jury duty, learning to drive and going out alone.
 - **Six more jobs to try:** bakery, café, movie theater, child care, delivery and scanning. Each has three stories, a hands-on task, a routine for My day and a career card.
 - **Work that fits me:** eight stories about steps in small print, two bosses, a missing note, a new time clock, a talk device at work, a coach who comes less, a party after work and a task that goes away.
 - **Two long stories about home**, five chapters each: a new helper (you pick, and you can say "not yet"), and sharing an apartment with a friend. Early choices come back months later.

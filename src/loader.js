@@ -89,6 +89,7 @@ const practiceLoader = (() => {
       "src/kits-work.js",
       "src/kits-phone.js",
       "src/kits-support.js",
+      "src/kits-choice.js",
       "src/kit-areas.js",
       "src/ui-kits.js"
     ],
@@ -136,6 +137,7 @@ const practiceLoader = (() => {
       "src/stories-support.js",
       "src/stories-messages.js",
       "src/stories-morejobs.js",
+      "src/stories-choices.js",
       "src/job-community.js",
       "src/ui-job-community.js"
     ],

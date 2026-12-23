@@ -76,10 +76,11 @@ childjob:cc-snack|Whose snack is this?~cc-alone|“Just for five minutes”~cc-s
 deliveryjob:dl-wrong|There is no number 48~dl-dog|A dog behind the gate~dl-stairs|Three floors, one table
 computerjob:cp-private|I know this name~cp-save|Where did it go?~cp-eyes|My eyes hurt
 fitwork:fw-paper|The steps are all words~fw-twoboss|Two people say two things~fw-handoff|Nobody told me~fw-clock|The new time clock~fw-talker|I talk with my device here~fw-fade|My coach comes less now~fw-party|Everyone’s going out after work~fw-change|My task is going away
+mychoice:mc-drink|Do you want a beer?~mc-vape|“It’s only flavor”~mc-tattoo|I want a tattoo~mc-ticket|One more ticket~mc-later|Four easy payments~mc-dog|I want a dog~mc-drive|I want to learn to drive~mc-faith|“Come with us on Sunday”~mc-jury|A letter from the court~mc-sign|“Just sign here”~mc-baby|We’re thinking about a baby~mc-alone|I want to go alone
 `.trim().split("\n").map(row=>{ const at=row.indexOf(":"); return [row.slice(0,at),row.slice(at+1).split("~").map(x=>["skill-"+x.split("|")[0],x.split("|")[1]])]; }));
  const all=Object.entries(groups).flatMap(([group,list])=>list.map(([id,title])=>({id,title,group})));
  // Hard topics: people can open them, but Home never offers them by itself.
- const quiet=["loss","bullying","helpers","livewith","helping","mystaff","childjob"];
+ const quiet=["loss","bullying","helpers","livewith","helping","mystaff","childjob","mychoice"];
  return {groups,all,offered:all.filter(s=>!quiet.includes(s.group))};
 })();
 if(typeof module==="object"&&module.exports) module.exports=storyList;

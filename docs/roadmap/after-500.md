@@ -19,7 +19,7 @@ Nobody with an intellectual or developmental disability has tried the app as par
 1. **Some situations are thin.** The four town adventures, six older DSP scenarios, and six phone fixing exercises have deeper routes. Extend this pattern across additional life skills and practical technology situations. Current phone implementation is not yet independently verified.
 2. **The first visit downloads all the styles.** They doubled while the scripts shrank.
 3. **The browser checks took about 16 minutes.** One of three parts held nearly all the tests that open every screen. Since December 23 they have a job of their own ("screens") and run four at a time. They still grow with each new screen.
-4. **All stories load together.** 376 stories are about 1 MB before compression. Opening the first one takes them all. They could load by part of life.
+4. **All stories load together.** 388 stories are about 1 MB before compression. Opening the first one takes them all. They could load by part of life.
 5. **Two ways to do the same thing.** The older town activities (café, groceries, room, picnic) overlap with newer ones. They were kept because they work.
 
 ## What to do next, in this order
@@ -32,7 +32,7 @@ Nobody with an intellectual or developmental disability has tried the app as par
 | 4 | Load the styles of a big feature with the feature | Weak point 2 |
 | 5 | Open every screen once per run, and let the other tests share it. Less urgent since the "screens" job | Weak point 3 |
 | 6 | Look at the ten open state rules again in the new year | Texas may change after November 2026 |
-| 7 | More stories about getting older, moving in with someone, and being the one who helps | **Done** on December 23: [Wave 21](wave-21-later-and-together.md), 39 stories and twelve activities. [Wave 22](wave-22-long-stories.md): two chapter series, "A new helper" and "Sharing a home". [Wave 23](wave-23-more-jobs.md): six more jobs, and eight stories about work that fits |
+| 7 | More stories about getting older, moving in with someone, and being the one who helps | **Done** on December 23: [Wave 21](wave-21-later-and-together.md), 39 stories and twelve activities. [Wave 22](wave-22-long-stories.md): two chapter series, "A new helper" and "Sharing a home". [Wave 23](wave-23-more-jobs.md): six more jobs, and eight stories about work that fits. [Wave 25](wave-25-my-choice.md): twelve stories and seven activities about adult decisions |
 
 Don't add a new kind of game before 2 to 4 are done. There is plenty to choose from.
 
