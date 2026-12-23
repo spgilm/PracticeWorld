@@ -87,7 +87,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [1, 2, 3]
+        part: [1, 2]
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     steps:
@@ -101,7 +101,26 @@ jobs:
           node scripts/build.js
           python3 -m http.server 8000 --directory dist &
           trap 'kill $!' EXIT
-          npx playwright test $(ls browser-tests/*.spec.js | grep -v -e axe-all -e access-everywhere -e safari-width) --workers=1 --shard=${{ matrix.part }}/3
+          npx playwright test $(ls browser-tests/*.spec.js | grep -v -e axe-all -e access-everywhere -e safari-width -e layout-sweep -e mobile-audio -e security) --workers=1 --shard=${{ matrix.part }}/2
+
+  screens:
+    # The tests that open every screen one after the other. Four at a time, so they don't hold up the rest.
+    needs: changes
+    if: needs.changes.outputs.app == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --package-lock=false @playwright/test@1.51.1 @axe-core/playwright@4.10.2
+      - run: bash scripts/install-browsers.sh chromium
+      - run: |
+          node scripts/build.js
+          python3 -m http.server 8000 --directory dist &
+          trap 'kill $!' EXIT
+          npx playwright test browser-tests/layout-sweep.spec.js browser-tests/mobile-audio.spec.js browser-tests/security.spec.js --fully-parallel --workers=4
 
   access:
     needs: changes

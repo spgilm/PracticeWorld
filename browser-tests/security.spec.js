@@ -3,7 +3,7 @@ const {test,expect}=require("@playwright/test");
 const url="http://127.0.0.1:8000/";
 test.use({storageState:{cookies:[],origins:[]},viewport:{width:390,height:844}});
 test("no screen breaks the security policy",async({page})=>{
-  test.setTimeout(240000); const routes=require("./routes.js");
+  test.setTimeout(600000); const routes=require("./routes.js");
   await page.addInitScript(()=>{ globalThis.blocked=[]; document.addEventListener("securitypolicyviolation",e=>blocked.push(e.violatedDirective+" "+(e.blockedURI||"").slice(0,90))); });
   await page.goto(url); const problems=[];
   for(const name of await routes.list(page)){ await page.evaluate(()=>{ blocked.length=0; }); if(await routes.open(page,name)!==true) continue; const found=await page.evaluate(()=>[...new Set(blocked)]); if(found.length) problems.push(name+": "+found.join(", ")); }

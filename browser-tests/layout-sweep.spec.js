@@ -69,7 +69,7 @@ const splitWords=()=>{
 };
 test("no word is split across two lines on a phone, on any screen",async({page})=>{
   const routes=require("./routes.js");
-  test.setTimeout(240000);
+  test.setTimeout(600000);
   await page.goto(url);
   const problems=[];
   for(const name of await routes.list(page)){
@@ -85,7 +85,7 @@ test("no word is split across two lines on a phone, on any screen",async({page})
 for(const [name,size] of [["a small phone",{width:360,height:780}],["a laptop",{width:1280,height:800}]])
 test("every tab in every window keeps its words whole, centered and inside their buttons on "+name,async({page})=>{
   const routes=require("./routes.js"), problems=[], seen=new Set();
-  test.setTimeout(300000);
+  test.setTimeout(600000);
   await page.setViewportSize(size);
   await page.goto(url);
   for(const route of await routes.list(page)){
@@ -134,7 +134,7 @@ const cutHeads=()=>{
 };
 for(const [name,width,height] of [["phone",390,844],["laptop",1280,800]]) test("no one's head is cut off in any scene on a "+name,async({page})=>{
   const routes=require("./routes.js");
-  test.setTimeout(240000);
+  test.setTimeout(600000);
   await page.setViewportSize({width,height});
   await page.goto(url);
   const problems=[];

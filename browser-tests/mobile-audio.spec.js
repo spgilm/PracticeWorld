@@ -28,7 +28,7 @@ test("phone touch reads a curated recipe and story with no enumerated local voic
   await expect(page.locator("#audio-quick-status")).toContainText("No local English");
 });
 test("every discoverable route and inner tab checks explicitly authored read-aloud controls on a phone",async({page})=>{
-  test.setTimeout(300000);
+  test.setTimeout(600000);
   await setup(page);
   const failures=[],unopened=[],seen=new Set();
   let opened=0,checked=0;
