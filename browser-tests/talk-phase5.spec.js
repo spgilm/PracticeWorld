@@ -73,7 +73,7 @@ test("tone of voice: right and wrong picks",async({page})=>{
   await d.getByRole("button",{name:"Sad",exact:true}).click();
   await expect(d.locator(".tone-result")).toContainText("Listen again");
   await d.getByRole("button",{name:"Kind",exact:true}).click();
-  await expect(d.locator(".tone-result")).toContainText("Yes");
+  await expect(d.locator(".tone-result")).toContainText("It could be kind"); await expect(d.locator(".tone-result")).toContainText("How did you mean that?");
 });
 
 test("speak-up cards: show big, read aloud and print",async({page})=>{

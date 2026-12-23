@@ -64,7 +64,7 @@ const staffAcademy = (() => {
       "https://www.hhs.gov/hipaa/for-professionals/privacy/guidance/minimum-necessary-requirement/index.html"
     ],
     cdcSeizure: ["CDC · First aid for seizures", "https://www.cdc.gov/epilepsy/first-aid-for-seizures/index.html"],
-    readyDis: ["Ready.gov · People with disabilities", "https://www.ready.gov/disability"],
+    readyDis: ["Ready.gov · People with disabilities", "https://www.ready.gov/people-disabilities"],
     ma511: [
       "115 CMR 5.11 · Crisis prevention, response and restraint (Massachusetts)",
       "https://www.law.cornell.edu/regulations/massachusetts/115-CMR-5-11"

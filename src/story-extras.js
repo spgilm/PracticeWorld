@@ -85,7 +85,7 @@ const storyExtras = (() => {
     "skill-wk-shift/talk": ["Later start, the same bus", "One day changes", "You need a ride each week"],
     "skill-dg-shoes/start": ["Five minutes", "One minute", "No time, and $19 may be gone"],
     "skill-dg-shoes/shop": ["Free, and no shoes yet", "One message", "A bus ride, and about $8"],
-    "skill-dg-answer/start": ["Two minutes", "One minute, and it may still be wrong", "No time, and maybe no bus home"],
+    "skill-dg-answer/start": ["Two minutes", "One minute, and it may say the same thing", "No time, and maybe no bus home"],
     "skill-dg-answer/page": ["You miss the end", "Free, and no big screen", "You need someone to drive"]
   });
   /** [{label, takes}] for a step where we wrote it down, or []. */

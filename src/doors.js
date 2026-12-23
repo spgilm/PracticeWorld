@@ -8,6 +8,7 @@ const practiceDoors = (() => {
   const groups = Object.freeze({
     stories: ["openSkillsPractice"],
     personalRooms: ["openPersonal"],
+    stickerBook: ["openStickerBook"],
     depth: ["openScenarioFollowup"],
     storyMaker: ["openStoryMaker", "openSharedStory"],
     phone: ["openPracticePhone"],

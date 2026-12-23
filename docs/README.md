@@ -11,6 +11,11 @@
 | [MAINTENANCE](MAINTENANCE.md) | Coding, review, refactoring and recovery conventions |
 | [TESTING](TESTING.md) | Reproducible checks, CI and deployment verification |
 | [PRIVACY_ACCESSIBILITY](PRIVACY_ACCESSIBILITY.md) | Data boundaries, access and autonomy |
+| [Data map](DATA_MAP.md) / [Privacy report](PRIVACY_REPORT.md) | Everything the app keeps, where it can go, and the tests for each claim |
+| [Module map](MODULE_MAP.md) / [Performance report](PERFORMANCE_REPORT.md) | Which files load when, their size limits, and how the first visit changed |
+| [Dependencies](DEPENDENCIES.md) | Every package and action, its version and why |
+| [Authoring](AUTHORING.md) / [Story manifest](STORY_MANIFEST.md) | How to write a story or task, and what each story has |
+| [Release checklist](RELEASE_CHECKLIST.md) / [Device checklist](DEVICE_CHECKLIST.md) | Before saying a change is live, and what only a person can check |
 | [CHECKPOINT](CHECKPOINT.md) | Current verified evidence and unresolved checks |
 | [HISTORY](HISTORY.md) | Development history and immutable prior records |
 | [VOICE_ENGINE_RESEARCH](VOICE_ENGINE_RESEARCH.md) | Research-only synthesis, release gates and notices |

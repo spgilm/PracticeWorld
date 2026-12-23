@@ -16,6 +16,7 @@ The earlier inventory below groups modules by ownership. Domain and UI contracts
 - [ui-say-it.js](../src/ui-say-it.js) — Answer in your own words: typed, spoken or from the talk board. Stories and pretend talks share it.
 - [ui-scene-maker.js](../src/ui-scene-maker.js) — The picture maker’s screens, and the PNG file made on the device (items 421 and 425).
 - [ui-staff-desk.js](../src/ui-staff-desk.js) — The screens for facts, notes and roles, and for sources and reviews.
+- [ui-sticker-book.js](../src/ui-sticker-book.js) — The sticker book itself. It loads when someone opens it.
 - [ui-utils.js](../src/ui-utils.js) — Pure scan next-control selection, message command enabled state and per-traversal visibility caching; browser-only authored speech button and action-focus recovery helpers.
 - [visual.js](../src/visual.js) — Shared authored illustrations and action decoration; accessible names remain native text.
 - [ui-cartoon.js](../src/ui-cartoon.js) — Cartoon stickers, Morgan portrait, scenic welcome and visual tiles.

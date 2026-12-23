@@ -83,16 +83,16 @@ test("a word can go on a board for work, and one chapter can start fresh", async
   await page.evaluate(() => {
     document.querySelector("#shared-aac").close();
   });
-  const ids = await page.evaluate(async () => {
+  await page.evaluate(async () => {
     await openChapters();
     const arc = storyChapters.arcOf("first-job"),
       two = arc.chapters.slice(0, 2).map(c => c.id);
     chapterProgress.save(storyChapters.finish(storyChapters.finish({}, arc.id, two[0], {}), arc.id, two[1], {}));
     document.querySelector("dialog.story-chapters").close();
-    await openChapters("first-job");
-    return two;
   });
-  expect(ids.length).toBe(2);
+  // The old window has to be gone: only one series is open at a time.
+  await expect(page.locator("dialog.story-chapters")).toHaveCount(0);
+  await page.evaluate(() => openChapters());
   const c = page.locator("dialog.story-chapters[open]");
   await c.locator('details:has([data-arc="first-job"]) .chapter-rewind summary').click();
   await c.getByRole("button", { name: /^Go back to chapter 2/ }).click();

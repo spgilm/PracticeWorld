@@ -37,7 +37,7 @@ const toneGame = (() => {
           message: "It could be " + tones[item.tone].label.toLowerCase() + ": " + item.caption + ".",
           other: "It could also be this: " + others[item.tone] + " If it matters, ask: “How did you mean that?”"
         }
-      : { ok: false, message: "It could be. Listen to the speed and look at the face, then try one more.", other: "" };
+      : { ok: false, message: "Listen again. It could be that, but look at the face and listen to the speed.", other: "" };
   return { tones, items, others, check };
 })();
 if (typeof module === "object" && module.exports) module.exports = toneGame;

@@ -384,6 +384,8 @@ function refreshSharedAAC(startPage, near = null) {
   };
   byeLabel.append(bye);
   const first = startPage && (startPage !== "partner" || choices.partner) ? startPage : choices.start;
+  const pagesRow = at => pageChoices("Boards", choices.partner ? [...kit.pages, ["partner", "For my partner"]] : kit.pages, at, show);
+  let pages = pagesRow(first);
   const size = () => body.classList.toggle("large-tiles", choices.large);
   settings.append(
     el("summary", "Board settings · " + profile),
@@ -391,14 +393,20 @@ function refreshSharedAAC(startPage, near = null) {
     check("Larger tiles", "large", size),
     check("Say each word when I tap it", "say"),
     byeLabel,
-    check("Show a page for the person I’m talking with", "partner", () => refreshSharedAAC(body.dataset.page, near)),
+    // Only the row of pages changes, so the checkbox keeps its place and the focus.
+    check("Show a page for the person I’m talking with", "partner", () => {
+      const now = body.dataset.page === "partner" && !choices.partner ? "core" : body.dataset.page,
+        fresh = pagesRow(now);
+      pages.replaceWith(fresh);
+      pages = fresh;
+    }),
     el("p", "These choices belong to the " + profile + " schedule profile.")
   );
   root.replaceChildren(
     header,
     bar,
     actions,
-    pageChoices("Boards", choices.partner ? [...kit.pages, ["partner", "For my partner"]] : kit.pages, first, show),
+    pages,
     body,
     leave,
     button("Request a break", () => document.getElementById("pause").click(), "talk-break"),

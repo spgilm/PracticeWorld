@@ -955,3 +955,11 @@ ol.desk-sheet{padding:12px 16px 12px 2.4em;border:2px solid #c9b48a;border-radiu
 .story-before{padding-left:1.4em}
 .story-before li{margin:10px 0}
 .story-before p{margin:2px 0}
+/* Three long labels don't fit side by side on a phone. */
+dialog.pw-workspace .page-choices.has-long-words{grid-template-columns:repeat(auto-fit,minmax(min(100%,9.5rem),1fr))}
+.large dialog.pw-workspace .page-choices.has-long-words,dialog.pw-workspace.large .page-choices.has-long-words{grid-template-columns:1fr}
+/* What goes in a backup file, and what loading one would change (roadmap items 462 and 463). */
+.backup-choose summary{min-height:48px;padding:12px 0;font-weight:800;cursor:pointer;box-sizing:border-box}
+.backup-choose label{display:flex;align-items:center;gap:12px;min-height:48px}
+.backup-choose input{width:24px;height:24px;flex:none}
+.backup-changes li{margin:6px 0}

@@ -23,6 +23,8 @@ The first of [items 201 to 500](docs/ROADMAP-201-500.md).
 - **Sources and reviews:** where each course gets its facts, which state questions are still open, and a sheet for someone who can check a translation.
 - **Stories tell more about themselves:** how many choices they have, what each choice takes, and who helped. You can start later in a story, keep a journal of endings, or go back to one chapter.
 - **Talks take any answer:** tap, type, speak or use the talk board. The board has Undo, "I want to stop talking", and an extra page for a partner.
+- **Backups by kind:** choose what goes in the file, and see what would change before loading one.
+- **Behind the scenes:** a first visit that is a tenth of the size it was on December 20, size limits for every part, a page that lists everything the app keeps, and new checks for a full browser, two players and 60 windows.
 - **The talk board knows more places:** home, a bank or office, a library, a salon, a gym, a theater and outside. In a story, the words for that place come first.
 - **What is saved here** lists everything the browser keeps, in plain words, with a way to delete one kind or all of it.
 - **Chapters say what they remember,** and one series can start again without the others.

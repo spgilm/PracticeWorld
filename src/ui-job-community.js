@@ -214,7 +214,6 @@ function openSkillsPractice(storyId) {
           return box;
         })
       );
-    journal(section);
     if (now.ended.length) {
       const endings = now.ended.reduce((sum, story) => sum + storyEndings.of(story.id).length, 0),
         clear = button("Forget the endings I found", () => {
@@ -247,6 +246,7 @@ function openSkillsPractice(storyId) {
       );
     }
     if (!parts.length) parts.push(el("p", "Nothing is here now. You can put a story on your list when you open it."));
+    journal(section);
     page.replaceChildren(
       heading,
       ...parts,

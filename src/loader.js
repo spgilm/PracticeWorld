@@ -27,6 +27,7 @@ const practiceLoader = (() => {
     qr: ["src/qrcode-vendor.js"],
     adventures: ["src/adventures.js", "src/ui-adventure.js"],
     personalRooms: ["src/ui-personal.js"],
+    stickerBook: ["src/ui-sticker-book.js"],
     // Big features. The first load holds only their doors (src/doors.js); the rest arrives when a door opens (item 194).
     search: ["src/search-index.js", "src/search-list.js", "src/ui-search.js"],
     linkCode: ["src/link-code.js"],

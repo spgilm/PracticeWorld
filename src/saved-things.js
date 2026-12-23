@@ -5,17 +5,21 @@
 const savedThings = (() => {
   "use strict";
   const PREFIX = "practiceworld.";
+  /** `type` is what sort of data it is (item 456): "private" (health, meetings, pictures, people), "yours" (written or made by
+   * the person), "progress" (what was played or finished) or "choice" (a setting). scripts/data-map.js writes the full table. */
   /** `keys` are names after "practiceworld.". One that ends with "*" covers every name that starts that way. */
   const kinds = Object.freeze(
     [
       {
         id: "day",
+        type: "yours",
         title: "My day and routines",
         about: "Your day, your steps, chores and your tools, with About me.",
         keys: ["myday", "myday.v2.*", "mytools.v1", "chores.v1", "suggest.v1", "daily-idea.v1"]
       },
       {
         id: "stories",
+        type: "progress",
         title: "Stories",
         about: "Saved places, your list, your notes, endings you found, your journal and chapters.",
         keys: [
@@ -31,25 +35,29 @@ const savedThings = (() => {
       },
       {
         id: "kits",
+        type: "yours",
         title: "Hands-on activities",
         about: "Cards and lists you asked to keep, such as meals and where things go.",
         keys: ["kits.v1"]
       },
-      { id: "talk", title: "Talk board", about: "Your own boards and phrases.", keys: ["aac-boards.v1", "talk-board.v1"] },
+      { id: "talk", type: "yours", title: "Talk board", about: "Your own boards and phrases.", keys: ["aac-boards.v1", "talk-board.v1"] },
       {
         id: "health",
+        type: "private",
         title: "Health and calm",
         about: "Health cards, where it hurts, and your calm plan.",
         keys: ["health-cards.v1", "body-card.v1", "calm-plan.v1", "quiet-choice.v1"]
       },
       {
         id: "rights",
+        type: "private",
         title: "Choices and meetings",
         about: "Decisions, advocacy cards, goals and meeting plans.",
         keys: ["decisions.v1", "advocacy.v1", "goals.v2", "meeting.v1", "interests.v1"]
       },
       {
         id: "work",
+        type: "yours",
         title: "Work and money",
         about: "Practice resume, applications, interview answers, jobs and savings.",
         keys: [
@@ -65,6 +73,7 @@ const savedThings = (() => {
       },
       {
         id: "made",
+        type: "yours",
         title: "Things you made",
         about: "Paintings, comics, pictures, songs, memory pages, your apartment, garden and pet.",
         keys: [
@@ -82,12 +91,14 @@ const savedThings = (() => {
       },
       {
         id: "play",
+        type: "progress",
         title: "Play",
         about: "Stickers, the photo album, the practice phone and what you did lately.",
         keys: ["stickers.v1", "album.v1", "practice-phone.v1", "activity.v1", "celebrate.v1", "guide.v1"]
       },
       {
         id: "staff",
+        type: "progress",
         title: "Staff training",
         about: "Finished courses, practice shifts, notes and team plans. No real names belong here.",
         keys: [
@@ -104,6 +115,7 @@ const savedThings = (() => {
       },
       {
         id: "look",
+        type: "choice",
         title: "How it looks and sounds",
         about: "Colors, text size, voice, language, scanning and shortcuts.",
         keys: [
@@ -135,6 +147,7 @@ const savedThings = (() => {
       },
       {
         id: "files",
+        type: "private",
         title: "Your own pictures and videos",
         about: "Which steps have a picture or video of yours.",
         // The pictures themselves are in the browser's file store, so they are taken off where they were added.
@@ -143,6 +156,7 @@ const savedThings = (() => {
       },
       {
         id: "privacy",
+        type: "choice",
         title: "Privacy choices",
         about: "The setup lock, not being counted, and using your voice.",
         stays: "Change these in Play preferences.",
@@ -150,6 +164,7 @@ const savedThings = (() => {
       },
       {
         id: "device",
+        type: "private",
         title: "People on this device",
         about: "The list of players, their saved things, and demo mode.",
         stays: "Change these in Who’s playing.",

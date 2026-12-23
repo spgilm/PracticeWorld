@@ -12,12 +12,35 @@ function openBackup() {
   } catch {
     /* storage blocked */
   }
+  // Everything, or only some kinds. Nothing leaves this browser that isn't ticked (item 463).
+  const here = savedThings.look(localStorage),
+    choose = el("details", undefined, "backup-choose"),
+    ticks = here.map(({ kind, size }) => {
+      const box = el("input"),
+        label = el("label");
+      box.type = "checkbox";
+      box.checked = true;
+      box.value = kind.id;
+      label.append(box, el("span", kind.title + " (" + savedThings.sizeWords(size) + ")"));
+      choose.append(label);
+      return box;
+    });
+  choose.prepend(el("summary", "Choose what goes in the file"));
+  const picked = () => {
+    const ids = ticks.filter(t => t.checked).map(t => t.value);
+    return ids.length === ticks.length ? undefined : { ids, kindOf: savedThings.kindOf };
+  };
   const save = button(
     "Save a backup file",
     () => {
+      const only = picked();
+      if (only && !only.ids.length) {
+        status.textContent = "Tick at least one thing first.";
+        return;
+      }
       try {
         const link = el("a");
-        link.href = URL.createObjectURL(new Blob([B.serialize(localStorage, new Date())], { type: "application/json" }));
+        link.href = URL.createObjectURL(new Blob([B.serialize(localStorage, new Date(), only)], { type: "application/json" }));
         link.download = B.fileName();
         document.body.append(link);
         link.click();
@@ -36,6 +59,17 @@ function openBackup() {
   const pickLabel = el("label", "Load a backup file", "vs-field backup-pick");
   pickLabel.append(pick);
   const confirm = el("div", undefined, "backup-confirm");
+  /** What would change, in words, before the person says yes (item 462). */
+  const changes = result => {
+    const rows = B.preview(localStorage, result, savedThings.kindOf);
+    if (!rows.length) return el("p", "It’s the same as what is here now. Nothing would change.");
+    const list = el("ul", undefined, "backup-changes");
+    for (const r of rows) {
+      const parts = [r.fresh && r.fresh + " new", r.changed && r.changed + " different", r.gone && r.gone + " deleted"].filter(Boolean);
+      list.append(el("li", r.title + ": " + parts.join(", ")));
+    }
+    return list;
+  };
   pick.addEventListener("change", async () => {
     confirm.replaceChildren();
     const file = pick.files && pick.files[0];
@@ -57,17 +91,20 @@ function openBackup() {
           " saved " +
           (result.count === 1 ? "item" : "items") +
           (result.date ? " from " + result.date : "") +
-          ". Loading it replaces what is saved in this browser."
+          (result.only
+            ? ". Loading it replaces only these kinds. Everything else stays."
+            : ". Loading it replaces what is saved in this browser.")
       ),
+      changes(result),
       button(
         "Replace with this backup",
         () => {
           try {
-            B.restore(localStorage, result.data);
+            B.restore(localStorage, result.data, result.only ? { ids: result.only, kindOf: savedThings.kindOf } : undefined);
             status.textContent = "Backup loaded. Restarting PracticeWorld.";
             setTimeout(() => location.reload(), 700);
           } catch {
-            status.textContent = "This browser is not allowing saved data.";
+            status.textContent = "This browser doesn’t have room for that, or doesn’t allow saving. Nothing changed.";
           }
         },
         "vs-primary"
@@ -87,6 +124,7 @@ function openBackup() {
       "vs-note"
     ),
     el("p", "This browser has " + count + " saved " + (count === 1 ? "item" : "items") + ".", "vs-note backup-count"),
+    ...(here.length > 1 ? [choose] : []),
     save,
     pickLabel,
     confirm,
