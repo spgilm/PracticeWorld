@@ -91,9 +91,13 @@ const mainPages = (() => {
   /* ---- Drawing ---- */
   /** One picture button. Its words are its name; the picture is only decoration. */
   function picture({ id, label, scene, icon, open }) {
-    const b = button(label, open, "page-tile");
+    const b = button("", open, "page-tile");
+    b.textContent = label;
     b.dataset.tile = id;
-    return pictureTiles.dress(b, typeof scene === "string" && !pictureTiles.has(scene) ? ["street"] : scene, { icon: toolIcon(icon) });
+    return pictureTiles.dress(b, typeof scene === "string" && !pictureTiles.has(scene) ? ["street"] : scene, {
+      icon: toolIcon(icon),
+      low: true
+    });
   }
   /** Up to eight pictures, with the number on the box so the styles can fill the rows. */
   function grid(items) {

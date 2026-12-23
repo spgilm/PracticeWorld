@@ -1,0 +1,77 @@
+# Is it easy to find your way? An evaluation for people with IDD
+
+December 23, 2026. What research says works for adults with intellectual and developmental disabilities (IDD), how the app measured up, and what was rebuilt because of it.
+
+**What this is and isn't.** It compares the app with published research and guidelines, and it counts what is on each screen. Nobody with IDD has tested the app for it. [A 15-minute try-out](TRY_IT_SCRIPT.md) is ready for the day someone can, and that would tell us more than this page does.
+
+## What the research says
+
+| Finding | Where it comes from | What it asks of us |
+| --- | --- | --- |
+| Aim for five or fewer main choices on a screen, and move extras out of the way. Some people can hold only one to three things in mind | [W3C, Making Content Usable](https://www.w3.org/TR/coga-usable/) | A short Home |
+| Common tools belong in the same place on every page, with familiar words and a picture that always means the same thing | W3C | A menu that never moves |
+| The most important things go first, and key controls show without scrolling | W3C | No long pages to reach something |
+| People were quicker with a horizontal menu than a vertical one, and more of them liked it better | [Williams and Hennig](https://pmc.ncbi.nlm.nih.gov/articles/PMC4467236/), 94 adults with IDD | A bar across the screen |
+| Larger text was preferred, but it slowed people down when it pushed content off the screen | Williams and Hennig | Short pages, more than small letters |
+| Nearly everyone liked pictures. They didn't make finding things faster on their own | Williams and Hennig | A picture and a word, always together |
+| Moving from the front page to another part was hard for many. So was scrolling. Short sentences and sound on every page helped | [Healthy Mind](https://pmc.ncbi.nlm.nih.gov/articles/PMC6458530/), an app adapted for people with IDD | Fewer steps that need explaining, and Listen on every page |
+| Some people got anxious when they weren't sure what to do | Healthy Mind | Say where you are and how to go back |
+
+## What was measured
+
+`scripts/ux-count.js` opens every screen on a phone (390 × 844) and a laptop, and counts what can be pressed, how much of it shows before scrolling, and how long the page is. It runs in the Screenshots workflow ("Count the choices on every screen").
+
+### Before
+
+| Page, on a phone | Things to press | Screens long |
+| --- | --- | --- |
+| Home | 40 | 4.0 |
+| Places | 39 | 3.0 |
+| Play | 53 | 4.8 |
+| Skills | 79 | 8.5 |
+| Staff | 26 | 2.1 |
+| All activities | 157 | 18.0 |
+| The middle one of 346 activities | 12 | 1.3 |
+
+So the activities were fine, and the way to them wasn't.
+
+### What was wrong, worst first
+
+1. **Too many choices on the main pages.** Home had eight times the five that the W3C suggests.
+2. **Long pages hid most of what there is.** To reach My resume you scrolled past seven screens of pictures.
+3. **The menu came and went.** Its six tabs were on the main pages only. In town or in a hobby, the way home was a button called "Choose a scenario."
+4. **Groups were sorted by how things were built.** "Everyday life, hands on," "Tools for work and life" and "At home" all had something about home.
+5. **One thing, several names and doors.** Quiet space was also "Calm." The talk board was "Open talk board," "Talk" and a tile. Six buttons led into the town.
+6. **Words from the workshop.** "Choose a scenario," "Practice modes," "Activate spoken control," "Play preferences."
+7. **Many ways back.** "Return to town," "Leave activity," "End practice," "Back to scenarios," each in its own spot.
+8. **Staff pages sat among the player's pages.** They are for someone else.
+
+## What changed
+
+**One frame around everything.** At the top: Find, Listen, Quiet, Settings. The menu: Home, My day, Practice, Play, Talk. It is a bar at the bottom of a phone and under the tools on a laptop. Each button has a picture and a word, and none of them moves, not even inside an activity. The page you are on is filled in and underlined.
+
+**Home fits on one phone screen.** What is happening now, then four pictures: Practice, Play, Go to town, and the last thing you did. Everything else is under More. Staff and supporters have one door at the bottom.
+
+**Practice is sorted by part of life:** At home, Out and about, People, Health and safety, Money, Find a job, At work, Phone and online, My rights. Each opens a page of up to eight pictures. The first two are always the same, Stories and Try it yourself. Play works the same way.
+
+**One way back.** Back is always at the top left, and it says where it goes to a screen reader. The phone's own Back button works too, and it closes a window before it leaves a page.
+
+**Plain words.** Settings, Listen, Home. Listen turns into Stop while it is on.
+
+**Nothing was taken out.** Older versions of an activity are still in Find and under "See everything," the long list. Someone who likes the long list can keep it as their Home (Settings). Simple Home, with three big buttons, is still there for people who want even less.
+
+### After
+
+AFTER_TABLE
+
+### What it costs
+
+Most activities are now three presses from Home (Practice, a part of life, the activity). Before, many were two presses with a long scroll between them. The studies above say scrolling was one of the hard parts, so this trade was made on purpose. Find and "Again" on Home are the short cuts.
+
+## Still weak
+
+- **Windows have their own ways back.** The × is always at the top right, but "Back to scenarios" and its cousins still sit in different places inside.
+- **My day, the talk board and Settings are long.** My day shows every activity with four buttons each.
+- **The older town screens** still have more on them than a newer screen would.
+- **Three presses** may be one too many for some people. Watch for it in a try-out.
+- **Everything here is a prediction** until people with IDD use it.

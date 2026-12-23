@@ -8,14 +8,14 @@ const buildNotes = (() => {
   const notes = [
     {
       id: "now",
-      selector: ".vs-now",
+      selector: ".now-strip, .vs-now",
       text: "The Now card reads the saved day and shows the first step not done yet. Saved days are checked on load, so a damaged save falls back to the starter day instead of breaking.",
       files: ["src/day.js", "src/ui-day.js"],
       tests: ["tests/day.test.js", "browser-tests/day.spec.js"]
     },
     {
       id: "pages",
-      selector: '#screen [aria-label="Activity pages"]',
+      selector: ".page-tiles",
       text: "These page buttons are real toggle buttons with aria-pressed, so a screen reader says which page is showing. Your choice is remembered.",
       files: ["src/ui-utils.js", "src/app.js"],
       tests: ["browser-tests/pages.spec.js"]

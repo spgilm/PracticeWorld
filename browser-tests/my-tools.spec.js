@@ -4,10 +4,11 @@ const url="http://127.0.0.1:8000/";
 const press=(root,name)=>root.getByRole("button",{name,exact:true}).click();
 const fits=page=>page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1);
 
-test("My tools opens from the Now card and builds large messages",async({page})=>{
+test("My tools opens from My day and builds large messages",async({page})=>{
   await page.setViewportSize({width:320,height:844});
   await page.goto(url);
-  await press(page.getByRole("region",{name:"Now and next"}),"My tools");
+  await press(page,"My day");
+  await press(page,"My tools");
   await expect(page.getByRole("heading",{name:"My tools",level:2})).toBeFocused();
   await expect(page.locator(".mt-tool")).toHaveCount(10);
   await press(page,"Yes / No");

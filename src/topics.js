@@ -141,7 +141,7 @@ const pageTopics = (() => {
   const town = {
     id: "town",
     title: "Town",
-    tiles: ["street-walk", "main-street", "town-map", "my-apartment", "event"],
+    tiles: ["street-walk", ["main-street", "Places to visit"], "town-map", "my-apartment", "event"],
     more: ["explore-town", "downtown", "recreation-center", "celebrate"]
   };
   /** Small buttons under the pictures. */

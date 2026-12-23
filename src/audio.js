@@ -512,7 +512,8 @@
       text: [h?.textContent, description?.textContent, speaker?.textContent, reply?.textContent, choices && "You can choose: " + choices]
         .filter(Boolean)
         .filter((t, i, a) => a.indexOf(t) === i)
-        .join(". "),
+        // A full stop between parts, but not a second one where a part already ends.
+        .reduce((all, t) => (all ? all + (/[.!?…:]\s*$/.test(all) ? " " : ". ") : "") + t, ""),
       character: speaker?.parentElement.dataset.character || speaker?.textContent.split(" · ")[0],
       tone: speaker?.parentElement.dataset.speechTone,
       line: reply?.textContent
@@ -664,7 +665,7 @@
     refreshVoices();
     readAuthored(
       "Listening is on. " +
-        dialogue().text +
+        dialogue().text.replace(/[.\s]+$/, "") +
         ". Move to a button to hear its name. Press Stop, at the top, when you want quiet. You can take a break whenever you want."
     );
   });

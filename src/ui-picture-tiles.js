@@ -10,7 +10,7 @@ const pictureTiles=(()=>{
     cafe:["cafe","Riley"],friend:["park","Morgan/wave"],bowling:["bowling","Player/ball","Sam/wave"],apartment:["home","Player/wave"],
     snack:["kitchen","Player"],garden:["garden","Ray"],shop:["store","Player"],pet:["park","Nia/wave","pet:dog","pet:cat"],
     play:["gameroom","Player/controller","Nia/wave"],town:["street","Priya/wave"],day:["home","Player/cup","Dana"],practice:["cafe","Player/wave","Sofia/cup"],skills:["warehouse","Robin/clipboard","Player/box"],
-    "body-map":["clinic","Player/point","Casey"],paint:["studio","Player/brush"],comic:["classroom","Ines/wave","Player"],"scene-maker":["park","Player/wave","Rosa","Walt"],"pick-for-me":["gameroom","Player/shrug","Nia"],jigsaw:["gameroom","Walt/wave"],words:["library","Kofi/book"],together:["gameroom","Player/wave","Bea/wave"],"my-garden":["garden","Player/can"],"pet-school":["park","Player","pet:dog","pet:rabbit"],surprise:["street","Gus/wave","Player"],"cook-along":["kitchen","Player/bowl"],"place-sounds":["cafe","Player","Bea/cup"],"health-cards":["clinic","Priya/clipboard","Player"],"calm-plan":["park","Player"],movement:["gym","Player/wave","Drew"],"wind-down":["home","Player/book"],"food-labels":["store","Player/box"],"my-apartment":["home","Player/wave"],"street-walk":["street","Player/wave"],"town-map":["bus","Player/phone","Priya"],decide:["library","Player/think","Lee"],voting:["centerhall","Player","Dana/clipboard"],letters:["office","Player/brush"],"home-choice":["leasing","Drew/clipboard","Player"],celebrate:["street","Morgan/wave","Rosa/tray"],"work-supports":["office","Pat","Player/point"],"job-tasks":["warehouse","Player/box","Kwame"],"music-maker":["music","Nia/wave","Kwame"],"make-story":["classroom","Mei/brush","Lee/think"],chapters:["office","Robin/clipboard"],event:["street","Gus/wave"],album:["library","Mei/phone"],memory:["gameroom","Lena"],find:["home","Omar"],route:["bus","Andre/phone"],sort:["laundromat","Casey"],
+    "body-map":["clinic","Player/point","Casey"],paint:["studio","Player/brush"],comic:["classroom","Ines/wave","Player"],"scene-maker":["park","Player/wave","Rosa","Walt"],"pick-for-me":["park","Player/shrug","Nia"],jigsaw:["gameroom","Walt/wave"],words:["library","Kofi/book"],together:["gameroom","Player/wave","Bea/wave"],"my-garden":["garden","Player/can"],"pet-school":["park","Player","pet:dog","pet:rabbit"],surprise:["street","Gus/wave","Player"],"cook-along":["kitchen","Player/bowl"],"place-sounds":["cafe","Player","Bea/cup"],"health-cards":["clinic","Priya/clipboard","Player"],"calm-plan":["park","Player"],movement:["gym","Player/wave","Drew"],"wind-down":["home","Player/book"],"food-labels":["store","Player/box"],"my-apartment":["home","Player/wave"],"street-walk":["street","Player/wave"],"town-map":["bus","Player/phone","Priya"],decide:["library","Player/think","Lee"],voting:["centerhall","Player","Dana/clipboard"],letters:["office","Player/brush"],"home-choice":["leasing","Drew/clipboard","Player"],celebrate:["street","Morgan/wave","Rosa/tray"],"work-supports":["office","Pat","Player/point"],"job-tasks":["warehouse","Player/box","Kwame"],"music-maker":["music","Nia/wave","Kwame"],"make-story":["classroom","Mei/brush","Lee/think"],chapters:["office","Robin/clipboard"],event:["street","Gus/wave"],album:["library","Mei/phone"],memory:["gameroom","Lena"],find:["home","Omar"],route:["bus","Andre/phone"],sort:["laundromat","Casey"],
     "my-home":["kitchen","Player/basket","Omar"],"out-in-town":["bus","Player/bag","Priya/wave"],"people-feelings":["park","Player","Lena/wave"],"health-visits":["clinic","Player","Dana/clipboard"],"work-hands-on":["store","Player/clipboard","Pat"],"phone-safety":["library","Player/phone","Rosa"],"my-people":["home","Player/wave","Kwame/clipboard"],"my-choice":["park","Player/think","pet:dog"],"skills-tried":["office","Player/wave","Robin/clipboard"],
     lemonade:["park","Kwame/cup"],"main-street":["street","Rosa/bag"],stickers:["classroom","Jamie/book"],"ai-partner":["cafe","Lee"],
     recipes:["kitchen","Casey"],chores:["hallway","Pat/basket"],"grocery-trip":["store","Taylor"],meds:["pharmacy","Mei"],time:["bus","Walt/cup"],money2:["bank","Omar"],washer:["laundromat","Lena"],
@@ -34,9 +34,10 @@ const pictureTiles=(()=>{
   }
   /**
    * The picture part of a tile. `icon` shows instead when someone picks Simplify scenery.
-   * Tiles stay in daylight, so a place is easy to recognize at any hour. `wide` shows the whole scene.
+   * Tiles stay in daylight, so a place is easy to recognize at any hour. `wide` shows the whole scene, and `low` is for a
+   * tile that is twice as wide as it is high.
    */
-  function figure([setting,...people],{icon,wide=false,phase="day"}={}){
+  function figure([setting,...people],{icon,wide=false,low=false,phase="day"}={}){
     const box=el("span",undefined,"launch-figure picture-figure");
     box.setAttribute("aria-hidden","true"); box.dataset.setting=setting;
     if(icon) box.append(icon);
@@ -48,7 +49,8 @@ const pictureTiles=(()=>{
       const scene=sceneWithPeople(setting,"picture-scene",named,{phase,season:practiceSky.now().season});
       // Closer in, so faces read at tile size. The floor stays in view, and nobody's head is cut off.
       const [x]=hobbyArt.spots(scene.dataset.setting,crowd.length)?.[0]||[262];
-      scene.setAttribute("viewBox",wide?"20 40 680 320":crowd.length>1?"110 60 500 300":Math.max(0,Math.min(220,x-200))+" 60 500 300");
+      const width=low?600:500, left=crowd.length>1?(720-width)/2:Math.max(0,Math.min(720-width,x-width*.4));
+      scene.setAttribute("viewBox",wide?"20 40 680 320":left+" 60 "+width+" 300");
       pets.forEach((pet,i)=>{
         const holder=document.createElementNS("http://www.w3.org/2000/svg","g");
         holder.setAttribute("transform","translate("+(388+i*78)+" 322)");
@@ -59,10 +61,10 @@ const pictureTiles=(()=>{
     return box;
   }
   /** Turns a button into a picture tile and keeps its action, name and data. */
-  function dress(button,scene,{icon,note,wide}={}){
+  function dress(button,scene,{icon,note,wide,low}={}){
     const name=button.getAttribute("aria-label")||button.textContent.trim(), label=el("span",undefined,"launch-label");
     label.append(el("strong",name)); if(note) label.append(note);
-    button.replaceChildren(figure(typeof scene==="string"?scenes[scene]||["street"]:scene,{icon:icon||button.querySelector("svg"),wide}),label);
+    button.replaceChildren(figure(typeof scene==="string"?scenes[scene]||["street"]:scene,{icon:icon||button.querySelector("svg"),wide,low}),label);
     button.classList.add("picture-tile");
     return button;
   }

@@ -89,6 +89,7 @@ test("Back goes up one page, and out of an activity to the page it was opened fr
   await expect(back).toHaveAccessibleName("Back to Practice");
   // A window closes on the picture it was opened from.
   await press(page,"Recipes");
+  await expect(page.getByRole("dialog",{name:"Recipes"})).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(control(page,"Recipes")).toBeFocused();
   // A full-page activity has Back and Pause above it.
@@ -265,7 +266,7 @@ test("arrow keys move along tabs, and nothing changes until one is pressed",asyn
   await expect(control(card,"Done")).toBeFocused();
 });
 
-for(const width of [320,768,1280]) test("picture tiles fill their rows without cutting off words at "+width,async({page})=>{
+for(const width of [320,768,1280]) test("picture tiles are one size, sit in the middle and cut off no words at "+width,async({page})=>{
   await page.setViewportSize({width,height:900});
   await page.goto(url);
   await expect(page.locator(".town-hero-scene")).toBeVisible();
@@ -280,8 +281,9 @@ for(const width of [320,768,1280]) test("picture tiles fill their rows without c
           if(t.bottom>b.bottom+1||label.scrollWidth>label.clientWidth+1) out.push(item.textContent+" is cut off");
           (rows[Math.round(b.top)]||=[]).push(b);
         }
-        // Each row reaches both sides.
-        for(const list of Object.values(rows)) if(Math.abs(list[0].left-box.left)>2||Math.abs(list.at(-1).right-box.right)>2) out.push("a row has a hole");
+        const all=Object.values(rows).flat();
+        if(Math.max(...all.map(b=>b.width))-Math.min(...all.map(b=>b.width))>2) out.push("not one size");
+        for(const list of Object.values(rows)) if(Math.abs((list[0].left-box.left)-(box.right-list.at(-1).right))>3) out.push("a row is not in the middle");
         return out;
       });
       expect(rows,key+(large?" larger":"")).toEqual([]);
@@ -397,7 +399,7 @@ test("the long list shows places as pictures, drawn only as they come near the s
   await page.setViewportSize({width:1280,height:800});
   await page.goto(url+"#go=page:all");
   const pictures=page.locator("#screen .picture-tile .picture-scene");
-  await expect(page.locator(".town-event-banner .picture-scene")).toBeAttached();
+  await page.waitForTimeout(400);
   const early=await pictures.count(), all=await page.locator("#screen .picture-tile .picture-figure").count();
   expect(all).toBeGreaterThan(40);
   expect(early).toBeLessThan(12);

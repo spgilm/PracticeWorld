@@ -154,7 +154,8 @@ test("favorites come first on the Play page, in someone's own order", async ({ p
   await expect(d.locator(".my-tiles strong")).toHaveText(["Jigsaw puzzles", "Paint studio"]);
   await page.keyboard.press("Escape");
   await page.reload();
-  const order = await page.evaluate(() => [...document.querySelectorAll('[data-catalog="play-corner"] section:first-child [data-tile]')].map(b => b.dataset.tile));
+  await page.locator('.main-menu [data-page="play"]').click();
+  const order = await page.locator(".page-favorites [data-tile]").evaluateAll(list => list.map(b => b.dataset.tile));
   expect(order).toEqual(["jigsaw", "paint"]);
   expect(await page.locator('[data-tile="paint"]').count()).toBe(1);
 });

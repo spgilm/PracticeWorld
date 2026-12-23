@@ -196,7 +196,8 @@ dialog.pw-workspace {
 
 /* Dashboard pages and shared modal controls */
 .world-home > [hidden], dialog.pw-workspace [hidden] { display:none !important }
-.world-home:has(#screen-title:focus-visible) {outline:3px solid #214f84}
+.world-home[data-page=home]:has(#screen-title:focus-visible) .town-hero {outline:3px solid #214f84; outline-offset:3px}
+.world-home:not([data-page=home]) #screen-title:focus-visible {outline:3px solid #214f84; outline-offset:5px; border-radius:4px}
 .world-home #screen-title {
   position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); margin:0;
 }
