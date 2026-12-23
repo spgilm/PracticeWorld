@@ -3,8 +3,8 @@ const kitAreas = (() => {
   "use strict";
   const areas =
     typeof module === "object" && module.exports
-      ? ["home", "town", "people", "health"].map(name => require("./kits-" + name + ".js"))
-      : [kitsHome, kitsTown, kitsPeople, kitsHealth];
+      ? ["home", "town", "people", "health", "work"].map(name => require("./kits-" + name + ".js"))
+      : [kitsHome, kitsTown, kitsPeople, kitsHealth, kitsWork];
   const kits = areas.flatMap(area => area.kits);
   return { areas, kits, areaOf: id => areas.find(area => area.id === id || area.kits.some(kit => kit.id === id)) || null };
 })();

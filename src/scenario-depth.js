@@ -238,6 +238,15 @@ skill-hv-home|health|After three days, two parts of your paper say different thi
 skill-hv-label|health|Next month, the pills are white and round again, but smaller.|Ask the pharmacist before I take one|Put the old bottle next to it and ask
 skill-hv-dentist|health|Next time, another dentist is there.|Tell her my stop sign before we start|Ask for Alex
 skill-hv-cake|food|A week later, a coworker brings cookies with a label.|Read the label myself|Ask someone to read it to me
+skill-wk-question|work|You get the job. Now the form asks if you need any changes at work.|Write down what helps me|Ask to talk about it in person
+skill-wk-shift|schedule|A month later, your art class moves to Thursday.|Tell Pat as soon as I know|Ask Lee about swapping again
+skill-wk-week|work|In the second week, Lee is on vacation.|Ask who to call when the belt stops|Look in my notes first
+skill-wk-noise|access|The quiet end gets a new, loud machine.|Tell Pat what changed|Go back to the list of ideas
+skill-wk-box|work|The next day, someone else’s box is wrong, and you see it.|Tell them kindly|Show Drew
+skill-wk-two|work|On Saturday, three people need you at once.|Say who is next, out loud|Call for a coworker
+skill-wk-coach|boundary|A new coach starts and tells you every step again.|Say what I can already do|Show my picture list
+skill-wk-refund|work|The same man comes back and asks for you.|Say the same sentence again|Ask a coworker to stand with me
+skill-wk-leave|work|At the new job, someone asks why you left the old one.|Say I wanted to try something new|Say one good thing about it
 skill-dating-app|boundary|The person suggests a last-minute change to a private location.|Keep my public plan or cancel|Talk with someone I trust before deciding
 skill-jealous|boundary|You feel jealous again when your partner makes other plans.|Take time to notice my feeling without controlling them|Ask to talk when we both want to
 skill-break-up|boundary|Your former partner sends another message asking to meet.|Choose whether I want to respond|Ask a trusted person to help me set a boundary

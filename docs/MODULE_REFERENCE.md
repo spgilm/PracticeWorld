@@ -136,12 +136,16 @@ One line from the top of each file. Most of these load only when someone opens t
 - [kits-town.js](../src/kits-town.js) — Fourteen hands-on activities for trips, events, the library, voting plans and speaking up.
 - [kits-people.js](../src/kits-people.js) — Twelve hands-on activities for invitations, greetings, dates, feelings and remembering someone.
 - [kits-health.js](../src/kits-health.js) — Ten hands-on activities for health visits: questions, letters, privacy, labels, going home and allergies.
+- [kits-work.js](../src/kits-work.js) — Ten hands-on activities for work and money: three jobs, a job form, shifts, a payslip, a month of money and leaving well.
+- [skills-tried.js](../src/skills-tried.js) — What someone practiced in work stories, in interview words.
+- [ui-skills-tried.js](../src/ui-skills-tried.js) — The page for it: leave things out, read it, print it.
 - [kit-areas.js](../src/kit-areas.js) — All hands-on activities in one list.
 - [ui-kits.js](../src/ui-kits.js) — The window for hands-on activities.
 - [stories-outings.js](../src/stories-outings.js) — Fourteen stories about trips and joining in: closed stops, buses, rides, events, the library, helping, voting and weather.
 - [town-memory.js](../src/town-memory.js) — What people in town remember about a finished story.
 - [stories-together.js](../src/stories-together.js) — Twelve stories about getting along: invitations, a changed mind, space, dates, breaking up, family, bullying, helping a friend and loss.
 - [stories-care.js](../src/stories-care.js) — Eleven stories about health visits: asking, moving a visit, privacy, the hospital, the pharmacy, the dentist and a food allergy.
+- [stories-working.js](../src/stories-working.js) — Nine stories from the job: a private question, shifts, the first week, changes, mistakes, two people at once, a coach, a refund and leaving.
 - [stories-living.js](../src/stories-living.js) — Eleven stories about running my home: shopping, a receipt, meals, mail, repairs, chores, a full day and help with care.
 - [stories-understood.js](../src/stories-understood.js) — Seven stories about being understood: say it again, show it, take your time, or stop a talk.
 - [story-map.js](../src/story-map.js) — Lays out the branches of a story as rows of dots and endings (roadmap item 229).

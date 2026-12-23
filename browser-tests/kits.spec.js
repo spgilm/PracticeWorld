@@ -60,11 +60,16 @@ test("the stories and the activities lead to each other, and things can be moved
 test("a weather plan goes on from what was picked, and the town remembers a story until that is turned off",async({page})=>{
   const d=await start(page,"weather"); await press(d,"Pick another day"); await expect(d.locator(".kit-ask")).toContainText("very hot"); await press(d,"Eat at my place"); await press(d,"Check my phone first"); await expect(d.locator(".kit-rows li")).toHaveCount(3); await press(d,"I’m done");
   await page.evaluate(async()=>{ localStorage.setItem("practiceworld.story-endings.v1",JSON.stringify({"skill-out-try":["drum"]})); document.querySelectorAll("dialog[open]").forEach(x=>x.close()); await openTownPlace("communitycenter"); });
-  await expect(page.locator(".place-memory")).toContainText("Gus remembers you: “The drums start at two.");
+  await expect(page.locator("dialog.town-place[open] .place-memory")).toContainText("Gus remembers you: “The drums start at two.");
   await page.evaluate(async()=>{ practiceSettings.flag("practiceworld.town-memory.v1",true).set(false); document.querySelectorAll("dialog[open]").forEach(x=>x.close()); await openTownPlace("communitycenter"); });
-  await expect(page.locator("dialog.town-place")).toBeVisible(); await expect(page.locator(".place-memory")).toHaveCount(0);
+  await expect(page.locator("dialog.town-place[open]")).toBeVisible(); await expect(page.locator("dialog.town-place[open] .place-memory")).toHaveCount(0);
 });
 test("a feeling can stay without a word, and someone else’s guess can be wrong",async({page})=>{
   const d=await start(page,"feelings"); await d.locator(".pick-chip",{hasText:"I’d rather not say"}).click(); await press(d,"Next"); await press(d,"Skip this part"); await press(d,"See my card");
   await expect(d.locator(".kit-card li")).toHaveCount(1); await press(d,"Then something changes"); await expect(d.locator(".kit-ask")).toContainText("rather not say"); await press(d,"“Maybe later”"); await press(d,"Go on"); await expect(d.locator(".kit-card")).toContainText("I’d rather not say");
+});
+test("skills from finished stories can be left out and put back",async({page})=>{
+  await page.goto(url); await page.evaluate(()=>openSkillsTried()); const d=page.locator("dialog.skills-tried"); await expect(d).toContainText("Nothing here yet");
+  await page.evaluate(()=>{ localStorage.setItem("practiceworld.story-endings.v1",JSON.stringify({"skill-mistake":["done"],"skill-interview":["done"]})); document.querySelectorAll("dialog[open]").forEach(x=>x.close()); return openSkillsTried(); });
+  await expect(d.locator(".kit-option")).toHaveCount(2); await press(d,"Leave it out: Fixing a mistake"); await expect(d.getByRole("button",{name:"Put it back: Fixing a mistake"})).toBeFocused(); await expect(d).toContainText("Not on your page."); await expect(d).toContainText("It isn’t a certificate");
 });

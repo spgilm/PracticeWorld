@@ -3564,7 +3564,7 @@ const jobCommunity = (() => {
   // More stories live in their own files, one for each part of life.
   const more =
     typeof module !== "undefined"
-      ? ["online", "health", "people", "jobs", "town", "understood", "living", "outings", "together", "care"].map(f =>
+      ? ["online", "health", "people", "jobs", "town", "understood", "living", "outings", "together", "care", "working"].map(f =>
           require("./stories-" + f + ".js")
         )
       : [
@@ -3577,7 +3577,8 @@ const jobCommunity = (() => {
           storiesLiving,
           storiesOutings,
           storiesTogether,
-          storiesCare
+          storiesCare,
+          storiesWorking
         ];
   for (const file of more) {
     groups.push(...file.groups);
@@ -3586,7 +3587,7 @@ const jobCommunity = (() => {
   }
   /** Groups by part of life, so there are never too many buttons at once. "tracks" is the list of job tracks. */
   const sections = [
-    ["work", "Work", ["job", "work", "boss", "coworkers", "rights", "moving", "volunteer", "tracks"]],
+    ["work", "Work", ["job", "work", "working", "boss", "coworkers", "rights", "moving", "volunteer", "tracks"]],
     ["people", "People", ["together", "understood", "friends", "plans", "dating", "family", "people", "bullying"]],
     ["body", "Body and health", ["healthtalk", "health", "visits", "feeling", "pharmacy", "urgentcare", "loss"]],
     ["safe", "Staying safe", ["emergency", "homesafety", "helpers"]],

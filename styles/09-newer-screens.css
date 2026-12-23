@@ -866,6 +866,9 @@ audio.interview-video{background:none;border:0}
 .kits .kit-list .lesson-entry{margin:0}
 .kits .kit-list{display:grid;gap:10px}
 .kits .kit-stop{margin-top:14px}
+/* Long words such as "something" and "Headphones" need a whole row on a phone. */
+.kits .sort-items{grid-template-columns:repeat(auto-fill,minmax(min(100%,13rem),1fr))}
+@media(max-width:620px){.kits .sort-bins{display:grid;grid-template-columns:minmax(0,1fr)}}
 .kit-ask{font-size:1.15rem;font-weight:700}
 .kit-said:not(:empty),.kit-done{padding:12px 16px;border-radius:14px;background:#e6f6f2;color:#123f3a;font-weight:600}
 .kit-chose{color:var(--muted)}
@@ -897,6 +900,10 @@ audio.interview-video{background:none;border:0}
 .kit-option{padding:14px 18px;border:2px solid #cddae6;border-radius:18px;background:#fff;color:#142b50}
 .kit-option h4{margin:0 0 .3rem;font-size:1.15rem}
 .kit-option .shop-facts{grid-template-columns:1fr;gap:0}.kit-option dd{margin-bottom:8px}
+.skills-tried-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:12px;margin:12px 0}
+.skills-tried-list .is-off{opacity:1;border-style:dashed;background:#f1f4f8}
+.skills-tried .kit-option button{margin:8px 0 0}
+.skills-tried .kit-option small{display:block}
 .kit-day{list-style:none;margin:12px 0;padding:0;display:grid;gap:10px}
 .kits .kit-day .kit-time{display:grid;grid-template-columns:minmax(0,1fr);gap:2px;width:100%;margin:0;padding:10px 16px;text-align:left}
 .kit-when{font-size:.9rem;font-weight:600}

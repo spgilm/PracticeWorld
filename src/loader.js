@@ -77,9 +77,11 @@ const practiceLoader = (() => {
       "src/kits-town.js",
       "src/kits-people.js",
       "src/kits-health.js",
+      "src/kits-work.js",
       "src/kit-areas.js",
       "src/ui-kits.js"
     ],
+    skillsTried: ["src/skills-tried.js", "src/ui-skills-tried.js"],
     celebrations: ["src/celebrations.js", "src/ui-celebrations.js"],
     movement: ["src/movement.js", "src/ui-movement.js"],
     quiet: ["src/quiet-space.js", "src/ui-quiet-space.js"],
@@ -115,6 +117,7 @@ const practiceLoader = (() => {
       "src/stories-outings.js",
       "src/stories-together.js",
       "src/stories-care.js",
+      "src/stories-working.js",
       "src/job-community.js",
       "src/ui-job-community.js"
     ],
@@ -226,6 +229,7 @@ const practiceLoader = (() => {
     health: ["picks"],
     rights: ["picks", "games", "townArt"],
     kits: ["picks", "games"],
+    skillsTried: ["stories"],
     celebrations: ["picks"],
     lessons: ["conversations", "storyPaths"],
     conversations: ["storyPaths"],

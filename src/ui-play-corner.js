@@ -12,6 +12,11 @@ const playCorner = (() => {
       title: "Stories and town",
       ids: ["street-walk", "my-apartment", "town-map", "chapters", "event", "main-street", "album", "celebrate"]
     },
+    {
+      page: "skills",
+      title: "Everyday life, hands on",
+      ids: ["my-home", "out-in-town", "people-feelings", "health-visits", "work-hands-on"]
+    },
     { page: "skills", title: "Talking with people", ids: ["conversations", "tone", "advocacy", "talk-board", "ai-partner"] },
     { page: "skills", title: "Phones and online", ids: ["practice-phone", "phone", "video", "texting", "social"] },
     { page: "skills", title: "At home", ids: ["recipes", "cook-along", "chores", "grocery-trip", "meds", "time", "money2", "washer"] },
@@ -21,7 +26,7 @@ const playCorner = (() => {
       ids: ["body-map", "health-cards", "calm-plan", "movement", "wind-down", "place-sounds", "food-labels"]
     },
     { page: "skills", title: "My rights and choices", ids: ["decide", "voting", "letters", "home-choice"] },
-    { page: "skills", title: "Finding a job", ids: ["careers", "job-shadow", "resume", "job-site", "application"] },
+    { page: "skills", title: "Finding a job", ids: ["careers", "job-shadow", "resume", "job-site", "application", "skills-tried"] },
     { page: "skills", title: "On the job", ids: ["job-tasks", "workday", "work-week", "pay-basics", "work-supports", "benefits"] }
   ];
   function register(tile) {

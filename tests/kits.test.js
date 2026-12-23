@@ -100,3 +100,16 @@ test("the health activities and stories only practice talking: no illness is nam
   // Medicine that looks different is always a question for the pharmacist, before it is taken.
   assert.match(talk.find(s=>s.id==="skill-hv-label").nodes.phone.text,/ask first/);
 });
+
+test("skills I’ve tried come only from finished work stories, and never claim a certificate",()=>{
+  const S=require("../src/skills-tried.js"), ids=new Set(stories.map(s=>s.id)); assert.deepEqual(S.from({},stories),[]); assert.deepEqual(S.from(null,stories),[]);
+  for(const k of S.skills){ assert.ok(k.stories.length>=2,k.id); for(const id of k.stories) assert.ok(ids.has(id),k.id+" "+id); assert.match(k.say,/^I’ve practiced .*\.$/); assert.doesNotMatch(k.say,/certif|expert|years|trained|qualified/i); }
+  assert.equal(new Set(S.skills.map(k=>k.id)).size,S.skills.length);
+  const rows=S.from({"skill-mistake":["done"],"skill-tg-date":["good"],"skill-wk-box":[]},stories); assert.deepEqual(rows.map(r=>r.skill.id),["mistake"]); assert.equal(rows[0].titles.length,1); assert.match(S.NOTE,/isn’t a certificate/);
+});
+test("made-up money adds up: the payslip, the bank page and the month",()=>{
+  const cents=t=>Math.round(Number(t.replace(/[^0-9.]/g,""))*100)*(t.startsWith("-")?-1:1), line=(k,id)=>by(k).paper.lines.find(l=>l[0]===id)[2];
+  assert.equal(cents(line("payslip","gross"))-cents(line("payslip","tax")),cents(line("payslip","net"))); assert.equal(Number(line("payslip","hours"))*cents(line("payslip","rate")),cents(line("payslip","gross")));
+  assert.equal(["start","pay","store","fee","stream"].reduce((n,id)=>n+cents(line("bankletter",id)),0),cents(line("bankletter","end")));
+  assert.doesNotMatch(JSON.stringify(areas.find(a=>a.id==="work")),/\b(you should (buy|save|spend|invest)|waste of money|bad choice)\b/i);
+});
