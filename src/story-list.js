@@ -1,82 +1,82 @@
 /** story-list.js — Made by scripts/story-list.js. Story ids and titles by group, for Home, links and search. */
 const storyList=(()=>{
- const groups={
-  "job":[["skill-find","Find a job that fits me"],["skill-application","Fill out a job application"],["skill-interview","Answer interview questions"]],
-  "work":[["skill-first-day","My first day at work"],["skill-directions","Follow three-step directions"],["skill-early","I finished my task early"],["skill-mistake","I made a mistake at work"],["skill-coworker","A coworker keeps teasing me"],["skill-customer","Help a customer"],["skill-sick","Call in sick"],["skill-safety","Stay safe at work"],["skill-heavy-box","A box is too heavy"]],
-  "money":[["skill-paystub","Check my pay"],["skill-bank","Deposit my paycheck"],["skill-pharmacy","Pick up my medicine"]],
-  "health":[["skill-doctor","Tell the doctor how I feel"],["skill-allergy","Order food with an allergy"],["skill-telehealth","A video visit with my doctor"],["skill-refill","Refill my medicine"],["skill-dentist","At the dentist"],["skill-show-pain","Show where it hurts"]],
-  "travel":[["skill-missed-stop","I missed my bus stop"],["skill-bus-late","The bus is late"],["skill-rideshare","Getting in a ride-share car"]],
-  "people":[["skill-scam","A message asks for my card number"],["skill-stranger","Someone at my door"],["skill-space","Someone wants a hug"],["skill-posting","Posting online"],["skill-online-friend","An online friend asks for money"]],
-  "town":[["skill-high-shelf","I can’t reach the shelf"],["skill-checkout","Pay at the checkout"],["skill-laundromat","Someone’s clothes are in the washer"],["skill-library-card","Get a library card"],["skill-elevator","The elevator is out of order"]],
-  "food":[["skill-food-gloves","Clean hands, clean gloves"],["skill-food-hot","A hot pan"],["skill-food-rush","The lunch rush"]],
-  "retail":[["skill-retail-find","A shopper can’t find something"],["skill-retail-spill","A spill in the aisle"],["skill-retail-dates","Old milk in the back"]],
-  "custodial":[["skill-cust-chemicals","Two cleaners"],["skill-cust-wet-floor","Mopping the hallway"],["skill-cust-checklist","I ran out of time"]],
-  "office":[["skill-office-phone","Answer the work phone"],["skill-office-mail","Mail for someone else"],["skill-office-copier","The copier jams"]],
-  "landscaping":[["skill-land-gear","Safety gear"],["skill-land-heat","A hot day"],["skill-land-bees","Bees in the bushes"]],
-  "rights":[["skill-rights-break","My meal break"],["skill-rights-paystub","My paycheck looks wrong"],["skill-rights-accommodation","Asking for what I need"],["skill-rights-unfair","Teased again and again"],["skill-rights-disclose","Should I tell my boss?"]],
-  "coworkers":[["skill-co-smalltalk","Small talk"],["skill-co-lunch","Where do I sit at lunch?"],["skill-co-microwave","Waiting for the microwave"],["skill-co-feedback","My supervisor gives me feedback"],["skill-co-conflict","A coworker takes my task"]],
-  "emergency":[["skill-call-911","Practice a 911 call"],["skill-fire-alarm","The fire alarm goes off"],["skill-lost-phone","I lost my phone"],["skill-lost-place","I’m lost"],["skill-storm","A storm warning"]],
-  "friends":[["skill-new-friend","Making a new friend"],["skill-ask-out","Asking someone out"],["skill-first-date","A first date"],["skill-friend-upset","A friend is upset with me"]],
-  "pharmacy":[["skill-rx-pickup","Pick up a prescription"],["skill-rx-question","Ask the pharmacist a question"],["skill-rx-not-ready","My prescription isn't ready"],["skill-rx-line","The line is long"]],
-  "salon":[["skill-salon-what","Say what I want"],["skill-salon-talk","Small talk in the chair"],["skill-salon-dislike","I don't like how it looks"],["skill-salon-pay","Pay and tip"]],
-  "gym":[["skill-gym-desk","Sign in at the desk"],["skill-gym-machine","How does this machine work?"],["skill-gym-share","Someone is on the machine I want"],["skill-gym-wipe","Wipe down the equipment"],["skill-gym-locker","Privacy in the locker room"]],
-  "postoffice":[["skill-post-package","Mail a package"],["skill-post-stamps","Buy stamps"],["skill-post-pickup","Pick up a package"],["skill-post-suspicious","Mail that looks strange"]],
-  "restaurant":[["skill-rest-seat","Get seated"],["skill-rest-order","Order with an allergy"],["skill-rest-wrong","My order is wrong"],["skill-rest-bill","Split the bill and tip"]],
-  "theater":[["skill-movie-tickets","Buy tickets and find my seat"],["skill-movie-quiet","Quiet during the movie"],["skill-movie-loud","Someone is talking loudly"],["skill-movie-snacks","The snack line"]],
-  "communitycenter":[["skill-cc-club","Join a club"],["skill-cc-signup","Sign up on the sheet"],["skill-cc-class","First day of a class"],["skill-cc-contact","Swap contact info safely"]],
-  "apartmentoffice":[["skill-apt-rent","Pay rent and get a receipt"],["skill-apt-repair","Ask for a repair"],["skill-apt-notice","A notice on my door"],["skill-apt-entry","The landlord wants to come in"]],
-  "idoffice":[["skill-id-number","Take a number and wait"],["skill-id-form","Fill out the form"],["skill-id-photo","Get my photo taken"],["skill-id-missing","I forgot a document"]],
-  "urgentcare":[["skill-uc-checkin","Check in at urgent care"],["skill-uc-explain","Say what's wrong"],["skill-uc-wait","A long wait"],["skill-uc-instructions","Understand my care instructions"]],
-  "plans":[["skill-plan-invite","Invite a friend"],["skill-plan-yes-no","Say yes or no kindly"],["skill-plan-cancel","Cancel and reschedule"],["skill-group-join","Join a group conversation"],["skill-group-subject","Change the subject in a group"]],
-  "homesafety":[["skill-alarm-chirp","The smoke alarm chirps"],["skill-knock","A knock at the door"],["skill-maintenance-knock","Maintenance with notice"],["skill-kitchen-fire","A small fire in a pan"],["skill-power-out","The power goes out"]],
-  "apartmentlife":[["skill-loud-neighbor","A loud neighbor"],["skill-call-maintenance","Call maintenance"],["skill-rent-day","Rent day"],["skill-guests","Having guests over"],["skill-roommate","Sharing space with a roommate"],["skill-landlord-rights","When the landlord needs to come in"],["skill-laundromat-pay","Paying at the laundromat"],["skill-laundromat-share","Someone's clothes are in the dryer"],["skill-gift-card-scam","A “friend” asks for gift cards"]],
-  "housekeeping":[["skill-hk-sign","The Do Not Disturb sign"],["skill-hk-found","Something left behind"],["skill-hk-towels","Out of towels"]],
-  "animalcare":[["skill-ac-feed","Feeding time"],["skill-ac-nervous","A nervous dog"],["skill-ac-clean","Cleaning a kennel"]],
-  "packaging":[["skill-pk-label","The label doesn't match"],["skill-pk-heavy","A heavy box"],["skill-pk-speed","The line is speeding up"]],
-  "carwash":[["skill-cw-customer","A customer is in a hurry"],["skill-cw-equipment","The sprayer won't stop"],["skill-cw-tip","A customer gives a tip"]],
-  "prep":[["skill-prep-knife","Cutting safely"],["skill-prep-labels","Label and date"],["skill-prep-allergy","An allergy order"]],
-  "boss":[["skill-boss-problem","Reporting a problem"],["skill-boss-dayoff","Asking for a day off"],["skill-boss-schedule","A schedule change I don't like"],["skill-boss-feedback","Feedback: good and hard"],["skill-boss-confused","Asking when I'm confused"]],
-  "volunteer":[["skill-vol-pantry","Food pantry"],["skill-vol-shelter","Animal shelter"],["skill-vol-park","Park cleanup"]],
-  "online":[["skill-password-friend","A friend wants my password"],["skill-code-call","Someone asks for my code"],["skill-ai-voice","Is that really my cousin?"],["skill-free-trial","The free week"],["skill-in-game","Buying gems in a game"],["skill-wrong-charge","A charge I don’t know"],["skill-photo-ask","May I post this picture?"],["skill-photo-of-me","A picture of me is online"],["skill-location","Who can see where I am"]],
-  "visits":[["skill-eye-visit","An eye exam"],["skill-blood-test","A blood test"],["skill-vaccine","Getting a vaccine"]],
-  "feeling":[["skill-noisy-night","A noisy night"],["skill-calm-plan-work","Using my calm plan at work"],["skill-calm-plan-people","When people help too much"]],
-  "loss":[["skill-staff-leaves","Someone I like is leaving"],["skill-moving-away","Moving to a new home"],["skill-pet-died","My cat died"],["skill-someone-died","My grandfather died"],["skill-friend-moves","My friend is moving away"],["skill-program-closes","My day program is closing"],["skill-tg-holiday","The first holiday without her"]],
-  "dating":[["skill-ask-kiss","Asking before a kiss"],["skill-change-mind","I changed my mind"],["skill-hear-no","When someone says no to me"],["skill-dating-app","Meeting someone from an app"],["skill-jealous","I feel jealous"],["skill-break-up","Breaking up kindly"],["skill-broken-up","Someone breaks up with me"],["skill-good-partner","Is this a good relationship?"]],
-  "bullying":[["skill-bully-work","Mean jokes at work"],["skill-bully-not-believed","I told, and they didn’t listen"],["skill-bully-online","Mean messages"],["skill-bully-bus","Someone bothers me on the bus"],["skill-bully-help","I see someone being bullied"],["skill-staff-mean","A staff person is mean to me"]],
-  "helpers":[["skill-officer-question","An officer asks me a question"],["skill-lost-officer","Lost, and an officer helps"],["skill-saw-crash","I saw a car crash"],["skill-helper-home","First responders at my home"]],
-  "family":[["skill-family-no","Telling my family no"],["skill-long-visit","A visit that’s too long"],["skill-aging-parent","My mother needs help"],["skill-takes-over","My sister takes over"],["skill-holiday","The holiday is too much"],["skill-more-say","I want more say in my life"]],
-  "myhome":[["skill-meet-roommate","Meeting someone who might live with me"],["skill-home-tour","Looking at an apartment"],["skill-new-rules","House rules that don’t feel fair"]],
-  "libraryjob":[["skill-lib-shelve","Where does this book go?"],["skill-lib-loud","Someone is loud in the library"],["skill-lib-story","Helping at story hour"]],
-  "laundryjob":[["skill-laun-mix","Whose shirt is this?"],["skill-laun-pocket","Something in the pocket"],["skill-laun-machine","The washer is making a noise"]],
-  "gardenjob":[["skill-gard-water","Too much water?"],["skill-gard-load","Heavy bags of soil"],["skill-gard-ask","A question I can’t answer"]],
-  "hospitaljob":[["skill-hosp-tray","The right tray for the right person"],["skill-hosp-sick","I woke up sick"],["skill-hosp-sad","Someone is sad in room 9"]],
-  "recyclejob":[["skill-recy-gear","No gloves today?"],["skill-recy-stop","The big red button"],["skill-recy-needle","Something sharp on the line"]],
-  "moving":[["skill-more-hours","Asking for more hours"],["skill-ask-raise","Asking for a raise"],["skill-new-task","A new task"],["skill-give-notice","Leaving a job the right way"],["skill-let-go","I lost my job"],["skill-start-over","Starting over"]],
-  "bankbranch":[["skill-bank-open","Opening my own account"],["skill-bank-cash","Putting in cash"],["skill-bank-fee","What is this fee?"],["skill-bank-lost","I lost my bank card"]],
-  "thrift":[["skill-thrift-size","Finding my size"],["skill-thrift-damage","Is it broken?"],["skill-thrift-room","The changing room"],["skill-thrift-give","Giving things away"]],
-  "station":[["skill-train-ticket","Buying a train ticket"],["skill-train-platform","Which platform?"],["skill-train-late","The train is late"],["skill-train-loud","Too much noise"]],
-  "rides":[["skill-ride-book","Booking a ride"],["skill-ride-wait","Waiting for my ride"],["skill-ride-cancel","I don’t need the ride"],["skill-ride-noshow","My ride didn’t come"]],
-  "understood":[["skill-um-again","They didn’t hear me"],["skill-um-direct","They ask the wrong person"],["skill-um-fast","Too fast for me"],["skill-um-tone","Was that a joke?"],["skill-um-wait","Give me a minute"],["skill-um-wrong","That’s not what I meant"],["skill-um-stop","I’m done talking now"]],
-  "homelife":[["skill-hl-out","The store is out of it"],["skill-hl-receipt","I paid for it twice"],["skill-hl-dinner","A table that works for me"],["skill-hl-washer","The washers are broken"],["skill-hl-leak","They still haven’t fixed it"],["skill-hl-turns","Whose turn is it?"],["skill-hl-double","Two things at four o’clock"],["skill-hl-shower","Help with my shower"],["skill-hl-meals","What do we eat this week?"],["skill-hl-notice","A letter that says “Final notice”"],["skill-hl-moved","Someone moved my things"]],
-  "trips":[["skill-out-three","Three stops, and one is closed"],["skill-out-route","Which way is easier?"],["skill-out-platform","The wrong platform"],["skill-out-missed","I missed my connection"],["skill-out-pickup","The van went to the wrong door"],["skill-out-visit","Getting to my appointment"],["skill-out-storm","Dark clouds"]],
-  "joinin":[["skill-out-concert","A concert that works for me"],["skill-out-library","My book is late"],["skill-out-volunteer","Can you do one more day?"],["skill-out-try","What should I try?"],["skill-out-meeting","Speaking at a town meeting"],["skill-out-vote","Voting my way"],["skill-out-crossing","The light is too short"]],
-  "together":[["skill-tg-invite","Would you like to come?"],["skill-tg-changed","Yes, and then no"],["skill-tg-pace","She doesn’t text back"],["skill-tg-meant","We meant different places"],["skill-tg-hugs","Everybody hugs here"],["skill-tg-date","Where should we meet?"],["skill-tg-over","I want it to be over"],["skill-tg-plan","My family doesn’t like my plan"],["skill-tg-birthday","My birthday, my way"],["skill-tg-copy","They copy how I talk"],["skill-tg-sad","My friend is sad"]],
-  "healthtalk":[["skill-hv-list","My questions for the doctor"],["skill-hv-move","Two things on Tuesday"],["skill-hv-unclear","What does “take it easy” mean?"],["skill-hv-notice","What I noticed"],["skill-hv-who","Who comes in with me?"],["skill-hv-hospital","At the hospital desk"],["skill-hv-worse","I feel worse now"],["skill-hv-home","Going home with a paper"],["skill-hv-label","This bottle looks different"],["skill-hv-dentist","Stop means stop"],["skill-hv-cake","What’s in the cake?"]],
-  "working":[["skill-wk-question","A question I don’t want to answer"],["skill-wk-shift","A shift that fits"],["skill-wk-week","My first week, day by day"],["skill-wk-noise","The first idea didn’t help"],["skill-wk-box","I packed the wrong box"],["skill-wk-two","Two people need me"],["skill-wk-coach","My job coach helps too much"],["skill-wk-refund","A customer wants more than I can give"],["skill-wk-leave","I said I’d leave. Now I’m not sure"]],
-  "digital":[["skill-dg-newnumber","“This is my new number”"],["skill-dg-locked","I’m locked out"],["skill-dg-renew","$9.99, every month"],["skill-dg-shoes","The $19 shoes"],["skill-dg-group","Before I post it"],["skill-dg-stop","He won’t stop writing"],["skill-dg-answer","The computer said so"],["skill-dg-draft","It wrote it for me"],["skill-dg-slow","My phone is so slow"],["skill-dg-parcel","Your parcel is waiting"],["skill-dg-gone","I left my phone on the bus"]],
-  "older":[["skill-old-words","The words are too small"],["skill-old-hear","Everyone mumbles now"],["skill-old-slower","The boxes got heavier"],["skill-old-stop","Do I want to stop working?"],["skill-old-cane","A cane? Me?"],["skill-old-sweetie","“Aren’t you cute!”"],["skill-old-forget","The pot on the stove"],["skill-old-night","Up three times a night"]],
-  "livewith":[["skill-lw-ask","Should we live together?"],["skill-lw-team","My team has questions"],["skill-lw-money","Who pays for what?"],["skill-lw-things","Two couches, one room"],["skill-lw-habits","The light stays on"],["skill-lw-alone","I need an hour alone"],["skill-lw-guests","His friends are here again"],["skill-lw-ending","This isn’t working for me"]],
-  "helping":[["skill-hp-fall","My friend fell"],["skill-hp-new","The new person at work"],["skill-hp-sick","My neighbor is sick"],["skill-hp-secret","“Please don’t tell anyone”"],["skill-hp-toomuch","I said yes too many times"],["skill-hp-cat","Taking care of her cat"],["skill-hp-lost","Someone asks me the way"],["skill-hp-seizure","My friend has a seizure"]],
-  "mystaff":[["skill-st-leaving","My favorite staff person is leaving"],["skill-st-new","Someone new is at my door"],["skill-st-noshow","Nobody came this morning"],["skill-st-other","I want someone else to help me"],["skill-st-phone","She’s on her phone again"],["skill-st-friends","Are we friends?"],["skill-st-money","“Can you lend me twenty?”"],["skill-st-plan","What’s in my plan?"]],
-  "messages":[["skill-ms-fail","“Not delivered”"],["skill-ms-wrong","I sent it to the wrong person"],["skill-ms-screen","Can you share your screen?"],["skill-ms-popup","“Your computer has a virus!”"],["skill-ms-group","The group chat won’t stop"],["skill-ms-update","Everything moved!"],["skill-ms-talker","My talk app won’t open"]],
-  "bakeryjob":[["skill-bk-nuts","Are there nuts in it?"],["skill-bk-tray","A hot tray, and no place for it"],["skill-bk-early","Four in the morning"]],
-  "cafejob":[["skill-cf-oat","“I said oat milk!”"],["skill-cf-rush","Six cups in a row"],["skill-cf-walt","He wants to talk, and I have to work"]],
-  "theaterjob":[["skill-th-seat2","Two people, one seat"],["skill-th-film","He’s filming the movie"],["skill-th-lost","A little boy is crying"]],
-  "childjob":[["skill-cc-snack","Whose snack is this?"],["skill-cc-alone","“Just for five minutes”"],["skill-cc-sad","Something she told me"]],
-  "deliveryjob":[["skill-dl-wrong","There is no number 48"],["skill-dl-dog","A dog behind the gate"],["skill-dl-stairs","Three floors, one table"]],
-  "computerjob":[["skill-cp-private","I know this name"],["skill-cp-save","Where did it go?"],["skill-cp-eyes","My eyes hurt"]],
-  "fitwork":[["skill-fw-paper","The steps are all words"],["skill-fw-twoboss","Two people say two things"],["skill-fw-handoff","Nobody told me"],["skill-fw-clock","The new time clock"],["skill-fw-talker","I talk with my device here"],["skill-fw-fade","My coach comes less now"],["skill-fw-party","Everyone’s going out after work"],["skill-fw-change","My task is going away"]]
- };
+ const groups=Object.fromEntries(`
+job:find|Find a job that fits me~application|Fill out a job application~interview|Answer interview questions
+work:first-day|My first day at work~directions|Follow three-step directions~early|I finished my task early~mistake|I made a mistake at work~coworker|A coworker keeps teasing me~customer|Help a customer~sick|Call in sick~safety|Stay safe at work~heavy-box|A box is too heavy
+money:paystub|Check my pay~bank|Deposit my paycheck~pharmacy|Pick up my medicine
+health:doctor|Tell the doctor how I feel~allergy|Order food with an allergy~telehealth|A video visit with my doctor~refill|Refill my medicine~dentist|At the dentist~show-pain|Show where it hurts
+travel:missed-stop|I missed my bus stop~bus-late|The bus is late~rideshare|Getting in a ride-share car
+people:scam|A message asks for my card number~stranger|Someone at my door~space|Someone wants a hug~posting|Posting online~online-friend|An online friend asks for money
+town:high-shelf|I can’t reach the shelf~checkout|Pay at the checkout~laundromat|Someone’s clothes are in the washer~library-card|Get a library card~elevator|The elevator is out of order
+food:food-gloves|Clean hands, clean gloves~food-hot|A hot pan~food-rush|The lunch rush
+retail:retail-find|A shopper can’t find something~retail-spill|A spill in the aisle~retail-dates|Old milk in the back
+custodial:cust-chemicals|Two cleaners~cust-wet-floor|Mopping the hallway~cust-checklist|I ran out of time
+office:office-phone|Answer the work phone~office-mail|Mail for someone else~office-copier|The copier jams
+landscaping:land-gear|Safety gear~land-heat|A hot day~land-bees|Bees in the bushes
+rights:rights-break|My meal break~rights-paystub|My paycheck looks wrong~rights-accommodation|Asking for what I need~rights-unfair|Teased again and again~rights-disclose|Should I tell my boss?
+coworkers:co-smalltalk|Small talk~co-lunch|Where do I sit at lunch?~co-microwave|Waiting for the microwave~co-feedback|My supervisor gives me feedback~co-conflict|A coworker takes my task
+emergency:call-911|Practice a 911 call~fire-alarm|The fire alarm goes off~lost-phone|I lost my phone~lost-place|I’m lost~storm|A storm warning
+friends:new-friend|Making a new friend~ask-out|Asking someone out~first-date|A first date~friend-upset|A friend is upset with me
+pharmacy:rx-pickup|Pick up a prescription~rx-question|Ask the pharmacist a question~rx-not-ready|My prescription isn't ready~rx-line|The line is long
+salon:salon-what|Say what I want~salon-talk|Small talk in the chair~salon-dislike|I don't like how it looks~salon-pay|Pay and tip
+gym:gym-desk|Sign in at the desk~gym-machine|How does this machine work?~gym-share|Someone is on the machine I want~gym-wipe|Wipe down the equipment~gym-locker|Privacy in the locker room
+postoffice:post-package|Mail a package~post-stamps|Buy stamps~post-pickup|Pick up a package~post-suspicious|Mail that looks strange
+restaurant:rest-seat|Get seated~rest-order|Order with an allergy~rest-wrong|My order is wrong~rest-bill|Split the bill and tip
+theater:movie-tickets|Buy tickets and find my seat~movie-quiet|Quiet during the movie~movie-loud|Someone is talking loudly~movie-snacks|The snack line
+communitycenter:cc-club|Join a club~cc-signup|Sign up on the sheet~cc-class|First day of a class~cc-contact|Swap contact info safely
+apartmentoffice:apt-rent|Pay rent and get a receipt~apt-repair|Ask for a repair~apt-notice|A notice on my door~apt-entry|The landlord wants to come in
+idoffice:id-number|Take a number and wait~id-form|Fill out the form~id-photo|Get my photo taken~id-missing|I forgot a document
+urgentcare:uc-checkin|Check in at urgent care~uc-explain|Say what's wrong~uc-wait|A long wait~uc-instructions|Understand my care instructions
+plans:plan-invite|Invite a friend~plan-yes-no|Say yes or no kindly~plan-cancel|Cancel and reschedule~group-join|Join a group conversation~group-subject|Change the subject in a group
+homesafety:alarm-chirp|The smoke alarm chirps~knock|A knock at the door~maintenance-knock|Maintenance with notice~kitchen-fire|A small fire in a pan~power-out|The power goes out
+apartmentlife:loud-neighbor|A loud neighbor~call-maintenance|Call maintenance~rent-day|Rent day~guests|Having guests over~roommate|Sharing space with a roommate~landlord-rights|When the landlord needs to come in~laundromat-pay|Paying at the laundromat~laundromat-share|Someone's clothes are in the dryer~gift-card-scam|A “friend” asks for gift cards
+housekeeping:hk-sign|The Do Not Disturb sign~hk-found|Something left behind~hk-towels|Out of towels
+animalcare:ac-feed|Feeding time~ac-nervous|A nervous dog~ac-clean|Cleaning a kennel
+packaging:pk-label|The label doesn't match~pk-heavy|A heavy box~pk-speed|The line is speeding up
+carwash:cw-customer|A customer is in a hurry~cw-equipment|The sprayer won't stop~cw-tip|A customer gives a tip
+prep:prep-knife|Cutting safely~prep-labels|Label and date~prep-allergy|An allergy order
+boss:boss-problem|Reporting a problem~boss-dayoff|Asking for a day off~boss-schedule|A schedule change I don't like~boss-feedback|Feedback: good and hard~boss-confused|Asking when I'm confused
+volunteer:vol-pantry|Food pantry~vol-shelter|Animal shelter~vol-park|Park cleanup
+online:password-friend|A friend wants my password~code-call|Someone asks for my code~ai-voice|Is that really my cousin?~free-trial|The free week~in-game|Buying gems in a game~wrong-charge|A charge I don’t know~photo-ask|May I post this picture?~photo-of-me|A picture of me is online~location|Who can see where I am
+visits:eye-visit|An eye exam~blood-test|A blood test~vaccine|Getting a vaccine
+feeling:noisy-night|A noisy night~calm-plan-work|Using my calm plan at work~calm-plan-people|When people help too much
+loss:staff-leaves|Someone I like is leaving~moving-away|Moving to a new home~pet-died|My cat died~someone-died|My grandfather died~friend-moves|My friend is moving away~program-closes|My day program is closing~tg-holiday|The first holiday without her
+dating:ask-kiss|Asking before a kiss~change-mind|I changed my mind~hear-no|When someone says no to me~dating-app|Meeting someone from an app~jealous|I feel jealous~break-up|Breaking up kindly~broken-up|Someone breaks up with me~good-partner|Is this a good relationship?
+bullying:bully-work|Mean jokes at work~bully-not-believed|I told, and they didn’t listen~bully-online|Mean messages~bully-bus|Someone bothers me on the bus~bully-help|I see someone being bullied~staff-mean|A staff person is mean to me
+helpers:officer-question|An officer asks me a question~lost-officer|Lost, and an officer helps~saw-crash|I saw a car crash~helper-home|First responders at my home
+family:family-no|Telling my family no~long-visit|A visit that’s too long~aging-parent|My mother needs help~takes-over|My sister takes over~holiday|The holiday is too much~more-say|I want more say in my life
+myhome:meet-roommate|Meeting someone who might live with me~home-tour|Looking at an apartment~new-rules|House rules that don’t feel fair
+libraryjob:lib-shelve|Where does this book go?~lib-loud|Someone is loud in the library~lib-story|Helping at story hour
+laundryjob:laun-mix|Whose shirt is this?~laun-pocket|Something in the pocket~laun-machine|The washer is making a noise
+gardenjob:gard-water|Too much water?~gard-load|Heavy bags of soil~gard-ask|A question I can’t answer
+hospitaljob:hosp-tray|The right tray for the right person~hosp-sick|I woke up sick~hosp-sad|Someone is sad in room 9
+recyclejob:recy-gear|No gloves today?~recy-stop|The big red button~recy-needle|Something sharp on the line
+moving:more-hours|Asking for more hours~ask-raise|Asking for a raise~new-task|A new task~give-notice|Leaving a job the right way~let-go|I lost my job~start-over|Starting over
+bankbranch:bank-open|Opening my own account~bank-cash|Putting in cash~bank-fee|What is this fee?~bank-lost|I lost my bank card
+thrift:thrift-size|Finding my size~thrift-damage|Is it broken?~thrift-room|The changing room~thrift-give|Giving things away
+station:train-ticket|Buying a train ticket~train-platform|Which platform?~train-late|The train is late~train-loud|Too much noise
+rides:ride-book|Booking a ride~ride-wait|Waiting for my ride~ride-cancel|I don’t need the ride~ride-noshow|My ride didn’t come
+understood:um-again|They didn’t hear me~um-direct|They ask the wrong person~um-fast|Too fast for me~um-tone|Was that a joke?~um-wait|Give me a minute~um-wrong|That’s not what I meant~um-stop|I’m done talking now
+homelife:hl-out|The store is out of it~hl-receipt|I paid for it twice~hl-dinner|A table that works for me~hl-washer|The washers are broken~hl-leak|They still haven’t fixed it~hl-turns|Whose turn is it?~hl-double|Two things at four o’clock~hl-shower|Help with my shower~hl-meals|What do we eat this week?~hl-notice|A letter that says “Final notice”~hl-moved|Someone moved my things
+trips:out-three|Three stops, and one is closed~out-route|Which way is easier?~out-platform|The wrong platform~out-missed|I missed my connection~out-pickup|The van went to the wrong door~out-visit|Getting to my appointment~out-storm|Dark clouds
+joinin:out-concert|A concert that works for me~out-library|My book is late~out-volunteer|Can you do one more day?~out-try|What should I try?~out-meeting|Speaking at a town meeting~out-vote|Voting my way~out-crossing|The light is too short
+together:tg-invite|Would you like to come?~tg-changed|Yes, and then no~tg-pace|She doesn’t text back~tg-meant|We meant different places~tg-hugs|Everybody hugs here~tg-date|Where should we meet?~tg-over|I want it to be over~tg-plan|My family doesn’t like my plan~tg-birthday|My birthday, my way~tg-copy|They copy how I talk~tg-sad|My friend is sad
+healthtalk:hv-list|My questions for the doctor~hv-move|Two things on Tuesday~hv-unclear|What does “take it easy” mean?~hv-notice|What I noticed~hv-who|Who comes in with me?~hv-hospital|At the hospital desk~hv-worse|I feel worse now~hv-home|Going home with a paper~hv-label|This bottle looks different~hv-dentist|Stop means stop~hv-cake|What’s in the cake?
+working:wk-question|A question I don’t want to answer~wk-shift|A shift that fits~wk-week|My first week, day by day~wk-noise|The first idea didn’t help~wk-box|I packed the wrong box~wk-two|Two people need me~wk-coach|My job coach helps too much~wk-refund|A customer wants more than I can give~wk-leave|I said I’d leave. Now I’m not sure
+digital:dg-newnumber|“This is my new number”~dg-locked|I’m locked out~dg-renew|$9.99, every month~dg-shoes|The $19 shoes~dg-group|Before I post it~dg-stop|He won’t stop writing~dg-answer|The computer said so~dg-draft|It wrote it for me~dg-slow|My phone is so slow~dg-parcel|Your parcel is waiting~dg-gone|I left my phone on the bus
+older:old-words|The words are too small~old-hear|Everyone mumbles now~old-slower|The boxes got heavier~old-stop|Do I want to stop working?~old-cane|A cane? Me?~old-sweetie|“Aren’t you cute!”~old-forget|The pot on the stove~old-night|Up three times a night
+livewith:lw-ask|Should we live together?~lw-team|My team has questions~lw-money|Who pays for what?~lw-things|Two couches, one room~lw-habits|The light stays on~lw-alone|I need an hour alone~lw-guests|His friends are here again~lw-ending|This isn’t working for me
+helping:hp-fall|My friend fell~hp-new|The new person at work~hp-sick|My neighbor is sick~hp-secret|“Please don’t tell anyone”~hp-toomuch|I said yes too many times~hp-cat|Taking care of her cat~hp-lost|Someone asks me the way~hp-seizure|My friend has a seizure
+mystaff:st-leaving|My favorite staff person is leaving~st-new|Someone new is at my door~st-noshow|Nobody came this morning~st-other|I want someone else to help me~st-phone|She’s on her phone again~st-friends|Are we friends?~st-money|“Can you lend me twenty?”~st-plan|What’s in my plan?
+messages:ms-fail|“Not delivered”~ms-wrong|I sent it to the wrong person~ms-screen|Can you share your screen?~ms-popup|“Your computer has a virus!”~ms-group|The group chat won’t stop~ms-update|Everything moved!~ms-talker|My talk app won’t open
+bakeryjob:bk-nuts|Are there nuts in it?~bk-tray|A hot tray, and no place for it~bk-early|Four in the morning
+cafejob:cf-oat|“I said oat milk!”~cf-rush|Six cups in a row~cf-walt|He wants to talk, and I have to work
+theaterjob:th-seat2|Two people, one seat~th-film|He’s filming the movie~th-lost|A little boy is crying
+childjob:cc-snack|Whose snack is this?~cc-alone|“Just for five minutes”~cc-sad|Something she told me
+deliveryjob:dl-wrong|There is no number 48~dl-dog|A dog behind the gate~dl-stairs|Three floors, one table
+computerjob:cp-private|I know this name~cp-save|Where did it go?~cp-eyes|My eyes hurt
+fitwork:fw-paper|The steps are all words~fw-twoboss|Two people say two things~fw-handoff|Nobody told me~fw-clock|The new time clock~fw-talker|I talk with my device here~fw-fade|My coach comes less now~fw-party|Everyone’s going out after work~fw-change|My task is going away
+`.trim().split("\n").map(row=>{ const at=row.indexOf(":"); return [row.slice(0,at),row.slice(at+1).split("~").map(x=>["skill-"+x.split("|")[0],x.split("|")[1]])]; }));
  const all=Object.entries(groups).flatMap(([group,list])=>list.map(([id,title])=>({id,title,group})));
  // Hard topics: people can open them, but Home never offers them by itself.
  const quiet=["loss","bullying","helpers","livewith","helping","mystaff","childjob"];
