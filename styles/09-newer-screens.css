@@ -491,10 +491,16 @@ dialog.pw-workspace button.vs-primary:not(:disabled):hover{background:#095149}
 /* Story chapters, one series open at a time */
 .chapter-arc{margin:10px 0;border:2px solid #bfd3d1;border-radius:18px;background:#fff;padding:0 14px}
 .chapter-arc[open]{padding-bottom:14px}
-.chapter-arc>summary{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 12px;min-height:56px;padding:8px 0;cursor:pointer;box-sizing:border-box}
-.chapter-arc>summary::after{content:"";flex:none;width:12px;height:12px;border:solid #142b50;border-width:0 3px 3px 0;transform:rotate(45deg)}
+.chapter-arc>summary{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:4px 14px;min-height:64px;padding:8px 4px 8px 0;cursor:pointer;box-sizing:border-box}
+.chapter-arc>summary::after{content:"";grid-column:3;width:12px;height:12px;border:solid #142b50;border-width:0 3px 3px 0;transform:rotate(45deg)}
 .chapter-arc[open]>summary::after{transform:rotate(-135deg)}
-.chapter-arc>summary h3{flex:1 1 10rem;margin:0}
+.chapter-arc>summary h3{margin:0}
+.chapter-words{grid-column:2;display:grid;gap:2px;min-width:0}
+.lessons .chapter-arc .chapter-thumb{grid-column:1;width:92px;height:52px;border-radius:10px}
+.chapter-arc[open] .chapter-thumb{display:none}
+.chapter-arc[open] .chapter-words{grid-column:1/3}
+.lessons .chapter-list li{margin:0;padding:0;border:0}
+.chapter-locked{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2px 12px;border-width:1px}
 .chapter-count{color:#3c4d63;font-weight:700}
 .high-contrast-play .chapter-arc{border-color:#000}
 .chapter-memory{margin:14px 0 0;padding:12px 14px;border-radius:14px;background:#fff4d6;border:1px solid #e4c878}

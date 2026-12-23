@@ -4,6 +4,7 @@ const townGuide = (() => {
   const KEY = "practiceworld.guide.v1";
   // New tips go at the top with isNew:true so they show first.
   const tips = [
+    { id: "mychoice", isNew: true, text: "A tattoo? A dog? Going out alone? “My life, my choice” is on the Skills page now." },
     { id: "mypeople", isNew: true, text: "There are new stories about getting older, living together and the staff who help you." },
     { id: "ways", isNew: true, text: "Stories can go another way now. Pick the same answer on another day and see what changes." },
     { id: "cast", isNew: true, text: "New neighbors moved in! Look for Sofia, Andre, Priya and her guide dog, and more around town." },

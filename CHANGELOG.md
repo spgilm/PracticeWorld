@@ -10,6 +10,8 @@ The short version for visitors is the [What's new](https://practiceworld.onrende
 - **Work that fits me:** eight stories about steps in small print, two bosses, a missing note, a new time clock, a talk device at work, a coach who comes less, a party after work and a task that goes away.
 - **Two long stories about home**, five chapters each: a new helper (you pick, and you can say "not yet"), and sharing an apartment with a friend. Early choices come back months later.
 - **Six new staff courses:** personal care with dignity, going to the doctor with someone, working with the support plan, helping with someone's money, when staff change, and supporting two people who live together.
+- **The chapter list has pictures**, one row for each series.
+- **Each job now has a button to its hands-on task**, and five story groups lead to their activities.
 - **More ways to go** in the four town adventures, the six older staff scenarios and the six phone fixing exercises.
 
 ## After version 2 · December 22, 2026

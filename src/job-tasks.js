@@ -270,7 +270,7 @@ const jobTasks = (() => {
           ["milk", "Make it with milk", "🥛"],
           ["oat", "Make it with oat milk", "🌾"],
           ["plain", "No milk at all", "☕"],
-          ["ask", "Ask the customer", "🙋"]
+          ["ask", "Ask first", "🙋"]
         ],
         items: [
           ["nia", "Nia · Tea, no milk", "🍵", "plain", "The sticker says no milk."],

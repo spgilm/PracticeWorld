@@ -6,7 +6,7 @@ test("a choice in chapter 1 changes a line in chapter 2",async({page})=>{
   await page.goto(url);
   await page.evaluate(()=>openChapters());
   const d=page.locator("dialog.story-chapters");
-  await expect(d.getByText("2. Learning the stockroom · Opens after chapter 1")).toBeVisible();
+  await expect(d.locator(".chapter-locked",{hasText:"2. Learning the stockroom"})).toBeVisible();
   await d.getByRole("button",{name:"1. The first morning"}).click();
   await d.getByRole("button",{name:"Ask Pat for a checklist"}).click();
   await d.getByRole("button",{name:"Keep reading the checklist"}).click();
@@ -20,7 +20,7 @@ test("a choice in chapter 1 changes a line in chapter 2",async({page})=>{
   await expect(memory).toContainText("You work with a list of the steps.");
   await memory.getByRole("button",{name:"Start this series again"}).click(); await expect(memory.getByRole("button",{name:"Keep it"})).toBeFocused();
   await memory.getByRole("button",{name:"Yes, start again"}).click(); await expect(memory).toHaveCount(0);
-  await expect(d.getByText("2. Learning the stockroom · Opens after chapter 1")).toBeVisible();
+  await expect(d.locator(".chapter-locked",{hasText:"2. Learning the stockroom"})).toBeVisible();
 });
 
 test("a forced date shows the right town event banner, and going adds a photo",async({page})=>{

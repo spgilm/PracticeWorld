@@ -45,3 +45,10 @@ test("the coach list keeps only known tasks, and counts what needed help",()=>{
   assert.deepEqual(T.summary(list,"bag"),{times:2,alone:1,help:[{text:list[0].helped[0],times:1}]});
   assert.deepEqual(T.clean("junk"),[]);
 });
+test("each job with a hands-on task has a button to it, and each group with activities leads to a real area",()=>{
+  const code=require("node:fs").readFileSync(require("node:path").join(__dirname,"../src/ui-job-community.js"),"utf8"), {areas}=require("../src/kit-areas.js"), {groups}=require("../src/job-community.js");
+  const part=name=>new RegExp("const "+name+" = \\{([\\s\\S]*?)\\n  \\};").exec(code)[1];
+  const jobs=Object.fromEntries([...part("handsOnTask").matchAll(/(\w+): "(\w+)"/g)].map(m=>[m[1],m[2]]));
+  assert.deepEqual(Object.keys(jobs).sort(),[...new Set(T.tasks.map(t=>t.track))].sort()); for(const [track,id] of Object.entries(jobs)) assert.equal(T.find(id).track,track);
+  for(const [,group,area] of part("handsOn").matchAll(/(\w+): \["(\w+)"/g)){ assert.ok(groups.some(g=>g[0]===group),group); assert.ok(areas.some(a=>a.id===area),area); }
+});

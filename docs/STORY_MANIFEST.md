@@ -539,6 +539,8 @@ Hands-on activities: Try it yourself: an inbox, settings and permissions.
 
 ## Living with someone
 
+Hands-on activities: Try it yourself: share costs and a home.
+
 | Story | Choices | Endings | Places | People | Talk board | Also |
 | --- | --- | --- | --- | --- | --- | --- |
 | Should we live together? | 2–5 | 4 | restaurant, home | Jordan | cafe, home | F |
@@ -565,6 +567,8 @@ Hands-on activities: Try it yourself: an inbox, settings and permissions.
 
 ## Me and my staff
 
+Hands-on activities: Try it yourself: what staff may do, and a backup plan.
+
 | Story | Choices | Endings | Places | People | Talk board | Also |
 | --- | --- | --- | --- | --- | --- | --- |
 | My favorite staff person is leaving | 2–5 | 4 | home | Dana | home | F |
@@ -578,6 +582,8 @@ Hands-on activities: Try it yourself: an inbox, settings and permissions.
 
 ## When a message goes wrong
 
+Hands-on activities: Try it yourself: messages, warnings and settings.
+
 | Story | Choices | Endings | Places | People | Talk board | Also |
 | --- | --- | --- | --- | --- | --- | --- |
 | “Not delivered” | 2–3 | 3 | street, cafe | Rosa | bus, cafe | F |
@@ -589,6 +595,8 @@ Hands-on activities: Try it yourself: an inbox, settings and permissions.
 | My talk app won’t open | 2–4 | 3 | cafe | Mei | cafe | F |
 
 ## Work that fits me
+
+Hands-on activities: Try it yourself: how I learn, and a note for the next shift.
 
 | Story | Choices | Endings | Places | People | Talk board | Also |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -602,6 +610,8 @@ Hands-on activities: Try it yourself: an inbox, settings and permissions.
 | My task is going away | 2–4 | 4 | office | Priya, Lee | work | F |
 
 ## My life, my choice
+
+Hands-on activities: Try it yourself: who decides, papers and plans.
 
 | Story | Choices | Endings | Places | People | Talk board | Also |
 | --- | --- | --- | --- | --- | --- | --- |

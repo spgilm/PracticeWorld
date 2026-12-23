@@ -33,6 +33,8 @@ function openChapters(arcId, chapterIndex) {
   dialog.addEventListener("close", stopSpeech, { once: true });
   const page = el("div");
   dialog.append(page);
+  // A window that is still closing has the same series in it. A name of our own keeps it from folding ours.
+  const seriesName = "chapter-series-" + Math.random().toString(36).slice(2, 8);
   function list(focusArc) {
     const progress = chapterProgress.load();
     page.replaceChildren(
@@ -49,12 +51,15 @@ function openChapters(arcId, chapterIndex) {
       const box = el("details", undefined, "chapter-arc"),
         summary = el("summary");
       box.open = arc === open;
-      box.name = "chapter-series";
+      box.name = seriesName;
       const h = el("h3", arc.title);
       h.tabIndex = -1;
       h.dataset.arc = arc.id;
       const done = progress[arc.id]?.done || [];
-      summary.append(h, el("span", done.length + " of " + arc.chapters.length + " chapters finished", "chapter-count"));
+      // Closed, a series is one row: a small picture, its name and how far along it is.
+      const words = el("span", undefined, "chapter-words");
+      words.append(h, el("span", done.length + " of " + arc.chapters.length + " chapters finished", "chapter-count"));
+      summary.append(sceneWithPeople(arc.setting, "practice-thumbnail chapter-thumb", arc.cast), words);
       box.append(summary, sceneWithPeople(arc.setting, "chapter-scene", arc.cast), el("p", arc.blurb));
       const ol = el("ol", undefined, "chapter-list");
       arc.chapters.forEach((ch, i) => {
@@ -62,7 +67,11 @@ function openChapters(arcId, chapterIndex) {
           open = storyChapters.isOpen(progress, arc.id, i);
         if (open)
           li.append(button(i + 1 + ". " + ch.title + (done.includes(ch.id) ? " · Finished" : ""), () => play(arc, i), "lesson-entry"));
-        else li.append(el("span", i + 1 + ". " + ch.title + " · Opens after chapter " + i, "chapter-locked"));
+        else {
+          const later = el("span", undefined, "chapter-locked");
+          later.append(el("span", i + 1 + ". " + ch.title), " ", el("small", "Opens after chapter " + i));
+          li.append(later);
+        }
         ol.append(li);
       });
       box.append(ol);

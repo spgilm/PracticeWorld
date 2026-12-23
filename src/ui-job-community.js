@@ -30,7 +30,30 @@ function openSkillsPractice(storyId) {
     healthtalk: ["health", "Try it yourself: questions, papers and privacy"],
     working: ["work", "Try it yourself: jobs, forms, pay and a month of money"],
     digital: ["phone", "Try it yourself: an inbox, settings and permissions"],
-    joinin: ["town", "Try it yourself: pick, plan and speak up"]
+    joinin: ["town", "Try it yourself: pick, plan and speak up"],
+    mychoice: ["mylife", "Try it yourself: who decides, papers and plans"],
+    livewith: ["support", "Try it yourself: share costs and a home"],
+    mystaff: ["support", "Try it yourself: what staff may do, and a backup plan"],
+    messages: ["phone", "Try it yourself: messages, warnings and settings"],
+    fitwork: ["work", "Try it yourself: how I learn, and a note for the next shift"]
+  };
+  /** The hands-on task for a job (job-tasks.js), when there is one. */
+  const handsOnTask = {
+    retail: "shelf",
+    office: "mail",
+    packaging: "pack",
+    food: "table",
+    libraryjob: "books",
+    laundryjob: "tags",
+    gardenjob: "plants",
+    hospitaljob: "tray",
+    recyclejob: "recycle",
+    bakeryjob: "bakerybox",
+    cafejob: "cups",
+    theaterjob: "tickets",
+    childjob: "toys",
+    deliveryjob: "van",
+    computerjob: "scans"
   };
   const tracks = data.tracks || [];
   const isTrack = id => tracks.some(track => track[0] === id);
@@ -310,6 +333,7 @@ function openSkillsPractice(storyId) {
         dayWorkspace.addToDay(routine, true);
       })
     );
+    if (handsOnTask[id]) routineBox.append(button("Try a task with my hands", () => openJobTasks(handsOnTask[id])));
     items.replaceChildren(heading, el("p", goal), routineBox);
     entries(items, id);
     items.append(
