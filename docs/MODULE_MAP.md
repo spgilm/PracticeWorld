@@ -6,12 +6,12 @@ Sizes are what a visitor downloads: without comments, and after compression. The
 
 | At the start | Files | Size | Compressed |
 | --- | --- | --- | --- |
-| Scripts | 109 (joined into 4) | 721.0 KB | 220.2 KB |
-| Styles | 9 (joined into 1) | 278.9 KB | 61.1 KB |
+| Scripts | 109 (joined into 4) | 731.0 KB | 222.9 KB |
+| Styles | 9 (joined into 1) | 279.2 KB | 61.1 KB |
 
 | Group | Loads first | Files | Size | Compressed |
 | --- | --- | --- | --- | --- |
-| **staffLanguage** | – | [staff-lang-rules.js](../src/staff-lang-rules.js), [staff-lang-courses-a.js](../src/staff-lang-courses-a.js), [staff-lang-courses-b.js](../src/staff-lang-courses-b.js), [staff-lang-courses-c.js](../src/staff-lang-courses-c.js), [staff-lang-courses-d.js](../src/staff-lang-courses-d.js), [staff-lang-talks.js](../src/staff-lang-talks.js), [staff-lang-support.js](../src/staff-lang-support.js), [staff-lang-branches.js](../src/staff-lang-branches.js), [staff-lang-practice.js](../src/staff-lang-practice.js), [staff-lang-tools.js](../src/staff-lang-tools.js), [staff-lang-shifts.js](../src/staff-lang-shifts.js), [staff-lang-glossary.js](../src/staff-lang-glossary.js), [staff-lang-ethics.js](../src/staff-lang-ethics.js) | 694.8 KB | 260.7 KB |
+| **staffLanguage** | – | [staff-lang-rules.js](../src/staff-lang-rules.js), [staff-lang-courses-a.js](../src/staff-lang-courses-a.js), [staff-lang-courses-b.js](../src/staff-lang-courses-b.js), [staff-lang-courses-c.js](../src/staff-lang-courses-c.js), [staff-lang-courses-d.js](../src/staff-lang-courses-d.js), [staff-lang-talks.js](../src/staff-lang-talks.js), [staff-lang-support.js](../src/staff-lang-support.js), [staff-lang-branches.js](../src/staff-lang-branches.js), [staff-lang-practice.js](../src/staff-lang-practice.js), [staff-lang-tools.js](../src/staff-lang-tools.js), [staff-lang-shifts.js](../src/staff-lang-shifts.js), [staff-lang-glossary.js](../src/staff-lang-glossary.js), [staff-lang-ethics.js](../src/staff-lang-ethics.js), [staff-lang-dsp.js](../src/staff-lang-dsp.js) | 742.1 KB | 276.4 KB |
 | **qr** | – | [qrcode-vendor.js](../src/qrcode-vendor.js) | 38.5 KB | 9.5 KB |
 | **adventures** | – | [adventures.js](../src/adventures.js), [ui-adventure.js](../src/ui-adventure.js) | 21.3 KB | 6.7 KB |
 | **leisure** | – | [town-leisure.js](../src/town-leisure.js), [ui-leisure.js](../src/ui-leisure.js) | 11.5 KB | 3.7 KB |

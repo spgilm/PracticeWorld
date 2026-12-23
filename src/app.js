@@ -490,17 +490,7 @@ function home() {
   );
   const g = el("div", undefined, "grid");
   for (const s of [...scenarios, K.partner]) {
-    const b = button(
-      s.title,
-      () => {
-        scenario = s;
-        state = E.begin(s);
-        mode = "dsp";
-        render();
-        focusTitle();
-      },
-      "primary"
-    );
+    const b = button(s.title, () => openDSP(s), "primary");
     b.append(el("small", s.tag));
     g.append(b);
   }
@@ -741,7 +731,11 @@ function render() {
     renderGrocery();
     return;
   }
-  // Legacy modes retain their existing pause and scenario handling.
+  if (mode === "dsp") {
+    renderDSP();
+    return;
+  }
+  // The communication lab retains its existing pause handling.
   if (paused) {
     const p = panel("Practice paused");
     p.append(
@@ -764,10 +758,6 @@ function render() {
   }
   if (mode === "home") {
     home();
-    return;
-  }
-  if (mode === "dsp") {
-    renderDSP();
     return;
   }
   renderCommunicationLab();

@@ -28,7 +28,9 @@ function adventureGraph(definition) {
       // Another response is offered before Continue, and changes the actual destination.
       const alternate = adventures.transition(picked, { type: "another" });
       const or =
-        alternate === picked ? undefined : [{ feedback: alternate.feedback, next: visit(adventures.transition(alternate, { type: "next" })) }];
+        alternate === picked
+          ? undefined
+          : [{ feedback: alternate.feedback, next: visit(adventures.transition(alternate, { type: "next" })) }];
       return { label, feedback, next, ...(or ? { or } : {}) };
     });
     choices.push({

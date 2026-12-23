@@ -49,7 +49,7 @@ const list=async page=>{ await sameAccount(page); return page.evaluate(([extra,i
   ...inside.map(([name,id])=>"in:"+name+":"+id),
   "town:street","talk",...["quick","feelings","senses","phrases","places","mine"].map(id=>"talk:"+id),"prefs","academy",...["talks","observe","plan","huddle","desk","sources","path-first-week"].map(id=>"academy:"+id),"typing",
   ...deep.map(id=>"deep:"+id),
-  "adventure:picnic:response","adventure:concert:ending"
+  "adventure:picnic:response","adventure:concert:ending","dsp:choice:alternate","dsp:handoff:ending"
 ],[EXTRA,INSIDE,Object.keys(DEEP)]); };
 /** Opens one screen from a clean start. Returns false when it can't open on its own. */
 async function open(page,route){
@@ -69,6 +69,14 @@ async function open(page,route){
       else if(kind==="prefs") document.querySelector("[aria-controls=play-preferences]").click();
       else if(kind==="typing"){ await openSearch(); await openSwitchKeyboard(document.querySelector("dialog[open] input[type=search]")); }
       else if(kind==="academy"){ await openStaffAcademy(); if(id) [...document.querySelectorAll("dialog[open]")].pop().querySelector(id.startsWith("path-")?'[data-path="'+id.slice(5)+'"]':'[data-tool="'+id+'"]').click(); }
+      else if(kind==="dsp"){
+        home();
+        practiceLanguage.set("en");
+        openDSP([...scenarios,K.partner].find(graph=>graph.id===id));
+        const press=label=>[...document.querySelectorAll("#screen button")].find(b=>b.textContent.trim()===label).click();
+        press(scenario.nodes[scenario.start].choices[0].label); press("See another response");
+        if(thing==="ending") press(scenario.nodes[state.node].choices[1].label);
+      }
       else if(kind==="adventure"){
         await practiceDoors.load("adventures");
         home(); adventure=adventureKit.start(id); mode="adventure"; render(); focusTitle();

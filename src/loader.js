@@ -22,7 +22,8 @@ const practiceLoader = (() => {
       "src/staff-lang-tools.js",
       "src/staff-lang-shifts.js",
       "src/staff-lang-glossary.js",
-      "src/staff-lang-ethics.js"
+      "src/staff-lang-ethics.js",
+      "src/staff-lang-dsp.js"
     ],
     qr: ["src/qrcode-vendor.js"],
     adventures: ["src/adventures.js", "src/ui-adventure.js"],

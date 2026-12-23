@@ -51,7 +51,9 @@ Branches for the community stories are in `src/story-paths-life.js`, `-places.js
 
 ## Post-500 continuation
 
-The four town adventures now support alternate first responses, route-dependent last scenes, and distinct endings through `src/adventures.js`. Their existing stateful practice controls remain instead of moving them into the story player. The forward graph adapter in `scripts/scenario-catalog.js` audits those real transitions, including skipping, and represents each alternate as an `or`. CI and live review are pending for this continuation. The six DSP graphs and the phone fixing exercises remain to be deepened.
+The four town adventures now support alternate first responses, route-dependent last scenes, and distinct endings through `src/adventures.js`. Their existing stateful practice controls remain instead of moving them into the story player. The forward graph adapter in `scripts/scenario-catalog.js` audits those real transitions, including skipping, and represents each alternate as an `or`. The adventure commit passed unit coverage but failed formatting and a wide-letter AAC assertion; the following continuation addresses both.
+
+All six original DSP graphs now also include a deterministic alternate first response, two additional decisions, and three alternative endings. Their actual graph edges are audited; the renderer lets the visitor change the last response, go back, pause, or leave. Original paths, optional reflections, and follow-ups remain. The four-language staff catalog covers these graphs and follow-ups. The combined rerun and native-language/live/device review are pending. The six phone fixing exercises remain to be deepened.
 
 ## Next
 

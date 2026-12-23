@@ -16,7 +16,8 @@ const scenarios = [
           {
             label: "Acknowledge the choice and ask what Jordan prefers.",
             next: "support",
-            feedback: "The schedule is not consent."
+            feedback: "The schedule is not consent.",
+            or: [{ next: "alternate", feedback: "A coworker says the outing has already been booked." }]
           },
           {
             label: "Insist that everyone must attend.",
@@ -73,7 +74,40 @@ const scenarios = [
       done: {
         text: "Reflect on how choices can remain voluntary.",
         end: true
-      }
+      },
+      alternate: {
+        text: "Jordan still wants quiet time; the transport has already arrived.",
+        choices: [
+          {
+            label: "Tell the team Jordan is staying, and arrange the requested support.",
+            next: "follow",
+            feedback: "The transport plan can change without changing Jordan's choice."
+          },
+          {
+            label: "Ask Jordan if they want to discuss another outing later.",
+            next: "deferred",
+            feedback: "A future invitation is optional, not a promise."
+          }
+        ]
+      },
+      follow: {
+        text: "The coworker agrees but asks you to explain the change in the shift note.",
+        choices: [
+          {
+            label: "Record Jordan's preference and the support actually provided.",
+            next: "confirmed",
+            feedback: "The note describes the choice without judging it."
+          },
+          {
+            label: "Record the remaining transport task separately.",
+            next: "unresolved",
+            feedback: "The next shift can follow up without treating attendance as required."
+          }
+        ]
+      },
+      confirmed: { text: "Jordan has quiet time and the team has an accurate note.", end: true },
+      unresolved: { text: "Jordan's choice stands; the transport coordination is still open.", end: true },
+      deferred: { text: "Jordan can decide later whether another outing is wanted.", end: true }
     }
   },
   {
@@ -88,7 +122,8 @@ const scenarios = [
           {
             label: "Find the person who observed the event.",
             next: "source",
-            feedback: "A missing record is not evidence."
+            feedback: "A missing record is not evidence.",
+            or: [{ next: "alternate", feedback: "The only observer is unavailable until the next shift." }]
           },
           {
             label: "Fill in the usual routine.",
@@ -145,7 +180,40 @@ const scenarios = [
       done: {
         text: "Reflect on accuracy versus completion.",
         end: true
-      }
+      },
+      alternate: {
+        text: "A coworker remembers the usual routine but cannot confirm this event.",
+        choices: [
+          {
+            label: "Mark the observation as unverified and contact the authorized lead.",
+            next: "follow",
+            feedback: "The gap is visible without inventing a record."
+          },
+          {
+            label: "Keep the record marked missing and arrange a specific follow-up.",
+            next: "deferred",
+            feedback: "A pending task needs a clear owner and status."
+          }
+        ]
+      },
+      follow: {
+        text: "The lead asks whether the observer can provide a late entry when available.",
+        choices: [
+          {
+            label: "Arrange an approved late entry with the actual times.",
+            next: "confirmed",
+            feedback: "The observer can document only what was actually observed."
+          },
+          {
+            label: "Keep the unresolved gap in the handoff if the observer cannot confirm it.",
+            next: "unresolved",
+            feedback: "An unresolved gap is more accurate than a guessed event."
+          }
+        ]
+      },
+      confirmed: { text: "The late entry is arranged, with attribution and actual timestamps preserved.", end: true },
+      unresolved: { text: "The gap remains explicitly unverified for the next shift.", end: true },
+      deferred: { text: "The follow-up has an owner; no observation has been invented.", end: true }
     }
   },
   {
@@ -160,7 +228,8 @@ const scenarios = [
           {
             label: "Ask Sam what would help.",
             next: "settings",
-            feedback: "Start with the person's preferences."
+            feedback: "Start with the person's preferences.",
+            or: [{ next: "alternate", feedback: "Sam asks for larger controls, but the app cannot enlarge them." }]
           },
           {
             label: "Choose for Sam.",
@@ -217,7 +286,40 @@ const scenarios = [
       done: {
         text: "Reflect on accessible choice.",
         end: true
-      }
+      },
+      alternate: {
+        text: "Sam wants to make the choice, and a coworker offers to tap for Sam.",
+        choices: [
+          {
+            label: "Ask Sam whether another input method would help.",
+            next: "follow",
+            feedback: "The alternative is offered, not imposed."
+          },
+          {
+            label: "Offer to pause and return when an accessible option is available.",
+            next: "deferred",
+            feedback: "Sam does not have to complete the activity now."
+          }
+        ]
+      },
+      follow: {
+        text: "Sam tries another input method but says it is still difficult.",
+        choices: [
+          {
+            label: "Ask what would help, then test a different option with Sam's agreement.",
+            next: "confirmed",
+            feedback: "Sam confirms this change works."
+          },
+          {
+            label: "Report the barrier and leave the activity open for later.",
+            next: "unresolved",
+            feedback: "A failed adjustment needs follow-up, not a false completion."
+          }
+        ]
+      },
+      confirmed: { text: "Sam can make the choice with an agreed accessible option.", end: true },
+      unresolved: { text: "The barrier is reported; Sam keeps control of when to return.", end: true },
+      deferred: { text: "The activity is paused without taking over Sam's choice.", end: true }
     }
   },
   {
@@ -232,7 +334,8 @@ const scenarios = [
           {
             label: "Collect role, assignment and sanitized reproduction steps.",
             next: "scope",
-            feedback: "Gather relevant diagnostic evidence."
+            feedback: "Gather relevant diagnostic evidence.",
+            or: [{ next: "alternate", feedback: "The approved role is correct, but the form is still missing." }]
           },
           {
             label: "Ask for passwords and member records.",
@@ -289,7 +392,40 @@ const scenarios = [
       done: {
         text: "Reflect on restoring access without expanding privileges.",
         end: true
-      }
+      },
+      alternate: {
+        text: "The staff member needs the form this shift and asks for administrator access.",
+        choices: [
+          {
+            label: "Reproduce the issue with fictional data and escalate the defect.",
+            next: "follow",
+            feedback: "The escalation keeps the existing permission boundaries."
+          },
+          {
+            label: "Ask the authorized lead about an approved temporary workflow.",
+            next: "deferred",
+            feedback: "A temporary process must not bypass access controls."
+          }
+        ]
+      },
+      follow: {
+        text: "A test fix is ready, but another role might now see the form.",
+        choices: [
+          {
+            label: "Test both authorized and unauthorized roles before release.",
+            next: "confirmed",
+            feedback: "Both role checks pass; only intended access is restored."
+          },
+          {
+            label: "Hold the fix if permission boundaries are not confirmed.",
+            next: "unresolved",
+            feedback: "An unverified fix stays out of production."
+          }
+        ]
+      },
+      confirmed: { text: "Access is restored only after the intended boundaries are verified.", end: true },
+      unresolved: { text: "The ticket remains open pending permission verification.", end: true },
+      deferred: { text: "The temporary process is referred for approval; privileges are unchanged.", end: true }
     }
   },
   {
@@ -304,7 +440,8 @@ const scenarios = [
           {
             label: "Wait and speak directly to the coworker.",
             next: "clarify",
-            feedback: "Give communication time and attention."
+            feedback: "Give communication time and attention.",
+            or: [{ next: "alternate", feedback: "The AAC device loses power before the message is finished." }]
           },
           {
             label: "Guess the message and finish it for them.",
@@ -346,7 +483,40 @@ const scenarios = [
       done: {
         text: "Reflect on your role as a communication partner.",
         end: true
-      }
+      },
+      alternate: {
+        text: "The coworker points to a paper board but looks away when you offer it.",
+        choices: [
+          {
+            label: "Ask whether they want the board, a charger, or more time.",
+            next: "follow",
+            feedback: "The coworker decides how to continue."
+          },
+          {
+            label: "Offer to stop and make the device available again later.",
+            next: "deferred",
+            feedback: "Communication can wait without being treated as a failed task."
+          }
+        ]
+      },
+      follow: {
+        text: "The coworker chooses the board and begins a new message.",
+        choices: [
+          {
+            label: "Wait for the full message and confirm only what was communicated.",
+            next: "confirmed",
+            feedback: "The message belongs to the person communicating."
+          },
+          {
+            label: "Respect a signal to stop, even if the message is incomplete.",
+            next: "unresolved",
+            feedback: "An unfinished message does not create permission to guess."
+          }
+        ]
+      },
+      confirmed: { text: "The coworker's message is understood using their chosen method.", end: true },
+      unresolved: { text: "The message stays unfinished by choice, without guessing.", end: true },
+      deferred: { text: "The conversation is paused; the device can be offered again later.", end: true }
     }
   }
 ];

@@ -42,8 +42,16 @@ function staffStrings(){
   for(const t of desk.tasks){ [t.title,t.about,t.done,t.first,...(t.groups||[])].forEach(add); (t.lines||[]).forEach(l=>{ add(l[0]); add(l[2]); }); (t.steps||[]).forEach(s=>{ add(s.ask); add(s.line); s.ways.forEach(w=>{ add(w.label); add(w.why); }); }); }
   add("It could look that way. Read it once more.");
   for(const steps of Object.values(shift.later)) for(const [,good,poor] of Object.values(steps)){ add(good); add(poor); }
+  const dsp=[...require("../src/data.js").scenarios,require("../src/workplace.js").partner];
+  for(const graph of dsp){
+    add(graph.title);
+    for(const n of Object.values(graph.nodes)){
+      add(n.text);
+      (n.choices||[]).forEach(c=>{ add(c.label); add(c.feedback); (c.or||[]).forEach(w=>add(w.feedback)); });
+    }
+  }
   const depth=require("../src/scenario-depth.js");
-  for(const id of [...academy.courses.map(c=>c.scenario.id),...require("../src/staff-talks.js").talks.map(t=>"talk-"+t.id)]){
+  for(const id of [...dsp.map(g=>g.id),...academy.courses.map(c=>c.scenario.id),...require("../src/staff-talks.js").talks.map(t=>"talk-"+t.id)]){
     for(const node of Object.values(depth.build(id).nodes)){
       add(node.text); (node.when||[]).forEach(w=>add(w.text));
       (node.choices||[]).forEach(c=>{add(c.label);add(c.feedback);});
@@ -58,7 +66,7 @@ function staffStrings(){
   ["This felt good to {name}","This was okay for {name}","{name} felt left out"].forEach(add);
   for(const r of coach.rules){ add(r.why); add(r.tip); }
   coach.samples.forEach(add);
-  for(const f of ["src/course-scenes.js","src/ui-glossary.js","src/ui-team-dashboard.js","src/ui-staff-academy.js","src/ui-ethics.js","src/ui-staff-tools.js","src/ui-staff-practice.js","src/ui-staff-desk.js","src/ui-learning-paths.js","src/practice-record.js","src/doc-coach.js"]){
+  for(const f of ["src/course-scenes.js","src/ui-glossary.js","src/ui-team-dashboard.js","src/ui-staff-academy.js","src/ui-legacy.js","src/ui-ethics.js","src/ui-staff-tools.js","src/ui-staff-practice.js","src/ui-staff-desk.js","src/ui-learning-paths.js","src/practice-record.js","src/doc-coach.js"]){
     const src=read(f);
     for(const m of src.matchAll(/(?:staffT|\bt)\(\s*"((?:[^"\\]|\\.)*)"/g)) add(JSON.parse('"'+m[1]+'"'));
     for(const m of src.matchAll(/tips\.push\(\s*"((?:[^"\\]|\\.)*)"\)/g)) add(JSON.parse('"'+m[1]+'"'));

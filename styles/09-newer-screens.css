@@ -93,6 +93,8 @@ main:has(.world-home) nav[aria-label="Practice modes"] :is(#home,#pause){display
  body:not(.large,.letters-wider,.big-buttons) .talk-board .page-choices{justify-content:center;gap:6px;padding:6px;margin-bottom:8px}
  body:not(.large,.letters-wider,.big-buttons) .talk-board .page-choices button{flex:0 1 calc(33.333% - 4px);padding:4px 3px;font-size:.95rem;line-height:1.2}
 }
+/* Wider letters need more room for complete individual words as well as phrases. */
+body.letters-wider .talk-page:not(.large-tiles) .talk-grid:not(.is-phrases){grid-template-columns:repeat(auto-fill,minmax(min(100%,8.5rem),1fr));grid-auto-rows:1fr}
 body:is(.large,.letters-wider) .talk-grid.is-phrases{grid-template-columns:repeat(auto-fill,minmax(min(100%,11rem),1fr))}
 .shared-aac .talk-actions button,.shared-aac .talk-add button{margin:0;text-align:center;justify-content:center}
 .shared-aac .talk-actions .talk-say{background:var(--sea);color:#fff;border-color:var(--sea)}

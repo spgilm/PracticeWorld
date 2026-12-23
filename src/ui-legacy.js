@@ -5,44 +5,156 @@
 "use strict";
 
 /**
- * Render one authored staff scenario node or its optional reflection.
- * @returns {void} Mounts native choices; click handlers update the authoritative engine state.
+ * Restore one prior authored decision without carrying feedback from a discarded response.
+ * Legacy graphs have unique choice labels within each node; labels remain English in state.
  */
+function rewindDSP(graph, current) {
+  let previous = E.begin(graph);
+  for (const entry of current.history.slice(0, -1)) {
+    const choice = E.look(graph, previous).choices.find(c => c.label === entry.label);
+    previous = E.select(graph, previous, choice.index, entry.way || 0);
+  }
+  return previous;
+}
+
+/** Open a legacy scenario without resetting the staff language preference. */
+function openDSP(graph) {
+  scenario = graph;
+  state = E.begin(graph);
+  paused = false;
+  mode = "dsp";
+  render();
+  focusTitle();
+}
+
+/** Render the current decision, response, or optional reflection using the shared engine. */
 function renderDSP() {
-  const n = scenario.nodes[state.node],
-    p = panel(scenario.title);
-  p.append(el("p", n.text));
-  if (state.history.length) p.append(el("p", state.history.at(-1).feedback, "reply"));
-  if (n.end) {
-    const list = el("ol");
-    for (const h of state.history) list.append(el("li", h.label + " — " + h.feedback));
+  const refresh = () => {
+      render();
+      focusTitle();
+    },
+    leave = () => {
+      home();
+      focusTitle();
+    };
+  if (!practiceLanguage.ready()) {
+    const p = panel(scenario.title),
+      note = el("p", staffT("Loading staff language…"));
+    note.setAttribute("role", "status");
     p.append(
-      el("h3", "Optional reflection"),
-      list,
-      button("Replay", () => {
-        state = E.begin(scenario);
-        render();
-        focusTitle();
+      note,
+      button(staffT("Use English"), () => {
+        practiceLanguage.set("en");
+        refresh();
       }),
-      scenarioFollowupButton(scenario.id, n.text),
-      button("Choose another scenario", () => {
-        home();
-        focusTitle();
+      button(staffT("End practice"), leave)
+    );
+    practiceLanguage.prepare().then(
+      () => {
+        if (p.isConnected && mode === "dsp") refresh();
+      },
+      () => {
+        if (!p.isConnected) return;
+        note.textContent = staffT("The language could not load. You can continue in English or try again.");
+        p.append(button(staffT("Try again"), refresh));
+      }
+    );
+    return;
+  }
+  const p = panel(paused ? staffT("Practice paused") : staffT(scenario.title));
+  p.lang = practiceLanguage.htmlLang();
+  if (paused) {
+    p.append(
+      el("p", staffT("Take as much time as you need. No response is required.")),
+      button(
+        staffT("Resume when ready"),
+        () => {
+          paused = false;
+          refresh();
+        },
+        "primary"
+      ),
+      button(staffT("End practice"), leave)
+    );
+    return;
+  }
+
+  const label = el("label", staffT("Language")),
+    language = el("select");
+  language.id = "dsp-language";
+  label.htmlFor = language.id;
+  for (const [code, name] of practiceLanguage.LANGS) {
+    const option = el("option", name);
+    option.value = code;
+    language.append(option);
+  }
+  language.value = practiceLanguage.current();
+  language.addEventListener("change", () => {
+    practiceLanguage.set(language.value);
+    refresh();
+  });
+  p.append(label, language);
+
+  const view = E.look(scenario, state),
+    last = state.history.at(-1);
+  if (last) p.append(el("p", staffT(last.feedback), "reply"));
+  p.append(el("p", staffT(view.text)));
+  const read = button(staffT("Read aloud"), () => practiceLanguage.read([last?.feedback, view.text, ...view.choices.map(c => c.label)]));
+  read.dataset.explicitAudio = "true";
+  read.dataset.authoredAudio = "true";
+  p.append(read, button(staffT("Stop reading"), stopSpeech));
+
+  if (last) {
+    const previous = rewindDSP(scenario, state),
+      taken = E.look(scenario, previous).choices.find(c => c.label === last.label);
+    if (taken?.or?.length) {
+      const way = ((last.way || 0) + 1) % E.responses(taken).length;
+      p.append(
+        button(way ? staffT("See another response") : staffT("See the first response"), () => {
+          state = E.select(scenario, previous, taken.index, way);
+          refresh();
+        })
+      );
+    }
+    p.append(
+      button(staffT("Go back one step"), () => {
+        state = previous;
+        refresh();
       })
     );
-  } else {
-    const g = el("div", undefined, "grid");
-    n.choices.forEach((c, i) =>
-      g.append(
-        button(c.label, () => {
-          state = E.select(scenario, state, i);
-          render();
-          focusTitle();
-        })
-      )
-    );
-    p.append(g);
   }
+
+  if (view.end) {
+    const list = el("ol");
+    for (const h of state.history) list.append(el("li", staffT(h.label) + " — " + staffT(h.feedback)));
+    p.append(
+      el("h3", staffT("Optional reflection")),
+      list,
+      button(staffT("Replay"), () => {
+        state = E.begin(scenario);
+        refresh();
+      }),
+      scenarioFollowupButton(scenario.id, staffT(view.text), true),
+      button(staffT("Choose another scenario"), leave)
+    );
+  } else {
+    const choices = el("div", undefined, "grid");
+    for (const choice of view.choices)
+      choices.append(
+        button(staffT(choice.label), () => {
+          state = E.select(scenario, state, choice.index);
+          refresh();
+        })
+      );
+    p.append(choices);
+  }
+  p.append(
+    button(staffT("Pause practice"), () => {
+      paused = true;
+      refresh();
+    })
+  );
+  if (!view.end) p.append(button(staffT("End practice"), leave));
 }
 
 /**
