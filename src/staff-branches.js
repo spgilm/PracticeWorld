@@ -167,6 +167,24 @@ const staffBranches = (() => {
       ["Say, “I can see you’re worried. Let’s ask Nia together”", "asked", "Omar nods. You knock on her door."],
       ["Give him a small hint", "fix", "He guesses the rest. Nia hears it through the wall."]
     ],
+    "personal-care": [
+      "“Never,” says Ray. He closes the door.",
+      "It’s the third day in a row. You’re a little worried about his skin.",
+      ["Ask through the door what’s bothering him", "asked", "“It’s cold in there,” he says. You turn on the heater."],
+      ["Say that there’s no dinner without a shower", "fix", "That’s a threat. Ray throws a towel at the door."]
+    ],
+    "doctor-visits": [
+      "Nia looks at you, too. She doesn’t say anything.",
+      "The nurse is waiting. Nia’s notes are in her bag.",
+      ["Ask Nia if she wants to use her notes", "asked", "She gets them out and puts her finger on the first line."],
+      ["Say it for her, to save time", "fix", "The nurse types your words. Nia pulls her sleeve over her hand."]
+    ],
+    "support-plan": [
+      "“I don’t know,” says Omar. “Something else.”",
+      "It’s Tuesday at four. The van leaves in ten minutes.",
+      ["Stay home with him and look at some ideas", "asked", "He stops at a picture. “Film club? At the library?”"],
+      ["Say, “Then we go bowling”", "fix", "He goes. He doesn’t say a word all evening."]
+    ],
     "person-centered": [
       "“I don’t know,” says Rosa. “Just not now.”",
       "“Not now” is an answer, too.",

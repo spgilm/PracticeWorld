@@ -8,13 +8,13 @@ The overnight work (`cd5c0a5`, `45edf3a`, `2773c8e`) passed every job but one: t
 
 [Wave 21](roadmap/wave-21-later-and-together.md) is new: 39 stories in five groups (getting older, living with someone, being the one who helps, support staff, messages that go wrong), twelve hands-on activities with a new "Living together and getting help" tile, and a later scene for each story. The page lists every source.
 
-[Wave 22](roadmap/wave-22-long-stories.md) adds two chapter series of five chapters each, "A new helper" and "Sharing a home". [Wave 23](roadmap/wave-23-more-jobs.md) adds six jobs and eight stories about work that fits.
+[Wave 22](roadmap/wave-22-long-stories.md) adds two chapter series of five chapters each, "A new helper" and "Sharing a home". [Wave 23](roadmap/wave-23-more-jobs.md) adds six jobs and eight stories about work that fits. [Wave 24](roadmap/wave-24-everyday-support.md) adds three staff courses: personal care, doctor visits and the support plan. That makes 47.
 
 **Next**
 
 1. Run "Story voices" once this is live. The new stories use the device's own voice until then.
 2. From [After item 500](roadmap/after-500.md): styles that load with their feature, and a shorter browser check. Ask Sean before joining or retiring the older town activities.
-3. The staff side of Wave 21 is built, too: three courses (money, changing staff, couples), 44 in all, in four languages. A new course touches about ten files. `src/staff-courses-life.js` and the commit that added it show all of them.
+3. The staff side of Wave 21 is built, too: three courses (money, changing staff, couples), 44 with those, in four languages. A new course touches about ten files. `src/staff-courses-care.js` and the commit that added it show all of them.
 
 ## Phone fixing · December 23, 2026 (Codex): phone troubleshooting and feature growth
 

@@ -10,7 +10,7 @@ test("staff academy teaches, practices and checks a Massachusetts reporting cour
   await press(page,"Staff");
   await press(page,"Staff academy");
   const dialog=page.getByRole("dialog",{name:"Staff academy"});
-  await expect(dialog.getByRole("heading",{name:"Courses · 0 of 44 complete"})).toBeVisible();
+  await expect(dialog.getByRole("heading",{name:"Courses · 0 of 47 complete"})).toBeVisible();
   await expect(dialog.getByRole("heading",{name:"Staff academy",exact:true})).toBeFocused();
   await expect(dialog.locator("#staff-language")).toBeInViewport();
   await press(dialog,"Reporting abuse and neglect");

@@ -35,6 +35,9 @@ const courseScenes = (() => {
       "M39 38a4 4 0 1 0 .1 0 M57 38a4 4 0 1 0 .1 0 M32 56q7-12 14 0 M50 56q7-12 14 0",
       "rise"
     ],
+    "personal-care": ["M30 58V8h36v50z M58 34v2", "M20 58h56 M42 20h12 M42 26h12", "rise"],
+    "doctor-visits": ["M16 58V20h40v38z M36 28v16 M28 36h16", "M70 26a6 6 0 1 0 .1 0 M62 58V46q0-8 8-8t8 8v12", "slide"],
+    "support-plan": ["M26 6h44v52H26z", "M34 18l4 4 7-8 M50 19h12 M34 34l4 4 7-8 M50 35h12 M34 49h28", "write"],
     "working-alone": ["M20 58V26l28-18 28 18v32", "M48 24a7 7 0 0 1 7 7q0 5-7 12-7-7-7-12a7 7 0 0 1 7-7", "dim"],
     "person-centered": [clock, "M48 13v19l15 6", "turn"],
     communication: [tablet, "M53 54V34l17 14-10 1", "tap"],

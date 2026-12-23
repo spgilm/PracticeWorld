@@ -11,6 +11,7 @@ The earlier inventory below groups modules by ownership. Domain and UI contracts
 - [source-register.js](../src/source-register.js) — How complete each staff translation is, who has reviewed it, and a sheet for a reviewer (items 441 and 442).
 - [staff-desk.js](../src/staff-desk.js) — Facts, notes and roles: seven hands-on tasks for staff (items 427–449).
 - [staff-lang-support.js](../src/staff-lang-support.js) — Staff text in three languages for the seven newer talks, the course follow-ups, the tasks and the shift results.
+- [staff-lang-care.js](../src/staff-lang-care.js) — Spanish, Brazilian Portuguese and Haitian Creole rows for staff-courses-care.js. Needs native-speaker review.
 - [staff-lang-life.js](../src/staff-lang-life.js) — Spanish, Brazilian Portuguese and Haitian Creole rows for staff-courses-life.js. Needs native-speaker review.
 - [staff-talks-more.js](../src/staff-talks-more.js) — Seven more staff talks: a no during care, a talk board, a family call, too much help, a break, someone’s own agenda and coaching.
 - [story-extras.js](../src/story-extras.js) — How long a story is, a start in the middle, what each choice takes, who helped, and the journal of endings.
@@ -288,6 +289,7 @@ One line from the top of each file. Most of these load only when someone opens t
 - [sound-fx.js](../src/sound-fx.js) — Gentle interface and place sounds made with the Web Audio API: no sound files, nothing to download.
 - [staff-academy.js](../src/staff-academy.js) — Staff academy: short courses for direct support professionals working with people with IDD.
 - [staff-courses-more.js](../src/staff-courses-more.js) — Twelve more staff courses: six on health and safety, six on everyday support (roadmap items 183 and 184).
+- [staff-courses-care.js](../src/staff-courses-care.js) — Three staff courses: personal care, doctor visits, and the support plan.
 - [staff-courses-life.js](../src/staff-courses-life.js) — Three staff courses: helping with money, when staff change, and couples who live together.
 - `staff-lang-*.js` — Staff text in four languages, one row for each line: English, Spanish, Portuguese, Haitian Creole. Pending review by fluent speakers.
 - [staff-talks.js](../src/staff-talks.js) — Fifteen hard conversations for staff (roadmap item 185).

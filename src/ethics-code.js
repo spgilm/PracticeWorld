@@ -151,7 +151,10 @@ const ethicsCode = (() => {
     "working-alone": ["wellbeing", "professional"],
     "money-help": ["professional", "choice"],
     "staff-changes": ["relationships", "person"],
-    couples: ["relationships", "privacy"]
+    couples: ["relationships", "privacy"],
+    "personal-care": ["privacy", "wellbeing"],
+    "doctor-visits": ["advocacy", "wellbeing"],
+    "support-plan": ["person", "advocacy"]
   });
   /** How the course list is grouped. Every course is in one group. */
   const groups = Object.freeze([
@@ -159,6 +162,8 @@ const ethicsCode = (() => {
     [
       "Health and safety",
       [
+        "personal-care",
+        "doctor-visits",
         "medication",
         "seizure",
         "mealtime",
@@ -191,7 +196,10 @@ const ethicsCode = (() => {
       ]
     ],
     ["Feelings and behavior", ["behavior", "deescalation", "trauma", "sensory", "autism", "grief", "mental-health"]],
-    ["Teaching, work and records", ["teaching", "job-coach", "documentation", "evv", "stepping-back", "money-help", "staff-changes"]]
+    [
+      "Teaching, work and records",
+      ["support-plan", "teaching", "job-coach", "documentation", "evv", "stepping-back", "money-help", "staff-changes"]
+    ]
   ]);
   const find = id => parts.find(p => p.id === id) || null;
   return {

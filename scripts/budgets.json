@@ -1,12 +1,12 @@
 {
- "staffLanguage": 913500,
+ "staffLanguage": 954000,
  "qr": 45500,
  "adventures": 25500,
  "leisure": 14000,
  "personalRooms": 15000,
  "stickerBook": 1500,
  "comfort": 8000,
- "search": 80500,
+ "search": 84000,
  "linkCode": 1500,
  "switchKeyboard": 10000,
  "storyMaker": 21000,
@@ -39,7 +39,7 @@
  "quiet": 11000,
  "memoryPage": 5000,
  "storyPaths": 2000,
- "depth": 149500,
+ "depth": 150000,
  "player": 57000,
  "resume": 6000,
  "stories": 1009500,
@@ -65,6 +65,6 @@
  "visit": 6000,
  "account": 7500,
  "demo": 6000,
- "academy": 394500,
+ "academy": 407500,
  "sync": 21000
 }

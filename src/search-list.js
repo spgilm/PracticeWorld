@@ -689,6 +689,9 @@ const searchList=[
 ["course","working-alone","Working alone safely","staff training course","home,Jamie"],
 ["course","money-help","Helping with someone’s money","staff training course","checkout,Alex"],
 ["course","staff-changes","When staff change","staff training course","home,Rosa"],
-["course","couples","Supporting two people who live together","staff training course","kitchen,Nia"]
+["course","couples","Supporting two people who live together","staff training course","kitchen,Nia"],
+["course","personal-care","Personal care with dignity","staff training course","home,Ray"],
+["course","doctor-visits","Going to the doctor with someone","staff training course","clinic,Nia"],
+["course","support-plan","Working with the support plan","staff training course","office,Omar"]
 ];
 if(typeof module==="object"&&module.exports) module.exports=searchList;

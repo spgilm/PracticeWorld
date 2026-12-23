@@ -37,7 +37,7 @@ test("player screens stay English while the Staff academy switches language",asy
   await dialog.locator("#staff-language").selectOption("es");
   dialog=page.getByRole("dialog",{name:"Academia del personal"});
   await expect(dialog).toHaveAttribute("lang","es");
-  await expect(dialog.getByRole("heading",{name:"Cursos · 0 de 44 completados"})).toBeVisible();
+  await expect(dialog.getByRole("heading",{name:"Cursos · 0 de 47 completados"})).toBeVisible();
   await expect(dialog.locator(".academy-translation-note")).toBeVisible();
   await dialog.getByRole("button",{name:"Informar abuso y negligencia",exact:true}).click();
   await expect(dialog.locator(".academy-state-rules h4")).toHaveText("En Massachusetts");

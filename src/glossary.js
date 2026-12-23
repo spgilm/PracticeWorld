@@ -99,7 +99,10 @@ const staffGlossary = (() => {
     { id: "working-alone", line: "Check-in — A set time to call or text and say you are safe" },
     { id: "money-help", line: "Representative payee — Someone Social Security picks to handle a person’s benefits" },
     { id: "staff-changes", line: "Continuity — The same people, over a long time" },
-    { id: "couples", line: "Benefits planner — Someone who explains how work, moving or marriage can change benefits" }
+    { id: "couples", line: "Benefits planner — Someone who explains how work, moving or marriage can change benefits" },
+    { id: "personal-care", line: "Personal care — Help with washing, dressing or using the toilet" },
+    { id: "doctor-visits", line: "Informed consent — Saying yes or no after someone explained it in a way you understand" },
+    { id: "support-plan", line: "Person-centered plan — A plan that the person leads, about what matters to them and what helps" }
   ];
   function normalize(text) {
     return text.normalize("NFD").replace(/\p{M}/gu, "").trim().toLowerCase();

@@ -592,6 +592,9 @@ academy-working-alone|staff|The hallway is quiet again. The next worker asks, �
 academy-money-help|staff|Alex’s sister asks you how much money he has.|Tell her that only Alex can share that|Ask Alex if he wants to talk to her about it
 academy-staff-changes|staff|The new worker says, “I don’t need the list. I like to find out on my own.”|Ask them to read it with Rosa, who wrote it|Tell the supervisor before the first shift
 academy-couples|staff|A teammate says, “Those two shouldn’t share a bed.”|Say that it’s their home and their choice|Point to what both plans say, and tell the supervisor
+academy-personal-care|staff|A new worker opens Ray’s bathroom door without knocking.|Stop them, and close the door|Tell them the rule later, in private
+academy-doctor-visits|staff|At home, Nia says that she doesn’t want the test.|Ask what worries her, and write it down|Help her call the clinic with her questions
+academy-support-plan|staff|At the meeting, everyone talks about Omar. Nobody asks him.|Ask Omar what he’d like to say|Stop the talk, and wait for him
 `.trim().split("\n");
   const profiles = {
     work: [

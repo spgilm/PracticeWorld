@@ -31,6 +31,8 @@ const learningPaths = (() => {
             "hydration",
             "mobility",
             "lifting",
+            "personal-care",
+            "doctor-visits",
             "transport",
             "documentation",
             "evv",
@@ -38,7 +40,19 @@ const learningPaths = (() => {
           ]),
           step(
             "Days 31 to 60: support skills",
-            ["behavior", "deescalation", "trauma", "sensory", "autism", "teaching", "stepping-back", "falls", "skin", "pain"],
+            [
+              "support-plan",
+              "behavior",
+              "deescalation",
+              "trauma",
+              "sensory",
+              "autism",
+              "teaching",
+              "stepping-back",
+              "falls",
+              "skin",
+              "pain"
+            ],
             ["observe", "plan", "desk"]
           ),
           step(
