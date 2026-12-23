@@ -575,7 +575,7 @@ body.large .chapter-words{grid-column:1/3}
 .hobby-keys>:not(summary){margin-inline:12px}
 .bowl-scores{width:100%;margin:12px 0;border-collapse:collapse;text-align:center}
 .bowl-scores caption{margin-bottom:4px;font-weight:700;text-align:left}
-.bowl-scores :is(th,td){min-width:0;padding:8px 1px;border:1px solid #9db2c5;font-size:clamp(.85rem,4.4vw,1.05rem);white-space:nowrap;overflow-wrap:normal}
+.bowl-scores :is(th,td){min-width:0;padding:8px 1px;border:1px solid #9db2c5;white-space:nowrap;overflow-wrap:normal}
 .bowl-scores :is(th,td):first-child{padding-inline:4px}
 .bowl-scores .is-total{font-weight:800}
 .fish-big{display:block;width:100%;max-width:19rem;margin:0 auto}

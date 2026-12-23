@@ -1,6 +1,6 @@
 /** Fishing, mini golf and bowling: played by touching the picture, or with buttons by keyboard. */
 const {test,expect}=require("@playwright/test");
-test.use({storageState:{cookies:[],origins:[]},viewport:{width:390,height:844},reducedMotion:"reduce"});
+test.use({storageState:{cookies:[],origins:[]},viewport:{width:390,height:844},contextOptions:{reducedMotion:"reduce"}});
 const url="http://127.0.0.1:8000/";
 const press=(root,name)=>root.getByRole("button",{name,exact:typeof name==="string"}).click();
 const key=async(page,button)=>{ await button.focus(); await page.keyboard.press("Enter"); };
@@ -32,9 +32,9 @@ test("golf with only a keyboard",async({page})=>{
   const d=page.getByRole("dialog",{name:"Miniature golf"}), hit=d.getByRole("button",{name:"Hit the ball"});
   await expect(hit).toBeVisible();
   await key(page,d.getByRole("button",{name:"Turn left"})); await expect(said(d)).toHaveText("Turn left.");
-  await key(page,d.getByRole("button",{name:"Aim at the flag"})); await key(page,d.getByRole("button",{name:"Medium",exact:true}));
+  await key(page,d.getByRole("button",{name:"Aim at the flag"}));
   await key(page,hit); await expect(said(d)).toContainText("1 hit");
-  await key(page,d.getByRole("button",{name:"Soft",exact:true})); await key(page,hit);
+  await key(page,d.getByRole("button",{name:"Strong",exact:true})); await key(page,hit);
   await expect(d.getByRole("button",{name:"Next hole"})).toBeFocused();
 });
 test("bowling: tap the pins, two rolls make a turn, and Morgan takes one too",async({page})=>{

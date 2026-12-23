@@ -37,7 +37,8 @@ const hobbyPlay = (() => {
     const start = performance.now();
     const frame = now => {
       if (!node.isConnected) return;
-      const part = Math.min(1, (now - start) / ms);
+      // A frame's clock can begin just before the tap, so the first part is never less than nothing.
+      const part = Math.min(1, Math.max(0, (now - start) / ms));
       draw(Math.floor(part * (steps - 1)));
       if (part < 1) requestAnimationFrame(frame);
       else done();
