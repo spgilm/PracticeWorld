@@ -1,6 +1,6 @@
 # Stylesheet component map
 
-The app's styles are in `styles/`, nine files split by subject. The build joins them into one `style.css` in the order of their numbers (`scripts/styles.js`), so a visitor downloads one file.
+The app's styles are in `styles/`, ten files split by subject. The build joins them into one `style.css` in the order of their numbers (`scripts/styles.js`), so a visitor downloads one file.
 
 | File | What it covers |
 |---|---|
@@ -12,11 +12,22 @@ The app's styles are in `styles/`, nine files split by subject. The build joins 
 | `06-comfort.css` | Accounts, photos, reading comfort, high contrast, switches, offline |
 | `07-pictures-lead.css` | Home and the main pages with pictures first, moving scenes, hobbies |
 | `08-access.css` | Sizes, focus, narrow phones and larger text, on every screen |
-| `09-newer-screens.css` | Screens added with roadmap items 101 to 200 |
+| `09-newer-screens.css` | Screens added from roadmap item 101 on |
+| `10-tabs-and-rows.css` | Every row of tabs and every row of buttons, and nothing else |
 
-The dark theme is a separate file, `dark.css`, that the build makes from these nine (`scripts/dark-theme.js`). `styles/dark.css` holds the few rules only the dark theme needs. A new color here gets its dark twin by itself. If a color belongs to a picture or a game, add its class to `KEEP` in the script so it stays as drawn.
+The dark theme is a separate file, `dark.css`, that the build makes from these ten (`scripts/dark-theme.js`). `styles/dark.css` holds the few rules only the dark theme needs. A new color here gets its dark twin by itself. If a color belongs to a picture or a game, add its class to `KEEP` in the script so it stays as drawn.
 
 A later rule wins over an earlier one of the same strength, so don't move rules between files. Add new ones at the end of the last file that fits. CSS layers were considered and left out: many later rules rely on being more specific than earlier ones, and layers would change which rule wins.
+
+## Tabs and rows of buttons
+
+Use `pageChoices()` for tabs and a `day-actions` box for a row of buttons. Both are laid out in `10-tabs-and-rows.css` and nowhere else, so don't add widths or columns for them in another file.
+
+- Each button takes an equal share of its row and grows to fill what is left, so a row has no holes.
+- No button gets narrower than its longest word, so no word is cut in two. Larger text and wider letters need no rules of their own.
+- `pageChoices()` writes the number of tabs on the bar (`data-count`), and the style sheet picks how many go in a row from it. Four are two and two on a phone, seven are four and three.
+
+Give a list whose labels are whole sentences one column on a phone. A sentence in a tile 100 pixels wide becomes a tower of five short lines.
 
 ## A picture and something to do
 
@@ -30,7 +41,7 @@ Both live in `src/ui-utils.js`. They keep one column with Larger text, extra-wid
 The first 32 parts are numbered inside files 01 to 03:
 
 - 01 · Base layout, typography and native controls
-- 02 · Workplace map and illustrated locations
+- 02 · Chosen buttons and form fields
 - 03 · Activity, life and exploration layouts
 - 04 · Spatial grid and room themes
 - 05 · Room tasks, avatars and furniture

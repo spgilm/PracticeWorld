@@ -1,7 +1,6 @@
 /** ui-games.js — Memory match, Find it, Bus route puzzle, Sort it and the Lemonade stand. Each game
  * opens in its own dialog, works by tap, mouse or keyboard, and has no timer and no score. */
 function gameFrame(id, title, intro) {
-  globalThis.practiceEvents?.emit("game-tried", { id });
   const dialog = dayWorkspace.open(title);
   dialog.classList.add("mini-game", "game-" + id);
   dialog.addEventListener("close", stopSpeech, { once: true });
@@ -9,6 +8,8 @@ function gameFrame(id, title, intro) {
   status.setAttribute("role", "status");
   const body = el("div", undefined, "game-body");
   dialog.append(status, body);
+  // After the window opens, so a new sticker shows on it and not behind it.
+  globalThis.practiceEvents?.emit("game-tried", { id });
   const tell = text => {
     status.textContent = text;
     announce(text);

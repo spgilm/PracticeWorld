@@ -142,7 +142,7 @@ min-height:48px;
 border:2px solid #78958c;
 padding:8px;
 border-radius:8px}
-.panel>label{
+.panel>label:not(.vs-field){
 display:block;
 margin-top:12px}
 .panel>button{
@@ -230,7 +230,7 @@ margin:auto}
 }
 .explore-map{
 display:grid;
-grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));
+grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));
 gap:12px;
 padding:12px;
 background:#e0ece1;
@@ -574,9 +574,14 @@ position:static}
 .life-portrait{
 min-height:160px}
 .communication-modes{
-gap:5px}
+grid-template-columns:minmax(0,1fr);
+gap:6px}
 .communication-modes button{
-font-size:.78em}
+flex-direction:row;
+justify-content:center;
+gap:.6em;
+padding:.5em .6em;
+font-size:.95em}
 .mode-art{
 min-height:65px}
 }

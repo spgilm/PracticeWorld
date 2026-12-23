@@ -1,0 +1,70 @@
+/* 10-tabs-and-rows.css · Tabs and rows of buttons, on every screen. This is the only file that lays them out.
+   The files load in the order of their numbers, and a later rule wins.
+
+   Both work the same way. Each button takes an equal share of the row, never gets narrower than its longest word, and grows
+   to fill what is left. So a row has no holes, no word is cut in two, and larger or wider letters need no rules of their own. */
+
+/* ---- Tabs. pageChoices() in src/ui-utils.js builds them and says how many there are (data-count). ---- */
+.page-choices{
+ --in-row:3; --gap:8px;
+ display:flex; flex-wrap:wrap; gap:var(--gap);
+ margin-bottom:14px; padding:8px;
+ background:#e3eef9; border-radius:18px;
+}
+/* The number in a row leaves no tab alone in the last one: 4 are 2 and 2, 7 are 4 and 3, 10 are 4, 4 and 2. */
+.page-choices:is([data-count="2"],[data-count="4"]){--in-row:2}
+.page-choices:is([data-count="7"],[data-count="8"],[data-count="10"],[data-count="11"]){--in-row:4}
+@media(min-width:601px){
+ .page-choices[data-count="4"]{--in-row:4}
+ .page-choices[data-count="12"]{--in-row:6}
+}
+@media(min-width:741px){.world-home .page-choices{--in-row:6}}
+/* The story library has long names, and on a laptop its tabs sit in a side column. */
+.page-choices.skills-groups,.is-library .page-choices{--in-row:2}
+.page-choices button{
+ display:flex; align-items:center; justify-content:center; text-align:center;
+ flex:1 1 calc((100% - (var(--in-row) - 1)*var(--gap))/var(--in-row) - 1px);
+ min-width:min-content; max-width:100%; min-height:48px; margin:0; padding:9px 5px;
+ border:2px solid #7089a4; border-radius:12px;
+ background:white; color:#193958; box-shadow:none;
+ font-size:1rem; font-weight:650; line-height:1.3; white-space:normal; overflow-wrap:break-word;
+}
+.page-choices button:hover:not([aria-pressed=true]){background:#f0f7ff; border-color:#214f84}
+.page-choices button[aria-pressed=true]{
+ background:#163e64; border-color:#163e64; color:white;
+ text-decoration:underline; text-underline-offset:.2em; text-decoration-thickness:2px;
+}
+.page-choices button:focus-visible,.page-choices button[aria-pressed]:focus-visible{
+ outline:3px solid #873900; outline-offset:2px; box-shadow:0 0 0 2px white; z-index:1;
+}
+.high-contrast-play .page-choices button{border-color:currentColor}
+.high-contrast-play .page-choices button[aria-pressed=true]{background:#102942}
+@media(max-width:600px){
+ .page-choices{--gap:6px; padding:7px}
+ .page-choices button{padding:6px 4px; font-size:.95rem}
+}
+/* The five pages of Home are quieter: only the open one looks like a button. */
+.world-home .page-choices{--gap:4px; margin:0 0 20px; padding:5px; border-radius:13px; background:#e5e9ee}
+.world-home .page-choices button{border-color:transparent; background:transparent; color:#304660}
+.world-home .page-choices button:hover:not([aria-pressed=true]){border-color:transparent; background:#ffffffbf}
+body:not(.high-contrast-play) .world-home .page-choices button[aria-pressed=true]{
+ border-color:#16324e; background:#16324e; color:white; box-shadow:0 2px 6px #142d4721; text-decoration:none; font-weight:800;
+}
+@media(max-width:600px){.world-home .page-choices{margin-bottom:12px}}
+
+/* ---- Rows of buttons under an activity: "Read aloud", "Print", "Start over". Two or more share a row. ---- */
+.pw-workspace .day-actions{display:flex; flex-wrap:wrap; gap:.6rem; margin:.5rem 0}
+.pw-workspace .day-actions button{
+ flex:1 1 min(9rem,calc(50% - .3rem)); min-width:min-content; max-width:100%; min-height:48px;
+ margin:0; padding-inline:.6em; text-align:center; overflow-wrap:break-word;
+}
+/* The way to the talk board and the quiet space, at the bottom of a window. */
+.lesson-support{display:flex; flex-wrap:wrap; gap:.6rem}
+.pw-workspace .lesson-support>button{
+ flex:1 1 10rem; min-width:min-content; max-width:100%; min-height:50px;
+ margin:0; text-align:center; justify-content:center; overflow-wrap:break-word;
+}
+/* With larger or wider letters a long label gets a row to itself, and short ones still share. */
+body:is(.large,.letters-wider) .pw-workspace .day-actions button{flex-basis:auto}
+body.wide-controls :is(.day-actions,.lesson-support){flex-direction:column}
+body.wide-controls .pw-workspace :is(.day-actions,.lesson-support)>button{flex:none}

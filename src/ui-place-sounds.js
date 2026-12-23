@@ -121,8 +121,8 @@ function openPlaceSounds(first) {
   controls.setAttribute("aria-label", "Sound");
   controls.append(less, play, more);
   panelBox.append(controls, meter, words);
-  const lines = el("div", undefined, "day-actions");
-  for (const s of P.say) lines.append(button("“" + s + "”", () => practiceAudio.readText(s)));
+  const lines = el("div", undefined, "lesson-choices");
+  for (const s of P.say) lines.append(button("“" + s + "”", () => practiceAudio.readText(s), "lesson-answer"));
   help.append(
     el("h3", "When it’s too loud"),
     pickRow(

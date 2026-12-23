@@ -58,7 +58,7 @@ function openSupporterCorner(id) {
     );
   }
   function plans(focus) {
-    const grid = el("div", undefined, "academy-grid");
+    const grid = el("div", undefined, "academy-grid has-stories");
     for (const p of S.plans) {
       const b = button("", () => one(p), "plan-card");
       b.dataset.plan = p.id;

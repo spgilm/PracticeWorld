@@ -197,6 +197,8 @@ function pageChoices(label, pages, initial, select) {
   const bar = el("div", undefined, "page-choices");
   bar.setAttribute("role", "group");
   bar.setAttribute("aria-label", label);
+  // styles/10-tabs-and-rows.css picks how many go in a row from this.
+  bar.dataset.count = pages.length;
   function show(key) {
     for (const item of bar.children) item.setAttribute("aria-pressed", String(item.dataset.page === key));
     select(key);

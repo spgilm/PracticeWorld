@@ -2,7 +2,7 @@ const {test,expect}=require("@playwright/test");
 test.use({storageState:{cookies:[],origins:[]},viewport:{width:390,height:844}});
 const url="http://127.0.0.1:8000/";
 
-const {spills,crooked,everyTab,overflow}=require("./access-kit.js");
+const {spills,splitWords,crooked,everyTab,overflow}=require("./access-kit.js");
 
 // The second pass is wider than the WCAG 1.4.12 text spacing: letters, words, lines and the reading font at once.
 for(const [name,options] of [["",[]],[" with extra wide text spacing",["letters-wider","lines-wider","easy-font"]]]) test("no button's content spills out of its box on a phone, on any Play corner screen"+name,async({page})=>{
@@ -53,23 +53,11 @@ test("Home and the footer have no spilling buttons on a phone",async({page})=>{
 });
 
 // A word split across lines ("bathr" / "oom") is hard to read and usually means a column collapsed.
-const splitWords=()=>{
-  const root=[...document.querySelectorAll("dialog[open]")].pop()||document.querySelector("main"), out=new Set();
-  const walk=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
-  for(let n=walk.nextNode();n;n=walk.nextNode()){
-    const parent=n.parentElement;
-    // Headings meant only for screen readers are one pixel wide.
-    if(!parent.getClientRects().length||parent.getBoundingClientRect().width<8||parent.closest("svg,a,script,style,textarea,select")) continue;
-    for(const m of n.data.matchAll(/[A-Za-z’']{3,18}/g)){
-      const range=document.createRange(); range.setStart(n,m.index); range.setEnd(n,m.index+m[0].length);
-      if(new Set([...range.getClientRects()].filter(r=>r.width>1).map(r=>Math.round(r.top))).size>1) out.add(m[0]);
-    }
-  }
-  return [...out].slice(0,8);
-};
-test("no word is split across two lines on a phone, on any screen",async({page})=>{
+for(const [name,size] of [["a phone",{width:390,height:844}],["a laptop",{width:1280,height:800}]])
+test("no word is split across two lines on "+name+", on any screen",async({page})=>{
   const routes=require("./routes.js");
   test.setTimeout(600000);
+  await page.setViewportSize(size);
   await page.goto(url);
   const problems=[];
   for(const name of await routes.list(page)){

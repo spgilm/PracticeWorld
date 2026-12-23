@@ -357,13 +357,21 @@ function openJobApplication() {
   const body = el("div");
   dialog.append(el("p", "Practice only: nothing is sent. Greenway Market (pretend) · Stocker.", "vs-note"), body);
   function draw() {
-    const wrap = el("div");
+    const wrap = el("div"),
+      note = el("p", "", "vs-note");
+    note.setAttribute("role", "status");
     wrap.append(
       button("Fill from my resume", () => {
-        Object.assign(form, J.fromResume(resumeKit.load()));
+        const known = J.fromResume(resumeKit.load());
+        if (!Object.values(known).some(Boolean)) {
+          note.textContent = "Your resume is empty. Make it first, or type here.";
+          return;
+        }
+        Object.assign(form, known);
         save();
         draw();
-      })
+      }),
+      note
     );
     for (const f of J.fields) {
       const input = f.id === "history" || f.id === "references" ? el("textarea") : el("input");

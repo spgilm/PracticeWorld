@@ -12,6 +12,14 @@
 .academy-courses>h3{margin-top:14px}
 .academy-group h4{margin:18px 0 8px;font-size:1.05rem}
 .academy-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,9.5rem),1fr));gap:12px}
+/* A card with a sentence under its title needs more width, or it becomes a tall, thin tower. */
+.academy-grid.has-stories{grid-template-columns:repeat(auto-fill,minmax(min(100%,14rem),1fr))}
+@media(max-width:600px){
+ body:not(.large,.letters-wider) .has-stories>button{display:grid;grid-template-columns:7rem minmax(0,1fr);grid-template-rows:1fr auto auto 1fr;column-gap:12px;align-items:center;padding:0 10px 0 0;text-align:left}
+ body:not(.large,.letters-wider) .has-stories>button>:first-child{grid-row:1/-1;align-self:stretch;width:100%;height:100%;min-height:5.5rem;margin:0;aspect-ratio:auto;object-fit:cover}
+ body:not(.large,.letters-wider) .has-stories>button>strong{grid-row:2}
+ body:not(.large,.letters-wider) .has-stories>button>span:last-child{grid-row:3}
+}
 .staff-academy .academy-tile{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:0;max-width:100%;margin:0;padding:0 3px 10px;overflow:hidden;text-align:center;border-radius:15px;background:#fff;font-size:.96em;line-height:1.3}
 .academy-tile .picture-figure{display:block;width:calc(100% + 6px);flex:none;aspect-ratio:5/3;margin:0 -3px 8px;overflow:hidden;background:#e6eef6}
 .academy-tile .picture-figure svg{display:block;width:100%;height:100%}
@@ -60,13 +68,6 @@ main:has(.world-home) nav[aria-label="Practice modes"] :is(#home,#pause){display
 /* One Talk board: the message on top, then pages of words. */
 .talk-actions{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px}
 .talk-actions button{flex:1 1 7.6rem}
-.shared-aac .page-choices{display:flex;flex-wrap:wrap}
-.shared-aac .page-choices button{flex:1 1 7.4rem}
-.shared-aac .page-choices button{padding-inline:4px}
-@media(min-width:601px){
- body:not(.large,.letters-wider,.big-buttons) .shared-aac .page-choices:has(>:nth-child(7):last-child){justify-content:center}
- body:not(.large,.letters-wider,.big-buttons) .shared-aac .page-choices:has(>:nth-child(7):last-child) button{flex:0 1 calc(25% - 6px)}
-}
 /* Phrases: every tile the same size, words in the middle, and an even number to a row. */
 .talk-board .talk-cell{text-align:center}
 .talk-cell>span{max-width:100%}
@@ -90,8 +91,6 @@ main:has(.world-home) nav[aria-label="Practice modes"] :is(#home,#pause){display
  body:not(.large,.letters-wider,.big-buttons) .talk-message.is-empty{font-size:1.02rem;font-weight:650}
  body:not(.large,.letters-wider,.big-buttons) .talk-actions{gap:6px;margin:8px 0 10px}
  body:not(.large,.letters-wider,.big-buttons) .talk-board .talk-actions button{flex:1 1 calc(33.333% - 4px);min-width:0;padding:6px;font-size:.98rem;line-height:1.2}
- body:not(.large,.letters-wider,.big-buttons) .talk-board .page-choices{justify-content:center;gap:6px;padding:6px;margin-bottom:8px}
- body:not(.large,.letters-wider,.big-buttons) .talk-board .page-choices button{flex:0 1 calc(33.333% - 4px);padding:4px 3px;font-size:.95rem;line-height:1.2}
 }
 /* Wider letters need more room for complete individual words as well as phrases. */
 body.letters-wider .talk-page:not(.large-tiles) .talk-grid:not(.is-phrases){grid-template-columns:repeat(auto-fill,minmax(min(100%,8.5rem),1fr));grid-auto-rows:1fr}
@@ -269,6 +268,8 @@ body.no-play-motion .scene-person .avatar-mouth-open{animation:none}
 .phone-total{font-size:1.2rem;font-weight:800;text-align:center}
 .shop-facts{display:grid;grid-template-columns:minmax(6rem,auto) minmax(0,1fr);gap:6px 12px;margin:10px 0}
 .shop-facts dt{font-weight:800}.shop-facts dd{margin:0}
+/* Whole sentences don't fit beside a label on a phone, so they go under it. */
+@media(max-width:480px){.kits .shop-facts{grid-template-columns:minmax(0,1fr);gap:0}.kits .shop-facts dd{margin-bottom:8px}}
 .shop-compare{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr));gap:10px}
 .shop-compare section{padding:10px;border:2px solid #c3d2e4;border-radius:14px}
 .shop-compare .shop-facts{grid-template-columns:1fr;gap:0}.shop-compare dd{margin-bottom:8px}
@@ -381,8 +382,8 @@ dialog.quiet-space.is-dim::backdrop{background:#04090b}
 .pw-workspace .move-list button{margin:0}
 .move-music{display:flex;align-items:center;gap:10px;min-height:48px;font-weight:700}
 .memory-shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,10rem),1fr));gap:12px;margin:12px 0}
-.pw-workspace .memory-card{display:flex;flex-direction:column;align-items:center;gap:8px;margin:0;padding:12px;text-align:center}
-:is(.memory-card,.memory-photo) img{display:block;width:100%;max-height:18rem;object-fit:contain;border-radius:12px}
+.pw-workspace .memory-page-card{display:flex;flex-direction:column;align-items:center;gap:8px;margin:0;padding:12px;text-align:center}
+:is(.memory-page-card,.memory-photo) img{display:block;width:100%;max-height:18rem;object-fit:contain;border-radius:12px}
 html.theme-contrast .phone-app-icon{border:3px solid var(--hc-ink)}
 html.theme-contrast .phone-app-icon svg{color:var(--hc-ink)}
 
@@ -529,7 +530,7 @@ body.large .chapter-words{grid-column:1/3}
 .paper-boxes :is(dt,dd){margin:0}.paper-boxes dt{font-weight:800}
 .paper-answer{margin:6px 0!important;padding:8px 10px;border-bottom:3px solid #142b50;background:#f4f7fb;font-style:italic}
 .hours-chart{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;align-items:end;margin:12px 0;padding:10px;border:2px solid #bfd3d1;border-radius:14px;background:#fff}
-.hours-chart>div{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:.9rem}
+.hours-chart>div{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:min(.9rem,3.9vw);overflow-wrap:normal}
 .hours-bar{display:block;width:70%;border-radius:6px 6px 0 0;background:#0d6a61}
 .job-list{display:grid;gap:10px;margin:10px 0}
 .pw-workspace .job-card{display:flex;flex-direction:column;align-items:flex-start;gap:4px;width:100%;margin:0;padding:12px 14px;text-align:left}
@@ -588,7 +589,6 @@ body.large .chapter-words{grid-column:1/3}
 .pw-workspace .word-choices button{margin:0;padding-inline:.35em;font-size:1.35rem;text-align:center}
 .pw-workspace .odd-choices button{display:flex;flex-direction:column;align-items:center;margin:0;padding:10px}
 .odd-picture{font-size:3.4rem;line-height:1.2}
-@media(max-width:480px){body dialog.word-games .page-choices:not(#a#b){grid-template-columns:repeat(2,minmax(0,1fr))}.word-games .page-choices>:last-child{grid-column:1/-1}}
 .cross-grid{margin:12px auto;border-collapse:collapse}
 .cross-grid td{position:relative;width:min(10.4vw,46px);height:min(10.4vw,46px);padding:0;border:2px solid #142b50;background:#fff}
 .cross-grid td.is-empty{border:0;background:none}
@@ -620,7 +620,7 @@ body.large .chapter-words{grid-column:1/3}
 .together-score{font-weight:800;text-align:center}
 .checkers-board{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));max-width:34rem;margin:10px auto;border:3px solid #142b50}
 /* On a phone the board uses the space beside the page, so each square stays big enough to touch. */
-@media(min-width:360px) and (max-width:480px){body:not(.large) .checkers-board{margin-inline:-15px;border-width:2px}}
+@media(min-width:360px) and (max-width:480px){body:not(.large) .checkers-board{margin-inline:-13px;border-width:2px}}
 @media(min-width:360px) and (max-width:379px){body:not(.large) .checkers-board{margin-inline:-11px}}
 .checkers-board>span{background:#f4e7cf}
 .pw-workspace .checkers-board button{position:relative;aspect-ratio:1;min-width:0;min-height:0;margin:0;padding:0;border:0;border-radius:0;background:#7d5a43;box-shadow:none;opacity:1}
@@ -714,8 +714,8 @@ audio.interview-video{background:none;border:0}
 .help-bar{display:block;height:12px;width:100%;min-width:3rem;border-radius:6px;background:linear-gradient(90deg,#0d6a61 var(--amount),#dbe5ea var(--amount));forced-color-adjust:none}
 .plan-months{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:14px;margin:12px 0}
 .plan-month{padding:12px 14px;border:2px solid #b7c9da;border-radius:14px;background:#fff}
-.plan-month ul{padding-left:1.1rem}.plan-month li{margin:4px 0}
-.staff-academy .plan-remove{display:inline-grid;place-items:center;width:44px;height:44px;min-height:44px;margin:0;padding:0;font-size:1.3rem;vertical-align:middle}
+.plan-month ul{list-style:none;padding:0}.plan-month li{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:4px 0}
+.staff-academy .plan-remove{display:inline-grid;place-items:center;width:44px;height:44px;min-height:44px;margin:0;padding:0;font-size:1.3rem;flex:none}
 .huddle-parts li{margin:8px 0}
 .high-contrast-play :is(.talk-said,.observe-words,.plan-month,.path-item.is-done){background:#fff;color:#000;border-color:#000}
 .high-contrast-play :is(.path-card span,.path-mark,.help-level span,.observe-facts .is-in){color:inherit}
@@ -762,7 +762,7 @@ audio.interview-video{background:none;border:0}
 .switch-text{min-height:3.2em;max-height:9em;overflow:auto;margin:0 0 10px;padding:12px 14px;border:3px solid #142b50;border-radius:12px;background:#fff;color:#142b50;font-size:1.5rem;font-weight:700;white-space:pre-wrap;overflow-wrap:anywhere}
 .switch-guesses{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 10px}
 .switch-keys{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:0 0 10px}
-.pw-workspace :is(.switch-guess,.switch-key){min-width:0;min-height:52px;margin:0;padding:4px;font-size:1.25rem;font-weight:800;text-transform:none;overflow-wrap:anywhere}
+.pw-workspace :is(.switch-guess,.switch-key){min-width:0;min-height:52px;margin:0;padding:4px;font-size:1.25rem;font-weight:800;text-align:center;text-transform:none;overflow-wrap:anywhere}
 .pw-workspace .switch-key[data-key="space"]{grid-column:span 2;font-size:1.05rem}
 .pw-workspace .switch-guess{background:#e4f3ea;border-color:#17633f;font-size:1.05rem}
 .switch-guess.is-empty{opacity:.45}
@@ -836,8 +836,6 @@ audio.interview-video{background:none;border:0}
 /* The story library: what to practice on the left, the stories on the right. A phone stacks them. */
 @media(min-width:1000px){
  body:not(.large,.letters-wider,.text-first) .story-spread.is-library{grid-template-columns:minmax(0,21rem) minmax(0,1fr)}
- body:not(.large,.letters-wider,.text-first) .is-library .page-choices:not(#a){grid-template-columns:repeat(2,minmax(0,1fr))}
- body:not(.large,.letters-wider,.text-first) .is-library .page-choices:not(#a):has(>:nth-child(2):last-child){margin-top:0}
  body:not(.large,.letters-wider,.text-first) .is-library .story-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px;align-content:start}
  body:not(.large,.letters-wider,.text-first) .is-library .story-list>*{margin:0}
  body:not(.large,.letters-wider,.text-first) .is-library .story-list>:not(.lesson-entry){grid-column:1/-1}
@@ -881,7 +879,8 @@ audio.interview-video{background:none;border:0}
 .kits .kit-stop{margin-top:14px}
 /* Long words such as "something" and "Headphones" need a whole row on a phone. */
 .kits .sort-items{grid-template-columns:repeat(auto-fill,minmax(min(100%,13rem),1fr))}
-@media(max-width:620px){.kits .sort-bins{display:grid;grid-template-columns:minmax(0,1fr)}}
+/* One place to a row on a phone: there the picture fits beside the words. */
+@media(max-width:620px){.kits .sort-bins{display:grid;grid-template-columns:minmax(0,1fr)}.kits .sort-bin-button:has(>.sort-pic){flex-direction:row;gap:.4rem}}
 .kit-ask{font-size:1.15rem;font-weight:700}
 .kit-said:not(:empty),.kit-done{padding:12px 16px;border-radius:14px;background:#e6f6f2;color:#123f3a;font-weight:600}
 .kit-chose{color:var(--muted)}
@@ -931,6 +930,7 @@ audio.interview-video{background:none;border:0}
 .high-contrast-play :is(.kit-card,.kit-option,.kit-paper,.kit-said:not(:empty),.kit-done){background:#fff;color:#000;border:2px solid #000}
 @media(min-width:700px){
  body:not(.large,.letters-wider,.wide-controls,.big-buttons,.text-first) .kits .kit-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+ body:not(.large,.letters-wider,.text-first) .kits .story-spread.is-menu{grid-template-columns:minmax(0,19rem) minmax(0,1fr)}
 }
 
 /* Making things and playing together: the picture maker, café for two, clues on the street, the garden's day (roadmap items 411–425). */
@@ -968,9 +968,6 @@ ol.desk-sheet{padding:12px 16px 12px 2.4em;border:2px solid #c9b48a;border-radiu
 .story-before{padding-left:1.4em}
 .story-before li{margin:10px 0}
 .story-before p{margin:2px 0}
-/* Three long labels don't fit side by side on a phone. */
-body dialog.pw-workspace .page-choices.has-long-words:not(#a#b#c){grid-template-columns:repeat(auto-fit,minmax(min(100%,9.5rem),1fr))}
-body.large dialog.pw-workspace .page-choices.has-long-words:not(#a#b#c){grid-template-columns:1fr}
 /* What goes in a backup file, and what loading one would change (roadmap items 462 and 463). */
 .backup-choose summary{min-height:48px;padding:12px 0;font-weight:800;cursor:pointer;box-sizing:border-box}
 .backup-choose label{display:flex;align-items:center;gap:12px;min-height:48px}
@@ -990,6 +987,3 @@ dialog.pw-workspace.has-foot>*{flex:none;min-width:0}
 .story-map-box>summary{min-height:48px;padding:12px 0;font-weight:800;cursor:pointer;box-sizing:border-box}
 /* Buttons without a margin of their own fill the row, so their right edges line up with the picture and the text. */
 .pw-workspace :is(.kit-choices,.kit-list,.kit-day,.kit-paper,.sort-items,.sort-bins,.lesson-choices,.academy-tools) button{max-width:100%}
-@media(max-width:600px){
- body dialog.pw-workspace .page-choices.has-long-words>:last-child:nth-child(odd){grid-column:1/-1}
-}

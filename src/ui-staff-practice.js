@@ -410,7 +410,7 @@ function renderTeachingPlan(page, back) {
     );
   }
   function who() {
-    const grid = el("div", undefined, "academy-grid");
+    const grid = el("div", undefined, "academy-grid has-stories");
     for (const l of T.learners) {
       const b = button(
         "",

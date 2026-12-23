@@ -99,6 +99,7 @@ function openKits(from = "home") {
     scene.append(sceneWithPeople(area.setting, "role-scene", area.cast, practiceSky.at()), el("p", area.about));
     if (area.group) scene.append(actions(button("Stories about this", () => openSkillsPractice(area.group))));
     words.append(grid);
+    scene.parentElement.classList.add("is-menu");
     ((back && grid.querySelector('[data-kit="' + back + '"]')) || dialog.querySelector("h2")).focus();
   }
 

@@ -52,9 +52,6 @@ body.large nav[aria-label="Practice modes"] button{overflow-wrap:normal;word-bre
    :not(#a#b) matches everything; it only puts these rules ahead of the page and dialog ones above. */
 @media(max-width:379px){
  main nav[aria-label="Practice modes"] :is(#shared-aac-toggle,[aria-controls="play-preferences"]){grid-column:1/-1}
- body dialog.pw-workspace .page-choices:not(#a#b){grid-template-columns:repeat(2,minmax(0,1fr))}
- /* Two choices stack when a long word such as "Documentation" would not fit beside the other one. */
- body dialog.pw-workspace .page-choices:not(#a#b):has(>:nth-child(2):last-child){grid-template-columns:repeat(auto-fit,minmax(min(100%,8.8rem),1fr))}
  body #screen .avatar-studio .avatar-editor-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
  .phone-buttons{flex-wrap:wrap}
  .phone-buttons button{flex:1 1 7rem;padding-inline:.6rem;text-align:center;justify-content:center}
@@ -62,9 +59,7 @@ body.large nav[aria-label="Practice modes"] button{overflow-wrap:normal;word-bre
  .phone-screen{padding:.6rem}
 }
 @media(max-width:600px){
- body:is(.large,.letters-wider,.big-buttons) dialog.pw-workspace .page-choices:not(#a#b){grid-template-columns:repeat(auto-fit,minmax(min(100%,8rem),1fr))}
- body:is(.large,.letters-wider,.big-buttons) #screen :is(.vs-views,.avatar-editor-tabs):not(#a#b){grid-template-columns:repeat(auto-fit,minmax(min(100%,8rem),1fr))}
- body:is(.letters-wider,.big-buttons) .world-home .page-choices:not(#a#b){grid-template-columns:repeat(auto-fit,minmax(min(100%,8.6rem),1fr))}
+ body:is(.large,.letters-wider,.big-buttons) #screen .avatar-editor-tabs:not(#a#b){grid-template-columns:repeat(auto-fit,minmax(min(100%,8rem),1fr))}
  body:is(.large,.letters-wider,.big-buttons) #screen .vs-now-main{flex-wrap:wrap}
  body:is(.large,.letters-wider,.big-buttons) .vs-now-text{flex:1 1 9rem}
  body:is(.large,.letters-wider,.big-buttons) .vs-now-text strong,body:is(.large,.letters-wider,.big-buttons) .vs-card h3{overflow-wrap:break-word}
@@ -74,23 +69,17 @@ body.large nav[aria-label="Practice modes"] button{overflow-wrap:normal;word-bre
  body:is(.large,.letters-wider,.big-buttons) #screen .try-today-tools button{flex:1 1 11rem}
  body:is(.large,.letters-wider,.big-buttons) .week-days{grid-template-columns:repeat(auto-fit,minmax(4.6rem,1fr))}
  body:is(.large,.letters-wider,.big-buttons) .phone-buttons{flex-direction:column}
+ body:is(.large,.letters-wider,.big-buttons) .phone-buttons button{flex:none}
  body:is(.large,.letters-wider,.big-buttons) #screen .avatar-partner-launch{flex-direction:column;justify-content:center;text-align:center;width:100%}
- body:is(.large,.letters-wider,.big-buttons) .lessons .lesson-entry:has(>svg){flex-direction:column;align-items:flex-start}
- body:is(.large,.letters-wider,.big-buttons) dialog .audio-tools-header h2{font-size:1.1em;letter-spacing:-.01em}
+ body:is(.large,.letters-wider,.big-buttons) dialog .audio-tools-header h2{font-size:1.25em;letter-spacing:-.01em;overflow-wrap:break-word}
  .album-photo{max-width:calc(100% - 10px);margin-inline:auto}
 }
 @media(max-width:600px){body:is(.large,.letters-wider,.big-buttons) footer .footer-links{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:379px){
- /* Two to a row, and the odd one out fills the last row. */
- body:not(.large,.letters-wider,.big-buttons) dialog.pw-workspace .page-choices>:last-child:nth-child(odd){grid-column:1/-1}
- body:not(.large,.letters-wider,.big-buttons) dialog.pw-workspace .page-choices:not(#a#b) button{padding-inline:.15rem;font-size:.92rem;letter-spacing:-.01em}
  body:not(.large,.letters-wider,.big-buttons) .sort-items .sort-item{padding-inline:.4rem;font-size:.92rem}
  body:not(.large,.letters-wider,.big-buttons) .advocacy-card{padding-inline:.4rem}
  body:not(.large,.letters-wider,.big-buttons) .advocacy-card>:not(.advocacy-pic){font-size:.86rem}
  .world-panel :is(.actions,.scene-action-row)>button{min-width:min-content;overflow-wrap:break-word}
- body #screen .vs-views:not(#a#b){grid-template-columns:repeat(2,minmax(0,1fr))}
- body dialog.pw-workspace .page-choices.skills-groups:not(#a#b) button{padding-inline:.2rem;font-size:.92rem;letter-spacing:-.01em}
- body.large dialog .audio-tools-header h2{font-size:.94em;letter-spacing:-.02em}
  body.large .lessons .lesson-entry{padding-inline:.6em}
  body.large dialog{padding-inline:10px}
 }

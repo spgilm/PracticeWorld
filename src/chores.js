@@ -11,10 +11,10 @@ const choreChart = (() => {
     ["sun", "Sunday"]
   ]);
   const chores = Object.freeze(["dishes", "clean-table", "bathroom-clean", "vacuum", "trash", "make-bed", "laundry", "water-plants"]);
-  /** {day:[choreIds]} with known days and chores only, no repeats, at most 6 a day. */
+  /** {day:[choreIds]} with known days and chores only, and no repeats. */
   function clean(raw) {
     const out = {};
-    for (const [d] of days) out[d] = [...new Set(Array.isArray(raw?.[d]) ? raw[d].filter(c => chores.includes(c)) : [])].slice(0, 6);
+    for (const [d] of days) out[d] = [...new Set(Array.isArray(raw?.[d]) ? raw[d].filter(c => chores.includes(c)) : [])];
     return out;
   }
   const toggle = (chart, day, chore) => {

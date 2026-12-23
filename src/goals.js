@@ -72,7 +72,9 @@ const goalLibrary = (() => {
         }
     return n;
   }
-  const clean = ids => [...new Set((Array.isArray(ids) ? ids : []).filter(id => goals.some(x => x.id === id)))].slice(0, 10);
+  /** Few enough to look at in one go. */
+  const MAX = 10;
+  const clean = ids => [...new Set((Array.isArray(ids) ? ids : []).filter(id => goals.some(x => x.id === id)))].slice(0, MAX);
   const KEY = "practiceworld.goals.v2";
   const load = () => {
     try {
@@ -86,7 +88,7 @@ const goalLibrary = (() => {
       localStorage.setItem(KEY, JSON.stringify(clean(ids)));
     } catch {}
   };
-  return { goals, practiceCount, clean, KEY, load, save, find: id => goals.find(x => x.id === id) || null };
+  return { MAX, goals, practiceCount, clean, KEY, load, save, find: id => goals.find(x => x.id === id) || null };
 })();
 if (typeof module === "object" && module.exports) module.exports = goalLibrary;
 else globalThis.goalLibrary = goalLibrary;

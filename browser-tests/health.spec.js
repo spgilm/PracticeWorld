@@ -96,5 +96,5 @@ test("a memory page keeps words, and deleting it asks first",async({page})=>{
   await press(d,"Biscuit"); await expect(d.getByLabel("What I want to remember")).toHaveValue("We used to sit by the window.");
   await press(d,"Delete this page"); await press(d,"No, keep it");
   await press(d,"Delete this page"); await press(d,"Yes, delete it");
-  await expect(d.locator(".memory-card")).toHaveCount(0);
+  await expect(d.locator(".memory-page-card")).toHaveCount(0);
 });

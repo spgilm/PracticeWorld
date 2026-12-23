@@ -130,7 +130,7 @@ function refreshSharedAAC(startPage, near = null) {
   };
   const actions = el("div", undefined, "talk-actions");
   actions.append(
-    button("Say it", () => say(kit.sentence(sharedDraft)), "talk-say"),
+    button("Say it", () => (sharedDraft.length ? say(kit.sentence(sharedDraft)) : announce("Pick a word first.")), "talk-say"),
     button("Delete last word", () => change(sharedDraft.slice(0, -1))),
     button("Clear", () => change([])),
     undo

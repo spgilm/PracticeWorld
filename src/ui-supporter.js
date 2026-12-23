@@ -87,7 +87,7 @@ function openGoals() {
       log = activityLog.load();
     const mine = el("section", undefined, "goals-mine");
     mine.append(el("h3", "Working on"));
-    if (!chosen.length) mine.append(el("p", "Pick up to 10 goals from the pictures below.", "vs-note"));
+    if (!chosen.length) mine.append(el("p", "Pick up to " + goalLibrary.MAX + " goals from the pictures below.", "vs-note"));
     for (const id of chosen) {
       const goal = goalLibrary.find(id),
         n = goalLibrary.practiceCount(goal, log);
@@ -106,6 +106,8 @@ function openGoals() {
     }
     const pick = el("section", undefined, "goals-pick");
     pick.append(el("h3", "Pick goals"));
+    const full = chosen.length >= goalLibrary.MAX;
+    if (full) pick.append(el("p", "You have " + goalLibrary.MAX + " goals. Take one off to pick another.", "vs-note"));
     const grid = el("div", undefined, "goal-grid");
     for (const goal of goalLibrary.goals) {
       const on = chosen.includes(goal.id);
@@ -121,7 +123,7 @@ function openGoals() {
       b.dataset.goal = goal.id;
       b.setAttribute("aria-pressed", String(on));
       b.append(el("span", goal.pic, "goal-pic"), el("span", goal.title));
-      b.disabled = !on && chosen.length >= 10;
+      b.disabled = !on && full;
       grid.append(b);
     }
     pick.append(grid);

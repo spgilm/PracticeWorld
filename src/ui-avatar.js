@@ -62,7 +62,8 @@ function openAvatarEditor() {
   avatarUndo = [];
   avatarRedo = [];
   avatarPortrait = true;
-  avatarOrigin = mode;
+  // Opened again from search while it is already open: keep the screen that comes after it.
+  if (mode !== "avatar") avatarOrigin = mode;
   avatarDraft = { ...avatarProfile };
   avatarCategory = "skin";
   avatarPaused = false;

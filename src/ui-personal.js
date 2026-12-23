@@ -265,9 +265,9 @@ function renderPersonal() {
       el(
         "p",
         "Harvest collection: " +
-          Object.entries(personal.harvests)
+          (Object.entries(personal.harvests)
             .map(([id, n]) => id + ": " + n)
-            .join(", ")
+            .join(", ") || "nothing yet")
       )
     );
   if (personalWorld.memoryPlaces.includes(personalRoom))
@@ -328,7 +328,9 @@ function renderPersonal() {
         render();
         focusTitle();
       }),
-      button("Speak my message", () => practiceAudio.readText(personalDraft.join(" ")))
+      button("Speak my message", () =>
+        personalDraft.length ? practiceAudio.readText(personalDraft.join(" ")) : announce("Your message is empty. Pick a word first.")
+      )
     );
     p.append(comm);
   }

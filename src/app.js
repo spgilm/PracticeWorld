@@ -335,8 +335,7 @@ function home() {
     const b = button(
       label,
       () => {
-        exploration = X.start(role, Math.floor(Math.random() * 4294967296));
-        roomGame = newAvatarRoom(role);
+        startWalk(role);
         mode = "explore";
         render();
         focusTitle();
@@ -555,14 +554,22 @@ function home() {
   announce("");
 }
 /**
+ * Start a walk through the fictional town or the staff residence, with nothing carried and nobody met yet.
+ * @param {string} role "learner" for the town, "staff" for the residence.
+ * @returns {void} Sets the shared walk and room state; it does not draw anything.
+ */
+function startWalk(role) {
+  exploration = X.start(role, Math.floor(Math.random() * 4294967296));
+  roomGame = newAvatarRoom(role);
+}
+/**
  * Open a practice game by its stable launch id. Used by home tiles and My day "Practice this".
  * @param {string} id One of dayKit.practiceTargets; unknown ids are ignored.
  * @returns {void} Starts a fresh fictional town session for the game; never marks a schedule item done.
  */
 function launchPractice(id) {
   if (!dayKit.practiceTargets.includes(id)) return;
-  exploration = X.start("learner", Math.floor(Math.random() * 4294967296));
-  roomGame = newAvatarRoom("learner");
+  startWalk("learner");
   guidedReturn = false;
   const [kind, target] = id.split(":");
   if (kind === "daily") {

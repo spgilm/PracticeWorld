@@ -123,6 +123,7 @@ background:#d9e8de;
 border-color:#648778}
 .daily-object{
 min-height:130px;
+text-align:center;
 background:#fff;
 color:#254239}
 .daily-object[aria-pressed=true]{

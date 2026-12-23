@@ -39,7 +39,6 @@ function openMainStreet() {
 function openTownPlace(id) {
   const place = townPlaces.find(id);
   if (!place) return;
-  globalThis.practiceEvents?.emit("place-visited", { id: place.id });
   const dialog = dayWorkspace.open(place.title);
   dialog.classList.add("lessons", "town-place");
   dialog.dataset.place = place.id;
@@ -55,6 +54,8 @@ function openTownPlace(id) {
   soundFx.ambient(place.id, { recipe: placeSounds.recipe(place.id) });
   const page = el("div");
   dialog.append(page);
+  // After the window opens, so a new sticker shows on it and not behind it.
+  globalThis.practiceEvents?.emit("place-visited", { id: place.id });
   function home() {
     const { scene, words } = storySpread(page);
     scene.append(sceneWithPeople(place.setting, "role-scene", place.cast), photoPack.figure(place.setting));

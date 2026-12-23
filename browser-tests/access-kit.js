@@ -129,7 +129,7 @@ const fixedText=()=>{
   return [...new Set(list.filter((n,i)=>big[i]<small[i]*1.08&&big[i]<21).map((n)=>n.nodeName.toLowerCase()+"."+String(n.className).split(" ")[0]+" \""+n.textContent.trim().slice(0,24)+"\" "+size(n)+"px"))].slice(0,8);
 };
 
-/** Buttons whose text, emoji or pictures stick out of their box. Runs in the page. */
+/** Buttons whose text, emoji or pictures stick out of their box. A picture laid behind the words on purpose doesn't count. Runs in the page. */
 const spills=()=>{
   const root=[...document.querySelectorAll("dialog[open]")].pop()||document.querySelector("main");
   const out=[];
@@ -142,7 +142,7 @@ const spills=()=>{
     const walk=document.createTreeWalker(b,NodeFilter.SHOW_TEXT|NodeFilter.SHOW_ELEMENT);
     for(let n=walk.nextNode();n;n=walk.nextNode()){
       if(shortened.some(e=>e.contains(n))) continue;
-      if(n.nodeType===1){ if(/^(img|svg)$/i.test(n.nodeName)) rects.push(n.getBoundingClientRect()); continue; }
+      if(n.nodeType===1){ if(/^(img|svg)$/i.test(n.nodeName)&&getComputedStyle(n).position!=="absolute") rects.push(n.getBoundingClientRect()); continue; }
       const range=document.createRange(); range.selectNodeContents(n); rects.push(range.getBoundingClientRect());
     }
     const shown=rects.filter(r=>r.width);

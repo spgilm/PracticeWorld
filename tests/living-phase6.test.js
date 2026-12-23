@@ -29,6 +29,7 @@ test("chore chart: known days and chores only, no repeats",()=>{
   const c=chores.clean({tue:["dishes","dishes","nope"],xyz:["trash"]});
   assert.deepEqual(c.tue,["dishes"]); assert.equal(c.xyz,undefined); assert.deepEqual(c.mon,[]);
   assert.deepEqual(chores.toggle(chores.toggle(c,"tue","trash"),"tue","dishes").tue,["trash"]);
+  assert.equal(chores.clean({tue:chores.chores}).tue.length,chores.chores.length,"every chore fits on one day");
 });
 
 test("grocery trip: budget math, paying and putting away",()=>{

@@ -7,6 +7,8 @@
 // Definitions only: app.js owns session state and startup.
 
 function renderExplore() {
+  // Search and direct links open a hobby or a room on its own. "Return to town" then begins the walk here.
+  if (!exploration) startWalk("learner");
   const p = panel(exploration.role === "learner" ? "Town · Explore" : "Staff residence · Explore"),
     here = X.current(exploration),
     learner = exploration.role === "learner",

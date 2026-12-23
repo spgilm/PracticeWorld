@@ -32,7 +32,7 @@ function openMemoryPage() {
     const all = load(),
       shelf = el("div", undefined, "memory-shelf");
     for (const m of all) {
-      const b = button("", () => edit(m.id), "memory-card");
+      const b = button("", () => edit(m.id), "memory-page-card");
       b.dataset.memory = m.id;
       b.append(el("strong", m.name || "A page without a name"));
       photoStore.url(slot(m)).then(u => {

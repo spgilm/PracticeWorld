@@ -25,7 +25,6 @@ function openLookPreview() {
       D.setTheme(id);
       say.textContent = id === before ? "This is the look you have now." : name(id) + ". You are only trying it.";
     });
-  bar.classList.add("has-long-words");
   sample.setAttribute("aria-label", "A sample");
   sample.append(
     sceneWithPeople("cafe", "role-scene", ["Player", "Nia"]),

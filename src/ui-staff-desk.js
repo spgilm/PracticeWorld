@@ -263,6 +263,5 @@ function renderSources(page, back) {
       "courses",
       key => body.replaceChildren(parts[key]())
     );
-  tabs.classList.add("has-long-words");
   P.show(page, P.heading(staffT("Sources and reviews")), tabs, body, P.back(back));
 }

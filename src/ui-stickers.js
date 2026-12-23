@@ -93,7 +93,7 @@ const stickerView = (() => {
     );
     card.append(row, tools);
     if (mode === "full") confetti(card);
-    (document.querySelector("dialog[open]") || document.body).append(card);
+    ([...document.querySelectorAll("dialog[open]")].pop() || document.body).append(card);
     // It leaves by itself, but never while someone is pointing at it or using it.
     // A finger leaves a "hover" behind on touch screens, so pointing only counts once and only with a mouse.
     let waited = false;

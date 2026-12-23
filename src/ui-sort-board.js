@@ -21,6 +21,11 @@ function sortBoard(host, from, opts = {}) {
   items.setAttribute("aria-label", opts.itemsLabel || "Things to sort");
   bins.setAttribute("role", "group");
   bins.setAttribute("aria-label", opts.binsLabel || "Where they go");
+  // Long names in narrow tiles turn into towers of short lines, so those boards get wider tiles.
+  items.classList.toggle(
+    "has-long-names",
+    set.items.some(([, label]) => label.length > 16)
+  );
   host.replaceChildren(items, bins, ...(opts.tell ? [] : [say]));
   function draw() {
     items.replaceChildren(

@@ -5,8 +5,7 @@
 "use strict";
 // Focused learner entry: one action at a time, with explicit role and contextual replies.
 function startLearnerPlay() {
-  exploration = X.start("learner", Math.floor(Math.random() * 4294967296));
-  roomGame = newAvatarRoom("learner");
+  startWalk("learner");
   guidedReturn = false;
   learnerPaused = false;
   learnerChat = null;
