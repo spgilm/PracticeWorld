@@ -153,6 +153,46 @@ const spills=()=>{
   return out;
 };
 
+/**
+ * Buttons that hold their words badly without spilling: words that touch the edge, a tower of short lines, a picture under
+ * the words, words cut off by the box, or a neighbor on top. Runs in the page. For the look-over by eye (scripts/all-screens.js).
+ */
+const crowded=()=>{
+  const root=[...document.querySelectorAll("dialog[open]")].pop()||document.querySelector("main"), out=[], boxes=[];
+  for(const b of root.querySelectorAll("button,summary")){
+    const box=b.getBoundingClientRect(), style=getComputedStyle(b);
+    if(!box.width||!box.height||style.visibility==="hidden"||b.closest("svg")) continue;
+    const label=(b.getAttribute("aria-label")||b.textContent).trim().replace(/\s+/g," ").slice(0,60), words=[], pictures=[];
+    const say=problem=>out.push(problem+": "+label+" ["+Math.round(box.width)+"x"+Math.round(box.height)+"]");
+    const walk=document.createTreeWalker(b,NodeFilter.SHOW_TEXT|NodeFilter.SHOW_ELEMENT);
+    for(let n=walk.nextNode();n;n=walk.nextNode()){
+      if(n.nodeType===1){ if(/^(img|svg)$/i.test(n.nodeName)&&n.getBoundingClientRect().width) pictures.push(n); continue; }
+      if(!n.data.trim()||n.parentElement.closest("svg")||n.parentElement.getBoundingClientRect().width<8) continue;
+      const range=document.createRange(); range.selectNodeContents(n);
+      words.push(...[...range.getClientRects()].filter(r=>r.width>1));
+    }
+    boxes.push([box,label,b]);
+    if(!words.length) continue;
+    const lines=new Set(words.map(r=>Math.round(r.top/6))).size, side=Math.min(...words.map(r=>Math.min(r.left-box.left,box.right-r.right))), end=Math.min(...words.map(r=>Math.min(r.top-box.top,box.bottom-r.bottom)));
+    if(lines>=4&&box.width<200) say("tower of "+lines+" lines");
+    if(side<4&&box.width>60) say("words "+Math.round(side)+"px from the side");
+    if(end<1) say("words "+Math.round(end)+"px from the top or bottom");
+    if(b.scrollHeight>b.clientHeight+3&&style.overflowY!=="visible") say("words cut off by "+(b.scrollHeight-b.clientHeight)+"px");
+    for(const p of pictures){
+      const r=p.getBoundingClientRect();
+      // A scene that fills the whole button is a background, so words belong on it.
+      if(r.width*r.height>box.width*box.height*.55||getComputedStyle(p).position==="absolute") continue;
+      if(words.some(w=>Math.min(w.right,r.right)-Math.max(w.left,r.left)>3&&Math.min(w.bottom,r.bottom)-Math.max(w.top,r.top)>5)) say("words over the picture");
+    }
+  }
+  for(let i=0;i<boxes.length;i++) for(let j=i+1;j<boxes.length;j++){
+    const [a,one,x]=boxes[i], [b,two,y]=boxes[j];
+    if(x.contains(y)||y.contains(x)) continue;
+    if(Math.min(a.right,b.right)-Math.max(a.left,b.left)>4&&Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)>4) out.push("on top of each other: "+one+" / "+two);
+  }
+  return [...new Set(out)].slice(0,20);
+};
+
 /** Buttons with a picture over centered words where the words that wrap line up on the left instead. Runs in the page. */
 const crooked=()=>{
   const root=[...document.querySelectorAll("dialog[open]")].pop()||document.querySelector("main"), out=[];
@@ -190,4 +230,4 @@ const everyTab=async(page,seen,work)=>{
   }
 };
 
-module.exports={overflow,sizes,tabThrough,splitWords,fixedText,spills,crooked,everyTab};
+module.exports={overflow,sizes,tabThrough,splitWords,fixedText,spills,crowded,crooked,everyTab};
