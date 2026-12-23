@@ -17,6 +17,7 @@ These run on GitHub, never on a visitor's device. Packages are asked for by exac
 | What | Version | Why |
 | --- | --- | --- |
 | `actions/checkout`, `actions/setup-node`, `actions/upload-artifact`, `actions/download-artifact` | pinned commits | Get the code, Node, and keep results |
+| `actions/cache` | pinned commit (v4.3.0) | Keep the narration voice between recording runs, so it isn't downloaded six times |
 | `@playwright/test` | 1.51.1 | Browser tests in Chromium and WebKit |
 | `@axe-core/playwright` | 4.10.2 | Accessibility rules |
 | `prettier`, `eslint`, `typescript` | 3.10.3, 10.17.0, 5.9.3 | Tidy code and likely mistakes |
