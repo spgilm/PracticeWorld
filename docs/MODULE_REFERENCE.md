@@ -808,3 +808,4 @@ None of these run on the site. They build it, check it, or make lists and media.
 | [story-voices.js](../scripts/story-voices.js) | Lists the story lines that get recorded narration (roadmap item 93) and builds the index the app reads. |
 | [story-voices.py](../scripts/story-voices.py) | Records story narration with Piper and checks every line by transcribing it back (roadmap item 93). Runs in GitHub Actions only. |
 | [styles.js](../scripts/styles.js) | The app's styles are split by subject in styles/. The build joins them into one style.css, in the order of their numbers, so visitors download one file. A folder without styles/ keeps its own style.css (used by the build tests). |
+| [ux-count.js](../scripts/ux-count.js) | Counts how much each screen asks of someone, on a phone and on a laptop: how many choices there are, how many of them show before scrolling, how many screens long the page is and how many words it has. |

@@ -15,6 +15,10 @@ on:
         description: Photograph every screen and press every button instead, to look over by eye
         type: boolean
         default: false
+      count:
+        description: Count the choices on every screen instead
+        type: boolean
+        default: false
 permissions:
   contents: write
   actions: read
@@ -38,11 +42,14 @@ jobs:
         env:
           UPDATE: ${{ inputs.update }}
           ALL: ${{ inputs.all }}
+          COUNT: ${{ inputs.count }}
         run: |
           node scripts/build.js
           python3 -m http.server 8000 --directory dist > /dev/null 2>&1 &
           trap 'kill $!' EXIT
-          if [ "$ALL" = "true" ]; then
+          if [ "$COUNT" = "true" ]; then
+            node scripts/ux-count.js screens-report
+          elif [ "$ALL" = "true" ]; then
             node scripts/all-screens.js screens-report/all
             node scripts/press-everything.js screens-report/all
           elif [ "$UPDATE" = "true" ]; then
