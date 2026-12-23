@@ -14,7 +14,7 @@ test("finish a course from a path and the path says what is next",async({page})=
   await d.locator('[data-course="communication"]').click(); await press(d,"Back to the path"); await expect(d.locator('[data-course="communication"]')).toBeFocused(); await expect(d.locator(".path-count").first()).toHaveText("1 of 9 done"); await expect(d.locator(".path-next")).toContainText("Next: ");
 });
 test("a hard conversation by keyboard, ending with how it felt",async({page})=>{
-  const d=await tool(page,"talks"); await expect(d.locator("[data-item]")).toHaveCount(8); await d.locator('[data-item="doctor"]').focus(); await page.keyboard.press("Enter");
+  const d=await tool(page,"talks"); await expect(d.locator("[data-item]")).toHaveCount(15); await d.locator('[data-item="doctor"]').focus(); await page.keyboard.press("Enter");
   for(const name of [/Turn to Robin/,/Robin can answer that/]){ await d.getByRole("button",{name}).focus(); await page.keyboard.press("Enter"); await expect(d.getByRole("button",{name:"Next",exact:true})).toBeFocused(); await page.keyboard.press("Enter"); }
   await expect(d.getByRole("heading",{name:"This felt good to Robin"})).toBeFocused(); await expect(d.locator(".talk-said")).toContainText("She talked to ME."); await expect(d).toContainText("You brought Robin into the conversation.");
   // The same first answer, on another day: Robin needs more time.

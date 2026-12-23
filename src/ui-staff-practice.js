@@ -56,7 +56,7 @@ const staffPracticeParts = (() => {
   return { heading, status, show, back, cards };
 })();
 
-/** Eight hard conversations. After each one: how it felt to the person it was about. */
+/** Fifteen hard conversations. After each one: how it felt to the person it was about. */
 function renderStaffTalks(page, back, start) {
   const P = staffPracticeParts,
     S = staffTalks,
@@ -66,7 +66,7 @@ function renderStaffTalks(page, back, start) {
     P.show(
       page,
       P.heading(staffT("Staff talks")),
-      el("p", staffT("Eight hard conversations. Every one is about someone who gets support. See if you can bring them into it.")),
+      el("p", staffT("Fifteen hard conversations. The person can always be part of them. See if you can bring them in.")),
       P.cards(S.talks, t => play(t)),
       P.back(back)
     );

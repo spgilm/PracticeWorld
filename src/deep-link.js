@@ -32,10 +32,10 @@ if (typeof module === "object" && module.exports) module.exports = deepLink;
 else globalThis.deepLink = deepLink;
 
 /** Opens the Staff academy, loading its files the first time (src/loader.js). Resolves once it is on screen. */
-function openStaffAcademy(courseId, assignment) {
+function openStaffAcademy(courseId, assignment, part) {
   return practiceLoader
     .busy(practiceLoader.loadGroup("academy"), "Opening the Staff academy…")
-    .then(() => showStaffAcademy(courseId, assignment))
+    .then(() => showStaffAcademy(courseId, assignment, part))
     .catch(error => {
       console.warn(error);
       announce("The Staff academy could not load. Check your internet and try again.");

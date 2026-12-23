@@ -1,8 +1,9 @@
-/** staff-talks.js — Eight hard conversations for staff (roadmap item 185). Each one is about a person who gets support, and that
+/** staff-talks.js — Fifteen hard conversations for staff (roadmap item 185; seven of them are in staff-talks-more.js). Each one is about a person who gets support, and that
  * person can always be brought into it, and the best first answer can go two ways. `felt` is how a choice changes things for them; `said` is what they say at the end.
  * People and situations are made up. Translations: staff-lang-talks.js. */
 const staffTalks = (() => {
   "use strict";
+  const more = globalThis.staffTalksMore || require("./staff-talks-more.js");
   const first = [
     {
       id: "worried-parent",
@@ -550,6 +551,7 @@ const staffTalks = (() => {
    * With `stay` you keep the person in the talk. With `leave` you go on without them, and it ends with `end` (what it means, what they say).
    * `asked` is false when nobody has asked the person yet. */
   const another = {
+    ...more.another,
     "worried-parent": {
       asked: true,
       says: "Sam shakes his head. “Not now,” he says.",
@@ -657,7 +659,7 @@ const staffTalks = (() => {
     }
   };
   const talks = Object.freeze(
-    first.map(talk => {
+    [...first, ...more.first].map(talk => {
       const way = another[talk.id],
         [opening, ...rest] = talk.nodes.start.choices,
         [label, next, feedback] = way.stay;

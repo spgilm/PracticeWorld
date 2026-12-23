@@ -201,6 +201,9 @@ function runPracticeShift(page, back, sim) {
     const { scene, words } = storySpread(page, heading),
       actions = el("div", undefined, "day-actions");
     scene.append(sceneWithPeople(step.setting, "role-scene", step.cast), progress);
+    // What an earlier choice led to (item 447).
+    const before = shiftSim.carried(sim.id, index, answers);
+    if (before) words.append(el("p", staffT("From before: {text}", { text: staffT(before) }), "shift-before"));
     words.append(el("p", staffT(step.text), "lesson-prompt"), choices, feedback, actions);
     actions.append(
       next,
@@ -242,10 +245,39 @@ function runPracticeShift(page, back, sim) {
     );
     heading.focus();
   }
-  function summary(review) {
+  /** What someone would tell the next person after this shift (item 448). It is never saved. */
+  function handoff(back) {
+    stopSpeech();
+    const heading = el("h3", staffT("Handoff from this shift")),
+      rows = shiftSim.handoff(sim.id, answers),
+      list = el("ul", undefined, "desk-sheet"),
+      open = el("ul", undefined, "desk-sheet"),
+      sheet = el("div");
+    heading.tabIndex = -1;
+    for (const r of rows) list.append(el("li", r.time + " · " + staffT(r.title) + ": " + staffT(r.did)));
+    for (const r of rows.filter(r => r.open)) open.append(el("li", staffT(r.title)));
+    sheet.append(
+      el("h4", staffT("What you did")),
+      list,
+      el("h4", staffT("Open for the next person")),
+      open.children.length ? open : el("p", staffT("Nothing is open."))
+    );
+    const actions = el("div", undefined, "day-actions");
+    actions.append(
+      button(staffT("Print"), () =>
+        printSheet(staffT("Handoff from this shift"), [el("p", staffT("Practice only. The people are made up.")), sheet.cloneNode(true)])
+      ),
+      button(staffT("Back to the result"), back)
+    );
+    page.replaceChildren(heading, sheet, actions);
+    heading.focus();
+  }
+  let saved = null;
+  function summary(review, first = true) {
     stopSpeech();
     const result = shiftSim.score(answers, sim.id);
-    const saved = academySaveShift(result, sim.id);
+    // Coming back from the handoff doesn't count as another shift.
+    if (first) saved = academySaveShift(result, sim.id);
     const heading = el("h3", staffT("Shift complete"));
     heading.tabIndex = -1;
     const parts = [
@@ -285,6 +317,7 @@ function runPracticeShift(page, back, sim) {
         },
         "vs-primary"
       ),
+      button(staffT("Read the handoff"), () => handoff(() => summary(review, false))),
       button(staffT("Choose a practice shift"), picker),
       button(staffT("Back to courses"), back)
     );

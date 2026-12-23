@@ -466,47 +466,54 @@ talk-neighbor|staff|The neighbor asks about private information during the follo
 talk-nickname|staff|The coworker uses another unwanted nickname.|Respect the person's preferred name and address the conduct|Ask the person what support they want in addressing it
 talk-money-relative|staff|The relative asks again for the person's payment information.|Protect the person's private information and choices|Ask the person what support they want to discuss the request
 talk-meeting|staff|The team proposes changing the person's plan after the meeting.|Bring the proposed change back to the person|Ask how the person wants to review and decide
-academy-person-centered|staff|A teammate proposes an activity the person did not choose.|Check with the person and wait for their response|Consult the appropriate authorized person or process without guessing
-academy-communication|staff|The person communicates a new preference using another method.|Check with the person and wait for their response|Consult the appropriate authorized person or process without guessing
-academy-behavior|staff|After the person has regained calm, a coworker proposes returning to the original demand.|Check with the person and wait for their response|Consult the appropriate authorized person or process without guessing
-academy-teaching|staff|The learner chooses a different way to practice the next step.|Check with the person and wait for their response|Consult the appropriate authorized person or process without guessing
-academy-job-coach|staff|The worker requests less prompting on the next task.|Check with the person and wait for their response|Consult the appropriate authorized person or process without guessing
-academy-documentation|staff|A teammate reports an event you did not directly observe.|Record only the facts I directly know|Consult the appropriate authorized person or process without guessing
-academy-reporting|staff|After the required fictional report, a coworker asks about sharing details with others.|Record only the facts I directly know|Consult the appropriate authorized person or process without guessing
-academy-incidents|staff|The immediate safety response is finished, but a witness gives new factual information.|Record only the facts I directly know|Consult the appropriate authorized person or process without guessing
-academy-medication|staff|After the authorized medication issue is addressed, a person asks a new question about their written plan.|Check with the person and wait for their response|Consult the appropriate authorized person or process without guessing
-academy-boundaries|staff|A person asks which parts of a conversation can remain private.|Check with the person and wait for their response|Consult the appropriate authorized person or process without guessing
-academy-mobility|staff|The person says the proposed way of offering mobility support is uncomfortable.|Check with the person and wait for their response|Consult the appropriate authorized person or process without guessing
-academy-mealtime|staff|After a fictional dining concern is handled, a new menu item is proposed.|Check with the person and wait for their response|Consult the appropriate authorized person or process without guessing
-academy-trauma|staff|The person declines to explain why a situation was uncomfortable.|Check with the person and wait for their response|Consult the appropriate authorized person or process without guessing
-academy-privacy|staff|A teammate asks for a person's information for a purpose that is unclear.|Check with the person and wait for their response|Consult the appropriate authorized person or process without guessing
-academy-seizure|staff|After the fictional urgent response is complete, the next shift asks what was directly observed.|Record only the facts I directly know|Consult the appropriate authorized person or process without guessing
-academy-emergency-prep|staff|The team revisits the fictional emergency plan and a person requests an accessible format.|Check with the person and wait for their response|Consult the appropriate authorized person or process without guessing
-academy-deescalation|staff|After the person has space and the immediate concern has passed, another activity is offered.|Check with the person and wait for their response|Consult the appropriate authorized person or process without guessing
-academy-relationships|staff|A person says the support they want for a relationship has changed.|Check with the person and wait for their response|Consult the appropriate authorized person or process without guessing
-academy-culture|staff|A person explains that the planned activity does not fit their preferences.|Check with the person and wait for their response|Consult the appropriate authorized person or process without guessing
-academy-aging|staff|The person requests a different daily routine after the team discusses a fictional change.|Check with the person and wait for their response|Consult the appropriate authorized person or process without guessing
-academy-autism|staff|The person describes a change that would make the next activity more comfortable.|Check with the person and wait for their response|Consult the appropriate authorized person or process without guessing
-academy-sensory|staff|A usual calm space is unavailable and the person chooses another option.|Check with the person and wait for their response|Consult the appropriate authorized person or process without guessing
-academy-decisions|staff|A supporter urges the person to choose the most convenient option for the team.|Check with the person and wait for their response|Consult the appropriate authorized person or process without guessing
-academy-alternatives|staff|The person wants to ask questions before agreeing to a new support arrangement.|Check with the person and wait for their response|Consult the appropriate authorized person or process without guessing
-academy-inclusion|staff|The community activity offers only one way to participate and the person prefers another.|Check with the person and wait for their response|Consult the appropriate authorized person or process without guessing
-academy-transport|staff|The fictional ride is rescheduled and the person asks about available accessible options.|Check with the person and wait for their response|Consult the appropriate authorized person or process without guessing
-academy-infection|staff|The original fictional hygiene concern has been addressed, but supplies are now unavailable.|Record only the facts I directly know|Consult the appropriate authorized person or process without guessing
-academy-evv|staff|The fictional verification record has a time that needs to be checked.|Record only the facts I directly know|Consult the appropriate authorized person or process without guessing
-academy-grief|staff|The person chooses not to attend a planned remembrance activity.|Check with the person and wait for their response|Consult the appropriate authorized person or process without guessing
-academy-falls|staff|After the fictional immediate fall response is finished, the person describes a different concern about the room.|Check with the person and wait for their response|Consult the appropriate authorized person or process without guessing
-academy-skin|staff|After the fictional concern has been reported, the person requests privacy during the next conversation.|Check with the person and wait for their response|Consult the appropriate authorized person or process without guessing
-academy-lifting|staff|A person says the usual support arrangement feels different today.|Check with the person and wait for their response|Consult the appropriate authorized person or process without guessing
-academy-hydration|staff|After the fictional concern has been addressed, the person asks about their preferred drink and support plan.|Check with the person and wait for their response|Consult the appropriate authorized person or process without guessing
-academy-mental-health|staff|After the fictional immediate concern is resolved, the person asks for a different kind of support.|Check with the person and wait for their response|Consult the appropriate authorized person or process without guessing
-academy-pain|staff|After the fictional concern is reported, the person uses a different method to describe how they feel.|Check with the person and wait for their response|Consult the appropriate authorized person or process without guessing
-academy-families|staff|A family member proposes a change that the person has not agreed to.|Check with the person and wait for their response|Consult the appropriate authorized person or process without guessing
-academy-assistive-tech|staff|The person wants to try another setting on their chosen device.|Check with the person and wait for their response|Consult the appropriate authorized person or process without guessing
-academy-stepping-back|staff|The person completes the next task using an unexpected method.|Check with the person and wait for their response|Consult the appropriate authorized person or process without guessing
-academy-faith-culture|staff|The proposed celebration is different from what the person wants.|Check with the person and wait for their response|Consult the appropriate authorized person or process without guessing
-academy-social-media|staff|A person changes their mind about sharing a photo with a new audience.|Check with the person and wait for their response|Consult the appropriate authorized person or process without guessing
-academy-working-alone|staff|After a fictional safety concern is addressed, the next worker asks about unresolved items.|Record only the facts I directly know|Consult the appropriate authorized person or process without guessing
+talk-shower|staff|Dana asks you to write “Rosa refused care.”|Write what Rosa said and what she chose|Ask Rosa if I can note the time she likes
+talk-means-yes|staff|Casey wants to learn Lena’s board.|Ask Lena if she wants to show Casey|Ask the speech specialist to teach the whole team
+talk-aunt-calls|staff|Ines calls again on Sunday.|Ask Jordan if he wants to take the call|Check who his plan says can get information
+talk-too-much-help|staff|A new job coach starts with Andre tomorrow.|Ask Andre what the new coach should know|Put “show me one time, then move back” in the plan
+talk-wants-break|staff|Nia asks if Alex is coming next week.|Ask Alex, with a picture for “yes” and one for “no”|Ask Nia about softer drums or a seat by the door
+talk-own-list|staff|Walt’s cousin can’t drive this Sunday.|Tell Walt now, and ask what he wants to do|Ask the team who else could give him a ride
+talk-new-coworker|staff|Two weeks later, Rosa says, “It’s a little better.”|Tell Kofi what Rosa said, and ask how he feels|Ask Rosa what would make it even better
+academy-person-centered|staff|A teammate proposes an activity the person did not choose.|Ask Rosa what she thinks of the idea|Tell my teammate what Rosa already chose
+academy-communication|staff|The person communicates a new preference using another method.|Say back what I think it means, and check|Ask to have the new way added to the communication plan
+academy-behavior|staff|After the person has regained calm, a coworker proposes returning to the original demand.|Say, “Not yet. Let’s see what Drew wants first”|Ask the team if that demand is needed at all
+academy-teaching|staff|The learner chooses a different way to practice the next step.|Let him try it his way and watch what happens|Add his way to the teaching plan as another right way
+academy-job-coach|staff|The worker requests less prompting on the next task.|Step back and agree on a sign for “I need help”|Ask the boss to give directions to the worker, not to me
+academy-documentation|staff|A teammate reports an event you did not directly observe.|Ask my teammate to write the note, since they saw it|Write only that they told me, with their name and the time
+academy-reporting|staff|After the report is made, a coworker asks what it says.|Say, “I can’t talk about it,” and leave it there|Tell my supervisor that people are asking
+academy-incidents|staff|Everyone is safe now. A coworker says she saw how it started.|Ask her to write her own statement today|Tell my supervisor there is a witness
+academy-medication|staff|The dose is sorted out. Now Robin asks, “What is this pill for?”|Read the label together and write down his questions|Help Robin call the pharmacist and ask
+academy-boundaries|staff|A person asks which parts of a conversation can remain private.|Tell Casey what I can keep private and what I have to report|Ask my supervisor before I promise anything
+academy-mobility|staff|Inside, you push Lee’s chair. “Don’t push,” he says. “I’ve got it.”|Let go, and walk next to him|Ask Lee when a push is welcome
+academy-mealtime|staff|Walt sees a new sandwich on the menu. “I want that one.”|Look at his dining plan with him and see how it could fit|Call the nurse to ask, and tell Walt what you hear
+academy-trauma|staff|The person declines to explain why a situation was uncomfortable.|Say, “You don’t have to tell me,” and ask what would help now|Tell the next shift what to avoid, without guessing why
+academy-privacy|staff|A teammate asks for a person's information for a purpose that is unclear.|Ask what they need it for|Send them to my supervisor, and share nothing yet
+academy-seizure|staff|The seizure is over and Jordan is resting. The next shift asks what you saw.|Tell them the start time, how long it lasted and what you saw|Show them the plan and who was called
+academy-emergency-prep|staff|The team goes over the fire plan. Walt says, “I can’t read this.”|Walk the way out together and take photos of it|Ask who can make the plan with pictures for Walt
+academy-deescalation|staff|It’s calm again. A coworker says, “Okay, let’s finish the shopping!”|Ask Alex what he would like, and make “go home” one of the answers|Ask my coworker to give it more time
+academy-relationships|staff|A person says the support they want for a relationship has changed.|Ask her what she wants from me now, and what she doesn’t|Tell her who else she could talk to in private
+academy-culture|staff|A person explains that the planned activity does not fit their preferences.|Ask what a good way to do it would be|Bring it to the team, so that the plan changes, not the person
+academy-aging|staff|Rosa wants to get up later now. The team likes the old schedule.|Ask Rosa what her morning should look like|Ask the nurse if anything at breakfast time can move
+academy-autism|staff|The person describes a change that would make the next activity more comfortable.|Make the change before we start|Ask if it’s okay to write it down for the next staff person
+academy-sensory|staff|A usual calm space is unavailable and the person chooses another option.|Go with him to the place he picked|Ask if the usual room can be free at this time
+academy-decisions|staff|A supporter urges the person to choose the most convenient option for the team.|Put both choices side by side, with what is good about each|Say, “That one is easier for us. It’s not our choice”
+academy-alternatives|staff|The person wants to ask questions before agreeing to a new support arrangement.|Write the questions down in the person’s words|Find someone who doesn’t work here to explain the choices
+academy-inclusion|staff|The community activity offers only one way to participate and the person prefers another.|Ask the leader about another way to join in|Look for a different group together
+academy-transport|staff|The ride home is late. Drew asks, “How else can I get there?”|Look up two other ways with Drew and let him pick|Call the ride company with Drew and ask for a new time
+academy-infection|staff|Everything is clean again. Now the gloves are almost gone.|Count what is left and tell the next shift|Call the person who orders supplies today
+academy-evv|staff|The visit record says you left at 5:00. You left at 4:40.|Ask for a correction with the real time and the reason|Ask the office how a wrong time should be fixed
+academy-grief|staff|The person chooses not to attend a planned remembrance activity.|Ask Morgan: company, or time alone?|Tell the others that not going is okay, too
+academy-falls|staff|Rosa is up again, and the fall is reported. “It’s the lamp,” she says. “I can’t reach it.”|Move the lamp where Rosa wants it, now|Add the lamp to the report and ask for a night light
+academy-skin|staff|The nurse knows about the red spot. “Not in front of everyone,” says Lee.|Go somewhere private before we say another word|Ask Lee who he wants to talk to about it
+academy-lifting|staff|A person says the usual support arrangement feels different today.|Stop, and ask what feels different|Wait for the nurse or therapist before we lift again
+academy-hydration|staff|Walt feels better. “I hate plain water,” he says.|Ask what he likes, and check it against his plan|Ask the nurse which drinks are okay for him
+academy-mental-health|staff|It’s a week later. “Don’t check on me every hour,” says Taylor.|Ask Taylor what kind of check-in would be okay|Look at her plan with her and the clinician
+academy-pain|staff|The nurse knows. Now Lena points at a face on the pain card, then at her ear.|Say what I saw, and ask Lena if I got it right|Call the nurse back with this new sign
+academy-families|staff|A family member proposes a change that the person has not agreed to.|Ask the person before anyone changes the plan|Offer a time when they can talk about it together
+academy-assistive-tech|staff|The person wants to try another setting on their chosen device.|Note the old setting, then let him try the new one|Ask the speech or tech specialist to show us
+academy-stepping-back|staff|The person completes the next task using an unexpected method.|Say nothing. It worked|Tell the team that there is more than one right way
+academy-faith-culture|staff|The proposed celebration is different from what the person wants.|Ask what a good day would look like for her|Help her call someone from her community to ask
+academy-social-media|staff|A person changes their mind about sharing a photo with a new audience.|Take the photo down now, and say it’s done|Ask the office to remove it from the flyer, too
+academy-working-alone|staff|The hallway is quiet again. The next worker asks, “Anything I should know?”|Say what is done and what is still open|Write it in the log and tell the on-call supervisor
 `.trim().split("\n");
   const profiles = {
     work: [

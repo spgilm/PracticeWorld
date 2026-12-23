@@ -18,7 +18,7 @@ test("a path link carries an id and a state, and nothing else is accepted",()=>{
   assert.equal(link.encodePath("nope","MA",catalog),""); assert.equal(link.decode("#academy=courses:falls,skin&state=MA",catalog).courses.length,2);
 });
 test("talks: the person can always be brought in, and it always helps them",()=>{
-  assert.equal(S.talks.length,8);
+  assert.equal(S.talks.length,15);
   for(const t of S.talks){
     const runs=[]; (function walk(state,picks){ const n=t.nodes[state.node]; if(n.end){ runs.push({picks,brought:S.brought(t,picks),sum:picks.reduce((a,i,k)=>{ let node=t.start; for(let j=0;j<k;j++) node=t.nodes[node].choices[picks[j]].next; return a+t.nodes[node].choices[i].felt; },0),feeling:S.feeling(t,picks)}); return; } n.choices.forEach((_,i)=>walk(engine.select(t,state,i),[...picks,i])); })(engine.begin(t),[]);
     assert.ok(t.nodes[t.start].choices.some(c=>c.brings),t.id+": from the first step"); assert.ok(t.nodes.out.choices.some(c=>c.brings),t.id+": and after a poor start");

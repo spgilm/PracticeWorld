@@ -8,7 +8,12 @@ The earlier inventory below groups modules by ownership. Domain and UI contracts
 
 - [app.js](../src/app.js) — Owns global session variables, shell DOM helpers, home/reset, mode dispatch, venue return and legacy DSP/Communication Lab rendering. `browseSection(id,title,...nodes)` wraps a home-screen catalog group in a collapsible, remembered-state `<details>` (open by default; folded state keyed per-group in `localStorage` under `practiceworld.catalogOpen.<id>`); the home-screen "Fold all groups closed"/"Open all groups" controls just set every such `<details>`'s `open` property directly, which fires each section's own listener and persists the result the same way as folding one group by hand.
 - [scene-maker.js](../src/scene-maker.js) — The picture maker: a place, a season, people and things in nine spots, the picture in words, and what is kept (items 421 and 425).
+- [source-register.js](../src/source-register.js) — How complete each staff translation is, who has reviewed it, and a sheet for a reviewer (items 441 and 442).
+- [staff-desk.js](../src/staff-desk.js) — Facts, notes and roles: seven hands-on tasks for staff (items 427–449).
+- [staff-lang-support.js](../src/staff-lang-support.js) — Staff text in three languages for the seven newer talks, the course follow-ups, the tasks and the shift results.
+- [staff-talks-more.js](../src/staff-talks-more.js) — Seven more staff talks: a no during care, a talk board, a family call, too much help, a break, someone’s own agenda and coaching.
 - [ui-scene-maker.js](../src/ui-scene-maker.js) — The picture maker’s screens, and the PNG file made on the device (items 421 and 425).
+- [ui-staff-desk.js](../src/ui-staff-desk.js) — The screens for facts, notes and roles, and for sources and reviews.
 - [ui-utils.js](../src/ui-utils.js) — Pure scan next-control selection, message command enabled state and per-traversal visibility caching; browser-only authored speech button and action-focus recovery helpers.
 - [visual.js](../src/visual.js) — Shared authored illustrations and action decoration; accessible names remain native text.
 - [ui-cartoon.js](../src/ui-cartoon.js) — Cartoon stickers, Morgan portrait, scenic welcome and visual tiles.
@@ -273,7 +278,7 @@ One line from the top of each file. Most of these load only when someone opens t
 - [staff-academy.js](../src/staff-academy.js) — Staff academy: short courses for direct support professionals working with people with IDD.
 - [staff-courses-more.js](../src/staff-courses-more.js) — Twelve more staff courses: six on health and safety, six on everyday support (roadmap items 183 and 184).
 - `staff-lang-*.js` — Staff text in four languages, one row for each line: English, Spanish, Portuguese, Haitian Creole. Pending review by fluent speakers.
-- [staff-talks.js](../src/staff-talks.js) — Eight hard conversations for staff (roadmap item 185).
+- [staff-talks.js](../src/staff-talks.js) — Fifteen hard conversations for staff (roadmap item 185).
 - [stickers.js](../src/stickers.js) — The sticker book.
 - [stories-health.js](../src/stories-health.js) — Stories about new health visits, feeling well, and loss (roadmap items 143, 147, 148 and 149).
 - [stories-jobs.js](../src/stories-jobs.js) — Five more job tracks, and stories about moving up and moving on (roadmap items 163 and 167).

@@ -937,3 +937,12 @@ audio.interview-video{background:none;border:0}
 .garden-day p:empty{display:none}
 .pick-for-me .pick-name{font-size:1.5em;font-weight:800;margin:.4em 0}
 .letter-choices button{font-size:1.6em;font-weight:800}
+
+/* Staff: facts, notes and roles, what an earlier choice led to, and the handoff (roadmap items 426–455). */
+.desk-group{margin:14px 0;padding:12px 16px;border:2px solid #bfd3d1;border-radius:16px}
+.desk-group h4{margin:0 0 6px}
+.desk-group ul,.desk-sheet{margin:6px 0;padding-left:1.4em}
+.desk-group li,.desk-sheet li{margin:6px 0}
+ol.desk-sheet{padding:12px 16px 12px 2.4em;border:2px solid #c9b48a;border-radius:14px;background:#fffaf0;color:#2b2a26}
+.desk-sheet .is-now{font-weight:700}
+.shift-before{padding:10px 14px;border-left:6px solid #d2a63c;border-radius:0 12px 12px 0;background:#fff8e2;color:#2b2a26}

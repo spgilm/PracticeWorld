@@ -170,7 +170,8 @@ const kitsPhone = Object.freeze({
         look: "sheet",
         title: "Sign-in help",
         lines: [
-          ["email", "Send a code to my email", "p•••••@mail.example"],
+          // The hidden space lets a long address break after the @ on a small phone, and not inside a word.
+          ["email", "Send a code to my email", "p•••@\u200bmail.example"],
           ["text", "Send a code to my phone", "555-01••"],
           ["key", "Use my backup code", "The one I printed"],
           ["trick", "“Faster! Give us your card number to prove it’s you”", ""],
@@ -304,7 +305,7 @@ const kitsPhone = Object.freeze({
           ["renew", "It goes on", "until you cancel"],
           ["next", "Next payment", "June 4"],
           ["how", "To cancel", "App, Me, Plan, Cancel"],
-          ["mail", "Or write to", "bye@fitfun.example"]
+          ["mail", "Or write to", "bye@\u200bfitfun.example"]
         ]
       },
       tasks: [

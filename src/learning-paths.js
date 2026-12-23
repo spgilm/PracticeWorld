@@ -39,7 +39,7 @@ const learningPaths = (() => {
           step(
             "Days 31 to 60: support skills",
             ["behavior", "deescalation", "trauma", "sensory", "autism", "teaching", "stepping-back", "falls", "skin", "pain"],
-            ["observe", "plan"]
+            ["observe", "plan", "desk"]
           ),
           step(
             "Days 61 to 90: rights and community",
@@ -65,7 +65,7 @@ const learningPaths = (() => {
         steps: [
           step("Go deeper", ["aging", "grief", "mental-health", "alternatives", "job-coach"]),
           step("Set the tone", [], ["ethics", "talks"]),
-          step("Support your team", [], ["team", "huddle", "link"])
+          step("Support your team", [], ["team", "huddle", "link", "sources"])
         ]
       }
     ].map(p => Object.freeze({ ...p, steps: Object.freeze(p.steps) }))
@@ -80,6 +80,8 @@ const learningPaths = (() => {
     plan: "Build a teaching plan",
     team: "Team dashboard",
     huddle: "Training plan and huddles",
+    desk: "Facts, notes and roles",
+    sources: "Sources and reviews",
     link: "Create a practice link"
   });
   const find = id => paths.find(p => p.id === id) || null;

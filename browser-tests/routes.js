@@ -34,6 +34,7 @@ const DEEP={
   "picture-edit":[["openSceneMaker"],"Surprise me"], "picture-kept":[["openSceneMaker"],"Start with the park","Keep my picture"], "street-clues":[["openStreet","cafe"],"Follow some clues"],
   chapter:[["openChapters","first-job",0]], "my-stories":[["openSkillsPractice","skill-first-day"],"Put on my list","Back to scenarios","My stories"],
   "kit-card":[["openKits","care"],"Knock and wait for my answer","Next","Skip this part","Skip this part","See my card"], "kit-compare":[["openKits","homes"],"Go and look","Look at the next one","See them side by side"],
+  "staff-task":[["openStaffAcademy"],'[data-tool="desk"]','[data-item="handover"]'], "staff-note":[["openStaffAcademy"],'[data-tool="desk"]','[data-item="late-note"]'],
   "staff-talk":[["openStaffAcademy"],'[data-tool="talks"]',"[data-item]"], shift:[["openStaffAcademy"],'[data-tool="shift"]',"[data-shift]"]
 };
 /** Route names: "page:places", "tile:memory", "fn:openMyDay", "place:library", "talk", "talk:phrases", "prefs", "academy", "academy:talks" (a tool), "academy:path-lead", "deep:situation". */
@@ -43,7 +44,7 @@ const list=page=>page.evaluate(([extra,inside,deep])=>[
   // These are classic scripts, so their functions are on window.
   ...extra.filter(name=>typeof window[name]==="function"||name==="openMyDay").map(name=>"fn:"+name),
   ...inside.map(([name,id])=>"in:"+name+":"+id),
-  "town:street","talk",...["quick","feelings","senses","phrases","places","mine"].map(id=>"talk:"+id),"prefs","academy",...["talks","observe","plan","huddle","path-first-week"].map(id=>"academy:"+id),"typing",
+  "town:street","talk",...["quick","feelings","senses","phrases","places","mine"].map(id=>"talk:"+id),"prefs","academy",...["talks","observe","plan","huddle","desk","sources","path-first-week"].map(id=>"academy:"+id),"typing",
   ...deep.map(id=>"deep:"+id)
 ],[EXTRA,INSIDE,Object.keys(DEEP)]);
 /** Opens one screen from a clean start. Returns false when it can't open on its own. */

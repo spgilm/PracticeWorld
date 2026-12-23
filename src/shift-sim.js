@@ -423,7 +423,64 @@ const shiftSim = (() => {
     return { right: steps.length - missed.length, total: steps.length, missed };
   }
 
-  const api = { people, steps, note, shifts, score };
+  /** What an earlier choice leads to later in the same shift: {shift: {step: [the earlier step, after a good choice, after another one]}}. */
+  const later = {
+    evening: {
+      "med-choice": [
+        "med-check",
+        "The nurse calls back about Robin. The order and the label will match by tomorrow.",
+        "The nurse asks why Robin got his medicine before anyone checked the label."
+      ],
+      dinner: [
+        "handoff",
+        "You remember the log: Walt’s plan changed today.",
+        "You find Walt’s new dining plan in the log now. His plate is already on the table."
+      ],
+      incident: ["med-choice", "Rosa took her pills at seven, with juice.", "Rosa hasn’t talked to you since the pills."],
+      rights: [
+        "incident",
+        "The bathroom floor is dry, and the report is started.",
+        "The bathroom floor is still wet. Nobody else knows about the fall."
+      ]
+    },
+    overnight: {
+      awake: ["quiet", "The log has one honest row: what you saw.", "The log says that Rosa is asleep. Here she is."],
+      alarm: ["awake", "Rosa had tea with you. She is calm and stays close.", "Rosa is still upset. She doesn’t want to take your arm."]
+    },
+    day: {
+      seizure: ["art", "Dana drew two pages at the quiet table.", "Dana hasn’t gone near the art room again."],
+      ride: [
+        "seizure",
+        "Jordan is at the hospital. The nurse there has your times and notes.",
+        "Jordan is at the hospital. Your supervisor asks what you did first, and when."
+      ]
+    },
+    outing: {
+      missing: ["route", "Lee picked the new route, and it worked.", "Lee is still angry about the bus."],
+      found: ["missing", "It took three minutes, because everyone knew their job.", "Nobody is sure who is with the group."]
+    },
+    work: {
+      coworker: ["stock", "Pat has the shelf map and does one box at a time.", "Pat waits for you before each box now."],
+      meeting: ["coworker", "Pat decided to speak up.", "The coworker just did it again."]
+    }
+  };
+  /** The line that an earlier choice brings to this step, or "". */
+  function carried(id, index, answers) {
+    const shift = shifts.find(s => s.id === id),
+      row = later[id]?.[shift?.steps[index]?.id];
+    if (!row) return "";
+    const from = shift.steps.findIndex(s => s.id === row[0]),
+      choice = shift.steps[from]?.choices[answers[from]];
+    return choice ? (choice.good ? row[1] : row[2]) : "";
+  }
+  /** What to tell the next person: each step with what was done, and the steps that are still open. */
+  function handoff(id, answers) {
+    const { steps } = shifts.find(s => s.id === id);
+    return steps
+      .map((s, i) => ({ time: s.time, title: s.title, did: s.choices[answers[i]]?.label || "", open: !s.choices[answers[i]]?.good }))
+      .filter(r => r.did);
+  }
+  const api = { people, steps, note, shifts, later, score, carried, handoff };
   if (typeof module !== "undefined") module.exports = api;
   return api;
 })();

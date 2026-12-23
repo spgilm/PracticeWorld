@@ -99,7 +99,6 @@ What you saw her do|Lo que la vio hacer|O que você a viu fazer|Sa ou te wè li 
 What Casey said she wanted|Lo que Casey dijo que quería|O que Casey disse que queria|Sa Casey te di li te vle
 6:30 PM. Casey read a message on her phone. She put it face down and wiped her eyes. Riley asked if she wanted company. Casey said, “Not tonight. I want to be alone,” and went to her room.|6:30 PM. Casey leyó un mensaje en su teléfono. Lo puso boca abajo y se secó los ojos. Riley le preguntó si quería compañía. Casey dijo: “Esta noche no. Quiero estar sola”, y se fue a su cuarto.|6:30 PM. Casey leu uma mensagem no celular. Ela o pôs virado para baixo e enxugou os olhos. Riley perguntou se ela queria companhia. Casey disse: “Hoje não. Quero ficar sozinha”, e foi para o quarto.|6:30 PM. Casey li yon mesaj sou telefòn li. Li mete l fas anba epi li siye je l. Riley mande l si li te vle konpayi. Casey di, “Pa aswè a. Mwen vle rete pou kont mwen,” epi li al nan chanm li.
 Staff talks|Conversaciones del personal|Conversas da equipe|Konvèsasyon anplwaye
-Eight hard conversations. Every one is about someone who gets support. See if you can bring them into it.|Ocho conversaciones difíciles. Cada una es sobre alguien que recibe apoyo. Vea si puede incluir a esa persona.|Oito conversas difíceis. Cada uma é sobre alguém que recebe apoio. Veja se você consegue incluir essa pessoa.|Uit konvèsasyon difisil. Chak ladan yo se sou yon moun ki resevwa sipò. Gade si ou ka fè moun nan patisipe.
 Try it another way|Intentarlo de otra manera|Tentar de outro jeito|Eseye l yon lòt jan
 Choose another talk|Elegir otra conversación|Escolher outra conversa|Chwazi yon lòt konvèsasyon
 You brought {name} into the conversation.|Usted incluyó a {name} en la conversación.|Você incluiu {name} na conversa.|Ou te fè {name} patisipe nan konvèsasyon an.
@@ -201,7 +200,6 @@ Print this card|Imprimir esta tarjeta|Imprimir este cartão|Enprime kat sa a
 Try the talk|Probar la conversación|Experimentar a conversa|Eseye konvèsasyon an
 Back to the plan|Volver al plan|Voltar ao plano|Tounen nan plan an
 Back to the path|Volver a la ruta|Voltar à trilha|Tounen nan chemen an
-Eight hard conversations, and how they feel|Ocho conversaciones difíciles y cómo se sienten|Oito conversas difíceis e como elas fazem sentir|Uit konvèsasyon difisil, ak jan yo fè moun santi yo
 See a short scene, then write the facts|Vea una escena corta y luego escriba los hechos|Veja uma cena curta e depois escreva os fatos|Gade yon ti sèn, apre sa ekri reyalite yo
 Teach a skill, then help less each time|Enseñe una habilidad y ayude menos cada vez|Ensine uma habilidade e ajude menos a cada vez|Montre yon konpetans, epi ede mwens chak fwa
 Three months of training and 15-minute team talks|Tres meses de capacitación y charlas de equipo de 15 minutos|Três meses de treinamento e conversas de equipe de 15 minutos|Twa mwa fòmasyon ak ti koze ekip 15 minit

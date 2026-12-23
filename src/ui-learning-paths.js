@@ -15,8 +15,18 @@ function learningPathSteps(path, open) {
   bar.setAttribute("aria-label", staffT("{done} of {total} done", { done: p.done, total: p.total }));
   box.append(el("p", staffT("{done} of {total} done", { done: p.done, total: p.total }), "path-count"), bar);
   if (p.next) {
-    const n = button(staffT("Next: {name}", { name: name(p.next) }), () => run(p.next), "vs-primary path-next");
-    box.append(n);
+    // Skipping only moves the suggestion. Nothing is marked, and every step stays open below (item 452).
+    const left = path.steps.flatMap(s => s.items).filter(i => !p.isDone(i)),
+      n = button("", () => run(left[at]), "vs-primary path-next"),
+      skip = button(staffT("Skip this for now"), () => {
+        at = (at + 1) % left.length;
+        n.textContent = staffT("Next: {name}", { name: name(left[at]) });
+        n.focus();
+      });
+    let at = 0;
+    n.textContent = staffT("Next: {name}", { name: name(left[0]) });
+    skip.hidden = left.length < 2;
+    box.append(n, skip, el("p", staffT("Any order is fine. Skip what you don’t need today."), "vs-note"));
   } else box.append(el("p", staffT("You finished this path. Practice is worth repeating, so come back any time."), "academy-result"));
   for (const s of path.steps) {
     const list = el("ol", undefined, "path-list");

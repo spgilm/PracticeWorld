@@ -31,15 +31,15 @@ function academyMarkComplete(id) {
  * Open the staff academy.
  * @returns {Promise<void>|undefined} A promise when a translation has to load first, so a caller (the guided visit) can wait for the window. Mounts a native dialog owned by dayWorkspace.open.
  */
-function showStaffAcademy(courseId, assignment) {
+function showStaffAcademy(courseId, assignment, part) {
   // Translations load on demand; English needs nothing extra.
   if (!practiceLanguage.ready()) {
     return practiceLoader
       .busy(practiceLanguage.prepare(), "Opening the Staff academy…")
-      .then(() => showStaffAcademy(courseId, assignment))
+      .then(() => showStaffAcademy(courseId, assignment, part))
       .catch(() => {
         practiceLanguage.set("en");
-        showStaffAcademy(courseId, assignment);
+        showStaffAcademy(courseId, assignment, part);
         announce?.("The translation could not load, so the academy opened in English.");
       });
   }
@@ -135,6 +135,8 @@ function showStaffAcademy(courseId, assignment) {
     plan: back => renderTeachingPlan(page, back),
     team: back => renderTeamDashboard(page, back),
     huddle: back => renderTeamPlan(page, back),
+    desk: back => renderStaffDesk(page, back),
+    sources: back => renderSources(page, back),
     link: back => renderAssignmentBuilder(page, stateKey, back)
   };
   const useTool = (id, back) => {
@@ -166,6 +168,27 @@ function showStaffAcademy(courseId, assignment) {
     );
   }
 
+  /** The language choice. `again` opens the same place in the new language (item 446). */
+  function languageField(again) {
+    const label = el("label", staffT("Language"), "vs-field academy-language"),
+      box = el("select");
+    box.id = "staff-language";
+    for (const [code, name] of practiceLanguage.LANGS) {
+      const o = el("option", name);
+      o.value = code;
+      o.lang = code;
+      box.append(o);
+    }
+    box.value = practiceLanguage.current();
+    box.onchange = () => {
+      practiceLanguage.set(box.value);
+      dialog.close();
+      again();
+    };
+    label.append(box);
+    return label;
+  }
+
   let courseQuery = "",
     shown = false,
     tab = "courses",
@@ -173,22 +196,7 @@ function showStaffAcademy(courseId, assignment) {
   function list(previous) {
     stopSpeech();
     const done = academyCompleted();
-    const language = el("label", staffT("Language"), "vs-field academy-language");
-    const langBox = el("select");
-    langBox.id = "staff-language";
-    for (const [code, name] of practiceLanguage.LANGS) {
-      const o = el("option", name);
-      o.value = code;
-      o.lang = code;
-      langBox.append(o);
-    }
-    langBox.value = practiceLanguage.current();
-    langBox.onchange = () => {
-      practiceLanguage.set(langBox.value);
-      dialog.close();
-      openStaffAcademy(undefined, assignment);
-    };
-    language.append(langBox);
+    const language = languageField(() => openStaffAcademy(undefined, assignment));
     // A link never writes its state to this browser's personal preferences.
     if (assignment) {
       const path = assignment.path ? learningPaths.find(assignment.path) : null;
@@ -322,8 +330,9 @@ function showStaffAcademy(courseId, assignment) {
       return b;
     };
     tools.append(
-      plain("talks", staffT("Eight hard conversations, and how they feel")),
+      plain("talks", staffT("Fifteen hard conversations, and how they feel")),
       plain("observe", staffT("See a short scene, then write the facts")),
+      plain("desk", staffT("Sort facts, fix a note, hand over a shift")),
       plain("shift", staffT("Work through a shift, choice by choice")),
       plain("plan", staffT("Teach a skill, then help less each time")),
       plain("note", staffT("Write a note and get tips")),
@@ -340,7 +349,8 @@ function showStaffAcademy(courseId, assignment) {
       ),
       supervisor,
       plain("team", staffT("Look at results your team shares")),
-      plain("huddle", staffT("Three months of training and 15-minute team talks"))
+      plain("huddle", staffT("Three months of training and 15-minute team talks")),
+      plain("sources", staffT("Where the facts come from, and what is still open"))
     );
     // Optional account (item 81): the screen itself is in English; staff practice never syncs without asking.
     if (typeof openAccount === "function")
@@ -426,6 +436,7 @@ function showStaffAcademy(courseId, assignment) {
     const heading = el("h3", staffT(c.title));
     heading.tabIndex = -1;
     const body = el("div");
+    let at = part;
     const tabs = pageChoices(
       staffT("Course parts"),
       [
@@ -436,6 +447,7 @@ function showStaffAcademy(courseId, assignment) {
       part,
       key => {
         stopSpeech();
+        at = key;
         body.replaceChildren(key === "learn" ? learn(c) : key === "practice" ? practice(c, [E.begin(c.scenario)], true) : check(c));
       }
     );
@@ -448,7 +460,9 @@ function showStaffAcademy(courseId, assignment) {
             stopSpeech();
             restore();
           })
-        : button(staffT("Back to courses"), () => list(c))
+        : button(staffT("Back to courses"), () => list(c)),
+      // The same course and the same part come back in the new language. Answers aren't kept.
+      languageField(() => openStaffAcademy(c.id, assignment, at))
     );
     heading.focus();
   }
@@ -620,6 +634,6 @@ function showStaffAcademy(courseId, assignment) {
 
   // A deep link (#go=course:id) opens one course straight away.
   const wanted = typeof courseId === "string" && data.courses.find(c => c.id === courseId);
-  if (wanted) open(wanted, "learn");
+  if (wanted) open(wanted, ["learn", "practice", "check"].includes(part) ? part : "learn");
   else list();
 }
