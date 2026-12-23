@@ -519,6 +519,8 @@ const searchList=[
 ["kit","staffjob","Is that okay for staff to do?","Living together and getting help sort practice","home,Kwame"],
 ["kit","backup","When nobody comes","Living together and getting help make practice","home,Player"],
 ["kit","catlist","Casey’s list for the cat","Living together and getting help read practice","home,Casey"],
+["kit","askhelper","Questions for a new helper","Living together and getting help make practice","cafe,Drew"],
+["kit","goodbyecard","Goodbye to someone who helped me","Living together and getting help make practice","home,Dana"],
 ["kit","stops","Plan three stops","Out in town make practice","street,Player"],
 ["kit","route","Two ways to the library","Out in town compare practice","street,Player"],
 ["kit","board","Find my train on the board","Out in town read practice","trainstation,Ray"],
@@ -645,6 +647,9 @@ const searchList=[
 ["course","stepping-back","Stepping back so skills grow","staff training course","cafe,Alex"],
 ["course","faith-culture","Supporting someone’s faith and culture","staff training course","home,Amina"],
 ["course","social-media","Social media and the people you support","staff training course","office,Robin"],
-["course","working-alone","Working alone safely","staff training course","home,Jamie"]
+["course","working-alone","Working alone safely","staff training course","home,Jamie"],
+["course","money-help","Helping with someone’s money","staff training course","checkout,Alex"],
+["course","staff-changes","When staff change","staff training course","home,Rosa"],
+["course","couples","Supporting two people who live together","staff training course","kitchen,Nia"]
 ];
 if(typeof module==="object"&&module.exports) module.exports=searchList;

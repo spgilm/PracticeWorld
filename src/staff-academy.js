@@ -1842,6 +1842,10 @@ const staffAcademy = (() => {
   const more = typeof module !== "undefined" ? require("./staff-courses-more.js") : staffCoursesMore;
   Object.assign(sources, more.sources);
   more.add({ course, q, end, mix });
+  // Money, changing staff and couples (staff-courses-life.js).
+  const life = typeof module !== "undefined" ? require("./staff-courses-life.js") : staffCoursesLife;
+  Object.assign(sources, life.sources);
+  life.add({ course, q, end, mix });
 
   // The shorter scenarios can go another way (staff-branches.js).
   const node = typeof module !== "undefined",

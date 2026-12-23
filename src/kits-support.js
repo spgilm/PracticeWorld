@@ -300,6 +300,143 @@ const kitsSupport = Object.freeze({
           { label: "Buy a new cup", say: "“You didn’t have to do that,” says Casey. “Thank you.”" }
         ]
       }
+    },
+    {
+      id: "askhelper",
+      kind: "make",
+      title: "Questions for a new helper",
+      pic: "🙋",
+      setting: "cafe",
+      cast: ["Drew"],
+      about: "You can meet someone before they work with you. What do you want to know?",
+      card: "What I want to ask",
+      keep: true,
+      parts: [
+        {
+          id: "them",
+          name: "About them",
+          ask: "Pick up to three.",
+          max: 3,
+          options: [
+            ["whyjob", "Why do you do this job?", "💭"],
+            ["fun", "What do you do for fun?", "🎲"],
+            ["pets", "Are you okay with my cat?", "🐈"],
+            ["drive", "Do you drive?", "🚗"],
+            ["cook", "What can you cook?", "🍳"]
+          ]
+        },
+        {
+          id: "work",
+          name: "About working with me",
+          ask: "Pick up to three.",
+          max: 3,
+          options: [
+            ["no", "What do you do when I say no?", "✋"],
+            ["upset", "What do you do when I’m upset?", "🌧️"],
+            ["slow", "Can you wait when I need time to talk?", "⏳"],
+            ["phone", "When do you use your phone at work?", "📱"],
+            ["sick", "Who comes when you’re sick?", "🤒"]
+          ]
+        },
+        {
+          id: "tell",
+          name: "What I tell them",
+          ask: "Pick any, or skip it.",
+          options: [
+            ["knock", "Knock and wait", "🚪"],
+            ["ask", "Ask before you help", "❓"],
+            ["me", "Talk to me, not about me", "💬"]
+          ]
+        }
+      ],
+      changes: [
+        {
+          when: "no",
+          text: "“When you say no, I stop,” says Drew. “Then I ask what you’d like.”",
+          choices: [
+            { label: "“That’s a good answer”", say: "Drew smiles. “It’s your home,” he says." },
+            { label: "“What if you think I’m wrong?”", say: "“Then I’ll say so. You still decide,” he says." },
+            { label: "Write it down", say: "You can read it again later." }
+          ]
+        },
+        {
+          text: "It went okay. You’re not sure about him.",
+          choices: [
+            { label: "Ask for a second visit", say: "“Sure. Friday?” he says." },
+            { label: "Meet someone else, too", say: "“We’ll find two more people,” says Taylor." },
+            { label: "“No, thank you”", say: "“That’s fine. Thanks for telling me,” says Taylor." }
+          ]
+        }
+      ],
+      done: "You get to ask questions, too. Bring the card, or give it to them."
+    },
+    {
+      id: "goodbyecard",
+      kind: "make",
+      title: "Goodbye to someone who helped me",
+      pic: "💐",
+      setting: "home",
+      cast: ["Dana"],
+      about: "Someone you like is leaving. Make a card, if you want to.",
+      card: "For Dana",
+      keep: true,
+      parts: [
+        {
+          id: "thanks",
+          name: "Thank you for",
+          ask: "Pick any.",
+          options: [
+            ["listen", "Listening to me", "👂"],
+            ["laugh", "Making me laugh", "😄"],
+            ["trips", "Our trips", "🚌"],
+            ["learn", "Showing me how to do things", "🧑‍🏫"],
+            ["hard", "Being there on hard days", "🌧️"]
+          ]
+        },
+        {
+          id: "feel",
+          name: "How I feel",
+          ask: "Pick any, or skip it.",
+          options: [
+            ["sad", "I’m sad", "😢"],
+            ["angry", "I’m a bit angry", "😠"],
+            ["glad", "I’m glad I met you", "💛"],
+            ["dontknow", "I don’t know yet", "🤷"]
+          ]
+        },
+        {
+          id: "how",
+          name: "How I say goodbye",
+          ask: "Pick one, or skip it.",
+          max: 1,
+          options: [
+            ["cafe", "One more time at our café", "☕"],
+            ["photo", "A picture together", "📷"],
+            ["wave", "Just a wave", "👋"],
+            ["cardonly", "Only the card", "💌"]
+          ]
+        }
+      ],
+      changes: [
+        {
+          when: "photo",
+          text: "“I’d love a picture,” says Dana. “I just can’t post it anywhere.”",
+          choices: [
+            { label: "Print it for my wall", say: "It’s on your fridge now." },
+            { label: "“Okay. Only for us two”", say: "“Only for us two,” says Dana." },
+            { label: "Draw a picture of us", say: "She keeps it. You make a copy for yourself." }
+          ]
+        },
+        {
+          text: "A week later, you miss her.",
+          choices: [
+            { label: "Look at our picture or her card", say: "It hurts a bit. It’s nice, too." },
+            { label: "Tell someone about it", say: "“I miss her, too,” says Kwame." },
+            { label: "Do one thing we always did", say: "You go to the café on your own. They know your order." }
+          ]
+        }
+      ],
+      done: "You don’t have to give it to her. Making it can be enough."
     }
   ]
 });

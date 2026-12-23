@@ -14,12 +14,22 @@ December 23, 2026. The next step after [item 500](after-500.md): parts of adult 
 
 Each has three or more endings, at least one answer that can go another way, and its own later scene in `src/scenario-depth.js`. Four are about hard things (`quiet`): an ending at home, a secret about being hurt, a seizure and asking for someone else in the shower. The app never offers those by itself.
 
-## Hands-on activities (ten)
+## Hands-on activities (twelve)
 
-- **Living together and getting help** (a new tile on the Skills page): who pays for what, two homes into one, what staff may and may not do, a plan for when nobody comes, and Casey's list for the cat (`src/kits-support.js`).
+- **Living together and getting help** (a new tile on the Skills page): who pays for what, two homes into one, what staff may and may not do, a plan for when nobody comes, Casey's list for the cat, questions for a new helper, and a goodbye card (`src/kits-support.js`).
 - **Health visits:** a seizure step by step, and a card that says what helps someone see and hear.
 - **Work:** keep working, work less, or stop.
 - **Phone and online:** real warning or a trick, and a paper card for when a phone or talk app is off.
+
+## Staff side (three courses, 44 in all)
+
+| Course | What it covers | Goes with |
+| --- | --- | --- |
+| Helping with someone's money | Count together, receipts the same day, never borrow, payees, missing money | "Can you lend me twenty?" |
+| When staff change | Telling the person first, a goodbye their way, a list in their words, no empty promises | "My favorite staff person is leaving" |
+| Supporting two people who live together | Two plans, two sets of private facts, knocking, arguments, benefits | The eight stories about living with someone |
+
+Each has a branching scene, a quick check, a later scene, a glossary word and links to the ethics code. The texts are in `src/staff-courses-life.js`. The three languages are in `src/staff-lang-life.js`, and no native speaker has read them yet.
 
 ## Where the facts come from
 
@@ -33,6 +43,8 @@ Read on December 23, 2026.
 | People seem to mumble, or the TV has to be louder: ask for a hearing test | [NIA: hearing loss](https://www.nia.nih.gov/health/hearing-and-hearing-loss/hearing-loss-common-problem-older-adults) |
 | Someone who gets SSI has to report it when someone moves in or out | [Social Security](https://www.ssa.gov/blog/en/posts/2026-10-01.html) |
 | A real warning never asks you to call a number | [FTC: tech support scams](https://consumer.ftc.gov/articles/how-spot-avoid-and-report-tech-support-scams) |
+| A payee can't mix the person's money with other money, and keeps receipts | [Social Security: guide for payees](https://www.ssa.gov/pubs/EN-05-10076.pdf) |
+| Average turnover of direct support staff was 37% in 2024 | [National Core Indicators](https://idd.nationalcoreindicators.org/wp-content/uploads/2025/12/SotW-IDD-2024-At-a-Glance-ACCESSIBLE.pdf) |
 
 That staff may not borrow money from people they support is a rule of agencies and of most states. The stories say it plainly, and "Me and my staff" sends someone to the agency, a coordinator or the state's hotline.
 

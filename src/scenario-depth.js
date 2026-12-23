@@ -553,6 +553,9 @@ academy-stepping-back|staff|The person completes the next task using an unexpect
 academy-faith-culture|staff|The proposed celebration is different from what the person wants.|Ask what a good day would look like for her|Help her call someone from her community to ask
 academy-social-media|staff|A person changes their mind about sharing a photo with a new audience.|Take the photo down now, and say it’s done|Ask the office to remove it from the flyer, too
 academy-working-alone|staff|The hallway is quiet again. The next worker asks, “Anything I should know?”|Say what is done and what is still open|Write it in the log and tell the on-call supervisor
+academy-money-help|staff|Alex’s sister asks you how much money he has.|Tell her that only Alex can share that|Ask Alex if he wants to talk to her about it
+academy-staff-changes|staff|The new worker says, “I don’t need the list. I like to find out on my own.”|Ask them to read it with Rosa, who wrote it|Tell the supervisor before the first shift
+academy-couples|staff|A teammate says, “Those two shouldn’t share a bed.”|Say that it’s their home and their choice|Point to what both plans say, and tell the supervisor
 `.trim().split("\n");
   const profiles = {
     work: [

@@ -149,6 +149,24 @@ const staffBranches = (() => {
       ],
       ["Go in to check on him", "fix", "The man steps in front of you and yells."]
     ],
+    "money-help": [
+      "Alex turns away. “I don’t like counting in front of people,” he says.",
+      "The line behind you is getting longer.",
+      ["Step aside with him, and count in a quiet spot", "count", "It takes two minutes there. Alex pays."],
+      ["Pay for him so it goes faster", "fix", "He looks at the floor. Nobody takes the receipt."]
+    ],
+    "staff-changes": [
+      "Rosa says, “Okay,” and goes on watching TV.",
+      "You don’t know if she understood.",
+      ["Show her on the calendar, and ask what she heard", "told", "She points to Friday. “Your last day,” she says. “Was it me?”"],
+      ["Decide that she’s fine, and say no more", "fix", "On Thursday, another worker mentions it. Rosa starts to cry."]
+    ],
+    couples: [
+      "“We don’t have secrets,” says Omar. He waits for an answer.",
+      "Omar looks worried. He isn’t leaving.",
+      ["Say, “I can see you’re worried. Let’s ask Nia together”", "asked", "Omar nods. You knock on her door."],
+      ["Give him a small hint", "fix", "He guesses the rest. Nia hears it through the wall."]
+    ],
     "person-centered": [
       "“I don’t know,” says Rosa. “Just not now.”",
       "“Not now” is an answer, too.",

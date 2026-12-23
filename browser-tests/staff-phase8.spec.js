@@ -63,7 +63,7 @@ test("staff can find a translated course and return to their results on a phone"
   await expect(course).toBeFocused();
   await expect(search).toHaveValue("verificacion");
   await search.fill("");
-  await expect(dialog.locator("[data-course]")).toHaveCount(41);
+  await expect(dialog.locator("[data-course]")).toHaveCount(44);
 });
 
 test("a mistaken diagnosis can be corrected during aging practice",async({page})=>{

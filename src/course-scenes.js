@@ -28,6 +28,13 @@ const courseScenes = (() => {
     "stepping-back": ["M8 54h22V42h22V30h22V18h14", "M20 38v-8 M20 24a4 4 0 1 0 .1 0 M42 26v-8 M42 12a4 4 0 1 0 .1 0", "slide"],
     "faith-culture": ["M16 54h64 M22 54V30h52v24", "M48 8l22 22H26z M42 54V42h12v12", "rise"],
     "social-media": ["M32 5h32v54H32z M45 52h6", "M40 22a8 8 0 1 0 16 0 8 8 0 1 0-16 0 M38 42h20", "dim"],
+    "money-help": ["M16 16h64v36H16z M16 16l32 20 32-20", "M48 42a7 7 0 1 0 .1 0", "rise"],
+    "staff-changes": ["M18 56V10h28v46z M40 34v2", "M58 56V44q0-8 9-8t9 8v12 M67 20a6 6 0 1 0 .1 0", "slide"],
+    couples: [
+      "M12 32l36-24 36 24 M20 28v28h56V28",
+      "M39 38a4 4 0 1 0 .1 0 M57 38a4 4 0 1 0 .1 0 M32 56q7-12 14 0 M50 56q7-12 14 0",
+      "rise"
+    ],
     "working-alone": ["M20 58V26l28-18 28 18v32", "M48 24a7 7 0 0 1 7 7q0 5-7 12-7-7-7-12a7 7 0 0 1 7-7", "dim"],
     "person-centered": [clock, "M48 13v19l15 6", "turn"],
     communication: [tablet, "M53 54V34l17 14-10 1", "tap"],

@@ -11,6 +11,7 @@ The earlier inventory below groups modules by ownership. Domain and UI contracts
 - [source-register.js](../src/source-register.js) — How complete each staff translation is, who has reviewed it, and a sheet for a reviewer (items 441 and 442).
 - [staff-desk.js](../src/staff-desk.js) — Facts, notes and roles: seven hands-on tasks for staff (items 427–449).
 - [staff-lang-support.js](../src/staff-lang-support.js) — Staff text in three languages for the seven newer talks, the course follow-ups, the tasks and the shift results.
+- [staff-lang-life.js](../src/staff-lang-life.js) — Spanish, Brazilian Portuguese and Haitian Creole rows for staff-courses-life.js. Needs native-speaker review.
 - [staff-talks-more.js](../src/staff-talks-more.js) — Seven more staff talks: a no during care, a talk board, a family call, too much help, a break, someone’s own agenda and coaching.
 - [story-extras.js](../src/story-extras.js) — How long a story is, a start in the middle, what each choice takes, who helped, and the journal of endings.
 - [ui-comfort.js](../src/ui-comfort.js) — Try a look before keeping it, and check the voice (items 277 and 318). Loads when opened.
@@ -149,7 +150,7 @@ One line from the top of each file. Most of these load only when someone opens t
 - [kits-health.js](../src/kits-health.js) — Ten hands-on activities for health visits: questions, letters, privacy, labels, going home and allergies.
 - [kits-work.js](../src/kits-work.js) — Ten hands-on activities for work and money: three jobs, a job form, shifts, a payslip, a month of money and leaving well.
 - [kits-phone.js](../src/kits-phone.js) — Fifteen hands-on activities for phones: an inbox, callers, permissions, sign-in help, a pretend settings screen and a plan for a lost phone.
-- [kits-support.js](../src/kits-support.js) — Five hands-on activities for living with someone and working with support staff.
+- [kits-support.js](../src/kits-support.js) — Seven hands-on activities for living with someone and working with support staff.
 - [skills-tried.js](../src/skills-tried.js) — What someone practiced in work stories, in interview words.
 - [ui-skills-tried.js](../src/ui-skills-tried.js) — The page for it: leave things out, read it, print it.
 - [kit-areas.js](../src/kit-areas.js) — All hands-on activities in one list.
@@ -285,6 +286,7 @@ One line from the top of each file. Most of these load only when someone opens t
 - [sound-fx.js](../src/sound-fx.js) — Gentle interface and place sounds made with the Web Audio API: no sound files, nothing to download.
 - [staff-academy.js](../src/staff-academy.js) — Staff academy: short courses for direct support professionals working with people with IDD.
 - [staff-courses-more.js](../src/staff-courses-more.js) — Twelve more staff courses: six on health and safety, six on everyday support (roadmap items 183 and 184).
+- [staff-courses-life.js](../src/staff-courses-life.js) — Three staff courses: helping with money, when staff change, and couples who live together.
 - `staff-lang-*.js` — Staff text in four languages, one row for each line: English, Spanish, Portuguese, Haitian Creole. Pending review by fluent speakers.
 - [staff-talks.js](../src/staff-talks.js) — Fifteen hard conversations for staff (roadmap item 185).
 - [stickers.js](../src/stickers.js) — The sticker book.

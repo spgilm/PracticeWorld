@@ -50,6 +50,8 @@ const learningPaths = (() => {
               "faith-culture",
               "inclusion",
               "families",
+              "couples",
+              "money-help",
               "social-media",
               "assistive-tech",
               "emergency-prep"
@@ -63,7 +65,7 @@ const learningPaths = (() => {
         title: "Lead staff",
         about: "Go deeper, set the tone and support your team.",
         steps: [
-          step("Go deeper", ["aging", "grief", "mental-health", "alternatives", "job-coach"]),
+          step("Go deeper", ["aging", "grief", "staff-changes", "mental-health", "alternatives", "job-coach"]),
           step("Set the tone", [], ["ethics", "talks"]),
           step("Support your team", [], ["team", "huddle", "link", "sources"])
         ]

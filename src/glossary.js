@@ -96,7 +96,10 @@ const staffGlossary = (() => {
     { id: "stepping-back", line: "Fading — Giving less help over time as a skill grows" },
     { id: "stepping-back", line: "Prompt — A hint that helps someone take the next step" },
     { id: "social-media", line: "Authorization — Written permission to share someone’s private information" },
-    { id: "working-alone", line: "Check-in — A set time to call or text and say you are safe" }
+    { id: "working-alone", line: "Check-in — A set time to call or text and say you are safe" },
+    { id: "money-help", line: "Representative payee — Someone Social Security picks to handle a person’s benefits" },
+    { id: "staff-changes", line: "Continuity — The same people, over a long time" },
+    { id: "couples", line: "Benefits planner — Someone who explains how work, moving or marriage can change benefits" }
   ];
   function normalize(text) {
     return text.normalize("NFD").replace(/\p{M}/gu, "").trim().toLowerCase();
