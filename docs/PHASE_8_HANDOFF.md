@@ -8,6 +8,12 @@ Sean said to push through all 300, and they are done, except for six that need a
 
 **What to build next** is in [After item 500](roadmap/after-500.md), in order. What Sean finds on his phone comes first.
 
+**Since then:** `df91479` passed all nine jobs too ([run 51237314466](https://github.com/spgilm/PracticeWorld/actions/runs/51237314466)) and is live. After it came the new story recordings and screen pictures. All 319 screens were photographed at phone and laptop size, and Claude looked over the new ones. That led to three fixes:
+
+- The offline copy waits while someone opens something. Before that, the Staff academy took several seconds on the first visit after a release.
+- Practice scenes are in daylight, or at the hour the text says (`practiceSky.at()` in `src/sky.js`). They used to follow the real clock, so a 3:00 PM shift had a night window.
+- Buttons in activities line up with the picture and the text.
+
 **How things are made now**
 
 - **A story** needs its text, a line in `src/scenario-depth.js`, and a check against [the writing guide](AUTHORING.md). A hands-on activity is an entry in one of the `src/kits-*.js` files. `src/ui-kits.js` draws all seven kinds.
@@ -39,7 +45,7 @@ Sean said to push through all 300, and they are done, except for six that need a
 - [Wave 3](roadmap/wave-03-my-stories.md) has begun: "My stories" (saved places, a list, notes, endings), two ways side by side, and "My choices so far".
 - In the story player, "Explore what happens next" is only on the ten stories whose follow-up was written for them. The other follow-ups share their middle steps, and the story now goes on by itself.
 
-**After story text changes:** run the Story voices workflow with "Save the recordings" (about 20 minutes). New lines use the device's voice until then, and `tests/story-voice.test.js` fails once more than a tenth are missing. It last ran on December 22 (`e111c81`), after all the branches were written.
+**After story text changes:** run the Story voices workflow with "Save the recordings" (about 20 minutes). New lines use the device's voice until then, and `tests/story-voice.test.js` fails once more than a tenth are missing. It last ran late on December 22 (`d401d64`), after items 201–500 were built.
 
 **Check first:** the newest commit's checks, then whether it is live. `eba3d54` passed all eight ([run 51183118025](https://github.com/spgilm/PracticeWorld/actions/runs/51183118025)).
 
