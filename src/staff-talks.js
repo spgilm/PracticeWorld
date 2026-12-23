@@ -3,7 +3,8 @@
  * People and situations are made up. Translations: staff-lang-talks.js. */
 const staffTalks = (() => {
   "use strict";
-  const more = globalThis.staffTalksMore || require("./staff-talks-more.js");
+  // In the browser the other file is already here, and a top-level const is not on globalThis.
+  const more = typeof staffTalksMore === "undefined" ? require("./staff-talks-more.js") : staffTalksMore;
   const first = [
     {
       id: "worried-parent",
