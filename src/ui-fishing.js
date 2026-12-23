@@ -81,7 +81,7 @@ const fishingGame = (() => {
     /** The lake, closer in, so there is more water to tap. */
     function draw() {
       water = hobbyStage.stage("lake", [{ name: "Player", doing: "rod" }], { cast: !!at, at: at || undefined, fish: bucket });
-      water.setAttribute("viewBox", "196 62 500 298");
+      water.setAttribute("viewBox", "132 62 566 298");
       water.addEventListener("click", e => {
         const [x, y] = hobbyPlay.pointIn(water, e);
         if (got) return;
@@ -213,7 +213,7 @@ const fishingGame = (() => {
           el("p", who ? "Tap the water, or press the button." : "You can wait, or tap another place to cast again."),
           hobbyPlay.group("Your line", button(who ? "Pull it in" : "Bring the line back", pull, who ? "vs-primary" : undefined))
         );
-      else parts.push(el("p", "Tap the water. Different fish live in different places."));
+      else parts.push(el("p", "Different fish live in different places."));
       side.replaceChildren(
         ...parts,
         journal(),
@@ -224,6 +224,7 @@ const fishingGame = (() => {
     keys.append(hobbyPlay.group("Where to cast", ...R.spots.map(([, words, x, y]) => button(words, () => cast(x, y)))));
     draw();
     actions();
+    tell("Tap the water to cast your line.");
     // "Simplify scenery" hides the lake, so the buttons take over.
     if (!water.getClientRects().length) keys.open = true;
   }

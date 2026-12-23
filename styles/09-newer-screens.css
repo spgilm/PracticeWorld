@@ -559,7 +559,7 @@ body.large .chapter-words{grid-column:1/3}
 .paint-keys[hidden]{display:none}
 /* Fishing, mini golf and bowling (ui-hobby-play.js): a picture to touch, a message under it, and what to do beside it. */
 .hobby-stage{max-width:34rem;margin:0 auto}
-.hobby-stage>svg{display:block;width:100%;height:auto;border-radius:18px;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.pw-workspace .hobby-stage>svg{display:block;width:100%;max-width:none;height:auto;border-radius:18px;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 /* The course and the lane are taller than wide. The whole picture fits on the screen, so nobody has to scroll to aim. */
 :is(.golf-play,.bowling-play) .hobby-stage{max-width:min(30rem,62vh)}
 .golf-play .hobby-stage>svg{cursor:crosshair}
@@ -569,7 +569,7 @@ body.large .chapter-words{grid-column:1/3}
 .hobby-side>p{margin:8px 0}
 .hobby-count{font-weight:700}
 .hobby-buttons{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
-.pw-workspace .hobby-buttons>button{flex:1 1 9rem;min-width:min-content;margin:0}
+.pw-workspace .hobby-buttons>button{flex:1 1 9rem;min-width:min-content;margin:0;text-align:center}
 .hobby-keys{margin-top:14px}
 .hobby-keys[hidden]{display:none}
 .hobby-keys>:not(summary){margin-inline:12px}

@@ -3,6 +3,7 @@ const golfGame = (() => {
   "use strict";
   const R = hobbyRules,
     ink = "#1f2d44",
+    ASK = "Tap where you want the ball to go.",
     brick = "#b5603f";
   /** The game stays as it was when the window closes, until the page is opened again. */
   let at = 0,
@@ -140,12 +141,14 @@ const golfGame = (() => {
           place(ball);
           count.textContent = times(hits);
           aim = Math.atan2(hole().cup[1] - ball[1], hole().cup[0] - ball[0]);
-          showAim();
+          if (wantsHint) giveHint();
+          else showAim();
         }
       );
     }
     function win() {
       finished = true;
+      wantsHint = false;
       token.style.display = "none";
       const d = R.load(localStorage),
         first = !d.holes.includes(at);
@@ -180,16 +183,14 @@ const golfGame = (() => {
         if (focus) setTimeout(() => next.isConnected && next.focus());
       } else {
         parts.push(
-          el("p", "Tap where you want the ball to go. " + hole().tip),
+          el("p", hole().tip),
           count,
           hobbyPlay.group(
             "This hole",
             button("Show me one way", () => {
-              if (rolling) return;
-              const to = R.idea(hole(), ball);
-              point(to, true);
-              tell("Tap the yellow ring.");
-              hint = to;
+              // Asked while the ball still rolls? Then it comes when the ball stops.
+              if (rolling) wantsHint = true;
+              else giveHint();
             }),
             button("Start this hole again", () => rolling || show(at))
           )
@@ -207,12 +208,20 @@ const golfGame = (() => {
       side.replaceChildren(...parts, el("h4", "Pick a hole"), pick);
       keys.hidden = finished;
     }
-    let hint = null;
+    let hint = null,
+      wantsHint = false;
+    /** A ring around a good place to tap. */
+    function giveHint() {
+      wantsHint = false;
+      hint = R.idea(hole(), ball);
+      point(hint, true);
+      tell("Tap the yellow ring.");
+    }
     /** Draws one hole from its start. */
     function show(n) {
       go(n);
       draw();
-      tell("");
+      tell(ASK);
       controls();
       side.querySelector("h3").focus();
       dialog.scrollTop = 0;
@@ -232,8 +241,9 @@ const golfGame = (() => {
       art.addEventListener("click", e => {
         const to = hobbyPlay.pointIn(art, e);
         // A tap in the ring counts as a tap on its middle.
-        hit(hint && Math.hypot(to[0] - hint[0], to[1] - hint[1]) < 24 ? hint : to);
+        const ring = hint && Math.hypot(to[0] - hint[0], to[1] - hint[1]) < 24 ? hint : null;
         hint = null;
+        hit(ring || to);
       });
       // With a mouse, the line shows the way before the click.
       art.addEventListener("pointermove", e => {
@@ -282,6 +292,7 @@ const golfGame = (() => {
     keys.addEventListener("toggle", showAim);
     draw();
     controls();
+    if (!finished) tell(ASK);
   }
   return { open, course, over };
 })();

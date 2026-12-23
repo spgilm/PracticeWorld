@@ -2,7 +2,8 @@
 const bowlingGame = (() => {
   "use strict";
   const R = hobbyRules,
-    TURNS = 5;
+    TURNS = 5,
+    ASK = "Tap the pins you want to hit.";
   /** The game stays as it was when the window closes, until the page is opened again. */
   let game = fresh(false);
   /** `mine` and `theirs` are the pins of each finished turn. `next` says whose turn it is. */
@@ -262,7 +263,7 @@ const bowlingGame = (() => {
           game = fresh(friend);
           talk = false;
           draw();
-          tell("");
+          tell(ASK);
           controls(true);
         };
       let first;
@@ -289,12 +290,7 @@ const bowlingGame = (() => {
       } else {
         parts.push(
           el("h3", "Your turn: " + (game.mine.length + 1) + " of " + TURNS),
-          el(
-            "p",
-            game.rolls
-              ? "One more roll. Tap a pin that is still up."
-              : "Tap the pins you want to hit. A little to the side of the front pin works well."
-          )
+          el("p", game.rolls ? "One more roll. Tap a pin that is still up." : "A little to the side of the front pin works well.")
         );
         first = parts[0];
         first.tabIndex = -1;
@@ -326,6 +322,7 @@ const bowlingGame = (() => {
               v => {
                 game = fresh(v === "friend");
                 controls();
+                side.querySelector('[data-value="' + v + '"]').focus();
               }
             )
           );
@@ -357,6 +354,7 @@ const bowlingGame = (() => {
     );
     draw();
     controls();
+    if (!over() && game.next === "me") tell(ASK);
   }
   return { open };
 })();

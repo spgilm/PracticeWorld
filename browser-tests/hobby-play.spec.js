@@ -26,6 +26,13 @@ test("golf: tap the flag, go on to the next hole, and find it done after a reloa
   d=await start(page,"openMiniGolf","Miniature golf");
   await expect(d.getByRole("button",{name:"Hole 2: Around the corner, done"})).toBeVisible();
 });
+test("golf: a hint asked for while the ball rolls comes when it stops",async({browser})=>{
+  const page=await (await browser.newContext({viewport:{width:390,height:844},reducedMotion:"no-preference"})).newPage();
+  const d=await start(page,"openMiniGolf","Miniature golf");
+  await expect(said(d)).toHaveText("Tap where you want the ball to go.");
+  await tap(d,210,200); await press(d,"Show me one way"); await expect(said(d)).toHaveText("Tap the yellow ring.");
+  await page.context().close();
+});
 test("golf with only a keyboard",async({page})=>{
   await page.goto(url); await page.evaluate(()=>mainPages.show("hobbies"));
   await key(page,page.locator('#screen [data-tile="golf"]'));
@@ -71,6 +78,13 @@ test("fishing: tap the water, pull it in, let it go, and meet everyone over time
   await press(d,"In the quiet corner"); await press(d,"Pull it in"); await press(d,"Put it in the bucket");
   await expect(d.locator(".fish-book summary")).toHaveText("Fish you have met: 2 of 8");
   await page.keyboard.press("Escape"); await expect(d).toHaveCount(0);
+});
+test("the lake fills its place, and nobody is cut off at the edge",async({page})=>{
+  for(const width of [320,600,1280]){
+    await page.setViewportSize({width,height:844}); const d=await start(page,"openFishing","Lakeside fishing");
+    const [svg,stage,person]=await d.evaluate(n=>[".hobby-stage>svg",".hobby-stage",".hobby-stage .scene-person"].map(q=>{ const r=n.querySelector(q).getBoundingClientRect(); return {left:r.left,right:r.right,width:r.width}; }));
+    expect(Math.abs(svg.width-stage.width),"width "+width).toBeLessThan(2); expect(person.left,"angler "+width).toBeGreaterThanOrEqual(svg.left);
+  }
 });
 test("with motion, the fish takes its time and the ball rolls",async({browser})=>{
   const page=await (await browser.newContext({viewport:{width:1280,height:800},reducedMotion:"no-preference"})).newPage();
