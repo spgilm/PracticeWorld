@@ -39,3 +39,7 @@ test("a page knows what it belongs to",()=>{
   assert.equal(T.parentOf("money"),"practice"); assert.equal(T.parentOf("games"),"play"); assert.equal(T.parentOf("town"),null);
   assert.equal(T.pageOf("recipes"),"at-home"); assert.equal(T.pageOf("nothing"),null); assert.equal(T.find("nothing"),null);
 });
+test("the sound board comes before writing notes one at a time",()=>{
+  const hobbies=T.find("hobbies").tiles.map(T.idOf);
+  assert.ok(hobbies.indexOf("music-maker")<T.SHOWN); assert.ok(hobbies.indexOf("music")>=T.SHOWN);
+});

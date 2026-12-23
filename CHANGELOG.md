@@ -6,6 +6,7 @@ The short version for visitors is the [What's new](https://practiceworld.onrende
 
 - **A calmer layout.** One menu that never moves: Home, My day, Practice, Play and Talk. Find, Listen, Quiet and Settings are at the top of every page, and Back is always at the top left. Home fits on one phone screen. Practice is sorted by part of life. It comes from [an evaluation for people with IDD](docs/UX-EVALUATION-2026-12-23.md). Nothing was taken out: "See everything" has the long list.
 - **Four pictures on every page, most used first.** "See more" has the rest. What someone opens twice moves to the front the next time the app opens, and favorites they picked come before that. Nothing moves during a visit, the counts stay on the device, and a setting turns it off.
+- **The sound board leads in music.** Music maker, where you tap boxes and it loops, is under Play, Hobbies. The older one that adds notes one at a time is under See more there.
 - **The phone's own Back button works.** It closes a window first, then goes back a page.
 - **Listen** reads each page and its choices out loud, and the same button stops it.
 - **Shorter My day and Settings.** The activity for now shows all its buttons, the others show two. Settings is a list of groups that open in place.

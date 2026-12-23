@@ -91,7 +91,7 @@ main:has(.world-home) .screen-tools{margin-top:0}
 /* ---- The pages ---- */
 main:has(.world-home){padding-top:12px}
 .page-more .try-today{margin:0}
-@media(max-width:600px){#screen .page-more .try-today{grid-template-columns:minmax(0,1fr)} #screen .page-more .try-today-tools{flex-wrap:wrap} #screen .page-more .try-today-tools button{flex:1 1 8rem}}
+@media(max-width:600px){#screen .page-more .try-today{grid-template-columns:minmax(0,1fr)} #screen .page-more .try-today-tools{flex-wrap:wrap} #screen .page-more .try-today-tools button{flex:1 1 9.5rem; min-width:min-content; overflow-wrap:break-word}}
 .world-home:not([data-page=home]) #screen-title{
  position:static; width:auto; height:auto; overflow:visible; clip-path:none;
  margin:6px 0 4px; font-size:clamp(1.6rem,4.5vw,2.15rem); font-weight:800; letter-spacing:-.03em; line-height:1.15; color:var(--ink);

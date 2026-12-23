@@ -112,14 +112,15 @@ const pageTopics = (() => {
       title: "Hobbies",
       scene: "fishing",
       icon: "bowling",
-      tiles: ["fishing", "bowling", "music", "golf", "photo", "gallery"]
+      // Two ways to make music: the sound board first, and one note at a time for people who want that.
+      tiles: ["fishing", "bowling", "music-maker", "golf", "photo", "gallery", ["music", "Melody, note by note"]]
     },
     {
       id: "make",
       title: "Make things",
       scene: "paint",
       icon: "pen",
-      tiles: ["paint", "comic", "music-maker", "make-story", "scene-maker", "album", "stickers", "art-studio"]
+      tiles: ["paint", "comic", "make-story", "scene-maker", "album", "stickers", "art-studio"]
     },
     {
       id: "pets",

@@ -20,9 +20,10 @@ const mostUsed = (() => {
   function clean(data) {
     const out = {};
     if (!data || typeof data !== "object" || Array.isArray(data)) return out;
-    for (const [id, value] of Object.entries(data).slice(0, MOST))
-      if (/^[a-z0-9-]{1,40}$/.test(id) && Array.isArray(value) && value[0] > 0 && value[0] < 1e4 && Number.isInteger(value[1]))
-        out[id] = [value[0], value[1]];
+    for (const [id, value] of Object.entries(data).slice(0, MOST)) {
+      const [n, day] = Array.isArray(value) ? value : [];
+      if (/^[a-z0-9-]{1,40}$/.test(id) && typeof n === "number" && n > 0 && n < 1e4 && Number.isInteger(day)) out[id] = [n, day];
+    }
     return out;
   }
   /** How much an activity is used now, after fading. */

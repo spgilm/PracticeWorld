@@ -73,7 +73,7 @@ function searchEntries() {
     "wind-down": "sleep night bed",
     "food-labels": "allergy date cook read",
     "job-tasks": "cashier bag groceries mail table shelf work hands on",
-    "music-maker": "song beat drum band",
+    "music-maker": "song beat drum band sound board loop melody music studio",
     "practice-phone": "scam password code bank app shopping wifi battery subscription ai fake",
     memory: "cards pairs",
     find: "look hidden",

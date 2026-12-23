@@ -197,6 +197,7 @@ function renderRecreation() {
     add("Bring line back without catching", () => act("release")).disabled = !rec.cast;
   }
   if (recRoom === "music") {
+    add("Open the sound board", () => openMusicMaker());
     if (downtownReturn && townWalk.invitation === "join") {
       scene.append(el("p", "Morgan: We can make a melody together, or you can play on your own."));
       add("Add Morgan’s three notes", () => {
