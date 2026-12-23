@@ -6,6 +6,10 @@ on:
       shares:
         description: 'Which shares to record, as JSON. [0,1,2,3,4,5] is everything.'
         default: '[0,1,2,3,4,5]'
+      all:
+        description: Record every story again, not only the ones whose words changed
+        type: boolean
+        default: false
       save:
         description: Save the recordings to the repository
         type: boolean
@@ -47,7 +51,7 @@ jobs:
           done
           exit 1
       - run: |
-          node scripts/story-voices.js lines 6 ${{ matrix.share }} > share-${{ matrix.share }}.json
+          node scripts/story-voices.js lines 6 ${{ matrix.share }} ${{ inputs.all && 'all' || '' }} > share-${{ matrix.share }}.json
           python3 scripts/story-voices.py share-${{ matrix.share }}.json recorded
           du -sh recorded
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
@@ -67,7 +71,7 @@ jobs:
           merge-multiple: true
           path: recorded
       - run: |
-          rm -rf media/voices/stories && mkdir -p media/voices/stories
-          mv recorded/*.mp3 media/voices/stories/
+          mkdir -p media/voices/stories
+          find recorded -name '*.mp3' -exec mv {} media/voices/stories/ \;
           node scripts/story-voices.js index recorded
           GH_TOKEN="${{ github.token }}" scripts/save-when-ready.sh "Record story narration" media/voices src/story-voice-index.js

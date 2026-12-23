@@ -120,3 +120,9 @@ test("the page loads code only from this site, and the build uses nothing that i
   for (const f of fs.readdirSync(path.join(root, ".github/workflows")))
     for (const m of read(".github/workflows/" + f).matchAll(/uses: ([\w./-]+)@/g)) assert.ok(ledger.includes("`" + m[1] + "`"), "docs/DEPENDENCIES.md: " + m[1]);
 });
+test("the repository stays under the 50 MB that the free file service takes", () => {
+  const files = require("node:child_process").execFileSync("git", ["ls-files", "-z"], { cwd: root, encoding: "utf8", maxBuffer: 1e8 }).split("\0").filter(Boolean),
+    bytes = files.reduce((sum, f) => sum + (fs.existsSync(path.join(root, f)) ? fs.statSync(path.join(root, f)).size : 0), 0);
+  // Past the limit, jsDelivr refuses every file. Recordings and photos would come from Render, which has a monthly limit.
+  assert.ok(bytes < 47e6, (bytes / 1e6).toFixed(1) + " MB. Media is the biggest part.");
+});

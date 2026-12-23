@@ -40,7 +40,7 @@ A short checklist for anything new (roadmap items 212, 215 and 230). The tests c
 ## When something changes later
 
 - Keep the id. Saved places, endings and recordings use it.
-- A changed line loses its recording and uses the device's voice until the "Story voices" workflow runs again.
+- 68 stories have a recording (the groups in `scripts/story-voices.js`). In those, a changed line uses the device's voice until the "Story voices" workflow runs again. All other stories always use the device's voice.
 - An ending that is gone is dropped from someone's list. Nothing else of theirs is lost **(T)**.
 - Run `node scripts/story-list.js`, `node scripts/search-list.js` and `node scripts/story-manifest.js`.
 

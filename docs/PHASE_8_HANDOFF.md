@@ -32,7 +32,7 @@ Also new: the chapter list has pictures, each job has a button to its hands-on t
 
 **Next**
 
-1. Done: all 388 stories have recordings, and the saved screen pictures are up to date (December 23). After changing story text, run "Story voices" again. It keeps the voice between runs now.
+1. **Voices:** 68 stories have a recording (the groups in `scripts/story-voices.js`). The other 320, with all the new ones, are read by the device's own voice. That is on purpose: a recorded story is about 0.25 MB, the repository is at 42 MB, and jsDelivr stops serving it at 50 MB. The "Story voices" workflow now records only stories whose words changed. Before today it made all 68 again each time, and each round stayed in the history. The saved screen pictures are up to date.
 2. [After item 500](roadmap/after-500.md): styles that load with their feature, and stories that load by part of life. Ask Sean before joining or retiring the older town activities.
 
 ## Phone fixing · December 23, 2026 (Codex): phone troubleshooting and feature growth
