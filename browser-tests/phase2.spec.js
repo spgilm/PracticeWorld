@@ -9,7 +9,7 @@ test("job tracks show a routine and stories, and the routine opens in My day",as
   await press(page,"Work and community skills");
   const dialog=page.getByRole("dialog",{name:"Work and community practice"});
   await group(dialog,"Job tracks");
-  await expect(dialog.locator(".track-entry")).toHaveCount(15);
+  await expect(dialog.locator(".track-entry")).toHaveCount(21);
   await press(dialog,"Custodial");
   await expect(dialog.locator(".track-routine")).toContainText("Clean a restroom");
   await expect(dialog.locator(".lesson-entry")).toHaveCount(3);
