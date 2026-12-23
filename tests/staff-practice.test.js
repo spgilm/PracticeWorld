@@ -67,5 +67,5 @@ test("team plan: codes only, least-finished courses first, and a saved plan is c
 });
 test("the eighteen newer courses each have sources, an ethics part and a place in a path",()=>{
   for(const id of ["falls","skin","lifting","mental-health","hydration","pain","families","assistive-tech","stepping-back","faith-culture","social-media","working-alone","money-help","staff-changes","couples","personal-care","doctor-visits","support-plan"]){ const c=courses.find(x=>x.id===id); assert.ok(c,id); assert.ok(c.refs.length,id+" has a source"); assert.ok(practices[id].every(p=>parts.some(x=>x.id===p))); assert.ok(L.paths.some(p=>L.courses(p).includes(id))); }
-  assert.equal(courses.length,47); assert.match(fs.readFileSync(path.join(__dirname,"../README.md"),"utf8"),/47 searchable courses/);
+  assert.equal(courses.length,47); assert.match(fs.readFileSync(path.join(__dirname,"../README.md"),"utf8"),/47 short courses/);
 });

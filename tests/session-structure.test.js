@@ -24,7 +24,7 @@ test("pause lifecycle preserves mode-specific transition and cancellation order"
     mode:"market-play", marketGame:{}, marketPlay:{transition}, paused:false, response:"",
     render:()=>events.push("render"), focusTitle:()=>events.push("focus"),
     stopSpeech:()=>events.push("stop"), announce:()=>events.push("announce"),
-    life:{}, L:{pause:s=>{events.push("life pause");return {...s,paused:true};}}
+    life:{}, lifeSim:{pause:s=>{events.push("life pause");return {...s,paused:true};}}
   });
   vm.runInContext(read("src/session.js"), c);
   c.pausePracticeSession(); assert.equal(c.marketGame.paused,true);
