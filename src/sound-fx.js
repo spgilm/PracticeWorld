@@ -33,12 +33,24 @@ const soundFx = (() => {
     warehouse: { noise: [160, 0.6, 0.018] },
     kitchen: { noise: [700, 0.6, 0.01] }
   };
+  /** The kinds of sounds, each with its own switch. Reading aloud is separate and has its own controls. */
+  const kinds = Object.freeze([
+    ["taps", "Taps on buttons"],
+    ["chimes", "Chimes and rings"],
+    ["places", "Sounds of a place"]
+  ]);
+  const kindOf = name => (name === "tap" ? "taps" : ["chime", "whoosh", "ring"].includes(name) ? "chimes" : "places");
   const settings = () => {
     try {
       const v = JSON.parse(localStorage.getItem(KEY) || "{}");
-      return { on: v.on === true, volume: Number.isFinite(v.volume) ? Math.min(1, Math.max(0, v.volume)) : 0.6 };
+      return {
+        on: v.on === true,
+        volume: Number.isFinite(v.volume) ? Math.min(1, Math.max(0, v.volume)) : 0.6,
+        // Each kind can be off on its own (item 288).
+        off: Array.isArray(v.off) ? v.off.filter(k => kinds.some(([id]) => id === k)) : []
+      };
     } catch {
-      return { on: false, volume: 0.6 };
+      return { on: false, volume: 0.6, off: [] };
     }
   };
   const save = v => {
@@ -63,6 +75,7 @@ const soundFx = (() => {
   }
   /** Play a short named tone. */
   function play(name, { asked = false, busy = 1 } = {}) {
+    if (!asked && settings().off.includes(kindOf(name))) return false;
     const t = tones[name],
       c = t && context(asked);
     if (!c) return false;
@@ -91,6 +104,7 @@ const soundFx = (() => {
    */
   function ambient(kind, { recipe = ambience[kind], busy = 1, most, asked = false } = {}) {
     endBed();
+    if (!asked && settings().off.includes("places")) return false;
     const c = recipe && context(asked);
     if (!c) return false;
     const buffer = c.createBuffer(1, c.sampleRate * 2, c.sampleRate),
@@ -156,6 +170,8 @@ const soundFx = (() => {
   }
   const api = {
     KEY,
+    kinds,
+    kindOf,
     tones,
     ambience,
     settings,
@@ -196,6 +212,18 @@ const soundFx = (() => {
         if (!on) stopAmbient();
       }
     });
+    for (const [id, label] of kinds)
+      practiceSettings.register({
+        id: "sound-" + id,
+        label: label + " (when gentle sounds are on)",
+        type: "toggle",
+        get: () => !settings().off.includes(id),
+        set: on => {
+          const off = settings().off.filter(k => k !== id);
+          save({ ...settings(), off: on ? off : [...off, id] });
+          if (!on && id === "places") stopAmbient();
+        }
+      });
     practiceSettings.register({
       id: "sound-volume",
       label: "Sound volume",

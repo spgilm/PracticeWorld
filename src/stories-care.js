@@ -471,7 +471,7 @@ const storiesCare = (() => {
       "Alex starts. It’s loud. You don’t like it.",
       c("Put my hand up", "stopped", "The noise stops right away.", ["onemore", "“Just two more seconds,” says Alex. The noise goes on."]),
       c("Hold on", "tense", "Your hands hurt from holding the chair."),
-      c("Turn my head away", "stopped", "Alex stops. “Is that a stop?” she asks. You nod.")
+      c("Turn my head away", "stopped", "Alex stops. “Is that a stop?” he asks. You nod.")
     ),
     onemore: n(
       "That wasn’t the deal.",
@@ -486,7 +486,7 @@ const storiesCare = (() => {
     ),
     stopped: n(
       "It’s quiet. “What would help?” asks Alex.",
-      c("“Show me the tool first”", "slow", "She lets you hold it. She turns it on in the air."),
+      c("“Show me the tool first”", "slow", "He lets you hold it. He turns it on in the air."),
       c("Headphones", "slow", "Your song is louder than the drill."),
       c("“Count to five, then stop”", "slow", "“One, two, three, four, five. Stop,” says Alex. You do that six times."),
       c("“I want to finish another day”", "another", "“Then I’ll make it safe for now, and we’ll go on next week,” says Alex.")
@@ -494,7 +494,7 @@ const storiesCare = (() => {
     over: n(
       "“All done!” says Alex. “How was that?”",
       c("“Too long. I needed a break”", "note", "“I’ll write it down,” says Alex. “A break every minute, next time.”"),
-      c("“Okay”", "note", "Alex looks at your hands. “Next time, we’ll go slower,” she says.")
+      c("“Okay”", "note", "Alex looks at your hands. “Next time, we’ll go slower,” he says.")
     ),
     slow: end("It took twice as long, and that was fine. It was your mouth and your pace."),
     another: end("You go back on Tuesday. The second time, you know the sound."),

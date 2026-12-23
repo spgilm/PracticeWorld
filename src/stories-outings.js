@@ -549,8 +549,8 @@ const storiesOutings = (() => {
     "Voting day · You signed up last month. The letters on the ballot are small.",
     {
       start: n(
-        "Jordan, a poll worker, finds your name. She looks at the friend who came with you. “Will you vote for him?” she asks.",
-        c("Say “I vote for myself”", "how", "“Of course. I’m sorry,” says Jordan. She turns to you."),
+        "Jordan, a poll worker, finds your name. He looks at the friend who came with you. “Will you vote for him?” he asks.",
+        c("Say “I vote for myself”", "how", "“Of course. I’m sorry,” says Jordan. He turns to you."),
         c("Ask what help I can get", "how", "“A machine that reads it to you, or a person you choose,” says Jordan."),
         c("Go home", "leave", "You’re at the door. You haven’t voted.")
       ),
@@ -588,7 +588,7 @@ const storiesOutings = (() => {
       ),
       leave: n(
         "Your friend asks, “Do you want to vote? It’s up to you.”",
-        c("Go back in", "how", "Jordan is still there. “Welcome back,” she says to you."),
+        c("Go back in", "how", "Jordan is still there. “Welcome back,” he says to you."),
         c("Ask about voting from home next time", "mail", "“I have a paper about that,” says Jordan."),
         c("Not this time", "nope", "“Okay,” he says. “It’s your choice.”")
       ),

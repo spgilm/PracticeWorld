@@ -30,6 +30,13 @@ A short checklist for anything new (roadmap items 212, 215 and 230). The tests c
 - Sentences of up to 20 words **(T)**. Plain words. Curly quotes **(T)**.
 - The player side is in English. Staff text needs a row in Spanish, Brazilian Portuguese and Haitian Creole **(T)**, marked as not reviewed until a native speaker has read it.
 
+## The pictures
+
+- The picture shows where the step happens and who is there. When a part moves, say so with `at` and `with`.
+- Use a place that exists in `src/places-art.js`. A new place needs its drawing, its talk board page and its name for screen readers.
+- Don't add a picture only to fill space. If the picture and the words disagree, the words are right and the picture has to change.
+- Never put a feeling on someone's face that the words don't show.
+
 ## When something changes later
 
 - Keep the id. Saved places, endings and recordings use it.

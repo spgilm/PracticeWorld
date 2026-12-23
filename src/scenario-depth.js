@@ -215,7 +215,7 @@ skill-out-vote|privacy|At dinner, someone asks who you voted for.|Say it’s pri
 skill-out-crossing|safety|The new light works, but cars still turn in front of you.|Wait until the cars have stopped|Tell the town what I see
 skill-out-visit|health|The clinic calls. They want to move your next visit to the morning.|Say mornings don’t work for me|Ask about a ride for that time
 skill-out-storm|safety|Another day, you’re out on your own when the sky gets dark.|Go into the nearest building|Check the alert on my phone
-skill-tg-invite|social|Two weeks later, Jordan invites you to something you don’t like.|Say no kindly, and thank her|Offer something we’d both like
+skill-tg-invite|social|Two weeks later, Jordan invites you to something you don’t like.|Say no kindly, and thank him|Offer something we’d both like
 skill-tg-changed|boundary|Next time, you’re the one who wants to let go.|Say “I need a break”|Let go and step back
 skill-tg-pace|social|A new friend sends you twenty messages a day.|Tell them how many I like|Answer once, in the evening
 skill-tg-meant|social|The next plan says “the usual place.”|Ask which one, and send a picture|Say the street name

@@ -51,9 +51,11 @@ const scanKit = (() => {
       : state.level === "items"
         ? [groups[state.row]?.[state.item]].filter(i => i !== undefined)
         : groups[state.row] || [];
+  /** Rows with an answer in them first, then the rest. Both parts keep their order (item 294). */
+  const answersFirst = (groups, isAnswer) => [...groups.filter(g => g.some(isAnswer)), ...groups.filter(g => !g.some(isAnswer))];
   /** How full the dwell ring is, 0 to 1. */
   const dwell = (started, now, time) => Math.max(0, Math.min(1, (now - started) / time));
-  return { LOOPS, rows, start, next, pick, shown, dwell };
+  return { LOOPS, rows, start, next, pick, shown, answersFirst, dwell };
 })();
 if (typeof module === "object" && module.exports) module.exports = scanKit;
 
@@ -64,6 +66,9 @@ if (typeof window !== "undefined")
     const mode = practiceSettings.choice("practiceworld.scan-mode.v1", "off", ["off", "auto", "step", "dwell"]);
     const speed = practiceSettings.choice("practiceworld.scan-speed.v1", "1500", ["800", "1500", "2500", "4000"]);
     const byRow = practiceSettings.flag("practiceworld.scan-rows.v1", true);
+    const first = practiceSettings.choice("practiceworld.scan-first.v1", "top", ["top", "answers"]);
+    const ANSWERS =
+      ".lesson-choices,.goal-grid,.sort-items,.sort-bins,.kit-choices,.word-choices,.odd-choices,.talk-grid,.world-quick,.main-street-grid";
     const rest = practiceSettings.choice("practiceworld.dwell-time.v1", "1000", ["600", "1000", "1500", "2000"]);
     const CONTROLS = "button,a[href],input,select,textarea,summary";
     let state = scanKit.start(),
@@ -99,6 +104,7 @@ if (typeof window !== "undefined")
         return { top: r.top, left: r.left, height: r.height };
       });
       groups = byRow.get() ? scanKit.rows(boxes) : items.map((_, i) => [i]);
+      if (first.get() === "answers") groups = scanKit.answersFirst(groups, i => Boolean(items[i].closest(ANSWERS)));
     }
     function paint() {
       document.querySelectorAll(".scan-row,.scan-now").forEach(n => n.classList.remove("scan-row", "scan-now"));
@@ -286,6 +292,21 @@ if (typeof window !== "undefined")
       set: v => {
         speed.set(v);
         clock();
+      }
+    });
+    practiceSettings.register({
+      id: "scan-first",
+      group: GROUP,
+      label: "What to scan first",
+      type: "select",
+      options: [
+        ["top", "From the top of the page"],
+        ["answers", "The answers, then the rest"]
+      ],
+      get: first.get,
+      set: v => {
+        first.set(v);
+        apply();
       }
     });
     practiceSettings.register({

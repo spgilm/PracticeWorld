@@ -6,8 +6,8 @@ Sizes are what a visitor downloads: without comments, and after compression. The
 
 | At the start | Files | Size | Compressed |
 | --- | --- | --- | --- |
-| Scripts | 111 (joined into 4) | 728.2 KB | 222.0 KB |
-| Styles | 9 (joined into 1) | 277.0 KB | 60.5 KB |
+| Scripts | 111 (joined into 4) | 732.0 KB | 223.1 KB |
+| Styles | 9 (joined into 1) | 277.9 KB | 60.8 KB |
 
 | Group | Loads first | Files | Size | Compressed |
 | --- | --- | --- | --- | --- |
@@ -16,6 +16,7 @@ Sizes are what a visitor downloads: without comments, and after compression. The
 | **adventures** | – | [adventures.js](../src/adventures.js), [ui-adventure.js](../src/ui-adventure.js) | 10.8 KB | 3.9 KB |
 | **personalRooms** | – | [ui-personal.js](../src/ui-personal.js) | 12.6 KB | 4.5 KB |
 | **stickerBook** | – | [ui-sticker-book.js](../src/ui-sticker-book.js) | 1.1 KB | 0.6 KB |
+| **comfort** | – | [ui-comfort.js](../src/ui-comfort.js) | 6.4 KB | 2.6 KB |
 | **search** | – | [search-index.js](../src/search-index.js), [search-list.js](../src/search-list.js), [ui-search.js](../src/ui-search.js) | 63.0 KB | 17.4 KB |
 | **linkCode** | – | [link-code.js](../src/link-code.js) | 1.2 KB | 0.6 KB |
 | **switchKeyboard** | – | [switch-keyboard.js](../src/switch-keyboard.js), [ui-switch-keyboard.js](../src/ui-switch-keyboard.js) | 8.1 KB | 3.4 KB |

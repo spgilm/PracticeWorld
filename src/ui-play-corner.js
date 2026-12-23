@@ -38,20 +38,36 @@ const playCorner = (() => {
     if (i >= 0) tiles[i] = tile;
     else tiles.push(tile);
   }
+  /** Up to eight tiles someone put first, in their own order. Each player has their own (item 319). */
+  const FAVORITES = "practiceworld.my-tiles.v1";
+  const favorites = () => {
+    try {
+      const v = JSON.parse(localStorage.getItem(FAVORITES) || "[]");
+      return (Array.isArray(v) ? [...new Set(v)] : []).filter(id => tiles.some(t => t.id === id)).slice(0, 8);
+    } catch {
+      return [];
+    }
+  };
   const groupOf = id => groups.find(g => g.ids.includes(id)) || groups[0];
   /** One page's groups. @param {string} page "play" or "skills". */
   function section(page = "play") {
     const box = el("div", undefined, "play-corner");
     box.dataset.catalog = page === "play" ? "play-corner" : "skill-corner";
     // What someone likes comes first, inside each group.
-    const ordered = globalThis.interestTags ? interestTags.rank(tiles, interestTags.load()) : tiles;
-    for (const group of groups.filter(g => g.page === page)) {
+    const ordered = globalThis.interestTags ? interestTags.rank(tiles, interestTags.load()) : tiles,
+      first = favorites(),
+      mine = { page: "play", title: "My favorites", ids: first };
+    for (const group of [...(page === "play" && first.length ? [mine] : []), ...groups.filter(g => g.page === page)]) {
       const part = el("section"),
         h = el("h3", group.title),
         grid = el("div", undefined, "picture-row picture-row-small play-corner-grid");
       h.id = "group-" + group.title.toLowerCase().replaceAll(" ", "-");
       part.setAttribute("aria-labelledby", h.id);
-      for (const t of ordered.filter(t => groupOf(t.id) === group)) {
+      const here =
+        group === mine
+          ? first.map(id => tiles.find(t => t.id === id))
+          : ordered.filter(t => groupOf(t.id) === group && !first.includes(t.id));
+      for (const t of here) {
         const b = worldTile(t.label, t.open, t.icon, t.tone);
         b.classList.add("play-corner-tile");
         b.dataset.tile = t.id;
@@ -65,5 +81,5 @@ const playCorner = (() => {
     }
     return box;
   }
-  return { register, section, tiles, groups };
+  return { register, section, tiles, groups, FAVORITES, favorites };
 })();

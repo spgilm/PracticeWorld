@@ -23,7 +23,7 @@ Roadmap items 456–470. December 22, 2026. [The data map](DATA_MAP.md) lists ev
 | --- | --- | --- | --- |
 | Talk board message | stays while the app is open | Clear, with Undo | gone |
 | "Say it my way" | gone | erase it | gone |
-| Comic, picture, painting or story maker | asks first if something changed | "All comics", "All pictures" | gone unless it was kept |
+| Comic, picture, painting or story maker | gone, except what was kept. Going back to the list asks first | "All comics", "All pictures" | gone unless it was kept |
 | Staff note, handoff or plan | gone | go back | gone. It can be printed |
 | A note about a story | stays only after "Save my note" | "Delete my note" | stays if saved |
 

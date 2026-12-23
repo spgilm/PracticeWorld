@@ -94,3 +94,10 @@ test("a pick that isn’t there is refused, and the state before it doesn’t ch
     assert.deepEqual(s, copy);
   }
 });
+test("scanning: answers can come first, every control stays, and each part keeps its order", () => {
+  const { answersFirst } = require("../src/scanner.js"),
+    groups = [[0, 1], [2], [3, 4], [5], [6]],
+    answers = new Set([2, 5]);
+  assert.deepEqual(answersFirst(groups, i => answers.has(i)), [[2], [5], [0, 1], [3, 4], [6]]);
+  assert.deepEqual(answersFirst(groups, () => false), groups);
+});

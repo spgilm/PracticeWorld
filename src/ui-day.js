@@ -673,6 +673,16 @@ const dayWorkspace = (() => {
     const header = el("div", undefined, "audio-tools-header");
     header.append(heading, dialogExit(dialog, "Close " + title));
     dialog.append(header);
+    if (practiceSettings.flag("practiceworld.one-hand.v1", false).get()) {
+      const foot = el("div", undefined, "one-hand-foot");
+      foot.append(
+        button("Talk board", () => openTalkBoard()),
+        button("Quiet space", () => openQuietSpace()),
+        button("Close", () => dialog.close(), "vs-primary")
+      );
+      dialog.classList.add("has-foot");
+      dialog.append(foot);
+    }
     document.body.append(dialog);
     dialog.addEventListener("close", () => dialog.remove(), { once: true });
     dialog.showModal();

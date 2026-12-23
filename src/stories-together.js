@@ -32,48 +32,48 @@ const storiesTogether = (() => {
 
   add("tg-invite", "Would you like to come?", "cafe", ["Jordan"], "Saturday · Free movie in the park. You’d like to go with Jordan.", {
     start: n(
-      "Jordan is on a break. You’ve talked a few times. You like her.",
+      "Jordan is on a break. You’ve talked a few times. You like him.",
       c("“There’s a movie on Saturday. Want to come?”", "yes", "“I’d love to,” says Jordan. “What time?”", [
         "no",
         "“I can’t on Saturday,” says Jordan."
       ]),
-      c("Show her the poster on my phone", "yes", "“Oh, I like that one!” says Jordan."),
+      c("Show him the poster on my phone", "yes", "“Oh, I like that one!” says Jordan."),
       c("Say nothing today", "wait", "You go home. You think about it all evening.")
     ),
     no: n(
-      "She smiles, but she doesn’t say why.",
+      "He smiles, but he doesn’t say why.",
       c("“Okay. Maybe another time”", "later", "“Maybe,” says Jordan. “Thanks for asking me.”"),
       c("“How about Sunday, then?”", "sunday", "“Hmm,” says Jordan. “I’m not sure about Sunday.”"),
-      c("“Why not?”", "why", "Jordan looks at her cup.")
+      c("“Why not?”", "why", "Jordan looks at his cup.")
     ),
     why: n(
-      "“I just can’t,” she says. She seems uncomfortable.",
-      c("“That’s fine. You don’t have to say why”", "later", "“Thank you,” she says. She looks relieved."),
-      c("Talk about something else", "later", "“Did you see the big dog outside?” you ask. She laughs.")
+      "“I just can’t,” he says. He seems uncomfortable.",
+      c("“That’s fine. You don’t have to say why”", "later", "“Thank you,” he says. He looks relieved."),
+      c("Talk about something else", "later", "“Did you see the big dog outside?” you ask. He laughs.")
     ),
     sunday: n(
-      "You asked twice. She isn’t saying yes.",
+      "You asked twice. He isn’t saying yes.",
       c("“No problem. You know where to find me”", "later", "“I do,” says Jordan."),
-      c("“Come on, it’ll be fun!”", "push", "“I said I don’t know,” says Jordan. Her voice is short.")
+      c("“Come on, it’ll be fun!”", "push", "“I said I don’t know,” says Jordan. His voice is short.")
     ),
     push: n(
       "It got quiet between you.",
-      c("“Sorry. I asked too many times”", "later", "“It’s okay,” she says. “Thanks for saying that.”"),
+      c("“Sorry. I asked too many times”", "later", "“It’s okay,” he says. “Thanks for saying that.”"),
       c("Go back to my table", "space", "You both need a minute.")
     ),
     yes: n(
-      "“Can my cousin come, too?” she asks.",
+      "“Can my cousin come, too?” he asks.",
       c("“Sure”", "three", "“Great! He brings good snacks,” says Jordan."),
-      c("“I’d like it to be just us”", "just", "Jordan thinks about it. “Okay,” she says. “Just us, then.”", [
+      c("“I’d like it to be just us”", "just", "Jordan thinks about it. “Okay,” he says. “Just us, then.”", [
         "three",
         "“I’d feel better with him there,” says Jordan. “Okay, all three,” you say."
       ]),
-      c("“Let me think about it”", "three", "In the evening, you text her: “Yes, bring him.”")
+      c("“Let me think about it”", "three", "In the evening, you text him: “Yes, bring him.”")
     ),
     wait: {
       ...n(
         "Jordan is there again. The movie is tomorrow.",
-        c("Ask her now", "yes", "“Tomorrow? Yes!” says Jordan. “I have no plans.”", ["no", "“I just made plans,” says Jordan. “Sorry.”"]),
+        c("Ask him now", "yes", "“Tomorrow? Yes!” says Jordan. “I have no plans.”", ["no", "“I just made plans,” says Jordan. “Sorry.”"]),
         c("Go on my own", "alone", "You don’t need company to see a movie.")
       ),
       time: "On Friday"
@@ -307,29 +307,29 @@ const storiesTogether = (() => {
     "Messages · Riley: “Dinner on Friday? I can cook at my place!” You’ve met once.",
     {
       start: n(
-        "You like Riley. You don’t know him well yet.",
+        "You like Riley. You don’t know her well yet.",
         c("“Can we meet at a café first?”", "cafe", "“Sure!” writes Riley. “Which one?”", [
           "presses",
           "“Don’t you trust me?” writes Riley."
         ]),
         c("Ask a friend what they think", "friend", "“Somewhere with other people is good for now,” says your friend."),
-        c("“Okay, your place”", "place", "“Great! I’ll pick you up at seven,” he writes.")
+        c("“Okay, your place”", "place", "“Great! I’ll pick you up at seven,” she writes.")
       ),
       presses: n(
         "That doesn’t feel good to read.",
-        c("“I want to know you better first”", "cafe", "“That’s fair,” he writes. “Sorry. Café is good.”"),
-        c("“No café, no date”", "stop", "He doesn’t write back."),
+        c("“I want to know you better first”", "cafe", "“That’s fair,” she writes. “Sorry. Café is good.”"),
+        c("“No café, no date”", "stop", "She doesn’t write back."),
         c("Show it to someone I trust", "friend", "“You don’t have to explain,” they say. “A good date says okay.”")
       ),
       friend: n(
         "“What would feel good to you?” they ask.",
-        c("A café, on Saturday afternoon", "cafe", "You write to Riley. He says yes."),
+        c("A café, on Saturday afternoon", "cafe", "You write to Riley. She says yes."),
         c("Bring a friend along the first time", "double", "“Good idea,” writes Riley. “I’ll bring my sister.”"),
         c("Not going at all", "stop", "You write: “I’ve changed my mind. Take care.”")
       ),
       place: n(
-        "You think about it. His place is far from the bus, and he’d be driving.",
-        c("Change it: “Let’s meet downtown”", "cafe", "“No problem,” he writes."),
+        "You think about it. Her place is far from the bus, and she’d be driving.",
+        c("Change it: “Let’s meet downtown”", "cafe", "“No problem,” she writes."),
         c("Ask my friend about it", "friend", "“How would you get home?” they ask."),
         c("Tell someone where I’ll be, and take my own ride", "own", "You send the address to your friend. You book a ride for nine.")
       ),
@@ -340,7 +340,7 @@ const storiesTogether = (() => {
           "It’s going well. After an hour, Riley says, “Want to go for a drive?”",
           c("“Not today. I’m taking the bus home”", "good", "“Okay,” says Riley. “I had fun.”"),
           c("“Let’s walk around the block instead”", "good", "It’s sunny. You look at shop windows."),
-          c("“I’m ready to go home now”", "good", "“Sure,” says Riley. He doesn’t push.", [
+          c("“I’m ready to go home now”", "good", "“Sure,” says Riley. She doesn’t push.", [
             "push",
             "“Come on, don’t be boring,” says Riley."
           ])
@@ -356,14 +356,14 @@ const storiesTogether = (() => {
         "home",
         "On Friday night",
         n(
-          "Dinner is good. At half past eight, he says, “Stay longer!”",
+          "Dinner is good. At half past eight, she says, “Stay longer!”",
           c("“My ride comes at nine”", "good", "“Next time, then,” says Riley."),
           c("Call my friend from the bathroom", "good", "“Are you okay?” they ask. You are. You just want to go home.")
         ),
         ["Riley"]
       ),
       good: end("You had your own way home, and someone knew where you were. You can think about a second date."),
-      double: end("Four people and a lot of fries. You got to know him without being alone."),
+      double: end("Four people and a lot of fries. You got to know her without being alone."),
       stop: end("You listened to yourself. Someone who is right for you will be fine with “no.” Tell someone you trust how it went.")
     }
   );

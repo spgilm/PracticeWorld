@@ -9,8 +9,8 @@ const practiceSettings = (() => {
   const places = {
     [READING]: [],
     Stories: ["reading", "choices", "story-help"],
-    Sounds: ["sounds", "sound-volume"],
-    "Home and town": ["simple", "guide", "interests", "goals", "celebrate", "sky", "real-photos"],
+    Sounds: ["sound-check", "sounds", "sound-taps", "sound-chimes", "sound-places", "sound-volume"],
+    "Home and town": ["look-preview", "my-tiles", "simple", "guide", "interests", "goals", "celebrate", "sky", "real-photos"],
     "Keyboard, switch and eye gaze": [],
     [DEVICE]: ["players", "account", "share-setup", "no-count"],
     Supporters: ["supporter-corner", "supporter", "job-coach", "setup", "ai-partner"],

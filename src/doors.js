@@ -9,6 +9,7 @@ const practiceDoors = (() => {
     stories: ["openSkillsPractice"],
     personalRooms: ["openPersonal"],
     stickerBook: ["openStickerBook"],
+    comfort: ["openLookPreview", "openSoundCheck", "openMyTiles"],
     depth: ["openScenarioFollowup"],
     storyMaker: ["openStoryMaker", "openSharedStory"],
     phone: ["openPracticePhone"],
@@ -77,12 +78,30 @@ const practiceDoors = (() => {
       }
     );
   }
+  /** A slow or lost connection: the page stays as it is, with a note and a way to try again (item 274). */
+  function offerRetry(again) {
+    document.querySelector(".load-retry")?.remove();
+    const note = el("aside", undefined, "load-retry"),
+      shut = run => () => {
+        note.remove();
+        run?.();
+      };
+    note.setAttribute("aria-label", "That could not load");
+    note.append(
+      el("p", "That could not load. Your place here is safe."),
+      button("Try again", shut(again), "vs-primary"),
+      button("Not now", shut())
+    );
+    ([...document.querySelectorAll("dialog[open]")].pop() || document.body).append(note);
+    note.querySelector("button").focus();
+  }
   /** A stand-in for one function. A second tap while it is loading does nothing. */
   function door(name, group) {
     let opening = null;
     const stand = (...args) =>
       (opening ||= load(group).then(ok => {
         opening = null;
+        if (!ok) offerRetry(() => stand(...args));
         const real = globalThis[name];
         return ok && real !== stand ? real(...args) : undefined;
       }));
@@ -214,6 +233,19 @@ if (typeof window !== "undefined") {
     type: "toggle",
     get: remember.get,
     set: remember.set
+  });
+  practiceSettings.register({ id: "look-preview", label: "Try a look before keeping it", type: "action", run: () => openLookPreview() });
+  practiceSettings.register({ id: "my-tiles", label: "My favorites on the Play page", type: "action", run: () => openMyTiles() });
+  practiceSettings.register({ id: "sound-check", label: "Check the voice", type: "action", run: () => openSoundCheck() });
+  // For one hand: Close and the two helpers are at the end of each window, too (item 262).
+  const reach = practiceSettings.flag("practiceworld.one-hand.v1", false);
+  practiceSettings.register({
+    id: "one-hand",
+    label: "Close, talk board and quiet space at the bottom of each window, too",
+    type: "toggle",
+    group: practiceSettings.READING,
+    get: reach.get,
+    set: reach.set
   });
   const idea = practiceSettings.flag("practiceworld.daily-idea.v1", true);
   practiceSettings.register({
