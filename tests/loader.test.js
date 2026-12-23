@@ -53,3 +53,22 @@ test("a group loads what it needs first, each group once, and the needs never go
     for(const n of order) for(const other of loader.needs[n]||[]) assert.ok(order.indexOf(other)<order.indexOf(n),other+" before "+n);
   }
 });
+
+test("after a load that stopped halfway, trying again runs only what is missing",async()=>{
+  const ran=[], real=globalThis.document;
+  let down=/bundles\/together|ui-together/;
+  globalThis.document={createElement:tag=>({tag,remove(){}}),head:{append:n=>{
+    if(n.tag!=="script") return;
+    queueMicrotask(()=>{ if(down.test(n.src)) n.onerror(); else { ran.push(n.src); n.onload(); } });
+  }}};
+  globalThis.practiceBuild={commit:null,bundles:["together","picks"]};
+  try{
+    await assert.rejects(loader.loadGroup("together"));
+    down=/$^/;
+    await loader.loadGroup("together");
+    assert.deepEqual(ran.filter(s=>/together/.test(s)),["src/together.js","src/ui-together.js"],"the first file isn't run twice, and the joined file isn't run over it");
+  }finally{
+    delete globalThis.practiceBuild;
+    if(real) globalThis.document=real; else delete globalThis.document;
+  }
+});

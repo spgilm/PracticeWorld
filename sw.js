@@ -4,28 +4,53 @@
  *  1. On install, the page and every script it loads are saved, so PracticeWorld opens without a connection.
  *  2. Once the page is idle it asks for "extras": the Staff academy, state rules, translations, pictures and other pages.
  *     Only files whose hash changed in manifest.json are fetched again. Scripts that are also in a joined file are skipped.
+ *     The page and the scripts it starts with are kept as one set: a dropped connection leaves the whole older set, never half of each.
  *  3. Recorded voices are bigger, so they are saved only when someone asks for them.
  */
 const CORE = "practiceworld-offline-v2",
   VOICES = "practiceworld-voices-v1",
-  RECORD = "offline-record.json";
+  RECORD = "offline-record.json",
+  SET = "offline-first.json";
 const isVoice = path => /^src\/dialogue-(clips|extra)-\d+\.js$/.test(path);
 const isExtra = path =>
   !isVoice(path) &&
   (/^(src|media\/photos)\/.+\.(js|svg|png|jpg|webp|woff2|json)$/.test(path) ||
     /^(about|whats-new|case-study|credits|stats|branches)\.html$|^(pages\.(css|js)|branches\.js(on)?|dark\.css)$/.test(path));
 
+const files = async () => (await (await fetch("manifest.json", { cache: "no-cache" })).json()).filter(file => !file.joined);
+/** The names in the saved first set, and which version it is. Null before the first save. */
+let knownSet = null;
+async function firstSet() {
+  if (!knownSet) {
+    const saved = await (await caches.open(CORE)).match(SET);
+    knownSet = saved ? await saved.json() : null;
+  }
+  return knownSet;
+}
+const versionOf = (list, names) => names.map(name => list.find(file => file.path === name)?.sha256 || "").join(" ");
+/** Downloads the page and everything it starts with, and only then puts all of it in place of the older set. */
+async function saveFirstSet(list) {
+  const whole = async path => {
+    const response = await fetch(path, { cache: "no-cache" });
+    if (!response.ok) throw new Error(path);
+    const headers = new Headers(response.headers);
+    // The body is unpacked by now.
+    for (const name of ["content-encoding", "content-length"]) headers.delete(name);
+    return { path, body: await response.arrayBuffer(), headers };
+  };
+  const page = await whole("index.html"),
+    scripts = [...new TextDecoder().decode(page.body).matchAll(/src="(src\/[^"]+\.js)"/g)].map(m => m[1]),
+    names = ["index.html", "style.css", "manifest.webmanifest", "src/icons/icon-192.png", ...scripts],
+    parts = [page, { ...page, path: "./" }, ...(await Promise.all(names.slice(1).map(whole)))],
+    cache = await caches.open(CORE),
+    set = { names, version: versionOf(list, names) };
+  await Promise.all(parts.map(part => cache.put(part.path, new Response(part.body, { headers: part.headers }))));
+  await cache.put(SET, new Response(JSON.stringify(set), { headers: { "Content-Type": "application/json" } }));
+  knownSet = set;
+}
+
 self.addEventListener("install", event => {
-  event.waitUntil(
-    (async () => {
-      const cache = await caches.open(CORE);
-      const page = await fetch("index.html", { cache: "no-cache" });
-      const html = await page.clone().text();
-      await cache.put("index.html", page);
-      const scripts = [...html.matchAll(/src="(src\/[^"]+\.js)"/g)].map(m => m[1]);
-      await cache.addAll(["./", "style.css", "manifest.webmanifest", "src/icons/icon-192.png", ...scripts]);
-    })()
-  );
+  event.waitUntil(files().then(saveFirstSet));
   self.skipWaiting();
 });
 self.addEventListener("activate", event => {
@@ -39,8 +64,13 @@ self.addEventListener("activate", event => {
 
 /** Saves every wanted file into a cache, skipping ones that have not changed. Returns {total, saved, failed}. */
 async function save(name, wanted, report = () => {}) {
-  const cache = await caches.open(name);
-  const list = (await (await fetch("manifest.json", { cache: "no-cache" })).json()).filter(file => !file.joined && wanted(file.path));
+  const cache = await caches.open(name),
+    all = await files(),
+    set = name === CORE ? await firstSet() : null;
+  // If this stops halfway, the older set stays, and the next visit tries again.
+  if (set && set.version !== versionOf(all, set.names)) await saveFirstSet(all).catch(() => {});
+  const inSet = new Set((await firstSet())?.names),
+    list = all.filter(file => wanted(file.path) && !(name === CORE && inSet.has(file.path)));
   const old = await cache.match(RECORD),
     record = old ? await old.json() : {};
   let saved = 0,
@@ -107,8 +137,13 @@ self.addEventListener("fetch", event => {
     fetch(request)
       .then(response => {
         if (response.ok) {
-          const copy = response.clone();
-          event.waitUntil(caches.open(CORE).then(cache => cache.put(request, copy)));
+          const copy = response.clone(),
+            path = url.pathname.slice(new URL("./", self.location.href || self.location.origin + "/").pathname.length) || "index.html";
+          event.waitUntil(
+            firstSet().then(async set => {
+              if (!set?.names.includes(path)) await (await caches.open(CORE)).put(request, copy);
+            })
+          );
         }
         return response;
       })

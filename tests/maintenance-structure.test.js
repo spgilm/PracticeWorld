@@ -19,7 +19,7 @@ test("all runtime JavaScript is loaded exactly once, with shell startup last", (
   assert.equal(lazy.filter(file => loaded.includes(file)).length, 0, "lazy files must not also be in index.html");
   assert.deepEqual([...loaded, ...lazy].sort(), actual.sort());
   assert.equal(loaded.at(-1), "src/app.js");
-  for (const dep of ["ui-utils", "town-leisure", "personal-world", "activities", "audio"]) {
+  for (const dep of ["ui-utils", "personal-world", "activities", "audio"]) {
     assert.ok(loaded.indexOf("src/" + dep + ".js") < loaded.indexOf("src/app.js"));
   }
 });
@@ -28,7 +28,6 @@ test("extracted renderer ownership is unique and each feature loads after its do
   const loaded = scripts();
   const shell = read("src/app.js");
   const modules = [
-    ["ui-leisure", "town-leisure", ["openLeisure", "renderLeisure"]],
     ["ui-aac", "activities", ["installSharedAAC", "resetSharedAAC", "refreshSharedAAC"]]
   ];
   for (const [name, domain, functions] of modules) {
@@ -47,6 +46,13 @@ test("the adventures load when one is picked, and Home lists each one by its rea
   assert.deepEqual(lazy.adventures, ["src/adventures.js", "src/ui-adventure.js"]);
   assert.match(read("src/ui-adventure.js"), /^function renderAdventure\(/m);
   for (const a of adventures) assert.ok(shell.includes('["' + a.id + '", "' + a.title + '"]'), a.id);
+});
+
+test("the older town activities load when one is picked, and the street lists each one by its real name", () => {
+  const { lazy } = require("../src/loader.js"), { places } = require("../src/town-leisure.js"), street = read("src/ui-explore.js");
+  assert.deepEqual(lazy.leisure, ["src/town-leisure.js", "src/ui-leisure.js"]);
+  for (const fn of ["openLeisure", "renderLeisure"]) assert.match(read("src/ui-leisure.js"), new RegExp("^function " + fn + "\\(", "m"));
+  for (const p of places) assert.ok(street.includes(p.id + ': "' + p.title + '"'), p.id);
 });
 
 test("the personal rooms load when one is opened, and the shell keeps no copy of them", () => {

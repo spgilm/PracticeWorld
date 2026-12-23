@@ -9,7 +9,7 @@ permissions:
 jobs:
   speed:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
@@ -23,8 +23,13 @@ jobs:
           for page in index about case-study; do
             npx lighthouse http://127.0.0.1:8000/$page.html --quiet --chrome-flags="--headless=new --no-sandbox" --output=json --output-path=/tmp/$page.json || true
           done
+          npm install --no-save --package-lock=false @playwright/test@1.51.1
+          bash scripts/install-browsers.sh chromium
+          node scripts/startup-report.js | tee /tmp/startup.md | tee -a "$GITHUB_STEP_SUMMARY"
           node scripts/speed-report.js /tmp/index.json /tmp/about.json /tmp/case-study.json | tee -a "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: page-speed
-          path: /tmp/*.json
+          path: |
+            /tmp/*.json
+            /tmp/startup.md

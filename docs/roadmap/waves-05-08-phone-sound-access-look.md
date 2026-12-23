@@ -70,7 +70,7 @@ Escape and a tap outside close a window. In the paint, comic, picture and story 
 | Item | State | Where |
 | --- | --- | --- |
 | 306, 307, 309 | **There before.** Colors, type sizes, spacing and shared parts | `docs/STYLE_GUIDE.md` |
-| 308 | **Partly.** The outcome comes first and "See my choices" is folded. The map of the endings is still open under it | `src/ui-story-player.js` |
+| 308 | **New.** How it ended comes first, then another way to go. The choices, the map and the endings found are folded under it | `src/ui-story-player.js` |
 | 310 | **There before.** Quiet space has its own soft look, and the Calm theme has no movement | `src/ui-quiet-space.js` |
 | 311 | **There before.** Pictures in the dark and high-contrast themes | `browser-tests/screens` |
 | 312 | **There before.** "Fewer pictures" and "Short sentences" | `src/display.js`, `src/reading.js` |

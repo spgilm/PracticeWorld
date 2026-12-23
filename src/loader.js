@@ -26,6 +26,7 @@ const practiceLoader = (() => {
     ],
     qr: ["src/qrcode-vendor.js"],
     adventures: ["src/adventures.js", "src/ui-adventure.js"],
+    leisure: ["src/town-leisure.js", "src/ui-leisure.js"],
     personalRooms: ["src/ui-personal.js"],
     stickerBook: ["src/ui-sticker-book.js"],
     comfort: ["src/ui-comfort.js"],
@@ -342,11 +343,14 @@ const practiceLoader = (() => {
         warm(lazy[name]);
         return loadAll(lazy[name]);
       };
-      const job = bundled(name)
-        ? inject(bundlePath(name)).then(() => {
-            for (const path of lazy[name]) pending.set(path, Promise.resolve());
-          }, separate)
-        : separate();
+      // After a drop halfway, some of the separate files may have run. Running them again in the joined file would stop it.
+      const partly = lazy[name].some(path => pending.has(path));
+      const job =
+        bundled(name) && !partly
+          ? inject(bundlePath(name)).then(() => {
+              for (const path of lazy[name]) pending.set(path, Promise.resolve());
+            }, separate)
+          : separate();
       groups.set(
         name,
         job.catch(error => {

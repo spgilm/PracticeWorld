@@ -14,7 +14,7 @@ The app has twice as much in it as on December 20, and the first visit downloads
 ## What helped
 
 - Recorded voices, stories, staff training and games load when someone opens them (`src/loader.js`). [The module map](MODULE_MAP.md) lists every group.
-- Items 471 to 473: the adventures, the personal rooms and the sticker book left the first load.
+- Items 471 to 473: the adventures, the older town activities, the personal rooms and the sticker book left the first load.
 - The published site joins files, so a visit asks for 4 scripts and 1 style file.
 
 ## What didn't help, or wasn't done

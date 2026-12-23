@@ -22,8 +22,8 @@ function browser(files){
       keys:async()=>[...map.keys()].map(url=>({url})),addAll:async list=>{ for(const p of list){ const r=await fetchFile(p); if(!r.ok) throw new Error(p); map.set(key(p),await r.text()); } }};
   };
   const caches={open,keys:async()=>[...stores.keys()],delete:async n=>stores.delete(n),match:async r=>{ for(const m of stores.values()) if(m.has(key(r))) return new Response(m.get(key(r))); }};
-  const self={location:{origin:ORIGIN.slice(0,-1)},addEventListener:(type,fn)=>{ handlers[type]=fn; },skipWaiting(){},clients:{claim(){}}};
-  vm.runInNewContext(code,{self,caches,fetch:fetchFile,Response,URL,Promise,JSON,Object,Array,RegExp,Error});
+  const self={location:{origin:ORIGIN.slice(0,-1),href:ORIGIN+"sw.js"},addEventListener:(type,fn)=>{ handlers[type]=fn; },skipWaiting(){},clients:{claim(){}}};
+  vm.runInNewContext(code,{self,caches,fetch:fetchFile,Response,URL,Promise,JSON,Object,Array,RegExp,Error,Set,Headers,TextDecoder});
   /** Fires an event and waits for everything it asked to wait for. */
   async function fire(type,event={}){ const jobs=[]; handlers[type]({...event,waitUntil:p=>jobs.push(p),respondWith:p=>jobs.push(p)}); const got=await Promise.all(jobs); return got[0]; }
   const tell=type=>{ const said=[]; return fire("message",{data:{type},ports:[{postMessage:m=>said.push(JSON.parse(JSON.stringify(m)))}]}).then(()=>said); };
@@ -96,4 +96,33 @@ test("unknown requests from a page are ignored",async()=>{
   const b=browser(site());
   assert.deepEqual(await b.tell("constructor"),[]);
   assert.deepEqual(await b.tell("nothing"),[]);
+});
+
+test("a new version that stops downloading halfway leaves the whole older one, and the next visit gets all of the new one",async()=>{
+  const files=site(), b=browser(files), store=()=>b.stores.get("practiceworld-offline-v2"), now=p=>store().get(ORIGIN+p);
+  files["index.html"]='<script defer src="src/app.js"></script><script defer src="src/more.js"></script>'; files["src/more.js"]="more";
+  files["manifest.json"]=list({"index.html":"1","src/app.js":"1","src/more.js":"1","src/states/MA.js":"1"});
+  await b.fire("install");
+  const old={page:now("index.html"),app:now("src/app.js"),more:now("src/more.js")};
+  // A new version goes live, and one of its files doesn't arrive.
+  files["index.html"]+="<!-- 2 -->"; files["src/app.js"]="app 2"; const more=files["src/more.js"]; delete files["src/more.js"];
+  files["manifest.json"]=list({"index.html":"2","src/app.js":"2","src/more.js":"2","src/states/MA.js":"1"});
+  const visit=p=>b.fire("fetch",{request:{method:"GET",url:ORIGIN+p,mode:p?"no-cors":"navigate"}});
+  assert.match(await (await visit("")).text(),/2/,"online, the new page shows"); assert.equal(await (await visit("src/app.js")).text(),"app 2");
+  await b.tell("extras");
+  assert.deepEqual({page:now("index.html"),app:now("src/app.js"),more:now("src/more.js")},old,"nothing from the new version is mixed in");
+  assert.equal(now(""),old.page);
+  files["src/more.js"]=more+" 2";
+  await b.tell("extras");
+  assert.match(now("index.html"),/2/); assert.equal(now("src/app.js"),"app 2"); assert.equal(now("src/more.js"),"more 2"); assert.match(now(""),/2/);
+  b.asked.length=0; await b.tell("extras");
+  assert.deepEqual(b.asked,["manifest.json"],"and then nothing is asked for again");
+});
+
+test("every part that loads later is saved for offline use, or is a voice someone asks for",()=>{
+  const {lazy}=require("../src/loader.js"), {isExtra,isVoice}=vm.runInNewContext(code+";({isExtra,isVoice})",{self:{addEventListener(){},skipWaiting(){}},caches:{},URL});
+  for(const [name,files] of Object.entries(lazy)){
+    assert.ok(isExtra("src/bundles/"+name+".js"),name);
+    for(const f of files) assert.ok(isExtra(f)||isVoice(f),f);
+  }
 });

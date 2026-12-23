@@ -11,6 +11,7 @@ test("the same choice can go another way on another day, and the map shows both 
   await press(dialog,"Say “Yes, please” and try it");
   await expect(dialog.locator(".lesson-feedback")).toContainText("It’s sweet");
   await press(dialog,"Say “Not today, thank you”");
+  await dialog.getByText("See the map of this story").click();
   const map=dialog.getByRole("img",{name:/^Map of this story\. You made 2 choices and found 1 of 6 endings/});
   await expect(map).toBeVisible();
   await expect(map.locator(".map-end")).toHaveCount(6);

@@ -35,11 +35,14 @@ test("a door that can't load says so and can be tried again",async()=>{
   globalThis.announce=t=>said.push(t);
   const warn=console.warn; console.warn=()=>{};
   globalThis.practiceLoader={loadGroup:()=>fail?Promise.reject(new Error("no")):Promise.resolve().then(()=>{ globalThis.openThing=()=>"open"; }),busy:job=>job};
+  const offer=doors.offerRetry; let again=null; doors.offerRetry=run=>{ again=run; };
   const stand=globalThis.openThing=doors.door("openThing","things");
   assert.equal(await stand(),undefined);
   assert.match(said[0],/could not load/);
+  assert.equal(typeof again,"function","a way to try again is offered");
   fail=false;
-  assert.equal(await stand(),"open");
+  assert.equal(await again(),"open");
+  doors.offerRetry=offer;
   console.warn=warn; delete globalThis.openThing; delete globalThis.practiceLoader; delete globalThis.announce;
 });
 

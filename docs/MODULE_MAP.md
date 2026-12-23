@@ -6,7 +6,7 @@ Sizes are what a visitor downloads: without comments, and after compression. The
 
 | At the start | Files | Size | Compressed |
 | --- | --- | --- | --- |
-| Scripts | 111 (joined into 4) | 732.0 KB | 223.1 KB |
+| Scripts | 109 (joined into 4) | 720.7 KB | 220.1 KB |
 | Styles | 9 (joined into 1) | 277.9 KB | 60.8 KB |
 
 | Group | Loads first | Files | Size | Compressed |
@@ -14,6 +14,7 @@ Sizes are what a visitor downloads: without comments, and after compression. The
 | **staffLanguage** | – | [staff-lang-rules.js](../src/staff-lang-rules.js), [staff-lang-courses-a.js](../src/staff-lang-courses-a.js), [staff-lang-courses-b.js](../src/staff-lang-courses-b.js), [staff-lang-courses-c.js](../src/staff-lang-courses-c.js), [staff-lang-courses-d.js](../src/staff-lang-courses-d.js), [staff-lang-talks.js](../src/staff-lang-talks.js), [staff-lang-support.js](../src/staff-lang-support.js), [staff-lang-branches.js](../src/staff-lang-branches.js), [staff-lang-practice.js](../src/staff-lang-practice.js), [staff-lang-tools.js](../src/staff-lang-tools.js), [staff-lang-shifts.js](../src/staff-lang-shifts.js), [staff-lang-glossary.js](../src/staff-lang-glossary.js), [staff-lang-ethics.js](../src/staff-lang-ethics.js) | 694.8 KB | 260.7 KB |
 | **qr** | – | [qrcode-vendor.js](../src/qrcode-vendor.js) | 38.5 KB | 9.5 KB |
 | **adventures** | – | [adventures.js](../src/adventures.js), [ui-adventure.js](../src/ui-adventure.js) | 10.8 KB | 3.9 KB |
+| **leisure** | – | [town-leisure.js](../src/town-leisure.js), [ui-leisure.js](../src/ui-leisure.js) | 11.5 KB | 3.7 KB |
 | **personalRooms** | – | [ui-personal.js](../src/ui-personal.js) | 12.6 KB | 4.5 KB |
 | **stickerBook** | – | [ui-sticker-book.js](../src/ui-sticker-book.js) | 1.1 KB | 0.6 KB |
 | **comfort** | – | [ui-comfort.js](../src/ui-comfort.js) | 6.4 KB | 2.6 KB |
@@ -51,7 +52,7 @@ Sizes are what a visitor downloads: without comments, and after compression. The
 | **memoryPage** | – | [ui-memory-page.js](../src/ui-memory-page.js) | 4.2 KB | 1.8 KB |
 | **storyPaths** | – | [story-paths.js](../src/story-paths.js) | 1.5 KB | 0.7 KB |
 | **depth** | – | [scenario-depth.js](../src/scenario-depth.js), [ui-scenario-depth.js](../src/ui-scenario-depth.js) | 116.9 KB | 36.5 KB |
-| **player** | – | [story-voice.js](../src/story-voice.js), [story-levels.js](../src/story-levels.js), [say-it.js](../src/say-it.js), [ui-say-it.js](../src/ui-say-it.js), [story-extras.js](../src/story-extras.js), [acting.js](../src/acting.js), [story-map.js](../src/story-map.js), [story-places.js](../src/story-places.js), [my-stories.js](../src/my-stories.js), [ui-story-player.js](../src/ui-story-player.js) | 48.1 KB | 16.7 KB |
+| **player** | – | [story-voice.js](../src/story-voice.js), [story-levels.js](../src/story-levels.js), [say-it.js](../src/say-it.js), [ui-say-it.js](../src/ui-say-it.js), [story-extras.js](../src/story-extras.js), [acting.js](../src/acting.js), [story-map.js](../src/story-map.js), [story-places.js](../src/story-places.js), [my-stories.js](../src/my-stories.js), [ui-story-player.js](../src/ui-story-player.js) | 48.3 KB | 16.7 KB |
 | **resume** | – | [resume.js](../src/resume.js), [job-application.js](../src/job-application.js) | 5.0 KB | 2.0 KB |
 | **stories** | resume, player, townArt, storyPaths | [story-deep.js](../src/story-deep.js), [story-paths-life.js](../src/story-paths-life.js), [story-paths-places.js](../src/story-paths-places.js), [story-paths-work.js](../src/story-paths-work.js), [story-paths-jobs.js](../src/story-paths-jobs.js), [story-paths-care.js](../src/story-paths-care.js), [story-paths-more.js](../src/story-paths-more.js), [stories-online.js](../src/stories-online.js), [stories-health.js](../src/stories-health.js), [stories-people.js](../src/stories-people.js), [stories-jobs.js](../src/stories-jobs.js), [stories-town.js](../src/stories-town.js), [stories-understood.js](../src/stories-understood.js), [stories-living.js](../src/stories-living.js), [stories-outings.js](../src/stories-outings.js), [stories-together.js](../src/stories-together.js), [stories-care.js](../src/stories-care.js), [stories-working.js](../src/stories-working.js), [stories-digital.js](../src/stories-digital.js), [job-community.js](../src/job-community.js), [ui-job-community.js](../src/ui-job-community.js) | 718.6 KB | 225.1 KB |
 | **conversations** | storyPaths | [story-paths-phone.js](../src/story-paths-phone.js), [convo.js](../src/convo.js) | 27.1 KB | 9.7 KB |

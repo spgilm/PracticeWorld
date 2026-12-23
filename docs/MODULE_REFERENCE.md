@@ -73,7 +73,7 @@ The earlier inventory below groups modules by ownership. Domain and UI contracts
 - [avatar.js](../src/avatar.js) — Eight appearance category definitions, validation, color lookup and opt-in local storage.
 - [ui-avatar.js](../src/ui-avatar.js) — Draft editor, preview, category choices, apply/cancel and optional remember/forget.
 - [personal-world.js](../src/personal-world.js) — Shared wallet, order history, decorations, six placement zones, garden, bowling, pet, souvenirs and memories.
-- [town-leisure.js](../src/town-leisure.js) — Earlier café/store/picnic/furnishing selection, held item, review, dining and guidance.
+- [town-leisure.js](../src/town-leisure.js) — Loads when one is picked (group `leisure`). Earlier café/store/picnic/furnishing selection, held item, review, dining and guidance.
 - [recreation.js](../src/recreation.js) — Bus, golf, fishing, melody, photos, art gallery, accessories and access preferences.
 - [ui-recreation.js](../src/ui-recreation.js) — Illustrated recreation, local note playback, optional hints; access preferences open as a modal `<dialog>` (same pattern as Audio settings), not an inline panel.
 - [cafe-play.js](../src/cafe-play.js) — Free snack layers, optional drinks, independent bounded serving history.

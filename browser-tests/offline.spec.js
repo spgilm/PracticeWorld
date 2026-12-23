@@ -24,6 +24,25 @@ test("after one visit, Home, a story and the Staff academy with state rules open
   await expect(page.locator(".offline-note")).toHaveCount(0);
 });
 
+test("without internet every part still loads, and a story goes on to what happens next",async({page,context})=>{
+  test.setTimeout(150000);
+  await ready(page);
+  await context.setOffline(true);
+  await page.reload();
+  const failed=await page.evaluate(async()=>{
+    const out=[];
+    for(const [name,files] of Object.entries(practiceLoader.lazy)){
+      if(files.some(f=>/dialogue-(clips|extra)-/.test(f))) continue;
+      await practiceLoader.loadGroup(name).catch(e=>out.push(name+": "+e.message));
+    }
+    return out;
+  });
+  expect(failed).toEqual([]);
+  await page.evaluate(()=>openScenarioFollowup(scenarioDepth.pilotIds[0]));
+  await expect(page.locator("dialog[open]").last()).toBeVisible();
+  await context.setOffline(false);
+});
+
 test("voices download on request, show as saved, load offline and can be removed",async({page,context})=>{
   test.setTimeout(120000);
   await ready(page);

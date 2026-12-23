@@ -45,5 +45,5 @@ for(const [size,width,height] of [["a phone",360,780],["a laptop",1280,800]]) te
   const [one,two]=await d.locator(".two-ways section").evaluateAll(list=>list.map(x=>{ const r=x.getBoundingClientRect(); return {left:r.left,right:r.right,top:r.top,bottom:r.bottom}; }));
   if(width>640) expect(two.left).toBeGreaterThanOrEqual(one.right); else expect(two.top).toBeGreaterThanOrEqual(one.bottom);
   await wide(d);
-  await press(d,"Back to the ending"); await expect(d.getByRole("button",{name:"See two ways side by side"})).toBeFocused(); await expect(d.locator(".story-map")).toBeVisible();
+  await press(d,"Back to the ending"); await expect(d.getByRole("button",{name:"See two ways side by side"})).toBeFocused(); await expect(d.locator(".story-map")).toBeHidden(); await d.getByText("See the map of this story").click(); await expect(d.locator(".story-map")).toBeVisible();
 });

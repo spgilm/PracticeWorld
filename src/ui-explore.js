@@ -83,7 +83,10 @@ function renderExplore() {
   }
   if (learner) {
     const choices = Y.available(exploration.role, here.id),
-      activity = townLeisure.places.find(d => d.id === here.id),
+      // Only the names are here. The activities load when one is picked (group "leisure" in src/loader.js).
+      leisureTitle = { cafe: "Order at the café", store: "Choose groceries", home: "Decorate your room", street: "Pack for a picnic" }[
+        here.id
+      ],
       doing = el("section", undefined, "explore-section explore-do"),
       places = el("div", undefined, "explore-place-grid");
     doing.append(el("h3", "Things to do here"));
@@ -103,10 +106,10 @@ function renderExplore() {
           );
       doing.append(cards);
     }
-    if (activity) {
+    if (leisureTitle) {
       places.append(
         pictureTiles.dress(
-          button(activity.title, () => openLeisure(activity.id), "primary visual-mode"),
+          button(leisureTitle, () => openLeisure(here.id), "primary visual-mode"),
           here.id === "street" ? ["kitchen", "Player/basket"] : [here.id, "Player"]
         )
       );

@@ -8,6 +8,7 @@ const practiceDoors = (() => {
   const groups = Object.freeze({
     stories: ["openSkillsPractice"],
     personalRooms: ["openPersonal"],
+    leisure: ["openLeisure"],
     stickerBook: ["openStickerBook"],
     comfort: ["openLookPreview", "openSoundCheck", "openMyTiles"],
     depth: ["openScenarioFollowup"],
@@ -101,7 +102,7 @@ const practiceDoors = (() => {
     const stand = (...args) =>
       (opening ||= load(group).then(ok => {
         opening = null;
-        if (!ok) offerRetry(() => stand(...args));
+        if (!ok) api.offerRetry(() => stand(...args));
         const real = globalThis[name];
         return ok && real !== stand ? real(...args) : undefined;
       }));
@@ -110,7 +111,8 @@ const practiceDoors = (() => {
   function install() {
     for (const [group, names] of Object.entries(groups)) for (const name of names) globalThis[name] = door(name, group);
   }
-  return { groups, load, door, install };
+  const api = { groups, load, door, install, offerRetry };
+  return api;
 })();
 if (typeof module === "object" && module.exports) module.exports = practiceDoors;
 

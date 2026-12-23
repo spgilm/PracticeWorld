@@ -492,7 +492,6 @@ function storyPlayer(page, story, opts = {}) {
     // Some choices in a later chapter are only there because of an earlier one.
     if (Object.values(story.nodes).filter(node => node.end).length > all.length)
       box.append(el("p", "It can end in other ways, too, if you choose something else in an earlier chapter."));
-    if (all.length > 1) box.append(mapOf(path, seen, found, all.length));
     const row = el("div", undefined, "day-actions"),
       day = anotherDay(path);
     if (other >= 0) row.append(button("Try a different way", () => play(path.slice(0, other + 1)), "vs-primary"));
@@ -511,6 +510,12 @@ function storyPlayer(page, story, opts = {}) {
       box.append(el("p", "This time:"), list);
     }
     box.append(choicesSoFar(path, "See my choices", true));
+    // How it ended and what to do next come first. The map is there for anyone who wants it (item 308).
+    if (all.length > 1) {
+      const map = el("details", undefined, "story-map-box");
+      map.append(el("summary", "See the map of this story"), mapOf(path, seen, found, all.length));
+      box.append(map);
+    }
     if (found > 1) {
       const list = el("ul"),
         kept = el("details");

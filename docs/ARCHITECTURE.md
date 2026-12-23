@@ -47,7 +47,7 @@ scripts/build.js joins the files in styles/ into style.css, joins the scripts, a
 
 ## Refactor boundary (maintenance pass 2)
 
-`ui-leisure.js` and `ui-aac.js` are definitions-only classic scripts loaded before `app.js`. They intentionally reference shell-owned bindings at call time; no feature initializes or renders before shell startup. `ui-utils.js` also provides `authoredLineButton` (fixed authored speech only) and `restoreFeatureActionFocus` (native focus recovery by authored data attribute). The new focus helper is used by snack and market play, with title fallback preserved. No domain transition was moved into a rendering helper.
+`ui-aac.js` is a definitions-only classic script loaded before `app.js`; `ui-leisure.js` loads when an older town activity is picked. They intentionally reference shell-owned bindings at call time; no feature initializes or renders before shell startup. `ui-utils.js` also provides `authoredLineButton` (fixed authored speech only) and `restoreFeatureActionFocus` (native focus recovery by authored data attribute). The new focus helper is used by snack and market play, with title fallback preserved. No domain transition was moved into a rendering helper.
 
 CSS stays a single runtime stylesheet: 32 numbered sections and a contents map preserve the exact non-comment selector/declaration sequence, avoiding extra requests or altered cascade precedence. The manifest grows from 63 to 67 assets because the four new renderer scripts are now independently served and hashed.
 

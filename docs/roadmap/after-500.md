@@ -1,0 +1,36 @@
+# After item 500: what is left, and what to do next
+
+December 22, 2026. This closes [items 201–500](../ROADMAP-201-500.md). It is a review, not a promise.
+
+## What only a person can do
+
+| Item | What is ready | What is missing |
+| --- | --- | --- |
+| 264, 269 | Android's back gesture and the phone keyboard | someone with an Android phone, five minutes |
+| 276 | "Check the voice" and a page to write on | the lines in [the device checklist](../DEVICE_CHECKLIST.md) |
+| 298, 299, 300 | A walk through Home, the talk board, a story and settings for TalkBack, VoiceOver and NVDA | someone who uses one. The weekly "Screen readers" workflow lets NVDA and VoiceOver read five paths, which is not the same |
+| 442 | A review sheet for each language | a fluent speaker of Spanish, Brazilian Portuguese or Haitian Creole |
+| 453 | A list of the state rules nobody could confirm | an answer from the state's own office |
+
+Nobody with an intellectual or developmental disability has tried the app as part of this work. No document may say so.
+
+## What is weak
+
+1. **Some situations are thin.** The older DSP scenarios, the town adventures and the phone fixing exercises go one way only.
+2. **The first visit downloads all the styles.** They doubled while the scripts shrank.
+3. **The browser checks take about 15 minutes.** The tests that open every screen grow with each new screen.
+4. **Two ways to do the same thing.** The older town activities (café, groceries, room, picnic) overlap with newer ones. They were kept because they work.
+
+## What to do next, in this order
+
+| | What | Why |
+| --- | --- | --- |
+| 1 | Fix what Sean finds on his phone | He finds what the checks can't |
+| 2 | Let the town adventures and the older DSP scenarios go more than one way | Weak point 1, and the engine is ready |
+| 3 | Join the older town activities with the newer ones, or retire them. Ask Sean first | Fewer tiles, less to choose from |
+| 4 | Load the styles of a big feature with the feature | Weak point 2 |
+| 5 | Open every screen once per run, and let the other tests share it | Weak point 3 |
+| 6 | Look at the ten open state rules again in the new year | Texas may change after November 2026 |
+| 7 | More stories about getting older, moving in with someone, and being the one who helps | Not covered by the 311 stories so far |
+
+Don't add a new kind of game before 2 to 4 are done. There is plenty to choose from.
