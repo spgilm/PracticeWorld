@@ -56,13 +56,26 @@ So the activities were fine, and the way to them wasn't.
 
 **One way back.** Back is always at the top left, and it says where it goes to a screen reader. The phone's own Back button works too, and it closes a window before it leaves a page.
 
+**My day and Settings are shorter.** The activity for now shows all four of its buttons. The others show two, and the rest is under More. Settings is a list of groups that open in place.
+
 **Plain words.** Settings, Listen, Home. Listen turns into Stop while it is on.
 
 **Nothing was taken out.** Older versions of an activity are still in Find and under "See everything," the long list. Someone who likes the long list can keep it as their Home (Settings). Simple Home, with three big buttons, is still there for people who want even less.
 
 ### After
 
-*(measured below once the new layout has been counted)*
+| Page, on a phone | Things to press | On the page itself | Screens long |
+| --- | --- | --- | --- |
+| Home | 21, was 40 | 7, was 21 | 1.4, was 4.0 |
+| Practice, was Skills | 25, was 79 | 11, was 60 | 1.2, was 8.5 |
+| Play | 23, was 53 | 9, was 34 | 1.3, was 4.8 |
+| Town, was Places | 21, was 39 | 6, was 20 | 1.3, was 3.0 |
+| Staff | 20, was 26 | 5, was 7 | 1.1, was 2.1 |
+| The nine parts of life | 20 to 24 | 5 to 9 | 1.2 to 1.5 |
+| My day | 44, was 49 | | 3.0, was 3.5 |
+| Settings | 19, was 68 | | 1.9, was 7.1 |
+
+"On the page itself" leaves out the frame: the tools, the menu, Back, the sound tools and the links at the very bottom. The frame is 14 or 15 buttons and is always the same, where it used to be 19 that came and went. The part of a page below one screen is the sound tools and the small print.
 
 ### What it costs
 
@@ -70,8 +83,8 @@ Most activities are now three presses from Home (Practice, a part of life, the a
 
 ## Still weak
 
-- **Windows have their own ways back.** The × is always at the top right, but "Back to scenarios" and its cousins still sit in different places inside.
-- **My day, the talk board and Settings are long.** My day shows every activity with four buttons each.
+- **Windows have their own ways back.** The × is always at the top right, and every way back now has the same arrow, but "Back to scenarios" and its cousins still sit in different places inside.
+- **My day is still three screens long**, because it shows the whole day. "One at a time" is the short way to use it. The talk board has 62 words on its first page on purpose: they stay in the same spot so a hand can learn them.
 - **The older town screens** still have more on them than a newer screen would.
 - **Three presses** may be one too many for some people. Watch for it in a try-out.
 - **Everything here is a prediction** until people with IDD use it.

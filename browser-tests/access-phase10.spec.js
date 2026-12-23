@@ -1,4 +1,5 @@
 const {test,expect}=require("@playwright/test");
+const {openSettings}=require("./frame-kit.js");
 test.use({storageState:{cookies:[],origins:[]}});
 const url="http://127.0.0.1:8000/";
 
@@ -37,7 +38,7 @@ test("high contrast, spacing and the reading font are saved, and the font downlo
   await page.goto(url);
   await page.waitForTimeout(300);
   expect(fonts).toEqual([]);
-  await page.locator("[aria-controls=play-preferences]").click();
+  await openSettings(page);
   const prefs=page.locator("#play-preferences");
   await prefs.locator("#practice-theme").selectOption("contrast");
   await prefs.locator("#setting-letters").selectOption("letters-wide");

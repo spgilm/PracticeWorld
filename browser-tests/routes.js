@@ -47,7 +47,7 @@ const list=async page=>{ await sameAccount(page); return page.evaluate(([extra,i
   // These are classic scripts, so their functions are on window.
   ...extra.filter(name=>typeof window[name]==="function"||name==="openMyDay").map(name=>"fn:"+name),
   ...inside.map(([name,id])=>"in:"+name+":"+id),
-  "town:street","talk",...["quick","feelings","senses","phrases","places","mine"].map(id=>"talk:"+id),"prefs","academy",...["talks","observe","plan","huddle","desk","sources","path-first-week"].map(id=>"academy:"+id),"typing",
+  "town:street","talk",...["quick","feelings","senses","phrases","places","mine"].map(id=>"talk:"+id),"prefs","prefs:all","academy",...["talks","observe","plan","huddle","desk","sources","path-first-week"].map(id=>"academy:"+id),"typing",
   ...deep.map(id=>"deep:"+id),
   "adventure:picnic:response","adventure:concert:ending","dsp:choice:alternate","dsp:handoff:ending","phone-fix:wifi:branch","phone-fix:full:ending"
 ],[EXTRA,INSIDE,Object.keys(DEEP)]); };
@@ -67,7 +67,7 @@ async function open(page,route){
         openTownWalk(); press("Go to Town square");
       }
       else if(kind==="talk") id?openTalkBoard(id):document.getElementById("shared-aac-toggle").click();
-      else if(kind==="prefs") document.querySelector("[aria-controls=play-preferences]").click();
+      else if(kind==="prefs"){ document.querySelector("[aria-controls=play-preferences]").click(); if(id==="all") document.querySelectorAll("#play-preferences>details").forEach(d=>{ d.open=true; }); }
       else if(kind==="typing"){ await openSearch(); await openSwitchKeyboard(document.querySelector("dialog[open] input[type=search]")); }
       else if(kind==="academy"){ await openStaffAcademy(); if(id) [...document.querySelectorAll("dialog[open]")].pop().querySelector(id.startsWith("path-")?'[data-path="'+id.slice(5)+'"]':'[data-tool="'+id+'"]').click(); }
       else if(kind==="phone-fix"){
