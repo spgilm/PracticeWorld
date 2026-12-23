@@ -670,6 +670,85 @@
       ],
       "skill:recy-gear"
     ),
+    a(
+      "bakery-shift",
+      "work",
+      "🍞",
+      "Bakery shift",
+      "Hot trays, clean hands and the right order in each box.",
+      [
+        "🧼 Wash my hands",
+        "🧤 Put on an apron and gloves",
+        "🧤 Use the long mitts for hot trays",
+        "📋 Read the order slip",
+        "📦 Pack the box",
+        "🏷️ Put a label on it"
+      ],
+      "skill:bk-tray"
+    ),
+    a(
+      "cafe-shift",
+      "work",
+      "☕",
+      "Café shift",
+      "Read each order, make it and call out the name.",
+      ["🧼 Wash my hands", "🏷️ Read the sticker on the cup", "☕ Make the drink", "🗣️ Say the name out loud", "🧽 Wipe the tables"],
+      "skill:cf-rush"
+    ),
+    a(
+      "theater-shift",
+      "work",
+      "🎟️",
+      "Theater shift",
+      "Check tickets, help people and clean between shows.",
+      [
+        "👕 Put on work clothes",
+        "👀 Check the room and the day on each ticket",
+        "👋 Help people find a seat",
+        "🧹 Sweep the floor",
+        "🗑️ Pick up the trash"
+      ],
+      "skill:th-seat2"
+    ),
+    a(
+      "childcare-shift",
+      "work",
+      "🧸",
+      "Child care shift",
+      "Play and clean up. There is always a teacher in the room.",
+      [
+        "🧼 Wash my hands",
+        "📋 Read the food list on the wall",
+        "📖 Read a book with the children",
+        "🧼 Wash the toys",
+        "🗣️ Tell the teacher what I saw"
+      ],
+      "skill:cc-snack"
+    ),
+    a(
+      "delivery-shift",
+      "work",
+      "🚐",
+      "Delivery shift",
+      "The right box to the right door, with a partner.",
+      [
+        "📋 Check my task list",
+        "📦 Load the van. Last stop goes in first",
+        "👀 Find the right number",
+        "🤝 Lift heavy things with a partner",
+        "📱 Take a picture at the door"
+      ],
+      "skill:dl-wrong"
+    ),
+    a(
+      "computer-shift",
+      "work",
+      "💻",
+      "Scanning and typing shift",
+      "Scan, type, save and rest my eyes.",
+      ["📋 Check my task list", "📄 Scan each page", "✍️ Type the names into the list", "💾 Save my work", "👀 Look far away for a moment"],
+      "skill:cp-eyes"
+    ),
     a("prep-veg", "work", "🥕", "Prep vegetables", "Kitchen prep: wash, cut safely, label.", [
       "🧼 Wash my hands",
       "🧤 Put on an apron and gloves",

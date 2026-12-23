@@ -122,6 +122,39 @@ const jobShadow = (() => {
       ["8:30", "A man says no to his food. Mei doesn’t argue. She tells the nurse."],
       ["9:00", "A woman says, “You’re the first smile I’ve seen today.”"],
       ["2:00", "Mei wipes the carts and checks tomorrow’s list."]
+    ),
+    d(
+      "bakery-helper",
+      "Lena",
+      "tray",
+      ["4:30", "It’s still dark. Lena takes the first bus."],
+      ["5:00", "Lena puts rolls on trays. The oven is already hot."],
+      ["7:00", "The doors open. Twenty people want coffee cake."],
+      ["9:00", "It’s very warm in here. Lena drinks water and stands by the back door."],
+      ["10:00", "A little girl gets a warm roll and does a dance."],
+      ["11:30", "Lena goes home for a nap. She has the whole afternoon."]
+    ),
+    d(
+      "childcare-helper",
+      "Amina",
+      "book",
+      ["8:00", "Amina looks at the list on the wall: who is here, who can’t eat what."],
+      ["8:30", "Amina builds a tower with three children. It falls down. They cheer."],
+      ["10:00", "Snack time. Eight cups, eight names, two spills."],
+      ["11:00", "Two children cry at the same time. Amina calls the other teacher."],
+      ["12:30", "Nap time. One child holds Amina’s hand until he sleeps."],
+      ["3:00", "Amina washes the toys. Her back is tired."]
+    ),
+    d(
+      "data-clerk",
+      "Lee",
+      "phone",
+      ["9:00", "Lee turns on the computer and picks up a pile of paper."],
+      ["9:15", "Lee scans page after page. It’s quiet. He listens to music."],
+      ["11:00", "Three people need their papers right now."],
+      ["1:00", "Lee’s eyes hurt. He stands up and looks out the window."],
+      ["3:00", "The pile is gone. Lee likes an empty desk."],
+      ["4:00", "Lee locks up the private papers and goes home."]
     )
   ]);
   const find = id => days.find(x => x.id === id) || null;

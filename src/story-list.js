@@ -68,11 +68,18 @@ const storyList=(()=>{
   "livewith":[["skill-lw-ask","Should we live together?"],["skill-lw-team","My team has questions"],["skill-lw-money","Who pays for what?"],["skill-lw-things","Two couches, one room"],["skill-lw-habits","The light stays on"],["skill-lw-alone","I need an hour alone"],["skill-lw-guests","His friends are here again"],["skill-lw-ending","This isn’t working for me"]],
   "helping":[["skill-hp-fall","My friend fell"],["skill-hp-new","The new person at work"],["skill-hp-sick","My neighbor is sick"],["skill-hp-secret","“Please don’t tell anyone”"],["skill-hp-toomuch","I said yes too many times"],["skill-hp-cat","Taking care of her cat"],["skill-hp-lost","Someone asks me the way"],["skill-hp-seizure","My friend has a seizure"]],
   "mystaff":[["skill-st-leaving","My favorite staff person is leaving"],["skill-st-new","Someone new is at my door"],["skill-st-noshow","Nobody came this morning"],["skill-st-other","I want someone else to help me"],["skill-st-phone","She’s on her phone again"],["skill-st-friends","Are we friends?"],["skill-st-money","“Can you lend me twenty?”"],["skill-st-plan","What’s in my plan?"]],
-  "messages":[["skill-ms-fail","“Not delivered”"],["skill-ms-wrong","I sent it to the wrong person"],["skill-ms-screen","Can you share your screen?"],["skill-ms-popup","“Your computer has a virus!”"],["skill-ms-group","The group chat won’t stop"],["skill-ms-update","Everything moved!"],["skill-ms-talker","My talk app won’t open"]]
+  "messages":[["skill-ms-fail","“Not delivered”"],["skill-ms-wrong","I sent it to the wrong person"],["skill-ms-screen","Can you share your screen?"],["skill-ms-popup","“Your computer has a virus!”"],["skill-ms-group","The group chat won’t stop"],["skill-ms-update","Everything moved!"],["skill-ms-talker","My talk app won’t open"]],
+  "bakeryjob":[["skill-bk-nuts","Are there nuts in it?"],["skill-bk-tray","A hot tray, and no place for it"],["skill-bk-early","Four in the morning"]],
+  "cafejob":[["skill-cf-oat","“I said oat milk!”"],["skill-cf-rush","Six cups in a row"],["skill-cf-walt","He wants to talk, and I have to work"]],
+  "theaterjob":[["skill-th-seat2","Two people, one seat"],["skill-th-film","He’s filming the movie"],["skill-th-lost","A little boy is crying"]],
+  "childjob":[["skill-cc-snack","Whose snack is this?"],["skill-cc-alone","“Just for five minutes”"],["skill-cc-sad","Something she told me"]],
+  "deliveryjob":[["skill-dl-wrong","There is no number 48"],["skill-dl-dog","A dog behind the gate"],["skill-dl-stairs","Three floors, one table"]],
+  "computerjob":[["skill-cp-private","I know this name"],["skill-cp-save","Where did it go?"],["skill-cp-eyes","My eyes hurt"]],
+  "fitwork":[["skill-fw-paper","The steps are all words"],["skill-fw-twoboss","Two people say two things"],["skill-fw-handoff","Nobody told me"],["skill-fw-clock","The new time clock"],["skill-fw-talker","I talk with my device here"],["skill-fw-fade","My coach comes less now"],["skill-fw-party","Everyone’s going out after work"],["skill-fw-change","My task is going away"]]
  };
  const all=Object.entries(groups).flatMap(([group,list])=>list.map(([id,title])=>({id,title,group})));
  // Hard topics: people can open them, but Home never offers them by itself.
- const quiet=["loss","bullying","helpers","livewith","helping","mystaff"];
+ const quiet=["loss","bullying","helpers","livewith","helping","mystaff","childjob"];
  return {groups,all,offered:all.filter(s=>!quiet.includes(s.group))};
 })();
 if(typeof module==="object"&&module.exports) module.exports=storyList;

@@ -13,7 +13,7 @@ test("each job task can be finished, and belongs to a job track",()=>{
     assert.equal(s.event,"done",t.id);
     for(const bin of t.set.bins) assert.ok(t.set.items.some(i=>[i[3]].flat().includes(bin[0])),t.id+" "+bin[1]);
   }
-  for(const id of ["libraryjob","laundryjob","gardenjob","hospitaljob","recyclejob"]) assert.ok(T.tasks.some(t=>t.track===id),id);
+  for(const id of ["libraryjob","laundryjob","gardenjob","hospitaljob","recyclejob","bakeryjob","cafejob","theaterjob","childjob","deliveryjob","computerjob"]) assert.ok(T.tasks.some(t=>t.track===id),id);
 });
 test("bagging has more than one right order, and nothing heavy sits on something soft",()=>{
   const t=T.find("bag");

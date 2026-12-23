@@ -17,7 +17,9 @@ const skillsTried = (() => {
       "boss-confused",
       "wk-week",
       "office-copier",
-      "wk-two"
+      "wk-two",
+      "fw-paper",
+      "fw-handoff"
     ),
     s(
       "mistake",
@@ -27,7 +29,8 @@ const skillsTried = (() => {
       "mistake",
       "wk-box",
       "laun-mix",
-      "pk-label"
+      "pk-label",
+      "cp-save"
     ),
     s(
       "customer",
@@ -38,7 +41,9 @@ const skillsTried = (() => {
       "wk-refund",
       "retail-find",
       "cw-customer",
-      "gard-ask"
+      "gard-ask",
+      "cf-oat",
+      "th-seat2"
     ),
     s(
       "safe",
@@ -51,7 +56,10 @@ const skillsTried = (() => {
       "recy-gear",
       "cust-chemicals",
       "land-gear",
-      "prep-knife"
+      "prep-knife",
+      "bk-tray",
+      "dl-stairs",
+      "cc-alone"
     ),
     s(
       "team",
@@ -62,7 +70,8 @@ const skillsTried = (() => {
       "co-conflict",
       "co-lunch",
       "co-smalltalk",
-      "wk-leave"
+      "wk-leave",
+      "fw-twoboss"
     ),
     s("feedback", "💬", "Taking feedback", "I’ve practiced listening to feedback and asking about it.", "boss-feedback", "co-feedback"),
     s(
@@ -83,7 +92,8 @@ const skillsTried = (() => {
       "cust-checklist",
       "food-rush",
       "pk-speed",
-      "new-task"
+      "new-task",
+      "cf-rush"
     ),
     s(
       "speak",
@@ -94,7 +104,9 @@ const skillsTried = (() => {
       "wk-noise",
       "wk-shift",
       "boss-schedule",
-      "wk-coach"
+      "wk-coach",
+      "fw-talker",
+      "fw-clock"
     ),
     s(
       "interview",
@@ -123,9 +135,12 @@ const skillsTried = (() => {
       "I’ve practiced what to do when someone is upset.",
       "hosp-sad",
       "ac-nervous",
-      "vol-shelter"
+      "vol-shelter",
+      "th-lost",
+      "cc-sad"
     ),
-    s("teach", "🧑‍🏫", "Showing someone how it’s done", "I’ve practiced showing a new coworker how to do a task.", "hp-new", "old-slower")
+    s("teach", "🧑‍🏫", "Showing someone how it’s done", "I’ve practiced showing a new coworker how to do a task.", "hp-new", "old-slower"),
+    s("private", "🔒", "Keeping private things private", "I’ve practiced keeping names and papers private.", "cp-private")
   ]);
   /**
    * The skills with at least one finished story.

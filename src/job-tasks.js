@@ -238,6 +238,145 @@ const jobTasks = (() => {
           ["needle", "A needle", "💉", "stop", "Never touch a needle. Stop and tell Kwame."]
         ]
       }
+    },
+    {
+      id: "bakerybox",
+      kind: "pack",
+      title: "Pack a bakery order",
+      about: "Read the slip. This order has no nuts.",
+      scene: ["kitchen", "Player/box", "Lena"],
+      track: "bakeryjob",
+      slip: "Order 7 · Rosa · No nuts",
+      want: { roll: 4, muffin: 2, loaf: 1 },
+      shelf: [
+        ["roll", "Roll", "🥖"],
+        ["muffin", "Banana muffin", "🧁"],
+        ["loaf", "Loaf of bread", "🍞"],
+        ["nutcookie", "Nut cookie", "🍪"],
+        ["pretzel", "Pretzel", "🥨"]
+      ],
+      never: { nutcookie: "The slip says no nuts." }
+    },
+    {
+      id: "cups",
+      kind: "sort",
+      title: "Read the cup",
+      about: "Each cup has a sticker. Put it in the right place.",
+      scene: ["cafe", "Player/cup", "Sofia"],
+      track: "cafejob",
+      set: {
+        title: "Cups at the café",
+        bins: [
+          ["milk", "Make it with milk", "🥛"],
+          ["oat", "Make it with oat milk", "🌾"],
+          ["plain", "No milk at all", "☕"],
+          ["ask", "Ask the customer", "🙋"]
+        ],
+        items: [
+          ["nia", "Nia · Tea, no milk", "🍵", "plain", "The sticker says no milk."],
+          ["walt", "Walt · Black coffee", "☕", "plain", "Black coffee means no milk."],
+          ["omar", "Omar · Latte, oat", "🥤", "oat", "“Oat” means oat milk."],
+          ["rosa", "Rosa · Latte, milk", "🥤", "milk", "The sticker says milk."],
+          ["alex", "Alex · Latte", "🥤", "ask", "It doesn’t say which milk. Ask Alex."],
+          ["mei", "Mei · Cocoa, oat, allergy", "🍫", "oat", "An allergy! Use a clean cup, a clean spoon and oat milk."]
+        ]
+      }
+    },
+    {
+      id: "tickets",
+      kind: "sort",
+      title: "Check the tickets",
+      about: "Today is May 10. Read the room and the day.",
+      scene: ["theater", "Player", "Jordan"],
+      track: "theaterjob",
+      set: {
+        title: "Tickets",
+        bins: [
+          ["one", "Room 1", "1️⃣"],
+          ["two", "Room 2", "2️⃣"],
+          ["jordan", "Ask Jordan", "🙋"]
+        ],
+        items: [
+          ["a", "May 10 · Room 1 · Seat B4", "🎟️", "one", "Today, and Room 1."],
+          ["b", "May 10 · Room 2 · Seat F12", "🎟️", "two", "Today, and Room 2."],
+          ["c", "May 11 · Room 1 · Seat C2", "🎟️", "jordan", "That’s for tomorrow. Jordan can help them switch."],
+          ["d", "May 10 · Room 2 · Wheelchair space", "🎟️", "two", "Today, and Room 2. Check that the space is free."],
+          ["e", "May 10 · The room is torn off", "🎟️", "jordan", "You can’t read the room. Don’t guess."],
+          ["f", "May 10 · Room 1 · Seat A1", "🎟️", "one", "Today, and Room 1."]
+        ]
+      }
+    },
+    {
+      id: "toys",
+      kind: "sort",
+      title: "After playtime",
+      about: "Look at each thing before you put it away.",
+      scene: ["classroom", "Player", "Amina"],
+      track: "childjob",
+      set: {
+        title: "After playtime",
+        bins: [
+          ["shelf", "Back on the shelf", "🧸"],
+          ["wash", "Wash it first", "🧼"],
+          ["amina", "Give it to Amina", "🙋"]
+        ],
+        items: [
+          ["blocks", "Clean blocks", "🧱", "shelf", "They’re clean and dry."],
+          ["ring", "A ring that was in a baby’s mouth", "⭕", "wash", "Anything from a mouth gets washed first."],
+          ["truck", "A truck with a broken, sharp wheel", "🚚", "amina", "A sharp part can cut someone. Amina takes it away."],
+          ["book", "A picture book", "📖", "shelf", "It’s clean. Put it where children can reach it."],
+          ["pill", "A small white pill on the floor", "💊", "amina", "Pick it up right away and give it to Amina. Never leave it."],
+          ["paint", "A brush with wet paint", "🖌️", "wash", "Wash it, or it gets hard."]
+        ]
+      }
+    },
+    {
+      id: "van",
+      kind: "sort",
+      title: "Load the van",
+      about: "The last stop goes in first, all the way in back.",
+      scene: ["street", "Player/box", "Omar"],
+      track: "deliveryjob",
+      set: {
+        title: "Load the van",
+        bins: [
+          ["back", "All the way in", "⬅️"],
+          ["middle", "In the middle", "↔️"],
+          ["door", "By the door", "🚪"]
+        ],
+        items: [
+          ["s3a", "Stop 3 · Box of books", "📦", "back", "Stop 3 is last. It goes in first."],
+          ["s1a", "Stop 1 · Flowers", "💐", "door", "Stop 1 is first. You need it right away."],
+          ["s2a", "Stop 2 · Lamp", "💡", "middle", "Stop 2 comes in between."],
+          ["s3b", "Stop 3 · Chair", "🪑", "back", "Stop 3 is last. It goes in first."],
+          ["s1b", "Stop 1 · Eggs", "🥚", "door", "Stop 1 is first. Nothing goes on top of eggs."],
+          ["s2b", "Stop 2 · Pillow", "🛏️", "middle", "Stop 2 comes in between."]
+        ]
+      }
+    },
+    {
+      id: "scans",
+      kind: "sort",
+      title: "File the scans",
+      about: "Look at the top of the page. You don’t have to read all of it.",
+      scene: ["office", "Player", "Lee"],
+      track: "computerjob",
+      set: {
+        title: "Papers to file",
+        bins: [
+          ["bills", "Bills", "🧾"],
+          ["letters", "Letters", "✉️"],
+          ["private", "Private: give it to Lee", "🔒"]
+        ],
+        items: [
+          ["power", "Power bill · May", "🧾", "bills", "The top says it’s a bill."],
+          ["thanks", "“Dear team, thank you!”", "✉️", "letters", "It starts with “Dear.” That’s a letter."],
+          ["doctor", "Doctor’s note · Name on it", "📄", "private", "Health papers are private."],
+          ["water", "Water bill · May", "🧾", "bills", "The top says it’s a bill."],
+          ["pay", "Pay list · All names", "📄", "private", "What people earn is private."],
+          ["invite", "“Dear Lee, please come to…”", "✉️", "letters", "It starts with “Dear.” That’s a letter."]
+        ]
+      }
     }
   ]);
   const find = id => tasks.find(t => t.id === id);

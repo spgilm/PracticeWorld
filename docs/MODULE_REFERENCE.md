@@ -164,6 +164,7 @@ One line from the top of each file. Most of these load only when someone opens t
 - [stories-years.js](../src/stories-years.js) — Sixteen stories about getting older and about living with someone.
 - [stories-support.js](../src/stories-support.js) — Sixteen stories about being the one who helps, and about support staff.
 - [stories-messages.js](../src/stories-messages.js) — Seven stories about messages, screens and talk apps that go wrong.
+- [stories-morejobs.js](../src/stories-morejobs.js) — Six more job tracks (bakery, café, theater, child care, delivery, scanning) and work that fits me.
 - [stories-living.js](../src/stories-living.js) — Eleven stories about running my home: shopping, a receipt, meals, mail, repairs, chores, a full day and help with care.
 - [stories-understood.js](../src/stories-understood.js) — Seven stories about being understood: say it again, show it, take your time, or stop a talk.
 - [story-map.js](../src/story-map.js) — Lays out the branches of a story as rows of dots and endings (roadmap item 229).

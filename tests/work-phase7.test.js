@@ -13,8 +13,8 @@ const day=require("../src/day.js");
 const events=require("../src/town-events.js");
 const art=require("node:fs").readFileSync(require("node:path").join(__dirname,"../src/places-art.js"),"utf8");
 
-test("career cards: 22, each with 3+ skills, a drawn scene and links that exist",()=>{
-  assert.equal(careers.cards.length,22);
+test("career cards: 27, each with 3+ skills, a drawn scene and links that exist",()=>{
+  assert.equal(careers.cards.length,27);
   const eventStories=events.events.flatMap(e=>e.stories.map(s=>s.id));
   for(const c of careers.cards){
     assert.ok(c.skills.length>=3,c.id); assert.ok(c.day,c.id);
@@ -26,7 +26,7 @@ test("career cards: 22, each with 3+ skills, a drawn scene and links that exist"
     assert.ok(Object.values(c.links).flat().length>=1,c.id+" has a Try it");
   }
   assert.ok(careers.filter(["animals"]).every(c=>c.tags.includes("animals")));
-  assert.equal(careers.filter([]).length,22);
+  assert.equal(careers.filter([]).length,27);
 });
 
 test("resume: prints with empty fields and trims long text to one page",()=>{

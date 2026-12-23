@@ -587,3 +587,16 @@ Hands-on activities: Try it yourself: an inbox, settings and permissions.
 | The group chat won’t stop | 2–3 | 3 | home | just you | home | F |
 | Everything moved! | 2–4 | 4 | home | just you | home | F |
 | My talk app won’t open | 2–4 | 3 | cafe | Mei | cafe | F |
+
+## Work that fits me
+
+| Story | Choices | Endings | Places | People | Talk board | Also |
+| --- | --- | --- | --- | --- | --- | --- |
+| The steps are all words | 2–4 | 4 | warehouse | Pat | work | F |
+| Two people say two things | 2–3 | 4 | store | Pat, Lee | store | F |
+| Nobody told me | 3 | 3 | kitchen | Mei | work | F |
+| The new time clock | 2–4 | 4 | warehouse | Omar | work | F |
+| I talk with my device here | 2–3 | 5 | store | Drew, Pat | store | F |
+| My coach comes less now | 2–3 | 6 | warehouse | Robin, Pat | work | F |
+| Everyone’s going out after work | 2–4 | 6 | hallway, restaurant | Alex, Taylor | home, cafe | F |
+| My task is going away | 2–4 | 4 | office | Priya, Lee | work | F |

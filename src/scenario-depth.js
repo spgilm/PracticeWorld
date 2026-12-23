@@ -297,6 +297,32 @@ skill-ms-popup|safety|A man calls and says your computer sent him an error.|Hang
 skill-ms-group|boundary|Someone adds you to a group you don't want.|Leave the group|Ask them to ask me first next time
 skill-ms-update|technology|An app you like is gone after the update.|Search for its name in the app store|Ask at the library or the phone shop
 skill-ms-talker|access|Your talk app works, but the sound is off.|Turn the screen around so they can read it|Use my paper card
+skill-bk-nuts|work|The next customer asks about sesame.|Read the label and ask Lena|Say that I don't know yet
+skill-bk-tray|safety|A new helper reaches for a hot tray with a towel.|Say stop, and hand over the mitts|Call Lena
+skill-bk-early|work|Your shift moves to five every day next week.|Tell Lena what I can do|Try it for one week and then talk
+skill-cf-oat|work|The next customer has an allergy to milk.|Wash my hands and use clean things|Ask Sofia to watch me make it
+skill-cf-rush|work|A coworker is out, and the line is long again.|Tell people it will take a bit longer|Ask Sofia what comes first
+skill-cf-walt|boundary|Walt isn't there for three days.|Ask Sofia if she has seen him|Save his newspaper for him
+skill-th-seat2|work|Someone in a wheelchair finds a coat on the open space.|Ask whose coat it is|Call Jordan to help
+skill-th-film|work|The same man comes back the next week.|Tell Jordan before the movie starts|Do my job and keep an eye out
+skill-th-lost|safety|A woman says she is the boy's aunt and wants to take him.|Say that Jordan has to come first|Stay with him where people can see us
+skill-cc-snack|safety|Someone brings a birthday cake with no label.|Ask Amina before anyone eats|Give Ben his own snack first
+skill-cc-alone|boundary|A father asks you to take his son to the restroom.|Get the teacher|Say that my job doesn't include that
+skill-cc-sad|safety|A week later, Zoe says that she is happy today.|Say that I'm glad, and tell Amina|Draw with her and listen
+skill-dl-wrong|work|Nobody opens the door, and the box is heavy.|Call the customer|Leave a card and take the box back
+skill-dl-dog|safety|The next house has a sign that says there is a dog.|Look over the gate before I open it|Call the customer first
+skill-dl-stairs|safety|The customer asks you to move an old couch, too.|Say that Omar decides about that|Say no, because my back is tired
+skill-cp-private|privacy|A coworker asks what you read today.|Say that it's private|Talk about something else
+skill-cp-save|technology|The screen says an update will start in one minute.|Save my work now|Pick a later time for the update
+skill-cp-eyes|health|Your eyes still hurt after a week.|Make an appointment for an eye exam|Tell Lee and change the plan again
+skill-fw-paper|access|The steps change, and there's a new page of small print.|Ask Pat to show me what changed|Make new pictures with Drew
+skill-fw-twoboss|work|Pat and Lee both send you a message at the same time.|Answer both in one message|Ask which one comes first
+skill-fw-handoff|work|Drew leaves a note, but you can't read his writing.|Call Drew and ask|Show Mei the note
+skill-fw-clock|technology|The clock is broken, and there's a paper list by the door.|Write my name and the time|Take a picture of what I wrote
+skill-fw-talker|access|Your device's battery is low, and you have two hours left.|Charge it on my break|Use my paper card and point
+skill-fw-fade|work|Robin is sick on a Friday.|Write down my questions for next week|Ask Pat or Drew
+skill-fw-party|social|There's a lunch for someone's birthday during work.|Go and stay for ten minutes|Sign the card and eat on my own
+skill-fw-change|work|The front desk is harder than you thought.|Tell Lee what's hard|Ask for more days next to Priya
 skill-dating-app|boundary|The person suggests a last-minute change to a private location.|Keep my public plan or cancel|Talk with someone I trust before deciding
 skill-jealous|boundary|You feel jealous again when your partner makes other plans.|Take time to notice my feeling without controlling them|Ask to talk when we both want to
 skill-break-up|boundary|Your former partner sends another message asking to meet.|Choose whether I want to respond|Ask a trusted person to help me set a boundary

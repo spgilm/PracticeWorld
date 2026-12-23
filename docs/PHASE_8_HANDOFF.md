@@ -8,7 +8,7 @@ The overnight work (`cd5c0a5`, `45edf3a`, `2773c8e`) passed every job but one: t
 
 [Wave 21](roadmap/wave-21-later-and-together.md) is new: 39 stories in five groups (getting older, living with someone, being the one who helps, support staff, messages that go wrong), twelve hands-on activities with a new "Living together and getting help" tile, and a later scene for each story. The page lists every source.
 
-[Wave 22](roadmap/wave-22-long-stories.md) adds two chapter series of five chapters each, "A new helper" and "Sharing a home".
+[Wave 22](roadmap/wave-22-long-stories.md) adds two chapter series of five chapters each, "A new helper" and "Sharing a home". [Wave 23](roadmap/wave-23-more-jobs.md) adds six jobs and eight stories about work that fits.
 
 **Next**
 

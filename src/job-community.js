@@ -3579,7 +3579,8 @@ const jobCommunity = (() => {
           "digital",
           "years",
           "support",
-          "messages"
+          "messages",
+          "morejobs"
         ].map(f => require("./stories-" + f + ".js"))
       : [
           storiesOnline,
@@ -3596,7 +3597,8 @@ const jobCommunity = (() => {
           storiesDigital,
           storiesYears,
           storiesSupport,
-          storiesMessages
+          storiesMessages,
+          storiesMorejobs
         ];
   for (const file of more) {
     groups.push(...file.groups);
@@ -3605,7 +3607,7 @@ const jobCommunity = (() => {
   }
   /** Groups by part of life, so there are never too many buttons at once. "tracks" is the list of job tracks. */
   const sections = [
-    ["work", "Work", ["job", "work", "working", "boss", "coworkers", "rights", "moving", "volunteer", "tracks"]],
+    ["work", "Work", ["job", "work", "working", "fitwork", "boss", "coworkers", "rights", "moving", "volunteer", "tracks"]],
     ["people", "People", ["together", "understood", "friends", "helping", "plans", "dating", "family", "people", "bullying"]],
     ["body", "Body and health", ["healthtalk", "health", "visits", "older", "feeling", "pharmacy", "urgentcare", "loss"]],
     ["safe", "Staying safe", ["emergency", "homesafety", "helpers"]],

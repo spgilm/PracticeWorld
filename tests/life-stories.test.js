@@ -53,7 +53,7 @@ test("each new health visit has a way to pause and a way to say no or not today"
     assert.ok(labels(s).some(l=>/don.t want|not today|another day|think about it/i.test(l)),s.id+" no");
   }
 });
-test("five more job tracks have a routine and three stories, and losing a job ends with a next step",()=>{
-  for(const id of ["libraryjob","laundryjob","gardenjob","hospitaljob","recyclejob"]){ assert.ok(tracks.some(t=>t[0]===id),id); assert.equal(of(id).length,3,id); }
+test("eleven more job tracks have a routine and three stories, and losing a job ends with a next step",()=>{
+  for(const id of ["libraryjob","laundryjob","gardenjob","hospitaljob","recyclejob","bakeryjob","cafejob","theaterjob","childjob","deliveryjob","computerjob"]){ assert.ok(tracks.some(t=>t[0]===id),id); assert.equal(of(id).length,3,id); }
   for(const end of E.endings(stories.find(s=>s.id==="skill-let-go"))) assert.match(stories.find(s=>s.id==="skill-let-go").nodes[end].text,/Next|list|Tomorrow/);
 });

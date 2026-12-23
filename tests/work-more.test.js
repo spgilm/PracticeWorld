@@ -43,7 +43,7 @@ test("a missing answer is named in words, saved answers fill in, and nobody has 
   const form={...J.prefill({name:"Ava",contact:"ava@example.com",skills:["Friendly"],experience:[]}),ask0:"yes",ask1:"ask",disability:"skip"}; assert.deepEqual(J.missing(form,job),{}); assert.equal(J.prefill(null).name,"");
 });
 test("every job day has six cards with something good and something hard, and belongs to a career",()=>{
-  assert.equal(D.days.length,10);
+  assert.equal(D.days.length,13);
   for(const d of D.days){ assert.ok(careers.find(d.id),d.id); assert.deepEqual(d.cards.map(c=>c.kind),[...D.kinds]); for(const c of d.cards) assert.ok(c.text.split(/(?<=[.!?”])\s+/).every(x=>x.split(" ").length<=16),d.id+": "+c.text); }
 });
 test("“Not for me” moves a job to the end, nothing disappears, and it can be taken back",()=>{
@@ -53,7 +53,7 @@ test("“Not for me” moves a job to the end, nothing disappears, and it can be
 });
 test("every career card leads to something to try, and the new jobs have a track and a task",()=>{
   for(const c of careers.cards){ assert.ok(Object.values(c.links).flat().length,c.id); for(const t of c.links.task||[]) assert.ok(tasks.tasks.some(x=>x.id===t),t); }
-  for(const id of ["libraryjob","laundryjob","gardenjob","hospitaljob","recyclejob"]){ assert.ok(tracks.some(t=>t[0]===id)); assert.ok(careers.cards.some(c=>c.links.track?.includes(id)&&c.links.task?.length),id); }
+  for(const id of ["libraryjob","laundryjob","gardenjob","hospitaljob","recyclejob","bakeryjob","cafejob","theaterjob","childjob","deliveryjob","computerjob"]){ assert.ok(tracks.some(t=>t[0]===id)); assert.ok(careers.cards.some(c=>c.links.track?.includes(id)&&c.links.task?.length),id); }
 });
 test("market money in minus money out is always right, and nobody ever gets stuck",()=>{
   for(const g of B.goods) for(let price=0;price<4;price++) for(const packs of [0,1,4]) for(let seed=0;seed<4;seed++) for(let answer=0;answer<3;answer++){

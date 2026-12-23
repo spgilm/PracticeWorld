@@ -1,4 +1,4 @@
-/** careers.js — Career explorer: 22 job cards with a workplace scene, "A day looks like…", the
+/** careers.js — Career explorer: 27 job cards with a workplace scene, "A day looks like…", the
  * skills used and "Try it" links to job tracks and stories. */
 const careerCards = (() => {
   const c = (id, title, setting, day, skills, tags, links) =>
@@ -146,7 +146,7 @@ const careerCards = (() => {
       "Take orders, make coffee drinks and keep the counter clean.",
       ["Remembering orders", "Being friendly", "Working fast and safe"],
       ["cooking", "music"],
-      { place: ["cafe"], game: ["snack"] }
+      { track: ["cafejob"], task: ["cups"], place: ["cafe"], game: ["snack"] }
     ),
     c(
       "laundry",
@@ -201,6 +201,51 @@ const careerCards = (() => {
       ["Matching cards", "Washing hands often", "Being kind"],
       ["helping", "cooking"],
       { track: ["hospitaljob"], task: ["tray"] }
+    ),
+    c(
+      "bakery-helper",
+      "Bakery helper",
+      "kitchen",
+      "Take bread out of the oven, fold boxes and pack orders. The day starts early.",
+      ["Getting up early", "Working safely with heat", "Reading labels"],
+      ["cooking"],
+      { track: ["bakeryjob"], task: ["bakerybox"] }
+    ),
+    c(
+      "theater-usher",
+      "Theater usher",
+      "theater",
+      "Check tickets, help people find a seat and clean up between shows.",
+      ["Reading tickets", "Staying calm", "Being friendly"],
+      ["music", "community"],
+      { track: ["theaterjob"], task: ["tickets"] }
+    ),
+    c(
+      "childcare-helper",
+      "Child care helper",
+      "classroom",
+      "Play, read, hand out snacks and clean toys. A teacher is always in the room.",
+      ["Being kind and patient", "Following safety rules", "Telling the teacher what you see"],
+      ["helping", "music"],
+      { track: ["childjob"], task: ["toys"] }
+    ),
+    c(
+      "delivery-helper",
+      "Delivery helper",
+      "street",
+      "Ride in the van, find the right door and lift with a partner.",
+      ["Reading addresses", "Lifting safely", "Teamwork"],
+      ["cars", "outdoors"],
+      { track: ["deliveryjob"], task: ["van"], game: ["route"] }
+    ),
+    c(
+      "data-clerk",
+      "Computer and scanning clerk",
+      "office",
+      "Scan papers, type names into a list and keep private things private.",
+      ["Typing with care", "Sorting", "Keeping things private"],
+      ["tech", "reading"],
+      { track: ["computerjob"], task: ["scans"] }
     )
   ]);
   /** Cards matching any chosen interest come first. */

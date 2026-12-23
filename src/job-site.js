@@ -176,6 +176,58 @@ const jobSite = (() => {
       ["Use a phone or a talk device", "Be friendly"],
       ["Can you work from 1 to 5?"],
       "no"
+    ),
+    j(
+      "bakery",
+      "Bakery helper",
+      "Morning Star Bakery",
+      2,
+      [M, W],
+      "Part-time",
+      17,
+      "Take out hot trays, fold boxes and pack orders.",
+      ["Start at 5 in the morning", "Wear mitts and an apron"],
+      ["Can you get here before the first bus?", "Do you need to stay away from any foods, like nuts?"],
+      "interview"
+    ),
+    j(
+      "childcare",
+      "Child care helper",
+      "Maple Child Care",
+      3,
+      [M, A],
+      "Part-time",
+      16,
+      "Play, read, hand out snacks and clean toys. A teacher is always with you.",
+      ["A background check. The center pays for it", "Be calm when it gets loud"],
+      ["Have you spent time with children before?"],
+      "interview"
+    ),
+    j(
+      "delivery",
+      "Delivery helper",
+      "Oak Street Delivery",
+      4,
+      [A, E],
+      "Part-time",
+      18,
+      "Ride with a driver and bring boxes to the door. You don’t need to drive.",
+      ["Lift 50 pounds with a partner", "Read addresses, or use a phone that reads them out loud"],
+      ["Are you okay with stairs?", "Are you okay with dogs?"],
+      "silence"
+    ),
+    j(
+      "scan",
+      "Scanning clerk",
+      "City Records",
+      3,
+      [M, A],
+      "Full-time",
+      19,
+      "Scan old papers and type names into a list.",
+      ["Type with care. It doesn’t have to be fast", "Keep private things private"],
+      ["Can you work at a screen? You can take breaks", "Do you use any tools to read or type?"],
+      "no"
     )
   ]);
   const find = id => jobs.find(x => x.id === id) || null;
