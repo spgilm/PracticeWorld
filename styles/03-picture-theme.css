@@ -161,7 +161,7 @@ main{max-width:900px;padding-top:8px}
 .cafe-serving{background:white;border-radius:14px;padding:8px;margin:8px 0;overflow-wrap:anywhere}.cafe-serving-art{display:flex;flex-wrap:wrap;gap:2px}.cafe-serving-art .food-art{width:45px;height:30px}
 .interactive-garden{background:linear-gradient(#c3e9ff 0 30%,#c7e9b6 30% 100%)}.garden-pot-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;width:100%}
 .garden-pot-grid .garden-pot-button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:140px;padding:6px;overflow-wrap:anywhere}
-.garden-plant-art{width:100%;max-width:110px;height:auto;pointer-events:none}.garden-pot-button small{display:block;font-weight:600;font-size:.8em}.bowling-pin-slot svg{height:64px;width:34px;max-width:100%}
+.garden-plant-art{width:100%;max-width:110px;height:auto;pointer-events:none}.garden-pot-button small{display:block;font-weight:600;font-size:.8em}
 .high-contrast-play .cafe-counter,.high-contrast-play .cafe-play-welcome,.high-contrast-play .cafe-summary,.high-contrast-play .cafe-servings,.high-contrast-play .interactive-garden{background:white;color:black;border-color:black;box-shadow:none}
 @media(max-width:650px){.cafe-ingredient-grid,.garden-pot-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cafe-counter{padding:8px;min-height:205px}.cafe-stack .food-art{height:70px}.cafe-play-welcome .world-morgan{width:58px}.garden-pot-grid .garden-pot-button{min-height:112px}}
 

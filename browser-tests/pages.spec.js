@@ -25,8 +25,8 @@ for(const width of [320,390,768,1280]) test("the menu and the tools stay in one 
     expect(await at(),key).toEqual(first);
     expect(await fits(page),key).toBe(true);
   }
-  for(const open of ["dayWorkspace.openMyDay()","openTownWalk()","openRecreation('fishing')","openDaily('laundry',false)"]){
-    await page.evaluate(code=>({ "dayWorkspace.openMyDay()":()=>dayWorkspace.openMyDay(), "openTownWalk()":()=>openTownWalk(), "openRecreation('fishing')":()=>openRecreation("fishing"), "openDaily('laundry',false)":()=>openDaily("laundry",false) })[code](),open);
+  for(const open of ["dayWorkspace.openMyDay()","openTownWalk()","openRecreation('photo')","openDaily('laundry',false)"]){
+    await page.evaluate(code=>({ "dayWorkspace.openMyDay()":()=>dayWorkspace.openMyDay(), "openTownWalk()":()=>openTownWalk(), "openRecreation('photo')":()=>openRecreation("photo"), "openDaily('laundry',false)":()=>openDaily("laundry",false) })[code](),open);
     await page.evaluate(()=>scrollTo(0,0));
     expect(await at(),open).toEqual(first);
   }
@@ -376,7 +376,7 @@ for(const [width,height,large] of [[320,640,true],[390,844,false],[844,390,false
   }
   await page.keyboard.press("Escape");
   await show(page,"all");
-  for(const name of ["Start playing","Customize my avatar","Explore the town","Visit the café","Talk with Morgan","Go bowling","Make a café snack","Grow a garden","Go grocery shopping","Play with a pet"]){
+  for(const name of ["Start playing","Customize my avatar","Explore the town","Visit the café","Talk with Morgan","Make a café snack","Grow a garden","Go grocery shopping","Play with a pet"]){
     await press(page,name);
     await inspect(name);
     await page.locator("#back-page").click();
@@ -419,7 +419,7 @@ test("the long list shows places as pictures, drawn only as they come near the s
   await page.locator(".picture-row-lead").scrollIntoViewIfNeeded();
   await expect(page.locator(".picture-row-lead .picture-scene")).toHaveCount(2);
   await page.locator(".world-quick-grid").scrollIntoViewIfNeeded();
-  await expect(page.locator(".world-quick-grid .picture-scene")).toHaveCount(4);
+  await expect(page.locator(".world-quick-grid .picture-scene")).toHaveCount(3);
   await expect(page.locator(".street-place .picture-scene").first()).toBeAttached();
   await press(page,"Pharmacy");
   await expect(page.getByRole("dialog",{name:"Pharmacy"})).toBeVisible();

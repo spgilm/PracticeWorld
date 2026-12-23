@@ -7,7 +7,7 @@ module.exports = [
   ["story", "In a work story you pick what to do and see what happens. There are no scores."],
   ["town", "The town has places to visit, each with something to try."],
   ["cafe", "Games use real skills, like making a snack at the café."],
-  ["hobby", "Hobby pictures follow what you do. Here the ball rolls with each putt."],
+  ["hobby", "Hobbies you play by touch. Here the ball goes where you tap."],
   ["talk", "The talk board builds a sentence and says it out loud."],
   ["access", "High contrast and switch scanning are built in. Here the highlight moves row by row."],
   ["academy", "Staff have their own academy: courses, shift practice, a note coach and a practice record."],

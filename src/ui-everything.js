@@ -185,10 +185,10 @@ function startDeck() {
   deck.append(pair, edit);
   return deck;
 }
-/** The café, a friend, the garden and the other first places and games (day.js). */
+/** The café, a friend, the garden and the other first places and games (day.js), without the ones that have a tile of their own. */
 function firstPlaces(cls, list) {
   const row = el("div", undefined, cls);
-  for (const [id, label, kind, tone] of list)
+  for (const [id, label, kind, tone] of list.filter(([id]) => !playCorner.tiles.some(t => t.id === id)))
     row.append(
       pictureTiles.dress(
         worldQuickTile(label, () => launchPractice(id), kind, tone, id),

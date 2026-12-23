@@ -21,19 +21,10 @@ function recreationArt(kind) {
   return placeArt.draw(kind, "recreation-art");
 }
 /** The scene for each recreation room, drawn from what has happened there so far. */
-let golfFrom = 0;
 function recreationScene() {
-  const wave = { name: "Player", doing: "wave" };
   switch (recRoom) {
     case "transit":
       return sceneWithPeople("bus", "recreation-art hobby-scene", rec.riding ? [] : ["Player", "Priya"]);
-    case "golf": {
-      const from = golfFrom;
-      golfFrom = rec.golf;
-      return hobbyStage.stage("golf", [rec.golf === 6 ? wave : { name: "Player", doing: "putter" }], { ball: rec.golf, from });
-    }
-    case "fishing":
-      return hobbyStage.stage("lake", [{ name: "Player", doing: "rod" }], { cast: rec.cast, fish: rec.fish.length });
     case "music":
       return hobbyStage.stage(
         "music",
@@ -102,6 +93,9 @@ function playRecreationNotes(notes) {
 /** Opens one hobby or place, such as fishing or the photo walk. */
 function openRecreation(id) {
   if (!Object.hasOwn(recreationTitles, id)) return;
+  // These two are windows of their own.
+  if (id === "fishing") return openFishing();
+  if (id === "golf") return openMiniGolf();
   recRoom = id;
   recPaused = false;
   mode = "recreation";
@@ -123,8 +117,6 @@ function renderRecreation() {
       render();
       focusTitle();
       if (!reduceMotion && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        if (type === "putt")
-          screen.querySelector(".golf-ball")?.animate([{ transform: "scale(.75)" }, { transform: "scale(1)" }], { duration: 230 });
         if (type === "advance") screen.querySelector(".recreation-art")?.animate([{ opacity: 0.7 }, { opacity: 1 }], { duration: 250 });
       }
     };
@@ -177,24 +169,6 @@ function renderRecreation() {
       });
     }
     if (rec.access.help) p.append(el("p", "Choose a destination, board, then move one stop at a time."));
-  }
-  if (recRoom === "golf") {
-    const track = el("div", undefined, "golf-track");
-    for (let i = 0; i < 7; i++)
-      track.append(el("span", i === rec.golf ? "●" : i === 6 ? "⚑" : "·", i === rec.golf ? "golf-ball" : undefined));
-    scene.append(track, el("p", rec.golf === 6 ? "Ball reached the hole." : "Ball position: " + rec.golf + " of 6"));
-    for (const id of ["short", "medium", "long"]) add(id + " putt", () => act("putt", id)).disabled = rec.golf === 6;
-    add("Reset course", () => act("resetGolf"));
-    if (rec.access.help) p.append(el("p", "A longer putt moves the ball farther. Try any distance."));
-  }
-  if (recRoom === "fishing") {
-    scene.append(
-      el("p", rec.cast ? "Line in the water." : "Line is out of the water."),
-      el("p", "Fish you caught: " + (rec.fish.join(", ") || "none yet"))
-    );
-    add("Cast line", () => act("cast")).disabled = rec.cast;
-    add("Reel in", () => act("reel")).disabled = !rec.cast;
-    add("Bring line back without catching", () => act("release")).disabled = !rec.cast;
   }
   if (recRoom === "music") {
     if (downtownReturn && townWalk.invitation === "join") {

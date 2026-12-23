@@ -15,7 +15,7 @@ For whoever works on this next. It says how things are **now**. What each sessio
 | In the app | | |
 | --- | --- | --- |
 | 388 short stories, 68 with a recorded voice | 89 hands-on activities | 21 job tracks, 27 career cards |
-| 47 staff courses, 15 hard conversations | Rules for 50 states and Washington, DC | 91 stickers, 30 goals |
+| 47 staff courses, 15 hard conversations | Rules for 50 states and Washington, DC | 94 stickers, 30 goals |
 
 ## The app in a minute
 
@@ -44,7 +44,7 @@ Plain HTML, CSS and JavaScript, no framework. The scripts are classic deferred s
 
 After adding, run `node scripts/story-list.js`, `search-list.js`, `story-manifest.js`, `data-map.js`, `module-map.js` and `module-reference.js`. Tests fail when these lists are old. `node scripts/module-map.js --budgets` sets new size limits after a part grew on purpose.
 
-**Use what is there.** `pageChoices` (tabs), `pickRow` (pick one or many), `sortBoard` (put things where they go), `storySpread` and `playSpread` (picture on one side, things to do on the other), `showCardBig`, `undoNote`, `phoneFrame`, `sceneWithPeople`, `printSheet`, `announce`. Most are in `src/ui-utils.js`.
+**Use what is there.** `hobbyPlay` (a picture to touch, with buttons for a keyboard or a switch folded beside it), `pressedBy.buttons()` (was the last press a keyboard, a switch or eye gaze?), `pageChoices` (tabs), `pickRow` (pick one or many), `sortBoard` (put things where they go), `storySpread` and `playSpread` (picture on one side, things to do on the other), `showCardBig`, `undoNote`, `phoneFrame`, `sceneWithPeople`, `printSheet`, `announce`. Most are in `src/ui-utils.js`.
 
 ## Easy to get wrong
 
@@ -52,6 +52,7 @@ After adding, run `node scripts/story-list.js`, `search-list.js`, `story-manifes
 - **The frame stays put.** Find, Listen, Quiet, Settings, the five menu buttons and Back never move, hide or change their words. `home()` goes back to the page an activity was opened from. `mainPages.show("home")` goes Home.
 - **Most browser tests start on the long list** ("See everything"), because their saved settings make it Home (`browser-tests/fixtures/catalog-open-state.json`). Tests for the menu and the short pages start clean: `browser-tests/pages.spec.js`.
 - **A window with nothing behind it.** Search and direct links open any screen on its own. Don't count on the town, a player or an earlier screen being there. `startWalk()` in `src/app.js` begins a town walk when there is none.
+- **Arrow buttons beside something people can touch.** They look clunky to anyone with a finger or a mouse, and some people can't play without them. Fold them away and open them for whoever needs them, as in `src/ui-paint.js` and `src/ui-hobby-play.js`.
 - **A button that does nothing.** If it can't help yet, say why. `scripts/press-everything.js` finds the silent ones.
 - **Long words in narrow tiles.** A label that is a sentence needs a row of its own on a phone. In a sorting task with four boxes, "Customer" and "Wheelchair" don't fit.
 - **A sticker or message sent before its window opens** ends up behind it. Open the window first, then call `practiceEvents.emit`.

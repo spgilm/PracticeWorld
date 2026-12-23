@@ -12,8 +12,6 @@ function openPaint() {
     h.tabIndex = -1;
     return h;
   };
-  /** A press from a keyboard, a switch or eye gaze has no finger or mouse behind it. */
-  const noPointer = press => press?.detail === 0;
   /** A painting as an svg element. */
   const picture = (doc, cls) => {
     const s = document.createElementNS(NS, "svg");
@@ -31,7 +29,7 @@ function openPaint() {
       mine = el("div", undefined, "paint-gallery");
     /** A painting to start from. */
     const tile = (words, doc) => {
-      const b = button("", e => paint(doc, null, noPointer(e)), "paint-start");
+      const b = button("", () => paint(doc, null), "paint-start");
       const s = picture(doc, "paint-thumb");
       s.setAttribute("aria-hidden", "true");
       b.append(s, el("span", words));
@@ -43,7 +41,7 @@ function openPaint() {
         row = el("div", undefined, "day-actions"),
         n = kept.indexOf(k) + 1;
       row.append(
-        button("Open picture " + n, e => paint(k.doc, k.id, noPointer(e))),
+        button("Open picture " + n, () => paint(k.doc, k.id)),
         button("Print picture " + n, () => printSheet("My picture", [picture(k.doc, "paint-print")])),
         button("Remove picture " + n, () => {
           P.save(
@@ -67,7 +65,8 @@ function openPaint() {
     );
     if (focus) h.focus();
   }
-  function paint(doc, id, byButtons) {
+  function paint(doc, id) {
+    const byButtons = pressedBy.buttons();
     let h = P.open(doc),
       tool = doc.drawing ? "fill" : "line",
       color = P.colors[doc.drawing ? 1 : 0][0],

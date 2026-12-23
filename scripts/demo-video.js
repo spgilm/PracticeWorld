@@ -144,15 +144,21 @@ iframe{display:block;border:0;width:${WIDTH}px;height:${HEIGHT - BAND}px;backgro
     },
     /** A hobby: golf. */
     hobby: async () => {
-      await run(() => {
-        openRecreation("golf");
-        scrollTo(0, 150);
-      });
+      await run(() => openMiniGolf());
       await wait(1200);
-      for (const name of ["Medium putt", "Long putt"]) {
-        await app().getByRole("button", { name, exact: true }).click();
-        await run(() => scrollTo(0, 150));
-        await wait(1400);
+      // Up the side of the course, then around the corner and into the cup.
+      await app()
+        .getByRole("button", { name: /^Hole 2/ })
+        .click();
+      await wait(500);
+      const course = app().locator(".hobby-stage>svg");
+      for (const [x, y] of [
+        [122, 104],
+        [318, 102]
+      ]) {
+        const box = await course.boundingBox();
+        await course.click({ position: { x: (x * box.width) / 420, y: (y * box.height) / 460 } });
+        await wait(2300);
       }
     },
     /** The talk board: build "I want water" and say it. */

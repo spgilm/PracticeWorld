@@ -18,12 +18,12 @@ const hobbyStage = (() => {
    */
   function stage(kind, people = [], state = {}) {
     const svg = sceneWithPeople(kind, "recreation-art hobby-scene", people, undefined, state);
-    if (kind === "lake") tieLine(svg, !!state.cast);
+    if (kind === "lake") tieLine(svg, !!state.cast, state.at);
     if (kind === "wardrobe") reflect(svg);
     return svg;
   }
   /** A fishing line from the tip of the rod to the float. Someone whose hands are full has the rod in a holder on the dock. */
-  function tieLine(svg, cast) {
+  function tieLine(svg, cast, [fx, fy] = [470, 304]) {
     const held = svg.querySelector('.scene-prop[data-prop="rod"]'),
       person = held?.closest(".scene-person");
     let tip = [336, 196];
@@ -47,7 +47,7 @@ const hobbyStage = (() => {
     add(
       svg,
       cast
-        ? `<path d="M${x} ${y}Q${x + 70} ${y + 130} 470 300" fill="none" stroke="#ffffff" stroke-width="1.8" opacity=".9"/>`
+        ? `<path d="M${x} ${y}Q${((x + fx) / 2 + 3).toFixed(1)} ${fy + 20} ${fx} ${fy - 4}" fill="none" stroke="#ffffff" stroke-width="1.8" opacity=".9"/>`
         : `<path d="M${x} ${y}V${y + 66}" fill="none" stroke="#ffffff" stroke-width="1.8" opacity=".9"/><path d="M${x} ${y + 66}v9a5 5 0 0 1 -9 0" fill="none" stroke="#dfe6ee" stroke-width="2.4" stroke-linecap="round"/><circle cx="${x}" cy="${y + 58}" r="5" fill="#d9432f"/>`
     );
   }

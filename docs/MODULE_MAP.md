@@ -6,8 +6,8 @@ Sizes are what a visitor downloads: without comments, and after compression. The
 
 | At the start | Files | Size | Compressed |
 | --- | --- | --- | --- |
-| Scripts | 111 (joined into 4) | 731.0 KB | 226.0 KB |
-| Styles | 11 (joined into 1) | 260.1 KB | 52.8 KB |
+| Scripts | 111 (joined into 4) | 728.8 KB | 225.3 KB |
+| Styles | 11 (joined into 1) | 261.4 KB | 53.1 KB |
 
 | Group | Loads first | Files | Size | Compressed |
 | --- | --- | --- | --- | --- |
@@ -15,10 +15,10 @@ Sizes are what a visitor downloads: without comments, and after compression. The
 | **qr** | – | [qrcode-vendor.js](../src/qrcode-vendor.js) | 38.5 KB | 9.5 KB |
 | **adventures** | – | [adventures.js](../src/adventures.js), [ui-adventure.js](../src/ui-adventure.js) | 21.3 KB | 6.7 KB |
 | **leisure** | – | [town-leisure.js](../src/town-leisure.js), [ui-leisure.js](../src/ui-leisure.js) | 11.5 KB | 3.7 KB |
-| **personalRooms** | – | [ui-personal.js](../src/ui-personal.js) | 12.7 KB | 4.5 KB |
+| **personalRooms** | – | [ui-personal.js](../src/ui-personal.js) | 11.6 KB | 4.2 KB |
 | **stickerBook** | – | [ui-sticker-book.js](../src/ui-sticker-book.js) | 1.1 KB | 0.6 KB |
 | **comfort** | – | [ui-comfort.js](../src/ui-comfort.js) | 6.3 KB | 2.6 KB |
-| **search** | – | [search-index.js](../src/search-index.js), [search-list.js](../src/search-list.js), [ui-search.js](../src/ui-search.js) | 73.1 KB | 19.8 KB |
+| **search** | – | [search-index.js](../src/search-index.js), [search-list.js](../src/search-list.js), [ui-search.js](../src/ui-search.js) | 73.0 KB | 19.8 KB |
 | **linkCode** | – | [link-code.js](../src/link-code.js) | 1.2 KB | 0.6 KB |
 | **switchKeyboard** | – | [switch-keyboard.js](../src/switch-keyboard.js), [ui-switch-keyboard.js](../src/ui-switch-keyboard.js) | 8.1 KB | 3.4 KB |
 | **storyMaker** | player, linkCode | [story-maker.js](../src/story-maker.js), [ui-story-maker.js](../src/ui-story-maker.js) | 17.7 KB | 6.4 KB |
@@ -29,7 +29,11 @@ Sizes are what a visitor downloads: without comments, and after compression. The
 | **health** | picks | [body-map.js](../src/body-map.js), [health-cards.js](../src/health-cards.js), [food-labels.js](../src/food-labels.js), [calm-plan.js](../src/calm-plan.js), [ui-health.js](../src/ui-health.js) | 30.5 KB | 10.7 KB |
 | **picks** | – | [ui-pick-row.js](../src/ui-pick-row.js) | 0.7 KB | 0.3 KB |
 | **paint** | – | [paint.js](../src/paint.js) | 12.8 KB | 5.3 KB |
-| **paintStudio** | picks, paint | [ui-paint.js](../src/ui-paint.js) | 9.8 KB | 3.7 KB |
+| **hobbyBase** | – | [hobby-rules.js](../src/hobby-rules.js), [ui-hobby-play.js](../src/ui-hobby-play.js) | 11.7 KB | 4.9 KB |
+| **fishing** | hobbyBase | [ui-fishing.js](../src/ui-fishing.js) | 7.7 KB | 3.4 KB |
+| **miniGolf** | hobbyBase, picks | [ui-golf.js](../src/ui-golf.js) | 9.5 KB | 3.7 KB |
+| **bowling** | hobbyBase, picks | [ui-bowling.js](../src/ui-bowling.js) | 9.4 KB | 4.0 KB |
+| **paintStudio** | picks, paint | [ui-paint.js](../src/ui-paint.js) | 9.8 KB | 3.6 KB |
 | **jigsaw** | picks | [jigsaw.js](../src/jigsaw.js), [ui-jigsaw.js](../src/ui-jigsaw.js) | 11.0 KB | 4.5 KB |
 | **words** | picks | [word-games.js](../src/word-games.js), [ui-word-games.js](../src/ui-word-games.js) | 14.7 KB | 5.3 KB |
 | **together** | picks | [together.js](../src/together.js), [ui-together-games.js](../src/ui-together-games.js), [ui-together.js](../src/ui-together.js) | 23.6 KB | 8.0 KB |

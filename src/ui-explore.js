@@ -140,7 +140,7 @@ function renderExplore() {
         ["Walkable downtown", "town", () => openDowntown()],
         ["Recreation center", "center", () => openCenter()],
         ["Community garden", "garden", venue("garden")],
-        ["Bowling lounge", "lane", venue("bowling")],
+        ["Bowling lounge", "lane", () => openBowling()],
         ["Creative studio", "studio", venue("studio")],
         ["Pet lounge", "pets", venue("pets")],
         ["Community events", "festival", venue("festival")],

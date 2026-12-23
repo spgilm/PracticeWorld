@@ -77,7 +77,7 @@ test("the dark theme recolors the page and leaves pictures alone",async({page})=
   await page.goto(url);
   expect(asked).toEqual([]);
   await goDark(page);
-  await page.evaluate(()=>openRecreation("fishing"));
+  await page.evaluate(()=>openRecreation("photo"));
   expect(await page.evaluate(()=>[...document.querySelectorAll("body *")].filter(n=>/invert|hue-rotate/.test(getComputedStyle(n).filter)).length)).toBe(0);
   await page.evaluate(()=>dayWorkspace.openMyDay());
   const plate=page.locator(".vs-pic.has-symbol").first();
@@ -92,13 +92,13 @@ test("the dark theme recolors the page and leaves pictures alone",async({page})=
 
 test("after an action the keyboard stays there, and the change is announced",async({page})=>{
   await page.goto(url);
-  await page.evaluate(()=>openRecreation("fishing"));
-  await expect(page.getByRole("heading",{name:"Lakeside fishing"})).toBeFocused();
-  await expect(page).toHaveTitle("Lakeside fishing | PracticeWorld");
-  await page.getByRole("button",{name:"Cast line",exact:true}).focus();
+  await page.evaluate(()=>openRecreation("music"));
+  await expect(page.getByRole("heading",{name:"Music studio"})).toBeFocused();
+  await expect(page).toHaveTitle("Music studio | PracticeWorld");
+  await page.getByRole("button",{name:"Add note C",exact:true}).focus();
   await page.keyboard.press("Enter");
-  await expect(page.getByRole("button",{name:"Reel in",exact:true})).toBeFocused();
-  await expect(page.locator("#changes")).toHaveText("Line in the water.");
+  await expect(page.getByRole("button",{name:"Add note C",exact:true})).toBeFocused();
+  await expect(page.locator("#changes")).toHaveText("Your melody: C");
   await page.evaluate(()=>openPersonal("studio"));
   await page.getByRole("button",{name:"Paint tile 3 (cream)",exact:true}).focus();
   await page.keyboard.press("Enter");

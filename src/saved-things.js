@@ -93,8 +93,8 @@ const savedThings = (() => {
         id: "play",
         type: "progress",
         title: "Play",
-        about: "Stickers, the photo album, the practice phone, what you did lately and what you use most.",
-        keys: ["stickers.v1", "album.v1", "practice-phone.v1", "activity.v1", "used.v1", "celebrate.v1", "guide.v1"]
+        about: "Stickers, photos, the practice phone, fish you met, and what you do most.",
+        keys: ["stickers.v1", "album.v1", "practice-phone.v1", "hobbies.v1", "activity.v1", "used.v1", "celebrate.v1", "guide.v1"]
       },
       {
         id: "staff",

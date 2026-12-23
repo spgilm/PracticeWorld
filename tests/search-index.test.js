@@ -13,7 +13,7 @@ test("the saved list matches the stories, places, recipes, jobs and courses",()=
 
 test("everyday words lead to the right place",()=>{
   const wanted={bus:"hobby:transit",sick:"place:urgentcare",haircut:"place:salon",doctor:"steps:doctor",rent:"place:apartmentoffice",fire:"story:em-fire",movie:"place:theater",eggs:"recipe:eggs",
-    pharmacy:"place:pharmacy",seizure:"course:seizure",cashier:"job:cashier",bowling:"go:bowling",fishing:"hobby:fishing",mail:"place:postoffice"};
+    pharmacy:"place:pharmacy",seizure:"course:seizure",cashier:"job:cashier",mail:"place:postoffice"};
   for(const [word,id] of Object.entries(wanted)){
     if(!entries.some(e=>e.type+":"+e.id===id)) continue;
     assert.ok(top(word,6).includes(id),word+" → "+top(word,6).join(", "));
@@ -22,7 +22,7 @@ test("everyday words lead to the right place",()=>{
 });
 
 test("one slip in a word still matches, and nonsense doesn't",()=>{
-  for(const [typed,id] of [["pharmcy","place:pharmacy"],["bowlling","go:bowling"],["seizrue","course:seizure"],["resturant","place:restaurant"]]) assert.ok(top(typed).includes(id),typed+" → "+top(typed));
+  for(const [typed,id] of [["pharmcy","place:pharmacy"],["laundrey","steps:laundry"],["seizrue","course:seizure"],["resturant","place:restaurant"]]) assert.ok(top(typed).includes(id),typed+" → "+top(typed));
   assert.deepEqual(top("zzzz"),[]); assert.deepEqual(top("   "),[]);
   assert.ok(S.near("recipe","recpie")); assert.ok(!S.near("bus","bug"),"short words must match exactly");
 });

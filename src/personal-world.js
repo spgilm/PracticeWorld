@@ -34,10 +34,6 @@
       outfit: "teal",
       theme: "sage",
       garden: {},
-      pins: 10,
-      standing: Array.from({ length: 10 }, (_, i) => i),
-      rolls: 0,
-      rollPower: "standard",
       mission: null,
       positions: {},
       depths: {},
@@ -142,25 +138,8 @@
       delete garden[a.id];
       return { ...s, garden, harvests: { ...s.harvests, [a.id]: Math.min(99, (s.harvests[a.id] || 0) + 1) } };
     }
-    if (a.type === "rollPower") {
-      if (!["gentle", "standard"].includes(a.id)) throw Error("Invalid roll strength");
-      return { ...s, rollPower: a.id };
-    }
-    if (a.type === "roll") {
-      if (!["left", "center", "right"].includes(a.id)) throw Error("Unknown direction");
-      if (!s.pins) return s;
-      const order = pinPaths[a.id],
-        hits = order
-          .filter(i => s.standing.includes(i))
-          .slice(0, s.rollPower === "gentle" ? (a.id === "center" ? 2 : 1) : a.id === "center" ? 5 : 3);
-      const standing = s.standing.filter(i => !hits.includes(i));
-      return { ...s, pins: standing.length, standing, rolls: s.rolls + 1 };
-    }
-    if (a.type === "resetLane") return { ...s, pins: 10, standing: Array.from({ length: 10 }, (_, i) => i), rolls: 0 };
     throw Error("Unknown world action");
   }
-  // Simplified directional pin paths, not a real bowling physics model.
-  const pinPaths = { left: [1, 3, 6, 0, 4, 7, 2, 5, 8, 9], center: [0, 1, 2, 4, 7, 3, 5, 6, 8, 9], right: [2, 5, 9, 0, 4, 8, 1, 3, 7, 6] };
   const souvenirs = [
     ["postcard", "Town postcard", 2],
     ["model", "Miniature town model", 4],
@@ -172,7 +151,6 @@
     events = ["Music in the square", "Art exhibition", "Garden gathering"];
   const api = {
     souvenirs,
-    pinPaths,
     palette,
     pets,
     memoryPlaces,

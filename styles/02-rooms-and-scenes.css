@@ -513,8 +513,6 @@ dialog.shared-aac::backdrop{background:rgba(20,30,40,.55)}
 .recreation-art{display:block;width:100%;max-width:420px;height:auto;border-radius:12px}
 .recreation-scene{display:flex;flex-direction:column;align-items:center;gap:10px;border:2px solid #52776d;background:#edf3eb;color:#173d35;border-radius:16px;padding:14px;overflow-wrap:anywhere}
 .recreation-scene .character-illustration{width:120px;height:180px}
-.golf-track{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));width:100%;max-width:420px;gap:3px}
-.golf-track span{display:grid;place-items:center;min-height:36px;background:#d4e7b6;color:#173d35;border:1px solid #557a58;border-radius:6px}
 .gallery-frame{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:min(100%,260px);border:5px solid #826b54;aspect-ratio:4/3}
 .gallery-frame span{display:block;min-width:0}
 .simple-play .recreation-art,.simple-play .illustrated-town .mode-art,.simple-play .personal-scene>.recreation-art{display:none}

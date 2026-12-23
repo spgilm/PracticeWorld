@@ -53,7 +53,7 @@ A file named `ui-….js` draws screens. The others hold rules, words or pictures
 | [front-door.js](../src/front-door.js) | Front door: who is visiting, and where they land. Pure. |
 | [guide.js](../src/guide.js) | Gus, the town guide: tips and what's new. Pure. |
 | [personal-world.js](../src/personal-world.js) | Session-local shared wallet, apartment, garden, bowling, pet, souvenir and collection state. Fictional purchases are bounded and reversible choices remain available. |
-| [recreation.js](../src/recreation.js) | Untimed transit, golf, fishing, music, art, photos and accessibility state. Collections are bounded and actions optional. |
+| [recreation.js](../src/recreation.js) | Untimed transit, music, art, photos and accessibility state. Fishing, golf and bowling are in hobby-rules.js. Collections are bounded and actions optional. |
 | [keep-place.js](../src/keep-place.js) | When a screen is drawn again after an action, the keyboard, screen reader and switch highlight stay on the control that was used, and what changed is said out loud. Without this, every "Cast line" would throw people back to the title. |
 | [downtown.js](../src/downtown.js) | Nine-position fictional street, direct building approaches and voluntary invitations. Entry requires proximity; pause blocks movement. |
 | [learner-dialogue.js](../src/learner-dialogue.js) | Small learner-first authored graphs. Nodes are the other character's words; edges are the player's replies. Preserve role and reachable endings. |
@@ -187,11 +187,11 @@ A file named `ui-….js` draws screens. The others hold rules, words or pictures
 | [town-leisure.js](../src/town-leisure.js) | Earlier hands-on café, grocery, furnishing and picnic tasks. Pick/place/review/confirm transitions and optional dining; the shell owns actual fictional wallet debit. |
 | [ui-leisure.js](../src/ui-leisure.js) | Hands-on town leisure renderer. Owns venue entry and presentation; the shared wallet is debited only after explicit confirmation. Classic deferred script: definitions are loaded before app.js; shell state is read only when called. |
 
-### Garden, bowling, pets and art studio in the walkable town (`personalRooms`)
+### Garden, pets and art studio in the walkable town (`personalRooms`)
 
 | File | What it is |
 | --- | --- |
-| [ui-personal.js](../src/ui-personal.js) | Personal venue rendering: apartment, gardening, bowling, creative studio, pets, events and memories. The shell owns session state. Loads when one of the rooms is opened (group "personalRooms" in src/loader.js); shell state is read only when called. |
+| [ui-personal.js](../src/ui-personal.js) | Personal venue rendering: apartment, gardening, creative studio, pets, events and memories. The shell owns session state. Loads when one of the rooms is opened (group "personalRooms" in src/loader.js); shell state is read only when called. |
 
 ### The sticker book (`stickerBook`)
 
@@ -291,6 +291,31 @@ A file named `ui-….js` draws screens. The others hold rules, words or pictures
 | File | What it is |
 | --- | --- |
 | [paint.js](../src/paint.js) | The paint studio (roadmap item 172). A picture is a list of strokes, stamps, shapes and colored parts, so undo, redo and sharp printing all work. The page is 600 by 400. Pictures stay on this device. |
+
+### What fishing, mini golf and bowling share (`hobbyBase`)
+
+| File | What it is |
+| --- | --- |
+| [hobby-rules.js](../src/hobby-rules.js) | The rules behind fishing, mini golf and bowling. Nothing is timed, nothing is random, and nobody loses. The same tap always does the same thing, so someone can learn from it. The ui-fishing.js, ui-golf.js and ui-bowling.js files draw it. |
+| [ui-hobby-play.js](../src/ui-hobby-play.js) | What fishing, mini golf and bowling share: a picture someone touches, a message under it, and buttons for a keyboard, a switch or eye gaze that stay folded for everyone else. The rules are in hobby-rules.js. |
+
+### Fishing at the lake (`fishing`)
+
+| File | What it is |
+| --- | --- |
+| [ui-fishing.js](../src/ui-fishing.js) | Fishing at the lake: tap the water, wait for a fish as long as you like, and pull it in. The rules are in hobby-rules.js. |
+
+### Mini golf (`miniGolf`)
+
+| File | What it is |
+| --- | --- |
+| [ui-golf.js](../src/ui-golf.js) | Mini golf: six holes seen from above. Tap where the ball should go. The rules are in hobby-rules.js. |
+
+### Bowling (`bowling`)
+
+| File | What it is |
+| --- | --- |
+| [ui-bowling.js](../src/ui-bowling.js) | Bowling: tap the pins you want to hit. Alone, or taking turns with Morgan. The rules are in hobby-rules.js. |
 
 ### Paint studio (`paintStudio`)
 

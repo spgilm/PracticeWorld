@@ -27,8 +27,8 @@ const hobbyArt=(()=>{
 
  // ---- The lake ----
  const fish=(x,y,s=1,c="#e0a55f")=>at(x,y,path("M0 0Q14 -14 34 -4L46 -13V13L34 4Q14 14 0 0Z",c)+circle(9,-2,2,ink),s);
- /** state: {cast, fish: how many}. ui-hobby.js ties the line to the rod the player holds. */
- function lake({cast=false,fish:caught=0},phase,season){
+ /** state: {cast, at: where the float is, fish: how many}. ui-hobby.js ties the line to the rod the player holds. */
+ function lake({cast=false,at:[fx,fy]=[470,304],fish:caught=0},phase,season){
   const winter=season==="winter", water=["#4f93ad","#5ba1ba","#6cb0c6"];
   const bank=winter?"#e8f0f5":season==="fall"?"#a79a58":"#6a9f78", reeds=season==="fall"?"#b08a45":"#4f8a55";
   const back=view(phase,season)+shade(
@@ -47,15 +47,14 @@ const hobbyArt=(()=>{
     at(22,262,rect(0,14,58,30,"#3d6cb3",5)+rect(-3,8,64,12,"#2c5290",4)+line("M20 8V2H38V8",ink,4)+rect(24,18,12,7,gold,2)),phase);
   const bucket=at(238,264,repeat(Math.min(4,caught),i=>at(9+i*11,-3-(i%2)*7,path("M0 16L-6 -8L4 -3L14 -8L8 12Z",["#7fa66a","#e0a55f","#6f8fc0"][i%3])))+path("M0 8H52L46 46H6Z","#9fb1bd")+oval(26,8,26,6,caught?"#6cb0c6":"#7c8f98")+line("M0 8Q26 -20 52 8","#6d7f89",3));
   const front=shade(bucket+(winter?"":at(656,276,repeat(6,i=>line(`M${i*11} 84Q${i*11-4} 40 ${i*11+(i%2?9:-7)} ${(i*13)%24}`,reeds,4))+repeat(3,i=>oval(8+i*22,20+(i%2)*12,4.5,13,"#7a4a26")))),phase)+
-   (cast?circle(470,304,6.5,"#d9432f")+path("M463.5 304A6.5 6.5 0 0 1 476.5 304Z","#ffffff")+`<g class="anim-ripple">${oval(470,308,20,5,"none",' stroke="#e9f6fa" stroke-width="2.5"')}</g>`+oval(470,308,34,8,"none",' stroke="#e9f6fa" stroke-width="1.6" opacity=".55"'):"");
+   (cast?`<g class="lake-float">${circle(fx,fy,6.5,"#d9432f")+path(`M${fx-6.5} ${fy}A6.5 6.5 0 0 1 ${fx+6.5} ${fy}Z`,"#ffffff")}</g><g class="anim-ripple" style="transform-origin:${fx}px ${fy+4}px">${oval(fx,fy+4,20,5,"none",' stroke="#e9f6fa" stroke-width="2.5"')}</g>`+oval(fx,fy+4,34,8,"none",' stroke="#e9f6fa" stroke-width="1.6" opacity=".55"'):"");
   return {back,front};
  }
 
  // ---- Mini golf ----
- /** Where the ball sits on the green for 0 to 6. */
- const golfSpot=step=>({x:176+Math.max(0,Math.min(6,step))*73,y:318});
- function golf({ball=0,from=ball},phase,season){
-  const winter=season==="winter", grass=winter?["#dfe9ef","#eef4f8"]:season==="fall"?["#9aa05c","#8c9654"]:["#6fae78","#5f9f6b"], hole=golfSpot(6);
+ /** A picture for tiles and scenes. The course someone plays on is in ui-golf.js. */
+ function golf(state,phase,season){
+  const winter=season==="winter", grass=winter?["#dfe9ef","#eef4f8"]:season==="fall"?["#9aa05c","#8c9654"]:["#6fae78","#5f9f6b"], hole={x:614,y:318}, ball={x:176,y:314};
   const back=view(phase,season)+shade(path("M0 214Q180 190 360 212T720 206V360H0Z",grass[0])+path("M0 262Q200 246 400 258T720 252V360H0Z",grass[1])+
    // A windmill behind the green, and a small bridge over a stream.
    at(376,84,path("M22 60H94L108 176H8Z","#e6785a")+path("M22 60H94L98 90H18Z",paper)+path("M14 62L58 22L102 62Z","#8e3d2b")+rect(44,128,28,48,"#6d4232",12)+rect(50,72,16,16,"#dcebee",8))+
@@ -66,9 +65,7 @@ const hobbyArt=(()=>{
    oval(hole.x,320,13,6,"#1c3329"),phase)+
    `<g class="anim-spin" style="transform-origin:434px 158px">${repeat(4,i=>`<g transform="rotate(${i*90+20} 434 158)">${shade(rect(431,82,6,76,"#6d4232")+rect(437,86,20,56,paper,2)+line("M437 104H457M437 122H457","#c9b48c",2),phase)}</g>`)}${circle(434,158,8,shade('fill="#6d4232"',phase).slice(6,13))}</g>`;
   const front=shade(rect(hole.x-2,238,4,82,"#e9eef2")+path(`M${hole.x+2} 240L${hole.x+44} 253L${hole.x+2} 268Z`,"#d9432f"),phase);
-  // The ball rolls from where it was. In the hole, only its top shows.
-  const now=golfSpot(ball), roll=ball===6?oval(now.x,318,6,3.4,"#ffffff"):circle(now.x,now.y-4,7,"#ffffff")+circle(now.x-2,now.y-6,1.4,"#c9d6dc")+circle(now.x+2.4,now.y-3,1.4,"#c9d6dc");
-  return {back,front:`<g class="anim-roll" style="--roll:${golfSpot(from).x-now.x}px">${roll}</g>`+front};
+  return {back,front:circle(ball.x,ball.y,7,"#ffffff")+circle(ball.x-2,ball.y-2,1.4,"#c9d6dc")+circle(ball.x+2.4,ball.y+1,1.4,"#c9d6dc")+front};
  }
 
  // ---- The music room ----
@@ -152,16 +149,16 @@ const hobbyArt=(()=>{
  /** Ten pins in a real rack: pin 0 in front, then rows of two, three and four behind it. */
  const pinSpots=[[0,0],[-1,1],[1,1],[-2,2],[0,2],[2,2],[-3,3],[-1,3],[1,3],[3,3]].map(([side,row])=>({x:470+side*(21-row*1.6),y:166-row*12,s:.62-row*.045}));
  const pin='<path d="M13 4Q5 15 13 24L8 48Q1 68 18 68Q35 68 28 48L23 24Q31 15 23 4Z" fill="#fffaf0" stroke="#8d9aa8" stroke-width="1.6"/><path d="M12 23H24M11 29H25" stroke="#d9432f" stroke-width="4"/><path d="M23 26L28 48Q35 68 20 68Q27 50 21 26Z" fill="#213951" opacity=".12"/>';
- /** state: {standing: pin numbers still up}. */
- function alley({standing=pinSpots.map((_,i)=>i)}){
+ /** A picture for tiles. The lane someone plays on is in ui-bowling.js. */
+ function alley(){
   const lanes=(x,w)=>path(`M${x-w*.32} 150H${x+w*.32}L${x+w} 360H${x-w}Z`,"#e9b77a")+repeat(5,i=>line(`M${x-w*.32+(i+1)*w*.107} 150L${x-w+(i+1)*w/3} 360`,"#d29d60",1.6))+path(`M${x-w*.32-7} 150H${x-w*.32}L${x-w} 360H${x-w-24}Z`,"#33304f")+path(`M${x+w*.32} 150H${x+w*.32+7}L${x+w+24} 360H${x+w}Z`,"#33304f");
   const back=rect(0,0,720,360,"#2b2750")+rect(0,0,720,152,"#3a3470")+repeat(20,i=>circle((i*83+20)%720,14+(i*37)%66,i%3?1.8:3,["#ffd65a","#8fd0e0","#f2779c"][i%3]))+
    rect(256,86,440,70,"#17142e",6)+rect(256,60,440,30,"#e0564a",6)+at(470,75,repeat(5,i=>circle(-120+i*60,0,6,i%2?"#fffaf0":"#ffd65a")))+rect(0,150,720,210,"#6b5240")+rect(0,150,720,8,"#17142e")+
    lanes(208,104)+lanes(470,130)+lanes(716,104)+
    repeat(5,i=>path(`M${470-36+i*18} 250l5 -12 5 12Z`,"#a4513c"))+repeat(6,i=>at(196+(i%3)*13-12,122-Math.floor(i/3)*7,pin,.36));
   const front=at(24,262,rect(0,34,112,20,"#5d5695",6)+rect(12,54,10,44,"#33304f")+rect(90,54,10,44,"#33304f")+repeat(3,i=>circle(20+i*36,22,17,["#3d6cb3","#e0564a","#4fae7a"][i])+circle(15+i*36,15,3,"#ffffff",see(.5))));
-  const pins=pinSpots.map((s,i)=>`<g class="bowling-pin-slot" data-standing="${standing.includes(i)}">${standing.includes(i)?`<svg x="${(s.x-18*s.s).toFixed(1)}" y="${(s.y-68*s.s).toFixed(1)}" width="${(36*s.s).toFixed(1)}" height="${(72*s.s).toFixed(1)}" viewBox="0 0 36 72">${pin}</svg>`:""}</g>`).reverse().join("");
-  return {back:back+pins+`<g class="lane-ball" opacity="0">${circle(470,318,24,"#3d6cb3")}${circle(463,308,3.4,"#15233f")}${circle(473,306,3.4,"#15233f")}${circle(469,316,3.4,"#15233f")}</g>`,front};
+  const pins=pinSpots.map(s=>`<svg x="${(s.x-18*s.s).toFixed(1)}" y="${(s.y-68*s.s).toFixed(1)}" width="${(36*s.s).toFixed(1)}" height="${(72*s.s).toFixed(1)}" viewBox="0 0 36 72">${pin}</svg>`).reverse().join("");
+  return {back:back+pins,front};
  }
 
  // ---- Town events ----
@@ -175,16 +172,14 @@ const hobbyArt=(()=>{
  const scenes={lake,golf,music,gallery,wardrobe,pets,studio,alley,square};
  /**
   * Where people stand, as [x, y, size], for a number of people. Places that are not listed use the usual spots.
-  * In mini golf the player walks along with the ball.
   */
- function spots(kind,count=1,{ball=0,event}={}){
-  if(kind==="golf"){ const x=Math.round(golfSpot(ball).x-88); return [[x,98],[x>200?x-110:x+170,60]]; }
+ function spots(kind,count=1,{event}={}){
   if(kind==="square"&&event==="music") return [[258,72],[346,72],[60,126]];
-  return {lake:[[156,92],[60,94]],music:count>1?[[262,84],[376,84]]:[[318,84]],wardrobe:[[318,62,.4]],pets:[[290,104],[196,104]],studio:[[290,112],[196,112]],alley:[[300,108],[206,112]]}[kind]||null;
+  return {lake:[[156,92],[60,94]],golf:[[88,98],[258,60]],music:count>1?[[262,84],[376,84]]:[[318,84]],wardrobe:[[318,62,.4]],pets:[[290,104],[196,104]],studio:[[290,112],[196,112]],alley:[[300,108],[206,112]]}[kind]||null;
  }
  /**
   * @param {string} kind One of `kinds`.
-  * @param {object} state What the activity knows, such as {ball: 2} or {notes: ["C"]}.
+  * @param {object} state What the activity knows, such as {cast: true} or {notes: ["C"]}.
   * @param {{phase:string,season:string}} when The hour and the season, for windows and outdoor scenes.
   */
  function draw(kind,state={},{phase="day",season="none"}={}){

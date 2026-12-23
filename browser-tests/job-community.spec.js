@@ -136,7 +136,7 @@ test("on a laptop a game's picture and its buttons fit side by side; a phone sta
   await page.setViewportSize({width:1280,height:800});
   await page.goto(url);
   const beside=()=>page.locator(".play-spread").evaluate(s=>{ const [a,b]=[...s.children].map(c=>c.getBoundingClientRect()); return b.left>=a.right&&Math.abs(b.top-a.top)<2; });
-  for(const [open,what,words] of [["openPersonal","bowling",["Roll left","Reset lane"]],["openRecreation","golf",["Short putt","Reset course"]],["openPersonal","garden",["Plant basil"]],["openMarketPlay","shop",["Add Bread · $2"]],["openCafePlay",undefined,["Add Bread"]]]){
+  for(const [open,what,words] of [["openRecreation","music",["Add note C","Clear melody"]],["openPersonal","garden",["Plant basil"]],["openMarketPlay","shop",["Add Bread · $2"]],["openCafePlay",undefined,["Add Bread"]]]){
     await page.evaluate(([f,id])=>window[f](id),[open,what]);
     await expect(page.locator(".play-spread svg").first()).toBeVisible();
     expect(await beside(),open+" "+what).toBe(true);

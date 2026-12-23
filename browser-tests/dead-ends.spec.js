@@ -8,7 +8,7 @@ const noErrors=page=>{ const errors=[]; page.on("pageerror",e=>errors.push(e.mes
 test("a hobby opened from search or a link can still go back to town",async({page})=>{
   const errors=noErrors(page);
   await page.goto(url);
-  for(const [open,id] of [["openRecreation","fishing"],["openRecreation","photo"],["openRecreation","transit"],["openPersonal","garden"],["openPersonal","apartment"],["openCenter",""],["openDowntown",""]]){
+  for(const [open,id] of [["openRecreation","photo"],["openRecreation","transit"],["openPersonal","garden"],["openPersonal","apartment"],["openCenter",""],["openDowntown",""]]){
     await page.goto(url);
     await page.evaluate(([f,x])=>window[f](x||undefined),[open,id]);
     await page.getByRole("button",{name:/^Return to town/}).first().click();

@@ -11,7 +11,7 @@ function openVisit() {
     home: () => goToPage("home"),
     story: () => openSkillsPractice("skill-customer"),
     talk: () => openTalkBoard("core"),
-    play: () => openRecreation("fishing"),
+    play: () => openFishing(),
     staff: () => openStaffAcademy("reporting"),
     comfort: () => document.querySelector("[aria-controls=play-preferences]").click(),
     tests: () => goToPage("home")

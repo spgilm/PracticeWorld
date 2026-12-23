@@ -23,8 +23,8 @@ const INSIDE=[
   ["openSkillsPractice","skill-first-day"],["openSkillsPractice","skill-call-911"],["openStaffAcademy","reporting"],["openRecipes","sandwich"],["openConversation","cv-lunch"],
   ["openPhoneCalls","call-reminder"],["openVideoCall","video-team"],["openTexting","text-friend"],["openSocialSim","social-mean"],
   ["openTownPlace","pharmacy"],["openTownPlace","restaurant"],["openTownPlace","urgentcare"],
-  ["openLearnerChat","cafe"],["openLearnerChat","friend"],["openPersonal","apartment"],["openPersonal","bowling"],["openPersonal","garden"],["openPersonal","pets"],
-  ["openPersonal","studio"],["openPersonal","festival"],["openRecreation","transit"],["openRecreation","golf"],["openRecreation","fishing"],["openRecreation","music"],
+  ["openLearnerChat","cafe"],["openLearnerChat","friend"],["openPersonal","apartment"],["openPersonal","garden"],["openPersonal","pets"],
+  ["openPersonal","studio"],["openPersonal","festival"],["openRecreation","transit"],["openRecreation","music"],
   ["openRecreation","wardrobe"],["openRecreation","gallery"],["openRecreation","photo"],["openPersonal","album"],["openCenter",""],["openMarketPlay","pet"],["openMarketPlay","picnic"],["launchPractice","kitchen:sandwich"],["openDaily","tidy"],["openDaily","routine"],["openDaily","laundry"],["openDaily","shopping"],["openDaily","travel"],["startLearnerPlay",""],["openDowntown",""]
 ];
 /** Screens with no door of their own: what to call, then which buttons to press, in order. A press is a label or a selector. */
@@ -36,7 +36,8 @@ const DEEP={
   chapter:[["openChapters","first-job",0]], "my-stories":[["openSkillsPractice","skill-first-day"],"Put on my list","Back to scenarios","My stories"],
   "kit-card":[["openKits","care"],"Knock and wait for my answer","Next","Skip this part","Skip this part","See my card"], "kit-compare":[["openKits","homes"],"Go and look","Look at the next one","See them side by side"],
   "staff-task":[["openStaffAcademy"],'[data-tool="desk"]','[data-item="handover"]'], "staff-note":[["openStaffAcademy"],'[data-tool="desk"]','[data-item="late-note"]'],
-  "staff-talk":[["openStaffAcademy"],'[data-tool="talks"]',"[data-item]"], shift:[["openStaffAcademy"],'[data-tool="shift"]',"[data-shift]"]
+  "staff-talk":[["openStaffAcademy"],'[data-tool="talks"]',"[data-item]"], shift:[["openStaffAcademy"],'[data-tool="shift"]',"[data-shift]"],
+  "bowling-friend":[["openBowling"],"Me and Morgan"]
 };
 /** The Account window asks which ways to sign in are on. Answering here keeps it the same every time, with no wait. */
 const sameAccount=page=>page.route("**/auth/v1/settings",r=>r.fulfill({json:{external:{anonymous_users:true,google:false,email:true}}}));

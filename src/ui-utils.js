@@ -242,6 +242,19 @@ function storySpread(page, heading) {
   page.replaceChildren(...(heading ? [heading] : []), spread);
   return { scene, words };
 }
+/**
+ * Whether the last press came from a keyboard, a switch or eye gaze instead of a finger or a mouse. Those are the people who need
+ * arrow buttons where others touch the picture (ui-paint.js, ui-hobby-play.js).
+ */
+const pressedBy = (() => {
+  let buttons = false;
+  if (typeof addEventListener === "function") {
+    addEventListener("pointerdown", () => (buttons = false), true);
+    // Switches and eye gaze press with click(), which has no finger or mouse behind it: its count of taps is 0.
+    addEventListener("click", e => (buttons = e.detail === 0), true);
+  }
+  return { buttons: () => buttons };
+})();
 /** A game's picture and what you can do there: side by side on a laptop, one above the other on a phone. A side can be a list of parts. */
 function playSpread(...sides) {
   const spread = el("div", undefined, "play-spread");

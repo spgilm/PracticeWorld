@@ -72,7 +72,7 @@ test("dashboard is the immediate illustrated game entry, not an audio settings p
  // The player and two neighbors stand on the street.
  await expect(welcome.locator("[data-character=Player],[data-character=Morgan],[data-character=Priya]")).toHaveCount(3);
  await expect(page.locator(".world-home-tiles button")).toHaveCount(2);
- await expect(page.locator(".world-quick-grid button")).toHaveCount(4);
+ await expect(page.locator(".world-quick-grid button")).toHaveCount(3);
  // My day (AccessFlow merge) now leads the dashboard: Now must be in the first screen; play follows it.
  expect(await page.locator(".vs-now-main").evaluate(n=>n.getBoundingClientRect().top)).toBeLessThan(844);
  await expect(first).toBeVisible();

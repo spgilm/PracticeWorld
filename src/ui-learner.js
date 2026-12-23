@@ -50,15 +50,7 @@ function renderLearnerHub() {
   for (const [label, art, tone, action] of [
     ["Visit the café", "cafe", "sun", () => openLearnerChat("cafe")],
     ["Talk with Morgan", "talk", "sky", () => openLearnerChat("friend")],
-    [
-      "Go bowling",
-      "bowling",
-      "lilac",
-      () => {
-        guidedReturn = true;
-        openPersonal("bowling");
-      }
-    ]
+    ["Go bowling", "bowling", "lilac", () => openBowling()]
   ]) {
     const b = pictureTiles.dress(worldQuickTile(label, action, art, tone), art === "talk" ? "friend" : art);
     b.dataset.scan = "true";

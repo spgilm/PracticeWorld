@@ -1,5 +1,5 @@
 /**
- * Personal venue rendering: apartment, gardening, bowling, creative studio, pets, events and memories. The shell owns session state.
+ * Personal venue rendering: apartment, gardening, creative studio, pets, events and memories. The shell owns session state.
  * Loads when one of the rooms is opened (group "personalRooms" in src/loader.js); shell state is read only when called.
  */
 "use strict";
@@ -25,7 +25,6 @@ function renderPersonal() {
   const titles = {
       apartment: "My apartment",
       garden: "Community garden",
-      bowling: "Bowling lounge",
       studio: "Creative studio",
       pets: "Pet lounge",
       festival: "Community events",
@@ -42,16 +41,6 @@ function renderPersonal() {
     if (type === "outfit") syncAvatar(avatarKit.update(avatarProfile, "outfit", id));
     render();
     focusTitle();
-    if (type === "roll" && !reduceMotion && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      const ball = screen.querySelector(".lane-ball");
-      ball?.animate(
-        [
-          { transform: "translate(0,0) scale(1)", opacity: 1 },
-          { transform: "translate(" + { left: -26, center: 0, right: 26 }[id] + "px,-158px) scale(.42)", opacity: 1 }
-        ],
-        { duration: personal.rollPower === "gentle" ? 1000 : 650, easing: "ease-out" }
-      );
-    }
   };
   if (personalPaused) {
     p.append(
@@ -130,16 +119,6 @@ function renderPersonal() {
       pots.append(pot);
     }
     scene.append(pots);
-  } else if (personalRoom === "bowling") {
-    scene.append(
-      hobbyStage.stage("alley", [{ name: "Player", doing: personal.pins ? "ball" : "wave" }], { standing: personal.standing }),
-      el("p", personal.pins + " pins standing"),
-      el("p", "Roll strength: " + personal.rollPower)
-    );
-    add("Gentle roll", () => act("rollPower", "gentle"), personal.rollPower === "gentle");
-    add("Standard roll", () => act("rollPower", "standard"), personal.rollPower === "standard");
-    for (const id of ["left", "center", "right"]) add("Roll " + id, () => act("roll", id)).disabled = !personal.pins;
-    add("Reset lane", () => act("resetLane"));
   } else if (personalRoom === "studio") {
     const canvas = el("div", undefined, "paint-canvas");
     canvas.setAttribute("aria-label", "Painting canvas");

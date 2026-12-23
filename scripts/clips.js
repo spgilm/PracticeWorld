@@ -77,14 +77,15 @@ const wait = ms => new Promise(done => setTimeout(done, ms));
         }
       ],
       fishing: [
-        () => {
-          openRecreation("fishing");
-          scrollTo(0, 120);
-        },
+        () => openFishing(),
         async () => {
           await wait(700);
-          await press(page.getByRole("button", { name: "Cast line", exact: true }), 1800);
-          await press(page.getByRole("button", { name: /^Reel in/ }).first(), 2200);
+          const lake = page.locator(".hobby-stage>svg");
+          await lake.click({ position: { x: 260, y: 170 } });
+          await page.getByRole("button", { name: "Pull it in", exact: true }).waitFor();
+          await wait(700);
+          await lake.click({ position: { x: 260, y: 170 } });
+          await wait(2200);
         }
       ],
       talk: [

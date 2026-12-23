@@ -104,7 +104,6 @@ body.reduce-motion #screen .picture-scene{transition:none}
 /* ---- Hobby scenes: the lake, golf, music, art, pets and bowling (hobby-art.js) ---- */
 #screen .hobby-scene{flex:1 0 100%;width:100%;max-width:100%;height:auto;max-height:min(52dvh,420px);aspect-ratio:2/1;margin:0;border-radius:14px}
 #screen :is(.recreation-scene,.personal-scene):has(>.hobby-scene){padding:8px 8px 14px}
-#screen .golf-track{display:none}
 /* What you can do in a scene: plain buttons, and the picked one is dark with a check mark. */
 #screen .play-board{gap:10px;margin-top:12px}
 #screen .play-choice:where(:not(.world-tile)){flex-direction:row;align-items:center;gap:0;min-height:54px;margin:0;padding:10px 12px;border:2px solid #7d9bc0;border-radius:14px;background:#fff;color:#142b50;font-weight:750;text-align:center;overflow-wrap:break-word}
@@ -114,7 +113,6 @@ body.reduce-motion #screen .picture-scene{transition:none}
 #screen .play-choice:where(:not(.world-tile)):focus-visible{outline:4px solid #a14300;outline-offset:3px}
 body.high-contrast-play #screen .play-choice:where(:not(.world-tile)){border-color:#000;color:#000}
 body.high-contrast-play #screen .play-choice:where(:not(.world-tile))[aria-pressed="true"]{background:#000;color:#fff}
-body:is(.simple-play,.high-contrast-play,.text-first) #screen .golf-track{display:grid}
 body:is(.high-contrast-play,.text-first) #screen .hobby-scene{display:none}
 #screen .pet-play-scene>.hobby-scene{margin:0 0 10px}
 #screen .pet-display{padding:10px 16px;font-size:1.05em}
@@ -127,18 +125,15 @@ body:is(.high-contrast-play,.text-first) #screen .hobby-scene{display:none}
 @media(max-width:700px){#screen .explore-place-grid:has(.picture-tile){grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
 body.wide-controls #screen .explore-place-grid{grid-template-columns:minmax(0,1fr)}
 @media(max-width:600px){body.large #screen .explore-place-grid{grid-template-columns:minmax(0,1fr)}}
-@keyframes pw-roll{from{transform:translateX(var(--roll,0px))}to{transform:none}}
-.anim-roll{animation:pw-roll .9s cubic-bezier(.2,.7,.3,1) both}
 @keyframes pw-ripple{from{transform:scale(.55);opacity:1}to{transform:scale(1.5);opacity:0}}
 .anim-ripple{transform-origin:470px 308px;animation:pw-ripple 2.8s ease-out infinite}
 @keyframes pw-spin{to{transform:rotate(360deg)}}
 .anim-spin{animation:pw-spin 26s linear infinite}
 @keyframes pw-hop{0%,100%{transform:none}50%{transform:translateY(-16px)}}
 .anim-hop{animation:pw-hop .7s ease-in-out 2}
-.picture-scene :is(.anim-roll,.anim-ripple,.anim-spin,.anim-hop){animation:none!important}
-body:is(.no-play-motion,.reduce-motion) :is(.anim-roll,.anim-ripple,.anim-spin,.anim-hop){animation:none!important}
-@media(prefers-reduced-motion:reduce){:is(.anim-roll,.anim-ripple,.anim-spin,.anim-hop){animation:none!important}}
-.lane-ball{transform-box:fill-box;transform-origin:center}
+.picture-scene :is(.anim-ripple,.anim-spin,.anim-hop){animation:none!important}
+body:is(.no-play-motion,.reduce-motion) :is(.anim-ripple,.anim-spin,.anim-hop){animation:none!important}
+@media(prefers-reduced-motion:reduce){:is(.anim-ripple,.anim-spin,.anim-hop){animation:none!important}}
 #screen .paint-tile{display:grid;place-items:center;text-align:center}
 /* Walkable downtown: you walk on the sidewalk in the picture, so the path lies on top of it. */
 body:not(.simple-play,.high-contrast-play,.text-first) .downtown-scene{display:grid;grid-template-columns:minmax(0,1fr)}

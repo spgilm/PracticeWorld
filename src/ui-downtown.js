@@ -179,6 +179,9 @@ function renderCenter() {
     const b = button(
       title,
       () => {
+        // Bowling and golf are windows, so the center stays where it is.
+        if (id === "bowling") return openBowling();
+        if (id === "golf") return openMiniGolf();
         centerReturn = true;
         if (kind === "personal") openPersonal(id);
         else openRecreation(id);

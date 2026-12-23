@@ -1,5 +1,5 @@
 /**
- * recreation.js — Untimed transit, golf, fishing, music, art, photos and accessibility state. Collections are bounded and actions optional.
+ * recreation.js — Untimed transit, music, art, photos and accessibility state. Fishing, golf and bowling are in hobby-rules.js. Collections are bounded and actions optional.
  * See docs/ARCHITECTURE.md and docs/MODULE_REFERENCE.md for ownership.
  */
 (() => {
@@ -14,10 +14,6 @@
       destination: null,
       stop: 0,
       riding: false,
-      golf: 0,
-      cast: false,
-      fish: [],
-      catchCount: 0,
       music: [],
       accessory: "none",
       photos: [],
@@ -42,21 +38,6 @@
         }
       case "leave":
         return { ...s, riding: false, destination: null };
-      case "putt":
-        if (!["short", "medium", "long"].includes(a.id)) throw Error("Unknown putt");
-        return { ...s, golf: Math.min(6, s.golf + { short: 1, medium: 2, long: 3 }[a.id]) };
-      case "resetGolf":
-        return { ...s, golf: 0 };
-      case "cast":
-        return { ...s, cast: true };
-      case "reel":
-        if (!s.cast) return s;
-        {
-          const fish = ["Perch", "Trout", "Bluegill"][s.catchCount % 3];
-          return { ...s, cast: false, catchCount: s.catchCount + 1, fish: [...s.fish.slice(-19), fish] };
-        }
-      case "release":
-        return { ...s, cast: false };
       case "note":
         if (!notes.includes(a.id)) throw Error("Unknown note");
         return { ...s, music: [...s.music.slice(-15), a.id] };

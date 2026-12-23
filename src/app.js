@@ -373,7 +373,8 @@ function launchPractice(id) {
     else openMarketPlay(id);
     return;
   }
-  if (id === "friend" || id === "cafe") openLearnerChat(id);
+  if (id === "bowling") openBowling();
+  else if (id === "friend" || id === "cafe") openLearnerChat(id);
   else {
     guidedReturn = true;
     openPersonal(id);

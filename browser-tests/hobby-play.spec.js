@@ -1,0 +1,97 @@
+/** Fishing, mini golf and bowling: played by touching the picture, or with buttons by keyboard. */
+const {test,expect}=require("@playwright/test");
+test.use({storageState:{cookies:[],origins:[]},viewport:{width:390,height:844},reducedMotion:"reduce"});
+const url="http://127.0.0.1:8000/";
+const press=(root,name)=>root.getByRole("button",{name,exact:typeof name==="string"}).click();
+const key=async(page,button)=>{ await button.focus(); await page.keyboard.press("Enter"); };
+/** Taps a place in the picture, given in the picture's own units. */
+const tap=async(dialog,x,y)=>{
+  const svg=dialog.locator(".hobby-stage>svg"), box=await svg.boundingBox(), [vx,vy,w,h]=(await svg.getAttribute("viewBox")).split(" ").map(Number);
+  await svg.click({position:{x:(x-vx)*box.width/w,y:(y-vy)*box.height/h}});
+};
+const start=async(page,name,title)=>{ await page.goto(url); await page.evaluate(f=>window[f](),name); const d=page.getByRole("dialog",{name:title}); await expect(d.locator(".hobby-stage>svg")).toBeVisible(); return d; };
+
+test("golf: tap the flag, go on to the next hole, and find it done after a reload",async({page})=>{
+  let d=await start(page,"openMiniGolf","Miniature golf");
+  // The buttons for keyboards and switches stay folded for a finger.
+  await expect(d.getByRole("button",{name:"Hit the ball"})).toBeHidden();
+  await tap(d,210,250); await expect(d.getByRole("status")).toHaveText(/The ball is close to the flag\. 1 hit\./);
+  await tap(d,210,92); await expect(d.getByRole("status")).toHaveText("In the hole! 2 hits.");
+  await press(d,"Next hole"); await expect(d.getByRole("heading",{name:"Hole 2: Around the corner"})).toBeFocused();
+  await tap(d,122,104); await tap(d,318,102); await expect(d.getByRole("status")).toHaveText("In the hole! 2 hits.");
+  await press(d,/^Hole 5/); await tap(d,116,88); await expect(d.getByRole("status")).toContainText("Splash!");
+  await press(d,"Show me one way"); await expect(d.getByRole("status")).toHaveText("Tap the yellow ring.");
+  d=await start(page,"openMiniGolf","Miniature golf");
+  await expect(d.getByRole("button",{name:"Hole 2: Around the corner, done"})).toBeVisible();
+});
+test("golf with only a keyboard",async({page})=>{
+  await page.goto(url); await page.evaluate(()=>mainPages.show("hobbies"));
+  await key(page,page.locator('#screen [data-tile="golf"]'));
+  const d=page.getByRole("dialog",{name:"Miniature golf"}), hit=d.getByRole("button",{name:"Hit the ball"});
+  await expect(hit).toBeVisible();
+  await key(page,d.getByRole("button",{name:"Turn left"})); await expect(d.getByRole("status")).toHaveText("Turn left.");
+  await key(page,d.getByRole("button",{name:"Aim at the flag"})); await key(page,d.getByRole("button",{name:"Medium",exact:true}));
+  await key(page,hit); await expect(d.getByRole("status")).toContainText("1 hit");
+  await key(page,d.getByRole("button",{name:"Soft",exact:true})); await key(page,hit);
+  await expect(d.getByRole("button",{name:"Next hole"})).toBeFocused();
+});
+test("bowling: tap the pins, two rolls make a turn, and Morgan takes one too",async({page})=>{
+  const d=await start(page,"openBowling","Bowling lounge"), pins=d.locator("[data-pin]");
+  await expect(pins).toHaveCount(10);
+  await press(d,"Me and Morgan");
+  await d.locator('[data-pin="9"]').click();
+  await expect(d.getByRole("status")).toContainText("You can roll one more time.");
+  const left=await pins.count(); expect(left).toBeLessThan(10); expect(left).toBeGreaterThan(0);
+  await expect(d.getByText("One more roll. Tap a pin that is still up.")).toBeVisible();
+  await pins.last().click();
+  await expect(d.getByRole("button",{name:"Watch Morgan roll"})).toBeFocused();
+  await expect(d.getByRole("status")).toContainText("Morgan: “");
+  await press(d,"Watch Morgan roll"); await expect(d.getByRole("status")).toHaveText(/^Morgan knocked down \d+ pins?\.$/);
+  await expect(d.getByRole("heading",{name:"Your turn: 2 of 5"})).toBeFocused();
+  await press(d,"“Nice roll!”"); await expect(d.getByRole("status")).toHaveText("Morgan: “Thanks! Your turn.”");
+  await expect(d.getByRole("row",{name:/^You \d/})).toBeVisible(); await expect(pins).toHaveCount(10);
+});
+test("bowling: a whole game with buttons, then play again",async({page})=>{
+  const d=await start(page,"openBowling","Bowling lounge");
+  await d.getByText("Play with buttons",{exact:true}).click();
+  for(let i=0;i<12&&await d.getByRole("button",{name:"Aim for me"}).isVisible();i++){ await press(d,"Aim for me"); await page.waitForTimeout(40); }
+  await expect(d.getByRole("heading",{name:"That’s the game"})).toBeVisible();
+  await press(d,"Play again"); await expect(d.getByRole("heading",{name:"Your turn: 1 of 5"})).toBeFocused();
+});
+test("fishing: tap the water, pull it in, let it go, and meet everyone over time",async({page})=>{
+  const d=await start(page,"openFishing","Lakeside fishing");
+  await tap(d,470,280); await expect(d.getByRole("status")).toHaveText("Something is on the line! Pull it in when you are ready.");
+  await tap(d,470,280); await expect(d.getByRole("status")).toContainText("You caught a");
+  await press(d,"Let it go"); await expect(d.getByRole("status")).toContainText("swims away.");
+  await expect(d.locator(".fish-book summary")).toHaveText("Fish you have met: 1 of 8");
+  // With the buttons: the places have names.
+  await d.getByText("Play with buttons",{exact:true}).click();
+  await press(d,"In the quiet corner"); await press(d,"Pull it in"); await press(d,"Put it in the bucket");
+  await expect(d.locator(".fish-book summary")).toHaveText("Fish you have met: 2 of 8");
+  await page.keyboard.press("Escape"); await expect(d).toHaveCount(0);
+});
+test("with motion, the fish takes its time and the ball rolls",async({browser})=>{
+  const page=await (await browser.newContext({viewport:{width:1280,height:800},reducedMotion:"no-preference"})).newPage();
+  let d=await start(page,"openFishing","Lakeside fishing");
+  await tap(d,560,300); await expect(d.getByRole("status")).toHaveText("Your line is in the water. Wait and see.");
+  await press(d,"Bring the line back"); await expect(d.getByRole("status")).toContainText("No fish this time.");
+  await tap(d,560,300); await expect(d.getByRole("button",{name:"Pull it in"})).toBeVisible();
+  await page.keyboard.press("Escape");
+  await page.evaluate(()=>openMiniGolf()); d=page.getByRole("dialog",{name:"Miniature golf"});
+  await tap(d,210,92); await expect(d.getByRole("status")).toHaveText("In the hole with one hit! That is a hole in one.");
+  await page.context().close();
+});
+for(const width of [320,768,1280]) test("the picture and what to do next fit at "+width,async({page})=>{
+  await page.setViewportSize({width,height:800});
+  for(const [open,title] of [["openFishing","Lakeside fishing"],["openMiniGolf","Miniature golf"],["openBowling","Bowling lounge"]]){
+    const d=await start(page,open,title);
+    expect(await d.evaluate(n=>n.scrollWidth<=n.clientWidth+1),open).toBe(true);
+    await expect(d.locator(".hobby-stage>svg"),open).toBeInViewport({ratio:0.95});
+  }
+});
+test("search lists each hobby once, and opens it",async({page})=>{
+  await page.goto(url); await press(page,"Find something");
+  const find=page.getByRole("dialog",{name:"Find something"}), box=find.getByRole("searchbox");
+  for(const [word,title] of [["bowling","Go bowling"],["fishing","Lakeside fishing"],["golf","Miniature golf"]]){ await box.fill(word); await expect(find.locator('[data-find^="tile:"]').filter({hasText:title})).toHaveCount(1); await expect(find.locator('[data-find^="go:"],[data-find^="hobby:"]').filter({hasText:title})).toHaveCount(0); }
+  await find.locator('[data-find="tile:golf"]').click(); await expect(page.getByRole("dialog",{name:"Miniature golf"})).toBeVisible();
+});

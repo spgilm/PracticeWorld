@@ -557,6 +557,40 @@ body.large .chapter-words{grid-column:1/3}
 .paint-pad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;max-width:20rem;margin:12px auto}
 .paint-keys{max-width:46rem;margin-inline:auto}
 .paint-keys[hidden]{display:none}
+/* Fishing, mini golf and bowling (ui-hobby-play.js): a picture to touch, a message under it, and what to do beside it. */
+.hobby-stage{max-width:34rem;margin:0 auto}
+.hobby-stage>svg{display:block;width:100%;height:auto;border-radius:18px;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+/* The course and the lane are taller than wide. The whole picture fits on the screen, so nobody has to scroll to aim. */
+:is(.golf-play,.bowling-play) .hobby-stage{max-width:min(30rem,62vh)}
+.golf-play .hobby-stage>svg{cursor:crosshair}
+.hobby-say{min-height:3.1em;margin:10px 0;font-size:1.12rem;font-weight:650;text-align:center}
+.hobby-side h3{margin-top:0}
+.hobby-side h3:focus{outline:none}
+.hobby-side>p{margin:8px 0}
+.hobby-count{font-weight:700}
+.hobby-buttons{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.pw-workspace .hobby-buttons>button{flex:1 1 9rem;min-width:min-content;margin:0}
+.hobby-keys{margin-top:14px}
+.hobby-keys[hidden]{display:none}
+.hobby-keys>:not(summary){margin-inline:12px}
+.bowl-scores{width:100%;margin:12px 0;border-collapse:collapse;text-align:center}
+.bowl-scores caption{margin-bottom:4px;font-weight:700;text-align:left}
+.bowl-scores :is(th,td){min-width:2.1em;padding:8px 2px;border:1px solid #9db2c5}
+.bowl-scores .is-total{font-weight:800}
+.fish-big{display:block;width:100%;max-width:19rem;margin:0 auto}
+.fish-book ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,8.5rem),1fr));gap:12px;margin:0;padding:8px 14px;list-style:none}
+.fish-book li{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;font-weight:650}
+.fish-book li svg{width:100%;max-width:8rem;height:auto}
+.fish-book small{font-weight:400}
+.is-biting .lake-float{animation:pw-bite .7s ease-in-out infinite}
+@keyframes pw-bite{50%{transform:translateY(7px)}}
+body:is(.no-play-motion,.reduce-motion) .is-biting .lake-float{animation:none}
+@media(prefers-reduced-motion:reduce){.is-biting .lake-float{animation:none}}
+@media(max-width:600px){.hobby-say{margin:8px 0;font-size:1.05rem}}
+/* The message keeps its line while it is empty, so the buttons under it don't jump. */
+.paint-studio .paint-stage~[role=status]{min-height:1.6em}
+/* Four tools sit two and two, so none is left on a row of its own. */
+.paint-tools>.pick-row:first-child:has(>:nth-child(4)){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:25rem;margin-inline:auto}
 .pw-workspace .paint-pad button{margin:0;padding:8px 4px}
 .paint-pad .is-up{grid-area:1/2}.paint-pad .is-left{grid-area:2/1}.paint-pad .is-mid{grid-area:2/2}.paint-pad .is-right{grid-area:2/3}.paint-pad .is-down{grid-area:3/2}
 .paint-pic{width:2rem;height:2rem}
