@@ -64,7 +64,7 @@ function openKits(from = "home") {
     return p;
   }
 
-  const START = { sort, place: sort, read, make, compare, rounds, day };
+  const START = { sort, place: sort, read, make, compare, rounds, day, lab };
   const open = kit => START[kit.kind](kit);
   const KIND = {
     sort: "Sort things",
@@ -73,7 +73,8 @@ function openKits(from = "home") {
     make: "Make your own",
     compare: "Compare and choose",
     rounds: "One thing at a time",
-    day: "Fix a full day"
+    day: "Fix a full day",
+    lab: "Try it out"
   };
 
   function menu(back) {
@@ -633,6 +634,71 @@ function openKits(from = "home") {
       )
     );
     ((now.focus && list.querySelector('[data-item="' + now.focus + '"]')) || h).focus();
+  }
+
+  // Lab: a pretend phone that shows each change at once.
+  function lab(kit) {
+    let now = K.settings(kit);
+    const { h, words, scene } = screen(kit, kit.title),
+      phone = el("div", undefined, "kit-phone"),
+      box = el("div"),
+      reset = button("Put it all back", () => {
+        now = K.settings(kit);
+        draw();
+        announce("The pretend phone is back to how it was.");
+      });
+    function show() {
+      phone.dataset.size = now.size;
+      phone.dataset.weight = now.weight;
+      // Set here, not in the style sheets: the pretend phone keeps its own colors in every theme.
+      [phone.style.background, phone.style.color] = {
+        light: ["#ffffff", "#142b50"],
+        dark: ["#101a2b", "#f1f5fb"],
+        strong: ["#000000", "#ffe600"]
+      }[now.colors];
+      phone.dataset.space = now.space;
+      const alert = K.find(K.find(kit.controls, "alert").options, now.alert)[1];
+      phone.replaceChildren(
+        el("strong", kit.from),
+        el("p", kit.sample),
+        ...(now.captions === "on" ? [el("p", "[" + kit.caption + "]", "kit-caption")] : []),
+        el("small", now.alert === "none" ? "Messages come in quietly." : "A new message: " + alert.toLowerCase() + ".")
+      );
+      reset.disabled = K.same(kit, now);
+    }
+    function draw() {
+      box.replaceChildren(
+        ...kit.controls.map(control => {
+          const part = el("fieldset", undefined, "card-field");
+          part.append(
+            el("legend", control.name),
+            pickRow(
+              control.name,
+              control.options,
+              () => [now[control.id]],
+              value => {
+                now = K.setOne(kit, now, control.id, value);
+                show();
+              }
+            )
+          );
+          return part;
+        })
+      );
+      show();
+    }
+    phone.setAttribute("role", "group");
+    phone.setAttribute("aria-label", "Pretend phone");
+    scene.replaceChildren(phone, el("p", kit.about));
+    words.append(
+      box,
+      actions(
+        reset,
+        button("I’m done", () => finish(kit, kit.done), "vs-primary")
+      )
+    );
+    draw();
+    h.focus();
   }
 
   const direct = area.kits.find(kit => kit.id === from);

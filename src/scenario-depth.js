@@ -247,6 +247,17 @@ skill-wk-two|work|On Saturday, three people need you at once.|Say who is next, o
 skill-wk-coach|boundary|A new coach starts and tells you every step again.|Say what I can already do|Show my picture list
 skill-wk-refund|work|The same man comes back and asks for you.|Say the same sentence again|Ask a coworker to stand with me
 skill-wk-leave|work|At the new job, someone asks why you left the old one.|Say I wanted to try something new|Say one good thing about it
+skill-dg-newnumber|safety|A week later, Nia really does get a new phone.|Check with her the same way|Ask her to call me from it
+skill-dg-locked|technology|Next month, another app wants a new password.|Make a new one and write it down|Ask someone to sit with me
+skill-dg-renew|money|A new app says “Try it free!”|Write the last free day in my calendar|Read what it costs after that
+skill-dg-shoes|money|The same ad comes back with a new shop name.|Close it|Look up the shop first
+skill-dg-group|privacy|Drew posts a picture of you without asking.|Ask him to take it down|Say which one I’d like better
+skill-dg-stop|safety|A new person in the chat asks where you live.|Don’t answer that|Ask why they want to know
+skill-dg-answer|technology|The helper gives you the opening hours of the pool.|Check the pool’s own page|Call the pool
+skill-dg-draft|technology|You want help with a birthday card.|Tell the helper two true things about my friend|Write it myself
+skill-dg-slow|technology|Your phone asks for an update.|Look for it in Settings|Do it at night, on the charger
+skill-dg-parcel|safety|A real delivery note is on your door, with a phone number.|Look up the number myself|Go to the post office with it
+skill-dg-gone|safety|A friend loses her phone and is very upset.|Let her use mine to call it|Help her find the page to lock it
 skill-dating-app|boundary|The person suggests a last-minute change to a private location.|Keep my public plan or cancel|Talk with someone I trust before deciding
 skill-jealous|boundary|You feel jealous again when your partner makes other plans.|Take time to notice my feeling without controlling them|Ask to talk when we both want to
 skill-break-up|boundary|Your former partner sends another message asking to meet.|Choose whether I want to respond|Ask a trusted person to help me set a boundary

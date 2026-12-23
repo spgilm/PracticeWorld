@@ -6,7 +6,7 @@
 const kitPlay = (() => {
   "use strict";
   const KEY = "practiceworld.kits.v1",
-    KINDS = Object.freeze(["sort", "place", "read", "make", "compare", "rounds", "day"]);
+    KINDS = Object.freeze(["sort", "place", "read", "make", "compare", "rounds", "day", "lab"]);
   const find = (list, id) => list.find(x => (Array.isArray(x) ? x[0] : x.id) === id) || null;
 
   // Sort and place. A thing can fit in more than one place. In "place", everything fits everywhere, because the person decides.
@@ -130,6 +130,11 @@ const kitPlay = (() => {
         : m / 60 + (m === 60 ? " hour" : " hours");
   const money = cents => (cents < 0 ? "-" : "") + "$" + (Math.abs(cents) / 100).toFixed(2);
 
+  // Lab: change settings on a pretend screen.
+  const settings = kit => Object.fromEntries(kit.controls.map(c => [c.id, c.start]));
+  const setOne = (kit, now, id, value) => (find(find(kit.controls, id)?.options || [], value) ? { ...now, [id]: value } : now);
+  const same = (kit, now) => kit.controls.every(c => now[c.id] === c.start);
+
   // What someone asked to keep, on this device only.
   /** @param {unknown} raw @param {object[]} kits Every activity, so anything unknown is left out. */
   function clean(raw, kits) {
@@ -175,6 +180,9 @@ const kitPlay = (() => {
     clock,
     span,
     money,
+    settings,
+    setOne,
+    same,
     clean
   };
 })();

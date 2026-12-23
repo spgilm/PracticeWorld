@@ -113,3 +113,20 @@ test("made-up money adds up: the payslip, the bank page and the month",()=>{
   assert.equal(["start","pay","store","fee","stream"].reduce((n,id)=>n+cents(line("bankletter",id)),0),cents(line("bankletter","end")));
   assert.doesNotMatch(JSON.stringify(areas.find(a=>a.id==="work")),/\b(you should (buy|save|spend|invest)|waste of money|bad choice)\b/i);
 });
+
+test("the pretend phone changes one setting at a time and can be put back",()=>{
+  const k=by("settings"), first=K.settings(k); assert.deepEqual(Object.keys(first).sort(),k.controls.map(c=>c.id).sort()); for(const c of k.controls){ assert.ok(K.find(c.options,c.start),c.id); assert.ok(c.options.length>=2); }
+  const big=K.setOne(k,first,"size","xl"); assert.equal(big.size,"xl"); assert.equal(first.size,"m"); assert.equal(K.same(k,first),true); assert.equal(K.same(k,big),false); assert.equal(K.setOne(k,first,"size","huge"),first); assert.equal(K.setOne(k,first,"nope","on"),first);
+});
+test("made-up messages use numbers and addresses that can’t belong to anyone, and nothing in this part can send or type",()=>{
+  const all=JSON.stringify([kits,stories.filter(s=>/^skill-(hl|out|tg|hv|wk|dg)-/.test(s.id))]);
+  for(const m of all.matchAll(/\b(?:1-)?(?:\d{3}-)?\d{3}-\d{4}\b/g)) assert.ok(/^555-01\d\d$/.test(m[0])||m[0]==="1-800-799-7233",m[0]);
+  for(const m of all.replace(/https:\/\/[^"]+/g,"").matchAll(/\b[a-z0-9-]+\.(com|net|org|info|co|io|biz|example)\b/gi)) assert.equal(m[1],"example",m[0]);
+  const fs=require("node:fs"), ui=fs.readFileSync(require("node:path").join(__dirname,"../src/ui-kits.js"),"utf8"); assert.doesNotMatch(ui,/fetch\(|XMLHttpRequest|sendBeacon|WebSocket|el\("(input|textarea)"/,"no typing and no network, so no real password or number can get in");
+  const S=require("../src/sync.js"); assert.ok(!JSON.stringify(S.KEYS||{}).includes("kits.v1"),"cards stay on this device");
+});
+test("the phone activities teach another way to check, and say so when nobody can be sure",()=>{
+  const text=id=>JSON.stringify(by(id)); assert.match(text("whoisit"),/number you already know/); assert.match(text("isittrue"),/Nobody can always tell/); assert.match(by("isittrue").items.find(i=>i[0]==="pill")[4],/pharmacist, nurse or doctor/); assert.deepEqual(by("isittrue").items.find(i=>i[0]==="pill")[3],["ask"]);
+  for(const s of stories.filter(s=>s.group==="digital")){ const t=JSON.stringify(s); if(!/bank|code|gift card|virus/i.test(s.card)) continue; assert.match(t,/someone (you|I) trust/i,s.id); }
+  const scams=["skill-dg-newnumber","skill-dg-parcel"]; for(const id of scams) for(const n of Object.values(stories.find(s=>s.id===id).nodes)) if(n.end&&!/It was Nia/.test(n.text)) assert.match(n.text,/tell someone you trust/i,id);
+});

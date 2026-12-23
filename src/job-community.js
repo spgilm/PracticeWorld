@@ -3564,7 +3564,7 @@ const jobCommunity = (() => {
   // More stories live in their own files, one for each part of life.
   const more =
     typeof module !== "undefined"
-      ? ["online", "health", "people", "jobs", "town", "understood", "living", "outings", "together", "care", "working"].map(f =>
+      ? ["online", "health", "people", "jobs", "town", "understood", "living", "outings", "together", "care", "working", "digital"].map(f =>
           require("./stories-" + f + ".js")
         )
       : [
@@ -3578,7 +3578,8 @@ const jobCommunity = (() => {
           storiesOutings,
           storiesTogether,
           storiesCare,
-          storiesWorking
+          storiesWorking,
+          storiesDigital
         ];
   for (const file of more) {
     groups.push(...file.groups);
@@ -3598,7 +3599,7 @@ const jobCommunity = (() => {
     ],
     ["trips", "More places", ["trips", "joinin", "bankbranch", "thrift", "station", "rides"]],
     ["home", "At home", ["homelife", "apartmentlife", "apartmentoffice", "myhome"]],
-    ["online", "Phones and online", ["online"]]
+    ["online", "Phones and online", ["digital", "online"]]
   ];
   // Twelve stories have a longer version that remembers what you did (story-deep.js).
   (typeof module !== "undefined" ? require("./story-deep.js") : deepStories).apply(stories);

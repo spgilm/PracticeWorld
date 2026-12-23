@@ -29,6 +29,7 @@ function openSkillsPractice(storyId) {
     together: ["people", "Try it yourself: invitations, dates and feelings"],
     healthtalk: ["health", "Try it yourself: questions, papers and privacy"],
     working: ["work", "Try it yourself: jobs, forms, pay and a month of money"],
+    digital: ["phone", "Try it yourself: an inbox, settings and permissions"],
     joinin: ["town", "Try it yourself: pick, plan and speak up"]
   };
   const tracks = data.tracks || [];

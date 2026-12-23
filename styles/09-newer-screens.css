@@ -900,6 +900,11 @@ audio.interview-video{background:none;border:0}
 .kit-option{padding:14px 18px;border:2px solid #cddae6;border-radius:18px;background:#fff;color:#142b50}
 .kit-option h4{margin:0 0 .3rem;font-size:1.15rem}
 .kit-option .shop-facts{grid-template-columns:1fr;gap:0}.kit-option dd{margin-bottom:8px}
+.kit-phone{width:min(100%,21rem);margin:0 auto 14px;padding:22px 20px;border:10px solid #1c2a3f;border-radius:34px;font-size:1.05rem;line-height:1.45}
+.kit-phone p{margin:.5em 0}.kit-phone small{display:block;margin-top:1em;font-size:.95rem}
+.kit-phone[data-size=s] p{font-size:.9rem}.kit-phone[data-size=l] p{font-size:1.4rem}.kit-phone[data-size=xl] p{font-size:1.85rem}
+.kit-phone[data-weight=on]{font-weight:800}.kit-phone[data-space=wide]{line-height:2.1}
+.kit-caption{font-style:italic}
 .skills-tried-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:12px;margin:12px 0}
 .skills-tried-list .is-off{opacity:1;border-style:dashed;background:#f1f4f8}
 .skills-tried .kit-option button{margin:8px 0 0}

@@ -120,6 +120,7 @@ if (typeof window !== "undefined") {
     ["pet-school", "Pet school", "pet", "sun", () => openPetSchool()],
     ["surprise", "Today’s surprise", "play", "rose", () => openSurprise()],
     ["cook-along", "Cook it on screen", "cafe", "rose", () => openCookAlong()],
+    ["phone-safety", "Phone and online, hands on", "play", "sky", () => openKits("phone")],
     ["practice-phone", "Practice phone", "play", "mint", () => openPracticePhone()],
     ["conversations", "Conversations", "talk", "sky", () => openConversation()],
     ["phone", "Phone calls", "help", "mint", () => openPhoneCalls()],

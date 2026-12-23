@@ -43,6 +43,8 @@ Sean read the short version of this plan, chose the order, and said to push thro
 
 [Wave 13, work and money](roadmap/wave-13-work-and-money.md): nine stories, ten hands-on activities, and a page of skills someone has practiced.
 
+[Wave 14, phone and online](roadmap/wave-14-phone-and-online.md): eleven stories and thirteen hands-on activities, with a pretend phone to try settings on.
+
 **What a check mark means.** 34 items are checked. Each is built, passed all eight jobs in [run 51183118025](https://github.com/spgilm/PracticeWorld/actions/runs/51183118025), and is live at `eba3d54`. Claude opened the main screens on the live site. Nobody has confirmed them on a real phone or with a screen reader yet. An item with only part of its acceptance built stays unchecked, and its wave page says what is missing.
 
 ## Backlog

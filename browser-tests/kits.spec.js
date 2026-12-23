@@ -73,3 +73,9 @@ test("skills from finished stories can be left out and put back",async({page})=>
   await page.evaluate(()=>{ localStorage.setItem("practiceworld.story-endings.v1",JSON.stringify({"skill-mistake":["done"],"skill-interview":["done"]})); document.querySelectorAll("dialog[open]").forEach(x=>x.close()); return openSkillsTried(); });
   await expect(d.locator(".kit-option")).toHaveCount(2); await press(d,"Leave it out: Fixing a mistake"); await expect(d.getByRole("button",{name:"Put it back: Fixing a mistake"})).toBeFocused(); await expect(d).toContainText("Not on your page."); await expect(d).toContainText("It isn’t a certificate");
 });
+test("the pretend phone shows each setting at once and goes back",async({page})=>{
+  const d=await start(page,"settings"), phone=d.locator(".kit-phone"); await expect(d.getByRole("button",{name:"Put it all back"})).toBeDisabled();
+  await d.locator(".pick-chip",{hasText:"Very big"}).click(); await d.locator(".pick-chip",{hasText:"Black and yellow"}).click(); await d.getByRole("group",{name:"Captions for sounds"}).getByRole("button",{name:"On"}).last().click();
+  await expect(phone).toHaveAttribute("data-size","xl"); await expect(phone).toHaveCSS("background-color","rgb(0, 0, 0)"); await expect(phone).toContainText("Rosa laughs");
+  await press(d,"Put it all back"); await expect(phone).toHaveAttribute("data-size","m"); await expect(phone).not.toContainText("Rosa laughs"); await press(d,"I’m done"); await expect(d.locator(".kit-done")).toContainText("Accessibility");
+});
