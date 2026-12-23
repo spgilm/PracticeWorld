@@ -15,6 +15,15 @@ const overflow=()=>{
     const box=node.getBoundingClientRect();
     if(box.width&&box.height&&box.right>edge+1&&!scrolls(node)&&!(node.parentElement!==root&&node.parentElement.getBoundingClientRect().right>edge+1&&node.children.length)) out.push(node.nodeName.toLowerCase()+"."+String(node.className.baseVal??node.className).split(" ")[0]+" \""+node.textContent.trim().slice(0,24)+"\" +"+Math.round(box.right-edge));
   }
+  // Safari's engine also counts what reaches into the padding, so name that when nothing is past the edge.
+  if(!out.length&&dialog){
+    const inner=edge-parseFloat(getComputedStyle(dialog).paddingRight);
+    for(const node of root.querySelectorAll("*")){
+      if(node.closest("svg")&&node.nodeName!=="svg") continue;
+      const box=node.getBoundingClientRect();
+      if(box.width&&box.right>inner+1&&!scrolls(node)) out.push("in the padding: "+node.nodeName.toLowerCase()+"."+String(node.className.baseVal??node.className).split(" ")[0]+" \""+node.textContent.trim().slice(0,24)+"\" +"+Math.round(box.right-inner));
+    }
+  }
   return ["wider by "+(root.scrollWidth-root.clientWidth),...out.slice(0,5)];
 };
 

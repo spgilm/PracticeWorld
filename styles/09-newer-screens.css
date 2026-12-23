@@ -816,9 +816,10 @@ audio.interview-video{background:none;border:0}
 }
 /* Keep the title and native close button visible as the story library scrolls on a phone. */
 @media(max-width:740px){
- dialog.skills-practice[open]{display:flex;flex-direction:column;overflow:hidden}
- dialog.skills-practice>.audio-tools-header{flex:none}
- .skills-practice-body{min-height:0;overflow:auto;overscroll-behavior:contain;margin-inline:-8px;padding:8px}
+ /* The room for an outline is padding of the body, taken from the window's own. A negative margin made Safari's engine slide sideways. */
+ dialog.skills-practice[open]{display:flex;flex-direction:column;overflow:hidden;padding-inline:max(2px,calc(clamp(12px,2.7vw,22px) - 8px))}
+ dialog.skills-practice>:is(.audio-tools-header,.one-hand-foot){flex:none;margin-inline:8px}
+ .skills-practice-body{min-height:0;overflow:auto;overscroll-behavior:contain;padding:8px}
 }
 /* The story library: what to practice on the left, the stories on the right. A phone stacks them. */
 @media(min-width:1000px){

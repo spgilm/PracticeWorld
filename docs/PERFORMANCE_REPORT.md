@@ -11,6 +11,16 @@ Roadmap items 471–485. Measured December 22, 2026, on the files themselves: sc
 
 The app has twice as much in it as on December 20, and the first visit downloads less than a tenth as much code.
 
+On a slow phone (four times slower processor, 1.6 Mbit/s, 150 ms for each answer), measured seven times each in GitHub Actions on December 22, 2026 by `scripts/startup-report.js`:
+
+| | Middle | Range |
+| --- | --- | --- |
+| First visit: Home can be used | 2.2 s | 2.1 to 2.2 s |
+| First visit: files and size | 7 files, 289 KB | the same each time |
+| Second visit: Home can be used | 0.8 s | 0.8 to 0.9 s |
+
+What one tap draws again (item 479): a word on the talk board makes no new elements, a memory card 19, a paint tool 55, and a story choice 379 of the 382 in the window, because the next scene is a new picture. Nothing was made and then thrown away, so there was nothing to remove. "Play" on Home shows 2,837 new elements, most of them inside pictures.
+
 ## What helped
 
 - Recorded voices, stories, staff training and games load when someone opens them (`src/loader.js`). [The module map](MODULE_MAP.md) lists every group.

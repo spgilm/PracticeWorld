@@ -139,8 +139,8 @@ dialog.quiet-space>button{text-align:center;justify-content:center}
 .pw-workspace .lesson-support>button{flex:1 1 auto;min-width:min-content;margin:0;overflow-wrap:break-word;text-align:center;justify-content:center}
 .advocacy-card>*{font-size:.9rem}
 .advocacy-card>.advocacy-pic{font-size:2rem}
-#play-preferences label.vs-field{display:grid;gap:.35rem;align-items:start}
-#play-preferences label.vs-field select{width:100%;max-width:26rem}
+#play-preferences label.vs-field{display:grid;grid-template-columns:minmax(0,1fr);gap:.35rem;align-items:start}
+#play-preferences label.vs-field select{width:100%;min-width:0;max-width:26rem}
 .sticker-card{padding:.6rem .7rem}
 .sticker-card .sticker-art{width:2.6rem;height:2.6rem}
 .sticker-card-tools{display:grid;grid-template-columns:repeat(3,auto);margin-top:.4rem}

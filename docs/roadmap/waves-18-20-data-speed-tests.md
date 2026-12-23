@@ -30,7 +30,7 @@ December 22, 2026. Each line says what is there now and where to check it. The t
 | 474 | Measured, and left as one part. A split wouldn't help yet (see the report) | `docs/PERFORMANCE_REPORT.md` |
 | 475, 476 | "Page speed" opens Home seven times on a slow phone, new and again: middle, range, files and size | `scripts/startup-report.js` |
 | 477, 478 | 60 windows opened and closed: no window left, no voice left, no growing page | `browser-tests/keep-and-close.spec.js` |
-| 479 | How many elements one tap makes again, for five common taps | `scripts/startup-report.js` |
+| 479 | How many elements one tap makes again, for five common taps. Nothing was drawn twice, so nothing was taken out | `scripts/startup-report.js` |
 | 480 | Art is drawn by code. Photos load only after someone turns them on | `docs/PERFORMANCE_REPORT.md` |
 | 481 | The page and the scripts it starts with are saved as one set. If the connection drops during an update, the whole older set stays | `sw.js`, `tests/offline.test.js` |
 | 482 | Without internet, every part loads and a story goes on to what happens next | `browser-tests/offline.spec.js` |
