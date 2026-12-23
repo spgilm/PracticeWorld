@@ -16,7 +16,7 @@ test("snack play supports pause, AAC, keyboard and reduced motion on mobile",asy
  await page.getByRole("button",{name:"Open talk board",exact:true}).click();await expect(page.locator("#shared-aac")).toBeVisible();await page.getByRole("button",{name:"Close talk board",exact:true}).click();await expect(page.locator(".cafe-stack svg")).toHaveCount(1);
 });
 test("garden pots themselves plant, grow and harvest",async({page})=>{
- await page.goto(url);await page.getByRole("button",{name:"Grow a garden",exact:true}).click();const pots=page.locator(".garden-pot-grid");
+ await page.goto(url);await page.getByRole("button",{name:"Potted plants",exact:true}).click();const pots=page.locator(".garden-pot-grid");
  await expect(pots.getByRole("button")).toHaveCount(5);await pots.getByRole("button",{name:"Plant sunflower",exact:true}).click();await expect(pots.getByRole("button",{name:"Water sunflower",exact:true})).toContainText("Seedling");
  await pots.getByRole("button",{name:"Water sunflower",exact:true}).click();await expect(pots.getByRole("button",{name:"Water sunflower",exact:true})).toContainText("Growing");
  await pots.getByRole("button",{name:"Water sunflower",exact:true}).click();await pots.getByRole("button",{name:"Harvest sunflower",exact:true}).click();await expect(pots.getByRole("button",{name:"Plant sunflower",exact:true})).toBeVisible();await expect(page.locator("#screen").getByText("Harvest collection: sunflower: 1",{exact:true})).toBeVisible();

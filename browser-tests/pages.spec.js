@@ -77,6 +77,19 @@ test("a page shows four pictures, and everything on it opens",async({page})=>{
   expect(errors).toEqual([]);
 });
 
+test("activities that are close to each other have names of their own, the same on the tile and on the screen",async({page})=>{
+  await page.goto(url);
+  const seen=[];
+  for(const [topic,id] of [["hobbies","music-maker"],["hobbies","music"],["make","paint"],["make","art-studio"],["pets","my-garden"],["pets","garden-beds"],["pets","pet-school"],["pets","pet-play"],["pets","pet-room"]]){
+    await page.evaluate(()=>document.querySelectorAll("dialog[open]").forEach(d=>d.close()));
+    await show(page,topic); await seeMore(page);
+    const tile=page.locator('#screen .page-tile[data-tile="'+id+'"]'), name=(await tile.locator("strong").textContent()).trim();
+    seen.push(name); await tile.click();
+    await expect(page.locator("dialog[open]>.audio-tools-header h2, body:not(:has(dialog[open])) #screen-title"),id).toHaveText(name);
+  }
+  expect(new Set(seen).size).toBe(seen.length);
+});
+
 test("Back goes up one page, and out of an activity to the page it was opened from",async({page})=>{
   await page.setViewportSize({width:390,height:844});
   await page.goto(url);
@@ -376,7 +389,7 @@ for(const [width,height,large] of [[320,640,true],[390,844,false],[844,390,false
   }
   await page.keyboard.press("Escape");
   await show(page,"all");
-  for(const name of ["Start playing","Customize my avatar","Explore the town","Visit the café","Talk with Morgan","Make a café snack","Grow a garden","Go grocery shopping","Play with a pet"]){
+  for(const name of ["Start playing","Customize my avatar","Explore the town","Visit the café","Talk with Morgan","Make a café snack","Potted plants","Go grocery shopping","Play with a pet"]){
     await press(page,name);
     await inspect(name);
     await page.locator("#back-page").click();

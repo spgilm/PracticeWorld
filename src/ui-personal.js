@@ -1,5 +1,5 @@
 /**
- * Personal venue rendering: apartment, gardening, creative studio, pets, events and memories. The shell owns session state.
+ * Personal venue rendering: apartment, potted plants, mosaics, a pet of your own, events and memories. The shell owns session state.
  * Loads when one of the rooms is opened (group "personalRooms" in src/loader.js); shell state is read only when called.
  */
 "use strict";
@@ -24,9 +24,9 @@ function openPersonal(id) {
 function renderPersonal() {
   const titles = {
       apartment: "My apartment",
-      garden: "Community garden",
-      studio: "Creative studio",
-      pets: "Pet lounge",
+      garden: "Potted plants",
+      studio: "Make a mosaic",
+      pets: "My pet",
       festival: "Community events",
       album: "Adventure album"
     },
@@ -54,7 +54,14 @@ function renderPersonal() {
     );
     return;
   }
-  p.append(el("p", "Town wallet: $" + personal.wallet));
+  /** What makes each room different from the activity that is most like it. */
+  const about = {
+    garden: "Five pots. Plant, water and pick. These grow right away.",
+    studio: "Pick a color, then tap the tiles. Your mosaic can hang in the gallery.",
+    pets: "Pick a pet that stays with you. It grows, and it learns tricks.",
+    festival: "Town wallet: $" + personal.wallet
+  }[personalRoom];
+  if (about) p.append(el("p", about));
   const scene = el("section", undefined, "personal-scene theme-" + personal.theme);
   scene.setAttribute("aria-label", titles[personalRoom] + " illustration");
   const board = el("div", undefined, "grid play-board");
@@ -121,7 +128,7 @@ function renderPersonal() {
     scene.append(pots);
   } else if (personalRoom === "studio") {
     const canvas = el("div", undefined, "paint-canvas");
-    canvas.setAttribute("aria-label", "Painting canvas");
+    canvas.setAttribute("aria-label", "Mosaic tiles");
     personal.painting.forEach((color, cell) => {
       const b = button(
         "Paint tile " + (cell + 1) + " (" + color + ")",
@@ -144,10 +151,10 @@ function renderPersonal() {
         },
         paintColor === color
       );
-    add("Clear painting", () => act("clearPainting"));
-    add("Save painting to gallery", () => {
+    add("Clear mosaic", () => act("clearPainting"));
+    add("Save mosaic to gallery", () => {
       rec = recreation.transition(rec, { type: "saveArt", tiles: personal.painting });
-      announce("Painting saved to your gallery.");
+      announce("Mosaic saved to your gallery.");
     });
   } else if (personalRoom === "pets") {
     // Pets 2.0: the chosen companion and its care are saved; growth and tricks come from pet-care.js.

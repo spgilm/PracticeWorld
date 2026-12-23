@@ -102,13 +102,13 @@ const songPlayer = (() => {
 /** Tap pads to build a song. A light moves over the beats, so it can be followed by eye. */
 function openMusicMaker() {
   const M = musicMaker,
-    dialog = dayWorkspace.open("Music maker"),
+    dialog = dayWorkspace.open("Beat maker"),
     page = el("div");
   dialog.classList.add("lessons", "music-maker");
   dialog.append(page);
   let song = M.idea(3),
     beat = -1;
-  const say = el("p", "Tap the pads to add or take away a sound. Then press Play.", "vs-note");
+  const say = el("p", "Tap the boxes to add or take away a sound. Press Play, and the beat goes round and round.", "vs-note");
   say.setAttribute("role", "status");
   const stage = el("div", undefined, "song-stage"),
     lights = el("div", undefined, "song-lights"),

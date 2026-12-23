@@ -81,7 +81,7 @@ test("games and the town map show people in their own places",async({page})=>{
   await press(page,"Go grocery shopping");
   await expect(page.locator('.game-stage svg[data-setting="store"] .scene-person[data-character="Casey"]')).toHaveCount(1);
   await press(page,"Leave activity");
-  await press(page,"Grow a garden");
+  await press(page,"Potted plants");
   await expect(page.locator('.world-panel .game-stage svg[data-setting="garden"] .scene-person')).toHaveCount(2);
   await page.goto(url);
   await page.evaluate(()=>openTownWalk());

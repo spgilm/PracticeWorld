@@ -73,9 +73,9 @@ Pick a part of life first. Each one starts with **Stories** and **Try it yoursel
 | | |
 | --- | --- |
 | **Games** | Memory match, Find it, Sort it, Bus route puzzle, jigsaw puzzles, word games, a lemonade stand, and Play together for two |
-| **Hobbies** | Fish at the lake: tap the water, wait as long as you like, and meet eight kinds of fish. Mini golf: tap where the ball should go. Bowling: tap the pins, alone or taking turns with Morgan. Music, photos and art, too |
-| **Make things** | Paint studio, comics, pictures, music and your own stories. Your photo album and stickers are here, too |
-| **Pets and garden** | A garden that grows between visits, pet school, and pets to play with |
+| **Hobbies** | Fish at the lake: tap the water, wait as long as you like, and meet eight kinds of fish. Mini golf: tap where the ball should go. Bowling: tap the pins, alone or taking turns with Morgan. Two ways to make music: **Beat maker**, where you tap boxes and the beat goes round, and **Write a melody**, one note at a time. Photos and art, too |
+| **Make things** | Paint studio, comics, pictures and your own stories. **Make a mosaic** has twelve tiles to color. Your photo album and stickers are here, too |
+| **Pets and garden** | **My garden** grows between visits. **Potted plants** grow right away. **My pet** stays with you, learns tricks and can go to pet school |
 | **Adventures** | Story chapters, a picnic, a market, the library and a live show |
 | **Go to town** | Walk down Main Street, go into 14 places, the town map, my apartment and this week's event |
 

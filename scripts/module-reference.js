@@ -26,7 +26,7 @@ const GROUPS = {
   phone: "Practice phone",
   jobTasks: "Hands-on job tasks",
   snacks: "Snack bar and market",
-  musicMaker: "Music maker",
+  musicMaker: "Beat maker",
   health: "Health tools",
   picks: "Buttons to pick from",
   paint: "Paintings, as data",

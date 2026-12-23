@@ -172,8 +172,8 @@ function renderCenter() {
   for (const [id, title, kind] of [
     ["bowling", "Bowling lounge", "personal"],
     ["golf", "Miniature golf", "rec"],
-    ["studio", "Creative studio", "personal"],
-    ["music", "Music studio", "rec"],
+    ["studio", "Make a mosaic", "personal"],
+    ["music", "Write a melody", "rec"],
     ["gallery", "Artwork gallery", "rec"]
   ]) {
     const b = button(

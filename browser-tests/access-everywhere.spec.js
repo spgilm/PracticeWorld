@@ -93,8 +93,8 @@ test("the dark theme recolors the page and leaves pictures alone",async({page})=
 test("after an action the keyboard stays there, and the change is announced",async({page})=>{
   await page.goto(url);
   await page.evaluate(()=>openRecreation("music"));
-  await expect(page.getByRole("heading",{name:"Music studio"})).toBeFocused();
-  await expect(page).toHaveTitle("Music studio | PracticeWorld");
+  await expect(page.getByRole("heading",{name:"Write a melody"})).toBeFocused();
+  await expect(page).toHaveTitle("Write a melody | PracticeWorld");
   await page.getByRole("button",{name:"Add note C",exact:true}).focus();
   await page.keyboard.press("Enter");
   await expect(page.getByRole("button",{name:"Add note C",exact:true})).toBeFocused();

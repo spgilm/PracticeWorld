@@ -101,8 +101,8 @@ Team files from staff hold a code instead of a name. They are read into the view
 [After item 500](roadmap/after-500.md) has the order. In short:
 
 1. Fix what Sean finds on his phone.
-2. The older Play screens that are still rows of buttons: the photography walk, the pet lounge, the creative studio and the community garden. Fishing, golf and bowling show how to do it by touch (`src/ui-hobby-play.js`).
-3. Join the older activities with the newer ones that do the same: Music studio and Music maker, Creative studio and Paint studio, Community garden and My garden, and the older café, groceries, room and picnic. **Ask Sean first.**
+2. The older Play screens that are still rows of buttons: the photography walk, My pet, Make a mosaic and Potted plants. Fishing, golf and bowling show how to do it by touch (`src/ui-hobby-play.js`).
+3. The older café, groceries, room and picnic are close to newer ones. **Ask Sean before joining or removing any.** He wants activities that look alike to stay, each with a name that says what is different: Beat maker and Write a melody, Paint studio and Make a mosaic, My garden and Potted plants, My pet and Play with a pet.
 4. Load the styles and the stories of a big part when that part opens.
 5. Ten states have an open question: AR, GA, IA, MI, NC, NV, OR, TX, UT and VT. Look again in the new year, at official pages only.
 

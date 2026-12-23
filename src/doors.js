@@ -133,7 +133,7 @@ if (typeof window !== "undefined") {
     ["event", "This week's town event", "town", "rose", () => openTownEvent()],
     ["album", "Photo album", "heart", "mint", () => openPhotoAlbum()],
     ["make-story", "Make a story", "pen", "lilac", () => openStoryMaker()],
-    ["music-maker", "Music maker", "sound", "rose", () => openMusicMaker()],
+    ["music-maker", "Beat maker", "sound", "rose", () => openMusicMaker()],
     ["my-apartment", "My apartment", "home", "sun", () => openApartment()],
     ["street-walk", "Walk down Main Street", "town", "sky", () => openStreet()],
     ["town-map", "Town map", "bus", "mint", () => openTownMap()],

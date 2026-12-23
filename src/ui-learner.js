@@ -82,7 +82,7 @@ function renderLearnerHub() {
   for (const [label, scene, icon, tone, action] of [
     ["Make a café snack", "snack", "cafe", "sun", openCafePlay],
     [
-      "Grow a garden",
+      "Potted plants",
       "garden",
       "calm",
       "mint",

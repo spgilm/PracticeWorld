@@ -139,10 +139,10 @@ function renderExplore() {
         ["Play with a pet", "pet", market("pet")],
         ["Walkable downtown", "town", () => openDowntown()],
         ["Recreation center", "center", () => openCenter()],
-        ["Community garden", "garden", venue("garden")],
+        ["Potted plants", "garden", venue("garden")],
         ["Bowling lounge", "lane", () => openBowling()],
-        ["Creative studio", "studio", venue("studio")],
-        ["Pet lounge", "pets", venue("pets")],
+        ["Make a mosaic", "studio", venue("studio")],
+        ["My pet", "pets", venue("pets")],
         ["Community events", "festival", venue("festival")],
         ...["golf", "fishing", "music", "photo", "gallery"].map(id => [recreationTitles[id], id, hobby(id)])
       ])

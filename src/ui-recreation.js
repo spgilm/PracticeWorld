@@ -8,7 +8,7 @@ const recreationTitles = {
   transit: "Town bus",
   golf: "Miniature golf",
   fishing: "Lakeside fishing",
-  music: "Music studio",
+  music: "Write a melody",
   photo: "Photography walk",
   wardrobe: "Wardrobe",
   gallery: "Artwork gallery"
@@ -141,6 +141,7 @@ function renderRecreation() {
     );
     return;
   }
+  if (recRoom === "music") p.append(el("p", "Pick notes one at a time. Then play your melody."));
   const scene = el("section", undefined, "recreation-scene");
   scene.append(recreationScene());
   const board = el("div", undefined, "grid play-board");
@@ -259,7 +260,7 @@ function renderRecreation() {
   p.append(
     playSpread(scene, board),
     // Another way to make music: tap boxes and it loops.
-    ...(recRoom === "music" ? [button("Open the sound board", () => openMusicMaker())] : []),
+    ...(recRoom === "music" ? [button("Make a beat instead", () => openMusicMaker())] : []),
     button("Take a break", () => {
       recPaused = true;
       render();

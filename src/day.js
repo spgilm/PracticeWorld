@@ -11,7 +11,7 @@
   ];
   const games = [
     ["snack", "Make a café snack", "cafe", "sun"],
-    ["garden", "Grow a garden", "calm", "mint"],
+    ["garden", "Potted plants", "calm", "mint"],
     ["shop", "Go grocery shopping", "town", "sky"],
     ["pet", "Play with a pet", "home", "lilac"]
   ];

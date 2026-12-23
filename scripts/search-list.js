@@ -30,9 +30,10 @@ function rows() {
   const day = from("day");
   // Bowling, fishing and golf have a tile, and search adds the tiles itself (src/ui-search.js).
   for (const [id, title] of day.catalog.filter(([id]) => id !== "bowling")) add("go", id, title, "town place", "@" + id);
-  for (const [id, title] of day.games) add("go", id, title, "play game", "@" + id);
+  for (const [id, title] of day.games)
+    add("go", id, title, "play game" + (id === "garden" ? " garden grow flowers herbs beds" : ""), "@" + id);
   for (const [id, title, words, scene] of [
-    ["music", "Music studio", "song notes play hobby", "music"],
+    ["music", "Write a melody", "song tune notes play hobby music studio", "music"],
     ["photo", "Photography walk", "camera pictures hobby", "photo"],
     ["gallery", "Artwork gallery", "art pictures museum", "gallery"],
     ["wardrobe", "Wardrobe", "clothes dress outfit", "openMyDay"],
@@ -40,8 +41,8 @@ function rows() {
   ])
     add("hobby", id, title, words, "@" + scene);
   for (const [id, title, words, scene] of [
-    ["studio", "Art studio", "paint draw color", "studio"],
-    ["pets", "Pet room", "dog cat rabbit animal", "pets"],
+    ["studio", "Make a mosaic", "paint draw color tiles art studio pattern", "studio"],
+    ["pets", "My pet", "dog cat rabbit animal tricks lounge room", "pets"],
     ["festival", "Town square", "events people", "festival"]
   ])
     add("room", id, title, words, "@" + scene);

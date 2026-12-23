@@ -112,8 +112,8 @@ const pageTopics = (() => {
       title: "Hobbies",
       scene: "fishing",
       icon: "bowling",
-      // Two ways to make music: the sound board first, and one note at a time for people who want that.
-      tiles: ["fishing", "bowling", "music-maker", "golf", "photo", "gallery", ["music", "Melody, note by note"]]
+      // Two ways to make music: boxes that go round and round, and notes one at a time.
+      tiles: ["fishing", "bowling", "music-maker", "golf", "photo", "gallery", "music"]
     },
     {
       id: "make",

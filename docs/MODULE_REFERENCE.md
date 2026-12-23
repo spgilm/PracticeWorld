@@ -191,7 +191,7 @@ A file named `ui-….js` draws screens. The others hold rules, words or pictures
 
 | File | What it is |
 | --- | --- |
-| [ui-personal.js](../src/ui-personal.js) | Personal venue rendering: apartment, gardening, creative studio, pets, events and memories. The shell owns session state. Loads when one of the rooms is opened (group "personalRooms" in src/loader.js); shell state is read only when called. |
+| [ui-personal.js](../src/ui-personal.js) | Personal venue rendering: apartment, potted plants, mosaics, a pet of your own, events and memories. The shell owns session state. Loads when one of the rooms is opened (group "personalRooms" in src/loader.js); shell state is read only when called. |
 
 ### The sticker book (`stickerBook`)
 
@@ -263,7 +263,7 @@ A file named `ui-….js` draws screens. The others hold rules, words or pictures
 | [ui-cafe-play.js](../src/ui-cafe-play.js) | Illustrated ingredient stacking. Loaded the first time the café or the market opens (src/doors.js); the plate itself lives in app.js. Native controls commit state before optional animation; restore focus after redraw. |
 | [ui-market-play.js](../src/ui-market-play.js) | Supermarket, cupboard, picnic and companion play renderer. Calls the shared wallet and pet model; scene transitions preserve fictional session inventory. |
 
-### Music maker (`musicMaker`)
+### Beat maker (`musicMaker`)
 
 | File | What it is |
 | --- | --- |

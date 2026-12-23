@@ -37,7 +37,7 @@ test("pack an order to match its slip",async({page})=>{
 });
 test("build a beat by keyboard, play it, stop it and save it",async({page})=>{
   await page.goto(url); await page.evaluate(()=>openMusicMaker());
-  const d=page.getByRole("dialog",{name:"Music maker"});
+  const d=page.getByRole("dialog",{name:"Beat maker"});
   await press(d,"Clear all");
   await expect(d.locator('.song-pad[aria-pressed="true"]')).toHaveCount(0);
   const pad=d.getByRole("button",{name:"Drum, beat 1",exact:true}); await pad.focus(); await page.keyboard.press("Space");
