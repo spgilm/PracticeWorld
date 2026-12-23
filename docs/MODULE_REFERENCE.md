@@ -121,7 +121,7 @@ A file named `ui-….js` draws screens. The others hold rules, words or pictures
 | [ui-simple-home.js](../src/ui-simple-home.js) | Simple mode: Home shows three huge buttons (My day, Talk, Play) and Gus. Everything else is one "More" button away. Saved per player; hidden from changes while setup is locked. |
 | [ui-event-banner.js](../src/ui-event-banner.js) | "This week in town" on Home. The event itself opens from ui-chapters.js. |
 | [ui-offline.js](../src/ui-offline.js) | "Use without internet": a small note when the connection drops, and the voice download (roadmap item 95). |
-| [app.js](../src/app.js) | Application shell and session owner. All feature scripts must load first. Mode routes select renderers; home resets fictional state; panel owns cancellation and focus boundaries. |
+| [app.js](../src/app.js) | Starts the app and holds what the whole page shares: the state of each screen, Home, the drawing of the page and a few small helpers (el, button, panel, announce). It loads last. |
 
 ## Loaded when someone opens it
 

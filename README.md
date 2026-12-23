@@ -1,59 +1,50 @@
 # PracticeWorld
 
-[Current engineering handoff](docs/PHASE_8_HANDOFF.md) · [Staff Academy guide](docs/STAFF_GUIDE.md) · [Roadmap](docs/ROADMAP.md)
+**A place to practice real life at your own pace.** PracticeWorld helps adults with intellectual and developmental disabilities (IDD) try out social, work and community situations. It also trains the staff who support them. The people, places and money in it are made up.
 
-**Play, explore and learn at your own pace.** A fictional, cartoon-style community sandbox designed with people with intellectual and developmental disabilities (IDD) as primary players. Staff practice is separate. Fun and self-directed exploration are goals in their own right.
-
-[Play PracticeWorld](https://practiceworld.onrender.com/) | [Start here: player guide](docs/USER_GUIDE.md) | [Documentation index](docs/README.md)
+[**Open PracticeWorld**](https://practiceworld.onrender.com/) · [Case study](https://practiceworld.onrender.com/case-study.html) · [Inside a story](https://practiceworld.onrender.com/branches.html) · [What's new](https://practiceworld.onrender.com/whats-new.html)
 
 [![Watch the 80-second tour on the case study page. It has no sound, and a transcript is below it.](media/video/tour.jpg)](https://practiceworld.onrender.com/case-study.html#tour)
 
-[Watch the tour and read the case study](https://practiceworld.onrender.com/case-study.html) | [Inside a story](https://practiceworld.onrender.com/branches.html) | [What's new](https://practiceworld.onrender.com/whats-new.html) | [Accessibility report](docs/ACCESSIBILITY_REPORT.md)
+## What's in it
 
-## How it's kept working
-- Every push runs unit tests, more than 550 browser tests in Chromium and a WebKit set in GitHub Actions. Render deploys only after they pass.
-- One test opens every screen the app can reach by itself and runs axe on it, in the standard and high-contrast themes.
-- Others check reading level, words split across lines, use with the connection off, and speed on a slowed-down processor.
-- A monthly job checks the links behind the staff rules and opens an issue when a state's rules are a year old.
+| For the person | For staff and supporters |
+| --- | --- |
+| **388 short stories** that go different ways, depending on what you choose. The same choice can go differently on another day | **47 short courses** with a practice scene and a check, in English, Spanish, Portuguese and Haitian Creole |
+| **89 hands-on activities:** sort the mail, read a payslip, plan a trip, fix a full day | **Reporting and medication rules** for all 50 states and Washington, DC, each with its official source |
+| **21 job tracks**, interview practice, a pretend job site and a whole work week | **Fifteen hard conversations**, practice shifts and a coach for writing notes |
+| **My day**, a picture schedule with steps, and a **talk board** for people who use pictures to speak | **Team tools** that use a code instead of a name |
+| Games, a paint studio, comics, music, a garden, pets, and a town to walk around | Ten-minute activities and ready-made plans for family and friends |
 
-## What can I do?
-- The **Staff academy** has 47 searchable courses. Each includes key points, a branching scene and a quick check. Try [supporting a change in routine](https://practiceworld.onrender.com/#go=course:autism) or [correcting a visit record](https://practiceworld.onrender.com/#go=course:evv).
-- Choose a state to view sources for reporting, incidents and medication support. The academy covers all 50 states and Washington, DC. Where a rule could not be confirmed on an official page, it says so.
-- Use the **Note coach** to spot judgmental wording, choose a **Practice shift** (evening at home, overnight, day program, community outing or job site) or print a **practice record**. These activities do not provide certification.
-- Supervisors can select **Create a practice link** to share a state and courses or print a team checklist. A link contains no names or results. Staff can open **My practice record** after completing a course to print a practice certificate or take an untimed refresher.
-- Staff can search and learn in English, Spanish, Portuguese or Haitian Creole. Translations need native-speaker review. GitHub Actions checks the numbers and citations against the English text. Player activities stay in English.
-- Practice **work and community skills**: 388 short stories, most of which can go several ways, and 89 hands-on activities. Groups include getting a job, on the job, 21 job tracks (from food service and custodial work to a bakery, child care and scanning), rights at work, getting along at work, money and errands, health, getting around, emergencies, friends and dating, and around town. Tools for work and life add an **Interview studio**, **Money practice**, **Travel training** with a bus map, **My meeting** and **How do they feel?**
-- Use it your way: calm, dark and high-contrast themes, a reading-friendly font and wider spacing, bigger buttons, switch scanning and dwell, a recorded story voice or your own device's voice with word highlighting, a supporter setup lock, printing, backup to a file and offline install.
-- Follow **My day**, the visual schedule carried over from AccessFlow: a big Now card with Next, picture steps one at a time, a First, then view, and your own activities. It saves in this browser only.
-- Use **My tools**: yes/no, what hurts, how I feel, I'm stuck, change my plan, a break timer, a choice wheel, check in, About me and goals. Messages show in big letters and can be read aloud.
-- Start playing: choose a simple activity, talk with Morgan, visit a café or go bowling.
-- Make a snack by stacking illustrated ingredients; plant, water and harvest a garden.
-- Shop with fictional money, pack purchased groceries from your cupboard and make a picnic.
-- Choose a fictional pet and interact using toys or care items.
-- Explore the town, customize an avatar (including an age look, glasses, a cane or a communication device) and apartment, visit shops and recreational venues.
-- Play golf, fish, compose music, collect illustrated photos and artwork.
-- Choose contextual replies, use AAC, or request a break; staff can select separate support scenarios.
+Nothing has a score or a timer to beat. "No", "stop" and "not now" are always real answers. No account is needed.
 
-## Run locally
-Node 22 is used for development. The app is static HTML, CSS and classic deferred JavaScript; no production npm dependencies or account are needed.
+**Good places to start:** [a first day at work](https://practiceworld.onrender.com/#go=story:first-day) · [the Staff academy](https://practiceworld.onrender.com/#go=page:staff) · [a course on sensory needs](https://practiceworld.onrender.com/#go=course:sensory)
+
+## How it's built
+
+Plain HTML, CSS and JavaScript, with no framework and nothing to install. The rules of each activity are separate from the screen that draws it, so they can be tested without a browser. All the art is drawn in code. [How it's put together](docs/ARCHITECTURE.md) takes five minutes to read, and [the module reference](docs/MODULE_REFERENCE.md) says what every file is for.
+
+- **The first visit is about 280 KB.** Everything else loads when someone opens it. It works without internet after that.
+- **It works by keyboard, screen reader, one or two switches, and eye gaze**, with calm, dark and high-contrast colors, larger text and fewer pictures. [Accessibility report](docs/ACCESSIBILITY_REPORT.md)
+- **What someone makes stays on their device**, unless they sign in and turn sync on. [Privacy report](docs/PRIVACY_REPORT.md)
+
+## How it's checked
+
+Every push runs about 2,900 unit tests and 670 browser tests in GitHub Actions, and the site updates only when they all pass. Some of them open every screen in the app and check it for accessibility problems, split words and buttons that spill. A monthly job checks the links behind the state rules. [Testing](docs/TESTING.md) · [A review of the whole app](docs/REVIEW-2026-12-23.md)
+
+**What hasn't been done:** nobody with an intellectual or developmental disability has tested it yet, and fluent speakers haven't reviewed the translations. It's a prototype. It isn't a certified communication aid, clinical advice or staff certification, and it makes no claim of meeting WCAG in full.
+
+## Run it yourself
+
+With Node 22:
+
 ```sh
-node --test tests/*.test.js
 node scripts/build.js
-python3 -m http.server 8000 --directory dist
+node scripts/serve.js
 ```
-Open http://localhost:8000. Browser test installation and exact commands are in [TESTING.md](docs/TESTING.md).
 
-## Design and privacy
-All money, purchases, equipment, people and food are fictional. Activities have no mandatory score or timer; choices, refusal, pauses and exits are valid. Optional local narration, reduced motion, large controls, shared AAC and configurable appearance support access. Avatar saving is explicit and device-local. No participant record or clinical assessment belongs here.
+Then open http://localhost:8000. [All the documents](docs/README.md) are in `docs/`.
 
-## Development
-See [architecture](docs/ARCHITECTURE.md), [module reference](docs/MODULE_REFERENCE.md), [maintenance guide](docs/MAINTENANCE.md), [privacy and accessibility](docs/PRIVACY_ACCESSIBILITY.md), [checkpoint](docs/CHECKPOINT.md) and [history](docs/HISTORY.md).
-Prototype only: not a validated clinical or AAC replacement, not a claim of WCAG conformance or independent IDD usability. Real participant and assistive-device testing is required. [MIT license](LICENSE); recorded-audio provenance is documented separately.
+## Licenses
 
-Maintenance notes: feature renderers are separately organized; see the module reference and testing guide for source ownership and measured profiling methodology.
-
-Picture symbols in `src/symbols/` are Mulberry Symbols by Steve Lee, CC BY-SA 4.0 (see that folder's LICENSE.md). Photos in `media/photos/` are CC0 or public domain; `media/photos/credits.json` and [credits.html](credits.html) list each one.
-
-### Staff practice tools
-
-Open **Staff → Staff academy** for the glossary, course practice and team dashboard. Select **View sample team** to explore fictional records. Staff can download a practice file under **My practice record → Export team record**. Use a different code for each person and reuse their code on later exports. Import related files together. The newest snapshot per code wins. Imports are temporary and do not update personal records. Practice files contain training information, so share them privately. No notes, printed names or individual answers are included.
+The code is under the [MIT license](LICENSE). Picture symbols in `src/symbols/` are Mulberry Symbols by Steve Lee, CC BY-SA 4.0. Photos in `media/photos/` are CC0 or public domain, and [credits.html](credits.html) lists each one. The voices are computer voices made with Piper, and the same page says which.

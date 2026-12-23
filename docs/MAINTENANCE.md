@@ -1,26 +1,40 @@
-# Maintenance and contribution guide
+# Changing the code
 
-## Before editing
-1. Fetch main and compare to the last checkpoint; never overwrite another change.
-2. Read the feature domain, UI renderer and existing tests together.
-3. Distinguish a bug fix, behavior-preserving refactor and new gameplay. Keep changes focused.
-4. Keep generated audio shards and provenance JSON intact unless an explicitly authorized audio release requires change.
+## Before you start
 
-## Code conventions
-Use descriptive names and small functions, two-space indentation for new code, explicit state transitions and early guards. Document ownership and invariants at module level; add function comments for inputs, results, side effects and non-obvious constraints. Explain why a guard exists rather than paraphrasing syntax. Use local helpers for repeated logic, but avoid abstractions that hide a feature's rules. Prefer immutable state updates and bounded arrays. Preserve classic script order and CommonJS exports.
+1. Fetch main. Someone else may have changed the same file today.
+2. Read the rules file, its screen file and its tests together.
+3. Know which of these you're doing: fixing a mistake, making code clearer without changing what it does, or adding something. Keep each in its own commit when you can.
 
-UI must use native controls, authored accessible names and textContent for participant text. Decorative SVG must remain hidden from assistive technology. Preserve existing scan order, pause, focus restoration, exit routes, AAC and reduced motion. CSS changes must preserve specialized game geometry and high-contrast overrides; the cascade contains historical layers, so test before removing selectors.
+## How the code is written
 
-## Performance
-Optimize only measurable or structurally evident redundancy; do not claim latency improvements without measurements. Avoid repeated lookups, unbounded collections, network assets, and repeated computed styles in a traversal. Keep read-only rendering separate from state changes. Generated voice shards are large but intentionally embedded for predictable same-origin audio.
+- **Names say what a thing is.** Short names are fine inside a few lines (`h` for a heading, `b` for a button).
+- **Every file starts with a comment** that says what it's for. [The module reference](MODULE_REFERENCE.md) is made from these, and a test checks that it's up to date.
+- **A function longer than a few lines gets a line above it** in plain words: what it's for, what a parameter means if the name doesn't say, and anything surprising. Say why, not what the next line does.
+- **A window that grows past about 300 lines gets split.** Put the parts in functions with names, then in a file of their own. `ui-kits.js` and `ui-kit-kinds.js` show how: the window makes a few shared parts and hands them to the functions that need them.
+- **Rules don't touch the page.** They take a state and return a new one.
+- **Text a person typed** goes in with `textContent`.
+- **Layout is by Prettier**, mistakes are caught by ESLint, and the files in `jsconfig.json` have their types checked. The `tidy` job runs all three.
 
-## Documentation and verification
-Update the user guide for changed interactions, architecture/module reference for changed ownership, privacy for data lifecycle, testing for new verification and checkpoint for exact results. Keep old evidence in archives; never replace it with unverified counts. Run source syntax, unit, browser, deterministic build and public asset checks. Verify current Render revision separately. If any check is incomplete, state that clearly.
+## Moving or removing things
 
-No paid services, manual deploy, account changes, personal data, or clinical certification claims without separate authorization. No real participant testing is implied by CI.
+- A function that moves to another file stays a plain function with the same name. List the new file in its group in `src/loader.js`, before the file that calls it.
+- Before removing something, search `src`, `tests` and `browser-tests` for its name. ESLint finds the ones left behind in `src` and `scripts`.
+- Something that was saved under a key you remove: clear the old key in `src/app.js`, so it doesn't stay on people's devices.
+- Styles: a later rule wins, so don't move rules between files. See [the style guide](STYLE_GUIDE.md).
 
-## Renderer extraction and CSS navigation
+## Making it faster
 
-Move complete function declarations into a dedicated classic script, register it after its domain and before app.js, retain shell state ownership, and do not add top-level initialization. Check every existing accessible name and historical action. The current stylesheet contents map is the navigation index; preserve rule order, specificity and media conditions. A future physical CSS split needs equivalent cascade, build/hosting changes and browser evidence, not merely prettier file boundaries. Keep typed JSDoc for domain inputs/results, renderer side effects, storage and private speech; do not add comments that claim behavior not implemented.
+Measure first. "Page speed" in Actions opens Home on a slow phone, and `scripts/module-map.js` shows sizes. Don't take out an accessibility check to save time, and don't claim a speed-up without the two numbers.
 
-Keep lifecycle operations in session.js and renderer definitions in their feature files. Do not introduce a parallel session store or reorder reset operations without explicit migration tests. For component navigation use STYLE_GUIDE.md; keep the stylesheet's cascade intact. Profile repeated cycles and post-GC snapshots before optimizing based on measured data.
+## Which document to update
+
+| You changed | Update |
+| --- | --- |
+| What a visitor can do | [Player guide](USER_GUIDE.md) or [staff guide](STAFF_GUIDE.md), and [the changelog](../CHANGELOG.md) |
+| How parts work together | [Architecture](ARCHITECTURE.md) |
+| What is saved or sent | `src/saved-things.js`, then `node scripts/data-map.js` |
+| What a file is for | The comment at its top, then `node scripts/module-reference.js` |
+| Something the next person will trip over | "Easy to get wrong" in [the handoff](PHASE_8_HANDOFF.md) |
+
+Old records stay in [the archive](archive/) as they were written.

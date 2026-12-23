@@ -4,6 +4,7 @@ The short version for visitors is the [What's new](https://practiceworld.onrende
 
 ## December 23, 2026
 
+- **Every screen looked over.** 524 views in three looks, and every button pressed. Tabs and buttons no longer squeeze or split their words, and Larger text looks as tidy as normal text. "Return to town" works from a link, and a button that can't help yet says why.
 - **Getting older, living together, helping, and my staff:** 39 new stories and twelve hands-on activities. They cover small print and hearing, working less, moving in with a partner, first aid for a seizure, a favorite staff person leaving, and a talk app that won't open.
 - **My life, my choice:** twelve stories and seven hands-on activities about things adults decide: a drink, a tattoo, a dog, a contract, "pay later," jury duty, learning to drive and going out alone.
 - **Six more jobs to try:** bakery, café, movie theater, child care, delivery and scanning. Each has three stories, a hands-on task, a routine for My day and a career card.

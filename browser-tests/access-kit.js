@@ -174,7 +174,8 @@ const crowded=()=>{
       const range=document.createRange(); range.selectNodeContents(n);
       words.push(...[...range.getClientRects()].filter(r=>r.width>1));
     }
-    boxes.push([box,label,b]);
+    // The title bar, an Undo note and a new sticker stay put while the rest scrolls under them.
+    if(!b.closest(".audio-tools-header,.undo-note,.sticker-card")) boxes.push([box,label,b]);
     if(!words.length) continue;
     const lines=new Set(words.map(r=>Math.round(r.top/6))).size, side=Math.min(...words.map(r=>Math.min(r.left-box.left,box.right-r.right))), end=Math.min(...words.map(r=>Math.min(r.top-box.top,box.bottom-r.bottom)));
     if(lines>=4&&box.width<200) say("tower of "+lines+" lines");

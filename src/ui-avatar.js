@@ -57,7 +57,7 @@ function syncAvatar(profile) {
   if (roomGame) roomGame = { ...roomGame, avatar: avatarProfile.outfit };
 }
 function newAvatarRoom(role) {
-  return { ...G.start(role), avatar: avatarProfile.outfit };
+  return { ...roomPlay.start(role), avatar: avatarProfile.outfit };
 }
 /** Opens the avatar studio on a draft. Nothing changes until "Use this avatar". */
 function openAvatarEditor() {

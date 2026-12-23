@@ -313,7 +313,7 @@ const phoneApps = (() => {
     );
     function steps(p) {
       const graph = fixIt.graph(p);
-      let path = [E.begin(graph)],
+      let path = [practiceEngine.begin(graph)],
         paused = false;
       phone.go(p.title, s => {
         const box = el("div");
@@ -322,7 +322,7 @@ const phoneApps = (() => {
 
         // Only the current path is held in memory. Rewinding removes the discarded decisions.
         function go(index) {
-          path.push(E.select(graph, path.at(-1), index));
+          path.push(practiceEngine.select(graph, path.at(-1), index));
           draw(true);
         }
         function resume() {
@@ -334,7 +334,7 @@ const phoneApps = (() => {
           draw(true);
         }
         function restart() {
-          path = [E.begin(graph)];
+          path = [practiceEngine.begin(graph)];
           draw(true);
         }
         function backStep() {
@@ -346,7 +346,7 @@ const phoneApps = (() => {
           stopSpeech();
           const state = path.at(-1),
             node = graph.nodes[state.node],
-            view = E.look(graph, state),
+            view = practiceEngine.look(graph, state),
             last = state.history.at(-1),
             heading = paused ? "Practice paused" : node.heading || "Step " + (node.step + 1) + " of " + p.steps.length,
             h = el("h4", heading);

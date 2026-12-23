@@ -1,4 +1,4 @@
-# Accessibility report · December 22, 2026
+# Accessibility report · December 23, 2026
 
 This is a self-check against WCAG 2.2 levels A and AA. **It is not a claim of conformance.** Nobody outside the project has audited the app, and people with IDD, switch users and screen reader users have not tested it yet. That testing matters more than anything below.
 
@@ -13,10 +13,12 @@ This is a self-check against WCAG 2.2 levels A and AA. **It is not a claim of co
 | Every theme | Contrast on every screen in the calm and dark themes. The dark theme has real colors of its own, so axe and the contrast check read it directly. | same file, `browser-tests/access-kit.js` |
 | Sizes | Controls at least 44 by 44 pixels, words at least 13 pixels | same file |
 | Color math | High-contrast text at least 7 to 1. Standard text at least 4.5 to 1 on every tile color. Scan colors stay apart with three kinds of color blindness. | `tests/contrast.test.js` |
-| Text spacing and overflow | No button text leaves its box on a phone, with spacing wider than WCAG asks for. No word is split across lines on any screen. | `browser-tests/layout-sweep.spec.js` |
+| Text spacing and overflow | No button text leaves its box on a phone, with spacing wider than WCAG asks for. No word is split across lines on any screen, on a phone or a laptop, on any tab. | `browser-tests/layout-sweep.spec.js` |
 | Keyboard, focus, switches, dwell | Focus moves and returns, shortcuts, one-switch and two-switch scanning, dwell | `browser-tests/access-phase10.spec.js` and the feature tests |
 | Plain language | Player text averages 12 words a sentence or fewer, and none is over 20 | `tests/plain-language.test.js` |
 | Pictures of key screens | 46 pictures in the standard, dark and high-contrast themes | `browser-tests/screens/` |
+
+### December 21 pass
 
 The first full sweep opened 91 screens and found one serious problem: the talk board used a grid role without rows. A second pass went one step inside 31 activities and found one more: "Camera off" was black on dark blue in the high-contrast theme. Both are fixed.
 
@@ -36,6 +38,16 @@ The "Accessibility audit" workflow (`scripts/access-audit.js`) opened every scre
 - Each screen now has its own page title, and table headings say whether they name a row or a column.
 
 One result was a false alarm: axe reported dark theme headings at 1.3 to 1 because the dark theme was a color filter then, and axe can't see a filter. Since December 22 the dark theme has its own colors, so this can't happen again.
+
+### December 23 pass
+
+Every screen and every tab (524 views) was photographed in three looks: a phone, a phone with larger text, and a laptop. A script pressed every button. Then the pictures were looked at one by one. All of this is fixed:
+
+- **Larger text** made tabs one to a row, put list pictures on a line of their own, made "Answer" and "Decline" fill the screen, and left window titles smaller than the headings under them.
+- **Tabs and buttons** had their widths set in some 35 places. Words were split ("Recyclin-g", "appointmen-t") and long answers became towers of five short lines. One style file now lays out all of them.
+- **Seven buttons did nothing and didn't say why**, such as "Say it" with no words picked. They say why now.
+- **"Return to town" failed** on 16 screens when someone came from search or a link, and the avatar editor couldn't be closed when it was opened twice.
+- **A new sticker** showed up behind the window it was earned in.
 
 ### What a screen reader says
 
@@ -87,4 +99,4 @@ VoiceOver on a Mac, with Safari's engine, had its first full run the same day. I
 
 ## Keeping it up
 
-Every push to main runs these tests; the "access" job takes about 5 minutes. After a big change, run the Accessibility audit workflow and read its report and photos. Run the Screenshots workflow after a change to the look, and compare the pictures. If you add a screen that opens from a function, add its name to `EXTRA` in `browser-tests/routes.js`.
+Every push to main runs these tests. After a big change, run the Accessibility audit workflow and read its report and photos. After a change to the look, run the Screenshots workflow with "all" and read `crowded.txt`. If you add a screen that opens from a function, add its name to `EXTRA` in `browser-tests/routes.js`.

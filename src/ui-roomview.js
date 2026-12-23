@@ -56,7 +56,7 @@ function roomPosition(node, entity) {
 }
 /** Render a selectable perspective room with accessible native hotspots. */
 function renderPerspectiveRoom(parent, change, select, moveRoom) {
-  const room = S.current(spatial),
+  const room = spatialKit.current(spatial),
     stage = el("div", undefined, "perspective-room");
   stage.setAttribute("role", "group");
   stage.setAttribute("aria-label", "Interactive illustrated room");
@@ -102,7 +102,7 @@ function renderPerspectiveRoom(parent, change, select, moveRoom) {
 function roomInventoryArt(item, cls = "") {
   const wrap = el("span", undefined, cls || "room-inventory-art");
   wrap.setAttribute("aria-hidden", "true");
-  if (item && I.ids.includes(item.art)) wrap.append(I.art(item.art));
+  if (item && dailyArt.ids.includes(item.art)) wrap.append(dailyArt.art(item.art));
   else if (item) wrap.append(el("span", item.id === "cereal" ? "🥣" : "📦"));
   else wrap.append(el("span", "👐"));
   return wrap;
@@ -114,8 +114,8 @@ function animatePerspective(previous, next) {
   const stage = document.querySelector(".perspective-room"),
     node = stage?.querySelector('[data-entity="player"]');
   if (!node || typeof node.animate !== "function") return;
-  const room = S.current(previous),
-    route = S.route(room, previous, next);
+  const room = spatialKit.current(previous),
+    route = spatialKit.route(room, previous, next);
   if (!route?.length) return;
   const end = roomViewKit.project(room, next),
     bounds = stage.getBoundingClientRect();

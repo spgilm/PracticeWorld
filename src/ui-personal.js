@@ -293,7 +293,7 @@ function renderPersonal() {
     msg.setAttribute("aria-live", "polite");
     const words = el("div", undefined, "actions");
     comm.append(msg, words);
-    for (const [word, symbol] of A.board("all", personalWords)) {
+    for (const [word, symbol] of activityKit.board("all", personalWords)) {
       const b = button(symbol + " " + word, () => {
         if (personalDraft.length < 24) {
           personalDraft = [...personalDraft, word];
@@ -311,7 +311,7 @@ function renderPersonal() {
       input,
       button("Add my word", () => {
         try {
-          personalWords = A.addCustom(personalWords, input.value);
+          personalWords = activityKit.addCustom(personalWords, input.value);
           render();
           focusTitle();
         } catch (e) {

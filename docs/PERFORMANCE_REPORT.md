@@ -8,6 +8,7 @@ Roadmap items 471–485. Measured December 22, 2026, on the files themselves: sc
 | December 21, morning (`aa5c045`) | 166 | 1,150 KB | 364 KB | 37 KB | 5.3 MB |
 | December 22, before wave 9 (`96c86aa~1`) | 114 | 740 KB | 226 KB | 59 KB | 7.6 MB |
 | December 22, after wave 17 | 111 | 727 KB | 222 KB | 60 KB | 8.3 MB |
+| December 23, after the review | 107 | 718 KB | 224 KB | 53 KB | 8.8 MB |
 
 The app has twice as much in it as on December 20, and the first visit downloads less than a tenth as much code.
 
@@ -29,8 +30,8 @@ What one tap draws again (item 479): a word on the talk board makes no new eleme
 
 ## What didn't help, or wasn't done
 
-- **474, splitting the stories by topic: not done.** All 311 stories are one group of about 230 KB compressed. Search, links and "My stories" need any story by its id, so a split would load several parts anyway. Look again if the group passes 300 KB.
-- The styles grew from 31 to 60 KB compressed. New screens add styles that load at the start. Splitting them would risk a flash of plain text, so they stay together for now.
+- **474, splitting the stories by topic: not done.** The stories are one group. There were 311 of them and it was about 230 KB compressed; on December 23 there are 388, about 280 KB. Search, links and "My stories" need any story by its id, so a split would load several parts anyway. Look again if the group passes 300 KB.
+- The styles grew from 31 to 60 KB compressed, because new screens add styles that load at the start. On December 23 comments and indents were left out of the published file, which brought it to 53 KB. Splitting the styles would risk a flash of plain text, so they stay together for now.
 - **480, pictures:** almost all art is drawn by code. Photos load only after someone turns on real photos.
 
 ## What keeps it this way

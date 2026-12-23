@@ -55,11 +55,12 @@ test("a group loads what it needs first, each group once, and the needs never go
 });
 
 test("after a load that stopped halfway, trying again runs only what is missing",async()=>{
-  const ran=[], real=globalThis.document;
+  // As in a real browser: when an early download failed, the next request for that file gets the same failure back, once.
+  const ran=[], early=new Set(), real=globalThis.document;
   let down=/bundles\/together|ui-together/;
   globalThis.document={createElement:tag=>({tag,remove(){}}),head:{append:n=>{
-    if(n.tag!=="script") return;
-    queueMicrotask(()=>{ if(down.test(n.src)) n.onerror(); else { ran.push(n.src); n.onload(); } });
+    if(n.tag!=="script"){ if(down.test(n.href)) early.add(n.href); return; }
+    queueMicrotask(()=>{ if(early.delete(n.src)||down.test(n.src)) n.onerror(); else { ran.push(n.src); n.onload(); } });
   }}};
   globalThis.practiceBuild={commit:null,bundles:["together","picks"]};
   try{

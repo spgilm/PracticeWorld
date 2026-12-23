@@ -9,10 +9,10 @@
  * Legacy graphs have unique choice labels within each node; labels remain English in state.
  */
 function rewindDSP(graph, current) {
-  let previous = E.begin(graph);
+  let previous = practiceEngine.begin(graph);
   for (const entry of current.history.slice(0, -1)) {
-    const choice = E.look(graph, previous).choices.find(c => c.label === entry.label);
-    previous = E.select(graph, previous, choice.index, entry.way || 0);
+    const choice = practiceEngine.look(graph, previous).choices.find(c => c.label === entry.label);
+    previous = practiceEngine.select(graph, previous, choice.index, entry.way || 0);
   }
   return previous;
 }
@@ -20,7 +20,7 @@ function rewindDSP(graph, current) {
 /** Open a legacy scenario without resetting the staff language preference. */
 function openDSP(graph) {
   scenario = graph;
-  state = E.begin(graph);
+  state = practiceEngine.begin(graph);
   paused = false;
   mode = "dsp";
   render();
@@ -96,7 +96,7 @@ function renderDSP() {
   label.append(language);
   p.append(label);
 
-  const view = E.look(scenario, state),
+  const view = practiceEngine.look(scenario, state),
     last = state.history.at(-1);
   if (last) p.append(el("p", staffT(last.feedback), "reply"));
   p.append(el("p", staffT(view.text)));
@@ -107,12 +107,12 @@ function renderDSP() {
 
   if (last) {
     const previous = rewindDSP(scenario, state),
-      taken = E.look(scenario, previous).choices.find(c => c.label === last.label);
+      taken = practiceEngine.look(scenario, previous).choices.find(c => c.label === last.label);
     if (taken?.or?.length) {
-      const way = ((last.way || 0) + 1) % E.responses(taken).length;
+      const way = ((last.way || 0) + 1) % practiceEngine.responses(taken).length;
       p.append(
         button(way ? staffT("See another response") : staffT("See the first response"), () => {
-          state = E.select(scenario, previous, taken.index, way);
+          state = practiceEngine.select(scenario, previous, taken.index, way);
           refresh();
         })
       );
@@ -132,7 +132,7 @@ function renderDSP() {
       el("h3", staffT("Optional reflection")),
       list,
       button(staffT("Replay"), () => {
-        state = E.begin(scenario);
+        state = practiceEngine.begin(scenario);
         refresh();
       }),
       scenarioFollowupButton(scenario.id, staffT(view.text), true),
@@ -143,7 +143,7 @@ function renderDSP() {
     for (const choice of view.choices)
       choices.append(
         button(staffT(choice.label), () => {
-          state = E.select(scenario, state, choice.index);
+          state = practiceEngine.select(scenario, state, choice.index);
           refresh();
         })
       );
@@ -179,7 +179,7 @@ function renderCommunicationLab() {
     board.append(
       button(word, () => {
         try {
-          tokens = E.compose(tokens, word);
+          tokens = practiceEngine.compose(tokens, word);
           msg.textContent = tokens.join(" ");
           sync();
         } catch {
@@ -218,7 +218,7 @@ function renderCommunicationLab() {
     "Communicate",
     () => {
       try {
-        const next = E.reply(full());
+        const next = practiceEngine.reply(full());
         response = next.text;
         tokens = [];
         typed = "";

@@ -7,15 +7,15 @@
 // Definitions only: app.js owns session state and startup.
 
 function renderLife() {
-  const e = C.current(life),
+  const e = contextPlay.current(life),
     p = panel(life.role === "staff" ? "Staff simulator" : "Life practice");
-  p.append(el("p", "You: " + L.playerRole(e) + " · " + e.name + ": " + e.relation, "player-role"), el("p", e.setting, "muted"));
+  p.append(el("p", "You: " + lifeSim.playerRole(e) + " · " + e.name + ": " + e.relation, "player-role"), el("p", e.setting, "muted"));
   if (life.contextId) p.append(guidance("Your room position and activity are retained during this conversation."));
   if (exploration)
     p.append(
       button("Return to exploration", () => {
         stopSpeech();
-        if (life.turn > 0) exploration = X.remember(exploration, life);
+        if (life.turn > 0) exploration = exploreKit.remember(exploration, life);
         life = null;
         tokens = [];
         typed = "";
@@ -31,7 +31,7 @@ function renderLife() {
   dialog.dataset.speechTone = characterKit.tone(life);
   dialog.append(el("h3", e.name + " · " + e.relation), el("p", life.reply, "reply"));
   const hear = button("Hear character", replay, "character-audio");
-  V.decorate(hear, V.icon("listen"));
+  visualKit.decorate(hear, visualKit.icon("listen"));
   hear.dataset.explicitAudio = "true";
   dialog.append(hear);
   const recordedLine = life.reply;
@@ -53,7 +53,7 @@ function renderLife() {
       button(
         "Resume when ready",
         () => {
-          life = L.resume(life);
+          life = lifeSim.resume(life);
           render();
           focusTitle();
         },
@@ -69,7 +69,7 @@ function renderLife() {
   function send(value, method, preserveDraft = false) {
     try {
       stopSpeech();
-      life = C.send(life, value, method);
+      life = contextPlay.send(life, value, method);
       if (!preserveDraft) {
         tokens = [];
         typed = "";
@@ -92,7 +92,7 @@ function renderLife() {
       render();
       focusTitle();
     });
-    V.decorate(b, V.icon(id));
+    visualKit.decorate(b, visualKit.icon(id));
     b.setAttribute("aria-pressed", String(lifeMethod === id));
     modes.append(b);
   }
@@ -103,7 +103,7 @@ function renderLife() {
   if (lifeMethod === "choice") {
     p.append(el("h3", "What would you like to say?"));
     const choices = el("div", undefined, "visual-choices");
-    C.options(life).forEach((opt, i) => {
+    contextPlay.options(life).forEach((opt, i) => {
       const row = el("div", undefined, "spoken-choice"),
         hear = button("Hear choice " + (i + 1), () => globalThis.practiceAudio.readAuthored(opt), "choice-audio");
       hear.setAttribute("aria-label", "Hear choice " + (i + 1));
@@ -137,7 +137,7 @@ function renderLife() {
     const categories = el("div", undefined, "actions");
     for (const [id, label] of [
       ["all", "All words"],
-      ...A.groups.map(g => [g.id, g.label]),
+      ...activityKit.groups.map(g => [g.id, g.label]),
       ...(life.contextId ? [["context", "Situation words"]] : []),
       ["conversation-repair", "Conversation repair phrases"],
       ["custom", "My words"]
@@ -170,10 +170,10 @@ function renderLife() {
       practiceUI.syncMessage(tokens, tokens.join(" "), { undo, send: submit, speak: voice });
     }
     for (const [word, symbol] of lifeCategory === "context"
-      ? C.vocabulary(life)
+      ? contextPlay.vocabulary(life)
       : lifeCategory === "conversation-repair"
         ? characterKit.vocabulary()
-        : A.board(lifeCategory, customWords)) {
+        : activityKit.board(lifeCategory, customWords)) {
       const b = button(word, () => {
         if (tokens.length < 24) {
           tokens = [...tokens, word];
@@ -202,7 +202,7 @@ function renderLife() {
       field,
       button("Add word", () => {
         try {
-          customWords = A.addCustom(customWords, field.value);
+          customWords = activityKit.addCustom(customWords, field.value);
           render();
           focusTitle();
         } catch (err) {
@@ -219,7 +219,7 @@ function renderLife() {
       : [
           button("Another situation", () => {
             stopSpeech();
-            life = L.nextEvent(life);
+            life = lifeSim.nextEvent(life);
             tokens = [];
             typed = "";
             render();
@@ -228,7 +228,7 @@ function renderLife() {
         ]),
     button("Take a break", () => {
       stopSpeech();
-      life = L.pause(life);
+      life = lifeSim.pause(life);
       render();
       focusTitle();
     }),

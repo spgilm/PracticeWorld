@@ -1,56 +1,78 @@
-# Current architecture
+# How PracticeWorld is put together
 
-See [Phase 8 runtime modules, privacy boundaries and deployment notes](PHASE_8_HANDOFF.md) for the Staff Academy implementation.
+Plain HTML, CSS and JavaScript. No framework, no build step to read past, and nothing to install to run it. What each file is for is in the [module reference](MODULE_REFERENCE.md). What to watch out for is in the [handoff](PHASE_8_HANDOFF.md).
 
-## Runtime and dependency direction
-Classic deferred scripts in index.html are ordered: domain modules first, UI function definitions before app.js startup. Domain modules expose browser globals and CommonJS exports for Node testing. Feature UI code calls domain transitions, commits state, renders, restores focus, and optionally triggers audio or animation. No framework or backend is required.
+## From a press to a new screen
 
 ```text
-native input -> feature UI -> domain transition -> committed session state
-                                                  |
-                                              render + focus
-                                                  |
-                                        optional speech / animation
+a press  ->  ui-something.js  ->  something.js  ->  new state  ->  draw again  ->  focus, announce
+             (the screen)         (the rules)                                      then maybe sound or movement
 ```
 
-## Ownership
-- app.js owns the shell, screen lifecycle, mode dispatch, shared session variables, AAC, home/reset and navigation. Adventure, leisure, personal venue and shared AAC renderers now live in dedicated deferred scripts. Legacy DSP/Communication Lab rendering and shared state remain in the shell. Extract further only with a verified script-order and state contract.
-- ui-*.js files render feature screens and connect native controls to domain actions; they must not invent state changes outside the authoritative model.
-- Pure domain modules own validation, action transitions and deterministic fictional state. An invalid or blocked transition returns unchanged state or an explicit notice according to the existing contract.
-- Shared art is locally authored SVG; accessible names come from native controls, not decorative drawings. CSS maintains theme, responsive geometry and accessibility overrides.
-- Generated recording shards are immutable inputs; audio routing and research are separate from gameplay.
+1. A **screen file** (`ui-*.js`) makes real buttons and fields with `button()` and `el()`, and listens to them.
+2. It asks a **rules file** what happens. Rules are functions that take a state and return a new one. They don't touch the page, so Node can test them. A move that isn't allowed returns the same state.
+3. The screen draws itself again from the new state. The keyboard stays on the control that was used, and what changed is said to screen readers (`src/keep-place.js`).
+4. Sound and movement come last. Nothing waits for them, so they can be off.
 
-## State and cross-activity contracts
-| Owner | Important state and constraints |
-|---|---|
-| personal-world.js | Wallet starts at 20; purchases accept nonnegative integer amounts; decoration slots, garden, bowling, souvenir and companion state. |
-| market-play.js | Basket, pantry, picnic, recent served creations, review and pause. Checkout calls personalWorld.purchase, then transfers stock only on acceptance. No duplicate debit after basket cleared. |
-| cafe-play.js | Independent free-play ingredient stack, optional drink and eight recent creations; not a paid order or pantry consumer. |
-| town-leisure.js | Earlier café/store/picnic activity, item held/placed, review, dining; shares wallet through shell. |
-| recreation.js | Transport, golf, fishing, melodies, photos, art and preferences. |
-| avatar.js / ui-avatar.js | Allowlisted appearance, preview draft, optional local storage, explicit apply/cancel. Shared player art uses selected profile. |
-| life.js / contextplay.js / learner-dialogue.js | Fixed role and authored response branches. Context-specific replies and repair; no unbounded AI. |
-| explore.js / spatial.js / downtown.js | Town graph, collision-aware room grid, nine-position downtown path. Visual interpolation never changes authoritative coordinates. |
-| daily.js / kitchen.js / skillplay.js / followup.js | Independent activity state and optional task continuation. |
-| audio.js / recorded-voice.js | Local speech, exact authored clip selection, cancellation and opt-in authored system voice. |
+All scripts are classic deferred scripts and share one global scope. `index.html` lists them in order, and `src/app.js` comes last because it starts the app. A rules file ends with a line that also makes it a Node module.
 
-Pause blocks feature transitions where supported. Returning to a venue preserves its applicable session cache. A new home session clears fictional inventory, drafts, wallet and collections; selected avatar and preference behavior follow explicit shell rules. What a person asked to keep is listed on the "What is saved here" screen (`src/saved-things.js`). See [privacy](PRIVACY_ACCESSIBILITY.md).
+## Two kinds of screen
 
-## Rendering rules
-Native controls are authoritative. Focus a replacement control when practical, otherwise the screen title. Rebuilds cancel detached animations and prior narration. Reduced motion must suppress optional animation without blocking an action. Do not place private participant text in HTML markup, logs, recordings or storage. Use textContent for user data. Static authored SVG strings are separate from private input.
+| | On the page | In a window |
+| --- | --- | --- |
+| Examples | Home, town, hobbies, cooking | Stories, games, My day, Staff academy |
+| Who draws it | `render()` in `src/app.js` looks at `mode` and calls the right function, which fills `#screen` | The feature's own `open…()` function, in a `<dialog>` from `dayWorkspace.open(title)` |
+| State | Shared variables at the top of `src/app.js` | Inside the function, gone when the window closes |
+| Reset and pause | `src/session.js` | Closing the window |
 
-## Build and deployment
-scripts/build.js joins the files in styles/ into style.css, joins the scripts, and copies both with index.html into dist, recording a SHA-256 manifest. Research, docs and tests are not served. CI checks source syntax, Node tests, deterministic builds, Chromium and a historical WebKit subset. Public asset observation compares manifest bytes; it can lag automatic Render deployments. See [TESTING](TESTING.md).
+Any screen can open by itself, from search or a link such as `#go=open:sort` (`src/deep-link.js`). So a screen can't count on another one having been there first.
 
-## Further reading
-[Complete module reference](MODULE_REFERENCE.md), [maintenance](MAINTENANCE.md), [historical architecture and prior evidence](archive/pre-maintenance/ARCHITECTURE.md).
+## What loads when
 
-## Refactor boundary (maintenance pass 2)
+The first visit gets what Home needs. Everything else waits in a **group** until someone opens it.
 
-`ui-aac.js` is a definitions-only classic script loaded before `app.js`; `ui-leisure.js` loads when an older town activity is picked. They intentionally reference shell-owned bindings at call time; no feature initializes or renders before shell startup. `ui-utils.js` also provides `authoredLineButton` (fixed authored speech only) and `restoreFeatureActionFocus` (native focus recovery by authored data attribute). The new focus helper is used by snack and market play, with title fallback preserved. No domain transition was moved into a rendering helper.
+- `src/loader.js` lists the groups and their files. `loadGroup("kits")` loads one, with the groups it needs first.
+- `src/doors.js` puts a small stand-in where each big feature's function will be. Calling it loads the group and then runs the real function, which takes the stand-in's place.
+- `scripts/build.js` joins each group into one file and leaves out comments, so comments cost visitors nothing.
+- Voices, translations and photos come from jsDelivr for the exact commit, with this site as the fallback.
+- `sw.js` keeps the first files for use without internet, and the rest when the browser is idle.
 
-CSS stays a single runtime stylesheet: 32 numbered sections and a contents map preserve the exact non-comment selector/declaration sequence, avoiding extra requests or altered cascade precedence. The manifest grows from 63 to 67 assets because the four new renderer scripts are now independently served and hashed.
+Sizes and limits: [module map](MODULE_MAP.md) and [performance report](PERFORMANCE_REPORT.md).
 
-## Maintenance pass 3: explicit lifecycle boundary
+## Stories
 
-`src/session.js` groups resetPracticeSession and pausePracticeSession without introducing a second state store. The shell still owns all live bindings. Reset preserves its original operation order: cancel speech, initialize free play, clear avatar draft/learner/town flags, retain avatar/access settings, close shared AAC, reset personal world, clear skill and other activity state, remove game styling, clear private drafts and legacy state. The shell then mounts the dashboard. Pause dispatch commits the active mode's transition before one redraw and focus; home only announces guidance. Legacy life/activity/grocery and fallback routes preserve explicit speech cancellation. `src/ui-legacy.js` contains DSP and Communication Lab renderers; neither initializes at script load. All 69 runtime assets are hashed. CSS remains one ordered stylesheet, with a component map in STYLE_GUIDE.md; changing cascade or physical splitting requires separate equivalence tests.
+A story is a graph of steps. `src/engine.js` walks it. A choice can lead somewhere (`next`), remember a fact (`sets`), depend on one (`needs`, `unless`, `when`), or have more than one way to go (`or`). `wayFor` picks between those by what happened before, never by chance. Stories live in `src/stories-*.js`, and other ways to go are added from `src/story-paths-*.js`. `src/ui-story-player.js` plays all of them. How to write one: [the writing guide](AUTHORING.md).
+
+## Pictures
+
+People, places and things are drawn in code as SVG, so they fit any size and theme. `sceneWithPeople(place, class, people)` makes a scene. `characterIllustration()` draws a person from the options in `src/avatar.js`. A picture is decoration unless it has a name; the words around it carry the meaning.
+
+## What features tell each other
+
+`practiceEvents` in `src/events.js` is a small noticeboard: "a story ended", "a place was visited". Stickers, goals, the photo album and town growth listen. The feature that announces doesn't know who does.
+
+## What is kept
+
+| Where | What |
+| --- | --- |
+| `localStorage`, keys that start with `practiceworld.` | What a person made or chose. `src/saved-things.js` lists every key and shows them on the "What is saved here" screen |
+| `localStorage`, keys that start with `pw-` | Bookkeeping for the account, sync and visit counts. Never in a backup, never copied between players |
+| IndexedDB | Photos, videos and interview recordings |
+| Supabase | Only for people who sign in and turn sync on. The keys in `src/sync.js`, and nothing else |
+
+Pretend money, bags and drafts live in memory and go when the visit ends. The full list, with where each thing can go: [data map](DATA_MAP.md). Why: [privacy and accessibility](PRIVACY_ACCESSIBILITY.md).
+
+## The parts of the town that share a wallet
+
+The walkable town keeps one pretend wallet in `src/personal-world.js`. `market-play.js` asks it before moving anything from the basket to the cupboard, so a purchase that doesn't go through changes nothing. Packing moves one thing from the cupboard to the picnic bag, and serving uses it up. The café is free play and touches neither.
+
+## How to follow an action through the code
+
+1. Find the words on the button in `src/ui-*.js`.
+2. See what it calls. If it's `act("something")`, the rules are in the file without `ui-` in its name.
+3. Read the matching case there: what it checks, and what it returns.
+4. The tests have the same name: `tests/something.test.js` for the rules, `browser-tests/` for the screen.
+
+## Older notes
+
+[The first architecture page](archive/pre-maintenance/ARCHITECTURE.md) and [the long module list](archive/MODULE_REFERENCE-2026-12.md) are in the archive.

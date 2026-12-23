@@ -274,7 +274,7 @@ function refreshSharedAAC(startPage, near = null) {
     const row = el("div", undefined, "talk-add");
     row.append(
       add("Add for now", text => {
-        personalWords = A.addCustom(personalWords, text);
+        personalWords = activityKit.addCustom(personalWords, text);
         announce(text + " was added. It clears when practice starts over.");
       }),
       add("Save on this device", text => {

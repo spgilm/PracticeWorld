@@ -25,7 +25,7 @@ function sizes() {
     html = fs.readFileSync(path.join(root, "index.html"), "utf8"),
     start = [...html.matchAll(/<script defer src="([^"]+)"><\/script>/g)].map(m => m[1]),
     styles = [...html.matchAll(/<link rel="stylesheet" href="([^"]+)">/g)].map(m => m[1]);
-  const css = styles.map(f => fs.readFileSync(path.join(root, f), "utf8")).join("\n");
+  const css = require("./styles.js").slim(styles.map(f => fs.readFileSync(path.join(root, f), "utf8")).join("\n"));
   return {
     start: measure(start),
     styles: { files: styles.length, bytes: Buffer.byteLength(css), sent: zlib.gzipSync(css).length },

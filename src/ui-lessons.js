@@ -48,7 +48,11 @@ function openLessons(audience, practice = false) {
           list.append(open);
         }
         for (const lesson of entriesFor(key)) {
-          const entry = button(lesson.title, () => (stories ? play(lesson, [E.begin(lesson)]) : show(lesson, 0)), "lesson-entry");
+          const entry = button(
+            lesson.title,
+            () => (stories ? play(lesson, [practiceEngine.begin(lesson)]) : show(lesson, 0)),
+            "lesson-entry"
+          );
           entry.dataset.topic = "true";
           entry.prepend(toolIcon(lesson.emergency ? "heart" : lesson.art));
           list.append(entry);
@@ -105,7 +109,7 @@ function openLessons(audience, practice = false) {
       title.tabIndex = -1;
       list.replaceChildren(title, el("p", track.goal));
       for (const item of all.slice(offset, offset + 3)) {
-        const entry = button(item.title, () => play(item, [E.begin(item)]), "lesson-entry");
+        const entry = button(item.title, () => play(item, [practiceEngine.begin(item)]), "lesson-entry");
         entry.dataset.story = item.id;
         const [where, who] = practiceTools.scenes[item.id.slice("practice-".length)];
         entry.prepend(sceneWithPeople(where, "practice-thumbnail", [who]));
@@ -140,7 +144,7 @@ function openLessons(audience, practice = false) {
   /** The choice that led from this step to the next one. Its label can be the player’s own line, so go by what happened. */
   const pickedAt = (story, path, i) =>
     story.nodes[path[i].node].choices.find(c =>
-      E.responses(c).some(r => r.next === path[i + 1].node && r.feedback === path[i + 1].history.at(-1).feedback)
+      practiceEngine.responses(c).some(r => r.next === path[i + 1].node && r.feedback === path[i + 1].history.at(-1).feedback)
     );
 
   function reviewPath(story, path) {
@@ -174,8 +178,8 @@ function openLessons(audience, practice = false) {
       const from = before.at(-1),
         key = story.id + "|" + from.node + "|" + index,
         taken = went.get(key) || [],
-        way = E.wayFor(story, from, index, [], taken),
-        next = E.select(story, from, index, way);
+        way = practiceEngine.wayFor(story, from, index, [], taken),
+        next = practiceEngine.select(story, from, index, way);
       went.set(key, [...taken, way]);
       // Only the new history entry belongs to this decision.
       if (label) next.history.at(-1).label = label;
@@ -214,7 +218,7 @@ function openLessons(audience, practice = false) {
               )
             ]
           : []),
-        button("Start over", () => play(story, [E.begin(story)])),
+        button("Start over", () => play(story, [practiceEngine.begin(story)])),
         scenarioFollowupButton(story.id, node.text)
       );
     } else {

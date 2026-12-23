@@ -8,12 +8,12 @@
 
 function renderKitchen() {
   prepareHands("kitchen", kitchen);
-  const r = J.recipe(kitchen.id),
+  const r = kitchenKit.recipe(kitchen.id),
     p = panel(r.name + (kitchen.paused ? " · Paused" : ""));
   function act(type, id) {
     if (!["pause", "resume"].includes(type)) clearSkillHelper();
-    if (type === "reset") hands = H.initial("kitchen", kitchen.id);
-    kitchen = J.transition(kitchen, { type, id });
+    if (type === "reset") hands = skillPlay.initial("kitchen", kitchen.id);
+    kitchen = kitchenKit.transition(kitchen, { type, id });
     render();
     focusTitle();
     announce(kitchen.notice);
@@ -22,7 +22,7 @@ function renderKitchen() {
   if (skillReturn) p.append(button("Return to town", returnSkill));
   const hear = button("Hear cooking instructions", () => globalThis.practiceAudio.readAuthored(kitchen.notice), "character-audio");
   hear.dataset.explicitAudio = "true";
-  V.decorate(hear, "🔊");
+  visualKit.decorate(hear, "🔊");
   p.append(instruction, hear);
   if (kitchen.paused) {
     p.append(
@@ -45,7 +45,7 @@ function renderKitchen() {
   const sink = tile("Wash hands", "🚰", () => act("wash"));
   sink.classList.add("scene-sink");
   sink.dataset.sceneSlot = "sink";
-  sink.firstChild.replaceWith(I.art("sink"));
+  sink.firstChild.replaceWith(dailyArt.art("sink"));
   sink.setAttribute("aria-pressed", String(kitchen.washed));
   scene.append(sink);
   for (const [id, label, symbol] of r.ingredients) {
@@ -54,7 +54,7 @@ function renderKitchen() {
         hands.enabled ? skillAct(chosen ? "remove" : "pick", id) : act(chosen ? "remove" : "add", id)
       );
     b.setAttribute("aria-pressed", String(chosen));
-    b.firstChild.replaceWith(I.art(id));
+    b.firstChild.replaceWith(dailyArt.art(id));
     b.classList.add("scene-ingredient");
     b.dataset.sceneSlot = id;
     if (hands.enabled) {
@@ -68,8 +68,8 @@ function renderKitchen() {
   plate.dataset.sceneSlot = "destination";
   plate.append(el("h3", "Your plate"));
   const food = el("div", undefined, "plate-food");
-  food.append(I.art("plate"));
-  for (const id of kitchen.items) food.append(I.art(id));
+  food.append(dailyArt.art("plate"));
+  for (const id of kitchen.items) food.append(dailyArt.art(id));
   plate.append(food);
   plate.append(
     el(
@@ -83,7 +83,7 @@ function renderKitchen() {
     )
   );
   scene.append(plate);
-  R.mount(scene, "kitchen", kitchen.id);
+  skillRoom.mount(scene, "kitchen", kitchen.id);
   p.append(scene);
   renderHands(p, "kitchen", kitchen);
   renderSkillHelper(p, "kitchen", kitchen);
@@ -109,13 +109,13 @@ function renderKitchen() {
 }
 function skillCard(title, art, fn) {
   const b = button(title, fn, "primary visual-mode skill-card");
-  b.prepend(I.art(art));
+  b.prepend(dailyArt.art(art));
   return b;
 }
 /** Opens a daily living activity. From town it goes on where it was left. */
 function openDaily(id, fromTown) {
   skillReturn = fromTown;
-  daily = fromTown && skillCache[id] ? skillCache[id] : Y.start(id);
+  daily = fromTown && skillCache[id] ? skillCache[id] : dailyKit.start(id);
   mode = "daily";
   render();
   focusTitle();
@@ -141,20 +141,20 @@ function returnSkill() {
 /** Draws the activity: the scene, the next step and the ways to do it. */
 function renderDaily() {
   prepareHands("daily", daily);
-  const d = Y.get(daily.id),
+  const d = dailyKit.get(daily.id),
     p = panel(d.title + (daily.paused ? " · Paused" : ""));
   /** Sends one action to the rules, then draws the result. */
   function act(type, id) {
     if (!["pause", "resume"].includes(type)) clearSkillHelper();
-    if (type === "reset") hands = H.initial("daily", daily.id);
-    daily = Y.transition(daily, { type, id });
+    if (type === "reset") hands = skillPlay.initial("daily", daily.id);
+    daily = dailyKit.transition(daily, { type, id });
     render();
     focusTitle();
     announce(daily.notice);
   }
   const hear = button("Hear activity instructions", () => practiceAudio.readAuthored(daily.notice), "character-audio");
   hear.dataset.explicitAudio = "true";
-  V.decorate(hear, "🔊");
+  visualKit.decorate(hear, "🔊");
   p.append(el("p", daily.notice, "reply"), hear);
   if (skillReturn) p.append(button("Return to town", returnSkill));
   if (daily.paused) {
@@ -191,11 +191,11 @@ function renderDaily() {
   }
   const destination = el("div", undefined, "daily-destination");
   destination.dataset.sceneSlot = "destination";
-  destination.append(I.art(d.art), el("h3", d.destination));
+  destination.append(dailyArt.art(d.art), el("h3", d.destination));
   const selected = el("div", undefined, "daily-selected");
   for (const id of daily.chosen) {
     const item = d.items.find(i => i[0] === id);
-    selected.append(I.art(item[2]));
+    selected.append(dailyArt.art(item[2]));
   }
   destination.append(
     selected,
@@ -209,17 +209,17 @@ function renderDaily() {
         : "Empty"
     )
   );
-  if (d.id === "shopping") destination.append(el("p", "Practice money: $" + (10 - Y.cost(daily)) + " remaining"));
+  if (d.id === "shopping") destination.append(el("p", "Practice money: $" + (10 - dailyKit.cost(daily)) + " remaining"));
   scene.append(destination);
-  R.mount(scene, "daily", daily.id);
+  skillRoom.mount(scene, "daily", daily.id);
   p.append(scene);
   renderHands(p, "daily", daily);
   renderFollowup(p, daily);
   renderSkillHelper(p, "daily", daily);
   const actions = el("div", undefined, "actions");
-  const next = button(Y.actionLabel(daily), () => act("continue"), "primary");
+  const next = button(dailyKit.actionLabel(daily), () => act("continue"), "primary");
   next.disabled = daily.stage === "done" || !!hands.held;
-  V.decorate(next, "▶");
+  visualKit.decorate(next, "▶");
   actions.append(
     next,
     button("Change plan", () => act("back")),
@@ -249,15 +249,15 @@ function clearSkillHelper() {
 function prepareHands(kind, s) {
   if (!hands || hands.kind !== kind || hands.id !== s.id) {
     const cached = skillReturn && skillCache["hands-" + kind + "-" + s.id];
-    hands = cached || { ...H.initial(kind, s.id), enabled: skillReturn && document.body.classList.contains("game-view") };
+    hands = cached || { ...skillPlay.initial(kind, s.id), enabled: skillReturn && document.body.classList.contains("game-view") };
   }
 }
 // Commit the domain action before rendering, narration, sound or disposable animation.
 function skillAct(type, id) {
   const s = mode === "kitchen" ? kitchen : daily,
     was = hands.held,
-    result = H.operate(hands, s, { type, id }),
-    plan = R.transfer(hands.kind, s.id, type, was, result.hands.held, result.accepted);
+    result = skillPlay.operate(hands, s, { type, id }),
+    plan = skillRoom.transfer(hands.kind, s.id, type, was, result.hands.held, result.accepted);
   const locate = slot =>
     slot === "inventory"
       ? screen.querySelector(".hands-inventory")
@@ -273,12 +273,18 @@ function skillAct(type, id) {
   if (document.getElementById("audio-auto").checked) practiceAudio.readAuthored(result.notice);
   if (result.accepted && ["pick", "place", "remove", "return"].includes(type)) {
     globalThis.skillSound?.play(type);
-    R.animate(plan, origin, plan && locate(plan.to), I.art, reduceMotion || matchMedia("(prefers-reduced-motion: reduce)").matches);
+    skillRoom.animate(
+      plan,
+      origin,
+      plan && locate(plan.to),
+      dailyArt.art,
+      reduceMotion || matchMedia("(prefers-reduced-motion: reduce)").matches
+    );
   }
 }
 /** The hands-on way to do a step: pick something up, then use it. */
 function renderHands(p, kind, s) {
-  const d = H.definition(kind, s.id),
+  const d = skillPlay.definition(kind, s.id),
     box = el("section", undefined, "hands-panel");
   box.setAttribute("aria-label", "Hands-on scene controls");
   const toggle = button(hands.enabled ? "Use quick selection" : "Use hands-on mode", () => skillAct("toggle"));
@@ -295,28 +301,28 @@ function renderHands(p, kind, s) {
       },
       "primary"
     );
-    V.decorate(play, "🔊");
+    visualKit.decorate(play, "🔊");
     box.append(play);
   }
   if (hands.enabled) {
     const item = d.items.find(i => i.id === hands.held),
       inv = el("div", undefined, "hands-inventory");
-    if (item) inv.append(I.art(item.art));
+    if (item) inv.append(dailyArt.art(item.art));
     inv.append(el("p", item ? "Carrying: " + item.label : "Hands empty"));
     box.append(inv);
-    const guide = button("Hear next step", () => practiceAudio.readAuthored(R.instruction(kind, s, hands)));
+    const guide = button("Hear next step", () => practiceAudio.readAuthored(skillRoom.instruction(kind, s, hands)));
     guide.dataset.explicitAudio = "true";
-    V.decorate(guide, "🔊");
+    visualKit.decorate(guide, "🔊");
     box.append(guide);
     // Explicit inventory narration describes only authored objects, never private draft text.
-    const review = button("Hear scene contents", () => practiceAudio.readAuthored(H.review(hands, s)));
+    const review = button("Hear scene contents", () => practiceAudio.readAuthored(skillPlay.review(hands, s)));
     review.dataset.explicitAudio = "true";
-    V.decorate(review, "🔊");
+    visualKit.decorate(review, "🔊");
     box.append(review);
     const row = el("div", undefined, "actions");
     const place = button("Place in " + d.destination, () => skillAct("place"), "primary scene-destination-action");
     place.disabled = !item;
-    V.decorate(place, "📥");
+    visualKit.decorate(place, "📥");
     const target = p.querySelector(".kitchen-plate,.daily-destination");
     if (target) {
       target.classList.toggle("ready-to-receive", !!item);
@@ -331,7 +337,7 @@ function renderHands(p, kind, s) {
 }
 /** A person to talk to about the activity. Answers can be picked, written or made with pictures. */
 function renderSkillHelper(p, kind, s) {
-  const d = H.definition(kind, s.id),
+  const d = skillPlay.definition(kind, s.id),
     section = el("section", undefined, "skill-helper");
   section.setAttribute("aria-label", "Activity conversation");
   if (!helper) {
@@ -339,7 +345,7 @@ function renderSkillHelper(p, kind, s) {
       "Talk with " + d.person,
       () => {
         clearSkillHelper();
-        helper = H.conversation(kind, s.id);
+        helper = skillPlay.conversation(kind, s.id);
         render();
         focusTitle();
         if (document.getElementById("audio-auto").checked)
@@ -347,7 +353,7 @@ function renderSkillHelper(p, kind, s) {
       },
       "primary"
     );
-    V.decorate(b, "💬");
+    visualKit.decorate(b, "💬");
     b.classList.add("avatar-partner-launch");
     b.prepend(characterIllustration(d.person, "listening"));
     section.append(b);
@@ -362,7 +368,7 @@ function renderSkillHelper(p, kind, s) {
   talk.append(el("h3", d.person), el("p", helper.reply, "skill-helper-reply"));
   const hear = button("Hear activity partner", replay);
   hear.dataset.explicitAudio = "true";
-  V.decorate(hear, "🔊");
+  visualKit.decorate(hear, "🔊");
   talk.append(hear);
   if (dialogueBank.lookup(helper.reply, { authored: true, character: helper.person })) {
     const b = button(
@@ -385,7 +391,7 @@ function renderSkillHelper(p, kind, s) {
   /** Sends what the person said and shows the answer. */
   function send(value, method, preserveDraft = false) {
     try {
-      helper = H.reply(helper, s, value, method);
+      helper = skillPlay.reply(helper, s, value, method);
       if (!preserveDraft) {
         helperTokens = [];
         helperText = "";
@@ -402,7 +408,7 @@ function renderSkillHelper(p, kind, s) {
   if (helper.paused) {
     section.append(
       button("Resume activity conversation", () => {
-        helper = H.resume(helper);
+        helper = skillPlay.resume(helper);
         render();
         focusTitle();
       })
@@ -421,12 +427,12 @@ function renderSkillHelper(p, kind, s) {
       render();
       focusTitle();
     });
-    V.decorate(b, V.icon(id));
+    visualKit.decorate(b, visualKit.icon(id));
     b.setAttribute("aria-pressed", String(helperMethod === id));
     modes.append(b);
   }
   if (helperMethod === "choice") {
-    H.choices.forEach((choice, i) => {
+    skillPlay.choices.forEach((choice, i) => {
       const row = el("div", undefined, "spoken-choice"),
         hear = button("Hear activity choice " + (i + 1), () => practiceAudio.readAuthored(choice), "choice-audio");
       hear.setAttribute("aria-label", "Hear activity choice " + (i + 1));
@@ -498,10 +504,10 @@ function renderSkillHelper(p, kind, s) {
       practiceUI.syncMessage(helperTokens, helperTokens.join(" "), { undo, send: submit, speak });
     }
     for (const [word, symbol] of helperGroup === "context"
-      ? H.vocabulary(kind, s.id, s)
+      ? skillPlay.vocabulary(kind, s.id, s)
       : helperGroup === "repair"
         ? characterKit.vocabulary()
-        : A.board(helperGroup, helperWords)) {
+        : activityKit.board(helperGroup, helperWords)) {
       const b = button(word, () => {
         if (helperTokens.length < 24) {
           helperTokens = [...helperTokens, word];
@@ -509,7 +515,7 @@ function renderSkillHelper(p, kind, s) {
         }
       });
       const item = d.items.find(i => i.label === word),
-        icon = item && I.ids.includes(item.art) ? I.art(item.art) : el("span", symbol, "board-symbol");
+        icon = item && dailyArt.ids.includes(item.art) ? dailyArt.art(item.art) : el("span", symbol, "board-symbol");
       icon.setAttribute("aria-hidden", "true");
       b.prepend(icon);
       b.dataset.scan = "true";
@@ -531,7 +537,7 @@ function renderSkillHelper(p, kind, s) {
       input,
       button("Add activity word", () => {
         try {
-          helperWords = A.addCustom(helperWords, input.value);
+          helperWords = activityKit.addCustom(helperWords, input.value);
           render();
           focusTitle();
         } catch (e) {

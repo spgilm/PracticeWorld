@@ -53,7 +53,7 @@ function followupAct(action) {
   else focusTitle();
   announce(daily.followup.notice);
   if (result.cue) globalThis.skillSound?.play(result.cue);
-  if (origin) R.animate(plan, origin, followupSlot(plan.to), I.art, reduced);
+  if (origin) skillRoom.animate(plan, origin, followupSlot(plan.to), dailyArt.art, reduced);
 }
 
 /**
@@ -77,11 +77,11 @@ function followupStations(room, state) {
     for (const item of visible) {
       if (index === 2) {
         const card = el("div", undefined, "followup-stored");
-        card.append(I.art(item.art), el("span", item.label));
+        card.append(dailyArt.art(item.art), el("span", item.label));
         station.append(card);
       } else {
         const pick = button("Pick up " + item.label + " from " + name, () => followupAct({ type: "pick", id: item.id }));
-        pick.prepend(I.art(item.art));
+        pick.prepend(dailyArt.art(item.art));
         pick.disabled = !!held;
         station.append(pick);
       }
@@ -124,7 +124,7 @@ function renderFollowup(parent, session) {
   const held = followupKit.items(state).find(item => item.id === state.held);
   const inventory = el("div", undefined, "followup-inventory");
   inventory.dataset.followupSlot = "inventory";
-  if (held) inventory.append(I.art(held.art));
+  if (held) inventory.append(dailyArt.art(held.art));
   inventory.append(el("p", held ? "Carrying: " + held.label : "Hands empty"));
   const putBack = button("Return room object", () => followupAct({ type: "return" }));
   putBack.disabled = !held;

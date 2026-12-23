@@ -12,13 +12,17 @@ Open [PracticeWorld](https://practiceworld.onrender.com/), then choose **Staff â
 
 **Staff glossary** explains terms. Search by acronym or a translated word. Try PRN, AAC or MAP. Open a related course and choose **Back to glossary** to return. The voice notice identifies local speech availability. If no voice is available, you can still read every prompt.
 
+**What is there.** 47 courses, sorted by subject. The **Tools** tab next to them has everything below, plus a nine-part look at the national ethics code. **For supporters**, on the Staff page, is for family and friends: ten-minute activities, tips and ready-made plans for My day.
+
 ## Follow a learning path
 
 Choose **Learning paths**. **First week** has seven courses and two tools. **First 90 days** and **Lead staff** come after it. Finished courses are marked. A path can be sent as a link; the link holds only the path and the state.
 
 ## Practice a hard conversation
 
-Choose **Staff talks**. There are eight, such as a worried parent or a doctor who speaks only to staff. Afterwards you see how it felt for the person at the center of it, and you can try it another way.
+Choose **Staff talks**. There are fifteen, such as a worried parent, a no during care, or a doctor who speaks only to staff. Afterwards you see how it felt for the person at the center of it, and you can try it another way.
+
+**Facts, notes and roles** has seven short tasks: tell a fact from an opinion, fix a note, hand over a shift, and know whose job something is.
 
 **Watch, then write** shows a short scene in words and pictures. Write what you saw and heard, and the note coach points out opinions. **Build a teaching plan** helps you plan how to teach a skill with help that fades. The people in both are made up.
 
@@ -27,6 +31,10 @@ Choose **Staff talks**. There are eight, such as a worried parent or a doctor wh
 Choose **Practice shift**. Pick evening at home, overnight, day program, community outing or job site. At the end, write a fictional note using only the listed facts. **Check my note** gives suggestions. **Finish my shift** reviews the latest draft. Individual answers and the draft are not stored. The practice record keeps scores and dates on this browser.
 
 For standalone writing practice choose **Note coach**. Avoid real names, clinical records or other private details.
+
+## See where the facts come from
+
+Choose **Sources and reviews**. It shows the official source of each course, the state questions nobody could confirm yet, and how complete each translation is. A fluent speaker can print a sheet there to check one.
 
 ## Assign practice
 

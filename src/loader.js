@@ -308,7 +308,12 @@ const practiceLoader = (() => {
     const c = commit();
     return options.cdn !== false && c ? "https://cdn.jsdelivr.net/gh/" + REPO + "@" + c + "/" + clean : clean;
   }
+  /**
+   * Runs one script file. A file that was asked for early (warm) and failed then would fail again right away, because the
+   * browser hands back that first answer. So such a file gets a second try, which really goes to the network.
+   */
   function inject(src) {
+    const early = warmed.delete(src);
     return new Promise((resolve, reject) => {
       const s = document.createElement("script");
       s.src = src;
@@ -316,7 +321,8 @@ const practiceLoader = (() => {
       s.onload = () => resolve();
       s.onerror = () => {
         s.remove();
-        reject(new Error("Could not load " + src));
+        if (early) inject(src).then(resolve, reject);
+        else reject(new Error("Could not load " + src));
       };
       document.head.append(s);
     });

@@ -15,4 +15,12 @@ Read [the engineering handoff](docs/PHASE_8_HANDOFF.md) and [the roadmap](docs/R
 
 ## Next work
 
-Items 1–500 are built. [The list for 201–500](docs/ROADMAP-201-500.md) says which six need a person with a phone or a screen reader, and "Partly built or waiting" in [the roadmap](docs/ROADMAP.md) has the older ones. What to do next is in [After item 500](docs/roadmap/after-500.md). Read "Start here" at the top of the handoff first. Run Prettier on changed scripts before a commit (the `tidy` job checks). A commit marked `[skip ci]` can deploy without checks, so don't push one on top of unchecked work. After a change to the look, run the Screenshots workflow with "Save the new pictures", and the Tour video workflow if the tour is out of date. After changing the text of one of the 68 recorded stories (the groups in `scripts/story-voices.js`), run Story voices. Other stories use the device's voice, so they need nothing. Add new screens to `browser-tests/routes.js`. Maintain accessibility throughout. Do not silently connect staff practice exports or private drafts to cloud sync.
+Read "Start here" in the handoff first. It has how to add things, what goes wrong easily, and what is next. [After item 500](docs/roadmap/after-500.md) has the order, and [the review of December 23](docs/REVIEW-2026-12-23.md) says what is strong and weak.
+
+- Run Prettier on changed scripts before a commit (the `tidy` job checks).
+- A commit marked `[skip ci]` can deploy without checks, so don't push one on top of unchecked work.
+- After adding a file, run `node scripts/module-map.js` and `node scripts/module-reference.js`. Start each file with a comment that says what it is for, and give a function longer than a few lines a line in plain words.
+- After a change to the look, run the Screenshots workflow with "Save the new pictures", and the Tour video workflow if the tour is out of date.
+- After changing the text of one of the 68 recorded stories (the groups in `scripts/story-voices.js`), run Story voices. Other stories use the device's voice, so they need nothing.
+- Add new screens to `browser-tests/routes.js`. Maintain accessibility throughout.
+- Do not silently connect staff practice exports or private drafts to cloud sync.

@@ -6,10 +6,10 @@
 // Definitions only: app.js owns session state and startup.
 
 function renderActivity() {
-  const d = A.get(activity.id),
+  const d = activityKit.get(activity.id),
     p = panel(d.title + (activity.paused ? " · Paused" : ""));
   function act(action) {
-    activity = A.transition(activity, action);
+    activity = activityKit.transition(activity, action);
     render();
     focusTitle();
     announce(activity.notice);
@@ -65,7 +65,7 @@ function renderActivity() {
   p.append(taskActions);
   p.append(el("h3", "Communication board"));
   const categories = el("div", undefined, "actions");
-  for (const [id, label] of [["all", "All words"], ...A.groups.map(g => [g.id, g.label]), ["custom", "My words"]]) {
+  for (const [id, label] of [["all", "All words"], ...activityKit.groups.map(g => [g.id, g.label]), ["custom", "My words"]]) {
     const b = button(label, () => {
       activityGroup = id;
       render();
@@ -86,7 +86,7 @@ function renderActivity() {
   msg.setAttribute("aria-live", "polite");
   p.append(msg);
   const board = el("div", undefined, "board symbol-board");
-  for (const [word, symbol] of A.board(activityGroup, customWords)) {
+  for (const [word, symbol] of activityKit.board(activityGroup, customWords)) {
     const b = button(word, () => {
       if (tokens.length >= 24) {
         announce("Message board is full.");
@@ -162,7 +162,7 @@ function renderActivity() {
     custom,
     button("Add word", () => {
       try {
-        customWords = A.addCustom(customWords, custom.value);
+        customWords = activityKit.addCustom(customWords, custom.value);
         activityGroup = "custom";
         render();
         focusTitle();

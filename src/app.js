@@ -1,84 +1,82 @@
 /**
- * app.js — Application shell and session owner. All feature scripts must load first. Mode routes select renderers; home resets fictional state; panel owns cancellation and focus boundaries.
- * See docs/ARCHITECTURE.md and docs/MODULE_REFERENCE.md for ownership.
+ * app.js — Starts the app and holds what the whole page shares: the state of each screen, Home, the drawing of the page and a few small helpers (el, button, panel, announce). It loads last.
  */
 "use strict";
-// Shared session state, shell navigation, DOM helpers and startup.
-const E = globalThis.practiceEngine,
-  screen = document.getElementById("screen"),
+/*
+ * What the whole page shares. Every screen that is drawn on the page (not in a window) reads and changes these, so they are
+ * kept in one place. A new visit sets most of them back (src/session.js). `mode` says which screen shows; render() reads it.
+ */
+const screen = document.getElementById("screen"),
   status = document.getElementById("announcement");
-let rec = recreation.start(),
-  recRoom = null,
-  recPaused = false,
-  townWalk = downtown.start(),
+let mode = "home";
+
+// The walkable town: where the person is, the room they are in, and what they carry.
+let exploration = null,
+  roomGame = null,
+  spatial = null,
+  spatialEnabled = false,
+  sceneSelection = null;
+// Downtown's street and the recreation center. The two `…Return` flags say where "Return" leads.
+let townWalk = downtown.start(),
   centerPaused = false,
   centerReturn = false,
   downtownReturn = false;
-let adventure = null,
-  leisure = null,
-  leisureCache = {},
+// Hobbies (`rec`) and the personal rooms: garden, bowling, pets, studio. `recRoom` and `personalRoom` are the open ones.
+let rec = recreation.start(),
+  recRoom = null,
+  recPaused = false,
   personal = personalWorld.start(),
   personalRoom = null,
-  paintColor = "teal",
   personalPaused = false,
   personalWords = [],
   personalDraft = [],
-  sharedDraft = [];
-let mode = "home",
-  scenario = null,
-  state = null,
-  context = null,
-  tokens = [],
-  typed = "",
-  response = "",
-  paused = false;
+  paintColor = "teal";
+// The café, the market and the older town activities. Their screens load when they are opened (src/doors.js).
+let cafeGame = cafePlay.start(),
+  marketGame = marketPlay.start(),
+  leisure = null,
+  leisureCache = {},
+  adventure = null;
+// Talks with one person, and life events.
 let learnerChat = null,
   learnerPaused = false,
-  guidedReturn = false;
-let hands = null,
+  guidedReturn = false,
+  life = null,
+  lifeMethod = "choice",
+  lifeCategory = "all";
+// Cooking and daily activities: the activity, the hands-on controls, and the helper to talk to about it.
+let kitchen = null,
+  daily = null,
+  skillReturn = false,
+  skillCache = {},
+  hands = null,
   helper = null,
   helperMethod = "choice",
   helperTokens = [],
   helperText = "",
   helperWords = [],
   helperGroup = "all";
-const H = globalThis.skillPlay,
-  R = globalThis.skillRoom;
-let kitchen = null,
-  daily = null,
-  skillReturn = false,
-  skillCache = {},
-  roomGame = null,
-  sceneSelection = null;
-const Y = globalThis.dailyKit,
-  I = globalThis.dailyArt;
-const J = globalThis.kitchenKit;
-const G = globalThis.roomPlay,
-  C = globalThis.contextPlay,
-  V = globalThis.visualKit,
-  D = globalThis.scenePlay;
-let exploration = null,
-  spatial = null,
-  spatialEnabled = false,
-  lifeCategory = "all",
-  reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-const X = globalThis.exploreKit,
-  S = globalThis.spatialKit;
-let life = null,
-  lifeMethod = "choice";
-const L = globalThis.lifeSim;
-let activity = null,
+// The older staff scenarios, the Communication Lab and hands-on practice.
+let scenario = null,
+  state = null,
+  context = null,
+  tokens = [],
+  typed = "",
+  response = "",
+  paused = false,
+  activity = null,
   activityGroup = "all",
   activitySymbols = true;
-const A = globalThis.activityKit;
-let customWords = [];
+// Words on the talk board, and words the person added.
+let sharedDraft = [],
+  customWords = [];
+let reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
 // The older grocery store, café and library are gone. So is what someone saved there, because nothing can open it now.
 try {
   localStorage.removeItem("practiceworld:workplace:v1");
 } catch {}
-// What is on the café plate and in the basket. The screens for them load when they are opened (src/doors.js).
-let cafeGame = cafePlay.start(),
-  marketGame = marketPlay.start();
+/** Whether "Use two buttons" is open, so it stays open from one screen to the next. */
 let stepControlsOpen = false;
 /**
  * Build voluntary two-switch scanning controls for a single rendered board. They stay folded until someone opens them.
@@ -152,7 +150,7 @@ function button(label, fn, cls) {
   const b = el("button", label, cls);
   b.type = "button";
   b.addEventListener("click", fn);
-  V.decorate(b, V.actionIcon(label));
+  visualKit.decorate(b, visualKit.actionIcon(label));
   return b;
 }
 /**
@@ -195,7 +193,7 @@ function panel(title) {
   notePlace();
   stopRecreationTone();
   globalThis.soundFx?.stopAmbient();
-  R.cancel();
+  skillRoom.cancel();
   globalThis.practiceAudio?.stop();
   globalThis.skillSound?.stop();
   screen.getAnimations?.({ subtree: true }).forEach(a => a.cancel());
@@ -342,7 +340,7 @@ function home() {
       },
       "primary visual-mode"
     );
-    b.prepend(V.art(role === "learner" ? "town" : "residence"));
+    b.prepend(visualKit.art(role === "learner" ? "town" : "residence"));
     if (role === "learner") {
       const start = button("Start playing", startLearnerPlay, "primary visual-mode world-tile tone-lilac");
       start.replaceChildren(launchArt("play"), document.createTextNode("Start playing"));
@@ -433,23 +431,23 @@ function home() {
   }
   p.append(browseSection("adventures", "Everyday adventures", adventureCards));
   const kitchenCards = el("div", undefined, "grid visual-launcher");
-  for (const r of J.recipes) {
+  for (const r of kitchenKit.recipes) {
     const b = button(
       r.name,
       () => {
-        kitchen = J.start(r.id);
+        kitchen = kitchenKit.start(r.id);
         mode = "kitchen";
         render();
         focusTitle();
       },
       "primary visual-mode"
     );
-    b.prepend(I.art({ sandwich: "bread", fruit: "apple", cereal: "milk" }[r.id]));
+    b.prepend(dailyArt.art({ sandwich: "bread", fruit: "apple", cereal: "milk" }[r.id]));
     b.firstChild.setAttribute("aria-hidden", "true");
     kitchenCards.append(b);
   }
   const dailyCards = el("div", undefined, "grid visual-launcher");
-  for (const d of Y.defs) dailyCards.append(skillCard(d.title, d.art, () => openDaily(d.id, false)));
+  for (const d of dailyKit.defs) dailyCards.append(skillCard(d.title, d.art, () => openDaily(d.id, false)));
   p.append(browseSection("life-skills", "Everyday life skills", kitchenCards, dailyCards));
   const roles = el("div", undefined, "grid visual-launcher secondary-launcher");
   for (const [role, place, label] of [
@@ -461,7 +459,7 @@ function home() {
     const b = button(
       label,
       () => {
-        life = L.start(role, place, Math.floor(Math.random() * 4294967296));
+        life = lifeSim.start(role, place, Math.floor(Math.random() * 4294967296));
         lifeMethod = "choice";
         lifeCategory = "all";
         tokens = [];
@@ -473,7 +471,7 @@ function home() {
       },
       "primary visual-mode"
     );
-    b.prepend(V.art(role === "staff" ? "residence" : place));
+    b.prepend(visualKit.art(role === "staff" ? "residence" : place));
     if (role === "staff") staffChoices.append(b);
     else roles.append(b);
   }
@@ -495,11 +493,11 @@ function home() {
   }
   p.append(browseSection("dsp-academy", "DSP Academy", g));
   const activitiesGrid = el("div", undefined, "grid");
-  for (const d of A.activities) {
+  for (const d of activityKit.activities) {
     const b = button(
       d.title,
       () => {
-        activity = A.start(d.id);
+        activity = activityKit.start(d.id);
         activityGroup = "all";
         activitySymbols = true;
         tokens = [];
@@ -559,7 +557,7 @@ function home() {
  * @returns {void} Sets the shared walk and room state; it does not draw anything.
  */
 function startWalk(role) {
-  exploration = X.start(role, Math.floor(Math.random() * 4294967296));
+  exploration = exploreKit.start(role, Math.floor(Math.random() * 4294967296));
   roomGame = newAvatarRoom(role);
 }
 /**
@@ -577,7 +575,7 @@ function launchPractice(id) {
     return;
   }
   if (kind === "kitchen") {
-    kitchen = J.start(target);
+    kitchen = kitchenKit.start(target);
     mode = "kitchen";
     render();
     focusTitle();

@@ -16,26 +16,27 @@ Nobody with an intellectual or developmental disability has tried the app as par
 
 ## What is weak
 
-1. **Some situations are thin.** The four town adventures, six older DSP scenarios, and six phone fixing exercises have deeper routes. Extend this pattern across additional life skills and practical technology situations. Current phone implementation is not yet independently verified.
-2. **The first visit downloads all the styles.** They doubled while the scripts shrank.
-3. **The browser checks took about 16 minutes.** One of three parts held nearly all the tests that open every screen. Since December 23 they have a job of their own ("screens") and run four at a time. They still grow with each new screen.
-4. **All stories load together.** 388 stories are about 1 MB before compression. Opening the first one takes them all. They could load by part of life.
-5. **Two ways to do the same thing.** The older town activities (café, groceries, room, picnic) overlap with newer ones. They were kept because they work. "Interactive Workplace" was the plainest double and was removed on December 23, with Sean's agreement.
+1. **Nobody it is meant for has used it.** The checks and the pictures can't stand in for that.
+2. **There is a lot in it.** Eight kinds of games, thirty or so tools and 388 stories. Search, "Pick something for me" and the simple Home help, but a first-time visitor sees many tiles.
+3. **Two ways to do the same thing.** The older town activities (café, groceries, room, picnic) overlap with newer ones. "Interactive Workplace" was the plainest double and went on December 23, with Sean's agreement.
+4. **All stories load together**, about 280 KB compressed. Opening the first one takes them all.
+5. **The first visit downloads all the styles**, 53 KB compressed.
+6. **Translations haven't been read by a fluent speaker**, and ten states have a question that no official page answers.
+7. **Some windows are still long functions.** The story player and the interview studio are about 500 lines each, with named parts inside.
 
 ## What to do next, in this order
 
 | | What | Why |
 | --- | --- | --- |
 | 1 | Fix what Sean finds on his phone | He finds what the checks can't |
-| 2 | Let the town adventures and the older DSP scenarios go more than one way | Town adventures, all six DSP scenarios and all six phone fixing exercises implemented; continue creating practical routes rather than repeating verification |
-| 3 | Join the older town activities with the newer ones, or retire them. Ask Sean first | Fewer tiles, less to choose from. **Started** December 23: "Interactive Workplace" is gone |
-| 4 | Load the styles of a big feature with the feature | Weak point 2 |
-| 5 | Open every screen once per run, and let the other tests share it. Less urgent since the "screens" job | Weak point 3 |
-| 6 | Look at the ten open state rules again in the new year | Texas may change after November 2026 |
-| 7 | More stories about getting older, moving in with someone, and being the one who helps | **Done** on December 23: [Wave 21](wave-21-later-and-together.md), 39 stories and twelve activities. [Wave 22](wave-22-long-stories.md): two chapter series, "A new helper" and "Sharing a home". [Wave 23](wave-23-more-jobs.md): six more jobs, and eight stories about work that fits. [Wave 25](wave-25-my-choice.md): twelve stories and seven activities about adult decisions |
+| 2 | Join the older town activities with the newer ones, or retire them. **Ask Sean first** | Fewer tiles, less to choose from |
+| 3 | Load stories by part of life, and the styles of a big part with that part | Weak points 4 and 5 |
+| 4 | Look at the ten open state rules again in the new year | Texas may change after November 2026 |
+| 5 | New practice, from the list at the end of this page | Sean likes new features more than repeated checking |
 
-Don't add a new kind of game before 2 to 4 are done. There is plenty to choose from.
+**Done since this page was written:** the town adventures, the older DSP scenarios and the phone fixing exercises go more than one way. Stories about getting older, living with someone, helping, support staff, work that fits and adult choices ([Wave 21](wave-21-later-and-together.md), [22](wave-22-long-stories.md), [23](wave-23-more-jobs.md), [24](wave-24-everyday-support.md), [25](wave-25-my-choice.md)). A job of its own for the tests that open every screen. The whole app looked over ([review](../REVIEW-2026-12-23.md)).
 
+Don't add a new kind of game before 2 and 3 are done. There is plenty to choose from.
 
 ## Continuation pass: town adventures
 

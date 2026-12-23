@@ -104,10 +104,10 @@ function pausePracticeSession() {
       adventure = adventureKit.transition(adventure, { type: "pause" });
       break;
     case "daily":
-      daily = Y.transition(daily, { type: "pause" });
+      daily = dailyKit.transition(daily, { type: "pause" });
       break;
     case "kitchen":
-      kitchen = J.transition(kitchen, { type: "pause" });
+      kitchen = kitchenKit.transition(kitchen, { type: "pause" });
       break;
     case "home":
       announce("Choose a scenario whenever you're ready.");
@@ -121,14 +121,14 @@ function pausePracticeSession() {
       announce("Take as much time as you need. Break timers are only a guide.");
       return;
     case "explore":
-      exploration = X.pause(exploration);
+      exploration = exploreKit.pause(exploration);
       break;
     case "life":
-      life = L.pause(life);
+      life = lifeSim.pause(life);
       stopSpeech();
       break;
     case "activity":
-      activity = A.transition(activity, { type: "pause" });
+      activity = activityKit.transition(activity, { type: "pause" });
       stopSpeech();
       break;
     default:

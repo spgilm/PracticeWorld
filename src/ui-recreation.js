@@ -165,8 +165,8 @@ function renderRecreation() {
       const stop = recreation.stops[rec.stop];
       add("Visit " + stop, () => {
         rec = recreation.transition(rec, { type: "leave" });
-        if (exploration && X.current(exploration).id === "bus") {
-          exploration = X.move(exploration, "street");
+        if (exploration && exploreKit.current(exploration).id === "bus") {
+          exploration = exploreKit.move(exploration, "street");
           spatial = null;
           sceneSelection = null;
         }

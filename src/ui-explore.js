@@ -10,9 +10,9 @@ function renderExplore() {
   // Search and direct links open a hobby or a room on its own. "Return to town" then begins the walk here.
   if (!exploration) startWalk("learner");
   const p = panel(exploration.role === "learner" ? "Town · Explore" : "Staff residence · Explore"),
-    here = X.current(exploration),
+    here = exploreKit.current(exploration),
     learner = exploration.role === "learner",
-    nodes = X.map(exploration.role);
+    nodes = exploreKit.map(exploration.role);
   const where = el("p", "You are at " + here.label + ".", "explore-where");
   globalThis.soundFx?.ambient(here.id);
   if (learner) globalThis.practiceEvents?.emit("place-visited", { id: here.id });
@@ -21,7 +21,7 @@ function renderExplore() {
       where,
       el("p", "No response is required."),
       button("Resume exploration", () => {
-        exploration = X.resume(exploration);
+        exploration = exploreKit.resume(exploration);
         render();
         focusTitle();
       }),
@@ -48,7 +48,7 @@ function renderExplore() {
       button(
         "Talk to " + here.person,
         () => {
-          if (spatialEnabled) spatial = S.approach(spatial, "person");
+          if (spatialEnabled) spatial = spatialKit.approach(spatial, "person");
           openEncounter();
         },
         "primary explore-talk"
@@ -80,11 +80,11 @@ function renderExplore() {
   hero.append(heroActions);
   if (!here.person) hero.append(el("p", "No one is here to talk to right now. You can explore or rest.", "muted"));
   if (spatialEnabled) {
-    if (!spatial || spatial.id !== here.id || spatial.role !== exploration.role) spatial = S.start(exploration.role, here.id);
+    if (!spatial || spatial.id !== here.id || spatial.role !== exploration.role) spatial = spatialKit.start(exploration.role, here.id);
     renderSpatial(part("explore-walk"));
   }
   if (learner) {
-    const choices = Y.available(exploration.role, here.id),
+    const choices = dailyKit.available(exploration.role, here.id),
       // Only the names are here. The activities load when one is picked (group "leisure" in src/loader.js).
       leisureTitle = { cafe: "Order at the café", store: "Choose groceries", home: "Decorate your room", street: "Pack for a picnic" }[
         here.id
@@ -96,11 +96,11 @@ function renderExplore() {
       const cards = el("div", undefined, "grid visual-launcher skill-links");
       for (const d of choices) cards.append(skillCard(d.title, d.art, () => openDaily(d.id, true)));
       if (here.id === "home")
-        for (const r of J.recipes)
+        for (const r of kitchenKit.recipes)
           cards.append(
             skillCard(r.name, { sandwich: "sandwich", fruit: "fruitbowl", cereal: "cerealbowl" }[r.id] || "plate", () => {
               skillReturn = true;
-              kitchen = skillCache["kitchen-" + r.id] || J.start(r.id);
+              kitchen = skillCache["kitchen-" + r.id] || kitchenKit.start(r.id);
               mode = "kitchen";
               render();
               focusTitle();
@@ -181,7 +181,7 @@ function renderExplore() {
     } else if (here.links.includes(n.id)) {
       cell.append(
         button("Go to " + n.label, () => {
-          exploration = X.move(exploration, n.id);
+          exploration = exploreKit.move(exploration, n.id);
           spatial = null;
           sceneSelection = null;
           render();
@@ -217,7 +217,7 @@ function renderExplore() {
   const exit = el("div", undefined, "actions explore-exit");
   exit.append(
     button("Take a break", () => {
-      exploration = X.pause(exploration);
+      exploration = exploreKit.pause(exploration);
       render();
       focusTitle();
     }),
@@ -232,7 +232,7 @@ function renderExplore() {
 function openEncounter() {
   sceneSelection = null;
   stopSpeech();
-  const result = X.encounter(exploration);
+  const result = exploreKit.encounter(exploration);
   exploration = result.world;
   life = result.conversation;
   lifeMethod = "choice";
@@ -245,7 +245,7 @@ function openEncounter() {
 }
 /** The walk-around view of a room: tiles, furniture and the person there. Every tile is also a button. */
 function renderSpatial(p) {
-  const r = S.current(spatial);
+  const r = spatialKit.current(spatial);
   p.append(
     el("h3", "Walk around " + r.label),
     guidance("Select an open tile or use direction buttons. Focus the map to move with arrow keys. Approach a character to talk.")
@@ -257,8 +257,8 @@ function renderSpatial(p) {
   /** Moves to a new spot. The steps are shown one by one unless movement is off. */
   function change(next, focusMap = false) {
     const previous = spatial,
-      previousRoom = S.current(previous),
-      path = S.route(previousRoom, previous, next),
+      previousRoom = spatialKit.current(previous),
+      path = spatialKit.route(previousRoom, previous, next),
       beforeNpc = previousRoom.npc;
     const active = document.activeElement,
       control = active?.dataset?.roomControl;
@@ -283,7 +283,7 @@ function renderSpatial(p) {
         }));
         sprite.animate(frames, { duration: Math.min(700, 90 * path.length), easing: "linear" });
       }
-      const afterNpc = S.current(next).npc,
+      const afterNpc = spatialKit.current(next).npc,
         npcSprite = document.querySelector(".spatial-tile.npc .room-sprite");
       if (
         npcSprite &&
@@ -332,7 +332,7 @@ function renderSpatial(p) {
   map.addEventListener("keydown", e => {
     if (e.target === map && Object.hasOwn(keys, e.key)) {
       e.preventDefault();
-      change(S.step(spatial, keys[e.key]), true);
+      change(spatialKit.step(spatial, keys[e.key]), true);
     }
   });
   for (let y = 0; y < r.height; y++)
@@ -344,16 +344,16 @@ function renderSpatial(p) {
         here ? "You" : o ? "▦" : npc ? "●" : "·",
         () => {
           if (o || npc) {
-            const next = D.select(spatial, o ? o.id : "person");
+            const next = scenePlay.select(spatial, o ? o.id : "person");
             sceneSelection = next.selection;
             change(next.spatial);
             if (document.body.classList.contains("game-view")) {
-              const v = D.describe(roomGame, spatial, sceneSelection);
+              const v = scenePlay.describe(roomGame, spatial, sceneSelection);
               if (v) globalThis.practiceAudio.readAuthored(v.name + ". " + v.actions.map(a => a.label).join(". "));
             }
           } else {
             sceneSelection = null;
-            change(S.walk(spatial, { x, y }));
+            change(spatialKit.walk(spatial, { x, y }));
           }
         },
         "spatial-tile" + (here ? " avatar" : o ? " furniture" : npc ? " npc" : "")
@@ -393,12 +393,12 @@ function renderSpatial(p) {
       p,
       change,
       id => {
-        const next = D.select(spatial, id);
+        const next = scenePlay.select(spatial, id);
         sceneSelection = next.selection;
         change(next.spatial);
       },
       id => {
-        exploration = X.move(exploration, id);
+        exploration = exploreKit.move(exploration, id);
         spatial = null;
         sceneSelection = null;
         render();
@@ -409,12 +409,12 @@ function renderSpatial(p) {
   p.append(map);
   renderSceneActions(p, change);
   const directions = el("div", undefined, "actions walk-pad");
-  for (const dir of Object.keys(S.dirs)) {
-    const b = button("Move " + dir, () => change(S.step(spatial, dir)), "pad-" + dir);
+  for (const dir of Object.keys(spatialKit.dirs)) {
+    const b = button("Move " + dir, () => change(spatialKit.step(spatial, dir)), "pad-" + dir);
     b.dataset.roomControl = dir;
     directions.append(b);
   }
-  const advance = button("See what happens next", () => change(S.advance(spatial)));
+  const advance = button("See what happens next", () => change(spatialKit.advance(spatial)));
   advance.dataset.roomControl = "advance";
   advance.classList.add("pad-advance");
   directions.append(advance);
@@ -429,17 +429,17 @@ function renderSpatial(p) {
   };
   for (const o of r.props) {
     row().append(
-      button("Approach " + o.label, () => change(S.approach(spatial, o.id))),
-      button("Inspect " + o.label, () => change(S.inspect(spatial, o.id)))
+      button("Approach " + o.label, () => change(spatialKit.approach(spatial, o.id))),
+      button("Inspect " + o.label, () => change(spatialKit.inspect(spatial, o.id)))
     );
   }
   if (r.npc) {
     const npcRow = row();
-    npcRow.append(button("Approach " + r.npc.name, () => change(S.approach(spatial, "person"))));
+    npcRow.append(button("Approach " + r.npc.name, () => change(spatialKit.approach(spatial, "person"))));
     const talk = button("Start nearby conversation", () => {
-      if (S.canTalk(spatial)) openEncounter();
+      if (spatialKit.canTalk(spatial)) openEncounter();
     });
-    talk.disabled = !S.canTalk(spatial);
+    talk.disabled = !spatialKit.canTalk(spatial);
     npcRow.append(talk);
   }
   objects.classList.add("extended-room-controls");
@@ -450,7 +450,7 @@ function renderSpatial(p) {
 /** Starts what is offered at this spot. */
 function openContext(id) {
   stopSpeech();
-  const out = C.open(exploration, roomGame, spatial, id);
+  const out = contextPlay.open(exploration, roomGame, spatial, id);
   exploration = out.world;
   roomGame = out.game;
   life = out.conversation;
@@ -465,7 +465,7 @@ function openContext(id) {
 }
 /** What the person carries, and what they can do with it here. */
 function renderSceneActions(p, change) {
-  const inv = D.inventory(roomGame),
+  const inv = scenePlay.inventory(roomGame),
     strip = el("section", undefined, "scene-actions");
   strip.setAttribute("aria-label", "Scene interactions");
   const bag = el("div", undefined, "scene-inventory"),
@@ -473,7 +473,7 @@ function renderSceneActions(p, change) {
   symbol.setAttribute("aria-hidden", "true");
   bag.append(roomInventoryArt(roomViewKit.carried(roomGame)), el("span", inv.label));
   strip.append(bag);
-  const view = D.describe(roomGame, spatial, sceneSelection);
+  const view = scenePlay.describe(roomGame, spatial, sceneSelection);
   if (view) {
     strip.append(el("h3", view.name));
     const row = el("div", undefined, "scene-action-row");
@@ -481,7 +481,7 @@ function renderSceneActions(p, change) {
       const b = button(
         a.label,
         () => {
-          const out = D.dispatch(roomGame, spatial, sceneSelection, a.type, a.id);
+          const out = scenePlay.dispatch(roomGame, spatial, sceneSelection, a.type, a.id);
           if (!out.accepted) return;
           if (out.conversation) {
             try {
@@ -514,7 +514,7 @@ function renderSceneActions(p, change) {
 }
 /** A small card when something can be done right here. */
 function renderContextOffer(p, change) {
-  const e = C.candidate(roomGame, spatial);
+  const e = contextPlay.candidate(roomGame, spatial);
   if (!e) return;
   const card = el("section", undefined, "context-offer");
   card.append(
@@ -532,15 +532,15 @@ function renderContextOffer(p, change) {
     },
     "primary"
   );
-  engage.disabled = !S.canTalk(spatial);
+  engage.disabled = !spatialKit.canTalk(spatial);
   card.append(
-    button("Move closer to " + e.name, () => change(S.approach(spatial, "person"))),
+    button("Move closer to " + e.name, () => change(spatialKit.approach(spatial, "person"))),
     engage
   );
-  if (C.canDefer(e.id))
+  if (contextPlay.canDefer(e.id))
     card.append(
       button("Skip this encounter", () => {
-        roomGame = C.defer(roomGame, spatial, e.id);
+        roomGame = contextPlay.defer(roomGame, spatial, e.id);
         change(spatial);
         announce(roomGame.notice);
       })
@@ -559,9 +559,9 @@ function renderRoomActivities(p, r, change) {
   const g = roomGame,
     actions = el("div", undefined, "actions");
   p.append(el("h3", "Avatar appearance"));
-  for (const name of G.avatars) {
+  for (const name of roomPlay.avatars) {
     const b = button(name + " outfit", () => {
-      roomGame = G.transition(roomGame, spatial, { type: "avatar", id: name });
+      roomGame = roomPlay.transition(roomGame, spatial, { type: "avatar", id: name });
       syncAvatar(avatarKit.update(avatarProfile, "outfit", name));
       change(spatial);
     });
@@ -571,25 +571,25 @@ function renderRoomActivities(p, r, change) {
   p.append(actions);
   p.append(
     el("h3", "Optional room activities"),
-    el("p", g.held ? "Carrying: " + G.task(g.role, g.held).label : "Carrying: nothing"),
+    el("p", g.held ? "Carrying: " + roomPlay.task(g.role, g.held).label : "Carrying: nothing"),
     el("p", g.notice, "room-activity-notice")
   );
-  const tasks = G.relevant(g, spatial);
+  const tasks = roomPlay.relevant(g, spatial);
   if (!tasks.length) {
     p.append(el("p", "No activity here. You can explore or talk."));
     return;
   }
   function act(type, id) {
-    roomGame = G.transition(roomGame, spatial, { type, id });
+    roomGame = roomPlay.transition(roomGame, spatial, { type, id });
     change(spatial);
     announce(roomGame.notice);
   }
   if (g.role === "staff" && spatial.id === "living") {
     p.append(el("p", g.permission ? "Jordan has requested a book near the sofa." : "No current request to prepare a book."));
     const ask = button("Ask Jordan about a book", () => act("ask"));
-    ask.disabled = !S.canTalk(spatial);
+    ask.disabled = !spatialKit.canTalk(spatial);
     const check = button("Check for a changed preference", () => act("withdraw"));
-    check.disabled = !S.canTalk(spatial) || !g.permission;
+    check.disabled = !spatialKit.canTalk(spatial) || !g.permission;
     p.append(ask, check);
   }
   for (const t of tasks) {
@@ -607,7 +607,7 @@ function renderRoomActivities(p, r, change) {
     ])
       if (spatial.id === where) {
         const b = button(label, () => act(type, t.id));
-        b.disabled = !G.can(roomGame, spatial, type, t.id);
+        b.disabled = !roomPlay.can(roomGame, spatial, type, t.id);
         row.append(b);
       }
     box.append(row);
