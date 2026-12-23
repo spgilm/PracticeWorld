@@ -1,11 +1,11 @@
 # PracticeWorld continuation guide
 
-Read [the engineering handoff](docs/PHASE_8_HANDOFF.md) and [the roadmap](docs/ROADMAP.md) first. Check the current GitHub main revision and its Actions results before editing. This is a shared project. Preserve newer work and any uncommitted local files.
+Read [the engineering handoff](docs/PHASE_8_HANDOFF.md) and [the roadmap](docs/ROADMAP.md) first. Use the current GitHub main revision and handoff as the editing baseline. Sean prefers feature growth over repetitive verification; inspect Actions or Render results only when he explicitly requests it or a known issue blocks work. This is a shared project. Preserve newer work and any uncommitted local files.
 
 ## Sean's working preferences
 
 - Work in spgilm/PracticeWorld. Leave AccessFlow running and untouched.
-- Use GitHub Actions for tests. No local test, browser test or build runs. The workflow is [.github/workflows/test.yml](.github/workflows/test.yml). Keep assertions meaningful. Group changes to conserve build minutes.
+- Retain meaningful automatic GitHub Actions checks, but do not repeatedly poll or rerun them for status. No local test, browser test or build runs. The workflow is [.github/workflows/test.yml](.github/workflows/test.yml). Keep assertions meaningful. Group changes to conserve build minutes.
 - Land finished work on main. Render deploys main after checks pass. Use the Render plugin only, with the PracticeWorld workspace. Sean explicitly declined dashboard sign-in. The live site is [PracticeWorld](https://practiceworld.onrender.com/).
 - Keep costs at zero. Check actual free-tier eligibility before any service changes. Keep private keys and credentials out of the repository. No paid service, custom domain or app store.
 - Keep all examples fictional. Preserve voluntary participation, the right to stop or decline, direct AAC access and local use without an account.

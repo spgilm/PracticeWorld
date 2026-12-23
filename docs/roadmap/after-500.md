@@ -16,7 +16,7 @@ Nobody with an intellectual or developmental disability has tried the app as par
 
 ## What is weak
 
-1. **Some situations are thin.** The four town adventures and six older DSP scenarios have deeper routes; the six phone fixing exercises remain to be expanded. The combined fixes still require CI and live review.
+1. **Some situations are thin.** The four town adventures, six older DSP scenarios, and six phone fixing exercises have deeper routes. Extend this pattern across additional life skills and practical technology situations. Current phone implementation is not yet independently verified.
 2. **The first visit downloads all the styles.** They doubled while the scripts shrank.
 3. **The browser checks take about 15 minutes.** The tests that open every screen grow with each new screen.
 4. **Two ways to do the same thing.** The older town activities (café, groceries, room, picnic) overlap with newer ones. They were kept because they work.
@@ -26,7 +26,7 @@ Nobody with an intellectual or developmental disability has tried the app as par
 | | What | Why |
 | --- | --- | --- |
 | 1 | Fix what Sean finds on his phone | He finds what the checks can't |
-| 2 | Let the town adventures and the older DSP scenarios go more than one way | Town adventures and all six DSP scenarios implemented; verify the combined CI run and deployed site |
+| 2 | Let the town adventures and the older DSP scenarios go more than one way | Town adventures, all six DSP scenarios and all six phone fixing exercises implemented; continue creating practical routes rather than repeating verification |
 | 3 | Join the older town activities with the newer ones, or retire them. Ask Sean first | Fewer tiles, less to choose from |
 | 4 | Load the styles of a big feature with the feature | Weak point 2 |
 | 5 | Open every screen once per run, and let the other tests share it | Weak point 3 |
@@ -46,4 +46,19 @@ Acceptance checks are in `tests/adventures.test.js`, `browser-tests/adventure-br
 
 The six original staff graphs each retain their original path and add a second first response, two new decisions and three distinct endings. The staff renderer uses the same graph engine and lets the visitor switch responses, go back, pause, stop or replay. The four staff languages cover the original and added text, as well as the existing optional continuation; native-speaker review is pending. Tests and two representative routes were added, along with a wide-letter AAC grid correction and the previous CI formatting correction. No new data is saved or synced, and the existing bundle limits are unchanged. Verify the new Actions run and matching Render revision.
 
-**Next practical depth task:** the six phone fixing exercises, keeping safe troubleshooting, deferral, and escalation available. Continue to ask Sean before consolidating the older town activities.
+**Completed implementation:** the six phone fixing exercises now branch. Continue to ask Sean before consolidating the older town activities.
+
+## Continuation pass: phone troubleshooting
+
+For each of six Fix it problems, two observations open a different route: try a supported action, check the actual result, or leave it open. Each graph keeps its original fixed/help endings and adds two resolved outcomes, two unresolved outcomes, and a deferred outcome. The same graph feeds the phone player and authored catalog; the previous response path does not survive a rewind. Speech, pause, replay, choice recap, explicit help-message support, print and voluntary exit remain local. Short My day labels no longer truncate safety qualifications.
+
+Sean prioritizes new feature growth over repeated verification. Automatic checks and meaningful tests remain intact; do not poll already-known results without a specific need.
+
+### Upcoming feature directions
+
+- Digital life: lost-phone response and backup contact plans; message delivery failures and mistaken recipients; accessible updates and account recovery; recognizing a fake support request; consent before showing or sharing a screen.
+- Communication: choose between AAC, writing, gesture and speech; request a pause; clarify misunderstood instructions; make a plan for times without a familiar communication device.
+- Everyday life: a change to a health appointment, a changed bus stop, delayed transport, choosing a different meal, changing a shopping plan, moving into a shared home.
+- Work and support: incomplete handoffs, conflicting instructions, inaccessible work materials, a requested accommodation, delegation/consent, and helping a coworker without taking over.
+
+Build each as a small, usable activity with distinct outcomes and a legitimate way to decline, defer, seek help, or remain unresolved. Prefer extending coherent features over overlapping duplicate activities. No new paid services or private-data collection.

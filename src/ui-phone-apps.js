@@ -295,7 +295,7 @@ const phoneApps = (() => {
     phone.go("Fix it", s =>
       s.append(
         el("p", "What’s wrong?"),
-        list(...fixIt.problems.map(p => row(p.pic + " " + p.title, p.steps.length + " things to try", () => steps(p)))),
+        list(...fixIt.problems.map(p => row(p.pic + " " + p.title, p.steps.length + " things to try, plus other situations", () => steps(p)))),
         el("h4", "Make a phone easier"),
         list(
           ...fixIt.easier.map(([name, pic, how]) =>
@@ -304,51 +304,113 @@ const phoneApps = (() => {
         )
       )
     );
-    function steps(p, at = 0) {
+    function steps(p) {
+      const graph = fixIt.graph(p);
+      let path = [E.begin(graph)],
+        paused = false;
       phone.go(p.title, s => {
         const box = el("div");
         s.append(box);
-        (function draw() {
-          const [text, pic] = p.steps[at],
-            h = el("h4", "Step " + (at + 1) + " of " + p.steps.length);
+        draw();
+
+        // Only the current path is held in memory. Rewinding removes the discarded decisions.
+        function go(index) {
+          path.push(E.select(graph, path.at(-1), index));
+          draw(true);
+        }
+        function resume() {
+          paused = false;
+          draw(true);
+        }
+        function pause() {
+          paused = true;
+          draw(true);
+        }
+        function restart() {
+          path = [E.begin(graph)];
+          draw(true);
+        }
+        function backStep() {
+          path = path.slice(0, -1);
+          draw(true);
+        }
+        function draw(focus = false) {
+          stopSpeech();
+          const state = path.at(-1),
+            node = graph.nodes[state.node],
+            view = E.look(graph, state),
+            last = state.history.at(-1),
+            heading = paused ? "Practice paused" : node.heading || "Step " + (node.step + 1) + " of " + p.steps.length,
+            h = el("h4", heading);
           h.tabIndex = -1;
-          const go = fixed => {
-            const r = fixIt.answer(p, at, fixed);
-            if (r.end) {
-              const done = el("h4", r.end === "fixed" ? "Fixed!" : "Ask for help");
-              done.tabIndex = -1;
-              box.replaceChildren(
-                done,
-                el("p", r.text),
-                button("Start again", () => {
-                  at = 0;
-                  draw();
-                }),
-                scenarioFollowupButton("fix-" + p.id, r.text),
+          box.replaceChildren(h);
+          if (paused) {
+            box.append(
+              el("p", "Take as much time as you need."),
+              button("Resume when ready", resume, "vs-primary"),
+              button("Choose another problem", () => phone.back())
+            );
+          } else {
+            if (node.pic) box.append(el("p", node.pic, "fix-pic"));
+            if (last && last.feedback !== view.text) box.append(el("p", last.feedback, "phone-say"));
+            const lines = [last?.feedback !== view.text ? last?.feedback : null, view.text, ...view.choices.map(c => c.label)];
+            box.append(el("p", view.text, "fix-text"), readButton(lines.filter(Boolean).join(" ")));
+            if (view.end) {
+              const recap = el("details", undefined, "step-controls"),
+                summary = el("summary", "What I tried");
+              recap.append(
+                summary,
+                pathList(),
+                authoredLineButton("Read my practice path", () => state.history.map(h => h.label + ". " + h.feedback).join(" "))
+              );
+              if (state.node === "help" || state.node.endsWith("-open")) {
+                const message = "I need help with: " + p.title + ". Please ask before changing anything. I can show you what I tried.",
+                  helpCard = el("details", undefined, "step-controls");
+                helpCard.append(el("summary", "My help message"), el("p", message), authoredLineButton("Read my help message", message));
+                box.append(helpCard);
+              }
+              box.append(
+                recap,
+                button("Start again", restart, "vs-primary"),
+                ...(state.node === "deferred" ? [] : [scenarioFollowupButton(graph.id, view.text)]),
+                button("Choose another problem", () => phone.back()),
+                button("Print my practice path", () => printSheet("Fix it: " + p.title, [pathList(), el("p", view.text)])),
                 ...extras()
               );
-              done.focus();
             } else {
-              at = r.step;
-              draw();
-              box.querySelector("h4").focus();
+              if (node.step !== undefined) box.append(el("p", "Did that fix it?"));
+              const picks = el("div", undefined, "day-actions"),
+                support = el("div", undefined, "day-actions");
+              for (const c of view.choices) {
+                const voluntary = c.next === "help" || c.next === "deferred";
+                (voluntary ? support : picks).append(button(c.label, () => go(c.index), c.index === 0 ? "vs-primary" : undefined));
+              }
+              box.append(picks, support);
             }
-          };
-          const picks = el("div", undefined, "day-actions");
-          picks.append(
-            button("Yes, it works", () => go(true), "vs-primary"),
-            button("No, what’s next?", () => go(false))
-          );
-          box.replaceChildren(h, el("p", pic, "fix-pic"), el("p", text, "fix-text"), readButton(text), el("p", "Did that fix it?"), picks);
-        })();
+            const nav = el("div", undefined, "day-actions");
+            if (path.length > 1) nav.append(button("Go back one step", backStep));
+            if (!view.end) nav.append(button("Pause practice", pause));
+            box.append(nav);
+          }
+          if (focus) h.focus();
+        }
+
+        function pathList() {
+          const list = el("ol");
+          for (const entry of path.at(-1).history) list.append(el("li", entry.label + " — " + entry.feedback));
+          return list;
+        }
+
+        // Existing explicit save/print actions remain the general troubleshooting checklist, not a saved practice transcript.
         function extras() {
           return [
+            el("p", "Keep the general checklist only if you want.", "place-note"),
             button("Add these steps to My day", () => {
               try {
                 dayWorkspace.addCustom(
                   "Fix: " + p.title,
                   p.pic,
-                  p.steps.map(([label, emoji]) => ({ label: label.slice(0, 40), emoji }))
+                  fixIt.checklist(p)
                 );
                 phone.tell("“Fix: " + p.title + "” is on your day.");
               } catch (error) {

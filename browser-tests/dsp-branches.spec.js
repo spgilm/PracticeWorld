@@ -4,6 +4,7 @@ test.use({ storageState: { cookies: [], origins: [] }, viewport: { width: 390, h
 
 test("legacy DSP alternate response changes the decision tree, can be reversed, paused, and replayed", async ({ page }) => {
   await page.goto(url);
+  await page.getByRole("button", { name: "All activities", exact: true }).click();
   const folded = page.locator('details[data-catalog="dsp-academy"]:not([open]) > summary');
   if (await folded.count()) await folded.click();
   await page.getByRole("button", { name: /A change of plans/ }).click();
@@ -35,6 +36,7 @@ test("legacy DSP alternate response changes the decision tree, can be reversed, 
 
 test("legacy staff language switches the same authored branch without discarding its history", async ({ page }) => {
   await page.goto(url);
+  await page.getByRole("button", { name: "All activities", exact: true }).click();
   const folded = page.locator('details[data-catalog="dsp-academy"]:not([open]) > summary');
   if (await folded.count()) await folded.click();
   await page.getByRole("button", { name: /The missing note/ }).click();

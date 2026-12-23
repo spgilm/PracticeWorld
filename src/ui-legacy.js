@@ -79,7 +79,7 @@ function renderDSP() {
     return;
   }
 
-  const label = el("label", staffT("Language")),
+  const label = el("label", staffT("Language"), "vs-field"),
     language = el("select");
   language.id = "dsp-language";
   label.htmlFor = language.id;
@@ -93,7 +93,8 @@ function renderDSP() {
     practiceLanguage.set(language.value);
     refresh();
   });
-  p.append(label, language);
+  label.append(language);
+  p.append(label);
 
   const view = E.look(scenario, state),
     last = state.history.at(-1);

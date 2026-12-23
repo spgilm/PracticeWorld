@@ -45,22 +45,9 @@ function adventureGraph(definition) {
   return { id: "adventure-" + definition.id, title: definition.title, start, nodes };
 }
 
-/** Model the two real answers using the existing fix-it transition function. */
+/** The phone player and inventory use the same authored decision graph. */
 function fixGraph(problem) {
-  const nodes = {};
-  for (const [index, step] of problem.steps.entries()) {
-    const choices = [true, false].map(fixed => {
-      const result = fix.answer(problem, index, fixed);
-      if (result.end) nodes[result.end] = { text: result.text, end: true };
-      return {
-        label: fixed ? "Yes, it works" : "No, what’s next?",
-        feedback: result.text || "Continue to the next step.",
-        next: result.end || "step-" + result.step
-      };
-    });
-    nodes["step-" + index] = { text: step[0], choices };
-  }
-  return { id: "fix-" + problem.id, title: problem.title, start: "step-0", nodes };
+  return fix.graph(problem);
 }
 
 /** Inventory ownership, presentation dependencies, and exact recording matches. Never load participant data. */

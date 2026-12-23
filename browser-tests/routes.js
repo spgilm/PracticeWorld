@@ -49,7 +49,7 @@ const list=async page=>{ await sameAccount(page); return page.evaluate(([extra,i
   ...inside.map(([name,id])=>"in:"+name+":"+id),
   "town:street","talk",...["quick","feelings","senses","phrases","places","mine"].map(id=>"talk:"+id),"prefs","academy",...["talks","observe","plan","huddle","desk","sources","path-first-week"].map(id=>"academy:"+id),"typing",
   ...deep.map(id=>"deep:"+id),
-  "adventure:picnic:response","adventure:concert:ending","dsp:choice:alternate","dsp:handoff:ending"
+  "adventure:picnic:response","adventure:concert:ending","dsp:choice:alternate","dsp:handoff:ending","phone-fix:wifi:branch","phone-fix:full:ending"
 ],[EXTRA,INSIDE,Object.keys(DEEP)]); };
 /** Opens one screen from a clean start. Returns false when it can't open on its own. */
 async function open(page,route){
@@ -69,6 +69,14 @@ async function open(page,route){
       else if(kind==="prefs") document.querySelector("[aria-controls=play-preferences]").click();
       else if(kind==="typing"){ await openSearch(); await openSwitchKeyboard(document.querySelector("dialog[open] input[type=search]")); }
       else if(kind==="academy"){ await openStaffAcademy(); if(id) [...document.querySelectorAll("dialog[open]")].pop().querySelector(id.startsWith("path-")?'[data-path="'+id.slice(5)+'"]':'[data-tool="'+id+'"]').click(); }
+      else if(kind==="phone-fix"){
+        await openPracticePhone("fix");
+        const dialog=document.querySelector("dialog.practice-phone[open]"), problem=fixIt.find(id);
+        [...dialog.querySelectorAll(".phone-row")].find(b=>b.querySelector("strong")?.textContent.endsWith(problem.title)).click();
+        const press=label=>[...dialog.querySelectorAll("button")].find(b=>b.textContent.trim()===label).click();
+        press(fixIt.graph(problem).nodes["step-0"].choices[2].label);
+        if(thing==="ending") press("Leave this for a trusted helper");
+      }
       else if(kind==="dsp"){
         home();
         practiceLanguage.set("en");
