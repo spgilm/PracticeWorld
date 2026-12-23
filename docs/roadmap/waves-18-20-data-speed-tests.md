@@ -44,7 +44,7 @@ December 22, 2026. Each line says what is there now and where to check it. The t
 | --- | --- | --- |
 | 486 | 400 random stories, and broken ones that have to be refused | `tests/random-graphs.test.js` |
 | 487 | One path or more in every kind of player: stories, chapters, talks, the phone, courses, shifts, activities, games | `browser-tests/` |
-| 488 | Chromium with touch, keyboard and reduced motion. WebKit runs 17 files, stories and the staff desk among them | `.github/workflows/test.yml` |
+| 488 | Chromium with touch, keyboard and reduced motion. WebKit runs 18 files, stories and the staff desk among them, and opens every screen to check its width | `.github/workflows/test.yml` |
 | 489 | Every screen is in one list. A test fails for a screen that can't be opened | `browser-tests/routes.js`, `axe-all.spec.js` |
 | 490 | Every tab in every window at phone and laptop size on each change. The Accessibility audit also has 320 and 360 | `browser-tests/layout-sweep.spec.js`, `scripts/access-audit.js` |
 | 491 | A window on top of a window, and 60 in a row | `browser-tests/keep-and-close.spec.js` |

@@ -976,5 +976,3 @@ dialog.pw-workspace.has-foot>*{flex:none;min-width:0}
 .my-tiles{padding-left:1.4em}
 .my-tiles li{margin:10px 0}
 .story-map-box>summary{min-height:48px;padding:12px 0;font-weight:800;cursor:pointer;box-sizing:border-box}
-/* A long choice stays inside its box. Safari's engine let it push the window wider. */
-:is(main,dialog) select{max-width:100%;overflow:hidden;text-overflow:ellipsis}
