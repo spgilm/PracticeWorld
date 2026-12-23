@@ -12,7 +12,7 @@ const endings=story=>Object.values(story.nodes).filter(n=>n.end).length;
 const paths=story=>{ const out=[]; const walk=(id,path)=>{ const node=story.nodes[id]; if(node.end){ out.push(path); return; } node.choices.forEach(ch=>walk(ch.next,[...path,ch])); }; walk(story.start,[]); return out; };
 
 test("every chapter is a valid story with at least 3 endings",()=>{
-  assert.equal(chapters.arcs.length,7);
+  assert.equal(chapters.arcs.length,9);
   for(const arc of chapters.arcs){
     assert.equal(arc.chapters.length,arc.id==="hospital-stay"?3:5,arc.id);
     for(const ch of arc.chapters){ assert.ok(E.validate(ch),ch.id); assert.ok(endings(ch)>=3,ch.id); }

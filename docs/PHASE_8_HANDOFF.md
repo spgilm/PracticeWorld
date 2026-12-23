@@ -8,6 +8,8 @@ The overnight work (`cd5c0a5`, `45edf3a`, `2773c8e`) passed every job but one: t
 
 [Wave 21](roadmap/wave-21-later-and-together.md) is new: 39 stories in five groups (getting older, living with someone, being the one who helps, support staff, messages that go wrong), twelve hands-on activities with a new "Living together and getting help" tile, and a later scene for each story. The page lists every source.
 
+[Wave 22](roadmap/wave-22-long-stories.md) adds two chapter series of five chapters each, "A new helper" and "Sharing a home".
+
 **Next**
 
 1. Run "Story voices" once this is live. The new stories use the device's own voice until then.
@@ -181,7 +183,7 @@ Built: 115–118 · 121–124, 126–180. Each phase file notes where the result
 
 - **Stories are in five files now.** `stories-online.js`, `stories-health.js`, `stories-people.js`, `stories-jobs.js` and `stories-town.js` join the older ones in `src/job-community.js`. `sections` there groups them by part of life; tests open a group with `browser-tests/skills-kit.js`. A story marked `quiet` (loss, bullying, police and first responders) opens from its list, and Home never offers it.
 - **Story voices cover only the older groups.** New groups use the device's voice. Check the month's traffic before recording more.
-- **Chapters:** seven series. `src/chapters-more.js` holds the newer five. A chapter can have its own `setting`, `cast` and `more` (buttons at the end). `visitCard` and `hospitalCard` are true when the person has made those cards; only that fact is read.
+- **Chapters:** nine series. `src/chapters-more.js` holds five of them, and `src/chapters-home.js` the newest two (a new helper, sharing a home). A chapter can have its own `setting`, `cast` and `more` (buttons at the end). `visitCard` and `hospitalCard` are true when the person has made those cards; only that fact is read.
 - **Town events** keep their stories in `src/town-event-stories.js`, which loads with the chapters. The event list itself is in the first load.
 - **Comments don't count toward the first load.** `scripts/bundle.js` leaves whole-line comments out of what visitors download. The limits are in `tests/loader.test.js`. Put new features in a group.
 - **Shared pieces for new screens:** `pickRow(label, options, picked, change, many)` for choices, `sortBoard(host, set, how)` for putting things where they go, `showCardBig(title, lines)` for a card to show someone, `placeArt.add(rooms)` for rooms that load later (`src/town-art.js`), and `outdoorArt.layers(phase, season, shops)` for the walking street.

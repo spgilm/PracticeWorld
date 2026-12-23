@@ -5,6 +5,7 @@ The short version for visitors is the [What's new](https://practiceworld.onrende
 ## December 23, 2026
 
 - **Getting older, living together, helping, and my staff:** 39 new stories and twelve hands-on activities. They cover small print and hearing, working less, moving in with a partner, first aid for a seizure, a favorite staff person leaving, and a talk app that won't open.
+- **Two long stories about home**, five chapters each: a new helper (you pick, and you can say "not yet"), and sharing an apartment with a friend. Early choices come back months later.
 - **Three new staff courses:** helping with someone's money, when staff change, and supporting two people who live together.
 - **More ways to go** in the four town adventures, the six older staff scenarios and the six phone fixing exercises.
 

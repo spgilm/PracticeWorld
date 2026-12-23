@@ -430,6 +430,8 @@ const searchList=[
 ["chapter","health-say","My health, my say","chapters long story Something feels wrong Making the visit Telling the doctor Two choices How did it go?","@chapters"],
 ["chapter","speaking-up","Speaking up","chapters long story It isn’t fair Who else? What we want to say The meeting What changed","@chapters"],
 ["chapter","hospital-stay","A night in the hospital","chapters long story Getting ready The night Going home","@chapters"],
+["chapter","new-helper","A new helper","chapters long story Riley’s news Meeting Kwame The first Monday Who are they asking? Three months","@chapters"],
+["chapter","share-home","Sharing a home","chapters long story Do we fit? The first night The dishes A guest on the couch One year","@chapters"],
 ["steps","wake-up","Wake up","steps routine my day pictures",""],
 ["steps","get-dressed","Get dressed","steps routine my day pictures",""],
 ["steps","brush-teeth","Brush teeth","steps routine my day pictures",""],

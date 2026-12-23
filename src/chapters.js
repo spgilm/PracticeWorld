@@ -342,7 +342,8 @@ const storyChapters = (() => {
           }
         ]
       },
-      ...(typeof module === "object" && module.exports ? require("./chapters-more.js") : moreChapters)
+      ...(typeof module === "object" && module.exports ? require("./chapters-more.js") : moreChapters),
+      ...(typeof module === "object" && module.exports ? require("./chapters-home.js") : homeChapters)
     ].map(arc =>
       Object.freeze({
         ...arc,
@@ -426,7 +427,29 @@ const storyChapters = (() => {
       oneNight: "You asked to try it one night a month.",
       board: "You asked who decides about the money."
     },
-    "hospital-stay": { person: "You asked for someone to be with you.", pillow: "Your own pillow is coming with you." }
+    "hospital-stay": { person: "You asked for someone to be with you.", pillow: "Your own pillow is coming with you." },
+    "new-helper": {
+      list: "Your list for the next person is on the fridge.",
+      knock: "People knock and wait until you say come in.",
+      time: "People give you time to answer.",
+      records: "Nobody touches your records.",
+      trip: "You went to the pond with Riley one more time.",
+      trial: "You asked for a two-week try.",
+      note: "A note on the fridge says to ask first.",
+      slow: "Kwame does things at your speed.",
+      told: "You told Kwame that you answer for yourself.",
+      taps: "Two taps mean that you want help.",
+      called: "You called Amina when something wasn’t right."
+    },
+    "share-home": {
+      quiet: "It’s quiet after ten.",
+      split: "You both know who pays for what.",
+      rules: "Your four rules are on the wall.",
+      askfirst: "You ask each other first.",
+      chart: "There’s a chart for the dishes.",
+      helped: "You were there for Andre on a hard day.",
+      guests: "Guests come when you both say yes."
+    }
   };
   /** The lines for what a series remembers now, in the order it happened. */
   const remembered = (progress, arcId) => {

@@ -156,7 +156,14 @@ const practiceLoader = (() => {
       "src/lemonade.js",
       "src/ui-games.js"
     ],
-    chapters: ["src/town-event-stories.js", "src/story-paths-chapters.js", "src/chapters-more.js", "src/chapters.js", "src/ui-chapters.js"],
+    chapters: [
+      "src/town-event-stories.js",
+      "src/story-paths-chapters.js",
+      "src/chapters-more.js",
+      "src/chapters-home.js",
+      "src/chapters.js",
+      "src/ui-chapters.js"
+    ],
     mainStreet: ["src/town-memory.js", "src/ui-main-street.js"],
     talk: ["src/phone-sims.js", "src/ai-partner.js", "src/advocacy-cards.js", "src/tone.js", "src/ui-talk.js"],
     tools: ["src/my-tools.js", "src/ui-my-tools.js"],

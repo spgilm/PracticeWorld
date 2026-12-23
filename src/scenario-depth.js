@@ -426,6 +426,16 @@ su-2|boundary|A person wants to help but doesn't want their name on the list.|Re
 su-3|boundary|The group disagrees about what to include in the message.|Share my own priority and listen to theirs|Ask the group to discuss alternatives together
 su-4|boundary|A meeting participant asks you to finish speaking before you are ready.|Ask for the time I need|Ask my chosen supporter to help protect my turn
 su-5|boundary|Another group asks how the late-ride change happened.|Share only what I want about our work|Ask the other members what they want shared
+nh-1|boundary|A friend asks what will happen when Riley leaves.|Tell them only what I want to share|Say that I don't know yet
+nh-2|boundary|Someone else wants to choose the new helper for me.|Say what I want in a helper|Ask to meet people before anyone decides
+nh-3|boundary|Kwame moves something in my kitchen and I can't find it.|Tell him where it belongs|Put labels on the shelves together
+nh-4|boundary|A waiter gives the menu to Kwame and not to me.|Ask for a menu of my own|Use the sign Kwame and I agreed on
+nh-5|boundary|A month after the meeting, one thing hasn't changed.|Tell Kwame about it again|Ask Amina for another short meeting
+sh-1|home|Andre wants to bring a cat to the new apartment.|Say how I feel about a cat|Check what the apartment allows before we decide
+sh-2|home|A neighbor knocks because the music is too loud.|Turn it down and say hello|Agree on a quiet time with Andre
+sh-3|home|The trash is full, and it's nobody's turn.|Take it out and add trash to the plan|Ask Andre to do it with me
+sh-4|home|Andre asks if a friend can stay for the weekend.|Say yes, and ask which days|Say that this weekend doesn't work for me
+sh-5|home|A bill comes with only my name on it.|Look at it together with Andre|Ask Rosa how to put both names on it
 ev-market-pay|money|At another stall, the displayed price and the amount requested differ.|Compare the prices before paying|Ask the stall holder to explain the difference
 ev-market-sample|food|A different sample has no clear ingredient label.|Decide to wait or decline|Ask the stall holder about ingredients
 ev-chili-taste|food|Another tasting table offers a dish with an unfamiliar ingredient.|Choose whether to taste only once I have information|Ask the organizer to check the ingredients

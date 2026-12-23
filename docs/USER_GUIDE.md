@@ -205,7 +205,7 @@ Nothing here has a timer or a way to lose. All of it works by touch, keyboard an
 | Play → Games | Today’s surprise, jigsaw puzzles (6 to 48 pieces, or your own photo), word and picture games, and Play together: four in a row, checkers, pairs and questions for two people, or for you and a character. |
 | Play → Make things | Paint studio, Comic maker, Music maker and Make a story. Comics and stories can be shared as a link. |
 | Play → Garden, pets and a stand | My garden grows between visits. Pet school teaches six kinds of pets. My market stall has four market days. |
-| Play → Stories and town | Walk down Main Street, look at the town map, book a practice ride and change My apartment. Story chapters has seven series. |
+| Play → Stories and town | Walk down Main Street, look at the town map, book a practice ride and change My apartment. Story chapters has nine series. |
 | Skills → Phones and online | Practice phone: messages, passwords and sign-in codes, a bank app, bills, shopping online, what I share, an AI helper and fixing the phone. |
 | Skills → At home | Cook it on screen, with 20 recipes. Safety steps can’t be skipped. |
 | Skills → Health and feeling well | Show where it hurts, health cards, my calm plan, moving my way, winding down, food labels and the sound of each place. |

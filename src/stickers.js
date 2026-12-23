@@ -170,6 +170,22 @@ const stickerBook = (() => {
       { event: "chapter-done", group: "hospital-stay", count: 3 },
       "Finish all three chapters of A night in the hospital."
     ),
+    s(
+      "arc-helper",
+      "My team, my pick",
+      "stories",
+      "help",
+      { event: "chapter-done", group: "new-helper", count: 5 },
+      "Finish all five chapters of A new helper."
+    ),
+    s(
+      "arc-share",
+      "Two keys",
+      "stories",
+      "home",
+      { event: "chapter-done", group: "share-home", count: 5 },
+      "Finish all five chapters of Sharing a home."
+    ),
     s("first-game", "Game on", "games", "play", { event: "game-tried" }, "Try any game."),
     s("game-snack", "Snack maker", "games", "cafe", { event: "game-tried", id: "snack" }, "Make a snack."),
     s("game-garden", "Green thumb", "games", "quiet", { event: "game-tried", id: "garden" }, "Plant the garden."),

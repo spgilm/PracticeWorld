@@ -184,6 +184,7 @@ One line from the top of each file. Most of these load only when someone opens t
 - [calm-plan.js](../src/calm-plan.js) — My calm plan (roadmap item 148).
 - [careers.js](../src/careers.js) — Career explorer: 22 job cards with a workplace scene, "A day looks like…", the skills used and "Try it" links to job tracks and stories.
 - [celebrations.js](../src/celebrations.js) — What I celebrate (roadmap item 158).
+- [chapters-home.js](../src/chapters-home.js) — Two story series about home: a new person on my support team, and sharing an apartment with a friend.
 - [chapters-more.js](../src/chapters-more.js) — Five more story series: riding the bus alone, a new friend, health, speaking up and a hospital stay (roadmap items 115–118 and 144).
 - [chapters.js](../src/chapters.js) — Story series with the same people each time.
 - [chores.js](../src/chores.js) — Weekly chore chart: which chore on which day.

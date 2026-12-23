@@ -32,6 +32,18 @@ test("cards picked in chapter 3 are on the table in chapter 4, and every ending 
 test("a hospital card changes every hospital chapter, and each one has a way to ask for help",()=>{
   for(const ch of arc("hospital-stay").chapters){ assert.ok(ch.nodes.start.recall.hospitalCard,ch.id); assert.ok(labels(ch).some(l=>/ask|call|button|tell me|stay with me/i.test(l)),ch.id); }
 });
+test("the list you make for a new helper is read by him, and saying no or not yet to him is always open",()=>{
+  const [news,meet,first,store,later]=arc("new-helper").chapters, asked=ways(news).find(w=>w.path.some(c=>c.sets?.list)&&w.end==="knock");
+  const flags=C.flagsFrom(news,asked.path.map(c=>({label:c.label})));
+  assert.deepEqual(flags,{list:true,knock:true}); assert.match(C.recall(meet.nodes.start,flags),/Kwame has read it/); assert.match(C.recall(first.nodes.start,flags),/waited until you said come in/);
+  assert.ok(labels(meet).some(l=>/try/.test(l))); assert.ok(labels(meet).some(l=>/again/.test(l)));
+  assert.ok(labels(store).some(l=>/^Say “I can answer”/.test(l))); assert.ok(labels(later).some(l=>/alone/.test(l)));
+});
+test("in a shared home both people get a say: Andre can want to leave, and so can you",()=>{
+  const last=arc("share-home").chapters.at(-1), [stay]=last.nodes.start.choices;
+  assert.equal(stay.or[0].next,"andreno"); assert.ok(labels(last).some(l=>/my own place/.test(l)));
+  for(const n of Object.values(last.nodes).filter(n=>n.end)) assert.doesNotMatch(n.text,/wrong|failed|fault/i);
+});
 test("each series has its own sticker, and each chapter can go in the album",()=>{
   for(const a of C.arcs){ assert.ok(stickers.catalog.some(s=>s.rule.group===a.id&&s.rule.count===a.chapters.length),a.id); for(const ch of a.chapters) assert.ok(album.settings.includes(ch.setting),ch.setting); }
 });

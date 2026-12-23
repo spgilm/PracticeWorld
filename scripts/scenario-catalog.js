@@ -85,7 +85,7 @@ function sources() {
     require("../src/chapters.js").arcs.flatMap(arc => arc.chapters),
     "ui-chapters",
     "chapter",
-    ["chapters-more", "ui-story-player"]
+    ["chapters-more", "chapters-home", "ui-story-player"]
   );
   add("town-event-stories", Object.values(require("../src/town-event-stories.js")).flat(), "ui-chapters", "graph", ["ui-story-player"]);
   add("convo", require("../src/convo.js").list, "ui-talk");
