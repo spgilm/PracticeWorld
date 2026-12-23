@@ -160,8 +160,11 @@ const spills=()=>{
 const crowded=()=>{
   const root=[...document.querySelectorAll("dialog[open]")].pop()||document.querySelector("main"), out=[], boxes=[];
   for(const b of root.querySelectorAll("button,summary")){
-    const box=b.getBoundingClientRect(), style=getComputedStyle(b);
-    if(!box.width||!box.height||style.visibility==="hidden"||b.closest("svg")) continue;
+    const box=b.getBoundingClientRect(), style=getComputedStyle(b), folds=b.nodeName==="SUMMARY";
+    // What sits in a folded section has a size but isn't shown.
+    if(!box.width||!box.height||b.checkVisibility?.({visibilityProperty:true})===false||b.closest("svg")) continue;
+    // A preview that ends in "…" on purpose, such as an email's first lines.
+    const shortened=[...b.querySelectorAll("*")].some(e=>{ const c=getComputedStyle(e); return c.textOverflow==="ellipsis"||c.webkitLineClamp!=="none"; });
     const label=(b.getAttribute("aria-label")||b.textContent).trim().replace(/\s+/g," ").slice(0,60), words=[], pictures=[];
     const say=problem=>out.push(problem+": "+label+" ["+Math.round(box.width)+"x"+Math.round(box.height)+"]");
     const walk=document.createTreeWalker(b,NodeFilter.SHOW_TEXT|NodeFilter.SHOW_ELEMENT);
@@ -175,8 +178,8 @@ const crowded=()=>{
     if(!words.length) continue;
     const lines=new Set(words.map(r=>Math.round(r.top/6))).size, side=Math.min(...words.map(r=>Math.min(r.left-box.left,box.right-r.right))), end=Math.min(...words.map(r=>Math.min(r.top-box.top,box.bottom-r.bottom)));
     if(lines>=4&&box.width<200) say("tower of "+lines+" lines");
-    if(side<4&&box.width>60) say("words "+Math.round(side)+"px from the side");
-    if(end<1) say("words "+Math.round(end)+"px from the top or bottom");
+    if(side<4&&box.width>60&&!folds&&!shortened) say("words "+Math.round(side)+"px from the side");
+    if(end<1&&!shortened) say("words "+Math.round(end)+"px from the top or bottom");
     if(b.scrollHeight>b.clientHeight+3&&style.overflowY!=="visible") say("words cut off by "+(b.scrollHeight-b.clientHeight)+"px");
     for(const p of pictures){
       const r=p.getBoundingClientRect();

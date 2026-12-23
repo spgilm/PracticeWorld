@@ -12,7 +12,7 @@ on:
         type: boolean
         default: false
       all:
-        description: Photograph every screen instead, to look over by eye
+        description: Photograph every screen and press every button instead, to look over by eye
         type: boolean
         default: false
 permissions:
@@ -44,6 +44,7 @@ jobs:
           trap 'kill $!' EXIT
           if [ "$ALL" = "true" ]; then
             node scripts/all-screens.js screens-report/all
+            node scripts/press-everything.js screens-report/all
           elif [ "$UPDATE" = "true" ]; then
             rm -rf browser-tests/screens/baseline
             npx playwright test --config playwright.screens.config.js --update-snapshots
