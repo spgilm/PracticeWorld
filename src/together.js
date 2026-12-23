@@ -188,6 +188,37 @@ const together = (() => {
   })();
 
   /** Questions to get to know each other. Anyone can skip one. */
+  // ── Café for two: one reads the order, the other makes it, then they swap. No clock, no score. ──
+  const cafe = (() => {
+    const menu = Object.freeze([
+      ["tea", "Tea", "🍵"],
+      ["coffee", "Coffee", "☕"],
+      ["juice", "Juice", "🧃"],
+      ["bagel", "Bagel", "🥯"],
+      ["soup", "Soup", "🍲"],
+      ["cake", "Cake", "🍰"],
+      ["salad", "Salad", "🥗"],
+      ["egg", "Egg", "🍳"]
+    ]);
+    const find = id => menu.find(m => m[0] === id);
+    /** Three different things. */
+    function deal(random = Math.random) {
+      const left = menu.map(m => m[0]),
+        order = [];
+      while (order.length < 3) order.push(left.splice(Math.floor(random() * left.length), 1)[0]);
+      return order;
+    }
+    const start = random => ({ reader: 1, order: deal(random), made: [], orders: 0 });
+    const maker = s => other(s.reader);
+    /** Put something on the tray. It stays only if it is on the order; anything else changes nothing. */
+    const put = (s, id) => (s.order.includes(id) && !s.made.includes(id) ? { ...s, made: [...s.made, id] } : s);
+    const ready = s => s.made.length === s.order.length;
+    /** The next order, with the jobs swapped. */
+    const next = (s, random) => (ready(s) ? { reader: other(s.reader), order: deal(random), made: [], orders: s.orders + 1 } : s);
+    const words = s => s.order.map(id => find(id)[1].toLowerCase()).join(", ");
+    return { menu, find, deal, start, maker, put, ready, next, words };
+  })();
+
   const questions = Object.freeze([
     "What food could you eat every day?",
     "What makes you laugh?",
@@ -241,6 +272,6 @@ const together = (() => {
     ["Ines", "Ines"],
     ["Walt", "Walt"]
   ]);
-  return { other, four, checkers, pairs, questions, kind, partners };
+  return { other, four, checkers, pairs, cafe, questions, kind, partners };
 })();
 if (typeof module === "object" && module.exports) module.exports = together;

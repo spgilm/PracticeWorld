@@ -111,6 +111,19 @@ const wordGames = (() => {
       )
     }));
   }
+  /** Six rounds of "What does it start with?": a picture, the word said aloud, and three letters. */
+  function first(set, seed = 1, short = false) {
+    return mix(words(set, short), seed)
+      .slice(0, 6)
+      .map((w, i) => {
+        const letter = w.word[0].toUpperCase(),
+          others = mix(
+            [..."ABCDEFGHIJKLMNOPRSTUVWY"].filter(x => x !== letter),
+            seed + i
+          ).slice(0, 2);
+        return { ...w, letter, options: mix([letter, ...others], seed + i + 1) };
+      });
+  }
   // Odd one out: three that go together and one that does not. [the group, three pictures, the other, why]
   const odd = Object.freeze([
     [
@@ -340,6 +353,6 @@ const wordGames = (() => {
     };
   }
   const cellsOf = e => [...e.word].map((c, i) => (e.dir === "across" ? e.x + i + "," + e.y : e.x + "," + (e.y + i)));
-  return { sets, words, match, odd, oddRounds, crossword, cellsOf, mix };
+  return { sets, words, match, first, odd, oddRounds, crossword, cellsOf, mix };
 })();
 if (typeof module === "object" && module.exports) module.exports = wordGames;

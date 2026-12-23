@@ -73,6 +73,30 @@ const myGarden = (() => {
       today = dayOf(date);
     return !p || p.w === today || ready(p) ? s : set(s, i, { ...p, g: p.g + 0.5, w: today });
   }
+  /** Take a plant out. The bed is empty again; the screen offers Undo. */
+  const takeOut = (s, i) => (s.plots[i] ? set(s, i, null) : s);
+  /** What the day is like in the garden, and one thing someone could do about it. Doing nothing never hurts a plant. */
+  const days = Object.freeze({
+    winter: [
+      ["Frost on the leaves this morning.", "Put a blanket over the beds", "Warm and snug. They would have been fine, too."],
+      ["Snow on the beds.", "Leave it", "Snow keeps the roots warm. Good call."]
+    ],
+    spring: [
+      ["Soft rain. The soil is wet.", "Look for worms", "Three worms and a beetle."],
+      ["A windy day.", "Tie up the tall ones", "They wave, but they stay up."]
+    ],
+    summer: [
+      ["It’s hot and dry.", "Put straw around the plants", "The soil stays cool."],
+      ["Bees everywhere.", "Sit and watch them", "They don’t mind you."]
+    ],
+    fall: [
+      ["Leaves fall on the beds.", "Rake them", "A big pile. You can jump in it."],
+      ["Fog. You can hardly see the fence.", "Have some tea on the step", "The fog goes away by ten."]
+    ]
+  });
+  const weather = (date = new Date(), when = season(date)) => days[when][date.getDate() % days[when].length];
+  /** Plants that grow fastest in a season. */
+  const likes = when => kinds.filter(x => x.like.includes(when)).map(x => x.name);
   const ready = p => Boolean(p) && p.g >= find(p.k).need;
   /** 0 seed, 1 sprout, 2 small, 3 tall, 4 ready to pick. */
   const stage = p => (!p ? 0 : ready(p) ? 4 : Math.min(3, Math.floor((p.g / find(p.k).need) * 4)));
@@ -226,6 +250,9 @@ const myGarden = (() => {
     }
   };
   return {
+    takeOut,
+    weather,
+    likes,
     KEY,
     PLOTS,
     kinds,

@@ -919,3 +919,21 @@ audio.interview-video{background:none;border:0}
 @media(min-width:700px){
  body:not(.large,.letters-wider,.wide-controls,.big-buttons,.text-first) .kits .kit-list{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+
+/* Making things and playing together: the picture maker, café for two, clues on the street, the garden's day (roadmap items 411–425). */
+.scene-made svg{display:block;width:100%;height:auto;aspect-ratio:2/1;border-radius:16px}
+.scene-maker .scene-view{max-width:44rem;margin:12px auto}
+.scene-maker .comic-kept .scene-made{max-width:20rem}
+.comic-other{margin-top:12px;padding:12px;border:2px dashed #5f7f9f;border-radius:16px}
+.comic-other h4{margin:0 0 8px}
+.cafe-order{max-width:22rem;margin:12px auto;padding:14px 18px;border:2px solid #c9b48a;border-radius:14px;background:#fffaf0;color:#2b2a26}
+.cafe-order ul{margin:8px 0;padding:0;list-style:none;font-size:1.15em}
+.cafe-order li{padding:4px 0}
+.cafe-order .is-made{text-decoration:line-through}
+.cafe-tray{text-align:center;font-weight:700}
+.street-clue:not(:empty){margin:0 0 12px;padding:12px 14px;border:2px solid #d2a63c;border-radius:16px;background:#fff8e2;color:#2b2a26}
+.street-clue p{margin:0 0 8px}
+.garden-day{margin:12px 0;padding:12px 14px;border-radius:16px;background:#e9f4ea;color:#1f3a2a}
+.garden-day p:empty{display:none}
+.pick-for-me .pick-name{font-size:1.5em;font-weight:800;margin:.4em 0}
+.letter-choices button{font-size:1.6em;font-weight:800}

@@ -18,6 +18,7 @@ The first of [items 201 to 500](docs/ROADMAP-201-500.md).
 - **Health visits, my way:** eleven stories and ten hands-on activities about asking, privacy, the hospital desk, going home, the pharmacy, the dentist and a food allergy.
 - **Work and money, hands on:** nine stories and ten hands-on activities, from a question a boss shouldn’t ask to a payslip with two hours missing. "Skills I’ve tried" turns finished work stories into words for an interview.
 - **Phone and online, hands on:** eleven stories and thirteen hands-on activities about new numbers, sign-in help, subscriptions, app permissions, AI answers, a full phone and a lost one.
+- **Games and making things:** a picture maker that saves a file on the device, a café game for two, another ending for a comic, clues on Main Street, first letters, seasons in the garden, and "Pick something for me". Games for two ask both people before going on.
 - **The talk board knows more places:** home, a bank or office, a library, a salon, a gym, a theater and outside. In a story, the words for that place come first.
 - **What is saved here** lists everything the browser keeps, in plain words, with a way to delete one kind or all of it.
 - **Chapters say what they remember,** and one series can start again without the others.

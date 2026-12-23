@@ -17,7 +17,18 @@ const storiesTogether = (() => {
   ];
   const list = [];
   const add = (id, title, setting, cast, card, nodes, group = "together") =>
-    list.push({ id: "skill-" + id, group, title, setting, cast, card, start: "start", nodes });
+    list.push({
+      id: "skill-" + id,
+      group,
+      title,
+      setting,
+      cast,
+      card,
+      start: "start",
+      nodes,
+      // Missing someone is a hard topic: it is there to open, and Home never offers it.
+      ...(group === "loss" ? { quiet: true } : {})
+    });
 
   add("tg-invite", "Would you like to come?", "cafe", ["Jordan"], "Saturday · Free movie in the park. You’d like to go with Jordan.", {
     start: n(

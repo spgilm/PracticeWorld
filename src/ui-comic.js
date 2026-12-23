@@ -24,6 +24,12 @@ function comicBox(b, i) {
   if (b.text) f.append(el("figcaption", b.text));
   return f;
 }
+/** The other ending, with its own heading. */
+function comicOther(c) {
+  const box = el("section", undefined, "comic-other");
+  box.append(el("h4", "Or it could end like this"), comicBox(c.other, c.boxes.length - 1));
+  return box;
+}
 function openComicMaker() {
   const K = comicKit,
     dialog = dayWorkspace.open("Comic maker"),
@@ -41,6 +47,7 @@ function openComicMaker() {
   const strip = c => {
     const s = el("div", undefined, "comic-strip");
     c.boxes.forEach((b, i) => s.append(comicBox(b, i)));
+    if (c.other) s.append(comicOther(c));
     return s;
   };
   function list(focus) {
@@ -180,10 +187,12 @@ function openComicMaker() {
       changed = true;
     };
     nameLabel.append(name);
-    const look = () => {
-      const next = comicBox(K.clean(c).boxes[at], at);
-      view.replaceChildren(next);
-    };
+    // The other ending is edited just like a box. It comes after the last one.
+    const isOther = () => at === c.boxes.length,
+      look = () => {
+        const tidy = K.clean(c);
+        view.replaceChildren(isOther() ? comicOther(tidy) : comicBox(tidy.boxes[at], at));
+      };
     function draw(focus) {
       steps.replaceChildren(
         ...c.boxes.map((_, i) => {
@@ -195,6 +204,14 @@ function openComicMaker() {
           return b;
         })
       );
+      if (c.other) {
+        const b = button("Other ending", () => {
+          at = c.boxes.length;
+          draw("step");
+        });
+        b.setAttribute("aria-pressed", String(isOther()));
+        steps.append(b);
+      }
       if (c.boxes.length < K.BOXES)
         steps.append(
           button("Add a box", () => {
@@ -205,7 +222,17 @@ function openComicMaker() {
             note.textContent = "Box " + (at + 1) + " added.";
           })
         );
-      const b = c.boxes[at],
+      if (c.boxes.length > 1 && !c.other)
+        steps.append(
+          button("Add another ending", () => {
+            c.other = copy({ ...c.boxes.at(-1), text: "", who: c.boxes.at(-1).who.map(p => ({ ...p, say: "" })) });
+            at = c.boxes.length;
+            changed = true;
+            draw("step");
+            note.textContent = "Show another way it could end.";
+          })
+        );
+      const b = isOther() ? c.other : c.boxes[at],
         place = el("details", undefined, "comic-part"),
         under = el("input"),
         underLabel = el("label", "Words under the box", "vs-field");
@@ -302,7 +329,17 @@ function openComicMaker() {
           })
         );
       form.append(underLabel);
-      if (c.boxes.length > 1)
+      if (isOther())
+        form.append(
+          button("Take out the other ending", () => {
+            delete c.other;
+            at = c.boxes.length - 1;
+            changed = true;
+            draw("step");
+            note.textContent = "The other ending is gone.";
+          })
+        );
+      else if (c.boxes.length > 1)
         form.append(
           button("Take out this box", () => {
             c.boxes.splice(at, 1);
@@ -368,6 +405,7 @@ async function openSharedComic(hash) {
   dialog.classList.add("lessons", "comic-maker");
   h.tabIndex = -1;
   c.boxes.forEach((b, i) => strip.append(comicBox(b, i)));
+  if (c.other) strip.append(comicOther(c));
   dialog.append(
     h,
     el("p", "Someone made this comic and shared it. It isn’t from PracticeWorld."),

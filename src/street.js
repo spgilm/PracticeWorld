@@ -50,7 +50,23 @@ const townStreet = (() => {
     const c = camera(state, view);
     return Array.from({ length: blocks }, (_, i) => i).filter(i => i * BLOCK < c + view + SPACE && (i + 1) * BLOCK > c - SPACE);
   };
+  /** Clues to follow, if someone wants to (item 419). Each one is about what you can do at a door: [door, clue, a landmark]. */
+  const clues = Object.freeze([
+    ["library", "You can borrow books here, and it’s free.", "It’s between the café and the pharmacy."],
+    ["postoffice", "You bring a package here to send it.", "It’s next to the pharmacy."],
+    ["bankbranch", "People keep their money here.", "It’s next to the hair salon."],
+    ["thrift", "The clothes here had an owner before.", "It’s next to the restaurant."],
+    ["communitycenter", "There are classes and club meetings here.", "It’s before the gym."],
+    ["theater", "It gets dark, and then it starts. There’s popcorn, too.", "It’s after the recreation center."],
+    ["urgentcare", "You go here when you’re hurt and it can’t wait until tomorrow.", "It’s next to the apartment office."],
+    ["station", "Trains stop here.", "It’s one door before the end of the street."]
+  ]);
+  /** Four clues, in the order of the street from where you are, so the walk is short. */
+  const trail = (state, seed = 0) =>
+    Array.from({ length: 4 }, (_, i) => clues[(seed + i * 3) % clues.length])
+      .map(([door, clue, near]) => ({ door, clue, near, at: doors.findIndex(x => x.id === door) }))
+      .sort((a, b) => Math.abs(a.at - state.at) - Math.abs(b.at - state.at));
   const shopsOf = block => doors.slice(block * PER, (block + 1) * PER).map(x => x.id);
-  return { PER, SPACE, BLOCK, doors, blocks, width, start, walk, goTo, xOf, camera, inView, shopsOf };
+  return { PER, SPACE, BLOCK, doors, blocks, width, start, walk, goTo, xOf, camera, inView, clues, trail, shopsOf };
 })();
 if (typeof module === "object" && module.exports) module.exports = townStreet;

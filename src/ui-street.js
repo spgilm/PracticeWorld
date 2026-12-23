@@ -43,7 +43,45 @@ function openStreet(at) {
     W = narrow ? 430 : 720,
     day = Math.floor(Date.now() / 864e5);
   streetState = S.goTo(streetState || S.start(), at || "");
-  let packed = streetState.packed || "";
+  let packed = streetState.packed || "",
+    // Clues to follow, or null. Nothing is counted and any clue can be skipped.
+    trail = null;
+  const hunt = el("div", undefined, "street-clue");
+  hunt.setAttribute("role", "status");
+  function clue() {
+    if (!trail) return hunt.replaceChildren();
+    if (!trail.length) {
+      trail = null;
+      hunt.replaceChildren(el("p", "That was the last clue. You know this street well."));
+      return;
+    }
+    const now = trail[0],
+      next = () => {
+        trail = trail.slice(1);
+        clue();
+        (hunt.querySelector("button") || info.querySelector("h3")).focus();
+      },
+      stop = button("Stop the clues", () => {
+        trail = null;
+        clue();
+        info.querySelector("h3").focus();
+      });
+    if (S.doors[streetState.at].id === now.door)
+      hunt.replaceChildren(el("p", "You found it: " + S.doors[now.at].name + "."), button("Next clue", next, "vs-primary"), stop);
+    else {
+      const near = el("p", undefined, "vs-note");
+      hunt.replaceChildren(
+        el("p", "Clue: " + now.clue),
+        near,
+        button("Tell me what it’s near", () => {
+          near.textContent = now.near;
+        }),
+        button("Show me", () => step(s => S.goTo(s, now.door))),
+        button("Skip this clue", next),
+        stop
+      );
+    }
+  }
   const svg = svgNode("svg", { viewBox: "0 50 " + W + " 300", "aria-hidden": "true", class: "street-scene" }),
     first = outdoorArt.layers(now.phase, now.season, streetArt.block(S.shopsOf(0)));
   const far = svgNode("g", {}, first.far),
@@ -94,6 +132,7 @@ function openStreet(at) {
       me.classList.add("is-walking");
     }
     draw();
+    clue();
     if (focus) info.querySelector("h3").focus();
   }
   const left = button("Walk left", () => step(s => S.walk(s, -1)), "street-step"),
@@ -155,13 +194,18 @@ function openStreet(at) {
         me.innerHTML = '<g transform="translate(0 132) scale(.27)">' + body("Player", packed || undefined) + "</g>";
       })
     ),
+    button("Follow some clues", () => {
+      trail = S.trail(streetState, Math.floor(Math.random() * S.clues.length));
+      clue();
+      hunt.querySelector("button").focus();
+    }),
     button("Town map", () => openTownMap()),
     button("The sound of each place", () => openPlaceSounds("bus"))
   );
   const page = el("div"),
     { scene, words } = storySpread(page);
   scene.append(sky, view, controls);
-  words.append(info, list, tools);
+  words.append(hunt, info, list, tools);
   dialog.append(page);
   dialog.addEventListener("keydown", e => {
     if (

@@ -10,7 +10,6 @@ const storiesWorking = (() => {
     ...(more || {})
   });
   const n = (text, ...choices) => ({ text, choices });
-  const at = (place, time, node, who = ["Player"]) => ({ ...node, at: place, time, with: who });
   const end = text => ({ text, end: true });
   const groups = [["working", "When work gets tricky", "Hard questions, shifts, mistakes, two people at once, and help that is too much."]];
   const list = [];

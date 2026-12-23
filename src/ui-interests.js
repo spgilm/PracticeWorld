@@ -74,9 +74,41 @@ function suggestionCandidates() {
     out.push({ id: s.id, label: "Practice: " + s.title, open: () => openSkillsPractice(s.id), tried: tried("story-ended", s.id) });
   return out;
 }
+/** "Pick something for me": one thing at a time, only when someone asks. Nothing is saved. */
+function openPickForMe() {
+  const S = todaySuggestion,
+    dialog = dayWorkspace.open("Pick something for me"),
+    page = el("div");
+  dialog.classList.add("lessons", "pick-for-me");
+  dialog.append(page);
+  const all = suggestionCandidates().filter(c => c.open);
+  let last = null;
+  (function draw(focus) {
+    const pick = S.shuffle(all, last),
+      h = el("h3", "How about this?");
+    h.tabIndex = -1;
+    last = pick.id;
+    page.replaceChildren(
+      h,
+      el("p", pick.label, "pick-name"),
+      button(
+        "Open it",
+        () => {
+          dialog.close();
+          pick.open();
+        },
+        "vs-primary"
+      ),
+      button("Something else", () => draw(true)),
+      button("Nothing right now", () => dialog.close())
+    );
+    if (focus) h.focus();
+  })();
+}
 function suggestionCard() {
   const S = todaySuggestion,
     key = activityLog.dayKey(new Date());
+  if (!practiceSettings.flag(S.FLAG, true).get()) return null;
   let state = S.cleanState(null, key);
   try {
     state = S.cleanState(JSON.parse(localStorage.getItem(S.KEY) || "null"), key);

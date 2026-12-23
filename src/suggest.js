@@ -31,7 +31,14 @@ const todaySuggestion = (() => {
       hidden: raw.hidden === true
     };
   }
-  return { KEY, hash, pick, cleanState };
+  /** Someone can turn the daily idea off for good (item 423). On unless they do. */
+  const FLAG = "practiceworld.daily-idea.v1";
+  /** One of these at random, and not the one shown before. */
+  const shuffle = (list, last, random = Math.random) => {
+    const open = list.filter(x => x.id !== last);
+    return open.length ? open[Math.floor(random() * open.length)] : null;
+  };
+  return { KEY, FLAG, hash, pick, shuffle, cleanState };
 })();
 if (typeof module === "object" && module.exports) {
   globalThis.interestTags ||= require("./interests.js");

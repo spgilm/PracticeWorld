@@ -82,6 +82,46 @@ function openWordGames() {
       if (i) h.focus();
     })(0);
   }
+  /** What does it start with? (item 422): a picture, the word said aloud on request, and three letters. No grades and no levels. */
+  function first() {
+    const rounds = W.first(set, seed(), short);
+    (function ask(i) {
+      if (i >= rounds.length) return finish("That’s all six!", first);
+      const r = rounds[i],
+        h = title("What does it start with? " + (i + 1) + " of " + rounds.length),
+        say = status(),
+        list = el("div", undefined, "word-choices letter-choices"),
+        p = el("div", r.pic, "word-picture");
+      p.setAttribute("role", "img");
+      p.setAttribute("aria-label", "A picture. Press “Hear the word” to hear its name.");
+      for (const o of r.options)
+        list.append(
+          button(o, () => {
+            if (o !== r.letter) {
+              say.textContent = "Not " + o + ". Listen again and try another one.";
+              return;
+            }
+            say.textContent = "Yes. “" + r.word + "” starts with " + o + ".";
+            for (const b of list.children) b.disabled = true;
+            const n = button(i < rounds.length - 1 ? "Next" : "Finish", () => ask(i + 1), "vs-primary");
+            say.after(n);
+            n.focus();
+          })
+        );
+      page.replaceChildren(
+        ...(i ? [] : [setRow()]),
+        h,
+        p,
+        authoredLineButton("Hear the word", () => r.word),
+        button("Show me the word", () => {
+          say.textContent = r.word;
+        }),
+        list,
+        say
+      );
+      if (i) h.focus();
+    })(0);
+  }
   function odd() {
     const rounds = W.oddRounds(seed());
     (function ask(i) {
@@ -245,12 +285,13 @@ function openWordGames() {
     page.replaceChildren(setRow(), h, el("p", "Each picture is a clue. Tap one to go to its boxes."), clues, table, tools, say);
     paint();
   }
-  const games = { match, crossword, odd };
+  const games = { match, first, crossword, odd };
   dialog.append(
     pageChoices(
       "Games",
       [
         ["match", "Match a word"],
+        ["first", "First letters"],
         ["crossword", "Crossword"],
         ["odd", "Odd one out"]
       ],

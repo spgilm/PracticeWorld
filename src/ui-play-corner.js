@@ -4,8 +4,12 @@ const playCorner = (() => {
   const tiles = [];
   /** Small groups with a name are easier to choose from than one long list. A tile that no group names lands in Games. */
   const groups = [
-    { page: "play", title: "Games", ids: ["surprise", "memory", "find", "route", "sort", "jigsaw", "words", "together", "stickers"] },
-    { page: "play", title: "Make things", ids: ["paint", "comic", "music-maker", "make-story"] },
+    {
+      page: "play",
+      title: "Games",
+      ids: ["pick-for-me", "surprise", "memory", "find", "route", "sort", "jigsaw", "words", "together", "stickers"]
+    },
+    { page: "play", title: "Make things", ids: ["paint", "comic", "scene-maker", "music-maker", "make-story"] },
     { page: "play", title: "Garden, pets and a stand", ids: ["my-garden", "pet-school", "lemonade", "small-business"] },
     {
       page: "play",

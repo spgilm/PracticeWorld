@@ -10,7 +10,9 @@ function openMyGarden() {
     today = new Date(),
     when = G.season(today),
     v = G.visit(G.load(localStorage), today);
-  let s = v.state;
+  let s = v.state,
+    // The season the pictures show. Looking at another one changes nothing in the garden.
+    look = when;
   const keep = () => {
     if (!G.save(localStorage, s)) announce("This browser is not saving right now.");
   };
@@ -22,7 +24,7 @@ function openMyGarden() {
     const a = document.createElementNS(NS, "svg");
     a.setAttribute("viewBox", "0 0 120 130");
     a.setAttribute("aria-hidden", "true");
-    a.innerHTML = G.art(p, when === "winter");
+    a.innerHTML = G.art(p, look === "winter");
     return a;
   };
   function draw(focus) {
@@ -57,7 +59,21 @@ function openMyGarden() {
             draw(i);
           });
         b.disabled = wet;
-        tools.append(b);
+        tools.append(
+          b,
+          button("Take out the " + x.name.toLowerCase(), () => {
+            const old = s;
+            s = G.takeOut(s, i);
+            keep();
+            say.textContent = "Bed " + (i + 1) + " is empty now.";
+            draw(i);
+            undoNote("The " + x.name.toLowerCase() + " came out.", () => {
+              s = old;
+              keep();
+              draw(i);
+            });
+          })
+        );
       }
       bed.append(picture(p), h, el("p", p ? G.words[G.stage(p)] : "Ready for seeds", "vs-note"), tools);
       beds.append(bed);
@@ -87,8 +103,42 @@ function openMyGarden() {
       basket.append(row);
     }
     basket.append(el("p", "Money jar: " + fmt(s.jar) + ". Shared with neighbors: " + s.shared + "."));
+    const [sky, idea, then] = G.weather(today, when),
+      day = el("section", undefined, "garden-day"),
+      did = el("p", undefined, "vs-note"),
+      seasons = el("details", undefined, "garden-seasons");
+    did.setAttribute("role", "status");
+    day.append(
+      el("strong", "Today in the garden: "),
+      document.createTextNode(sky + " "),
+      button(idea, () => {
+        did.textContent = then;
+      }),
+      did
+    );
+    seasons.open = look !== when;
+    seasons.append(
+      el("summary", "Look at another season"),
+      pickRow(
+        "Season",
+        [
+          ["spring", "Spring", "🌷"],
+          ["summer", "Summer", "☀️"],
+          ["fall", "Fall", "🍂"],
+          ["winter", "Winter", "❄️"]
+        ],
+        () => [look],
+        id => {
+          look = id;
+          draw("season");
+        }
+      ),
+      el("p", "Grows fast in " + look + ": " + G.likes(look).join(", ").toLowerCase() + ".")
+    );
     page.replaceChildren(
       el("p", "Plants grow between your visits. You can come back tomorrow or next month. Nothing dies."),
+      day,
+      seasons,
       el(
         "p",
         {
@@ -103,7 +153,8 @@ function openMyGarden() {
       beds,
       basket
     );
-    if (focus === "basket") (basket.querySelector("button") || basket.querySelector("h3")).focus?.();
+    if (focus === "season") seasons.querySelector('[aria-pressed="true"]').focus();
+    else if (focus === "basket") (basket.querySelector("button") || basket.querySelector("h3")).focus?.();
     else if (focus !== undefined)
       (
         beds.children[focus].querySelector("button:not(:disabled)") || beds.children[(focus + 1) % G.PLOTS].querySelector("button")

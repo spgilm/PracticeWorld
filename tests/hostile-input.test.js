@@ -15,7 +15,7 @@ const size=v=>{ try { return JSON.stringify(v)?.length||0; } catch { return Infi
 test("there are plenty of hostile examples",()=>assert.ok(hostile.length>=30&&fields.length>=40));
 
 const cleaners={
-  "story maker":v=>need("story-maker").clean(v),comic:v=>need("comic").clean(v),painting:v=>need("paint").clean(v),garden:v=>need("garden").clean(v),"health cards":v=>need("health-cards").clean(v),"calm plan":v=>need("calm-plan").clean(v),goals:v=>need("goals").clean(v),"photo map":v=>need("photo-store").cleanMap(v),
+  "story maker":v=>need("story-maker").clean(v),comic:v=>need("comic").clean(v),"made picture":v=>need("scene-maker").clean(v,need("comic")),painting:v=>need("paint").clean(v),garden:v=>need("garden").clean(v),"health cards":v=>need("health-cards").clean(v),"calm plan":v=>need("calm-plan").clean(v),goals:v=>need("goals").clean(v),"photo map":v=>need("photo-store").cleanMap(v),
   "about me":v=>need("my-tools").cleanAbout(v),"my goals":v=>need("my-tools").cleanGoals(v),
   "team file":v=>need("team-dashboard").clean(v,{courses:["falls"],states:["MA"],shifts:[{id:"evening",steps:[1,2,3]}]}),"team plan":v=>need("team-plan").clean(v,{courses:["falls"]},["doctor"],need("team-dashboard").codeOK)
 };

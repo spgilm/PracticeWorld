@@ -24,9 +24,11 @@ const paintKit = (() => {
     ["#ffffff", "White"]
   ]);
   const sizes = Object.freeze([
+    [2, "Very thin"],
     [4, "Thin"],
     [12, "Medium"],
-    [28, "Thick"]
+    [28, "Thick"],
+    [52, "Very thick"]
   ]);
   const S = d => c => `<path d="${d}" fill="${c}"/>`,
     star = "M0 -40L11 -13L40 -12L17 6L25 34L0 18L-25 34L-17 6L-40 -12L-11 -13Z";

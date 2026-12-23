@@ -25,6 +25,7 @@ function openTogether(which) {
     ["four", "Four in a row", "🔵"],
     ["pairs", "Find the pairs", "🃏"],
     ["checkers", "Checkers", "🔴"],
+    ["cafe", "Café for two", "☕"],
     ["ask", "Questions to ask", "💬"]
   ];
   function menu(focus) {
@@ -101,11 +102,7 @@ function openTogether(which) {
       said,
       board,
       more,
-      again: () =>
-        more.replaceChildren(
-          button("Play again", start, "vs-primary"),
-          button("Pick another game", () => menu(true))
-        ),
+      again: () => (robot ? more.replaceChildren(button("Play again", start, "vs-primary")) : both(more, said, "Play again", start)),
       end(p) {
         turn.textContent =
           p === 3
@@ -121,7 +118,124 @@ function openTogether(which) {
       }
     };
   }
+  /** Two people decide together: it goes on when both have said yes, and one "stop" is enough to stop. */
+  function both(more, said, words, go) {
+    const yes = new Set(),
+      list = [1, 2].map(p => {
+        const b = button(nameOf(p) + ": " + words.toLowerCase(), () => {
+          if (yes.has(p)) yes.delete(p);
+          else yes.add(p);
+          b.setAttribute("aria-pressed", String(yes.has(p)));
+          if (yes.size === 2) return go();
+          said.textContent = yes.size ? nameOf(p) + " said yes. What about " + nameOf(T.other(p)) + "?" : "";
+        });
+        b.setAttribute("aria-pressed", "false");
+        return b;
+      });
+    more.replaceChildren(
+      ...list,
+      button("One of us wants to stop", () => {
+        said.textContent = "Then you stop. That’s always okay.";
+        more.replaceChildren(button("Pick another game", () => menu(true)));
+        more.firstChild.focus();
+      })
+    );
+  }
   const pause = () => (still() ? 350 : 1100);
+  function cafe() {
+    const C = T.cafe,
+      t = table("Café for two", cafe),
+      order = el("div", undefined, "cafe-order"),
+      tray = el("p", undefined, "cafe-tray"),
+      shelf = el("div", undefined, "goal-grid"),
+      rest = button("Take a break", () => {
+        paused = !paused;
+        rest.textContent = paused ? "Go on" : "Take a break";
+        rest.setAttribute("aria-pressed", String(paused));
+        t.said.textContent = paused ? "A break. The customers can wait." : "";
+        draw();
+        if (!paused) turn();
+      });
+    let s = C.start(),
+      paused = false;
+    rest.setAttribute("aria-pressed", "false");
+    function draw() {
+      const mine = !robot || C.maker(s) === 1,
+        list = el("ul");
+      for (const id of s.order) {
+        const [, name, pic] = C.find(id),
+          li = el("li", pic + " " + name + (s.made.includes(id) ? ", done" : ""));
+        li.classList.toggle("is-made", s.made.includes(id));
+        list.append(li);
+      }
+      order.replaceChildren(
+        el("strong", "Order " + (s.orders + 1)),
+        list,
+        authoredLineButton("Read it out", () => "One " + C.words(s) + ", please.")
+      );
+      tray.textContent = "On the tray: " + (s.made.map(id => C.find(id)[1].toLowerCase()).join(", ") || "nothing yet") + ".";
+      shelf.replaceChildren(
+        ...C.menu.map(([id, name, pic]) => {
+          const b = button("", () => put(id), "goal-tile");
+          b.dataset.thing = id;
+          b.append(el("span", pic, "goal-pic"), el("span", name));
+          b.disabled = paused || !mine || s.made.includes(id);
+          return b;
+        })
+      );
+      t.turn.textContent = paused
+        ? "You’re on a break."
+        : robot
+          ? s.reader === 1
+            ? "You read the order. " + robot + " makes it."
+            : robot + " reads the order. You make it."
+          : nameOf(s.reader) + " reads the order. " + nameOf(C.maker(s)) + " makes it.";
+    }
+    function put(id, focus = true) {
+      const before = s;
+      s = C.put(s, id);
+      t.said.textContent =
+        s === before ? C.find(id)[1] + " isn’t on this order. You can listen again." : C.find(id)[1] + " is on the tray.";
+      draw();
+      if (C.ready(s)) return finished();
+      if (focus) (shelf.querySelector('[data-thing="' + id + '"]:not(:disabled)') || shelf.querySelector("button:not(:disabled)"))?.focus();
+    }
+    function finished() {
+      globalThis.practiceEvents?.emit("game-tried", { id: "together" });
+      t.said.textContent = "Order " + (s.orders + 1) + " is ready. The customer says thank you!";
+      const go = () => {
+        s = C.next(s);
+        t.more.replaceChildren(rest);
+        t.said.textContent = "You swapped jobs.";
+        draw();
+        turn();
+        (shelf.querySelector("button:not(:disabled)") || rest).focus();
+      };
+      if (robot)
+        t.more.replaceChildren(
+          button("Swap jobs, one more order", go, "vs-primary"),
+          button("That’s enough for me", () => menu(true))
+        );
+      else both(t.more, t.said, "One more order", go);
+      t.more.firstChild.focus();
+    }
+    /** A character makes the order one thing at a time. */
+    function turn() {
+      if (!robot || C.maker(s) === 1 || paused) return;
+      later(() => {
+        if (paused) return;
+        const left = s.order.find(id => !s.made.includes(id));
+        if (!left) return;
+        put(left, false);
+        if (!C.ready(s)) turn();
+      }, pause() + 500);
+    }
+    t.board.append(order, tray, shelf);
+    t.more.append(rest);
+    t.said.textContent = "There’s no clock. You can take a break at any time.";
+    draw();
+    turn();
+  }
   function four() {
     const F = T.four,
       t = table("Four in a row", four);
@@ -351,7 +465,7 @@ function openTogether(which) {
         })
       );
   }
-  const play = id => ({ four, pairs, checkers, ask })[id]();
+  const play = id => ({ four, pairs, checkers, cafe, ask })[id]();
   if (games.some(g => g[0] === which)) play(which);
   else menu();
 }

@@ -100,15 +100,21 @@ const comicKit = (() => {
   /** Any saved or shared value made safe, or null when there is no comic in it. */
   function clean(raw) {
     if (!raw || typeof raw !== "object" || !Array.isArray(raw.boxes) || !raw.boxes.length) return null;
-    const boxes = raw.boxes.slice(0, BOXES).map(b => ({
+    const tidy = b => ({
       place: one(b?.place, places, "home"),
       text: line(b?.text, LINE),
       who: (Array.isArray(b?.who) ? b.who : [])
         .filter(p => people.includes(p?.n))
         .slice(0, 2)
         .map(p => ({ n: p.n, m: one(p.m, moods, ""), d: one(p.d, doings, ""), say: line(p.say, SAY) }))
-    }));
-    return { id: typeof raw.id === "string" && /^c\d{1,15}$/.test(raw.id) ? raw.id : "", title: line(raw.title, TITLE), boxes };
+    });
+    return {
+      id: typeof raw.id === "string" && /^c\d{1,15}$/.test(raw.id) ? raw.id : "",
+      title: line(raw.title, TITLE),
+      boxes: raw.boxes.slice(0, BOXES).map(tidy),
+      // Another way it could end (item 415): one more box, only when the person made one.
+      ...(raw.other && typeof raw.other === "object" && !Array.isArray(raw.other) ? { other: tidy(raw.other) } : {})
+    };
   }
   const nameOf = n => (n === "Player" ? "Me" : n),
     wordFor = (list, v) => (list.find(x => x[0] === v) || ["", "", ""])[1];
@@ -138,7 +144,10 @@ const comicKit = (() => {
       (b.text ? b.text : "")
     );
   }
-  const read = c => (c.title ? c.title + ". " : "") + c.boxes.map((b, i) => say(b, i).trim()).join(" ");
+  const read = c =>
+    (c.title ? c.title + ". " : "") +
+    c.boxes.map((b, i) => say(b, i).trim()).join(" ") +
+    (c.other ? " Or it could end like this. " + say(c.other, c.boxes.length - 1).trim() : "");
   const p = (n, m, d, s) => ({ n, m, d, say: s });
   /** Three starting points. Everything in them can be changed. */
   const ideas = Object.freeze([
@@ -202,17 +211,21 @@ const comicKit = (() => {
   };
   /** The comic as the start of a story: each box is a part, with two things to do left for the person to write. */
   function toStory(c, storyPlaces, storyPeople) {
+    // Another ending becomes one more part, and the part before the end can go to either one.
+    const boxes = c.other ? [...c.boxes, c.other] : c.boxes,
+      last = c.boxes.length - 1,
+      next = (i, way) => (i >= last ? "end" : c.other && i === last - 1 && way ? last + 1 : i + 1);
     return {
       id: "",
       title: c.title || "My comic",
       place: storyPlaces.includes(c.boxes[0].place) ? c.boxes[0].place : "home",
-      cast: [...new Set(c.boxes.flatMap(b => b.who.map(x => x.n)))].filter(n => storyPeople.includes(n)).slice(0, 2),
+      cast: [...new Set(boxes.flatMap(b => b.who.map(x => x.n)))].filter(n => storyPeople.includes(n)).slice(0, 2),
       ending: c.boxes.at(-1).text || "",
-      parts: c.boxes.map((b, i, all) => ({
+      parts: boxes.map((b, i) => ({
         text: [b.text, ...b.who.filter(x => x.say).map(x => (x.n === "Player" ? "You say" : x.n + " says") + ", “" + x.say + "”")]
           .filter(Boolean)
           .join(" "),
-        choices: [0, 1].map(() => ({ label: "", result: "", next: i + 1 < all.length ? i + 1 : "end" }))
+        choices: [0, 1].map(way => ({ label: "", result: "", next: next(i, way) }))
       }))
     };
   }

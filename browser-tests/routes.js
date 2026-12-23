@@ -13,7 +13,7 @@ const EXTRA=[
 /** One step deeper: a function and the thing it opens. */
 const INSIDE=[
   ["openApartment","kitchen"],["openApartment","bathroom"],["openTogether","four"],["openTogether","checkers"],["openTogether","pairs"],["openCookAlong","pancakes"],
-  ["openTownPlace","station"],["openTownPlace","rides"],["openStreet","thrift"],
+  ["openTogether","cafe"],["openTownPlace","station"],["openTownPlace","rides"],["openStreet","thrift"],
   ["openKits","swap"],["openKits","receipt"],["openKits","meals"],["openKits","mail"],["openKits","places"],["openKits","homes"],["openKits","fullday"],["openKits","plan"],["openKits","stops"],["openKits","route"],["openKits","board"],["openKits","booking"],["openKits","voteplan"],["openKits","clinicday"],["openKits","weather"],["openKits","meant"],["openKits","okay"],["openKits","dates"],["openKits","checkin"],["openKits","feelings"],["openKits","threejobs"],["openKits","form"],["openKits","payslip"],["openKits","month"],["openKits","bankletter"],["openKits","inbox"],["openKits","permissions"],["openKits","recover"],["openKits","settings"],["openKits","twoshops"],["openKits","draft"],["openKits","trouble"],["openKits","lostplan"],["openKits","letter"],["openKits","clear"],["openKits","goinghome"],["openKits","label"],["openKits","allergy"],
   ["openDecide","job"],["openLetterBuilder","landlord"],
   ["openHealthCards","hospital"],
@@ -31,6 +31,7 @@ const INSIDE=[
 const DEEP={
   "lessons-student":[["openLessons","student"]], "lessons-staff":[["openLessons","staff"]], situations:[["openLessons","student",true]],
   situation:[["openLessons","student",true],"Join a conversation"], "staff-practice":[["showStaff"]], workday:[["openWorkday"],"Food service"],
+  "picture-edit":[["openSceneMaker"],"Surprise me"], "picture-kept":[["openSceneMaker"],"Start with the park","Keep my picture"], "street-clues":[["openStreet","cafe"],"Follow some clues"],
   chapter:[["openChapters","first-job",0]], "my-stories":[["openSkillsPractice","skill-first-day"],"Put on my list","Back to scenarios","My stories"],
   "kit-card":[["openKits","care"],"Knock and wait for my answer","Next","Skip this part","Skip this part","See my card"], "kit-compare":[["openKits","homes"],"Go and look","Look at the next one","See them side by side"],
   "staff-talk":[["openStaffAcademy"],'[data-tool="talks"]',"[data-item]"], shift:[["openStaffAcademy"],'[data-tool="shift"]',"[data-shift]"]

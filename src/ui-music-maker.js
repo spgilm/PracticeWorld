@@ -113,6 +113,16 @@ function openMusicMaker() {
     saved = el("div", undefined, "song-saved");
   lights.setAttribute("aria-hidden", "true");
   for (let i = 0; i < M.STEPS; i++) lights.append(el("span", String(i + 1)));
+  let feel = false;
+  const shake = button("Feel the beat", () => {
+    feel = !feel;
+    shake.setAttribute("aria-pressed", String(feel));
+    say.textContent = feel ? "Your phone shakes with the beat." : "No shaking.";
+    if (feel) navigator.vibrate(35);
+    else navigator.vibrate(0);
+  });
+  shake.setAttribute("aria-pressed", "false");
+  shake.hidden = typeof navigator.vibrate !== "function" || !matchMedia("(pointer: coarse)").matches;
   const play = button("Play", () => (songPlayer.playing ? halt() : begin()), "vs-primary song-play");
   function halt() {
     songPlayer.stop();
@@ -128,6 +138,8 @@ function openMusicMaker() {
       step => {
         beat = step;
         light();
+        // A short shake on each beat that has a sound, on a phone that can (item 413).
+        if (feel && Object.values(song.beats).some(row => row[step])) navigator.vibrate(35);
       }
     );
     play.textContent = "Stop";

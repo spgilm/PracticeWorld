@@ -204,13 +204,25 @@ function renderPersonal() {
           if (r.trick) announce("Your " + personal.pet + " learned a trick: " + r.trick[1] + "!");
           act("petAction", id);
         });
+      add("Just sit with my pet", () => {
+        const word = petCare.near(personal.pet, new Date());
+        announce(word);
+        const say = info.querySelector(".pet-near") || el("p", undefined, "pet-near");
+        say.textContent = word;
+        info.prepend(say);
+      });
       add("No pet", () => act("pet", null));
       const grown = petCare.stage(pet.careDays.length),
         known = petCare.learned(pet.plays);
       const info = el("div", undefined, "pet-growth");
       info.append(
         el("p", "Stage: " + grown + " · Cared for on " + pet.careDays.length + " day" + (pet.careDays.length === 1 ? "" : "s") + "."),
-        el("p", known.length ? "Tricks: " + known.map(t => t[1]).join(", ") + "." : "Play together to teach a first trick.", "vs-note")
+        el(
+          "p",
+          (known.length ? "Tricks: " + known.map(t => t[1]).join(", ") + "." : "Play together to teach a first trick.") +
+            " It’s glad to see you, whenever you come.",
+          "vs-note"
+        )
       );
       const bring = el("label", "Bring my pet on outings to the park and town"),
         box = el("input");

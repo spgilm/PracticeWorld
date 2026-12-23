@@ -7,6 +7,8 @@ The earlier inventory below groups modules by ownership. Domain and UI contracts
 ## Shell and shared UI
 
 - [app.js](../src/app.js) — Owns global session variables, shell DOM helpers, home/reset, mode dispatch, venue return and legacy DSP/Communication Lab rendering. `browseSection(id,title,...nodes)` wraps a home-screen catalog group in a collapsible, remembered-state `<details>` (open by default; folded state keyed per-group in `localStorage` under `practiceworld.catalogOpen.<id>`); the home-screen "Fold all groups closed"/"Open all groups" controls just set every such `<details>`'s `open` property directly, which fires each section's own listener and persists the result the same way as folding one group by hand.
+- [scene-maker.js](../src/scene-maker.js) — The picture maker: a place, a season, people and things in nine spots, the picture in words, and what is kept (items 421 and 425).
+- [ui-scene-maker.js](../src/ui-scene-maker.js) — The picture maker’s screens, and the PNG file made on the device (items 421 and 425).
 - [ui-utils.js](../src/ui-utils.js) — Pure scan next-control selection, message command enabled state and per-traversal visibility caching; browser-only authored speech button and action-focus recovery helpers.
 - [visual.js](../src/visual.js) — Shared authored illustrations and action decoration; accessible names remain native text.
 - [ui-cartoon.js](../src/ui-cartoon.js) — Cartoon stickers, Morgan portrait, scenic welcome and visual tiles.
@@ -387,7 +389,7 @@ One line from the top of each file. Most of these load only when someone opens t
 - [visit.js](../src/visit.js) — "See the project in 2 minutes": seven stops for someone looking at the work, such as an employer.
 - [voting.js](../src/voting.js) — Voting practice (roadmap item 151): the path from signing up to the sticker, and a pretend town ballot.
 - [weather.js](../src/weather.js) — Made-up weather for the town (roadmap item 123).
-- [word-games.js](../src/word-games.js) — Match a word to a picture, a small crossword with picture clues, and odd one out (roadmap item 174).
+- [word-games.js](../src/word-games.js) — Match a word to a picture, first letters, a small crossword with picture clues, and odd one out (roadmap item 174).
 - [work-supports.js](../src/work-supports.js) — Changes people ask for at work, each with words to say (roadmap item 166).
 - [work-week.js](../src/work-week.js) — Five short days in one job (roadmap item 161).
 - [workday-sim.js](../src/workday-sim.js) — A full workday: get there, clock in, four tasks from your job track, a break, a change, asking for help and clocking out.

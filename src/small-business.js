@@ -118,6 +118,10 @@ const smallBusiness = (() => {
     if (e.kept < 0) return "You spent more than you made today. You can still sell what’s left, so buy less next time.";
     return "You have " + s.stock + " left. They will be there next time, so you can buy less.";
   }
+  /** What people at the market ask about on a day. Having it brings two more buyers. */
+  const wish = (day, seed = 0) => goods[(day * 2 + seed + 1) % goods.length];
+  /** Sell something else from now on. Money, days and the loan stay. What is left on the table is given away. */
+  const change = (s, good) => (find(good) && good !== s.good ? { ...s, good, stock: 0 } : s);
   const weatherOn = (day, seed = 0) => weather[(day * 3 + seed) % weather.length];
   function clean(raw) {
     const num = (v, max) => Number.isInteger(v) && v >= 0 && v <= max;
@@ -159,6 +163,8 @@ const smallBusiness = (() => {
     }
   };
   return {
+    wish,
+    change,
     KEY,
     START,
     TABLE,

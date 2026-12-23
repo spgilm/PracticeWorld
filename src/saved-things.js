@@ -12,7 +12,7 @@ const savedThings = (() => {
         id: "day",
         title: "My day and routines",
         about: "Your day, your steps, chores and your tools, with About me.",
-        keys: ["myday", "myday.v2.*", "mytools.v1", "chores.v1", "suggest.v1"]
+        keys: ["myday", "myday.v2.*", "mytools.v1", "chores.v1", "suggest.v1", "daily-idea.v1"]
       },
       {
         id: "stories",
@@ -57,8 +57,19 @@ const savedThings = (() => {
       {
         id: "made",
         title: "Things you made",
-        about: "Paintings, comics, songs, memory pages, your apartment, garden and pet.",
-        keys: ["paint.v1", "comics.v1", "songs.v1", "memory-pages.v1", "apartment.v1", "garden.v1", "pet.v1", "pet-school.v1", "avatar.v1"]
+        about: "Paintings, comics, pictures, songs, memory pages, your apartment, garden and pet.",
+        keys: [
+          "paint.v1",
+          "comics.v1",
+          "scenes.v1",
+          "songs.v1",
+          "memory-pages.v1",
+          "apartment.v1",
+          "garden.v1",
+          "pet.v1",
+          "pet-school.v1",
+          "avatar.v1"
+        ]
       },
       {
         id: "play",

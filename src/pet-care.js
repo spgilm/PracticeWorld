@@ -38,6 +38,16 @@ const petCare = (() => {
     const now = learned(next.plays);
     return { state: next, trick: now.length > before ? now.at(-1) : null };
   }
+  /** What happens when someone just sits with a pet. It changes with the day and counts for nothing (item 418). */
+  const quiet = Object.freeze({
+    cat: ["The cat sits next to you and shuts its eyes.", "The cat looks out of the window. You look, too."],
+    dog: ["The dog puts its head on your foot.", "The dog sighs and stretches out next to you."],
+    rabbit: ["The rabbit chews slowly and watches you.", "The rabbit hops once and sits down again."],
+    bird: ["The bird sings three notes and stops.", "The bird fluffs up and gets round."],
+    "guinea pig": ["The guinea pig makes small happy sounds.", "The guinea pig hides in the hay. One eye looks out."],
+    turtle: ["The turtle takes four steps. It’s in no hurry.", "The turtle puts out its neck in the sun."]
+  });
+  const near = (kind, date = new Date()) => (quiet[kind] || ["You sit quietly for a while."])[date.getDate() % (quiet[kind]?.length || 1)];
   const choose = (state, kind) => ({ ...clean(state), kind: kinds.includes(kind) ? kind : null });
   const vetVisit = Object.freeze({
     id: "pet-vet",
@@ -333,7 +343,7 @@ const petCare = (() => {
       localStorage.setItem(KEY, JSON.stringify(clean(state)));
     } catch {}
   };
-  return { KEY, kinds, tricks, dayKey, fresh, clean, stage, learned, care, choose, vetVisit, art, load, save };
+  return { near, KEY, kinds, tricks, dayKey, fresh, clean, stage, learned, care, choose, vetVisit, art, load, save };
 })();
 if (typeof module === "object" && module.exports) module.exports = petCare;
 else globalThis.petCare = petCare;

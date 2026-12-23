@@ -77,6 +77,38 @@ function openSmallBusiness() {
           ? "Your money is gone and the table is empty. That happens. Robin at the center lends you one pack. You pay it back when you sell."
           : "One pack makes " + g.pack + ". It costs " + B.fmt(g.cost) + ". You have " + B.fmt(s.cash) + "."
       ),
+      el(
+        "p",
+        "Looking ahead: " + B.weatherOn(s.day, seed)[1] + " People have asked for " + B.wish(s.day, seed).name.toLowerCase() + ".",
+        "vs-note"
+      ),
+      ...(s.day
+        ? [
+            button("Sell something else", () => {
+              const h2 = title("What will you sell now?");
+              page.replaceChildren(
+                top(),
+                h2,
+                el(
+                  "p",
+                  s.stock ? "What’s left on your table goes to the snack table at the center." : "Your money and your days stay the same."
+                ),
+                pickRow(
+                  "What will you sell now?",
+                  B.goods.map(x => [x.id, x.name, x.pic]),
+                  () => [s.good],
+                  id => {
+                    s = B.change(s, id);
+                    keep();
+                    make();
+                  }
+                ),
+                button("Keep selling " + g.name.toLowerCase(), make)
+              );
+              h2.focus();
+            })
+          ]
+        : []),
       el("h4", "How many packs of supplies?"),
       pickRow(
         "Packs of supplies",
@@ -133,7 +165,7 @@ function openSmallBusiness() {
           () => {
             for (const b of list.children) b.disabled = true;
             say.textContent = then;
-            s = B.market(s, price, w[2], [extra, cents]);
+            s = B.market(s, price, w[2], [extra + (B.wish(s.day, seed).id === s.good ? 2 : 0), cents]);
             keep();
             const next = button("Count my money", count, "vs-primary");
             say.after(next);

@@ -23,6 +23,7 @@ const practiceDoors = (() => {
     cookAlong: ["openCookAlong"],
     garden: ["openMyGarden"],
     comic: ["openComicMaker", "openSharedComic"],
+    sceneMaker: ["openSceneMaker"],
     surprise: ["openSurprise"],
     petSchool: ["openPetSchool"],
     street: ["openStreet", "openTownMap", "openMapApp", "openRideBooking"],
@@ -113,11 +114,13 @@ if (typeof window !== "undefined") {
     ["main-street", "Main Street", "town", "sun", () => openMainStreet()],
     ["paint", "Paint studio", "pen", "rose", () => openPaint()],
     ["comic", "Comic maker", "talk", "sun", () => openComicMaker()],
+    ["scene-maker", "Picture maker", "town", "mint", () => openSceneMaker()],
     ["jigsaw", "Jigsaw puzzles", "adjust", "sky", () => openJigsaw()],
     ["words", "Word and picture games", "book", "mint", () => openWordGames()],
     ["together", "Play together", "heart", "lilac", () => openTogether()],
     ["my-garden", "My garden", "quiet", "mint", () => openMyGarden()],
     ["pet-school", "Pet school", "pet", "sun", () => openPetSchool()],
+    ["pick-for-me", "Pick something for me", "yes", "lilac", () => openPickForMe()],
     ["surprise", "Today’s surprise", "play", "rose", () => openSurprise()],
     ["cook-along", "Cook it on screen", "cafe", "rose", () => openCookAlong()],
     ["phone-safety", "Phone and online, hands on", "play", "sky", () => openKits("phone")],
@@ -209,6 +212,14 @@ if (typeof window !== "undefined") {
     type: "toggle",
     get: remember.get,
     set: remember.set
+  });
+  const idea = practiceSettings.flag("practiceworld.daily-idea.v1", true);
+  practiceSettings.register({
+    id: "daily-idea",
+    label: "An idea for today on the Play page",
+    type: "toggle",
+    get: idea.get,
+    set: idea.set
   });
   const actions = [
     ["tour", "Show me around", () => openTour()],
