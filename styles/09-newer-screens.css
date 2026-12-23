@@ -569,7 +569,7 @@ body.large .chapter-words{grid-column:1/3}
 .hobby-side>p{margin:8px 0}
 .hobby-count{font-weight:700}
 .hobby-buttons{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
-.pw-workspace .hobby-buttons>button{flex:1 1 9rem;min-width:min-content;margin:0;text-align:center}
+.pw-workspace .hobby-buttons>button{flex:1 1 9rem;min-width:min-content;max-width:100%;margin:0;text-align:center}
 .hobby-keys{margin-top:14px}
 .hobby-keys[hidden]{display:none}
 .hobby-keys>:not(summary){margin-inline:12px}

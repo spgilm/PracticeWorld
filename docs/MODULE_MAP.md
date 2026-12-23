@@ -30,7 +30,7 @@ Sizes are what a visitor downloads: without comments, and after compression. The
 | **picks** | – | [ui-pick-row.js](../src/ui-pick-row.js) | 0.7 KB | 0.3 KB |
 | **paint** | – | [paint.js](../src/paint.js) | 12.8 KB | 5.3 KB |
 | **hobbyBase** | – | [hobby-rules.js](../src/hobby-rules.js), [ui-hobby-play.js](../src/ui-hobby-play.js) | 11.8 KB | 4.9 KB |
-| **fishing** | hobbyBase | [ui-fishing.js](../src/ui-fishing.js) | 7.8 KB | 3.4 KB |
+| **fishing** | hobbyBase | [ui-fishing.js](../src/ui-fishing.js) | 7.9 KB | 3.4 KB |
 | **miniGolf** | hobbyBase, picks | [ui-golf.js](../src/ui-golf.js) | 9.6 KB | 3.8 KB |
 | **bowling** | hobbyBase, picks | [ui-bowling.js](../src/ui-bowling.js) | 9.5 KB | 4.0 KB |
 | **paintStudio** | picks, paint | [ui-paint.js](../src/ui-paint.js) | 9.8 KB | 3.6 KB |

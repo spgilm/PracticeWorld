@@ -181,7 +181,9 @@ const fishingGame = (() => {
     }
     /** What someone can do beside the picture. */
     function actions() {
-      const parts = [],
+      // These buttons are new each time. Someone on a keyboard goes on from the one that takes the old one's place.
+      const here = [side, keys].some(box => box.contains(document.activeElement)),
+        parts = [],
         title = el("h3", got ? (got === "boot" ? "An old boot" : R.fish[got][0]) : at ? spot[1] : "Where will you cast?");
       title.tabIndex = -1;
       parts.push(title);
@@ -220,6 +222,7 @@ const fishingGame = (() => {
         el("p", "In real life, most adults need a fishing license. Ask where you live.", "vs-note")
       );
       keys.hidden = !!got || !!at;
+      if (here) (side.querySelector(".hobby-buttons button") || title).focus({ preventScroll: true });
     }
     keys.append(hobbyPlay.group("Where to cast", ...R.spots.map(([, words, x, y]) => button(words, () => cast(x, y)))));
     draw();

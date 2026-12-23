@@ -79,6 +79,13 @@ test("fishing: tap the water, pull it in, let it go, and meet everyone over time
   await expect(d.locator(".fish-book summary")).toHaveText("Fish you have met: 2 of 8");
   await page.keyboard.press("Escape"); await expect(d).toHaveCount(0);
 });
+test("fishing with only a keyboard keeps its place from cast to catch",async({page})=>{
+  await page.goto(url); await page.evaluate(()=>mainPages.show("hobbies")); await key(page,page.locator('#screen [data-tile="fishing"]'));
+  const d=page.getByRole("dialog",{name:"Lakeside fishing"});
+  await key(page,d.getByRole("button",{name:"By the boat"})); await expect(d.getByRole("button",{name:"Pull it in"})).toBeFocused();
+  await page.keyboard.press("Enter"); await expect(d.getByRole("button",{name:"Let it go"})).toBeFocused();
+  await page.keyboard.press("Enter"); await expect(d.getByRole("heading",{name:"Where will you cast?"})).toBeFocused();
+});
 test("the lake fills its place, and nobody is cut off at the edge",async({page})=>{
   for(const width of [320,600,1280]){
     await page.setViewportSize({width,height:844}); const d=await start(page,"openFishing","Lakeside fishing");

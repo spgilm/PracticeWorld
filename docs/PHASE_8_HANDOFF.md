@@ -10,7 +10,7 @@ For whoever works on this next. It says how things are **now**. What each sessio
 2. Fetch main. Someone else may have worked on it an hour ago.
 3. Look at **Next** at the end of this page.
 
-**Where things stand, December 23, 2026.** Items 1–500 are built, except the ones that need a person ([list](roadmap/after-500.md)). The whole app was then looked over: every screen in pictures, every button pressed, the code and the documents. [The review](REVIEW-2026-12-23.md) says what was found, what was fixed and what is still weak. The same day the layout was rebuilt from [an evaluation for people with IDD](UX-EVALUATION-2026-12-23.md): one menu that never moves, a Home with five choices, and Practice sorted by part of life.
+**Where things stand, December 23, 2026.** Items 1–500 are built, except the ones that need a person ([list](roadmap/after-500.md)). The whole app was then looked over: every screen in pictures, every button pressed, the code and the documents. [The review](REVIEW-2026-12-23.md) says what was found, what was fixed and what is still weak. The same day the layout was rebuilt from [an evaluation for people with IDD](UX-EVALUATION-2026-12-23.md): one menu that never moves, and four pictures on every page with the rest under See more. What someone uses most comes first the next time they open the app. Fishing, mini golf and bowling are played by touching the picture.
 
 | In the app | | |
 | --- | --- | --- |
@@ -101,8 +101,9 @@ Team files from staff hold a code instead of a name. They are read into the view
 [After item 500](roadmap/after-500.md) has the order. In short:
 
 1. Fix what Sean finds on his phone.
-2. Join the older town activities (café, groceries, room, picnic) with the newer ones. **Ask Sean first.**
-3. Load the styles and the stories of a big part when that part opens.
-4. Ten states have an open question: AR, GA, IA, MI, NC, NV, OR, TX, UT and VT. Look again in the new year, at official pages only.
+2. The older Play screens that are still rows of buttons: the photography walk, the pet lounge, the creative studio and the community garden. Fishing, golf and bowling show how to do it by touch (`src/ui-hobby-play.js`).
+3. Join the older activities with the newer ones that do the same: Music studio and Music maker, Creative studio and Paint studio, Community garden and My garden, and the older café, groceries, room and picnic. **Ask Sean first.**
+4. Load the styles and the stories of a big part when that part opens.
+5. Ten states have an open question: AR, GA, IA, MI, NC, NV, OR, TX, UT and VT. Look again in the new year, at official pages only.
 
 **Don't suggest again:** the one-page project sheet, or calling it version 2. Sean dropped both.
