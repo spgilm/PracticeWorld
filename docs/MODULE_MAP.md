@@ -7,7 +7,7 @@ Sizes are what a visitor downloads: without comments, and after compression. The
 | At the start | Files | Size | Compressed |
 | --- | --- | --- | --- |
 | Scripts | 109 (joined into 4) | 733.8 KB | 225.2 KB |
-| Styles | 9 (joined into 1) | 279.6 KB | 61.2 KB |
+| Styles | 9 (joined into 1) | 279.9 KB | 61.3 KB |
 
 | Group | Loads first | Files | Size | Compressed |
 | --- | --- | --- | --- | --- |
@@ -23,7 +23,7 @@ Sizes are what a visitor downloads: without comments, and after compression. The
 | **switchKeyboard** | – | [switch-keyboard.js](../src/switch-keyboard.js), [ui-switch-keyboard.js](../src/ui-switch-keyboard.js) | 8.1 KB | 3.4 KB |
 | **storyMaker** | player, linkCode | [story-maker.js](../src/story-maker.js), [ui-story-maker.js](../src/ui-story-maker.js) | 17.7 KB | 6.4 KB |
 | **phone** | games, talk | [practice-phone.js](../src/practice-phone.js), [scam-check.js](../src/scam-check.js), [sign-in-practice.js](../src/sign-in-practice.js), [fix-it.js](../src/fix-it.js), [online-shop.js](../src/online-shop.js), [pay-list.js](../src/pay-list.js), [bank-app.js](../src/bank-app.js), [ai-smarts.js](../src/ai-smarts.js), [sharing-circles.js](../src/sharing-circles.js), [ui-phone-apps.js](../src/ui-phone-apps.js), [ui-practice-phone.js](../src/ui-practice-phone.js) | 58.3 KB | 19.9 KB |
-| **jobTasks** | games, townArt | [job-tasks.js](../src/job-tasks.js), [ui-job-tasks.js](../src/ui-job-tasks.js) | 23.7 KB | 8.6 KB |
+| **jobTasks** | games, townArt | [job-tasks.js](../src/job-tasks.js), [ui-job-tasks.js](../src/ui-job-tasks.js) | 23.8 KB | 8.6 KB |
 | **snacks** | – | [ui-cafe-play.js](../src/ui-cafe-play.js), [ui-market-play.js](../src/ui-market-play.js) | 14.3 KB | 4.6 KB |
 | **musicMaker** | – | [music-maker.js](../src/music-maker.js), [ui-music-maker.js](../src/ui-music-maker.js) | 11.2 KB | 4.3 KB |
 | **health** | picks | [body-map.js](../src/body-map.js), [health-cards.js](../src/health-cards.js), [food-labels.js](../src/food-labels.js), [calm-plan.js](../src/calm-plan.js), [ui-health.js](../src/ui-health.js) | 30.5 KB | 10.7 KB |

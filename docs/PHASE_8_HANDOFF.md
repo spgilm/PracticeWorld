@@ -2,19 +2,36 @@
 
 This checkpoint covers the transfer from Claude through the Phase 8 Codex passes. [Current main](https://github.com/spgilm/PracticeWorld/commits/main/) and [GitHub Actions](https://github.com/spgilm/PracticeWorld/actions/workflows/test.yml?query=branch%3Amain) take priority over this snapshot. Read [CLAUDE.md](../CLAUDE.md) for working preferences and [the full roadmap](ROADMAP.md) for decisions.
 
-## Start here · December 23, 2026, morning (Claude): Wave 21
+## Start here · December 23, 2026, morning (Claude): Waves 21 to 25
 
-The overnight work (`cd5c0a5`, `45edf3a`, `2773c8e`) passed every job but one: two files weren't formatted. `5b1519e` formats them, so it can go live. **Tip for Codex:** without Prettier at hand, the `tidy` job prints the exact changes it wants. Apply those, because one unformatted file keeps a whole commit off the live site.
+The overnight work (`cd5c0a5`, `45edf3a`, `2773c8e`) passed every job but one: two files weren't formatted. `5b1519e` formatted them, and it went live. **Tip for Codex:** without Prettier at hand, the `tidy` job prints the exact changes it wants. Apply those, because one unformatted file keeps a whole commit off the live site.
 
-[Wave 21](roadmap/wave-21-later-and-together.md) is new: 39 stories in five groups (getting older, living with someone, being the one who helps, support staff, messages that go wrong), twelve hands-on activities with a new "Living together and getting help" tile, and a later scene for each story. The page lists every source.
+**New this morning**
 
-[Wave 22](roadmap/wave-22-long-stories.md) adds two chapter series of five chapters each, "A new helper" and "Sharing a home". [Wave 23](roadmap/wave-23-more-jobs.md) adds six jobs and eight stories about work that fits. [Wave 24](roadmap/wave-24-everyday-support.md) adds three staff courses: personal care, doctor visits and the support plan. That makes 47. [Wave 25](roadmap/wave-25-my-choice.md) adds "My life, my choice": twelve stories and seven hands-on activities about adult decisions.
+| Wave | What | Where |
+| --- | --- | --- |
+| [21](roadmap/wave-21-later-and-together.md) | 39 stories (getting older, living with someone, helping, support staff, messages that go wrong), twelve activities, three staff courses | `stories-years.js`, `stories-support.js`, `stories-messages.js`, `kits-support.js`, `staff-courses-life.js` |
+| [22](roadmap/wave-22-long-stories.md) | Two chapter series: "A new helper" and "Sharing a home" | `chapters-home.js` |
+| [23](roadmap/wave-23-more-jobs.md) | Six more jobs (21 now), eight stories about work that fits | `stories-morejobs.js`, `job-tasks.js`, `careers.js`, `day.js` |
+| [24](roadmap/wave-24-everyday-support.md) | Three staff courses: personal care, doctor visits, the support plan (47 now) | `staff-courses-care.js`, `staff-lang-care.js` |
+| [25](roadmap/wave-25-my-choice.md) | "My life, my choice": twelve stories and seven activities | `stories-choices.js`, `kits-choice.js` |
+
+Also new: the chapter list has pictures, each job has a button to its hands-on task, and story titles take a quarter less space in the first download.
+
+**The checks are faster.** The tests that open every screen have a job of their own, "screens", and run four at a time. The slowest part went from 16 minutes to about 5. A new test file that uses `browser-tests/routes.js` belongs in that job, too (`.github/workflows/test.yml`).
+
+**Adding things: what the checks want**
+
+- A **story** needs a row in `src/scenario-depth.js`. Its second word has to be a kind that exists there (travel, privacy, boundary, service, safety, social, home, access, work, money, health and so on). A new kind breaks the later scene.
+- A **job** needs a routine in `src/day.js` with its story in `practiceTargets`, pictures in `src/symbols.js`, a card in `src/careers.js`, a task in `src/job-tasks.js`, and a line in `handsOnTask` in `src/ui-job-community.js`.
+- A **staff course** touches about ten files. The commit that added `src/staff-courses-care.js` shows all of them.
+- **Labels in a sorting task with four boxes** have to be short. "Customer" and "Wheelchair" didn't fit on a phone.
+- **The first download is nearly full:** about 754,000 of 760,000 bytes, and 233,600 of 235,000 zipped. Make room before adding to a file that `index.html` loads.
 
 **Next**
 
-1. Run "Story voices" once this is live. The new stories use the device's own voice until then.
-2. From [After item 500](roadmap/after-500.md): styles that load with their feature, and a shorter browser check. Ask Sean before joining or retiring the older town activities.
-3. The staff side of Wave 21 is built, too: three courses (money, changing staff, couples), 44 with those, in four languages. A new course touches about ten files. `src/staff-courses-care.js` and the commit that added it show all of them.
+1. Story recordings for the 77 new stories: the "Story voices" workflow saves them once the newest commit has passed. If it waited too long, use "Re-run failed jobs".
+2. [After item 500](roadmap/after-500.md): styles that load with their feature, and stories that load by part of life. Ask Sean before joining or retiring the older town activities.
 
 ## Phone fixing · December 23, 2026 (Codex): phone troubleshooting and feature growth
 

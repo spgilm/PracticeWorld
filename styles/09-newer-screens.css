@@ -499,6 +499,10 @@ dialog.pw-workspace button.vs-primary:not(:disabled):hover{background:#095149}
 .lessons .chapter-arc .chapter-thumb{grid-column:1;width:92px;height:52px;border-radius:10px}
 .chapter-arc[open] .chapter-thumb{display:none}
 .chapter-arc[open] .chapter-words{grid-column:1/3}
+/* On a very small phone, and with larger text, the name needs the room. */
+body.large .chapter-thumb{display:none}
+body.large .chapter-words{grid-column:1/3}
+@media(max-width:379px){.lessons .chapter-arc .chapter-thumb{display:none}.chapter-words{grid-column:1/3}}
 .lessons .chapter-list li{margin:0;padding:0;border:0}
 .chapter-locked{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2px 12px;border-width:1px}
 .chapter-count{color:#3c4d63;font-weight:700}

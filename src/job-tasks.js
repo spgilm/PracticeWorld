@@ -300,7 +300,7 @@ const jobTasks = (() => {
           ["a", "May 10 · Room 1 · Seat B4", "🎟️", "one", "Today, and Room 1."],
           ["b", "May 10 · Room 2 · Seat F12", "🎟️", "two", "Today, and Room 2."],
           ["c", "May 11 · Room 1 · Seat C2", "🎟️", "jordan", "That’s for tomorrow. Jordan can help them switch."],
-          ["d", "May 10 · Room 2 · Wheelchair space", "🎟️", "two", "Today, and Room 2. Check that the space is free."],
+          ["d", "May 10 · Room 2 · Space W1", "🎟️", "two", "Today, and Room 2. “W” is a space for a wheelchair. Check that it’s free."],
           ["e", "May 10 · The room is torn off", "🎟️", "jordan", "You can’t read the room. Don’t guess."],
           ["f", "May 10 · Room 1 · Seat A1", "🎟️", "one", "Today, and Room 1."]
         ]

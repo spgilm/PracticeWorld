@@ -27,9 +27,25 @@ jobs:
           node-version: '22'
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
       - run: python3 -m pip install -q --break-system-packages piper-tts==1.3.0 faster-whisper numpy
-      - run: |
-          python3 -m piper.download_voices en_US-ljspeech-high
-          curl -sfL https://huggingface.co/rhasspy/piper-voices/resolve/main/en/en_US/ljspeech/high/MODEL_CARD || true
+      # The voice is about 110 MB. It is kept between runs, and a download that breaks off is tried again.
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: |
+            en_US-ljspeech-high.onnx
+            en_US-ljspeech-high.onnx.json
+          key: piper-en_US-ljspeech-high-1
+      - name: Get the voice
+        run: |
+          works() { python3 -c "import onnxruntime; onnxruntime.InferenceSession('en_US-ljspeech-high.onnx')" 2>/dev/null && [ -s en_US-ljspeech-high.onnx.json ]; }
+          for try in 1 2 3 4 5 6; do
+            works && exit 0
+            rm -f en_US-ljspeech-high.onnx*
+            python3 -m piper.download_voices en_US-ljspeech-high || true
+            works && exit 0
+            echo "The voice didn't arrive in one piece ($try of 6)."
+            sleep $((try * 20 + ${{ matrix.share }} * 5))
+          done
+          exit 1
       - run: |
           node scripts/story-voices.js lines 6 ${{ matrix.share }} > share-${{ matrix.share }}.json
           python3 scripts/story-voices.py share-${{ matrix.share }}.json recorded
