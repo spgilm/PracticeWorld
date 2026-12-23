@@ -49,6 +49,10 @@ Branches for the community stories are in `src/story-paths-life.js`, `-places.js
 - **231 / 232 / 234** save my place: a button from the second step on. It keeps the picked choices only, on this device, shows where it was before going on, and lets go after 60 days, at the end, or when the story has changed (`src/story-places.js`).
 - **238** choices across chapters: built, with flags kept per series.
 
+## Post-500 continuation
+
+The four town adventures now support alternate first responses, route-dependent last scenes, and distinct endings through `src/adventures.js`. Their existing stateful practice controls remain instead of moving them into the story player. The forward graph adapter in `scripts/scenario-catalog.js` audits those real transitions, including skipping, and represents each alternate as an `or`. CI and live review are pending for this continuation. The six DSP graphs and the phone fixing exercises remain to be deepened.
+
 ## Next
 
 1. The follow-ups from Wave 1: only the ten pilots have text of their own in the middle steps.

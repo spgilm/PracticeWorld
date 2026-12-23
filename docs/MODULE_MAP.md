@@ -13,7 +13,7 @@ Sizes are what a visitor downloads: without comments, and after compression. The
 | --- | --- | --- | --- | --- |
 | **staffLanguage** | – | [staff-lang-rules.js](../src/staff-lang-rules.js), [staff-lang-courses-a.js](../src/staff-lang-courses-a.js), [staff-lang-courses-b.js](../src/staff-lang-courses-b.js), [staff-lang-courses-c.js](../src/staff-lang-courses-c.js), [staff-lang-courses-d.js](../src/staff-lang-courses-d.js), [staff-lang-talks.js](../src/staff-lang-talks.js), [staff-lang-support.js](../src/staff-lang-support.js), [staff-lang-branches.js](../src/staff-lang-branches.js), [staff-lang-practice.js](../src/staff-lang-practice.js), [staff-lang-tools.js](../src/staff-lang-tools.js), [staff-lang-shifts.js](../src/staff-lang-shifts.js), [staff-lang-glossary.js](../src/staff-lang-glossary.js), [staff-lang-ethics.js](../src/staff-lang-ethics.js) | 694.8 KB | 260.7 KB |
 | **qr** | – | [qrcode-vendor.js](../src/qrcode-vendor.js) | 38.5 KB | 9.5 KB |
-| **adventures** | – | [adventures.js](../src/adventures.js), [ui-adventure.js](../src/ui-adventure.js) | 10.8 KB | 3.9 KB |
+| **adventures** | – | [adventures.js](../src/adventures.js), [ui-adventure.js](../src/ui-adventure.js) | 21.3 KB | 6.7 KB |
 | **leisure** | – | [town-leisure.js](../src/town-leisure.js), [ui-leisure.js](../src/ui-leisure.js) | 11.5 KB | 3.7 KB |
 | **personalRooms** | – | [ui-personal.js](../src/ui-personal.js) | 12.6 KB | 4.5 KB |
 | **stickerBook** | – | [ui-sticker-book.js](../src/ui-sticker-book.js) | 1.1 KB | 0.6 KB |

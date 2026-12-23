@@ -48,7 +48,8 @@ const list=async page=>{ await sameAccount(page); return page.evaluate(([extra,i
   ...extra.filter(name=>typeof window[name]==="function"||name==="openMyDay").map(name=>"fn:"+name),
   ...inside.map(([name,id])=>"in:"+name+":"+id),
   "town:street","talk",...["quick","feelings","senses","phrases","places","mine"].map(id=>"talk:"+id),"prefs","academy",...["talks","observe","plan","huddle","desk","sources","path-first-week"].map(id=>"academy:"+id),"typing",
-  ...deep.map(id=>"deep:"+id)
+  ...deep.map(id=>"deep:"+id),
+  "adventure:picnic:response","adventure:concert:ending"
 ],[EXTRA,INSIDE,Object.keys(DEEP)]); };
 /** Opens one screen from a clean start. Returns false when it can't open on its own. */
 async function open(page,route){
@@ -68,6 +69,16 @@ async function open(page,route){
       else if(kind==="prefs") document.querySelector("[aria-controls=play-preferences]").click();
       else if(kind==="typing"){ await openSearch(); await openSwitchKeyboard(document.querySelector("dialog[open] input[type=search]")); }
       else if(kind==="academy"){ await openStaffAcademy(); if(id) [...document.querySelectorAll("dialog[open]")].pop().querySelector(id.startsWith("path-")?'[data-path="'+id.slice(5)+'"]':'[data-tool="'+id+'"]').click(); }
+      else if(kind==="adventure"){
+        await practiceDoors.load("adventures");
+        home(); adventure=adventureKit.start(id); mode="adventure"; render(); focusTitle();
+        const press=label=>[...document.querySelectorAll("#screen button")].find(b=>b.textContent.trim()===label).click();
+        press(id==="picnic"?"Invite a friend":"Take the bus"); press("See another response");
+        if(thing==="ending"){
+          press("Continue adventure"); press("Watch from home"); press("Continue adventure");
+          press("Turn on captions"); press("Continue adventure");
+        }
+      }
       else if(kind==="deep"){
         const [[fn,...args],...presses]=deep[id], top=()=>[...document.querySelectorAll("dialog[open]")].pop();
         await (fn==="showStaff"?dayWorkspace.showStaff:window[fn])(...args);

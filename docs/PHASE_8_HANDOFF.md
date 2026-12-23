@@ -2,6 +2,17 @@
 
 This checkpoint covers the transfer from Claude through the Phase 8 Codex passes. [Current main](https://github.com/spgilm/PracticeWorld/commits/main/) and [GitHub Actions](https://github.com/spgilm/PracticeWorld/actions/workflows/test.yml?query=branch%3Amain) take priority over this snapshot. Read [CLAUDE.md](../CLAUDE.md) for working preferences and [the full roadmap](ROADMAP.md) for decisions.
 
+## Start here · December 22, 2026, night (Codex): post-500 adventure depth
+
+Started priority 2 in [After item 500](roadmap/after-500.md) at main `900d0564`. The latest checked substantive baseline, `df91479`, had all nine jobs green ([run 51237314466](https://github.com/spgilm/PracticeWorld/actions/runs/51237314466)); Render reported `ffbbb621` live. The subsequent tour-only commit has no run. Do not confuse either baseline with verification of this pass.
+
+- All four Everyday adventures (picnic, market, library, concert) now have one authored alternate first response, selectable before Continue. Another response can be toggled back, changed, paused or skipped without carrying the rejected history into the next scene.
+- The alternate response changes the next two scenes, including a separate final scene when the middle step was skipped. The final choice produces an actual, narrated ending; a skipped final scene explicitly leaves the choice open. The original three-situation sequence, replay and voluntary exit remain.
+- The scenario inventory walks the alternate response as an `or` and counts the actual reachable outcomes rather than a single synthetic completion. Added unit coverage for every alternate middle/ending, browser coverage for a declined invitation and canceled bus, and two states to the existing all-screen accessibility/audio sweeps.
+- No new saved data, accounts, services, files to record, first-load scripts, or paid features. The adventure group's budget rises intentionally to fit the extra on-demand authored content.
+- **Verify:** wait for the new Actions run and matching Render deployment. This pass has not yet passed CI or live/device review. Refresh the screen pictures after deploy; no recorded story text was changed.
+- **Next:** extend the six legacy DSP graphs and their renderer with actual alternate responses, keeping IDs and old first responses; handle language coverage for all new staff-facing text. Do not merge or retire old town activities without Sean's approval.
+
 ## Start here · December 22, 2026, night (Claude): items 201–500 are built
 
 Sean said to push through all 300, and they are done, except for six that need a person (264, 269, 276, 298, 299, 300). `3b1a81a` passed all nine jobs ([run 51230680543](https://github.com/spgilm/PracticeWorld/actions/runs/51230680543)) and is live. [The list](ROADMAP-201-500.md) links a page for each wave. Those pages say what is new, what was there before and where to look.

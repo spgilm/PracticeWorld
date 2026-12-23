@@ -12,16 +12,24 @@ const { find } = require("../src/story-voice.js");
 
 /** Collapse choose/continue (or skip) into a forward edge. Back, change, pause and end remain controls in the UI. */
 function adventureGraph(definition) {
-  const nodes = { done: { text: "Adventure complete.", end: true } };
+  const nodes = {};
   function visit(state) {
-    if (state.done) return "done";
-    const id = "step-" + state.index + "-" + state.history.map(h => h.step + "." + h.choice).join("-");
+    if (state.done) {
+      const result = adventures.ending(state);
+      nodes[result.id] = { text: result.text, end: true };
+      return result.id;
+    }
+    const id = "step-" + state.index + "-" + state.history.map(h => h.step + "." + h.choice + (h.way ? "." + h.way : "")).join("-");
     if (Object.hasOwn(nodes, id)) return id;
     const scene = adventures.situation(state);
     const choices = scene.choices.map(([label, feedback], index) => {
       const picked = adventures.transition(state, { type: "choose", index });
       const next = visit(adventures.transition(picked, { type: "next" }));
-      return { label, feedback, next };
+      // Another response is offered before Continue, and changes the actual destination.
+      const alternate = adventures.transition(picked, { type: "another" });
+      const or =
+        alternate === picked ? undefined : [{ feedback: alternate.feedback, next: visit(adventures.transition(alternate, { type: "next" })) }];
+      return { label, feedback, next, ...(or ? { or } : {}) };
     });
     choices.push({
       label: "Skip this situation",

@@ -16,7 +16,7 @@ Nobody with an intellectual or developmental disability has tried the app as par
 
 ## What is weak
 
-1. **Some situations are thin.** The older DSP scenarios, the town adventures and the phone fixing exercises go one way only.
+1. **Some situations are thin.** The older DSP scenarios and phone fixing exercises still need more ways to go. The four town adventures were expanded in the first post-500 pass (CI and live review pending).
 2. **The first visit downloads all the styles.** They doubled while the scripts shrank.
 3. **The browser checks take about 15 minutes.** The tests that open every screen grow with each new screen.
 4. **Two ways to do the same thing.** The older town activities (café, groceries, room, picnic) overlap with newer ones. They were kept because they work.
@@ -26,7 +26,7 @@ Nobody with an intellectual or developmental disability has tried the app as par
 | | What | Why |
 | --- | --- | --- |
 | 1 | Fix what Sean finds on his phone | He finds what the checks can't |
-| 2 | Let the town adventures and the older DSP scenarios go more than one way | Weak point 1, and the engine is ready |
+| 2 | Let the town adventures and the older DSP scenarios go more than one way | Town adventures implemented; verify CI and the deployed site, then expand the older DSP scenarios |
 | 3 | Join the older town activities with the newer ones, or retire them. Ask Sean first | Fewer tiles, less to choose from |
 | 4 | Load the styles of a big feature with the feature | Weak point 2 |
 | 5 | Open every screen once per run, and let the other tests share it | Weak point 3 |
@@ -34,3 +34,10 @@ Nobody with an intellectual or developmental disability has tried the app as par
 | 7 | More stories about getting older, moving in with someone, and being the one who helps | Not covered by the 311 stories so far |
 
 Don't add a new kind of game before 2 to 4 are done. There is plenty to choose from.
+
+
+## Continuation pass: town adventures
+
+The same first choice can now go another way in each of the four adventures. A friend has an appointment; a seller is helping someone else; a recording is already checked out; a bus is canceled. Each alternate has a new middle situation and three choice-dependent final scenes, plus a neutral scene if the middle was skipped. The final decision is reflected in the ending and can be heard aloud. No scores, timers, additional saved data or pressure to continue.
+
+Acceptance checks are in `tests/adventures.test.js`, `browser-tests/adventure-branches.spec.js`, and the scenario inventory. The two new representative routes are in `browser-tests/routes.js`. The new on-demand adventure content warrants an increased group budget; the first-load budget stays unchanged. GitHub Actions and deployed-site verification remain separate and are pending at implementation time.

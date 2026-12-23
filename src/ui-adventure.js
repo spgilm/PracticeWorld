@@ -31,9 +31,14 @@ function renderAdventure() {
     return;
   }
   if (adventure.done) {
+    const outcome = adventureKit.ending(adventure);
+    p.append(el("h3", "How it ended"), el("p", outcome.text, "reply"), hear("Hear ending", outcome.text));
     if (adventure.history.length) {
       const recap = el("ol", undefined, "story-recap");
-      for (const { step, choice } of adventure.history) recap.append(el("li", adventureKit.situation(adventure, step).choices[choice][0]));
+      for (const { step, choice, way } of adventure.history) {
+        const label = adventureKit.situation(adventure, step).choices[choice][0];
+        recap.append(el("li", label + (way ? " (another response)" : "")));
+      }
       p.append(el("h3", "Your choices"), recap);
     }
     p.append(
@@ -68,6 +73,11 @@ function renderAdventure() {
   } else {
     const selected = step.choices[adventure.history.at(-1).choice][0];
     p.append(el("p", "Your choice: " + selected), el("p", adventure.feedback, "reply"), hear("Hear feedback", adventure.feedback));
+    if (adventureKit.canTryAnother(adventure)) {
+      const another = button(adventure.history.at(-1).way ? "See the first response" : "See another response", () => act("another"));
+      another.dataset.scan = "true";
+      board.append(another);
+    }
     for (const [label, type] of [
       ["Continue adventure", "next"],
       ["Change my choice", "change"]
