@@ -54,7 +54,7 @@ So the activities were fine, and the way to them wasn't.
 
 **Practice is sorted by part of life:** At home, Out and about, People, Health and safety, Money, Find a job, At work, Phone and online, My rights. Each opens a page of up to eight pictures. The first two are always the same, Stories and Try it yourself. Play works the same way.
 
-**One way back.** Back is always at the top left, and it says where it goes to a screen reader. The phone's own Back button works too, and it closes a window before it leaves a page.
+**One way back.** Back is always at the top left, beside the title. A screen reader hears where it goes. Every screen starts at its top, so Back and the tools are in view. The phone's own Back button works too, and it closes a window before it leaves a page.
 
 **My day and Settings are shorter.** The activity for now shows all four of its buttons. The others show two, and the rest is under More. Settings is a list of groups that open in place.
 

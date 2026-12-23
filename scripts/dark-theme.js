@@ -202,7 +202,7 @@ function turnValue(value, job, variables) {
 /** Selectors whose colors belong to a picture or to the header, which is dark in every theme. */
 const KEEP = [
   /(^|[\s>+~(])(svg|img|video|canvas|picture|path|circle|rect|text)([.:#[][^\s>+~]*)?$/,
-  /\.(vs-pic|own-photo|swatch|color-dot|qr|talk-cell)\b[^\s>+~]*$/,
+  /\.(vs-pic|now-strip-pic|own-photo|swatch|color-dot|qr|talk-cell)\b[^\s>+~]*$/,
   /\.talk-legend li$/,
   /(^|[\s>+~])header\b/,
   // Game boards, paint, and the pins and dots that sit on top of a picture.
