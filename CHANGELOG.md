@@ -2,6 +2,11 @@
 
 The short version for visitors is the [What's new](https://practiceworld.onrender.com/whats-new.html) page. Details for each piece are in [the roadmap](docs/ROADMAP.md) and [the handoff](docs/PHASE_8_HANDOFF.md).
 
+## December 23, 2026
+
+- **Getting older, living together, helping, and my staff:** 39 new stories and ten hands-on activities. They cover small print and hearing, working less, moving in with a partner, first aid for a seizure, a favorite staff person leaving, and a talk app that won't open.
+- **More ways to go** in the four town adventures, the six older staff scenarios and the six phone fixing exercises.
+
 ## After version 2 · December 22, 2026
 
 The first of [items 201 to 500](docs/ROADMAP-201-500.md).

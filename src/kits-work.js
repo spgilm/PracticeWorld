@@ -606,6 +606,90 @@ const kitsWork = Object.freeze({
         }
       ],
       done: "You can leave a job and still be proud of it."
+    },
+    {
+      id: "workless",
+      kind: "compare",
+      title: "Keep working, work less, or stop?",
+      pic: "🗓️",
+      setting: "store",
+      cast: ["Walt"],
+      about: "You’ve worked at the store for a long time. What matters to you now?",
+      matters: [
+        ["money", "I have the money I need", "💵"],
+        ["people", "I see people every week", "💬"],
+        ["rest", "I can rest", "🛋️"],
+        ["body", "It’s easy on my body", "🦵"],
+        ["time", "I have time for other things", "🎨"],
+        ["useful", "I feel useful", "🌟"]
+      ],
+      options: [
+        {
+          id: "stay",
+          name: "Stay as it is",
+          setting: "store",
+          cast: ["Walt"],
+          about: "Five days a week, with the same tasks.",
+          facts: {
+            money: ["yes", "Nothing changes."],
+            people: ["yes", "You see your team every day."],
+            rest: ["no", "You’re tired by Thursday."],
+            body: ["some", "The mornings are hard on your knees."],
+            time: ["no", "Only on weekends."],
+            useful: ["yes", "Everybody asks you where things are."]
+          }
+        },
+        {
+          id: "less",
+          name: "Work two or three days",
+          setting: "checkout",
+          cast: ["Mei"],
+          about: "Fewer days, at the front, where you can sit.",
+          facts: {
+            money: ["some", "You earn less. Your benefits may change, too."],
+            people: ["yes", "You see people on your days."],
+            rest: ["yes", "Four days off."],
+            body: ["yes", "You can sit."],
+            time: ["some", "There’s room for one club."],
+            useful: ["yes", "They still need you."]
+          }
+        },
+        {
+          id: "stop",
+          name: "Stop working",
+          setting: "garden",
+          cast: ["Rosa"],
+          about: "A last day, a party, and a new kind of week.",
+          facts: {
+            money: ["some", "Ask a benefits planner before you decide."],
+            people: ["some", "You have to plan it. Rosa’s garden club is on Mondays."],
+            rest: ["yes", "Sleep as long as you want."],
+            body: ["yes", "You go at your own speed."],
+            time: ["yes", "Every day."],
+            useful: ["some", "You could help out somewhere when you want to."]
+          }
+        }
+      ],
+      questions: [
+        "Can I try it for a month?",
+        "What happens to my money?",
+        "Can I come back?",
+        "Who will I see each week?",
+        "What do I want to do with my time?"
+      ],
+      twists: {
+        stay: {
+          text: "“We’re getting a chair for the morning shift,” says Walt.",
+          facts: { body: ["yes", "You can sit in the morning now."] }
+        },
+        less: { text: "“It could only be weekends,” says Walt.", facts: { rest: ["some", "No free weekends any more."] } },
+        stop: {
+          text: "After two weeks at home, it’s very quiet.",
+          facts: { people: ["no", "Nobody comes by unless you plan it."] }
+        }
+      },
+      neither: "You don’t have to decide this year. You can ask again any time.",
+      sources: [["Social Security: working while you get benefits", "https://www.ssa.gov/redbook/"]]
     }
   ]
 });

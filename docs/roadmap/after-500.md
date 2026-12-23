@@ -31,7 +31,7 @@ Nobody with an intellectual or developmental disability has tried the app as par
 | 4 | Load the styles of a big feature with the feature | Weak point 2 |
 | 5 | Open every screen once per run, and let the other tests share it | Weak point 3 |
 | 6 | Look at the ten open state rules again in the new year | Texas may change after November 2026 |
-| 7 | More stories about getting older, moving in with someone, and being the one who helps | Not covered by the 311 stories so far |
+| 7 | More stories about getting older, moving in with someone, and being the one who helps | **Done** on December 23: [Wave 21](wave-21-later-and-together.md), 39 stories and ten activities |
 
 Don't add a new kind of game before 2 to 4 are done. There is plenty to choose from.
 

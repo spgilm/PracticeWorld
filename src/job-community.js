@@ -3564,9 +3564,23 @@ const jobCommunity = (() => {
   // More stories live in their own files, one for each part of life.
   const more =
     typeof module !== "undefined"
-      ? ["online", "health", "people", "jobs", "town", "understood", "living", "outings", "together", "care", "working", "digital"].map(f =>
-          require("./stories-" + f + ".js")
-        )
+      ? [
+          "online",
+          "health",
+          "people",
+          "jobs",
+          "town",
+          "understood",
+          "living",
+          "outings",
+          "together",
+          "care",
+          "working",
+          "digital",
+          "years",
+          "support",
+          "messages"
+        ].map(f => require("./stories-" + f + ".js"))
       : [
           storiesOnline,
           storiesHealth,
@@ -3579,7 +3593,10 @@ const jobCommunity = (() => {
           storiesTogether,
           storiesCare,
           storiesWorking,
-          storiesDigital
+          storiesDigital,
+          storiesYears,
+          storiesSupport,
+          storiesMessages
         ];
   for (const file of more) {
     groups.push(...file.groups);
@@ -3589,8 +3606,8 @@ const jobCommunity = (() => {
   /** Groups by part of life, so there are never too many buttons at once. "tracks" is the list of job tracks. */
   const sections = [
     ["work", "Work", ["job", "work", "working", "boss", "coworkers", "rights", "moving", "volunteer", "tracks"]],
-    ["people", "People", ["together", "understood", "friends", "plans", "dating", "family", "people", "bullying"]],
-    ["body", "Body and health", ["healthtalk", "health", "visits", "feeling", "pharmacy", "urgentcare", "loss"]],
+    ["people", "People", ["together", "understood", "friends", "helping", "plans", "dating", "family", "people", "bullying"]],
+    ["body", "Body and health", ["healthtalk", "health", "visits", "older", "feeling", "pharmacy", "urgentcare", "loss"]],
     ["safe", "Staying safe", ["emergency", "homesafety", "helpers"]],
     [
       "out",
@@ -3598,8 +3615,8 @@ const jobCommunity = (() => {
       ["town", "travel", "money", "restaurant", "salon", "gym", "postoffice", "theater", "communitycenter", "idoffice"]
     ],
     ["trips", "More places", ["trips", "joinin", "bankbranch", "thrift", "station", "rides"]],
-    ["home", "At home", ["homelife", "apartmentlife", "apartmentoffice", "myhome"]],
-    ["online", "Phones and online", ["digital", "online"]]
+    ["home", "At home", ["homelife", "livewith", "mystaff", "apartmentlife", "apartmentoffice", "myhome"]],
+    ["online", "Phones and online", ["digital", "messages", "online"]]
   ];
   // Twelve stories have a longer version that remembers what you did (story-deep.js).
   (typeof module !== "undefined" ? require("./story-deep.js") : deepStories).apply(stories);

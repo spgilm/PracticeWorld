@@ -534,6 +534,134 @@ const kitsHealth = Object.freeze({
         ]
       },
       sources: [["MedlinePlus: food allergy", "https://medlineplus.gov/ency/article/000817.htm"]]
+    },
+    {
+      id: "seizure",
+      kind: "rounds",
+      title: "Someone has a seizure",
+      pic: "🕖",
+      setting: "centerhall",
+      cast: ["Andre", "Lena"],
+      about: "Andre has epilepsy. He told you what helps. Practice what to do, step by step.",
+      rounds: [
+        {
+          text: "Andre falls down and shakes. What’s first?",
+          pic: "😟",
+          choices: [
+            { label: "Look at the clock", say: "It’s 7:12. Now you’ll know how long it takes.", gets: "You looked at the time" },
+            { label: "Move the chairs away", say: "He can’t hit anything now.", gets: "You made space" },
+            { label: "Call for someone to help", say: "Lena comes and kneels next to you.", gets: "You weren’t alone" }
+          ]
+        },
+        {
+          text: "His head is on the hard floor.",
+          pic: "🧥",
+          choices: [
+            { label: "Put something soft under his head", say: "Your folded jacket fits.", gets: "You kept his head safe" },
+            { label: "Turn him gently on his side", say: "That helps him breathe.", gets: "You turned him on his side" }
+          ]
+        },
+        {
+          text: "“Hold him down! Put a spoon in his mouth!” shouts someone.",
+          pic: "🥄",
+          choices: [
+            { label: "“No. Nothing in his mouth”", say: "It could hurt him. They put the spoon down.", gets: "You kept his mouth free" },
+            { label: "“No. Don’t hold him”", say: "You let him shake. It stops on its own.", gets: "You didn’t hold him down" }
+          ]
+        },
+        {
+          text: "When would you call 911?",
+          pic: "📞",
+          choices: [
+            { label: "When it’s longer than 5 minutes", say: "Yes. That’s why the clock helps.", gets: "You know the 5 minutes" },
+            { label: "When he has a second one right after", say: "Yes. Two in a row need help.", gets: "You know about a second one" },
+            {
+              label: "When he’s hurt, or it’s in water",
+              say: "Yes. Also if he can’t breathe well after it.",
+              gets: "You know what else needs help"
+            },
+            { label: "Right away, because I’m not sure", say: "That’s okay, too. They tell you what to do.", gets: "You asked for help" }
+          ]
+        },
+        {
+          text: "It’s over. Andre opens his eyes. He’s confused.",
+          pic: "😴",
+          choices: [
+            { label: "Stay, and talk quietly", say: "“You’re at game night. I’m here,” you say.", gets: "You stayed" },
+            { label: "Ask the others to give him space", say: "It’s quiet around him now.", gets: "You gave him quiet" },
+            { label: "Wait with water and food", say: "You wait until he’s all the way awake.", gets: "You waited with the water" }
+          ]
+        }
+      ],
+      under: "Stay with him, keep him safe, and look at the time. That’s most of it.",
+      sources: [["CDC: first aid for seizures", "https://www.cdc.gov/epilepsy/first-aid-for-seizures/index.html"]]
+    },
+    {
+      id: "eyesears",
+      kind: "make",
+      title: "What helps me see and hear",
+      pic: "👓",
+      setting: "eyeclinic",
+      cast: ["Riley"],
+      about: "Eyes and ears change over the years. Pick what helps you, and show it to people.",
+      card: "To see and hear well, I need",
+      keep: true,
+      parts: [
+        {
+          id: "see",
+          name: "To see well",
+          ask: "Pick any.",
+          options: [
+            ["big", "Big letters", "🔠"],
+            ["light", "More light", "💡"],
+            ["glasses", "My glasses", "👓"],
+            ["aloud", "Someone who reads it to me", "🗣️"],
+            ["contrast", "Dark letters on white", "⬛"]
+          ]
+        },
+        {
+          id: "hear",
+          name: "To hear well",
+          ask: "Pick any.",
+          options: [
+            ["face", "Look at me when you talk", "🙂"],
+            ["one", "One person at a time", "☝️"],
+            ["quiet", "A quiet place", "🤫"],
+            ["captions", "Captions", "💬"],
+            ["aids", "My hearing aids", "🦻"]
+          ]
+        },
+        {
+          id: "check",
+          name: "I’d like to get checked",
+          ask: "Pick any, or skip it.",
+          options: [
+            ["eyecheck", "My eyes", "👁️"],
+            ["earcheck", "My ears", "👂"]
+          ]
+        }
+      ],
+      changes: [
+        {
+          when: "aids",
+          text: "The battery of your hearing aid is empty at a meeting.",
+          choices: [
+            { label: "Ask people to write it down", say: "Someone types while they talk." },
+            { label: "Sit close to the person who talks", say: "That helps a lot." },
+            { label: "Stop, and get a new battery", say: "“We’ll wait for you,” they say." }
+          ]
+        },
+        {
+          text: "A form at the clinic has tiny letters.",
+          choices: [
+            { label: "Ask for a bigger copy", say: "“Of course,” they say. It’s twice as big." },
+            { label: "Ask someone to read it to me", say: "They read each line. You say what to write." },
+            { label: "Take it home", say: "You read it with your big lamp." }
+          ]
+        }
+      ],
+      done: "Show it at a visit, at work or at a restaurant.",
+      sources: [["NIA: hearing loss", "https://www.nia.nih.gov/health/hearing-and-hearing-loss/hearing-loss-common-problem-older-adults"]]
     }
   ]
 });

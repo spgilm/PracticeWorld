@@ -258,6 +258,45 @@ skill-dg-draft|technology|You want help with a birthday card.|Tell the helper tw
 skill-dg-slow|technology|Your phone asks for an update.|Look for it in Settings|Do it at night, on the charger
 skill-dg-parcel|safety|A real delivery note is on your door, with a phone number.|Look up the number myself|Go to the post office with it
 skill-dg-gone|safety|A friend loses her phone and is very upset.|Let her use mine to call it|Help her find the page to lock it
+skill-old-words|health|A form at the bank has tiny letters, and your glasses are at home.|Ask for a bigger copy|Take a picture and zoom in
+skill-old-hear|social|In a loud restaurant, you can't follow your friends.|Move to a seat in the corner|Ask them to talk one at a time
+skill-old-slower|work|A new boss doesn't know about your back.|Tell them what I can and can't lift|Ask Pat to tell them what we agreed
+skill-old-stop|work|A month later, you miss your coworkers on your free days.|Visit them at lunch|Look for a group that meets on that day
+skill-old-cane|travel|The stairs at the station have no railing.|Look for the elevator|Ask someone to walk next to me
+skill-old-sweetie|boundary|A nurse talks to you in a baby voice.|Say that I'm an adult|Ask for someone else
+skill-old-forget|home|You can't remember if you took your pills this morning.|Look at my pill box|Call the pharmacist before I take more
+skill-old-night|safety|You sleep at a friend's place, and you don't know the way to the bathroom.|Ask them to leave a light on|Look at the way before I go to bed
+skill-lw-ask|social|Your sister says you moved too fast.|Tell her how we decided|Say that it's my choice and leave it there
+skill-lw-team|boundary|A new staff person talks only to Jordan and not to you.|Say that it's my home, too|Ask Jordan to turn to me
+skill-lw-money|money|The power bill is much higher this month.|Look at the bill together|Ask the power company about a plan
+skill-lw-things|home|Jordan wants to bring a fish tank, and there's no room.|Measure the space together|Ask what else could go
+skill-lw-habits|home|Jordan's alarm rings at five, three times.|Ask him to use one that only shakes|Talk about it at dinner
+skill-lw-alone|social|Jordan has a bad day and wants to be alone.|Give him an hour|Ask him if he wants tea first
+skill-lw-guests|home|Your friend wants to stay for a week.|Ask Jordan before I say yes|Offer two nights
+skill-lw-ending|boundary|Jordan still has your key.|Ask for it back|Ask the building to change the lock
+skill-hp-fall|safety|A stranger falls on the ice in front of you.|Ask if they are hurt|Stay with them and call for help
+skill-hp-new|work|Sofia does a task in another way, and it works, too.|Tell her I like her way|Ask Walt if both ways are okay
+skill-hp-sick|social|Lena is well again and now you have her cold.|Tell her what I need|Order soup and stay in bed
+skill-hp-secret|safety|Nia texts you at night that she's scared.|Call 911 if she's in danger now|Call the person who is helping her
+skill-hp-toomuch|boundary|Someone else asks you for a favor on your rest day.|Say when I could do it|Say no without a reason
+skill-hp-cat|home|Casey's key doesn't work today.|Call Casey|Ask the building office for help
+skill-hp-lost|safety|A child on the street is crying and can't find his mother.|Stay with him where people can see us|Ask a store worker to call for help
+skill-hp-seizure|safety|At work, someone you don't know has a seizure.|Look at the clock and clear some space|Tell someone to call 911, because we don't know them
+skill-st-leaving|grief|A month later, you see Dana in the store.|Wave and say hello|Keep walking if I don't feel like it today
+skill-st-new|safety|Someone says they're from the agency, but the office has never heard of them.|Keep the door locked|Call 911 if they don't leave
+skill-st-noshow|safety|Your helper is here, but wants to leave an hour early.|Say that I still need help until noon|Call the office with him there
+skill-st-other|boundary|The new person is good, but talks the whole time.|Ask for quiet in the shower|Put on my music
+skill-st-phone|boundary|Your helper plays a video out loud on the bus.|Ask her to use headphones|Tell her how it feels for me
+skill-st-friends|social|Another staff person says yes and wants to be friends online.|Ask what the agency's rule is|Say that I'd like to keep it to work time
+skill-st-money|money|Your receipt and your change don't match after shopping with staff.|Count it again together|Tell someone I trust the same day
+skill-st-plan|service|Your new plan has a goal you never talked about.|Ask who added it|Cross it out and say why
+skill-ms-fail|technology|It says “Delivered,” but your friend never answers.|Call instead|Wait until tomorrow and ask
+skill-ms-wrong|technology|Someone sends you a message that's meant for another person.|Tell them, and don't pass it on|Delete it
+skill-ms-screen|privacy|Someone you don't know asks you to share your screen.|Say no and end the call|Ask someone I trust first
+skill-ms-popup|safety|A man calls and says your computer sent him an error.|Hang up|Ask a librarian or someone I trust
+skill-ms-group|boundary|Someone adds you to a group you don't want.|Leave the group|Ask them to ask me first next time
+skill-ms-update|technology|An app you like is gone after the update.|Search for its name in the app store|Ask at the library or the phone shop
+skill-ms-talker|access|Your talk app works, but the sound is off.|Turn the screen around so they can read it|Use my paper card
 skill-dating-app|boundary|The person suggests a last-minute change to a private location.|Keep my public plan or cancel|Talk with someone I trust before deciding
 skill-jealous|boundary|You feel jealous again when your partner makes other plans.|Take time to notice my feeling without controlling them|Ask to talk when we both want to
 skill-break-up|boundary|Your former partner sends another message asking to meet.|Choose whether I want to respond|Ask a trusted person to help me set a boundary

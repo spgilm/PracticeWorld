@@ -124,7 +124,8 @@ const skillsTried = (() => {
       "hosp-sad",
       "ac-nervous",
       "vol-shelter"
-    )
+    ),
+    s("teach", "🧑‍🏫", "Showing someone how it’s done", "I’ve practiced showing a new coworker how to do a task.", "hp-new", "old-slower")
   ]);
   /**
    * The skills with at least one finished story.

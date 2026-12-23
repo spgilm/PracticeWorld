@@ -720,6 +720,106 @@ const kitsPhone = Object.freeze({
         ["FTC: how to protect your phone", "https://consumer.ftc.gov/articles/how-protect-your-phone-hackers"],
         ["FCC: protect your smart device", "https://www.fcc.gov/consumers/guides/protect-your-mobile-device"]
       ]
+    },
+    {
+      id: "warning",
+      kind: "sort",
+      title: "Real warning, or a trick?",
+      pic: "⚠️",
+      setting: "library",
+      cast: ["Player"],
+      about: "These come up on a screen. Pick one, then say what you’d do.",
+      bins: [
+        ["okay", "I can use it", "👍"],
+        ["shut", "Close it. Don’t call or tap", "✖️"],
+        ["ask", "I’d ask someone I trust", "🧑‍🤝‍🧑"]
+      ],
+      items: [
+        ["virus", "“VIRUS! Call 555-0144 now!”", "🚨", ["shut", "ask"], "A real warning never asks you to call a number."],
+        ["battery", "“Battery low: 10%”", "🔋", ["okay"], "Your own phone says that. Plug it in."],
+        ["update", "“An update is ready,” in your Settings", "🔄", ["okay", "ask"], "Settings is the right place for updates."],
+        ["prize", "“You’re visitor 1,000,000! Tap to win!”", "🎁", ["shut"], "Everybody is number one million."],
+        [
+          "remote",
+          "“Let us control your computer to fix it”",
+          "🖱️",
+          ["shut", "ask"],
+          "Only let someone in if you called them, with a number you know."
+        ],
+        ["storage", "“Your phone is almost full”", "📦", ["okay", "ask"], "Look in Settings. Nothing needs to happen today."],
+        ["gift", "“Pay with gift cards to unlock your screen”", "💳", ["shut", "ask"], "Nobody real wants gift cards."],
+        ["cookie", "“This site uses cookies”", "🍪", ["okay", "ask"], "You can pick “No” or “Only what’s needed.”"]
+      ],
+      done: "When a screen shouts at you, you have time. Nothing breaks if you close it.",
+      then: {
+        ask: "The red box won’t close. What now?",
+        choices: [
+          { label: "Close the whole browser", say: "The box is gone." },
+          { label: "Turn it off and on", say: "It starts up, and it’s fine." },
+          { label: "Ask the librarian", say: "“I see that one every week,” she says." }
+        ]
+      },
+      sources: [["FTC: tech support scams", "https://consumer.ftc.gov/articles/how-spot-avoid-and-report-tech-support-scams"]]
+    },
+    {
+      id: "papercard",
+      kind: "make",
+      title: "A paper card, if my phone is off",
+      pic: "🪪",
+      setting: "cafe",
+      cast: ["Mei"],
+      about: "Phones and talk apps can stop. Make a small card for your wallet.",
+      card: "Please read this",
+      keep: true,
+      parts: [
+        {
+          id: "talk",
+          name: "How I talk",
+          ask: "Pick any.",
+          options: [
+            ["app", "I talk with an app. It isn’t working right now", "📱"],
+            ["slow", "I need time to answer", "⏳"],
+            ["yesno", "Ask me yes or no", "👍"],
+            ["show", "I can point or draw", "✏️"]
+          ]
+        },
+        {
+          id: "need",
+          name: "What I may need",
+          ask: "Pick up to four.",
+          max: 4,
+          options: [
+            ["bath", "Bathroom", "🚻"],
+            ["water", "Water", "🥤"],
+            ["food", "Something to eat", "🥪"],
+            ["quiet", "A quiet place", "🤫"],
+            ["sit", "A place to sit", "🪑"],
+            ["bus", "The bus stop", "🚌"],
+            ["charge", "A place to charge my phone", "🔌"]
+          ]
+        },
+        {
+          id: "who",
+          name: "Who you can call",
+          ask: "Pick any. Add the numbers on paper.",
+          options: [
+            ["fam", "Someone in my family", "👪"],
+            ["friend", "A friend", "🧑‍🤝‍🧑"],
+            ["staff", "My support person", "🙋"]
+          ]
+        }
+      ],
+      changes: [
+        {
+          text: "You give the card to Mei. She reads it. “Are you okay?” she asks.",
+          choices: [
+            { label: "Nod, and point to “Water”", say: "She brings you a glass." },
+            { label: "Shake my head, and point to who to call", say: "She calls for you and stays there." },
+            { label: "Draw what I want", say: "“A sandwich!” says Mei." }
+          ]
+        }
+      ],
+      done: "Print it, and put it in your wallet. Paper doesn’t need a battery."
     }
   ]
 });

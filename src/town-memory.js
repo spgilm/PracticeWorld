@@ -32,6 +32,10 @@ const townMemory = (() => {
       "out-three": { "*": ["Nia", "After one o’clock it’s quiet here. You picked a good time."] }
     },
     restaurant: {
+      "old-words": {
+        newpair: ["Sofia", "New glasses! Can you read today’s soup from there?"],
+        "*": ["Sofia", "We have a menu with big letters now. Do you want one?"]
+      },
       "hl-dinner": {
         togo: ["Sofia", "Eating here today, or to go again?"],
         "*": ["Sofia", "The table by the window is free. It’s the quiet one."]
@@ -40,6 +44,8 @@ const townMemory = (() => {
     },
     theater: { "movie-loud": { "*": ["Kwame", "The Tuesday show is the quiet one. I saved you a paper with the times."] } },
     communitycenter: {
+      "old-stop": { last: ["Gus", "The garden club can’t wait to have you on Mondays."] },
+      "hp-lost": { "*": ["Priya", "Someone told me you know every street here. Is that true?"] },
       "out-try": {
         drum: ["Gus", "The drums start at two. I can hear you from my desk!"],
         yoga: ["Gus", "Chair yoga has a new teacher. She’s even quieter."],

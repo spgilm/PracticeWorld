@@ -19,7 +19,7 @@ const playCorner = (() => {
     {
       page: "skills",
       title: "Everyday life, hands on",
-      ids: ["my-home", "out-in-town", "people-feelings", "health-visits", "work-hands-on", "phone-safety"]
+      ids: ["my-home", "out-in-town", "people-feelings", "health-visits", "work-hands-on", "phone-safety", "my-people"]
     },
     { page: "skills", title: "Talking with people", ids: ["conversations", "tone", "advocacy", "talk-board", "ai-partner"] },
     { page: "skills", title: "Phones and online", ids: ["practice-phone", "phone", "video", "texting", "social"] },

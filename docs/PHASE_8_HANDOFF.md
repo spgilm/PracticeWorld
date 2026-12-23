@@ -2,7 +2,19 @@
 
 This checkpoint covers the transfer from Claude through the Phase 8 Codex passes. [Current main](https://github.com/spgilm/PracticeWorld/commits/main/) and [GitHub Actions](https://github.com/spgilm/PracticeWorld/actions/workflows/test.yml?query=branch%3Amain) take priority over this snapshot. Read [CLAUDE.md](../CLAUDE.md) for working preferences and [the full roadmap](ROADMAP.md) for decisions.
 
-## Start here · December 23, 2026 (Codex): phone troubleshooting and feature growth
+## Start here · December 23, 2026, morning (Claude): Wave 21
+
+The overnight work (`cd5c0a5`, `45edf3a`, `2773c8e`) passed every job but one: two files weren't formatted. `5b1519e` formats them, so it can go live. **Tip for Codex:** without Prettier at hand, the `tidy` job prints the exact changes it wants. Apply those, because one unformatted file keeps a whole commit off the live site.
+
+[Wave 21](roadmap/wave-21-later-and-together.md) is new: 39 stories in five groups (getting older, living with someone, being the one who helps, support staff, messages that go wrong), ten hands-on activities with a new "Living together and getting help" tile, and a later scene for each story. The page lists every source.
+
+**Next**
+
+1. Run "Story voices" once this is live. The new stories use the device's own voice until then.
+2. From [After item 500](roadmap/after-500.md): styles that load with their feature, and a shorter browser check. Ask Sean before joining or retiring the older town activities.
+3. Staff side of the same topics: aging and IDD, supporting couples, saying goodbye well, and professional limits. The player stories are there to talk about together.
+
+## Phone fixing · December 23, 2026 (Codex): phone troubleshooting and feature growth
 
 Sean asked to prioritize building more robust features and avoid redundant checking/polling. Do not spend a continuation on re-verifying previous runs or deployments unless he explicitly asks or a specific failure blocks the feature. Keep automatic CI and meaningful assertions; never skip CI to bypass the deploy gate.
 

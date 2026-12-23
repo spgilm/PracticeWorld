@@ -523,3 +523,67 @@ Hands-on activities: Try it yourself: an inbox, settings and permissions.
 | My phone is so slow | 2–4 | 3 | home | just you | home | F |
 | Your parcel is waiting | 2–3 | 3 | home | just you | home | F |
 | I left my phone on the bus | 2–4 | 3 | street, home | just you | bus, home | F |
+
+## Getting older, my way
+
+| Story | Choices | Endings | Places | People | Talk board | Also |
+| --- | --- | --- | --- | --- | --- | --- |
+| The words are too small | 2–4 | 4 | restaurant, home, eyeclinic | Mei | cafe, home, doctor | F |
+| Everyone mumbles now | 2–5 | 4 | home, clinic | Omar | home, doctor | F |
+| The boxes got heavier | 2–4 | 5 | warehouse, home, office | Pat | work, home | F |
+| Do I want to stop working? | 3–5 | 4 | store, office | Walt | store, work | F |
+| A cane? Me? | 3–5 | 5 | street, home, clinic | Ray, Riley | bus, home, doctor | F |
+| “Aren’t you cute!” | 2–3 | 4 | cafe, street | Taylor | cafe, bus | F |
+| The pot on the stove | 3–5 | 3 | kitchen, clinic | Rosa, Riley | work, doctor | F |
+| Up three times a night | 2–6 | 3 | home, kitchen, clinic | Riley | home, work, doctor | F |
+
+## Living with someone
+
+| Story | Choices | Endings | Places | People | Talk board | Also |
+| --- | --- | --- | --- | --- | --- | --- |
+| Should we live together? | 2–5 | 4 | restaurant, home | Jordan | cafe, home | F |
+| My team has questions | 2–4 | 4 | office | Dana, Jordan | work | F |
+| Who pays for what? | 2–5 | 3 | kitchen | Jordan | work | F |
+| Two couches, one room | 2–3 | 6 | home | Jordan | home | F |
+| The light stays on | 2–4 | 4 | home | Jordan | home | F |
+| I need an hour alone | 2–4 | 4 | home | Jordan | home | F |
+| His friends are here again | 2–4 | 4 | home | Jordan, Alex, Kwame | home | F |
+| This isn’t working for me | 2–4 | 4 | home, cafe | Jordan, Rosa | home, cafe | F |
+
+## I’m the one who helps
+
+| Story | Choices | Endings | Places | People | Talk board | Also |
+| --- | --- | --- | --- | --- | --- | --- |
+| My friend fell | 2–4 | 4 | park | Ray | outside | F |
+| The new person at work | 2–6 | 3 | store | Sofia, Walt | store | F |
+| My neighbor is sick | 2–5 | 3 | hallway, store | Lena | home, store | F |
+| “Please don’t tell anyone” | 3 | 4 | cafe | Nia | cafe | F |
+| I said yes too many times | 2–4 | 4 | home | Omar | home | F |
+| Taking care of her cat | 3–4 | 3 | home, kitchen | Casey | home, work | F |
+| Someone asks me the way | 2–4 | 3 | street | just you | bus | F |
+| My friend has a seizure | 4–7 | 4 | centerhall | Andre | center | F |
+
+## Me and my staff
+
+| Story | Choices | Endings | Places | People | Talk board | Also |
+| --- | --- | --- | --- | --- | --- | --- |
+| My favorite staff person is leaving | 2–5 | 4 | home | Dana | home | F |
+| Someone new is at my door | 2–4 | 4 | hallway | Drew | home | F |
+| Nobody came this morning | 2–3 | 3 | home | just you | home | F |
+| I want someone else to help me | 2–4 | 4 | office | Taylor | work | F |
+| She’s on her phone again | 2–5 | 3 | park | Casey | outside | F |
+| Are we friends? | 3–4 | 3 | home | Kwame | home | F |
+| “Can you lend me twenty?” | 2–5 | 4 | home | Drew | home | F |
+| What’s in my plan? | 2–4 | 4 | office | Taylor | work | F |
+
+## When a message goes wrong
+
+| Story | Choices | Endings | Places | People | Talk board | Also |
+| --- | --- | --- | --- | --- | --- | --- |
+| “Not delivered” | 2–3 | 3 | street, cafe | Rosa | bus, cafe | F |
+| I sent it to the wrong person | 2–4 | 3 | home, office | Pat | home, work | F |
+| Can you share your screen? | 2–4 | 3 | home | Priya | home | F |
+| “Your computer has a virus!” | 2–4 | 3 | library | just you | center | F |
+| The group chat won’t stop | 2–3 | 3 | home | just you | home | F |
+| Everything moved! | 2–4 | 4 | home | just you | home | F |
+| My talk app won’t open | 2–4 | 3 | cafe | Mei | cafe | F |

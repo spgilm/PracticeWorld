@@ -148,7 +148,8 @@ One line from the top of each file. Most of these load only when someone opens t
 - [kits-people.js](../src/kits-people.js) — Twelve hands-on activities for invitations, greetings, dates, feelings and remembering someone.
 - [kits-health.js](../src/kits-health.js) — Ten hands-on activities for health visits: questions, letters, privacy, labels, going home and allergies.
 - [kits-work.js](../src/kits-work.js) — Ten hands-on activities for work and money: three jobs, a job form, shifts, a payslip, a month of money and leaving well.
-- [kits-phone.js](../src/kits-phone.js) — Thirteen hands-on activities for phones: an inbox, callers, permissions, sign-in help, a pretend settings screen and a plan for a lost phone.
+- [kits-phone.js](../src/kits-phone.js) — Fifteen hands-on activities for phones: an inbox, callers, permissions, sign-in help, a pretend settings screen and a plan for a lost phone.
+- [kits-support.js](../src/kits-support.js) — Five hands-on activities for living with someone and working with support staff.
 - [skills-tried.js](../src/skills-tried.js) — What someone practiced in work stories, in interview words.
 - [ui-skills-tried.js](../src/ui-skills-tried.js) — The page for it: leave things out, read it, print it.
 - [kit-areas.js](../src/kit-areas.js) — All hands-on activities in one list.
@@ -159,6 +160,9 @@ One line from the top of each file. Most of these load only when someone opens t
 - [stories-care.js](../src/stories-care.js) — Eleven stories about health visits: asking, moving a visit, privacy, the hospital, the pharmacy, the dentist and a food allergy.
 - [stories-working.js](../src/stories-working.js) — Nine stories from the job: a private question, shifts, the first week, changes, mistakes, two people at once, a coach, a refund and leaving.
 - [stories-digital.js](../src/stories-digital.js) — Eleven phone and online stories: a new number, locked out, subscriptions, a cheap shop, group photos, AI answers, a slow phone and a lost one.
+- [stories-years.js](../src/stories-years.js) — Sixteen stories about getting older and about living with someone.
+- [stories-support.js](../src/stories-support.js) — Sixteen stories about being the one who helps, and about support staff.
+- [stories-messages.js](../src/stories-messages.js) — Seven stories about messages, screens and talk apps that go wrong.
 - [stories-living.js](../src/stories-living.js) — Eleven stories about running my home: shopping, a receipt, meals, mail, repairs, chores, a full day and help with care.
 - [stories-understood.js](../src/stories-understood.js) — Seven stories about being understood: say it again, show it, take your time, or stop a talk.
 - [story-map.js](../src/story-map.js) — Lays out the branches of a story as rows of dots and endings (roadmap item 229).
