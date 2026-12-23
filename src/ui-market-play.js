@@ -28,12 +28,14 @@ function renderMarketPlay() {
   const titles = { shop: "Town supermarket", pantry: "My kitchen cupboard", picnic: "Picnic in the park", pet: "Play with a pet" },
     p = panel(titles[marketRoom]);
   p.classList.add("market-play");
+  /** Back to where the person came from. */
   const leave = () => {
     marketGame = marketPlay.transition(marketGame, { type: "resume" });
     mode = marketOrigin;
     render();
     focusTitle();
   };
+  /** One action. The keyboard stays on the same button after the screen is drawn again. */
   const act = (type, id) => {
     const focused = document.activeElement?.dataset.marketAction;
     marketGame = marketPlay.transition(marketGame, { type, id });
@@ -84,6 +86,7 @@ function renderMarketPlay() {
     )
   );
   const board = el("div", undefined, "market-object-grid");
+  /** One more button, with a picture. */
   const add = (label, fn, id, art) => {
     const b = button(label, fn, "world-tile tone-" + ["sky", "sun", "mint", "lilac", "rose"][board.children.length % 5]);
     b.dataset.scan = "true";
@@ -92,6 +95,7 @@ function renderMarketPlay() {
     board.append(b);
     return b;
   };
+  /** A group of things to pick up or put down, such as the shelf or the cart. */
   const objects = (list, label, type) => {
     const section = el("section", undefined, "market-container");
     section.append(el("h3", label));

@@ -59,7 +59,7 @@ body.large nav[aria-label="Practice modes"] button{overflow-wrap:normal;word-bre
  .phone-screen{padding:.6rem}
 }
 @media(max-width:600px){
- body:is(.large,.letters-wider,.big-buttons) #screen .avatar-editor-tabs:not(#a#b){grid-template-columns:repeat(auto-fit,minmax(min(100%,8rem),1fr))}
+ body:is(.large,.letters-wider,.big-buttons) #screen .avatar-editor-tabs:not(#a#b){grid-template-columns:repeat(2,minmax(0,1fr))}
  body:is(.large,.letters-wider,.big-buttons) #screen .vs-now-main{flex-wrap:wrap}
  body:is(.large,.letters-wider,.big-buttons) .vs-now-text{flex:1 1 9rem}
  body:is(.large,.letters-wider,.big-buttons) .vs-now-text strong,body:is(.large,.letters-wider,.big-buttons) .vs-card h3{overflow-wrap:break-word}
@@ -79,7 +79,6 @@ body.large nav[aria-label="Practice modes"] button{overflow-wrap:normal;word-bre
  body:not(.large,.letters-wider,.big-buttons) .sort-items .sort-item{padding-inline:.4rem;font-size:.92rem}
  body:not(.large,.letters-wider,.big-buttons) .advocacy-card{padding-inline:.4rem}
  body:not(.large,.letters-wider,.big-buttons) .advocacy-card>:not(.advocacy-pic){font-size:.86rem}
- .world-panel :is(.actions,.scene-action-row)>button{min-width:min-content;overflow-wrap:break-word}
  body.large .lessons .lesson-entry{padding-inline:.6em}
  body.large dialog{padding-inline:10px}
 }

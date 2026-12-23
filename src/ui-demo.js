@@ -10,6 +10,7 @@ const demoIsOn = () => {
     return false;
   }
 };
+/** Sets the person's own things aside and loads example data. */
 async function startDemo() {
   if (!(await practiceDoors.load("demo"))) return;
   try {
@@ -19,6 +20,7 @@ async function startDemo() {
     announce("This browser is not saving right now, so the demo can't start.");
   }
 }
+/** Brings the person's own things back. */
 async function leaveDemo() {
   if (!(await practiceDoors.load("demo"))) return;
   try {
@@ -28,6 +30,7 @@ async function leaveDemo() {
   }
   demoReload();
 }
+/** A line at the top while the demo is on, so nobody takes it for real data. */
 function showDemoBanner() {
   if (document.querySelector(".demo-banner")) return;
   const on = demoIsOn();

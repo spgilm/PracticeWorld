@@ -11,6 +11,7 @@ const phoneApps = (() => {
     box.append(...rows);
     return box;
   };
+  /** One line of a list in an app: a title, and a few words under it. */
   const row = (title, detail, fn, cls = "") => {
     const b = button("", fn, "phone-row " + cls);
     b.append(el("strong", title));
@@ -136,6 +137,7 @@ const phoneApps = (() => {
           say = status(),
           keys = el("div"),
           tools = el("div", undefined, "day-actions");
+        /** The password so far, what makes it stronger, and the pictures to pick from. */
         const draw = () => {
           const r = K.strength(picks);
           shown.textContent = K.password(picks) || "Your pretend password";
@@ -170,6 +172,7 @@ const phoneApps = (() => {
           keys = el("div"),
           tools = el("div", undefined, "day-actions");
         box.setAttribute("aria-live", "polite");
+        /** The code so far. It shows as dots unless the person asks to see it. */
         const draw = () => {
           box.textContent = picks.length
             ? show
@@ -262,10 +265,12 @@ const phoneApps = (() => {
       phone.go("Who may have my code?", s => {
         const box = el("div");
         s.append(box);
+        /** The next person who asks for the code. */
         (function next() {
           const a = K.askers[i],
             say = status(),
             picks = el("div", undefined, "lesson-choices");
+          /** Share it with this one, or not? The app says why either way. */
           const pick = yes => {
             const right = yes === a.share;
             say.textContent = (right ? "Yes. " : "Look again. ") + a.why;
@@ -336,6 +341,7 @@ const phoneApps = (() => {
           path = path.slice(0, -1);
           draw(true);
         }
+        /** Where the person is in this problem: what happened, and what to try. */
         function draw(focus = false) {
           stopSpeech();
           const state = path.at(-1),
@@ -381,8 +387,9 @@ const phoneApps = (() => {
               );
             } else {
               if (node.step !== undefined) box.append(el("p", "Did that fix it?"));
-              const picks = el("div", undefined, "day-actions"),
-                support = el("div", undefined, "day-actions");
+              // These answers are sentences, so each gets a row to itself.
+              const picks = el("div", undefined, "phone-list"),
+                support = el("div", undefined, "phone-list");
               for (const c of view.choices) {
                 const voluntary = c.next === "help" || c.next === "deferred";
                 (voluntary ? support : picks).append(button(c.label, () => go(c.index), c.index === 0 ? "vs-primary" : undefined));
@@ -692,6 +699,7 @@ const phoneApps = (() => {
         say = status();
       s.append(el("p", "You owe your friend Sam $12 for pizza."), box, say);
       let who = null;
+      /** Who gets the money. */
       (function people() {
         box.replaceChildren(
           el("h4", "Who gets it?"),
@@ -705,6 +713,7 @@ const phoneApps = (() => {
           )
         );
       })();
+      /** A last look at the name and the amount before the pretend money goes. */
       function confirm() {
         const r = B.checkSend(account, 1200),
           h = el("h4", "Send $12.00 to " + who.name + "?");

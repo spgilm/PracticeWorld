@@ -43,6 +43,8 @@
  .page-choices{--gap:6px; padding:7px}
  .page-choices button{padding:6px 4px; font-size:.95rem}
 }
+/* With larger or wider letters, a third of a phone is too narrow for "My hours and pay". */
+@media(max-width:600px){body:is(.large,.letters-wider) .page-choices:is([data-count="3"],[data-count="5"],[data-count="6"],[data-count="9"]):not(.world-home *){--in-row:2}}
 /* The five pages of Home are quieter: only the open one looks like a button. */
 .world-home .page-choices{--gap:4px; margin:0 0 20px; padding:5px; border-radius:13px; background:#e5e9ee}
 .world-home .page-choices button{border-color:transparent; background:transparent; color:#304660}
@@ -58,6 +60,8 @@ body:not(.high-contrast-play) .world-home .page-choices button[aria-pressed=true
  flex:1 1 min(9rem,calc(50% - .3rem)); min-width:min-content; max-width:100%; min-height:48px;
  margin:0; padding-inline:.6em; text-align:center; overflow-wrap:break-word;
 }
+/* The same rows on the page itself: town, hobbies and talks. */
+.world-panel :is(.actions,.scene-action-row)>button{min-width:min-content; overflow-wrap:break-word}
 /* The way to the talk board and the quiet space, at the bottom of a window. */
 .lesson-support{display:flex; flex-wrap:wrap; gap:.6rem}
 .pw-workspace .lesson-support>button{
@@ -68,3 +72,11 @@ body:not(.high-contrast-play) .world-home .page-choices button[aria-pressed=true
 body:is(.large,.letters-wider) .pw-workspace .day-actions button{flex-basis:auto}
 body.wide-controls :is(.day-actions,.lesson-support){flex-direction:column}
 body.wide-controls .pw-workspace :is(.day-actions,.lesson-support)>button{flex:none}
+/* A box to fill in under a list of buttons needs air above it. */
+.lesson-choices + .vs-field{margin-top:1rem}
+/* The three buttons on a new sticker. */
+.sticker-card-tools{display:flex; flex-wrap:wrap; gap:.4rem; margin-top:.4rem}
+.sticker-card-tools button{
+ flex:1 1 auto; min-width:min-content; min-height:44px; margin:0; padding:.35rem .5rem;
+ text-align:center; justify-content:center; font-size:.92rem; overflow-wrap:break-word;
+}

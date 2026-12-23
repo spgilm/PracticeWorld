@@ -2,6 +2,7 @@
  * benefits basics, job coach mode and video modeling on My day steps. */
 
 const workTracks = () => jobCommunity.tracks;
+/** Career explorer: what a job is like, the skills it uses and what to try next. */
 function openCareers(id) {
   const dialog = dayWorkspace.open("Career explorer");
   dialog.classList.add("lessons", "careers");
@@ -10,6 +11,7 @@ function openCareers(id) {
   let chosen = [],
     likes = jobShadow.load(localStorage);
   const feels = Object.fromEntries(jobShadow.answers.map(([v, words, pic]) => [v, pic + " " + words]));
+  /** All jobs, or the ones that match an interest. */
   function list() {
     const chips = el("div", undefined, "career-filter");
     chips.setAttribute("role", "group");
@@ -41,6 +43,7 @@ function openCareers(id) {
       grid
     );
   }
+  /** One job. The buttons at the end lead to practice for it. */
   function card(c) {
     const tries = el("div", undefined, "lesson-choices");
     if (jobShadow.find(c.id)) tries.append(button("Follow a day in this job", () => openJobShadow(c.id), "lesson-entry"));
@@ -150,6 +153,7 @@ function openCareers(id) {
   else list();
 }
 
+/** Make a resume step by step. It stays on this device. The person can print it. */
 function openResume() {
   const R = resumeKit;
   const dialog = dayWorkspace.open("My resume");
@@ -295,6 +299,7 @@ function openResume() {
       }
     ]
   ];
+  /** The step the person is on. */
   function draw() {
     r = R.clean(r);
     const [title, render] = steps[step];
@@ -335,6 +340,7 @@ function openResume() {
   draw();
 }
 
+/** A pretend application form. Nothing is sent. */
 function openJobApplication() {
   const J = jobApplication;
   const dialog = dayWorkspace.open("Job application (pretend)");
@@ -356,6 +362,7 @@ function openJobApplication() {
   };
   const body = el("div");
   dialog.append(el("p", "Practice only: nothing is sent. Greenway Market (pretend) · Stocker.", "vs-note"), body);
+  /** The whole form, filled in with what is saved. */
   function draw() {
     const wrap = el("div"),
       note = el("p", "", "vs-note");
@@ -458,11 +465,13 @@ function openJobApplication() {
   draw();
 }
 
+/** A full shift in one job, from arriving to going home. */
 function openWorkday() {
   const dialog = dayWorkspace.open("A full workday");
   dialog.classList.add("lessons", "workday");
   const page = el("div");
   dialog.append(page);
+  /** Choose the job. */
   function pick() {
     const grid = el("div", undefined, "lesson-choices");
     for (const t of workTracks()) grid.append(button(t[1], () => play(t), "lesson-entry"));
@@ -475,9 +484,11 @@ function openWorkday() {
       grid
     );
   }
+  /** One shift. `picks` remembers the choice at each step. */
   function play(track) {
     const day = workdaySim.build(track, dayKit.find(track[3]), Date.now() % 3),
       picks = [];
+    /** Step `i`, or the summary once the steps are done. */
     const show = i => {
       if (i >= day.steps.length) {
         const s = workdaySim.summary(day, picks);
@@ -524,6 +535,7 @@ function openWorkday() {
   pick();
 }
 
+/** How work can change benefits, in plain words, with links to the official pages. */
 function openBenefits() {
   const B = benefitsInfo;
   const dialog = dayWorkspace.open("Work and benefits basics");
@@ -565,6 +577,7 @@ function openBenefits() {
 function openJobCoach() {
   holdToOpen("Open job coach mode", showJobCoach);
 }
+/** For a job coach: pick a job and its tasks, practice the steps, and print a checklist for the real job. */
 function showJobCoach() {
   const dialog = dayWorkspace.open("Job coach mode");
   dialog.classList.add("lessons", "job-coach");
@@ -582,6 +595,7 @@ function showJobCoach() {
     for (const t of workTracks()) grid.append(button(t[1], () => pickTasks(t), "lesson-entry"));
     body.replaceChildren(grid);
   }
+  /** Which steps of the routine to work on. */
   function pickTasks(track) {
     const routine = dayKit.find(track[3]);
     const boxes = el("fieldset");
@@ -609,10 +623,12 @@ function showJobCoach() {
     );
     body.replaceChildren(el("h3", track[1]), boxes, make, button("Pick another track", pickTrack));
   }
+  /** The checklist, with photos if there are any. */
   function show(set) {
     const lines = jobCoach.checklist(set, photoStore.loadMap());
     const list = el("ol", undefined, "coach-list");
     for (const l of lines) list.append(el("li", l.emoji + " " + l.text + (l.photo ? " (has a photo)" : "")));
+    /** The checklist as a page to print. */
     const sheet = async () => {
       const s = el("div", undefined, "coach-sheet");
       s.append(el("h2", set.title + " checklist"));

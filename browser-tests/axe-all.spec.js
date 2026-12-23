@@ -13,6 +13,8 @@ async function sweep(page,part,only){
   for(const name of names){
     const opened=await routes.open(page,name);
     if(opened!==true){ failed.push(name+": "+opened); continue; }
+    // A new sticker sits over the bottom of the screen for nine seconds. What is under it is what we check here.
+    await page.evaluate(()=>document.querySelectorAll(".sticker-card").forEach(card=>card.remove()));
     let check=new AxeBuilder({page}).withTags(["wcag2a","wcag2aa","wcag21a","wcag21aa","wcag22aa"]);
     if(only) check=new AxeBuilder({page}).withRules(only);
     const {violations}=await check.analyze();

@@ -18,6 +18,7 @@ function gameFrame(id, title, intro) {
 }
 const gameSeed = () => Math.floor(Math.random() * 2 ** 31);
 
+/** Memory match. `size` is the number of cards; `seed` makes the same deal again. */
 function openMemoryGame(size = 8, seed = gameSeed()) {
   const f = gameFrame("memory", "Memory match", "Flip two cards to find a pair. Take your time.");
   let state = memoryGame.deal(seed, size);
@@ -37,6 +38,7 @@ function openMemoryGame(size = 8, seed = gameSeed()) {
     }
   );
   f.body.append(sizes, grid);
+  /** All cards as they are now. `focus` is the card that keeps the keyboard. */
   function draw(focus) {
     grid.replaceChildren();
     grid.dataset.size = state.cards.length;
@@ -54,6 +56,7 @@ function openMemoryGame(size = 8, seed = gameSeed()) {
     });
     if (focus !== undefined) grid.children[focus]?.focus();
   }
+  /** Turns card `i` over and says what happened. */
   function pick(i) {
     const before = state;
     state = memoryGame.flip(state, i);
@@ -81,6 +84,7 @@ function openMemoryGame(size = 8, seed = gameSeed()) {
   draw();
 }
 
+/** Find it: things on a list, hidden in a busy scene. The rules in find-game.js place them. */
 function openFindGame(sceneId = "kitchen", seed = gameSeed()) {
   const f = gameFrame("find", "Find it", "Find the things on the list.");
   let state = findGame.round(sceneId, seed);
@@ -101,6 +105,7 @@ function openFindGame(sceneId = "kitchen", seed = gameSeed()) {
   field.setAttribute("role", "group");
   field.setAttribute("aria-label", "Things in the picture");
   f.body.append(scenes, el("h3", "Find these", "find-heading"), list, field);
+  /** The list and the scene, with what has been found marked in both. */
   function draw() {
     list.replaceChildren(
       ...state.want.map(id => {
@@ -120,6 +125,7 @@ function openFindGame(sceneId = "kitchen", seed = gameSeed()) {
       })
     );
   }
+  /** The person picked `id`: found, already found, or not on the list. */
   function choose(id) {
     state = findGame.pick(state, id);
     const left = state.want.filter(x => !state.found.includes(x)).map(x => state.items.find(i => i.id === x).label);
@@ -176,6 +182,7 @@ function roadPiece(sides, isStop) {
   return piece;
 }
 
+/** Bus route puzzle: lay road from home to a place. `cursor` is the square that has the keyboard. */
 function openRouteGame(levelIndex = 0) {
   const f = gameFrame("route", "Bus route puzzle", "Lay road from home to the place. Pick a square to add or remove road.");
   let state = routeGame.start(levelIndex),
@@ -186,6 +193,7 @@ function openRouteGame(levelIndex = 0) {
   grid.setAttribute("role", "grid");
   f.body.append(heading, grid, tools);
   const names = { H: "Home", D: "Destination", "#": "Building", "=": "Road already there" };
+  /** The board as it is now. Each piece of road turns to meet its neighbors (roadPiece). */
   function draw(focus) {
     const level = routeGame.levels[state.level],
       { rows, cols } = routeGame.size(level);
@@ -237,6 +245,7 @@ function openRouteGame(levelIndex = 0) {
       })
     );
   }
+  /** Adds or removes road on square `i`, then says whether the bus can get there. */
   function place(i) {
     cursor = i;
     const level = routeGame.levels[state.level];
@@ -266,6 +275,7 @@ function openRouteGame(levelIndex = 0) {
       );
     } else f.tell(state.roads.includes(i) ? "Road added." : "Road removed.");
   }
+  /** Points to the next square of a good route. */
   function hint() {
     const i = routeGame.hint(state);
     if (i === null) {
@@ -292,6 +302,7 @@ function openRouteGame(levelIndex = 0) {
   draw();
 }
 
+/** Sort it: a set of things and where they go. Job tasks and kits use the same board. */
 function openSortGame(setId = "laundry") {
   const f = gameFrame("sort", "Sort it", "Pick a thing, then pick where it goes."),
     board = el("div");
@@ -320,6 +331,7 @@ function openSortGame(setId = "laundry") {
   );
 }
 
+/** Make lemonade, then serve three customers and give change. */
 function openLemonadeStand(seed = gameSeed()) {
   const f = gameFrame("lemonade", "Lemonade stand", "Make lemonade first, or go straight to the stand.");
   const L = lemonadeStand;
@@ -329,6 +341,7 @@ function openLemonadeStand(seed = gameSeed()) {
   f.body.append(sceneWithPeople("park", "lemonade-scene", ["Player"]));
   const stage = el("div", undefined, "lemonade-stage");
   f.body.append(stage);
+  /** One step of making the lemonade. */
   function recipe(step = 0) {
     const [text, pic] = L.recipe[step];
     stage.replaceChildren(
@@ -344,6 +357,7 @@ function openLemonadeStand(seed = gameSeed()) {
     stage.append(nav);
     f.tell(text);
   }
+  /** The next customer: the price, what they paid and the change to give. */
   function serve() {
     picked = [];
     if (served >= line.length) {
@@ -400,12 +414,14 @@ function openLemonadeStand(seed = gameSeed()) {
     );
     const helper = el("ol", undefined, "lemon-help");
     stage.replaceChildren(head, paid, tray, coins, tools, result, helper);
+    /** What the change adds up to so far. */
     function update() {
       tray.textContent =
         "Change so far: " +
         L.fmt(picked.reduce((a, b) => a + b, 0)) +
         (picked.length ? " (" + picked.map(v => L.money.find(m => m[0] === v)[1]).join(", ") + ")" : "");
     }
+    /** Is it the right change? If not, the message says which way it's off. */
     function check() {
       const r = L.check(c, picked);
       result.textContent = r.message;
@@ -416,6 +432,7 @@ function openLemonadeStand(seed = gameSeed()) {
         tools.querySelector("button").focus();
       }
     }
+    /** Counting up from the price to what was paid, one coin or bill at a time. */
     function help() {
       helper.replaceChildren(
         el("li", "Start at " + L.fmt(c.total) + "."),

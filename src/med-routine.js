@@ -36,8 +36,7 @@ const medRoutine = (() => {
     }
     return { ok: !problems.length, problems };
   }
-  const refillSoon = (pillsLeft, perDay, days = 7) => pillsLeft < perDay * days;
-  return { BANNER, pills, times, days, card, empty, toggle, checkDay, refillSoon };
+  return { BANNER, pills, times, days, card, empty, toggle, checkDay };
 })();
 if (typeof module === "object" && module.exports) module.exports = medRoutine;
 else globalThis.medRoutine = medRoutine;

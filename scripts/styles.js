@@ -26,6 +26,16 @@ function read(root) {
     .replace(/url\((["']?)\.\.\//g, "url($1");
 }
 
+/** The same rules without comments, blank lines and indents: what visitors download. Quoted text is left alone. */
+function slim(css) {
+  return css
+    .replace(/("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')|\/\*[\s\S]*?\*\//g, (all, quoted) => quoted || "")
+    .split("\n")
+    .map(line => line.trim())
+    .filter(Boolean)
+    .join("\n");
+}
+
 /** Puts one link to style.css where the page lists the separate files. */
 function link(html) {
   let first = true;
@@ -35,4 +45,4 @@ function link(html) {
     return '<link rel="stylesheet" href="style.css">\n';
   });
 }
-module.exports = { files, read, link };
+module.exports = { files, read, slim, link };

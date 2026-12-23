@@ -7,6 +7,7 @@ const celebrationState = {
       return celebrations.clean(null);
     }
   },
+  /** Keeps the picks on this device. */
   save(s) {
     try {
       localStorage.setItem(celebrations.KEY, JSON.stringify(celebrations.clean(s)));
@@ -27,6 +28,7 @@ function decorateTown(svg, today = new Date()) {
   else svg.append(holder);
   return now;
 }
+/** Pick what you celebrate. Your town is decorated for it, and nothing is assumed. */
 function openCelebrations() {
   const C = celebrations,
     dialog = dayWorkspace.open("What I celebrate"),
@@ -36,6 +38,7 @@ function openCelebrations() {
   let state = C.clean(celebrationState.load());
   const save = () => celebrationState.save(state);
   const date = d => d.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
+  /** When this one comes round next. */
   function next(item) {
     const now = new Date(),
       at = new Date(now.getFullYear(), now.getMonth(), now.getDate());
@@ -45,6 +48,7 @@ function openCelebrations() {
     }
     return null;
   }
+  /** Every celebration, to pick or take off. */
   function list(focus) {
     const grid = el("div", undefined, "celebrate-list");
     for (const item of C.list) {
@@ -115,12 +119,14 @@ function openCelebrations() {
     words.append(grid, button("Plan a small party", party, "vs-primary"));
     if (focus) grid.querySelector('[data-celebration="' + focus + '"]').focus();
   }
+  /** Plan a small party, one question at a time. */
   function party() {
     const picks = {},
       h = el("h3", "Plan a small party");
     h.tabIndex = -1;
     let at = 0;
     const box = el("div");
+    /** The question the person is on. */
     const draw = () => {
       const p = C.party[at],
         top = el("h4", at + 1 + " of " + C.party.length + ": " + p.title),
@@ -161,6 +167,7 @@ function openCelebrations() {
       );
       top.focus();
     };
+    /** The finished plan as a list. */
     const plan = () => {
       const top = el("h4", "My party plan"),
         ul = el("ul", undefined, "party-plan"),

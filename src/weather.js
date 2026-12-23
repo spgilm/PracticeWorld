@@ -139,11 +139,6 @@ const townWeather = (() => {
       return true;
     }
   };
-  const setOn = (storage, v) => {
-    try {
-      storage.setItem(KEY, v ? "on" : "off");
-    } catch {}
-  };
-  return { KEY, kinds, odds, seasonOf, on, things, bring, holds, art, isOn, setOn };
+  return { KEY, kinds, odds, seasonOf, on, things, bring, holds, art, isOn };
 })();
 if (typeof module === "object" && module.exports) module.exports = townWeather;

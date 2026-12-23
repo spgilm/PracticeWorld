@@ -23,6 +23,7 @@ function openWordGames() {
     s.setAttribute("aria-hidden", "true");
     return s;
   };
+  /** "Play again" and "Try other words", for the end of every game. */
   const again = start => [
     button("Play again", start, "vs-primary"),
     button("Try other words", () => {
@@ -31,6 +32,7 @@ function openWordGames() {
       start();
     })
   ];
+  /** Which words to play with. */
   const setRow = () =>
     pickRow(
       "Words",
@@ -41,6 +43,7 @@ function openWordGames() {
         games[game]();
       }
     );
+  /** The end of a game. */
   const finish = (words, start) => {
     const h = title(words);
     page.replaceChildren(h, ...again(start));
@@ -49,6 +52,7 @@ function openWordGames() {
   };
   function match() {
     const rounds = W.match(set, seed(), short);
+    /** Picture and words: which word is it? */
     (function ask(i) {
       if (i >= rounds.length) return finish("You matched them all!", match);
       const r = rounds[i],
@@ -85,6 +89,7 @@ function openWordGames() {
   /** What does it start with? (item 422): a picture, the word said aloud on request, and three letters. No grades and no levels. */
   function first() {
     const rounds = W.first(set, seed(), short);
+    /** Which letter does it start with? */
     (function ask(i) {
       if (i >= rounds.length) return finish("That’s all six!", first);
       const r = rounds[i],
@@ -124,6 +129,7 @@ function openWordGames() {
   }
   function odd() {
     const rounds = W.oddRounds(seed());
+    /** Which one doesn't belong? */
     (function ask(i) {
       if (i >= rounds.length) return finish("You found every one!", odd);
       const r = rounds[i],
@@ -242,6 +248,7 @@ function openWordGames() {
       li.append(b);
       clues.append(li);
     }
+    /** Marks the word being filled in and the ones that are right. */
     function paint() {
       const now = new Set(W.cellsOf(at));
       for (const [k, i] of Object.entries(inputs)) i.classList.toggle("is-now", now.has(k));
@@ -251,6 +258,7 @@ function openWordGames() {
       }
     }
     let told = 0;
+    /** Looks at what is filled in. It only says how many words are done. */
     function check() {
       paint();
       const n = c.entries.filter(right).length;

@@ -1,0 +1,345 @@
+# Handoff log · December 21 to 23, 2026
+
+**History, word for word.** This is what each session wrote for the next one, newest first. It was moved here on December 23, 2026, when [the handoff](../PHASE_8_HANDOFF.md) became a short guide to how things are now. Where the two differ, the guide is right.
+
+This checkpoint covers the transfer from Claude through the Phase 8 Codex passes. [Current main](https://github.com/spgilm/PracticeWorld/commits/main/) and [GitHub Actions](https://github.com/spgilm/PracticeWorld/actions/workflows/test.yml?query=branch%3Amain) take priority over this snapshot. Read [CLAUDE.md](../../CLAUDE.md) for working preferences and [the full roadmap](../ROADMAP.md) for decisions.
+
+## Start here · December 23, 2026, morning (Claude): Waves 21 to 25
+
+The overnight work (`cd5c0a5`, `45edf3a`, `2773c8e`) passed every job but one: two files weren't formatted. `5b1519e` formatted them, and it went live. **Tip for Codex:** without Prettier at hand, the `tidy` job prints the exact changes it wants. Apply those, because one unformatted file keeps a whole commit off the live site.
+
+`b804ead` passed every job ([run 51335853009](https://github.com/spgilm/PracticeWorld/actions/runs/51335853009)) and is live. Claude opened the new activities, the chapter list and a new story there.
+
+**New this morning**
+
+| Wave | What | Where |
+| --- | --- | --- |
+| [21](../roadmap/wave-21-later-and-together.md) | 39 stories (getting older, living with someone, helping, support staff, messages that go wrong), twelve activities, three staff courses | `stories-years.js`, `stories-support.js`, `stories-messages.js`, `kits-support.js`, `staff-courses-life.js` |
+| [22](../roadmap/wave-22-long-stories.md) | Two chapter series: "A new helper" and "Sharing a home" | `chapters-home.js` |
+| [23](../roadmap/wave-23-more-jobs.md) | Six more jobs (21 now), eight stories about work that fits | `stories-morejobs.js`, `job-tasks.js`, `careers.js`, `day.js` |
+| [24](../roadmap/wave-24-everyday-support.md) | Three staff courses: personal care, doctor visits, the support plan (47 now) | `staff-courses-care.js`, `staff-lang-care.js` |
+| [25](../roadmap/wave-25-my-choice.md) | "My life, my choice": twelve stories and seven activities | `stories-choices.js`, `kits-choice.js` |
+
+Also new: the chapter list has pictures, each job has a button to its hands-on task, and story titles take a quarter less space in the first download.
+
+**The checks are faster.** The tests that open every screen have a job of their own, "screens", and run four at a time. The slowest part went from 16 minutes to about 5. A new test file that uses `browser-tests/routes.js` belongs in that job, too (`.github/workflows/test.yml`).
+
+**Adding things: what the checks want**
+
+- A **story** needs a row in `src/scenario-depth.js`. Its second word has to be a kind that exists there (travel, privacy, boundary, service, safety, social, home, access, work, money, health and so on). A new kind breaks the later scene.
+- A **job** needs a routine in `src/day.js` with its story in `practiceTargets`, pictures in `src/symbols.js`, a card in `src/careers.js`, a task in `src/job-tasks.js`, and a line in `handsOnTask` in `src/ui-job-community.js`.
+- A **staff course** touches about ten files. The commit that added `src/staff-courses-care.js` shows all of them.
+- **Labels in a sorting task with four boxes** have to be short. "Customer" and "Wheelchair" didn't fit on a phone.
+- **The first download has some room again:** about 735,600 of 760,000 bytes, and 229,700 of 235,000 zipped. It was nearly full until the old section went. New features still belong in a group in `src/loader.js`, not in `index.html`.
+
+**One older section is gone.** "Interactive Workplace" (an older grocery store, café and library on the All activities page) did what newer activities do better, and Sean agreed to remove it. The walkable town has a grocery store with a stockroom. The job tasks cover the milk shelf, library books and the café. "Hands-on practice" keeps the message board, two-button scanning and own words. `src/world.js` and `src/workplace.js` are deleted, and "When communication is misunderstood" now sits with the other five staff scenarios in `src/data.js`. The other older sections stay.
+
+**Bus route puzzle:** Sean saw that the road only ran up and down. Each tile had one fixed stripe. `routeGame.joins()` now says which sides a square meets, and `roadPiece()` in `src/ui-games.js` draws the straight, curve, T, crossing or end. The answer check uses the same function, so the picture and the result can't disagree. The square's spoken name says which sides join.
+
+**Next**
+
+1. **Voices:** 68 stories have a recording (the groups in `scripts/story-voices.js`). The other 320, with all the new ones, are read by the device's own voice. That is on purpose: a recorded story is about 0.25 MB, the repository is at 42 MB, and jsDelivr stops serving it at 50 MB. The "Story voices" workflow now records only stories whose words changed. Before today it made all 68 again each time, and each round stayed in the history. The saved screen pictures are up to date.
+2. [After item 500](../roadmap/after-500.md): styles that load with their feature, and stories that load by part of life. Ask Sean before joining or retiring any other older activity.
+
+## Phone fixing · December 23, 2026 (Codex): phone troubleshooting and feature growth
+
+Sean asked to prioritize building more robust features and avoid redundant checking/polling. Do not spend a continuation on re-verifying previous runs or deployments unless he explicitly asks or a specific failure blocks the feature. Keep automatic CI and meaningful assertions; never skip CI to bypass the deploy gate.
+
+The requested check of 45edf3ab ([run 51254074674](https://github.com/spgilm/PracticeWorld/actions/runs/51254074674)) was completed before that instruction: **2,816 unit tests passed, zero failures/skips; seven of nine jobs green**. Inventory: 506 sources, 506 continuations, 5,877 original states, 8,096 continuation states, ten pilots, no findings (artifact 17628503650). The previous wide-letter AAC assertion passed in browser shard 2. Accessibility shard 1 found the DSP language select at 133×23px (required target size 44px); browser shard 1 had two DSP tests time out before gameplay because the Home catalog group was hidden. The DSP select now uses the existing accessible field wrapper, and those tests navigate via the visible All activities page; their gameplay assertions remain unchanged. Render reported ffbbb621 live, not the checked commit. Do not force-deploy a failed revision.
+
+- All six Fix it phone exercises now have two separately authored complications, each with a decision about what to try, a follow-up decision about the actual result, and separate resolved and still-open endings. There is also a voluntary deferred ending; original yes/no routes and help outcome remain. In total there are twelve added complications, 24 new decision nodes, and 30 new ending nodes across the six graphs.
+- New paths cover network outages versus similar network names, damaged versus intermittent chargers, app-specific sound versus connected outputs, unsaved drafts versus repeated freezes, website update prompts versus genuine updates that might interrupt access, and photos versus essential apps consuming storage.
+- The player uses the same graph the audit inventories. It retains an in-memory branch path that can be revisited, paused/resumed, restarted, deferred or left. Optional spoken prompts, an expandable choice recap, a printable practice path, and a spoken self-advocacy help message are available. Earlier choices and discarded branches are never silently persisted. The existing explicit My day checklist and print action remain; short labels are authored instead of cutting off safety qualifications.
+- General troubleshooting language now protects work, communication and other access needs, known networks, suitable equipment, verified update screens, and wanted files. No actual phone control, permission change, password capture, deletion, or new saved key is introduced.
+- Added focused graph tests for each distinct ending and existing route, one browser behavior scenario, and two representative screen routes. No local tests/builds; this pass intentionally does not poll CI or live deployment again. The tests are not claimed to have passed. The on-demand phone group budget is intentionally increased for the additional content; the first-load budget remains unchanged.
+
+**Next feature wave:** grow practical Digital life and communication practice: lost device/accessible contact plan, message delivery failures, recovering from a wrong recipient, choosing an alternative way to communicate, safe account recovery, accessible calendar/appointment changes, and low-storage choices. Build realistic branches with confirmation, help, stopping and unresolved outcomes. Then grow everyday and workplace scenarios around aging, moving in with someone, and supporting another person. Ask Sean before retiring or merging existing town activities.
+
+## Start here · December 22, 2026, night (Codex): legacy DSP decision trees
+
+Verified the previous adventure commit `cd5c0a55` ([checks 51248582035](https://github.com/spgilm/PracticeWorld/actions/runs/51248582035), [screenshots 51248582120](https://github.com/spgilm/PracticeWorld/actions/runs/51248582120)). Checks: **2,810 unit tests passed, zero failures/skips; seven of nine jobs green**. Coverage artifact 17627955627 reports 506 sources, 506 continuations, 5,847 original states, 8,096 continuation states, ten pilots and no legacy findings. Tidy failed on one Prettier line wrap in the adventure catalog adapter; Chromium shard 2 passed 180 tests and failed the existing core AAC word-wrap assertion at 390px with wide letters ("bathroom"). Both defects are addressed here without weakening assertions. The screenshot run succeeded, which does not establish live deployment or all-green CI. The last observed Render revision was `ffbbb621`.
+
+- All five graphs in `src/data.js` and the communication-repair graph (then in `src/workplace.js`, now also in `src/data.js`) now have a deterministic alternate response to the first supportive choice. Each adds two decision nodes and three unique outcomes (confirmed, unresolved, deferred). Original IDs, first responses, choices and endings stay intact; there are now four reachable endings per graph.
+- Complications include a booked outing, unavailable witness, inaccessible controls, unresolved form permissions, an AAC device losing power, and continued misunderstanding. Next decisions honor preferences, explicitly unresolved observations, least privilege, and voluntary communication. The original reflection and optional transfer practice remain available.
+- The legacy DSP renderer now supports switching the latest response back and forth, undoing one step, pausing, leaving, replaying, and reading curated text. It reconstructs the previous state via the original engine so discarded feedback cannot appear in the recap. Nothing new is saved or synced; only the existing staff language setting is reused.
+- Spanish, Brazilian Portuguese and Haitian Creole rows cover the actual legacy graphs, controls, and their six existing transfer scenarios, with language-specific speech support when available. The player side remains English. Native-speaker, participant and real-device review are still pending.
+- `tests/dsp-branches.test.js` checks all alternate transitions, distinct endings, stable initial responses and graph immutability. `browser-tests/dsp-branches.spec.js` checks switching, back, pause, replay, exit, and all four languages; two new routes extend layout/audio sweeps. The earlier 390px spacing assertion is unchanged.
+- **Verify:** wait for the checks on this commit; then verify the matching free-tier Render revision and refresh screenshots. Prettier could not be run locally because it was unavailable; the previous exact CI formatting diff was applied and new code follows repository style. No recordings were changed. Do not report these repairs as verified until CI proves them.
+- **Next:** deepen the six phone fixing exercises with actual alternative resolutions and unresolved/escalation endings, then evaluate feature-style loading and reusable browser check setup. Before consolidating or retiring overlapping town activities, ask Sean.
+
+## Start here · December 22, 2026, night (Codex): post-500 adventure depth
+
+Started priority 2 in [After item 500](../roadmap/after-500.md) at main `900d0564`. The latest checked substantive baseline, `df91479`, had all nine jobs green ([run 51237314466](https://github.com/spgilm/PracticeWorld/actions/runs/51237314466)); Render reported `ffbbb621` live. The subsequent tour-only commit has no run. Do not confuse either baseline with verification of this pass.
+
+- All four Everyday adventures (picnic, market, library, concert) now have one authored alternate first response, selectable before Continue. Another response can be toggled back, changed, paused or skipped without carrying the rejected history into the next scene.
+- The alternate response changes the next two scenes, including a separate final scene when the middle step was skipped. The final choice produces an actual, narrated ending; a skipped final scene explicitly leaves the choice open. The original three-situation sequence, replay and voluntary exit remain.
+- The scenario inventory walks the alternate response as an `or` and counts the actual reachable outcomes rather than a single synthetic completion. Added unit coverage for every alternate middle/ending, browser coverage for a declined invitation and canceled bus, and two states to the existing all-screen accessibility/audio sweeps.
+- No new saved data, accounts, services, files to record, first-load scripts, or paid features. The adventure group's budget rises intentionally to fit the extra on-demand authored content.
+- **Verify:** wait for the new Actions run and matching Render deployment. This pass has not yet passed CI or live/device review. Refresh the screen pictures after deploy; no recorded story text was changed.
+- **Next:** extend the six legacy DSP graphs and their renderer with actual alternate responses, keeping IDs and old first responses; handle language coverage for all new staff-facing text. Do not merge or retire old town activities without Sean's approval.
+
+## Start here · December 22, 2026, night (Claude): items 201–500 are built
+
+Sean said to push through all 300, and they are done, except for six that need a person (264, 269, 276, 298, 299, 300). `3b1a81a` passed all nine jobs ([run 51230680543](https://github.com/spgilm/PracticeWorld/actions/runs/51230680543)) and is live. [The list](../ROADMAP-201-500.md) links a page for each wave. Those pages say what is new, what was there before and where to look.
+
+**What to build next** is in [After item 500](../roadmap/after-500.md), in order. What Sean finds on his phone comes first.
+
+**Since then:** `df91479` passed all nine jobs too ([run 51237314466](https://github.com/spgilm/PracticeWorld/actions/runs/51237314466)) and is live. After it came the new story recordings and screen pictures. All 319 screens were photographed at phone and laptop size, and Claude looked over the new ones. That led to three fixes:
+
+- The offline copy waits while someone opens something. Before that, the Staff academy took several seconds on the first visit after a release.
+- Practice scenes are in daylight, or at the hour the text says (`practiceSky.at()` in `src/sky.js`). They used to follow the real clock, so a 3:00 PM shift had a night window.
+- Buttons in activities line up with the picture and the text.
+
+**How things are made now**
+
+- **A story** needs its text, a line in `src/scenario-depth.js`, and a check against [the writing guide](../AUTHORING.md). A hands-on activity is an entry in one of the `src/kits-*.js` files. `src/ui-kits.js` draws all seven kinds.
+- **A staff text** needs a row in one of the `src/staff-lang-*.js` files (English, Spanish, Portuguese, Haitian Creole), or a test fails.
+- **A new saved thing** goes in `src/saved-things.js` with a type. **A new screen** goes in `browser-tests/routes.js`. **A new big feature** gets a group in `src/loader.js` and a door in `src/doors.js`.
+- **Lists that scripts make:** run `node scripts/story-list.js`, `search-list.js`, `story-manifest.js`, `data-map.js` and `module-map.js` after a change. `node scripts/module-map.js --budgets` sets new size limits after a part grows on purpose.
+
+**Easy to get wrong (new)**
+
+- All scripts of a part are joined into one file. A line that throws while loading stops every `const` after it in that file. A top-level `const` isn't on `globalThis`, so write `typeof X === "undefined" ? require(…) : X`. A test looks for this.
+- Safari's engine counts width differently. Give a grid `minmax(0,1fr)`, and don't use a negative margin inside a scrolling window. `browser-tests/safari-width.spec.js` opens every screen there.
+- `sw.js` keeps the page and its first scripts as one set. Anything the page starts with has to be in `index.html`, or it won't be in the set.
+- A browser test must not wait for the real account server. `routes.js` answers for it.
+
+## Stories that branch · December 22, 2026, 5 pm (Claude)
+
+**What changed.** Sean asked for stories that can go several realistic ways. Wave 1 had added a follow-up window after each story. Now **the stories themselves branch**. Read [Wave 2](../roadmap/wave-02-lived-consequences.md) first: how a branch is written, the rules for it, what is done and what is next.
+
+- One choice can have more than one response (`or`), picked by `wayFor` in `src/engine.js`. It is never random.
+- A step can be another time, place or person (`time`, `at`, `with`), and the picture follows.
+- Chapters read flags from earlier chapters (`needs`, `unless`, `when`; `carries` is worked out in `src/chapters.js`).
+- All 41 staff scenarios (`src/staff-branches.js`) and the eight staff talks (`another` in `src/staff-talks.js`) can go another way, in four languages.
+- Branches live in `src/story-paths-*.js`, not in the first version of the story. `src/story-paths.js` adds them.
+- The end of a story shows a map, "Same choice, another day" and the endings found.
+- "Practice real situations", role practice (`src/practice-paths.js`) and the vet visit go different ways, too. Of the 431 sources, 412 branch now. The rest are the older DSP scenarios, the town adventures and the phone fixing exercises.
+- `branches.html` ("Inside a story") shows visitors every branch of twelve situations. The totals on it come from the build.
+- [Wave 4](../roadmap/wave-04-being-understood.md) has begun with seven stories about being understood (`src/stories-understood.js`). A new story also needs a line in `src/scenario-depth.js`.
+- A new `practiceworld.*` key has to be listed in `src/saved-things.js` ("What is saved here"), or a test fails.
+- [Wave 3](../roadmap/wave-03-my-stories.md) has begun: "My stories" (saved places, a list, notes, endings), two ways side by side, and "My choices so far".
+- In the story player, "Explore what happens next" is only on the ten stories whose follow-up was written for them. The other follow-ups share their middle steps, and the story now goes on by itself.
+
+**After story text changes:** run the Story voices workflow with "Save the recordings" (about 20 minutes). New lines use the device's voice until then, and `tests/story-voice.test.js` fails once more than a tenth are missing. It last ran late on December 22 (`d401d64`), after items 201–500 were built.
+
+**Check first:** the newest commit's checks, then whether it is live. `eba3d54` passed all eight ([run 51183118025](https://github.com/spgilm/PracticeWorld/actions/runs/51183118025)).
+
+**A green commit that doesn't go live.** Render deploys when every job on a commit has finished well. The Live site workflow put its own job on that commit and waited for the deploy, so the two waited for each other. `4e10311`, `dad8a82` and `eba3d54` got stuck this way on December 22, and `eba3d54` was deployed with the Render plugin after its checks passed. The workflow now lets go after about 40 seconds and checks again every three hours (`scripts/live-plan.js`). Two things to know: a job started by hand (voices, pictures) also holds the deploy until it ends, and the `[skip ci]` commits `73280b1` and `e111c81` did not start a deploy of their own.
+
+## Before that · December 22, 2026, noon (Claude to ChatGPT)
+
+**Where things stand.** Before ChatGPT's first follow-up, `58221154` passed all eight checks ([run 51127944425](https://github.com/spgilm/PracticeWorld/actions/runs/51127944425)) and was live in Render. Main then had video-only `885e709`. The first follow-up addresses the phone story library: the Actions tabs artifact ([run 51119079731](https://github.com/spgilm/PracticeWorld/actions/runs/51119079731)) showed the title and X scrolling completely out of view after a group was selected. On phones, the native dialog header now stays above a separately scrolling story body. The existing group-reveal test also checks the title and close control after a selection and after reaching the support buttons. Verify the new run and live deployment separately; this entry records implementation, not a passing result.
+
+**Mobile audio follow-up (Android Chrome):** Sean reported that some pages speak and others are silent, while desktop Chrome works. Explicit fixed narration across recipes, lessons, fictional conversations, interview questions, games, curated stories and staff training now uses the existing authored route, which can use the platform's default voice if no local voice is reported. Personal AAC, custom stories, user-entered notes and messages remain local-only. Restricted routine steps use the authored route only for an exact library step. Recorded story playback handles a zero-offset first segment without requiring a seek event, cancels pending playback on stop, and falls back on startup failure; recorded character failures have one bounded authored system-voice fallback. `browser-tests/mobile-audio.spec.js` adds a touch test, private-text regression, route/tab sweep and staff fallback under a simulated empty voice list. Check Actions for actual results: this is not yet physical-Android audio evidence.
+
+**Verified audio baseline:** `c132dfac` passed all eight checks ([run 51137375001](https://github.com/spgilm/PracticeWorld/actions/runs/51137375001)); live-site verification [51139593303](https://github.com/spgilm/PracticeWorld/actions/runs/51139593303) passed and Render confirmed the matching revision live. 2,082 unit tests, 250 reachable mobile routes and 140 tabs (32 explicitly marked narration controls) passed. Sean then confirmed that Start with audio speaks, automatic local voice can be silent, and picking a named voice among the five shown on his Android Chrome makes speech work.
+
+**Named voice recovery follow-up:** select a reported named local voice instead of leaving the automatic placeholder, prefer a reported local default, retain a manually selected device-specific URI across reloads and temporary empty inventories, refresh the list at Audio settings and on delayed inventory events, and try up to five distinct local voices if startup fails. Only authored speech may fall through to the existing platform-default route; private AAC and drafts never do. The mobile test now covers a delayed five-voice inventory, manual selection persistence, a stalled default and an actual shared AAC Say it action using the recovered local voice. The initial named-voice run [51141677527](https://github.com/spgilm/PracticeWorld/actions/runs/51141677527) passed 2,087 unit tests, its mobile audio tests (250 routes, 140 tabs, 32 marked controls, none unopened), and 163 of 164 shard-two tests. The sole shard-two failure was the existing Staff Academy translation readiness poll trying string evaluation under the strict CSP; replace it with an equivalent Playwright-side poll, with all assertions and the CSP intact. Await the replacement CI and real-device check; a browser start event is not proof of sound at its speaker.
+
+**Verified depth baseline / next pass:** `4e41371` passed all eight jobs ([51151471585](https://github.com/spgilm/PracticeWorld/actions/runs/51151471585)), matching Render deployment `dep-dcld87dg1s2s73d6iveg` and [live check 51153517239](https://github.com/spgilm/PracticeWorld/actions/runs/51153517239). Next pass adds schema-1 stable choice and outcome identity, bounded fact coverage, a reproducible 424-source and continuation CI ledger, and ten individualized player pilots with immediate responses and distinct later consequences. See [Wave 1](../roadmap/wave-01-scenario-integrity.md) for scope, exceptions and follow-up; check the new Actions run and live status before claiming verification. No original story or recording text changed. Follow-up text is authored, transient, and uses the existing audio routes. Real-device audio and native language review are still pending.
+
+**Scenario depth and roadmap (Sean's request, December 22, 2026):** the Android named-voice baseline `96a19077` passed all eight checks ([51143017469](https://github.com/spgilm/PracticeWorld/actions/runs/51143017469)), and matching Render deployment/live-site run [51145394711](https://github.com/spgilm/PracticeWorld/actions/runs/51145394711) succeeded. The new `scenarioDepth` catalog adds a curated transfer complication with two concrete starting choices, up to three additional decisions, remembered support/independent routes, four voluntary endings, back/replay/exit, direct AAC, and authored read-aloud to 424 original scenarios/flows: 236 job/community skills, other original student/staff role plays, student practice, chapters, town events, conversations, phone scripts, AI helper, vet, legacy DSP, 41 academy courses, eight staff talks, four adventures and six phone troubleshooting exercises. Existing graph IDs, original endings, recordings, event completion, custom/private story handling and scores stay unchanged. New follow-ups are optional and transient; no private content enters system speech or sync. New staff text is in all four languages; native-speaker review is pending. This is not a rewrite of every original decision node or of linear quizzes/stateful simulators. Check the new CI and deploy before claiming verification. New [roadmap items 201–500](../ROADMAP-201-500.md) are 20 waves of 15 actionable features with acceptance criteria; prioritize graph integrity, real-phone audio, accessibility and privacy before breadth. No cost or owner-reserved service/release changes.
+
+**Check first:** the results of the newest commit. Render deploys when they pass.
+
+**What to do next, in this order**
+
+1. **Look for anything that still seems off on a real phone.** Sean finds these by using the site, and they are often on a page inside a window. Accessibility audit with the part `tabs` saves a picture of every inner tab.
+2. **State rules (189).** Low value: most of what's left is an honest "we could not confirm one statewide medication certificate". Ten states have an open question: AR, GA, IA, MI, NC, NV, OR, TX, UT and VT. Use official pages only, and keep the note when a page doesn't settle it. Texas is worth a second look, because its reporting line may change after November 2026. Georgia's policy site refuses automated reading, so leave that one.
+3. **Keep the first load small.** The café and market screens now load when they are opened (group `snacks`), which brought it from 758,000 to 743,000 of 760,000 bytes (`tests/loader.test.js`). Give anything new its own group in `src/loader.js` and a door in `src/doors.js`. `ui-leisure.js`, `ui-adventure.js` and the sticker book are the next candidates.
+
+**Nothing is waiting for Sean.** On December 22 he dropped the one-page project sheet (110) and the `v2.0.0` release (200), so don't make or suggest either. He also turned on anonymous sign-ins: `/auth/v1/settings` reads `anonymous_users: true`, and "Try as a guest" shows on the live Account screen. Database rules were read again afterward: each person, guests included, reaches only their own rows, and guests can't add photos. Tested on the live site the same day: a guest signed in, synced one copy, and was deleted with its cloud copy from the Account screen. The database had no accounts left afterward. Signing in by email link has not been tried on the live site.
+
+**Easy to get wrong**
+
+- Tests run in GitHub Actions only, never on your own machine. Push finished work straight to main.
+- AccessFlow is off limits, in GitHub, Render and Supabase.
+- Spend nothing. Keep keys out of the repository.
+- After a change to the look, wait for the deploy, then run Screenshots with "Save the new pictures".
+- To see every inner tab, run Accessibility audit with the part `tabs`. It saves a picture of each at phone and laptop size.
+
+## Update · December 22, 2026 afternoon (Claude): a real dark theme and a look at every screen
+
+- **The dark theme is made, not filtered.** `scripts/dark-theme.js` reads the light styles at build time and writes `dark.css`. It keeps each hue and changes the lightness by job: page, surface, words, line or shadow. So a new light rule gets its dark twin by itself. Three things to know:
+  - Colors that belong to a picture must stay (paint, game boards, pins on a map). Add their class to `KEEP`.
+  - Rules that only the dark theme needs go in `styles/dark.css`.
+  - Colors set from a script or in an SVG are not turned. Draw SVG icons with `currentColor`, or keep the light plate behind them.
+- **`dark.css` loads only when someone picks Dark** (`wantDark()` in `src/display.js`). On a visit that starts dark, the page waits for it so it doesn't flash white.
+- **Every screen was looked at again** at phone and laptop size. To do that yourself, run the Screenshots workflow with "all": it keeps a picture of about 250 screens. Fixed: words split in the middle inside narrow buttons, the town map's roads and pins that didn't line up on phones, bus map names cut off at the edge, and the hobby pages' picked choices, which looked the same as the others.
+- **Hobby pages use `play-choice` buttons**, not a wall of `primary` ones. The picked one is dark with a check mark.
+- **Play preferences has named groups.** `places` in `src/settings-registry.js` says which group a setting goes under. Add a new setting's id there. The list at the top is made from the headings.
+- **Try as a guest** stays hidden until the server says guests are allowed, so it no longer shows for a second and disappears.
+- **VoiceOver works (192)** on `macos-15-intel`, on all five paths. The Apple silicon runners gave up after 15 minutes in line.
+- **Stories have two sides on a laptop.** `storySpread(page, heading)` in `src/ui-utils.js` returns a side for the picture and one for the words. Stories, situations, shifts, staff talks, workdays, conversations, places in town, My apartment, the street, the town map, job tasks, cooking, voting, winding down, town events, the music maker, place sounds, the tone game, feelings and the welcome screen use it. Use it for any screen with a picture and something to do. Phones stack the two.
+- **Games in the page do the same** with `playSpread(...sides)`: hobbies, the café, the market and the personal rooms. The page gets wider while one is open. High contrast play keeps one column.
+- **"Match my device" is a theme choice.** It follows the device's dark and contrast settings while the app is open. Nobody gets it without picking it.
+- **The guided visit is a low bar on a laptop**, so the screen behind it stays in view. It also waits for the academy when the staff language isn't English; before, the card was left behind the window.
+- **Phrases on the talk board** (Sean's report): tiles were sized for single words, so long phrases shifted left and "misunderstood" ran out of its box. A grid with any text over ten letters is now `is-phrases`: wider tiles, all one size, words centered. Every page of the board is in `routes.js`, and `layout-sweep.spec.js` measures the tiles at four widths.
+- **Every tab is checked now.** The sweeps used to see only the page a window opens on. `everyTab` in `browser-tests/access-kit.js` presses the rest (140 of them), in a test at 360 and 1280 pixels and in the Accessibility audit as the part `tabs`, which also saves a picture of each.
+- **The story library has two sides on a laptop**: what to practice, then the stories in two columns. On a phone, picking a group scrolls its stories into view.
+- **"Use two buttons"** is a folded section made by `manualScanControls` in `src/app.js`. It holds the old "Next board control" and "Activate selected control", now "Next choice" and "Pick this choice".
+- **The setup lock** is at the end of the Supporters group in Play preferences.
+- **More screens in the sweep.** `DEEP` in `browser-tests/routes.js` opens screens that have no door of their own, by pressing buttons in order.
+- **A slow package server can't hang a job.** Workflows install browsers through `scripts/install-browsers.sh`. It gives up after three minutes, tries again, and then installs the browser alone. WebKit can't run without its packages, so it gets three longer tries, and tries after the first use Ubuntu's main server. On December 22 one slow download cost a job its whole 40 minutes.
+- **The About page shows its twelve features as picture cards** instead of a list of links.
+- **State rules:** North Dakota, New Mexico and Delaware are settled from official pages. Ten states still have an open note.
+
+## Update · December 22, 2026 midday (Claude): rounds 9 and 10
+
+Built: 107–109 · 182–193 · 195, 197, 198 and most of 196. Still open: 110 (Sean checks the wording first) and 200's GitHub release, which this kind of session can't create.
+
+- **Deploys and saved files.** Render deploys a commit once all its checks pass. A commit marked `[skip ci]` has none. On December 22 Render deployed two such commits at once and left two others alone. So workflows that save pictures, video or voices wait until main has passed (`scripts/save-when-ready.sh`). Push a normal commit after them to be sure the site gets the files. Don't push your own `[skip ci]` commits on top of unchecked work. A workflow started by hand counts as a check of the newest commit, too, so start one after the deploy.
+- **Source is laid out by Prettier** (`.prettierrc.json`). Run `npx prettier@3.10.3 --write "src/*.js" "scripts/*.js" "*.js"` before a commit; the `tidy` job fails otherwise. Drawings and generated files are left out (`.prettierignore`). `eslint.config.js` collects the names all scripts share, so an unknown name is a real mistake. `jsconfig.json` lists the modules whose comment types are checked. Add to that list when you write a new pure module.
+- **Tests that read source text** must not depend on spacing. Use `\s*` in patterns.
+- **Styles are in `styles/`** (nine files). See [STYLE_GUIDE](../STYLE_GUIDE.md). There is no `style.css` in the repository; the build makes it.
+- **The first load has two limits** in `tests/loader.test.js`: 760,000 bytes of code and 235,000 bytes compressed. About 6,000 are left of each.
+- **Photo copies (198):** `src/photo-sync.js` has a pure `plan()` and a small controller. The server sets the limits (`supabase/migrations/005` and `006`). A photo on a device is never deleted by syncing. Memory page photos are refused by the server, too.
+- **Deleting an account** removes its photo files first, because Storage files don't go with the user row.
+- **Screen readers (192):** the "Screen readers" workflow drives NVDA and VoiceOver and keeps what they said. It needs Node 24. It runs weekly and on request, never on a push.
+- **Undo (193):** `undoNote(text, restore)` in `src/ui-utils.js`. Use it whenever something a person made is removed. Recordings, photos and players ask first instead.
+- **Security (197):** every page has a content security policy. A new outside address must be added to it in `index.html`, or the browser blocks it. Pages have no inline scripts. Workflow actions are pinned to a commit.
+- **Saved data is checked with `typeof` before a pattern.** `/^x$/.test(["x"])` is true, so an array could pass as an id.
+- **Clips and pictures:** `scripts/clips.json` lists the clips, and `scripts/feature-pages.json` the feature pages. Demo mode loads on demand now, so scripts call `practiceLoader.loadGroup("demo")` first.
+
+## Update · December 22, 2026 daytime (Claude): rounds 4 to 8
+
+Built: 115–118 · 121–124, 126–180. Each phase file notes where the result differs from its plan. Still open: 107–110, 182–193, 195–198 and 200.
+
+- **Stories are in five files now.** `stories-online.js`, `stories-health.js`, `stories-people.js`, `stories-jobs.js` and `stories-town.js` join the older ones in `src/job-community.js`. `sections` there groups them by part of life; tests open a group with `browser-tests/skills-kit.js`. A story marked `quiet` (loss, bullying, police and first responders) opens from its list, and Home never offers it.
+- **Story voices cover only the older groups.** New groups use the device's voice. Check the month's traffic before recording more.
+- **Chapters:** nine series. `src/chapters-more.js` holds five of them, and `src/chapters-home.js` the newest two (a new helper, sharing a home). A chapter can have its own `setting`, `cast` and `more` (buttons at the end). `visitCard` and `hospitalCard` are true when the person has made those cards; only that fact is read.
+- **Town events** keep their stories in `src/town-event-stories.js`, which loads with the chapters. The event list itself is in the first load.
+- **Comments don't count toward the first load.** `scripts/bundle.js` leaves whole-line comments out of what visitors download. The limits are in `tests/loader.test.js`. Put new features in a group.
+- **Shared pieces for new screens:** `pickRow(label, options, picked, change, many)` for choices, `sortBoard(host, set, how)` for putting things where they go, `showCardBig(title, lines)` for a card to show someone, `placeArt.add(rooms)` for rooms that load later (`src/town-art.js`), and `outdoorArt.layers(phase, season, shops)` for the walking street.
+- **People:** every look is an option in `src/avatar.js` and is drawn by `characterIllustration`. `tests/people.test.js` draws each option in each pose. Someone with a walker or crutches never holds a prop. `cropCharacter` moves with where the head is.
+- **Sound:** `soundFx.ambient(place, {asked: true})` plays even when Gentle sounds is off, so use it only right after a tap. Every Stop audio button, Quiet space and closing the window stop it.
+- **CSS marks in button names:** write `content: "✓"; content: "✓" / "";`, so a check mark drawn by CSS doesn't become part of the button's name.
+- **What stays on the device, and is never synced:** health cards, body map, calm plan, decisions, letters, paintings, comics, the garden, the market stall, the work week, what someone thinks of a job, and interview recordings. The sync list in `src/sync.js` names what may leave; nothing else does.
+- **Interview recordings** (`src/interview-studio.js`) have their own IndexedDB store and are deleted after a week unless kept.
+
+## Update · December 22, 2026 morning (Claude): rounds 1 to 3 and the start of round 4
+
+Built: 194, 199, 181 · 101–106 · 111–114, 119 · 120 and 125. Each phase file notes where the result differs from its plan.
+
+- **The first load holds doors, not features (194).** `src/doors.js` puts a stand-in function in place of each big feature. Calling it loads the feature's group (`lazy` in `src/loader.js`), then runs the real function. To add a feature: list its files in a group, its functions in `doors.js`, its tile in the same file, a scene in `src/ui-picture-tiles.js` and a place in `playCorner.groups`. A file belongs to one group, and index.html must not list it too. Tests that use a feature's data must load its group first.
+- **The build joins files.** `scripts/bundle.js` makes `src/bundles/*.js` in `dist` only. The repository and a plain local copy still use the separate files. The first load has an 800,000 byte limit in `tests/bundle.test.js`.
+- **The live check no longer downloads the site.** It waits for the deploy, then compares manifests. The old check used most of the month's bandwidth: about 2.8 GB of the free 5 GB by December 22.
+- **Lists that must be made again after content changes:** `node scripts/story-list.js` and `node scripts/search-list.js`. Tests fail when they are out of date. After story text changes, run Story voices, too.
+- **Stories can remember (111).** A choice can set a fact (`sets`), and later lines and choices can depend on it (`when`, `needs`, `unless`). Always show a story through `engine.look`; the index it returns is the one `select` wants. All stories play in `src/ui-story-player.js`.
+- **Faces and gestures come from the words (125).** `src/acting.js` reads “Rosa smiles” or “Walt points” and `src/character-props.js` draws it. A `mood` written in the story wins.
+- **Made-up stories (120)** stay on the device. A shared story is packed into the link after `#story=`, which browsers don't send to the server. Everything in a link is cleaned before use.
+- **One talk board.** `src/ui-aac.js` is the only one. Its choices are in `practiceworld.talk-board.v1`.
+
+## Update · December 22, 2026 (Claude): the next 100 items are planned
+
+- [The roadmap](../ROADMAP.md) now holds items 101–200, with a build-ready plan for each in [roadmap/](../roadmap). Items 1–100 moved to the [archive](ROADMAP-100-steps-2026-12.md).
+- Build in the order given in the roadmap, not by number. Start with 194 (lighter first load), 199 (checks that pass the first time) and 181 (the 2026 ethics code).
+- Photo and video sync, formerly item 82, is item 198.
+
+## Update · December 21, 2026 afternoon (Claude)
+
+- **Hosting fixed.** Sean changed the Render build command to `node scripts/build.js` (publish directory `dist`). The live comparison for c86c324 matched every manifest entry, including about.html, case-study.html, sw.js and the screenshots. The deployment notes below about the old command are now history.
+- **Supabase project.** "PracticeWorld" (`ktxrgsszizdzkijzmxuy`, us-east-1) in the free B.R.I.D.G.E. organization. The two AccessFlow projects are paused and untouched. Email links are on. **Anonymous sign-ins are on** (read from `/auth/v1/settings` on December 22). Google is not configured. The Account screen reads those public settings and shows only the ways that are on. The Site URL should be https://practiceworld.onrender.com; it can't be read from here, and no live sign-in has been tested yet.
+- **Migrations applied** (copies in `supabase/migrations/`): 001 profiles and 002 sync_blobs (applied by the Codex pass), 003 `pw_delete_my_account` and `pw_ping`, 004 `daily_counts` with `pw_bump` and `pw_totals`. Row-level isolation and the counting rules were checked against the live database in rolled-back transactions (`supabase/tests/rls.sql`). The security linter warns that signed-in users can run `pw_delete_my_account` (SECURITY DEFINER); that is intended and documented in 003.
+- **Item 81 landed:** `src/account.js`, `src/ui-account.js`, keep-alive workflow `.github/workflows/supabase-keepalive.yml` (every 3 days, calls `pw_ping`).
+- **Item 82 landed** except photo and video sync: `src/sync.js`. The local saves are the offline queue (dirty hashes in `pw-sync-meta`), instead of a separate IndexedDB queue.
+- **Item 84 landed:** `src/visit-count.js`, `stats.html`, the "Don't count my visits" switch.
+- **Key rule:** account, sync and count bookkeeping use `pw-*` keys, never `practiceworld.*`, so backup files, demo mode and player switching never copy a login token or sync state.
+- **Item 85 landed:** `src/photo-pack.js` ("Show real photos next to the drawings", off by default), `media/photos/` with `credits.json`, `credits.html`, and the manual "Fetch photo candidates" workflow (`scripts/fetch-photos.js`). Look at every candidate before committing one: searches also return recognizable people and offensive images.
+- **Item 89 landed (states wave B):** DE, MD, DC, VA, WV, NC, SC, GA and FL, 18 of 51. Rules say plainly where a time limit or a statewide number could not be confirmed (NC phone number, GA incident timing) and where sources disagree (FL critical incidents: rule 65G-2.010 says 1 hour, an APD form dated December 2025 said 4 hours in search results, but that page was gone on December 21, so the app teaches the 1-hour limit).
+- **Item 100 landed:** `scripts/rule-recheck.js` and `.github/workflows/rule-recheck.yml`. Monthly on the 3rd. It opens one issue per state 30 days before its rules turn 12 months old, and one issue listing dead source links. Run it by hand from Actions without the issues box to get a report in the log only. Sites that refuse robots are listed as "to look at by hand", not as broken. The first run found 13 dead links, 5 of them in older states and courses; all were replaced. The `look` box lists matching links and lines on any page ("address :: word|word"), to find where a source moved.
+- **Items 90, 96, 97 and 98 landed:** all 50 states and DC have staff rules (`src/states/`). Where a time limit, a statewide number or a certificate could not be confirmed, the rule says so. Many links sit on sites that refuse robots, so check those by hand once a year.
+- **Staff academy loads on demand.** `openStaffAcademy` in `src/deep-link.js` loads the `academy` group first, then calls `showStaffAcademy`. First-load scripts are about 1.26 MB of the 1.4 MB budget.
+
+## Update · December 21, 2026 evening (Claude): Phase 10
+
+- **91 scanning and dwell:** `src/scanner.js`. Pure logic in `scanKit`, one- and two-switch scanning, rows first, dwell. Rows come from control positions, not `data-scan-row`. Settings are under "Keyboard, switch and eye gaze".
+- **92 shortcuts and the accessibility sweep:** `src/shortcuts.js`, `browser-tests/routes.js`, `browser-tests/axe-all.spec.js`, [the accessibility report](../ACCESSIBILITY_REPORT.md). A new screen that opens from a function needs its name in `EXTRA` in routes.js.
+- **93 tour video and story narration:** "Tour video" workflow (`scripts/demo-video.js`, captions in `scripts/demo-scenes.js`, also the transcript in case-study.html). "Story voices" workflow (`scripts/story-voices.js` and `.py`, played by `src/story-voice.js`). Both only write to the repository when run with the save box ticked.
+- **94 contrast and reading comfort:** `theme-contrast` in style.css, plus the reading font and spacing options in `src/display.js`. A device that asks for more contrast starts in that theme. The older "High contrast" checkbox is now "Plain game boards", because it only simplified those.
+- **95 offline and speed:** `sw.js` version 2 saves the core at install, everything else when idle (by hash from manifest.json), and dialogue voices on request (`src/ui-offline.js`). Under a 4 times slower processor in Actions, Home was ready in 699 ms and the longest task was 145 ms. That is a local server, so it leaves out network time.
+- **99 plain language and screen pictures:** `tests/plain-language.test.js`. The "Screenshots" workflow compares 46 pictures and only warns, so a change to the look never blocks a release. Run it with "Save the new pictures" to accept a new look.
+- **Look at the screens.** The Screenshots workflow has a "Photograph every screen" box: 123 screens at phone and laptop size, as a download. It found a collapsed chore chart, cropped scenes and stacked choice bars that no test had caught. Do this after any change to shared styles.
+- **Live check:** run "Deployed site smoke check" after a deploy. It opens the live site in a real browser and tries the CDN files, the recorded voice, offline use and the tour video.
+- **`[skip ci]` commits are not reliable for deploys.** One on December 21 afternoon went live without waiting for checks. Four later that night did not deploy at all. After a workflow saves pictures, a video or voices, push a normal commit so the checks run and the site updates.
+- **Do not cancel checks on a main commit.** Render waits for every check, and a cancelled one could hold back the deploy.
+- **Left from the roadmap:** photo and video sync (82), which needs a Storage plan inside the free 1 GB.
+
+## Update · December 21, 2026 night (Claude): pictures first, and natural voices
+
+- **Home and the main pages lead with pictures.** `townHero()` in `src/ui-cartoon.js`, `organizeHome` in `src/app.js`, tiles from `src/ui-picture-tiles.js`. Tiles keep the old button names and actions. The scenes in tiles stay in daylight, so a place looks the same at any hour.
+- **Outdoor art redrawn** for four times of day and four seasons: `src/places-outdoors.js`. Light is added after the tint, so it sits on windows and lamps.
+- **Hobby scenes** (`src/hobby-art.js`, `src/ui-hobby.js`): fishing, golf, music, gallery, wardrobe, pets, studio, bowling and town events are drawn from the activity's own state. A new scene needs an entry in `scenes`, a spot for people in `spots`, and a state in `tests/hobby-art.test.js`.
+- **Everyday activities use the town's places** as their room (`rooms` in `src/skillroom.js`); only the kitchen has its own. Walkable downtown passes its buildings to the street art, so each sign matches the name (`shopKinds` in places-outdoors.js).
+- **People hold things and wave** (`src/character-props.js`). Neighbors wear scarves outdoors in winter. The player's own look never changes by itself.
+- **Character voices** are recorded with six Piper voices instead of eSpeak: 197 lines, 3.4 MB. "Character voices" workflow, `record` box. It commits with `[skip ci]`, so follow it with a normal commit.
+- **Link previews and page pictures:** the Screenshots workflow's "Save the new pictures" box now also refreshes `screenshots/`, including `share.jpg` (the picture shown when someone shares a link) and `laptop.jpg` on the About page.
+- First-load scripts are about 1.32 MB of the 1.4 MB budget. Put the next large feature in an on-demand group in `src/loader.js`.
+
+## Update · December 22, 2026 (Claude): accessibility pass
+
+- **What it found and fixed** is in [the accessibility report](../ACCESSIBILITY_REPORT.md). New: `src/keep-place.js`, `browser-tests/access-kit.js`, `browser-tests/access-everywhere.spec.js`, `scripts/access-audit.js` and the "Accessibility audit" workflow.
+- **`focusTitle()` may not go to the title.** After an action on the same screen it returns to the control that was used. Call `render(); focusTitle();` as before. A test that looks for changed text should look inside `#screen`, because `#changes` holds the same words for screen readers.
+- **`announce()` also speaks inside an open dialog.** Do not add another live region for the same message.
+- **Sizes in rem or em** grow with Larger text (`html.large-text`). Avoid pixel font sizes.
+- **CI has an "access" job** with the axe sweep and the every-screen checks. Render waits for it too.
+
+## Start here
+
+1. Compare current main with [the initial 78–80 implementation](https://github.com/spgilm/PracticeWorld/commit/2cbc386c6e5a614d7f70755caf07edfc4615c440). This handoff lands in its follow-up commit together with the translation audit correction. Find that revision through [this file's history](https://github.com/spgilm/PracticeWorld/commits/main/docs/PHASE_8_HANDOFF.md). Check for newer work before continuing.
+2. Check that revision's unit, Chromium, WebKit and separate live-observation jobs in Actions. Compare the Render plugin's live commit with main. A deployment can be live while some assets are missing. See the deployment section.
+3. Begin [Phase 9](../roadmap/phase-09-accounts-reach.md) with item 81. Keep 82 and 84 as follow-on stages of the same account project. Keep [Phase 10](../roadmap/phase-10-access-quality.md) accessibility checks in scope each round.
+
+## What landed
+
+| Change | Revision and evidence | Scope |
+|---|---|---|
+| Claude handoff | [8e00b65](https://github.com/spgilm/PracticeWorld/commit/8e00b65d7cb35e7dba1ca24dbd2a5b38b5d8774d) | Phase 8 items 71–72, state modules and Wave A. Nine jurisdictions with rules out of 51. |
+| Language fix | [521048f](https://github.com/spgilm/PracticeWorld/commit/521048f94ec087804b7bb745a78bf71f0e4ee090) | A state language file could arrive before the core translations. Wait for all core files before reopening the academy. |
+| 73–74 | [aa5c045](https://github.com/spgilm/PracticeWorld/commit/aa5c04574859c8f9bb6a2fbbe7e5210940a12f41) and [7a621cc](https://github.com/spgilm/PracticeWorld/commit/7a621cc942cb7b948c5f8a264e4cf483f5e91ab0) · [checks](https://github.com/spgilm/PracticeWorld/actions/runs/50852973078) | Ten new courses brought the total to 29. Branching practice, recovery paths, source links, rotating answers, accent-insensitive translated search and printable record coverage. |
+| 75 | [de0e9fc](https://github.com/spgilm/PracticeWorld/commit/de0e9fc6804ee8de2fac9413da5ec02ae6047fa9) · [checks](https://github.com/spgilm/PracticeWorld/actions/runs/50855721993) | Added overnight, day program, community outing and job site shifts alongside evening. Each has a distinct note prompt, observed facts and a score. Review uses the final draft. |
+| 76–77 | [4f3af72](https://github.com/spgilm/PracticeWorld/commit/4f3af7249ffc9701656f062cd726fac57a90325c), [f2ee56f](https://github.com/spgilm/PracticeWorld/commit/f2ee56f35d295360470525f5a5780aade97c145c), [51d7cf2](https://github.com/spgilm/PracticeWorld/commit/51d7cf245e78c4a8c23453748facdabd7ce6d707) · [checks](https://github.com/spgilm/PracticeWorld/actions/runs/50860792142) | Supervisor links and paper checklists, exact control labels, manual copy fallback, untimed refreshers and practice certificates. 1,710 unit, 338 Chromium and 63 WebKit passed. One Chromium skip. |
+| 78–80 | [2cbc386](https://github.com/spgilm/PracticeWorld/commit/2cbc386c6e5a614d7f70755caf07edfc4615c440) · [initial checks](https://github.com/spgilm/PracticeWorld/actions/runs/50865904387) | Animated openings, glossary, speech fixes and dashboard. 343 Chromium and 63 WebKit passed. One Chromium skip. The initial unit run flagged Skip animation as unused because the audit omitted course-scenes.js. The handoff commit adds that module to the audit. Verify the follow-up run via the branch link above. |
+
+## Code map and behavior
+
+All paths below are relative to the repository root. The application uses deferred classic scripts. Add runtime modules to index.html or the on-demand list in src/loader.js, never both. Keep src/app.js last. Export pure logic for Node tests and use DOM text nodes for variable content.
+
+| Area | Files | Important behavior |
+|---|---|---|
+| Course content | src/staff-academy.js, src/staff-lang-courses-c.js, src/states/ | New IDs are aging, autism, sensory, decisions, alternatives, inclusion, transport, infection, evv and grief. Existing IDs are storage and link contracts. Each new scene has three endings and each course has three checks. State rules remain independently sourced and dated. |
+| Academy navigation | src/ui-staff-academy.js, src/deep-link.js, src/academy-link.js | The academy recognizes [a sample assignment](https://practiceworld.onrender.com/#academy=courses:seizure,privacy&state=NY). Unknown courses drop out. Unknown states and empty assignments are invalid. The temporary state survives a language change without replacing local preferences. Search restores keyboard focus. |
+| Shifts and notes | src/shift-sim.js, src/doc-coach.js, src/staff-lang-shifts.js, src/ui-staff-tools.js | Preserve the legacy evening steps, note and score API. Notes, answers and typed names are not stored in the shift record. Coaching is feedback on writing, not a clinical assessment. |
+| Records and printing | src/practice-record.js, src/refresher.js, src/ui-print.js, src/ui-staff-tools.js | Six courses per assignment page. Review before sharing. Assignments contain no scores. Refreshers mix up to ten distinct prompts from completed courses. No countdown. Certificates distinguish practice and print dates and explicitly disclaim certification. |
+| Scenes | src/course-scenes.js, style.css | All 29 opening scenes have a six-second SVG cue on the existing illustration. No video. Skip focuses the first response. Choices work throughout. Reduced motion, simple and text-first views suppress the cue. These are animated situational details, not full character reenactments. |
+| Staff language | src/i18n.js, src/audio.js, src/loader.js, src/glossary.js, src/ui-glossary.js, src/staff-lang-glossary.js, src/staff-lang-tools.js | 80 terms, five per page. Search includes English and localized wording. Related course navigation restores the result. Expose the audio module's local voice filter so speech routing and the visible availability notice agree. Local English fallback, or a notice when no voice is available. Native-speaker review is still needed. |
+| Team dashboard | src/team-dashboard.js, src/ui-team-dashboard.js, src/ui-staff-tools.js, src/demo-data.js | Three views for people, course coverage and recent shifts. The visible table supplies exact SVG chart values. Print all three views. Demo mode opens fictional examples. Files replace rather than append to the current view. Imported data stays in the view. |
+
+## Data boundaries
+
+- Existing browser keys include practiceworld.academy.v1, practiceworld.academy-dates.v1, practiceworld.academy-state and practiceworld.staff-language. These are browser records. They do not authenticate staff identity.
+- practiceworld.academy-shift.v1 remains the evening key. Other shifts append .overnight, .day, .outing or .work. Each keeps runs, best, total, last and up to 30 dated results. Older summaries lack history. Never invent individual attempts. practiceworld.academy-refresher.v1 holds only the last finish date.
+- Export format practiceworld.team.v1 contains code, state, created (milliseconds), courses (known completed IDs) and history (up to 30 recent entries across shifts, each with id, date, right and total). The user chooses a unique code of 2–16 letters, digits or hyphens. The code can identify someone within a team. Treat files and paper reports as private. No automatic upload, messaging or identity verification.
+- Import accepts at most 50 files per batch, 64 KiB each. Newest timestamp per code wins, with the last equal-time file used. Invalid records are skipped, unknown course IDs counted and discarded. Same-code collisions hide older data. Use separate codes. Dates are day-level so within-day ordering across shifts is approximate.
+- Avoid syncing arbitrary localStorage. Never include demo backups, imported team data, notes, AAC drafts or print names. Demo mode temporarily replaces app keys and restores them when leaving. Test profile and session boundaries before adding accounts.
+
+## Verification and deployment
+
+- No local tests. GitHub Actions in .github/workflows/test.yml runs unit and syntax checks, Chromium, targeted WebKit and a separate non-blocking live comparison. New coverage includes tests/academy-link.test.js, tests/shift-packs.test.js, tests/refresher.test.js, tests/staff-completion.test.js, tests/staff-language.test.js, browser-tests/staff-phase8.spec.js and browser-tests/staff-completion.spec.js. The dashboard Axe scan covers the course coverage view only. Browser tests are not a full screen-reader or human usability audit.
+- Staff text uses literal staffT calls or explicitly enumerated domain strings. Add new renderer files to tests/staff-language.test.js. Keep row keys unique, numbers and placeholders unchanged, and all course IDs linked. CI checks completeness, not linguistic or clinical accuracy.
+- Render plugin only. Workspace PracticeWorld, static site PracticeWorld, [public site](https://practiceworld.onrender.com/). Auto-deploy tracks main after checks pass. Wait for live status at the new SHA, then rerun only the live-observation job. Compare the mismatched filenames as well as the count.
+- The current Render command is `mkdir -p dist && cp index.html style.css dist/ && cp -r src dist/`. It omits root portfolio and offline files and does not generate the build revision. Prior live comparison at 51d7cf2 matched 410 of 425 manifest entries. Known mismatches are about.html, case-study.html, pages.css, pages.js, manifest.webmanifest, sw.js, src/build-info.js and screenshots/{academy,avatar,course,home,my-day,steps,story,town}.jpg.
+- Intended build command is `node scripts/build.js` with publish directory dist. The current plugin can inspect and deploy but cannot edit the standalone static site's build command. No linked Blueprint was found. Do not attempt browser login. Do not replace the service, weaken the manifest checks or treat a redeploy as a configuration fix.
+
+## Next work and open review
+
+| Item | Where to pick up |
+|---|---|
+| 81, 82, 84 | The planned src/account.js, src/sync.js, src/visit-count.js and supabase/migrations/001_profiles.sql were absent at handoff. First inventory the current free-tier workspace and auth options through approved tools. Start with a signed-out default, explicit guest opt-in, lazy client, offline explanation and mocked Actions tests. Before any live sync, verify row-level isolation and failure behavior. Keep counts separate and privacy-preserving. Do not assume old quotas or enable paid options. |
+| 83, 86–88 | Demo, deep links, About, build notes and case study have existing code. Inspect src/demo-data.js, src/deep-link.js, src/build-notes.js, about.html and case-study.html. The standalone pages are affected by the Render issue. Avoid rebuilding these features. |
+| 85 | No src/photo-pack.js or src/ui-credits.js found. Follow the phase plan for documented public-domain assets, credits and on-demand delivery. |
+| 89–90, 96–98, 100 | Wave A plus the initial five are in the codebase. Next wave B covers DE, MD, DC, VA, WV, NC, SC, GA and FL. Check official sources, dates and translations using the Phase 8 research pattern. No claims of training approval. |
+| 91–95, 99 | Keep accessibility and quality work active across phases. Test assistive technology and four-language layouts. Verify offline behavior only after the service worker is actually deployed. |
+
+For a walkthrough see [Staff guide](../STAFF_GUIDE.md). For feature requirements see [Phase 8](../roadmap/phase-08-staff.md). Historical checkpoints are preserved for context.

@@ -4,6 +4,7 @@
 const academyDatesStore = "practiceworld.academy-dates.v1";
 const academyShiftStore = "practiceworld.academy-shift.v1";
 
+/** The day each course was finished. */
 function academyDates() {
   try {
     const value = JSON.parse(localStorage.getItem(academyDatesStore) || "{}");
@@ -12,6 +13,7 @@ function academyDates() {
     return {};
   }
 }
+/** Remembers today for a course, unless it already has a date. */
 function academyRememberDate(id) {
   const dates = academyDates();
   if (!dates[id]) dates[id] = practiceRecord.today();
@@ -29,6 +31,7 @@ function academyShift(id = "evening") {
     return null;
   }
 }
+/** Keeps how often a shift was practiced and its best and last result. */
 function academySaveShift(result, id) {
   const old = academyShift(id) || { runs: 0, best: 0 };
   const next = { runs: old.runs + 1, best: Math.max(old.best, result.right), total: result.total, last: practiceRecord.today() };
@@ -69,6 +72,7 @@ function coachBox(labelText, onCheck) {
   label.append(area);
   const result = el("div", undefined, "coach-result");
   result.setAttribute("role", "status");
+  /** Looks over the note and lists what to change, with the reason. */
   const run = () => {
     const text = area.value,
       review = practiceDocCoach.review(text, practiceLanguage.current());
@@ -158,10 +162,12 @@ function renderShiftSim(page, back) {
   heading.focus();
 }
 
+/** One practice shift: decisions, then a note, then how it went. */
 function runPracticeShift(page, back, sim) {
   const answers = [];
   const picker = () => renderShiftSim(page, back);
   const total = sim.steps.length + 1;
+  /** Decision `index` of the shift. */
   function show(index) {
     stopSpeech();
     if (index >= sim.steps.length) return writeNote();
@@ -214,6 +220,7 @@ function runPracticeShift(page, back, sim) {
     );
     heading.focus();
   }
+  /** After the decisions: the facts of the shift, and a note to write from them. */
   function writeNote() {
     const heading = el("h3", staffT(sim.title));
     heading.tabIndex = -1;
@@ -273,6 +280,7 @@ function runPracticeShift(page, back, sim) {
     heading.focus();
   }
   let saved = null;
+  /** How the shift went. Coming back from the handover doesn't count as another shift. */
   function summary(review, first = true) {
     stopSpeech();
     const result = shiftSim.score(answers, sim.id);

@@ -1,7 +1,9 @@
 #!/usr/bin/env node
 "use strict";
-// Writes src/dialogue-index.js: which lazy file holds each recorded line, so the app knows a recording
-// exists before the (large) file loads. Run after scripts/generate-dialogue.js.
+/**
+ * Writes src/dialogue-index.js: which file holds each recorded line, so the app knows a recording exists before the (large)
+ * file loads. Run it after the recordings change.
+ */
 const fs = require("node:fs"),
   path = require("node:path");
 const root = path.join(__dirname, "..");

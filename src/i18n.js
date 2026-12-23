@@ -123,7 +123,6 @@ const practiceLanguage = (() => {
     has,
     locale,
     read,
-    speechLang: () => info()[2],
     htmlLang: () => info()[2].slice(0, 2),
     rows: () => table()
   };

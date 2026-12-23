@@ -20,8 +20,10 @@ function openCenter() {
   render();
   focusTitle();
 }
+/** A street to walk along, with doors to go into. */
 function renderDowntown() {
   const p = panel("Walkable downtown"),
+    /** One move. The picture slides to the new place unless movement is off. */
     act = (type, extra = {}) => {
       const moving = type === "step" || type === "approach",
         previous = townWalk.x;
@@ -42,6 +44,7 @@ function renderDowntown() {
           );
       }
     },
+    /** Back to the town map. */
     back = () => {
       townWalk = downtown.transition(townWalk, { type: "resume" });
       mode = "explore";
@@ -80,6 +83,7 @@ function renderDowntown() {
   const near = downtown.buildings.find(b => b.x === townWalk.x);
   p.append(scene, el("p", near ? "You are near " + near.label + "." : "You are on the footpath, position " + (townWalk.x + 1) + " of 9."));
   const board = el("div", undefined, "grid");
+  /** One more button under the street. */
   const add = (label, fn) => {
     const b = button(label, fn, "primary");
     b.dataset.scan = "true";
@@ -143,6 +147,7 @@ function renderDowntown() {
     guidance("Choose any place, or walk one step at a time. Invitations are optional.")
   );
 }
+/** The recreation center and its rooms. */
 function renderCenter() {
   const p = panel("Recreation center");
   if (centerPaused) {
@@ -205,6 +210,7 @@ function renderCenter() {
   );
 }
 
+/** A small drawing of a piece of furniture. */
 function furnitureArt(id) {
   const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
   svg.setAttribute("viewBox", "0 0 100 90");

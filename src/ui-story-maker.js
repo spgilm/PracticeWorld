@@ -155,6 +155,7 @@ function openStoryMaker() {
       changed = true;
       note.textContent = "";
     };
+    /** A labeled box to type in. `set` gets every change. */
     const field = (text, value, max, set, area) => {
       const label = el("label", text, "vs-field"),
         box = el(area ? "textarea" : "input");
@@ -168,6 +169,7 @@ function openStoryMaker() {
       label.append(box);
       return label;
     };
+    /** The whole story to change. `focus` puts the keyboard back. */
     function draw(focus) {
       const h = el("h3", store().some(x => x.id === s.id) ? "Change your story" : "Your new story");
       h.tabIndex = -1;
@@ -250,6 +252,7 @@ function openStoryMaker() {
       [...page.querySelectorAll("textarea")].at(-1).dataset.field = "ending";
       ((focus && page.querySelector('[data-field="' + focus + '"]')) || h).focus();
     }
+    /** One part of the story: what happens, and the choices. */
     function partBox(p, i) {
       const box = el("fieldset", undefined, "maker-part");
       box.append(el("legend", "Part " + (i + 1)));
@@ -320,6 +323,7 @@ function openStoryMaker() {
       box.append(tools);
       return box;
     }
+    /** Looks for gaps, such as a part without a choice, and says what to add. */
     function check() {
       const now = M.clean({ ...s }),
         wrong = M.problems(now);
@@ -332,6 +336,7 @@ function openStoryMaker() {
       page.querySelector('[data-field="' + (first.part < 0 ? first.field : "part" + first.part) + '"]')?.focus();
       return false;
     }
+    /** Keeps the story on this device. */
     function save() {
       const now = { ...M.clean({ ...s }), id: s.id },
         all = store(),

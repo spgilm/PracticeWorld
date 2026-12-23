@@ -36,6 +36,7 @@ function parse(text) {
 const toLinear = c => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
 const toSrgb = c => (c <= 0.0031308 ? c * 12.92 : 1.055 * c ** (1 / 2.4) - 0.055);
 const luminance = ([r, g, b]) => 0.2126 * toLinear(r) + 0.7152 * toLinear(g) + 0.0722 * toLinear(b);
+/** A color as lightness, strength and hue. Lightness can then be turned around while the hue stays. */
 function toLch([r, g, b]) {
   const [R, G, B] = [r, g, b].map(toLinear);
   const l = Math.cbrt(0.4122214708 * R + 0.5363325363 * G + 0.0514459929 * B),
@@ -62,6 +63,7 @@ function fromLch([L, C, H]) {
     if (c < 0.004 || rgb.every(v => v > -0.0005 && v < 1.0005)) return rgb.map(v => clamp(toSrgb(clamp(v, 0, 1)), 0, 1));
   }
 }
+/** A color as it is written in the style sheet. */
 const hex = ([r, g, b], a) =>
   "#" +
   [r, g, b, ...(a < 1 ? [a] : [])]
@@ -218,6 +220,7 @@ const lastPart = selector =>
 const inDark = selector =>
   /^(html|:root)\b/.test(selector) ? selector.replace(/^(html|:root)/, "$1:is(html.theme-dark)") : "html.theme-dark " + selector;
 
+/** The dark version of one rule, or nothing if it has no colors to change. */
 function twin({ head, body }, variables) {
   const selectors = split(head, ",").filter(s => !SKIP.test(s));
   if (!selectors.length) return "";
@@ -248,6 +251,7 @@ function twin({ head, body }, variables) {
 function make(css) {
   const rules = tree(css);
   const variables = new Set();
+  /** Goes through every rule to find the colors that have a name. */
   (function look(list) {
     for (const r of list) {
       if (r.rules) look(r.rules);
@@ -256,6 +260,7 @@ function make(css) {
           if (/^--[\w-]+\s*:/.test(line) && line.match(COLOR)) variables.add(line.split(":")[0].trim());
     }
   })(rules);
+  /** Every rule that has a dark twin, inside the same screen-size conditions. */
   const write = list =>
     list
       .map(r => {

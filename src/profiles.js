@@ -92,22 +92,11 @@ const playerProfiles = (() => {
     write(storage, { ...state, players: state.players.filter(p => p.id !== id) });
     return true;
   }
-  function rename(storage, id, { name, picture }) {
-    const state = list(storage);
-    write(storage, {
-      ...state,
-      players: state.players.map(p =>
-        p.id === id
-          ? { ...p, name: name === undefined ? p.name : cleanName(name), picture: pictures.includes(picture) ? picture : p.picture }
-          : p
-      )
-    });
-  }
   const active = storage => {
     const s = list(storage);
     return s.players.find(p => p.id === s.active);
   };
-  return { LIST, BUCKET, pictures, MAX, isDevice, liveKeys, clean, list, add, switchTo, remove, rename, active, label };
+  return { LIST, BUCKET, pictures, MAX, isDevice, liveKeys, clean, list, add, switchTo, remove, active, label };
 })();
 if (typeof module === "object" && module.exports) module.exports = playerProfiles;
 else globalThis.playerProfiles = playerProfiles;

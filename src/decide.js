@@ -101,6 +101,7 @@ const decideKit = (() => {
     items: example.cards.map(([id, text, pic]) => [id, text, pic, bins.map(b => b[0]), ""])
   });
   const find = id => examples.find(e => e.id === id);
+  /** The person's own words, without code and at most `n` letters. */
   const text = (v, n) =>
     typeof v === "string"
       ? v
@@ -109,6 +110,7 @@ const decideKit = (() => {
           .trim()
           .slice(0, n)
       : "";
+  /** The saved decisions that still make sense. */
   const clean = raw =>
     (Array.isArray(raw) ? raw : [])
       .filter(x => x && choices.some(c => c[0] === x.choice) && text(x.title, 60) && /^\d{4}-\d{2}-\d{2}$/.test(x.date))
@@ -126,6 +128,7 @@ const decideKit = (() => {
           .slice(0, 12)
       }))
       .slice(0, MAX);
+  /** The decisions kept on this device. */
   const load = storage => {
     try {
       return clean(JSON.parse(storage.getItem(KEY) || "[]"));
@@ -133,6 +136,7 @@ const decideKit = (() => {
       return [];
     }
   };
+  /** Keeps them on this device. Returns false when the browser won't. */
   const save = (storage, list) => {
     try {
       storage.setItem(KEY, JSON.stringify(clean(list)));

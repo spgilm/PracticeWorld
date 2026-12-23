@@ -105,6 +105,7 @@ const apartment = (() => {
     candle: "A candle"
   });
   const nameOf = id => colors[id]?.[0] || names[id] || id;
+  /** The saved choices, with anything unknown set back to the first option. */
   const clean = raw =>
     Object.fromEntries(
       Object.entries(rooms).map(([id, room]) => [
@@ -112,6 +113,7 @@ const apartment = (() => {
         Object.fromEntries(room.changes.map(c => [c.id, c.options.includes(raw?.[id]?.[c.id]) ? raw[id][c.id] : c.options[0]]))
       ])
     );
+  /** The apartment as it was left, or a new one. */
   const load = storage => {
     try {
       return clean(JSON.parse(storage.getItem(KEY) || "null"));
@@ -119,6 +121,7 @@ const apartment = (() => {
       return clean(null);
     }
   };
+  /** Keeps the apartment on this device. Returns false when the browser won't. */
   const save = (storage, home) => {
     try {
       storage.setItem(KEY, JSON.stringify(clean(home)));
@@ -139,6 +142,7 @@ const apartment = (() => {
     ink = "#213951",
     wood = "#b77954",
     dark = "#7a4a33";
+  /** Color `c` made darker or lighter by `t`. */
   const shade = (c, t) => {
     const v = [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16));
     return (
@@ -152,6 +156,7 @@ const apartment = (() => {
         .join("")
     );
   };
+  /** The empty room: a wall and a floor. */
   const shell = (wall, floor) =>
     r(0, 0, 720, 280, wall) +
     r(0, 0, 720, 14, shade(wall, 0.35)) +
@@ -164,6 +169,7 @@ const apartment = (() => {
     (view || r(x, y, w, h, "#a9d8ec")) +
     l(`M${x + w / 2} ${y}V${y + h}M${x} ${y + h / 2}H${x + w}`, "#ffffff", 5) +
     r(x - 14, y + h + 8, w + 28, 9, "#ffffff", 3);
+  /** A potted plant at `x`, `y`, `k` times its normal size. */
   const plant = (x, y, k = 1) =>
     at(
       x,
@@ -200,6 +206,7 @@ const apartment = (() => {
       p("M20 74L58 14L74 74Z", "#edc461", ' opacity=".86"')
   };
   const draw = {
+    /** The living room with the chosen wall, sofa and light. `painting` is a picture the person painted. */
     living: (h, sky, painting) =>
       shell(hex(h.wall), "#c9a27c") +
       at(
@@ -250,6 +257,7 @@ const apartment = (() => {
           )
       ) +
       extras[h.extra],
+    /** The kitchen. */
     kitchen: h =>
       shell(hex(h.wall), "#d9cfc0") +
       windowPane(392, 58, 150, 92) +
@@ -291,6 +299,7 @@ const apartment = (() => {
       r(602, 182, 7, 60, "#9fb1bd", 3) +
       r(640, 76, 28, 22, "#ffd98a", 2) +
       r(632, 112, 22, 20, "#f2b3c9", 2),
+    /** The bedroom. */
     bedroom: (h, sky) =>
       shell(hex(h.wall), "#c4a587") +
       windowPane(46, 58, 120, 110, sky) +
@@ -346,6 +355,7 @@ const apartment = (() => {
       r(642, 80, 50, 244, "#8f5f43", 3) +
       o(630, 206, 4, 4, "#e6d5a8") +
       o(650, 206, 4, 4, "#e6d5a8"),
+    /** The bathroom. */
     bathroom: h =>
       shell(hex(h.wall), "#dfe7ea") +
       n(6, i => l(`M0 ${40 + i * 40}H720`, shade(hex(h.wall), 0.3), 2)) +

@@ -13,11 +13,13 @@ const rightsHead = (text, level = "h3") => {
   return h;
 };
 
+/** A practice vote about everyday things. No party, no person and no real ballot. */
 function openVoting() {
   const V = votingKit,
     { page } = rightsPage("Voting practice", "voting");
   let state = V.start(),
     big = false;
+  /** One step of a polling place visit. */
   function step(at) {
     const s = V.steps[at],
       h = rightsHead(at + 1 + " of " + (V.steps.length + 1) + ": " + s.title),
@@ -43,12 +45,14 @@ function openVoting() {
     );
     h.focus();
   }
+  /** One question of the ballot. An answer can be changed until the vote is cast. */
   function ballot(at) {
     const q = V.ballot[at],
       h = rightsHead("Question " + (at + 1) + " of " + V.ballot.length + ": " + q.ask),
       box = el("div", undefined, "ballot" + (big ? " is-big" : "")),
       nav = el("div", undefined, "day-actions"),
       tools = el("div", undefined, "day-actions");
+    /** The answers, with the picked one marked. */
     const draw = () =>
       box.replaceChildren(
         ...q.answers.map(([id, text, pic]) => {
@@ -89,6 +93,7 @@ function openVoting() {
     draw();
     h.focus();
   }
+  /** Every answer, before casting the vote. */
   function review() {
     const h = rightsHead("Look it over"),
       dl = el("dl", undefined, "shop-facts");
@@ -102,6 +107,7 @@ function openVoting() {
     );
     h.focus();
   }
+  /** After voting: a sticker, and where to find real information. */
   function done() {
     state = V.cast(state);
     globalThis.practiceEvents?.emit("game-tried", { id: "voting" });
@@ -181,6 +187,7 @@ function openDecide(from) {
       cards = [...e.cards];
     own.maxLength = 60;
     label.append(own);
+    /** The board as it is now. It's built again each time, because cards can be added. */
     const draw = () => {
       page.querySelector(".decide-next")?.remove();
       const set = { ...D.board({ ...e, cards }) };
@@ -285,10 +292,12 @@ function openDecide(from) {
   else D.find(from) ? board(D.find(from)) : list();
 }
 
+/** Compare three pretend homes by what matters to this person. */
 function openHomeChoice() {
   const H = homeChoice,
     { page } = rightsPage("Choosing where I live", "home-choice");
   let picked = [];
+  /** Pick what matters. It decides which facts come first. */
   function start() {
     const h = rightsHead("What matters to me?");
     page.replaceChildren(
@@ -316,6 +325,7 @@ function openHomeChoice() {
       })()
     );
   }
+  /** The three homes. `from` puts the keyboard back on the one just seen. */
   function homes(from) {
     const h = rightsHead("Three homes"),
       grid = el("div", undefined, "main-street-grid");
@@ -336,6 +346,7 @@ function openHomeChoice() {
     ((typeof from === "string" && grid.querySelector('[data-home="' + from + '"]')) || h).focus();
   }
   const rows = () => (picked.length ? H.matters.filter(m => picked.includes(m[0])) : H.matters);
+  /** One home: what fits and what doesn't, and why. */
   function visit(x) {
     const h = rightsHead(x.name),
       dl = el("dl", undefined, "shop-facts");
@@ -354,6 +365,7 @@ function openHomeChoice() {
     );
     h.focus();
   }
+  /** The three homes side by side in a table. */
   function compare() {
     const h = rightsHead("Side by side"),
       wrap = el("div", undefined, "table-wrap"),
@@ -387,6 +399,7 @@ function openHomeChoice() {
     );
     h.focus();
   }
+  /** Questions to ask on a real visit. */
   function ask() {
     const h = rightsHead("Questions to ask"),
       ul = el("ul");
@@ -434,6 +447,7 @@ function openLetterBuilder(to) {
     out.setAttribute("aria-label", "My letter");
     out.setAttribute("role", "region");
     const draw = () => out.replaceChildren(...L.letter(parts).map(p => el("p", p)));
+    /** One part of the letter: a few ready lines, or your own words. */
     const row = (title, list, key, own) => {
       const f = el("fieldset", undefined, "card-field"),
         input = el("input"),
@@ -486,6 +500,7 @@ function openLetterBuilder(to) {
     );
     const tools = el("div", undefined, "day-actions"),
       text = () => L.letter(parts).join("\n\n"),
+      /** Runs `fn` when the letter has enough in it to make sense. If not, it says what is missing. */
       ready = fn => () => {
         if (L.letter(parts).length < 3) {
           note.textContent = "Pick what’s wrong and what you want first.";
@@ -540,10 +555,12 @@ function openLetterBuilder(to) {
   } else who();
 }
 
+/** Asking for something that helps at work. Telling an employer about a disability stays the person's choice. */
 function openWorkSupports() {
   const W = workSupports,
     { page } = rightsPage("What helps me at work", "work-supports");
   let picked = [];
+  /** Do I want to tell? When it can help, and that the choice is the person's. */
   function start() {
     const h = rightsHead("Do I want to tell?"),
       when = el("ul");
@@ -566,6 +583,7 @@ function openWorkSupports() {
       button("Pick what would help me", pick)
     );
   }
+  /** Pick up to three things that would help. */
   function pick() {
     const h = rightsHead("What would help me?"),
       out = el("div"),
@@ -602,6 +620,7 @@ function openWorkSupports() {
     refresh();
     h.focus();
   }
+  /** What to say or write to ask for them. */
   function say() {
     const lines = W.request(picked),
       h = rightsHead("What I can say"),

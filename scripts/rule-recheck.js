@@ -77,6 +77,7 @@ function verdict(status) {
 }
 
 async function checkLink(url, get = fetch) {
+  /** One request, with 25 seconds to answer. */
   const ask = method =>
     get(url, {
       method,
@@ -111,6 +112,7 @@ async function checkAll(rows, size = 6, get = fetch) {
   return out;
 }
 
+/** The text of the issue about broken links. */
 const linksBody = broken =>
   [
     "These source pages are gone. Find where each one moved, and update the link in the app:",
@@ -118,6 +120,7 @@ const linksBody = broken =>
     ...broken.map(r => "- [ ] [" + r.title + "](" + r.url + ") (" + r.status + ") · " + r.where.join(", "))
   ].join("\n");
 
+/** The words of a page without its code. */
 const plain = html =>
   html
     .replace(/<(script|style)\b[\s\S]*?<\/\1>/gi, " ")
@@ -159,6 +162,7 @@ function pdfText(buffer) {
     return "";
   }
 }
+/** Reads a few pages and prints what they say, for checking a rule by hand. */
 async function look(list) {
   for (const row of list
     .split(/[\n;]+/)
@@ -188,6 +192,7 @@ async function look(list) {
   }
 }
 
+/** A call to GitHub for this repository. */
 async function github(path, options = {}) {
   const res = await fetch("https://api.github.com/repos/" + process.env.GITHUB_REPOSITORY + path, {
     ...options,

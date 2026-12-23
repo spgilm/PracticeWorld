@@ -3,6 +3,7 @@ function teamCatalog() {
   return { ...academyLink.catalog(), shifts: shiftSim.shifts };
 }
 
+/** Makes a file of someone's own training record to give to a supervisor. It carries a team code, not a name. */
 function exportPracticeRecord(state) {
   const group = el("details", undefined, "team-export");
   group.append(
@@ -51,6 +52,7 @@ function exportPracticeRecord(state) {
   return group;
 }
 
+/** A supervisor's view of files staff gave them. It is not saved and not sent. */
 function renderTeamDashboard(page, back) {
   stopSpeech();
   const catalog = teamCatalog();
@@ -104,6 +106,7 @@ function renderTeamDashboard(page, back) {
     );
     if (request === version && output.isConnected) display(records);
   };
+  /** Shows the records from the files. `sample` marks the made-up team. */
   function display(records, sample = false) {
     version++;
     output.replaceChildren();
@@ -122,6 +125,7 @@ function renderTeamDashboard(page, back) {
     if (!people.length) return;
     const names = new Map(staffAcademy.courses.map(c => [c.id, staffT(c.title)]));
     const tables = [];
+    /** A table with headings a screen reader can follow. */
     function table(caption, headers, rows) {
       const grid = el("table", undefined, "record-table");
       const head = el("thead"),

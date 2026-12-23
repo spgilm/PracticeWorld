@@ -194,8 +194,6 @@ const workWeek = (() => {
   const now = state => all[state.picks.length] || null;
   const choose = (state, i) => (now(state)?.choices[i] ? { ...state, picks: [...state.picks, i] } : state);
   const picked = state => state.picks.map((p, i) => ({ ...all[i].choices[p], day: all[i].day }));
-  /** True when every step of a day has an answer. */
-  const dayDone = (state, i) => state.picks.length >= all.filter(s => s.day <= i).length;
   /** Minutes for one day: worked, and paid sick time. */
   function minutes(state, i) {
     const list = picked(state).filter(p => p.day === i);
@@ -266,6 +264,6 @@ const workWeek = (() => {
       return false;
     }
   };
-  return { KEY, RATE, SHIFT, days, all, start, now, choose, picked, dayDone, minutes, pay, talk, hours, clean, load, save };
+  return { KEY, RATE, SHIFT, days, all, start, now, choose, picked, minutes, pay, talk, hours, clean, load, save };
 })();
 if (typeof module === "object" && module.exports) module.exports = workWeek;

@@ -30,6 +30,7 @@ function comicOther(c) {
   box.append(el("h4", "Or it could end like this"), comicBox(c.other, c.boxes.length - 1));
   return box;
 }
+/** Make a comic of up to six boxes, then read, print or share it. */
 function openComicMaker() {
   const K = comicKit,
     dialog = dayWorkspace.open("Comic maker"),
@@ -44,12 +45,14 @@ function openComicMaker() {
     },
     store = () => K.load(localStorage),
     copy = c => JSON.parse(JSON.stringify(c));
+  /** The whole comic, drawn. */
   const strip = c => {
     const s = el("div", undefined, "comic-strip");
     c.boxes.forEach((b, i) => s.append(comicBox(b, i)));
     if (c.other) s.append(comicOther(c));
     return s;
   };
+  /** Start a new one, or open one that is kept here. */
   function list(focus) {
     const h = title("Make a comic"),
       start = el("div", undefined, "lesson-choices"),
@@ -75,6 +78,7 @@ function openComicMaker() {
     );
     if (focus) h.focus();
   }
+  /** A finished comic and what can be done with it. */
   function show(c) {
     const h = title(c.title || "My comic"),
       tools = el("div", undefined, "day-actions");
@@ -101,6 +105,7 @@ function openComicMaker() {
     page.replaceChildren(h, strip(c), tools);
     h.focus();
   }
+  /** Makes the comic into a story to practice. The story maker loads first. */
   async function toStory(c) {
     if (!(await practiceDoors.load("storyMaker"))) return;
     const s = storyMaker.clean(
@@ -120,6 +125,7 @@ function openComicMaker() {
     await openStoryMaker();
     announce("Your comic is a story now. Add things to do in each part.");
   }
+  /** A link that holds the whole comic, so nothing is uploaded. */
   async function share(c) {
     const code = await linkCode.pack({ v: 1, comic: { ...c, id: undefined } }),
       h = title("Share “" + (c.title || "My comic") + "”");
@@ -166,6 +172,7 @@ function openComicMaker() {
     );
     h.focus();
   }
+  /** Change a comic. `at` is the box being worked on. */
   function edit(c) {
     let at = 0;
     const h = title(c.id ? "Change your comic" : "Your new comic"),
@@ -193,6 +200,7 @@ function openComicMaker() {
         const tidy = K.clean(c);
         view.replaceChildren(isOther() ? comicOther(tidy) : comicBox(tidy.boxes[at], at));
       };
+    /** The box in hand and its choices. `focus` puts the keyboard back. */
     function draw(focus) {
       steps.replaceChildren(
         ...c.boxes.map((_, i) => {

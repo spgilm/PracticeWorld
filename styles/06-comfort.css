@@ -138,7 +138,4 @@ dialog.quiet-space>button{text-align:center;justify-content:center}
 #play-preferences label.vs-field select{width:100%;min-width:0;max-width:26rem}
 .sticker-card{padding:.6rem .7rem}
 .sticker-card .sticker-art{width:2.6rem;height:2.6rem}
-.sticker-card-tools{display:grid;grid-template-columns:repeat(3,auto);margin-top:.4rem}
-.sticker-card-tools button{margin:0;padding:.35rem .5rem;min-height:44px;font-size:.92rem;text-align:center;justify-content:center}
-body:is(.large,.letters-wider,.big-buttons) .sticker-card-tools{grid-template-columns:1fr}
 .daily-object small{display:block;font-weight:800;font-size:1em}

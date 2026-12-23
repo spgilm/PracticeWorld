@@ -40,9 +40,9 @@ test("every place is on the map once and can be reached, and directions end at t
     const wrong=M.wrongTurn(a.id,b.id); if(wrong){ assert.ok(!way.includes(wrong.at)); assert.ok(M.way(wrong.at,b.id).length>1,"a new way exists"); }
     for(const o of M.options(a.id,b.id)) assert.ok(a===b||o.minutes>0); }
 });
-test("the ride comes early enough, and can be canceled two hours before",()=>{
+test("the ride comes early enough, and the van is early, on time or late",()=>{
   for(const [id,,minutes] of R.places) for(let t=480;t<=1020;t+=30){ const w=R.pickup(id,t); assert.equal(w.to-w.from,R.WINDOW); assert.ok(w.to+minutes<=t-15,id); }
-  assert.ok(R.canCancel(400,520)); assert.ok(!R.canCancel(401,520)); assert.equal(R.status(530,{from:535,to:565}),"early"); assert.equal(R.status(565,{from:535,to:565}),"window"); assert.equal(R.status(566,{from:535,to:565}),"late");
+  assert.equal(R.status(530,{from:535,to:565}),"early"); assert.equal(R.status(565,{from:535,to:565}),"window"); assert.equal(R.status(566,{from:535,to:565}),"late");
   assert.equal(R.clock(0),"12:00 AM"); assert.equal(R.clock(725),"12:05 PM");
 });
 test("the added rooms draw at any hour without ids",()=>{

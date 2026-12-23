@@ -82,6 +82,7 @@ iframe{display:block;border:0;width:${WIDTH}px;height:${HEIGHT - BAND}px;backgro
   }
   const run = (fn, arg) => app().evaluate(fn, arg);
   const close = () => run(() => document.querySelectorAll("dialog[open]").forEach(d => d.close()));
+  /** Scrolls the open window, or the page, and waits for it to arrive. */
   const scroll = (y, ms = 1200) =>
     run(
       ([top]) => {
@@ -97,6 +98,7 @@ iframe{display:block;border:0;width:${WIDTH}px;height:${HEIGHT - BAND}px;backgro
       await scroll(260);
       await scroll(0, 700);
     },
+    /** My day: open it and tick something off. */
     day: async () => {
       await run(() => dayWorkspace.openMyDay());
       await wait(1700);
@@ -107,6 +109,7 @@ iframe{display:block;border:0;width:${WIDTH}px;height:${HEIGHT - BAND}px;backgro
         1500
       );
     },
+    /** A routine, one step at a time. */
     steps: async () => {
       await run(() => {
         scrollTo(0, 0);
@@ -118,24 +121,28 @@ iframe{display:block;border:0;width:${WIDTH}px;height:${HEIGHT - BAND}px;backgro
         .first();
       if (await next.count()) await press(next);
     },
+    /** A story: read it and pick an answer. */
     story: async () => {
       await run(() => openSkillsPractice("skill-first-day"));
       await wait(1500);
       const pick = app().locator("dialog[open] .lesson-answer, dialog[open] .choices button, dialog[open] .story-choice").first();
       if (await pick.count()) await press(pick, 1800);
     },
+    /** Main street. */
     town: async () => {
       await close();
       await run(() => openMainStreet());
       await wait(1800);
       await scroll(260);
     },
+    /** The café: make an order. */
     cafe: async () => {
       await close();
       await run(() => openCafePlay());
       await wait(900);
       for (const n of [0, 2, 3]) await press(app().locator(".cafe-ingredient").nth(n), 350);
     },
+    /** A hobby: golf. */
     hobby: async () => {
       await run(() => {
         openRecreation("golf");
@@ -148,6 +155,7 @@ iframe{display:block;border:0;width:${WIDTH}px;height:${HEIGHT - BAND}px;backgro
         await wait(1400);
       }
     },
+    /** The talk board: build "I want water" and say it. */
     talk: async () => {
       await run(() => openTalkBoard());
       await wait(900);
@@ -161,6 +169,7 @@ iframe{display:block;border:0;width:${WIDTH}px;height:${HEIGHT - BAND}px;backgro
         );
       await scroll(0, 1600);
     },
+    /** High contrast and switch scanning. */
     access: async () => {
       await close();
       await run(() => {
@@ -175,6 +184,7 @@ iframe{display:block;border:0;width:${WIDTH}px;height:${HEIGHT - BAND}px;backgro
         await wait(750);
       }
     },
+    /** The Staff academy. */
     academy: async () => {
       await run(() => {
         practiceScanner.mode.set("off");
@@ -185,6 +195,7 @@ iframe{display:block;border:0;width:${WIDTH}px;height:${HEIGHT - BAND}px;backgro
       await wait(1800);
       await scroll(380);
     },
+    /** Pick a state and see its reporting rules. */
     states: async () => {
       await scroll(0, 500);
       await app().locator("#academy-state-find").pressSequentially("Ohio", { delay: 90 });
@@ -195,6 +206,7 @@ iframe{display:block;border:0;width:${WIDTH}px;height:${HEIGHT - BAND}px;backgro
       if (await rules.count()) await rules.evaluate(n => n.scrollIntoView({ behavior: "smooth", block: "center" }));
       await wait(1500);
     },
+    /** The academy in Spanish. */
     language: async () => {
       await close();
       await run(() => {
@@ -204,6 +216,7 @@ iframe{display:block;border:0;width:${WIDTH}px;height:${HEIGHT - BAND}px;backgro
       await wait(1500);
       await scroll(300);
     },
+    /** Back to English and Home, for the last picture. */
     end: async () => {
       await close();
       await run(() => {

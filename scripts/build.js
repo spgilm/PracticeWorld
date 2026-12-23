@@ -88,7 +88,7 @@ const stylesScript = path.join(__dirname, "styles.js");
 const styles = fs.existsSync(stylesScript) ? require(stylesScript) : null;
 function contentOf(asset) {
   if (asset === "src/build-info.js") return buildInfo;
-  if (asset === "style.css" && styles) return Buffer.from(styles.read(root));
+  if (asset === "style.css" && styles) return Buffer.from(styles.slim(styles.read(root)));
   if (asset === "index.html" && plan) return Buffer.from(styles ? styles.link(plan.html) : plan.html);
   return fs.readFileSync(path.join(root, asset));
 }

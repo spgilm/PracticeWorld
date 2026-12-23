@@ -13,6 +13,7 @@ const songPlayer = (() => {
       gain.gain.linearRampToValueAtTime(peak, when + 0.008);
       gain.gain.exponentialRampToValueAtTime(0.0001, when + length);
     };
+    /** One note that slides from one pitch to another and fades. */
     const tone = (type, from, to, length, peak) => {
       const o = ctx.createOscillator();
       o.type = type;
@@ -23,6 +24,7 @@ const songPlayer = (() => {
       o.start(when);
       o.stop(when + length + 0.03);
     };
+    /** A short burst of noise, for drums and shakers. */
     const hiss = (freq, length, peak) => {
       const s = ctx.createBufferSource(),
         f = ctx.createBiquadFilter();
@@ -68,6 +70,7 @@ const songPlayer = (() => {
       }
       next = ctx.currentTime + 0.08;
     }
+    /** Plays one step of the song and plans the next one from the audio clock, so the beat stays even. */
     const tick = () => {
       const song = get(),
         mood = musicMaker.moods[song.mood],
@@ -96,6 +99,7 @@ const songPlayer = (() => {
     }
   };
 })();
+/** Tap pads to build a song. A light moves over the beats, so it can be followed by eye. */
 function openMusicMaker() {
   const M = musicMaker,
     dialog = dayWorkspace.open("Music maker"),
@@ -124,6 +128,7 @@ function openMusicMaker() {
   shake.setAttribute("aria-pressed", "false");
   shake.hidden = typeof navigator.vibrate !== "function" || !matchMedia("(pointer: coarse)").matches;
   const play = button("Play", () => (songPlayer.playing ? halt() : begin()), "vs-primary song-play");
+  /** Stops the song and turns the light off. */
   function halt() {
     songPlayer.stop();
     beat = -1;
@@ -131,6 +136,7 @@ function openMusicMaker() {
     play.textContent = "Play";
     stage.classList.remove("is-playing");
   }
+  /** Plays the song round and round. A pad changed while it plays is heard right away. */
   function begin() {
     stopSpeech();
     songPlayer.start(
@@ -150,6 +156,7 @@ function openMusicMaker() {
     [...lights.children].forEach((s, i) => s.classList.toggle("is-on", i === beat));
     for (const b of grid.querySelectorAll(".song-pad")) b.classList.toggle("is-now", +b.dataset.step === beat);
   }
+  /** The rows of pads: one row for each sound, one pad for each beat. */
   function draw() {
     grid.replaceChildren(
       ...M.sounds.map(([id, name, color]) => {
@@ -193,6 +200,7 @@ function openMusicMaker() {
     ];
     stage.replaceChildren(sceneWithPeople("music", "role-scene", people, { phase: "evening" }, { notes }));
   }
+  /** The three moods, which set the speed and the notes. */
   function moods() {
     moodBar.replaceChildren(
       pageChoices(
@@ -205,6 +213,7 @@ function openMusicMaker() {
       )
     );
   }
+  /** The songs kept on this device. */
   function shelf() {
     const list = M.load(localStorage);
     saved.replaceChildren(

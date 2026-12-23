@@ -79,7 +79,6 @@ footer .build-note{margin:.9rem auto 0}
 .sticker-card{position:fixed;left:50%;bottom:1rem;transform:translateX(-50%);z-index:60;width:min(26rem,calc(100vw - 2rem));padding:.8rem 1rem;border-radius:1rem;background:#fff;border:3px solid #142b50;box-shadow:0 .8rem 2rem -1rem rgba(20,43,80,.6);animation:pw-rise .35s ease-out}
 .sticker-card-row{display:flex;align-items:center;gap:.8rem}
 .sticker-card-row p{margin:0;font-weight:700}
-.sticker-card-tools{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.6rem}
 .sticker-art{width:3.4rem;height:3.4rem;flex:none}
 .sticker-grid{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(8.5rem,1fr));gap:.8rem}
 .sticker-item{display:flex;flex-direction:column;align-items:center;text-align:center;gap:.25rem;padding:.6rem;border-radius:.8rem;background:#f7f9ff}
@@ -126,7 +125,7 @@ footer .build-note{margin:.9rem auto 0}
 .sort-items,.sort-bins{display:flex;flex-wrap:wrap;gap:.5rem;margin:.8rem 0}
 .sort-items{display:grid;grid-template-columns:repeat(auto-fill,minmax(9.4rem,1fr))}
 .sort-items.has-long-names{grid-template-columns:repeat(auto-fill,minmax(min(100%,13rem),1fr))}
-.sort-items .sort-item{margin:0;padding:.5rem .7rem;text-align:left}
+.sort-items .sort-item{margin:0;padding:.5rem;text-align:left;overflow-wrap:break-word}
 .sort-item,.sort-bin-button{display:flex;align-items:center;gap:.4rem;min-height:48px}
 .sort-item[aria-pressed="true"]{outline:4px solid #0d7a6f}
 .sort-pic{font-size:1.5rem}
@@ -265,7 +264,7 @@ body.pictures-first .lesson-prompt,body.pictures-first .lesson-outcome{font-size
 .chore-cell.is-on{background:#d2f6d9;border-color:#2f7a45}
 .med-card{padding:.6rem .8rem;border-radius:.8rem;background:#f7f9ff;border:2px dashed #b6c6e2}
 .med-slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(8rem,1fr));gap:.5rem;margin:.6rem 0}
-.med-slot{display:flex;flex-direction:column;gap:.3rem;min-height:5rem;border-radius:.8rem;border:3px solid #9aa8bf;background:#fff;color:#142b50}
+.med-slot{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:.3rem;min-height:5rem;border-radius:.8rem;border:3px solid #9aa8bf;background:#fff;color:#142b50}
 .med-pill[aria-pressed="true"]{outline:4px solid #0d7a6f}
 .clock-face{width:min(14rem,60vw);height:auto;display:block;margin:.6rem auto}
 .clock-says{text-align:center;font-weight:700}

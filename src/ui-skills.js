@@ -112,6 +112,7 @@ function skillCard(title, art, fn) {
   b.prepend(I.art(art));
   return b;
 }
+/** Opens a daily living activity. From town it goes on where it was left. */
 function openDaily(id, fromTown) {
   skillReturn = fromTown;
   daily = fromTown && skillCache[id] ? skillCache[id] : Y.start(id);
@@ -137,10 +138,12 @@ function returnSkill() {
   render();
   focusTitle();
 }
+/** Draws the activity: the scene, the next step and the ways to do it. */
 function renderDaily() {
   prepareHands("daily", daily);
   const d = Y.get(daily.id),
     p = panel(d.title + (daily.paused ? " · Paused" : ""));
+  /** Sends one action to the rules, then draws the result. */
   function act(type, id) {
     if (!["pause", "resume"].includes(type)) clearSkillHelper();
     if (type === "reset") hands = H.initial("daily", daily.id);
@@ -233,6 +236,7 @@ function renderDaily() {
     destination.animate?.([{ transform: "scale(.98)" }, { transform: "scale(1)" }], { duration: 180 });
   p.append(guidance("This is fictional practice. You can choose, change, observe or stop. No real money, travel or equipment is used."));
 }
+/** Ends the talk about the activity. */
 function clearSkillHelper() {
   helper = null;
   helperMethod = "choice";
@@ -241,6 +245,7 @@ function clearSkillHelper() {
   helperWords = [];
   helperGroup = "all";
 }
+/** Gets the hands-on controls ready for this activity, or brings back the ones that were in use. */
 function prepareHands(kind, s) {
   if (!hands || hands.kind !== kind || hands.id !== s.id) {
     const cached = skillReturn && skillCache["hands-" + kind + "-" + s.id];
@@ -271,6 +276,7 @@ function skillAct(type, id) {
     R.animate(plan, origin, plan && locate(plan.to), I.art, reduceMotion || matchMedia("(prefers-reduced-motion: reduce)").matches);
   }
 }
+/** The hands-on way to do a step: pick something up, then use it. */
 function renderHands(p, kind, s) {
   const d = H.definition(kind, s.id),
     box = el("section", undefined, "hands-panel");
@@ -323,6 +329,7 @@ function renderHands(p, kind, s) {
   }
   p.append(box);
 }
+/** A person to talk to about the activity. Answers can be picked, written or made with pictures. */
 function renderSkillHelper(p, kind, s) {
   const d = H.definition(kind, s.id),
     section = el("section", undefined, "skill-helper");
@@ -375,6 +382,7 @@ function renderSkillHelper(p, kind, s) {
       focusTitle();
     })
   );
+  /** Sends what the person said and shows the answer. */
   function send(value, method, preserveDraft = false) {
     try {
       helper = H.reply(helper, s, value, method);

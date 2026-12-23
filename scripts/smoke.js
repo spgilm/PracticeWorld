@@ -1,6 +1,5 @@
-// Read-only reachability smoke check; it does not establish commit identity or exact asset bytes.
 "use strict";
-// Check the published application rather than assuming a successful build.
+/** Can the live site be reached, and does each file it starts with open? It reads only, and doesn't say which commit is live. */
 const assert = require("node:assert/strict");
 const base = "https://practiceworld.onrender.com/";
 (async () => {

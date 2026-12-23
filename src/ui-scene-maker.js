@@ -48,6 +48,7 @@ async function madeScenePng(s) {
     URL.revokeObjectURL(url);
   }
 }
+/** Make a picture: a place, people and things. It can be kept, printed or saved. */
 function openSceneMaker() {
   const M = sceneMaker,
     K = comicKit,
@@ -62,6 +63,7 @@ function openSceneMaker() {
       return h;
     },
     store = () => M.load(localStorage, K),
+    /** The picture, with words for people who don't see it. */
     figure = s => {
       const f = el("div", undefined, "scene-made");
       f.setAttribute("role", "img");
@@ -69,6 +71,7 @@ function openSceneMaker() {
       f.append(madeScene(s));
       return f;
     };
+  /** Start a new one, or open one that is kept here. */
   function list(focus) {
     const h = title("Make a picture"),
       start = el("div", undefined, "lesson-choices"),
@@ -94,6 +97,7 @@ function openSceneMaker() {
     );
     if (focus) h.focus();
   }
+  /** A finished picture and what can be done with it. */
   function show(s) {
     const h = title(s.title || "My picture"),
       tools = el("div", undefined, "day-actions"),
@@ -135,6 +139,7 @@ function openSceneMaker() {
     page.replaceChildren(h, figure(s), note, tools);
     h.focus();
   }
+  /** Change a picture. `open` is the part being worked on. */
   function edit(s) {
     let changed = false,
       open = "place";
@@ -161,6 +166,7 @@ function openSceneMaker() {
         changed = true;
         look();
       });
+    /** One foldable part of the choices. */
     const part = (id, label, ...inside) => {
       const d = el("details", undefined, "comic-part");
       d.dataset.part = id;
@@ -168,6 +174,7 @@ function openSceneMaker() {
       d.append(el("summary", label), ...inside);
       return d;
     };
+    /** The picture and its choices. `focus` puts the keyboard back. */
     function draw(focus) {
       const people = s.who.map((p, i) => {
         const who = el("select"),

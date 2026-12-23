@@ -53,6 +53,7 @@ function recreationScene() {
 let toneContext = null,
   toneNodes = [],
   toneGeneration = 0;
+/** Stops the melody. A higher `toneGeneration` tells a melody that hasn't started yet to stay quiet. */
 function stopRecreationTone() {
   toneGeneration++;
   for (const n of toneNodes) {
@@ -62,6 +63,7 @@ function stopRecreationTone() {
   }
   toneNodes = [];
 }
+/** Plays the person's melody, one note after another. It only runs when they press Play. */
 function playRecreationNotes(notes) {
   stopRecreationTone();
   if (!notes.length) return;
@@ -97,6 +99,7 @@ function playRecreationNotes(notes) {
     announce("Music audio is unavailable. You can still arrange notes.");
   }
 }
+/** Opens one hobby or place, such as fishing or the photo walk. */
 function openRecreation(id) {
   if (!Object.hasOwn(recreationTitles, id)) return;
   recRoom = id;
@@ -105,6 +108,7 @@ function openRecreation(id) {
   render();
   focusTitle();
 }
+/** Draws the hobby in `recRoom`. The rules are in recreation.js; each button sends one action there. */
 function renderRecreation() {
   const p = panel(recreationTitles[recRoom]),
     back = () => {
@@ -112,6 +116,7 @@ function renderRecreation() {
       if (recRoom === "transit") rec = recreation.transition(rec, { type: "leave" });
       returnFromVenue();
     },
+    /** Sends one action to the rules, then draws the result. */
     act = (type, id, extra = {}) => {
       rec = recreation.transition(rec, { type, id, ...extra });
       if (type === "accessory") syncAvatar(avatarKit.update(avatarProfile, "accessory", id));
@@ -142,6 +147,7 @@ function renderRecreation() {
   const scene = el("section", undefined, "recreation-scene");
   scene.append(recreationScene());
   const board = el("div", undefined, "grid play-board");
+  /** One more choice on the board. `pressed` marks a choice that is on. */
   const add = (label, fn, pressed) => {
     const b = button(label[0].toUpperCase() + label.slice(1), fn, "play-choice");
     b.dataset.scan = "true";
@@ -286,6 +292,7 @@ function savedPlayAccess(start) {
   }
   return state.access;
 }
+/** Keeps the play preferences on this device. */
 function savePlayAccess() {
   try {
     localStorage.setItem(PLAY_ACCESS, JSON.stringify(rec.access));
@@ -293,12 +300,14 @@ function savePlayAccess() {
     /* not saved */
   }
 }
+/** Puts the play preferences on the page, as classes the styles read. */
 function applyPlayPreferences() {
   document.body.classList.toggle("simple-play", rec.access.density === "simple");
   document.body.classList.toggle("high-contrast-play", rec.access.contrast);
   document.body.classList.toggle("no-play-motion", !rec.access.motion);
   reduceMotion = !rec.access.motion || matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
+/** Builds the Play preferences window and its button, once at the start. */
 function installPlayPreferences() {
   const nav = document.querySelector('nav[aria-label="Practice modes"]'),
     root = el("dialog", undefined, "shared-aac");
@@ -324,6 +333,7 @@ function installPlayPreferences() {
   });
   nav.append(toggle);
   nav.after(root);
+  /** Fills the window. The other files add their settings through practiceSettings. */
   function show() {
     const h = el("h2", "Play preferences");
     h.tabIndex = -1;
@@ -480,6 +490,7 @@ function installPlayPreferences() {
       lockNote.textContent = "Setup is locked. Changing My day and other setup tools are hidden.";
       const unlock = button("Hold to unlock setup", () => {}, "setup-unlock");
       let timer = null;
+      /** The lock opens only after holding the button for a while, so it isn't opened by accident. */
       const startHold = () => {
         if (timer) return;
         unlock.classList.add("is-holding");
@@ -492,6 +503,7 @@ function installPlayPreferences() {
           announce("Setup unlocked.");
         }, 3000);
       };
+      /** Let go too early: the lock stays shut. */
       const stopHold = () => {
         if (!timer) return;
         clearTimeout(timer);

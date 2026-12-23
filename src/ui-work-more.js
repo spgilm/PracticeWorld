@@ -12,6 +12,7 @@ const workScreens = {
     for (const [words, run, cls] of list) box.append(button(words, run, cls || "lesson-entry"));
     return box;
   },
+  /** A small table of names and amounts, with the total set apart. */
   table(caption, rows, total) {
     const t = el("table", undefined, "pay-table"),
       body = el("tbody");
@@ -32,6 +33,7 @@ const workScreens = {
     }
     return t;
   },
+  /** A link to an official page. It opens in a new tab. */
   link([title, url]) {
     const a = el("a", title);
     a.href = url;
@@ -43,6 +45,7 @@ const workScreens = {
   }
 };
 
+/** Five short days in one job. The choices change the hours, and on Friday the pay. */
 function openWorkWeek() {
   const W = workWeek,
     dialog = dayWorkspace.open("A whole work week"),
@@ -56,6 +59,7 @@ function openWorkWeek() {
   const keep = () => {
     if (!W.save(localStorage, state)) announce("This browser is not saving right now.");
   };
+  /** The five days in a row: done, now and to come. */
   const strip = () => {
     const ol = el("ol", undefined, "week-strip"),
       now = W.now(state)?.day ?? 5;
@@ -72,6 +76,7 @@ function openWorkWeek() {
     ol.setAttribute("aria-label", "My week");
     return ol;
   };
+  /** Choose the job for the week. */
   function pick() {
     page.replaceChildren(
       el("p", "Five short days in one job. What you choose changes your hours and your pay. You can stop on any day and come back later."),
@@ -88,6 +93,7 @@ function openWorkWeek() {
       )
     );
   }
+  /** The start of a day: what it is about. */
   function intro() {
     const at = W.now(state);
     if (!at) return friday();
@@ -106,6 +112,7 @@ function openWorkWeek() {
     );
     h.focus();
   }
+  /** One choice of the day, and what comes of it. */
   function ask(at) {
     const box = el("div"),
       say = el("p", undefined, "lesson-feedback");
@@ -149,6 +156,7 @@ function openWorkWeek() {
     box.append(el("p", at.ask, "lesson-prompt"), list, say);
     return box;
   }
+  /** Payday: the hours, the pay and what went well. */
   function friday() {
     const p = W.pay(state),
       t = W.talk(state),
@@ -330,6 +338,7 @@ function openPayBasics(part = "papers") {
   }
 }
 
+/** A pretend job website: search, read a posting, fill in the form and get an answer. */
 function openJobSite(id) {
   const J = jobSite,
     S = workScreens,
@@ -339,6 +348,7 @@ function openJobSite(id) {
   dialog.append(el("p", "A pretend job site. The businesses are made up and nothing is sent.", "vs-note"), page);
   const look = { words: "", miles: 0, when: "", type: "" };
   const fits = () => J.search(look);
+  /** The search box, the filters and the jobs that fit. `focus` puts the keyboard back where it was. */
   function list(focus) {
     const box = el("input"),
       label = el("label", "What kind of job?", "vs-field"),
@@ -353,6 +363,7 @@ function openJobSite(id) {
       draw();
     };
     label.append(box);
+    /** One filter with its choices. */
     const one = (name, key, options) => {
       const f = el("div", undefined, "job-filter");
       f.append(
@@ -380,6 +391,7 @@ function openJobSite(id) {
       one("When can I work?", "when", [["", "Any time"], ...J.whens.map(w => [w, w])]),
       one("How much?", "type", [["", "Any"], ...J.types.map(t => [t, t])])
     );
+    /** The jobs that fit, the nearest first. */
     function draw() {
       const found = fits();
       count.textContent = found.length
@@ -401,6 +413,7 @@ function openJobSite(id) {
     page.replaceChildren(h, label, filters, count, out);
     if (focus) h.focus();
   }
+  /** One posting: the pay, the hours and what it asks for. */
   function job(x) {
     const h = S.title(x.title + " at " + x.place),
       needs = el("ul");
@@ -429,6 +442,7 @@ function openJobSite(id) {
     );
     h.focus();
   }
+  /** The application form, started from the resume. It says what is missing beside each part. */
   function apply(x) {
     const form = { ...J.prefill(resumeKit.load()) },
       h = S.title("Apply: " + x.title),
@@ -436,6 +450,7 @@ function openJobSite(id) {
       errors = {},
       sum = el("p", undefined, "form-summary");
     sum.setAttribute("role", "alert");
+    /** One part of the form, with room for its own message. */
     const part = (key, name, node) => {
       const f = el("div", undefined, "form-part"),
         err = el("p", undefined, "form-error");
@@ -444,6 +459,7 @@ function openJobSite(id) {
       f.append(...(name ? [el("h4", name)] : []), node, err);
       fields.append(f);
     };
+    /** A one-line answer. */
     const text = (key, name, auto) => {
       const i = el("input"),
         l = el("label", name, "vs-field");
@@ -461,6 +477,7 @@ function openJobSite(id) {
       errors[key][0].textContent = "";
       errors[key][1].querySelector("input")?.removeAttribute("aria-invalid");
     };
+    /** An answer picked from a few. */
     const pickOne = (key, name, options) =>
       part(
         key,
@@ -537,6 +554,7 @@ function openJobSite(id) {
     );
     h.focus();
   }
+  /** After sending: write down where and when. */
   function sent(x) {
     const h = S.title("Sent! (pretend)");
     page.replaceChildren(
@@ -548,6 +566,7 @@ function openJobSite(id) {
     h.focus();
     globalThis.practiceEvents?.emit("game-tried", { id: "job-site" });
   }
+  /** The answer that comes back: an interview, a no, or nothing at all. */
   function reply(x) {
     const r = J.replies[x.reply],
       h = S.title(r.title),
@@ -577,6 +596,7 @@ function openJobSite(id) {
   else list();
 }
 
+/** Follow someone through a day at work, card by card. */
 function openJobShadow(id) {
   const D = jobShadow,
     S = workScreens,
@@ -585,6 +605,7 @@ function openJobShadow(id) {
   dialog.classList.add("lessons", "job-shadow");
   dialog.append(page);
   const card = d => careerCards.find(d.id);
+  /** Whose day to follow. */
   function list() {
     const grid = el("div", undefined, "main-street-grid");
     for (const d of D.days) {
@@ -598,6 +619,7 @@ function openJobShadow(id) {
     }
     page.replaceChildren(el("p", "See a whole day before you try a job. Every job has a good part and a hard part."), grid);
   }
+  /** Card `i` of the day: the time, the picture and what happens. */
   function show(d, i) {
     const c = card(d),
       k = d.cards[i],
@@ -626,6 +648,7 @@ function openJobShadow(id) {
     );
     h.focus();
   }
+  /** At the end: the hard part, the good part, and "Would I like this job?" */
   function think(d) {
     const c = card(d),
       h = S.title("Would I like this job?"),

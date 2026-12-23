@@ -13,6 +13,7 @@ function chatPlayer(box, script, opts = {}) {
   const actions = el("div", undefined, "lesson-choices");
   box.replaceChildren(log, cue, actions);
   let state = E.begin(script);
+  /** Adds one line of the talk to the log, on the left for the other person and on the right for "You". */
   const bubble = (who, text, mine) => {
     const li = el("li", undefined, "chat-bubble " + (mine ? "is-mine" : "is-theirs"));
     li.append(el("strong", mine ? "You" : who), el("span", text));
@@ -31,6 +32,7 @@ function chatPlayer(box, script, opts = {}) {
       actions.append(scenarioFollowupButton(script.id, node.text));
       return;
     }
+    /** The person picked reply `i`: show it, then the answer it leads to. */
     const say = i => {
       const c = node.choices[i];
       bubble("You", c.label, true);
@@ -73,12 +75,14 @@ function conversationMap(state) {
   return box;
 }
 
+/** Longer talks to practice. With an id it opens that one; without, the list. */
 function openConversation(id) {
   const dialog = dayWorkspace.open("Conversations");
   dialog.classList.add("lessons", "conversations");
   dialog.addEventListener("close", stopSpeech, { once: true });
   const page = el("div");
   dialog.append(page);
+  /** Every conversation as a button. */
   function list() {
     page.replaceChildren(el("p", "Longer talks with turns. Watch for cues like “Your turn” and “They changed the topic”.", "vs-note"));
     const grid = el("div", undefined, "lesson-choices");
@@ -86,6 +90,7 @@ function openConversation(id) {
     page.append(grid);
     page.querySelector("button")?.focus();
   }
+  /** One conversation, with the people and the place beside the words. */
   function play(c) {
     const stage = el("div", undefined, "chat-stage"),
       chat = el("div");
@@ -117,6 +122,7 @@ function phoneFrame(title) {
   return { frame, screen };
 }
 
+/** Pretend phone calls: answering, calling and leaving. Nothing is dialed. */
 function openPhoneCalls(id) {
   const dialog = dayWorkspace.open("Phone calls");
   dialog.classList.add("lessons", "phone-calls");
@@ -130,6 +136,7 @@ function openPhoneCalls(id) {
   );
   const page = el("div");
   dialog.append(page);
+  /** Every pretend call as a button. The picture says who calls whom. */
   function list() {
     const grid = el("div", undefined, "lesson-choices");
     for (const c of phoneSims.calls) grid.append(button((c.incoming ? "📲 " : "📞 ") + c.title, () => start(c), "lesson-entry"));
@@ -138,6 +145,7 @@ function openPhoneCalls(id) {
       grid
     );
   }
+  /** An incoming call rings first, so the person can answer, decline or let it go to voicemail. An outgoing one starts talking. */
   function start(c) {
     const { frame, screen } = phoneFrame(c.caller);
     page.replaceChildren(frame, button("Back to calls", list));
@@ -156,6 +164,7 @@ function openPhoneCalls(id) {
     announce("Your phone is ringing: " + c.caller + ".");
     row.querySelector("button").focus();
   }
+  /** What the caller left, with a way to call back. */
   function voicemail(c, screen) {
     screen.replaceChildren(el("p", "Voicemail", "phone-ringing"), el("p", "“" + c.voicemail + "”", "phone-voicemail"));
     const row = el("div", undefined, "phone-buttons");
@@ -166,6 +175,7 @@ function openPhoneCalls(id) {
     screen.append(row);
     announce("New voicemail from " + c.caller + ".");
   }
+  /** The call itself, as a branching talk. */
   function talk(c, screen) {
     const box = el("div");
     screen.replaceChildren(el("p", c.incoming ? "On a call" : "Calling…", "phone-ringing"), box);
@@ -183,12 +193,14 @@ function openPhoneCalls(id) {
   pick ? start(pick) : list();
 }
 
+/** Pretend video calls: mute, camera, raising a hand and saying goodbye. The real camera stays off. */
 function openVideoCall(id) {
   const dialog = dayWorkspace.open("Video calls");
   dialog.classList.add("lessons", "video-calls");
   dialog.addEventListener("close", stopSpeech, { once: true });
   const page = el("div");
   dialog.append(page);
+  /** Every pretend video call as a button. */
   function list() {
     const grid = el("div", undefined, "lesson-choices");
     for (const v of phoneSims.videos) grid.append(button(v.title, () => call(v), "lesson-entry"));
@@ -197,6 +209,7 @@ function openVideoCall(id) {
       grid
     );
   }
+  /** One video call. `muted`, `camera` and `hand` are the pretend state of the person's own tile. */
   function call(v) {
     let muted = true,
       camera = false,
@@ -204,6 +217,7 @@ function openVideoCall(id) {
     const tiles = el("div", undefined, "video-tiles");
     const order = el("ol", undefined, "speaking-order");
     order.setAttribute("aria-label", "Speaking order");
+    /** Draws the faces again after a button changes something. */
     const draw = () => {
       tiles.replaceChildren(
         ...v.cast.map(n => {
@@ -278,12 +292,14 @@ function openVideoCall(id) {
   pick ? call(pick) : list();
 }
 
+/** A pretend message inbox, with a scam text to spot, delete and report. */
 function openTexting(id) {
   const dialog = dayWorkspace.open("Texting");
   dialog.classList.add("lessons", "texting");
   const page = el("div");
   dialog.append(page);
   const deleted = new Set();
+  /** The threads that haven't been deleted. */
   function inbox() {
     const { frame, screen } = phoneFrame("Messages");
     const list = el("ul", undefined, "text-threads");
@@ -306,6 +322,7 @@ function openTexting(id) {
       emoji
     );
   }
+  /** One thread. A scam gets a "Delete and report" button at the end. */
   function thread(t) {
     const { frame, screen } = phoneFrame(t.title);
     const box = el("div");
@@ -334,11 +351,13 @@ function openTexting(id) {
   pick ? thread(pick) : inbox();
 }
 
+/** TownSquare, a pretend social app: what to post, what to keep private and what to do about mean comments. */
 function openSocialSim(id) {
   const dialog = dayWorkspace.open("TownSquare (pretend social app)");
   dialog.classList.add("lessons", "social-sim");
   const page = el("div");
   dialog.append(page);
+  /** The posts to pick from. */
   function feed() {
     const { frame, screen } = phoneFrame("TownSquare");
     const list = el("div", undefined, "lesson-choices");
@@ -346,6 +365,7 @@ function openSocialSim(id) {
     screen.append(el("p", "A pretend app for practice. Nothing here is real or posted anywhere.", "vs-note"), list);
     page.replaceChildren(frame);
   }
+  /** One post and the choices about it. */
   function play(s) {
     const { frame, screen } = phoneFrame("TownSquare");
     const box = el("div");
@@ -362,6 +382,7 @@ function openSocialSim(id) {
   pick ? play(pick) : feed();
 }
 
+/** Hear and see a line said in different ways, and pick how the person may feel. The words show as text too. */
 function openToneGame() {
   const dialog = dayWorkspace.open("Tone of voice");
   dialog.classList.add("lessons", "tone-game");
@@ -369,6 +390,7 @@ function openToneGame() {
   const page = el("div");
   dialog.append(page);
   let i = 0;
+  /** One line: the face, the voice and the choices. */
   function show() {
     const item = toneGame.items[i % toneGame.items.length];
     const face = characterIllustration(item.who, "listening");
@@ -376,6 +398,7 @@ function openToneGame() {
     face.classList.add("tone-face");
     const result = el("p", undefined, "tone-result");
     result.setAttribute("role", "status");
+    /** Says the line with the device's voice, at the speed and pitch that carry the feeling. */
     const say = () => {
       try {
         const u = new SpeechSynthesisUtterance(item.text);
@@ -416,11 +439,13 @@ function openToneGame() {
   show();
 }
 
+/** Cards to show or read aloud, such as "I need a break". */
 function openAdvocacyCards() {
   const dialog = dayWorkspace.open("Speak-up cards");
   dialog.classList.add("lessons", "advocacy-cards");
   const page = el("div");
   dialog.append(page);
+  /** All cards, with favorites first if the person wants that. */
   function grid() {
     const favs = advocacyCards.loadFavorites();
     const only = el("label", "Show favorites first"),
@@ -466,6 +491,7 @@ function openAdvocacyCards() {
       })
     );
   }
+  /** One card, large enough to hold up for someone to read. */
   function big(c) {
     const view = el("div", undefined, "advocacy-big");
     view.append(el("span", c.pic, "advocacy-big-pic"), el("p", c.text, "advocacy-big-text"));
@@ -479,6 +505,7 @@ function openAdvocacyCards() {
   grid();
 }
 
+/** An optional practice partner that runs on this device. Nothing typed here is sent anywhere. */
 function openAIPartner() {
   const P = aiPartner;
   const dialog = dayWorkspace.open("Practice partner");
@@ -509,6 +536,7 @@ function openAIPartner() {
   const scenes = el("div", undefined, "lesson-choices");
   for (const [id, s] of Object.entries(P.scenes)) scenes.append(button(s.title, () => ready(id), "lesson-entry"));
   page.append(el("h3", "Pick a scene"), scenes);
+  /** Asks before the one-time download. After that it goes straight to the talk. */
   async function ready(sceneId) {
     if (engine) return chat(sceneId);
     const status = el(
@@ -546,6 +574,7 @@ function openAIPartner() {
       button("Not now", () => dialog.close())
     );
   }
+  /** The talk with the partner. `history` is what the model has seen so far; it is gone when the window closes. */
   function chat(sceneId) {
     const s = P.scenes[sceneId],
       history = [

@@ -2,6 +2,7 @@
 
 const chapterProgress = {
   KEY: "practiceworld.chapters.v1",
+  /** What was finished and chosen in each story so far. */
   load() {
     try {
       return storyChapters.clean(JSON.parse(localStorage.getItem(this.KEY) || "null"));
@@ -27,6 +28,7 @@ function cardsMade() {
   return out;
 }
 
+/** Stories in parts. With an id it opens that story, and with a number that chapter. */
 function openChapters(arcId, chapterIndex) {
   const dialog = dayWorkspace.open("Story chapters");
   dialog.classList.add("lessons", "story-chapters");
@@ -35,6 +37,7 @@ function openChapters(arcId, chapterIndex) {
   dialog.append(page);
   // A window that is still closing has the same series in it. A name of our own keeps it from folding ours.
   const seriesName = "chapter-series-" + Math.random().toString(36).slice(2, 8);
+  /** Every story with its chapters. `focusArc` puts the keyboard back on the one just played. */
   function list(focusArc) {
     const progress = chapterProgress.load();
     page.replaceChildren(
@@ -145,6 +148,7 @@ function openChapters(arcId, chapterIndex) {
     }
     return box;
   }
+  /** One chapter. It starts from what the person chose in the earlier ones. */
   function play(arc, index) {
     // Cards the person made in the health tools count as remembered, so people in the story have read them.
     const chapter = arc.chapters[index],
@@ -170,6 +174,7 @@ function openChapters(arcId, chapterIndex) {
   else list();
 }
 
+/** This week's event in town, or the one asked for. */
 function openTownEvent(eventId) {
   const T = townEvents,
     event = T.find(eventId) || T.eventFor(new Date());
@@ -179,6 +184,7 @@ function openTownEvent(eventId) {
   dialog.addEventListener("close", stopSpeech, { once: true });
   const page = el("div");
   dialog.append(page);
+  /** The place, the people and what to join in with. */
   function home() {
     const { scene, words } = storySpread(page);
     scene.append(sceneWithPeople(event.setting, "role-scene", event.cast), el("p", event.blurb, "event-blurb"));
@@ -219,6 +225,7 @@ function openTownEvent(eventId) {
   home();
 }
 
+/** Taking a pet to the vet, as a story. */
 function openVetVisit() {
   const dialog = dayWorkspace.open("Vet visit");
   dialog.classList.add("lessons", "vet-visit");
@@ -231,6 +238,7 @@ function openVetVisit() {
   });
 }
 
+/** Pictures kept from stories and events. They are drawings, not real photos. */
 function openPhotoAlbum() {
   const dialog = dayWorkspace.open("Photo album");
   dialog.classList.add("lessons", "photo-album");
@@ -248,6 +256,7 @@ function openPhotoAlbum() {
     where = el("p", undefined, "vs-note");
   where.setAttribute("aria-live", "polite");
   dialog.append(where, shelf, nav);
+  /** One page of the album. */
   function show() {
     const pages = Math.ceil(photos.length / PER),
       slice = photos.slice(page * PER, page * PER + PER);
@@ -272,6 +281,7 @@ function openPhotoAlbum() {
   }
   show();
 }
+/** One picture with its caption and date. */
 function photoCard(photo) {
   const fig = el("figure", undefined, "album-photo");
   const art = sceneWithPeople(photo.setting, "album-scene", photo.cast);

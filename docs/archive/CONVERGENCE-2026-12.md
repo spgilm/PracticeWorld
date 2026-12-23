@@ -1,5 +1,7 @@
 # AccessFlow integration direction
 
+**History.** This was the plan. The visual schedule, First/then and the tools were merged on December 19, 2026, as My day and My tools. AccessFlow stays online, untouched.
+
 PracticeWorld is the proposed destination shell. Keep both apps operational until
 the integrated workflows have been verified; this document is a design direction,
 not an implementation or authorization to copy real participant records.

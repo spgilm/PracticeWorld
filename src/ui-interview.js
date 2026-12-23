@@ -345,6 +345,7 @@ function openInterviewStudio() {
 
   function mock() {
     const answers = [];
+    /** Question `i` of the mock interview. */
     function ask(i) {
       if (i >= K.mock.length) return summary();
       const question = K.find(K.mock[i]);
@@ -370,6 +371,7 @@ function openInterviewStudio() {
       );
       heading.focus();
     }
+    /** Every question with what the person said. */
     function summary() {
       const heading = el("h3", "Mock interview · How it went");
       heading.tabIndex = -1;

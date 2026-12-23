@@ -228,6 +228,7 @@ function renderExplore() {
   );
   p.append(exit);
 }
+/** Meets the person in this place and starts the talk. */
 function openEncounter() {
   sceneSelection = null;
   stopSpeech();
@@ -242,6 +243,7 @@ function openEncounter() {
   render();
   focusTitle();
 }
+/** The walk-around view of a room: tiles, furniture and the person there. Every tile is also a button. */
 function renderSpatial(p) {
   const r = S.current(spatial);
   p.append(
@@ -252,6 +254,7 @@ function renderSpatial(p) {
   map.tabIndex = 0;
   map.setAttribute("role", "group");
   map.setAttribute("aria-label", "Room movement map");
+  /** Moves to a new spot. The steps are shown one by one unless movement is off. */
   function change(next, focusMap = false) {
     const previous = spatial,
       previousRoom = S.current(previous),
@@ -444,6 +447,7 @@ function renderSpatial(p) {
   renderContextOffer(p, change);
   renderRoomActivities(p, r, change);
 }
+/** Starts what is offered at this spot. */
 function openContext(id) {
   stopSpeech();
   const out = C.open(exploration, roomGame, spatial, id);
@@ -459,6 +463,7 @@ function openContext(id) {
   render();
   focusTitle();
 }
+/** What the person carries, and what they can do with it here. */
 function renderSceneActions(p, change) {
   const inv = D.inventory(roomGame),
     strip = el("section", undefined, "scene-actions");
@@ -507,6 +512,7 @@ function renderSceneActions(p, change) {
   } else strip.append(guidance("Tap a person or object in the room to interact."));
   p.append(strip);
 }
+/** A small card when something can be done right here. */
 function renderContextOffer(p, change) {
   const e = C.candidate(roomGame, spatial);
   if (!e) return;
@@ -548,6 +554,7 @@ function renderContextOffer(p, change) {
     );
   p.append(card);
 }
+/** Changing the avatar and the things to do in this room. */
 function renderRoomActivities(p, r, change) {
   const g = roomGame,
     actions = el("div", undefined, "actions");

@@ -47,6 +47,7 @@ const avatarCrops = {
   face: "35 0 170 165",
   portrait: "0 0 240 248"
 };
+/** Makes this look the person's look everywhere: town, rooms, hobbies and stories. */
 function syncAvatar(profile) {
   avatarProfile = avatarKit.sanitize(profile);
   globalThis.practiceAvatarProfile = avatarProfile;
@@ -58,6 +59,7 @@ function syncAvatar(profile) {
 function newAvatarRoom(role) {
   return { ...G.start(role), avatar: avatarProfile.outfit };
 }
+/** Opens the avatar studio on a draft. Nothing changes until "Use this avatar". */
 function openAvatarEditor() {
   avatarUndo = [];
   avatarRedo = [];
@@ -71,6 +73,7 @@ function openAvatarEditor() {
   render();
   focusTitle();
 }
+/** Leaves the studio, with or without the changes. */
 function exitAvatarEditor(apply) {
   if (apply) syncAvatar(avatarDraft);
   avatarDraft = null;
@@ -81,6 +84,7 @@ function exitAvatarEditor(apply) {
   render();
   focusTitle();
 }
+/** The studio: a mirror, tabs for each part, and the choices for one part at a time. */
 function renderAvatarEditor() {
   const p = panel("Avatar studio");
   p.classList.add("world-avatar-editor");
@@ -111,6 +115,7 @@ function renderAvatarEditor() {
     refresh();
   });
   zoom.dataset.scan = "true";
+  /** Undo and redo: takes the last look from one list and puts today's on the other. */
   function moveDraft(from, to, message) {
     if (!from.length) return;
     to.push(avatarDraft);
@@ -122,6 +127,7 @@ function renderAvatarEditor() {
   const undo = button("Undo", () => moveDraft(avatarUndo, avatarRedo, "Last change undone."));
   const redo = button("Redo", () => moveDraft(avatarRedo, avatarUndo, "Change restored."));
   redo.dataset.scan = "true";
+  /** Draws the mirror and the choices again. */
   function refresh() {
     const player = characterIllustration("Player", "waiting", avatarDraft.outfit, avatarDraft);
     preview.dataset.view = avatarPortrait ? "portrait" : "full";
@@ -142,6 +148,7 @@ function renderAvatarEditor() {
     zoom.textContent = avatarPortrait ? "Full body" : "Close-up";
     undo.setAttribute("aria-disabled", String(!avatarUndo.length));
   }
+  /** A new look. It can be undone, up to 50 steps back. */
   function change(next) {
     avatarRedo = [];
     avatarUndo.push(avatarDraft);
@@ -178,6 +185,7 @@ function renderAvatarEditor() {
   tabs.setAttribute("role", "group");
   tabs.setAttribute("aria-label", "Appearance categories");
   const choices = el("section", undefined, "avatar-editor-choices");
+  /** The choices for the part that is open. */
   const draw = () => {
     choices.replaceChildren(
       el(

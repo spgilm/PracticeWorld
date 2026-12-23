@@ -11,6 +11,7 @@ function openDoor(id) {
   if (id === "center") return openCenter();
   if (id === "bus") return openTravelTraining();
 }
+/** The light and the weather for the pictures, following the person's settings. */
 const streetNow = () => {
   const sky = practiceSky.now(),
     on = townWeather.isOn(localStorage) && practiceSky.mode() !== "day";
@@ -21,6 +22,7 @@ const streetNow = () => {
     event: townEvents.eventFor(new Date())?.title || ""
   };
 };
+/** An svg element with its attributes. */
 const svgNode = (tag, attrs = {}, html = "") => {
   const n = document.createElementNS("http://www.w3.org/2000/svg", tag);
   for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
@@ -114,6 +116,7 @@ function openStreet(at) {
       .join("");
     near.append(svgNode("g", { transform: "translate(" + b * S.BLOCK + " 0)", "data-block": b }, art + people));
   }
+  /** Moves the street so the person stays in view. The hills move less, for depth. */
   const place = () => {
     const cam = S.camera(streetState, W);
     for (const b of S.inView(streetState, W)) block(b);
@@ -438,6 +441,7 @@ function openMapApp(from = "home", to) {
     h.tabIndex = -1;
     input.autocomplete = "off";
     label.append(input);
+    /** The places that match what was typed. */
     const draw = () => {
       const t = input.value.trim().toLowerCase(),
         hits = S.doors.filter(d => d.id !== from && (!t || d.name.toLowerCase().includes(t)));
@@ -485,6 +489,7 @@ function openMapApp(from = "home", to) {
       at = 0,
       here = begin;
     const wrong = mayTurn ? M.wrongTurn(begin, goal) : null;
+    /** Step `at` of the trip. */
     const show = () => {
       const s = steps[at],
         end = at === steps.length - 1,
@@ -570,6 +575,7 @@ function openMapApp(from = "home", to) {
     );
     h.focus();
   }
+  /** A pretend "Share where I am" button. */
   const share = () => {
     const b = button(shared ? "Stop sharing where I am" : "Share where I am with someone I trust", () => {
         shared = !shared;

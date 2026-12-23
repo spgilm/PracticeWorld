@@ -5,6 +5,7 @@
 /** Sync code is loaded on demand, once someone is signed in. */
 const loadSync = () => (globalThis.practiceSync ? Promise.resolve() : practiceLoader.loadAll(practiceLoader.lazy.sync));
 
+/** What an account does, then ways to sign in. Everything else works without one. */
 function openAccount() {
   globalThis.visitCounter?.note("account");
   const acct = globalThis.practiceAccount;
@@ -69,6 +70,7 @@ function openAccount() {
     status.textContent = "Accounts aren't available here.";
     return;
   }
+  /** An email box with its label. */
   const field = (id, label) => {
     const input = el("input");
     input.type = "email";
@@ -79,6 +81,7 @@ function openAccount() {
     l.append(input);
     return [l, input];
   };
+  /** Runs something slow with its button turned off, so it isn't pressed twice. */
   const busy = async (run, b) => {
     b.disabled = true;
     b.setAttribute("aria-busy", "true");
@@ -92,6 +95,7 @@ function openAccount() {
 
   // Rebuild the form only when who is signed in changes. A message alone must not wipe a half-typed email.
   let shown = null;
+  /** The screen for signed in or signed out. It is only rebuilt when that changes, so a half-typed email stays. */
   function draw(s) {
     status.textContent = s.message || "";
     const who = s.status === "signed-in" && s.user ? "in:" + s.user.id + ":" + s.user.guest + ":" + s.user.email : "out";

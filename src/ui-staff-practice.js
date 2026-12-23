@@ -11,6 +11,7 @@ function academyTools() {
     return new Set();
   }
 }
+/** Remembers that a tool was used, so a learning path can tick it off. */
 function academyUsedTool(id) {
   const all = academyTools();
   all.add(id);
@@ -30,6 +31,7 @@ const staffPracticeParts = (() => {
     p.setAttribute("role", "status");
     return p;
   };
+  /** Fills the academy page: heading first, then the parts, with the keyboard on the heading. */
   const show = (page, h, ...parts) => {
     stopSpeech();
     // A page that starts with a scene puts it beside the words on wide screens.
@@ -74,6 +76,7 @@ function renderStaffTalks(page, back, start) {
   }
   function play(talk) {
     const picks = [];
+    /** One turn of the talk. `mood` is how the person feels after the last answer, and `again` marks a turn played before. */
     (function step(id, mood, again) {
       const node = talk.nodes[id],
         scene = sceneWithPeople(
@@ -142,6 +145,7 @@ function renderStaffTalks(page, back, start) {
           "vs-primary"
         );
       next.hidden = true;
+      /** The staff member picked answer `index`. Picked again, it can go another way. */
       const take = index => {
         const key = talk.id + "|" + id + "|" + index,
           times = went.get(key) || 0,
@@ -224,6 +228,7 @@ function renderObserve(page, back) {
     const label = () => {
       play.textContent = timer ? staffT("Pause") : at ? staffT("Watch again") : staffT("Play");
     };
+    /** The moment of the scene that shows now. */
     function draw() {
       const b = scene.beats[at];
       stage.replaceChildren(sceneWithPeople(scene.setting, "role-scene", b.people, practiceSky.at()));
@@ -231,6 +236,7 @@ function renderObserve(page, back) {
       count.textContent = scene.time + " · " + staffT("Moment {n} of {total}", { n: at + 1, total: scene.beats.length });
       next.disabled = at === scene.beats.length - 1;
     }
+    /** Goes on by `by` moments. At the last one it is time to write. */
     function move(by) {
       at = Math.min(scene.beats.length - 1, at + by);
       draw();
@@ -244,6 +250,7 @@ function renderObserve(page, back) {
       timer = null;
       label();
     }
+    /** Plays the scene from the start. It stops by itself when someone leaves the page. */
     function go() {
       at = 0;
       draw();
@@ -450,6 +457,7 @@ function renderTeachingPlan(page, back) {
           : staffT("Start with the least help. Wait first."),
         "vs-note"
       );
+    /** The step is done: lock the choices and offer what's next. */
     const after = () => {
       for (const b of levels.children) b.disabled = true;
       const n = button(
@@ -493,6 +501,7 @@ function renderTeachingPlan(page, back) {
       if (k === best) b.classList.add("is-next");
       levels.append(b);
     });
+    /** Asks the learner before helping with hands. "No" is respected. */
     function ask(from) {
       const box = el("div", undefined, "day-actions"),
         said = yes => {

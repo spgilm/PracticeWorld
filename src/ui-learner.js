@@ -13,6 +13,7 @@ function startLearnerPlay() {
   render();
   focusTitle();
 }
+/** Back to "Where would you like to go?" */
 function learnerHome() {
   learnerChat = null;
   learnerPaused = false;
@@ -21,6 +22,7 @@ function learnerHome() {
   render();
   focusTitle();
 }
+/** A few places to pick from, and people to talk to. */
 function renderLearnerHub() {
   const p = panel("Where would you like to go?");
   if (learnerPaused) {
@@ -115,12 +117,14 @@ function renderLearnerHub() {
   );
   p.append(more);
 }
+/** Starts a talk with one person. */
 function openLearnerChat(id) {
   learnerChat = learnerDialogue.start(id);
   mode = "learner-chat";
   render();
   focusTitle();
 }
+/** One turn of a talk: what they said, and ways to answer. Pick, write or use pictures. */
 function renderLearnerChat() {
   const d = learnerDialogue.scene(learnerChat.id),
     n = learnerDialogue.current(learnerChat),
@@ -188,6 +192,7 @@ function renderLearnerChat() {
     input.maxLength = 300;
     input.setAttribute("aria-label", "Your own reply");
     const send = button("Send reply", () => {
+      /** Makes typed words easy to compare: small letters and plain apostrophes. */
       const clean = v =>
         v
           .trim()

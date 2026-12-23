@@ -53,7 +53,6 @@ test("pill organizer: pretend names only, and day checks",()=>{
   assert.equal(med.checkDay(org,"Mon").ok,true);
   org=med.toggle(org,"Mon","noon","C");
   assert.deepEqual(med.checkDay(org,"Mon").problems.map(p=>p.time),["noon"]);
-  assert.equal(med.refillSoon(10,2),true); assert.equal(med.refillSoon(30,2),false);
 });
 
 test("time skills: hand angles, words and leave-by across noon and midnight",()=>{

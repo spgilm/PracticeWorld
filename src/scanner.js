@@ -90,6 +90,7 @@ if (typeof window !== "undefined")
       !n.closest("[hidden],[aria-hidden=true],[inert]") &&
       getComputedStyle(n).visibility !== "hidden" &&
       !(n.closest("details:not([open])") && !n.matches("summary"));
+    /** Finds what can be reached now, row by row. */
     function gather() {
       // A text box opens the switch keyboard (ui-switch-keyboard.js). Boxes that can't be typed in, and dates, are passed over.
       const found = [...scope().querySelectorAll(CONTROLS)].filter(
@@ -106,6 +107,7 @@ if (typeof window !== "undefined")
       groups = byRow.get() ? scanKit.rows(boxes) : items.map((_, i) => [i]);
       if (first.get() === "answers") groups = scanKit.answersFirst(groups, i => Boolean(items[i].closest(ANSWERS)));
     }
+    /** Puts the highlight on the row or the button that is next. */
     function paint() {
       document.querySelectorAll(".scan-row,.scan-now").forEach(n => n.classList.remove("scan-row", "scan-now"));
       const now = scanKit
@@ -123,6 +125,7 @@ if (typeof window !== "undefined")
       state = scanKit.next(state, groups);
       paint();
     }
+    /** Uses a control. A drop-down goes to its next choice, because its own list can't be scanned. */
     function activate(node) {
       if (node.matches("select")) {
         node.selectedIndex = (node.selectedIndex + 1) % node.options.length;
@@ -132,6 +135,7 @@ if (typeof window !== "undefined")
         else node.focus();
       } else node.click();
     }
+    /** The switch was pressed: go into the row, or use the button. */
     function press() {
       gather();
       const got = scanKit.pick(state, groups);
@@ -142,6 +146,7 @@ if (typeof window !== "undefined")
       paint();
       clock();
     }
+    /** Starts or stops the timer that moves the highlight by itself. */
     function clock() {
       clearInterval(timer);
       timer =
@@ -204,12 +209,14 @@ if (typeof window !== "undefined")
       true
     );
 
+    /** The pointer left: take the ring away. */
     function endDwell() {
       cancelAnimationFrame(frame);
       ring?.remove();
       ring = null;
       target = null;
     }
+    /** Fills the ring while the pointer rests on a button, then presses it. */
     function fill() {
       if (!target || !target.isConnected) {
         endDwell();
@@ -250,6 +257,7 @@ if (typeof window !== "undefined")
     addEventListener("resize", () => {
       items = [];
     });
+    /** Starts scanning again with the settings as they are now. */
     function apply() {
       const m = mode.get();
       state = scanKit.start();

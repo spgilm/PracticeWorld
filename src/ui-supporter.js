@@ -77,11 +77,13 @@ function goalLinkButtons(goal) {
     }
   return box;
 }
+/** Pick goals and see how much each was practiced. */
 function openGoals() {
   const dialog = dayWorkspace.open("My goals");
   dialog.classList.add("goals");
   const body = el("div");
   dialog.append(body);
+  /** The goals in hand, then the ones to pick from. */
   function draw() {
     const chosen = goalLibrary.load(),
       log = activityLog.load();
@@ -140,6 +142,7 @@ function holdToOpen(label, open) {
   note.setAttribute("role", "status");
   const hold = button("Hold to open", () => {}, "setup-unlock hold-open");
   let timer = null;
+  /** Counts the hold, about three seconds. */
   const start = () => {
     if (timer) return;
     hold.classList.add("is-holding");
@@ -150,6 +153,7 @@ function holdToOpen(label, open) {
       open();
     }, 3000);
   };
+  /** Let go too early: nothing opens. */
   const stop = () => {
     if (!timer) return;
     clearTimeout(timer);
@@ -175,6 +179,7 @@ function holdToOpen(label, open) {
 function openSupporterView() {
   holdToOpen("Open the supporter view", showSupporterView);
 }
+/** What was practiced, for a supporter. It opens after a hold, and stays on this device. */
 function showSupporterView() {
   const NOTES = "practiceworld.supporter-notes.v1";
   const dialog = dayWorkspace.open("Supporter view");
@@ -210,6 +215,7 @@ function showSupporterView() {
   }
   summary.append(tableScopes(table));
   const recent = activityLog.load().slice(-8).reverse();
+  /** The title of what was practiced, from its id. */
   const names = e =>
     e.type === "story-ended"
       ? jobCommunity.stories.find(s => s.id === e.id)?.title ||

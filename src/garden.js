@@ -115,6 +115,7 @@ const myGarden = (() => {
   const share = (s, id) => (s.basket[id] ? { ...s, basket: drop(s, id), shared: s.shared + s.basket[id] } : s);
   const sell = (s, id) => (s.basket[id] ? { ...s, basket: drop(s, id), jar: s.jar + s.basket[id] * find(id).price } : s);
   const neighbors = Object.freeze(["Walt", "Rosa", "Ray", "Amina", "Tomas"]);
+  /** What happened while the person was away. It is always good news. */
   const away = days =>
     days >= 3
       ? neighbors[days % neighbors.length] + " watered your garden while you were away."
@@ -145,6 +146,7 @@ const myGarden = (() => {
     carrot: n =>
       [-34, -16, 0, 16, 34].map(a => l(`M60 98L${60 + a} ${88 - n * 11}`, G, 3 + n * 0.5)).join("") +
       (n > 3 ? d("M50 98H70L60 124Z", "#e8743b") : ""),
+    /** Each plant is drawn for its stage `n`: small, taller, flowers, then fruit. */
     tomato: n =>
       l(`M60 102V${92 - n * 16}`, G2, 5) +
       [1, 2, 3]
@@ -169,6 +171,7 @@ const myGarden = (() => {
               .map(([x, y]) => e(x, y, 5, 5, "#a9c94f"))
               .join("")
           : ""),
+    /** A sunflower at stage `n`. */
     sunflower: n =>
       l(`M60 102V${94 - n * 17}`, G2, 5) +
       leaf(60, 86, 0.9, -70) +
@@ -181,6 +184,7 @@ const myGarden = (() => {
         : n > 2
           ? e(60, 42, 9, 11, G)
           : ""),
+    /** A strawberry plant at stage `n`. */
     strawberry: n =>
       [-70, -40, 40, 70].map(a => leaf(60, 100, 0.6 + n * 0.16, a)).join("") +
       (n > 3
@@ -207,6 +211,7 @@ const myGarden = (() => {
               .map(([x, y]) => e(x, y, 5, 5, "#fff") + e(x, y, 2, 2, "#f2b632"))
               .join("")
           : ""),
+    /** A pumpkin at stage `n`. */
     pumpkin: n =>
       l("M22 104Q50 88 98 102", G2, 4) +
       leaf(36, 98, 0.7 + n * 0.12, -20) +
@@ -234,6 +239,7 @@ const myGarden = (() => {
             : grown[p.k](n))
     );
   }
+  /** The garden as it was left, or a new one. */
   const load = storage => {
     try {
       return clean(JSON.parse(storage.getItem(KEY) || "null"));
@@ -241,6 +247,7 @@ const myGarden = (() => {
       return fresh();
     }
   };
+  /** Keeps the garden on this device. Returns false when the browser won't. */
   const save = (storage, s) => {
     try {
       storage.setItem(KEY, JSON.stringify(clean(s)));

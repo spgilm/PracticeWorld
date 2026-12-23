@@ -23,7 +23,6 @@ const syncKit = (() => {
     dayMoon: "practiceworld.myday.v2.Moon",
     dayStar: "practiceworld.myday.v2.Star"
   });
-  const SETS = new Set(["stickers", "academy"]);
   /** Small stable string hash (FNV-1a), enough to notice a change. */
   const hash = s => {
     let h = 0x811c9dc5;
@@ -33,6 +32,7 @@ const syncKit = (() => {
     }
     return (h >>> 0).toString(36);
   };
+  /** Reads saved text as an object. Anything else counts as nothing saved. */
   const parse = raw => {
     try {
       const v = JSON.parse(raw);
@@ -110,7 +110,7 @@ const syncKit = (() => {
     for (const v of Object.values(values)) n += bytes(JSON.stringify(v));
     return n;
   }
-  return { LIMIT, KEYS, SETS, hash, merge, plan, size, bytes };
+  return { LIMIT, KEYS, hash, merge, plan, size, bytes };
 })();
 if (typeof module === "object" && module.exports) module.exports = syncKit;
 else globalThis.syncKit = syncKit;
@@ -128,6 +128,7 @@ const practiceSync =
           timer = null,
           running = null;
         const listeners = new Set();
+        /** Says where the sync is now, to everything that shows it. */
         const set = (s, n = "") => {
           state = s;
           note = n;
@@ -137,6 +138,7 @@ const practiceSync =
             } catch {}
           badge();
         };
+        /** Did this person turn sync on, on this device? */
         const enabled = () => {
           try {
             return localStorage.getItem(ON) === "true";
@@ -144,6 +146,7 @@ const practiceSync =
             return false;
           }
         };
+        /** The player in use. Each player's things are kept apart. */
         const player = () => {
           try {
             return playerProfiles.list(localStorage).active;
@@ -151,6 +154,7 @@ const practiceSync =
             return "p1";
           }
         };
+        /** What was the same on both sides after the last sync. */
         const readMeta = () => {
           try {
             return JSON.parse(localStorage.getItem(META) || "{}") || {};
@@ -158,6 +162,7 @@ const practiceSync =
             return {};
           }
         };
+        /** Demo data must never reach a real account. When unsure, it counts as demo. */
         const inDemo = () => {
           try {
             return !!localStorage.getItem("practiceworld.demo.v1");
@@ -166,6 +171,7 @@ const practiceSync =
           }
         };
 
+        /** One round of syncing: compares this device with the account and saves each change to the side that doesn't have it yet. */
         async function run() {
           const client = globalThis.practiceAccount?.client();
           if (!enabled() || !client) return set("off");
@@ -231,12 +237,14 @@ const practiceSync =
           })();
           return running;
         }
+        /** Syncs now and every 30 seconds after that. */
         function start() {
           if (!enabled()) return;
           clearInterval(timer);
           timer = setInterval(run, 30000);
           run();
         }
+        /** The small "saved" or "waiting" line, only while sync is on. */
         function badge() {
           let b = document.getElementById("sync-status");
           if (!enabled() || state === "off") {
@@ -265,6 +273,7 @@ const practiceSync =
           localStorage.removeItem(KEPT);
           return true;
         }
+        /** Is there an older copy this player could go back to? */
         const hasKept = () => {
           try {
             return JSON.parse(localStorage.getItem(KEPT) || "null")?.player === player();
@@ -306,6 +315,7 @@ const practiceSync =
             listeners.add(f);
             return () => listeners.delete(f);
           },
+          /** Turns sync on or off for this device. */
           setEnabled(on) {
             try {
               localStorage.setItem(ON, on ? "true" : "false");
@@ -332,6 +342,7 @@ function syncPanel(acct) {
   const status = el("p", undefined, "sync-note");
   status.setAttribute("role", "status");
   let attached = false;
+  /** Writes the state in the settings panel, for as long as the panel is on the page. */
   const show = (s, n) => {
     if (attached && !box.isConnected) {
       off();

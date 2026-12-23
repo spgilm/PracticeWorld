@@ -60,6 +60,7 @@ const calmPlan = (() => {
       ["📞", "Call the person I trust"]
     )
   ]);
+  /** One line of the person's own words, without code and not too long. */
   const text = value =>
     typeof value === "string"
       ? value
@@ -68,6 +69,7 @@ const calmPlan = (() => {
           .trim()
           .slice(0, TEXT)
       : "";
+  /** A saved plan with only the parts this version knows. */
   const clean = raw =>
     Object.fromEntries(
       parts.map(p => [
@@ -93,6 +95,7 @@ const calmPlan = (() => {
       "If you are in danger, call 911."
     ]
   });
+  /** The plan kept on this device, or an empty one. */
   const load = storage => {
     try {
       return clean(JSON.parse(storage.getItem(KEY) || "null"));
@@ -100,6 +103,7 @@ const calmPlan = (() => {
       return clean(null);
     }
   };
+  /** Keeps the plan on this device. Returns false when the browser won't. */
   const save = (storage, plan) => {
     try {
       storage.setItem(KEY, JSON.stringify(clean(plan)));

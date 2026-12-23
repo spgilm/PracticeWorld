@@ -122,7 +122,7 @@ test("made-up messages use numbers and addresses that can’t belong to anyone, 
   const all=JSON.stringify([kits,stories.filter(s=>/^skill-(hl|out|tg|hv|wk|dg)-/.test(s.id))]);
   for(const m of all.matchAll(/\b(?:1-)?(?:\d{3}-)?\d{3}-\d{4}\b/g)) assert.ok(/^555-01\d\d$/.test(m[0])||m[0]==="1-800-799-7233",m[0]);
   for(const m of all.replace(/https:\/\/[^"]+/g,"").matchAll(/\b[a-z0-9-]+\.(com|net|org|info|co|io|biz|example)\b/gi)) assert.equal(m[1],"example",m[0]);
-  const fs=require("node:fs"), ui=fs.readFileSync(require("node:path").join(__dirname,"../src/ui-kits.js"),"utf8"); assert.doesNotMatch(ui,/fetch\(|XMLHttpRequest|sendBeacon|WebSocket|el\("(input|textarea)"/,"no typing and no network, so no real password or number can get in");
+  const fs=require("node:fs"), ui=["ui-kits.js","ui-kit-kinds.js"].map(f=>fs.readFileSync(require("node:path").join(__dirname,"../src/"+f),"utf8")).join("\n"); assert.doesNotMatch(ui,/fetch\(|XMLHttpRequest|sendBeacon|WebSocket|el\("(input|textarea)"/,"no typing and no network, so no real password or number can get in");
   const S=require("../src/sync.js"); assert.ok(!JSON.stringify(S.KEYS||{}).includes("kits.v1"),"cards stay on this device");
 });
 test("the phone activities teach another way to check, and say so when nobody can be sure",()=>{

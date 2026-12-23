@@ -84,6 +84,7 @@ function gentleTimer() {
     tick = null;
   const show = el("p", "Timer: off", "timer-readout");
   show.setAttribute("role", "status");
+  /** Counts down from `min` minutes in whole minutes. At the end it says "Done", with a soft chime if sounds are on. */
   const run = min => {
     clearInterval(tick);
     left = min * 60;
@@ -109,12 +110,14 @@ function gentleTimer() {
   return box;
 }
 
+/** A week of chores to fill in, print or add to My day. */
 function openChores() {
   const dialog = dayWorkspace.open("Chore chart");
   dialog.classList.add("lessons", "chores");
   const body = el("div");
   dialog.append(body);
   let shown = choreChart.days.findIndex(([d]) => d === ["sun", "mon", "tue", "wed", "thu", "fri", "sat"][new Date().getDay()]);
+  /** The whole chart again, from what is saved. On a phone it shows one day at a time. */
   function draw() {
     const chart = choreChart.load();
     const table = el("table", undefined, "chore-table");
@@ -177,6 +180,7 @@ function openChores() {
   draw();
 }
 
+/** A trip in four parts: make a list, check the budget, shop and pay, then put things away. */
 function openGroceryTrip() {
   const G = groceryTrip;
   const dialog = dayWorkspace.open("Grocery trip");
@@ -192,6 +196,7 @@ function openGroceryTrip() {
     h.tabIndex = -1;
     return h;
   };
+  /** Pick what to buy. */
   function makeList() {
     const grid = el("div", undefined, "goal-grid");
     for (const it of G.items) {
@@ -214,6 +219,7 @@ function openGroceryTrip() {
     next.disabled = !list.length;
     body.replaceChildren(stepHead(1, "Make a list"), el("p", "Pick what you need.", "vs-note"), grid, next);
   }
+  /** Compares the list with the budget and says in words what is left or over. */
   function checkBudget() {
     const b = G.budget(list, budget);
     const msg = b.over
@@ -229,6 +235,7 @@ function openGroceryTrip() {
     );
     body.querySelector("h3").focus();
   }
+  /** Find the things on the shelf. The order changes with the length of the list. */
   function shop() {
     const shelf = el("div", undefined, "find-scene");
     for (const it of memoryGame.shuffle(G.items, memoryGame.rng(list.length + 7))) {
@@ -259,6 +266,7 @@ function openGroceryTrip() {
       pay
     );
   }
+  /** Pay with pretend bills until there is enough. */
   function checkout() {
     const total = G.total(cart);
     let given = 0;
@@ -303,12 +311,14 @@ function openGroceryTrip() {
       })
     );
   }
+  /** Each thing goes to the fridge, the freezer or the cupboard. `held` is the one picked up. */
   function putAway() {
     let held = null;
     const status = el("p", "Put each thing where it goes.", "vs-note");
     status.setAttribute("role", "status");
     const items = el("div", undefined, "sort-items"),
       places = el("div", undefined, "sort-bins");
+    /** What is left to put away, and what each place holds. */
     const draw = () => {
       items.replaceChildren(
         ...cart
@@ -363,6 +373,7 @@ function openGroceryTrip() {
   makeList();
 }
 
+/** Filling a pretend pill organizer from a card. It is practice, not medical advice, and names no real medicine. */
 function openMedRoutine() {
   const M = medRoutine;
   const dialog = dayWorkspace.open("Pill organizer practice");
@@ -372,6 +383,7 @@ function openMedRoutine() {
   let org = M.empty(),
     day = M.days[0],
     held = null;
+  /** The card, the pills and the week of boxes. */
   function draw() {
     const cardBox = el("div", undefined, "med-card");
     cardBox.append(el("h3", "Pretend medicine card"));
@@ -472,6 +484,7 @@ function openMedRoutine() {
   draw();
 }
 
+/** Reading a clock, working out when to leave, and setting an alarm. */
 function openTimeSkills() {
   const T = timeSkills;
   const dialog = dayWorkspace.open("Time skills");
@@ -489,6 +502,7 @@ function openTimeSkills() {
     k => ({ clock, leave, alarm })[k]()
   );
   dialog.insertBefore(tabs, body);
+  /** Draws a clock that shows `h`:`m`. The time is also written beside it, so the drawing is hidden from screen readers. */
   function clockFace(h, m) {
     const a = T.clockAngles(h, m);
     const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
@@ -518,6 +532,7 @@ function openTimeSkills() {
       ' 100 100)"/><circle cx="100" cy="100" r="6" fill="#142b50"/>';
     return svg;
   }
+  /** Set the hands to a time. `goals` are [hour, minute]. */
   function clock() {
     const goals = [
       [3, 45],
@@ -529,6 +544,7 @@ function openTimeSkills() {
     let g = 0,
       h = 12,
       m = 0;
+    /** The face with the hands where they are now. */
     const draw = () => {
       const [gh, gm] = goals[g % goals.length];
       const face = clockFace(h, m);
@@ -595,6 +611,7 @@ function openTimeSkills() {
     };
     draw();
   }
+  /** "When do I leave?": the start time minus the trip and ten extra minutes. */
   function leave() {
     const form = el("div");
     const start = el("input");
@@ -621,6 +638,7 @@ function openTimeSkills() {
     form.append(sl, tl, button("When do I leave?", calc, "vs-primary"), out);
     body.replaceChildren(el("h3", "When do I leave?"), form);
   }
+  /** A pretend phone clock to set an alarm on. */
   function alarm() {
     const { frame, screen } = phoneFrame("Clock");
     const t = el("input");
@@ -647,6 +665,7 @@ function openTimeSkills() {
   }
 }
 
+/** Pretend money practice: a cash machine, a bill and a savings jar. */
 function openMoney2() {
   const M = money2;
   const dialog = dayWorkspace.open("Everyday money");
@@ -666,6 +685,7 @@ function openMoney2() {
     ),
     body
   );
+  /** The cash machine. `money2.atm()` holds the rules and `s` is where the visit is now. */
   function atm() {
     let s = M.atm({}, { type: "noop" });
     const screen = el("div", undefined, "atm-screen");
@@ -675,6 +695,7 @@ function openMoney2() {
       s = M.atm(s, a);
       draw();
     };
+    /** The screen's message and the keys that fit it. */
     const draw = () => {
       screen.textContent = s.screen === "insert" ? "Welcome. Insert your card." : s.message;
       keys.replaceChildren();
@@ -712,6 +733,7 @@ function openMoney2() {
     body.replaceChildren(el("h3", "ATM"), screen, keys);
     draw();
   }
+  /** Read a bill, then type the right amount to pay. */
   function bill() {
     const amount = el("input");
     amount.type = "number";
@@ -736,6 +758,7 @@ function openMoney2() {
       out
     );
   }
+  /** Saving toward something. The amounts stay on this device. */
   function jar() {
     let j = (() => {
       try {
@@ -749,6 +772,7 @@ function openMoney2() {
         localStorage.setItem(M.KEY, JSON.stringify(j));
       } catch {}
     };
+    /** The jar, filled to the share of the goal that is saved. */
     const draw = () => {
       const pct = Math.min(100, Math.round((j.saved / j.target) * 100));
       const bar = el("div", undefined, "jar");

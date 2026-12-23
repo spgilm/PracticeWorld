@@ -66,7 +66,7 @@ test("after a load that stopped halfway, trying again runs only what is missing"
     await assert.rejects(loader.loadGroup("together"));
     down=/$^/;
     await loader.loadGroup("together");
-    assert.deepEqual(ran.filter(s=>/together/.test(s)),["src/together.js","src/ui-together.js"],"the first file isn't run twice, and the joined file isn't run over it");
+    assert.deepEqual(ran.filter(s=>/together/.test(s)),["src/together.js","src/ui-together-games.js","src/ui-together.js"],"the first file isn't run twice, and the joined file isn't run over it");
   }finally{
     delete globalThis.practiceBuild;
     if(real) globalThis.document=real; else delete globalThis.document;

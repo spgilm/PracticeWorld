@@ -251,7 +251,7 @@ body.no-play-motion .scene-person .avatar-mouth-open{animation:none}
 .message-card.kind-mail{border-style:dashed}
 .clue-list{padding-left:1.2rem;display:grid;gap:4px}
 .made-password{padding:14px;border:2px solid #214f84;border-radius:12px;background:#fff;font-size:1.15rem;font-weight:800;text-align:center;overflow-wrap:anywhere}
-.picture-pad{display:grid;grid-template-columns:repeat(auto-fill,minmax(5.6rem,1fr));gap:8px;margin:10px 0}
+.picture-pad{display:grid;grid-template-columns:repeat(auto-fill,minmax(6.4rem,1fr));gap:8px;margin:10px 0}
 .pw-workspace .picture-key{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;margin:0;padding:8px 4px;text-align:center}
 .picture-key span:first-child{font-size:1.8rem;line-height:1.2}
 .code-keys{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}

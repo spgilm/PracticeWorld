@@ -42,6 +42,7 @@ const accountKit = (() => {
       status = "signed-out",
       message = "";
     const listeners = new Set();
+    /** A new state, told to everything that shows it. */
     const set = (next, msg = "") => {
       status = next;
       message = msg;
@@ -50,12 +51,14 @@ const accountKit = (() => {
           f(snapshot());
         } catch {}
     };
+    /** What the screens may know: the state, the message and who is signed in. */
     const snapshot = () => ({
       status,
       message,
       user: user ? { id: user.id, guest: !!user.is_anonymous, email: user.email || "" } : null,
       loaded: !!client
     });
+    /** Was someone signed in on this device before? */
     const hasSaved = () => {
       try {
         return !!deps.storage.getItem(CONFIG.storageKey);
@@ -157,6 +160,7 @@ const accountKit = (() => {
           }
           return { error };
         }),
+      /** Sends a sign-in link, after checking that the address looks right. */
       email: address => {
         const value = String(address || "").trim();
         if (!EMAIL.test(value)) {
@@ -183,6 +187,7 @@ const accountKit = (() => {
           return { error };
         });
       },
+      /** Signs out on this device. What is saved here stays. */
       signOut: () =>
         guard(async c => {
           const { error } = await c.auth.signOut();
@@ -246,6 +251,7 @@ const practiceAccount =
         loadLibrary: () => accountKit.loadLibrary(),
         redirect: () => location.origin + location.pathname,
         hasAuthReturn: () => accountKit.authReturn(),
+        /** Is demo mode on? Then no account is used. */
         demo: () => {
           try {
             return !!localStorage.getItem("practiceworld.demo.v1");

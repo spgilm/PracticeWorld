@@ -15,7 +15,7 @@ test("hours and pay add up in every week, and the talk always ends with next Mon
 });
 test("a sick day never ends the job, and calling in means the day is paid",()=>{
   const at=W.all.findIndex(s=>s.day===3);
-  for(let a=0;a<3;a++){ let s=W.start("food"); for(let i=0;i<10;i++) s=W.choose(s,i===at?a:0); assert.equal(W.dayDone(s,4),true); assert.ok(W.pay(s).net>0); if(a<2) assert.equal(W.minutes(s,3).worked+W.minutes(s,3).sick,W.SHIFT); }
+  for(let a=0;a<3;a++){ let s=W.start("food"); for(let i=0;i<10;i++) s=W.choose(s,i===at?a:0); assert.equal(W.now(s),null,"the week is finished"); assert.ok(W.pay(s).net>0); if(a<2) assert.equal(W.minutes(s,3).worked+W.minutes(s,3).sick,W.SHIFT); }
   for(const s of W.all) for(const c of s.choices) assert.doesNotMatch(c.happens+c.note,/fired|lose your job|let go/i);
 });
 test("a week can stop on any day and start again there; broken saves are dropped",()=>{

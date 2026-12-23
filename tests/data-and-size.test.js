@@ -82,6 +82,12 @@ test("every group names real files and real groups, and the map lists them all",
   }
   for (const g of M.sizes().groups) assert.ok(page.includes("**" + g.id + "**"), "Run node scripts/module-map.js: " + g.id);
 });
+test("every file says at its top what it is for, and the reference page says the same", () => {
+  const R = require("../scripts/module-reference.js"),
+    files = [...fs.readdirSync(path.join(root, "src")).filter(f => f.endsWith(".js")).map(f => "src/" + f), ...fs.readdirSync(path.join(root, "scripts")).filter(f => /\.(js|py|sh)$/.test(f)).map(f => "scripts/" + f)];
+  assert.deepEqual(files.filter(f => R.about(f).length < 25), [], "Start the file with a comment that says what it is for");
+  assert.equal(read("docs/MODULE_REFERENCE.md"), R.text(), "Run node scripts/module-reference.js");
+});
 test("ids are unique, and links between stories, activities, steps and chapters lead somewhere", () => {
   const once = (list, what) => assert.equal(new Set(list).size, list.length, what);
   once(stories.map(s => s.id), "stories");

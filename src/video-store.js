@@ -17,6 +17,7 @@ const videoStore = (() => {
     return { ok: true };
   }
   let dbPromise = null;
+  /** Opens the browser's own database, once. */
   const db = (factory = globalThis.indexedDB) => {
     if (!factory) return Promise.reject(new Error("Videos can't be saved in this browser."));
     return (dbPromise ||= new Promise((res, rej) => {
@@ -26,6 +27,7 @@ const videoStore = (() => {
       r.onerror = () => rej(r.error);
     }));
   };
+  /** Runs `fn` on the videos and waits until it is saved. */
   const tx = (mode, fn) =>
     db().then(
       d =>
@@ -37,6 +39,7 @@ const videoStore = (() => {
           t.onerror = () => rej(t.error);
         })
     );
+  /** Which video belongs to which step, without anything broken. */
   const cleanMap = raw =>
     Object.fromEntries(
       Object.entries(raw && typeof raw === "object" ? raw : {})
@@ -46,6 +49,7 @@ const videoStore = (() => {
           { id: v.id, size: v.size, caption: typeof v.caption === "string" ? v.caption.replace(/[<>]/g, "").slice(0, 300) : "" }
         ])
     );
+  /** The list as it is kept on this device. */
   const loadMap = () => {
     try {
       return cleanMap(JSON.parse(localStorage.getItem(MAP) || "null"));
@@ -78,6 +82,7 @@ const videoStore = (() => {
     saveMap(m);
     if (v) await tx("readwrite", s => s.delete(v.id)).catch(() => {});
   }
+  /** Changes the words under a video. */
   const setCaption = (slot, caption) => {
     const m = loadMap();
     if (m[slot]) {

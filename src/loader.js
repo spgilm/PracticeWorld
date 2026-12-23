@@ -60,7 +60,7 @@ const practiceLoader = (() => {
     paintStudio: ["src/ui-paint.js"],
     jigsaw: ["src/jigsaw.js", "src/ui-jigsaw.js"],
     words: ["src/word-games.js", "src/ui-word-games.js"],
-    together: ["src/together.js", "src/ui-together.js"],
+    together: ["src/together.js", "src/ui-together-games.js", "src/ui-together.js"],
     cookAlong: ["src/cook-along.js", "src/ui-cook-along.js"],
     garden: ["src/garden.js", "src/ui-garden.js"],
     comic: ["src/comic.js", "src/ui-comic.js"],
@@ -91,6 +91,7 @@ const practiceLoader = (() => {
       "src/kits-support.js",
       "src/kits-choice.js",
       "src/kit-areas.js",
+      "src/ui-kit-kinds.js",
       "src/ui-kits.js"
     ],
     skillsTried: ["src/skills-tried.js", "src/ui-skills-tried.js"],

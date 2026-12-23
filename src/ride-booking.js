@@ -2,8 +2,7 @@
 const rideBooking = (() => {
   "use strict";
   const WINDOW = 30,
-    WAIT = 5,
-    CANCEL = 120;
+    WAIT = 5;
   const places = Object.freeze([
     ["clinic", "Doctor", 20],
     ["work", "Work", 15],
@@ -29,9 +28,8 @@ const rideBooking = (() => {
       last = Math.floor((arrive - minutes - 15) / 5) * 5;
     return { from: last - WINDOW, to: last };
   }
-  const canCancel = (now, from) => from - now >= CANCEL;
   /** Is the van late, on time or not due yet? */
   const status = (now, win) => (now < win.from ? "early" : now <= win.to ? "window" : "late");
-  return { WINDOW, WAIT, CANCEL, places, needs, clock, pickup, canCancel, status };
+  return { WINDOW, WAIT, places, needs, clock, pickup, status };
 })();
 if (typeof module === "object" && module.exports) module.exports = rideBooking;

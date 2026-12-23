@@ -26,6 +26,7 @@ function showCardBig(title, lines, back) {
   );
   dialog.append(box, tools);
 }
+/** The outline of a person, front or back. The dots over it are the buttons. */
 function bodyPicture(side) {
   const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
   svg.setAttribute("viewBox", "0 0 200 440");
@@ -48,6 +49,7 @@ function bodyPicture(side) {
       : `<path d="M68 52Q66 8 100 8T132 52Q128 74 100 76T68 52Z" fill="${hair}"/><path d="M100 104V206" stroke="#5f88ad" stroke-width="2.5" opacity=".6"/><path d="M100 226V244" stroke="#3c4d62" stroke-width="2.5"/>`);
   return svg;
 }
+/** Point to where it hurts and make a card to show someone. It never says what may be wrong. */
 function openBodyMap() {
   const B = bodyMap,
     dialog = dayWorkspace.open("Show where it hurts"),
@@ -65,6 +67,7 @@ function openBodyMap() {
       return null;
     }
   })();
+  /** The signs that mean "Get help now", always at the top. */
   function urgent() {
     const box = el("details", undefined, "urgent-box"),
       out = el("p", undefined, "urgent-now");
@@ -85,6 +88,7 @@ function openBodyMap() {
     box.append(list, out);
     return box;
   }
+  /** Pick a place, on the picture or from the list beside it. */
   function where() {
     const h = el("h3", "Where does it hurt?"),
       picture = el("div", undefined, "body-frame"),
@@ -94,6 +98,7 @@ function openBodyMap() {
       card.area = id;
       more();
     };
+    /** The front or the back, with a dot for each place on that side. */
     const draw = key => {
       side = key;
       const here = B.areas.filter(a => a.side === side);
@@ -143,10 +148,12 @@ function openBodyMap() {
         : [])
     );
   }
+  /** How it feels, how much and since when. */
   function more() {
     const a = B.find(card.area),
       h = el("h3", a.name);
     h.tabIndex = -1;
+    /** What pickRow() needs for a question with one answer: a second tap takes it off. */
     const one = key => [
       () => [card[key]],
       v => {
@@ -182,6 +189,7 @@ function openBodyMap() {
     warn();
     h.focus();
   }
+  /** The finished card, in the person's own words. */
   function show() {
     const lines = B.sentences(card),
       h = el("h3", "My card"),
@@ -225,6 +233,7 @@ function openBodyMap() {
   }
   where();
 }
+/** Cards for a visit and for the hospital. They stay on this device. */
 function openHealthCards(which = "visit") {
   const H = healthCards,
     dialog = dayWorkspace.open("My health cards"),
@@ -237,6 +246,7 @@ function openHealthCards(which = "visit") {
       return H.clean(null);
     }
   })();
+  /** Keeps the cards on this device, and says so when it can't. */
   const save = () => {
     try {
       localStorage.setItem(H.KEY, JSON.stringify(H.clean(data)));
@@ -256,6 +266,7 @@ function openHealthCards(which = "visit") {
     ),
     page
   );
+  /** One card as questions to answer. Every one can be skipped. */
   function draw(id) {
     const c = H.cards[id],
       fields = c.fields.map(f => {
@@ -302,6 +313,7 @@ function openHealthCards(which = "visit") {
         );
         return box;
       });
+    /** Runs `fn` with the card's lines, unless the card is still empty. */
     const ready = fn => () => {
       const lines = H.lines(id, data);
       if (!lines.length) {
@@ -349,6 +361,7 @@ function openHealthCards(which = "visit") {
     page.replaceChildren(el("h3", c.title), el("p", c.about), ...fields, tools);
   }
 }
+/** Read a pretend food label: what is in it, how much, and is it safe for me? */
 function openFoodLabels() {
   const F = foodLabels,
     dialog = dayWorkspace.open("Read a food label"),
@@ -366,6 +379,7 @@ function openFoodLabels() {
     }
   })();
   let mine = F.allergies.find(([, name]) => about.includes(name.toLowerCase().replace(/s$/, "")))?.[0] || "peanuts";
+  /** Pick a food to read about. */
   function shelf(from) {
     const grid = el("div", undefined, "label-shelf"),
       pick = el("select"),
@@ -389,6 +403,7 @@ function openFoodLabels() {
     );
     if (from) grid.querySelector('[data-food="' + from + '"]')?.focus();
   }
+  /** One label with questions about it. */
   function read(f) {
     const h = el("h3", f.name),
       box = el("div", undefined, "food-label"),
@@ -410,6 +425,7 @@ function openFoodLabels() {
     box.append(el("p", f.pic, "fix-pic"), dl);
     const list = F.questions(f, mine);
     let at = 0;
+    /** The next question. */
     const ask = () => {
       const q = list[at],
         picks = el("div", undefined, "lesson-choices"),
@@ -456,6 +472,7 @@ function openFoodLabels() {
   }
   shelf();
 }
+/** A plan for a hard day, made of the person's own signs, helpers and people. */
 function openCalmPlan() {
   const C = calmPlan,
     dialog = dayWorkspace.open("My calm plan"),
@@ -467,6 +484,7 @@ function openCalmPlan() {
   const save = () => {
     if (!C.save(localStorage, plan)) announce("This browser is not saving right now.");
   };
+  /** What to do when it can't wait. Always at the top. */
   const needNow = () => {
     const box = el("details", undefined, "urgent-box"),
       ol = el("ol");
@@ -478,6 +496,7 @@ function openCalmPlan() {
     );
     return box;
   };
+  /** One of the four parts: pick, or write your own. */
   function draw() {
     const p = C.parts[at],
       v = plan[p.id],
@@ -541,6 +560,7 @@ function openCalmPlan() {
       h = el("h3", "Right now"),
       tools = el("div", undefined, "day-actions");
     h.tabIndex = -1;
+    /** A calm screen after trying something, with a way back to the plan. */
     const rest = text => {
       const top = el("h3", "Okay"),
         more = el("div", undefined, "day-actions");
@@ -562,6 +582,7 @@ function openCalmPlan() {
     page.replaceChildren(h, el("p", "You could try this:"), el("p", idea, "calm-idea"), tools, needNow());
     h.focus();
   }
+  /** The whole plan on one page. */
   function show() {
     const lines = C.lines(plan),
       h = el("h3", "My calm plan"),

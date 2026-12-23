@@ -33,6 +33,7 @@ function openJobTasks(taskId) {
       tell = text => {
         say.textContent = text;
       };
+    /** The task is finished: keep it in the log and say what went well. */
     const done = text => {
       const log = T.load(localStorage);
       T.save(localStorage, [{ id: t.id, date: today(), helped: [...helped] }, ...log]);
@@ -97,6 +98,7 @@ function openJobTasks(taskId) {
     for (const [id, name, pic] of t.shelf) {
       const li = el("li"),
         count = el("strong", "0", "pack-count"),
+        /** Sets how many of a thing are in the box, from 0 to 9. */
         set = n => {
           have[id] = Math.max(0, Math.min(9, n));
           count.textContent = String(have[id]);
@@ -139,6 +141,7 @@ function openJobTasks(taskId) {
     two.setAttribute("aria-label", "Bags");
     box.append(items, two);
     draw();
+    /** What is still on the counter, and what each bag holds. */
     function draw() {
       items.replaceChildren(
         ...t.items
@@ -181,6 +184,7 @@ function openJobTasks(taskId) {
         })
       );
     }
+    /** Puts the held thing in bag `i`, or says why not. */
     function put(i) {
       if (!held) {
         tell("Pick something from the counter first.");
@@ -237,6 +241,7 @@ function openJobTasks(taskId) {
       b.append(el("span", pic, "sort-pic"), el("span", "Scan the " + name.toLowerCase()));
       items.append(b);
     });
+    /** The customer pays, and the person gives change. */
     function pay() {
       let given = [];
       const line = el("li", undefined, "is-total");

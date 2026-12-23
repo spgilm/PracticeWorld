@@ -6,6 +6,7 @@ const academyStore = "practiceworld.academy.v1";
 function academyExplanation(ok, answer, why) {
   return (ok ? staffT("Correct.") : staffT("Not quite. The answer is “{answer}”.", { answer: staffT(answer) })) + " " + staffT(why);
 }
+/** The courses finished on this device. */
 function academyCompleted() {
   try {
     const ids = JSON.parse(localStorage.getItem(academyStore) || "[]");
@@ -14,6 +15,7 @@ function academyCompleted() {
     return new Set();
   }
 }
+/** Marks a course as done, with today's date. */
 function academyMarkComplete(id) {
   const done = academyCompleted();
   done.add(id);
@@ -68,6 +70,7 @@ function showStaffAcademy(courseId, assignment, part) {
   // The chosen state's rules load on demand (src/states/). Start loading now; course pages wait for it.
   const stateReady = () => stateRules.load(stateKey);
   stateReady().catch(() => {});
+  /** Links to the official pages a course is based on. */
   const sourceLinks = keys => {
     const list = el("ul", undefined, "academy-sources");
     for (const key of keys) {
@@ -193,44 +196,41 @@ function showStaffAcademy(courseId, assignment, part) {
     shown = false,
     tab = "courses",
     toolCount = 0;
-  function list(previous) {
-    stopSpeech();
-    const done = academyCompleted();
-    const language = languageField(() => openStaffAcademy(undefined, assignment));
-    // A link never writes its state to this browser's personal preferences.
-    if (assignment) {
-      const path = assignment.path ? learningPaths.find(assignment.path) : null;
-      const heading = el("h3", path ? staffT(path.title) : staffT("Your assigned practice"));
-      heading.tabIndex = -1;
-      const region = stateRules.list.find(s => s.code === stateKey);
-      const assigned = el("section", undefined, "assigned-courses");
-      assigned.append(heading, el("p", staffT("State rules: {state}.", { state: staffT(region.name) })));
-      if (path)
-        assigned.append(
-          el("p", staffT(path.about)),
-          learningPathSteps(
-            path,
-            pathOpen(f => {
-              list();
-              page.querySelector(f)?.focus();
-            })
-          )
-        );
-      else
-        for (const id of assignment.courses) {
-          const course = data.courses.find(c => c.id === id);
-          assigned.append(courseButton(course, done));
-        }
-      const all = button(staffT("Show all courses"), () => {
-        assignment = null;
-        stateKey = preferredState;
-        stateReady().catch(() => {});
-        list();
-      });
-      page.replaceChildren(assigned, language, ...academyIntro(), all);
-      ((previous && assigned.querySelector('[data-course="' + previous.id + '"]')) || heading).focus();
-      return;
-    }
+  /** What someone sees who opened a link with courses to do. The link never changes this browser's own state. */
+  function assignedCourses(previous, done, language) {
+    const path = assignment.path ? learningPaths.find(assignment.path) : null;
+    const heading = el("h3", path ? staffT(path.title) : staffT("Your assigned practice"));
+    heading.tabIndex = -1;
+    const region = stateRules.list.find(s => s.code === stateKey);
+    const assigned = el("section", undefined, "assigned-courses");
+    assigned.append(heading, el("p", staffT("State rules: {state}.", { state: staffT(region.name) })));
+    if (path)
+      assigned.append(
+        el("p", staffT(path.about)),
+        learningPathSteps(
+          path,
+          pathOpen(f => {
+            list();
+            page.querySelector(f)?.focus();
+          })
+        )
+      );
+    else
+      for (const id of assignment.courses) {
+        const course = data.courses.find(c => c.id === id);
+        assigned.append(courseButton(course, done));
+      }
+    const all = button(staffT("Show all courses"), () => {
+      assignment = null;
+      stateKey = preferredState;
+      stateReady().catch(() => {});
+      list();
+    });
+    page.replaceChildren(assigned, language, ...academyIntro(), all);
+    ((previous && assigned.querySelector('[data-course="' + previous.id + '"]')) || heading).focus();
+  }
+  /** Which state's rules, and which language. Chosen once, then folded into one line. */
+  function statePicker(language) {
     const rules = el("label", staffT("Rules for"), "vs-field academy-state");
     const select = el("select");
     const find = el("input");
@@ -238,6 +238,7 @@ function showStaffAcademy(courseId, assignment, part) {
     find.id = "academy-state-find";
     find.placeholder = staffT("Find a state");
     find.setAttribute("aria-label", staffT("Find a state"));
+    /** The states that match what was typed, by region. */
     const fill = () => {
       select.replaceChildren();
       for (const [region, states] of stateRules.grouped(find.value)) {
@@ -276,10 +277,10 @@ function showStaffAcademy(courseId, assignment, part) {
     rules.append(select);
     const findBox = el("div", undefined, "academy-state-find");
     findBox.append(find);
-    // Language and state are chosen once, then fold into one line.
     const setup = el("details", undefined, "academy-setup"),
       chosen = el("summary"),
       now = el("strong");
+    /** The state and language in use, in one line. */
     const sayNow = () => {
       now.textContent =
         staffT(stateRules.list.find(s => s.code === stateKey)?.name || stateKey) +
@@ -308,6 +309,10 @@ function showStaffAcademy(courseId, assignment, part) {
         "vs-note academy-state-count"
       )
     );
+    return setup;
+  }
+  /** A button for each tool, the way to make a practice link, and the optional account. */
+  function toolList() {
     const tools = el("div", undefined, "academy-tools");
     const supervisor = toolButton(
       staffT("Create a practice link"),
@@ -319,6 +324,7 @@ function showStaffAcademy(courseId, assignment, part) {
         }),
       "assignment-launch"
     );
+    /** A button for one of the academy's tools. */
     const plain = (id, about) => {
       const b = toolButton(staffT(learningPaths.tools[id]), about, () =>
         useTool(id, () => {
@@ -357,29 +363,14 @@ function showStaffAcademy(courseId, assignment, part) {
       tools.append(
         toolButton(staffT("Account (optional)"), staffT("Save your place on more than one device"), () => openAccount(), "academy-account")
       );
+    return tools;
+  }
+  /** The learning paths, a search box and every course by subject. */
+  function courseList(done) {
     const heading = el("h3", staffT("Courses · {done} of {total} complete", { done: done.size, total: data.courses.length }));
     heading.tabIndex = -1;
-    const intro = academyIntro();
     const courses = el("section", undefined, "academy-courses");
     courses.append(heading);
-    const bar = pageChoices(
-      staffT("Courses and tools"),
-      [
-        ["courses", staffT("Courses")],
-        ["tools", staffT("Tools")]
-      ],
-      tab,
-      key => {
-        tab = key;
-        courses.hidden = key !== "courses";
-        tools.hidden = key !== "tools";
-      }
-    );
-    // On a laptop the language and state sit beside the courses, so the courses show right away.
-    const { scene, words } = storySpread(page);
-    scene.parentElement.classList.add("is-library");
-    scene.append(...intro, setup);
-    words.append(bar, courses, tools);
     const search = el("input");
     search.type = "search";
     search.value = courseQuery;
@@ -407,6 +398,7 @@ function showStaffAcademy(courseId, assignment, part) {
         })
       };
     });
+    /** Shows only the courses that match the search. */
     function filterCourses() {
       courseQuery = search.value;
       const query = normalize(courseQuery);
@@ -421,6 +413,35 @@ function showStaffAcademy(courseId, assignment, part) {
     }
     search.addEventListener("input", filterCourses);
     filterCourses();
+    return { courses, heading };
+  }
+  /** The front page of the academy. `previous` is the course just left, so the keyboard goes back to it. */
+  function list(previous) {
+    stopSpeech();
+    const done = academyCompleted(),
+      language = languageField(() => openStaffAcademy(undefined, assignment));
+    if (assignment) return assignedCourses(previous, done, language);
+    const setup = statePicker(language),
+      tools = toolList(),
+      { courses, heading } = courseList(done);
+    const bar = pageChoices(
+      staffT("Courses and tools"),
+      [
+        ["courses", staffT("Courses")],
+        ["tools", staffT("Tools")]
+      ],
+      tab,
+      key => {
+        tab = key;
+        courses.hidden = key !== "courses";
+        tools.hidden = key !== "tools";
+      }
+    );
+    // On a laptop the language and state sit beside the courses, so the courses show right away.
+    const { scene, words } = storySpread(page);
+    scene.parentElement.classList.add("is-library");
+    scene.append(...academyIntro(), setup);
+    words.append(bar, courses, tools);
     // The first time, stay on the dialog title at the top, so the state and language choices are in view.
     const top = !shown && dialog.querySelector("h2");
     shown = true;

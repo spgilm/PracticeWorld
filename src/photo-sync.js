@@ -68,6 +68,7 @@ const photoSync =
           running = null,
           last = "",
           lastAt = 0;
+        /** A line about the photos, for everything that shows it. */
         const say = text => {
           note = text;
           for (const f of listeners)
@@ -76,6 +77,7 @@ const photoSync =
             } catch {}
         };
         const user = () => practiceAccount.snapshot().user;
+        /** Did this person turn photo saving on, on this device? */
         const enabled = () => {
           try {
             return localStorage.getItem(ON) === "true";
@@ -83,6 +85,7 @@ const photoSync =
             return false;
           }
         };
+        /** What was the same on both sides after the last time. */
         const readMeta = () => {
           try {
             return JSON.parse(localStorage.getItem(META) || "{}") || {};
@@ -91,6 +94,7 @@ const photoSync =
           }
         };
         const bucket = () => practiceAccount.client()?.storage?.from(K.BUCKET);
+        /** Demo photos must never reach a real account. When unsure, it counts as demo. */
         const inDemo = () => {
           try {
             return !!localStorage.getItem("practiceworld.demo.v1");
@@ -108,6 +112,7 @@ const photoSync =
           room = Number(good(await practiceAccount.client().rpc("pw_photo_room")));
           return room;
         }
+        /** One round of copying photos, both ways. */
         async function run() {
           const who = user(),
             store = bucket();

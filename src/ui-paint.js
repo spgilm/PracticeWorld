@@ -11,6 +11,7 @@ function openPaint() {
     h.tabIndex = -1;
     return h;
   };
+  /** A painting as an svg element. */
   const picture = (doc, cls) => {
     const s = document.createElementNS(NS, "svg");
     s.setAttribute("viewBox", "0 0 " + P.W + " " + P.H);
@@ -25,6 +26,7 @@ function openPaint() {
       h = title("What will you make?"),
       start = el("div", undefined, "paint-starts"),
       mine = el("div", undefined, "paint-gallery");
+    /** A painting to start from. */
     const tile = (words, doc) => {
       const b = button("", () => paint(doc, null), "paint-start");
       const s = picture(doc, "paint-thumb");
@@ -82,6 +84,7 @@ function openPaint() {
       say = el("p", undefined, "vs-note");
     say.setAttribute("role", "status");
     mark.setAttribute("class", "paint-mark");
+    /** Where a finger or mouse is, in the painting's own units. */
     const point = e => {
       const r = art.getBoundingClientRect();
       return [
@@ -89,6 +92,7 @@ function openPaint() {
         Math.max(0, Math.min(P.H, ((e.clientY - r.top) * P.H) / r.height))
       ];
     };
+    /** Draws the painting again. `from` marks where a line with two ends begins. */
     function show() {
       art.innerHTML = P.draw(h.doc);
       art.setAttribute("aria-label", P.say(h.doc));
@@ -101,6 +105,7 @@ function openPaint() {
       back.disabled = !h.doc.items.length;
       again.disabled = !h.undone.length;
     }
+    /** Adds one thing to the painting, unless the page is full. */
     function put(item, words) {
       const next = P.add(h, item);
       if (next === h) {
@@ -146,6 +151,7 @@ function openPaint() {
         width +
         '" stroke-linecap="round" stroke-linejoin="round"/>';
     });
+    /** The finger came up: the line is done and joins the painting. */
     const lift = () => {
       if (!line) return;
       const p = line;
@@ -177,6 +183,7 @@ function openPaint() {
       show();
       say.textContent = "Across " + Math.round((spot.x / P.W) * 10) + " of 10, down " + Math.round((spot.y / P.H) * 10) + " of 10.";
     };
+    /** Does at the marked spot what a tap would do. For keyboards and switches. */
     const here = () => {
       if (tool !== "line") return place(spot.x, spot.y);
       if (!from) {
@@ -208,6 +215,7 @@ function openPaint() {
     };
     const tools = el("div", undefined, "paint-tools"),
       choice = el("div");
+    /** The colors, with names, so nobody has to tell them apart by eye. */
     const swatches = () => {
       const row = pickRow(
         "Color",
@@ -228,6 +236,7 @@ function openPaint() {
       }
       return row;
     };
+    /** One stamp as a small picture for its button. */
     const art2 = (kind, id) => {
       const s = document.createElementNS(NS, "svg");
       s.setAttribute("viewBox", "-50 -50 100 100");
@@ -236,6 +245,7 @@ function openPaint() {
       s.innerHTML = P[kind][id][1](color);
       return s;
     };
+    /** The choices that fit the tool: colors, thickness, stamps or sizes. */
     function options() {
       const list = [];
       pad.hidden = tool === "fill";

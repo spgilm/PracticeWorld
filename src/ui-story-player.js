@@ -19,6 +19,7 @@ const ownFollowups = new Set(
 /** Endings found on this device, by story. Kept small: the newest 200 stories. */
 const storyEndings = {
   KEY: "practiceworld.story-endings.v1",
+  /** Which endings were seen, by story. */
   load() {
     try {
       const v = JSON.parse(localStorage.getItem(this.KEY) || "{}");
@@ -31,6 +32,7 @@ const storyEndings = {
     const v = this.load()[id];
     return Array.isArray(v) ? v.filter(x => typeof x === "string") : [];
   },
+  /** Remembers an ending. The story played last goes to the end of the list. */
   add(id, end) {
     const all = this.load(),
       now = [...new Set([...this.of(id), end])];
@@ -57,6 +59,7 @@ const savedPlaces = {
       return {};
     }
   },
+  /** Keeps the places in unfinished stories. */
   keep(all) {
     try {
       localStorage.setItem(storyPlaces.KEY, JSON.stringify(all));
@@ -79,6 +82,7 @@ const storyShelf = {
       return myStories.clean({});
     }
   },
+  /** Keeps the person's own list of stories. */
   keep(data) {
     try {
       localStorage.setItem(myStories.KEY, JSON.stringify(data));
@@ -97,6 +101,7 @@ const storyJournal = {
       return storyExtras.clean({});
     }
   },
+  /** Keeps the journal on this device. */
   keep(data) {
     try {
       localStorage.setItem(storyExtras.KEY, JSON.stringify(data));
@@ -371,6 +376,7 @@ function storyPlayer(page, story, opts = {}) {
     const more = el("details", undefined, "story-steps"),
       steps = el("ol");
     more.append(el("summary", title), steps);
+    /** The choices so far, with what was said and what came of each. */
     const fill = () =>
       path.at(-1).history.forEach((item, i) => {
         const line = el("li");
@@ -393,6 +399,7 @@ function storyPlayer(page, story, opts = {}) {
       found = myStories.compare(first, second),
       heading = el("h3", story.title + " · Two ways"),
       both = el("div", undefined, "two-ways"),
+      /** One way through the story, as a list. */
       steps = list => {
         const ol = el("ol");
         for (const item of list) {
@@ -550,6 +557,7 @@ function storyPlayer(page, story, opts = {}) {
       across = 54,
       svg = document.createElementNS(NS, "svg"),
       at = Object.fromEntries(map.dots.map(d => [d.id, [d.x * across + across / 2, d.row * step + step / 2]]));
+    /** One shape or word on the map. */
     const add = (name, attrs, text) => {
       const node = document.createElementNS(NS, name);
       for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, value);
