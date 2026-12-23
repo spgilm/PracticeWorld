@@ -97,7 +97,7 @@ button.vs-support-button .vs-pic.has-symbol {width:2.4rem;height:2.4rem}
 .vs-library-item .vs-pic.has-symbol {width:2.6rem;height:2.6rem}
 @media (max-width:420px){ .vs-pic-lg.has-symbol {width:3.4rem;height:3.4rem} }
 /* Work and community practice: a second practice banner and scenario text. */
-.skills-practice .lesson-prompt {font-size:1.15rem;font-weight:700;line-height:1.4;overflow-wrap:anywhere}
+.skills-practice .lesson-prompt,.staff-academy .lesson-prompt {font-size:1.15rem;font-weight:700;line-height:1.4;overflow-wrap:anywhere}
 .skills-practice .lesson-outcome {font-size:1.15rem;font-weight:700;line-height:1.4;padding:.8rem;border-radius:12px;background:#e4f5ec;border:2px solid #86c4a1;overflow-wrap:anywhere}
 .skills-practice .lesson-choices {display:grid;gap:8px}
 .skills-practice .lesson-choices .lesson-answer {width:100%;margin:0;text-align:center}

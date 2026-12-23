@@ -1,6 +1,6 @@
 # PracticeWorld roadmap: items 101–200
 
-**Continuation:** [items 201–500 — 300 prioritized, acceptance-tested features and improvements](ROADMAP-201-500.md). The 100 items below retain their historical status; the new backlog tracks engineering work going forward.
+**Continuation:** [items 201–500 — 300 prioritized, acceptance-tested features and improvements](ROADMAP-201-500.md). They were built on December 22, 2026, except for six that need a person. The 100 items below keep their historical status.
 
 **Planned December 22, 2026, and mostly built the same day.** The list of what is done is under [Built so far](#built-so-far). Every item has a build-ready plan in [roadmap/](roadmap/), one file per phase. Items 1–100 are finished except photo sync, which is now item 198. They're in the [archived roadmap](archive/ROADMAP-100-steps-2026-12.md). For what exists today, read [the handoff](PHASE_8_HANDOFF.md). Confirm current main and live status before editing.
 

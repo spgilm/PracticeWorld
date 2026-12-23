@@ -2,7 +2,27 @@
 
 This checkpoint covers the transfer from Claude through the Phase 8 Codex passes. [Current main](https://github.com/spgilm/PracticeWorld/commits/main/) and [GitHub Actions](https://github.com/spgilm/PracticeWorld/actions/workflows/test.yml?query=branch%3Amain) take priority over this snapshot. Read [CLAUDE.md](../CLAUDE.md) for working preferences and [the full roadmap](ROADMAP.md) for decisions.
 
-## Start here · December 22, 2026, 5 pm (Claude)
+## Start here · December 22, 2026, night (Claude): items 201–500 are built
+
+Sean said to push through all 300, and they are done, except for six that need a person (264, 269, 276, 298, 299, 300). `3b1a81a` passed all nine jobs ([run 51230680543](https://github.com/spgilm/PracticeWorld/actions/runs/51230680543)) and is live. [The list](ROADMAP-201-500.md) links a page for each wave. Those pages say what is new, what was there before and where to look.
+
+**What to build next** is in [After item 500](roadmap/after-500.md), in order. What Sean finds on his phone comes first.
+
+**How things are made now**
+
+- **A story** needs its text, a line in `src/scenario-depth.js`, and a check against [the writing guide](AUTHORING.md). A hands-on activity is an entry in one of the `src/kits-*.js` files. `src/ui-kits.js` draws all seven kinds.
+- **A staff text** needs a row in one of the `src/staff-lang-*.js` files (English, Spanish, Portuguese, Haitian Creole), or a test fails.
+- **A new saved thing** goes in `src/saved-things.js` with a type. **A new screen** goes in `browser-tests/routes.js`. **A new big feature** gets a group in `src/loader.js` and a door in `src/doors.js`.
+- **Lists that scripts make:** run `node scripts/story-list.js`, `search-list.js`, `story-manifest.js`, `data-map.js` and `module-map.js` after a change. `node scripts/module-map.js --budgets` sets new size limits after a part grows on purpose.
+
+**Easy to get wrong (new)**
+
+- All scripts of a part are joined into one file. A line that throws while loading stops every `const` after it in that file. A top-level `const` isn't on `globalThis`, so write `typeof X === "undefined" ? require(…) : X`. A test looks for this.
+- Safari's engine counts width differently. Give a grid `minmax(0,1fr)`, and don't use a negative margin inside a scrolling window. `browser-tests/safari-width.spec.js` opens every screen there.
+- `sw.js` keeps the page and its first scripts as one set. Anything the page starts with has to be in `index.html`, or it won't be in the set.
+- A browser test must not wait for the real account server. `routes.js` answers for it.
+
+## Stories that branch · December 22, 2026, 5 pm (Claude)
 
 **What changed.** Sean asked for stories that can go several realistic ways. Wave 1 had added a follow-up window after each story. Now **the stories themselves branch**. Read [Wave 2](roadmap/wave-02-lived-consequences.md) first: how a branch is written, the rules for it, what is done and what is next.
 
@@ -18,8 +38,6 @@ This checkpoint covers the transfer from Claude through the Phase 8 Codex passes
 - A new `practiceworld.*` key has to be listed in `src/saved-things.js` ("What is saved here"), or a test fails.
 - [Wave 3](roadmap/wave-03-my-stories.md) has begun: "My stories" (saved places, a list, notes, endings), two ways side by side, and "My choices so far".
 - In the story player, "Explore what happens next" is only on the ten stories whose follow-up was written for them. The other follow-ups share their middle steps, and the story now goes on by itself.
-
-**What to build next.** Sean chose the order on December 22 and said to push through all 300: new real-life practice first (Waves 9–12: home, town, relationships, health), then work, phone safety and games (13–15), then staff training (16–17). Checks go along with the work they belong to. Phone layout, sound and looks (5, 6, 8) come last unless he reports a problem. See "The order from here" in [items 201–500](ROADMAP-201-500.md).
 
 **After story text changes:** run the Story voices workflow with "Save the recordings" (about 20 minutes). New lines use the device's voice until then, and `tests/story-voice.test.js` fails once more than a tenth are missing. It last ran on December 22 (`e111c81`), after all the branches were written.
 
