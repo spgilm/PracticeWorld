@@ -88,7 +88,7 @@ function searchEntries() {
     album: "pictures photos",
     "ai-partner": "computer chat"
   };
-  const skills = pageTopics.practice.flatMap(t => [...t.tiles, ...(t.more || [])].map(pageTopics.idOf));
+  const skills = pageTopics.practice.flatMap(t => t.tiles.map(pageTopics.idOf));
   for (const t of playCorner.tiles)
     rows.push({
       type: skills.includes(t.id) ? "skill" : "tile",

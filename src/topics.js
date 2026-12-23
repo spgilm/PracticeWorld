@@ -1,13 +1,14 @@
 /**
  * topics.js — What is on each page of the main menu. Pure data, so a test can check it.
  *
- * Practice is sorted by part of life and Play by kind of fun. Each one opens a page of its own. A page shows at most
- * `LIMIT` pictures, and anything beyond that waits under "More". An activity has one place, so it is always found in the same spot.
+ * Practice is sorted by part of life and Play by kind of fun. Each one opens a page of its own. A page shows `SHOWN` pictures: what
+ * someone uses most, or the first ones written here when nothing is a habit yet. The rest waits under "See more", in the order
+ * written here. An activity is on one page only.
  * An entry is the id of a tile (src/doors.js) or of a door in src/ui-pages.js. ["my-home", "Try it yourself"] shows its own words.
  */
 const pageTopics = (() => {
   "use strict";
-  const LIMIT = 8;
+  const SHOWN = 4;
   /** The first two pictures are the same in every part of life: read a story, or do it with your hands. */
   const STORIES = "Stories",
     TRY = "Try it yourself";
@@ -20,29 +21,22 @@ const pageTopics = (() => {
       tiles: [
         ["stories-home", STORIES],
         ["my-home", TRY],
-        "my-people",
         "cook-along",
-        "recipes",
         "daily-routine",
+        "my-people",
+        "recipes",
         "daily-laundry",
-        "chores"
-      ],
-      more: ["daily-tidy", "washer"]
-    },
-    {
-      id: "out",
-      title: "Out and about",
-      scene: "out-in-town",
-      icon: "bus",
-      tiles: [["stories-out", STORIES], ["out-in-town", TRY], "travel-training", "grocery-trip", "time", "place-sounds"]
+        "chores",
+        "daily-tidy",
+        "washer"
+      ]
     },
     {
       id: "people",
       title: "People",
       scene: "people-feelings",
       icon: "talk",
-      tiles: [["stories-people", STORIES], ["people-feelings", TRY], "situations", "conversations", "feelings", "tone"],
-      more: ["ai-partner"]
+      tiles: [["stories-people", STORIES], ["people-feelings", TRY], "situations", "conversations", "feelings", "tone", "ai-partner"]
     },
     {
       id: "health",
@@ -52,14 +46,29 @@ const pageTopics = (() => {
       tiles: [
         ["stories-health", STORIES],
         ["health-visits", TRY],
-        "stories-safe",
         "body-map",
-        "health-cards",
         "calm-plan",
+        "stories-safe",
+        "health-cards",
         "meds",
-        "movement"
-      ],
-      more: ["wind-down", "food-labels"]
+        "movement",
+        "wind-down",
+        "food-labels"
+      ]
+    },
+    {
+      id: "at-work",
+      title: "At work",
+      scene: "skills",
+      icon: "bag",
+      tiles: [["stories-work", STORIES], ["work-hands-on", TRY], "job-tasks", "workday", "work-week", "work-supports", "small-business"]
+    },
+    {
+      id: "out",
+      title: "Out and about",
+      scene: "out-in-town",
+      icon: "bus",
+      tiles: [["stories-out", STORIES], ["out-in-town", TRY], "travel-training", "grocery-trip", "time", "place-sounds"]
     },
     {
       id: "money",
@@ -73,21 +82,14 @@ const pageTopics = (() => {
       title: "Find a job",
       scene: "openInterviewStudio",
       icon: "note",
-      tiles: [["stories-job", STORIES], "careers", "job-shadow", "resume", "job-site", "application", "interview", "skills-tried"]
-    },
-    {
-      id: "at-work",
-      title: "At work",
-      scene: "skills",
-      icon: "bag",
-      tiles: [["stories-work", STORIES], ["work-hands-on", TRY], "job-tasks", "workday", "work-week", "work-supports", "small-business"]
+      tiles: [["stories-job", STORIES], "careers", "resume", "interview", "job-shadow", "job-site", "application", "skills-tried"]
     },
     {
       id: "phone",
       title: "Phone and online",
       scene: "phone-safety",
       icon: "phone",
-      tiles: [["stories-phone", STORIES], ["phone-safety", TRY], "practice-phone", "phone", "video", "texting", "social"]
+      tiles: [["stories-phone", STORIES], ["phone-safety", TRY], "practice-phone", "texting", "phone", "video", "social"]
     },
     {
       id: "rights",
@@ -103,31 +105,28 @@ const pageTopics = (() => {
       title: "Games",
       scene: "together",
       icon: "play",
-      tiles: ["memory", "find", "sort", "route", "jigsaw", "words", "together", "lemonade"],
-      more: ["cafe-snack", "grocery-game"]
+      tiles: ["memory", "find", "jigsaw", "together", "sort", "route", "words", "lemonade", "cafe-snack", "grocery-game"]
     },
     {
       id: "hobbies",
       title: "Hobbies",
       scene: "fishing",
       icon: "bowling",
-      tiles: ["fishing", "golf", "bowling", "music", "photo", "gallery"]
+      tiles: ["fishing", "bowling", "music", "golf", "photo", "gallery"]
     },
     {
       id: "make",
       title: "Make things",
       scene: "paint",
       icon: "pen",
-      tiles: ["paint", "comic", "scene-maker", "music-maker", "make-story", "album", "stickers"],
-      more: ["art-studio"]
+      tiles: ["paint", "comic", "music-maker", "make-story", "scene-maker", "album", "stickers", "art-studio"]
     },
     {
       id: "pets",
       title: "Pets and garden",
       scene: "pet-school",
       icon: "pet",
-      tiles: ["my-garden", "pet-school", "pet-play", "pet-room"],
-      more: ["garden-beds"]
+      tiles: ["my-garden", "pet-school", "pet-play", "pet-room", "garden-beds"]
     },
     {
       id: "tales",
@@ -141,10 +140,19 @@ const pageTopics = (() => {
   const town = {
     id: "town",
     title: "Town",
-    tiles: ["street-walk", ["main-street", "Places to visit"], "town-map", "my-apartment", "event"],
-    more: ["explore-town", "downtown", "recreation-center", "celebrate"]
+    tiles: [
+      "street-walk",
+      ["main-street", "Places to visit"],
+      "town-map",
+      "my-apartment",
+      "event",
+      "explore-town",
+      "downtown",
+      "recreation-center",
+      "celebrate"
+    ]
   };
-  /** Small buttons under the pictures. */
+  /** Small buttons at the end of See more. */
   const quick = { practice: ["lessons"], play: ["pick-for-me", "surprise"] };
   /** Tiles with their own place in the menu, so they are on no page. */
   const elsewhere = { "talk-board": "Talk, in the main menu" };
@@ -152,8 +160,8 @@ const pageTopics = (() => {
   const all = [...practice, ...play, town];
   const find = id => all.find(t => t.id === id) || null;
   /** Which page an activity is on. */
-  const pageOf = id => all.find(t => [...t.tiles, ...(t.more || [])].some(e => idOf(e) === id))?.id || null;
+  const pageOf = id => all.find(t => t.tiles.some(e => idOf(e) === id))?.id || null;
   const parentOf = id => (practice.some(t => t.id === id) ? "practice" : play.some(t => t.id === id) ? "play" : null);
-  return { LIMIT, STORIES, TRY, practice, play, town, quick, elsewhere, all, idOf, find, pageOf, parentOf };
+  return { SHOWN, STORIES, TRY, practice, play, town, quick, elsewhere, all, idOf, find, pageOf, parentOf };
 })();
 if (typeof module === "object" && module.exports) module.exports = pageTopics;

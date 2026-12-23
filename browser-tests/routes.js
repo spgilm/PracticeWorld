@@ -40,9 +40,9 @@ const DEEP={
 };
 /** The Account window asks which ways to sign in are on. Answering here keeps it the same every time, with no wait. */
 const sameAccount=page=>page.route("**/auth/v1/settings",r=>r.fulfill({json:{external:{anonymous_users:true,google:false,email:true}}}));
-/** Route names: "page:practice" (every page of the main menu), "more:home" (a page with its More box open), "tile:memory", "fn:openMyDay", "place:library", "talk", "talk:phrases", "prefs", "academy", "academy:talks" (a tool), "academy:path-lead", "deep:situation". */
+/** Route names: "page:practice" (every page of the main menu), "more:home" (a page with See more open), "tile:memory", "fn:openMyDay", "place:library", "talk", "talk:phrases", "prefs", "academy", "academy:talks" (a tool), "academy:path-lead", "deep:situation". */
 const list=async page=>{ await sameAccount(page); return page.evaluate(([extra,inside,deep])=>[
-  ...mainPages.keys().map(key=>"page:"+key), ...["home","staff","town","health"].map(key=>"more:"+key),
+  ...mainPages.keys().map(key=>"page:"+key), ...["home","practice","play","staff","town","health"].map(key=>"more:"+key),
   ...playCorner.tiles.map(t=>"tile:"+t.id),
   // These are classic scripts, so their functions are on window.
   ...extra.filter(name=>typeof window[name]==="function"||name==="openMyDay").map(name=>"fn:"+name),

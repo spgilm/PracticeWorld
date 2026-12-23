@@ -85,7 +85,15 @@ const mainPages = (() => {
     const id = T.idOf(item),
       tile = playCorner.tiles.find(t => t.id === id),
       door = tile ? { label: tile.label, scene: id, icon: tile.icon, open: tile.open } : doors[id];
-    return door && { id, ...door, ...(Array.isArray(item) ? { label: item[1] } : {}) };
+    if (!door) return door;
+    // A tile counts its own use. A door is counted here.
+    const open = tile
+      ? door.open
+      : () => {
+          myUse.note(id);
+          return door.open();
+        };
+    return { id, ...door, open, ...(Array.isArray(item) ? { label: item[1] } : {}) };
   }
 
   /* ---- Drawing ---- */
@@ -96,30 +104,52 @@ const mainPages = (() => {
     b.dataset.tile = id;
     return pictureTiles.dress(b, typeof scene === "string" && !pictureTiles.has(scene) ? ["street"] : scene, {
       icon: toolIcon(icon),
-      low: true
+      // Home has more on it than pictures, so its pictures are lower.
+      low: now === "home"
     });
   }
-  /** Up to eight pictures, with the number on the box so the styles can fill the rows. */
+  /** A box of pictures. */
   function grid(items) {
     const box = el("div", undefined, "page-tiles");
     box.append(...items.map(picture));
-    box.dataset.count = box.children.length;
     return box;
   }
-  /** Things that would crowd the page wait here. The box is empty until someone opens it. */
-  function more(fill, label = "More") {
+  /** Pages whose See more is open. It stays open when someone comes back, and closes when they pick a page from the menu. */
+  const unfolded = new Set();
+  /** Everything beyond the four pictures. The box is empty until someone opens it. */
+  function more(fill) {
     const box = el("details", undefined, "page-more"),
-      inside = el("div", undefined, "page-more-body");
-    box.append(el("summary", label), inside);
+      inside = el("div", undefined, "page-more-body"),
+      page = now,
+      fillOnce = () => {
+        if (!inside.children.length) inside.append(...fill());
+      };
+    box.append(el("summary", "See more"), inside);
+    if (unfolded.has(page)) {
+      box.open = true;
+      fillOnce();
+    }
     box.addEventListener("toggle", () => {
-      if (box.open && !inside.children.length) inside.append(...fill());
+      unfolded[box.open ? "add" : "delete"](page);
+      if (box.open) fillOnce();
     });
     return box;
+  }
+  /** The ids of everything on a smaller page. */
+  const idsOf = topic => topic.tiles.map(T.idOf);
+  /**
+   * Splits a page into the four pictures that are used most and the rest. The rest keeps its usual order.
+   * @param {Array} items Entries of topics.js, or whole parts of life. A part of life counts what is used inside it.
+   */
+  function split(items) {
+    const use = item => (item.tiles ? idsOf(item).reduce((sum, id) => sum + myUse.of(id), 0) : myUse.of(T.idOf(item))),
+      shown = mostUsed.order(items, use).slice(0, T.SHOWN);
+    return { shown, rest: items.filter(item => !shown.includes(item)) };
   }
   const link = (label, open) => button(label, open, "page-link");
   const topicTile = t => ({ id: t.id, label: t.title, scene: t.scene, icon: t.icon, open: () => show(t.id) });
   const townTile = () => ({ id: "town", label: "Go to town", scene: "town", icon: "town", open: () => show("town") });
-  /** The row of small buttons under the pictures of Practice and Play. */
+  /** The row of small buttons at the end of See more, on Practice and Play. */
   function under(key) {
     const row = el("div", undefined, "page-links");
     for (const id of T.quick[key]) {
@@ -130,43 +160,58 @@ const mainPages = (() => {
     return row;
   }
 
+  /** How Home names an activity. "Stories" alone doesn't say what about. */
+  function homeEntry(id) {
+    const topic = T.find(T.pageOf(id)),
+      item = topic?.tiles.find(e => T.idOf(e) === id) || id,
+      e = entry(item);
+    return [T.STORIES, T.TRY].includes(item[1]) ? { ...e, label: topic.title + ": " + e.label } : e;
+  }
+  /** Home's pictures: favorites first, then habits, then the usual four. */
+  function homeTiles() {
+    const [last] = lastThings(1),
+      favorites = playCorner.favorites(),
+      habits = [...T.all.flatMap(idsOf), "lessons", "surprise"].filter(id => myUse.of(id) && !favorites.includes(id)),
+      own = [...favorites, ...mostUsed.order(habits, myUse.of).slice(0, T.SHOWN)].map(homeEntry),
+      usual = [
+        { id: "practice", label: "Practice", scene: "practice", icon: "practice", open: () => show("practice") },
+        { id: "play", label: "Play", scene: "play", icon: "play", open: () => show("play") },
+        townTile(),
+        last ? { id: "again", label: "Again: " + last.label, scene: last.scene, icon: "play", open: last.open } : entry("pick-for-me")
+      ];
+    return [...own, ...usual.filter(u => !own.some(o => o.id === u.id || u.label === "Again: " + o.label))];
+  }
+
   const builders = {
-    /** What is happening now, then four big choices. The rest is under More. */
+    /** What is happening now, then four pictures. The rest is under See more. */
     home(p) {
       if (simpleHome.fill(p)) return;
-      const [last] = lastThings(1),
-        idea = last
-          ? { id: "again", label: "Again: " + last.label, scene: last.scene, icon: "play", open: last.open }
-          : entry("pick-for-me");
       p.append(townHero());
-      const chip = playerChip();
+      const chip = playerChip(),
+        tiles = homeTiles(),
+        rest = tiles.slice(T.SHOWN);
       if (chip) p.append(chip);
       p.append(
         dayWorkspace.nowStrip(),
-        grid([
-          { id: "practice", label: "Practice", scene: "practice", icon: "practice", open: () => show("practice") },
-          { id: "play", label: "Play", scene: "play", icon: "play", open: () => show("play") },
-          townTile(),
-          idea
-        ]),
-        more(() => homeExtras()),
+        grid(tiles.slice(0, T.SHOWN)),
+        more(() => [...(rest.length ? [grid(rest)] : []), ...homeExtras()]),
         link("For staff and supporters", () => show("staff"))
       );
     },
     practice(p) {
-      p.append(grid(T.practice.map(topicTile)), under("practice"));
+      const { shown, rest } = split(T.practice);
+      p.append(
+        grid(shown.map(topicTile)),
+        more(() => [grid(rest.map(topicTile)), under("practice")])
+      );
     },
     play(p) {
-      const mine = playCorner.favorites();
-      if (mine.length) {
-        const part = el("section", undefined, "page-favorites"),
-          h = el("h3", "My favorites");
-        h.id = "my-favorites";
-        part.setAttribute("aria-labelledby", h.id);
-        part.append(h, grid(mine.map(entry)));
-        p.append(part);
-      }
-      p.append(grid([...T.play.map(topicTile), townTile()]), under("play"));
+      const { shown, rest } = split([...T.play, T.town]),
+        tile = t => (t === T.town ? townTile() : topicTile(t));
+      p.append(
+        grid(shown.map(tile)),
+        more(() => [grid(rest.map(tile)), under("play")])
+      );
     },
     staff(p) {
       p.append(
@@ -176,7 +221,7 @@ const mainPages = (() => {
           { id: "staff-lessons", label: "Staff lessons", scene: "staff-lessons", icon: "note", open: () => openLessons("staff") },
           { id: "supporter-corner", label: "For supporters", scene: "supporter-corner", icon: "heart", open: () => openSupporterCorner() }
         ]),
-        more(() => staffExtras(), "More staff practice")
+        more(staffExtras)
       );
       practiceLoader.warmGroup("academy");
     },
@@ -184,10 +229,11 @@ const mainPages = (() => {
       everythingPage(p);
     }
   };
-  /** A page of up to eight activities, and Town. */
+  /** One part of life, one kind of fun, or Town. */
   function topicPage(p, topic) {
-    p.append(grid(topic.tiles.map(entry).filter(Boolean)));
-    if (topic.more?.length) p.append(more(() => [grid(topic.more.map(entry).filter(Boolean))]));
+    const { shown, rest } = split(topic.tiles);
+    p.append(grid(shown.map(entry)));
+    if (rest.length) p.append(more(() => [grid(rest.map(entry))]));
   }
 
   /**
@@ -284,7 +330,11 @@ const mainPages = (() => {
       // Spoken scanning reads the page first, then the menu.
       b.dataset.secondaryScan = "true";
       if (key === "day") b.addEventListener("click", () => dayWorkspace.openMyDay());
-      else if (key !== "talk") b.addEventListener("click", () => show(key));
+      else if (key !== "talk")
+        b.addEventListener("click", () => {
+          unfolded.clear();
+          show(key);
+        });
     }
     on("#back-page", () => back()?.go());
     on("#find-open", () => openSearch());

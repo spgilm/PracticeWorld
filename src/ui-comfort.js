@@ -150,7 +150,7 @@ function openSoundCheck() {
   dialog.append(el("p", "Nothing plays until you press the button."), facts, test, say, asked, tips);
 }
 
-/** Pick up to eight things and their order. They come first on the Play page, for this player only (item 319). */
+/** Pick up to eight things and their order. They come first on Home, before what is used most, for this player only (item 319). */
 function openMyTiles() {
   const C = playCorner,
     dialog = dayWorkspace.open("My favorites"),
@@ -206,7 +206,10 @@ function openMyTiles() {
     add.onchange = () => add.value && keep([...ids, add.value], name(add.value) + " is number " + (ids.length + 1) + ".", "add");
     label.append(add);
     page.replaceChildren(
-      el("p", ids.length ? "These come first on the Play page." : "Pick what you like best. It comes first on the Play page."),
+      el(
+        "p",
+        ids.length ? "The first four show on Home. The rest are under See more." : "Pick what you like best. It comes first on Home."
+      ),
       list,
       ids.length < MOST ? label : el("p", "That’s eight. Take one off to add another.", "vs-note")
     );

@@ -10,6 +10,7 @@ test("catalog groups start folded closed on a fresh visit and reopen on request"
 	await expect(page.getByRole("button",{name:/Everyday adventures/})).toBeHidden();
 	await expect(page.getByRole("button",{name:"Plan a park picnic",exact:true})).toBeHidden();
 	await page.locator('.main-menu [data-page="practice"]').click();
+	await page.getByText("See more",{exact:true}).click();
 	await page.getByRole("button",{name:"See everything",exact:true}).click();
 	await page.getByText("Everyday adventures",{exact:true}).click();
 	await expect(page.getByRole("button",{name:"Plan a park picnic",exact:true})).toBeVisible();

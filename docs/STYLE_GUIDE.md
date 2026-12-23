@@ -24,7 +24,7 @@ A later rule wins over an earlier one of the same strength, so don't move rules 
 
 The tools at the top, the menu and Back are in `index.html` and `src/ui-pages.js`. They are the same on every page and inside every full-page activity, so **don't move, hide or rename one of them for a single screen**. [The evaluation](UX-EVALUATION-2026-12-23.md) says why.
 
-- What is on a page comes from `src/topics.js`: at most eight pictures, and the rest under More. An activity has one place. `tests/topics.test.js` checks both.
+- What is on a page comes from `src/topics.js`: four pictures, and the rest under See more, ten at most. An activity has one place. `tests/topics.test.js` checks both. What someone uses most takes the first places (`src/most-used.js`), and nothing moves while the app is open.
 - `grid()` in `src/ui-pages.js` draws the pictures. It writes how many there are on the box (`data-count`), and the style sheet picks how many go in a row.
 - One picture means one thing. An arrow to the left is always one screen back.
 

@@ -1,5 +1,5 @@
 const {test,expect}=require("@playwright/test");
-const {openSettings}=require("./frame-kit.js");
+const {openSettings,seeMore}=require("./frame-kit.js");
 test.use({storageState:{cookies:[],origins:[]}});
 const url="http://127.0.0.1:8000/";
 const control=(root,name)=>root.getByRole("button",{name,exact:true});
@@ -40,23 +40,25 @@ test("Home has five main choices, and they fit on one phone screen",async({page}
   const room=await page.evaluate(()=>({tiles:[...document.querySelectorAll("#screen .page-tile")].pop().getBoundingClientRect().bottom,staff:[...document.querySelectorAll("#screen .page-link")].pop().getBoundingClientRect().bottom,menu:document.querySelector(".main-menu").getBoundingClientRect().top}));
   expect(room.tiles).toBeLessThan(room.menu);
   expect(room.staff).toBeLessThan(room.menu+4);
-  // What isn't a main choice waits under More, and is only drawn when someone asks.
+  // What isn't a main choice waits under See more, and is only drawn when someone asks.
   await expect(page.locator(".page-more-body>*")).toHaveCount(0);
-  await page.locator(".page-more>summary").click();
+  await expect(page.locator(".page-more>summary")).toHaveText("See more");
+  await seeMore(page);
   await expect(page.getByRole("region",{name:"This week in town"})).toBeVisible();
   await expect(control(page,"Customize my avatar")).toBeVisible();
 });
 
-test("no page has more than nine pictures, and each one opens what it says",async({page})=>{
+test("a page shows four pictures, and everything on it opens",async({page})=>{
   test.setTimeout(240000);
   const errors=[]; page.on("pageerror",e=>errors.push(e.message));
   await page.goto(url);
+  const pictures=page.locator("#screen .page-tile");
+  for(const key of (await page.evaluate(()=>mainPages.keys())).filter(k=>k!=="all")){ await show(page,key); await expect(pictures,key).toHaveCount(4); }
   const wrong=await page.evaluate(async()=>{
     const bad=[], wait=ms=>new Promise(done=>setTimeout(done,ms)), clear=()=>document.querySelectorAll("dialog[open]").forEach(d=>d.close());
     for(const topic of pageTopics.all){
       mainPages.show(topic.id);
-      if(document.querySelectorAll("#screen .page-tile").length>pageTopics.LIMIT) bad.push(topic.id+" has too many");
-      for(const item of [...topic.tiles,...(topic.more||[])]){
+      for(const item of topic.tiles){
         const id=pageTopics.idOf(item);
         clear(); mainPages.show(topic.id);
         const more=document.querySelector("#screen .page-more"); if(more){ more.open=true; await wait(30); }
@@ -69,7 +71,6 @@ test("no page has more than nine pictures, and each one opens what it says",asyn
       }
     }
     clear();
-    for(const key of ["home","practice","play","staff"]){ mainPages.show(key); if(document.querySelectorAll("#screen .page-tile").length>9) bad.push(key+" has too many"); }
     return bad;
   });
   expect(wrong).toEqual([]);
@@ -89,6 +90,8 @@ test("Back goes up one page, and out of an activity to the page it was opened fr
   await expect(title(page)).toHaveText("At home");
   await expect(back).toHaveAccessibleName("Back to Practice");
   // A window closes on the picture it was opened from.
+  await expect(control(page,"Recipes")).toHaveCount(0);
+  await seeMore(page);
   await press(page,"Recipes");
   await expect(page.getByRole("dialog",{name:"Recipes"})).toBeVisible();
   await page.keyboard.press("Escape");
@@ -102,10 +105,15 @@ test("Back goes up one page, and out of an activity to the page it was opened fr
   await back.click();
   await expect(title(page)).toHaveText("At home");
   await expect(control(page,"Pause practice")).toBeHidden();
+  // See more is still open for someone who comes back, and starts closed after the menu.
+  await expect(control(page,"Do laundry")).toBeVisible();
   await back.click();
   await expect(title(page)).toHaveText("Practice");
+  await expect(control(page,"My rights")).toHaveCount(0);
+  await menu(page,"practice"); await press(page,"At home");
+  await expect(control(page,"Do laundry")).toHaveCount(0);
   // Town goes back to where it was opened from.
-  await menu(page,"play"); await press(page,"Go to town");
+  await menu(page,"play"); await seeMore(page); await press(page,"Go to town");
   await expect(back).toHaveAccessibleName("Back to Play");
   await menu(page,"home"); await press(page,"Go to town");
   await expect(back).toHaveAccessibleName("Back to Home");
@@ -277,6 +285,7 @@ for(const width of [320,768,1280]) test("picture tiles are one size, sit in the 
     if(large) await page.evaluate(()=>document.getElementById("large").click());
     for(const key of ["home","practice","play","town","at-home","money","staff"]){
       await show(page,key);
+      if(key!=="staff") await seeMore(page);
       const rows=await page.evaluate(()=>{
         const box=document.querySelector("#screen .page-tiles").getBoundingClientRect(), rows={}, out=[];
         for(const item of document.querySelectorAll("#screen .page-tile")){
@@ -350,6 +359,7 @@ for(const [width,height,large] of [[320,640,true],[390,844,false],[844,390,false
    await inspect(key);
   }
   await show(page,"practice");
+  await seeMore(page);
   await press(page,"Everyday lessons");
   await press(dialog,"Daily living");
   await inspect("Everyday lessons");

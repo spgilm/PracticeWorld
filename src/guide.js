@@ -4,6 +4,7 @@ const townGuide = (() => {
   const KEY = "practiceworld.guide.v1";
   // New tips go at the top with isNew:true so they show first.
   const tips = [
+    { id: "mostused", isNew: true, text: "What you use most comes first now. See more has the rest." },
     { id: "menu", isNew: true, text: "The main menu stays in one place now: Home, My day, Practice, Play and Talk." },
     { id: "mychoice", isNew: true, text: "A tattoo? A dog? Going out alone? Look in Practice, under My rights." },
     { id: "mypeople", isNew: true, text: "There are new stories about getting older, living together and the staff who help you." },
@@ -16,7 +17,7 @@ const townGuide = (() => {
     { id: "tools", text: "My tools is in My day. It has yes and no, what hurts, how I feel and a break timer." },
     { id: "quiet", text: "Need a calm moment? Press Quiet, at the top of every page." },
     { id: "read", text: "Press Listen, at the top, to hear each page. Press it again to stop." },
-    { id: "avatar", text: "Make your avatar look like you. It's under More, on Home." },
+    { id: "avatar", text: "Make your avatar look like you. It's on Home, under See more." },
     { id: "print", text: "You can print your day, your steps and About me." },
     { id: "backup", text: "Back up your things to a file in Settings, then load them on another device." },
     {

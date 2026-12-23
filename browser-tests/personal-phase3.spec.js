@@ -49,7 +49,7 @@ test("simple mode shows three big buttons first, More reveals the rest, and it s
   await expect(page.locator(".main-menu")).toBeHidden();
   const order=await page.evaluate(()=>[...document.querySelectorAll("#screen button:not([data-secondary-scan])")].filter(b=>b.offsetParent).slice(0,3).map(b=>b.textContent.trim()));
   expect(order).toEqual(["My day","Talk","Play"]);
-  await page.getByRole("button",{name:"More",exact:true}).click();
+  await page.getByRole("button",{name:"See more",exact:true}).click();
   await expect(page.locator(".now-strip")).toBeVisible();
   await expect(page.locator(".main-menu")).toBeVisible();
   await page.reload();

@@ -1,8 +1,8 @@
-/** ui-simple-home.js — Simple Home: three huge buttons (My day, Talk, Play) and nothing else. "More" shows the usual Home.
+/** ui-simple-home.js — Simple Home: three huge buttons (My day, Talk, Play) and nothing else. "See more" shows the usual Home.
  * Saved per player. It can't be changed while setup is locked. */
 const simpleHome = (() => {
   const flag = practiceSettings.flag("practiceworld.simple.v1", false);
-  // "More" shows the usual Home until the app is opened again or Simple Home is switched on again.
+  // "See more" shows the usual Home until the app is opened again or Simple Home is switched on again.
   let wantsMore = false;
   /** Fills Home with the three buttons. Returns false when the usual Home should be drawn. */
   function fill(panel) {
@@ -20,7 +20,7 @@ const simpleHome = (() => {
       big("Play", "play", () => mainPages.show("play"))
     );
     const more = button(
-      "More",
+      "See more",
       () => {
         wantsMore = true;
         mainPages.show("home");

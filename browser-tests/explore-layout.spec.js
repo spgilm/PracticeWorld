@@ -33,7 +33,7 @@ test("the staff residence keeps the hero and the map",async({page})=>{
   await page.goto(url);
   await press(page,"For staff and supporters");
   const residence=page.getByRole("button",{name:"Explore the staff residence"});
-  await page.getByText("More staff practice",{exact:true}).click();
+  await page.getByText("See more",{exact:true}).click();
   if(!(await residence.isVisible()))await page.locator("summary",{hasText:"Staff training"}).click();
   await residence.click();
   expect(await order(page)).toEqual(["explore-hero","explore-go"]);

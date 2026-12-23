@@ -9,12 +9,12 @@ const list=doors.slice(doors.indexOf("const tiles = ["),doors.indexOf("playCorne
 const tiles=[...[...list.matchAll(/^ {4}\[\s*"([a-z0-9-]+)",/gm)].map(m=>m[1]),"stickers"];
 const own=pages.slice(pages.indexOf("const doors = {"),pages.indexOf("/** The words, picture and action"));
 const extra=[...own.matchAll(/^ {4}"?([a-z-]+)"?: (?:story\(|\{)/gm)].map(m=>m[1]);
-const ids=T.all.flatMap(t=>[...t.tiles,...(t.more||[])]).map(T.idOf), quick=Object.values(T.quick).flat();
+const ids=T.all.flatMap(t=>t.tiles).map(T.idOf), quick=Object.values(T.quick).flat();
 
-test("no page has more pictures than fit on a phone",()=>{
-  assert.equal(T.LIMIT,8);
-  for(const t of T.all){ assert.ok(t.tiles.length>=3&&t.tiles.length<=T.LIMIT,t.id+": "+t.tiles.length); assert.ok((t.more||[]).length<=T.LIMIT,t.id); }
-  assert.ok(T.practice.length<=9); assert.ok(T.play.length<=8);
+test("a page shows four pictures, and See more is never a long list",()=>{
+  assert.equal(T.SHOWN,4);
+  for(const t of T.all) assert.ok(t.tiles.length>T.SHOWN&&t.tiles.length<=T.SHOWN+6,t.id+": "+t.tiles.length);
+  assert.ok(T.practice.length<=T.SHOWN+6); assert.ok(T.play.length<=T.SHOWN+6);
 });
 test("every activity has one place in the menu, and none is left out",()=>{
   assert.ok(tiles.length>70,"tiles found: "+tiles.length);

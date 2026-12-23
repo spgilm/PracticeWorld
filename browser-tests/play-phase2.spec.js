@@ -1,7 +1,8 @@
 const {test,expect}=require("@playwright/test");
+const {seeMore}=require("./frame-kit.js");
 test.use({storageState:{cookies:[],origins:[]}});
 const url="http://127.0.0.1:8000/";
-const play=async page=>{ await page.goto(url); await page.locator('.main-menu [data-page="play"]').click(); await page.locator('#screen [data-tile="games"]').click(); };
+const play=async page=>{ await page.goto(url); await page.locator('.main-menu [data-page="play"]').click(); await page.locator('#screen [data-tile="games"]').click(); await seeMore(page); };
 
 test("finishing a story earns a sticker once and the book lists it",async({page})=>{
   await page.goto(url);

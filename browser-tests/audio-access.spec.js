@@ -28,7 +28,7 @@ test("Listen reads each page with its choices, and the same button stops it",asy
  await expect(listen).toHaveText("Stop");await expect(listen).toHaveAccessibleName("Stop listening");
  expect(await spoken(page)).toContain("You can choose: Practice. Play. Go to town.");
  await page.evaluate(()=>window.spoken=[]);await page.locator('.main-menu [data-page="practice"]').click();
- await expect.poll(()=>spoken(page)).toContain("Pick a part of life.");expect(await spoken(page)).toContain("At home. Out and about.");
+ await expect.poll(()=>spoken(page)).toContain("Pick a part of life.");expect(await spoken(page)).toContain("At home. People. Health and safety. At work. See more");
  await listen.click();await expect(listen).toHaveText("Listen");await page.evaluate(()=>window.spoken=[]);
  await page.locator('.main-menu [data-page="play"]').click();expect(await spoken(page)).toBe("");
 });

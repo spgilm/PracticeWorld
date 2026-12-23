@@ -506,8 +506,11 @@
         document.querySelector("#screen .life-dialog h3") ||
         document.querySelector("#screen .learner-speech h3"),
       description = document.querySelector("#screen .panel > p"),
-      // On a page of the main menu, the pictures are what there is to say.
-      choices = [...document.querySelectorAll("#screen .page-tiles .launch-label strong")].map(n => n.textContent).join(". ");
+      // On a page of the main menu, the pictures are what there is to say. "See more" is said until someone opens it.
+      choices = [...document.querySelectorAll("#screen .page-tiles .launch-label strong, #screen .page-more:not([open])>summary")]
+        .filter(visible)
+        .map(n => n.textContent)
+        .join(". ");
     return {
       text: [h?.textContent, description?.textContent, speaker?.textContent, reply?.textContent, choices && "You can choose: " + choices]
         .filter(Boolean)

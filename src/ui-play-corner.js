@@ -3,13 +3,21 @@
 const playCorner = (() => {
   const tiles = [];
   /** The groups on the long list are the pages of the main menu (topics.js), so an activity sits under the same name everywhere. */
-  const groupsOf = (page, topics) => topics.map(t => ({ page, title: t.title, ids: [...t.tiles, ...(t.more || [])].map(pageTopics.idOf) }));
+  const groupsOf = (page, topics) => topics.map(t => ({ page, title: t.title, ids: t.tiles.map(pageTopics.idOf) }));
   const groups = [
     { page: "play", title: "Something for today", ids: pageTopics.quick.play },
     ...groupsOf("play", [...pageTopics.play, pageTopics.town]),
     ...groupsOf("skills", [...pageTopics.practice, { title: "Talk", tiles: Object.keys(pageTopics.elsewhere) }])
   ];
-  function register(tile) {
+  /** Adds a tile. Opening it, from anywhere, counts as one use (most-used.js). */
+  function register({ open, ...rest }) {
+    const tile = {
+      ...rest,
+      open: () => {
+        myUse.note(rest.id);
+        return open();
+      }
+    };
     const i = tiles.findIndex(t => t.id === tile.id);
     if (i >= 0) tiles[i] = tile;
     else tiles.push(tile);

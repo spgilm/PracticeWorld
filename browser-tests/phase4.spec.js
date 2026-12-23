@@ -1,5 +1,5 @@
 const {test,expect}=require("@playwright/test");
-const {openSettings}=require("./frame-kit.js");
+const {openSettings,seeMore}=require("./frame-kit.js");
 const {tool,setup}=require("./academy-kit.js");
 test.use({storageState:{cookies:[],origins:[]}});
 const url="http://127.0.0.1:8000/";
@@ -9,6 +9,7 @@ const prefs=async page=>{await openSettings(page);return page.locator("#play-pre
 test("how do they feel shows faces with feelings",async({page})=>{
   await page.goto(url);
   await page.evaluate(()=>mainPages.show("people"));
+  await seeMore(page);
   await press(page,"How do they feel?");
   const dialog=page.getByRole("dialog",{name:"How do they feel?"});
   await expect(dialog.locator('svg.feelings-face[data-feeling="happy"]')).toHaveCount(1);

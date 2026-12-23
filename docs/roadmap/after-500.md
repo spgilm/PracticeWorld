@@ -17,7 +17,7 @@ Nobody with an intellectual or developmental disability has tried the app as par
 ## What is weak
 
 1. **Nobody it is meant for has used it.** The checks and the pictures can't stand in for that.
-2. **There is a lot in it.** Eight kinds of games, thirty or so tools and 388 stories. The new layout of December 23 puts eight pictures or fewer on a page ([why](../UX-EVALUATION-2026-12-23.md)), but there is still a lot behind them.
+2. **There is a lot in it.** Eight kinds of games, thirty or so tools and 388 stories. The new layout of December 23 puts four pictures on a page and the rest under See more ([why](../UX-EVALUATION-2026-12-23.md)), but there is still a lot behind them.
 3. **Two ways to do the same thing.** The older town activities (café, groceries, room, picnic) overlap with newer ones. "Interactive Workplace" was the plainest double and went on December 23, with Sean's agreement.
 4. **All stories load together**, about 280 KB compressed. Opening the first one takes them all.
 5. **The first visit downloads all the styles**, 53 KB compressed.

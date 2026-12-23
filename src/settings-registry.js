@@ -11,8 +11,9 @@ const practiceSettings = (() => {
     Stories: ["reading", "choices", "story-help"],
     Sounds: ["sound-check", "sounds", "sound-taps", "sound-chimes", "sound-places", "sound-volume"],
     "Home and town": [
-      "look-preview",
       "my-tiles",
+      "most-used",
+      "look-preview",
       "simple",
       "home-everything",
       "guide",

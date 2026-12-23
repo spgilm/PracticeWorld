@@ -239,7 +239,7 @@ if (typeof window !== "undefined") {
     set: remember.set
   });
   practiceSettings.register({ id: "look-preview", label: "Try a look before keeping it", type: "action", run: () => openLookPreview() });
-  practiceSettings.register({ id: "my-tiles", label: "My favorites on the Play page", type: "action", run: () => openMyTiles() });
+  practiceSettings.register({ id: "my-tiles", label: "My favorites, first on Home", type: "action", run: () => openMyTiles() });
   practiceSettings.register({ id: "sound-check", label: "Check the voice", type: "action", run: () => openSoundCheck() });
   // For one hand: Close and the two helpers are at the end of each window, too (item 262).
   const reach = practiceSettings.flag("practiceworld.one-hand.v1", false);
@@ -254,7 +254,7 @@ if (typeof window !== "undefined") {
   const idea = practiceSettings.flag("practiceworld.daily-idea.v1", true);
   practiceSettings.register({
     id: "daily-idea",
-    label: "An idea for today on Home, under More",
+    label: "An idea for today on Home, under See more",
     type: "toggle",
     get: idea.get,
     set: idea.set

@@ -143,7 +143,7 @@ test("switch scanning can start with the answers", async ({ page }) => {
   await page.keyboard.press("Space");
   await expect(page.locator(".scan-now,.scan-row").first()).toHaveClass(/lesson-answer/);
 });
-test("favorites come first on the Play page, in someone's own order", async ({ page }) => {
+test("favorites come first on Home, in someone's own order", async ({ page }) => {
   await page.goto(url);
   await page.evaluate(() => openMyTiles());
   const d = page.getByRole("dialog", { name: "My favorites" }),
@@ -154,8 +154,6 @@ test("favorites come first on the Play page, in someone's own order", async ({ p
   await expect(d.locator(".my-tiles strong")).toHaveText(["Jigsaw puzzles", "Paint studio"]);
   await page.keyboard.press("Escape");
   await page.reload();
-  await page.locator('.main-menu [data-page="play"]').click();
-  const order = await page.locator(".page-favorites [data-tile]").evaluateAll(list => list.map(b => b.dataset.tile));
-  expect(order).toEqual(["jigsaw", "paint"]);
-  expect(await page.locator('[data-tile="paint"]').count()).toBe(1);
+  const order = await page.locator("#screen .page-tiles [data-tile]").evaluateAll(list => list.map(b => b.dataset.tile));
+  expect(order).toEqual(["jigsaw", "paint", "practice", "play"]);
 });

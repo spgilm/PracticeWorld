@@ -27,9 +27,11 @@ Staff have [a guide of their own](STAFF_GUIDE.md).
 
 **Back** is at the top left. It takes you back one page. Your phone's own Back button does the same.
 
-**More** on Home has this week in town, tips from Gus, an idea for today, and your avatar.
+**Every page shows four pictures.** **See more** has the rest. On Home it also has this week in town, tips from Gus, an idea for today, and your avatar.
 
-**See everything**, under Practice and Play, is one long list of all there is. If you like that better, you can make it your Home: **Settings → Home and town**.
+**What you use most comes first.** Open something twice, and it is at the front the next time you open the app. Nothing moves while you are using it. You can also pick your own favorites, and those always come first: **Settings → Home and town → My favorites**. To keep every picture in one place for good, turn off **Put what I use most first** in the same group. What you use stays on your device.
+
+**See everything**, under See more on Practice and Play, is one long list of all there is. If you like that better, you can make it your Home: **Settings → Home and town**.
 
 **Closing a window.** Press the ×, press Escape, or tap outside it.
 
@@ -42,7 +44,7 @@ A plan for your day in pictures.
 - **Done** ticks it off. **Later** moves it down. **Practice this** opens practice for it.
 - **Change my day** is where you add, move or take off activities.
 
-Under **More**, an activity for later has **Later** and **Practice this**.
+Under **See more**, an activity for later has **Later** and **Practice this**.
 
 **My tools** has quick helpers: yes and no, what hurts, how I feel, I'm stuck, a break timer and things about me.
 

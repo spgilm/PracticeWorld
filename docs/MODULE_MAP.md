@@ -6,8 +6,8 @@ Sizes are what a visitor downloads: without comments, and after compression. The
 
 | At the start | Files | Size | Compressed |
 | --- | --- | --- | --- |
-| Scripts | 110 (joined into 4) | 727.2 KB | 224.7 KB |
-| Styles | 11 (joined into 1) | 260.5 KB | 52.9 KB |
+| Scripts | 111 (joined into 4) | 730.7 KB | 225.9 KB |
+| Styles | 11 (joined into 1) | 260.0 KB | 52.8 KB |
 
 | Group | Loads first | Files | Size | Compressed |
 | --- | --- | --- | --- | --- |
@@ -17,7 +17,7 @@ Sizes are what a visitor downloads: without comments, and after compression. The
 | **leisure** | – | [town-leisure.js](../src/town-leisure.js), [ui-leisure.js](../src/ui-leisure.js) | 11.5 KB | 3.7 KB |
 | **personalRooms** | – | [ui-personal.js](../src/ui-personal.js) | 12.7 KB | 4.5 KB |
 | **stickerBook** | – | [ui-sticker-book.js](../src/ui-sticker-book.js) | 1.1 KB | 0.6 KB |
-| **comfort** | – | [ui-comfort.js](../src/ui-comfort.js) | 6.3 KB | 2.5 KB |
+| **comfort** | – | [ui-comfort.js](../src/ui-comfort.js) | 6.3 KB | 2.6 KB |
 | **search** | – | [search-index.js](../src/search-index.js), [search-list.js](../src/search-list.js), [ui-search.js](../src/ui-search.js) | 73.0 KB | 19.8 KB |
 | **linkCode** | – | [link-code.js](../src/link-code.js) | 1.2 KB | 0.6 KB |
 | **switchKeyboard** | – | [switch-keyboard.js](../src/switch-keyboard.js), [ui-switch-keyboard.js](../src/ui-switch-keyboard.js) | 8.1 KB | 3.4 KB |
@@ -72,7 +72,7 @@ Sizes are what a visitor downloads: without comments, and after compression. The
 | **travel** | stories | [travel.js](../src/travel.js), [ui-travel.js](../src/ui-travel.js) | 10.1 KB | 4.0 KB |
 | **practice** | – | [money.js](../src/money.js), [ui-money.js](../src/ui-money.js), [meeting.js](../src/meeting.js), [ui-meeting.js](../src/ui-meeting.js), [feelings.js](../src/feelings.js), [ui-feelings.js](../src/ui-feelings.js) | 22.2 KB | 7.7 KB |
 | **stepVideo** | – | [video-store.js](../src/video-store.js), [ui-step-video.js](../src/ui-step-video.js) | 4.7 KB | 2.0 KB |
-| **setup** | – | [backup.js](../src/backup.js), [ui-backup.js](../src/ui-backup.js), [saved-things.js](../src/saved-things.js), [ui-saved-things.js](../src/ui-saved-things.js), [share-setup.js](../src/share-setup.js), [ui-share-setup.js](../src/ui-share-setup.js), [setup-wizard.js](../src/setup-wizard.js), [ui-setup-wizard.js](../src/ui-setup-wizard.js) | 22.9 KB | 7.9 KB |
+| **setup** | – | [backup.js](../src/backup.js), [ui-backup.js](../src/ui-backup.js), [saved-things.js](../src/saved-things.js), [ui-saved-things.js](../src/ui-saved-things.js), [share-setup.js](../src/share-setup.js), [ui-share-setup.js](../src/ui-share-setup.js), [setup-wizard.js](../src/setup-wizard.js), [ui-setup-wizard.js](../src/ui-setup-wizard.js) | 23.0 KB | 7.9 KB |
 | **tour** | – | [tour.js](../src/tour.js), [ui-tour.js](../src/ui-tour.js) | 2.8 KB | 1.4 KB |
 | **visit** | – | [visit.js](../src/visit.js), [ui-visit.js](../src/ui-visit.js) | 4.8 KB | 2.1 KB |
 | **account** | – | [ui-account.js](../src/ui-account.js) | 6.0 KB | 2.4 KB |

@@ -36,7 +36,7 @@ Plain HTML, CSS and JavaScript, no framework. The scripts are classic deferred s
 | **A staff course** | About ten files. The commit that added `src/staff-courses-care.js` shows them all |
 | **Staff words** | A row in one of the `src/staff-lang-*.js` files in Spanish, Portuguese and Haitian Creole, or a test fails |
 | **A big feature** | A group in `src/loader.js`, a door in `src/doors.js`, a tile in the same file, a picture in `src/ui-picture-tiles.js` and a place in `src/topics.js`. Never list its files in `index.html` too |
-| **Something on a page of the menu** | Its id in `src/topics.js`: one page only, at most eight pictures, the rest under `more`. If it has no tile in `src/doors.js`, it needs a door in `src/ui-pages.js` |
+| **Something on a page of the menu** | Its id in `src/topics.js`, on one page only. The first four are what a newcomer sees, and the rest is under See more. Ten on a page at most. If it has no tile in `src/doors.js`, it needs a door in `src/ui-pages.js` |
 | **A screen** | Its name in `browser-tests/routes.js`, so the checks open it |
 | **Something that is saved** | A `practiceworld.*` key, listed in `src/saved-things.js`, then `node scripts/data-map.js` |
 | **A setting** | `practiceSettings.register()`, and its id under `places` in `src/settings-registry.js` |
@@ -48,6 +48,7 @@ After adding, run `node scripts/story-list.js`, `search-list.js`, `story-manifes
 
 ## Easy to get wrong
 
+- **Pictures don't move during a visit.** `src/most-used.js` counts what gets opened, on the device only, and the order is worked out when the app opens. Don't sort by anything that changes while someone is looking. A test that needs an activity past the first four opens See more first (`seeMore` in `browser-tests/frame-kit.js`).
 - **The frame stays put.** Find, Listen, Quiet, Settings, the five menu buttons and Back never move, hide or change their words. `home()` goes back to the page an activity was opened from. `mainPages.show("home")` goes Home.
 - **Most browser tests start on the long list** ("See everything"), because their saved settings make it Home (`browser-tests/fixtures/catalog-open-state.json`). Tests for the menu and the short pages start clean: `browser-tests/pages.spec.js`.
 - **A window with nothing behind it.** Search and direct links open any screen on its own. Don't count on the town, a player or an earlier screen being there. `startWalk()` in `src/app.js` begins a town walk when there is none.

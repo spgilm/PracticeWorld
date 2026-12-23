@@ -100,24 +100,20 @@ main:has(.world-home){padding-top:12px}
 body:not(.large,.big-buttons,.letters-wider) main:has(#back-page:not([hidden])) .world-home:not([data-page=home]) #screen-title{display:flex; align-items:center; min-height:48px; margin:-48px 0 8px 8.1rem}
 .world-home>.page-ask{margin:0 0 14px; padding:0; border:0; background:none; font-size:1.1rem; color:#40566d}
 
-/* Pictures to pick from. They are all the same size, and a last row that isn't full sits in the middle. */
+/* Pictures to pick from: four, or two and two. The ones under See more are the same size, and a last row that isn't full sits in
+   the middle. A phone on its side is wide but not tall, so it shows four in a row too. */
 .page-tiles{--in-row:4; --gap:16px; display:flex; flex-wrap:wrap; justify-content:center; gap:var(--gap); margin:12px 0 18px}
-.page-tiles:is([data-count="3"],[data-count="5"],[data-count="6"]){--in-row:3}
-.page-tiles[data-count="9"]{--in-row:5}
 #screen .page-tiles .page-tile{flex:0 1 calc((100% - (var(--in-row) - 1)*var(--gap))/var(--in-row) - 1px); width:auto; min-width:0; border-radius:18px}
-#screen .page-tiles .picture-figure{flex:none; aspect-ratio:2/1}
+#screen .page-tiles .picture-figure{flex:none; aspect-ratio:5/3}
+#screen .world-home[data-page=home] .page-tiles .picture-figure{aspect-ratio:2/1}
 #screen .page-tiles .launch-label{flex:1; justify-content:center; min-height:56px; padding:9px 8px; font-size:1.08rem; line-height:1.25; overflow-wrap:break-word; text-wrap:balance}
-@media(max-width:900px){.page-tiles:is([data-count="4"],[data-count="7"],[data-count="8"]){--in-row:2} .page-tiles[data-count="9"]{--in-row:3}}
+@media(max-width:600px),(max-width:900px) and (min-height:700px){.page-tiles{--in-row:2}}
 @media(max-width:600px){
- .page-tiles,.page-tiles:is([data-count="5"],[data-count="6"],[data-count="7"],[data-count="8"]){--in-row:2; --gap:10px; margin:10px 0 14px}
- .page-tiles[data-count="9"]{--in-row:3; --gap:8px}
+ .page-tiles{--gap:10px; margin:10px 0 14px}
  #screen .page-tiles .launch-label{min-height:48px; padding:5px 4px; font-size:min(1rem,4.7vw)}
- #screen .page-tiles[data-count="9"] .launch-label{font-size:min(.96rem,4.7vw)}
  .world-home>.page-ask{margin-bottom:8px; font-size:1.02rem}
  .world-home:not([data-page=home]) #screen-title{margin-top:2px}
 }
-/* With larger or wider letters a third of a phone is too narrow for "Out and about". */
-@media(max-width:600px){body:is(.large,.letters-wider,.big-buttons) .page-tiles[data-count="9"]{--in-row:2}}
 /* One column, for people who asked for it (Settings): the picture goes beside the words. */
 body.wide-controls .page-tiles{flex-direction:column}
 body.wide-controls #screen .page-tiles .page-tile{flex:none; flex-direction:row; align-items:center}
@@ -132,14 +128,16 @@ body.text-first #screen .page-tiles .launch-label{min-height:68px}
 }
 #screen .page-link:hover{background:#edf4fa; border-color:#214f84}
 #screen .world-home>.page-link{width:100%}
-.page-more{margin:0 0 12px; border:1px solid #9db2c5; border-radius:14px; background:#fff}
-.page-more>summary{display:flex; align-items:center; justify-content:center; gap:.55em; min-height:50px; padding:8px 14px; border-radius:13px; color:var(--ink); font-weight:650; list-style:none; cursor:pointer}
+/* See more is a button. What it opens continues the page below it, so the pictures stay in line with the ones above. */
+.page-more{margin:0 0 12px}
+.page-more>summary{
+ display:flex; align-items:center; justify-content:center; gap:.55em; min-height:52px; padding:8px 14px; border:2px solid #8ba3b9; border-radius:14px;
+ background:#fff; color:var(--ink); font-size:1.08rem; font-weight:700; list-style:none; cursor:pointer;
+}
 .page-more>summary::-webkit-details-marker{display:none}
 .page-more>summary::after{content:""; width:.55em; height:.55em; border:solid currentColor; border-width:0 2.5px 2.5px 0; transform:translateY(-25%) rotate(45deg)}
 .page-more[open]>summary::after{transform:translateY(20%) rotate(225deg)}
-.page-more>summary:hover{background:#edf4fa}
-.page-more-body{padding:4px 14px 14px}
-.page-favorites h3{margin:4px 0 0; font-size:1.15rem}
+.page-more>summary:hover{background:#edf4fa; border-color:#214f84}
 
 /* Home: the street, what is happening now, and four big choices. */
 .world-home[data-page=home] .town-hero{min-height:200px; margin-bottom:14px}
@@ -159,8 +157,8 @@ body.text-first #screen .page-tiles .launch-label{min-height:68px}
 .now-strip-text strong{font-size:1.35rem; line-height:1.2; overflow-wrap:break-word}
 .now-strip-next{grid-column:1/-1; font-size:1rem; font-weight:600; color:#3b5168}
 @media(min-width:900px){
- .world-home[data-page=home] .page-more-body{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:start; gap:14px}
- .world-home[data-page=home] .page-more-body>:is(.page-links,.try-today){grid-column:1/-1}
+ .world-home[data-page=home] .page-more-body{display:grid; margin-top:14px; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:start; gap:14px}
+ .world-home[data-page=home] .page-more-body>:is(.page-tiles,.page-links,.try-today){grid-column:1/-1}
 }
 @media(max-width:600px){
  .world-home[data-page=home] .town-hero{min-height:0; margin-bottom:10px}
@@ -173,9 +171,9 @@ body.text-first #screen .page-tiles .launch-label{min-height:68px}
  .world-home[data-page=home] .town-hero-copy h3{font-size:.86rem}
  .world-home[data-page=home] .town-hero-copy p{font-size:1.24rem}
 }
-.high-contrast-play :is(#screen .now-strip-main,.page-more,#screen .page-link){background:#fff; color:#000; border:2px solid #000; box-shadow:none}
+.high-contrast-play :is(#screen .now-strip-main,.page-more>summary,#screen .page-link){background:#fff; color:#000; border:2px solid #000; box-shadow:none}
 @media(max-width:600px){body:is(.large,.letters-wider,.big-buttons) .now-strip-text{grid-template-columns:minmax(0,1fr); justify-items:start}}
-/* Simple Home has its own three buttons, so the menu bar waits until someone presses More or opens a page. */
+/* Simple Home has its own three buttons, so the menu bar waits until someone presses See more or opens a page. */
 body:has(.simple-home) .main-menu{display:none}
 
 /* The tools for reading out loud stay folded at the bottom of the page. */
