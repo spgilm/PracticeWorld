@@ -47,14 +47,32 @@ const routeGame = (() => {
     const roads = state.roads.includes(i) ? state.roads.filter(x => x !== i) : [...state.roads, i];
     return { ...state, roads };
   }
+  /** Can the bus be on this square: home, the place, or any road? */
+  const drivable = (level, roads, i) => {
+    const c = cell(level, i);
+    return c === "H" || c === "D" || c === "=" || (c === "." && roads.includes(i));
+  };
+  const ways = Object.freeze([
+    ["up", -1, 0],
+    ["right", 0, 1],
+    ["down", 1, 0],
+    ["left", 0, -1]
+  ]);
+  /** The sides where a square joins its neighbors, as [side, square]. The picture and the answer both use this. */
+  function joins(level, roads, i) {
+    const { rows, cols } = size(level),
+      r = Math.floor(i / cols),
+      c = i % cols;
+    if (!drivable(level, roads, i)) return [];
+    return ways
+      .filter(([, dr, dc]) => r + dr >= 0 && c + dc >= 0 && r + dr < rows && c + dc < cols)
+      .map(([side, dr, dc]) => [side, (r + dr) * cols + c + dc])
+      .filter(([, next]) => drivable(level, roads, next));
+  }
   /** Breadth-first search over road squares from home to the place. */
   function isConnected(level, roads) {
     const { rows, cols } = size(level),
       n = rows * cols;
-    const ok = i => {
-      const c = cell(level, i);
-      return c === "H" || c === "D" || c === "=" || (c === "." && roads.includes(i));
-    };
     const from = [...Array(n).keys()].find(i => cell(level, i) === "H"),
       to = [...Array(n).keys()].find(i => cell(level, i) === "D");
     const seen = new Set([from]),
@@ -62,18 +80,8 @@ const routeGame = (() => {
     while (queue.length) {
       const at = queue.shift();
       if (at === to) return true;
-      const r = Math.floor(at / cols),
-        c = at % cols;
-      for (const [dr, dc] of [
-        [1, 0],
-        [-1, 0],
-        [0, 1],
-        [0, -1]
-      ]) {
-        const nr = r + dr,
-          nc = c + dc,
-          next = nr * cols + nc;
-        if (nr < 0 || nc < 0 || nr >= rows || nc >= cols || seen.has(next) || !ok(next)) continue;
+      for (const [, next] of joins(level, roads, at)) {
+        if (seen.has(next)) continue;
         seen.add(next);
         queue.push(next);
       }
@@ -82,7 +90,7 @@ const routeGame = (() => {
   }
   /** One square of the known route that isn't road yet, or null. */
   const hint = state => levels[state.level].solution.find(i => !state.roads.includes(i)) ?? null;
-  return { levels, size, cell, start, toggle, isConnected, hint };
+  return { levels, size, cell, start, toggle, joins, isConnected, hint };
 })();
 if (typeof module === "object" && module.exports) module.exports = routeGame;
 else globalThis.routeGame = routeGame;

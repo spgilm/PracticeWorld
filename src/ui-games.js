@@ -146,6 +146,35 @@ function openFindGame(sceneId = "kitchen", seed = gameSeed()) {
   draw();
 }
 
+/**
+ * A piece of road for one square, turned to meet the squares it joins: straight, a curve, a T, a crossing or an end.
+ * The drawing is a little bigger than the square (see .route-road), so the road runs on across the gap.
+ * @param {string[]} sides Any of up, right, down and left. None draws a short piece on its own.
+ * @param {boolean} [isStop] Home or the place: only a short driveway, so the picture on it stays clear.
+ * @returns {SVGElement} A decorative drawing; the square's name says the same in words.
+ */
+function roadPiece(sides, isStop) {
+  const ends = { up: "50 0", right: "100 50", down: "50 100", left: "0 50" },
+    at = sides.map(side => ends[side]),
+    shape = isStop
+      ? at.map(end => "M" + end + "l.1 .1").join("")
+      : at.length === 2
+        ? "M" + at[0] + "Q50 50 " + at[1]
+        : at.map(end => "M50 50L" + end).join("") || "M30 50H70",
+    piece = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  piece.setAttribute("viewBox", "0 0 100 100");
+  piece.setAttribute("preserveAspectRatio", "none");
+  piece.setAttribute("class", "route-road");
+  piece.setAttribute("aria-hidden", "true");
+  for (const part of ["edge", "surface", "line"]) {
+    const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    path.setAttribute("class", "route-road-" + part);
+    path.setAttribute("d", shape);
+    piece.append(path);
+  }
+  return piece;
+}
+
 function openRouteGame(levelIndex = 0) {
   const f = gameFrame("route", "Bus route puzzle", "Lay road from home to the place. Pick a square to add or remove road.");
   let state = routeGame.start(levelIndex),
@@ -178,7 +207,18 @@ function openRouteGame(levelIndex = 0) {
             (road ? " is-road" : "")
         );
         b.setAttribute("role", "gridcell");
-        b.setAttribute("aria-label", (kind === "." ? (road ? "Road" : "Empty") : names[kind]) + ", row " + (r + 1) + ", column " + (c + 1));
+        const sides = routeGame.joins(level, state.roads, i).map(([side]) => side),
+          isRoad = road || kind === "=";
+        if (isRoad || sides.length) b.prepend(roadPiece(sides, !isRoad));
+        b.setAttribute(
+          "aria-label",
+          (kind === "." ? (road ? "Road" : "Empty") : names[kind]) +
+            ", row " +
+            (r + 1) +
+            ", column " +
+            (c + 1) +
+            (isRoad ? (sides.length ? ", joins " + sides.join(" and ") : ", joins nothing yet") : "")
+        );
         b.tabIndex = i === cursor ? 0 : -1;
         b.dataset.cell = i;
         if (kind !== ".") b.setAttribute("aria-disabled", "true");

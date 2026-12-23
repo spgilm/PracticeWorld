@@ -44,7 +44,6 @@ function resetPracticeSession() {
   daily = null;
   skillReturn = false;
   skillCache = {};
-  grocery = null;
   activity = null;
   life = null;
   exploration = null;
@@ -130,10 +129,6 @@ function pausePracticeSession() {
       break;
     case "activity":
       activity = A.transition(activity, { type: "pause" });
-      stopSpeech();
-      break;
-    case "grocery":
-      grocery = W.transition(grocery, { type: "pause" });
       stopSpeech();
       break;
     default:

@@ -112,7 +112,15 @@ footer .build-note{margin:.9rem auto 0}
 .route-cell{aspect-ratio:1;min-height:44px;border-radius:.5rem;border:2px solid #b6c6e2;background:#d2f6d9;font-size:1.4rem;padding:0}
 .route-cell.kind-building{background:#c9cfdb}
 .route-cell.kind-home,.route-cell.kind-goal{background:#fff0b8}
-.route-cell.kind-road,.route-cell.is-road{background:#5b6573;border-color:#3b4350;background-image:linear-gradient(90deg,transparent 46%,#ffd65a 46% 54%,transparent 54%)}
+/* Road tiles: the drawing covers the border and half the gap, so two joined tiles meet. It stays behind the picture. */
+.route-cell{position:relative;isolation:isolate;overflow:visible}
+.route-cell .route-road{position:absolute;inset:calc(-2px - .2rem);width:calc(100% + 4px + .4rem);height:calc(100% + 4px + .4rem);max-width:none;margin:0;overflow:hidden;pointer-events:none;z-index:-1}
+.route-road path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.route-road-edge{stroke:#3b4350;stroke-width:50}
+.route-road-surface{stroke:#5b6573;stroke-width:42}
+.route-road-line{stroke:#ffd65a;stroke-width:6}
+.high-contrast-play .route-road-edge,.high-contrast-play .route-road-surface{stroke:#000}
+@media (forced-colors:active){.route-road-edge{stroke:CanvasText}}
 .route-cell.is-hint{outline:4px dashed #d6503f;outline-offset:-4px}
 .sort-items,.sort-bins{display:flex;flex-wrap:wrap;gap:.5rem;margin:.8rem 0}
 .sort-items{display:grid;grid-template-columns:repeat(auto-fill,minmax(9.4rem,1fr))}

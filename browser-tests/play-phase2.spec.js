@@ -84,6 +84,10 @@ test("bus route level 1 can be finished with arrow keys and Enter",async({page})
   await game.locator('[data-cell="0"]').focus();
   for(let i=0;i<4;i++){ await page.keyboard.press("ArrowRight"); await page.keyboard.press("Enter"); }
   await expect(game.locator(".game-status")).toHaveText("The bus can get to the library!");
+  // The road runs side to side here, so the tiles do too.
+  const tile=game.locator('[data-cell="2"]');
+  await expect(tile).toHaveAttribute("aria-label","Road, row 1, column 3, joins right and left");
+  await expect(tile.locator(".route-road-line")).toHaveAttribute("d","M100 50Q50 50 0 50");
   await game.getByRole("button",{name:"Next level"}).click();
   await expect(game.locator("h3")).toContainText("Level 2 of 8");
 });

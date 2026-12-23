@@ -80,7 +80,7 @@ async function open(page,route){
       else if(kind==="dsp"){
         home();
         practiceLanguage.set("en");
-        openDSP([...scenarios,K.partner].find(graph=>graph.id===id));
+        openDSP(scenarios.find(graph=>graph.id===id));
         const press=label=>[...document.querySelectorAll("#screen button")].find(b=>b.textContent.trim()===label).click();
         press(scenario.nodes[scenario.start].choices[0].label); press("See another response");
         if(thing==="ending") press(scenario.nodes[state.node].choices[1].label);

@@ -32,6 +32,8 @@ Also new: the chapter list has pictures, each job has a button to its hands-on t
 
 **One older section is gone.** "Interactive Workplace" (an older grocery store, café and library on the All activities page) did what newer activities do better, and Sean agreed to remove it. The walkable town has a grocery store with a stockroom. The job tasks cover the milk shelf, library books and the café. "Hands-on practice" keeps the message board, two-button scanning and own words. `src/world.js` and `src/workplace.js` are deleted, and "When communication is misunderstood" now sits with the other five staff scenarios in `src/data.js`. The other older sections stay.
 
+**Bus route puzzle:** Sean saw that the road only ran up and down. Each tile had one fixed stripe. `routeGame.joins()` now says which sides a square meets, and `roadPiece()` in `src/ui-games.js` draws the straight, curve, T, crossing or end. The answer check uses the same function, so the picture and the result can't disagree. The square's spoken name says which sides join.
+
 **Next**
 
 1. **Voices:** 68 stories have a recording (the groups in `scripts/story-voices.js`). The other 320, with all the new ones, are read by the device's own voice. That is on purpose: a recorded story is about 0.25 MB, the repository is at 42 MB, and jsDelivr stops serving it at 50 MB. The "Story voices" workflow now records only stories whose words changed. Before today it made all 68 again each time, and each round stayed in the history. The saved screen pictures are up to date.

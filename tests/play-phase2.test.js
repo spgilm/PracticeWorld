@@ -119,6 +119,22 @@ test("every bus route level has a working known solution, and broken roads don't
   assert.equal(route.hint(route.start(0)),1);
 });
 
+test("a road tile turns to meet the squares next to it",()=>{
+  const level=route.levels[0], sides=(roads,i)=>route.joins(level,roads,i).map(([side])=>side);
+  assert.deepEqual(sides([2],2),[],"on its own");
+  assert.deepEqual(sides([1,2],1),["right","left"],"side to side, between home and more road");
+  assert.deepEqual(sides([2,3],2),["right"],"the end of a road");
+  assert.deepEqual(sides([6,12],6),["up","down"],"up and down");
+  assert.deepEqual(sides([1,7],1),["down","left"],"a corner");
+  assert.deepEqual(sides([1,2,7],1),["right","down","left"],"three ways");
+  assert.deepEqual(sides([13,14,15,20],14),["right","down","left"]);
+  assert.deepEqual(sides([6],6),["up"],"the end of one row does not join the start of the next");
+  assert.deepEqual(sides([1],2),[],"an empty square has no road");
+  assert.deepEqual(sides([1],0),["right"],"home joins its road");
+  // Both sides of a join agree, on every level.
+  for(const l of route.levels) l.solution.forEach(i=>route.joins(l,l.solution,i).forEach(([,next])=>assert.ok(route.joins(l,l.solution,next).some(([,back])=>back===i),l.id+" "+i)));
+});
+
 test("Sort it: every item has exactly one real bin; a wrong bin only gives a hint",()=>{
   for(const [id,set] of Object.entries(sort.sets)){
     for(const item of set.items){ assert.equal(set.bins.filter(b=>b[0]===item[3]).length,1,id+" "+item[0]); assert.ok(item[4]); }
