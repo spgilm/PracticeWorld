@@ -12,22 +12,6 @@ font:1.0625rem/1.55 system-ui,sans-serif}
 /* "Larger text" grows the root size, so every size in em or rem follows. */
 html.large-text{
 font-size:129.4%}
-header{
-display:flex;
-align-items:center;
-flex-wrap:wrap;
-gap:1rem;
-background:#153e37;
-color:white;
-padding:1rem max(1rem,calc((100% - 980px)/2))}
-header span{
-flex:1;
-min-width:10rem}
-.brand{
-font-weight:800;
-color:white;
-text-decoration:none;
-font-size:1.4em}
 main{
 max-width:980px;
 margin:auto;
@@ -123,8 +107,6 @@ min-height:1em}
 li{
 margin:.6rem 0}
 @media(max-width:450px){
-header{
-gap:.5rem}
 .board{
 grid-template-columns:repeat(2,minmax(0,1fr))}
 }
@@ -256,7 +238,6 @@ margin:0}
 max-width:100%;
 text-align:center}
 
-
 /* 04 · Spatial grid and room themes */
 .spatial-map{
 display:grid;
@@ -367,7 +348,6 @@ animation:none!important;
 transition:none!important}
 }
 
-
 /* 05 · Room tasks, avatars and furniture */
 .room-task{
 border:1px solid #a6bbae;
@@ -409,7 +389,6 @@ border-color:#53786e}
 .sprite-object[data-object="Boxes"]{
 background:linear-gradient(90deg,#bc8e58 43%,#e9cf9a 44% 56%,#bc8e58 57%);
 border-color:#8a6740}
-
 
 /* 06 · Audio access and contextual interaction */
 dialog.audio-tools{
@@ -481,7 +460,6 @@ width:100%;
 max-width:100%}
 .audio-tools [role=status]{
 overflow-wrap:anywhere}
-
 
 /* 07 · Launcher and picture-mode presentation */
 .hero{

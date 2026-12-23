@@ -1,5 +1,5 @@
 /**
- * ui-picture-tiles.js — Big buttons that show the place they lead to. Used on Home, Places, Play, Skills and Staff.
+ * ui-picture-tiles.js — Big buttons that show the place they lead to. Used on every page of the main menu.
  * Scenes are drawn only when a tile comes near the screen, so a page of thirty pictures still opens fast.
  * The picture is decoration: the button's own words stay its name.
  */

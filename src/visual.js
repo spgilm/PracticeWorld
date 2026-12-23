@@ -46,9 +46,7 @@
     if (/^(Go to |Move (?!my )|Explore on foot)/i.test(label)) return icon("move");
     if (/^(Take a break|Pause practice)$/i.test(label)) return icon("pause");
     if (/^Resume /i.test(label)) return icon("resume");
-    if (/^(End practice|Choose a scenario)$/i.test(label)) return icon("back");
-    if (/^Open talk board$/i.test(label)) return icon("talk");
-    if (/^Play preferences$/i.test(label)) return icon("settings");
+    if (/^End practice$/i.test(label)) return icon("back");
     return "";
   }
   function decorate(b, symbol) {

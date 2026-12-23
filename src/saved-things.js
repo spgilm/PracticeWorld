@@ -121,6 +121,7 @@ const savedThings = (() => {
         keys: [
           "display.v1",
           "larger-text.v1",
+          "sound-tools.v1",
           "reading.v1",
           "choices.v1",
           "simple.v1",
@@ -162,7 +163,7 @@ const savedThings = (() => {
         type: "choice",
         title: "Privacy choices",
         about: "The setup lock, not being counted, and using your voice.",
-        stays: "Change these in Play preferences.",
+        stays: "Change these in Settings.",
         keys: ["setup-lock", "no-count.v1", "speech-input.v1", "ai-partner.v1"]
       },
       {

@@ -20,15 +20,11 @@ const searchKinds = Object.freeze({
   course: ["Staff courses", id => openStaffAcademy(id)],
   setting: ["Settings", id => openSetting(id)]
 });
-/** Opens Play preferences at one setting, or runs it if it is an action. */
+/** Opens Settings at one setting, or runs it if it is an action. */
 function openSetting(label) {
   const action = practiceSettings.list().find(s => s.label === label && s.type === "action");
   if (action) {
     action.run();
-    return;
-  }
-  if (label === "Larger text") {
-    document.getElementById("large").focus();
     return;
   }
   document.querySelector("[aria-controls=play-preferences]").click();
@@ -93,7 +89,7 @@ function searchEntries() {
     album: "pictures photos",
     "ai-partner": "computer chat"
   };
-  const skills = playCorner.groups.filter(g => g.page === "skills").flatMap(g => g.ids);
+  const skills = pageTopics.practice.flatMap(t => [...t.tiles, ...(t.more || [])].map(pageTopics.idOf));
   for (const t of playCorner.tiles)
     rows.push({
       type: skills.includes(t.id) ? "skill" : "tile",

@@ -110,7 +110,7 @@ function pausePracticeSession() {
       kitchen = kitchenKit.transition(kitchen, { type: "pause" });
       break;
     case "home":
-      announce("Choose a scenario whenever you're ready.");
+      announce("Take your time. Pick something whenever you're ready.");
       return;
     case "my-day":
       stopSpeech();

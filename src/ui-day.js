@@ -132,6 +132,26 @@ const dayWorkspace = (() => {
     return card;
   }
 
+  /** Now and Next in one button, for the top of Home. It opens the picture steps. My day has the rest. */
+  function nowStrip() {
+    const { first, then, allDone } = kit.getFirstThenActivities(currentDay().rows, { nextIncomplete: true }),
+      card = el("section", undefined, "now-strip"),
+      words = el("span", undefined, "now-strip-text");
+    card.setAttribute("aria-label", "Now and next");
+    if (!first) {
+      const plan = button(allDone ? "All done for today" : "Plan my day", openMyDay, "now-strip-main");
+      card.append(plan);
+      return card;
+    }
+    const main = button(first.label, () => openSteps(first.id), "now-strip-main");
+    words.append(el("span", "Now", "vs-badge vs-badge-small"), el("strong", first.label));
+    if (then) words.append(el("span", "Next: " + then.label, "now-strip-next"));
+    main.replaceChildren(activityPicture(first, "now-strip-pic"), words);
+    main.setAttribute("aria-label", "Now: " + first.label + ". Show steps." + (then ? " Next: " + then.label + "." : ""));
+    card.append(main);
+    return card;
+  }
+
   function openMyDay() {
     stepping = null;
     editing = false;
@@ -835,6 +855,7 @@ const dayWorkspace = (() => {
     showStaff,
     showHelp,
     nowCard,
+    nowStrip,
     openMyDay,
     openSteps,
     addToDay,

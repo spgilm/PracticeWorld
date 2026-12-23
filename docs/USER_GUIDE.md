@@ -14,7 +14,7 @@ At the top of every page:
 - **Larger text** makes all the words bigger.
 - **Start with audio** turns on the sound. Nothing speaks before you ask.
 - **Open talk board** gives you words and pictures to talk with.
-- **Play preferences** is where you change how things look, sound and work.
+- **Settings** is where you change how things look, sound and work.
 - **Find something** searches everything.
 
 Under that are six pages.
@@ -74,7 +74,7 @@ A plan for your day in pictures.
 
 ## Make it work for you
 
-All of this is in **Play preferences**.
+All of this is in **Settings**.
 
 | If you want | Look for |
 | --- | --- |
@@ -91,7 +91,7 @@ Press **?** on a keyboard to see the shortcuts.
 
 ## What is kept
 
-What you make or choose stays on this device. **Play preferences → What is saved here** shows all of it, and you can delete any of it. If you delete something by mistake, press **Undo**.
+What you make or choose stays on this device. **Settings → What is saved here** shows all of it, and you can delete any of it. If you delete something by mistake, press **Undo**.
 
 - **More than one person on this device?** Use **Who's playing?** Each player has their own things.
 - **A copy to keep:** **Back up or move my data** makes a file.

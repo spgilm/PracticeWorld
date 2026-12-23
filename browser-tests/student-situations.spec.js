@@ -3,7 +3,7 @@ test.use({storageState:{cookies:[],origins:[]}});
 const click=(root,name)=>root.getByRole("button",{name,exact:true}).click();
 async function start(page){
  await page.setViewportSize({width:320,height:800});
- await page.goto("http://127.0.0.1:8000/");
+ await page.goto("http://127.0.0.1:8000/#go=page:people");
  await click(page,"Practice real situations");
  return page.getByRole("dialog",{name:"Practice real situations"});
 }

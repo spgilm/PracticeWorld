@@ -1,7 +1,7 @@
 /**
  * deep-link.js — Links that open the app straight to one screen, so a visitor can be pointed at
  * the best parts: #go=story:bus-late, #go=place:cafe, #go=game:garden, #go=course:seizure,
- * #go=page:staff, #go=open:paint, #go=demo, #go=tour, #go=visit. Only known ids are accepted; anything else goes Home.
+ * #go=page:staff, #go=page:at-home, #go=open:paint, #go=demo, #go=tour, #go=visit. Only known ids are accepted; anything else goes Home.
  */
 const deepLink = (() => {
   const kinds = ["story", "place", "game", "course", "page", "open"];
@@ -55,7 +55,7 @@ function deepLinkKnown() {
     place: (globalThis.dayKit?.catalog || []).map(c => c[0]),
     game: (globalThis.dayKit?.games || []).map(g => g[0]),
     course: (typeof staffAcademy !== "undefined" ? staffAcademy.courses : []).map(c => c.id),
-    page: ["home", "places", "play", "skills", "staff", "all"],
+    page: ["places", "skills", ...mainPages.keys()],
     open: [
       ...Object.keys(linkedScreens),
       ...(globalThis.playCorner || (typeof playCorner !== "undefined" ? playCorner : { tiles: [] })).tiles.map(t => t.id)
@@ -107,7 +107,7 @@ function openDeepLink() {
   else if (kind === "tour") openTour();
   else if (kind === "visit") openVisit();
   else if (kind === "about") location.href = "about.html";
-  else if (kind === "page") document.querySelector('#screen button[data-page="' + id + '"]')?.click();
+  else if (kind === "page") mainPages.show(id);
   else if (kind === "place" || kind === "game") launchPractice(id);
   else if (kind === "story") openSkillsPractice(id);
   else if (kind === "course") openStaffAcademy(id);

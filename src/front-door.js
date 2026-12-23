@@ -7,7 +7,7 @@ const frontDoor = (() => {
     ["supporter", "I'm a supporter or family member", "Set things up, see what was practiced and help."],
     ["staff", "I'm staff", "Short courses, state rules, a practice shift and a note coach."]
   ];
-  /** Home page tab for a role. Unknown roles go Home. */
+  /** The page a role starts on. Unknown roles go Home. */
   const landingFor = role => (role === "staff" ? "staff" : role === "supporter" ? "supporter" : "home");
   /** Show the front door on a first visit, never in automated test browsers unless asked with #welcome. */
   function shouldShow({ role, webdriver, hash }) {

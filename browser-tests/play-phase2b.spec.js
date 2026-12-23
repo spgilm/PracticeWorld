@@ -27,6 +27,7 @@ test("a forced date shows the right town event banner, and going adds a photo",a
   await page.clock.setFixedTime(new Date(2026,6,8,10,0));
   await page.goto(url);
   const expected=await page.evaluate(()=>townEvents.eventFor(new Date()).title);
+  await page.locator("#screen .page-more>summary").click();
   const banner=page.getByRole("region",{name:"This week in town"});
   await expect(banner).toContainText(expected);
   await banner.getByRole("button",{name:/^Go to/}).click();

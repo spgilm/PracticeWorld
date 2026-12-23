@@ -4,7 +4,7 @@ const url="http://127.0.0.1:8000/";
 
 test("walk from the town square to the pharmacy, finish a story and add the routine",async({page})=>{
   await page.goto(url);
-  await page.getByRole("button",{name:"Explore the town",exact:true}).click();
+  await page.evaluate(()=>openTownWalk());
   await page.getByRole("button",{name:"Go to Town square"}).click();
   await page.getByRole("button",{name:"Walk to Main Street"}).click();
   await page.locator('dialog.main-street [data-place="pharmacy"]').click();

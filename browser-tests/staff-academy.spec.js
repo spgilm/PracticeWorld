@@ -7,7 +7,7 @@ const press=(root,name)=>root.getByRole("button",{name,exact:true}).click();
 test("staff academy teaches, practices and checks a Massachusetts reporting course",async({page})=>{
   await page.setViewportSize({width:390,height:844});
   await page.goto(url);
-  await press(page,"Staff");
+  await press(page,"For staff and supporters");
   await press(page,"Staff academy");
   const dialog=page.getByRole("dialog",{name:"Staff academy"});
   await expect(dialog.getByRole("heading",{name:"Courses · 0 of 47 complete"})).toBeVisible();

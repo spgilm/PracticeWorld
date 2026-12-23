@@ -6,23 +6,20 @@ const press=(root,name)=>root.getByRole("button",{name,exact:true}).click();
 
 test("home pages use all-ages wording",async({page})=>{
   await page.goto(url);
-  for(const name of ["Home","Places","Play","Skills","Staff","All activities"]){
-    await press(page,name);
+  for(const key of await page.evaluate(()=>mainPages.keys())){
+    await page.evaluate(k=>mainPages.show(k),key);
     expect(await page.locator("#screen").innerText()).not.toMatch(/\bstudents?\b/i);
   }
-  await press(page,"Home");
-  await expect(page.getByRole("button",{name:"Explore the town",exact:true})).toBeVisible();
 });
 
 test("place cards and practice thumbnails show people of different ages",async({page})=>{
   await page.goto(url);
-  await press(page,"Staff");
+  await page.evaluate(()=>mainPages.show("all"));
   await page.getByText("Staff training — play as a support professional").click();
   const residence=page.getByRole("button",{name:"Explore the staff residence",exact:true});
   await expect(residence.locator(".scene-person")).toHaveCount(2);
   await expect(residence.locator('.scene-person[data-age="older"]')).toHaveCount(1);
   await expect(residence.locator('.scene-person [class*="avatar-mouth-open"]')).toHaveCount(0);
-  await press(page,"Home");
   await press(page,"Practice real situations");
   const dialog=page.getByRole("dialog",{name:"Practice real situations"});
   await expect(dialog.locator(".lesson-entry .scene-person").first()).toBeVisible();
@@ -31,7 +28,7 @@ test("place cards and practice thumbnails show people of different ages",async({
 test("the avatar studio offers an age look, white hair, a cane and a communication device",async({page})=>{
   await page.setViewportSize({width:320,height:900});
   await page.goto(url);
-  await press(page,"Customize my avatar");
+  await page.evaluate(()=>openAvatarEditor());
   const preview=page.locator(".avatar-editor-preview svg[data-character=Player]");
   await press(page,"Age look");
   await press(page,"Older adult");
@@ -50,7 +47,8 @@ test("the avatar studio offers an age look, white hair, a cane and a communicati
 test("wheelchair users appear in scenes and can be chosen in the avatar studio",async({page})=>{
   await page.setViewportSize({width:360,height:860});
   await page.goto(url);
-  await press(page,"Work and community skills");
+  await page.evaluate(()=>mainPages.show("at-work"));
+  await press(page,"Stories");
   const dialog=page.getByRole("dialog",{name:"Work and community practice"});
   await group(dialog,"On the job");
   await expect(dialog.locator('[data-story="skill-first-day"] .scene-person[data-mobility="wheelchair"]')).toHaveCount(1);
@@ -62,7 +60,7 @@ test("wheelchair users appear in scenes and can be chosen in the avatar studio",
   const box=await scene.boundingBox();
   expect(box.width/box.height).toBeLessThanOrEqual(2.05);
   await page.keyboard.press("Escape");
-  await press(page,"Customize my avatar");
+  await page.evaluate(()=>openAvatarEditor());
   const preview=page.locator(".avatar-editor-preview svg[data-character=Player]");
   await expect(preview).toHaveAttribute("data-mobility","walking");
   await press(page,"Mobility");
@@ -76,7 +74,7 @@ test("wheelchair users appear in scenes and can be chosen in the avatar studio",
 
 test("games and the town map show people in their own places",async({page})=>{
   await page.goto(url);
-  await press(page,"Play");
+  await page.evaluate(()=>mainPages.show("all"));
   await press(page,"Make a café snack");
   await expect(page.locator('.cafe-play-welcome .game-stage svg[data-setting="cafe"] .scene-person')).toHaveCount(2);
   await press(page,"Leave café");
@@ -86,7 +84,7 @@ test("games and the town map show people in their own places",async({page})=>{
   await press(page,"Grow a garden");
   await expect(page.locator('.world-panel .game-stage svg[data-setting="garden"] .scene-person')).toHaveCount(2);
   await page.goto(url);
-  await press(page,"Explore the town");
+  await page.evaluate(()=>openTownWalk());
   await expect(page.locator('.map-tile[data-place="checkout"] svg[data-setting="checkout"] .scene-person')).toHaveCount(1);
   await expect(page.locator('.map-tile[data-place="stock"] svg[data-setting="warehouse"]')).toHaveCount(1);
   await expect(page.getByRole("button",{name:"Make a sandwich"}).locator("svg.daily-art")).toBeVisible();

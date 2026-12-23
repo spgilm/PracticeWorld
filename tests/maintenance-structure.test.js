@@ -41,8 +41,8 @@ test("extracted renderer ownership is unique and each feature loads after its do
   }
 });
 
-test("the adventures load when one is picked, and Home lists each one by its real name", () => {
-  const { lazy } = require("../src/loader.js"), { adventures } = require("../src/adventures.js"), shell = read("src/app.js");
+test("the adventures load when one is picked, and the long list has each one by its real name", () => {
+  const { lazy } = require("../src/loader.js"), { adventures } = require("../src/adventures.js"), shell = read("src/ui-everything.js");
   assert.deepEqual(lazy.adventures, ["src/adventures.js", "src/ui-adventure.js"]);
   assert.match(read("src/ui-adventure.js"), /^function renderAdventure\(/m);
   for (const a of adventures) assert.ok(shell.includes('["' + a.id + '", "' + a.title + '"]'), a.id);

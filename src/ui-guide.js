@@ -65,7 +65,7 @@ function guideCard() {
     v.hidden = true;
     guideState.save(v);
     card.remove();
-    announce("Gus is hidden. You can bring him back in Play preferences.");
+    announce("Gus is hidden. You can bring him back in Settings.");
   });
   for (const b of [read, next, hide]) b.dataset.secondaryScan = "true";
   const actions = el("div", undefined, "guide-actions");

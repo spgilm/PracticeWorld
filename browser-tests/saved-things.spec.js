@@ -6,7 +6,7 @@ test("see what is saved, keep it, then delete one kind",async({page})=>{
   await page.setViewportSize({width:360,height:780});
   await page.goto(url);
   await page.evaluate(()=>{ localStorage.setItem("practiceworld.my-stories.v1",'{"list":["skill-first-day"],"notes":{}}'); localStorage.setItem("practiceworld.songs.v1","[]"); });
-  await press(page,"Play preferences"); await press(page,"What is saved here");
+  await press(page,"Settings"); await press(page,"What is saved here");
   const d=page.getByRole("dialog",{name:"What is saved here"}), stories=d.getByRole("region",{name:"Stories",exact:true});
   await expect(stories).toContainText("Saved places, your list"); await expect(d.getByRole("region",{name:"Privacy choices"}).getByRole("button")).toHaveCount(0);
   expect(await d.evaluate(el=>el.scrollWidth<=el.clientWidth+1)).toBe(true);

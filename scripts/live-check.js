@@ -29,7 +29,7 @@ const base = process.env.LIVE_URL || "https://practiceworld.onrender.com/";
   };
   await check("Home opens", async () => {
     await page.goto(base);
-    await page.locator('#screen button[data-page="play"]').waitFor();
+    await page.locator('.main-menu button[data-page="play"]').waitFor();
     return "build " + (await page.evaluate(() => practiceBuild.commit));
   });
   await check("Staff academy opens from the CDN", async () => {

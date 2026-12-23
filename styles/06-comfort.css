@@ -72,7 +72,7 @@ body.dwell-on :is(button,select,summary){min-height:56px}
 .offline-tools progress[hidden]{display:none}
 
 /* Small layout fixes found by the screen pictures (item 99) */
-header #audio-start{text-align:center}
+
 /* Play preferences: a short list of groups first, then two columns where there is room. */
 #play-preferences .pref-jump{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 6px}
 #play-preferences .pref-jump button{flex:1 1 9.5rem;min-height:48px;margin:0;padding:8px 10px;text-align:center;font-size:.95em;background:#eef4fb;overflow-wrap:break-word}

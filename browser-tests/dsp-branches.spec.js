@@ -4,7 +4,7 @@ test.use({ storageState: { cookies: [], origins: [] }, viewport: { width: 390, h
 
 test("legacy DSP alternate response changes the decision tree, can be reversed, paused, and replayed", async ({ page }) => {
   await page.goto(url);
-  await page.getByRole("button", { name: "All activities", exact: true }).click();
+  await page.evaluate(() => mainPages.show("all"));
   const folded = page.locator('details[data-catalog="dsp-academy"]:not([open]) > summary');
   if (await folded.count()) await folded.click();
   await page.getByRole("button", { name: /A change of plans/ }).click();
@@ -31,12 +31,12 @@ test("legacy DSP alternate response changes the decision tree, can be reversed, 
   await screen.getByRole("button", { name: "Replay", exact: true }).click();
   await expect(screen.getByRole("button", { name: initial, exact: true })).toBeVisible();
   await screen.getByRole("button", { name: "End practice", exact: true }).click();
-  await expect(screen.getByRole("heading", { name: "Choose a practice experience" })).toBeFocused();
+  await expect(screen.getByRole("heading", { name: "Everything", level: 2 })).toBeFocused();
 });
 
 test("legacy staff language switches the same authored branch without discarding its history", async ({ page }) => {
   await page.goto(url);
-  await page.getByRole("button", { name: "All activities", exact: true }).click();
+  await page.evaluate(() => mainPages.show("all"));
   const folded = page.locator('details[data-catalog="dsp-academy"]:not([open]) > summary');
   if (await folded.count()) await folded.click();
   await page.getByRole("button", { name: /The missing note/ }).click();
@@ -66,7 +66,7 @@ test("legacy staff language switches the same authored branch without discarding
 
 test("the misunderstood-message scenario opens and moves on with the keyboard", async ({ page }) => {
   await page.goto(url);
-  await page.getByRole("button", { name: "All activities", exact: true }).click();
+  await page.evaluate(() => mainPages.show("all"));
   const folded = page.locator('details[data-catalog="dsp-academy"]:not([open]) > summary');
   if (await folded.count()) await folded.click();
   await page.getByRole("button", { name: /When communication is misunderstood/ }).focus();

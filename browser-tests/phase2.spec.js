@@ -6,7 +6,8 @@ const press=(root,name)=>root.getByRole("button",{name,exact:true}).click();
 
 test("job tracks show a routine and stories, and the routine opens in My day",async({page})=>{
   await page.goto(url);
-  await press(page,"Work and community skills");
+  await page.evaluate(()=>mainPages.show("at-work"));
+  await press(page,"Stories");
   const dialog=page.getByRole("dialog",{name:"Work and community practice"});
   await group(dialog,"Job tracks");
   await expect(dialog.locator(".track-entry")).toHaveCount(21);
@@ -26,7 +27,8 @@ test("job tracks show a routine and stories, and the routine opens in My day",as
 
 test("rights at work and coworker groups are there",async({page})=>{
   await page.goto(url);
-  await press(page,"Work and community skills");
+  await page.evaluate(()=>mainPages.show("at-work"));
+  await press(page,"Stories");
   const dialog=page.getByRole("dialog",{name:"Work and community practice"});
   await group(dialog,"Rights at work");
   await expect(dialog.locator(".lesson-entry")).toHaveCount(5);
@@ -40,7 +42,7 @@ test("rights at work and coworker groups are there",async({page})=>{
 test("interview studio gives feedback, runs a mock interview and saves strengths",async({page})=>{
   await page.addInitScript(()=>{window.print=()=>{window.__printed=(window.__printed||0)+1;};});
   await page.goto(url);
-  await press(page,"Skills");
+  await page.evaluate(()=>mainPages.show("find-job"));
   await press(page,"Interview studio");
   const dialog=page.getByRole("dialog",{name:"Interview studio"});
   await press(dialog,"What are you good at?");
@@ -66,7 +68,7 @@ test("interview studio gives feedback, runs a mock interview and saves strengths
 
 test("money practice: next dollar, paystub and weekly plan",async({page})=>{
   await page.goto(url);
-  await press(page,"Skills");
+  await page.evaluate(()=>mainPages.show("money"));
   await press(page,"Money practice");
   const dialog=page.getByRole("dialog",{name:"Money practice"});
   await expect(dialog.getByText("Sandwich costs $4.25.")).toBeVisible();

@@ -1,0 +1,169 @@
+/* 11-pages.css · The frame that is the same on every page, and the pages of the main menu.
+   The files load in the order of their numbers, and a later rule wins.
+
+   The frame: tools at the top (Find, Listen, Quiet, Settings) and the main menu (Home, My day, Practice, Play, Talk). On a phone
+   the menu is a bar at the bottom, where a thumb reaches it. Every button has a picture and a word, and none of them ever moves. */
+
+/* ---- Tools at the top ---- */
+body>header{
+ display:flex; align-items:center; justify-content:space-between; gap:14px;
+ padding:max(9px,env(safe-area-inset-top)) max(var(--gutter),env(safe-area-inset-right),calc((100% - 1096px)/2)) 9px max(var(--gutter),env(safe-area-inset-left),calc((100% - 1096px)/2));
+}
+body:not(.high-contrast-play)>header{background:#101f3b}
+.brand{display:flex; align-items:center; gap:.4rem; min-height:44px; color:#fff; font-size:1.6rem; font-weight:800; letter-spacing:-.045em; line-height:1.15; text-decoration:none}
+.brand svg{flex:none; width:44px; height:44px; color:#8ee2d3}
+.high-contrast-play .brand,.high-contrast-play .brand svg{color:#000}
+.header-tools{display:flex; gap:8px}
+.header-tools button{
+ display:flex; align-items:center; justify-content:center; gap:8px; text-align:center;
+ min-width:min-content; min-height:48px; margin:0; padding:6px 14px;
+ border:1px solid #60738f; border-radius:14px; background:#1c3150; color:#fff; box-shadow:none;
+ font-size:.98rem; font-weight:650; line-height:1.2; overflow-wrap:normal;
+}
+.header-tools button:hover{background:#294468; box-shadow:0 0 0 2px #b5ece9}
+/* Listening is on: this button stops it. */
+.header-tools .is-on{background:#a6ebdc; border-color:#a6ebdc; color:#103641}
+.header-tools .is-on:hover{background:#c5f5ea}
+body:not(.high-contrast-play)>header :focus-visible{outline-color:#ffcc83!important; box-shadow:none!important}
+
+/* ---- Main menu ---- */
+.main-menu{display:flex; justify-content:center; gap:8px; padding:8px var(--gutter); background:#fff; border-bottom:1px solid #cfdbe7}
+.main-menu button{
+ position:relative; display:flex; align-items:center; justify-content:center; gap:9px; text-align:center;
+ flex:0 1 11.5rem; min-width:min-content; min-height:52px; margin:0; padding:6px 12px;
+ border:2px solid transparent; border-radius:14px; background:transparent; color:#22405f; box-shadow:none;
+ font-size:1.06rem; font-weight:700; line-height:1.2;
+}
+.main-menu .tool-icon{width:1.6em; height:1.6em}
+.main-menu button:hover{background:#edf4fa; border-color:#7f9ab4}
+/* Where you are: a filled box and a line under the word, so it shows without color, too. */
+.main-menu button[aria-current]{
+ background:#163e64; color:#fff;
+ text-decoration:underline; text-decoration-thickness:3px; text-underline-offset:.28em;
+}
+.high-contrast-play .main-menu button[data-page][aria-current]{background:#000!important; color:#fff!important}
+@media(max-width:700px) and (min-height:481px){
+ .main-menu{
+  position:fixed; inset:auto 0 0; z-index:50; justify-content:space-between; gap:2px;
+  padding:5px max(5px,env(safe-area-inset-right)) max(5px,env(safe-area-inset-bottom)) max(5px,env(safe-area-inset-left));
+  border:0; border-top:1px solid #b9c9d8; box-shadow:0 -4px 16px #14334412;
+ }
+ .main-menu button{flex:1 1 0; flex-direction:column; gap:3px; min-height:58px; padding:5px 2px; font-size:.86rem}
+ .main-menu .tool-icon{width:25px; height:25px}
+ /* The page ends above the bar, and so does anything that floats or gets the focus. */
+ body{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
+ html{scroll-padding-bottom:84px}
+ body>:is(.sticker-card,.load-retry){bottom:calc(80px + env(safe-area-inset-bottom))}
+ body>.visit-card{inset:auto 12px calc(80px + env(safe-area-inset-bottom))}
+}
+@media(max-width:600px){
+ body>header{gap:6px}
+ /* The logo stands for the name here. The name stays for screen readers, and it is in the picture on Home. */
+ .brand-name{position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap}
+ .header-tools{flex:1; justify-content:flex-end; gap:5px; max-width:21rem}
+ .header-tools button{flex:1 1 0; flex-direction:column; gap:3px; min-height:52px; padding:5px 4px; font-size:.86rem}
+ .header-tools .tool-icon{width:21px; height:21px}
+}
+/* Low screens, such as a phone on its side: words beside pictures, and nothing sticks. */
+@media(max-height:480px){.main-menu{padding-block:4px} .main-menu button{min-height:46px}}
+@media(min-width:701px) and (min-height:640px){
+ .main-menu{position:sticky; top:0; z-index:40}
+ html{scroll-padding-top:84px}
+}
+@media print{.main-menu,.screen-tools{display:none}}
+
+/* ---- Back and Pause: one row above whatever is open, always in the same place ---- */
+.screen-tools{display:flex; justify-content:space-between; gap:10px; margin:12px 0 0}
+.screen-tools:not(:has(>button:not([hidden]))){display:none}
+.screen-tools button{
+ display:flex; align-items:center; justify-content:center; gap:8px; min-height:48px; margin:0; padding:6px 18px 6px 14px;
+ border:1px solid #8ba3b9; border-radius:14px; background:#fff; color:var(--ink); font-size:1.02rem; font-weight:700;
+}
+.screen-tools button[hidden]{display:none}
+.screen-tools #pause{margin-left:auto}
+.screen-tools button:hover{background:#edf4fa; border-color:#214f84}
+
+/* ---- The pages ---- */
+main:has(.world-home){padding-top:14px}
+.world-home:not([data-page=home]) #screen-title{
+ position:static; width:auto; height:auto; overflow:visible; clip-path:none;
+ margin:6px 0 4px; font-size:clamp(1.6rem,4.5vw,2.15rem); font-weight:800; letter-spacing:-.03em; line-height:1.15; color:var(--ink);
+}
+.world-home>.page-ask{margin:0 0 14px; padding:0; border:0; background:none; font-size:1.1rem; color:#40566d}
+
+/* Pictures to pick from. Each takes an equal share of its row, and the last row stretches, so there are no holes. */
+.page-tiles{--in-row:4; --gap:16px; --picture:142px; display:flex; flex-wrap:wrap; gap:var(--gap); margin:12px 0 18px}
+.page-tiles:is([data-count="3"],[data-count="5"],[data-count="6"],[data-count="9"]){--in-row:3; --picture:150px}
+#screen .page-tiles .page-tile{flex:1 1 calc((100% - (var(--in-row) - 1)*var(--gap))/var(--in-row) - 1px); width:auto; min-width:0; border-radius:18px}
+#screen .page-tiles .picture-figure{flex:none; aspect-ratio:auto; height:var(--picture)}
+#screen .page-tiles .launch-label{flex:1; justify-content:center; min-height:56px; padding:9px 8px; font-size:1.08rem; line-height:1.25; overflow-wrap:break-word}
+@media(max-width:900px){.page-tiles:is([data-count="4"],[data-count="7"],[data-count="8"]){--in-row:2; --picture:150px}}
+@media(max-width:600px){
+ .page-tiles,.page-tiles:is([data-count="5"],[data-count="6"],[data-count="7"],[data-count="8"]){--in-row:2; --gap:10px; --picture:86px; margin:10px 0 14px}
+ .page-tiles[data-count="9"]{--in-row:3; --gap:8px; --picture:76px}
+ #screen .page-tiles .launch-label{min-height:50px; padding:6px 5px; font-size:1rem}
+ #screen .page-tiles[data-count="9"] .launch-label{font-size:.96rem}
+ .world-home>.page-ask{margin-bottom:8px; font-size:1.02rem}
+ .world-home:not([data-page=home]) #screen-title{margin-top:2px}
+}
+/* With larger or wider letters a third of a phone is too narrow for "Out and about". */
+@media(max-width:600px){body:is(.large,.letters-wider,.big-buttons) .page-tiles[data-count="9"]{--in-row:2; --picture:86px}}
+/* One column, for people who asked for it (Settings): the picture goes beside the words. */
+body.wide-controls .page-tiles{flex-direction:column}
+body.wide-controls #screen .page-tiles .page-tile{flex:none; flex-direction:row; align-items:center}
+body.wide-controls #screen .page-tiles .picture-figure{width:38%; height:96px}
+body.text-first #screen .page-tiles .launch-label{min-height:68px}
+
+/* Smaller buttons under the pictures, and the box for everything that isn't a main choice. */
+.page-links{display:flex; flex-wrap:wrap; gap:10px; margin:0 0 14px}
+#screen .page-link{
+ flex:1 1 12rem; display:flex; align-items:center; justify-content:center; width:auto; min-width:min-content; max-width:100%; min-height:50px; margin:0; padding:8px 14px;
+ border:1px solid #9db2c5; border-radius:14px; background:#fff; color:var(--ink); box-shadow:none; font-size:1rem; font-weight:650; text-align:center;
+}
+#screen .page-link:hover{background:#edf4fa; border-color:#214f84}
+.world-home>.page-link{width:100%}
+.page-more{margin:0 0 12px; border:1px solid #9db2c5; border-radius:14px; background:#fff}
+.page-more>summary{display:flex; align-items:center; justify-content:center; gap:.55em; min-height:50px; padding:8px 14px; border-radius:13px; color:var(--ink); font-weight:650; list-style:none; cursor:pointer}
+.page-more>summary::-webkit-details-marker{display:none}
+.page-more>summary::after{content:""; width:.55em; height:.55em; border:solid currentColor; border-width:0 2.5px 2.5px 0; transform:translateY(-25%) rotate(45deg)}
+.page-more[open]>summary::after{transform:translateY(20%) rotate(225deg)}
+.page-more>summary:hover{background:#edf4fa}
+.page-more-body{padding:4px 14px 14px}
+.page-favorites h3{margin:4px 0 0; font-size:1.15rem}
+
+/* Home: the street, what is happening now, and four big choices. */
+.world-home[data-page=home] .town-hero{min-height:200px; margin-bottom:14px}
+.world-home[data-page=home] .town-hero-copy p{font-size:clamp(1.5em,3vw,2.2em)}
+.now-strip{margin:0}
+#screen .now-strip-main{
+ display:flex; align-items:center; gap:16px; width:100%; max-width:none; min-height:84px; margin:0; padding:9px 16px 9px 10px;
+ border:2px solid #8db4d6; border-radius:18px; background:#e9f4ff; color:var(--ink); box-shadow:var(--lift); text-align:left; font-size:1.05rem;
+}
+#screen .now-strip-main:not(:has(.now-strip-text)){justify-content:center; font-size:1.25rem; font-weight:750}
+#screen .now-strip-main:hover{background:#d9ecff; border-color:#214f84}
+.now-strip-pic{display:grid; place-items:center; flex:none; width:68px; height:68px; border-radius:14px; background:#fff; font-size:2.4rem; line-height:1; overflow:hidden}
+.now-strip-pic :is(img,svg){width:100%; height:100%; object-fit:contain}
+.now-strip-text{display:grid; grid-template-columns:auto minmax(0,1fr); align-items:center; gap:3px 10px; min-width:0}
+.now-strip-text strong{font-size:1.35rem; line-height:1.2; overflow-wrap:break-word}
+.now-strip-next{grid-column:1/-1; font-size:1rem; font-weight:600; color:#3b5168}
+@media(min-width:900px){
+ .world-home[data-page=home] .page-more-body{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:start; gap:14px}
+ .world-home[data-page=home] .page-more-body>:is(.page-links,.try-today){grid-column:1/-1}
+}
+@media(max-width:600px){
+ .world-home[data-page=home] .town-hero{min-height:0; margin-bottom:10px}
+ .world-home[data-page=home] .town-hero-scene{aspect-ratio:3.1}
+ .world-home[data-page=home] .town-hero-copy{padding:7px 14px 10px}
+ .world-home[data-page=home] .town-hero-copy h3{font-size:.86rem}
+ .world-home[data-page=home] .town-hero-copy p{font-size:1.24rem}
+}
+.high-contrast-play :is(#screen .now-strip-main,.page-more,#screen .page-link){background:#fff; color:#000; border:2px solid #000; box-shadow:none}
+/* Simple Home has its own three buttons, so the menu bar waits until someone presses More or opens a page. */
+body:has(.simple-home) .main-menu{display:none}
+
+/* The tools for reading out loud stay folded at the bottom of the page. */
+#sound-tools{border:1px solid #c5d3e0; border-radius:14px; background:#fff}
+#sound-tools>summary{min-height:48px; padding:12px 16px; border-radius:13px; color:#2b4560; font-weight:650; text-align:center; cursor:pointer}
+#sound-tools[open]{padding-bottom:12px}
+#sound-tools .audio-quick{padding:0 12px}
+.high-contrast-play #sound-tools{border-color:#000}

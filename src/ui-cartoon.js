@@ -67,6 +67,11 @@ function toolIcon(key) {
     pet:"M6 16q6-13 12 0c4 7-3 5-6 4s-10 3-6-4M3 10v1m5-6v1m8-1v1m5 4v1",
     town:"M2 21h20M4 21V8h6v13M10 21V5l7-3v19m0-11h4v11M7 12v1m0 3v1m6-9v1m0 4v1",
     calm:"M12 21Q2 20 2 10q5 0 7 3M12 21q10-1 10-11-5 0-7 3M12 21Q4 11 12 3q8 8 0 18Z",
+    day:"M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.5 1.5m11.2 11.2 1.5 1.5m0-14.2-1.5 1.5M6.4 17.6l-1.5 1.5",
+    practice:"M5 4h14v17H5zM9 2h6v4H9zM8.5 13l2.5 2.5 4.5-5",
+    find:"M17 10.5a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0M15.5 15.5 21 21",
+    back:"M20 12H5m6-7-7 7 7 7",
+    phone:"M7 2h10v20H7zM11 18h2",
     quiet:"M5 18C0 6 13 7 20 3c1 15-7 20-15 15Zm-2 4 12-12"
   };
   const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");
@@ -77,17 +82,3 @@ function toolIcon(key) {
   return svg;
 }
 
-/** Simple silhouettes and linework stay legible in a compact grid. */
-function launchArt(kind) {
-  const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");
-  svg.setAttribute("viewBox","0 0 120 100");
-  svg.setAttribute("aria-hidden","true");
-  svg.classList.add("world-sticker");
-  const art={
-    play:'<path d="M42 28h36c14-5 22 2 26 16l7 27q2 18-13 14L79 68H41L22 85Q7 89 9 71l7-27q6-22 26-16Z" fill="currentColor" fill-opacity=".1"/><path d="M26 48h22M37 37v22"/><circle cx="77" cy="53" r="4"/><circle cx="91" cy="41" r="4"/>',
-    town:'<path d="M11 87h98M18 87V37h26v50M44 87V22l34-11v76M78 41h23v46"/><path d="M30 50v4m0 11v4M56 34v4m11-4v4M56 50v4m11-4v4M56 66v21m11-21v21m23-33v4m0 10v4"/>',
-    day:'<rect x="20" y="20" width="80" height="68" rx="10"/><path d="M38 12v17m44-17v17M20 41h80M43 63l12 11 22-21"/>'
-  };
-  svg.innerHTML='<g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">'+art[kind]+'</g>';
-  return svg;
-}

@@ -26,7 +26,7 @@ async function visit(context) {
     bytes += e.encodedDataLength;
   });
   await page.goto(url, { waitUntil: "commit" });
-  await page.locator('#screen button[data-page="play"]').waitFor();
+  await page.locator('.main-menu button[data-page="play"]').waitFor();
   const ready = await page.evaluate(() => Math.round(performance.now())),
     asked = requests,
     size = Math.round(bytes / 1024);
@@ -39,7 +39,7 @@ async function visit(context) {
 
 /** What one tap changes. "New" counts the elements that were made again; "there" is everything in the open window. */
 const TAPS = [
-  ["Home: open Play", () => true, '#screen button[data-page="play"]', "#screen"],
+  ["Home: open Play", () => true, '.main-menu button[data-page="play"]', "#screen"],
   ["Talk board: one word", () => openTalkBoard("core"), ".talk-cell", "dialog[open]"],
   [
     "Story: one choice",
@@ -65,7 +65,7 @@ async function taps(browser) {
       page = await context.newPage();
     try {
       await page.goto(url);
-      await page.locator('#screen button[data-page="play"]').waitFor();
+      await page.locator('.main-menu button[data-page="play"]').waitFor();
       await page.evaluate(open);
       await page.locator(target).first().waitFor({ timeout: 8000 });
       const counts = await page.evaluate(

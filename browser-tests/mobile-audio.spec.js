@@ -121,7 +121,7 @@ test("Android selects a named local default when voices arrive and remembers a m
 test("Android retries a stalled named local voice, selects the recovered one and keeps private AAC local",async({page})=>{
   await namedVoices(page,{stall:true});
   await expect(page.locator("#audio-voice")).toHaveValue("phone-0");
-  await page.getByRole("button",{name:"Start with audio"}).tap();
+  await page.locator("#audio-start").tap();
   await expect(page.locator("#audio-voice")).toHaveValue("phone-1",{timeout:8000});
   expect(await page.evaluate(()=>localStorage.getItem("practiceworld.speech-voice.v1"))).toBe("phone-1");
   expect(await page.evaluate(()=>window.voiceRequests.map(x=>x.voice).slice(0,2))).toEqual(["phone-0","phone-1"]);

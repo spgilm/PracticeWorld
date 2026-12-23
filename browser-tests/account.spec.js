@@ -33,7 +33,7 @@ test("offline: a friendly message and the app keeps working",async({page,context
   await context.setOffline(false);
 });
 
-test("Account is in Play preferences and the Staff academy",async({page})=>{
+test("Account is in Settings and the Staff academy",async({page})=>{
   await page.goto(url);
   expect(await page.evaluate(()=>practiceSettings.list().some(s=>s.id==="account"))).toBe(true);
   await page.evaluate(()=>openStaffAcademy());

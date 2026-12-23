@@ -17,12 +17,12 @@ test("course, place and page deep links open their screens",async({page})=>{
   await fresh(page,"#go=place:cafe");
   await expect(page.locator("#screen-title")).toContainText(/café/i);
   await fresh(page,"#go=page:staff");
-  await expect(page.locator('#screen button[data-page="staff"]')).toHaveAttribute("aria-pressed","true");
+  await expect(page.getByRole("heading",{name:"For staff and supporters",level:2})).toBeVisible();
 });
 
 test("an unknown deep link goes Home",async({page})=>{
   await page.goto(url+"#go=story:does-not-exist");
-  await expect(page.locator('#screen button[data-page="home"]')).toHaveAttribute("aria-pressed","true");
+  await expect(page.locator("#home")).toHaveAttribute("aria-current","page");
   expect(new URL(page.url()).hash).toBe("");
 });
 

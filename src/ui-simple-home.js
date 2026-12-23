@@ -1,16 +1,13 @@
-/** ui-simple-home.js — Simple mode: Home shows three huge buttons (My day, Talk, Play) and Gus.
- * Everything else is one "More" button away. Saved per player; hidden from changes while setup is locked. */
+/** ui-simple-home.js — Simple Home: three huge buttons (My day, Talk, Play) and nothing else. "More" shows the usual Home.
+ * Saved per player. It can't be changed while setup is locked. */
 const simpleHome = (() => {
   const flag = practiceSettings.flag("practiceworld.simple.v1", false);
-  function apply(panel) {
-    if (!flag.get()) return;
+  // "More" shows the usual Home until the app is opened again or Simple Home is switched on again.
+  let wantsMore = false;
+  /** Fills Home with the three buttons. Returns false when the usual Home should be drawn. */
+  function fill(panel) {
+    if (!flag.get() || wantsMore) return false;
     panel.classList.add("simple-home");
-    const keep = new Set([panel.querySelector("#screen-title"), panel.querySelector(".guide-card")]);
-    const hidden = [...panel.children].filter(n => !keep.has(n) && !n.hidden);
-    hidden.forEach(n => {
-      n.hidden = true;
-      n.dataset.simpleHidden = "true";
-    });
     const box = el("div", undefined, "simple-actions");
     const big = (label, icon, fn) => {
       const b = button("", fn, "simple-action");
@@ -19,27 +16,20 @@ const simpleHome = (() => {
     };
     box.append(
       big("My day", "day", () => dayWorkspace.openMyDay()),
-      big("Talk", "talk", () => document.getElementById("shared-aac-toggle")?.click()),
-      big("Play", "play", () => startLearnerPlay())
+      big("Talk", "talk", () => openTalkBoard()),
+      big("Play", "play", () => mainPages.show("play"))
     );
     const more = button(
       "More",
       () => {
-        hidden.forEach(n => {
-          n.hidden = false;
-          delete n.dataset.simpleHidden;
-        });
-        box.remove();
-        more.remove();
-        panel.classList.remove("simple-home");
-        panel.querySelector('button[data-page="home"]')?.click();
-        panel.querySelector('button[data-page="home"]')?.focus();
+        wantsMore = true;
+        mainPages.show("home");
       },
       "simple-more"
     );
     more.dataset.secondaryScan = "true";
-    panel.querySelector("#screen-title").after(box);
-    (panel.querySelector(".guide-card") || box).after(more);
+    panel.append(box, more);
+    return true;
   }
   practiceSettings.register({
     id: "simple",
@@ -49,8 +39,9 @@ const simpleHome = (() => {
     get: flag.get,
     set: v => {
       flag.set(v);
-      home();
+      wantsMore = false;
+      home("home");
     }
   });
-  return { apply, isOn: flag.get };
+  return { fill, isOn: flag.get };
 })();

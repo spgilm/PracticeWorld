@@ -27,7 +27,7 @@ const shots = [
   [
     "town",
     async page => {
-      await page.getByRole("button", { name: "Explore the town" }).click();
+      await page.evaluate(() => openTownWalk());
     }
   ],
   [
@@ -121,7 +121,7 @@ const shots = [
   [
     "avatar",
     async page => {
-      await page.getByRole("button", { name: "Customize my avatar" }).click();
+      await page.evaluate(() => openAvatarEditor());
     }
   ]
 ];

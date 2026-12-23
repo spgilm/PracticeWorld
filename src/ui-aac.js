@@ -41,16 +41,17 @@ function boardChoices(profile) {
 }
 
 /**
- * Install the Talk board beside the navigation.
+ * Install the Talk board and its button in the main menu.
  * @returns {void} Creates the dialog and its button; call once during shell startup.
  */
 function installSharedAAC() {
-  const nav = document.querySelector('nav[aria-label="Practice modes"]'),
-    root = el("dialog", undefined, "shared-aac talk-board");
+  const root = el("dialog", undefined, "shared-aac talk-board");
   root.id = "shared-aac";
   root.setAttribute("aria-label", "Talk board");
-  const toggle = button("Open talk board", () => (root.open ? root.close() : openTalkBoard()));
+  const toggle = button("Talk", () => (root.open ? root.close() : openTalkBoard()));
   toggle.id = "shared-aac-toggle";
+  toggle.dataset.page = "talk";
+  toggle.setAttribute("aria-label", "Open talk board");
   toggle.dataset.secondaryScan = "true";
   toggle.setAttribute("aria-controls", root.id);
   toggle.setAttribute("aria-expanded", "false");
@@ -60,8 +61,8 @@ function installSharedAAC() {
     toggle.setAttribute("aria-expanded", "false");
     restoreDialogFocus(root, toggle);
   });
-  nav.append(toggle);
-  nav.after(root);
+  document.querySelector(".main-menu").append(toggle);
+  document.querySelector(".screen-tools").after(root);
 }
 /**
  * Close and clear the board on session reset. Clears the `open` attribute directly rather than calling close(),

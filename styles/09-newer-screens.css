@@ -36,7 +36,6 @@
 .staff-academy .lesson-answer[aria-pressed=true]{border-color:#142b50;box-shadow:inset 0 0 0 2px #142b50}
 
 /* Find something: the search dialog and its button on Home. */
-.panel>.find-open{display:flex;align-items:center;justify-content:center;gap:.6rem;width:100%;max-width:36rem;margin:0 auto 18px;min-height:52px;border-radius:999px;background:#fff;font-weight:700}
 .find-anything #find-box{width:100%;font-size:1.1rem}
 .find-ideas{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0}
 .find-ideas[hidden]{display:none}
@@ -54,15 +53,8 @@
 .recent-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 #screen .recent-grid .launch-label{min-height:54px;padding:8px 6px}
 #screen .recent-grid .launch-label strong{font-size:.95em}
-main:has(.world-home) nav[aria-label="Practice modes"]{grid-template-columns:repeat(2,minmax(0,1fr));max-width:44rem;margin-inline:auto}
-main:has(.world-home) nav[aria-label="Practice modes"] :is(#home,#pause){display:none}
-@media(min-width:1000px){body:not(.large,.letters-wider) .world-home[data-page=home]:not(.simple-home)>.recent-row{grid-column:2} body:not(.large,.letters-wider) .world-home[data-page=home]:not(.simple-home)>.recent-row~.guide-card{grid-column:1/-1}}
 @media(max-width:600px){
- body:not(.large,.letters-wider,.big-buttons)>header{flex-wrap:nowrap;min-height:0}
  /* The logo stands for the name here. The name stays in the page for screen readers and in the picture below. */
- body:not(.large,.letters-wider,.big-buttons) header .world-brand{flex:0 0 auto}
- body:not(.large,.letters-wider,.big-buttons) header .brand-name{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
- body:not(.large,.letters-wider,.big-buttons) header .brand svg{width:46px;height:46px}
 }
 
 /* One Talk board: the message on top, then pages of words. */

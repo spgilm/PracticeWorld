@@ -1,4 +1,4 @@
-/** ui-account.js — The "Account (optional)" screen. Opened from Play preferences and the Staff academy.
+/** ui-account.js — The "Account (optional)" screen. Opened from Settings and the Staff academy.
  * It explains what an account does before anything loads, and staying signed out is always fine. */
 "use strict";
 

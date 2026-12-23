@@ -16,7 +16,7 @@ function openWhosPlaying() {
   const note = el("p", undefined, "vs-note");
   note.setAttribute("role", "status");
   if (demo) note.textContent = "Leave the demo first to switch players.";
-  else if (locked) note.textContent = "A supporter has locked switching. Unlock setup in Play preferences to switch.";
+  else if (locked) note.textContent = "A supporter has locked switching. Unlock setup in Settings to switch.";
   else note.textContent = "Each player has their own day, stickers, avatar and settings on this device.";
   const grid = el("div", undefined, "player-grid");
   for (const p of state.players) {

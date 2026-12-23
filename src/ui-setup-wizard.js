@@ -52,6 +52,6 @@ function applySetup(s) {
   } catch {}
   for (const [cls, on] of Object.entries(s.display)) practiceDisplay.setOption(cls, on);
   readingLevel.apply();
-  if (s.role === "staff") document.querySelector('#screen button[data-page="staff"]')?.click();
-  announce("All set. You can change these any time in Play preferences.");
+  if (s.role === "staff") goToPage("staff");
+  announce("All set. You can change these any time in Settings.");
 }

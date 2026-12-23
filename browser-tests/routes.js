@@ -40,9 +40,9 @@ const DEEP={
 };
 /** The Account window asks which ways to sign in are on. Answering here keeps it the same every time, with no wait. */
 const sameAccount=page=>page.route("**/auth/v1/settings",r=>r.fulfill({json:{external:{anonymous_users:true,google:false,email:true}}}));
-/** Route names: "page:places", "tile:memory", "fn:openMyDay", "place:library", "talk", "talk:phrases", "prefs", "academy", "academy:talks" (a tool), "academy:path-lead", "deep:situation". */
+/** Route names: "page:practice" (every page of the main menu), "more:home" (a page with its More box open), "tile:memory", "fn:openMyDay", "place:library", "talk", "talk:phrases", "prefs", "academy", "academy:talks" (a tool), "academy:path-lead", "deep:situation". */
 const list=async page=>{ await sameAccount(page); return page.evaluate(([extra,inside,deep])=>[
-  ...[...document.querySelectorAll("#screen button[data-page]")].map(b=>"page:"+b.dataset.page),
+  ...mainPages.keys().map(key=>"page:"+key), ...["home","staff","town","health"].map(key=>"more:"+key),
   ...playCorner.tiles.map(t=>"tile:"+t.id),
   // These are classic scripts, so their functions are on window.
   ...extra.filter(name=>typeof window[name]==="function"||name==="openMyDay").map(name=>"fn:"+name),
@@ -57,13 +57,14 @@ async function open(page,route){
     document.querySelectorAll("dialog[open]").forEach(d=>d.close());
     const [kind,id,...rest]=name.split(":"), thing=rest.join(":");
     try {
-      if(kind==="page") document.querySelector('#screen button[data-page="'+id+'"]').click();
+      if(kind==="page") mainPages.show(id);
+      else if(kind==="more"){ mainPages.show(id); document.querySelector("#screen .page-more").open=true; }
       else if(kind==="tile") await playCorner.tiles.find(t=>t.id===id).open();
       else if(kind==="fn") await (id==="openMyDay"?dayWorkspace.openMyDay:window[id])();
       else if(kind==="in") await window[id](thing||undefined);
       else if(kind==="town"){
         const press=name=>[...document.querySelectorAll("button")].find(b=>(b.querySelector("strong")||b).textContent.trim().endsWith(name)).click();
-        document.getElementById("home").click(); document.querySelector('#screen button[data-page="home"]')?.click(); press("Explore the town"); press("Go to Town square");
+        openTownWalk(); press("Go to Town square");
       }
       else if(kind==="talk") id?openTalkBoard(id):document.getElementById("shared-aac-toggle").click();
       else if(kind==="prefs") document.querySelector("[aria-controls=play-preferences]").click();

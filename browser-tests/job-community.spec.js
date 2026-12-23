@@ -7,7 +7,8 @@ const press=(root,name)=>root.getByRole("button",{name,exact:true}).click();
 test("work and community practice plays a scenario to an outcome and back",async({page})=>{
   await page.setViewportSize({width:360,height:800});
   await page.goto(url);
-  await press(page,"Work and community skills");
+  await page.evaluate(()=>mainPages.show("at-work"));
+  await press(page,"Stories");
   const dialog=page.getByRole("dialog",{name:"Work and community practice"});
   await group(dialog,"On the job");
   await expect(dialog.locator(".lesson-entry")).toHaveCount(9);
@@ -44,7 +45,8 @@ test("My day opens the matching work scenario from Practice this",async({page})=
 
 test("around town practice uses the checkout and laundromat scenes",async({page})=>{
   await page.goto(url);
-  await press(page,"Work and community skills");
+  await page.evaluate(()=>mainPages.show("at-work"));
+  await press(page,"Stories");
   const dialog=page.getByRole("dialog",{name:"Work and community practice"});
   await group(dialog,"Around town");
   await expect(dialog.locator(".lesson-entry")).toHaveCount(5);

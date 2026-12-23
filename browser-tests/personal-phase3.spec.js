@@ -2,7 +2,7 @@ const {test,expect}=require("@playwright/test");
 const {group}=require("./skills-kit");
 test.use({storageState:{cookies:[],origins:[]}});
 const url="http://127.0.0.1:8000/";
-const prefs=async page=>{ await page.getByRole("button",{name:"Play preferences",exact:true}).click(); };
+const prefs=async page=>{ await page.getByRole("button",{name:"Settings",exact:true}).click(); };
 
 test("switching players swaps My day",async({page})=>{
   await page.goto(url);
@@ -44,11 +44,13 @@ test("simple mode shows three big buttons first, More reveals the rest, and it s
   await page.reload();
   const actions=page.locator(".simple-action:visible");
   await expect(actions).toHaveCount(3);
-  await expect(page.locator(".vs-now")).toBeHidden();
+  await expect(page.locator(".now-strip")).toHaveCount(0);
+  await expect(page.locator(".main-menu")).toBeHidden();
   const order=await page.evaluate(()=>[...document.querySelectorAll("#screen button:not([data-secondary-scan])")].filter(b=>b.offsetParent).slice(0,3).map(b=>b.textContent.trim()));
   expect(order).toEqual(["My day","Talk","Play"]);
   await page.getByRole("button",{name:"More",exact:true}).click();
-  await expect(page.locator(".vs-now")).toBeVisible();
+  await expect(page.locator(".now-strip")).toBeVisible();
+  await expect(page.locator(".main-menu")).toBeVisible();
   await page.reload();
   await expect(page.locator(".simple-action:visible")).toHaveCount(3);
 });
@@ -88,13 +90,14 @@ test("picking phones and tech moves the posting story to the top of its group",a
 });
 
 test("Try this today opens its suggestion",async({page})=>{
-  await page.goto(url);
+  const open=async()=>{ await page.goto(url); await page.locator("#screen .page-more>summary").click(); };
+  await open();
   const card=page.getByRole("region",{name:"Try this today"});
   await expect(card).toBeVisible();
   const label=await card.locator(".try-today-go").textContent();
   await card.locator(".try-today-go").click();
   await expect(page.locator("dialog[open], #screen-title").first()).toBeVisible();
-  await page.goto(url);
+  await page.goto("about:blank"); await open();
   const again=page.getByRole("region",{name:"Try this today"});
   const before=await again.locator(".try-today-go").textContent();
   await again.getByRole("button",{name:"Something else"}).click();

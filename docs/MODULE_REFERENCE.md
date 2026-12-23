@@ -22,7 +22,7 @@ A file named `ui-….js` draws screens. The others hold rules, words or pictures
 | [recorded-voice.js](../src/recorded-voice.js) | Cancellable embedded authored media playback and voice diagnostic. Avoid stale callback ownership and keep private draft speech separate. |
 | [build-info.js](../src/build-info.js) | Which commit this is. The build fills it in. |
 | [loader.js](../src/loader.js) | On-demand script loading. Heavy files (recorded voices, staff translations) load only when a screen needs them, from the jsDelivr CDN for this exact commit when known, with the same site as the fallback. Features come from this site. |
-| [settings-registry.js](../src/settings-registry.js) | Extra settings that features add to Play preferences, and the group each one goes under. Each entry: {id, label, type:"toggle"/"select"/"action", get(), set(value), options?:[[value,label]], run?(), group?: heading in Play preferences} |
+| [settings-registry.js](../src/settings-registry.js) | Extra settings that features add to Settings, and the group each one goes under. Each entry: {id, label, type:"toggle"/"select"/"action", get(), set(value), options?:[[value,label]], run?(), group?: heading in Settings} |
 | [profiles.js](../src/profiles.js) | Several players on one device. The active player's saves are the normal practiceworld.* keys, so every feature works unchanged. Other players' saves wait in one bucket each (practiceworld.player.<id>), and switching swaps them. |
 | [events.js](../src/events.js) | A tiny publish/subscribe hub. Features announce what happened (a place visited, a story ended); stickers, the album and town growth listen. A listener's error never stops others. |
 | [stickers.js](../src/stickers.js) | The sticker book. Stickers reward trying, exploring and finishing: never a right answer, never timed, never taken away. Each rule names an event and either an id or group to match, or a count of different things done. |
@@ -62,19 +62,20 @@ A file named `ui-….js` draws screens. The others hold rules, words or pictures
 | [market-play.js](../src/market-play.js) | Connected free play: basket, cupboard, picnic and companion state. Fictional goods only. Checkout validates all conditions before debiting the shared wallet. |
 | [aac-boards.js](../src/aac-boards.js) | The words on the Talk board: about 60 core words colored by word type (a modified Fitzgerald key), quick words, feelings, senses, whole phrases, phrases for places, and boards people make themselves. People learn where a word is. |
 | [symbols.js](../src/symbols.js) | Picture symbols for My day: activity, step and person-made picture keys mapped to bundled Mulberry AAC symbol files in src/symbols (CC BY-SA 4.0, Steve Lee; see src/symbols/LICENSE.md). Pure data. |
-| [display.js](../src/display.js) | Look-and-feel settings and the supporter setup lock, saved in this browser. Themes: standard, match my device, calm (softer colors, no movement), dark and high contrast. Plus reduce motion, bigger buttons and the reading options from Play preferences. |
+| [display.js](../src/display.js) | Look-and-feel settings and the supporter setup lock, saved in this browser. Themes: standard, match my device, calm (softer colors, no movement), dark and high contrast. Plus reduce motion, bigger buttons and the reading options from Settings. |
 | [i18n.js](../src/i18n.js) | Staff language: Spanish, Portuguese (Brazil) and Haitian Creole for the Staff academy. The player (IDD) side is always English. English is the source text. Translations sit in src/staff-lang-*.js as rows of "English/es/pt/ht" and need native-speaker review. |
 | [read-highlight.js](../src/read-highlight.js) | Read text aloud and highlight each word on screen as it is spoken, when the device's voice reports word positions. The element's words are wrapped once; its text does not change. @param {HTMLElement/null} element Text on screen to highlight. |
 | [pwa.js](../src/pwa.js) | Offline support and "Install as an app". The service worker is skipped under automated testing so tests always load fresh files, unless a test asks for it (browser-tests/offline.spec.js). |
 | [day.js](../src/day.js) | My day schedule domain: the AccessFlow visual schedule (Now/Next, First/Then and picture steps) plus fictional staff reporting exercises. Pure data and rules; ui-day.js owns rendering and storage access. |
 | [story-list.js](../src/story-list.js) | Made by scripts/story-list.js. Story ids and titles by group, for Home, links and search. |
-| [deep-link.js](../src/deep-link.js) | Links that open the app straight to one screen, so a visitor can be pointed at the best parts: #go=story:bus-late, #go=place:cafe, #go=game:garden, #go=course:seizure, #go=page:staff, #go=open:paint, #go=demo, #go=tour, #go=visit. |
+| [deep-link.js](../src/deep-link.js) | Links that open the app straight to one screen, so a visitor can be pointed at the best parts: #go=story:bus-late, #go=place:cafe, #go=game:garden, #go=course:seizure, #go=page:staff, #go=page:at-home, #go=open:paint, #go=demo, #go=tour, #go=visit. |
 | [build-notes.js](../src/build-notes.js) | "How it's built" notes: short callouts that explain the engineering behind a screen, each pointing at its source file and tests. {name} placeholders are filled from build-stats.json when it is available. |
 | [reading.js](../src/reading.js) | Reading level and choice count for stories. - Pictures first: big pictures, one short line, and screens are read aloud on their own. - Short: one sentence. |
 | [come-back.js](../src/come-back.js) | Practice comes back later (roadmap item 119). After a story, "Try this today" offers another one that practices the same thing: about 2 days later, then 7, then 21. It is one offer a day at most, "Not now" hides it, and nothing is ever late or lost. |
 | [interests.js](../src/interests.js) | Favorite things. Picking some moves matching stories, games and events up the lists and into "Try this today". Tags are data: each interest names the things it fits. |
 | [suggest.js](../src/suggest.js) | "Try this today": one suggestion a day from My day, interests, things not tried yet and this week's event. The same day gives the same pick; anything dismissed today is skipped. |
 | [photo-store.js](../src/photo-store.js) | The person's own photos, kept on this device in IndexedDB. Photos are made smaller first (at most 512 pixels on the long side), so each is roughly 60 KB. |
+| [topics.js](../src/topics.js) | What is on each page of the main menu. Pure data, so a test can check it. Practice is sorted by part of life and Play by kind of fun. Each one opens a page of its own. A page shows at most `LIMIT` pictures, and anything beyond that waits under "More". |
 | [account.js](../src/account.js) | Optional accounts (roadmap item 81). PracticeWorld works fully with no account. Nothing loads until someone opens the Account screen, or a sign-in is already saved on this device. The Supabase library comes from jsDelivr, pinned with an integrity hash. |
 | [visit-count.js](../src/visit-count.js) | Private visit counts (roadmap item 84). Once per browser session, it sends the names of the features opened (from a fixed allowlist) to pw_bump, which adds 1 per name for today. No user id, cookie, device fingerprint or IP address is stored. |
 | [activity-log.js](../src/activity-log.js) | What was practiced, for the supporter view and goals: {date, type, id, group} for each practice event, newest last, at most 1,000 entries per player. Counts, never scores. |
@@ -114,13 +115,15 @@ A file named `ui-….js` draws screens. The others hold rules, words or pictures
 | [ui-guide.js](../src/ui-guide.js) | Gus on Home: one tip at a time, read aloud, next tip, hide. |
 | [ui-interests.js](../src/ui-interests.js) | The interests picker and the "Try this today" card on Home. |
 | [ui-photo-picker.js](../src/ui-photo-picker.js) | "Use my own photo" for a My day step: take one with the camera or pick a file. |
-| [ui-picture-tiles.js](../src/ui-picture-tiles.js) | Big buttons that show the place they lead to. Used on Home, Places, Play, Skills and Staff. Scenes are drawn only when a tile comes near the screen, so a page of thirty pictures still opens fast. The picture is decoration: the button's own words stay its name. |
-| [ui-play-corner.js](../src/ui-play-corner.js) | Game and tool tiles on the Play and Skills pages. Features register a tile; app.js asks for each page's section while building Home. |
+| [ui-picture-tiles.js](../src/ui-picture-tiles.js) | Big buttons that show the place they lead to. Used on every page of the main menu. Scenes are drawn only when a tile comes near the screen, so a page of thirty pictures still opens fast. The picture is decoration: the button's own words stay its name. |
+| [ui-play-corner.js](../src/ui-play-corner.js) | The list of games and tools. Features register a tile here. topics.js says which page each one is on, and the long list ("See everything") shows them all with section(). |
 | [ui-stickers.js](../src/ui-stickers.js) | Earns stickers from practice events, shows a calm card when one is new, and opens the sticker book. Celebrations: Calm (default), Full (gentle confetti) or Off. |
 | [ui-profiles.js](../src/ui-profiles.js) | The "Who's playing?" screen. Big picture buttons, no passwords. Switching is blocked while the supporter setup lock is on or the demo is running. |
-| [ui-simple-home.js](../src/ui-simple-home.js) | Simple mode: Home shows three huge buttons (My day, Talk, Play) and Gus. Everything else is one "More" button away. Saved per player; hidden from changes while setup is locked. |
+| [ui-simple-home.js](../src/ui-simple-home.js) | Simple Home: three huge buttons (My day, Talk, Play) and nothing else. "More" shows the usual Home. Saved per player. It can't be changed while setup is locked. |
 | [ui-event-banner.js](../src/ui-event-banner.js) | "This week in town" on Home. The event itself opens from ui-chapters.js. |
 | [ui-offline.js](../src/ui-offline.js) | "Use without internet": a small note when the connection drops, and the voice download (roadmap item 95). |
+| [ui-everything.js](../src/ui-everything.js) | "See everything": one long list of all there is, with the older groups of activities at the end. The short pages (ui-pages.js) are the way in for most people. This list is for someone who would rather see it all at once, and it can be their Home (Settings). |
+| [ui-pages.js](../src/ui-pages.js) | The pages of the main menu: Home, Practice, Play, Town and Staff, and the smaller pages inside them. What is on each page comes from topics.js. This file draws it, keeps the menu bar and the Back button right, and makes the phone's own Back button work. |
 | [app.js](../src/app.js) | Starts the app and holds what the whole page shares: the state of each screen, Home, the drawing of the page and a few small helpers (el, button, panel, announce). It loads last. |
 
 ## Loaded when someone opens it
@@ -701,7 +704,7 @@ A file named `ui-….js` draws screens. The others hold rules, words or pictures
 
 | File | What it is |
 | --- | --- |
-| [ui-account.js](../src/ui-account.js) | The "Account (optional)" screen. Opened from Play preferences and the Staff academy. It explains what an account does before anything loads, and staying signed out is always fine. |
+| [ui-account.js](../src/ui-account.js) | The "Account (optional)" screen. Opened from Settings and the Staff academy. It explains what an account does before anything loads, and staying signed out is always fine. |
 
 ### Demo data (`demo`)
 

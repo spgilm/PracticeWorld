@@ -1,39 +1,29 @@
 /** "Show me around": a short guided tour of Home. Pure step data. */
 const practiceTour = (() => {
   "use strict";
+  const inMenu = page => '.main-menu [data-page="' + page + '"]';
   const steps = [
     {
-      target: '#screen [aria-label="Now and next"]',
-      title: "My day",
-      text: "This card shows what you're doing now and what's next. Tap Show steps to see one picture step at a time."
-    },
-    {
       target: '#screen [aria-label="Now and next"] button',
-      label: "Show steps",
-      text: "Show steps opens picture steps for the activity you're doing now.",
-      title: "Picture steps"
+      title: "Now and next",
+      text: "This is what's happening now, and what's next. Press it to see one picture step at a time."
+    },
+    { target: inMenu("day"), title: "My day", text: "Your whole day in pictures. You can change it, print it and check things off." },
+    {
+      target: inMenu("practice"),
+      title: "Practice",
+      text: "Pick a part of life, like home, work or health. Every choice is okay to try."
+    },
+    { target: inMenu("play"), title: "Play", text: "Games, hobbies, pets and making things. Time off counts, too." },
+    {
+      target: inMenu("talk"),
+      title: "Talk",
+      text: "Build a message with pictures and have it read out loud. It's on every page."
     },
     {
-      target: "#screen button",
-      label: "Start playing",
-      title: "Start playing",
-      text: "Start playing, or explore a friendly town with a café, a bank, a clinic and more."
-    },
-    {
-      target: "#screen .skills-practice-entry",
-      title: "Practice stories",
-      text: "Short stories about work, money, health, travel and friends. Every choice is okay to try."
-    },
-    {
-      target: "#screen button",
-      label: "My tools",
-      title: "My tools",
-      text: "Yes and no, what hurts, how I feel, a break timer and About me."
-    },
-    {
-      target: '#play-preferences-toggle, nav[aria-label="Practice modes"] button[aria-controls="play-preferences"]',
-      title: "Play preferences",
-      text: "Reading, themes, sounds, Gus and backups live here. A supporter can lock setup."
+      target: ".header-tools",
+      title: "Always at the top",
+      text: "Find something, listen to the page, take a quiet moment, or change the settings. A supporter can lock setup."
     }
   ];
   const api = { steps };

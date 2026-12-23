@@ -2,6 +2,10 @@ const {test,expect}=require("@playwright/test");
 test.use({storageState:{cookies:[],origins:[]}});
 const url="http://127.0.0.1:8000/";
 const press=(root,name)=>root.getByRole("button",{name,exact:true}).click();
+/** Opens the More box on Home. */
+const more=page=>page.locator("#screen .page-more>summary").click();
+/** Opens a page from the main menu. */
+const menu=(page,key)=>page.locator('.main-menu [data-page="'+key+'"]').click();
 
 test("front door opens with #welcome, routes staff and can be reopened",async({page})=>{
   await page.goto(url+"#welcome");
@@ -11,7 +15,7 @@ test("front door opens with #welcome, routes staff and can be reopened",async({p
   await expect(door.locator(".scene-person")).toHaveCount(3);
   await door.getByRole("button",{name:/^I'm staff/}).click();
   await expect(door).toHaveCount(0);
-  await expect(page.locator('button[data-page="staff"]')).toHaveAttribute("aria-pressed","true");
+  await expect(page.getByRole("heading",{name:"For staff and supporters",level:2})).toBeVisible();
   expect(await page.evaluate(()=>localStorage.getItem("practiceworld.role.v1"))).toBe("staff");
   await page.goto(url);
   await expect(page.getByRole("dialog",{name:"Welcome to PracticeWorld"})).toHaveCount(0);
@@ -21,6 +25,7 @@ test("front door opens with #welcome, routes staff and can be reopened",async({p
 
 test("Gus gives tips, moves to the next one and can be hidden",async({page})=>{
   await page.goto(url);
+  await more(page);
   const gus=page.getByRole("region",{name:"Gus, the town guide"});
   await expect(gus).toBeVisible();
   const first=await gus.locator(".guide-tip").textContent();
@@ -30,14 +35,16 @@ test("Gus gives tips, moves to the next one and can be hidden",async({page})=>{
   await gus.getByRole("button",{name:"Hide Gus",exact:true}).click();
   await expect(gus).toHaveCount(0);
   await page.reload();
+  await more(page);
+  await expect(page.getByRole("region",{name:"This week in town"})).toBeVisible();
   await expect(page.getByRole("region",{name:"Gus, the town guide"})).toHaveCount(0);
-  await press(page,"Play preferences");
+  await press(page,"Settings");
   await expect(page.locator("#setting-guide")).not.toBeChecked();
 });
 
 test("the tour walks through Home and returns focus",async({page})=>{
   await page.goto(url);
-  await press(page,"Play preferences");
+  await press(page,"Settings");
   await page.locator('[data-setting="tour"]').click();
   const box=page.locator("dialog.tour-box");
   await expect(box).toBeVisible();
@@ -75,12 +82,12 @@ test("outdoor scenes follow the clock unless set to always daytime",async({page}
 test("sounds never start an audio context unless turned on",async({page})=>{
   await page.addInitScript(()=>{ window.contexts=0; const C=window.AudioContext; window.AudioContext=class extends C{constructor(){super();window.contexts++;}}; });
   await page.goto(url);
-  await press(page,"Places");await press(page,"Home");
+  await menu(page,"practice"); await menu(page,"home");
   expect(await page.evaluate(()=>window.contexts)).toBe(0);
-  await press(page,"Play preferences");
+  await press(page,"Settings");
   await page.locator("#setting-sounds").check();
   await page.keyboard.press("Escape");
-  await press(page,"Places");
+  await menu(page,"play");
   await expect.poll(()=>page.evaluate(()=>window.contexts)).toBe(1);
 });
 
@@ -97,6 +104,7 @@ test("the new cast draws power chairs, prosthetics, guide dogs and broad builds"
 
 test("the avatar mirror shows you in a place",async({page})=>{
   await page.goto(url);
+  await more(page);
   await page.getByRole("button",{name:"Customize my avatar"}).click();
   await page.locator("#avatar-mirror-place").selectOption("park");
   await expect(page.locator(".avatar-editor-preview")).toHaveAttribute("data-place","park");

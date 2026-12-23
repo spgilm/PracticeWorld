@@ -1,37 +1,13 @@
-/** ui-play-corner.js — Game and tool tiles on the Play and Skills pages. Features register a tile; app.js asks
- * for each page's section while building Home. */
+/** ui-play-corner.js — The list of games and tools. Features register a tile here. topics.js says which page each one is on,
+ * and the long list ("See everything") shows them all with section(). */
 const playCorner = (() => {
   const tiles = [];
-  /** Small groups with a name are easier to choose from than one long list. A tile that no group names lands in Games. */
+  /** The groups on the long list are the pages of the main menu (topics.js), so an activity sits under the same name everywhere. */
+  const groupsOf = (page, topics) => topics.map(t => ({ page, title: t.title, ids: [...t.tiles, ...(t.more || [])].map(pageTopics.idOf) }));
   const groups = [
-    {
-      page: "play",
-      title: "Games",
-      ids: ["pick-for-me", "surprise", "memory", "find", "route", "sort", "jigsaw", "words", "together", "stickers"]
-    },
-    { page: "play", title: "Make things", ids: ["paint", "comic", "scene-maker", "music-maker", "make-story"] },
-    { page: "play", title: "Garden, pets and a stand", ids: ["my-garden", "pet-school", "lemonade", "small-business"] },
-    {
-      page: "play",
-      title: "Stories and town",
-      ids: ["street-walk", "my-apartment", "town-map", "chapters", "event", "main-street", "album", "celebrate"]
-    },
-    {
-      page: "skills",
-      title: "Everyday life, hands on",
-      ids: ["my-home", "out-in-town", "people-feelings", "health-visits", "work-hands-on", "phone-safety", "my-people", "my-choice"]
-    },
-    { page: "skills", title: "Talking with people", ids: ["conversations", "tone", "advocacy", "talk-board", "ai-partner"] },
-    { page: "skills", title: "Phones and online", ids: ["practice-phone", "phone", "video", "texting", "social"] },
-    { page: "skills", title: "At home", ids: ["recipes", "cook-along", "chores", "grocery-trip", "meds", "time", "money2", "washer"] },
-    {
-      page: "skills",
-      title: "Health and feeling well",
-      ids: ["body-map", "health-cards", "calm-plan", "movement", "wind-down", "place-sounds", "food-labels"]
-    },
-    { page: "skills", title: "My rights and choices", ids: ["decide", "voting", "letters", "home-choice"] },
-    { page: "skills", title: "Finding a job", ids: ["careers", "job-shadow", "resume", "job-site", "application", "skills-tried"] },
-    { page: "skills", title: "On the job", ids: ["job-tasks", "workday", "work-week", "pay-basics", "work-supports", "benefits"] }
+    { page: "play", title: "Something for today", ids: pageTopics.quick.play },
+    ...groupsOf("play", [...pageTopics.play, pageTopics.town]),
+    ...groupsOf("skills", [...pageTopics.practice, { title: "Talk", tiles: Object.keys(pageTopics.elsewhere) }])
   ];
   function register(tile) {
     const i = tiles.findIndex(t => t.id === tile.id);

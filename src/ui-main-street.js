@@ -50,7 +50,7 @@ function openTownPlace(id) {
     },
     { once: true }
   );
-  // Plays only if Gentle sounds is turned on in Play preferences.
+  // Plays only if Gentle sounds is turned on in Settings.
   soundFx.ambient(place.id, { recipe: placeSounds.recipe(place.id) });
   const page = el("div");
   dialog.append(page);

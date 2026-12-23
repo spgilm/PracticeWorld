@@ -10,7 +10,7 @@ test("one count per session, with only the parts opened",async({page})=>{
   await page.addInitScript(()=>{ window.__pwCountTest=true; });
   const sent=await capture(page);
   await page.goto(url);
-  await page.locator('#screen button[data-page="staff"]').click();
+  await page.getByRole("button",{name:"For staff and supporters",exact:true}).click();
   await page.evaluate(()=>practiceEvents.emit("course-done",{id:"seizure"}));
   await hide(page);
   await expect.poll(()=>sent.length).toBe(1);

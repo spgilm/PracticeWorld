@@ -7,10 +7,6 @@ function savedRole() {
     return null;
   }
 }
-function goToPage(key) {
-  document.querySelector('#screen [data-page="' + key + '"]')?.click();
-}
-
 /** Open the front door dialog. */
 function openFrontDoor() {
   const dialog = dayWorkspace.open("Welcome to PracticeWorld");
@@ -100,7 +96,7 @@ function openFrontDoor() {
     else goToPage("home");
     if (page === "supporter") {
       if (typeof openSupporterCorner === "function") openSupporterCorner();
-      else announce("Supporters: Play preferences has reading, display and the setup lock.");
+      else announce("Supporters: open Settings for reading, display and the setup lock.");
     }
   }
   dialog.querySelector("h2")?.focus();

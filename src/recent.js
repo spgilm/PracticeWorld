@@ -24,8 +24,8 @@ const recentThings = (() => {
 })();
 if (typeof module === "object" && module.exports) module.exports = recentThings;
 
-/** The row on Home, or null before anything has been practiced. */
-function recentRow() {
+/** The last few things someone did, newest first, each with its words, its picture and how to open it. */
+function lastThings(shown) {
   const tile = id => {
     const t = playCorner.tiles.find(x => x.id === id);
     return t && { label: t.label, scene: id, open: () => t.open() };
@@ -34,22 +34,30 @@ function recentRow() {
     const k = [...dayKit.catalog, ...dayKit.games].find(x => x[0] === id);
     return k && { label: k[1], scene: id, open: () => launchPractice(id) };
   };
-  const things = recentThings.pick(activityLog.load(), {
-    "story-ended": id => {
-      const s = storyList.all.find(x => x.id === id);
-      return s && { label: s.title, scene: "practice", open: () => openSkillsPractice(id) };
+  return recentThings.pick(
+    activityLog.load(),
+    {
+      "story-ended": id => {
+        const s = storyList.all.find(x => x.id === id);
+        return s && { label: s.title, scene: "practice", open: () => openSkillsPractice(id) };
+      },
+      "chapter-done": (id, arc) => ({ label: "Story chapters", scene: "chapters", open: () => openChapters(arc) }),
+      "routine-done": id => {
+        const a = dayKit.find(id);
+        return a && { label: a.label, scene: "day", open: () => dayWorkspace.openSteps(id) };
+      },
+      "game-tried": id => tile(id) || launch(id),
+      "place-visited": id => {
+        const p = townPlaces.find(id);
+        return p ? { label: p.title, scene: [p.setting, p.cast[0]], open: () => openTownPlace(id) } : launch(id);
+      }
     },
-    "chapter-done": (id, arc) => ({ label: "Story chapters", scene: "chapters", open: () => openChapters(arc) }),
-    "routine-done": id => {
-      const a = dayKit.find(id);
-      return a && { label: a.label, scene: "day", open: () => dayWorkspace.openSteps(id) };
-    },
-    "game-tried": id => tile(id) || launch(id),
-    "place-visited": id => {
-      const p = townPlaces.find(id);
-      return p ? { label: p.title, scene: [p.setting, p.cast[0]], open: () => openTownPlace(id) } : launch(id);
-    }
-  });
+    shown
+  );
+}
+/** "Do it again" as a row of pictures, or null before anything has been practiced. */
+function recentRow() {
+  const things = lastThings();
   if (!things.length) return null;
   const row = el("section", undefined, "recent-row"),
     grid = el("div", undefined, "recent-grid"),

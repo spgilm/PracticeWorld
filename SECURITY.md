@@ -18,4 +18,4 @@ Open an [issue](https://github.com/spgilm/PracticeWorld/issues) that says you fo
 ## What it doesn't do
 
 - The site is static, so a few protections that need server headers, such as blocking other sites from framing it, are not set.
-- Anyone who can use the device can see what is saved in its browser. Play preferences has a setup lock, but it is there to prevent accidents. It is not a password.
+- Anyone who can use the device can see what is saved in its browser. Settings has a setup lock, but it is there to prevent accidents. It is not a password.

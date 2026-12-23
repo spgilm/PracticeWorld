@@ -6,7 +6,7 @@ One page. Print it or keep it open. The person is the expert, and the app is wha
 
 - Pay people for their time, the same as any other consultant.
 - Meet where they like. They can bring someone. They choose the device.
-- Set Play preferences the way they like: text size, sound, colors.
+- Set Settings the way they like: text size, sound, colors.
 
 **Say this first, and wait for an answer:**
 

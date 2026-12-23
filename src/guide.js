@@ -4,21 +4,26 @@ const townGuide = (() => {
   const KEY = "practiceworld.guide.v1";
   // New tips go at the top with isNew:true so they show first.
   const tips = [
-    { id: "mychoice", isNew: true, text: "A tattoo? A dog? Going out alone? “My life, my choice” is on the Skills page now." },
+    { id: "menu", isNew: true, text: "The main menu stays in one place now: Home, My day, Practice, Play and Talk." },
+    { id: "mychoice", isNew: true, text: "A tattoo? A dog? Going out alone? Look in Practice, under My rights." },
     { id: "mypeople", isNew: true, text: "There are new stories about getting older, living together and the staff who help you." },
     { id: "ways", isNew: true, text: "Stories can go another way now. Pick the same answer on another day and see what changes." },
     { id: "cast", isNew: true, text: "New neighbors moved in! Look for Sofia, Andre, Priya and her guide dog, and more around town." },
-    { id: "sounds", isNew: true, text: "The town has gentle sounds now. Turn them on or off in Play preferences." },
-    { id: "myday", text: "Tap Show steps on the Now card to see one picture step at a time." },
-    { id: "town", text: "Explore the town to visit the café, the bank, the clinic and more." },
-    { id: "stories", text: "Work and community skills has short stories. Every choice is okay to try." },
-    { id: "tools", text: "My tools has yes and no, what hurts, how I feel and a break timer." },
-    { id: "quiet", text: "Need a calm moment? The Quiet space button is at the top." },
-    { id: "read", text: "Most screens have Read aloud. You can pick a slower voice in Audio settings." },
-    { id: "avatar", text: "Make your avatar look like you in Customize my avatar." },
+    { id: "sounds", isNew: true, text: "The town has gentle sounds now. Turn them on or off in Settings." },
+    { id: "myday", text: "Press Now, at the top of Home, to see one picture step at a time." },
+    { id: "town", text: "Go to town to visit the bank, the pharmacy, the gym and more." },
+    { id: "stories", text: "Each part of Practice starts with stories. Every choice is okay to try." },
+    { id: "tools", text: "My tools is in My day. It has yes and no, what hurts, how I feel and a break timer." },
+    { id: "quiet", text: "Need a calm moment? Press Quiet, at the top of every page." },
+    { id: "read", text: "Press Listen, at the top, to hear each page. Press it again to stop." },
+    { id: "avatar", text: "Make your avatar look like you. It's under More, on Home." },
     { id: "print", text: "You can print your day, your steps and About me." },
-    { id: "backup", text: "Back up your things to a file in Play preferences, then load them on another device." },
-    { id: "staff", text: "Staff can find short courses and a practice shift on the Staff page.", roles: ["staff", "supporter"] }
+    { id: "backup", text: "Back up your things to a file in Settings, then load them on another device." },
+    {
+      id: "staff",
+      text: "Short courses and a practice shift are at the bottom of Home, under For staff and supporters.",
+      roles: ["staff", "supporter"]
+    }
   ];
   /** Next tip to show: new ones first, never repeating until all have been seen. */
   function nextTip(seen = [], role = "player") {

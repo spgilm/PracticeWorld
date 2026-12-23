@@ -23,7 +23,7 @@ async function photograph(browser, { name, width, height, larger }) {
   fs.mkdirSync(folder, { recursive: true });
   const page = await (await browser.newContext({ viewport: { width, height }, reducedMotion: "reduce" })).newPage();
   await page.goto("http://127.0.0.1:8000/");
-  if (larger) await page.getByLabel("Larger text").first().check();
+  if (larger) await page.evaluate(() => document.getElementById("large").click());
   // The note about a new sticker would cover the bottom of every picture.
   await page.addStyleTag({ content: "aside.sticker-card{display:none!important}" });
   const seen = new Set();

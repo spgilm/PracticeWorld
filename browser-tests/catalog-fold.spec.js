@@ -9,7 +9,8 @@ test("catalog groups start folded closed on a fresh visit and reopen on request"
 	await page.goto(url);
 	await expect(page.getByRole("button",{name:/Everyday adventures/})).toBeHidden();
 	await expect(page.getByRole("button",{name:"Plan a park picnic",exact:true})).toBeHidden();
-	await page.getByRole("button",{name:"All activities",exact:true}).click();
+	await page.locator('.main-menu [data-page="practice"]').click();
+	await page.getByRole("button",{name:"See everything",exact:true}).click();
 	await page.getByText("Everyday adventures",{exact:true}).click();
 	await expect(page.getByRole("button",{name:"Plan a park picnic",exact:true})).toBeVisible();
 	// Folding the group closed again hides its activities without deleting them.
@@ -21,5 +22,7 @@ test("catalog groups start folded closed on a fresh visit and reopen on request"
 	await expect(page.getByRole("button",{name:/Pack a grocery order/})).toBeHidden();
 	// A reload remembers the explicit choice (now folded again), rather than reverting to the default.
 	await page.reload();
+	await page.evaluate(()=>mainPages.show("all"));
+	await expect(page.getByText("Everyday adventures",{exact:true})).toBeVisible();
 	await expect(page.getByRole("button",{name:"Plan a park picnic",exact:true})).toBeHidden();
 });

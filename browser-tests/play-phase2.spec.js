@@ -1,7 +1,7 @@
 const {test,expect}=require("@playwright/test");
 test.use({storageState:{cookies:[],origins:[]}});
 const url="http://127.0.0.1:8000/";
-const play=async page=>{ await page.goto(url); await page.locator('#screen button[data-page="play"]').click(); };
+const play=async page=>{ await page.goto(url); await page.locator('.main-menu [data-page="play"]').click(); await page.locator('#screen [data-tile="games"]').click(); };
 
 test("finishing a story earns a sticker once and the book lists it",async({page})=>{
   await page.goto(url);

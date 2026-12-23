@@ -7,7 +7,7 @@ const stubPrint=page=>page.addInitScript(()=>{window.__printed=0;window.print=()
 test("My day and its steps print as clean sheets",async({page})=>{
   await stubPrint(page);
   await page.goto(url);
-  await press(page,"See my whole day");
+  await press(page,"My day");
   await press(page,"Print my day");
   await expect.poll(()=>page.evaluate(()=>window.__printed)).toBe(1);
   const sheet=page.locator("#print-sheet");
@@ -22,6 +22,7 @@ test("My day and its steps print as clean sheets",async({page})=>{
 test("a backup file saves and loads back after a check",async({page})=>{
   await page.goto(url);
   await page.evaluate(()=>localStorage.setItem("practiceworld.mytools.v1",JSON.stringify({about:{name:"Sam"},goals:[],wheel:[]})));
+  await press(page,"My day");
   await press(page,"My tools");
   await press(page,"Back up or move my data");
   const dialog=page.getByRole("dialog",{name:"Back up or move my data"});
@@ -41,6 +42,7 @@ test("a backup file saves and loads back after a check",async({page})=>{
 
 test("a wrong file changes nothing",async({page})=>{
   await page.goto(url);
+  await press(page,"My day");
   await press(page,"My tools");
   await press(page,"Back up or move my data");
   const dialog=page.getByRole("dialog",{name:"Back up or move my data"});

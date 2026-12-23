@@ -6,7 +6,8 @@ const press=(root,name)=>root.getByRole("button",{name,exact:true}).click();
 
 test("emergency practice walks through a 911 call",async({page})=>{
   await page.goto(url);
-  await press(page,"Work and community skills");
+  await page.evaluate(()=>mainPages.show("at-work"));
+  await press(page,"Stories");
   const dialog=page.getByRole("dialog",{name:"Work and community practice"});
   await group(dialog,"Emergencies");
   await expect(dialog.locator(".lesson-entry")).toHaveCount(5);
@@ -26,7 +27,7 @@ test("emergency practice walks through a 911 call",async({page})=>{
 test("travel training plans a trip with a transfer and reads a schedule",async({page})=>{
   await page.addInitScript(()=>{window.print=()=>{window.__printed=(window.__printed||0)+1;};});
   await page.goto(url);
-  await press(page,"Skills");
+  await page.evaluate(()=>mainPages.show("out"));
   await press(page,"Travel training");
   const dialog=page.getByRole("dialog",{name:"Travel training"});
   await press(dialog,"Plan my trip");
@@ -49,7 +50,7 @@ test("travel training plans a trip with a transfer and reads a schedule",async({
 test("my meeting saves six parts and prints a summary",async({page})=>{
   await page.addInitScript(()=>{window.print=()=>{window.__printed=(window.__printed||0)+1;};});
   await page.goto(url);
-  await press(page,"Skills");
+  await page.evaluate(()=>mainPages.show("rights"));
   await press(page,"My meeting");
   const dialog=page.getByRole("dialog",{name:"My meeting"});
   await press(dialog,"Start");

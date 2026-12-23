@@ -3,11 +3,11 @@ const {tool,setup}=require("./academy-kit.js");
 test.use({storageState:{cookies:[],origins:[]}});
 const url="http://127.0.0.1:8000/";
 const press=(root,name)=>root.getByRole("button",{name,exact:true}).click();
-const prefs=async page=>{await press(page,"Play preferences");return page.locator("#play-preferences");};
+const prefs=async page=>{await press(page,"Settings");return page.locator("#play-preferences");};
 
 test("how do they feel shows faces with feelings",async({page})=>{
   await page.goto(url);
-  await press(page,"Skills");
+  await page.evaluate(()=>mainPages.show("people"));
   await press(page,"How do they feel?");
   const dialog=page.getByRole("dialog",{name:"How do they feel?"});
   await expect(dialog.locator('svg.feelings-face[data-feeling="happy"]')).toHaveCount(1);
@@ -24,12 +24,12 @@ test("player screens stay English while the Staff academy switches language",asy
   await page.addInitScript(()=>{ if(!sessionStorage.getItem("seeded")) { sessionStorage.setItem("seeded","1"); localStorage.setItem("practiceworld.language","es"); } });
   await page.goto(url);
   await expect(page.locator("html")).toHaveAttribute("lang","en");
-  await expect(page.getByRole("button",{name:"See my whole day"})).toBeVisible();
+  await expect(page.locator(".now-strip-main")).toContainText("Get dressed");
   expect(await page.evaluate(()=>localStorage.getItem("practiceworld.language"))).toBeNull();
-  await press(page,"Play preferences");
+  await press(page,"Settings");
   await expect(page.locator("#practice-language")).toHaveCount(0);
   await page.keyboard.press("Escape");
-  await press(page,"Staff");
+  await press(page,"For staff and supporters");
   await press(page,"Staff academy");
   let dialog=page.getByRole("dialog",{name:"Staff academy"});
   // Poll through Playwright evaluation, not in-page string evaluation blocked by the production CSP.
@@ -55,7 +55,7 @@ test("player screens stay English while the Staff academy switches language",asy
   await expect(page.locator("html")).toHaveAttribute("lang","en");
   await page.reload();
   await expect(page.locator("html")).toHaveAttribute("lang","en");
-  await expect(page.getByRole("button",{name:"See my whole day"})).toBeVisible();
+  await expect(page.locator(".now-strip-main")).toContainText("Get dressed");
 });
 
 test("themes and bigger buttons are saved",async({page})=>{
@@ -93,7 +93,7 @@ test("supporter setup lock hides schedule changes until held to unlock",async({p
   await press(box,"Lock setup");
   await expect(box.getByRole("status").last()).toContainText("Setup is locked");
   await page.keyboard.press("Escape");
-  await press(page,"See my whole day");
+  await press(page,"My day");
   await expect(page.getByRole("button",{name:"Change my day"})).toBeHidden();
   box=await prefs(page);
   const hold=box.getByRole("button",{name:"Hold to unlock setup"});
@@ -109,7 +109,7 @@ test("supporter setup lock hides schedule changes until held to unlock",async({p
 test("reading aloud highlights the word being spoken and speed can be very slow",async({page})=>{
   await page.goto(url);
   await expect(page.locator('#audio-rate option[value="0.6"]')).toHaveText("Very slow");
-  await press(page,"Get dressed: Show steps");
+  await page.locator(".now-strip-main").click();
   await press(page,"Read aloud");
   await page.evaluate(()=>dispatchEvent(new CustomEvent("practice-speech-word",{detail:{text:"Choose a shirt",index:9}})));
   await expect(page.locator(".vs-step-label .read-word.is-reading")).toHaveText("shirt");
@@ -117,7 +117,7 @@ test("reading aloud highlights the word being spoken and speed can be very slow"
   await expect(page.locator(".read-word.is-reading")).toHaveCount(0);
 });
 
-test("Play preferences starts with a list of its groups, and each one jumps to its settings",async({page})=>{
+test("Settings starts with a list of its groups, and each one jumps to its settings",async({page})=>{
   await page.goto(url);
   const root=await prefs(page), list=root.getByRole("navigation",{name:"Groups of settings"});
   const names=await list.getByRole("button").allTextContents(), legends=await root.locator("fieldset>legend").allTextContents();

@@ -5,6 +5,7 @@
       "origin": "http://127.0.0.1:8000",
       "localStorage": [
         { "name": "practiceworld.homeLayout", "value": "all" },
+        { "name": "practiceworld.sound-tools.v1", "value": "true" },
         { "name": "practiceworld.catalogOpen.adventures", "value": "true" },
         { "name": "practiceworld.catalogOpen.life-skills", "value": "true" },
         { "name": "practiceworld.catalogOpen.conversations", "value": "true" },

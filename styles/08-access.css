@@ -19,11 +19,9 @@ html.theme-calm #screen .garden-pot-button{background:#fff;border-color:#4f6f73;
 @media(max-width:600px){#screen .skill-room button[data-scene-slot]{font-size:.875rem;line-height:1.25;padding:6px 3px}}
 .vs-next .vs-badge{font-size:.875rem}
 #screen .furniture-zone small{font-size:.875rem}
-header a.brand{min-height:44px}
 dialog details>summary{padding-block:.7rem}
 body.big-buttons .route-cell{min-height:44px;padding:0}
-body.large nav[aria-label="Practice modes"] button{overflow-wrap:normal;word-break:normal;hyphens:manual}
-@media(max-width:600px){body.large nav[aria-label="Practice modes"] :is(#shared-aac-toggle,[aria-controls="play-preferences"]){grid-column:1/-1}}
+
 /* Week tables on a phone show one day at a time, so each box is big enough to tap. */
 .week-days{display:none}
 @media(max-width:600px){
@@ -51,7 +49,6 @@ body.large nav[aria-label="Practice modes"] button{overflow-wrap:normal;word-bre
 /* The smallest phones, and comfort settings on any phone: fewer columns, so no word is cut in two.
    :not(#a#b) matches everything; it only puts these rules ahead of the page and dialog ones above. */
 @media(max-width:379px){
- main nav[aria-label="Practice modes"] :is(#shared-aac-toggle,[aria-controls="play-preferences"]){grid-column:1/-1}
  body #screen .avatar-studio .avatar-editor-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
  .phone-buttons{flex-wrap:wrap}
  .phone-buttons button{flex:1 1 7rem;padding-inline:.6rem;text-align:center;justify-content:center}

@@ -51,14 +51,14 @@ test("on a laptop the visit is a low bar, and it waits for the academy in anothe
 
 test("a window opens from its tile, and stays still with reduced motion",async({page})=>{
   await page.emulateMedia({reducedMotion:"no-preference"});
-  await page.goto(url);
+  await page.goto(url+"#go=page:people");
   await page.evaluate(()=>{ window.moves=0; const real=HTMLDialogElement.prototype.animate; HTMLDialogElement.prototype.animate=function(...a){ window.moves++; return real.apply(this,a); }; });
-  await page.locator("#screen .lead-tile").first().click();
+  await page.locator('#screen [data-tile="conversations"]').click();
   await expect(page.locator("dialog[open]")).toBeVisible();
   expect(await page.evaluate(()=>window.moves)).toBe(1);
   await page.keyboard.press("Escape");
   await page.evaluate(()=>{ reduceMotion=true; });
-  await page.locator("#screen .lead-tile").first().click();
+  await page.locator('#screen [data-tile="conversations"]').click();
   await expect(page.locator("dialog[open]")).toBeVisible();
   expect(await page.evaluate(()=>window.moves)).toBe(1);
 });

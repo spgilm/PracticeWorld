@@ -49,15 +49,7 @@
 #screen .try-today-tools{flex-wrap:nowrap}
 #screen .try-today-tools button{margin:0}
 @media(min-width:1000px){
- body:not(.large,.letters-wider) .world-home[data-page=home]:not(.simple-home){display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);grid-auto-rows:auto;column-gap:20px}
- body:not(.large,.letters-wider) .world-home[data-page=home]:not(.simple-home)>*{grid-column:1/-1;min-width:0}
- body:not(.large,.letters-wider) .world-home[data-page=home]:not(.simple-home)>.vs-now{grid-column:1;grid-row:span 2}
- body:not(.large,.letters-wider) .world-home[data-page=home]:not(.simple-home)>:is(.guide-card,.town-event-banner){grid-column:2}
- body:not(.large,.letters-wider) .world-home[data-page=home]:not(.simple-home)>.vs-now+.town-event-banner{grid-row:span 2}
  /* Beside a tall column the activity stacks: a big picture with its name under it. */
- body:not(.large,.letters-wider) .world-home[data-page=home]:not(.simple-home) .vs-now-main{flex-direction:column;justify-content:center;gap:16px;text-align:center}
- body:not(.large,.letters-wider) .world-home[data-page=home]:not(.simple-home) .vs-now-main .vs-pic-xl{width:clamp(200px,21vw,270px)}
- body:not(.large,.letters-wider) .world-home[data-page=home]:not(.simple-home) .vs-now-text{align-items:center}
 }
 @media(max-width:999px){
  .world-home :is(.world-quick-grid,.world-play-grid):has(.picture-tile){grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -70,7 +62,6 @@
  #screen .staff-row .academy-entry strong{font-size:1.35em}
 }
 @media(max-width:700px){
- main nav[aria-label="Practice modes"] button{min-height:50px}
  .town-hero{min-height:0;margin-bottom:14px;border-radius:18px}
  .town-hero-scene{position:static;width:100%;height:auto;aspect-ratio:2.35;-webkit-mask-image:none;mask-image:none}
  .town-hero-copy{max-width:none;padding:11px 16px 14px}

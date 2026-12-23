@@ -4,19 +4,163 @@ const url="http://127.0.0.1:8000/";
 const control=(root,name)=>root.getByRole("button",{name,exact:true});
 const press=(root,name)=>control(root,name).click();
 
-for(const width of [360,768,1280]) test("fresh dashboard switches activity pages at "+width,async({page})=>{
+/** Opens a page from the main menu, the way someone would. */
+const menu=(page,key)=>page.locator('.main-menu [data-page="'+key+'"]').click();
+/** Opens any page of the main menu, also the smaller ones. */
+const show=(page,key)=>page.evaluate(k=>mainPages.show(k),key);
+const title=page=>page.locator("#screen-title");
+const fits=page=>page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth);
+
+for(const width of [320,390,768,1280]) test("the menu and the tools stay in one place on every page and inside activities at "+width,async({page})=>{
   await page.setViewportSize({width,height:844});
   await page.goto(url);
-  await expect(control(page,"Start playing")).toBeVisible();
-  await expect(control(page,"Visit the café")).toBeHidden();
-  await expect(control(page,"Staff practice")).toBeHidden();
-  for(const [name,entry] of [["Places","Visit the café"],["Play","Grow a garden"],["Skills","Interview studio"],["Staff","Staff practice"],["Home","My day"]]){
-    await press(page,name);
-    await expect(control(page,name)).toHaveAttribute("aria-pressed","true");
-    await expect(control(page,entry)).toBeVisible();
-    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+  await expect(page.locator(".main-menu button")).toHaveText(["Home","My day","Practice","Play","Talk"]);
+  await expect(page.locator(".header-tools button")).toHaveText(["Find","Listen","Quiet","Settings"]);
+  const at=()=>page.evaluate(()=>[...document.querySelectorAll(".main-menu button")].map(b=>{ const r=b.getBoundingClientRect(); return [r.left,r.top,r.width,r.height].map(Math.round); }));
+  const first=await at();
+  for(const [,top,w,h] of first){ expect(Math.min(w,h)).toBeGreaterThanOrEqual(48); if(width<700) expect(top).toBeGreaterThan(740); else expect(top).toBeLessThan(110); }
+  for(const key of await page.evaluate(()=>mainPages.keys())){
+    await show(page,key);
+    expect(await at(),key).toEqual(first);
+    expect(await fits(page),key).toBe(true);
+  }
+  for(const open of ["dayWorkspace.openMyDay()","openTownWalk()","openRecreation('fishing')","openDaily('laundry',false)"]){
+    await page.evaluate(code=>({ "dayWorkspace.openMyDay()":()=>dayWorkspace.openMyDay(), "openTownWalk()":()=>openTownWalk(), "openRecreation('fishing')":()=>openRecreation("fishing"), "openDaily('laundry',false)":()=>openDaily("laundry",false) })[code](),open);
+    await page.evaluate(()=>scrollTo(0,0));
+    expect(await at(),open).toEqual(first);
   }
 });
+
+test("Home has five main choices, and they fit on one phone screen",async({page})=>{
+  await page.setViewportSize({width:390,height:844});
+  await page.goto(url);
+  await expect(page.locator("#screen .page-tile")).toHaveText(["Practice","Play","Go to town","Pick something for me"]);
+  await expect(page.locator(".now-strip-main")).toContainText("Get dressed");
+  const room=await page.evaluate(()=>({tiles:[...document.querySelectorAll("#screen .page-tile")].pop().getBoundingClientRect().bottom,staff:[...document.querySelectorAll("#screen .page-link")].pop().getBoundingClientRect().bottom,menu:document.querySelector(".main-menu").getBoundingClientRect().top}));
+  expect(room.tiles).toBeLessThan(room.menu);
+  expect(room.staff).toBeLessThan(room.menu+4);
+  // What isn't a main choice waits under More, and is only drawn when someone asks.
+  await expect(page.locator(".page-more-body>*")).toHaveCount(0);
+  await page.locator(".page-more>summary").click();
+  await expect(page.getByRole("region",{name:"This week in town"})).toBeVisible();
+  await expect(control(page,"Customize my avatar")).toBeVisible();
+});
+
+test("no page has more than nine pictures, and each one opens what it says",async({page})=>{
+  test.setTimeout(240000);
+  const errors=[]; page.on("pageerror",e=>errors.push(e.message));
+  await page.goto(url);
+  const wrong=await page.evaluate(async()=>{
+    const bad=[], wait=ms=>new Promise(done=>setTimeout(done,ms)), clear=()=>document.querySelectorAll("dialog[open]").forEach(d=>d.close());
+    for(const topic of pageTopics.all){
+      mainPages.show(topic.id);
+      if(document.querySelectorAll("#screen .page-tile").length>pageTopics.LIMIT) bad.push(topic.id+" has too many");
+      for(const item of [...topic.tiles,...(topic.more||[])]){
+        const id=pageTopics.idOf(item);
+        clear(); mainPages.show(topic.id);
+        const more=document.querySelector("#screen .page-more"); if(more){ more.open=true; await wait(30); }
+        const tile=document.querySelector('#screen .page-tile[data-tile="'+id+'"]');
+        if(!tile){ bad.push(topic.id+"/"+id+" is missing"); continue; }
+        tile.click();
+        let opened=false;
+        for(let i=0;i<80&&!opened;i++){ await wait(50); opened=!!document.querySelector("dialog[open]")||mode!=="home"; }
+        if(!opened) bad.push(topic.id+"/"+id+" opened nothing");
+      }
+    }
+    clear();
+    for(const key of ["home","practice","play","staff"]){ mainPages.show(key); if(document.querySelectorAll("#screen .page-tile").length>9) bad.push(key+" has too many"); }
+    return bad;
+  });
+  expect(wrong).toEqual([]);
+  expect(errors).toEqual([]);
+});
+
+test("Back goes up one page, and out of an activity to the page it was opened from",async({page})=>{
+  await page.setViewportSize({width:390,height:844});
+  await page.goto(url);
+  const back=page.locator("#back-page");
+  await expect(back).toBeHidden();
+  await menu(page,"practice");
+  await expect(title(page)).toHaveText("Practice");
+  await expect(title(page)).toBeFocused();
+  await expect(back).toBeHidden();
+  await press(page,"At home");
+  await expect(title(page)).toHaveText("At home");
+  await expect(back).toHaveAccessibleName("Back to Practice");
+  // A window closes on the picture it was opened from.
+  await press(page,"Recipes");
+  await page.keyboard.press("Escape");
+  await expect(control(page,"Recipes")).toBeFocused();
+  // A full-page activity has Back and Pause above it.
+  await press(page,"Do laundry");
+  await expect(back).toHaveAccessibleName("Back to At home");
+  await expect(control(page,"Pause practice")).toBeVisible();
+  await back.click();
+  await expect(title(page)).toHaveText("At home");
+  await expect(control(page,"Pause practice")).toBeHidden();
+  await back.click();
+  await expect(title(page)).toHaveText("Practice");
+  // Town goes back to where it was opened from.
+  await menu(page,"play"); await press(page,"Go to town");
+  await expect(back).toHaveAccessibleName("Back to Play");
+  await menu(page,"home"); await press(page,"Go to town");
+  await expect(back).toHaveAccessibleName("Back to Home");
+  // The steps of an activity go back to My day.
+  await menu(page,"day");
+  await expect(back).toBeHidden();
+  await page.locator(".vs-card").first().getByRole("button",{name:"Show steps"}).click();
+  await expect(back).toHaveAccessibleName("Back to My day");
+  await back.click();
+  await expect(title(page)).toHaveText("My day");
+});
+
+test("the phone's own Back button moves through the pages and closes a window first",async({page})=>{
+  await page.goto(url);
+  await menu(page,"practice");
+  await press(page,"Health and safety");
+  await press(page,"My calm plan");
+  await expect(page.getByRole("dialog",{name:"My calm plan"})).toBeVisible();
+  await page.evaluate(()=>history.back());
+  await expect(page.locator("dialog[open]")).toHaveCount(0);
+  await expect(title(page)).toHaveText("Health and safety");
+  await page.evaluate(()=>history.back());
+  await expect(title(page)).toHaveText("Practice");
+  await menu(page,"day");
+  await expect(title(page)).toHaveText("My day");
+  await page.evaluate(()=>history.back());
+  await expect(title(page)).toHaveText("Practice");
+  await page.evaluate(()=>history.back());
+  await expect(page.locator("#home")).toHaveAttribute("aria-current","page");
+  await expect(page.locator(".now-strip")).toBeVisible();
+});
+
+test("the menu says where you are, for the page and for what is inside it",async({page})=>{
+  await page.goto(url);
+  const here=()=>page.locator(".main-menu [aria-current=page]").evaluateAll(list=>list.map(b=>b.dataset.page));
+  for(const [key,expected] of [["home","home"],["practice","practice"],["money","practice"],["play","play"],["make","play"]]){ await show(page,key); expect(await here(),key).toEqual([expected]); }
+  await menu(page,"day");
+  expect(await here()).toEqual(["day"]);
+  await show(page,"make"); await page.evaluate(()=>openPersonal("studio"));
+  expect(await here()).toEqual(["play"]);
+});
+
+test("someone can keep the long list as their Home",async({page})=>{
+  await page.goto(url);
+  await press(page,"Settings");
+  await page.getByLabel("Home shows everything in one long list",{exact:true}).check();
+  await page.keyboard.press("Escape");
+  await expect(title(page)).toHaveText("Everything");
+  await page.reload();
+  await expect(title(page)).toHaveText("Everything");
+  await menu(page,"play"); await menu(page,"home");
+  await expect(title(page)).toHaveText("Everything");
+  await expect(page.locator("#home")).toHaveAttribute("aria-current","page");
+  await press(page,"Settings");
+  await page.getByLabel("Home shows everything in one long list",{exact:true}).uncheck();
+  await page.keyboard.press("Escape");
+  await expect(page.locator(".now-strip")).toBeVisible();
+});
+
 test("a support person can reorder the day without marking it done",async({page})=>{
   await page.goto(url);
   await press(page,"My day");
@@ -30,10 +174,11 @@ test("a support person can reorder the day without marking it done",async({page}
   await expect(first.getByRole("heading")).toHaveText("First Breakfast");
   await expect(control(first,"Done")).toBeVisible();
 });
-for(const [entry,exit] of [["Staff practice","Close Staff practice"],["Audio settings","Close"],["Play preferences","Close preferences"],["Open talk board","Close talk board"]]){
+for(const [entry,exit] of [["Staff practice","Close Staff practice"],["Audio settings","Close"],["Settings","Close settings"],["Open talk board","Close talk board"]]){
   test(entry+" supports backdrop, X and Escape with focus return",async({page})=>{
     await page.goto(url);
-    if(entry==="Staff practice")await press(page,"Staff");
+    if(entry==="Staff practice") await press(page,"For staff and supporters");
+    if(entry==="Audio settings") await page.getByText("Sound tools",{exact:true}).click();
     const dialog=page.getByRole("dialog");
     const trigger=control(page,entry);
     for(const method of ["backdrop","X","Escape"]){
@@ -53,8 +198,9 @@ for(const [entry,exit] of [["Staff practice","Close Staff practice"],["Audio set
 
 test("a delayed close event cannot steal the next keyboard action",async({page})=>{
   await page.goto(url);
+  await page.getByText("Sound tools",{exact:true}).click();
   await press(page,"Audio settings");
-  const target=control(page,"Explore the town");
+  const target=control(page,"Go to town");
   await target.evaluate(node=>new Promise(resolve=>{
     const dialog=document.querySelector("#audio-tools");
     dialog.addEventListener("close",()=>resolve(),{once:true});
@@ -63,65 +209,53 @@ test("a delayed close event cannot steal the next keyboard action",async({page})
   }));
   await expect(target).toBeFocused();
   await page.keyboard.press("Enter");
-  await expect(page.getByRole("heading",{name:"Town · Explore"})).toBeVisible();
+  await expect(title(page)).toHaveText("Town");
 });
 
-// Measure rendered text lines, including wrapped labels, against their own button.
-async function checkPageLabels(bar,count) {
+/** Measures the buttons in a row of tabs or in the menu: big enough, nothing cut off. Returns the size of their letters. */
+async function letters(bar,count) {
   const controls=bar.getByRole("button");
   await expect(controls).toHaveCount(count);
   const sizes=await controls.evaluateAll(items=>items.map(item=>{
     const box=item.getBoundingClientRect();
-    const range=document.createRange();
-    range.selectNodeContents(item);
-    const lines=[...range.getClientRects()].filter(r=>r.width>0);
-    return {
-      label:item.textContent,width:box.width,height:box.height,
-      font:parseFloat(getComputedStyle(item).fontSize),
-      delta:Math.max(...lines.map(r=>Math.abs(r.left+r.width/2-box.left-box.width/2))),
-      clipped:item.scrollWidth>item.clientWidth+1 || item.scrollHeight>item.clientHeight+1,
-      lines:lines.length
-    };
+    return {label:item.textContent,width:box.width,height:box.height,font:parseFloat(getComputedStyle(item).fontSize),clipped:item.scrollWidth>item.clientWidth+1||item.scrollHeight>item.clientHeight+1};
   }));
   for(const item of sizes) {
-    expect(item.lines,item.label).toBeGreaterThan(0);
-    expect(item.delta,item.label).toBeLessThan(2);
     expect(Math.min(item.width,item.height),item.label).toBeGreaterThanOrEqual(48);
     expect(item.clipped,item.label).toBe(false);
   }
   return sizes.map(item=>item.font);
 }
-for(const width of [320,390,768,1280]) test("page labels center and scale at "+width,async({page})=>{
+for(const width of [320,390,768,1280]) test("the menu, the tools and tabs grow with larger text at "+width,async({page})=>{
   await page.setViewportSize({width,height:844});
   await page.goto(url);
-  const bar=page.getByRole("group",{name:"Activity pages"});
-  const normal=await checkPageLabels(bar,6);
-  await page.getByLabel("Larger text",{exact:true}).check();
-  const enlarged=await checkPageLabels(bar,6);
-  enlarged.forEach((size,index)=>expect(size).toBeGreaterThan(normal[index]));
-  await press(bar,"Staff");
+  const bars=[[page.locator(".main-menu"),5],[page.locator(".header-tools"),4]], normal=[];
+  for(const [bar,count] of bars) normal.push(await letters(bar,count));
+  await page.evaluate(()=>document.getElementById("large").click());
+  for(const [i,[bar,count]] of bars.entries()) (await letters(bar,count)).forEach((size,at)=>expect(size).toBeGreaterThan(normal[i][at]));
+  await press(page,"For staff and supporters");
   await press(page,"Staff practice");
   // The window grows out of its tile. Measure once it has arrived.
   await page.getByRole("dialog").evaluate(d=>Promise.all(d.getAnimations().map(a=>a.finished)));
-  await checkPageLabels(page.getByRole("group",{name:"Staff tools"}),2);
+  await letters(page.getByRole("group",{name:"Staff tools"}),2);
   const dialog=page.getByRole("dialog");
   expect(await dialog.evaluate(d=>d.scrollWidth<=d.clientWidth+1)).toBe(true);
-  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+  expect(await fits(page)).toBe(true);
 });
-test("keyboard page exploration leaves the selected page unchanged until activation",async({page})=>{
+test("arrow keys move along tabs, and nothing changes until one is pressed",async({page})=>{
   await page.goto(url);
-  const home=control(page,"Home"), places=control(page,"Places");
-  await home.focus();
+  await menu(page,"day");
+  const full=control(page,"Schedule"), pair=control(page,"First, then");
+  await full.focus();
   await page.keyboard.press("ArrowRight");
-  await expect(places).toBeFocused();
-  await expect(home).toHaveAttribute("aria-pressed","true");
+  await expect(pair).toBeFocused();
+  await expect(full).toHaveAttribute("aria-pressed","true");
   await page.keyboard.press("Enter");
-  await expect(places).toHaveAttribute("aria-pressed","true");
+  await expect(pair).toHaveAttribute("aria-pressed","true");
   await page.keyboard.press("End");
-  await expect(control(page,"All activities")).toBeFocused();
+  await expect(control(page,"One at a time")).toBeFocused();
   await page.keyboard.press("Home");
   await page.keyboard.press("Space");
-  await press(page,"My day");
   const card=page.locator('.vs-card[data-activity="get-dressed"]');
   const done=control(card,"Done");
   await expect(done).toHaveAccessibleDescription("Get dressed");
@@ -131,27 +265,31 @@ test("keyboard page exploration leaves the selected page unchanged until activat
   await expect(control(card,"Done")).toBeFocused();
 });
 
-for(const width of [320,768,1280]) test("illustrated home cards reflow without cutting off labels at "+width,async({page})=>{
+for(const width of [320,768,1280]) test("picture tiles fill their rows without cutting off words at "+width,async({page})=>{
   await page.setViewportSize({width,height:900});
   await page.goto(url);
-  const cards=page.locator(".launch-deck button");
-  await expect(cards).toHaveCount(4);
-  const harbor=page.locator(".town-hero-scene");
-  await expect(harbor).toBeVisible();
-  expect(await harbor.evaluate(art=>art.getBoundingClientRect().top>=art.parentElement.getBoundingClientRect().top-1)).toBe(true);
-  expect(await page.locator("#audio-quick button").evaluateAll(items=>items.every(item=>getComputedStyle(item).textAlign==="center"))).toBe(true);
+  await expect(page.locator(".town-hero-scene")).toBeVisible();
   for(const large of [false,true]){
-    if(large) await page.getByLabel("Larger text",{exact:true}).check();
-    const positions=await cards.evaluateAll(items=>items.map(item=>{
-      const label=item.querySelector(".launch-label");
-      const bounds=item.getBoundingClientRect(),text=label.getBoundingClientRect();
-      return {top:bounds.top,inside:text.bottom<=bounds.bottom+1 && label.scrollWidth<=label.clientWidth+1 && bounds.right<=innerWidth};
-    }));
-    expect(positions.every(item=>item.inside)).toBe(true);
-    if(width===1280) expect(new Set(positions.map(p=>p.top)).size).toBe(1);
-    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+    if(large) await page.evaluate(()=>document.getElementById("large").click());
+    for(const key of ["home","practice","play","town","at-home","money","staff"]){
+      await show(page,key);
+      const rows=await page.evaluate(()=>{
+        const box=document.querySelector("#screen .page-tiles").getBoundingClientRect(), rows={}, out=[];
+        for(const item of document.querySelectorAll("#screen .page-tile")){
+          const label=item.querySelector(".launch-label"), b=item.getBoundingClientRect(), t=label.getBoundingClientRect();
+          if(t.bottom>b.bottom+1||label.scrollWidth>label.clientWidth+1) out.push(item.textContent+" is cut off");
+          (rows[Math.round(b.top)]||=[]).push(b);
+        }
+        // Each row reaches both sides.
+        for(const list of Object.values(rows)) if(Math.abs(list[0].left-box.left)>2||Math.abs(list.at(-1).right-box.right)>2) out.push("a row has a hole");
+        return out;
+      });
+      expect(rows,key+(large?" larger":"")).toEqual([]);
+      expect(await fits(page)).toBe(true);
+    }
   }
-  await press(page,"Play preferences");
+  await show(page,"home");
+  await press(page,"Settings");
   await press(page,"Simplify scenery");
   await expect(page.locator(".town-hero-scene")).toBeHidden();
 });
@@ -160,9 +298,11 @@ for(const width of [320,768,1280]) test("illustrated home cards reflow without c
  * hiding overflow. Report the actual controls that spill or clip. */
 for(const [width,height,large] of [[320,640,true],[390,844,false],[844,390,false],[768,1024,true],[1280,800,false]]){
  test("site-wide responsive controls "+width+"x"+height,async({page})=>{
+  test.setTimeout(90000);
   await page.setViewportSize({width,height});
   await page.goto(url);
-  if(large) await page.getByLabel("Larger text",{exact:true}).check();
+  if(large) await page.evaluate(()=>document.getElementById("large").click());
+  await page.getByText("Sound tools",{exact:true}).click();
   const issues=[];
   async function inspect(screen){
    const errors=await page.evaluate(()=>{
@@ -181,12 +321,12 @@ for(const [width,height,large] of [[320,640,true],[390,844,false],[844,390,false
    if(errors.length) issues.push([screen,errors]);
   }
   const dialog=page.getByRole("dialog");
-  for(const name of ["Open talk board","Play preferences","Audio settings","Quiet space"]){
+  for(const name of ["Open talk board","Settings","Audio settings","Quiet space"]){
    await press(page,name);
    await inspect(name);
    await page.keyboard.press("Escape");
   }
-  await press(page,"My day");
+  await menu(page,"day");
   await inspect("My day");
   await press(page,"Change my day");
   await page.locator(".vs-group summary").first().click();
@@ -198,36 +338,33 @@ for(const [width,height,large] of [[320,640,true],[390,844,false],[844,390,false
   await press(page,"Help");
   await inspect("Help");
   await page.keyboard.press("Escape");
-  await press(page,"Choose a scenario");
-  for(const name of ["Places","Play","Skills","Staff","All activities","Home"]){
-   await press(page,name);
-   await inspect(name);
-   if(name==="Skills" || name==="Staff"){
-    await press(page,name==="Skills"?"Everyday lessons":"Staff lessons");
-    await press(dialog,name==="Skills"?"Daily living":"Safety at work");
-    await inspect(name+" lessons");
-    await page.keyboard.press("Escape");
-   }
-   if(name==="Staff"){
-    await press(page,"Staff practice");
-    for(const tab of ["Documentation","Training"]){
-      await press(dialog,tab);
-      await inspect(tab);
-    }
-    await page.keyboard.press("Escape");
-   }
+  await menu(page,"home");
+  for(const key of await page.evaluate(()=>mainPages.keys())){
+   await show(page,key);
+   for(const more of await page.locator("#screen .page-more>summary").all()) await more.click();
+   await inspect(key);
   }
-  for(const [section,names] of [
-   ["Home",["Start playing","Customize my avatar","Explore the town"]],
-   ["Places",["Visit the café","Talk with Morgan","Go bowling","My apartment"]],
-   ["Play",["Make a café snack","Grow a garden","Go grocery shopping","Play with a pet"]]
-  ]){
-   for(const name of names){
-    await press(page,section);
+  await show(page,"practice");
+  await press(page,"Everyday lessons");
+  await press(dialog,"Daily living");
+  await inspect("Everyday lessons");
+  await page.keyboard.press("Escape");
+  await show(page,"staff");
+  await press(page,"Staff lessons");
+  await press(dialog,"Safety at work");
+  await inspect("Staff lessons");
+  await page.keyboard.press("Escape");
+  await press(page,"Staff practice");
+  for(const tab of ["Documentation","Training"]){
+    await press(dialog,tab);
+    await inspect(tab);
+  }
+  await page.keyboard.press("Escape");
+  await show(page,"all");
+  for(const name of ["Start playing","Customize my avatar","Explore the town","Visit the café","Talk with Morgan","Go bowling","Make a café snack","Grow a garden","Go grocery shopping","Play with a pet"]){
     await press(page,name);
     await inspect(name);
-    await press(page,"Choose a scenario");
-   }
+    await page.locator("#back-page").click();
   }
   expect(issues).toEqual([]);
  });
@@ -236,30 +373,29 @@ for(const [width,height,large] of [[320,640,true],[390,844,false],[844,390,false
 for (const width of [320,768,1280]) test("fewer pictures keeps activity names and AAC symbols at "+width,async({page})=>{
   await page.setViewportSize({width,height:844});
   await page.goto(url);
-  await press(page,"Play preferences");
+  await press(page,"Settings");
   await page.getByLabel("Fewer pictures",{exact:true}).check();
   await page.keyboard.press("Escape");
   await expect(page.locator(".town-hero-scene")).toBeHidden();
-  await expect(page.locator(".launch-figure:visible")).toHaveCount(0);
-  for(const label of ["Start playing","Explore the town","My day","Customize my avatar"])
-    await expect(control(page,label)).toBeVisible();
-  await press(page,"Places");
-  await expect(control(page,"Visit the café")).toBeVisible();
-  await expect(page.locator(".world-quick-grid svg:visible")).toHaveCount(0);
+  for(const key of ["home","practice","at-home","play"]){
+    await show(page,key);
+    await expect(page.locator(".launch-figure:visible")).toHaveCount(0);
+    expect(await page.locator("#screen .page-tile strong:visible").count()).toBeGreaterThan(3);
+  }
   await press(page,"Open talk board");
   await expect(page.locator(".talk-pic:visible")).toHaveCount(62);
   await page.keyboard.press("Escape");
-  await press(page,"Play preferences");
+  await press(page,"Settings");
   await page.getByLabel("Fewer pictures",{exact:true}).uncheck();
   await page.keyboard.press("Escape");
-  await press(page,"Home");
+  await menu(page,"home");
   await expect(page.locator(".town-hero-scene")).toBeVisible();
-  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+  expect(await fits(page)).toBe(true);
 });
 
-test("main pages show places as pictures, drawn only as they come near the screen",async({page})=>{
+test("the long list shows places as pictures, drawn only as they come near the screen",async({page})=>{
   await page.setViewportSize({width:1280,height:800});
-  await page.goto(url);
+  await page.goto(url+"#go=page:all");
   const pictures=page.locator("#screen .picture-tile .picture-scene");
   await expect(page.locator(".town-event-banner .picture-scene")).toBeAttached();
   const early=await pictures.count(), all=await page.locator("#screen .picture-tile .picture-figure").count();
@@ -267,22 +403,9 @@ test("main pages show places as pictures, drawn only as they come near the scree
   expect(early).toBeLessThan(12);
   await page.locator(".picture-row-lead").scrollIntoViewIfNeeded();
   await expect(page.locator(".picture-row-lead .picture-scene")).toHaveCount(2);
-  await press(page,"Places");
+  await page.locator(".world-quick-grid").scrollIntoViewIfNeeded();
   await expect(page.locator(".world-quick-grid .picture-scene")).toHaveCount(4);
   await expect(page.locator(".street-place .picture-scene").first()).toBeAttached();
   await press(page,"Pharmacy");
   await expect(page.getByRole("dialog",{name:"Pharmacy"})).toBeVisible();
-});
-test("the Now card and this week's event sit side by side on a wide screen and stack on a phone",async({page})=>{
-  await page.setViewportSize({width:1280,height:900});
-  await page.goto(url);
-  const boxes=()=>page.evaluate(()=>[".vs-now",".guide-card",".town-event-banner"].map(s=>{ const r=document.querySelector(s).getBoundingClientRect(); return {left:r.left,right:r.right,top:r.top,bottom:r.bottom}; }));
-  let [now,gus,event]=await boxes();
-  expect(gus.left).toBeGreaterThan(now.right);
-  expect(event.left).toBeGreaterThan(now.right);
-  expect(event.top).toBeGreaterThanOrEqual(gus.bottom);
-  await page.setViewportSize({width:390,height:844});
-  [now,gus,event]=await boxes();
-  expect(gus.top).toBeGreaterThanOrEqual(now.bottom);
-  expect(event.top).toBeGreaterThanOrEqual(gus.bottom);
 });

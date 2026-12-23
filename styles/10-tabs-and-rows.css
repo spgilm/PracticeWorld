@@ -18,7 +18,6 @@
  .page-choices[data-count="4"]{--in-row:4}
  .page-choices[data-count="12"]{--in-row:6}
 }
-@media(min-width:741px){.world-home .page-choices{--in-row:6}}
 /* The story library has long names, and on a laptop its tabs sit in a side column. */
 .page-choices.skills-groups,.is-library .page-choices{--in-row:2}
 .page-choices button{
@@ -46,13 +45,6 @@
 /* With larger or wider letters, a third of a phone is too narrow for "My hours and pay". */
 @media(max-width:600px){body:is(.large,.letters-wider) .page-choices:is([data-count="3"],[data-count="5"],[data-count="6"],[data-count="9"]):not(.world-home *){--in-row:2}}
 /* The five pages of Home are quieter: only the open one looks like a button. */
-.world-home .page-choices{--gap:4px; margin:0 0 20px; padding:5px; border-radius:13px; background:#e5e9ee}
-.world-home .page-choices button{border-color:transparent; background:transparent; color:#304660}
-.world-home .page-choices button:hover:not([aria-pressed=true]){border-color:transparent; background:#ffffffbf}
-body:not(.high-contrast-play) .world-home .page-choices button[aria-pressed=true]{
- border-color:#16324e; background:#16324e; color:white; box-shadow:0 2px 6px #142d4721; text-decoration:none; font-weight:800;
-}
-@media(max-width:600px){.world-home .page-choices{margin-bottom:12px}}
 
 /* ---- Rows of buttons under an activity: "Read aloud", "Print", "Start over". Two or more share a row. ---- */
 .pw-workspace .day-actions{display:flex; flex-wrap:wrap; gap:.6rem; margin:.5rem 0}

@@ -166,7 +166,7 @@ if (typeof window !== "undefined") {
       async () => {
         if (partner.get()) return openAIPartner();
         await openConversation();
-        announce("The practice partner is off. A supporter can turn it on in Play preferences. Here are practice conversations instead.");
+        announce("The practice partner is off. A supporter can turn it on in Settings. Here are practice conversations instead.");
       }
     ],
     ["my-home", "Running my home", "home", "rose", () => openKits("home")],
@@ -254,7 +254,7 @@ if (typeof window !== "undefined") {
   const idea = practiceSettings.flag("practiceworld.daily-idea.v1", true);
   practiceSettings.register({
     id: "daily-idea",
-    label: "An idea for today on the Play page",
+    label: "An idea for today on Home, under More",
     type: "toggle",
     get: idea.get,
     set: idea.set

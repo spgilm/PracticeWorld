@@ -9,7 +9,7 @@ Open https://practiceworld.onrender.com/ in Chrome on Android, then in Safari on
 | # | Do this | It should | Android Chrome | iPhone Safari |
 | --- | --- | --- | --- | --- |
 | 1 | Open the site for the first time | Make no sound | | |
-| 2 | Play preferences → pick a named voice → "Hear this voice" | Speak in that voice | Voice reported working by Sean, December 22, 2026 | |
+| 2 | Settings → pick a named voice → "Hear this voice" | Speak in that voice | Voice reported working by Sean, December 22, 2026 | |
 | 3 | Reload, open a story, "Read aloud" | Use the same voice, then stop when the story closes | | |
 | 4 | Lock the phone while it reads, then unlock it | Not start again by itself | | |
 | 5 | Talk board → three words → "Say it" | Say the message | | |
@@ -28,7 +28,7 @@ The words in quotes are what the app calls things. The "Screen readers" workflow
 3. **The map at the end.** Is it one picture with a description, and not thirty parts?
 4. **Talk board.** One Tab stop for the words, then the arrow keys. Is the message read when it changes?
 5. **A sorting activity** ("Running my home, hands on" → "Sort my mail"). Is it clear what is picked and where it went?
-6. **Play preferences.** Is the state of each switch read?
+6. **Settings.** Is the state of each switch read?
 7. **Close everything with Escape.** Does it go back to where it was?
 
 | | Who (a role, not a name) | Date | What was hard |

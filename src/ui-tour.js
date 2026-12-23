@@ -1,14 +1,12 @@
 "use strict";
 /** The guided tour overlay: highlight ring plus a small dialog with Back, Next and Skip. */
 function openTour() {
-  if (typeof goToPage === "function") goToPage("home");
+  goToPage("home");
   const visible = node => !!node && node.getClientRects().length > 0 && !node.closest("[hidden]");
   const steps = practiceTour.steps
     .map(step => ({
       ...step,
-      node: [...document.querySelectorAll(step.target)].find(
-        n => visible(n) && (!step.label || n.textContent.trim().startsWith(step.label))
-      )
+      node: [...document.querySelectorAll(step.target)].find(visible)
     }))
     .filter(step => step.node);
   if (!steps.length) return;

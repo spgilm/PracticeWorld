@@ -31,7 +31,7 @@ test("the Tab key reaches every control, the outline shows, and nothing covers i
 for(const large of [false,true]) test("a 320 pixel phone"+(large?" with larger text":"")+" has no sideways scrolling and no split words",async({page})=>{
   await page.setViewportSize({width:320,height:640});
   await page.goto(url);
-  if(large) await page.getByLabel("Larger text",{exact:true}).check();
+  if(large) await page.evaluate(()=>document.getElementById("large").click());
   await everywhere(page,async()=>{
     const wide=await page.evaluate(kit.overflow), split=await page.evaluate(kit.splitWords);
     return [...wide,...split.map(w=>"split word "+w)];
@@ -134,8 +134,8 @@ test("the board highlight for switch users survives each action",async({page})=>
 
 test("larger text, motion and scenery choices are kept for the next visit",async({page})=>{
   await page.goto(url);
-  await page.getByLabel("Larger text",{exact:true}).check();
-  await page.getByRole("button",{name:"Play preferences",exact:true}).click();
+  await page.evaluate(()=>document.getElementById("large").click());
+  await page.getByRole("button",{name:"Settings",exact:true}).click();
   await page.getByLabel("Allow motion",{exact:true}).uncheck();
   await page.getByRole("button",{name:"Simplify scenery",exact:true}).click();
   await page.reload();
@@ -174,7 +174,7 @@ test("week tables show one day at a time on a phone, with boxes big enough to ta
 test("Windows contrast themes keep borders, focus and the selected page visible",async({page})=>{
   await page.emulateMedia({forcedColors:"active"});
   await page.goto(url);
-  const look=await page.evaluate(()=>{ const s=n=>getComputedStyle(document.querySelector(n)); return {on:s('#screen button[data-page=home]').backgroundColor,off:s('#screen button[data-page=play]').backgroundColor,border:parseFloat(s('#screen button[data-page=play]').borderTopWidth)}; });
+  const look=await page.evaluate(()=>{ const s=n=>getComputedStyle(document.querySelector(n)); return {on:s('.main-menu button[data-page=home]').backgroundColor,off:s('.main-menu button[data-page=play]').backgroundColor,border:parseFloat(s('.main-menu button[data-page=play]').borderTopWidth)}; });
   expect(look.on).not.toBe(look.off);
   expect(look.border).toBeGreaterThan(0);
 });

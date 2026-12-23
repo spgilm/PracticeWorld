@@ -307,13 +307,19 @@ function applyPlayPreferences() {
   document.body.classList.toggle("no-play-motion", !rec.access.motion);
   reduceMotion = !rec.access.motion || matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
-/** Builds the Play preferences window and its button, once at the start. */
+/** Builds the Settings window and its button, once at the start. */
 function installPlayPreferences() {
-  const nav = document.querySelector('nav[aria-label="Practice modes"]'),
-    root = el("dialog", undefined, "shared-aac");
+  const root = el("dialog", undefined, "shared-aac"),
+    larger = el("label", "Larger text"),
+    largerBox = el("input");
+  // app.js turns this one on and off, so the box is made once and only moves.
+  largerBox.type = "checkbox";
+  largerBox.id = "large";
+  larger.prepend(largerBox);
+  root.append(larger);
   root.id = "play-preferences";
-  root.setAttribute("aria-label", "Play preferences");
-  const toggle = button("Play preferences", () => {
+  root.setAttribute("aria-label", "Settings");
+  const toggle = button("Settings", () => {
     if (root.open) {
       root.close();
     } else {
@@ -331,17 +337,17 @@ function installPlayPreferences() {
     toggle.setAttribute("aria-expanded", "false");
     restoreDialogFocus(root, toggle);
   });
-  nav.append(toggle);
-  nav.after(root);
+  document.querySelector(".header-tools").append(toggle);
+  document.querySelector(".screen-tools").after(root);
   /** Fills the window. The other files add their settings through practiceSettings. */
   function show() {
-    const h = el("h2", "Play preferences");
+    const h = el("h2", "Settings");
     h.tabIndex = -1;
     const header = el("div", undefined, "audio-tools-header");
-    header.append(h, dialogExit(root, "Close preferences"));
+    header.append(h, dialogExit(root, "Close settings"));
     root.replaceChildren(header);
     const reading = el("fieldset");
-    reading.append(el("legend", practiceSettings.READING));
+    reading.append(el("legend", practiceSettings.READING), larger);
     for (const [key, label] of [
       ["text-first", "Fewer pictures"],
       ["roomy", "More space between words and lines"],

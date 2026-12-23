@@ -2,7 +2,7 @@
 /**
  * Look-and-feel settings and the supporter setup lock, saved in this browser.
  * Themes: standard, match my device, calm (softer colors, no movement), dark and high contrast. Plus reduce motion, bigger buttons and
- * the reading options from Play preferences. The dark theme's colors are a file of their own (scripts/dark-theme.js). The setup lock hides schedule editing and other setup controls.
+ * the reading options from Settings. The dark theme's colors are a file of their own (scripts/dark-theme.js). The setup lock hides schedule editing and other setup controls.
  */
 const practiceDisplay = (() => {
   const KEY = "practiceworld.display.v1",

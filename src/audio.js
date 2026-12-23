@@ -505,9 +505,11 @@
         document.querySelector("#screen .skill-dialog h3") ||
         document.querySelector("#screen .life-dialog h3") ||
         document.querySelector("#screen .learner-speech h3"),
-      description = document.querySelector("#screen .panel > p");
+      description = document.querySelector("#screen .panel > p"),
+      // On a page of the main menu, the pictures are what there is to say.
+      choices = [...document.querySelectorAll("#screen .page-tiles .launch-label strong")].map(n => n.textContent).join(". ");
     return {
-      text: [h?.textContent, description?.textContent, speaker?.textContent, reply?.textContent]
+      text: [h?.textContent, description?.textContent, speaker?.textContent, reply?.textContent, choices && "You can choose: " + choices]
         .filter(Boolean)
         .filter((t, i, a) => a.indexOf(t) === i)
         .join(". "),
@@ -574,7 +576,7 @@
     ];
     const secondary = [
       ...document.querySelectorAll(
-        "nav button[data-secondary-scan],#screen button[data-secondary-scan],#shared-aac button,#shared-aac input,#play-preferences button,#play-preferences input"
+        "nav button[data-secondary-scan],.screen-tools button,#screen button[data-secondary-scan],#shared-aac button,#shared-aac input,#play-preferences button,#play-preferences input"
       )
     ];
     return [...primary, ...secondary].filter(n => visible(n) && !n.disabled && n.tabIndex !== -1);
@@ -639,14 +641,40 @@
     if (last) say(last.text, last.settings);
     else readDialogue();
   });
-  document.getElementById("audio-start").addEventListener("click", () => {
-    auto.checked = true;
-    focusAudio.checked = true;
+  // Listen, at the top of every page: reads each page and each button out loud until it is pressed again.
+  const listen = document.getElementById("audio-start"),
+    /** The button says what it will do next: Listen, or Stop. */
+    showListen = () => {
+      const on = auto.checked || focusAudio.checked,
+        icon = listen.querySelector("svg");
+      listen.classList.toggle("is-on", on);
+      listen.replaceChildren(...(icon ? [toolIcon(on ? "no" : "sound")] : []), on ? "Stop" : "Listen");
+      if (on) listen.setAttribute("aria-label", "Stop listening");
+      else listen.removeAttribute("aria-label");
+    };
+  listen.addEventListener("click", () => {
+    const on = !(auto.checked || focusAudio.checked);
+    auto.checked = on;
+    focusAudio.checked = on;
+    showListen();
+    if (!on) {
+      stop();
+      return;
+    }
     refreshVoices();
     readAuthored(
-      "Welcome to PracticeWorld. You can hear instructions and dialogue. Move to a button to hear its name, then activate it to play. Choose My day, the town, a game, or staff training. Read screen hears more information. Stop audio stops sound. You can take a break whenever you want."
+      "Listening is on. " +
+        dialogue().text +
+        ". Move to a button to hear its name. Press Stop, at the top, when you want quiet. You can take a break whenever you want."
     );
   });
+  auto.addEventListener("change", showListen);
+  focusAudio.addEventListener("change", showListen);
+  // The sound tools stay folded until someone opens them, and then they stay open for the next visit, too.
+  const soundTools = document.getElementById("sound-tools"),
+    openTools = practiceSettings.flag("practiceworld.sound-tools.v1", false);
+  soundTools.open = openTools.get();
+  soundTools.addEventListener("toggle", () => openTools.set(soundTools.open));
   document.getElementById("audio-check").addEventListener("click", () => {
     const voices = refreshVoices();
     if (voices.length) say("Audio is available. If you can hear this, your local speech voice is working.");

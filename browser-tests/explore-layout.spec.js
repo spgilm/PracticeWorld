@@ -7,7 +7,7 @@ const order=page=>page.locator(".world-panel>.explore-section").evaluateAll(list
 test("the town page reads top to bottom in clear sections",async({page})=>{
   await page.setViewportSize({width:360,height:800});
   await page.goto(url);
-  await press(page,"Explore the town");
+  await page.evaluate(()=>openTownWalk());
   expect(await order(page)).toEqual(["explore-hero","explore-do","explore-go","explore-mine"]);
   await expect(page.locator(".explore-hero").getByRole("button",{name:"Talk to Jordan",exact:true})).toBeVisible();
   const tiles=page.locator(".explore-map .map-tile");
@@ -31,8 +31,9 @@ test("the town page reads top to bottom in clear sections",async({page})=>{
 
 test("the staff residence keeps the hero and the map",async({page})=>{
   await page.goto(url);
-  await press(page,"Staff");
+  await press(page,"For staff and supporters");
   const residence=page.getByRole("button",{name:"Explore the staff residence"});
+  await page.getByText("More staff practice",{exact:true}).click();
   if(!(await residence.isVisible()))await page.locator("summary",{hasText:"Staff training"}).click();
   await residence.click();
   expect(await order(page)).toEqual(["explore-hero","explore-go"]);

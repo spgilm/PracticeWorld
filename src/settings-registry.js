@@ -1,5 +1,5 @@
-/** Extra settings that features add to Play preferences, and the group each one goes under.
- * Each entry: {id, label, type:"toggle"|"select"|"action", get(), set(value), options?:[[value,label]], run?(), group?: heading in Play preferences} */
+/** Extra settings that features add to Settings, and the group each one goes under.
+ * Each entry: {id, label, type:"toggle"|"select"|"action", get(), set(value), options?:[[value,label]], run?(), group?: heading in Settings} */
 const practiceSettings = (() => {
   "use strict";
   const entries = [];
@@ -10,7 +10,18 @@ const practiceSettings = (() => {
     [READING]: [],
     Stories: ["reading", "choices", "story-help"],
     Sounds: ["sound-check", "sounds", "sound-taps", "sound-chimes", "sound-places", "sound-volume"],
-    "Home and town": ["look-preview", "my-tiles", "simple", "guide", "interests", "goals", "celebrate", "sky", "real-photos"],
+    "Home and town": [
+      "look-preview",
+      "my-tiles",
+      "simple",
+      "home-everything",
+      "guide",
+      "interests",
+      "goals",
+      "celebrate",
+      "sky",
+      "real-photos"
+    ],
     "Keyboard, switch and eye gaze": [],
     [DEVICE]: ["players", "account", "share-setup", "no-count"],
     Supporters: ["supporter-corner", "supporter", "job-coach", "setup", "ai-partner"],

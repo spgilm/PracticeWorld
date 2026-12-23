@@ -31,7 +31,7 @@ test("results are grouped, show five at a time and open the right screen",async(
   await expect(page.getByRole("dialog",{name:"Pharmacy"})).toBeVisible();
 });
 
-test("a setting opens Play preferences at that setting, and nonsense says so",async({page})=>{
+test("a setting opens Settings at that setting, and nonsense says so",async({page})=>{
   await page.goto(url);
   await page.evaluate(()=>openSearch("zzzz"));
   const dialog=page.getByRole("dialog",{name:"Find something"});
@@ -62,24 +62,17 @@ test("every kind of result opens something",async({page})=>{
 test("what was practiced last is on Home, ready to do again",async({page})=>{
   await page.setViewportSize({width:390,height:844});
   await page.goto(url);
-  await expect(page.locator(".recent-row")).toHaveCount(0);
+  const last=page.locator("#screen .page-tile").last();
+  await expect(last).toHaveText("Pick something for me");
   await page.evaluate(()=>{ practiceEvents.emit("story-ended",{id:"skill-first-day",group:"work"}); practiceEvents.emit("game-tried",{id:"memory"}); practiceEvents.emit("place-visited",{id:"pharmacy"}); home(); });
+  await expect(last).toHaveText("Again: Pharmacy");
+  await last.click();
+  await expect(page.getByRole("dialog",{name:"Pharmacy"})).toBeVisible();
+  await page.keyboard.press("Escape");
+  // The long list has the last three.
+  await page.evaluate(()=>mainPages.show("all"));
   const row=page.getByRole("region",{name:"Do it again"});
   await expect(row.getByRole("button")).toHaveText(["Pharmacy","Memory match","My first day at work"]);
-  // The picture, the Now card and this row fit in two phone screens.
-  expect(await row.evaluate(n=>n.getBoundingClientRect().bottom+scrollY)).toBeLessThan(844*2);
   await row.getByRole("button",{name:"Memory match"}).click();
   await expect(page.getByRole("dialog",{name:"Memory match"})).toBeVisible();
-});
-
-test("on a phone the header is one row, and Home leaves out buttons that do nothing there",async({page})=>{
-  await page.setViewportSize({width:390,height:844});
-  await page.goto(url);
-  expect((await page.locator("body>header").boundingBox()).height).toBeLessThan(100);
-  await expect(page.getByRole("link",{name:"PracticeWorld"}).first()).toBeVisible();
-  await expect(page.locator("#pause")).toBeHidden();
-  await page.getByRole("button",{name:"My day",exact:true}).click();
-  await expect(page.locator("#home")).toBeVisible();
-  await page.locator("#home").click();
-  await expect(page.locator("#home")).toBeHidden();
 });

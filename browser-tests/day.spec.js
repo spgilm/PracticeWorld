@@ -6,16 +6,19 @@ const press=(root,name)=>control(root,name).click();
 const card=(page,id)=>page.locator('.vs-card[data-activity="'+id+'"]');
 const fits=page=>page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1);
 
-test("home leads with Now, Next and Help, Talk and Calm",async({page})=>{
+test("Home starts with Now and Next, and the long list adds Help, Talk and Calm",async({page})=>{
   await page.setViewportSize({width:320,height:844});
   await page.goto(url);
+  const strip=page.getByRole("region",{name:"Now and next"});
+  await expect(strip.getByRole("button")).toHaveAccessibleName("Now: Get dressed. Show steps. Next: Breakfast.");
+  const symbol=strip.locator("img");
+  await expect(symbol).toHaveAttribute("src","src/symbols/get_dressed_to.svg");
+  await expect.poll(()=>symbol.evaluate(img=>img.complete && img.naturalWidth>0)).toBe(true);
+  await page.evaluate(()=>mainPages.show("all"));
   const now=page.getByRole("region",{name:"Now and next"});
   await expect(control(now,"Get dressed: Show steps")).toBeVisible();
   await expect(now.locator(".vs-next")).toContainText("Breakfast");
   for(const name of ["Help","Talk","Calm"]) await expect(control(now,name)).toBeVisible();
-  const symbol=now.locator(".vs-now-main img");
-  await expect(symbol).toHaveAttribute("src","src/symbols/get_dressed_to.svg");
-  await expect.poll(()=>symbol.evaluate(img=>img.complete && img.naturalWidth>0)).toBe(true);
   expect(await fits(page)).toBe(true);
   await press(now,"Help");
   const help=page.getByRole("dialog",{name:"I need help"});
@@ -32,7 +35,7 @@ test("home leads with Now, Next and Help, Talk and Calm",async({page})=>{
 test("steps go one at a time and finishing offers, but does not force, Done",async({page})=>{
   await page.setViewportSize({width:390,height:844});
   await page.goto(url);
-  await press(page,"Get dressed: Show steps");
+  await page.locator(".now-strip-main").click();
   await expect(page.getByRole("heading",{name:"Get dressed",level:2})).toBeFocused();
   await expect(page.locator(".vs-progress")).toHaveText("Step 1 of 5");
   await expect(page.locator(".vs-step-label")).toHaveText("Choose a shirt");
@@ -50,8 +53,8 @@ test("steps go one at a time and finishing offers, but does not force, Done",asy
   await press(page,"Yes, mark it done");
   await expect(card(page,"get-dressed")).toHaveClass(/is-done/);
   await expect(page.locator("#announcement")).toContainText("Get dressed done. Now: Breakfast.");
-  await press(page,"Choose a scenario");
-  await expect(control(page,"Breakfast: Show steps")).toBeVisible();
+  await page.locator("#home").click();
+  await expect(page.locator(".now-strip-main strong")).toHaveText("Breakfast");
   expect(await fits(page)).toBe(true);
 });
 
@@ -121,7 +124,7 @@ test("Practice this opens the matching game without marking the activity done",a
   await press(page,"My day");
   await press(card(page,"laundry"),"Practice this");
   await expect(page.locator("#screen-title")).not.toHaveText("My day");
-  await press(page,"Choose a scenario");
+  await page.locator("#home").click();
   await press(page,"My day");
   await expect(card(page,"laundry")).not.toHaveClass(/is-done/);
 });
@@ -151,6 +154,6 @@ test("phrases and feelings edit the private draft without taking a game action",
   await expect(dialog.locator(".talk-message")).toHaveText("I need more time.");
   expect(await dialog.evaluate(d=>d.scrollWidth<=d.clientWidth+1)).toBe(true);
   await page.keyboard.press("Escape");
-  await expect(page.getByRole("button",{name:"Start playing",exact:true})).toBeVisible();
+  await expect(page.locator(".now-strip-main")).toBeVisible();
   expect(await page.evaluate(()=>JSON.stringify(localStorage))).not.toContain("I need more time");
 });

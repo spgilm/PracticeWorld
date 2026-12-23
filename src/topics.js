@@ -1,0 +1,159 @@
+/**
+ * topics.js — What is on each page of the main menu. Pure data, so a test can check it.
+ *
+ * Practice is sorted by part of life and Play by kind of fun. Each one opens a page of its own. A page shows at most
+ * `LIMIT` pictures, and anything beyond that waits under "More". An activity has one place, so it is always found in the same spot.
+ * An entry is the id of a tile (src/doors.js) or of a door in src/ui-pages.js. ["my-home", "Try it yourself"] shows its own words.
+ */
+const pageTopics = (() => {
+  "use strict";
+  const LIMIT = 8;
+  /** The first two pictures are the same in every part of life: read a story, or do it with your hands. */
+  const STORIES = "Stories",
+    TRY = "Try it yourself";
+  const practice = [
+    {
+      id: "at-home",
+      title: "At home",
+      scene: "my-home",
+      icon: "home",
+      tiles: [
+        ["stories-home", STORIES],
+        ["my-home", TRY],
+        "my-people",
+        "cook-along",
+        "recipes",
+        "daily-routine",
+        "daily-laundry",
+        "chores"
+      ],
+      more: ["daily-tidy", "washer"]
+    },
+    {
+      id: "out",
+      title: "Out and about",
+      scene: "out-in-town",
+      icon: "bus",
+      tiles: [["stories-out", STORIES], ["out-in-town", TRY], "travel-training", "grocery-trip", "time", "place-sounds"]
+    },
+    {
+      id: "people",
+      title: "People",
+      scene: "people-feelings",
+      icon: "talk",
+      tiles: [["stories-people", STORIES], ["people-feelings", TRY], "situations", "conversations", "feelings", "tone"],
+      more: ["ai-partner"]
+    },
+    {
+      id: "health",
+      title: "Health and safety",
+      scene: "health-visits",
+      icon: "heart",
+      tiles: [
+        ["stories-health", STORIES],
+        ["health-visits", TRY],
+        "stories-safe",
+        "body-map",
+        "health-cards",
+        "calm-plan",
+        "meds",
+        "movement"
+      ],
+      more: ["wind-down", "food-labels"]
+    },
+    {
+      id: "money",
+      title: "Money",
+      scene: "pay-basics",
+      icon: "bank",
+      tiles: [["stories-money", STORIES], "money2", "money-practice", "pay-basics", "benefits"]
+    },
+    {
+      id: "find-job",
+      title: "Find a job",
+      scene: "openInterviewStudio",
+      icon: "note",
+      tiles: [["stories-job", STORIES], "careers", "job-shadow", "resume", "job-site", "application", "interview", "skills-tried"]
+    },
+    {
+      id: "at-work",
+      title: "At work",
+      scene: "skills",
+      icon: "bag",
+      tiles: [["stories-work", STORIES], ["work-hands-on", TRY], "job-tasks", "workday", "work-week", "work-supports", "small-business"]
+    },
+    {
+      id: "phone",
+      title: "Phone and online",
+      scene: "phone-safety",
+      icon: "phone",
+      tiles: [["stories-phone", STORIES], ["phone-safety", TRY], "practice-phone", "phone", "video", "texting", "social"]
+    },
+    {
+      id: "rights",
+      title: "My rights",
+      scene: "advocacy",
+      icon: "yes",
+      tiles: [["stories-rights", STORIES], ["my-choice", TRY], "decide", "meeting", "advocacy", "letters", "voting", "home-choice"]
+    }
+  ];
+  const play = [
+    {
+      id: "games",
+      title: "Games",
+      scene: "together",
+      icon: "play",
+      tiles: ["memory", "find", "sort", "route", "jigsaw", "words", "together", "lemonade"],
+      more: ["cafe-snack", "grocery-game"]
+    },
+    {
+      id: "hobbies",
+      title: "Hobbies",
+      scene: "fishing",
+      icon: "bowling",
+      tiles: ["fishing", "golf", "bowling", "music", "photo", "gallery"]
+    },
+    {
+      id: "make",
+      title: "Make things",
+      scene: "paint",
+      icon: "pen",
+      tiles: ["paint", "comic", "scene-maker", "music-maker", "make-story", "album", "stickers"],
+      more: ["art-studio"]
+    },
+    {
+      id: "pets",
+      title: "Pets and garden",
+      scene: "pet-school",
+      icon: "pet",
+      tiles: ["my-garden", "pet-school", "pet-play", "pet-room"],
+      more: ["garden-beds"]
+    },
+    {
+      id: "tales",
+      title: "Adventures",
+      scene: "festival",
+      icon: "book",
+      tiles: ["chapters", "adventure-picnic", "adventure-market", "adventure-library", "adventure-concert"]
+    }
+  ];
+  /** The town has a page of its own. It opens from Home and from Play. */
+  const town = {
+    id: "town",
+    title: "Town",
+    tiles: ["street-walk", "main-street", "town-map", "my-apartment", "event"],
+    more: ["explore-town", "downtown", "recreation-center", "celebrate"]
+  };
+  /** Small buttons under the pictures. */
+  const quick = { practice: ["lessons"], play: ["pick-for-me", "surprise"] };
+  /** Tiles with their own place in the menu, so they are on no page. */
+  const elsewhere = { "talk-board": "Talk, in the main menu" };
+  const idOf = entry => (Array.isArray(entry) ? entry[0] : entry);
+  const all = [...practice, ...play, town];
+  const find = id => all.find(t => t.id === id) || null;
+  /** Which page an activity is on. */
+  const pageOf = id => all.find(t => [...t.tiles, ...(t.more || [])].some(e => idOf(e) === id))?.id || null;
+  const parentOf = id => (practice.some(t => t.id === id) ? "practice" : play.some(t => t.id === id) ? "play" : null);
+  return { LIMIT, STORIES, TRY, practice, play, town, quick, elsewhere, all, idOf, find, pageOf, parentOf };
+})();
+if (typeof module === "object" && module.exports) module.exports = pageTopics;

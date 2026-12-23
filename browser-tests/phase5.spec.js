@@ -5,7 +5,7 @@ const url="http://127.0.0.1:8000/";
 const press=(root,name)=>root.getByRole("button",{name,exact:true}).click();
 const academy=async page=>{
   await page.goto(url);
-  await press(page,"Staff");
+  await press(page,"For staff and supporters");
   await press(page,"Staff academy");
   return page.getByRole("dialog",{name:"Staff academy"});
 };
