@@ -169,7 +169,7 @@ body:not(.high-contrast-play) .interactive-garden{background:linear-gradient(#cf
 .explore-hero{background:#edf5f2}
 .explore-where{font-size:clamp(1.15rem,3.4vw,1.45rem);font-weight:800;margin:0 0 4px}
 .explore-hero .avatar-location-preview{margin:10px 0 0}
-.explore-hero-actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:10px;margin-top:12px}
+.explore-hero-actions{margin-top:12px}
 .explore-hero-actions button{margin:0;min-height:56px;justify-content:center;text-align:center}
 .explore-hero>.muted{margin:10px 0 0}
 .explore-place-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr));gap:10px;margin-top:12px}

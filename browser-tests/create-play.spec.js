@@ -35,6 +35,11 @@ test("two people take turns, and whose turn it is gets said",async({page})=>{
   await d.getByRole("button",{name:/Four in a row/}).click(); const turn=d.locator(".together-turn"); await expect(turn).toHaveText("Ava, it’s your turn."); await press(d,"Drop in column 1"); await expect(turn).toHaveText("Leo, it’s your turn.");
   for(const c of [2,1,2,1,2,1]) await press(d,"Drop in column "+c); await expect(turn).toContainText("Ava won. Good game");
 });
+test("after a character's turn the keyboard is back on the column the person used",async({page})=>{
+  await page.goto(url); await page.evaluate(()=>openTogether()); const d=page.getByRole("dialog",{name:"Play together"}); await press(d,"Me and Bea");
+  await d.getByRole("button",{name:/Four in a row/}).click(); await press(d,"Drop in column 4");
+  await expect(d.locator(".together-said")).toContainText("Bea played column"); await expect(d.getByRole("button",{name:"Drop in column 4",exact:true})).toBeFocused();
+});
 test("a character answers in checkers and says what it is thinking",async({page})=>{
   await page.goto(url); await page.evaluate(()=>openTogether()); const d=page.getByRole("dialog",{name:"Play together"}); await press(d,"Me and Bea"); await d.getByRole("button",{name:/Checkers/}).click();
   await d.locator(".checkers-board button:not([disabled])").first().click(); await d.locator(".checkers-board .is-to").first().click(); await expect(d.locator(".together-said")).toContainText("Bea: “"); await expect(d.locator(".together-turn")).toHaveText("Your turn.");

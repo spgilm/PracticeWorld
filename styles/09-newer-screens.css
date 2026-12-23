@@ -854,11 +854,8 @@ audio.interview-video{background:none;border:0}
  dialog::-webkit-scrollbar-thumb{border:4px solid transparent;border-radius:999px;background:#66809c padding-box}
  dialog::-webkit-scrollbar-thumb:hover{background-color:#3e5a78}
 }
-/* On a phone, an odd last choice fills its row, and the way out isn't tight against the choices. */
+/* The way out isn't tight against the choices. */
 .play-spread{margin-bottom:14px}
-@media(max-width:480px){
- body:not(.large,.letters-wider,.wide-controls) #screen .play-board>:last-child:nth-child(odd){grid-column:1/-1}
-}
 /* Games and hobbies on a wide screen: the picture on one side, what you can do on the other. */
 @media(min-width:1000px){
  body:not(.large,.letters-wider,.text-first,.high-contrast-play) main:has(.play-spread){max-width:1160px}
@@ -885,7 +882,7 @@ audio.interview-video{background:none;border:0}
 .kit-said:not(:empty),.kit-done{padding:12px 16px;border-radius:14px;background:#e6f6f2;color:#123f3a;font-weight:600}
 .kit-chose{color:var(--muted)}
 .kit-choices{display:grid;gap:10px;margin:12px 0}
-.kits .kit-choices button{width:100%;margin:0}
+.kits .kit-choices button{width:100%;margin:0;text-align:center}
 .kit-paper{width:min(100%,26rem);margin:12px auto;padding:14px 14px 18px;background:#fffdf4;color:#142b50;border:1px solid #cbbf9a;border-radius:4px;box-shadow:0 3px 10px rgb(20 43 80/.14)}
 .kit-paper-title{display:block;padding:4px 0 10px;text-align:center;font-size:1.15rem}
 .kits .kit-paper .kit-line{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 14px;width:100%;min-height:48px;margin:0;padding:8px 10px;border:0;border-bottom:1px dashed #b9ae89;border-radius:6px;background:transparent;color:#142b50;text-align:left;font-weight:500}

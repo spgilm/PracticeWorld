@@ -7,7 +7,7 @@ Sizes are what a visitor downloads: without comments, and after compression. The
 | At the start | Files | Size | Compressed |
 | --- | --- | --- | --- |
 | Scripts | 107 (joined into 4) | 716.6 KB | 221.4 KB |
-| Styles | 10 (joined into 1) | 258.9 KB | 52.7 KB |
+| Styles | 10 (joined into 1) | 259.0 KB | 52.8 KB |
 
 | Group | Loads first | Files | Size | Compressed |
 | --- | --- | --- | --- | --- |
@@ -32,7 +32,7 @@ Sizes are what a visitor downloads: without comments, and after compression. The
 | **paintStudio** | picks, paint | [ui-paint.js](../src/ui-paint.js) | 9.4 KB | 3.5 KB |
 | **jigsaw** | picks | [jigsaw.js](../src/jigsaw.js), [ui-jigsaw.js](../src/ui-jigsaw.js) | 11.0 KB | 4.5 KB |
 | **words** | picks | [word-games.js](../src/word-games.js), [ui-word-games.js](../src/ui-word-games.js) | 14.7 KB | 5.3 KB |
-| **together** | picks | [together.js](../src/together.js), [ui-together-games.js](../src/ui-together-games.js), [ui-together.js](../src/ui-together.js) | 23.5 KB | 8.0 KB |
+| **together** | picks | [together.js](../src/together.js), [ui-together-games.js](../src/ui-together-games.js), [ui-together.js](../src/ui-together.js) | 23.6 KB | 8.0 KB |
 | **cookAlong** | living | [cook-along.js](../src/cook-along.js), [ui-cook-along.js](../src/ui-cook-along.js) | 10.0 KB | 4.4 KB |
 | **garden** | picks | [garden.js](../src/garden.js), [ui-garden.js](../src/ui-garden.js) | 13.5 KB | 5.5 KB |
 | **comic** | picks, linkCode | [comic.js](../src/comic.js), [ui-comic.js](../src/ui-comic.js) | 16.3 KB | 5.9 KB |

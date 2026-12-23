@@ -115,7 +115,7 @@ body.reduce-motion #screen .picture-scene{transition:none}
 #screen :is(.recreation-scene,.personal-scene):has(>.hobby-scene){padding:8px 8px 14px}
 #screen .golf-track{display:none}
 /* What you can do in a scene: plain buttons, and the picked one is dark with a check mark. */
-#screen .play-board{grid-template-columns:repeat(auto-fit,minmax(min(100%,9.5rem),1fr));gap:10px;margin-top:12px}
+#screen .play-board{gap:10px;margin-top:12px}
 #screen .play-choice:where(:not(.world-tile)){flex-direction:row;align-items:center;gap:0;min-height:54px;margin:0;padding:10px 12px;border:2px solid #7d9bc0;border-radius:14px;background:#fff;color:#142b50;font-weight:750;text-align:center;overflow-wrap:break-word}
 #screen .play-choice:where(:not(.world-tile)):hover:not(:disabled){background:#eaf3ff;border-color:#214f84}
 #screen .play-choice:where(:not(.world-tile))[aria-pressed="true"]{background:#163e64;border-color:#163e64;color:#fff;outline:0}

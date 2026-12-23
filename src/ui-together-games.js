@@ -105,7 +105,8 @@ function togetherFour(ui) {
   const { T, robot, later, nameOf, turnWords, table, pause } = ui;
   const F = T.four,
     t = table("Four in a row", () => togetherFour(ui));
-  let s = F.start();
+  let s = F.start(),
+    mine = 0;
   const grid = el("div", undefined, "four-board"),
     drops = el("div", undefined, "four-drops"),
     cells = [];
@@ -132,13 +133,15 @@ function togetherFour(ui) {
       if (s.last === i) d.classList.add("is-last");
     });
     grid.setAttribute("aria-label", words());
-    const mine = !robot || s.turn === 1;
+    const waiting = robot && s.turn !== 1;
     [...drops.children].forEach((b, c) => {
-      b.disabled = !mine || !F.moves(s).includes(c);
+      b.disabled = waiting || !F.moves(s).includes(c);
     });
   }
+  /** A piece goes into column `c`. `said` is what the character says with it. `mine` is the column the person used last. */
   function go(c, said) {
     const p = s.turn;
+    if (p === 1) mine = c;
     s = F.play(s, c);
     if (said) t.said.textContent = robot + ": “" + said + "” " + robot + " played column " + (c + 1) + ".";
     draw();
@@ -149,7 +152,8 @@ function togetherFour(ui) {
         const m = F.think(s);
         go(m.move, m.say);
       }, pause());
-    else if (p === 2 && robot) drops.querySelector("button:not(:disabled)")?.focus();
+    else if (p === 2 && robot)
+      (drops.children[mine].disabled ? drops.querySelector("button:not(:disabled)") : drops.children[mine])?.focus();
   }
   t.board.append(drops, grid);
   t.turn.textContent = turnWords(1);
