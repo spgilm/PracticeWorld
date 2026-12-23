@@ -295,7 +295,9 @@ const phoneApps = (() => {
     phone.go("Fix it", s =>
       s.append(
         el("p", "What’s wrong?"),
-        list(...fixIt.problems.map(p => row(p.pic + " " + p.title, p.steps.length + " things to try, plus other situations", () => steps(p)))),
+        list(
+          ...fixIt.problems.map(p => row(p.pic + " " + p.title, p.steps.length + " things to try, plus other situations", () => steps(p)))
+        ),
         el("h4", "Make a phone easier"),
         list(
           ...fixIt.easier.map(([name, pic, how]) =>
@@ -407,11 +409,7 @@ const phoneApps = (() => {
             el("p", "Keep the general checklist only if you want.", "place-note"),
             button("Add these steps to My day", () => {
               try {
-                dayWorkspace.addCustom(
-                  "Fix: " + p.title,
-                  p.pic,
-                  fixIt.checklist(p)
-                );
+                dayWorkspace.addCustom("Fix: " + p.title, p.pic, fixIt.checklist(p));
                 phone.tell("“Fix: " + p.title + "” is on your day.");
               } catch (error) {
                 phone.tell(error.message);

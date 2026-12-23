@@ -123,7 +123,8 @@ const fixIt = (() => {
         noticed: "The charger looks damaged",
         prompt: "The charger cord looks worn. Leave damaged equipment alone and ask someone you trust about a safe replacement.",
         action: "Ask for an intact compatible charger",
-        check: "A trusted person checks that the replacement is suitable and undamaged. In this pretend example, you can wait and see whether it charges.",
+        check:
+          "A trusted person checks that the replacement is suitable and undamaged. In this pretend example, you can wait and see whether it charges.",
         success: ["The phone starts charging", "The suitable replacement charges the phone. The damaged charger is not used again."],
         pending: [
           "No suitable charger works or is available",
@@ -242,7 +243,8 @@ const fixIt = (() => {
         noticed: "I need my phone or communication app soon",
         prompt: "A genuine update may require the phone to restart. You need access to your phone and communication tools.",
         action: "Choose a later time and plan how to stay connected",
-        check: "You have a suitable time, power, and a way to communicate if the phone restarts. Check the official update status when ready.",
+        check:
+          "You have a suitable time, power, and a way to communicate if the phone restarts. Check the official update status when ready.",
         success: [
           "The official update finishes and my apps work",
           "The official update is complete and the apps you rely on work again. You can stop."
@@ -278,7 +280,8 @@ const fixIt = (() => {
         noticed: "An app uses lots of space but I rely on it",
         prompt: "An important app takes up space, perhaps because of saved downloads. Deleting the whole app might remove things you need.",
         action: "Look for optional downloads I no longer need",
-        check: "You checked with a trusted helper if needed. You can review selected, nonessential downloads without deleting the app or its important data.",
+        check:
+          "You checked with a trusted helper if needed. You can review selected, nonessential downloads without deleting the app or its important data.",
         success: [
           "There is enough space and the app still works",
           "You freed space you chose to free, and the app you rely on still works."
