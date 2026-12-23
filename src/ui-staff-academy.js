@@ -538,7 +538,7 @@ function showStaffAcademy(courseId, assignment, part) {
     const title = el("h4", node.end ? staffT("Outcome") : staffT("Choice {n}", { n: path.length }));
     title.tabIndex = -1;
     const { scene, words } = storySpread(wrap);
-    scene.append(sceneWithPeople(c.setting, "role-scene", c.cast));
+    scene.append(sceneWithPeople(c.setting, "role-scene", c.cast, practiceSky.at()));
     words.append(title);
     if (another) words.append(el("p", staffT("Same choice, another day. This time it goes differently."), "story-another"));
     if (last) words.append(el("p", staffT(last.feedback), "lesson-feedback"));

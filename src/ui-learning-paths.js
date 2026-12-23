@@ -271,7 +271,7 @@ function renderTeamPlan(page, back, people) {
     P.show(
       page,
       P.heading(staffT("Huddle: {name}", { name: staffT(t.title) })),
-      sceneWithPeople(t.setting, "role-scene", [t.person, t.other]),
+      sceneWithPeople(t.setting, "role-scene", [t.person, t.other], practiceSky.at()),
       situation,
       ol,
       actions

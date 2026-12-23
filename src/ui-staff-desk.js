@@ -22,7 +22,8 @@ function renderStaffDesk(page, back) {
     academyUsedTool("desk");
     return task.kind === "sort" ? sort(task, 0) : steps(task, 0, []);
   };
-  const scene = (task, feeling) => sceneWithPeople(task.setting, "role-scene", [{ name: task.person, feeling: feeling || "calm" }]);
+  const scene = (task, feeling) =>
+    sceneWithPeople(task.setting, "role-scene", [{ name: task.person, feeling: feeling || "calm" }], practiceSky.at());
   const stop = task => button(staffT("Choose another task"), () => list(task.id));
   /** One question with a few answers. A poor answer says why and stays open; the good one brings "Next". */
   function ask(task, { count, prompt, before, ways, next, last }) {

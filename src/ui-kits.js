@@ -52,7 +52,7 @@ function openKits(from = "home") {
     stopSpeech();
     const h = head(title),
       { scene, words } = storySpread(page, h);
-    scene.append(sceneWithPeople(setting || kit.setting, "role-scene", cast || kit.cast));
+    scene.append(sceneWithPeople(setting || kit.setting, "role-scene", cast || kit.cast, practiceSky.at()));
     page.append(actions(button("Stop and pick something else", () => menu(kit.id), "kit-stop")));
     return { h, scene, words };
   }
@@ -96,7 +96,7 @@ function openKits(from = "home") {
       entry.append(pic, text);
       grid.append(entry);
     }
-    scene.append(sceneWithPeople(area.setting, "role-scene", area.cast), el("p", area.about));
+    scene.append(sceneWithPeople(area.setting, "role-scene", area.cast, practiceSky.at()), el("p", area.about));
     if (area.group) scene.append(actions(button("Stories about this", () => openSkillsPractice(area.group))));
     words.append(grid);
     ((back && grid.querySelector('[data-kit="' + back + '"]')) || dialog.querySelector("h2")).focus();

@@ -76,10 +76,15 @@ function renderStaffTalks(page, back, start) {
     const picks = [];
     (function step(id, mood, again) {
       const node = talk.nodes[id],
-        scene = sceneWithPeople(talk.setting, "role-scene", [
-          { name: talk.person, feeling: mood || "calm" },
-          { name: talk.other, feeling: id === "start" ? "worried" : "calm", doing: id === "start" ? "shrug" : undefined }
-        ]);
+        scene = sceneWithPeople(
+          talk.setting,
+          "role-scene",
+          [
+            { name: talk.person, feeling: mood || "calm" },
+            { name: talk.other, feeling: id === "start" ? "worried" : "calm", doing: id === "start" ? "shrug" : undefined }
+          ],
+          practiceSky.at()
+        );
       if (node.end) {
         const mood = S.feeling(talk, picks),
           h = P.heading(staffT(feelings[mood], { name: talk.person })),
@@ -105,10 +110,15 @@ function renderStaffTalks(page, back, start) {
         return P.show(
           page,
           h,
-          sceneWithPeople(talk.setting, "role-scene", [
-            { name: talk.person, feeling: mood },
-            { name: talk.other, feeling: "calm" }
-          ]),
+          sceneWithPeople(
+            talk.setting,
+            "role-scene",
+            [
+              { name: talk.person, feeling: mood },
+              { name: talk.other, feeling: "calm" }
+            ],
+            practiceSky.at()
+          ),
           said,
           el("p", staffT(node.text), "lesson-prompt"),
           ...(S.brought(talk, picks) && mood === "sad"
@@ -216,7 +226,7 @@ function renderObserve(page, back) {
     };
     function draw() {
       const b = scene.beats[at];
-      stage.replaceChildren(sceneWithPeople(scene.setting, "role-scene", b.people));
+      stage.replaceChildren(sceneWithPeople(scene.setting, "role-scene", b.people, practiceSky.at()));
       words.textContent = line(b);
       count.textContent = scene.time + " · " + staffT("Moment {n} of {total}", { n: at + 1, total: scene.beats.length });
       next.disabled = at === scene.beats.length - 1;
@@ -429,7 +439,8 @@ function renderTeachingPlan(page, back) {
       say = P.status("lesson-feedback"),
       levels = el("div", undefined, "help-levels"),
       scene = el("div");
-    const face = (feeling, doing) => scene.replaceChildren(sceneWithPeople("home", "role-scene", [{ name: learner.id, feeling, doing }]));
+    const face = (feeling, doing) =>
+      scene.replaceChildren(sceneWithPeople("home", "role-scene", [{ name: learner.id, feeling, doing }], practiceSky.at()));
     face("calm");
     const step = el("p", staffT("Step {n} of {total}", { n: i + 1, total: steps.length }) + ": " + state.steps[i], "lesson-prompt"),
       tip = el(
@@ -518,7 +529,7 @@ function renderTeachingPlan(page, back) {
           P.show(
             page,
             P.heading(staffT("{name} said no, so you stopped.", { name: learner.id })),
-            sceneWithPeople("home", "role-scene", [{ name: learner.id, feeling: "calm", doing: "out" }]),
+            sceneWithPeople("home", "role-scene", [{ name: learner.id, feeling: "calm", doing: "out" }], practiceSky.at()),
             el(
               "p",
               staffT("That is how it should go. Ask what would make it better: another time, another way, or not at all."),

@@ -77,7 +77,7 @@ function openInterviewStudio() {
         value => {
           how = value;
           stopCamera();
-          stage.replaceChildren(sceneWithPeople("office", "role-scene", ["Pat"]));
+          stage.replaceChildren(sceneWithPeople("office", "role-scene", ["Pat"], practiceSky.at()));
           main.textContent = words();
         }
       );
@@ -89,7 +89,7 @@ function openInterviewStudio() {
       heading.focus();
     };
     label.append(pick);
-    stage.append(sceneWithPeople("office", "role-scene", ["Pat"]));
+    stage.append(sceneWithPeople("office", "role-scene", ["Pat"], practiceSky.at()));
     const words = () =>
       how === "none" ? "Ask me the question" : how === "sound" ? "Start recording sound" : "Turn on the camera and record";
     const main = button(words(), () => (how === "none" ? listen() : start()), "vs-primary");
@@ -352,7 +352,10 @@ function openInterviewStudio() {
       heading.tabIndex = -1;
       const { wrap, area } = answerBox(question);
       const { scene, words } = storySpread(body, heading);
-      scene.append(sceneWithPeople("office", "role-scene", ["Pat"]), el("p", "Pat asks: “" + question.q + "”", "lesson-prompt"));
+      scene.append(
+        sceneWithPeople("office", "role-scene", ["Pat"], practiceSky.at()),
+        el("p", "Pat asks: “" + question.q + "”", "lesson-prompt")
+      );
       words.append(
         wrap,
         button(

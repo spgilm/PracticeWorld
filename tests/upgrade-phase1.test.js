@@ -60,3 +60,8 @@ test("avatar studio 2.0 options are allowlisted",()=>{
   assert.equal(avatar.sanitize({build:"giant"}).build,"average");
   assert.ok(avatar.options.style.length>=20);
 });
+
+test("a practice scene is in daylight, or at the hour it says, whatever the real clock says",()=>{
+  for(const [said,phase] of [["","day"],["3:00 PM","day"],["5:30 PM","evening"],["11:30 PM","night"],["12:30 AM","night"],["7:15 am","morning"]]) assert.equal(sky.at(said).phase,phase,said);
+  assert.ok(sky.seasons.includes(sky.at().season));
+});

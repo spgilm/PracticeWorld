@@ -12,8 +12,8 @@
 .academy-courses>h3{margin-top:14px}
 .academy-group h4{margin:18px 0 8px;font-size:1.05rem}
 .academy-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,9.5rem),1fr));gap:12px}
-.staff-academy .academy-tile{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:0;max-width:100%;margin:0;padding:0 8px 10px;overflow:hidden;text-align:center;border-radius:15px;background:#fff;line-height:1.3}
-.academy-tile .picture-figure{display:block;width:calc(100% + 16px);flex:none;aspect-ratio:5/3;margin:0 -8px 8px;overflow:hidden;background:#e6eef6}
+.staff-academy .academy-tile{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:0;max-width:100%;margin:0;padding:0 3px 10px;overflow:hidden;text-align:center;border-radius:15px;background:#fff;font-size:.96em;line-height:1.3}
+.academy-tile .picture-figure{display:block;width:calc(100% + 6px);flex:none;aspect-ratio:5/3;margin:0 -3px 8px;overflow:hidden;background:#e6eef6}
 .academy-tile .picture-figure svg{display:block;width:100%;height:100%}
 .academy-tile.is-done{border-color:#1d7a52;background:#effaf3}
 .academy-tools{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,15rem),1fr));gap:12px;margin:14px 0}
@@ -976,3 +976,8 @@ dialog.pw-workspace.has-foot>*{flex:none;min-width:0}
 .my-tiles{padding-left:1.4em}
 .my-tiles li{margin:10px 0}
 .story-map-box>summary{min-height:48px;padding:12px 0;font-weight:800;cursor:pointer;box-sizing:border-box}
+/* Buttons without a margin of their own fill the row, so their right edges line up with the picture and the text. */
+.pw-workspace :is(.kit-choices,.kit-list,.kit-day,.kit-paper,.sort-items,.sort-bins,.lesson-choices,.academy-tools) button{max-width:100%}
+@media(max-width:600px){
+ body dialog.pw-workspace .page-choices.has-long-words>:last-child:nth-child(odd){grid-column:1/-1}
+}

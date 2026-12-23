@@ -200,7 +200,7 @@ function runPracticeShift(page, back, sim) {
     }
     const { scene, words } = storySpread(page, heading),
       actions = el("div", undefined, "day-actions");
-    scene.append(sceneWithPeople(step.setting, "role-scene", step.cast), progress);
+    scene.append(sceneWithPeople(step.setting, "role-scene", step.cast, practiceSky.at(step.time)), progress);
     // What an earlier choice led to (item 447).
     const before = shiftSim.carried(sim.id, index, answers);
     if (before) words.append(el("p", staffT("From before: {text}", { text: staffT(before) }), "shift-before"));
