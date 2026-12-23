@@ -71,10 +71,11 @@ let activity = null,
   activityGroup = "all",
   activitySymbols = true;
 const A = globalThis.activityKit;
-let grocery = null,
-  customWords = [];
-const K = globalThis.workplaceKit;
-let W = K.world("grocery");
+let customWords = [];
+// The older grocery store, café and library are gone. So is what someone saved there, because nothing can open it now.
+try {
+  localStorage.removeItem("practiceworld:workplace:v1");
+} catch {}
 // What is on the café plate and in the basket. The screens for them load when they are opened (src/doors.js).
 let cafeGame = cafePlay.start(),
   marketGame = marketPlay.start();
@@ -232,7 +233,6 @@ function isPracticePaused() {
     life?.paused ||
     exploration?.paused ||
     activity?.paused ||
-    grocery?.paused ||
     kitchen?.paused ||
     daily?.paused ||
     helper?.paused
@@ -489,33 +489,12 @@ function home() {
     )
   );
   const g = el("div", undefined, "grid");
-  for (const s of [...scenarios, K.partner]) {
+  for (const s of scenarios) {
     const b = button(s.title, () => openDSP(s), "primary");
     b.append(el("small", s.tag));
     g.append(b);
   }
   p.append(browseSection("dsp-academy", "DSP Academy", g));
-  const worlds = el("div", undefined, "grid");
-  for (const id of Object.keys(K.definitions)) {
-    const label = id === "grocery" ? "Explore the grocery store" : id === "cafe" ? "Explore the café" : "Explore the library";
-    worlds.append(
-      button(
-        label,
-        () => {
-          W = K.world(id);
-          mode = "grocery";
-          grocery = W.start();
-          tokens = [];
-          typed = "";
-          customWords = [];
-          render();
-          focusTitle();
-        },
-        "primary"
-      )
-    );
-  }
-  p.append(browseSection("workplace", "Interactive Workplace", worlds));
   const activitiesGrid = el("div", undefined, "grid");
   for (const d of A.activities) {
     const b = button(
@@ -537,37 +516,6 @@ function home() {
     activitiesGrid.append(b);
   }
   p.append(browseSection("hands-on", "Hands-on practice", activitiesGrid));
-  try {
-    if (K.load(localStorage))
-      p.append(
-        button("Restore saved practice", () => {
-          try {
-            const saved = K.load(localStorage);
-            if (!saved) return;
-            W = K.world(saved.id);
-            grocery = saved.state;
-            mode = "grocery";
-            render();
-            focusTitle();
-          } catch {
-            announce("Saved practice is unavailable or invalid.");
-          }
-        })
-      );
-  } catch {
-    p.append(el("p", "Saved practice is unavailable or invalid."));
-  }
-  const deletePractice = button("Delete saved practice", () => {
-    try {
-      K.forget(localStorage);
-      home();
-      focusTitle();
-      announce("Saved practice deleted.");
-    } catch {
-      announce("Browser storage is unavailable.");
-    }
-  });
-  deletePractice.classList.add("delete-practice");
   const w = el("div", undefined, "grid");
   for (const c of contexts)
     w.append(
@@ -603,7 +551,6 @@ function home() {
   }
   if (typeof townEventBanner === "function") p.append(townEventBanner());
   if (typeof playCorner !== "undefined") p.append(playCorner.section("play"), playCorner.section("skills"));
-  p.append(deletePractice);
   organizeHome(p, { quick, games, edit, exploreChoices, dayButton, staffEntry, studentLessons, staffLessons, foldAll });
   announce("");
 }
@@ -725,10 +672,6 @@ function render() {
   }
   if (mode === "activity") {
     renderActivity();
-    return;
-  }
-  if (mode === "grocery") {
-    renderGrocery();
     return;
   }
   if (mode === "dsp") {
@@ -956,7 +899,6 @@ function organizeHome(panel, { quick, games, edit, exploreChoices, dayButton, st
     "dsp-academy": "staff",
     adventures: "play",
     "hands-on": "play",
-    workplace: "skills",
     "life-skills": "skills",
     conversations: "places",
     "communication-lab": "skills",

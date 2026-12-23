@@ -16,9 +16,9 @@ test("catalog groups start folded closed on a fresh visit and reopen on request"
 	await page.getByText("Everyday adventures",{exact:true}).click();
 	await expect(page.getByRole("button",{name:"Plan a park picnic",exact:true})).toBeHidden();
 	await page.getByRole("button",{name:"Open all groups",exact:true}).click();
-	await expect(page.getByRole("button",{name:"Explore the grocery store",exact:true})).toBeVisible();
+	await expect(page.getByRole("button",{name:/Pack a grocery order/})).toBeVisible();
 	await page.getByRole("button",{name:"Fold all groups closed",exact:true}).click();
-	await expect(page.getByRole("button",{name:"Explore the grocery store",exact:true})).toBeHidden();
+	await expect(page.getByRole("button",{name:/Pack a grocery order/})).toBeHidden();
 	// A reload remembers the explicit choice (now folded again), rather than reverting to the default.
 	await page.reload();
 	await expect(page.getByRole("button",{name:"Plan a park picnic",exact:true})).toBeHidden();

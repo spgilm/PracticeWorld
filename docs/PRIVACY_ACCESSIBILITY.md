@@ -3,7 +3,7 @@
 ## Data boundaries
 | Data | Location and lifetime |
 |---|---|
-| AAC and typed messages, custom words | Transient browser memory; never recorded or saved by the avatar/workplace storage routes. Clear or end the session as applicable. |
+| AAC and typed messages, custom words | Transient browser memory; never recorded or saved. Clear or end the session as applicable. |
 | Fictional wallet, purchases, stock, snacks, picnics, gardens, pets, social choices | Session memory; no real payment or personal identifiers. |
 | Avatar | Allowlisted fictional appearance values; explicit Remember on this device writes practiceworld.avatar.v1 in localStorage. Forget removes the saved record. Not encrypted; shared browser users may see it. |
 | Workplace save | Explicit versioned allowlisted fictional task state, not a participant record. |

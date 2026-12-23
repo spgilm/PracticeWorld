@@ -3,7 +3,6 @@ const { test } = require("node:test");
 const assert = require("node:assert/strict");
 const E = require("../src/engine.js");
 const { scenarios } = require("../src/data.js");
-const { partner } = require("../src/workplace.js");
 const { requireCoverage } = require("../scripts/scenario-audit.js");
 
 const originals = {
@@ -15,7 +14,7 @@ const originals = {
   "partner-repair": ["repair", "end", "Communication repair is shared."]
 };
 
-for (const graph of [...scenarios, partner]) {
+for (const graph of scenarios) {
   test(graph.id + ": original response and every alternate outcome remain reachable", () => {
     const original = JSON.stringify(graph);
     const start = E.begin(graph);

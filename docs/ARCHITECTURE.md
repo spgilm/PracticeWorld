@@ -34,7 +34,7 @@ native input -> feature UI -> domain transition -> committed session state
 | daily.js / kitchen.js / skillplay.js / followup.js | Independent activity state and optional task continuation. |
 | audio.js / recorded-voice.js | Local speech, exact authored clip selection, cancellation and opt-in authored system voice. |
 
-Pause blocks feature transitions where supported. Returning to a venue preserves its applicable session cache. A new home session clears fictional inventory, drafts, wallet and collections; selected avatar and preference behavior follow explicit shell rules. Avatar storage and workplace storage are the only intentional user-controlled persistence paths. See [privacy](PRIVACY_ACCESSIBILITY.md).
+Pause blocks feature transitions where supported. Returning to a venue preserves its applicable session cache. A new home session clears fictional inventory, drafts, wallet and collections; selected avatar and preference behavior follow explicit shell rules. What a person asked to keep is listed on the "What is saved here" screen (`src/saved-things.js`). See [privacy](PRIVACY_ACCESSIBILITY.md).
 
 ## Rendering rules
 Native controls are authoritative. Focus a replacement control when practical, otherwise the screen title. Rebuilds cancel detached animations and prior narration. Reduced motion must suppress optional animation without blocking an action. Do not place private participant text in HTML markup, logs, recordings or storage. Use textContent for user data. Static authored SVG strings are separate from private input.

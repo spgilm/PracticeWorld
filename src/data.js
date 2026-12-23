@@ -518,6 +518,78 @@ const scenarios = [
       unresolved: { text: "The message stays unfinished by choice, without guessing.", end: true },
       deferred: { text: "The conversation is paused; the device can be offered again later.", end: true }
     }
+  },
+  {
+    id: "partner-repair",
+    title: "When communication is misunderstood",
+    tag: "Communication partner practice",
+    start: "start",
+    nodes: {
+      start: {
+        text: "A coworker using AAC selects a phrase. You are unsure whether you understood.",
+        choices: [
+          {
+            label: "Acknowledge uncertainty and give time.",
+            next: "repair",
+            feedback: "Communication repair is shared.",
+            or: [{ next: "alternate", feedback: "Your coworker indicates the meaning is still wrong after a clarification." }]
+          },
+          { label: "Assume the intended message.", next: "repair", feedback: "Guessing can erase the intended meaning." }
+        ]
+      },
+      repair: {
+        text: "The coworker indicates that your interpretation was wrong.",
+        choices: [
+          { label: "Invite clarification without demanding a response.", next: "boundary", feedback: "Offer a chance to repair." },
+          {
+            label: "Ask whether they prefer another communication method.",
+            next: "boundary",
+            feedback: "Offer alternatives without replacing their device."
+          }
+        ]
+      },
+      boundary: {
+        text: "The coworker selects 'not now'.",
+        choices: [
+          { label: "Respect the request and stop asking.", next: "end", feedback: "A refusal is valid communication." },
+          { label: "Continue prompting.", next: "end", feedback: "Repeated prompting may undermine autonomy." }
+        ]
+      },
+      end: { text: "Optional reflection: How can you share responsibility for communication without taking control?", end: true },
+      alternate: {
+        text: "Another coworker offers to interpret the message without being asked.",
+        choices: [
+          {
+            label: "Ask the person whether they want that help or a different method.",
+            next: "follow",
+            feedback: "Only the communicator decides whether interpretation is wanted."
+          },
+          {
+            label: "Offer a pause without requiring the person to explain.",
+            next: "deferred",
+            feedback: "The person can stop a conversation without justifying it."
+          }
+        ]
+      },
+      follow: {
+        text: "The person chooses to try writing, then indicates they need more time.",
+        choices: [
+          {
+            label: "Wait quietly and confirm the meaning only when invited.",
+            next: "confirmed",
+            feedback: "The person sets the pace of the repair."
+          },
+          {
+            label: "Acknowledge that the meaning remains unclear and stop.",
+            next: "unresolved",
+            feedback: "Uncertainty can remain without putting pressure on the person."
+          }
+        ]
+      },
+      confirmed: { text: "The person confirms the meaning in their own time.", end: true },
+      unresolved: { text: "The conversation ends with its meaning still open, without assumptions.", end: true },
+      deferred: { text: "The conversation is paused at the person's request.", end: true }
+    }
   }
 ];
 const contexts = [

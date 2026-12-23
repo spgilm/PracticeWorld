@@ -10,7 +10,7 @@ for(const width of [360,768,1280]) test("fresh dashboard switches activity pages
   await expect(control(page,"Start playing")).toBeVisible();
   await expect(control(page,"Visit the café")).toBeHidden();
   await expect(control(page,"Staff practice")).toBeHidden();
-  for(const [name,entry] of [["Places","Visit the café"],["Play","Grow a garden"],["Skills","Delete saved practice"],["Staff","Staff practice"],["Home","My day"]]){
+  for(const [name,entry] of [["Places","Visit the café"],["Play","Grow a garden"],["Skills","Interview studio"],["Staff","Staff practice"],["Home","My day"]]){
     await press(page,name);
     await expect(control(page,name)).toHaveAttribute("aria-pressed","true");
     await expect(control(page,entry)).toBeVisible();

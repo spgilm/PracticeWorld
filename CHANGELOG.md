@@ -12,6 +12,7 @@ The short version for visitors is the [What's new](https://practiceworld.onrende
 - **Six new staff courses:** personal care with dignity, going to the doctor with someone, working with the support plan, helping with someone's money, when staff change, and supporting two people who live together.
 - **The chapter list has pictures**, one row for each series.
 - **Each job now has a button to its hands-on task**, and five story groups lead to their activities.
+- **One older section is gone.** "Interactive Workplace" did the same as the town's grocery store, the job tasks and "Hands-on practice."
 - **More ways to go** in the four town adventures, the six older staff scenarios and the six phone fixing exercises.
 
 ## After version 2 · December 22, 2026

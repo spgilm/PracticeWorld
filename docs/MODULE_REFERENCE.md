@@ -60,13 +60,11 @@ The earlier inventory below groups modules by ownership. Domain and UI contracts
 ## Everyday and workplace
 
 - [activities.js](../src/activities.js) — Activity choices, message board vocabulary and bounded custom words.
-- [workplace.js](../src/workplace.js) — Fictional workplace scenarios and allowlisted device saves.
-- [world.js](../src/world.js) — Fictional workplace task state and validation.
 - [daily.js](../src/daily.js) — Laundry, tidy, shopping, travel and routine transitions.
 - [kitchen.js](../src/kitchen.js) — Prepared ingredient recipe state and transitions.
 - [skillplay.js](../src/skillplay.js) — Hands-on object state, shared domain transitions and contextual helpers.
 - [followup.js](../src/followup.js) — Optional folding and unpacking after supported completed activities.
-- [ui-workplace.js](../src/ui-workplace.js) — Workplace and hands-on activities, scanning, optional save controls.
+- [ui-workplace.js](../src/ui-workplace.js) — The "Hands-on practice" screen: tasks, a message board, two-button scanning, own words.
 - [ui-skills.js](../src/ui-skills.js) — Kitchen/daily activities, hands-on mode, help and return caching.
 - [ui-followup.js](../src/ui-followup.js) — Optional follow-up room stations and transfer UI.
 

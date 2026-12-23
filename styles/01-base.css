@@ -129,21 +129,8 @@ gap:.5rem}
 grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 
-/* 02 · Workplace map and illustrated locations */
-.store-map{
-display:grid;
-grid-template-columns:repeat(2,minmax(0,1fr));
-gap:10px;
-background:#e5ece6;
-border:2px solid #8ea79c;
-padding:12px;
-border-radius:16px}
-.store-map button{
-display:flex;
-flex-direction:column;
-justify-content:center;
-min-height:100px}
-.store-map button[aria-pressed=true],.actions button[aria-pressed=true]{
+/* 02 · Chosen buttons and form fields */
+.actions button[aria-pressed=true]{
 border:3px solid #155b4f;
 background:#d4e9de}
 .scan-target{
@@ -162,11 +149,6 @@ margin-top:12px}
 margin:4px}
 button small{
 font-size:.85em}
-@media(max-width:420px){
-.store-map{
-grid-template-columns:1fr}
-}
-.store-map .area-art {display:block;width:100%;height:76px;padding:8px;border-radius:12px;background:#e4efee;color:#154b52}
 .actions .practice-portrait {display:inline-block;vertical-align:middle;width:54px;height:52px;border-radius:12px;margin-right:8px;background:#deecec}
 
 /* 03 · Activity, life and exploration layouts */

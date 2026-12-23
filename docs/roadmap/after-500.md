@@ -20,7 +20,7 @@ Nobody with an intellectual or developmental disability has tried the app as par
 2. **The first visit downloads all the styles.** They doubled while the scripts shrank.
 3. **The browser checks took about 16 minutes.** One of three parts held nearly all the tests that open every screen. Since December 23 they have a job of their own ("screens") and run four at a time. They still grow with each new screen.
 4. **All stories load together.** 388 stories are about 1 MB before compression. Opening the first one takes them all. They could load by part of life.
-5. **Two ways to do the same thing.** The older town activities (café, groceries, room, picnic) overlap with newer ones. They were kept because they work.
+5. **Two ways to do the same thing.** The older town activities (café, groceries, room, picnic) overlap with newer ones. They were kept because they work. "Interactive Workplace" was the plainest double and was removed on December 23, with Sean's agreement.
 
 ## What to do next, in this order
 
@@ -28,7 +28,7 @@ Nobody with an intellectual or developmental disability has tried the app as par
 | --- | --- | --- |
 | 1 | Fix what Sean finds on his phone | He finds what the checks can't |
 | 2 | Let the town adventures and the older DSP scenarios go more than one way | Town adventures, all six DSP scenarios and all six phone fixing exercises implemented; continue creating practical routes rather than repeating verification |
-| 3 | Join the older town activities with the newer ones, or retire them. Ask Sean first | Fewer tiles, less to choose from |
+| 3 | Join the older town activities with the newer ones, or retire them. Ask Sean first | Fewer tiles, less to choose from. **Started** December 23: "Interactive Workplace" is gone |
 | 4 | Load the styles of a big feature with the feature | Weak point 2 |
 | 5 | Open every screen once per run, and let the other tests share it. Less urgent since the "screens" job | Weak point 3 |
 | 6 | Look at the ten open state rules again in the new year | Texas may change after November 2026 |

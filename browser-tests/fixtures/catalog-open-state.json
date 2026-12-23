@@ -10,7 +10,6 @@
         { "name": "practiceworld.catalogOpen.conversations", "value": "true" },
         { "name": "practiceworld.catalogOpen.staff-training", "value": "true" },
         { "name": "practiceworld.catalogOpen.dsp-academy", "value": "true" },
-        { "name": "practiceworld.catalogOpen.workplace", "value": "true" },
         { "name": "practiceworld.catalogOpen.hands-on", "value": "true" },
         { "name": "practiceworld.catalogOpen.communication-lab", "value": "true" }
       ]

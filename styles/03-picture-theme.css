@@ -332,7 +332,6 @@ body :is(button,summary,input,select,textarea,a) {scroll-margin-block:12px}
 .world-home .world-catalog-section>summary {min-height:60px; padding:12px; border-radius:14px; color:#153953}
 .world-home .world-catalog-section[open]>summary {padding-inline:0}
 .world-home .world-catalog-section>summary::before {color:#08645e; font-size:1.3em}
-.world-home .delete-practice {margin-top:1rem; background:white; color:#7b302b; border:2px solid #a85850; box-shadow:none}
 dialog:is(.pw-workspace,.shared-aac,.audio-tools) {color:#132f4b; background:#fff; border:2px solid #537b91; border-radius:22px; padding:clamp(12px,3vw,22px); max-height:92dvh; overscroll-behavior:contain; overflow-wrap:anywhere}
 dialog .audio-tools-header {padding-bottom:10px; margin-bottom:14px; border-bottom:2px solid #d3e4e8}
 dialog .audio-tools-header h2 {font-size:1.35em; line-height:1.25; margin:0}

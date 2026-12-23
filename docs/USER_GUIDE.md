@@ -10,7 +10,7 @@ For staff courses, shift simulations, supervisor links and local records, see th
 3. Tap a picture or button to act. Read the new message or look at the scene to see what happened.
 4. Choose Take a break, Leave activity or Stop playing whenever you want. The Home / Choose a scenario action starts a new session; it clears most fictional progress.
 
-Below the handful of hand-picked quick activities, the rest of the catalog (Everyday adventures, Everyday life skills, Life practice conversations, Staff training, DSP Academy, Interactive Workplace, Hands-on practice and Workplace Communication Lab) is organized into named, foldable groups. Each group starts folded closed to keep the home screen short; tapping its heading opens it, and the browser remembers which groups are open so the layout stays the way you left it on return visits. **Fold all groups closed** and **Open all groups** do the same thing for every group at once. Folding never removes an activity — it only hides it until the group is reopened.
+Below the handful of hand-picked quick activities, the rest of the catalog (Everyday adventures, Everyday life skills, Life practice conversations, Staff training, DSP Academy, Hands-on practice and Workplace Communication Lab) is organized into named, foldable groups. Each group starts folded closed to keep the home screen short; tapping its heading opens it, and the browser remembers which groups are open so the layout stays the way you left it on return visits. **Fold all groups closed** and **Open all groups** do the same thing for every group at once. Folding never removes an activity — it only hides it until the group is reopened.
 
 ## Activities
 | Activity | How to play |
@@ -43,7 +43,7 @@ Use Play preferences for motion, scenery density, contrast and hints; larger tex
 Staff training is separate from learner play. Offer assistance without taking over, let the person choose, and respect refusal. The staff residence, DSP Academy and workplace scenarios are fictional teaching examples, not actual records, policies or clinical instructions.
 
 ## Saving and limits
-Most gameplay, wallet, collections and communications are in memory and reset with a new session or refresh. Optional avatar and allowlisted workplace saves are local only. No real money, food, vehicles, medicine or equipment are controlled. This is an unvalidated prototype. See [privacy/accessibility](PRIVACY_ACCESSIBILITY.md) and [historical guide](archive/pre-maintenance/USER_GUIDE.md) for legacy feature detail.
+Most gameplay, wallet, collections and communications are in memory and reset with a new session or refresh. The optional avatar save is local only. No real money, food, vehicles, medicine or equipment are controlled. This is an unvalidated prototype. See [privacy/accessibility](PRIVACY_ACCESSIBILITY.md) and [historical guide](archive/pre-maintenance/USER_GUIDE.md) for legacy feature detail.
 
 ## My day and staff practice
 

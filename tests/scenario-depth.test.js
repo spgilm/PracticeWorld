@@ -12,7 +12,6 @@ const original=[
   require("../src/ai-smarts.js").chat,
   require("../src/pet-care.js").vetVisit,
   ...require("../src/data.js").scenarios,
-  require("../src/workplace.js").partner,
   ...require("../src/staff-academy.js").courses.map(c=>c.scenario)
 ];
 const ids=[

@@ -42,7 +42,7 @@ function staffStrings(){
   for(const t of desk.tasks){ [t.title,t.about,t.done,t.first,...(t.groups||[])].forEach(add); (t.lines||[]).forEach(l=>{ add(l[0]); add(l[2]); }); (t.steps||[]).forEach(s=>{ add(s.ask); add(s.line); s.ways.forEach(w=>{ add(w.label); add(w.why); }); }); }
   add("It could look that way. Read it once more.");
   for(const steps of Object.values(shift.later)) for(const [,good,poor] of Object.values(steps)){ add(good); add(poor); }
-  const dsp=[...require("../src/data.js").scenarios,require("../src/workplace.js").partner];
+  const dsp=require("../src/data.js").scenarios;
   for(const graph of dsp){
     add(graph.title);
     for(const n of Object.values(graph.nodes)){

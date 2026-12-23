@@ -63,3 +63,15 @@ test("legacy staff language switches the same authored branch without discarding
   await followUp.getByRole("button", { name: "Volver a la práctica original" }).click();
   await expect(screen.getByRole("button", { name: "Explorar qué pasa después" })).toBeFocused();
 });
+
+test("the misunderstood-message scenario opens and moves on with the keyboard", async ({ page }) => {
+  await page.goto(url);
+  await page.getByRole("button", { name: "All activities", exact: true }).click();
+  const folded = page.locator('details[data-catalog="dsp-academy"]:not([open]) > summary');
+  if (await folded.count()) await folded.click();
+  await page.getByRole("button", { name: /When communication is misunderstood/ }).focus();
+  await page.keyboard.press("Enter");
+  await expect(page.getByRole("heading", { name: "When communication is misunderstood" })).toBeFocused();
+  await page.getByRole("button", { name: "Acknowledge uncertainty and give time." }).click();
+  await expect(page.getByText("The coworker indicates that your interpretation was wrong.")).toBeVisible();
+});
