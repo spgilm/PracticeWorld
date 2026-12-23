@@ -90,11 +90,11 @@ test("drafts: a cleared or closed draft is gone after a reload, and nothing type
 
 test("opening and closing 60 windows leaves no window, no voice and no growing page", async ({ page }) => {
   await page.goto(url);
-  const open = ["openMyDay", "openStickerBook", "openMemoryGame", "openWordGames", "openTogether", "openBodyMap", "openPaint", "openComicMaker", "openConversation", "openChapters"];
+  const open = ["openCalmPlan", "openStickerBook", "openMemoryGame", "openWordGames", "openTogether", "openBodyMap", "openPaint", "openComicMaker", "openConversation", "openChapters"];
   const round = () =>
     page.evaluate(async names => {
       for (const name of names) {
-        await (globalThis[name] || dayWorkspace[name])();
+        await globalThis[name]();
         const d = [...document.querySelectorAll("dialog[open]")].pop();
         practiceAudio.readText?.("One two three.");
         d.close();
