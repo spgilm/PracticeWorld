@@ -198,7 +198,9 @@ const mainPages = (() => {
     key = known(key) || start();
     if (key === "home") key = start();
     const changed = key !== now;
-    if (changed && (key === "town" || key === "staff" || key === "all")) from = inMenu.has(now) ? now : from;
+    // Town and the long list open from more than one page. The door for staff is on Home.
+    if (key === "staff") from = "home";
+    else if (changed && (key === "town" || key === "all") && inMenu.has(now)) from = now;
     now = key;
     const p = panel(titleOf(key));
     p.classList.add("world-home");

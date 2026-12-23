@@ -97,7 +97,7 @@ main:has(.world-home){padding-top:12px}
  margin:6px 0 4px; font-size:clamp(1.6rem,4.5vw,2.15rem); font-weight:800; letter-spacing:-.03em; line-height:1.15; color:var(--ink);
 }
 /* Beside Back, so a page with a way back is no longer than one without. */
-body:not(.big-buttons,.letters-wider) main:has(#back-page:not([hidden])) .world-home:not([data-page=home]) #screen-title{display:flex; align-items:center; min-height:48px; margin:-48px 0 8px 8.1rem}
+body:not(.large,.big-buttons,.letters-wider) main:has(#back-page:not([hidden])) .world-home:not([data-page=home]) #screen-title{display:flex; align-items:center; min-height:48px; margin:-48px 0 8px 8.1rem}
 .world-home>.page-ask{margin:0 0 14px; padding:0; border:0; background:none; font-size:1.1rem; color:#40566d}
 
 /* Pictures to pick from. They are all the same size, and a last row that isn't full sits in the middle. */
