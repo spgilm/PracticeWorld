@@ -15,14 +15,21 @@ const overflow=()=>{
     const box=node.getBoundingClientRect();
     if(box.width&&box.height&&box.right>edge+1&&!scrolls(node)&&!(node.parentElement!==root&&node.parentElement.getBoundingClientRect().right>edge+1&&node.children.length)) out.push(node.nodeName.toLowerCase()+"."+String(node.className.baseVal??node.className).split(" ")[0]+" \""+node.textContent.trim().slice(0,24)+"\" +"+Math.round(box.right-edge));
   }
-  // Safari's engine also counts what reaches into the padding, so name that when nothing is past the edge.
-  if(!out.length&&dialog){
-    const inner=edge-parseFloat(getComputedStyle(dialog).paddingRight);
-    for(const node of root.querySelectorAll("*")){
-      if(node.closest("svg")&&node.nodeName!=="svg") continue;
-      const box=node.getBoundingClientRect();
-      if(box.width&&box.right>inner+1&&!scrolls(node)) out.push("in the padding: "+node.nodeName.toLowerCase()+"."+String(node.className.baseVal??node.className).split(" ")[0]+" \""+node.textContent.trim().slice(0,24)+"\" +"+Math.round(box.right-inner));
+  // Nothing past the edge: a margin, a pseudo-element or Safari's own counting. Show one child at a time to find which one does it.
+  if(!out.length){
+    const wide=()=>root.scrollWidth>root.clientWidth+1, path=[];
+    for(let node=root;node;){
+      const next=[...node.children].find(child=>{
+        const others=[...node.children].filter(x=>x!==child), was=others.map(x=>x.style.display);
+        others.forEach(x=>{ x.style.display="none"; });
+        const still=wide();
+        others.forEach((x,i)=>{ x.style.display=was[i]; });
+        return still;
+      });
+      if(next){ const c=getComputedStyle(next); path.push(next.nodeName.toLowerCase()+"."+String(next.className.baseVal??next.className).split(" ")[0]+" m"+c.marginLeft+"/"+c.marginRight+" w"+Math.round(next.getBoundingClientRect().width)); }
+      node=next;
     }
+    out.push("because of "+(path.join(" > ")||"the window itself")+(path.length?' "'+root.textContent.trim().slice(0,20)+'"':""));
   }
   return ["wider by "+(root.scrollWidth-root.clientWidth),...out.slice(0,5)];
 };

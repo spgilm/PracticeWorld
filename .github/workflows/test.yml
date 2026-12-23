@@ -106,6 +106,10 @@ jobs:
   access:
     needs: changes
     if: needs.changes.outputs.app == 'true'
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2]
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     steps:
@@ -119,7 +123,7 @@ jobs:
           node scripts/build.js
           python3 -m http.server 8000 --directory dist &
           trap 'kill $!' EXIT
-          npx playwright test browser-tests/axe-all.spec.js browser-tests/access-everywhere.spec.js --fully-parallel --workers=4
+          npx playwright test browser-tests/axe-all.spec.js browser-tests/access-everywhere.spec.js --fully-parallel --workers=4 --shard=${{ matrix.part }}/2
 
   webkit:
     needs: changes
