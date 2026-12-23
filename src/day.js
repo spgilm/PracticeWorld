@@ -48,6 +48,12 @@
     "skill:gard-water",
     "skill:hosp-tray",
     "skill:recy-gear",
+    "skill:bk-tray",
+    "skill:cf-rush",
+    "skill:th-seat2",
+    "skill:cc-snack",
+    "skill:dl-wrong",
+    "skill:cp-eyes",
     "skill:eye-visit",
     "skill:blood-test",
     "skill:vaccine"
@@ -690,7 +696,7 @@
       "cafe-shift",
       "work",
       "☕",
-      "Café shift",
+      "Shift at the café",
       "Read each order, make it and call out the name.",
       ["🧼 Wash my hands", "🏷️ Read the sticker on the cup", "☕ Make the drink", "🗣️ Say the name out loud", "🧽 Wipe the tables"],
       "skill:cf-rush"

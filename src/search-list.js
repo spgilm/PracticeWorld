@@ -520,7 +520,7 @@ const searchList=[
 ["steps","hospital-shift","Hospital food service","steps routine my day pictures",""],
 ["steps","recycling-shift","Recycling shift","steps routine my day pictures",""],
 ["steps","bakery-shift","Bakery shift","steps routine my day pictures",""],
-["steps","cafe-shift","Café shift","steps routine my day pictures",""],
+["steps","cafe-shift","Shift at the café","steps routine my day pictures",""],
 ["steps","theater-shift","Theater shift","steps routine my day pictures",""],
 ["steps","childcare-shift","Child care shift","steps routine my day pictures",""],
 ["steps","delivery-shift","Delivery shift","steps routine my day pictures",""],

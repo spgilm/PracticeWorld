@@ -140,7 +140,7 @@ const skillsTried = (() => {
       "cc-sad"
     ),
     s("teach", "🧑‍🏫", "Showing someone how it’s done", "I’ve practiced showing a new coworker how to do a task.", "hp-new", "old-slower"),
-    s("private", "🔒", "Keeping private things private", "I’ve practiced keeping names and papers private.", "cp-private")
+    s("private", "🔒", "Keeping private things private", "I’ve practiced keeping names and papers private.", "cp-private", "office-mail")
   ]);
   /**
    * The skills with at least one finished story.
