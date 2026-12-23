@@ -9,10 +9,11 @@ const ORIGIN="https://site.test/";
 function browser(files){
   const stores=new Map(), asked=[], handlers={};
   const key=r=>new URL(typeof r==="string"?r:r.url,ORIGIN).href;
-  const network={up:true};
+  const network={up:true,hold:null};
   const fetchFile=async request=>{
     const name=key(request).slice(ORIGIN.length)||"index.html"; asked.push(name);
     if(!network.up) throw new TypeError("Failed to fetch");
+    if(network.hold?.name===name) await network.hold.until;
     return files[name]===undefined?new Response("no",{status:404}):new Response(files[name]);
   };
   const open=async name=>{
@@ -23,7 +24,7 @@ function browser(files){
   };
   const caches={open,keys:async()=>[...stores.keys()],delete:async n=>stores.delete(n),match:async r=>{ for(const m of stores.values()) if(m.has(key(r))) return new Response(m.get(key(r))); }};
   const self={location:{origin:ORIGIN.slice(0,-1),href:ORIGIN+"sw.js"},addEventListener:(type,fn)=>{ handlers[type]=fn; },skipWaiting(){},clients:{claim(){}}};
-  vm.runInNewContext(code,{self,caches,fetch:fetchFile,Response,URL,Promise,JSON,Object,Array,RegExp,Error,Set,Headers,TextDecoder});
+  vm.runInNewContext(code,{self,caches,fetch:fetchFile,Response,URL,Promise,JSON,Object,Array,RegExp,Error,Set,Headers,TextDecoder,setTimeout});
   /** Fires an event and waits for everything it asked to wait for. */
   async function fire(type,event={}){ const jobs=[]; handlers[type]({...event,waitUntil:p=>jobs.push(p),respondWith:p=>jobs.push(p)}); const got=await Promise.all(jobs); return got[0]; }
   const tell=type=>{ const said=[]; return fire("message",{data:{type},ports:[{postMessage:m=>said.push(JSON.parse(JSON.stringify(m)))}]}).then(()=>said); };
@@ -125,4 +126,15 @@ test("every part that loads later is saved for offline use, or is a voice someon
     assert.ok(isExtra("src/bundles/"+name+".js"),name);
     for(const f of files) assert.ok(isExtra(f)||isVoice(f),f);
   }
+});
+
+test("saving for offline use waits while the page is asking for something",async()=>{
+  const b=browser(site()); let go; b.network.hold={name:"src/app.js",until:new Promise(done=>{ go=done; })};
+  const page=b.fire("fetch",{request:{method:"GET",url:ORIGIN+"src/app.js",mode:"no-cors"}});
+  const saving=b.tell("extras");
+  await new Promise(done=>setTimeout(done,60));
+  assert.deepEqual(b.asked,["src/app.js","manifest.json"],"nothing else is downloaded yet");
+  b.network.hold=null; go();
+  assert.equal(await (await page).text(),"app");
+  assert.deepEqual((await saving)[0].done,{total:3,saved:3,failed:0});
 });

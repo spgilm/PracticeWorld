@@ -62,6 +62,12 @@ self.addEventListener("activate", event => {
   );
 });
 
+/** Someone who opens something right away shouldn't wait behind the offline copy, so saving pauses while the page asks for a file. */
+let asking = 0;
+async function pageFirst() {
+  // At most ten seconds, in case a request never ends.
+  for (let i = 0; asking && i < 50; i++) await new Promise(done => setTimeout(done, 200));
+}
 /** Saves every wanted file into a cache, skipping ones that have not changed. Returns {total, saved, failed}. */
 async function save(name, wanted, report = () => {}) {
   const cache = await caches.open(name),
@@ -81,7 +87,8 @@ async function save(name, wanted, report = () => {}) {
       const file = list[at++];
       try {
         if (record[file.path] !== file.sha256 || !(await cache.match(file.path))) {
-          const response = await fetch(file.path, { cache: "no-cache" });
+          await pageFirst();
+          const response = await fetch(file.path, { cache: "no-cache", priority: "low" });
           if (!response.ok) throw new Error(file.path);
           await cache.put(file.path, response);
           record[file.path] = file.sha256;
@@ -94,7 +101,7 @@ async function save(name, wanted, report = () => {}) {
       report({ total: list.length, saved, failed });
     }
   };
-  await Promise.all(Array.from({ length: 6 }, worker));
+  await Promise.all(Array.from({ length: 3 }, worker));
   await cache.put(RECORD, new Response(JSON.stringify(record), { headers: { "Content-Type": "application/json" } }));
   return { total: list.length, saved, failed };
 }
@@ -133,8 +140,10 @@ self.addEventListener("fetch", event => {
   const url = new URL(request.url);
   // The tour video streams in parts, which can't be saved here.
   if (request.method !== "GET" || url.origin !== self.location.origin || /\.(mp4|webm)$/.test(url.pathname)) return;
+  asking++;
   event.respondWith(
     fetch(request)
+      .finally(() => asking--)
       .then(response => {
         if (response.ok) {
           const copy = response.clone(),
