@@ -50,4 +50,4 @@ That staff may not borrow money from people they support is a rule of agencies a
 
 ## Checked by
 
-The rules for every story and activity (`tests/job-community.test.js`, `kits.test.js`, `scenario-depth.test.js`, `one-pronoun.test.js`), and the all-screen checks through `browser-tests/routes.js`. The new stories have no recorded voice until "Story voices" has run. Nobody with a disability and no clinician has read them.
+The rules for every story and activity (`tests/job-community.test.js`, `kits.test.js`, `scenario-depth.test.js`, `one-pronoun.test.js`), and the all-screen checks through `browser-tests/routes.js`. The new stories are read by the device's own voice, like most stories (only 68 have a recording). Nobody with a disability and no clinician has read them.
