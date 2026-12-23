@@ -213,7 +213,6 @@ const mainPages = (() => {
   /** Goes to a page from anywhere: ends the activity, draws the page and starts at its top. */
   function show(key) {
     home(key);
-    scrollTo(0, 0);
     focusTitle();
   }
 
@@ -275,6 +274,8 @@ const mainPages = (() => {
 
   /** Connects the buttons that are always on the screen. Runs once, at the start. */
   function install() {
+    // Every page starts at its top, also when someone comes back to it.
+    history.scrollRestoration = "manual";
     const on = (selector, fn) => document.querySelector(selector).addEventListener("click", fn);
     for (const b of document.querySelectorAll(".main-menu button[data-page]")) {
       const key = b.dataset.page;

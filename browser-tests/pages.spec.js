@@ -96,6 +96,8 @@ test("Back goes up one page, and out of an activity to the page it was opened fr
   // A full-page activity has Back and Pause above it.
   await press(page,"Do laundry");
   await expect(back).toHaveAccessibleName("Back to At home");
+  expect(await page.evaluate(()=>scrollY)).toBe(0);
+  await expect(back).toBeInViewport({ratio:1});
   await expect(control(page,"Pause practice")).toBeVisible();
   await back.click();
   await expect(title(page)).toHaveText("At home");

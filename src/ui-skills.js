@@ -297,6 +297,7 @@ function renderHands(p, kind, s) {
         document.body.classList.add("picture-view");
         document.getElementById("picture-view").setAttribute("aria-pressed", "true");
         document.getElementById("audio-auto").checked = true;
+        globalThis.practiceAudio?.showListen();
         skillAct("toggle");
       },
       "primary"

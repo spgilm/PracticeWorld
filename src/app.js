@@ -271,7 +271,9 @@ function focusTitle() {
     was = placeBefore?.focused,
     next = keepPlace.find(root, was);
   if (!next) {
-    document.getElementById("screen-title").focus();
+    // A new screen starts at its top, with the way back and the tools in view.
+    document.getElementById("screen-title").focus({ preventScroll: true });
+    scrollTo(0, 0);
     if (!isPracticePaused()) globalThis.practiceAudio?.readFocus();
     return;
   }

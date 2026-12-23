@@ -132,7 +132,7 @@ const pageTopics = (() => {
     {
       id: "tales",
       title: "Adventures",
-      scene: "festival",
+      scene: ["library", "Kofi/book", "Player/wave"],
       icon: "book",
       tiles: ["chapters", "adventure-picnic", "adventure-market", "adventure-library", "adventure-concert"]
     }

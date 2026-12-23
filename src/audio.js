@@ -786,5 +786,15 @@
   function readRecording(value, settings = {}) {
     return say(value, { ...settings, authored: true, recorded: true });
   }
-  globalThis.practiceAudio = { voiceList, stop, readFocus, readText: say, readAuthored, readRecording, readStatus, screenLines };
+  globalThis.practiceAudio = {
+    voiceList,
+    showListen,
+    stop,
+    readFocus,
+    readText: say,
+    readAuthored,
+    readRecording,
+    readStatus,
+    screenLines
+  };
 })();
