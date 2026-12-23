@@ -2,7 +2,8 @@ const {test,expect}=require("@playwright/test");
 /** "My stories": the list, a note, two ways side by side, and forgetting it all again. */
 const url="http://127.0.0.1:8000/";
 const press=(root,name)=>root.getByRole("button",{name,exact:true}).click();
-const wide=async d=>expect(await d.evaluate(el=>el.scrollWidth<=el.clientWidth+1)).toBe(true);
+const kit=require("./access-kit.js");
+const wide=async d=>expect(await d.page().evaluate(kit.overflow)).toEqual([]);
 
 test("a list, a note and the next story, on a phone and after a reload",async({page})=>{
   await page.setViewportSize({width:360,height:780});

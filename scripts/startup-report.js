@@ -70,9 +70,10 @@ async function taps(browser) {
       await page.locator(target).first().waitFor({ timeout: 8000 });
       const counts = await page.evaluate(
         async ([target, root]) => {
-          let made = 0;
+          const made = new Set();
           const watch = new MutationObserver(list => {
-            for (const m of list) for (const n of m.addedNodes) if (n.nodeType === 1) made += 1 + n.querySelectorAll("*").length;
+            for (const m of list)
+              for (const n of m.addedNodes) if (n.nodeType === 1) for (const e of [n, ...n.querySelectorAll("*")]) made.add(e);
           });
           watch.observe(document.body, { childList: true, subtree: true });
           const from = performance.now();
@@ -81,13 +82,20 @@ async function taps(browser) {
           const ms = Math.round(performance.now() - from);
           await new Promise(done => setTimeout(done, 300));
           watch.disconnect();
-          return { made, there: [...document.querySelectorAll(root)].pop()?.querySelectorAll("*").length || 0, ms };
+          const all = [...made],
+            stayed = all.filter(n => n.isConnected).length;
+          return {
+            made: stayed,
+            gone: all.length - stayed,
+            there: [...document.querySelectorAll(root)].pop()?.querySelectorAll("*").length || 0,
+            ms
+          };
         },
         [target, root]
       );
-      rows.push(`| ${name} | ${counts.made} | ${counts.there} | ${counts.ms} ms |`);
+      rows.push(`| ${name} | ${counts.made} | ${counts.gone} | ${counts.there} | ${counts.ms} ms |`);
     } catch (error) {
-      rows.push(`| ${name} | not measured: ${String(error.message).split("\n")[0].slice(0, 80)} | | |`);
+      rows.push(`| ${name} | not measured: ${String(error.message).split("\n")[0].slice(0, 80)} | | | |`);
     }
     await context.close();
   }
@@ -124,8 +132,8 @@ async function taps(browser) {
       "",
       "## What one tap makes again",
       "",
-      "| Tap | New elements | Elements there | Until the next picture |",
-      "|---|---|---|---|",
+      "| Tap | New elements | Made and thrown away | Elements there | Until the next picture |",
+      "|---|---|---|---|---|",
       ...(await taps(browser))
     ].join("\n")
   );

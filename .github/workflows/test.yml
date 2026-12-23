@@ -101,7 +101,7 @@ jobs:
           node scripts/build.js
           python3 -m http.server 8000 --directory dist &
           trap 'kill $!' EXIT
-          npx playwright test $(ls browser-tests/*.spec.js | grep -v -e axe-all -e access-everywhere) --workers=1 --shard=${{ matrix.part }}/3
+          npx playwright test $(ls browser-tests/*.spec.js | grep -v -e axe-all -e access-everywhere -e safari-width) --workers=1 --shard=${{ matrix.part }}/3
 
   access:
     needs: changes
@@ -137,4 +137,4 @@ jobs:
           node scripts/build.js
           python3 -m http.server 8000 --directory dist &
           trap 'kill $!' EXIT
-          npx playwright test browser-tests/sceneplay.spec.js browser-tests/daily.spec.js browser-tests/skillplay.spec.js browser-tests/skillroom.spec.js browser-tests/audio-recovery.spec.js browser-tests/followup.spec.js browser-tests/character.spec.js browser-tests/audio-routing.spec.js browser-tests/avatar-stage.spec.js browser-tests/perspective-room.spec.js browser-tests/dialogue-bank.spec.js browser-tests/recorded-dialogue-controls.spec.js browser-tests/dialogue-audit.spec.js browser-tests/story-branches.spec.js browser-tests/my-stories.spec.js browser-tests/games-and-making.spec.js browser-tests/staff-desk.spec.js --browser=webkit --workers=1
+          npx playwright test browser-tests/sceneplay.spec.js browser-tests/daily.spec.js browser-tests/skillplay.spec.js browser-tests/skillroom.spec.js browser-tests/audio-recovery.spec.js browser-tests/followup.spec.js browser-tests/character.spec.js browser-tests/audio-routing.spec.js browser-tests/avatar-stage.spec.js browser-tests/perspective-room.spec.js browser-tests/dialogue-bank.spec.js browser-tests/recorded-dialogue-controls.spec.js browser-tests/dialogue-audit.spec.js browser-tests/story-branches.spec.js browser-tests/my-stories.spec.js browser-tests/games-and-making.spec.js browser-tests/staff-desk.spec.js browser-tests/safari-width.spec.js --browser=webkit --workers=1

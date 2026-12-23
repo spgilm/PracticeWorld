@@ -8,7 +8,7 @@ const EXTRA=[
   "openTravelTraining","openCareers","openResume","openJobApplication","openWorkday","openBenefits","openJobCoach","openTalkBoard","openMainStreet",
   "openChapters","openPhotoAlbum","openVetVisit","openRecipes","openChores","openGroceryTrip","openMedRoutine","openTimeSkills","openMoney2",
   "openConversation","openPhoneCalls","openVideoCall","openTexting","openSocialSim","openToneGame","openAdvocacyCards",
-  "openMemoryGame","openFindGame","openRouteGame","openSortGame","openLemonadeStand","openCafePlay","openMarketPlay","openSkillsPractice","openFrontDoor","openStoryMaker","openPracticePhone","openJobTasks","openMusicMaker","openBodyMap","openHealthCards","openCalmPlan","openMovement","openWindDown","openLookPreview","openSoundCheck","openPickForMe","openSceneMaker","openPlaceSounds","openWorkWeek","openPayBasics","openJobSite","openJobShadow","openSmallBusiness","openPaint","openJigsaw","openWordGames","openTogether","openMyGarden","openPetSchool","openSurprise","openComicMaker","openCookAlong","openFoodLabels","openMemoryPage","openVoting","openDecide","openLetterBuilder","openHomeChoice","openCelebrations","openWorkSupports","openApartment","openStreet","openTownMap","openMapApp","openRideBooking"
+  "openMemoryGame","openFindGame","openRouteGame","openSortGame","openLemonadeStand","openCafePlay","openMarketPlay","openSkillsPractice","openFrontDoor","openStoryMaker","openPracticePhone","openJobTasks","openMusicMaker","openBodyMap","openHealthCards","openCalmPlan","openMovement","openWindDown","openLookPreview","openMyTiles","openSoundCheck","openPickForMe","openSceneMaker","openPlaceSounds","openWorkWeek","openPayBasics","openJobSite","openJobShadow","openSmallBusiness","openPaint","openJigsaw","openWordGames","openTogether","openMyGarden","openPetSchool","openSurprise","openComicMaker","openCookAlong","openFoodLabels","openMemoryPage","openVoting","openDecide","openLetterBuilder","openHomeChoice","openCelebrations","openWorkSupports","openApartment","openStreet","openTownMap","openMapApp","openRideBooking"
 ];
 /** One step deeper: a function and the thing it opens. */
 const INSIDE=[
@@ -38,8 +38,10 @@ const DEEP={
   "staff-task":[["openStaffAcademy"],'[data-tool="desk"]','[data-item="handover"]'], "staff-note":[["openStaffAcademy"],'[data-tool="desk"]','[data-item="late-note"]'],
   "staff-talk":[["openStaffAcademy"],'[data-tool="talks"]',"[data-item]"], shift:[["openStaffAcademy"],'[data-tool="shift"]',"[data-shift]"]
 };
+/** The Account window asks which ways to sign in are on. Answering here keeps it the same every time, with no wait. */
+const sameAccount=page=>page.route("**/auth/v1/settings",r=>r.fulfill({json:{external:{anonymous_users:true,google:false,email:true}}}));
 /** Route names: "page:places", "tile:memory", "fn:openMyDay", "place:library", "talk", "talk:phrases", "prefs", "academy", "academy:talks" (a tool), "academy:path-lead", "deep:situation". */
-const list=page=>page.evaluate(([extra,inside,deep])=>[
+const list=async page=>{ await sameAccount(page); return page.evaluate(([extra,inside,deep])=>[
   ...[...document.querySelectorAll("#screen button[data-page]")].map(b=>"page:"+b.dataset.page),
   ...playCorner.tiles.map(t=>"tile:"+t.id),
   // These are classic scripts, so their functions are on window.
@@ -47,7 +49,7 @@ const list=page=>page.evaluate(([extra,inside,deep])=>[
   ...inside.map(([name,id])=>"in:"+name+":"+id),
   "town:street","talk",...["quick","feelings","senses","phrases","places","mine"].map(id=>"talk:"+id),"prefs","academy",...["talks","observe","plan","huddle","desk","sources","path-first-week"].map(id=>"academy:"+id),"typing",
   ...deep.map(id=>"deep:"+id)
-],[EXTRA,INSIDE,Object.keys(DEEP)]);
+],[EXTRA,INSIDE,Object.keys(DEEP)]); };
 /** Opens one screen from a clean start. Returns false when it can't open on its own. */
 async function open(page,route){
   const ok=await page.evaluate(async ([name,deep])=>{

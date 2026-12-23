@@ -3,7 +3,8 @@
 const http = require("node:http"),
   fs = require("node:fs"),
   path = require("node:path"),
-  zlib = require("node:zlib");
+  zlib = require("node:zlib"),
+  crypto = require("node:crypto");
 const root = path.resolve(__dirname, "../dist"),
   port = Number(process.argv[2] || 8000);
 const types = {
@@ -32,8 +33,15 @@ http
     const type = types[path.extname(file)] || "application/octet-stream",
       bytes = fs.readFileSync(file);
     const small = /text|javascript|json|svg/.test(type) && /gzip/.test(request.headers["accept-encoding"] || "");
+    // Like the live site: a file that hasn't changed is answered with "still the same" instead of the whole file.
+    const tag = '"' + crypto.createHash("sha1").update(bytes).digest("hex") + '"';
+    if (request.headers["if-none-match"] === tag) {
+      response.writeHead(304, { ETag: tag }).end();
+      return;
+    }
     response.writeHead(200, {
       "Content-Type": type,
+      ETag: tag,
       "Cache-Control": "public, max-age=0, must-revalidate",
       ...(small ? { "Content-Encoding": "gzip" } : {})
     });
