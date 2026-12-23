@@ -10,7 +10,7 @@ For whoever works on this next. It says how things are **now**. What each sessio
 2. Fetch main. Someone else may have worked on it an hour ago.
 3. Look at **Next** at the end of this page.
 
-**Where things stand, December 23, 2026.** Items 1–500 are built, except the ones that need a person ([list](roadmap/after-500.md)). The whole app was then looked over: every screen in pictures, every button pressed, the code and the documents. [The review](REVIEW-2026-12-23.md) says what was found, what was fixed and what is still weak.
+**Where things stand, December 23, 2026.** Items 1–500 are built, except the ones that need a person ([list](roadmap/after-500.md)). The whole app was then looked over: every screen in pictures, every button pressed, the code and the documents. [The review](REVIEW-2026-12-23.md) says what was found, what was fixed and what is still weak. The same day the layout was rebuilt from [an evaluation for people with IDD](UX-EVALUATION-2026-12-23.md): one menu that never moves, a Home with five choices, and Practice sorted by part of life.
 
 | In the app | | |
 | --- | --- | --- |
@@ -23,7 +23,7 @@ Plain HTML, CSS and JavaScript, no framework. The scripts are classic deferred s
 
 - [Architecture](ARCHITECTURE.md): how a press becomes a new screen, and who owns what.
 - [Module reference](MODULE_REFERENCE.md): what every file is for, taken from the comment at its top. [Module map](MODULE_MAP.md): what loads when, and how big it is. Scripts make both.
-- [Style guide](STYLE_GUIDE.md): the ten style files and the shared layouts.
+- [Style guide](STYLE_GUIDE.md): the eleven style files and the shared layouts.
 
 ## Adding things
 
@@ -35,7 +35,8 @@ Plain HTML, CSS and JavaScript, no framework. The scripts are classic deferred s
 | **A job** | A routine in `src/day.js` with its story in `practiceTargets`, pictures in `src/symbols.js`, a card in `src/careers.js`, a task in `src/job-tasks.js`, and a line in `handsOnTask` in `src/ui-job-community.js` |
 | **A staff course** | About ten files. The commit that added `src/staff-courses-care.js` shows them all |
 | **Staff words** | A row in one of the `src/staff-lang-*.js` files in Spanish, Portuguese and Haitian Creole, or a test fails |
-| **A big feature** | A group in `src/loader.js`, a door in `src/doors.js`, a tile in the same file, a picture in `src/ui-picture-tiles.js` and a place in `playCorner.groups`. Never list its files in `index.html` too |
+| **A big feature** | A group in `src/loader.js`, a door in `src/doors.js`, a tile in the same file, a picture in `src/ui-picture-tiles.js` and a place in `src/topics.js`. Never list its files in `index.html` too |
+| **Something on a page of the menu** | Its id in `src/topics.js`: one page only, at most eight pictures, the rest under `more`. If it has no tile in `src/doors.js`, it needs a door in `src/ui-pages.js` |
 | **A screen** | Its name in `browser-tests/routes.js`, so the checks open it |
 | **Something that is saved** | A `practiceworld.*` key, listed in `src/saved-things.js`, then `node scripts/data-map.js` |
 | **A setting** | `practiceSettings.register()`, and its id under `places` in `src/settings-registry.js` |
@@ -47,6 +48,8 @@ After adding, run `node scripts/story-list.js`, `search-list.js`, `story-manifes
 
 ## Easy to get wrong
 
+- **The frame stays put.** Find, Listen, Quiet, Settings, the five menu buttons and Back never move, hide or change their words. `home()` goes back to the page an activity was opened from. `mainPages.show("home")` goes Home.
+- **Most browser tests start on the long list** ("See everything"), because their saved settings make it Home (`browser-tests/fixtures/catalog-open-state.json`). Tests for the menu and the short pages start clean: `browser-tests/pages.spec.js`.
 - **A window with nothing behind it.** Search and direct links open any screen on its own. Don't count on the town, a player or an earlier screen being there. `startWalk()` in `src/app.js` begins a town walk when there is none.
 - **A button that does nothing.** If it can't help yet, say why. `scripts/press-everything.js` finds the silent ones.
 - **Long words in narrow tiles.** A label that is a sentence needs a row of its own on a phone. In a sorting task with four boxes, "Customer" and "Wheelchair" don't fit.

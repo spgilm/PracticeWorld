@@ -39,6 +39,7 @@ test("My day opens the matching work scenario from Practice this",async({page})=
   await press(page,"Change my day");
   await page.locator('.vs-group[data-group="work"] summary').click();
   await press(page,"Add Start my shift");
+  await page.locator('.vs-card[data-activity="start-shift"] summary').click();
   await page.locator('.vs-card[data-activity="start-shift"]').getByRole("button",{name:"Practice this",exact:true}).click();
   await expect(page.getByRole("dialog",{name:"Work and community practice"}).getByRole("heading",{name:"My first day at work · Choice 1"})).toBeVisible();
 });

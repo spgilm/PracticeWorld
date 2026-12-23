@@ -21,7 +21,7 @@
     listen: "🔊",
     pause: "⏸",
     resume: "▶",
-    back: "↩",
+    back: "←",
     move: "👣",
     pick: "✋",
     place: "📥",
@@ -41,12 +41,13 @@
   function actionIcon(label) {
     if (/^Pick up /i.test(label)) return icon("pick");
     if (/^Place /i.test(label)) return icon("place");
+    // An arrow to the left always means the same: one screen back.
+    if (/^(Back$|Back to |Return to |End practice$)/i.test(label)) return icon("back");
     if (/^(Return |Retrieve )/i.test(label)) return icon("return");
     if (/^(Talk to |Approach |Move closer to )/i.test(label)) return icon("person");
     if (/^(Go to |Move (?!my )|Explore on foot)/i.test(label)) return icon("move");
     if (/^(Take a break|Pause practice)$/i.test(label)) return icon("pause");
     if (/^Resume /i.test(label)) return icon("resume");
-    if (/^End practice$/i.test(label)) return icon("back");
     return "";
   }
   function decorate(b, symbol) {

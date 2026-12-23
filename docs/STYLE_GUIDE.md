@@ -1,6 +1,6 @@
 # Stylesheet component map
 
-The app's styles are in `styles/`, ten files split by subject. The build joins them into one `style.css` in the order of their numbers (`scripts/styles.js`), so a visitor downloads one file.
+The app's styles are in `styles/`, eleven files split by subject. The build joins them into one `style.css` in the order of their numbers (`scripts/styles.js`), so a visitor downloads one file.
 
 | File | What it covers |
 |---|---|
@@ -14,10 +14,19 @@ The app's styles are in `styles/`, ten files split by subject. The build joins t
 | `08-access.css` | Sizes, focus, narrow phones and larger text, on every screen |
 | `09-newer-screens.css` | Screens added from roadmap item 101 on |
 | `10-tabs-and-rows.css` | Every row of tabs and every row of buttons, and nothing else |
+| `11-pages.css` | The frame around everything (tools, menu, Back) and the pages of picture tiles |
 
-The dark theme is a separate file, `dark.css`, that the build makes from these ten (`scripts/dark-theme.js`). `styles/dark.css` holds the few rules only the dark theme needs. A new color here gets its dark twin by itself. If a color belongs to a picture or a game, add its class to `KEEP` in the script so it stays as drawn.
+The dark theme is a separate file, `dark.css`, that the build makes from these eleven (`scripts/dark-theme.js`). `styles/dark.css` holds the few rules only the dark theme needs. A new color here gets its dark twin by itself. If a color belongs to a picture or a game, add its class to `KEEP` in the script so it stays as drawn.
 
 A later rule wins over an earlier one of the same strength, so don't move rules between files. Add new ones at the end of the last file that fits. CSS layers were considered and left out: many later rules rely on being more specific than earlier ones, and layers would change which rule wins.
+
+## The frame and its pages
+
+The tools at the top, the menu and Back are in `index.html` and `src/ui-pages.js`. They are the same on every page and inside every full-page activity, so **don't move, hide or rename one of them for a single screen**. [The evaluation](UX-EVALUATION-2026-12-23.md) says why.
+
+- What is on a page comes from `src/topics.js`: at most eight pictures, and the rest under More. An activity has one place. `tests/topics.test.js` checks both.
+- `grid()` in `src/ui-pages.js` draws the pictures. It writes how many there are on the box (`data-count`), and the style sheet picks how many go in a row.
+- One picture means one thing. An arrow to the left is always one screen back.
 
 ## Tabs and rows of buttons
 

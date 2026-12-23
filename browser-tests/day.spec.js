@@ -122,6 +122,10 @@ test("Change my day adds library and person-made activities that are kept in thi
 test("Practice this opens the matching game without marking the activity done",async({page})=>{
   await page.goto(url);
   await press(page,"My day");
+  // Only the activity for now shows everything. This one has it under More.
+  await expect(control(card(page,"get-dressed"),"Later")).toBeVisible();
+  await expect(control(card(page,"laundry"),"Practice this")).toBeHidden();
+  await card(page,"laundry").getByText("More",{exact:true}).click();
   await press(card(page,"laundry"),"Practice this");
   await expect(page.locator("#screen-title")).not.toHaveText("My day");
   await page.locator("#home").click();

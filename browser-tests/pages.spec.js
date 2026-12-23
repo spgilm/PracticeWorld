@@ -1,4 +1,5 @@
 const {test,expect}=require("@playwright/test");
+const {openSettings}=require("./frame-kit.js");
 test.use({storageState:{cookies:[],origins:[]}});
 const url="http://127.0.0.1:8000/";
 const control=(root,name)=>root.getByRole("button",{name,exact:true});
@@ -147,7 +148,7 @@ test("the menu says where you are, for the page and for what is inside it",async
 
 test("someone can keep the long list as their Home",async({page})=>{
   await page.goto(url);
-  await press(page,"Settings");
+  await openSettings(page);
   await page.getByLabel("Home shows everything in one long list",{exact:true}).check();
   await page.keyboard.press("Escape");
   await expect(title(page)).toHaveText("Everything");
@@ -156,7 +157,7 @@ test("someone can keep the long list as their Home",async({page})=>{
   await menu(page,"play"); await menu(page,"home");
   await expect(title(page)).toHaveText("Everything");
   await expect(page.locator("#home")).toHaveAttribute("aria-current","page");
-  await press(page,"Settings");
+  await openSettings(page);
   await page.getByLabel("Home shows everything in one long list",{exact:true}).uncheck();
   await page.keyboard.press("Escape");
   await expect(page.locator(".now-strip")).toBeVisible();
@@ -291,7 +292,7 @@ for(const width of [320,768,1280]) test("picture tiles are one size, sit in the 
     }
   }
   await show(page,"home");
-  await press(page,"Settings");
+  await openSettings(page);
   await press(page,"Simplify scenery");
   await expect(page.locator(".town-hero-scene")).toBeHidden();
 });
@@ -375,7 +376,7 @@ for(const [width,height,large] of [[320,640,true],[390,844,false],[844,390,false
 for (const width of [320,768,1280]) test("fewer pictures keeps activity names and AAC symbols at "+width,async({page})=>{
   await page.setViewportSize({width,height:844});
   await page.goto(url);
-  await press(page,"Settings");
+  await openSettings(page);
   await page.getByLabel("Fewer pictures",{exact:true}).check();
   await page.keyboard.press("Escape");
   await expect(page.locator(".town-hero-scene")).toBeHidden();
@@ -387,7 +388,7 @@ for (const width of [320,768,1280]) test("fewer pictures keeps activity names an
   await press(page,"Open talk board");
   await expect(page.locator(".talk-pic:visible")).toHaveCount(62);
   await page.keyboard.press("Escape");
-  await press(page,"Settings");
+  await openSettings(page);
   await page.getByLabel("Fewer pictures",{exact:true}).uncheck();
   await page.keyboard.press("Escape");
   await menu(page,"home");

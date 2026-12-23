@@ -1,8 +1,9 @@
 const {test,expect}=require("@playwright/test");
+const {openSettings}=require("./frame-kit.js");
 const {group}=require("./skills-kit");
 test.use({storageState:{cookies:[],origins:[]}});
 const url="http://127.0.0.1:8000/";
-const prefs=async page=>{ await page.getByRole("button",{name:"Settings",exact:true}).click(); };
+const prefs=async page=>{ await openSettings(page); };
 
 test("switching players swaps My day",async({page})=>{
   await page.goto(url);

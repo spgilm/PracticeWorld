@@ -12,7 +12,7 @@ Open [PracticeWorld](https://practiceworld.onrender.com/), then choose **Staff â
 
 **Staff glossary** explains terms. Search by acronym or a translated word. Try PRN, AAC or MAP. Open a related course and choose **Back to glossary** to return. The voice notice identifies local speech availability. If no voice is available, you can still read every prompt.
 
-**What is there.** 47 courses, sorted by subject. The **Tools** tab next to them has everything below, plus a nine-part look at the national ethics code. **For supporters**, on the Staff page, is for family and friends: ten-minute activities, tips and ready-made plans for My day.
+**What is there.** 47 courses, sorted by subject. The **Tools** tab next to them has everything below, plus a nine-part look at the national ethics code. **For supporters**, next to the academy, is for family and friends: ten-minute activities, tips and ready-made plans for My day.
 
 ## Follow a learning path
 

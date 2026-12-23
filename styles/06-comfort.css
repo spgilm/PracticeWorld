@@ -74,8 +74,6 @@ body.dwell-on :is(button,select,summary){min-height:56px}
 /* Small layout fixes found by the screen pictures (item 99) */
 
 /* Play preferences: a short list of groups first, then two columns where there is room. */
-#play-preferences .pref-jump{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 6px}
-#play-preferences .pref-jump button{flex:1 1 9.5rem;min-height:48px;margin:0;padding:8px 10px;text-align:center;font-size:.95em;background:#eef4fb;overflow-wrap:break-word}
 #play-preferences fieldset{padding:10px 0 4px}
 #play-preferences fieldset>button{margin:0 8px 8px 0}
 #play-preferences{background:#fff;border:2px solid #537b91;box-shadow:none}
@@ -87,7 +85,6 @@ body.dwell-on :is(button,select,summary){min-height:56px}
 .setup-lock{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:6px;padding:12px;border:2px solid #a6bac8;border-radius:14px}
 .setup-lock>*{margin:0}
 .setup-lock .vs-note{flex:1 1 16rem}
-#play-preferences legend:focus-visible{outline:4px solid #a14300;outline-offset:3px;border-radius:4px}
 @media(min-width:760px){
  body:not(.large,.letters-wider,.wide-controls) #play-preferences{width:min(94vw,60rem)}
  body:not(.large,.letters-wider,.wide-controls) #play-preferences fieldset{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;align-items:start}

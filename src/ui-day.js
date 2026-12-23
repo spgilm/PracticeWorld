@@ -261,9 +261,21 @@ const dayWorkspace = (() => {
       describe(button("Show steps", () => openSteps(row.id), "vs-primary")),
       describe(button(row.completed ? "Undo" : "Done", () => act(row, "toggle"), "vs-done"))
     );
-    if (!row.completed && row !== day.rows.at(-1)) actions.append(describe(button("Later", () => act(row, "later"))));
-    if (row.practice) actions.append(describe(button("Practice this", () => launchPractice(row.practice))));
+    const extra = [];
+    if (!row.completed && row !== day.rows.at(-1)) extra.push(describe(button("Later", () => act(row, "later"))));
+    if (row.practice) extra.push(describe(button("Practice this", () => launchPractice(row.practice))));
     card.append(head, actions);
+    // The activity for now shows everything it can do. The others keep two buttons, and the rest waits under More.
+    if (prefix || row === day.rows.find(r => !r.completed)) actions.append(...extra);
+    else if (extra.length) {
+      const more = el("details", undefined, "vs-card-more"),
+        inside = el("div", undefined, "vs-actions"),
+        label = el("summary", "More");
+      label.setAttribute("aria-label", "More for " + row.label);
+      inside.append(...extra);
+      more.append(label, inside);
+      card.append(more);
+    }
     if (editing) {
       const tools = el("div", undefined, "vs-actions vs-edit-actions");
       const index = day.rows.indexOf(row);

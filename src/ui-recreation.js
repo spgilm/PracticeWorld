@@ -339,6 +339,7 @@ function installPlayPreferences() {
   });
   document.querySelector(".header-tools").append(toggle);
   document.querySelector(".screen-tools").after(root);
+  const openGroups = new Set([practiceSettings.READING]);
   /** Fills the window. The other files add their settings through practiceSettings. */
   function show() {
     const h = el("h2", "Settings");
@@ -551,19 +552,17 @@ function installPlayPreferences() {
       root.append(group);
     }
     group.append(setup);
-    // A short list at the top, so nobody has to scroll through every setting to find one.
-    const jump = el("nav", undefined, "pref-jump");
-    jump.setAttribute("aria-label", "Groups of settings");
-    for (const legend of root.querySelectorAll("fieldset>legend")) {
-      legend.tabIndex = -1;
-      jump.append(
-        button(legend.textContent, () => {
-          legend.scrollIntoView({ block: "start" });
-          legend.focus({ preventScroll: true });
-        })
-      );
+    // One line for each group, so nobody has to scroll through every setting to find one. The first group starts open.
+    for (const box of root.querySelectorAll(":scope>fieldset")) {
+      const legend = box.querySelector("legend"),
+        name = legend.textContent,
+        fold = el("details", undefined, "setting-fold");
+      fold.open = openGroups.has(name);
+      fold.addEventListener("toggle", () => openGroups[fold.open ? "add" : "delete"](name));
+      legend.classList.add("only-heard");
+      box.before(fold);
+      fold.append(el("summary", name), box);
     }
-    header.after(jump);
   }
 }
 

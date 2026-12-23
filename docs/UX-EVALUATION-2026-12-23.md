@@ -62,7 +62,7 @@ So the activities were fine, and the way to them wasn't.
 
 ### After
 
-AFTER_TABLE
+*(measured below once the new layout has been counted)*
 
 ### What it costs
 

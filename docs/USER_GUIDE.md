@@ -8,25 +8,28 @@ Staff have [a guide of their own](STAFF_GUIDE.md).
 
 ## Finding your way
 
-At the top of every page:
+**The menu** is always in the same place: at the bottom of a phone, and near the top on a computer.
 
-- **Quiet space** covers the screen when you want a rest. What you were doing waits for you.
-- **Larger text** makes all the words bigger.
-- **Start with audio** turns on the sound. Nothing speaks before you ask.
-- **Open talk board** gives you words and pictures to talk with.
-- **Settings** is where you change how things look, sound and work.
-- **Find something** searches everything.
-
-Under that are six pages.
-
-| Page | What is there |
+| | What is there |
 | --- | --- |
-| **Home** | My day, help buttons, this week in town, and something to try |
-| **Places** | The town, Main Street, and places to visit |
-| **Play** | Games, making things, garden and pets, stories |
-| **Skills** | Practice for home, work, health, phones, money and people |
-| **Staff** | Training for people who work with you |
-| **All activities** | Everything on one long page |
+| **Home** | What is happening now, and a few big pictures to pick from |
+| **My day** | Your whole day in pictures |
+| **Practice** | Practice for real life, sorted by part of life |
+| **Play** | Games, hobbies, making things and pets |
+| **Talk** | Words and pictures to talk with |
+
+**The tools** are at the top of every page:
+
+- **Find** searches everything.
+- **Listen** reads each page and each button out loud. Press it again to stop. Nothing speaks before you ask.
+- **Quiet** covers the screen when you want a rest. What you were doing waits for you.
+- **Settings** is where you change how things look, sound and work. Larger text comes first.
+
+**Back** is at the top left. It takes you back one page. Your phone's own Back button does the same.
+
+**More** on Home has this week in town, tips from Gus, an idea for today, and your avatar.
+
+**See everything**, under Practice and Play, is one long list of all there is. If you like that better, you can make it your Home: **Settings → Home and town**.
 
 **Closing a window.** Press the ×, press Escape, or tap outside it.
 
@@ -39,6 +42,8 @@ A plan for your day in pictures.
 - **Done** ticks it off. **Later** moves it down. **Practice this** opens practice for it.
 - **Change my day** is where you add, move or take off activities.
 
+Under **More**, an activity for later has **Later** and **Practice this**.
+
 **My tools** has quick helpers: yes and no, what hurts, how I feel, I'm stuck, a break timer and things about me.
 
 ## Practice real life
@@ -47,26 +52,30 @@ A plan for your day in pictures.
 
 **Hands-on activities** let you do the thing: sort the mail, check a receipt, plan a trip, pick an apartment.
 
-| On the Skills page | For example |
+Pick a part of life first. Each one starts with **Stories** and **Try it yourself**.
+
+| Part of life | For example |
 | --- | --- |
-| Everyday life, hands on | Running my home · Out in town · People and feelings · Health visits, my way · My life, my choice |
-| Talking with people | Conversations · Tone of voice · Speak-up cards · Talk board |
-| Phones and online | Practice phone · Phone calls · Video calls · Texting |
-| At home | Recipes · Cook it on screen · Chore chart · Grocery trip · Pill organizer practice · Everyday money |
-| Health and feeling well | Show where it hurts · My health cards · My calm plan · Winding down |
-| My rights and choices | Help me decide · Voting practice · Write a letter · Choosing where I live |
-| Finding a job | Career explorer · Follow a day at work · My resume · Apply for a job online |
-| On the job | Hands-on job tasks · A full workday · A whole work week · My pay, step by step |
+| At home | Living together · Cook it on screen · Recipes · Get ready for the day · Do laundry · Chore chart |
+| Out and about | Travel training · Grocery trip · Time skills · The sound of each place |
+| People | Practice real situations · Conversations · How do they feel? · Tone of voice |
+| Health and safety | Staying safe · Show where it hurts · My health cards · My calm plan · Pill organizer practice |
+| Money | Everyday money · Money practice · My pay, step by step · Work and benefits basics |
+| Find a job | Career explorer · Follow a day at work · My resume · Apply for a job online · Interview studio |
+| At work | Hands-on job tasks · A full workday · A whole work week · What helps me at work · My market stall |
+| Phone and online | Practice phone · Phone calls · Video calls · Texting · A pretend social app |
+| My rights | Help me decide · My meeting · Speak-up cards · Write a letter · Voting practice · Choosing where I live |
 
 ## Play
 
 | | |
 | --- | --- |
-| **Games** | Memory match, Find it, Bus route puzzle, Sort it, jigsaw puzzles, word games, and Play together for two |
-| **Make things** | Paint studio, comics, pictures, music and your own stories |
-| **Garden, pets and a stand** | A garden that grows between visits, pet school, a lemonade stand and a market stall |
-| **Stories and town** | Walk down Main Street, go into 14 places, story chapters, my apartment and a photo album |
-| **Hobbies in the town square** | Fish, play mini golf, make music, paint, bowl and visit pets |
+| **Games** | Memory match, Find it, Sort it, Bus route puzzle, jigsaw puzzles, word games, a lemonade stand, and Play together for two |
+| **Hobbies** | Fish, play mini golf, bowl, make music, take photos and look at art |
+| **Make things** | Paint studio, comics, pictures, music and your own stories. Your photo album and stickers are here, too |
+| **Pets and garden** | A garden that grows between visits, pet school, and pets to play with |
+| **Adventures** | Story chapters, a picnic, a market, the library and a live show |
+| **Go to town** | Walk down Main Street, go into 14 places, the town map, my apartment and this week's event |
 
 **Stickers** come from trying things. You can't lose one.
 

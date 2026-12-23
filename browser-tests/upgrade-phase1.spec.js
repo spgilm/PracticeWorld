@@ -1,4 +1,5 @@
 const {test,expect}=require("@playwright/test");
+const {openSettings}=require("./frame-kit.js");
 test.use({storageState:{cookies:[],origins:[]}});
 const url="http://127.0.0.1:8000/";
 const press=(root,name)=>root.getByRole("button",{name,exact:true}).click();
@@ -38,13 +39,13 @@ test("Gus gives tips, moves to the next one and can be hidden",async({page})=>{
   await more(page);
   await expect(page.getByRole("region",{name:"This week in town"})).toBeVisible();
   await expect(page.getByRole("region",{name:"Gus, the town guide"})).toHaveCount(0);
-  await press(page,"Settings");
+  await openSettings(page);
   await expect(page.locator("#setting-guide")).not.toBeChecked();
 });
 
 test("the tour walks through Home and returns focus",async({page})=>{
   await page.goto(url);
-  await press(page,"Settings");
+  await openSettings(page);
   await page.locator('[data-setting="tour"]').click();
   const box=page.locator("dialog.tour-box");
   await expect(box).toBeVisible();
@@ -84,7 +85,7 @@ test("sounds never start an audio context unless turned on",async({page})=>{
   await page.goto(url);
   await menu(page,"practice"); await menu(page,"home");
   expect(await page.evaluate(()=>window.contexts)).toBe(0);
-  await press(page,"Settings");
+  await openSettings(page);
   await page.locator("#setting-sounds").check();
   await page.keyboard.press("Escape");
   await menu(page,"play");

@@ -28,11 +28,10 @@ function openSetting(label) {
     return;
   }
   document.querySelector("[aria-controls=play-preferences]").click();
-  const row = [...document.querySelectorAll("#play-preferences :is(label,button:not(.pref-jump *))")].find(n =>
-    n.textContent.trim().startsWith(label)
-  );
+  const row = [...document.querySelectorAll("#play-preferences :is(label,button)")].find(n => n.textContent.trim().startsWith(label));
   const control = row?.matches("button") ? row : row?.querySelector("input,select");
   if (control) {
+    row.closest("details").open = true;
     row.scrollIntoView({ block: "center" });
     control.focus();
   }

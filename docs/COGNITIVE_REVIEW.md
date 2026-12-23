@@ -6,8 +6,8 @@ Checked on December 22, 2026 against the eight objectives in the W3C guide [Maki
 
 | Objective | What the app does | What changed in this review | Still open |
 | --- | --- | --- | --- |
-| 1. Help people understand what things are and how to use them | Every tile has a picture and a name. The Home button is always in the same place. | One word for one action (below). | Some older town screens use longer labels. |
-| 2. Help people find what they need | Search, "What was I doing?", Home shows what's next first. | "For supporters" is on the Staff page and in Settings. | Home has a lot on it. The simple view hides most of it. |
+| 1. Help people understand what things are and how to use them | Every tile has a picture and a name. The menu and Back are always in the same place. | One word for one action (below). | Some older town screens use longer labels. |
+| 2. Help people find what they need | Search, "What was I doing?", Home shows what's next first. | "For supporters" is at the bottom of Home and in Settings. | Fixed on December 23: Home has five main choices, and the menu stays in one place ([the evaluation](UX-EVALUATION-2026-12-23.md)). |
 | 3. Use clear words | Sentences are 20 words or fewer and average 12 or fewer. A test checks this. Stories have a shorter version. | Read-aloud buttons all say "Read aloud". | No one outside the project has rated the reading level. |
 | 4. Help people avoid mistakes and fix them | Nothing is graded. Forms say what's missing in words. | **Undo for everything that's removed**, with no time limit. | Photos, videos and recordings ask first, because no copy is kept. |
 | 5. Help people focus | Quiet space, reduced motion, sounds at your own level, no timers. | – | – |

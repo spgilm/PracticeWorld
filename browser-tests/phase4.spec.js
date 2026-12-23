@@ -1,9 +1,10 @@
 const {test,expect}=require("@playwright/test");
+const {openSettings}=require("./frame-kit.js");
 const {tool,setup}=require("./academy-kit.js");
 test.use({storageState:{cookies:[],origins:[]}});
 const url="http://127.0.0.1:8000/";
 const press=(root,name)=>root.getByRole("button",{name,exact:true}).click();
-const prefs=async page=>{await press(page,"Settings");return page.locator("#play-preferences");};
+const prefs=async page=>{await openSettings(page);return page.locator("#play-preferences");};
 
 test("how do they feel shows faces with feelings",async({page})=>{
   await page.goto(url);
@@ -26,7 +27,7 @@ test("player screens stay English while the Staff academy switches language",asy
   await expect(page.locator("html")).toHaveAttribute("lang","en");
   await expect(page.locator(".now-strip-main")).toContainText("Get dressed");
   expect(await page.evaluate(()=>localStorage.getItem("practiceworld.language"))).toBeNull();
-  await press(page,"Settings");
+  await openSettings(page);
   await expect(page.locator("#practice-language")).toHaveCount(0);
   await page.keyboard.press("Escape");
   await press(page,"For staff and supporters");
@@ -117,16 +118,21 @@ test("reading aloud highlights the word being spoken and speed can be very slow"
   await expect(page.locator(".read-word.is-reading")).toHaveCount(0);
 });
 
-test("Settings starts with a list of its groups, and each one jumps to its settings",async({page})=>{
+test("Settings is a short list of groups, and each one opens in place",async({page})=>{
+  await page.setViewportSize({width:390,height:844});
   await page.goto(url);
-  const root=await prefs(page), list=root.getByRole("navigation",{name:"Groups of settings"});
-  const names=await list.getByRole("button").allTextContents(), legends=await root.locator("fieldset>legend").allTextContents();
-  expect(names).toEqual(legends);
+  await press(page,"Settings");
+  const root=page.locator("#play-preferences"), groups=root.locator(":scope>details>summary");
+  const names=await groups.allTextContents();
   expect(names).toEqual(expect.arrayContaining(["Reading and touch","Stories","Sounds","Supporters","About PracticeWorld"]));
-  await list.getByRole("button",{name:"Sounds",exact:true}).click();
-  const sounds=root.locator("legend",{hasText:/^Sounds$/});
-  await expect(sounds).toBeFocused();
-  await expect(sounds).toBeInViewport();
+  // The first group is open, with larger text at the top. The others wait.
+  await expect(root.getByRole("checkbox").first()).toHaveAccessibleName("Larger text");
+  await expect(root.getByRole("button",{name:"Check the voice"})).toBeHidden();
+  await root.getByText("Sounds",{exact:true}).first().click();
+  await expect(root.getByRole("button",{name:"Check the voice"})).toBeVisible();
+  // A group that was opened stays open for this visit.
+  await page.keyboard.press("Escape"); await press(page,"Settings");
+  await expect(root.getByRole("button",{name:"Check the voice"})).toBeVisible();
   // Every setting a feature adds is under a heading that was chosen for it.
   expect(await page.evaluate(()=>practiceSettings.order.flatMap(n=>practiceSettings.inGroup(n)).length===practiceSettings.list().length)).toBe(true);
 });

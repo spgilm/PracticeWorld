@@ -22,6 +22,7 @@
 | How good is it? | |
 | --- | --- |
 | [Review of December 23, 2026](REVIEW-2026-12-23.md) | The whole app looked over: what works, what was fixed, what is weak |
+| [Is it easy to find your way?](UX-EVALUATION-2026-12-23.md) | An evaluation for people with IDD, and the layout that came from it |
 | [Accessibility](ACCESSIBILITY_REPORT.md) · [Easier to understand](COGNITIVE_REVIEW.md) | Self-checks, not certificates |
 | [Privacy rules](PRIVACY_ACCESSIBILITY.md) · [Privacy report](PRIVACY_REPORT.md) · [Data map](DATA_MAP.md) | The rules · what is true and which test checks it · everything that is kept |
 | [Performance](PERFORMANCE_REPORT.md) | How big the first visit is |

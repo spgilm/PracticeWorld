@@ -4,6 +4,10 @@ The short version for visitors is the [What's new](https://practiceworld.onrende
 
 ## December 23, 2026
 
+- **A calmer layout.** One menu that never moves: Home, My day, Practice, Play and Talk. Find, Listen, Quiet and Settings are at the top of every page, and Back is always at the top left. Home fits on one phone screen. Practice is sorted by part of life, with eight pictures or fewer on a page. It comes from [an evaluation for people with IDD](docs/UX-EVALUATION-2026-12-23.md). Nothing was taken out: "See everything" has the long list.
+- **The phone's own Back button works.** It closes a window first, then goes back a page.
+- **Listen** reads each page and its choices out loud, and the same button stops it.
+- **Shorter My day and Settings.** The activity for now shows all its buttons, the others show two. Settings is a list of groups that open in place.
 - **Every screen looked over.** 524 views in three looks, and every button pressed. Tabs and buttons no longer squeeze or split their words, and Larger text looks as tidy as normal text. "Return to town" works from a link, and a button that can't help yet says why.
 - **Getting older, living together, helping, and my staff:** 39 new stories and twelve hands-on activities. They cover small print and hearing, working less, moving in with a partner, first aid for a seizure, a favorite staff person leaving, and a talk app that won't open.
 - **My life, my choice:** twelve stories and seven hands-on activities about things adults decide: a drink, a tattoo, a dog, a contract, "pay later," jury duty, learning to drive and going out alone.

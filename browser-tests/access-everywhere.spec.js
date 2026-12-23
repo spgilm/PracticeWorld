@@ -3,6 +3,7 @@
  * phone, the calm and dark themes, target and text sizes. Runs in its own Actions job because it opens each screen many times.
  */
 const {test,expect}=require("@playwright/test"),AxeBuilder=require("@axe-core/playwright").default;
+const {openSettings}=require("./frame-kit.js");
 const routes=require("./routes.js"),kit=require("./access-kit.js");
 const url="http://127.0.0.1:8000/", phone={width:390,height:844};
 test.use({storageState:{cookies:[],origins:[]},viewport:phone});
@@ -135,7 +136,7 @@ test("the board highlight for switch users survives each action",async({page})=>
 test("larger text, motion and scenery choices are kept for the next visit",async({page})=>{
   await page.goto(url);
   await page.evaluate(()=>document.getElementById("large").click());
-  await page.getByRole("button",{name:"Settings",exact:true}).click();
+  await openSettings(page);
   await page.getByLabel("Allow motion",{exact:true}).uncheck();
   await page.getByRole("button",{name:"Simplify scenery",exact:true}).click();
   await page.reload();

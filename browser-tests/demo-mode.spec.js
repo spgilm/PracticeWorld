@@ -1,4 +1,5 @@
 const {test,expect}=require("@playwright/test");
+const {openSettings}=require("./frame-kit.js");
 test.use({storageState:{cookies:[],origins:[]}});
 const url="http://127.0.0.1:8000/";
 
@@ -7,7 +8,7 @@ test("demo mode fills every main screen and leaving restores the visitor's own d
   await page.goto(url);
   await page.evaluate(()=>{localStorage.setItem("practiceworld.mytools.v1",'{"version":1,"about":{"likes":"My own likes"},"goals":[],"wheel":["A","B"]}');localStorage.setItem("practiceworld.sky","day");});
   await page.reload();
-  await page.getByRole("button",{name:"Settings",exact:true}).click();
+  await openSettings(page);
   await Promise.all([page.waitForEvent("load"),page.locator('[data-setting="demo"]').click()]);
   const banner=page.getByRole("region",{name:"Demo data"});
   await expect(banner).toBeVisible();
