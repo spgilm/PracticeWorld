@@ -6,6 +6,8 @@ This checkpoint covers the transfer from Claude through the Phase 8 Codex passes
 
 The overnight work (`cd5c0a5`, `45edf3a`, `2773c8e`) passed every job but one: two files weren't formatted. `5b1519e` formatted them, and it went live. **Tip for Codex:** without Prettier at hand, the `tidy` job prints the exact changes it wants. Apply those, because one unformatted file keeps a whole commit off the live site.
 
+`b804ead` passed every job ([run 51335853009](https://github.com/spgilm/PracticeWorld/actions/runs/51335853009)) and is live. Claude opened the new activities, the chapter list and a new story there.
+
 **New this morning**
 
 | Wave | What | Where |
@@ -30,7 +32,7 @@ Also new: the chapter list has pictures, each job has a button to its hands-on t
 
 **Next**
 
-1. Story recordings for the 77 new stories: the "Story voices" workflow saves them once the newest commit has passed. If it waited too long, use "Re-run failed jobs".
+1. Done: all 388 stories have recordings, and the saved screen pictures are up to date (December 23). After changing story text, run "Story voices" again. It keeps the voice between runs now.
 2. [After item 500](roadmap/after-500.md): styles that load with their feature, and stories that load by part of life. Ask Sean before joining or retiring the older town activities.
 
 ## Phone fixing · December 23, 2026 (Codex): phone troubleshooting and feature growth
