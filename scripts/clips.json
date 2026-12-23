@@ -1,6 +1,6 @@
 [
   {"id":"story","title":"A story with choices","text":"A first day at work. One choice is tapped, and the story shows what happens next."},
-  {"id":"fishing","title":"Pictures that follow what you do","text":"At the lake, the line goes in the water, a fish is reeled in, and it joins the list of catches."},
+  {"id":"fishing","title":"Hobbies you play by touch","text":"At the lake, a tap puts the line in the water. A fish takes it, and another tap pulls it in."},
   {"id":"talk","title":"The talk board","text":"Three picture words are tapped, I, want and water, and they build a sentence at the top."},
   {"id":"shift","title":"A shift at the café","text":"Three ingredients are picked for an order, and each one appears on the counter."},
   {"id":"course","title":"A staff course","text":"The Staff academy opens the seizure first aid course and scrolls through its first lesson."},
