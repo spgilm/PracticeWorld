@@ -374,6 +374,13 @@ A file named `ui-….js` draws screens. The others hold rules, words or pictures
 | [elevator.js](../src/elevator.js) | Three elevator rides at the player's pace: someone comes out, it is full, and it stops. No clock or score. |
 | [ui-elevator.js](../src/ui-elevator.js) | Take the elevator: the hall with its buttons, and the inside with its door and panel, by touch or by button. |
 
+### `payCheckout`
+
+| File | What it is |
+| --- | --- |
+| [pay-checkout.js](../src/pay-checkout.js) | Three trips to Mei's checkout. All money is fictional and counted in cents. |
+| [ui-pay-checkout.js](../src/ui-pay-checkout.js) | Join the line, pay and read a receipt at Mei's checkout. |
+
 ### Paint studio (`paintStudio`)
 
 | File | What it is |

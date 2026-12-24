@@ -15,6 +15,11 @@ const root = path.join(__dirname, "..");
 
 /** Each trip: the group in src/loader.js, what opens it, and presses that show every step. Add a new trip here. */
 const TRIPS = {
+  payCheckout: {
+    open: "openPayCheckout",
+    presses: "end belt card cover take next remove chicken pay next show take",
+    also: ["end belt cash count take next remove coffee pay next home", "end belt cash put take next remove shampoo pay"]
+  },
   crossStreet: {
     open: "openCrossStreet",
     presses:
@@ -128,15 +133,21 @@ function walk(name, mobility) {
   vm.runInContext("Object.assign(hobbyPlay, tellSteps)", page);
   // The groups it needs, except those that are here already.
   for (const group of loader.order(name).filter(g => g !== "hobbyBase" && g !== "townArt")) loader.lazy[group].forEach(run);
-  vm.runInContext(trip.open + "()", page);
-  steps[0].words = words;
-  for (const press of trip.presses.split(" ")) {
-    const before = steps.length;
-    act(press);
-    if (steps.length === before) throw Error(`${name}: "${press}" doesn't lead on. It says: ${words}`);
+  // Replay optional paths from the start. Shared steps appear only once in the sheet.
+  for (const path of [trip.presses, ...(trip.also || [])]) {
+    vm.runInContext(trip.open + "()", page);
     steps.at(-1).words = words;
+    for (const press of path.split(" ")) {
+      const before = steps.length;
+      act(press);
+      if (steps.length === before) throw Error(`${name}: "${press}" doesn't lead on. It says: ${words}`);
+      steps.at(-1).words = words;
+    }
   }
-  return steps;
+  if (!trip.also) return steps;
+  const unique = new Map();
+  for (const step of steps) unique.set(JSON.stringify(step), step);
+  return [...unique.values()];
 }
 
 /** Where the dark label of a touch area is, as hobbyPlay.travelPicture draws it. */

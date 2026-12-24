@@ -1,0 +1,58 @@
+/** The checkout totals, both ways to pay and both receipt choices. */
+"use strict";
+const test=require("node:test"), assert=require("node:assert/strict");
+const C=require("../src/pay-checkout.js");
+
+/** A valid path has no correction prompts. */
+function follow(state,ids){
+  for(const id of ids.split(" ")){
+    const next=C.choose(state,id);
+    assert.equal(next.note,undefined,id+": "+next.note);
+    assert.notEqual(next.state,state,id);
+    state=next.state;
+  }
+  return state;
+}
+function stays(state,id,words){
+  const next=C.choose(state,id);
+  assert.equal(next.state,state);
+  assert.match(next.note,words);
+}
+
+test("join at the end and pay without entering a PIN",()=>{
+  const line=C.start();
+  stays(line,"front",/end of the line/);
+  const payment=follow(line,"end belt");
+  assert.equal(C.view(payment).total,1250);
+  const pin=follow(payment,"card");
+  stays(pin,"loud",/only for you.*Cover your hand/);
+  stays(pin,"take",/Keep it private/);
+  assert.deepEqual(follow(pin,"cover take next"),C.start(1));
+  const cash=follow(payment,"cash");
+  assert.equal(C.view(cash).change,750);
+  assert.equal(C.money(C.view(cash).change),"$7.50");
+  for(const option of ["count","put"]) assert.deepEqual(follow(cash,option+" take next"),C.start(1));
+});
+
+test("any item brings the total below twenty dollars and only then can I pay",()=>{
+  const state=C.start(1);
+  assert.equal(C.view(state).total,2400);
+  stays(state,"pay",/24.*20.*take something off/);
+  const remove=follow(state,"remove");
+  for(const [id,total] of [["chicken",1500],["coffee",1600],["shampoo",1700]]){
+    const pay=follow(remove,id), v=C.view(pay);
+    assert.equal(v.total,total);
+    assert.equal(v.change,2000-total);
+    assert.ok(!v.items.includes(id));
+    assert.deepEqual(follow(pay,"pay next"),C.start(2));
+  }
+});
+
+test("one extra milk costs four dollars and it is fine to go home",()=>{
+  const state=C.start(2), v=C.view(state);
+  assert.equal(C.sum(C.receipt),1100);
+  assert.equal(v.total,700);
+  assert.equal(v.refund,400);
+  assert.match(C.view(follow(state,"home")).words,/another day/);
+  for(const route of ["show take","home"]) assert.deepEqual(follow(state,route+" next"),C.start());
+});

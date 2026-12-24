@@ -68,6 +68,7 @@ function searchEntries() {
     "street-walk": "shops doors town weather",
     "cross-street": "road corner travel crosswalk signal traffic light cars curb pedestrian safety",
     elevator: "lift floor button up down door full stuck help building stairs",
+    "pay-checkout": "store shop money pay cash change card pin receipt cashier line too much budget refund",
     "ride-bus": "travel training bus stop route fare card seat pole bell missed stop red button",
     "town-map": "directions find my way bus walk",
     decide: "choice choose decision",

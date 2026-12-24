@@ -1,0 +1,193 @@
+/** ui-pay-checkout.js — Join the line, pay and read a receipt at Mei's checkout. */
+function openPayCheckout() {
+  "use strict";
+  const C = checkoutTrip,
+    { stage, side, keys, tell, dialog } = hobbyPlay.open("At the checkout", "pay-checkout");
+  const draw = hobbyPlay.travelPicture(stage, keys, act),
+    title = el("h3"),
+    items = el("p");
+  const story = button("Pay at the checkout", () =>
+    practiceDoors.bring("stories", () => {
+      dialog.close();
+      openSkillsPractice("skill-checkout");
+    })
+  );
+  story.dataset.scan = "true";
+  side.append(title);
+  let state = C.start();
+  const tap = (id, name, tag, x, w, y = 205, ty = 390) => ({ id, name, tag, x, w, y, h: 428 - y, ty });
+  /** Match the controls to the line, belt, reader, products or receipt. */
+  function targets(v) {
+    switch (state.step) {
+      case "line":
+        return [tap("end", "The end of the line", "End", 8, 157, 100), tap("front", "The front", "Front", 178, 174, 100)];
+      case "belt":
+        return [tap("belt", "Put my things on the belt", "On belt", 320, 273, 118)];
+      case "payment":
+        return [tap("card", "Pay by card", "Card", 526, 186, 130), tap("cash", "Pay with " + C.money(C.cash), "Cash", 292, 226)];
+      case "pin":
+        return [tap("cover", "Cover my hand", "Cover", 492, 220, 108), tap("loud", "Say my PIN out loud", "Say it", 16, 215, 150)];
+      case "change":
+        return [tap("count", "Count it", "Count", 306, 201), tap("put", "Put it away", "Put away", 514, 198)];
+      case "bag":
+        return [tap("take", "Take my bag and receipt", "Take both", 335, 367, 136)];
+      case "budget":
+        return [tap("remove", "Take something off", "Take off", 273, 245, 128), tap("pay", "Pay", "Pay", 530, 180, 128)];
+      case "remove":
+        return v.items.map((id, i) => {
+          const name = id[0].toUpperCase() + id.slice(1);
+          return tap(id, name + " " + C.money(C.prices[id]), C.money(C.prices[id]), 168 + i * 182, 180, 192);
+        });
+      case "pay":
+        return [tap("pay", "Pay " + C.money(v.total), "Pay", 351, 356, 122)];
+      case "receipt":
+        return [tap("show", "Show Mei the receipt", "Show Mei", 10, 252, 45), tap("home", "Go home", "Go home", 436, 259)];
+      case "refund":
+        return [tap("take", "Take " + C.money(v.refund), "Take it", 338, 350)];
+      case "done":
+        return [tap("next", v.last ? "Try again" : "Next round", v.last ? "Again" : "Next", 323, 326)];
+    }
+  }
+  const ink = "#18364a",
+    person = hobbyPlay.person;
+  const rect = (x, y, w, h, fill, r = 6) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}"/>`;
+  const text = (x, y, s, t, c = ink) =>
+    `<text x="${x}" y="${y}" font-size="${s}" fill="${c}" font-weight="700" text-anchor="middle">${t}</text>`;
+  const shop = sceneWithPeople("checkout", "checkout-room", [], { phase: "day", season: "none" }).innerHTML;
+  // The counter hides Mei's lower half. Its top stays clear for the groceries.
+  const cashier =
+    rect(344, 141, 167, 35, "#efefe9", 0) +
+    '<svg width="720" height="193" overflow="hidden" viewBox="0 0 720 193">' +
+    person("Mei", 539, 271, 201) +
+    "</svg>" +
+    rect(331, 193, 389, 87, "#335e68", 0) +
+    rect(325, 193, 395, 15, "#18434e", 3) +
+    rect(336, 176, 240, 17, "#313c43", 3) +
+    rect(336, 179, 240, 3, "#6b8088", 0);
+  /** The same goods are on the belt and on the three large product choices. */
+  function product(id, x, y, scale = 1) {
+    const art = {
+      bread:
+        '<path d="M-31 0V-17a31 24 0 0 1 62 0V0Z" fill="#efa74d"/><path d="M-13 -37l-6 13M4 -40l-6 13M21 -35l-6 13" stroke="#ffe7a8" stroke-width="6"/>',
+      milk:
+        '<path d="M-19 0V-47L-8 -63H11L20 -47V0Z" fill="#fff"/>' + rect(-19, -45, 39, 32, "#3483ae", 0) + text(0, -20, 24, "M", "white"),
+      soup: rect(-21, -49, 42, 49, "#cbdce3") + rect(-21, -41, 42, 34, "#af392a", 0) + rect(-12, -28, 24, 9, "#fff1c8"),
+      chicken: rect(-34, -44, 68, 44, "#fff4d3") + '<path fill="#d68961" d="M-23 -19Q-32 -38 -9 -36L14 -35Q32 -30 19 -13Q8 -1 -23 -19"/>',
+      coffee:
+        rect(-23, -57, 46, 57, "#7a4227") +
+        rect(-23, -55, 46, 9, "#eeb458", 2) +
+        '<ellipse cy="-24" rx="12" ry="15" fill="#f8cf93"/><path d="M0 -37Q9 -25 -2 -11" stroke="#754222" stroke-width="4" fill="none"/>',
+      shampoo: rect(-11, -68, 22, 20, "#464269") + rect(-20, -57, 40, 57, "#7764ad", 12) + rect(-13, -42, 26, 25, "#d9edff")
+    };
+    return `<g transform="translate(${x} ${y}) scale(${scale})" stroke="${ink}" stroke-width="1.4">${art[id]}</g>`;
+  }
+  /** Paper with each charge on its own line, including both copies of the milk. */
+  function slip(lines) {
+    return (
+      rect(14, 38, 198, 254, ink) +
+      rect(18, 42, 190, 246, "#fffaf0") +
+      text(113, 82, 29, "Receipt") +
+      lines.map((id, i) => text(113, 126 + i * 44, 27, id + "  " + C.money(C.prices[id]))).join("") +
+      rect(35, 228, 155, 4, ink) +
+      text(114, 270, 33, C.money(C.sum(lines)))
+    );
+  }
+  const bill = (x, y, amount) =>
+    rect(x, y, 110, 64, "#144d41") + rect(x + 5, y + 5, 100, 54, "#c4e6c2") + text(x + 55, y + 44, 33, C.money(amount));
+  /** Show the change as one five, two ones and two quarters. */
+  function change() {
+    return (
+      bill(343, 207, 500) +
+      bill(466, 207, 100) +
+      bill(589, 207, 100) +
+      [481, 553]
+        .map(x => `<circle cx="${x}" cy="310" r="32" fill="#ebf2f6" stroke="${ink}" stroke-width="4"/>` + text(x, 320, 25, "25¢"))
+        .join("")
+    );
+  }
+  /** Keep the line behind the player once it is their turn. No digits appear on the reader. */
+  function scene(v) {
+    const { step, round, home } = state;
+    if (home)
+      return (
+        sceneWithPeople("home", "checkout-home", [], { phase: "day", season: "none" }).innerHTML +
+        rect(0, 358, 720, 78, "#c8ad8c", 0) +
+        person("Player", 336, 350, 260) +
+        slip(C.receipt)
+      );
+    const inLine = step === "line",
+      paper = round === 2,
+      choosing = step === "remove";
+    const back = shop + rect(0, 358, 720, 78, "#cec2ae", 0) + cashier;
+    const queue = paper || choosing ? "" : person("Omar", inLine ? 157 : 57, 318, 207) + person("Nia", inLine ? 260 : 153, 334, 213);
+    const player = person("Player", inLine ? 58 : choosing ? 100 : 268, 348, 244);
+    const total = step === "receipt" ? C.sum(C.receipt) : v.total;
+    const sign = inLine || step === "belt" ? "" : rect(493, 6, 217, 63, ink, 10) + text(602, 53, 43, C.money(total), "#fdde80");
+    let front = "";
+    if (choosing) {
+      front = v.items
+        .map((id, i) => {
+          const x = 258 + 182 * i;
+          return (
+            rect(x - 87, 199, 174, 144, ink, 14) +
+            rect(x - 82, 204, 164, 134, "#fff6d8", 10) +
+            product(id, x, 288, 1.1) +
+            text(x, 326, 29, id[0].toUpperCase() + id.slice(1))
+          );
+        })
+        .join("");
+    } else if (paper) {
+      front = slip(step === "receipt" ? C.receipt : v.items);
+      if (step === "refund") front += rect(388, 231, 235, 91, ink) + text(506, 293, 44, "+ " + C.money(v.refund), "#fff");
+    } else if (step === "belt") {
+      front =
+        rect(335, 155, 204, 34, "#ffdc76") + '<path d="M357 172H512m-15 -11 15 11-15 11" fill="none" stroke="#18364a" stroke-width="7"/>';
+    } else if (!inLine) {
+      if (!["bag", "done"].includes(step)) front = v.items.map((id, i) => product(id, 365 + i * 65, 175, 0.88)).join("");
+      if (step === "payment")
+        front +=
+          bill(343, 247, C.cash) +
+          rect(550, 233, 132, 83, ink, 9) +
+          rect(550, 250, 132, 14, "#92c4ce", 0) +
+          rect(565, 277, 36, 24, "#ffc95f");
+      if (step === "change") front += change();
+      if (step === "pin")
+        front +=
+          rect(477, 190, 215, 146, ink, 14) +
+          rect(495, 206, 179, 50, "#bfe9db") +
+          text(584, 248, 43, "••••") +
+          '<path d="M532 271V302Q532 330 583 344Q634 330 634 302V271L583 260Z" fill="#f6c459" stroke="#18364a" stroke-width="5"/><path d="M562 300l14 13 28-33" fill="none" stroke="#18364a" stroke-width="9"/>';
+      if (["bag", "done"].includes(step))
+        front =
+          rect(403, 217, 144, 125, "#f7ca82") +
+          '<path d="M435 236v-25a40 37 0 0 1 80 0v25" fill="none" stroke="#724629" stroke-width="9"/>' +
+          rect(563, 190, 113, 153, "#fffaf0") +
+          [0, 1, 2, 3].map(i => rect(579, 208 + i * 22, 80, 5, ink)).join("") +
+          text(618, 324, 25, C.money(v.total));
+    }
+    return back + queue + player + sign + front;
+  }
+  /** Show the total and item names in ordinary text as well as in the picture. */
+  function show() {
+    const v = C.view(state);
+    title.textContent = state.round + 1 + " of 3 · " + C.rounds[state.round];
+    items.remove();
+    story.remove();
+    if (state.round === 1 && state.step !== "done") {
+      items.textContent = v.items.map(id => id + " " + C.money(C.prices[id])).join(" · ");
+      side.append(items);
+    }
+    if (v.last && state.step === "done") side.append(story);
+    draw(title.textContent + ". " + v.words, scene(v), targets(v));
+    tell(v.words);
+  }
+  /** Share one set of rules between the picture and the keyboard. */
+  function act(id) {
+    const next = C.choose(state, id);
+    if (next.note) return tell(next.note);
+    if (state.step === "belt") hobbyPlay.played("pay-checkout");
+    state = next.state;
+    show();
+  }
+  show();
+}
