@@ -15,6 +15,44 @@ const hobbyPlay = (() => {
     svg.innerHTML = markup;
     return svg;
   }
+  /**
+   * Pair each large touch area in a travel scene with a real button in the same order.
+   * Keep the fold open and move focus only if the player used a button that was replaced.
+   */
+  function travelPicture(stage, keys, act) {
+    const svg = picture("0 0 720 436", "", "");
+    stage.append(svg);
+    svg.addEventListener("click", e => {
+      const id = e.target.closest("[data-tap]")?.dataset.tap;
+      if (id) act(id);
+    });
+    showKeysWithoutPictures(stage, keys);
+    return (label, art, targets) => {
+      const focus = keys.querySelector("button:focus")?.dataset.action;
+      const previous = [...keys.querySelectorAll("button")].map(b => b.dataset.action);
+      svg.setAttribute("aria-label", label);
+      svg.innerHTML =
+        art +
+        targets
+          .map(({ id, tag, x, y, w, h, tx = x + w / 2, ty = y + h / 2 }) => {
+            const width = Math.min(w - 6, Math.max(98, tag.length * 20 + 26));
+            return `<g data-tap="${id}" cursor="pointer"><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="transparent"/><rect x="${tx - width / 2}" y="${ty - 34}" width="${width}" height="68" rx="24" fill="#16344c" stroke="#ffdc76" stroke-width="6"/><text x="${tx}" y="${ty + 12}" text-anchor="middle" font-size="36" font-weight="700" fill="#fff">${tag}</text></g>`;
+          })
+          .join("");
+      const buttons = targets.map(({ id, name }) => {
+        const b = button(name, () => act(id));
+        b.dataset.action = id;
+        return b;
+      });
+      const group = hobbyPlay.group("In the picture", ...buttons);
+      keys.querySelector(".hobby-buttons")?.remove();
+      keys.append(group);
+      if (focus) {
+        const same = previous.length === targets.length && targets.every((target, i) => target.id === previous[i]);
+        (same ? buttons.find(b => b.dataset.action === focus) : buttons[0])?.focus();
+      }
+    };
+  }
   /** Where a finger or a mouse is, in the picture's own units. */
   function pointIn(svg, event) {
     const at = new DOMPoint(event.clientX, event.clientY).matrixTransform(svg.getScreenCTM().inverse());
@@ -93,5 +131,5 @@ const hobbyPlay = (() => {
   }
   /** Tells stickers, "Again" on Home and the counts that someone played. */
   const played = id => globalThis.practiceEvents?.emit("game-tried", { id });
-  return { picture, pointIn, move, open, group, memory, played, still, showKeysWithoutPictures };
+  return { picture, travelPicture, pointIn, move, open, group, memory, played, still, showKeysWithoutPictures };
 })();

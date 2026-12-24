@@ -8,6 +8,7 @@ const photoAlbum = (() => {
     MAX = 200;
   const settings = [
     "street",
+    "blockparty",
     "park",
     "store",
     "cafe",

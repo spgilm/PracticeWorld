@@ -66,6 +66,7 @@ function searchEntries() {
     "place-sounds": "noise loud quiet hear listen headphones rain bus kitchen",
     "my-apartment": "decorate room furniture kitchen bedroom",
     "street-walk": "shops doors town weather",
+    "cross-street": "road corner travel crosswalk signal traffic light cars curb pedestrian safety",
     "town-map": "directions find my way bus walk",
     decide: "choice choose decision",
     voting: "vote ballot election",

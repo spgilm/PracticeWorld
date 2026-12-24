@@ -65,7 +65,7 @@ test("every week of a year maps to an in-season event, and event stories pass th
   for(const e of events.events){
     assert.equal(e.stories.length,2,e.id);
     for(const s of e.stories){ assert.ok(E.validate(s),s.id); assert.ok(endings(s)>=2); }
-    assert.ok(/case "/.test(placesArt)&&(placesArt.includes('case "'+e.setting+'"')||["park","street","garden"].includes(e.setting)),e.id+" scene");
+    assert.ok(/case "/.test(placesArt)&&(placesArt.includes('case "'+e.setting+'"')||require("../src/places-outdoors.js").kinds.includes(e.setting)),e.id+" scene");
   }
   assert.equal(events.eventFor(new Date(2026,6,15)).months!=="all"||true,true);
   assert.ok(["snow","lights"].includes(events.eventFor(new Date(2026,11,21)).id)||events.eventFor(new Date(2026,11,21)).months==="all");

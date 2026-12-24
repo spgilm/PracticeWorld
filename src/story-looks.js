@@ -70,8 +70,9 @@ const storyLooks = (() => {
     "st-money": { "taylor~": at("home", ["Taylor"]) },
     "ms-group": { "leftgroup~": at("centerhall", ["Lena"]) },
     "cf-rush": { "guess~": at("cafe", ["Walt"]) },
-    "cf-walt": { "sit~": at("cafe", ["Walt", "Sofia"]) },
-    "dl-wrong": { "wave~": at("street", ["Priya"]) },
+    "cf-walt": { "sit~": at("cafe", ["Walt", "Sofia"]), "sign~": at("cafe", ["Walt", "Sofia"]) },
+    "dl-wrong": { "wave~": at("street", ["Priya"]), "path~": at("street", ["Priya"]) },
+    "mc-faith": { "listened~": at("home", ["Casey"]), "nope~": at("home", ["Lena"]) },
     // Breaks at work.
     "co-lunch": story("breakroom"),
     "co-microwave": story("breakroom"),

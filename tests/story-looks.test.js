@@ -80,7 +80,7 @@ test("kits load the art for their rooms before they open",()=>{
 });
 
 test("a named speaker is in the picture on every path, except for calls and messages",()=>{
-  const remote=new Set(["boss-schedule gone","ride-noshow call","dl-wrong call"]);
+  const remote=new Set(["boss-schedule gone","ride-noshow call","dl-wrong call","salon-pay called","tg-pace call","dg-newnumber old"]);
   const person=p=>typeof p==="string"?p:p.name;
   const names=new Set(all.flatMap(story=>story.cast||[]).map(person));
   const missing=new Set();

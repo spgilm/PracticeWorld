@@ -353,6 +353,13 @@ A file named `ui-….js` draws screens. The others hold rules, words or pictures
 | [potted-plants.js](../src/potted-plants.js) | Potted plants: what each of the five pots needs next, what Walt says, and how the plants look. What grows is kept in personal-world.js for this visit. The window is in ui-potted-plants.js. |
 | [ui-potted-plants.js](../src/ui-potted-plants.js) | Potted plants: five pots on a bench. Tap one to plant, water and pick. Words and drawings are in potted-plants.js. |
 
+### `crossStreet`
+
+| File | What it is |
+| --- | --- |
+| [cross-street.js](../src/cross-street.js) | Four untimed crossings. Only the player's choices move the signal, people or car. |
+| [ui-cross-street.js](../src/ui-cross-street.js) | Touch the curb, pole, signal, traffic and crosswalk or use their matching buttons. |
+
 ### Paint studio (`paintStudio`)
 
 | File | What it is |

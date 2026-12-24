@@ -376,22 +376,55 @@ const outdoorArt = (() => {
       repeat(4, i => rect(598 + i * 4.4, 73 + (i % 3 ? 0 : 2), 3.6, 17, "#ff8f3f", 1.8)) +
       line("M597 95L592 89", "#ff8f3f", 3.8)
   );
-  /** What stands in front of the street's trees. */
-  const nearby = {
-    // A car that has come for someone.
-    pickup: () => at(424, 212, car("#3f7fa6"), 2.35),
-    // A car that has stopped, and a signal: the hand is lit, the person who walks isn't.
-    crossing: () =>
-      `<g transform="translate(704 262) scale(-1.12 1.12)">${car("#c86a4c")}</g>` +
-      rect(551, 128, 9, 196, "#33465c", 3) +
+  /** Keep the signal above the night tint. In practice it is large enough to read on a phone. */
+  function signal(state) {
+    const person = state?.walk ? "#fffef2" : "#4a5d70";
+    const face =
       rect(526, 62, 60, 92, ink, 9) +
       rect(532, 68, 48, 38, "#0f1f30", 5) +
       rect(532, 110, 48, 38, "#0f1f30", 5) +
-      at(
-        -50,
-        0,
-        circle(607, 116, 3.6, "#4a5d70") + line("M607 121L605 131L599 142M605 131L613 141M607 122L599 128M607 122L614 129", "#4a5d70", 3.4)
-      )
+      circle(557, 116, 3.6, person) +
+      line("M557 121L555 131L549 142M555 131L563 141M557 122L549 128M557 122L564 129", person, 3.4) +
+      (state?.walk ? "" : wait);
+    if (!state) return face;
+    return (
+      '<g transform="translate(556 10) scale(1.8) translate(-556 -62)">' +
+      face +
+      "</g>" +
+      rect(531, 193, 50, 60, ink, 9) +
+      circle(556, 223, 19, gold) +
+      circle(556, 223, 13, paper)
+    );
+  }
+  /** A stopped car in ordinary stories. In practice the car appears only in its own round. */
+  function trafficAtCorner(state) {
+    if (!state) return `<g transform="translate(704 262) scale(-1.12 1.12)">${car("#c86a4c")}</g>`;
+    if (state.car === "none") return "";
+    const turning = state.car === "turning";
+    return (
+      at(turning ? 10 : 34, 248, car("#c86a4c"), 1.38) +
+      (turning
+        ? line("M46 225Q46 193 80 193H142M121 173L142 193L121 213", ink, 16) +
+          line("M46 225Q46 193 80 193H142M121 173L142 193L121 213", gold, 8)
+        : line("M207 250L192 306", paper, 8))
+    );
+  }
+  /** Two other people already in the crosswalk while the player waits at the curb. */
+  const neighbors = repeat(2, i =>
+    at(
+      260 + i * 145,
+      156 + i * 14,
+      line("M0 67L-13 112M0 67L17 110", ink, 13) +
+        line("M-26 58L0 29L24 52", i ? teal : "#743e5b", 12) +
+        rect(-17, 21, 34, 56, i ? teal : "#743e5b", 12) +
+        circle(0, 6, 16, i ? "#955335" : "#e0a374") +
+        path("M-16 5Q-17 -15 0 -12Q17 -14 16 6Q2 -4 -16 5", ink)
+    )
+  );
+  /** What stands in front of the street's trees. */
+  const nearby = {
+    pickup: () => at(424, 212, car("#3f7fa6"), 2.35),
+    crossing: state => trafficAtCorner(state) + rect(551, 128, 9, 196, "#33465c", 3) + (state?.crowd ? neighbors : "")
   };
   const theBus =
     rect(383, 112, 312, 136, teal, 22) +
@@ -712,8 +745,9 @@ const outdoorArt = (() => {
    * @param {string} season winter, spring, summer, fall, rain (a summer day with a storm) or none.
    * @param {string} extra Art for things the town has gained, drawn in front of the shops.
    * @param {number[]} shops What each of the five buildings on the street is; see `shopKinds`.
+   * @param {object} [corner] Optional crossing practice signal, people and traffic.
    */
-  function draw(kind, phase = "day", season = "none", extra = "", shops = [0, 1, 2, 3, 4]) {
+  function draw(kind, phase = "day", season = "none", extra = "", shops = [0, 1, 2, 3, 4], corner) {
     const wet = season === "rain";
     if (wet) season = "summer";
     const trees = alongShops(kind)
@@ -731,8 +765,8 @@ const outdoorArt = (() => {
       "</g>" +
       shade(fronts[kind](season, shops) + extra + trees, phase) +
       lights(kind, phase, shops) +
-      shade(nearby[kind]?.() || "", phase) +
-      (kind === "crossing" ? wait : "") +
+      shade(nearby[kind]?.(corner) || "", phase) +
+      (kind === "crossing" ? signal(corner) : "") +
       (kind === "blockparty" ? partyLights : "") +
       traffic(kind, phase) +
       (wet ? rain : weather(season, phase))

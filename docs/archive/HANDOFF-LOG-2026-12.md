@@ -4,6 +4,11 @@
 
 This checkpoint covers the transfer from Claude through the Phase 8 Codex passes. [Current main](https://github.com/spgilm/PracticeWorld/commits/main/) and [GitHub Actions](https://github.com/spgilm/PracticeWorld/actions/workflows/test.yml?query=branch%3Amain) take priority over this snapshot. Read [CLAUDE.md](../../CLAUDE.md) for working preferences and [the full roadmap](../ROADMAP.md) for decisions.
 
+## Cross the street · December 24, 2026 (Codex)
+
+- Added four untimed crossings under Out and about, with the signal, curb, car and road as touch targets and matching buttons. The second traffic check repeats left, right, left. Added rules, phone and keyboard coverage.
+- Checks on 6a5ee0f found two more place lists and more speakers. Added the album setting and checked events against outdoor art. Moved mc-faith to stories and treated called, call and the old number as remote speech.
+
 ## Story pictures · December 24, 2026 (Codex)
 
 - Kits load the extra rooms. Speakers now appear in stories and chapters, and the block party has tables, lights and no traffic. It uses the outdoor talk board. Added coverage for all three fixes.
