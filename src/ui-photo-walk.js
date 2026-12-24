@@ -5,14 +5,13 @@ function openPhotographyWalk() {
     frame = null,
     asked = false;
   const loc = el("h3", place),
-    controls = el("div"),
-    actions = el("div"),
+    actions = hobbyPlay.group("This photo"),
     choices = hobbyPlay.group("Places");
   loc.tabIndex = -1;
+  actions.classList.add("photo-actions");
   side.append(
     loc,
     choices,
-    controls,
     actions,
     button("Open my photo album", () => openPhotoAlbum())
   );
@@ -94,7 +93,9 @@ function openPhotographyWalk() {
         })
       );
     }
-    actions.replaceChildren(...next);
+    for (const b of next) b.dataset.scan = "true";
+    // The space is there before a photo is framed, so the picture doesn't move under someone's finger.
+    actions.replaceChildren(...(next.length ? next : [el("p", "Tap the picture to frame your photo.")]));
     if (here) (actions.querySelector("button") || loc).focus({ preventScroll: true });
   }
   for (const name of Object.keys(photoWalk.places)) {
@@ -103,7 +104,6 @@ function openPhotographyWalk() {
     b.dataset.scan = "true";
     choices.append(b);
   }
-  controls.append(el("p", "Choose a place. Tap the picture to frame your photo."));
   keys.append(
     hobbyPlay.group("Choose a view", ...photoWalk.frames.map(f => button(f[0].toUpperCase() + f.slice(1) + " view", () => pick(f))))
   );

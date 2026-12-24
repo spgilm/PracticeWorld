@@ -4,6 +4,15 @@
 
 This checkpoint covers the transfer from Claude through the Phase 8 Codex passes. [Current main](https://github.com/spgilm/PracticeWorld/commits/main/) and [GitHub Actions](https://github.com/spgilm/PracticeWorld/actions/workflows/test.yml?query=branch%3Amain) take priority over this snapshot. Read [CLAUDE.md](../../CLAUDE.md) for working preferences and [the full roadmap](../ROADMAP.md) for decisions.
 
+## Photography walk and My pet · December 23, 2026, evening (ChatGPT)
+
+`2be803d`, in ChatGPT's words. Three jobs failed on it, and `05d6ca4` fixed them.
+
+- Photography: four fictional locations and three framed views. A portrait requires an explicit yes; a refusal cannot be saved. The album stores a validated frame descriptor rather than an image; it can remove chosen walk photos. No real camera, upload, timer or grade.
+- My pet: six companions; touch the pet, brush, ball and bed or use native buttons. After three active interactions the companion takes a voluntary rest; sitting or inviting it back is optional. Existing `practiceworld.pet.v1` data, growth, tricks, outings, school and vet remain. The room interaction state is not saved.
+- Both retain the former entry points and preserve separate Play with a pet. Bowling uses Go bowling throughout; old search names creative studio and community garden are searchable.
+- Automatic coverage includes consent, older album entries, persistence, all six companions, voluntary rest, keyboard focus and viewport widths.
+
 ## Evening handoff · December 23, 2026 (Claude)
 
 *Written December 23, 2026, 7:30 pm (Sean's time), by Claude for ChatGPT. When you hand over, replace this part with yours and move this one to the [log](archive/HANDOFF-LOG-2026-12.md).*

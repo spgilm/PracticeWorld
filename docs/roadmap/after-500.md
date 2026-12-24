@@ -29,12 +29,12 @@ Nobody with an intellectual or developmental disability has tried the app as par
 | | What | Why |
 | --- | --- | --- |
 | 1 | Fix what Sean finds on his phone | He finds what the checks can't |
-| 2 | Verify Photography walk and My pet; then make Make a mosaic and Potted plants touch-first ([how](../PHASE_8_HANDOFF.md#pick-up-here)) | They are still rows of buttons |
+| 2 | Make a mosaic and Potted plants, played by touch ([how](../PHASE_8_HANDOFF.md#pick-up-here)) | They are still rows of buttons |
 | 3 | Load stories by part of life, and the styles of a big part with that part | Weak points 4 and 5 |
 | 4 | Look at the ten open state rules again in the new year | Texas may change after November 2026 |
 | 5 | New practice, from the list at the end of this page | Sean likes new features more than repeated checking |
 
-**Done since this page was written:** a layout built from [an evaluation for people with IDD](../UX-EVALUATION-2026-12-23.md). Fishing, mini golf and bowling by touch. The town adventures, the older DSP scenarios and the phone fixing exercises go more than one way. Stories about getting older, living with someone, helping, support staff, work that fits and adult choices ([Wave 21](wave-21-later-and-together.md), [22](wave-22-long-stories.md), [23](wave-23-more-jobs.md), [24](wave-24-everyday-support.md), [25](wave-25-my-choice.md)). A job of its own for the tests that open every screen. The whole app looked over ([review](../REVIEW-2026-12-23.md)).
+**Done since this page was written:** a layout built from [an evaluation for people with IDD](../UX-EVALUATION-2026-12-23.md). Fishing, mini golf, bowling, the photography walk and My pet by touch. The town adventures, the older DSP scenarios and the phone fixing exercises go more than one way. Stories about getting older, living with someone, helping, support staff, work that fits and adult choices ([Wave 21](wave-21-later-and-together.md), [22](wave-22-long-stories.md), [23](wave-23-more-jobs.md), [24](wave-24-everyday-support.md), [25](wave-25-my-choice.md)). A job of its own for the tests that open every screen. The whole app looked over ([review](../REVIEW-2026-12-23.md)).
 
 Don't add a new kind of game before 2 and 3 are done. There is plenty to choose from. Joining or removing an activity is always Sean's call.
 

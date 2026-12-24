@@ -262,23 +262,24 @@ function openPhotoAlbum() {
     shelf.replaceChildren(
       ...slice.map(photo => {
         const card = photoCard(photo);
-        if (photo.frame)
-          card.append(
-            button("Remove photo: " + photo.caption, () => {
-              photos = photoAlbum.load().filter(p => p.key !== photo.key);
-              photoAlbum.save(photos);
-              page = Math.max(0, Math.min(page, Math.ceil(photos.length / PER) - 1));
-              if (!photos.length) {
-                shelf.replaceChildren(el("p", "No photos yet."));
-                where.textContent = "0 photos";
-                nav.replaceChildren();
-                dialog.querySelector("h2").focus();
-              } else {
-                show();
-                (shelf.querySelector("button") || dialog.querySelector("h2")).focus();
-              }
-            })
-          );
+        if (photo.frame) {
+          const remove = button("Remove photo", () => {
+            photos = photoAlbum.load().filter(p => p.key !== photo.key);
+            photoAlbum.save(photos);
+            page = Math.max(0, Math.min(page, Math.ceil(photos.length / PER) - 1));
+            if (!photos.length) {
+              shelf.replaceChildren(el("p", "No photos yet."));
+              where.textContent = "0 photos";
+              nav.replaceChildren();
+              dialog.querySelector("h2").focus();
+            } else {
+              show();
+              (shelf.querySelector("button") || dialog.querySelector("h2")).focus();
+            }
+          });
+          remove.setAttribute("aria-label", "Remove photo: " + photo.caption);
+          card.append(remove);
+        }
         return card;
       })
     );

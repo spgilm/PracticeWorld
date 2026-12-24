@@ -10,7 +10,7 @@ For whoever works on this next. It says how things are **now**. What each sessio
 2. Fetch main. Someone else may have worked on it an hour ago.
 3. Go on from **Pick up here**, just below. The longer list is **Next**, at the end of this page.
 
-**Where things stand, December 23, 2026.** Items 1–500 are built, except the ones that need a person ([list](roadmap/after-500.md)). The whole app was then looked over: every screen in pictures, every button pressed, the code and the documents. [The review](REVIEW-2026-12-23.md) says what was found, what was fixed and what is still weak. The same day the layout was rebuilt from [an evaluation for people with IDD](UX-EVALUATION-2026-12-23.md): one menu that never moves, and four pictures on every page with the rest under See more. What someone uses most comes first the next time they open the app. Fishing, mini golf and bowling are played by touching the picture. Photography walk and My pet have now been updated in code; deployment verification is pending.
+**Where things stand, December 23, 2026.** Items 1–500 are built, except the ones that need a person ([list](roadmap/after-500.md)). The whole app was then looked over: every screen in pictures, every button pressed, the code and the documents. [The review](REVIEW-2026-12-23.md) says what was found, what was fixed and what is still weak. The same day the layout was rebuilt from [an evaluation for people with IDD](UX-EVALUATION-2026-12-23.md): one menu that never moves, and four pictures on every page with the rest under See more. What someone uses most comes first the next time they open the app. Fishing, mini golf, bowling, the photography walk and My pet are played by touching the picture.
 
 | In the app | | |
 | --- | --- | --- |
@@ -19,16 +19,23 @@ For whoever works on this next. It says how things are **now**. What each sessio
 
 ## Pick up here
 
-*December 23, 2026 — ChatGPT continuation from Claude's handoff at `f14e2df`.*
+*Written December 23, 2026, about 8:50 pm (Sean's time), by Claude. When you hand over, replace this part with yours and move this one to the [log](archive/HANDOFF-LOG-2026-12.md).*
 
-Photography walk and My pet have touch-first windows using `hobbyPlay.open()`. The changes are submitted for GitHub Actions; do not claim they are live without evidence.
+**Photography walk and My pet are played by touch, and they are live.** ChatGPT built both in `2be803d`. Three jobs failed on it: a word split in two on My pet, and a search test that clicked a result it had already typed over. Claude fixed those in `05d6ca4`, where all nine jobs passed, and then used both on the live site at phone size.
 
-- Photography: four fictional locations and three framed views. A portrait requires an explicit yes; a refusal cannot be saved. The album stores a validated frame descriptor rather than an image; it can remove chosen walk photos. No real camera, upload, timer or grade.
-- My pet: six companions; touch the pet, brush, ball and bed or use native buttons. After three active interactions the companion takes a voluntary rest; sitting or inviting it back is optional. Existing `practiceworld.pet.v1` data, growth, tricks, outings, school and vet remain. The room interaction state is not saved.
-- Both retain the former entry points and preserve separate Play with a pet. Bowling uses Go bowling throughout; old search names creative studio and community garden are searchable.
-- Automatic coverage includes consent, older album entries, persistence, all six companions, voluntary rest, keyboard focus and viewport widths. Module and search inventories are generated. No local tests or builds were run, per the project rules.
+That showed five things no check had caught. The commit that brings this text fixes them, with tests for the first four:
 
-**Next:** after the checks pass, verify the two new screens in the deployed version and refresh the Screenshots / Tour video workflows (they write to main, so run them serially). If a check fails, fix it without weakening the assertion. Then make Mosaic and Potted plants touch-first, retaining both distinct experiences and their existing behavior. Keep the 26 old branches and two draft PRs untouched unless Sean says otherwise. AccessFlow remains off limits.
+- The resting pet sat behind its bed, and the ball rolled behind it too. The bed is now drawn before the pet.
+- The pets in the first picture looked like something to tap, and nothing happened. A tap chooses that pet.
+- "Invite my pet back" was there while the pet was right beside you. It comes when the pet has gone to rest.
+- The photo buttons pushed the whole window up as they appeared. Their space is there from the start.
+- "Cared for on 1 days," and a remove button in the album that repeated the caption.
+
+**To do first:** see that this commit passed and look at My pet once more on the live site. Then run Screenshots with "Save the new pictures", and Tour video after it, one at a time, because both push to main.
+
+**The next job: Make a mosaic and Potted plants by touch.** They stay two activities of their own, next to Paint studio and My garden, with everything they can do now.
+
+**Leave alone** unless Sean says otherwise: the 26 old branches, the two draft pull requests from mid-December (344 commits behind main when they were counted), and AccessFlow.
 
 ## The app in a minute
 
@@ -67,6 +74,7 @@ After adding, run `node scripts/story-list.js`, `search-list.js`, `story-manifes
 - **A window with nothing behind it.** Search and direct links open any screen on its own. Don't count on the town, a player or an earlier screen being there. `startWalk()` in `src/app.js` begins a town walk when there is none.
 - **Arrow buttons beside something people can touch.** They look clunky to anyone with a finger or a mouse, and some people can't play without them. Fold them away and open them for whoever needs them, as in `src/ui-paint.js` and `src/ui-hobby-play.js`.
 - **A button that does nothing.** If it can't help yet, say why. `scripts/press-everything.js` finds the silent ones.
+- **What is drawn last is on top.** In a scene, put furniture before `.scene-people` when someone sits or lies on it. Twice in one day a picture passed every check with someone cut off by it.
 - **Long words in narrow tiles.** `min-width:min-content` alone doesn't keep a word whole, because every button has `overflow-wrap:anywhere`. Set `overflow-wrap:break-word` with it. A label that is a sentence needs a row of its own on a phone. In a sorting task with four boxes, "Customer" and "Wheelchair" don't fit.
 - **A sticker or message sent before its window opens** ends up behind it. Open the window first, then call `practiceEvents.emit`.
 - **One error while a file loads** stops every `const` after it in the same joined file. A top-level `const` isn't on `globalThis`, so write `typeof X === "undefined" ? require(…) : X`.
@@ -114,7 +122,7 @@ Team files from staff hold a code instead of a name. They are read into the view
 [After item 500](roadmap/after-500.md) has the order. In short:
 
 1. Fix what Sean finds on his phone.
-2. Make a mosaic and Potted plants: continue the touch-first hobby work after verifying the photography walk and My pet (**Pick up here**).
+2. Make a mosaic and Potted plants by touch (**Pick up here**).
 3. The older café, groceries, room and picnic are close to newer ones. **Ask Sean before joining or removing any.** He wants activities that look alike to stay, each with a name that says what is different: Beat maker and Write a melody, Paint studio and Make a mosaic, My garden and Potted plants, My pet and Play with a pet.
 4. Load the styles and the stories of a big part when that part opens.
 5. Ten states have an open question: AR, GA, IA, MI, NC, NV, OR, TX, UT and VT. Look again in the new year, at official pages only.

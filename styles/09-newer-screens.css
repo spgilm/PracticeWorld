@@ -569,6 +569,8 @@ body:is(.simple-play,.text-first,.high-contrast-play) :is(.photo-walk,.my-pet-pl
 .my-pet-play .hobby-side .setting-fold>:not(summary){margin-inline:12px}
 .my-pet-play .pet-picker button svg{display:block;width:100%;max-width:5rem;height:auto;margin:auto}
 .my-pet-play .hobby-stage [data-pet-tool],.my-pet-play .hobby-stage .scene-pet{cursor:pointer}
+.photo-actions{min-height:5.5rem;align-items:center;justify-content:center}
+.photo-actions>p{margin:0;text-align:center}
 .photo-album .album-framed{aspect-ratio:2/3;width:auto;max-width:100%;max-height:14rem}
 .hobby-say{min-height:3.1em;margin:10px 0;font-size:1.12rem;font-weight:650;text-align:center}
 .hobby-side h3{margin-top:0}

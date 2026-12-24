@@ -3,7 +3,8 @@ function openMyPet() {
   const { stage, side, keys, tell } = hobbyPlay.open("My pet", "my-pet-play");
   let pet = petCare.load(),
     action = null,
-    room = petCare.roomStart();
+    room = petCare.roomStart(),
+    aboutOpen = true;
   // The saved companion is authoritative; keep the shared town session in step.
   if (personal.pet !== pet.kind) personal = personalWorld.transition(personal, { type: "pet", id: pet.kind });
   const title = el("h3", "Choose a pet, or just visit"),
@@ -27,15 +28,22 @@ function openMyPet() {
           ? '<rect data-pet-tool="pet" x="562" y="134" width="144" height="146" fill="transparent"/>'
           : '<rect data-pet-tool="pet" x="378" y="124" width="176" height="184" fill="transparent"/>') +
         '<g data-pet-tool="brush"><rect x="36" y="245" width="132" height="100" rx="18" fill="#fff6df" stroke="#213951" stroke-width="3"/><path d="M64 310L125 266" stroke="#9a5736" stroke-width="16" stroke-linecap="round"/><rect x="95" y="258" width="50" height="27" rx="8" fill="#c78f61" stroke="#213951" stroke-width="3"/><path d="M102 285v13m12-13v13m12-13v13m12-13v13" stroke="#213951" stroke-width="4"/></g>' +
-        '<g data-pet-tool="play"><rect x="178" y="245" width="132" height="100" rx="18" fill="#fff6df" stroke="#213951" stroke-width="3"/><circle cx="244" cy="295" r="34" fill="#d64c3e" stroke="#213951" stroke-width="3"/><path d="M220 271Q258 295 220 319M268 271Q230 295 268 319" fill="none" stroke="#fff" stroke-width="6"/></g>' +
-        '<g data-pet-tool="rest"><rect x="560" y="285" width="144" height="65" rx="22" fill="#8376b4" stroke="#213951" stroke-width="4"/><ellipse cx="632" cy="307" rx="61" ry="18" fill="#e4d8f2"/></g>';
+        '<g data-pet-tool="play"><rect x="178" y="245" width="132" height="100" rx="18" fill="#fff6df" stroke="#213951" stroke-width="3"/><circle cx="244" cy="295" r="34" fill="#d64c3e" stroke="#213951" stroke-width="3"/><path d="M220 271Q258 295 220 319M268 271Q230 295 268 319" fill="none" stroke="#fff" stroke-width="6"/></g>';
       svg.append(tools);
-      svg.addEventListener("click", e => {
-        const tool = e.target.closest("[data-pet-tool]")?.dataset.petTool;
-        if (tool) interact(tool);
-        else if (e.target.closest(".scene-pet")) interact("pet");
-      });
+      // The bed goes behind the pet and the ball, so a resting pet lies in it.
+      const bed = document.createElementNS("http://www.w3.org/2000/svg", "g");
+      bed.dataset.petTool = "rest";
+      bed.innerHTML =
+        '<rect x="540" y="282" width="168" height="72" fill="transparent"/><ellipse cx="624" cy="320" rx="80" ry="27" fill="#6a62a6" stroke="#213951" stroke-width="4"/><ellipse cx="624" cy="312" rx="66" ry="17" fill="#cdbbe0"/>';
+      svg.querySelector(".scene-people").before(bed);
     }
+    svg.addEventListener("click", e => {
+      const tool = e.target.closest("[data-pet-tool]")?.dataset.petTool,
+        animal = e.target.closest(".scene-pet");
+      if (tool) interact(tool);
+      else if (animal && pet.kind) interact("pet");
+      else if (animal) choose(animal.dataset.pet);
+    });
     stage.replaceChildren(svg);
   }
   /** Selecting a companion does not subtract any growth or care. */
@@ -93,23 +101,26 @@ function openMyPet() {
         tell(box.checked ? "Your pet will come along on outings." : "Your pet will stay home.");
       };
       bring.prepend(box);
-      const info = el("details", undefined, "setting-fold pet-growth");
+      const info = el("details", undefined, "setting-fold pet-growth"),
+        days = pet.careDays.length;
       info.append(
         el("summary", "About my pet"),
-        el("p", "Stage: " + petCare.stage(pet.careDays.length) + " · Cared for on " + pet.careDays.length + " days."),
+        el("p", "Stage: " + petCare.stage(days) + " · Cared for on " + days + (days === 1 ? " day." : " days.")),
         el("p", known.length ? "Tricks: " + known.map(t => t[1]).join(", ") : "Play together to learn a trick."),
         el("p", "It’s glad to see you whenever you come."),
         bring,
         button("Pet school", () => openPetSchool()),
         button("A visit to the vet", () => openVetVisit())
       );
-      info.open = true;
+      // Someone who closes this finds it closed after the next tap, too.
+      info.open = aboutOpen;
+      info.addEventListener("toggle", () => (aboutOpen = info.open));
       details.append(
         el("p", "Tap your pet, the brush, the ball or the bed."),
         button("Just sit with my pet", () => {
           tell(petCare.near(pet.kind));
         }),
-        button("Invite my pet back", () => interact("invite")),
+        ...(room.away ? [button("Invite my pet back", () => interact("invite"))] : []),
         info
       );
       if (prior) (focused === "pet-bring" ? box : title).focus({ preventScroll: true });
@@ -139,6 +150,6 @@ function openMyPet() {
     commands.append(b);
   }
   refresh();
-  tell(pet.kind ? "Your " + pet.kind + " is here with you." : "Choose a pet, or just visit.");
+  tell(pet.kind ? "Your " + pet.kind + " is here with you." : "Tap a pet to choose it, or just visit.");
   hobbyPlay.showKeysWithoutPictures(stage, keys);
 }

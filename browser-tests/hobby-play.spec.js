@@ -151,6 +151,7 @@ test("My pet: touch a pet and tools, let it rest and keep a companion on reload"
   await d.locator('[data-pet-tool="pet"]').click();
   await expect(said(d)).toContainText("gently pet");
   await d.locator('[data-pet-tool="brush"]').click();
+  await expect(d.getByRole("button",{name:"Invite my pet back"})).toHaveCount(0);
   await d.locator('[data-pet-tool="play"]').click();
   await expect(said(d)).toContainText("walks to its bed");
   await d.locator('[data-pet-tool="play"]').click();
@@ -161,6 +162,26 @@ test("My pet: touch a pet and tools, let it rest and keep a companion on reload"
   await page.evaluate(()=>openMyPet());
   await expect(page.getByRole("dialog",{name:"My pet"}).locator(".hobby-stage .scene-pet")).toHaveAttribute("data-pet","rabbit");
   await expect(page.getByLabel("Bring my pet on outings to the park and town")).toBeChecked();
+});
+test("My pet: tap one in the picture to choose it, and it lies in its bed, not behind it",async({page})=>{
+  const d=await start(page,"openMyPet","My pet"), stage=d.locator(".hobby-stage");
+  await stage.locator('.scene-pet[data-pet="dog"]').click();
+  await expect(said(d)).toHaveText("Your dog is here with you.");
+  await expect(stage.locator(".scene-pet")).toHaveAttribute("data-pet","dog");
+  await stage.locator('[data-pet-tool="rest"]').click();
+  await expect(said(d)).toHaveText("Your pet is resting.");
+  // What comes later in the picture is drawn on top.
+  expect(await stage.evaluate(n=>!!(n.querySelector('[data-pet-tool="rest"]').compareDocumentPosition(n.querySelector(".scene-pet"))&Node.DOCUMENT_POSITION_FOLLOWING))).toBe(true);
+  await expect(d.locator(".pet-growth")).toContainText("Cared for on 1 day.");
+  await d.locator(".pet-growth>summary").click(); await press(d,"Invite my pet back");
+  await expect(d.locator(".pet-growth")).not.toHaveAttribute("open");
+});
+test("photography: the picture stays where it is when the photo buttons come",async({page})=>{
+  await page.setViewportSize({width:390,height:844});
+  const d=await start(page,"openPhotographyWalk","Photography walk"), top=()=>d.locator(".hobby-stage>svg").evaluate(n=>Math.round(n.getBoundingClientRect().top));
+  const before=await top(); await tap(d,360,180);
+  await expect(d.getByRole("button",{name:"May I take your picture?"})).toBeVisible();
+  expect(Math.abs(await top()-before)).toBeLessThanOrEqual(2);
 });
 test("My pet: keyboard controls remain focused during care",async({page})=>{
   await page.goto(url); await page.evaluate(()=>mainPages.show("pets"));
