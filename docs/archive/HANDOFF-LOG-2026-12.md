@@ -11,7 +11,8 @@ This checkpoint covers the transfer from Claude through the Phase 8 Codex passes
 - `70a05a5`: both fixed, and the helpers are in each window only once.
 - `a21b8ff` and `9be5eb9`: a shorter first visit, work stories first on a phone, and offline tests that are really offline. All nine jobs passed, and it went live.
 - `12d2f58`: checking the live site by hand found the guided visit broken at its second stop on a phone. It had been like that for days.
-- The commit after it: pictures that say what the words say, with five new scenes. Someone who can't read the text saw a bus standing at the stop in "The bus is late".
+- `3449122` and `b8e59ad`: pictures that say what the words say, with five new scenes. Someone who can't read the text saw a bus standing at the stop in "The bus is late".
+- `503d760`: the visit's card keeps its buttons in view. All nine jobs passed, it is live, and each stop was looked at by hand at phone width. The screen pictures and the tour film are new, too.
 
 ## A lighter start · December 23, 2026, late evening (Claude)
 
