@@ -4,6 +4,8 @@ The short version for visitors is the [What's new](https://practiceworld.onrende
 
 ## December 24, 2026
 
+- **Take the elevator.** See your current floor, wait for space or get out early and try again. Practice the alarm and a 911 call without dialing.
+
 From [an outside review](docs/REVIEW-2026-12-24.md):
 
 - **You decide what opens.** With slow internet, the last thing you pick is the one that opens. Going Home means staying Home, and there is a Stop button.

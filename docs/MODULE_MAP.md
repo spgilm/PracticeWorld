@@ -41,7 +41,7 @@ Sizes are what a visitor downloads: without comments, and after compression. The
 | **pottedPlants** | hobbyBase | [potted-plants.js](../src/potted-plants.js), [ui-potted-plants.js](../src/ui-potted-plants.js) | 11.2 KB | 4.6 KB |
 | **crossStreet** | hobbyBase | [cross-street.js](../src/cross-street.js), [ui-cross-street.js](../src/ui-cross-street.js) | 5.4 KB | 2.2 KB |
 | **rideBus** | hobbyBase, townArt, travelRoutes | [ride-bus.js](../src/ride-bus.js), [ui-ride-bus.js](../src/ui-ride-bus.js) | 8.1 KB | 3.2 KB |
-| **elevator** | hobbyBase | [elevator.js](../src/elevator.js), [ui-elevator.js](../src/ui-elevator.js) | 11.0 KB | 4.3 KB |
+| **elevator** | hobbyBase | [elevator.js](../src/elevator.js), [ui-elevator.js](../src/ui-elevator.js) | 11.5 KB | 4.4 KB |
 | **paintStudio** | picks, paint | [ui-paint.js](../src/ui-paint.js) | 9.8 KB | 3.6 KB |
 | **jigsaw** | picks, townArt | [jigsaw.js](../src/jigsaw.js), [ui-jigsaw.js](../src/ui-jigsaw.js) | 11.0 KB | 4.5 KB |
 | **words** | picks | [word-games.js](../src/word-games.js), [ui-word-games.js](../src/ui-word-games.js) | 14.7 KB | 5.3 KB |

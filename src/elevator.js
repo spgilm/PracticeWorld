@@ -12,22 +12,24 @@ const elevatorRides = (() => {
   ];
   const start = (round = 0) => ({ round, step: "call" });
   /** Where the elevator is, what the player sees and what the words say. */
-  function view({ round, step }) {
-    const ride = rides[round],
+  function view({ round, step, fromStop }) {
+    // Getting out early is fine. The next car starts here and doesn't repeat the same stop.
+    const ride = fromStop ? { ...rides[round], from: rides[round].stop, door: "room", stop: null } : rides[round],
       up = order.indexOf(ride.to) > order.indexOf(ride.from);
-    const between = ["stuck", "answer", "help"].includes(step),
+    const between = ["stuck", "alarm", "answer", "help"].includes(step),
       floor = between ? "" : step === "stop" ? ride.stop : ["arrive", "done"].includes(step) ? ride.to : ride.from;
     const words = {
       call: "You’re on floor " + ride.from + ". The " + floors[ride.to] + " is on floor " + ride.to + ". Up or down?",
       door: ride.door === "full" ? "The door opens. It’s full." : "The door opens. People are coming out.",
-      room: (ride.door === "room" ? "The door opens. There’s room." : "There’s room now.") + " You can get in.",
-      panel: "Press the number for the " + floors[ride.to] + ".",
+      room: ride.door === "full" ? "The next elevator is here. There’s room." : "The door is open. There’s room.",
+      panel: "Press " + ride.to + " for the " + floors[ride.to] + ".",
       stop: "Floor " + ride.stop + ". Someone gets in. The " + floors[ride.to] + " is on floor " + ride.to + ".",
-      stuck: "It stopped, and the door is closed. It’s OK. What now?",
-      answer: "Someone answers: “Where are you?”",
+      stuck: "You’re stuck between floors. Stay inside. Press Help to ring the alarm.",
+      alarm: "The alarm rings. Practice calling 911. No real call is made.",
+      answer: "Tell 911: “I’m stuck in the Maple Center elevator between floors 1 and 2.”",
       help: "Help is coming. It can take a while. Stay inside.",
       arrive: ride.stuck
-        ? "A worker opened the door. You’re on floor " + ride.to + ". You can get out."
+        ? "A worker opens the door at floor " + ride.to + ". You can get out."
         : "Floor " + ride.to + ". The door opens. This is your floor.",
       done: "You’re on floor " + ride.to + ", " + (ride.to === "1" ? "in" : "at") + " the " + floors[ride.to] + "."
     }[step];
@@ -48,18 +50,20 @@ const elevatorRides = (() => {
       if (id === "in") return stay(ride.door === "full" ? "It’s full. Wait for the next one." : "Let them out first. Then get in.");
     }
     if (step === "room" && id === "in") return go("panel");
-    if (step === "panel" && floors[id]) {
+    if (step === "room" && id === "wait") return stay("You can wait. Get in when you’re ready.");
+    if (step === "panel" && order.includes(id)) {
       if (id === ride.to) return go(ride.stuck ? "stuck" : ride.stop ? "stop" : "arrive");
       return stay("Floor " + id + " is the " + floors[id] + ". Press " + ride.to + " for the " + goal + ".");
     }
     if (step === "stop") {
       if (id === "stay") return go("arrive");
-      if (id === "off") return stay("This is floor " + ride.stop + ", the " + floors[ride.stop] + ". Stay in for the " + goal + ".");
+      if (id === "off") return { state: { round, step: "call", fromStop: true } };
     }
     if (step === "stuck") {
-      if (id === "help") return go("answer");
+      if (id === "help") return go("alarm");
       if (id === "pull") return stay("Leave the door closed. It’s safest inside. Press Help.");
     }
+    if (step === "alarm" && id === "practice") return go("answer");
     if (step === "answer" && (id === "say" || id === "board")) return go("help");
     if (step === "help" && id === "wait") return go("arrive");
     if (step === "arrive" && id === "off") return go("done");

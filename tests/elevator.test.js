@@ -25,7 +25,13 @@ test("the three rides, from the first button to the next round",()=>{
   assert.equal(E.view(state).words,"You’re on floor 1, in the lobby.");
   state=follow(state,["next","up","in","2"]);
   assert.equal(E.view(state).floor,"","between two floors");
-  state=follow(state,["help","board","wait","off","next"]);
+  state=follow(state,["help"]);
+  assert.match(E.view(state).words,/911.*No real call/);
+  assert.ok(E.view(state).between);
+  state=follow(state,["practice"]);
+  assert.match(E.view(state).words,/between floors 1 and 2/);
+  for(const how of ["say","board"]) assert.equal(follow(state,[how]).step,"help");
+  state=follow(state,["board","wait","off","next"]);
   assert.deepEqual(state,E.start());
 });
 
@@ -39,7 +45,11 @@ test("a choice that doesn't fit gets a reason and changes nothing",()=>{
   says(first,"down",/Floor 3 is up/);
   says(door,"in",/Let them out first/);
   for(const id of E.order.filter(f=>f!=="3")) says(panel,id,/Press 3 for the library/);
-  says(follow(panel,["3"]),"off",/Stay in for the library/);
+  const earlier=follow(panel,["3","off"]);
+  assert.equal(E.view(earlier).floor,"2");
+  assert.match(E.view(earlier).words,/on floor 2.*floor 3/);
+  assert.equal(follow(earlier,["up","in","3","off"]).step,"done");
+  says(follow(door,["wait"]),"wait",/when you’re ready/);
   says(follow(E.start(1),["down"]),"in",/full.*next one/);
   says(follow(E.start(2),["up","in","2"]),"pull",/Leave the door closed/);
 });

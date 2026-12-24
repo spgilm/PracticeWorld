@@ -5,7 +5,7 @@ function openElevator() {
     { stage, side, keys, tell, dialog } = hobbyPlay.open("Take the elevator", "elevator");
   const draw = hobbyPlay.travelPicture(stage, keys, act);
   const title = el("h3"),
-    help = el("p", "If nobody answers the help button, call 911. Stay inside until help comes."),
+    help = el("p", "Stay inside. Ring the alarm, call 911 and wait for professional help."),
     source = el("p", undefined, "kit-sources"),
     link = el("a", "New York City elevator safety (PDF)"),
     story = button("The elevator is out of order", () =>
@@ -49,7 +49,7 @@ function openElevator() {
           into
         ];
       case "room":
-        return [into];
+        return [into, { id: "wait", name: "Wait here", tag: "Wait", x: 8, y: 190, w: 230, h: 240, tx: 176, ty: 392 }];
       case "panel":
         return [floor("P", 446, 196), floor("1", 575, 196), floor("2", 446, 92), floor("3", 575, 92)];
       case "stop":
@@ -58,11 +58,13 @@ function openElevator() {
         // The red button is drawn with its own word.
         return [
           { id: "help", name: "Press the help button", tag: "", x: 446, y: 304, w: 258, h: 112 },
-          { ...out, id: "pull", name: "Pull the door open", tag: "Open it" }
+          { ...out, id: "pull", name: "Try the door", tag: "Door" }
         ];
+      case "alarm":
+        return [{ id: "practice", name: "Practice calling 911", tag: "Practice call", x: 10, y: 92, w: 419, h: 338, ty: 392 }];
       case "answer":
         return [
-          { id: "say", name: "Say: I’m in the elevator at the clinic", tag: "Say it", x: 16, y: 100, w: 190, h: 330, ty: 398 },
+          { id: "say", name: "Say where I am", tag: "Say it", x: 16, y: 100, w: 190, h: 330, ty: 398 },
           { id: "board", name: "Say it with my talk board", tag: "Talk board", x: 210, y: 100, w: 230, h: 330, ty: 398 }
         ];
       case "help":
@@ -98,7 +100,7 @@ function openElevator() {
   /** In front of the elevator. The sign says what is on each floor, and where the player wants to go is yellow. */
   function hall(v) {
     const open = state.step === "door" || state.step === "room",
-      here = state.step === "call" ? v.ride.to : v.floor;
+      here = v.floor;
     const sign =
       box(18, 14, 220, 172, "#fff", 'rx="12" ' + LINE) +
       ["3", "2", "1", "P"]
@@ -134,10 +136,10 @@ function openElevator() {
       [true, false]
         .map(way => {
           const y = way ? 155 : 285,
-            lit = way === v.up && state.step !== "done";
+            lit = way === v.up && open;
           return (
             `<circle cx="560" cy="${y}" r="38" fill="${lit ? "#ffdc76" : "#d3dbe0"}" ${LINE}/><path fill="#17344a" d="M540 ${way ? y + 12 : y - 12}h40l-20 ${way ? -28 : 28}Z"/>` +
-            text(664, y + 11, 30, way ? "Up" : "Down")
+            text(657, y + 11, 30, way ? "Up" : "Down")
           );
         })
         .join("");
@@ -190,9 +192,9 @@ function openElevator() {
           : v.ride.stuck
             ? hobbyPlay.person("Gus", 100, 358, 214)
             : v.ride.stop
-              ? hobbyPlay.person("Amina", 306, 398, 218)
+              ? hobbyPlay.person("Amina", 277, 384, 212)
               : "";
-    const says = step === "answer" ? "Where are you?" : step === "help" ? "Help is coming." : "";
+    const says = step === "alarm" ? "Practice only" : step === "answer" ? "Where are you?" : step === "help" ? "Help is coming." : "";
     const bubble = says
       ? '<path fill="#fff" stroke="#17344a" stroke-width="5" d="M42 14H402Q420 14 420 32V40L452 52L420 62V70Q420 88 402 88H42Q24 88 24 70V32Q24 14 42 14Z"/>' +
         text(222, 64, 38, says)
@@ -208,7 +210,7 @@ function openElevator() {
       box(296, 236, 128, 11, "#5b6e7b", 'rx="5"') +
       panel +
       visitor +
-      hobbyPlay.person("Player", 358, 412, 232) +
+      hobbyPlay.person("Player", 365, 355, 232) +
       bubble
     );
   }
@@ -217,7 +219,7 @@ function openElevator() {
     const v = E.view(state),
       outside = ["call", "door", "room", "done"].includes(state.step);
     title.textContent = state.round + 1 + " of " + E.rides.length + " · " + v.ride.title;
-    if (v.last && ["stuck", "answer", "help", "arrive", "done"].includes(state.step)) side.append(help, source);
+    if (v.last && ["stuck", "alarm", "answer", "help", "arrive", "done"].includes(state.step)) side.append(help, source);
     else [help, source].forEach(x => x.remove());
     if (v.last && state.step === "done") side.append(story);
     else story.remove();

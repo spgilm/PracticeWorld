@@ -24,7 +24,7 @@ const TRIPS = {
     open: "openRideBus",
     presses: "watch wait board pay seat ride ring ride off next watch board pay pole ride ride ring ride off"
   },
-  elevator: { open: "openElevator", presses: "up wait in 3 stay off next down wait in 1 off next up in 2 help say wait off" }
+  elevator: { open: "openElevator", presses: "up wait in 3 stay off next down wait in 1 off next up in 2 help practice say wait off" }
 };
 /** The picture's own units. On the narrowest phone we test, a finger needs about 96 of them. */
 const WIDE = 720,
@@ -163,6 +163,15 @@ function problems(step) {
   return found;
 }
 
+/** Keep the words of longer steps below their own picture. */
+function caption(words) {
+  const rows = [""];
+  for (const word of words.split(" ")) {
+    if (rows.at(-1).length + word.length > 50) rows.push(word);
+    else rows[rows.length - 1] += (rows.at(-1) ? " " : "") + word;
+  }
+  return rows;
+}
 /** All steps in one picture, three in a row, with their words. */
 function sheet(steps) {
   const safe = t => t.replace(/&/g, "&amp;").replace(/</g, "&lt;");
@@ -172,12 +181,14 @@ function sheet(steps) {
       ? `<rect x="${b.left}" y="${b.top}" width="${b.right - b.left}" height="68" rx="24" fill="#16344c" stroke="#ffdc76" stroke-width="6"/><text x="${(b.left + b.right) / 2}" y="${b.top + 46}" text-anchor="middle" font-size="36" font-weight="700" fill="#fff">${safe(t.tag)}</text>`
       : `<rect x="${t.x}" y="${t.y}" width="${t.w}" height="${t.h}" fill="none" stroke="#d1006f" stroke-width="3" stroke-dasharray="10 8"/>`;
   };
+  const captions = steps.map((s, i) => caption(i + 1 + ". " + s.words));
+  const row = HIGH + 27 + 28 * Math.max(...captions.map(lines => lines.length));
   const cells = steps.map(
     (s, i) =>
-      `<g transform="translate(${(i % 3) * (WIDE + 20)} ${Math.floor(i / 3) * (HIGH + 70)})"><svg width="${WIDE}" height="${HIGH}" viewBox="0 0 ${WIDE} ${HIGH}">${s.art}${s.targets.map(label).join("")}</svg><text x="6" y="${HIGH + 34}" font-size="24">${i + 1}. ${safe(s.words)}</text></g>`
+      `<g transform="translate(${(i % 3) * (WIDE + 20)} ${Math.floor(i / 3) * row})"><svg width="${WIDE}" height="${HIGH}" viewBox="0 0 ${WIDE} ${HIGH}">${s.art}${s.targets.map(label).join("")}</svg><text x="6" y="${HIGH + 34}" font-size="24">${captions[i].map((line, k) => `<tspan x="6" dy="${k ? 28 : 0}">${safe(line)}</tspan>`).join("")}</text></g>`
   );
   const w = 3 * (WIDE + 20),
-    h = Math.ceil(steps.length / 3) * (HIGH + 70);
+    h = Math.ceil(steps.length / 3) * row;
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" font-family="sans-serif"><rect width="${w}" height="${h}" fill="#fff"/>${cells.join("")}</svg>\n`;
 }
 
