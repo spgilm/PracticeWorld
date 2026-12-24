@@ -16,6 +16,11 @@ test("the visit opens seven real screens with the keyboard alone and links to th
     await expect(page.locator(seen[i]).first()).toBeVisible();
     // Each stop starts at its top. The card used to scroll away what it was talking about.
     await expect.poll(()=>page.evaluate(()=>{ const d=[...document.querySelectorAll("dialog[open]")].pop(); return Math.round(d?d.scrollTop:scrollY); }),"stop "+(i+1)).toBe(0);
+    // The card has the width of the phone, and leaves room for what it talks about. It was one letter wide in the story window once.
+    const box=await card.boundingBox();
+    expect(box.width,"stop "+(i+1)).toBeGreaterThan(320);
+    expect(box.y,"stop "+(i+1)).toBeGreaterThan(300);
+    expect(box.y+box.height,"stop "+(i+1)).toBeLessThanOrEqual(844);
     await expect(card.getByRole("link",{name:"See the code"})).toHaveAttribute("href",/github\.com\/spgilm\/PracticeWorld\/blob\/main\//);
     if(i===1){ const axe=await new AxeBuilder({page}).include(".visit-card").analyze(); expect(axe.violations.map(v=>v.id)).toEqual([]); }
     if(i<6){ await card.getByRole("button",{name:"Next"}).focus(); await page.keyboard.press("Enter"); }
