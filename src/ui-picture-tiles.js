@@ -9,6 +9,7 @@ const pictureTiles=(()=>{
   const scenes=Object.freeze({
     "cross-street":["crossing","Player/point"],
     "ride-bus":["bus","Player","Nia"],
+    elevator:["hallway","Player","Harjit/wave"],
     cafe:["cafe","Riley"],friend:["park","Morgan/wave"],bowling:["bowling","Player/ball","Sam/wave"],apartment:["home","Player/wave"],
     snack:["kitchen","Player"],garden:["garden","Ray"],shop:["store","Player"],pet:["park","Nia/wave","pet:dog","pet:cat"],
     play:["gameroom","Player/controller","Nia/wave"],town:["street","Priya/wave"],day:["home","Player/cup","Dana"],practice:["cafe","Player/wave","Sofia/cup"],skills:["warehouse","Robin/clipboard","Player/box"],

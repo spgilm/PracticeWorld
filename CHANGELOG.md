@@ -14,11 +14,12 @@ From [an outside review](docs/REVIEW-2026-12-24.md):
 - **The app only says "it works without internet" when everything is saved.** When the internet hangs, the saved copy opens.
 - **A shorter first visit**, stickers you can turn off from the card, an example day that says it is one, and work stories that come first on a phone.
 
-New to do, both under Practice, Out and about:
+New to do, all under Practice, Out and about:
 
 - **Cross the street.** Stop at the curb, press the button, wait for the walking person, and look left, right and left again. At one corner other people cross while the hand is lit. You wait.
 - **Ride the bus.** Let the wrong bus go, tap your card, find a place and ring for your stop. When a stop goes by, you ring for the next one.
-- **Your own character is in both.** With a wheelchair, you pick a place for your chair instead of a seat. Nothing is timed.
+- **Take the elevator.** Let people out before you get in, wait for the next one when it's full, and find your floor. On the third ride it stops: press Help, say where you are or use your talk board, and wait inside.
+- **Your own character is in all three.** With a wheelchair, you pick a place for your chair on the bus instead of a seat. Nothing is timed.
 - **Short lines and Two at a time work in conversations and town adventures, too.**
 
 Found while looking at every screen after it:

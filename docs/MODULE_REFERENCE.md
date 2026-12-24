@@ -367,6 +367,13 @@ A file named `ui-….js` draws screens. The others hold rules, words or pictures
 | [ride-bus.js](../src/ride-bus.js) | Player-paced bus rides on the Travel training network. No clock or score. |
 | [ui-ride-bus.js](../src/ui-ride-bus.js) | A bus stop and interior with matching picture, keyboard and switch choices. |
 
+### `elevator`
+
+| File | What it is |
+| --- | --- |
+| [elevator.js](../src/elevator.js) | Three elevator rides at the player's pace: someone comes out, it is full, and it stops. No clock or score. |
+| [ui-elevator.js](../src/ui-elevator.js) | Take the elevator: the hall with its buttons, and the inside with its door and panel, by touch or by button. |
+
 ### Paint studio (`paintStudio`)
 
 | File | What it is |

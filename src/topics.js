@@ -82,6 +82,7 @@ const pageTopics = (() => {
         "cross-street",
         "travel-training",
         "ride-bus",
+        "elevator",
         "grocery-trip",
         "time",
         "place-sounds"
