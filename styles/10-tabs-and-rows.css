@@ -69,6 +69,9 @@ body.wide-controls .pw-workspace .day-actions>button{flex:none}
 .lesson-choices + .vs-field{margin-top:1rem}
 /* The buttons on a new sticker: two in a row, and an X in the corner. */
 .sticker-card .sticker-card-close{flex:none; align-self:start; width:44px; margin:0 0 0 auto; padding:0; font-size:1.5rem; line-height:1; text-align:center}
+/* Where the name would have to break its words, it takes the place of the picture. */
+@media(max-width:359px){.sticker-card .sticker-art{display:none}}
+@media(max-width:479px){:is(html.large-text,body:is(.large,.letters-wider)) .sticker-card .sticker-art{display:none}}
 .sticker-card-tools{display:flex; flex-wrap:wrap; gap:.4rem; margin-top:.4rem}
 .sticker-card-tools button{
  flex:1 1 auto; min-width:min-content; min-height:44px; margin:0; padding:.35rem .5rem;
