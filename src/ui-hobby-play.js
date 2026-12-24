@@ -67,10 +67,21 @@ const hobbyPlay = (() => {
     const box = el("div", undefined, "hobby-buttons");
     box.setAttribute("role", "group");
     box.setAttribute("aria-label", name);
+    for (const b of buttons) b.dataset.scan = "true";
     box.append(...buttons);
     return box;
   }
+  /** When pictures are hidden, expose the alternative controls even after a setting changes. */
+  function showKeysWithoutPictures(stage, keys) {
+    const show = () => {
+      if (stage.firstElementChild && !stage.firstElementChild.getClientRects().length) keys.open = true;
+    };
+    const observer = new MutationObserver(show);
+    observer.observe(document.body, { attributes: true, attributeFilter: ["class"] });
+    keys.closest("dialog").addEventListener("close", () => observer.disconnect(), { once: true });
+    show();
+  }
   /** Tells stickers, "Again" on Home and the counts that someone played. */
   const played = id => globalThis.practiceEvents?.emit("game-tried", { id });
-  return { picture, pointIn, move, open, group, played, still };
+  return { picture, pointIn, move, open, group, played, still, showKeysWithoutPictures };
 })();

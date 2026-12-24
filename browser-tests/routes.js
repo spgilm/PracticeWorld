@@ -37,6 +37,8 @@ const DEEP={
   "kit-card":[["openKits","care"],"Knock and wait for my answer","Next","Skip this part","Skip this part","See my card"], "kit-compare":[["openKits","homes"],"Go and look","Look at the next one","See them side by side"],
   "staff-task":[["openStaffAcademy"],'[data-tool="desk"]','[data-item="handover"]'], "staff-note":[["openStaffAcademy"],'[data-tool="desk"]','[data-item="late-note"]'],
   "staff-talk":[["openStaffAcademy"],'[data-tool="talks"]',"[data-item]"], shift:[["openStaffAcademy"],'[data-tool="shift"]',"[data-shift]"],
+  "photo-frame":[["openPhotographyWalk"],".hobby-keys summary","Center view","May I take your picture?"],
+  "my-pet-chosen":[["openMyPet"],"Choose rabbit"],
   "bowling-friend":[["openBowling"],"Me and Morgan"]
 };
 /** The Account window asks which ways to sign in are on. Answering here keeps it the same every time, with no wait. */

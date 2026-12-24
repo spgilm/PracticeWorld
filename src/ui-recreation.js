@@ -93,9 +93,10 @@ function playRecreationNotes(notes) {
 /** Opens one hobby or place, such as fishing or the photo walk. */
 function openRecreation(id) {
   if (!Object.hasOwn(recreationTitles, id)) return;
-  // These two are windows of their own.
+  // These hobbies are windows of their own.
   if (id === "fishing") return openFishing();
   if (id === "golf") return openMiniGolf();
+  if (id === "photo") return openPhotographyWalk();
   const show = () => {
     recRoom = id;
     recPaused = false;
@@ -197,25 +198,6 @@ function renderRecreation() {
     play.disabled = !rec.music.length;
     add("Stop melody", stopRecreationTone);
     add("Clear melody", () => act("clearMusic"));
-  }
-  if (recRoom === "photo") {
-    scene.append(el("p", "Your photos: " + (rec.photos.join(", ") || "none yet")));
-    for (const id of recreation.views) {
-      if (rec.photos.includes(id)) {
-        const card = el("div", undefined, "memory-card");
-        card.classList.add("photo-print");
-        card.append(
-          id === "Town square" || id === "Garden"
-            ? placeArt.draw(id === "Garden" ? "garden" : "street", "recreation-art hobby-scene")
-            : hobbyStage.stage(id === "Lakeside" ? "lake" : "gallery", []),
-          el("p", id)
-        );
-        scene.append(card);
-      }
-      add(rec.photos.includes(id) ? "Remove photo of " + id : "Take a photo of " + id, () =>
-        act(rec.photos.includes(id) ? "removePhoto" : "photo", id)
-      );
-    }
   }
   if (recRoom === "wardrobe") {
     add("Customize my avatar", openAvatarEditor);

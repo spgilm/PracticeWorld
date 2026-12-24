@@ -58,7 +58,7 @@ const bowlingGame = (() => {
     rect(88, 18, 244, 30, "#e0564a", 7) + [0, 1, 2, 3, 4].map(i => circle(122 + i * 44, 33, 6, i % 2 ? "#fffaf0" : "#ffd65a")).join("");
 
   function open() {
-    const { stage, side, keys, tell } = hobbyPlay.open("Bowling lounge", "bowling-play");
+    const { stage, side, keys, tell } = hobbyPlay.open("Go bowling", "bowling-play");
     let art,
       ball,
       rolling = false;

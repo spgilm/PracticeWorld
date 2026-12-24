@@ -32,11 +32,24 @@ const petCare = (() => {
   /** One care action today. Returns the new state and any trick learned just now. */
   function care(state, action, date = new Date()) {
     const s = clean(state);
-    if (!s.kind || !["play", "brush", "rest"].includes(action)) return { state: s, trick: null };
+    if (!s.kind || !["play", "brush", "rest", "pet"].includes(action)) return { state: s, trick: null };
     const before = learned(s.plays).length;
     const next = { ...s, careDays: [...new Set([...s.careDays, dayKey(date)])].sort(), plays: s.plays + (action === "play" ? 1 : 0) };
     const now = learned(next.plays);
     return { state: next, trick: now.length > before ? now.at(-1) : null };
+  }
+  /** Session-only room state. Time away never changes the saved pet. */
+  const roomStart = () => ({ away: false, handled: 0 });
+  function roomAction(room, id) {
+    if (id === "invite") return { room: roomStart(), care: null, words: "Your pet comes over when it is ready." };
+    if (id === "sit") return { room, care: null, words: "You sit together quietly." };
+    if (room.away) return { room, care: null, words: "Your pet is taking some space. You can sit or invite it back." };
+    if (id === "rest") return { room: { away: true, handled: 0 }, care: id, words: "Your pet is resting." };
+    if (!["pet", "brush", "play"].includes(id)) return { room, care: null, words: "You can just visit." };
+    const handled = room.handled + 1,
+      away = handled >= 3,
+      words = { pet: "You gently pet your companion.", brush: "You gently brush your companion.", play: "Your pet plays with you." }[id];
+    return { room: { away, handled }, care: id, words: words + (away ? " Your pet walks to its bed for a rest." : "") };
   }
   /** What happens when someone just sits with a pet. It changes with the day and counts for nothing (item 418). */
   const quiet = Object.freeze({
@@ -343,7 +356,7 @@ const petCare = (() => {
       localStorage.setItem(KEY, JSON.stringify(clean(state)));
     } catch {}
   };
-  return { near, KEY, kinds, tricks, dayKey, fresh, clean, stage, learned, care, choose, vetVisit, art, load, save };
+  return { roomStart, roomAction, near, KEY, kinds, tricks, dayKey, fresh, clean, stage, learned, care, choose, vetVisit, art, load, save };
 })();
 if (typeof module === "object" && module.exports) module.exports = petCare;
 else globalThis.petCare = petCare;

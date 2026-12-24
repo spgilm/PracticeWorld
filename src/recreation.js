@@ -1,5 +1,5 @@
 /**
- * recreation.js — Untimed transit, music, art, photos and accessibility state. Fishing, golf and bowling are in hobby-rules.js. Collections are bounded and actions optional.
+ * recreation.js — Untimed transit, music, art and accessibility state. Fishing, golf and bowling are in hobby-rules.js. Collections are bounded and actions optional.
  * See docs/ARCHITECTURE.md and docs/MODULE_REFERENCE.md for ownership.
  */
 (() => {
@@ -7,7 +7,6 @@
   // Untimed recreational state, with no personal data, compulsory goals or economic rewards.
   const stops = ["Town square", "Garden", "Lakeside", "Arts center"],
     colors = ["teal", "blue", "plum", "gold", "green"],
-    views = ["Town square", "Lakeside", "Garden", "Arts center"],
     notes = ["C", "D", "E", "G", "A"];
   function start() {
     return {
@@ -16,7 +15,6 @@
       riding: false,
       music: [],
       accessory: "none",
-      photos: [],
       art: [],
       access: { motion: true, density: "full", help: true, contrast: false }
     };
@@ -46,11 +44,6 @@
       case "accessory":
         if (!["none", "hat", "scarf", "bag", "headphones", "cane", "device"].includes(a.id)) throw Error("Unknown accessory");
         return { ...s, accessory: a.id };
-      case "photo":
-        if (!views.includes(a.id)) throw Error("Unknown view");
-        return s.photos.includes(a.id) ? s : { ...s, photos: [...s.photos, a.id] };
-      case "removePhoto":
-        return { ...s, photos: s.photos.filter(p => p !== a.id) };
       case "saveArt":
         if (!Array.isArray(a.tiles) || a.tiles.length !== 12 || a.tiles.some(c => !["cream", ...colors].includes(c)))
           throw Error("Invalid painting");
@@ -66,7 +59,7 @@
         throw Error("Unknown recreation action");
     }
   }
-  const api = { start, transition, stops, views, notes };
+  const api = { start, transition, stops, notes };
   if (typeof module !== "undefined") module.exports = api;
   else globalThis.recreation = api;
 })();

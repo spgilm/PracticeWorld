@@ -45,7 +45,7 @@ test("golf with only a keyboard",async({page})=>{
   await expect(d.getByRole("button",{name:"Next hole"})).toBeFocused();
 });
 test("bowling: tap the pins, two rolls make a turn, and Morgan takes one too",async({page})=>{
-  const d=await start(page,"openBowling","Bowling lounge"), pins=d.locator("[data-pin]");
+  const d=await start(page,"openBowling","Go bowling"), pins=d.locator("[data-pin]");
   await expect(pins).toHaveCount(10);
   await press(d,"Me and Morgan");
   await d.locator('[data-pin="9"]').click();
@@ -61,7 +61,7 @@ test("bowling: tap the pins, two rolls make a turn, and Morgan takes one too",as
   await expect(d.getByRole("row",{name:/^You \d/})).toBeVisible(); await expect(pins).toHaveCount(10);
 });
 test("bowling: a whole game with buttons, then play again",async({page})=>{
-  const d=await start(page,"openBowling","Bowling lounge");
+  const d=await start(page,"openBowling","Go bowling");
   await d.getByText("Play with buttons",{exact:true}).click();
   for(let i=0;i<12&&await d.getByRole("button",{name:"Aim for me"}).isVisible();i++){ await press(d,"Aim for me"); await page.waitForTimeout(40); }
   await expect(d.getByRole("heading",{name:"That’s the game"})).toBeVisible();
@@ -106,7 +106,7 @@ test("with motion, the fish takes its time and the ball rolls",async({browser})=
 });
 for(const width of [320,768,1280]) test("the picture and what to do next fit at "+width,async({page})=>{
   await page.setViewportSize({width,height:800});
-  for(const [open,title] of [["openFishing","Lakeside fishing"],["openMiniGolf","Miniature golf"],["openBowling","Bowling lounge"]]){
+  for(const [open,title] of [["openFishing","Lakeside fishing"],["openMiniGolf","Miniature golf"],["openBowling","Go bowling"]]){
     const d=await start(page,open,title);
     expect(await d.evaluate(n=>n.scrollWidth<=n.clientWidth+1),open).toBe(true);
     await expect(d.locator(".hobby-stage>svg"),open).toBeInViewport({ratio:0.95});
@@ -115,6 +115,66 @@ for(const width of [320,768,1280]) test("the picture and what to do next fit at 
 test("search lists each hobby once, and opens it",async({page})=>{
   await page.goto(url); await press(page,"Find something");
   const find=page.getByRole("dialog",{name:"Find something"}), box=find.getByRole("searchbox");
-  for(const [word,title] of [["bowling","Go bowling"],["fishing","Lakeside fishing"],["golf","Miniature golf"]]){ await box.fill(word); await expect(find.locator('[data-find^="tile:"]').filter({hasText:title})).toHaveCount(1); await expect(find.locator('[data-find^="go:"],[data-find^="hobby:"]').filter({hasText:title})).toHaveCount(0); }
+  for(const [word,title] of [["bowling","Go bowling"],["fishing","Lakeside fishing"],["golf","Miniature golf"],["photography","Photography walk"],["my pet","My pet"]]){ await box.fill(word); await expect(find.locator('[data-find^="tile:"]').filter({hasText:title})).toHaveCount(1); await expect(find.locator('[data-find^="go:"],[data-find^="hobby:"]').filter({hasText:title})).toHaveCount(0); }
   await find.locator('[data-find="tile:golf"]').click(); await expect(page.getByRole("dialog",{name:"Miniature golf"})).toBeVisible();
+});
+
+test("photography: touch a frame, respect a refusal, and keep a permitted portrait",async({page})=>{
+  const d=await start(page,"openPhotographyWalk","Photography walk");
+  await press(d,"Town square"); await tap(d,360,180);
+  await press(d,"May I take your picture?"); await expect(said(d)).toContainText("No, thank you");
+  await expect(d.getByRole("button",{name:"Keep photo"})).toHaveCount(0);
+  await tap(d,100,180); await press(d,"Keep photo");
+  await press(d,"Garden"); await tap(d,360,180); await press(d,"May I take your picture?"); await press(d,"Keep photo");
+  await page.reload();
+  await page.evaluate(()=>openPhotoAlbum());
+  const album=page.getByRole("dialog",{name:"Photo album"});
+  await expect(album.locator(".album-framed")).toHaveCount(2);
+  await expect(album.locator("figcaption").filter({hasText:"Mei at Garden"})).toBeVisible();
+  await album.getByRole("button",{name:/Remove photo: Mei/}).click();
+  await expect(album.locator(".album-framed")).toHaveCount(1);
+});
+test("a photograph can be taken using buttons alone",async({page})=>{
+  await page.goto(url); await page.evaluate(()=>mainPages.show("hobbies"));
+  await page.locator("#screen .page-more>summary").click();
+  await key(page,page.locator('#screen [data-tile="photo"]'));
+  const d=page.getByRole("dialog",{name:"Photography walk"});
+  await key(page,d.getByRole("button",{name:"Center view"}));
+  await expect(d.getByRole("button",{name:"May I take your picture?"})).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(d.getByRole("button",{name:"Keep photo"})).toBeFocused();
+  await page.keyboard.press("Enter"); await expect(said(d)).toContainText("Kept in your photo album");
+});
+test("My pet: touch a pet and tools, let it rest and keep a companion on reload",async({page})=>{
+  const d=await start(page,"openMyPet","My pet");
+  await press(d,"Choose rabbit");
+  await d.locator('[data-pet-tool="pet"]').click();
+  await expect(said(d)).toContainText("gently pet");
+  await d.locator('[data-pet-tool="brush"]').click();
+  await d.locator('[data-pet-tool="play"]').click();
+  await expect(said(d)).toContainText("walks to its bed");
+  await d.locator('[data-pet-tool="play"]').click();
+  await expect(said(d)).toContainText("taking some space");
+  await press(d,"Invite my pet back");
+  await d.getByLabel("Bring my pet on outings to the park and town").check();
+  await page.reload();
+  await page.evaluate(()=>openMyPet());
+  await expect(page.getByRole("dialog",{name:"My pet"}).locator(".hobby-stage .scene-pet")).toHaveAttribute("data-pet","rabbit");
+  await expect(page.getByLabel("Bring my pet on outings to the park and town")).toBeChecked();
+});
+test("My pet: keyboard controls remain focused during care",async({page})=>{
+  await page.goto(url); await page.evaluate(()=>mainPages.show("pets"));
+  await key(page,page.locator('#screen [data-tile="pet-room"]'));
+  const d=page.getByRole("dialog",{name:"My pet"});
+  await key(page,d.getByRole("button",{name:"Choose turtle"}));
+  const brush=d.getByRole("button",{name:"Brush my pet"});
+  await key(page,brush); await expect(brush).toBeFocused();
+  await expect(said(d)).toContainText("gently brush");
+});
+for(const width of [320,768,1280]) test("photography and My pet stay inside the window at "+width,async({page})=>{
+  await page.setViewportSize({width,height:844});
+  for(const [open,title] of [["openPhotographyWalk","Photography walk"],["openMyPet","My pet"]]){
+    const d=await start(page,open,title);
+    expect(await d.evaluate(n=>n.scrollWidth<=n.clientWidth+1)).toBe(true);
+  }
 });

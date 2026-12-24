@@ -29,20 +29,19 @@ function rows() {
   for (const p of from("town-places").places) add("place", p.id, p.title, "town " + (known[p.id] || ""), p.setting + "," + p.cast[0]);
   const day = from("day");
   // Bowling, fishing and golf have a tile, and search adds the tiles itself (src/ui-search.js).
-  for (const [id, title] of day.catalog.filter(([id]) => id !== "bowling")) add("go", id, title, "town place", "@" + id);
+  for (const [id, title] of day.catalog.filter(([id]) => id !== "bowling"))
+    add("go", id, title, "town place" + (id === "garden" ? " community garden" : ""), "@" + id);
   for (const [id, title] of day.games)
-    add("go", id, title, "play game" + (id === "garden" ? " garden grow flowers herbs beds" : ""), "@" + id);
+    add("go", id, title, "play game" + (id === "garden" ? " garden grow flowers herbs beds community garden" : ""), "@" + id);
   for (const [id, title, words, scene] of [
     ["music", "Write a melody", "song tune notes play hobby music studio", "music"],
-    ["photo", "Photography walk", "camera pictures hobby", "photo"],
     ["gallery", "Artwork gallery", "art pictures museum", "gallery"],
     ["wardrobe", "Wardrobe", "clothes dress outfit", "openMyDay"],
     ["transit", "Town bus", "ride travel", "route"]
   ])
     add("hobby", id, title, words, "@" + scene);
   for (const [id, title, words, scene] of [
-    ["studio", "Make a mosaic", "paint draw color tiles art studio pattern", "studio"],
-    ["pets", "My pet", "dog cat rabbit animal tricks lounge room", "pets"],
+    ["studio", "Make a mosaic", "paint draw color tiles art creative studio pattern", "studio"],
     ["festival", "Town square", "events people", "festival"]
   ])
     add("room", id, title, words, "@" + scene);

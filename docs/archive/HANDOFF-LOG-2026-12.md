@@ -4,6 +4,62 @@
 
 This checkpoint covers the transfer from Claude through the Phase 8 Codex passes. [Current main](https://github.com/spgilm/PracticeWorld/commits/main/) and [GitHub Actions](https://github.com/spgilm/PracticeWorld/actions/workflows/test.yml?query=branch%3Amain) take priority over this snapshot. Read [CLAUDE.md](../../CLAUDE.md) for working preferences and [the full roadmap](../ROADMAP.md) for decisions.
 
+## Evening handoff · December 23, 2026 (Claude)
+
+*Written December 23, 2026, 7:30 pm (Sean's time), by Claude for ChatGPT. When you hand over, replace this part with yours and move this one to the [log](archive/HANDOFF-LOG-2026-12.md).*
+
+**Nothing is half done.** The last code commit is `bd850c0`. All nine jobs passed ([run 51470244042](https://github.com/spgilm/PracticeWorld/actions/runs/51470244042)), and it is live. No workflow is running.
+
+**Leave the old branches alone.** There are 26 besides main, and two draft pull requests from mid-December ([#1](https://github.com/spgilm/PracticeWorld/pull/1) and [#2](https://github.com/spgilm/PracticeWorld/pull/2)). Both are 344 commits behind main, so merging one would bring old code back. Closing them or deleting a branch is up to Sean, and nobody has asked him yet.
+
+### The next job: two more hobbies played by touch
+
+Sean found the arrow buttons in Paint studio clunky, because he could already touch the page. That led to fishing, mini golf and bowling, which used to be rows of buttons and are now played by touching the picture. Claude offered these two as the next ones. Sean hasn't picked or turned down either, so if he asks for something else, that comes first:
+
+**Photography walk** (`recRoom === "photo"` in `src/ui-recreation.js`). Now it is four buttons, "Take a photo of Garden" and so on. An idea for it, not a decision:
+
+- Pick a place, and its picture fills the window. Tap what you like, and a frame goes around it. That is the photo.
+- When a neighbor is in the frame, ask first: "May I take your picture?" They can say no. That is worth practicing.
+- Keep it or take another. No photo is bad, blurry or late.
+- Kept photos go in the photo album. `src/album.js` saves a photo as a description, not as a picture, and draws it again. Its `settings` list has no lake and no gallery yet, and a frame needs a new field that `clean()` checks.
+
+**My pet** (`personalRoom === "pets"` in `src/ui-personal.js`). Now it is a list: choose, play, brush, rest, sit. An idea for it:
+
+- Tap the pet to pet it. Tap the brush, the ball or the bed in the room to use it.
+- The pet can walk away, and that is fine.
+- Keep everything it can do today: six kinds of pets, growing, tricks, "Just sit with my pet," coming along on outings, Pet school and the vet. The saved data (`practiceworld.pet.v1`, `src/pet-care.js`) stays as it is.
+- It never gets sick, sad or hungry because someone stayed away.
+
+**How to build them.** Commit `f3e4bc8` did this for the first three, so its file list is your checklist. The four code commits after it (`a469a12`, `bef84e2`, `9c94c1c`, `388e017`) fixed what it got wrong, so copy from main, not from that commit. In short:
+
+1. The rules go in a file without any drawing, like `src/hobby-rules.js`, with unit tests.
+2. The window comes from `hobbyPlay.open()` in `src/ui-hobby-play.js`. It gives you the picture on one side, a message under it, and "Play with buttons," which stays folded for a finger or a mouse and opens for a keyboard, a switch or eye gaze.
+3. A group in `src/loader.js`, a door and a tile in `src/doors.js`. Take the old line out of `doors` in `src/ui-pages.js`, or the activity is there twice.
+4. The old way in keeps working. `openRecreation("fishing")` now opens the window. The town square (`src/ui-explore.js`), the recreation center (`src/ui-downtown.js`) and search have their own ways in.
+5. Take the old version out, with its tests and styles, so there is one.
+
+**It is finished when** a finger alone can do everything, a keyboard alone can do everything and never loses its place, nothing is timed or graded, it works at 320 pixels and with larger text, and the name on the tile is the name on the screen.
+
+### Small things that are left
+
+- Bowling has two names: "Go bowling" on its tile, "Bowling lounge" on its window and in town. One of them should go.
+- Search doesn't find Make a mosaic by "creative studio" or Potted plants by "community garden," their old names. The words are in `scripts/search-list.js`.
+- The saved pictures and the tour film are from `bdefdf4`, just before the new names. Make them again after the next change to the look, not before.
+
+### What Sean asked for today
+
+- **Four pictures on a page, what someone uses most first, the rest under See more.** Claude added two things to that: favorites come before the most used, and the order never changes while someone is using the app.
+- **Different names for activities that look alike.** He doesn't see them as doubles. Each got a name and a first line that say what is different. Ask him before joining or removing any.
+- **No clunky buttons for what a finger or a mouse can already do.** Claude folded the arrow buttons away instead of removing them, because some people can't play without them.
+
+### What went wrong today, so it doesn't again
+
+- **A ball froze on its first frame.** The clock of `requestAnimationFrame` can start just before the tap, which made the first step negative. `hobbyPlay.move()` handles it, so use that.
+- **The checks passed, and the angler was still cut in half** at the edge of the picture. Look at a new screen on the live site before calling it done.
+- **Redrawing the buttons drops the keyboard's place.** After `replaceChildren`, move the focus to the button that took the old one's place, as `actions()` does in `src/ui-fishing.js`.
+- **In browser tests:** `reducedMotion` goes inside `contextOptions`. A window has a second, hidden `role="status"`, so look for `.hobby-say`. A picked choice counts its ✓ as part of its name, so don't match it exactly.
+- **"Save the new pictures" and "Tour video" push to main** when they finish. Don't push code while one of them runs.
+
 ## Afternoon and evening · December 23, 2026 (Claude): a calmer layout, and hobbies played by touch
 
 Where it ended, `bd850c0`, passed all nine jobs. Several commits on the way failed a job, and the next one fixed it, so go by the last commit of a group. The new screens were used by hand on the live site. The very last change, the guitar on the picture for Write a melody, was not looked at there.

@@ -34,7 +34,7 @@ const keepPlace = (() => {
     return -1;
   }
   const CONTROLS = "button,select,input,textarea,summary,a[href]",
-    LINES = "p,h3,h4,li,.pet-display,.memory-card";
+    LINES = "p,h3,h4,li,.memory-card";
   const nameOf = node =>
     (node.getAttribute("aria-label") || node.closest("label")?.textContent || node.textContent || node.name || "")
       .replace(/\s+/g, " ")

@@ -6,8 +6,8 @@ Sizes are what a visitor downloads: without comments, and after compression. The
 
 | At the start | Files | Size | Compressed |
 | --- | --- | --- | --- |
-| Scripts | 111 (joined into 4) | 729.6 KB | 225.5 KB |
-| Styles | 11 (joined into 1) | 261.7 KB | 53.1 KB |
+| Scripts | 111 (joined into 4) | 730.1 KB | 225.7 KB |
+| Styles | 11 (joined into 1) | 261.9 KB | 53.2 KB |
 
 | Group | Loads first | Files | Size | Compressed |
 | --- | --- | --- | --- | --- |
@@ -15,7 +15,7 @@ Sizes are what a visitor downloads: without comments, and after compression. The
 | **qr** | – | [qrcode-vendor.js](../src/qrcode-vendor.js) | 38.5 KB | 9.5 KB |
 | **adventures** | – | [adventures.js](../src/adventures.js), [ui-adventure.js](../src/ui-adventure.js) | 21.3 KB | 6.7 KB |
 | **leisure** | – | [town-leisure.js](../src/town-leisure.js), [ui-leisure.js](../src/ui-leisure.js) | 11.5 KB | 3.7 KB |
-| **personalRooms** | – | [ui-personal.js](../src/ui-personal.js) | 11.9 KB | 4.3 KB |
+| **personalRooms** | – | [ui-personal.js](../src/ui-personal.js) | 9.5 KB | 3.4 KB |
 | **stickerBook** | – | [ui-sticker-book.js](../src/ui-sticker-book.js) | 1.1 KB | 0.6 KB |
 | **comfort** | – | [ui-comfort.js](../src/ui-comfort.js) | 6.3 KB | 2.6 KB |
 | **search** | – | [search-index.js](../src/search-index.js), [search-list.js](../src/search-list.js), [ui-search.js](../src/ui-search.js) | 73.1 KB | 19.9 KB |
@@ -29,10 +29,12 @@ Sizes are what a visitor downloads: without comments, and after compression. The
 | **health** | picks | [body-map.js](../src/body-map.js), [health-cards.js](../src/health-cards.js), [food-labels.js](../src/food-labels.js), [calm-plan.js](../src/calm-plan.js), [ui-health.js](../src/ui-health.js) | 30.5 KB | 10.7 KB |
 | **picks** | – | [ui-pick-row.js](../src/ui-pick-row.js) | 0.7 KB | 0.3 KB |
 | **paint** | – | [paint.js](../src/paint.js) | 12.8 KB | 5.3 KB |
-| **hobbyBase** | – | [hobby-rules.js](../src/hobby-rules.js), [ui-hobby-play.js](../src/ui-hobby-play.js) | 11.8 KB | 4.9 KB |
+| **hobbyBase** | – | [hobby-rules.js](../src/hobby-rules.js), [ui-hobby-play.js](../src/ui-hobby-play.js) | 12.2 KB | 5.1 KB |
 | **fishing** | hobbyBase | [ui-fishing.js](../src/ui-fishing.js) | 7.9 KB | 3.4 KB |
 | **miniGolf** | hobbyBase, picks | [ui-golf.js](../src/ui-golf.js) | 9.6 KB | 3.8 KB |
 | **bowling** | hobbyBase, picks | [ui-bowling.js](../src/ui-bowling.js) | 9.5 KB | 4.0 KB |
+| **photography** | hobbyBase | [photo-walk.js](../src/photo-walk.js), [ui-photo-walk.js](../src/ui-photo-walk.js) | 4.8 KB | 1.9 KB |
+| **myPet** | hobbyBase | [ui-my-pet.js](../src/ui-my-pet.js) | 5.5 KB | 2.2 KB |
 | **paintStudio** | picks, paint | [ui-paint.js](../src/ui-paint.js) | 9.8 KB | 3.6 KB |
 | **jigsaw** | picks | [jigsaw.js](../src/jigsaw.js), [ui-jigsaw.js](../src/ui-jigsaw.js) | 11.0 KB | 4.5 KB |
 | **words** | picks | [word-games.js](../src/word-games.js), [ui-word-games.js](../src/ui-word-games.js) | 14.7 KB | 5.3 KB |
@@ -62,7 +64,7 @@ Sizes are what a visitor downloads: without comments, and after compression. The
 | **conversations** | storyPaths | [story-paths-phone.js](../src/story-paths-phone.js), [convo.js](../src/convo.js) | 27.1 KB | 9.7 KB |
 | **lessons** | conversations, storyPaths | [lessons.js](../src/lessons.js), [practice-paths.js](../src/practice-paths.js), [role-practice.js](../src/role-practice.js), [student-situations.js](../src/student-situations.js), [practice-tools.js](../src/practice-tools.js), [ui-practice-scene.js](../src/ui-practice-scene.js), [ui-lessons.js](../src/ui-lessons.js) | 99.1 KB | 33.3 KB |
 | **games** | – | [game-memory.js](../src/game-memory.js), [game-find.js](../src/game-find.js), [game-route.js](../src/game-route.js), [game-sort.js](../src/game-sort.js), [ui-sort-board.js](../src/ui-sort-board.js), [lemonade.js](../src/lemonade.js), [ui-games.js](../src/ui-games.js) | 28.9 KB | 9.7 KB |
-| **chapters** | player, townArt, storyPaths | [town-event-stories.js](../src/town-event-stories.js), [story-paths-chapters.js](../src/story-paths-chapters.js), [chapters-more.js](../src/chapters-more.js), [chapters-home.js](../src/chapters-home.js), [chapters.js](../src/chapters.js), [ui-chapters.js](../src/ui-chapters.js) | 198.3 KB | 64.2 KB |
+| **chapters** | player, townArt, storyPaths | [town-event-stories.js](../src/town-event-stories.js), [story-paths-chapters.js](../src/story-paths-chapters.js), [chapters-more.js](../src/chapters-more.js), [chapters-home.js](../src/chapters-home.js), [chapters.js](../src/chapters.js), [ui-chapters.js](../src/ui-chapters.js) | 199.2 KB | 64.5 KB |
 | **mainStreet** | placeSounds, stories, chapters | [town-memory.js](../src/town-memory.js), [ui-main-street.js](../src/ui-main-street.js) | 6.7 KB | 2.9 KB |
 | **talk** | conversations, player | [phone-sims.js](../src/phone-sims.js), [ai-partner.js](../src/ai-partner.js), [advocacy-cards.js](../src/advocacy-cards.js), [tone.js](../src/tone.js), [ui-talk.js](../src/ui-talk.js) | 47.7 KB | 15.5 KB |
 | **tools** | – | [my-tools.js](../src/my-tools.js), [ui-my-tools.js](../src/ui-my-tools.js) | 24.9 KB | 8.0 KB |

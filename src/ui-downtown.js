@@ -170,18 +170,22 @@ function renderCenter() {
   p.append(gameStage("centerhall", ["Dana", "Player"]), el("p", "Choose a hobby. You can leave at any time."));
   const board = el("div", undefined, "grid visual-launcher picture-row");
   for (const [id, title, kind] of [
-    ["bowling", "Bowling lounge", "personal"],
+    ["bowling", "Go bowling", "personal"],
     ["golf", "Miniature golf", "rec"],
     ["studio", "Make a mosaic", "personal"],
     ["music", "Write a melody", "rec"],
-    ["gallery", "Artwork gallery", "rec"]
+    ["gallery", "Artwork gallery", "rec"],
+    ["photo", "Photography walk", "rec"],
+    ["pets", "My pet", "personal"]
   ]) {
     const b = button(
       title,
       () => {
-        // Bowling and golf are windows, so the center stays where it is.
+        // These hobbies are windows, so the center stays where it is.
         if (id === "bowling") return openBowling();
         if (id === "golf") return openMiniGolf();
+        if (id === "photo") return openPhotographyWalk();
+        if (id === "pets") return openMyPet();
         centerReturn = true;
         if (kind === "personal") openPersonal(id);
         else openRecreation(id);

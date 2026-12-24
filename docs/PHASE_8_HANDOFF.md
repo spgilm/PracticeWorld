@@ -10,7 +10,7 @@ For whoever works on this next. It says how things are **now**. What each sessio
 2. Fetch main. Someone else may have worked on it an hour ago.
 3. Go on from **Pick up here**, just below. The longer list is **Next**, at the end of this page.
 
-**Where things stand, December 23, 2026.** Items 1–500 are built, except the ones that need a person ([list](roadmap/after-500.md)). The whole app was then looked over: every screen in pictures, every button pressed, the code and the documents. [The review](REVIEW-2026-12-23.md) says what was found, what was fixed and what is still weak. The same day the layout was rebuilt from [an evaluation for people with IDD](UX-EVALUATION-2026-12-23.md): one menu that never moves, and four pictures on every page with the rest under See more. What someone uses most comes first the next time they open the app. Fishing, mini golf and bowling are played by touching the picture.
+**Where things stand, December 23, 2026.** Items 1–500 are built, except the ones that need a person ([list](roadmap/after-500.md)). The whole app was then looked over: every screen in pictures, every button pressed, the code and the documents. [The review](REVIEW-2026-12-23.md) says what was found, what was fixed and what is still weak. The same day the layout was rebuilt from [an evaluation for people with IDD](UX-EVALUATION-2026-12-23.md): one menu that never moves, and four pictures on every page with the rest under See more. What someone uses most comes first the next time they open the app. Fishing, mini golf and bowling are played by touching the picture. Photography walk and My pet have now been updated in code; deployment verification is pending.
 
 | In the app | | |
 | --- | --- | --- |
@@ -19,59 +19,16 @@ For whoever works on this next. It says how things are **now**. What each sessio
 
 ## Pick up here
 
-*Written December 23, 2026, 7:30 pm (Sean's time), by Claude for ChatGPT. When you hand over, replace this part with yours and move this one to the [log](archive/HANDOFF-LOG-2026-12.md).*
+*December 23, 2026 — ChatGPT continuation from Claude's handoff at `f14e2df`.*
 
-**Nothing is half done.** The last code commit is `bd850c0`. All nine jobs passed ([run 51470244042](https://github.com/spgilm/PracticeWorld/actions/runs/51470244042)), and it is live. No workflow is running.
+Photography walk and My pet have touch-first windows using `hobbyPlay.open()`. The changes are submitted for GitHub Actions; do not claim they are live without evidence.
 
-**Leave the old branches alone.** There are 26 besides main, and two draft pull requests from mid-December ([#1](https://github.com/spgilm/PracticeWorld/pull/1) and [#2](https://github.com/spgilm/PracticeWorld/pull/2)). Both are 344 commits behind main, so merging one would bring old code back. Closing them or deleting a branch is up to Sean, and nobody has asked him yet.
+- Photography: four fictional locations and three framed views. A portrait requires an explicit yes; a refusal cannot be saved. The album stores a validated frame descriptor rather than an image; it can remove chosen walk photos. No real camera, upload, timer or grade.
+- My pet: six companions; touch the pet, brush, ball and bed or use native buttons. After three active interactions the companion takes a voluntary rest; sitting or inviting it back is optional. Existing `practiceworld.pet.v1` data, growth, tricks, outings, school and vet remain. The room interaction state is not saved.
+- Both retain the former entry points and preserve separate Play with a pet. Bowling uses Go bowling throughout; old search names creative studio and community garden are searchable.
+- Automatic coverage includes consent, older album entries, persistence, all six companions, voluntary rest, keyboard focus and viewport widths. Module and search inventories are generated. No local tests or builds were run, per the project rules.
 
-### The next job: two more hobbies played by touch
-
-Sean found the arrow buttons in Paint studio clunky, because he could already touch the page. That led to fishing, mini golf and bowling, which used to be rows of buttons and are now played by touching the picture. Claude offered these two as the next ones. Sean hasn't picked or turned down either, so if he asks for something else, that comes first:
-
-**Photography walk** (`recRoom === "photo"` in `src/ui-recreation.js`). Now it is four buttons, "Take a photo of Garden" and so on. An idea for it, not a decision:
-
-- Pick a place, and its picture fills the window. Tap what you like, and a frame goes around it. That is the photo.
-- When a neighbor is in the frame, ask first: "May I take your picture?" They can say no. That is worth practicing.
-- Keep it or take another. No photo is bad, blurry or late.
-- Kept photos go in the photo album. `src/album.js` saves a photo as a description, not as a picture, and draws it again. Its `settings` list has no lake and no gallery yet, and a frame needs a new field that `clean()` checks.
-
-**My pet** (`personalRoom === "pets"` in `src/ui-personal.js`). Now it is a list: choose, play, brush, rest, sit. An idea for it:
-
-- Tap the pet to pet it. Tap the brush, the ball or the bed in the room to use it.
-- The pet can walk away, and that is fine.
-- Keep everything it can do today: six kinds of pets, growing, tricks, "Just sit with my pet," coming along on outings, Pet school and the vet. The saved data (`practiceworld.pet.v1`, `src/pet-care.js`) stays as it is.
-- It never gets sick, sad or hungry because someone stayed away.
-
-**How to build them.** Commit `f3e4bc8` did this for the first three, so its file list is your checklist. The four code commits after it (`a469a12`, `bef84e2`, `9c94c1c`, `388e017`) fixed what it got wrong, so copy from main, not from that commit. In short:
-
-1. The rules go in a file without any drawing, like `src/hobby-rules.js`, with unit tests.
-2. The window comes from `hobbyPlay.open()` in `src/ui-hobby-play.js`. It gives you the picture on one side, a message under it, and "Play with buttons," which stays folded for a finger or a mouse and opens for a keyboard, a switch or eye gaze.
-3. A group in `src/loader.js`, a door and a tile in `src/doors.js`. Take the old line out of `doors` in `src/ui-pages.js`, or the activity is there twice.
-4. The old way in keeps working. `openRecreation("fishing")` now opens the window. The town square (`src/ui-explore.js`), the recreation center (`src/ui-downtown.js`) and search have their own ways in.
-5. Take the old version out, with its tests and styles, so there is one.
-
-**It is finished when** a finger alone can do everything, a keyboard alone can do everything and never loses its place, nothing is timed or graded, it works at 320 pixels and with larger text, and the name on the tile is the name on the screen.
-
-### Small things that are left
-
-- Bowling has two names: "Go bowling" on its tile, "Bowling lounge" on its window and in town. One of them should go.
-- Search doesn't find Make a mosaic by "creative studio" or Potted plants by "community garden," their old names. The words are in `scripts/search-list.js`.
-- The saved pictures and the tour film are from `bdefdf4`, just before the new names. Make them again after the next change to the look, not before.
-
-### What Sean asked for today
-
-- **Four pictures on a page, what someone uses most first, the rest under See more.** Claude added two things to that: favorites come before the most used, and the order never changes while someone is using the app.
-- **Different names for activities that look alike.** He doesn't see them as doubles. Each got a name and a first line that say what is different. Ask him before joining or removing any.
-- **No clunky buttons for what a finger or a mouse can already do.** Claude folded the arrow buttons away instead of removing them, because some people can't play without them.
-
-### What went wrong today, so it doesn't again
-
-- **A ball froze on its first frame.** The clock of `requestAnimationFrame` can start just before the tap, which made the first step negative. `hobbyPlay.move()` handles it, so use that.
-- **The checks passed, and the angler was still cut in half** at the edge of the picture. Look at a new screen on the live site before calling it done.
-- **Redrawing the buttons drops the keyboard's place.** After `replaceChildren`, move the focus to the button that took the old one's place, as `actions()` does in `src/ui-fishing.js`.
-- **In browser tests:** `reducedMotion` goes inside `contextOptions`. A window has a second, hidden `role="status"`, so look for `.hobby-say`. A picked choice counts its ✓ as part of its name, so don't match it exactly.
-- **"Save the new pictures" and "Tour video" push to main** when they finish. Don't push code while one of them runs.
+**Next:** after the checks pass, verify the two new screens in the deployed version and refresh the Screenshots / Tour video workflows (they write to main, so run them serially). If a check fails, fix it without weakening the assertion. Then make Mosaic and Potted plants touch-first, retaining both distinct experiences and their existing behavior. Keep the 26 old branches and two draft PRs untouched unless Sean says otherwise. AccessFlow remains off limits.
 
 ## The app in a minute
 
@@ -157,7 +114,7 @@ Team files from staff hold a code instead of a name. They are read into the view
 [After item 500](roadmap/after-500.md) has the order. In short:
 
 1. Fix what Sean finds on his phone.
-2. The Play screens that are still rows of buttons: the photography walk and My pet first (**Pick up here** has the details), then Make a mosaic and Potted plants.
+2. Make a mosaic and Potted plants: continue the touch-first hobby work after verifying the photography walk and My pet (**Pick up here**).
 3. The older café, groceries, room and picnic are close to newer ones. **Ask Sean before joining or removing any.** He wants activities that look alike to stay, each with a name that says what is different: Beat maker and Write a melody, Paint studio and Make a mosaic, My garden and Potted plants, My pet and Play with a pet.
 4. Load the styles and the stories of a big part when that part opens.
 5. Ten states have an open question: AR, GA, IA, MI, NC, NV, OR, TX, UT and VT. Look again in the new year, at official pages only.

@@ -10,6 +10,7 @@
  * @returns {void} Changes personalRoom/mode, clears the room-local draft and renders.
  */
 function openPersonal(id) {
+  if (id === "pets") return openMyPet();
   personalRoom = id;
   personalPaused = false;
   personalDraft = [];
@@ -26,7 +27,6 @@ function renderPersonal() {
       apartment: "My apartment",
       garden: "Potted plants",
       studio: "Make a mosaic",
-      pets: "My pet",
       festival: "Community events",
       album: "Adventure album"
     },
@@ -58,7 +58,6 @@ function renderPersonal() {
   const about = {
     garden: "Five pots. Plant, water and pick. These grow right away.",
     studio: "Pick a color, then tap the tiles. Your mosaic can hang in the gallery.",
-    pets: "Pick a pet that stays with you. It grows, and it learns tricks.",
     festival: "Town wallet: $" + personal.wallet
   }[personalRoom];
   if (about) p.append(el("p", about));
@@ -156,77 +155,6 @@ function renderPersonal() {
       rec = recreation.transition(rec, { type: "saveArt", tiles: personal.painting });
       announce("Mosaic saved to your gallery.");
     });
-  } else if (personalRoom === "pets") {
-    // Pets 2.0: the chosen companion and its care are saved; growth and tricks come from pet-care.js.
-    let pet = petCare.load();
-    if (!personal.pet && pet.kind) personal = personalWorld.transition(personal, { type: "pet", id: pet.kind });
-    if (personal.pet !== pet.kind) {
-      pet = petCare.choose(pet, personal.pet);
-      petCare.save(pet);
-    }
-    scene.append(hobbyStage.petRoom(personal.pet, personal.petAction));
-    scene.append(
-      el(
-        "div",
-        personal.pet
-          ? { cat: "🐈", dog: "🐕", rabbit: "🐇", bird: "🐦", "guinea pig": "🐹", turtle: "🐢" }[personal.pet] + " " + personal.pet
-          : "Choose a pet, or just visit.",
-        "pet-display"
-      )
-    );
-    if (personal.petAction)
-      scene.append(
-        el(
-          "p",
-          { play: "Your pet played with you.", brush: "You gently brushed your pet.", rest: "Your pet is resting." }[personal.petAction]
-        )
-      );
-    for (const id of personalWorld.pets) add("Choose " + id, () => act("pet", id), personal.pet === id);
-    if (personal.pet) {
-      for (const id of ["play", "brush", "rest"])
-        add({ play: "Play with my pet", brush: "Brush my pet", rest: "Let my pet rest" }[id], () => {
-          const r = petCare.care(petCare.load(), id);
-          petCare.save(r.state);
-          if (r.trick) announce("Your " + personal.pet + " learned a trick: " + r.trick[1] + "!");
-          act("petAction", id);
-        });
-      add("Just sit with my pet", () => {
-        const word = petCare.near(personal.pet, new Date());
-        announce(word);
-        const say = info.querySelector(".pet-near") || el("p", undefined, "pet-near");
-        say.textContent = word;
-        info.prepend(say);
-      });
-      add("No pet", () => act("pet", null));
-      const grown = petCare.stage(pet.careDays.length),
-        known = petCare.learned(pet.plays);
-      const info = el("div", undefined, "pet-growth");
-      info.append(
-        el("p", "Stage: " + grown + " · Cared for on " + pet.careDays.length + " day" + (pet.careDays.length === 1 ? "" : "s") + "."),
-        el(
-          "p",
-          (known.length ? "Tricks: " + known.map(t => t[1]).join(", ") + "." : "Play together to teach a first trick.") +
-            " It’s glad to see you, whenever you come.",
-          "vs-note"
-        )
-      );
-      const bring = el("label", "Bring my pet on outings to the park and town"),
-        box = el("input");
-      box.type = "checkbox";
-      box.id = "pet-bring";
-      box.checked = pet.bring;
-      box.onchange = () => {
-        petCare.save({ ...petCare.load(), bring: box.checked });
-        announce(box.checked ? "Your pet will come along on outings." : "Your pet will stay home.");
-      };
-      bring.prepend(box);
-      info.append(
-        bring,
-        button("Pet school", () => openPetSchool()),
-        button("A visit to the vet", openVetVisit)
-      );
-      scene.append(info);
-    }
   } else if (personalRoom === "festival") {
     scene.append(hobbyStage.event(personal.event), el("p", personal.event || "Morgan: Would you like to explore a community event?"));
     for (const id of personalWorld.events) add(id, () => act("event", id), personal.event === id);

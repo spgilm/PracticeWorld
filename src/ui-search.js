@@ -44,6 +44,8 @@ function searchEntries() {
     "make-story": "write own custom create",
     paint: "draw color art brush stamp coloring picture",
     fishing: "lake fish hobby trout bass",
+    photo: "camera pictures photography hobby",
+    "pet-room": "dog cat rabbit animal tricks lounge room",
     golf: "hobby sport putt mini golf windmill",
     bowling: "hobby sport pins lane strike friend morgan",
     comic: "cartoon draw speech bubbles joke funny",

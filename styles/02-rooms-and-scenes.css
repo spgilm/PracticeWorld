@@ -502,7 +502,7 @@ display:none}
 .paint-canvas{display:grid;grid-template-columns:repeat(4,minmax(44px,1fr));gap:6px;width:min(100%,400px);padding:8px;background:#fffaf0;border:3px solid #7f796b;border-radius:12px}
 .paint-tile{min-height:64px;aspect-ratio:1;overflow-wrap:anywhere;font-size:0.78rem;padding:4px;border:2px solid #34483e}
 .paint-cream{background:#fff4dc;color:#173d35}.paint-teal{background:#216c62;color:#fff}.paint-blue{background:#305f91;color:#fff}.paint-plum{background:#754d81;color:#fff}.paint-gold{background:#edc461;color:#173d35}.paint-green{background:#a8c599;color:#173d35}
-.pet-display,.memory-card{padding:18px;background:#fffaf0;border:2px solid #798c7f;border-radius:12px;font-size:1.2rem;overflow-wrap:anywhere}
+.memory-card{padding:18px;background:#fffaf0;border:2px solid #798c7f;border-radius:12px;font-size:1.2rem;overflow-wrap:anywhere}
 .shared-aac{border:2px solid #57796e;border-radius:14px;padding:12px;margin:12px 0}.shared-aac .board{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:6px}.shared-aac button{min-height:48px}.shared-aac input{max-width:100%}
 /* Communication tools and Play preferences are native <dialog>s (like Audio settings): a focused modal instead of a panel that pushes the rest of the home screen down. */
 dialog.shared-aac{max-width:560px;width:calc(100% - 32px);max-height:calc(100vh - 32px);overflow-y:auto;margin:auto}

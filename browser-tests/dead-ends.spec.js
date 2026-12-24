@@ -8,7 +8,7 @@ const noErrors=page=>{ const errors=[]; page.on("pageerror",e=>errors.push(e.mes
 test("a hobby opened from search or a link can still go back to town",async({page})=>{
   const errors=noErrors(page);
   await page.goto(url);
-  for(const [open,id] of [["openRecreation","photo"],["openRecreation","transit"],["openPersonal","garden"],["openPersonal","apartment"],["openCenter",""],["openDowntown",""]]){
+  for(const [open,id] of [["openRecreation","transit"],["openPersonal","garden"],["openPersonal","apartment"],["openCenter",""],["openDowntown",""]]){
     await page.goto(url);
     await page.evaluate(([f,x])=>window[f](x||undefined),[open,id]);
     await page.getByRole("button",{name:/^Return to town/}).first().click();
@@ -17,6 +17,15 @@ test("a hobby opened from search or a link can still go back to town",async({pag
   expect(errors).toEqual([]);
 });
 
+test("the photo walk opened from a link closes back to the original page",async({page})=>{
+  const errors=noErrors(page);
+  await page.goto(url);
+  await page.evaluate(()=>openRecreation("photo"));
+  const d=page.getByRole("dialog",{name:"Photography walk"});
+  await d.getByRole("button",{name:"Close Photography walk"}).click();
+  await expect(d).toHaveCount(0);
+  expect(errors).toEqual([]);
+});
 test("closing the avatar editor works when it was opened twice",async({page})=>{
   const errors=noErrors(page);
   await page.goto(url);

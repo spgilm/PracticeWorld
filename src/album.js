@@ -35,7 +35,9 @@ const photoAlbum = (() => {
     "thriftstore",
     "trainstation",
     "ward",
-    "office"
+    "office",
+    "lake",
+    "gallery"
   ];
   const pad = n => String(n).padStart(2, "0");
   function clean(list) {
@@ -48,6 +50,8 @@ const photoAlbum = (() => {
           typeof p.key === "string" &&
           settings.includes(p.setting) &&
           typeof p.caption === "string" &&
+          (p.frame === undefined || ["left", "center", "right"].includes(p.frame)) &&
+          typeof p.date === "string" &&
           /^\d{4}-\d{2}-\d{2}$/.test(p.date)
       )
       .map(p => ({
@@ -55,7 +59,8 @@ const photoAlbum = (() => {
         setting: p.setting,
         cast: Array.isArray(p.cast) ? p.cast.filter(n => typeof n === "string" && /^[A-Za-z]{2,12}$/.test(n)).slice(0, 3) : [],
         caption: p.caption.slice(0, 140),
-        date: p.date
+        date: p.date,
+        ...(p.frame === undefined ? {} : { frame: p.frame })
       }))
       .slice(0, MAX);
   }

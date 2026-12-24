@@ -53,7 +53,7 @@ A file named `ui-….js` draws screens. The others hold rules, words or pictures
 | [front-door.js](../src/front-door.js) | Front door: who is visiting, and where they land. Pure. |
 | [guide.js](../src/guide.js) | Gus, the town guide: tips and what's new. Pure. |
 | [personal-world.js](../src/personal-world.js) | Session-local shared wallet, apartment, garden, bowling, pet, souvenir and collection state. Fictional purchases are bounded and reversible choices remain available. |
-| [recreation.js](../src/recreation.js) | Untimed transit, music, art, photos and accessibility state. Fishing, golf and bowling are in hobby-rules.js. Collections are bounded and actions optional. |
+| [recreation.js](../src/recreation.js) | Untimed transit, music, art and accessibility state. Fishing, golf and bowling are in hobby-rules.js. Collections are bounded and actions optional. |
 | [keep-place.js](../src/keep-place.js) | When a screen is drawn again after an action, the keyboard, screen reader and switch highlight stay on the control that was used, and what changed is said out loud. Without this, every "Cast line" would throw people back to the title. |
 | [downtown.js](../src/downtown.js) | Nine-position fictional street, direct building approaches and voluntary invitations. Entry requires proximity; pause blocks movement. |
 | [learner-dialogue.js](../src/learner-dialogue.js) | Small learner-first authored graphs. Nodes are the other character's words; edges are the player's replies. Preserve role and reachable endings. |
@@ -316,6 +316,19 @@ A file named `ui-….js` draws screens. The others hold rules, words or pictures
 | File | What it is |
 | --- | --- |
 | [ui-bowling.js](../src/ui-bowling.js) | Bowling: tap the pins you want to hit. Alone, or taking turns with Morgan. The rules are in hobby-rules.js. |
+
+### Photography walk (`photography`)
+
+| File | What it is |
+| --- | --- |
+| [photo-walk.js](../src/photo-walk.js) | The fictional photography walk: named frames and an explicit permission decision before a portrait can be kept. |
+| [ui-photo-walk.js](../src/ui-photo-walk.js) | Explore illustrated places, frame a view by touching the scene, and keep only the photos you choose. |
+
+### My pet (`myPet`)
+
+| File | What it is |
+| --- | --- |
+| [ui-my-pet.js](../src/ui-my-pet.js) | A companion room with things to touch and the same actions available as native buttons. |
 
 ### Paint studio (`paintStudio`)
 

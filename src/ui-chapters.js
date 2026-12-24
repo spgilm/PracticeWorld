@@ -242,11 +242,9 @@ function openVetVisit() {
 function openPhotoAlbum() {
   const dialog = dayWorkspace.open("Photo album");
   dialog.classList.add("lessons", "photo-album");
-  const photos = photoAlbum.load();
+  let photos = photoAlbum.load();
   if (!photos.length) {
-    dialog.append(
-      el("p", "No photos yet. Go to a town event, finish a story chapter or visit a place, and a photo is saved here.", "vs-note")
-    );
+    dialog.append(el("p", "No photos yet. Try Photography walk, a town event, a story chapter or a visit to a place.", "vs-note"));
     return;
   }
   const PER = 6;
@@ -261,7 +259,29 @@ function openPhotoAlbum() {
     const pages = Math.ceil(photos.length / PER),
       slice = photos.slice(page * PER, page * PER + PER);
     where.textContent = "Page " + (page + 1) + " of " + pages + " · " + photos.length + " photo" + (photos.length > 1 ? "s" : "");
-    shelf.replaceChildren(...slice.map(photoCard));
+    shelf.replaceChildren(
+      ...slice.map(photo => {
+        const card = photoCard(photo);
+        if (photo.frame)
+          card.append(
+            button("Remove photo: " + photo.caption, () => {
+              photos = photoAlbum.load().filter(p => p.key !== photo.key);
+              photoAlbum.save(photos);
+              page = Math.max(0, Math.min(page, Math.ceil(photos.length / PER) - 1));
+              if (!photos.length) {
+                shelf.replaceChildren(el("p", "No photos yet."));
+                where.textContent = "0 photos";
+                nav.replaceChildren();
+                dialog.querySelector("h2").focus();
+              } else {
+                show();
+                (shelf.querySelector("button") || dialog.querySelector("h2")).focus();
+              }
+            })
+          );
+        return card;
+      })
+    );
     const prev = button("Previous page", () => {
         page--;
         show();
@@ -284,7 +304,20 @@ function openPhotoAlbum() {
 /** One picture with its caption and date. */
 function photoCard(photo) {
   const fig = el("figure", undefined, "album-photo");
-  const art = sceneWithPeople(photo.setting, "album-scene", photo.cast);
+  const art = photo.frame
+    ? sceneWithPeople(
+        photo.setting,
+        "album-scene",
+        photo.cast.map(name => ({ name })),
+        { phase: "day", season: "none" }
+      )
+    : sceneWithPeople(photo.setting, "album-scene", photo.cast);
+  if (photo.frame) {
+    art.querySelectorAll(".scene-pet").forEach(pet => pet.remove());
+    art.setAttribute("viewBox", ["left", "center", "right"].indexOf(photo.frame) * 240 + " 0 240 360");
+    art.setAttribute("preserveAspectRatio", "xMidYMid meet");
+    art.classList.add("album-framed");
+  }
   fig.append(art, el("figcaption", photo.caption + " · " + photoAlbum.when(photo.date)));
   return fig;
 }
