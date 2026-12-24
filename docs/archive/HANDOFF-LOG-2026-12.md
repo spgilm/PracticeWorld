@@ -1,8 +1,12 @@
-# Handoff log · December 21 to 23, 2026
+# Handoff log · December 21 to 24, 2026
 
 **History, word for word.** This is what each session wrote for the next one, newest first. It was moved here on December 23, 2026, when [the handoff](../PHASE_8_HANDOFF.md) became a short guide to how things are now. Where the two differ, the guide is right.
 
 This checkpoint covers the transfer from Claude through the Phase 8 Codex passes. [Current main](https://github.com/spgilm/PracticeWorld/commits/main/) and [GitHub Actions](https://github.com/spgilm/PracticeWorld/actions/workflows/test.yml?query=branch%3Amain) take priority over this snapshot. Read [CLAUDE.md](../../CLAUDE.md) for working preferences and [the full roadmap](../ROADMAP.md) for decisions.
+
+## Story pictures · December 24, 2026 (Codex)
+
+- Kits load the extra rooms. Speakers now appear in stories and chapters, and the block party has tables, lights and no traffic. It uses the outdoor talk board. Added coverage for all three fixes.
 
 ## Handed to ChatGPT · December 24, 2026, 1 pm (Claude)
 

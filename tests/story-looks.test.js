@@ -70,3 +70,33 @@ test("the hour in the picture is the hour in the words",()=>{
   // "Inside it's dark" is about the room. Dark clouds at noon aren't night.
   assert.equal(acting.hour(stories.find(s=>s.id==="skill-out-storm"),["start"]),"day");
 });
+
+test("kits load the art for their rooms before they open",()=>{
+  const loader=require("../src/loader.js"), {kits}=require("../src/kit-areas.js");
+  const extra=kits.filter(kit=>Object.hasOwn(rooms,kit.setting));
+  assert.ok(extra.length,"expected kits with extra rooms");
+  const files=loader.order("kits").flatMap(name=>loader.lazy[name]);
+  assert.ok(files.includes("src/town-art.js"),extra.map(kit=>kit.id).join(", "));
+});
+
+test("a named speaker is in the picture on every path, except for calls and messages",()=>{
+  const remote=new Set(["boss-schedule gone","ride-noshow call","dl-wrong call"]);
+  const person=p=>typeof p==="string"?p:p.name;
+  const names=new Set(all.flatMap(story=>story.cast||[]).map(person));
+  const missing=new Set();
+  for(const s of steps){
+    if(remote.has(s.step.replace(/^skill-/,""))) continue;
+    for(const match of s.text.matchAll(/\b(?:([A-Z][a-z]+) (?:says|asks)|(?:says|asks) ([A-Z][a-z]+))\b/g)){
+      const name=match[1]||match[2];
+      if(names.has(name)&&!s.cast.some(p=>person(p)===name)) missing.add(s.step+" "+name);
+    }
+  }
+  assert.deepEqual([...missing],[]);
+});
+
+test("the block party has a street to itself",()=>{
+  const {setting}=require("../src/town-events.js").find("block");
+  assert.ok(placeKinds.includes(setting)&&outdoors.kinds.includes(setting));
+  assert.doesNotMatch(outdoors.draw(setting),/anim-pass/);
+  assert.match(outdoors.draw("street"),/anim-pass/);
+});

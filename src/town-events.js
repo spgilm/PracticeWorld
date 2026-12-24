@@ -125,7 +125,7 @@ const townEvents = (() => {
         id: "block",
         title: "Block party",
         months: [5, 6, 7, 8, 9],
-        setting: "street",
+        setting: "blockparty",
         cast: ["Ray", "Amina"],
         blurb: "The street is closed to cars. There are long tables and music."
       },

@@ -312,7 +312,7 @@ const aacBoards = (() => {
     salon: ["salon"],
     gym: ["gym", "bowling"],
     theater: ["theater"],
-    outside: ["park", "yard", "garden"]
+    outside: ["park", "yard", "garden", "blockparty"]
   };
   /** The place list that fits a scene, such as "cafe" for a restaurant, or null when no list fits. */
   const placeFor = setting => Object.keys(near).find(k => near[k].includes(setting)) || null;

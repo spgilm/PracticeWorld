@@ -311,7 +311,7 @@ const practiceLoader = (() => {
     street: ["placeSounds", "games", "picks", "stories", "mainStreet"],
     health: ["picks"],
     rights: ["picks", "games", "townArt"],
-    kits: ["picks", "games"],
+    kits: ["picks", "games", "townArt"],
     skillsTried: ["stories"],
     celebrations: ["picks"],
     lessons: ["conversations", "storyPaths"],

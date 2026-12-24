@@ -11,6 +11,12 @@ const storyPathsChapters = (() => {
   const or = (next, feedback, more) => ({ next, feedback, ...more });
   const me = ["Player"];
   return Object.freeze({
+    "mc-faith": {
+      "listened~": { at: "home", with: ["Casey"] },
+      "nope~": { at: "home", with: ["Lena"] }
+    },
+    "sh-4": { "nexttime~": { at: "home", with: ["Andre"] } },
+    "sh-5": { "yes~": { at: "home", with: ["Andre", "Rosa"] } },
     /* ── My first job ── */
     "fj-1": {
       "start.0": [or("busy", "Pat’s radio buzzes. “Hold on. Someone needs me up front.”")],

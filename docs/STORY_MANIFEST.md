@@ -290,7 +290,7 @@ Each row: how long the story is, where it happens, who is in it, which talk boar
 | Story | Choices | Endings | Places | People | Talk board | Also |
 | --- | --- | --- | --- | --- | --- | --- |
 | Someone I like is leaving | 2–3 | 3 | home | Dana, Robin | home | F |
-| Moving to a new home | 2–3 | 5 | home | just you | home | F |
+| Moving to a new home | 2–3 | 5 | home | Lena | home | F |
 | My cat died | 2–3 | 4 | home, street | Rosa | home, bus | F |
 | My grandfather died | 2–3 | 5 | home | Taylor | home | F |
 | My friend is moving away | 2–4 | 4 | cafe | Omar | cafe | F |
@@ -528,12 +528,12 @@ Hands-on activities: Try it yourself: an inbox, settings and permissions.
 
 | Story | Choices | Endings | Places | People | Talk board | Also |
 | --- | --- | --- | --- | --- | --- | --- |
-| The words are too small | 2–4 | 4 | restaurant, home, eyeclinic | Mei | cafe, home, doctor | F |
+| The words are too small | 2–4 | 4 | restaurant, home, eyeclinic | Mei, Rosa | cafe, home, doctor | F |
 | Everyone mumbles now | 2–5 | 4 | home, clinic | Omar | home, doctor | F |
 | The boxes got heavier | 2–4 | 5 | warehouse, home, office | Pat | work, home | F |
 | Do I want to stop working? | 3–5 | 4 | store, office | Walt | store, work | F |
 | A cane? Me? | 3–5 | 5 | street, home, clinic | Ray, Riley | bus, home, doctor | F |
-| “Aren’t you cute!” | 2–3 | 4 | cafe, street | Taylor | cafe, bus | F |
+| “Aren’t you cute!” | 2–3 | 4 | cafe, street | Taylor, Mei | cafe, bus | F |
 | The pot on the stove | 3–5 | 3 | kitchen, clinic | Rosa, Riley | work, doctor | F |
 | Up three times a night | 2–6 | 3 | home, kitchen, clinic | Riley | home, work, doctor | F |
 
@@ -558,7 +558,7 @@ Hands-on activities: Try it yourself: share costs and a home.
 | --- | --- | --- | --- | --- | --- | --- |
 | My friend fell | 2–4 | 4 | park | Ray | outside | F |
 | The new person at work | 2–6 | 3 | store | Sofia, Walt | store | F |
-| My neighbor is sick | 2–5 | 3 | hallway, store | Lena | home, store | F |
+| My neighbor is sick | 2–5 | 3 | hallway, store, home | Lena | home, store | F |
 | “Please don’t tell anyone” | 3 | 4 | cafe | Nia | cafe | F |
 | I said yes too many times | 2–4 | 4 | home | Omar | home | F |
 | Taking care of her cat | 3–4 | 3 | home | Casey | home | F |
@@ -577,7 +577,7 @@ Hands-on activities: Try it yourself: what staff may do, and a backup plan.
 | I want someone else to help me | 2–4 | 4 | office | Taylor | work | F |
 | She’s on her phone again | 2–5 | 3 | park, home | Casey | outside, home | F |
 | Are we friends? | 3–4 | 3 | home | Kwame | home | F |
-| “Can you lend me twenty?” | 2–5 | 4 | home | Drew | home | F |
+| “Can you lend me twenty?” | 2–5 | 4 | home | Drew, Taylor | home | F |
 | What’s in my plan? | 2–4 | 4 | office | Taylor | work | F |
 
 ## When a message goes wrong
@@ -590,7 +590,7 @@ Hands-on activities: Try it yourself: messages, warnings and settings.
 | I sent it to the wrong person | 2–4 | 3 | home, office | Pat | home, work | F |
 | Can you share your screen? | 2–4 | 3 | home | Priya | home | F |
 | “Your computer has a virus!” | 2–4 | 3 | library | just you | center | F |
-| The group chat won’t stop | 2–3 | 3 | home | just you | home | F |
+| The group chat won’t stop | 2–3 | 3 | home, centerhall | Lena | home, center | F |
 | Everything moved! | 2–4 | 4 | home | just you | home | F |
 | My talk app won’t open | 2–4 | 3 | cafe | Mei | cafe | F |
 

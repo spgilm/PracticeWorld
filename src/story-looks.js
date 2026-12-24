@@ -25,9 +25,14 @@ const storyLooks = (() => {
       "ride~": home
     },
     "dg-gone": story("stop"),
-    "boss-schedule": { "ride~": at("pickup", ["Alex"]), "stuck~": { ...at("stop", me), hour: "night" } },
-    "boss-dayoff": { "fixed~": { hour: "night" } },
-    "wk-shift": { "swap~": at("breakroom", ["Lee"]), "missed~": at("stop", me) },
+    "boss-schedule": { "talk2~": at("store", ["Pat"]), "ride~": at("pickup", ["Alex"]), "stuck~": { ...at("stop", me), hour: "night" } },
+    "boss-dayoff": { "early~": at("store", ["Pat"]), "fixed~": { hour: "night" } },
+    "wk-shift": {
+      "sunday~": at("store", ["Pat"]),
+      "costly~": at("store", ["Pat"]),
+      "swap~": at("breakroom", ["Lee"]),
+      "missed~": at("stop", me)
+    },
     "mc-alone": {
       "*": { hour: "day" },
       "together~": { season: "summer", hour: "evening" },
@@ -48,9 +53,25 @@ const storyLooks = (() => {
       "wrongvan~": at("pickup", me)
     },
     // A corner with a crossing.
-    "out-crossing": story("crossing"),
+    "out-crossing": { ...story("crossing"), "fixed~": at("crossing", ["Nia"]) },
     "saw-crash": story("crossing"),
     "lost-officer": { ...story("street"), "ride~": at("pickup", me) },
+    // Show who's speaking, and change the scene back when the conversation ends.
+    "cust-checklist": { "blame~": at("hallway", ["Walt", "Lee"]) },
+    "rights-disclose": { "sorry~": at("office", ["Pat"]) },
+    "salon-pay": { "noshow~": at("salon", ["Andre"]) },
+    "boss-feedback": { "good~": at("store", ["Pat"]), "seen~": at("store", ["Pat"]) },
+    "moving-away": { "met~": at("home", ["Lena"]) },
+    "out-library": { "desk~": at("library", ["Morgan"]), "audio~": home },
+    "out-volunteer": { "empty~": at("centerhall", ["Sam"]) },
+    "old-sweetie": { "manager~": at("cafe", ["Mei"]) },
+    "lw-ask": { "how~": at("home", ["Jordan"]) },
+    "hp-sick": { "bring~": at("home", ["Lena"]) },
+    "st-money": { "taylor~": at("home", ["Taylor"]) },
+    "ms-group": { "leftgroup~": at("centerhall", ["Lena"]) },
+    "cf-rush": { "guess~": at("cafe", ["Walt"]) },
+    "cf-walt": { "sit~": at("cafe", ["Walt", "Sofia"]) },
+    "dl-wrong": { "wave~": at("street", ["Priya"]) },
     // Breaks at work.
     "co-lunch": story("breakroom"),
     "co-microwave": story("breakroom"),
@@ -87,13 +108,13 @@ const storyLooks = (() => {
       "nextday~": at("checkout", ["Mei"])
     },
     "hv-notice": { "nexttime~": home },
-    "lw-ending": { "safe~": at("home", ["Rosa"]) },
+    "lw-ending": { "tell~": at("home", ["Jordan"]), "safe~": at("home", ["Rosa"]) },
     "st-phone": { "home~": home, "looks~": at("park", ["Casey"]), "boss~": at("park", ["Casey"]) },
     "cp-private": { "scan~": at("home", ["Ray"]) },
     "hp-cat": { "day2~": home },
     "fw-party": { "quiet~": at("park", ["Alex", "Taylor"]) },
     "mc-sign": { "no~": at("street", me) },
-    "old-words": { "newpair~": at("restaurant", me) },
+    "old-words": { "told~": at("home", ["Rosa"]), "newpair~": at("restaurant", me) },
     "fire-alarm": { "stairs~": at("street", ["Pat"]) },
     "out-three": { "early~": { season: "rain" }, "quiet~": home },
     // The weather the words speak of.

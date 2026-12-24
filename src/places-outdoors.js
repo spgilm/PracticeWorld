@@ -343,6 +343,25 @@ const outdoorArt = (() => {
     rect(111, 21, 6, 5, "#ffe9b0", 2) +
     rect(3, 21, 5, 5, "#c9503f", 2);
   const mainStreet = (season, shops) => shopRow(season === "winter", shops) + roadside(season === "winter", 266) + furniture(season, 238);
+  /** Long tables on the closed road, leaving an aisle between them. */
+  function blockParty(season, shops) {
+    const table = cloth =>
+      rect(14, 0, 10, 38, wood, 2) +
+      rect(260, 0, 10, 38, wood, 2) +
+      rect(0, -6, 284, 26, cloth, 4) +
+      rect(0, -10, 284, 10, paper, 4) +
+      repeat(5, i => at(18 + i * 54, -10, oval(0, 0, 15, 4, "#d4e4ef") + rect(18, -16, 11, 17, gold, 3)));
+    return mainStreet(season, shops) + at(16, 270, table(teal)) + at(420, 270, table("#b04b3e"));
+  }
+  /** Lights hang in a shallow curve above the guests, lit even after dark. */
+  const partyLights =
+    line("M0 16Q360 108 720 16", ink, 4) +
+    repeat(15, i => {
+      const t = (i + 0.5) / 15,
+        x = 720 * t,
+        y = 16 + 184 * t * (1 - t);
+      return at(x, y, rect(-4, -2, 8, 12, ink, 2) + circle(0, 14, 9, [lit, "#fff6df", "#ffac93"][i % 3]));
+    });
   /** A corner with a painted crossing. */
   const crossing = (season, shops) =>
     shopRow(season === "winter", shops) +
@@ -675,6 +694,7 @@ const outdoorArt = (() => {
     line(Array.from({ length: 70 }, (_, i) => `M${(i * 83 + 17) % 720} ${(i * 61) % 340}l-5 17`).join(""), "#dcebf5", 1.8, see(0.62));
   const fronts = {
     street: mainStreet,
+    blockparty: blockParty,
     crossing,
     pickup: mainStreet,
     bus: busStop,
@@ -684,10 +704,10 @@ const outdoorArt = (() => {
     yard
   };
   /** Scenes with the five shops behind the road. */
-  const alongShops = kind => ["street", "crossing", "pickup"].includes(kind);
+  const alongShops = kind => ["street", "blockparty", "crossing", "pickup"].includes(kind);
   /**
    * A whole outdoor scene, 720 by 360.
-   * @param {string} kind street, crossing, pickup, bus (it has come), stop (it hasn't), park, garden or yard.
+   * @param {string} kind street, blockparty, crossing, pickup, bus (it has come), stop (it hasn't), park, garden or yard.
    * @param {string} phase morning, day, evening or night.
    * @param {string} season winter, spring, summer, fall, rain (a summer day with a storm) or none.
    * @param {string} extra Art for things the town has gained, drawn in front of the shops.
@@ -713,6 +733,7 @@ const outdoorArt = (() => {
       lights(kind, phase, shops) +
       shade(nearby[kind]?.() || "", phase) +
       (kind === "crossing" ? wait : "") +
+      (kind === "blockparty" ? partyLights : "") +
       traffic(kind, phase) +
       (wet ? rain : weather(season, phase))
     );

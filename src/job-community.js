@@ -3523,6 +3523,7 @@ const jobCommunity = (() => {
 
   const placeKinds = [
     "street",
+    "blockparty",
     "crossing",
     "pickup",
     "park",
