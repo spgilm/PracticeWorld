@@ -12,7 +12,8 @@ test("Home and an activity open in time on a slow device",async({page})=>{
   await client.send("Emulation.setCPUThrottlingRate",{rate:4});
   await page.addInitScript(()=>{ globalThis.longTasks=[]; new PerformanceObserver(list=>{ for(const e of list.getEntries()) globalThis.longTasks.push([Math.round(e.startTime),Math.round(e.duration)]); }).observe({type:"longtask",buffered:true}); });
   await page.goto(url,{waitUntil:"commit"});
-  await page.locator('.main-menu button[data-page="play"]').waitFor();
+  // The menu is in the page itself. The first picture is drawn by the app.
+  await page.locator("#screen .page-tile").first().waitFor();
   const home=await page.evaluate(()=>Math.round(performance.now()));
   await page.waitForTimeout(1500);
   const settled=await page.evaluate(()=>Math.round(performance.now()));

@@ -26,7 +26,8 @@ async function visit(context) {
     bytes += e.encodedDataLength;
   });
   await page.goto(url, { waitUntil: "commit" });
-  await page.locator('.main-menu button[data-page="play"]').waitFor();
+  // The menu is in the page itself. The pictures are drawn by the app, so the first one means it has started.
+  await page.locator("#screen .page-tile").first().waitFor();
   const ready = await page.evaluate(() => Math.round(performance.now())),
     asked = requests,
     size = Math.round(bytes / 1024);

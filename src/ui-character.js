@@ -23,7 +23,7 @@ function characterRepairControls(send, replay) {
 
 // Original vector artwork is deliberately local, responsive and independent of speech availability.
 const avatarPalettes = Object.freeze({
-  Jordan: ["#b77e59","#342c29","#397e78","#344b5a","waves"],
+  Jordan: ["#b77e59","#342c29","#b8862f","#344b5a","waves"],
   Sam: ["#e2b18d","#815c43","#776aab","#414b5f","bob"],
   Alex: ["#986244","#292728","#456fa5","#32425c","short"],
   Morgan: ["#d4a17d","#51332b","#b56d49","#454b58","curls"],

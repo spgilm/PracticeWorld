@@ -62,7 +62,7 @@ function renderExplore() {
   };
   const hero = part("explore-hero"),
     heroActions = el("div", undefined, "explore-hero-actions");
-  hero.append(where, guidance("Choose an adjacent place to move. You decide whether to approach anyone."));
+  hero.append(where, guidance("Pick a place next to you to go there. You decide if you talk to anyone."));
   if (!spatialEnabled) hero.append(characterLocationPreview(here, roomGame.avatar));
   if (here.person)
     heroActions.append(
