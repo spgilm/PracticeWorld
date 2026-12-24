@@ -16,7 +16,7 @@ const conversations = (() => {
       {
         id: "cv-lunch",
         title: "Lunch with a coworker",
-        setting: "cafe",
+        setting: "breakroom",
         cast: ["Alex"],
         start: "a",
         nodes: {
@@ -66,7 +66,7 @@ const conversations = (() => {
       {
         id: "cv-neighbor",
         title: "A neighbor in the hall",
-        setting: "home",
+        setting: "hallway",
         cast: ["Nia"],
         start: "a",
         nodes: {
@@ -197,7 +197,7 @@ const conversations = (() => {
       {
         id: "cv-bus",
         title: "Small talk on the bus",
-        setting: "bus",
+        setting: "busride",
         cast: ["Kwame"],
         start: "a",
         nodes: {

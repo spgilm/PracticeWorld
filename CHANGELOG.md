@@ -20,6 +20,7 @@ Found while looking at every screen after it:
 - **Nobody stands in the road any more.** In the street and at the bus stop, people are on the sidewalk and the cars go by behind them.
 - **New places:** the inside of a bus, a break room at work, a corner with a crossing and a signal, a car that has come for you, and rain.
 - **The guided visit works on a phone at every stop.** At the practice story, its card was one letter wide.
+- **The card for a new sticker is smaller,** with an X in the corner like every window, so it covers less of what you are doing.
 
 ## December 23, 2026
 

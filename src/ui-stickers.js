@@ -69,7 +69,7 @@ const stickerView = (() => {
     const row = el("div", undefined, "sticker-card-row");
     row.append(art(B.find(ids[0])), el("p", (ids.length > 1 ? "New stickers: " : "New sticker: ") + names.join(", ")));
     const tools = el("div", undefined, "sticker-card-tools");
-    // Short words keep the card to two rows on a phone, so it covers less of the activity.
+    // Two short rows on a phone, so the card covers little of the activity. The X is where every window has it.
     let before = null;
     // Closing from the keyboard goes back to where the person was, not to the top of the page.
     const shut = () => {
@@ -81,7 +81,7 @@ const stickerView = (() => {
         card.remove();
         openStickerBook();
       }),
-      close = button("Close", shut);
+      close = button("×", shut, "sticker-card-close");
     card.addEventListener("focusin", e => {
       if (e.relatedTarget && !card.contains(e.relatedTarget)) before = e.relatedTarget;
     });
@@ -94,14 +94,14 @@ const stickerView = (() => {
     });
     book.setAttribute("aria-label", "Open sticker book");
     close.setAttribute("aria-label", "Close sticker");
+    row.append(close);
     tools.append(
+      book,
       button("Don’t show these", () => {
         celebrate.set("off");
         shut();
         announce("Stickers wait in the sticker book now. You can change this in Settings.");
-      }),
-      book,
-      close
+      })
     );
     card.append(row, tools);
     if (mode === "full") confetti(card);

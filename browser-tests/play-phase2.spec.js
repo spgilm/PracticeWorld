@@ -27,7 +27,10 @@ test("someone can say no to the sticker card right on the card, and what they ce
   // Both settings used the same key for a while, so choosing one wiped out the other.
   await page.evaluate(()=>localStorage.setItem("practiceworld.celebrate.v1",JSON.stringify({picks:["eid"],birthday:""}))); await page.reload();
   const keys=()=>page.evaluate(()=>["celebrate","holidays"].map(k=>localStorage.getItem("practiceworld."+k+".v1"))); expect((await keys())[0]).toBeNull(); expect((await keys())[1]).toContain("eid");
-  await page.evaluate(()=>practiceEvents.emit("game-tried",{id:"memory"})); await page.locator(".sticker-card").getByRole("button",{name:"Don’t show these"}).click(); await expect(page.locator(".sticker-card")).toHaveCount(0);
+  await page.setViewportSize({width:390,height:844}); await page.evaluate(()=>practiceEvents.emit("game-tried",{id:"memory"}));
+  // On a phone it is two short rows: the card must not hide what someone wants to press.
+  await expect.poll(async()=>(await page.locator(".sticker-card").boundingBox()).height).toBeLessThan(150);
+  await page.locator(".sticker-card").getByRole("button",{name:"Don’t show these"}).click(); await expect(page.locator(".sticker-card")).toHaveCount(0);
   await page.evaluate(()=>practiceEvents.emit("game-tried",{id:"find"})); await expect(page.locator(".sticker-card")).toHaveCount(0); expect((await keys())[0]).toBe("off"); expect((await keys())[1]).toContain("eid");
   // The stickers are in the book all the same.
   expect(await page.evaluate(()=>stickerView.count())).toBeGreaterThan(0);

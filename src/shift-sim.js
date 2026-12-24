@@ -286,7 +286,7 @@ const shiftSim = (() => {
         {
           id: "route",
           time: "9:30 AM",
-          setting: "street",
+          setting: "stop",
           cast: ["Lee"],
           title: "Route change",
           text: "The bus to the park is canceled. Lee uses a wheelchair and wants to see the options.",

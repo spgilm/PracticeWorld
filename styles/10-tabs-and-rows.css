@@ -67,7 +67,8 @@ body.wide-controls #screen :is(.play-board,.explore-hero-actions)>button,
 body.wide-controls .pw-workspace .day-actions>button{flex:none}
 /* A box to fill in under a list of buttons needs air above it. */
 .lesson-choices + .vs-field{margin-top:1rem}
-/* The three buttons on a new sticker. */
+/* The buttons on a new sticker: two in a row, and an X in the corner. */
+.sticker-card .sticker-card-close{flex:none; align-self:start; width:44px; margin:0 0 0 auto; padding:0; font-size:1.5rem; line-height:1; text-align:center}
 .sticker-card-tools{display:flex; flex-wrap:wrap; gap:.4rem; margin-top:.4rem}
 .sticker-card-tools button{
  flex:1 1 auto; min-width:min-content; min-height:44px; margin:0; padding:.35rem .5rem;

@@ -317,7 +317,7 @@ const practiceLoader = (() => {
     lessons: ["conversations", "storyPaths"],
     conversations: ["storyPaths"],
     academy: ["storyPaths"],
-    talk: ["conversations", "player"],
+    talk: ["conversations", "player", "townArt"],
     mainStreet: ["placeSounds", "stories", "chapters"],
     living: ["talk", "tools", "games"],
     supporter: ["stories", "chapters"],

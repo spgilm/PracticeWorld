@@ -212,7 +212,7 @@ const staffTalks = (() => {
     {
       id: "doctor",
       title: "A doctor who only talks to you",
-      setting: "office",
+      setting: "clinic",
       person: "Robin",
       other: "Priya",
       start: "start",

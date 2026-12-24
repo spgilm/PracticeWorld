@@ -1601,7 +1601,7 @@ const staffAcademy = (() => {
   course(
     "transport",
     "Vehicle and transportation safety",
-    "street",
+    "pickup",
     ["Drew"],
     "Check seat belt fit before moving the vehicle.",
     [
