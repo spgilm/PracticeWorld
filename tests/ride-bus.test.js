@@ -46,3 +46,14 @@ for(const [round,trip] of R.trips.entries()){
     assert.deepEqual(state,R.start((round+1)%2));
   });
 }
+
+test("someone with a wheelchair picks a place for their chair, on every ride",()=>{
+  let state=R.start(0,true); const tap=id=>{ state=R.choose(state,id).state; };
+  tap("watch"); assert.equal(R.view(state).words,"Bus 1 is here. You need bus 7.");
+  tap("wait"); assert.equal(R.view(state).words,"Bus 7 is here. This is your bus.");
+  tap("board"); tap("pay"); assert.equal(R.view(state).words,"Pick a place for your chair.");
+  tap("usual"); tap("ring"); tap("ride"); tap("off"); tap("next");
+  assert.equal(state.wheels,true);
+  tap("watch"); tap("board"); tap("pay"); assert.match(R.view(state).words,/^Your usual place is taken/);
+  assert.equal(R.choose(state,"usual").note,"Someone is here. Try another place.");
+});

@@ -409,22 +409,10 @@ const outdoorArt = (() => {
         : line("M207 250L192 306", paper, 8))
     );
   }
-  /** Two other people already in the crosswalk while the player waits at the curb. */
-  const neighbors = repeat(2, i =>
-    at(
-      260 + i * 145,
-      156 + i * 14,
-      line("M0 67L-13 112M0 67L17 110", ink, 13) +
-        line("M-26 58L0 29L24 52", i ? teal : "#743e5b", 12) +
-        rect(-17, 21, 34, 56, i ? teal : "#743e5b", 12) +
-        circle(0, 6, 16, i ? "#955335" : "#e0a374") +
-        path("M-16 5Q-17 -15 0 -12Q17 -14 16 6Q2 -4 -16 5", ink)
-    )
-  );
   /** What stands in front of the street's trees. */
   const nearby = {
     pickup: () => at(424, 212, car("#3f7fa6"), 2.35),
-    crossing: state => trafficAtCorner(state) + rect(551, 128, 9, 196, "#33465c", 3) + (state?.crowd ? neighbors : "")
+    crossing: state => trafficAtCorner(state) + rect(551, 128, 9, 196, "#33465c", 3)
   };
   const theBus =
     rect(383, 112, 312, 136, teal, 22) +

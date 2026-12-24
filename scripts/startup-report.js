@@ -1,6 +1,7 @@
 "use strict";
 /**
- * How long Home takes on a slow phone, over and over, and how much of the page one tap redraws (roadmap items 475, 476 and 479).
+ * How long Home takes on a slow phone, over and over, how long it is from a tap to the first choice, and how much of the page one tap
+ * redraws (roadmap items 475, 476 and 479).
  * Runs in the "Page speed" workflow against the built site on the same machine: node scripts/startup-report.js [rounds]
  * One number says little, so each line has the middle value and the range.
  */
@@ -12,8 +13,11 @@ const PHONE = { offline: false, latency: 150, downloadThroughput: (1.6 * 1024 * 
 const middle = list => [...list].sort((a, b) => a - b)[Math.floor(list.length / 2)],
   line = (name, list, unit) => `| ${name} | ${middle(list)} ${unit} | ${Math.min(...list)} to ${Math.max(...list)} ${unit} |`;
 
-/** One visit: time until Home can be used, and what was asked for. */
-async function visit(context) {
+const phone = browser =>
+  browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
+
+/** One visit: time until Home can be used, and what was asked for. `then` goes on from there, still on the slow phone. */
+async function visit(context, then) {
   const page = await context.newPage(),
     client = await context.newCDPSession(page);
   let requests = 0,
@@ -30,12 +34,62 @@ async function visit(context) {
   await page.locator("#screen .page-tile").first().waitFor();
   const ready = await page.evaluate(() => Math.round(performance.now())),
     asked = requests,
-    size = Math.round(bytes / 1024);
+    size = Math.round(bytes / 1024),
+    more = then && (await then(page));
   // Let the page save its files for next time.
   await client.send("Network.emulateNetworkConditions", { ...PHONE, latency: 0, downloadThroughput: -1, uploadThroughput: -1 });
   await page.waitForLoadState("networkidle").catch(() => {});
   await page.close();
-  return { ready, asked, size };
+  return { ready, asked, size, more };
+}
+
+/** What someone looks for in Find something, and what they wait for: the first answer or card they can touch. */
+const FINDS = [
+  ["Pay and tip, a story", "Pay and tip", '[data-find="story:skill-salon-pay"]', "dialog[open] .lesson-answer"],
+  ["Memory match, an activity", "Memory match", '[data-find$=":memory"]', "dialog[open] .memory-card"]
+];
+/** Milliseconds from the finger on a search result until the first choice is drawn and can be used. */
+async function firstChoice(page, words, result, choice) {
+  await page.getByRole("button", { name: "Find something", exact: true }).click();
+  await page.locator("#find-box").fill(words);
+  await page.evaluate(choice => {
+    globalThis.untilChoice = new Promise((done, fail) =>
+      addEventListener(
+        "pointerdown",
+        () => {
+          const from = performance.now();
+          (function look() {
+            const ms = Math.round(performance.now() - from);
+            if ([...document.querySelectorAll(choice)].some(e => e.checkVisibility() && !e.disabled)) done(ms);
+            else if (ms > 60000) fail(Error("Never came: " + choice));
+            else requestAnimationFrame(look);
+          })();
+        },
+        { capture: true, once: true }
+      )
+    );
+  }, choice);
+  await page.locator(result).tap();
+  return page.evaluate(() => globalThis.untilChoice);
+}
+/** Each find has browsers of its own with two visits in each, so one doesn't get the other ready, and Home is measured apart. */
+async function choices(browser) {
+  const rows = [];
+  for (const [name, words, result, choice] of FINDS) {
+    const first = [],
+      again = [];
+    try {
+      for (let i = 0; i < rounds; i++) {
+        const context = await phone(browser);
+        for (const list of [first, again]) list.push((await visit(context, page => firstChoice(page, words, result, choice))).more);
+        await context.close();
+      }
+      rows.push(line(name + ": first visit", first, "ms"), line(name + ": second visit", again, "ms"));
+    } catch (error) {
+      rows.push(`| ${name} | not measured: ${String(error.message).split("\n")[0].slice(0, 80)} | |`);
+    }
+  }
+  return rows;
 }
 
 /** What one tap changes. "New" counts the elements that were made again; "there" is everything in the open window. */
@@ -108,12 +162,7 @@ async function taps(browser) {
     first = [],
     again = [];
   for (let i = 0; i < rounds; i++) {
-    const context = await browser.newContext({
-      viewport: { width: 390, height: 844 },
-      deviceScaleFactor: 2,
-      isMobile: true,
-      hasTouch: true
-    });
+    const context = await phone(browser);
     first.push(await visit(context));
     again.push(await visit(context));
     await context.close();
@@ -130,6 +179,12 @@ async function taps(browser) {
       line("First visit: downloaded", of(first, "size"), "KB"),
       line("Second visit: Home can be used", of(again, "ready"), "ms"),
       line("Second visit: downloaded", of(again, "size"), "KB"),
+      "",
+      `## From a tap in Find something to the first choice, ${rounds} times`,
+      "",
+      "| | Middle | Range |",
+      "|---|---|---|",
+      ...(await choices(browser)),
       "",
       "## What one tap makes again",
       "",

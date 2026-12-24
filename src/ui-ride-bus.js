@@ -4,7 +4,8 @@ function openRideBus() {
   const R = rideBus,
     { stage, side, keys, tell, dialog } = hobbyPlay.open("Ride the bus", "ride-bus");
   const draw = hobbyPlay.travelPicture(stage, keys, act);
-  let state = R.start();
+  const wheels = hobbyPlay.playerWheels();
+  let state = R.start(0, wheels);
   const heading = el("h3"),
     location = el("p"),
     story = button("I missed my bus stop", () =>
@@ -16,9 +17,10 @@ function openRideBus() {
   story.dataset.scan = "true";
   side.append(heading, location);
   const target = (id, name, tag, x, w, y = 95, h = 330, ty = 371) => ({ id, name, tag, x, y, w, h, ty });
-  const pole = target("pole", "Hold a pole", "Pole", 468, 200);
-  const next = target("ride", "Go to the next stop", "Next", 0, 340, 232, 196);
+  const pole = wheels ? target("pole", "The space by the pole", "Here", 468, 200) : target("pole", "Hold a pole", "Pole", 468, 200);
+  const next = target("ride", "Go to the next stop", "Go on", 0, 340, 232, 196);
   const ring = target("ring", "Ring the red button", "Ring", 454, 230, 87, 339);
+  const here = wheels ? "Here" : "Seat";
   /** The large areas include the object itself and its label. */
   function targets(v) {
     switch (state.step) {
@@ -33,8 +35,14 @@ function openRideBus() {
         return [target("pay", "Tap my card", "Tap", 184, 375, 32, 398)];
       case "settle":
         return [
-          target("usual", v.trip.taken ? "Usual seat, taken" : "My usual seat", v.trip.taken ? "Taken" : "Seat", 6, 180),
-          target("seat", "A free seat", "Seat", 211, 213),
+          target(
+            "usual",
+            (v.trip.taken ? "Usual " : "My usual ") + (wheels ? "place" : "seat") + (v.trip.taken ? ", taken" : ""),
+            v.trip.taken ? "Taken" : here,
+            6,
+            180
+          ),
+          target("seat", wheels ? "The space by the window" : "A free seat", here, 211, 213),
           pole
         ];
       case "ride":
@@ -53,19 +61,22 @@ function openRideBus() {
     `<rect x="${x}" y="${y}" width="${w}" height="72" rx="12" fill="${color}" stroke="white" stroke-width="4"/><text x="${x + w / 2}" y="${y + 36 + size * 0.34}" font-size="${size}" font-weight="700" fill="white" text-anchor="middle">${words}</text>`;
   const reader =
     '<rect x="298" y="52" width="148" height="210" rx="19" fill="#18344a" stroke="white" stroke-width="6"/><rect x="315" y="75" width="114" height="60" rx="9" fill="#9de2d3"/><path d="M353 112l14 -18 15 18m-15 -18v27" fill="none" stroke="#15394c" stroke-width="7"/><g transform="rotate(-13 347 210)"><rect x="222" y="151" width="191" height="112" rx="13" fill="#f6c65d" stroke="#18344a" stroke-width="6"/><path d="M224 184h187" stroke="#18344a" stroke-width="21"/><circle cx="373" cy="228" r="16" fill="#136d77"/></g>';
-  const rider =
-    '<path d="M43 289v-67h63v67" fill="none" stroke="#213951" stroke-width="22" stroke-linecap="round"/><rect x="29" y="130" width="94" height="104" rx="29" fill="#733d64"/><path d="M40 166l12 44h47l14 -44" stroke="#a45f3d" stroke-width="14" stroke-linejoin="round" fill="none"/><circle cx="76" cy="103" r="34" fill="#b87350"/><path d="M40 104Q33 56 77 62Q117 61 112 107L79 85Q57 94 40 104" fill="#332830"/><path d="M64 103h2m20 0h2m-19 14q7 6 14 0" stroke="#261c1a" stroke-width="5" stroke-linecap="round" fill="none"/>';
-  const inside = sceneWithPeople("busride", "ride-interior", [], { phase: "day", season: "none" }).innerHTML;
+  // The picture is taller than the scenes, so the sidewalk and the floor go on under the labels.
+  const under = color => `<rect y="358" width="720" height="78" fill="${color}"/>`;
+  const inside = sceneWithPeople("busride", "ride-interior", [], { phase: "day", season: "none" }).innerHTML + under("#74848e");
+  /** Where the player is on the bus: on a seat, by the pole, or in their own chair. */
+  const onBoard = { usual: [56, 292, true], seat: [344, 292, true], pole: [486, 346, false] };
   /** Draw the actual route on the bus, the red bell and the stop the player has reached. */
   function scene(v) {
     const { step, position } = state;
-    if (step === "stop" || step === "done") return outdoorArt.draw("stop") + sign(24, 12, 438, v.here);
-    if (step === "board") return outdoorArt.draw("bus") + sign(397, 92, 222, "Bus " + state.bus, v.number.color, 48);
+    const street = kind => outdoorArt.draw(kind) + under("#d9cfc0");
+    if (step === "stop" || step === "done") return street("stop") + hobbyPlay.person("Player", 490, 350, 196) + sign(24, 12, 438, v.here);
+    if (step === "board")
+      return street("bus") + hobbyPlay.person("Player", 330, 350, 196) + sign(397, 92, 222, "Bus " + state.bus, v.number.color, 48);
     if (step === "pay") return inside + reader;
     const display = step === "door" ? v.here : state.step === "rang" ? "Stop requested" : step === "ride" ? "Next: " + v.next : "";
-    const marker = position
-      ? '<circle cx="' + { usual: 76, seat: 317, pole: 570 }[position] + '" cy="232" r="20" fill="#136d77" stroke="#fff" stroke-width="7"/>'
-      : "";
+    const [x, floor, sits] = onBoard[position] || [],
+      player = position ? hobbyPlay.person("Player", x, wheels ? 346 : floor, 232, sits) : "";
     // Both poles have a red bell. Either one reaches the same action.
     const bell =
       step === "ride"
@@ -76,7 +87,13 @@ function openRideBus() {
             )
             .join("")
         : "";
-    return inside + (v.trip.taken ? rider : "") + marker + bell + (display ? sign(140, 6, 430, display) : "");
+    return (
+      inside +
+      (v.trip.taken ? hobbyPlay.person("Walt", 56, 292, 232, true) : "") +
+      player +
+      bell +
+      (display ? sign(140, 6, 430, display) : "")
+    );
   }
   /** The destination stays visible even when the bus has gone too far. */
   function show() {

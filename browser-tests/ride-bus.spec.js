@@ -18,6 +18,8 @@ test("let the wrong bus go and recover after a missed stop",async ({page})=>{
     expect(Math.min(box.width,box.height)).toBeGreaterThanOrEqual(44);
     await area.tap();
   };
+  // The player's own character waits at the stop.
+  await expect(screen.locator(".hobby-stage>svg .avatar-mouth-closed").first()).toBeVisible();
   await tap("watch"); await tap("board");
   await expect(screen.locator(".hobby-say")).toContainText("Let this one go");
   for(const id of ["wait","board","pay","pole","ride"]) await tap(id);
@@ -51,4 +53,16 @@ test("start above the three stories and ride both routes by keyboard",async ({pa
     if(id==="usual" && (await screen.locator(".hobby-side h3").textContent()).includes("Route 1")) await expect(screen.locator(".hobby-say")).toContainText("Someone is sitting here");
   }
   await expect(screen.locator(".hobby-say")).toContainText("You got off at Clinic.");
+});
+
+test("the ride has a place for a wheelchair",async ({page})=>{
+  await page.evaluate(()=>{ practiceAvatarProfile={...avatarKit.sanitize(globalThis.practiceAvatarProfile),mobility:"wheelchair"}; });
+  expect(await routes.open(page,"tile:ride-bus")).toBe(true);
+  const screen=page.locator("dialog.ride-bus[open]");
+  for(const id of ["watch","wait","board","pay"]) await screen.locator('[data-tap="'+id+'"]').tap();
+  await expect(screen.locator(".hobby-say")).toHaveText("Pick a place for your chair.");
+  const keys=screen.locator(".hobby-keys");
+  if(!await keys.evaluate(k=>k.open)) await keys.locator("summary").click();
+  await expect(screen.getByRole("button",{name:"The space by the window"})).toBeVisible();
+  await expect(screen.getByRole("button",{name:/seat/i})).toHaveCount(0);
 });

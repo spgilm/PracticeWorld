@@ -6,14 +6,14 @@ const rideBus = (() => {
     { route: "7", from: "square", to: "grocery", first: "1" },
     { route: "1", from: "home", to: "clinic", first: "1", taken: true }
   ];
-  /** Each destination has a stop after it, so passing it always has a way forward. */
-  function start(round = 0) {
+  /** Each destination has a stop after it, so passing it always has a way forward. `wheels`: the player's character uses a wheelchair. */
+  function start(round = 0, wheels = false) {
     const trip = trips[round];
-    return { round, step: "stop", bus: trip.first, index: network.routes[trip.route].stops.indexOf(trip.from), missed: false };
+    return { round, step: "stop", bus: trip.first, index: network.routes[trip.route].stops.indexOf(trip.from), missed: false, wheels };
   }
   /** All stop names and route numbers use the same data as the trip planner. */
   function view(state) {
-    const { round, index, bus, step, missed } = state,
+    const { round, index, bus, step, missed, wheels } = state,
       trip = trips[round],
       stops = network.stops,
       route = network.routes[trip.route];
@@ -24,9 +24,15 @@ const rideBus = (() => {
       right = bus === trip.route;
     const words = {
       stop: "You’re at " + here + ". Look for bus " + trip.route + " to " + goal + ".",
-      board: "Bus " + bus + " is here. You need bus " + trip.route + ".",
+      board: "Bus " + bus + " is here. " + (right ? "This is your bus." : "You need bus " + trip.route + "."),
       pay: "Tap your card on the reader.",
-      settle: trip.taken ? "Your usual seat is taken. Choose a free seat or hold the pole." : "Pick a free seat or hold the pole.",
+      settle: wheels
+        ? trip.taken
+          ? "Your usual place is taken. Pick another place for your chair."
+          : "Pick a place for your chair."
+        : trip.taken
+          ? "Your usual seat is taken. Choose a free seat or hold the pole."
+          : "Pick a free seat or hold the pole.",
       ride: missed
         ? "Ring now, and get off at the next one."
         : ready
@@ -51,7 +57,8 @@ const rideBus = (() => {
     }
     if (step === "pay" && id === "pay") return go("settle");
     if (step === "settle") {
-      if (id === "usual" && trip.taken) return stay("Someone is sitting here. Try the free seat or the pole.");
+      if (id === "usual" && trip.taken)
+        return stay(state.wheels ? "Someone is here. Try another place." : "Someone is sitting here. Try the free seat or the pole.");
       if (["usual", "seat", "pole"].includes(id)) return go("ride", { position: id });
     }
     if (step === "ride") {
@@ -60,7 +67,7 @@ const rideBus = (() => {
     }
     if (step === "rang" && id === "ride") return go("door", { index: index + 1 });
     if (step === "door" && id === "off") return go("done");
-    if (step === "done" && id === "next") return { state: start((round + 1) % trips.length) };
+    if (step === "done" && id === "next") return { state: start((round + 1) % trips.length, state.wheels) };
     return stay(words);
   }
   return { start, view, choose, trips };

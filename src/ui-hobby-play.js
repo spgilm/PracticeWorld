@@ -16,7 +16,35 @@ const hobbyPlay = (() => {
     return svg;
   }
   /**
+   * Someone in a travel scene. A person who uses a wheelchair sits in their own chair, also where others take a seat.
+   * @param {string} name Someone in town, or "Player".
+   * @param {number} x Where the middle of the body is.
+   * @param {number} floor Where the feet or the wheels are.
+   * @param {number} tall How tall the person is standing up.
+   * @param {boolean} [sits]
+   */
+  function person(name, x, floor, tall, sits) {
+    const figure = characterIllustration(name),
+      s = tall / 650;
+    const place = (height, art) => `<g transform="translate(${x - 120 * s} ${floor - height * s}) scale(${s})">${art}</g>`;
+    if (!sits || usesWheels(figure.dataset.mobility)) return place(650, figure.innerHTML);
+    const legs =
+      name === "Player" ? avatarKit.color(avatarKit.sanitize(globalThis.practiceAvatarProfile), "pants") : avatarPalettes[name][3];
+    return place(
+      458,
+      `<path fill="${legs}" d="M50 318H190L198 390Q120 404 42 390ZM56 384H106L101 446H62ZM134 384H184L178 446H139Z"/>` +
+        '<path fill="#071524" opacity=".28" d="M50 372H190L197 392Q120 404 43 392Z"/>' +
+        '<rect x="54" y="440" width="56" height="18" rx="8" fill="#26303c"/><rect x="130" y="440" width="56" height="18" rx="8" fill="#26303c"/>' +
+        `<svg width="240" height="380" viewBox="0 0 240 380">${figure.innerHTML}</svg>`
+    );
+  }
+  const usesWheels = mobility => mobility === "wheelchair" || mobility === "power-chair";
+  /** Whether the player's own character uses a wheelchair. */
+  const playerWheels = () => usesWheels(avatarKit.sanitize(globalThis.practiceAvatarProfile)?.mobility);
+
+  /**
    * Pair each large touch area in a travel scene with a real button in the same order.
+   * A target without a `tag` can be touched and has no label in the picture.
    * Keep the fold open and move focus only if the player used a button that was replaced.
    */
   function travelPicture(stage, keys, act) {
@@ -36,7 +64,10 @@ const hobbyPlay = (() => {
         targets
           .map(({ id, tag, x, y, w, h, tx = x + w / 2, ty = y + h / 2 }) => {
             const width = Math.min(w - 6, Math.max(98, tag.length * 20 + 26));
-            return `<g data-tap="${id}" cursor="pointer"><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="transparent"/><rect x="${tx - width / 2}" y="${ty - 34}" width="${width}" height="68" rx="24" fill="#16344c" stroke="#ffdc76" stroke-width="6"/><text x="${tx}" y="${ty + 12}" text-anchor="middle" font-size="36" font-weight="700" fill="#fff">${tag}</text></g>`;
+            const label = tag
+              ? `<rect x="${tx - width / 2}" y="${ty - 34}" width="${width}" height="68" rx="24" fill="#16344c" stroke="#ffdc76" stroke-width="6"/><text x="${tx}" y="${ty + 12}" text-anchor="middle" font-size="36" font-weight="700" fill="#fff">${tag}</text>`
+              : "";
+            return `<g data-tap="${id}" cursor="pointer"><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="transparent"/>${label}</g>`;
           })
           .join("");
       const buttons = targets.map(({ id, name }) => {
@@ -131,5 +162,5 @@ const hobbyPlay = (() => {
   }
   /** Tells stickers, "Again" on Home and the counts that someone played. */
   const played = id => globalThis.practiceEvents?.emit("game-tried", { id });
-  return { picture, travelPicture, pointIn, move, open, group, memory, played, still, showKeysWithoutPictures };
+  return { picture, travelPicture, person, playerWheels, pointIn, move, open, group, memory, played, still, showKeysWithoutPictures };
 })();

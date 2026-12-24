@@ -14,18 +14,17 @@ function openCrossStreet() {
   side.append(title, source);
   let state = C.start();
 
-  /** Keep the crosswalk available even while waiting, so an early tap can explain why to stay. */
+  /** The crosswalk can be touched even while waiting, without a label, so an early tap can explain why to stay. */
   function targets(v) {
     const go = {
       id: "go",
       name: v.midway ? "Go to the other side" : "Cross",
-      tag: v.action === "go" ? "Go" : "≡",
+      tag: v.action === "go" ? "Go" : "",
       x: 205,
       y: 130,
       w: 260,
       h: 180,
-      tx: 335,
-      ty: 192
+      tx: 335
     };
     const lane = (id, name, tag, x) => ({ id, name, tag, x: x + 8, y: 165, w: 184, h: 262, ty: 369 });
     switch (v.action) {
@@ -46,21 +45,31 @@ function openCrossStreet() {
       case "check":
         return [lane("check", "Check for cars", "Look", 0), go];
       case "go":
-        return [{ ...go, h: 295, ty: v.midway ? 183 : 375 }];
+        // The label is where the next steps lead: the stripes, then the other side.
+        return [v.midway ? { ...go, y: 60, h: 250, ty: 98 } : { ...go, h: 298, ty: 391 }];
       case "next":
         return [{ id: "next", name: v.last ? "Try again" : "Next corner", tag: v.last ? "Again" : "Next", x: 200, y: 280, w: 270, h: 150 }];
     }
   }
-  /** A marker moves from the curb to the middle and then the far sidewalk, without a clock. */
+  /** The player's own character comes along the sidewalk, waits at the curb and crosses. Farther away is smaller. */
+  function player(v) {
+    const [x, floor, tall] = v.across
+      ? [335, 247, 104]
+      : v.midway
+        ? [335, 292, 144]
+        : state.step === "curb"
+          ? [130, 366, 200]
+          : [335, 352, 186];
+    return hobbyPlay.person("Player", x, floor, tall);
+  }
+  /** No clock moves anyone. */
   function show() {
-    const v = C.view(state),
-      here = v.across ? 232 : v.midway ? 282 : 324;
+    const v = C.view(state);
     const art =
       outdoorArt.draw("crossing", "day", "none", "", undefined, v) +
       '<rect y="360" width="720" height="76" fill="#d9cfc0"/>' +
-      '<g transform="translate(335 ' +
-      here +
-      ')"><circle r="19" fill="#fff" stroke="#18344d" stroke-width="5"/><circle r="11" fill="#136d77"/></g>';
+      (v.crowd ? hobbyPlay.person("Drew", 252, 284, 138) + hobbyPlay.person("Casey", 420, 294, 144) : "") +
+      player(v);
     title.textContent = state.round + 1 + " of " + C.rounds.length + " · " + C.rounds[state.round];
     source.hidden = !(v.across && v.last);
     const signal = v.walk ? "Walking person lit." : "Hand lit.";
