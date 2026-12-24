@@ -4,6 +4,10 @@
 
 This checkpoint covers the transfer from Claude through the Phase 8 Codex passes. [Current main](https://github.com/spgilm/PracticeWorld/commits/main/) and [GitHub Actions](https://github.com/spgilm/PracticeWorld/actions/workflows/test.yml?query=branch%3Amain) take priority over this snapshot. Read [CLAUDE.md](../../CLAUDE.md) for working preferences and [the full roadmap](../ROADMAP.md) for decisions.
 
+## Chat example · December 24, 2026 (Codex)
+
+- The crossing cases passed on 8a64141. The longer chat example made one original branch unreachable. Its four labels now use both existing branches, leaving validation and the published conversation unchanged.
+
 ## Touch targets and reading coverage · December 24, 2026 (Codex)
 
 - Actions on 224c478 showed a clipped edge on Wait. Inset the signal and road targets, keeping full visibility and size checks. Lunch has two opening replies, so the browser checks both, then a separate four-reply example in the chat player and a longer adventure turn.

@@ -74,7 +74,7 @@ test("the lunch conversation and a town adventure keep every sentence and every 
     document.querySelector("dialog.conversations[open]").append(box);
     const text="Lunch is ready. Where would you like to sit?";
     const labels=["At this table","Outside","At the window","I want a quiet spot"];
-    const choices=labels.map(label=>({...node.choices[0],label}));
+    const choices=labels.map((label,i)=>({...node.choices[i%node.choices.length],label}));
     chatPlayer(box,{...script,id:"lunch-test",nodes:{...script.nodes,[start]:{...node,text,choices}}});
     return {text,labels};
   });
