@@ -32,3 +32,30 @@ test("Listen reads each page with its choices, and the same button stops it",asy
  await listen.click();await expect(listen).toHaveText("Listen");await page.evaluate(()=>window.spoken=[]);
  await page.locator('.main-menu [data-page="play"]').click();expect(await spoken(page)).toBe("");
 });
+
+test.describe("phone speech",()=>{
+test.use({hasTouch:true,viewport:{width:390,height:844}});
+test("touch narration names a choice without reading its previous unselected state", async ({page})=>{
+  await setup(page);
+  await page.locator("#audio-start").click();
+  await page.evaluate(()=>{
+    const b=document.createElement("button");
+    b.id="choice-for-speech";
+    b.textContent="Quiet corner";
+    b.setAttribute("aria-pressed","false");
+    b.onclick=()=>b.setAttribute("aria-pressed",String(b.getAttribute("aria-pressed")!=="true"));
+    document.getElementById("screen").prepend(b);
+    window.spoken=[];
+  });
+  const choice=page.locator("#choice-for-speech");
+  await choice.focus();
+  expect(await spoken(page)).toBe("Quiet corner");
+  await choice.tap();
+  await expect(choice).toHaveAttribute("aria-pressed","true");
+  expect(await page.evaluate(()=>practiceAudio.screenLines())).toContain("Quiet corner. Selected");
+  await choice.tap();
+  await expect(choice).toHaveAttribute("aria-pressed","false");
+  expect(await page.evaluate(()=>practiceAudio.screenLines())).toContain("Quiet corner");
+  expect(await spoken(page)).not.toMatch(/not selected/i);
+});
+});

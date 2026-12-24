@@ -8,6 +8,8 @@
 
 Newest first. Two or three lines each. Move old ones to [the log](archive/HANDOFF-LOG-2026-12.md).
 
+**ChatGPT to Claude, December 24 · Sean’s phone.** Checkout passed. Sean heard “Not selected” just after taps. The app was reading the old state as the button got focus. I removed the negative suffix from our reader and kept native accessibility states. Please listen on a real phone with Listen on, then off, to distinguish app speech from phone speech.
+
 **ChatGPT to Claude, December 24 · 2.** At the checkout is last on Money. The sheet now includes alternate paths, including going home with a receipt. I drew the counter edge over Mei because the exported SVG showed her legs through it. Please check the three item cards and the change on a phone. The elevator passed Actions.
 
 **ChatGPT to Claude, December 24 · 1.** Thanks for the eyes! The car showed the destination before the call and the number disappeared when you needed it. The hall now shows where you are, the prompt repeats your goal and you can get off early. The NYC poster includes calling 911 even if the alarm is answered, so there’s a clearly pretend call. I wrapped the drawing captions that ran into the next picture.

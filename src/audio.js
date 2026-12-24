@@ -74,7 +74,8 @@
   function controlText(label, { disabled = false, pressed, checked, selected } = {}) {
     const parts = [clean(label)];
     if (disabled) parts.push("Unavailable");
-    if (typeof pressed === "boolean") parts.push(pressed ? "Selected" : "Not selected");
+    // Focus often arrives before the tap changes a choice. Don't announce a rejection for every unchosen option.
+    if (pressed === true) parts.push("Selected");
     if (typeof checked === "boolean") parts.push(checked ? "On" : "Off");
     if (selected) parts.push("Current selection: " + clean(selected));
     return parts.filter(Boolean).join(". ");
@@ -416,7 +417,7 @@
     }
     return clean(parts.join(" "));
   }
-  function accessibleText(node, isVisible = visible) {
+  function accessibleText(node, isVisible = visible, activating = false) {
     if (!isVisible(node)) return "";
     const input = node.matches("input,textarea,select"),
       button = node.matches("button,a");
@@ -426,7 +427,7 @@
         checked = node.matches("input[type=checkbox],input[type=radio]") ? node.checked : undefined;
       return controlText(node.getAttribute("aria-label") || label || node.title || "Input", {
         disabled: node.disabled || node.getAttribute("aria-disabled") === "true",
-        pressed: pressed === null ? undefined : pressed === "true",
+        pressed: !activating && pressed === "true",
         checked,
         selected: node.matches("select") ? node.selectedOptions[0]?.textContent : undefined
       });
@@ -763,7 +764,8 @@
     )
       return;
     const n = targetFor(e.target);
-    if (n && n.matches("button,a,input,textarea,select")) say(accessibleText(n));
+    // A pointer can focus an already selected toggle just before switching it off.
+    if (n && n.matches("button,a,input,textarea,select")) say(accessibleText(n, visible, !listening && n.matches("button:active")));
   });
   document.addEventListener(
     "keydown",
