@@ -16,6 +16,8 @@ const photoAlbum = (() => {
     "garden",
     "bowling",
     "bus",
+    "stop",
+    "busride",
     "clinic",
     "warehouse",
     "checkout",

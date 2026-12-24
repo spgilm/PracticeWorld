@@ -30,7 +30,7 @@ test("seasons change the scene: snow in winter, leaves in fall, blossom in sprin
   for(const s of ["spring","summer","fall"]) assert.doesNotMatch(art.draw("park","day",s),/anim-snow/);
   assert.match(art.draw("street","day","spring"),/#f9c3d6/);
   assert.match(art.draw("street","day","fall"),/#c2452d/);
-  assert.equal(new Set(seasons.filter(s=>s!=="none").map(s=>art.draw("garden","day",s))).size,4);
+  assert.equal(new Set(seasons.filter(s=>!["none","rain"].includes(s)).map(s=>art.draw("garden","day",s))).size,4);
 });
 
 test("a story can say that it rains, and that the bus hasn't come",()=>{

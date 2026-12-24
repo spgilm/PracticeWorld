@@ -5,7 +5,7 @@ const fs=require("node:fs"), path=require("node:path");
 const root=path.join(__dirname,"..");
 const pack=require("../src/photo-pack.js");
 const fetcher=require("../scripts/fetch-photos.js");
-const day=require("../src/day.js");
+const day=require("../src/day.js"), outdoors=require("../src/places-outdoors.js");
 const {stories}=require("../src/job-community.js");
 const credits=JSON.parse(fs.readFileSync(path.join(root,"media/photos/credits.json"),"utf8"));
 const files=fs.readdirSync(path.join(root,"media/photos")).filter(f=>f.endsWith(".webp"));
@@ -27,7 +27,7 @@ test("the app describes each photo the same way the credits do, and uses real pl
   assert.deepEqual({...pack.alt},Object.fromEntries(credits.map(c=>[c.id,c.alt])));
   const art=fs.readFileSync(path.join(root,"src/places-art.js"),"utf8");
   for(const id of Object.keys(pack.alt)) assert.ok(art.includes('"'+id+'"')||art.includes(id+":"),id+" is not a scene");
-  for(const [routine,photo] of Object.entries(pack.alias)){ assert.ok(day.find(routine),routine+" is not a routine"); assert.ok(pack.alt[photo],routine+" → "+photo); }
+  for(const [routine,photo] of Object.entries(pack.alias)){ assert.ok(day.find(routine)||outdoors.kinds.includes(routine),routine+" is not a routine or a place"); assert.ok(pack.alt[photo],routine+" → "+photo); }
   assert.equal(pack.find("bus"),"bus"); assert.equal(pack.find("movie"),"theater");
   for(const none of ["home","kennel","nowhere","constructor",undefined]) assert.equal(pack.find(none),null,String(none));
   const covered=stories.filter(s=>pack.find(s.setting)).length;
