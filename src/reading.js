@@ -1,17 +1,22 @@
 /**
  * reading.js — Reading level and choice count for stories.
- *  - Pictures first: big pictures, one short line, and screens are read aloud on their own.
- *  - Short: one sentence. An authored `short` line wins; otherwise a question keeps its last
- *    sentence (usually the question) and an outcome keeps its first.
- *  - Full: the whole text.
- * Two choices: stories show two choices and a "More choices" button when there are more.
+ *  - Pictures first: big pictures, each sentence on its own line, and screens are read aloud on their own.
+ *  - Short lines: each sentence on its own line. Nothing is left out, because a choice only makes sense with what led to it.
+ *    An authored `short` text is used where a story has one.
+ *  - Full: the text as one paragraph.
+ * Every sentence is short already: tests/plain-language.test.js keeps them under 20 words.
+ * Two at a time: a page shows two pictures and a story shows two choices. The rest is one tap away.
  */
 const readingLevel = (() => {
   const levels = Object.freeze([
     ["pictures", "Pictures first"],
-    ["short", "Short sentences"],
+    ["short", "Short lines"],
     ["full", "Full text"]
   ]);
+  /** What can follow a quotation in the same sentence: “Are you okay?” she asks. Or: “Hi!” Pat says. */
+  const TAG = /^\s+(?:[a-z]|(?:[A-Z][\w’.]*\s+){1,2}(?:asks?|says?|calls?|adds?|whispers?|shouts?|answers?|writes?|texts?|yells?)\b)/;
+  /** Titles that end in a period without ending a sentence. */
+  const TITLE = /(?:^|\s)(?:Mr|Mrs|Ms|Dr|St)$/;
   /** Splits text into sentences, never inside a quotation. */
   function sentences(text) {
     const out = [];
@@ -23,12 +28,12 @@ const readingLevel = (() => {
       if (ch === "“") depth++;
       else if (ch === "”") depth = Math.max(0, depth - 1);
       // A quotation that ends a sentence: …around.” Then
-      if (ch === "”" && depth === 0 && /[.!?]/.test(t[i - 1] || "") && /\s/.test(t[i + 1] || "")) {
+      if (ch === "”" && depth === 0 && /[.!?]/.test(t[i - 1] || "") && /\s/.test(t[i + 1] || "") && !TAG.test(t.slice(i + 1))) {
         out.push(t.slice(start, i + 1).trim());
         start = i + 1;
         continue;
       }
-      if (depth === 0 && /[.!?]/.test(ch) && (i === t.length - 1 || /\s/.test(t[i + 1]) || t[i + 1] === "”")) {
+      if (depth === 0 && /[.!?]/.test(ch) && (i === t.length - 1 || /\s/.test(t[i + 1])) && !TITLE.test(t.slice(start, i))) {
         let end = i + 1;
         while (/["”’)]/.test(t[end] || "")) end++;
         if (depth === 0) {
@@ -41,13 +46,11 @@ const readingLevel = (() => {
     if (t.slice(start).trim()) out.push(t.slice(start).trim());
     return out.length ? out : [t];
   }
-  /** The line to show for a story node at a reading level. */
-  function nodeText(node, level = "full") {
-    if (level === "full" || !node) return node?.text || "";
-    if (typeof node.short === "string" && node.short.trim()) return node.short;
-    const parts = sentences(node.text);
-    return node.end ? parts[0] : parts.at(-1);
-  }
+  /** The words of a story node at a reading level. */
+  const nodeText = (node, level = "full") =>
+    (level !== "full" && typeof node?.short === "string" && node.short.trim() ? node.short : node?.text) || "";
+  /** The same words, as the lines to show. */
+  const lines = (text, level = "full") => (level === "full" ? [text] : sentences(text));
   const choiceText = (choice, level = "full") =>
     level !== "full" && typeof choice.short === "string" && choice.short.trim() ? choice.short : choice.label;
   /** Which choices to show first. "2" shows two and holds the rest behind More choices. */
@@ -75,14 +78,18 @@ const readingLevel = (() => {
     });
     practiceSettings.register({
       id: "choices",
-      label: "Choices at once in stories",
+      label: "Pictures and choices at once",
       type: "select",
       options: [
-        ["all", "All choices"],
+        ["all", "Four or more"],
         ["2", "Two at a time"]
       ],
       get: count.get,
-      set: count.set
+      set: v => {
+        count.set(v);
+        // The page behind the settings shows the change right away.
+        if (mode === "home") home();
+      }
     });
   }
   /** Pictures first: a body class for bigger pictures, and new screens read aloud. */
@@ -116,8 +123,10 @@ const readingLevel = (() => {
     return box;
   }
   const current = () => level?.get() || "full";
+  /** Someone asked for two at a time. */
+  const few = () => count?.get() === "2";
   if (typeof document !== "undefined") document.body ? apply() : document.addEventListener("DOMContentLoaded", apply, { once: true });
-  return { levels, sentences, nodeText, choiceText, split, apply, choiceButtons, current };
+  return { levels, sentences, nodeText, lines, choiceText, split, apply, choiceButtons, current, few };
 })();
 if (typeof module === "object" && module.exports) module.exports = readingLevel;
 else globalThis.readingLevel = readingLevel;

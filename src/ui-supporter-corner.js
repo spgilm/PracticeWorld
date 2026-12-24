@@ -1,7 +1,7 @@
 /** ui-supporter-corner.js — "For supporters": ten minutes together, tips for each kind of activity, and plans that fill My day and goals (roadmap item 188). */
 function openSupporterCorner(id) {
   const S = supporterTips,
-    dialog = dayWorkspace.open("For supporters"),
+    dialog = dayWorkspace.open("For supporters", { tools: false }),
     page = el("div");
   dialog.classList.add("lessons", "supporter-corner");
   const title = t => {

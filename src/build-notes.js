@@ -66,7 +66,7 @@ const buildNotes = (() => {
     {
       id: "tests",
       selector: "footer",
-      text: "Every change runs {unitTests} unit tests and {browserTests} browser tests in GitHub Actions; the live site only updates when they pass.",
+      text: "Every change runs more than {unitTests} unit tests and {browserTests} browser tests in GitHub Actions; the live site only updates when they pass.",
       files: [".github/workflows/test.yml", "scripts/build.js"],
       tests: ["tests/build.test.js"]
     }

@@ -13,12 +13,7 @@ function openSkillsPractice(storyId) {
   dialog.addEventListener("close", stopSpeech, { once: true });
   const body = el("div", undefined, "skills-practice-body");
   const page = el("div");
-  const support = el("div", undefined, "lesson-support");
-  support.append(
-    button("Use the talk board", () => openTalkBoard()),
-    button("Quiet space", openQuietSpace)
-  );
-  body.append(page, support);
+  body.append(page);
   dialog.append(body);
   const wanted = storyId && data.stories.find(s => s.id === storyId || s.id === "skill-" + storyId);
   let group = wanted?.group || data.groups.find(g => g[0] === storyId)?.[0] || data.groups[0][0];
@@ -152,6 +147,20 @@ function openSkillsPractice(storyId) {
         );
         return box;
       });
+    // Lines whose story couldn't load are still kept, so say that they are there.
+    const hidden = data.days.filter(d => byId(d.id) && !storyPacks.here(d.id)).length;
+    if (hidden) {
+      const box = el("div", undefined, "my-note");
+      box.append(
+        el(
+          "p",
+          (hidden === 1 ? "1 line is" : hidden + " lines are") + " saved, but can’t show right now. The story didn’t load.",
+          "journal-hidden"
+        ),
+        button("Try again", () => showShelf(true))
+      );
+      lines.push(box);
+    }
     section(
       "My story journal",
       lines.length ? "Only on this device." : "Your journal is on. Play a story, and its ending shows up here.",
@@ -165,10 +174,17 @@ function openSkillsPractice(storyId) {
   /** Opens the shelf. A saved place and a line in the journal need the words of their stories, so those come first. */
   function showShelf(focus) {
     const need = [...shelf().places.map(story => story.id), ...storyJournal.load().days.map(d => d.id)],
+      wanted = practiceDoors.pick(),
       draw = () => page.isConnected && drawShelf(focus);
     if (need.every(id => storyPacks.here(id) || !byId(id))) return draw();
-    // Without a connection, what is here still shows.
-    return practiceLoader.busy(storyPacks.open(need), "Opening your stories…").then(draw, draw);
+    // Without a connection, or after Stop, what is here still shows.
+    const shown = () => wanted() && draw();
+    return practiceLoader
+      .busy(storyPacks.open(need), "Opening your stories…", () => {
+        practiceDoors.leave();
+        draw();
+      })
+      .then(shown, shown);
   }
   function drawShelf(focus) {
     stopSpeech();
@@ -433,7 +449,7 @@ function openSkillsPractice(storyId) {
     return storyPacks.start(
       id,
       story => page.isConnected && begin(story),
-      () => page.childElementCount || list()
+      () => page.isConnected && (page.childElementCount || list())
     );
   }
   function begin(story) {

@@ -14,6 +14,8 @@ test("the visit opens seven real screens with the keyboard alone and links to th
     await expect(card).toContainText("Stop "+(i+1)+" of 7");
     await expect(card.getByRole("heading")).toBeFocused();
     await expect(page.locator(seen[i]).first()).toBeVisible();
+    // Each stop starts at its top. The card used to scroll away what it was talking about.
+    await expect.poll(()=>page.evaluate(()=>{ const d=[...document.querySelectorAll("dialog[open]")].pop(); return Math.round(d?d.scrollTop:scrollY); }),"stop "+(i+1)).toBe(0);
     await expect(card.getByRole("link",{name:"See the code"})).toHaveAttribute("href",/github\.com\/spgilm\/PracticeWorld\/blob\/main\//);
     if(i===1){ const axe=await new AxeBuilder({page}).include(".visit-card").analyze(); expect(axe.violations.map(v=>v.id)).toEqual([]); }
     if(i<6){ await card.getByRole("button",{name:"Next"}).focus(); await page.keyboard.press("Enter"); }

@@ -10,7 +10,7 @@ test("Home starts with Now and Next, and the long list adds Help, Talk and Calm"
   await page.setViewportSize({width:320,height:844});
   await page.goto(url);
   const strip=page.getByRole("region",{name:"Now and next"});
-  await expect(strip.getByRole("button")).toHaveAccessibleName("Now: Get dressed. Show steps. Next: Breakfast.");
+  await expect(strip.getByRole("button")).toHaveAccessibleName("Example day. Now: Get dressed. Show steps. Next: Breakfast.");
   const symbol=strip.locator("img");
   await expect(symbol).toHaveAttribute("src","src/symbols/get_dressed_to.svg");
   await expect.poll(()=>symbol.evaluate(img=>img.complete && img.naturalWidth>0)).toBe(true);

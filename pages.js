@@ -18,15 +18,15 @@
     var facts = document.getElementById("facts");
     if (facts) {
       var rows = [
-        [stats.unitTests, "unit tests"],
-        [stats.browserTests, "browser tests in Chromium and WebKit"],
+        [stats.unitTests, "unit tests", "+"],
+        [stats.browserTests, "browser tests", "+"],
         [stats.stories, "practice stories"],
         [stats.courses, "staff courses"],
         [stats.states.length, "states' reporting rules"],
         [stats.recordedLines, "recorded voice lines"]
       ];
       rows.forEach(function (r) {
-        add(facts, fmt(r[0]), r[1]);
+        add(facts, fmt(r[0]) + (r[2] || ""), r[1]);
       });
       if (stats.firstLoadKB) rows.length && add(facts, stats.firstLoadKB + " KB", "of code on the first load, before compression");
       facts.hidden = false;

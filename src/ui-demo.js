@@ -11,24 +11,26 @@ const demoIsOn = () => {
   }
 };
 /** Sets the person's own things aside and loads example data. */
-async function startDemo() {
-  if (!(await practiceDoors.load("demo"))) return;
-  try {
-    if (demoMode.start(localStorage)) demoReload();
-    else announce("The demo is already on.");
-  } catch {
-    announce("This browser is not saving right now, so the demo can't start.");
-  }
+function startDemo() {
+  return practiceDoors.bring("demo", () => {
+    try {
+      if (demoMode.start(localStorage)) demoReload();
+      else announce("The demo is already on.");
+    } catch {
+      announce("This browser is not saving right now, so the demo can't start.");
+    }
+  });
 }
 /** Brings the person's own things back. */
-async function leaveDemo() {
-  if (!(await practiceDoors.load("demo"))) return;
-  try {
-    demoMode.leave(localStorage);
-  } catch {
-    /* nothing saved */
-  }
-  demoReload();
+function leaveDemo() {
+  return practiceDoors.bring("demo", () => {
+    try {
+      demoMode.leave(localStorage);
+    } catch {
+      /* nothing saved */
+    }
+    demoReload();
+  });
 }
 /** A line at the top while the demo is on, so nobody takes it for real data. */
 function showDemoBanner() {

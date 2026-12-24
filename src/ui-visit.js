@@ -77,7 +77,11 @@ function openVisit() {
     draw();
     settle();
     moving = false;
-    card.querySelector("h2").focus();
+    // The card comes last on the page. Going to it must not scroll away what this stop is about.
+    card.querySelector("h2").focus({ preventScroll: true });
+    const room = card.parentElement;
+    if (room.matches("dialog")) room.scrollTop = 0;
+    else scrollTo(0, 0);
   }
   function end() {
     over = true;

@@ -9,7 +9,7 @@ function savedRole() {
 }
 /** Open the front door dialog. */
 function openFrontDoor() {
-  const dialog = dayWorkspace.open("Welcome to PracticeWorld");
+  const dialog = dayWorkspace.open("Welcome to PracticeWorld", { tools: false });
   dialog.classList.add("front-door");
   const hero = el("div", undefined, "front-door-hero");
   hero.append(

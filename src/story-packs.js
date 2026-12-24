@@ -35,9 +35,20 @@ const storyPacks = (() => {
     return known?.nodes ? known : null;
   }
   const groupsOf = ids => [...new Set(ids.filter(id => !here(id)).map(id => find(id)?.group))].filter(Boolean);
-  /** Brings whole stories, each group once. Ids that no story has are left out. */
+  /**
+   * Brings whole stories, each group once. Ids that no story has are left out. Every group gets its time, so one that fails doesn't
+   * hide the others: the promise fails at the end, and `here` has what did arrive.
+   */
   async function open(ids) {
-    await Promise.all(groupsOf(ids).map(group => practiceLoader.loadScript(pathOf(group), { cdn: false })));
+    const paths = groupsOf(ids).map(pathOf),
+      done = await Promise.allSettled(paths.map(path => practiceLoader.loadScript(path, { cdn: false }))),
+      failed = done.find(job => job.status === "rejected");
+    if (failed) throw failed.reason;
+    // An older saved copy of a group may not have a new story yet.
+    if (groupsOf(ids).length) {
+      paths.forEach(practiceLoader.forget);
+      throw new Error("A saved copy is older than the list of stories");
+    }
     return ids.map(here).filter(Boolean);
   }
   /** Starts downloading a group early, while someone looks at its list. */
@@ -45,22 +56,24 @@ const storyPacks = (() => {
     const first = jobCommunity.stories.find(story => story.group === group);
     if (first && !here(first.id)) practiceLoader.warm([pathOf(group)], { cdn: false });
   }
-  let latest = 0;
   /**
-   * Runs `start` with the whole story: at once when it is here, or after a short download. When someone picks another story in
-   * the meantime, only the last one starts. Without a connection, a note offers to try again.
+   * Runs `begin` with the whole story: at once when it is here, or after a short download. When someone picks another story or goes
+   * elsewhere in the meantime, this one doesn't start. Without a connection, a note offers to try again. `missed` runs whenever the
+   * story didn't start, so there is always something to go on from.
    */
   function start(id, begin, missed) {
-    const mine = ++latest,
+    const wanted = practiceDoors.pick(),
       ready = here(id);
     if (ready) return begin(ready);
-    return practiceLoader.busy(open([id]), "Opening the story…").then(
-      ([story]) => {
-        if (mine === latest) begin(story);
-      },
+    const stop = () => {
+      practiceDoors.leave();
+      missed?.();
+    };
+    return practiceLoader.busy(open([id]), "Opening the story…", stop).then(
+      ([story]) => (wanted() ? begin(story) : missed?.()),
       () => {
         missed?.();
-        practiceDoors.offerRetry(() => start(id, begin, missed));
+        if (wanted()) practiceDoors.offerRetry(() => start(id, begin, missed));
       }
     );
   }

@@ -9,7 +9,7 @@ const loadSync = () => (globalThis.practiceSync ? Promise.resolve() : practiceLo
 function openAccount() {
   globalThis.visitCounter?.note("account");
   const acct = globalThis.practiceAccount;
-  const dialog = dayWorkspace.open("Account (optional)");
+  const dialog = dayWorkspace.open("Account (optional)", { tools: false });
   dialog.classList.add("lessons", "account-screen");
   const status = el("p", undefined, "account-status");
   status.setAttribute("role", "status");

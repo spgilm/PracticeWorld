@@ -44,8 +44,9 @@ function renderLeisure() {
   };
   const back = () => {
     leisureCache[d.id] = leisure;
-    leisure = null;
-    returnFromVenue();
+    returnFromVenue(() => {
+      leisure = null;
+    });
   };
   const hear = authoredLineButton;
   if (leisure.paused) {

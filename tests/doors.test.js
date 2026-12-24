@@ -18,32 +18,42 @@ test("every door leads to a function in its group, and nothing in the first load
   }
 });
 
-test("a door loads once, passes on what it was given and steps aside",async()=>{
-  const calls=[]; let loads=0;
-  globalThis.practiceLoader={loadGroup:()=>{ loads++; return Promise.resolve().then(()=>{ globalThis.openThing=(...a)=>{ calls.push(a); return "open"; }; }); },busy:job=>job};
+/** A loader for one door. `arrive` lets the files come, or fail. */
+function waiting(open=()=>"open"){
+  const calls=[]; let arrive;
+  const files=new Promise((yes,no)=>{ arrive=ok=>ok===false?no(new Error("no")):yes(); });
+  globalThis.practiceLoader={busy:job=>job,loadGroup:()=>files.then(()=>{ globalThis.openThing=(...a)=>{ calls.push(a); return open(...a); }; })};
   const stand=globalThis.openThing=doors.door("openThing","things");
-  const [a,b]=await Promise.all([stand("x",1),stand("again")]);
-  assert.equal(a,"open"); assert.equal(b,"open");
-  assert.deepEqual(calls,[["x",1]],"a second tap while loading opens nothing twice");
-  assert.equal(loads,1);
-  assert.notEqual(globalThis.openThing,stand);
-  delete globalThis.openThing; delete globalThis.practiceLoader;
+  return {stand,calls,arrive,end(){ delete globalThis.openThing; delete globalThis.practiceLoader; }};
+}
+test("a door passes on what it was given and steps aside",async()=>{
+  const w=waiting(), first=w.stand("x",1); w.arrive();
+  assert.equal(await first,"open"); assert.deepEqual(w.calls,[["x",1]]); assert.notEqual(globalThis.openThing,w.stand); w.end();
 });
-
-test("a door that can't load says so and can be tried again",async()=>{
-  const said=[]; let fail=true;
-  globalThis.announce=t=>said.push(t);
-  const warn=console.warn; console.warn=()=>{};
-  globalThis.practiceLoader={loadGroup:()=>fail?Promise.reject(new Error("no")):Promise.resolve().then(()=>{ globalThis.openThing=()=>"open"; }),busy:job=>job};
-  const offer=doors.offerRetry; let again=null; doors.offerRetry=run=>{ again=run; };
-  const stand=globalThis.openThing=doors.door("openThing","things");
-  assert.equal(await stand(),undefined);
-  assert.match(said[0],/could not load/);
-  assert.equal(typeof again,"function","a way to try again is offered");
-  fail=false;
-  assert.equal(await again(),"open");
-  doors.offerRetry=offer;
-  console.warn=warn; delete globalThis.openThing; delete globalThis.practiceLoader; delete globalThis.announce;
+test("while something loads, the last thing someone picked is the one that opens",async()=>{
+  // "Do laundry" and then "Tidy the room" are the same door. The first tap used to win.
+  const w=waiting(), jobs=[w.stand("laundry"),w.stand("tidy")]; w.arrive(); await Promise.all(jobs);
+  assert.deepEqual(w.calls,[["tidy"]]); w.end();
+});
+test("someone who leaves while something loads isn't pulled back to it",async()=>{
+  const w=waiting(), job=w.stand("laundry"); doors.leave(); w.arrive();
+  assert.equal(await job,undefined); assert.deepEqual(w.calls,[]); w.end();
+});
+test("a pick is over when the page or the window on top has changed",async()=>{
+  let page="play", top=null; const had=[globalThis.document,globalThis.mainPages,globalThis.mode];
+  globalThis.document={querySelectorAll:()=>top?[top]:[],querySelector:()=>null}; globalThis.mainPages={now:()=>page}; globalThis.mode="home";
+  try{
+    const later=()=>new Promise(done=>setTimeout(done)); let wanted=doors.pick(); await later(); assert.equal(wanted(),true); page="home"; assert.equal(wanted(),false);
+    // The tap that picks something may close its own window. That isn't leaving.
+    top={}; wanted=doors.pick(); top=null; await later(); assert.equal(wanted(),true); top={}; assert.equal(wanted(),false,"a window opened on top");
+  } finally { [globalThis.document,globalThis.mainPages,globalThis.mode]=had; }
+});
+test("a door that can't load can be tried again, unless someone has left",async()=>{
+  const warn=console.warn, offer=doors.offerRetry, offers=[]; console.warn=()=>{}; doors.offerRetry=run=>offers.push(run);
+  let w=waiting(), job=w.stand("x"); w.arrive(false); assert.equal(await job,undefined); assert.equal(offers.length,1,"a way to try again is offered");
+  globalThis.practiceLoader.loadGroup=()=>Promise.resolve().then(()=>{ globalThis.openThing=a=>"open "+a; }); assert.equal(await offers[0](),"open x"); w.end();
+  w=waiting(); job=w.stand("x"); doors.leave(); w.arrive(false); await job; assert.equal(offers.length,1,"no note about something nobody wants any more"); w.end();
+  doors.offerRetry=offer; console.warn=warn;
 });
 
 test("the story list matches the stories",()=>{

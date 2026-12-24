@@ -123,7 +123,10 @@ function openRecreation(id) {
     focusTitle();
   };
   // The gallery hangs what was made in Paint studio and in Make a mosaic.
-  if (id === "gallery") return Promise.allSettled(["paint", "mosaic"].map(name => practiceLoader.loadGroup(name))).then(show);
+  if (id === "gallery") {
+    const wanted = practiceDoors.pick();
+    return Promise.allSettled(["paint", "mosaic"].map(name => practiceLoader.loadGroup(name))).then(() => wanted() && show());
+  }
   show();
 }
 /** Draws the hobby in `recRoom`. The rules are in recreation.js; each button sends one action there. */
@@ -577,7 +580,7 @@ function openQuietSpace() {
   stopSpeech();
   stopRecreationTone();
   globalThis.soundFx?.stopAmbient();
-  const room = dayWorkspace.open("Quiet space");
+  const room = dayWorkspace.open("Quiet space", { tools: false });
   room.classList.add("quiet-space");
   const art = worldSticker("calm");
   const message = el("p", "Take your time. Come back when you are ready.");

@@ -59,3 +59,18 @@ test("voices download on request, show as saved, load offline and can be removed
   await dialog.getByRole("button",{name:"Remove saved voices"}).click();
   await expect(dialog).toContainText("Voices are not saved yet.");
 });
+
+test("someone who loses the internet before everything is saved isn't told that everything works",async({page,context})=>{
+  test.setTimeout(120000);
+  await ready(page);
+  // As if the visit had ended before the garden was saved.
+  await page.evaluate(async()=>{ const c=await caches.open("practiceworld-offline-v2"); await c.delete("src/bundles/garden.js"); await c.put("offline-done.json",new Response('{"whole":false}')); });
+  await context.setOffline(true); await page.reload();
+  await expect(page.locator(".offline-note")).toHaveText("No internet right now. What is saved on this device still opens.");
+  await page.evaluate(()=>openOffline()); const d=page.getByRole("dialog",{name:"Use without internet"});
+  await expect(d).toContainText("Some activities aren't saved yet"); await expect(d.getByRole("button",{name:"Save every activity now"})).toBeHidden();
+  await page.evaluate(()=>document.querySelector("dialog[open]").close()); await page.evaluate(()=>{ openMyGarden(); });
+  const note=page.getByRole("complementary",{name:"That could not load"}); await expect(note).toContainText("this isn’t saved on this device yet"); await note.getByRole("button",{name:"Not now"}).click();
+  // Back online, the rest is saved by itself.
+  await context.setOffline(false); await page.evaluate(()=>openOffline()); await expect(d).toContainText("Every activity opens without internet.",{timeout:60000});
+});

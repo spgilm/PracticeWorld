@@ -49,7 +49,7 @@ if (typeof window !== "undefined") {
   /** The list of shortcuts, with the switch to turn them off. */
   function openShortcuts() {
     if (document.querySelector("dialog.shortcuts-list[open]")) return;
-    const dialog = dayWorkspace.open("Keyboard shortcuts");
+    const dialog = dayWorkspace.open("Keyboard shortcuts", { tools: false });
     dialog.classList.add("shortcuts-list");
     const list = el("dl", undefined, "shortcut-keys");
     for (const item of shortcutKit.keys) {

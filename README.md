@@ -30,7 +30,7 @@ Plain HTML, CSS and JavaScript, with no framework and nothing to install. The ru
 
 ## How it's checked
 
-Every push runs about 2,900 unit tests and 670 browser tests in GitHub Actions, and the site updates only when they all pass. Some of them open every screen in the app and check it for accessibility problems, split words and buttons that spill. A monthly job checks the links behind the state rules. [Testing](docs/TESTING.md) · [A review of the whole app](docs/REVIEW-2026-12-23.md)
+Every push runs more than 2,950 unit tests and 650 browser tests in GitHub Actions, and the site updates only when they all pass. Some of them open every screen in the app and check it for accessibility problems, split words and buttons that spill. A monthly job checks the links behind the state rules. [Testing](docs/TESTING.md) · [A review of the whole app](docs/REVIEW-2026-12-23.md)
 
 **What hasn't been done:** nobody with an intellectual or developmental disability has tested it yet, and fluent speakers haven't reviewed the translations. It's a prototype. It isn't a certified communication aid, clinical advice or staff certification, and it makes no claim of meeting WCAG in full.
 

@@ -17,7 +17,7 @@ const setupWizard = (() => {
       title: "How do you like to read?",
       options: [
         ["pictures", "Pictures first", "🖼️"],
-        ["short", "Short words", "✏️"],
+        ["short", "Short lines", "✏️"],
         ["full", "Full text", "📖"]
       ]
     },

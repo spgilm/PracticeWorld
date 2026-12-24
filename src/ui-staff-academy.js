@@ -47,7 +47,7 @@ function showStaffAcademy(courseId, assignment, part) {
   }
   const data = staffAcademy,
     E = globalThis.practiceEngine;
-  const dialog = dayWorkspace.open(staffT("Staff academy"));
+  const dialog = dayWorkspace.open(staffT("Staff academy"), { tools: false });
   // One width for every page, so the window doesn't jump between them.
   dialog.classList.add("lessons", "staff-academy", "is-wide");
   // Staff text follows the staff language; the player side stays English.

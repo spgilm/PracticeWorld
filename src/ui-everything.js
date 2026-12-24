@@ -5,12 +5,13 @@
  */
 
 /** Opens one of the four adventures. They load when one is picked (group "adventures" in src/loader.js). */
-async function openAdventure(id) {
-  if (!(await practiceDoors.load("adventures"))) return;
-  adventure = adventureKit.start(id);
-  mode = "adventure";
-  render();
-  focusTitle();
+function openAdventure(id) {
+  return practiceDoors.bring("adventures", () => {
+    adventure = adventureKit.start(id);
+    mode = "adventure";
+    render();
+    focusTitle();
+  });
 }
 /** A picture button for a daily activity. The town uses it, too. */
 function skillCard(title, art, fn) {

@@ -1,6 +1,7 @@
 "use strict";
 /*
- * Offline support. Network first, so the live site always wins when online; the saved copy is the fallback.
+ * Offline support. Network first, so the live site always wins when online. The saved copy helps out when there is no connection,
+ * when the site answers with an error, and when an answer takes too long.
  *  1. On install, the page and every script it loads are saved, so PracticeWorld opens without a connection.
  *  2. Once the page is idle it asks for "extras": the Staff academy, state rules, translations, pictures and other pages.
  *     Only files whose hash changed in manifest.json are fetched again. Scripts that are also in a joined file are skipped.
@@ -10,6 +11,7 @@
 const CORE = "practiceworld-offline-v2",
   VOICES = "practiceworld-voices-v1",
   RECORD = "offline-record.json",
+  DONE = "offline-done.json",
   SET = "offline-first.json";
 const isVoice = path => /^src\/dialogue-(clips|extra)-\d+\.js$/.test(path);
 const isExtra = path =>
@@ -81,12 +83,16 @@ async function save(name, wanted, report = () => {}) {
     record = old ? await old.json() : {};
   let saved = 0,
     failed = 0,
-    at = 0;
+    at = 0,
+    changing = null;
+  /** Whether everything is here, so the page only promises what is true. A visit that ends halfway leaves "not yet". */
+  const tell = whole => cache.put(DONE, new Response(JSON.stringify({ whole }), { headers: { "Content-Type": "application/json" } }));
   const worker = async () => {
     while (at < list.length) {
       const file = list[at++];
       try {
         if (record[file.path] !== file.sha256 || !(await cache.match(file.path))) {
+          if (name === CORE) await (changing ||= tell(false));
           await pageFirst();
           const response = await fetch(file.path, { cache: "no-cache", priority: "low" });
           if (!response.ok) throw new Error(file.path);
@@ -103,7 +109,13 @@ async function save(name, wanted, report = () => {}) {
   };
   await Promise.all(Array.from({ length: 3 }, worker));
   await cache.put(RECORD, new Response(JSON.stringify(record), { headers: { "Content-Type": "application/json" } }));
+  if (name === CORE) await tell(!failed);
   return { total: list.length, saved, failed };
+}
+/** Whether every activity is saved on this device. */
+async function everything() {
+  const done = await (await caches.open(CORE)).match(DONE);
+  return !!done && (await done.json()).whole;
 }
 /** How many voice files are saved on this device. */
 const voiceCount = async () =>
@@ -114,7 +126,7 @@ self.addEventListener("message", event => {
     kind = event.data && event.data.type;
   const jobs = {
     async extras() {
-      const done = await save(CORE, isExtra);
+      const done = await save(CORE, isExtra, event.data.report ? now => port.postMessage({ progress: now }) : undefined);
       // Saved voices follow a new release too.
       if (await voiceCount()) await save(VOICES, isVoice);
       return done;
@@ -124,7 +136,7 @@ self.addEventListener("message", event => {
       await caches.delete(VOICES);
       return {};
     },
-    status: async () => ({ voices: await voiceCount() })
+    status: async () => ({ voices: await voiceCount(), everything: await everything() })
   };
   if (!port || !Object.hasOwn(jobs, kind)) return;
   event.waitUntil(
@@ -135,31 +147,50 @@ self.addEventListener("message", event => {
   );
 });
 
+/** After this long without an answer, a saved copy opens. The download goes on, for next time. */
+const WAIT = 7000;
+/** When a page came from the saved copy, its scripts do, too, for a minute. A page and scripts of two versions don't fit together. */
+let copyUntil = 0;
+/** The saved copy of what was asked for. A page nobody saved opens the app. */
+const copyOf = async request =>
+  (await caches.match(request, { ignoreSearch: true })) || (request.mode === "navigate" ? caches.match("index.html") : undefined);
+/** Network first. When the network fails, the site has trouble or nothing comes for a while, the saved copy answers. */
+async function answer(request, path, network) {
+  const page = request.mode === "navigate",
+    starts = !page && (await firstSet())?.names.includes(path);
+  if (starts && Date.now() < copyUntil) {
+    const saved = await copyOf(request);
+    if (saved) return saved;
+  }
+  try {
+    const late = {},
+      // The scripts a page starts with wait for the network when the page itself came from there.
+      first = starts ? await network : await Promise.race([network, new Promise(done => setTimeout(done, WAIT, late))]);
+    if (first !== late && first.status < 500) return first;
+    const saved = await copyOf(request);
+    if (saved && page) copyUntil = Date.now() + 60000;
+    return saved || (await network);
+  } catch {
+    return (await copyOf(request)) || Response.error();
+  }
+}
 self.addEventListener("fetch", event => {
   const request = event.request;
   const url = new URL(request.url);
   // The tour video streams in parts, which can't be saved here.
   if (request.method !== "GET" || url.origin !== self.location.origin || /\.(mp4|webm)$/.test(url.pathname)) return;
   asking++;
-  event.respondWith(
-    fetch(request)
-      .finally(() => asking--)
-      .then(response => {
-        if (response.ok) {
-          const copy = response.clone(),
-            path = url.pathname.slice(new URL("./", self.location.href || self.location.origin + "/").pathname.length) || "index.html";
-          event.waitUntil(
-            firstSet().then(async set => {
-              if (!set?.names.includes(path)) await (await caches.open(CORE)).put(request, copy);
-            })
-          );
-        }
-        return response;
+  const path = url.pathname.slice(new URL("./", self.location.href || self.location.origin + "/").pathname.length) || "index.html",
+    network = fetch(request).finally(() => asking--);
+  event.respondWith(answer(request, path, network));
+  // Keeps what arrived, also when the saved copy has answered already. The first set is saved as a whole, never here.
+  event.waitUntil(
+    network
+      .then(async response => {
+        if (!response.ok) return;
+        const copy = response.clone();
+        if (!(await firstSet())?.names.includes(path)) await (await caches.open(CORE)).put(request, copy);
       })
-      .catch(
-        async () =>
-          (await caches.match(request, { ignoreSearch: true })) ||
-          (request.mode === "navigate" ? caches.match("index.html") : Response.error())
-      )
+      .catch(() => {})
   );
 });

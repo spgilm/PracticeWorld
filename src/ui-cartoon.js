@@ -25,7 +25,7 @@ function townHero(){
   copy.append(el("h3","Welcome to PracticeWorld"),el("p","What would you like to do?"));
   card.append(scene,copy);
   // Only someone who picked what they celebrate sees decorations (celebrations.js).
-  try { if((localStorage.getItem("practiceworld.celebrate.v1")||"").includes('"picks":["')) practiceLoader.loadGroup("celebrations").then(()=>decorateTown(scene)).catch(()=>{}); } catch {}
+  try { if((localStorage.getItem("practiceworld.holidays.v1")||"").includes('"picks":["')) practiceLoader.loadGroup("celebrations").then(()=>decorateTown(scene)).catch(()=>{}); } catch {}
   return card;
 }
 function worldQuickTile(label,fn,kind,tone,activity){

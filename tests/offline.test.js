@@ -6,7 +6,8 @@ const fs=require("node:fs"), path=require("node:path"), vm=require("node:vm");
 const code=fs.readFileSync(path.join(__dirname,"..","sw.js"),"utf8");
 const ORIGIN="https://site.test/";
 
-function browser(files){
+/** With `quick`, waiting for the network takes a moment instead of seconds. */
+function browser(files,quick){
   const stores=new Map(), asked=[], handlers={};
   const key=r=>new URL(typeof r==="string"?r:r.url,ORIGIN).href;
   const network={up:true,hold:null};
@@ -14,6 +15,7 @@ function browser(files){
     const name=key(request).slice(ORIGIN.length)||"index.html"; asked.push(name);
     if(!network.up) throw new TypeError("Failed to fetch");
     if(network.hold?.name===name) await network.hold.until;
+    if(network.trouble) return new Response("trouble",{status:503});
     return files[name]===undefined?new Response("no",{status:404}):new Response(files[name]);
   };
   const open=async name=>{
@@ -24,11 +26,11 @@ function browser(files){
   };
   const caches={open,keys:async()=>[...stores.keys()],delete:async n=>stores.delete(n),match:async r=>{ for(const m of stores.values()) if(m.has(key(r))) return new Response(m.get(key(r))); }};
   const self={location:{origin:ORIGIN.slice(0,-1),href:ORIGIN+"sw.js"},addEventListener:(type,fn)=>{ handlers[type]=fn; },skipWaiting(){},clients:{claim(){}}};
-  vm.runInNewContext(code,{self,caches,fetch:fetchFile,Response,URL,Promise,JSON,Object,Array,RegExp,Error,Set,Headers,TextDecoder,setTimeout});
+  vm.runInNewContext(code,{self,caches,fetch:fetchFile,Response,URL,Promise,JSON,Object,Array,RegExp,Error,Set,Headers,TextDecoder,Date,setTimeout:(fn,ms,...rest)=>setTimeout(fn,quick&&ms>=1000?20:ms,...rest)});
   /** Fires an event and waits for everything it asked to wait for. */
   async function fire(type,event={}){ const jobs=[]; handlers[type]({...event,waitUntil:p=>jobs.push(p),respondWith:p=>jobs.push(p)}); const got=await Promise.all(jobs); return got[0]; }
   const tell=type=>{ const said=[]; return fire("message",{data:{type},ports:[{postMessage:m=>said.push(JSON.parse(JSON.stringify(m)))}]}).then(()=>said); };
-  return {stores,asked,network,fire,tell};
+  return {stores,asked,network,handlers,fire,tell};
 }
 const list=entries=>JSON.stringify(Object.entries(entries).map(([p,sha256])=>({path:p,sha256})));
 const site=()=>({
@@ -50,7 +52,7 @@ test("extras save states and pages, but not voices or screenshots",async()=>{
   const b=browser(site());
   const [answer]=await b.tell("extras");
   assert.deepEqual(answer,{done:{total:3,saved:3,failed:0}});
-  assert.deepEqual(saved(b,"practiceworld-offline-v2"),["about.html","offline-record.json","src/app.js","src/states/MA.js"]);
+  assert.deepEqual(saved(b,"practiceworld-offline-v2"),["about.html","offline-done.json","offline-record.json","src/app.js","src/states/MA.js"]);
 });
 
 test("a second run fetches only files that changed",async()=>{
@@ -64,16 +66,16 @@ test("a second run fetches only files that changed",async()=>{
 
 test("voices are saved on request, counted, kept up to date and removable",async()=>{
   const files=site(), b=browser(files);
-  assert.deepEqual(await b.tell("status"),[{done:{voices:0}}]);
+  assert.deepEqual(await b.tell("status"),[{done:{voices:0,everything:false}}]);
   const said=await b.tell("voices");
   assert.deepEqual(said.at(-1),{done:{total:1,saved:1,failed:0}});
   assert.ok(said.some(m=>m.progress));
-  assert.deepEqual(await b.tell("status"),[{done:{voices:1}}]);
+  assert.deepEqual(await b.tell("status"),[{done:{voices:1,everything:false}}]);
   files["src/dialogue-clips-0.js"]="voice, new"; files["manifest.json"]=files["manifest.json"].replace('"src/dialogue-clips-0.js","sha256":"1"','"src/dialogue-clips-0.js","sha256":"2"');
   await b.tell("extras");
   assert.equal(b.stores.get("practiceworld-voices-v1").get(ORIGIN+"src/dialogue-clips-0.js"),"voice, new");
   await b.tell("remove-voices");
-  assert.deepEqual(await b.tell("status"),[{done:{voices:0}}]);
+  assert.deepEqual(await b.tell("status"),[{done:{voices:0,everything:true}}]);
 });
 
 test("a file that fails is reported and tried again next time",async()=>{
@@ -93,6 +95,30 @@ test("offline, pages and saved files still open; an unknown file fails cleanly",
   assert.equal((await get("src/missing.js")).type,"error");
 });
 
+test("the page can ask whether every activity is saved, and a visit that ended halfway says no",async()=>{
+  const files=site(), b=browser(files), all=async()=>(await b.tell("status"))[0].done.everything;
+  await b.fire("install"); assert.equal(await all(),false,"the first files alone aren't everything");
+  delete files["about.html"]; await b.tell("extras"); assert.equal(await all(),false); files["about.html"]="about"; await b.tell("extras"); assert.equal(await all(),true);
+  // A new version arrives, and the connection goes away in the middle of it.
+  files["src/states/MA.js"]="ma 2"; files["manifest.json"]=files["manifest.json"].replace('"src/states/MA.js","sha256":"1"','"src/states/MA.js","sha256":"2"');
+  let go; b.network.hold={name:"src/states/MA.js",until:new Promise(done=>{ go=done; })}; const halfway=b.tell("extras"); await new Promise(done=>setTimeout(done,20));
+  assert.equal(await all(),false); go(); await halfway; assert.equal(await all(),true);
+});
+test("a site with trouble, or an answer that never comes, opens the saved copy",async()=>{
+  const b=browser(site(),true), get=(p,mode="no-cors")=>b.fire("fetch",{request:{method:"GET",url:ORIGIN+p,mode}});
+  await b.fire("install"); await b.tell("extras");
+  b.network.trouble=true; assert.equal(await (await get("src/states/MA.js")).text(),"ma"); assert.equal((await get("src/missing.js")).status,503,"without a copy, the answer is passed on"); b.network.trouble=false;
+  // Nothing comes, and nothing says so. The page and its scripts come from the same saved set.
+  const ask=(p,mode)=>{ let send; const got=new Promise(done=>{ send=done; }); b.handlers.fetch({request:{method:"GET",url:ORIGIN+p,mode},waitUntil(){},respondWith:send}); return got; };
+  b.network.hold={name:"index.html",until:new Promise(()=>{})}; assert.match(await (await ask("","navigate")).text(),/src\/app\.js/);
+  b.network.hold={name:"src/app.js",until:new Promise(()=>{})}; assert.equal(await (await ask("src/app.js","no-cors")).text(),"app");
+  b.network.hold={name:"src/states/MA.js",until:new Promise(()=>{})}; assert.equal(await (await ask("src/states/MA.js","no-cors")).text(),"ma");
+});
+test("a page from the network waits for its own scripts and doesn't mix in older ones",async()=>{
+  const files=site(), b=browser(files,true); await b.fire("install"); files["src/app.js"]="app 2"; let go;
+  b.network.hold={name:"src/app.js",until:new Promise(done=>{ go=done; })}; let send; const got=new Promise(done=>{ send=done; });
+  b.handlers.fetch({request:{method:"GET",url:ORIGIN+"src/app.js",mode:"no-cors"},waitUntil(){},respondWith:send}); await new Promise(done=>setTimeout(done,60)); go(); assert.equal(await (await got).text(),"app 2");
+});
 test("unknown requests from a page are ignored",async()=>{
   const b=browser(site());
   assert.deepEqual(await b.tell("constructor"),[]);

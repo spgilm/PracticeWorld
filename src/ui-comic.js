@@ -106,8 +106,8 @@ function openComicMaker() {
     h.focus();
   }
   /** Makes the comic into a story to practice. The story maker loads first. */
-  async function toStory(c) {
-    if (!(await practiceDoors.load("storyMaker"))) return;
+  const toStory = c => practiceDoors.bring("storyMaker", () => makeStory(c));
+  async function makeStory(c) {
     const s = storyMaker.clean(
         K.toStory(
           c,

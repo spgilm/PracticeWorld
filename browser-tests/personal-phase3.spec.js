@@ -71,16 +71,21 @@ test("setup questions: skipping keeps defaults; pictures first turns on read-alo
   expect(await page.evaluate(()=>localStorage.getItem("practiceworld.choices.v1"))).toBe("2");
 });
 
-test("short reading shows the short prompt and two choices adds More choices",async({page})=>{
+test("short lines keep the whole prompt, and two at a time counts for stories and pages",async({page})=>{
   await page.goto(url);
   await page.evaluate(()=>{ localStorage.setItem("practiceworld.reading.v1","short"); localStorage.setItem("practiceworld.choices.v1","2"); });
   await page.reload();
   await page.evaluate(()=>openSkillsPractice("skill-first-day"));
-  await expect(page.locator("dialog.skills-practice .lesson-prompt")).toHaveText("Where do you go first?");
+  const lines=page.locator("dialog.skills-practice .lesson-prompt .one-line"); await expect(lines.last()).toHaveText("Where do you go first?"); expect(await lines.count()).toBeGreaterThan(1);
+  const [a,b]=await Promise.all([lines.nth(0).boundingBox(),lines.nth(1).boundingBox()]); expect(b.y).toBeGreaterThan(a.y+a.height-1);
   // This story starts with three choices, so one waits behind a button.
   await page.evaluate(()=>openSkillsPractice("ms-fail"));
   const d=page.locator("dialog.skills-practice").last();
   await expect(d.getByRole("button",{name:"More choices",exact:true})).toBeVisible(); await expect(d.locator(".lesson-choices .lesson-answer")).toHaveCount(2);
+  // Pages show two pictures, too, with the rest under See more. Changing it in Settings shows at once.
+  await page.evaluate(()=>{ document.querySelectorAll("dialog[open]").forEach(x=>x.close()); mainPages.show("play"); });
+  const shown=page.locator("#screen .world-home > .page-tiles .page-tile"); await expect(shown).toHaveCount(2);
+  await page.evaluate(()=>practiceSettings.list().find(s=>s.id==="choices").set("all")); await expect(shown).toHaveCount(4);
 });
 
 test("picking phones and tech moves the posting story to the top of its group",async({page})=>{

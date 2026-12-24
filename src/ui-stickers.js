@@ -4,6 +4,14 @@ const stickerView = (() => {
   const KEY = "practiceworld.stickers.v1",
     CELEBRATE = "practiceworld.celebrate.v1";
   const B = stickerBook;
+  // "What I celebrate" once used the same key as this setting, so each one wiped out the other. What someone picked moves to its own.
+  try {
+    const mixed = localStorage.getItem(CELEBRATE);
+    if (mixed?.startsWith("{")) {
+      if (localStorage.getItem("practiceworld.holidays.v1") === null) localStorage.setItem("practiceworld.holidays.v1", mixed);
+      localStorage.removeItem(CELEBRATE);
+    }
+  } catch {}
   let state = B.fresh();
   try {
     state = B.clean(JSON.parse(localStorage.getItem(KEY) || "null"));
@@ -87,7 +95,11 @@ const stickerView = (() => {
     book.setAttribute("aria-label", "Open sticker book");
     close.setAttribute("aria-label", "Close sticker");
     tools.append(
-      button("Read aloud", () => practiceAudio.readText(names.join(". "))),
+      button("Don’t show these", () => {
+        celebrate.set("off");
+        shut();
+        announce("Stickers wait in the sticker book now. You can change this in Settings.");
+      }),
       book,
       close
     );
@@ -120,12 +132,12 @@ const stickerView = (() => {
   practiceEvents.on("*", record);
   practiceSettings.register({
     id: "celebrate",
-    label: "Celebrations",
+    label: "When there is a new sticker",
     type: "select",
     options: [
       ["calm", "Calm card"],
       ["full", "Card and gentle confetti"],
-      ["off", "Off"]
+      ["off", "Just keep it in the book"]
     ],
     get: celebrate.get,
     set: celebrate.set

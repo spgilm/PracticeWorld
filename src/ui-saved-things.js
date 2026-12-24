@@ -1,7 +1,7 @@
 /** ui-saved-things.js — "What is saved here": see each kind of saved thing and delete it (saved-things.js). */
 function openSavedThings() {
   const S = savedThings,
-    dialog = dayWorkspace.open("What is saved here"),
+    dialog = dayWorkspace.open("What is saved here", { tools: false }),
     body = el("div", undefined, "saved-things"),
     status = el("p", undefined, "vs-note");
   status.setAttribute("role", "status");

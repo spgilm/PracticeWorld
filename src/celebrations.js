@@ -4,7 +4,7 @@
  */
 const celebrations = (() => {
   "use strict";
-  const KEY = "practiceworld.celebrate.v1";
+  const KEY = "practiceworld.holidays.v1";
   const move = (...days) => Object.freeze(Object.fromEntries(days.map((d, i) => [2027 + i, d])));
   const c = (id, name, pic, about, when, days, colors, shape, more = {}) =>
     Object.freeze({ id, name, pic, about, when, days, colors: Object.freeze(colors), shape, ...more });

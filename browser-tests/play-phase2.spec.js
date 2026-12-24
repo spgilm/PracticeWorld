@@ -22,6 +22,18 @@ test("finishing a story earns a sticker once and the book lists it",async({page}
   await expect(book.locator(".sticker-item").filter({hasText:"First story"})).toContainText("Earned");
 });
 
+test("someone can say no to the sticker card right on the card, and what they celebrate stays as it was",async({page})=>{
+  await page.goto(url);
+  // Both settings used the same key for a while, so choosing one wiped out the other.
+  await page.evaluate(()=>localStorage.setItem("practiceworld.celebrate.v1",JSON.stringify({picks:["eid"],birthday:""}))); await page.reload();
+  const keys=()=>page.evaluate(()=>["celebrate","holidays"].map(k=>localStorage.getItem("practiceworld."+k+".v1"))); expect((await keys())[0]).toBeNull(); expect((await keys())[1]).toContain("eid");
+  await page.evaluate(()=>practiceEvents.emit("game-tried",{id:"memory"})); await page.locator(".sticker-card").getByRole("button",{name:"Don’t show these"}).click(); await expect(page.locator(".sticker-card")).toHaveCount(0);
+  await page.evaluate(()=>practiceEvents.emit("game-tried",{id:"find"})); await expect(page.locator(".sticker-card")).toHaveCount(0); expect((await keys())[0]).toBe("off"); expect((await keys())[1]).toContain("eid");
+  // The stickers are in the book all the same.
+  expect(await page.evaluate(()=>stickerView.count())).toBeGreaterThan(0);
+  await page.evaluate(()=>openCelebrations()); await expect(page.getByRole("dialog",{name:"What I celebrate"})).toBeVisible();
+});
+
 test("celebrations Off show no card; Full adds confetti only when motion is allowed",async({page})=>{
   await page.emulateMedia({reducedMotion:"no-preference"});
   await page.goto(url);

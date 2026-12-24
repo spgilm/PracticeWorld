@@ -157,3 +157,31 @@ test("favorites come first on Home, in someone's own order", async ({ page }) =>
   const order = await page.locator("#screen .page-tiles [data-tile]").evaluateAll(list => list.map(b => b.dataset.tile));
   expect(order).toEqual(["jigsaw", "paint", "practice", "play"]);
 });
+test("someone can talk or take a break in the middle of a hobby, and go on where they were", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(url);
+  for (const [open, title] of [
+    ["openFishing", "Lakeside fishing"],
+    ["openMyPet", "My pet"],
+    ["openSkillsPractice", "Work and community practice"]
+  ]) {
+    await page.evaluate(name => globalThis[name](), open);
+    const d = page.getByRole("dialog", { name: title }),
+      head = d.locator(".audio-tools-header");
+    await expect(d).toBeVisible();
+    // Title, Talk, Quiet and Close share one row, and each is big enough for a finger.
+    const [close, ...tools] = await Promise.all([head.locator(".dialog-exit"), ...["Talk board", "Quiet space"].map(name => head.getByRole("button", { name }))].map(b => b.boundingBox()));
+    for (const box of tools) {
+      expect(Math.min(box.width, box.height)).toBeGreaterThanOrEqual(44);
+      expect(Math.abs(box.y + box.height / 2 - close.y - close.height / 2)).toBeLessThan(12);
+    }
+    await head.getByRole("button", { name: "Talk board" }).click();
+    await expect(page.locator("#shared-aac")).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(head.getByRole("button", { name: "Talk board" })).toBeFocused();
+    await head.getByRole("button", { name: "Quiet space" }).click();
+    await page.keyboard.press("Escape");
+    await expect(d).toBeVisible();
+    await page.evaluate(() => document.querySelectorAll("dialog[open]").forEach(x => x.close()));
+  }
+});

@@ -14,33 +14,34 @@ const practiceOffline = (() => {
   };
   const supported = "serviceWorker" in navigator && /^https?:$/.test(location.protocol) && (!navigator.webdriver || testing());
   /** Asks the service worker to do a job and waits for its answer. */
-  async function ask(type, onProgress = () => {}) {
+  async function ask(type, onProgress) {
     if (!supported) throw new Error("not supported");
     const { active } = await navigator.serviceWorker.ready;
     return new Promise((resolve, reject) => {
       const { port1, port2 } = new MessageChannel();
       port1.onmessage = ({ data }) => {
-        if (data.progress) return onProgress(data.progress);
+        if (data.progress) return onProgress?.(data.progress);
         port1.close();
         if (data.error) reject(new Error(type));
         else resolve(data.done);
       };
-      active.postMessage({ type }, [port2]);
+      active.postMessage({ type, report: !!onProgress }, [port2]);
     });
   }
-  /** "waiting", "saving", "ready", "partly" or "off". */
+  /** "waiting", "saving", "ready", "partly" or "off". Screens that show it listen for "practice-offline". */
   let state = supported ? "waiting" : "off";
-  async function saveExtras() {
-    // Someone saving data keeps the basic offline copy only.
-    if (navigator.connection?.saveData) {
-      state = "partly";
-      return;
-    }
-    state = "saving";
+  const now = next => {
+    state = next;
+    dispatchEvent(new Event("practice-offline"));
+  };
+  /** Saves every activity. Someone saving data keeps the basic offline copy only, unless they ask for the rest. */
+  async function saveExtras(asked = false, onProgress) {
+    if (navigator.connection?.saveData && !asked) return now((await ask("status")).everything ? "ready" : "partly");
+    now("saving");
     try {
-      state = (await ask("extras")).failed ? "partly" : "ready";
+      now((await ask("extras", onProgress)).failed ? "partly" : "ready");
     } catch {
-      state = "partly";
+      now("partly");
     }
   }
   if (supported)
@@ -48,17 +49,15 @@ const practiceOffline = (() => {
       navigator.serviceWorker
         .register("sw.js")
         .then(() => navigator.serviceWorker.ready)
-        .then(() => {
-          if (navigator.onLine === false) {
-            state = "ready";
-            return;
-          }
-          setTimeout(() => (globalThis.requestIdleCallback || setTimeout)(saveExtras), testing() ? 0 : 4000);
+        .then(async () => {
+          // Without internet, only the service worker knows what was saved earlier.
+          if (navigator.onLine === false) return now((await ask("status")).everything ? "ready" : "partly");
+          setTimeout(() => (globalThis.requestIdleCallback || setTimeout)(() => saveExtras()), testing() ? 0 : 4000);
         })
-        .catch(() => {
-          state = "off";
-        });
+        .catch(() => now("off"));
     });
+  // The connection is back, so what is missing can be saved now.
+  addEventListener("online", () => state === "partly" && saveExtras());
   return { supported, ask, saveExtras, state: () => state };
 })();
 globalThis.practiceOffline = practiceOffline;

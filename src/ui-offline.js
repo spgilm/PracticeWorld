@@ -10,27 +10,47 @@
       note = null;
       return;
     }
-    if (note) return;
-    note = el("p", "No internet right now. PracticeWorld still works.", "offline-note");
-    note.setAttribute("role", "status");
-    document.querySelector("main").before(note);
+    const text =
+      "No internet right now. " +
+      (practiceOffline.state() === "ready" ? "PracticeWorld still works." : "What is saved on this device still opens.");
+    if (!note) {
+      note = el("p", undefined, "offline-note");
+      note.setAttribute("role", "status");
+      document.querySelector("main").before(note);
+    }
+    if (note.textContent !== text) note.textContent = text;
   }
   addEventListener("offline", show);
   addEventListener("online", show);
   addEventListener("load", show);
+  addEventListener("practice-offline", show);
 
   /** What is saved on this device, and the voice download. */
   function openOffline() {
-    const dialog = dayWorkspace.open("Use without internet");
+    const dialog = dayWorkspace.open("Use without internet", { tools: false });
     dialog.classList.add("offline-tools");
     const words = {
       ready: "Saved on this device. Every activity opens without internet.",
-      saving: "Saving a copy on this device now. You can keep playing.",
+      saving: "Saving a copy on this device now. You can keep playing. Until it is done, some activities need internet.",
       waiting: "Saving starts a few seconds after PracticeWorld opens.",
-      partly: "The main activities are saved. Some extra pages still need internet.",
+      partly: "Home, My day and the talk board open without internet. Some activities aren't saved yet, so they need it.",
       off: "This browser can't save a copy, so PracticeWorld needs internet here."
     };
-    dialog.append(el("h3", "Activities"), el("p", words[practiceOffline.state()]));
+    const about = el("p"),
+      rest = button("Save every activity now", () => practiceOffline.saveExtras(true), "vs-primary");
+    about.setAttribute("role", "status");
+    /** What is true right now. It changes while the window is open. */
+    const tell = () => {
+      const state = practiceOffline.state();
+      about.textContent = words[state];
+      rest.hidden = state !== "partly" || navigator.onLine === false;
+    };
+    dialog.append(el("h3", "Activities"), about, rest);
+    tell();
+    for (const type of ["practice-offline", "online", "offline"]) addEventListener(type, tell);
+    dialog.addEventListener("close", () => {
+      for (const type of ["practice-offline", "online", "offline"]) removeEventListener(type, tell);
+    });
     if (!practiceOffline.supported) return;
     const status = el("p", "Checking…"),
       bar = el("progress"),

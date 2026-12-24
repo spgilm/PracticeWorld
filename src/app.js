@@ -199,7 +199,7 @@ function panel(title) {
   screen.replaceChildren();
   const p = el("div", undefined, "panel world-panel"),
     h = el("h2", title);
-  p.dataset.screenMode = mode;
+  p.dataset.screenMode = shownMode = mode;
   h.id = "screen-title";
   h.tabIndex = -1;
   document.title = title === "Home" ? "PracticeWorld | Interactive learning" : title + " | PracticeWorld";
@@ -345,18 +345,23 @@ function launchPractice(id) {
   if (kind === "daily") return openDaily(target, false);
   if (kind === "kitchen") return openKitchen(target);
   if (kind === "skill") return openSkillsPractice(target);
-  // Places and games announce themselves for stickers and the album.
-  if (["snack", "shop", "pet"].includes(id)) globalThis.practiceEvents?.emit("game-tried", { id });
-  else if (["cafe", "friend", "bowling", "apartment"].includes(id)) globalThis.practiceEvents?.emit("place-visited", { id });
-  if (["snack", "shop", "pet"].includes(id)) {
-    mode = "learner-hub";
-    return id === "snack" ? openCafePlay() : openMarketPlay(id);
-  }
-  if (id === "bowling") return openBowling();
   if (id === "garden") return openPottedPlants();
-  if (id === "friend" || id === "cafe") return openLearnerChat(id);
-  guidedReturn = true;
-  return openPersonal(id);
+  /** Opens a place or game, and only then tells the sticker book, the album and the activity log. What didn't open didn't happen. */
+  const go = (group, type, open) =>
+    practiceDoors.bring(group, () => {
+      globalThis.practiceEvents?.emit(type, { id });
+      return open();
+    });
+  // From a café or a shop, the way out leads to the choice of places in town.
+  if (id === "snack") return go("snacks", "game-tried", () => openCafePlay("learner-hub"));
+  if (id === "shop" || id === "pet") return go("snacks", "game-tried", () => openMarketPlay(id, "learner-hub"));
+  if (id === "bowling") return go("bowling", "place-visited", () => openBowling());
+  if (id === "friend" || id === "cafe") return go("townWalk", "place-visited", () => openLearnerChat(id));
+  const room = () => {
+    guidedReturn = true;
+    return openPersonal(id);
+  };
+  return id === "apartment" ? go("personalRooms", "place-visited", room) : practiceDoors.bring("personalRooms", room);
 }
 /** The screens of the group "townWalk" (src/loader.js). Their files load when one of them is opened. */
 const townScreens = {
@@ -371,25 +376,20 @@ const townScreens = {
   activity: () => renderActivity(),
   dsp: () => renderDSP()
 };
+/** The mode whose screen is on the page. panel() sets it. */
+let shownMode = "home";
 /**
- * Draws one of them. "Return" in a café, a room or a hobby can lead here before the files have arrived, so they load first.
- * If they can't load, the person is on a page of the menu, with a way to try again.
+ * Draws one of them. "Return" in a café, a room or a hobby can lead here before the files have arrived. Then the screen stays as it
+ * is, with everything made on it, until the town can take its place. If the town can't load, nothing is lost.
  */
 function renderTownScreen() {
   if (practiceLoader.ready("townWalk")) return townScreens[mode]();
-  const wanted = mode,
-    draw = () => {
-      mode = wanted;
-      render();
-      focusTitle();
-    };
-  practiceDoors.load("townWalk").then(ok => {
-    // Someone may have gone somewhere else in the meantime.
-    if (mode !== wanted) return;
-    if (ok) return draw();
-    home();
+  const wanted = mode;
+  mode = shownMode;
+  practiceDoors.bring("townWalk", () => {
+    mode = wanted;
+    render();
     focusTitle();
-    practiceDoors.offerRetry(draw);
   });
 }
 // Dispatch to feature renderers before shell-owned DSP/AAC screens.
@@ -515,11 +515,14 @@ globalThis.maybeShowFrontDoor?.(globalThis.openDeepLink?.() === true);
  * Return from a venue to its recorded hub, prioritizing center, downtown, then guided play.
  * @returns {void} Clears return flags, updates mode, redraws and focuses the title.
  */
-function returnFromVenue() {
-  mode = centerReturn ? "center" : downtownReturn ? "downtown" : guidedReturn ? "learner-hub" : "explore";
-  centerReturn = false;
-  downtownReturn = false;
-  guidedReturn = false;
-  render();
-  focusTitle();
+function returnFromVenue(done) {
+  return practiceDoors.bring("townWalk", () => {
+    done?.();
+    mode = centerReturn ? "center" : downtownReturn ? "downtown" : guidedReturn ? "learner-hub" : "explore";
+    centerReturn = false;
+    downtownReturn = false;
+    guidedReturn = false;
+    render();
+    focusTitle();
+  });
 }

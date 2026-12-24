@@ -6,14 +6,14 @@
 const fs = require("node:fs");
 const path = require("node:path");
 
-const countIn = (dir, filter, pattern) => {
-  if (!fs.existsSync(dir)) return { files: 0, tests: 0 };
-  const files = fs.readdirSync(dir).filter(filter).sort();
-  const tests = files.reduce((sum, f) => sum + (fs.readFileSync(path.join(dir, f), "utf8").match(pattern) || []).length, 0);
-  return { files: files.length, tests };
-};
-/** One test call per match: test("...", test('...', test(`...`. */
-const TEST_CALL = /(^|[^.\w])test\(\s*["'`]/gm;
+/** How many files there are, and the numbers of a real run. */
+const filesIn = (dir, filter) => (fs.existsSync(dir) ? fs.readdirSync(dir).filter(filter).length : 0);
+/**
+ * Tests that ran and passed in one run in GitHub Actions, from its logs. Counting the calls in the source gives far too few, because
+ * many tests repeat for every story, course or screen. The pages say "more than", rounded down, so it stays true as tests are added.
+ */
+const ran = require("./test-counts.json");
+const atLeast = n => Math.floor(n / 50) * 50;
 
 function collect(root) {
   const want = file => {
@@ -23,8 +23,6 @@ function collect(root) {
       return null;
     }
   };
-  const unit = countIn(path.join(root, "tests"), f => f.endsWith(".js"), TEST_CALL);
-  const browser = countIn(path.join(root, "browser-tests"), f => f.endsWith(".spec.js"), TEST_CALL);
   const src = fs.existsSync(path.join(root, "src"))
     ? fs
         .readdirSync(path.join(root, "src"))
@@ -37,10 +35,10 @@ function collect(root) {
     academy = want("src/staff-academy.js"),
     voice = want("src/dialogue-index.js");
   return {
-    unitTests: unit.tests,
-    unitTestFiles: unit.files,
-    browserTests: browser.tests,
-    browserTestFiles: browser.files,
+    unitTests: atLeast(ran.unit),
+    unitTestFiles: filesIn(path.join(root, "tests"), f => f.endsWith(".js")),
+    browserTests: atLeast(ran.browser),
+    browserTestFiles: filesIn(path.join(root, "browser-tests"), f => f.endsWith(".spec.js")),
     browsers: ["Chromium", "WebKit"],
     sourceFiles: src.length,
     sourceLines: lines,
@@ -52,5 +50,5 @@ function collect(root) {
     recordedLines: voice ? Object.keys(voice.index).length : 0
   };
 }
-module.exports = { collect, TEST_CALL };
+module.exports = { collect, ran, atLeast };
 if (require.main === module) console.log(JSON.stringify(collect(path.resolve(__dirname, "..")), null, 2));

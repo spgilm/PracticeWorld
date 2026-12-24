@@ -203,8 +203,12 @@ function storyPlayer(page, story, opts = {}) {
     const shown = readingLevel.nodeText(view, readingLevel.current()),
       time = story.nodes[state.node].time;
     if (time) words.append(el("p", time, "story-time"));
+    const said = el("p", undefined, view.end ? "lesson-outcome" : "lesson-prompt"),
+      lines = readingLevel.lines(shown, readingLevel.current());
+    if (lines.length > 1) lines.forEach((line, i) => said.append(...(i ? [" "] : []), el("span", line, "one-line")));
+    else said.textContent = shown;
     words.append(
-      el("p", shown, view.end ? "lesson-outcome" : "lesson-prompt"),
+      said,
       audioRow(
         [remembered, last?.feedback, surprised, time && time + ".", shown],
         last && !surprised && !remembered ? [last.feedback, shown] : [shown],

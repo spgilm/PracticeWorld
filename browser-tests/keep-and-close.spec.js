@@ -116,7 +116,7 @@ test("a window on top of a window: each one closes on its own, and the focus goe
   await page.evaluate(() => openSkillsPractice("skill-dg-answer"));
   const story = page.locator("dialog[open]").last(),
     board = page.locator("#shared-aac");
-  const opener = story.getByRole("button", { name: "Use the talk board" });
+  const opener = story.getByRole("button", { name: "Talk board" });
   await opener.click();
   await expect(board).toBeVisible();
   await page.keyboard.press("Escape");

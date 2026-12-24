@@ -2,7 +2,7 @@
 /** Back up or move my data: one file saved to and loaded from this device. Nothing is sent anywhere. */
 function openBackup() {
   const B = practiceBackup,
-    dialog = dayWorkspace.open("Back up or move my data"),
+    dialog = dayWorkspace.open("Back up or move my data", { tools: false }),
     body = el("div", undefined, "backup-body");
   const status = el("p", undefined, "vs-note");
   status.setAttribute("role", "status");

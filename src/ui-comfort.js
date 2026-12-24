@@ -4,7 +4,7 @@
 function openLookPreview() {
   const D = practiceDisplay,
     before = D.get().theme,
-    dialog = dayWorkspace.open("Try a look"),
+    dialog = dayWorkspace.open("Try a look", { tools: false }),
     sample = el("section", undefined, "look-sample"),
     say = el("p", undefined, "vs-note");
   let kept = false;
@@ -50,7 +50,7 @@ function openLookPreview() {
 
 /** What the browser says about speech, in plain words. Only a person can say whether they heard it. */
 function openSoundCheck() {
-  const dialog = dayWorkspace.open("Check the voice"),
+  const dialog = dayWorkspace.open("Check the voice", { tools: false }),
     facts = el("ul", undefined, "sound-facts"),
     asked = el("div", undefined, "day-actions"),
     tips = el("div"),
@@ -153,7 +153,7 @@ function openSoundCheck() {
 /** Pick up to eight things and their order. They come first on Home, before what is used most, for this player only (item 319). */
 function openMyTiles() {
   const C = playCorner,
-    dialog = dayWorkspace.open("My favorites"),
+    dialog = dayWorkspace.open("My favorites", { tools: false }),
     page = el("div"),
     MOST = 8;
   dialog.classList.add("lessons");

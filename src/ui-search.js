@@ -140,7 +140,7 @@ function searchEntries() {
 }
 function openSearch(text = "") {
   if (document.querySelector("dialog.find-anything[open]")) return;
-  const dialog = dayWorkspace.open("Find something");
+  const dialog = dayWorkspace.open("Find something", { tools: false });
   dialog.classList.add("find-anything");
   const prepared = searchIndex.prepare(searchEntries()),
     SHOWN = 5;

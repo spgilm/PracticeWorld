@@ -48,7 +48,7 @@ const guidedVisit = (() => {
     {
       id: "tests",
       title: "How it's kept working",
-      text: "{unitTests} unit tests and {browserTests} browser tests run on every change. The live site only updates when they pass.",
+      text: "More than {unitTests} unit tests and {browserTests} browser tests run on every change. The live site only updates when they pass.",
       made: "The case study explains the design, the accessibility work and the choices behind it.",
       file: ".github/workflows/test.yml"
     }

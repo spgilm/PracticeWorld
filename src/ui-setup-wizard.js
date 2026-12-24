@@ -2,7 +2,7 @@
 function openSetupWizard(onDone) {
   const W = setupWizard,
     answers = {};
-  const dialog = dayWorkspace.open("Let's set things up");
+  const dialog = dayWorkspace.open("Let's set things up", { tools: false });
   dialog.classList.add("setup-wizard");
   const body = el("div");
   dialog.append(body);
@@ -53,5 +53,7 @@ function applySetup(s) {
   for (const [cls, on] of Object.entries(s.display)) practiceDisplay.setOption(cls, on);
   readingLevel.apply();
   if (s.role === "staff") goToPage("staff");
+  // The page behind shows two or four pictures now. An activity stays as it is.
+  else if (mode === "home") home();
   announce("All set. You can change these any time in Settings.");
 }

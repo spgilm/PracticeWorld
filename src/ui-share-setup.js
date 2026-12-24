@@ -1,6 +1,6 @@
 /** ui-share-setup.js — Make a setup link and QR code, and ask before adding a setup someone opened. */
 async function openShareSetup() {
-  const dialog = dayWorkspace.open("Set up another device");
+  const dialog = dayWorkspace.open("Set up another device", { tools: false });
   dialog.classList.add("share-setup");
   const note = el(
     "p",
@@ -51,7 +51,7 @@ async function openSharedSetup(hash) {
     history.replaceState(null, "", location.pathname + location.search);
   } catch {}
   const result = await shareSetup.decode(hash);
-  const dialog = dayWorkspace.open("Add this setup?");
+  const dialog = dayWorkspace.open("Add this setup?", { tools: false });
   dialog.classList.add("shared-setup");
   if (!result.ok) {
     dialog.append(el("p", result.error, "vs-note"));

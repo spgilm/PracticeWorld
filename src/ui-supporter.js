@@ -182,7 +182,7 @@ function openSupporterView() {
 /** What was practiced, for a supporter. It opens after a hold, and stays on this device. */
 function showSupporterView() {
   const NOTES = "practiceworld.supporter-notes.v1";
-  const dialog = dayWorkspace.open("Supporter view");
+  const dialog = dayWorkspace.open("Supporter view", { tools: false });
   dialog.classList.add("supporter-view");
   const who = (() => {
     try {

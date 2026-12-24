@@ -9,7 +9,7 @@ function openWhosPlaying() {
     announce("This browser is not saving right now, so players can't be switched.");
     return;
   }
-  const dialog = dayWorkspace.open("Who's playing?");
+  const dialog = dayWorkspace.open("Who's playing?", { tools: false });
   dialog.classList.add("whos-playing");
   const demo = demoIsOn();
   const locked = globalThis.practiceDisplay?.isLocked?.() === true;

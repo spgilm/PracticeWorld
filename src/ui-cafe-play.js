@@ -37,10 +37,11 @@ function foodArt(id) {
 let cafeOrigin = "home";
 /**
  * Open the snack sandbox without resetting its state.
- * @returns {void} Captures originating mode, changes mode, renders and restores focus.
+ * @param {string} [origin] The mode that Leave goes back to.
+ * @returns {void} Changes mode, renders and restores focus.
  */
-function openCafePlay() {
-  cafeOrigin = mode;
+function openCafePlay(origin = mode) {
+  cafeOrigin = origin;
   mode = "cafe-play";
   render();
   focusTitle();

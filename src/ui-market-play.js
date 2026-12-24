@@ -8,10 +8,11 @@ let marketRoom = "shop",
 /**
  * Open a connected room and remember the originating mode.
  * @param {string} [room=shop] Shop, pantry, picnic or pet.
+ * @param {string} [origin] The mode that Leave goes back to.
  * @returns {void} Synchronizes companion state when applicable, changes mode and renders.
  */
-function openMarketPlay(room = "shop") {
-  marketOrigin = mode;
+function openMarketPlay(room = "shop", origin = mode) {
+  marketOrigin = origin;
   marketRoom = room;
   if (room === "pet") {
     marketGame = { ...marketGame, pet: personal.pet, petPose: personal.petAction || "rest", petToy: null };

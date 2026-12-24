@@ -33,13 +33,7 @@ else globalThis.deepLink = deepLink;
 
 /** Opens the Staff academy, loading its files the first time (src/loader.js). Resolves once it is on screen. */
 function openStaffAcademy(courseId, assignment, part) {
-  return practiceLoader
-    .busy(practiceLoader.loadGroup("academy"), "Opening the Staff academy…")
-    .then(() => showStaffAcademy(courseId, assignment, part))
-    .catch(error => {
-      console.warn(error);
-      announce("The Staff academy could not load. Check your internet and try again.");
-    });
+  return practiceDoors.bring("academy", () => showStaffAcademy(courseId, assignment, part), { text: "Opening the Staff academy…" });
 }
 /** Screens that aren't tiles but have a link of their own. Every tile in the play corner can be linked, too: #go=open:paint. */
 const linkedScreens = {
@@ -78,9 +72,7 @@ function openDeepLink() {
   }
   // Course and assignment links are checked against the academy, so load it first.
   if (/^#(?:academy=|go=course:)/i.test(location.hash) && typeof staffAcademy === "undefined") {
-    practiceLoader
-      .busy(practiceLoader.loadGroup("academy"), "Opening the Staff academy…")
-      .then(openDeepLink, () => announce("The Staff academy could not load. Check your internet and try again."));
+    practiceDoors.bring("academy", openDeepLink, { text: "Opening the Staff academy…" });
     return true;
   }
   if (/^#academy=/.test(location.hash)) {

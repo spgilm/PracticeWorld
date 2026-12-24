@@ -88,16 +88,61 @@ const practiceDoors = (() => {
     search: ["openSearch"],
     switchKeyboard: ["openSwitchKeyboard"]
   });
-  /** Loads a group with a small "Opening…" note, and says so if it can't. Resolves to true when it is ready. */
-  function load(group) {
-    return practiceLoader.busy(practiceLoader.loadGroup(group), "Opening…").then(
+  /* ---- Only the last thing someone picked may open ---- */
+  let latest = 0;
+  /** Where someone is: the page or activity, and the window on top of it. */
+  const place = () => ({
+    screen: typeof mainPages === "undefined" ? "" : mode + " " + mainPages.now(),
+    window: typeof document === "undefined" ? null : [...document.querySelectorAll("dialog[open]")].pop()
+  });
+  /**
+   * Someone picked something that may take a moment. The answer is a question to ask when it is ready: do they still want it?
+   * Not when they picked something else, pressed Stop, went to another page, or closed or opened a window in the meantime.
+   */
+  function pick() {
+    leave();
+    const mine = latest;
+    let was = null;
+    // The same tap may still close a window or go to a page, so look when it is done.
+    queueMicrotask(() => {
+      was = place();
+    });
+    return () => {
+      const now = place();
+      return mine === latest && (!was || (was.screen === now.screen && was.window === now.window));
+    };
+  }
+  /** Someone went elsewhere or pressed Stop. What was still loading doesn't open any more, and its note goes away. */
+  function leave() {
+    latest++;
+    if (typeof document !== "undefined") document.querySelector(".load-retry")?.remove();
+  }
+  /** Loads a group with a small "Opening…" note. Resolves to true when it is ready, and to false when it can't load. */
+  function load(group, text = "Opening…") {
+    return practiceLoader.busy(practiceLoader.loadGroup(group), text, leave).then(
       () => true,
       error => {
         console.warn(error);
-        announce("That could not load. Check your internet and try again.");
         return false;
       }
     );
+  }
+  /**
+   * Loads a group and then runs `open`, if someone still wants it. Until then the screen stays as it is, with everything on it.
+   * When it can't load, a note offers to try again.
+   * @param {string} group A group of src/loader.js.
+   * @param {() => any} open What to do once it is here.
+   * @param {{text?: string, again?: () => any}} [options] What the note says meanwhile, and what Try again does.
+   */
+  function bring(group, open, options = {}) {
+    const wanted = pick();
+    if (practiceLoader.ready?.(group)) return open();
+    return load(group, options.text).then(ok => {
+      if (!wanted()) return undefined;
+      if (ok) return open();
+      api.offerRetry(options.again || (() => bring(group, open, options)));
+      return undefined;
+    });
   }
   /** A slow or lost connection: the page stays as it is, with a note and a way to try again (item 274). */
   function offerRetry(again) {
@@ -106,32 +151,33 @@ const practiceDoors = (() => {
       shut = run => () => {
         note.remove();
         run?.();
-      };
+      },
+      text =
+        (navigator.onLine === false ? "There is no internet, and this isn’t saved on this device yet." : "That could not load.") +
+        " Your place here is safe.";
     note.setAttribute("aria-label", "That could not load");
-    note.append(
-      el("p", "That could not load. Your place here is safe."),
-      button("Try again", shut(again), "vs-primary"),
-      button("Not now", shut())
-    );
+    note.append(el("p", text), button("Try again", shut(again), "vs-primary"), button("Not now", shut()));
     ([...document.querySelectorAll("dialog[open]")].pop() || document.body).append(note);
     note.querySelector("button").focus();
+    announce(text);
   }
-  /** A stand-in for one function. A second tap while it is loading does nothing. */
+  /** A stand-in for one function. The last tap counts, also when it is on the same button with something else to open. */
   function door(name, group) {
-    let opening = null;
     const stand = (...args) =>
-      (opening ||= load(group).then(ok => {
-        opening = null;
-        if (!ok) api.offerRetry(() => stand(...args));
-        const real = globalThis[name];
-        return ok && real !== stand ? real(...args) : undefined;
-      }));
+      bring(
+        group,
+        () => {
+          const real = globalThis[name];
+          return real === stand ? undefined : real(...args);
+        },
+        { again: () => stand(...args) }
+      );
     return stand;
   }
   function install() {
     for (const [group, names] of Object.entries(groups)) for (const name of names) globalThis[name] = door(name, group);
   }
-  const api = { groups, load, door, install, offerRetry };
+  const api = { groups, load, bring, pick, leave, door, install, offerRetry };
   return api;
 })();
 if (typeof module === "object" && module.exports) module.exports = practiceDoors;

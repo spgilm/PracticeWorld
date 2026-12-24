@@ -34,7 +34,7 @@ test("in a story, the talk board has the words for that place first",async({page
  const board=page.getByRole("dialog",{name:"Talk board"});
  for(const [story,list,words] of [["skill-salon-dislike","Hair salon","Can I see a mirror?"],["skill-gym-desk","Gym","I'm taking a break."],["skill-roommate","Home","Can we talk later?"]]){
   await page.evaluate(id=>{ document.querySelectorAll("dialog[open]").forEach(d=>d.close()); return openSkillsPractice(id); },story);
-  await page.getByRole("button",{name:"Use the talk board"}).click(); await board.getByRole("button",{name:"Places",exact:true}).click();
+  await page.locator("dialog.skills-practice").getByRole("button",{name:"Talk board"}).click(); await board.getByRole("button",{name:"Places",exact:true}).click();
   await expect(board.getByRole("toolbar",{name:list}).getByRole("button",{name:words})).toBeVisible();
   await expect(board.getByRole("button",{name:"Café",exact:true})).toBeHidden(); await board.getByText("Another place",{exact:true}).click(); await board.getByRole("button",{name:"Café",exact:true}).click(); await expect(board.getByRole("toolbar",{name:"Café"})).toBeVisible();
   await board.getByRole("button",{name:"Close talk board"}).click();
@@ -43,7 +43,7 @@ test("in a story, the talk board has the words for that place first",async({page
 test("the talk board opens on the right place list and remembers its choices",async({page})=>{
  await page.goto(url);
  await page.evaluate(()=>{ const s=storyList.all.find(x=>x.group==="health"); document.querySelectorAll("dialog[open]").forEach(d=>d.close()); return openSkillsPractice(s.id); });
- await page.getByRole("button",{name:"Use the talk board"}).click();
+ await page.locator("dialog.skills-practice").getByRole("button",{name:"Talk board"}).click();
  const board=page.getByRole("dialog",{name:"Talk board"});
  await board.getByText(/^Board settings/).click();
  await board.getByLabel("Open on").selectOption("feelings");

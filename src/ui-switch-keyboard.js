@@ -13,7 +13,7 @@ function openSwitchKeyboard(field) {
           ...Object.values(board.phrases).flatMap(p => p.items.map(i => i.text))
         ])
       : [];
-  const dialog = dayWorkspace.open("Keyboard: " + label.slice(0, 60));
+  const dialog = dayWorkspace.open("Keyboard: " + label.slice(0, 60), { tools: false });
   dialog.classList.add("switch-keyboard");
   let text = field.value,
     capital = false;

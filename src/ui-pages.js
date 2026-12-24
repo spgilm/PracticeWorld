@@ -128,6 +128,8 @@ const mainPages = (() => {
     });
     return box;
   }
+  /** How many pictures a page shows: four, or two for someone who asked for two at a time. */
+  const howMany = () => (readingLevel.few() ? 2 : T.SHOWN);
   /** The ids of everything on a smaller page. */
   const idsOf = topic => topic.tiles.map(T.idOf);
   /**
@@ -136,7 +138,7 @@ const mainPages = (() => {
    */
   function split(items) {
     const use = item => (item.tiles ? idsOf(item).reduce((sum, id) => sum + myUse.of(id), 0) : myUse.of(T.idOf(item))),
-      shown = mostUsed.order(items, use).slice(0, T.SHOWN);
+      shown = mostUsed.order(items, use).slice(0, howMany());
     return { shown, rest: items.filter(item => !shown.includes(item)) };
   }
   const link = (label, open) => button(label, open, "page-link");
@@ -182,11 +184,11 @@ const mainPages = (() => {
       p.append(townHero());
       const chip = playerChip(),
         tiles = homeTiles(),
-        rest = tiles.slice(T.SHOWN);
+        rest = tiles.slice(howMany());
       if (chip) p.append(chip);
       p.append(
         dayWorkspace.nowStrip(),
-        grid(tiles.slice(0, T.SHOWN)),
+        grid(tiles.slice(0, howMany())),
         more(() => [...(rest.length ? [grid(rest)] : []), ...homeExtras()]),
         link("For staff and supporters", () => show("staff"))
       );
@@ -224,10 +226,16 @@ const mainPages = (() => {
   };
   /** One part of life, one kind of fun, or Town. */
   function topicPage(p, topic) {
-    if (topic === T.town) practiceLoader.warmGroup("townWalk");
     const { shown, rest } = split(topic.tiles);
     p.append(grid(shown.map(entry)));
-    if (rest.length) p.append(more(() => [grid(rest.map(entry))]));
+    if (rest.length)
+      p.append(
+        more(() => {
+          // The town to walk in is under See more, so its files come early only for someone who looks there.
+          if (topic === T.town) practiceLoader.warmGroup("townWalk");
+          return [grid(rest.map(entry))];
+        })
+      );
   }
 
   /**
@@ -254,6 +262,7 @@ const mainPages = (() => {
   }
   /** Goes to a page from anywhere: ends the activity, draws the page and starts at its top. */
   function show(key) {
+    practiceDoors.leave();
     home(key);
     focusTitle();
   }

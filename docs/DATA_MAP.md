@@ -28,7 +28,7 @@ Everything is in this browser. **Backup** means it goes into a backup file when 
 | Kind | Saved as | Backup | Account | Can be deleted in “What is saved here” |
 | --- | --- | --- | --- | --- |
 | Stories | `town-memory.v1`, `story-places.v1`, `my-stories.v1`, `story-endings.v1`, `story-journal.v1`, `story-help.v1`, `story-voice.v1`, `chapters.v1` | yes | never | yes |
-| Play | `stickers.v1`, `album.v1`, `practice-phone.v1`, `hobbies.v1`, `activity.v1`, `used.v1`, `celebrate.v1`, `guide.v1` | yes | `stickers.v1` | yes |
+| Play | `stickers.v1`, `album.v1`, `practice-phone.v1`, `hobbies.v1`, `activity.v1`, `used.v1`, `celebrate.v1`, `holidays.v1`, `guide.v1` | yes | `stickers.v1` | yes |
 | Staff training | `academy.v1`, `academy-dates.v1`, `academy-refresher.v1`, `academy-shift.v1`, `academy-state`, `academy-tools.v1`, `team.v1`, `team-plan.v1`, `supporter-notes.v1` | yes | `academy.v1` | yes |
 
 ## Choice: a setting

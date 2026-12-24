@@ -144,10 +144,15 @@ const dayWorkspace = (() => {
       return card;
     }
     const main = button(first.label, () => openSteps(first.id), "now-strip-main");
-    words.append(el("span", "Now", "vs-badge vs-badge-small"), el("strong", first.label));
+    // Until someone makes the day their own, it says so. Nobody should wonder why the app tells them to get dressed.
+    const example = kit.isExample(currentDay());
+    words.append(el("span", example ? "Example day" : "Now", "vs-badge vs-badge-small"), el("strong", first.label));
     if (then) words.append(el("span", "Next: " + then.label, "now-strip-next"));
     main.replaceChildren(activityPicture(first, "now-strip-pic"), words);
-    main.setAttribute("aria-label", "Now: " + first.label + ". Show steps." + (then ? " Next: " + then.label + "." : ""));
+    main.setAttribute(
+      "aria-label",
+      (example ? "Example day. " : "") + "Now: " + first.label + ". Show steps." + (then ? " Next: " + then.label + "." : "")
+    );
     card.append(main);
     return card;
   }
@@ -174,6 +179,7 @@ const dayWorkspace = (() => {
     p.classList.add("vs-page");
     const note = day.warning || storageNote;
     if (note) p.append(el("p", note, "vs-warning"));
+    if (kit.isExample(day)) p.append(el("p", "This is an example. “Change my day” makes it yours.", "vs-note day-example"));
     const list = el("div", undefined, "vs-list");
     const views = pageChoices(
       "Schedule view",
@@ -696,20 +702,38 @@ const dayWorkspace = (() => {
     );
   }
 
-  /** Mount one native dialog per visit and release its contents on close. */
-  function open(title) {
+  /** The two helpers in the top of a window. Someone can say something or take a break without leaving what they do. */
+  function windowTools() {
+    const box = el("div", undefined, "window-tools"),
+      tool = (word, icon, name, run) => {
+        const b = button("", run, "window-tool");
+        b.append(toolIcon(icon), el("span", word));
+        b.setAttribute("aria-label", name);
+        return b;
+      };
+    box.append(
+      tool("Talk", "talk", "Talk board", () => openTalkBoard()),
+      tool("Quiet", "quiet", "Quiet space", () => openQuietSpace())
+    );
+    return box;
+  }
+  /**
+   * Mount one native dialog per visit and release its contents on close.
+   * @param {string} title What the window is called.
+   * @param {{tools?: boolean}} [options] `tools: false` for windows that aren't an activity, such as settings and staff pages.
+   */
+  function open(title, { tools = true } = {}) {
     const dialog = el("dialog", undefined, "pw-workspace");
     const heading = el("h2", title);
     heading.tabIndex = -1;
     dialog.setAttribute("aria-label", title);
     const header = el("div", undefined, "audio-tools-header");
-    header.append(heading, dialogExit(dialog, "Close " + title));
+    header.append(heading, ...(tools ? [windowTools()] : []), dialogExit(dialog, "Close " + title));
     dialog.append(header);
     if (practiceSettings.flag("practiceworld.one-hand.v1", false).get()) {
       const foot = el("div", undefined, "one-hand-foot");
       foot.append(
-        button("Talk board", () => openTalkBoard()),
-        button("Quiet space", () => openQuietSpace()),
+        ...(tools ? [windowTools()] : []),
         button("Close", () => dialog.close(), "vs-primary")
       );
       dialog.classList.add("has-foot");
@@ -727,7 +751,7 @@ const dayWorkspace = (() => {
     lastResult = null;
   /** Fictional documentation and training practice. Schedules are changed on the My day page. */
   function showStaff() {
-    const dialog = open("Staff practice");
+    const dialog = open("Staff practice", { tools: false });
     dialog.append(
       el(
         "p",

@@ -22,10 +22,15 @@ test("someone who leaves the café before the town is here still gets back to it
   await page.evaluate(()=>{ mode="learner-hub"; render(); focusTitle(); });
   await expect(page.locator("#screen-title")).toHaveText("Where would you like to go?"); await expect(page.locator("#screen-title")).toBeFocused();
 });
-test("without a connection the way back leads to the menu page, and trying again works",async({page})=>{
-  await page.route(files,r=>r.abort()); await page.goto(url); await page.evaluate(()=>openRecreation("transit"));
+test("without a connection, a melody stays where it is, and trying again goes to the town",async({page})=>{
+  await page.route(files,r=>r.abort()); await page.goto(url); await page.evaluate(()=>openRecreation("music"));
+  const melody=()=>page.evaluate(()=>rec.music.length); await page.locator(".recreation-scene, .play-board").first().waitFor();
+  await page.locator(".play-board button").first().click(); await expect.poll(melody).toBeGreaterThan(0); const before=await melody();
   await page.getByRole("button",{name:/^Return to town/}).first().click();
-  const note=page.getByRole("complementary",{name:"That could not load"}); await expect(note).toBeVisible(); await expect(page.locator("#screen .page-tile").first()).toBeVisible();
+  const note=page.getByRole("complementary",{name:"That could not load"}); await expect(note).toBeVisible();
+  // The hobby is still there and still works. It used to be gone, with the melody.
+  expect(await melody()).toBe(before); expect(await page.evaluate(()=>mode)).toBe("recreation"); await expect(page.locator(".play-board button").first()).toBeVisible();
+  await page.locator("#pause").click(); await expect(page.getByRole("button",{name:"Resume recreation"})).toBeVisible(); await page.getByRole("button",{name:"Resume recreation"}).click(); expect(await melody()).toBe(before);
   await page.unroute(files); await note.getByRole("button",{name:"Try again"}).click();
   await expect(page.locator(".explore-where")).toBeVisible(); await expect(note).toHaveCount(0);
 });

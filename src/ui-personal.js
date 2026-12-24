@@ -33,8 +33,9 @@ function renderPersonal() {
     p = panel(titles[personalRoom]);
   const back = () => {
     personalPaused = false;
-    personalDraft = [];
-    returnFromVenue();
+    returnFromVenue(() => {
+      personalDraft = [];
+    });
   };
   const act = (type, id, extra = {}) => {
     personal = personalWorld.transition(personal, { type, id, ...extra });

@@ -7,10 +7,10 @@ function site(){
   const asked=[], box={practiceEngine:require("../src/engine.js"),storyExtras:require("../src/story-extras.js"),online:true,notes:[]};
   box.globalThis=box; vm.createContext(box); vm.runInContext(index,box);
   box.practiceLoader={
-    busy:job=>job, warm:list=>asked.push(...list.map(p=>"early "+p)),
-    loadScript:async(p,o)=>{ assert.equal(o.cdn,false,"the CDN has the repository, and packs are made by the build"); asked.push(p); await null; if(!box.online) throw new Error("offline"); vm.runInContext(packs.find(x=>x.path===p).text,box); }
+    busy:(job,text,stop)=>{ box.stop=stop; return job; }, forget:p=>asked.push("forget "+p), warm:list=>asked.push(...list.map(p=>"early "+p)),
+    loadScript:async(p,o)=>{ assert.equal(o.cdn,false,"the CDN has the repository, and packs are made by the build"); asked.push(p); await null; if(!box.online||box.broken===p) throw new Error("offline"); vm.runInContext(box.old||packs.find(x=>x.path===p).text,box); }
   };
-  box.practiceDoors={offerRetry:again=>box.notes.push(again)};
+  let latest=0; box.practiceDoors={offerRetry:again=>box.notes.push(again),leave:()=>{ latest++; },pick:()=>{ const mine=++latest; return ()=>mine===latest; }};
   vm.runInContext(require("node:fs").readFileSync(path.join(root,"src/story-packs.js"),"utf8")+";globalThis.storyPacks=storyPacks",box);
   return {box,asked,S:box.storyPacks};
 }
@@ -56,7 +56,21 @@ test("without a connection, a note offers to try again, and then it works",async
   assert.equal(missed,1); assert.deepEqual(shown,[]); assert.equal(box.notes.length,1);
   box.online=true; await box.notes[0](); assert.deepEqual(shown,["skill-find"]);
 });
+test("after Stop, or after going elsewhere, the story doesn't start, and there is something to go on from",async()=>{
+  const {box,S}=site(), shown=[]; let list=0;
+  let job=S.start("skill-find",s=>shown.push(s.id),()=>list++); box.stop(); await job; assert.deepEqual(shown,[]); assert.ok(list>=1); assert.equal(box.notes.length,0);
+  const other=J.stories.find(s=>s.group==="work").id; box.online=false; job=S.start(other,s=>shown.push(s.id)); box.practiceDoors.leave(); await job; assert.deepEqual(shown,[]); assert.equal(box.notes.length,0,"no note about something nobody wants any more");
+});
+test("when one group can't load, the others still arrive before anyone hears about it",async()=>{
+  const {box,S}=site(), work=J.stories.find(s=>s.group==="work").id; box.broken=S.pathOf("job");
+  await assert.rejects(S.open(["skill-find",work])); assert.ok(S.here(work)); assert.equal(S.here("skill-find"),null);
+});
+test("an older saved group without the story counts as not loaded, and can be asked for again",async()=>{
+  const {box,asked,S}=site(), shown=[]; box.old="storyPacks.add([]);";
+  await S.start("skill-find",s=>shown.push(s)); assert.deepEqual(shown,[],"never an empty story"); assert.equal(box.notes.length,1); assert.ok(asked.includes("forget "+S.pathOf("job")));
+  box.old=null; await box.notes[0](); assert.equal(shown[0].id,"skill-find");
+});
 test("where the site runs from its source, every story is here already",()=>{
-  globalThis.jobCommunity=J; try{ let shown; S.start("skill-find",s=>{ shown=s; }); assert.equal(shown,J.stories.find(s=>s.id==="skill-find")); assert.deepEqual(S.brief(shown).ends.sort(),require("../src/engine.js").endings(shown).sort()); }
-  finally{ delete globalThis.jobCommunity; }
+  globalThis.jobCommunity=J; globalThis.practiceDoors={pick:()=>()=>true}; try{ let shown; S.start("skill-find",s=>{ shown=s; }); assert.equal(shown,J.stories.find(s=>s.id==="skill-find")); assert.deepEqual(S.brief(shown).ends.sort(),require("../src/engine.js").endings(shown).sort()); }
+  finally{ delete globalThis.jobCommunity; delete globalThis.practiceDoors; }
 });

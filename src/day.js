@@ -918,6 +918,10 @@
   });
   const initial = () => starterIds.map(id => rowFor(find(id)));
 
+  /** Whether this is still the day the app comes with: nobody has added, removed, moved or finished anything. */
+  const isExample = day =>
+    !day.custom?.length && day.rows.length === starterIds.length && day.rows.every((row, i) => row.id === starterIds[i] && !row.completed);
+
   /** Removed items retain completion for this day. Re-adding appends the same row. */
   function includeActivity(rows, removed, id, include, custom = []) {
     const item = find(id, custom);
@@ -1125,6 +1129,7 @@
     groups,
     library,
     starterIds,
+    isExample,
     pictures,
     find,
     initial,

@@ -79,9 +79,11 @@ test("every setup answer combination maps to valid settings",()=>{
   assert.deepEqual(wizard.settingsFor({reading:"huge"}).reading,"full");
 });
 
-test("short reading keeps the question, never splits quotes, and authored short lines stay at 10 words",()=>{
-  assert.equal(reading.nodeText({text:"You arrive at 8:55. Where do you go first?"},"short"),"Where do you go first?");
-  assert.equal(reading.nodeText({text:"Walt smiles. Then he waves.",end:true},"short"),"Walt smiles.");
+test("short reading puts each sentence on its own line, never splits quotes, and authored short lines stay at 10 words",()=>{
+  assert.deepEqual(reading.lines("You arrive at 8:55. Where do you go first?","short"),["You arrive at 8:55.","Where do you go first?"]); assert.deepEqual(reading.lines("Walt smiles. Then he waves.","full"),["Walt smiles. Then he waves."]);
+  // Who said it belongs to what was said, and a title doesn't end a sentence.
+  assert.deepEqual(reading.sentences("“Are you okay?” she asks. You nod."),["“Are you okay?” she asks.","You nod."]); assert.deepEqual(reading.sentences("“Can you help?” Pat asks. You say yes."),["“Can you help?” Pat asks.","You say yes."]);
+  assert.deepEqual(reading.sentences("“That’s $50.” You thought it was $60."),["“That’s $50.”","You thought it was $60."]); assert.deepEqual(reading.sentences("Mrs. Pepper is ten. She naps."),["Mrs. Pepper is ten.","She naps."]);
   assert.equal(reading.nodeText({text:"Long text.",short:"Short."},"pictures"),"Short.");
   assert.equal(reading.nodeText({text:"Long text. More."},"full"),"Long text. More.");
   assert.deepEqual(reading.sentences("Walt says, “Hi! Come in.” Then he leaves."),["Walt says, “Hi! Come in.”","Then he leaves."]);
@@ -91,7 +93,9 @@ test("short reading keeps the question, never splits quotes, and authored short 
   for(const s of all) for(const node of Object.values(s.nodes)){
     if(node.short) assert.ok(node.short.split(/\s+/).length<=10,s.id);
     for(const c of node.choices||[]) if(c.short) assert.ok(c.short.split(/\s+/).length<=10,s.id);
-    assert.ok(reading.nodeText(node,"short").length>0,s.id);
+    // Once, "What now?" was all that was left of a scene. A choice needs what led to it, so every word stays.
+    if(!node.short) assert.equal(reading.lines(reading.nodeText(node,"short"),"short").join(" "),node.text.trim().replace(/\s+/g," "),s.id);
+    for(const line of reading.lines(node.text,"short")) assert.doesNotMatch(line,/^(?:[a-z]|\w+ (?:asks|says)\.$)/,s.id+": "+line);
   }
 });
 

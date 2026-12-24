@@ -186,6 +186,8 @@ footer .build-note{margin:.9rem auto 0}
 .supporter-view th,.supporter-view td{padding:.3rem .6rem;border-bottom:1px solid #d6dce8;text-align:left}
 .hold-open{min-height:4rem;min-width:12rem;font-size:1.1rem}
 body.pictures-first .role-scene{max-height:none;min-height:14rem}
+.one-line{display:block}
+.one-line+.one-line{margin-top:.5em}
 body.pictures-first .lesson-prompt,body.pictures-first .lesson-outcome{font-size:1.35rem;font-weight:700}
 .setup-choices button{text-align:center}
 .setup-choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:.8rem;margin:1rem 0}

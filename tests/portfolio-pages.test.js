@@ -36,11 +36,12 @@ test("every How it's built note points at files that exist",()=>{
   assert.equal(notes.fill("Runs {unitTests} tests",{}),"Runs many tests");
 });
 
-test("build stats count test calls and content",()=>{
-  const sample='test("a",()=>{});\nfor(const x of y) test(`b ${x}`,()=>{});\nnode.test("no");\nlatest("no")\n  test(\'c\',()=>{});';
-  assert.equal((sample.match(stats.TEST_CALL)||[]).length,3);
-  const s=stats.collect(root);
-  assert.ok(s.unitTests>300&&s.browserTests>200,JSON.stringify(s));
+test("the number of tests comes from a real run, and every page and the README say the same",()=>{
+  const s=stats.collect(root), calls=dir=>fs.readdirSync(path.join(root,dir)).filter(f=>f.endsWith(".js")).reduce((n,f)=>n+(fs.readFileSync(path.join(root,dir,f),"utf8").match(/^\s*test\(/gm)||[]).length,0);
+  assert.ok(s.unitTests<=stats.ran.unit&&s.unitTests>stats.ran.unit-50); assert.ok(s.browserTests<=stats.ran.browser&&s.browserTests>stats.ran.browser-50);
+  // One call can run many times, never less than once. When this fails, put the numbers of a newer run in scripts/test-counts.json.
+  assert.ok(calls("tests")<=stats.ran.unit); assert.ok(calls("browser-tests")<=stats.ran.browser+100);
+  assert.ok(fs.readFileSync(path.join(root,"README.md"),"utf8").includes("more than "+s.unitTests.toLocaleString("en-US")+" unit tests and "+s.browserTests.toLocaleString("en-US")+" browser tests"),"README");
   assert.equal(s.stories,jobs.stories.length);
   assert.equal(s.courses,academy.courses.length);
   assert.deepEqual(s.states,Object.keys(academy.states));

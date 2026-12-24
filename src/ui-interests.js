@@ -1,6 +1,6 @@
 /** ui-interests.js — The interests picker and the "Try this today" card on Home. */
 function openInterests() {
-  const dialog = dayWorkspace.open("My interests");
+  const dialog = dayWorkspace.open("My interests", { tools: false });
   dialog.classList.add("interests");
   dialog.append(el("p", "Pick the things you like. Stories, games and suggestions that fit move to the top.", "vs-note"));
   const grid = el("div", undefined, "goal-grid");

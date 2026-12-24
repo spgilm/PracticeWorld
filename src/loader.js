@@ -336,6 +336,9 @@ const practiceLoader = (() => {
   }
   const pending = new Map(),
     warmed = new Set();
+  // After this long the note says that it is slow, and after this long a file counts as lost.
+  const SLOW = 8000,
+    LOST = 60000;
   // The build joins each group into one file (scripts/bundle.js) and lists the names in build-info.js.
   const bundled = name => Array.isArray(globalThis.practiceBuild?.bundles) && globalThis.practiceBuild.bundles.includes(name);
   const bundlePath = name => "src/bundles/" + name + ".js";
@@ -361,11 +364,20 @@ const practiceLoader = (() => {
   function inject(src) {
     const early = warmed.delete(src);
     return new Promise((resolve, reject) => {
-      const s = document.createElement("script");
+      const s = document.createElement("script"),
+        // A connection can hang without ever saying no.
+        timer = setTimeout(() => {
+          s.remove();
+          reject(Object.assign(new Error("Waited too long for " + src), { slow: true }));
+        }, LOST);
       s.src = src;
       s.async = true;
-      s.onload = () => resolve();
+      s.onload = () => {
+        clearTimeout(timer);
+        resolve();
+      };
       s.onerror = () => {
+        clearTimeout(timer);
         s.remove();
         if (early) inject(src).then(resolve, reject);
         else reject(new Error("Could not load " + src));
@@ -413,7 +425,9 @@ const practiceLoader = (() => {
   /** One group on its own: the joined file from this site, or its separate files if that fails. */
   function loadOne(name) {
     if (!groups.has(name)) {
-      const separate = () => {
+      const separate = error => {
+        // Many small files don't help someone without internet, or with very little of it. They help when only the joined file is missing.
+        if (error && (error.slow || globalThis.navigator?.onLine === false)) throw error;
         warm(lazy[name]);
         return loadAll(lazy[name]);
       };
@@ -451,19 +465,45 @@ const practiceLoader = (() => {
         else warm(lazy[n]);
       }
   }
-  /** Shows a small "Opening…" note when a job takes longer than a moment. Returns the same promise. */
-  function busy(job, text) {
-    let note = null;
-    const timer = setTimeout(() => {
-      note = document.createElement("p");
-      note.className = "loading-note";
-      note.setAttribute("role", "status");
-      note.textContent = text;
-      // An open dialog covers the page, so the note goes inside it.
-      ([...document.querySelectorAll("dialog[open]")].pop() || document.body).append(note);
-    }, 350);
+  /**
+   * Shows a small "Opening…" note when a job takes longer than a moment. Returns the same promise.
+   * @param {Promise} job What someone waits for.
+   * @param {string} text What the note says.
+   * @param {() => void} [stop] What Stop does. With it, the note has a Stop button.
+   */
+  function busy(job, text, stop) {
+    let note = null,
+      slow = 0;
+    const from = globalThis.document?.activeElement,
+      timer = setTimeout(() => {
+        // One note at a time: the newest wait is the one that counts.
+        document.querySelector(".loading-note")?.remove();
+        note = document.createElement("div");
+        note.className = "loading-note";
+        const words = document.createElement("p");
+        words.setAttribute("role", "status");
+        words.textContent = text;
+        note.append(words);
+        if (stop) {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.textContent = "Stop";
+          b.addEventListener("click", () => {
+            done();
+            stop();
+            if (from?.isConnected) from.focus();
+          });
+          note.append(b);
+        }
+        // An open dialog covers the page, so the note goes inside it.
+        ([...document.querySelectorAll("dialog[open]")].pop() || document.body).append(note);
+        slow = setTimeout(() => {
+          words.textContent = "Still opening. The internet is slow right now.";
+        }, SLOW);
+      }, 350);
     const done = () => {
       clearTimeout(timer);
+      clearTimeout(slow);
       note?.remove();
     };
     job.then(done, done);
@@ -483,7 +523,9 @@ const practiceLoader = (() => {
     warmGroup,
     /** Whether a group has loaded, so its functions can be called right away. */
     ready: name => here.has(name),
-    loaded: path => pending.has(path)
+    loaded: path => pending.has(path),
+    /** Lets a file load again, for one that arrived without what was needed from it. */
+    forget: path => pending.delete(path)
   };
   if (typeof module !== "undefined") module.exports = api;
   globalThis.practiceLoader = api;
