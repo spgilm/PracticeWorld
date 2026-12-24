@@ -23,7 +23,7 @@ For whoever works on this next. It says how things are **now**. What each sessio
 
 **Photography walk and My pet are played by touch, and they are live.** ChatGPT built both in `2be803d`. Three jobs failed on it: a word split in two on My pet, and a search test that clicked a result it had already typed over. Claude fixed those in `05d6ca4`, where all nine jobs passed, and then used both on the live site at phone size.
 
-That showed five things no check had caught. The commit that brings this text fixes them, with tests for the first four:
+That showed five things no check had caught. `c238d0a` fixed them, with tests for the first four. All nine jobs passed on it, and it is live:
 
 - The resting pet sat behind its bed, and the ball rolled behind it too. The bed is now drawn before the pet.
 - The pets in the first picture looked like something to tap, and nothing happened. A tap chooses that pet.
@@ -31,7 +31,7 @@ That showed five things no check had caught. The commit that brings this text fi
 - The photo buttons pushed the whole window up as they appeared. Their space is there from the start.
 - "Cared for on 1 days," and a remove button in the album that repeated the caption.
 
-**To do first:** see that this commit passed and look at My pet once more on the live site. Then run Screenshots with "Save the new pictures", and Tour video after it, one at a time, because both push to main.
+**To do first:** run Screenshots with "Save the new pictures", then Tour video, one at a time, because both push to main. The saved ones are from before the new names and these two hobbies.
 
 **The next job: Make a mosaic and Potted plants by touch.** They stay two activities of their own, next to Paint studio and My garden, with everything they can do now.
 

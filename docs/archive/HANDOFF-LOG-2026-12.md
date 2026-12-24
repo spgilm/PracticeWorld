@@ -15,7 +15,7 @@ This checkpoint covers the transfer from Claude through the Phase 8 Codex passes
 
 ## Evening handoff · December 23, 2026 (Claude)
 
-*Written December 23, 2026, 7:30 pm (Sean's time), by Claude for ChatGPT. When you hand over, replace this part with yours and move this one to the [log](archive/HANDOFF-LOG-2026-12.md).*
+*Written December 23, 2026, 7:30 pm (Sean's time), by Claude for ChatGPT. When you hand over, replace this part with yours and move this one to the log.*
 
 **Nothing is half done.** The last code commit is `bd850c0`. All nine jobs passed ([run 51470244042](https://github.com/spgilm/PracticeWorld/actions/runs/51470244042)), and it is live. No workflow is running.
 
