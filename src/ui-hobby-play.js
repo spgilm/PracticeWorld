@@ -81,7 +81,17 @@ const hobbyPlay = (() => {
     keys.closest("dialog").addEventListener("close", () => observer.disconnect(), { once: true });
     show();
   }
+  /** "Save a memory" for the Adventure album, which someone opens in the town. */
+  function memory(id, tell) {
+    const b = button("Save a memory", () => {
+      personal = personalWorld.transition(personal, { type: "memory", id });
+      b.setAttribute("aria-pressed", "true");
+      tell("Saved in your adventure album.");
+    });
+    b.setAttribute("aria-pressed", String(personal.memories.includes(id)));
+    return b;
+  }
   /** Tells stickers, "Again" on Home and the counts that someone played. */
   const played = id => globalThis.practiceEvents?.emit("game-tried", { id });
-  return { picture, pointIn, move, open, group, played, still, showKeysWithoutPictures };
+  return { picture, pointIn, move, open, group, memory, played, still, showKeysWithoutPictures };
 })();

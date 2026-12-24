@@ -82,7 +82,7 @@ test("games and the town map show people in their own places",async({page})=>{
   await expect(page.locator('.game-stage svg[data-setting="store"] .scene-person[data-character="Casey"]')).toHaveCount(1);
   await press(page,"Leave activity");
   await press(page,"Potted plants");
-  await expect(page.locator('.world-panel .game-stage svg[data-setting="garden"] .scene-person')).toHaveCount(2);
+  await expect(page.locator('.potted-play .hobby-stage svg[data-setting="garden"] .scene-person')).toHaveCount(2);
   await page.goto(url);
   await page.evaluate(()=>openTownWalk());
   await expect(page.locator('.map-tile[data-place="checkout"] svg[data-setting="checkout"] .scene-person')).toHaveCount(1);

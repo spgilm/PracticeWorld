@@ -38,7 +38,6 @@
       positions: {},
       depths: {},
       harvests: {},
-      painting: Array(12).fill("cream"),
       pet: null,
       petAction: null,
       memories: [],
@@ -78,11 +77,6 @@
       if (!s.decor.includes(a.id) || !["back", "front"].includes(a.row)) throw Error("Invalid furniture depth");
       return { ...s, depths: { ...s.depths, [a.id]: a.row } };
     }
-    if (a.type === "paint") {
-      if (!Number.isInteger(a.cell) || a.cell < 0 || a.cell >= 12 || !palette.includes(a.color)) throw Error("Invalid paint action");
-      return { ...s, painting: s.painting.map((v, i) => (i === a.cell ? a.color : v)) };
-    }
-    if (a.type === "clearPainting") return { ...s, painting: Array(12).fill("cream") };
     if (a.type === "pet") {
       if (a.id !== null && !pets.includes(a.id)) throw Error("Unknown pet");
       return { ...s, pet: a.id, petAction: null };
@@ -138,6 +132,12 @@
       delete garden[a.id];
       return { ...s, garden, harvests: { ...s.harvests, [a.id]: Math.min(99, (s.harvests[a.id] || 0) + 1) } };
     }
+    // Someone gives one of what they picked to a neighbor.
+    if (a.type === "give") {
+      if (!Object.hasOwn(s.harvests, a.id)) return s;
+      const { [a.id]: had, ...others } = s.harvests;
+      return { ...s, harvests: had > 1 ? { ...s.harvests, [a.id]: had - 1 } : others };
+    }
     throw Error("Unknown world action");
   }
   const souvenirs = [
@@ -145,13 +145,11 @@
     ["model", "Miniature town model", 4],
     ["vase", "Decorative vase", 3]
   ];
-  const palette = ["cream", "teal", "blue", "plum", "gold", "green"],
-    pets = ["cat", "dog", "rabbit", "bird", "guinea pig", "turtle"],
+  const pets = ["cat", "dog", "rabbit", "bird", "guinea pig", "turtle"],
     memoryPlaces = ["apartment", "garden", "bowling", "studio", "pets", "festival"],
     events = ["Music in the square", "Art exhibition", "Garden gathering"];
   const api = {
     souvenirs,
-    palette,
     pets,
     memoryPlaces,
     events,

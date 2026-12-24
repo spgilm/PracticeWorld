@@ -21,7 +21,7 @@ Everything is in this browser. **Backup** means it goes into a backup file when 
 | Hands-on activities | `kits.v1` | yes | never | yes |
 | Talk board | `aac-boards.v1`, `talk-board.v1` | yes | never | yes |
 | Work and money | `resume.v1`, `application.v1`, `interview.v1`, `job-likes.v1`, `job-tasks.v1`, `work-week.v1`, `small-business.v1`, `savings.v1` | yes | `resume.v1` | yes |
-| Things you made | `paint.v1`, `comics.v1`, `scenes.v1`, `songs.v1`, `memory-pages.v1`, `apartment.v1`, `garden.v1`, `pet.v1`, `pet-school.v1`, `avatar.v1` | yes | never | yes |
+| Things you made | `paint.v1`, `mosaic.v1`, `comics.v1`, `scenes.v1`, `songs.v1`, `memory-pages.v1`, `apartment.v1`, `garden.v1`, `pet.v1`, `pet-school.v1`, `avatar.v1` | yes | never | yes |
 
 ## Progress: what was played or finished
 

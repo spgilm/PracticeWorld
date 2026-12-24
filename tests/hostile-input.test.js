@@ -15,7 +15,7 @@ const size=v=>{ try { return JSON.stringify(v)?.length||0; } catch { return Infi
 test("there are plenty of hostile examples",()=>assert.ok(hostile.length>=30&&fields.length>=40));
 
 const cleaners={
-  "story maker":v=>need("story-maker").clean(v),comic:v=>need("comic").clean(v),"made picture":v=>need("scene-maker").clean(v,need("comic")),painting:v=>need("paint").clean(v),garden:v=>need("garden").clean(v),"health cards":v=>need("health-cards").clean(v),"calm plan":v=>need("calm-plan").clean(v),goals:v=>need("goals").clean(v),"photo map":v=>need("photo-store").cleanMap(v),
+  "story maker":v=>need("story-maker").clean(v),comic:v=>need("comic").clean(v),"made picture":v=>need("scene-maker").clean(v,need("comic")),painting:v=>need("paint").clean(v),mosaic:v=>need("mosaic").clean(v),garden:v=>need("garden").clean(v),"health cards":v=>need("health-cards").clean(v),"calm plan":v=>need("calm-plan").clean(v),goals:v=>need("goals").clean(v),"photo map":v=>need("photo-store").cleanMap(v),
   "about me":v=>need("my-tools").cleanAbout(v),"my goals":v=>need("my-tools").cleanGoals(v),
   "team file":v=>need("team-dashboard").clean(v,{courses:["falls"],states:["MA"],shifts:[{id:"evening",steps:[1,2,3]}]}),"team plan":v=>need("team-plan").clean(v,{courses:["falls"]},["doctor"],need("team-dashboard").codeOK)
 };
@@ -28,8 +28,9 @@ for(const [name,clean] of Object.entries(cleaners)) test(name+": nothing throws,
   assert.equal({}.polluted,undefined,"shared objects are untouched");
 });
 test("drawings made from hostile data hold only known shapes and colors",()=>{
-  const P=need("paint"), G=need("garden");
+  const P=need("paint"), G=need("garden"), M=need("mosaic");
   for(const v of hostile) for(const t of ["line","shape","stamp","fill","paper"]){ const svg=P.draw(P.clean({drawing:v,items:[{...filled(v),t},{...filled(v),t,p:[1,2,3,4],id:"star",r:v}]})); assert.doesNotMatch(svg,/<script|onerror|onload|javascript:|NaN|undefined/i); }
+  for(const v of hostile){ const m=M.clean({design:v,tiles:{squares:v,boat:Array(12).fill(v)},kept:[{design:v,tiles:Array(12).fill("blue")},{design:"boat",tiles:Array(12).fill(v)}]}); for(const one of [M.now(m),...m.kept]) assert.doesNotMatch(M.draw(one),/<script|onerror|onload|javascript:|NaN|undefined/i); }
   for(const v of hostile) for(const p of G.clean({plots:[{k:v,g:v},{k:"tomato",g:v}]}).plots) if(p) assert.doesNotMatch(String(G.art(p)),/<script|onerror|NaN|undefined/i);
 });
 test("links: hostile hashes open nothing",()=>{

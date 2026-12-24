@@ -80,7 +80,7 @@ const hobbyStage = (() => {
   /** What a town event looks like. */
   function event(name) {
     if (name === "Art exhibition")
-      return stage("gallery", [{ name: "Rosa", doing: "wave" }, { name: "Player" }, { name: "Sofia" }], { art: rec.art });
+      return stage("gallery", [{ name: "Rosa", doing: "wave" }, { name: "Player" }, { name: "Sofia" }], { art: myArt() });
     if (name === "Music in the square")
       return stage(
         "square",

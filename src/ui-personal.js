@@ -1,5 +1,5 @@
 /**
- * Personal venue rendering: apartment, potted plants, mosaics, a pet of your own, events and memories. The shell owns session state.
+ * Personal venue rendering: apartment, events and memories. Potted plants, mosaics and pets are windows of their own. The shell owns session state.
  * Loads when one of the rooms is opened (group "personalRooms" in src/loader.js); shell state is read only when called.
  */
 "use strict";
@@ -11,6 +11,8 @@
  */
 function openPersonal(id) {
   if (id === "pets") return openMyPet();
+  if (id === "garden") return openPottedPlants();
+  if (id === "studio") return openMosaic();
   personalRoom = id;
   personalPaused = false;
   personalDraft = [];
@@ -25,8 +27,6 @@ function openPersonal(id) {
 function renderPersonal() {
   const titles = {
       apartment: "My apartment",
-      garden: "Potted plants",
-      studio: "Make a mosaic",
       festival: "Community events",
       album: "Adventure album"
     },
@@ -54,13 +54,7 @@ function renderPersonal() {
     );
     return;
   }
-  /** What makes each room different from the activity that is most like it. */
-  const about = {
-    garden: "Five pots. Plant, water and pick. These grow right away.",
-    studio: "Pick a color, then tap the tiles. Your mosaic can hang in the gallery.",
-    festival: "Town wallet: $" + personal.wallet
-  }[personalRoom];
-  if (about) p.append(el("p", about));
+  if (personalRoom === "festival") p.append(el("p", "Town wallet: $" + personal.wallet));
   const scene = el("section", undefined, "personal-scene theme-" + personal.theme);
   scene.setAttribute("aria-label", titles[personalRoom] + " illustration");
   const board = el("div", undefined, "grid play-board");
@@ -104,57 +98,6 @@ function renderPersonal() {
     add("Open my kitchen cupboard", () => openMarketPlay("pantry"));
     for (const id of personalWorld.outfits) add(id + " outfit", () => act("outfit", id), personal.outfit === id);
     for (const id of personalWorld.themes) add(id + " room theme", () => act("theme", id), personal.theme === id);
-  } else if (personalRoom === "garden") {
-    scene.classList.add("interactive-garden");
-    const pots = el("div", undefined, "garden-pot-grid");
-    for (const id of personalWorld.crops) {
-      const stage = personal.garden[id],
-        action = stage === undefined ? "Plant" : stage < 2 ? "Water" : "Harvest",
-        type = action.toLowerCase();
-      const pot = add(action + " " + id, () => act(type, id));
-      pot.classList.add("world-tile", "garden-pot-button", "tone-mint");
-      pot.prepend(gardenPlantArt(id, stage));
-      const grown = el(
-        "small",
-        stage === undefined ? "Empty pot" : stage === 0 ? "Seedling" : stage === 1 ? "Growing" : "Ready to harvest"
-      );
-      grown.id = "pot-" + id;
-      pot.setAttribute("aria-describedby", grown.id);
-      pot.append(grown);
-      pot.setAttribute("aria-label", action + " " + id);
-      pots.append(pot);
-    }
-    scene.append(pots);
-  } else if (personalRoom === "studio") {
-    const canvas = el("div", undefined, "paint-canvas");
-    canvas.setAttribute("aria-label", "Mosaic tiles");
-    personal.painting.forEach((color, cell) => {
-      const b = button(
-        "Paint tile " + (cell + 1) + " (" + color + ")",
-        () => act("paint", null, { cell, color: paintColor }),
-        "paint-tile paint-" + color
-      );
-      b.dataset.scan = "true";
-      b.setAttribute("aria-label", b.textContent);
-      b.textContent = String(cell + 1);
-      canvas.append(b);
-    });
-    scene.append(hobbyStage.stage("studio", [{ name: "Player", doing: "brush" }], { painting: personal.painting }), canvas);
-    for (const color of personalWorld.palette)
-      add(
-        "Choose " + color,
-        () => {
-          paintColor = color;
-          render();
-          focusTitle();
-        },
-        paintColor === color
-      );
-    add("Clear mosaic", () => act("clearPainting"));
-    add("Save mosaic to gallery", () => {
-      rec = recreation.transition(rec, { type: "saveArt", tiles: personal.painting });
-      announce("Mosaic saved to your gallery.");
-    });
   } else if (personalRoom === "festival") {
     scene.append(hobbyStage.event(personal.event), el("p", personal.event || "Morgan: Would you like to explore a community event?"));
     for (const id of personalWorld.events) add(id, () => act("event", id), personal.event === id);
@@ -165,30 +108,20 @@ function renderPersonal() {
         owned || personal.wallet < price;
     }
   } else if (personalRoom === "album") {
+    const places = { ...titles, garden: "Potted plants", studio: "Make a mosaic", pets: "My pet", bowling: "Go bowling" };
     for (const id of personal.memories) {
-      scene.append(el("div", titles[id] || id, "memory-card"));
-      add("Remove memory: " + titles[id], () => act("forgetMemory", id));
+      scene.append(el("div", places[id], "memory-card"));
+      add("Remove memory: " + places[id], () => act("forgetMemory", id));
     }
     for (const [, label] of personalWorld.souvenirs.filter(i => personal.souvenirs.includes(i[0])))
       scene.append(el("div", "Souvenir: " + label, "memory-card"));
     if (!personal.memories.length) scene.append(el("p", "Your album is empty. Save a memory whenever you visit a place you like."));
     scene.append(button("Open my photo album", () => openPhotoAlbum()));
   }
-  if (personalRoom === "garden")
-    scene.append(
-      el(
-        "p",
-        "Harvest collection: " +
-          (Object.entries(personal.harvests)
-            .map(([id, n]) => id + ": " + n)
-            .join(", ") || "nothing yet")
-      )
-    );
   if (personalWorld.memoryPlaces.includes(personalRoom))
     add("Save a memory", () => act("memory", personalRoom), personal.memories.includes(personalRoom));
-  // On a laptop the picture sits beside what you can do. The garden puts Walt beside the pots; the album is a plain list.
-  if (personalRoom === "garden") p.append(playSpread(gameStage("garden", ["Walt", "Player"]), scene), board);
-  else if (personalRoom === "album") p.append(scene, board);
+  // On a laptop the picture sits beside what you can do. The album is a plain list.
+  if (personalRoom === "album") p.append(scene, board);
   else p.append(playSpread(scene, board));
   if (!guidedReturn) {
     const mission = el("section");
@@ -258,30 +191,4 @@ function renderPersonal() {
     ...manualScanControls(p),
     guidance("Play at your own pace. No score, timer or real money.")
   );
-}
-/**
- * Draw the current garden growth stage.
- * @param {string} id Authored crop ID.
- * @param {number|undefined} stage Undefined for empty pot; 0–2 for growth.
- * @returns {SVGElement} Decorative plant artwork.
- */
-function gardenPlantArt(id, stage) {
-  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-  svg.setAttribute("viewBox", "0 0 140 130");
-  svg.setAttribute("aria-hidden", "true");
-  svg.classList.add("garden-plant-art");
-  const flower = { basil: "#92bd60", sunflower: "#ffd356", tomato: "#ef7469", mint: "#8fd3aa", lavender: "#b99ae3" }[id];
-  svg.innerHTML =
-    '<ellipse cx="70" cy="115" rx="45" ry="10" fill="#829d70" opacity=".3"/><path d="M30 81H110L98 119H42Z" fill="#cf8c63" stroke="#8e5942" stroke-width="3"/><ellipse cx="70" cy="81" rx="40" ry="9" fill="#6c5140" stroke="#8e5942" stroke-width="3"/>' +
-    (stage === undefined
-      ? ""
-      : stage === 0
-        ? '<path d="M70 81V61M70 71Q45 63 47 52Q69 51 70 71" fill="#7bc77a" stroke="#36764b" stroke-width="4"/>'
-        : '<path d="M70 81V25M70 58Q30 56 34 37Q60 33 70 58M70 48Q104 30 111 46Q96 64 70 48" fill="#78c87b" stroke="#397d50" stroke-width="4"/>' +
-          (stage === 2
-            ? '<circle cx="70" cy="24" r="19" fill="' +
-              flower +
-              '" stroke="#50714b" stroke-width="3"/><circle cx="70" cy="24" r="7" fill="#e6b96a"/>'
-            : ""));
-  return svg;
 }

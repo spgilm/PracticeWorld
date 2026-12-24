@@ -6,3 +6,11 @@ test("outfit and theme independent of missions",()=>{let s=P.transition(P.start(
 test("optional plans can be declined",()=>{let s=P.transition(P.start(),{type:"mission",id:"garden"});assert.equal(s.mission,"garden");assert.equal(P.transition(s,{type:"mission",id:null}).mission,null);});
 for(const id of P.crops)test(id+" growth and harvest",()=>{let s=P.start();assert.equal(P.transition(s,{type:"harvest",id}),s);s=P.transition(s,{type:"plant",id});assert.equal(s.garden[id],0);s=P.transition(s,{type:"water",id});assert.equal(s.garden[id],1);s=P.transition(s,{type:"water",id});assert.equal(s.garden[id],2);assert.equal(P.transition(s,{type:"water",id}),s);s=P.transition(s,{type:"harvest",id});assert.equal(Object.hasOwn(s.garden,id),false);});
 test("fresh sessions do not share state",()=>{let a=P.transition(P.start(),{type:"decor",id:"lamp"});assert.equal(a.decor.length,1);assert.deepEqual(P.start().decor,[]);});
+test("something picked can be given away, one at a time, and never below nothing",()=>{
+  let s=P.start(); assert.equal(P.transition(s,{type:"give",id:"basil"}),s);
+  for(let i=0;i<2;i++) for(const type of ["plant","water","water","harvest"]) s=P.transition(s,{type,id:"basil"});
+  assert.equal(s.harvests.basil,2);
+  s=P.transition(s,{type:"give",id:"basil"}); assert.equal(s.harvests.basil,1);
+  s=P.transition(s,{type:"give",id:"basil"}); assert.deepEqual(s.harvests,{});
+  assert.equal(P.transition(s,{type:"give",id:"constructor"}),s);
+});

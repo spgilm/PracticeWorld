@@ -5,6 +5,7 @@ function openPaint() {
     NS = "http://www.w3.org/2000/svg",
     dialog = dayWorkspace.open("Paint studio"),
     page = el("div");
+  freshGallery(dialog);
   dialog.classList.add("lessons", "paint-studio");
   dialog.append(page);
   const title = t => {

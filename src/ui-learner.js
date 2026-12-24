@@ -81,16 +81,7 @@ function renderLearnerHub() {
   const freePlay = el("div", undefined, "picture-row picture-row-small");
   for (const [label, scene, icon, tone, action] of [
     ["Make a café snack", "snack", "cafe", "sun", openCafePlay],
-    [
-      "Potted plants",
-      "garden",
-      "calm",
-      "mint",
-      () => {
-        guidedReturn = true;
-        openPersonal("garden");
-      }
-    ],
+    ["Potted plants", "garden", "calm", "mint", () => openPottedPlants()],
     ["Go grocery shopping", "shop", "town", "sky", () => openMarketPlay("shop")],
     ["Play with a pet", "pet", "home", "lilac", () => openMarketPlay("pet")]
   ])

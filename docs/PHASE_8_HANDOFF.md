@@ -15,7 +15,7 @@ For whoever works on this next. It says how things are **now**. What each sessio
 | In the app | | |
 | --- | --- | --- |
 | 388 short stories, 68 with a recorded voice | 89 hands-on activities | 21 job tracks, 27 career cards |
-| 47 staff courses, 15 hard conversations | Rules for 50 states and Washington, DC | 94 stickers, 30 goals |
+| 47 staff courses, 15 hard conversations | Rules for 50 states and Washington, DC | 96 stickers, 30 goals |
 
 ## Pick up here
 
@@ -113,7 +113,7 @@ The two AccessFlow projects, in GitHub, Render and Supabase, are off limits.
 
 ## What may leave the device
 
-Only what `src/sync.js` names, and only after someone signs in and turns sync on: My day, display settings, stickers, goals, academy progress and the resume, and photos if they turn that on too. Everything else stays: health cards, the body map, calm plan, decisions, letters, paintings, comics, stories someone made, the garden, interview recordings, staff notes and team files. Account and sync bookkeeping uses `pw-*` keys, so a backup or a player switch never copies a login. [The data map](DATA_MAP.md) lists every key.
+Only what `src/sync.js` names, and only after someone signs in and turns sync on: My day, display settings, stickers, goals, academy progress and the resume, and photos if they turn that on too. Everything else stays: health cards, the body map, calm plan, decisions, letters, paintings, mosaics, comics, stories someone made, the garden, interview recordings, staff notes and team files. Account and sync bookkeeping uses `pw-*` keys, so a backup or a player switch never copies a login. [The data map](DATA_MAP.md) lists every key.
 
 Team files from staff hold a code instead of a name. They are read into the view and not kept.
 

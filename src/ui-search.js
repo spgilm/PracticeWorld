@@ -46,6 +46,8 @@ function searchEntries() {
     fishing: "lake fish hobby trout bass",
     photo: "camera pictures photography hobby",
     "pet-room": "dog cat rabbit animal tricks lounge room",
+    "art-studio": "mosaic paint draw color tiles stones art creative studio pattern",
+    "garden-beds": "garden grow flowers herbs beds pots community garden basil mint tomato lavender sunflower",
     golf: "hobby sport putt mini golf windmill",
     bowling: "hobby sport pins lane strike friend morgan",
     comic: "cartoon draw speech bubbles joke funny",

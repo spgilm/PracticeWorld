@@ -1,12 +1,11 @@
 /**
- * recreation.js — Untimed transit, music, art and accessibility state. Fishing, golf and bowling are in hobby-rules.js. Collections are bounded and actions optional.
+ * recreation.js — Untimed transit, music and accessibility state. Fishing, golf and bowling are in hobby-rules.js, mosaics in mosaic.js. Collections are bounded and actions optional.
  * See docs/ARCHITECTURE.md and docs/MODULE_REFERENCE.md for ownership.
  */
 (() => {
   "use strict";
   // Untimed recreational state, with no personal data, compulsory goals or economic rewards.
   const stops = ["Town square", "Garden", "Lakeside", "Arts center"],
-    colors = ["teal", "blue", "plum", "gold", "green"],
     notes = ["C", "D", "E", "G", "A"];
   function start() {
     return {
@@ -15,7 +14,6 @@
       riding: false,
       music: [],
       accessory: "none",
-      art: [],
       access: { motion: true, density: "full", help: true, contrast: false }
     };
   }
@@ -44,13 +42,6 @@
       case "accessory":
         if (!["none", "hat", "scarf", "bag", "headphones", "cane", "device"].includes(a.id)) throw Error("Unknown accessory");
         return { ...s, accessory: a.id };
-      case "saveArt":
-        if (!Array.isArray(a.tiles) || a.tiles.length !== 12 || a.tiles.some(c => !["cream", ...colors].includes(c)))
-          throw Error("Invalid painting");
-        return { ...s, art: [...s.art.slice(-7), [...a.tiles]] };
-      case "removeArt":
-        if (!Number.isInteger(a.index) || a.index < 0 || a.index >= s.art.length) return s;
-        return { ...s, art: s.art.filter((_, i) => i !== a.index) };
       case "access":
         if (!Object.hasOwn(s.access, a.key) || (a.key === "density" ? !["full", "simple"].includes(a.value) : typeof a.value !== "boolean"))
           throw Error("Invalid preference");

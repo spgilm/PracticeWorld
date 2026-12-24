@@ -206,7 +206,7 @@ const KEEP = [
   /\.talk-legend li$/,
   /(^|[\s>+~])header\b/,
   // Game boards, paint, and the pins and dots that sit on top of a picture.
-  /\.(map-pin|room-spot|body-dot|four-board|checkers-board|paint-(cream|teal|blue|plum|gold|green|tile|page|thumb|kept)|gallery-frame)\b/
+  /\.(map-pin|room-spot|body-dot|four-board|checkers-board|paint-(page|thumb|kept)|mosaic-swatch|gallery-frame)\b/
 ];
 /** The selector without what it leaves out or only peeks at, so ":not(.paint-tile)" is not taken for a paint tile. */
 const bare = selector => selector.replace(/:(not|where|has)\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\)/g, "");

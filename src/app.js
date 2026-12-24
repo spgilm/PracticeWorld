@@ -21,7 +21,7 @@ let townWalk = downtown.start(),
   centerPaused = false,
   centerReturn = false,
   downtownReturn = false;
-// Hobbies (`rec`) and the personal rooms: garden, bowling, pets, studio. `recRoom` and `personalRoom` are the open ones.
+// Hobbies (`rec`) and what is going on in the personal rooms: the apartment, the pots, the album. `recRoom` and `personalRoom` are the open ones.
 let rec = recreation.start(),
   recRoom = null,
   recPaused = false,
@@ -29,8 +29,7 @@ let rec = recreation.start(),
   personalRoom = null,
   personalPaused = false,
   personalWords = [],
-  personalDraft = [],
-  paintColor = "teal";
+  personalDraft = [];
 // The café, the market and the older town activities. Their screens load when they are opened (src/doors.js).
 let cafeGame = cafePlay.start(),
   marketGame = marketPlay.start(),
@@ -365,7 +364,7 @@ function launchPractice(id) {
     return;
   }
   // Places and games announce themselves for stickers and the album.
-  if (["snack", "garden", "shop", "pet"].includes(id)) globalThis.practiceEvents?.emit("game-tried", { id });
+  if (["snack", "shop", "pet"].includes(id)) globalThis.practiceEvents?.emit("game-tried", { id });
   else if (["cafe", "friend", "bowling", "apartment"].includes(id)) globalThis.practiceEvents?.emit("place-visited", { id });
   if (["snack", "shop", "pet"].includes(id)) {
     mode = "learner-hub";
@@ -374,6 +373,7 @@ function launchPractice(id) {
     return;
   }
   if (id === "bowling") openBowling();
+  else if (id === "garden") openPottedPlants();
   else if (id === "friend" || id === "cafe") openLearnerChat(id);
   else {
     guidedReturn = true;

@@ -20,6 +20,15 @@ function recreationArt(kind) {
   if (hobbyArt.kinds.includes(kind)) return hobbyStage.stage(kind, ["Player"]);
   return placeArt.draw(kind, "recreation-art");
 }
+/** What someone made and kept: pictures from Paint studio, then mosaics. Both files load before the gallery opens. */
+function myArt() {
+  const paintings = typeof paintKit === "undefined" ? [] : paintKit.load(localStorage),
+    mosaics = typeof mosaicKit === "undefined" ? [] : mosaicKit.load(localStorage).kept;
+  return [
+    ...paintings.map(({ doc }) => ({ kind: "picture", w: paintKit.W, h: paintKit.H, svg: paintKit.draw(doc), words: paintKit.say(doc) })),
+    ...mosaics.map(m => ({ kind: "mosaic", w: mosaicKit.W, h: mosaicKit.H, svg: mosaicKit.draw(m), words: mosaicKit.say(m) }))
+  ];
+}
 /** The scene for each recreation room, drawn from what has happened there so far. */
 function recreationScene() {
   switch (recRoom) {
@@ -34,8 +43,9 @@ function recreationScene() {
     case "wardrobe":
       return hobbyStage.stage("wardrobe", [{ name: "Player" }], { outfits: personalWorld.outfits.map(id => outfitColors[id]) });
     case "gallery":
-      return hobbyStage.stage("gallery", [{ name: "Player", doing: rec.art.length ? "wave" : undefined }, { name: "Rosa" }], {
-        art: rec.art
+      // The newest pictures and mosaics hang on the wall behind you.
+      return hobbyStage.stage("gallery", [{ name: "Player", doing: myArt().length ? "wave" : undefined }, { name: "Rosa" }], {
+        art: myArt()
       });
     default:
       return recreationArt("photo");
@@ -90,6 +100,14 @@ function playRecreationNotes(notes) {
     announce("Music audio is unavailable. You can still arrange notes.");
   }
 }
+/** Something new was made in a window on top of the gallery. It hangs there when the window closes. */
+function freshGallery(dialog) {
+  dialog.addEventListener("close", () => {
+    if (mode !== "recreation" || recRoom !== "gallery") return;
+    render();
+    focusTitle();
+  });
+}
 /** Opens one hobby or place, such as fishing or the photo walk. */
 function openRecreation(id) {
   if (!Object.hasOwn(recreationTitles, id)) return;
@@ -104,8 +122,8 @@ function openRecreation(id) {
     render();
     focusTitle();
   };
-  // The gallery also hangs what was painted in Paint studio.
-  if (id === "gallery") return practiceLoader.loadGroup("paint").then(show, show);
+  // The gallery hangs what was made in Paint studio and in Make a mosaic.
+  if (id === "gallery") return Promise.allSettled(["paint", "mosaic"].map(name => practiceLoader.loadGroup(name))).then(show);
   show();
 }
 /** Draws the hobby in `recRoom`. The rules are in recreation.js; each button sends one action there. */
@@ -169,9 +187,9 @@ function renderRecreation() {
           spatial = null;
           sceneSelection = null;
         }
-        if (stop === "Garden") openPersonal("garden");
+        if (stop === "Garden") openPottedPlants();
         else if (stop === "Lakeside") openRecreation("fishing");
-        else if (stop === "Arts center") openPersonal("studio");
+        else if (stop === "Arts center") openMosaic();
         else back();
       });
     }
@@ -217,26 +235,37 @@ function renderRecreation() {
       add("Accessory: " + id, () => act("accessory", id), rec.accessory === id);
   }
   if (recRoom === "gallery") {
-    for (const [i, tiles] of rec.art.entries()) {
-      const frame = el("div", undefined, "gallery-frame");
-      frame.setAttribute("aria-label", "Artwork " + (i + 1));
-      tiles.forEach(c => frame.append(el("span", undefined, "paint-" + c)));
-      scene.append(frame);
-      add("Remove artwork " + (i + 1), () => act("removeArt", null, { index: i }));
+    const count = { picture: 0, mosaic: 0 },
+      wall = el("div", undefined, "gallery-wall");
+    for (const { kind, w, h, svg, words } of myArt()) {
+      const n = ++count[kind],
+        frame = el("figure", undefined, "gallery-frame"),
+        art = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      frame.dataset.kind = kind;
+      art.setAttribute("viewBox", "0 0 " + w + " " + h);
+      art.setAttribute("role", "img");
+      art.setAttribute("aria-label", "Your " + kind + " " + n + ". " + words);
+      art.innerHTML = svg;
+      frame.append(art);
+      wall.append(frame);
+      if (kind === "mosaic")
+        add("Take down mosaic " + n, () => {
+          const was = mosaicKit.load(localStorage),
+            again = () => {
+              render();
+              focusTitle();
+            };
+          mosaicKit.save(localStorage, mosaicKit.takeDown(was, n - 1));
+          again();
+          undoNote("Mosaic " + n + " was taken down.", () => {
+            mosaicKit.save(localStorage, was);
+            again();
+          });
+        });
     }
-    // Pictures from Paint studio hang here, too. They are kept on this device.
-    const kept = typeof paintKit === "undefined" ? [] : paintKit.load(localStorage);
-    for (const [i, { doc }] of kept.entries()) {
-      const frame = el("figure", undefined, "gallery-frame gallery-painting"),
-        picture = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-      picture.setAttribute("viewBox", "0 0 " + paintKit.W + " " + paintKit.H);
-      picture.setAttribute("role", "img");
-      picture.setAttribute("aria-label", "Your picture " + (i + 1) + ". " + paintKit.say(doc));
-      picture.innerHTML = paintKit.draw(doc);
-      frame.append(picture);
-      scene.append(frame);
-    }
-    if (!rec.art.length && !kept.length) scene.append(el("p", "Nothing of yours yet. Keep a picture in Paint studio, and it hangs here."));
+    if (wall.childElementCount) scene.append(wall);
+    else scene.append(el("p", "Nothing of yours yet. Keep a picture in Paint studio or hang a mosaic, and it shows here."));
+    add("Make a mosaic", () => openMosaic());
     add("Paint something", () => openPaint());
   }
   p.append(

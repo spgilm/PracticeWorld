@@ -165,7 +165,7 @@ test("the menu says where you are, for the page and for what is inside it",async
   for(const [key,expected] of [["home","home"],["practice","practice"],["money","practice"],["play","play"],["make","play"]]){ await show(page,key); expect(await here(),key).toEqual([expected]); }
   await menu(page,"day");
   expect(await here()).toEqual(["day"]);
-  await show(page,"make"); await page.evaluate(()=>openPersonal("studio"));
+  await show(page,"make"); await page.evaluate(()=>openPersonal("apartment"));
   expect(await here()).toEqual(["play"]);
 });
 
@@ -389,7 +389,7 @@ for(const [width,height,large] of [[320,640,true],[390,844,false],[844,390,false
   }
   await page.keyboard.press("Escape");
   await show(page,"all");
-  for(const name of ["Start playing","Customize my avatar","Explore the town","Visit the café","Talk with Morgan","Make a café snack","Potted plants","Go grocery shopping","Play with a pet"]){
+  for(const name of ["Start playing","Customize my avatar","Explore the town","Visit the café","Talk with Morgan","Make a café snack","Go grocery shopping","Play with a pet"]){
     await press(page,name);
     await inspect(name);
     await page.locator("#back-page").click();

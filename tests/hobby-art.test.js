@@ -1,7 +1,7 @@
 "use strict";
 const test=require("node:test"),assert=require("node:assert/strict");
 const hobby=require("../src/hobby-art.js"),props=require("../src/character-props.js"),pets=require("../src/pet-care.js");
-const states={lake:{cast:true,at:[610,290],fish:9},golf:{},music:{notes:["C","D","E","G","A"]},gallery:{art:[Array(12).fill("teal")]},wardrobe:{outfits:["#286c62","#385a93"]},pets:{animals:[{art:pets.art("dog","grown"),x:470,y:268}],action:"play"},studio:{painting:Array(12).fill("gold")},alley:{},square:{event:"music"}};
+const states={lake:{cast:true,at:[610,290],fish:9},golf:{},music:{notes:["C","D","E","G","A"]},gallery:{art:[{w:400,h:300,svg:'<path d="M0 0H400V300H0Z" fill="#23796d"/>'}]},wardrobe:{outfits:["#286c62","#385a93"]},pets:{animals:[{art:pets.art("dog","grown"),x:470,y:268}],action:"play"},studio:{},alley:{},square:{event:"music"}};
 test("every hobby scene is clean markup at every hour and season, with or without a state",()=>{
   assert.deepEqual(Object.keys(states).sort(),[...hobby.kinds].sort());
   for(const kind of hobby.kinds) for(const phase of ["morning","day","evening","night"]) for(const season of ["winter","spring","summer","fall","none"]) for(const state of [undefined,states[kind]]){
@@ -18,7 +18,7 @@ test("what you see follows the activity",()=>{
   assert.match(whole("lake",{cast:true,at:[610,290]}),/cx="610" cy="290"/);
   assert.notEqual(whole("music",{notes:["C"]}),whole("music",{notes:["A"]}));
   assert.equal((whole("music",{notes:Array(16).fill("E")}).match(/rotate\(-18/g)||[]).length,16);
-  assert.notEqual(whole("gallery",{}),whole("gallery",{art:[Array(12).fill("plum")]}));
+  assert.notEqual(whole("gallery",{}),whole("gallery",{art:[{w:400,h:300,svg:'<path d="M0 0H400V300H0Z" fill="#7d5190"/>'}]}));
   assert.match(pets.art("cat","grown",true),/data-pet="cat"/); assert.notEqual(pets.art("cat","grown",true),pets.art("cat","grown"));
 });
 test("people stand inside the scene",()=>{

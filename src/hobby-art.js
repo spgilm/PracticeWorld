@@ -92,13 +92,13 @@ const hobbyArt=(()=>{
   rect(0,0,120,84,"#e9e0f2")+path("M48 80Q40 52 60 50Q80 52 72 80Z","#6f8fc0")+line("M60 52V26M60 52Q46 40 42 28M60 52Q74 40 80 30","#4f8a49",3)+circle(60,22,9,"#e0564a")+circle(40,25,8,"#edc461")+circle(82,26,8,"#b48be8"),
   rect(0,0,120,84,"#2d4a80")+circle(90,22,10,"#f4efd9")+repeat(9,i=>circle(10+i*12,10+(i*17)%28,1.6,"#ffffff"))+path("M0 60Q30 46 60 58T120 54V84H0Z","#1d3157")+rect(22,44,14,22,"#edc461")+rect(48,38,14,26,"#e0a55f")
  ];
- /** state: {art: saved paintings, each 12 color names}. Your newest pictures hang on the wall. */
+ /** state: {art: [{w, h, svg}]}. Your four newest pictures and mosaics hang on the wall. */
  function gallery({art=[]}){
   const mine=art.slice(-4), x=i=>30+i*172;
   const back=rect(0,0,720,250,"#f3efe7")+rect(0,236,720,14,"#d8cfc0")+rect(0,250,720,110,"#c69a6d")+repeat(9,i=>line(`M${i*100-30} 250L${i*140-170} 360`,"#ad8156",2))+line("M0 284H720M0 322H720","#ad8156",2)+
    rect(0,0,720,12,"#4a4f5c")+
    repeat(4,i=>path(`M${x(i)+58} 20L${x(i)-14} 150H${x(i)+158}L${x(i)+86} 20Z`,"#fff3cf",see(.4))+rect(x(i)+62,10,20,14,"#2b3140",3)+
-    rect(x(i),42,144,108,"#6d4b34",3)+rect(x(i)+6,48,132,96,"#fffdf7")+at(x(i)+12,54,mine[i]?repeat(12,j=>rect((j%4)*30,Math.floor(j/4)*28,30.4,28.4,paints[mine[i][j]]||paints.cream)):sample[i])+rect(x(i)+52,160,40,14,"#ffffff",2)+rect(x(i)+58,165,28,3,"#9fb0bd"));
+    rect(x(i),42,144,108,"#6d4b34",3)+rect(x(i)+6,48,132,96,"#fffdf7")+at(x(i)+12,54,mine[i]?`<svg width="120" height="84" viewBox="0 0 ${mine[i].w} ${mine[i].h}" preserveAspectRatio="xMidYMid slice">${mine[i].svg}</svg>`:sample[i])+rect(x(i)+52,160,40,14,"#ffffff",2)+rect(x(i)+58,165,28,3,"#9fb0bd"));
   const front=at(500,276,rect(0,0,170,16,"#8a5a3c",6)+rect(14,14,12,38,"#6d4232",2)+rect(144,14,12,38,"#6d4232",2))+at(28,236,rect(0,30,58,60,"#d9d2c4",4)+rect(-4,24,66,10,"#efe9dd",2)+path("M14 24Q8 -4 28 -6Q50 -4 44 24Z",teal)+oval(28,-6,12,4,"#0f4a48"));
   return {back,front};
  }
@@ -135,12 +135,12 @@ const hobbyArt=(()=>{
  const visitors={cat:{x:104,y:134,size:.86},dog:{x:464,y:268,size:1.35},rabbit:{x:624,y:276,size:1.1}};
 
  // ---- The art studio ----
- function studio({painting=[]},phase,season){
+ function studio(state,phase,season){
   const back=room("#f4ead9","#dccdb2","#c8a582","#b08b66")+windowAt(30,36,phase,season)+
    at(540,40,rect(0,56,160,9,wood,2)+rect(0,126,160,9,wood,2)+repeat(6,i=>rect(6+i*25,26,19,30,Object.values(paints)[i],3)+rect(6+i*25,20,19,8,"#8d9aa8",2))+repeat(3,i=>at(14+i*52,92,rect(0,10,28,24,["#6aa7c4","#e07a5f","#8fb7a8"][i],4)+line("M8 10V-8M14 10V-14M20 10V-6",wood,3)+circle(8,-10,3,"#c9503f")+circle(14,-16,3,teal)+circle(20,-8,3,"#edc461"))))+
    at(232,30,rect(0,0,80,58,"#6d4b34",2)+at(5,5,sample[1],.583))+at(232,104,rect(0,0,80,58,"#6d4b34",2)+at(5,5,sample[2],.583))+
-   // The easel shows the picture you are painting.
-   line("M470 60L412 332M502 60L560 332M486 60V300","#9b6244",9)+rect(388,72,196,146,"#6d4b34",3)+at(394,78,repeat(12,j=>rect((j%4)*46,Math.floor(j/4)*44.7,46.4,45.1,paints[painting[j]]||paints.cream)))+rect(396,218,180,12,"#9b6244",3);
+   // The easel, with an empty page.
+   line("M470 60L412 332M502 60L560 332M486 60V300","#9b6244",9)+rect(388,72,196,146,"#6d4b34",3)+rect(394,78,184,134,paints.cream)+rect(396,218,180,12,"#9b6244",3);
   const front=at(610,268,rect(0,18,84,10,wood,3)+rect(8,28,8,56,"#8a5a3c")+rect(68,28,8,56,"#8a5a3c")+path("M10 14Q6 -2 30 -2Q58 0 52 12Q44 18 34 12Q22 20 10 14Z",paper)+circle(20,6,3.4,"#c9503f")+circle(31,3,3.4,"#305f91")+circle(42,6,3.4,"#edc461")+rect(62,-6,14,24,"#9ed3e2",3));
   return {back,front};
  }

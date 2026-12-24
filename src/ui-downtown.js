@@ -186,6 +186,7 @@ function renderCenter() {
         if (id === "golf") return openMiniGolf();
         if (id === "photo") return openPhotographyWalk();
         if (id === "pets") return openMyPet();
+        if (id === "studio") return openMosaic();
         centerReturn = true;
         if (kind === "personal") openPersonal(id);
         else openRecreation(id);

@@ -53,7 +53,7 @@ A file named `ui-….js` draws screens. The others hold rules, words or pictures
 | [front-door.js](../src/front-door.js) | Front door: who is visiting, and where they land. Pure. |
 | [guide.js](../src/guide.js) | Gus, the town guide: tips and what's new. Pure. |
 | [personal-world.js](../src/personal-world.js) | Session-local shared wallet, apartment, garden, bowling, pet, souvenir and collection state. Fictional purchases are bounded and reversible choices remain available. |
-| [recreation.js](../src/recreation.js) | Untimed transit, music, art and accessibility state. Fishing, golf and bowling are in hobby-rules.js. Collections are bounded and actions optional. |
+| [recreation.js](../src/recreation.js) | Untimed transit, music and accessibility state. Fishing, golf and bowling are in hobby-rules.js, mosaics in mosaic.js. Collections are bounded and actions optional. |
 | [keep-place.js](../src/keep-place.js) | When a screen is drawn again after an action, the keyboard, screen reader and switch highlight stay on the control that was used, and what changed is said out loud. Without this, every "Cast line" would throw people back to the title. |
 | [downtown.js](../src/downtown.js) | Nine-position fictional street, direct building approaches and voluntary invitations. Entry requires proximity; pause blocks movement. |
 | [learner-dialogue.js](../src/learner-dialogue.js) | Small learner-first authored graphs. Nodes are the other character's words; edges are the player's replies. Preserve role and reachable endings. |
@@ -191,7 +191,7 @@ A file named `ui-….js` draws screens. The others hold rules, words or pictures
 
 | File | What it is |
 | --- | --- |
-| [ui-personal.js](../src/ui-personal.js) | Personal venue rendering: apartment, potted plants, mosaics, a pet of your own, events and memories. The shell owns session state. Loads when one of the rooms is opened (group "personalRooms" in src/loader.js); shell state is read only when called. |
+| [ui-personal.js](../src/ui-personal.js) | Personal venue rendering: apartment, events and memories. Potted plants, mosaics and pets are windows of their own. The shell owns session state. |
 
 ### The sticker book (`stickerBook`)
 
@@ -329,6 +329,25 @@ A file named `ui-….js` draws screens. The others hold rules, words or pictures
 | File | What it is |
 | --- | --- |
 | [ui-my-pet.js](../src/ui-my-pet.js) | A companion room with things to touch and the same actions available as native buttons. |
+
+### `mosaic`
+
+| File | What it is |
+| --- | --- |
+| [mosaic.js](../src/mosaic.js) | Make a mosaic: six designs with twelve tiles each, eight colors, and ideas to start from. Pure rules and drawing. What someone makes stays on this device, with up to twelve mosaics in the gallery. The window is in ui-mosaic.js. |
+
+### `mosaicTable`
+
+| File | What it is |
+| --- | --- |
+| [ui-mosaic.js](../src/ui-mosaic.js) | Make a mosaic: pick a color, tap a tile. The designs, the ideas and what is kept are in mosaic.js. |
+
+### `pottedPlants`
+
+| File | What it is |
+| --- | --- |
+| [potted-plants.js](../src/potted-plants.js) | Potted plants: what each of the five pots needs next, what Walt says, and how the plants look. What grows is kept in personal-world.js for this visit. The window is in ui-potted-plants.js. |
+| [ui-potted-plants.js](../src/ui-potted-plants.js) | Potted plants: five pots on a bench. Tap one to plant, water and pick. Words and drawings are in potted-plants.js. |
 
 ### Paint studio (`paintStudio`)
 

@@ -115,7 +115,6 @@ body.high-contrast-play #screen .play-choice:where(:not(.world-tile)){border-col
 body.high-contrast-play #screen .play-choice:where(:not(.world-tile))[aria-pressed="true"]{background:#000;color:#fff}
 body:is(.high-contrast-play,.text-first) #screen .hobby-scene{display:none}
 #screen .pet-play-scene>.hobby-scene{margin:0 0 10px}
-#screen .paint-tile{font-size:.95rem;font-weight:650}
 #screen .gallery-frame{border:7px solid #6d4b34;box-shadow:inset 0 0 0 4px #fff,var(--lift)}
 #screen .explore-place-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:14px}
 @media(max-width:700px){#screen .explore-place-grid:has(.picture-tile){grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
@@ -130,7 +129,6 @@ body.wide-controls #screen .explore-place-grid{grid-template-columns:minmax(0,1f
 .picture-scene :is(.anim-ripple,.anim-spin,.anim-hop){animation:none!important}
 body:is(.no-play-motion,.reduce-motion) :is(.anim-ripple,.anim-spin,.anim-hop){animation:none!important}
 @media(prefers-reduced-motion:reduce){:is(.anim-ripple,.anim-spin,.anim-hop){animation:none!important}}
-#screen .paint-tile{display:grid;place-items:center;text-align:center}
 /* Walkable downtown: you walk on the sidewalk in the picture, so the path lies on top of it. */
 body:not(.simple-play,.high-contrast-play,.text-first) .downtown-scene{display:grid;grid-template-columns:minmax(0,1fr)}
 body:not(.simple-play,.high-contrast-play,.text-first) .downtown-scene>:is(.downtown-art,.downtown-track){grid-area:1/1}

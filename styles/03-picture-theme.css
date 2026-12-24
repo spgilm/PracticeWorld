@@ -6,11 +6,11 @@
 body{background:linear-gradient(180deg,#e6f4ff 0,#f0ecff 420px,#ecebfa 100%);color:var(--world-ink);font-family:ui-rounded,"Trebuchet MS",system-ui,sans-serif}
 .hero{padding:12px 0}h1,h2,h3{color:var(--world-ink);font-weight:850;line-height:1.2}
 .panel{background:#fafbff;border:3px solid #fff;border-radius:24px;box-shadow:0 5px 0 #d6dcef,0 8px 20px #384b7710;padding:clamp(12px,3vw,26px)}
-button:where(:not(.spatial-tile):not(.paint-tile)){border-radius:16px;font-weight:700}
-button:where(:not(.spatial-tile):not(.paint-tile):not(.primary)){border-color:#9bafd0;background:#fff;color:var(--world-ink)}
-button:where(:not(.spatial-tile):not(.paint-tile):not(.primary)):hover{background:#e8f2ff}
-button.primary:where(:not(.spatial-tile):not(.paint-tile)){background:#285a99;color:#fff;border-color:#234e87}
-button.primary:where(:not(.spatial-tile):not(.paint-tile)):hover{background:#19477d}
+button:where(:not(.spatial-tile)){border-radius:16px;font-weight:700}
+button:where(:not(.spatial-tile):not(.primary)){border-color:#9bafd0;background:#fff;color:var(--world-ink)}
+button:where(:not(.spatial-tile):not(.primary)):hover{background:#e8f2ff}
+button.primary:where(:not(.spatial-tile)){background:#285a99;color:#fff;border-color:#234e87}
+button.primary:where(:not(.spatial-tile)):hover{background:#19477d}
 button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible,summary:focus-visible{outline:4px solid #a14300;outline-offset:3px}
 nav button{flex:1 1 145px;text-align:center;min-height:52px}
 .audio-quick{background:#eef4ff;border-radius:16px;padding:6px}
@@ -159,11 +159,8 @@ main{max-width:900px;padding-top:8px}
 .cafe-ingredient-grid .food-art,.cafe-drinks .food-art{max-width:95px}
 .cafe-servings{margin-top:18px;padding:12px;border:3px solid white;background:#f4edff;border-radius:20px;box-shadow:0 3px 0 #c6b4e7}
 .cafe-serving{background:white;border-radius:14px;padding:8px;margin:8px 0;overflow-wrap:anywhere}.cafe-serving-art{display:flex;flex-wrap:wrap;gap:2px}.cafe-serving-art .food-art{width:45px;height:30px}
-.interactive-garden{background:linear-gradient(#c3e9ff 0 30%,#c7e9b6 30% 100%)}.garden-pot-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;width:100%}
-.garden-pot-grid .garden-pot-button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:140px;padding:6px;overflow-wrap:anywhere}
-.garden-plant-art{width:100%;max-width:110px;height:auto;pointer-events:none}.garden-pot-button small{display:block;font-weight:600;font-size:.8em}
-.high-contrast-play .cafe-counter,.high-contrast-play .cafe-play-welcome,.high-contrast-play .cafe-summary,.high-contrast-play .cafe-servings,.high-contrast-play .interactive-garden{background:white;color:black;border-color:black;box-shadow:none}
-@media(max-width:650px){.cafe-ingredient-grid,.garden-pot-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cafe-counter{padding:8px;min-height:205px}.cafe-stack .food-art{height:70px}.cafe-play-welcome .world-morgan{width:58px}.garden-pot-grid .garden-pot-button{min-height:112px}}
+.high-contrast-play .cafe-counter,.high-contrast-play .cafe-play-welcome,.high-contrast-play .cafe-summary,.high-contrast-play .cafe-servings{background:white;color:black;border-color:black;box-shadow:none}
+@media(max-width:650px){.cafe-ingredient-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cafe-counter{padding:8px;min-height:205px}.cafe-stack .food-art{height:70px}.cafe-play-welcome .world-morgan{width:58px}}
 
 /* 32 · Connected play spaces use the same picture-first cartoon theme. */
 .market-object-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:8px 0}
@@ -371,16 +368,15 @@ body dialog:is(.pw-workspace,.shared-aac,.audio-tools) {
 }
 dialog .audio-tools-header {flex-wrap:nowrap}
 dialog .audio-tools-header h2 {font-size:clamp(1.1em,4vw,1.35em)}
-:is(.world-support,.daily-board,.downtown-entrances,.market-object-grid,.garden-pot-grid,.cafe-ingredient-grid,.immersive-kitchen,.world-play-grid,.world-quick-grid) > button {white-space:normal; min-width:0}
+:is(.world-support,.daily-board,.downtown-entrances,.market-object-grid,.cafe-ingredient-grid,.immersive-kitchen,.world-play-grid,.world-quick-grid) > button {white-space:normal; min-width:0}
 .world-support {grid-template-columns:repeat(auto-fit,minmax(min(100%,12em),1fr))}
 .downtown-entrances {grid-template-columns:repeat(auto-fit,minmax(min(100%,7em),1fr)); gap:8px}
 .downtown-entrances button {font-size:1em}
-.world-panel :is(.market-object-grid,.garden-pot-grid,.cafe-ingredient-grid,.immersive-kitchen) {grid-template-columns:repeat(auto-fit,minmax(min(100%,7.5em),1fr))}
+.world-panel :is(.market-object-grid,.cafe-ingredient-grid,.immersive-kitchen) {grid-template-columns:repeat(auto-fit,minmax(min(100%,7.5em),1fr))}
 .world-panel .market-object-grid {grid-template-columns:repeat(auto-fit,minmax(min(100%,10em),1fr))}
 .world-panel .scene-action-row .scene-action {flex:1 1 8em}
-.world-panel .paint-canvas {grid-template-columns:repeat(4,minmax(0,1fr))}
-.world-panel :is(.garden-pot-button,.market-object-grid button,.cafe-ingredient-grid button) svg {max-width:100%; height:auto}
-body.wide-controls .world-panel :is(.world-support,.downtown-entrances,.market-object-grid,.garden-pot-grid,.cafe-ingredient-grid,.immersive-kitchen,.daily-scene,.audio-quick) {display:grid; grid-template-columns:minmax(0,1fr)}
+.world-panel :is(.market-object-grid button,.cafe-ingredient-grid button) svg {max-width:100%; height:auto}
+body.wide-controls .world-panel :is(.world-support,.downtown-entrances,.market-object-grid,.cafe-ingredient-grid,.immersive-kitchen,.daily-scene,.audio-quick) {display:grid; grid-template-columns:minmax(0,1fr)}
 @media(max-width:740px){
   body .panel.world-panel {padding:clamp(8px,2.4vw,16px)}
   .world-panel :is(.grid,.board,.actions,.scene-action-row) {gap:8px}
@@ -401,7 +397,7 @@ body.wide-controls .world-panel :is(.world-support,.downtown-entrances,.market-o
   .world-panel .learner-chat-scene .world-portrait {width:96px; max-width:100%; justify-self:center}
   .world-panel .world-support {grid-template-columns:minmax(0,1fr)}
   .world-panel .avatar-editor-tabs button,.world-panel .avatar-option-grid button {padding-inline:5px; font-size:1em}
-  .world-panel .garden-pot-grid,.world-panel .market-object-grid,.world-panel .cafe-ingredient-grid {grid-template-columns:repeat(auto-fit,minmax(min(100%,6.8em),1fr))}
+  .world-panel .market-object-grid,.world-panel .cafe-ingredient-grid {grid-template-columns:repeat(auto-fit,minmax(min(100%,6.8em),1fr))}
   .large .world-panel .learner-places {grid-template-columns:minmax(0,1fr)}
 }
 @media(max-height:500px) and (orientation:landscape){

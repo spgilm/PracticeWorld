@@ -28,11 +28,10 @@ function rows() {
   };
   for (const p of from("town-places").places) add("place", p.id, p.title, "town " + (known[p.id] || ""), p.setting + "," + p.cast[0]);
   const day = from("day");
-  // Bowling, fishing and golf have a tile, and search adds the tiles itself (src/ui-search.js).
-  for (const [id, title] of day.catalog.filter(([id]) => id !== "bowling"))
-    add("go", id, title, "town place" + (id === "garden" ? " community garden" : ""), "@" + id);
-  for (const [id, title] of day.games)
-    add("go", id, title, "play game" + (id === "garden" ? " garden grow flowers herbs beds community garden" : ""), "@" + id);
+  // Hobbies such as bowling and potted plants have a tile, and search adds the tiles itself (src/ui-search.js).
+  const noTile = ([id]) => !["bowling", "garden"].includes(id);
+  for (const [id, title] of day.catalog.filter(noTile)) add("go", id, title, "town place", "@" + id);
+  for (const [id, title] of day.games.filter(noTile)) add("go", id, title, "play game", "@" + id);
   for (const [id, title, words, scene] of [
     ["music", "Write a melody", "song tune notes play hobby music studio", "music"],
     ["gallery", "Artwork gallery", "art pictures museum", "gallery"],
@@ -40,11 +39,7 @@ function rows() {
     ["transit", "Town bus", "ride travel", "route"]
   ])
     add("hobby", id, title, words, "@" + scene);
-  for (const [id, title, words, scene] of [
-    ["studio", "Make a mosaic", "paint draw color tiles art creative studio pattern", "studio"],
-    ["festival", "Town square", "events people", "festival"]
-  ])
-    add("room", id, title, words, "@" + scene);
+  add("room", "festival", "Town square", "events people", "@festival");
   for (const r of from("recipes").recipes) add("recipe", r.id, r.title || r.label, "cook food kitchen recipe", "kitchen,Casey");
   for (const c of from("convo").list)
     add("conversation", c.id, c.title, "talk conversation chat", (c.setting || "cafe") + (c.cast?.[0] ? "," + c.cast[0] : ""));

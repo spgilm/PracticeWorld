@@ -110,7 +110,8 @@ function openMyPet() {
         el("p", "It’s glad to see you whenever you come."),
         bring,
         button("Pet school", () => openPetSchool()),
-        button("A visit to the vet", () => openVetVisit())
+        button("A visit to the vet", () => openVetVisit()),
+        hobbyPlay.memory("pets", tell)
       );
       // Someone who closes this finds it closed after the next tap, too.
       info.open = aboutOpen;

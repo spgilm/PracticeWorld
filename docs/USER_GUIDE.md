@@ -74,8 +74,8 @@ Pick a part of life first. Each one starts with **Stories** and **Try it yoursel
 | --- | --- |
 | **Games** | Memory match, Find it, Sort it, Bus route puzzle, jigsaw puzzles, word games, a lemonade stand, and Play together for two |
 | **Hobbies** | Fish at the lake: tap the water, wait as long as you like, and meet eight kinds of fish. Mini golf: tap where the ball should go. Bowling: tap the pins, alone or taking turns with Morgan. Two ways to make music: **Beat maker**, where you tap boxes and the beat goes round, and **Write a melody**, one note at a time. **Photography walk**: tap what you like to frame a photo, and ask first when someone is in it. Art, too |
-| **Make things** | Paint studio, comics, pictures and your own stories. **Make a mosaic** has twelve tiles to color. Your photo album and stickers are here, too |
-| **Pets and garden** | **My garden** grows between visits. **Potted plants** grow right away. **My pet** stays with you: tap your pet, the brush, the ball or the bed. It learns tricks and can go to pet school |
+| **Make things** | Paint studio, comics, pictures and your own stories. **Make a mosaic**: pick one of six designs and color its twelve tiles. The gallery keeps up to twelve mosaics. Your photo album and stickers are here, too |
+| **Pets and garden** | **My garden** grows between visits. **Potted plants** grow right away: tap a pot to plant, water and pick, and offer some to Walt. **My pet** stays with you: tap your pet, the brush, the ball or the bed. It learns tricks and can go to pet school |
 | **Adventures** | Story chapters, a picnic, a market, the library and a live show |
 | **Go to town** | Walk down Main Street, go into 14 places, the town map, my apartment and this week's event |
 

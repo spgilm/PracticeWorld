@@ -188,7 +188,7 @@ function startDeck() {
 /** The café, a friend, the garden and the other first places and games (day.js), without the ones that have a tile of their own. */
 function firstPlaces(cls, list) {
   const row = el("div", undefined, cls);
-  for (const [id, label, kind, tone] of list.filter(([id]) => !playCorner.tiles.some(t => t.id === id)))
+  for (const [id, label, kind, tone] of list.filter(([id, name]) => !playCorner.tiles.some(t => t.id === id || t.label === name)))
     row.append(
       pictureTiles.dress(
         worldQuickTile(label, () => launchPractice(id), kind, tone, id),

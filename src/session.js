@@ -33,7 +33,6 @@ function resetPracticeSession() {
   leisureCache = {};
   personal = { ...personalWorld.start(), outfit: avatarProfile.outfit };
   personalRoom = null;
-  paintColor = "teal";
   personalPaused = false;
   personalWords = [];
   personalDraft = [];

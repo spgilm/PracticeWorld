@@ -10,7 +10,14 @@ test("the photo walk keeps photos with simplified scenery and can reopen the alb
  await d.getByRole("button",{name:"Open my photo album",exact:true}).click();
  await expect(page.getByRole("dialog",{name:"Photo album"}).locator("figcaption").filter({hasText:"Garden — left view"})).toBeVisible();
 });
-test("painting saves independent artwork gallery snapshot",async({page})=>{await town(page);await page.getByRole("button",{name:"Make a mosaic",exact:true}).click();await page.getByRole("button",{name:"Choose blue",exact:true}).click();await page.getByRole("button",{name:"Paint tile 1 (cream)",exact:true}).click();await page.getByRole("button",{name:"Save mosaic to gallery",exact:true}).click();await page.getByRole("button",{name:"Clear mosaic",exact:true}).click();await page.getByRole("button",{name:"Return to town",exact:true}).click();await page.getByRole("button",{name:"Artwork gallery",exact:true}).click();await expect(page.locator(".gallery-frame .paint-blue")).toHaveCount(1);await page.getByRole("button",{name:"Remove artwork 1",exact:true}).click();await expect(page.locator(".gallery-frame")).toHaveCount(0);});
+test("a mosaic hangs in the gallery until someone takes it down",async({page})=>{
+ await town(page);await page.getByRole("button",{name:"Make a mosaic",exact:true}).click();const d=page.getByRole("dialog",{name:"Make a mosaic"});
+ await d.getByRole("button",{name:"Blue",exact:true}).click();await d.locator('[data-part="0"]').first().click();await d.getByRole("button",{name:"Hang it in the gallery",exact:true}).click();await d.getByRole("button",{name:"Start over",exact:true}).click();
+ await page.keyboard.press("Escape");await page.getByRole("button",{name:"Artwork gallery",exact:true}).click();
+ await expect(page.locator(".gallery-frame").getByRole("img",{name:"Your mosaic 1. Squares, with blue and cream."})).toBeVisible();
+ await page.getByRole("button",{name:"Take down mosaic 1",exact:true}).click();await expect(page.locator(".gallery-frame")).toHaveCount(0);
+ await page.getByRole("button",{name:"Undo",exact:true}).click();await expect(page.locator(".gallery-frame")).toHaveCount(1);
+});
 test("the pet lounge shows the pet someone picks",async({page})=>{
  await town(page);await page.getByRole("button",{name:"My pet",exact:true}).click();const scene=page.getByRole("dialog",{name:"My pet"}).locator(".hobby-stage>svg");
  await expect(scene.locator(".scene-pet")).toHaveCount(3);await page.getByRole("button",{name:"Choose rabbit",exact:true}).click();await expect(scene.locator(".scene-pet")).toHaveCount(1);await expect(scene.locator(".scene-pet")).toHaveAttribute("data-pet","rabbit");

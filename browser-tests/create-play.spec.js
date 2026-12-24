@@ -26,7 +26,7 @@ test("a finger or a mouse paints on the page, and the buttons for keyboards and 
 test("a picture kept in Paint studio hangs in the gallery",async({page})=>{
   await page.goto(url); await page.evaluate(()=>openRecreation("gallery")); await expect(page.getByText("Nothing of yours yet.",{exact:false})).toBeVisible();
   await press(page,"Paint something"); const d=page.getByRole("dialog",{name:"Paint studio"}); await press(d,"A blank page"); await press(d,"Stamps"); await press(d,"Sun"); await d.locator(".paint-page").click({position:{x:80,y:60}}); await press(d,"Keep my picture");
-  await page.keyboard.press("Escape"); await page.evaluate(()=>openRecreation("gallery")); await expect(page.getByRole("img",{name:"Your picture 1. 1 sun."})).toBeVisible();
+  await page.keyboard.press("Escape"); await expect(page.getByRole("img",{name:"Your picture 1. 1 sun."})).toBeVisible();
 });
 test("color a part of a drawing from the list",async({page})=>{
   await page.goto(url); await page.evaluate(()=>openPaint()); const d=page.getByRole("dialog",{name:"Paint studio"});

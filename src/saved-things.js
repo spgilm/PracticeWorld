@@ -75,9 +75,10 @@ const savedThings = (() => {
         id: "made",
         type: "yours",
         title: "Things you made",
-        about: "Paintings, comics, pictures, songs, memory pages, your apartment, garden and pet.",
+        about: "Paintings, mosaics, comics, pictures, songs, memory pages, your apartment, garden and pet.",
         keys: [
           "paint.v1",
+          "mosaic.v1",
           "comics.v1",
           "scenes.v1",
           "songs.v1",

@@ -115,7 +115,7 @@ for(const width of [320,768,1280]) test("the picture and what to do next fit at 
 test("search lists each hobby once, and opens it",async({page})=>{
   await page.goto(url); await press(page,"Find something");
   const find=page.getByRole("dialog",{name:"Find something"}), box=find.getByRole("searchbox");
-  for(const [word,title] of [["bowling","Go bowling"],["fishing","Lakeside fishing"],["golf","Miniature golf"],["photography","Photography walk"],["my pet","My pet"]]){ await box.fill(word); await expect(find.locator('[data-find^="tile:"]').filter({hasText:title})).toHaveCount(1); await expect(find.locator('[data-find^="go:"],[data-find^="hobby:"]').filter({hasText:title})).toHaveCount(0); }
+  for(const [word,title] of [["bowling","Go bowling"],["fishing","Lakeside fishing"],["golf","Miniature golf"],["photography","Photography walk"],["my pet","My pet"],["mosaic","Make a mosaic"],["potted","Potted plants"]]){ await box.fill(word); await expect(find.locator('[data-find^="tile:"]').filter({hasText:title})).toHaveCount(1); await expect(find.locator('[data-find^="go:"],[data-find^="hobby:"]').filter({hasText:title})).toHaveCount(0); }
   await box.fill("golf"); await find.locator('[data-find="tile:golf"]').click(); await expect(page.getByRole("dialog",{name:"Miniature golf"})).toBeVisible();
 });
 
@@ -198,4 +198,62 @@ for(const width of [320,768,1280]) test("photography and My pet stay inside the 
     const d=await start(page,open,title);
     expect(await d.evaluate(n=>n.scrollWidth<=n.clientWidth+1)).toBe(true);
   }
+});
+test("mosaic: pick a color, tap a tile, try another design, and find it again after a reload",async({page})=>{
+  let d=await start(page,"openMosaic","Make a mosaic"); const part=n=>d.locator('.hobby-stage [data-part="'+n+'"]');
+  await expect(said(d)).toHaveText("Pick a color, then tap a tile.");
+  await press(d,"Blue"); await expect(d.getByRole("button",{name:"Blue",exact:true})).toHaveAttribute("aria-pressed","true");
+  await part(5).click(); await expect(said(d)).toHaveText("Tile 6 is blue.");
+  await part(5).click(); await expect(said(d)).toHaveText("Tile 6 is cream.");
+  await press(d,"Undo"); await expect(d.locator(".hobby-stage>svg")).toHaveAttribute("aria-label","Your mosaic. Squares, with cream and blue.");
+  await d.getByText("Pick a design",{exact:true}).click(); await press(d,"Boat"); await press(d,"Show me an idea");
+  // The sail lies on top of the sky, so a tap on it colors the sail.
+  await press(d,"Plum"); await tap(d,175,150); await expect(said(d)).toHaveText("Tile 10 is plum.");
+  await page.reload(); await page.evaluate(()=>openMosaic()); d=page.getByRole("dialog",{name:"Make a mosaic"});
+  await expect(d.locator(".hobby-stage>svg")).toHaveAttribute("aria-label",/^Your mosaic\. Boat, with .*plum/);
+});
+test("mosaic: an empty one can't hang, a colored one hangs in the gallery",async({page})=>{
+  const d=await start(page,"openMosaic","Make a mosaic");
+  await press(d,"Hang it in the gallery"); await expect(said(d)).toHaveText("Color a tile first. Then you can hang it.");
+  await press(d,"Show me an idea"); await press(d,"Hang it in the gallery"); await expect(said(d)).toHaveText("It hangs in the artwork gallery now.");
+  await press(d,"See the gallery"); await expect(d).toHaveCount(0);
+  await expect(page.getByRole("img",{name:"Your mosaic 1. Squares, with gold and teal."})).toBeVisible();
+});
+test("mosaic with only a keyboard: the tile keeps its place, and the picture shows which one it is",async({page})=>{
+  await page.goto(url); await page.evaluate(()=>mainPages.show("make")); await page.locator("#screen .page-more>summary").click();
+  await key(page,page.locator('#screen [data-tile="art-studio"]'));
+  const d=page.getByRole("dialog",{name:"Make a mosaic"}), tile=c=>d.getByRole("button",{name:"Paint tile 3 ("+c+")",exact:true});
+  await tile("cream").focus(); await expect(d.locator(".mosaic-mark")).toHaveAttribute("d",/^M/);
+  await page.keyboard.press("Enter"); await expect(tile("teal")).toBeFocused();
+});
+test("potted plants: tap a pot from seed to basket, and offer some to Walt",async({page})=>{
+  const d=await start(page,"openPottedPlants","Potted plants"), pot=id=>d.locator('[data-pot="'+id+'"]');
+  await expect(d.getByText("Nothing yet. Pick a plant when you see stars.")).toBeVisible();
+  for(const id of ["basil","mint"]) for(let i=0;i<4;i++) await pot(id).click();
+  await expect(said(d)).toHaveText("You picked some mint. It’s in your basket.");
+  await press(d,"Offer to Walt: some mint"); await expect(said(d)).toHaveText("Walt: No, thank you. I have so much mint at home. It stays in your basket.");
+  await expect(d.getByText("Mint: 1",{exact:true})).toBeVisible();
+  await press(d,"Offer to Walt: some basil"); await expect(said(d)).toContainText("Thank you!"); await expect(d.getByText(/^Basil: /)).toHaveCount(0);
+  await pot("tomato").click(); await press(d,"Ask Walt"); await expect(said(d)).toHaveText("Walt: The tomato looks thirsty.");
+});
+test("potted plants with only a keyboard: the pot keeps its place while it grows",async({page})=>{
+  await page.goto(url); await page.evaluate(()=>mainPages.show("pets")); await page.locator("#screen .page-more>summary").click();
+  await key(page,page.locator('#screen [data-tile="garden-beds"]'));
+  const d=page.getByRole("dialog",{name:"Potted plants"}), pot=d.locator('[data-plant="lavender"]');
+  await key(page,pot); await expect(pot).toBeFocused(); await expect(pot).toContainText("Water lavender");
+  await page.keyboard.press("Enter"); await page.keyboard.press("Enter"); await expect(pot).toContainText("Pick lavender");
+});
+for(const width of [320,768,1280]) test("mosaic and potted plants fit at "+width,async({page})=>{
+  await page.setViewportSize({width,height:844});
+  for(const [open,title] of [["openMosaic","Make a mosaic"],["openPottedPlants","Potted plants"]]){
+    const d=await start(page,open,title);
+    expect(await d.evaluate(n=>n.scrollWidth<=n.clientWidth+1),open).toBe(true);
+    await expect(d.locator(".hobby-stage>svg"),open).toBeInViewport({ratio:0.95});
+  }
+});
+test("with motion, a watering can tips over the pot and is put away again",async({browser})=>{
+  const page=await (await browser.newContext({viewport:{width:1280,height:800},reducedMotion:"no-preference"})).newPage();
+  const d=await start(page,"openPottedPlants","Potted plants"), pot=d.locator('[data-pot="basil"]');
+  await pot.click(); await pot.click(); await expect(d.locator(".can")).toHaveCount(1); await expect(d.locator(".can")).toHaveCount(0);
+  await page.context().close();
 });

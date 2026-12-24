@@ -99,10 +99,6 @@ test("after an action the keyboard stays there, and the change is announced",asy
   await page.keyboard.press("Enter");
   await expect(page.getByRole("button",{name:"Add note C",exact:true})).toBeFocused();
   await expect(page.locator("#changes")).toHaveText("Your melody: C");
-  await page.evaluate(()=>openPersonal("studio"));
-  await page.getByRole("button",{name:"Paint tile 3 (cream)",exact:true}).focus();
-  await page.keyboard.press("Enter");
-  await expect(page.getByRole("button",{name:"Paint tile 3 (teal)",exact:true})).toBeFocused();
   // A break is a new situation, so it starts at its title.
   await page.getByRole("button",{name:"Take a break",exact:true}).press("Enter");
   await expect(page.locator("#screen-title")).toBeFocused();

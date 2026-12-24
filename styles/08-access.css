@@ -9,7 +9,6 @@ body:has(>.sticker-card),dialog[open]:has(>.sticker-card){padding-bottom:12rem}
 .only-heard{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 dialog:focus-visible{outline:4px solid #873600;outline-offset:-4px}
 html.theme-calm .vs-primary,html.theme-calm button.primary:not(.world-tile,.picture-tile){color:#fff}
-html.theme-calm #screen .garden-pot-button{background:#fff;border-color:#4f6f73;color:#142b50}
 /* Selected buttons in Windows contrast themes, where our own colors are replaced. */
 @media (forced-colors:active){
  button[aria-pressed="true"],button[aria-selected="true"],[aria-current]:not(.downtown-step){forced-color-adjust:none;background:Highlight!important;color:HighlightText!important;border-color:Highlight!important}
