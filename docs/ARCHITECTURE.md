@@ -43,6 +43,8 @@ Sizes and limits: [module map](MODULE_MAP.md) and [performance report](PERFORMAN
 
 A story is a graph of steps. `src/engine.js` walks it. A choice can lead somewhere (`next`), remember a fact (`sets`), depend on one (`needs`, `unless`, `when`), or have more than one way to go (`or`). `wayFor` picks between those by what happened before, never by chance. Stories live in `src/stories-*.js`, and other ways to go are added from `src/story-paths-*.js`. `src/ui-story-player.js` plays all of them. How to write one: [the writing guide](AUTHORING.md).
 
+**How they travel.** The source keeps every story in `src/stories-*.js` and `src/job-community.js`. The build turns them into an index (names, pictures, lengths, endings) and one file for each group of stories (`scripts/story-packs.js`). Lists use the index. Before a story plays, `storyPacks.start(id, …)` in `src/story-packs.js` brings its group. So `jobCommunity.stories` has no `nodes` on the published site: ask `storyPacks` for them. A story is written the same way as before.
+
 ## Pictures
 
 People, places and things are drawn in code as SVG, so they fit any size and theme. `sceneWithPeople(place, class, people)` makes a scene. `characterIllustration()` draws a person from the options in `src/avatar.js`. A picture is decoration unless it has a name; the words around it carry the meaning.

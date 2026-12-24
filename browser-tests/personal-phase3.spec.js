@@ -77,8 +77,10 @@ test("short reading shows the short prompt and two choices adds More choices",as
   await page.reload();
   await page.evaluate(()=>openSkillsPractice("skill-first-day"));
   await expect(page.locator("dialog.skills-practice .lesson-prompt")).toHaveText("Where do you go first?");
-  const three=await page.evaluate(()=>{ const s=jobCommunity.stories.find(x=>Object.values(x.nodes).some(n=>(n.choices||[]).length>2)); return s&&s.id; });
-  test.skip(!three,"no story with three choices");
+  // This story starts with three choices, so one waits behind a button.
+  await page.evaluate(()=>openSkillsPractice("ms-fail"));
+  const d=page.locator("dialog.skills-practice").last();
+  await expect(d.getByRole("button",{name:"More choices",exact:true})).toBeVisible(); await expect(d.locator(".lesson-choices .lesson-answer")).toHaveCount(2);
 });
 
 test("picking phones and tech moves the posting story to the top of its group",async({page})=>{

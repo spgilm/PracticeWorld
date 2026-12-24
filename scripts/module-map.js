@@ -8,7 +8,8 @@
 const fs = require("node:fs");
 const path = require("node:path");
 const zlib = require("node:zlib");
-const { slim } = require("./bundle.js");
+const { slim, content } = require("./bundle.js");
+const storyPacks = require("./story-packs.js");
 const root = path.join(__dirname, "..");
 const FILE = path.join(root, "docs", "MODULE_MAP.md"),
   BUDGETS = path.join(__dirname, "budgets.json");
@@ -18,6 +19,11 @@ const SOUND = ["dialogue", "storyVoice"];
 /** Bytes of a list of files, as they are published: without comments, and after compression. */
 function measure(files) {
   const code = files.map(f => slim(fs.readFileSync(path.join(root, f), "utf8"))).join("\n");
+  return { files: files.length, bytes: Buffer.byteLength(code), sent: zlib.gzipSync(code).length };
+}
+/** The stories go out as an index and a file for each group of stories, so that is what counts. */
+function measureStories(files) {
+  const code = content(root, { path: "src/bundles/stories.js", files }, f => fs.readFileSync(path.join(root, f), "utf8"));
   return { files: files.length, bytes: Buffer.byteLength(code), sent: zlib.gzipSync(code).length };
 }
 function sizes() {
@@ -31,12 +37,13 @@ function sizes() {
     styles: { files: styles.length, bytes: Buffer.byteLength(css), sent: zlib.gzipSync(css).length },
     groups: Object.entries(lazy)
       .filter(([id]) => !SOUND.includes(id))
-      .map(([id, files]) => ({ id, needs: needs[id] || [], names: files, ...measure(files) }))
+      .map(([id, files]) => ({ id, needs: needs[id] || [], names: files, ...(id === "stories" ? measureStories(files) : measure(files)) })),
+    packs: storyPacks.packs(root).map(p => ({ ...p, bytes: Buffer.byteLength(p.text), sent: zlib.gzipSync(p.text).length }))
   };
 }
 const kb = n => (n / 1024).toFixed(1) + " KB";
 function text() {
-  const { start, styles, groups } = sizes(),
+  const { start, styles, groups, packs } = sizes(),
     lines = [
       "# Which files load when",
       "",
@@ -56,7 +63,12 @@ function text() {
     lines.push(
       `| **${g.id}** | ${g.needs.join(", ") || "–"} | ${g.names.map(f => "[" + path.basename(f) + "](../" + f + ")").join(", ")} | ${kb(g.bytes)} | ${kb(g.sent)} |`
     );
-  lines.push("");
+  const sent = packs.map(p => p.sent).sort((a, b) => a - b);
+  lines.push(
+    "",
+    `The words of the practice stories are not in the **stories** group above. They come in ${packs.length} files, one for each group of stories, when someone opens a story: ${kb(sent[0])} to ${kb(sent.at(-1))} compressed, ${kb(sent.reduce((n, x) => n + x, 0))} for all of them (\`scripts/story-packs.js\`).`,
+    ""
+  );
   return lines.join("\n");
 }
 module.exports = { FILE, BUDGETS, sizes, text };

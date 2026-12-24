@@ -149,6 +149,8 @@ const practiceLoader = (() => {
       "src/stories-morejobs.js",
       "src/stories-choices.js",
       "src/job-community.js",
+      // The published site has an index in place of the files above, and one file for each group (scripts/story-packs.js).
+      "src/story-packs.js",
       "src/ui-job-community.js"
     ],
     conversations: ["src/story-paths-phone.js", "src/convo.js"],
@@ -346,11 +348,12 @@ const practiceLoader = (() => {
   /**
    * Load a classic script once. Tries the CDN, then the same site.
    * @param {string} path Repository-relative path.
+   * @param {{cdn?:boolean}} [options] False for a file that only the build makes, because the CDN has the repository.
    * @returns {Promise<void>}
    */
-  function loadScript(path) {
+  function loadScript(path, options = {}) {
     if (pending.has(path)) return pending.get(path);
-    const cdn = assetUrl(path),
+    const cdn = assetUrl(path, options),
       local = assetUrl(path, { cdn: false });
     const job = inject(cdn).catch(() => (cdn === local ? Promise.reject(new Error("Could not load " + path)) : inject(local)));
     pending.set(

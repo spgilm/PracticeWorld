@@ -30,11 +30,16 @@ const storyPlaces = (() => {
     ]);
   }
   const drop = (all, id) => Object.fromEntries(Object.entries(clean(all)).filter(([key]) => key !== id));
+  /** A saved place that isn't too old, or null. Whether it still fits the story, only open() can tell. */
+  function kept(all, id, now) {
+    const place = Object.hasOwn(clean(all), id) ? all[id] : null;
+    if (!place || !Array.isArray(place.picks) || !place.picks.length || place.picks.length > 40) return null;
+    return Math.floor(now / DAY) - place.day <= DAYS ? place : null;
+  }
   /** Walks the saved choices again. Gives the path back, or null when there is no place, it is old, or the story has changed. */
   function open(all, story, now) {
-    const place = Object.hasOwn(clean(all), story.id) ? all[story.id] : null;
-    if (!place || !Array.isArray(place.picks) || !place.picks.length || place.picks.length > 40) return null;
-    if (!(Math.floor(now / DAY) - place.day <= DAYS)) return null;
+    const place = kept(all, story.id, now);
+    if (!place) return null;
     try {
       const facts = Array.isArray(place.facts) ? place.facts.filter(fact => typeof fact === "string") : [],
         path = [E.begin(story, facts)];
@@ -45,6 +50,6 @@ const storyPlaces = (() => {
       return null;
     }
   }
-  return { KEY, DAYS, MOST, save, drop, open };
+  return { KEY, DAYS, MOST, save, drop, kept, open };
 })();
 if (typeof module === "object" && module.exports) module.exports = storyPlaces;

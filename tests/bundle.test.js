@@ -22,7 +22,7 @@ test("each on-demand group is one joined file, apart from the ones kept separate
 });
 
 test("every joined file is valid, and a strict script doesn't make its neighbors strict",()=>{
-  for(const b of plan.bundles) new vm.Script(bundler.join(b.files,read),{filename:b.path});
+  for(const b of plan.bundles){ new vm.Script(bundler.join(b.files,read),{filename:b.path}); new vm.Script(bundler.content(root,b,read),{filename:b.path+" as published"}); }
   const files={"a.js":'"use strict"; const a=1;',"b.js":"loose=2; globalThis.sum=a+loose;"}, box={};
   vm.runInNewContext(bundler.join(["a.js","b.js"],f=>files[f]),box);
   assert.equal(box.sum,3);

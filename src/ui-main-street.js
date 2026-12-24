@@ -74,14 +74,20 @@ function openTownPlace(id) {
         button(
           s.title,
           () =>
-            storyPlayer(page, s, {
-              authored: true,
-              back: { label: "Back to " + place.title, fn: home },
-              onEnd: () => globalThis.practiceEvents?.emit("story-ended", { id: s.id, group: s.group })
-            }),
+            storyPacks.start(
+              s.id,
+              story =>
+                page.isConnected &&
+                storyPlayer(page, story, {
+                  authored: true,
+                  back: { label: "Back to " + place.title, fn: home },
+                  onEnd: () => globalThis.practiceEvents?.emit("story-ended", { id: s.id, group: s.group })
+                })
+            ),
           "lesson-entry"
         )
       );
+    storyPacks.warm(place.id);
     if (id === "rides") words.append(button("Book a practice ride", () => openRideBooking(), "vs-primary"));
     words.append(el("h3", "Practice here"), list);
     if (place.routine) {

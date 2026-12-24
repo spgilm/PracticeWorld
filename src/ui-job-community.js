@@ -4,7 +4,7 @@
 /**
  * Open the work and community practice dialog.
  * @param {string} [storyId] Optional "skill-…" or bare id to open a scenario directly (from My day), or a group such as "homelife".
- * @returns {void} Mounts a native dialog owned by dayWorkspace.open.
+ * @returns {Promise<void>|void} Mounts a native dialog owned by dayWorkspace.open. Waits for a story that isn't here yet.
  */
 function openSkillsPractice(storyId) {
   const data = globalThis.jobCommunity;
@@ -63,12 +63,13 @@ function openSkillsPractice(storyId) {
     for (const story of globalThis.interestTags ? interestTags.rank(inGroup, interestTags.load()) : inGroup) {
       items.append(storyEntry(story, () => play(story)));
     }
+    storyPacks.warm(key);
   }
   /** A story with its picture, and how many ways it can end. */
   function storyEntry(story, open) {
     const entry = button("", open, "lesson-entry"),
       words = el("span", undefined, "entry-words"),
-      all = practiceEngine.endings(story, practiceEngine.begin(story)),
+      { ends: all, size: long } = storyPacks.brief(story),
       found = storyEndings.of(story.id).filter(id => all.includes(id)).length,
       ends = el("small", found ? found + " of " + all.length + " endings found" : all.length + " ways it can end");
     ends.id = "ends-" + story.id;
@@ -76,7 +77,7 @@ function openSkillsPractice(storyId) {
     ends.setAttribute("aria-hidden", "true");
     entry.setAttribute("aria-describedby", ends.id);
     entry.dataset.story = story.id;
-    const size = el("small", storyExtras.length(story), "story-size");
+    const size = el("small", long, "story-size");
     size.id = "size-" + story.id;
     size.setAttribute("aria-hidden", "true");
     entry.setAttribute("aria-describedby", ends.id + " " + size.id);
@@ -87,9 +88,14 @@ function openSkillsPractice(storyId) {
   const byId = id => data.stories.find(story => story.id === id);
   /** Places, list, notes and endings that belong to the stories in this window. */
   function shelf() {
-    const mine = storyShelf.load();
+    const mine = storyShelf.load(),
+      places = savedPlaces.load();
     return {
-      places: data.stories.filter(story => storyPlaces.open(savedPlaces.load(), story, Date.now())),
+      // Whether a place still fits its story shows once the story is here.
+      places: data.stories.filter(({ id }) => {
+        const story = storyPacks.here(id);
+        return story ? storyPlaces.open(places, story, Date.now()) : storyPlaces.kept(places, id, Date.now());
+      }),
       list: mine.list.map(byId).filter(Boolean),
       notes: data.stories.filter(story => mine.notes[story.id]),
       ended: data.stories.filter(story => storyEndings.of(story.id).length)
@@ -129,7 +135,7 @@ function openSkillsPractice(storyId) {
       return;
     }
     const lines = data.days
-      .map((d, at) => ({ ...d, at, story: byId(d.id) }))
+      .map((d, at) => ({ ...d, at, story: storyPacks.here(d.id) }))
       .filter(d => d.story?.nodes[d.end])
       .reverse()
       .map(d => {
@@ -156,7 +162,15 @@ function openSkillsPractice(storyId) {
       ...(lines.length ? [button("Delete my whole journal", () => keep({ on: true, days: [] }, "Your journal is empty."))] : [])
     );
   }
+  /** Opens the shelf. A saved place and a line in the journal need the words of their stories, so those come first. */
   function showShelf(focus) {
+    const need = [...shelf().places.map(story => story.id), ...storyJournal.load().days.map(d => d.id)],
+      draw = () => page.isConnected && drawShelf(focus);
+    if (need.every(id => storyPacks.here(id) || !byId(id))) return draw();
+    // Without a connection, what is here still shows.
+    return practiceLoader.busy(storyPacks.open(need), "Opening your stories…").then(draw, draw);
+  }
+  function drawShelf(focus) {
     stopSpeech();
     const now = shelf(),
       mine = storyShelf.load(),
@@ -414,7 +428,15 @@ function openSkillsPractice(storyId) {
     ((previous && items.querySelector('[data-story="' + previous.id + '"]')) || top || items.querySelector("h3")).focus();
   }
 
-  function play(story) {
+  /** Plays a story once its words are here. If they can't come, the list is there to go on from. */
+  function play({ id }) {
+    return storyPacks.start(
+      id,
+      story => page.isConnected && begin(story),
+      () => page.childElementCount || list()
+    );
+  }
+  function begin(story) {
     storyPlayer(page, story, {
       authored: true,
       photo: true,
@@ -443,6 +465,6 @@ function openSkillsPractice(storyId) {
     });
   }
 
-  if (wanted) play(wanted);
-  else list();
+  if (wanted) return play(wanted);
+  list();
 }

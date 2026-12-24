@@ -2,7 +2,8 @@
 /**
  * Joins scripts for the published site. The source stays one file per topic; visitors download a few joined files.
  *  - The scripts index.html starts with become src/bundles/start-1.js to start-4.js, in the same order.
- *  - Each on-demand group in src/loader.js becomes src/bundles/<group>.js.
+ *  - Each on-demand group in src/loader.js becomes src/bundles/<group>.js. The stories become an index and a file for each group
+ *    of stories (scripts/story-packs.js).
  * Classic scripts share one global scope, so joining keeps their behavior. Each joined file starts with a plain
  * statement: a "use strict" line from the first script would otherwise apply to all of them.
  */
@@ -48,6 +49,21 @@ function slim(code) {
 }
 const join = (files, read) => "void 0;\n" + files.map(f => "/* " + f + " */\n" + slim(read(f)).trimEnd() + "\n;\n").join("");
 
+/** What a joined file holds. In the "stories" group, a short index takes the place of the story files. */
+function content(root, bundle, read) {
+  if (bundle.path !== "src/bundles/stories.js") return join(bundle.files, read);
+  const packs = require("./story-packs.js");
+  return (
+    "void 0;\n" +
+    packs.index(root) +
+    "\n" +
+    join(
+      bundle.files.filter(f => !packs.isData(f)),
+      read
+    )
+  );
+}
+
 /** Splits a list into `count` runs of about the same size, keeping the order. */
 function runs(files, sizeOf, count) {
   const total = files.reduce((n, f) => n + sizeOf(f), 0),
@@ -78,4 +94,4 @@ function plan(root) {
     .replace(/\n\s*\n(?=[\s\S]*<\/head>)/g, "\n");
   return { html, groups, bundles };
 }
-module.exports = { plan, join, runs, slim };
+module.exports = { plan, join, content, runs, slim };

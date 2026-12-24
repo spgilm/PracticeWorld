@@ -102,7 +102,10 @@ const inBundle = new Set(plan ? plan.bundles.flatMap(b => b.files) : []);
 const manifest = assets.map(asset => ship(asset, contentOf(asset), inBundle.has(asset)));
 if (plan)
   for (const b of plan.bundles)
-    manifest.push(ship(b.path, Buffer.from(require(bundler).join(b.files, file => contentOf(file).toString("utf8")))));
+    manifest.push(ship(b.path, Buffer.from(require(bundler).content(root, b, file => contentOf(file).toString("utf8")))));
+// The words of the practice stories, one file for each group (scripts/story-packs.js).
+if (plan?.groups.includes("stories"))
+  for (const p of require("./story-packs.js").packs(root)) manifest.push(ship(p.path, Buffer.from(p.text)));
 
 // The dark theme's colors, made from the light ones. The app asks for them only when someone picks Dark.
 const darkScript = path.join(__dirname, "dark-theme.js");
