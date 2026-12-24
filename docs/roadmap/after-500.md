@@ -28,6 +28,7 @@ Nobody with an intellectual or developmental disability has tried the app as par
 | | What | Why |
 | --- | --- | --- |
 | 1 | Fix what Sean finds on his phone | He finds what the checks can't |
+| | [The plan of December 24](../PLAN-2026-12-24.md): pictures, crossing a street, riding a bus | Travel training has stories and lists, and nothing to do with your hands |
 | 2 | Look at the ten open state rules again in the new year | Texas may change after November 2026 |
 | 3 | New practice, from the list at the end of this page | Sean likes new features more than repeated checking |
 

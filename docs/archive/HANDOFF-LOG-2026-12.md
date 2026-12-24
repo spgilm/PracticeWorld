@@ -4,6 +4,11 @@
 
 This checkpoint covers the transfer from Claude through the Phase 8 Codex passes. [Current main](https://github.com/spgilm/PracticeWorld/commits/main/) and [GitHub Actions](https://github.com/spgilm/PracticeWorld/actions/workflows/test.yml?query=branch%3Amain) take priority over this snapshot. Read [CLAUDE.md](../../CLAUDE.md) for working preferences and [the full roadmap](../ROADMAP.md) for decisions.
 
+## Handed to ChatGPT · December 24, 2026, 1 pm (Claude)
+
+- `05a78e3` and `145c379`: a smaller sticker card with an X in the corner, and conversations, staff talks and shifts in the place their words name. All nine jobs passed on `145c379`, and it is live.
+- [The plan](../PLAN-2026-12-24.md) has five jobs. The first one starts with something found while writing it: hands-on activities don't load the extra rooms, so the train board hangs in a living room.
+
 ## An outside review · December 24, 2026, midday (Claude)
 
 - ChatGPT reviewed `17ce428` and changed nothing. [The review](../REVIEW-2026-12-24.md) has each point and what came of it.

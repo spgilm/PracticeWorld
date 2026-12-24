@@ -10,7 +10,7 @@ For whoever works on this next. It says how things are **now**. What each sessio
 2. Fetch main. Someone else may have worked on it an hour ago.
 3. Go on from **Pick up here**, just below. The longer list is **Next**, at the end of this page.
 
-**Where things stand, December 23, 2026.** Items 1–500 are built, except the ones that need a person ([list](roadmap/after-500.md)). The whole app was then looked over: every screen in pictures, every button pressed, the code and the documents. [The review](REVIEW-2026-12-23.md) says what was found, what was fixed and what is still weak. The same day the layout was rebuilt from [an evaluation for people with IDD](UX-EVALUATION-2026-12-23.md): one menu that never moves, and four pictures on every page with the rest under See more. What someone uses most comes first the next time they open the app. Fishing, mini golf, bowling, the photography walk, My pet, Make a mosaic and Potted plants are played by touching the picture.
+**Where things stand, December 24, 2026.** Items 1–500 are built, except the ones that need a person ([list](roadmap/after-500.md)). The whole app was then looked over: every screen in pictures, every button pressed, the code and the documents. [The review](REVIEW-2026-12-23.md) says what was found, what was fixed and what is still weak. On December 23 the layout was rebuilt from [an evaluation for people with IDD](UX-EVALUATION-2026-12-23.md): one menu that never moves, and four pictures on every page with the rest under See more. What someone uses most comes first the next time they open the app. Fishing, mini golf, bowling, the photography walk, My pet, Make a mosaic and Potted plants are played by touching the picture.
 
 | In the app | | |
 | --- | --- | --- |
@@ -19,9 +19,23 @@ For whoever works on this next. It says how things are **now**. What each sessio
 
 ## Pick up here
 
-*Written December 24, 2026, midday (Sean's time), by Claude. When you hand over, replace this part with yours and move this one to the [log](archive/HANDOFF-LOG-2026-12.md).*
+*Written December 24, 2026, 1 pm (Sean's time), by Claude. When you hand over, replace this part with yours and move what still matters to the [log](archive/HANDOFF-LOG-2026-12.md).*
 
-**ChatGPT reviewed the whole project, and almost everything it found is fixed.** [The review](REVIEW-2026-12-24.md) lists each point, what was behind it and what happens now. The rules that came out of it:
+**The next jobs are in [the plan of December 24](PLAN-2026-12-24.md).** Five of them, in order, each with its files, what to do and when it is done:
+
+1. Pictures that still say something else (a train board in a living room, 24 stories where the person who speaks isn't there, a car at a block party).
+2. Cross the street, a new activity.
+3. Ride the bus, a new activity.
+4. Short lines and two at a time in conversations and town adventures.
+5. Measure how long it takes until the first choice.
+
+The plan has what you need. You don't have to read the rest of this page first; look things up in it.
+
+**Leave alone** unless Sean says otherwise: the 26 old branches, the two draft pull requests from mid-December (344 commits behind main when they were counted), and AccessFlow.
+
+## Rules from the review of December 24
+
+ChatGPT reviewed the whole project that day, and almost everything it found is fixed. [The review](REVIEW-2026-12-24.md) lists each point, what was behind it and what happens now.
 
 - **Open things with a door, or with `practiceDoors.bring(group, open)`.** They keep the promise that only the last thing someone picked opens, and that nothing is lost when it can't. For another kind of wait, ask `practiceDoors.pick()` first and check its answer at the end.
 - **Tell the history after something has opened**, inside `open`, never before the files are here.
@@ -31,10 +45,6 @@ For whoever works on this next. It says how things are **now**. What each sessio
 - **A story's picture says the same as its words.** Someone may read only the picture. A step in another place has `at` (and `with` for who is there), and `season` or `hour` when the words speak of the weather or the time. [`src/story-looks.js`](../src/story-looks.js) has these for older stories, and `tests/story-looks.test.js` finds the ones that don't fit.
 - **"Visible" isn't "looks right".** A card one letter wide is visible. Measure what matters, or look at the live site at phone size.
 - **Test counts come from a real run**, in `scripts/test-counts.json`. Put in newer numbers now and then. The pages and the README round them down.
-
-**The next job:** nothing is promised. Ask Sean, or take the next line from **Next** at the end of this page.
-
-**Leave alone** unless Sean says otherwise: the 26 old branches, the two draft pull requests from mid-December (344 commits behind main when they were counted), and AccessFlow.
 
 ## The app in a minute
 
