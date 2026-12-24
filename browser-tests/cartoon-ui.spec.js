@@ -3,7 +3,7 @@ const url="http://127.0.0.1:8000/";
 test("illustrated home and learner cards retain native names and actions",async({page})=>{
  await page.goto(url);
  await expect(page.locator(".world-home-tiles .world-sticker")).toHaveCount(2);
- await page.getByRole("button",{name:"Start playing",exact:true}).click();
+ await page.getByRole("button",{name:"Start playing",exact:true}).click();await expect(page.locator("#screen-title")).toHaveText("Where would you like to go?");
  await expect(page.locator(".learner-places .world-sticker")).toHaveCount(3);
  await page.getByRole("button",{name:"Visit the café",exact:true}).click();
  await expect(page.locator(".world-portrait svg")).toHaveCount(1);
@@ -57,7 +57,7 @@ test("the talk board opens on the right place list and remembers its choices",as
 });
 test("illustrated learner and AAC layouts remain within a narrow viewport",async({page})=>{
  await page.setViewportSize({width:320,height:900});
- await page.goto(url);await page.getByRole("button",{name:"Start playing",exact:true}).click();
+ await page.goto(url);await page.getByRole("button",{name:"Start playing",exact:true}).click();await expect(page.locator("#screen-title")).toHaveText("Where would you like to go?");
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
  await page.getByRole("button",{name:"Visit the café",exact:true}).click();
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);

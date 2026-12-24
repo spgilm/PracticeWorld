@@ -1,6 +1,6 @@
 # How big the first visit is, and how that changed
 
-Roadmap items 471–485. Measured December 22, 2026, on the files themselves: scripts without comments, joined, then compressed with gzip. These are sizes, not times. For times on a slowed-down phone, run the "Page speed" workflow.
+Roadmap items 471–485. Measured December 22 and 23, 2026, on the files themselves: scripts without comments, joined, then compressed with gzip. These are sizes, not times. For times on a slowed-down phone, run the "Page speed" workflow.
 
 | Version | Scripts at the start | Size | Compressed | Styles, compressed | All source |
 | --- | --- | --- | --- | --- | --- |
@@ -9,6 +9,7 @@ Roadmap items 471–485. Measured December 22, 2026, on the files themselves: sc
 | December 22, before wave 9 (`96c86aa~1`) | 114 | 740 KB | 226 KB | 59 KB | 7.6 MB |
 | December 22, after wave 17 | 111 | 727 KB | 222 KB | 60 KB | 8.3 MB |
 | December 23, after the review | 107 | 718 KB | 224 KB | 53 KB | 8.8 MB |
+| December 23, late evening (`2b18874`) | 89 | 573 KB | 183 KB | 53 KB | 8.6 MB |
 
 The app has twice as much in it as on December 20, and the first visit downloads less than a tenth as much code.
 
@@ -28,15 +29,20 @@ What one tap draws again (item 479): a word on the talk board makes no new eleme
 - Items 471 to 473: the adventures, the older town activities, the personal rooms and the sticker book left the first load.
 - The published site joins files, so a visit asks for 4 scripts and 1 style file.
 
+- The walking town, cooking, daily skills, practice talks and the older staff scenarios left the first load on December 23 (the group `townWalk`, 39 KB). They were 43 KB of what everyone downloaded, and Home shows none of them.
+- **474, stories by group.** The published site has a list of all 388 stories (names, pictures, lengths, endings) and one file for each of the 76 groups. Opening a story takes 24 KB and then 2 to 12 KB for its group. Before, it took all 280 KB. Search, links and "My stories" need any story by its id, which was the reason not to do it on December 22. The list answers most of that, and `storyPacks.open(ids)` brings the rest.
+
 ## What didn't help, or wasn't done
 
-- **474, splitting the stories by topic: not done.** The stories are one group. There were 311 of them and it was about 230 KB compressed; on December 23 there are 388, about 280 KB. Search, links and "My stories" need any story by its id, so a split would load several parts anyway. Look again if the group passes 300 KB.
-- The styles grew from 31 to 60 KB compressed, because new screens add styles that load at the start. On December 23 comments and indents were left out of the published file, which brought it to 53 KB. Splitting the styles would risk a flash of plain text, so they stay together for now.
+- The styles grew from 31 to 60 KB compressed, because new screens add styles that load at the start. On December 23 comments and indents were left out of the published file, which brought it to 53 KB.
+- **Splitting the styles: tried on December 23, and dropped.** 25 of the 53 KB are for screens that open later. A second file would come after the first, so a rule in it could begin to win over one that used to beat it. A script moved only the rules where that can't happen: 3 KB. For the other 22 KB someone would have to guess which classes meet on one element. That isn't worth a tenth of a second on a slow phone.
 - **480, pictures:** almost all art is drawn by code. Photos load only after someone turns on real photos.
 
 ## What keeps it this way
 
-- `tests/loader.test.js`: the first load stays under 760,000 bytes and 235,000 compressed.
+- `tests/loader.test.js`: the first load stays under 640,000 bytes and 205,000 compressed.
+- `tests/first-load.test.js`: the first files don't call anything that comes later, and every button in the page has its script from the start.
+- `tests/story-packs.test.js`: the files of the stories hold every story exactly as it is written.
 - `tests/data-and-size.test.js` with `scripts/budgets.json`: each group has its own limit. A test that fails names the group and its biggest file.
 - `browser-tests/keep-and-close.spec.js`: 60 windows opened and closed leave no window behind and no growing page.
 - `browser-tests/performance.spec.js`: Home and an activity open in time on a slowed-down device.

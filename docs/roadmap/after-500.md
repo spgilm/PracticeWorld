@@ -19,23 +19,21 @@ Nobody with an intellectual or developmental disability has tried the app as par
 1. **Nobody it is meant for has used it.** The checks and the pictures can't stand in for that.
 2. **There is a lot in it.** Eight kinds of games, thirty or so tools and 388 stories. The new layout of December 23 puts four pictures on a page and the rest under See more ([why](../UX-EVALUATION-2026-12-23.md)), but there is still a lot behind them.
 3. **Activities that look alike.** The older town activities (café, groceries, room, picnic) are close to newer ones. Sean wants look-alikes to stay, each with a name that says what is different. "Interactive Workplace" was the plainest double and went on December 23, with Sean's agreement.
-4. **All stories load together**, about 280 KB compressed. Opening the first one takes them all.
-5. **The first visit downloads all the styles**, 53 KB compressed.
-6. **Translations haven't been read by a fluent speaker**, and ten states have a question that no official page answers.
-7. **Some windows are still long functions.** The story player and the interview studio are about 500 lines each, with named parts inside.
+4. **The first visit downloads all the styles**, 53 KB compressed, and half of them are for screens that open later. Splitting them safely gains 3 KB ([why](../PERFORMANCE_REPORT.md)).
+5. **Translations haven't been read by a fluent speaker**, and ten states have a question that no official page answers.
+6. **Some windows are still long functions.** The story player and the interview studio are about 500 lines each, with named parts inside.
 
 ## What to do next, in this order
 
 | | What | Why |
 | --- | --- | --- |
 | 1 | Fix what Sean finds on his phone | He finds what the checks can't |
-| 2 | Load stories by part of life, and the styles of a big part with that part | Weak points 4 and 5 |
-| 3 | Look at the ten open state rules again in the new year | Texas may change after November 2026 |
-| 4 | New practice, from the list at the end of this page | Sean likes new features more than repeated checking |
+| 2 | Look at the ten open state rules again in the new year | Texas may change after November 2026 |
+| 3 | New practice, from the list at the end of this page | Sean likes new features more than repeated checking |
 
-**Done since this page was written:** a layout built from [an evaluation for people with IDD](../UX-EVALUATION-2026-12-23.md). All the hobbies by touch: fishing, mini golf, bowling, the photography walk, My pet, mosaics and potted plants. The town adventures, the older DSP scenarios and the phone fixing exercises go more than one way. Stories about getting older, living with someone, helping, support staff, work that fits and adult choices ([Wave 21](wave-21-later-and-together.md), [22](wave-22-long-stories.md), [23](wave-23-more-jobs.md), [24](wave-24-everyday-support.md), [25](wave-25-my-choice.md)). A job of its own for the tests that open every screen. The whole app looked over ([review](../REVIEW-2026-12-23.md)).
+**Done since this page was written:** stories load by group, and the town loads when someone goes there, so the first visit needs a fifth less code. A layout built from [an evaluation for people with IDD](../UX-EVALUATION-2026-12-23.md). All the hobbies by touch: fishing, mini golf, bowling, the photography walk, My pet, mosaics and potted plants. The town adventures, the older DSP scenarios and the phone fixing exercises go more than one way. Stories about getting older, living with someone, helping, support staff, work that fits and adult choices ([Wave 21](wave-21-later-and-together.md), [22](wave-22-long-stories.md), [23](wave-23-more-jobs.md), [24](wave-24-everyday-support.md), [25](wave-25-my-choice.md)). A job of its own for the tests that open every screen. The whole app looked over ([review](../REVIEW-2026-12-23.md)).
 
-Don't add a new kind of game before 2 is done. There is plenty to choose from. Joining or removing an activity is always Sean's call.
+There is plenty to choose from, so a new kind of game isn't needed. Joining or removing an activity is always Sean's call.
 
 ## Continuation pass: town adventures
 

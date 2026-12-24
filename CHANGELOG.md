@@ -4,6 +4,7 @@ The short version for visitors is the [What's new](https://practiceworld.onrende
 
 ## December 23, 2026
 
+- **A lighter start.** The first visit downloads a fifth less code, and opening a story takes about 30 KB where it took 280. The town, cooking and the older staff scenarios come when someone opens them.
 - **A calmer layout.** One menu that never moves: Home, My day, Practice, Play and Talk. Find, Listen, Quiet and Settings are at the top of every page, and Back is always at the top left. Home fits on one phone screen. Practice is sorted by part of life. It comes from [an evaluation for people with IDD](docs/UX-EVALUATION-2026-12-23.md). Nothing was taken out: "See everything" has the long list.
 - **Four pictures on every page, most used first.** "See more" has the rest. What someone opens twice moves to the front the next time the app opens, and favorites they picked come before that. Nothing moves during a visit, the counts stay on the device, and a setting turns it off.
 - **Fishing, mini golf and bowling are played by touch.** They used to be a row of buttons. Now you tap the water to cast, tap where the ball should go, and tap the pins you want to hit. There are eight kinds of fish to meet, six golf holes with a hint for each, and bowling alone or taking turns with Morgan. Nothing is timed. The buttons are still there for a keyboard, a switch or eye gaze.

@@ -3,7 +3,7 @@ const url="http://127.0.0.1:8000/";
 
 test("visibility snapshot matches legacy traversal and reduces style lookups on actual scene DOM",async({page})=>{
   await page.goto(url);
-  await page.getByRole("button",{name:"Explore the town"}).click();
+  await page.getByRole("button",{name:"Explore the town"}).click();await expect(page.locator(".explore-where")).toBeVisible();
   await page.getByRole("button",{name:"Explore on foot"}).click();
   const result=await page.evaluate(()=>{
     const nodes=[...document.querySelectorAll("#screen *")];

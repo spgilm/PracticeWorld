@@ -4,6 +4,14 @@
 
 This checkpoint covers the transfer from Claude through the Phase 8 Codex passes. [Current main](https://github.com/spgilm/PracticeWorld/commits/main/) and [GitHub Actions](https://github.com/spgilm/PracticeWorld/actions/workflows/test.yml?query=branch%3Amain) take priority over this snapshot. Read [CLAUDE.md](../../CLAUDE.md) for working preferences and [the full roadmap](../ROADMAP.md) for decisions.
 
+## A lighter start · December 23, 2026, late evening (Claude)
+
+- `6573689`: stories by group. All nine jobs passed the first time.
+- `4c717d0`: the town and the older screens became the group `townWalk`. Four jobs failed. One failure was real: "Test sounds" did nothing on Home, because its file had moved with the town. The others were tests that looked in the old place.
+- `2b18874`: that file is back at the start, and `tests/first-load.test.js` checks that every button in `index.html` has its script from the beginning.
+- The commit after it makes the browser tests wait until the town is there. One of them pressed "My apartment" while the long list was still showing, where that name is twice.
+- Splitting the styles was tried and dropped. One rule for something that no longer exists went (`day-entry`). All other classes in `styles/` are used.
+
 ## Mosaics and potted plants by touch · December 23, 2026, night (Claude)
 
 - `05d6ca4` and `c238d0a`: the photography walk and My pet, built by ChatGPT, passed and were tidied. The resting pet lies in its bed, a tap on a pet chooses it, and the photo buttons don't push the picture up.

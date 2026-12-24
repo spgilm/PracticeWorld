@@ -7,7 +7,7 @@ test("avatar preview updates and follows player into town and apartment",async({
  await page.getByRole("button",{name:"Glasses",exact:true}).click();await page.getByRole("button",{name:"Round glasses",exact:true}).click();await expect(preview).toHaveAttribute("data-appearance-glasses","round");
  await page.getByRole("button",{name:"Use this avatar",exact:true}).click();
  await expect(page.locator(".avatar-home-entry svg")).toHaveAttribute("data-appearance-skin","deep");
- await page.getByRole("button",{name:"Explore the town",exact:true}).click();
+ await page.getByRole("button",{name:"Explore the town",exact:true}).click();await expect(page.locator(".explore-where")).toBeVisible();
  await expect(page.locator(".avatar-location-preview svg[data-character=Player]")).toHaveAttribute("data-appearance-style","braids");
  await page.getByRole("button",{name:"My apartment",exact:true}).click();await expect(page.locator(".personal-scene svg[data-character=Player]")).toHaveAttribute("data-appearance-glasses","round");
 });

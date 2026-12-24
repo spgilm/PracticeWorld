@@ -37,7 +37,7 @@ test("avatar cancellation and private draft are isolated",async({page})=>{
 });
 test("student town shows original full-body characters in overview and movement map",async({page})=>{
  await page.setViewportSize({width:390,height:844});await page.goto(url);
- await page.getByRole("button",{name:"Explore the town"}).click();
+ await page.getByRole("button",{name:"Explore the town"}).click();await expect(page.locator(".explore-where")).toBeVisible();
  await expect(page.locator(".avatar-location-preview .character-illustration")).toHaveCount(2);
  await page.getByRole("button",{name:"Play in game view"}).click();
  await expect(page.locator(".spatial-tile.avatar .character-illustration")).toBeVisible();

@@ -19,15 +19,15 @@ For whoever works on this next. It says how things are **now**. What each sessio
 
 ## Pick up here
 
-*Written December 23, 2026, about 9:45 pm (Sean's time), by Claude. When you hand over, replace this part with yours and move this one to the [log](archive/HANDOFF-LOG-2026-12.md).*
+*Written December 23, 2026, late evening (Sean's time), by Claude. When you hand over, replace this part with yours and move this one to the [log](archive/HANDOFF-LOG-2026-12.md).*
 
-**All the hobbies are played by touch now.** Tonight's last two are Make a mosaic (`src/mosaic.js`, `src/ui-mosaic.js`) and Potted plants (`src/potted-plants.js`, `src/ui-potted-plants.js`). `4742578` passed all nine jobs. Claude used both on the live site at phone size. The saved pictures are from that commit, too.
+**The app starts lighter now.** Nothing looks or works differently.
 
-- **Make a mosaic:** six designs of twelve tiles, eight colors, ideas to start from, and Undo. The gallery keeps twelve mosaics. They are saved (`practiceworld.mosaic.v1`); the old ones were gone after a reload.
-- **Potted plants:** five pots on a bench with Walt. One tap does the next thing a pot needs. Someone can offer Walt what they picked, and he says no to the mint. What grows is still only for this visit, which is how it differs from My garden.
-- The old screens are gone from `src/ui-personal.js`. `openPersonal("garden")` and `openPersonal("studio")` still work and open the windows.
+- **Stories come by group.** Opening one used to download all 388 (280 KB). Now it is a list of names and endings with the story window (24 KB), and the words of that one group (2 to 12 KB). `scripts/story-packs.js` makes the files, `src/story-packs.js` asks for them.
+- **The town comes when someone goes there.** The walking town, cooking, daily skills, practice talks, the older staff scenarios and the Communication Lab are the group `townWalk`. The first download went from 226 to 183 KB of scripts. The limit in `tests/loader.test.js` went down with it.
+- **The styles stay in one file, on purpose.** Half of them are for screens that open later, but only 3 KB could move with proof that nothing would look different. [The performance report](PERFORMANCE_REPORT.md) says how that was tried, so nobody has to try it the same way again.
 
-**The next job:** nothing is promised. Ask Sean, or take the next line from **Next** at the end of this page: load the styles and the stories of a big part when that part opens. The first load is close to its limit (234,300 of 235,000 bytes compressed), so new things need a group of their own in `src/loader.js`.
+**The next job:** nothing is promised. Ask Sean, or take the next line from **Next** at the end of this page. There is room for about 15 KB more in the first load, and big things still get a group of their own in `src/loader.js`.
 
 **Leave alone** unless Sean says otherwise: the 26 old branches, the two draft pull requests from mid-December (344 commits behind main when they were counted), and AccessFlow.
 
@@ -65,7 +65,10 @@ After adding, run `node scripts/story-list.js`, `search-list.js`, `story-manifes
 - **Pictures don't move during a visit.** `src/most-used.js` counts what gets opened, on the device only, and the order is worked out when the app opens. Don't sort by anything that changes while someone is looking. A test that needs an activity past the first four opens See more first (`seeMore` in `browser-tests/frame-kit.js`).
 - **The frame stays put.** Find, Listen, Quiet, Settings, the five menu buttons and Back never move, hide or change their words. `home()` goes back to the page an activity was opened from. `mainPages.show("home")` goes Home.
 - **Most browser tests start on the long list** ("See everything"), because their saved settings make it Home (`browser-tests/fixtures/catalog-open-state.json`). Tests for the menu and the short pages start clean: `browser-tests/pages.spec.js`.
-- **A window with nothing behind it.** Search and direct links open any screen on its own. Don't count on the town, a player or an earlier screen being there. `startWalk()` in `src/app.js` begins a town walk when there is none.
+- **A window with nothing behind it.** Search and direct links open any screen on its own. Don't count on the town, a player or an earlier screen being there. `renderExplore()` in `src/ui-explore.js` begins a town walk when there is none.
+- **Calling something that isn't there yet.** A script in `index.html` can call an on-demand function only through a door, or after its group has loaded. `tests/first-load.test.js` lists the few calls that are right. A file that listens to a button in `index.html` has to be there from the start: "Test sounds" stopped working for an hour because its file had moved.
+- **The stories on the published site have no words at first.** `jobCommunity.stories` has names, pictures and endings, and no `nodes`. Ask `storyPacks` (`src/story-packs.js`). From the source files everything is there, so a mistake shows only on the built site.
+- **A test that presses too soon.** A screen that loads late leaves the old one up for a moment, and the same name can be on both. Wait for something only the new screen has: `.explore-where` for the town.
 - **Arrow buttons beside something people can touch.** They look clunky to anyone with a finger or a mouse, and some people can't play without them. Fold them away and open them for whoever needs them, as in `src/ui-paint.js` and `src/ui-hobby-play.js`.
 - **A button that does nothing.** If it can't help yet, say why. `scripts/press-everything.js` finds the silent ones.
 - **What is drawn last is on top.** In a scene, put furniture before `.scene-people` when someone sits or lies on it. Only the hobby scenes (`src/hobby-art.js`) have that layer. In the others, look for the first `.scene-person`. Twice in one day a picture passed every check with someone cut off by it.
@@ -118,7 +121,6 @@ Team files from staff hold a code instead of a name. They are read into the view
 
 1. Fix what Sean finds on his phone.
 2. The older café, groceries, room and picnic are close to newer ones. **Ask Sean before joining or removing any.** He wants activities that look alike to stay, each with a name that says what is different: Beat maker and Write a melody, Paint studio and Make a mosaic, My garden and Potted plants, My pet and Play with a pet.
-3. Load the styles and the stories of a big part when that part opens.
-4. Ten states have an open question: AR, GA, IA, MI, NC, NV, OR, TX, UT and VT. Look again in the new year, at official pages only.
+3. Ten states have an open question: AR, GA, IA, MI, NC, NV, OR, TX, UT and VT. Look again in the new year, at official pages only.
 
 **Don't suggest again:** the one-page project sheet, or calling it version 2. Sean dropped both.
