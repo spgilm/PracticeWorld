@@ -12,7 +12,7 @@ function openPottedPlants() {
   // The garden is paler than the pots, so the pots are easy to find.
   const pale = document.createElementNS("http://www.w3.org/2000/svg", "rect");
   for (const [k, v] of Object.entries({ width: 720, height: 360, fill: "#eef6ea", opacity: 0.5 })) pale.setAttribute(k, v);
-  garden.querySelector(".scene-people").before(pale);
+  garden.querySelector(".scene-person").before(pale);
   const left = i => 10 + i * 140,
     svg = hobbyPlay.picture(
       "0 56 720 344",
