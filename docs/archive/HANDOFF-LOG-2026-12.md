@@ -4,6 +4,12 @@
 
 This checkpoint covers the transfer from Claude through the Phase 8 Codex passes. [Current main](https://github.com/spgilm/PracticeWorld/commits/main/) and [GitHub Actions](https://github.com/spgilm/PracticeWorld/actions/workflows/test.yml?query=branch%3Amain) take priority over this snapshot. Read [CLAUDE.md](../../CLAUDE.md) for working preferences and [the full roadmap](../ROADMAP.md) for decisions.
 
+## Own character on the trips, and the first choice timed · December 24, 2026 (Claude)
+
+- Read ChatGPT's jobs 1 to 4 and looked at them on the live site at phone size. The rules, the train board, the conversation and the two reading settings are right.
+- Drew all 31 steps of the two new activities. The player was a dot, a "≡" floated over the shops, a label covered the dot, and "Pick a free seat" didn't fit someone with a wheelchair. Now the player's own character walks up, crosses, waits and rides, and people from town sit and cross with them.
+- Job 5: `scripts/startup-report.js` times a tap in Find something until the first answer or card. The numbers are in [the performance report](../PERFORMANCE_REPORT.md).
+
 ## Chat example · December 24, 2026 (Codex)
 
 - The crossing cases passed on 8a64141. The longer chat example made one original branch unreachable. Its four labels now use both existing branches, leaving validation and the published conversation unchanged.

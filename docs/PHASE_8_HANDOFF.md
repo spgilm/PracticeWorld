@@ -19,17 +19,14 @@ For whoever works on this next. It says how things are **now**. What each sessio
 
 ## Pick up here
 
-*Written December 24, 2026, 1 pm (Sean's time), by Claude. When you hand over, replace this part with yours and move what still matters to the [log](archive/HANDOFF-LOG-2026-12.md).*
+*Written December 24, 2026, 5 pm (Sean's time), by Claude. When you hand over, replace this part with yours and move what still matters to the [log](archive/HANDOFF-LOG-2026-12.md).*
 
-**The next jobs are in [the plan of December 24](PLAN-2026-12-24.md).** Five of them, in order, each with its files, what to do and when it is done:
+**Nothing is half done.** The five jobs in [the plan of December 24](PLAN-2026-12-24.md) are finished. What comes first now:
 
-1. Pictures that still say something else (a train board in a living room, 24 stories where the person who speaks isn't there, a car at a block party).
-2. Cross the street, a new activity.
-3. Ride the bus, a new activity.
-4. Short lines and two at a time in conversations and town adventures.
-5. Measure how long it takes until the first choice.
+1. Whatever Sean finds on his phone.
+2. His pick of what to build next. **Next**, at the end of this page, has what is open.
 
-The plan has what you need. You don't have to read the rest of this page first; look things up in it.
+**The two newest activities**, Cross the street and Ride the bus, show how to do a trip in pictures: the rules in one file (`src/ride-bus.js`), the drawing in another (`src/ui-ride-bus.js`), and `hobbyPlay.travelPicture` for the touch areas. `hobbyPlay.person(name, x, floor, tall, sits)` puts anyone from town, or the player's own character, into such a picture. People who use a wheelchair keep their own chair, and the words speak of a place, not a seat.
 
 **Leave alone** unless Sean says otherwise: the 26 old branches, the two draft pull requests from mid-December (344 commits behind main when they were counted), and AccessFlow.
 

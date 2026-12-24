@@ -25,6 +25,15 @@ So the download got smaller, and the wait stayed about the same. Home itself was
 
 **Runs between `98067ab` and `d473d71` don't count.** The script waited for the menu bar, and since the new layout the menu is part of the page, so the clock stopped before the app began (0.2 s, 3 KB). It waits for the first picture now.
 
+**From a tap to the first choice.** Home isn't what someone came for, so since December 24 the script also times what comes after it. It opens Find something, types a name, and counts from the finger on the result until the first answer or card can be used. Same slow phone, seven times each at `071a5c0`, December 24, 2026:
+
+| | First visit | Second visit |
+| --- | --- | --- |
+| A story, "Pay and tip": first answer | 0.73 s (0.72 to 0.73) | 0.49 s (0.48 to 0.49) |
+| An activity, "Memory match": first card | 0.33 s (0.32 to 0.33) | 0.27 s (0.26 to 0.28) |
+
+Home that day: 2.1 s (2.0 to 2.2) on a first visit, 254 KB, and 0.6 s (0.6 to 0.6) on a second one. The time for the search window itself and for typing isn't counted. A computer in GitHub Actions plays the slow phone, so a real one can differ.
+
 What one tap draws again (item 479): a word on the talk board makes no new elements, a memory card 19, a paint tool 55, and a story choice 379 of the 382 in the window, because the next scene is a new picture. Nothing was made and then thrown away, so there was nothing to remove. "Play" on Home shows 2,837 new elements, most of them inside pictures.
 
 ## What helped
