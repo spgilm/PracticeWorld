@@ -269,7 +269,6 @@ dialog::backdrop {background:#0e284cb3}
 #play-preferences legend {font-size:1.1em; font-weight:800}
 #play-preferences label {cursor:pointer; padding:10px; margin:6px 0; border:2px solid #a6bac8; border-radius:14px}
 #play-preferences label:has(input:checked) {background:#e3f5f1; border-color:#23736f}
-.lessons .lesson-support {display:flex; flex-wrap:wrap; gap:8px; margin-top:16px; padding-top:12px; border-top:2px solid #c9dbe6}
 dialog.quiet-space {text-align:center; background:#f2faf6; max-width:30rem; padding:1.4rem}
 dialog.quiet-space::backdrop {background:#163c40}
 .quiet-space .world-sticker {width:9rem; max-width:70%; height:auto}

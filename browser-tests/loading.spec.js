@@ -34,7 +34,7 @@ test("a game that didn't open isn't in the history or the sticker book",async({p
 test("the journal shows what it can, and says what is waiting",async({page})=>{
   await page.route("**/bundles/stories/health.js",r=>r.abort()); await page.goto(url);
   await page.evaluate(()=>practiceLoader.loadGroup("stories"));
-  const health=await page.evaluate(()=>{ const day="2026-12-20", line=g=>{ const s=jobCommunity.stories.find(x=>x.group===g); return {day,id:s.id,end:storyPacks.brief(s).ends[0]}; }; storyJournal.keep({on:true,days:[line("health"),line("work")]}); return storyJournal.load().days.length; }); expect(health).toBe(2);
+  const health=await page.evaluate(()=>{ const day="2026-12-20", line=g=>{ const s=jobCommunity.stories.find(x=>x.group===g); return {day,id:s.id,end:storyPacks.brief(s).ends[0]}; }; const days=[line("health"),line("work")]; storyJournal.keep({on:true,days}); days.forEach(d=>storyEndings.add(d.id,d.end)); return storyJournal.load().days.length; }); expect(health).toBe(2);
   await page.evaluate(()=>openSkillsPractice("work")); const d=page.locator("dialog.skills-practice"); await d.getByRole("button",{name:"My stories",exact:true}).click();
   await expect(d.locator(".journal-hidden")).toHaveText("1 line is saved, but can’t show right now. The story didn’t load."); await expect(d.getByRole("button",{name:/^Delete this line/})).toHaveCount(1);
 });

@@ -6,10 +6,12 @@ const {lazy}=require("../src/loader.js"), url="http://127.0.0.1:8000/";
 const files=address=>["src/bundles/townWalk.js",...lazy.townWalk].some(f=>address.pathname.endsWith("/"+f));
 const asks=page=>{ const list=[]; page.on("request",r=>{ if(/townWalk\.js/.test(r.url())) list.push(r.url()); }); return list; };
 
-test("Home doesn't bring the town, the Town page gets it ready, and a tap opens it",async({page})=>{
+test("Home doesn't bring the town, See more on the Town page gets it ready, and a tap opens it",async({page})=>{
   const errors=[], asked=asks(page); page.on("pageerror",e=>errors.push(e.message));
   await page.goto(url); await expect(page.locator("#screen .page-tile").first()).toBeVisible(); expect(asked).toEqual([]);
-  await page.evaluate(()=>mainPages.show("town")); await expect.poll(()=>asked.length).toBeGreaterThan(0);
+  await page.evaluate(()=>mainPages.show("town")); await page.waitForTimeout(300); expect(asked).toEqual([]);
+  // The town to walk in is under See more, so that is when it gets ready.
+  await page.locator(".page-more>summary").click(); await expect.poll(()=>asked.length).toBeGreaterThan(0);
   expect(await page.evaluate(()=>practiceLoader.ready("townWalk"))).toBe(false);
   await page.evaluate(()=>openTownWalk()); await expect(page.locator(".explore-where")).toHaveText(/^You are at/);
   // Pause and Back work on a screen that came later, as on any other.

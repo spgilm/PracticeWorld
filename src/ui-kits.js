@@ -11,15 +11,10 @@ function openKits(from = "home") {
   const K = kitPlay,
     area = kitAreas.areaOf(from) || kitAreas.areas[0],
     dialog = dayWorkspace.open(area.title),
-    page = el("div"),
-    support = el("div", undefined, "lesson-support");
+    page = el("div");
   dialog.classList.add("lessons", "kits");
   dialog.addEventListener("close", stopSpeech, { once: true });
-  support.append(
-    button("Use the talk board", () => openTalkBoard()),
-    button("Quiet space", openQuietSpace)
-  );
-  dialog.append(page, support);
+  dialog.append(page);
 
   /** What starts each of the seven kinds of activity. They get the parts of this window that they use. */
   function kinds() {

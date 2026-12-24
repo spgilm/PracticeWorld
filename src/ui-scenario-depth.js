@@ -9,7 +9,7 @@ function openScenarioFollowup(id, trigger, previous = "", staff = false, place =
   const graph = scenarioDepth.build(id),
     E = practiceEngine,
     t = text => (staff ? staffT(text) : text),
-    dialog = dayWorkspace.open(t("Another situation")),
+    dialog = dayWorkspace.open(t("Another situation"), { tools: !staff }),
     page = el("div");
   dialog.classList.add("lessons");
   if (staff) dialog.lang = practiceLanguage.htmlLang();
@@ -64,10 +64,12 @@ function openScenarioFollowup(id, trigger, previous = "", staff = false, place =
     if (view.end) nav.append(button(t("Try it again"), () => show([E.begin(graph)])));
     nav.append(button(t("Return to original practice"), () => dialog.close()));
     words.append(nav);
-    words.append(
-      button(t("Use the talk board"), () => openTalkBoard()),
-      button(t("Quiet space"), openQuietSpace)
-    );
+    // Players have these at the top of the window. Staff may read this in another language, so theirs are here.
+    if (staff)
+      words.append(
+        button(t("Use the talk board"), () => openTalkBoard()),
+        button(t("Quiet space"), openQuietSpace)
+      );
     heading.focus();
     dialog.scrollTop = 0;
   }

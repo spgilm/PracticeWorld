@@ -65,6 +65,8 @@ test("someone who loses the internet before everything is saved isn't told that 
   await ready(page);
   // As if the visit had ended before the garden was saved.
   await page.evaluate(async()=>{ const c=await caches.open("practiceworld-offline-v2"); await c.delete("src/bundles/garden.js"); await c.put("offline-done.json",new Response('{"whole":false}')); });
+  // The browser has a memory of its own, too.
+  await (await context.newCDPSession(page)).send("Network.clearBrowserCache");
   await context.setOffline(true); await page.reload();
   await expect(page.locator(".offline-note")).toHaveText("No internet right now. What is saved on this device still opens.");
   await page.evaluate(()=>openOffline()); const d=page.getByRole("dialog",{name:"Use without internet"});

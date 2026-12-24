@@ -1024,10 +1024,21 @@ ol.desk-sheet{padding:12px 16px 12px 2.4em;border:2px solid #c9b48a;border-radiu
 dialog.pw-workspace.has-foot[open]{display:flex;flex-direction:column}
 dialog.pw-workspace.has-foot>*{flex:none;min-width:0}
 /* Talk and Quiet in the top of a window, with the same pictures as on the page. */
-dialog .audio-tools-header h2{flex:1}
+dialog .audio-tools-header h2{flex:1; overflow-wrap:break-word}
 .window-tools{display:flex;flex:none;gap:6px}
-button.window-tool{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-width:48px;min-height:48px;margin:0;padding:3px 5px;border-radius:14px;font-size:.78rem;line-height:1.1;font-weight:700}
+button.window-tool{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-width:48px;min-height:48px;margin:0;padding:3px 5px;border-radius:14px;font-size:.84rem;line-height:1.1;font-weight:700}
 .window-tool .tool-icon{width:20px;height:20px;margin:0}
+/* Where the title would have to break its words, Talk and Quiet go under it. */
+@media(max-width:359px){
+ dialog .audio-tools-header:has(>.window-tools){flex-wrap:wrap}
+ dialog .audio-tools-header:has(>.window-tools) h2{flex:1 1 calc(100% - 60px)}
+ dialog .audio-tools-header>.window-tools{order:1; flex:1 1 100%}
+}
+@media(max-width:479px){
+ :is(html.large-text,body:is(.large,.letters-wider,.big-buttons)) dialog .audio-tools-header:has(>.window-tools){flex-wrap:wrap}
+ :is(html.large-text,body:is(.large,.letters-wider,.big-buttons)) dialog .audio-tools-header:has(>.window-tools) h2{flex:1 1 calc(100% - 60px)}
+ :is(html.large-text,body:is(.large,.letters-wider,.big-buttons)) dialog .audio-tools-header>.window-tools{order:1; flex:1 1 100%}
+}
 .one-hand-foot{order:99;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:18px;padding-top:14px;border-top:2px solid #bfd3d1}
 .load-retry{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:300;width:min(24rem,calc(100vw - 32px));padding:14px 18px;border:3px solid #214f84;border-radius:16px;background:#fff;color:#142b50;box-sizing:border-box}
 .load-retry p{margin:0 0 8px;font-weight:700}

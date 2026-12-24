@@ -59,18 +59,12 @@
 #screen :is(.play-board,.explore-hero-actions)>button{
  flex:1 1 min(9.5rem,calc(50% - 5px)); min-width:min-content; margin:0; overflow-wrap:break-word;
 }
-/* The way to the talk board and the quiet space, at the bottom of a window. */
-.lesson-support{display:flex; flex-wrap:wrap; gap:.6rem}
-.pw-workspace .lesson-support>button{
- flex:1 1 10rem; min-width:min-content; max-width:100%; min-height:50px;
- margin:0; text-align:center; justify-content:center; overflow-wrap:break-word;
-}
 /* With larger or wider letters a long label gets a row to itself, and short ones still share. */
 body:is(.large,.letters-wider) .pw-workspace .day-actions button{flex-basis:auto}
 body.wide-controls #screen :is(.play-board,.explore-hero-actions),
-body.wide-controls :is(.day-actions,.lesson-support){flex-direction:column}
+body.wide-controls .day-actions{flex-direction:column}
 body.wide-controls #screen :is(.play-board,.explore-hero-actions)>button,
-body.wide-controls .pw-workspace :is(.day-actions,.lesson-support)>button{flex:none}
+body.wide-controls .pw-workspace .day-actions>button{flex:none}
 /* A box to fill in under a list of buttons needs air above it. */
 .lesson-choices + .vs-field{margin-top:1rem}
 /* The three buttons on a new sticker. */

@@ -7,12 +7,7 @@ function openLessons(audience, practice = false) {
   dialog.classList.add("lessons");
   dialog.addEventListener("close", stopSpeech, { once: true });
   const page = el("div");
-  const support = el("div", undefined, "lesson-support");
-  support.append(
-    button("Use the talk board", () => openTalkBoard()),
-    button("Quiet space", openQuietSpace)
-  );
-  dialog.append(page, support);
+  dialog.append(page);
 
   let mode = "topics";
   const firstCount = audience === "student" ? 4 : 6;

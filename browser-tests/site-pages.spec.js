@@ -30,7 +30,7 @@ test("the About page has live numbers, working buttons and no axe violations",as
   await page.goto(url+"about.html");
   await expect(page.getByRole("heading",{level:1})).toHaveText("Practice everyday life at your own pace.");
   await expect(page.locator("#facts li")).toHaveCount(7);
-  await expect(page.locator("#facts li").first().locator("strong")).toHaveText(/^\d[\d,]*$/);
+  await expect(page.locator("#facts li").first().locator("strong")).toHaveText(/^\d[\d,]*\+$/);
   const results=await new AxeBuilder({page}).exclude(".phone img").analyze();
   expect(results.violations.map(v=>v.id)).toEqual([]);
   await Promise.all([page.waitForURL(/index.html|\/$/),page.getByRole("link",{name:"Explore with sample data"}).click()]);

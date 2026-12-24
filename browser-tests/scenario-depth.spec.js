@@ -75,6 +75,6 @@ test("mobile bus follow-up has different immediate responses, confirmed alternat
   await expect(d.locator(".lesson-prompt")).toContainText("okay to wait for a familiar route");
   await d.getByRole("button",{name:"Change my outing plan",exact:true}).tap();
   await expect(d.locator(".lesson-outcome")).toContainText("Later in the day");
-  await expect(d.getByRole("button",{name:"Use the talk board",exact:true})).toBeVisible();
+  await expect(d.getByRole("button",{name:"Talk board",exact:true})).toBeVisible();
   await expect(d.getByRole("button",{name:"Quiet space",exact:true})).toBeVisible();
 });
