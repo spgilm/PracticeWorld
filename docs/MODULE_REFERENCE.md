@@ -374,6 +374,13 @@ A file named `ui-….js` draws screens. The others hold rules, words or pictures
 | [elevator.js](../src/elevator.js) | Three elevator rides at the player's pace: someone comes out, it is full, and it stops. No clock or score. |
 | [ui-elevator.js](../src/ui-elevator.js) | Take the elevator: the hall with its buttons, and the inside with its door and panel, by touch or by button. |
 
+### `checkIn`
+
+| File | What it is |
+| --- | --- |
+| [check-in.js](../src/check-in.js) | Practice a fictional clinic visit. Only the choice of how to reply is used, never personal details. |
+| [ui-check-in.js](../src/ui-check-in.js) | A clinic desk and waiting room with private, non-speaking ways to take a turn. |
+
 ### `payCheckout`
 
 | File | What it is |

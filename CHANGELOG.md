@@ -4,6 +4,8 @@ The short version for visitors is the [What's new](https://practiceworld.onrende
 
 ## December 24, 2026
 
+- **Check in for a visit.** Practice sharing information privately, asking for a quieter place and deciding whether to sign. Find Move my way in Hobbies.
+
 - **Listen.** Unchosen buttons now read their names without adding “Not selected” before your tap takes effect. Chosen options still identify themselves during a scan.
 
 - **At the checkout.** Join a line, pay by cash or card, adjust your basket and decide what to do about an extra charge.

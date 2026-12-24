@@ -71,6 +71,7 @@
  "travelRoutes": 4300,
  "rideBus": 9100,
  "elevator": 13000,
+ "checkIn": 10500,
  "payCheckout": 12500,
  "travel": 8050,
  "practice": 26500,

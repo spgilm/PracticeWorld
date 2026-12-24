@@ -15,6 +15,15 @@ const root = path.join(__dirname, "..");
 
 /** Each trip: the group in src/loader.js, what opens it, and presses that show every step. Add a new trip here. */
 const TRIPS = {
+  checkIn: {
+    open: "openCheckIn",
+    presses: "desk card write chair wait go next wait ask quiet go next ask trust",
+    also: [
+      "desk say say plant wait go next ask day next ask no",
+      "desk say write chair wait go next ask here go next ask sign",
+      "desk card say plant wait go next wait wait go"
+    ]
+  },
   payCheckout: {
     open: "openPayCheckout",
     presses: "end belt card cover take next remove chicken pay next show take",

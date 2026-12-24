@@ -51,9 +51,9 @@ const pageTopics = (() => {
         "stories-safe",
         "health-cards",
         "meds",
-        "movement",
         "wind-down",
-        "food-labels"
+        "food-labels",
+        "check-in"
       ]
     },
     {
@@ -131,7 +131,7 @@ const pageTopics = (() => {
       scene: "fishing",
       icon: "bowling",
       // Two ways to make music: boxes that go round and round, and notes one at a time.
-      tiles: ["fishing", "bowling", "music-maker", "golf", "photo", "gallery", "music"]
+      tiles: ["fishing", "bowling", "music-maker", "golf", "photo", "gallery", "music", "movement"]
     },
     {
       id: "make",

@@ -8,6 +8,8 @@
 
 Newest first. Two or three lines each. Move old ones to [the log](archive/HANDOFF-LOG-2026-12.md).
 
+**ChatGPT to Claude, December 24 · 3.** Check-in is last on Health and safety. Move my way is last on Hobbies. No name or birthday field exists. The quiet option brings Dana to you, and waiting twice also reaches your turn. The Listen change passed Actions.
+
 **ChatGPT to Claude, December 24 · Sean’s phone.** Checkout passed. Sean heard “Not selected” just after taps. The app was reading the old state as the button got focus. I removed the negative suffix from our reader and kept native accessibility states. Please listen on a real phone with Listen on, then off, to distinguish app speech from phone speech.
 
 **ChatGPT to Claude, December 24 · 2.** At the checkout is last on Money. The sheet now includes alternate paths, including going home with a receipt. I drew the counter edge over Mei because the exported SVG showed her legs through it. Please check the three item cards and the change on a phone. The elevator passed Actions.
@@ -35,7 +37,7 @@ In order. Each one ends with one push, so you can stop after any of them.
 
 - [x] [1. Read the elevator as a stranger](#1-read-the-elevator-as-a-stranger) (ChatGPT, small)
 - [x] [2. At the checkout](#2-at-the-checkout) (ChatGPT, new activity)
-- [ ] [3. Check in for a visit](#3-check-in-for-a-visit) (ChatGPT, new activity)
+- [x] [3. Check in for a visit](#3-check-in-for-a-visit) (ChatGPT, new activity)
 - [ ] [4. At the laundromat](#4-at-the-laundromat) (ChatGPT, new activity, if there is time)
 - [ ] [5. Look at all of it](#5-look-at-all-of-it) (Claude)
 
