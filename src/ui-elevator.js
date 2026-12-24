@@ -137,7 +137,7 @@ function openElevator() {
             lit = way === v.up && state.step !== "done";
           return (
             `<circle cx="560" cy="${y}" r="38" fill="${lit ? "#ffdc76" : "#d3dbe0"}" ${LINE}/><path fill="#17344a" d="M540 ${way ? y + 12 : y - 12}h40l-20 ${way ? -28 : 28}Z"/>` +
-            text(656, y + 11, 32, way ? "Up" : "Down")
+            text(664, y + 11, 30, way ? "Up" : "Down")
           );
         })
         .join("");
