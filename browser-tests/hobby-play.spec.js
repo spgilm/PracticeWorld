@@ -206,7 +206,10 @@ test("mosaic: pick a color, tap a tile, try another design, and find it again af
   await part(5).click(); await expect(said(d)).toHaveText("Tile 6 is blue.");
   await part(5).click(); await expect(said(d)).toHaveText("Tile 6 is cream.");
   await press(d,"Undo"); await expect(d.locator(".hobby-stage>svg")).toHaveAttribute("aria-label","Your mosaic. Squares, with cream and blue.");
-  await d.getByText("Pick a design",{exact:true}).click(); await press(d,"Boat"); await press(d,"Show me an idea");
+  await d.getByText("Pick a design",{exact:true}).click(); await press(d,"Boat");
+  // The list folds away, and the picture is in view again.
+  await expect(d.getByRole("button",{name:"Flower",exact:true})).toBeHidden(); await expect(d.locator(".hobby-stage>svg")).toBeInViewport({ratio:0.9});
+  await press(d,"Show me an idea");
   // The sail lies on top of the sky, so a tap on it colors the sail.
   await press(d,"Plum"); await tap(d,175,150); await expect(said(d)).toHaveText("Tile 10 is plum.");
   await page.reload(); await page.evaluate(()=>openMosaic()); d=page.getByRole("dialog",{name:"Make a mosaic"});
@@ -234,7 +237,7 @@ test("potted plants: tap a pot from seed to basket, and offer some to Walt",asyn
   await press(d,"Offer to Walt: some mint"); await expect(said(d)).toHaveText("Walt: No, thank you. I have so much mint at home. It stays in your basket.");
   await expect(d.getByText("Mint: 1",{exact:true})).toBeVisible();
   await press(d,"Offer to Walt: some basil"); await expect(said(d)).toContainText("Thank you!"); await expect(d.getByText(/^Basil: /)).toHaveCount(0);
-  await pot("tomato").click(); await press(d,"Ask Walt"); await expect(said(d)).toHaveText("Walt: The tomato looks thirsty.");
+  await d.locator('[data-name="tomato"]').click(); await press(d,"Ask Walt"); await expect(said(d)).toHaveText("Walt: The tomato looks thirsty.");
 });
 test("potted plants with only a keyboard: the pot keeps its place while it grows",async({page})=>{
   await page.goto(url); await page.evaluate(()=>mainPages.show("pets")); await page.locator("#screen .page-more>summary").click();
@@ -250,10 +253,14 @@ for(const width of [320,768,1280]) test("mosaic and potted plants fit at "+width
     expect(await d.evaluate(n=>n.scrollWidth<=n.clientWidth+1),open).toBe(true);
     await expect(d.locator(".hobby-stage>svg"),open).toBeInViewport({ratio:0.95});
   }
+  // The colors are close enough to the picture to use both without scrolling.
+  const d=await start(page,"openMosaic","Make a mosaic"); await expect(d.getByRole("button",{name:"Green",exact:true})).toBeInViewport({ratio:0.95});
 });
 test("with motion, a watering can tips over the pot and is put away again",async({browser})=>{
   const page=await (await browser.newContext({viewport:{width:1280,height:800},reducedMotion:"no-preference"})).newPage();
   const d=await start(page,"openPottedPlants","Potted plants"), pot=d.locator('[data-pot="basil"]');
-  await pot.click(); await pot.click(); await expect(d.locator(".can")).toHaveCount(1); await expect(d.locator(".can")).toHaveCount(0);
+  await pot.click(); await pot.click(); await expect(d.locator(".potted-can")).toHaveCount(1); await expect(d.locator(".potted-can")).toHaveCount(0);
+  // Doing the next thing puts it away at once.
+  await pot.click(); await pot.click(); expect(await d.locator(".potted-can").count()).toBe(0);
   await page.context().close();
 });

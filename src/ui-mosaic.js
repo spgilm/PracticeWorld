@@ -52,6 +52,10 @@ function openMosaic() {
         show();
         M.save(localStorage, s);
         tell(M.designs[id][0] + ". Pick a color, then tap a tile.");
+        // Back up to the picture, with the list out of the way.
+        more.open = false;
+        more.firstChild.focus({ preventScroll: true });
+        stage.scrollIntoView({ block: "center" });
       });
       b.dataset.design = id;
       b.prepend(hobbyPlay.picture(`0 0 ${M.W} ${M.H}`, "", ""));

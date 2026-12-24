@@ -83,7 +83,7 @@ VoiceOver on a Mac, with Safari's engine, had its first full run the same day. I
 | 2.4 Navigable | Tested | Skip link, a title for each screen, focus order, visible focus, and focus not covered (2.4.11) on every screen, with the sticker card showing. |
 | 2.5 Input modalities | Tested | Target size by axe. No dragging or multi-finger gestures are needed. The setup lock uses press and hold, which also works from the keyboard. |
 | 3.1 Readable | Tested | Page language, and the language of translated staff text. |
-| 3.2 Predictable | Reviewed | The same header, navigation and Help, Talk and Calm buttons everywhere. |
+| 3.2 Predictable | Reviewed | The same menu, and the same Find, Listen, Quiet and Settings buttons, everywhere. |
 | 3.3 Input assistance | Reviewed | Labels, plain error messages and a chance to check before deleting. Sign-in uses an email link, so there is no password to remember. |
 | 4.1 Compatible | Tested, needs people | Names, roles and values by axe. Changes are announced with status messages, also inside dialogs. How well that sounds in each screen reader needs a person. |
 

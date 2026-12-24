@@ -21,14 +21,15 @@ function openPottedPlants() {
         P.ids
           .map(
             (id, i) =>
-              `<g data-pot="${id}" transform="translate(${left(i)} 140)"></g><text x="${left(i) + 70}" y="388" text-anchor="middle" font-size="25" font-weight="700" fill="#fffaf0">${P.plants[id].name}</text>`
+              `<g data-pot="${id}" transform="translate(${left(i)} 140)"></g><text data-name="${id}" x="${left(i) + 70}" y="388" text-anchor="middle" font-size="25" font-weight="700" fill="#fffaf0">${P.plants[id].name}</text>`
           )
           .join("")
     );
   svg.prepend(garden);
   svg.addEventListener("click", e => {
-    const pot = e.target.closest("[data-pot]");
-    if (pot) return tap(pot.dataset.pot);
+    // A tap on a plant's name counts, too.
+    const { pot, name } = e.target.closest("[data-pot],[data-name]")?.dataset || {};
+    if (pot || name) return tap(pot || name);
     if (e.target.closest('.scene-person[data-character="Walt"]')) tell(P.tip(personal.garden));
   });
   stage.append(svg);
@@ -36,6 +37,7 @@ function openPottedPlants() {
   function pour(id) {
     const can = document.createElementNS("http://www.w3.org/2000/svg", "g"),
       x = left(P.ids.indexOf(id));
+    can.setAttribute("class", "potted-can");
     can.setAttribute("pointer-events", "none");
     can.innerHTML =
       '<g class="can"><path d="M0 0H52V44H0Z" fill="#4f8fd0" stroke="#1f3a5f" stroke-width="3" stroke-linejoin="round"/><path d="M0 14L-34 -8M-40 -2L-28 -14" stroke="#1f3a5f" stroke-width="7" stroke-linecap="round"/><path d="M52 6Q80 8 72 30Q66 42 52 38" fill="none" stroke="#1f3a5f" stroke-width="6"/></g><g class="drops" fill="#4aa3dc"><circle r="5" cx="-6"/><circle r="5" cx="4"/><circle r="5" cx="14"/></g>';
@@ -60,6 +62,7 @@ function openPottedPlants() {
     const was = personal.garden[id],
       type = P.next(was);
     act(type, id);
+    svg.querySelector(".potted-can")?.remove();
     show();
     if (type === "plant") hobbyPlay.played("garden");
     if (type === "water") pour(id);
@@ -113,7 +116,7 @@ function openPottedPlants() {
     if (here) (basket.querySelector("button") || title).focus({ preventScroll: true });
   }
   side.append(
-    el("p", "Tap a pot. A drop means it needs water. Stars mean it’s ready."),
+    el("p", "A drop means it needs water. Stars mean it’s ready."),
     title,
     basket,
     hobbyPlay.group(

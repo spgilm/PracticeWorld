@@ -36,8 +36,8 @@ Sizes are what a visitor downloads: without comments, and after compression. The
 | **photography** | hobbyBase | [photo-walk.js](../src/photo-walk.js), [ui-photo-walk.js](../src/ui-photo-walk.js) | 4.8 KB | 1.9 KB |
 | **myPet** | hobbyBase | [ui-my-pet.js](../src/ui-my-pet.js) | 6.0 KB | 2.3 KB |
 | **mosaic** | – | [mosaic.js](../src/mosaic.js) | 7.6 KB | 3.1 KB |
-| **mosaicTable** | hobbyBase, mosaic | [ui-mosaic.js](../src/ui-mosaic.js) | 3.8 KB | 1.7 KB |
-| **pottedPlants** | hobbyBase | [potted-plants.js](../src/potted-plants.js), [ui-potted-plants.js](../src/ui-potted-plants.js) | 11.0 KB | 4.5 KB |
+| **mosaicTable** | hobbyBase, mosaic | [ui-mosaic.js](../src/ui-mosaic.js) | 3.9 KB | 1.7 KB |
+| **pottedPlants** | hobbyBase | [potted-plants.js](../src/potted-plants.js), [ui-potted-plants.js](../src/ui-potted-plants.js) | 11.2 KB | 4.6 KB |
 | **paintStudio** | picks, paint | [ui-paint.js](../src/ui-paint.js) | 9.8 KB | 3.6 KB |
 | **jigsaw** | picks | [jigsaw.js](../src/jigsaw.js), [ui-jigsaw.js](../src/ui-jigsaw.js) | 11.0 KB | 4.5 KB |
 | **words** | picks | [word-games.js](../src/word-games.js), [ui-word-games.js](../src/ui-word-games.js) | 14.7 KB | 5.3 KB |

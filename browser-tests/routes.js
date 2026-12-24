@@ -39,7 +39,7 @@ const DEEP={
   "staff-talk":[["openStaffAcademy"],'[data-tool="talks"]',"[data-item]"], shift:[["openStaffAcademy"],'[data-tool="shift"]',"[data-shift]"],
   "photo-frame":[["openPhotographyWalk"],".hobby-keys summary","Center view","May I take your picture?"],
   "my-pet-chosen":[["openMyPet"],"Choose rabbit"],
-  "mosaic-designs":[["openMosaic"],".mosaic-designs summary","Boat","Show me an idea"],
+  "mosaic-designs":[["openMosaic"],".mosaic-designs summary","Boat",".mosaic-designs summary","Show me an idea"],
   "potted-basket":[["openPottedPlants"],".hobby-keys summary",'[data-plant="mint"]','[data-plant="mint"]','[data-plant="mint"]','[data-plant="mint"]'],
   "bowling-friend":[["openBowling"],"Me and Morgan"]
 };
