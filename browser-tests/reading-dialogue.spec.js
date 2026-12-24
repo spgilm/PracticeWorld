@@ -2,6 +2,8 @@
 "use strict";
 const {test,expect}=require("@playwright/test"), routes=require("./routes.js");
 
+test.use({storageState:{cookies:[],origins:[]}});
+
 /** Change the actual Settings controls so the same preferences reach both screens. */
 async function setReading(page){
   expect(await routes.open(page,"prefs:all")).toBe(true);
@@ -46,7 +48,6 @@ async function reveal(box,labels){
 
 test("the lunch conversation and a town adventure keep every sentence and every choice",async({page})=>{
   await page.goto("http://127.0.0.1:8000/");
-  await page.locator("#screen .page-tile").first().waitFor();
   await page.waitForFunction(()=>typeof openConversation==="function");
   await setReading(page);
   expect(await routes.open(page,"in:openConversation:cv-lunch")).toBe(true);

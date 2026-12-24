@@ -1,12 +1,11 @@
 /** Follow the actual touch areas and the folded keyboard controls through a crossing. */
 "use strict";
 const {test,expect}=require("@playwright/test"), routes=require("./routes.js");
-test.use({viewport:{width:390,height:844},hasTouch:true,reducedMotion:"reduce"});
+test.use({storageState:{cookies:[],origins:[]},viewport:{width:390,height:844},hasTouch:true,reducedMotion:"reduce"});
 const round=["stop","press","wait","left","right","left","check","go","left","right","left","go"];
 
 test.beforeEach(async ({page})=>{
   await page.goto("http://127.0.0.1:8000/");
-  await page.locator("#screen .page-tile").first().waitFor();
   await page.waitForFunction(()=>typeof openCrossStreet==="function");
   expect(await routes.open(page,"tile:cross-street")).toBe(true);
 });

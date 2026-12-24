@@ -1,10 +1,9 @@
 /** The ride opens from both travel screens and supports touch and keyboard on a phone. */
 "use strict";
 const {test,expect}=require("@playwright/test"), routes=require("./routes.js");
-test.use({viewport:{width:390,height:844},hasTouch:true,reducedMotion:"reduce"});
+test.use({storageState:{cookies:[],origins:[]},viewport:{width:390,height:844},hasTouch:true,reducedMotion:"reduce"});
 test.beforeEach(async ({page})=>{
   await page.goto("http://127.0.0.1:8000/");
-  await page.locator("#screen .page-tile").first().waitFor();
   await page.waitForFunction(()=>typeof openRideBus==="function");
 });
 
