@@ -10,7 +10,7 @@ For whoever works on this next. It says how things are **now**. What each sessio
 2. Fetch main. Someone else may have worked on it an hour ago.
 3. Go on from **Pick up here**, just below. The longer list is **Next**, at the end of this page.
 
-**Where things stand, December 23, 2026.** Items 1–500 are built, except the ones that need a person ([list](roadmap/after-500.md)). The whole app was then looked over: every screen in pictures, every button pressed, the code and the documents. [The review](REVIEW-2026-12-23.md) says what was found, what was fixed and what is still weak. The same day the layout was rebuilt from [an evaluation for people with IDD](UX-EVALUATION-2026-12-23.md): one menu that never moves, and four pictures on every page with the rest under See more. What someone uses most comes first the next time they open the app. Fishing, mini golf, bowling, the photography walk and My pet are played by touching the picture.
+**Where things stand, December 23, 2026.** Items 1–500 are built, except the ones that need a person ([list](roadmap/after-500.md)). The whole app was then looked over: every screen in pictures, every button pressed, the code and the documents. [The review](REVIEW-2026-12-23.md) says what was found, what was fixed and what is still weak. The same day the layout was rebuilt from [an evaluation for people with IDD](UX-EVALUATION-2026-12-23.md): one menu that never moves, and four pictures on every page with the rest under See more. What someone uses most comes first the next time they open the app. Fishing, mini golf, bowling, the photography walk, My pet, Make a mosaic and Potted plants are played by touching the picture.
 
 | In the app | | |
 | --- | --- | --- |
@@ -19,21 +19,15 @@ For whoever works on this next. It says how things are **now**. What each sessio
 
 ## Pick up here
 
-*Written December 23, 2026, about 8:50 pm (Sean's time), by Claude. When you hand over, replace this part with yours and move this one to the [log](archive/HANDOFF-LOG-2026-12.md).*
+*Written December 23, 2026, about 9:45 pm (Sean's time), by Claude. When you hand over, replace this part with yours and move this one to the [log](archive/HANDOFF-LOG-2026-12.md).*
 
-**Photography walk and My pet are played by touch, and they are live.** ChatGPT built both in `2be803d`. Three jobs failed on it: a word split in two on My pet, and a search test that clicked a result it had already typed over. Claude fixed those in `05d6ca4`, where all nine jobs passed, and then used both on the live site at phone size.
+**All the hobbies are played by touch now.** Tonight's last two are Make a mosaic (`src/mosaic.js`, `src/ui-mosaic.js`) and Potted plants (`src/potted-plants.js`, `src/ui-potted-plants.js`). `4742578` passed all nine jobs. Claude used both on the live site at phone size. The saved pictures are from that commit, too.
 
-That showed five things no check had caught. `c238d0a` fixed them, with tests for the first four. All nine jobs passed on it, and it is live:
+- **Make a mosaic:** six designs of twelve tiles, eight colors, ideas to start from, and Undo. The gallery keeps twelve mosaics. They are saved (`practiceworld.mosaic.v1`); the old ones were gone after a reload.
+- **Potted plants:** five pots on a bench with Walt. One tap does the next thing a pot needs. Someone can offer Walt what they picked, and he says no to the mint. What grows is still only for this visit, which is how it differs from My garden.
+- The old screens are gone from `src/ui-personal.js`. `openPersonal("garden")` and `openPersonal("studio")` still work and open the windows.
 
-- The resting pet sat behind its bed, and the ball rolled behind it too. The bed is now drawn before the pet.
-- The pets in the first picture looked like something to tap, and nothing happened. A tap chooses that pet.
-- "Invite my pet back" was there while the pet was right beside you. It comes when the pet has gone to rest.
-- The photo buttons pushed the whole window up as they appeared. Their space is there from the start.
-- "Cared for on 1 days," and a remove button in the album that repeated the caption.
-
-**To do first:** run Screenshots with "Save the new pictures", then Tour video, one at a time, because both push to main. The saved ones are from before the new names and these two hobbies.
-
-**The next job: Make a mosaic and Potted plants by touch.** They stay two activities of their own, next to Paint studio and My garden, with everything they can do now.
+**The next job:** nothing is promised. Ask Sean, or take the next line from **Next** at the end of this page: load the styles and the stories of a big part when that part opens. The first load is close to its limit (234,300 of 235,000 bytes compressed), so new things need a group of their own in `src/loader.js`.
 
 **Leave alone** unless Sean says otherwise: the 26 old branches, the two draft pull requests from mid-December (344 commits behind main when they were counted), and AccessFlow.
 
@@ -75,6 +69,7 @@ After adding, run `node scripts/story-list.js`, `search-list.js`, `story-manifes
 - **Arrow buttons beside something people can touch.** They look clunky to anyone with a finger or a mouse, and some people can't play without them. Fold them away and open them for whoever needs them, as in `src/ui-paint.js` and `src/ui-hobby-play.js`.
 - **A button that does nothing.** If it can't help yet, say why. `scripts/press-everything.js` finds the silent ones.
 - **What is drawn last is on top.** In a scene, put furniture before `.scene-people` when someone sits or lies on it. Only the hobby scenes (`src/hobby-art.js`) have that layer. In the others, look for the first `.scene-person`. Twice in one day a picture passed every check with someone cut off by it.
+- **Two rules of the same weight.** `.pw-workspace .hobby-buttons>button` sets the width of every button in a hobby window. A rule of your own needs one more class than that, or the shared one wins.
 - **Long words in narrow tiles.** `min-width:min-content` alone doesn't keep a word whole, because every button has `overflow-wrap:anywhere`. Set `overflow-wrap:break-word` with it. A label that is a sentence needs a row of its own on a phone. In a sorting task with four boxes, "Customer" and "Wheelchair" don't fit.
 - **A sticker or message sent before its window opens** ends up behind it. Open the window first, then call `practiceEvents.emit`.
 - **One error while a file loads** stops every `const` after it in the same joined file. A top-level `const` isn't on `globalThis`, so write `typeof X === "undefined" ? require(…) : X`.
@@ -122,9 +117,8 @@ Team files from staff hold a code instead of a name. They are read into the view
 [After item 500](roadmap/after-500.md) has the order. In short:
 
 1. Fix what Sean finds on his phone.
-2. Make a mosaic and Potted plants by touch (**Pick up here**).
-3. The older café, groceries, room and picnic are close to newer ones. **Ask Sean before joining or removing any.** He wants activities that look alike to stay, each with a name that says what is different: Beat maker and Write a melody, Paint studio and Make a mosaic, My garden and Potted plants, My pet and Play with a pet.
-4. Load the styles and the stories of a big part when that part opens.
-5. Ten states have an open question: AR, GA, IA, MI, NC, NV, OR, TX, UT and VT. Look again in the new year, at official pages only.
+2. The older café, groceries, room and picnic are close to newer ones. **Ask Sean before joining or removing any.** He wants activities that look alike to stay, each with a name that says what is different: Beat maker and Write a melody, Paint studio and Make a mosaic, My garden and Potted plants, My pet and Play with a pet.
+3. Load the styles and the stories of a big part when that part opens.
+4. Ten states have an open question: AR, GA, IA, MI, NC, NV, OR, TX, UT and VT. Look again in the new year, at official pages only.
 
 **Don't suggest again:** the one-page project sheet, or calling it version 2. Sean dropped both.

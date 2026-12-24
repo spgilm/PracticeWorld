@@ -4,6 +4,13 @@
 
 This checkpoint covers the transfer from Claude through the Phase 8 Codex passes. [Current main](https://github.com/spgilm/PracticeWorld/commits/main/) and [GitHub Actions](https://github.com/spgilm/PracticeWorld/actions/workflows/test.yml?query=branch%3Amain) take priority over this snapshot. Read [CLAUDE.md](../../CLAUDE.md) for working preferences and [the full roadmap](../ROADMAP.md) for decisions.
 
+## Mosaics and potted plants by touch · December 23, 2026, night (Claude)
+
+- `05d6ca4` and `c238d0a`: the photography walk and My pet, built by ChatGPT, passed and were tidied. The resting pet lies in its bed, a tap on a pet chooses it, and the photo buttons don't push the picture up.
+- `1b0acc8`, `051986d`, `4742578`: Make a mosaic and Potted plants. The first of these failed six jobs for one reason: only the hobby scenes have a `.scene-people` layer, and the garden isn't one.
+- Two new stickers, for a photo from the walk and for a mosaic in the gallery.
+- The About page said 41 staff courses. It doesn't give a number there any more; the counts further down are made by the build.
+
 ## Photography walk and My pet · December 23, 2026, evening (ChatGPT)
 
 `2be803d`, in ChatGPT's words. Three jobs failed on it, and `05d6ca4` fixed them.
