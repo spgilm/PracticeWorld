@@ -8,7 +8,7 @@ const pictureTiles=(()=>{
   /** What each activity looks like: a scene from places-art.js and who is there. "Riley/cup" is Riley holding a cup. */
   const scenes=Object.freeze({
     "cross-street":["crossing","Player/point"],
-    "ride-bus":["busride","Player","Nia"],
+    "ride-bus":["bus","Player","Nia"],
     cafe:["cafe","Riley"],friend:["park","Morgan/wave"],bowling:["bowling","Player/ball","Sam/wave"],apartment:["home","Player/wave"],
     snack:["kitchen","Player"],garden:["garden","Ray"],shop:["store","Player"],pet:["park","Nia/wave","pet:dog","pet:cat"],
     play:["gameroom","Player/controller","Nia/wave"],town:["street","Priya/wave"],day:["home","Player/cup","Dana"],practice:["cafe","Player/wave","Sofia/cup"],skills:["warehouse","Robin/clipboard","Player/box"],

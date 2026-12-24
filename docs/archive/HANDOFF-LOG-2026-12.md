@@ -4,6 +4,11 @@
 
 This checkpoint covers the transfer from Claude through the Phase 8 Codex passes. [Current main](https://github.com/spgilm/PracticeWorld/commits/main/) and [GitHub Actions](https://github.com/spgilm/PracticeWorld/actions/workflows/test.yml?query=branch%3Amain) take priority over this snapshot. Read [CLAUDE.md](../../CLAUDE.md) for working preferences and [the full roadmap](../ROADMAP.md) for decisions.
 
+## Reading settings · December 24, 2026 (Codex)
+
+- Short lines and Two at a time now follow people into conversations and adventures. Kept all replies, typed and talk board choices, and the separate skip and exit controls. Added a browser check for both screens.
+- Checks on 0278479 rejected the late-loading bus interior on the menu tile. The tile now shows the bus at the stop. The ride still uses the interior.
+
 ## Ride the bus · December 24, 2026 (Codex)
 
 - Added rides on routes 7 and 1, sharing just the route data with Travel training. Open from Out and about or above the three On the bus stories. A missed stop offers the existing story after getting off. Added rules, phone and keyboard coverage.

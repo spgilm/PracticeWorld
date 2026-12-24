@@ -22,6 +22,19 @@ function renderAdventure() {
     focusTitle();
   };
   const hear = authoredLineButton;
+  /** The displayed sentences and the words read aloud come from the same text. */
+  function words(tag, text, cls) {
+    const node = el(tag, undefined, cls),
+      lines = readingLevel.lines(text, readingLevel.current());
+    if (lines.length < 2) node.textContent = text;
+    else
+      lines.forEach((line, i) => {
+        const sentence = el("span", line, "one-line");
+        sentence.style.display = "block";
+        node.append(...(i ? [" "] : []), sentence);
+      });
+    return node;
+  }
   if (adventure.paused) {
     p.append(
       el("p", "Take as much time as you need."),
@@ -32,17 +45,17 @@ function renderAdventure() {
   }
   if (adventure.done) {
     const outcome = adventureKit.ending(adventure);
-    p.append(el("h3", "How it ended"), el("p", outcome.text, "reply"), hear("Hear ending", outcome.text));
+    p.append(el("h3", "How it ended"), words("p", outcome.text, "reply"), hear("Hear ending", outcome.text));
     if (adventure.history.length) {
       const recap = el("ol", undefined, "story-recap");
       for (const { step, choice, way } of adventure.history) {
         const label = adventureKit.situation(adventure, step).choices[choice][0];
-        recap.append(el("li", label + (way ? " (another response)" : "")));
+        recap.append(words("li", label + (way ? " (another response)" : "")));
       }
       p.append(el("h3", "Your choices"), recap);
     }
     p.append(
-      el(
+      words(
         "p",
         "Your adventure is finished. You explored " + adventure.history.length + " situations. You can try another adventure or stop."
       ),
@@ -57,22 +70,26 @@ function renderAdventure() {
   const scene = characterLocationPreview({ id: step.setting, person: step.person }, avatarProfile.outfit);
   const stage = el("div", undefined, "story-stage"),
     copy = el("div");
-  copy.append(el("h3", step.prompt), hear("Hear situation", step.prompt));
+  copy.append(words("h3", step.prompt), hear("Hear situation", step.prompt));
   stage.append(scene, copy);
   p.append(stage);
   const board = el("div", undefined, "grid story-decisions");
   if (adventure.feedback === null) {
-    step.choices.forEach(([label], i) => {
-      const b = button(label, () => act("choose", i), "primary");
-      b.dataset.scan = "true";
-      board.append(b);
-    });
+    // Keep the original indices on every page. Skip, break and exit stay outside the pager.
+    const choices = step.choices.map(([label], index) => ({ label, index }));
+    const replies = readingLevel.choiceButtons({ choices }, i => act("choose", i));
+    replies.classList.add("adventure-choices");
+    replies.style.gridColumn = "1 / -1";
+    const scanReplies = () => replies.querySelectorAll("button").forEach(b => (b.dataset.scan = "true"));
+    scanReplies();
+    replies.addEventListener("click", scanReplies);
+    board.append(replies);
     const skip = button("Skip this situation", () => act("skip"));
     skip.dataset.scan = "true";
     board.append(skip);
   } else {
     const selected = step.choices[adventure.history.at(-1).choice][0];
-    p.append(el("p", "Your choice: " + selected), el("p", adventure.feedback, "reply"), hear("Hear feedback", adventure.feedback));
+    p.append(words("p", "Your choice: " + selected), words("p", adventure.feedback, "reply"), hear("Hear feedback", adventure.feedback));
     if (adventureKit.canTryAnother(adventure)) {
       const another = button(adventure.history.at(-1).way ? "See the first response" : "See another response", () => act("another"));
       another.dataset.scan = "true";

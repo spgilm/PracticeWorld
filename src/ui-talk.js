@@ -10,13 +10,26 @@ function chatPlayer(box, script, opts = {}) {
   const log = el("ol", undefined, "chat-log");
   log.setAttribute("aria-live", "polite");
   const cue = el("p", undefined, "chat-cue");
-  const actions = el("div", undefined, "lesson-choices");
+  const actions = el("div", undefined, "chat-actions");
   box.replaceChildren(log, cue, actions);
+  /** Keep the entire line in one message, including the spaces between sentences. */
+  function write(target, text) {
+    const lines = readingLevel.lines(text, readingLevel.current());
+    target.textContent = "";
+    if (lines.length < 2) target.textContent = text;
+    else
+      lines.forEach((line, i) => {
+        const sentence = el("span", line, "one-line");
+        sentence.style.display = "block";
+        target.append(...(i ? [" "] : []), sentence);
+      });
+    return target;
+  }
   let state = E.begin(script);
   /** Adds one line of the talk to the log, on the left for the other person and on the right for "You". */
   const bubble = (who, text, mine) => {
     const li = el("li", undefined, "chat-bubble " + (mine ? "is-mine" : "is-theirs"));
-    li.append(el("strong", mine ? "You" : who), el("span", text));
+    li.append(el("strong", mine ? "You" : who), write(el("span"), text));
     log.append(li);
     li.scrollIntoView?.({ block: "nearest" });
   };
@@ -25,7 +38,7 @@ function chatPlayer(box, script, opts = {}) {
     if (node.time) (bubble("", node.time, false), log.lastChild.classList.add("is-note"));
     if (node.speaker && node.speaker !== "Narrator") bubble(node.speaker, node.text, false);
     else (bubble("", node.text, false), log.lastChild.classList.add("is-note"));
-    cue.textContent = node.cue || "";
+    write(cue, node.cue || "");
     actions.replaceChildren();
     if (node.end) {
       opts.onEnd?.(state);
@@ -53,9 +66,10 @@ function chatPlayer(box, script, opts = {}) {
       show();
       actions.querySelector("button")?.focus();
     };
-    node.choices.forEach((c, i) => actions.append(button(c.label, () => say(i), "lesson-answer")));
+    const choices = node.choices.map((c, index) => ({ label: c.label, index }));
+    actions.append(readingLevel.choiceButtons({ choices }, say));
     // Typed, spoken or from the talk board: the same turn, any way someone likes (item 253). Nobody hurries them.
-    if (node.choices.length) actions.append(sayItMyWay({ choices: node.choices.map((c, index) => ({ label: c.label, index })) }, say));
+    if (choices.length) actions.append(sayItMyWay({ choices }, say));
     if (opts.readAloud) practiceAudio.readAuthored(node.text);
   }
   show();
