@@ -116,7 +116,7 @@ test("search lists each hobby once, and opens it",async({page})=>{
   await page.goto(url); await press(page,"Find something");
   const find=page.getByRole("dialog",{name:"Find something"}), box=find.getByRole("searchbox");
   for(const [word,title] of [["bowling","Go bowling"],["fishing","Lakeside fishing"],["golf","Miniature golf"],["photography","Photography walk"],["my pet","My pet"]]){ await box.fill(word); await expect(find.locator('[data-find^="tile:"]').filter({hasText:title})).toHaveCount(1); await expect(find.locator('[data-find^="go:"],[data-find^="hobby:"]').filter({hasText:title})).toHaveCount(0); }
-  await find.locator('[data-find="tile:golf"]').click(); await expect(page.getByRole("dialog",{name:"Miniature golf"})).toBeVisible();
+  await box.fill("golf"); await find.locator('[data-find="tile:golf"]').click(); await expect(page.getByRole("dialog",{name:"Miniature golf"})).toBeVisible();
 });
 
 test("photography: touch a frame, respect a refusal, and keep a permitted portrait",async({page})=>{

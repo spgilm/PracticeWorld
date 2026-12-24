@@ -67,7 +67,7 @@ After adding, run `node scripts/story-list.js`, `search-list.js`, `story-manifes
 - **A window with nothing behind it.** Search and direct links open any screen on its own. Don't count on the town, a player or an earlier screen being there. `startWalk()` in `src/app.js` begins a town walk when there is none.
 - **Arrow buttons beside something people can touch.** They look clunky to anyone with a finger or a mouse, and some people can't play without them. Fold them away and open them for whoever needs them, as in `src/ui-paint.js` and `src/ui-hobby-play.js`.
 - **A button that does nothing.** If it can't help yet, say why. `scripts/press-everything.js` finds the silent ones.
-- **Long words in narrow tiles.** A label that is a sentence needs a row of its own on a phone. In a sorting task with four boxes, "Customer" and "Wheelchair" don't fit.
+- **Long words in narrow tiles.** `min-width:min-content` alone doesn't keep a word whole, because every button has `overflow-wrap:anywhere`. Set `overflow-wrap:break-word` with it. A label that is a sentence needs a row of its own on a phone. In a sorting task with four boxes, "Customer" and "Wheelchair" don't fit.
 - **A sticker or message sent before its window opens** ends up behind it. Open the window first, then call `practiceEvents.emit`.
 - **One error while a file loads** stops every `const` after it in the same joined file. A top-level `const` isn't on `globalThis`, so write `typeof X === "undefined" ? require(…) : X`.
 - **Focus.** Call `render(); focusTitle();` after an action. On the same screen it goes back to the control that was used, not to the title.
