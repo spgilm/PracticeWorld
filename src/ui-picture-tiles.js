@@ -19,7 +19,7 @@ const pictureTiles=(()=>{
     advocacy:["centerhall","Dana"],"talk-board":["classroom","Lena"],
     openInterviewStudio:["office","Robin/clipboard","Player"],openMoneyPractice:["bank","Omar"],openTravelTraining:["bus","Player/phone"],openMyMeeting:["centerhall","Player/clipboard","Dana"],openFeelingsPractice:["park","Sofia","Kwame"],
     picnic:["park","Player/basket","Morgan"],center:["centerhall","Dana/wave"],lane:["alley","Kwame/ball"],studio:["gallery","Lena/brush"],pets:["home","Omar/petbrush","pet:cat"],festival:["square","Morgan/wave","Nia"],
-    golf:["golf","Andre/putter"],fishing:["lake","Walt/rod"],music:["park","Kwame/guitar"],photo:["park","Mei/camera"],gallery:["gallery","Rosa/wave"],
+    golf:["golf","Andre/putter"],fishing:["lake","Walt/rod"],music:["park","Kofi/guitar"],photo:["park","Mei/camera"],gallery:["gallery","Rosa/wave"],
     lessons:["classroom","Jordan/book","Alex"],academy:["classroom","Jamie/clipboard","Pat/wave"],"staff-lessons":["home","Pat/clipboard","Walt/cup"],"staff-practice":["kitchen","Casey/bowl","Rosa"],"supporter-corner":["home","Rosa","Nia/book"]
   });
   let watcher=null;
