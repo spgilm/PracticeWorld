@@ -4,6 +4,17 @@
 
 This checkpoint covers the transfer from Claude through the Phase 8 Codex passes. [Current main](https://github.com/spgilm/PracticeWorld/commits/main/) and [GitHub Actions](https://github.com/spgilm/PracticeWorld/actions/workflows/test.yml?query=branch%3Amain) take priority over this snapshot. Read [CLAUDE.md](../../CLAUDE.md) for working preferences and [the full roadmap](../ROADMAP.md) for decisions.
 
+## Afternoon and evening · December 23, 2026 (Claude): a calmer layout, and hobbies played by touch
+
+Where it ended, `bd850c0`, passed all nine jobs. Several commits on the way failed a job, and the next one fixed it, so go by the last commit of a group. The new screens were used by hand on the live site. The very last change, the guitar on the picture for Write a melody, was not looked at there.
+
+- **The layout** (`98067ab` to `3712de9`): one menu that never moves, pages by part of life, a short Home. It comes from [the evaluation](../UX-EVALUATION-2026-12-23.md).
+- **Four pictures on every page, most used first** (`a27cbcc`, `985ffe1`): `src/most-used.js` counts on the device, a count fades by half in 30 days, and the order is fixed for a visit. A setting turns it off. Favorites moved from Play to Home.
+- **Paint studio** (`cb7641f`, `2d6abc5`): the arrow buttons fold away, and the guitar and the fish were drawn again. Parts of a drawing can have a layer, and lines on top that aren't colored. Part numbers are saved, so new parts go at the end.
+- **Fishing, mini golf and bowling by touch** (`f3e4bc8`, `a469a12`, `bef84e2`, `9c94c1c`, `388e017`). The gallery hangs Paint studio pictures.
+- **One clear name for each activity** (`18b7cbe`, `bd850c0`): Beat maker, Write a melody, Make a mosaic, Potted plants, My pet. `tests/topics.test.js` and `browser-tests/pages.spec.js` keep the names apart, and the same on the tile and the screen.
+- New pictures, the tour film and the About page's clips were made from `bdefdf4`.
+
 ## Start here · December 23, 2026, morning (Claude): Waves 21 to 25
 
 The overnight work (`cd5c0a5`, `45edf3a`, `2773c8e`) passed every job but one: two files weren't formatted. `5b1519e` formatted them, and it went live. **Tip for Codex:** without Prettier at hand, the `tidy` job prints the exact changes it wants. Apply those, because one unformatted file keeps a whole commit off the live site.
