@@ -32,19 +32,9 @@ function openFrontDoor() {
     b.append(el("span", note, "front-door-note"));
     doors.append(b);
   }
+  // For someone who looks at the project, such as an employer. "Show me around" is in Settings.
   const extras = el("div", undefined, "front-door-extras");
-  if (typeof startDemo === "function")
-    extras.append(
-      button(
-        "Just looking? Explore with sample data",
-        () => {
-          remember("player");
-          dialog.close();
-          startDemo();
-        },
-        "front-door-demo"
-      )
-    );
+  extras.append(el("p", "Just looking?", "front-door-looking"));
   extras.append(
     button(
       "See the project in 2 minutes",
@@ -54,13 +44,20 @@ function openFrontDoor() {
         openVisit();
       },
       "front-door-visit"
-    ),
-    button("Show me around Home", () => {
-      remember("player");
-      dialog.close();
-      openTour();
-    })
+    )
   );
+  if (typeof startDemo === "function")
+    extras.append(
+      button(
+        "Explore with sample data",
+        () => {
+          remember("player");
+          dialog.close();
+          startDemo();
+        },
+        "front-door-demo"
+      )
+    );
   const page = el("div"),
     { scene, words } = storySpread(page);
   scene.append(hero, pitch, sub);
@@ -81,14 +78,15 @@ function openFrontDoor() {
   function choose(id) {
     remember(id);
     dialog.close();
-    // A player's first visit continues with the three setup questions (skippable).
+    // A player's first visit continues with two setup questions (skippable).
     let asked = false;
     try {
       asked = !!localStorage.getItem("practiceworld.setup-wizard.v1");
     } catch {}
     if (id === "player" && !asked && typeof openSetupWizard === "function") {
       goToPage("home");
-      openSetupWizard();
+      // Who is here was the question of this screen, so the setup doesn't ask it again.
+      openSetupWizard({ who: "me" });
       return;
     }
     const page = frontDoor.landingFor(id);

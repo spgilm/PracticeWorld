@@ -16,7 +16,10 @@ function openSkillsPractice(storyId) {
   body.append(page);
   dialog.append(body);
   const wanted = storyId && data.stories.find(s => s.id === storyId || s.id === "skill-" + storyId);
-  let group = wanted?.group || data.groups.find(g => g[0] === storyId)?.[0] || data.groups[0][0];
+  const asked = wanted?.group || data.groups.find(g => g[0] === storyId)?.[0];
+  let group = asked || data.groups[0][0],
+    // Someone who came for one topic sees its stories first. On a phone the other topics wait in a fold.
+    topicsOpen = !asked;
   /** Story groups with hands-on activities (kits-*.js), and what the button to them says. */
   const handsOn = {
     homelife: ["home", "Try it yourself: shop, plan and sort"],
@@ -433,7 +436,16 @@ function openSkillsPractice(storyId) {
     }
     const { scene, words } = storySpread(page);
     scene.parentElement.classList.add("is-library");
-    scene.append(outer, inner);
+    if (matchMedia("(min-width:56rem)").matches) scene.append(outer, inner);
+    else {
+      const topics = el("details", undefined, "setting-fold story-topics");
+      topics.append(el("summary", "Other topics"), outer, inner);
+      topics.open = topicsOpen;
+      topics.addEventListener("toggle", () => {
+        topicsOpen = topics.open;
+      });
+      scene.append(topics);
+    }
     words.append(items);
     const mine = shelfButton();
     if (mine) page.prepend(mine);

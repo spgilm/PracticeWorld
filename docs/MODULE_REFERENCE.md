@@ -748,7 +748,7 @@ A file named `ui-….js` draws screens. The others hold rules, words or pictures
 | [share-setup.js](../src/share-setup.js) | "Set up another device": settings and My day travel in a link (#setup=…), never through a server. Stickers, notes, About me and progress stay behind. Links over 2,000 characters are refused. |
 | [ui-share-setup.js](../src/ui-share-setup.js) | Make a setup link and QR code, and ask before adding a setup someone opened. |
 | [setup-wizard.js](../src/setup-wizard.js) | "Who's using this?": three picture questions that set reading level, choice count and a few display options. Every combination maps to valid settings. |
-| [ui-setup-wizard.js](../src/ui-setup-wizard.js) | Runs the three setup questions as big picture choices. Skip keeps everything as it is. |
+| [ui-setup-wizard.js](../src/ui-setup-wizard.js) | Runs the setup questions as big picture choices. Skip keeps everything as it is. |
 
 ### The tour of the app (`tour`)
 

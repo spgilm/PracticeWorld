@@ -1,6 +1,9 @@
 const {test,expect}=require("@playwright/test");
 test.use({storageState:{cookies:[],origins:[]}});
 const url="http://127.0.0.1:8000/";
+// Without this, "offline" cuts off the page but not the service worker, and nothing here would prove anything.
+const REAL="PW_EXPERIMENTAL_SERVICE_WORKER_NETWORK_EVENTS";
+test.beforeAll(()=>{ process.env[REAL]="1"; }); test.afterAll(()=>{ delete process.env[REAL]; });
 test.beforeEach(async({page})=>{ await page.addInitScript(()=>localStorage.setItem("pw-offline-test","on")); });
 const ready=async page=>{
   await page.goto(url);

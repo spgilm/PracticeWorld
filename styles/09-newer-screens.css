@@ -566,7 +566,7 @@ body.large .chapter-words{grid-column:1/3}
 body:is(.simple-play,.text-first,.high-contrast-play) :is(.photo-walk,.my-pet-play) .hobby-stage>svg{display:none}
 /* Buttons may break a word anywhere, which makes min-content almost nothing. break-word keeps "Choose" whole. */
 .my-pet-play .pet-picker .hobby-buttons>button{flex:1 1 6rem;overflow-wrap:break-word}
-:is(.my-pet-play,.mosaic-play) .hobby-side .setting-fold>:not(summary){margin-inline:12px}
+:is(:is(.my-pet-play,.mosaic-play) .hobby-side .setting-fold,.story-topics)>:not(summary){margin-inline:12px}
 .my-pet-play .pet-picker button svg{display:block;width:100%;max-width:5rem;height:auto;margin:auto}
 .my-pet-play .hobby-stage [data-pet-tool],.my-pet-play .hobby-stage .scene-pet{cursor:pointer}
 .photo-actions{min-height:5.5rem;align-items:center;justify-content:center}

@@ -61,7 +61,15 @@ const pageTopics = (() => {
       title: "At work",
       scene: "skills",
       icon: "bag",
-      tiles: [["stories-work", STORIES], ["work-hands-on", TRY], "job-tasks", "workday", "work-week", "work-supports", "small-business"]
+      tiles: [
+        ["stories-work", STORIES],
+        ["work-hands-on", "Payslips, hours and forms"],
+        ["job-tasks", "Try a job task"],
+        "workday",
+        "work-week",
+        "work-supports",
+        "small-business"
+      ]
     },
     {
       id: "out",

@@ -113,3 +113,14 @@ test("the avatar mirror shows you in a place",async({page})=>{
   await page.locator("#avatar-mirror-place").selectOption("none");
   await expect(page.locator(".avatar-editor-preview .avatar-mirror-backdrop")).toHaveCount(0);
 });
+
+test("a first visit asks each thing once, and has one place for people who are only looking",async({page})=>{
+  await page.setViewportSize({width:390,height:844}); await page.goto(url+"#welcome"); const door=page.getByRole("dialog",{name:"Welcome to PracticeWorld"});
+  await expect(door.locator(".front-door-extras button")).toHaveText(["See the project in 2 minutes","Explore with sample data"]);
+  await door.getByRole("button",{name:/^I'm here to practice/}).click();
+  // Not "Who's here?" again.
+  const setup=page.getByRole("dialog",{name:"Let's set things up"}); await expect(setup.locator("h3")).toHaveText("How do you like to read? · 1 of 2");
+  await setup.getByRole("button",{name:"Full text"}).click(); await setup.getByRole("button",{name:"Two"}).click(); await expect(setup).toHaveCount(0);
+  // The answer counts on the page right away.
+  await expect(page.locator("#screen .world-home > .page-tiles .page-tile")).toHaveCount(2);
+});

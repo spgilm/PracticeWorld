@@ -159,3 +159,19 @@ test("every other screen with a picture and something to do also puts them side 
     await dialog.locator(".dialog-exit").click();
   }
 });
+
+test("someone who comes for work stories on a phone sees them first, with the other topics in a fold", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("http://127.0.0.1:8000/");
+  await page.evaluate(() => mainPages.show("at-work"));
+  await expect(page.locator('#screen [data-tile="work-hands-on"]')).toHaveText("Payslips, hours and forms");
+  await page.locator('#screen [data-tile="stories-work"]').click();
+  const d = page.locator("dialog.skills-practice"),
+    topics = d.locator(".story-topics");
+  await expect(d.locator(".lesson-entry").first()).toBeInViewport({ ratio: 1 });
+  await expect(topics).not.toHaveAttribute("open", "");
+  await topics.locator("summary").click();
+  await d.getByRole("button", { name: "Phones and online", exact: true }).click();
+  await expect(topics).toHaveAttribute("open", "");
+  await expect(d.locator(".lesson-entry").first()).toBeVisible();
+});

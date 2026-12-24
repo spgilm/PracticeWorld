@@ -49,7 +49,7 @@ test("demo mode fills every main screen and leaving restores the visitor's own d
 
 test("the front door offers the demo",async({page})=>{
   await page.goto(url+"#welcome");
-  await Promise.all([page.waitForEvent("load"),page.getByRole("button",{name:"Just looking? Explore with sample data"}).click()]);
+  await Promise.all([page.waitForEvent("load"),page.getByRole("button",{name:"Explore with sample data"}).click()]);
   await expect(page.getByRole("region",{name:"Demo data"})).toBeVisible();
   expect(new URL(page.url()).hash).toBe("");
 });

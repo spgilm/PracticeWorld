@@ -1,7 +1,9 @@
-/** ui-setup-wizard.js — Runs the three setup questions as big picture choices. Skip keeps everything as it is. */
-function openSetupWizard(onDone) {
+/** ui-setup-wizard.js — Runs the setup questions as big picture choices. Skip keeps everything as it is. */
+/** @param {Object<string, string>} [known] Answers that are clear already, such as {who: "me"}. Those questions aren't asked. */
+function openSetupWizard(known = {}) {
   const W = setupWizard,
-    answers = {};
+    answers = { ...known },
+    questions = W.questions.filter(q => !known[q.id]);
   const dialog = dayWorkspace.open("Let's set things up", { tools: false });
   dialog.classList.add("setup-wizard");
   const body = el("div");
@@ -12,15 +14,14 @@ function openSetupWizard(onDone) {
     } catch {}
     dialog.close();
     if (!skipped) applySetup(W.settingsFor(answers));
-    onDone?.();
   };
   function ask(i) {
-    if (i >= W.questions.length) {
+    if (i >= questions.length) {
       finish(false);
       return;
     }
-    const q = W.questions[i];
-    const h = el("h3", q.title + " · " + (i + 1) + " of " + W.questions.length);
+    const q = questions[i];
+    const h = el("h3", q.title + " · " + (i + 1) + " of " + questions.length);
     h.tabIndex = -1;
     const grid = el("div", undefined, "setup-choices");
     for (const [value, label, pic] of q.options) {

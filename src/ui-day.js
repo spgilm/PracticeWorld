@@ -147,7 +147,7 @@ const dayWorkspace = (() => {
     // Until someone makes the day their own, it says so. Nobody should wonder why the app tells them to get dressed.
     const example = kit.isExample(currentDay());
     words.append(el("span", "Now", "vs-badge vs-badge-small"), el("strong", first.label));
-    if (then) words.append(el("span", (example ? "Example day. " : "") + "Next: " + then.label, "now-strip-next"));
+    if (then) words.append(el("span", (example ? "Example. " : "") + "Next: " + then.label, "now-strip-next"));
     main.replaceChildren(activityPicture(first, "now-strip-pic"), words);
     main.setAttribute(
       "aria-label",
