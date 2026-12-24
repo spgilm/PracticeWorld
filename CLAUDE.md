@@ -1,6 +1,6 @@
 # PracticeWorld continuation guide
 
-Read [the engineering handoff](docs/PHASE_8_HANDOFF.md) and [the roadmap](docs/ROADMAP.md) first. Use the current GitHub main revision and handoff as the editing baseline. Sean prefers feature growth over repetitive verification; inspect Actions or Render results only when he explicitly requests it or a known issue blocks work. This is a shared project. Preserve newer work and any uncommitted local files.
+Read [Working on this together](docs/TOGETHER.md) first, then [the engineering handoff](docs/PHASE_8_HANDOFF.md) and [the roadmap](docs/ROADMAP.md) for what you need to look up. Use the current GitHub main revision and handoff as the editing baseline. Sean prefers feature growth over repetitive verification; inspect Actions or Render results only when he explicitly requests it or a known issue blocks work. This is a shared project. Preserve newer work and any uncommitted local files.
 
 ## Sean's working preferences
 
@@ -15,7 +15,7 @@ Read [the engineering handoff](docs/PHASE_8_HANDOFF.md) and [the roadmap](docs/R
 
 ## Next work
 
-Read "Start here" and "Pick up here" in the handoff first. They have where things stand and the next job. The rest of it says how to add things and what goes wrong easily. [After item 500](docs/roadmap/after-500.md) has the order, and [the review of December 23](docs/REVIEW-2026-12-23.md) says what is strong and weak.
+Read [Working on this together](docs/TOGETHER.md) first. It has the next jobs and notes from the last one who worked here. The handoff says how to add things and what goes wrong easily. [After item 500](docs/roadmap/after-500.md) has the order, and [the review of December 23](docs/REVIEW-2026-12-23.md) says what is strong and weak.
 
 - Run Prettier on changed scripts before a commit (the `tidy` job checks).
 - A commit marked `[skip ci]` can deploy without checks, so don't push one on top of unchecked work.

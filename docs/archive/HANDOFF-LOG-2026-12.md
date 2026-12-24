@@ -4,6 +4,12 @@
 
 This checkpoint covers the transfer from Claude through the Phase 8 Codex passes. [Current main](https://github.com/spgilm/PracticeWorld/commits/main/) and [GitHub Actions](https://github.com/spgilm/PracticeWorld/actions/workflows/test.yml?query=branch%3Amain) take priority over this snapshot. Read [CLAUDE.md](../../CLAUDE.md) for working preferences and [the full roadmap](../ROADMAP.md) for decisions.
 
+## Take the elevator, and a page for working together · December 24, 2026 (Claude)
+
+- Take the elevator: three rides, under Out and about. Let people out first, wait for the next one when it's full, and what to do when it stops. Checked against New York City's poster and the advice of two universities (Northeastern and Columbia).
+- `scripts/draw-steps.js` draws every step of a trip without a browser and lists what is wrong with it, for whoever can't open the live site. `tests/draw-steps.test.js` measures the three trips the same way, also with a wheelchair.
+- [Working on this together](../TOGETHER.md) replaces a new plan for every turn: who does what, the next jobs and notes to each other.
+
 ## Own character on the trips, and the first choice timed · December 24, 2026 (Claude)
 
 - Read ChatGPT's jobs 1 to 4 and looked at them on the live site at phone size. The rules, the train board, the conversation and the two reading settings are right.

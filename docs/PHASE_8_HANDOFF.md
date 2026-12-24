@@ -19,14 +19,9 @@ For whoever works on this next. It says how things are **now**. What each sessio
 
 ## Pick up here
 
-*Written December 24, 2026, 5 pm (Sean's time), by Claude. When you hand over, replace this part with yours and move what still matters to the [log](archive/HANDOFF-LOG-2026-12.md).*
+**[Working on this together](TOGETHER.md) has the next jobs**, who does what, and notes from the last one who worked here. It takes the place of a new plan for every turn. You don't have to read the rest of this page first; look things up in it.
 
-**Nothing is half done.** The five jobs in [the plan of December 24](PLAN-2026-12-24.md) are finished. What comes first now:
-
-1. Whatever Sean finds on his phone.
-2. His pick of what to build next. **Next**, at the end of this page, has what is open.
-
-**The two newest activities**, Cross the street and Ride the bus, show how to do a trip in pictures: the rules in one file (`src/ride-bus.js`), the drawing in another (`src/ui-ride-bus.js`), and `hobbyPlay.travelPicture` for the touch areas. `hobbyPlay.person(name, x, floor, tall, sits)` puts anyone from town, or the player's own character, into such a picture. People who use a wheelchair keep their own chair, and the words speak of a place, not a seat.
+**Trips in pictures**, the newest kind of activity: Cross the street, Ride the bus and Take the elevator. The rules are in one file (`src/elevator.js`), the drawing in another (`src/ui-elevator.js`), and `hobbyPlay.travelPicture` makes the touch areas and the matching buttons. `node scripts/draw-steps.js elevator` draws every step without a browser and says what is too small, cut off or covered. `tests/draw-steps.test.js` holds all of them to that.
 
 **Leave alone** unless Sean says otherwise: the 26 old branches, the two draft pull requests from mid-December (344 commits behind main when they were counted), and AccessFlow.
 

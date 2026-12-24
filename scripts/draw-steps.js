@@ -1,0 +1,201 @@
+"use strict";
+/**
+ * draw-steps.js — Draws every step of a trip (Cross the street, Ride the bus, Take the elevator) into one picture, without a browser,
+ * and lists what is wrong with it. For whoever builds one and can't open the live site:
+ *
+ *   node scripts/draw-steps.js elevator            draws steps-elevator.svg and prints every step in words
+ *   node scripts/draw-steps.js elevator wheelchair the same for a player who uses a wheelchair (or power-chair)
+ *
+ * It draws and measures. It is not a test run. tests/draw-steps.test.js uses the same measurements in GitHub Actions.
+ */
+const fs = require("fs"),
+  path = require("path"),
+  vm = require("vm");
+const root = path.join(__dirname, "..");
+
+/** Each trip: the group in src/loader.js, what opens it, and presses that show every step. Add a new trip here. */
+const TRIPS = {
+  crossStreet: {
+    open: "openCrossStreet",
+    presses:
+      "stop press wait left right left check go left right left go next stop press wait left right left check go left right left go next stop press wait left right left check wait"
+  },
+  rideBus: {
+    open: "openRideBus",
+    presses: "watch wait board pay seat ride ring ride off next watch board pay pole ride ride ring ride off"
+  },
+  elevator: { open: "openElevator", presses: "up wait in 3 stay off next down wait in 1 off next up in 2 help say wait off" }
+};
+/** The picture's own units. On the narrowest phone we test, a finger needs about 96 of them. */
+const WIDE = 720,
+  HIGH = 436,
+  FINGER = 96;
+
+/** Just enough of a page for the drawing code: things can be made, filled and put inside each other. */
+class Node {
+  constructor(tag) {
+    Object.assign(this, { tag, attributes: {}, dataset: {}, innerHTML: "", textContent: "", children: [] });
+    this.classList = { add() {}, remove() {}, toggle() {}, contains: () => false };
+    this.style = { setProperty() {} };
+  }
+  setAttribute(name, value) {
+    this.attributes[name] = value;
+  }
+  append(...nodes) {
+    this.children.push(...nodes);
+    for (const n of nodes) if (n instanceof Node) this.innerHTML += n.outerHTML;
+  }
+  get outerHTML() {
+    const list = Object.entries(this.attributes).map(([k, v]) => ` ${k}="${String(v).replace(/"/g, "&quot;")}"`);
+    return `<${this.tag}${list.join("")}>${this.innerHTML}</${this.tag}>`;
+  }
+  closest() {
+    return new Node("div");
+  }
+  cloneNode() {
+    return this;
+  }
+  querySelector() {
+    return null;
+  }
+  querySelectorAll() {
+    return [];
+  }
+}
+for (const name of ["prepend", "remove", "replaceChildren", "addEventListener", "focus"]) Node.prototype[name] = () => {};
+Node.prototype.contains = () => false;
+
+/** A small world of its own for the app's files, with the drawing code already in it. */
+function world(mobility) {
+  const page = {
+    document: {
+      createElementNS: (_, tag) => new Node(tag),
+      createElement: tag => new Node(tag),
+      body: new Node("body"),
+      querySelector: () => null
+    },
+    matchMedia: () => ({ matches: false }),
+    MutationObserver: class {
+      observe() {}
+      disconnect() {}
+    },
+    localStorage: { getItem: () => null, setItem() {} },
+    reduceMotion: true,
+    el: (tag, text) => Object.assign(new Node(tag), { textContent: text || "" }),
+    button: text => Object.assign(new Node("button"), { textContent: text })
+  };
+  page.globalThis = page.window = page;
+  vm.createContext(page);
+  const run = file => vm.runInContext(fs.readFileSync(path.join(root, file), "utf8"), page, { filename: file });
+  for (const file of [
+    "character-props",
+    "avatar",
+    "places-outdoors",
+    "hobby-art",
+    "ui-character",
+    "places-art",
+    "town-art",
+    "ui-hobby-play"
+  ])
+    run(`src/${file}.js`);
+  if (mobility)
+    vm.runInContext(`globalThis.practiceAvatarProfile = { ...avatarKit.sanitize({}), mobility: ${JSON.stringify(mobility)} }`, page);
+  return { page, run };
+}
+
+/** Goes through a trip. Each step has its words, its picture and what can be touched. */
+function walk(name, mobility) {
+  const trip = TRIPS[name],
+    loader = require("../src/loader.js"),
+    { page, run } = world(mobility),
+    steps = [];
+  let act,
+    words = "";
+  page.tellSteps = {
+    open: () => ({
+      stage: new Node("div"),
+      side: new Node("div"),
+      keys: new Node("details"),
+      dialog: new Node("dialog"),
+      tell: t => (words = t)
+    }),
+    travelPicture(stage, keys, press) {
+      act = press;
+      return (label, art, targets) => steps.push({ label, art, targets });
+    },
+    played() {}
+  };
+  vm.runInContext("Object.assign(hobbyPlay, tellSteps)", page);
+  // The groups it needs, except those that are here already.
+  for (const group of loader.order(name).filter(g => g !== "hobbyBase" && g !== "townArt")) loader.lazy[group].forEach(run);
+  vm.runInContext(trip.open + "()", page);
+  steps[0].words = words;
+  for (const press of trip.presses.split(" ")) {
+    const before = steps.length;
+    act(press);
+    if (steps.length === before) throw Error(`${name}: "${press}" doesn't lead on. It says: ${words}`);
+    steps.at(-1).words = words;
+  }
+  return steps;
+}
+
+/** Where the dark label of a touch area is, as hobbyPlay.travelPicture draws it. */
+function labelBox({ tag, x, y, w, h, tx = x + w / 2, ty = y + h / 2 }) {
+  if (!tag) return null;
+  const width = Math.min(w - 6, Math.max(98, tag.length * 20 + 26));
+  return { left: tx - width / 2, right: tx + width / 2, top: ty - 34, bottom: ty + 34, tight: tag.length * 20 > width };
+}
+/** What someone would notice: too small for a finger, outside the picture, or two labels on top of each other. */
+function problems(step) {
+  const found = [],
+    labels = step.targets.map(t => [t.name, labelBox(t)]).filter(([, box]) => box);
+  for (const t of step.targets) {
+    if (Math.min(t.w, t.h) < FINGER) found.push(`"${t.name}" is too small for a finger (${t.w} by ${t.h}, needs ${FINGER})`);
+    if (t.x < 0 || t.y < 0 || t.x + t.w > WIDE || t.y + t.h > HIGH) found.push(`"${t.name}" goes outside the picture`);
+  }
+  labels.forEach(([name, a], i) => {
+    if (a.left < 0 || a.right > WIDE || a.top < 0 || a.bottom > HIGH) found.push(`The label of "${name}" is cut off`);
+    if (a.tight) found.push(`The label of "${name}" is too long for its area`);
+    for (const [other, b] of labels.slice(i + 1))
+      if (a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom)
+        found.push(`The labels of "${name}" and "${other}" overlap`);
+  });
+  return found;
+}
+
+/** All steps in one picture, three in a row, with their words. */
+function sheet(steps) {
+  const safe = t => t.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+  const label = t => {
+    const b = labelBox(t);
+    return b
+      ? `<rect x="${b.left}" y="${b.top}" width="${b.right - b.left}" height="68" rx="24" fill="#16344c" stroke="#ffdc76" stroke-width="6"/><text x="${(b.left + b.right) / 2}" y="${b.top + 46}" text-anchor="middle" font-size="36" font-weight="700" fill="#fff">${safe(t.tag)}</text>`
+      : `<rect x="${t.x}" y="${t.y}" width="${t.w}" height="${t.h}" fill="none" stroke="#d1006f" stroke-width="3" stroke-dasharray="10 8"/>`;
+  };
+  const cells = steps.map(
+    (s, i) =>
+      `<g transform="translate(${(i % 3) * (WIDE + 20)} ${Math.floor(i / 3) * (HIGH + 70)})"><svg width="${WIDE}" height="${HIGH}" viewBox="0 0 ${WIDE} ${HIGH}">${s.art}${s.targets.map(label).join("")}</svg><text x="6" y="${HIGH + 34}" font-size="24">${i + 1}. ${safe(s.words)}</text></g>`
+  );
+  const w = 3 * (WIDE + 20),
+    h = Math.ceil(steps.length / 3) * (HIGH + 70);
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" font-family="sans-serif"><rect width="${w}" height="${h}" fill="#fff"/>${cells.join("")}</svg>\n`;
+}
+
+module.exports = { TRIPS, walk, problems };
+if (require.main === module) {
+  const [, , name, mobility] = process.argv;
+  if (!TRIPS[name]) {
+    console.log("Which one? " + Object.keys(TRIPS).join(", "));
+    process.exit(1);
+  }
+  const steps = walk(name, mobility),
+    file = `steps-${name}.svg`;
+  steps.forEach((s, i) => {
+    console.log(
+      `${i + 1}. ${s.words}\n   ${s.targets.map(t => t.name + (t.tag ? ` [${t.tag}]` : " [no label: the pink dashes]")).join(" · ")}`
+    );
+    for (const p of problems(s)) console.log("   LOOK: " + p);
+  });
+  fs.writeFileSync(file, sheet(steps));
+  console.log(`\nThe picture is in ${file}. Look at it, then delete it.`);
+}

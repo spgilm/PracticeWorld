@@ -877,6 +877,7 @@ None of these run on the site. They build it, check it, or make lists and media.
 | [demo-scenes.js](../scripts/demo-scenes.js) | The words in the tour video (roadmap item 93). case-study.html shows the same words as a transcript; tests/demo-video.test.js compares them. |
 | [demo-video.js](../scripts/demo-video.js) | Films the tour video for the case study page (roadmap item 93). Runs in GitHub Actions against the built site on port 8000. The app plays inside a frame with a caption band under it, so captions never cover the app. |
 | [dialogue-index.js](../scripts/dialogue-index.js) | Writes src/dialogue-index.js: which file holds each recorded line, so the app knows a recording exists before the (large) file loads. Run it after the recordings change. |
+| [draw-steps.js](../scripts/draw-steps.js) | Draws every step of a trip (Cross the street, Ride the bus, Take the elevator) into one picture, without a browser, and lists what is wrong with it. |
 | [fetch-photos.js](../scripts/fetch-photos.js) | Finds photo candidates for the free photo pack (roadmap item 85). Runs only in the manual "Fetch photo candidates" GitHub Actions workflow. |
 | [generate-dialogue.js](../scripts/generate-dialogue.js) | Development-only authored voice generation. Never run with participant input or regenerate immutable shards as part of routine maintenance. |
 | [install-browsers.sh](../scripts/install-browsers.sh) | Installs the browsers a workflow needs. Ubuntu's package server is sometimes so slow that a job hangs until its own time limit, so each try has a few minutes. |
