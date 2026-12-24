@@ -57,13 +57,46 @@ test("the lunch conversation and a town adventure keep every sentence and every 
     return {text:node.text,labels:node.choices.map(c=>c.label)};
   });
   await checkText(talk.locator(".chat-bubble > span").last(),first.text);
-  await reveal(talk.locator(".chat-actions"),first.labels);
-  await checkText(talk.locator(".chat-bubble.is-mine > span").last(),first.labels.at(-1));
+  // Lunch starts with exactly two replies. Neither should be hidden behind a pager.
+  expect(first.labels).toHaveLength(2);
+  const answers=talk.locator(".chat-actions");
+  for(const label of first.labels) await expect(answers.locator("button").filter({hasText:label}).first()).toBeVisible();
+  await expect(answers.getByText("More choices",{exact:true})).toHaveCount(0);
+  await answers.locator("button").filter({hasText:first.labels[1]}).first().click();
+  await checkText(talk.locator(".chat-bubble.is-mine > span").last(),first.labels[1]);
+
+  // Exercise the same renderer with a longer turn, without changing anyone's conversation.
+  const extra=await page.evaluate(()=>{
+    const script=conversations.find("cv-lunch");
+    const start=practiceEngine.begin(script).node, node=script.nodes[start];
+    const box=document.createElement("div");
+    box.id="long-turn";
+    document.querySelector("dialog.conversations[open]").append(box);
+    const text="Lunch is ready. Where would you like to sit?";
+    const labels=["At this table","Outside","At the window","I want a quiet spot"];
+    const choices=labels.map(label=>({...node.choices[0],label}));
+    chatPlayer(box,{...script,id:"lunch-test",nodes:{...script.nodes,[start]:{...node,text,choices}}});
+    return {text,labels};
+  });
+  const longer=talk.locator("#long-turn");
+  await checkText(longer.locator(".chat-bubble > span").last(),extra.text);
+  await expect(longer.locator(".chat-bubble .one-line")).toHaveCount(2);
+  await reveal(longer.locator(".chat-actions"),extra.labels);
+  await checkText(longer.locator(".chat-bubble.is-mine > span").last(),extra.labels.at(-1));
   const scene=await page.evaluate(async()=>{
     document.querySelector("dialog.conversations[open]").close();
     await practiceDoors.load("adventures");
     home();
-    const options=["picnic","market","library","concert"].map(id=>adventureKit.start(id)).filter(a=>adventureKit.situation(a).choices.length>2);
+    const options=[];
+    for(const id of ["picnic","market","library","concert"]){
+      let a=adventureKit.start(id);
+      for(let n=0;n<adventureKit.get(id).steps.length && !a.done;n++){
+        if(adventureKit.situation(a).choices.length>2) options.push(a);
+        const picked=adventureKit.transition(a,{type:"choose",index:0});
+        if(picked.done) break;
+        a=adventureKit.transition(picked,{type:"next"});
+      }
+    }
     const length=a=>readingLevel.lines(adventureKit.situation(a).prompt,readingLevel.current()).length;
     adventure=options.sort((a,b)=>length(b)-length(a))[0];
     mode="adventure"; render(); focusTitle();

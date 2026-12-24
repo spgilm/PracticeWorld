@@ -4,6 +4,10 @@
 
 This checkpoint covers the transfer from Claude through the Phase 8 Codex passes. [Current main](https://github.com/spgilm/PracticeWorld/commits/main/) and [GitHub Actions](https://github.com/spgilm/PracticeWorld/actions/workflows/test.yml?query=branch%3Amain) take priority over this snapshot. Read [CLAUDE.md](../../CLAUDE.md) for working preferences and [the full roadmap](../ROADMAP.md) for decisions.
 
+## Touch targets and reading coverage · December 24, 2026 (Codex)
+
+- Actions on 224c478 showed a clipped edge on Wait. Inset the signal and road targets, keeping full visibility and size checks. Lunch has two opening replies, so the browser checks both, then a separate four-reply example in the chat player and a longer adventure turn.
+
 ## Activity setup in Actions · December 24, 2026 (Codex)
 
 - On 9bcff9d the existing checks passed. All five new cases timed out waiting for a Home tile before opening the activity. Each starts with fresh storage and waits for its own entry point.

@@ -27,7 +27,7 @@ function openCrossStreet() {
       tx: 335,
       ty: 192
     };
-    const lane = (id, name, tag, x) => ({ id, name, tag, x, y: 165, w: 200, h: 268, ty: 369 });
+    const lane = (id, name, tag, x) => ({ id, name, tag, x: x + 8, y: 165, w: 184, h: 262, ty: 369 });
     switch (v.action) {
       case "stop":
         return [{ id: "stop", name: "Stop at the curb", tag: "Stop", x: 200, y: 310, w: 270, h: 124 }, go];
@@ -37,7 +37,7 @@ function openCrossStreet() {
         return [
           v.car === "turning"
             ? lane("wait", "Wait for the car", "Wait", 0)
-            : { id: "wait", name: "Wait for the signal", tag: "Wait", x: 470, y: 0, w: 248, h: 326, tx: 556, ty: 296 },
+            : { id: "wait", name: "Wait for the signal", tag: "Wait", x: 470, y: 8, w: 242, h: 318, tx: 556, ty: 296 },
           go
         ];
       case "left":
