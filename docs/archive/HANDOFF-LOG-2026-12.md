@@ -4,6 +4,10 @@
 
 This checkpoint covers the transfer from Claude through the Phase 8 Codex passes. [Current main](https://github.com/spgilm/PracticeWorld/commits/main/) and [GitHub Actions](https://github.com/spgilm/PracticeWorld/actions/workflows/test.yml?query=branch%3Amain) take priority over this snapshot. Read [CLAUDE.md](../../CLAUDE.md) for working preferences and [the full roadmap](../ROADMAP.md) for decisions.
 
+## Ride the bus · December 24, 2026 (Codex)
+
+- Added rides on routes 7 and 1, sharing just the route data with Travel training. Open from Out and about or above the three On the bus stories. A missed stop offers the existing story after getting off. Added rules, phone and keyboard coverage.
+
 ## Cross the street · December 24, 2026 (Codex)
 
 - Added four untimed crossings under Out and about, with the signal, curb, car and road as touch targets and matching buttons. The second traffic check repeats left, right, left. Added rules, phone and keyboard coverage.

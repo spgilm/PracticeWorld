@@ -203,6 +203,17 @@ function openTravelTraining() {
     const heading = el("h3", "On the bus");
     heading.tabIndex = -1;
     const list = el("div", undefined, "interview-questions");
+    const practice = button(
+      "Ride the bus",
+      () =>
+        practiceDoors.bring("rideBus", () => {
+          dialog.close();
+          openRideBus();
+        }),
+      "lesson-entry"
+    );
+    practice.prepend(sceneWithPeople("busride", "practice-thumbnail", ["Player", "Nia"]));
+    list.append(practice);
     for (const id of ["bus-late", "missed-stop", "rideshare"]) {
       const story = jobCommunity.stories.find(s => s.id === "skill-" + id);
       const entry = button(

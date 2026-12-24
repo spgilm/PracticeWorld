@@ -1,0 +1,54 @@
+/** The ride opens from both travel screens and supports touch and keyboard on a phone. */
+"use strict";
+const {test,expect}=require("@playwright/test"), routes=require("./routes.js");
+test.use({viewport:{width:390,height:844},hasTouch:true,reducedMotion:"reduce"});
+test.beforeEach(async ({page})=>{
+  await page.goto("/");
+  await page.waitForFunction(()=>typeof openRideBus==="function");
+});
+
+test("let the wrong bus go and recover after a missed stop",async ({page})=>{
+  expect(await routes.open(page,"tile:ride-bus")).toBe(true);
+  const screen=page.locator("dialog.ride-bus[open]");
+  const tap=async id=>{
+    const area=screen.locator('[data-tap="'+id+'"]').last();
+    await area.scrollIntoViewIfNeeded();
+    await expect(area).toBeInViewport({ratio:1});
+    const box=await area.boundingBox();
+    expect(Math.min(box.width,box.height)).toBeGreaterThanOrEqual(44);
+    await area.tap();
+  };
+  await tap("watch"); await tap("board");
+  await expect(screen.locator(".hobby-say")).toContainText("Let this one go");
+  for(const id of ["wait","board","pay","pole","ride"]) await tap(id);
+  await expect(screen.locator(".hobby-say")).toContainText("Ring now");
+  for(const id of ["ring","ride","off"]) await tap(id);
+  await expect(screen.locator(".hobby-say")).toContainText("Job Center");
+  const story=screen.getByRole("button",{name:"I missed my bus stop"});
+  await story.scrollIntoViewIfNeeded();
+  await expect(story).toBeInViewport({ratio:1});
+  await story.tap();
+  await expect(screen).toHaveCount(0);
+});
+
+test("start above the three stories and ride both routes by keyboard",async ({page})=>{
+  expect(await routes.open(page,"fn:openTravelTraining")).toBe(true);
+  const training=page.locator("dialog[open]").last();
+  await training.getByText("On the bus",{exact:true}).first().press("Enter");
+  const entries=training.locator(".interview-questions button");
+  await expect(entries).toHaveCount(4);
+  await expect(entries.first()).toContainText("Ride the bus");
+  await entries.first().press("Enter");
+  const screen=page.locator("dialog.ride-bus[open]"), keys=screen.locator(".hobby-keys");
+  await keys.locator("summary").focus();
+  if(!await keys.evaluate(k=>k.open)) await page.keyboard.press("Enter");
+  await page.keyboard.press("Tab");
+  for(const id of ["watch","wait","board","pay","usual","ring","ride","off","next","watch","board","pay","usual","seat","ride","ride","ring","ride","off"]){
+    const target=keys.locator('[data-action="'+id+'"]');
+    if(!await target.evaluate(b=>b===document.activeElement)) await page.keyboard.press("Tab");
+    await expect(target).toBeFocused();
+    await page.keyboard.press("Enter");
+    if(id==="usual" && (await screen.locator(".hobby-side h3").textContent()).includes("Route 1")) await expect(screen.locator(".hobby-say")).toContainText("Someone is sitting here");
+  }
+  await expect(screen.locator(".hobby-say")).toContainText("You got off at Clinic.");
+});

@@ -360,6 +360,13 @@ A file named `ui-….js` draws screens. The others hold rules, words or pictures
 | [cross-street.js](../src/cross-street.js) | Four untimed crossings. Only the player's choices move the signal, people or car. |
 | [ui-cross-street.js](../src/ui-cross-street.js) | Touch the curb, pole, signal, traffic and crosswalk or use their matching buttons. |
 
+### `rideBus`
+
+| File | What it is |
+| --- | --- |
+| [ride-bus.js](../src/ride-bus.js) | Player-paced bus rides on the Travel training network. No clock or score. |
+| [ui-ride-bus.js](../src/ui-ride-bus.js) | A bus stop and interior with matching picture, keyboard and switch choices. |
+
 ### Paint studio (`paintStudio`)
 
 | File | What it is |
@@ -720,11 +727,16 @@ A file named `ui-….js` draws screens. The others hold rules, words or pictures
 | [interview.js](../src/interview.js) | Interview studio content and plain-language answer feedback. Pure data and functions; nothing is sent anywhere. |
 | [ui-interview.js](../src/ui-interview.js) | Interview studio: practice questions with starters and feedback, a mock interview, and a printable strengths sheet. |
 
-### Travel training (`travel`)
+### `travelRoutes`
 
 | File | What it is |
 | --- | --- |
 | [travel.js](../src/travel.js) | Travel training: a small fictional bus network with two routes, timetables and a trip planner. Pure functions. |
+
+### Travel training (`travel`)
+
+| File | What it is |
+| --- | --- |
 | [ui-travel.js](../src/ui-travel.js) | Travel training: plan a bus trip on a map, read a timetable, and practice what to do on the bus. Fictional town. |
 
 ### Money, my meeting and feelings (`practice`)

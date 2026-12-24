@@ -76,7 +76,16 @@ const pageTopics = (() => {
       title: "Out and about",
       scene: "out-in-town",
       icon: "bus",
-      tiles: [["stories-out", STORIES], ["out-in-town", TRY], "cross-street", "travel-training", "grocery-trip", "time", "place-sounds"]
+      tiles: [
+        ["stories-out", STORIES],
+        ["out-in-town", TRY],
+        "cross-street",
+        "ride-bus",
+        "travel-training",
+        "grocery-trip",
+        "time",
+        "place-sounds"
+      ]
     },
     {
       id: "money",

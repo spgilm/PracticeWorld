@@ -6,7 +6,7 @@ Sizes are what a visitor downloads: without comments, and after compression. The
 
 | At the start | Files | Size | Compressed |
 | --- | --- | --- | --- |
-| Scripts | 89 (joined into 4) | 582.3 KB | 186.3 KB |
+| Scripts | 89 (joined into 4) | 582.6 KB | 186.4 KB |
 | Styles | 11 (joined into 1) | 262.7 KB | 53.4 KB |
 
 | Group | Loads first | Files | Size | Compressed |
@@ -19,7 +19,7 @@ Sizes are what a visitor downloads: without comments, and after compression. The
 | **personalRooms** | – | [ui-personal.js](../src/ui-personal.js) | 8.4 KB | 3.0 KB |
 | **stickerBook** | – | [ui-sticker-book.js](../src/ui-sticker-book.js) | 1.1 KB | 0.6 KB |
 | **comfort** | – | [ui-comfort.js](../src/ui-comfort.js) | 6.4 KB | 2.6 KB |
-| **search** | – | [search-index.js](../src/search-index.js), [search-list.js](../src/search-list.js), [ui-search.js](../src/ui-search.js) | 73.2 KB | 20.0 KB |
+| **search** | – | [search-index.js](../src/search-index.js), [search-list.js](../src/search-list.js), [ui-search.js](../src/ui-search.js) | 73.3 KB | 20.0 KB |
 | **linkCode** | – | [link-code.js](../src/link-code.js) | 1.2 KB | 0.6 KB |
 | **switchKeyboard** | – | [switch-keyboard.js](../src/switch-keyboard.js), [ui-switch-keyboard.js](../src/ui-switch-keyboard.js) | 8.1 KB | 3.4 KB |
 | **storyMaker** | player, linkCode | [story-maker.js](../src/story-maker.js), [ui-story-maker.js](../src/ui-story-maker.js) | 17.7 KB | 6.4 KB |
@@ -40,6 +40,7 @@ Sizes are what a visitor downloads: without comments, and after compression. The
 | **mosaicTable** | hobbyBase, mosaic | [ui-mosaic.js](../src/ui-mosaic.js) | 3.9 KB | 1.7 KB |
 | **pottedPlants** | hobbyBase | [potted-plants.js](../src/potted-plants.js), [ui-potted-plants.js](../src/ui-potted-plants.js) | 11.2 KB | 4.6 KB |
 | **crossStreet** | hobbyBase | [cross-street.js](../src/cross-street.js), [ui-cross-street.js](../src/ui-cross-street.js) | 5.2 KB | 2.1 KB |
+| **rideBus** | hobbyBase, townArt, travelRoutes | [ride-bus.js](../src/ride-bus.js), [ui-ride-bus.js](../src/ui-ride-bus.js) | 7.7 KB | 3.1 KB |
 | **paintStudio** | picks, paint | [ui-paint.js](../src/ui-paint.js) | 9.8 KB | 3.6 KB |
 | **jigsaw** | picks, townArt | [jigsaw.js](../src/jigsaw.js), [ui-jigsaw.js](../src/ui-jigsaw.js) | 11.0 KB | 4.5 KB |
 | **words** | picks | [word-games.js](../src/word-games.js), [ui-word-games.js](../src/ui-word-games.js) | 14.7 KB | 5.3 KB |
@@ -80,7 +81,8 @@ Sizes are what a visitor downloads: without comments, and after compression. The
 | **workMore** | work, practice | [work-week.js](../src/work-week.js), [pay-basics.js](../src/pay-basics.js), [job-site.js](../src/job-site.js), [ui-work-more.js](../src/ui-work-more.js) | 36.8 KB | 13.5 KB |
 | **business** | picks | [small-business.js](../src/small-business.js), [ui-small-business.js](../src/ui-small-business.js) | 11.7 KB | 4.8 KB |
 | **interview** | picks | [interview-studio.js](../src/interview-studio.js), [interview.js](../src/interview.js), [ui-interview.js](../src/ui-interview.js) | 19.9 KB | 7.0 KB |
-| **travel** | stories | [travel.js](../src/travel.js), [ui-travel.js](../src/ui-travel.js) | 10.1 KB | 4.0 KB |
+| **travelRoutes** | – | [travel.js](../src/travel.js) | 3.6 KB | 1.5 KB |
+| **travel** | stories, travelRoutes | [ui-travel.js](../src/ui-travel.js) | 6.8 KB | 2.7 KB |
 | **practice** | – | [money.js](../src/money.js), [ui-money.js](../src/ui-money.js), [meeting.js](../src/meeting.js), [ui-meeting.js](../src/ui-meeting.js), [feelings.js](../src/feelings.js), [ui-feelings.js](../src/ui-feelings.js) | 22.2 KB | 7.7 KB |
 | **stepVideo** | – | [video-store.js](../src/video-store.js), [ui-step-video.js](../src/ui-step-video.js) | 4.7 KB | 2.0 KB |
 | **setup** | – | [backup.js](../src/backup.js), [ui-backup.js](../src/ui-backup.js), [saved-things.js](../src/saved-things.js), [ui-saved-things.js](../src/ui-saved-things.js), [share-setup.js](../src/share-setup.js), [ui-share-setup.js](../src/ui-share-setup.js), [setup-wizard.js](../src/setup-wizard.js), [ui-setup-wizard.js](../src/ui-setup-wizard.js) | 23.1 KB | 7.9 KB |

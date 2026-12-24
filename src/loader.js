@@ -91,6 +91,7 @@ const practiceLoader = (() => {
     mosaicTable: ["src/ui-mosaic.js"],
     pottedPlants: ["src/potted-plants.js", "src/ui-potted-plants.js"],
     crossStreet: ["src/cross-street.js", "src/ui-cross-street.js"],
+    rideBus: ["src/ride-bus.js", "src/ui-ride-bus.js"],
     paintStudio: ["src/ui-paint.js"],
     jigsaw: ["src/jigsaw.js", "src/ui-jigsaw.js"],
     words: ["src/word-games.js", "src/ui-word-games.js"],
@@ -225,7 +226,8 @@ const practiceLoader = (() => {
     workMore: ["src/work-week.js", "src/pay-basics.js", "src/job-site.js", "src/ui-work-more.js"],
     business: ["src/small-business.js", "src/ui-small-business.js"],
     interview: ["src/interview-studio.js", "src/interview.js", "src/ui-interview.js"],
-    travel: ["src/travel.js", "src/ui-travel.js"],
+    travelRoutes: ["src/travel.js"],
+    travel: ["src/ui-travel.js"],
     practice: ["src/money.js", "src/ui-money.js", "src/meeting.js", "src/ui-meeting.js", "src/feelings.js", "src/ui-feelings.js"],
     stepVideo: ["src/video-store.js", "src/ui-step-video.js"],
     setup: [
@@ -302,6 +304,7 @@ const practiceLoader = (() => {
     mosaicTable: ["hobbyBase", "mosaic"],
     pottedPlants: ["hobbyBase"],
     crossStreet: ["hobbyBase"],
+    rideBus: ["hobbyBase", "townArt", "travelRoutes"],
     jigsaw: ["picks", "townArt"],
     words: ["picks"],
     together: ["picks"],
@@ -328,7 +331,7 @@ const practiceLoader = (() => {
     workMore: ["work", "practice"],
     business: ["picks"],
     interview: ["picks"],
-    travel: ["stories"],
+    travel: ["stories", "travelRoutes"],
     demo: ["tools", "interview", "practice"]
   };
   /** A group and everything it needs, in loading order, each once. */
