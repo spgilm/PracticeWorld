@@ -32,7 +32,7 @@ for(const [round,trip] of R.trips.entries()){
     assert.equal(R.view(state).next,T.stops[trip.to]);
     if(miss){
       tap("ride");
-      assert.equal(R.view(state).words,"Ring now, and get off at the next one.");
+      assert.equal(R.view(state).words,"That was "+T.stops[trip.to]+", your stop. It’s OK. Ring now, and get off at the next one.");
       stays("ride");
     }
     const before=state.index;

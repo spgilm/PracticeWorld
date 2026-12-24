@@ -34,7 +34,7 @@ const rideBus = (() => {
           ? "Your usual seat is taken. Choose a free seat or hold the pole."
           : "Pick a free seat or hold the pole.",
       ride: missed
-        ? "Ring now, and get off at the next one."
+        ? "That was " + goal + ", your stop. It’s OK. Ring now, and get off at the next one."
         : ready
           ? "Next is " + next + ". Press the red button to ring for your stop."
           : "Next is " + next + ". Your stop is " + goal + ".",
