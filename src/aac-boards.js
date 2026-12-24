@@ -303,8 +303,8 @@ const aacBoards = (() => {
   const near = {
     cafe: ["cafe", "restaurant", "cafeteria"],
     store: ["store", "checkout", "thrift", "thriftstore", "laundromat"],
-    bus: ["bus", "street", "station", "trainstation"],
-    work: ["office", "warehouse", "stock", "kitchen", "carwash", "mailroom", "hotelroom", "kennel", "sortline"],
+    bus: ["bus", "stop", "busride", "street", "crossing", "pickup", "station", "trainstation"],
+    work: ["office", "breakroom", "warehouse", "stock", "kitchen", "carwash", "mailroom", "hotelroom", "kennel", "sortline"],
     doctor: ["doctor", "dentist", "pharmacy", "urgentcare", "hospital", "clinic", "eyeclinic", "ward"],
     home: ["home", "hallway"],
     desk: ["bank", "idoffice", "leasing", "postoffice", "townhall"],

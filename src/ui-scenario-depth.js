@@ -31,7 +31,7 @@ function openScenarioFollowup(id, trigger, previous = "", staff = false, place =
     heading.tabIndex = -1;
     // Where the story was, when it had a picture. The words then stand beside it on a laptop.
     const { scene, words } = storySpread(page, heading);
-    if (place) scene.append(sceneWithPeople(place.setting, "role-scene", place.cast, practiceSky.at()));
+    if (place) scene.append(sceneWithPeople(place.setting, "role-scene", place.cast, place.sky || practiceSky.at()));
     if (previous && path.length === 1) {
       const recap = el("details");
       recap.append(el("summary", t("Previous outcome")), el("p", previous));

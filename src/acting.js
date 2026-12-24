@@ -65,6 +65,7 @@ const acting = (() => {
   }
   /** Words that tell the time of day. The first that fits wins. */
   const times = [
+    ["evening", /\b(?:getting|almost) dark\b/i],
     ["night", /\b(?:night|midnight|dark|(?:9|1[01])(?::\d\d)? ?p\.?m)\b/i],
     ["evening", /\b(?:evening|sunset|dinner|movie starts|(?:[5-8])(?::\d\d)? ?p\.?m)\b/i],
     ["morning", /\b(?:morning|breakfast|wake up|woke up|(?:[5-9])(?::\d\d)? ?a\.?m)\b/i],
@@ -75,7 +76,7 @@ const acting = (() => {
   ];
   const timeOf = text => times.find(([, cue]) => cue.test(text || ""))?.[0] || null;
   /**
-   * The time of day in a story's pictures. The story's own `hour` or its start says it, or a line such as "The next morning" or "It’s 10 pm" does.
+   * The time of day in a story's pictures. The story's own `hour` or its start says it, or a step does: its `hour`, "The next morning" or "It’s 10 pm".
    * Without a clue it is day, so a trip to work doesn't happen under the moon because someone plays late.
    * @param {object} story
    * @param {string[]} walked Steps so far, from the first to the last.
@@ -84,12 +85,28 @@ const acting = (() => {
   function hour(story, walked) {
     let phase = story.hour || timeOf([story.card, story.nodes[story.start].text].filter(Boolean).join(" ")) || "day";
     for (const id of walked) {
-      const node = story.nodes[id];
-      if (node.time) phase = timeOf(node.time) || phase;
-      else if (/\bIt[’']s (?:\d|dark|midnight|late\b|the middle of the night)/.test(node.text)) phase = timeOf(node.text) || phase;
+      const { hour, time, text } = story.nodes[id],
+        now = /\bIt[’']s (?:\d|(?:getting |almost )?dark|midnight|late\b|the middle of the night)[^,.]*/.exec(text);
+      phase = hour || timeOf(time) || (now && timeOf(now[0])) || phase;
     }
     return phase;
   }
-  return { read, speaker, timeOf, hour };
+  /**
+   * Where a story is after the steps so far, who is there and the season its words speak of. A later step can move somewhere else.
+   * @param {object} story
+   * @param {string[]} walked Ids of the steps, from the first to the last.
+   * @returns {{setting:string,cast:string[],season:string|undefined}}
+   */
+  function where(story, walked) {
+    let { setting, season, cast = [] } = story;
+    for (const id of walked) {
+      const node = story.nodes[id];
+      setting = node.at || setting;
+      season = node.season || season;
+      cast = node.with || cast;
+    }
+    return { setting, cast, season };
+  }
+  return { read, speaker, timeOf, hour, where };
 })();
 if (typeof module === "object" && module.exports) module.exports = acting;

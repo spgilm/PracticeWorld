@@ -9,7 +9,9 @@ This checkpoint covers the transfer from Claude through the Phase 8 Codex passes
 - ChatGPT reviewed `17ce428` and changed nothing. [The review](../REVIEW-2026-12-24.md) has each point and what came of it.
 - `e2835a4`: loading, leaving, offline, short lines, the helpers in every window, two settings that shared one key, the guided visit and the number of tests. Three of nine jobs failed. Two failures were worth having: titles broke their words on a 320 pixel phone, and Home didn't fit on one screen any more.
 - `70a05a5`: both fixed, and the helpers are in each window only once.
-- `a21b8ff`: a shorter first visit, work stories first on a phone, and offline tests that are really offline.
+- `a21b8ff` and `9be5eb9`: a shorter first visit, work stories first on a phone, and offline tests that are really offline. All nine jobs passed, and it went live.
+- `12d2f58`: checking the live site by hand found the guided visit broken at its second stop on a phone. It had been like that for days.
+- The commit after it: pictures that say what the words say, with five new scenes. Someone who can't read the text saw a bus standing at the stop in "The bus is late".
 
 ## A lighter start · December 23, 2026, late evening (Claude)
 

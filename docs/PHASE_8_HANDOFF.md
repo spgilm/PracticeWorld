@@ -28,6 +28,8 @@ For whoever works on this next. It says how things are **now**. What each sessio
 - **Clear nothing on the way out before the next screen is ready.** `returnFromVenue(done)` runs `done` when someone has really left.
 - **An activity window has Talk and Quiet at its top.** `dayWorkspace.open(title)` puts them there. Settings and staff windows say `{ tools: false }`.
 - **"Short lines" never leaves words out.** `readingLevel.lines` only splits.
+- **A story's picture says the same as its words.** Someone may read only the picture. A step in another place has `at` (and `with` for who is there), and `season` or `hour` when the words speak of the weather or the time. [`src/story-looks.js`](../src/story-looks.js) has these for older stories, and `tests/story-looks.test.js` finds the ones that don't fit.
+- **"Visible" isn't "looks right".** A card one letter wide is visible. Measure what matters, or look at the live site at phone size.
 - **Test counts come from a real run**, in `scripts/test-counts.json`. Put in newer numbers now and then. The pages and the README round them down.
 
 **The next job:** nothing is promised. Ask Sean, or take the next line from **Next** at the end of this page.
@@ -47,6 +49,7 @@ Plain HTML, CSS and JavaScript, no framework. The scripts are classic deferred s
 | To add | Do this |
 | --- | --- |
 | **A story** | Its text in one of the `src/stories-*.js` files, following [the writing guide](AUTHORING.md), and a line in `src/scenario-depth.js`. The second word there has to be a kind that already exists (travel, home, work, money, health and so on) |
+| **A place, weather or hour for a story's picture** | `at`, `with`, `season` and `hour` on the step, or a line in `src/story-looks.js`. Outdoor scenes are in `src/places-outdoors.js` (`stop` has no bus, `bus` has one), rooms in `src/town-art.js` |
 | **Another way a story can go** | `src/story-paths-*.js`, not the story's first version. `or` gives a choice a second response. `wayFor` in `src/engine.js` picks it, and it is never random |
 | **A hands-on activity** | An entry in one of the `src/kits-*.js` files. `src/ui-kit-kinds.js` draws all seven kinds |
 | **A job** | A routine in `src/day.js` with its story in `practiceTargets`, pictures in `src/symbols.js`, a card in `src/careers.js`, a task in `src/job-tasks.js`, and a line in `handsOnTask` in `src/ui-job-community.js` |

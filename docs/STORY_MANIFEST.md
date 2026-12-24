@@ -16,11 +16,11 @@ Each row: how long the story is, where it happens, who is in it, which talk boar
 
 | Story | Choices | Endings | Places | People | Talk board | Also |
 | --- | --- | --- | --- | --- | --- | --- |
-| My first day at work | 5–6 | 3 | store | Walt, Lee | store | V D F |
+| My first day at work | 5–6 | 3 | store, breakroom | Walt, Lee | store, work | V D F |
 | Follow three-step directions | 2–4 | 3 | warehouse | Pat | work | V D F |
 | I finished my task early | 2–3 | 4 | store | Walt | store | V F |
 | I made a mistake at work | 2–4 | 4 | store | Morgan | store | V F |
-| A coworker keeps teasing me | 2–6 | 4 | warehouse | Casey | work | V F |
+| A coworker keeps teasing me | 2–6 | 4 | breakroom | Casey | work | V F |
 | Help a customer | 2–6 | 4 | store | Rosa | store | V F |
 | Call in sick | 2–5 | 4 | home, store | Walt | home, store | V F |
 | Stay safe at work | 2–4 | 6 | warehouse, office | Drew | work | V F |
@@ -32,7 +32,7 @@ Each row: how long the story is, where it happens, who is in it, which talk boar
 | --- | --- | --- | --- | --- | --- | --- |
 | Check my pay | 2–3 | 3 | office | Jamie | work | V F |
 | Deposit my paycheck | 2–4 | 6 | bank, home | Jordan | desk, home | V D F |
-| Pick up my medicine | 2–4 | 5 | store, home, clinic | Pat, Priya | store, home, doctor | V D F |
+| Pick up my medicine | 2–4 | 5 | pharmacy, home, clinic | Pat, Priya | doctor, home | V D F |
 
 ## Health
 
@@ -49,16 +49,16 @@ Each row: how long the story is, where it happens, who is in it, which talk boar
 
 | Story | Choices | Endings | Places | People | Talk board | Also |
 | --- | --- | --- | --- | --- | --- | --- |
-| I missed my bus stop | 2–3 | 3 | bus | Drew | bus | V F |
-| The bus is late | 4–5 | 4 | bus | Riley | bus | V F |
-| Getting in a ride-share car | 2–4 | 4 | street | Drew | bus | V F |
+| I missed my bus stop | 2–3 | 3 | busride, stop | Drew | bus | V F |
+| The bus is late | 4–5 | 4 | stop, busride, warehouse | Riley | bus, work | V F |
+| Getting in a ride-share car | 2–4 | 4 | pickup, store | Drew | bus, store | V F |
 
 ## Emergencies
 
 | Story | Choices | Endings | Places | People | Talk board | Also |
 | --- | --- | --- | --- | --- | --- | --- |
 | Practice a 911 call | 2–4 | 5 | home | Jordan | home | V F |
-| The fire alarm goes off | 2–5 | 5 | office | Pat | work | V F |
+| The fire alarm goes off | 2–5 | 5 | office, street | Pat | work, bus | V F |
 | I lost my phone | 2–5 | 5 | street, home | Riley | bus, home | V F |
 | I’m lost | 2–4 | 3 | street | Casey | bus | V F |
 | A storm warning | 2–4 | 3 | home | Jordan | home | V F |
@@ -97,8 +97,8 @@ Each row: how long the story is, where it happens, who is in it, which talk boar
 | Story | Choices | Endings | Places | People | Talk board | Also |
 | --- | --- | --- | --- | --- | --- | --- |
 | Small talk | 2–3 | 5 | warehouse | Drew, Lee | work | V F |
-| Where do I sit at lunch? | 2–3 | 5 | cafe | Lee, Riley | cafe | V F |
-| Waiting for the microwave | 2–3 | 4 | cafe | Riley | cafe | V F |
+| Where do I sit at lunch? | 2–3 | 5 | breakroom | Lee, Riley | work | V F |
+| Waiting for the microwave | 2–3 | 4 | breakroom | Riley | work | V F |
 | My supervisor gives me feedback | 3–5 | 3 | warehouse | Drew | work | V F |
 | A coworker takes my task | 2–5 | 4 | warehouse | Lee, Drew | work | V F |
 
@@ -189,7 +189,7 @@ Each row: how long the story is, where it happens, who is in it, which talk boar
 
 | Story | Choices | Endings | Places | People | Talk board | Also |
 | --- | --- | --- | --- | --- | --- | --- |
-| Take a number and wait | 2–4 | 6 | idoffice | Omar | desk | F |
+| Take a number and wait | 2–4 | 6 | idoffice, home | Omar | desk, home | F |
 | Fill out the form | 2–3 | 6 | idoffice, home | Omar | desk, home | F |
 | Get my photo taken | 2–4 | 6 | idoffice, bank | Omar, Jordan | desk | F |
 | I forgot a document | 2–3 | 6 | idoffice | Omar | desk | F |
@@ -200,7 +200,7 @@ Each row: how long the story is, where it happens, who is in it, which talk boar
 | --- | --- | --- | --- | --- | --- | --- |
 | Check in at urgent care | 2–4 | 5 | urgentcare | Nia | doctor | F |
 | Say what's wrong | 2–4 | 6 | urgentcare | Priya | doctor | F |
-| A long wait | 2–4 | 6 | urgentcare | Kwame | doctor | F |
+| A long wait | 2–4 | 6 | urgentcare, home, street | Kwame | doctor, home, bus | F |
 | Understand my care instructions | 2–5 | 5 | urgentcare, home | Priya | doctor, home | F |
 
 ## Plans and group talk
@@ -243,7 +243,7 @@ Each row: how long the story is, where it happens, who is in it, which talk boar
 | --- | --- | --- | --- | --- | --- | --- |
 | Reporting a problem | 2–4 | 5 | store | Pat | store | F |
 | Asking for a day off | 2–5 | 6 | store, centerhall, home | Pat | store, center, home | F |
-| A schedule change I don't like | 2–3 | 7 | store, street, home | Pat | store, bus, home | F |
+| A schedule change I don't like | 2–3 | 7 | store, pickup, stop, home | Pat, Alex | store, bus, home | F |
 | Feedback: good and hard | 2–3 | 6 | store, bus | Pat | store, bus | F |
 | Asking when I'm confused | 2–4 | 5 | store | Pat | store | F |
 
@@ -317,7 +317,7 @@ Each row: how long the story is, where it happens, who is in it, which talk boar
 | Mean jokes at work | 2–5 | 3 | warehouse | Drew | work | F |
 | I told, and they didn’t listen | 2–4 | 4 | centerhall | Pat, Dana | center | F |
 | Mean messages | 2–4 | 3 | home | Jordan | home | F |
-| Someone bothers me on the bus | 2–5 | 3 | bus | Walt | bus | F |
+| Someone bothers me on the bus | 2–5 | 3 | busride, stop, street | Walt | bus | F |
 | I see someone being bullied | 2–3 | 3 | cafe | Mei, Alex | cafe | F |
 | A staff person is mean to me | 2–4 | 3 | home | Rosa | home | F |
 
@@ -326,8 +326,8 @@ Each row: how long the story is, where it happens, who is in it, which talk boar
 | Story | Choices | Endings | Places | People | Talk board | Also |
 | --- | --- | --- | --- | --- | --- | --- |
 | An officer asks me a question | 2–5 | 3 | street | Kwame | bus | F |
-| Lost, and an officer helps | 2–5 | 3 | park | Lena | outside | F |
-| I saw a car crash | 2–6 | 3 | street | Andre | bus | F |
+| Lost, and an officer helps | 2–5 | 3 | street, pickup | Lena | bus | F |
+| I saw a car crash | 2–6 | 3 | crossing | Andre | bus | F |
 | First responders at my home | 2–4 | 3 | home | Mei | home | F |
 
 ## Family life
@@ -345,8 +345,8 @@ Each row: how long the story is, where it happens, who is in it, which talk boar
 
 | Story | Choices | Endings | Places | People | Talk board | Also |
 | --- | --- | --- | --- | --- | --- | --- |
-| Meeting someone who might live with me | 2–4 | 3 | leasing | Omar | desk | F |
-| Looking at an apartment | 2–4 | 4 | leasing | Drew | desk | F |
+| Meeting someone who might live with me | 2–4 | 3 | home | Omar | home | F |
+| Looking at an apartment | 2–4 | 4 | home | Drew | home | F |
 | House rules that don’t feel fair | 2–4 | 3 | kitchen | Pat, Casey | work | F |
 
 ## Moving up, moving on
@@ -392,9 +392,9 @@ Each row: how long the story is, where it happens, who is in it, which talk boar
 | Story | Choices | Endings | Places | People | Talk board | Also |
 | --- | --- | --- | --- | --- | --- | --- |
 | Booking a ride | 2–4 | 5 | home, clinic | Pat | home, doctor | F |
-| Waiting for my ride | 2–3 | 3 | leasing | Morgan | desk | F |
+| Waiting for my ride | 2–3 | 3 | hallway, street, pickup | Morgan | home, bus | F |
 | I don’t need the ride | 2–4 | 5 | home | Pat | home | F |
-| My ride didn’t come | 2–4 | 3 | street | just you | bus | F |
+| My ride didn’t come | 2–4 | 3 | street, pickup | just you | bus | F |
 
 ## Being understood
 
@@ -403,7 +403,7 @@ Each row: how long the story is, where it happens, who is in it, which talk boar
 | They didn’t hear me | 2–4 | 5 | cafe | Mei | cafe | F |
 | They ask the wrong person | 2–4 | 6 | pharmacy | Priya, Rosa | doctor | F |
 | Too fast for me | 2–4 | 5 | clinic, home | Dana | doctor, home | F |
-| Was that a joke? | 2–3 | 5 | office | Casey | work | F |
+| Was that a joke? | 2–3 | 5 | breakroom | Casey | work | F |
 | Give me a minute | 2–3 | 7 | centerhall | Lena, Omar | center | F |
 | That’s not what I meant | 2–4 | 3 | store | Kwame | store | F |
 | I’m done talking now | 2–4 | 6 | hallway, home | Ray | home | F |
@@ -414,9 +414,9 @@ Hands-on activities: Try it yourself: shop, plan and sort.
 
 | Story | Choices | Endings | Places | People | Talk board | Also |
 | --- | --- | --- | --- | --- | --- | --- |
-| The store is out of it | 2–5 | 7 | store, checkout | Kwame | store | F |
-| I paid for it twice | 2–5 | 3 | checkout | Mei | store | F |
-| A table that works for me | 2–5 | 4 | restaurant | Rosa, Sofia | cafe | F |
+| The store is out of it | 2–5 | 7 | store, checkout, home | Kwame | store, home | F |
+| I paid for it twice | 2–5 | 3 | checkout, street, home | Mei | store, bus, home | F |
+| A table that works for me | 2–5 | 4 | restaurant, home | Rosa, Sofia | cafe, home | F |
 | The washers are broken | 2–3 | 5 | laundromat, home | Omar | store, home | F |
 | They still haven’t fixed it | 2–5 | 3 | home | Walt | home | F |
 | Whose turn is it? | 2–5 | 5 | kitchen | Omar | work | F |
@@ -432,13 +432,13 @@ Hands-on activities: Try it yourself: plan a trip and read the signs.
 
 | Story | Choices | Endings | Places | People | Talk board | Also |
 | --- | --- | --- | --- | --- | --- | --- |
-| Three stops, and one is closed | 2–5 | 4 | street, cafe | Nia | bus, cafe | F |
+| Three stops, and one is closed | 2–5 | 4 | street, cafe, home | Nia | bus, cafe, home | F |
 | Which way is easier? | 2–4 | 4 | street | Drew | bus | F |
 | The wrong platform | 2–5 | 3 | trainstation | Ray | bus | F |
-| I missed my connection | 2–4 | 3 | bus | Gus | bus | F |
-| The van went to the wrong door | 2–4 | 3 | street | Omar | bus | F |
-| Getting to my appointment | 2–5 | 3 | bus, clinic | Gus, Dana | bus, doctor | F |
-| Dark clouds | 2–4 | 3 | park | Rosa, Drew | outside | F |
+| I missed my connection | 2–4 | 3 | stop, busride, home, pickup | Gus | bus, home | F |
+| The van went to the wrong door | 2–4 | 3 | street, pickup | Omar | bus | F |
+| Getting to my appointment | 2–5 | 3 | stop, clinic | Gus, Dana | bus, doctor | F |
+| Dark clouds | 2–4 | 3 | park, centerhall | Rosa, Drew | outside, center | F |
 
 ## Joining in
 
@@ -452,7 +452,7 @@ Hands-on activities: Try it yourself: pick, plan and speak up.
 | What should I try? | 2–3 | 6 | centerhall | Casey | center | F |
 | Speaking at a town meeting | 2–3 | 4 | townhall | Dana | desk | F |
 | Voting my way | 2–5 | 3 | townhall | Jordan | desk | F |
-| The light is too short | 2–5 | 4 | street, home | Nia | bus, home | F |
+| The light is too short | 2–5 | 4 | crossing, home | Nia | bus, home | F |
 
 ## Getting along
 
@@ -481,7 +481,7 @@ Hands-on activities: Try it yourself: questions, papers and privacy.
 | My questions for the doctor | 2–4 | 4 | home, clinic | Dana | home, doctor | F |
 | Two things on Tuesday | 2–4 | 4 | home | just you | home | F |
 | What does “take it easy” mean? | 2–3 | 3 | clinic, home | Dana | doctor, home | F |
-| What I noticed | 2–5 | 3 | urgentcare | Priya | doctor | F |
+| What I noticed | 2–5 | 3 | urgentcare, home | Priya | doctor, home | F |
 | Who comes in with me? | 2–5 | 4 | clinic | Dana, Walt | doctor | F |
 | At the hospital desk | 2–4 | 3 | urgentcare | Nia | doctor | F |
 | I feel worse now | 3–4 | 3 | urgentcare | Nia | doctor | F |
@@ -497,7 +497,7 @@ Hands-on activities: Try it yourself: jobs, forms, pay and a month of money.
 | Story | Choices | Endings | Places | People | Talk board | Also |
 | --- | --- | --- | --- | --- | --- | --- |
 | A question I don’t want to answer | 2–4 | 4 | office | Pat | work | F |
-| A shift that fits | 2–6 | 3 | store, home, street | Pat | store, home, bus | F |
+| A shift that fits | 2–6 | 3 | store, breakroom, home, stop | Pat, Lee | store, work, home, bus | F |
 | My first week, day by day | 4–8 | 3 | warehouse | Lee | work | F |
 | The first idea didn’t help | 2–4 | 4 | warehouse | Pat | work | F |
 | I packed the wrong box | 2–3 | 3 | mailroom | Drew | work | F |
@@ -518,11 +518,11 @@ Hands-on activities: Try it yourself: an inbox, settings and permissions.
 | The $19 shoes | 2–4 | 5 | home | just you | home | F |
 | Before I post it | 2–3 | 4 | park, home | Nia, Drew | outside, home | F |
 | He won’t stop writing | 2–3 | 3 | home | just you | home | F |
-| The computer said so | 2–3 | 3 | bus, street | Gus | bus | F |
+| The computer said so | 2–3 | 3 | stop, home, theater | Gus | bus, home, theater | F |
 | It wrote it for me | 2–4 | 3 | library, home | Morgan | center, home | F |
 | My phone is so slow | 2–4 | 3 | home | just you | home | F |
 | Your parcel is waiting | 2–3 | 3 | home | just you | home | F |
-| I left my phone on the bus | 2–4 | 3 | street, home | just you | bus, home | F |
+| I left my phone on the bus | 2–4 | 3 | stop, home | just you | bus, home | F |
 
 ## Getting older, my way
 
@@ -561,7 +561,7 @@ Hands-on activities: Try it yourself: share costs and a home.
 | My neighbor is sick | 2–5 | 3 | hallway, store | Lena | home, store | F |
 | “Please don’t tell anyone” | 3 | 4 | cafe | Nia | cafe | F |
 | I said yes too many times | 2–4 | 4 | home | Omar | home | F |
-| Taking care of her cat | 3–4 | 3 | home, kitchen | Casey | home, work | F |
+| Taking care of her cat | 3–4 | 3 | home | Casey | home | F |
 | Someone asks me the way | 2–4 | 3 | street | just you | bus | F |
 | My friend has a seizure | 4–7 | 4 | centerhall | Andre | center | F |
 
@@ -575,7 +575,7 @@ Hands-on activities: Try it yourself: what staff may do, and a backup plan.
 | Someone new is at my door | 2–4 | 4 | hallway | Drew | home | F |
 | Nobody came this morning | 2–3 | 3 | home | just you | home | F |
 | I want someone else to help me | 2–4 | 4 | office | Taylor | work | F |
-| She’s on her phone again | 2–5 | 3 | park | Casey | outside | F |
+| She’s on her phone again | 2–5 | 3 | park, home | Casey | outside, home | F |
 | Are we friends? | 3–4 | 3 | home | Kwame | home | F |
 | “Can you lend me twenty?” | 2–5 | 4 | home | Drew | home | F |
 | What’s in my plan? | 2–4 | 4 | office | Taylor | work | F |
@@ -606,7 +606,7 @@ Hands-on activities: Try it yourself: how I learn, and a note for the next shift
 | The new time clock | 2–4 | 4 | warehouse | Omar | work | F |
 | I talk with my device here | 2–3 | 5 | store | Drew, Pat | store | F |
 | My coach comes less now | 2–3 | 6 | warehouse | Robin, Pat | work | F |
-| Everyone’s going out after work | 2–4 | 6 | hallway, restaurant | Alex, Taylor | home, cafe | F |
+| Everyone’s going out after work | 2–4 | 6 | hallway, restaurant, park | Alex, Taylor | home, cafe, outside | F |
 | My task is going away | 2–4 | 4 | office | Priya, Lee | work | F |
 
 ## My life, my choice
@@ -624,6 +624,6 @@ Hands-on activities: Try it yourself: who decides, papers and plans.
 | I want to learn to drive | 2–5 | 5 | idoffice, home, street | Walt, Robin | desk, home, bus | F |
 | “Come with us on Sunday” | 2–4 | 8 | home, centerhall | Lena, Casey | home, center | F |
 | A letter from the court | 2–7 | 3 | home, townhall | Nia | home, desk | F |
-| “Just sign here” | 2–4 | 5 | gym, home | Robin | gym, home | F |
+| “Just sign here” | 2–4 | 5 | gym, home, street | Robin | gym, home, bus | F |
 | We’re thinking about a baby | 2–3 | 7 | home, centerhall, clinic | Jordan, Priya | home, center, doctor | F |
-| I want to go alone | 2–4 | 4 | home, park, street | Casey | home, outside, bus | F |
+| I want to go alone | 2–4 | 4 | home, park, stop | Casey | home, outside, bus | F |

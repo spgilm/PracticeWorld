@@ -1,5 +1,5 @@
 /**
- * places-outdoors.js — Outdoor scenes (street, bus stop, park, garden, yard) for every time of day and season.
+ * places-outdoors.js — Outdoor scenes (street, crossing, bus stop, park, garden, yard) for every time of day and season.
  * Pure: it returns SVG markup with no ids, remote images or player text. places-art.js wraps it in an <svg>.
  * Everything in front of the sky is drawn in daylight colors, then tinted for the hour. Lit windows, lamps and
  * headlights are added after the tint, so light always sits where a window or a lamp really is.
@@ -268,12 +268,35 @@ const outdoorArt = (() => {
     );
   }
   const shopAt = i => [6 + i * 144, 101 + (i % 2) * 16];
+  /** The sidewalk with the five shops on the far side of the road. */
+  const shopRow = (winter, shops) =>
+    rect(0, 224, 720, 70, winter ? "#e6edf2" : "#d9cfc0") +
+    repeat(12, i => line(`M${i * 66 - 20} 230L${i * 66 - 44} 290`, winter ? "#d3dde4" : "#c5b9a6", 2)) +
+    repeat(5, i => at(...shopAt(i), shop(i, winter, shops[i])));
+  /** A planter and two lamps on the shops' sidewalk. */
+  const furniture = (season, y) =>
+    at(
+      196,
+      y,
+      rect(0, 0, 30, 22, "#8a5a3c", 4) +
+        (season === "winter"
+          ? oval(15, -1, 16, 6, snow)
+          : repeat(6, i =>
+              circle(
+                3 + i * 5,
+                -3 - (i % 2) * 4,
+                5,
+                season === "fall" ? ["#e08a3c", "#c9503f"][i % 2] : ["#f2a6c2", "#ffd65a", "#c39bff"][i % 3]
+              )
+            ))
+    ) +
+    lamp(286) +
+    lamp(430);
+  /** Main Street for walking along the shops (ui-street.js): people are on the shops' sidewalk, and the road is in front of them. */
   function street(season, shops) {
     const winter = season === "winter";
     return (
-      rect(0, 224, 720, 70, winter ? "#e6edf2" : "#d9cfc0") +
-      repeat(12, i => line(`M${i * 66 - 20} 230L${i * 66 - 44} 290`, winter ? "#d3dde4" : "#c5b9a6", 2)) +
-      repeat(5, i => at(...shopAt(i), shop(i, winter, shops[i]))) +
+      shopRow(winter, shops) +
       rect(0, 288, 720, 9, winter ? "#cfd9e0" : "#b7ad9f") +
       rect(0, 297, 720, 63, "#4f6073") +
       repeat(8, i => rect(i * 96 + 10, 326, 56, 6, "#f5e6b8", 3)) +
@@ -281,61 +304,114 @@ const outdoorArt = (() => {
         ? path("M0 297Q60 306 130 299T270 300T420 299T560 301T720 298V290H0Z", snow) +
           path("M0 360V350Q70 340 150 351T330 349T520 351T720 346V360Z", snow)
         : "") +
-      at(
-        196,
-        258,
-        rect(0, 0, 30, 22, "#8a5a3c", 4) +
-          (winter
-            ? oval(15, -1, 16, 6, snow)
-            : repeat(6, i =>
-                circle(
-                  3 + i * 5,
-                  -3 - (i % 2) * 4,
-                  5,
-                  season === "fall" ? ["#e08a3c", "#c9503f"][i % 2] : ["#f2a6c2", "#ffd65a", "#c39bff"][i % 3]
-                )
-              ))
-      ) +
-      lamp(286) +
-      lamp(430)
+      furniture(season, 258)
     );
   }
-  function busStop(season) {
+  /**
+   * The road, and in front of it the sidewalk nearest to us. People in a picture stand there, so nobody stands in the road.
+   * @param {boolean} winter
+   * @param {number} from Where the road starts. It ends at 310.
+   * @param {boolean} dashes The line down the middle.
+   */
+  function roadside(winter, from, dashes = true) {
+    const edge = winter ? "#cfd9e0" : "#b7ad9f";
+    return (
+      rect(0, from - 6, 720, 6, edge) +
+      rect(0, from, 720, 310 - from, "#4f6073") +
+      (dashes ? repeat(8, i => rect(i * 96 + 10, Math.round((from + 310) / 2) - 2, 56, 4, "#f5e6b8", 2)) : "") +
+      (winter
+        ? path(
+            `M0 ${from}Q60 ${from + 7} 130 ${from + 2}T270 ${from + 3}T420 ${from + 2}T560 ${from + 4}T720 ${from + 1}V${from - 6}H0Z`,
+            snow
+          )
+        : "") +
+      rect(0, 310, 720, 8, edge) +
+      rect(0, 318, 720, 42, winter ? "#e6edf2" : "#d9cfc0") +
+      repeat(9, i => line(`M${i * 90 - 4} 318L${i * 90 - 42} 360`, winter ? "#d3dde4" : "#c5b9a6", 2))
+    );
+  }
+  /** A car from the side, 118 long and 42 high. */
+  const car = color =>
+    path("M5 31Q2 20 15 18L29 16Q40 2 56 2H76Q90 2 100 15L111 19Q118 21 116 32H5Z", color) +
+    path("M35 16Q44 6 56 6H63V16ZM67 6H76Q86 7 93 16H67Z", "#d5ebf0") +
+    rect(5, 27, 111, 3, "#000000", 0, see(0.16)) +
+    line("M65 6V30", mix(color, "#000000", 0.25), 1.4) +
+    circle(29, 33, 9, ink) +
+    circle(29, 33, 3.6, "#c9d6dc") +
+    circle(93, 33, 9, ink) +
+    circle(93, 33, 3.6, "#c9d6dc") +
+    rect(111, 21, 6, 5, "#ffe9b0", 2) +
+    rect(3, 21, 5, 5, "#c9503f", 2);
+  const mainStreet = (season, shops) => shopRow(season === "winter", shops) + roadside(season === "winter", 266) + furniture(season, 238);
+  /** A corner with a painted crossing. */
+  const crossing = (season, shops) =>
+    shopRow(season === "winter", shops) +
+    roadside(season === "winter", 252, false) +
+    repeat(5, i => path(`M${222 - i * 7} ${256 + i * 11}H${446 + i * 7}L${449 + i * 7} ${262 + i * 11}H${219 - i * 7}Z`, "#f4f4ee")) +
+    furniture(season, 226);
+  /** The lit hand on the signal. It keeps its color at night. */
+  const wait = at(
+    -50,
+    0,
+    rect(598, 86, 17, 15, "#ff8f3f", 5) +
+      repeat(4, i => rect(598 + i * 4.4, 73 + (i % 3 ? 0 : 2), 3.6, 17, "#ff8f3f", 1.8)) +
+      line("M597 95L592 89", "#ff8f3f", 3.8)
+  );
+  /** What stands in front of the street's trees. */
+  const nearby = {
+    // A car that has come for someone.
+    pickup: () => at(424, 212, car("#3f7fa6"), 2.35),
+    // A car that has stopped, and a signal: the hand is lit, the person who walks isn't.
+    crossing: () =>
+      `<g transform="translate(704 262) scale(-1.12 1.12)">${car("#c86a4c")}</g>` +
+      rect(551, 128, 9, 196, "#33465c", 3) +
+      rect(526, 62, 60, 92, ink, 9) +
+      rect(532, 68, 48, 38, "#0f1f30", 5) +
+      rect(532, 110, 48, 38, "#0f1f30", 5) +
+      at(
+        -50,
+        0,
+        circle(607, 116, 3.6, "#4a5d70") + line("M607 121L605 131L599 142M605 131L613 141M607 122L599 128M607 122L614 129", "#4a5d70", 3.4)
+      )
+  };
+  const theBus =
+    rect(383, 112, 312, 136, teal, 22) +
+    rect(383, 186, 312, 16, gold) +
+    rect(395, 120, 180, 12, "#12514f", 5) +
+    repeat(5, i => rect(401 + i * 50, 137, 42, 42, "#d5ebf0", 5)) +
+    rect(652, 134, 36, 96, "#d5ebf0", 6) +
+    rect(668, 134, 4, 96, "#12514f") +
+    circle(444, 248, 25, "#203145") +
+    circle(444, 248, 10, "#9fb1bd") +
+    circle(612, 248, 25, "#203145") +
+    circle(612, 248, 10, "#9fb1bd") +
+    rect(380, 214, 12, 14, "#ffe9b0", 4);
+  /** How far down the bus stands on the road. */
+  const BUS = 32;
+  /** The bus stop on our side of the road. `here` is whether the bus has come: a story about a late bus shows an empty road. */
+  function busStop(season, here = true) {
     const winter = season === "winter";
     return (
-      rect(0, 224, 720, 70, winter ? "#e6edf2" : "#d9cfc0") +
-      rect(0, 288, 720, 9, winter ? "#cfd9e0" : "#b7ad9f") +
-      rect(0, 297, 720, 63, "#4f6073") +
-      repeat(8, i => rect(i * 96 + 10, 326, 56, 6, "#f5e6b8", 3)) +
+      rect(0, 224, 720, 24, winter ? "#e6edf2" : "#d9cfc0") +
+      (here ? "" : tree(470, season, 0.62, 1, 104) + tree(628, season, 0.5, 2, 130)) +
+      roadside(winter, 246) +
+      (here ? at(0, BUS, theBus + (winter ? path("M392 113Q470 100 540 106T690 114Z", snow) : "")) : "") +
       // Shelter with a bench and a route map.
-      rect(54, 88, 214, 150, "#b7dbe4", 0, see(0.72)) +
-      rect(76, 196, 120, 10, wood, 3) +
-      rect(86, 206, 6, 30, ink) +
-      rect(180, 206, 6, 30, ink) +
-      rect(212, 108, 40, 58, paper, 3) +
-      line("M219 122H232V138H245M219 152H245", "#c86a4c", 3) +
-      circle(232, 130, 3.5, teal) +
+      rect(54, 88, 214, 208, "#b7dbe4", 0, see(0.72)) +
+      rect(212, 122, 40, 58, paper, 3) +
+      line("M219 136H232V152H245M219 166H245", "#c86a4c", 3) +
+      circle(232, 144, 3.5, teal) +
+      rect(76, 264, 120, 10, wood, 3) +
+      rect(86, 274, 6, 46, ink) +
+      rect(180, 274, 6, 46, ink) +
       rect(42, 72, 238, 16, ink, 4) +
-      repeat(3, i => rect(50 + 104 * i, 86, 9, 156, ink)) +
+      repeat(3, i => rect(50 + 104 * i, 86, 9, 238, ink)) +
       (winter ? path("M40 74Q80 58 160 64T284 74Z", snow) : "") +
-      rect(300, 94, 8, 150, "#7c8f98") +
+      rect(300, 94, 8, 230, "#7c8f98") +
       rect(284, 82, 40, 34, "#2f6fb0", 6) +
       rect(292, 90, 24, 14, "#ffffff", 3) +
       circle(298, 108, 2.6, "#ffffff") +
-      circle(310, 108, 2.6, "#ffffff") +
-      // The bus.
-      rect(383, 112, 312, 136, teal, 22) +
-      rect(383, 186, 312, 16, gold) +
-      rect(395, 120, 180, 12, "#12514f", 5) +
-      repeat(5, i => rect(401 + i * 50, 137, 42, 42, "#d5ebf0", 5)) +
-      rect(652, 134, 36, 96, "#d5ebf0", 6) +
-      rect(668, 134, 4, 96, "#12514f") +
-      circle(444, 248, 25, "#203145") +
-      circle(444, 248, 10, "#9fb1bd") +
-      circle(612, 248, 25, "#203145") +
-      circle(612, 248, 10, "#9fb1bd") +
-      rect(380, 214, 12, 14, "#ffe9b0", 4) +
-      (winter ? path("M392 113Q470 100 540 106T690 114Z", snow) : "")
+      circle(310, 108, 2.6, "#ffffff")
     );
   }
   const snowman = (x, y) =>
@@ -516,7 +592,7 @@ const outdoorArt = (() => {
   function lights(kind, phase, shops) {
     if (!dark(phase)) return "";
     const glow = phase === "night" ? 0.95 : 0.8;
-    if (kind === "street")
+    if (alongShops(kind))
       return (
         repeat(5, i => {
           const [x, y] = shopAt(i);
@@ -534,15 +610,21 @@ const outdoorArt = (() => {
         lampLight(286) +
         lampLight(430)
       );
-    if (kind === "bus")
+    if (kind === "bus" || kind === "stop")
       return (
-        repeat(5, i => rect(401 + i * 50, 137, 42, 42, lit, 5, see(glow))) +
-        rect(652, 134, 16, 96, lit, 5, see(glow * 0.8)) +
-        rect(672, 134, 16, 96, lit, 5, see(glow * 0.8)) +
-        path("M382 214L250 250V286L382 228Z", "#ffe9b0", see(0.2)) +
-        rect(380, 214, 12, 14, "#fff6d8", 4) +
-        rect(62, 90, 196, 100, "#fff0c0", 0, see(0.13)) +
-        rect(212, 108, 40, 58, paper, 3, see(0.75))
+        (kind === "bus"
+          ? at(
+              0,
+              BUS,
+              repeat(5, i => rect(401 + i * 50, 137, 42, 42, lit, 5, see(glow))) +
+                rect(652, 134, 16, 96, lit, 5, see(glow * 0.8)) +
+                rect(672, 134, 16, 96, lit, 5, see(glow * 0.8)) +
+                path("M382 214L250 250V286L382 228Z", "#ffe9b0", see(0.2)) +
+                rect(380, 214, 12, 14, "#fff6d8", 4)
+            )
+          : "") +
+        rect(62, 90, 196, 190, "#fff0c0", 0, see(0.13)) +
+        rect(212, 122, 40, 58, paper, 3, see(0.75))
       );
     if (kind === "garden")
       return (
@@ -580,39 +662,59 @@ const outdoorArt = (() => {
       color = phase === "night" ? "#5a72a6" : phase === "evening" ? "#ffc3a6" : "#ffffff";
     return `<g class="anim-drift">${at(20, -6, path(cloud, color, see(0.75)), 1.15)}${at(260, 22, path(cloud, color, see(0.55)), 0.9)}</g>`;
   }
-  /** A school bus that passes on the road. */
-  function traffic(kind, phase) {
-    return kind !== "street" && kind !== "bus"
+  /** A car that passes on the road, behind the people. */
+  const traffic = (kind, phase) =>
+    kind !== "street"
       ? ""
-      : `<g class="anim-pass"><g transform="translate(0 34)">${shade(rect(0, 240, 150, 52, "#e0a434", 10) + rect(0, 268, 150, 5, ink) + rect(140, 262, 14, 18, "#c98f28", 4) + circle(30, 293, 11, ink) + circle(30, 293, 4, "#c9d6dc") + circle(118, 293, 11, ink) + circle(118, 293, 4, "#c9d6dc"), phase)}${repeat(4, i => rect(12 + i * 32, 248, 24, 17, dark(phase) ? lit : "#d5ebf0", 3))}${dark(phase) ? path("M152 266L230 280V298L152 276Z", "#ffe9b0", see(0.25)) + circle(151, 270, 4, "#fff3c0") : ""}</g></g>`;
-  }
-  const fronts = { street, bus: busStop, park, garden, yard };
+      : `<g class="anim-pass">${at(0, 264, shade(car("#5d8fb0"), phase) + (dark(phase) ? path("M116 22L176 14V40L116 28Z", "#ffe9b0", see(0.25)) + rect(111, 21, 6, 5, "#fff3c0", 2) : ""))}</g>`;
+  /** Gray clouds over what is far away. */
+  const grayed = rect(0, 0, 720, 300, "#5c6f80", 0, see(0.62));
+  const rain =
+    rect(0, 0, 720, 360, "#40566b", 0, see(0.2)) +
+    repeat(5, i => oval(70 + i * 150, 338 + (i % 2) * 10, 46, 5, "#8fa9bd", see(0.55))) +
+    line(Array.from({ length: 70 }, (_, i) => `M${(i * 83 + 17) % 720} ${(i * 61) % 340}l-5 17`).join(""), "#dcebf5", 1.8, see(0.62));
+  const fronts = {
+    street: mainStreet,
+    crossing,
+    pickup: mainStreet,
+    bus: busStop,
+    stop: season => busStop(season, false),
+    park,
+    garden,
+    yard
+  };
+  /** Scenes with the five shops behind the road. */
+  const alongShops = kind => ["street", "crossing", "pickup"].includes(kind);
   /**
    * A whole outdoor scene, 720 by 360.
-   * @param {string} kind street, bus, park, garden or yard.
+   * @param {string} kind street, crossing, pickup, bus (it has come), stop (it hasn't), park, garden or yard.
    * @param {string} phase morning, day, evening or night.
-   * @param {string} season winter, spring, summer, fall or none.
+   * @param {string} season winter, spring, summer, fall, rain (a summer day with a storm) or none.
    * @param {string} extra Art for things the town has gained, drawn in front of the shops.
    * @param {number[]} shops What each of the five buildings on the street is; see `shopKinds`.
    */
   function draw(kind, phase = "day", season = "none", extra = "", shops = [0, 1, 2, 3, 4]) {
-    const trees =
-      kind === "street"
-        ? tree(120, season, 0.62, 1, 136) + tree(552, season, 0.62, 2, 136)
-        : kind === "park"
-          ? tree(24, season, 1.02, 1) + tree(224, season, 0.8, 3) + tree(632, season, 1.02, 2) + lamp(226)
-          : "";
+    const wet = season === "rain";
+    if (wet) season = "summer";
+    const trees = alongShops(kind)
+      ? tree(120, season, 0.62, 1, kind === "crossing" ? 110 : 124) + tree(552, season, 0.62, 2, kind === "crossing" ? 110 : 124)
+      : kind === "park"
+        ? tree(24, season, 1.02, 1) + tree(224, season, 0.8, 3) + tree(632, season, 1.02, 2) + lamp(226)
+        : "";
     // Shops hide the lower windows of the city behind them, so those are not drawn.
     return (
       '<g class="scene-sky">' +
       sky(phase) +
       clouds(phase) +
-      skyline(phase, season, kind === "street" || kind === "yard" ? 1 : 3) +
+      skyline(phase, season, alongShops(kind) || kind === "yard" ? 1 : 3) +
+      (wet ? grayed : "") +
       "</g>" +
       shade(fronts[kind](season, shops) + extra + trees, phase) +
       lights(kind, phase, shops) +
+      shade(nearby[kind]?.() || "", phase) +
+      (kind === "crossing" ? wait : "") +
       traffic(kind, phase) +
-      weather(season, phase)
+      (wet ? rain : weather(season, phase))
     );
   }
   /** The street in layers, for walking along it (ui-street.js): what is far away, and one block of shops. */
@@ -624,7 +726,7 @@ const outdoorArt = (() => {
       lights("street", phase, shops)
   });
   /** The view through a window indoors. */
-  const view = (phase = "day", season = "none") => sky(phase) + skyline(phase, season);
+  const view = (phase = "day", season = "none") => sky(phase) + skyline(phase, season) + (season === "rain" ? grayed + rain : "");
   const shopKinds = Object.freeze({ cafe: 0, library: 1, store: 2, salon: 3, pets: 4, home: 5, bus: 6, center: 7 });
   return { draw, layers, view, mix, shade, shopKinds, kinds: Object.keys(fronts), hours: Object.keys(hours) };
 })();

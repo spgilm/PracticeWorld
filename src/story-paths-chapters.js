@@ -29,10 +29,10 @@ const storyPathsChapters = (() => {
             sets: { quietBench: true }
           })
         ],
-        { time: "At lunch" }
+        { time: "At lunch", at: "breakroom", with: ["Alex"] }
       ),
-      lunchend: end("You and Alex unload a box together after lunch. Your first morning went well."),
-      quietend: end("You eat on the bench in the sun. Now you know where the quiet spot is.")
+      lunchend: end("You and Alex unload a box together after lunch. Your first morning went well.", { at: "warehouse" }),
+      quietend: end("You eat on the bench in the sun. Now you know where the quiet spot is.", { at: "park", with: me })
     },
     "fj-2": {
       "rush.1": [or("cutagain", "Pat says okay, but stays close. A minute later, the knife slips again.")],
@@ -240,7 +240,7 @@ const storyPathsChapters = (() => {
         c("Ring the bell now", "early", "The bus stops. It’s Oak Street.")
       ]),
       sure: end("You ring the bell at Pine Street. You did the whole trip alone."),
-      early: end("You walk one more block, and there’s the library. One stop early still gets you there."),
+      early: end("You walk one more block, and there’s the library. One stop early still gets you there.", { at: "library", with: me }),
       "text.0": [or("keepstalking", "“Sure, sure,” says Amina. Then she starts to talk again.")],
       keepstalking: n("You missed a street sign.", [
         c("Hold up my hand and look out the window", "watch", "She stops. “Oh! You’re counting. Sorry.”"),
@@ -260,8 +260,9 @@ const storyPathsChapters = (() => {
         c("Run", "wet", "Splash, splash, splash."),
         c("Ask in the shop for a plastic bag", "dry", "They give you two: one for the books, and one for your head.")
       ]),
-      dry: end("You get to the library 20 minutes late, and your books are dry."),
-      wet: end("You’re dripping on the library floor. The librarian brings you a towel. You did it, rain and all.")
+      "rain~": { season: "rain" },
+      dry: end("You get to the library 20 minutes late, and your books are dry.", { at: "library" }),
+      wet: end("You’re dripping on the library floor. The librarian brings you a towel. You did it, rain and all.", { at: "library" })
     },
     "ga-5": {
       cards: n("On the bus, Nia drops her card. It’s gone under the seats.", [
@@ -269,6 +270,8 @@ const storyPathsChapters = (() => {
         c("Ask her what she remembers", "hint", "“Eight. Six stops. Pine Street!” She knew it all."),
         c("Look for it together", "found", "A boy finds it by the door.")
       ]),
+      "cards~": { at: "busride" },
+      "how~": { at: "bus" },
       gave: end("The card that helped you now helps Nia. You don’t need it anymore."),
       found: end("You both hold on to it for the rest of the trip."),
       "how.0": [or("doors", "She doesn’t look. The doors close. Bus 6 drives off with Nia on it!")],
@@ -277,7 +280,11 @@ const storyPathsChapters = (() => {
         c("Call Robin", "caught", "“Tell her to get off at the next stop. I’ve done that, too!” says Robin.", { needs: "number" }),
         c("Wait for her to come back", "caught", "Fifteen minutes later, she walks around the corner. “Wrong bus!”")
       ]),
-      caught: end("You both laugh about it at the library. She’ll never forget to look at the number again.")
+      "doors~": { at: "stop", with: me },
+      caught: end("You both laugh about it at the library. She’ll never forget to look at the number again.", {
+        at: "library",
+        with: ["Nia"]
+      })
     },
     /* ── A new friendship ── */
     "nf-1": {
@@ -321,7 +328,10 @@ const storyPathsChapters = (() => {
         c("Change it to the library", "library", "“They have big tables,” says Ines. “Good idea.”")
       ]),
       homeplan: end("Saturday at two, your place, with Sam at home. You buy blue paper."),
-      library: end("The library has big tables and it’s quiet. It’s a good place to get to know someone."),
+      library: end("The library has big tables and it’s quiet. It’s a good place to get to know someone.", {
+        at: "library",
+        with: ["Ines"]
+      }),
       stuckplan: end("You both go quiet. That night you write, “Sorry. Where would YOU like to go?” She writes back right away.", {
         time: "That night",
         at: "home",
@@ -526,12 +536,19 @@ const storyPathsChapters = (() => {
       ),
       weekly: end("The board votes. Every Friday, there’s a ride home at nine. You did that."),
       rest: end("Speaking up is work, and you can rest. The list will still be there in the spring."),
-      noride: n("You, Lee and Nia are outside the theater. No van.", [
-        c("Call the ride number", "came", "“It’s in our book for ten! Sorry. We’re coming now,” they say."),
-        c("Go back inside, where it’s warm, and call Robin", "came", "“I’ll fix it. Stay together,” says Robin."),
-        c("Walk home", "walked", "It’s two miles. Nia is cold.")
-      ]),
-      came: end("The van comes at 9:25. On Monday, you and Robin write down how to check it next time.", { time: "Half an hour later" }),
+      noride: n(
+        "You, Lee and Nia are outside the theater. No van.",
+        [
+          c("Call the ride number", "came", "“It’s in our book for ten! Sorry. We’re coming now,” they say."),
+          c("Go back inside, where it’s warm, and call Robin", "came", "“I’ll fix it. Stay together,” says Robin."),
+          c("Walk home", "walked", "It’s two miles. Nia is cold.")
+        ],
+        { at: "street" }
+      ),
+      came: end("The van comes at 9:25. On Monday, you and Robin write down how to check it next time.", {
+        time: "Half an hour later",
+        at: "pickup"
+      }),
       walked: end("Robin is upset the next day. Not with you. “That should never happen. Always call me,” says Robin.", {
         time: "The next day",
         at: "centerhall",

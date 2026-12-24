@@ -34,7 +34,7 @@ A file named `ui-….js` draws screens. The others hold rules, words or pictures
 | [kitchen.js](../src/kitchen.js) | Prepared-food recipe simulation with fictional ingredient selection; no actual equipment or real food-safety claim. |
 | [daily.js](../src/daily.js) | Independent living activity definitions and transitions. Review and voluntary confirmation precede applicable completion. |
 | [dailyart.js](../src/dailyart.js) | Original scene illustrations for daily living activities. Rendering is a projection of the domain state, not an alternate simulation. |
-| [places-outdoors.js](../src/places-outdoors.js) | Outdoor scenes (street, bus stop, park, garden, yard) for every time of day and season. Pure: it returns SVG markup with no ids, remote images or player text. places-art.js wraps it in an <svg>. |
+| [places-outdoors.js](../src/places-outdoors.js) | Outdoor scenes (street, crossing, bus stop, park, garden, yard) for every time of day and season. Pure: it returns SVG markup with no ids, remote images or player text. places-art.js wraps it in an <svg>. |
 | [hobby-art.js](../src/hobby-art.js) | Scenes for hobbies and outings: the lake, mini golf, the music room, the gallery, the wardrobe, the pet room, the art studio, the bowling lane and the town square with bunting. |
 | [places-art.js](../src/places-art.js) | Shared original environments. No IDs, remote images or player text in SVG markup. |
 | [character-props.js](../src/character-props.js) | What people in scenes do with their hands: wave, or hold something that fits the place. Pure SVG strings in the standing figure's coordinates (240 by 680). ui-character.js draws them. |
@@ -441,7 +441,7 @@ A file named `ui-….js` draws screens. The others hold rules, words or pictures
 
 | File | What it is |
 | --- | --- |
-| [town-art.js](../src/town-art.js) | More rooms, added to places-art.js when stories load: a thrift store, a train station, an eye clinic, a hospital room, a recycling line and a town hall. |
+| [town-art.js](../src/town-art.js) | More rooms, added to places-art.js when stories load: a thrift store, a train station, the inside of a bus, a break room at work, an eye clinic, a hospital room, a recycling line and a town hall. |
 
 ### Main Street, the town map and rides (`street`)
 
@@ -564,6 +564,7 @@ A file named `ui-….js` draws screens. The others hold rules, words or pictures
 | [story-paths-jobs.js](../src/story-paths-jobs.js) | More ways the short stories from the job tracks, talking with a boss and volunteering can go. See story-paths-life.js for how to read it. |
 | [story-paths-care.js](../src/story-paths-care.js) | More ways the short stories about offices, urgent care, plans with friends, safety, loss and rides can go. See story-paths-life.js for how to read it. |
 | [story-paths-more.js](../src/story-paths-more.js) | Another way things can go in the longer stories about work, health and people (roadmap items 221–226). These stories already had three or more steps. |
+| [story-looks.js](../src/story-looks.js) | What a story's pictures show when its place alone would say something else than the words. A late bus isn't there yet, nobody mows a lawn in the snow, and the microwave is in the break room. Someone who reads by pictures gets the same story. |
 | [stories-online.js](../src/stories-online.js) | Stories about phones, passwords, money online, sharing and AI (roadmap items 132, 136, 139 and 140). Same shape as job-community.js. |
 | [stories-health.js](../src/stories-health.js) | Stories about new health visits, feeling well, and loss (roadmap items 143, 147, 148 and 149). Same shape as job-community.js. No story gives medical advice. In the loss stories every feeling is fine, so no answer is a wrong one. |
 | [stories-people.js](../src/stories-people.js) | Stories about dating and consent, bullying, police and first responders, family, and choosing a home (roadmap items 154–157 and 159). Same shape as job-community.js. Everyone in the dating stories is an adult. |

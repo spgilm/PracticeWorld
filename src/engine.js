@@ -119,8 +119,8 @@
         known(variant.has);
         if (!variant.text?.trim()) throw Error("Invalid node");
       }
-      // Later in the story: a time ("The next day"), another place and other people. All optional.
-      for (const key of ["time", "at"]) if (node[key] !== undefined && !text(node[key])) throw Error("Invalid node");
+      // Later in the story: a time ("The next day"), an hour of the day, another place, other weather and other people. All optional.
+      for (const key of ["time", "at", "season", "hour"]) if (node[key] !== undefined && !text(node[key])) throw Error("Invalid node");
       if (node.with !== undefined && !(Array.isArray(node.with) && node.with.length && node.with.every(text))) throw Error("Invalid node");
       active.add(id);
       if (node.end === true) {

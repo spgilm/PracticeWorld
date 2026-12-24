@@ -14,6 +14,13 @@ From [an outside review](docs/REVIEW-2026-12-24.md):
 - **The app only says "it works without internet" when everything is saved.** When the internet hangs, the saved copy opens.
 - **A shorter first visit**, stickers you can turn off from the card, an example day that says it is one, and work stories that come first on a phone.
 
+Found while looking at every screen after it:
+
+- **The pictures say what the words say.** When the bus is late, there is no bus at the stop. It rains when the story says so, nobody mows a lawn in the snow, "It's midnight" is dark, and someone who is home again is at home. About 60 stories got a better picture for some of their steps, and a test reads every step of every story.
+- **Nobody stands in the road any more.** In the street and at the bus stop, people are on the sidewalk and the cars go by behind them.
+- **New places:** the inside of a bus, a break room at work, a corner with a crossing and a signal, a car that has come for you, and rain.
+- **The guided visit works on a phone at every stop.** At the practice story, its card was one letter wide.
+
 ## December 23, 2026
 
 - **A lighter start.** The first visit downloads a fifth less code, and the first story someone opens takes about 55 KB where it took 305. The town, cooking and the older staff scenarios come when someone opens them. Nothing on the page jumps while it starts.

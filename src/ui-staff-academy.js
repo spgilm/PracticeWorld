@@ -56,7 +56,7 @@ function showStaffAcademy(courseId, assignment, part) {
   dialog.addEventListener("close", stopSpeech, { once: true });
   const page = el("div");
   const voice = staffVoiceNotice();
-  dialog.append(voice.note, page);
+  dialog.append(page, voice.note);
   globalThis.speechSynthesis?.addEventListener?.("voiceschanged", voice.update);
   dialog.addEventListener("close", () => globalThis.speechSynthesis?.removeEventListener?.("voiceschanged", voice.update), { once: true });
   const STATE_KEY = "practiceworld.academy-state";

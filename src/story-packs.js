@@ -19,6 +19,7 @@ const storyPacks = (() => {
           group: story.group,
           title: story.title,
           setting: story.setting,
+          season: story.season,
           cast: story.cast,
           ends: E.endings(story, E.begin(story)),
           size: X.length(story)

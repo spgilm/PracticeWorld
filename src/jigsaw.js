@@ -111,7 +111,7 @@ const jigsaw = (() => {
     ["garden", "The garden", "garden", ["Walt/can"]],
     ["store", "The store", "store", ["Player/basket", "Harjit"]],
     ["library", "The library", "library", ["Jordan/book"]],
-    ["bus", "On the bus", "bus", ["Amina", "Kofi"]],
+    ["bus", "On the bus", "busride", ["Amina", "Kofi"]],
     ["kitchen", "In the kitchen", "kitchen", ["Sam/bowl"]]
   ]);
   return { W, H, sizes, cut, outline, kind, mix, start, put, done, tip, hint, pictures };

@@ -80,7 +80,8 @@ function openSkillsPractice(storyId) {
     size.setAttribute("aria-hidden", "true");
     entry.setAttribute("aria-describedby", ends.id + " " + size.id);
     words.append(el("span", story.title), ends, size);
-    entry.append(sceneWithPeople(story.setting, "practice-thumbnail", story.cast), words);
+    const sky = story.season ? { ...practiceSky.now(), season: story.season } : undefined;
+    entry.append(sceneWithPeople(story.setting, "practice-thumbnail", story.cast, sky), words);
     return entry;
   }
   const byId = id => data.stories.find(story => story.id === id);

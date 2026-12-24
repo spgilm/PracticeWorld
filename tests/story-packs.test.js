@@ -25,7 +25,7 @@ test("the index has every story and group in the same order, without any words o
   for(const key of ["groups","sections","tracks","placeKinds"]) assert.deepEqual(plain(I[key]),J[key],key);
   for(const s of I.stories){ assert.equal(s.nodes,undefined); assert.ok(s.ends.length>=2&&s.size&&s.title&&s.cast.length,s.id); }
   // A new field in a story must not end up in the index unnoticed.
-  assert.deepEqual([...new Set(I.stories.flatMap(s=>Object.keys(s)))].sort(),["cast","ends","group","id","setting","size","title"]);
+  assert.deepEqual([...new Set(I.stories.flatMap(s=>Object.keys(s)))].sort(),["cast","ends","group","id","season","setting","size","title"]);
 });
 test("the index stays small, and no group makes someone wait for a big file",()=>{
   assert.ok(index.length<95_000,"index: "+index.length); for(const p of packs) assert.ok(p.text.length<48_000,p.path+": "+p.text.length+". Split the group.");

@@ -5,6 +5,8 @@ const moreChapters = (() => {
   "use strict";
   const n = (text, choices, recall) => (recall ? { text, choices, recall } : { text, choices });
   const e = text => ({ text, end: true });
+  /** A step in another place than the chapter's own. */
+  const at = (place, node) => ({ ...node, at: place });
   const c = (label, next, feedback, ...flags) =>
     flags.length ? { label, next, feedback, sets: Object.fromEntries(flags.map(f => [f, true])) } : { label, next, feedback };
   const ch = (id, title, setting, cast, nodes, more) => ({ id, title, start: "start", setting, cast, nodes, ...(more ? { more } : {}) });
@@ -43,19 +45,22 @@ const moreChapters = (() => {
           ],
           { card: "You take out your card. It says Bus 8, six stops.", picture: "You open the map picture on your phone. It says Bus 8." }
         ),
-        right: n("You get on and tap your pass. Where do you sit?", [
-          c("Near the driver", "near", "You can hear every stop from here."),
-          c("By a window, so I can see the stops", "window", "You watch the street names go by.")
-        ]),
+        right: at(
+          "busride",
+          n("You get on and tap your pass. Where do you sit?", [
+            c("Near the driver", "near", "You can hear every stop from here."),
+            c("By a window, so I can see the stops", "window", "You watch the street names go by.")
+          ])
+        ),
         wrong: n("Bus 8 comes. The door opens.", [
           c("Read the number out loud first", "near", "“Eight,” you say. Robin nods."),
           c("Ask the driver, “Does this go to Pine Street?”", "asked", "“It sure does,” the driver says.", "askedDriver")
         ]),
-        near: e("The driver calls Pine Street. You ring the bell in time."),
+        near: at("busride", e("The driver calls Pine Street. You ring the bell in time.")),
         window: e("You count six stops and ring the bell yourself."),
-        asked: e("Asking took five seconds. You ring the bell at Pine Street.")
+        asked: at("busride", e("Asking took five seconds. You ring the bell at Pine Street."))
       }),
-      ch("ga-3", "My first trip alone", "bus", ["Amina"], {
+      ch("ga-3", "My first trip alone", "stop", ["Amina"], {
         start: n(
           "Today you ride by yourself. Your stomach feels funny.",
           [
@@ -68,28 +73,37 @@ const moreChapters = (() => {
             number: "Robin’s number is in your phone, in case you need it."
           }
         ),
-        calm: n("You get on Bus 8. Your usual seat is taken.", [
-          c("Pick another seat near the front", "seat", "You can still see the street signs."),
-          c("Stand and hold the rail", "stand", "You hold on tight when the bus turns.")
-        ]),
-        text: n("Amina sits next to you and talks a lot. You want to count the stops.", [
-          c("Say “I need to watch for my stop”", "watch", "“Oh, sure!” Amina says. She looks out the window, too."),
-          c("Move to another seat", "seat", "It’s quieter here. You start to count.")
-        ]),
-        another: n("You go home. Later, you still want to try.", [
-          c("Pick a new day with Robin", "new", "Thursday looks good for both of you."),
-          c("Ride one stop today, just to try", "one", "One stop is short. You did it alone.")
-        ]),
+        calm: at(
+          "busride",
+          n("You get on Bus 8. Your usual seat is taken.", [
+            c("Pick another seat near the front", "seat", "You can still see the street signs."),
+            c("Stand and hold the rail", "stand", "You hold on tight when the bus turns.")
+          ])
+        ),
+        text: at(
+          "busride",
+          n("Amina sits next to you and talks a lot. You want to count the stops.", [
+            c("Say “I need to watch for my stop”", "watch", "“Oh, sure!” Amina says. She looks out the window, too."),
+            c("Move to another seat", "seat", "It’s quieter here. You start to count.")
+          ])
+        ),
+        another: at(
+          "home",
+          n("You go home. Later, you still want to try.", [
+            c("Pick a new day with Robin", "new", "Thursday looks good for both of you."),
+            c("Ride one stop today, just to try", "one", "One stop is short. You did it alone.")
+          ])
+        ),
         seat: e("You ring the bell at Pine Street. You did the whole trip alone."),
         stand: e("Six stops, and you’re there. You did the whole trip alone."),
         watch: e("Amina says, “Pine Street is next!” You ring the bell. You did it."),
         new: e("You have a new day. Waiting until you’re ready is a good choice."),
-        one: e("Small steps count. Next time, you can go farther.")
+        one: at("busride", e("Small steps count. Next time, you can go farther."))
       }),
       ch(
         "ga-4",
         "The bus goes another way",
-        "bus",
+        "busride",
         ["Kwame"],
         {
           start: n(
@@ -105,21 +119,27 @@ const moreChapters = (() => {
               toldRobin: "Robin knows you are on a trip today."
             }
           ),
-          driver: n("You get off. The library is two blocks back.", [
-            c("Follow what the driver told me", "there", "You walk back the way the bus came."),
-            c("Check the map on my phone", "phone", "The blue dot shows where you are.")
-          ]),
+          driver: at(
+            "street",
+            n("You get off. The library is two blocks back.", [
+              c("Follow what the driver told me", "there", "You walk back the way the bus came."),
+              c("Check the map on my phone", "phone", "The blue dot shows where you are.")
+            ])
+          ),
           look: n("You show the driver the name.", [
             c("Ask where to get off", "there", "“Next stop. Then walk back two blocks.”"),
             c("Ask how long the walk is", "phone", "“About five minutes.” That’s fine with you.")
           ]),
-          stay: n("It’s the last stop. Kwame, who works for the bus line, says, “Can I help you?”", [
-            c("Tell Kwame where I want to go", "helped", "Kwame puts you on the right bus. It’s free this time."),
-            c("Call someone I trust", "called", "They stay on the phone while you find out what to do.")
-          ]),
-          there: e("You get to the library ten minutes late. You handled a change by yourself."),
-          phone: e("You find the library. A change didn’t stop you."),
-          helped: e("You got there in the end. Asking for help works anywhere on the trip."),
+          stay: at(
+            "stop",
+            n("It’s the last stop. Kwame, who works for the bus line, says, “Can I help you?”", [
+              c("Tell Kwame where I want to go", "helped", "Kwame puts you on the right bus. It’s free this time."),
+              c("Call someone I trust", "called", "They stay on the phone while you find out what to do.")
+            ])
+          ),
+          there: at("library", e("You get to the library ten minutes late. You handled a change by yourself.")),
+          phone: at("library", e("You find the library. A change didn’t stop you.")),
+          helped: at("library", e("You got there in the end. Asking for help works anywhere on the trip.")),
           called: e("You weren’t alone with the problem. That was good planning.")
         },
         [["Practice a detour in Travel training", "openTravelTraining"]]
@@ -150,7 +170,7 @@ const moreChapters = (() => {
           c("Tell her how to find a travel coach", "robin", "Nia writes down Robin’s name.")
         ]),
         wait: e("Nia found her own mistake. That’s how you learned, too."),
-        hint: e("One question was enough. Nia gets to the library with you."),
+        hint: at("library", e("One question was enough. Nia gets to the library with you.")),
         cards: e("Now Nia has a card. You turned what you know into help."),
         day: e("You said what works for you, and you still get to help."),
         robin: e("Good help doesn’t always have to come from you.")

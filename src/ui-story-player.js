@@ -147,15 +147,11 @@ function storyPlayer(page, story, opts = {}) {
     finished = [];
   /** The start, with what an earlier chapter left behind. */
   const begin = () => E.begin(story, opts.facts);
-  /** Where we are now and who is there. A later part of a story can move somewhere else. */
+  /** Where we are now, who is there, and the hour and season its words speak of. */
   function placeOf(path) {
-    let setting = story.setting,
-      cast = story.cast || [];
-    for (const step of path) {
-      setting = story.nodes[step.node].at || setting;
-      cast = story.nodes[step.node].with || cast;
-    }
-    return { setting, cast };
+    const walked = path.map(step => step.node),
+      { setting, cast, season } = acting.where(story, walked);
+    return { setting, cast, sky: { phase: acting.hour(story, walked), season: season || practiceSky.now().season } };
   }
   /** Faces and hands follow the words. A mood written in the story wins over what the words suggest. */
   function people(state, shown, cast) {
@@ -176,15 +172,8 @@ function storyPlayer(page, story, opts = {}) {
     heading.tabIndex = -1;
     // The picture and what to remember on one side, the words and choices on the other.
     const { scene, words } = storySpread(page, heading);
-    const now = placeOf(path),
-      sky = {
-        phase: acting.hour(
-          story,
-          path.map(step => step.node)
-        ),
-        season: practiceSky.now().season
-      };
-    scene.append(sceneWithPeople(now.setting, "role-scene", people(state, view.text, now.cast), sky));
+    const now = placeOf(path);
+    scene.append(sceneWithPeople(now.setting, "role-scene", people(state, view.text, now.cast), now.sky));
     if (opts.photo && path.length === 1) {
       const photo = photoPack.figure(story.setting);
       if (photo) scene.append(photo);
@@ -276,7 +265,7 @@ function storyPlayer(page, story, opts = {}) {
       nav = el("div", undefined, "day-actions"),
       { scene, words } = storySpread(page, heading);
     heading.tabIndex = -1;
-    scene.append(sceneWithPeople(now.setting, "role-scene", now.cast));
+    scene.append(sceneWithPeople(now.setting, "role-scene", now.cast, now.sky));
     path.at(-1).history.forEach((h, i) => {
       const li = el("li");
       li.append(el("p", E.look(story, path[i]).text), el("p", "You chose: " + h.label), el("p", h.feedback));
@@ -308,7 +297,7 @@ function storyPlayer(page, story, opts = {}) {
       nav = el("div", undefined, "day-actions"),
       { scene, words } = storySpread(page, heading);
     heading.tabIndex = -1;
-    scene.append(sceneWithPeople(now.setting, "role-scene", now.cast));
+    scene.append(sceneWithPeople(now.setting, "role-scene", now.cast, now.sky));
     nav.append(
       button("Go on from here", () => play(path), "vs-primary"),
       button("Start over", () => {

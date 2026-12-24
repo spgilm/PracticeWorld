@@ -5,7 +5,7 @@ const fs=require("node:fs"), path=require("node:path");
 const art=require("../src/places-outdoors.js");
 const read=f=>fs.readFileSync(path.join(__dirname,"..",f),"utf8");
 const props=require("../src/character-props.js"),hobby=require("../src/hobby-art.js");
-const seasons=["winter","spring","summer","fall","none"];
+const seasons=["winter","spring","summer","fall","rain","none"];
 
 test("every outdoor scene draws for every hour and season, with no ids, blanks or broken numbers",()=>{
   for(const kind of art.kinds) for(const phase of art.hours) for(const season of seasons){
@@ -31,6 +31,21 @@ test("seasons change the scene: snow in winter, leaves in fall, blossom in sprin
   assert.match(art.draw("street","day","spring"),/#f9c3d6/);
   assert.match(art.draw("street","day","fall"),/#c2452d/);
   assert.equal(new Set(seasons.filter(s=>s!=="none").map(s=>art.draw("garden","day",s))).size,4);
+});
+
+test("a story can say that it rains, and that the bus hasn't come",()=>{
+  assert.match(art.draw("park","day","rain"),/#dcebf5/); assert.match(art.view("day","rain"),/#dcebf5/);
+  assert.doesNotMatch(art.draw("park","day","summer"),/#dcebf5/);
+  const bus=/width="312" height="136"/;
+  assert.match(art.draw("bus","day","none"),bus); assert.doesNotMatch(art.draw("stop","day","none"),bus);
+});
+
+test("people in a picture stand on the sidewalk, never in the road",()=>{
+  // Feet are at 341 (sceneWithPeople). What is drawn last at that height, over the whole width, is what they stand on.
+  for(const kind of ["street","crossing","pickup","bus","stop"]) for(const season of ["winter","summer"]){
+    const wide=[...art.draw(kind,"day",season).matchAll(/<rect x="0" y="(\d+)" width="720" height="(\d+)" rx="0" fill="(#\w+)"\/>/g)].filter(([,y,h])=>+y<=341&&+y+ +h>=341);
+    assert.ok(["#e6edf2","#d9cfc0"].includes(wide.at(-1)[3]),kind+" "+season+" "+wide.at(-1)[3]);
+  }
 });
 
 test("an unknown hour falls back to daytime",()=>assert.equal(art.draw("street","noon","none"),art.draw("street","day","none")));

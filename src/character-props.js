@@ -97,6 +97,7 @@ const characterProps = (() => {
   /** Which place suggests which thing. Places that are not listed leave hands free. */
   const suits = Object.freeze({
     cafe: "cup",
+    breakroom: "cup",
     library: "book",
     classroom: "book",
     office: "clipboard",

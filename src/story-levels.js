@@ -38,7 +38,7 @@ const storyLevels = (() => {
   const surprises = Object.freeze([
     s(
       "tray",
-      ["cafe", "restaurant", "kitchen", "theater", "centerhall", "gym"],
+      ["cafe", "breakroom", "restaurant", "kitchen", "theater", "centerhall", "gym"],
       "Someone drops a tray. It is very loud.",
       a("Take a breath and keep going", "Your heart slows down. You are ready."),
       a("Cover my ears for a moment", "The noise stops. You look up again."),
@@ -46,7 +46,7 @@ const storyLevels = (() => {
     ),
     s(
       "truck",
-      ["street", "bus", "park", "yard", "garden"],
+      ["street", "crossing", "pickup", "bus", "stop", "park", "yard", "garden"],
       "A truck goes by, and you can’t hear.",
       a("Wait until it passes", "Now it is quiet enough to talk."),
       a("Say “Can you say that again?”", "They say it again, a little louder."),
@@ -62,7 +62,7 @@ const storyLevels = (() => {
     ),
     s(
       "phone",
-      ["home", "office", "library", "classroom", "leasing", "idoffice"],
+      ["home", "office", "breakroom", "library", "classroom", "leasing", "idoffice"],
       "Your phone buzzes in the middle of it.",
       a("Leave it for later", "You keep your mind on what is happening."),
       a("Say “Excuse me” and turn the sound off", "They smile. Now it is quiet."),
@@ -70,7 +70,7 @@ const storyLevels = (() => {
     ),
     s(
       "helper",
-      ["clinic", "urgentcare", "store", "bus", "restaurant", "leasing", "bank"],
+      ["clinic", "urgentcare", "store", "stop", "restaurant", "leasing", "bank"],
       "The other person starts talking to the person beside you, not to you.",
       a("Say “Please talk to me”", "They turn to you and say sorry."),
       a("Show my card: “I can answer for myself”", "They read it and look at you."),
@@ -86,7 +86,7 @@ const storyLevels = (() => {
     ),
     s(
       "crowd",
-      ["store", "street", "theater", "centerhall", "bus", "gym", "laundromat"],
+      ["store", "street", "theater", "centerhall", "bus", "busride", "stop", "gym", "laundromat"],
       "More people come in. It feels crowded.",
       a("Move to the side", "You have more room there."),
       a("Put on my headphones for a minute", "It feels calmer now."),

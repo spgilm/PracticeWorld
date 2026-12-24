@@ -170,7 +170,7 @@ const placeSounds = (() => {
     ["rain", "Rainy day", "🌧️", "home", ["Player/cup"]],
     ["cafe", "Café", "☕", "cafe", ["Morgan/cup", "Player"]],
     ["store", "Store", "🛒", "store", ["Player/basket", "Harjit"]],
-    ["bus", "Bus", "🚌", "bus", ["Player", "Amina"]],
+    ["bus", "Bus", "🚌", "busride", ["Player", "Amina"]],
     ["kitchen", "Work kitchen", "🍳", "kitchen", ["Sam/bowl", "Player"]],
     ["station", "Train station", "🚉", "trainstation", ["Kofi", "Player/bag"]]
   ]);

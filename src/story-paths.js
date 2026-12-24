@@ -6,14 +6,16 @@ const storyPaths = (() => {
   "use strict";
   /**
    * @param {object[]} stories Stories for engine.js. Changed in place.
-   * @param {...Object<string,object>} sets Changes by story id. The keys are explained in story-paths-life.js.
+   * @param {...Object<string,object>} sets Changes by story id. The keys are explained in story-paths-life.js. "*" changes the story
+   * itself, such as its place.
    * @returns {object[]} The same list.
    */
   function apply(stories, ...sets) {
     const byId = new Map(stories.map(s => [s.id, s]));
-    for (const [id, changes] of sets.flatMap(set => Object.entries(set))) {
+    for (const [id, { "*": whole, ...changes }] of sets.flatMap(set => Object.entries(set))) {
       const story = byId.get(id);
       if (!story) throw Error("No story to change: " + id);
+      Object.assign(story, whole);
       // Whole steps first, so the other keys can change those, too.
       const [steps, parts] = [[], []];
       for (const entry of Object.entries(changes)) (/[.+~]/.test(entry[0]) ? parts : steps).push(entry);
@@ -36,7 +38,8 @@ const storyPaths = (() => {
             )
           };
       }
-      story.branched = true;
+      // A new line or picture for a step isn't another way to go.
+      if (steps.length || parts.some(([key]) => !key.endsWith("~"))) story.branched = true;
     }
     return stories;
   }

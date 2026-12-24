@@ -28,6 +28,8 @@ const photoPack = (() => {
     street: "White crosswalk stripes on a road"
   });
   const alias = Object.freeze({
+    stop: "bus",
+    crossing: "street",
     movie: "theater",
     haircut: "salon",
     grocery: "store",
