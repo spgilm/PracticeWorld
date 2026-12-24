@@ -12,6 +12,10 @@ font:1.0625rem/1.55 system-ui,sans-serif}
 /* "Larger text" grows the root size, so every size in em or rem follows. */
 html.large-text{
 font-size:129.4%}
+/* Until the app has drawn the first screen, what comes after it waits. Otherwise the text at the bottom starts near the top and jumps down. */
+@media (scripting:enabled){
+  #screen:empty~.world-audio-section,main:has(>#screen:empty)~footer{display:none}
+}
 main{
 max-width:980px;
 margin:auto;

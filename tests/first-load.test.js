@@ -30,6 +30,9 @@ test("every control that is in the page from the start is handled from the start
   const ids=[...body.matchAll(/<(?:button|input|select|textarea)\b[^>]*?\bid="([^"]+)"/g)].map(m=>m[1]);
   assert.ok(ids.length>=15); for(const id of ids) assert.match(code,new RegExp("[\"'`#]"+id+"\\b"),id);
 });
+test("every page has an icon and a description, the app's own page too",()=>{
+  for(const page of fs.readdirSync(root).filter(f=>f.endsWith(".html"))){ assert.match(read(page),/<link rel="icon" href="[^"]+">/,page); assert.match(read(page),/<meta name="description" content="[^"]{40,}">/,page); }
+});
 test("every screen of the town is drawn by a function that comes with the town",()=>{
   const later=lazy.townWalk.flatMap(functionsOf);
   assert.ok(town.length>=10); for(const name of town) assert.ok(later.includes(name),name);

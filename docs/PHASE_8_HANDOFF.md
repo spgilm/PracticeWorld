@@ -21,11 +21,13 @@ For whoever works on this next. It says how things are **now**. What each sessio
 
 *Written December 23, 2026, late evening (Sean's time), by Claude. When you hand over, replace this part with yours and move this one to the [log](archive/HANDOFF-LOG-2026-12.md).*
 
-**The app starts lighter now.** Nothing looks or works differently.
+**The app downloads less at the start.** On a slow phone Home is ready in about the same time, 2.2 seconds.
 
 - **Stories come by group.** Opening one used to download all 388 (280 KB). Now it is a list of names and endings with the story window (24 KB), and the words of that one group (2 to 12 KB). `scripts/story-packs.js` makes the files, `src/story-packs.js` asks for them.
 - **The town comes when someone goes there.** The walking town, cooking, daily skills, practice talks, the older staff scenarios and the Communication Lab are the group `townWalk`. The first download went from 226 to 183 KB of scripts. The limit in `tests/loader.test.js` went down with it.
 - **The styles stay in one file, on purpose.** Half of them are for screens that open later, but only 3 KB could move with proof that nothing would look different. [The performance report](PERFORMANCE_REPORT.md) says how that was tried, so nobody has to try it the same way again.
+- **Nothing jumps while the app starts.** The text at the bottom used to show first and get pushed down.
+- Small things: Jordan wears gold, because the player's shirt was the same green. The town says "Pick a place next to you to go there."
 
 **The next job:** nothing is promised. Ask Sean, or take the next line from **Next** at the end of this page. There is room for about 15 KB more in the first load, and big things still get a group of their own in `src/loader.js`.
 

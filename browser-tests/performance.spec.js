@@ -27,3 +27,17 @@ test("Home and an activity open in time on a slow device",async({page})=>{
   expect(idle).toBeLessThan(IDLE_MS);
   expect(Math.max(0,...all.map(([,ms])=>ms))).toBeLessThan(TASK_MS);
 });
+
+test("nothing jumps while the app starts",async({page})=>{
+  // The scripts come late, as on a slow connection, so the empty page is painted first.
+  await page.setViewportSize({width:412,height:823});
+  await page.route("**/src/**/*.js",async route=>{ await new Promise(done=>setTimeout(done,1200)); await route.continue(); });
+  await page.addInitScript(()=>{ globalThis.jumps=[]; new PerformanceObserver(list=>{ for(const e of list.getEntries()) if(!e.hadRecentInput) globalThis.jumps.push([Math.round(e.value*1000)/1000,...e.sources.map(s=>s.node?.id||s.node?.className||s.node?.nodeName)]); }).observe({type:"layout-shift",buffered:true}); });
+  await page.goto(url,{waitUntil:"commit"});
+  await expect(page.locator(".main-menu")).toBeVisible(); await expect(page.locator("body>footer")).toBeHidden();
+  await page.locator("#screen .page-tile").first().waitFor(); await expect(page.locator("body>footer")).toBeVisible();
+  await page.waitForTimeout(800);
+  const jumps=await page.evaluate(()=>globalThis.jumps);
+  // 0.1 is what counts as good for a web page. It was 0.35.
+  expect(jumps.reduce((sum,[value])=>sum+value,0),JSON.stringify(jumps)).toBeLessThan(0.05);
+});

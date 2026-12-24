@@ -12,6 +12,9 @@ This checkpoint covers the transfer from Claude through the Phase 8 Codex passes
 - The commit after it makes the browser tests wait until the town is there. One of them pressed "My apartment" while the long list was still showing, where that name is twice.
 - Splitting the styles was tried and dropped. One rule for something that no longer exists went (`day-entry`). All other classes in `styles/` are used.
 
+- `8a79ed0`: the start-up measurement had been stopping at the menu bar, which is there before the app. It waits for the first picture now, and so does the test that guards it.
+- After that, found in the speed report: the page jumped at the start, and the app's own page had no icon (a 404 on every first visit) and no description.
+
 ## Mosaics and potted plants by touch · December 23, 2026, night (Claude)
 
 - `05d6ca4` and `c238d0a`: the photography walk and My pet, built by ChatGPT, passed and were tidied. The resting pet lies in its bed, a tap on a pet chooses it, and the photo buttons don't push the picture up.

@@ -13,13 +13,17 @@ Roadmap items 471–485. Measured December 22 and 23, 2026, on the files themsel
 
 The app has twice as much in it as on December 20, and the first visit downloads less than a tenth as much code.
 
-On a slow phone (four times slower processor, 1.6 Mbit/s, 150 ms for each answer), measured seven times each in GitHub Actions on December 22, 2026 by `scripts/startup-report.js`:
+On a slow phone (four times slower processor, 1.6 Mbit/s, 150 ms for each answer), measured seven times each in GitHub Actions by `scripts/startup-report.js`:
 
-| | Middle | Range |
+| | December 22 | December 23, late evening (`8a79ed0`) |
 | --- | --- | --- |
-| First visit: Home can be used | 2.2 s | 2.1 to 2.2 s |
-| First visit: files and size | 7 files, 289 KB | the same each time |
-| Second visit: Home can be used | 0.8 s | 0.8 to 0.9 s |
+| First visit: Home can be used | 2.2 s (2.1 to 2.2) | 2.2 s (1.9 to 2.2) |
+| First visit: files and size | 7 files, 289 KB | 8 files, 250 KB |
+| Second visit: Home can be used | 0.8 s (0.8 to 0.9) | 0.7 s (0.7 to 0.8) |
+
+So the download got smaller, and the wait stayed about the same. Home itself was rebuilt between the two, so they aren't the same screen.
+
+**Runs between `98067ab` and `d473d71` don't count.** The script waited for the menu bar, and since the new layout the menu is part of the page, so the clock stopped before the app began (0.2 s, 3 KB). It waits for the first picture now.
 
 What one tap draws again (item 479): a word on the talk board makes no new elements, a memory card 19, a paint tool 55, and a story choice 379 of the 382 in the window, because the next scene is a new picture. Nothing was made and then thrown away, so there was nothing to remove. "Play" on Home shows 2,837 new elements, most of them inside pictures.
 
@@ -31,6 +35,8 @@ What one tap draws again (item 479): a word on the talk board makes no new eleme
 
 - The walking town, cooking, daily skills, practice talks and the older staff scenarios left the first load on December 23 (the group `townWalk`, 39 KB). They were 43 KB of what everyone downloaded, and Home shows none of them.
 - **474, stories by group.** The published site has a list of all 388 stories (names, pictures, lengths, endings) and one file for each of the 76 groups. Opening a story takes 24 KB and then 2 to 12 KB for its group. Before, it took all 280 KB. Search, links and "My stories" need any story by its id, which was the reason not to do it on December 22. The list answers most of that, and `storyPacks.open(ids)` brings the rest.
+
+- **Nothing jumps at the start any more.** The text at the bottom was painted first, near the top, and was pushed down when Home came (a layout shift of 0.35, where under 0.1 is good). It waits now. `browser-tests/performance.spec.js` measures it with scripts that come late.
 
 ## What didn't help, or wasn't done
 
