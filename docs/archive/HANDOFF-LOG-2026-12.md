@@ -4,6 +4,13 @@
 
 This checkpoint covers the transfer from Claude through the Phase 8 Codex passes. [Current main](https://github.com/spgilm/PracticeWorld/commits/main/) and [GitHub Actions](https://github.com/spgilm/PracticeWorld/actions/workflows/test.yml?query=branch%3Amain) take priority over this snapshot. Read [CLAUDE.md](../../CLAUDE.md) for working preferences and [the full roadmap](../ROADMAP.md) for decisions.
 
+## An outside review · December 24, 2026, midday (Claude)
+
+- ChatGPT reviewed `17ce428` and changed nothing. [The review](../REVIEW-2026-12-24.md) has each point and what came of it.
+- `e2835a4`: loading, leaving, offline, short lines, the helpers in every window, two settings that shared one key, the guided visit and the number of tests. Three of nine jobs failed. Two failures were worth having: titles broke their words on a 320 pixel phone, and Home didn't fit on one screen any more.
+- `70a05a5`: both fixed, and the helpers are in each window only once.
+- `a21b8ff`: a shorter first visit, work stories first on a phone, and offline tests that are really offline.
+
 ## A lighter start · December 23, 2026, late evening (Claude)
 
 - `6573689`: stories by group. All nine jobs passed the first time.

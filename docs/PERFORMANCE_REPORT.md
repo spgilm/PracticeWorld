@@ -34,7 +34,7 @@ What one tap draws again (item 479): a word on the talk board makes no new eleme
 - The published site joins files, so a visit asks for 4 scripts and 1 style file.
 
 - The walking town, cooking, daily skills, practice talks and the older staff scenarios left the first load on December 23 (the group `townWalk`, 39 KB). They were 43 KB of what everyone downloaded, and Home shows none of them.
-- **474, stories by group.** The published site has a list of all 388 stories (names, pictures, lengths, endings) and one file for each of the 76 groups. Opening a story takes 24 KB and then 2 to 12 KB for its group. Before, it took all 280 KB. Search, links and "My stories" need any story by its id, which was the reason not to do it on December 22. The list answers most of that, and `storyPacks.open(ids)` brings the rest.
+- **474, stories by group.** The published site has a list of all 388 stories (names, pictures, lengths, endings) and one file for each of the 76 groups. The list and the story window are 24 KB, and a group is 2 to 12 KB. Before, all the stories were 280 KB. The first story of a visit also brings the player (17 KB) and three small parts (8 KB), so in all it is 51 to 61 KB, where it was about 305 KB. The next one takes only its group. Search, links and "My stories" need any story by its id, which was the reason not to do it on December 22. The list answers most of that, and `storyPacks.open(ids)` brings the rest.
 
 - **Nothing jumps at the start any more.** The text at the bottom was painted first, near the top, and was pushed down when Home came (a layout shift of 0.35, where under 0.1 is good). It waits now. `browser-tests/performance.spec.js` measures it with scripts that come late.
 

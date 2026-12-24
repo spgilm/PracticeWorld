@@ -33,7 +33,8 @@ The first visit gets what Home needs. Everything else waits in a **group** until
 
 - `src/loader.js` lists the groups and their files. `loadGroup("kits")` loads one, with the groups it needs first.
 - `src/doors.js` puts a small stand-in where each big feature's function will be. Calling it loads the group and then runs the real function, which takes the stand-in's place.
-- Screens drawn on the page can load late, too. `render()` in `src/app.js` brings the group `townWalk` when someone comes back to the town before its files are here.
+- Screens drawn on the page can load late, too. `render()` in `src/app.js` brings the group `townWalk` when someone comes back to the town before its files are here. Until then the old screen stays, with everything on it.
+- Only the last thing someone picked may open. `practiceDoors.pick()` remembers where they were, and `bring()` asks again when the files have arrived. Another page, another window or Stop means they don't want it any more.
 - `scripts/build.js` joins each group into one file and leaves out comments, so comments cost visitors nothing.
 - Voices, translations and photos come from jsDelivr for the exact commit, with this site as the fallback.
 - `sw.js` keeps the first files for use without internet, and the rest when the browser is idle.

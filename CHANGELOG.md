@@ -2,9 +2,21 @@
 
 The short version for visitors is the [What's new](https://practiceworld.onrender.com/whats-new.html) page. Details for each piece are in [the roadmap](docs/ROADMAP.md) and [the handoff](docs/PHASE_8_HANDOFF.md).
 
+## December 24, 2026
+
+From [an outside review](docs/REVIEW-2026-12-24.md):
+
+- **You decide what opens.** With slow internet, the last thing you pick is the one that opens. Going Home means staying Home, and there is a Stop button.
+- **Nothing gets lost.** Without internet, "Return to town" leaves your melody or snack where it is.
+- **Talk and Quiet are in every activity.** Say something or take a break in the middle of fishing, a story or a game, and go on where you were.
+- **Short lines keep every word.** Each sentence has its own line. Before, more than a thousand scenes lost part of the story.
+- **Two at a time works on pages, too.** Someone who asks for two choices sees two pictures on each page.
+- **The app only says "it works without internet" when everything is saved.** When the internet hangs, the saved copy opens.
+- **A shorter first visit**, stickers you can turn off from the card, an example day that says it is one, and work stories that come first on a phone.
+
 ## December 23, 2026
 
-- **A lighter start.** The first visit downloads a fifth less code, and opening a story takes about 30 KB where it took 280. The town, cooking and the older staff scenarios come when someone opens them. Nothing on the page jumps while it starts.
+- **A lighter start.** The first visit downloads a fifth less code, and the first story someone opens takes about 55 KB where it took 305. The town, cooking and the older staff scenarios come when someone opens them. Nothing on the page jumps while it starts.
 - **A calmer layout.** One menu that never moves: Home, My day, Practice, Play and Talk. Find, Listen, Quiet and Settings are at the top of every page, and Back is always at the top left. Home fits on one phone screen. Practice is sorted by part of life. It comes from [an evaluation for people with IDD](docs/UX-EVALUATION-2026-12-23.md). Nothing was taken out: "See everything" has the long list.
 - **Four pictures on every page, most used first.** "See more" has the rest. What someone opens twice moves to the front the next time the app opens, and favorites they picked come before that. Nothing moves during a visit, the counts stay on the device, and a setting turns it off.
 - **Fishing, mini golf and bowling are played by touch.** They used to be a row of buttons. Now you tap the water to cast, tap where the ball should go, and tap the pins you want to hit. There are eight kinds of fish to meet, six golf holes with a hint for each, and bowling alone or taking turns with Morgan. Nothing is timed. The buttons are still there for a keyboard, a switch or eye gaze.

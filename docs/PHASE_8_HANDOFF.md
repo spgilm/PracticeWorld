@@ -19,17 +19,18 @@ For whoever works on this next. It says how things are **now**. What each sessio
 
 ## Pick up here
 
-*Written December 23, 2026, late evening (Sean's time), by Claude. When you hand over, replace this part with yours and move this one to the [log](archive/HANDOFF-LOG-2026-12.md).*
+*Written December 24, 2026, midday (Sean's time), by Claude. When you hand over, replace this part with yours and move this one to the [log](archive/HANDOFF-LOG-2026-12.md).*
 
-**The app downloads less at the start.** On a slow phone Home is ready in about the same time, 2.2 seconds.
+**ChatGPT reviewed the whole project, and almost everything it found is fixed.** [The review](REVIEW-2026-12-24.md) lists each point, what was behind it and what happens now. The rules that came out of it:
 
-- **Stories come by group.** Opening one used to download all 388 (280 KB). Now it is a list of names and endings with the story window (24 KB), and the words of that one group (2 to 12 KB). `scripts/story-packs.js` makes the files, `src/story-packs.js` asks for them.
-- **The town comes when someone goes there.** The walking town, cooking, daily skills, practice talks, the older staff scenarios and the Communication Lab are the group `townWalk`. The first download went from 226 to 183 KB of scripts. The limit in `tests/loader.test.js` went down with it.
-- **The styles stay in one file, on purpose.** Half of them are for screens that open later, but only 3 KB could move with proof that nothing would look different. [The performance report](PERFORMANCE_REPORT.md) says how that was tried, so nobody has to try it the same way again.
-- **Nothing jumps while the app starts.** The text at the bottom used to show first and get pushed down.
-- Small things: Jordan wears gold, because the player's shirt was the same green. The town says "Pick a place next to you to go there."
+- **Open things with a door, or with `practiceDoors.bring(group, open)`.** They keep the promise that only the last thing someone picked opens, and that nothing is lost when it can't. For another kind of wait, ask `practiceDoors.pick()` first and check its answer at the end.
+- **Tell the history after something has opened**, inside `open`, never before the files are here.
+- **Clear nothing on the way out before the next screen is ready.** `returnFromVenue(done)` runs `done` when someone has really left.
+- **An activity window has Talk and Quiet at its top.** `dayWorkspace.open(title)` puts them there. Settings and staff windows say `{ tools: false }`.
+- **"Short lines" never leaves words out.** `readingLevel.lines` only splits.
+- **Test counts come from a real run**, in `scripts/test-counts.json`. Put in newer numbers now and then. The pages and the README round them down.
 
-**The next job:** nothing is promised. Ask Sean, or take the next line from **Next** at the end of this page. There is room for about 15 KB more in the first load, and big things still get a group of their own in `src/loader.js`.
+**The next job:** nothing is promised. Ask Sean, or take the next line from **Next** at the end of this page.
 
 **Leave alone** unless Sean says otherwise: the 26 old branches, the two draft pull requests from mid-December (344 commits behind main when they were counted), and AccessFlow.
 
