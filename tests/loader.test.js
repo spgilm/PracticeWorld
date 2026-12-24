@@ -33,8 +33,8 @@ test("first-load scripts stay inside the size budget",()=>{
   // Two limits: the code itself, and what travels to a phone after compression. Laid-out code has more spaces, which compress away.
   const {slim}=require("../scripts/bundle.js"), code=files.map(f=>slim(fs.readFileSync(path.join(root,f),"utf8"))).join("\n"), bytes=Buffer.byteLength(code), sent=require("node:zlib").gzipSync(code).length;
   const tip=" Give the feature a group in src/loader.js and a door in src/doors.js.";
-  assert.ok(bytes<=760_000,"The first load is "+bytes+" bytes; the budget is 760,000."+tip);
-  assert.ok(sent<=235_000,"The first load is "+sent+" bytes compressed; the budget is 235,000."+tip);
+  assert.ok(bytes<=640_000,"The first load is "+bytes+" bytes; the budget is 640,000."+tip);
+  assert.ok(sent<=205_000,"The first load is "+sent+" bytes compressed; the budget is 205,000."+tip);
 });
 
 test("the build writes a commit only when Render provides a full one",()=>{

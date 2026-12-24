@@ -4,6 +4,7 @@ test("all opening dialogue clips decode without browser speech synthesis",async(
  await page.addInitScript(()=>Object.defineProperty(window,"speechSynthesis",{value:undefined}));
  await page.goto(url);
  const decoded=await page.evaluate(async()=>{
+  await practiceLoader.loadGroup("townWalk");
   const entries=[...lifeSim.events,...contextPlay.events];
   return Promise.all(entries.map(e=>{
    return dialogueBank.ready(e.prompt,{authored:true,character:e.name}).then(src=>new Promise((resolve,reject)=>{const audio=new Audio(src);

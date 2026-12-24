@@ -5,6 +5,19 @@
 "use strict";
 // Definitions only: app.js owns session state and startup.
 
+/** Opens one hands-on practice from its start, with an empty message. */
+function openHandsOn(id) {
+  activity = activityKit.start(id);
+  activityGroup = "all";
+  activitySymbols = true;
+  tokens = [];
+  typed = "";
+  customWords = [];
+  mode = "activity";
+  render();
+  focusTitle();
+}
+/** Draws the task, its things and the message board. */
 function renderActivity() {
   const d = activityKit.get(activity.id),
     p = panel(d.title + (activity.paused ? " · Paused" : ""));

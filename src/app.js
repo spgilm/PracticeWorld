@@ -192,7 +192,7 @@ function panel(title) {
   notePlace();
   stopRecreationTone();
   globalThis.soundFx?.stopAmbient();
-  skillRoom.cancel();
+  globalThis.skillRoom?.cancel();
   globalThis.practiceAudio?.stop();
   globalThis.skillSound?.stop();
   screen.getAnimations?.({ subtree: true }).forEach(a => a.cancel());
@@ -330,55 +330,67 @@ function home(page) {
   announce("");
 }
 /**
- * Start a walk through the fictional town or the staff residence, with nothing carried and nobody met yet.
- * @param {string} role "learner" for the town, "staff" for the residence.
- * @returns {void} Sets the shared walk and room state; it does not draw anything.
- */
-function startWalk(role) {
-  exploration = exploreKit.start(role, Math.floor(Math.random() * 4294967296));
-  roomGame = newAvatarRoom(role);
-}
-/**
  * Open a practice game by its stable launch id. Used by home tiles and My day "Practice this".
+ * It starts a fresh fictional session for the game and never marks a schedule item done.
  * @param {string} id One of dayKit.practiceTargets; unknown ids are ignored.
- * @returns {void} Starts a fresh fictional town session for the game; never marks a schedule item done.
+ * @returns {Promise|void} What the door returns: it ends when the game is on the screen.
  */
 function launchPractice(id) {
   if (!dayKit.practiceTargets.includes(id)) return;
-  startWalk("learner");
+  // A walk that was going on is over. The town begins a new one when someone goes there.
+  exploration = null;
+  roomGame = null;
   guidedReturn = false;
   const [kind, target] = id.split(":");
-  if (kind === "daily") {
-    openDaily(target, false);
-    return;
-  }
-  if (kind === "kitchen") {
-    kitchen = kitchenKit.start(target);
-    mode = "kitchen";
-    render();
-    focusTitle();
-    return;
-  }
-  if (kind === "skill") {
-    openSkillsPractice(target);
-    return;
-  }
+  if (kind === "daily") return openDaily(target, false);
+  if (kind === "kitchen") return openKitchen(target);
+  if (kind === "skill") return openSkillsPractice(target);
   // Places and games announce themselves for stickers and the album.
   if (["snack", "shop", "pet"].includes(id)) globalThis.practiceEvents?.emit("game-tried", { id });
   else if (["cafe", "friend", "bowling", "apartment"].includes(id)) globalThis.practiceEvents?.emit("place-visited", { id });
   if (["snack", "shop", "pet"].includes(id)) {
     mode = "learner-hub";
-    if (id === "snack") openCafePlay();
-    else openMarketPlay(id);
-    return;
+    return id === "snack" ? openCafePlay() : openMarketPlay(id);
   }
-  if (id === "bowling") openBowling();
-  else if (id === "garden") openPottedPlants();
-  else if (id === "friend" || id === "cafe") openLearnerChat(id);
-  else {
-    guidedReturn = true;
-    openPersonal(id);
-  }
+  if (id === "bowling") return openBowling();
+  if (id === "garden") return openPottedPlants();
+  if (id === "friend" || id === "cafe") return openLearnerChat(id);
+  guidedReturn = true;
+  return openPersonal(id);
+}
+/** The screens of the group "townWalk" (src/loader.js). Their files load when one of them is opened. */
+const townScreens = {
+  "learner-hub": () => renderLearnerHub(),
+  "learner-chat": () => renderLearnerChat(),
+  downtown: () => renderDowntown(),
+  center: () => renderCenter(),
+  daily: () => renderDaily(),
+  kitchen: () => renderKitchen(),
+  explore: () => renderExplore(),
+  life: () => renderLife(),
+  activity: () => renderActivity(),
+  dsp: () => renderDSP()
+};
+/**
+ * Draws one of them. "Return" in a café, a room or a hobby can lead here before the files have arrived, so they load first.
+ * If they can't load, the person is on a page of the menu, with a way to try again.
+ */
+function renderTownScreen() {
+  if (practiceLoader.ready("townWalk")) return townScreens[mode]();
+  const wanted = mode,
+    draw = () => {
+      mode = wanted;
+      render();
+      focusTitle();
+    };
+  practiceDoors.load("townWalk").then(ok => {
+    // Someone may have gone somewhere else in the meantime.
+    if (mode !== wanted) return;
+    if (ok) return draw();
+    home();
+    focusTitle();
+    practiceDoors.offerRetry(draw);
+  });
 }
 // Dispatch to feature renderers before shell-owned DSP/AAC screens.
 /**
@@ -407,22 +419,6 @@ function render() {
     renderAvatarEditor();
     return;
   }
-  if (mode === "learner-hub") {
-    renderLearnerHub();
-    return;
-  }
-  if (mode === "learner-chat") {
-    renderLearnerChat();
-    return;
-  }
-  if (mode === "downtown") {
-    renderDowntown();
-    return;
-  }
-  if (mode === "center") {
-    renderCenter();
-    return;
-  }
   if (mode === "recreation") {
     renderRecreation();
     return;
@@ -439,28 +435,8 @@ function render() {
     renderAdventure();
     return;
   }
-  if (mode === "daily") {
-    renderDaily();
-    return;
-  }
-  if (mode === "kitchen") {
-    renderKitchen();
-    return;
-  }
-  if (mode === "explore") {
-    renderExplore();
-    return;
-  }
-  if (mode === "life") {
-    renderLife();
-    return;
-  }
-  if (mode === "activity") {
-    renderActivity();
-    return;
-  }
-  if (mode === "dsp") {
-    renderDSP();
+  if (Object.hasOwn(townScreens, mode)) {
+    renderTownScreen();
     return;
   }
   // The communication lab retains its existing pause handling.

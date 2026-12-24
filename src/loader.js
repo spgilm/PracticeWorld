@@ -28,6 +28,31 @@ const practiceLoader = (() => {
       "src/staff-lang-dsp.js"
     ],
     qr: ["src/qrcode-vendor.js"],
+    // The town to walk in, cooking, daily skills, practice talks, the older staff scenarios and the Communication Lab.
+    townWalk: [
+      "src/character.js",
+      "src/life.js",
+      "src/explore.js",
+      "src/spatial.js",
+      "src/roomplay.js",
+      "src/roomview.js",
+      "src/contextplay.js",
+      "src/sceneplay.js",
+      "src/followup.js",
+      "src/skillplay.js",
+      "src/skillsound.js",
+      "src/skillroom.js",
+      "src/learner-dialogue.js",
+      "src/ui-workplace.js",
+      "src/ui-life.js",
+      "src/ui-roomview.js",
+      "src/ui-explore.js",
+      "src/ui-skills.js",
+      "src/ui-followup.js",
+      "src/ui-downtown.js",
+      "src/ui-learner.js",
+      "src/ui-legacy.js"
+    ],
     adventures: ["src/adventures.js", "src/ui-adventure.js"],
     leisure: ["src/town-leisure.js", "src/ui-leisure.js"],
     personalRooms: ["src/ui-personal.js"],
@@ -108,7 +133,8 @@ const practiceLoader = (() => {
     movement: ["src/movement.js", "src/ui-movement.js"],
     quiet: ["src/quiet-space.js", "src/ui-quiet-space.js"],
     memoryPage: ["src/ui-memory-page.js"],
-    storyPaths: ["src/story-paths.js"],
+    // Stories and talks with choices: the engine that runs them, and how they are written.
+    storyPaths: ["src/engine.js", "src/story-paths.js"],
     depth: ["src/scenario-depth.js", "src/ui-scenario-depth.js"],
     player: [
       "src/story-voice.js",
@@ -256,6 +282,9 @@ const practiceLoader = (() => {
   };
   /** Groups whose code uses another group's data. Those load first. */
   const needs = {
+    townWalk: ["storyPaths"],
+    player: ["storyPaths"],
+    depth: ["storyPaths"],
     stories: ["resume", "player", "townArt", "storyPaths"],
     chapters: ["player", "townArt", "storyPaths"],
     storyMaker: ["player", "linkCode"],
@@ -380,7 +409,8 @@ const practiceLoader = (() => {
       document.head.append(link);
     }
   }
-  const groups = new Map();
+  const groups = new Map(),
+    here = new Set();
   /** One group on its own: the joined file from this site, or its separate files if that fails. */
   function loadOne(name) {
     if (!groups.has(name)) {
@@ -398,10 +428,13 @@ const practiceLoader = (() => {
           : separate();
       groups.set(
         name,
-        job.catch(error => {
-          groups.delete(name);
-          throw error;
-        })
+        job.then(
+          () => void here.add(name),
+          error => {
+            groups.delete(name);
+            throw error;
+          }
+        )
       );
     }
     return groups.get(name);
@@ -449,6 +482,8 @@ const practiceLoader = (() => {
     loadGroup,
     warm,
     warmGroup,
+    /** Whether a group has loaded, so its functions can be called right away. */
+    ready: name => here.has(name),
     loaded: path => pending.has(path)
   };
   if (typeof module !== "undefined") module.exports = api;

@@ -7,9 +7,12 @@ const vm = require("node:vm");
 const read = p => fs.readFileSync(path.join(__dirname, "..", p), "utf8");
 test("legacy and session definitions load before shell and have unique ownership", () => {
   const html = read("index.html"), app = read("src/app.js");
+  const town = require("../src/loader.js").lazy.townWalk;
   for (const [file, names] of [["ui-legacy", ["renderDSP","renderCommunicationLab"]],["session",["resetPracticeSession","pausePracticeSession"]]]) {
     const i = html.indexOf('src="'+"src/"+file+'.js"');
-    assert.ok(i >= 0 && i < html.indexOf('src="src/app.js"'));
+    // The older staff screens come with the town. The rules for a session are there from the start.
+    if (file === "ui-legacy") assert.ok(i < 0 && town.includes("src/" + file + ".js"));
+    else assert.ok(i >= 0 && i < html.indexOf('src="src/app.js"'));
     for (const name of names) {
       const declaration = new RegExp("^function "+name+"\\(", "m");
       assert.match(read("src/"+file+".js"), declaration);

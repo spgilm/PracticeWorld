@@ -6,6 +6,19 @@
 // Life simulation conversations and choice/text/AAC input.
 // Definitions only: app.js owns session state and startup.
 
+/** Opens a practice conversation: who you are ("staff" or "learner") and where it happens. */
+function openLifePractice(role, place) {
+  life = lifeSim.start(role, place, Math.floor(Math.random() * 4294967296));
+  lifeMethod = "choice";
+  lifeCategory = "all";
+  tokens = [];
+  typed = "";
+  customWords = [];
+  mode = "life";
+  render();
+  focusTitle();
+}
+
 function renderLife() {
   const e = contextPlay.current(life),
     p = panel(life.role === "staff" ? "Staff simulator" : "Life practice");

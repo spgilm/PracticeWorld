@@ -69,7 +69,7 @@ async function open(page,route){
       else if(kind==="in") await window[id](thing||undefined);
       else if(kind==="town"){
         const press=name=>[...document.querySelectorAll("button")].find(b=>(b.querySelector("strong")||b).textContent.trim().endsWith(name)).click();
-        openTownWalk(); press("Go to Town square");
+        await openTownWalk(); press("Go to Town square");
       }
       else if(kind==="talk") id?openTalkBoard(id):document.getElementById("shared-aac-toggle").click();
       else if(kind==="prefs"){ document.querySelector("[aria-controls=play-preferences]").click(); if(id==="all") document.querySelectorAll("#play-preferences>details").forEach(d=>{ d.open=true; }); }
@@ -86,7 +86,7 @@ async function open(page,route){
       else if(kind==="dsp"){
         home();
         practiceLanguage.set("en");
-        openDSP(scenarios.find(graph=>graph.id===id));
+        await openDSP(scenarios.find(graph=>graph.id===id));
         const press=label=>[...document.querySelectorAll("#screen button")].find(b=>b.textContent.trim()===label).click();
         press(scenario.nodes[scenario.start].choices[0].label); press("See another response");
         if(thing==="ending") press(scenario.nodes[state.node].choices[1].label);

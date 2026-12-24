@@ -6,6 +6,27 @@
 // Exploration, spatial scenes, contextual encounters and inventory.
 // Definitions only: app.js owns session state and startup.
 
+/** The player's avatar in a room of the town, or in the staff residence. */
+function newAvatarRoom(role) {
+  return { ...roomPlay.start(role), avatar: avatarProfile.outfit };
+}
+/**
+ * Start a walk through the fictional town or the staff residence, with nothing carried and nobody met yet.
+ * @param {string} role "learner" for the town, "staff" for the residence.
+ * @returns {void} Sets the shared walk and room state; it does not draw anything.
+ */
+function startWalk(role) {
+  exploration = exploreKit.start(role, Math.floor(Math.random() * 4294967296));
+  roomGame = newAvatarRoom(role);
+}
+/** Opens the walkable town on its map. */
+function openTownWalk(role = "learner") {
+  startWalk(role);
+  mode = "explore";
+  render();
+  focusTitle();
+}
+/** Draws where the person is: the map, the room and what can be done there. */
 function renderExplore() {
   // Search and direct links open a hobby or a room on its own. "Return to town" then begins the walk here.
   if (!exploration) startWalk("learner");

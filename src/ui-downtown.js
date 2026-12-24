@@ -217,26 +217,3 @@ function renderCenter() {
     })
   );
 }
-
-/** A small drawing of a piece of furniture. */
-function furnitureArt(id) {
-  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-  svg.setAttribute("viewBox", "0 0 100 90");
-  svg.setAttribute("aria-hidden", "true");
-  svg.classList.add("furniture-art");
-  const pieces = {
-    plant:
-      '<path d="M49 57V20M49 42Q15 43 16 15Q45 12 49 42M49 34Q80 36 83 9Q54 8 49 34" stroke="#47765c" stroke-width="4" fill="#8db18a"/><path d="M29 55H72L65 83H36Z" fill="#b98260" stroke="#805944" stroke-width="2"/>',
-    art: '<rect x="9" y="9" width="82" height="71" rx="3" fill="#f1e5cc" stroke="#8b6c51" stroke-width="5"/><circle cx="68" cy="27" r="10" fill="#e7b76c"/><path d="M16 71L43 34L66 58L84 44V72Z" fill="#73978a"/>',
-    lamp: '<path d="M50 35V80M29 82H71" stroke="#695c50" stroke-width="5" stroke-linecap="round"/><path d="M30 11H70L83 43H17Z" fill="#e7c179" stroke="#8c7149" stroke-width="2"/>',
-    poster:
-      '<rect x="20" y="8" width="60" height="74" rx="3" fill="#fff3c4" stroke="#6d4232" stroke-width="3"/><circle cx="50" cy="34" r="14" fill="#7fc4c9"/><path d="M28 70Q50 48 72 70Z" fill="#5c9a5a"/>',
-    lights:
-      '<path d="M4 24Q50 52 96 24" fill="none" stroke="#4b5565" stroke-width="2"/><circle cx="18" cy="34" r="5" fill="#ffd65a"/><circle cx="34" cy="40" r="5" fill="#ff9fb2"/><circle cx="50" cy="42" r="5" fill="#9fe0ff"/><circle cx="66" cy="40" r="5" fill="#b6f0a8"/><circle cx="82" cy="34" r="5" fill="#ffd65a"/>',
-    shelf:
-      '<rect x="18" y="6" width="64" height="80" rx="3" fill="#a86f4c" stroke="#6d4232" stroke-width="3"/><path d="M20 32H80M20 58H80" stroke="#6d4232" stroke-width="3"/><path d="M26 30V14h6v16M34 30V16h5v14M42 30V12h7v18M28 56V40h6v16M37 56V42h8v14M60 56V38h6v18" fill="#e9b949" stroke="#6d4232" stroke-width="1.5"/>',
-    rug: '<rect x="8" y="20" width="84" height="51" rx="8" fill="#997c9e" stroke="#634d70" stroke-width="3"/><path d="M18 30H82V61H18Z" fill="none" stroke="#e5d5b9" stroke-width="3"/><path d="M50 32L65 45L50 59L35 45Z" fill="#e5d5b9"/>'
-  };
-  svg.innerHTML = pieces[id] || "";
-  return svg;
-}

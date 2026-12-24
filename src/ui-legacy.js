@@ -27,6 +27,17 @@ function openDSP(graph) {
   focusTitle();
 }
 
+/** Opens the Communication Lab with one fictional person. `place` is one of the contexts in data.js. */
+function openLab(place) {
+  context = place;
+  mode = "aac";
+  tokens = [];
+  typed = "";
+  response = place.prompt;
+  render();
+  focusTitle();
+}
+
 /** Render the current decision, response, or optional reflection using the shared engine. */
 function renderDSP() {
   const refresh = () => {

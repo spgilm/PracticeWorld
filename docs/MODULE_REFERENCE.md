@@ -11,14 +11,7 @@ A file named `ui-….js` draws screens. The others hold rules, words or pictures
 | File | What it is |
 | --- | --- |
 | [data.js](../src/data.js) | Authored DSP scenario graphs and communication vocabulary. Preserve stable identifiers, role perspective and refusal routes. |
-| [engine.js](../src/engine.js) | Deterministic branching scenario engine and graph validation. Validate authored choices and terminal paths before use. |
 | [activities.js](../src/activities.js) | Authored activity actions, AAC vocabulary categories and bounded custom words. Keep private communication out of persistence. |
-| [character.js](../src/character.js) | Bounded communication intent matching and authored response/pose selection. Not unrestricted natural-language understanding. |
-| [life.js](../src/life.js) | Seeded life events and context-sensitive role-stable replies. Follow-up choices are authored for the preceding character response; private typed content is not retained as a transcript. |
-| [explore.js](../src/explore.js) | Authored learner/staff location graphs and encounter selection. Movement follows connected locations, not unrestricted coordinates. |
-| [spatial.js](../src/spatial.js) | Discrete spatial room map, collision checks and movement/path helpers. Grid positions are authoritative; animation is cosmetic. |
-| [roomplay.js](../src/roomplay.js) | Role-specific object tasks, carried inventory, placement and avatar outfit state. Withdrawal and proximity constraints remain authoritative. |
-| [roomview.js](../src/roomview.js) | Project room geometry and objects into perspective layout; never mutate task state from a visual coordinate. |
 | [recorded-voice.js](../src/recorded-voice.js) | Cancellable embedded authored media playback and voice diagnostic. Avoid stale callback ownership and keep private draft speech separate. |
 | [build-info.js](../src/build-info.js) | Which commit this is. The build fills it in. |
 | [loader.js](../src/loader.js) | On-demand script loading. Heavy files (recorded voices, staff translations) load only when a screen needs them, from the jsDelivr CDN for this exact commit when known, with the same site as the fallback. Features come from this site. |
@@ -36,16 +29,10 @@ A file named `ui-….js` draws screens. The others hold rules, words or pictures
 | [dialogue-index.js](../src/dialogue-index.js) | Which recorded line is in which file. Made by `scripts/dialogue-index.js`. |
 | [dialogue-bank.js](../src/dialogue-bank.js) | Exact authored character/text lookup over immutable original and extension recording shards. Never use private participant drafts to select a clip. |
 | [audio.js](../src/audio.js) | Shared speech routing, private-draft protection, visibility-aware spoken scans, cancellation generations and optional narration. |
-| [contextplay.js](../src/contextplay.js) | Contextual room encounters and role-checked communication. The event role must match the active player role; consent and withdrawal boundaries take precedence. |
 | [visual.js](../src/visual.js) | Authored visual vocabulary and accessible action decoration. Decorative artwork must not alter native control names or simulation state. |
-| [sceneplay.js](../src/sceneplay.js) | Contextual scene interactions and consent-sensitive actions. Reject invalid or out-of-scope object interactions. |
 | [kitchen.js](../src/kitchen.js) | Prepared-food recipe simulation with fictional ingredient selection; no actual equipment or real food-safety claim. |
 | [daily.js](../src/daily.js) | Independent living activity definitions and transitions. Review and voluntary confirmation precede applicable completion. |
 | [dailyart.js](../src/dailyart.js) | Original scene illustrations for daily living activities. Rendering is a projection of the domain state, not an alternate simulation. |
-| [followup.js](../src/followup.js) | Optional post-activity folding and unpacking. Only eligible completed task inventory enters this state; preserve one-item-at-a-time transfers. |
-| [skillplay.js](../src/skillplay.js) | Hands-on object transitions and contextual helper replies for daily and kitchen skills. Preserve underlying domain validation. |
-| [skillsound.js](../src/skillsound.js) | Local optional synthesized activity cues. Stop pending sound on pause or screen changes; never require audio to complete an action. |
-| [skillroom.js](../src/skillroom.js) | Interactive activity-room projection and temporary transfer animation. Commit state before effects; cancel animations when leaving or redrawing. |
 | [places-outdoors.js](../src/places-outdoors.js) | Outdoor scenes (street, bus stop, park, garden, yard) for every time of day and season. Pure: it returns SVG markup with no ids, remote images or player text. places-art.js wraps it in an <svg>. |
 | [hobby-art.js](../src/hobby-art.js) | Scenes for hobbies and outings: the lake, mini golf, the music room, the gallery, the wardrobe, the pet room, the art studio, the bowling lane and the town square with bunting. |
 | [places-art.js](../src/places-art.js) | Shared original environments. No IDs, remote images or player text in SVG markup. |
@@ -56,7 +43,6 @@ A file named `ui-….js` draws screens. The others hold rules, words or pictures
 | [recreation.js](../src/recreation.js) | Untimed transit, music and accessibility state. Fishing, golf and bowling are in hobby-rules.js, mosaics in mosaic.js. Collections are bounded and actions optional. |
 | [keep-place.js](../src/keep-place.js) | When a screen is drawn again after an action, the keyboard, screen reader and switch highlight stay on the control that was used, and what changed is said out loud. Without this, every "Cast line" would throw people back to the title. |
 | [downtown.js](../src/downtown.js) | Nine-position fictional street, direct building approaches and voluntary invitations. Entry requires proximity; pause blocks movement. |
-| [learner-dialogue.js](../src/learner-dialogue.js) | Small learner-first authored graphs. Nodes are the other character's words; edges are the player's replies. Preserve role and reachable endings. |
 | [avatar.js](../src/avatar.js) | Allowlisted fictional appearance model and explicit device-local persistence. Sanitize stored input and never store names or participant records. |
 | [cafe-play.js](../src/cafe-play.js) | Independent free-play snack assembly. Ingredients, drinks and serving history are fictional and do not debit the wallet or consume pantry stock. |
 | [market-play.js](../src/market-play.js) | Connected free play: basket, cupboard, picnic and companion state. Fictional goods only. Checkout validates all conditions before debiting the shared wallet. |
@@ -92,21 +78,12 @@ A file named `ui-….js` draws screens. The others hold rules, words or pictures
 | File | What it is |
 | --- | --- |
 | [ui-utils.js](../src/ui-utils.js) | Pure helpers for scanning, message command availability and traversal-scoped visibility. Never retain a visibility snapshot after a render or style change. |
-| [ui-workplace.js](../src/ui-workplace.js) | The "Hands-on practice" screen: tasks, a message board, two-button scanning and own words. Do not save typed or AAC drafts. |
 | [ui-character.js](../src/ui-character.js) | Shared character illustrations, appearance projection and communication repair controls. Player appearance is sanitized; other characters retain authored identities. |
-| [ui-life.js](../src/ui-life.js) | Render authored life dialogue with separate player and character roles, contextual options, optional speech and communication methods. |
-| [ui-roomview.js](../src/ui-roomview.js) | Perspective room controls and object projection; native targets preserve accessible names and keyboard interaction. |
-| [ui-explore.js](../src/ui-explore.js) | Town map, room navigation and contextual encounter UI. Preserve location, role, movement focus and return routes. |
-| [ui-skills.js](../src/ui-skills.js) | Daily living and kitchen renderer, hands-on control and contextual help. Preserve current choices through pauses and return-to-town caching. |
-| [ui-followup.js](../src/ui-followup.js) | Render optional folding/unpacking rooms and native station controls. Domain transitions own transfer outcomes. |
 | [ui-hobby.js](../src/ui-hobby.js) | Puts people and pets into the hobby scenes from hobby-art.js, for the recreation, personal and market screens. Decorative: the same facts are always in the text and buttons below the picture. |
 | [ui-recreation.js](../src/ui-recreation.js) | Illustrated recreational activities and preference panel. Audio playback is explicitly requested, local and cancellable; movement effects respect reduced motion. |
-| [ui-downtown.js](../src/ui-downtown.js) | Illustrated downtown and recreation center. Interpolation is optional and follows committed movement; entrances select playable interiors. |
-| [ui-learner.js](../src/ui-learner.js) | Focused learner entry and turn-by-turn role-labeled dialogue. Keep the first actions clear and optional tools progressively disclosed. |
 | [ui-cartoon.js](../src/ui-cartoon.js) | Original SVG stickers, portraits and illustrated welcome scenes. Authored artwork only; no user input is interpolated into markup. |
 | [ui-avatar.js](../src/ui-avatar.js) | One-category-at-a-time avatar editor. Drafts change preview only until explicitly applied; saving is voluntary and separate. |
 | [ui-aac.js](../src/ui-aac.js) | The Talk board: one place to build and say a message, from any screen. It is in the first load, so it opens at once and works without internet. The message and words added "for now" stay in memory and clear with the session. |
-| [ui-legacy.js](../src/ui-legacy.js) | Legacy DSP Academy and Communication Lab screens. State remains shell-owned. This module defines renderers only; it does not initialize state or persist messages. |
 | [ui-print.js](../src/ui-print.js) | Print a clean paper sheet (a schedule, step cards, About me, a summary). Only the sheet prints; the app itself is hidden on paper. Pictures are given a moment to load first. @param {string} title Sheet heading. @param {Node[]} parts Content nodes. |
 | [ui-arrive.js](../src/ui-arrive.js) | A window opens from the picture that was tapped, so it's clear where it came from (roadmap item 105). Only the position and size move, for a quarter of a second. Nothing moves with reduced motion or in Quiet space. |
 | [ui-day.js](../src/ui-day.js) | My day: AccessFlow's visual schedule — Now/Next, First/Then and one-step-at-a-time picture steps. Owns the per-profile day, its browser storage and all schedule rendering. |
@@ -172,6 +149,33 @@ A file named `ui-….js` draws screens. The others hold rules, words or pictures
 | File | What it is |
 | --- | --- |
 | [qrcode-vendor.js](../src/qrcode-vendor.js) | QR codes, by Kazuhiko Arase (MIT license). Not our code. |
+
+### `townWalk`
+
+| File | What it is |
+| --- | --- |
+| [character.js](../src/character.js) | Bounded communication intent matching and authored response/pose selection. Not unrestricted natural-language understanding. |
+| [life.js](../src/life.js) | Seeded life events and context-sensitive role-stable replies. Follow-up choices are authored for the preceding character response; private typed content is not retained as a transcript. |
+| [explore.js](../src/explore.js) | Authored learner/staff location graphs and encounter selection. Movement follows connected locations, not unrestricted coordinates. |
+| [spatial.js](../src/spatial.js) | Discrete spatial room map, collision checks and movement/path helpers. Grid positions are authoritative; animation is cosmetic. |
+| [roomplay.js](../src/roomplay.js) | Role-specific object tasks, carried inventory, placement and avatar outfit state. Withdrawal and proximity constraints remain authoritative. |
+| [roomview.js](../src/roomview.js) | Project room geometry and objects into perspective layout; never mutate task state from a visual coordinate. |
+| [contextplay.js](../src/contextplay.js) | Contextual room encounters and role-checked communication. The event role must match the active player role; consent and withdrawal boundaries take precedence. |
+| [sceneplay.js](../src/sceneplay.js) | Contextual scene interactions and consent-sensitive actions. Reject invalid or out-of-scope object interactions. |
+| [followup.js](../src/followup.js) | Optional post-activity folding and unpacking. Only eligible completed task inventory enters this state; preserve one-item-at-a-time transfers. |
+| [skillplay.js](../src/skillplay.js) | Hands-on object transitions and contextual helper replies for daily and kitchen skills. Preserve underlying domain validation. |
+| [skillsound.js](../src/skillsound.js) | Local optional synthesized activity cues. Stop pending sound on pause or screen changes; never require audio to complete an action. |
+| [skillroom.js](../src/skillroom.js) | Interactive activity-room projection and temporary transfer animation. Commit state before effects; cancel animations when leaving or redrawing. |
+| [learner-dialogue.js](../src/learner-dialogue.js) | Small learner-first authored graphs. Nodes are the other character's words; edges are the player's replies. Preserve role and reachable endings. |
+| [ui-workplace.js](../src/ui-workplace.js) | The "Hands-on practice" screen: tasks, a message board, two-button scanning and own words. Do not save typed or AAC drafts. |
+| [ui-life.js](../src/ui-life.js) | Render authored life dialogue with separate player and character roles, contextual options, optional speech and communication methods. |
+| [ui-roomview.js](../src/ui-roomview.js) | Perspective room controls and object projection; native targets preserve accessible names and keyboard interaction. |
+| [ui-explore.js](../src/ui-explore.js) | Town map, room navigation and contextual encounter UI. Preserve location, role, movement focus and return routes. |
+| [ui-skills.js](../src/ui-skills.js) | Daily living and kitchen renderer, hands-on control and contextual help. Preserve current choices through pauses and return-to-town caching. |
+| [ui-followup.js](../src/ui-followup.js) | Render optional folding/unpacking rooms and native station controls. Domain transitions own transfer outcomes. |
+| [ui-downtown.js](../src/ui-downtown.js) | Illustrated downtown and recreation center. Interpolation is optional and follows committed movement; entrances select playable interiors. |
+| [ui-learner.js](../src/ui-learner.js) | Focused learner entry and turn-by-turn role-labeled dialogue. Keep the first actions clear and optional tools progressively disclosed. |
+| [ui-legacy.js](../src/ui-legacy.js) | Legacy DSP Academy and Communication Lab screens. State remains shell-owned. This module defines renderers only; it does not initialize state or persist messages. |
 
 ### Everyday adventures (`adventures`)
 
@@ -517,6 +521,7 @@ A file named `ui-….js` draws screens. The others hold rules, words or pictures
 
 | File | What it is |
 | --- | --- |
+| [engine.js](../src/engine.js) | Deterministic branching scenario engine and graph validation. Validate authored choices and terminal paths before use. |
 | [story-paths.js](../src/story-paths.js) | Adds more ways a story can go (roadmap items 216–230) without copying the story. The branches are in story-paths-life.js, -places.js and -work.js. Lines that stay the same keep their recorded voice. |
 
 ### What happens next, after a story (`depth`)

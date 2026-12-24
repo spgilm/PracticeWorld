@@ -138,3 +138,13 @@ function pausePracticeSession() {
   render();
   focusTitle();
 }
+
+/** Ends the talk about the activity. */
+function clearSkillHelper() {
+  helper = null;
+  helperMethod = "choice";
+  helperTokens = [];
+  helperText = "";
+  helperWords = [];
+  helperGroup = "all";
+}

@@ -4,13 +4,6 @@
  * and it can be their Home (Settings). An older version of an activity has its place here and in Find, and nowhere else.
  */
 
-/** Opens the walkable town on its map. */
-function openTownWalk(role = "learner") {
-  startWalk(role);
-  mode = "explore";
-  render();
-  focusTitle();
-}
 /** Opens one of the four adventures. They load when one is picked (group "adventures" in src/loader.js). */
 async function openAdventure(id) {
   if (!(await practiceDoors.load("adventures"))) return;
@@ -19,17 +12,11 @@ async function openAdventure(id) {
   render();
   focusTitle();
 }
-/** Opens a practice conversation: who you are ("staff" or "learner") and where it happens. */
-function openLifePractice(role, place) {
-  life = lifeSim.start(role, place, Math.floor(Math.random() * 4294967296));
-  lifeMethod = "choice";
-  lifeCategory = "all";
-  tokens = [];
-  typed = "";
-  customWords = [];
-  mode = "life";
-  render();
-  focusTitle();
+/** A picture button for a daily activity. The town uses it, too. */
+function skillCard(title, art, fn) {
+  const b = button(title, fn, "primary visual-mode skill-card");
+  b.prepend(dailyArt.art(art));
+  return b;
 }
 /** A plain picture button for the older groups. */
 function catalogTile(label, art, open) {
@@ -77,12 +64,7 @@ function olderGroups() {
   );
   const kitchenTiles = catalogGrid(
     ...kitchenKit.recipes.map(r =>
-      catalogTile(r.name, dailyArt.art({ sandwich: "bread", fruit: "apple", cereal: "milk" }[r.id]), () => {
-        kitchen = kitchenKit.start(r.id);
-        mode = "kitchen";
-        render();
-        focusTitle();
-      })
+      catalogTile(r.name, dailyArt.art({ sandwich: "bread", fruit: "apple", cereal: "milk" }[r.id]), () => openKitchen(r.id))
     )
   );
   const dailyTiles = catalogGrid(...dailyKit.defs.map(d => skillCard(d.title, d.art, () => openDaily(d.id, false))));
@@ -96,41 +78,12 @@ function olderGroups() {
   talks.classList.add("secondary-launcher");
   const handsOn = el("div", undefined, "grid");
   for (const d of activityKit.activities) {
-    const b = button(
-      d.title,
-      () => {
-        activity = activityKit.start(d.id);
-        activityGroup = "all";
-        activitySymbols = true;
-        tokens = [];
-        typed = "";
-        customWords = [];
-        mode = "activity";
-        render();
-        focusTitle();
-      },
-      "primary"
-    );
+    const b = button(d.title, () => openHandsOn(d.id), "primary");
     b.append(el("small", d.tag));
     handsOn.append(b);
   }
   const lab = el("div", undefined, "grid");
-  for (const c of contexts)
-    lab.append(
-      button(
-        c.title,
-        () => {
-          context = c;
-          mode = "aac";
-          tokens = [];
-          typed = "";
-          response = c.prompt;
-          render();
-          focusTitle();
-        },
-        "primary"
-      )
-    );
+  for (const c of contexts) lab.append(button(c.title, () => openLab(c), "primary"));
   return [
     browseSection("adventures", "Everyday adventures", adventures),
     browseSection("life-skills", "Everyday life skills", kitchenTiles, dailyTiles),
@@ -171,7 +124,7 @@ function tileNote(id, text) {
 function startDeck() {
   const deck = el("div", undefined, "launch-deck"),
     pair = el("div", undefined, "grid visual-launcher world-home-tiles");
-  const start = worldTile("Start playing", startLearnerPlay, "play", "lilac"),
+  const start = worldTile("Start playing", () => startLearnerPlay(), "play", "lilac"),
     explore = worldTile("Explore the town", () => openTownWalk(), "town", "sky");
   start.classList.add("guided-launch");
   pair.append(pictureTiles.dress(start, "play"), pictureTiles.dress(explore, "town"));

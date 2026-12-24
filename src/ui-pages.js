@@ -224,6 +224,7 @@ const mainPages = (() => {
   };
   /** One part of life, one kind of fun, or Town. */
   function topicPage(p, topic) {
+    if (topic === T.town) practiceLoader.warmGroup("townWalk");
     const { shown, rest } = split(topic.tiles);
     p.append(grid(shown.map(entry)));
     if (rest.length) p.append(more(() => [grid(rest.map(entry))]));

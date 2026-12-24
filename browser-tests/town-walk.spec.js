@@ -1,0 +1,38 @@
+/** The town to walk in, cooking and the older staff screens come when someone opens one of them (group "townWalk" in src/loader.js). */
+const {test,expect}=require("@playwright/test");
+test.use({storageState:{cookies:[],origins:[]},viewport:{width:390,height:844},serviceWorkers:"block"});
+const {lazy}=require("../src/loader.js"), url="http://127.0.0.1:8000/";
+/** The joined file and the separate ones, from here or from the CDN. */
+const files=address=>["src/bundles/townWalk.js",...lazy.townWalk].some(f=>address.pathname.endsWith("/"+f));
+const asks=page=>{ const list=[]; page.on("request",r=>{ if(/townWalk\.js/.test(r.url())) list.push(r.url()); }); return list; };
+
+test("Home doesn't bring the town, the Town page gets it ready, and a tap opens it",async({page})=>{
+  const errors=[], asked=asks(page); page.on("pageerror",e=>errors.push(e.message));
+  await page.goto(url); await expect(page.locator("#screen .page-tile").first()).toBeVisible(); expect(asked).toEqual([]);
+  await page.evaluate(()=>mainPages.show("town")); await expect.poll(()=>asked.length).toBeGreaterThan(0);
+  expect(await page.evaluate(()=>practiceLoader.ready("townWalk"))).toBe(false);
+  await page.evaluate(()=>openTownWalk()); await expect(page.locator(".explore-where")).toHaveText(/^You are at/);
+  // Pause and Back work on a screen that came later, as on any other.
+  await page.locator("#pause").click(); await page.getByRole("button",{name:"Resume exploration"}).click(); await expect(page.locator(".explore-where")).toBeVisible();
+  await page.locator("#back-page").click(); await expect(page.locator("#screen .page-tile").first()).toBeVisible();
+  expect(errors).toEqual([]);
+});
+test("someone who leaves the café before the town is here still gets back to it",async({page})=>{
+  await page.goto(url); await page.evaluate(()=>launchPractice("snack")); expect(await page.evaluate(()=>practiceLoader.ready("townWalk"))).toBe(false);
+  await page.evaluate(()=>{ mode="learner-hub"; render(); focusTitle(); });
+  await expect(page.locator("#screen-title")).toHaveText("Where would you like to go?"); await expect(page.locator("#screen-title")).toBeFocused();
+});
+test("without a connection the way back leads to the menu page, and trying again works",async({page})=>{
+  await page.route(files,r=>r.abort()); await page.goto(url); await page.evaluate(()=>openRecreation("transit"));
+  await page.getByRole("button",{name:/^Return to town/}).first().click();
+  const note=page.getByRole("complementary",{name:"That could not load"}); await expect(note).toBeVisible(); await expect(page.locator("#screen .page-tile").first()).toBeVisible();
+  await page.unroute(files); await note.getByRole("button",{name:"Try again"}).click();
+  await expect(page.locator(".explore-where")).toBeVisible(); await expect(note).toHaveCount(0);
+});
+test("going somewhere else while the town loads isn't undone when it arrives",async({page})=>{
+  let send; const wait=new Promise(done=>{ send=done; });
+  await page.route(files,async r=>{ await wait; await r.continue(); }); await page.goto(url); await page.evaluate(()=>openRecreation("transit"));
+  await page.getByRole("button",{name:/^Return to town/}).first().click(); await page.evaluate(()=>mainPages.show("play")); send();
+  await expect.poll(()=>page.evaluate(()=>practiceLoader.ready("townWalk"))).toBe(true);
+  await expect(page.locator('.main-menu [data-page="play"]')).toHaveAttribute("aria-current","page"); await expect(page.locator(".explore-where")).toHaveCount(0);
+});

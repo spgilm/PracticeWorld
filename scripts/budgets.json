@@ -1,6 +1,7 @@
 {
  "staffLanguage": 954000,
  "qr": 45500,
+ "townWalk": 176000,
  "adventures": 25500,
  "leisure": 14000,
  "personalRooms": 14000,
@@ -47,7 +48,7 @@
  "movement": 9000,
  "quiet": 11000,
  "memoryPage": 5000,
- "storyPaths": 2000,
+ "storyPaths": 14500,
  "depth": 152000,
  "player": 57000,
  "resume": 6000,

@@ -107,10 +107,12 @@ function renderKitchen() {
     )
   );
 }
-function skillCard(title, art, fn) {
-  const b = button(title, fn, "primary visual-mode skill-card");
-  b.prepend(dailyArt.art(art));
-  return b;
+/** Opens a recipe to make in the practice kitchen. */
+function openKitchen(id) {
+  kitchen = kitchenKit.start(id);
+  mode = "kitchen";
+  render();
+  focusTitle();
 }
 /** Opens a daily living activity. From town it goes on where it was left. */
 function openDaily(id, fromTown) {
@@ -235,15 +237,6 @@ function renderDaily() {
   if (daily.stage === "done" && !reduceMotion && !window.matchMedia("(prefers-reduced-motion: reduce)").matches)
     destination.animate?.([{ transform: "scale(.98)" }, { transform: "scale(1)" }], { duration: 180 });
   p.append(guidance("This is fictional practice. You can choose, change, observe or stop. No real money, travel or equipment is used."));
-}
-/** Ends the talk about the activity. */
-function clearSkillHelper() {
-  helper = null;
-  helperMethod = "choice";
-  helperTokens = [];
-  helperText = "";
-  helperWords = [];
-  helperGroup = "all";
 }
 /** Gets the hands-on controls ready for this activity, or brings back the ones that were in use. */
 function prepareHands(kind, s) {
