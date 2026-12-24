@@ -21,6 +21,7 @@ test("the visit opens seven real screens with the keyboard alone and links to th
     expect(box.width,"stop "+(i+1)).toBeGreaterThan(320);
     expect(box.y,"stop "+(i+1)).toBeGreaterThan(300);
     expect(box.y+box.height,"stop "+(i+1)).toBeLessThanOrEqual(844);
+    await expect(card.getByRole("button",{name:i<6?"Next":"Finish"})).toBeInViewport({ratio:1});
     await expect(card.getByRole("link",{name:"See the code"})).toHaveAttribute("href",/github\.com\/spgilm\/PracticeWorld\/blob\/main\//);
     if(i===1){ const axe=await new AxeBuilder({page}).include(".visit-card").analyze(); expect(axe.violations.map(v=>v.id)).toEqual([]); }
     if(i<6){ await card.getByRole("button",{name:"Next"}).focus(); await page.keyboard.press("Enter"); }

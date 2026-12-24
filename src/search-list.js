@@ -570,7 +570,7 @@ const searchList=[
 ["kit","stops","Plan three stops","Out in town make practice","street,Player"],
 ["kit","route","Two ways to the library","Out in town compare practice","street,Player"],
 ["kit","board","Find my train on the board","Out in town read practice","trainstation,Ray"],
-["kit","bustimes","When is my next bus?","Out in town read practice","bus,Gus"],
+["kit","bustimes","When is my next bus?","Out in town read practice","stop,Gus"],
 ["kit","booking","Check my ride booking","Out in town read practice","street,Omar"],
 ["kit","event","My plan for a loud event","Out in town make practice","park,Lena"],
 ["kit","library","My library account","Out in town read practice","library,Morgan"],

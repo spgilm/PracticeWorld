@@ -217,7 +217,7 @@ const kitsTown = Object.freeze({
       kind: "read",
       title: "When is my next bus?",
       pic: "🚌",
-      setting: "bus",
+      setting: "stop",
       cast: ["Gus"],
       about: "You missed the 5:15. It’s 5:18. Look at the sign at the stop.",
       paper: {
