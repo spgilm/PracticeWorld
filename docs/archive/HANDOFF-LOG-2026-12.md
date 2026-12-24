@@ -4,6 +4,11 @@
 
 This checkpoint covers the transfer from Claude through the Phase 8 Codex passes. [Current main](https://github.com/spgilm/PracticeWorld/commits/main/) and [GitHub Actions](https://github.com/spgilm/PracticeWorld/actions/workflows/test.yml?query=branch%3Amain) take priority over this snapshot. Read [CLAUDE.md](../../CLAUDE.md) for working preferences and [the full roadmap](../ROADMAP.md) for decisions.
 
+## Picture trips and Sean’s phone · December 24, 2026 (ChatGPT)
+
+- Jobs 1–4 in [Together](../TOGETHER.md) are complete. The elevator shows the current floor and keeps the destination in view. New trips cover checkout, check-in and the laundromat. Move my way is at the end of Hobbies.
+- Removed the app’s “Not selected” on focus and stale “Selected” during a tap. Native accessibility states remain. The elevator, checkout, voice fix and check-in passed Actions. Check the laundromat run and listen on a phone before reporting live results.
+
 ## Take the elevator, and a page for working together · December 24, 2026 (Claude)
 
 - Take the elevator: three rides, under Out and about. Let people out first, wait for the next one when it's full, and what to do when it stops. Checked against New York City's poster and the advice of two universities (Northeastern and Columbia).

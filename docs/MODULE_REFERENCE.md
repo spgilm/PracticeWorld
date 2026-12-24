@@ -374,6 +374,13 @@ A file named `ui-….js` draws screens. The others hold rules, words or pictures
 | [elevator.js](../src/elevator.js) | Three elevator rides at the player's pace: someone comes out, it is full, and it stops. No clock or score. |
 | [ui-elevator.js](../src/ui-elevator.js) | Take the elevator: the hall with its buttons, and the inside with its door and panel, by touch or by button. |
 
+### `laundryTrip`
+
+| File | What it is |
+| --- | --- |
+| [laundry-trip.js](../src/laundry-trip.js) | Choose a washer, look after your clothes and ask Ray for help. No timers or charges. |
+| [ui-laundry-trip.js](../src/ui-laundry-trip.js) | Match the washer, clothes, soap, card and counter to touch and switch choices. |
+
 ### `checkIn`
 
 | File | What it is |

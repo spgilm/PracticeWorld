@@ -68,6 +68,7 @@ function searchEntries() {
     "street-walk": "shops doors town weather",
     "cross-street": "road corner travel crosswalk signal traffic light cars curb pedestrian safety",
     elevator: "lift floor button up down door full stuck help building stairs",
+    laundromat: "laundry wash clothes dryer soap detergent pay card machine fold basket counter help",
     "check-in": "doctor clinic appointment check in form ask consent card visit waiting room quiet desk",
     "pay-checkout": "store shop money pay cash change card pin receipt cashier line too much budget refund",
     "ride-bus": "travel training bus stop route fare card seat pole bell missed stop red button",

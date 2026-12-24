@@ -85,7 +85,8 @@ const pageTopics = (() => {
         "elevator",
         "grocery-trip",
         "time",
-        "place-sounds"
+        "place-sounds",
+        "laundromat"
       ]
     },
     {

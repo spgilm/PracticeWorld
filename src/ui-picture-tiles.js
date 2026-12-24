@@ -10,6 +10,7 @@ const pictureTiles=(()=>{
     "cross-street":["crossing","Player/point"],
     "ride-bus":["bus","Player","Nia"],
     elevator:["hallway","Player","Harjit/wave"],
+    "laundromat":["laundromat","Player/basket","Ray"],
     "check-in":["clinic","Player","Dana/clipboard"],
     "pay-checkout":["checkout","Player/bag","Mei"],
     cafe:["cafe","Riley"],friend:["park","Morgan/wave"],bowling:["bowling","Player/ball","Sam/wave"],apartment:["home","Player/wave"],

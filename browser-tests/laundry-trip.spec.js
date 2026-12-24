@@ -1,0 +1,70 @@
+/** At the laundromat by touch on a phone and with just the keyboard. */
+"use strict";
+const {test,expect}=require("@playwright/test"), routes=require("./routes.js");
+test.use({storageState:{cookies:[],origins:[]},viewport:{width:390,height:844},hasTouch:true,reducedMotion:"reduce"});
+test.beforeEach(async ({page})=>{
+  await page.goto("http://127.0.0.1:8000/");
+  await page.waitForFunction(()=>typeof openLaundryTrip==="function");
+  expect(await routes.open(page,"tile:laundromat")).toBe(true);
+});
+
+test("At the laundromat on a 390 pixel phone",async({page})=>{
+  const screen=page.locator("dialog.laundry-trip[open]"), say=screen.locator(".hobby-say");
+  async function tap(ids){
+    for(const id of ids.split(" ")){
+      const area=screen.locator('[data-tap="'+id+'"]');
+      await area.scrollIntoViewIfNeeded();
+      await expect(area).toBeInViewport({ratio:1});
+      const box=await area.boundingBox();
+      expect(Math.min(box.width,box.height)).toBeGreaterThanOrEqual(44);
+      await area.tap();
+    }
+  }
+  await tap("running");
+  await expect(say).toContainText("running");
+  await tap("full");
+  await expect(say).toContainText("Someone’s clothes");
+  await tap("empty bottle");
+  await expect(say).toContainText("One cap is enough");
+  await tap("cap pay read check dryer fold");
+  await expect(say).toContainText("fold your clean clothes");
+  await tap("next take");
+  await expect(say).toContainText("Ask at the counter first");
+  await expect(screen.locator(".hobby-side")).toContainText("Can you help?");
+  await tap("ask use next pay");
+  await expect(say).toContainText("Don’t pay twice");
+  await expect(screen.locator(".hobby-side")).toContainText("I paid.");
+  await tap("tell use");
+  await expect(say).toContainText("paid just once");
+  await tap("next");
+  await expect(say).toContainText("empty washer");
+});
+
+test("At the laundromat by keyboard with reduced motion",async({page})=>{
+  const screen=page.locator("dialog.laundry-trip[open]"), keys=screen.locator(".hobby-keys"), say=screen.locator(".hobby-say");
+  await keys.locator("summary").focus();
+  if(!await keys.evaluate(k=>k.open)) await page.keyboard.press("Enter");
+  await page.keyboard.press("Tab");
+  async function press(ids){
+    for(const id of ids.split(" ")){
+      const target=keys.locator('[data-action="'+id+'"]');
+      const delta=await target.evaluate(b=>{
+        const buttons=[...b.parentElement.querySelectorAll("button")];
+        return buttons.indexOf(b)-buttons.indexOf(document.activeElement);
+      });
+      for(let i=0;i<Math.abs(delta);i++) await page.keyboard.press(delta<0?"Shift+Tab":"Tab");
+      await expect(target).toBeFocused();
+      await page.keyboard.press("Enter");
+    }
+  }
+  await press("running full empty bottle cap pay music");
+  await expect(say).toContainText("headphones");
+  await press("check dryer home");
+  await expect(say).toContainText("home as they are");
+  await press("next take ask use");
+  await expect(say).toContainText("washer 4");
+  await press("next pay tell use next");
+  await expect(keys.getByRole("button",{name:"Washer 3, running"})).toBeFocused();
+  await expect(keys.getByRole("button",{name:"Washer 5, empty"})).toBeVisible();
+});
+
