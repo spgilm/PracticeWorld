@@ -40,7 +40,6 @@ const practiceLoader = (() => {
       "src/sceneplay.js",
       "src/followup.js",
       "src/skillplay.js",
-      "src/skillsound.js",
       "src/skillroom.js",
       "src/learner-dialogue.js",
       "src/ui-workplace.js",

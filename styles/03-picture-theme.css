@@ -202,7 +202,6 @@ dialog.pw-workspace {
   display:flex; align-items:center; justify-content:center; gap:12px; width:100%;
   min-height:60px; margin:0 0 14px; border-radius:18px; font-size:1.2rem; background:#214f84; color:white;
 }
-.day-entry .world-sticker { width:50px; height:38px }
 .world-home .avatar-home-entry {margin:0 auto 12px; min-height:56px; width:100%}
 .world-home .avatar-home-entry svg {max-height:54px;max-width:54px}
 dialog .audio-tools-header {display:flex;justify-content:space-between;align-items:center;gap:10px}
@@ -297,19 +296,19 @@ body:not(.high-contrast-play) .panel.world-home {margin:0; padding:0; border:0; 
 .world-home .harbor {position:absolute; inset:auto 0 0 auto; width:62%; height:100%; max-height:100%; z-index:-1; mask-image:linear-gradient(90deg,transparent,#000 25%)}
 .launch-deck {display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:18px; margin-bottom:24px}
 .launch-deck .world-home-tiles {display:contents}
-.world-home .launch-deck button:is(.world-tile,.day-entry) {display:flex; flex-direction:column!important; justify-content:flex-start; align-items:stretch; width:100%; max-width:100%; min-width:0; height:auto; min-height:0; margin:0; gap:0; padding:0; background:white; color:var(--ink); border:1px solid #d4e0eb; box-shadow:var(--lift); outline:none; border-radius:16px; overflow:hidden; font-size:1.06em; line-height:1.3; font-weight:720; text-align:center; filter:none}
+.world-home .launch-deck button.world-tile {display:flex; flex-direction:column!important; justify-content:flex-start; align-items:stretch; width:100%; max-width:100%; min-width:0; height:auto; min-height:0; margin:0; gap:0; padding:0; background:white; color:var(--ink); border:1px solid #d4e0eb; box-shadow:var(--lift); outline:none; border-radius:16px; overflow:hidden; font-size:1.06em; line-height:1.3; font-weight:720; text-align:center; filter:none}
 .launch-deck .launch-figure {display:grid; place-items:center; position:relative; width:100%; height:clamp(112px,11vw,134px); overflow:hidden; color:#423999; background:#e9e8fa}
 .launch-deck .tone-sky .launch-figure {color:#105973; background:#dceef5}
 .launch-deck .avatar-home-entry .launch-figure {background:#d9efe9}
 .world-home .launch-deck .launch-figure .world-sticker {width:94px; max-width:60%; max-height:86%; height:auto; border-radius:0; aspect-ratio:6/5}
 .world-home .launch-deck .launch-figure .character-illustration {width:142px; height:auto; max-width:94%; max-height:none; margin-top:3px; align-self:start}
 .launch-label {display:flex; align-items:center; justify-content:center; padding:16px 10px; min-height:70px; flex:1; width:100%; overflow-wrap:anywhere}
-.world-home .launch-deck button:is(.world-tile,.day-entry):hover {border-color:var(--sea); box-shadow:0 0 0 2px var(--sea),var(--lift)}
+.world-home .launch-deck button.world-tile:hover {border-color:var(--sea); box-shadow:0 0 0 2px var(--sea),var(--lift)}
 .world-home :is(.world-play-grid,.world-quick-grid) {gap:16px}
 body:not(.high-contrast-play) .world-home :is(.world-play-grid,.world-quick-grid) button.world-tile {background:white; box-shadow:var(--lift); border:1px solid #bcccd6; min-height:138px; border-radius:14px}
 .world-home :is(.world-play-grid,.world-quick-grid) button.world-tile:hover {outline:2px solid var(--sea)}
 body:not(.high-contrast-play) .world-home .world-catalog-section {background:white; border:1px solid var(--edge); padding-inline:14px; box-shadow:0 2px 4px #15395608}
-body:not(.high-contrast-play) .world-home>button:is(.staff-entry,.day-entry) {background:#1d4661; border:none; box-shadow:var(--lift); font-weight:650}
+body:not(.high-contrast-play) .world-home>button.staff-entry {background:#1d4661; border:none; box-shadow:var(--lift); font-weight:650}
 body:not(.high-contrast-play) :is(.pw-workspace,.shared-aac,.audio-tools) {color:var(--ink); border:1px solid #d0dce5; box-shadow:0 20px 80px #0a233661}
 body:not(.high-contrast-play) :is(.pw-workspace,.shared-aac,.audio-tools) button:not(.world-quick-tile) {box-shadow:none; border-radius:14px; line-height:1.35; font-weight:650}
 body:not(.high-contrast-play) .lessons .lesson-entry {border:1px solid #b4cbd7; background:#f4f9fb; justify-content:flex-start; padding-inline:1.15em; text-align:left; gap:1em}
@@ -332,7 +331,7 @@ body.wide-controls .launch-deck {grid-template-columns:minmax(0,1fr)}
   .launch-deck {gap:10px}
   .launch-deck .launch-figure {height:108px}
   .world-home .launch-deck .launch-figure .character-illustration {width:130px}
-  .world-home .launch-deck button:is(.world-tile,.day-entry) {font-size:1em; border-radius:16px}
+  .world-home .launch-deck button.world-tile {font-size:1em; border-radius:16px}
   .launch-label {padding:10px 5px; min-height:64px}
   .large .launch-deck {grid-template-columns:1fr}
 }
@@ -431,9 +430,9 @@ body:not(.high-contrast-play) .world-panel :is(.world-answer,.choice-response,.w
 body:not(.high-contrast-play) .world-panel :is(.world-answer,.choice-response,.world-support .world-tile,.learner-places .world-tile,.world-play-grid .world-tile,.world-quick-tile):hover {background:#e8f6f4; border-color:#086b64}
 body:not(.high-contrast-play) .world-panel .world-portrait {border:0; box-shadow:none; background:#e0eaef}
 body:not(.high-contrast-play) .world-home .world-catalog-section {border-radius:12px}
-body:not(.high-contrast-play) .world-home > :is(.staff-entry,.day-entry) {border-radius:12px; background:#183855}
-body:not(.high-contrast-play) .world-home > :is(.staff-entry,.day-entry):hover {background:#075e59}
-.world-home > :is(.staff-entry,.day-entry) .action-symbol,.lesson-entry .action-symbol {display:none}
+body:not(.high-contrast-play) .world-home > .staff-entry {border-radius:12px; background:#183855}
+body:not(.high-contrast-play) .world-home > .staff-entry:hover {background:#075e59}
+.world-home > .staff-entry .action-symbol,.lesson-entry .action-symbol {display:none}
 :is(.world-home,.world-learner,.pw-workspace) .world-quick-tile svg.tool-icon {width:2.7em; height:2.7em; padding:.52em; background:#e3f3f1; color:#0a615d; border-radius:14px; margin:0; aspect-ratio:1}
 .world-home .world-play-grid .world-quick-tile {gap:12px}
 dialog.lessons .lesson-entry svg.tool-icon {width:2em; height:2em; color:#0d6965}

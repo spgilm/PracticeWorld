@@ -13,7 +13,7 @@ const sort=require("../src/game-sort.js");
 const lemonade=require("../src/lemonade.js");
 const personal=require("../src/personal-world.js");
 const cartoon=fs.readFileSync(path.join(__dirname,"../src/ui-cartoon.js"),"utf8");
-const art=fs.readFileSync(path.join(__dirname,"../src/ui-downtown.js"),"utf8");
+const art=fs.readFileSync(path.join(__dirname,"../src/ui-personal.js"),"utf8");
 
 test("events reach every listener, even when one fails",()=>{
   const got=[];

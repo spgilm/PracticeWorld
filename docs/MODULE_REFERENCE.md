@@ -29,6 +29,7 @@ A file named `ui-….js` draws screens. The others hold rules, words or pictures
 | [dialogue-index.js](../src/dialogue-index.js) | Which recorded line is in which file. Made by `scripts/dialogue-index.js`. |
 | [dialogue-bank.js](../src/dialogue-bank.js) | Exact authored character/text lookup over immutable original and extension recording shards. Never use private participant drafts to select a clip. |
 | [audio.js](../src/audio.js) | Shared speech routing, private-draft protection, visibility-aware spoken scans, cancellation generations and optional narration. |
+| [skillsound.js](../src/skillsound.js) | Local optional synthesized activity cues. Stop pending sound on pause or screen changes; never require audio to complete an action. |
 | [visual.js](../src/visual.js) | Authored visual vocabulary and accessible action decoration. Decorative artwork must not alter native control names or simulation state. |
 | [kitchen.js](../src/kitchen.js) | Prepared-food recipe simulation with fictional ingredient selection; no actual equipment or real food-safety claim. |
 | [daily.js](../src/daily.js) | Independent living activity definitions and transitions. Review and voluntary confirmation precede applicable completion. |
@@ -164,7 +165,6 @@ A file named `ui-….js` draws screens. The others hold rules, words or pictures
 | [sceneplay.js](../src/sceneplay.js) | Contextual scene interactions and consent-sensitive actions. Reject invalid or out-of-scope object interactions. |
 | [followup.js](../src/followup.js) | Optional post-activity folding and unpacking. Only eligible completed task inventory enters this state; preserve one-item-at-a-time transfers. |
 | [skillplay.js](../src/skillplay.js) | Hands-on object transitions and contextual helper replies for daily and kitchen skills. Preserve underlying domain validation. |
-| [skillsound.js](../src/skillsound.js) | Local optional synthesized activity cues. Stop pending sound on pause or screen changes; never require audio to complete an action. |
 | [skillroom.js](../src/skillroom.js) | Interactive activity-room projection and temporary transfer animation. Commit state before effects; cancel animations when leaving or redrawing. |
 | [learner-dialogue.js](../src/learner-dialogue.js) | Small learner-first authored graphs. Nodes are the other character's words; edges are the player's replies. Preserve role and reachable endings. |
 | [ui-workplace.js](../src/ui-workplace.js) | The "Hands-on practice" screen: tasks, a message board, two-button scanning and own words. Do not save typed or AAC drafts. |

@@ -6,14 +6,14 @@ Sizes are what a visitor downloads: without comments, and after compression. The
 
 | At the start | Files | Size | Compressed |
 | --- | --- | --- | --- |
-| Scripts | 88 (joined into 4) | 570.2 KB | 182.2 KB |
-| Styles | 11 (joined into 1) | 261.2 KB | 53.1 KB |
+| Scripts | 89 (joined into 4) | 572.8 KB | 182.9 KB |
+| Styles | 11 (joined into 1) | 261.0 KB | 53.1 KB |
 
 | Group | Loads first | Files | Size | Compressed |
 | --- | --- | --- | --- | --- |
 | **staffLanguage** | – | [staff-lang-rules.js](../src/staff-lang-rules.js), [staff-lang-courses-a.js](../src/staff-lang-courses-a.js), [staff-lang-courses-b.js](../src/staff-lang-courses-b.js), [staff-lang-courses-c.js](../src/staff-lang-courses-c.js), [staff-lang-courses-d.js](../src/staff-lang-courses-d.js), [staff-lang-talks.js](../src/staff-lang-talks.js), [staff-lang-support.js](../src/staff-lang-support.js), [staff-lang-life.js](../src/staff-lang-life.js), [staff-lang-care.js](../src/staff-lang-care.js), [staff-lang-branches.js](../src/staff-lang-branches.js), [staff-lang-practice.js](../src/staff-lang-practice.js), [staff-lang-tools.js](../src/staff-lang-tools.js), [staff-lang-shifts.js](../src/staff-lang-shifts.js), [staff-lang-glossary.js](../src/staff-lang-glossary.js), [staff-lang-ethics.js](../src/staff-lang-ethics.js), [staff-lang-dsp.js](../src/staff-lang-dsp.js) | 810.1 KB | 301.8 KB |
 | **qr** | – | [qrcode-vendor.js](../src/qrcode-vendor.js) | 38.5 KB | 9.5 KB |
-| **townWalk** | storyPaths | [character.js](../src/character.js), [life.js](../src/life.js), [explore.js](../src/explore.js), [spatial.js](../src/spatial.js), [roomplay.js](../src/roomplay.js), [roomview.js](../src/roomview.js), [contextplay.js](../src/contextplay.js), [sceneplay.js](../src/sceneplay.js), [followup.js](../src/followup.js), [skillplay.js](../src/skillplay.js), [skillsound.js](../src/skillsound.js), [skillroom.js](../src/skillroom.js), [learner-dialogue.js](../src/learner-dialogue.js), [ui-workplace.js](../src/ui-workplace.js), [ui-life.js](../src/ui-life.js), [ui-roomview.js](../src/ui-roomview.js), [ui-explore.js](../src/ui-explore.js), [ui-skills.js](../src/ui-skills.js), [ui-followup.js](../src/ui-followup.js), [ui-downtown.js](../src/ui-downtown.js), [ui-learner.js](../src/ui-learner.js), [ui-legacy.js](../src/ui-legacy.js) | 149.1 KB | 39.8 KB |
+| **townWalk** | storyPaths | [character.js](../src/character.js), [life.js](../src/life.js), [explore.js](../src/explore.js), [spatial.js](../src/spatial.js), [roomplay.js](../src/roomplay.js), [roomview.js](../src/roomview.js), [contextplay.js](../src/contextplay.js), [sceneplay.js](../src/sceneplay.js), [followup.js](../src/followup.js), [skillplay.js](../src/skillplay.js), [skillroom.js](../src/skillroom.js), [learner-dialogue.js](../src/learner-dialogue.js), [ui-workplace.js](../src/ui-workplace.js), [ui-life.js](../src/ui-life.js), [ui-roomview.js](../src/ui-roomview.js), [ui-explore.js](../src/ui-explore.js), [ui-skills.js](../src/ui-skills.js), [ui-followup.js](../src/ui-followup.js), [ui-downtown.js](../src/ui-downtown.js), [ui-learner.js](../src/ui-learner.js), [ui-legacy.js](../src/ui-legacy.js) | 146.6 KB | 38.9 KB |
 | **adventures** | – | [adventures.js](../src/adventures.js), [ui-adventure.js](../src/ui-adventure.js) | 21.3 KB | 6.7 KB |
 | **leisure** | – | [town-leisure.js](../src/town-leisure.js), [ui-leisure.js](../src/ui-leisure.js) | 11.5 KB | 3.7 KB |
 | **personalRooms** | – | [ui-personal.js](../src/ui-personal.js) | 8.4 KB | 3.0 KB |

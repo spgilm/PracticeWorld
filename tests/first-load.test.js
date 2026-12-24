@@ -24,13 +24,19 @@ test("the first files call nothing that comes later, except through a door or af
   // A call that is gone leaves this list, too.
   for(const [file,names] of Object.entries(AFTER_LOADING)) for(const name of names) assert.ok(found.some(x=>x.file===file&&x.name===name),name+" in "+file);
 });
+test("every control that is in the page from the start is handled from the start",()=>{
+  // "Test sounds" once came with the town. On Home it did nothing.
+  const code=first.map(f=>slim(read(f))).join("\n"), body=read("index.html").split("</head>")[1];
+  const ids=[...body.matchAll(/<(?:button|input|select|textarea)\b[^>]*?\bid="([^"]+)"/g)].map(m=>m[1]);
+  assert.ok(ids.length>=15); for(const id of ids) assert.match(code,new RegExp("[\"'`#]"+id+"\\b"),id);
+});
 test("every screen of the town is drawn by a function that comes with the town",()=>{
   const later=lazy.townWalk.flatMap(functionsOf);
   assert.ok(town.length>=10); for(const name of town) assert.ok(later.includes(name),name);
 });
 test("the rules of the town start up in the order they load",()=>{
-  // The rules come first and need no page. Drawing (ui-…) and sound (skillsound.js) run in the browser tests.
-  const rules=order("townWalk").flatMap(g=>lazy[g]).filter(f=>!/\/ui-|skillsound/.test(f)), box={console}; box.globalThis=box; vm.createContext(box);
+  // The rules come first and need no page. Drawing (ui-…) runs in the browser tests.
+  const rules=order("townWalk").flatMap(g=>lazy[g]).filter(f=>!/\/ui-/.test(f)), box={console}; box.globalThis=box; vm.createContext(box);
   // What they use from the first files.
   for(const f of ["src/data.js","src/kitchen.js","src/daily.js","src/downtown.js"]) vm.runInContext(read(f),box,{filename:f});
   for(const f of rules) vm.runInContext(read(f),box,{filename:f});

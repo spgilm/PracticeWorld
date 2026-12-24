@@ -36,7 +36,7 @@ test("original portrait is decorative and slower replay preserves draft",async({
  });
  await page.goto(url);
  await page.getByRole("button",{name:"Life practice · workplace"}).click();
- await expect(page.locator(".character-illustration")).toHaveAttribute("aria-hidden","true");
+ await expect(page.locator(".avatar-stage-art .character-illustration")).toHaveAttribute("aria-hidden","true");
  await page.getByRole("button",{name:"Write a reply"}).click();
  await page.getByLabel("Your reply").fill("unsent private message");
  await page.getByRole("button",{name:"Hear that again slowly"}).click();
