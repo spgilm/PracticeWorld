@@ -4,6 +4,10 @@
 
 This checkpoint covers the transfer from Claude through the Phase 8 Codex passes. [Current main](https://github.com/spgilm/PracticeWorld/commits/main/) and [GitHub Actions](https://github.com/spgilm/PracticeWorld/actions/workflows/test.yml?query=branch%3Amain) take priority over this snapshot. Read [CLAUDE.md](../../CLAUDE.md) for working preferences and [the full roadmap](../ROADMAP.md) for decisions.
 
+## Browser fixes · December 24, 2026 (Codex)
+
+- On 7916582 both browser groups failed. Restored Travel training to the first four tiles and kept Ride the bus under See more and On the bus. Restored direct chat replies beside the log. The new specs now open the same local URL as the Actions server.
+
 ## Reading settings · December 24, 2026 (Codex)
 
 - Short lines and Two at a time now follow people into conversations and adventures. Kept all replies, typed and talk board choices, and the separate skip and exit controls. Added a browser check for both screens.

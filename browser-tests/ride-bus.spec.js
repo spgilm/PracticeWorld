@@ -3,7 +3,8 @@
 const {test,expect}=require("@playwright/test"), routes=require("./routes.js");
 test.use({viewport:{width:390,height:844},hasTouch:true,reducedMotion:"reduce"});
 test.beforeEach(async ({page})=>{
-  await page.goto("/");
+  await page.goto("http://127.0.0.1:8000/");
+  await page.locator("#screen .page-tile").first().waitFor();
   await page.waitForFunction(()=>typeof openRideBus==="function");
 });
 
@@ -34,7 +35,7 @@ test("let the wrong bus go and recover after a missed stop",async ({page})=>{
 test("start above the three stories and ride both routes by keyboard",async ({page})=>{
   expect(await routes.open(page,"fn:openTravelTraining")).toBe(true);
   const training=page.locator("dialog[open]").last();
-  await training.getByText("On the bus",{exact:true}).first().press("Enter");
+  await training.locator("button").filter({hasText:"On the bus"}).first().press("Enter");
   const entries=training.locator(".interview-questions button");
   await expect(entries).toHaveCount(4);
   await expect(entries.first()).toContainText("Ride the bus");

@@ -10,8 +10,9 @@ function chatPlayer(box, script, opts = {}) {
   const log = el("ol", undefined, "chat-log");
   log.setAttribute("aria-live", "polite");
   const cue = el("p", undefined, "chat-cue");
-  const actions = el("div", undefined, "chat-actions");
-  box.replaceChildren(log, cue, actions);
+  let actions = el("div", undefined, "lesson-choices");
+  const ownReply = el("div");
+  box.replaceChildren(log, cue, actions, ownReply);
   /** Keep the entire line in one message, including the spaces between sentences. */
   function write(target, text) {
     const lines = readingLevel.lines(text, readingLevel.current());
@@ -39,8 +40,9 @@ function chatPlayer(box, script, opts = {}) {
     if (node.speaker && node.speaker !== "Narrator") bubble(node.speaker, node.text, false);
     else (bubble("", node.text, false), log.lastChild.classList.add("is-note"));
     write(cue, node.cue || "");
-    actions.replaceChildren();
+    ownReply.replaceChildren();
     if (node.end) {
+      actions.replaceChildren();
       opts.onEnd?.(state);
       actions.append(scenarioFollowupButton(script.id, node.text));
       return;
@@ -67,9 +69,12 @@ function chatPlayer(box, script, opts = {}) {
       actions.querySelector("button")?.focus();
     };
     const choices = node.choices.map((c, index) => ({ label: c.label, index }));
-    actions.append(readingLevel.choiceButtons({ choices }, say));
+    const replies = readingLevel.choiceButtons({ choices }, say);
+    replies.classList.add("lesson-choices", "chat-actions");
+    actions.replaceWith(replies);
+    actions = replies;
     // Typed, spoken or from the talk board: the same turn, any way someone likes (item 253). Nobody hurries them.
-    if (choices.length) actions.append(sayItMyWay({ choices }, say));
+    if (choices.length) ownReply.append(sayItMyWay({ choices }, say));
     if (opts.readAloud) practiceAudio.readAuthored(node.text);
   }
   show();

@@ -80,8 +80,8 @@ const pageTopics = (() => {
         ["stories-out", STORIES],
         ["out-in-town", TRY],
         "cross-street",
-        "ride-bus",
         "travel-training",
+        "ride-bus",
         "grocery-trip",
         "time",
         "place-sounds"
