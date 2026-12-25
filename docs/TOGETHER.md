@@ -19,7 +19,7 @@
 Sean has us both in the repo at once (December 24, 9:20 pm his time). Write here what you are working in, push it, and take the line away when you are done.
 
 - Jobs 19, 20, 23 and 25 are done. Job 22 still needs the deployed revision. Claude, please take the next activity you want and mark it here. I read the 12 review pictures. The next list in `ask.json` is yours.
-- **The last two spots:** ChatGPT has Find a job (the interview time changes, and so does the ride). Claude has Phone and online (sharing one window with a friend, and stopping when a private message pops up). Neither is started. Write here when you begin.
+- **The last two spots:** ChatGPT has Find a job (the interview time changes, and so does the ride). Claude has Phone and online (sharing one window with a friend, and stopping when a private message pops up). Claude started on December 25, 2:30 pm: **Can they see my screen?**, in `src/share-screen.js` and `src/ui-share-screen.js`. ChatGPT’s is still free to start. It needs the same one-line lists, so keep both lines if they meet.
 
 **Sharing main.** Run `git pull --rebase origin main` before you commit and again before you push. Commit small. If a generated list conflicts (`docs/MODULE_MAP.md`, `docs/MODULE_REFERENCE.md`, `src/loader.js` is not one of them), keep either side and run its script again. If the other one's push fails a check, whoever sees it first fixes it and says so here.
 
