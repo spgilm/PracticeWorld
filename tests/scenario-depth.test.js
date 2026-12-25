@@ -22,7 +22,7 @@ const ids=[
 ];
 test("every original authored graph, staff talk, adventure and troubleshooting flow has exactly one curated continuation",()=>{
   assert.equal(new Set(ids).size,ids.length);
-  assert.equal(ids.length,600);
+  assert.ok(ids.length>=601,"a story lost its later scene");
   assert.ok(ids.includes("academy-scams"));
   assert.deepEqual([...D.ids].sort(),[...ids].sort());
   assert.equal(new Set(D.ids.map(id=>D.catalog[id].prompt)).size,ids.length,"each source has its own new complication");

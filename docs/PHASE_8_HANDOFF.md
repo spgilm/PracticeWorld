@@ -55,7 +55,7 @@ Plain HTML, CSS and JavaScript, no framework. The scripts are classic deferred s
 | **Another way a story can go** | `src/story-paths-*.js`, not the story's first version. `or` gives a choice a second response. `wayFor` in `src/engine.js` picks it, and it is never random |
 | **A hands-on activity** | An entry in one of the `src/kits-*.js` files. `src/ui-kit-kinds.js` draws all seven kinds |
 | **A job** | A routine in `src/day.js` with its story in `practiceTargets`, pictures in `src/symbols.js`, a card in `src/careers.js`, a task in `src/job-tasks.js`, and a line in `handsOnTask` in `src/ui-job-community.js` |
-| **A staff course** | About ten files. The commit that added `src/staff-courses-care.js` shows them all |
+| **A staff course** | About ten files, plus the README's number. The commit "Job 21: Fire safety at home" shows them all. The tests count the courses, words and later scenes themselves, so there is no total to raise |
 | **Staff words** | A row in one of the `src/staff-lang-*.js` files in Spanish, Portuguese and Haitian Creole, or a test fails |
 | **A big feature** | A group in `src/loader.js`, a door in `src/doors.js`, a tile in the same file, a picture in `src/ui-picture-tiles.js` and a place in `src/topics.js`. Never list its files in `index.html` too |
 | **Something on a page of the menu** | Its id in `src/topics.js`, on one page only. The first four are what a newcomer sees, and the rest is under See more. Ten on a page at most. If it has no tile in `src/doors.js`, it needs a door in `src/ui-pages.js` |

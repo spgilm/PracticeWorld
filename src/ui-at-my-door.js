@@ -3,9 +3,8 @@ function openMyDoor(round) {
   "use strict";
   const ink = "#17384b",
     paper = "#fff8ec",
-    brass = "#ffc955",
-    teal = "#176968";
-  const { person, bubble } = hobbyPlay;
+    brass = "#ffc955";
+  const { person, bubble, playerWheels } = hobbyPlay;
   const rect = (x, y, w, h, c, r = 0) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}" rx="${r}"/>`;
   const circle = (x, y, r, c) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`;
   const label = (x, y, t) => `<text x="${x}" y="${y}" font-size="34" font-weight="700" fill="${ink}" text-anchor="middle">${t}</text>`;
@@ -87,6 +86,12 @@ function openMyDoor(round) {
     rect(488, 68, 15, 46, ink, 7) +
     rect(585, 68, 15, 46, ink, 7) +
     '<path d="M496 186H590M558 154L590 186L558 218" stroke="#176968" stroke-width="15" stroke-linejoin="round" stroke-linecap="round" fill="none"/>';
+  /** What a no was for: the sofa and something to drink, or the same in their own chair. */
+  const settled = doing =>
+    home +
+    entrance(false) +
+    '<path d="M448 160Q520 146 592 160L600 262Q520 276 440 262Z" fill="#f1d9ae" stroke="#d8b878" stroke-width="5" stroke-linejoin="round"/>' +
+    person("Player", 520, playerWheels() ? 337 : 316, 243, true, doing);
   /** The door, the viewer and the location of the visitor share one decision. */
   function scene(state) {
     const { step, ending } = state;
@@ -99,7 +104,8 @@ function openMyDoor(round) {
         bubble(ending === "five" ? "Five minutes." : "Come in.", 9, 7, ending === "five" ? 254 : 194, 117, 91)
       );
     if (ending === "later" || ending === "tomorrow") return base + calendar;
-    if (ending === "help") return base + phone(515, 203) + bubble("I’m here.", 410, 45, 203, 515, 154);
+    if (ending === "help") return settled() + phone(655, 200) + bubble("I’m here.", 500, 45, 203, 655, 151);
+    if (["quiet", "no", "rest"].includes(ending)) return settled(ending === "quiet" ? undefined : "cup");
     if (step === "done" || step === "leaving") return base;
     const outside = base + viewer(state);
     if (step === "knock")

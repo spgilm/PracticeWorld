@@ -236,18 +236,20 @@ const hobbyPlay = (() => {
         else more.remove();
       }
       const options = state.step === "done" ? [["next", last ? "Again" : "Next", last ? "Start again" : "Next round"]] : v.choices;
-      const span = 720 / options.length,
-        w = Math.min(334, span - 2);
-      const areas = options.map(([key, tag, name = tag], i) => ({
-        id: key,
-        tag,
-        name,
-        x: span * (i + 0.5) - w / 2,
-        w,
-        y: 304,
-        h: 124,
-        ty: 388
-      }));
+      // A longer word gets a wider area, so the space between two answers is always the same.
+      const wide = options.map(([, tag]) => {
+          const { left, right } = labelBox({ tag, x: 0, y: 304, w: 334, h: 124 });
+          return right - left;
+        }),
+        spare = (720 - wide.reduce((sum, w) => sum + w, 0)) / options.length;
+      let edge = 0;
+      const areas = options.map(([key, tag, name = tag], i) => {
+        const span = wide[i] + spare,
+          w = Math.min(334, span - 2),
+          x = edge + (span - w) / 2;
+        edge += span;
+        return { id: key, tag, name, x, w, y: 304, h: 124, ty: 388 };
+      });
       draw(heading.textContent + ". " + v.words, scene(state), areas, v.message);
       tell(v.words);
     }

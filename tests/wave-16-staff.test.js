@@ -41,7 +41,7 @@ test("staff tasks stay with what was seen: no diagnosis and no reason given as a
   assert.match(around.done, /None of this says why/);
   assert.doesNotMatch(JSON.stringify(D.tasks), /attention.?seeking|non.?compliant|manipulat|tantrum|suffers from|disorder/i);
 });
-test("the 49 course follow-ups each have their own two replies", () => {
+test("the course follow-ups each have their own two replies", () => {
   const seen = new Set();
   for (const c of courses) {
     const start = depth.build(c.scenario.id).nodes.start;
@@ -51,7 +51,7 @@ test("the 49 course follow-ups each have their own two replies", () => {
       seen.add(choice.label);
     }
   }
-  assert.equal(seen.size, 98);
+  assert.equal(seen.size, courses.length * 2);
 });
 test("a shift remembers: each later line names a real earlier step, and good and poor choices read differently", () => {
   for (const [id, rows] of Object.entries(shift.later)) {

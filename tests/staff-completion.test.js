@@ -9,7 +9,7 @@ const catalog={courses:courses.map(c=>c.id),states:require("../src/states/index.
 
 test("each course has a visual opening and glossary links are valid",()=>{
   assert.deepEqual(Object.keys(scenes).sort(),catalog.courses.slice().sort());
-  assert.equal(terms.terms.length,103);
+  assert.ok(terms.terms.length>=104,"a word went missing"); assert.equal(new Set(terms.terms.map(t=>t.line)).size,terms.terms.length);
   assert.ok(terms.terms.some(t=>t.id==="scams" && t.line.startsWith("Scam — ")));
   for(const term of terms.terms){
     assert.ok(catalog.courses.includes(term.id),term.id);
