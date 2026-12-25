@@ -17,6 +17,7 @@ These pictures come from [the live site](https://practiceworld.onrender.com/) at
 | [A strange call](strange-call.jpg) | Round 1, after asking someone for help | 8fa7e71 | December 24, 2026 |
 | [Order at the counter](order-counter.jpg) | Round 3, the first step | b0e00d1 | December 25, 2026 |
 | [The smoke alarm](smoke-alarm.jpg) | Outside, with the smoky home above Go back | b0e00d1 | December 25, 2026 |
+| [Should I answer?](should-answer.jpg) | Round 2, after trying to send the code | 496541c | December 25, 2026 |
 | [Too loud at work](loud-work.jpg) | Round 1, after touching the machine | 2a84e80 | December 25, 2026 |
 | [Is this my ride?](my-ride.jpg) | Round 1, after touching the right van | 6ebecdb | December 25, 2026 |
 | [At my plan meeting](plan-meeting.jpg) | Round 3, reading page four together, by keyboard | 80e1d77 | December 25, 2026 |
