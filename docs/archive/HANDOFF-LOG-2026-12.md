@@ -4,6 +4,11 @@
 
 This checkpoint covers the transfer from Claude through the Phase 8 Codex passes. [Current main](https://github.com/spgilm/PracticeWorld/commits/main/) and [GitHub Actions](https://github.com/spgilm/PracticeWorld/actions/workflows/test.yml?query=branch%3Amain) take priority over this snapshot. Read [CLAUDE.md](../../CLAUDE.md) for working preferences and [the full roadmap](../ROADMAP.md) for decisions.
 
+## A strange call · December 24, 2026 (ChatGPT)
+
+- Three pretend calls and texts on Money with FTC guidance. You can hang up silently. Both recovery routes reach the bank. Telling a friend after contacting the bank is optional.
+- Drew all 17 scenes in three mobility settings. Requested phone, card, voice and contrast checks through Look. No actual call, number entry or payment is possible.
+
 ## The trips in the plans for supporters · December 24, 2026 (ChatGPT)
 
 - Six existing plans name the relevant pages and picture trips. Kept those as suggestions. No extra goals, stories or routines are assigned.

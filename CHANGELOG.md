@@ -4,6 +4,8 @@ The short version for visitors is the [What's new](https://practiceworld.onrende
 
 ## December 24, 2026
 
+- **A strange call** lets you hang up without speaking, block a fake prize text and get help after sharing a card number. The practice phone never takes a number or makes a call.
+
 - **A power chair looks like one now**, with a headrest, a joystick and thick wheels. It's the same everywhere: in the avatar studio, for Sofia, and in every picture. A new sticker no longer lies over the choices in a picture trip. It comes when the window closes.
 
 - **The trips in the plans for supporters** now include all eight picture trips. Supporters can help someone find a round, wait for their choice and offer to try one step together.

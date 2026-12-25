@@ -72,6 +72,7 @@
  "rideBus": 9100,
  "elevator": 13000,
  "laundryTrip": 12600,
+ "strangeCall": 12500,
  "joinIn": 14000,
  "firstShift": 14000,
  "checkIn": 12000,
