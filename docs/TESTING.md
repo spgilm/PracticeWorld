@@ -21,6 +21,7 @@ These are workflows in the Actions tab.
 
 | Workflow | When |
 | --- | --- |
+| **Look** | Pushing a new `docs/live/ask.json`. It takes the pictures asked for there and saves them in `docs/live/asked/` (`scripts/look.js`), for whoever can't open the live site |
 | **Screenshots**, with "Save the new pictures" | After a change to the look. It warns when a saved picture differs, and never blocks a release |
 | **Screenshots**, with "all" | To look everything over. It photographs every screen and every tab on a phone, on a phone with larger text and on a laptop (`scripts/all-screens.js`), and presses every button (`scripts/press-everything.js`). The download has `crowded.txt`, a list of tight buttons, and `pressed.txt`, a list of buttons that broke or did nothing. Both are for a person to judge |
 | **Accessibility audit** | After a big change to shared parts |

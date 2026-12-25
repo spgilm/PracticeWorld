@@ -148,16 +148,31 @@ function openJoinIn() {
     if (ending === "watch") art += bubble("I’ll watch.", 15, 17, 213, 91, hobbyPlay.playerWheels() ? 154 : 94);
     return art;
   }
+  /** A short hug between two people who just met: side by side, each with an arm around the other. No hearts. */
+  function hug() {
+    const wheels = hobbyPlay.playerWheels(),
+      x = wheels ? 296 : 326,
+      shoulder = wheels ? 218 : 150;
+    const sleeve = (d, color) =>
+      `<path d="${d}" fill="none" stroke="#16344c" stroke-width="30" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${color}" stroke-width="23" stroke-linecap="round"/>`;
+    return (
+      sleeve(`M388 152Q350 ${shoulder - 14} ${x - 30} ${shoulder + 12}`, "#526e8f") +
+      person("Player", x, 340, 268) +
+      person("Kofi", 402, 340, 268) +
+      bubble("Yes, please.", 40, 40, 240, x - 24, wheels ? 164 : 112) +
+      bubble("Sure.", 470, 40, 132, 424, 112)
+    );
+  }
   /** Kofi waits for an answer. A wave and a no leave the same amount of room. */
   function space() {
     const { step, choice, ending } = state;
+    if (step === "reply" && choice === "hug") return room + hug();
     let art = room + person("Player", 108, 340, 268) + person("Kofi", 612, 340, 268);
     if (step === "hug") return art + bubble("A hug?", 254, 76, 237, 548, 119) + at(342, 265, wave, 0.9);
     if (step === "reply") {
-      const answer = { hug: "Yes, please.", wave: "A wave?", no: "No, thanks." }[choice];
+      const answer = { wave: "A wave?", no: "No, thanks." }[choice];
       art += bubble(answer, 169, 42, 242, 149, hobbyPlay.playerWheels() ? 164 : 115) + bubble("Sure.", 438, 42, 132, 564, 113);
       if (choice === "wave") art += at(335, 231, wave);
-      if (choice === "hug") art += at(303, 226, suit, 2.7) + at(404, 241, suit, 2.4);
       return art;
     }
     if (step === "address") return art + bubble("Where do you live?", 148, 54, 396, 564, 117) + at(352, 253, lock);

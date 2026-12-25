@@ -1,0 +1,8 @@
+[
+  { "picture": "join-in-ask-320", "open": "tile:join-in", "press": ["[data-tap=over]"], "width": 320, "height": 700, "larger": true },
+  { "picture": "join-in-table", "open": "tile:join-in" },
+  { "picture": "join-in-no-thanks-chair", "open": "tile:join-in", "press": [".trip-rounds summary", "My space", "[data-tap=no]"], "mobility": "power-chair" },
+  { "picture": "join-in-card", "open": "tile:join-in", "press": [".trip-rounds summary", "My space", "Words I can use"] },
+  { "picture": "first-shift-start", "open": "tile:first-shift" },
+  { "picture": "clinic-card-320", "open": "tile:check-in", "press": ["Words I can use"], "width": 320, "height": 700, "larger": true }
+]

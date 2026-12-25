@@ -1,0 +1,43 @@
+name: Look
+# Takes the pictures asked for in docs/live/ask.json and saves them in docs/live/asked, for whoever can't open the live site.
+# To ask: change that list and push it. How to write a request is at the top of scripts/look.js.
+on:
+  push:
+    branches: [main]
+    paths: ['docs/live/ask.json']
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: look
+  cancel-in-progress: true
+jobs:
+  look:
+    runs-on: ubuntu-24.04
+    # Render waits for every check, so this one never takes long.
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --package-lock=false @playwright/test@1.51.1
+      - run: bash scripts/install-browsers.sh chromium
+      - name: Take the pictures
+        run: |
+          node scripts/build.js
+          python3 -m http.server 8000 --directory dist > /dev/null 2>&1 &
+          trap 'kill $!' EXIT
+          for i in $(seq 1 20); do curl -sf http://127.0.0.1:8000/ > /dev/null && break; sleep 0.5; done
+          node scripts/look.js
+          cat docs/live/asked/README.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Keep them for a week, too
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: asked
+          path: docs/live/asked
+          retention-days: 7
+      - name: Save them to the repository
+        run: |
+          GH_TOKEN="${{ github.token }}" scripts/save-when-ready.sh "The pictures asked for in docs/live/ask.json" docs/live/asked

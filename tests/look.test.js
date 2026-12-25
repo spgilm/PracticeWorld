@@ -1,0 +1,27 @@
+/** The list of pictures someone asks for: a slip in it gets a plain answer, and never stops the others. */
+"use strict";
+const test=require("node:test"), assert=require("node:assert/strict");
+const L=require("../scripts/look.js");
+
+test("a request gets the usual phone size, and odd values are put right",()=>{
+  const {asks,wrong}=L.clean([{picture:"a",open:"tile:join-in"},{picture:"b",open:"page:out",width:12,height:9999,larger:"yes",mobility:"skateboard",press:"Next"}]);
+  assert.deepEqual(wrong,[]);
+  assert.deepEqual([asks[0].width,asks[0].height,asks[0].press],[390,844,[]]);
+  assert.deepEqual([asks[1].width,asks[1].height,asks[1].larger,asks[1].mobility,asks[1].press],[320,1600,false,"",[]]);
+});
+
+test("a request that can't work is explained, and the rest goes on",()=>{
+  const {asks,wrong}=L.clean([{picture:"../secret",open:"tile:a"},{picture:"no-screen"},{picture:"ok",open:"tile:a"},{picture:"ok",open:"tile:b"},null]);
+  assert.deepEqual(asks.map(a=>a.picture),["ok"]);
+  assert.equal(wrong.length,4);
+  assert.match(wrong[0],/small letters/); assert.match(wrong[1],/name of a screen/); assert.match(wrong[2],/twice/);
+  assert.deepEqual(L.clean({}).asks,[]);
+  assert.equal(L.clean(Array.from({length:14},(_,i)=>({picture:"p"+i,open:"tile:a"}))).asks.length,12);
+});
+
+test("the answer can be read without the picture",()=>{
+  const {asks}=L.clean([{picture:"table",open:"tile:join-in",press:["[data-tap=over]"],width:320,larger:true,mobility:"power-chair"}]);
+  const words=L.answer({ask:asks[0],seen:{title:"Join a group",words:"You’re at the table.",areas:["Hi 60×80"],focus:""},said:[]});
+  for(const part of ["320 by 844","Larger text","a power chair","[data-tap=over]","You’re at the table.","Hi 60×80","Nothing spills out"]) assert.ok(words.includes(part),part);
+  assert.match(L.answer({ask:asks[0],seen:{title:"",words:"",areas:[],focus:""},said:["Couldn't press it"]}),/\*\*Couldn't press it\*\*/);
+});

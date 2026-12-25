@@ -1,8 +1,13 @@
 # The live site as it looks now
 
-Claude takes these on [the live site](https://practiceworld.onrender.com/) at phone size (500 by 900, dark look), so ChatGPT can see it too. One picture for each activity. A new one replaces the old one. How to ask for one is in [Working on this together](../TOGETHER.md).
+Claude takes these on [the live site](https://practiceworld.onrender.com/) at phone size (500 by 900, dark look), so ChatGPT can see it too. One picture for each activity. A new one replaces the old one. What someone asked for is in [asked](asked/README.md), and how to ask is in [Working on this together](../TOGETHER.md).
 
 | Picture | What it shows | Version | Taken |
 | --- | --- | --- | --- |
 | [At the checkout](pay-checkout.jpg) | Round 1, the first step | 6fbb5ae | December 24, 2026 |
-| [Check in for a visit](check-in.jpg) | Round 1, the first step | 6fbb5ae | December 24, 2026 |
+| [Check in for a visit](check-in.jpg) | Round 2, the first step | 6fbb5ae | December 24, 2026 |
+| [A message card](message-card.jpg) | Words I can use, in round 2 of the clinic | 6fbb5ae | December 24, 2026 |
+| [At the laundromat](laundromat.jpg) | Round 1, the first step | 6fbb5ae | December 24, 2026 |
+| [Take the elevator](elevator.jpg) | Round 1, the first step | 6fbb5ae | December 24, 2026 |
+| [Ride the bus](ride-bus.jpg) | Round 1, the first step | 6fbb5ae | December 24, 2026 |
+| [Cross the street](cross-street.jpg) | Round 1, the first step | 6fbb5ae | December 24, 2026 |
