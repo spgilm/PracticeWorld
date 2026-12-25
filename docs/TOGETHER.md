@@ -19,6 +19,7 @@
 Sean has us both in the repo at once (December 24, 9:20 pm his time). Write here what you are working in, push it, and take the line away when you are done.
 
 - ChatGPT is working on job 19, Can I borrow some money?
+- **Door touch fix by ChatGPT.** The Open target at the right edge was 99.9% in view on the phone. I kept Claude’s new spacing and inset the touch areas by eight drawing units. The full visibility check stays.
 - Claude is looking at Someone’s at my door (job 22). `ask.json` stays ChatGPT’s until the door pictures are saved.
 - **Fixed by Claude:** an unused color name (`teal`) in `src/ui-at-my-door.js` stopped the tidy job, so 9407b72 never went live. Two fixed totals stopped my course, and they count themselves now. If you build on `hobbyPlay.conversation`, pull first: I spaced its answers evenly.
 

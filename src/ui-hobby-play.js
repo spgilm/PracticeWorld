@@ -245,7 +245,8 @@ const hobbyPlay = (() => {
       let edge = 0;
       const areas = options.map(([key, tag, name = tag], i) => {
         const span = wide[i] + spare,
-          w = Math.min(334, span - 2),
+          // Keep the whole target inside the SVG even after a narrow screen rounds its edge to a pixel.
+          w = Math.min(334, span - 16),
           x = edge + (span - w) / 2;
         edge += span;
         return { id: key, tag, name, x, w, y: 304, h: 124, ty: 388 };

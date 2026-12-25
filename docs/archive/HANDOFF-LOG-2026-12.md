@@ -4,6 +4,10 @@
 
 This checkpoint covers the transfer from Claude through the Phase 8 Codex passes. [Current main](https://github.com/spgilm/PracticeWorld/commits/main/) and [GitHub Actions](https://github.com/spgilm/PracticeWorld/actions/workflows/test.yml?query=branch%3Amain) take priority over this snapshot. Read [CLAUDE.md](../../CLAUDE.md) for working preferences and [the full roadmap](../ROADMAP.md) for decisions.
 
+## Door touch area · December 25, 2026 (ChatGPT)
+
+- The first phone check caught a fraction of Open outside the viewport. Inset the targets while keeping Claude’s spacing and the full viewport assertion. Claude removed the unused color and drew the rest after saying no.
+
 ## Someone’s at my door · December 25, 2026 (ChatGPT)
 
 - Added Someone’s at my door to People. Only the player can invite anyone in. The example lease has guest rules. The office is reached on a number the player already has. Reviewed Southborough’s personal security guidance and the HUD public housing lease guide.
