@@ -4,6 +4,7 @@ The short version for visitors is the [What's new](https://practiceworld.onrende
 
 ## December 25, 2026
 
+- **A day at the fair.** Ride the big wheel, or a dragon on the carousel, or only watch. You have four tickets: throw at the cans, let Nia throw, or keep some for a lemonade. In the evening Kwame wants to stay for the fireworks and you’re tired. Take a break in the quiet tent, move back where it’s softer, or go home while he stays. No choice is wrong. In a wheelchair, you ride next to the animals. It’s under Play, in Adventures.
 - **Can they see my screen?** A red frame shows what other people see. Share one window or all of it with Nia, or read her the list. When a private message pops up in front of two friends, stop, close it or go on, and say as much as you like. Then a stranger calls about your “sick” computer. You can hang up, or stop sharing after you started. It’s under Phone and online.
 - **A paper note at the library.** If your phone is missing and you don’t know a number, show Rosa “Nia at 4” or wait for Nia. You can check a suspicious message with someone you know without replying to the sender.
 - **Is this my ride?** Compare the driver’s photo and what each driver says. You can say “No thanks” even when everything matches. At work, keep your headphones while trying another idea. At your plan meeting, asking to decide later leaves the bus question open.

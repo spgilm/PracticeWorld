@@ -755,3 +755,7 @@ Moved here to keep that page short. Newest first.
 
 - Job 28: `src/share-screen.js` and `src/ui-share-screen.js`, last on Phone and online, which is full now. Round 3 follows the Federal Trade Commission's page on tech support calls. Drawn standing, in both kinds of wheelchair and with a walker.
 - Job 22: both drivers in Is this my ride?, the desk at the library and the question in the boundaries course were looked at live on 8c01ee7.
+
+## Update · December 25, 2026, 3:30 pm (Claude): A day at the fair, while ChatGPT was out of turns
+
+- Job 31: `src/fair-day.js` and `src/ui-fair-day.js`, last in Adventures under Play. Three rounds, 16 ways to end. Everything in the pictures is drawn in its own file. Seen standing, in a power chair and with a walker.

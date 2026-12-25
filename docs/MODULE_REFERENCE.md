@@ -430,6 +430,13 @@ A file named `ui-….js` draws screens. The others hold rules, words or pictures
 | [share-screen.js](../src/share-screen.js) | Showing a screen to other people: one window for a friend, a private message on a group call, and a stranger who asks. |
 | [ui-share-screen.js](../src/ui-share-screen.js) | One big computer next to the player. A thick red frame with words on it shows what other people see. |
 
+### `fairDay`
+
+| File | What it is |
+| --- | --- |
+| [fair-day.js](../src/fair-day.js) | A day at the fair: rides that can stop, four tickets to spend, and an evening that two friends end in their own way. |
+| [ui-fair-day.js](../src/ui-fair-day.js) | The fairground by day and by night: a big wheel, a carousel, a booth with cans and a quiet tent. |
+
 ### `elevator`
 
 | File | What it is |

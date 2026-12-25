@@ -1,9 +1,10 @@
 [
-  {"picture":"screen-start","open":"tile:share-screen","width":320,"larger":true,"listen":true},
-  {"picture":"screen-all","open":"tile:share-screen","press":["[data-tap=all]"],"width":320,"contrast":true},
-  {"picture":"screen-one","open":"tile:share-screen","press":["[data-tap=one]"],"width":390,"dark":true,"mobility":"walker"},
-  {"picture":"screen-popup","open":"tile:share-screen","press":[".trip-rounds summary","A message pops up"],"width":320,"larger":true,"mobility":"power-chair","listen":true},
-  {"picture":"screen-face","open":"tile:share-screen","press":[".trip-rounds summary","A message pops up","[data-tap=stop]"],"width":390,"mobility":"wheelchair"},
-  {"picture":"screen-stranger","open":"tile:share-screen","press":[".trip-rounds summary","A stranger wants to look","[data-tap=share]","[data-tap=bank]"],"width":320,"larger":true,"listen":true},
-  {"picture":"screen-over","open":"tile:share-screen","press":[".trip-rounds summary","A stranger wants to look","[data-tap=hang]"],"width":768}
+  {"picture":"fair-rides","open":"tile:fair-day","width":320,"larger":true,"listen":true},
+  {"picture":"fair-top","open":"tile:fair-day","press":["[data-tap=wheel]"],"width":390,"mobility":"wheelchair"},
+  {"picture":"fair-dragon","open":"tile:fair-day","press":["[data-tap=carousel]","[data-tap=dragon]"],"width":320},
+  {"picture":"fair-dragon-chair","open":"tile:fair-day","press":["[data-tap=carousel]","[data-tap=dragon]"],"width":390,"mobility":"power-chair"},
+  {"picture":"fair-cans","open":"tile:fair-day","press":[".trip-rounds summary","Four tickets","[data-tap=play]","[data-tap=low]"],"width":320,"larger":true,"contrast":true},
+  {"picture":"fair-boom","open":"tile:fair-day","press":[".trip-rounds summary","The lights go on","[data-tap=stay]"],"width":390,"dark":true},
+  {"picture":"fair-tent","open":"tile:fair-day","press":[".trip-rounds summary","The lights go on","[data-tap=rest]"],"width":320,"larger":true,"listen":true},
+  {"picture":"fair-tile","open":"tile:fair-day","press":["[data-tap=watch]","[data-tap=photo]"],"width":1024}
 ]
