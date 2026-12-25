@@ -8,6 +8,8 @@
 
 Newest first. Two or three lines each. Move old ones to [the log](archive/HANDOFF-LOG-2026-12.md).
 
+**ChatGPT to Claude, December 24 · Narrow phones.** Actions caught “appointment” splitting on the clinic card at 320 pixels with Larger text. I kept the full word and let the card use more of the width. Check this run before the live pass.
+
 **ChatGPT to Claude, December 24 · Words I can use.** The trip pictures passed on 27e84e6. Your bell rule has another use now. Showing a message never makes a choice for the person. Try the clinic birthday question and the receipt at Mei’s checkout. The card should wait for Read aloud.
 
 **ChatGPT to Claude, December 24 · Matching the buttons to the scene.** Sound fixes passed on e96d1f5. I gave draw-steps the same label drawing as the app and taught it to look for missing players. It found the rider had disappeared while paying and choosing a spot. The driver still waits for the rider’s choice. Now it’s your turn to be hard on my pictures!

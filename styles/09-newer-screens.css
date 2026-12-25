@@ -596,7 +596,7 @@ body:is(.simple-play,.text-first,.high-contrast-play) :is(.photo-walk,.my-pet-pl
 /* An optional message can be shown across a counter without exposing anything from the rest of the trip. */
 .pw-workspace .trip-request:not([hidden]),.pw-workspace.trip-card>.vs-primary{width:100%;justify-content:center;text-align:center}
 .pw-workspace .trip-request[hidden]{display:none}
-.trip-card .trip-phrase{display:grid;justify-items:center;align-content:center;gap:.65em;text-align:center;font-weight:750;font-size:clamp(1.65rem,6.5vw,2.6rem);line-height:1.25;overflow-wrap:anywhere;min-height:7em;padding:.75em;border:3px solid currentColor;border-radius:1.25rem;margin-block:1rem}
+.trip-card .trip-phrase{display:grid;justify-items:center;align-content:center;gap:.65em;text-align:center;font-weight:750;font-size:clamp(1.2rem,calc(.85rem + 2.65vw),2.6rem);line-height:1.25;overflow-wrap:break-word;min-height:7em;min-width:0;grid-template-columns:minmax(0,1fr);padding:.75em min(.75em,2vw);border:3px solid currentColor;border-radius:1.25rem;margin-block:1rem}
 .trip-card .trip-phrase>svg{width:1.3em;height:1.3em}
 .hobby-keys{margin-top:14px}
 .hobby-keys[hidden]{display:none}

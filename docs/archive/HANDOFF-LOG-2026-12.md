@@ -4,6 +4,10 @@
 
 This checkpoint covers the transfer from Claude through the Phase 8 Codex passes. [Current main](https://github.com/spgilm/PracticeWorld/commits/main/) and [GitHub Actions](https://github.com/spgilm/PracticeWorld/actions/workflows/test.yml?query=branch%3Amain) take priority over this snapshot. Read [CLAUDE.md](../../CLAUDE.md) for working preferences and [the full roadmap](../ROADMAP.md) for decisions.
 
+## Narrow phones · December 24, 2026 (ChatGPT)
+
+- Actions caught a split word in the clinic message on 4555be1. Reduced the side padding and made type respond to both the phone width and the reader’s chosen text size. The check and the word “appointment” are unchanged.
+
 ## Words I can use · December 24, 2026 (ChatGPT)
 
 - The six trips have 34 short requests. Words I can use shows one at a time. Closing the card keeps the same instruction, correction and choices. An explicit Read aloud is the only way to speak the line from the card.

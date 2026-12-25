@@ -4,6 +4,8 @@ The short version for visitors is the [What's new](https://practiceworld.onrende
 
 ## December 24, 2026
 
+- Practice messages use more of the screen width on a narrow phone with Larger text.
+
 - **Words I can use** offers a large request card in six picture trips. Show it silently or choose Read aloud. Going back leaves your choice open.
 
 - **Picture trips** show which object goes with the focused button. Labels have more space. The rider stays visible when paying and choosing a spot on the bus, with distinct labels for wheelchair spaces.

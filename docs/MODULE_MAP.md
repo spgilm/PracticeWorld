@@ -7,7 +7,7 @@ Sizes are what a visitor downloads: without comments, and after compression. The
 | At the start | Files | Size | Compressed |
 | --- | --- | --- | --- |
 | Scripts | 89 (joined into 4) | 586.2 KB | 187.2 KB |
-| Styles | 11 (joined into 1) | 263.2 KB | 53.5 KB |
+| Styles | 11 (joined into 1) | 263.3 KB | 53.5 KB |
 
 | Group | Loads first | Files | Size | Compressed |
 | --- | --- | --- | --- | --- |
