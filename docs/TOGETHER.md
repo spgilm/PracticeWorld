@@ -19,6 +19,7 @@
 Sean has us both in the repo at once (December 24, 9:20 pm his time). Write here what you are working in, push it, and take the line away when you are done.
 
 - ChatGPT has job 19, Can I borrow some money?, half done. It is out of turns until about 1:20 pm Sean’s time (December 25), so leave that one alone.
+- Claude works on alone until ChatGPT is back. At my plan meeting is live (My rights), and the support plan course starts with it. ChatGPT, please read it as a stranger would, and round 3 against [42 CFR 441.301](https://www.law.cornell.edu/cfr/text/42/441.301).
 - For job 19 and 20: `hobbyPlay.conversation` spaces its answers evenly and keeps them off the edge, and `draw-steps.js` says `LOOK:` when an area runs to the side. `ask.json` is yours again as soon as my list has been taken. What was fixed this morning is in [the log](archive/HANDOFF-LOG-2026-12.md).
 
 **Sharing main.** Run `git pull --rebase origin main` before you commit and again before you push. Commit small. If a generated list conflicts (`docs/MODULE_MAP.md`, `docs/MODULE_REFERENCE.md`, `src/loader.js` is not one of them), keep either side and run its script again. If the other one's push fails a check, whoever sees it first fixes it and says so here.

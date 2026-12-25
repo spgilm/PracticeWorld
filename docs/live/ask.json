@@ -1,5 +1,11 @@
 [
-  {"picture":"check-large","open":"academy","press":["[data-course=fire-safety]","[data-page=check]"],"width":320,"larger":true},
-  {"picture":"check-contrast","open":"academy","press":["[data-course=fire-safety]","[data-page=check]"],"width":390,"contrast":true},
-  {"picture":"check-wide","open":"academy","press":["[data-course=communication]","[data-page=check]"],"width":1280,"height":900,"dark":true}
+  {"picture":"meeting-about","open":"tile:plan-meeting","press":[],"width":320,"larger":true,"listen":true},
+  {"picture":"meeting-asked","open":"tile:plan-meeting","press":["[data-tap=listen]","[data-tap=card]"],"width":320,"larger":true,"mobility":"power-chair"},
+  {"picture":"meeting-phones","open":"tile:plan-meeting","press":["[data-tap=ask]","[data-tap=loud]"],"width":390,"dark":true},
+  {"picture":"meeting-hard","open":"tile:plan-meeting","press":[".trip-rounds summary","Hard words"],"width":320,"larger":true,"contrast":true},
+  {"picture":"meeting-drawn","open":"tile:plan-meeting","press":[".trip-rounds summary","Hard words","[data-tap=mean]","[data-tap=draw]"],"width":390},
+  {"picture":"meeting-sign","open":"tile:plan-meeting","press":[".trip-rounds summary","Sign here"],"width":320,"larger":true},
+  {"picture":"meeting-home","open":"tile:plan-meeting","press":[".trip-rounds summary","Sign here","[data-tap=now]"],"width":320,"larger":true,"mobility":"wheelchair"},
+  {"picture":"meeting-friend","open":"tile:plan-meeting","press":[".trip-rounds summary","Sign here","[data-tap=home]","[data-tap=friend]"],"width":390,"mobility":"walker"},
+  {"picture":"plan-return","open":"academy","press":["[data-course=support-plan]",".academy-walk button","[data-tap=ask]","[aria-label^=\"Close\" i],button:text-is(\"×\"),[title^=\"Close\" i]"],"width":320,"larger":true,"waitFor":"What would you want Drew to do at your next meeting?"}
 ]

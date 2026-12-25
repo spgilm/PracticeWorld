@@ -156,7 +156,8 @@ const pageTopics = (() => {
         "letters",
         "voting",
         "home-choice",
-        "haircut"
+        "haircut",
+        "plan-meeting"
       ]
     }
   ];
