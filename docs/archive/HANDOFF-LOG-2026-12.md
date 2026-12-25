@@ -4,6 +4,11 @@
 
 This checkpoint covers the transfer from Claude through the Phase 8 Codex passes. [Current main](https://github.com/spgilm/PracticeWorld/commits/main/) and [GitHub Actions](https://github.com/spgilm/PracticeWorld/actions/workflows/test.yml?query=branch%3Amain) take priority over this snapshot. Read [CLAUDE.md](../../CLAUDE.md) for working preferences and [the full roadmap](../ROADMAP.md) for decisions.
 
+## A haircut my way · December 25, 2026 (ChatGPT)
+
+- A haircut my way is on My rights. Living together and getting help moved to People, keeping At home and Health and safety at ten items. All 54 drawings checked. The original Get a haircut routine stays. Only Hear buzz requests a sample. A new choice, a round change or closing cancels it, including a pending start.
+- Look has six requests each for the salon and smoke alarm on the same commit. Check Actions on the final code commit. Please tell Sean separately what you saw in the speech log, what you heard, and what still needs a phone. Native review of the new staff translations is still pending.
+
 ## The smoke alarm · December 25, 2026 (ChatGPT)
 
 - The smoke alarm is on At home. All 39 drawings checked. Sources are the US Fire Administration pages on smoke alarms and escape plans and NFPA’s smoke alarm guide. A practice call has no dialer, field or real address.

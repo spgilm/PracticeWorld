@@ -23,7 +23,6 @@ const pageTopics = (() => {
         ["my-home", TRY],
         "cook-along",
         "daily-routine",
-        "my-people",
         "recipes",
         "daily-laundry",
         "chores",
@@ -45,7 +44,8 @@ const pageTopics = (() => {
         "feelings",
         "tone",
         "ai-partner",
-        "join-in"
+        "join-in",
+        "my-people"
       ]
     },
     {
@@ -136,7 +136,17 @@ const pageTopics = (() => {
       title: "My rights",
       scene: "advocacy",
       icon: "yes",
-      tiles: [["stories-rights", STORIES], ["my-choice", TRY], "decide", "meeting", "advocacy", "letters", "voting", "home-choice"]
+      tiles: [
+        ["stories-rights", STORIES],
+        ["my-choice", TRY],
+        "decide",
+        "meeting",
+        "advocacy",
+        "letters",
+        "voting",
+        "home-choice",
+        "haircut"
+      ]
     }
   ];
   const play = [

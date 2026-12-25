@@ -1,0 +1,187 @@
+/** ui-haircut.js — A haircut my way with the player's own character, touch targets and keyboard choices. */
+function openHaircut() {
+  "use strict";
+  const trip = haircutTrip,
+    { stage, side, keys, tell, dialog } = hobbyPlay.open("A haircut my way", "haircut");
+  const draw = hobbyPlay.travelPicture(stage, keys, act),
+    title = el("h3"),
+    story = button("I don't like how it looks", () =>
+      practiceDoors.bring("stories", () => {
+        dialog.close();
+        openSkillsPractice("skill-salon-dislike");
+      })
+    );
+  story.dataset.scan = "true";
+  const unavailable = el("p", "Sound unavailable. The clippers make a low buzz.");
+  unavailable.setAttribute("role", "status");
+  unavailable.hidden = true;
+  side.append(title, unavailable);
+
+  let state = trip.start(),
+    began = false;
+  const tap = (id, name, tag, x, w, y = 128) => ({ id, name, tag, x, w, y, h: 428 - y, ty: 388 });
+  const person = hobbyPlay.person,
+    ink = "#16344c",
+    white = "#fffef7",
+    gold = "#ffd060",
+    teal = "#13685f";
+  const rect = (x, y, w, h, c, r = 6) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${c}"/>`;
+  const text = (x, y, t, s = 32, c = ink) =>
+    `<text x="${x}" y="${y}" font-size="${s}" font-weight="700" text-anchor="middle" fill="${c}">${t}</text>`;
+  const at = (x, y, art, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})">${art}</g>`;
+  /** Every way to communicate and both ways to finish have the same size of control. */
+  function targets(last) {
+    switch (state.step) {
+      case "style":
+        return [
+          tap("say", "Tell Tomas what I want", "Say it", 8, 188, 208),
+          tap("photo", "Show Tomas a picture", "Picture", 210, 230, 122),
+          tap("little", "Just a little off", "A little", 473, 239, 214)
+        ];
+      case "tools":
+        return [
+          tap("yes", "Yes, use the clippers", "Yes", 9, 155, 222),
+          tap("scissors", "Scissors only", "Scissors", 177, 227, 152),
+          tap("hear", "Let me hear the clippers first", "Hear buzz", 412, 300, 149)
+        ];
+      case "ear":
+        return [
+          tap("stop", "Say stop", "Stop", 9, 165, 208),
+          tap("hand", "Raise my hand", "My hand", 195, 250, 228),
+          tap("still", "Hold still", "Hold still", 457, 255, 227)
+        ];
+      case "pause":
+        return [
+          tap("rest", "Take a break", "Break", 8, 186, 226),
+          tap("headphones", "Use my headphones", "Headphones", 206, 307, 231),
+          tap("more", "Keep going", "Go on", 530, 177, 238)
+        ];
+      case "short":
+        return [tap("say", "Tell him it’s too short", "Say so", 44, 264, 154), tap("fine", "Say it’s fine", "It’s fine", 392, 280, 167)];
+      case "finish":
+        return [tap("even", "Even it out", "Even it out", 28, 317, 160), tap("stop", "Stop here", "Stop here", 375, 315, 160)];
+      case "done":
+        return [tap("next", last ? "Start again" : "Next round", last ? "Again" : "Next", 254, 212, 271)];
+    }
+  }
+  const room = sceneWithPeople("salon", "my-hair", [], { phase: "day", season: "none" }).innerHTML + rect(0, 358, 720, 78, "#dccfd5", 0);
+  const bubble = hobbyPlay.bubble;
+  const scissors =
+    '<g stroke-linecap="round" fill="none"><path d="M-36 34L55 -65M36 34L-55 -65" stroke="#243c52" stroke-width="19"/><path d="M-36 34L55 -65M36 34L-55 -65" stroke="#b6ced5" stroke-width="9"/><g stroke="#137063" stroke-width="14"><circle cx="-48" cy="47" r="22"/><circle cx="48" cy="47" r="22"/></g><circle cy="-7" r="8" fill="#263e53"/></g>';
+  const clippers =
+    rect(-44, -58, 88, 130, ink, 26) +
+    rect(-31, -44, 62, 77, teal, 15) +
+    rect(-19, -24, 38, 23, gold, 9) +
+    rect(-57, -63, 114, 20, ink, 6) +
+    Array.from({ length: 8 }, (_, i) => rect(i * 14 - 54, -80, 10, 22, ink, 3)).join("") +
+    '<path d="M-66 -18q-22 20 0 39M66 -18q22 20 0 39M-86 -34q-34 36 0 70M86 -34q34 36 0 70" fill="none" stroke="#864b22" stroke-width="8" stroke-linecap="round"/>';
+  const cardBuzz = rect(390, 91, 143, 61, teal, 20) + text(462, 134, "Bzz", 38, white);
+  const phones =
+    '<path d="M-66 18V-3A66 66 0 0 1 66 -3V18" stroke="#214965" stroke-width="18" fill="none"/>' +
+    [-54, 54]
+      .map(x => rect(x - 28, -17, 56, 90, ink, 23) + rect(x - 21, -10, 42, 76, "#247579", 14) + rect(x - 8, 7, 16, 42, gold, 7))
+      .join("");
+  const pause = rect(-63, -63, 126, 126, teal, 28) + rect(-35, -39, 24, 78, white) + rect(12, -39, 24, 78, white);
+  const hand =
+    '<path d="M-28 71Q-40 43 -75 5Q-82 -14 -67 -14L-37 5V-51Q-27 -78 -14 -51V-8V-72Q-1 -94 9 -72V-8V-59Q23 -78 32 -58V-6V-38Q46 -56 54 -38V16Q54 53 34 70Z" stroke="#16344c" fill="#ffcf79" stroke-width="7" stroke-linejoin="round"/>';
+  const samplePicture =
+    rect(-78, -96, 156, 192, ink, 14) +
+    rect(-72, -90, 144, 180, white, 11) +
+    rect(-61, -79, 122, 140, "#d8eeee") +
+    '<path d="M-46 61Q-43 23 0 23Q43 23 46 61" fill="#426879"/><ellipse cy="-10" rx="38" ry="43" fill="#b98157"/><path d="M-42 -9Q-56 -61 -5 -64Q48 -68 42 -3Q16 -8 2 -42Q-4 -16 -42 -9" fill="#493126"/><path d="M-15 -5v6M15 -5v6M-7 13q7 5 14 0" stroke="#2e2124" stroke-width="5" stroke-linecap="round" fill="none"/>';
+  const example = (art, x = 484, y = 253, s = 0.82) =>
+    at(x, y, rect(-106, -103, 212, 206, ink, 24) + rect(-99, -96, 198, 192, white, 20) + art, s);
+  const spoken = (line, w) => (state.step === "tools" ? bubble(line, 535 - w, 7, w, 614, 97) : bubble(line, 489 - w, 8, w, 510, 94));
+  /** Tomas keeps his walker. The player keeps their own hair and any mobility aid, even at the end. */
+  function scene() {
+    const { step, signal, ending, fine } = state;
+    const chair = hobbyPlay.playerWheels();
+    const sitting = chair || step !== "done" || !["rest", "stop"].includes(ending);
+    const player = person(
+      "Player",
+      step === "tools" ? 91 : 119,
+      chair || !sitting ? 337 : 291,
+      sitting ? 312 : 249,
+      sitting,
+      signal === "hand" ? "wave" : undefined
+    );
+    const tomas = person("Tomas", step === "tools" ? 622 : 551, 337, 254);
+    const base = room + tomas + player;
+    if (step === "style") return base + spoken("What style?", 273) + at(325, 224, samplePicture, 1.17);
+    if (step === "tools")
+      return (
+        base + spoken("Clippers?", 239) + example(scissors, 274, 240, 0.79) + example(clippers, 461, 240, 0.78) + (sampled ? cardBuzz : "")
+      );
+    if (step === "ear") return base + example(hand, 314, 235, 0.97) + bubble("Stop!", 184, 12, 178, 119, 127);
+    if (step === "pause") return base + spoken("A break?", 216) + example(phones, 351, 245, 0.91);
+    if (step === "short") return base + bubble("Too short.", 197, 6, 262, 128, 120) + example(scissors, 328, 242, 0.82);
+    if (step === "finish")
+      return base + spoken(fine ? "Are you sure?" : "Even it out?", fine ? 304 : 271) + example(scissors, 317, 242, 0.85);
+    const item = { yes: clippers, scissors, rest: pause, headphones: phones, more: scissors, even: scissors, stop: hand }[ending];
+    const reply = {
+      yes: "Clippers.",
+      scissors: "Only scissors.",
+      rest: "Take your time.",
+      headphones: "I’ll wait.",
+      more: "OK.",
+      even: "I’ll even it.",
+      stop: "We’ll stop."
+    }[ending];
+    return base + spoken(reply, ending === "scissors" || ending === "rest" ? 347 : 269) + example(item, 320, 235, 1);
+  }
+
+  // Cancel both a playing sample and a request that is still waiting for the device.
+  let preview,
+    sampled = false;
+  function stopSample() {
+    preview?.abort();
+    preview = undefined;
+    unavailable.hidden = true;
+    sampled = false;
+  }
+  dialog.addEventListener("close", stopSample, { once: true });
+  dialog.addEventListener(
+    "click",
+    event => {
+      if (preview && event.target.closest(".trip-request,.trip-row button")) stopSample();
+    },
+    true
+  );
+  /** Keep the spoken step, request card and picture together when switching rounds. */
+  function show() {
+    const v = trip.view(state);
+    title.textContent = state.round + 1 + " of " + trip.rounds.length + " · " + trip.rounds[state.round];
+    if (v.last && state.step === "done") side.append(story);
+    else story.remove();
+    draw(title.textContent + ". " + v.words, scene(), targets(v.last), v.message);
+    if (!sampled) tell(v.words);
+  }
+  /** Opening a round or reading a request is not a choice in the scene. */
+  function act(id) {
+    stopSample();
+    const next = trip.choose(state, id);
+    if (next.preview) {
+      sampled = true;
+      show();
+      const blocked = () => {
+        unavailable.hidden = false;
+      };
+      if (!globalThis.soundFx || !globalThis.AbortController) return blocked();
+      globalThis.practiceAudio?.stop?.();
+      preview = new AbortController();
+      if (!soundFx.play("clippers", { asked: true, signal: preview.signal, blocked })) blocked();
+      return;
+    }
+    if (next.note) return tell(next.note);
+    if (!began) hobbyPlay.played("haircut");
+    began = true;
+    state = next.state;
+    show();
+  }
+  hobbyPlay.pickRound(keys, trip.rounds, round => {
+    stopSample();
+    state = trip.start(round);
+    show();
+  });
+  show();
+}

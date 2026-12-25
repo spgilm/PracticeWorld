@@ -1,0 +1,107 @@
+/** A haircut my way by touch on a phone and with just the keyboard. */
+"use strict";
+const {test,expect}=require("@playwright/test"), routes=require("./routes.js");
+test.use({storageState:{cookies:[],origins:[]},viewport:{width:390,height:844},hasTouch:true,reducedMotion:"reduce"});
+test.beforeEach(async ({page})=>{
+  await page.goto("http://127.0.0.1:8000/");
+  await page.waitForFunction(()=>typeof openHaircut==="function");
+  expect(await routes.open(page,"tile:haircut")).toBe(true);
+});
+
+test("A haircut my way on a 390 pixel phone",async({page})=>{
+  const screen=page.locator("dialog.haircut[open]"), say=screen.locator(".hobby-say");
+  async function tap(ids){
+    for(const id of ids.split(" ")){
+      const area=screen.locator('[data-tap="'+id+'"]');
+      await area.scrollIntoViewIfNeeded();
+      await expect(area).toBeInViewport({ratio:1});
+      const box=await area.boundingBox();
+      expect(Math.min(box.width,box.height)).toBeGreaterThanOrEqual(44);
+      // Check actual rendered type as well as the drawing tool’s conservative estimate.
+      const inset=await area.evaluate(g=>{
+        const text=g.querySelector("text");
+        return (text.previousElementSibling.getBBox().width-text.getComputedTextLength())/2;
+      });
+      expect(inset).toBeGreaterThanOrEqual(5);
+      await area.tap();
+    }
+  }
+  await page.evaluate(()=>{
+    window.clipPresses=[];
+    const play=soundFx.play;
+    soundFx.play=(name,params)=>{
+      if(name==="clippers")window.clipPresses.push(params);
+      return play(name,params);
+    };
+  });
+  await tap("photo");
+  await expect(say).toContainText("buzz");
+  expect(await page.evaluate(()=>window.clipPresses.length)).toBe(0);
+  await tap("hear hear");
+  expect(await page.evaluate(()=>window.clipPresses.map(x=>[x.asked,x.signal.aborted]))).toEqual([[true,true],[true,false]]);
+  await tap("scissors");
+  expect(await page.evaluate(()=>window.clipPresses.every(x=>x.signal.aborted))).toBe(true);
+  await expect(say).toContainText("only scissors");
+  await tap("next still hand");
+  await expect(say).toContainText("Tomas stops");
+  await tap("headphones next fine");
+  await expect(say).toContainText("Are you sure?");
+  await tap("stop");
+  await expect(say).toContainText("Tomas stops");
+  await expect(screen.getByRole("button",{name:"I don't like how it looks"})).toBeVisible();
+  await tap("next little yes");
+  expect(await page.evaluate(()=>window.clipPresses.length)).toBe(2);
+});
+
+test("A haircut my way by keyboard with reduced motion",async({page})=>{
+  const screen=page.locator("dialog.haircut[open]"), keys=screen.locator(".hobby-keys"), say=screen.locator(".hobby-say");
+  await keys.locator("summary").focus();
+  if(!await keys.evaluate(k=>k.open)) await page.keyboard.press("Enter");
+  await page.keyboard.press("Tab");
+  async function press(ids){
+    for(const id of ids.split(" ")){
+      const target=keys.locator('[data-action="'+id+'"]');
+      const delta=await target.evaluate(b=>{
+        const buttons=[...b.parentElement.querySelectorAll("button")];
+        return buttons.indexOf(b)-buttons.indexOf(document.activeElement);
+      });
+      for(let i=0;i<Math.abs(delta);i++) await page.keyboard.press(delta<0?"Shift+Tab":"Tab");
+      await expect(target).toBeFocused();
+      await expect(screen.locator(".hobby-stage [data-focus]")).toHaveCount(1);
+      await expect(screen.locator(".hobby-stage [data-focus]")).toHaveAttribute("data-focus",id);
+      await page.keyboard.press("Enter");
+    }
+  }
+  await press("say hear");
+  await expect(keys.locator('[data-action="hear"]')).toBeFocused();
+  await press("yes next still stop rest");
+  await expect(say).toContainText("decide when");
+  await press("next say even");
+  await expect(say).toContainText("evens it out");
+  await press("next");
+  await expect(keys.getByRole("button",{name:"Tell Tomas what I want"})).toBeFocused();
+  await press("little scissors next hand more");
+  await expect(say).toContainText("ear alone");
+});
+
+test("a blocked sound leaves an explanation and all three choices, and a round change cancels its request",async({page})=>{
+  const dialog=page.locator("dialog.haircut[open]");
+  await page.evaluate(()=>{
+    const play=soundFx.play;
+    soundFx.play=(name,options)=>{
+      if(name!=="clippers")return play(name,options);
+      window.salonAudio=options;
+      return false;
+    };
+  });
+  const tap=id=>dialog.locator('[data-tap="'+id+'"]').tap();
+  await tap("photo");
+  await tap("hear");
+  await expect(dialog.getByText("Sound unavailable.",{exact:false})).toBeVisible();
+  await expect(dialog.locator("[data-tap]")).toHaveCount(3);
+  await dialog.locator(".trip-rounds summary").tap();
+  await dialog.getByRole("button",{name:/That’s too much/}).tap();
+  expect(await page.evaluate(()=>window.salonAudio.signal.aborted)).toBe(true);
+  await expect(dialog.getByText("Sound unavailable.",{exact:false})).toBeHidden();
+  await expect(dialog.locator(".hobby-say")).toContainText("bends your ear");
+});

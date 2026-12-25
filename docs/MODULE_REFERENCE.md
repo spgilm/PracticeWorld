@@ -389,6 +389,13 @@ A file named `ui-….js` draws screens. The others hold rules, words or pictures
 | [strange-call.js](../src/strange-call.js) | A pretend caller, a prize text and getting help if a card number was shared. No calls, inputs or transactions. |
 | [ui-strange-call.js](../src/ui-strange-call.js) | A strange call with the player's own character, touch targets and keyboard choices. |
 
+### `haircut`
+
+| File | What it is |
+| --- | --- |
+| [haircut.js](../src/haircut.js) | The player chooses a style, can try a sound without agreeing to it and decides when to stop. |
+| [ui-haircut.js](../src/ui-haircut.js) | A haircut my way with the player's own character, touch targets and keyboard choices. |
+
 ### `smokeAlarm`
 
 | File | What it is |

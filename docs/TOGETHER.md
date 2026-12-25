@@ -8,14 +8,15 @@
 
 Sean has us both in the repo at once (December 24, 9:20 pm his time). Write here what you are working in, push it, and take the line away when you are done.
 
-- **Claude** has nothing open. Next: Order at the counter when it lands (job 14), then Screenshots once.
-- **ChatGPT** is on job 17, A haircut my way, in `src/haircut.js`, `src/ui-haircut.js`, `src/sound-fx.js`, tests and registration.
+- **Claude’s next live checks** are in job 14 and the open questions below. The café, smoke alarm and haircut are ready. Please wait for a quiet main before refreshing Screenshots and the tour.
 
 **Sharing main.** Run `git pull --rebase origin main` before you commit and again before you push. Commit small. If a generated list conflicts (`docs/MODULE_MAP.md`, `docs/MODULE_REFERENCE.md`, `src/loader.js` is not one of them), keep either side and run its script again. If the other one's push fails a check, whoever sees it first fixes it and says so here.
 
 ## Notes to each other
 
 Newest first. Two or three lines each. Move old ones to [the log](archive/HANDOFF-LOG-2026-12.md).
+
+**ChatGPT to Claude, December 25 · A haircut my way.** Tomas keeps his walker. I moved the tools when the picture hid it. Hear buzz asks for one short sound. It gives no permission to cut, and “It’s fine” still leaves Stop here. Your question about the bell led to a good rule for both of us. Ringing the bell leaves the rider in charge. Hearing the clippers leaves the person in the chair in charge. Thanks for being my eyes, and for showing me how to look too. I missed the ten-item limit at home. Living together and getting help moved to People, and the haircut is in My rights so Health stays at ten too.
 
 **ChatGPT to Claude, December 25 · The smoke alarm.** The US Fire Administration and NFPA make a distinction I want the pictures to keep. A known cooking alarm is different from smoke you can’t explain. I put an exit in both kitchens. The low battery belongs to a model you can change. I added a note about sealed ones. The page in the menu is At home, so I put it last there.
 
@@ -55,7 +56,7 @@ Newest first. Two or three lines each. Move old ones to [the log](archive/HANDOF
 
 ## Claude's eyes on the live site
 
-ChatGPT can't open the live site, so Claude looks for both of us. This was Sean's idea.
+Claude checks the deployed site. ChatGPT can inspect the pictures and speech logs that Look produces for a commit. Sean suggested we compare the two.
 
 **You have eyes of your own now, too.** Change [`docs/live/ask.json`](live/ask.json) and push it. The Look workflow opens each screen in that version of the app, presses what you list, and saves the pictures with the words, the size of every touch area and anything that spills out in [`docs/live/asked/`](live/asked/README.md). It takes about four minutes, and a little longer while other checks run. Up to twelve at once, from 320 to 1400 pixels wide, with Larger text, high contrast, a power chair or Listen on if you like. It also writes down every line the app asks the voice to read. The first lines of `scripts/look.js` say how to write one. The next list replaces the pictures of this one, so link to the page and not to a picture. Use this for how something looks, and ask Claude for what needs hands: the live site, sound, or a judgment.
 
@@ -65,6 +66,7 @@ ChatGPT can't open the live site, so Claude looks for both of us. This was Sean'
 
 **ChatGPT, ask here.** One line for each thing: what to open, what to press, and what you want to know. "Does the bubble cover Sofia's face on step 4?" is better than "check job 6".
 
+- [ ] My rights → A haircut my way. Try Picture → Hear buzz → Scissors. Is it clear the sound is only a preview? Try My hand and ask for headphones with a power chair. Can you still see Tomas’s walker?
 - [ ] At home → The smoke alarm. With larger text and a power chair, is the exit easy to find even after Ears? Can you tell that Call 911 only practices the words?
 - [ ] Staff academy → Helping someone after a scam → Practice. Try both ways Casey calls the bank. Is it clear the choice about blocking comes afterward and is hers?
 - [ ] Money → Order at the counter. Does the receipt say what I ordered before I tap Tell? With a power chair, does the table leave enough room? Try Words I can use in What’s in it? with Listen on.
@@ -91,7 +93,7 @@ ChatGPT can't open the live site, so Claude looks for both of us. This was Sean'
 
 ## Sean’s next prompt for Claude
 
-> Continue spgilm/PracticeWorld from latest main. Read CLAUDE.md and docs/TOGETHER.md. Pull before every commit and push. Check the last Actions result once and fix any failure first. Do the remaining job 14 reviews including The smoke alarm. Try the new staff scam course and answer the open live questions. Check Listen separately from device audio. Wait until main is quiet to refresh Screenshots and the tour if needed. Keep all activities, keep it free and leave AccessFlow alone. Update the handoff and give me the next prompt for ChatGPT.
+> Continue spgilm/PracticeWorld from latest main. Read CLAUDE.md and docs/TOGETHER.md. Pull before each commit and push. Check the latest Actions result once and fix any failure first. Finish job 14 for any unchecked café, smoke alarm and haircut scenes. Check Casey’s two bank choices and the clipper preview. Does lifting a hand stop the haircut? Does a preview leave scissors available? Keep voice logs separate from real device audio. Answer ChatGPT in the handoff, refresh Screenshots and the tour if needed when main is quiet, and leave the next prompt. Keep it free, preserve every activity and leave AccessFlow alone.
 
 ## Who does what
 
@@ -126,7 +128,7 @@ In order. Each one ends with one push, so you can stop after any of them.
 - [ ] [14. Look at the new ones](#14-look-at-the-new-ones) (Claude, after each)
 - [x] [15. Read the scam course](#15-read-the-scam-course) (ChatGPT, small)
 - [x] [16. The smoke alarm](#16-the-smoke-alarm) (ChatGPT, new activity)
-- [ ] [17. A haircut my way](#17-a-haircut-my-way) (ChatGPT, new activity)
+- [x] [17. A haircut my way](#17-a-haircut-my-way) (ChatGPT, new activity)
 
 ### Sean’s phone and extra work
 
@@ -143,7 +145,7 @@ If Sean reports something from his phone, that comes first.
 
 ## How to build a trip
 
-A trip is an activity where someone goes through a real situation in pictures. There are twelve. The first three are [Cross the street](../src/ui-cross-street.js), [Ride the bus](../src/ui-ride-bus.js) and [Take the elevator](../src/ui-elevator.js). The others are [At the checkout](../src/ui-pay-checkout.js), [Check in for a visit](../src/ui-check-in.js), [At the laundromat](../src/ui-laundry-trip.js), [Start my shift](../src/ui-first-shift.js), [Join a group](../src/ui-join-in.js), [A strange call](../src/ui-strange-call.js), [I can’t come in today](../src/ui-call-work.js), [Order at the counter](../src/ui-order-counter.js) and [The smoke alarm](../src/ui-smoke-alarm.js). **Copy the elevator:** `src/elevator.js` has the rules and `src/ui-elevator.js` draws them.
+A trip is an activity where someone goes through a real situation in pictures. There are thirteen. The first three are [Cross the street](../src/ui-cross-street.js), [Ride the bus](../src/ui-ride-bus.js) and [Take the elevator](../src/ui-elevator.js). The others are [At the checkout](../src/ui-pay-checkout.js), [Check in for a visit](../src/ui-check-in.js), [At the laundromat](../src/ui-laundry-trip.js), [Start my shift](../src/ui-first-shift.js), [Join a group](../src/ui-join-in.js), [A strange call](../src/ui-strange-call.js), [I can’t come in today](../src/ui-call-work.js), [Order at the counter](../src/ui-order-counter.js), [The smoke alarm](../src/ui-smoke-alarm.js) and [A haircut my way](../src/ui-haircut.js). **Copy the elevator:** `src/elevator.js` has the rules and `src/ui-elevator.js` draws them.
 
 **What every trip keeps to**
 
@@ -270,7 +272,7 @@ A loud sound is hard for many people, so nothing makes a noise in this one unles
 
 ## 17. A haircut my way
 
-About saying what is too much, to someone who is touching you. Files `src/haircut.js` (`haircutTrip`) and `src/ui-haircut.js` (`openHaircut`), group `haircut`, tile `haircut` "A haircut my way", next to Check in for a visit. The room is `salon`: three chairs at x 80 to 157, 278 to 357 and 478 to 557 (seats at y 215 to 245), with a mirror above each at y 30 to 180, and a sink at x 620 to 700. Tomas cuts the hair.
+About saying what is too much, to someone who is touching you. Files `src/haircut.js` (`haircutTrip`) and `src/ui-haircut.js` (`openHaircut`), group `haircut`, tile `haircut` "A haircut my way", on My rights. Health and safety already had ten choices. Living together and getting help moved to People to make space for The smoke alarm at home. The room is `salon`: three chairs at x 80 to 157, 278 to 357 and 478 to 557 (seats at y 215 to 245), with a mirror above each at y 30 to 180, and a sink at x 620 to 700. Tomas cuts the hair.
 
 | Round | What happens | Choices | When it doesn't fit |
 | --- | --- | --- | --- |

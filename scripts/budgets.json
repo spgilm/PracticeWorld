@@ -73,6 +73,7 @@
  "elevator": 13000,
  "laundryTrip": 12600,
  "strangeCall": 12500,
+ "haircut": 12500,
  "smokeAlarm": 12500,
  "orderCounter": 15000,
  "callWork": 10500,

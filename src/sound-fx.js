@@ -16,7 +16,9 @@ const soundFx = (() => {
     bird: ["sine", 2300, 3100, 0.16, 0.014],
     tick: ["triangle", 1500, 900, 0.03, 0.01],
     thud: ["sine", 92, 48, 0.16, 0.04],
-    murmur: ["triangle", 190, 150, 0.3, 0.016]
+    murmur: ["triangle", 190, 150, 0.3, 0.016],
+    // Only by request in the salon. A short motor buzz without an abrupt start or stop.
+    clippers: ["sawtooth", 113, 121, 0.36, 0.014]
   };
   // Ambient beds per place: filtered noise (center Hz, Q, gain) plus optional chirps for birds.
   const ambience = {
@@ -80,8 +82,9 @@ const soundFx = (() => {
       return null;
     }
   }
-  /** Play a short named tone. */
-  function play(name, { asked = false, busy = 1 } = {}) {
+  /** Play a short named tone. An optional signal cancels just this tone, including a delayed device start. */
+  function play(name, { asked = false, busy = 1, signal, blocked } = {}) {
+    if (signal?.aborted) return false;
     if (!asked && settings().off.includes(kindOf(name))) return false;
     const t = tones[name],
       c = t && context(asked);
@@ -89,23 +92,26 @@ const soundFx = (() => {
     const owner = generation,
       requested = Date.now();
     function start() {
-      if (owner !== generation || quiet() || c.state !== "running" || Date.now() - requested > 400) return false;
+      if (signal?.aborted || owner !== generation || quiet() || c.state !== "running" || Date.now() - requested > 400) return false;
       if (!asked && (!settings().on || settings().off.includes(kindOf(name)))) return false;
-      return playTone(c, t, busy);
+      return playTone(c, t, busy, signal);
     }
     try {
       if (c.state === "running") return start();
       // A delayed button tap would sound like feedback for a different action.
       Promise.resolve(c.resume())
         .then(start)
-        .catch(() => {});
+        .catch(() => false)
+        .then(ok => {
+          if (!ok && blocked && !signal?.aborted && owner === generation && !quiet()) blocked();
+        });
       return true;
     } catch {
       return false;
     }
   }
   /** Track a short cue until it finishes so Stop can silence a cue already in progress. */
-  function playTone(c, t, busy) {
+  function playTone(c, t, busy, signal) {
     const [type, f0, f1, dur, peak] = t,
       now = c.currentTime,
       osc = c.createOscillator(),
@@ -117,10 +123,19 @@ const soundFx = (() => {
     gain.gain.linearRampToValueAtTime(peak * settings().volume * (ducked ? 0.3 : 1) * Math.min(busy, 1.6), now + 0.01);
     gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
     osc.connect(gain).connect(c.destination);
-    osc.onended = () => active.delete(osc);
+    const cancel = () => {
+      try {
+        osc.stop();
+      } catch {}
+    };
+    osc.onended = () => {
+      active.delete(osc);
+      signal?.removeEventListener("abort", cancel);
+    };
     osc.start(now);
     active.add(osc);
     osc.stop(now + dur + 0.02);
+    signal?.addEventListener("abort", cancel, { once: true });
     return true;
   }
   /** How loud a place is: its own level, times how busy it is, never over the most it may be. */

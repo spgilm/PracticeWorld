@@ -64,6 +64,7 @@ function searchEntries() {
     "job-shadow": "career day watch",
     "small-business": "sell price craft market money",
     "strange-call": "phone call scam bank PIN card number gift card fake prize money text block trust help",
+    haircut: "hair cut haircut trim barbershop salon scissors buzz clippers headphones stop break permission touch speak up",
     "smoke-alarm": "smoke alarm chirp fire kitchen safety burnt toast low battery get outside escape call 911 ask for help",
     "order-counter": "restaurant cafe order food soup salad sandwich menu nuts allergy ingredients check wrong meal ask take out to go",
     "call-work": "work job sick late bus shift call text Sofia schedule day off time off help ask",
