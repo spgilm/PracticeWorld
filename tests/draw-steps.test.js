@@ -24,6 +24,11 @@ for(const name of Object.keys(D.TRIPS)) test(name+": nothing is too small, cut o
   }
 });
 
+test("a room that loads with the town is noticed when its trip doesn’t ask for it",()=>{
+  assert.match(D.lateRoom("haircut","breakroom"),/Add "townArt"/);
+  assert.equal(D.lateRoom("firstShift","breakroom"),""); assert.equal(D.lateRoom("haircut","salon"),"");
+});
+
 test("a small area, a cut label and two labels in one place are noticed",()=>{
   const step={targets:[{id:"a",name:"A",tag:"A",x:0,y:0,w:90,h:200},{id:"b",name:"B",tag:"B",x:40,y:50,w:200,h:100,tx:60,ty:100},{id:"c",name:"C",tag:"C",x:600,y:340,w:140,h:96,ty:420}]};
   const found=D.problems(step).join("\n");

@@ -1,42 +1,10 @@
 /** Too loud at work: three things that can be too much, ideas that can be dropped or added to, and a break right now. */
 "use strict";
 const test=require("node:test"), assert=require("node:assert/strict");
-const {rounds,ideas,things,start,view,choose}=require("../src/loud-work.js");
+const trip=require("../src/loud-work.js"), {ideas,things,start,view}=trip;
+const walk=require("./trip-paths.js")(trip), {take}=walk;
 
-/** Follows choices that are really offered, and reads something at every step. */
-function take(state,path) {
-  for(const id of path.split(" ")) {
-    if(state.step!=="done") assert.ok(view(state).choices.some(([key])=>key===id),id+" is offered at "+state.step);
-    const next=choose(state,id);
-    assert.equal(next.note,undefined,id);
-    state=next.state;
-    assert.ok(view(state).words);
-  }
-  return state;
-}
-/** Every state someone can reach from the start of a round. */
-function reach(round) {
-  const seen=new Map(), todo=[start(round)];
-  while(todo.length) {
-    const state=todo.pop(), key=JSON.stringify(state);
-    if(seen.has(key)) continue;
-    seen.set(key,state);
-    if(state.step!=="done") for(const [id] of view(state).choices) todo.push(take(state,id));
-  }
-  return [...seen.values()];
-}
-test("every choice in every round moves on, and none of them is called wrong",()=>{
-  rounds.forEach((_,round)=>{
-    const states=reach(round);
-    for(const state of states) {
-      const v=view(state);
-      assert.doesNotMatch(v.words,/undefined|wrong|should have|must/i);
-      if(state.step!=="done") { assert.ok(v.choices.length>=1&&v.choices.length<=3); assert.ok(v.message); }
-      else assert.deepEqual(take(state,"next"),start((round+1)%3));
-    }
-    assert.ok(states.filter(s=>s.step==="done").length>=3);
-  });
-});
+test("every choice in every round moves on, and none of them is called wrong",()=>walk.noWrongAnswer());
 test("each of the three things is a good answer, and someone can say that it was something else",()=>{
   for(const id of Object.keys(things)) {
     assert.match(view(take(start(),id+" say")).words,/I didn’t know/);
@@ -64,7 +32,4 @@ test("a break needs no reason, and going home is a fair answer",()=>{
   assert.match(view(take(start(2),"card stay home")).words,/Of course/);
   assert.match(view(take(start(2),"go back")).words,/when you’re ready/);
 });
-test("a press that isn’t offered changes nothing",()=>{
-  const s=start(2), next=choose(s,"home");
-  assert.equal(next.state,s); assert.equal(next.note,view(s).words);
-});
+test("a press that isn’t offered changes nothing",()=>walk.strayPress(2,"home"));

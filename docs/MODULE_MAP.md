@@ -6,7 +6,7 @@ Sizes are what a visitor downloads: without comments, and after compression. The
 
 | At the start | Files | Size | Compressed |
 | --- | --- | --- | --- |
-| Scripts | 89 (joined into 4) | 592.5 KB | 188.9 KB |
+| Scripts | 89 (joined into 4) | 592.6 KB | 188.9 KB |
 | Styles | 11 (joined into 1) | 264.6 KB | 53.7 KB |
 
 | Group | Loads first | Files | Size | Compressed |
@@ -42,10 +42,11 @@ Sizes are what a visitor downloads: without comments, and after compression. The
 | **crossStreet** | hobbyBase | [cross-street.js](../src/cross-street.js), [ui-cross-street.js](../src/ui-cross-street.js) | 5.6 KB | 2.3 KB |
 | **rideBus** | hobbyBase, townArt, travelRoutes | [ride-bus.js](../src/ride-bus.js), [ui-ride-bus.js](../src/ui-ride-bus.js) | 8.8 KB | 3.4 KB |
 | **myDoor** | hobbyBase | [at-my-door.js](../src/at-my-door.js), [ui-at-my-door.js](../src/ui-at-my-door.js) | 10.5 KB | 4.0 KB |
-| **interviewDay** | hobbyBase | [interview-day.js](../src/interview-day.js), [ui-interview-day.js](../src/ui-interview-day.js) | 10.5 KB | 4.1 KB |
-| **planMeeting** | hobbyBase | [plan-meeting.js](../src/plan-meeting.js), [ui-plan-meeting.js](../src/ui-plan-meeting.js) | 13.3 KB | 5.0 KB |
-| **myRide** | hobbyBase | [my-ride.js](../src/my-ride.js), [ui-my-ride.js](../src/ui-my-ride.js) | 12.9 KB | 5.0 KB |
-| **loudWork** | hobbyBase | [loud-work.js](../src/loud-work.js), [ui-loud-work.js](../src/ui-loud-work.js) | 12.2 KB | 4.9 KB |
+| **tripArt** | – | [trip-art.js](../src/trip-art.js) | 1.9 KB | 0.9 KB |
+| **interviewDay** | hobbyBase, tripArt | [interview-day.js](../src/interview-day.js), [ui-interview-day.js](../src/ui-interview-day.js) | 9.9 KB | 3.8 KB |
+| **planMeeting** | hobbyBase, tripArt | [plan-meeting.js](../src/plan-meeting.js), [ui-plan-meeting.js](../src/ui-plan-meeting.js) | 12.1 KB | 4.5 KB |
+| **myRide** | hobbyBase, tripArt | [my-ride.js](../src/my-ride.js), [ui-my-ride.js](../src/ui-my-ride.js) | 11.8 KB | 4.6 KB |
+| **loudWork** | hobbyBase, tripArt, townArt | [loud-work.js](../src/loud-work.js), [ui-loud-work.js](../src/ui-loud-work.js) | 11.1 KB | 4.5 KB |
 | **elevator** | hobbyBase | [elevator.js](../src/elevator.js), [ui-elevator.js](../src/ui-elevator.js) | 11.9 KB | 4.6 KB |
 | **laundryTrip** | hobbyBase | [laundry-trip.js](../src/laundry-trip.js), [ui-laundry-trip.js](../src/ui-laundry-trip.js) | 10.9 KB | 4.3 KB |
 | **strangeCall** | hobbyBase | [strange-call.js](../src/strange-call.js), [ui-strange-call.js](../src/ui-strange-call.js) | 10.8 KB | 4.3 KB |

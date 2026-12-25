@@ -375,6 +375,12 @@ A file named `ui-….js` draws screens. The others hold rules, words or pictures
 | [at-my-door.js](../src/at-my-door.js) | A visitor can ask. Only an invitation from the player opens the door. |
 | [ui-at-my-door.js](../src/ui-at-my-door.js) | The apartment stays on this side of the door. A round viewer shows the hall outside. |
 
+### `tripArt`
+
+| File | What it is |
+| --- | --- |
+| [trip-art.js](../src/trip-art.js) | What the newer picture trips draw with: plain shapes in the same colors, a room with its floor, a chair, headphones and speech bubbles that fit their words. Every function returns a piece of SVG text, in a picture of 720 by 436. |
+
 ### `interviewDay`
 
 | File | What it is |

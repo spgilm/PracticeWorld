@@ -1,41 +1,11 @@
 /** Is this my ride?: the plate, the name and the seat belt, the wrong van, and what someone keeps to themselves on the way. */
 "use strict";
 const test=require("node:test"), assert=require("node:assert/strict");
-const {rounds,mine,other,start,view,choose}=require("../src/my-ride.js");
+const trip=require("../src/my-ride.js"), {mine,other,start,view,choose}=trip;
+const walk=require("./trip-paths.js")(trip), {take,reach}=walk;
 
-/** Follows choices that are really offered, and reads something at every step. */
-function take(state,path) {
-  for(const id of path.split(" ")) {
-    if(state.step!=="done") assert.ok(view(state).choices.some(([key])=>key===id),id+" is offered at "+state.step);
-    const next=choose(state,id);
-    assert.equal(next.note,undefined,id);
-    state=next.state;
-    assert.ok(view(state).words);
-  }
-  return state;
-}
-/** Every state someone can reach from the start of a round. A choice that only gets a reason stays where it is. */
-function reach(round) {
-  const seen=new Map(), todo=[start(round)];
-  while(todo.length) {
-    const state=todo.pop(), key=JSON.stringify(state);
-    if(seen.has(key)) continue;
-    seen.set(key,state);
-    if(state.step!=="done") for(const [id] of view(state).choices) todo.push(choose(state,id).state);
-  }
-  return [...seen.values()];
-}
 test("every step has words, choices and a sentence to show, with a wheelchair and without",()=>{
-  rounds.forEach((_,round)=>{
-    const states=reach(round);
-    assert.ok(states.some(s=>s.step==="done"));
-    for(const state of states) for(const wheels of [false,true]) {
-      const v=view(state,wheels);
-      assert.doesNotMatch(v.words,/undefined|wrong|should have/i);
-      if(state.step!=="done") { assert.ok(v.choices.length>=1&&v.choices.length<=3); assert.ok(v.message); }
-    }
-    for(const state of states.filter(s=>s.step==="done")) assert.deepEqual(take(state,"next"),start((round+1)%3));
-  });
+  walk.everyStep(state=>assert.doesNotMatch(view(state,true).words,/undefined|wrong/i));
 });
 test("the plate tells two blue vans apart, and the reason names both",()=>{
   const s=start(), miss=choose(s,"other");
@@ -72,7 +42,4 @@ test("a private question can stay unanswered, and the way there can be asked abo
     for(const end of ["ask","share","out"]) assert.ok(view(take(turn,end)).words);
   }
 });
-test("a press that isn’t offered changes nothing",()=>{
-  const s=start(1), next=choose(s,"buckle");
-  assert.equal(next.state,s); assert.equal(next.note,view(s).words);
-});
+test("a press that isn’t offered changes nothing",()=>walk.strayPress(1,"buckle"));

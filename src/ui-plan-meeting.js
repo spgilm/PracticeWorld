@@ -2,23 +2,10 @@
 /** @param {number} [round] Which situation to open with, from 0. */
 function openPlanMeeting(round) {
   "use strict";
-  const { person, bubble, playerWheels } = hobbyPlay;
-  const ink = "#16344c",
-    paper = "#fffaf0",
-    gold = "#ffc955",
-    teal = "#176968",
-    red = "#b8352f";
-  const rect = (x, y, w, h, c, r = 0) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}" rx="${r}"/>`;
-  const circle = (x, y, r, c) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`;
-  const line = (d, c, w) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
-  const words = (x, y, t, size = 34, c = ink) =>
-    `<text x="${x}" y="${y}" font-size="${size}" font-weight="700" text-anchor="middle" fill="${c}">${t}</text>`;
-  const room = (kind, floor) =>
-    sceneWithPeople(kind, "plan-" + kind, [], { phase: "day", season: "none" }).innerHTML + rect(0, 358, 720, 78, floor);
+  const { person, playerWheels } = hobbyPlay;
+  const { ink, paper, gold, teal, red, rect, circle, line, words, room, chair, sheet, card, says } = tripArt;
   /** The meeting room, with a clean whiteboard behind the table, so that faces and words stand out. */
   const hall = room("centerhall", "#cfc6b6") + rect(292, 34, 414, 208, ink, 10) + rect(300, 42, 398, 192, "#eef5f6", 5);
-  const chair = x =>
-    rect(x - 46, 206, 92, 92, "#7b5237", 12) + rect(x - 38, 214, 76, 50, "#a3704a", 8) + rect(x - 48, 292, 96, 15, "#5f3d28", 5);
   /** The player's own chair, or the one they bring. */
   const seated = (x, doing) => (playerWheels() ? "" : chair(x)) + person("Player", x, playerWheels() ? 339 : 322, 246, true, doing);
   /** Someone on the far side of the table: head, shoulders and hands, never floating above it. */
@@ -29,7 +16,6 @@ function openPlanMeeting(round) {
     rect(690 - 16, 262, 16, 66, "#5f3d28", 4) +
     rect(x, 238, 712 - x, 28, "#5f3d28", 10) +
     rect(x, 238, 712 - x, 19, "#b07c50", 9);
-  const sheet = (x, y, w, h, art) => rect(x, y, w, h, ink, 12) + rect(x + 7, y + 7, w - 14, h - 14, paper, 7) + art;
   const pen = (x, y) => line(`M${x} ${y}l26 -40`, ink, 14) + line(`M${x + 3} ${y - 5}l20 -31`, gold, 7);
   const pin = (x, y) =>
     `<path d="M${x} ${y}c-10 0-11 12-7 20c5 11-12 20-12 39c0 13 6 21 10 25h18c4-4 10-12 10-25c0-19-17-28-12-39c4-8 3-20-7-20Z" fill="#fff" stroke="${ink}" stroke-width="5"/>` +
@@ -109,13 +95,7 @@ function openPlanMeeting(round) {
         rect(x + 158, y + 44, 12, 10, gold) +
         rect(x + 158, y + 64, 12, 10, gold)
     );
-  const myCard = rect(200, 172, 146, 86, ink, 14) + rect(207, 179, 132, 72, gold, 9) + words(273, 226, "Ask me", 31);
 
-  /** A bubble wide enough for its words, kept inside the picture. */
-  function says(text, toX, y = 6, toY = 92) {
-    const w = Math.max(130, 64 + 19.5 * text.length);
-    return bubble(text, Math.max(8, Math.min(712 - w, toX - w / 2)), y, w, toX, toY);
-  }
   /** Round 1: two people talk to each other. When Jamie hears it, she moves her chair across the picture. */
   function talkedAbout({ step, ending, how }) {
     if (ending === "after")
@@ -138,7 +118,7 @@ function openPlanMeeting(round) {
       seated(120) +
       chair(432) +
       person("Jamie", 432, 322, 246, true) +
-      (page ? busNote(208, 150, page) : how === "card" ? myCard : "") +
+      (page ? busNote(208, 150, page) : how === "card" ? card(200, 172, 146, "Ask me") : "") +
       (ending === "loud" ? says("Headphones?", 640) : says({ like: "You like it.", unsure: "That’s fine." }[ending] || "How is it?", 428))
     );
   }
@@ -175,7 +155,7 @@ function openPlanMeeting(round) {
       person("Player", x, playerWheels() ? 337 : 316, 243, true) +
       pageFour(ending === "call" ? 210 : 262, 124, ending === "write" ? "no" : ending === "call" ? "out" : undefined) +
       (ending === "write" ? pen(436, 270) : "") +
-      (ending === "call" ? phone(414, 150) + says("We can change it.", 447, 30, 132) : "") +
+      (ending === "call" ? phone(414, 150) + says("We can change it.", 447, 132, 30) : "") +
       (friend ? says("“Loves to cook.”", 528) : "")
     );
   }

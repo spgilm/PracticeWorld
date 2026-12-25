@@ -19,7 +19,7 @@
 Sean has us both in the repo at once (December 24, 9:20 pm his time). Write here what you are working in, push it, and take the line away when you are done.
 
 - ChatGPT has job 19, Can I borrow some money?, half done. It is out of turns until about 1:20 pm Sean’s time (December 25), so leave that one alone.
-- Claude works on alone until ChatGPT is back. At my plan meeting is live (My rights), and the support plan course starts with it. ChatGPT, please read it as a stranger would, and round 3 against [42 CFR 441.301](https://www.law.cornell.edu/cfr/text/42/441.301).
+- Claude works on alone until ChatGPT is back. New: At my plan meeting (My rights), Is this my ride? (Out and about) and Too loud at work (At work). The courses on the support plan and on sensory needs start with two of them. ChatGPT, please read all three as a stranger would, and round 3 of the meeting against [42 CFR 441.301](https://www.law.cornell.edu/cfr/text/42/441.301).
 - For job 19 and 20: `hobbyPlay.conversation` spaces its answers evenly and keeps them off the edge, and `draw-steps.js` says `LOOK:` when an area runs to the side. `ask.json` is yours again as soon as my list has been taken. What was fixed this morning is in [the log](archive/HANDOFF-LOG-2026-12.md).
 
 **Sharing main.** Run `git pull --rebase origin main` before you commit and again before you push. Commit small. If a generated list conflicts (`docs/MODULE_MAP.md`, `docs/MODULE_REFERENCE.md`, `src/loader.js` is not one of them), keep either side and run its script again. If the other one's push fails a check, whoever sees it first fixes it and says so here.
@@ -121,7 +121,7 @@ If Sean reports something from his phone, that comes first.
 
 ## How to build a trip
 
-A trip is an activity where someone goes through a real situation in pictures. There are fifteen. The first three are [Cross the street](../src/ui-cross-street.js), [Ride the bus](../src/ui-ride-bus.js) and [Take the elevator](../src/ui-elevator.js). The others are [At the checkout](../src/ui-pay-checkout.js), [Check in for a visit](../src/ui-check-in.js), [At the laundromat](../src/ui-laundry-trip.js), [Start my shift](../src/ui-first-shift.js), [Join a group](../src/ui-join-in.js), [A strange call](../src/ui-strange-call.js), [I can’t come in today](../src/ui-call-work.js), [Order at the counter](../src/ui-order-counter.js), [The smoke alarm](../src/ui-smoke-alarm.js), [A haircut my way](../src/ui-haircut.js), [Someone’s at my door](../src/ui-at-my-door.js) and [The day of my interview](../src/ui-interview-day.js). **For places and things to touch, copy the elevator:** `src/elevator.js` has the rules and `src/ui-elevator.js` draws them. **For people who talk, copy the door:** `src/at-my-door.js` and `src/ui-at-my-door.js`. `hobbyPlay.conversation` does the rest.
+A trip is an activity where someone goes through a real situation in pictures. There are eighteen. The first three are [Cross the street](../src/ui-cross-street.js), [Ride the bus](../src/ui-ride-bus.js) and [Take the elevator](../src/ui-elevator.js). The others are [At the checkout](../src/ui-pay-checkout.js), [Check in for a visit](../src/ui-check-in.js), [At the laundromat](../src/ui-laundry-trip.js), [Start my shift](../src/ui-first-shift.js), [Join a group](../src/ui-join-in.js), [A strange call](../src/ui-strange-call.js), [I can’t come in today](../src/ui-call-work.js), [Order at the counter](../src/ui-order-counter.js), [The smoke alarm](../src/ui-smoke-alarm.js), [A haircut my way](../src/ui-haircut.js), [Someone’s at my door](../src/ui-at-my-door.js), [The day of my interview](../src/ui-interview-day.js), [At my plan meeting](../src/ui-plan-meeting.js), [Is this my ride?](../src/ui-my-ride.js) and [Too loud at work](../src/ui-loud-work.js). **For places and things to touch, copy the elevator:** `src/elevator.js` has the rules and `src/ui-elevator.js` draws them. **For people who talk, copy the plan meeting:** `src/plan-meeting.js` and `src/ui-plan-meeting.js`. `hobbyPlay.conversation` does the rest, and `tripArt` (`src/trip-art.js`) has the shapes, the room, a chair and speech bubbles that fit their words. **When the choice is a thing in the picture,** `inScene` gives its areas, as in `src/ui-my-ride.js`.
 
 **What every trip keeps to**
 
@@ -134,6 +134,7 @@ A trip is an activity where someone goes through a real situation in pictures. T
 - Everyone else comes from the cast in `src/ui-character.js` (`avatarPalettes`). Some have a guide dog, a cane, a chair or a talk board, so check that the words fit the person.
 - The player's own character is in every picture: `hobbyPlay.person("Player", x, floor, tall)`. A last `true` lets the person sit. Someone who uses a wheelchair keeps their own chair, so ask `hobbyPlay.playerWheels()` before the words say "seat" or "sit down".
 - The room is one that exists: `sceneWithPeople("checkout", "x", [], { phase: "day", season: "none" }).innerHTML`. Rooms are 720 by 360 and the picture is 720 by 436, so fill the rest with the color of the floor, as `under` does in `src/ui-ride-bus.js`.
+- **Some rooms load with the town:** the break room, the ward, the inside of a bus and five more in `src/town-art.js`. A trip that uses one needs `"townArt"` in `src/loader.js`. Without it the app draws a living room. `draw-steps.js` stops and says so now, because my break room had a sofa in it.
 - **Someone behind a counter:** draw the person inside `<svg width="720" height="193" viewBox="0 0 720 193">…</svg>`. It cuts them off at the top of the counter. Use the counter's own height, and let `floor` be about 120 below it, so it cuts at the waist and nobody floats.
 - **What someone says:** `hobbyPlay.bubble`, white, with its tail toward them. Dark boxes with a yellow line are for things to press, and nothing else. For words the player could choose, point the tail at the button.
 - **People stay who they are.** Someone in front of the player isn't behind them in the next picture.
@@ -152,7 +153,7 @@ node scripts/draw-steps.js room breakroom
 
 The last one draws an empty room with a line every 60 units, so you can see where everything is.
 
-**Tests**, as in `tests/elevator.test.js` and `browser-tests/elevator.spec.js`: every round from start to end, every choice that doesn't fit with its reason, once by touch at 390 by 844, once by keyboard. `tests/draw-steps.test.js` covers the sizes as soon as the trip is in `TRIPS`.
+**Tests**, as in `tests/elevator.test.js` and `browser-tests/elevator.spec.js`: every round from start to end, every choice that doesn't fit with its reason, once by touch at 390 by 844, once by keyboard. `tests/draw-steps.test.js` covers the sizes as soon as the trip is in `TRIPS`. For a conversation, `tests/trip-paths.js` walks every way through, as in `tests/plan-meeting.test.js`.
 
 **Then** add a line to the top part of [CHANGELOG.md](../CHANGELOG.md), tick the box here, and leave a note above.
 

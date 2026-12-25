@@ -3,17 +3,8 @@
 function openInterviewDay(round) {
   "use strict";
   const { person, bubble, playerWheels } = hobbyPlay;
-  const ink = "#16344c",
-    paper = "#fffaf0",
-    gold = "#ffc955",
-    teal = "#176968",
-    box = "#c98f5c";
-  const rect = (x, y, w, h, c, r = 0) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}" rx="${r}"/>`;
-  const line = (d, c, w) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
-  const words = (x, y, t, size = 34, c = ink) =>
-    `<text x="${x}" y="${y}" font-size="${size}" font-weight="700" text-anchor="middle" fill="${c}">${t}</text>`;
-  const room = (kind, floor) =>
-    sceneWithPeople(kind, "interview-" + kind, [], { phase: "day", season: "none" }).innerHTML + rect(0, 358, 720, 78, floor);
+  const { ink, paper, gold, teal, rect, line, words, room } = tripArt;
+  const box = "#c98f5c";
 
   /** Someone who works behind the desk in the office. The desk's top is at 220, and nobody floats above it. */
   const behindDesk = (name, doing) =>

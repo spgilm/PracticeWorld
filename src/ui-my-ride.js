@@ -2,27 +2,15 @@
 /** @param {number} [round] Which situation to open with, from 0. */
 function openMyRide(round) {
   "use strict";
-  const { person, bubble, playerWheels } = hobbyPlay,
+  const { person, playerWheels } = hobbyPlay,
+    { ink, paper, gold, teal, red, rect, circle, line, words, room, card, says, headphones } = tripArt,
     { mine, other } = myRideTrip,
     onWheels = playerWheels();
-  const ink = "#16344c",
-    paper = "#fffaf0",
-    gold = "#ffc955",
-    teal = "#176968",
-    blue = "#3f6fa8",
+  const blue = "#3f6fa8",
     dark = "#294d79",
     glass = "#d5ecf2";
-  const rect = (x, y, w, h, c, r = 0) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}" rx="${r}"/>`;
-  const circle = (x, y, r, c) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`;
-  const line = (d, c, w) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
-  const words = (x, y, t, size = 34, c = ink) =>
-    `<text x="${x}" y="${y}" font-size="${size}" font-weight="700" text-anchor="middle" fill="${c}">${t}</text>`;
   /** The parked car in this street is blue, too. It's gone here, so that every blue thing is a van. */
-  const street =
-    sceneWithPeople("street", "my-ride", [], { phase: "day", season: "none" }).innerHTML +
-    rect(0, 262, 132, 46, "#4d5d70") +
-    rect(8, 285, 44, 4, "#ffe9b8") +
-    rect(0, 358, 720, 78, "#c9c1b6");
+  const street = room("street", "#c9c1b6") + rect(0, 262, 132, 46, "#4d5d70") + rect(8, 285, 44, 4, "#ffe9b8");
   const plate = (x, y, t, size = 31) =>
     rect(x - 78, y - 25, 156, 50, ink, 9) + rect(x - 73, y - 20, 146, 40, "#fff", 6) + words(x, y + 11, t, size);
   const wheel = x => circle(x, 196, 28, "#1d2833") + circle(x, 196, 13, "#c9d3da");
@@ -44,7 +32,7 @@ function openMyRide(round) {
           (onWheels ? "" : rect(122, 104, 58, 16, "#8a5a3c", 6) + rect(118, 116, 62, 34, "#a3704a", 6))
         : rect(118, 50, 76, 52, glass, 8) + line("M110 40V190M202 40V190M178 122h14", ink, 4)) +
       circle(327, 138, 9, gold) +
-      rect(4, 124, 10, 28, "#b8352f", 3) +
+      rect(4, 124, 10, 28, red, 3) +
       wheel(78) +
       wheel(262) +
       (number ? plate(76, 134, number) : "") +
@@ -58,13 +46,7 @@ function openMyRide(round) {
     words(x + 106, y + 46, mine.driver, 32, teal) +
     `<g transform="translate(${x + 60} ${y + 48}) scale(.27)">${van(0, 0, 1)}</g>` +
     plate(x + 106, y + 132, mine.plate, 32);
-  /** A bubble wide enough for its words, kept inside the picture. */
-  function says(text, toX, toY = 92, y = 6) {
-    const w = Math.max(120, 64 + 19.5 * text.length);
-    return bubble(text, Math.max(8, Math.min(712 - w, toX - w / 2)), y, w, toX, toY);
-  }
   const ramp = `<path d="M458 296H552L528 350H430Z" fill="#9aa7b0" stroke="${ink}" stroke-width="5" stroke-linejoin="round"/>`;
-  const card = (x, y) => rect(x, y, 158, 82, ink, 14) + rect(x + 7, y + 7, 144, 68, gold, 9) + words(x + 79, y + 51, "Who for?", 26);
 
   /** The player at the curb, between the phone and the van. */
   const atVan = person("Player", 274, 339, 236);
@@ -86,7 +68,7 @@ function openMyRide(round) {
       app(8, 6) +
       atVan +
       (step === "named" ? says("For you!", 580, 112) : "") +
-      (step === "named" && how === "card" ? card(50, 192) : "")
+      (step === "named" && how === "card" ? card(50, 192, 158, "Who for?") : "")
     );
   }
   /** Round 2: the same blue, another plate and a driver who wants an answer fast. */
@@ -135,7 +117,7 @@ function openMyRide(round) {
       circle(584, 322, 32, "#1d2833") +
       circle(584, 322, 14, "#c9d3da") +
       (quiet ? "" : music) +
-      (phones ? headphones : "")
+      (phones ? headphones(214, onWheels ? 300 : 306, 226, true) : "")
     );
   }
   const round3 = (step, ending) => ["loud", "private", "turn"].includes(step) || ["ask", "share", "out"].includes(ending);
@@ -146,22 +128,12 @@ function openMyRide(round) {
     circle(21, 23, 11, ink) +
     "</g>";
   const music = note(330, 60, 1.25) + note(396, 34, 1) + note(268, 34, 1) + note(560, 66, 1.1);
-  /** Over the ears, which are a little lower for someone on the van's own seat. */
-  const ears = onWheels ? 164 : 171;
-  const headphones =
-    line(`M194 ${ears}v-6a20 22 0 0 1 40 0v6`, ink, 7) + rect(187, ears - 9, 13, 25, teal, 6) + rect(228, ears - 9, 13, 25, teal, 6);
   /** Two of the four straps that hold a wheelchair to the floor. The others are behind it. */
   const straps = line("M186 262L150 288M242 262L278 288", gold, 8) + rect(140, 282, 20, 12, ink, 3) + rect(268, 282, 20, 12, ink, 3);
   /** Round 3: a question, another way, and a stop where other people are. */
   function onTheWay(state) {
     const { step, ending } = state;
-    if (ending === "out")
-      return (
-        sceneWithPeople("bank", "my-ride-bank", [], { phase: "day", season: "none" }).innerHTML +
-        rect(0, 358, 720, 78, "#b9a990") +
-        person("Player", 160, 339, 243) +
-        says("I’m at the bank.", 160, 92)
-      );
+    if (ending === "out") return room("bank", "#b9a990") + person("Player", 160, 339, 243) + says("I’m at the bank.", 160, 92);
     const line2 = { private: "By yourself?", turn: "", ask: "The bridge is closed.", share: "" }[ending || step];
     return (
       inside(state) + (line2 ? says(line2, 452, 128, 2) : "") + (step === "turn" ? arrows : "") + (ending === "share" ? phoneNote : "")

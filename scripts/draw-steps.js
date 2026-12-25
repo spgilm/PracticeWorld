@@ -223,6 +223,18 @@ function world(mobility, arms) {
   return { page, run };
 }
 
+/**
+ * Some rooms, such as the break room, load with the town. Without them the app draws a living room instead, and nothing says so.
+ * This world has every room, so it has to ask.
+ */
+function lateRoom(name, kind) {
+  const { rooms } = require("../src/town-art.js"),
+    loader = require("../src/loader.js");
+  return Object.hasOwn(rooms, kind) && !loader.order(name).includes("townArt")
+    ? `${name}: the room "${kind}" loads with the town. Add "townArt" to what ${name} needs in src/loader.js.`
+    : "";
+}
+
 /** Goes through a trip. Each step has its words, its picture and what can be touched. */
 function walk(name, mobility, firstRound, arms) {
   const trip = TRIPS[name],
@@ -252,6 +264,12 @@ function walk(name, mobility, firstRound, arms) {
     played() {}
   };
   vm.runInContext("Object.assign(hobbyPlay, tellSteps)", page);
+  const draw = page.sceneWithPeople;
+  page.sceneWithPeople = (kind, ...rest) => {
+    const late = lateRoom(name, kind);
+    if (late) throw Error(late);
+    return draw(kind, ...rest);
+  };
   // The groups it needs, except those that are here already.
   for (const group of loader.order(name).filter(g => g !== "hobbyBase" && g !== "townArt")) loader.lazy[group].forEach(run);
   // A direct round must open on the same picture and words as the long way through.
@@ -344,7 +362,7 @@ function room(kind) {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${WIDE}" height="${HIGH}" viewBox="0 0 ${WIDE} ${HIGH}" font-family="sans-serif"><rect width="${WIDE}" height="${HIGH}" fill="#fff"/>${art}${grid}</svg>\n`;
 }
 
-module.exports = { TRIPS, walk, problems };
+module.exports = { TRIPS, walk, problems, lateRoom };
 if (require.main === module) {
   const [, , name, mobility, arms] = process.argv;
   if (name === "room" && mobility) {

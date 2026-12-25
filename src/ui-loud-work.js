@@ -2,26 +2,9 @@
 /** @param {number} [round] Which situation to open with, from 0. */
 function openLoudWork(round) {
   "use strict";
-  const { person, bubble, playerWheels } = hobbyPlay,
+  const { person, playerWheels } = hobbyPlay,
+    { ink, paper, gold, red, rect, circle, line, room, chair, says, headphones } = tripArt,
     onWheels = playerWheels();
-  const ink = "#16344c",
-    paper = "#fffaf0",
-    gold = "#ffc955",
-    teal = "#176968",
-    red = "#b8352f";
-  const rect = (x, y, w, h, c, r = 0) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}" rx="${r}"/>`;
-  const circle = (x, y, r, c) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`;
-  const line = (d, c, w) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
-  const room = (kind, floor) =>
-    sceneWithPeople(kind, "loud-" + kind, [], { phase: "day", season: "none" }).innerHTML + rect(0, 358, 720, 78, floor);
-  /** A bubble wide enough for its words, kept inside the picture. */
-  function says(text, toX, toY = 92, y = 6) {
-    const w = Math.max(130, 64 + 19.5 * text.length);
-    return bubble(text, Math.max(8, Math.min(712 - w, toX - w / 2)), y, w, toX, toY);
-  }
-  const chair = x =>
-    rect(x - 46, 206, 92, 92, "#7b5237", 12) + rect(x - 38, 214, 76, 50, "#a3704a", 8) + rect(x - 48, 292, 96, 15, "#5f3d28", 5);
-
   /** What someone picked has a yellow ring. The others stay, because they are still there in real life. */
   const ring = (x, y, w, h) =>
     `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="22" fill="none" stroke="${ink}" stroke-width="13"/><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="22" fill="none" stroke="${gold}" stroke-width="7"/>`;
@@ -59,18 +42,6 @@ function openLoudWork(round) {
     circle(608, 219, 6, on ? red : "#dfe8ec") +
     rect(676, 196, 32, 36, "#c98f5c", 3) +
     (on ? line("M540 164q-16 24 0 48M676 142q14 18 6 42", ink, 7) : "");
-  /** The headphones follow the head: standing, on a chair, or in a wheelchair, where it is lower. */
-  function phones(x, floor, tall, sits) {
-    const s = tall / 650,
-      top = floor - (sits && !onWheels ? 458 : 650) * s,
-      y = top + (onWheels ? 252 : 72) * s,
-      w = 59 * s;
-    return (
-      line(`M${x - w} ${y}v-6a${w} ${w + 2} 0 0 1 ${2 * w} 0v6`, ink, 7) +
-      rect(x - w - 7, y - 9, 13, 25, teal, 6) +
-      rect(x + w - 6, y - 9, 13, 25, teal, 6)
-    );
-  }
   /** Pat wears a safety vest, so that nobody takes her for the player. */
   const pat = (x, tall) =>
     person("Pat", x, 339, tall) +
@@ -119,14 +90,14 @@ function openLoudWork(round) {
         machine(true) +
         person("Omar", 110, 339, 240, false, "wave") +
         me() +
-        phones(380, 339, 226) +
+        headphones(380, 339, 226) +
         says("Hello? Hello?", 110)
       );
     }
     const wears = (kept || []).includes("phones");
     const line2 = ending === "ask" ? "Let’s call." : ending ? "Good!" : kept.length ? "What else?" : "What helps?";
     return (
-      room("warehouse", floorColor) + machine(!ending) + me() + (wears ? phones(380, 339, 226) : "") + pat(170, 240) + says(line2, 170)
+      room("warehouse", floorColor) + machine(!ending) + me() + (wears ? headphones(380, 339, 226) : "") + pat(170, 240) + says(line2, 170)
     );
   }
   /** Round 3: everything at once, and then a room where nothing is asked. */

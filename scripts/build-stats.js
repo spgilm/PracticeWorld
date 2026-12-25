@@ -36,7 +36,7 @@ function collect(root) {
     voice = want("src/dialogue-index.js");
   return {
     unitTests: atLeast(ran.unit),
-    unitTestFiles: filesIn(path.join(root, "tests"), f => f.endsWith(".js")),
+    unitTestFiles: filesIn(path.join(root, "tests"), f => f.endsWith(".test.js")),
     browserTests: atLeast(ran.browser),
     browserTestFiles: filesIn(path.join(root, "browser-tests"), f => f.endsWith(".spec.js")),
     browsers: ["Chromium", "WebKit"],
