@@ -154,7 +154,8 @@ const hobbyPlay = (() => {
       offer.hidden = !message;
       const focus = keys.querySelector("button:focus")?.dataset.action;
       const previous = [...keys.querySelectorAll("button")].map(b => b.dataset.action);
-      svg.setAttribute("aria-label", label);
+      // A round can be a question, and "?." would be read as a stumble.
+      svg.setAttribute("aria-label", label.replace(/([?!])\./g, "$1"));
       svg.innerHTML =
         art +
         targets
