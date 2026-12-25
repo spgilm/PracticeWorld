@@ -43,6 +43,7 @@ test("a course offers its activity first, and the question is there on the way b
   const start=offer.getByRole("button",{name:"Open “Check in for a visit”"});
   await start.click();
   await expect(trip).toContainText("Where do you check in?");
+  await expect(trip).toHaveAttribute("data-walk-first","doctor-visits");
   // Someone who only had a look isn't asked about it.
   await page.keyboard.press("Escape");
   await expect(start).toBeFocused();
@@ -105,4 +106,30 @@ test("a slow connection shows that the Staff academy is opening",async({page})=>
   await expect(page.locator(".loading-note p")).toHaveText("Opening the Staff academy…");
   await expect(page.locator("dialog.staff-academy")).toBeVisible();
   await expect(page.locator(".loading-note")).toHaveCount(0);
+});
+
+test("retrying a staff trip brings the question back and leaves the next player trip unmarked",async({page})=>{
+  let connected=false;
+  await page.route(/\/src\/(bundles\/firstShift|first-shift|ui-first-shift)\.js(\?.*)?$/, route=>connected?route.continue():route.abort());
+  await page.goto(url);
+  await page.evaluate(()=>openStaffAcademy("job-coach"));
+  const course=page.locator("dialog.staff-academy[open]");
+  await course.locator(".academy-walk button").click();
+  const retry=course.locator(".load-retry");
+  await expect(retry).toBeVisible();
+  connected=true;
+  await press(retry,"Try again");
+  const walkthrough=page.locator("dialog.first-shift[open]");
+  await expect(walkthrough).toHaveAttribute("data-walk-first","job-coach");
+  await expect(walkthrough).toHaveAttribute("data-walk-trip","first-shift");
+  await expect(walkthrough).toContainText("label maker");
+  await walkthrough.locator('[data-tap="ask"]').click();
+  await walkthrough.locator('[data-tap="again"]').click();
+  await page.keyboard.press("Escape");
+  await expect(course.locator(".academy-walk-question")).toBeFocused();
+  await page.keyboard.press("Escape");
+  await page.evaluate(()=>openFirstShift());
+  await expect(walkthrough).not.toHaveAttribute("data-walk-first",/.*/);
+  await walkthrough.locator('[data-tap="clock"]').click();
+  await expect(walkthrough).toContainText("clocked in");
 });

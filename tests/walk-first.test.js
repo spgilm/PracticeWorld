@@ -30,3 +30,31 @@ test("the questions wait in every staff language, and no course has to wait for 
   const ui=read("src/ui-staff-academy.js");
   assert.match(ui,/you can skip it/); assert.doesNotMatch(read("src/walk-first.js"),/localStorage|practiceEvents/);
 });
+
+test("the bus goes with transportation and the first elevator ride with stepping back",()=>{
+  assert.equal(walk.for("scams").round,2);
+  assert.equal(walk.for("transport").tile,"ride-bus");
+  assert.equal(walk.for("stepping-back").tile,"elevator");
+  assert.equal(walk.for("stepping-back").round,undefined);
+  assert.equal(walk.for("emergency-prep").round,2);
+});
+test("a staff walkthrough emits no player history, and closing it restores normal play",t=>{
+  const hobby=require("../src/ui-hobby-play.js"),seen=[];
+  const preview={dataset:{}};
+  const doc=globalThis.document,events=globalThis.practiceEvents;
+  t.after(()=>{
+    if(doc===undefined) delete globalThis.document; else globalThis.document=doc;
+    if(events===undefined) delete globalThis.practiceEvents; else globalThis.practiceEvents=events;
+  });
+  globalThis.practiceEvents={emit:(name,data)=>seen.push([name,data])};
+  globalThis.document={querySelector:selector=>selector.includes("[data-walk-first]")&&selector.includes("[open]") ? preview : null};
+  for(const {tile} of Object.values(walk.courses)){
+    preview.dataset.walkTrip=tile;
+    hobby.played(tile);
+  }
+  assert.deepEqual(seen,[]);
+  hobby.played("fishing");
+  globalThis.document.querySelector=()=>null;
+  hobby.played("first-shift");
+  assert.deepEqual(seen,[["game-tried",{id:"fishing"}],["game-tried",{id:"first-shift"}]]);
+});

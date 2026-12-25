@@ -298,7 +298,12 @@ const hobbyPlay = (() => {
     return b;
   }
   /** Tells stickers, "Again" on Home and the counts that someone played. */
-  const played = id => globalThis.practiceEvents?.emit("game-tried", { id });
+  function played(id) {
+    // Staff taking a course on a shared device must not add a player sticker, count or recent activity.
+    const preview = globalThis.document?.querySelector?.("dialog.hobby-play[open][data-walk-first]");
+    if (preview?.dataset.walkTrip === id) return;
+    globalThis.practiceEvents?.emit("game-tried", { id });
+  }
   return {
     labelBox,
     badge,

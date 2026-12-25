@@ -546,28 +546,41 @@ function showStaffAcademy(courseId, assignment, part) {
     };
     after.hidden = true;
     if (walked.has(id)) back();
-    const start = button(staffT("Open “{title}”", { title: walk.title }), async () => {
-      stopSpeech();
-      await globalThis[walk.open](walk.round);
-      const opened = [...document.querySelectorAll("dialog[open]")].pop();
-      // It may not have loaded, or someone went on meanwhile.
-      if (!opened || opened === dialog) return;
-      // A question about it makes sense only after a choice.
+    // Install the return path inside bring so Try again gets the same behavior after a connection loss.
+    const group = Object.keys(practiceDoors.groups).find(key => practiceDoors.groups[key].includes(walk.open));
+    function begin() {
+      if (!dialog.open || !box.isConnected) return;
+      const before = new Set(document.querySelectorAll("dialog[open]"));
+      globalThis[walk.open](walk.round);
+      const opened = [...document.querySelectorAll("dialog.hobby-play[open]")].find(d => !before.has(d));
+      if (!opened) return;
+      opened.dataset.walkFirst = id;
+      opened.dataset.walkTrip = walk.tile;
+      // A quick look or a request card by itself does not call for reflection.
       let chose = false;
-      opened.addEventListener("click", event => {
-        chose ||= !!event.target.closest("[data-tap],[data-action]");
-      });
+      opened.addEventListener(
+        "click",
+        event => {
+          chose ||= !!event.target.closest("[data-tap],[data-action]");
+        },
+        { capture: true }
+      );
       opened.addEventListener(
         "close",
         () => {
-          if (!chose) return;
+          if (!chose || !dialog.open) return;
           walked.add(id);
           back();
-          if (question.isConnected) question.focus();
+          if (question.isConnected && [...document.querySelectorAll("dialog[open]")].pop() === dialog) question.focus();
         },
         { once: true }
       );
+    }
+    const start = button(staffT("Open “{title}”", { title: walk.title }), () => {
+      stopSpeech();
+      return practiceDoors.bring(group, begin);
     });
+    start.dataset.scan = "true";
     words.append(
       el("h4", staffT("Walk it yourself first")),
       el("p", staffT("This time you make every choice. It takes a few minutes, and you can skip it."))

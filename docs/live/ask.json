@@ -1,8 +1,14 @@
 [
+  {"picture":"staff-bus","open":"in:openStaffAcademy:transport","press":[".academy-walk button"],"width":390},
+  {"picture":"staff-elevator","open":"in:openStaffAcademy:stepping-back","press":[".academy-walk button"],"width":320,"larger":true},
+  {"picture":"staff-hug","open":"in:openStaffAcademy:relationships","press":[".academy-walk button","[data-tap=no]",".dialog-exit"],"mobility":"power-chair"},
+  {"picture":"staff-course","open":"in:openStaffAcademy:job-coach","press":[],"width":320,"larger":true},
+  {"picture":"staff-question","open":"in:openStaffAcademy:job-coach","press":[".academy-walk button","[data-tap=ask]",".dialog-exit"],"width":390},
+  {"picture":"staff-look","open":"in:openStaffAcademy:doctor-visits","press":[".academy-walk button",".dialog-exit"],"width":320,"larger":true},
+  {"picture":"staff-scam","open":"in:openStaffAcademy:scams","press":[".academy-walk button","[data-tap=trust]",".dialog-exit"],"width":390,"contrast":true},
+  {"picture":"work-blanket","open":"tile:call-work","press":["[data-tap=tell]","[data-tap=with]","[data-tap=sick]"],"mobility":"power-chair","width":320,"larger":true},
+  {"picture":"work-again","open":"tile:call-work","press":[".trip-rounds summary","A day off","[data-tap=ask]"],"width":320,"listen":true},
   {"picture":"work-awake","open":"tile:call-work","press":[],"width":320,"height":700,"larger":true},
-  {"picture":"work-call","open":"tile:call-work","press":["[data-tap=tell]","[data-tap=with]"],"mobility":"power-chair","width":320},
   {"picture":"work-private","open":"tile:call-work","press":["[data-tap=tell]","[data-tap=text]","[data-tap=all]","Hear step"],"contrast":true},
-  {"picture":"work-stop","open":"tile:call-work","press":[".trip-rounds summary","The bus is late"],"mobility":"power-chair","dark":true},
-  {"picture":"work-ask","open":"tile:call-work","press":[".trip-rounds summary","A day off","[data-tap=ask]"],"width":320,"larger":true,"listen":true},
-  {"picture":"work-whole","open":"tile:call-work","press":[".trip-rounds summary","A day off","[data-tap=ask]","[data-tap=help]"],"mobility":"wheelchair"}
+  {"picture":"work-stop","open":"tile:call-work","press":[".trip-rounds summary","The bus is late"],"mobility":"power-chair","dark":true}
 ]

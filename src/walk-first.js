@@ -1,5 +1,5 @@
 /**
- * walk-first.js — Nine staff courses offer a picture trip to walk through first, making every choice yourself. When someone comes
+ * walk-first.js — Ten staff courses offer a picture trip to walk through first, making every choice yourself. When someone comes
  * back, one question links what just happened to the way they support people. It is an offer: no course waits for it, and the answer
  * isn't asked for or kept. The trip stays in English, like the whole player side.
  * To add one: the course's id, the trip's tile (doors.js) and what opens it, and, if one round fits best, its number from 0.
@@ -40,11 +40,18 @@ const walkFirst = (() => {
       2
     ),
     "stepping-back": trip(
+      "elevator",
+      "Take the elevator",
+      "openElevator",
+      "When might someone have pressed a button for you?",
+      "Leave the choice with the person. Ask before you reach for a button."
+    ),
+    transport: trip(
       "ride-bus",
       "Ride the bus",
       "openRideBus",
-      "Who rang the bell for your stop?",
-      "You did. The next time you ride with someone, count to ten before you reach for it."
+      "What told you your stop was next?",
+      "Look or listen for the next stop together. Let the rider decide when to ring the bell."
     ),
     teaching: trip(
       "laundromat",

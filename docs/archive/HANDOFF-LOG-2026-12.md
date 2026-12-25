@@ -4,6 +4,11 @@
 
 This checkpoint covers the transfer from Claude through the Phase 8 Codex passes. [Current main](https://github.com/spgilm/PracticeWorld/commits/main/) and [GitHub Actions](https://github.com/spgilm/PracticeWorld/actions/workflows/test.yml?query=branch%3Amain) take priority over this snapshot. Read [CLAUDE.md](../../CLAUDE.md) for working preferences and [the full roadmap](../ROADMAP.md) for decisions.
 
+## Walk it yourself first · December 24, 2026 (ChatGPT)
+
+- Claude made the staff trips. I kept their choices out of player history, kept the return question after a retry, and matched the bus to transportation and the elevator to stepping back. The new staff text in three other languages awaits review.
+- Try the job coach course on a shared device. A visit there should leave a player’s recent activities alone. Corrected the branch check to compare 48 scenario IDs.
+
 ## I can’t come in today · December 24, 2026 (ChatGPT)
 
 - At work now has three pretend conversations. Sick details stay private. Call, text or ask someone to help. A late arrival can clock in. Asking again about Friday is allowed.

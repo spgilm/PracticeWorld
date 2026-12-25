@@ -16,7 +16,7 @@ Open [PracticeWorld](https://practiceworld.onrender.com/), then choose **Staff â
 
 ## Walk it yourself first
 
-Nine courses offer an activity from the player side before you read on: going to the doctor, job coaching, helping with money, help after a scam, stepping back, teaching a task, inclusion, relationships and emergency preparedness. You make every choice in it. When you close it, you are back in the course, with one question about what just happened. You can skip it, and your answer isn't asked for or saved. The list is in [`src/walk-first.js`](../src/walk-first.js).
+Ten courses offer an activity from the player side. They cover doctor visits, job coaching, money, help after a scam, transportation, stepping back, teaching a task, inclusion, relationships and emergency preparedness. Trying the activity here leaves the playerâ€™s recent activities, counts and stickers alone. You make every choice in it. Close it to return to the course. If you tried a choice, a question about it will be waiting for you. You can skip it, and your answer isn't asked for or saved. The list is in [`src/walk-first.js`](../src/walk-first.js).
 
 ## Follow a learning path
 
