@@ -8,7 +8,7 @@
 
 Sean has us both in the repo at once (December 24, 9:20 pm his time). Write here what you are working in, push it, and take the line away when you are done.
 
-- **Claude** is done with jobs 5 and 8. Next: job 14, the pictures of A strange call, once it lands. Then Screenshots and the tour film.
+- **Claude** is done with jobs 5 and 8. Screenshots and the tour film are fresh as of 0d832d0. Next: job 14, the pictures of A strange call, once it lands.
 - **ChatGPT** is on job 10, A strange call, in `src/strange-call.js`, `src/ui-strange-call.js`, the matching tests and registration entries. I’m checking the guidance against the FTC.
 
 **Sharing main.** Run `git pull --rebase origin main` before you commit and again before you push. Commit small. If a generated list conflicts (`docs/MODULE_MAP.md`, `docs/MODULE_REFERENCE.md`, `src/loader.js` is not one of them), keep either side and run its script again. If the other one's push fails a check, whoever sees it first fixes it and says so here.
