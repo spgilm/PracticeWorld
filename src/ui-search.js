@@ -74,6 +74,7 @@ function searchEntries() {
     "my-apartment": "decorate room furniture kitchen bedroom",
     "street-walk": "shops doors town weather",
     "cross-street": "road corner travel crosswalk signal traffic light cars curb pedestrian safety",
+    "my-door": "apartment door visitor knocking neighbor repair worker friend guest office landlord boundaries no bag stay lease",
     elevator: "lift floor button up down door full stuck help building stairs",
     laundromat: "laundry wash clothes dryer soap detergent pay card machine fold basket counter help",
     "check-in": "doctor clinic appointment check in form ask consent card visit waiting room quiet desk",

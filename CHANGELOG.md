@@ -4,6 +4,8 @@ The short version for visitors is the [What's new](https://practiceworld.onrende
 
 ## December 25, 2026
 
+- **Someone’s at my door** Practice answering a knock, saying no to a friend and getting help. Checking who a visitor is leaves the decision to you.
+
 - **Clearer choices in picture trips.** The whole soup receipt now asks for soup, including the edge next to the salad. The smoke alarm and haircut explain what happens before you try the call or the sound. A stop card works with both hands on a walker. Raised hands keep a prosthetic arm’s color, and a shorter arm stays short during gestures.
 - **Two staff questions** now work if you said stop, raised a hand or left the café before ordering.
 - **Look** can now show the deployed PracticeWorld screen alongside the version being checked. It records which version supplied each picture and includes staff practice outcomes.

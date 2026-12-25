@@ -194,6 +194,78 @@ const hobbyPlay = (() => {
       }
     };
   }
+  /** A conversation in pictures. Only the response row takes a turn, so tapping a visitor can never invite them in. */
+  function conversation({ id, title, trip, round, scene, story, source, reminder }) {
+    const { stage, side, keys, tell, dialog } = hobbyPlay.open(title, id);
+    const draw = hobbyPlay.travelPicture(stage, keys, act);
+    const heading = el("h3"),
+      note = el("p");
+    side.append(heading);
+    if (reminder) side.append(note);
+    if (source) {
+      const line = el("p", undefined, "kit-sources"),
+        link = el("a", source[0]);
+      link.href = source[1];
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      line.append(link);
+      side.append(line);
+    }
+    const more =
+      story &&
+      button(story[0], () =>
+        practiceDoors.bring("stories", () => {
+          dialog.close();
+          openSkillsPractice(story[1]);
+        })
+      );
+    if (more) more.dataset.scan = "true";
+    let state = trip.start(round),
+      began = false;
+    /** Picture, words, optional message and equivalent buttons all come from the same turn. */
+    function show() {
+      const v = trip.view(state),
+        last = state.round === trip.rounds.length - 1;
+      heading.textContent = state.round + 1 + " of " + trip.rounds.length + " · " + trip.rounds[state.round];
+      if (reminder) {
+        note.textContent = reminder(state) || "";
+        note.hidden = !note.textContent;
+      }
+      if (more) {
+        if (last && state.step === "done") side.append(more);
+        else more.remove();
+      }
+      const options = state.step === "done" ? [["next", last ? "Again" : "Next", last ? "Start again" : "Next round"]] : v.choices;
+      const span = 720 / options.length,
+        w = Math.min(334, span - 2);
+      const areas = options.map(([key, tag, name = tag], i) => ({
+        id: key,
+        tag,
+        name,
+        x: span * (i + 0.5) - w / 2,
+        w,
+        y: 304,
+        h: 124,
+        ty: 388
+      }));
+      draw(heading.textContent + ". " + v.words, scene(state), areas, v.message);
+      tell(v.words);
+    }
+    /** A hint leaves the picture and the player's choices alone. */
+    function act(key) {
+      const next = trip.choose(state, key);
+      if (next.note) return tell(next.note);
+      if (!began) hobbyPlay.played(id);
+      began = true;
+      state = next.state;
+      show();
+    }
+    hobbyPlay.pickRound(keys, trip.rounds, n => {
+      state = trip.start(n);
+      show();
+    });
+    show();
+  }
   /** Browsing rounds does nothing. Choosing one restarts just the situation the player asked for. */
   function pickRound(keys, names, begin) {
     const fold = el("details", undefined, "setting-fold trip-rounds");
@@ -310,6 +382,7 @@ const hobbyPlay = (() => {
     badge,
     picture,
     travelPicture,
+    conversation,
     pickRound,
     bubble,
     person,

@@ -9,6 +9,7 @@ const pictureTiles=(()=>{
   const scenes=Object.freeze({
     "cross-street":["crossing","Player/point"],
     "ride-bus":["bus","Player","Nia"],
+    "my-door":["home","Player"],
     elevator:["hallway","Player","Harjit/wave"],
     "laundromat":["laundromat","Player/basket","Ray"],
     "strange-call":["home","Player/phone"],

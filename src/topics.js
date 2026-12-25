@@ -45,7 +45,8 @@ const pageTopics = (() => {
         "tone",
         "ai-partner",
         "join-in",
-        "my-people"
+        "my-people",
+        "my-door"
       ]
     },
     {

@@ -368,6 +368,13 @@ A file named `ui-….js` draws screens. The others hold rules, words or pictures
 | [ride-bus.js](../src/ride-bus.js) | Player-paced bus rides on the Travel training network. No clock or score. |
 | [ui-ride-bus.js](../src/ui-ride-bus.js) | A bus stop and interior with matching picture, keyboard and switch choices. |
 
+### `myDoor`
+
+| File | What it is |
+| --- | --- |
+| [at-my-door.js](../src/at-my-door.js) | A visitor can ask. Only an invitation from the player opens the door. |
+| [ui-at-my-door.js](../src/ui-at-my-door.js) | The apartment stays on this side of the door. A round viewer shows the hall outside. |
+
 ### `elevator`
 
 | File | What it is |

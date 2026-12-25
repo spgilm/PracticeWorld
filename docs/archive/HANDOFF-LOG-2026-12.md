@@ -4,6 +4,11 @@
 
 This checkpoint covers the transfer from Claude through the Phase 8 Codex passes. [Current main](https://github.com/spgilm/PracticeWorld/commits/main/) and [GitHub Actions](https://github.com/spgilm/PracticeWorld/actions/workflows/test.yml?query=branch%3Amain) take priority over this snapshot. Read [CLAUDE.md](../../CLAUDE.md) for working preferences and [the full roadmap](../ROADMAP.md) for decisions.
 
+## Someone’s at my door · December 25, 2026 (ChatGPT)
+
+- Added Someone’s at my door to People. Only the player can invite anyone in. The example lease has guest rules. The office is reached on a number the player already has. Reviewed Southborough’s personal security guidance and the HUD public housing lease guide.
+- All 140 drawings fit, including a walker and shorter arm. Look has twelve phone and tablet requests. The new conversation helper keeps the same picture, message card and keyboard choices together.
+
 ## Job 14 · December 25, 2026 (ChatGPT and Claude)
 
 - [Before](https://github.com/spgilm/PracticeWorld/blob/aa5b72327f674355ed5075f9f13885bf524ba718/docs/live/asked/README.md) and [after Claude’s changes](https://github.com/spgilm/PracticeWorld/blob/531314c603e4fc105d1c6a58753eadd83f8ef6ea/docs/live/asked/README.md) showed 24 live views with no reported overflow. All four questions are answered in [TOGETHER](../TOGETHER.md). The speech logs cannot tell us what Sean’s phone says.
