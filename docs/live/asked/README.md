@@ -1,75 +1,125 @@
 # The pictures you asked for
 
-Taken by the Look workflow on the app as it is in 8fa7e71. The list is [ask.json](../ask.json). A new list replaces these.
+Taken by the Look workflow on the app as it is in 7ed82c7. The list is [ask.json](../ask.json). A new list replaces these.
 
-## call-stop-here
+## staff-bus
 
-![A strange call](call-stop-here.jpg)
+![Ride the bus](staff-bus.jpg)
 
-- 320 by 844, Larger text. Opened `tile:strange-call`, then pressed `[data-tap=answer]`, `[data-tap=hang]`.
-- The words: You hang up without saying a word. You can stop here or check with your bank.
-- Touch areas in pixels: Stop here 92×66 · My card 80×92 · Call back 94×78
-- Focus is on: the window itself
+- 390 by 844. Opened `in:openStaffAcademy:transport`, then pressed `.academy-walk button`.
+- The words: You’re at Town Square. Look for bus 7 to Grocery Store.
+- Touch areas in pixels: Look 199×180
+- Focus is on: Ride the bus
 - The app asked the voice for nothing.
 - Nothing spills out or looks tight.
 
-## call-with-nia
+## staff-elevator
 
-![A strange call](call-with-nia.jpg)
+![Take the elevator](staff-elevator.jpg)
 
-- 390 by 844, Listen on. Opened `tile:strange-call`, then pressed `[data-tap=answer]`, `[data-tap=ask]`.
-- The words: You hang up and ask for help. You can stop here or check with your bank.
-- Touch areas in pixels: Stop here 113×80 · My card 97×112 · Call back 115×95
-- Focus is on: the window itself
-- The app asked the voice to read: “Listening is on. Home. You can choose: Practice. Play. Go to town. Pick something for me. See more. Move to a button to hear its name. Press Stop, at the top, when you want quiet.” · “This is practice. The phone rings. You don’t know the number.” · “The caller says, “This is your bank. Tell me your PIN.”” · “You hang up and ask for help. You can stop here or check with your bank.”
-- Nothing spills out or looks tight.
-
-## call-pin-320
-
-![A strange call](call-pin-320.jpg)
-
-- 320 by 700. Opened `tile:strange-call`, then pressed `[data-tap=answer]`.
-- The words: The caller says, “This is your bank. Tell me your PIN.”
-- Touch areas in pixels: Tell 66×66 · Hang up 98×71 · Ask 75×67
-- Focus is on: the window itself
+- 320 by 844, Larger text. Opened `in:openStaffAcademy:stepping-back`, then pressed `.academy-walk button`.
+- The words: You’re on floor 1. The library is on floor 3. Up or down?
+- Touch areas in pixels: ▲ 81×49 · ▼ 81×49
+- Focus is on: Take the elevator
 - The app asked the voice for nothing.
 - Nothing spills out or looks tight.
 
-## call-card-dark
+## staff-hug
 
-![A strange call](call-card-dark.jpg)
+![Staff academy](staff-hug.jpg)
 
-- 390 by 844, dark look, the player uses a power chair. Opened `tile:strange-call`, then pressed `.trip-rounds summary`, `I already told them`, `[data-tap=trust]`, `[data-tap=bank]`.
-- The words: The old card is stopped. A new card comes in the mail. Put it in your wallet.
-- Touch areas in pixels: Wallet 167×150
-- Focus is on: the window itself
-- The app asked the voice for nothing.
-- Nothing spills out or looks tight.
-
-## call-words-320
-
-![Practice message](call-words-320.jpg)
-
-- 320 by 844, Larger text. Opened `tile:strange-call`, then pressed `.trip-rounds summary`, `I already told them`, `Words I can use`.
-- The words: I shared my card number. Can you help me call my bank now?
-- Focus is on: Practice message
-- The app asked the voice for nothing.
-- Nothing spills out or looks tight.
-
-## walk-first-320
-
-![Staff academy](walk-first-320.jpg)
-
-- 320 by 844, Larger text. Opened `in:openStaffAcademy:doctor-visits`, then pressed `Open “Check in for a visit”`, `[data-tap=desk]`, `.dialog-exit`.
-- Focus is on: Who did Dana talk to at the desk?
-- The app asked the voice for nothing.
-- Nothing spills out or looks tight.
-
-## walk-first-laptop
-
-![Staff academy](walk-first-laptop.jpg)
-
-- 1280 by 860. Opened `in:openStaffAcademy:relationships`, then pressed `Open “Join a group”`, `[data-tap=no]`, `.dialog-exit`.
+- 390 by 844, the player uses a power chair. Opened `in:openStaffAcademy:relationships`, then pressed `.academy-walk button`, `[data-tap=no]`, `.dialog-exit`.
 - Focus is on: Which answer to the hug was right?
+- The app asked the voice for nothing.
+- Nothing spills out or looks tight.
+
+## staff-course
+
+![Staff academy](staff-course.jpg)
+
+- 320 by 844, Larger text. Opened `in:openStaffAcademy:job-coach`.
+- Focus is on: Job coaching and supported work
+- The app asked the voice for nothing.
+- Nothing spills out or looks tight.
+
+## staff-question
+
+![Staff academy](staff-question.jpg)
+
+- 390 by 844. Opened `in:openStaffAcademy:job-coach`, then pressed `.academy-walk button`, `[data-tap=ask]`, `.dialog-exit`.
+- Focus is on: How did it feel to ask Sofia to show you?
+- The app asked the voice for nothing.
+- Nothing spills out or looks tight.
+
+## staff-look
+
+![Staff academy](staff-look.jpg)
+
+- 320 by 844, Larger text. Opened `in:openStaffAcademy:doctor-visits`, then pressed `.academy-walk button`, `.dialog-exit`.
+- Focus is on: Open “Check in for a visit”
+- The app asked the voice for nothing.
+- Nothing spills out or looks tight.
+
+## staff-scam
+
+![Staff academy](staff-scam.jpg)
+
+- 390 by 844, high contrast. Opened `in:openStaffAcademy:scams`, then pressed `.academy-walk button`, `[data-tap=trust]`, `.dialog-exit`.
+- Focus is on: What did you want to hear after you told someone?
+- The app asked the voice for nothing.
+- Nothing spills out or looks tight.
+
+## work-blanket
+
+![I can’t come in today](work-blanket.jpg)
+
+- 320 by 844, Larger text, the player uses a power chair. Opened `tile:call-work`, then pressed `[data-tap=tell]`, `[data-tap=with]`, `[data-tap=sick]`.
+- The words: Sofia says, “Thanks for telling me. Get some rest.”
+- Touch areas in pixels: Next 88×61
+- Focus is on: the window itself
+- The app asked the voice for nothing.
+- Nothing spills out or looks tight.
+
+## work-again
+
+![I can’t come in today](work-again.jpg)
+
+- 320 by 844, Listen on. Opened `tile:call-work`, then pressed `.trip-rounds summary`, `A day off`, `[data-tap=ask]`.
+- The words: Sofia says, “Friday is busy. Can you work in the morning?” You can ask again.
+- Touch areas in pixels: Yes 61×64 · Ask again 94×68 · Help 77×65
+- Focus is on: the window itself
+- The app asked the voice to read: “Listening is on. Home. You can choose: Practice. Play. Go to town. Pick something for me. See more. Move to a button to hear its name. Press Stop, at the top, when you want quiet.” · “You wake up sick. Work starts at 10. What do you do first?” · “3. A day off” · “Your sister is getting married on a Friday. You need that day off.” · “Sofia says, “Friday is busy. Can you work in the morning?” You can ask again.”
+- Nothing spills out or looks tight.
+
+## work-awake
+
+![I can’t come in today](work-awake.jpg)
+
+- 320 by 700, Larger text. Opened `tile:call-work`.
+- The words: You wake up sick. Work starts at 10. What do you do first?
+- Touch areas in pixels: Go in 71×58 · Tell work 103×126 · Sleep 81×88
+- Focus is on: I can’t come in today
+- The app asked the voice for nothing.
+- Nothing spills out or looks tight.
+
+## work-private
+
+![I can’t come in today](work-private.jpg)
+
+- 390 by 844, high contrast. Opened `tile:call-work`, then pressed `[data-tap=tell]`, `[data-tap=text]`, `[data-tap=all]`, `Hear step`.
+- The words: You can keep that private. “I’m sick today” is enough.
+- Touch areas in pixels: I’m sick 125×88 · Everything 138×79
+- Focus is on: Hear step
+- The app asked the voice to read: “You can keep that private. “I’m sick today” is enough.”
+- Nothing spills out or looks tight.
+
+## work-stop
+
+![I can’t come in today](work-stop.jpg)
+
+- 390 by 844, dark look, the player uses a power chair. Opened `tile:call-work`, then pressed `.trip-rounds summary`, `The bus is late`.
+- The words: Your bus is late. You’ll be 15 minutes late for work.
+- Touch areas in pixels: Wait 117×121 · Text Sofia 148×197
+- Focus is on: Your bus is late. You’ll be 15 minutes late for work.
 - The app asked the voice for nothing.
 - Nothing spills out or looks tight.
