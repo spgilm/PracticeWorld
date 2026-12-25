@@ -14,6 +14,10 @@ Open [PracticeWorld](https://practiceworld.onrender.com/), then choose **Staff â
 
 **What is there.** 47 courses, sorted by subject. The **Tools** tab next to them has everything below, plus a nine-part look at the national ethics code. **For supporters**, next to the academy, is for family and friends: ten-minute activities, tips and ready-made plans for My day.
 
+## Walk it yourself first
+
+Eight courses offer an activity from the player side before you read on: going to the doctor, job coaching, helping with money, stepping back, teaching a task, inclusion, relationships and emergency preparedness. You make every choice in it. When you close it, you are back in the course, with one question about what just happened. You can skip it, and your answer isn't asked for or saved. The list is in [`src/walk-first.js`](../src/walk-first.js).
+
 ## Follow a learning path
 
 Choose **Learning paths**. **First week** has seven courses and two tools. **First 90 days** and **Lead staff** come after it. Finished courses are marked. A path can be sent as a link; the link holds only the path and the state.

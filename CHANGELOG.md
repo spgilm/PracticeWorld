@@ -4,6 +4,8 @@ The short version for visitors is the [What's new](https://practiceworld.onrende
 
 ## December 24, 2026
 
+- **Walk it yourself first.** Eight staff courses now offer an activity from the other side of the app before you read on. Check in at the clinic, ask a boss to show you again, or answer someone who wants a hug. You make every choice, and one question waits for you when you come back. It's in all four staff languages, and you can skip it.
+
 - **A strange call** lets you hang up without speaking, block a fake prize text and get help after sharing a card number. The practice phone never takes a number or makes a call.
 
 - **A power chair looks like one now**, with a headrest, a joystick and thick wheels. It's the same everywhere: in the avatar studio, for Sofia, and in every picture. A new sticker no longer lies over the choices in a picture trip. It comes when the window closes.

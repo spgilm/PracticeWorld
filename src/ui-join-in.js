@@ -1,5 +1,6 @@
 /** ui-join-in.js — Join a group with the player's own character, touch targets and keyboard choices. */
-function openJoinIn() {
+/** @param {number} [round] Which situation to open with, from 0. */
+function openJoinIn(round) {
   "use strict";
   const trip = joinInTrip,
     { stage, side, keys, tell, dialog } = hobbyPlay.open("Join a group", "join-in");
@@ -13,7 +14,7 @@ function openJoinIn() {
     );
   story.dataset.scan = "true";
   side.append(title);
-  let state = trip.start(),
+  let state = trip.start(round),
     began = false;
   const tap = (id, name, tag, x, w, y = 128) => ({ id, name, tag, x, w, y, h: 428 - y, ty: 388 });
   const person = hobbyPlay.person,

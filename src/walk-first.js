@@ -1,0 +1,74 @@
+/**
+ * walk-first.js — Eight staff courses offer a picture trip to walk through first, making every choice yourself. When someone comes
+ * back, one question links what just happened to the way they support people. It is an offer: no course waits for it, and the answer
+ * isn't asked for or kept. The trip stays in English, like the whole player side.
+ * To add one: the course's id, the trip's tile (doors.js) and what opens it, and, if one round fits best, its number from 0.
+ * Both lines need a row in staff-lang-walk.js. Nobody is asked to act out a disability.
+ */
+const walkFirst = (() => {
+  "use strict";
+  const trip = (tile, title, open, ask, about, round) => Object.freeze({ tile, title, open, ask, about, round });
+  const courses = Object.freeze({
+    "doctor-visits": trip(
+      "check-in",
+      "Check in for a visit",
+      "openCheckIn",
+      "Who did Dana talk to at the desk?",
+      "She talked to you. When you go with someone, stand to the side, so that people talk to them."
+    ),
+    "job-coach": trip(
+      "first-shift",
+      "Start my shift",
+      "openFirstShift",
+      "How did it feel to ask Sofia to show you?",
+      "Everyone asks at a new job. Give the person time to ask their boss themselves.",
+      1
+    ),
+    "money-help": trip(
+      "pay-checkout",
+      "At the checkout",
+      "openPayCheckout",
+      "What did you need while other people waited?",
+      "Maybe only time. Stand beside the person, and let them pay."
+    ),
+    "stepping-back": trip(
+      "ride-bus",
+      "Ride the bus",
+      "openRideBus",
+      "Who rang the bell for your stop?",
+      "You did. The next time you ride with someone, count to ten before you reach for it."
+    ),
+    teaching: trip(
+      "laundromat",
+      "At the laundromat",
+      "openLaundryTrip",
+      "Which step would you have wanted someone to show you?",
+      "Each person has a different one. Ask, and show only that step."
+    ),
+    inclusion: trip(
+      "join-in",
+      "Join a group",
+      "openJoinIn",
+      "Did you watch first, or go right over?",
+      "Both are ways to join in. Ask the person which one they want today."
+    ),
+    relationships: trip(
+      "join-in",
+      "Join a group",
+      "openJoinIn",
+      "Which answer to the hug was right?",
+      "All three. And tomorrow the same person may give a different one.",
+      2
+    ),
+    "emergency-prep": trip(
+      "elevator",
+      "Take the elevator",
+      "openElevator",
+      "What helped you while you waited for help?",
+      "A clear next step, and knowing that someone was coming. Say both out loud.",
+      2
+    )
+  });
+  return { courses, for: id => (Object.hasOwn(courses, id) ? courses[id] : null) };
+})();
+if (typeof module === "object" && module.exports) module.exports = walkFirst;

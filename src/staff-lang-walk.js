@@ -1,0 +1,24 @@
+/** The offer to walk through a picture trip before a course (walk-first.js). English|Español|Português|Kreyòl ayisyen. Pending native speaker review. */
+(globalThis.staffLanguageRows ||= []).push(...String.raw`
+Walk it yourself first|Primero, hágalo usted|Primeiro, faça você|Fè l ou menm anvan
+This time you make every choice. It takes a few minutes, and you can skip it.|Esta vez usted toma todas las decisiones. Son unos minutos, y puede saltárselo.|Desta vez, você faz todas as escolhas. Leva alguns minutos, e você pode pular.|Fwa sa a, se ou ki fè tout chwa yo. Sa pran kèk minit, epi ou ka sote l.
+Open “{title}”|Abrir “{title}”|Abrir “{title}”|Louvri “{title}”
+The activity is in English.|La actividad está en inglés.|A atividade está em inglês.|Aktivite a an anglè.
+This can’t show you what someone else’s life is like. Ask them, and listen.|Esto no puede mostrarle cómo es la vida de otra persona. Pregúntele y escuche.|Isto não mostra como é a vida de outra pessoa. Pergunte a ela e escute.|Sa pa ka montre w kijan lavi yon lòt moun ye. Mande moun nan, epi koute l.
+Who did Dana talk to at the desk?|¿Con quién habló Dana en el mostrador?|Com quem Dana falou no balcão?|Ak kiyès Dana te pale nan biwo a?
+She talked to you. When you go with someone, stand to the side, so that people talk to them.|Habló con usted. Cuando acompañe a alguien, póngase a un lado, para que le hablen a esa persona.|Ela falou com você. Quando acompanhar alguém, fique ao lado, para que falem com a pessoa.|Li te pale avèk ou. Lè w ale ak yon moun, kanpe sou kote, pou yo pale ak moun nan.
+How did it feel to ask Sofia to show you?|¿Cómo se sintió al pedirle a Sofia que le mostrara?|Como foi pedir à Sofia que mostrasse a você?|Kijan ou te santi w lè w te mande Sofia montre w?
+Everyone asks at a new job. Give the person time to ask their boss themselves.|En un trabajo nuevo, todos preguntan. Dele tiempo a la persona para que le pregunte a su jefe.|Todo mundo pergunta em um emprego novo. Dê tempo para a própria pessoa perguntar ao chefe.|Tout moun poze kesyon nan yon nouvo travay. Bay moun nan tan pou l mande patwon li li menm.
+What did you need while other people waited?|¿Qué necesitó usted mientras otras personas esperaban?|Do que você precisou enquanto outras pessoas esperavam?|Kisa ou te bezwen pandan lòt moun t ap tann?
+Maybe only time. Stand beside the person, and let them pay.|Tal vez solo tiempo. Póngase al lado de la persona y deje que ella pague.|Talvez só de tempo. Fique ao lado da pessoa e deixe que ela pague.|Petèt se tan sèlman. Kanpe bò kote moun nan, epi kite l peye.
+Who rang the bell for your stop?|¿Quién tocó el timbre para su parada?|Quem tocou a campainha para a sua parada?|Kiyès ki te sonnen klòch la pou estòp ou a?
+You did. The next time you ride with someone, count to ten before you reach for it.|Usted. La próxima vez que viaje con alguien, cuente hasta diez antes de tocarlo.|Você. Na próxima vez que andar de ônibus com alguém, conte até dez antes de tocar.|Se ou menm. Pwochen fwa w monte bis ak yon moun, konte jiska dis anvan w lonje men w.
+Which step would you have wanted someone to show you?|¿Qué paso le habría gustado que alguien le mostrara?|Qual passo você gostaria que alguém tivesse mostrado?|Ki etap ou ta renmen yon moun te montre w?
+Each person has a different one. Ask, and show only that step.|Para cada persona es uno distinto. Pregunte y muestre solo ese paso.|Para cada pessoa é um diferente. Pergunte e mostre só esse passo.|Chak moun gen yon etap diferan. Mande, epi montre sèlman etap sa a.
+Did you watch first, or go right over?|¿Miró primero o se acercó enseguida?|Você olhou primeiro ou foi logo até eles?|Èske w te gade anvan, oswa ou te ale tou suit?
+Both are ways to join in. Ask the person which one they want today.|Las dos son formas de participar. Pregúntele a la persona cuál quiere hoy.|As duas são formas de participar. Pergunte à pessoa qual ela quer hoje.|Toude se fason pou patisipe. Mande moun nan kiyès li vle jodi a.
+Which answer to the hug was right?|¿Qué respuesta al abrazo era la correcta?|Qual resposta ao abraço era a certa?|Ki repons pou akolad la ki te bon?
+All three. And tomorrow the same person may give a different one.|Las tres. Y mañana la misma persona puede dar otra.|As três. E amanhã a mesma pessoa pode dar outra.|Toulè twa. Epi demen menm moun nan ka bay yon lòt repons.
+What helped you while you waited for help?|¿Qué le ayudó mientras esperaba la ayuda?|O que ajudou você enquanto esperava o socorro?|Kisa ki te ede w pandan w t ap tann èd?
+A clear next step, and knowing that someone was coming. Say both out loud.|Un próximo paso claro y saber que alguien venía. Diga las dos cosas en voz alta.|Um próximo passo claro e saber que alguém estava vindo. Diga as duas coisas em voz alta.|Yon pwochen etap klè, epi konnen yon moun t ap vini. Di toude byen fò.
+`.trim().split("\n"));

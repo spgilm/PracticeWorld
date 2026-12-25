@@ -493,6 +493,7 @@ function showStaffAcademy(courseId, assignment, part) {
     const points = el("ul", undefined, "academy-points");
     for (const point of c.points) points.append(el("li", staffT(point)));
     const prompt = el("p", staffT(c.summary), "lesson-prompt");
+    const walk = walkFirst.for(c.id);
     if (!c.rule) box.append(prompt, points);
     else {
       // The key points on one side, this state's rules on the other.
@@ -511,6 +512,7 @@ function showStaffAcademy(courseId, assignment, part) {
         );
       words.append(local);
     }
+    if (walk) prompt.after(walkOffer(c.id, walk));
     // Which parts of the national ethics code this course practices (item 181).
     const ethics = el("p", undefined, "academy-ethics");
     ethics.append(
@@ -520,6 +522,53 @@ function showStaffAcademy(courseId, assignment, part) {
     box.append(ethics);
     if (c.refs.length) box.append(el("h4", staffT("Sources")), sourceLinks(c.refs));
     box.append(button(staffT("Read aloud"), () => practiceLanguage.read([c.summary, ...c.points])));
+    return box;
+  }
+  /** The courses whose activity was opened from here in this visit. The window forgets it when it closes. */
+  const walked = new Set();
+  /** An activity to walk through before reading on (walk-first.js). It opens on top of the course, and its question waits here. */
+  function walkOffer(id, walk) {
+    const box = el("section", undefined, "academy-walk"),
+      words = el("div", undefined, "academy-walk-words"),
+      after = el("div", undefined, "academy-walk-after"),
+      question = el("p", undefined, "academy-walk-question");
+    question.tabIndex = -1;
+    after.append(question);
+    /** What to think about, once someone has been there. */
+    const back = () => {
+      question.textContent = staffT(walk.ask);
+      after.replaceChildren(
+        question,
+        el("p", staffT(walk.about)),
+        el("p", staffT("This can’t show you what someone else’s life is like. Ask them, and listen."), "vs-note")
+      );
+      after.hidden = false;
+    };
+    after.hidden = true;
+    if (walked.has(id)) back();
+    const start = button(staffT("Open “{title}”", { title: walk.title }), async () => {
+      stopSpeech();
+      await globalThis[walk.open](walk.round);
+      const opened = [...document.querySelectorAll("dialog[open]")].pop();
+      // It may not have loaded, or someone went on meanwhile.
+      if (!opened || opened === dialog) return;
+      opened.addEventListener(
+        "close",
+        () => {
+          walked.add(id);
+          back();
+          if (question.isConnected) question.focus();
+        },
+        { once: true }
+      );
+    });
+    words.append(
+      el("h4", staffT("Walk it yourself first")),
+      el("p", staffT("This time you make every choice. It takes a few minutes, and you can skip it."))
+    );
+    if (practiceLanguage.current() !== "en") words.append(el("p", staffT("The activity is in English."), "vs-note"));
+    words.append(start);
+    box.append(pictureTiles.figure(pictureTiles.scenes[walk.tile]), words, after);
     return box;
   }
   function stateSection(c, state, local) {

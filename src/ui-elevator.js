@@ -1,5 +1,6 @@
 /** ui-elevator.js — Take the elevator: the hall with its buttons, and the inside with its door and panel, by touch or by button. */
-function openElevator() {
+/** @param {number} [round] Which ride to open with, from 0. */
+function openElevator(round) {
   "use strict";
   const E = elevatorRides,
     { stage, side, keys, tell, dialog } = hobbyPlay.open("Take the elevator", "elevator");
@@ -20,8 +21,8 @@ function openElevator() {
   source.append(link);
   story.dataset.scan = "true";
   side.append(title);
-  let firstRound = 0;
-  let state = E.start();
+  let firstRound = round || 0;
+  let state = E.start(round);
 
   /** What can be touched. The door is on the left or in the middle, and an area takes in the thing and its label. */
   function targets(v) {

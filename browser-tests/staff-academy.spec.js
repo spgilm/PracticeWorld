@@ -33,6 +33,30 @@ test("staff academy teaches, practices and checks a Massachusetts reporting cour
   expect(await dialog.evaluate(d=>d.scrollWidth<=d.clientWidth+1)).toBe(true);
 });
 
+test("a course offers its activity first, and the question is there on the way back",async({page})=>{
+  await page.setViewportSize({width:320,height:700});
+  await page.goto(url);
+  await page.evaluate(()=>openStaffAcademy("doctor-visits"));
+  const course=page.locator("dialog.staff-academy"), offer=course.locator(".academy-walk"), trip=page.locator("dialog.check-in[open]");
+  await expect(offer).toContainText("you can skip it");
+  await expect(offer.locator(".academy-walk-after")).toBeHidden();
+  await offer.getByRole("button",{name:"Open “Check in for a visit”"}).click();
+  await expect(trip).toContainText("Where do you check in?");
+  await trip.locator('[data-tap="desk"]').click();
+  await page.keyboard.press("Escape");
+  await expect(trip).toHaveCount(0);
+  await expect(offer.getByText("Who did Dana talk to at the desk?")).toBeFocused();
+  // It stays while someone reads the rest of the course.
+  await press(course,"Check"); await press(course,"Learn");
+  await expect(offer).toContainText("stand to the side");
+  expect(await course.evaluate(d=>d.scrollWidth<=d.clientWidth+1)).toBe(true);
+  // A question about one situation opens that situation.
+  await page.keyboard.press("Escape");
+  await page.evaluate(()=>openStaffAcademy("relationships"));
+  await offer.getByRole("button",{name:"Open “Join a group”"}).click();
+  await expect(page.locator("dialog.join-in[open]")).toContainText("Can I give you a hug?");
+});
+
 test("the ethics code has nine parts with a situation each, and leads to the courses that practice it",async({page})=>{
   await page.setViewportSize({width:390,height:844});
   await page.goto(url);

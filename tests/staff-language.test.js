@@ -63,6 +63,7 @@ function staffStrings(){
   const paths=require("../src/learning-paths.js"), teach=require("../src/teaching-plan.js");
   for(const p of paths.paths){ add(p.title); add(p.about); p.steps.forEach(s=>add(s.title)); } Object.values(paths.tools).forEach(add);
   teach.levels.forEach(l=>{ add(l.name); add(l.about); }); teach.learners.forEach(l=>add(l.line)); require("../src/team-plan.js").huddle.forEach(([,text])=>add(text));
+  for(const w of Object.values(require("../src/walk-first.js").courses)){ add(w.ask); add(w.about); }
   ["This felt good to {name}","This was okay for {name}","{name} felt left out"].forEach(add);
   for(const r of coach.rules){ add(r.why); add(r.tip); }
   coach.samples.forEach(add);

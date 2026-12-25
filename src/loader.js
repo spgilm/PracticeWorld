@@ -15,6 +15,7 @@ const practiceLoader = (() => {
       "src/staff-lang-courses-b.js",
       "src/staff-lang-courses-c.js",
       "src/staff-lang-courses-d.js",
+      "src/staff-lang-walk.js",
       "src/staff-lang-talks.js",
       "src/staff-lang-support.js",
       "src/staff-lang-life.js",
@@ -282,6 +283,7 @@ const practiceLoader = (() => {
       "src/ui-staff-practice.js",
       "src/ui-staff-desk.js",
       "src/ui-learning-paths.js",
+      "src/walk-first.js",
       "src/ui-staff-academy.js",
       "src/ui-staff-tools.js"
     ],

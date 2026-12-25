@@ -28,6 +28,13 @@
 .staff-academy .academy-tool{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.2rem;max-width:100%;margin:0;padding:14px 12px;text-align:center;min-height:84px}
 .academy-tool span{font-weight:500;color:#3f546b}
 .academy-tools[hidden],.academy-courses[hidden],.academy-group[hidden]{display:none}
+.academy-walk{display:flex;flex-wrap:wrap;gap:12px 16px;margin:14px 0;padding:12px;border:2px solid #a9cbbd;border-radius:14px;background:#eef8f3}
+.academy-walk .picture-figure{display:block;flex:1 1 9rem;max-width:15rem;aspect-ratio:5/3;overflow:hidden;border-radius:10px;background:#e6eef6}
+.academy-walk .picture-figure svg{display:block;width:100%;height:100%}
+.academy-walk-words{flex:4 1 15rem;min-width:0}
+.academy-walk :is(h4,p){margin:0 0 8px}
+.academy-walk-after{flex:1 0 100%;min-width:0;padding-top:12px;border-top:2px solid #a9cbbd}
+.academy-walk-question{font-weight:750;font-size:1.1em}
 .academy-ethics{padding:10px 12px;border-radius:12px;background:#f3eefb}
 .ethics-parts{display:grid;gap:10px;margin:12px 0;padding:0;list-style:none}
 .staff-academy .ethics-part{display:flex;flex-direction:column;align-items:center;gap:.2rem;width:100%;margin:0;padding:12px;text-align:center}

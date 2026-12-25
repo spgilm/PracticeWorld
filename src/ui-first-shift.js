@@ -1,5 +1,6 @@
 /** ui-first-shift.js — Start my shift with the player's own character, touch targets and keyboard choices. */
-function openFirstShift() {
+/** @param {number} [round] Which situation to open with, from 0. */
+function openFirstShift(round) {
   "use strict";
   const trip = firstShiftTrip,
     { stage, side, keys, tell, dialog } = hobbyPlay.open("Start my shift", "first-shift");
@@ -13,7 +14,7 @@ function openFirstShift() {
     );
   story.dataset.scan = "true";
   side.append(title);
-  let state = trip.start(),
+  let state = trip.start(round),
     began = false;
   const tap = (id, name, tag, x, w, y = 128) => ({ id, name, tag, x, w, y, h: 428 - y, ty: 388 });
   const person = hobbyPlay.person,
