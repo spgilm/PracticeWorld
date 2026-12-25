@@ -12,11 +12,11 @@ Open [PracticeWorld](https://practiceworld.onrender.com/), then choose **Staff �
 
 **Staff glossary** explains terms. Search by acronym or a translated word. Try PRN, AAC or MAP. Open a related course and choose **Back to glossary** to return. The voice notice identifies local speech availability. If no voice is available, you can still read every prompt.
 
-**What is there.** 48 courses, sorted by subject. The **Tools** tab next to them has everything below, plus a nine-part look at the national ethics code. **For supporters**, next to the academy, is for family and friends: ten-minute activities, tips and ready-made plans for My day.
+**What is there.** 49 courses, sorted by subject. The **Tools** tab next to them has everything below, plus a nine-part look at the national ethics code. **For supporters**, next to the academy, is for family and friends: ten-minute activities, tips and ready-made plans for My day.
 
 ## Walk it yourself first
 
-Twelve courses offer an activity from the player side. They cover doctor visits, job coaching, personal care, mealtimes, money, help after a scam, transportation, stepping back, teaching a task, inclusion, relationships and emergency preparedness. Trying the activity here leaves the player’s recent activities, counts and stickers alone. You make every choice in it. Close it to return to the course. If you tried a choice, a question about it will be waiting for you. You can skip it, and your answer isn't asked for or saved. The list is in [`src/walk-first.js`](../src/walk-first.js).
+Thirteen courses offer an activity from the player side. They cover doctor visits, job coaching, personal care, mealtimes, money, help after a scam, transportation, stepping back, teaching a task, inclusion, relationships, emergency preparedness and fire safety at home. Trying the activity here leaves the player’s recent activities, counts and stickers alone. You make every choice in it. Close it to return to the course. If you tried a choice, a question about it will be waiting for you. You can skip it, and your answer isn't asked for or saved. The list is in [`src/walk-first.js`](../src/walk-first.js).
 
 ## Follow a learning path
 

@@ -69,7 +69,8 @@ const learningPaths = (() => {
               "scams",
               "social-media",
               "assistive-tech",
-              "emergency-prep"
+              "emergency-prep",
+              "fire-safety"
             ],
             ["talks"]
           )

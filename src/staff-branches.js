@@ -165,6 +165,12 @@ const staffBranches = (() => {
       ],
       ["Say nothing more about it", "fix", "She goes to her room and closes the door."]
     ],
+    "fire-safety": [
+      "“No,” says Harjit. “It stays in there.”",
+      "The noise may really hurt him. And he still needs an alarm.",
+      ["“What is it like when it goes off?”", "told", "“Like a drill in my head,” he says. He opens the drawer."],
+      ["Say that it’s the rule, and hang it up", "fix", "He waits until you’re gone. Then he takes it down."]
+    ],
     "staff-changes": [
       "Rosa says, “Okay,” and goes on watching TV.",
       "You don’t know if she understood.",

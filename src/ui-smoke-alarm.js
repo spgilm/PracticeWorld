@@ -1,5 +1,6 @@
 /** ui-smoke-alarm.js — The smoke alarm with the player's own character, touch targets and keyboard choices. */
-function openSmokeAlarm() {
+/** @param {number} [round] Which situation to open with, from 0. */
+function openSmokeAlarm(round) {
   "use strict";
   const trip = smokeAlarmTrip,
     { stage, side, keys, tell, dialog } = hobbyPlay.open("The smoke alarm", "smoke-alarm");
@@ -24,7 +25,7 @@ function openSmokeAlarm() {
   source.append(link);
   side.append(source);
   const hands = characterGestureHands();
-  let state = trip.start(),
+  let state = trip.start(round),
     began = false;
   const tap = (id, name, tag, x, w, y = 128) => ({ id, name, tag, x, w, y, h: 428 - y, ty: 388 });
   const person = hobbyPlay.person,

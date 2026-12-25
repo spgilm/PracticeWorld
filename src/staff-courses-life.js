@@ -1,5 +1,6 @@
-/** staff-courses-life.js — Four staff courses about everyday life: money, changing staff, couples who live together, and help after a scam.
- * staff-academy.js calls add() with its own helpers. Sources read December 23, 2026, and the two from the FTC on December 24.
+/** staff-courses-life.js — Five staff courses about everyday life: money, changing staff, couples who live together, help after a scam, and fire
+ * safety at home.
+ * staff-academy.js calls add() with its own helpers. Sources read December 23, 2026, the two from the FTC on December 24, and the three about fire on December 25.
  * Training practice only; not a certification, and not financial or legal advice. */
 const staffCoursesLife = (() => {
   "use strict";
@@ -19,7 +20,19 @@ const staffCoursesLife = (() => {
     ],
     ssaMarriage: ["Social Security · Changes to report when you get SSI", "https://www.ssa.gov/blog/en/posts/2026-10-01.html"],
     ftcScammed: ["FTC · What to do if you were scammed", "https://consumer.ftc.gov/articles/what-do-if-you-were-scammed"],
-    ftcAvoid: ["FTC · How to avoid a scam", "https://consumer.ftc.gov/articles/how-avoid-scam"]
+    ftcAvoid: ["FTC · How to avoid a scam", "https://consumer.ftc.gov/articles/how-avoid-scam"],
+    usfaDisability: [
+      "U.S. Fire Administration · Home fire safety for people with disabilities",
+      "https://www.usfa.fema.gov/prevention/home-fires/at-risk-audiences/people-with-disabilities/"
+    ],
+    usfaAlarms: [
+      "U.S. Fire Administration · Smoke alarms",
+      "https://www.usfa.fema.gov/prevention/home-fires/prepare-for-fire/smoke-alarms/"
+    ],
+    maineFire: [
+      "Maine State Fire Marshal · Fire safety tips for people with disabilities",
+      "https://www.maine.gov/dps/fmo/sites/maine.gov.dps.fmo/files/inline-files/documents/rw_escapedisability.pdf"
+    ]
   };
   function add({ course, q, end, mix }) {
     course(
@@ -286,6 +299,82 @@ const staffCoursesLife = (() => {
         ]
       ]),
       ["ftcScammed", "ftcAvoid"]
+    );
+
+    course(
+      "fire-safety",
+      "Fire safety at home",
+      "kitchen",
+      ["Harjit"],
+      "Two things matter most in a fire: an alarm that the person notices, and a way out that they know.",
+      [
+        "Make the escape plan with the person, around what they can do. Write down who helps, and what happens when no staff is there.",
+        "Put smoke alarms on every level, inside each bedroom and outside the place where people sleep. Test them every month.",
+        "Some people won’t hear an alarm. Theirs can flash, or shake the bed or the pillow.",
+        "Know two ways out of every room. Check that a walker or a wheelchair fits through both.",
+        "Practice the way out twice a year, and agree on a place to meet outside.",
+        "If cooking sets off an alarm, press the hush button and open a window. Leave the battery in.",
+        "In a fire, get out and stay out. Call 911 from outside. Nobody goes back in for a phone or anything else."
+      ],
+      null,
+      {
+        start: q(
+          "Harjit’s smoke alarm is in a kitchen drawer. “It screams every time I make toast,” he says.",
+          [
+            "“That sounds awful. Can we stop the noise and still keep the alarm?”",
+            "told",
+            "“If you know how,” says Harjit. He takes it out of the drawer."
+          ],
+          ["Hang it up again while he’s out", "fix", "That evening, it screams again. Harjit pulls it down."]
+        ),
+        told: q(
+          "The empty hook is right above the toaster. The alarm has a hush button.",
+          [
+            "Ask Harjit where it bothers him less, and call the landlord together",
+            "moved",
+            "“By the hallway,” says Harjit. He makes the call, and you hang the alarm up until then."
+          ],
+          ["Show him the hush button, and hang the alarm up together", "hush", "“So I don’t have to pull it down,” says Harjit."]
+        ),
+        fix: q(
+          "It’s quiet now. If there’s a fire tonight, nothing will wake him.",
+          ["Say you’re sorry, and ask what the noise is like for him", "told", "“It hurts,” says Harjit. He gets the alarm."],
+          ["Tell him that he has to live with the noise", "lost", "“Then it stays in the drawer,” says Harjit."]
+        ),
+        lost: q(
+          "Your shift ends in an hour. The alarm is still in the drawer.",
+          ["Ask him to look for an answer with you before you go", "told", "“Fine,” says Harjit. He puts the alarm on the table."],
+          [
+            "Call your supervisor and ask what to do tonight",
+            "repair",
+            "“He needs a working alarm tonight,” says your supervisor. “Ask him where it can hang.”"
+          ]
+        ),
+        moved: end("The landlord moves the alarm a few feet away from the kitchen. Harjit tests it on the first of every month."),
+        hush: end("The alarm stays up, and Harjit knows how to quiet it. Next, he shows you both ways out."),
+        repair: end("Harjit picks a spot by the bedroom, and the alarm works tonight. Tomorrow you call the landlord together.")
+      },
+      mix([
+        [
+          "Someone takes out their hearing aids at night. What helps them notice a fire?",
+          ["An alarm that shakes the bed or flashes", "Staff who look in every hour", "A louder doorbell"],
+          0,
+          "These start when the smoke alarm sounds. Staff who look in every hour take away a person’s privacy."
+        ],
+        [
+          "It’s time to test the alarms, and loud noise hurts someone. What do you do first?",
+          ["Tell them, and let them choose where to be", "Press the button fast, so it’s over", "Skip the test in their home"],
+          0,
+          "Test every month. A warning and a choice make the noise easier to take."
+        ],
+        [
+          "You’re both outside. “My phone is still in there!” What do you say?",
+          ["“Stay with me. We’ll use another phone.”", "“Wait here. I’ll get it.”", "“Go, but hurry.”"],
+          0,
+          "Nobody goes back in, staff included. A neighbor can call 911."
+        ]
+      ]),
+      ["usfaDisability", "usfaAlarms", "maineFire"]
     );
   }
   return { sources, add };

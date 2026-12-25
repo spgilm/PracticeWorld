@@ -703,6 +703,7 @@ const searchList=[
 ["course","staff-changes","When staff change","staff training course","home,Rosa"],
 ["course","couples","Supporting two people who live together","staff training course","kitchen,Nia"],
 ["course","scams","Helping someone after a scam","staff training course","home,Casey"],
+["course","fire-safety","Fire safety at home","staff training course","kitchen,Harjit"],
 ["course","personal-care","Personal care with dignity","staff training course","home,Ray"],
 ["course","doctor-visits","Going to the doctor with someone","staff training course","clinic,Nia"],
 ["course","support-plan","Working with the support plan","staff training course","office,Omar"]
