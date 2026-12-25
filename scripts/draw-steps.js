@@ -18,6 +18,18 @@ const { labelBox, badge } = require("../src/ui-hobby-play.js");
 
 /** Each trip: the group in src/loader.js, what opens it, and presses that show every step. Add a new trip here. */
 const TRIPS = {
+  camping: {
+    open: "openCamping",
+    presses: "light jacket snack sit next listen look clap lock next water feel more feel stars",
+    also: [
+      "pillow plugs bear tent next look watch omar next ask more feel sleep",
+      "cards book radio sit next wake clap car next water more feel home",
+      "light book bear path next wake watch lock",
+      "pillow plugs radio path",
+      "light jacket radio tent",
+      "light plugs bear sit"
+    ]
+  },
   dogWalk: {
     open: "openDogWalk",
     presses: "ask leash grass next look time side next chase call treat home tell",

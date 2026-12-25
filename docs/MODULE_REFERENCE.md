@@ -444,6 +444,13 @@ A file named `ui-….js` draws screens. The others hold rules, words or pictures
 | [dog-walk.js](../src/dog-walk.js) | Walking a neighbor's dog: a street that may be too hot, a stranger who wants to pet him, and a leash that slips. |
 | [ui-dog-walk.js](../src/ui-dog-walk.js) | Pickle, a small dog with a big tail, at Ray's home, on a hot street and in the park. |
 
+### `camping`
+
+| File | What it is |
+| --- | --- |
+| [camping.js](../src/camping.js) | One night in a tent: three things in a bag that matter later, a noise in the dark, and a fire that has to be cold. |
+| [ui-camping.js](../src/ui-camping.js) | A bag to pack at home, and a campsite at night with a tent, a fire and a raccoon. |
+
 ### `elevator`
 
 | File | What it is |

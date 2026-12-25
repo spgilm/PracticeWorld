@@ -767,3 +767,7 @@ Moved here to keep that page short. Newest first.
 ## Update · December 25, 2026, 4:30 pm (Claude): staff course 50
 
 - Job 34: `tech-help`, Helping with someone's phone or computer, in four languages, from the Federal Trade Commission's pages on passwords and on codes. Twenty-four courses start with an activity.
+
+## Update · December 25, 2026, 5:30 pm (Claude): A night of camping
+
+- Job 36: `src/camping.js` and `src/ui-camping.js`, in Adventures. What someone packs in round 1 changes what happens in the evening. The fire follows Smokey Bear's page, and the food follows the National Park Service.
