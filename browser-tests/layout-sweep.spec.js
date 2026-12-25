@@ -6,6 +6,8 @@ const {spills,splitWords,crooked,everyTab,overflow}=require("./access-kit.js");
 
 // The second pass is wider than the WCAG 1.4.12 text spacing: letters, words, lines and the reading font at once.
 for(const [name,options] of [["",[]],[" with extra wide text spacing",["letters-wider","lines-wider","easy-font"]]]) test("no button's content spills out of its box on a phone, on any Play corner screen"+name,async({page})=>{
+  // It opens every activity in a row, so it needs more than the usual 30 seconds, as the other sweeps in this file do.
+  test.setTimeout(180000);
   await page.goto(url);
   await page.evaluate(list=>list.forEach(o=>practiceDisplay.setOption(o,true)),options);
   const screens=await page.evaluate(()=>[...playCorner.tiles.map(t=>"tile:"+t.id),"fn:openStaffAcademy","fn:openAccount","fn:openWhosPlaying"]);

@@ -105,6 +105,7 @@ After adding, run `node scripts/story-list.js`, `search-list.js`, `story-manifes
 - **No tests on your own machine.** Push to main. GitHub Actions runs the unit tests, Prettier, ESLint and types (`tidy`), two sets of browser tests, every screen (`screens`), accessibility (`access`) and Safari's engine (`webkit`). Render puts a commit live when all of them pass. A change to documents alone skips the browser jobs.
 - **`tidy` fails on one unformatted file** and keeps the whole commit off the site. Run `npx prettier@3.10.3 --write "src/*.js" "scripts/*.js" "*.js"`. Without Prettier, the job prints the changes it wants.
 - **`[skip ci]`** commits have no checks. Render sometimes deploys them at once and sometimes not at all. Don't put one on top of unchecked work.
+- **A test that opens every activity gets slower with each new one.** Give it its own `test.setTimeout`. The one for spilling buttons ran into the usual 30 seconds twice on December 25 and looked like a layout problem.
 - **Don't cancel checks** on a main commit. Render waits for every one, and so does a job started by hand on that commit.
 - **After a change to the look,** wait for the deploy, then run "Screenshots" with "Save the new pictures". To see everything, run it with "all": it photographs every screen in three looks and presses every button.
 - What to look at before calling something live: [the release checklist](RELEASE_CHECKLIST.md). More about the tests: [Testing](TESTING.md).
