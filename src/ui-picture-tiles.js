@@ -11,7 +11,7 @@ const pictureTiles=(()=>{
     "ride-bus":["bus","Player","Nia"],
     elevator:["hallway","Player","Harjit/wave"],
     "laundromat":["laundromat","Player/basket","Ray"],
-    "first-shift":["breakroom","Player","Sofia"],
+    "first-shift":["store","Player/wave","Sofia"],
     "check-in":["clinic","Player","Dana/clipboard"],
     "pay-checkout":["checkout","Player/bag","Mei"],
     cafe:["cafe","Riley"],friend:["park","Morgan/wave"],bowling:["bowling","Player/ball","Sam/wave"],apartment:["home","Player/wave"],
