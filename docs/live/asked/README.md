@@ -1,111 +1,99 @@
 # The pictures you asked for
 
-Look ran on 6ebecdb. Each picture says where it came from. The list is [ask.json](../ask.json). A new list replaces these.
+Look ran on 8a24475. Each picture says where it came from. The list is [ask.json](../ask.json). A new list replaces these.
 
-## ride-pick
+## loud-find
 
-![Is this my ride?](ride-pick.jpg)
+![Too loud at work](loud-find.jpg)
 
 - Picture from the workflow copy.
-- 320 by 844, Larger text, Listen on. Opened `tile:my-ride`.
-- The words: Your phone shows a blue van with the plate KLM 42. Two blue vans are here. Which one is yours?
-- Touch areas in pixels: KLM 42 92×120 · BTR 70 92×120
-- Focus is on: Is this my ride?
-- The app asked the voice to read: “Listening is on. Home. You can choose: Practice. Play. Go to town. Pick something for me. See more. Move to a button to hear its name. Press Stop, at the top, when you want quiet.” · “Your phone shows a blue van with the plate KLM 42. Two blue vans are here. Which one is yours?”
+- 320 by 844, Larger text, Listen on. Opened `tile:loud-work`.
+- The words: Something here makes it hard to work. What is it for you?
+- Touch areas in pixels: Radio 81×134 · Light 105×164 · Beeps 83×117
+- Focus is on: Too loud at work
+- The app asked the voice to read: “Listening is on. Home. You can choose: Practice. Play. Go to town. Pick something for me. See more. Move to a button to hear its name. Press Stop, at the top, when you want quiet.” · “Something here makes it hard to work. What is it for you?”
 - Nothing spills out or looks tight.
 
-## ride-reason
+## loud-point
 
-![Is this my ride?](ride-reason.jpg)
+![Too loud at work](loud-point.jpg)
 
 - Picture from the workflow copy.
-- 390 by 844, dark look. Opened `tile:my-ride`, then pressed `[data-tap=other]`.
-- The words: That plate says BTR 70. Your phone says KLM 42.
-- Touch areas in pixels: KLM 42 113×147 · BTR 70 113×147
+- 320 by 844, Larger text, the player uses a power chair. Opened `tile:loud-work`, then pressed `[data-tap=radio]`, `[data-tap=point]`.
+- The words: Pat looks where you point. “Thank you. I didn’t know,” says Pat. “Is it a little too much, or a lot?”
+- Touch areas in pixels: A little 80×48 · A lot 63×48 · It depends 116×48
 - Focus is on: the window itself
 - The app asked the voice for nothing.
 - Nothing spills out or looks tight.
 
-## ride-named
+## loud-ideas
 
-![Is this my ride?](ride-named.jpg)
+![Too loud at work](loud-ideas.jpg)
 
 - Picture from the workflow copy.
-- 320 by 844, Larger text, the player uses a power chair. Opened `tile:my-ride`, then pressed `[data-tap=mine]`, `[data-tap=card]`.
-- The words: “For you,” says Riley, and says your name. The plate, the van and the name all fit.
-- Touch areas in pixels: Get in 129×48 · Wait 127×48
+- 320 by 844, Larger text. Opened `tile:loud-work`, then pressed `.trip-rounds summary`, `What could help?`.
+- The words: The machine beeps all day. “What could help?” asks Pat. You can try one thing first.
+- Touch areas in pixels: Headphones 119×48 · Quiet 63×48 · Breaks 77×48
+- Focus is on: The machine beeps all day. “What could help?” asks Pat. You 
+- The app asked the voice for nothing.
+- Nothing spills out or looks tight.
+
+## loud-phones
+
+![Too loud at work](loud-phones.jpg)
+
+- Picture from the workflow copy.
+- 390 by 844, dark look, the player uses a wheelchair. Opened `tile:loud-work`, then pressed `.trip-rounds summary`, `What could help?`, `[data-tap=phones]`.
+- The words: A week later. The beeping is soft now. But you don’t hear it when Omar calls you.
+- Touch areas in pixels: It helps 119×59 · And more 129×59 · No 70×59
 - Focus is on: the window itself
 - The app asked the voice for nothing.
 - Nothing spills out or looks tight.
 
-## ride-belt
+## loud-corner
 
-![Is this my ride?](ride-belt.jpg)
+![Too loud at work](loud-corner.jpg)
 
 - Picture from the workflow copy.
-- 390 by 844, the player uses a wheelchair. Opened `tile:my-ride`, then pressed `[data-tap=mine]`, `[data-tap=who]`, `[data-tap=in]`.
-- The words: Riley ties your chair down with four straps. What’s next?
-- Touch areas in pixels: Seat belt 158×59
+- 320 by 844, high contrast. Opened `tile:loud-work`, then pressed `.trip-rounds summary`, `What could help?`, `[data-tap=corner]`.
+- The words: A week later. It’s quiet here. You don’t see the others much.
+- Touch areas in pixels: It helps 95×47 · And more 103×47 · No 56×47
 - Focus is on: the window itself
 - The app asked the voice for nothing.
 - Nothing spills out or looks tight.
 
-## ride-checked
+## loud-now
 
-![Is this my ride?](ride-checked.jpg)
+![Too loud at work](loud-now.jpg)
 
 - Picture from the workflow copy.
-- 320 by 844, Larger text, high contrast. Opened `tile:my-ride`, then pressed `.trip-rounds summary`, `Not my ride`, `[data-tap=check]`.
-- The words: Your phone says KLM 42. This van says BTR 70. It isn’t your ride.
-- Touch areas in pixels: No 108×48 · Go inside 128×48
+- 320 by 844, Larger text, one shorter arm. Opened `tile:loud-work`, then pressed `.trip-rounds summary`, `A break, now`.
+- The words: The radio, the light, the beeps. It’s too much right now, and you can’t think.
+- Touch areas in pixels: My card 129×48 · Go out 127×48
+- Focus is on: The radio, the light, the beeps. It’s too much right now, an
+- The app asked the voice for nothing.
+- Nothing spills out or looks tight.
+
+## loud-break
+
+![Too loud at work](loud-break.jpg)
+
+- Picture from the workflow copy.
+- 390 by 844, the player uses a walker. Opened `tile:loud-work`, then pressed `.trip-rounds summary`, `A break, now`, `[data-tap=card]`.
+- The words: “Go. I’ll finish this,” says Omar. It’s quiet in the break room. Nobody asks you anything.
+- Touch areas in pixels: Stay 91×59 · Water 103×59 · Go back 124×59
 - Focus is on: the window itself
 - The app asked the voice for nothing.
 - Nothing spills out or looks tight.
 
-## ride-pushy
+## sensory-return
 
-![Is this my ride?](ride-pushy.jpg)
-
-- Picture from the workflow copy.
-- 390 by 844, the player uses a walker. Opened `tile:my-ride`, then pressed `.trip-rounds summary`, `Not my ride`, `[data-tap=no]`.
-- The words: “Come on, I’m in a hurry!” says the driver. You don’t have to explain, and you don’t have to be polite.
-- Touch areas in pixels: Go inside 158×59 · Tell Ines 158×59
-- Focus is on: the window itself
-- The app asked the voice for nothing.
-- Nothing spills out or looks tight.
-
-## ride-loud
-
-![Is this my ride?](ride-loud.jpg)
+![Staff academy](sensory-return.jpg)
 
 - Picture from the workflow copy.
-- 320 by 844, Larger text. Opened `tile:my-ride`, then pressed `.trip-rounds summary`, `On the way`.
-- The words: Riley is driving you to the library. The music is loud, and it hurts your ears.
-- Touch areas in pixels: Turn it down 129×48 · Headphones 129×48
-- Focus is on: Riley is driving you to the library. The music is loud, and 
-- The app asked the voice for nothing.
-- Nothing spills out or looks tight.
-
-## ride-private
-
-![Is this my ride?](ride-private.jpg)
-
-- Picture from the workflow copy.
-- 320 by 844, the player uses a wheelchair. Opened `tile:my-ride`, then pressed `.trip-rounds summary`, `On the way`, `[data-tap=phones]`.
-- The words: That’s better. “Do you live by yourself?” asks Riley.
-- Touch areas in pixels: Private 82×47 · Weather 89×47 · Nothing 85×47
-- Focus is on: the window itself
-- The app asked the voice for nothing.
-- Nothing spills out or looks tight.
-
-## ride-shared
-
-![Is this my ride?](ride-shared.jpg)
-
-- Picture from the workflow copy.
-- 390 by 844. Opened `tile:my-ride`, then pressed `.trip-rounds summary`, `On the way`, `[data-tap=down]`, `[data-tap=keep]`, `[data-tap=share]`.
-- The words: Dana can see where you are. “I’ll meet you at the library,” she writes.
-- Touch areas in pixels: Again 158×59
-- Focus is on: the window itself
+- 320 by 844, Larger text. Opened `academy`, then pressed `[data-course=sensory]`, `.academy-walk button`, `[data-tap=light]`, `[aria-label^="Close" i],button:text-is("×"),[title^="Close" i]`.
+- Expected after the last press: “What would you want Pat to ask you?”.
+- The words: What would you want Pat to ask you? Ask what is too much, and believe the answer. Someone else may not notice it at all. This can’t show you what someone else’s life is like. Ask them, and listen.
+- Focus is on: What would you want Pat to ask you?
 - The app asked the voice for nothing.
 - Nothing spills out or looks tight.
