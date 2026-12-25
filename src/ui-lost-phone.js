@@ -141,7 +141,8 @@ function openLostPhone(round) {
             : { desk: "Do you want to call?", none: "Who knows Nia?", called: "I’ll find you!" }[step],
         // Nia's words come out of the receiver. The player's own come from the player.
         step === "called" ? 312 : ending === "work" ? 270 : 566,
-        onWheels && (step === "called" || ending === "work") ? 160 : 98
+        onWheels && (step === "called" || ending === "work") ? 160 : 98,
+        onWheels && (step === "called" || ending === "work") ? 56 : 6
       )
     );
   }

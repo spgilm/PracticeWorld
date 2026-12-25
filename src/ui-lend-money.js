@@ -2,10 +2,12 @@
 /** @param {number} [round] Which situation to open first, from 0. */
 function openLendMoney(round) {
   "use strict";
-  const { person } = hobbyPlay;
+  const { person, playerWheels } = hobbyPlay;
   const { ink, paper, teal, gold, rect, circle, line, sheet, words, room, says } = tripArt;
   const home = room("home", "#baa692");
   const player = doing => person("Player", 136, 335, 235, false, doing);
+  /** What the player says starts close to their head, also when they sit in their own chair. */
+  const mine = text => (playerWheels() ? says(text, 136, 150, 44) : says(text, 136));
   const friend = name => person(name, 590, 315, 250, true);
 
   /** The bus fare moves toward Sam only on a yes. Friday appears only after a yes with a day agreed. */
@@ -47,7 +49,7 @@ function openLendMoney(round) {
         words(445, 235, "$10", 42)
     );
     const reply = step === "again" ? "$20?" : step === "push" ? "Friends?" : ending === "lent" ? "Thanks!" : "Still no.";
-    const talk = ending === "time" ? says("A minute.", 136) : ending === "firm" ? says(reply, 136) : says(reply, 590, 139, 36);
+    const talk = ending === "time" ? mine("A minute.") : ending === "firm" ? mine(reply) : says(reply, 590, 139, 36);
     return home + player() + (ending === "time" ? "" : friend("Alex")) + cash + ticket + talk;
   }
   /** There are no card numbers or working calls. Lee is there only if invited. */
@@ -66,19 +68,19 @@ function openLendMoney(round) {
       circle(456, 267, 7, paper) +
       '<path d="M410 142l46-29 46 29Z" fill="#176968"/>' +
       line("M426 152v26m30-26v26m30-26v26M416 186h80", teal, 9) +
-      words(456, 235, "$12", 42);
+      words(456, 235, "−$12", 38);
     if (step === "kept" && how === "together")
-      return room("store", "#c8c4b6") + player() + person("Casey", 590, 335, 235, false, "bag") + debit + says("I’ll pay.", 136);
+      return room("store", "#c8c4b6") + player() + person("Casey", 590, 335, 235, false, "bag") + debit + mine("I’ll pay.");
     const speech =
       step === "card"
         ? says("Your PIN?", 590, 140, 42)
         : step === "kept"
           ? says("OK.", 590, 140, 42)
           : step === "help" || ending === "trust"
-            ? says("I’m here.", 600, 160, 10)
+            ? says("I’m here.", 600, 160, 56)
             : step === "missing"
               ? ""
-              : says("Not mine.", 136);
+              : mine("Not mine.");
     return (
       home +
       player(shopping || step === "missing" ? undefined : "phone") +
