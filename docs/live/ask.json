@@ -1,11 +1,5 @@
 [
-  {"picture":"interview-early","open":"tile:interview-day","press":[],"width":320,"larger":true},
-  {"picture":"interview-seat","open":"tile:interview-day","press":["[data-tap=outside]","[data-tap=desk]"],"width":320,"larger":true,"mobility":"power-chair"},
-  {"picture":"interview-long","open":"tile:interview-day","press":[".trip-rounds summary","A long question"],"width":320,"larger":true,"listen":true},
-  {"picture":"interview-pictures","open":"tile:interview-day","press":[".trip-rounds summary","A long question","[data-tap=minute]","[data-tap=pictures]"],"width":390,"dark":true},
-  {"picture":"interview-asked","open":"tile:interview-day","press":[".trip-rounds summary","Do I have to say?"],"width":320,"larger":true,"contrast":true},
-  {"picture":"interview-boxes","open":"tile:interview-day","press":[".trip-rounds summary","Do I have to say?","[data-tap=why]"],"width":390,"mobility":"wheelchair"},
-  {"picture":"interview-cart","open":"tile:interview-day","press":[".trip-rounds summary","Do I have to say?","[data-tap=can]","[data-tap=show]"],"width":320,"mobility":"walker"},
-  {"picture":"interview-words","open":"tile:interview-day","press":[".trip-rounds summary","Do I have to say?","Words I can use"],"width":320,"larger":true,"listen":true},
-  {"picture":"communication-return","open":"academy","press":["[data-course=communication]",".academy-walk button","[data-tap=again]","[aria-label^=\"Close\" i],button:text-is(\"×\"),[title^=\"Close\" i]"],"width":320,"larger":true,"waitFor":"What would have made Pat’s first question easier?"}
+  {"picture":"check-large","open":"academy","press":["[data-course=fire-safety]","[data-page=check]"],"width":320,"larger":true},
+  {"picture":"check-contrast","open":"academy","press":["[data-course=fire-safety]","[data-page=check]"],"width":390,"contrast":true},
+  {"picture":"check-wide","open":"academy","press":["[data-course=communication]","[data-page=check]"],"width":1280,"height":900,"dark":true}
 ]

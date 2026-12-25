@@ -720,3 +720,12 @@ Moved here to keep that page short. Newest first.
 - Job 21: staff course 49, Fire safety at home, in four languages, from the U.S. Fire Administration and Maine's Fire Marshal. The smoke alarm opens first.
 - Job 22 for Someone’s at my door: walked live. A no ends on the sofa, the answers are evenly spaced, and the privacy course starts with it. Fourteen courses start with a trip.
 - 9407b72 and b678ed9 didn't pass: an unused name in the door file, two fixed totals that a new course outgrew, and a touch area at the very edge of the picture. All fixed. The tests count courses, words and later scenes themselves now, and `draw-steps.js` warns about the edge. All nine passed on 55398ac, and that version was looked at live.
+
+## Update · December 25, 2026, before noon (Claude): the interview, while ChatGPT was out of turns
+
+- Job 20: The day of my interview, on `hobbyPlay.conversation`. No choice is corrected, going home included. All nine checks passed on 60b0dde, and rounds 1 and 3 were looked at live. The rest is in Look's pictures at 320 and 390, with a wheelchair, a power chair and a walker.
+- The course on being a communication partner starts with Pat's three questions at once. Fifteen courses start with a trip.
+- In a course check, a longer question had the line of its box running through it. It stands inside the box now.
+- Screenshots were refreshed on fa77b85. The tour film shows nothing that changed.
+- After a release, Render can take a minute longer to serve the new files to everyone. A new link says "That link didn't match a screen" until then. The app itself asks the network first.
+

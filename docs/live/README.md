@@ -17,6 +17,7 @@ These pictures come from [the live site](https://practiceworld.onrender.com/) at
 | [A strange call](strange-call.jpg) | Round 1, after asking someone for help | 8fa7e71 | December 24, 2026 |
 | [Order at the counter](order-counter.jpg) | Round 3, the first step | b0e00d1 | December 25, 2026 |
 | [The smoke alarm](smoke-alarm.jpg) | Outside, with the smoky home above Go back | b0e00d1 | December 25, 2026 |
+| [The day of my interview](interview-day.jpg) | Round 3, the first step | 60b0dde | December 25, 2026 |
 | [Someone’s at my door](my-door.jpg) | Round 2, after saying no twice | 55398ac | December 25, 2026 |
 | [Fire safety at home](fire-safety.jpg) | The practice scene in Spanish, with Harjit | 55398ac | December 25, 2026 |
 | [A haircut my way](haircut.jpg) | Round 2, when Tomas bends your ear | b0e00d1 | December 25, 2026 |

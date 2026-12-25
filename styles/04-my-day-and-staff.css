@@ -109,6 +109,9 @@ dialog.pw-workspace .skills-groups {grid-template-columns:repeat(auto-fit,minmax
 .staff-academy .academy-state-rules ul {display:grid;gap:.4rem;padding-left:1.2rem;line-height:1.45;overflow-wrap:anywhere}
 .staff-academy .academy-sources a {overflow-wrap:anywhere}
 .staff-academy .academy-check fieldset label {display:flex;gap:.5rem;align-items:flex-start}
+/* A question stands inside its box. On its own, a browser puts it on the border, with a line through a long one. */
+.staff-academy .academy-check legend {float:left;width:100%;padding:0;margin:0 0 .5rem}
+.staff-academy .academy-check legend+label {clear:both}
 .staff-academy .academy-why:not(:empty) {padding:.6rem;border-radius:10px;background:#dfedff;line-height:1.45}
 .staff-academy .academy-why[data-result="correct"] {background:#d4f5df}
 .staff-academy .academy-result:not(:empty) {font-weight:800}

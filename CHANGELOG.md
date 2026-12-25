@@ -5,6 +5,7 @@ The short version for visitors is the [What's new](https://practiceworld.onrende
 ## December 25, 2026
 
 - **The day of my interview.** Arrive early, wait outside, or ask for another day. Pat asks three things at once, and you can ask for one at a time, show pictures of your work or take a minute. In another interview Gus asks if you have a disability, and you decide what you say. No choice is wrong, and nobody promises you the job. It's under Find a job, and the staff course on communication starts with it.
+- **Course checks** are easier to read. A longer question no longer has a line running through it.
 - **Fire safety at home** is staff course 49, in all four languages. Harjit's smoke alarm is in a drawer, because it screams at every slice of toast. Find a way to keep the alarm without the noise. It covers alarms that flash or shake the bed, two ways out, practice twice a year and never going back in. The smoke alarm opens first, so you walk out yourself before you plan it with someone else.
 - **Someone’s at my door.** Practice answering a knock, saying no to a friend and getting help. Checking who a visitor is leaves the decision to you. After a no, your character is on the sofa with something to drink. The staff course on privacy starts with it now.
 
