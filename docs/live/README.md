@@ -15,3 +15,6 @@ Claude takes these on [the live site](https://practiceworld.onrender.com/) at ph
 | [Join a group](join-in.jpg) | Round 1, at the table | 701dc3a | December 24, 2026 |
 | [Walk it yourself first](walk-first.jpg) | The job coaching course in Spanish, after coming back from Start my shift | 7ed82c7 | December 24, 2026 |
 | [A strange call](strange-call.jpg) | Round 1, after asking someone for help | 8fa7e71 | December 24, 2026 |
+| [Order at the counter](order-counter.jpg) | Round 3, the first step | b0e00d1 | December 25, 2026 |
+| [The smoke alarm](smoke-alarm.jpg) | Outside, with the smoky home above Go back | b0e00d1 | December 25, 2026 |
+| [A haircut my way](haircut.jpg) | Round 2, when Tomas bends your ear | b0e00d1 | December 25, 2026 |

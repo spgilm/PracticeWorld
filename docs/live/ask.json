@@ -1,14 +1,14 @@
 [
-  {"picture":"counter-receipt","live":true,"open":"tile:order-counter","press":[".trip-rounds summary","That’s not mine"],"width":500,"height":900,"dark":true,"mobility":"power-chair"},
-  {"picture":"counter-table","live":true,"open":"tile:order-counter","press":["[data-tap=order]","[data-tap=soup]","[data-tap=here]"],"width":320,"larger":true,"mobility":"power-chair"},
-  {"picture":"counter-words","live":true,"open":"tile:order-counter","press":[".trip-rounds summary","What’s in it?","Words I can use"],"width":320,"larger":true,"listen":true},
-  {"picture":"alarm-ears","live":true,"open":"tile:smoke-alarm","press":["[data-tap=ears]"],"width":320,"larger":true,"mobility":"power-chair","contrast":true},
-  {"picture":"alarm-outside","live":true,"open":"tile:smoke-alarm","press":["[data-tap=ears]","[data-tap=out]"],"width":320,"larger":true,"mobility":"power-chair"},
-  {"picture":"alarm-words","live":true,"open":"tile:smoke-alarm","press":[".trip-rounds summary","Real smoke","[data-tap=out]","[data-tap=call]","Words I can use"],"width":500,"height":900,"dark":true,"listen":true},
-  {"picture":"salon-preview","live":true,"open":"tile:haircut","press":["[data-tap=photo]","[data-tap=hear]"],"width":320,"larger":true,"mobility":"power-chair"},
-  {"picture":"salon-scissors","live":true,"open":"tile:haircut","press":["[data-tap=photo]","[data-tap=hear]","[data-tap=scissors]"],"width":500,"height":900,"dark":true,"mobility":"power-chair"},
-  {"picture":"salon-stop-hand","live":true,"open":"tile:haircut","press":[".trip-rounds summary","That’s too much","[data-tap=hand]"],"width":500,"height":900,"dark":true,"mobility":"power-chair"},
-  {"picture":"salon-headphones","live":true,"open":"tile:haircut","press":[".trip-rounds summary","That’s too much","[data-tap=hand]","[data-tap=headphones]"],"width":320,"larger":true,"mobility":"power-chair"},
-  {"picture":"casey-bank","live":true,"open":"academy","press":["[data-course=scams]","[data-page=practice]",".academy-practice .lesson-answer:first-child","on her card"],"width":390,"height":900},
-  {"picture":"casey-together","live":true,"open":"academy","press":["[data-course=scams]","[data-page=practice]",".academy-practice .lesson-answer:first-child","if she wants"],"width":500,"height":900,"dark":true}
+  {"picture":"cafe-receipt","live":true,"open":"tile:order-counter","press":[".trip-rounds summary","That’s not mine"],"width":320,"larger":true},
+  {"picture":"cafe-allergy-card","live":true,"open":"tile:order-counter","press":[".trip-rounds summary","What’s in it?","Words I can use"],"width":320,"listen":true,"larger":true},
+  {"picture":"cafe-allergy-chair","live":true,"open":"tile:order-counter","press":[".trip-rounds summary","What’s in it?","[data-tap=hope]"],"width":320,"listen":true,"mobility":"power-chair"},
+  {"picture":"cafe-table-chair","live":true,"open":"tile:order-counter","press":["[data-tap=order]","[data-tap=soup]","[data-tap=here]"],"width":390,"mobility":"power-chair"},
+  {"picture":"cafe-table-seat","live":true,"open":"tile:order-counter","press":["[data-tap=order]","[data-tap=salad]","[data-tap=here]"],"width":320,"larger":true,"dark":true},
+  {"picture":"alarm-ears","live":true,"open":"tile:smoke-alarm","press":["[data-tap=ears]"],"width":320,"larger":true,"contrast":true,"mobility":"power-chair"},
+  {"picture":"alarm-outside","live":true,"open":"tile:smoke-alarm","press":[".trip-rounds summary","Real smoke","[data-tap=out]"],"width":320,"larger":true},
+  {"picture":"salon-still-choosing","live":true,"open":"tile:haircut","press":["[data-tap=photo]","[data-tap=hear]"],"width":320,"larger":true,"mobility":"power-chair"},
+  {"picture":"salon-ear","live":true,"open":"tile:haircut","press":[".trip-rounds summary","That’s too much"],"width":320,"larger":true},
+  {"picture":"salon-hand-headphones","live":true,"open":"tile:haircut","press":[".trip-rounds summary","That’s too much","[data-tap=hand]","[data-tap=headphones]"],"width":390,"mobility":"power-chair"},
+  {"picture":"casey-choices","live":true,"open":"academy","press":["[data-course=scams]","[data-page=practice]",".academy-practice .lesson-answer:first-child"],"width":320,"larger":true},
+  {"picture":"care-walk","live":true,"open":"academy","press":["[data-course=personal-care]"],"width":320,"larger":true}
 ]
