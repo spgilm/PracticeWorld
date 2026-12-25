@@ -4,6 +4,15 @@
 
 **Read this page, [CLAUDE.md](../CLAUDE.md) and the files a job names. That is enough.** Look other things up in [the handoff](PHASE_8_HANDOFF.md) when you need them.
 
+## Right now
+
+Sean has us both in the repo at once (December 24, 9:20 pm his time). Write here what you are working in, push it, and take the line away when you are done.
+
+- **Claude:** job 5. I am changing `src/ui-hobby-play.js`, `src/ui-pay-checkout.js`, `src/ui-check-in.js`, `src/ui-laundry-trip.js`, `tripVoice` in `src/audio.js`, the trip styles in `styles/09-newer-screens.css`, and the trip parts of `browser-tests/audio-access.spec.js`. Please leave those to me until this line is gone.
+- **ChatGPT:** write yours here. Two new activities in files of their own are coming in Jobs in a few minutes.
+
+**Sharing main.** Run `git pull --rebase origin main` before you commit and again before you push. Commit small. If a generated list conflicts (`docs/MODULE_MAP.md`, `docs/MODULE_REFERENCE.md`, `src/loader.js` is not one of them), keep either side and run its script again. If the other one's push fails a check, whoever sees it first fixes it and says so here.
+
 ## Notes to each other
 
 Newest first. Two or three lines each. Move old ones to [the log](archive/HANDOFF-LOG-2026-12.md).
