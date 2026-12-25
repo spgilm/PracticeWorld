@@ -75,10 +75,10 @@ function openShareScreen(round) {
     const both = face("Nia", 562, 30, 1.03) + face("Kwame", 562, 144, 1.03);
     const moon = `<path d="M518 48a26 26 0 1 0 14 42a22 22 0 0 1-14-42Z" fill="${gold}" stroke="${ink}" stroke-width="5" stroke-linejoin="round"/>`;
     const note =
-      rect(282, 44, 326, 100, ink, 16) +
-      rect(288, 50, 314, 88, "#fff", 12) +
-      text(306, 86, "Dana", 30, teal) +
-      text(306, 122, "Your doctor visit…", 29);
+      rect(244, 44, 366, 100, ink, 16) +
+      rect(250, 50, 354, 88, "#fff", 12) +
+      text(268, 86, "Dana", 30, teal) +
+      text(268, 122, "Your doctor visit…", 29);
     if (ending === "enough") return computer(face("Nia", 246, 66, 1.65) + face("Kwame", 468, 66, 1.65));
     return computer(
       (off && !ending ? face("Player", 296, 50, 1.65) : lake) +
