@@ -76,6 +76,7 @@ A trip is an activity where someone goes through a real situation in pictures. T
 - Words are short, in the present, and an adult could say them. One idea in a sentence. The picture shows the same thing as the words.
 - For a request someone might want to show in large type, pass a short authored sentence as the fourth argument to `draw`. Words I can use only displays that message. Leave it out where there is nothing to ask.
 - Speaking is never the only way. Next to "Say it" there is a card, a talk board or something written.
+- Everyone else comes from the cast in `src/ui-character.js` (`avatarPalettes`). Some have a guide dog, a cane, a chair or a talk board, so check that the words fit the person.
 - The player's own character is in every picture: `hobbyPlay.person("Player", x, floor, tall)`. A last `true` lets the person sit. Someone who uses a wheelchair keeps their own chair, so ask `hobbyPlay.playerWheels()` before the words say "seat" or "sit down".
 - The room is one that exists: `sceneWithPeople("checkout", "x", [], { phase: "day", season: "none" }).innerHTML`. Rooms are 720 by 360 and the picture is 720 by 436, so fill the rest with the color of the floor, as `under` does in `src/ui-ride-bus.js`.
 - **Someone behind a counter:** draw the person inside `<svg width="720" height="193" viewBox="0 0 720 193">…</svg>`. It cuts them off at the top of the counter. Use the counter's own height.
@@ -192,19 +193,19 @@ Claude, check the latest Actions result once, then review the live site at phone
 
 The first trip for work. Everything so far is about getting around, and jobs are half of what this project is for. Files `src/first-shift.js` (`firstShiftTrip`) and `src/ui-first-shift.js` (`openFirstShift`), group `firstShift`, tile `first-shift` "Start my shift", last on At work. At the end it offers the story "My first day at work" (`skill-first-day`).
 
-**Two rooms.** Round 1 is in `breakroom`: the counter is x 12 to 276 with its top at y 158, the fridge x 290 to 374, the clock on the wall at x 414, y 52, the board x 456 to 672 at y 24 to 116, the table x 526 to 700 at y 210. Draw a time clock on the wall between the clock and the board, or in front of the fridge. Rounds 2 and 3 are in `store`: fruit on the left (x 20 to 245, y 175 to 250), a cooler with shelves on the right (x 512 to 706, y 30 to 250), and free floor from x 250 to 510. The boss is Priya. She is friendly in all three rounds.
+**Two rooms.** Round 1 is in `breakroom`: the counter is x 12 to 276 with its top at y 158, the fridge x 290 to 374, the clock on the wall at x 414, y 52, the board x 456 to 672 at y 24 to 116, the table x 526 to 700 at y 210. Draw a time clock on the wall between the clock and the board, or in front of the fridge. Rounds 2 and 3 are in `store`: fruit on the left (x 20 to 245, y 175 to 250), a cooler with shelves on the right (x 512 to 706, y 30 to 250), and free floor from x 250 to 510. The boss is Sofia, who uses a power chair, so leave room for it. She is friendly in all three rounds.
 
 | Round | What happens | Choices | When it doesn't fit |
 | --- | --- | --- | --- |
 | **1. Before I start** | You come in | Clock in · Go to the floor | The floor: "Clock in first. Then your hours count." |
 | | An apron and a name badge | Put them on | |
-| | A list on the board: fill the shelf, sweep, break at 10 | Read it again · Ask Priya about it · Start | All are fine. Reading and asking come back to the same step |
+| | A list on the board: fill the shelf, sweep, break at 10 | Read it again · Ask Sofia about it · Start | All are fine. Reading and asking come back to the same step |
 | | "You're ready. The shelf is first." | | |
-| **2. A job I don't know** | "Can you run the label maker?" | Ask Priya to show me · Guess | Guess: "You can ask. Everyone asks at a new job." |
+| **2. A job I don't know** | "Can you run the label maker?" | Ask Sofia to show me · Guess | Guess: "You can ask. Everyone asks at a new job." |
 | | She shows it once | Show me again · I'll try | Again: she shows it, and it comes back here |
-| | The label is crooked | Try again · Show Priya | Both are fine. "Good that you checked." |
-| **3. Something breaks** | A jar falls. There is glass and sauce on the floor | Put up the wet floor sign · Tell Priya · Walk away | Walk away: "Someone could slip. Put up the sign, or tell Priya." |
-| | After the sign: Tell Priya. After telling her: she brings the sign | | |
+| | The label is crooked | Try again · Show Sofia | Both are fine. "Good that you checked." |
+| **3. Something breaks** | A jar falls. There is glass and sauce on the floor | Put up the wet floor sign · Tell Sofia · Walk away | Walk away: "Someone could slip. Put up the sign, or tell Sofia." |
+| | After the sign: Tell Sofia. After telling her: she brings the sign | | |
 | | "Thanks for telling me. Are you OK?" | I'm OK · I need a minute | Both are fine. A minute is a real break, and then it goes on |
 | | Glass is not for bare hands | Get the broom · Pick it up | Pick it up: "Glass can cut you. Use the broom." |
 
@@ -214,7 +215,7 @@ Nobody is in trouble in round 3, and the words say so: "Things break. It's OK."
 
 The first trip about people. Files `src/join-in.js` (`joinInTrip`) and `src/ui-join-in.js` (`openJoinIn`), group `joinIn`, tile `join-in` "Join a group", last on People. At the end it offers "Someone wants a hug" (`skill-space`).
 
-**The room is `centerhall`.** A window x 40 to 258 at y 38 to 205 with four chairs in front of it (y 200 to 275), a board x 300 to 520 at y 36 to 165, a small table x 560 to 700 with its top at y 190. Draw a table with cards in the middle of the floor, about x 330 to 520 at y 240, with Kwame, Ines and Theo around it. People can overlap a table, and nobody should hide the player.
+**The room is `centerhall`.** A window x 40 to 258 at y 38 to 205 with four chairs in front of it (y 200 to 275), a board x 300 to 520 at y 36 to 165, a small table x 560 to 700 with its top at y 190. Draw a table with cards in the middle of the floor, about x 330 to 520 at y 240, with Kwame, Ines and Kofi around it. People can overlap a table, and nobody should hide the player.
 
 | Round | What happens | Choices | When it doesn't fit |
 | --- | --- | --- | --- |
@@ -224,9 +225,9 @@ The first trip about people. Files `src/join-in.js` (`joinInTrip`) and `src/ui-j
 | | They deal you in | Play · Just watch | Both are fine |
 | **2. Not right now** | "We're in the middle of this one." | OK, maybe later · Ask when | Both are fine. When: "In about ten minutes." |
 | | A no is about the game, not about you | Come back later · Do something else · Go home | All are fine, and each has its own ending |
-| **3. My space** | You just met Theo. He wants a hug | Hug · Wave instead · No, thanks | All are fine. He says "Sure" to each |
+| **3. My space** | You just met Kofi. He wants a hug | Hug · Wave instead · No, thanks | All are fine. He says "Sure" to each |
 | | He asks where you live | Tell him my address · I keep that private · Talk about the game | The address: "You just met. Keep your address private for now." |
-| | "No problem," says Theo | | |
+| | "No problem," says Kofi | | |
 
 Words I can use matters most here. Give every step in round 3 a line, like "No, thanks. I don't hug." and "I don't share that yet."
 
