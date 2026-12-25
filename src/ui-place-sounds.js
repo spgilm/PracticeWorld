@@ -10,7 +10,8 @@ function openPlaceSounds(first) {
   dialog.classList.add("lessons", "place-sounds");
   let place = P.tries.find(t => t[0] === first) || P.tries.find(t => t[0] === "cafe"),
     level = 0,
-    on = false;
+    on = false,
+    blocked = false;
   const helps = [];
   const meter = el("div", undefined, "noise-meter"),
     words = el("p", undefined, "noise-words");
@@ -19,7 +20,7 @@ function openPlaceSounds(first) {
   words.setAttribute("role", "status");
   const start = () => {
     on = soundFx.ambient(place[0], { recipe: P.recipe(place[0]), busy: P.levels[level][2], most: P.MOST, asked: true });
-    if (!on) announce("This device can’t play the sound right now.");
+    blocked = !on;
     draw();
   };
   const stop = () => {
@@ -28,6 +29,7 @@ function openPlaceSounds(first) {
     draw();
   };
   const play = button("Play the sound", () => (on ? stop() : start()), "vs-primary noise-play");
+  play.dataset.silent = "true";
   const less = button("Quieter", () => shift(-1)),
     more = button("Busier", () => shift(1));
   function shift(by) {
@@ -36,12 +38,18 @@ function openPlaceSounds(first) {
     else draw();
   }
   function draw() {
-    on = on && soundFx.playing();
+    const waiting = soundFx.pending();
+    on = on && (waiting || soundFx.playing());
     play.textContent = on ? "Stop the sound" : "Play the sound";
     less.disabled = level === 0;
     more.disabled = level === P.levels.length - 1;
     [...meter.children].forEach((n, i) => n.classList.toggle("is-on", i <= level));
-    words.textContent = "Level: " + P.levels[level][1] + ". You may hear " + P.recipe(place[0]).hear + ".";
+    const feedback = blocked
+      ? "The sound didn’t start. Try Play again or choose Read it instead. "
+      : on && waiting
+        ? "Starting the sound. You can stop now. "
+        : "";
+    words.textContent = feedback + "Level: " + P.levels[level][1] + ". You may hear " + P.recipe(place[0]).hear + ".";
   }
   function show() {
     scene.replaceChildren(
@@ -112,6 +120,7 @@ function openPlaceSounds(first) {
     id => {
       if (on) soundFx.stopAmbient();
       on = false;
+      blocked = false;
       place = P.tries.find(t => t[0] === id);
       show();
     }
@@ -151,7 +160,10 @@ function openPlaceSounds(first) {
     help
   );
   // The sound stops with the window, with Quiet space and with every Stop audio button.
-  const watch = () => draw();
+  const watch = event => {
+    if (on && event.detail?.blocked) blocked = true;
+    draw();
+  };
   document.addEventListener("practice-place-sound", watch);
   dialog.addEventListener(
     "close",

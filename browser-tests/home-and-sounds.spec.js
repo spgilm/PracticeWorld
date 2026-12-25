@@ -37,3 +37,36 @@ test("the avatar studio has a walker, a prosthetic arm and a hijab, and keeps th
   for(const [part,choice] of [["Mobility","Walker"],["Arms","Prosthetic arm"],["Hair style","Hijab"]]){ await press(page,part); await press(page,choice); }
   await expect(look.locator(".walk-with")).toHaveCount(1); await expect(look.locator('path[fill="#8d9aa8"]')).toHaveCount(1);
 });
+
+test("a blocked phone can still read the line, cancel a pending start and enter Quiet space",async({page})=>{
+  const errors=[];
+  page.on("pageerror",err=>errors.push(err.message));
+  await page.addInitScript(()=>{
+    window.attempts=[];
+    window.audioBuffers=0;
+    window.AudioContext=class{
+      constructor(){this.state="suspended";}
+      resume(){return new Promise((resolve,reject)=>window.attempts.push({block:()=>reject(Error("Blocked")),allow:()=>{this.state="running";resolve();}}));}
+      createBuffer(){window.audioBuffers++;throw Error("Must not play");}
+    };
+  });
+  await page.goto(url);
+  await page.evaluate(()=>openPlaceSounds("bus"));
+  const d=page.getByRole("dialog",{name:"The sound of each place"}), status=d.locator(".noise-words");
+  await press(d,"Play the sound");
+  await expect(status).toContainText("Starting the sound");
+  await page.evaluate(()=>window.attempts[0].block());
+  await expect(status).toContainText("didn’t start");
+  await press(d,"Read it instead");
+  await expect(d.locator(".noise-said")).toContainText("Pine Street");
+  await press(d,"Play the sound");
+  await press(d,"Stop the sound");
+  await press(d,"Play the sound");
+  await press(d,"Quiet space");
+  await expect(page.locator("dialog.quiet-space[open]")).toBeVisible();
+  await page.evaluate(()=>{window.attempts[1].allow();window.attempts[2].allow();});
+  await page.keyboard.press("Escape");
+  await expect(d.getByRole("button",{name:"Play the sound"})).toBeVisible();
+  expect(await page.evaluate(()=>[window.audioBuffers,soundFx.pending(),soundFx.playing()])).toEqual([0,false,false]);
+  expect(errors).toEqual([]);
+});

@@ -1,5 +1,5 @@
 /** Gentle interface and place sounds made with the Web Audio API: no sound files, nothing to download.
- * Off by default. Quiet space and "Sounds off" never create an audio context. */
+ * Off by default. A person can still request a preview. Stop and Quiet space cancel pending starts. */
 const soundFx = (() => {
   "use strict";
   const KEY = "practiceworld.sounds.v1";
@@ -60,18 +60,25 @@ const soundFx = (() => {
   };
   let ctx = null,
     bed = null,
+    pending = null,
+    generation = 0,
     ducked = false;
-  const changed = () => {
+  const active = new Set();
+  const changed = (blocked = false) => {
     if (typeof document !== "undefined" && typeof CustomEvent === "function")
-      document.dispatchEvent(new CustomEvent("practice-place-sound"));
+      document.dispatchEvent(new CustomEvent("practice-place-sound", { detail: { blocked } }));
   };
+  const quiet = () => typeof document !== "undefined" && (document.hidden || !!document.querySelector("dialog.quiet-space[open]"));
   /** `asked` is true when the person just pressed Play for this sound, so the setting does not need to be on. */
   function context(asked) {
     if (!(asked || settings().on) || (typeof AudioContext === "undefined" && typeof webkitAudioContext === "undefined")) return null;
-    if (document.querySelector("dialog.quiet-space[open]")) return null;
-    ctx ??= new (globalThis.AudioContext || globalThis.webkitAudioContext)();
-    if (ctx.state === "suspended") ctx.resume?.();
-    return ctx;
+    if (quiet()) return null;
+    try {
+      if (!ctx || ctx.state === "closed") ctx = new (globalThis.AudioContext || globalThis.webkitAudioContext)();
+      return ctx;
+    } catch {
+      return null;
+    }
   }
   /** Play a short named tone. */
   function play(name, { asked = false, busy = 1 } = {}) {
@@ -79,6 +86,26 @@ const soundFx = (() => {
     const t = tones[name],
       c = t && context(asked);
     if (!c) return false;
+    const owner = generation,
+      requested = Date.now();
+    function start() {
+      if (owner !== generation || quiet() || c.state !== "running" || Date.now() - requested > 400) return false;
+      if (!asked && (!settings().on || settings().off.includes(kindOf(name)))) return false;
+      return playTone(c, t, busy);
+    }
+    try {
+      if (c.state === "running") return start();
+      // A delayed button tap would sound like feedback for a different action.
+      Promise.resolve(c.resume())
+        .then(start)
+        .catch(() => {});
+      return true;
+    } catch {
+      return false;
+    }
+  }
+  /** Track a short cue until it finishes so Stop can silence a cue already in progress. */
+  function playTone(c, t, busy) {
     const [type, f0, f1, dur, peak] = t,
       now = c.currentTime,
       osc = c.createOscillator(),
@@ -90,7 +117,9 @@ const soundFx = (() => {
     gain.gain.linearRampToValueAtTime(peak * settings().volume * (ducked ? 0.3 : 1) * Math.min(busy, 1.6), now + 0.01);
     gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
     osc.connect(gain).connect(c.destination);
+    osc.onended = () => active.delete(osc);
     osc.start(now);
+    active.add(osc);
     osc.stop(now + dur + 0.02);
     return true;
   }
@@ -100,13 +129,47 @@ const soundFx = (() => {
    * Start the quiet background sound for a place; replaces any current one.
    * @param {string} kind Place id.
    * @param {{recipe?:object,busy?:number,most?:number,asked?:boolean}} how A fuller recipe and level from place-sounds.js.
-   * @returns {boolean} True when it is playing.
+   * @returns {boolean} True while starting or playing. Only playing() confirms a running source.
    */
   function ambient(kind, { recipe = ambience[kind], busy = 1, most, asked = false } = {}) {
-    endBed();
-    if (!asked && settings().off.includes("places")) return false;
-    const c = recipe && context(asked);
-    if (!c) return false;
+    const replaced = endBed();
+    const c = recipe && (asked || !settings().off.includes("places")) && context(asked);
+    if (!c) {
+      if (replaced) changed();
+      return false;
+    }
+    const owner = generation;
+    /** A delayed unlock belongs only to this request, even if another place uses the same context. */
+    function finish(ok) {
+      if (generation !== owner) return false;
+      if (pending) clearTimeout(pending.timer);
+      pending = null;
+      if (ok && c.state === "running" && !quiet() && (asked || (settings().on && !settings().off.includes("places")))) {
+        try {
+          return startBed(c, recipe, busy, most, asked);
+        } catch {
+          endBed();
+        }
+      }
+      generation++;
+      changed(true);
+      return false;
+    }
+    if (c.state === "running") return finish(true);
+    pending = { timer: setTimeout(() => finish(false), 4000) };
+    try {
+      Promise.resolve(c.resume()).then(
+        () => finish(true),
+        () => finish(false)
+      );
+      changed();
+      return true;
+    } catch {
+      return finish(false);
+    }
+  }
+  /** Allocate the background and its timers only after the device allows audio. */
+  function startBed(c, recipe, busy, most, asked) {
     const buffer = c.createBuffer(1, c.sampleRate * 2, c.sampleRate),
       data = buffer.getChannelData(0);
     for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
@@ -121,13 +184,15 @@ const soundFx = (() => {
       level = loudness(recipe, busy, most);
     gain.gain.value = level * settings().volume * (ducked ? 0.3 : 1);
     src.connect(filter).connect(gain).connect(c.destination);
-    src.start();
     const timers = [];
+    bed = { src, gain, timers, level };
+    src.start();
     if (recipe.swell) {
       const lfo = c.createOscillator(),
         depth = c.createGain();
       lfo.frequency.value = 1 / recipe.swell;
-      depth.gain.value = level * settings().volume * 0.3;
+      bed.depth = depth;
+      depth.gain.value = gain.gain.value * 0.3;
       lfo.connect(depth).connect(gain.gain);
       lfo.start();
       timers.push(() => {
@@ -147,12 +212,22 @@ const soundFx = (() => {
     };
     if (recipe.chirps) again("bird", 5.2, 0.5);
     for (const [tone, seconds, chance] of recipe.extras || []) again(tone, seconds, chance);
-    bed = { src, gain, timers, level };
     changed();
     return true;
   }
+  /** Invalidate outstanding device requests before releasing any of their sources. */
   function endBed() {
-    if (!bed) return false;
+    generation++;
+    const waiting = !!pending;
+    if (pending) clearTimeout(pending.timer);
+    pending = null;
+    for (const osc of active) {
+      try {
+        osc.stop();
+      } catch {}
+    }
+    active.clear();
+    if (!bed) return waiting;
     try {
       bed.src.stop();
     } catch {}
@@ -166,7 +241,10 @@ const soundFx = (() => {
   /** Lower the background while speech plays. */
   function duck(on) {
     ducked = on;
-    if (bed && ctx) bed.gain.gain.setTargetAtTime(bed.level * settings().volume * (on ? 0.3 : 1), ctx.currentTime, 0.1);
+    if (!bed || !ctx) return;
+    const target = bed.level * settings().volume * (on ? 0.3 : 1);
+    bed.gain.gain.setTargetAtTime(target, ctx.currentTime, 0.1);
+    bed.depth?.gain.setTargetAtTime(target * 0.3, ctx.currentTime, 0.1);
   }
   const api = {
     KEY,
@@ -181,13 +259,16 @@ const soundFx = (() => {
     stopAmbient,
     duck,
     loudness,
+    pending: () => !!pending,
     playing: () => !!bed,
     hasContext: () => !!ctx
   };
   if (typeof module !== "undefined") module.exports = api;
   globalThis.soundFx = api;
   if (typeof document !== "undefined") {
-    addEventListener("practice-speech-word", () => duck(true));
+    addEventListener("practice-speech-word", () => {
+      if (!ducked) duck(true);
+    });
     addEventListener("practice-speech-end", () => duck(false));
     document.addEventListener("visibilitychange", () => {
       if (document.hidden) stopAmbient();
@@ -196,7 +277,8 @@ const soundFx = (() => {
     document.addEventListener(
       "click",
       event => {
-        if (event.target.closest?.("button")) play("tap");
+        const b = event.target.closest?.("button");
+        if (b && !b.matches("#audio-stop, #quiet-space, #audio-start.is-on, [data-silent], [aria-label='Quiet space']")) play("tap");
       },
       true
     );
@@ -234,7 +316,10 @@ const soundFx = (() => {
         ["1", "Loud"]
       ],
       get: () => String(settings().volume),
-      set: v => save({ ...settings(), volume: Number(v) })
+      set: v => {
+        save({ ...settings(), volume: Number(v) });
+        duck(ducked);
+      }
     });
   }
   return api;

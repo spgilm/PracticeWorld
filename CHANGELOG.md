@@ -4,6 +4,8 @@ The short version for visitors is the [What's new](https://practiceworld.onrende
 
 ## December 24, 2026
 
+- **Place sounds** show when audio is starting or blocked. Stop and Quiet space cancel pending sounds. Place noise lowers for recorded lines and device voices, including those that don’t report words.
+
 - **Hear step** repeats the instruction or the latest hint in all six picture trips. Listen follows the player’s choices. Stop voice turns Listen off from inside a trip.
 
 - **At the laundromat** adds three rounds to Out and about. Choose an empty washer, wash and dry a load at your pace, or show Ray a card for help when every washer is full or one won’t start.

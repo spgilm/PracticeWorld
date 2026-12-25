@@ -578,6 +578,7 @@ function installPlayPreferences() {
 /** A voluntary visual break. Leave the underlying activity and drafts intact. */
 function openQuietSpace() {
   stopSpeech();
+  globalThis.skillSound?.stop();
   stopRecreationTone();
   globalThis.soundFx?.stopAmbient();
   const room = dayWorkspace.open("Quiet space", { tools: false });

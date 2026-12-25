@@ -90,7 +90,7 @@
       const AC = window.AudioContext || window.webkitAudioContext;
       return AC ? new AC() : null;
     },
-    () => enabled.checked,
+    () => enabled.checked && !document.hidden && !document.querySelector("dialog.quiet-space[open]"),
     t => (status.textContent = t)
   );
   enabled.addEventListener("change", () => {

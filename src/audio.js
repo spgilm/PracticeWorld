@@ -172,6 +172,7 @@
         active = false;
         utterance = null;
         events.stop?.();
+        globalThis.dispatchEvent?.(new CustomEvent("practice-speech-end"));
         notify(message);
       }
       function next() {
@@ -288,6 +289,8 @@
     },
     start(settings, voice) {
       clearWatch();
+      // Some phone voices never send word boundaries.
+      globalThis.soundFx?.duck?.(true);
       rememberRecoveredVoice(voice);
       globalThis.characterSpeechState?.(settings.authored === true ? settings.character : null);
     },
@@ -311,17 +314,21 @@
       notify("Loading voice…");
     },
     start(name) {
+      globalThis.soundFx?.duck?.(true);
       globalThis.characterSpeechState?.(name);
       notify("Recorded character voice playing.");
     },
     stop() {
+      globalThis.soundFx?.duck?.(false);
       globalThis.characterSpeechState?.(null);
     },
     complete() {
+      globalThis.soundFx?.duck?.(false);
       globalThis.characterSpeechState?.(null);
       notify("");
     },
     error(message, text, settings) {
+      globalThis.soundFx?.duck?.(false);
       notify(message);
       if (settings?.authored === true && text) ctl.speak(text, { ...settings, systemDefault: true, skipRecordingFallback: true });
     }

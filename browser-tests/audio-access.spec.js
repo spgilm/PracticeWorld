@@ -130,3 +130,38 @@ test.describe("spoken instructions in picture trips",()=>{
     expect(await current()).toBe("The next story begins.");
   });
 });
+
+test("a phone voice without word boundaries lowers place noise and releases it on completion or error",async({page})=>{
+  await page.addInitScript(()=>{
+    window.levels=[];
+    const node=()=>({connect:n=>n,start(){},stop(){},frequency:{},Q:{},gain:{setTargetAtTime:v=>window.levels.push(v)}});
+    window.AudioContext=class{
+      constructor(){this.sampleRate=100;this.currentTime=0;this.state="running";this.destination={};}
+      createBuffer(){return {getChannelData:()=>new Float32Array(20)};}
+      createBufferSource(){return node();}
+      createGain(){return node();}
+      createBiquadFilter(){return node();}
+    };
+  });
+  await setup(page);
+  const levels=await page.evaluate(()=>{
+    soundFx.ambient("cafe",{asked:true});
+    const readings=[];
+    speechSynthesis.speak=u=>{
+      u.onstart();
+      readings.push(window.levels.at(-1));
+      if(u.text==="First")u.onend();
+      else u.onerror();
+      readings.push(window.levels.at(-1));
+    };
+    practiceAudio.readAuthored("First");
+    practiceAudio.readAuthored("Second");
+    soundFx.stopAmbient();
+    return readings;
+  });
+  expect(levels).toHaveLength(4);
+  expect(levels[0]).toBeGreaterThan(0);
+  expect(levels[0]).toBeLessThan(levels[1]*.35);
+  expect(levels[2]).toBeCloseTo(levels[0],6);
+  expect(levels[3]).toBeCloseTo(levels[1],6);
+});

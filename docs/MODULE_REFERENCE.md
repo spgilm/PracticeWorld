@@ -25,7 +25,7 @@ A file named `ui-….js` draws screens. The others hold rules, words or pictures
 | [town-places.js](../src/town-places.js) | Main Street: fourteen more places in town. Each has a scene, people, stories (in job-community.js, one group per place), a Gus tip and, where it fits, a My day routine. |
 | [album.js](../src/album.js) | The photo album saves fun moments as descriptions, not pictures: {key, setting, cast, caption, date}. Photos are drawn again when the album opens, so they take almost no space. The newest 200 are kept. The same moment again replaces its older photo. |
 | [sky.js](../src/sky.js) | Time of day and season for outdoor scenes. Pure, with one saved choice. |
-| [sound-fx.js](../src/sound-fx.js) | Gentle interface and place sounds made with the Web Audio API: no sound files, nothing to download. Off by default. Quiet space and "Sounds off" never create an audio context. |
+| [sound-fx.js](../src/sound-fx.js) | Gentle interface and place sounds made with the Web Audio API: no sound files, nothing to download. Off by default. A person can still request a preview. Stop and Quiet space cancel pending starts. |
 | [dialogue-index.js](../src/dialogue-index.js) | Which recorded line is in which file. Made by `scripts/dialogue-index.js`. |
 | [dialogue-bank.js](../src/dialogue-bank.js) | Exact authored character/text lookup over immutable original and extension recording shards. Never use private participant drafts to select a clip. |
 | [audio.js](../src/audio.js) | Shared speech routing, private-draft protection, visibility-aware spoken scans, cancellation generations and optional narration. |

@@ -4,6 +4,11 @@
 
 This checkpoint covers the transfer from Claude through the Phase 8 Codex passes. [Current main](https://github.com/spgilm/PracticeWorld/commits/main/) and [GitHub Actions](https://github.com/spgilm/PracticeWorld/actions/workflows/test.yml?query=branch%3Amain) take priority over this snapshot. Read [CLAUDE.md](../../CLAUDE.md) for working preferences and [the full roadmap](../ROADMAP.md) for decisions.
 
+## Phone playback · December 24, 2026 (ChatGPT)
+
+- The six trips’ Listen controls passed both workflows. The sound of each place now reports a pending or blocked start. Stop cancels pending sounds and active effects. Background volume responds to changes and drops during speech even without word events.
+- A device that does not answer within four seconds returns to Play. This only times out the audio request. Added simulated checks for blocked, stale and interrupted audio. Actual speaker output still needs a phone.
+
 ## Hear step · December 24, 2026 (ChatGPT)
 
 - At the laundromat passed both workflows on 96fc678. All six trips now offer Hear step and Stop voice. A one-time reading keeps Listen off. Stop voice turns it off if it was on.

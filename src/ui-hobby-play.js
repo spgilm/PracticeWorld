@@ -55,7 +55,9 @@ const hobbyPlay = (() => {
     const voice = globalThis.practiceAudio?.tripVoice?.(dialog);
     if (voice) {
       voices.set(stage, voice);
-      const controls = group("Step audio", button("Hear step", voice.hear), button("Stop voice", voice.stop));
+      const stop = button("Stop voice", voice.stop);
+      stop.dataset.silent = "true";
+      const controls = group("Step audio", button("Hear step", voice.hear), stop);
       controls.dataset.explicitAudio = "true";
       dialog.querySelector(".hobby-say").after(controls);
     }

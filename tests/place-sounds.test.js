@@ -31,3 +31,81 @@ test("speech lowers the background, and stopping ends every part of it",()=>{
 test("each thing someone says has one right answer and two that sound close",()=>{
   for(const [who,line,right,wrong] of Object.values(P.lines)){ assert.ok(who); assert.ok(line.split(" ").length<=9); assert.equal(new Set([right,...wrong]).size,3); assert.ok(!wrong.some(w=>line.toLowerCase().includes(w.toLowerCase()))); }
 });
+
+/** A phone may unlock audio several seconds after a tap. Keep each mock device and its clock isolated. */
+function phone(){
+  const waiting=[], started=[], timers=new Map();
+  let next=0, quiet=false, fail=false;
+  const param=()=>({value:0,setValueAtTime(){},linearRampToValueAtTime(){},exponentialRampToValueAtTime(){},setTargetAtTime(){}});
+  const node=()=>({frequency:param(),Q:param(),gain:param(),connect:n=>n,start(){started.push(this);},stop(at){this.stopped=at??"now";}});
+  const context={
+    state:"suspended",sampleRate:24,currentTime:0,destination:{},
+    resume(){return new Promise((resolve,reject)=>waiting.push({resolve,reject}));},
+    createBuffer:()=>({getChannelData:()=>new Float32Array(48)}),
+    createBufferSource:node,createBiquadFilter:node,createGain:node,createOscillator:node
+  };
+  const device={module:{exports:{}},AudioContext:class{constructor(){if(fail) throw Error("Unavailable");return context;}},
+    setTimeout(fn){timers.set(++next,fn);return next;},clearTimeout(id){timers.delete(id);}};
+  require("node:vm").runInNewContext(require("node:fs").readFileSync(require.resolve("../src/sound-fx.js"),"utf8"),device);
+  device.document={hidden:false,querySelector:()=>quiet};
+  const sounds=device.module.exports;
+  async function answer(i,allow=true){
+    if(allow){context.state="running";waiting[i].resolve();}
+    else waiting[i].reject(Error("Blocked"));
+    await new Promise(resolve=>setImmediate(resolve));
+  }
+  return {sounds,started,answer,timers,device,context,quiet:()=>quiet=true,fail:()=>fail=true,
+    request:()=>sounds.ambient("cafe",{asked:true})};
+}
+test("a delayed audio unlock cannot undo Stop, Quiet space, hiding the page or a later request",async()=>{
+  for(const why of ["stop","quiet","hide","switch"]){
+    const d=phone();
+    assert.equal(d.request(),true);
+    assert.equal(d.sounds.pending(),true);
+    assert.equal(d.sounds.playing(),false);
+    if(why==="stop") d.sounds.stopAmbient();
+    if(why==="quiet") d.quiet();
+    if(why==="hide") d.device.document.hidden=true;
+    if(why==="switch") d.sounds.ambient("bus",{asked:true});
+    await d.answer(0);
+    assert.equal(d.started.length,0,why);
+    if(why==="switch"){
+      assert.equal(d.sounds.pending(),true);
+      await d.answer(1);
+      assert.equal(d.started.length,1);
+      assert.equal(d.sounds.playing(),true);
+      d.sounds.stopAmbient();
+    }
+    assert.equal(d.sounds.pending(),false);
+    assert.equal(d.timers.size,0);
+  }
+});
+test("blocked, stalled and missing device audio leave a new Play available",async()=>{
+  const d=phone();
+  d.request();
+  await d.answer(0,false);
+  assert.equal(d.sounds.pending(),false);
+  d.request();
+  [...d.timers.values()][0]();
+  assert.equal(d.sounds.pending(),false);
+  await d.answer(1);
+  assert.equal(d.started.length,0);
+  assert.equal(d.request(),true);
+  assert.equal(d.sounds.playing(),true);
+  d.sounds.stopAmbient();
+  const broken=phone();
+  broken.fail();
+  assert.equal(broken.request(),false);
+  assert.equal(broken.sounds.play("tap",{asked:true}),false);
+});
+test("Stop invalidates a pending short sound and silences one already playing",async()=>{
+  const d=phone();
+  d.sounds.play("tap",{asked:true});
+  d.sounds.stopAmbient();
+  await d.answer(0);
+  assert.equal(d.started.length,0);
+  assert.equal(d.sounds.play("tap",{asked:true}),true);
+  assert.equal(d.started.length,1);
+  d.sounds.stopAmbient();
+  assert.equal(d.started[0].stopped,"now");
+});
