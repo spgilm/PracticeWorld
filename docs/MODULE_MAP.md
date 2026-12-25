@@ -44,7 +44,7 @@ Sizes are what a visitor downloads: without comments, and after compression. The
 | **elevator** | hobbyBase | [elevator.js](../src/elevator.js), [ui-elevator.js](../src/ui-elevator.js) | 11.9 KB | 4.6 KB |
 | **laundryTrip** | hobbyBase | [laundry-trip.js](../src/laundry-trip.js), [ui-laundry-trip.js](../src/ui-laundry-trip.js) | 10.9 KB | 4.3 KB |
 | **strangeCall** | hobbyBase | [strange-call.js](../src/strange-call.js), [ui-strange-call.js](../src/ui-strange-call.js) | 10.8 KB | 4.3 KB |
-| **callWork** | hobbyBase, townArt | [call-work.js](../src/call-work.js), [ui-call-work.js](../src/ui-call-work.js) | 8.7 KB | 3.6 KB |
+| **callWork** | hobbyBase, townArt | [call-work.js](../src/call-work.js), [ui-call-work.js](../src/ui-call-work.js) | 9.6 KB | 3.9 KB |
 | **joinIn** | hobbyBase | [join-in.js](../src/join-in.js), [ui-join-in.js](../src/ui-join-in.js) | 12.3 KB | 4.9 KB |
 | **firstShift** | hobbyBase, townArt | [first-shift.js](../src/first-shift.js), [ui-first-shift.js](../src/ui-first-shift.js) | 12.3 KB | 4.8 KB |
 | **checkIn** | hobbyBase | [check-in.js](../src/check-in.js), [ui-check-in.js](../src/ui-check-in.js) | 10.2 KB | 4.1 KB |

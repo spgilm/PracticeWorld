@@ -62,7 +62,7 @@ function openCallWork() {
       case "morning":
         return [
           tap("yes", "Yes, I can work in the morning", "Yes", 7, 159, 259),
-          tap("again", "Ask for the whole day again", "All day", 226, 223, 250),
+          tap("again", "Ask for the whole day again", "Ask again", 216, 246, 250),
           tap("help", "Ask someone to help me ask", "Help", 503, 203, 256)
         ];
       case "done":
@@ -103,6 +103,28 @@ function openCallWork() {
         text(0, 297, label, 32, white)
     );
   }
+  /** A thermometer in the player's mouth, so it shows that they are sick. Someone in a chair is lower. */
+  function thermometer(x) {
+    const y = hobbyPlay.playerWheels() ? 206 : 138;
+    return (
+      `<path d="M${x + 3} ${y}L${x + 38} ${y - 10}" stroke="${ink}" stroke-width="13" stroke-linecap="round"/>` +
+      `<path d="M${x + 3} ${y}L${x + 38} ${y - 10}" stroke="${white}" stroke-width="7" stroke-linecap="round"/>` +
+      `<path d="M${x + 24} ${y - 6}L${x + 38} ${y - 10}" stroke="#c23b45" stroke-width="7" stroke-linecap="round"/>`
+    );
+  }
+  /** What the call was for: a blanket and the sofa, or a blanket in their own chair. */
+  function resting(helped) {
+    const floor = hobbyPlay.playerWheels() ? 339 : 316;
+    return (
+      home +
+      (helped ? person("Nia", 648, 339, 243) : "") +
+      person("Player", 505, floor, 244, true) +
+      '<path d="M446 262Q505 248 564 262L572 327Q505 341 438 327Z" fill="#e39a62" stroke="#16344c" stroke-width="5" stroke-linejoin="round"/>' +
+      '<path d="M444 283Q505 270 566 283M441 306Q505 293 569 306" stroke="#fff3df" stroke-width="7" fill="none"/>' +
+      phone(180, "Reply") +
+      bubble("Rest up.", 332, 14, 220, 300, 122)
+    );
+  }
   /** Home, the same stop as Ride the bus, then the time clock from Start my shift. */
   function scene() {
     const { step, round, how, answer } = state;
@@ -123,10 +145,12 @@ function openCallWork() {
         (step === "done" ? bubble("Thanks!", 454, 37, 207, 544, 142) : "")
       );
     const helped = how === "with" || answer === "help";
+    if (round === 0 && step === "done") return resting(helped);
     let art =
       home +
       person("Player", step === "details" ? 78 : 125, 339, 244, false, "phone") +
       (step === "details" ? "" : sign(11, 16, 208, "Practice"));
+    if (round === 0) art += thermometer(step === "details" ? 78 : 125);
     if (helped) art += person("Nia", step === "details" ? 263 : 618, 339, 243);
     if (step === "wake")
       return (
@@ -139,7 +163,6 @@ function openCallWork() {
       return art + phone(526, { call: "Call", text: "Text", with: "With help" }[how]) + bubble("I’m sick.", 28, 12, 216, 92, 161);
     if (step === "wedding") return art + phone(352, "Day off") + at(603, 201, day);
     if (step === "morning") return art + phone(367, "Friday") + bubble("Morning?", 479, 52, 228, 413, 119);
-    if (round === 0) return art + phone(373, "Reply") + bubble("Rest up.", 484, 12, 220, 416, 134);
     return (
       art + phone(360, answer === "yes" ? "Morning" : "Day off") + (helped ? "" : at(606, 214, day)) + bubble("OK.", 530, 13, 131, 405, 108)
     );
