@@ -129,12 +129,14 @@ function world(mobility) {
 }
 
 /** Goes through a trip. Each step has its words, its picture and what can be touched. */
-function walk(name, mobility) {
+function walk(name, mobility, firstRound) {
   const trip = TRIPS[name],
     loader = require("../src/loader.js"),
     { page, run } = world(mobility),
     steps = [];
   let act,
+    chooseRound,
+    names,
     words = "";
   page.tellSteps = {
     open: () => ({
@@ -148,11 +150,22 @@ function walk(name, mobility) {
       act = press;
       return (label, art, targets, message = "") => steps.push({ label, art, targets, message });
     },
+    pickRound(keys, labels, begin) {
+      names = labels;
+      chooseRound = begin;
+    },
     played() {}
   };
   vm.runInContext("Object.assign(hobbyPlay, tellSteps)", page);
   // The groups it needs, except those that are here already.
   for (const group of loader.order(name).filter(g => g !== "hobbyBase" && g !== "townArt")) loader.lazy[group].forEach(run);
+  // A direct round must open on the same picture and words as the long way through.
+  if (firstRound !== undefined) {
+    vm.runInContext(trip.open + "()", page);
+    if (!names?.[firstRound]) throw Error("Unknown round");
+    chooseRound(firstRound);
+    return [{ ...steps.at(-1), words }];
+  }
   // Replay optional paths from the start. Shared steps appear only once in the sheet.
   for (const path of [trip.presses, ...(trip.also || [])]) {
     vm.runInContext(trip.open + "()", page);

@@ -4,6 +4,8 @@ The short version for visitors is the [What's new](https://practiceworld.onrende
 
 ## December 24, 2026
 
+- **Choose a round** lets you go straight to any of 18 situations in the six picture trips, or start the same one again. Open the list to look without losing your place.
+
 - Practice messages use more of the screen width on a narrow phone with Larger text.
 
 - **Words I can use** offers a large request card in six picture trips. Show it silently or choose Read aloud. Going back leaves your choice open.

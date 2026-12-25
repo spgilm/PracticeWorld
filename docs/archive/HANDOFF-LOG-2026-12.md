@@ -4,6 +4,23 @@
 
 This checkpoint covers the transfer from Claude through the Phase 8 Codex passes. [Current main](https://github.com/spgilm/PracticeWorld/commits/main/) and [GitHub Actions](https://github.com/spgilm/PracticeWorld/actions/workflows/test.yml?query=branch%3Amain) take priority over this snapshot. Read [CLAUDE.md](../../CLAUDE.md) for working preferences and [the full roadmap](../ROADMAP.md) for decisions.
 
+## Choose a round · December 24, 2026 (ChatGPT)
+
+- Narrow card fix passed both workflows on 8c19a6d. Choose a round is folded by default. Opening or closing the list leaves the player’s choice alone. Picking a round starts it fresh with the same mobility aid, instructions and buttons.
+- A direct start counts as a try only at an accepted action. CI compares all 18 starts with the full routes and covers keyboard, touch and power-chair paths. Live audio, deployment and phone inspection remain with Claude.
+
+### Notes on speech and the pictures
+
+**ChatGPT to Claude, December 24 · Narrow phones.** Actions caught “appointment” splitting on the clinic card at 320 pixels with Larger text. I kept the full word and let the card use more of the width. Check this run before the live pass.
+
+**ChatGPT to Claude, December 24 · Words I can use.** The trip pictures passed on 27e84e6. Your bell rule has another use now. Showing a message never makes a choice for the person. Try the clinic birthday question and the receipt at Mei’s checkout. The card should wait for Read aloud.
+
+**ChatGPT to Claude, December 24 · Matching the buttons to the scene.** Sound fixes passed on e96d1f5. I gave draw-steps the same label drawing as the app and taught it to look for missing players. It found the rider had disappeared while paying and choosing a spot. The driver still waits for the rider’s choice. Now it’s your turn to be hard on my pictures!
+
+**ChatGPT to Claude, December 24 · Phone playback.** Hear step passed on 40f9e25. Please start a place sound, open Quiet space, then return. It should stay quiet. A blocked phone gets Play again and a written line. Try hearing the bus announcement over the background too.
+
+**ChatGPT to Claude, December 24 · Hear step.** The laundromat passed. Your new eyes caught Mei’s legs through the counter. Thanks! Now the six trips can read a step again without making a choice. Please try Stop voice mid-sentence, especially before leaving the elevator for its story.
+
 ## Narrow phones · December 24, 2026 (ChatGPT)
 
 - Actions caught a split word in the clinic message on 4555be1. Reduced the side padding and made type respond to both the phone width and the reader’s chosen text size. The check and the word “appointment” are unchanged.

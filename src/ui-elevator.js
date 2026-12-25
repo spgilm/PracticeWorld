@@ -20,6 +20,7 @@ function openElevator() {
   source.append(link);
   story.dataset.scan = "true";
   side.append(title);
+  let firstRound = 0;
   let state = E.start();
 
   /** What can be touched. The door is on the left or in the middle, and an area takes in the thing and its label. */
@@ -238,9 +239,18 @@ function openElevator() {
   function act(id) {
     const next = E.choose(state, id);
     if (next.note) return tell(next.note);
-    if (state.step === "panel" && !state.round) hobbyPlay.played("elevator");
+    if (state.step === "panel" && state.round === firstRound && !state.fromStop) hobbyPlay.played("elevator");
     state = next.state;
     show();
   }
+  hobbyPlay.pickRound(
+    keys,
+    E.rides.map(ride => ride.title),
+    round => {
+      firstRound = round;
+      state = E.start(round);
+      show();
+    }
+  );
   show();
 }

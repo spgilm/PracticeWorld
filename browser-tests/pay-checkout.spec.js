@@ -59,3 +59,20 @@ test("At the checkout by keyboard with reduced motion",async({page})=>{
   await expect(say).toContainText("Two people");
 });
 
+
+test("keyboard round selection starts a fresh receipt and returns focus to the instruction",async({page})=>{
+  const d=page.locator("dialog.pay-checkout[open]"), menu=d.locator(".trip-rounds"), say=d.locator(".hobby-say");
+  await menu.locator("summary").focus();
+  await page.keyboard.press("Enter");
+  for(let i=0;i<3;i++) await page.keyboard.press("Tab");
+  await expect(menu.getByRole("button",{name:/Something is wrong/})).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(say).toBeFocused();
+  await expect(say).toContainText("You bought one milk");
+  await d.locator('[data-tap="show"]').tap();
+  await expect(say).toContainText("gives you $4 back");
+  await menu.locator("summary").press("Enter");
+  await menu.getByRole("button",{name:/Something is wrong/}).press("Enter");
+  await expect(say).toContainText("You bought one milk");
+  await expect(d.locator('[data-tap="take"]')).toHaveCount(0);
+});

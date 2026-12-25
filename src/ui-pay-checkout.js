@@ -14,6 +14,7 @@ function openPayCheckout() {
   );
   story.dataset.scan = "true";
   side.append(title);
+  let firstRound = 0;
   let state = C.start();
   const tap = (id, name, tag, x, w, y = 205, ty = 390) => ({ id, name, tag, x, w, y, h: 428 - y, ty });
   /** Match the controls to the line, belt, reader, products or receipt. */
@@ -193,9 +194,14 @@ function openPayCheckout() {
   function act(id) {
     const next = C.choose(state, id);
     if (next.note) return tell(next.note);
-    if (state.step === "belt") hobbyPlay.played("pay-checkout");
+    if (state.round === firstRound && ["belt", "budget", "receipt"].includes(state.step)) hobbyPlay.played("pay-checkout");
     state = next.state;
     show();
   }
+  hobbyPlay.pickRound(keys, C.rounds, round => {
+    firstRound = round;
+    state = C.start(round);
+    show();
+  });
   show();
 }

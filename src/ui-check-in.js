@@ -7,6 +7,7 @@ function openCheckIn() {
     title = el("h3"),
     note = el("p");
   side.append(title, note);
+  let firstRound = 0;
   let state = C.start(0, hobbyPlay.playerWheels());
   const tap = (id, name, tag, x, w, y = 108) => ({ id, name, tag, x, y, w, h: 428 - y, ty: 390 });
   /** Both ways to communicate lead to the same next question. */
@@ -156,9 +157,14 @@ function openCheckIn() {
   function act(id) {
     const next = C.choose(state, id);
     if (next.note) return tell(next.note);
-    if (state.step === "arrive") hobbyPlay.played("check-in");
+    if (state.round === firstRound && !state.waited && ["arrive", "long", "form"].includes(state.step)) hobbyPlay.played("check-in");
     state = next.state;
     show();
   }
+  hobbyPlay.pickRound(keys, C.rounds, round => {
+    firstRound = round;
+    state = C.start(round, hobbyPlay.playerWheels());
+    show();
+  });
   show();
 }

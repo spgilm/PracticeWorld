@@ -7,6 +7,7 @@ function openLaundryTrip() {
     title = el("h3"),
     card = el("p");
   side.append(title, card);
+  let firstRound = 0;
   let state = L.start();
   const tap = (id, name, tag, x, w, y = 116, ty = 386) => ({ id, name, tag, x, w, y, h: 426 - y, ty });
   /** Each selectable machine includes its door. Its number is repeated below it. */
@@ -167,9 +168,14 @@ function openLaundryTrip() {
   function act(id) {
     const next = L.choose(state, id);
     if (next.note) return tell(next.note);
-    if (state.step === "choose") hobbyPlay.played("laundromat");
+    if (state.round === firstRound && state.step === L.start(firstRound).step) hobbyPlay.played("laundromat");
     state = next.state;
     show();
   }
+  hobbyPlay.pickRound(keys, L.rounds, round => {
+    firstRound = round;
+    state = L.start(round);
+    show();
+  });
   show();
 }

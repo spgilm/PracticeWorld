@@ -30,6 +30,7 @@ const INSIDE=[
 /** Screens with no door of their own: what to call, then which buttons to press, in order. A press is a label or a selector. */
 const DEEP={
   "trip-message":[["openCheckIn"],".trip-request"],
+  "trip-rounds":[["openPayCheckout"],".trip-rounds summary"],
   "lessons-student":[["openLessons","student"]], "lessons-staff":[["openLessons","staff"]], situations:[["openLessons","student",true]],
   situation:[["openLessons","student",true],"Join a conversation"], "staff-practice":[["showStaff"]], workday:[["openWorkday"],"Food service"],
   "picture-edit":[["openSceneMaker"],"Surprise me"], "picture-kept":[["openSceneMaker"],"Start with the park","Keep my picture"], "street-clues":[["openStreet","cafe"],"Follow some clues"],

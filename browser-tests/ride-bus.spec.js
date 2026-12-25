@@ -70,3 +70,15 @@ test("the ride has a place for a wheelchair",async ({page})=>{
   await expect(screen.getByRole("button",{name:"The space by the window"})).toBeVisible();
   await expect(screen.getByRole("button",{name:/seat/i})).toHaveCount(0);
 });
+
+test("go straight to the clinic trip and keep a power chair",async({page})=>{
+  await page.evaluate(()=>{practiceAvatarProfile={...avatarKit.sanitize(globalThis.practiceAvatarProfile),mobility:"power-chair"};});
+  expect(await routes.open(page,"tile:ride-bus")).toBe(true);
+  const d=page.locator("dialog.ride-bus[open]");
+  await d.locator(".trip-rounds summary").tap();
+  await d.getByRole("button",{name:/Bus 1 to Clinic/}).tap();
+  await expect(d.locator(".hobby-say")).toContainText("Maple Street");
+  for(const id of ["watch","board","pay"]) await d.locator('[data-tap="'+id+'"]').tap();
+  await expect(d.locator(".hobby-say")).toContainText("another place for your chair");
+  await expect(d.locator(".hobby-stage [data-tap] text")).toHaveText(["Taken","Window","By pole"]);
+});

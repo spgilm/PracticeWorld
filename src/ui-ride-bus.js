@@ -122,5 +122,13 @@ function openRideBus() {
     state = result.state;
     show();
   }
+  const routes = R.trips.map((trip, i) => {
+    const v = R.view(R.start(i, wheels));
+    return "Bus " + trip.route + " to " + v.goal;
+  });
+  hobbyPlay.pickRound(keys, routes, round => {
+    state = R.start(round, wheels);
+    show();
+  });
   show();
 }

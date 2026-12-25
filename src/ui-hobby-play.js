@@ -148,6 +148,25 @@ const hobbyPlay = (() => {
       }
     };
   }
+  /** Browsing rounds does nothing. Choosing one restarts just the situation the player asked for. */
+  function pickRound(keys, names, begin) {
+    const fold = el("details", undefined, "setting-fold trip-rounds");
+    const summary = el("summary", "Choose a round");
+    summary.dataset.scan = "true";
+    const buttons = names.map((name, i) =>
+      button(i + 1 + ". " + name, () => {
+        fold.open = false;
+        begin(i);
+        const dialog = keys.closest("dialog"),
+          prompt = dialog.querySelector(".hobby-say");
+        prompt.tabIndex = -1;
+        dialog.scrollTop = 0;
+        (prompt.getClientRects().length ? prompt : keys.querySelector("summary")).focus();
+      })
+    );
+    fold.append(summary, el("p", "Choose where to start. This starts that round over."), group("Start a round", ...buttons));
+    keys.after(fold);
+  }
   /** Where a finger or a mouse is, in the picture's own units. */
   function pointIn(svg, event) {
     const at = new DOMPoint(event.clientX, event.clientY).matrixTransform(svg.getScreenCTM().inverse());
@@ -235,6 +254,7 @@ const hobbyPlay = (() => {
     badge,
     picture,
     travelPicture,
+    pickRound,
     person,
     playerWheels,
     pointIn,

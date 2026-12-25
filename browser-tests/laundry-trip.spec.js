@@ -76,3 +76,23 @@ test("At the laundromat by keyboard with reduced motion",async({page})=>{
   await expect(keys.getByRole("button",{name:"Washer 5, empty"})).toBeVisible();
 });
 
+
+test("looking at the list keeps my load, and I can practice a stuck washer directly",async({page})=>{
+  const d=page.locator("dialog.laundry-trip[open]"), menu=d.locator(".trip-rounds"), words=d.locator(".hobby-say");
+  await d.locator('[data-tap="empty"]').tap();
+  await expect(words).toContainText("one cap");
+  await menu.locator("summary").tap();
+  await expect(menu.locator("button")).toHaveCount(3);
+  await menu.locator("summary").tap();
+  await expect(words).toContainText("one cap");
+  await menu.locator("summary").tap();
+  await menu.getByRole("button",{name:/It doesn’t start/}).tap();
+  await expect(menu).not.toHaveAttribute("open","");
+  await expect(words).toBeFocused();
+  await expect(words).toContainText("You paid for washer 5");
+  await d.locator('[data-tap="pay"]').tap();
+  await expect(words).toContainText("Don’t pay twice");
+  await d.locator('[data-tap="tell"]').tap();
+  await d.locator('[data-tap="use"]').tap();
+  await expect(words).toContainText("paid just once");
+});

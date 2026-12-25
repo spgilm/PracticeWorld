@@ -12,6 +12,7 @@ function openCrossStreet() {
   link.rel = "noopener";
   source.append(link);
   side.append(title, source);
+  let firstRound = 0;
   let state = C.start();
 
   /** The crosswalk can be touched even while waiting, without a label, so an early tap can explain why to stay. */
@@ -82,9 +83,14 @@ function openCrossStreet() {
   function act(id) {
     const next = C.choose(state, id);
     if (next.note) return tell(next.note);
-    if (state.step === "curb" && !state.round) hobbyPlay.played("cross-street");
+    if (state.step === "curb" && state.round === firstRound) hobbyPlay.played("cross-street");
     state = next.state;
     show();
   }
+  hobbyPlay.pickRound(keys, C.rounds, round => {
+    firstRound = round;
+    state = C.start(round);
+    show();
+  });
   show();
 }

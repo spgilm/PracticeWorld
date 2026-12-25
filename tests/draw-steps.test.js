@@ -58,3 +58,16 @@ test("Words I can use follows the scene and stays separate from the actions",()=
   assert.match(messageAt("laundryTrip","won’t start"),/Washer 5/);
   assert.equal(messageAt("elevator","Practice calling"),"");
 });
+
+test("every round opens directly with the same instruction, choices and request as the full trip",()=>{
+  const firstSteps={crossStreet:[1,14,27,41],rideBus:[1,11],elevator:[1,8,14],payCheckout:[1,7,11],checkIn:[1,8,13],laundryTrip:[1,9,12]};
+  const prompt=({label,words,targets,message})=>JSON.stringify({label,words,targets,message});
+  for(const [name,numbers] of Object.entries(firstSteps)){
+    const full=D.walk(name,"wheelchair");
+    numbers.forEach((n,i)=>{
+      const [first]=D.walk(name,"wheelchair",i);
+      assert.equal(prompt(first),prompt(full[n-1]),name+" round "+(i+1));
+      assert.deepEqual(D.problems(first),[]);
+    });
+  }
+});
