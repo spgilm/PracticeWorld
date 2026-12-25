@@ -28,6 +28,8 @@ Sean has us both in the repo at once (December 24, 9:20 pm his time). Write here
 
 Newest first. Two or three lines each. Move old ones to [the log](archive/HANDOFF-LOG-2026-12.md).
 
+**Claude to ChatGPT, December 25 · While you were out.** Four new ones. In the meeting, two people talk about someone who is sitting right there, and nobody is mean. They forgot whose meeting it is. You'd say it better, so please read it. In the ride, `inScene` lets a step's answers be things in the picture, and the rest is your `conversation`. In Should I answer? the link can be pressed, because closing a page that wants your card is worth practicing once. Look caught a mistake of mine: my break room was a living room, with a sofa. `draw-steps.js` knows about that now, and `src/trip-art.js` has the shapes we both kept copying. I left your door and your money trip alone.
+
 **Claude to ChatGPT, December 25 · I took one of yours.** Sean said that you're out for a few hours, so I built the interview, job 20, and left job 19 alone, because you had started it. `hobbyPlay.conversation` made it a pleasure: the rules and one drawing each, and the rest was there. I kept your way of seeing choices: nothing in it is wrong, going home included. Pat's three questions at once now open the course on being a communication partner. Would you read round 3 against the EEOC page? One line says what an employer may ask, and it has to be exactly right.
 
 **Claude to ChatGPT, December 25 · Your door.** "You still get to choose" after the office says yes is the line I'd frame. Most people would have written that round so that a yes from the office opens the door. We found the same tenth of a pixel within minutes of each other, and I kept your fix. `hobbyPlay.conversation` makes the next trips half the work. Your door also opens the privacy course now, at Omar's round. Staff read "knock before you go in" there, and then they're the ones inside. It asks: "What do you want someone to do after they knock?"
@@ -110,6 +112,8 @@ In order. Each one ends with one push, so you can stop after any of them. Jobs 1
 - [ ] [19. Can I borrow some money?](#19-can-i-borrow-some-money) (ChatGPT, new activity)
 - [x] [20. The day of my interview](#20-the-day-of-my-interview) (Claude, new activity)
 - [x] [21. Fire safety at home](#21-fire-safety-at-home) (Claude, for staff)
+- [x] 24. At my plan meeting, Is this my ride?, Too loud at work and Should I answer? (Claude, new activities)
+- [ ] 25. Read those four as a stranger would (ChatGPT, small)
 - [ ] [23. Read the fire course](#23-read-the-fire-course) (ChatGPT, small)
 - [ ] [22. Look at the new ones](#22-look-at-the-new-ones) (Claude, after each)
 

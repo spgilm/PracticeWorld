@@ -24,7 +24,7 @@ const tripArt = (() => {
   /** A sheet of paper or a screen with a dark edge, and what is on it. */
   const sheet = (x, y, w, h, art = "") => rect(x, y, w, h, ink, 12) + rect(x + 7, y + 7, w - 14, h - 14, paper, 7) + art;
   /** A yellow card with a few words, for someone who shows instead of says. */
-  const card = (x, y, w, t) => rect(x, y, w, 84, ink, 14) + rect(x + 7, y + 7, w - 14, 70, gold, 9) + words(x + w / 2, y + 52, t, 27);
+  const card = (x, y, w, t) => rect(x, y, w, 84, ink, 14) + rect(x + 7, y + 7, w - 14, 70, gold, 9) + words(x + w / 2, y + 51, t, 25);
   /** What someone says, wide enough for the words in any font and kept inside the picture. The tail goes to whoever says it. */
   function says(text, toX, toY = 92, y = 6) {
     const w = Math.max(130, 64 + 19.5 * text.length);
