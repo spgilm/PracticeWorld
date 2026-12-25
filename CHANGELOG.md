@@ -4,6 +4,8 @@ The short version for visitors is the [What's new](https://practiceworld.onrende
 
 ## December 24, 2026
 
+- **The trips in the plans for supporters** now include all eight picture trips. Supporters can help someone find a round, wait for their choice and offer to try one step together.
+
 - **Join a group** is on People. Watch a card game, ask to join, make other plans or choose how to greet Kofi. Practice keeping your address private without entering it.
 
 - **Start my shift** is on At work. Clock in, ask Sofia to show the label maker again and report a spill. Take a break for as long as you need.

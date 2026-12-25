@@ -13,6 +13,14 @@ const supporterTips = (() => {
       "Ask, “Has that ever happened to you?” Then listen."
     ),
     tip(
+      "trips",
+      "Picture trips",
+      "🗺️",
+      "Let them pick a trip. Open Choose a round so they can start with the part they want.",
+      "Wait while they choose. If a choice doesn’t fit, the picture stays and the words explain why. Give them time to try again.",
+      "Ask, “Want to try one part together for real, like finding the bus stop?” They can say no."
+    ),
+    tip(
       "day",
       "My day",
       "🗓️",
@@ -91,7 +99,7 @@ const supporterTips = (() => {
     plan(
       "new-job",
       "Getting ready for a new job",
-      "A calm morning, the first day, and asking for help.",
+      "Plan a calm first day. Open At work and try “Start my shift” to practice asking for help.",
       "💼",
       "office",
       ["get-dressed", "pack-lunch", "ready-work", "bus"],
@@ -102,7 +110,7 @@ const supporterTips = (() => {
     plan(
       "first-bus",
       "First bus trip",
-      "Know the stop, the fare, and what to do if it goes wrong.",
+      "Plan the stop and fare. Open Out and about. Try “Cross the street” or “Take the elevator” before “Ride the bus”.",
       "🚌",
       "street",
       ["bus"],
@@ -113,7 +121,7 @@ const supporterTips = (() => {
     plan(
       "doctor",
       "A doctor’s visit",
-      "Say what hurts, ask questions, and say stop.",
+      "Open Health and safety and try “Check in for a visit”. Practice asking a question or saying stop.",
       "🩺",
       "office",
       ["doctor"],
@@ -124,7 +132,7 @@ const supporterTips = (() => {
     plan(
       "own-money",
       "Handling my own money",
-      "A shopping list, paying, and spotting a trick.",
+      "Make a shopping list. Open Money and try “At the checkout” to practice paying and checking a receipt.",
       "💵",
       "store",
       ["grocery", "bank"],
@@ -135,7 +143,7 @@ const supporterTips = (() => {
     plan(
       "make-friend",
       "Making a friend",
-      "Saying hello, making a plan, and hearing no.",
+      "Open People and try “Join a group”. Practice saying hello, hearing no or asking for space.",
       "🧑‍🤝‍🧑",
       "park",
       ["call-friend"],
@@ -146,7 +154,7 @@ const supporterTips = (() => {
     plan(
       "move-out",
       "Moving to my own place",
-      "Chores, neighbors, and rent.",
+      "Talk about chores, neighbors and rent. Open Out and about and try “At the laundromat”.",
       "🏠",
       "home",
       ["laundry", "dishes", "trash"],

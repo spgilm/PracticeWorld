@@ -82,7 +82,7 @@ Sizes are what a visitor downloads: without comments, and after compression. The
 | **tools** | – | [my-tools.js](../src/my-tools.js), [ui-my-tools.js](../src/ui-my-tools.js) | 24.9 KB | 8.0 KB |
 | **living** | talk, tools, games | [recipes.js](../src/recipes.js), [money2.js](../src/money2.js), [chores.js](../src/chores.js), [grocery-trip.js](../src/grocery-trip.js), [med-routine.js](../src/med-routine.js), [time-skills.js](../src/time-skills.js), [ui-living.js](../src/ui-living.js) | 37.6 KB | 12.1 KB |
 | **supporter** | stories, chapters | [goals.js](../src/goals.js), [ui-supporter.js](../src/ui-supporter.js) | 13.2 KB | 4.6 KB |
-| **supporterCorner** | supporter, stories | [supporter-tips.js](../src/supporter-tips.js), [ui-supporter-corner.js](../src/ui-supporter-corner.js) | 10.0 KB | 4.2 KB |
+| **supporterCorner** | supporter, stories | [supporter-tips.js](../src/supporter-tips.js), [ui-supporter-corner.js](../src/ui-supporter-corner.js) | 10.7 KB | 4.4 KB |
 | **work** | picks, stories, resume, supporter | [careers.js](../src/careers.js), [job-shadow.js](../src/job-shadow.js), [benefits.js](../src/benefits.js), [workday-sim.js](../src/workday-sim.js), [job-coach.js](../src/job-coach.js), [ui-work.js](../src/ui-work.js) | 35.8 KB | 12.5 KB |
 | **workMore** | work, practice | [work-week.js](../src/work-week.js), [pay-basics.js](../src/pay-basics.js), [job-site.js](../src/job-site.js), [ui-work-more.js](../src/ui-work-more.js) | 36.8 KB | 13.5 KB |
 | **business** | picks | [small-business.js](../src/small-business.js), [ui-small-business.js](../src/ui-small-business.js) | 11.7 KB | 4.8 KB |

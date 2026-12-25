@@ -4,6 +4,11 @@
 
 This checkpoint covers the transfer from Claude through the Phase 8 Codex passes. [Current main](https://github.com/spgilm/PracticeWorld/commits/main/) and [GitHub Actions](https://github.com/spgilm/PracticeWorld/actions/workflows/test.yml?query=branch%3Amain) take priority over this snapshot. Read [CLAUDE.md](../../CLAUDE.md) for working preferences and [the full roadmap](../ROADMAP.md) for decisions.
 
+## The trips in the plans for supporters · December 24, 2026 (ChatGPT)
+
+- Six existing plans name the relevant pages and picture trips. Kept those as suggestions. No extra goals, stories or routines are assigned.
+- Added a before, during and after tip and checks for page names, titles, voluntary practice and the unchanged First bus trip plan.
+
 ## Join a group · December 24, 2026 (ChatGPT)
 
 - Three rounds, separate responses to every greeting, three ways to leave and a message at every step of My space. Showing the message never makes the choice. Read by the window is the “do something else” option.
