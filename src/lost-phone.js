@@ -122,7 +122,7 @@ const lostPhoneTrip = (() => {
             ["quiet", "No answer", "Stop answering"],
             ["block", "Block it", "Block that number"]
           ],
-          message: "I don’t give my PIN to anyone."
+          message: "I won’t send that. Where is my phone?"
         };
       case "still":
         return {

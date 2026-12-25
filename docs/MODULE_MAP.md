@@ -48,7 +48,7 @@ Sizes are what a visitor downloads: without comments, and after compression. The
 | **myRide** | hobbyBase, tripArt | [my-ride.js](../src/my-ride.js), [ui-my-ride.js](../src/ui-my-ride.js) | 11.8 KB | 4.6 KB |
 | **loudWork** | hobbyBase, tripArt, townArt | [loud-work.js](../src/loud-work.js), [ui-loud-work.js](../src/ui-loud-work.js) | 11.1 KB | 4.5 KB |
 | **shouldAnswer** | hobbyBase, tripArt | [should-answer.js](../src/should-answer.js), [ui-should-answer.js](../src/ui-should-answer.js) | 9.0 KB | 3.7 KB |
-| **lostPhone** | hobbyBase, tripArt | [lost-phone.js](../src/lost-phone.js), [ui-lost-phone.js](../src/ui-lost-phone.js) | 14.0 KB | 5.2 KB |
+| **lostPhone** | hobbyBase, tripArt | [lost-phone.js](../src/lost-phone.js), [ui-lost-phone.js](../src/ui-lost-phone.js) | 14.0 KB | 5.3 KB |
 | **elevator** | hobbyBase | [elevator.js](../src/elevator.js), [ui-elevator.js](../src/ui-elevator.js) | 11.9 KB | 4.6 KB |
 | **laundryTrip** | hobbyBase | [laundry-trip.js](../src/laundry-trip.js), [ui-laundry-trip.js](../src/ui-laundry-trip.js) | 10.9 KB | 4.3 KB |
 | **lendMoney** | hobbyBase, tripArt | [lend-money.js](../src/lend-money.js), [ui-lend-money.js](../src/ui-lend-money.js) | 8.6 KB | 3.4 KB |
