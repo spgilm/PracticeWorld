@@ -1,11 +1,10 @@
 [
-  {"picture":"ride-pick","open":"tile:my-ride","press":[],"width":320,"larger":true,"listen":true},
-  {"picture":"ride-reason","open":"tile:my-ride","press":["[data-tap=other]"],"width":390,"dark":true},
-  {"picture":"ride-named","open":"tile:my-ride","press":["[data-tap=mine]","[data-tap=card]"],"width":320,"larger":true,"mobility":"power-chair"},
-  {"picture":"ride-belt","open":"tile:my-ride","press":["[data-tap=mine]","[data-tap=who]","[data-tap=in]"],"width":390,"mobility":"wheelchair"},
-  {"picture":"ride-checked","open":"tile:my-ride","press":[".trip-rounds summary","Not my ride","[data-tap=check]"],"width":320,"larger":true,"contrast":true},
-  {"picture":"ride-pushy","open":"tile:my-ride","press":[".trip-rounds summary","Not my ride","[data-tap=no]"],"width":390,"mobility":"walker"},
-  {"picture":"ride-loud","open":"tile:my-ride","press":[".trip-rounds summary","On the way"],"width":320,"larger":true},
-  {"picture":"ride-private","open":"tile:my-ride","press":[".trip-rounds summary","On the way","[data-tap=phones]"],"width":320,"mobility":"wheelchair"},
-  {"picture":"ride-shared","open":"tile:my-ride","press":[".trip-rounds summary","On the way","[data-tap=down]","[data-tap=keep]","[data-tap=share]"],"width":390}
+  {"picture":"loud-find","open":"tile:loud-work","press":[],"width":320,"larger":true,"listen":true},
+  {"picture":"loud-point","open":"tile:loud-work","press":["[data-tap=radio]","[data-tap=point]"],"width":320,"larger":true,"mobility":"power-chair"},
+  {"picture":"loud-ideas","open":"tile:loud-work","press":[".trip-rounds summary","What could help?"],"width":320,"larger":true},
+  {"picture":"loud-phones","open":"tile:loud-work","press":[".trip-rounds summary","What could help?","[data-tap=phones]"],"width":390,"mobility":"wheelchair","dark":true},
+  {"picture":"loud-corner","open":"tile:loud-work","press":[".trip-rounds summary","What could help?","[data-tap=corner]"],"width":320,"contrast":true},
+  {"picture":"loud-now","open":"tile:loud-work","press":[".trip-rounds summary","A break, now"],"width":320,"larger":true,"arms":"short-arm"},
+  {"picture":"loud-break","open":"tile:loud-work","press":[".trip-rounds summary","A break, now","[data-tap=card]"],"width":390,"mobility":"walker"},
+  {"picture":"sensory-return","open":"academy","press":["[data-course=sensory]",".academy-walk button","[data-tap=light]","[aria-label^=\"Close\" i],button:text-is(\"×\"),[title^=\"Close\" i]"],"width":320,"larger":true,"waitFor":"What would you want Pat to ask you?"}
 ]

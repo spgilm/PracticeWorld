@@ -2,9 +2,9 @@
 const myRideTrip = (() => {
   "use strict";
   const rounds = ["Which van is mine?", "Not my ride", "On the way"];
-  /** What the phone shows. The other van is the same color, so the plate is what tells them apart. */
-  const mine = { driver: "Riley", plate: "KLM 42" },
-    other = "BTR 70";
+  /** What the phone shows. The other van is the same color, so the plate is what tells them apart. A plate never breaks over two lines. */
+  const mine = { driver: "Riley", plate: "KLM\u00a042" },
+    other = "BTR\u00a070";
   const start = (round = 0) => ({ round, step: ["pick", "stop", "loud"][round] });
 
   /** `wheels`: the player's character uses a wheelchair, so the van has a ramp and the driver ties the chair down. */

@@ -1,0 +1,163 @@
+/** loud-work.js — Too loud at work: saying what is too much, trying ideas until one fits, and a break right now. */
+const loudWorkTrip = (() => {
+  "use strict";
+  const rounds = ["What is too much?", "What could help?", "A break, now"];
+  const start = (round = 0) => ({ round, step: ["find", "ideas", "now"][round], ...(round === 1 ? { tried: [], kept: [] } : {}) });
+  /** Three real things in the room. Each one is a good answer, because only the person knows what bothers them. */
+  const things = { radio: "the radio", light: "the light", beeps: "the beeping" };
+  const ideas = {
+    phones: ["Headphones", "Try headphones", "headphones"],
+    corner: ["Quiet", "Try a quiet corner", "a quiet corner"],
+    breaks: ["Breaks", "Try short breaks", "short breaks"]
+  };
+  const list = ids => ids.map(id => ideas[id][2]).join(" and ");
+  const big = text => text.charAt(0).toUpperCase() + text.slice(1);
+
+  function view({ step, what, how, amount, tried, kept, idea, ending }) {
+    switch (step) {
+      case "find":
+        return {
+          words: "Something here makes it hard to work. What is it for you?",
+          choices: [
+            ["radio", "Radio", "The radio"],
+            ["light", "Light", "The light that flickers"],
+            ["beeps", "Beeps", "The machine that beeps"]
+          ],
+          message: "Something here is too much for me."
+        };
+      case "found":
+        return {
+          words:
+            { radio: "The radio. It’s on all day.", light: "The light. It flickers.", beeps: "The machine. It beeps again and again." }[
+              what
+            ] + " Pat can’t know that. How do you tell her?",
+          choices: [
+            ["say", "Say it", "Tell Pat"],
+            ["point", "Point", "Point to it"],
+            ["else", "Not that", "It’s something else"]
+          ],
+          message: "It’s hard for me to work with " + things[what] + "."
+        };
+      case "heard":
+        return {
+          words:
+            (how === "point" ? "Pat looks where you point. " : "") +
+            "“Thank you. I didn’t know,” says Pat. “Is it a little too much, or a lot?”",
+          choices: [
+            ["little", "A little"],
+            ["lot", "A lot"],
+            ["some", "It depends", "It’s different every day"]
+          ],
+          message: "Some days it’s fine. Some days it’s too much."
+        };
+      case "ideas":
+        return {
+          words: !tried.length
+            ? "The machine beeps all day. “What could help?” asks Pat. You can try one thing first."
+            : kept.length
+              ? big(list(kept)) + " can stay. “What else?” asks Pat."
+              : "“That’s fine. The first idea doesn’t have to be the last,” says Pat. “What else?”",
+          choices: [
+            ...Object.keys(ideas)
+              .filter(id => !tried.includes(id))
+              .map(id => [id, ideas[id][0], ideas[id][1]]),
+            ...(tried.length ? [["ask", "Ask", "Ask someone who knows more"]] : [])
+          ],
+          message: "Can I try it for a week?"
+        };
+      case "tried":
+        return {
+          words:
+            "A week later. " +
+            {
+              phones: "The beeping is soft now. But you don’t hear it when Omar calls you.",
+              corner: "It’s quiet here. You don’t see the others much.",
+              breaks: "The breaks feel good. In between, it still beeps."
+            }[idea],
+          choices: [
+            ["keep", "It helps", "It helps, keep it"],
+            ...(kept.length + 1 < Object.keys(ideas).length ? [["more", "And more", "Keep it, and add something"]] : []),
+            ["other", "No", "It doesn’t help me"]
+          ],
+          message: "It helps a little. Can we try something else, too?"
+        };
+      case "now":
+        return {
+          words: "The radio, the light, the beeps. It’s too much right now, and you can’t think.",
+          choices: [
+            ["card", "My card", "Show my break card"],
+            ["go", "Go out", "Go to the break room"]
+          ],
+          message: "I need a break now."
+        };
+      case "room":
+        return {
+          words:
+            how === "card"
+              ? "“Go. I’ll finish this,” says Omar. It’s quiet in the break room. Nobody asks you anything."
+              : "It’s quiet in the break room. Omar looks in: “Take your time. I’ll tell Pat.”",
+          choices: [
+            ["stay", "Stay", "Stay a little longer"],
+            ["water", "Water", "Drink some water"],
+            ["back", "Go back"]
+          ],
+          message: "I need a few more minutes, please."
+        };
+      case "rested":
+        return {
+          words:
+            { stay: "You sit. Your shoulders come down.", water: "The water is cold. You breathe out." }[amount] + " What do you need now?",
+          choices: [
+            ["back", "Go back"],
+            ["talk", "Tell Pat", "Tell Pat what it was"],
+            ["home", "Go home", "Ask to go home"]
+          ],
+          message: "It’s still too much. Can I go home, please?"
+        };
+      case "done":
+        return {
+          words: {
+            little: "Pat writes it down. “A little, all day long, is a lot, too,” she says.",
+            lot: "Pat writes it down. “Then let’s find something that helps,” she says.",
+            some: "“Then tell me on the days when it’s too much,” says Pat. She writes it down.",
+            keep: big(list(kept || [])) + ". “Good. Tell me if that changes,” says Pat.",
+            ask: "“There’s a free service for questions like this,” says Pat. “Let’s call them together.”",
+            back: "You go back when you’re ready. The box is still there. It waited.",
+            talk: "“I’m glad you took a break,” says Pat. “Let’s make that easier next time.”",
+            home: "“Of course,” says Pat. “See you tomorrow.”"
+          }[ending]
+        };
+    }
+  }
+  /** Every idea can be dropped, kept or added to. Nobody is told that it should be enough by now. */
+  function choose(state, id) {
+    const { step } = state,
+      go = (step, extra) => ({ state: { ...state, step, ...extra } }),
+      done = (ending, extra) => go("done", { ending, ...extra });
+    if (step === "done" && id === "next") return { state: start((state.round + 1) % rounds.length) };
+    if (!view(state).choices?.some(([key]) => key === id)) return { state, note: view(state).words };
+    switch (step) {
+      case "find":
+        return go("found", { what: id });
+      case "found":
+        return id === "else" ? { state: start() } : go("heard", { how: id });
+      case "ideas":
+        return id === "ask" ? done(id) : go("tried", { idea: id, tried: [...state.tried, id] });
+      case "tried": {
+        if (id === "other")
+          return state.tried.length === Object.keys(ideas).length ? done(state.kept.length ? "keep" : "ask") : go("ideas");
+        const kept = [...state.kept, state.idea];
+        if (id === "keep") return done("keep", { kept });
+        return go("ideas", { kept });
+      }
+      case "now":
+        return go("room", { how: id });
+      case "room":
+        return id === "back" ? done(id) : go("rested", { amount: id });
+      default:
+        return done(id);
+    }
+  }
+  return { rounds, things, ideas, start, view, choose };
+})();
+if (typeof module === "object" && module.exports) module.exports = loudWorkTrip;

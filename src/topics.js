@@ -81,7 +81,8 @@ const pageTopics = (() => {
         "work-supports",
         "small-business",
         "first-shift",
-        "call-work"
+        "call-work",
+        "loud-work"
       ]
     },
     {

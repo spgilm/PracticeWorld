@@ -64,7 +64,7 @@ function openMyRide(round) {
     return bubble(text, Math.max(8, Math.min(712 - w, toX - w / 2)), y, w, toX, toY);
   }
   const ramp = `<path d="M458 296H552L528 350H430Z" fill="#9aa7b0" stroke="${ink}" stroke-width="5" stroke-linejoin="round"/>`;
-  const card = (x, y) => rect(x, y, 138, 82, ink, 14) + rect(x + 7, y + 7, 124, 68, gold, 9) + words(x + 69, y + 53, "Who for?", 27);
+  const card = (x, y) => rect(x, y, 158, 82, ink, 14) + rect(x + 7, y + 7, 144, 68, gold, 9) + words(x + 79, y + 51, "Who for?", 26);
 
   /** The player at the curb, between the phone and the van. */
   const atVan = person("Player", 274, 339, 236);
@@ -86,7 +86,7 @@ function openMyRide(round) {
       app(8, 6) +
       atVan +
       (step === "named" ? says("For you!", 580, 112) : "") +
-      (step === "named" && how === "card" ? card(74, 192) : "")
+      (step === "named" && how === "card" ? card(50, 192) : "")
     );
   }
   /** Round 2: the same blue, another plate and a driver who wants an answer fast. */
@@ -147,7 +147,7 @@ function openMyRide(round) {
     "</g>";
   const music = note(330, 60, 1.25) + note(396, 34, 1) + note(268, 34, 1) + note(560, 66, 1.1);
   /** Over the ears, which are a little lower for someone on the van's own seat. */
-  const ears = onWheels ? 160 : 167;
+  const ears = onWheels ? 164 : 171;
   const headphones =
     line(`M194 ${ears}v-6a20 22 0 0 1 40 0v6`, ink, 7) + rect(187, ears - 9, 13, 25, teal, 6) + rect(228, ears - 9, 13, 25, teal, 6);
   /** Two of the four straps that hold a wheelchair to the floor. The others are behind it. */

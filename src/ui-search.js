@@ -74,6 +74,7 @@ function searchEntries() {
     "my-apartment": "decorate room furniture kitchen bedroom",
     "street-walk": "shops doors town weather",
     "cross-street": "road corner travel crosswalk signal traffic light cars curb pedestrian safety",
+    "loud-work": "noise loud light radio headphones break quiet sensory accommodation job boss too much overwhelmed",
     "my-ride": "ride share car van taxi driver license plate name app safe seat belt pickup uber lyft",
     "plan-meeting": "plan meeting support team coordinator sign hard words talk about me rights change bowling",
     "interview-day": "job interview early nervous questions disability ask employer hire cart boxes office hours",
