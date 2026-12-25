@@ -473,7 +473,7 @@ dialog.pw-workspace button.vs-primary:not(:disabled):hover{background:#095149}
 /* The sound of each place */
 .noise-panel,.noise-listen,.noise-help{margin:14px 0;padding:14px;border:2px solid #bfd3d1;border-radius:18px;background:#fff}
 .noise-controls{justify-content:center}
-.pw-workspace .noise-play{min-width:11rem}
+.pw-workspace .noise-controls>.noise-play{flex:1 1 100%}
 .noise-meter{display:flex;justify-content:center;align-items:flex-end;gap:8px;height:56px;margin:12px 0 4px}
 .noise-meter span{width:34px;height:25%;border:2px solid #142b50;border-radius:6px;background:#fff}
 .noise-meter .noise-usual{height:50%}.noise-meter .noise-busy{height:75%}.noise-meter .noise-loud{height:100%}

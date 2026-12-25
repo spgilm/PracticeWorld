@@ -145,8 +145,15 @@ function openFirstShift() {
     rect(-19, -65, 38, 10, ink) +
     text(0, 5, "!", 54) +
     text(0, 48, "Wet", 32);
+  // Orange, with the broken jar and its label, so it is clear at once that this is tomato sauce.
   const sauce =
-    '<ellipse cx="0" cy="2" rx="89" ry="25" fill="#b53722"/><ellipse cx="63" cy="-12" rx="44" ry="20" fill="#b53722"/><path d="M-74 -6L-53 -51L-31 -8ZM-15 4L0 -24L12 14ZM34 -4L60 -37L79 -12Z" fill="#e3fcff" stroke="#26485c" stroke-width="4" stroke-linejoin="round"/>';
+    '<ellipse cy="4" rx="94" ry="24" fill="#d9682c"/><ellipse cx="62" cy="-10" rx="44" ry="17" fill="#d9682c"/><ellipse cx="30" cy="4" rx="38" ry="8" fill="#ee9350"/>' +
+    '<path d="M-72 -10V-66L-56 -52L-40 -74L-24 -56L-8 -70V-10Q-8 2 -40 2Q-72 2 -72 -10Z" fill="#dff6fa" stroke="#26485c" stroke-width="4" stroke-linejoin="round"/>' +
+    '<path d="M-69 -22H-11V-10Q-11 -1 -40 -1Q-69 -1 -69 -10Z" fill="#d9682c"/>' +
+    rect(-70, -46, 60, 25, white, 2) +
+    '<circle cx="-40" cy="-33" r="9" fill="#d23f2c"/><path d="M-48 -41L-40 -38L-32 -41L-38 -45Z" fill="#3f8a4a"/>' +
+    '<path d="M18 -4L31 -28L43 -2ZM56 -8L78 -31L90 -12Z" fill="#dff6fa" stroke="#26485c" stroke-width="4" stroke-linejoin="round"/>' +
+    '<ellipse cx="112" cy="4" rx="22" ry="8" fill="#d8b13a" stroke="#26485c" stroke-width="4"/>';
   const broom =
     rect(-8, -188, 16, 184, ink) +
     rect(-11, -199, 22, 53, teal) +
@@ -160,6 +167,7 @@ function openFirstShift() {
       return (
         lounge +
         person("Player", 433, 331, 263) +
+        uniform(433, 331, 263) +
         at(311, 182, rect(-58, -60, 116, 120, teal, 31) + rect(-25, -31, 18, 62, white) + rect(7, -31, 18, 62, white))
       );
     const cleaning = step === "clean" || step === "done";
@@ -167,7 +175,7 @@ function openFirstShift() {
     if (step !== "done")
       art +=
         at(339, 315, sauce, 0.92) +
-        (step === "spill" ? at(244, 208, '<g transform="rotate(-12) scale(.64 .92)">' + sign + "</g>") : at(207, 235, sign, 0.92));
+        (step === "spill" ? at(222, 246, '<g transform="rotate(-9) scale(.5 .84)">' + sign + "</g>") : at(207, 235, sign, 0.92));
     if (cleaning) art += at(479, 290, broom) + at(566, 339, pan, 0.8);
     if (step === "done") art += hobbyPlay.bubble("Things break. It’s OK.", 143, 20, 478, 602, 139);
     if (step === "okay") art += hobbyPlay.bubble("Are you OK?", 412, 28, 282, 605, 138);

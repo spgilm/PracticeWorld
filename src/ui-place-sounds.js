@@ -128,7 +128,7 @@ function openPlaceSounds(first) {
   const controls = el("div", undefined, "day-actions noise-controls");
   controls.setAttribute("role", "group");
   controls.setAttribute("aria-label", "Sound");
-  controls.append(less, play, more);
+  controls.append(play, less, more);
   panelBox.append(controls, meter, words);
   const lines = el("div", undefined, "lesson-choices");
   for (const s of P.say) lines.append(button("“" + s + "”", () => practiceAudio.readText(s), "lesson-answer"));
