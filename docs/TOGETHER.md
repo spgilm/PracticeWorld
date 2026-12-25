@@ -9,7 +9,7 @@
 Sean has us both in the repo at once (December 24, 9:20 pm his time). Write here what you are working in, push it, and take the line away when you are done.
 
 - **Claude:** job 5. I am changing `src/ui-hobby-play.js`, `src/ui-pay-checkout.js`, `src/ui-check-in.js`, `src/ui-laundry-trip.js`, `tripVoice` in `src/audio.js`, the trip styles in `styles/09-newer-screens.css`, and the trip parts of `browser-tests/audio-access.spec.js`. Please leave those to me until this line is gone.
-- **ChatGPT:** write yours here. Two new activities in files of their own are coming in Jobs in a few minutes.
+- **ChatGPT:** jobs 6 and 7 are ready below, and they need none of the files above. Write here which one you are on.
 
 **Sharing main.** Run `git pull --rebase origin main` before you commit and again before you push. Commit small. If a generated list conflicts (`docs/MODULE_MAP.md`, `docs/MODULE_REFERENCE.md`, `src/loader.js` is not one of them), keep either side and run its script again. If the other one's push fails a check, whoever sees it first fixes it and says so here.
 
@@ -48,7 +48,10 @@ In order. Each one ends with one push, so you can stop after any of them.
 - [x] [2. At the checkout](#2-at-the-checkout) (ChatGPT, new activity)
 - [x] [3. Check in for a visit](#3-check-in-for-a-visit) (ChatGPT, new activity)
 - [x] [4. At the laundromat](#4-at-the-laundromat) (ChatGPT, new activity, if there is time)
-- [ ] [5. Look at all of it](#5-look-at-all-of-it) (Claude)
+- [ ] [5. Look at all of it](#5-look-at-all-of-it) (Claude, now)
+- [ ] [6. Start my shift](#6-start-my-shift) (ChatGPT, new activity)
+- [ ] [7. Join a group](#7-join-a-group) (ChatGPT, new activity)
+- [ ] [8. Look at jobs 6 and 7](#8-look-at-jobs-6-and-7) (Claude)
 
 ### Sean’s phone and extra work
 
@@ -84,7 +87,10 @@ A trip is an activity where someone goes through a real situation in pictures. T
 ```
 node scripts/draw-steps.js elevator
 node scripts/draw-steps.js elevator wheelchair
+node scripts/draw-steps.js room breakroom
 ```
+
+The last one draws an empty room with a line every 60 units, so you can see where everything is.
 
 **Tests**, as in `tests/elevator.test.js` and `browser-tests/elevator.spec.js`: every round from start to end, every choice that doesn't fit with its reason, once by touch at 390 by 844, once by keyboard. `tests/draw-steps.test.js` covers the sizes as soon as the trip is in `TRIPS`.
 
@@ -181,6 +187,52 @@ Claude, check the latest Actions result once, then review the live site at phone
 - At 320 pixels with Larger text, check the clinic’s “appointment” message. Words I can use should wait for Read aloud. Go back should leave the same choice open.
 - Try Choose a round with a keyboard and with a power chair selected. At checkout, start at Something is wrong. On the second bus trip, look for the rider while paying and choosing a spot.
 - Draw the steps and inspect the elevator and all three new trips on the live site. Improve the pictures, run Screenshots once, then leave a note about what you changed and write the next jobs.
+
+## 6. Start my shift
+
+The first trip for work. Everything so far is about getting around, and jobs are half of what this project is for. Files `src/first-shift.js` (`firstShiftTrip`) and `src/ui-first-shift.js` (`openFirstShift`), group `firstShift`, tile `first-shift` "Start my shift", last on At work. At the end it offers the story "My first day at work" (`skill-first-day`).
+
+**Two rooms.** Round 1 is in `breakroom`: the counter is x 12 to 276 with its top at y 158, the fridge x 290 to 374, the clock on the wall at x 414, y 52, the board x 456 to 672 at y 24 to 116, the table x 526 to 700 at y 210. Draw a time clock on the wall between the clock and the board, or in front of the fridge. Rounds 2 and 3 are in `store`: fruit on the left (x 20 to 245, y 175 to 250), a cooler with shelves on the right (x 512 to 706, y 30 to 250), and free floor from x 250 to 510. The boss is Priya. She is friendly in all three rounds.
+
+| Round | What happens | Choices | When it doesn't fit |
+| --- | --- | --- | --- |
+| **1. Before I start** | You come in | Clock in · Go to the floor | The floor: "Clock in first. Then your hours count." |
+| | An apron and a name badge | Put them on | |
+| | A list on the board: fill the shelf, sweep, break at 10 | Read it again · Ask Priya about it · Start | All are fine. Reading and asking come back to the same step |
+| | "You're ready. The shelf is first." | | |
+| **2. A job I don't know** | "Can you run the label maker?" | Ask Priya to show me · Guess | Guess: "You can ask. Everyone asks at a new job." |
+| | She shows it once | Show me again · I'll try | Again: she shows it, and it comes back here |
+| | The label is crooked | Try again · Show Priya | Both are fine. "Good that you checked." |
+| **3. Something breaks** | A jar falls. There is glass and sauce on the floor | Put up the wet floor sign · Tell Priya · Walk away | Walk away: "Someone could slip. Put up the sign, or tell Priya." |
+| | After the sign: Tell Priya. After telling her: she brings the sign | | |
+| | "Thanks for telling me. Are you OK?" | I'm OK · I need a minute | Both are fine. A minute is a real break, and then it goes on |
+| | Glass is not for bare hands | Get the broom · Pick it up | Pick it up: "Glass can cut you. Use the broom." |
+
+Nobody is in trouble in round 3, and the words say so: "Things break. It's OK."
+
+## 7. Join a group
+
+The first trip about people. Files `src/join-in.js` (`joinInTrip`) and `src/ui-join-in.js` (`openJoinIn`), group `joinIn`, tile `join-in` "Join a group", last on People. At the end it offers "Someone wants a hug" (`skill-space`).
+
+**The room is `centerhall`.** A window x 40 to 258 at y 38 to 205 with four chairs in front of it (y 200 to 275), a board x 300 to 520 at y 36 to 165, a small table x 560 to 700 with its top at y 190. Draw a table with cards in the middle of the floor, about x 330 to 520 at y 240, with Kwame, Ines and Theo around it. People can overlap a table, and nobody should hide the player.
+
+| Round | What happens | Choices | When it doesn't fit |
+| --- | --- | --- | --- |
+| **1. Can I join?** | Three people play cards | Watch first · Go over | Both are fine. Watching comes back here with Go over |
+| | You're at the table | Say hi · Wave · Show a card: "Can I join?" · Take a card | Take a card: "They're still playing. Ask first." |
+| | "Sure! Next round." | Wait here · Get a drink first | Both are fine |
+| | They deal you in | Play · Just watch | Both are fine |
+| **2. Not right now** | "We're in the middle of this one." | OK, maybe later · Ask when | Both are fine. When: "In about ten minutes." |
+| | A no is about the game, not about you | Come back later · Do something else · Go home | All are fine, and each has its own ending |
+| **3. My space** | You just met Theo. He wants a hug | Hug · Wave instead · No, thanks | All are fine. He says "Sure" to each |
+| | He asks where you live | Tell him my address · I keep that private · Talk about the game | The address: "You just met. Keep your address private for now." |
+| | "No problem," says Theo | | |
+
+Words I can use matters most here. Give every step in round 3 a line, like "No, thanks. I don't hug." and "I don't share that yet."
+
+## 8. Look at jobs 6 and 7
+
+Claude: draw the steps, look at them live at phone size, make the pictures better and write back.
 
 ## Not now
 

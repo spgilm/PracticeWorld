@@ -5,6 +5,7 @@
  *
  *   node scripts/draw-steps.js elevator            draws steps-elevator.svg and prints every step in words
  *   node scripts/draw-steps.js elevator wheelchair the same for a player who uses a wheelchair (or power-chair)
+ *   node scripts/draw-steps.js room breakroom      an empty room with a grid, to find where things are
  *
  * It draws and measures. It is not a test run. tests/draw-steps.test.js uses the same measurements in GitHub Actions.
  */
@@ -234,9 +235,27 @@ function sheet(steps) {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" font-family="sans-serif"><rect width="${w}" height="${h}" fill="#fff"/>${cells.join("")}</svg>\n`;
 }
 
+/** An empty room (a kind in src/places-art.js or src/town-art.js) with a line every 60 units. */
+function room(kind) {
+  const art = vm.runInContext(
+    `sceneWithPeople(${JSON.stringify(kind)}, "grid", [], { phase: "day", season: "none" }).innerHTML`,
+    world().page
+  );
+  const line = (at, across) =>
+    `<path d="${across ? `M0 ${at}H${WIDE}` : `M${at} 0V${HIGH}`}" stroke="#d1006f" stroke-width="${at % 120 ? 0.6 : 1.6}"/>` +
+    `<text x="${across ? 2 : at + 2}" y="${across ? at + 14 : HIGH - 4}" font-size="15" fill="#8a0049">${at}</text>`;
+  const grid = [...Array(13)].map((_, i) => line(i * 60) + (i < 8 ? line(i * 60, true) : "")).join("");
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${WIDE}" height="${HIGH}" viewBox="0 0 ${WIDE} ${HIGH}" font-family="sans-serif"><rect width="${WIDE}" height="${HIGH}" fill="#fff"/>${art}${grid}</svg>\n`;
+}
+
 module.exports = { TRIPS, walk, problems };
 if (require.main === module) {
   const [, , name, mobility] = process.argv;
+  if (name === "room" && mobility) {
+    fs.writeFileSync("steps-room.svg", room(mobility));
+    console.log("The room is in steps-room.svg. Look at it, then delete it.");
+    process.exit(0);
+  }
   if (!TRIPS[name]) {
     console.log("Which one? " + Object.keys(TRIPS).join(", "));
     process.exit(1);
