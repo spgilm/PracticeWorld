@@ -220,15 +220,16 @@ const staffCoursesLife = (() => {
       "Helping someone after a scam",
       "home",
       ["Casey"],
-      "Anyone can be tricked. What you say first decides whether someone tells you the next time.",
+      "Anyone can be tricked. A kind first response can make it easier to ask for help again.",
       [
         "Thank the person for telling you. Don’t ask, “Why did you do that?”",
         "Many scams start with a problem or a prize. Then there is a hurry, and one special way to pay, such as a gift card.",
-        "The number on the screen can be fake. Use the number on the back of the bank card.",
-        "Act the same day. For a card number, call the bank. For a gift card, call the company on it, and keep the card and the receipt.",
-        "For a password, help the person change it. For a Social Security number, go to IdentityTheft.gov together.",
-        "The person makes the call and the decisions. You sit beside them.",
-        "If someone they know took the money, it may be exploitation. Follow your reporting rules, and tell your supervisor."
+        "The caller’s number can be fake. Call the bank now using the number on the card. Ask for a refund for any charges the scammer made.",
+        "For a gift card, call the company on the card now. Keep the card and receipt if you have them. Ask for the money back.",
+        "If they gave away a password, offer help changing it everywhere they used it. Keep new passwords private.",
+        "For a Social Security number, visit IdentityTheft.gov together. The steps depend on whether it was used.",
+        "Ask what help the person wants. They can call, use their bank’s app or ask you to stay with them.",
+        "If you suspect exploitation, follow the reporting rules for your job. Telling a supervisor may be only one step."
       ],
       null,
       {
@@ -242,9 +243,13 @@ const staffCoursesLife = (() => {
           [
             "Ask if she wants to let it ring, and call the number on her card",
             "bank",
-            "Casey lets it ring. The bank stops her card and sends a new one."
+            "Casey lets it ring and calls her bank. The bank stops her card and sends a new one."
           ],
-          ["Show her how to block the number before she calls the bank", "block", "Casey blocks it herself. Then she calls the bank."]
+          [
+            "Offer to sit with her while she calls the bank, then help block the caller if she wants",
+            "block",
+            "Casey calls the number on her card. Then she decides to block the caller."
+          ]
         ),
         fix: q(
           "It’s quiet. The card still works, and the caller has the number.",
@@ -256,14 +261,14 @@ const staffCoursesLife = (() => {
           ["Give it back, say sorry and ask what would help", "told", "“Help me call the bank,” she says."],
           ["Call your supervisor and ask what to do", "repair", "“Give it back now,” your supervisor says. “Then call the bank with her.”"]
         ),
-        bank: end("Casey made the call. She knows that you won’t be angry, so she’ll tell you the next time, too."),
-        block: end("The number is blocked and the card is stopped. Casey did both."),
+        bank: end("Casey made the call. “I’m glad I told you,” she says."),
+        block: end("Casey told the bank right away. She also chose to block the caller."),
         repair: end("Casey has her phone back, and her bank knows. The phone was never the problem.")
       },
       mix([
         [
           "Someone read a gift card number to a caller. What helps most?",
-          ["Call the company on the card right away, and keep the receipt", "Wait a few days", "Buy another card to get the money back"],
+          ["Call the gift card company now. Keep the card and the receipt", "Wait a few days", "Buy another card to get the money back"],
           0,
           "Tell the company it was a scam, and ask for the money back. The sooner, the better."
         ],
@@ -277,7 +282,7 @@ const staffCoursesLife = (() => {
           "After a scam, a coworker wants to take the person’s phone away. What do you say?",
           ["“It’s their phone. Let’s ask what would help.”", "“Good idea. That’s safer.”", "“Only for a month.”"],
           0,
-          "Without a phone, they can’t reach their bank or their friends. A limit like that has to be in the plan."
+          "They may need their phone to reach the bank or someone they trust. Ask before helping."
         ]
       ]),
       ["ftcScammed", "ftcAvoid"]

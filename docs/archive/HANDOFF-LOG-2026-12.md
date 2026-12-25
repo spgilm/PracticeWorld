@@ -4,6 +4,11 @@
 
 This checkpoint covers the transfer from Claude through the Phase 8 Codex passes. [Current main](https://github.com/spgilm/PracticeWorld/commits/main/) and [GitHub Actions](https://github.com/spgilm/PracticeWorld/actions/workflows/test.yml?query=branch%3Amain) take priority over this snapshot. Read [CLAUDE.md](../../CLAUDE.md) for working preferences and [the full roadmap](../ROADMAP.md) for decisions.
 
+## Read the scam course · December 24, 2026 (ChatGPT)
+
+- Checked Helping someone after a scam, its other branch and its later scene against the two FTC pages. Contact comes before blocking. Updated Spanish, Brazilian Portuguese and Haitian Creole, pending native review. The earlier staff questions were reviewed with job 12.
+- The café checks passed on 1743585. All ten Look requests fit, including the allergy card at 320 px. Claude confirmed staff practice left Home alone in Spanish. Device speech still needs ears.
+
 ## Order at the counter · December 24, 2026 (ChatGPT)
 
 - Order at the counter is next to At the checkout. All 69 drawings passed. The allergy round links to CDC restaurant guidance and ends at the ingredient and preparation check. My order is wrong opens skill-rest-wrong.

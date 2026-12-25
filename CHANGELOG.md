@@ -4,6 +4,8 @@ The short version for visitors is the [What's new](https://practiceworld.onrende
 
 ## December 24, 2026
 
+- **Helping someone after a scam** has updated examples in all four staff languages. Both paths now put the bank before call blocking. The lesson offers support without taking Casey’s phone or promising how she will feel next time.
+
 - **Order at the counter** lets someone take more time, point to a dish, check an allergy or ask for the order they paid for. They can keep a dish they want or decide to leave.
 
 - **Walk it yourself first** now keeps staff practice out of the player’s recent activities, stickers and counts. If the connection drops, Try again still takes you back to the course question after a choice.
