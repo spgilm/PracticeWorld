@@ -13,3 +13,4 @@ Claude takes these on [the live site](https://practiceworld.onrender.com/) at ph
 | [Cross the street](cross-street.jpg) | Round 1, the first step | 6fbb5ae | December 24, 2026 |
 | [Start my shift](first-shift.jpg) | Round 1, the first step, with Sofia in her power chair | 701dc3a | December 24, 2026 |
 | [Join a group](join-in.jpg) | Round 1, at the table | 701dc3a | December 24, 2026 |
+| [Walk it yourself first](walk-first.jpg) | The course on doctor visits, after coming back from the clinic | 60db853 | December 24, 2026 |

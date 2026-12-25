@@ -552,9 +552,15 @@ function showStaffAcademy(courseId, assignment, part) {
       const opened = [...document.querySelectorAll("dialog[open]")].pop();
       // It may not have loaded, or someone went on meanwhile.
       if (!opened || opened === dialog) return;
+      // A question about it makes sense only after a choice.
+      let chose = false;
+      opened.addEventListener("click", event => {
+        chose ||= !!event.target.closest("[data-tap],[data-action]");
+      });
       opened.addEventListener(
         "close",
         () => {
+          if (!chose) return;
           walked.add(id);
           back();
           if (question.isConnected) question.focus();

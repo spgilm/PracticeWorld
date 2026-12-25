@@ -40,8 +40,14 @@ test("a course offers its activity first, and the question is there on the way b
   const course=page.locator("dialog.staff-academy"), offer=course.locator(".academy-walk"), trip=page.locator("dialog.check-in[open]");
   await expect(offer).toContainText("you can skip it");
   await expect(offer.locator(".academy-walk-after")).toBeHidden();
-  await offer.getByRole("button",{name:"Open “Check in for a visit”"}).click();
+  const start=offer.getByRole("button",{name:"Open “Check in for a visit”"});
+  await start.click();
   await expect(trip).toContainText("Where do you check in?");
+  // Someone who only had a look isn't asked about it.
+  await page.keyboard.press("Escape");
+  await expect(start).toBeFocused();
+  await expect(offer.locator(".academy-walk-after")).toBeHidden();
+  await start.click();
   await trip.locator('[data-tap="desk"]').click();
   await page.keyboard.press("Escape");
   await expect(trip).toHaveCount(0);

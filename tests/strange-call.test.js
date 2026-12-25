@@ -72,3 +72,11 @@ test("no real-looking numbers, dialer links or requests for secrets on a practic
     assert.doesNotMatch(step.message,/PIN|\d/);
   }
 });
+test("someone who was asked for help stays until the end of that round, and nobody comes along uninvited",()=>{
+  const {start,choose}=require("../src/strange-call.js");
+  const go=(round,steps)=>steps.split(" ").reduce((state,id)=>choose(state,id).state,start(round));
+  for(const [round,steps] of [[0,"answer ask"],[0,"answer ask card"],[1,"show"],[1,"show block"],[1,"delete help"],[2,"trust"],[2,"trust bank wallet"],[2,"bank trust"]])
+    assert.equal(go(round,steps).together,true,steps);
+  for(const [round,steps] of [[0,"answer hang"],[0,"answer hang stop"],[1,"delete block"],[2,"bank later wallet"]]) assert.ok(!go(round,steps).together,steps);
+  assert.ok(!go(0,"answer ask stop next").together);
+});

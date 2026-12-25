@@ -23,9 +23,10 @@ const hobbyPlay = (() => {
    * @param {number} floor Where the feet or the wheels are.
    * @param {number} tall How tall the person is standing up.
    * @param {boolean} [sits]
+   * @param {string} [doing] What the hands do or hold: "wave", "phone" (character-props.js).
    */
-  function person(name, x, floor, tall, sits) {
-    const figure = characterIllustration(name),
+  function person(name, x, floor, tall, sits, doing) {
+    const figure = characterIllustration(name, undefined, undefined, undefined, doing),
       s = tall / 650;
     const place = (height, art) =>
       `<g${name === "Player" ? ' data-player="true"' : ""} transform="translate(${x - 120 * s} ${floor - height * s}) scale(${s})">${art}</g>`;

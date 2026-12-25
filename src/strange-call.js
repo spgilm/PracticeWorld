@@ -44,7 +44,7 @@ const strangeCallTrip = (() => {
     }[step];
     return { words, message, last: round === rounds.length - 1 };
   }
-  /** No answer sends anything. A trusted person can help with the call or join after it. */
+  /** No answer sends anything. A trusted person can help with the call or join after it, and then stays (`together`). */
   function choose(state, id) {
     const go = (step, changes) => ({ state: { ...state, step, ...changes } }),
       stay = note => ({ state, note }),
@@ -56,7 +56,7 @@ const strangeCallTrip = (() => {
         break;
       case "pin":
         if (id === "tell") return stay("Keep your PIN private. You can hang up.");
-        if (id === "hang" || id === "ask") return go("verify", { asked: id === "ask" });
+        if (id === "hang" || id === "ask") return go("verify", { asked: id === "ask", together: id === "ask" });
         break;
       case "verify":
         if (id === "stop") return done("silent");
@@ -65,21 +65,21 @@ const strangeCallTrip = (() => {
         break;
       case "prize":
         if (id === "buy") return stay("A real prize costs nothing. Don’t buy a gift card to get it.");
-        if (id === "delete" || id === "show") return go("repeat", { deleted: id === "delete" });
+        if (id === "delete" || id === "show") return go("repeat", { deleted: id === "delete", together: id === "show" });
         break;
       case "repeat":
         if (id === "block") return done("blocked");
-        if (id === "help") return done("helped");
+        if (id === "help") return go("done", { ending: "helped", together: true });
         break;
       case "shared":
-        if (id === "trust") return go("bank");
+        if (id === "trust") return go("bank", { together: true });
         if (id === "bank") return go("trust");
         break;
       case "bank":
         if (id === "bank") return go("mail");
         break;
       case "trust":
-        if (id === "trust" || id === "later") return go("mail");
+        if (id === "trust" || id === "later") return go("mail", { together: id === "trust" });
         break;
       case "mail":
         if (id === "wallet") return done("safe");

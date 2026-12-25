@@ -88,13 +88,15 @@ function openStrangeCall() {
     rect(-74, -42, 148, 84, red, 11) + rect(-53, -42, 18, 84, gold, 0) + rect(-74, -19, 148, 13, gold, 0) + text(15, 27, "Gift", 29, white);
   /** The sender's claim stays inside the device. The trusted bank is only shown after the player seeks it out. */
   function phone(head, art, caption) {
+    // Some devices have a wide font. A longer line gets a little smaller, so it stays on the screen of the phone.
+    const size = (words, usual) => (words.length > 12 ? Math.round(usual * 0.86) : usual);
     return (
       rect(220, 12, 357, 328, ink, 38) +
       rect(232, 24, 333, 304, "#e6f5f4", 27) +
       rect(345, 32, 107, 11, ink) +
-      text(398, 86, head, 36) +
+      text(398, 86, head, size(head, 36)) +
       art +
-      text(398, 297, caption, 32)
+      text(398, 297, caption, size(caption, 32))
     );
   }
   function display() {
@@ -110,7 +112,7 @@ function openStrangeCall() {
       case "pin":
         return phone("Unknown", hobbyPlay.bubble("Your PIN?", 276, 140, 244, 398, 229), "Caller says “Bank”");
       case "verify":
-        return phone("Call ended", at(355, 239, card) + at(507, 241, handset, 0.63), "");
+        return phone("Call ended", at(355, 205, card) + at(507, 207, handset, 0.63), "") + at(180, 292, locked, 0.8);
       case "prize":
         return phone("“You won $500!”", at(399, 175, gift), "“Buy a gift card”");
       case "repeat":
@@ -149,9 +151,21 @@ function openStrangeCall() {
         return phone("Blocked", at(398, 169, barred), "No payment");
     }
   }
-  /** Keep the player and the practice label in sight even on a direct round. */
+  /**
+   * Keep the player and the practice label in sight even on a direct round. The large phone is the one in the player's hand.
+   * Someone who was asked for help is there from then on.
+   */
   function scene() {
-    return home + person("Player", 122, 336, 255) + rect(13, 16, 193, 56, ink, 12) + text(110, 55, "Practice", 33, white) + display();
+    const { step, ending, together } = state,
+      calling = step !== "mail" && ending !== "safe";
+    return (
+      home +
+      person("Player", step === "verify" ? 92 : 122, 336, 255, false, calling ? "phone" : undefined) +
+      (together ? person("Nia", 645, 336, 255) : "") +
+      rect(13, 16, 193, 56, ink, 12) +
+      text(110, 55, "Practice", 33, white) +
+      display()
+    );
   }
 
   /** Keep the spoken step, request card and picture together when switching rounds. */

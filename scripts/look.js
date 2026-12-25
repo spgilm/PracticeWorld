@@ -80,6 +80,8 @@ async function look(browser, ask, folder) {
       }
     });
   });
+  // The app starts light, also on a dark device. Dark is a setting.
+  if (ask.dark) await page.addInitScript(() => localStorage.setItem("practiceworld.display.v1", JSON.stringify({ theme: "dark", on: [] })));
   await page.goto("http://127.0.0.1:8000/");
   await page.waitForFunction(() => typeof openSearch === "function");
   await page.evaluate(({ larger, contrast, mobility }) => {
