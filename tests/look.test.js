@@ -22,6 +22,7 @@ test("a request that can't work is explained, and the rest goes on",()=>{
 test("the answer can be read without the picture",()=>{
   const {asks}=L.clean([{picture:"table",open:"tile:join-in",press:["[data-tap=over]"],width:320,larger:true,mobility:"power-chair"}]);
   const words=L.answer({ask:asks[0],seen:{title:"Join a group",words:"You’re at the table.",areas:["Hi 60×80"],focus:""},said:[]});
-  for(const part of ["320 by 844","Larger text","a power chair","[data-tap=over]","You’re at the table.","Hi 60×80","Nothing spills out"]) assert.ok(words.includes(part),part);
+  for(const part of ["asked the voice for nothing","320 by 844","Larger text","a power chair","[data-tap=over]","You’re at the table.","Hi 60×80","Nothing spills out"]) assert.ok(words.includes(part),part);
   assert.match(L.answer({ask:asks[0],seen:{title:"",words:"",areas:[],focus:""},said:["Couldn't press it"]}),/\*\*Couldn't press it\*\*/);
+  assert.match(L.answer({ask:asks[0],seen:{title:"",words:"",areas:[],focus:"",asked:["No, thanks.","Sure."]},said:[]}),/to read: “No, thanks\.” · “Sure\.”/);
 });

@@ -24,6 +24,12 @@ test("a service dog can sit beside a wheelchair, and close-ups move with where t
   assert.equal(box.crop(figure({mobility:"power-chair"}),"0 0 240 248").attrs.viewBox,"0 182 240 248");
   assert.equal(box.crop(figure({build:"short"}),"0 0 240 248").attrs.viewBox,"0 80 240 248"); assert.equal(box.crop(figure(),"0 0 240 248").attrs.viewBox,"0 0 240 248");
 });
+test("a power chair looks like one: a joystick, and no big wheels to push",()=>{
+  const rims=/ry="112"/, power=figure({mobility:"power-chair"}).innerHTML, manual=figure({mobility:"wheelchair"}).innerHTML;
+  assert.match(power,/joystick/); assert.doesNotMatch(power,rims);
+  assert.match(manual,rims); assert.doesNotMatch(manual,/joystick/);
+  assert.match(box.draw("Sofia","listening").innerHTML,/joystick/,"Sofia uses a power chair");
+});
 test("brows and beards keep their own color under a head covering",()=>{
   for(const style of ["hijab","turban"]){ const art=figure({style,hair:"purple",facial:"beard"}).innerHTML; assert.ok(art.includes("#2b2326")); assert.ok(art.includes("#7755aa")); }
 });

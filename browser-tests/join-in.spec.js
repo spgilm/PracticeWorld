@@ -28,6 +28,8 @@ test("Join a group on a 390 pixel phone",async({page})=>{
   }
   await tap("watch");
   await expect(say).toContainText("when you’re ready");
+  // The first game earns a sticker. Its card would lie over the choices, so it waits until the window closes.
+  await expect(page.locator(".sticker-card")).toHaveCount(0);
   await tap("over take");
   await expect(say).toContainText("Ask first");
   await tap("card drink back watch");
@@ -48,6 +50,9 @@ test("Join a group on a 390 pixel phone",async({page})=>{
   await tap("next");
   await expect(story).toHaveCount(0);
   await expect(say).toContainText("Three people");
+  await page.keyboard.press("Escape");
+  await expect(screen).toHaveCount(0);
+  await expect(page.locator(".sticker-card")).toContainText("Game on");
 });
 
 test("Join a group by keyboard with reduced motion",async({page})=>{

@@ -90,14 +90,20 @@ const hobbyPlay = (() => {
    * @param {number} toY
    */
   function bubble(words, x, y, w, toX, toY) {
-    const near = (v, low, high) => Math.min(high, Math.max(low, v)),
-      side = toX > x + w || toX < x;
-    const at = side ? [toX < x ? x : x + w, near(toY, y + 26, y + 38)] : [near(toX, x + 34, x + w - 34), toY < y ? y : y + 64];
-    const [dx, dy] = side ? [0, 13] : [13, 0];
+    const near = (v, low, high) => Math.min(high, Math.max(low, v));
+    // The tail leaves from the edge that faces them. It is short, and never so flat that it turns into a sliver.
+    const beside = toX < x || toX > x + w;
+    const down = toY > y + (beside ? 78 : 32) ? 1 : !beside || toY < y - 14 ? -1 : 0,
+      right = toX > x + w / 2 ? 1 : -1;
+    const from = down ? [near(toX, x + 34, x + w - 34), down > 0 ? y + 64 : y] : [right > 0 ? x + w : x, near(toY, y + 24, y + 40)];
+    const tip = down
+      ? [from[0] + near(toX - from[0], -32, 32), from[1] + down * near(Math.abs(toY - from[1]), 14, 38)]
+      : [from[0] + right * near(Math.abs(toX - from[0]), 20, 34), from[1] + near(toY - from[1], -14, 14)];
+    const [dx, dy] = down ? [13, 0] : [0, 13];
     return (
-      `<path d="M${at[0] - dx} ${at[1] - dy}L${toX} ${toY}L${at[0] + dx} ${at[1] + dy}Z" fill="#fff" stroke="#18364a" stroke-width="5" stroke-linejoin="round"/>` +
+      `<path d="M${from[0] - dx} ${from[1] - dy}L${tip[0]} ${tip[1]}L${from[0] + dx} ${from[1] + dy}Z" fill="#fff" stroke="#18364a" stroke-width="5" stroke-linejoin="round"/>` +
       `<rect x="${x}" y="${y}" width="${w}" height="64" rx="20" fill="#fff" stroke="#18364a" stroke-width="5"/>` +
-      `<path d="M${at[0] - dx * 0.8} ${at[1] - dy * 0.8}L${at[0] + dx * 0.8} ${at[1] + dy * 0.8}" stroke="#fff" stroke-width="7"/>` +
+      `<path d="M${from[0] - dx * 0.8} ${from[1] - dy * 0.8}L${from[0] + dx * 0.8} ${from[1] + dy * 0.8}" stroke="#fff" stroke-width="7"/>` +
       `<text x="${x + w / 2}" y="${y + 44}" font-size="33" font-weight="700" fill="#18364a" text-anchor="middle">${words}</text>`
     );
   }

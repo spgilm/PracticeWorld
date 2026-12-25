@@ -1,8 +1,10 @@
 [
   { "picture": "join-in-ask-320", "open": "tile:join-in", "press": ["[data-tap=over]"], "width": 320, "height": 700, "larger": true },
-  { "picture": "join-in-table", "open": "tile:join-in" },
+  { "picture": "join-in-hug", "open": "tile:join-in", "press": [".trip-rounds summary", "My space", "[data-tap=hug]"], "mobility": "power-chair" },
   { "picture": "join-in-no-thanks-chair", "open": "tile:join-in", "press": [".trip-rounds summary", "My space", "[data-tap=no]"], "mobility": "power-chair" },
-  { "picture": "join-in-card", "open": "tile:join-in", "press": [".trip-rounds summary", "My space", "Words I can use"] },
-  { "picture": "first-shift-start", "open": "tile:first-shift" },
-  { "picture": "clinic-card-320", "open": "tile:check-in", "press": ["Words I can use"], "width": 320, "height": 700, "larger": true }
+  { "picture": "no-thanks-listen-off", "open": "tile:join-in", "press": [".trip-rounds summary", "My space", "Words I can use", "Go back", "[data-tap=no]"] },
+  { "picture": "no-thanks-listen-on", "open": "tile:join-in", "listen": true, "press": [".trip-rounds summary", "My space", "Words I can use", "Go back", "[data-tap=no]"] },
+  { "picture": "shift-guess-hear", "open": "tile:first-shift", "press": [".trip-rounds summary", "A job I don’t know", "[data-tap=guess]", "Hear step"], "mobility": "power-chair" },
+  { "picture": "shift-minute-listen-on", "open": "tile:first-shift", "listen": true, "press": [".trip-rounds summary", "Something breaks", "[data-tap=tell]", "[data-tap=minute]"] },
+  { "picture": "shift-minute-listen-off", "open": "tile:first-shift", "press": [".trip-rounds summary", "Something breaks", "[data-tap=tell]", "[data-tap=minute]", "Hear step"] }
 ]

@@ -8,6 +8,10 @@
  *   open   a screen, by its name in browser-tests/routes.js ("tile:…", "page:…", "fn:…", "deep:…")
  *   press  what to press after that, in order: a selector, or the last words of a button
  *   width, height   390 by 844 when left out    larger, contrast, dark   true or false    mobility   "wheelchair" or "power-chair"
+ *   listen          true turns Listen on first
+ *
+ * It has no ears. It writes down what the app asks the voice to read, with a pretend voice. How that sounds, and what a phone's own
+ * screen reader adds, only a person with the phone can tell.
  */
 const MOST = 12;
 /** Fills in what is missing and says what can't be done, in words for the one who asked. */
@@ -33,6 +37,7 @@ function clean(list) {
         larger: a.larger === true,
         contrast: a.contrast === true,
         dark: a.dark === true,
+        listen: a.listen === true,
         mobility: ["wheelchair", "power-chair"].includes(a.mobility) ? a.mobility : ""
       });
   });
@@ -53,6 +58,28 @@ async function look(browser, ask, folder) {
     said = [];
   page.setDefaultTimeout(8000);
   page.on("pageerror", error => said.push("Error on the page: " + error.message));
+  // A pretend voice. It reads at once and remembers the words.
+  await page.addInitScript(() => {
+    globalThis.asked = [];
+    const speak = u => {
+      globalThis.asked.push(u.text);
+      setTimeout(() => {
+        u.onstart?.();
+        u.onend?.();
+      }, 30);
+    };
+    const voices = [{ localService: true, lang: "en-US", voiceURI: "pretend", name: "Pretend", default: true }];
+    Object.defineProperty(globalThis, "speechSynthesis", {
+      value: { getVoices: () => voices, cancel() {}, pause() {}, resume() {}, addEventListener() {}, removeEventListener() {}, speak }
+    });
+    Object.defineProperty(globalThis, "SpeechSynthesisUtterance", {
+      value: class {
+        constructor(text) {
+          this.text = text;
+        }
+      }
+    });
+  });
   await page.goto("http://127.0.0.1:8000/");
   await page.waitForFunction(() => typeof openSearch === "function");
   await page.evaluate(({ larger, contrast, mobility }) => {
@@ -60,6 +87,7 @@ async function look(browser, ask, folder) {
     if (contrast) document.body.classList.add("high-contrast-play");
     if (mobility) globalThis.practiceAvatarProfile = { ...avatarKit.sanitize(globalThis.practiceAvatarProfile), mobility };
   }, ask);
+  if (ask.listen) await page.locator("#audio-start").click();
   const opened = await routes.open(page, ask.open);
   if (opened !== true) said.push("This screen didn't open: " + ask.open + " " + (opened || ""));
   for (const press of ask.press) {
@@ -90,9 +118,12 @@ async function look(browser, ask, folder) {
       focus:
         document.activeElement === document.body
           ? ""
-          : (document.activeElement.textContent || document.activeElement.id).trim().slice(0, 60)
+          : document.activeElement.matches("dialog")
+            ? "the window itself"
+            : (document.activeElement.textContent || document.activeElement.id).replace(/\s+/g, " ").trim().slice(0, 60)
     };
   });
+  seen.asked = await page.evaluate(() => globalThis.asked);
   for (const line of await page.evaluate(spills)) said.push("Spills out: " + line);
   for (const line of await page.evaluate(crowded)) said.push("Looks tight: " + line);
   await context.close();
@@ -106,6 +137,7 @@ function answer({ ask, seen, said }) {
     ask.larger && "Larger text",
     ask.contrast && "high contrast",
     ask.dark && "dark look",
+    ask.listen && "Listen on",
     ask.mobility && "the player uses a " + ask.mobility.replace("-", " ")
   ].filter(Boolean);
   const lines = [
@@ -116,6 +148,11 @@ function answer({ ask, seen, said }) {
   if (seen.words) lines.push("The words: " + seen.words);
   if (seen.areas.length) lines.push("Touch areas in pixels: " + seen.areas.join(" · "));
   if (seen.focus) lines.push("Focus is on: " + seen.focus);
+  lines.push(
+    seen.asked?.length
+      ? "The app asked the voice to read: " + seen.asked.map(t => `“${t}”`).join(" · ")
+      : "The app asked the voice for nothing."
+  );
   lines.push(...(said.length ? said.map(line => "**" + line + "**") : ["Nothing spills out or looks tight."]));
   return `## ${ask.picture}\n\n![${seen.title || ask.picture}](${ask.picture}.jpg)\n\n` + lines.map(line => "- " + line + "\n").join("");
 }

@@ -131,7 +131,7 @@ function openJoinIn() {
     let art = room + table(step === "deal" || ending === "play", ending === "play");
     const visitor = person("Player", distant ? 88 : 206, 338, 240);
     art += visitor;
-    if (step === "table") art += bubble("Can I join?", 303, 278, 232, 419, 354);
+    if (step === "table") art += bubble("Can I join?", 290, 278, 258, 419, 354);
     if (step === "invite") {
       art += bubble("Next round!", 334, 16, 278, 461, 93) + at(78, 280, cup);
       art +=

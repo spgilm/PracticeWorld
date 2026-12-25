@@ -4,6 +4,8 @@ The short version for visitors is the [What's new](https://practiceworld.onrende
 
 ## December 24, 2026
 
+- **A power chair looks like one now**, with a headrest, a joystick and thick wheels. It's the same everywhere: in the avatar studio, for Sofia, and in every picture. A new sticker no longer lies over the choices in a picture trip. It comes when the window closes.
+
 - **The trips in the plans for supporters** now include all eight picture trips. Supporters can help someone find a round, wait for their choice and offer to try one step together.
 
 - **Join a group** is on People. Watch a card game, ask to join, make other plans or choose how to greet Kofi. Practice keeping your address private without entering it.

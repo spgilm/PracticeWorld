@@ -58,7 +58,24 @@ const stickerView = (() => {
     }
     card.append(box);
   }
+  let waiting = [];
   function show(ids) {
+    // A picture trip fills its window, so the card would lie over the choices. New stickers wait until it closes.
+    const trip = document.querySelector("dialog[open] .trip-row")?.closest("dialog");
+    if (trip) {
+      if (!waiting.length)
+        trip.addEventListener(
+          "close",
+          () => {
+            const all = waiting;
+            waiting = [];
+            show(all);
+          },
+          { once: true }
+        );
+      waiting.push(...ids);
+      return;
+    }
     const mode = celebrate.get();
     const names = ids.map(id => B.find(id).title);
     announce((names.length > 1 ? "New stickers: " : "New sticker: ") + names.join(", ") + ".");

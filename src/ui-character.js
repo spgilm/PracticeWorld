@@ -260,7 +260,20 @@ function characterIllustration(name, pose = "listening", outfit, draft, doing) {
     <rect x="54" y="622" width="56" height="18" rx="8" fill="${shoes}"/><rect x="130" y="622" width="56" height="18" rx="8" fill="${shoes}"/>
     ${[70,170].map(x=>`<ellipse cx="${x}" cy="652" rx="9" ry="12" fill="#1d2633"/>`).join("")}
     <path d="M22 502H66M174 502H218" stroke="${frame}" stroke-width="10" stroke-linecap="round"/>`;
-  const powerParts=power?'<rect x="64" y="548" width="112" height="46" rx="8" fill="#26303c"/><rect x="186" y="470" width="12" height="34" rx="4" fill="#1b222b"/><circle cx="192" cy="466" r="8" fill="#c0563f"/>':"";
+  // A power chair, seen from the front: a headrest, a wide back, two thick drive wheels, a motor box and one footplate.
+  const powerChair=`<path d="M57 232Q57 218 71 218H169Q183 218 183 232V276Q183 290 169 290H71Q57 290 57 276Z" fill="${frame}"/><path d="M112 286H128V334H112Z" fill="${rim}"/>
+    <path d="M38 352Q38 322 68 322H172Q202 322 202 352V540H38Z" fill="${frame}"/><path d="M48 356Q48 334 70 334H170Q192 334 192 356V530H48Z" fill="#46566a"/>
+    ${[4,196].map(x=>`<rect x="${x}" y="580" width="40" height="76" rx="15" fill="#1d2633"/><path d="M${x+9} 598H${x+31}M${x+9} 614H${x+31}M${x+9} 630H${x+31}" stroke="#52606f" stroke-width="5" stroke-linecap="round"/>`).join("")}
+    <path d="M46 560Q46 546 60 546H180Q194 546 194 560V612Q194 632 174 632H66Q46 632 46 612Z" fill="#2f6690"/><path d="M58 612Q60 622 70 622H170Q180 622 182 612" fill="none" stroke="#9cc6e0" stroke-width="4" stroke-linecap="round"/>`;
+  const powerSeat=`<path fill="${frame}" d="M34 520H206V540H34Z"/>
+    <path fill="${trousers}" d="M50 500H190L198 572Q120 586 42 572Z"/>
+    <path fill="${trousers}" d="M56 566H106L101 628H62ZM134 566H184L178 628H139Z"/>
+    <path fill="#071524" opacity=".28" d="M50 500H190L194 528Q120 540 46 528ZM92 566H106L101 628H90ZM170 566H184L178 628H166Z"/>
+    <path d="M52 644H188" stroke="${frame}" stroke-width="13" stroke-linecap="round"/>
+    <rect x="54" y="622" width="56" height="18" rx="8" fill="${shoes}"/><rect x="130" y="622" width="56" height="18" rx="8" fill="${shoes}"/>`;
+  // In front of the arms: the armrests the hands lie on, and the joystick beside one hand.
+  const powerFront=`<rect x="6" y="566" width="44" height="17" rx="8" fill="${frame}"/><rect x="190" y="566" width="44" height="17" rx="8" fill="${frame}"/>
+    <g class="joystick"><rect x="214" y="550" width="22" height="20" rx="6" fill="#1b222b"/><path d="M225 552V536" stroke="#1b222b" stroke-width="6"/><circle cx="225" cy="530" r="9" fill="#c0563f"/></g>`;
   const guideDog=accessory==="guide-dog"&&!seated?`<g class="guide-dog"><path d="M205 388L184 566M213 388L196 566" stroke="#3a2a1e" stroke-width="5" stroke-linecap="round"/><g transform="translate(-78 -228) scale(1.35)">
     <ellipse cx="182" cy="612" rx="42" ry="21" fill="#c98b4b"/><circle cx="216" cy="590" r="16" fill="#c98b4b"/><path d="M224 580L236 596L226 600Z" fill="#8a5a2e"/>
     <path d="M150 626V652M166 628V652M196 628V652M210 624V652" stroke="#a8713b" stroke-width="7" stroke-linecap="round"/><path d="M142 606Q128 596 126 584" stroke="#c98b4b" stroke-width="6" fill="none" stroke-linecap="round"/>
@@ -274,7 +287,7 @@ function characterIllustration(name, pose = "listening", outfit, draft, doing) {
   if(traits.build==="short"&&!seated) svg.dataset.short="true";
   const small=traits.build==="short"&&!seated, wrap=art=>small?'<g transform="translate(16.8 91.6) scale(.86)">'+art+"</g>":art;
   svg.innerHTML=seated
-    ? shadow+chairBack+powerParts+seatedLegs+'<g class="seated-upper" transform="translate(0 182)">'+body+upper+"</g>"+face+"</g>"+serviceDog
+    ? shadow+(power?powerChair+powerSeat:chairBack+seatedLegs)+'<g class="seated-upper" transform="translate(0 182)">'+body+upper+"</g>"+face+"</g>"+(power?powerFront:"")+serviceDog
     : wrap(shadow+body+legs+upper+"</g>"+face+walkWith+guideDog+serviceDog);
 
   return svg;

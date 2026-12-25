@@ -77,3 +77,14 @@ test("every round opens directly with the same instruction, choices and request 
     });
   }
 });
+
+test("the tail of a speech bubble stays short and is never a sliver",()=>{
+  const {bubble}=require("../src/ui-hobby-play.js"), x=240,y=120,w=200;
+  for(let toX=0;toX<=720;toX+=30) for(let toY=0;toY<=430;toY+=10){
+    const tail=bubble("Sure.",x,y,w,toX,toY).match(/d="M([\d.-]+) ([\d.-]+)L([\d.-]+) ([\d.-]+)L([\d.-]+) ([\d.-]+)Z"/).slice(1).map(Number);
+    const [ax,ay,tx,ty,bx,by]=tail, wide=Math.hypot(bx-ax,by-ay), high=Math.abs((bx-ax)*(ay-ty)-(ax-tx)*(by-ay))/wide;
+    const at=toX+","+toY;
+    assert.ok(high>=14&&high<=38,"the tail is "+high+" high for "+at);
+    assert.ok(tx<x||tx>x+w||ty<y||ty>y+64,"the tail stays inside the bubble for "+at);
+  }
+});
