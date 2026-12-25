@@ -62,7 +62,7 @@ const planMeetingTrip = (() => {
         return {
           words:
             (how === "draw" ? "Jamie draws you, your street and your town." : "“Right. Easy words,” says Jamie.") +
-            " “What do you want to do more?” Now you know what she’s asking.",
+            " “What do you want to do more often?”",
           choices: [
             ["films", "Movies", "See more movies"],
             ["friends", "Friends", "See my friends more"],
@@ -72,7 +72,8 @@ const planMeetingTrip = (() => {
         };
       case "sign":
         return {
-          words: "“Your plan is ready. Can you sign here?” asks Jamie. It has nine pages. You haven’t read them.",
+          words:
+            "“Your plan is ready. Can you sign here?” asks Jamie. You haven’t read the nine pages yet. Signing means you agree to the plan.",
           choices: [
             ["read", "Read it", "Read it together first"],
             ["home", "Take it home", "Take it home first"],
@@ -107,14 +108,14 @@ const planMeetingTrip = (() => {
             like: "“So Drew thinks it’s too loud, and you like it,” says Jamie. She writes down what you said.",
             loud: "“Would headphones help?” asks Drew. This time he asks you.",
             unsure: "“That’s fine,” says Jamie. She leaves that line empty.",
-            after: "“Thank you for telling me,” says Jamie. You change the line together.",
+            after: "“Thank you for telling me,” says Jamie. You change the line together. You can decide about the bus later.",
             films: "“More movies,” writes Jamie. Those are your words.",
             friends: "“See my friends more,” writes Jamie. Those are your words.",
             same: "“Keep it like it is,” writes Jamie. That’s a plan, too.",
             change: "Jamie takes it out. “What would you like on Tuesdays?” You can sign when it’s right.",
             notyet: "“Then we aren’t finished,” says Jamie. “How about Friday?”",
             call: signed
-              ? "“Sure, we can still change it,” says Jamie. “I’m glad you called.”"
+              ? "“Let’s look at page four together,” says Jamie. “We can still change it.”"
               : "“I’m glad you read it,” says Jamie. She takes bowling out.",
             write: "You write a big “No” next to bowling. You’ll show it to Jamie.",
             friend: "Nia reads it with you. She finds a good page, too: “Loves to cook.” Tomorrow you’ll call Jamie."

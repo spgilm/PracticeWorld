@@ -20,3 +20,14 @@ test("the same search by keyboard",async({page})=>{
   await press("bag think sofa same next back stay next quiet stop");
   await expect(say).toContainText("Your number is stopped");
 });
+
+test("no number to remember, and the question goes to Nia",async({page})=>{
+  const {tap,say}=await openTrip(page,"lost-phone","openLostPhone");
+  await tap("think sofa same next desk none note");
+  await expect(say).toContainText("show Rosa a note");
+  await expect(say).toContainText("At four, Nia walks in");
+  await tap("next who");
+  await expect(say).toContainText("Nia doesn’t know the number");
+  await tap("quiet");
+  await expect(say).toContainText("stop service");
+});

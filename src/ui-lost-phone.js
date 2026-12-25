@@ -6,11 +6,10 @@ function openLostPhone(round) {
     { ink, paper, gold, teal, red, rect, circle, line, words, room, chair, card, says, bigPhone, message, reply } = tripArt,
     onWheels = playerWheels(),
     blue = "#3f6fa8";
-  const star = (x, y, s) =>
-    `<path d="M0-20L6-7 20-6 9 4 13 18 0 10-13 18-9 4-20-6-6-7Z" transform="translate(${x} ${y}) scale(${s})" fill="${gold}"/>`;
+  const star = `<path d="M0-20L6-7 20-6 9 4 13 18 0 10-13 18-9 4-20-6-6-7Z" transform="translate(34 66)" fill="${gold}"/>`;
   /** The lost phone, from the back: blue with a star, the same in every round. */
   const mine = (x, y, s = 1) =>
-    `<g transform="translate(${x} ${y}) scale(${s})">${rect(0, 0, 66, 112, ink, 13)}${rect(5, 5, 56, 102, blue, 9)}${rect(12, 12, 20, 20, ink, 6)}${star(34, 66, 1)}</g>`;
+    `<g transform="translate(${x} ${y}) scale(${s})">${rect(0, 0, 66, 112, ink, 13)}${rect(5, 5, 56, 102, blue, 9)}${rect(12, 12, 20, 20, ink, 6)}${star}</g>`;
   /** The same phone from the front, open: a dog in a hat. */
   const opened = (x, y) =>
     rect(x, y, 106, 180, ink, 20) +
@@ -119,30 +118,27 @@ function openLostPhone(round) {
         line("M490 180v36", ink, 5)
       );
     if (ending === "lock") return library + person("Player", 170, 339, 243) + computer;
-    if (ending === "stay" || ending === "later")
+    if (["stay", "work", "note", "later"].includes(ending))
       return (
         library +
         person("Nia", 420, 339, 243, false, "wave") +
         person("Player", 280, 339, 243) +
+        (ending === "note" ? card(16, 160, 166, "Nia at 4") : "") +
         says(ending === "later" ? "Let’s go home." : "There you are!", 420, 98)
       );
     return (
       library +
       desk("Rosa") +
       person("Player", 270, 339, 243) +
-      (step === "called" || ending === "work" ? calling(270) : cord) +
+      (step === "called" ? calling(270) : cord) +
       (step === "called" && how === "card" ? card(24, 176, 178, "555-0148") : "") +
       (ending === "number" ? card(316, 128, 144, "555-0148") : "") +
       says(
-        ending === "work"
-          ? "I’m at the library."
-          : ending === "number"
-            ? "I’ll call Nia."
-            : { desk: "Do you want to call?", none: "Who knows Nia?", called: "I’ll find you!" }[step],
-        // Nia's words come out of the receiver. The player's own come from the player.
-        step === "called" ? 312 : ending === "work" ? 270 : 566,
-        onWheels && (step === "called" || ending === "work") ? 160 : 98,
-        onWheels && (step === "called" || ending === "work") ? 56 : 6
+        ending === "number" ? "I’ll call Nia." : { desk: "Do you want to call?", none: "We can wait.", called: "I’ll find you!" }[step],
+        // Nia's words come out of the receiver. Rosa speaks from behind the desk.
+        step === "called" ? 312 : 566,
+        onWheels && step === "called" ? 160 : 98,
+        onWheels && step === "called" ? 56 : 6
       )
     );
   }
@@ -153,7 +149,7 @@ function openLostPhone(round) {
     const nia = home + person("Player", 104, onWheels ? 338 : 339, 246, false, ["message", "hurry"].includes(step) ? "think" : undefined);
     if (step === "message") return nia + bigPhone("Unknown number", "#6d7f8c", message(92, ["We found your phone!", "Send the PIN."]));
     if (step === "hurry")
-      return nia + bigPhone("Unknown number", "#6d7f8c", reply(84, "Who is this?") + message(156, ["Hurry!", "Just the PIN."]));
+      return nia + bigPhone("Unknown number", "#6d7f8c", message(84, ["We found it."]) + message(156, ["Hurry!", "Just the PIN."]));
     if (step === "still") return home + person("Player", 210, 339, 243, false, "shrug") + person("Nia", 330, 339, 243);
     if (step === "library")
       return (

@@ -1,6 +1,6 @@
 /** staff-courses-life.js — Five staff courses about everyday life: money, changing staff, couples who live together, help after a scam, and fire
  * safety at home.
- * staff-academy.js calls add() with its own helpers. Sources read December 23, 2026, the two from the FTC on December 24, and the three about fire on December 25.
+ * staff-academy.js calls add() with its own helpers. Sources read December 23, 2026, the two from the FTC on December 24, and the four about fire on December 25.
  * Training practice only; not a certification, and not financial or legal advice. */
 const staffCoursesLife = (() => {
   "use strict";
@@ -28,6 +28,10 @@ const staffCoursesLife = (() => {
     usfaAlarms: [
       "U.S. Fire Administration · Smoke alarms",
       "https://www.usfa.fema.gov/prevention/home-fires/prepare-for-fire/smoke-alarms/"
+    ],
+    usfaEscape: [
+      "U.S. Fire Administration · Home fire escape plans",
+      "https://www.usfa.fema.gov/prevention/home-fires/prepare-for-fire/home-fire-escape-plans/"
     ],
     maineFire: [
       "Maine State Fire Marshal · Fire safety tips for people with disabilities",
@@ -310,10 +314,10 @@ const staffCoursesLife = (() => {
       [
         "Make the escape plan with the person, around what they can do. Write down who helps, and what happens when no staff is there.",
         "Put smoke alarms on every level, inside each bedroom and outside the place where people sleep. Test them every month.",
-        "Some people won’t hear an alarm. Theirs can flash, or shake the bed or the pillow.",
+        "A light can warn someone who is awake. For sleep, ask about a pad that shakes the bed or pillow when the alarm sounds.",
         "Know two ways out of every room. Check that a walker or a wheelchair fits through both.",
         "Practice the way out twice a year, and agree on a place to meet outside.",
-        "If cooking sets off an alarm, press the hush button and open a window. Leave the battery in.",
+        "Only if you know it’s burnt food and there’s no fire, open a window and press the hush button. Leave the battery in. If unsure, get out now.",
         "In a fire, get out and stay out. Call 911 from outside. Nobody goes back in for a phone or anything else."
       ],
       null,
@@ -328,16 +332,20 @@ const staffCoursesLife = (() => {
           ["Hang it up again while he’s out", "fix", "That evening, it screams again. Harjit pulls it down."]
         ),
         told: q(
-          "The empty hook is right above the toaster. The alarm has a hush button.",
+          "The alarm was above the toaster. Harjit finds the instructions for his battery alarm.",
           [
-            "Ask Harjit where it bothers him less, and call the landlord together",
+            "Ask Harjit what he wants to change and call the landlord together now",
             "moved",
-            "“By the hallway,” says Harjit. He makes the call, and you hang the alarm up until then."
+            "“I want to make toast in peace,” says Harjit. The landlord comes right over."
           ],
-          ["Show him the hush button, and hang the alarm up together", "hush", "“So I don’t have to pull it down,” says Harjit."]
+          [
+            "Read with him where to put it and when to use the hush button",
+            "hush",
+            "“Only if I know it’s just the toast,” says Harjit. “If I’m not sure, I get out.”"
+          ]
         ),
         fix: q(
-          "It’s quiet now. If there’s a fire tonight, nothing will wake him.",
+          "It’s quiet now. An alarm in a drawer may not warn Harjit in time.",
           ["Say you’re sorry, and ask what the noise is like for him", "told", "“It hurts,” says Harjit. He gets the alarm."],
           ["Tell him that he has to live with the noise", "lost", "“Then it stays in the drawer,” says Harjit."]
         ),
@@ -347,19 +355,21 @@ const staffCoursesLife = (() => {
           [
             "Call your supervisor and ask what to do tonight",
             "repair",
-            "“He needs a working alarm tonight,” says your supervisor. “Ask him where it can hang.”"
+            "“Ask Harjit if we can call the landlord together now,” says your supervisor."
           ]
         ),
-        moved: end("The landlord moves the alarm a few feet away from the kitchen. Harjit tests it on the first of every month."),
-        hush: end("The alarm stays up, and Harjit knows how to quiet it. Next, he shows you both ways out."),
-        repair: end("Harjit picks a spot by the bedroom, and the alarm works tonight. Tomorrow you call the landlord together.")
+        moved: end("The landlord follows the instructions and installs it away from the kitchen. Harjit tests it now and every month."),
+        hush: end("You follow the instructions together to install and test the alarm. Harjit shows you both ways out."),
+        repair: end(
+          "Harjit makes the call. The landlord installs the alarm as the instructions say. They test it together before you leave."
+        )
       },
       mix([
         [
           "Someone takes out their hearing aids at night. What helps them notice a fire?",
-          ["An alarm that shakes the bed or flashes", "Staff who look in every hour", "A louder doorbell"],
+          ["A pad that shakes the bed when the smoke alarm sounds", "Staff who look in every hour", "A louder doorbell"],
           0,
-          "These start when the smoke alarm sounds. Staff who look in every hour take away a person’s privacy."
+          "Ask what will wake the person. A flashing light alone may not wake someone who is asleep."
         ],
         [
           "It’s time to test the alarms, and loud noise hurts someone. What do you do first?",
@@ -372,9 +382,15 @@ const staffCoursesLife = (() => {
           ["“Stay with me. We’ll use another phone.”", "“Wait here. I’ll get it.”", "“Go, but hurry.”"],
           0,
           "Nobody goes back in, staff included. A neighbor can call 911."
+        ],
+        [
+          "The alarm sounds while you cook. You don’t know why. The exit is clear. What comes first?",
+          ["Get out now and call 911 from outside", "Press the hush button first", "Look for the smoke first"],
+          0,
+          "Cooking can start a fire. If you’re unsure, leave right away and stay outside."
         ]
       ]),
-      ["usfaDisability", "usfaAlarms", "maineFire"]
+      ["usfaDisability", "usfaAlarms", "maineFire", "usfaEscape"]
     );
   }
   return { sources, add };

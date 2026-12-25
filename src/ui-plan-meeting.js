@@ -99,7 +99,7 @@ function openPlanMeeting(round) {
   /** Round 1: two people talk to each other. When Jamie hears it, she moves her chair across the picture. */
   function talkedAbout({ step, ending, how }) {
     if (ending === "after")
-      return hall + across("Jamie", 560) + table(440) + seated(120) + busNote(250, 112, "yes") + says("Thank you.", 560);
+      return hall + across("Jamie", 560) + table(440) + seated(120) + busNote(250, 112, "empty") + says("Thank you.", 560);
     if (step !== "turned" && step !== "done")
       return (
         hall +

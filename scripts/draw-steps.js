@@ -25,6 +25,7 @@ const TRIPS = {
       "think sofa loud next minute desk know number next quiet stop",
       "ring sofa same next desk none work next quiet wait go photo",
       "ring sofa same next desk none stay",
+      "think sofa same next desk none note",
       "ring sofa same next desk know later"
     ]
   },
@@ -43,13 +44,18 @@ const TRIPS = {
     also: [
       "light else beeps say little next corner other phones other breaks other next go water talk",
       "light say some next breaks more corner more ask next card back",
-      "radio say lot next corner keep next go stay home"
+      "radio say lot next corner keep next go stay home",
+      "light say some next phones more corner other breaks ask"
     ]
   },
   myRide: {
     open: "openMyRide",
     presses: "mine who in buckle next check no inside next down keep ask",
-    also: ["mine card in buckle next who no tell next phones talk share", "mine who in buckle next who check inside next down quiet out"]
+    also: [
+      "mine card in buckle next who no tell next phones talk share",
+      "mine who in buckle next who check inside next down quiet out",
+      "mine who skip"
+    ]
   },
   planMeeting: {
     open: "openPlanMeeting",

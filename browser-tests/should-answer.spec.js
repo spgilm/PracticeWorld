@@ -9,7 +9,11 @@ test("closing the page, keeping the code and taking a picture down",async({page}
   await expect(say).toContainText("You didn’t pay");
   await tap("report next send");
   await expect(say).toContainText("like a key");
-  await tap("no call warn");
+  await tap("no");
+  await expect(say).toContainText("You don’t reply");
+  await tap("call");
+  await expect(say).toContainText("number you already have");
+  await tap("warn");
   await expect(say).toContainText("almost sent mine");
   await tap("next other yes all down");
   await expect(say).toContainText("takes it down the same day");

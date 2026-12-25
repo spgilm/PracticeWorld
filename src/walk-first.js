@@ -140,16 +140,16 @@ const walkFirst = (() => {
       "lend-money",
       "Can I borrow some money?",
       "openLendMoney",
-      "What made it hard or easy to answer Alex?",
-      "“I thought we were friends” is hard to hear. Someone you support may say it to you, too. Be kind, and keep your limit.",
+      "How could you answer Alex if you were working as support staff?",
+      "In the activity, Alex is your friend. At work, don’t lend or borrow money. Ask what else might help.",
       1
     ),
     "assistive-tech": trip(
       "lost-phone",
       "Where is my phone?",
       "openLostPhone",
-      "What helped you when your phone was gone?",
-      "A device can hold someone’s words, phone numbers and way home. Plan with the person what to do when it’s gone.",
+      "What could help you get home without your phone?",
+      "A phone may hold someone’s words as well as numbers. Ask what they want to use if it’s lost. Try it together.",
       1
     ),
     privacy: trip(

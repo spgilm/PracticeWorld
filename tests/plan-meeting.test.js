@@ -35,3 +35,10 @@ test("the page links the federal rule and says that a plan can change after sign
   const ui=require("node:fs").readFileSync(require("node:path").join(__dirname,"../src/ui-plan-meeting.js"),"utf8");
   assert.match(ui,/also after you sign/); assert.match(ui,/cfr\/text\/42\/441\.301/);
 });
+
+test("listening and asking later leaves the bus open, and signing has a meaning",()=>{
+  const after=require("../scripts/draw-steps.js").walk("planMeeting").find(s=>s.words.includes("change the line together"));
+  assert.match(after.words,/decide about the bus later/);
+  assert.match(after.art,/>[?]</);
+  assert.match(view(start(2)).words,/Signing means you agree/);
+});

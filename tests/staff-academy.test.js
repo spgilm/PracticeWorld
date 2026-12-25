@@ -140,3 +140,26 @@ test("course packs 3a and 3b cite sources and rotate the three answers",()=>{
     assert.ok(c.check.every(row=>row[1].length===3),id);
   }
 });
+
+test("fire safety keeps a known toast alarm distinct from unexplained smoke, including in the scored check",()=>{
+  const fire=courses.find(c=>c.id==="fire-safety"), points=fire.points.join(" ");
+  assert.match(points,/no fire.*hush button.*Leave the battery in.*If unsure, get out now/);
+  const [,choices,correct,why]=fire.check.find(([prompt])=>prompt.includes("You don’t know why"));
+  assert.match(choices[correct],/Get out now.*911 from outside/);
+  assert.match(why,/stay outside/);
+  const [,night,answer]=fire.check.find(([prompt])=>prompt.includes("hearing aids"));
+  assert.match(night[answer],/shakes the bed/);
+  assert.ok(fire.refs.includes("usfaEscape"));
+});
+
+test("every ending gets Harjit a working alarm following its instructions",()=>{
+  const {nodes}=courses.find(c=>c.id==="fire-safety").scenario;
+  assert.match(nodes.told.text,/battery alarm/);
+  for(const id of ["moved","hush","repair"]){
+    assert.ok(nodes[id].end);
+    assert.match(nodes[id].text,/instructions/);
+    assert.match(nodes[id].text,/test/);
+  }
+  assert.match(nodes.hush.text,/both ways out/);
+  assert.match(nodes.moved.text,/every month/);
+});

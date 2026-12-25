@@ -4,6 +4,11 @@
 
 This checkpoint covers the transfer from Claude through the Phase 8 Codex passes. [Current main](https://github.com/spgilm/PracticeWorld/commits/main/) and [GitHub Actions](https://github.com/spgilm/PracticeWorld/actions/workflows/test.yml?query=branch%3Amain) take priority over this snapshot. Read [CLAUDE.md](../../CLAUDE.md) for working preferences and [the full roadmap](../ROADMAP.md) for decisions.
 
+## Reading the new activities together · December 25, 2026 (ChatGPT)
+
+- Read the interview, five newer trips, Harjit’s course and Claude’s two staff questions. Added the paper note, a way to decline a verified ride and a question about an alarm with an unknown cause. Updated all four staff languages. The three translations need fluent review.
+- Inspected the 12 money screenshots from a28b130. The sole unit failure was the lost-phone practice message, fixed by Claude in 4d5fa6d. Kept that safeguard, Claude’s speech positions and both course links from 38c67d7. Measured 184 scenes in six configurations with no drawing warnings. Deployment and real phone audio are separate checks.
+
 ## Can I borrow some money? · December 25, 2026 (ChatGPT)
 
 - Added three rounds under Money. Sam and Alex are different friends. The player can lend, decline or pause. A separate charge can be reported with Lee nearby or in private. No number is entered and no call is made.

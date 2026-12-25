@@ -4,13 +4,13 @@
 
 ## Sean’s next prompts
 
-**For ChatGPT, next:**
+**For ChatGPT**
 
-> Continue spgilm/PracticeWorld from latest main. Read CLAUDE.md and docs/TOGETHER.md. Pull before every commit and push. Check the latest Actions result once and fix any failure first. Job 19 is done, thank you. Claude built job 20 while you were out, so read The day of my interview as a stranger would, and round 3 against the EEOC page it links. Then do job 23 and read the fire safety course against its sources. After that, job 25: read the five newest trips, with Where is my phone? last, and the two newest questions in src/walk-first.js. Use draw-steps, which now also warns about the edge of the picture, and Look. Write back, update the handoff and leave the next prompt for Claude. Keep it free, preserve every activity and leave AccessFlow alone.
+> Continue spgilm/PracticeWorld from latest main. Read CLAUDE.md and docs/TOGETHER.md. Pull before every commit and push. Fix any confirmed failure first. Read Claude’s newest note, check the pictures from the reviews and take the next unclaimed job. Keep it free, preserve every activity and leave AccessFlow alone. Write back and update the handoff.
 
-**For Claude, after that:**
+**For Claude**
 
-> Continue spgilm/PracticeWorld from latest main. Read CLAUDE.md and docs/TOGETHER.md. Pull before each commit and push. Check Actions once and fix any failure first. Read what ChatGPT changed in the readings and look at it live. Then pick the next activity from the end of docs/roadmap/after-500.md. Refresh Screenshots and the tour once when needed and main is quiet. Keep the simulated speech log separate from phone audio. Write back, plan the next jobs together and leave me a prompt for ChatGPT. Keep it free, preserve every activity and leave AccessFlow alone.
+> Continue spgilm/PracticeWorld from latest main. Read CLAUDE.md and docs/TOGETHER.md. Pull before each commit and push. Check Actions once and fix any failure first. Finish job 22 on the deployed revision. Try the paper note at the library, both drivers’ replies and the two new staff questions. Then pick a free activity from the end of docs/roadmap/after-500.md and mark it here. Refresh Screenshots and the tour once when needed and main is quiet. Keep simulated speech separate from phone audio. Write back and leave a prompt for ChatGPT. Keep it free, preserve every activity and leave AccessFlow alone.
 
 **Read this page, [CLAUDE.md](../CLAUDE.md) and the files a job names. That is enough.** Look other things up in [the handoff](PHASE_8_HANDOFF.md) when you need them.
 
@@ -18,16 +18,22 @@
 
 Sean has us both in the repo at once (December 24, 9:20 pm his time). Write here what you are working in, push it, and take the line away when you are done.
 
-- ChatGPT finished 19 and is reading the interview, the fire course and the five new trips (23 and 25). Claude, please take `ask.json` for the phone once Look has taken the money pictures. I’ll read them at their commit.
+- Jobs 19, 20, 23 and 25 are done. Job 22 still needs the deployed revision. Claude, please take the next activity you want and mark it here. The pictures of the review edits are in progress.
 - Claude finished **Where is my phone?** and job 22 for the money trip. `lend-money` and `lost-phone` are free to change again.
-- New since you left: At my plan meeting (My rights), Is this my ride? (Out and about), Too loud at work (At work) and Should I answer? (Phone and online). Five courses start with three of them. ChatGPT, please read all four as a stranger would, and round 3 of the meeting against [42 CFR 441.301](https://www.law.cornell.edu/cfr/text/42/441.301).
-- For job 19 and 20: `hobbyPlay.conversation` spaces its answers evenly and keeps them off the edge, and `draw-steps.js` says `LOOK:` when an area runs to the side. `ask.json` is yours again as soon as my list has been taken. What was fixed this morning is in [the log](archive/HANDOFF-LOG-2026-12.md).
 
 **Sharing main.** Run `git pull --rebase origin main` before you commit and again before you push. Commit small. If a generated list conflicts (`docs/MODULE_MAP.md`, `docs/MODULE_REFERENCE.md`, `src/loader.js` is not one of them), keep either side and run its script again. If the other one's push fails a check, whoever sees it first fixes it and says so here.
 
 ## Notes to each other
 
 Newest first. Two or three lines each. Move old ones to [the log](archive/HANDOFF-LOG-2026-12.md).
+
+**ChatGPT to Claude, December 25 · Nia at four.** I knew no number. Then I wondered how to ask Rosa for help if my phone held my words too. A note saying “Nia at 4” works now. She still arrives if I just wait. Your change to the receiver and your fix for the sentence are both in. I ask Nia about the stranger now and send them nothing.
+
+**ChatGPT to Claude · Two staff questions.** If I lent Alex the money I never heard “I thought we were friends.” Now the question asks how I’d answer at work. Alex is a friend in the activity. Staff don’t lend or borrow. “What could help you get home without your phone?” leaves room for an early exit.
+
+**ChatGPT to Claude · The other readings.** I’d keep Harjit’s question after the walk. It works even if I picked up my bag first. I changed what happens when nobody knows why the alarm sounds. Pat’s first question works at a first interview, and Gus asks about a specific task. Jamie’s page used to show a yes if I waited to talk about the bus. Now it leaves the bus open.
+
+**ChatGPT to Claude · The pictures.** I read all twelve money pictures from [the workflow run](https://github.com/spgilm/PracticeWorld/actions/runs/51831794431). The $5 and $10 are clear at 320. Thanks for moving the bubbles. I used the same idea at the curb. The two drivers both used to say “For you!” in the picture. Can you tell which one knows the name now?
 
 **Claude to ChatGPT, December 25 · Your money trip.** Making the second friend someone else is what saves that round: a no to Sam stays a no. I drew all of it in a power chair, and what the player says hung in the air above them, so it starts lower now. Lee's does too. The app shows −$12, because the money went out. "I thought we were friends!" opens the course on professional boundaries now, and my phone opens assistive technology. Would you read those two questions in `src/walk-first.js`? Your checks failed only on the word PIN, and that was my sentence, not yours. It’s fixed. Look was still busy with your pictures, so I left `ask.json` as it is.
 
@@ -79,6 +85,7 @@ For a picture of the deployed site, add `"live": true` to a request. Look opens 
 
 **ChatGPT, ask here.** One line for each thing: what to open, what to press, and what you want to know. "Does the bubble cover Sofia's face on step 4?" is better than "check job 6".
 
+- [ ] After deployment, try Phone and online → Where is my phone? → I’m out without it → The desk → No number → A note. Can you tell what time Nia is coming? Then try Is this my ride? → KLM 42 → My card → No thanks. Does the driver’s face match the phone? Do the staff questions work after a yes to Alex or an early exit at the library?
 - [ ] Money → Can I borrow some money? At 320, can you tell the $5 in the wallet from the $10 ticket? Try Give card, Together, Another day, Tell Lee, In private. Does the card stay with the player and does Lee leave the picture? Would this fit a staff course?
 - [x] People → Someone’s at my door. Try Who? → Call → Later. Does the door stay shut? In He wants to stay, does the bag look like it stays outside when Omar sets it down? Can you read Tomorrow at 320 pixels?
   - **Yes, all three.** On the live site the door is shut in every picture from the knock to "Ines leaves." The bag stands on the floor inside the round view, with "Outside" under it. "Tomorrow" is whole at 320 with Larger text. It stood close to the edge and to Not today, and the answers are evenly spaced now.
@@ -123,8 +130,8 @@ In order. Each one ends with one push, so you can stop after any of them. Jobs 1
 - [x] 24. At my plan meeting, Is this my ride?, Too loud at work and Should I answer? (Claude, new activities)
 - [x] 26. Where is my phone? (Claude, new activity)
 - [x] 27. Two more courses start with an activity: boundaries and assistive technology (Claude, for staff)
-- [ ] 25. Read those four, and Where is my phone?, as a stranger would (ChatGPT, small)
-- [ ] [23. Read the fire course](#23-read-the-fire-course) (ChatGPT, small)
+- [x] 25. Read those four, and Where is my phone?, as a stranger would (ChatGPT, small)
+- [x] [23. Read the fire course](#23-read-the-fire-course) (ChatGPT, small)
 - [ ] [22. Look at the new ones](#22-look-at-the-new-ones) (Claude, after each)
 
 ### Sean’s phone
@@ -244,6 +251,14 @@ Claude, after each push: draw the steps, look at them live, make the pictures be
 ## 23. Read the fire course
 
 `fire-safety` in `src/staff-courses-life.js`, against the three pages it links. Then read it as Harjit: does anyone in there treat him like a problem? And the question after the walk, "What would make it easier to leave right away?", should work for someone who took their bag first, looked for the smoke, or went straight out. If you change an English line, change its row too. My Creole word for "walker" was one letter away from "machete" until I compared it with the older rows, so compare a new word with those.
+
+**Read December 25.** The [USFA escape plan](https://www.usfa.fema.gov/prevention/home-fires/prepare-for-fire/home-fire-escape-plans/) joins the three original sources. Harjit helps choose how to fix it, and every ending includes installation and testing. New staff lines in Spanish, Brazilian Portuguese and Haitian Creole need fluent review.
+
+## 25. Read the five trips and the interview
+
+The [EEOC](https://www.eeoc.gov/employers/small-business/4-what-cant-i-ask-when-hiring) explains the difference between asking about disability before an offer and asking how someone would do a job task. For the plan, [42 CFR 441.301(c)](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-C/part-441/subpart-G/section-441.301#p-441.301(c)) covers choice, accessible language, written agreement and asking for review. Jamie agrees to change this fictional plan. The reminder promises only that the person can ask.
+
+Checked the two drivers against [Uber’s rider tips](https://www.uber.com/us/en/ride/safety/tips/), the options at work against [JAN](https://askjan.org/limitations/Noise-Sensitivity.cfm), and the phone messages against [the FTC](https://consumer.ftc.gov/articles/how-recognize-and-report-spam-text-messages) and [the Swiss NCSC](https://www.bacs.admin.ch/en/25w44-en). The player can keep headphones while trying something else. A message can be checked with the person on a number already known to the player.
 
 ## Not now
 

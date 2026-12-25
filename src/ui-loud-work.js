@@ -82,9 +82,11 @@ function openLoudWork(round) {
   const resting = doing => (onWheels ? "" : chair(420)) + person("Player", 420, onWheels ? 339 : 322, 240, true, doing);
   /** Round 2: each idea as it really is after a week, with what it doesn't solve. */
   function trying({ step, idea, kept, ending }) {
+    const wears = (kept || []).includes("phones");
     if (step === "tried") {
-      if (idea === "corner") return corner + person("Player", 320, 339, 232);
-      if (idea === "breaks") return breakRoom + resting("cup") + says("10 minutes", 420, 110);
+      if (idea === "corner") return corner + person("Player", 320, 339, 232) + (wears ? headphones(320, 339, 232) : "");
+      if (idea === "breaks")
+        return breakRoom + resting("cup") + (wears ? headphones(420, onWheels ? 339 : 322, 240, true) : "") + says("10 minutes", 420, 110);
       return (
         room("warehouse", floorColor) +
         machine(true) +
@@ -94,7 +96,6 @@ function openLoudWork(round) {
         says("Hello? Hello?", 110)
       );
     }
-    const wears = (kept || []).includes("phones");
     const line2 = ending === "ask" ? "Let’s call." : ending ? "Good!" : kept.length ? "What else?" : "What helps?";
     return (
       room("warehouse", floorColor) + machine(!ending) + me() + (wears ? headphones(380, 339, 226) : "") + pat(170, 240) + says(line2, 170)

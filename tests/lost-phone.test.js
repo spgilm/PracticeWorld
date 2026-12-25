@@ -30,3 +30,23 @@ test("a phone may not come back, and that is an end, too",()=>{
   for(const way of ["quiet stop","who quiet stop","who block stop"]) assert.match(view(take(start(2),way)).words,/number is stopped/);
 });
 test("a press that isn’t offered changes nothing",()=>walk.strayPress(0,"yes"));
+
+test("all three ways home without a number show Nia arriving, and Gus calls only on request",()=>{
+  const desk=take(start(1),"desk none");
+  assert.match(view(desk).choices.find(([id])=>id==="work")[2],/Ask Gus/);
+  const frames=require("../scripts/draw-steps.js").walk("lostPhone","power-chair");
+  assert.match(view(take(desk,"note")).words,/show Rosa a note/);
+  for(const path of ["work","stay","note"]) {
+    const words=view(take(desk,path)).words;
+    assert.match(words,/At four, Nia walks in/);
+    assert.match(frames.find(s=>s.words===words).art,/There you are!/);
+  }
+  assert.match(view(take(start(1),"desk card lock")).words,/sign out/);
+});
+test("checking with Nia sends nothing to a stranger and both paths cover stopping service",()=>{
+  const first=view(start(2));
+  assert.match(first.message,/Nia, do you know/);
+  assert.match(view(take(start(2),"who")).words,/Nia doesn’t know/);
+  for(const path of ["who quiet","who block","quiet"]) assert.match(view(take(start(2),path)).words,/stop service/);
+  for(const state of reach(2)) assert.doesNotMatch(view(state).message||"",/PIN|[0-9]{4}/);
+});

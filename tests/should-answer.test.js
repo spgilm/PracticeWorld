@@ -30,3 +30,12 @@ test("a picture can be refused before, during and after it is posted",()=>{
   assert.match(view(take(start(2),"yes friends leave")).words,/ask her another day/);
 });
 test("a press that isn’t offered changes nothing",()=>walk.strayPress(0,"yes"));
+
+test("the player can ignore both messages or call a number they already have",()=>{
+  assert.match(view(take(start(1),"no")).words,/don’t reply/);
+  for(const path of ["call","no call"]) assert.match(view(take(start(1),path)).words,/number you already have/);
+  const again=require("../scripts/draw-steps.js").walk("shouldAnswer").find(s=>s.words.includes("don’t reply"));
+  assert.match(again.art,/>Send the code[?]</);
+  assert.doesNotMatch(again.art,/No, sorry/);
+  assert.match(view(take(start(2),"yes friends")).words,/Do you still want it up/);
+});

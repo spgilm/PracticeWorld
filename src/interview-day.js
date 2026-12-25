@@ -50,7 +50,7 @@ const interviewTrip = (() => {
         return {
           words: waited
             ? "“Take your time,” says Pat. Nobody is in a hurry."
-            : "“What did you do before, what did you like, and why do you want this job?” asks Pat. That’s a lot at once.",
+            : "“What kind of work do you like, what have you tried, and why do you want this job?” asks Pat. That’s a lot at once.",
           choices: [
             ["again", "One by one", "Ask for one question at a time"],
             ["pictures", "Pictures", "Show pictures of my work"],
@@ -60,9 +60,9 @@ const interviewTrip = (() => {
         };
       case "one":
         return {
-          words: "“Sure. First, what did you like at your last job?” asks Pat.",
+          words: "“Sure. First, what kind of work do you like?” asks Pat.",
           choices: [
-            ["say", "Say it", "Say what I liked"],
+            ["say", "Say it", "Say what I like to do"],
             ["pictures", "Pictures", "Show pictures of my work"],
             ["later", "Later", "Ask to come back to that question"]
           ],
@@ -72,7 +72,7 @@ const interviewTrip = (() => {
         return {
           words:
             {
-              say: "You say what you liked. Pat writes it down.",
+              say: "You say what you like to do. Pat writes it down.",
               pictures: "You show pictures of your work. Pat looks at each one.",
               later: "“Sure, we’ll come back to it,” says Pat."
             }[how] + " “What would you like to ask me?”",
@@ -85,13 +85,13 @@ const interviewTrip = (() => {
         };
       case "asked":
         return {
-          words: "Another day, another job. “Do you have a disability?” asks Gus.",
+          words: "Another interview. “Do you have a disability?” asks Gus. You can keep that private.",
           choices: [
-            ["can", "I can do it", "Say that I can do this job"],
+            ["can", "I can do it", "Keep that private and say I can do this job"],
             ["why", "Why?", "Ask why he wants to know"],
             ["tell", "Tell him", "Tell him about my disability"]
           ],
-          message: "I can do this job. Can I show you how?"
+          message: "I’d rather not say. Can I show you how I’d do the job?"
         };
       case "boxes":
         return {
@@ -100,7 +100,7 @@ const interviewTrip = (() => {
               can: "You say that you can do this job.",
               why: "“You’re right, I shouldn’t ask that,” says Gus.",
               tell: "You tell him. That was up to you."
-            }[how] + " “Can you move these boxes?”",
+            }[how] + " “This job includes moving boxes. How would you move these boxes?”",
           choices: [
             ["show", "Show how", "Show how I would do it"],
             ["need", "What I need", "Say what I would need"]

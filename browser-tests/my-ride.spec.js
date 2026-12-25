@@ -21,3 +21,13 @@ test("the same ride by keyboard, with a stop on the way",async({page})=>{
   await press("mine who in buckle next who inside next down quiet out");
   await expect(say).toContainText("in front of the bank");
 });
+
+test("the player can wait and turn down a matching ride by keyboard",async({page})=>{
+  const {keyboard,say}=await openTrip(page,"my-ride","openMyRide"), press=await keyboard();
+  await press("mine who");
+  await expect(say).toContainText("For Jo");
+  await press("time");
+  await expect(say).toContainText("Riley waits");
+  await press("skip");
+  await expect(say).toContainText("stay on the sidewalk");
+});

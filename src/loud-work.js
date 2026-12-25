@@ -28,9 +28,11 @@ const loudWorkTrip = (() => {
       case "found":
         return {
           words:
-            { radio: "The radio. It’s on all day.", light: "The light. It flickers.", beeps: "The machine. It beeps again and again." }[
-              what
-            ] + " Pat can’t know that. How do you tell her?",
+            {
+              radio: "The radio. It’s on all day.",
+              light: "The light. It flickers.",
+              beeps: "The scanner beeps again and again. Once for every box."
+            }[what] + " Pat is here. How do you tell her?",
           choices: [
             ["say", "Say it", "Tell Pat"],
             ["point", "Point", "Point to it"],
@@ -53,7 +55,7 @@ const loudWorkTrip = (() => {
       case "ideas":
         return {
           words: !tried.length
-            ? "The machine beeps all day. “What could help?” asks Pat. You can try one thing first."
+            ? "The scanner beeps all day. “What could help?” asks Pat. You can try one thing first."
             : kept.length
               ? big(list(kept)) + " can stay. “What else?” asks Pat."
               : "“That’s fine. The first idea doesn’t have to be the last,” says Pat. “What else?”",
@@ -72,11 +74,13 @@ const loudWorkTrip = (() => {
             {
               phones: "The beeping is soft now. But you don’t hear it when Omar calls you.",
               corner: "It’s quiet here. You don’t see the others much.",
-              breaks: "The breaks feel good. In between, it still beeps."
+              breaks: "It’s quiet on your breaks. Between breaks, the scanner still beeps."
             }[idea],
           choices: [
             ["keep", "It helps", "It helps, keep it"],
-            ...(kept.length + 1 < Object.keys(ideas).length ? [["more", "And more", "Keep it, and add something"]] : []),
+            tried.length < Object.keys(ideas).length
+              ? ["more", "And more", "Keep it, and add something"]
+              : ["ask", "Ask", "Keep it and ask for more ideas"],
             ["other", "No", "It doesn’t help me"]
           ],
           message: "It helps a little. Can we try something else, too?"
@@ -105,8 +109,7 @@ const loudWorkTrip = (() => {
         };
       case "rested":
         return {
-          words:
-            { stay: "You sit. Your shoulders come down.", water: "The water is cold. You breathe out." }[amount] + " What do you need now?",
+          words: { stay: "You have a few quiet minutes.", water: "You take a drink of cold water." }[amount] + " What do you need now?",
           choices: [
             ["back", "Go back"],
             ["talk", "Tell Pat", "Tell Pat what it was"],
@@ -121,8 +124,10 @@ const loudWorkTrip = (() => {
             lot: "Pat writes it down. “Then let’s find something that helps,” she says.",
             some: "“Then tell me on the days when it’s too much,” says Pat. She writes it down.",
             keep: big(list(kept || [])) + ". “Good. Tell me if that changes,” says Pat.",
-            ask: "“There’s a free service for questions like this,” says Pat. “Let’s call them together.”",
-            back: "You go back when you’re ready. The box is still there. It waited.",
+            ask:
+              (kept?.length ? big(list(kept)) + " can stay. " : "") +
+              "“There’s a free service for questions like this,” says Pat. “Let’s call them together.”",
+            back: "You go back when you’re ready. You pick up where you left off.",
             talk: "“I’m glad you took a break,” says Pat. “Let’s make that easier next time.”",
             home: "“Of course,” says Pat. “See you tomorrow.”"
           }[ending]
@@ -147,7 +152,7 @@ const loudWorkTrip = (() => {
         if (id === "other")
           return state.tried.length === Object.keys(ideas).length ? done(state.kept.length ? "keep" : "ask") : go("ideas");
         const kept = [...state.kept, state.idea];
-        if (id === "keep") return done("keep", { kept });
+        if (id === "keep" || id === "ask") return done(id, { kept });
         return go("ideas", { kept });
       }
       case "now":

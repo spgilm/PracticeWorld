@@ -33,3 +33,13 @@ test("a break needs no reason, and going home is a fair answer",()=>{
   assert.match(view(take(start(2),"go back")).words,/when you’re ready/);
 });
 test("a press that isn’t offered changes nothing",()=>walk.strayPress(2,"home"));
+
+test("after trying all three, ask for help directly and keep only the ideas that helped",()=>{
+  const last=take(start(1),"phones more corner other breaks");
+  assert.deepEqual(view(last).choices.map(([id])=>id),["keep","ask","other"]);
+  const asked=take(last,"ask");
+  assert.equal(asked.ending,"ask");
+  assert.deepEqual(asked.kept,["phones","breaks"]);
+  assert.match(view(asked).words,/Headphones and short breaks can stay/);
+  assert.match(view(take(last,"other")).words,/^Headphones\. /);
+});

@@ -43,3 +43,23 @@ test("a private question can stay unanswered, and the way there can be asked abo
   }
 });
 test("a press that isn’t offered changes nothing",()=>walk.strayPress(1,"buckle"));
+
+test("the two replies look different, and even a confirmed ride can be declined",()=>{
+  const frames=require("../scripts/draw-steps.js").walk("myRide","power-chair");
+  const picture=words=>frames.find(frame=>frame.words.includes(words)).art;
+  assert.match(picture("says your name"),/>For Jo!</);
+  assert.match(picture("doesn’t say your name"),/>For you!</);
+  assert.match(picture("you’re Jo"),/ride-photo/);
+  for(const way of ["who","card"]) {
+    const declined=take(start(),"mine "+way+" skip");
+    assert.equal(declined.step,"done");
+    assert.match(view(declined).words,/stay on the sidewalk/);
+  }
+});
+test("a private question does not take away the headphones",()=>{
+  for(const answer of ["talk","keep","quiet"]) {
+    const turn=take(start(2),"phones "+answer);
+    assert.equal(turn.sound,"phones");
+    assert.equal(take(turn,"share").sound,"phones");
+  }
+});

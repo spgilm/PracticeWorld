@@ -24,7 +24,7 @@ function openMyRide(round) {
       rect(26, 50, 74, 52, glass, 8) +
       `<path d="M212 50H236Q246 50 252 60L280 104H212Z" fill="${glass}"/>` +
       (driver
-        ? `<defs><clipPath id="ride-${id}"><path d="M212 50H236Q246 50 252 60L280 104H212Z"/></clipPath></defs><g clip-path="url(#ride-${id})">${person(driver, 237, 286, 252)}</g>`
+        ? `<defs><clipPath id="ride-${id}"><path d="M212 50H236Q246 50 252 60L280 104H212Z"/></clipPath></defs><g clip-path="url(#ride-${id})">${person(driver, 237, 299, 252)}</g>`
         : "") +
       line("M212 50H236Q246 50 252 60L280 104H212Z", ink, 4) +
       (open
@@ -43,15 +43,19 @@ function openMyRide(round) {
   const app = (x, y) =>
     rect(x, y, 212, 172, ink, 20) +
     rect(x + 8, y + 9, 196, 154, paper, 12) +
-    words(x + 106, y + 46, mine.driver, 32, teal) +
-    `<g transform="translate(${x + 60} ${y + 48}) scale(.27)">${van(0, 0, 1)}</g>` +
+    rect(x + 16, y + 16, 72, 80, glass, 8) +
+    `<clipPath id="ride-photo">${rect(x + 16, y + 16, 72, 80, glass, 8)}</clipPath><g clip-path="url(#ride-photo)">${person(mine.driver, x + 52, y + 309, 292)}</g>` +
+    words(x + 144, y + 46, mine.driver, 32, teal) +
+    `<g transform="translate(${x + 98} ${y + 48}) scale(.27)">${van(0, 0, 1)}</g>` +
     plate(x + 106, y + 132, mine.plate, 32);
   const ramp = `<path d="M458 296H552L528 350H430Z" fill="#9aa7b0" stroke="${ink}" stroke-width="5" stroke-linejoin="round"/>`;
 
   /** The player at the curb, between the phone and the van. */
   const atVan = person("Player", 274, 339, 236);
+  const playerSays = (text, x = 274) => (onWheels ? says(text, x, 150, 44) : says(text, x));
   /** Round 1: compare, ask, get in, buckle up. */
   function finding({ step, ending, how }) {
+    if (ending === "skip") return street + atVan + playerSays("No, thanks.");
     if (step === "belt" || ending) return inside({ step, ending });
     if (step === "pick")
       return (
@@ -63,11 +67,11 @@ function openMyRide(round) {
       );
     return (
       street +
-      van(330, 84, 1.12, mine.plate, { driver: "Riley", id: "a", open: step === "named" }) +
+      van(330, 84, 1.12, mine.plate, { driver: mine.driver, id: "a", open: step === "named" }) +
       (step === "named" && onWheels ? ramp : "") +
       app(8, 6) +
       atVan +
-      (step === "named" ? says("For you!", 580, 112) : "") +
+      (step === "named" ? says("For Jo!", 580, 112) : "") +
       (step === "named" && how === "card" ? card(50, 192, 158, "Who for?") : "")
     );
   }
@@ -76,7 +80,7 @@ function openMyRide(round) {
     if (ending)
       return (
         street +
-        van(330, 84, 1.12, mine.plate, { driver: "Riley", id: "a" }) +
+        van(330, 84, 1.12, mine.plate, { driver: mine.driver, id: "a" }) +
         (ending === "tell" ? person("Ines", 140, 339, 240) : app(8, 6)) +
         atVan +
         says("It’s Riley!", 580, 112)
@@ -87,14 +91,14 @@ function openMyRide(round) {
       (step === "checked" ? app(8, 6) : "") +
       atVan +
       (step === "checked" ? "" : says({ stop: "Get in!", asked: "For you!", pushy: "Come on!" }[step], 580, 112)) +
-      (step === "asked" ? says("Who for?", 274) : step === "pushy" ? says("No, thanks.", 274) : "")
+      (step === "asked" ? playerSays("Who for?") : step === "pushy" ? playerSays("No, thanks.") : "")
     );
   }
   /** Inside the van, with the side cut away: the player in the back, Riley at the wheel. */
-  function inside({ step, ending, how }) {
+  function inside({ step, ending, sound }) {
     const belt = ending === "buckle";
     const quiet = step !== "loud",
-      phones = how === "phones";
+      phones = sound === "phones";
     return (
       street +
       `<path d="M22 122Q22 66 80 66H470Q512 66 536 98L604 196Q692 204 696 250V300Q696 322 674 322H44Q22 322 22 300Z" fill="${blue}" stroke="${ink}" stroke-width="7"/>` +
@@ -133,7 +137,13 @@ function openMyRide(round) {
   /** Round 3: a question, another way, and a stop where other people are. */
   function onTheWay(state) {
     const { step, ending } = state;
-    if (ending === "out") return room("bank", "#b9a990") + person("Player", 160, 339, 243) + says("I’m at the bank.", 160, 92);
+    if (ending === "out")
+      return (
+        room("bank", "#b9a990") +
+        person("Player", 160, 339, 243, false, "phone") +
+        (state.sound === "phones" ? headphones(160, 339, 243) : "") +
+        playerSays("I’m at the bank.", 160)
+      );
     const line2 = { private: "By yourself?", turn: "", ask: "The bridge is closed.", share: "" }[ending || step];
     return (
       inside(state) + (line2 ? says(line2, 452, 128, 2) : "") + (step === "turn" ? arrows : "") + (ending === "share" ? phoneNote : "")
@@ -141,7 +151,7 @@ function openMyRide(round) {
   }
   const arrows =
     rect(560, 10, 144, 96, ink, 16) + rect(568, 18, 128, 80, paper, 10) + line("M650 84V58Q650 44 636 44H600m14-14l-14 14 14 14", teal, 11);
-  const phoneNote = rect(266, 6, 214, 86, ink, 16) + rect(274, 14, 198, 70, paper, 10) + words(373, 60, "I see you!", 32, teal);
+  const phoneNote = rect(266, 6, 214, 86, ink, 16) + rect(274, 14, 198, 70, paper, 10) + words(373, 60, "See you!", 32, teal);
 
   hobbyPlay.conversation({
     id: "my-ride",

@@ -64,3 +64,11 @@ test("a staff walkthrough emits no player history, and closing it restores norma
   hobby.played("first-shift");
   assert.deepEqual(seen,[["game-tried",{id:"fishing"}],["game-tried",{id:"first-shift"}]]);
 });
+
+test("the staff questions work for a yes to Alex and for a player who leaves the library activity early",()=>{
+  const limit=walk.for("boundaries"), phone=walk.for("assistive-tech");
+  assert.match(limit.ask,/if you were working as support staff/);
+  assert.match(limit.about,/Alex is your friend.*don’t lend or borrow money/);
+  assert.match(phone.ask,/could help you get home without your phone/);
+  assert.match(phone.about,/words as well as numbers.*Ask what they want/);
+});

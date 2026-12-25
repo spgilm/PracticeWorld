@@ -4,6 +4,10 @@ The short version for visitors is the [What's new](https://practiceworld.onrende
 
 ## December 25, 2026
 
+- **A paper note at the library.** If your phone is missing and you don’t know a number, show Rosa “Nia at 4” or wait for Nia. You can check a suspicious message with someone you know without replying to the sender.
+- **Is this my ride?** Compare the driver’s photo and what each driver says. You can say “No thanks” even when everything matches. At work, keep your headphones while trying another idea. At your plan meeting, asking to decide later leaves the bus question open.
+- **Fire safety at home.** Staff can practice what to do when an alarm sounds while cooking and the cause is unclear. Harjit takes part in the plan for a working alarm.
+
 - **Can I borrow some money?** Sam needs $3 for the bus. Alex asks for $20 while you’re saving for a movie. See what’s in your wallet, ask about getting paid back or take time to decide. Practice keeping your card private and calling the bank about missing money. Find it under Money.
 - **Where is my phone?** Yours is blue with a star. At home, ask Kwame to call it and look where it shakes, or think back. At the library, use the phone at the desk, with a number from your wallet, one you know, or none at all. Then someone writes to Nia that they found it and want your PIN. Your PIN stays with you, and the phone may come back or not. It’s under Phone and online.
 - **Should I answer?** One big phone. A parcel you never ordered wants $1.99 and then your card number. Someone writes as Kwame and wants your code. Nia asks if she may post a picture of you, and you can still say no a week later. Pressing the link is allowed, because closing the page is worth practicing. It's under Phone and online.

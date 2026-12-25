@@ -22,6 +22,7 @@ test("a minute to think comes back to the same question without a hurry, and it 
 test("nobody has to say if they have a disability, and nobody is told they got the job",()=>{
   for(const how of ["can","why","tell"]) {
     const boxes=take(start(2),how);
+    assert.match(view(boxes).words,/This job includes moving boxes/);
     assert.match(view(boxes).words,/move these boxes/);
     for(const end of ["show","need"]) assert.match(view(take(boxes,end)).words,/call you this week/);
   }

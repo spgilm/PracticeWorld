@@ -87,7 +87,7 @@ function openInterviewDay(round) {
     const says = t => bubble(t, 392, 8, 48 + 17 * t.length, 618, 103);
     if (step === "long" && !waited) return office + bubble("…? …? …?", 392, 8, 238, 618, 103) + photos;
     if (step === "long") return office + says("Take your time.") + photos;
-    if (step === "one") return office + says("One thing.") + photos;
+    if (step === "one") return office + says("Work you like?") + photos;
     if (step === "turn") return office + says("Your turn!") + (how === "pictures" ? photos : notes(292));
     return (
       office + says({ hours: "4 mornings", help: "I’ll show you.", none: "That’s fine." }[ending]) + (ending === "hours" ? notes(292) : "")
@@ -125,7 +125,7 @@ function openInterviewDay(round) {
     reminder: ({ step }) =>
       ({
         asked: "In the U.S., an employer generally can’t ask this before a job offer. You decide what you say.",
-        boxes: "This one is about the job, so he can ask it."
+        boxes: "Gus can ask how you would move the boxes. You can describe it or show him."
       })[step] || ""
   });
 }

@@ -81,18 +81,19 @@ const lostPhoneTrip = (() => {
           choices: [
             ["card", "My card", "Read the number on the card in my wallet"],
             ["know", "I know it", "Call Nia’s number, I know it"],
-            ["none", "No number", "Say that I don’t know a number"]
+            ["none", "No number", "I don’t know a number"]
           ],
           message: "May I use your phone, please?"
         };
       case "none":
         return {
-          words: "“That’s OK. A lot of people don’t,” says Rosa. “Who else knows Nia? We can look up a number.”",
+          words: "“That’s OK,” says Rosa. “We can look up your work or wait here for Nia.”",
           choices: [
-            ["work", "My work", "Call my work"],
+            ["work", "My work", "Ask Gus at work to call Nia"],
+            ["note", "A note", "Show Rosa a note about Nia"],
             ["stay", "Wait here", "Wait here for Nia"]
           ],
-          message: "Can you look up a number for me?"
+          message: "Can you look up my work for me?"
         };
       case "called":
         return {
@@ -106,36 +107,36 @@ const lostPhoneTrip = (() => {
         };
       case "message":
         return {
-          words: "Two days later, Nia gets a message for you: “We found your phone! Send the PIN.”",
+          words: "Nia gets a message for you. “We found your phone! Send the PIN.”",
           choices: [
             ["send", "Send it", "Send my PIN"],
-            ["who", "Who?", "Ask who it is"],
+            ["who", "Ask Nia", "Ask Nia if she knows the number"],
             ["quiet", "No answer", "Don’t answer"]
           ],
-          message: "Who are you, and where is my phone?"
+          message: "Nia, do you know this number?"
         };
       case "hurry":
         return {
-          words: "“Hurry! Just the PIN,” it says. They don’t tell you who they are.",
+          words: "Nia doesn’t know the number. Another text comes. “Hurry! Just the PIN.”",
           choices: [
             ["send", "Send it", "Send my PIN"],
-            ["quiet", "No answer", "Stop answering"],
+            ["quiet", "No answer", "Leave it alone"],
             ["block", "Block it", "Block that number"]
           ],
-          message: "I won’t send that. Where is my phone?"
+          message: "I won’t send that. Nia, please don’t answer."
         };
       case "still":
         return {
-          words: "It’s quiet now. Your phone is still gone. What do you do?",
+          words: "You call your phone company to stop service on the lost phone. What next?",
           choices: [
-            ["wait", "Wait", "Wait one more day"],
-            ["stop", "Stop it", "Ask my phone company to stop my number"]
+            ["wait", "Library", "Check with the library"],
+            ["stop", "My number", "Ask if I can keep my number"]
           ],
           message: "My phone is lost. Please stop my number."
         };
       case "library":
         return {
-          words: "The next day, Rosa calls from the library. “Someone brought a phone. What does yours look like?”",
+          words: "You reach Rosa at the library. “Someone brought a phone. What does yours look like?”",
           choices: [
             ["tell", "Tell her", "Tell her it’s blue with a star"],
             ["go", "Go there", "Go there and look"]
@@ -154,12 +155,13 @@ const lostPhoneTrip = (() => {
       case "done":
         return {
           words: {
-            spot: "A bowl on the table. That’s where your phone lives now.",
+            spot: "You keep your phone in a bowl on the table.",
             loud: "You turn it up. Next time, you’ll hear it in the kitchen, too.",
-            same: "Phones hide sometimes. You know how to look.",
+            same: "You leave the sound as it is.",
             stay: "At four, Nia walks in. “You didn’t answer, so I came to look for you.”",
-            work: "Gus at work has Nia’s number. He tells her where you are.",
-            lock: "Now your phone says: “Lost. Please call 555-0148.” That’s Nia’s number. She said yes.",
+            note: "You show Rosa a note that says “Nia at 4.” At four, Nia walks in.",
+            work: "You ask Gus at work to call Nia. At four, Nia walks in.",
+            lock: "Nia agrees. Your phone says “Lost. Please call 555-0148.” You sign out of the computer.",
             number: "“Sure, give them mine,” says Nia. Rosa writes it down.",
             later: "You go home with Nia. You can lock your phone from there, too.",
             stop: "“Your number is stopped,” they say. “You can have it back on another phone.”",

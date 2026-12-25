@@ -16,8 +16,10 @@ test("arriving, a question at a time, and a question nobody has to answer",async
   await tap("again pictures help next");
   const law=screen.getByText("can’t ask this before a job offer");
   await expect(law).toBeVisible();
+  await expect(say).toContainText("You can keep that private");
   await tap("why");
   await expect(law).toHaveCount(0);
+  await expect(screen.getByText("Gus can ask how you would move the boxes.")).toBeVisible();
   await expect(say).toContainText("shouldn’t ask");
   await tap("need");
   await expect(say).toContainText("call you this week");

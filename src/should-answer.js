@@ -34,33 +34,33 @@ const shouldAnswerTrip = (() => {
               ask: "“I got the same one,” says Dana. “It’s a trick.”"
             }[how] + " What do you do with the message?",
           choices: [
-            ["report", "Report it", "Send it to 7726"],
+            ["report", "Report it", "Forward the message to 7726"],
             ["delete", "Delete it"]
           ],
           message: "Can you help me report this message?"
         };
       case "code":
         return {
-          words: "You get a code: “4028. Don’t share it.” Then Kwame writes: “Can you send me the code you just got?”",
+          words: "You get a code. “4028. Don’t share it.” A message under Kwame’s name asks for the code.",
           choices: [
             ["send", "Send it", "Send the code"],
             ["call", "Call Kwame", "Call Kwame and ask"],
-            ["no", "Say no", "Write: No, sorry"]
+            ["no", "No reply", "Don’t send a code or reply"]
           ],
-          message: "Did you really write this to me?"
+          message: "Can you help me call Kwame on the number I have?"
         };
       case "please":
         return {
-          words: "“Please!! It’s urgent! I’m your friend,” says the next message.",
+          words: "You don’t reply. Another message comes. “Please!! It’s urgent! I’m your friend.”",
           choices: [
             ["call", "Call Kwame", "Call Kwame and ask"],
-            ["quiet", "No answer", "Stop answering"]
+            ["quiet", "No answer", "Put my phone away"]
           ],
-          message: "I don’t send codes to anyone."
+          message: "Can you help me check this without answering?"
         };
       case "called":
         return {
-          words: "“That isn’t me!” says Kwame on the phone. “Someone got into my account.”",
+          words: "You call the number you already have for Kwame. “That isn’t me!” he says. “Someone got into my account.”",
           choices: [
             ["warn", "Tell Nia", "Tell Nia not to answer, too"],
             ["done", "Done", "Leave the rest to Kwame"]
@@ -93,7 +93,7 @@ const shouldAnswerTrip = (() => {
             "A week later. " +
             (who === "all"
               ? "A lot of people looked at the picture. Someone wrote something mean."
-              : "Your friends liked it. Now you don’t like it anymore."),
+              : "Your friends liked it. Do you still want it up?"),
           choices: [
             ["down", "Take it down", "Ask Nia to take it down"],
             ["leave", "Leave it", "Leave it there"]

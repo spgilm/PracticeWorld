@@ -55,7 +55,7 @@ function openShouldAnswer(round) {
       step === "please" ? "Kwame?" : "2 messages",
       "#4d5f86",
       step === "please"
-        ? sent(84, "No, sorry.") + got(154, ["Please!! It’s urgent!", "I’m your friend."])
+        ? got(84, ["Send the code?"]) + got(154, ["Please!! It’s urgent!", "I’m your friend."])
         : key + got(180, ["Kwame: Send me", "the code?"])
     );
   }

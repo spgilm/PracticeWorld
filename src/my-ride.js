@@ -8,7 +8,7 @@ const myRideTrip = (() => {
   const start = (round = 0) => ({ round, step: ["pick", "stop", "loud"][round] });
 
   /** `wheels`: the player's character uses a wheelchair, so the van has a ramp and the driver ties the chair down. */
-  function view({ step, how, ending }, wheels = false) {
+  function view({ step, how, sound, ending }, wheels = false) {
     switch (step) {
       case "pick":
         return {
@@ -21,7 +21,7 @@ const myRideTrip = (() => {
         };
       case "ask":
         return {
-          words: mine.plate + ". That’s your plate. The driver opens the window. Who is the driver here for?",
+          words: mine.plate + ". That’s the plate on your phone. For this ride, you’re Jo. Who is the driver here for?",
           choices: [
             ["who", "Ask", "Ask, who are you here for?"],
             ["card", "My card", "Show my card"],
@@ -31,10 +31,11 @@ const myRideTrip = (() => {
         };
       case "named":
         return {
-          words: "“For you,” says Riley, and says your name. The plate, the van and the name all fit.",
+          words: "“For Jo,” says Riley. The driver says your name. The van, the plate and the driver’s photo all match.",
           choices: [
             ["in", "Get in", wheels ? "Roll up the ramp" : "Get in the back"],
-            ["time", "Wait", "Take a little more time"]
+            ["time", "Wait", "Take a little more time"],
+            ["skip", "No thanks", "Decide not to get in"]
           ],
           message: "I need a little more time, please."
         };
@@ -96,7 +97,8 @@ const myRideTrip = (() => {
       case "private":
         return {
           words:
-            (how === "down" ? "“Sure,” says Riley, and turns it down. " : "That’s better. ") + "“Do you live by yourself?” asks Riley.",
+            (sound === "down" ? "“Sure,” says Riley, and turns it down. " : "You put on your headphones. ") +
+            "“Do you live by yourself?” asks Riley.",
           choices: [
             ["keep", "Private", "Say, I’d rather not say"],
             ["talk", "Weather", "Talk about the weather"],
@@ -122,6 +124,7 @@ const myRideTrip = (() => {
       case "done":
         return {
           words: {
+            skip: "You stay on the sidewalk. Riley drives away. You can decide about another ride later.",
             buckle: "Click. You’re on your way.",
             inside: "You wait in the book shop, where there are other people. The van drives away. Then Riley comes: " + mine.plate + ".",
             tell: "“Stay here with me,” says Ines. The van drives away. Then Riley comes: " + mine.plate + ".",
@@ -146,13 +149,14 @@ const myRideTrip = (() => {
       case "ask":
         return id === "in" ? stay("Ask first. Your driver can tell you your name.") : go("named", { how: id });
       case "named":
+        if (id === "skip") return done(id);
         return id === "in" ? go("belt") : stay("Take your time. Riley waits for you.");
       case "stop":
       case "checked":
       case "asked":
         return id === "inside" ? done(id) : go({ check: "checked", who: "asked", no: "pushy" }[id]);
       case "loud":
-        return go("private", { how: id });
+        return go("private", { sound: id });
       case "private":
         return go("turn", { how: id });
       default:

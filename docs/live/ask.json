@@ -1,14 +1,14 @@
 [
-  {"picture":"fare","open":"tile:lend-money","width":320,"larger":true,"listen":true,"mobility":"walker"},
-  {"picture":"fare-friday","open":"tile:lend-money","press":["[data-tap=when]","[data-tap=yes]"],"width":390,"contrast":true,"mobility":"power-chair"},
-  {"picture":"movie","open":"tile:lend-money","press":["[data-tap=no]","[data-tap=next]"],"width":320,"larger":true,"mobility":"crutches"},
-  {"picture":"movie-yes","open":"tile:lend-money","press":[".trip-rounds summary","Again","[data-tap=yes]"],"width":320,"dark":true,"mobility":"power-chair","arms":"prosthetic-arm"},
-  {"picture":"movie-pressure","open":"tile:lend-money","press":[".trip-rounds summary","Again","[data-tap=first]"],"width":390,"larger":true,"listen":true},
-  {"picture":"movie-time","open":"tile:lend-money","press":[".trip-rounds summary","Again","[data-tap=no]","[data-tap=time]"],"width":768,"mobility":"wheelchair"},
-  {"picture":"card-kept","open":"tile:lend-money","press":[".trip-rounds summary","My card","[data-tap=give]"],"width":320,"larger":true,"listen":true},
-  {"picture":"card-store","open":"tile:lend-money","press":[".trip-rounds summary","My card","[data-tap=together]"],"width":390,"arms":"short-arm"},
-  {"picture":"card-charge","open":"tile:lend-money","press":[".trip-rounds summary","My card","[data-tap=no]","[data-tap=later]"],"width":320,"contrast":true,"mobility":"walker"},
-  {"picture":"card-ask","open":"tile:lend-money","press":[".trip-rounds summary","My card","[data-tap=no]","[data-tap=later]","Words I can use"],"width":390,"listen":true},
-  {"picture":"card-lee","open":"tile:lend-money","press":[".trip-rounds summary","My card","[data-tap=no]","[data-tap=later]","[data-tap=trust]"],"width":320,"larger":true,"mobility":"power-chair"},
-  {"picture":"card-private","open":"tile:lend-money","press":[".trip-rounds summary","My card","[data-tap=no]","[data-tap=later]","[data-tap=trust]","[data-tap=alone]"],"width":1024,"listen":true}
+  {"picture":"phone-desk","open":"tile:lost-phone","press":[".trip-rounds summary","I’m out without it","[data-tap=desk]","[data-tap=none]"],"width":320,"larger":true,"listen":true,"mobility":"power-chair"},
+  {"picture":"phone-note","open":"tile:lost-phone","press":[".trip-rounds summary","I’m out without it","[data-tap=desk]","[data-tap=none]","[data-tap=note]"],"waitFor":"Nia walks in","width":320,"dark":true,"mobility":"power-chair","arms":"prosthetic-arm"},
+  {"picture":"phone-nia","open":"tile:lost-phone","press":[".trip-rounds summary","Someone has my phone?","[data-tap=who]"],"width":390,"contrast":true,"mobility":"walker"},
+  {"picture":"money-help","open":"tile:lend-money","press":[".trip-rounds summary","My card","[data-tap=no]","[data-tap=later]","[data-tap=trust]"],"width":320,"larger":true,"mobility":"power-chair"},
+  {"picture":"money-privacy","open":"tile:lend-money","press":[".trip-rounds summary","My card","[data-tap=together]","[data-tap=later]","[data-tap=trust]","[data-tap=alone]"],"width":390,"dark":true,"mobility":"power-chair"},
+  {"picture":"ride-match","open":"tile:my-ride","press":["[data-tap=mine]","[data-tap=card]"],"waitFor":"For Jo","width":320,"larger":true,"mobility":"power-chair","listen":true},
+  {"picture":"ride-other","open":"tile:my-ride","press":[".trip-rounds summary","Not my ride","[data-tap=who]"],"width":320,"larger":true,"mobility":"power-chair"},
+  {"picture":"ride-no","open":"tile:my-ride","press":["[data-tap=mine]","[data-tap=who]","[data-tap=time]","[data-tap=skip]"],"waitFor":"stay on the sidewalk","width":390,"mobility":"crutches"},
+  {"picture":"bus-later","open":"tile:plan-meeting","press":["[data-tap=listen]","[data-tap=after]"],"width":768,"mobility":"wheelchair"},
+  {"picture":"first-interview","open":"tile:interview-day","press":[".trip-rounds summary","Do I have to say?","[data-tap=why]"],"width":390,"larger":true,"listen":true,"arms":"short-arm"},
+  {"picture":"work-corner","open":"tile:loud-work","press":[".trip-rounds summary","What could help?","[data-tap=phones]","[data-tap=more]","[data-tap=corner]"],"width":320,"mobility":"power-chair"},
+  {"picture":"code-no-reply","open":"tile:should-answer","press":[".trip-rounds summary","Someone wants my code","[data-tap=no]"],"waitFor":"You don’t reply","width":320,"contrast":true,"listen":true}
 ]
