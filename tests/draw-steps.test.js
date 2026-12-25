@@ -5,7 +5,7 @@ const D=require("../scripts/draw-steps.js"), loader=require("../src/loader.js");
 
 for(const name of Object.keys(D.TRIPS)) test(name+": nothing is too small, cut off or covered",()=>{
   assert.ok(loader.lazy[name],name+" is a group in src/loader.js");
-  for(const mobility of [undefined,"wheelchair"]){
+  for(const mobility of [undefined,"wheelchair","power-chair"]){
     const steps=D.walk(name,mobility);
     assert.ok(steps.length>5);
     steps.forEach((step,i)=>{
@@ -22,4 +22,20 @@ test("a small area, a cut label and two labels in one place are noticed",()=>{
   const step={targets:[{id:"a",name:"A",tag:"A",x:0,y:0,w:90,h:200},{id:"b",name:"B",tag:"B",x:40,y:50,w:200,h:100,tx:60,ty:100},{id:"c",name:"C",tag:"C",x:600,y:340,w:140,h:96,ty:420}]};
   const found=D.problems(step).join("\n");
   for(const part of ["too small","overlap","outside","cut off"]) assert.match(found,new RegExp(part));
+});
+
+test("a missing player, ambiguous taps and a wide word squeezed into a narrow label get flagged",()=>{
+  const edge={x:6,y:25,w:108,h:110,tag:"Home",name:"Home"};
+  const other={...edge,x:110,tag:"1",name:"First"};
+  const found=D.problems({art:"<g/>",targets:[edge,other]}).join(" ");
+  assert.match(found,/player is missing/);
+  assert.match(found,/too long/);
+  assert.match(found,/touch areas.*overlap/);
+});
+test("the sheet reaches the fourth crossing, an early elevator exit and on-time and missed bus stops",()=>{
+  const lines=name=>D.walk(name).map(s=>s.words).join(" ");
+  assert.match(lines("crossStreet"),/This is practice/);
+  assert.match(lines("elevator"),/You’re on floor 2\. The library is on floor 3/);
+  assert.match(lines("rideBus"),/You got off at Grocery Store/);
+  assert.match(lines("rideBus"),/You got off at Job Center/);
 });

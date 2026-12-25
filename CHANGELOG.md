@@ -4,6 +4,8 @@ The short version for visitors is the [What's new](https://practiceworld.onrende
 
 ## December 24, 2026
 
+- **Picture trips** show which object goes with the focused button. Labels have more space. The rider stays visible when paying and choosing a spot on the bus, with distinct labels for wheelchair spaces.
+
 - **Place sounds** show when audio is starting or blocked. Stop and Quiet space cancel pending sounds. Place noise lowers for recorded lines and device voices, including those that don’t report words.
 
 - **Hear step** repeats the instruction or the latest hint in all six picture trips. Listen follows the player’s choices. Stop voice turns Listen off from inside a trip.

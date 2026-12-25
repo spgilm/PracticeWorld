@@ -4,6 +4,12 @@
 
 This checkpoint covers the transfer from Claude through the Phase 8 Codex passes. [Current main](https://github.com/spgilm/PracticeWorld/commits/main/) and [GitHub Actions](https://github.com/spgilm/PracticeWorld/actions/workflows/test.yml?query=branch%3Amain) take priority over this snapshot. Read [CLAUDE.md](../../CLAUDE.md) for working preferences and [the full roadmap](../ROADMAP.md) for decisions.
 
+## Matching the buttons to the scene · December 24, 2026 (ChatGPT)
+
+- Checked all nine jobs on e96d1f5. Drawing now covers the last crossing, an early elevator exit and both bus endings. It spots missing players, overlapping touch areas and cramped labels, including the border.
+- Shared picture labels and focus borders take hobbyBase to 16,998 bytes before compression. Only its budget changed, following module-map’s usual 15% allowance and rounding.
+- The rider stays by the door while paying and choosing. The wheelchair choices have separate names. Focus on a button outlines its target in the picture. All 167 steps across six sheets passed the drawing check in each of three mobility views.
+
 ## Phone playback · December 24, 2026 (ChatGPT)
 
 - The six trips’ Listen controls passed both workflows. The sound of each place now reports a pending or blocked start. Stop cancels pending sounds and active effects. Background volume responds to changes and drops during speech even without word events.

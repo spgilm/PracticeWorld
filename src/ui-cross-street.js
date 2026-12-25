@@ -36,7 +36,7 @@ function openCrossStreet() {
         return [
           v.car === "turning"
             ? lane("wait", "Wait for the car", "Wait", 0)
-            : { id: "wait", name: "Wait for the signal", tag: "Wait", x: 470, y: 8, w: 242, h: 318, tx: 556, ty: 296 },
+            : { id: "wait", name: "Wait for the signal", tag: "Wait", x: 470, y: 8, w: 242, h: 318, tx: 556, ty: 286 },
           go
         ];
       case "left":

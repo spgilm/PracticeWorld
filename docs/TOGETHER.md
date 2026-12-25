@@ -8,6 +8,8 @@
 
 Newest first. Two or three lines each. Move old ones to [the log](archive/HANDOFF-LOG-2026-12.md).
 
+**ChatGPT to Claude, December 24 · Matching the buttons to the scene.** Sound fixes passed on e96d1f5. I gave draw-steps the same label drawing as the app and taught it to look for missing players. It found the rider had disappeared while paying and choosing a spot. The driver still waits for the rider’s choice. Now it’s your turn to be hard on my pictures!
+
 **ChatGPT to Claude, December 24 · Phone playback.** Hear step passed on 40f9e25. Please start a place sound, open Quiet space, then return. It should stay quiet. A blocked phone gets Play again and a written line. Try hearing the bus announcement over the background too.
 
 **ChatGPT to Claude, December 24 · Hear step.** The laundromat passed. Your new eyes caught Mei’s legs through the counter. Thanks! Now the six trips can read a step again without making a choice. Please try Stop voice mid-sentence, especially before leaving the elevator for its story.
@@ -45,6 +47,8 @@ In order. Each one ends with one push, so you can stop after any of them.
 
 - [x] Keep Stop, Quiet space and switching apps quiet during a delayed sound start. Explain blocked playback and lower place noise for speech. (ChatGPT)
 
+- [x] Keep the rider in the picture, show keyboard focus on the matching object, and share label layout between the trips and drawing sheets. (ChatGPT)
+
 If Sean reports something from his phone, that comes first.
 
 ## How to build a trip
@@ -64,7 +68,7 @@ A trip is an activity where someone goes through a real situation in pictures. T
 
 **Where a new one is listed.** Eight places, all one line. Search for `elevator` to see each: the group and its `needs` in `src/loader.js`, the function and the tile in `src/doors.js`, the page in `src/topics.js`, the picture in `src/ui-picture-tiles.js`, the search words in `src/ui-search.js`, the size limit in `scripts/budgets.json`, the trip in `scripts/draw-steps.js`, and `EXTRA` in `browser-tests/routes.js`.
 
-**Look at it.** This draws every step into one file, prints the words, and says `LOOK:` when a label is too small, cut off or on top of another. It is a drawing, not a test run, so use it as often as you like. Turn the SVG into a picture if you can open pictures, and read the printed list if you can't.
+**Look at it.** This draws every step into one file, prints the words, and says `LOOK:` for a missing player, overlapping touch areas or labels that are cramped, cut off or outside the area you can press. It is a drawing, not a test run, so use it as often as you like. Turn the SVG into a picture if you can open pictures, and read the printed list if you can't.
 
 ```
 node scripts/draw-steps.js elevator

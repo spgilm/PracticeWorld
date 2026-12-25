@@ -27,7 +27,8 @@ const hobbyPlay = (() => {
   function person(name, x, floor, tall, sits) {
     const figure = characterIllustration(name),
       s = tall / 650;
-    const place = (height, art) => `<g transform="translate(${x - 120 * s} ${floor - height * s}) scale(${s})">${art}</g>`;
+    const place = (height, art) =>
+      `<g${name === "Player" ? ' data-player="true"' : ""} transform="translate(${x - 120 * s} ${floor - height * s}) scale(${s})">${art}</g>`;
     if (!sits || usesWheels(figure.dataset.mobility)) return place(650, figure.innerHTML);
     const legs =
       name === "Player" ? avatarKit.color(avatarKit.sanitize(globalThis.practiceAvatarProfile), "pants") : avatarPalettes[name][3];
@@ -43,6 +44,21 @@ const hobbyPlay = (() => {
   /** Whether the player's own character uses a wheelchair. */
   const playerWheels = () => usesWheels(avatarKit.sanitize(globalThis.practiceAvatarProfile)?.mobility);
 
+  /** Reserve space for bold text and a clear border. The drawing sheet uses these same bounds. */
+  function labelBox({ tag, x, y, w, h, tx = x + w / 2, ty = y + h / 2 }) {
+    if (!tag) return null;
+    let ink = 0;
+    for (const c of tag) ink += /[MWmw←→]/.test(c) ? 36 : /[ijl .]/.test(c) ? 13 : /[frt]/.test(c) ? 18 : /[A-Z]/.test(c) ? 29 : 25;
+    const width = Math.min(w - 8, Math.max(98, ink + 28));
+    return { left: tx - width / 2, right: tx + width / 2, top: ty - 34, bottom: ty + 34, tight: ink + 14 > width };
+  }
+  /** The same padded badge in the app and on the drawing sheet. */
+  function badge(t) {
+    const b = labelBox(t);
+    if (!b) return "";
+    const tag = t.tag.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+    return `<rect x="${b.left}" y="${b.top}" width="${b.right - b.left}" height="68" rx="24" fill="#16344c" stroke="#ffdc76" stroke-width="6"/><text x="${(b.left + b.right) / 2}" y="${b.top + 46}" text-anchor="middle" font-size="36" font-weight="700" fill="#fff">${tag}</text>`;
+  }
   /**
    * Pair each large touch area in a travel scene with a real button in the same order.
    * A target without a `tag` can be touched and has no label in the picture.
@@ -73,17 +89,28 @@ const hobbyPlay = (() => {
       svg.innerHTML =
         art +
         targets
-          .map(({ id, tag, x, y, w, h, tx = x + w / 2, ty = y + h / 2 }) => {
-            const width = Math.min(w - 6, Math.max(98, tag.length * 20 + 26));
-            const label = tag
-              ? `<rect x="${tx - width / 2}" y="${ty - 34}" width="${width}" height="68" rx="24" fill="#16344c" stroke="#ffdc76" stroke-width="6"/><text x="${tx}" y="${ty + 12}" text-anchor="middle" font-size="36" font-weight="700" fill="#fff">${tag}</text>`
-              : "";
-            return `<g data-tap="${id}" cursor="pointer"><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="transparent"/>${label}</g>`;
-          })
+          .map(
+            t =>
+              `<g data-tap="${t.id}" cursor="pointer"><rect x="${t.x}" y="${t.y}" width="${t.w}" height="${t.h}" fill="transparent"/>${badge(t)}</g>`
+          )
           .join("");
-      const buttons = targets.map(({ id, name }) => {
+      const buttons = targets.map(({ id, name, x, y, w, h }) => {
         const b = button(name, () => act(id));
         b.dataset.action = id;
+        // A keyboard or switch user can see which part of the picture goes with the focused button.
+        const frame = document.createElementNS(NS, "g");
+        b.addEventListener("focus", () => {
+          frame.dataset.focus = id;
+          frame.setAttribute("pointer-events", "none");
+          frame.innerHTML = ["#122d43", "white"]
+            .map(
+              (stroke, i) =>
+                `<rect x="${x + 6}" y="${y + 6}" width="${w - 12}" height="${h - 12}" rx="18" fill="none" stroke="${stroke}" stroke-width="${i ? 5 : 11}"/>`
+            )
+            .join("");
+          svg.append(frame);
+        });
+        b.addEventListener("blur", () => frame.remove());
         return b;
       });
       const group = hobbyPlay.group("In the picture", ...buttons);
@@ -177,5 +204,21 @@ const hobbyPlay = (() => {
   }
   /** Tells stickers, "Again" on Home and the counts that someone played. */
   const played = id => globalThis.practiceEvents?.emit("game-tried", { id });
-  return { picture, travelPicture, person, playerWheels, pointIn, move, open, group, memory, played, still, showKeysWithoutPictures };
+  return {
+    labelBox,
+    badge,
+    picture,
+    travelPicture,
+    person,
+    playerWheels,
+    pointIn,
+    move,
+    open,
+    group,
+    memory,
+    played,
+    still,
+    showKeysWithoutPictures
+  };
 })();
+if (typeof module === "object" && module.exports) module.exports = hobbyPlay;

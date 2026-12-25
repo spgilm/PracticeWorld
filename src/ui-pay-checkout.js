@@ -28,7 +28,7 @@ function openPayCheckout() {
       case "pin":
         return [tap("cover", "Cover my hand", "Cover", 492, 220, 108), tap("loud", "Say my PIN out loud", "Say it", 16, 215, 150)];
       case "change":
-        return [tap("count", "Count it", "Count", 306, 201), tap("put", "Put it away", "Put away", 514, 198)];
+        return [tap("count", "Count it", "Count", 293, 179), tap("put", "Put it away", "Put away", 480, 232)];
       case "bag":
         return [tap("take", "Take my bag and receipt", "Take both", 335, 367, 136)];
       case "budget":

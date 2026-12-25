@@ -24,8 +24,8 @@ function openElevator() {
 
   /** What can be touched. The door is on the left or in the middle, and an area takes in the thing and its label. */
   function targets(v) {
-    const out = { id: "off", name: "Get out on floor " + v.floor, tag: "Get out", x: 30, y: 60, w: 250, h: 370, ty: 398 },
-      into = { id: "in", name: "Get in", tag: "Get in", x: 246, y: 60, w: 230, h: 370, ty: 398 };
+    const out = { id: "off", name: "Get out on floor " + v.floor, tag: "Get out", x: 30, y: 60, w: 250, h: 370, ty: 392 },
+      into = { id: "in", name: "Get in", tag: "Get in", x: 246, y: 60, w: 230, h: 370, ty: 392 };
     const floor = (id, x, y) => ({ id, name: "Floor " + id + ", " + E.floors[id], tag: id, x, y, w: 129, h: 104 });
     switch (state.step) {
       case "call":
@@ -43,17 +43,17 @@ function openElevator() {
             y: 190,
             w: 236,
             h: 240,
-            tx: 182,
-            ty: 398
+            tx: 177,
+            ty: 392
           },
           into
         ];
       case "room":
-        return [into, { id: "wait", name: "Wait here", tag: "Wait", x: 8, y: 190, w: 230, h: 240, tx: 176, ty: 392 }];
+        return [into, { id: "wait", name: "Wait here", tag: "Wait", x: 8, y: 190, w: 230, h: 240, tx: 173, ty: 392 }];
       case "panel":
         return [floor("P", 446, 196), floor("1", 575, 196), floor("2", 446, 92), floor("3", 575, 92)];
       case "stop":
-        return [{ id: "stay", name: "Stay in", tag: "Stay", x: 285, y: 90, w: 150, h: 340, ty: 398 }, out];
+        return [{ id: "stay", name: "Stay in", tag: "Stay", x: 285, y: 90, w: 150, h: 340, ty: 392 }, out];
       case "stuck":
         // The red button is drawn with its own word.
         return [
@@ -64,11 +64,11 @@ function openElevator() {
         return [{ id: "practice", name: "Practice calling 911", tag: "Practice call", x: 10, y: 92, w: 419, h: 338, ty: 392 }];
       case "answer":
         return [
-          { id: "say", name: "Say where I am", tag: "Say it", x: 16, y: 100, w: 190, h: 330, ty: 398 },
-          { id: "board", name: "Say it with my talk board", tag: "Talk board", x: 210, y: 100, w: 230, h: 330, ty: 398 }
+          { id: "say", name: "Say where I am", tag: "Say it", x: 16, y: 100, w: 160, h: 330, ty: 392 },
+          { id: "board", name: "Say it with my talk board", tag: "Talk board", x: 181, y: 100, w: 259, h: 330, ty: 392 }
         ];
       case "help":
-        return [{ id: "wait", name: "Wait inside", tag: "Wait", x: 16, y: 100, w: 424, h: 330, ty: 398 }];
+        return [{ id: "wait", name: "Wait inside", tag: "Wait", x: 16, y: 100, w: 424, h: 330, ty: 392 }];
       case "arrive":
         return [out];
       case "done":
@@ -138,8 +138,10 @@ function openElevator() {
           const y = way ? 155 : 285,
             lit = way === v.up && open;
           return (
-            `<circle cx="560" cy="${y}" r="38" fill="${lit ? "#ffdc76" : "#d3dbe0"}" ${LINE}/><path fill="#17344a" d="M540 ${way ? y + 12 : y - 12}h40l-20 ${way ? -28 : 28}Z"/>` +
-            text(657, y + 11, 30, way ? "Up" : "Down")
+            (state.step === "call"
+              ? ""
+              : `<circle cx="560" cy="${y}" r="38" fill="${lit ? "#ffdc76" : "#d3dbe0"}" ${LINE}/><path fill="#17344a" d="M540 ${way ? y + 12 : y - 12}h40l-20 ${way ? -28 : 28}Z"/>`) +
+            text(660, y + 11, 28, way ? "Up" : "Down")
           );
         })
         .join("");
@@ -165,8 +167,9 @@ function openElevator() {
       // The floor's number stands next to whoever is in the doorway.
       at = step === "stop" || v.ride.stuck ? 206 : 156;
     const number = (id, x, y) =>
-      `<circle cx="${x}" cy="${y}" r="40" fill="${id === v.ride.to && step !== "panel" ? "#ffdc76" : "#fff"}" ${LINE}/>` +
-      text(x, y + 13, 38, id);
+      step === "panel"
+        ? ""
+        : `<circle cx="${x}" cy="${y}" r="40" fill="${id === v.ride.to ? "#ffdc76" : "#fff"}" ${LINE}/>` + text(x, y + 13, 38, id);
     const panel =
       box(440, 14, 270, 410, "#e6ecef", 'rx="20" ' + LINE) +
       display(513, 30, v.between ? "– –" : (v.up ? "▲ " : "▼ ") + v.floor) +

@@ -1,6 +1,6 @@
 "use strict";
 /**
- * draw-steps.js — Draws every step of a trip (Cross the street, Ride the bus, Take the elevator) into one picture, without a browser,
+ * draw-steps.js — Draws the steps of a picture trip, including alternate paths, into one sheet, without a browser,
  * and lists what is wrong with it. For whoever builds one and can't open the live site:
  *
  *   node scripts/draw-steps.js elevator            draws steps-elevator.svg and prints every step in words
@@ -12,6 +12,7 @@ const fs = require("fs"),
   path = require("path"),
   vm = require("vm");
 const root = path.join(__dirname, "..");
+const { labelBox, badge } = require("../src/ui-hobby-play.js");
 
 /** Each trip: the group in src/loader.js, what opens it, and presses that show every step. Add a new trip here. */
 const TRIPS = {
@@ -37,13 +38,18 @@ const TRIPS = {
   crossStreet: {
     open: "openCrossStreet",
     presses:
-      "stop press wait left right left check go left right left go next stop press wait left right left check go left right left go next stop press wait left right left check wait"
+      "stop press wait left right left check go left right left go next stop press wait left right left check go left right left go next stop press wait left right left check wait go left right left go next stop press wait left right left check go left right left go"
   },
   rideBus: {
     open: "openRideBus",
-    presses: "watch wait board pay seat ride ring ride off next watch board pay pole ride ride ring ride off"
+    presses: "watch wait board pay seat ride ring ride off next watch board pay pole ride ride ring ride off",
+    also: ["watch wait board pay usual ring ride off next watch board pay seat ride ride ride ring ride off"]
   },
-  elevator: { open: "openElevator", presses: "up wait in 3 stay off next down wait in 1 off next up in 2 help practice say wait off" }
+  elevator: {
+    open: "openElevator",
+    presses: "up wait in 3 stay off next down wait in 1 off next up in 2 help practice say wait off",
+    also: ["up wait in 3 off up in 3 off"]
+  }
 };
 /** The picture's own units. On the narrowest phone we test, a finger needs about 96 of them. */
 const WIDE = 720,
@@ -164,25 +170,26 @@ function walk(name, mobility) {
   return [...unique.values()];
 }
 
-/** Where the dark label of a touch area is, as hobbyPlay.travelPicture draws it. */
-function labelBox({ tag, x, y, w, h, tx = x + w / 2, ty = y + h / 2 }) {
-  if (!tag) return null;
-  const width = Math.min(w - 6, Math.max(98, tag.length * 20 + 26));
-  return { left: tx - width / 2, right: tx + width / 2, top: ty - 34, bottom: ty + 34, tight: tag.length * 20 > width };
-}
 /** What someone would notice: too small for a finger, outside the picture, or two labels on top of each other. */
 function problems(step) {
   const found = [],
     labels = step.targets.map(t => [t.name, labelBox(t)]).filter(([, box]) => box);
-  for (const t of step.targets) {
+  if (typeof step.art === "string" && !step.art.includes('data-player="true"')) found.push("The player is missing");
+  for (const [i, t] of step.targets.entries()) {
+    const b = labelBox(t);
+    if (b && (b.left - 3 < t.x || b.right + 3 > t.x + t.w || b.top - 3 < t.y || b.bottom + 3 > t.y + t.h))
+      found.push(`The label of "${t.name}" extends outside its touch area`);
+    for (const u of step.targets.slice(i + 1))
+      if (t.x < u.x + u.w && u.x < t.x + t.w && t.y < u.y + u.h && u.y < t.y + t.h)
+        found.push(`The touch areas of "${t.name}" and "${u.name}" overlap`);
     if (Math.min(t.w, t.h) < FINGER) found.push(`"${t.name}" is too small for a finger (${t.w} by ${t.h}, needs ${FINGER})`);
     if (t.x < 0 || t.y < 0 || t.x + t.w > WIDE || t.y + t.h > HIGH) found.push(`"${t.name}" goes outside the picture`);
   }
   labels.forEach(([name, a], i) => {
-    if (a.left < 0 || a.right > WIDE || a.top < 0 || a.bottom > HIGH) found.push(`The label of "${name}" is cut off`);
+    if (a.left < 3 || a.right > WIDE - 3 || a.top < 3 || a.bottom > HIGH - 3) found.push(`The label of "${name}" is cut off`);
     if (a.tight) found.push(`The label of "${name}" is too long for its area`);
     for (const [other, b] of labels.slice(i + 1))
-      if (a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom)
+      if (a.left < b.right + 6 && b.left < a.right + 6 && a.top < b.bottom + 6 && b.top < a.bottom + 6)
         found.push(`The labels of "${name}" and "${other}" overlap`);
   });
   return found;
@@ -200,12 +207,9 @@ function caption(words) {
 /** All steps in one picture, three in a row, with their words. */
 function sheet(steps) {
   const safe = t => t.replace(/&/g, "&amp;").replace(/</g, "&lt;");
-  const label = t => {
-    const b = labelBox(t);
-    return b
-      ? `<rect x="${b.left}" y="${b.top}" width="${b.right - b.left}" height="68" rx="24" fill="#16344c" stroke="#ffdc76" stroke-width="6"/><text x="${(b.left + b.right) / 2}" y="${b.top + 46}" text-anchor="middle" font-size="36" font-weight="700" fill="#fff">${safe(t.tag)}</text>`
-      : `<rect x="${t.x}" y="${t.y}" width="${t.w}" height="${t.h}" fill="none" stroke="#d1006f" stroke-width="3" stroke-dasharray="10 8"/>`;
-  };
+  const label = t =>
+    badge(t) ||
+    `<rect x="${t.x}" y="${t.y}" width="${t.w}" height="${t.h}" fill="none" stroke="#d1006f" stroke-width="3" stroke-dasharray="10 8"/>`;
   const captions = steps.map((s, i) => caption(i + 1 + ". " + s.words));
   const row = HIGH + 27 + 28 * Math.max(...captions.map(lines => lines.length));
   const cells = steps.map(

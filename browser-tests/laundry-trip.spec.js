@@ -17,6 +17,12 @@ test("At the laundromat on a 390 pixel phone",async({page})=>{
       await expect(area).toBeInViewport({ratio:1});
       const box=await area.boundingBox();
       expect(Math.min(box.width,box.height)).toBeGreaterThanOrEqual(44);
+      // Check actual rendered type as well as the drawing tool’s conservative estimate.
+      const inset=await area.evaluate(g=>{
+        const text=g.querySelector("text");
+        return (text.previousElementSibling.getBBox().width-text.getComputedTextLength())/2;
+      });
+      expect(inset).toBeGreaterThanOrEqual(5);
       await area.tap();
     }
   }
@@ -54,6 +60,8 @@ test("At the laundromat by keyboard with reduced motion",async({page})=>{
       });
       for(let i=0;i<Math.abs(delta);i++) await page.keyboard.press(delta<0?"Shift+Tab":"Tab");
       await expect(target).toBeFocused();
+      await expect(screen.locator(".hobby-stage [data-focus]")).toHaveCount(1);
+      await expect(screen.locator(".hobby-stage [data-focus]")).toHaveAttribute("data-focus",id);
       await page.keyboard.press("Enter");
     }
   }

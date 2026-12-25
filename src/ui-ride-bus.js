@@ -17,10 +17,9 @@ function openRideBus() {
   story.dataset.scan = "true";
   side.append(heading, location);
   const target = (id, name, tag, x, w, y = 95, h = 330, ty = 371) => ({ id, name, tag, x, y, w, h, ty });
-  const pole = wheels ? target("pole", "The space by the pole", "Here", 468, 200) : target("pole", "Hold a pole", "Pole", 468, 200);
+  const pole = wheels ? target("pole", "The space by the pole", "By pole", 468, 200) : target("pole", "Hold a pole", "Pole", 468, 200);
   const next = target("ride", "Go to the next stop", "Go on", 0, 340, 232, 196);
   const ring = target("ring", "Ring the red button", "Ring", 454, 230, 87, 339);
-  const here = wheels ? "Here" : "Seat";
   /** The large areas include the object itself and its label. */
   function targets(v) {
     switch (state.step) {
@@ -38,11 +37,11 @@ function openRideBus() {
           target(
             "usual",
             (v.trip.taken ? "Usual " : "My usual ") + (wheels ? "place" : "seat") + (v.trip.taken ? ", taken" : ""),
-            v.trip.taken ? "Taken" : here,
+            v.trip.taken ? "Taken" : "Usual",
             6,
             180
           ),
-          target("seat", wheels ? "The space by the window" : "A free seat", here, 211, 213),
+          target("seat", wheels ? "The space by the window" : "A free seat", wheels ? "Window" : "Seat", 211, 213),
           pole
         ];
       case "ride":
@@ -73,7 +72,8 @@ function openRideBus() {
     if (step === "stop" || step === "done") return street("stop") + hobbyPlay.person("Player", 490, 350, 196) + sign(24, 12, 438, v.here);
     if (step === "board")
       return street("bus") + hobbyPlay.person("Player", 330, 350, 196) + sign(397, 92, 222, "Bus " + state.bus, v.number.color, 48);
-    if (step === "pay") return inside + reader;
+    const boarding = step === "pay" || step === "settle" ? hobbyPlay.person("Player", 650, 334, 196) : "";
+    if (step === "pay") return inside + reader + boarding;
     const display = step === "door" ? v.here : state.step === "rang" ? "Stop requested" : step === "ride" ? "Next: " + v.next : "";
     const [x, floor, sits] = onBoard[position] || [],
       player = position ? hobbyPlay.person("Player", x, wheels ? 346 : floor, 232, sits) : "";
@@ -90,6 +90,7 @@ function openRideBus() {
     return (
       inside +
       (v.trip.taken ? hobbyPlay.person("Walt", 56, 292, 232, true) : "") +
+      boarding +
       player +
       bell +
       (display ? sign(140, 6, 430, display) : "")
