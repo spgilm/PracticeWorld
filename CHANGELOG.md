@@ -4,6 +4,8 @@ The short version for visitors is the [What's new](https://practiceworld.onrende
 
 ## December 25, 2026
 
+- **Look** can now show the deployed PracticeWorld screen alongside the version being checked. It records which version supplied each picture and includes staff practice outcomes.
+
 - **A haircut my way** lets you show a picture, try a short clipper sound, ask for scissors or stop with a raised hand. Your character keeps their own hair. Find the trip in My rights and Living together and getting help in People.
 
 - **The smoke alarm** shows the alarm with lines. Practice a known cooking alarm, getting outside and asking a neighbor to call, or getting help for a low battery. No alarm sound plays and no call is placed.

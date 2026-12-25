@@ -3,6 +3,19 @@
 const test=require("node:test"), assert=require("node:assert/strict");
 const L=require("../scripts/look.js");
 
+test("only an explicit live request uses the public site and identifies its own build",()=>{
+  const {asks}=L.clean([undefined, true, "true", "https://example.org"].map((live,i)=>({picture:"site-"+i,open:"academy",live})));
+  assert.deepEqual(asks.map(a=>a.live),[false,true,false,false]);
+  const live="https://practiceworld.onrender.com/", sha="f7".repeat(20);
+  assert.equal(L.source(false,"http://127.0.0.1:8000/",null),"the workflow copy");
+  assert.throws(()=>L.source(true,"https://practiceworld.onrender.com.example.org/",sha),/different address/);
+  assert.throws(()=>L.source(true,live,null),/identify its build/);
+  const words=L.answer({ask:asks[1],seen:{title:"Staff academy",words:"Casey calls her bank.",areas:[]},said:[],from:L.source(true,live,sha)});
+  assert.ok(words.includes("live site"));
+  assert.ok(words.includes("commit/"+sha));
+  assert.ok(words.includes("Casey calls her bank."));
+});
+
 test("a request gets the usual phone size, and odd values are put right",()=>{
   const {asks,wrong}=L.clean([{picture:"a",open:"tile:join-in"},{picture:"b",open:"page:out",width:12,height:9999,larger:"yes",mobility:"skateboard",press:"Next"}]);
   assert.deepEqual(wrong,[]);

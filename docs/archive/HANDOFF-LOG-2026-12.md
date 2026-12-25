@@ -4,6 +4,11 @@
 
 This checkpoint covers the transfer from Claude through the Phase 8 Codex passes. [Current main](https://github.com/spgilm/PracticeWorld/commits/main/) and [GitHub Actions](https://github.com/spgilm/PracticeWorld/actions/workflows/test.yml?query=branch%3Amain) take priority over this snapshot. Read [CLAUDE.md](../../CLAUDE.md) for working preferences and [the full roadmap](../ROADMAP.md) for decisions.
 
+## Live pictures in Look · December 25, 2026 (ChatGPT)
+
+- Each request can now opt in to the public PracticeWorld site. Look records the build the page reports, can read staff feedback and still uses a simulated voice. By default it photographs the commit being checked.
+- Requested the twelve views for the four open questions. The next note will use the results to answer job 14.
+
 ## A haircut my way · December 25, 2026 (ChatGPT)
 
 - A haircut my way is on My rights. Living together and getting help moved to People, keeping At home and Health and safety at ten items. All 54 drawings checked. The original Get a haircut routine stays. Only Hear buzz requests a sample. A new choice, a round change or closing cancels it, including a pending start.

@@ -1,7 +1,7 @@
 "use strict";
 /**
  * look.js — Takes the pictures someone asked for in docs/live/ask.json. For whoever builds a screen and can't open the live site.
- * Runs in the Look workflow, on the app as it is in that commit. Each picture gets what was read, what is tight and how large the
+ * Runs in the Look workflow, on that commit by default. Each picture gets what was read, what is tight and how large the
  * touch areas are, in docs/live/asked/README.md. What was asked before is replaced, so nothing piles up.
  *
  * One request: { "picture": "a-name", "open": "tile:join-in", "press": ["[data-tap=go]", "Words I can use"] }
@@ -9,11 +9,14 @@
  *   press  what to press after that, in order: a selector, or the last words of a button
  *   width, height   390 by 844 when left out    larger, contrast, dark   true or false    mobility   "wheelchair" or "power-chair"
  *   listen          true turns Listen on first
+ *   live            true opens the public PracticeWorld site. Its own build ID goes beside the picture.
+ *                   A push can take pictures before Render has deployed it. Leave this off to see changes on that push.
  *
  * It has no ears. It writes down what the app asks the voice to read, with a pretend voice. How that sounds, and what a phone's own
  * screen reader adds, only a person with the phone can tell.
  */
 const MOST = 12;
+const LIVE = "https://practiceworld.onrender.com";
 /** Fills in what is missing and says what can't be done, in words for the one who asked. */
 function clean(list) {
   if (!Array.isArray(list)) return { asks: [], wrong: ["ask.json has to be a list."] };
@@ -37,6 +40,7 @@ function clean(list) {
         larger: a.larger === true,
         contrast: a.contrast === true,
         dark: a.dark === true,
+        live: a.live === true,
         listen: a.listen === true,
         mobility: ["wheelchair", "power-chair"].includes(a.mobility) ? a.mobility : ""
       });
@@ -44,16 +48,33 @@ function clean(list) {
   return { asks, wrong };
 }
 
+/** Keep the origin fixed. A failed live visit must never turn into a picture of the runner's copy. */
+function source(live, url, commit) {
+  if (!live) return "the workflow copy";
+  if (new URL(url).origin !== LIVE) throw new Error("The live site went to a different address.");
+  if (!/^[0-9a-f]{40}$/.test(commit || "")) throw new Error("The live page didn't identify its build.");
+  return "the live site at [" + commit.slice(0, 7) + "](https://github.com/spgilm/PracticeWorld/commit/" + commit + ")";
+}
+
 /** Opens one screen, presses what was asked for and takes the picture. What went wrong is part of the answer. */
 async function look(browser, ask, folder) {
-  const routes = require("../browser-tests/routes.js"),
-    { crowded, spills } = require("../browser-tests/access-kit.js");
   const context = await browser.newContext({
     viewport: { width: ask.width, height: ask.height },
     hasTouch: true,
     reducedMotion: "reduce",
     colorScheme: ask.dark ? "dark" : "light"
   });
+  try {
+    return await picture(context, ask, folder);
+  } finally {
+    await context.close();
+  }
+}
+
+/** Each request has a fresh page, no accounts and a speech log of its own. */
+async function picture(context, ask, folder) {
+  const routes = require("../browser-tests/routes.js"),
+    { crowded, spills } = require("../browser-tests/access-kit.js");
   const page = await context.newPage(),
     said = [];
   page.setDefaultTimeout(8000);
@@ -82,8 +103,17 @@ async function look(browser, ask, folder) {
   });
   // The app starts light, also on a dark device. Dark is a setting.
   if (ask.dark) await page.addInitScript(() => localStorage.setItem("practiceworld.display.v1", JSON.stringify({ theme: "dark", on: [] })));
-  await page.goto("http://127.0.0.1:8000/");
+  if (ask.live) {
+    await context.route("**/*", route => {
+      const request = route.request();
+      if (!["GET", "HEAD"].includes(request.method())) return route.abort();
+      if (request.isNavigationRequest() && new URL(request.url()).origin !== LIVE) return route.abort();
+      return route.continue();
+    });
+  }
+  await page.goto(ask.live ? LIVE + "/" : "http://127.0.0.1:8000/", { timeout: 20000, waitUntil: "domcontentloaded" });
   await page.waitForFunction(() => typeof openSearch === "function");
+  const from = source(ask.live, page.url(), await page.evaluate(() => globalThis.practiceBuild?.commit));
   await page.evaluate(({ larger, contrast, mobility }) => {
     if (larger) document.getElementById("large").click();
     if (contrast) document.body.classList.add("high-contrast-play");
@@ -111,7 +141,11 @@ async function look(browser, ask, folder) {
     const top = [...document.querySelectorAll("dialog[open]")].pop() || document.getElementById("screen");
     return {
       title: top.querySelector("h2")?.textContent || "",
-      words: top.querySelector(".hobby-say, .trip-phrase")?.textContent || "",
+      words:
+        top.querySelector(".hobby-say, .trip-phrase")?.textContent ||
+        [...top.querySelectorAll(".academy-practice :is(.lesson-feedback,.lesson-prompt,.lesson-outcome)")]
+          .map(line => line.textContent)
+          .join(" "),
       areas: [...top.querySelectorAll("[data-tap]")].map(g => {
         const { width, height } = g.getBoundingClientRect(),
           label = g.querySelector("text")?.textContent;
@@ -128,12 +162,11 @@ async function look(browser, ask, folder) {
   seen.asked = await page.evaluate(() => globalThis.asked);
   for (const line of await page.evaluate(spills)) said.push("Spills out: " + line);
   for (const line of await page.evaluate(crowded)) said.push("Looks tight: " + line);
-  await context.close();
-  return { ask, seen, said };
+  return { ask, seen, said, from };
 }
 
 /** One part for each picture, for someone who reads it without the picture too. */
-function answer({ ask, seen, said }) {
+function answer({ ask, seen, said, from }) {
   const how = [
     ask.width + " by " + ask.height,
     ask.larger && "Larger text",
@@ -147,6 +180,7 @@ function answer({ ask, seen, said }) {
       (ask.press.length ? ", then pressed " + ask.press.map(p => `\`${p}\``).join(", ") : "") +
       "."
   ];
+  if (from) lines.unshift("Picture from " + from + ".");
   if (seen.words) lines.push("The words: " + seen.words);
   if (seen.areas.length) lines.push("Touch areas in pixels: " + seen.areas.join(" · "));
   if (seen.focus) lines.push("Focus is on: " + seen.focus);
@@ -159,7 +193,7 @@ function answer({ ask, seen, said }) {
   return `## ${ask.picture}\n\n![${seen.title || ask.picture}](${ask.picture}.jpg)\n\n` + lines.map(line => "- " + line + "\n").join("");
 }
 
-module.exports = { clean, answer };
+module.exports = { clean, answer, source };
 if (require.main === module) {
   (async () => {
     const fs = require("node:fs"),
@@ -190,7 +224,7 @@ if (require.main === module) {
     const page = [
       "# The pictures you asked for",
       "",
-      `Taken by the Look workflow on the app as it is in ${from || "this version"}. The list is [ask.json](../ask.json). A new list replaces these.`,
+      `Look ran on ${from || "this version"}. Each picture says where it came from. The list is [ask.json](../ask.json). A new list replaces these.`,
       "",
       ...wrong.map(w => "- **" + w + "**"),
       ...parts

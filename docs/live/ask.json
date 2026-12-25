@@ -1,14 +1,14 @@
 [
-  {"picture":"alarm-ears","open":"tile:smoke-alarm","press":["[data-tap=ears]","[data-tap=battery]","Hear step"],"contrast":true,"larger":true,"width":320,"mobility":"power-chair"},
-  {"picture":"alarm-smoke","open":"tile:smoke-alarm","press":[".trip-rounds summary","Real smoke"],"width":320,"dark":true,"mobility":"wheelchair"},
-  {"picture":"alarm-out","open":"tile:smoke-alarm","press":["[data-tap=out]","[data-tap=phone]"],"width":320,"larger":true},
-  {"picture":"alarm-call","open":"tile:smoke-alarm","press":["[data-tap=out]","[data-tap=call]","Words I can use"],"width":320,"listen":true,"larger":true},
-  {"picture":"alarm-neighbor","open":"tile:smoke-alarm","press":["[data-tap=out]","[data-tap=neighbor]"],"width":390,"mobility":"power-chair"},
-  {"picture":"alarm-chirp","open":"tile:smoke-alarm","press":[".trip-rounds summary","A chirp"],"width":320,"larger":true},
-  {"picture":"salon-picture","open":"tile:haircut","press":[],"width":320,"larger":true,"mobility":"power-chair"},
-  {"picture":"salon-tools","open":"tile:haircut","press":["[data-tap=photo]","[data-tap=hear]"],"width":390,"mobility":"wheelchair"},
-  {"picture":"salon-ear","open":"tile:haircut","press":[".trip-rounds summary","That’s too much","[data-tap=still]","Hear step"],"width":320,"larger":true},
-  {"picture":"salon-hand","open":"tile:haircut","press":[".trip-rounds summary","That’s too much","[data-tap=hand]"],"width":390,"mobility":"power-chair"},
-  {"picture":"salon-fine","open":"tile:haircut","press":[".trip-rounds summary","I don’t like it","[data-tap=fine]"],"width":320,"listen":true},
-  {"picture":"salon-stop","open":"tile:haircut","press":[".trip-rounds summary","I don’t like it","[data-tap=say]","[data-tap=stop]"],"width":320,"mobility":"power-chair"}
+  {"picture":"counter-receipt","live":true,"open":"tile:order-counter","press":[".trip-rounds summary","That’s not mine"],"width":500,"height":900,"dark":true,"mobility":"power-chair"},
+  {"picture":"counter-table","live":true,"open":"tile:order-counter","press":["[data-tap=order]","[data-tap=soup]","[data-tap=here]"],"width":320,"larger":true,"mobility":"power-chair"},
+  {"picture":"counter-words","live":true,"open":"tile:order-counter","press":[".trip-rounds summary","What’s in it?","Words I can use"],"width":320,"larger":true,"listen":true},
+  {"picture":"alarm-ears","live":true,"open":"tile:smoke-alarm","press":["[data-tap=ears]"],"width":320,"larger":true,"mobility":"power-chair","contrast":true},
+  {"picture":"alarm-outside","live":true,"open":"tile:smoke-alarm","press":["[data-tap=ears]","[data-tap=out]"],"width":320,"larger":true,"mobility":"power-chair"},
+  {"picture":"alarm-words","live":true,"open":"tile:smoke-alarm","press":[".trip-rounds summary","Real smoke","[data-tap=out]","[data-tap=call]","Words I can use"],"width":500,"height":900,"dark":true,"listen":true},
+  {"picture":"salon-preview","live":true,"open":"tile:haircut","press":["[data-tap=photo]","[data-tap=hear]"],"width":320,"larger":true,"mobility":"power-chair"},
+  {"picture":"salon-scissors","live":true,"open":"tile:haircut","press":["[data-tap=photo]","[data-tap=hear]","[data-tap=scissors]"],"width":500,"height":900,"dark":true,"mobility":"power-chair"},
+  {"picture":"salon-stop-hand","live":true,"open":"tile:haircut","press":[".trip-rounds summary","That’s too much","[data-tap=hand]"],"width":500,"height":900,"dark":true,"mobility":"power-chair"},
+  {"picture":"salon-headphones","live":true,"open":"tile:haircut","press":[".trip-rounds summary","That’s too much","[data-tap=hand]","[data-tap=headphones]"],"width":320,"larger":true,"mobility":"power-chair"},
+  {"picture":"casey-bank","live":true,"open":"academy","press":["[data-course=scams]","[data-page=practice]",".academy-practice .lesson-answer:first-child","on her card"],"width":390,"height":900},
+  {"picture":"casey-together","live":true,"open":"academy","press":["[data-course=scams]","[data-page=practice]",".academy-practice .lesson-answer:first-child","if she wants"],"width":500,"height":900,"dark":true}
 ]
