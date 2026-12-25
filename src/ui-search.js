@@ -75,6 +75,7 @@ function searchEntries() {
     "street-walk": "shops doors town weather",
     "cross-street": "road corner travel crosswalk signal traffic light cars curb pedestrian safety",
     "should-answer": "message text parcel package link spam scam code photo picture post friend account privacy",
+    "lost-phone": "lost missing find gone forgot left phone pin lock number library desk scam message",
     "loud-work": "noise loud light radio headphones break quiet sensory accommodation job boss too much overwhelmed",
     "my-ride": "ride share car van taxi driver license plate name app safe seat belt pickup uber lyft",
     "plan-meeting": "plan meeting support team coordinator sign hard words talk about me rights change bowling",

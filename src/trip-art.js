@@ -1,6 +1,6 @@
 /**
- * trip-art.js — What the newer picture trips draw with: plain shapes in the same colors, a room with its floor, a chair, headphones
- * and speech bubbles that fit their words. Every function returns a piece of SVG text, in a picture of 720 by 436.
+ * trip-art.js — What the newer picture trips draw with: plain shapes in the same colors, a room with its floor, a chair, headphones,
+ * speech bubbles that fit their words and one big phone. Every function returns a piece of SVG text, in a picture of 720 by 436.
  */
 const tripArt = (() => {
   "use strict";
@@ -42,6 +42,45 @@ const tripArt = (() => {
       rect(x + w - 6, y - 9, 13, 25, teal, 6)
     );
   }
-  return { ink, paper, gold, teal, red, rect, circle, line, words, room, chair, sheet, card, says, headphones };
+  /** Text that starts at x, for messages. */
+  const text = (x, y, t, size = 29, c = ink) => `<text x="${x}" y="${y}" font-size="${size}" font-weight="700" fill="${c}">${t}</text>`;
+  /** One big phone on its side, to the right of someone at x 104, so that a message fits in large letters. */
+  const bigPhone = (who, color, art) =>
+    rect(206, 8, 504, 288, ink, 30) +
+    rect(218, 20, 480, 264, "#eef4f5", 20) +
+    `<path d="M218 40Q218 20 238 20H678Q698 20 698 40V72H218Z" fill="${color}"/>` +
+    text(240, 57, who, 30, "#fff") +
+    art;
+  /** A message that came in on the big phone, with one or two lines. */
+  const message = (y, lines, c = "#fff") =>
+    rect(236, y, 404, 26 + 36 * lines.length, "#9fb2bd", 18) +
+    rect(239, y + 3, 398, 20 + 36 * lines.length, c, 16) +
+    lines.map((t, i) => text(256, y + 41 + 36 * i, t, 28)).join("");
+  /** What the player wrote, on the other side. */
+  const reply = (y, t) => {
+    const w = 48 + 18 * t.length;
+    return rect(682 - w, y, w, 56, teal, 18) + words(682 - w / 2, y + 38, t, 28, "#fff");
+  };
+  return {
+    ink,
+    paper,
+    gold,
+    teal,
+    red,
+    rect,
+    circle,
+    line,
+    words,
+    room,
+    chair,
+    sheet,
+    card,
+    says,
+    headphones,
+    text,
+    bigPhone,
+    message,
+    reply
+  };
 })();
 if (typeof module === "object" && module.exports) module.exports = tripArt;

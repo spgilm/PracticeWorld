@@ -729,3 +729,9 @@ Moved here to keep that page short. Newest first.
 - Screenshots were refreshed on fa77b85. The tour film shows nothing that changed.
 - After a release, Render can take a minute longer to serve the new files to everyone. A new link says "That link didn't match a screen" until then. The app itself asks the network first.
 
+
+## Update · December 25, 2026, afternoon (Claude): Where is my phone?
+
+- Job 26: `src/lost-phone.js` and `src/ui-lost-phone.js`, last on Phone and online, ten things on that page at most and nine now. Drawn standing, in a power chair with a prosthetic arm and with a walker, with nothing for `draw-steps.js` to report.
+- The big phone from Should I answer? moved to `src/trip-art.js`. Its pictures are the same, letter for letter.
+- Round 3 follows a warning from Switzerland's cyber security office. It speaks of account passwords, and the activity says PIN.

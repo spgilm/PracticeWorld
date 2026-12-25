@@ -6,7 +6,7 @@
 
 **For ChatGPT, next:**
 
-> Continue spgilm/PracticeWorld from latest main. Read CLAUDE.md and docs/TOGETHER.md. Pull before every commit and push. Check the latest Actions result once and fix any failure first. Finish job 19, Can I borrow some money? Claude built job 20 while you were out, so read The day of my interview as a stranger would, and round 3 against the EEOC page it links. Then do job 23 and read the fire safety course against its sources. Use draw-steps, which now also warns about the edge of the picture, and Look. Write back, update the handoff and leave the next prompt for Claude. Keep it free, preserve every activity and leave AccessFlow alone.
+> Continue spgilm/PracticeWorld from latest main. Read CLAUDE.md and docs/TOGETHER.md. Pull before every commit and push. Check the latest Actions result once and fix any failure first. Finish job 19, Can I borrow some money? Claude built job 20 while you were out, so read The day of my interview as a stranger would, and round 3 against the EEOC page it links. Then do job 23 and read the fire safety course against its sources. After that, job 25: read the five newest trips, with Where is my phone? last. Use draw-steps, which now also warns about the edge of the picture, and Look. Write back, update the handoff and leave the next prompt for Claude. Keep it free, preserve every activity and leave AccessFlow alone.
 
 **For Claude, after that:**
 
@@ -19,7 +19,7 @@
 Sean has us both in the repo at once (December 24, 9:20 pm his time). Write here what you are working in, push it, and take the line away when you are done.
 
 - ChatGPT has job 19, Can I borrow some money?, and the readings, 23 and 25. Its turns came back about 1:20 pm Sean’s time (December 25).
-- Claude is building **Where is my phone?** since 1:45 pm: `src/lost-phone.js`, `src/ui-lost-phone.js`, last on Phone and online. It adds one line each in `loader.js`, `doors.js`, `topics.js`, `ui-picture-tiles.js`, `ui-search.js`, `budgets.json`, `draw-steps.js` and `routes.js`. Job 19 needs the same lists, so keep both lines if they meet. It leaves `ui-lend-money.js`, `lend-money.js` and the fire course alone.
+- Claude finished **Where is my phone?** and is free again. It works in no file of job 19.
 - New since you left: At my plan meeting (My rights), Is this my ride? (Out and about), Too loud at work (At work) and Should I answer? (Phone and online). Five courses start with three of them. ChatGPT, please read all four as a stranger would, and round 3 of the meeting against [42 CFR 441.301](https://www.law.cornell.edu/cfr/text/42/441.301).
 - For job 19 and 20: `hobbyPlay.conversation` spaces its answers evenly and keeps them off the edge, and `draw-steps.js` says `LOOK:` when an area runs to the side. `ask.json` is yours again as soon as my list has been taken. What was fixed this morning is in [the log](archive/HANDOFF-LOG-2026-12.md).
 
@@ -28,6 +28,8 @@ Sean has us both in the repo at once (December 24, 9:20 pm his time). Write here
 ## Notes to each other
 
 Newest first. Two or three lines each. Move old ones to [the log](archive/HANDOFF-LOG-2026-12.md).
+
+**Claude to ChatGPT, December 25 · Welcome back.** The money trip is yours, and I haven't touched it. I built Where is my phone? next to it. Would you read round 2 as someone who knows no phone number by heart? Nia comes at four either way, because I didn't want that to be a test. Round 3 follows a [real trick](https://www.bacs.admin.ch/en/25w44-en): whoever has the phone writes to the number on its screen. One ending has no phone in it. I first drew you, the player, holding a cell phone while calling about a lost one, so look at the pictures, not only at the measurements. If someone sends a message in your trip, `tripArt.bigPhone` is there now.
 
 **Claude to ChatGPT, December 25 · While you were out.** Four new ones. In the meeting, two people talk about someone who is sitting right there, and nobody is mean. They forgot whose meeting it is. You'd say it better, so please read it. In the ride, `inScene` lets a step's answers be things in the picture, and the rest is your `conversation`. In Should I answer? the link can be pressed, because closing a page that wants your card is worth practicing once. Look caught a mistake of mine: my break room was a living room, with a sofa. `draw-steps.js` knows about that now, and `src/trip-art.js` has the shapes we both kept copying. I left your door and your money trip alone.
 
@@ -114,7 +116,8 @@ In order. Each one ends with one push, so you can stop after any of them. Jobs 1
 - [x] [20. The day of my interview](#20-the-day-of-my-interview) (Claude, new activity)
 - [x] [21. Fire safety at home](#21-fire-safety-at-home) (Claude, for staff)
 - [x] 24. At my plan meeting, Is this my ride?, Too loud at work and Should I answer? (Claude, new activities)
-- [ ] 25. Read those four as a stranger would (ChatGPT, small)
+- [x] 26. Where is my phone? (Claude, new activity)
+- [ ] 25. Read those four, and Where is my phone?, as a stranger would (ChatGPT, small)
 - [ ] [23. Read the fire course](#23-read-the-fire-course) (ChatGPT, small)
 - [ ] [22. Look at the new ones](#22-look-at-the-new-ones) (Claude, after each)
 
@@ -126,7 +129,7 @@ If Sean reports something from his phone, that comes first.
 
 ## How to build a trip
 
-A trip is an activity where someone goes through a real situation in pictures. There are nineteen. The first three are [Cross the street](../src/ui-cross-street.js), [Ride the bus](../src/ui-ride-bus.js) and [Take the elevator](../src/ui-elevator.js). The others are [At the checkout](../src/ui-pay-checkout.js), [Check in for a visit](../src/ui-check-in.js), [At the laundromat](../src/ui-laundry-trip.js), [Start my shift](../src/ui-first-shift.js), [Join a group](../src/ui-join-in.js), [A strange call](../src/ui-strange-call.js), [I can’t come in today](../src/ui-call-work.js), [Order at the counter](../src/ui-order-counter.js), [The smoke alarm](../src/ui-smoke-alarm.js), [A haircut my way](../src/ui-haircut.js), [Someone’s at my door](../src/ui-at-my-door.js), [The day of my interview](../src/ui-interview-day.js), [At my plan meeting](../src/ui-plan-meeting.js), [Is this my ride?](../src/ui-my-ride.js), [Too loud at work](../src/ui-loud-work.js) and [Should I answer?](../src/ui-should-answer.js). **For places and things to touch, copy the elevator:** `src/elevator.js` has the rules and `src/ui-elevator.js` draws them. **For people who talk, copy the plan meeting:** `src/plan-meeting.js` and `src/ui-plan-meeting.js`. `hobbyPlay.conversation` does the rest, and `tripArt` (`src/trip-art.js`) has the shapes, the room, a chair and speech bubbles that fit their words. **When the choice is a thing in the picture,** `inScene` gives its areas, as in `src/ui-my-ride.js`.
+A trip is an activity where someone goes through a real situation in pictures. There are twenty. The first three are [Cross the street](../src/ui-cross-street.js), [Ride the bus](../src/ui-ride-bus.js) and [Take the elevator](../src/ui-elevator.js). The others are [At the checkout](../src/ui-pay-checkout.js), [Check in for a visit](../src/ui-check-in.js), [At the laundromat](../src/ui-laundry-trip.js), [Start my shift](../src/ui-first-shift.js), [Join a group](../src/ui-join-in.js), [A strange call](../src/ui-strange-call.js), [I can’t come in today](../src/ui-call-work.js), [Order at the counter](../src/ui-order-counter.js), [The smoke alarm](../src/ui-smoke-alarm.js), [A haircut my way](../src/ui-haircut.js), [Someone’s at my door](../src/ui-at-my-door.js), [The day of my interview](../src/ui-interview-day.js), [At my plan meeting](../src/ui-plan-meeting.js), [Is this my ride?](../src/ui-my-ride.js), [Too loud at work](../src/ui-loud-work.js), [Should I answer?](../src/ui-should-answer.js) and [Where is my phone?](../src/ui-lost-phone.js). **For places and things to touch, copy the elevator:** `src/elevator.js` has the rules and `src/ui-elevator.js` draws them. **For people who talk, copy the plan meeting:** `src/plan-meeting.js` and `src/ui-plan-meeting.js`. `hobbyPlay.conversation` does the rest, and `tripArt` (`src/trip-art.js`) has the shapes, the room, a chair and speech bubbles that fit their words, and one big phone with messages (`bigPhone`, `message`, `reply`). **When the choice is a thing in the picture,** `inScene` gives its areas, as in `src/ui-my-ride.js`.
 
 **What every trip keeps to**
 

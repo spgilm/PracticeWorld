@@ -4,6 +4,7 @@ The short version for visitors is the [What's new](https://practiceworld.onrende
 
 ## December 25, 2026
 
+- **Where is my phone?** Yours is blue with a star. At home, ask Kwame to call it and look where it shakes, or think back. At the library, use the phone at the desk, with a number from your wallet, one you know, or none at all. Then someone writes to Nia that they found it and want your PIN. Your PIN stays with you, and the phone may come back or not. It’s under Phone and online.
 - **Should I answer?** One big phone. A parcel you never ordered wants $1.99 and then your card number. Someone writes as Kwame and wants your code. Nia asks if she may post a picture of you, and you can still say no a week later. Pressing the link is allowed, because closing the page is worth practicing. It's under Phone and online.
 - **Twenty staff courses** now start with an activity from the player side. New are sensory needs, de-escalation, the support plan, supported decisions and social media.
 - **Too loud at work.** A radio, a light that flickers and a machine that beeps. Touch what is too much for you, and tell Pat. Try headphones, a quiet corner or short breaks. Each one helps with something and leaves something else, and you say what stays. When it's too much right now, there's a card and a quiet room. It's under At work.

@@ -3,29 +3,10 @@
 function openShouldAnswer(round) {
   "use strict";
   const { person, bubble, playerWheels } = hobbyPlay,
-    { ink, teal, red, rect, circle, line, words, room } = tripArt,
+    { ink, teal, red, rect, circle, line, words, room, text, bigPhone: phone, message: got, reply: sent } = tripArt,
     onWheels = playerWheels();
-  /** Text that starts at x, for messages. */
-  const text = (x, y, t, size = 29, c = ink) => `<text x="${x}" y="${y}" font-size="${size}" font-weight="700" fill="${c}">${t}</text>`;
   const home = room("home", "#baa692"),
     me = doing => person("Player", 104, onWheels ? 338 : 339, 246, false, doing);
-  /** The phone lies on its side, so that a message fits in large letters. */
-  const phone = (who, color, art) =>
-    rect(206, 8, 504, 288, ink, 30) +
-    rect(218, 20, 480, 264, "#eef4f5", 20) +
-    `<path d="M218 40Q218 20 238 20H678Q698 20 698 40V72H218Z" fill="${color}"/>` +
-    text(240, 57, who, 30, "#fff") +
-    art;
-  /** A message that came in, with one or two lines. */
-  const got = (y, lines, c = "#fff") =>
-    rect(236, y, 404, 26 + 36 * lines.length, "#9fb2bd", 18) +
-    rect(239, y + 3, 398, 20 + 36 * lines.length, c, 16) +
-    lines.map((t, i) => text(256, y + 41 + 36 * i, t, 28)).join("");
-  /** What the player wrote, on the other side. */
-  const sent = (y, t) => {
-    const w = 48 + 18 * t.length;
-    return rect(682 - w, y, w, 56, teal, 18) + words(682 - w / 2, y + 38, t, 28, "#fff");
-  };
   /** A link is blue and underlined, as on a real phone. */
   const link = y => text(256, y, "parcel-pay.example", 28, "#1d5fa8") + line(`M256 ${y + 8}h272`, "#1d5fa8", 4);
 

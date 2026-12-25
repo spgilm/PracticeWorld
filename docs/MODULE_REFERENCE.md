@@ -379,7 +379,7 @@ A file named `ui-….js` draws screens. The others hold rules, words or pictures
 
 | File | What it is |
 | --- | --- |
-| [trip-art.js](../src/trip-art.js) | What the newer picture trips draw with: plain shapes in the same colors, a room with its floor, a chair, headphones and speech bubbles that fit their words. Every function returns a piece of SVG text, in a picture of 720 by 436. |
+| [trip-art.js](../src/trip-art.js) | What the newer picture trips draw with: plain shapes in the same colors, a room with its floor, a chair, headphones, speech bubbles that fit their words and one big phone. Every function returns a piece of SVG text, in a picture of 720 by 436. |
 
 ### `interviewDay`
 
@@ -415,6 +415,13 @@ A file named `ui-….js` draws screens. The others hold rules, words or pictures
 | --- | --- |
 | [should-answer.js](../src/should-answer.js) | Messages on a phone: a parcel nobody ordered, a code someone wants, and a picture of the player. |
 | [ui-should-answer.js](../src/ui-should-answer.js) | One big phone next to the player, with the messages, the page and the picture on it. |
+
+### `lostPhone`
+
+| File | What it is |
+| --- | --- |
+| [lost-phone.js](../src/lost-phone.js) | A phone that is gone: somewhere at home, on a day out, and a message from someone who says they have it. |
+| [ui-lost-phone.js](../src/ui-lost-phone.js) | A living room with two places to look, the desk at the library, and a message on a friend's phone. |
 
 ### `elevator`
 

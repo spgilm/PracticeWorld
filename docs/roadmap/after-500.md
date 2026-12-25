@@ -29,7 +29,7 @@ Nobody with an intellectual or developmental disability has tried the app as par
 | --- | --- | --- |
 | 1 | Fix what Sean finds on his phone | He finds what the checks can't |
 | Done | [The plan of December 24](../PLAN-2026-12-24.md): pictures, crossing a street, riding a bus | Travel training has stories and lists, and nothing to do with your hands |
-| Next | [Working on this together](../TOGETHER.md): someone at my door, lending money, the day of an interview, and a staff course about fire safety at home | Nineteen trips are done, Should I answer? last. These are about saying no to someone friendly, and about getting a job |
+| Next | [Working on this together](../TOGETHER.md): someone at my door, lending money, the day of an interview, and a staff course about fire safety at home | Twenty trips are done, Where is my phone? last. These are about saying no to someone friendly, and about getting a job |
 | 2 | Look at the ten open state rules again in the new year | Texas may change after November 2026 |
 | 3 | New practice, from the list at the end of this page | Sean likes new features more than repeated checking |
 
@@ -57,7 +57,7 @@ Sean prioritizes new feature growth over repeated verification. Automatic checks
 
 ### Upcoming feature directions
 
-- Digital life: lost-phone response and backup contact plans; message delivery failures and mistaken recipients; accessible updates and account recovery; recognizing a fake support request; consent before showing or sharing a screen.
+- Digital life: message delivery failures and mistaken recipients; accessible updates and account recovery; recognizing a fake support request; consent before showing or sharing a screen.
 - Communication: choose between AAC, writing, gesture and speech; request a pause; clarify misunderstood instructions; make a plan for times without a familiar communication device.
 - Everyday life: a change to a health appointment, a changed bus stop, delayed transport, choosing a different meal, changing a shopping plan, moving into a shared home.
 - Work and support: incomplete handoffs, conflicting instructions, inaccessible work materials, a requested accommodation, delegation/consent, and helping a coworker without taking over.
