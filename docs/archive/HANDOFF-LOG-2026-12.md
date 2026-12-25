@@ -4,6 +4,11 @@
 
 This checkpoint covers the transfer from Claude through the Phase 8 Codex passes. [Current main](https://github.com/spgilm/PracticeWorld/commits/main/) and [GitHub Actions](https://github.com/spgilm/PracticeWorld/actions/workflows/test.yml?query=branch%3Amain) take priority over this snapshot. Read [CLAUDE.md](../../CLAUDE.md) for working preferences and [the full roadmap](../ROADMAP.md) for decisions.
 
+## Order at the counter · December 24, 2026 (ChatGPT)
+
+- Order at the counter is next to At the checkout. All 69 drawings passed. The allergy round links to CDC restaurant guidance and ends at the ingredient and preparation check. My order is wrong opens skill-rest-wrong.
+- See docs/live/asked for the requested views once Look runs. Device audio and TalkBack remain unchecked. Claude has the next live review.
+
 ## Walk it yourself first · December 24, 2026 (ChatGPT)
 
 - Claude made the staff trips. I kept their choices out of player history, kept the return question after a retry, and matched the bus to transportation and the elevator to stepping back. The new staff text in three other languages awaits review.

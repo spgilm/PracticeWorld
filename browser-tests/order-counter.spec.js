@@ -1,0 +1,79 @@
+/** Order at the counter by touch on a phone and with just the keyboard. */
+"use strict";
+const {test,expect}=require("@playwright/test"), routes=require("./routes.js");
+test.use({storageState:{cookies:[],origins:[]},viewport:{width:390,height:844},hasTouch:true,reducedMotion:"reduce"});
+test.beforeEach(async ({page})=>{
+  await page.goto("http://127.0.0.1:8000/");
+  await page.waitForFunction(()=>typeof openOrder==="function");
+  expect(await routes.open(page,"tile:order-counter")).toBe(true);
+});
+
+test("Order at the counter on a 390 pixel phone",async({page})=>{
+  const screen=page.locator("dialog.order-counter[open]"), say=screen.locator(".hobby-say");
+  async function tap(ids){
+    for(const id of ids.split(" ")){
+      const area=screen.locator('[data-tap="'+id+'"]');
+      await area.scrollIntoViewIfNeeded();
+      await expect(area).toBeInViewport({ratio:1});
+      const box=await area.boundingBox();
+      expect(Math.min(box.width,box.height)).toBeGreaterThanOrEqual(44);
+      // Check actual rendered type as well as the drawing tool’s conservative estimate.
+      const inset=await area.evaluate(g=>{
+        const text=g.querySelector("text");
+        return (text.previousElementSibling.getBBox().width-text.getComputedTextLength())/2;
+      });
+      expect(inset).toBeGreaterThanOrEqual(5);
+      await area.tap();
+    }
+  }
+  await tap("time ready ask");
+  await expect(say).toContainText("choose any dish");
+  await tap("sandwich go");
+  await expect(say).toContainText("sandwich is packed to go");
+  await tap("next hope");
+  await expect(say).toContainText("Ask first");
+  await screen.getByRole("button",{name:"Words I can use"}).tap();
+  const card=page.locator("dialog.trip-card[open]");
+  await expect(card).toContainText("nut allergy");
+  await card.getByRole("button",{name:"Go back"}).tap();
+  await tap("ask other");
+  await expect(say).toContainText("don’t eat it");
+  await tap("next leave");
+  await expect(say).toContainText("You paid for soup");
+  await tap("tell");
+  await expect(say).toContainText("the soup you ordered");
+  await expect(screen.getByRole("button",{name:"My order is wrong"})).toBeVisible();
+  await tap("next order soup here");
+  await expect(say).toContainText("soup to the table");
+});
+
+test("Order at the counter by keyboard with reduced motion",async({page})=>{
+  const screen=page.locator("dialog.order-counter[open]"), keys=screen.locator(".hobby-keys"), say=screen.locator(".hobby-say");
+  await keys.locator("summary").focus();
+  if(!await keys.evaluate(k=>k.open)) await page.keyboard.press("Enter");
+  await page.keyboard.press("Tab");
+  async function press(ids){
+    for(const id of ids.split(" ")){
+      const target=keys.locator('[data-action="'+id+'"]');
+      const delta=await target.evaluate(b=>{
+        const buttons=[...b.parentElement.querySelectorAll("button")];
+        return buttons.indexOf(b)-buttons.indexOf(document.activeElement);
+      });
+      for(let i=0;i<Math.abs(delta);i++) await page.keyboard.press(delta<0?"Shift+Tab":"Tab");
+      await expect(target).toBeFocused();
+      await expect(screen.locator(".hobby-stage [data-focus]")).toHaveCount(1);
+      await expect(screen.locator(".hobby-stage [data-focus]")).toHaveAttribute("data-focus",id);
+      await page.keyboard.press("Enter");
+    }
+  }
+  await press("order salad here");
+  await expect(say).toContainText("salad to the table");
+  await press("next hope ask check");
+  await expect(say).toContainText("reads the label with you");
+  await press("next eat");
+  await expect(say).toContainText("keep it");
+  await press("next");
+  await expect(keys.getByRole("button",{name:"I need more time"})).toBeFocused();
+  await press("time ready order soup go next ask other next leave leave");
+  await expect(say).toContainText("decide to leave");
+});

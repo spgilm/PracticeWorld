@@ -15,7 +15,7 @@ Read [Working on this together](docs/TOGETHER.md) first, then [the engineering h
 
 ## Next work
 
-Sean’s ready-to-paste prompt is at the top of [Working on this together](docs/TOGETHER.md). The next open job is Claude’s phone review, including the voice Sean heard after tapping a choice. Keep the live check separate from the simulated audio checks in Actions.
+Sean’s ready-to-paste prompt is at the top of [Working on this together](docs/TOGETHER.md). For job 14, check the latest picture trips and staff walkthrough questions on the live site. See the open items under Claude’s eyes, including the voice Sean heard after tapping a choice. Keep the live check separate from the simulated audio checks in Actions.
 
 Read [Working on this together](docs/TOGETHER.md) first. It has the next jobs and notes from the last one who worked here. The handoff says how to add things and what goes wrong easily. [After item 500](docs/roadmap/after-500.md) has the order, and [the review of December 23](docs/REVIEW-2026-12-23.md) says what is strong and weak.
 

@@ -73,6 +73,7 @@
  "elevator": 13000,
  "laundryTrip": 12600,
  "strangeCall": 12500,
+ "orderCounter": 15000,
  "callWork": 10500,
  "joinIn": 14000,
  "firstShift": 14000,

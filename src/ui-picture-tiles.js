@@ -12,6 +12,7 @@ const pictureTiles=(()=>{
     elevator:["hallway","Player","Harjit/wave"],
     "laundromat":["laundromat","Player/basket","Ray"],
     "strange-call":["home","Player/phone"],
+    "order-counter":["cafe","Player","Morgan/tray"],
     "call-work":["home","Player/phone","Sofia"],
     "join-in":["centerhall","Player/wave","Kwame","Ines"],
     "first-shift":["store","Player/wave","Sofia"],

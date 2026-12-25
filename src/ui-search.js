@@ -64,6 +64,7 @@ function searchEntries() {
     "job-shadow": "career day watch",
     "small-business": "sell price craft market money",
     "strange-call": "phone call scam bank PIN card number gift card fake prize money text block trust help",
+    "order-counter": "restaurant cafe order food soup salad sandwich menu nuts allergy ingredients check wrong meal ask take out to go",
     "call-work": "work job sick late bus shift call text Sofia schedule day off time off help ask",
     "join-in": "people friends cards ask join group wait wave hug space no thanks private address game",
     "first-shift": "work job boss Sofia shift apron badge clock label maker break spill glass help",

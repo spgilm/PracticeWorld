@@ -105,7 +105,16 @@ const pageTopics = (() => {
       title: "Money",
       scene: "pay-basics",
       icon: "bank",
-      tiles: [["stories-money", STORIES], "money2", "money-practice", "pay-basics", "benefits", "pay-checkout", "strange-call"]
+      tiles: [
+        ["stories-money", STORIES],
+        "money2",
+        "money-practice",
+        "pay-basics",
+        "benefits",
+        "pay-checkout",
+        "order-counter",
+        "strange-call"
+      ]
     },
     {
       id: "find-job",

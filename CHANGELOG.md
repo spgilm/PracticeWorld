@@ -4,6 +4,8 @@ The short version for visitors is the [What's new](https://practiceworld.onrende
 
 ## December 24, 2026
 
+- **Order at the counter** lets someone take more time, point to a dish, check an allergy or ask for the order they paid for. They can keep a dish they want or decide to leave.
+
 - **Walk it yourself first** now keeps staff practice out of the player’s recent activities, stickers and counts. If the connection drops, Try again still takes you back to the course question after a choice.
 
 - **I can’t come in today** lets you tell Sofia you’re sick, text about a late bus or ask again for a whole day off. You choose how much to share. Nothing is sent.

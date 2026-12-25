@@ -1,14 +1,12 @@
 [
-  {"picture":"staff-bus","open":"in:openStaffAcademy:transport","press":[".academy-walk button"],"width":390},
-  {"picture":"staff-elevator","open":"in:openStaffAcademy:stepping-back","press":[".academy-walk button"],"width":320,"larger":true},
-  {"picture":"staff-hug","open":"in:openStaffAcademy:relationships","press":[".academy-walk button","[data-tap=no]",".dialog-exit"],"mobility":"power-chair"},
-  {"picture":"staff-course","open":"in:openStaffAcademy:job-coach","press":[],"width":320,"larger":true},
-  {"picture":"staff-question","open":"in:openStaffAcademy:job-coach","press":[".academy-walk button","[data-tap=ask]",".dialog-exit"],"width":390},
-  {"picture":"staff-look","open":"in:openStaffAcademy:doctor-visits","press":[".academy-walk button",".dialog-exit"],"width":320,"larger":true},
-  {"picture":"staff-scam","open":"in:openStaffAcademy:scams","press":[".academy-walk button","[data-tap=trust]",".dialog-exit"],"width":390,"contrast":true},
-  {"picture":"work-blanket","open":"tile:call-work","press":["[data-tap=tell]","[data-tap=with]","[data-tap=sick]"],"mobility":"power-chair","width":320,"larger":true},
-  {"picture":"work-again","open":"tile:call-work","press":[".trip-rounds summary","A day off","[data-tap=ask]"],"width":320,"listen":true},
-  {"picture":"work-awake","open":"tile:call-work","press":[],"width":320,"height":700,"larger":true},
-  {"picture":"work-private","open":"tile:call-work","press":["[data-tap=tell]","[data-tap=text]","[data-tap=all]","Hear step"],"contrast":true},
-  {"picture":"work-stop","open":"tile:call-work","press":[".trip-rounds summary","The bus is late"],"mobility":"power-chair","dark":true}
+  {"picture":"order-menu","open":"tile:order-counter","press":[],"width":320,"height":700,"larger":true,"mobility":"power-chair"},
+  {"picture":"order-suggestion","open":"tile:order-counter","press":["[data-tap=time]","[data-tap=ready]","[data-tap=ask]"],"width":390,"mobility":"wheelchair"},
+  {"picture":"order-pack","open":"tile:order-counter","press":["[data-tap=order]","[data-tap=sandwich]"],"width":320,"contrast":true},
+  {"picture":"order-here","open":"tile:order-counter","press":["[data-tap=order]","[data-tap=soup]","[data-tap=here]"],"mobility":"power-chair"},
+  {"picture":"order-ask","open":"tile:order-counter","press":[".trip-rounds summary","What’s in it?","Words I can use"],"larger":true,"width":320,"listen":true},
+  {"picture":"order-label","open":"tile:order-counter","press":[".trip-rounds summary","What’s in it?","[data-tap=hope]","[data-tap=ask]","[data-tap=check]","Hear step"],"width":320},
+  {"picture":"order-other","open":"tile:order-counter","press":[".trip-rounds summary","What’s in it?","[data-tap=ask]","[data-tap=other]"],"larger":true,"dark":true},
+  {"picture":"order-receipt","open":"tile:order-counter","press":[".trip-rounds summary","That’s not mine"],"mobility":"wheelchair","width":320},
+  {"picture":"order-exit","open":"tile:order-counter","press":[".trip-rounds summary","That’s not mine","[data-tap=leave]","[data-tap=leave]"],"width":390,"contrast":true},
+  {"picture":"order-correct","open":"tile:order-counter","press":[".trip-rounds summary","That’s not mine","[data-tap=tell]"],"width":1200,"height":790}
 ]
