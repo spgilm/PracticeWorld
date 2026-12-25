@@ -81,7 +81,9 @@ test.describe("spoken instructions in picture trips",()=>{
       expect(await spoken(page)).toBe(step);
       await expect(box.locator(".hobby-say")).toHaveText(step);
       await expect(page.locator("#audio-auto")).not.toBeChecked();
-      await expect(box.getByRole("button",{name:"Stop voice",exact:true})).toBeVisible();
+      // Nothing is being read now, so there is nothing to stop.
+      await expect(hear).toBeVisible();
+      await expect(box.getByRole("button",{name:"Stop voice"})).toHaveCount(0);
     }
   });
   test("Listen follows a correction and a privacy hint, and Stop voice leaves the next choice quiet",async({page})=>{
@@ -95,8 +97,11 @@ test.describe("spoken instructions in picture trips",()=>{
     expect(await spoken(page)).toContain("First tell the desk");
     await tap("desk");
     expect(await spoken(page)).toContain("How do I share my name? Use a pretend name.");
+    // With Listen on, both are there: hear it again, or no more reading.
+    await expect(box.getByRole("button",{name:"Hear step"})).toBeVisible();
     await box.getByRole("button",{name:"Stop voice"}).tap();
     await expect(page.locator("#audio-start")).toHaveText("Listen");
+    await expect(box.getByRole("button",{name:"Stop voice"})).toHaveCount(0);
     await page.evaluate(()=>window.spoken=[]);
     await tap("card");
     expect(await spoken(page)).toBe("");
@@ -112,6 +117,17 @@ test.describe("spoken instructions in picture trips",()=>{
     });
     const box=await trip(page,"elevator"), hear=box.getByRole("button",{name:"Hear step"});
     const current=()=>page.evaluate(()=>window.reading);
+    const stop=box.getByRole("button",{name:"Stop voice"});
+    await expect(stop).toHaveCount(0);
+    await hear.focus();
+    await page.keyboard.press("Enter");
+    expect(await current()).toContain("Up or down?");
+    // The same button stops it, so focus stays where it was.
+    await expect(stop).toBeFocused();
+    await expect(hear).toHaveCount(0);
+    await page.keyboard.press("Enter");
+    expect(await current()).toBe("");
+    await expect(hear).toBeFocused();
     await hear.tap();
     expect(await current()).toContain("Up or down?");
     await box.locator('[data-tap="up"]').tap();

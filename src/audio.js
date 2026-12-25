@@ -677,11 +677,19 @@
    */
   function tripVoice(dialog, prompt = "") {
     const owner = Symbol("trip");
+    let changed = () => {};
+    /** Whether this prompt is being read now, and whether Listen will read the next one too. */
+    const now = () => ({
+      speaking: ctl.isActive() && last?.settings.trip === owner,
+      listening: auto.checked || focusAudio.checked
+    });
+    const ended = () => changed(now());
     function cancel() {
       if (last?.settings.trip === owner) stop();
     }
     function hear() {
       if (dialog.open && prompt && !document.hidden && !globalThis.isPracticePaused?.()) readAuthored(prompt, { trip: owner });
+      ended();
     }
     function update(words) {
       prompt = clean(words);
@@ -692,15 +700,22 @@
       if (document.hidden) cancel();
     }
     document.addEventListener("visibilitychange", hide);
+    addEventListener("practice-speech-end", ended);
     dialog.addEventListener(
       "close",
       () => {
         document.removeEventListener("visibilitychange", hide);
+        removeEventListener("practice-speech-end", ended);
         cancel();
       },
       { once: true }
     );
-    return { hear, update, stop: stopListening };
+    /** Calls back now and whenever the voice starts or ends. */
+    function watch(tell) {
+      changed = tell;
+      ended();
+    }
+    return { hear, update, stop: stopListening, watch };
   }
   listen.addEventListener("click", () => {
     if (auto.checked || focusAudio.checked) return stopListening();

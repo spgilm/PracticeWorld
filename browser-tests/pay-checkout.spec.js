@@ -72,6 +72,8 @@ test("keyboard round selection starts a fresh receipt and returns focus to the i
   await d.locator('[data-tap="show"]').tap();
   await expect(say).toContainText("gives you $4 back");
   await menu.locator("summary").press("Enter");
+  // The round that is open now is marked, and only that one.
+  await expect(menu.locator("[aria-current=true]")).toHaveText(/Something is wrong/);
   await menu.getByRole("button",{name:/Something is wrong/}).press("Enter");
   await expect(say).toContainText("You bought one milk");
   await expect(d.locator('[data-tap="take"]')).toHaveCount(0);

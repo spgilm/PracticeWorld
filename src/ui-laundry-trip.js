@@ -111,9 +111,9 @@ function openLaundryTrip() {
   }
   const ray =
     '<svg width="720" height="262" overflow="hidden" viewBox="0 0 720 262">' +
-    person("Ray", 117, 330, 255) +
+    person("Ray", 117, 382, 262) +
     "</svg>" +
-    rect(19, 262, 207, 67, "#936246") +
+    rect(19, 262, 207, 82, "#936246") +
     rect(10, 258, 224, 14, "#623d2b") +
     text(119, 309, "Ray", 32);
   /** Leave the three central drums clear while choosing. Bring the relevant item forward after each action. */
@@ -145,7 +145,10 @@ function openLaundryTrip() {
     if (step === "free") art += basket(false);
     if (step === "stuck") art += at(425, 247, bankCard);
     if (step === "busy" || step === "stuck")
-      art += rect(10, 5, 235, 63, ink) + text(127, 47, step === "busy" ? "All full" : "Won’t start", 31);
+      art +=
+        rect(10, 8, 235, 64, ink, 10) +
+        rect(15, 13, 225, 54, white, 6) +
+        text(127, 51, step === "busy" ? "All full" : "Won’t start", 31, ink);
     return art;
   }
   /** Offer a line to show at the counter so no speech is required. */

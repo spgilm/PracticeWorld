@@ -56,9 +56,9 @@ function openCheckIn() {
     sceneWithPeople("clinic", "check-in-room", [], { phase: "day", season: "none" }).innerHTML + box(0, 358, 720, 78, "#c5af96", 0);
   const desk =
     '<svg width="720" height="160" overflow="hidden" viewBox="0 0 720 160">' +
-    person("Dana", 520, 234, 215) +
+    person("Dana", 520, 282, 232) +
     "</svg>" +
-    box(429, 162, 276, 82, "#916141", 2) +
+    box(429, 162, 276, 98, "#916141", 2) +
     box(422, 160, 290, 16, "#67472e", 4) +
     box(466, 184, 133, 48, "#fff8df") +
     text(532, 219, "Dana");
@@ -78,9 +78,30 @@ function openCheckIn() {
     );
   }
   const talk =
-    box(56, 243, 161, 88, ink, 23) +
-    '<path d="M89 314L76 347L125 320Z" fill="#18364a"/>' +
-    [100, 138, 176].map(x => `<circle cx="${x}" cy="288" r="10" fill="white"/>`).join("");
+    hobbyPlay.bubble("", 72, 262, 162, 153, 352) + [115, 153, 191].map(x => `<circle cx="${x}" cy="294" r="10" fill="${ink}"/>`).join("");
+  /** A new date: a calendar with one day marked. */
+  const calendar =
+    box(60, 22, 178, 150, ink, 14) +
+    box(65, 27, 168, 140, "#fffaf0", 10) +
+    box(65, 27, 168, 34, "#b5483d", 10) +
+    [100, 198].map(x => box(x - 4, 14, 8, 26, ink, 4)).join("") +
+    [...Array(12)].map((_, i) => box(81 + (i % 4) * 37, 73 + Math.floor(i / 4) * 31, 26, 22, i === 6 ? "#f2b53c" : "#d5dfe3", 4)).join("");
+  /** A calmer room, with a sofa and a lamp. */
+  const calmRoom =
+    box(0, 0, 720, 264, "#dcece7", 0) +
+    box(0, 252, 720, 14, "#86aaab", 0) +
+    box(0, 266, 720, 170, "#c9b39a", 0) +
+    '<ellipse cx="300" cy="316" rx="236" ry="34" fill="#b7d3cc"/>' +
+    box(36, 152, 213, 119, "#347471", 22) +
+    box(26, 196, 30, 92, "#2b615e", 12) +
+    box(229, 196, 30, 92, "#2b615e", 12) +
+    box(39, 254, 207, 32, "#24506a") +
+    box(296, 128, 8, 170, ink, 3) +
+    box(274, 292, 52, 10, ink, 5) +
+    '<path d="M274 74H326L346 132H254Z" fill="#f6cf7d" stroke="#18364a" stroke-width="4"/>' +
+    box(60, 24, 164, 62, ink, 8) +
+    box(65, 29, 154, 52, "#fffaf0", 5) +
+    text(142, 66, "Quiet", 32);
   /** The mark appears only after the player gives permission. */
   function form(signed) {
     return (
@@ -95,7 +116,9 @@ function openCheckIn() {
         : '<g transform="translate(108 233)">' + pen + "</g>")
     );
   }
-  const message = (words, x = 145, y = 23, w = 260) => box(x - w / 2, y, w, 68, ink, 18) + text(x, y + 46, words, 32, "white");
+  // Dana's words point to Dana. Words the player can ask with point to that choice.
+  const says = (words, w) => hobbyPlay.bubble(words, 466 - w, 24, w, 494, 84),
+    ask = (words, w) => hobbyPlay.bubble(words, 562 - w / 2, 270, w, 562, 356);
   /** Leave a clear space beside the chairs for either kind of wheelchair. */
   function scene(v) {
     const { step, ending } = state,
@@ -110,23 +133,16 @@ function openCheckIn() {
           : person("Player", 145, 286, 220, true)
         : person("Player", byPlant && waiting ? 356 : 378, 346, 228);
     let art = room + (quiet ? "" : desk);
-    if (quiet)
-      art +=
-        box(0, 0, 720, 253, "#dcece7", 0) +
-        box(0, 241, 720, 14, "#86aaab", 0) +
-        box(36, 152, 213, 119, "#347471", 22) +
-        box(39, 254, 210, 29, "#24506a") +
-        message("Quiet spot") +
-        person("Dana", 645, 323, 212);
-    if (step === "rosa") art += person("Rosa", 67, 286, 215, true) + message("Rosa?", 489, 261, 214);
-    if (step === "called") art += message("Your turn", quiet ? 465 : 540, quiet ? 67 : 262, 246);
+    if (quiet) art += calmRoom + person("Dana", 640, 340, 232) + hobbyPlay.bubble("Your turn", 392, 72, 196, 612, 136);
+    if (step === "rosa") art += person("Rosa", 67, 286, 215, true) + says("Rosa?", 140);
+    if (step === "called" && !quiet) art += says("Your turn", 196);
     if (step === "name" || step === "birth") art += talk + card(step === "birth");
-    if (step === "long") art += message("How long?", 556, 266, 252);
-    if (step === "time") art += message("20 minutes", 156, 44, 285);
+    if (step === "long") art += ask("How long?", 204);
+    if (step === "time") art += says("20 minutes", 226);
     if (isForm) art += form(ending === "sign");
-    if (step === "form") art += message("What is it?", 548, 266, 258);
+    if (step === "form") art += ask("What is it?", 204);
     if (ending === "trust") art += person("Lena", 248, 331, 216);
-    if (ending === "day") art += message("New date", 158, 44, 265);
+    if (ending === "day") art += calendar;
     return art + player;
   }
   /** Keep short communication prompts visible without suggesting that anyone should type their details. */

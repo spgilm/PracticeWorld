@@ -594,13 +594,17 @@ body:is(.simple-play,.text-first,.high-contrast-play) :is(.photo-walk,.my-pet-pl
 .hobby-buttons{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
 .pw-workspace .hobby-buttons>button{flex:1 1 9rem;min-width:min-content;max-width:100%;margin:0;text-align:center}
 /* An optional message can be shown across a counter without exposing anything from the rest of the trip. */
-.pw-workspace .trip-request:not([hidden]),.pw-workspace.trip-card>.vs-primary{width:100%;justify-content:center;text-align:center}
-.pw-workspace .trip-request[hidden]{display:none}
+.trip-row{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.trip-row>.hobby-buttons{flex:1 1 9rem;margin:0}
+.pw-workspace .trip-row>.trip-request{flex:1 1 9rem;margin:0;justify-content:center;text-align:center}
+.pw-workspace.trip-card>.vs-primary{width:100%;justify-content:center;text-align:center}
+.pw-workspace :is(.trip-request,.hobby-buttons>button)[hidden]{display:none}
 .trip-card .trip-phrase{display:grid;justify-items:center;align-content:center;gap:.65em;text-align:center;font-weight:750;font-size:clamp(1.2rem,calc(.85rem + 2.65vw),2.6rem);line-height:1.25;overflow-wrap:break-word;min-height:7em;min-width:0;grid-template-columns:minmax(0,1fr);padding:.75em min(.75em,2vw);border:3px solid currentColor;border-radius:1.25rem;margin-block:1rem}
 .trip-card .trip-phrase>svg{width:1.3em;height:1.3em}
 .hobby-keys,.trip-rounds{margin-top:14px}
 .trip-rounds>:not(summary){margin-inline:12px}
 .pw-workspace .trip-rounds .hobby-buttons>button{flex-basis:100%;min-width:0}
+.pw-workspace .trip-rounds .hobby-buttons>[aria-current]{border-width:4px;font-weight:800}
 .hobby-say:focus-visible{outline:3px solid currentColor;outline-offset:2px;border-radius:6px}
 .hobby-keys[hidden]{display:none}
 .hobby-keys>:not(summary){margin-inline:12px}

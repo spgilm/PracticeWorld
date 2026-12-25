@@ -4,6 +4,10 @@ The short version for visitors is the [What's new](https://practiceworld.onrende
 
 ## December 24, 2026
 
+- **The pictures of the three newest activities are clearer.** You come to the checkout with a basket and see the free places in line. People behind a desk stand behind it. What someone says is in a white bubble, so it no longer looks like a button. The clinic has a real quiet room, and a new date is a calendar.
+
+- **Hear step is one button now.** While it reads, the same button says Stop voice. It sits next to Words I can use, so a phone shows more of the activity. Choose a round marks the one that is open.
+
 - **Ride the bus** lets you pass your bus and wait at the same stop. Choose Look for the next one when you’re ready.
 
 - **Choose a round** lets you go straight to any of 18 situations in the six picture trips, or start the same one again. Open the list to look without losing your place.

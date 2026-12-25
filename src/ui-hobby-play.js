@@ -59,13 +59,47 @@ const hobbyPlay = (() => {
     const tag = t.tag.replace(/&/g, "&amp;").replace(/</g, "&lt;");
     return `<rect x="${b.left}" y="${b.top}" width="${b.right - b.left}" height="68" rx="24" fill="#16344c" stroke="#ffdc76" stroke-width="6"/><text x="${(b.left + b.right) / 2}" y="${b.top + 46}" text-anchor="middle" font-size="36" font-weight="700" fill="#fff">${tag}</text>`;
   }
-  /** Reuse the trip controls for a separate, deliberately spoken message. */
+  /**
+   * One button that reads something, and stops it while it is being read. When Listen is on, the next step would be read too,
+   * so a Stop voice of its own stays next to it.
+   */
   function voiceControls(voice, label) {
-    const stop = button("Stop voice", voice.stop);
+    let speaking = false;
+    const hear = button(label, () => (speaking ? voice.stop() : voice.hear())),
+      stop = button("Stop voice", voice.stop);
+    // Stopping makes no tap sound.
     stop.dataset.silent = "true";
-    const controls = group("Voice", button(label, voice.hear), stop);
+    const controls = group("Voice", hear, stop);
     controls.dataset.explicitAudio = "true";
+    voice.watch(now => {
+      speaking = now.speaking && !now.listening;
+      hear.textContent = speaking ? "Stop voice" : label;
+      if (!now.listening && document.activeElement === stop) hear.focus();
+      stop.hidden = !now.listening;
+      hear.toggleAttribute("data-silent", speaking);
+    });
     return controls;
+  }
+  /**
+   * What someone says: white, with a tail toward them or toward the choice it belongs to, so it never looks like a dark button.
+   * @param {string} words
+   * @param {number} x The left side.
+   * @param {number} y The top. It is 64 high.
+   * @param {number} w
+   * @param {number} toX Where the tail points.
+   * @param {number} toY
+   */
+  function bubble(words, x, y, w, toX, toY) {
+    const near = (v, low, high) => Math.min(high, Math.max(low, v)),
+      side = toX > x + w || toX < x;
+    const at = side ? [toX < x ? x : x + w, near(toY, y + 26, y + 38)] : [near(toX, x + 34, x + w - 34), toY < y ? y : y + 64];
+    const [dx, dy] = side ? [0, 13] : [13, 0];
+    return (
+      `<path d="M${at[0] - dx} ${at[1] - dy}L${toX} ${toY}L${at[0] + dx} ${at[1] + dy}Z" fill="#fff" stroke="#18364a" stroke-width="5" stroke-linejoin="round"/>` +
+      `<rect x="${x}" y="${y}" width="${w}" height="64" rx="20" fill="#fff" stroke="#18364a" stroke-width="5"/>` +
+      `<path d="M${at[0] - dx * 0.8} ${at[1] - dy * 0.8}L${at[0] + dx * 0.8} ${at[1] + dy * 0.8}" stroke="#fff" stroke-width="7"/>` +
+      `<text x="${x + w / 2}" y="${y + 44}" font-size="33" font-weight="700" fill="#18364a" text-anchor="middle">${words}</text>`
+    );
   }
   /** Show only the authored request, without answering a question, sending anything or starting speech. */
   function showMessage(line) {
@@ -91,10 +125,13 @@ const hobbyPlay = (() => {
     const svg = picture("0 0 720 436", "", "");
     stage.append(svg);
     const dialog = stage.closest("dialog");
+    // Under the words: hear them, and something to say back.
+    const row = el("div", undefined, "trip-row");
+    dialog.querySelector(".hobby-say").after(row);
     const voice = globalThis.practiceAudio?.tripVoice?.(dialog);
     if (voice) {
       voices.set(stage, voice);
-      dialog.querySelector(".hobby-say").after(voiceControls(voice, "Hear step"));
+      row.append(voiceControls(voice, "Hear step"));
     }
     svg.addEventListener("click", e => {
       const id = e.target.closest("[data-tap]")?.dataset.tap;
@@ -105,7 +142,7 @@ const hobbyPlay = (() => {
     const offer = button("Words I can use", () => showMessage(message), "trip-request");
     offer.dataset.scan = "true";
     offer.setAttribute("aria-haspopup", "dialog");
-    keys.before(offer);
+    row.append(offer);
     return (label, art, targets, line = "") => {
       message = line;
       offer.hidden = !message;
@@ -164,6 +201,11 @@ const hobbyPlay = (() => {
         (prompt.getClientRects().length ? prompt : keys.querySelector("summary")).focus();
       })
     );
+    // The one that is open now stands out.
+    fold.addEventListener("toggle", () => {
+      const now = parseInt(keys.closest("dialog").querySelector(".hobby-side h3")?.textContent) - 1;
+      buttons.forEach((b, i) => (i === now ? b.setAttribute("aria-current", "true") : b.removeAttribute("aria-current")));
+    });
     fold.append(summary, el("p", "Choose where to start. This starts that round over."), group("Start a round", ...buttons));
     keys.after(fold);
   }
@@ -255,6 +297,7 @@ const hobbyPlay = (() => {
     picture,
     travelPicture,
     pickRound,
+    bubble,
     person,
     playerWheels,
     pointIn,

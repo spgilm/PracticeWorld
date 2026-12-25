@@ -21,7 +21,7 @@ function openPayCheckout() {
   function targets(v) {
     switch (state.step) {
       case "line":
-        return [tap("end", "The end of the line", "End", 8, 157, 100), tap("front", "The front", "Front", 178, 174, 100)];
+        return [tap("end", "The end of the line", "End", 4, 134, 100), tap("front", "The front", "Front", 242, 162, 100)];
       case "belt":
         return [tap("belt", "Put my things on the belt", "On belt", 320, 273, 118)];
       case "payment":
@@ -106,7 +106,22 @@ function openPayCheckout() {
         .join("")
     );
   }
-  /** Keep the line behind the player once it is their turn. No digits appear on the reader. */
+  /** A place in line that is still free. */
+  const spot = x => `<ellipse cx="${x}" cy="332" rx="42" ry="12" fill="#fff6d8" stroke="${ink}" stroke-width="4" stroke-dasharray="10 7"/>`;
+  /** What the player came to buy, in a basket on the floor. */
+  const basket = (x, y) =>
+    ["bread", "milk", "soup"].map((id, i) => product(id, x - 36 + i * 38, y - 26, 0.72)).join("") +
+    `<path d="M${x - 66} ${y - 38}H${x + 66}L${x + 54} ${y + 12}Q${x} ${y + 18} ${x - 54} ${y + 12}Z" fill="#b8433a" stroke="${ink}" stroke-width="4"/>` +
+    [-30, 0, 30].map(d => rect(x + d - 5, y - 26, 10, 28, "#8c2f28", 3)).join("") +
+    `<path d="M${x - 52} ${y - 38}Q${x} ${y - 122} ${x + 52} ${y - 38}" fill="none" stroke="${ink}" stroke-width="7"/>`;
+  /** The packed bag in the player's hand, with the receipt in it. */
+  const carried =
+    '<g transform="translate(338 345) scale(.62)">' +
+    rect(10, -172, 54, 70, "#fffaf0", 3) +
+    [-156, -142, -128].map(y => rect(19, y, 36, 5, ink, 2)).join("") +
+    rect(-72, -125, 144, 125, "#f7ca82") +
+    '<path d="M-40 -106v-25a40 37 0 0 1 80 0v25" fill="none" stroke="#724629" stroke-width="9"/></g>';
+  /** Whoever waits with the player. The people who were in front are gone when it is the player's turn. */
   function scene(v) {
     const { step, round, home } = state;
     if (home)
@@ -120,8 +135,12 @@ function openPayCheckout() {
       paper = round === 2,
       choosing = step === "remove";
     const back = shop + rect(0, 358, 720, 78, "#cec2ae", 0) + cashier;
-    const queue = paper || choosing ? "" : person("Omar", inLine ? 157 : 57, 318, 207) + person("Nia", inLine ? 260 : 153, 334, 213);
-    const player = person("Player", inLine ? 58 : choosing ? 100 : 268, 348, 244);
+    const queue = inLine
+      ? spot(62) + spot(324) + person("Omar", 142, 324, 207) + person("Nia", 232, 334, 213)
+      : paper || choosing
+        ? ""
+        : person("Harjit", 57, 318, 213) + person("Riley", 153, 334, 207);
+    const player = person("Player", inLine ? 428 : choosing ? 100 : 268, inLine ? 356 : 348, 244);
     const total = step === "receipt" ? C.sum(C.receipt) : v.total;
     const sign = inLine || step === "belt" ? "" : rect(493, 6, 217, 63, ink, 10) + text(602, 53, 43, C.money(total), "#fdde80");
     let front = "";
@@ -139,11 +158,13 @@ function openPayCheckout() {
         .join("");
     } else if (paper) {
       front = slip(step === "receipt" ? C.receipt : v.items);
-      if (step === "refund") front += rect(388, 231, 235, 91, ink) + text(506, 293, 44, "+ " + C.money(v.refund), "#fff");
+      if (step === "refund") front += [0, 1, 2, 3].map(i => bill(398 + (i % 2) * 120, 208 + Math.floor(i / 2) * 72, 100)).join("");
     } else if (step === "belt") {
       front =
-        rect(335, 155, 204, 34, "#ffdc76") + '<path d="M357 172H512m-15 -11 15 11-15 11" fill="none" stroke="#18364a" stroke-width="7"/>';
-    } else if (!inLine) {
+        basket(400, 330) +
+        '<path d="M500 318V214M476 238L500 212L524 238" fill="none" stroke="#18364a" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/><path d="M500 318V214M476 238L500 212L524 238" fill="none" stroke="#ffdc76" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>';
+    } else if (inLine) front = basket(524, 342);
+    else {
       if (!["bag", "done"].includes(step)) front = v.items.map((id, i) => product(id, 365 + i * 65, 175, 0.88)).join("");
       if (step === "payment")
         front +=
@@ -158,7 +179,8 @@ function openPayCheckout() {
           rect(495, 206, 179, 50, "#bfe9db") +
           text(584, 248, 43, "••••") +
           '<path d="M532 271V302Q532 330 583 344Q634 330 634 302V271L583 260Z" fill="#f6c459" stroke="#18364a" stroke-width="5"/><path d="M562 300l14 13 28-33" fill="none" stroke="#18364a" stroke-width="9"/>';
-      if (["bag", "done"].includes(step))
+      if (step === "done") front = carried;
+      if (step === "bag")
         front =
           rect(403, 217, 144, 125, "#f7ca82") +
           '<path d="M435 236v-25a40 37 0 0 1 80 0v25" fill="none" stroke="#724629" stroke-width="9"/>' +
