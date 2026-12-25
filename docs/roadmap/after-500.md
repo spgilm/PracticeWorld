@@ -29,7 +29,7 @@ Nobody with an intellectual or developmental disability has tried the app as par
 | --- | --- | --- |
 | 1 | Fix what Sean finds on his phone | He finds what the checks can't |
 | Done | [The plan of December 24](../PLAN-2026-12-24.md): pictures, crossing a street, riding a bus | Travel training has stories and lists, and nothing to do with your hands |
-| Next | [Working on this together](../TOGETHER.md): someone at my door, lending money, the day of an interview, and a staff course about fire safety at home | Thirteen trips are done. These are about saying no to someone friendly, and about getting a job |
+| Next | [Working on this together](../TOGETHER.md): someone at my door, lending money, the day of an interview, and a staff course about fire safety at home | Fifteen trips are done. These are about saying no to someone friendly, and about getting a job |
 | 2 | Look at the ten open state rules again in the new year | Texas may change after November 2026 |
 | 3 | New practice, from the list at the end of this page | Sean likes new features more than repeated checking |
 

@@ -1,11 +1,11 @@
 [
-  {"picture":"fire-practice","live":true,"open":"academy","press":["[data-course=fire-safety]","[data-page=practice]"],"width":320,"larger":true},
-  {"picture":"fire-told","live":true,"open":"academy","press":["[data-course=fire-safety]","[data-page=practice]",".academy-practice .lesson-answer:first-child"],"width":390,"dark":true},
-  {"picture":"fire-check","live":true,"open":"academy","press":["[data-course=fire-safety]","[data-page=check]"],"width":390,"contrast":true},
-  {"picture":"fire-return","live":true,"open":"academy","press":["[data-course=fire-safety]",".academy-walk button","[data-tap=out]","[aria-label^=\"Close\" i],button:text-is(\"×\"),[title^=\"Close\" i]"],"width":320,"larger":true,"waitFor":"What would make it easier to leave right away?"},
-  {"picture":"door-no-walker","live":true,"open":"tile:my-door","press":[".trip-rounds summary","A friend, but not now","[data-tap=no]","[data-tap=no]"],"width":320,"larger":true,"mobility":"walker"},
-  {"picture":"door-no-chair","live":true,"open":"tile:my-door","press":[".trip-rounds summary","A friend, but not now","[data-tap=no]","[data-tap=no]"],"width":390,"mobility":"power-chair","dark":true},
-  {"picture":"door-help-chair","live":true,"open":"tile:my-door","press":[".trip-rounds summary","He wants to stay","[data-tap=no]","[data-tap=trust]","[data-tap=together]"],"width":320,"mobility":"wheelchair","contrast":true},
-  {"picture":"door-three-answers","live":true,"open":"tile:my-door","press":[".trip-rounds summary","A friend, but not now"],"width":320,"larger":true},
-  {"picture":"privacy-return","open":"academy","press":["[data-course=privacy]",".academy-walk button","[data-tap=tomorrow]","[aria-label^=\"Close\" i],button:text-is(\"×\"),[title^=\"Close\" i]"],"width":320,"larger":true,"waitFor":"What do you want someone to do after they knock?"}
+  {"picture":"interview-early","open":"tile:interview-day","press":[],"width":320,"larger":true},
+  {"picture":"interview-seat","open":"tile:interview-day","press":["[data-tap=outside]","[data-tap=desk]"],"width":320,"larger":true,"mobility":"power-chair"},
+  {"picture":"interview-long","open":"tile:interview-day","press":[".trip-rounds summary","A long question"],"width":320,"larger":true,"listen":true},
+  {"picture":"interview-pictures","open":"tile:interview-day","press":[".trip-rounds summary","A long question","[data-tap=minute]","[data-tap=pictures]"],"width":390,"dark":true},
+  {"picture":"interview-asked","open":"tile:interview-day","press":[".trip-rounds summary","Do I have to say?"],"width":320,"larger":true,"contrast":true},
+  {"picture":"interview-boxes","open":"tile:interview-day","press":[".trip-rounds summary","Do I have to say?","[data-tap=why]"],"width":390,"mobility":"wheelchair"},
+  {"picture":"interview-cart","open":"tile:interview-day","press":[".trip-rounds summary","Do I have to say?","[data-tap=can]","[data-tap=show]"],"width":320,"mobility":"walker"},
+  {"picture":"interview-words","open":"tile:interview-day","press":[".trip-rounds summary","Do I have to say?","Words I can use"],"width":320,"larger":true,"listen":true},
+  {"picture":"communication-return","open":"academy","press":["[data-course=communication]",".academy-walk button","[data-tap=again]","[aria-label^=\"Close\" i],button:text-is(\"×\"),[title^=\"Close\" i]"],"width":320,"larger":true,"waitFor":"What would have made Pat’s first question easier?"}
 ]

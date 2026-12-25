@@ -123,7 +123,17 @@ const pageTopics = (() => {
       title: "Find a job",
       scene: "openInterviewStudio",
       icon: "note",
-      tiles: [["stories-job", STORIES], "careers", "resume", "interview", "job-shadow", "job-site", "application", "skills-tried"]
+      tiles: [
+        ["stories-job", STORIES],
+        "careers",
+        "resume",
+        "interview",
+        "job-shadow",
+        "job-site",
+        "application",
+        "skills-tried",
+        "interview-day"
+      ]
     },
     {
       id: "phone",

@@ -71,6 +71,7 @@
  "travelRoutes": 4300,
  "rideBus": 9100,
  "myDoor": 12800,
+ "interviewDay": 12500,
  "elevator": 13000,
  "laundryTrip": 12600,
  "strangeCall": 12500,

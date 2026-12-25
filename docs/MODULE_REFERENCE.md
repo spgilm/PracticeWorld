@@ -375,6 +375,13 @@ A file named `ui-….js` draws screens. The others hold rules, words or pictures
 | [at-my-door.js](../src/at-my-door.js) | A visitor can ask. Only an invitation from the player opens the door. |
 | [ui-at-my-door.js](../src/ui-at-my-door.js) | The apartment stays on this side of the door. A round viewer shows the hall outside. |
 
+### `interviewDay`
+
+| File | What it is |
+| --- | --- |
+| [interview-day.js](../src/interview-day.js) | The day of an interview: arriving, a question that is too long, and one that nobody has to answer. |
+| [ui-interview-day.js](../src/ui-interview-day.js) | The front desk, Pat's office and a storeroom, with the player's own character in each. |
+
 ### `elevator`
 
 | File | What it is |
@@ -914,7 +921,7 @@ A file named `ui-….js` draws screens. The others hold rules, words or pictures
 | [ui-staff-practice.js](../src/ui-staff-practice.js) | Three staff practice screens: talks (roadmap item 185), watch, then write (186) and teaching plans (187). They draw into the academy page. Notes, plans and choices stay on the screen. The one thing saved is which tools were used. |
 | [ui-staff-desk.js](../src/ui-staff-desk.js) | "Facts, notes and roles" (staff-desk.js) and "Sources and reviews" (roadmap items 427–455). They draw into the academy page. Answers stay on the screen; the one thing saved is that the tool was used. |
 | [ui-learning-paths.js](../src/ui-learning-paths.js) | Learning paths in the academy (roadmap item 182), and the supervisor's plan and huddles (190). A path can be sent as a link: only its id and a state travel. Plans keep team codes, never names. |
-| [walk-first.js](../src/walk-first.js) | Fourteen staff courses offer a picture trip to walk through first, making every choice yourself. When someone comes back, one question links what just happened to the way they support people. |
+| [walk-first.js](../src/walk-first.js) | Fifteen staff courses offer a picture trip to walk through first, making every choice yourself. When someone comes back, one question links what just happened to the way they support people. |
 | [ui-staff-academy.js](../src/ui-staff-academy.js) | Staff academy dialog: course list, then Learn, Practice and Check for each course. Browser records include course ids and dates, the last refresher date, state and shift summaries. No names, answers or notes are stored. |
 | [ui-staff-tools.js](../src/ui-staff-tools.js) | Staff academy tools: Note coach, Practice shift and My practice record. Notes and answers stay on screen only. Saved: course completion dates and a shift score summary. |
 
