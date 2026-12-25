@@ -20,7 +20,20 @@ for(const [round,trip] of R.trips.entries()){
       stays("board"); tap("wait");
     }
     assert.equal(state.bus,trip.route);
-    stays("wait"); tap("board"); stays("ride"); tap("pay");
+    const arrival=state;
+    for(let i=0;i<2;i++){
+      tap("wait");
+      assert.equal(state.step,"stop");
+      assert.equal(state.index,arrival.index);
+      assert.equal(R.view(state).here,T.stops[trip.from]);
+      assert.equal(R.view(state).goal,T.stops[trip.to]);
+      assert.equal(state.missed,false);
+      assert.match(R.view(state).words,/when you’re ready/);
+      for(const action of ["wait","board","pay","ride","ring"]) stays(action);
+      tap("watch");
+      assert.deepEqual(state,arrival);
+    }
+    tap("board"); stays("ride"); tap("pay");
     if(trip.taken) stays("usual");
     const choice=miss?"pole":trip.taken?"seat":"usual";
     tap(choice);

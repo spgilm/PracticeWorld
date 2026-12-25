@@ -44,7 +44,10 @@ const TRIPS = {
   rideBus: {
     open: "openRideBus",
     presses: "watch wait board pay seat ride ring ride off next watch board pay pole ride ride ring ride off",
-    also: ["watch wait board pay usual ring ride off next watch board pay seat ride ride ride ring ride off"]
+    also: [
+      "watch wait board pay usual ring ride off next watch board pay seat ride ride ride ring ride off",
+      "watch wait wait watch board pay usual ring ride off next watch wait watch board"
+    ]
   },
   elevator: {
     open: "openElevator",

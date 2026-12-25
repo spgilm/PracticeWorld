@@ -23,7 +23,9 @@ const rideBus = (() => {
     const ready = missed || next === goal,
       right = bus === trip.route;
     const words = {
-      stop: "You’re at " + here + ". Look for bus " + trip.route + " to " + goal + ".",
+      stop: state.waited
+        ? "You let bus " + bus + " go. Look for the next one when you’re ready."
+        : "You’re at " + here + ". Look for bus " + trip.route + " to " + goal + ".",
       board: "Bus " + bus + " is here. " + (right ? "This is your bus." : "You need bus " + trip.route + "."),
       pay: "Tap your card on the reader.",
       settle: wheels
@@ -50,10 +52,11 @@ const rideBus = (() => {
       { trip, ready, right, words, goal } = view(state);
     const go = (step, changes = {}) => ({ state: { ...state, step, ...changes } });
     const stay = note => ({ state, note });
-    if (step === "stop" && id === "watch") return go("board");
+    if (step === "stop" && id === "watch") return go("board", { waited: false });
     if (step === "board") {
       if (id === "board") return right ? go("pay") : stay("You need bus " + trip.route + ". Let this one go.");
-      if (id === "wait") return right ? stay("This is bus " + trip.route + ". It goes to " + goal + ".") : go("board", { bus: trip.route });
+      // Passing the right bus leaves the rider at the stop. Only Look brings the next one.
+      if (id === "wait") return right ? go("stop", { waited: true }) : go("board", { bus: trip.route });
     }
     if (step === "pay" && id === "pay") return go("settle");
     if (step === "settle") {

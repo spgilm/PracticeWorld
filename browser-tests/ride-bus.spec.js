@@ -45,11 +45,18 @@ test("start above the three stories and ride both routes by keyboard",async ({pa
   await keys.locator("summary").focus();
   if(!await keys.evaluate(k=>k.open)) await page.keyboard.press("Enter");
   await page.keyboard.press("Tab");
-  for(const id of ["watch","wait","board","pay","usual","ring","ride","off","next","watch","board","pay","usual","seat","ride","ride","ring","ride","off"]){
+  let secondRide=false;
+  for(const id of ["watch","wait","board","pay","usual","ring","ride","off","next","watch","wait","watch","board","pay","usual","seat","ride","ride","ring","ride","off"]){
     const target=keys.locator('[data-action="'+id+'"]');
     if(!await target.evaluate(b=>b===document.activeElement)) await page.keyboard.press("Tab");
     await expect(target).toBeFocused();
     await page.keyboard.press("Enter");
+    if(id==="next") secondRide=true;
+    if(id==="wait" && secondRide){
+      await expect(screen.locator(".hobby-say")).toContainText("You let bus 1 go.");
+      await expect(keys.getByRole("button",{name:"Look for my bus"})).toBeFocused();
+      await expect(screen.locator(".hobby-side p")).toHaveText("At Maple Street");
+    }
     if(id==="usual" && (await screen.locator(".hobby-side h3").textContent()).includes("Route 1")) await expect(screen.locator(".hobby-say")).toContainText("Someone is sitting here");
   }
   await expect(screen.locator(".hobby-say")).toContainText("You got off at Clinic.");
@@ -81,4 +88,25 @@ test("go straight to the clinic trip and keep a power chair",async({page})=>{
   for(const id of ["watch","board","pay"]) await d.locator('[data-tap="'+id+'"]').tap();
   await expect(d.locator(".hobby-say")).toContainText("another place for your chair");
   await expect(d.locator(".hobby-stage [data-tap] text")).toHaveText(["Taken","Window","By pole"]);
+});
+
+test("wait for another bus without losing my stop or my wheelchair",async({page})=>{
+  await page.evaluate(()=>{practiceAvatarProfile={...avatarKit.sanitize(globalThis.practiceAvatarProfile),mobility:"wheelchair"};});
+  expect(await routes.open(page,"tile:ride-bus")).toBe(true);
+  const d=page.locator("dialog.ride-bus[open]"), words=d.locator(".hobby-say");
+  const tap=id=>d.locator('[data-tap="'+id+'"]').tap();
+  await tap("watch");
+  await tap("wait");
+  for(let i=0;i<2;i++){
+    await expect(words).toHaveText("Bus 7 is here. This is your bus.");
+    await tap("wait");
+    await expect(words).toContainText("You let bus 7 go.");
+    await expect(d.locator(".hobby-side p")).toHaveText("At Town Square");
+    await expect(d.locator('[data-tap="board"],[data-tap="pay"]')).toHaveCount(0);
+    await expect(d.locator('[data-player="true"]')).toBeVisible();
+    await tap("watch");
+  }
+  await tap("board");
+  await tap("pay");
+  await expect(words).toHaveText("Pick a place for your chair.");
 });

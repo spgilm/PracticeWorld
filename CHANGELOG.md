@@ -4,6 +4,8 @@ The short version for visitors is the [What's new](https://practiceworld.onrende
 
 ## December 24, 2026
 
+- **Ride the bus** lets you pass your bus and wait at the same stop. Choose Look for the next one when you’re ready.
+
 - **Choose a round** lets you go straight to any of 18 situations in the six picture trips, or start the same one again. Open the list to look without losing your place.
 
 - Practice messages use more of the screen width on a narrow phone with Larger text.

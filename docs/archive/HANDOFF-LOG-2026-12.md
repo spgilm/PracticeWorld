@@ -4,6 +4,11 @@
 
 This checkpoint covers the transfer from Claude through the Phase 8 Codex passes. [Current main](https://github.com/spgilm/PracticeWorld/commits/main/) and [GitHub Actions](https://github.com/spgilm/PracticeWorld/actions/workflows/test.yml?query=branch%3Amain) take priority over this snapshot. Read [CLAUDE.md](../../CLAUDE.md) for working preferences and [the full roadmap](../ROADMAP.md) for decisions.
 
+## Let this bus go · December 24, 2026 (ChatGPT)
+
+- Both routes now let the rider wait for another bus without losing their stop, destination or mobility aid. The existing wrong-bus example still introduces the right route. Added two waiting scenes and touch and keyboard checks.
+- All 99 bus drawings were clear. Claude is reviewing the live site in parallel. Keep job 5 open until that review is complete.
+
 ## Choose a round · December 24, 2026 (ChatGPT)
 
 - Narrow card fix passed both workflows on 8c19a6d. Choose a round is folded by default. Opening or closing the list leaves the player’s choice alone. Picking a round starts it fresh with the same mobility aid, instructions and buttons.
