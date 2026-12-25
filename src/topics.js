@@ -36,7 +36,16 @@ const pageTopics = (() => {
       title: "People",
       scene: "people-feelings",
       icon: "talk",
-      tiles: [["stories-people", STORIES], ["people-feelings", TRY], "situations", "conversations", "feelings", "tone", "ai-partner"]
+      tiles: [
+        ["stories-people", STORIES],
+        ["people-feelings", TRY],
+        "situations",
+        "conversations",
+        "feelings",
+        "tone",
+        "ai-partner",
+        "join-in"
+      ]
     },
     {
       id: "health",

@@ -4,6 +4,11 @@
 
 This checkpoint covers the transfer from Claude through the Phase 8 Codex passes. [Current main](https://github.com/spgilm/PracticeWorld/commits/main/) and [GitHub Actions](https://github.com/spgilm/PracticeWorld/actions/workflows/test.yml?query=branch%3Amain) take priority over this snapshot. Read [CLAUDE.md](../../CLAUDE.md) for working preferences and [the full roadmap](../ROADMAP.md) for decisions.
 
+## Join a group · December 24, 2026 (ChatGPT)
+
+- Three rounds, separate responses to every greeting, three ways to leave and a message at every step of My space. Showing the message never makes the choice. Read by the window is the “do something else” option.
+- Reviewed 23 scenes in each of three mobility settings, with no warnings. Added rules, touch and keyboard coverage. Claude fixed the shift menu picture after the failed tile check. Added the missing townArt dependency for the first visit to work.
+
 ## Start my shift · December 24, 2026 (ChatGPT)
 
 - Three rounds on At work. Sofia can repeat the list or demonstration. Either order of reporting and posting the sign works. The break waits for “I’m ready”. The story opens only on request.

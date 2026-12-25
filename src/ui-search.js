@@ -63,6 +63,7 @@ function searchEntries() {
     "job-site": "online search apply form follow up",
     "job-shadow": "career day watch",
     "small-business": "sell price craft market money",
+    "join-in": "people friends cards ask join group wait wave hug space no thanks private address game",
     "first-shift": "work job boss Sofia shift apron badge clock label maker break spill glass help",
     "place-sounds": "noise loud quiet hear listen headphones rain bus kitchen",
     "my-apartment": "decorate room furniture kitchen bedroom",

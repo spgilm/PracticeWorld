@@ -381,6 +381,13 @@ A file named `ui-….js` draws screens. The others hold rules, words or pictures
 | [laundry-trip.js](../src/laundry-trip.js) | Choose a washer, look after your clothes and ask Ray for help. No timers or charges. |
 | [ui-laundry-trip.js](../src/ui-laundry-trip.js) | Match the washer, clothes, soap, card and counter to touch and switch choices. |
 
+### `joinIn`
+
+| File | What it is |
+| --- | --- |
+| [join-in.js](../src/join-in.js) | Meeting a card group, responding to a full table and choosing personal boundaries. |
+| [ui-join-in.js](../src/ui-join-in.js) | Join a group with the player's own character, touch targets and keyboard choices. |
+
 ### `firstShift`
 
 | File | What it is |

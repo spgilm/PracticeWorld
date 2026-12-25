@@ -17,6 +17,11 @@ const { labelBox, badge } = require("../src/ui-hobby-play.js");
 
 /** Each trip: the group in src/loader.js, what opens it, and presses that show every step. Add a new trip here. */
 const TRIPS = {
+  joinIn: {
+    open: "openJoinIn",
+    presses: "watch over card drink back play next when later next no next private",
+    also: ["over wave wait watch next ok else next wave next game", "over hi wait play next when home next hug next game"]
+  },
   firstShift: {
     open: "openFirstShift",
     presses: "clock wear read ask start next ask again try retry next sign tell minute ready broom",

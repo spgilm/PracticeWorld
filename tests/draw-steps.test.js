@@ -3,6 +3,12 @@
 const test=require("node:test"), assert=require("node:assert/strict");
 const D=require("../scripts/draw-steps.js"), loader=require("../src/loader.js");
 
+test("a fresh visit to Start my shift loads the break room before the activity",()=>{
+  const order=loader.order("firstShift");
+  assert.ok(order.includes("townArt"));
+  assert.ok(order.indexOf("townArt")<order.indexOf("firstShift"));
+});
+
 for(const name of Object.keys(D.TRIPS)) test(name+": nothing is too small, cut off or covered",()=>{
   assert.ok(loader.lazy[name],name+" is a group in src/loader.js");
   for(const mobility of [undefined,"wheelchair","power-chair"]){
@@ -60,7 +66,7 @@ test("Words I can use follows the scene and stays separate from the actions",()=
 });
 
 test("every round opens directly with the same instruction, choices and request as the full trip",()=>{
-  const firstSteps={crossStreet:[1,14,27,41],rideBus:[1,11],elevator:[1,8,14],payCheckout:[1,7,11],checkIn:[1,8,13],laundryTrip:[1,9,12],firstShift:[1,7,12]};
+  const firstSteps={crossStreet:[1,14,27,41],rideBus:[1,11],elevator:[1,8,14],payCheckout:[1,7,11],checkIn:[1,8,13],laundryTrip:[1,9,12],firstShift:[1,7,12],joinIn:[1,8,11]};
   const prompt=({label,words,targets,message})=>JSON.stringify({label,words,targets,message});
   for(const [name,numbers] of Object.entries(firstSteps)){
     const full=D.walk(name,"wheelchair");
