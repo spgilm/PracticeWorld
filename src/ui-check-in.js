@@ -140,7 +140,16 @@ function openCheckIn() {
         form: "You can show “What does it say?”"
       }[state.step] || "";
     note.hidden = !note.textContent;
-    draw([title.textContent, v.words, note.textContent].join(" "), scene(v), targets(v));
+    const message = {
+      arrive: "I’m here for my appointment.",
+      name: "I’d like to show you my card.",
+      birth: "Can I write that down?",
+      long: "How much longer will it be?",
+      time: "Is there somewhere quieter I can wait?",
+      form: "Can you explain this form, please?",
+      decide: "I’d like more time to think before I sign."
+    }[state.step];
+    draw([title.textContent, v.words, note.textContent].join(" "), scene(v), targets(v), message);
     tell(v.words, note.textContent);
   }
   /** The same choices work by picture, button or switch. */

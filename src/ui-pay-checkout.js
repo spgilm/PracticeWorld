@@ -178,7 +178,15 @@ function openPayCheckout() {
       side.append(items);
     }
     if (v.last && state.step === "done") side.append(story);
-    draw(title.textContent + ". " + v.words, scene(v), targets(v));
+    const message = {
+      line: "Is this the end of the line?",
+      payment: "Could you tell me the total again?",
+      pin: "Please give me a little space.",
+      change: "Could you count the change with me?",
+      budget: "Can I take something off?",
+      receipt: "I think the milk is on here twice. Can we check?"
+    }[state.step];
+    draw(title.textContent + ". " + v.words, scene(v), targets(v), message);
     tell(v.words);
   }
   /** Share one set of rules between the picture and the keyboard. */

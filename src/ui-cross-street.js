@@ -74,7 +74,8 @@ function openCrossStreet() {
     source.hidden = !(v.across && v.last);
     const signal = v.walk ? "Walking person lit." : "Hand lit.";
     const traffic = v.car === "turning" ? "A car is turning." : v.car === "stopped" ? "The car has stopped." : "No cars.";
-    draw([title.textContent, signal, traffic, v.words].join(" "), art, targets(v));
+    const message = ["curb", "pole", "hand"].includes(state.step) ? "Can we cross together?" : "";
+    draw([title.textContent, signal, traffic, v.words].join(" "), art, targets(v), message);
     tell(v.words);
   }
   /** Use the same rules for the picture and the buttons. */

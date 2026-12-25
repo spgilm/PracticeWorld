@@ -151,10 +151,16 @@ function openLaundryTrip() {
   function show() {
     const v = L.view(state);
     title.textContent = state.round + 1 + " of 3 · " + L.rounds[state.round];
-    card.textContent =
-      { busy: "Show Ray: “They’re all full. Can you help?”", stuck: "Show Ray: “I paid. Washer 5 won’t start.”" }[state.step] || "";
+    const message = {
+      choose: "Can you help me find an empty washer?",
+      soap: "Can you show me how much soap to use?",
+      card: "Where do I tap my card?",
+      busy: "They’re all full. Can you help?",
+      stuck: "I paid. Washer 5 won’t start."
+    }[state.step];
+    card.textContent = state.step === "busy" || state.step === "stuck" ? "Show Ray: “" + message + "”" : "";
     card.hidden = !card.textContent;
-    draw([title.textContent, v.words, card.textContent].join(" "), scene(v), targets());
+    draw([title.textContent, v.words, card.textContent].join(" "), scene(v), targets(), message);
     tell(v.words, card.textContent);
   }
   /** Nothing moves on until the player acts. */

@@ -103,7 +103,14 @@ function openRideBus() {
     location.textContent = "At " + v.here;
     if (state.step === "done" && state.missed) side.append(story);
     else story.remove();
-    draw(heading.textContent + ". " + location.textContent + ". " + v.words, scene(v), targets(v));
+    const message = {
+      stop: "Does bus " + v.trip.route + " stop here?",
+      board: "Does this bus go to the " + v.goal + " stop?",
+      ride: state.missed
+        ? "I missed my stop. Can you help me get back to the " + v.goal + " stop?"
+        : "Please let me know when we get to the " + v.goal + " stop."
+    }[state.step];
+    draw(heading.textContent + ". " + location.textContent + ". " + v.words, scene(v), targets(v), message);
     if (story.isConnected && keys.contains(document.activeElement)) story.focus();
     tell(v.words);
   }

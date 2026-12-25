@@ -675,9 +675,8 @@
    * Keep one authored trip prompt in memory, including any correction. Never read the player’s fields or the page behind it.
    * A close event may arrive after a story has opened. Only cancel this trip’s own voice.
    */
-  function tripVoice(dialog) {
+  function tripVoice(dialog, prompt = "") {
     const owner = Symbol("trip");
-    let prompt = "";
     function cancel() {
       if (last?.settings.trip === owner) stop();
     }

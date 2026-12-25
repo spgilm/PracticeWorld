@@ -165,3 +165,51 @@ test("a phone voice without word boundaries lowers place noise and releases it o
   expect(levels[2]).toBeCloseTo(levels[0],6);
   expect(levels[3]).toBeCloseTo(levels[1],6);
 });
+
+test.describe("Words I can use",()=>{
+  const routes=require("./routes.js");
+  test.use({hasTouch:true,viewport:{width:390,height:844},storageState:{cookies:[],origins:[]},reducedMotion:"reduce"});
+  test("the card is silent until requested, and leaves the choice and keyboard focus with the player",async({page})=>{
+    await setup(page);
+    await page.waitForFunction(()=>typeof openCheckIn==="function");
+    expect(await routes.open(page,"tile:check-in")).toBe(true);
+    const desk=page.locator("dialog.check-in[open]"), step=desk.locator(".hobby-say");
+    const words=desk.getByRole("button",{name:"Words I can use"});
+    const card=page.getByRole("dialog",{name:"Practice message"});
+    await words.focus();
+    await page.keyboard.press("Enter");
+    await expect(card.locator(".trip-phrase")).toHaveText("I’m here for my appointment.");
+    await expect(card.getByRole("button",{name:"Talk board"})).toBeVisible();
+    await expect(card.getByRole("button",{name:"Quiet space"})).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(words).toBeFocused();
+    await expect(step).toContainText("Where do you check in?");
+    await desk.locator('[data-tap="desk"]').tap();
+    await desk.locator('[data-tap="card"]').tap();
+    await words.tap();
+    await expect(card.locator(".trip-phrase")).toHaveText("Can I write that down?");
+    await expect(card.locator("input,textarea")).toHaveCount(0);
+    expect(await spoken(page)).toBe("");
+    await card.getByRole("button",{name:"Read aloud",exact:true}).tap();
+    expect(await spoken(page)).toBe("Can I write that down?");
+    await card.getByRole("button",{name:"Go back",exact:true}).tap();
+    await expect(step).toContainText("asks for my birthday");
+    await desk.locator('[data-tap="write"]').tap();
+    await expect(words).toBeHidden();
+    await expect(step).toContainText("want to wait?");
+  });
+  test("a correction still offers the current request, and a message does not choose an answer",async({page})=>{
+    await setup(page);
+    await page.locator("#audio-start").tap();
+    expect(await routes.open(page,"tile:pay-checkout")).toBe(true);
+    const shop=page.locator("dialog.pay-checkout[open]");
+    await shop.locator('[data-tap="front"]').tap();
+    await page.evaluate(()=>window.spoken=[]);
+    await shop.getByRole("button",{name:"Words I can use"}).tap();
+    await expect(page.locator(".trip-card .trip-phrase")).toHaveText("Is this the end of the line?");
+    expect(await spoken(page)).not.toContain("Is this the end of the line?");
+    await page.keyboard.press("Escape");
+    await expect(shop.locator(".hobby-say")).toContainText("Go to the end of the line");
+    await expect(shop.locator('[data-tap="end"]')).toBeVisible();
+  });
+});

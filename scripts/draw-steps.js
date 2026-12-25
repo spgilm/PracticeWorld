@@ -146,7 +146,7 @@ function walk(name, mobility) {
     }),
     travelPicture(stage, keys, press) {
       act = press;
-      return (label, art, targets) => steps.push({ label, art, targets });
+      return (label, art, targets, message = "") => steps.push({ label, art, targets, message });
     },
     played() {}
   };
@@ -234,6 +234,7 @@ if (require.main === module) {
     console.log(
       `${i + 1}. ${s.words}\n   ${s.targets.map(t => t.name + (t.tag ? ` [${t.tag}]` : " [no label: the pink dashes]")).join(" · ")}`
     );
+    if (s.message) console.log("   Words I can use: " + s.message);
     for (const p of problems(s)) console.log("   LOOK: " + p);
   });
   fs.writeFileSync(file, sheet(steps));

@@ -226,7 +226,12 @@ function openElevator() {
     else [help, source].forEach(x => x.remove());
     if (v.last && state.step === "done") side.append(story);
     else story.remove();
-    draw(title.textContent + ". " + v.words, outside ? hall(v) : inside(v), targets(v));
+    const message = {
+      call: "Can you show me how to get to the " + v.goal + "?",
+      room: "I need a little more time, please.",
+      panel: "Can you press " + v.ride.to + " for me, please?"
+    }[state.step];
+    draw(title.textContent + ". " + v.words, outside ? hall(v) : inside(v), targets(v), message);
     tell(v.words);
   }
   /** Use the same rules for the picture and the buttons. */

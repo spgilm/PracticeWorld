@@ -59,6 +59,29 @@ const hobbyPlay = (() => {
     const tag = t.tag.replace(/&/g, "&amp;").replace(/</g, "&lt;");
     return `<rect x="${b.left}" y="${b.top}" width="${b.right - b.left}" height="68" rx="24" fill="#16344c" stroke="#ffdc76" stroke-width="6"/><text x="${(b.left + b.right) / 2}" y="${b.top + 46}" text-anchor="middle" font-size="36" font-weight="700" fill="#fff">${tag}</text>`;
   }
+  /** Reuse the trip controls for a separate, deliberately spoken message. */
+  function voiceControls(voice, label) {
+    const stop = button("Stop voice", voice.stop);
+    stop.dataset.silent = "true";
+    const controls = group("Voice", button(label, voice.hear), stop);
+    controls.dataset.explicitAudio = "true";
+    return controls;
+  }
+  /** Show only the authored request, without answering a question, sending anything or starting speech. */
+  function showMessage(line) {
+    if (!line) return;
+    globalThis.practiceAudio?.stop();
+    const card = dayWorkspace.open("Practice message");
+    const back = button("Go back", () => card.close(), "vs-primary");
+    back.dataset.scan = "true";
+    card.classList.add("trip-card");
+    const message = el("div", line, "trip-phrase");
+    message.prepend(toolIcon("talk"));
+    card.append(message);
+    const voice = globalThis.practiceAudio?.tripVoice?.(card, line);
+    if (voice) card.append(voiceControls(voice, "Read aloud"));
+    card.append(back);
+  }
   /**
    * Pair each large touch area in a travel scene with a real button in the same order.
    * A target without a `tag` can be touched and has no label in the picture.
@@ -71,18 +94,21 @@ const hobbyPlay = (() => {
     const voice = globalThis.practiceAudio?.tripVoice?.(dialog);
     if (voice) {
       voices.set(stage, voice);
-      const stop = button("Stop voice", voice.stop);
-      stop.dataset.silent = "true";
-      const controls = group("Step audio", button("Hear step", voice.hear), stop);
-      controls.dataset.explicitAudio = "true";
-      dialog.querySelector(".hobby-say").after(controls);
+      dialog.querySelector(".hobby-say").after(voiceControls(voice, "Hear step"));
     }
     svg.addEventListener("click", e => {
       const id = e.target.closest("[data-tap]")?.dataset.tap;
       if (id) act(id);
     });
     showKeysWithoutPictures(stage, keys);
-    return (label, art, targets) => {
+    let message = "";
+    const offer = button("Words I can use", () => showMessage(message), "trip-request");
+    offer.dataset.scan = "true";
+    offer.setAttribute("aria-haspopup", "dialog");
+    keys.before(offer);
+    return (label, art, targets, line = "") => {
+      message = line;
+      offer.hidden = !message;
       const focus = keys.querySelector("button:focus")?.dataset.action;
       const previous = [...keys.querySelectorAll("button")].map(b => b.dataset.action);
       svg.setAttribute("aria-label", label);

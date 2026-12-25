@@ -39,3 +39,22 @@ test("the sheet reaches the fourth crossing, an early elevator exit and on-time 
   assert.match(lines("rideBus"),/You got off at Grocery Store/);
   assert.match(lines("rideBus"),/You got off at Job Center/);
 });
+
+test("Words I can use follows the scene and stays separate from the actions",()=>{
+  for (const trip of Object.keys(D.TRIPS)){
+    const steps=D.walk(trip,"power-chair");
+    assert.ok(steps.some(s=>s.message),trip);
+    for(const {message,targets} of steps){
+      assert.equal(typeof message,"string");
+      assert.ok(message.length<=90);
+      assert.doesNotMatch(message,/undefined|\[object|NaN|@|\d{4}|PIN/);
+      assert.ok(!targets.some(t=>t.name==="Words I can use"));
+    }
+  }
+  const messageAt=(name,words)=>D.walk(name).find(s=>s.words.includes(words)).message;
+  assert.match(messageAt("rideBus","your stop. It’s OK"),/Grocery Store stop/);
+  assert.match(messageAt("payCheckout","Your receipt says"),/milk.*twice/);
+  assert.equal(messageAt("checkIn","birthday"),"Can I write that down?");
+  assert.match(messageAt("laundryTrip","won’t start"),/Washer 5/);
+  assert.equal(messageAt("elevator","Practice calling"),"");
+});

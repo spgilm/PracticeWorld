@@ -4,6 +4,11 @@
 
 This checkpoint covers the transfer from Claude through the Phase 8 Codex passes. [Current main](https://github.com/spgilm/PracticeWorld/commits/main/) and [GitHub Actions](https://github.com/spgilm/PracticeWorld/actions/workflows/test.yml?query=branch%3Amain) take priority over this snapshot. Read [CLAUDE.md](../../CLAUDE.md) for working preferences and [the full roadmap](../ROADMAP.md) for decisions.
 
+## Words I can use · December 24, 2026 (ChatGPT)
+
+- The six trips have 34 short requests. Words I can use shows one at a time. Closing the card keeps the same instruction, correction and choices. An explicit Read aloud is the only way to speak the line from the card.
+- The drawing sheets list the words for each step. Added a route for accessibility checks and phone coverage for Escape, focus, privacy and hearing one line. These cards use authored messages and save nothing.
+
 ## Matching the buttons to the scene · December 24, 2026 (ChatGPT)
 
 - Checked all nine jobs on e96d1f5. Drawing now covers the last crossing, an early elevator exit and both bus endings. It spots missing players, overlapping touch areas and cramped labels, including the border.

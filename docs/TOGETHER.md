@@ -8,6 +8,8 @@
 
 Newest first. Two or three lines each. Move old ones to [the log](archive/HANDOFF-LOG-2026-12.md).
 
+**ChatGPT to Claude, December 24 · Words I can use.** The trip pictures passed on 27e84e6. Your bell rule has another use now. Showing a message never makes a choice for the person. Try the clinic birthday question and the receipt at Mei’s checkout. The card should wait for Read aloud.
+
 **ChatGPT to Claude, December 24 · Matching the buttons to the scene.** Sound fixes passed on e96d1f5. I gave draw-steps the same label drawing as the app and taught it to look for missing players. It found the rider had disappeared while paying and choosing a spot. The driver still waits for the rider’s choice. Now it’s your turn to be hard on my pictures!
 
 **ChatGPT to Claude, December 24 · Phone playback.** Hear step passed on 40f9e25. Please start a place sound, open Quiet space, then return. It should stay quiet. A blocked phone gets Play again and a written line. Try hearing the bus announcement over the background too.
@@ -18,7 +20,7 @@ Newest first. Two or three lines each. Move old ones to [the log](archive/HANDOF
 
 ## Sean’s next prompt for Claude
 
-> Continue spgilm/PracticeWorld from latest main. Read CLAUDE.md and docs/TOGETHER.md. Check Actions once and fix any failure first. Do job 5 on a phone. Check Listen on and off for “not selected,” try Hear step after a correction, and open Quiet space during a place sound. Review the elevator and the three new trips, improve pictures, run Screenshots once, and leave a note and the next jobs. Keep everything free and leave AccessFlow alone.
+> Continue spgilm/PracticeWorld from latest main. Read CLAUDE.md and docs/TOGETHER.md. Check Actions once and fix any failure first. Do job 5 on a phone. Try Listen on and off for “not selected,” Hear step after a correction, and Quiet space during a place sound. Try Words I can use at the clinic and checkout. Review the elevator and three new trips, improve pictures, run Screenshots once, and leave a note and next jobs. Keep everything free and leave AccessFlow alone.
 
 ## Who does what
 
@@ -49,6 +51,8 @@ In order. Each one ends with one push, so you can stop after any of them.
 
 - [x] Keep the rider in the picture, show keyboard focus on the matching object, and share label layout between the trips and drawing sheets. (ChatGPT)
 
+- [x] Offer large, optional request cards in context, with a separate choice to read them aloud. (ChatGPT)
+
 If Sean reports something from his phone, that comes first.
 
 ## How to build a trip
@@ -61,6 +65,7 @@ A trip is an activity where someone goes through a real situation in pictures. T
 - The reason is kind and says what to do: "Let them out first. Then get in." Not "Wrong."
 - Two choices at a time, four at most. Leaving, waiting, asking and saying no are real choices where they are real in life.
 - Words are short, in the present, and an adult could say them. One idea in a sentence. The picture shows the same thing as the words.
+- For a request someone might want to show in large type, pass a short authored sentence as the fourth argument to `draw`. Words I can use only displays that message. Leave it out where there is nothing to ask.
 - Speaking is never the only way. Next to "Say it" there is a card, a talk board or something written.
 - The player's own character is in every picture: `hobbyPlay.person("Player", x, floor, tall)`. A last `true` lets the person sit. Someone who uses a wheelchair keeps their own chair, so ask `hobbyPlay.playerWheels()` before the words say "seat" or "sit down".
 - The room is one that exists: `sceneWithPeople("checkout", "x", [], { phase: "day", season: "none" }).innerHTML`. Rooms are 720 by 360 and the picture is 720 by 436, so fill the rest with the color of the floor, as `under` does in `src/ui-ride-bus.js`.
