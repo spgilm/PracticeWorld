@@ -98,7 +98,7 @@ After adding, run `node scripts/story-list.js`, `search-list.js`, `story-manifes
 
 - Nothing speaks or plays before a tap. `soundFx.ambient(place, {asked: true})` is only for right after one.
 - Our own text may use any voice on the device. What a person typed or put on the talk board uses local voices only.
-- 68 stories have a recording (the groups in `scripts/story-voices.js`). The rest use the device's voice on purpose: a recorded story is about 0.25 MB, the repository is at 43 MB, and jsDelivr stops serving it at 50 MB. After changing the words of a recorded story, run the "Story voices" workflow. It records only what changed.
+- 68 stories have a recording (the groups in `scripts/story-voices.js`). The rest use the device's voice on purpose: a recorded story is about 0.25 MB, the repository is at 46 MB (December 25), and jsDelivr stops serving it at 50 MB. The translations come from there, too. Code hardly counts: three activities and a course took 0.2 MB. Pictures, voices and films do, so let new ones replace old ones, and look at the size with `git ls-tree -r -l HEAD` before adding a set. After changing the words of a recorded story, run the "Story voices" workflow. It records only what changed.
 
 ## Checks and going live
 
