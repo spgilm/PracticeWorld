@@ -96,7 +96,7 @@ const pageTopics = (() => {
         "travel-training",
         "ride-bus",
         "elevator",
-        "grocery-trip",
+        "my-ride",
         "time",
         "place-sounds",
         "laundromat"
@@ -115,7 +115,8 @@ const pageTopics = (() => {
         "benefits",
         "pay-checkout",
         "order-counter",
-        "strange-call"
+        "strange-call",
+        "grocery-trip"
       ]
     },
     {

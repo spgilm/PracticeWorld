@@ -194,8 +194,8 @@ const hobbyPlay = (() => {
       }
     };
   }
-  /** A conversation in pictures. Only the response row takes a turn, so tapping a visitor can never invite them in. */
-  function conversation({ id, title, trip, round, scene, story, source, reminder }) {
+  /** A conversation in pictures. Only the response row takes a turn, so tapping a visitor can never invite them in. `inScene` gives the areas for a step where someone picks a thing in the picture. */
+  function conversation({ id, title, trip, round, scene, story, source, reminder, inScene }) {
     const { stage, side, keys, tell, dialog } = hobbyPlay.open(title, id);
     const draw = hobbyPlay.travelPicture(stage, keys, act);
     const heading = el("h3"),
@@ -251,7 +251,7 @@ const hobbyPlay = (() => {
         edge += span;
         return { id: key, tag, name, x, w, y: 304, h: 124, ty: 388 };
       });
-      draw(heading.textContent + ". " + v.words, scene(state), areas, v.message);
+      draw(heading.textContent + ". " + v.words, scene(state), inScene?.(state, v) || areas, v.message);
       tell(v.words);
     }
     /** A hint leaves the picture and the player's choices alone. */

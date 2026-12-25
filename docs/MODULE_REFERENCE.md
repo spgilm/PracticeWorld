@@ -389,6 +389,13 @@ A file named `ui-….js` draws screens. The others hold rules, words or pictures
 | [plan-meeting.js](../src/plan-meeting.js) | Someone's own plan meeting: being talked about, words nobody uses at home, and a page to sign. |
 | [ui-plan-meeting.js](../src/ui-plan-meeting.js) | A meeting table, a plan with one line that matters, and the same plan at home. |
 
+### `myRide`
+
+| File | What it is |
+| --- | --- |
+| [my-ride.js](../src/my-ride.js) | A ride ordered on a phone: finding the right van, saying no to the wrong one, and the way there. |
+| [ui-my-ride.js](../src/ui-my-ride.js) | The street with two blue vans, the phone that says which one, and the inside of the right one. |
+
 ### `elevator`
 
 | File | What it is |

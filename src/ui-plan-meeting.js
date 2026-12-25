@@ -113,7 +113,7 @@ function openPlanMeeting(round) {
 
   /** A bubble wide enough for its words, kept inside the picture. */
   function says(text, toX, y = 6, toY = 92) {
-    const w = Math.max(130, 62 + 17.5 * text.length);
+    const w = Math.max(130, 64 + 19.5 * text.length);
     return bubble(text, Math.max(8, Math.min(712 - w, toX - w / 2)), y, w, toX, toY);
   }
   /** Round 1: two people talk to each other. When Jamie hears it, she moves her chair across the picture. */

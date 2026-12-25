@@ -4,6 +4,7 @@ The short version for visitors is the [What's new](https://practiceworld.onrende
 
 ## December 25, 2026
 
+- **Is this my ride?** Two blue vans are waiting, and your phone shows one plate. Find yours, let the driver say your name first, and buckle up. Then a van stops that isn't yours, and its driver is in a hurry. On the way the music is loud, Riley asks if you live by yourself, and the van goes left where you always go right. You decide what you say. In a wheelchair there's a ramp and four straps. It's under Out and about. Grocery trip moved to Money, next to the checkout.
 - **At my plan meeting.** Two people talk about you, and you can ask them to talk to you. Jamie uses hard words, and you can ask for easy ones or a drawing. A plan is ready to sign, and page four says bowling. Read it first, take it home or sign it. You can still ask for a change afterward. It's under My rights, and the staff course on the support plan starts with it.
 - **The day of my interview.** Arrive early, wait outside, or ask for another day. Pat asks three things at once, and you can ask for one at a time, show pictures of your work or take a minute. In another interview Gus asks if you have a disability, and you decide what you say. No choice is wrong, and nobody promises you the job. It's under Find a job, and the staff course on communication starts with it.
 - **Course checks** are easier to read. A longer question no longer has a line running through it.
