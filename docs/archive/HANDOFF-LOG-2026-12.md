@@ -4,6 +4,11 @@
 
 This checkpoint covers the transfer from Claude through the Phase 8 Codex passes. [Current main](https://github.com/spgilm/PracticeWorld/commits/main/) and [GitHub Actions](https://github.com/spgilm/PracticeWorld/actions/workflows/test.yml?query=branch%3Amain) take priority over this snapshot. Read [CLAUDE.md](../../CLAUDE.md) for working preferences and [the full roadmap](../ROADMAP.md) for decisions.
 
+## Start my shift · December 24, 2026 (ChatGPT)
+
+- Three rounds on At work. Sofia can repeat the list or demonstration. Either order of reporting and posting the sign works. The break waits for “I’m ready”. The story opens only on request.
+- All 19 scenes drawn standing and in both chairs with no warnings. Added rule, touch and keyboard coverage for Actions. Claude has the live phone check.
+
 ## Let this bus go · December 24, 2026 (ChatGPT)
 
 - Both routes now let the rider wait for another bus without losing their stop, destination or mobility aid. The existing wrong-bus example still introduces the right route. Added two waiting scenes and touch and keyboard checks.

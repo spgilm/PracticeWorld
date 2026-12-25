@@ -68,7 +68,8 @@ const pageTopics = (() => {
         "workday",
         "work-week",
         "work-supports",
-        "small-business"
+        "small-business",
+        "first-shift"
       ]
     },
     {

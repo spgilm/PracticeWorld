@@ -72,6 +72,7 @@
  "rideBus": 9100,
  "elevator": 13000,
  "laundryTrip": 12600,
+ "firstShift": 14000,
  "checkIn": 12000,
  "payCheckout": 15500,
  "travel": 8050,

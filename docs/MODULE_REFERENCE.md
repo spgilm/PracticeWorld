@@ -381,6 +381,13 @@ A file named `ui-….js` draws screens. The others hold rules, words or pictures
 | [laundry-trip.js](../src/laundry-trip.js) | Choose a washer, look after your clothes and ask Ray for help. No timers or charges. |
 | [ui-laundry-trip.js](../src/ui-laundry-trip.js) | Match the washer, clothes, soap, card and counter to touch and switch choices. |
 
+### `firstShift`
+
+| File | What it is |
+| --- | --- |
+| [first-shift.js](../src/first-shift.js) | Starting work, asking for a demonstration and getting help after a spill. |
+| [ui-first-shift.js](../src/ui-first-shift.js) | Start my shift with the player's own character, touch targets and keyboard choices. |
+
 ### `checkIn`
 
 | File | What it is |

@@ -45,6 +45,7 @@ const practiceDoors = (() => {
     rideBus: ["openRideBus"],
     elevator: ["openElevator"],
     laundryTrip: ["openLaundryTrip"],
+    firstShift: ["openFirstShift"],
     checkIn: ["openCheckIn"],
     payCheckout: ["openPayCheckout"],
     jigsaw: ["openJigsaw"],
@@ -289,6 +290,7 @@ if (typeof window !== "undefined") {
     ["job-site", "Apply for a job online", "help", "rose", () => openJobSite()],
     ["job-shadow", "Follow a day at work", "town", "sun", () => openJobShadow()],
     ["small-business", "My market stall", "shop", "mint", () => openSmallBusiness()],
+    ["first-shift", "Start my shift", "bag", "mint", () => openFirstShift()],
     ["work-supports", "What helps me at work", "adjust", "mint", () => openWorkSupports()],
     ["benefits", "Work and benefits basics", "bank", "rose", () => openBenefits()]
   ];
