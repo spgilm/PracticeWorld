@@ -1,91 +1,79 @@
 # The pictures you asked for
 
-Taken by the Look workflow on the app as it is in 701dc3a. The list is [ask.json](../ask.json). A new list replaces these.
+Taken by the Look workflow on the app as it is in b32973b. The list is [ask.json](../ask.json). A new list replaces these.
 
-## join-in-ask-320
+## call-unknown
 
-![Join a group](join-in-ask-320.jpg)
+![A strange call](call-unknown.jpg)
 
-- 320 by 700, Larger text. Opened `tile:join-in`, then pressed `[data-tap=over]`.
-- The words: You’re at the table. Say hi, wave or show a card to ask to join.
-- Touch areas in pixels: Hi 51×69 · Wave 59×60 · Show card 95×63 · Take 66×86
-- Focus is on: the window itself
+- 390 by 844, the player uses a power chair. Opened `tile:strange-call`.
+- The words: This is practice. The phone rings. You don’t know the number.
+- Touch areas in pixels: Answer 105×87 · Let it ring 123×87
+- Focus is on: A strange call
 - The app asked the voice for nothing.
 - Nothing spills out or looks tight.
 
-## join-in-hug
+## call-private
 
-![Join a group](join-in-hug.jpg)
+![A strange call](call-private.jpg)
 
-- 390 by 844, the player uses a power chair. Opened `tile:join-in`, then pressed `.trip-rounds summary`, `My space`, `[data-tap=hug]`.
-- The words: Kofi says, “Sure.” You share a hug.
-- Touch areas in pixels: Next 128×76
-- Focus is on: the window itself
-- The app asked the voice for nothing.
-- Nothing spills out or looks tight.
-
-## join-in-no-thanks-chair
-
-![Join a group](join-in-no-thanks-chair.jpg)
-
-- 390 by 844, the player uses a power chair. Opened `tile:join-in`, then pressed `.trip-rounds summary`, `My space`, `[data-tap=no]`.
-- The words: Kofi says, “Sure.” He gives you space.
-- Touch areas in pixels: Next 128×76
-- Focus is on: the window itself
-- The app asked the voice for nothing.
-- Nothing spills out or looks tight.
-
-## no-thanks-listen-off
-
-![Join a group](no-thanks-listen-off.jpg)
-
-- 390 by 844. Opened `tile:join-in`, then pressed `.trip-rounds summary`, `My space`, `Words I can use`, `Go back`, `[data-tap=no]`.
-- The words: Kofi says, “Sure.” He gives you space.
-- Touch areas in pixels: Next 128×76
-- Focus is on: the window itself
-- The app asked the voice for nothing.
-- Nothing spills out or looks tight.
-
-## no-thanks-listen-on
-
-![Join a group](no-thanks-listen-on.jpg)
-
-- 390 by 844, Listen on. Opened `tile:join-in`, then pressed `.trip-rounds summary`, `My space`, `Words I can use`, `Go back`, `[data-tap=no]`.
-- The words: Kofi says, “Sure.” He gives you space.
-- Touch areas in pixels: Next 128×76
-- Focus is on: the window itself
-- The app asked the voice to read: “Listening is on. Home. You can choose: Practice. Play. Go to town. Pick something for me. See more. Move to a button to hear its name. Press Stop, at the top, when you want quiet.” · “Three people are playing cards. Watch first or go over?” · “3. My space” · “You just met Kofi. He asks, “Can I give you a hug?” It’s your choice.” · “Words I can use” · “Go back” · “Words I can use” · “Kofi says, “Sure.” He gives you space.”
-- Nothing spills out or looks tight.
-
-## shift-guess-hear
-
-![Start my shift](shift-guess-hear.jpg)
-
-- 390 by 844, the player uses a power chair. Opened `tile:first-shift`, then pressed `.trip-rounds summary`, `A job I don’t know`, `[data-tap=guess]`, `Hear step`.
-- The words: You can ask. Everyone asks at a new job.
-- Touch areas in pixels: Guess 125×141 · Show me 121×172
+- 320 by 700, Larger text. Opened `tile:strange-call`, then pressed `[data-tap=answer]`, `[data-tap=tell]`, `Hear step`.
+- The words: Keep your PIN private. You can hang up.
+- Touch areas in pixels: Tell 67×67 · Hang up 99×72 · Ask 76×68
 - Focus is on: Hear step
-- The app asked the voice to read: “You can ask. Everyone asks at a new job.”
+- The app asked the voice to read: “Keep your PIN private. You can hang up.”
 - Nothing spills out or looks tight.
 
-## shift-minute-listen-on
+## call-no-reply
 
-![Start my shift](shift-minute-listen-on.jpg)
+![A strange call](call-no-reply.jpg)
 
-- 390 by 844, Listen on. Opened `tile:first-shift`, then pressed `.trip-rounds summary`, `Something breaks`, `[data-tap=tell]`, `[data-tap=minute]`.
-- The words: Take the time you need. Sofia is watching the spill.
-- Touch areas in pixels: I’m ready 154×80
+- 390 by 844, Listen on. Opened `tile:strange-call`, then pressed `[data-tap=answer]`, `[data-tap=hang]`, `[data-tap=stop]`.
+- The words: The call is over. You kept your PIN private.
+- Touch areas in pixels: Next 119×75
 - Focus is on: the window itself
-- The app asked the voice to read: “Listening is on. Home. You can choose: Practice. Play. Go to town. Pick something for me. See more. Move to a button to hear its name. Press Stop, at the top, when you want quiet.” · “Your shift starts now. Clock in or go to the store floor?” · “3. Something breaks” · “A jar falls. There’s glass and sauce on the floor. Someone could slip.” · “Sofia puts up a sign. “Thanks for telling me. Are you OK?”” · “Take the time you need. Sofia is watching the spill.”
+- The app asked the voice to read: “Listening is on. Home. You can choose: Practice. Play. Go to town. Pick something for me. See more. Move to a button to hear its name. Press Stop, at the top, when you want quiet.” · “This is practice. The phone rings. You don’t know the number.” · “The caller says, “This is your bank. Tell me your PIN.”” · “You hang up without saying a word. You can stop here or check with your bank.” · “The call is over. You kept your PIN private.”
 - Nothing spills out or looks tight.
 
-## shift-minute-listen-off
+## call-verify
 
-![Start my shift](shift-minute-listen-off.jpg)
+![A strange call](call-verify.jpg)
 
-- 390 by 844. Opened `tile:first-shift`, then pressed `.trip-rounds summary`, `Something breaks`, `[data-tap=tell]`, `[data-tap=minute]`, `Hear step`.
-- The words: Take the time you need. Sofia is watching the spill.
-- Touch areas in pixels: I’m ready 154×80
-- Focus is on: Hear step
-- The app asked the voice to read: “Take the time you need. Sofia is watching the spill.”
+- 320 by 844, Larger text. Opened `tile:strange-call`, then pressed `[data-tap=answer]`, `[data-tap=ask]`.
+- The words: You hang up and ask for help. You can stop here or check with your bank.
+- Touch areas in pixels: Stop here 92×66 · My card 80×92 · Call back 94×78
+- Focus is on: the window itself
+- The app asked the voice for nothing.
+- Nothing spills out or looks tight.
+
+## call-text
+
+![A strange call](call-text.jpg)
+
+- 390 by 844, high contrast. Opened `tile:strange-call`, then pressed `.trip-rounds summary`, `You won!`.
+- The words: Practice text. “You won $500! Buy a gift card first.”
+- Touch areas in pixels: Buy 81×77 · Delete 103×86 · Show 98×85
+- Focus is on: Practice text. “You won $500! Buy a gift card first.”
+- The app asked the voice for nothing.
+- Nothing spills out or looks tight.
+
+## call-help
+
+![Practice message](call-help.jpg)
+
+- 320 by 844, Larger text. Opened `tile:strange-call`, then pressed `.trip-rounds summary`, `I already told them`, `Words I can use`.
+- The words: I shared my card number. Can you help me call my bank now?
+- Focus is on: Practice message
+- The app asked the voice for nothing.
+- Nothing spills out or looks tight.
+
+## call-card
+
+![A strange call](call-card.jpg)
+
+- 390 by 844, dark look, the player uses a power chair. Opened `tile:strange-call`, then pressed `.trip-rounds summary`, `I already told them`, `[data-tap=trust]`, `[data-tap=bank]`.
+- The words: The old card is stopped. A new card comes in the mail. Put it in your wallet.
+- Touch areas in pixels: Wallet 167×150
+- Focus is on: the window itself
+- The app asked the voice for nothing.
 - Nothing spills out or looks tight.
