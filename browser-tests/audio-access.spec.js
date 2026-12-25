@@ -214,6 +214,31 @@ test.describe("Words I can use",()=>{
     await expect(words).toBeHidden();
     await expect(step).toContainText("want to wait?");
   });
+  test("Listen offers all three ways home, but only the player can read the note to Rosa",async({page})=>{
+    await setup(page);
+    await page.locator("#audio-start").tap();
+    expect(await routes.open(page,"tile:lost-phone")).toBe(true);
+    const library=page.locator("dialog.lost-phone[open]");
+    const tap=id=>library.locator('[data-tap="'+id+'"]').tap();
+    await library.locator(".trip-rounds summary").tap();
+    await library.getByRole("button",{name:/I’m out without it$/}).tap();
+    await tap("desk");
+    await page.evaluate(()=>window.spoken=[]);
+    await tap("none");
+    expect(await spoken(page)).toMatch(/look up your work.*show me a note.*wait here for Nia/);
+    await library.getByRole("button",{name:"Words I can use"}).tap();
+    const card=page.locator("dialog.trip-card[open]");
+    const note="Nia is coming at four. Can I wait here for her?";
+    await expect(card.locator(".trip-phrase")).toHaveText(note);
+    expect(await spoken(page)).not.toContain(note);
+    await card.getByRole("button",{name:"Read aloud",exact:true}).tap();
+    expect(await spoken(page)).toContain(note);
+    await card.getByRole("button",{name:"Go back",exact:true}).tap();
+    for(const id of ["work","note","stay"]) await expect(library.locator('[data-tap="'+id+'"]')).toBeVisible();
+    await tap("stay");
+    await expect(library.locator(".hobby-say")).toContainText("At four, Nia walks in");
+    await expect(library.locator(".hobby-say")).not.toContainText("show Rosa a note");
+  });
   test("a correction still offers the current request, and a message does not choose an answer",async({page})=>{
     await setup(page);
     await page.locator("#audio-start").tap();

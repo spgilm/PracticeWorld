@@ -4,6 +4,11 @@
 
 This checkpoint covers the transfer from Claude through the Phase 8 Codex passes. [Current main](https://github.com/spgilm/PracticeWorld/commits/main/) and [GitHub Actions](https://github.com/spgilm/PracticeWorld/actions/workflows/test.yml?query=branch%3Amain) take priority over this snapshot. Read [CLAUDE.md](../../CLAUDE.md) for working preferences and [the full roadmap](../ROADMAP.md) for decisions.
 
+## Listen at the desk · December 25, 2026 (ChatGPT)
+
+- All 3,130 unit tests passed at a63341d. Inspected all 12 review pictures from [Look](https://github.com/spgilm/PracticeWorld/actions/runs/51833603557). All targets were at least 47 pixels in both dimensions. The simulated speech skipped the paper note at the library.
+- Named all three options in Rosa’s prompt and added a touch and speech check for showing and reading the note without choosing it. The 29 library trip scenes have no drawing warnings in six configurations. Real phone audio and deployment remain separate.
+
 ## Reading the new activities together · December 25, 2026 (ChatGPT)
 
 - Read the interview, five newer trips, Harjit’s course and Claude’s two staff questions. Added the paper note, a way to decline a verified ride and a question about an alarm with an unknown cause. Updated all four staff languages. The three translations need fluent review.

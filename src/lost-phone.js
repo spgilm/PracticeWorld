@@ -87,13 +87,13 @@ const lostPhoneTrip = (() => {
         };
       case "none":
         return {
-          words: "“That’s OK,” says Rosa. “We can look up your work or wait here for Nia.”",
+          words: "“That’s OK,” says Rosa. “I can look up your work. You can show me a note or wait here for Nia.”",
           choices: [
             ["work", "My work", "Ask Gus at work to call Nia"],
             ["note", "A note", "Show Rosa a note about Nia"],
             ["stay", "Wait here", "Wait here for Nia"]
           ],
-          message: "Can you look up my work for me?"
+          message: "Nia is coming at four. Can I wait here for her?"
         };
       case "called":
         return {

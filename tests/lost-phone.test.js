@@ -34,6 +34,8 @@ test("a press that isn’t offered changes nothing",()=>walk.strayPress(0,"yes")
 test("all three ways home without a number show Nia arriving, and Gus calls only on request",()=>{
   const desk=take(start(1),"desk none");
   assert.match(view(desk).choices.find(([id])=>id==="work")[2],/Ask Gus/);
+  assert.match(view(desk).words,/look up your work.*show me a note.*wait here for Nia/);
+  assert.match(view(desk).message,/Nia is coming at four/);
   const frames=require("../scripts/draw-steps.js").walk("lostPhone","power-chair");
   assert.match(view(take(desk,"note")).words,/show Rosa a note/);
   for(const path of ["work","stay","note"]) {

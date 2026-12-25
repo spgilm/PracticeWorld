@@ -30,7 +30,7 @@ Nobody with an intellectual or developmental disability has tried the app as par
 | 1 | Fix what Sean finds on his phone | He finds what the checks can't |
 | Done | [The plan of December 24](../PLAN-2026-12-24.md): pictures, crossing a street, riding a bus | Travel training has stories and lists, and nothing to do with your hands |
 | Done | [Read the interview, five other trips and the fire course](../TOGETHER.md#23-read-the-fire-course). | 21 trips and 22 staff courses with a practice activity. The new staff translations need fluent review. |
-| Next | [Walk the changes on the deployed site](../TOGETHER.md#22-look-at-the-new-ones). | Check the paper note, the two drivers and the staff questions. |
+| Next | [Walk the changes on the deployed site](../TOGETHER.md#22-look-at-the-new-ones). | Check the new spoken prompt at the library, the two drivers and the staff questions. |
 | 2 | Look at the ten open state rules again in the new year | Texas may change after November 2026 |
 | 3 | New practice, from the list at the end of this page | Sean likes new features more than repeated checking |
 
