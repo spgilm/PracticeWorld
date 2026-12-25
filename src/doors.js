@@ -46,6 +46,7 @@ const practiceDoors = (() => {
     elevator: ["openElevator"],
     laundryTrip: ["openLaundryTrip"],
     strangeCall: ["openStrangeCall"],
+    callWork: ["openCallWork"],
     joinIn: ["openJoinIn"],
     firstShift: ["openFirstShift"],
     checkIn: ["openCheckIn"],
@@ -295,6 +296,7 @@ if (typeof window !== "undefined") {
     ["job-shadow", "Follow a day at work", "town", "sun", () => openJobShadow()],
     ["small-business", "My market stall", "shop", "mint", () => openSmallBusiness()],
     ["first-shift", "Start my shift", "bag", "mint", () => openFirstShift()],
+    ["call-work", "I can’t come in today", "talk", "sky", () => openCallWork()],
     ["work-supports", "What helps me at work", "adjust", "mint", () => openWorkSupports()],
     ["benefits", "Work and benefits basics", "bank", "rose", () => openBenefits()]
   ];

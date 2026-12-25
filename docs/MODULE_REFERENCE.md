@@ -389,6 +389,13 @@ A file named `ui-….js` draws screens. The others hold rules, words or pictures
 | [strange-call.js](../src/strange-call.js) | A pretend caller, a prize text and getting help if a card number was shared. No calls, inputs or transactions. |
 | [ui-strange-call.js](../src/ui-strange-call.js) | A strange call with the player's own character, touch targets and keyboard choices. |
 
+### `callWork`
+
+| File | What it is |
+| --- | --- |
+| [call-work.js](../src/call-work.js) | Practice telling a supervisor about an absence, a delay or a day off. No message is sent. |
+| [ui-call-work.js](../src/ui-call-work.js) | I can’t come in today with the player's own character, touch targets and keyboard choices. |
+
 ### `joinIn`
 
 | File | What it is |

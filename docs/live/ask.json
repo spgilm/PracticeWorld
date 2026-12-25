@@ -1,9 +1,8 @@
 [
-  { "picture": "call-stop-here", "open": "tile:strange-call", "press": ["[data-tap=answer]", "[data-tap=hang]"], "width": 320, "larger": true },
-  { "picture": "call-with-nia", "open": "tile:strange-call", "press": ["[data-tap=answer]", "[data-tap=ask]"], "listen": true },
-  { "picture": "call-pin-320", "open": "tile:strange-call", "press": ["[data-tap=answer]"], "width": 320, "height": 700 },
-  { "picture": "call-card-dark", "open": "tile:strange-call", "press": [".trip-rounds summary", "I already told them", "[data-tap=trust]", "[data-tap=bank]"], "mobility": "power-chair", "dark": true },
-  { "picture": "call-words-320", "open": "tile:strange-call", "press": [".trip-rounds summary", "I already told them", "Words I can use"], "width": 320, "larger": true },
-  { "picture": "walk-first-320", "open": "in:openStaffAcademy:doctor-visits", "press": ["Open “Check in for a visit”", "[data-tap=desk]", ".dialog-exit"], "width": 320, "larger": true },
-  { "picture": "walk-first-laptop", "open": "in:openStaffAcademy:relationships", "press": ["Open “Join a group”", "[data-tap=no]", ".dialog-exit"], "width": 1280, "height": 860 }
+  {"picture":"work-awake","open":"tile:call-work","press":[],"width":320,"height":700,"larger":true},
+  {"picture":"work-call","open":"tile:call-work","press":["[data-tap=tell]","[data-tap=with]"],"mobility":"power-chair","width":320},
+  {"picture":"work-private","open":"tile:call-work","press":["[data-tap=tell]","[data-tap=text]","[data-tap=all]","Hear step"],"contrast":true},
+  {"picture":"work-stop","open":"tile:call-work","press":[".trip-rounds summary","The bus is late"],"mobility":"power-chair","dark":true},
+  {"picture":"work-ask","open":"tile:call-work","press":[".trip-rounds summary","A day off","[data-tap=ask]"],"width":320,"larger":true,"listen":true},
+  {"picture":"work-whole","open":"tile:call-work","press":[".trip-rounds summary","A day off","[data-tap=ask]","[data-tap=help]"],"mobility":"wheelchair"}
 ]

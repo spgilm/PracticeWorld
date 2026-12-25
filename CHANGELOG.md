@@ -4,6 +4,8 @@ The short version for visitors is the [What's new](https://practiceworld.onrende
 
 ## December 24, 2026
 
+- **I can’t come in today** lets you tell Sofia you’re sick, text about a late bus or ask again for a whole day off. You choose how much to share. Nothing is sent.
+
 - **Helping someone after a scam** is a new staff course. Thank the person for telling you, sit beside them while they call the bank, and leave them their phone.
 
 - **Walk it yourself first.** Nine staff courses now offer an activity from the other side of the app before you read on. Check in at the clinic, ask a boss to show you again, or answer someone who wants a hug. You make every choice, and one question waits for you when you come back. It's in all four staff languages, and you can skip it.

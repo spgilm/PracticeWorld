@@ -4,6 +4,11 @@
 
 This checkpoint covers the transfer from Claude through the Phase 8 Codex passes. [Current main](https://github.com/spgilm/PracticeWorld/commits/main/) and [GitHub Actions](https://github.com/spgilm/PracticeWorld/actions/workflows/test.yml?query=branch%3Amain) take priority over this snapshot. Read [CLAUDE.md](../../CLAUDE.md) for working preferences and [the full roadmap](../ROADMAP.md) for decisions.
 
+## I can’t come in today · December 24, 2026 (ChatGPT)
+
+- At work now has three pretend conversations. Sick details stay private. Call, text or ask someone to help. A late arrival can clock in. Asking again about Friday is allowed.
+- All 45 drawings checked. Requested mobile and narration pictures in Look. Updated three checks after the new scam course. They now require 600 follow-ups, 103 terms and 48 staff branches, including scams.
+
 ## A strange call · December 24, 2026 (ChatGPT)
 
 - Three pretend calls and texts on Money with FTC guidance. You can hang up silently. Both recovery routes reach the bank. Telling a friend after contacting the bank is optional.
