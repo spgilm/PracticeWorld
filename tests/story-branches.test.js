@@ -181,7 +181,7 @@ test("a saved place keeps only the choices, opens at the same step, and is let g
   assert.equal(P.open(P.save({},job,went,0),job,0).at(-1).node,"alexhelps");
 });
 
-test("all 47 staff scenarios can go another way, and no answer leads to a new kind of ending",()=>{
+test("all 48 staff scenarios can go another way, and no answer leads to a new kind of ending",()=>{
   const {courses}=require("../src/staff-academy.js"), {paths:more}=require("../src/staff-branches.js"), open=courses.filter(c=>c.scenario.nodes.start.choices.some(x=>x.or));
   assert.equal(open.length,47); assert.equal(Object.keys(more).length,47);
   for(const c of open){

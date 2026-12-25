@@ -150,6 +150,7 @@ const ethicsCode = (() => {
     "social-media": ["privacy", "professional"],
     "working-alone": ["wellbeing", "professional"],
     "money-help": ["professional", "choice"],
+    scams: ["respect", "advocacy"],
     "staff-changes": ["relationships", "person"],
     couples: ["relationships", "privacy"],
     "personal-care": ["privacy", "wellbeing"],
@@ -192,7 +193,8 @@ const ethicsCode = (() => {
         "assistive-tech",
         "families",
         "couples",
-        "social-media"
+        "social-media",
+        "scams"
       ]
     ],
     ["Feelings and behavior", ["behavior", "deescalation", "trauma", "sensory", "autism", "grief", "mental-health"]],

@@ -15,7 +15,7 @@ For whoever works on this next. It says how things are **now**. What each sessio
 | In the app | | |
 | --- | --- | --- |
 | 388 short stories, 68 with a recorded voice | 89 hands-on activities | 21 job tracks, 27 career cards |
-| 47 staff courses, 15 hard conversations | Rules for 50 states and Washington, DC | 96 stickers, 30 goals |
+| 48 staff courses, 15 hard conversations | Rules for 50 states and Washington, DC | 96 stickers, 30 goals |
 
 ## Pick up here
 

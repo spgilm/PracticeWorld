@@ -1,5 +1,5 @@
-/** staff-courses-life.js — Three staff courses to go with the Wave 21 stories: money, changing staff, and couples who live together.
- * staff-academy.js calls add() with its own helpers. Sources read December 23, 2026.
+/** staff-courses-life.js — Four staff courses about everyday life: money, changing staff, couples who live together, and help after a scam.
+ * staff-academy.js calls add() with its own helpers. Sources read December 23, 2026, and the two from the FTC on December 24.
  * Training practice only; not a certification, and not financial or legal advice. */
 const staffCoursesLife = (() => {
   "use strict";
@@ -17,7 +17,9 @@ const staffCoursesLife = (() => {
       "NCAPPS · Why the same staff matters",
       "https://ncapps.acl.gov/docs/Resources/DSP%20Promising%20Recruitment%20and%20Retention%20Strategies.pdf"
     ],
-    ssaMarriage: ["Social Security · Changes to report when you get SSI", "https://www.ssa.gov/blog/en/posts/2026-10-01.html"]
+    ssaMarriage: ["Social Security · Changes to report when you get SSI", "https://www.ssa.gov/blog/en/posts/2026-10-01.html"],
+    ftcScammed: ["FTC · What to do if you were scammed", "https://consumer.ftc.gov/articles/what-do-if-you-were-scammed"],
+    ftcAvoid: ["FTC · How to avoid a scam", "https://consumer.ftc.gov/articles/how-avoid-scam"]
   };
   function add({ course, q, end, mix }) {
     course(
@@ -211,6 +213,74 @@ const staffCoursesLife = (() => {
         ]
       ]),
       ["arcSex", "ssaMarriage"]
+    );
+
+    course(
+      "scams",
+      "Helping someone after a scam",
+      "home",
+      ["Casey"],
+      "Anyone can be tricked. What you say first decides whether someone tells you the next time.",
+      [
+        "Thank the person for telling you. Don’t ask, “Why did you do that?”",
+        "Many scams start with a problem or a prize. Then there is a hurry, and one special way to pay, such as a gift card.",
+        "The number on the screen can be fake. Use the number on the back of the bank card.",
+        "Act the same day. For a card number, call the bank. For a gift card, call the company on it, and keep the card and the receipt.",
+        "For a password, help the person change it. For a Social Security number, go to IdentityTheft.gov together.",
+        "The person makes the call and the decisions. You sit beside them.",
+        "If someone they know took the money, it may be exploitation. Follow your reporting rules, and tell your supervisor."
+      ],
+      null,
+      {
+        start: q(
+          "“A man called from my bank,” Casey says quietly. “I told him my card number.”",
+          ["“Thank you for telling me. Do you want to call your bank together?”", "told", "Casey breathes out. She gets her card."],
+          ["“Casey! Why would you do that?”", "fix", "Casey looks at the floor. “Never mind,” she says."]
+        ),
+        told: q(
+          "Her phone rings again. It’s the same number.",
+          [
+            "Ask if she wants to let it ring, and call the number on her card",
+            "bank",
+            "Casey lets it ring. The bank stops her card and sends a new one."
+          ],
+          ["Show her how to block the number before she calls the bank", "block", "Casey blocks it herself. Then she calls the bank."]
+        ),
+        fix: q(
+          "It’s quiet. The card still works, and the caller has the number.",
+          ["Say you’re sorry, and that it happens to a lot of people", "told", "Casey looks up. “Can you sit with me while I call?”"],
+          ["Take her phone, so that it can’t happen again", "lost", "Now Casey can’t call her bank, her sister or you."]
+        ),
+        lost: q(
+          "“That’s my phone!” says Casey.",
+          ["Give it back, say sorry and ask what would help", "told", "“Help me call the bank,” she says."],
+          ["Call your supervisor and ask what to do", "repair", "“Give it back now,” your supervisor says. “Then call the bank with her.”"]
+        ),
+        bank: end("Casey made the call. She knows that you won’t be angry, so she’ll tell you the next time, too."),
+        block: end("The number is blocked and the card is stopped. Casey did both."),
+        repair: end("Casey has her phone back, and her bank knows. The phone was never the problem.")
+      },
+      mix([
+        [
+          "Someone read a gift card number to a caller. What helps most?",
+          ["Call the company on the card right away, and keep the receipt", "Wait a few days", "Buy another card to get the money back"],
+          0,
+          "Tell the company it was a scam, and ask for the money back. The sooner, the better."
+        ],
+        [
+          "“Don’t hang up, and don’t tell anyone,” says a caller. What does that tell you?",
+          ["It’s a sign of a scam", "The call is private", "The bank is in a hurry"],
+          0,
+          "Scammers rush people so that they don’t ask anyone. You can always hang up."
+        ],
+        [
+          "After a scam, a coworker wants to take the person’s phone away. What do you say?",
+          ["“It’s their phone. Let’s ask what would help.”", "“Good idea. That’s safer.”", "“Only for a month.”"],
+          0,
+          "Without a phone, they can’t reach their bank or their friends. A limit like that has to be in the plan."
+        ]
+      ]),
+      ["ftcScammed", "ftcAvoid"]
     );
   }
   return { sources, add };

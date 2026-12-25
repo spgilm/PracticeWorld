@@ -155,6 +155,16 @@ const staffBranches = (() => {
       ["Step aside with him, and count in a quiet spot", "count", "It takes two minutes there. Alex pays."],
       ["Pay for him so it goes faster", "fix", "He looks at the floor. Nobody takes the receipt."]
     ],
+    scams: [
+      "“It’s nothing,” says Casey. She puts the phone in her pocket.",
+      "She may think that you’ll be angry.",
+      [
+        "“You’re not in trouble. I’m here if you want to call your bank.”",
+        "told",
+        "A minute later, she takes out her card. “Can you sit with me?”"
+      ],
+      ["Say nothing more about it", "fix", "She goes to her room and closes the door."]
+    ],
     "staff-changes": [
       "Rosa says, “Okay,” and goes on watching TV.",
       "You don’t know if she understood.",

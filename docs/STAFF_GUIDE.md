@@ -12,11 +12,11 @@ Open [PracticeWorld](https://practiceworld.onrender.com/), then choose **Staff â
 
 **Staff glossary** explains terms. Search by acronym or a translated word. Try PRN, AAC or MAP. Open a related course and choose **Back to glossary** to return. The voice notice identifies local speech availability. If no voice is available, you can still read every prompt.
 
-**What is there.** 47 courses, sorted by subject. The **Tools** tab next to them has everything below, plus a nine-part look at the national ethics code. **For supporters**, next to the academy, is for family and friends: ten-minute activities, tips and ready-made plans for My day.
+**What is there.** 48 courses, sorted by subject. The **Tools** tab next to them has everything below, plus a nine-part look at the national ethics code. **For supporters**, next to the academy, is for family and friends: ten-minute activities, tips and ready-made plans for My day.
 
 ## Walk it yourself first
 
-Eight courses offer an activity from the player side before you read on: going to the doctor, job coaching, helping with money, stepping back, teaching a task, inclusion, relationships and emergency preparedness. You make every choice in it. When you close it, you are back in the course, with one question about what just happened. You can skip it, and your answer isn't asked for or saved. The list is in [`src/walk-first.js`](../src/walk-first.js).
+Nine courses offer an activity from the player side before you read on: going to the doctor, job coaching, helping with money, help after a scam, stepping back, teaching a task, inclusion, relationships and emergency preparedness. You make every choice in it. When you close it, you are back in the course, with one question about what just happened. You can skip it, and your answer isn't asked for or saved. The list is in [`src/walk-first.js`](../src/walk-first.js).
 
 ## Follow a learning path
 

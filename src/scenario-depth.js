@@ -607,6 +607,7 @@ academy-couples|staff|A teammate says, “Those two shouldn’t share a bed.”|
 academy-personal-care|staff|A new worker opens Ray’s bathroom door without knocking.|Stop them, and close the door|Tell them the rule later, in private
 academy-doctor-visits|staff|At home, Nia says that she doesn’t want the test.|Ask what worries her, and write it down|Help her call the clinic with her questions
 academy-support-plan|staff|At the meeting, everyone talks about Omar. Nobody asks him.|Ask Omar what he’d like to say|Stop the talk, and wait for him
+academy-scams|staff|A week later, Casey shows you a text: “You won $500! Buy a gift card first.”|Ask her what she thinks it is|Say that you’re glad she showed you, and look at it together
 `.trim().split("\n");
   const profiles = {
     work: [

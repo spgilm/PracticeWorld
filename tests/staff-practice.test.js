@@ -65,7 +65,7 @@ test("team plan: codes only, least-finished courses first, and a saved plan is c
   const dirty=P.clean({...plan,codes:["DEMO-A","Sam Rivera"],people:["Sam"],note:"x",months:[{...plan.months[0],courses:["falls","nope","falls"],who:"Sam"},{month:"2027-13",courses:[]}]},catalog,talks,team.codeOK); assert.deepEqual(dirty,{months:[{month:"2027-01",courses:["falls"],huddle:plan.months[0].huddle}],codes:["DEMO-A"]}); assert.equal(P.clean({},catalog,talks,team.codeOK),null);
   const hard=P.hard(people); assert.ok(hard[0].share>0&&hard[0].share<=100); assert.equal(P.huddle.reduce((n,[m])=>n+m,0),15); const t=P.toggle(plan,0,"falls"); assert.ok(t.months[0].courses.includes("falls")); assert.ok(!P.toggle(t,0,"falls").months[0].courses.includes("falls"));
 });
-test("the eighteen newer courses each have sources, an ethics part and a place in a path",()=>{
-  for(const id of ["falls","skin","lifting","mental-health","hydration","pain","families","assistive-tech","stepping-back","faith-culture","social-media","working-alone","money-help","staff-changes","couples","personal-care","doctor-visits","support-plan"]){ const c=courses.find(x=>x.id===id); assert.ok(c,id); assert.ok(c.refs.length,id+" has a source"); assert.ok(practices[id].every(p=>parts.some(x=>x.id===p))); assert.ok(L.paths.some(p=>L.courses(p).includes(id))); }
-  assert.equal(courses.length,47); assert.match(fs.readFileSync(path.join(__dirname,"../README.md"),"utf8"),/47 short courses/);
+test("the nineteen newer courses each have sources, an ethics part and a place in a path",()=>{
+  for(const id of ["falls","skin","lifting","mental-health","hydration","pain","families","assistive-tech","stepping-back","faith-culture","social-media","working-alone","money-help","scams","staff-changes","couples","personal-care","doctor-visits","support-plan"]){ const c=courses.find(x=>x.id===id); assert.ok(c,id); assert.ok(c.refs.length,id+" has a source"); assert.ok(practices[id].every(p=>parts.some(x=>x.id===p))); assert.ok(L.paths.some(p=>L.courses(p).includes(id))); }
+  assert.equal(courses.length,48); assert.match(fs.readFileSync(path.join(__dirname,"../README.md"),"utf8"),/48 short courses/);
 });

@@ -21,4 +21,6 @@ Which answer to the hug was right?|¿Qué respuesta al abrazo era la correcta?|Q
 All three. And tomorrow the same person may give a different one.|Las tres. Y mañana la misma persona puede dar otra.|As três. E amanhã a mesma pessoa pode dar outra.|Toulè twa. Epi demen menm moun nan ka bay yon lòt repons.
 What helped you while you waited for help?|¿Qué le ayudó mientras esperaba la ayuda?|O que ajudou você enquanto esperava o socorro?|Kisa ki te ede w pandan w t ap tann èd?
 A clear next step, and knowing that someone was coming. Say both out loud.|Un próximo paso claro y saber que alguien venía. Diga las dos cosas en voz alta.|Um próximo passo claro e saber que alguém estava vindo. Diga as duas coisas em voz alta.|Yon pwochen etap klè, epi konnen yon moun t ap vini. Di toude byen fò.
+What did you want to hear after you told someone?|¿Qué quería escuchar usted después de contárselo a alguien?|O que você queria ouvir depois de contar a alguém?|Kisa ou te vle tande apre ou te di yon moun sa?
+Say that first, before you ask any questions.|Diga eso primero, antes de hacer cualquier pregunta.|Diga isso primeiro, antes de fazer qualquer pergunta.|Di sa an premye, anvan ou poze okenn kesyon.
 `.trim().split("\n"));

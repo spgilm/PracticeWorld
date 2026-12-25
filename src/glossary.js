@@ -98,6 +98,7 @@ const staffGlossary = (() => {
     { id: "social-media", line: "Authorization — Written permission to share someone’s private information" },
     { id: "working-alone", line: "Check-in — A set time to call or text and say you are safe" },
     { id: "money-help", line: "Representative payee — Someone Social Security picks to handle a person’s benefits" },
+    { id: "scams", line: "Scam — A trick to get someone’s money or private information" },
     { id: "staff-changes", line: "Continuity — The same people, over a long time" },
     { id: "couples", line: "Benefits planner — Someone who explains how work, moving or marriage can change benefits" },
     { id: "personal-care", line: "Personal care — Help with washing, dressing or using the toilet" },

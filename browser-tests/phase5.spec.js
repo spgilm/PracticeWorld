@@ -76,7 +76,7 @@ test("practice record lists courses and prints as practice, not certification",a
   await expect(dialog.locator(".academy-result")).toContainText("3 of 3 correct");
   await press(dialog,"Back to courses");
   await tool(dialog,"My practice record");
-  await expect(dialog.locator(".record-table caption")).toContainText("1 of 47 courses practiced");
+  await expect(dialog.locator(".record-table caption")).toContainText("1 of 48 courses practiced");
   await expect(dialog.locator(".record-table tbody tr")).toHaveCount(47);
   await expect(dialog.locator(".record-table")).toContainText("Seizure first aid");
   await expect(dialog.locator(".record-notice")).toContainText("not a certification");

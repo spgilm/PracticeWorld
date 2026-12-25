@@ -28,6 +28,7 @@ const courseScenes = (() => {
     "stepping-back": ["M8 54h22V42h22V30h22V18h14", "M20 38v-8 M20 24a4 4 0 1 0 .1 0 M42 26v-8 M42 12a4 4 0 1 0 .1 0", "slide"],
     "faith-culture": ["M16 54h64 M22 54V30h52v24", "M48 8l22 22H26z M42 54V42h12v12", "rise"],
     "social-media": ["M32 5h32v54H32z M45 52h6", "M40 22a8 8 0 1 0 16 0 8 8 0 1 0-16 0 M38 42h20", "dim"],
+    scams: ["M32 5h32v54H32z M45 52h6", "M41 24q0-8 7-8t7 7q0 5-7 9v3 M48 42v1", "rise"],
     "money-help": ["M16 16h64v36H16z M16 16l32 20 32-20", "M48 42a7 7 0 1 0 .1 0", "rise"],
     "staff-changes": ["M18 56V10h28v46z M40 34v2", "M58 56V44q0-8 9-8t9 8v12 M67 20a6 6 0 1 0 .1 0", "slide"],
     couples: [

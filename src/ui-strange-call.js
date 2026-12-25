@@ -1,5 +1,6 @@
 /** ui-strange-call.js — A strange call with the player's own character, touch targets and keyboard choices. */
-function openStrangeCall() {
+/** @param {number} [round] Which situation to open with, from 0. */
+function openStrangeCall(round) {
   "use strict";
   const trip = strangeCallTrip,
     { stage, side, keys, tell, dialog } = hobbyPlay.open("A strange call", "strange-call");
@@ -20,7 +21,7 @@ function openStrangeCall() {
   link.rel = "noopener noreferrer";
   source.append(link);
   side.append(source);
-  let state = trip.start(),
+  let state = trip.start(round),
     began = false;
   const tap = (id, name, tag, x, w, y = 128) => ({ id, name, tag, x, w, y, h: 428 - y, ty: 388 });
   const person = hobbyPlay.person,
