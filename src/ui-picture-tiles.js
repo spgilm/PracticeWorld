@@ -10,7 +10,7 @@ const pictureTiles=(()=>{
     "cross-street":["crossing","Player/point"],
     "ride-bus":["bus","Player","Nia"],
     "my-door":["home","Player"],
-    "interview-day":["office","Player"], "plan-meeting":["centerhall","Jamie/clipboard","Player"], "my-ride":["street","Player/phone"], "loud-work":["warehouse","Player/ears","Pat"],
+    "interview-day":["office","Player"], "plan-meeting":["centerhall","Jamie/clipboard","Player"], "my-ride":["street","Player/phone"], "loud-work":["warehouse","Player/ears","Pat"], "should-answer":["home","Player/phone"],
     elevator:["hallway","Player","Harjit/wave"],
     "laundromat":["laundromat","Player/basket","Ray"],
     "strange-call":["home","Player/phone"],

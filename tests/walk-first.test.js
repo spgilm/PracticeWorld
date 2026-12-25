@@ -3,7 +3,7 @@
 const test=require("node:test"), assert=require("node:assert/strict"), fs=require("node:fs"), path=require("node:path");
 const walk=require("../src/walk-first.js"), academy=require("../src/staff-academy.js"), loader=require("../src/loader.js");
 const read=f=>fs.readFileSync(path.join(__dirname,"..",f),"utf8"), doors=read("src/doors.js");
-const rules={openCheckIn:"check-in",openFirstShift:"first-shift",openPayCheckout:"pay-checkout",openRideBus:"ride-bus",openLaundryTrip:"laundry-trip",openJoinIn:"join-in",openElevator:"elevator",openStrangeCall:"strange-call",openHaircut:"haircut",openOrder:"order-counter",openSmokeAlarm:"smoke-alarm",openMyDoor:"at-my-door",openInterviewDay:"interview-day",openPlanMeeting:"plan-meeting",openLoudWork:"loud-work"};
+const rules={openCheckIn:"check-in",openFirstShift:"first-shift",openPayCheckout:"pay-checkout",openRideBus:"ride-bus",openLaundryTrip:"laundry-trip",openJoinIn:"join-in",openElevator:"elevator",openStrangeCall:"strange-call",openHaircut:"haircut",openOrder:"order-counter",openSmokeAlarm:"smoke-alarm",openMyDoor:"at-my-door",openInterviewDay:"interview-day",openPlanMeeting:"plan-meeting",openLoudWork:"loud-work",openShouldAnswer:"should-answer"};
 
 test("each offer has a course, a tile with the same name, and something that opens it",()=>{
   assert.ok(Object.keys(walk.courses).length>=8);
@@ -37,6 +37,9 @@ test("the bus goes with transportation and the first elevator ride with stepping
   assert.equal(walk.for("stepping-back").tile,"elevator");
   assert.equal(walk.for("stepping-back").round,undefined);
   assert.equal(walk.for("emergency-prep").round,2);
+  assert.equal(require("../src/plan-meeting.js").rounds[walk.for("decisions").round],"Sign here");
+  assert.equal(require("../src/loud-work.js").rounds[walk.for("deescalation").round],"A break, now");
+  assert.equal(require("../src/should-answer.js").rounds[walk.for("social-media").round],"A picture of me");
   assert.equal(require("../src/smoke-alarm.js").rounds[walk.for("fire-safety").round],"Real smoke");
 });
 test("a staff walkthrough emits no player history, and closing it restores normal play",t=>{

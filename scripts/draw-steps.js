@@ -18,6 +18,15 @@ const { labelBox, badge } = require("../src/ui-hobby-play.js");
 
 /** Each trip: the group in src/loader.js, what opens it, and presses that show every step. Add a new trip here. */
 const TRIPS = {
+  shouldAnswer: {
+    open: "openShouldAnswer",
+    presses: "link close report next no call warn next other yes all down",
+    also: [
+      "look delete next call done next yes friends leave",
+      "ask report next no quiet next no",
+      "link ask delete next call warn next yes mind"
+    ]
+  },
   loudWork: {
     open: "openLoudWork",
     presses: "radio point lot next phones more breaks keep next card stay back",

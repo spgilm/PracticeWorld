@@ -1,8 +1,10 @@
 [
-  {"picture":"loud-break","open":"tile:loud-work","press":[".trip-rounds summary","A break, now","[data-tap=card]"],"width":390,"mobility":"walker"},
-  {"picture":"loud-water","open":"tile:loud-work","press":[".trip-rounds summary","A break, now","[data-tap=go]","[data-tap=water]"],"width":320,"larger":true,"mobility":"wheelchair"},
-  {"picture":"loud-tell","open":"tile:loud-work","press":[".trip-rounds summary","A break, now","[data-tap=card]","[data-tap=stay]","[data-tap=talk]"],"width":390,"dark":true},
-  {"picture":"loud-breaks","open":"tile:loud-work","press":[".trip-rounds summary","What could help?","[data-tap=breaks]"],"width":320,"contrast":true},
-  {"picture":"ride-card","open":"tile:my-ride","press":["[data-tap=mine]","[data-tap=card]"],"width":320,"larger":true},
-  {"picture":"interview-turn","open":"tile:interview-day","press":[".trip-rounds summary","A long question","[data-tap=again]","[data-tap=say]"],"width":390}
+  {"picture":"answer-parcel","open":"tile:should-answer","press":[],"width":320,"larger":true,"listen":true},
+  {"picture":"answer-page","open":"tile:should-answer","press":["[data-tap=link]"],"width":390,"dark":true},
+  {"picture":"answer-code","open":"tile:should-answer","press":[".trip-rounds summary","Someone wants my code"],"width":320,"larger":true,"contrast":true},
+  {"picture":"answer-kwame","open":"tile:should-answer","press":[".trip-rounds summary","Someone wants my code","[data-tap=no]","[data-tap=call]"],"width":320,"mobility":"power-chair"},
+  {"picture":"answer-photo","open":"tile:should-answer","press":[".trip-rounds summary","A picture of me"],"width":390,"mobility":"wheelchair"},
+  {"picture":"answer-later","open":"tile:should-answer","press":[".trip-rounds summary","A picture of me","[data-tap=yes]","[data-tap=all]"],"width":320,"larger":true},
+  {"picture":"social-return","open":"academy","press":["[data-course=social-media]",".academy-walk button","[data-tap=yes]","[aria-label^=\"Close\" i],button:text-is(\"×\"),[title^=\"Close\" i]"],"width":320,"larger":true,"waitFor":"What did you want to decide about your picture?"},
+  {"picture":"calm-return","open":"academy","press":["[data-course=deescalation]",".academy-walk button","[data-tap=card]","[aria-label^=\"Close\" i],button:text-is(\"×\"),[title^=\"Close\" i]"],"width":390,"waitFor":"What helps you when it’s too much?"}
 ]

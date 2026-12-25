@@ -142,7 +142,7 @@ const pageTopics = (() => {
       title: "Phone and online",
       scene: "phone-safety",
       icon: "phone",
-      tiles: [["stories-phone", STORIES], ["phone-safety", TRY], "practice-phone", "texting", "phone", "video", "social"]
+      tiles: [["stories-phone", STORIES], ["phone-safety", TRY], "practice-phone", "texting", "phone", "video", "social", "should-answer"]
     },
     {
       id: "rights",
