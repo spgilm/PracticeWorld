@@ -241,7 +241,7 @@ const staffCoursesLife = (() => {
         told: q(
           "Her phone rings again. It’s the same number.",
           [
-            "Ask if she wants to let it ring, and call the number on her card",
+            "Ask if she wants to let it ring and call the number on her card",
             "bank",
             "Casey lets it ring and calls her bank. The bank stops her card and sends a new one."
           ],

@@ -39,6 +39,8 @@ test("A haircut my way on a 390 pixel phone",async({page})=>{
   expect(await page.evaluate(()=>window.clipPresses.length)).toBe(0);
   await tap("hear hear");
   expect(await page.evaluate(()=>window.clipPresses.map(x=>[x.asked,x.signal.aborted]))).toEqual([[true,true],[true,false]]);
+  // Afterwards it says that nobody started cutting.
+  await expect(say).toContainText("hasn’t started");
   await tap("scissors");
   expect(await page.evaluate(()=>window.clipPresses.every(x=>x.signal.aborted))).toBe(true);
   await expect(say).toContainText("only scissors");

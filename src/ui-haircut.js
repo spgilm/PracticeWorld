@@ -1,5 +1,6 @@
 /** ui-haircut.js — A haircut my way with the player's own character, touch targets and keyboard choices. */
-function openHaircut() {
+/** @param {number} [round] Which situation to open with, from 0. */
+function openHaircut(round) {
   "use strict";
   const trip = haircutTrip,
     { stage, side, keys, tell, dialog } = hobbyPlay.open("A haircut my way", "haircut");
@@ -17,7 +18,7 @@ function openHaircut() {
   unavailable.hidden = true;
   side.append(title, unavailable);
 
-  let state = trip.start(),
+  let state = trip.start(round),
     began = false;
   const tap = (id, name, tag, x, w, y = 128) => ({ id, name, tag, x, w, y, h: 428 - y, ty: 388 });
   const person = hobbyPlay.person,
@@ -91,6 +92,9 @@ function openHaircut() {
     '<path d="M-46 61Q-43 23 0 23Q43 23 46 61" fill="#426879"/><ellipse cy="-10" rx="38" ry="43" fill="#b98157"/><path d="M-42 -9Q-56 -61 -5 -64Q48 -68 42 -3Q16 -8 2 -42Q-4 -16 -42 -9" fill="#493126"/><path d="M-15 -5v6M15 -5v6M-7 13q7 5 14 0" stroke="#2e2124" stroke-width="5" stroke-linecap="round" fill="none"/>';
   const example = (art, x = 484, y = 253, s = 0.82) =>
     at(x, y, rect(-106, -103, 212, 206, ink, 24) + rect(-99, -96, 198, 192, white, 20) + art, s);
+  /** What the feet rest on in a salon chair. */
+  const footrest = x =>
+    rect(x - 7, 292, 14, 42, "#9aa3ad", 2) + rect(x - 38, 287, 76, 11, "#5b6572", 5) + rect(x - 40, 329, 80, 12, "#3d4450", 6);
   const spoken = (line, w) => (state.step === "tools" ? bubble(line, 535 - w, 7, w, 614, 97) : bubble(line, 489 - w, 8, w, 510, 94));
   /** Tomas keeps his walker. The player keeps their own hair and any mobility aid, even at the end. */
   function scene() {
@@ -103,16 +107,20 @@ function openHaircut() {
       chair || !sitting ? 337 : 291,
       sitting ? 312 : 249,
       sitting,
-      signal === "hand" ? "wave" : undefined
+      signal === "hand" && step === "pause" ? "wave" : undefined
     );
-    const tomas = person("Tomas", step === "tools" ? 622 : 551, 337, 254);
-    const base = room + tomas + player;
+    // He reaches for the ear with one hand and keeps the other on his walker. After Stop or a raised hand he is back across the room.
+    const tomas =
+      step === "ear"
+        ? person("Tomas", 243, chair ? 346 : 313, 254, false, "point|rest")
+        : person("Tomas", step === "tools" ? 622 : 551, 337, 254);
+    const base = room + tomas + (sitting && !chair ? footrest(step === "tools" ? 91 : 119) : "") + player;
     if (step === "style") return base + spoken("What style?", 273) + at(325, 224, samplePicture, 1.17);
     if (step === "tools")
       return (
         base + spoken("Clippers?", 239) + example(scissors, 274, 240, 0.79) + example(clippers, 461, 240, 0.78) + (sampled ? cardBuzz : "")
       );
-    if (step === "ear") return base + example(hand, 314, 235, 0.97) + bubble("Stop!", 184, 12, 178, 119, 127);
+    if (step === "ear") return base + example(hand, 376, 247, 0.72) + bubble("Stop!", 14, 5, 168, 119, chair ? 116 : 84);
     if (step === "pause") return base + spoken("A break?", 216) + example(phones, 351, 245, 0.91);
     if (step === "short") return base + bubble("Too short.", 197, 6, 262, 128, 120) + example(scissors, 328, 242, 0.82);
     if (step === "finish")
@@ -127,7 +135,8 @@ function openHaircut() {
       even: "I’ll even it.",
       stop: "We’ll stop."
     }[ending];
-    return base + spoken(reply, ending === "scissors" || ending === "rest" ? 347 : 269) + example(item, 320, 235, 1);
+    const worn = ending === "headphones" ? at(119, chair ? 146 : 104, phones, 0.5) : "";
+    return base + worn + spoken(reply, ending === "scissors" || ending === "rest" ? 347 : 269) + example(item, 320, 235, 1);
   }
 
   // Cancel both a playing sample and a request that is still waiting for the device.
@@ -168,8 +177,12 @@ function openHaircut() {
       };
       if (!globalThis.soundFx || !globalThis.AbortController) return blocked();
       globalThis.practiceAudio?.stop?.();
-      preview = new AbortController();
-      if (!soundFx.play("clippers", { asked: true, signal: preview.signal, blocked })) blocked();
+      const sample = (preview = new AbortController());
+      if (!soundFx.play("clippers", { asked: true, signal: sample.signal, blocked })) blocked();
+      // Say it after the sound, so a voice doesn't talk over the buzz.
+      setTimeout(() => {
+        if (preview === sample && !sample.signal.aborted && dialog.open) tell(next.heard);
+      }, 900);
       return;
     }
     if (next.note) return tell(next.note);

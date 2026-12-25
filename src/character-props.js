@@ -118,7 +118,7 @@ const characterProps = (() => {
     studio: "brush",
     alley: "ball"
   });
-  const twoHands = new Set(["shrug", "box", "basket", "controller", "book", "tray", "putter", "camera", "guitar"]);
+  const twoHands = new Set(["shrug", "ears", "box", "basket", "controller", "book", "tray", "putter", "camera", "guitar"]);
   /**
    * One arm, bent across the front or raised to wave. Drawn for the left side; the caller mirrors it.
    * @param {string} doing A gesture, or a thing in `things`.
@@ -134,6 +134,14 @@ const characterProps = (() => {
           skin
         ) +
         `<path d="M26 158L-10 202Q-18 222 0 228L30 196Z" fill="${shade}" opacity=".16"/>`
+      );
+    // A hand over each ear. It goes in front of the head (see "front" in ui-character.js).
+    if (doing === "ears")
+      return (
+        p("M66 134Q38 136 28 158L4 196Q-4 214 12 220Q28 224 38 210L76 174Z", shirt) +
+        p("M-1 203Q0 223 16 222Q30 220 34 206L68 118L42 108Z", long ? shirt : skin) +
+        p("M42 116Q34 96 43 79Q49 62 62 61Q79 61 83 78Q87 99 78 113Q67 127 52 122Z", skin) +
+        `<path d="M56 66V92M66 64V92M76 70V94" stroke="${shade}" stroke-width="3" stroke-linecap="round" opacity=".28" fill="none"/>`
       );
     if (doing === "point")
       return (
@@ -195,7 +203,7 @@ const characterProps = (() => {
     return `<g class="scene-prop" data-prop="${doing}" transform="translate(${x} ${both ? 226 : 228})">${seated && doing === "putter" ? things.putter.replaceAll("398", "216").replace("M72 388H122V410H78Z", "M72 206H122V228H78Z") : things[doing]}</g>`;
   }
   /** What people do with empty hands. */
-  const gestures = Object.freeze(["wave", "point", "shrug", "think"]);
+  const gestures = Object.freeze(["wave", "point", "shrug", "think", "ears"]);
   /** Arm poses for movement. Each arm can have its own (see "pair" in ui-character.js). */
   const poses = Object.freeze(["up", "out", "hip", "wave", "shrug", "point"]);
   const known = doing => gestures.includes(doing) || Object.hasOwn(things, doing);

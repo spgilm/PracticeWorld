@@ -132,24 +132,31 @@ function openSmokeAlarm() {
     rect(-20, -89, 40, 12, ink, 3) +
     rect(-32, -71, 64, 142, white, 6) +
     rect(-27, 44, 54, 22, "#be3b29", 3);
-  const player = person("Player", 81, 340, 253);
+  const player = person("Player", 81, 340, 253),
+    covering = person("Player", 81, 340, 253, false, "ears");
   const neighbor = person("Nia", 351, 340, 249);
   /** The outside scene never puts a phone back inside the player’s reach. */
   function outside() {
     const practiced = state.ending === "call";
+    // The place to meet is where the people are. The smoke comes from the home they left, above Go back.
     const sign =
-      rect(565, 137, 13, 204, ink) +
-      rect(451, 38, 247, 126, ink, 12) +
-      rect(458, 45, 233, 112, teal, 8) +
-      text(575, 92, "Meet", 39, white) +
-      text(575, 138, "here", 39, white);
+      rect(218, 70, 12, 271, ink) + rect(92, 11, 264, 74, ink, 12) + rect(99, 18, 250, 60, teal, 8) + text(224, 61, "Meet here", 39, white);
+    const front =
+      '<path d="M462 150L592 78L724 150V341H480V150Z" fill="#cdb594" stroke="#16344c" stroke-width="7" stroke-linejoin="round"/><path d="M452 156L592 76L736 158" fill="none" stroke="#7a4a35" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>' +
+      rect(543, 186, 98, 155, ink) +
+      rect(551, 194, 82, 147, "#995f3f", 3) +
+      ellipse(618, 270, 6, 6, gold) +
+      rect(660, 196, 48, 56, ink) +
+      rect(666, 202, 36, 44, "#8d969e", 2) +
+      '<path d="M545 188Q520 150 556 128Q542 96 580 88Q588 52 628 66Q668 50 672 92Q704 108 684 140Q692 176 652 176Q620 196 594 178Q566 198 545 188Z" fill="#747d86" opacity=".9"/><path d="M572 158Q592 134 580 112M622 154Q642 128 628 98" fill="none" stroke="#a9b1b8" stroke-width="8" stroke-linecap="round"/>';
     return (
       street +
+      front +
       sign +
       person("Player", 98, 340, 241, false, practiced ? "phone" : undefined) +
       (state.ending === "neighbor" ? person("Nia", 351, 340, 249, false, "phone") : neighbor) +
-      card(13, 13, 326, practiced ? "Practice call" : "Outside") +
-      (state.ending === "neighbor" ? hobbyPlay.bubble("I’ll call.", 344, 181, 192, 355, 131) : "")
+      (practiced ? card(396, 13, 310, "Practice call") : "") +
+      (state.ending === "neighbor" ? hobbyPlay.bubble("I’ll call.", 384, 14, 192, 362, 118) : "")
     );
   }
   /** A clear exit for uncertain smoke and a different room for the replaceable battery. */
@@ -168,7 +175,7 @@ function openSmokeAlarm() {
         exit +
         air +
         alarm(487, clear ? 0 : 3) +
-        player +
+        (ears && !clear ? covering : player) +
         (ears && !clear ? hobbyPlay.bubble("Loud!", 9, 8, 152, 78, 118) : "")
       );
     }

@@ -139,6 +139,13 @@ function openOrder() {
   );
   const sign = (words, w = 253) => rect(12, 12, w, 63, ink, 15) + text(12 + w / 2, 57, words, 34, white);
   const player = person("Player", 69, 339, 238);
+  /** Something to sit on at the table. Someone who uses a wheelchair keeps their own. */
+  const chair =
+    rect(273, 186, 84, 88, "#8a5a3c", 12) +
+    rect(281, 194, 68, 46, "#a9714c", 8) +
+    rect(273, 264, 84, 13, "#6f4630", 5) +
+    rect(277, 272, 10, 38, "#6f4630", 3) +
+    rect(343, 272, 10, 38, "#6f4630", 3);
   const reply = (words, w = 292) => bubble(words, 482 - w, 18, w, 549, 88);
   /** A receipt for the soup stays beside the salad as long as the order is mixed up. */
   function mixed() {
@@ -172,12 +179,21 @@ function openOrder() {
     if (step === "suggest" || step === "food")
       return base + menu(false) + reply(step === "suggest" ? "I like the soup." : "What looks good?", step === "suggest" ? 303 : 375);
     if (step === "place") return base + reply("Here or to go?", 300) + plate(kind, 267, 293) + at(555, 244, bag(kind), 0.95);
-    if (step === "allergy") return base + sign("Nut allergy", 244) + bubble("Nuts?", 173, 149, 181, 88, 161) + plate("soup", 527, 284);
+    if (step === "allergy")
+      return (
+        base + sign("Nut allergy", 244) + bubble("Nuts?", 173, 149, 181, 88, hobbyPlay.playerWheels() ? 205 : 161) + plate("soup", 527, 284)
+      );
     if (step === "unsure") return base + label + reply("I’m not sure.", 280) + plate("soup", 534, 280);
     if (step === "mix" || step === "leave") return mixed();
     if (round === 0) {
       if (ending === "go") return base + reply("Thank you!", 268) + at(389, 227, bag(kind), 1.15);
-      return cafe + person("Player", 315, 299, 263, true) + plate(kind, 139, 215) + sign("For here", 203);
+      return (
+        cafe +
+        (hobbyPlay.playerWheels() ? "" : chair) +
+        person("Player", 315, 299, 263, true) +
+        plate(kind, 139, 215) +
+        sign("For here", 203)
+      );
     }
     if (round === 1)
       return base + label + reply("Let’s check.", 270) + sign("Nuts?", 160) + (ending === "other" ? menuChoice() : plate("soup", 524, 282));

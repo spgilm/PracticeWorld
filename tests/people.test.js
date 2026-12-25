@@ -7,7 +7,7 @@ const box=vm.createContext({document:{createElementNS:()=>new Node()},avatarKit,
 vm.runInContext(fs.readFileSync(path.join(__dirname,"..","src","ui-character.js"),"utf8")+"\n;globalThis.draw=characterIllustration;globalThis.crop=cropCharacter;globalThis.cast=avatarPalettes;",box);
 const figure=(change={},doing)=>box.draw("Player","listening",undefined,{...avatarKit.start(),...change},doing);
 const clean=(svg,note)=>{ assert.ok(svg.innerHTML.length>1500,note); assert.doesNotMatch(svg.innerHTML,/undefined|NaN|null/,note); };
-const poses=[undefined,"wave","cup","box","umbrella","up|hip"];
+const poses=[undefined,"wave","ears","cup","box","umbrella","up|hip"];
 
 test("every option draws in every pose, standing and sitting",()=>{
   for(const [key,list] of Object.entries(avatarKit.options)) for(const [id] of list) for(const mobility of ["walking","wheelchair","walker"]) for(const doing of poses)
@@ -17,6 +17,15 @@ test("hands that hold a walker or crutches never hold a prop too",()=>{
   for(const mobility of ["walker","crutches"]) assert.equal(figure({mobility},"cup").dataset.doing,undefined,mobility);
   assert.equal(figure({},"cup").dataset.doing,"cup");
   assert.match(figure({mobility:"walker"}).innerHTML,/walk-with/); assert.doesNotMatch(figure({mobility:"wheelchair"}).innerHTML,/walk-with/);
+});
+test("hands over the ears are drawn in front of the head, also in a chair",()=>{
+  for(const mobility of ["walking","wheelchair","power-chair"]){
+    const art=figure({mobility},"ears").innerHTML;
+    assert.equal(art.split("hands-on-ears").length,2,mobility);
+    const head=art.indexOf("M80 79Q64 68"); assert.ok(head>0,"the ears are part of the face");
+    assert.ok(art.indexOf("hands-on-ears")>head,mobility);
+  }
+  assert.equal(figure({mobility:"walker"},"ears").dataset.doing,undefined,"hands stay on a walker");
 });
 test("a service dog can sit beside a wheelchair, and close-ups move with where the head is",()=>{
   const dog=figure({mobility:"wheelchair",accessory:"service-dog"}); assert.match(dog.innerHTML,/service-dog/); assert.equal(dog.attrs.overflow,"visible");

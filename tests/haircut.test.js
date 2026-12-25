@@ -29,6 +29,7 @@ test("saying it, showing it or asking for a trim all lead to a separate decision
     const sample=choose(tools,"hear");
     assert.equal(sample.preview,true);
     assert.equal(sample.state,tools);
+    assert.match(sample.heard,/hasn’t started/); assert.match(sample.heard,/still choose/);
     for(const option of ["yes","scissors"]){
       const end=take(tools,option);
       assert.equal(end.ending,option);

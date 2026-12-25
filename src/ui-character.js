@@ -196,7 +196,9 @@ function characterIllustration(name, pose = "listening", outfit, draft, doing) {
     ${accessory==="necklace"?'<path d="M98 122Q120 150 142 122" stroke="#e8b84a" stroke-width="3" fill="none"/><circle cx="120" cy="140" r="5" fill="#5fb3a6"/>':""}
     ${accessory==="badge"?'<rect x="146" y="170" width="30" height="38" rx="4" fill="#f4efe2" stroke="#33465e" stroke-width="3"/><rect x="152" y="178" width="18" height="6" fill="#4f86c6"/><rect x="152" y="190" width="18" height="3" fill="#33465e"/>':""}
     ${accessory==="scarf"?'<path fill="#bb5735" d="M81 107Q120 135 159 107L169 140L135 163L154 251L117 260L107 163L71 142Z"/><path d="M82 131L112 150L161 124M117 242L151 234" stroke="#ffd6a2" stroke-width="6" fill="none"/>':""}
-    ${pair?busyArms:busy?(both?characterProps.held(busy,true,seated)+busyArms:busyArms+characterProps.held(busy,busyRight,seated)):""}`;
+    ${pair?busyArms:busy&&busy!=="ears"?(both?characterProps.held(busy,true,seated)+busyArms:busyArms+characterProps.held(busy,busyRight,seated)):""}`;
+  // Hands over the ears go in front of the head.
+  const front=busy==="ears"?`<g class="hands-on-ears"${seated?' transform="translate(0 182)"':""}>${busyArms}</g>`:"";
   const jaw={
     oval:"Q158 116 131 130Q120 135 109 130Q82 116 78 86",
     angled:"L155 112L133 130H107L85 112L78 86",
@@ -287,8 +289,8 @@ function characterIllustration(name, pose = "listening", outfit, draft, doing) {
   if(traits.build==="short"&&!seated) svg.dataset.short="true";
   const small=traits.build==="short"&&!seated, wrap=art=>small?'<g transform="translate(16.8 91.6) scale(.86)">'+art+"</g>":art;
   svg.innerHTML=seated
-    ? shadow+(power?powerChair+powerSeat:chairBack+seatedLegs)+'<g class="seated-upper" transform="translate(0 182)">'+body+upper+"</g>"+face+"</g>"+(power?powerFront:"")+serviceDog
-    : wrap(shadow+body+legs+upper+"</g>"+face+walkWith+guideDog+serviceDog);
+    ? shadow+(power?powerChair+powerSeat:chairBack+seatedLegs)+'<g class="seated-upper" transform="translate(0 182)">'+body+upper+"</g>"+face+"</g>"+front+(power?powerFront:"")+serviceDog
+    : wrap(shadow+body+legs+upper+"</g>"+face+front+walkWith+guideDog+serviceDog);
 
   return svg;
 }

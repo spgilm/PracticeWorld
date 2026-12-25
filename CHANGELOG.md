@@ -5,6 +5,9 @@ The short version for visitors is the [What's new](https://practiceworld.onrende
 ## December 25, 2026
 
 - **Look** can now show the deployed PracticeWorld screen alongside the version being checked. It records which version supplied each picture and includes staff practice outcomes.
+- **Pictures that show what the words say.** When you cover your ears, your character does too, also in a chair. Outside, the sign to meet at stands next to the people, and Go back shows the smoky home. Tomas stands beside you when he bends your ear, and he steps back when you tell him to stop. A raised hand in a chair is no longer cut off, and there is a seat at the café table.
+- **Hear buzz** now says afterward that Tomas hasn’t started and you still choose.
+- **Walk it yourself first** has two more staff courses. Personal care starts with A haircut my way, and mealtimes with Order at the counter.
 
 - **A haircut my way** lets you show a picture, try a short clipper sound, ask for scissors or stop with a raised hand. Your character keeps their own hair. Find the trip in My rights and Living together and getting help in People.
 
@@ -22,7 +25,7 @@ The short version for visitors is the [What's new](https://practiceworld.onrende
 
 - **Helping someone after a scam** is a new staff course. Thank the person for telling you, sit beside them while they call the bank, and leave them their phone.
 
-- **Walk it yourself first.** Ten staff courses now offer an activity from the other side of the app before you read on. Check in at the clinic, ask a boss to show you again, or answer someone who wants a hug. You make every choice, and one question waits for you when you come back. It's in all four staff languages, and you can skip it.
+- **Walk it yourself first.** Staff courses now offer an activity from the other side of the app before you read on. Check in at the clinic, ask a boss to show you again, or answer someone who wants a hug. You make every choice, and one question waits for you when you come back. It's in all four staff languages, and you can skip it.
 
 - **A strange call** lets you hang up without speaking, block a fake prize text and get help after sharing a card number. The practice phone never takes a number or makes a call.
 

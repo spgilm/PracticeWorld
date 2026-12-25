@@ -38,7 +38,8 @@ const hobbyPlay = (() => {
       `<path fill="${legs}" d="M50 318H190L198 390Q120 404 42 390ZM56 384H106L101 446H62ZM134 384H184L178 446H139Z"/>` +
         '<path fill="#071524" opacity=".28" d="M50 372H190L197 392Q120 404 43 392Z"/>' +
         '<rect x="54" y="440" width="56" height="18" rx="8" fill="#26303c"/><rect x="130" y="440" width="56" height="18" rx="8" fill="#26303c"/>' +
-        `<svg width="240" height="380" viewBox="0 0 240 380">${figure.innerHTML}</svg>`
+        // Only the legs are cut off. A raised hand goes past the side.
+        `<svg x="-80" width="400" height="380" viewBox="-80 0 400 380">${figure.innerHTML}</svg>`
     );
   }
   const usesWheels = mobility => mobility === "wheelchair" || mobility === "power-chair";

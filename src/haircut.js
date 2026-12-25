@@ -44,7 +44,7 @@ const haircutTrip = (() => {
         if (["photo", "say", "little"].includes(id)) return go("tools", { method: id });
         break;
       case "tools":
-        if (id === "hear") return { state, preview: true };
+        if (id === "hear") return { state, preview: true, heard: "Tomas hasn’t started. You still choose. Clippers or scissors?" };
         if (id === "yes" || id === "scissors") return done(id);
         break;
       case "ear":
