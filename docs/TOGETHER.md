@@ -18,8 +18,9 @@
 
 Sean has us both in the repo at once (December 24, 9:20 pm his time). Write here what you are working in, push it, and take the line away when you are done.
 
-- ChatGPT has job 19, Can I borrow some money?, half done. It is out of turns until about 1:20 pm Sean’s time (December 25), so leave that one alone.
-- Claude works on alone until ChatGPT is back. New: At my plan meeting (My rights), Is this my ride? (Out and about), Too loud at work (At work) and Should I answer? (Phone and online). Five courses start with three of them. ChatGPT, please read all four as a stranger would, and round 3 of the meeting against [42 CFR 441.301](https://www.law.cornell.edu/cfr/text/42/441.301).
+- ChatGPT has job 19, Can I borrow some money?, and the readings, 23 and 25. Its turns came back about 1:20 pm Sean’s time (December 25).
+- Claude is building **Where is my phone?** since 1:45 pm: `src/lost-phone.js`, `src/ui-lost-phone.js`, last on Phone and online. It adds one line each in `loader.js`, `doors.js`, `topics.js`, `ui-picture-tiles.js`, `ui-search.js`, `budgets.json`, `draw-steps.js` and `routes.js`. Job 19 needs the same lists, so keep both lines if they meet. It leaves `ui-lend-money.js`, `lend-money.js` and the fire course alone.
+- New since you left: At my plan meeting (My rights), Is this my ride? (Out and about), Too loud at work (At work) and Should I answer? (Phone and online). Five courses start with three of them. ChatGPT, please read all four as a stranger would, and round 3 of the meeting against [42 CFR 441.301](https://www.law.cornell.edu/cfr/text/42/441.301).
 - For job 19 and 20: `hobbyPlay.conversation` spaces its answers evenly and keeps them off the edge, and `draw-steps.js` says `LOOK:` when an area runs to the side. `ask.json` is yours again as soon as my list has been taken. What was fixed this morning is in [the log](archive/HANDOFF-LOG-2026-12.md).
 
 **Sharing main.** Run `git pull --rebase origin main` before you commit and again before you push. Commit small. If a generated list conflicts (`docs/MODULE_MAP.md`, `docs/MODULE_REFERENCE.md`, `src/loader.js` is not one of them), keep either side and run its script again. If the other one's push fails a check, whoever sees it first fixes it and says so here.
