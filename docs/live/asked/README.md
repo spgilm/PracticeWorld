@@ -1,111 +1,111 @@
 # The pictures you asked for
 
-Look ran on 80e1d77. Each picture says where it came from. The list is [ask.json](../ask.json). A new list replaces these.
+Look ran on 6ebecdb. Each picture says where it came from. The list is [ask.json](../ask.json). A new list replaces these.
 
-## meeting-about
+## ride-pick
 
-![At my plan meeting](meeting-about.jpg)
+![Is this my ride?](ride-pick.jpg)
 
 - Picture from the workflow copy.
-- 320 by 844, Larger text, Listen on. Opened `tile:plan-meeting`.
-- The words: It’s your meeting. “The bus is too loud, so no bus,” Drew tells Jamie. Nobody asks you.
-- Touch areas in pixels: Ask me 87×48 · My card 92×48 · Listen 80×48
-- Focus is on: At my plan meeting
-- The app asked the voice to read: “Listening is on. Home. You can choose: Practice. Play. Go to town. Pick something for me. See more. Move to a button to hear its name. Press Stop, at the top, when you want quiet.” · “It’s your meeting. “The bus is too loud, so no bus,” Drew tells Jamie. Nobody asks you.”
+- 320 by 844, Larger text, Listen on. Opened `tile:my-ride`.
+- The words: Your phone shows a blue van with the plate KLM 42. Two blue vans are here. Which one is yours?
+- Touch areas in pixels: KLM 42 92×120 · BTR 70 92×120
+- Focus is on: Is this my ride?
+- The app asked the voice to read: “Listening is on. Home. You can choose: Practice. Play. Go to town. Pick something for me. See more. Move to a button to hear its name. Press Stop, at the top, when you want quiet.” · “Your phone shows a blue van with the plate KLM 42. Two blue vans are here. Which one is yours?”
 - Nothing spills out or looks tight.
 
-## meeting-asked
+## ride-reason
 
-![At my plan meeting](meeting-asked.jpg)
+![Is this my ride?](ride-reason.jpg)
 
 - Picture from the workflow copy.
-- 320 by 844, Larger text, the player uses a power chair. Opened `tile:plan-meeting`, then pressed `[data-tap=listen]`, `[data-tap=card]`.
-- The words: “I’m sorry. This is your meeting,” says Jamie. She moves her chair next to you. “How is the bus for you?”
-- Touch areas in pixels: I like it 80×48 · It’s loud 94×48 · Not sure 86×48
+- 390 by 844, dark look. Opened `tile:my-ride`, then pressed `[data-tap=other]`.
+- The words: That plate says BTR 70. Your phone says KLM 42.
+- Touch areas in pixels: KLM 42 113×147 · BTR 70 113×147
 - Focus is on: the window itself
 - The app asked the voice for nothing.
 - Nothing spills out or looks tight.
 
-## meeting-phones
+## ride-named
 
-![At my plan meeting](meeting-phones.jpg)
+![Is this my ride?](ride-named.jpg)
 
 - Picture from the workflow copy.
-- 390 by 844, dark look. Opened `tile:plan-meeting`, then pressed `[data-tap=ask]`, `[data-tap=loud]`.
-- The words: “Would headphones help?” asks Drew. This time he asks you.
-- Touch areas in pixels: Next 158×59
+- 320 by 844, Larger text, the player uses a power chair. Opened `tile:my-ride`, then pressed `[data-tap=mine]`, `[data-tap=card]`.
+- The words: “For you,” says Riley, and says your name. The plate, the van and the name all fit.
+- Touch areas in pixels: Get in 129×48 · Wait 127×48
 - Focus is on: the window itself
 - The app asked the voice for nothing.
 - Nothing spills out or looks tight.
 
-## meeting-hard
+## ride-belt
 
-![At my plan meeting](meeting-hard.jpg)
-
-- Picture from the workflow copy.
-- 320 by 844, Larger text, high contrast. Opened `tile:plan-meeting`, then pressed `.trip-rounds summary`, `Hard words`.
-- The words: “We’ll do a functional assessment for your community outcomes,” says Jamie. What does that mean?
-- Touch areas in pixels: What? 68×48 · Easy words 113×48 · Draw it 77×48
-- Focus is on: “We’ll do a functional assessment for your community outcome
-- The app asked the voice for nothing.
-- Nothing spills out or looks tight.
-
-## meeting-drawn
-
-![At my plan meeting](meeting-drawn.jpg)
+![Is this my ride?](ride-belt.jpg)
 
 - Picture from the workflow copy.
-- 390 by 844. Opened `tile:plan-meeting`, then pressed `.trip-rounds summary`, `Hard words`, `[data-tap=mean]`, `[data-tap=draw]`.
-- The words: Jamie draws you, your street and your town. “What do you want to do more?” Now you know what she’s asking.
-- Touch areas in pixels: Movies 93×59 · Friends 99×59 · No change 126×59
+- 390 by 844, the player uses a wheelchair. Opened `tile:my-ride`, then pressed `[data-tap=mine]`, `[data-tap=who]`, `[data-tap=in]`.
+- The words: Riley ties your chair down with four straps. What’s next?
+- Touch areas in pixels: Seat belt 158×59
 - Focus is on: the window itself
 - The app asked the voice for nothing.
 - Nothing spills out or looks tight.
 
-## meeting-sign
+## ride-checked
 
-![At my plan meeting](meeting-sign.jpg)
-
-- Picture from the workflow copy.
-- 320 by 844, Larger text. Opened `tile:plan-meeting`, then pressed `.trip-rounds summary`, `Sign here`.
-- The words: “Your plan is ready. Can you sign here?” asks Jamie. It has nine pages. You haven’t read them.
-- Touch areas in pixels: Read it 78×48 · Take it home 126×48 · Sign 56×48
-- Focus is on: “Your plan is ready. Can you sign here?” asks Jamie. It has 
-- The app asked the voice for nothing.
-- Nothing spills out or looks tight.
-
-## meeting-home
-
-![At my plan meeting](meeting-home.jpg)
+![Is this my ride?](ride-checked.jpg)
 
 - Picture from the workflow copy.
-- 320 by 844, Larger text, the player uses a wheelchair. Opened `tile:plan-meeting`, then pressed `.trip-rounds summary`, `Sign here`, `[data-tap=now]`.
-- The words: You sign. At home, you look at page four. “Bowling every Tuesday.” You don’t like bowling.
-- Touch areas in pixels: Call Jamie 94×48 · Write on it 93×48 · A friend 73×48
+- 320 by 844, Larger text, high contrast. Opened `tile:my-ride`, then pressed `.trip-rounds summary`, `Not my ride`, `[data-tap=check]`.
+- The words: Your phone says KLM 42. This van says BTR 70. It isn’t your ride.
+- Touch areas in pixels: No 108×48 · Go inside 128×48
 - Focus is on: the window itself
 - The app asked the voice for nothing.
 - Nothing spills out or looks tight.
 
-## meeting-friend
+## ride-pushy
 
-![At my plan meeting](meeting-friend.jpg)
+![Is this my ride?](ride-pushy.jpg)
 
 - Picture from the workflow copy.
-- 390 by 844, the player uses a walker. Opened `tile:plan-meeting`, then pressed `.trip-rounds summary`, `Sign here`, `[data-tap=home]`, `[data-tap=friend]`.
-- The words: Nia reads it with you. She finds a good page, too: “Loves to cook.” Tomorrow you’ll call Jamie.
+- 390 by 844, the player uses a walker. Opened `tile:my-ride`, then pressed `.trip-rounds summary`, `Not my ride`, `[data-tap=no]`.
+- The words: “Come on, I’m in a hurry!” says the driver. You don’t have to explain, and you don’t have to be polite.
+- Touch areas in pixels: Go inside 158×59 · Tell Ines 158×59
+- Focus is on: the window itself
+- The app asked the voice for nothing.
+- Nothing spills out or looks tight.
+
+## ride-loud
+
+![Is this my ride?](ride-loud.jpg)
+
+- Picture from the workflow copy.
+- 320 by 844, Larger text. Opened `tile:my-ride`, then pressed `.trip-rounds summary`, `On the way`.
+- The words: Riley is driving you to the library. The music is loud, and it hurts your ears.
+- Touch areas in pixels: Turn it down 129×48 · Headphones 129×48
+- Focus is on: Riley is driving you to the library. The music is loud, and 
+- The app asked the voice for nothing.
+- Nothing spills out or looks tight.
+
+## ride-private
+
+![Is this my ride?](ride-private.jpg)
+
+- Picture from the workflow copy.
+- 320 by 844, the player uses a wheelchair. Opened `tile:my-ride`, then pressed `.trip-rounds summary`, `On the way`, `[data-tap=phones]`.
+- The words: That’s better. “Do you live by yourself?” asks Riley.
+- Touch areas in pixels: Private 82×47 · Weather 89×47 · Nothing 85×47
+- Focus is on: the window itself
+- The app asked the voice for nothing.
+- Nothing spills out or looks tight.
+
+## ride-shared
+
+![Is this my ride?](ride-shared.jpg)
+
+- Picture from the workflow copy.
+- 390 by 844. Opened `tile:my-ride`, then pressed `.trip-rounds summary`, `On the way`, `[data-tap=down]`, `[data-tap=keep]`, `[data-tap=share]`.
+- The words: Dana can see where you are. “I’ll meet you at the library,” she writes.
 - Touch areas in pixels: Again 158×59
 - Focus is on: the window itself
-- The app asked the voice for nothing.
-- Nothing spills out or looks tight.
-
-## plan-return
-
-![Staff academy](plan-return.jpg)
-
-- Picture from the workflow copy.
-- 320 by 844, Larger text. Opened `academy`, then pressed `[data-course=support-plan]`, `.academy-walk button`, `[data-tap=ask]`, `[aria-label^="Close" i],button:text-is("×"),[title^="Close" i]`.
-- Expected after the last press: “What would you want Drew to do at your next meeting?”.
-- The words: What would you want Drew to do at your next meeting? Before the meeting, ask the person what they would like to say. At the meeting, let them answer first. This can’t show you what someone else’s life is like. Ask them, and listen.
-- Focus is on: What would you want Drew to do at your next meeting?
 - The app asked the voice for nothing.
 - Nothing spills out or looks tight.
