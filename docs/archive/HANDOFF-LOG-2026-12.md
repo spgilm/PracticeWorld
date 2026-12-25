@@ -714,3 +714,9 @@ Moved here to keep that page short. Newest first.
 - Two more courses open with a trip: Personal care with dignity and Safe mealtimes and dining plans. Twelve now.
 - ChatGPT gave Look a `"live": true` switch at the same time, so its pictures are from the version before these changes. All nine checks passed on b0e00d1, and it was looked at live afterward.
 - Still unknown: how the voice sounds on a real phone, and whether a phone's own reader adds "not selected".
+
+## Update · December 25, 2026, later that morning (Claude): the fire course and the door
+
+- Job 21: staff course 49, Fire safety at home, in four languages, from the U.S. Fire Administration and Maine's Fire Marshal. The smoke alarm opens first.
+- Job 22 for Someone’s at my door: walked live. A no ends on the sofa, the answers are evenly spaced, and the privacy course starts with it. Fourteen courses start with a trip.
+- 9407b72 and b678ed9 didn't pass: an unused name in the door file, two fixed totals that a new course outgrew, and a touch area at the very edge of the picture. All fixed. The tests count courses, words and later scenes themselves now, and `draw-steps.js` warns about the edge. All nine passed on 55398ac, and that version was looked at live.

@@ -30,6 +30,10 @@ test("a small area, a cut label and two labels in one place are noticed",()=>{
   for(const part of ["too small","overlap","outside","cut off"]) assert.match(found,new RegExp(part));
 });
 
+test("an area right at the side of the picture is noticed, and one with a little room is fine",()=>{
+  const at=x=>D.problems({targets:[{id:"a",name:"Open",tag:"Open",x,y:300,w:200,h:120}]}).join(" ");
+  assert.match(at(519),/touches the edge/); assert.match(at(1),/touches the edge/); assert.equal(at(514),""); assert.equal(at(6),"");
+});
 test("a missing player, ambiguous taps and a wide word squeezed into a narrow label get flagged",()=>{
   const edge={x:6,y:25,w:108,h:110,tag:"Home",name:"Home"};
   const other={...edge,x:110,tag:"1",name:"First"};

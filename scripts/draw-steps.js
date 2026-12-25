@@ -257,6 +257,8 @@ function problems(step) {
         found.push(`The touch areas of "${t.name}" and "${u.name}" overlap`);
     if (Math.min(t.w, t.h) < FINGER) found.push(`"${t.name}" is too small for a finger (${t.w} by ${t.h}, needs ${FINGER})`);
     if (t.x < 0 || t.y < 0 || t.x + t.w > WIDE || t.y + t.h > HIGH) found.push(`"${t.name}" goes outside the picture`);
+    // On a phone the browser rounds the picture's sides, and an area right at the edge loses a sliver.
+    else if (t.x < 2 || t.x + t.w > WIDE - 2) found.push(`"${t.name}" touches the edge of the picture`);
   }
   labels.forEach(([name, a], i) => {
     if (a.left < 3 || a.right > WIDE - 3 || a.top < 3 || a.bottom > HIGH - 3) found.push(`The label of "${name}" is cut off`);

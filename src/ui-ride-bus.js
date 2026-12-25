@@ -18,7 +18,7 @@ function openRideBus() {
   side.append(heading, location);
   const target = (id, name, tag, x, w, y = 95, h = 330, ty = 371) => ({ id, name, tag, x, y, w, h, ty });
   const pole = wheels ? target("pole", "The space by the pole", "By pole", 468, 200) : target("pole", "Hold a pole", "Pole", 468, 200);
-  const next = target("ride", "Go to the next stop", "Go on", 0, 340, 232, 196);
+  const next = target("ride", "Go to the next stop", "Go on", 5, 335, 232, 196);
   const ring = target("ring", "Ring the red button", "Ring", 454, 230, 87, 339);
   /** The large areas include the object itself and its label. */
   function targets(v) {

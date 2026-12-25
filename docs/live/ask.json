@@ -1,14 +1,11 @@
 [
-  {"picture":"door-knock","open":"tile:my-door","press":[],"width":390,"larger":false,"dark":true},
-  {"picture":"door-closed","open":"tile:my-door","press":["[data-tap=open]"],"width":320,"larger":true,"listen":true,"contrast":true,"mobility":"walker"},
-  {"picture":"door-repair","open":"tile:my-door","press":["[data-tap=ask]","[data-tap=let]"],"width":320,"larger":true,"arms":"short-arm"},
-  {"picture":"door-wait","open":"tile:my-door","press":["[data-tap=ask]","[data-tap=wait]"],"width":320,"larger":true,"mobility":"wheelchair"},
-  {"picture":"door-checked","open":"tile:my-door","press":["[data-tap=ask]","[data-tap=office]"],"width":320,"larger":true,"mobility":"power-chair","listen":true},
-  {"picture":"door-invite","open":"tile:my-door","press":["[data-tap=ask]","[data-tap=office]","[data-tap=let]"],"width":500,"larger":false,"height":900,"dark":true},
-  {"picture":"door-omar","open":"tile:my-door","press":[".trip-rounds summary","A friend, but not now"],"width":320,"larger":true,"mobility":"power-chair","arms":"prosthetic-arm"},
-  {"picture":"door-pressure","open":"tile:my-door","press":[".trip-rounds summary","A friend, but not now","[data-tap=no]"],"width":320,"larger":true},
-  {"picture":"door-bag","open":"tile:my-door","press":[".trip-rounds summary","He wants to stay","[data-tap=think]"],"width":390,"larger":true,"mobility":"walker"},
-  {"picture":"door-message","open":"tile:my-door","press":[".trip-rounds summary","He wants to stay","[data-tap=no]","Words I can use"],"width":320,"larger":true,"listen":true},
-  {"picture":"door-help","open":"tile:my-door","press":[".trip-rounds summary","He wants to stay","[data-tap=no]","[data-tap=trust]"],"width":768,"larger":false,"height":1024},
-  {"picture":"door-home","open":"tile:my-door","press":[".trip-rounds summary","He wants to stay","[data-tap=think]","[data-tap=go]","[data-tap=trust]"],"width":320,"larger":true,"mobility":"power-chair"}
+  {"picture":"fire-practice","live":true,"open":"academy","press":["[data-course=fire-safety]","[data-page=practice]"],"width":320,"larger":true},
+  {"picture":"fire-told","live":true,"open":"academy","press":["[data-course=fire-safety]","[data-page=practice]",".academy-practice .lesson-answer:first-child"],"width":390,"dark":true},
+  {"picture":"fire-check","live":true,"open":"academy","press":["[data-course=fire-safety]","[data-page=check]"],"width":390,"contrast":true},
+  {"picture":"fire-return","live":true,"open":"academy","press":["[data-course=fire-safety]",".academy-walk button","[data-tap=out]","[aria-label^=\"Close\" i],button:text-is(\"×\"),[title^=\"Close\" i]"],"width":320,"larger":true,"waitFor":"What would make it easier to leave right away?"},
+  {"picture":"door-no-walker","live":true,"open":"tile:my-door","press":[".trip-rounds summary","A friend, but not now","[data-tap=no]","[data-tap=no]"],"width":320,"larger":true,"mobility":"walker"},
+  {"picture":"door-no-chair","live":true,"open":"tile:my-door","press":[".trip-rounds summary","A friend, but not now","[data-tap=no]","[data-tap=no]"],"width":390,"mobility":"power-chair","dark":true},
+  {"picture":"door-help-chair","live":true,"open":"tile:my-door","press":[".trip-rounds summary","He wants to stay","[data-tap=no]","[data-tap=trust]","[data-tap=together]"],"width":320,"mobility":"wheelchair","contrast":true},
+  {"picture":"door-three-answers","live":true,"open":"tile:my-door","press":[".trip-rounds summary","A friend, but not now"],"width":320,"larger":true},
+  {"picture":"privacy-return","open":"academy","press":["[data-course=privacy]",".academy-walk button","[data-tap=tomorrow]","[aria-label^=\"Close\" i],button:text-is(\"×\"),[title^=\"Close\" i]"],"width":320,"larger":true,"waitFor":"What do you want someone to do after they knock?"}
 ]

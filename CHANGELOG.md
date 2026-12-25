@@ -5,7 +5,7 @@ The short version for visitors is the [What's new](https://practiceworld.onrende
 ## December 25, 2026
 
 - **Fire safety at home** is staff course 49, in all four languages. Harjit's smoke alarm is in a drawer, because it screams at every slice of toast. Find a way to keep the alarm without the noise. It covers alarms that flash or shake the bed, two ways out, practice twice a year and never going back in. The smoke alarm opens first, so you walk out yourself before you plan it with someone else.
-- **Someone’s at my door** Practice answering a knock, saying no to a friend and getting help. Checking who a visitor is leaves the decision to you.
+- **Someone’s at my door.** Practice answering a knock, saying no to a friend and getting help. Checking who a visitor is leaves the decision to you. After a no, your character is on the sofa with something to drink. The staff course on privacy starts with it now.
 
 - **Clearer choices in picture trips.** The whole soup receipt now asks for soup, including the edge next to the salad. The smoke alarm and haircut explain what happens before you try the call or the sound. A stop card works with both hands on a walker. Raised hands keep a prosthetic arm’s color, and a shorter arm stays short during gestures.
 - **Two staff questions** now work if you said stop, raised a hand or left the café before ordering.
