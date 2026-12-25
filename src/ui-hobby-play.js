@@ -4,6 +4,7 @@
  */
 const hobbyPlay = (() => {
   "use strict";
+  const voices = new WeakMap();
   const NS = "http://www.w3.org/2000/svg";
   const still = () => reduceMotion || matchMedia("(prefers-reduced-motion: reduce)").matches;
   /** A picture to touch. `label` says what it shows. */
@@ -50,6 +51,14 @@ const hobbyPlay = (() => {
   function travelPicture(stage, keys, act) {
     const svg = picture("0 0 720 436", "", "");
     stage.append(svg);
+    const dialog = stage.closest("dialog");
+    const voice = globalThis.practiceAudio?.tripVoice?.(dialog);
+    if (voice) {
+      voices.set(stage, voice);
+      const controls = group("Step audio", button("Hear step", voice.hear), button("Stop voice", voice.stop));
+      controls.dataset.explicitAudio = "true";
+      dialog.querySelector(".hobby-say").after(controls);
+    }
     svg.addEventListener("click", e => {
       const id = e.target.closest("[data-tap]")?.dataset.tap;
       if (id) act(id);
@@ -116,7 +125,7 @@ const hobbyPlay = (() => {
   }
   /**
    * The window: the picture and its message on one side, what to do on the other.
-   * @returns {{dialog:HTMLDialogElement, stage:HTMLElement, side:HTMLElement, tell:(words:string)=>void, keys:HTMLDetailsElement}}
+   * @returns {{dialog:HTMLDialogElement, stage:HTMLElement, side:HTMLElement, tell:(words:string, hint?:string)=>void, keys:HTMLDetailsElement}}
    */
   function open(title, cls) {
     const dialog = dayWorkspace.open(title),
@@ -129,7 +138,11 @@ const hobbyPlay = (() => {
     keys.append(el("summary", "Play with buttons"));
     keys.open = pressedBy.buttons();
     dialog.append(playSpread([stage, say], [side, keys]));
-    return { dialog, stage, side, keys, tell: words => (say.textContent = words) };
+    function tell(words, hint = "") {
+      say.textContent = words;
+      voices.get(stage)?.update(words + " " + hint);
+    }
+    return { dialog, stage, side, keys, tell };
   }
   /** Buttons in a group with a name of its own. */
   function group(name, ...buttons) {

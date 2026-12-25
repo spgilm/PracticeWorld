@@ -59,3 +59,74 @@ test("touch narration names a choice without reading its previous unselected sta
   expect(await spoken(page)).not.toMatch(/not selected/i);
 });
 });
+
+test.describe("spoken instructions in picture trips",()=>{
+  const routes=require("./routes.js");
+  test.use({hasTouch:true,viewport:{width:390,height:844},reducedMotion:"reduce",storageState:{cookies:[],origins:[]}});
+  async function trip(page,id){
+    await page.waitForFunction(()=>typeof openElevator==="function");
+    expect(await routes.open(page,"tile:"+id)).toBe(true);
+    return page.locator("dialog.hobby-play[open]");
+  }
+  test("all six trips start quietly and offer a one-time reading without moving the player",async({page})=>{
+    await setup(page,true);
+    for(const id of ["cross-street","ride-bus","elevator","pay-checkout","check-in","laundromat"]){
+      await page.evaluate(()=>window.spoken=[]);
+      const box=await trip(page,id);
+      const step=await box.locator(".hobby-say").textContent();
+      expect(step.length).toBeGreaterThan(5);
+      expect(await spoken(page)).toBe("");
+      const hear=box.getByRole("button",{name:"Hear step",exact:true});
+      await hear.tap();
+      expect(await spoken(page)).toBe(step);
+      await expect(box.locator(".hobby-say")).toHaveText(step);
+      await expect(page.locator("#audio-auto")).not.toBeChecked();
+      await expect(box.getByRole("button",{name:"Stop voice",exact:true})).toBeVisible();
+    }
+  });
+  test("Listen follows a correction and a privacy hint, and Stop voice leaves the next choice quiet",async({page})=>{
+    await setup(page);
+    await page.locator("#audio-start").tap();
+    const box=await trip(page,"check-in");
+    expect(await spoken(page)).toContain("Where do you check in?");
+    const tap=async id=>box.locator('[data-tap="'+id+'"]').tap();
+    await page.evaluate(()=>window.spoken=[]);
+    await tap("chair");
+    expect(await spoken(page)).toContain("First tell the desk");
+    await tap("desk");
+    expect(await spoken(page)).toContain("How do I share my name? Use a pretend name.");
+    await box.getByRole("button",{name:"Stop voice"}).tap();
+    await expect(page.locator("#audio-start")).toHaveText("Listen");
+    await page.evaluate(()=>window.spoken=[]);
+    await tap("card");
+    expect(await spoken(page)).toBe("");
+    await box.getByRole("button",{name:"Hear step"}).tap();
+    expect(await spoken(page)).toBe("Dana asks for my birthday. Other people can hear. No real date is needed.");
+  });
+  test("a manual reading stops on the next action or Escape, and a closing trip cannot silence a new story",async({page})=>{
+    await setup(page);
+    await page.evaluate(()=>{
+      window.reading="";
+      speechSynthesis.speak=u=>{window.reading=u.text;u.onstart?.();};
+      speechSynthesis.cancel=()=>{window.reading="";};
+    });
+    const box=await trip(page,"elevator"), hear=box.getByRole("button",{name:"Hear step"});
+    const current=()=>page.evaluate(()=>window.reading);
+    await hear.tap();
+    expect(await current()).toContain("Up or down?");
+    await box.locator('[data-tap="up"]').tap();
+    expect(await current()).toBe("");
+    await hear.tap();
+    expect(await current()).toContain("People are coming out");
+    await page.keyboard.press("Escape");
+    await expect.poll(current).toBe("");
+    const store=await trip(page,"pay-checkout");
+    await store.getByRole("button",{name:"Hear step"}).tap();
+    await store.evaluate(d=>new Promise(resolve=>{
+      d.addEventListener("close",()=>resolve(true),{once:true});
+      d.close();
+      practiceAudio.readAuthored("The next story begins.");
+    }));
+    expect(await current()).toBe("The next story begins.");
+  });
+});

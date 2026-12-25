@@ -141,7 +141,7 @@ function openCheckIn() {
       }[state.step] || "";
     note.hidden = !note.textContent;
     draw([title.textContent, v.words, note.textContent].join(" "), scene(v), targets(v));
-    tell(v.words);
+    tell(v.words, note.textContent);
   }
   /** The same choices work by picture, button or switch. */
   function act(id) {

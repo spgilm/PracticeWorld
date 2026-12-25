@@ -657,15 +657,50 @@
       if (on) listen.setAttribute("aria-label", "Stop listening");
       else listen.removeAttribute("aria-label");
     };
-  listen.addEventListener("click", () => {
-    const on = !(auto.checked || focusAudio.checked);
-    auto.checked = on;
-    focusAudio.checked = on;
+  /** A modal covers the top Listen button. Stop voice inside it should give the same quiet on return. */
+  function stopListening() {
+    auto.checked = false;
+    focusAudio.checked = false;
     showListen();
-    if (!on) {
-      stop();
-      return;
+    stop();
+  }
+  /**
+   * Keep one authored trip prompt in memory, including any correction. Never read the player’s fields or the page behind it.
+   * A close event may arrive after a story has opened. Only cancel this trip’s own voice.
+   */
+  function tripVoice(dialog) {
+    const owner = Symbol("trip");
+    let prompt = "";
+    function cancel() {
+      if (last?.settings.trip === owner) stop();
     }
+    function hear() {
+      if (dialog.open && prompt && !document.hidden && !globalThis.isPracticePaused?.()) readAuthored(prompt, { trip: owner });
+    }
+    function update(words) {
+      prompt = clean(words);
+      if (auto.checked) hear();
+      else cancel();
+    }
+    function hide() {
+      if (document.hidden) cancel();
+    }
+    document.addEventListener("visibilitychange", hide);
+    dialog.addEventListener(
+      "close",
+      () => {
+        document.removeEventListener("visibilitychange", hide);
+        cancel();
+      },
+      { once: true }
+    );
+    return { hear, update, stop: stopListening };
+  }
+  listen.addEventListener("click", () => {
+    if (auto.checked || focusAudio.checked) return stopListening();
+    auto.checked = true;
+    focusAudio.checked = true;
+    showListen();
     refreshVoices();
     readAuthored(
       "Listening is on. " +
@@ -794,6 +829,7 @@
   globalThis.practiceAudio = {
     voiceList,
     showListen,
+    tripVoice,
     stop,
     readFocus,
     readText: say,

@@ -103,8 +103,8 @@ function openRideBus() {
     if (state.step === "done" && state.missed) side.append(story);
     else story.remove();
     draw(heading.textContent + ". " + location.textContent + ". " + v.words, scene(v), targets(v));
-    tell(v.words);
     if (story.isConnected && keys.contains(document.activeElement)) story.focus();
+    tell(v.words);
   }
   /** One rider action per turn. */
   function act(id) {

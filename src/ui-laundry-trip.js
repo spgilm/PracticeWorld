@@ -155,7 +155,7 @@ function openLaundryTrip() {
       { busy: "Show Ray: “They’re all full. Can you help?”", stuck: "Show Ray: “I paid. Washer 5 won’t start.”" }[state.step] || "";
     card.hidden = !card.textContent;
     draw([title.textContent, v.words, card.textContent].join(" "), scene(v), targets());
-    tell(v.words);
+    tell(v.words, card.textContent);
   }
   /** Nothing moves on until the player acts. */
   function act(id) {

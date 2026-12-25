@@ -4,6 +4,8 @@ The short version for visitors is the [What's new](https://practiceworld.onrende
 
 ## December 24, 2026
 
+- **Hear step** repeats the instruction or the latest hint in all six picture trips. Listen follows the player’s choices. Stop voice turns Listen off from inside a trip.
+
 - **At the laundromat** adds three rounds to Out and about. Choose an empty washer, wash and dry a load at your pace, or show Ray a card for help when every washer is full or one won’t start.
 
 - **Check in for a visit.** Practice sharing information privately, asking for a quieter place and deciding whether to sign. Find Move my way in Hobbies.

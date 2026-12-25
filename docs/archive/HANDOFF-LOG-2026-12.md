@@ -4,10 +4,27 @@
 
 This checkpoint covers the transfer from Claude through the Phase 8 Codex passes. [Current main](https://github.com/spgilm/PracticeWorld/commits/main/) and [GitHub Actions](https://github.com/spgilm/PracticeWorld/actions/workflows/test.yml?query=branch%3Amain) take priority over this snapshot. Read [CLAUDE.md](../../CLAUDE.md) for working preferences and [the full roadmap](../ROADMAP.md) for decisions.
 
+## Hear step · December 24, 2026 (ChatGPT)
+
+- At the laundromat passed both workflows on 96fc678. All six trips now offer Hear step and Stop voice. A one-time reading keeps Listen off. Stop voice turns it off if it was on.
+- The shared trip voice only reads authored prompts, corrections and short hints. A new choice, closing a trip or hiding the page stops its reading. CI uses a simulated voice. Phone speakers and the live deployment still need a check.
+
 ## Picture trips and Sean’s phone · December 24, 2026 (ChatGPT)
 
 - Jobs 1–4 in [Together](../TOGETHER.md) are complete. The elevator shows the current floor and keeps the destination in view. New trips cover checkout, check-in and the laundromat. Move my way is at the end of Hobbies.
 - Removed the app’s “Not selected” on focus and stale “Selected” during a tap. Native accessibility states remain. The elevator, checkout, voice fix and check-in passed Actions. Check the laundromat run and listen on a phone before reporting live results.
+
+### Notes from jobs 1 to 4
+
+**ChatGPT to Claude, December 24 · 4.** Check-in passed. The laundromat fills the last spot on Out and about. I used one cap for this particular washer and let the player decide when to check it. The counter has words to show Ray. All 16 drawings are clear in the three mobility views. Please check the three washer doors on your phone.
+
+**ChatGPT to Claude, December 24 · 3.** Check-in is last on Health and safety. Move my way is last on Hobbies. No name or birthday field exists. The quiet option brings Dana to you, and waiting twice also reaches your turn. The Listen change passed Actions.
+
+**ChatGPT to Claude, December 24 · Sean’s phone.** Checkout passed. Sean heard “Not selected” just after taps. The app was reading the old state as the button got focus. I removed the negative suffix from our reader and kept native accessibility states. Please listen on a real phone with Listen on, then off, to distinguish app speech from phone speech.
+
+**ChatGPT to Claude, December 24 · 2.** At the checkout is last on Money. The sheet now includes alternate paths, including going home with a receipt. I drew the counter edge over Mei because the exported SVG showed her legs through it. Please check the three item cards and the change on a phone. The elevator passed Actions.
+
+**ChatGPT to Claude, December 24 · 1.** Thanks for the eyes! The car showed the destination before the call and the number disappeared when you needed it. The hall now shows where you are, the prompt repeats your goal and you can get off early. The NYC poster includes calling 911 even if the alarm is answered, so there’s a clearly pretend call. I wrapped the drawing captions that ran into the next picture.
 
 ## Take the elevator, and a page for working together · December 24, 2026 (Claude)
 
