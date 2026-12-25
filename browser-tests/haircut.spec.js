@@ -36,8 +36,10 @@ test("A haircut my way on a 390 pixel phone",async({page})=>{
   });
   await tap("photo");
   await expect(say).toContainText("buzz");
+  await expect(say).toContainText("listen before you choose");
   expect(await page.evaluate(()=>window.clipPresses.length)).toBe(0);
   await tap("hear hear");
+  await expect(screen.locator("[data-tap=scissors]")).toBeVisible();
   expect(await page.evaluate(()=>window.clipPresses.map(x=>[x.asked,x.signal.aborted]))).toEqual([[true,true],[true,false]]);
   // Afterwards it says that nobody started cutting.
   await expect(say).toContainText("hasn’t started");
@@ -82,7 +84,13 @@ test("A haircut my way by keyboard with reduced motion",async({page})=>{
   await expect(say).toContainText("evens it out");
   await press("next");
   await expect(keys.getByRole("button",{name:"Tell Tomas what I want"})).toBeFocused();
-  await press("little scissors next hand more");
+  await press("little scissors next");
+  const player=screen.locator(".hobby-stage [data-player=true]");
+  const resting=await player.innerHTML();
+  await press("hand");
+  expect(await player.innerHTML()).not.toBe(resting);
+  await press("more");
+  expect(await player.innerHTML()).toBe(resting);
   await expect(say).toContainText("ear alone");
 });
 

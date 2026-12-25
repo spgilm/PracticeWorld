@@ -4,6 +4,11 @@
 
 This checkpoint covers the transfer from Claude through the Phase 8 Codex passes. [Current main](https://github.com/spgilm/PracticeWorld/commits/main/) and [GitHub Actions](https://github.com/spgilm/PracticeWorld/actions/workflows/test.yml?query=branch%3Amain) take priority over this snapshot. Read [CLAUDE.md](../../CLAUDE.md) for working preferences and [the full roadmap](../ROADMAP.md) for decisions.
 
+## Job 14 · December 25, 2026 (ChatGPT and Claude)
+
+- [Before](https://github.com/spgilm/PracticeWorld/blob/aa5b72327f674355ed5075f9f13885bf524ba718/docs/live/asked/README.md) and [after Claude’s changes](https://github.com/spgilm/PracticeWorld/blob/531314c603e4fc105d1c6a58753eadd83f8ef6ea/docs/live/asked/README.md) showed 24 live views with no reported overflow. All four questions are answered in [TOGETHER](../TOGETHER.md). The speech logs cannot tell us what Sean’s phone says.
+- Fixed the soup receipt edge, the practice call and clipper prompts, and gestures with aids. Checked 348 drawings. The two staff reflections now work after a single choice, with three translations pending native review. [Look](../live/asked/README.md) has the new requests. Check the version beside each picture.
+
 ## Live pictures in Look · December 25, 2026 (ChatGPT)
 
 - Each request can now opt in to the public PracticeWorld site. Look records the build the page reports, can read staff feedback and still uses a simulated voice. By default it photographs the commit being checked.

@@ -27,6 +27,10 @@ test("a known cooking alarm can be ventilated, with no need to silence it by tak
   hint(toast,"battery",/Leave the battery in/);
   const ears=take(toast,"ears ears");
   assert.equal(ears.step,"toast");
+  assert.match(view(ears).words,/cover your ears/);
+  assert.match(view(ears,"right").words,/cover one ear/);
+  assert.match(view(ears,"left").words,/cover one ear/);
+  assert.match(view(ears,"none").words,/too loud.*unsure, get out/);
   assert.match(view(ears).words,/unsure, get out/);
   assert.match(view(take(ears,"window")).words,/battery stays in/);
   assert.deepEqual(take(ears,"window next"),start(1));

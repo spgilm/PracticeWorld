@@ -77,3 +77,21 @@ test("Order at the counter by keyboard with reduced motion",async({page})=>{
   await press("time ready order soup go next ask other next leave leave");
   await expect(say).toContainText("decide to leave");
 });
+
+test("the whole soup receipt asks for soup, even at the edge nearest the salad",async({page})=>{
+  await page.setViewportSize({width:320,height:844});
+  const screen=page.locator("dialog.order-counter[open]");
+  await screen.locator(".trip-rounds summary").tap();
+  await screen.getByRole("button",{name:/That’s not mine/}).tap();
+  const slip=screen.locator(".hobby-stage text").filter({hasText:/^Soup$/}).locator("..");
+  await slip.scrollIntoViewIfNeeded();
+  await expect(slip).toBeInViewport({ratio:1});
+  const bounds=await slip.boundingBox();
+  const tell=await screen.locator("[data-tap=tell]").boundingBox();
+  expect(bounds.x).toBeGreaterThanOrEqual(tell.x);
+  expect(bounds.x+bounds.width).toBeLessThanOrEqual(tell.x+tell.width);
+  expect(bounds.y).toBeGreaterThanOrEqual(tell.y);
+  expect(bounds.y+bounds.height).toBeLessThanOrEqual(tell.y+tell.height);
+  await page.touchscreen.tap(bounds.x+bounds.width-10,bounds.y+bounds.height*0.75);
+  await expect(screen.locator(".hobby-say")).toContainText("the soup you ordered");
+});

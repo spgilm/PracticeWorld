@@ -60,6 +60,13 @@ const avatarPalettes = Object.freeze({
 });
 const outfitColors = Object.freeze({teal:"#286c62",blue:"#385a93",plum:"#85476d",gold:"#94601e",work:"#2f4f6f",sports:"#b23a3a",dressy:"#26262e",winter:"#2f6b4a",summer:"#e07a5f",weekend:"#4a6d94"});
 
+/** Which hands the drawing can move without letting go of an aid or changing an arm. */
+function characterGestureHands({mobility, accessory, arms} = avatarKit.sanitize(globalThis.practiceAvatarProfile)) {
+  if (["walker","crutches"].includes(mobility) || ["device","board"].includes(accessory)) return "none";
+  if (["cane","guide-dog"].includes(accessory)) return arms === "short-arm" ? "none" : "left";
+  return arms === "short-arm" ? "right" : "both";
+}
+
 /**
  * Draw a full-body character from a finite authored palette.
  * @param {string} name Authored character identity.
@@ -126,21 +133,26 @@ function characterIllustration(name, pose = "listening", outfit, draft, doing) {
   const accessory=traits.accessory;
   if(accessory && accessory!=="none")svg.dataset.accessory=accessory;
   // Someone who already uses their hands (a talk device, a board) keeps them there. A cane or a guide dog keeps its side.
-  const walkAid=traits.mobility==="walker"||traits.mobility==="crutches";
-  const handsFull=accessory==="device"||accessory==="board"||walkAid;
-  const busy=characterProps.known(doing)&&!handsFull?doing:null, both=busy&&characterProps.twoHands.has(busy)&&!["cane","guide-dog"].includes(accessory)&&traits.arms!=="short-arm";
-  const busyRight=!["cane","guide-dog"].includes(accessory);
+  const hands=characterGestureHands(traits);
+  const busyRight=hands!=="left";
+  const shorter=traits.arms==="short-arm";
+  const busy=characterProps.known(doing)&&hands!=="none"?doing:null;
+  const both=busy&&characterProps.twoHands.has(busy)&&hands==="both";
   if(busy) svg.dataset.doing=busy;
   // "up|hip" gives each arm its own pose, for movement (movement.js). "rest" is an arm that hangs down.
-  const pair=typeof doing==="string"&&doing.includes("|")?doing.split("|").map(d=>characterProps.poses.includes(d)?d:"rest"):null;
+  const pair=typeof doing==="string"&&doing.includes("|")?doing.split("|").map((d,i)=>characterProps.poses.includes(d)&&!(i===0&&shorter)?d:"rest"):null;
   const mirrored=(art,right)=>right?`<g transform="translate(240 0) scale(-1 1)">${art}</g>`:art;
-  const busyArms=busy?[...(both?[false,true]:[busyRight])].map(right=>mirrored(characterProps.arm(busy,skin,shirt,top!=="tee"),right)).join("")+"":pair?pair.map((d,i)=>d==="rest"?"":mirrored(characterProps.arm(d,skin,shirt,top!=="tee"),i===1)).join(""):"";
+  // A prosthetic hand keeps its color when someone covers their ears or picks something up.
+  const handColor=right=>!right&&traits.arms==="prosthetic-arm"?"#8d9aa8":skin;
+  const raised=(pose,right)=>mirrored(characterProps.arm(pose,handColor(right),shirt,top!=="tee"),right);
+  const busyArms=busy?(both?raised(busy,false)+raised(busy,true):raised(busy,busyRight))
+    :pair?pair.map((d,i)=>d==="rest"?"":raised(d,i===1)).join(""):"";
   const isBusy=right=>pair?pair[right?1:0]!=="rest":busy&&(both||right===busyRight);
   // Draw paired limbs in local coordinates so the sleeve follows the speaking hand.
   function arm(right){
     // A shorter arm ends below the sleeve. A prosthetic arm has a gray forearm and hand.
-    if(!right&&traits.arms==="short-arm") return `<path fill="${skin}" d="M20 210Q14 246 34 250Q54 250 56 216Z"/><path fill="${shirt}" d="M62 135Q33 140 27 169L15 211L58 224L74 166Z"/><path fill="#081d34" opacity=".28" d="M17 206L59 218L58 224L15 211Z"/>`;
-    const hand=!right&&traits.arms==="prosthetic-arm"?"#8d9aa8":skin;
+    if(!right&&shorter) return `<path fill="${skin}" d="M20 210Q14 246 34 250Q54 250 56 216Z"/><path fill="${shirt}" d="M62 135Q33 140 27 169L15 211L58 224L74 166Z"/><path fill="#081d34" opacity=".28" d="M17 206L59 218L58 224L15 211Z"/>`;
+    const hand=handColor(right);
     return `<g transform="${right?"translate(240 0) scale(-1 1)":"translate(0 0)"}">
       <g class="${right?"avatar-gesture":"resting-arm"}">
        <path fill="${hand}" d="M46 169L24 222Q15 243 17 264L21 337Q12 370 28 388Q38 397 41 383L38 360Q48 375 48 363L41 333L49 253L68 184Z"/>

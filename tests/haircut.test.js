@@ -47,9 +47,19 @@ test("a hand signal stops the haircut before anyone asks about a break",()=>{
     for(const choice of ["rest","headphones","more"]){
       const end=take(paused,choice);
       assert.match(view(end).words,choice==="more"?/ear alone/:/ready/);
+      if(choice==="headphones") assert.equal(view(end).message,"I’ll let you know when I’m ready.");
       assert.deepEqual(take(end,"next"),start(2));
     }
   }
+});
+test("the stop card works without raising a hand or choosing a break",()=>{
+  const ear=start(1);
+  assert.match(choose(ear,"still",true).note,/stop card/);
+  const paused=choose(ear,"hand",true).state;
+  assert.equal(paused.step,"pause");
+  assert.match(view(paused).words,/stop card\. Tomas stops/);
+  assert.match(view(choose(ear,"stop",true).state).words,/You say stop/);
+  for(const choice of ["rest","headphones","more"]) assert.equal(take(paused,choice).ending,choice);
 });
 test("a polite answer does not agree to more cutting",()=>{
   for(const reply of ["fine","say"]){

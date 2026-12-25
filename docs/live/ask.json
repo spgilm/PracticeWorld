@@ -1,14 +1,14 @@
 [
-  {"picture":"cafe-receipt","live":true,"open":"tile:order-counter","press":[".trip-rounds summary","That’s not mine"],"width":320,"larger":true},
-  {"picture":"cafe-allergy-card","live":true,"open":"tile:order-counter","press":[".trip-rounds summary","What’s in it?","Words I can use"],"width":320,"listen":true,"larger":true},
-  {"picture":"cafe-allergy-chair","live":true,"open":"tile:order-counter","press":[".trip-rounds summary","What’s in it?","[data-tap=hope]"],"width":320,"listen":true,"mobility":"power-chair"},
-  {"picture":"cafe-table-chair","live":true,"open":"tile:order-counter","press":["[data-tap=order]","[data-tap=soup]","[data-tap=here]"],"width":390,"mobility":"power-chair"},
-  {"picture":"cafe-table-seat","live":true,"open":"tile:order-counter","press":["[data-tap=order]","[data-tap=salad]","[data-tap=here]"],"width":320,"larger":true,"dark":true},
-  {"picture":"alarm-ears","live":true,"open":"tile:smoke-alarm","press":["[data-tap=ears]"],"width":320,"larger":true,"contrast":true,"mobility":"power-chair"},
-  {"picture":"alarm-outside","live":true,"open":"tile:smoke-alarm","press":[".trip-rounds summary","Real smoke","[data-tap=out]"],"width":320,"larger":true},
-  {"picture":"salon-still-choosing","live":true,"open":"tile:haircut","press":["[data-tap=photo]","[data-tap=hear]"],"width":320,"larger":true,"mobility":"power-chair"},
-  {"picture":"salon-ear","live":true,"open":"tile:haircut","press":[".trip-rounds summary","That’s too much"],"width":320,"larger":true},
-  {"picture":"salon-hand-headphones","live":true,"open":"tile:haircut","press":[".trip-rounds summary","That’s too much","[data-tap=hand]","[data-tap=headphones]"],"width":390,"mobility":"power-chair"},
-  {"picture":"casey-choices","live":true,"open":"academy","press":["[data-course=scams]","[data-page=practice]",".academy-practice .lesson-answer:first-child"],"width":320,"larger":true},
-  {"picture":"care-walk","live":true,"open":"academy","press":["[data-course=personal-care]"],"width":320,"larger":true}
+  {"picture":"order-slip","open":"tile:order-counter","press":[".trip-rounds summary","That’s not mine"],"width":320,"larger":true,"mobility":"power-chair"},
+  {"picture":"order-card","open":"tile:order-counter","press":[".trip-rounds summary","What’s in it?","Words I can use","Read aloud"],"width":320,"larger":true,"listen":true},
+  {"picture":"alarm-standing","open":"tile:smoke-alarm","press":["[data-tap=ears]"],"width":320,"larger":true,"contrast":true,"arms":"prosthetic-arm"},
+  {"picture":"alarm-power","open":"tile:smoke-alarm","press":["[data-tap=ears]"],"width":390,"arms":"prosthetic-arm","mobility":"power-chair","dark":true},
+  {"picture":"alarm-practice","open":"tile:smoke-alarm","press":["[data-tap=ears]","[data-tap=out]"],"width":320,"mobility":"power-chair","larger":true},
+  {"picture":"salon-tools","open":"tile:haircut","press":["[data-tap=photo]"],"width":320,"mobility":"power-chair","larger":true},
+  {"picture":"salon-echo","open":"tile:haircut","press":["[data-tap=photo]","[data-tap=hear]"],"width":320,"mobility":"power-chair","listen":true,"waitFor":"Tomas hasn’t started"},
+  {"picture":"salon-scissors","open":"tile:haircut","press":["[data-tap=photo]","[data-tap=hear]","[data-tap=scissors]"],"width":320,"mobility":"power-chair","larger":true},
+  {"picture":"salon-signal","open":"tile:haircut","press":[".trip-rounds summary","That’s too much","[data-tap=hand]"],"width":320,"mobility":"power-chair","larger":true,"arms":"short-arm"},
+  {"picture":"salon-walker","open":"tile:haircut","press":[".trip-rounds summary","That’s too much","[data-tap=hand]"],"width":390,"mobility":"walker"},
+  {"picture":"care-return","open":"academy","press":["[data-course=personal-care]",".academy-walk button","[data-tap=stop]","[aria-label^=\"Close\" i],button:text-is(\"×\"),[title^=\"Close\" i]"],"width":320,"larger":true,"waitFor":"How could you tell Tomas to stop?"},
+  {"picture":"meal-return","open":"academy","press":["[data-course=mealtime]",".academy-walk button","[data-tap=time]","[aria-label^=\"Close\" i],button:text-is(\"×\"),[title^=\"Close\" i]"],"width":390,"larger":true,"waitFor":"What would you like Morgan to do while you decide?"}
 ]

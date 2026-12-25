@@ -8,9 +8,11 @@ const haircutTrip = (() => {
     const intro = { photo: "You show Tomas a picture.", say: "You say what you want.", little: "You ask for a small trim." }[method];
     const words = {
       style: "Tomas asks, “What would you like today?”",
-      tools: intro + " “Can I use the clippers? They make a low buzz.”",
+      tools: intro + " “Can I use the clippers?” Hear buzz lets you listen before you choose.",
       ear: "Tomas bends your ear. You don’t like it. How can you let him know?",
-      pause: (signal === "hand" ? "You raise your hand. " : "You say stop. ") + "Tomas stops. “Sorry. Do you want a break?”",
+      pause:
+        (signal === "card" ? "You show the stop card. " : signal === "hand" ? "You raise your hand. " : "You say stop. ") +
+        "Tomas stops. “Sorry. Do you want a break?”",
       short: "Your hair is shorter than you wanted. What do you want to say?",
       finish: (fine ? "“Are you sure?” Tomas asks. " : "Tomas listens. ") + "“I can even it out. Or shall we stop here?”",
       done: {
@@ -30,12 +32,12 @@ const haircutTrip = (() => {
       pause: "I need a break. I’ll tell you when I’m ready.",
       short: "That’s shorter than I wanted.",
       finish: "Please stop here. No more cutting.",
-      done: ending === "headphones" ? "I’ll raise my hand if I need you to stop." : undefined
+      done: ending === "headphones" ? "I’ll let you know when I’m ready." : undefined
     }[step];
     return { words, message, last: round === 2 };
   }
   /** A preview leaves the choice open. A polite answer never counts as permission to keep cutting. */
-  function choose(state, id) {
+  function choose(state, id, useCard = false) {
     const go = (step, changes) => ({ state: { ...state, step, ...changes } }),
       stay = note => ({ state, note }),
       done = ending => go("done", { ending });
@@ -48,8 +50,11 @@ const haircutTrip = (() => {
         if (id === "yes" || id === "scissors") return done(id);
         break;
       case "ear":
-        if (id === "still") return stay("You can ask him to stop. You can raise your hand.");
-        if (id === "stop" || id === "hand") return go("pause", { signal: id });
+        if (id === "still")
+          return stay(
+            useCard ? "You can ask him to stop. You can show the stop card." : "You can ask him to stop. You can raise your hand."
+          );
+        if (id === "stop" || id === "hand") return go("pause", { signal: id === "hand" && useCard ? "card" : id });
         break;
       case "pause":
         if (["rest", "headphones", "more"].includes(id)) return done(id);

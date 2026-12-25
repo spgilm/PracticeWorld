@@ -32,6 +32,24 @@ test("a request that can't work is explained, and the rest goes on",()=>{
   assert.equal(L.clean(Array.from({length:14},(_,i)=>({picture:"p"+i,open:"tile:a"}))).asks.length,12);
 });
 
+test("Look can show an arm choice with or without a chair",()=>{
+  const {asks}=L.clean(["short-arm","prosthetic-arm","other"].map((arms,i)=>({picture:"arm-"+i,open:"tile:smoke-alarm",arms,mobility:i===1?"power-chair":""})));
+  assert.deepEqual(asks.map(a=>[a.arms,a.mobility]),[["short-arm",""],["prosthetic-arm","power-chair"],["",""]]);
+  const report=L.answer({ask:asks[1],seen:{title:"The smoke alarm",words:"",areas:[]},said:[]});
+  assert.match(report,/power chair, a prosthetic arm/);
+});
+
+test("waiting for a reply does not turn expected words into heard or seen words",()=>{
+  const {asks}=L.clean([{picture:"clippers",open:"tile:haircut",waitFor:"  Tomas hasn’t started  "},{picture:"plain",open:"academy",waitFor:1}]);
+  assert.equal(asks[0].waitFor,"Tomas hasn’t started");
+  assert.equal(asks[1].waitFor,"");
+  const report=L.answer({ask:asks[0],seen:{title:"A haircut my way",words:"Can I use the clippers?",areas:[]},said:["Didn't see the expected words."]});
+  assert.match(report,/Expected after the last press: “Tomas hasn’t started”/);
+  assert.match(report,/Didn't see the expected words/);
+  assert.match(report,/The words: Can I use the clippers/);
+  assert.match(report,/asked the voice for nothing/);
+});
+
 test("the answer can be read without the picture",()=>{
   const {asks}=L.clean([{picture:"table",open:"tile:join-in",press:["[data-tap=over]"],width:320,larger:true,mobility:"power-chair"}]);
   const words=L.answer({ask:asks[0],seen:{title:"Join a group",words:"You’re at the table.",areas:["Hi 60×80"],focus:""},said:[]});

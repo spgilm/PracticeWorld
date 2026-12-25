@@ -18,6 +18,8 @@ function openHaircut(round) {
   unavailable.hidden = true;
   side.append(title, unavailable);
 
+  // A picture of a hand can give the same stop signal while both hands stay on a walker.
+  const useCard = characterGestureHands() === "none";
   let state = trip.start(round),
     began = false;
   const tap = (id, name, tag, x, w, y = 128) => ({ id, name, tag, x, w, y, h: 428 - y, ty: 388 });
@@ -48,7 +50,7 @@ function openHaircut(round) {
       case "ear":
         return [
           tap("stop", "Say stop", "Stop", 9, 165, 208),
-          tap("hand", "Raise my hand", "My hand", 195, 250, 228),
+          tap("hand", useCard ? "Show the stop card" : "Raise my hand", useCard ? "Card" : "My hand", 195, 250, 228),
           tap("still", "Hold still", "Hold still", 457, 255, 227)
         ];
       case "pause":
@@ -121,7 +123,8 @@ function openHaircut(round) {
         base + spoken("Clippers?", 239) + example(scissors, 274, 240, 0.79) + example(clippers, 461, 240, 0.78) + (sampled ? cardBuzz : "")
       );
     if (step === "ear") return base + example(hand, 376, 247, 0.72) + bubble("Stop!", 14, 5, 168, 119, chair ? 116 : 84);
-    if (step === "pause") return base + spoken("A break?", 216) + example(phones, 351, 245, 0.91);
+    if (step === "pause")
+      return base + spoken("A break?", 216) + example(phones, 351, 245, 0.91) + (signal === "card" ? example(hand, 205, 78, 0.56) : "");
     if (step === "short") return base + bubble("Too short.", 197, 6, 262, 128, 120) + example(scissors, 328, 242, 0.82);
     if (step === "finish")
       return base + spoken(fine ? "Are you sure?" : "Even it out?", fine ? 304 : 271) + example(scissors, 317, 242, 0.85);
@@ -168,7 +171,7 @@ function openHaircut(round) {
   /** Opening a round or reading a request is not a choice in the scene. */
   function act(id) {
     stopSample();
-    const next = trip.choose(state, id);
+    const next = trip.choose(state, id, useCard);
     if (next.preview) {
       sampled = true;
       show();

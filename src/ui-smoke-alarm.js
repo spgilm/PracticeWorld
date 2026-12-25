@@ -23,6 +23,7 @@ function openSmokeAlarm() {
   link.rel = "noopener noreferrer";
   source.append(link);
   side.append(source);
+  const hands = characterGestureHands();
   let state = trip.start(),
     began = false;
   const tap = (id, name, tag, x, w, y = 128) => ({ id, name, tag, x, w, y, h: 428 - y, ty: 388 });
@@ -40,7 +41,14 @@ function openSmokeAlarm() {
     switch (state.step) {
       case "toast":
         return [
-          tap("ears", "Cover my ears", "Ears", 5, 147, 145),
+          tap(
+            "ears",
+            hands === "none" ? "Show that it’s too loud" : hands === "both" ? "Cover my ears" : "Cover one ear",
+            "Ears",
+            5,
+            147,
+            145
+          ),
           tap("window", "Open the window", "Window", 158, 188, 5),
           tap("battery", "Take the battery out", "Battery", 351, 192, 10),
           tap("out", "Get outside if I’m unsure", "Go out", 548, 167, 94)
@@ -176,7 +184,7 @@ function openSmokeAlarm() {
         air +
         alarm(487, clear ? 0 : 3) +
         (ears && !clear ? covering : player) +
-        (ears && !clear ? hobbyPlay.bubble("Loud!", 9, 8, 152, 78, 118) : "")
+        (ears && !clear ? hobbyPlay.bubble("Loud!", 9, 8, 152, 78, hobbyPlay.playerWheels() ? 118 : 86) : "")
       );
     }
     if (round === 1)
@@ -203,7 +211,7 @@ function openSmokeAlarm() {
 
   /** Keep the spoken step, request card and picture together when switching rounds. */
   function show() {
-    const v = trip.view(state);
+    const v = trip.view(state, hands);
     sealed.hidden = state.round !== 2;
     title.textContent = state.round + 1 + " of " + trip.rounds.length + " · " + trip.rounds[state.round];
     if (v.last && state.step === "done") side.append(story);

@@ -7,7 +7,10 @@
  * One request: { "picture": "a-name", "open": "tile:join-in", "press": ["[data-tap=go]", "Words I can use"] }
  *   open   a screen, by its name in browser-tests/routes.js ("tile:…", "page:…", "fn:…", "deep:…")
  *   press  what to press after that, in order: a selector, or the last words of a button
- *   width, height   390 by 844 when left out    larger, contrast, dark   true or false    mobility   "wheelchair" or "power-chair"
+ *   waitFor         words that appear after the last press, e.g. "Tomas hasn’t started" after the clipper sample
+ *   width, height   390 by 844 when left out    larger, contrast, dark   true or false
+ *   mobility        "wheelchair", "power-chair", "walker" or "crutches"
+ *   arms            "short-arm" or "prosthetic-arm", with or without a chair
  *   listen          true turns Listen on first
  *   live            true opens the public PracticeWorld site. Its own build ID goes beside the picture.
  *                   A push can take pictures before Render has deployed it. Leave this off to see changes on that push.
@@ -35,6 +38,7 @@ function clean(list) {
         picture,
         open: a.open,
         press: (Array.isArray(a.press) ? a.press : []).map(String).slice(0, 40),
+        waitFor: typeof a.waitFor === "string" ? a.waitFor.trim().slice(0, 160) : "",
         width: size(a.width, 320, 1400, 390),
         height: size(a.height, 480, 1600, 844),
         larger: a.larger === true,
@@ -42,7 +46,8 @@ function clean(list) {
         dark: a.dark === true,
         live: a.live === true,
         listen: a.listen === true,
-        mobility: ["wheelchair", "power-chair"].includes(a.mobility) ? a.mobility : ""
+        arms: ["short-arm", "prosthetic-arm"].includes(a.arms) ? a.arms : "",
+        mobility: ["wheelchair", "power-chair", "walker", "crutches"].includes(a.mobility) ? a.mobility : ""
       });
   });
   return { asks, wrong };
@@ -114,10 +119,15 @@ async function picture(context, ask, folder) {
   await page.goto(ask.live ? LIVE + "/" : "http://127.0.0.1:8000/", { timeout: 20000, waitUntil: "domcontentloaded" });
   await page.waitForFunction(() => typeof openSearch === "function");
   const from = source(ask.live, page.url(), await page.evaluate(() => globalThis.practiceBuild?.commit));
-  await page.evaluate(({ larger, contrast, mobility }) => {
+  await page.evaluate(({ larger, contrast, mobility, arms }) => {
     if (larger) document.getElementById("large").click();
     if (contrast) document.body.classList.add("high-contrast-play");
-    if (mobility) globalThis.practiceAvatarProfile = { ...avatarKit.sanitize(globalThis.practiceAvatarProfile), mobility };
+    if (mobility || arms)
+      globalThis.practiceAvatarProfile = avatarKit.sanitize({
+        ...globalThis.practiceAvatarProfile,
+        ...(mobility ? { mobility } : {}),
+        ...(arms ? { arms } : {})
+      });
   }, ask);
   if (ask.listen) await page.locator("#audio-start").click();
   const opened = await routes.open(page, ask.open);
@@ -135,6 +145,16 @@ async function picture(context, ask, folder) {
       break;
     }
   }
+  // Some replies wait for a sound to finish. Keep the picture even if the reply never comes.
+  if (ask.waitFor && !said.length) {
+    const dialog = page.locator("dialog[open]").last();
+    const where = (await dialog.count()) ? dialog : page.locator("#screen");
+    try {
+      await where.getByText(ask.waitFor).first().waitFor({ state: "visible", timeout: 4000 });
+    } catch {
+      said.push("Didn't see the expected words: “" + ask.waitFor + "”.");
+    }
+  }
   await page.waitForTimeout(300);
   await page.screenshot({ path: require("node:path").join(folder, ask.picture + ".jpg"), type: "jpeg", quality: 72 });
   const seen = await page.evaluate(() => {
@@ -143,7 +163,11 @@ async function picture(context, ask, folder) {
       title: top.querySelector("h2")?.textContent || "",
       words:
         top.querySelector(".hobby-say, .trip-phrase")?.textContent ||
-        [...top.querySelectorAll(".academy-practice :is(.lesson-feedback,.lesson-prompt,.lesson-outcome)")]
+        [
+          ...top.querySelectorAll(
+            ".academy-practice :is(.lesson-feedback,.lesson-prompt,.lesson-outcome), .academy-walk-after:not([hidden]) > p"
+          )
+        ]
           .map(line => line.textContent)
           .join(" "),
       areas: [...top.querySelectorAll("[data-tap]")].map(g => {
@@ -173,7 +197,8 @@ function answer({ ask, seen, said, from }) {
     ask.contrast && "high contrast",
     ask.dark && "dark look",
     ask.listen && "Listen on",
-    ask.mobility && "the player uses a " + ask.mobility.replace("-", " ")
+    ask.mobility && (ask.mobility === "crutches" ? "the player uses crutches" : "the player uses a " + ask.mobility.replace("-", " ")),
+    ask.arms && (ask.arms === "short-arm" ? "one shorter arm" : "a prosthetic arm")
   ].filter(Boolean);
   const lines = [
     `${how.join(", ")}. Opened \`${ask.open}\`` +
@@ -181,6 +206,7 @@ function answer({ ask, seen, said, from }) {
       "."
   ];
   if (from) lines.unshift("Picture from " + from + ".");
+  if (ask.waitFor) lines.push("Expected after the last press: “" + ask.waitFor + "”.");
   if (seen.words) lines.push("The words: " + seen.words);
   if (seen.areas.length) lines.push("Touch areas in pixels: " + seen.areas.join(" · "));
   if (seen.focus) lines.push("Focus is on: " + seen.focus);

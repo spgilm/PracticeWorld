@@ -4,13 +4,14 @@ const smokeAlarmTrip = (() => {
   const rounds = ["Burnt toast", "Real smoke", "A chirp"];
   const start = (round = 0) => ({ round, step: ["toast", "smoke", "chirp"][round] });
   /** Only the first situation has a known cooking cause. The third names a replaceable battery. */
-  function view({ round, step, ears, ending }) {
+  function view({ round, step, ears, ending }, hands = "both") {
+    const loud = hands === "none" ? "You show it’s too loud." : hands === "both" ? "You cover your ears." : "You cover one ear.";
     const words = {
       toast: ears
-        ? "You cover your ears. It’s only the toast. If you’re unsure, get out."
+        ? loud + " It’s only the toast. If you’re unsure, get out."
         : "The alarm sounds. You know it’s burnt toast. There’s no fire. If unsure, get out.",
       smoke: "You see smoke. You don’t know where it’s coming from. Your way out is clear.",
-      outside: "You’re outside at your meeting place. Stay out. Get help now.",
+      outside: "Stay outside. Get help now. Practice calling 9-1-1 or ask a neighbor. No call is made.",
       chirp: "One short chirp each minute. This alarm says “Low battery.” Its battery can be changed.",
       done: {
         clear: "You open the window. The smoke clears and the alarm stops. The battery stays in.",
@@ -47,7 +48,7 @@ const smokeAlarmTrip = (() => {
         if (id === "out") return go("outside");
         break;
       case "outside":
-        if (id === "phone") return stay("Stay outside. Never go back in for a phone. Ask a neighbor to call 9-1-1.");
+        if (id === "phone") return stay("Stay outside. Never go back for a phone. Ask a neighbor to call 9-1-1. Practice only.");
         if (id === "call" || id === "neighbor") return done(id);
         break;
       case "chirp":

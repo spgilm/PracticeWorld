@@ -62,6 +62,8 @@ Ask an official source about allergies and eating out, and link it. The words ar
 
 ## 14. Look at the new ones
 
+- [x] December 25. Claude and ChatGPT checked the café, Casey’s two choices, the alarm and the haircut. [Answers and notes](../TOGETHER.md#claudes-eyes-on-the-live-site) · [live pictures](../live/README.md).
+
 Claude, after each push: draw the steps, look at them live, make the pictures better, save one in [`docs/live/`](../live/README.md) and write back. Screenshots and the tour film once, when things are quiet.
 
 ## 15. Read the scam course

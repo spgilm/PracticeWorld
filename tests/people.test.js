@@ -25,7 +25,22 @@ test("hands over the ears are drawn in front of the head, also in a chair",()=>{
     const head=art.indexOf("M80 79Q64 68"); assert.ok(head>0,"the ears are part of the face");
     assert.ok(art.indexOf("hands-on-ears")>head,mobility);
   }
-  assert.equal(figure({mobility:"walker"},"ears").dataset.doing,undefined,"hands stay on a walker");
+  for(const traits of [{mobility:"walker"},{mobility:"crutches"},{accessory:"board"},{accessory:"device"}]){
+    assert.equal(figure(traits,"ears").dataset.doing,undefined,"hands stay on the aid");
+    assert.equal(figure(traits,"wave").dataset.doing,undefined,"use the stop card");
+  }
+});
+test("a gesture keeps the player's own arms, including with a power chair or cane",()=>{
+  for(const mobility of ["walking","wheelchair","power-chair"]){
+    const ears=arms=>figure({mobility,arms},"ears").innerHTML.split("hands-on-ears")[1];
+    assert.match(ears("prosthetic-arm"),/fill="#8d9aa8"/,mobility);
+    assert.doesNotMatch(ears("both"),/fill="#8d9aa8"/,mobility);
+    const short=figure({mobility,arms:"short-arm"},"up|hip").innerHTML;
+    assert.ok(short.includes("M20 210Q14 246"),mobility);
+  }
+  const cane=figure({arms:"short-arm",accessory:"cane"},"ears");
+  assert.ok(cane.innerHTML.includes("M20 210Q14 246"));
+  assert.equal(cane.dataset.doing,undefined);
 });
 test("a service dog can sit beside a wheelchair, and close-ups move with where the head is",()=>{
   const dog=figure({mobility:"wheelchair",accessory:"service-dog"}); assert.match(dog.innerHTML,/service-dog/); assert.equal(dog.attrs.overflow,"visible");

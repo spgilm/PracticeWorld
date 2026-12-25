@@ -28,10 +28,18 @@ test("The smoke alarm on a 390 pixel phone",async({page})=>{
   }
   await tap("battery");
   await expect(say).toContainText("Leave the battery in");
-  await tap("ears window next find");
+  const player=screen.locator(".hobby-stage [data-player=true]");
+  await tap("ears");
+  await expect(player.locator(".hands-on-ears")).toBeVisible();
+  await expect(screen.locator("[data-tap=out]")).toBeVisible();
+  await tap("window next find");
   await expect(say).toContainText("Get out now");
-  await tap("things out phone");
+  await tap("things out");
+  await expect(screen.locator("[data-tap=call]")).toBeVisible();
+  await expect(say).toContainText("No call is made");
+  await tap("phone");
   await expect(say).toContainText("Stay outside");
+  await expect(say).toContainText("Practice only");
   await tap("call");
   await screen.getByRole("button",{name:"Words I can use"}).tap();
   const card=page.locator("dialog.trip-card[open]");

@@ -28,16 +28,16 @@ const walkFirst = (() => {
       "haircut",
       "A haircut my way",
       "openHaircut",
-      "How did Tomas know he should stop?",
-      "You showed him, and he stopped right away. Agree on a signal with the person before you help them wash or dress.",
+      "How could you tell Tomas to stop?",
+      "A word, a raised hand or a card can mean stop. Before you help someone wash or dress, agree on a signal. Stop as soon as they use it.",
       1
     ),
     mealtime: trip(
       "order-counter",
       "Order at the counter",
       "openOrder",
-      "Who decided what you would order?",
-      "You did. Read the dining plan before you go out, so that the person can choose from food that fits it."
+      "What would you like Morgan to do while you decide?",
+      "Read the dining plan before you go out. Give the person time to ask questions and choose food that fits their plan."
     ),
     "money-help": trip(
       "pay-checkout",

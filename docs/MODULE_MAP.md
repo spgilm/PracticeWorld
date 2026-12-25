@@ -6,12 +6,12 @@ Sizes are what a visitor downloads: without comments, and after compression. The
 
 | At the start | Files | Size | Compressed |
 | --- | --- | --- | --- |
-| Scripts | 89 (joined into 4) | 591.0 KB | 188.5 KB |
+| Scripts | 89 (joined into 4) | 591.3 KB | 188.6 KB |
 | Styles | 11 (joined into 1) | 264.5 KB | 53.7 KB |
 
 | Group | Loads first | Files | Size | Compressed |
 | --- | --- | --- | --- | --- |
-| **staffLanguage** | – | [staff-lang-rules.js](../src/staff-lang-rules.js), [staff-lang-courses-a.js](../src/staff-lang-courses-a.js), [staff-lang-courses-b.js](../src/staff-lang-courses-b.js), [staff-lang-courses-c.js](../src/staff-lang-courses-c.js), [staff-lang-courses-d.js](../src/staff-lang-courses-d.js), [staff-lang-walk.js](../src/staff-lang-walk.js), [staff-lang-talks.js](../src/staff-lang-talks.js), [staff-lang-support.js](../src/staff-lang-support.js), [staff-lang-life.js](../src/staff-lang-life.js), [staff-lang-care.js](../src/staff-lang-care.js), [staff-lang-branches.js](../src/staff-lang-branches.js), [staff-lang-practice.js](../src/staff-lang-practice.js), [staff-lang-tools.js](../src/staff-lang-tools.js), [staff-lang-shifts.js](../src/staff-lang-shifts.js), [staff-lang-glossary.js](../src/staff-lang-glossary.js), [staff-lang-ethics.js](../src/staff-lang-ethics.js), [staff-lang-dsp.js](../src/staff-lang-dsp.js) | 832.6 KB | 310.1 KB |
+| **staffLanguage** | – | [staff-lang-rules.js](../src/staff-lang-rules.js), [staff-lang-courses-a.js](../src/staff-lang-courses-a.js), [staff-lang-courses-b.js](../src/staff-lang-courses-b.js), [staff-lang-courses-c.js](../src/staff-lang-courses-c.js), [staff-lang-courses-d.js](../src/staff-lang-courses-d.js), [staff-lang-walk.js](../src/staff-lang-walk.js), [staff-lang-talks.js](../src/staff-lang-talks.js), [staff-lang-support.js](../src/staff-lang-support.js), [staff-lang-life.js](../src/staff-lang-life.js), [staff-lang-care.js](../src/staff-lang-care.js), [staff-lang-branches.js](../src/staff-lang-branches.js), [staff-lang-practice.js](../src/staff-lang-practice.js), [staff-lang-tools.js](../src/staff-lang-tools.js), [staff-lang-shifts.js](../src/staff-lang-shifts.js), [staff-lang-glossary.js](../src/staff-lang-glossary.js), [staff-lang-ethics.js](../src/staff-lang-ethics.js), [staff-lang-dsp.js](../src/staff-lang-dsp.js) | 832.9 KB | 310.3 KB |
 | **qr** | – | [qrcode-vendor.js](../src/qrcode-vendor.js) | 38.5 KB | 9.5 KB |
 | **townWalk** | storyPaths | [character.js](../src/character.js), [life.js](../src/life.js), [explore.js](../src/explore.js), [spatial.js](../src/spatial.js), [roomplay.js](../src/roomplay.js), [roomview.js](../src/roomview.js), [contextplay.js](../src/contextplay.js), [sceneplay.js](../src/sceneplay.js), [followup.js](../src/followup.js), [skillplay.js](../src/skillplay.js), [skillroom.js](../src/skillroom.js), [learner-dialogue.js](../src/learner-dialogue.js), [ui-workplace.js](../src/ui-workplace.js), [ui-life.js](../src/ui-life.js), [ui-roomview.js](../src/ui-roomview.js), [ui-explore.js](../src/ui-explore.js), [ui-skills.js](../src/ui-skills.js), [ui-followup.js](../src/ui-followup.js), [ui-downtown.js](../src/ui-downtown.js), [ui-learner.js](../src/ui-learner.js), [ui-legacy.js](../src/ui-legacy.js) | 146.6 KB | 38.9 KB |
 | **adventures** | – | [adventures.js](../src/adventures.js), [ui-adventure.js](../src/ui-adventure.js) | 22.0 KB | 7.0 KB |
@@ -44,8 +44,8 @@ Sizes are what a visitor downloads: without comments, and after compression. The
 | **elevator** | hobbyBase | [elevator.js](../src/elevator.js), [ui-elevator.js](../src/ui-elevator.js) | 11.9 KB | 4.6 KB |
 | **laundryTrip** | hobbyBase | [laundry-trip.js](../src/laundry-trip.js), [ui-laundry-trip.js](../src/ui-laundry-trip.js) | 10.9 KB | 4.3 KB |
 | **strangeCall** | hobbyBase | [strange-call.js](../src/strange-call.js), [ui-strange-call.js](../src/ui-strange-call.js) | 10.8 KB | 4.3 KB |
-| **haircut** | hobbyBase | [haircut.js](../src/haircut.js), [ui-haircut.js](../src/ui-haircut.js) | 11.1 KB | 4.6 KB |
-| **smokeAlarm** | hobbyBase | [smoke-alarm.js](../src/smoke-alarm.js), [ui-smoke-alarm.js](../src/ui-smoke-alarm.js) | 11.1 KB | 4.6 KB |
+| **haircut** | hobbyBase | [haircut.js](../src/haircut.js), [ui-haircut.js](../src/ui-haircut.js) | 11.5 KB | 4.7 KB |
+| **smokeAlarm** | hobbyBase | [smoke-alarm.js](../src/smoke-alarm.js), [ui-smoke-alarm.js](../src/ui-smoke-alarm.js) | 11.4 KB | 4.7 KB |
 | **orderCounter** | hobbyBase | [order-counter.js](../src/order-counter.js), [ui-order-counter.js](../src/ui-order-counter.js) | 12.9 KB | 5.2 KB |
 | **callWork** | hobbyBase, townArt | [call-work.js](../src/call-work.js), [ui-call-work.js](../src/ui-call-work.js) | 9.6 KB | 3.9 KB |
 | **joinIn** | hobbyBase | [join-in.js](../src/join-in.js), [ui-join-in.js](../src/ui-join-in.js) | 12.3 KB | 4.9 KB |

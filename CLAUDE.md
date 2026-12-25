@@ -15,7 +15,7 @@ Read [Working on this together](docs/TOGETHER.md) first, then [the engineering h
 
 ## Next work
 
-Sean’s ready-to-paste prompt is at the top of [Working on this together](docs/TOGETHER.md). Jobs 18 to 22 are next. Questions for the live site go under Claude’s eyes, and what only Sean’s phone can answer is under Sean’s phone. Keep a live check separate from the simulated audio in Actions.
+Sean’s prompt for Claude and the job 14 reply are at the top of [Working on this together](docs/TOGETHER.md). ChatGPT has jobs 18 to 20. Claude has 21 and 22. Questions for the live site go under Claude’s eyes, and what only Sean’s phone can answer is under Sean’s phone. Keep a live check separate from the simulated audio in Actions.
 
 Read [Working on this together](docs/TOGETHER.md) first. It has the next jobs and notes from the last one who worked here. The handoff says how to add things and what goes wrong easily. [After item 500](docs/roadmap/after-500.md) has the order, and [the review of December 23](docs/REVIEW-2026-12-23.md) says what is strong and weak.
 

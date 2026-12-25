@@ -5,6 +5,7 @@
  *
  *   node scripts/draw-steps.js elevator            draws steps-elevator.svg and prints every step in words
  *   node scripts/draw-steps.js elevator wheelchair the same for a player who uses a wheelchair (or power-chair)
+ *   node scripts/draw-steps.js smokeAlarm power-chair prosthetic-arm   show how the hands cover the ears
  *   node scripts/draw-steps.js room breakroom      an empty room with a grid, to find where things are
  *
  * It draws and measures. It is not a test run. tests/draw-steps.test.js uses the same measurements in GitHub Actions.
@@ -20,7 +21,12 @@ const TRIPS = {
   haircut: {
     open: "openHaircut",
     presses: "photo scissors next hand rest next say stop",
-    also: ["photo hear scissors", "say yes next stop headphones next fine even", "little scissors next hand more next fine stop"]
+    also: [
+      "photo hear scissors",
+      "say yes next stop headphones next fine even",
+      "little scissors next hand more next fine stop",
+      "photo scissors next hand headphones"
+    ]
   },
   smokeAlarm: {
     open: "openSmokeAlarm",
@@ -136,7 +142,7 @@ for (const name of ["prepend", "remove", "replaceChildren", "addEventListener", 
 Node.prototype.contains = () => false;
 
 /** A small world of its own for the app's files, with the drawing code already in it. */
-function world(mobility) {
+function world(mobility, arms) {
   const page = {
     document: {
       createElementNS: (_, tag) => new Node(tag),
@@ -168,16 +174,16 @@ function world(mobility) {
     "ui-hobby-play"
   ])
     run(`src/${file}.js`);
-  if (mobility)
-    vm.runInContext(`globalThis.practiceAvatarProfile = { ...avatarKit.sanitize({}), mobility: ${JSON.stringify(mobility)} }`, page);
+  if (mobility || arms)
+    vm.runInContext(`globalThis.practiceAvatarProfile = avatarKit.sanitize(${JSON.stringify({ mobility, arms })})`, page);
   return { page, run };
 }
 
 /** Goes through a trip. Each step has its words, its picture and what can be touched. */
-function walk(name, mobility, firstRound) {
+function walk(name, mobility, firstRound, arms) {
   const trip = TRIPS[name],
     loader = require("../src/loader.js"),
-    { page, run } = world(mobility),
+    { page, run } = world(mobility, arms),
     steps = [];
   let act,
     chooseRound,
@@ -294,7 +300,7 @@ function room(kind) {
 
 module.exports = { TRIPS, walk, problems };
 if (require.main === module) {
-  const [, , name, mobility] = process.argv;
+  const [, , name, mobility, arms] = process.argv;
   if (name === "room" && mobility) {
     fs.writeFileSync("steps-room.svg", room(mobility));
     console.log("The room is in steps-room.svg. Look at it, then delete it.");
@@ -304,7 +310,7 @@ if (require.main === module) {
     console.log("Which one? " + Object.keys(TRIPS).join(", "));
     process.exit(1);
   }
-  const steps = walk(name, mobility),
+  const steps = walk(name, mobility, undefined, arms),
     file = `steps-${name}.svg`;
   steps.forEach((s, i) => {
     console.log(

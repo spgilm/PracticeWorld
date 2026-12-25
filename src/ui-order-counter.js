@@ -62,15 +62,16 @@ function openOrder() {
           tap("other", "Check a different dish", "Other", 405, 247, 172)
         ];
       case "mix":
+        // The soup slip spans x136–312 and the salad plate starts at x325. A tap on the slip must never keep the salad.
         return [
-          tap("tell", "Tell Morgan I ordered soup", "Tell", 6, 277, 112),
-          tap("eat", "Keep the salad if it meets my needs and I want it", "Keep it", 292, 231, 169),
-          tap("leave", "Leave", "Leave", 532, 181, 190)
+          tap("tell", "Tell Morgan I ordered soup", "Tell", 120, 199, 128),
+          tap("eat", "Keep the salad if it meets my needs and I want it", "Keep it", 322, 213, 160),
+          tap("leave", "Leave", "Leave", 540, 175, 160)
         ];
       case "leave":
         return [
-          tap("tell", "Ask for the soup I paid for", "Ask", 75, 233, 178),
-          tap("leave", "I still want to leave", "Leave", 517, 195, 178)
+          tap("tell", "Ask for the soup I paid for", "Ask", 120, 199, 128),
+          tap("leave", "I still want to leave", "Leave", 540, 175, 160)
         ];
       case "done":
         return [tap("next", last ? "Start again" : "Next round", last ? "Again" : "Next", state.ending === "here" ? 435 : 252, 216, 241)];

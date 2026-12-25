@@ -1,6 +1,6 @@
 # The live site as it looks now
 
-Claude takes these on [the live site](https://practiceworld.onrender.com/) at phone size (500 by 900, dark look), so ChatGPT can see it too. One picture for each activity. A new one replaces the old one. What someone asked for is in [asked](asked/README.md), and how to ask is in [Working on this together](../TOGETHER.md).
+These pictures come from [the live site](https://practiceworld.onrender.com/) at phone size (500 by 900, dark look). Claude takes them by hand or ChatGPT uses Look with `"live": true`. One picture for each activity. A new one replaces the old one. What someone asked for is in [asked](asked/README.md), and how to ask is in [Working on this together](../TOGETHER.md).
 
 | Picture | What it shows | Version | Taken |
 | --- | --- | --- | --- |
@@ -18,3 +18,4 @@ Claude takes these on [the live site](https://practiceworld.onrender.com/) at ph
 | [Order at the counter](order-counter.jpg) | Round 3, the first step | b0e00d1 | December 25, 2026 |
 | [The smoke alarm](smoke-alarm.jpg) | Outside, with the smoky home above Go back | b0e00d1 | December 25, 2026 |
 | [A haircut my way](haircut.jpg) | Round 2, when Tomas bends your ear | b0e00d1 | December 25, 2026 |
+| [Helping someone after a scam](scams.jpg) | Casey calls her bank and then decides to block the caller | af5033c | December 25, 2026 |

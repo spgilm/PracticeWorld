@@ -4,6 +4,8 @@ The short version for visitors is the [What's new](https://practiceworld.onrende
 
 ## December 25, 2026
 
+- **Clearer choices in picture trips.** The whole soup receipt now asks for soup, including the edge next to the salad. The smoke alarm and haircut explain what happens before you try the call or the sound. A stop card works with both hands on a walker. Raised hands keep a prosthetic arm’s color, and a shorter arm stays short during gestures.
+- **Two staff questions** now work if you said stop, raised a hand or left the café before ordering.
 - **Look** can now show the deployed PracticeWorld screen alongside the version being checked. It records which version supplied each picture and includes staff practice outcomes.
 - **Pictures that show what the words say.** When you cover your ears, your character does too, also in a chair. Outside, the sign to meet at stands next to the people, and Go back shows the smoky home. Tomas stands beside you when he bends your ear, and he steps back when you tell him to stop. A raised hand in a chair is no longer cut off, and there is a seat at the café table.
 - **Hear buzz** now says afterward that Tomas hasn’t started and you still choose.
