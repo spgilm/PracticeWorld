@@ -437,6 +437,13 @@ A file named `ui-….js` draws screens. The others hold rules, words or pictures
 | [laundry-trip.js](../src/laundry-trip.js) | Choose a washer, look after your clothes and ask Ray for help. No timers or charges. |
 | [ui-laundry-trip.js](../src/ui-laundry-trip.js) | Match the washer, clothes, soap, card and counter to touch and switch choices. |
 
+### `lendMoney`
+
+| File | What it is |
+| --- | --- |
+| [lend-money.js](../src/lend-money.js) | Lending to a friend, keeping a card private and reporting a charge. All amounts are fictional. |
+| [ui-lend-money.js](../src/ui-lend-money.js) | Sam’s bus, the cash left for a movie, and a practice call where the player keeps the card. |
+
 ### `strangeCall`
 
 | File | What it is |

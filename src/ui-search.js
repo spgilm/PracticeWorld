@@ -63,6 +63,7 @@ function searchEntries() {
     "job-site": "online search apply form follow up",
     "job-shadow": "career day watch",
     "small-business": "sell price craft market money",
+    "lend-money": "lend loan borrow cash friend bus fare pay back wallet movie ticket bank debit card PIN missing trust help",
     "strange-call": "phone call scam bank PIN card number gift card fake prize money text block trust help",
     haircut: "hair cut haircut trim barbershop salon scissors buzz clippers headphones stop break permission touch speak up",
     "smoke-alarm": "smoke alarm chirp fire kitchen safety burnt toast low battery get outside escape call 911 ask for help",

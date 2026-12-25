@@ -117,7 +117,8 @@ const pageTopics = (() => {
         "pay-checkout",
         "order-counter",
         "strange-call",
-        "grocery-trip"
+        "grocery-trip",
+        "lend-money"
       ]
     },
     {

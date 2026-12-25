@@ -1,10 +1,14 @@
 [
-  {"picture":"answer-parcel","open":"tile:should-answer","press":[],"width":320,"larger":true,"listen":true},
-  {"picture":"answer-page","open":"tile:should-answer","press":["[data-tap=link]"],"width":390,"dark":true},
-  {"picture":"answer-code","open":"tile:should-answer","press":[".trip-rounds summary","Someone wants my code"],"width":320,"larger":true,"contrast":true},
-  {"picture":"answer-kwame","open":"tile:should-answer","press":[".trip-rounds summary","Someone wants my code","[data-tap=no]","[data-tap=call]"],"width":320,"mobility":"power-chair"},
-  {"picture":"answer-photo","open":"tile:should-answer","press":[".trip-rounds summary","A picture of me"],"width":390,"mobility":"wheelchair"},
-  {"picture":"answer-later","open":"tile:should-answer","press":[".trip-rounds summary","A picture of me","[data-tap=yes]","[data-tap=all]"],"width":320,"larger":true},
-  {"picture":"social-return","open":"academy","press":["[data-course=social-media]",".academy-walk button","[data-tap=yes]","[aria-label^=\"Close\" i],button:text-is(\"×\"),[title^=\"Close\" i]"],"width":320,"larger":true,"waitFor":"What did you want to decide about your picture?"},
-  {"picture":"calm-return","open":"academy","press":["[data-course=deescalation]",".academy-walk button","[data-tap=card]","[aria-label^=\"Close\" i],button:text-is(\"×\"),[title^=\"Close\" i]"],"width":390,"waitFor":"What helps you when it’s too much?"}
+  {"picture":"fare","open":"tile:lend-money","width":320,"larger":true,"listen":true,"mobility":"walker"},
+  {"picture":"fare-friday","open":"tile:lend-money","press":["[data-tap=when]","[data-tap=yes]"],"width":390,"contrast":true,"mobility":"power-chair"},
+  {"picture":"movie","open":"tile:lend-money","press":["[data-tap=no]","[data-tap=next]"],"width":320,"larger":true,"mobility":"crutches"},
+  {"picture":"movie-yes","open":"tile:lend-money","press":[".trip-rounds summary","Again","[data-tap=yes]"],"width":320,"dark":true,"mobility":"power-chair","arms":"prosthetic-arm"},
+  {"picture":"movie-pressure","open":"tile:lend-money","press":[".trip-rounds summary","Again","[data-tap=first]"],"width":390,"larger":true,"listen":true},
+  {"picture":"movie-time","open":"tile:lend-money","press":[".trip-rounds summary","Again","[data-tap=no]","[data-tap=time]"],"width":768,"mobility":"wheelchair"},
+  {"picture":"card-kept","open":"tile:lend-money","press":[".trip-rounds summary","My card","[data-tap=give]"],"width":320,"larger":true,"listen":true},
+  {"picture":"card-store","open":"tile:lend-money","press":[".trip-rounds summary","My card","[data-tap=together]"],"width":390,"arms":"short-arm"},
+  {"picture":"card-charge","open":"tile:lend-money","press":[".trip-rounds summary","My card","[data-tap=no]","[data-tap=later]"],"width":320,"contrast":true,"mobility":"walker"},
+  {"picture":"card-ask","open":"tile:lend-money","press":[".trip-rounds summary","My card","[data-tap=no]","[data-tap=later]","Words I can use"],"width":390,"listen":true},
+  {"picture":"card-lee","open":"tile:lend-money","press":[".trip-rounds summary","My card","[data-tap=no]","[data-tap=later]","[data-tap=trust]"],"width":320,"larger":true,"mobility":"power-chair"},
+  {"picture":"card-private","open":"tile:lend-money","press":[".trip-rounds summary","My card","[data-tap=no]","[data-tap=later]","[data-tap=trust]","[data-tap=alone]"],"width":1024,"listen":true}
 ]

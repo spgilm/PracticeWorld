@@ -112,6 +112,15 @@ const TRIPS = {
     presses: "tell call sick next text clock next ask yes",
     also: ["tell text sick next text clock next ask again", "tell with sick next text clock next ask help"]
   },
+  lendMoney: {
+    open: "openLendMoney",
+    presses: "when yes next first firm next no later trust bank",
+    also: [
+      "no next yes next together later bank trust",
+      "yes next no time next together later bank private",
+      "when no next no firm next no later trust alone"
+    ]
+  },
   strangeCall: {
     open: "openStrangeCall",
     presses: "answer hang card next delete block next bank trust wallet",

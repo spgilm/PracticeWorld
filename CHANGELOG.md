@@ -4,6 +4,7 @@ The short version for visitors is the [What's new](https://practiceworld.onrende
 
 ## December 25, 2026
 
+- **Can I borrow some money?** Sam needs $3 for the bus. Alex asks for $20 while you’re saving for a movie. See what’s in your wallet, ask about getting paid back or take time to decide. Practice keeping your card private and calling the bank about missing money. Find it under Money.
 - **Where is my phone?** Yours is blue with a star. At home, ask Kwame to call it and look where it shakes, or think back. At the library, use the phone at the desk, with a number from your wallet, one you know, or none at all. Then someone writes to Nia that they found it and want your PIN. Your PIN stays with you, and the phone may come back or not. It’s under Phone and online.
 - **Should I answer?** One big phone. A parcel you never ordered wants $1.99 and then your card number. Someone writes as Kwame and wants your code. Nia asks if she may post a picture of you, and you can still say no a week later. Pressing the link is allowed, because closing the page is worth practicing. It's under Phone and online.
 - **Twenty staff courses** now start with an activity from the player side. New are sensory needs, de-escalation, the support plan, supported decisions and social media.

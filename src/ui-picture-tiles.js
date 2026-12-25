@@ -13,6 +13,7 @@ const pictureTiles=(()=>{
     "interview-day":["office","Player"], "plan-meeting":["centerhall","Jamie/clipboard","Player"], "my-ride":["street","Player/phone"], "loud-work":["warehouse","Player/ears","Pat"], "should-answer":["home","Player/phone"], "lost-phone":["library","Player/think"],
     elevator:["hallway","Player","Harjit/wave"],
     "laundromat":["laundromat","Player/basket","Ray"],
+    "lend-money":["home","Player/money","Sam"],
     "strange-call":["home","Player/phone"],
     "haircut":["salon","Player","Tomas"],
     "smoke-alarm":["kitchen","Player","Nia"],

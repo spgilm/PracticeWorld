@@ -4,6 +4,11 @@
 
 This checkpoint covers the transfer from Claude through the Phase 8 Codex passes. [Current main](https://github.com/spgilm/PracticeWorld/commits/main/) and [GitHub Actions](https://github.com/spgilm/PracticeWorld/actions/workflows/test.yml?query=branch%3Amain) take priority over this snapshot. Read [CLAUDE.md](../../CLAUDE.md) for working preferences and [the full roadmap](../ROADMAP.md) for decisions.
 
+## Can I borrow some money? · December 25, 2026 (ChatGPT)
+
+- Added three rounds under Money. Sam and Alex are different friends. The player can lend, decline or pause. A separate charge can be reported with Lee nearby or in private. No number is entered and no call is made.
+- Drew 21 pictures in six configurations with no size or overlap warnings. Added branch, phone and keyboard coverage for Actions. Look requests include the wallet, the practice message and both chairs.
+
 ## Door touch area · December 25, 2026 (ChatGPT)
 
 - The first phone check caught a fraction of Open outside the viewport. Inset the targets while keeping Claude’s spacing and the full viewport assertion. Claude removed the unused color and drew the rest after saying no.
