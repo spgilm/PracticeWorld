@@ -55,6 +55,7 @@ const courseScenes = (() => {
     trauma: ["M14 51V16l19-9 15 14L63 7l19 9v35 M48 21v32", "M42 36h12v9H42z", "rise"],
     privacy: [bubble, lock, "rise"],
     seizure: [clock, "M48 32V13 M48 32h13", "turn"],
+    "tech-help": ["M32 5h32v54H32z M45 52h6", "M41 28v-5q0-7 7-7t7 7v5 M37 28h22v14H37z", "dim"],
     "fire-safety": ["M12 34L48 7l36 27 M20 28v30h56V28", "M39 42a9 5 0 1 0 18 0 9 5 0 1 0-18 0 M32 35q-6 7 0 14 M64 35q6 7 0 14", "speak"],
     "emergency-prep": ["M13 17h65v30H13z M83 26v12", "M22 25v14 M30 25v14 M38 25v14", "dim"],
     deescalation: ["M12 10h36v43H12z M22 19h16 M22 29h16 M22 39h5", sound, "speak"],

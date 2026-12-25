@@ -608,6 +608,7 @@ academy-personal-care|staff|A new worker opens Ray’s bathroom door without kno
 academy-doctor-visits|staff|At home, Nia says that she doesn’t want the test.|Ask what worries her, and write it down|Help her call the clinic with her questions
 academy-support-plan|staff|At the meeting, everyone talks about Omar. Nobody asks him.|Ask Omar what he’d like to say|Stop the talk, and wait for him
 academy-scams|staff|A week later, Casey shows you a text: “You won $500! Buy a gift card first.”|Ask what she noticed about having to pay for a prize|Thank her and offer to look together without opening any links
+academy-tech-help|staff|A week later, a coworker asks you for Andre’s password, “just in case.”|Say that only Andre knows it, and that she can ask him what he wants|Ask your supervisor to go over the privacy rules with the team
 academy-fire-safety|staff|A month later, Harjit sleeps with earplugs. “It’s so quiet,” he says.|Ask what would wake him, and look at alarms that shake the bed|Go over the way out with him, and see what the earplugs change
 `.trim().split("\n");
   const profiles = {

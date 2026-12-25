@@ -10,7 +10,7 @@
 
 | For the person | For staff and supporters |
 | --- | --- |
-| **388 short stories** that go different ways, depending on what you choose. The same choice can go differently on another day | **49 short courses** with a practice scene and a check, in English, Spanish, Portuguese and Haitian Creole |
+| **388 short stories** that go different ways, depending on what you choose. The same choice can go differently on another day | **50 short courses** with a practice scene and a check, in English, Spanish, Portuguese and Haitian Creole |
 | **89 hands-on activities:** sort the mail, read a payslip, plan a trip, fix a full day | **Reporting and medication rules** for all 50 states and Washington, DC, each with its official source |
 | **21 job tracks**, interview practice, a pretend job site and a whole work week | **Fifteen hard conversations**, practice shifts and a coach for writing notes |
 | **My day**, a picture schedule with steps, and a **talk board** for people who use pictures to speak | **Team tools** that use a code instead of a name |

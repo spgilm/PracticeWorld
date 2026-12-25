@@ -763,3 +763,7 @@ Moved here to keep that page short. Newest first.
 ## Update · December 25, 2026, 4 pm (Claude): Walk the dog
 
 - Job 33: `src/dog-walk.js` and `src/ui-dog-walk.js`, last on Pets and garden. Rules from the ASPCA and the American Veterinary Medical Association: no hot pavement, ask first, let the dog sniff, pet the side and not the head.
+
+## Update · December 25, 2026, 4:30 pm (Claude): staff course 50
+
+- Job 34: `tech-help`, Helping with someone's phone or computer, in four languages, from the Federal Trade Commission's pages on passwords and on codes. Twenty-four courses start with an activity.

@@ -99,6 +99,7 @@ const staffGlossary = (() => {
     { id: "working-alone", line: "Check-in — A set time to call or text and say you are safe" },
     { id: "money-help", line: "Representative payee — Someone Social Security picks to handle a person’s benefits" },
     { id: "scams", line: "Scam — A trick to get someone’s money or private information" },
+    { id: "tech-help", line: "Password manager — A tool that makes and remembers passwords, and opens with one lock" },
     { id: "fire-safety", line: "Bed shaker — A pad that shakes the bed when the smoke alarm sounds" },
     { id: "staff-changes", line: "Continuity — The same people, over a long time" },
     { id: "couples", line: "Benefits planner — Someone who explains how work, moving or marriage can change benefits" },

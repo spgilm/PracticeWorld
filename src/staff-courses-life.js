@@ -1,10 +1,18 @@
-/** staff-courses-life.js — Five staff courses about everyday life: money, changing staff, couples who live together, help after a scam, and fire
- * safety at home.
- * staff-academy.js calls add() with its own helpers. Sources read December 23, 2026, the two from the FTC on December 24, and the four about fire on December 25.
+/** staff-courses-life.js — Six staff courses about everyday life: money, changing staff, couples who live together, help after a scam, fire
+ * safety at home, and help with a phone or computer.
+ * staff-academy.js calls add() with its own helpers. Sources read December 23, 2026, the two from the FTC on December 24, and the four about fire and two about passwords and codes on December 25.
  * Training practice only; not a certification, and not financial or legal advice. */
 const staffCoursesLife = (() => {
   "use strict";
   const sources = {
+    ftcPasswords: [
+      "FTC · Creating strong passwords and other ways to protect your accounts",
+      "https://consumer.ftc.gov/articles/creating-strong-passwords-and-other-ways-protect-your-accounts"
+    ],
+    ftcCodes: [
+      "FTC · Use two-factor authentication to protect your accounts",
+      "https://consumer.ftc.gov/articles/use-two-factor-authentication-protect-your-accounts"
+    ],
     ssaPayee: ["Social Security · A guide for representative payees", "https://www.ssa.gov/pubs/EN-05-10076.pdf"],
     cfpbPayee: [
       "CFPB · The role of a representative payee",
@@ -391,6 +399,74 @@ const staffCoursesLife = (() => {
         ]
       ]),
       ["usfaDisability", "usfaAlarms", "maineFire", "usfaEscape"]
+    );
+
+    course(
+      "tech-help",
+      "Helping with someone’s phone or computer",
+      "home",
+      ["Andre"],
+      "A phone holds someone’s friends, money, photos and plans. Help with it as you would help in someone’s bedroom: ask first, and touch only what they want touched.",
+      [
+        "Ask before you pick up someone’s phone or look at the screen. Being asked to help with one thing isn’t a yes to all of it.",
+        "Let the person hold it and press the buttons. Say one step at a time, and wait.",
+        "Look away while someone types a password. Don’t ask for it, and don’t keep it.",
+        "A long password of random words is hard to guess. The phone’s own password manager can remember it.",
+        "A sign-in code is for the person only. Nobody gives a code to someone who called or wrote first.",
+        "If you see something private by accident, say so, and don’t pass it on. If you see signs of abuse or danger, follow your reporting rules.",
+        "Don’t make your own rules about someone’s phone or internet. If a limit seems needed, talk with the person and look at what their plan says."
+      ],
+      null,
+      {
+        start: q(
+          "Andre can’t get into his email. He holds out his phone. “Can you fix it?”",
+          ["“Sure. Do you want to hold it while I tell you the steps?”", "steps", "“OK, but go slowly,” says Andre."],
+          ["Take the phone and look around until it works", "fix", "It works. You also read a message from his sister."]
+        ),
+        steps: q(
+          "The email wants a new password. “What should I pick?” asks Andre.",
+          [
+            "Tell him that a few random words work well, and look away while he types",
+            "own",
+            "He grins while he types. “You’ll never guess it.”"
+          ],
+          ["Show him how his phone can make one and remember it", "saved", "He opens it with his thumb. “That’s all?” he asks."]
+        ),
+        fix: q(
+          "“Did you read that?” asks Andre. He isn’t smiling.",
+          ["Say yes, say you’re sorry, and give the phone back", "steps", "“Ask me next time,” says Andre. “Now show me how it works.”"],
+          ["“It was right there. It’s no big deal.”", "lost", "Andre puts the phone in his pocket. “Forget it,” he says."]
+        ),
+        lost: q(
+          "Now he can’t read his email, and he doesn’t want your help. What do you do?",
+          ["Say you’re sorry, and offer to sit where you can’t see the screen", "steps", "“You sit over there,” says Andre. “I press.”"],
+          ["Ask who else he’d like to help him", "other", "“Nia,” says Andre. He calls her himself."]
+        ),
+        own: end("Andre reads his email. He’s the only one who knows the password."),
+        saved: end("The phone remembers the password, and only Andre’s thumb opens it. Next time, he won’t need you for this."),
+        other: end("Nia helps him that evening. Andre decides who sees his phone. You ask first from now on.")
+      },
+      mix([
+        [
+          "You’re helping someone sign in. A code comes in on their phone. What do you do?",
+          ["Let them read it and type it in", "Type it in quickly, before it runs out", "Write it down for the next time"],
+          0,
+          "It’s their code. If it runs out, they can ask for a new one."
+        ],
+        [
+          "Someone’s phone is open on the table, and they’re in the shower. What do you do?",
+          ["Leave it, and tell them later that it was open", "Check that nobody is bothering them", "Close their messages for them"],
+          0,
+          "Looking without asking is like reading someone’s mail. If you’re worried, talk with them."
+        ],
+        [
+          "Someone is on their phone until two at night. A coworker wants to lock it away. What comes first?",
+          ["Talk with the person, and look at the plan", "Lock it away, and give it back at breakfast", "Turn the internet off at ten"],
+          0,
+          "Adults may stay up late. If it causes a problem for them, they help find the answer."
+        ]
+      ]),
+      ["ftcPasswords", "ftcCodes", "nadsp"]
     );
   }
   return { sources, add };

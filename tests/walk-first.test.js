@@ -3,7 +3,7 @@
 const test=require("node:test"), assert=require("node:assert/strict"), fs=require("node:fs"), path=require("node:path");
 const walk=require("../src/walk-first.js"), academy=require("../src/staff-academy.js"), loader=require("../src/loader.js");
 const read=f=>fs.readFileSync(path.join(__dirname,"..",f),"utf8"), doors=read("src/doors.js");
-const rules={openCheckIn:"check-in",openFirstShift:"first-shift",openPayCheckout:"pay-checkout",openRideBus:"ride-bus",openLaundryTrip:"laundry-trip",openJoinIn:"join-in",openElevator:"elevator",openStrangeCall:"strange-call",openHaircut:"haircut",openOrder:"order-counter",openSmokeAlarm:"smoke-alarm",openMyDoor:"at-my-door",openInterviewDay:"interview-day",openPlanMeeting:"plan-meeting",openLoudWork:"loud-work",openShouldAnswer:"should-answer",openLendMoney:"lend-money",openLostPhone:"lost-phone"};
+const rules={openCheckIn:"check-in",openFirstShift:"first-shift",openPayCheckout:"pay-checkout",openRideBus:"ride-bus",openLaundryTrip:"laundry-trip",openJoinIn:"join-in",openElevator:"elevator",openStrangeCall:"strange-call",openHaircut:"haircut",openOrder:"order-counter",openSmokeAlarm:"smoke-alarm",openMyDoor:"at-my-door",openInterviewDay:"interview-day",openPlanMeeting:"plan-meeting",openLoudWork:"loud-work",openShouldAnswer:"should-answer",openLendMoney:"lend-money",openLostPhone:"lost-phone",openShareScreen:"share-screen",openFairDay:"fair-day"};
 
 test("each offer has a course, a tile with the same name, and something that opens it",()=>{
   assert.ok(Object.keys(walk.courses).length>=8);
@@ -42,6 +42,8 @@ test("the bus goes with transportation and the first elevator ride with stepping
   assert.equal(require("../src/should-answer.js").rounds[walk.for("social-media").round],"A picture of me");
   assert.equal(require("../src/lend-money.js").rounds[walk.for("boundaries").round],"Again");
   assert.equal(require("../src/lost-phone.js").rounds[walk.for("assistive-tech").round],"I’m out without it");
+  assert.equal(require("../src/share-screen.js").rounds[walk.for("tech-help").round],"A message pops up");
+  assert.equal(require("../src/fair-day.js").rounds[walk.for("person-centered").round],"The lights go on");
   assert.equal(require("../src/smoke-alarm.js").rounds[walk.for("fire-safety").round],"Real smoke");
 });
 test("a staff walkthrough emits no player history, and closing it restores normal play",t=>{

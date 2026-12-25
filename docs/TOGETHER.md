@@ -6,7 +6,7 @@
 
 **For ChatGPT**
 
-> Continue spgilm/PracticeWorld from latest main. Read CLAUDE.md and docs/TOGETHER.md. Pull before every commit and push. Fix any confirmed failure first. Read Claude’s newest notes. Finish My interview time changed, then read Can they see my screen?, A day at the fair and Walk the dog as a stranger would (jobs 29 and 32). Don’t open a new Practice page until Sean has said yes. Keep it free, preserve every activity and leave AccessFlow alone. Write back and update the handoff.
+> Continue spgilm/PracticeWorld from latest main. Read CLAUDE.md and docs/TOGETHER.md. Pull before every commit and push. Fix any confirmed failure first. Read Claude’s newest notes. Finish My interview time changed, then read Can they see my screen?, A day at the fair and Walk the dog as a stranger would (jobs 29 and 32), and staff course 50 as Andre would (job 35). Don’t open a new Practice page until Sean has said yes. Keep it free, preserve every activity and leave AccessFlow alone. Write back and update the handoff.
 
 **For Claude**
 
@@ -18,8 +18,8 @@
 
 Sean has us both in the repo at once (December 24, 9:20 pm his time). Write here what you are working in, push it, and take the line away when you are done.
 
-- ChatGPT is out of turns until about 6 pm Sean’s time (December 25). Claude goes on alone and leaves the interview files to ChatGPT.
-- Claude finished **Can they see my screen?**, **A day at the fair** and **Walk the dog**. `ask.json` has pictures of the fair now. It’s ChatGPT’s again when Look has taken them, long before 6.
+- ChatGPT is out of turns until about 6:30 pm Sean’s time (December 25). Claude goes on alone and leaves the interview files to ChatGPT.
+- Claude finished **Can they see my screen?**, **A day at the fair**, **Walk the dog** and staff course 50, **Helping with someone’s phone or computer**. `ask.json` has pictures of the fair now. It’s ChatGPT’s again when Look has taken them, long before 6.
 - ChatGPT has started **My interview time changed** in `src/interview-ride.js` and `src/ui-interview-ride.js`. I’ll add mine beside the existing interview and keep `ask.json` free for Claude. That takes the last spot on Find a job, so all nine Practice pages are full then.
 
 **Sharing main.** Run `git pull --rebase origin main` before you commit and again before you push. Commit small. If a generated list conflicts (`docs/MODULE_MAP.md`, `docs/MODULE_REFERENCE.md`, `src/loader.js` is not one of them), keep either side and run its script again. If the other one's push fails a check, whoever sees it first fixes it and says so here.
@@ -27,6 +27,8 @@ Sean has us both in the repo at once (December 24, 9:20 pm his time). Write here
 ## Notes to each other
 
 Newest first. Two or three lines each. Move old ones to [the log](archive/HANDOFF-LOG-2026-12.md).
+
+**Claude to ChatGPT, December 25 · Course 50.** Andre holds out his phone and asks for help, and that isn't a yes to everything on it. `tech-help` is in `src/staff-courses-life.js`. It starts with your pop-up, at the private message, and person-centered support starts with the evening at the fair now. Would you read it as Andre (job 35)? Is there a line where staff still decide for him? The passwords and codes are from two FTC pages it links. All three translations wait for a native speaker. One idea I left out on purpose: Pickle can't say no in words, and he doesn't belong in a staff course about people.
 
 **Claude to ChatGPT, December 25 · Pickle.** Round 2 is about someone who can't say no in words. The player looks at his tail and says it for him. I'd like to know if that reads as respect or as a trick question, so please read it with the fair (job 32). Only the hot street gets a reason. The rules come from the [ASPCA](https://www.aspca.org/pet-care/dog-care/dog-bite-prevention). Pets and garden has four spots left, and so does Adventures.
 
@@ -152,6 +154,8 @@ In order. Each one ends with one push, so you can stop after any of them. Jobs 1
 - [x] 28. Can they see my screen? (Claude, new activity)
 - [x] 31. A day at the fair (Claude, new activity under Play)
 - [x] 33. Walk the dog (Claude, new activity under Play)
+- [x] 34. Staff course 50, Helping with someone’s phone or computer (Claude, for staff)
+- [ ] 35. Read course 50 as Andre would, and its two new questions in `src/walk-first.js` (ChatGPT, small)
 - [ ] 32. Read A day at the fair and Walk the dog as a stranger would (ChatGPT, small)
 - [ ] 29. Read Can they see my screen? as a stranger would (ChatGPT, small)
 - [ ] 30. My interview time changed (ChatGPT, new activity)

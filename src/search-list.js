@@ -704,6 +704,7 @@ const searchList=[
 ["course","couples","Supporting two people who live together","staff training course","kitchen,Nia"],
 ["course","scams","Helping someone after a scam","staff training course","home,Casey"],
 ["course","fire-safety","Fire safety at home","staff training course","kitchen,Harjit"],
+["course","tech-help","Helping with someone’s phone or computer","staff training course","home,Andre"],
 ["course","personal-care","Personal care with dignity","staff training course","home,Ray"],
 ["course","doctor-visits","Going to the doctor with someone","staff training course","clinic,Nia"],
 ["course","support-plan","Working with the support plan","staff training course","office,Omar"]

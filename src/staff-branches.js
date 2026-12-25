@@ -165,6 +165,12 @@ const staffBranches = (() => {
       ],
       ["Say nothing more about it", "fix", "She goes to her room and closes the door."]
     ],
+    "tech-help": [
+      "“No, you do it,” says Andre. “I always break it.”",
+      "He has heard that before from someone. He still wants to read his email.",
+      ["“Then let’s do it together. I point, and you press.”", "steps", "“And if I break it?” “Then we look for help together.” He nods."],
+      ["Do it for him, and look through his messages to find the problem", "fix", "It works. You also read a message from his sister."]
+    ],
     "fire-safety": [
       "“No,” says Harjit. “It stays in there.”",
       "The noise may really hurt him. And he still needs an alarm.",
