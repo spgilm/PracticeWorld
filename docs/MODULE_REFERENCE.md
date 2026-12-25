@@ -816,7 +816,7 @@ A file named `ui-….js` draws screens. The others hold rules, words or pictures
 
 | File | What it is |
 | --- | --- |
-| [visit.js](../src/visit.js) | "See the project in 2 minutes": seven stops for someone looking at the work, such as an employer. Each stop opens a real screen, says what it is for and how it is made, and links to the code. Pure data. |
+| [visit.js](../src/visit.js) | "See the project in 2 minutes": eight stops for someone looking at the work, such as an employer. Each stop opens a real screen, says what it is for and how it is made, and links to the code. Pure data. |
 | [ui-visit.js](../src/ui-visit.js) | Runs the guided visit. The card sits inside whatever window is open, because an open window blocks the rest of the page. |
 
 ### Optional account (`account`)

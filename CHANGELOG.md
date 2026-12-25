@@ -6,6 +6,8 @@ The short version for visitors is the [What's new](https://practiceworld.onrende
 
 - **Start my shift** is on At work. Clock in, ask Sofia to show the label maker again and report a spill. Take a break for as long as you need.
 
+- **The guided visit has a new stop**, a first shift at work, step by step in pictures.
+
 - **The pictures of the three newest activities are clearer.** You come to the checkout with a basket and see the free places in line. People behind a desk stand behind it. What someone says is in a white bubble, so it no longer looks like a button. The clinic has a real quiet room, and a new date is a calendar.
 
 - **Hear step is one button now.** While it reads, the same button says Stop voice. It sits next to Words I can use, so a phone shows more of the activity. Choose a round marks the one that is open.

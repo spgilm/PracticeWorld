@@ -10,6 +10,7 @@ function openVisit() {
   const screens = {
     home: () => goToPage("home"),
     story: () => openSkillsPractice("skill-customer"),
+    shift: () => openFirstShift(),
     talk: () => openTalkBoard("core"),
     play: () => openFishing(),
     staff: () => openStaffAcademy("reporting"),

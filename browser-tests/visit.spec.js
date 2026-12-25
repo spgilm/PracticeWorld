@@ -4,14 +4,14 @@ const {AxeBuilder}=require("@axe-core/playwright");
 test.use({storageState:{cookies:[],origins:[]}});
 const url="http://127.0.0.1:8000/";
 
-test("the visit opens seven real screens with the keyboard alone and links to the code",async({page})=>{
+test("the visit opens eight real screens with the keyboard alone and links to the code",async({page})=>{
   test.setTimeout(60000);
   await page.setViewportSize({width:390,height:844});
   await page.goto(url+"#go=visit");
   const card=page.getByRole("region",{name:"Guided visit"});
-  const seen=["#screen .town-hero","dialog.skills-practice","#shared-aac","#screen svg","dialog.staff-academy","#play-preferences","#screen .town-hero"];
-  for(let i=0;i<7;i++){
-    await expect(card).toContainText("Stop "+(i+1)+" of 7");
+  const seen=["#screen .town-hero","dialog.skills-practice","dialog.first-shift","#shared-aac","#screen svg","dialog.staff-academy","#play-preferences","#screen .town-hero"];
+  for(let i=0;i<8;i++){
+    await expect(card).toContainText("Stop "+(i+1)+" of 8");
     await expect(card.getByRole("heading")).toBeFocused();
     await expect(page.locator(seen[i]).first()).toBeVisible();
     // Each stop starts at its top. The card used to scroll away what it was talking about.
@@ -21,10 +21,10 @@ test("the visit opens seven real screens with the keyboard alone and links to th
     expect(box.width,"stop "+(i+1)).toBeGreaterThan(320);
     expect(box.y,"stop "+(i+1)).toBeGreaterThan(300);
     expect(box.y+box.height,"stop "+(i+1)).toBeLessThanOrEqual(844);
-    await expect(card.getByRole("button",{name:i<6?"Next":"Finish"})).toBeInViewport({ratio:1});
+    await expect(card.getByRole("button",{name:i<7?"Next":"Finish"})).toBeInViewport({ratio:1});
     await expect(card.getByRole("link",{name:"See the code"})).toHaveAttribute("href",/github\.com\/spgilm\/PracticeWorld\/blob\/main\//);
     if(i===1){ const axe=await new AxeBuilder({page}).include(".visit-card").analyze(); expect(axe.violations.map(v=>v.id)).toEqual([]); }
-    if(i<6){ await card.getByRole("button",{name:"Next"}).focus(); await page.keyboard.press("Enter"); }
+    if(i<7){ await card.getByRole("button",{name:"Next"}).focus(); await page.keyboard.press("Enter"); }
   }
   await expect(card).toContainText(/\d+ unit tests/);
   await card.getByRole("button",{name:"Finish"}).click();
@@ -37,7 +37,7 @@ test("closing a window during the visit keeps the visit going, and it can end ea
   await card.getByRole("button",{name:"Next"}).click();
   await expect(page.locator("dialog.skills-practice")).toBeVisible();
   await page.keyboard.press("Escape");
-  await expect(card).toContainText("Stop 2 of 7");
+  await expect(card).toContainText("Stop 2 of 8");
   await card.getByRole("button",{name:"End the visit"}).click();
   await expect(card).toHaveCount(0);
   await expect(page.locator("dialog[open]")).toHaveCount(0);
@@ -48,12 +48,12 @@ test("on a laptop the visit is a low bar, and it waits for the academy in anothe
   await page.addInitScript(()=>localStorage.setItem("practiceworld.staff-language","ht"));
   await page.goto(url+"#go=visit");
   const card=page.getByRole("region",{name:"Guided visit"});
-  for(let stop=1;stop<=7;stop++){
-    await expect(card).toContainText("Stop "+stop+" of 7");
-    expect((await card.boundingBox()).height,"stop "+stop).toBeLessThan(stop===5?270:215);
+  for(let stop=1;stop<=8;stop++){
+    await expect(card).toContainText("Stop "+stop+" of 8");
+    expect((await card.boundingBox()).height,"stop "+stop).toBeLessThan(stop===6?270:215);
     // The card sits in the open window, where it can be used.
-    if(stop===5) await expect(page.locator("dialog.staff-academy .visit-card")).toBeVisible();
-    if(stop<7) await card.getByRole("button",{name:"Next"}).click();
+    if(stop===6) await expect(page.locator("dialog.staff-academy .visit-card")).toBeVisible();
+    if(stop<8) await card.getByRole("button",{name:"Next"}).click();
   }
 });
 

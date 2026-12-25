@@ -1,4 +1,4 @@
-/** visit.js — "See the project in 2 minutes": seven stops for someone looking at the work, such as an employer.
+/** visit.js — "See the project in 2 minutes": eight stops for someone looking at the work, such as an employer.
  * Each stop opens a real screen, says what it is for and how it is made, and links to the code. Pure data. */
 const guidedVisit = (() => {
   "use strict";
@@ -16,6 +16,13 @@ const guidedVisit = (() => {
       text: "Pick an answer and see what happens. Every choice is okay to try, and you can always go back. Nothing is timed or scored.",
       made: "{stories} stories run on one small engine. A test walks every path of each one.",
       file: "src/engine.js"
+    },
+    {
+      id: "shift",
+      title: "A real situation, step by step",
+      text: "Touch the picture to get through a first shift, a bus ride or a clinic visit. Asking, waiting and saying no all count, and speaking is never the only way.",
+      made: "The rules are in one file and the drawing is in another, so a test can walk every path.",
+      file: "src/first-shift.js"
     },
     {
       id: "talk",

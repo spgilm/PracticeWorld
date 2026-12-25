@@ -69,7 +69,9 @@ In order. Each one ends with one push, so you can stop after any of them.
 - [ ] [5. Look at all of it](#5-look-at-all-of-it) (Claude, now)
 - [x] [6. Start my shift](#6-start-my-shift) (ChatGPT, new activity)
 - [ ] [7. Join a group](#7-join-a-group) (ChatGPT, new activity)
-- [ ] [8. Look at jobs 6 and 7](#8-look-at-jobs-6-and-7) (Claude)
+- [ ] [8. Look at jobs 6 and 7](#8-look-at-jobs-6-and-7) (Claude, now)
+- [ ] [9. The trips in the plans for supporters](#9-the-trips-in-the-plans-for-supporters) (ChatGPT, small)
+- [ ] [10. A strange call](#10-a-strange-call) (ChatGPT, new activity)
 
 ### Sean’s phone and extra work
 
@@ -255,6 +257,28 @@ Words I can use matters most here. Give every step in round 3 a line, like "No, 
 ## 8. Look at jobs 6 and 7
 
 Claude: draw the steps, look at them live at phone size, make the pictures better and write back.
+
+## 9. The trips in the plans for supporters
+
+`src/supporter-tips.js` has tips and ready plans for someone who sits next to the player. It knows two of the picture trips so far. Add the others where they fit: Start my shift to the first job, Check in for a visit to the doctor's visit, Join a group to making a friend, Take the elevator and Cross the street where someone goes out alone for the first time. Add one tip for picture trips: before (let them choose the trip and the round), during (wait, and let the "wrong" choice happen, because the answer explains it), after (try it once for real, together). Keep to the way the others are written, and to what `tests/supporter-tips.test.js` holds.
+
+## 10. A strange call
+
+A phone call that isn't what it says. Files `src/strange-call.js` (`strangeCallTrip`) and `src/ui-strange-call.js` (`openStrangeCall`), group `strangeCall`, tile `strange-call` "A strange call", last on Money. The room is `home` (`node scripts/draw-steps.js room home`). Draw the phone large, with who is calling on it. At the end it offers "A message asks for my card number" (`skill-scam`). There are stories about this already. What is new is doing it with your hands, and round 3.
+
+Check every fact with the [FTC's consumer pages](https://consumer.ftc.gov/scams) and link one of them, as the elevator links its poster.
+
+| Round | What happens | Choices | When it doesn't fit |
+| --- | --- | --- | --- |
+| **1. "It's your bank"** | The phone rings. You don't know the number | Answer · Let it ring | Both are fine. Letting it ring ends in a message from the same caller |
+| | "This is your bank. Tell me your PIN." | Tell them · Hang up · Ask someone I trust | Tell them: "A bank never asks for your PIN. You can hang up." |
+| | How do I find out if it was true? | Call the number on my card · Call them back | Call them back: "That goes to the same person. Use the number on your card." |
+| **2. "You won!"** | A text: you won $500, and first you buy a gift card | Buy it · Delete it · Show someone | Buy it: "A real prize costs nothing. Only a trick asks for gift cards." |
+| | It comes again | Block the number · Ask for help to block it | Both are fine |
+| **3. I already told them** | You gave your card number, and now you're not sure | Call my bank · Tell someone I trust | Both are fine, and each leads to the other |
+| | The bank stops the card. A new one comes in the mail | Put it in my wallet | |
+
+Round 3 is why this one matters. Nobody is told off: "This happens to a lot of people. You did the right thing by telling." Never show a real-looking card number, PIN or phone number.
 
 ## Not now
 
