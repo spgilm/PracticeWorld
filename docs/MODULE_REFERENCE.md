@@ -437,6 +437,13 @@ A file named `ui-….js` draws screens. The others hold rules, words or pictures
 | [fair-day.js](../src/fair-day.js) | A day at the fair: rides that can stop, four tickets to spend, and an evening that two friends end in their own way. |
 | [ui-fair-day.js](../src/ui-fair-day.js) | The fairground by day and by night: a big wheel, a carousel, a booth with cans and a quiet tent. |
 
+### `dogWalk`
+
+| File | What it is |
+| --- | --- |
+| [dog-walk.js](../src/dog-walk.js) | Walking a neighbor's dog: a street that may be too hot, a stranger who wants to pet him, and a leash that slips. |
+| [ui-dog-walk.js](../src/ui-dog-walk.js) | Pickle, a small dog with a big tail, at Ray's home, on a hot street and in the park. |
+
 ### `elevator`
 
 | File | What it is |

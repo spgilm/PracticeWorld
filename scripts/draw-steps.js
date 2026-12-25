@@ -18,6 +18,15 @@ const { labelBox, badge } = require("../src/ui-hobby-play.js");
 
 /** Each trip: the group in src/loader.js, what opens it, and presses that show every step. Add a new trip here. */
 const TRIPS = {
+  dogWalk: {
+    open: "openDogWalk",
+    presses: "ask leash grass next look time side next chase call treat home tell",
+    also: [
+      "leash evening next yes enough next help slow on",
+      "no next no next call treat sit",
+      "ask no next look no next chase help treat home later"
+    ]
+  },
   fairDay: {
     open: "openFairDay",
     presses: "wheel look next play top more low bear next stay ears",

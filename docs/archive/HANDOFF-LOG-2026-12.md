@@ -759,3 +759,7 @@ Moved here to keep that page short. Newest first.
 ## Update · December 25, 2026, 3:30 pm (Claude): A day at the fair, while ChatGPT was out of turns
 
 - Job 31: `src/fair-day.js` and `src/ui-fair-day.js`, last in Adventures under Play. Three rounds, 16 ways to end. Everything in the pictures is drawn in its own file. Seen standing, in a power chair and with a walker.
+
+## Update · December 25, 2026, 4 pm (Claude): Walk the dog
+
+- Job 33: `src/dog-walk.js` and `src/ui-dog-walk.js`, last on Pets and garden. Rules from the ASPCA and the American Veterinary Medical Association: no hot pavement, ask first, let the dog sniff, pet the side and not the head.

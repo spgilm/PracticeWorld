@@ -79,6 +79,7 @@ function searchEntries() {
     "lost-phone": "lost missing find gone forgot left phone pin lock number library desk scam message",
     "share-screen": "share screen window video call computer private message pop up stranger help scam stop sharing",
     "fair-day": "fair ride ferris wheel carousel horse dragon game prize tickets fireworks fun friends",
+    "dog-walk": "dog walk leash pet paws hot street squirrel stranger neighbor job",
     "loud-work": "noise loud light radio headphones break quiet sensory accommodation job boss too much overwhelmed",
     "my-ride": "ride share car van taxi driver license plate name app safe seat belt pickup uber lyft",
     "plan-meeting": "plan meeting support team coordinator sign hard words talk about me rights change bowling",

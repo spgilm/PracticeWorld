@@ -203,7 +203,7 @@ const pageTopics = (() => {
       title: "Pets and garden",
       scene: "pet-school",
       icon: "pet",
-      tiles: ["my-garden", "pet-school", "pet-play", "pet-room", "garden-beds"]
+      tiles: ["my-garden", "pet-school", "pet-play", "pet-room", "garden-beds", "dog-walk"]
     },
     {
       id: "tales",
