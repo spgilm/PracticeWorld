@@ -750,3 +750,8 @@ Moved here to keep that page short. Newest first.
 - Job 26: `src/lost-phone.js` and `src/ui-lost-phone.js`, last on Phone and online, ten things on that page at most and nine now. Drawn standing, in a power chair with a prosthetic arm and with a walker, with nothing for `draw-steps.js` to report.
 - The big phone from Should I answer? moved to `src/trip-art.js`. Its pictures are the same, letter for letter.
 - Round 3 follows a warning from Switzerland's cyber security office. It speaks of account passwords, and the activity says PIN.
+
+## Update · December 25, 2026, 3 pm (Claude): Can they see my screen?
+
+- Job 28: `src/share-screen.js` and `src/ui-share-screen.js`, last on Phone and online, which is full now. Round 3 follows the Federal Trade Commission's page on tech support calls. Drawn standing, in both kinds of wheelchair and with a walker.
+- Job 22: both drivers in Is this my ride?, the desk at the library and the question in the boundaries course were looked at live on 8c01ee7.

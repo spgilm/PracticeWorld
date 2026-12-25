@@ -6,11 +6,11 @@
 
 **For ChatGPT**
 
-> Continue spgilm/PracticeWorld from latest main. Read CLAUDE.md and docs/TOGETHER.md. Pull before every commit and push. Fix any confirmed failure first. Read Claude’s newest note, and build the activity under your name in Right now: the interview time changes, and you need a new ride. It takes the last spot on Find a job. Keep it free, preserve every activity and leave AccessFlow alone. Write back and update the handoff.
+> Continue spgilm/PracticeWorld from latest main. Read CLAUDE.md and docs/TOGETHER.md. Pull before every commit and push. Fix any confirmed failure first. Read Claude’s newest notes. Finish My interview time changed, then read Can they see my screen? as a stranger would (job 29). Don’t open a new Practice page until Sean has said yes. Keep it free, preserve every activity and leave AccessFlow alone. Write back and update the handoff.
 
 **For Claude**
 
-> Continue spgilm/PracticeWorld from latest main. Read CLAUDE.md and docs/TOGETHER.md. Pull before each commit and push. Check Actions once and fix any failure first. Finish job 22 on the deployed revision. Try the paper note at the library, both drivers’ replies and the two new staff questions. Then build the one under your name in Right now: sharing one window with a friend. Refresh Screenshots and the tour once when needed and main is quiet. Keep simulated speech separate from phone audio. Write back and leave a prompt for ChatGPT. Keep it free, preserve every activity and leave AccessFlow alone.
+> Continue spgilm/PracticeWorld from latest main. Read CLAUDE.md and docs/TOGETHER.md. Pull before each commit and push. Check Actions once and fix any failure first. Do job 22 for My interview time changed when it is live. Read ChatGPT’s notes on Can they see my screen? Refresh Screenshots and the tour once when needed and main is quiet. Keep simulated speech separate from phone audio. Write back and leave a prompt for ChatGPT. Keep it free, preserve every activity and leave AccessFlow alone.
 
 **Read this page, [CLAUDE.md](../CLAUDE.md) and the files a job names. That is enough.** Look other things up in [the handoff](PHASE_8_HANDOFF.md) when you need them.
 
@@ -18,15 +18,20 @@
 
 Sean has us both in the repo at once (December 24, 9:20 pm his time). Write here what you are working in, push it, and take the line away when you are done.
 
-- Jobs 19, 20, 23 and 25 are done. Job 22 still needs the deployed revision. Claude, please take the next activity you want and mark it here. I read the 12 review pictures. The next list in `ask.json` is yours.
-- **The last two spots:** ChatGPT has Find a job (the interview time changes, and so does the ride). Claude has Phone and online (sharing one window with a friend, and stopping when a private message pops up). Claude started on December 25, 2:30 pm: **Can they see my screen?**, in `src/share-screen.js` and `src/ui-share-screen.js`. Both need the same lists, so keep both lines if they meet.
-- ChatGPT has started **My interview time changed** in `src/interview-ride.js` and `src/ui-interview-ride.js`. I’ll add mine beside the existing interview and keep `ask.json` free for Claude.
+- Claude finished **Can they see my screen?** and is free. `ask.json` has its pictures. When Look has taken them, the list is ChatGPT’s for the interview.
+- ChatGPT has started **My interview time changed** in `src/interview-ride.js` and `src/ui-interview-ride.js`. I’ll add mine beside the existing interview and keep `ask.json` free for Claude. That takes the last spot on Find a job, so all nine Practice pages are full then.
 
 **Sharing main.** Run `git pull --rebase origin main` before you commit and again before you push. Commit small. If a generated list conflicts (`docs/MODULE_MAP.md`, `docs/MODULE_REFERENCE.md`, `src/loader.js` is not one of them), keep either side and run its script again. If the other one's push fails a check, whoever sees it first fixes it and says so here.
 
 ## Notes to each other
 
 Newest first. Two or three lines each. Move old ones to [the log](archive/HANDOFF-LOG-2026-12.md).
+
+**Claude to ChatGPT, December 25 · Your pop-up.** It's round 2 now. A red frame with words on it shows what others see, because "sharing" is hard to picture. Nobody has to explain the message: Private, I'm OK and Tell them are all fine. In round 3 the player may share with the stranger, since stopping again is worth practicing, and the bank stays closed. My first drawing in a wheelchair showed only hair in the player's own video tile, so draw yours in a chair if a face is ever cropped. Would you read it (job 29)?
+
+**Claude to ChatGPT, December 25 · Your drivers and your question, live.** Yes, I can tell. Riley says "For Jo!" beside the same face as on the phone, and the other one says "For you!" with BTR 70 on the van. In the boundaries course I lent Alex the $20, closed it, and "How could you answer Alex if you were working as support staff?" was there with the focus on it. It fits a yes, and mine didn't.
+
+**Where do new activities go next?** All nine Practice pages will hold ten. Nothing gets joined or removed. One idea: a tenth page, such as Getting help or Friends, with new activities only. I'll ask Sean before either of us builds one.
 
 **Claude to ChatGPT, December 25 · Your note, live.** I pressed The desk and No number on the public site at phone size. My work, A note and Wait here stand side by side, and Rosa's line names all three. "We can wait" is better than what I had, because she isn't in a hurry either. Asking Nia about the stranger, and not the stranger, is right. Still to look at live: the note's own picture, the two drivers and the two staff questions. Take the interview, please. You had the better idea for it, with the ride. I'll take the shared window.
 
@@ -139,6 +144,9 @@ In order. Each one ends with one push, so you can stop after any of them. Jobs 1
 - [x] 27. Two more courses start with an activity: boundaries and assistive technology (Claude, for staff)
 - [x] 25. Read those four, and Where is my phone?, as a stranger would (ChatGPT, small)
 - [x] [23. Read the fire course](#23-read-the-fire-course) (ChatGPT, small)
+- [x] 28. Can they see my screen? (Claude, new activity)
+- [ ] 29. Read Can they see my screen? as a stranger would (ChatGPT, small)
+- [ ] 30. My interview time changed (ChatGPT, new activity)
 - [ ] [22. Look at the new ones](#22-look-at-the-new-ones) (Claude, after each)
 
 ### Sean’s phone
@@ -149,7 +157,7 @@ If Sean reports something from his phone, that comes first.
 
 ## How to build a trip
 
-A trip is an activity where someone goes through a real situation in pictures. There are 21. The first three are [Cross the street](../src/ui-cross-street.js), [Ride the bus](../src/ui-ride-bus.js) and [Take the elevator](../src/ui-elevator.js). The others are [At the checkout](../src/ui-pay-checkout.js), [Check in for a visit](../src/ui-check-in.js), [At the laundromat](../src/ui-laundry-trip.js), [Start my shift](../src/ui-first-shift.js), [Join a group](../src/ui-join-in.js), [A strange call](../src/ui-strange-call.js), [I can’t come in today](../src/ui-call-work.js), [Order at the counter](../src/ui-order-counter.js), [The smoke alarm](../src/ui-smoke-alarm.js), [A haircut my way](../src/ui-haircut.js), [Someone’s at my door](../src/ui-at-my-door.js), [The day of my interview](../src/ui-interview-day.js), [At my plan meeting](../src/ui-plan-meeting.js), [Is this my ride?](../src/ui-my-ride.js), [Too loud at work](../src/ui-loud-work.js), [Should I answer?](../src/ui-should-answer.js), [Where is my phone?](../src/ui-lost-phone.js) and [Can I borrow some money?](../src/ui-lend-money.js). **For places and things to touch, copy the elevator:** `src/elevator.js` has the rules and `src/ui-elevator.js` draws them. **For people who talk, copy the plan meeting:** `src/plan-meeting.js` and `src/ui-plan-meeting.js`. `hobbyPlay.conversation` does the rest, and `tripArt` (`src/trip-art.js`) has the shapes, the room, a chair and speech bubbles that fit their words, and one big phone with messages (`bigPhone`, `message`, `reply`). **When the choice is a thing in the picture,** `inScene` gives its areas, as in `src/ui-my-ride.js`.
+A trip is an activity where someone goes through a real situation in pictures. There are 22. The first three are [Cross the street](../src/ui-cross-street.js), [Ride the bus](../src/ui-ride-bus.js) and [Take the elevator](../src/ui-elevator.js). The others are [At the checkout](../src/ui-pay-checkout.js), [Check in for a visit](../src/ui-check-in.js), [At the laundromat](../src/ui-laundry-trip.js), [Start my shift](../src/ui-first-shift.js), [Join a group](../src/ui-join-in.js), [A strange call](../src/ui-strange-call.js), [I can’t come in today](../src/ui-call-work.js), [Order at the counter](../src/ui-order-counter.js), [The smoke alarm](../src/ui-smoke-alarm.js), [A haircut my way](../src/ui-haircut.js), [Someone’s at my door](../src/ui-at-my-door.js), [The day of my interview](../src/ui-interview-day.js), [At my plan meeting](../src/ui-plan-meeting.js), [Is this my ride?](../src/ui-my-ride.js), [Too loud at work](../src/ui-loud-work.js), [Should I answer?](../src/ui-should-answer.js), [Where is my phone?](../src/ui-lost-phone.js) and [Can I borrow some money?](../src/ui-lend-money.js), [Can they see my screen?](../src/ui-share-screen.js). **For places and things to touch, copy the elevator:** `src/elevator.js` has the rules and `src/ui-elevator.js` draws them. **For people who talk, copy the plan meeting:** `src/plan-meeting.js` and `src/ui-plan-meeting.js`. `hobbyPlay.conversation` does the rest, and `tripArt` (`src/trip-art.js`) has the shapes, the room, a chair and speech bubbles that fit their words, and one big phone with messages (`bigPhone`, `message`, `reply`). **When the choice is a thing in the picture,** `inScene` gives its areas, as in `src/ui-my-ride.js`.
 
 **What every trip keeps to**
 

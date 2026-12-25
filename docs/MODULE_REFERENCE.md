@@ -423,6 +423,13 @@ A file named `ui-….js` draws screens. The others hold rules, words or pictures
 | [lost-phone.js](../src/lost-phone.js) | A phone that is gone: somewhere at home, on a day out, and a message from someone who says they have it. |
 | [ui-lost-phone.js](../src/ui-lost-phone.js) | A living room with two places to look, the desk at the library, and a message on a friend's phone. |
 
+### `shareScreen`
+
+| File | What it is |
+| --- | --- |
+| [share-screen.js](../src/share-screen.js) | Showing a screen to other people: one window for a friend, a private message on a group call, and a stranger who asks. |
+| [ui-share-screen.js](../src/ui-share-screen.js) | One big computer next to the player. A thick red frame with words on it shows what other people see. |
+
 ### `elevator`
 
 | File | What it is |

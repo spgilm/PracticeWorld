@@ -152,7 +152,8 @@ const pageTopics = (() => {
         "video",
         "social",
         "should-answer",
-        "lost-phone"
+        "lost-phone",
+        "share-screen"
       ]
     },
     {

@@ -18,6 +18,16 @@ const { labelBox, badge } = require("../src/ui-hobby-play.js");
 
 /** Each trip: the group in src/loader.js, what opens it, and presses that show every step. Add a new trip here. */
 const TRIPS = {
+  shareScreen: {
+    open: "openShareScreen",
+    presses: "all one space next stop private quiet next who share stop dana",
+    also: [
+      "one dogs next close fine enough next hang call",
+      "tell space next on tell quiet next share stop rest",
+      "all stop dogs next stop tell enough next who hang rest",
+      "all fine space"
+    ]
+  },
   lostPhone: {
     open: "openLostPhone",
     presses: "bag ring sofa spot next back desk card lock next who block wait tell pin",

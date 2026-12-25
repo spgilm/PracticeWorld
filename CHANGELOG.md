@@ -4,6 +4,7 @@ The short version for visitors is the [What's new](https://practiceworld.onrende
 
 ## December 25, 2026
 
+- **Can they see my screen?** A red frame shows what other people see. Share one window or all of it with Nia, or read her the list. When a private message pops up in front of two friends, stop, close it or go on, and say as much as you like. Then a stranger calls about your “sick” computer. You can hang up, or stop sharing after you started. It’s under Phone and online.
 - **A paper note at the library.** If your phone is missing and you don’t know a number, show Rosa “Nia at 4” or wait for Nia. You can check a suspicious message with someone you know without replying to the sender.
 - **Is this my ride?** Compare the driver’s photo and what each driver says. You can say “No thanks” even when everything matches. At work, keep your headphones while trying another idea. At your plan meeting, asking to decide later leaves the bus question open.
 - **Fire safety at home.** Staff can practice what to do when an alarm sounds while cooking and the cause is unclear. Harjit takes part in the plan for a working alarm.

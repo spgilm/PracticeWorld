@@ -75,7 +75,7 @@ test("Words I can use follows the scene and stays separate from the actions",()=
 });
 
 test("every round opens directly with the same instruction, choices and request as the full trip",()=>{
-  const firstSteps={lostPhone:[1,6,11],shouldAnswer:[1,5,9],loudWork:[1,5,10],myRide:[1,6,10],planMeeting:[1,5,9],interviewDay:[1,5,10],myDoor:[1,5,8],crossStreet:[1,14,27,41],rideBus:[1,11],elevator:[1,8,14],payCheckout:[1,7,11],checkIn:[1,8,13],laundryTrip:[1,9,12],firstShift:[1,7,12],joinIn:[1,8,11],lendMoney:[1,4,7],strangeCall:[1,5,8],callWork:[1,5,8],orderCounter:[1,5,8],smokeAlarm:[1,3,6],haircut:[1,4,7]};
+  const firstSteps={shareScreen:[1,5,9],lostPhone:[1,6,11],shouldAnswer:[1,5,9],loudWork:[1,5,10],myRide:[1,6,10],planMeeting:[1,5,9],interviewDay:[1,5,10],myDoor:[1,5,8],crossStreet:[1,14,27,41],rideBus:[1,11],elevator:[1,8,14],payCheckout:[1,7,11],checkIn:[1,8,13],laundryTrip:[1,9,12],firstShift:[1,7,12],joinIn:[1,8,11],lendMoney:[1,4,7],strangeCall:[1,5,8],callWork:[1,5,8],orderCounter:[1,5,8],smokeAlarm:[1,3,6],haircut:[1,4,7]};
   const prompt=({label,words,targets,message})=>JSON.stringify({label,words,targets,message});
   for(const [name,numbers] of Object.entries(firstSteps)){
     const full=D.walk(name,"wheelchair");

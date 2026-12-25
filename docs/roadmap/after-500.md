@@ -29,7 +29,7 @@ Nobody with an intellectual or developmental disability has tried the app as par
 | --- | --- | --- |
 | 1 | Fix what Sean finds on his phone | He finds what the checks can't |
 | Done | [The plan of December 24](../PLAN-2026-12-24.md): pictures, crossing a street, riding a bus | Travel training has stories and lists, and nothing to do with your hands |
-| Done | [Read the interview, five other trips and the fire course](../TOGETHER.md#23-read-the-fire-course). | 21 trips and 22 staff courses with a practice activity. The new staff translations need fluent review. |
+| Done | [Read the interview, five other trips and the fire course](../TOGETHER.md#23-read-the-fire-course). | 22 trips and 22 staff courses with a practice activity. The new staff translations need fluent review. |
 | Next | [Walk the changes on the deployed site](../TOGETHER.md#22-look-at-the-new-ones). | Check the new spoken prompt at the library, the two drivers and the staff questions. |
 | 2 | Look at the ten open state rules again in the new year | Texas may change after November 2026 |
 | 3 | New practice, from the list at the end of this page | Sean likes new features more than repeated checking |
@@ -58,7 +58,7 @@ Sean prioritizes new feature growth over repeated verification. Automatic checks
 
 ### Upcoming feature directions
 
-- Digital life: message delivery failures and mistaken recipients; accessible updates and account recovery; recognizing a fake support request; consent before showing or sharing a screen.
+- Digital life: message delivery failures and mistaken recipients; accessible updates and account recovery; recognizing a fake support request; helping someone else with their screen.
 - Communication: choose between AAC, writing, gesture and speech; request a pause; clarify misunderstood instructions; make a plan for times without a familiar communication device.
 - Everyday life: a change to a health appointment, a changed bus stop, delayed transport, choosing a different meal, changing a shopping plan, moving into a shared home.
 - Work and support: incomplete handoffs, conflicting instructions, inaccessible work materials, a requested accommodation, delegation/consent, and helping a coworker without taking over.
