@@ -389,6 +389,13 @@ A file named `ui-….js` draws screens. The others hold rules, words or pictures
 | [strange-call.js](../src/strange-call.js) | A pretend caller, a prize text and getting help if a card number was shared. No calls, inputs or transactions. |
 | [ui-strange-call.js](../src/ui-strange-call.js) | A strange call with the player's own character, touch targets and keyboard choices. |
 
+### `smokeAlarm`
+
+| File | What it is |
+| --- | --- |
+| [smoke-alarm.js](../src/smoke-alarm.js) | A silent picture exercise. An uncertain alarm always has a way outside. |
+| [ui-smoke-alarm.js](../src/ui-smoke-alarm.js) | The smoke alarm with the player's own character, touch targets and keyboard choices. |
+
 ### `orderCounter`
 
 | File | What it is |

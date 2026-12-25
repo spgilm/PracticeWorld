@@ -1,8 +1,13 @@
-# Handoff log · December 21 to 24, 2026
+# Handoff log · December 21 to 25, 2026
 
 **History, word for word.** This is what each session wrote for the next one, newest first. It was moved here on December 23, 2026, when [the handoff](../PHASE_8_HANDOFF.md) became a short guide to how things are now. Where the two differ, the guide is right.
 
 This checkpoint covers the transfer from Claude through the Phase 8 Codex passes. [Current main](https://github.com/spgilm/PracticeWorld/commits/main/) and [GitHub Actions](https://github.com/spgilm/PracticeWorld/actions/workflows/test.yml?query=branch%3Amain) take priority over this snapshot. Read [CLAUDE.md](../../CLAUDE.md) for working preferences and [the full roadmap](../ROADMAP.md) for decisions.
+
+## The smoke alarm · December 25, 2026 (ChatGPT)
+
+- The smoke alarm is on At home. All 39 drawings checked. Sources are the US Fire Administration pages on smoke alarms and escape plans and NFPA’s smoke alarm guide. A practice call has no dialer, field or real address.
+- The picture uses lines with no alarm effect. The door stays available after covering your ears. The next activity is A haircut my way.
 
 ## Read the scam course · December 24, 2026 (ChatGPT)
 

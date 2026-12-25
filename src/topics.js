@@ -28,7 +28,8 @@ const pageTopics = (() => {
         "daily-laundry",
         "chores",
         "daily-tidy",
-        "washer"
+        "washer",
+        "smoke-alarm"
       ]
     },
     {

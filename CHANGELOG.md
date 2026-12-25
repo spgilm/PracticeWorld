@@ -2,6 +2,10 @@
 
 The short version for visitors is the [What's new](https://practiceworld.onrender.com/whats-new.html) page. Details for each piece are in [the roadmap](docs/ROADMAP.md) and [the handoff](docs/PHASE_8_HANDOFF.md).
 
+## December 25, 2026
+
+- **The smoke alarm** shows the alarm with lines. Practice a known cooking alarm, getting outside and asking a neighbor to call, or getting help for a low battery. No alarm sound plays and no call is placed.
+
 ## December 24, 2026
 
 - **Helping someone after a scam** has updated examples in all four staff languages. Both paths now put the bank before call blocking. The lesson offers support without taking Casey’s phone or promising how she will feel next time.

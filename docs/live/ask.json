@@ -1,12 +1,10 @@
 [
-  {"picture":"order-menu","open":"tile:order-counter","press":[],"width":320,"height":700,"larger":true,"mobility":"power-chair"},
-  {"picture":"order-suggestion","open":"tile:order-counter","press":["[data-tap=time]","[data-tap=ready]","[data-tap=ask]"],"width":390,"mobility":"wheelchair"},
-  {"picture":"order-pack","open":"tile:order-counter","press":["[data-tap=order]","[data-tap=sandwich]"],"width":320,"contrast":true},
-  {"picture":"order-here","open":"tile:order-counter","press":["[data-tap=order]","[data-tap=soup]","[data-tap=here]"],"mobility":"power-chair"},
-  {"picture":"order-ask","open":"tile:order-counter","press":[".trip-rounds summary","What’s in it?","Words I can use"],"larger":true,"width":320,"listen":true},
-  {"picture":"order-label","open":"tile:order-counter","press":[".trip-rounds summary","What’s in it?","[data-tap=hope]","[data-tap=ask]","[data-tap=check]","Hear step"],"width":320},
-  {"picture":"order-other","open":"tile:order-counter","press":[".trip-rounds summary","What’s in it?","[data-tap=ask]","[data-tap=other]"],"larger":true,"dark":true},
-  {"picture":"order-receipt","open":"tile:order-counter","press":[".trip-rounds summary","That’s not mine"],"mobility":"wheelchair","width":320},
-  {"picture":"order-exit","open":"tile:order-counter","press":[".trip-rounds summary","That’s not mine","[data-tap=leave]","[data-tap=leave]"],"width":390,"contrast":true},
-  {"picture":"order-correct","open":"tile:order-counter","press":[".trip-rounds summary","That’s not mine","[data-tap=tell]"],"width":1200,"height":790}
+  {"picture":"alarm-toast","open":"tile:smoke-alarm","press":[],"width":320,"larger":true,"mobility":"power-chair"},
+  {"picture":"alarm-ears","open":"tile:smoke-alarm","press":["[data-tap=ears]","[data-tap=battery]","Hear step"],"contrast":true},
+  {"picture":"alarm-smoke","open":"tile:smoke-alarm","press":[".trip-rounds summary","Real smoke"],"width":320,"dark":true,"mobility":"wheelchair"},
+  {"picture":"alarm-out","open":"tile:smoke-alarm","press":["[data-tap=out]","[data-tap=phone]"],"width":320,"larger":true},
+  {"picture":"alarm-call","open":"tile:smoke-alarm","press":["[data-tap=out]","[data-tap=call]","Words I can use"],"width":320,"listen":true,"larger":true},
+  {"picture":"alarm-neighbor","open":"tile:smoke-alarm","press":["[data-tap=out]","[data-tap=neighbor]"],"width":390,"mobility":"power-chair"},
+  {"picture":"alarm-chirp","open":"tile:smoke-alarm","press":[".trip-rounds summary","A chirp"],"width":320,"larger":true},
+  {"picture":"alarm-help","open":"tile:smoke-alarm","press":[".trip-rounds summary","A chirp","[data-tap=help]"],"width":390,"mobility":"power-chair"}
 ]
