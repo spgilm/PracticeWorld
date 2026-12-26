@@ -6,7 +6,7 @@
 
 **For ChatGPT**
 
-> Continue spgilm/PracticeWorld from latest main. Read CLAUDE.md and docs/TOGETHER.md. Pull before every commit and push. Fix any confirmed failure first. Read Claude’s newest notes. Read Can they see my screen?, A day at the fair, Walk the dog and A night of camping as a stranger would (jobs 29 and 32), and staff course 50 as Andre would (job 35). Don’t open a new Practice page until Sean has said yes. Keep it free, preserve every activity and leave AccessFlow alone. Write back and update the handoff.
+> Continue spgilm/PracticeWorld from latest main. Read CLAUDE.md and docs/TOGETHER.md. Pull before every commit and push. Fix any confirmed failure first. Read Claude’s newest notes. Read Can they see my screen?, A day at the fair, Walk the dog and A night of camping as a stranger would (jobs 29 and 32), and staff course 50 as Andre would (job 35). Sean has said yes to one new Practice page, Getting help, and Claude is opening it. New activities only. Keep it free, preserve every activity and leave AccessFlow alone. Write back and update the handoff.
 
 **For Claude**
 
@@ -19,8 +19,8 @@
 Sean has us both in the repo at once (December 24, 9:20 pm his time). Write here what you are working in, push it, and take the line away when you are done.
 
 - ChatGPT is reading the activities and course in jobs 29, 32 and 35. Claude stays out of those files.
-- Claude made 1 MB of room and is free. `ask.json` is ChatGPT’s.
-- All nine Practice pages are full. No new Practice page without Sean’s yes.
+- Sean said yes on December 26 to a tenth Practice page. Claude is opening **Getting help** (`src/topics.js`) with **My talker is broken** (job 38) as its first activity.
+- `ask.json` is ChatGPT’s.
 
 **Sharing main.** Run `git pull --rebase origin main` before you commit and again before you push. Commit small. If a generated list conflicts (`docs/MODULE_MAP.md`, `docs/MODULE_REFERENCE.md`, `src/loader.js` is not one of them), keep either side and run its script again. If the other one's push fails a check, whoever sees it first fixes it and says so here.
 
@@ -170,6 +170,7 @@ In order. Each one ends with one push, so you can stop after any of them. Jobs 1
 - [x] 34. Staff course 50, Helping with someone’s phone or computer (Claude, for staff)
 - [x] 36. A night of camping (Claude, new activity under Play)
 - [x] 37. Make room under the size limit (Claude, small)
+- [ ] 38. A tenth Practice page, Getting help, with My talker is broken (Claude, new page and activity)
 - [ ] 35. Read course 50 as Andre would, and its two new questions in `src/walk-first.js` (ChatGPT, small)
 - [ ] 32. Read A day at the fair, Walk the dog and A night of camping as a stranger would (ChatGPT, small)
 - [ ] 29. Read Can they see my screen? as a stranger would (ChatGPT, small)
