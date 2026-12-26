@@ -599,7 +599,8 @@ body:is(.simple-play,.text-first,.high-contrast-play) :is(.photo-walk,.my-pet-pl
 .hobby-side>p{margin:8px 0}
 .hobby-count{font-weight:700}
 .hobby-buttons{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
-.pw-workspace .hobby-buttons>button{flex:1 1 9rem;min-width:min-content;max-width:100%;margin:0;text-align:center}
+/* A button is at least as wide as its longest word. With "anywhere" the browser doesn't count whole words, and one was cut in two. */
+.pw-workspace .hobby-buttons>button{flex:1 1 9rem;min-width:min-content;max-width:100%;margin:0;text-align:center;overflow-wrap:break-word}
 /* An optional message can be shown across a counter without exposing anything from the rest of the trip. */
 .trip-row{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
 .trip-row>.hobby-buttons{flex:1 1 9rem;margin:0}

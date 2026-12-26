@@ -1,14 +1,8 @@
 [
-  {"picture":"live-museum-hint","open":"tile:find-group","press":["[data-tap=clock]","[data-tap=photo]","[data-tap=next]","[data-tap=signs]","[data-tap=whale]"],"live":true,"width":320,"mobility":"power-chair","listen":true},
-  {"picture":"live-museum-clock","open":"tile:find-group","press":["[data-tap=clock]","[data-tap=photo]","[data-tap=next]","[data-tap=signs]","[data-tap=whale]","Words I can use","Close Practice message","[data-tap=clock]"],"live":true,"width":320,"mobility":"power-chair","listen":true},
-  {"picture":"live-museum-rosa","open":"tile:find-group","press":["[data-tap=whale]","[data-tap=none]","[data-tap=next]","[data-tap=desk]","[data-tap=walk]"],"live":true,"width":320,"mobility":"power-chair"},
-  {"picture":"live-museum-private","open":"tile:find-group","press":[".trip-rounds summary","The hall is closed","[data-tap=hear]","[data-tap=quiet]"],"live":true,"width":320,"mobility":"power-chair","listen":true},
-  {"picture":"live-helper-neither","open":"tile:other-helper","press":[".trip-rounds summary","I pick my helper","[data-tap=both]","[data-tap=no]","[data-tap=later]","[data-tap=none]"],"live":true,"width":320,"mobility":"power-chair"},
-  {"picture":"live-screen-popup","open":"tile:share-screen","press":[".trip-rounds summary","A message pops up"],"live":true,"width":320,"larger":true,"mobility":"power-chair"},
-  {"picture":"live-ride-time","open":"tile:interview-ride","press":["[data-tap=check]","[data-tap=wait]"],"live":true,"width":320,"mobility":"power-chair"},
-  {"picture":"live-ride-held","open":"tile:interview-ride","press":[".trip-rounds summary","A ride both ways","[data-tap=together]","[data-tap=pickup]","[data-tap=arrive]","[data-tap=soon]","[data-tap=change]","[data-tap=later]","[data-tap=hold]"],"live":true,"width":320,"mobility":"power-chair"},
-  {"picture":"live-ride-late","open":"tile:interview-ride","press":[".trip-rounds summary","My van is late","[data-tap=text]","[data-tap=van]","[data-tap=short]"],"live":true,"width":320,"mobility":"power-chair"},
-  {"picture":"live-money-wallet","open":"tile:lend-money","press":[],"live":true,"width":320},
-  {"picture":"live-money-private","open":"tile:lend-money","press":[".trip-rounds summary","My card","[data-tap=give]","[data-tap=later]","[data-tap=trust]","[data-tap=alone]"],"live":true,"width":320,"mobility":"power-chair"},
-  {"picture":"live-karaoke-stage","open":"tile:karaoke","press":["[data-tap=funny]","[data-tap=nia]","[data-tap=drink]","[data-tap=next]","[data-tap=duet]"],"live":true,"width":320,"larger":true,"mobility":"power-chair"}
+  {"picture":"live-money-ticket","open":"tile:lend-money","press":[".trip-rounds summary","Again","[data-tap=yes]"],"live":true,"width":320,"mobility":"power-chair"},
+  {"picture":"live-money-trust","open":"tile:lend-money","press":[".trip-rounds summary","My card","[data-tap=give]","[data-tap=together]","[data-tap=later]","[data-tap=trust]"],"live":true,"width":320,"mobility":"power-chair"},
+  {"picture":"live-money-private","open":"tile:lend-money","press":[".trip-rounds summary","My card","[data-tap=give]","[data-tap=together]","[data-tap=later]","[data-tap=trust]","[data-tap=alone]"],"live":true,"width":320,"mobility":"power-chair"},
+  {"picture":"buttons-320","open":"tile:find-group","press":[".trip-rounds summary","The hall is closed",".hobby-keys summary"],"width":320,"height":1400},
+  {"picture":"buttons-500","open":"tile:find-group","press":[".trip-rounds summary","The hall is closed",".hobby-keys summary"],"width":500,"height":1100},
+  {"picture":"buttons-500-larger","open":"tile:find-group","press":[".trip-rounds summary","The hall is closed",".hobby-keys summary"],"width":500,"height":1500,"larger":true}
 ]

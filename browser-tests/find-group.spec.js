@@ -2,6 +2,7 @@
 "use strict";
 const {test,expect}=require("@playwright/test");
 const {phone,openTrip}=require("./trip-actions.js");
+const {splitWords}=require("./access-kit.js");
 test.use(phone);
 
 test("choose a photo, recover from the other sign and ask for a private search",async({page})=>{
@@ -28,6 +29,14 @@ test("find the desk by keyboard, then wait without an announcement",async({page}
   await expect(say).toContainText("No announcement");
   await press("next");
   await expect(say).toContainText("Where will you meet");
+});
+// Three buttons side by side leave the least room for a long word at about this width.
+for(const width of [320,500,540]) test("no word on a button is cut in two at "+width+" pixels",async({page})=>{
+  await page.setViewportSize({width,height:844});
+  const {keyboard,screen}=await openTrip(page,"find-group","openFindGroup"), press=await keyboard();
+  await press("whale none next desk here stay next");
+  await expect(screen.locator(".hobby-keys")).toContainText("without an announcement");
+  expect(await page.evaluate(splitWords)).toEqual([]);
 });
 test.describe("a narrow phone",()=>{
   test.use({viewport:{width:320,height:844}});
