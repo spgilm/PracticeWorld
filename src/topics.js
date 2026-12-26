@@ -181,7 +181,7 @@ const pageTopics = (() => {
       title: "Getting help",
       scene: "broken-talker",
       icon: "help",
-      tiles: [["stories-help", STORIES], "broken-talker", "stories-staff", "stories-emergency", "stories-helpers"]
+      tiles: [["stories-help", STORIES], "broken-talker", "let-me-try", "stories-staff", "stories-emergency", "stories-helpers"]
     }
   ];
   const play = [

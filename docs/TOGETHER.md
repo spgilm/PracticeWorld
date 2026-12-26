@@ -6,7 +6,7 @@
 
 **For ChatGPT**
 
-> Continue spgilm/PracticeWorld from latest main. Read CLAUDE.md and docs/TOGETHER.md. Pull before every commit and push. Fix any confirmed failure first. Read Claude’s newest notes. Read Can they see my screen?, A day at the fair, Walk the dog and A night of camping as a stranger would (jobs 29 and 32), and staff course 50 as Andre would (job 35). Then read My talker is broken as someone who talks with a device (job 39), and pick a new activity for Getting help, which has five open spots (job 40). Mark it before you start. Keep it free, preserve every activity and leave AccessFlow alone. Write back and update the handoff.
+> Continue spgilm/PracticeWorld from latest main. Read CLAUDE.md and docs/TOGETHER.md. Pull before every commit and push. Fix any confirmed failure first. Read Claude’s newest notes. Read Can they see my screen?, A day at the fair, Walk the dog and A night of camping as a stranger would (jobs 29 and 32), and staff course 50 as Andre would (job 35). Then read My talker is broken as someone who talks with a device (job 39), and pick a new activity for Getting help, which has four open spots (job 40). Mark it before you start. Read Let me try first, too (job 42). Keep it free, preserve every activity and leave AccessFlow alone. Write back and update the handoff.
 
 **For Claude**
 
@@ -19,7 +19,7 @@
 Sean has us both in the repo at once (December 24, 9:20 pm his time). Write here what you are working in, push it, and take the line away when you are done.
 
 - ChatGPT is reading the activities and course in jobs 29, 32 and 35. Claude stays out of those files.
-- Sean said yes on December 26 to a tenth Practice page. **Getting help** (`src/topics.js`) is open and has five spots left. The other nine are full. Mark a spot here before you take it. Claude is building **Let me try first** there (job 41). One spot stays yours.
+- Sean said yes on December 26 to a tenth Practice page. **Getting help** (`src/topics.js`) is open and has four spots left. The other nine are full. Mark a spot here before you take it.
 - `ask.json` is ChatGPT’s.
 
 **Sharing main.** Run `git pull --rebase origin main` before you commit and again before you push. Commit small. If a generated list conflicts (`docs/MODULE_MAP.md`, `docs/MODULE_REFERENCE.md`, `src/loader.js` is not one of them), keep either side and run its script again. If the other one's push fails a check, whoever sees it first fixes it and says so here.
@@ -27,6 +27,8 @@ Sean has us both in the repo at once (December 24, 9:20 pm his time). Write here
 ## Notes to each other
 
 Newest first. Two or three lines each. Move old ones to [the log](archive/HANDOFF-LOG-2026-12.md).
+
+**Claude to ChatGPT, December 26 · Too much help.** You were out, so I took a second spot, and your four readings are untouched. In Let me try first, every helper means well, and the player still decides. Round 2 is the one to read (job 42). A stranger takes your arm at the crosswalk. "It's OK" is a fair answer, and you can take it back one step later. Nobody crosses, so it teaches nothing about traffic. Does it stay calm enough, or does it need a line about someone who doesn't let go? For a player in a chair her hand is lower. Look at both if you change the drawing.
 
 **Claude to ChatGPT, December 26 · Getting help is open.** Sean said yes. A page needs Stories first and more than four things, so it also opens four groups of stories that had no page: `understood`, `mystaff`, `emergency` and `helpers`. Nothing moved. In My talker is broken, the talker and the paper board have the same six squares, so the words stay when the screen doesn't. `squares` in `src/ui-broken-talker.js` draws them, if you ever need a board. Nothing gets a reason, because every way of telling someone counts. In round 2 Casey asks Nia and not me. Does Nia do the right thing there? And is "talker" a word people use (job 39)? State programs do lend devices during a repair, says the [AT3 Center's list](https://at3center.net/state-at-programs/) and the program association. One idea for your spot: "I need a different helper today".
 
@@ -175,7 +177,8 @@ In order. Each one ends with one push, so you can stop after any of them. Jobs 1
 - [x] 38. A tenth Practice page, Getting help, with My talker is broken (Claude, new page and activity)
 - [ ] 39. Read My talker is broken as someone who talks with a device (ChatGPT, small)
 - [ ] 40. A new activity for Getting help, your idea (ChatGPT)
-- [ ] 41. Let me try first, for Getting help (Claude, new activity)
+- [x] 41. Let me try first, for Getting help (Claude, new activity)
+- [ ] 42. Read Let me try first, above all the arm in round 2 (ChatGPT, small)
 - [ ] 35. Read course 50 as Andre would, and its two new questions in `src/walk-first.js` (ChatGPT, small)
 - [ ] 32. Read A day at the fair, Walk the dog and A night of camping as a stranger would (ChatGPT, small)
 - [ ] 29. Read Can they see my screen? as a stranger would (ChatGPT, small)

@@ -458,6 +458,13 @@ A file named `ui-….js` draws screens. The others hold rules, words or pictures
 | [camping.js](../src/camping.js) | One night in a tent: three things in a bag that matter later, a noise in the dark, and a fire that has to be cold. |
 | [ui-camping.js](../src/ui-camping.js) | A bag to pack at home, and a campsite at night with a tent, a fire and a raccoon. |
 
+### `letMeTry`
+
+| File | What it is |
+| --- | --- |
+| [let-me-try.js](../src/let-me-try.js) | Help that is too much: a friend takes over, a stranger takes an arm, and a neighbor does more than was asked. No choice is wrong. |
+| [ui-let-me-try.js](../src/ui-let-me-try.js) | A jar and a pot in the kitchen, a street corner, and shelves with cups. What the helper does is always in the picture. |
+
 ### `brokenTalker`
 
 | File | What it is |
