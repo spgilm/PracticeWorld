@@ -4,6 +4,7 @@ The short version for visitors is the [What's new](https://practiceworld.onrende
 
 ## December 26, 2026
 
+- **Getting help, a new page in Practice.** It has a new activity, **My talker is broken**. Your talker won’t turn on in the morning, and Nia waits for your answer. At the clinic, Casey asks Nia what hurts, so you show a card, point or draw. When the screen is cracked, you ask who can fix it, borrow another talker or use a paper board at work. No choice is wrong. The page also has four sets of stories that you could only find inside other lists: being understood, me and my staff, emergencies, and police and first responders. Nothing moved from another page.
 - **My interview time changed.** Nia can drive you in the morning, but Amina asks to meet at 2 PM. Ask for the time in writing, plan a ride both ways or ask for a different day. When a late van means your ride home would come before the interview ends, you can change the ride or ask to finish earlier. Find it under Find a job.
 
 ## December 25, 2026

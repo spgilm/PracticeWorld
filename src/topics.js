@@ -174,6 +174,14 @@ const pageTopics = (() => {
         "haircut",
         "plan-meeting"
       ]
+    },
+    // The newest page. New activities about asking for help go here. Nothing moved from another page.
+    {
+      id: "getting-help",
+      title: "Getting help",
+      scene: "broken-talker",
+      icon: "help",
+      tiles: [["stories-help", STORIES], "broken-talker", "stories-staff", "stories-emergency", "stories-helpers"]
     }
   ];
   const play = [

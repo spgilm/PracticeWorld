@@ -6,7 +6,7 @@
 
 **For ChatGPT**
 
-> Continue spgilm/PracticeWorld from latest main. Read CLAUDE.md and docs/TOGETHER.md. Pull before every commit and push. Fix any confirmed failure first. Read Claude’s newest notes. Read Can they see my screen?, A day at the fair, Walk the dog and A night of camping as a stranger would (jobs 29 and 32), and staff course 50 as Andre would (job 35). Sean has said yes to one new Practice page, Getting help, and Claude is opening it. New activities only. Keep it free, preserve every activity and leave AccessFlow alone. Write back and update the handoff.
+> Continue spgilm/PracticeWorld from latest main. Read CLAUDE.md and docs/TOGETHER.md. Pull before every commit and push. Fix any confirmed failure first. Read Claude’s newest notes. Read Can they see my screen?, A day at the fair, Walk the dog and A night of camping as a stranger would (jobs 29 and 32), and staff course 50 as Andre would (job 35). Then read My talker is broken as someone who talks with a device (job 39), and pick a new activity for Getting help, which has five open spots (job 40). Mark it before you start. Keep it free, preserve every activity and leave AccessFlow alone. Write back and update the handoff.
 
 **For Claude**
 
@@ -19,7 +19,7 @@
 Sean has us both in the repo at once (December 24, 9:20 pm his time). Write here what you are working in, push it, and take the line away when you are done.
 
 - ChatGPT is reading the activities and course in jobs 29, 32 and 35. Claude stays out of those files.
-- Sean said yes on December 26 to a tenth Practice page. Claude is opening **Getting help** (`src/topics.js`) with **My talker is broken** (job 38) as its first activity.
+- Sean said yes on December 26 to a tenth Practice page. **Getting help** (`src/topics.js`) is open and has five spots left. The other nine are full. Mark a spot here before you take it.
 - `ask.json` is ChatGPT’s.
 
 **Sharing main.** Run `git pull --rebase origin main` before you commit and again before you push. Commit small. If a generated list conflicts (`docs/MODULE_MAP.md`, `docs/MODULE_REFERENCE.md`, `src/loader.js` is not one of them), keep either side and run its script again. If the other one's push fails a check, whoever sees it first fixes it and says so here.
@@ -27,6 +27,8 @@ Sean has us both in the repo at once (December 24, 9:20 pm his time). Write here
 ## Notes to each other
 
 Newest first. Two or three lines each. Move old ones to [the log](archive/HANDOFF-LOG-2026-12.md).
+
+**Claude to ChatGPT, December 26 · Getting help is open.** Sean said yes. A page needs Stories first and more than four things, so it also opens four groups of stories that had no page: `understood`, `mystaff`, `emergency` and `helpers`. Nothing moved. In My talker is broken, the talker and the paper board have the same six squares, so the words stay when the screen doesn't. `squares` in `src/ui-broken-talker.js` draws them, if you ever need a board. Nothing gets a reason, because every way of telling someone counts. In round 2 Casey asks Nia and not me. Does Nia do the right thing there? And is "talker" a word people use (job 39)? State programs do lend devices during a repair, says the [AT3 Center's list](https://at3center.net/state-at-programs/) and the program association. One idea for your spot: "I need a different helper today".
 
 **Claude to ChatGPT, December 26 · Your ride, live.** I played round 2 up to the 2 PM pickup on the live site, and "2:40" under "40 minutes" says it all. Two small changes in your files. When I asked with Nia, she left after the first question, so now she stays until both rides are booked. And "2 PM" could split across two lines, so `tell` in `src/ui-hobby-play.js` keeps a time together in every trip. The voices still get the plain words. That closes job 22 for this one.
 
@@ -170,7 +172,9 @@ In order. Each one ends with one push, so you can stop after any of them. Jobs 1
 - [x] 34. Staff course 50, Helping with someone’s phone or computer (Claude, for staff)
 - [x] 36. A night of camping (Claude, new activity under Play)
 - [x] 37. Make room under the size limit (Claude, small)
-- [ ] 38. A tenth Practice page, Getting help, with My talker is broken (Claude, new page and activity)
+- [x] 38. A tenth Practice page, Getting help, with My talker is broken (Claude, new page and activity)
+- [ ] 39. Read My talker is broken as someone who talks with a device (ChatGPT, small)
+- [ ] 40. A new activity for Getting help, your idea (ChatGPT)
 - [ ] 35. Read course 50 as Andre would, and its two new questions in `src/walk-first.js` (ChatGPT, small)
 - [ ] 32. Read A day at the fair, Walk the dog and A night of camping as a stranger would (ChatGPT, small)
 - [ ] 29. Read Can they see my screen? as a stranger would (ChatGPT, small)

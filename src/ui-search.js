@@ -81,6 +81,8 @@ function searchEntries() {
     "fair-day": "fair ride ferris wheel carousel horse dragon game prize tickets fireworks fun friends",
     "dog-walk": "dog walk leash pet paws hot street squirrel stranger neighbor job",
     camping: "camping tent campfire fire stars raccoon night outdoors pack bag",
+    "broken-talker":
+      "talker aac speech device tablet broken dead charge paper board card point yes no wait clinic ask me borrow loan repair fix",
     "loud-work": "noise loud light radio headphones break quiet sensory accommodation job boss too much overwhelmed",
     "my-ride": "ride share car van taxi driver license plate name app safe seat belt pickup uber lyft",
     "plan-meeting": "plan meeting support team coordinator sign hard words talk about me rights change bowling",

@@ -296,7 +296,7 @@ for(const width of [320,768,1280]) test("picture tiles are one size, sit in the 
   await expect(page.locator(".town-hero-scene")).toBeVisible();
   for(const large of [false,true]){
     if(large) await page.evaluate(()=>document.getElementById("large").click());
-    for(const key of ["home","practice","play","town","at-home","money","staff"]){
+    for(const key of ["home","practice","play","town","at-home","money","getting-help","staff"]){
       await show(page,key);
       if(key!=="staff") await seeMore(page);
       const rows=await page.evaluate(()=>{

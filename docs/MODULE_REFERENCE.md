@@ -458,6 +458,13 @@ A file named `ui-….js` draws screens. The others hold rules, words or pictures
 | [camping.js](../src/camping.js) | One night in a tent: three things in a bag that matter later, a noise in the dark, and a fire that has to be cold. |
 | [ui-camping.js](../src/ui-camping.js) | A bag to pack at home, and a campsite at night with a tent, a fire and a raccoon. |
 
+### `brokenTalker`
+
+| File | What it is |
+| --- | --- |
+| [broken-talker.js](../src/broken-talker.js) | A talker that won't turn on, someone who asks the wrong person, and two weeks without it. No choice is wrong. |
+| [ui-broken-talker.js](../src/ui-broken-talker.js) | One big talker, or a paper board with the same kind of squares, so that it is clear the words don't go away with the screen. |
+
 ### `elevator`
 
 | File | What it is |
