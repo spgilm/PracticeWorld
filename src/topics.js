@@ -236,7 +236,8 @@ const pageTopics = (() => {
         "adventure-concert",
         "fair-day",
         "camping",
-        "karaoke"
+        "karaoke",
+        "fly-kite"
       ]
     }
   ];

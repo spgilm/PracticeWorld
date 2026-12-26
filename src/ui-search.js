@@ -87,6 +87,7 @@ function searchEntries() {
     "other-helper":
       "staff helper change someone else different new person choose pick meet interview questions schedule office why shower dressed",
     karaoke: "sing singing song music stage microphone friends night out fun dance clap loud tambourine cafe",
+    "fly-kite": "kite fly flying wind park sunday sky string outdoors weather storm thunder lightning rain power lines safety friends",
     "broken-talker":
       "talker aac speech device tablet broken dead charge paper board card point yes no wait clinic ask me borrow loan repair fix",
     "loud-work": "noise loud light radio headphones break quiet sensory accommodation job boss too much overwhelmed",

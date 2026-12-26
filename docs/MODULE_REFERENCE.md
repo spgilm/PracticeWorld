@@ -458,6 +458,13 @@ A file named `ui-….js` draws screens. The others hold rules, words or pictures
 | [karaoke.js](../src/karaoke.js) | A song to pick, a turn on the stage, and a friend who sings every note wrong. The songs and their words are made up. No choice is wrong. |
 | [ui-karaoke.js](../src/ui-karaoke.js) | A stage with a ramp, a screen where the words light up, three song covers and a singer whose notes fly off crooked. |
 
+### `flyKite`
+
+| File | What it is |
+| --- | --- |
+| [fly-kite.js](../src/fly-kite.js) | Sunday in the park with Nia and the red kite from the fair. A good spot and some wind, a stranger whose string crosses yours, and thunder. |
+| [ui-fly-kite.js](../src/ui-fly-kite.js) | A red kite with a bow tail, open sky over a field or a hill, power lines to stay away from, a green kite that gets tangled, and a storm. |
+
 ### `camping`
 
 | File | What it is |

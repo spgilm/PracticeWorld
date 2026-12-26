@@ -4,6 +4,7 @@ The short version for visitors is the [What's new](https://practiceworld.onrende
 
 ## December 26, 2026
 
+- **Fly a kite.** On Sunday, take the red kite from the fair to the park with Nia. Pick the open field or the hill, wait for the wind and send it up with a word, a count or a nod. A stranger’s green kite tangles with yours: call out, wave or go over, and then fly side by side or say no thanks. When thunder comes, pack up and go into the café or Nia’s car. Power lines, more time in a storm and a picnic roof each get a reason, and the rest is yours to choose. It’s in Adventures.
 - **No more words cut in two.** At some widths, “announcement” ended as “announcemen” with a “t” on its own line, under Play with buttons. A button now takes the room its longest word needs. That goes for every activity with pictures to tap.
 - **No footprints.** “Go to the store together” had footprints in front, also for someone in a wheelchair, and the choices next to it had no picture. Choices side by side look alike now, and anywhere else “Go to” has an arrow.
 - **I can’t find my group.** Pick the blue whale or the big clock with your friends at the museum. Find the matching sign, point to the map or ask for help at the desk. Preview what Rosa would announce before you decide. You can keep it private.
