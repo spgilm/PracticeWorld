@@ -1,0 +1,194 @@
+/** other-helper.js — Someone else today, a day when nobody else is free, and meeting new helpers before picking one. No choice is wrong. */
+const otherHelperTrip = (() => {
+  "use strict";
+  const rounds = ["Someone else today", "Nobody else is free", "I pick my helper"];
+  const start = (round = 0) => ({ round, step: ["morning", "office", "cards"][round] });
+  const names = { bea: "Bea", kofi: "Kofi" };
+
+  function view({ step, how, who, ending }) {
+    switch (step) {
+      case "morning":
+        return {
+          words: "Drew is here to help you get dressed. He’s nice, but today you want Robin to help you.",
+          choices: [
+            ["say", "Tell him", "Tell Drew I want Robin today"],
+            ["note", "My note", "Show Drew a note"],
+            ["pause", "Not yet", "Ask Drew to wait in the living room"]
+          ],
+          message: "I want Robin to help me today, please."
+        };
+      case "pause":
+        return {
+          words: "Drew goes to the living room. You have time to think about what you want.",
+          choices: [
+            ["say", "Tell him", "Tell Drew I want Robin today"],
+            ["note", "My note", "Show Drew a note"],
+            ["myself", "Myself", "Get dressed by myself"]
+          ],
+          message: "Please wait in the other room. I’ll call you."
+        };
+      case "why":
+        return {
+          words:
+            (how === "note" ? "Drew reads your note. " : "") +
+            "“OK,” says Drew. “Do you want to tell me why?” You can, and you don’t have to.",
+          choices: [
+            ["reason", "Say why", "Tell him why I want Robin"],
+            ["private", "No", "Say I’d rather not tell him why"]
+          ],
+          message: "I don’t want to say why. Please ask for Robin."
+        };
+      case "call":
+        return {
+          words:
+            (how === "reason"
+              ? "“Robin lets me do my socks myself,” you say. “Good to know,” says Drew. "
+              : "“That’s fine,” says Drew. He isn’t angry. ") + "He calls the office. Robin can come at 11 AM. It’s 9 AM now.",
+          choices: [
+            ["wait", "Wait", "Wait for Robin"],
+            ["shoes", "Only shoes", "Let Drew help me with my shoes and nothing else"],
+            ["myself", "Myself", "Get dressed by myself"]
+          ],
+          message: "You can help me with my shoes. I’ll do the rest."
+        };
+      case "office":
+        return {
+          words: "Another day. You ask the office for someone else. “Sorry,” they write. “Only Drew is free today.”",
+          choices: [
+            ["when", "When?", "Ask when someone else can come"],
+            ["part", "One thing", "Let Drew help me with one thing"],
+            ["boss", "Who else?", "Ask who else I can talk to"]
+          ],
+          message: "When can someone else come? Who can I talk to?"
+        };
+      case "when":
+        return {
+          words: "“Robin can come tomorrow at 9 AM,” they write. What can wait until then?",
+          choices: [
+            ["all", "All of it", "Everything can wait until tomorrow"],
+            ["part", "Not lunch", "I need help with lunch today"]
+          ],
+          message: "The laundry can wait. Lunch can’t."
+        };
+      case "part":
+        return {
+          words: "Drew comes at noon. “What should I do today?” he asks. “And what not?”",
+          choices: [
+            ["lunch", "Just lunch", "Ask him to make lunch and nothing else"],
+            ["quiet", "Quiet", "Ask him to make lunch and not talk"],
+            ["show", "My way", "Show him how I like it"]
+          ],
+          message: "Please make lunch. I’ll do the rest myself."
+        };
+      case "boss":
+        return {
+          words: "“You can talk to Taylor,” they write. Taylor decides who works with whom. She asks, “What do you want to change?”",
+          choices: [
+            ["today", "Just today", "I want someone else today"],
+            ["always", "Every week", "I want someone else from now on"]
+          ],
+          message: "I want to talk about who helps me."
+        };
+      case "cards":
+        return {
+          words: "Another day. Taylor knows two people who could help you. You can meet them before you pick.",
+          choices: [
+            ["bea", "Bea", "Meet Bea"],
+            ["kofi", "Kofi", "Meet Kofi"],
+            ["both", "Both", "Meet both of them"]
+          ],
+          message: "I want to meet them first, please."
+        };
+      case "meet":
+        return {
+          words: (who === "both" ? "You meet Bea and Kofi." : "You meet " + names[who] + ".") + " What do you want to ask first?",
+          choices: [
+            ["no", "Saying no", "What do you do when I say no?"],
+            ["fun", "Fun", "What do you like to do?"],
+            ["days", "Days", "Which days can you come?"]
+          ],
+          message: "What do you do when I say no?"
+        };
+      case "think":
+        return {
+          words:
+            {
+              no:
+                who === "both"
+                  ? "“I stop,” says Bea. “Then I ask what you want,” says Kofi. "
+                  : "“I stop, and I ask what you want,” says " + names[who] + ". ",
+              fun: { bea: "“I play cards,” says Bea. ", kofi: "“I cook,” says Kofi. ", both: "“Cards!” says Bea. “Cooking,” says Kofi. " }[
+                who
+              ],
+              days: {
+                bea: "“Mondays and Fridays,” says Bea. ",
+                kofi: "“Tuesdays and Fridays,” says Kofi. ",
+                both: "Bea can come on Mondays. Kofi can come on Tuesdays. Both can come on Fridays. "
+              }[who]
+            }[how] + "Later, Taylor asks you, “What do you think?”",
+          choices:
+            who === "both"
+              ? [
+                  ["bea", "Bea", "Try a week with Bea"],
+                  ["kofi", "Kofi", "Try a week with Kofi"],
+                  ["more", "More time", "Ask for more time"]
+                ]
+              : [
+                  ["try", "Try it", "Try a week with " + names[who]],
+                  ["more", "More time", "Ask for more time"],
+                  ["none", "No", "Ask to meet someone else"]
+                ],
+          message: "Can we try it for a week first?"
+        };
+      case "done":
+        return {
+          words: {
+            wait: "You have breakfast first. At 11 AM, Robin is here. You put on your socks, and she waits.",
+            shoes: "Drew ties your shoes and does nothing else. You do the rest. Robin can help you tomorrow.",
+            myself: "You get dressed by yourself. It takes longer, and that’s OK. Drew is in the living room if you need him.",
+            all: "You write it down: Robin, tomorrow at 9 AM. You make a sandwich and have a slow day.",
+            lunch: "Drew makes soup, says goodbye and goes. You asked for one thing, and he did one thing.",
+            quiet: "Drew makes soup and doesn’t talk. You eat in peace.",
+            show: "You show him: soup first, crackers on the side. He writes it down for next time.",
+            today: "“I’ll look again,” says Taylor. At 2 PM she calls. Robin can come at 4 PM.",
+            always: "“Then we’ll change the plan,” says Taylor. You pick a day to talk about it. Someone you trust can come, too.",
+            try: names[who] + " helps you for a week. Then Taylor asks how it was. She asks you first.",
+            more: "“Take your time,” says Taylor. “You can meet them again.” Robin helps you until then.",
+            none: "“That’s OK,” says Taylor. “We’ll keep looking.” It can take a while. Robin helps you until then."
+          }[ending]
+        };
+    }
+  }
+
+  /** Every choice leads on. Who the player meets, and how they asked, stays in the story. */
+  function choose(state, id) {
+    const { step } = state,
+      go = (next, extra) => ({ state: { ...state, step: next, ...extra } });
+    if (step === "done" && id === "next") return { state: start((state.round + 1) % rounds.length) };
+    if (!view(state).choices?.some(([key]) => key === id)) return { state, note: view(state).words };
+    switch (step) {
+      case "morning":
+      case "pause":
+        if (id === "pause") return go("pause");
+        if (id !== "myself") return go("why", { how: id });
+        break;
+      case "why":
+        return go("call", { how: id });
+      case "office":
+        return go(id);
+      case "when":
+        if (id === "part") return go("part");
+        break;
+      case "cards":
+        return go("meet", { who: id });
+      case "meet":
+        return go("think", { how: id });
+      case "think":
+        if (names[id]) return go("done", { who: id, ending: "try" });
+        break;
+    }
+    return go("done", { ending: id });
+  }
+  return { rounds, start, view, choose };
+})();
+if (typeof module === "object" && module.exports) module.exports = otherHelperTrip;

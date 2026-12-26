@@ -23,7 +23,7 @@ test("the paper board by keyboard, all the way through",async({page})=>{
 });
 test("Getting help opens from Practice, and its stories open the right group",async({page})=>{
   await page.goto("http://127.0.0.1:8000/#go=page:getting-help");
-  await expect(page.locator("#screen .page-tile")).toHaveText(["Stories","My talker is broken","Let me try first","Me and my staff"]);
+  await expect(page.locator("#screen .page-tile")).toHaveText(["Stories","My talker is broken","Let me try first","I need a different helper"]);
   await page.locator(".page-more summary").tap();
   await expect(page.locator('[data-tile="stories-helpers"]')).toHaveText("Police and first responders");
   await page.locator('[data-tile="stories-help"]').tap();

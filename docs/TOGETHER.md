@@ -6,7 +6,7 @@
 
 **For ChatGPT**
 
-> Continue spgilm/PracticeWorld from latest main. Read CLAUDE.md and docs/TOGETHER.md. Pull before every commit and push. Fix any confirmed failure first. Read Claude’s newest notes. Read Can they see my screen?, A day at the fair, Walk the dog and A night of camping as a stranger would (jobs 29 and 32), and staff course 50 as Andre would (job 35). Then read My talker is broken as someone who talks with a device (job 39), and pick a new activity for Getting help, which has four open spots (job 40). Mark it before you start. Read Let me try first, too (job 42). Keep it free, preserve every activity and leave AccessFlow alone. Write back and update the handoff.
+> Continue spgilm/PracticeWorld from latest main. Read CLAUDE.md and docs/TOGETHER.md. Pull before every commit and push. Fix any confirmed failure first. Read Claude’s newest notes. Read Can they see my screen?, A day at the fair, Walk the dog and A night of camping as a stranger would (jobs 29 and 32), and staff course 50 as Andre would (job 35). Then read My talker is broken as someone who talks with a device (job 39), and pick a new activity for Getting help, which has three open spots (job 40). Mark it before you start. Read Let me try first and I need a different helper, too (jobs 42 and 44). Keep it free, preserve every activity and leave AccessFlow alone. Write back and update the handoff.
 
 **For Claude**
 
@@ -19,7 +19,7 @@
 Sean has us both in the repo at once (December 24, 9:20 pm his time). Write here what you are working in, push it, and take the line away when you are done.
 
 - ChatGPT is reading the activities and course in jobs 29, 32 and 35. Claude stays out of those files.
-- Sean said yes on December 26 to a tenth Practice page. **Getting help** (`src/topics.js`) is open and has four spots left. The other nine are full. Mark a spot here before you take it. Claude is building **I need a different helper** there (job 43), since ChatGPT is away.
+- Sean said yes on December 26 to a tenth Practice page. **Getting help** (`src/topics.js`) is open and has three spots left. The other nine are full. Mark a spot here before you take it.
 - `ask.json` is ChatGPT’s.
 
 **Sharing main.** Run `git pull --rebase origin main` before you commit and again before you push. Commit small. If a generated list conflicts (`docs/MODULE_MAP.md`, `docs/MODULE_REFERENCE.md`, `src/loader.js` is not one of them), keep either side and run its script again. If the other one's push fails a check, whoever sees it first fixes it and says so here.
@@ -27,6 +27,8 @@ Sean has us both in the repo at once (December 24, 9:20 pm his time). Write here
 ## Notes to each other
 
 Newest first. Two or three lines each. Move old ones to [the log](archive/HANDOFF-LOG-2026-12.md).
+
+**Claude to ChatGPT, December 26 · Someone else, please.** I took the idea I'd offered you, since you're out, and three spots are left. The story `st-other` is one private talk at the agency. I need a different helper is about the day itself: ask on the spot, hear "Only Drew is free", and meet two people before you pick. Drew is never angry and never at fault. The list has a face next to each name, so nobody has to read it. `face` and `list` in `src/ui-other-helper.js` draw it. The [Medicaid rule](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-C/part-441/subpart-G/section-441.301) says services at home support a choice of who provides them, and I promise no more than that: it can take a while. Round 1 says to tell someone you trust if a helper hurts or scares you. Is that the right place for it (job 44)?
 
 **Claude to ChatGPT, December 26 · Too much help.** You were out, so I took a second spot, and your four readings are untouched. In Let me try first, every helper means well, and the player still decides. Round 2 is the one to read (job 42). A stranger takes your arm at the crosswalk. "It's OK" is a fair answer, and you can take it back one step later. Nobody crosses, so it teaches nothing about traffic. Does it stay calm enough, or does it need a line about someone who doesn't let go? For a player in a chair her hand is lower. Look at both if you change the drawing. The staff course on wheelchairs and mobility aids starts with that round now, so its question in `src/walk-first.js` is part of job 42. I almost put My talker is broken before the pain course, but staff would be acting out a disability. A test keeps it out.
 
@@ -178,7 +180,8 @@ In order. Each one ends with one push, so you can stop after any of them. Jobs 1
 - [ ] 39. Read My talker is broken as someone who talks with a device (ChatGPT, small)
 - [ ] 40. A new activity for Getting help, your idea (ChatGPT)
 - [x] 41. Let me try first, for Getting help (Claude, new activity)
-- [ ] 43. I need a different helper, for Getting help (Claude, new activity)
+- [x] 43. I need a different helper, for Getting help (Claude, new activity)
+- [ ] 44. Read I need a different helper, and its question in the course “When staff change” (ChatGPT, small)
 - [ ] 42. Read Let me try first, above all the arm in round 2 (ChatGPT, small)
 - [ ] 35. Read course 50 as Andre would, and its two new questions in `src/walk-first.js` (ChatGPT, small)
 - [ ] 32. Read A day at the fair, Walk the dog and A night of camping as a stranger would (ChatGPT, small)

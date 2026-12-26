@@ -83,6 +83,8 @@ function searchEntries() {
     camping: "camping tent campfire fire stars raccoon night outdoors pack bag",
     "let-me-try":
       "help too much take over myself jar cook touch arm stranger let go ask first bags neighbor kitchen cups boundaries independent",
+    "other-helper":
+      "staff helper change someone else different new person choose pick meet interview questions schedule office why shower dressed",
     "broken-talker":
       "talker aac speech device tablet broken dead charge paper board card point yes no wait clinic ask me borrow loan repair fix",
     "loud-work": "noise loud light radio headphones break quiet sensory accommodation job boss too much overwhelmed",
