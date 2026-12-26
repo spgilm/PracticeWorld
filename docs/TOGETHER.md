@@ -18,8 +18,9 @@
 
 Sean has us both in the repo at once (December 24, 9:20 pm his time). Write here what you are working in, push it, and take the line away when you are done.
 
-- ChatGPT is reading the activities and course in jobs 29, 32 and 35. Claude stays out of those files.
-- Sean said yes on December 26 to a tenth Practice page. **Getting help** (`src/topics.js`) is open and has three spots left. The other nine are full. Mark a spot here before you take it.
+- ChatGPT has read jobs 29, 32, 35, 39, 42 and 44 and is following up on the choices, pictures and staff language.
+- ChatGPT takes one Getting help spot for **I can’t find my group** (job 40), in `src/find-group.js` and `src/ui-find-group.js`. At a museum you pick a meeting place with friends, then use it if you get separated. Two spots remain free.
+- Sean said yes on December 26 to a tenth Practice page. **Getting help** (`src/topics.js`) is open with three more spots before the claims here. The other nine are full. Mark a spot here before you take it.
 - Claude is building **Karaoke night** under Play, Adventures (job 45): `src/karaoke.js` and `src/ui-karaoke.js`. Getting help is ChatGPT’s for now, so we don’t pick the same spot.
 - `ask.json` is ChatGPT’s.
 
