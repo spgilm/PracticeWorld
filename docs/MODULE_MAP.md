@@ -6,7 +6,7 @@ Sizes are what a visitor downloads: without comments, and after compression. The
 
 | At the start | Files | Size | Compressed |
 | --- | --- | --- | --- |
-| Scripts | 89 (joined into 4) | 596.0 KB | 189.9 KB |
+| Scripts | 89 (joined into 4) | 596.3 KB | 189.9 KB |
 | Styles | 11 (joined into 1) | 264.6 KB | 53.7 KB |
 
 | Group | Loads first | Files | Size | Compressed |
@@ -19,7 +19,7 @@ Sizes are what a visitor downloads: without comments, and after compression. The
 | **personalRooms** | – | [ui-personal.js](../src/ui-personal.js) | 8.4 KB | 3.0 KB |
 | **stickerBook** | – | [ui-sticker-book.js](../src/ui-sticker-book.js) | 1.1 KB | 0.6 KB |
 | **comfort** | – | [ui-comfort.js](../src/ui-comfort.js) | 6.4 KB | 2.6 KB |
-| **search** | – | [search-index.js](../src/search-index.js), [search-list.js](../src/search-list.js), [ui-search.js](../src/ui-search.js) | 76.5 KB | 21.3 KB |
+| **search** | – | [search-index.js](../src/search-index.js), [search-list.js](../src/search-list.js), [ui-search.js](../src/ui-search.js) | 76.6 KB | 21.4 KB |
 | **linkCode** | – | [link-code.js](../src/link-code.js) | 1.2 KB | 0.6 KB |
 | **switchKeyboard** | – | [switch-keyboard.js](../src/switch-keyboard.js), [ui-switch-keyboard.js](../src/ui-switch-keyboard.js) | 8.1 KB | 3.4 KB |
 | **storyMaker** | player, linkCode | [story-maker.js](../src/story-maker.js), [ui-story-maker.js](../src/ui-story-maker.js) | 17.7 KB | 6.4 KB |
@@ -53,6 +53,7 @@ Sizes are what a visitor downloads: without comments, and after compression. The
 | **shareScreen** | hobbyBase, tripArt | [share-screen.js](../src/share-screen.js), [ui-share-screen.js](../src/ui-share-screen.js) | 10.6 KB | 4.2 KB |
 | **fairDay** | hobbyBase, tripArt | [fair-day.js](../src/fair-day.js), [ui-fair-day.js](../src/ui-fair-day.js) | 20.3 KB | 7.4 KB |
 | **dogWalk** | hobbyBase, tripArt | [dog-walk.js](../src/dog-walk.js), [ui-dog-walk.js](../src/ui-dog-walk.js) | 11.9 KB | 4.8 KB |
+| **karaoke** | hobbyBase, tripArt | [karaoke.js](../src/karaoke.js), [ui-karaoke.js](../src/ui-karaoke.js) | 14.6 KB | 5.8 KB |
 | **camping** | hobbyBase, tripArt | [camping.js](../src/camping.js), [ui-camping.js](../src/ui-camping.js) | 17.9 KB | 7.0 KB |
 | **letMeTry** | hobbyBase, tripArt | [let-me-try.js](../src/let-me-try.js), [ui-let-me-try.js](../src/ui-let-me-try.js) | 11.2 KB | 4.2 KB |
 | **otherHelper** | hobbyBase, tripArt | [other-helper.js](../src/other-helper.js), [ui-other-helper.js](../src/ui-other-helper.js) | 13.8 KB | 5.1 KB |

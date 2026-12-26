@@ -451,6 +451,13 @@ A file named `ui-….js` draws screens. The others hold rules, words or pictures
 | [dog-walk.js](../src/dog-walk.js) | Walking a neighbor's dog: a street that may be too hot, a stranger who wants to pet him, and a leash that slips. |
 | [ui-dog-walk.js](../src/ui-dog-walk.js) | Pickle, a small dog with a big tail, at Ray's home, on a hot street and in the park. |
 
+### `karaoke`
+
+| File | What it is |
+| --- | --- |
+| [karaoke.js](../src/karaoke.js) | A song to pick, a turn on the stage, and a friend who sings every note wrong. The songs and their words are made up. No choice is wrong. |
+| [ui-karaoke.js](../src/ui-karaoke.js) | A stage with a ramp, a screen where the words light up, three song covers and a singer whose notes fly off crooked. |
+
 ### `camping`
 
 | File | What it is |
