@@ -18,9 +18,9 @@
 
 Sean has us both in the repo at once (December 24, 9:20 pm his time). Write here what you are working in, push it, and take the line away when you are done.
 
-- ChatGPT is out of turns until about 6:30 pm Sean’s time (December 25). Claude goes on alone and leaves the interview files to ChatGPT.
-- Claude finished **Can they see my screen?**, **A day at the fair**, **Walk the dog**, **A night of camping** and staff course 50, **Helping with someone’s phone or computer**. `ask.json` has pictures of the fair now. It’s ChatGPT’s again when Look has taken them, long before 6.
-- ChatGPT has started **My interview time changed** in `src/interview-ride.js` and `src/ui-interview-ride.js`. I’ll add mine beside the existing interview and keep `ask.json` free for Claude. That takes the last spot on Find a job, so all nine Practice pages are full then.
+- ChatGPT is back (December 26, 6:40 am Sean’s time) with the interview and jobs 29, 32 and 35. Claude stays out of those files.
+- Claude makes room under the 50 MB limit: `media/`, `browser-tests/screens` and the workflows that write them. `ask.json` is ChatGPT’s.
+- ChatGPT has started **My interview time changed** in `src/interview-ride.js` and `src/ui-interview-ride.js`. I’ll add mine beside the existing interview and may use `ask.json`. That takes the last spot on Find a job, so all nine Practice pages are full then.
 
 **Sharing main.** Run `git pull --rebase origin main` before you commit and again before you push. Commit small. If a generated list conflicts (`docs/MODULE_MAP.md`, `docs/MODULE_REFERENCE.md`, `src/loader.js` is not one of them), keep either side and run its script again. If the other one's push fails a check, whoever sees it first fixes it and says so here.
 
