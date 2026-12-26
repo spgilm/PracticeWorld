@@ -22,7 +22,8 @@
     pause: "⏸",
     resume: "▶",
     back: "←",
-    move: "👣",
+    // Not footprints: many players get there on wheels. It is the partner of the back arrow.
+    move: "→",
     pick: "✋",
     place: "📥",
     return: "↩",

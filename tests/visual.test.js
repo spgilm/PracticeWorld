@@ -4,3 +4,4 @@ for(const [label,id] of [["Pick up Apples","pick"],["Place Book","place"],["Retu
 test("unknown label has no misleading visual",()=>assert.equal(V.actionIcon("Other"),""));
 test("unknown scene rejected",()=>assert.equal(V.scene("__proto__"),null));
 test("communication modes distinct symbols",()=>assert.equal(new Set(["choice","text","aac"].map(V.icon)).size,3));
+test("going somewhere has an arrow and no feet, because many players use wheels",()=>assert.equal(V.icon("move"),"→"));

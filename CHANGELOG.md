@@ -5,6 +5,7 @@ The short version for visitors is the [What's new](https://practiceworld.onrende
 ## December 26, 2026
 
 - **No more words cut in two.** At some widths, “announcement” ended as “announcemen” with a “t” on its own line, under Play with buttons. A button now takes the room its longest word needs. That goes for every activity with pictures to tap.
+- **No footprints.** “Go to the store together” had footprints in front, also for someone in a wheelchair, and the choices next to it had no picture. Choices side by side look alike now, and anywhere else “Go to” has an arrow.
 - **I can’t find my group.** Pick the blue whale or the big clock with your friends at the museum. Find the matching sign, point to the map or ask for help at the desk. Preview what Rosa would announce before you decide. You can keep it private.
 - **More room to choose.** Stay in the quiet tent at the fair, hide a pop-up without ending a screen share, or say no after meeting both helpers. At the clinic, take time to answer in your own way. Staff practice asking Andre what help he wants with his phone.
 

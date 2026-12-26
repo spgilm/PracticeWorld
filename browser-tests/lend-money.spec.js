@@ -31,10 +31,12 @@ test("asking about repayment, lending, and getting help with a separate practice
   await expect(say).toContainText("Sam");
 });
 test("keyboard keeps both ways to say no open, including after a hint",async({page})=>{
-  const {keyboard,say}=await openTrip(page,"lend-money","openLendMoney"), press=await keyboard();
+  const {keyboard,say,screen}=await openTrip(page,"lend-money","openLendMoney"), press=await keyboard();
   await press("yes next first firm");
   await expect(say).toContainText("A friend can hear no");
   await press("next give");
+  // "Go to the store together" was the only one with an icon, and it was footprints.
+  await expect(screen.locator(".hobby-keys .action-symbol")).toHaveCount(0);
   await expect(say).toContainText("You can go together");
   await press("no later bank private");
   await expect(say).toContainText("You decide who else to tell");

@@ -350,7 +350,12 @@ const hobbyPlay = (() => {
     const box = el("div", undefined, "hobby-buttons");
     box.setAttribute("role", "group");
     box.setAttribute("aria-label", name);
-    for (const b of buttons) b.dataset.scan = "true";
+    for (const b of buttons) {
+      b.dataset.scan = "true";
+      // Choices side by side look alike. An icon on only one of them would look like a hint.
+      const icon = b.querySelector(".action-symbol");
+      if (icon && icon.textContent !== visualKit.icon("back")) icon.remove();
+    }
     box.append(...buttons);
     return box;
   }

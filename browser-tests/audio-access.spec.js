@@ -62,7 +62,7 @@ test("touch narration names a choice without reading its previous unselected sta
 
 test.describe("spoken instructions in picture trips",()=>{
   const routes=require("./routes.js");
-  test.use({hasTouch:true,viewport:{width:390,height:844},reducedMotion:"reduce",storageState:{cookies:[],origins:[]}});
+  test.use({hasTouch:true,viewport:{width:390,height:844},contextOptions:{reducedMotion:"reduce"},storageState:{cookies:[],origins:[]}});
   async function trip(page,id){
     await page.waitForFunction(()=>typeof openElevator==="function");
     expect(await routes.open(page,"tile:"+id)).toBe(true);
@@ -184,7 +184,7 @@ test("a phone voice without word boundaries lowers place noise and releases it o
 
 test.describe("Words I can use",()=>{
   const routes=require("./routes.js");
-  test.use({hasTouch:true,viewport:{width:390,height:844},storageState:{cookies:[],origins:[]},reducedMotion:"reduce"});
+  test.use({hasTouch:true,viewport:{width:390,height:844},storageState:{cookies:[],origins:[]},contextOptions:{reducedMotion:"reduce"}});
   test("the card is silent until requested, and leaves the choice and keyboard focus with the player",async({page})=>{
     await setup(page);
     await page.waitForFunction(()=>typeof openCheckIn==="function");

@@ -29,6 +29,12 @@ For whoever works on this next. It says how things are **now**. What each sessio
 
 **Phone audio checks.** The shared browser fixture makes Home open Everything. In `browser-tests/mobile-audio.spec.js` the sweep clears just that preference so it can open Home → See more and Everything separately. A missed screen must fail the check. The voice is simulated.
 
+**Reduced motion in browser tests** goes inside `contextOptions:{reducedMotion:"reduce"}`. Straight in `test.use` Playwright ignores it. A window grows out of its tile for a quarter of a second (`src/ui-arrive.js`), and a test that measures at that moment gets sizes that are too small. `tests/maintenance-structure.test.js` checks how it is written.
+
+**Buttons beside each other in a trip** are at least as wide as their longest word (`.hobby-buttons` in `styles/09-newer-screens.css`) and have no automatic icon (`group` in `src/ui-hobby-play.js`). Everywhere else “Go to” has an arrow and never footprints, because many players use wheels.
+
+**Seen live on December 26:** I can’t find my group, and the changed choices in I need a different helper, Can they see my screen?, My interview time changed and Can I borrow some money? The answers are under [Claude’s eyes](TOGETHER.md#claudes-eyes-on-the-live-site). Speech was simulated. Sound on a real phone is still open under Sean’s phone.
+
 **Leave alone** unless Sean says otherwise: the 26 old branches, the two draft pull requests from mid-December (344 commits behind main when they were counted), and AccessFlow.
 
 ## Rules from the review of December 24

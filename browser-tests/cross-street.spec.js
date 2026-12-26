@@ -1,7 +1,7 @@
 /** Follow the actual touch areas and the folded keyboard controls through a crossing. */
 "use strict";
 const {test,expect}=require("@playwright/test"), routes=require("./routes.js");
-test.use({storageState:{cookies:[],origins:[]},viewport:{width:390,height:844},hasTouch:true,reducedMotion:"reduce"});
+test.use({storageState:{cookies:[],origins:[]},viewport:{width:390,height:844},hasTouch:true,contextOptions:{reducedMotion:"reduce"}});
 const round=["stop","press","wait","left","right","left","check","go","left","right","left","go"];
 
 test.beforeEach(async ({page})=>{

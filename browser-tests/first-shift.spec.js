@@ -1,7 +1,7 @@
 /** Start my shift by touch on a phone and with just the keyboard. */
 "use strict";
 const {test,expect}=require("@playwright/test"), routes=require("./routes.js");
-test.use({storageState:{cookies:[],origins:[]},viewport:{width:390,height:844},hasTouch:true,reducedMotion:"reduce"});
+test.use({storageState:{cookies:[],origins:[]},viewport:{width:390,height:844},hasTouch:true,contextOptions:{reducedMotion:"reduce"}});
 test.beforeEach(async ({page})=>{
   await page.goto("http://127.0.0.1:8000/");
   await page.waitForFunction(()=>typeof openFirstShift==="function");

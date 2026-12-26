@@ -2,7 +2,9 @@
 "use strict";
 const { expect } = require("@playwright/test");
 const routes = require("./routes.js");
-const phone = {storageState:{cookies:[], origins:[]}, viewport:{width:390,height:844}, hasTouch:true, reducedMotion:"reduce"};
+// Playwright reads reducedMotion only inside contextOptions. Anywhere else it is ignored without a word,
+// and a window that is still growing out of its tile measures too small.
+const phone = {storageState:{cookies:[], origins:[]}, viewport:{width:390,height:844}, hasTouch:true, contextOptions:{reducedMotion:"reduce"}};
 
 async function openTrip(page,id,opener) {
   await page.goto("http://127.0.0.1:8000/");

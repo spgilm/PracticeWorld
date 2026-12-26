@@ -79,3 +79,11 @@ test("the page lists every style file in order, and the build swaps them for one
   // Each brace that opens in a file closes in the same file, so no rule is cut in two.
   for (const file of listed) { const css = read(file).replace(/\/\*[\s\S]*?\*\//g, "").replace(/"[^"]*"/g, ""); assert.equal(css.split("{").length, css.split("}").length, file); }
 });
+
+test("browser tests ask for reduced motion where Playwright listens", () => {
+  // At the top level of test.use it is ignored without a word, and a window that is still opening is measured too small.
+  for (const file of fs.readdirSync(path.join(root, "browser-tests")).filter(f => f.endsWith(".js"))) {
+    const rest = read("browser-tests/" + file).replace(/contextOptions:\s*\{[^}]*\}/g, "");
+    for (const [use] of rest.matchAll(/(?:test\.use\(|const phone\s*=\s*)\{[^;]*;/g)) assert.doesNotMatch(use, /reducedMotion/, file);
+  }
+});
