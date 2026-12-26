@@ -227,7 +227,16 @@ const pageTopics = (() => {
       title: "Adventures",
       scene: ["library", "Kofi/book", "Player/wave"],
       icon: "book",
-      tiles: ["chapters", "adventure-picnic", "adventure-market", "adventure-library", "adventure-concert", "fair-day", "camping"]
+      tiles: [
+        "chapters",
+        "adventure-picnic",
+        "adventure-market",
+        "adventure-library",
+        "adventure-concert",
+        "fair-day",
+        "camping",
+        "karaoke"
+      ]
     }
   ];
   /** The town has a page of its own. It opens from Home and from Play. */

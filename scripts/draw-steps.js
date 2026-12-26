@@ -18,6 +18,17 @@ const { labelBox, badge } = require("../src/ui-hobby-play.js");
 
 /** Each trip: the group in src/loader.js, what opens it, and presses that show every step. Add a new trip here. */
 const TRIPS = {
+  karaoke: {
+    open: "openKaraoke",
+    presses: "slow alone watch next sing la end next clap fun stage",
+    also: [
+      "fast nia drink next duet hey mic next hands notes seat",
+      "funny shake off next minute sing dance stop next join loud door",
+      "slow shake drink next minute table next clap notes seat",
+      "funny nia off next duet la stop next hands loud stage",
+      "fast alone off next minute duet dance end next join fun door"
+    ]
+  },
   otherHelper: {
     open: "openOtherHelper",
     presses: "say reason wait next when part lunch next both no bea",
