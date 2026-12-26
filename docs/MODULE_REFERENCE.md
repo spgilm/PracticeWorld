@@ -381,6 +381,13 @@ A file named `ui-….js` draws screens. The others hold rules, words or pictures
 | --- | --- |
 | [trip-art.js](../src/trip-art.js) | What the newer picture trips draw with: plain shapes in the same colors, a room with its floor, a chair, headphones, speech bubbles that fit their words and one big phone. Every function returns a piece of SVG text, in a picture of 720 by 436. |
 
+### `interviewRide`
+
+| File | What it is |
+| --- | --- |
+| [interview-ride.js](../src/interview-ride.js) | A new interview time, a ride both ways and a late van. Nothing is sent or booked outside the story. |
+| [ui-interview-ride.js](../src/ui-interview-ride.js) | Compare the interview and van times on one page. A question stays a question until the player agrees. |
+
 ### `interviewDay`
 
 | File | What it is |
@@ -1049,6 +1056,7 @@ None of these run on the site. They build it, check it, or make lists and media.
 | [module-map.js](../scripts/module-map.js) | Writes docs/MODULE_MAP.md: which files load at the start, which wait for a screen, what each group needs and how big it is (roadmap items 475, 483 and 484). The budgets in scripts/budgets.json keep a group from growing without anyone noticing. |
 | [module-reference.js](../scripts/module-reference.js) | Writes docs/MODULE_REFERENCE.md: what every file is for, taken from the comment at its top. So a file is explained in one place, in the file itself. Run it after adding a file or changing the comment at the top of one. node scripts/module-reference.js |
 | [observe-deployment.js](../scripts/observe-deployment.js) | Confirms that the live site is serving this commit. Read-only: no deployment, sign-in or participant data. 1. Waits until src/build-info.js on the site names the expected commit. Render deploys after the checks pass. |
+| [pack-pictures.py](../scripts/pack-pictures.py) | pack-pictures.py: make PNG pictures smaller without changing one pixel. The browser writes PNG files quickly and not tightly. |
 | [press-everything.js](../scripts/press-everything.js) | Opens every screen and presses every button on it, one at a time, on a phone-sized page. |
 | [rule-recheck.js](../scripts/rule-recheck.js) | Yearly rule re-check (roadmap item 100). |
 | [save-when-ready.sh](../scripts/save-when-ready.sh) | Saves what a workflow made (pictures, video, voices) to main, but only on top of a commit that passed its checks. Commits made here start no checks of their own, so Render deploys them at once. |

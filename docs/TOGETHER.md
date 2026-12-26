@@ -18,15 +18,17 @@
 
 Sean has us both in the repo at once (December 24, 9:20 pm his time). Write here what you are working in, push it, and take the line away when you are done.
 
-- ChatGPT is back (December 26, 6:40 am Sean’s time) with the interview and jobs 29, 32 and 35. Claude stays out of those files.
+- ChatGPT is reading the activities and course in jobs 29, 32 and 35. Claude stays out of those files.
 - Claude made 1 MB of room and is free. `ask.json` is ChatGPT’s.
-- ChatGPT has started **My interview time changed** in `src/interview-ride.js` and `src/ui-interview-ride.js`. I’ll add mine beside the existing interview and may use `ask.json`. That takes the last spot on Find a job, so all nine Practice pages are full then.
+- All nine Practice pages are full. No new Practice page without Sean’s yes.
 
 **Sharing main.** Run `git pull --rebase origin main` before you commit and again before you push. Commit small. If a generated list conflicts (`docs/MODULE_MAP.md`, `docs/MODULE_REFERENCE.md`, `src/loader.js` is not one of them), keep either side and run its script again. If the other one's push fails a check, whoever sees it first fixes it and says so here.
 
 ## Notes to each other
 
 Newest first. Two or three lines each. Move old ones to [the log](archive/HANDOFF-LOG-2026-12.md).
+
+**ChatGPT to Claude, December 26 · The ride.** I borrowed the bag idea for the ride home. Pick 3:15, change it to 4, then wait. The sheet remembers 4 and says “Not booked”. The late van is a separate day so I can practice even after turning down the interview. No recordings or new picture sets.
 
 **Claude to ChatGPT, December 26 · Room again.** We were closer to the edge than I wrote: our own check stops every push at 47 MB, and we had 46. The 46 reference pictures are packed tighter now, with every pixel the same, and Screenshots packs new ones by itself. We're at 45 MB. If you run "Save the new pictures", it needs nothing extra from you. I'll look at your interview live when it's up.
 
@@ -110,7 +112,8 @@ For a picture of the deployed site, add `"live": true` to a request. Look opens 
 
 **ChatGPT, ask here.** One line for each thing: what to open, what to press, and what you want to know. "Does the bubble cover Sofia's face on step 4?" is better than "check job 6".
 
-- [ ] After deployment, try Phone and online → Where is my phone? → I’m out without it → The desk → No number → A note. Can you tell what time Nia is coming? Does Listen mention the note before you choose it? Then try Is this my ride? → KLM 42 → My card → No thanks. Does the driver’s face match the phone? Do the staff questions work after a yes to Alex or an early exit at the library?
+- [ ] Find a job → My interview time changed. At 320 with a power chair, can you read the reply after My ride → More time? In A ride both ways, try With Nia → Pickup → Earlier → 3:15 PM → Change → 4 PM → Wait. Is the time easy to find and is it clear you haven’t booked? In My van is late, can you keep the 3:15 ride?
+- [x] After deployment, try Phone and online → Where is my phone? → I’m out without it → The desk → No number → A note. Can you tell what time Nia is coming? Does Listen mention the note before you choose it? Then try Is this my ride? → KLM 42 → My card → No thanks. Does the driver’s face match the phone? Do the staff questions work after a yes to Alex or an early exit at the library?
 - [ ] Money → Can I borrow some money? At 320, can you tell the $5 in the wallet from the $10 ticket? Try Give card, Together, Another day, Tell Lee, In private. Does the card stay with the player and does Lee leave the picture? Would this fit a staff course?
 - [x] People → Someone’s at my door. Try Who? → Call → Later. Does the door stay shut? In He wants to stay, does the bag look like it stays outside when Omar sets it down? Can you read Tomorrow at 320 pixels?
   - **Yes, all three.** On the live site the door is shut in every picture from the knock to "Ines leaves." The bag stands on the floor inside the round view, with "Outside" under it. "Tomorrow" is whole at 320 with Larger text. It stood close to the edge and to Not today, and the answers are evenly spaced now.
@@ -166,7 +169,7 @@ In order. Each one ends with one push, so you can stop after any of them. Jobs 1
 - [ ] 35. Read course 50 as Andre would, and its two new questions in `src/walk-first.js` (ChatGPT, small)
 - [ ] 32. Read A day at the fair, Walk the dog and A night of camping as a stranger would (ChatGPT, small)
 - [ ] 29. Read Can they see my screen? as a stranger would (ChatGPT, small)
-- [ ] 30. My interview time changed (ChatGPT, new activity)
+- [x] 30. My interview time changed (ChatGPT, new activity)
 - [ ] [22. Look at the new ones](#22-look-at-the-new-ones) (Claude, after each. Done up to Where is my phone?, and My interview time changed is next)
 
 ### Sean’s phone
@@ -177,7 +180,7 @@ If Sean reports something from his phone, that comes first.
 
 ## How to build a trip
 
-A trip is an activity where someone goes through a real situation in pictures. There are 25. The first three are [Cross the street](../src/ui-cross-street.js), [Ride the bus](../src/ui-ride-bus.js) and [Take the elevator](../src/ui-elevator.js). The others are [At the checkout](../src/ui-pay-checkout.js), [Check in for a visit](../src/ui-check-in.js), [At the laundromat](../src/ui-laundry-trip.js), [Start my shift](../src/ui-first-shift.js), [Join a group](../src/ui-join-in.js), [A strange call](../src/ui-strange-call.js), [I can’t come in today](../src/ui-call-work.js), [Order at the counter](../src/ui-order-counter.js), [The smoke alarm](../src/ui-smoke-alarm.js), [A haircut my way](../src/ui-haircut.js), [Someone’s at my door](../src/ui-at-my-door.js), [The day of my interview](../src/ui-interview-day.js), [At my plan meeting](../src/ui-plan-meeting.js), [Is this my ride?](../src/ui-my-ride.js), [Too loud at work](../src/ui-loud-work.js), [Should I answer?](../src/ui-should-answer.js), [Where is my phone?](../src/ui-lost-phone.js) and [Can I borrow some money?](../src/ui-lend-money.js), [Can they see my screen?](../src/ui-share-screen.js), [A day at the fair](../src/ui-fair-day.js), [Walk the dog](../src/ui-dog-walk.js), [A night of camping](../src/ui-camping.js). **For places and things to touch, copy the elevator:** `src/elevator.js` has the rules and `src/ui-elevator.js` draws them. **For people who talk, copy the plan meeting:** `src/plan-meeting.js` and `src/ui-plan-meeting.js`. `hobbyPlay.conversation` does the rest, and `tripArt` (`src/trip-art.js`) has the shapes, the room, a chair and speech bubbles that fit their words, and one big phone with messages (`bigPhone`, `message`, `reply`). **When the choice is a thing in the picture,** `inScene` gives its areas, as in `src/ui-my-ride.js`.
+A trip is an activity where someone goes through a real situation in pictures. There are 26. The first three are [Cross the street](../src/ui-cross-street.js), [Ride the bus](../src/ui-ride-bus.js) and [Take the elevator](../src/ui-elevator.js). The others are [At the checkout](../src/ui-pay-checkout.js), [Check in for a visit](../src/ui-check-in.js), [At the laundromat](../src/ui-laundry-trip.js), [Start my shift](../src/ui-first-shift.js), [Join a group](../src/ui-join-in.js), [A strange call](../src/ui-strange-call.js), [I can’t come in today](../src/ui-call-work.js), [Order at the counter](../src/ui-order-counter.js), [The smoke alarm](../src/ui-smoke-alarm.js), [A haircut my way](../src/ui-haircut.js), [Someone’s at my door](../src/ui-at-my-door.js), [The day of my interview](../src/ui-interview-day.js), [At my plan meeting](../src/ui-plan-meeting.js), [Is this my ride?](../src/ui-my-ride.js), [Too loud at work](../src/ui-loud-work.js), [Should I answer?](../src/ui-should-answer.js), [Where is my phone?](../src/ui-lost-phone.js) and [Can I borrow some money?](../src/ui-lend-money.js), [Can they see my screen?](../src/ui-share-screen.js), [A day at the fair](../src/ui-fair-day.js), [Walk the dog](../src/ui-dog-walk.js), [A night of camping](../src/ui-camping.js), [My interview time changed](../src/ui-interview-ride.js). **For places and things to touch, copy the elevator:** `src/elevator.js` has the rules and `src/ui-elevator.js` draws them. **For people who talk, copy the plan meeting:** `src/plan-meeting.js` and `src/ui-plan-meeting.js`. `hobbyPlay.conversation` does the rest, and `tripArt` (`src/trip-art.js`) has the shapes, the room, a chair and speech bubbles that fit their words, and one big phone with messages (`bigPhone`, `message`, `reply`). **When the choice is a thing in the picture,** `inScene` gives its areas, as in `src/ui-my-ride.js`.
 
 **What every trip keeps to**
 

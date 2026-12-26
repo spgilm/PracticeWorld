@@ -84,6 +84,7 @@ function searchEntries() {
     "loud-work": "noise loud light radio headphones break quiet sensory accommodation job boss too much overwhelmed",
     "my-ride": "ride share car van taxi driver license plate name app safe seat belt pickup uber lyft",
     "plan-meeting": "plan meeting support team coordinator sign hard words talk about me rights change bowling",
+    "interview-ride": "job interview time changed new ride van pickup arrive late change rides booking reschedule return home",
     "interview-day": "job interview early nervous questions disability ask employer hire cart boxes office hours",
     "my-door": "apartment door visitor knocking neighbor repair worker friend guest office landlord boundaries no bag stay lease",
     elevator: "lift floor button up down door full stuck help building stairs",

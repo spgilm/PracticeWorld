@@ -111,6 +111,16 @@ const TRIPS = {
       "ask like next easy films next now friend"
     ]
   },
+  interviewRide: {
+    open: "openInterviewRide",
+    presses: "write check wait next together pickup arrive soon change later book next help van short meet",
+    also: [
+      "check day think next alone arrive soon book next call van switch",
+      "write pass next together arrive later hold next text short reschedule cancel",
+      "day pass next alone day think next text reschedule keep van switch",
+      "check wait next alone arrive soon hold"
+    ]
+  },
   interviewDay: {
     open: "openInterviewDay",
     presses: "outside desk breathe next minute again say hours next can show",

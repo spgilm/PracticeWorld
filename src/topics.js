@@ -135,7 +135,8 @@ const pageTopics = (() => {
         "job-site",
         "application",
         "skills-tried",
-        "interview-day"
+        "interview-day",
+        "interview-ride"
       ]
     },
     {

@@ -2,6 +2,10 @@
 
 The short version for visitors is the [What's new](https://practiceworld.onrender.com/whats-new.html) page. Details for each piece are in [the roadmap](docs/ROADMAP.md) and [the handoff](docs/PHASE_8_HANDOFF.md).
 
+## December 26, 2026
+
+- **My interview time changed.** Nia can drive you in the morning, but Amina asks to meet at 2 PM. Ask for the time in writing, plan a ride both ways or ask for a different day. When a late van means your ride home would come before the interview ends, you can change the ride or ask to finish earlier. Find it under Find a job.
+
 ## December 25, 2026
 
 - **A night of camping.** Your bag has room for three things, and what you pack changes the evening. Bring cards and you play by the fire. Bring a flashlight and you find the way yourself. Forget one, and a friend shares. Later, something crunches in the dark and it has a striped tail. At the end, a fire has to be cold before anyone goes to bed. You can also sleep at home. It’s under Play, in Adventures.

@@ -71,6 +71,7 @@
  "travelRoutes": 4300,
  "rideBus": 9100,
  "myDoor": 12800,
+ "interviewRide": 12000,
  "interviewDay": 12500,
  "planMeeting": 14500,
  "myRide": 14000,
