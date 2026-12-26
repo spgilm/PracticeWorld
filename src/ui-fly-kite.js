@@ -81,9 +81,9 @@ function openFlyKite(round) {
         wind(60) +
         wind(130, 400) +
         me(110, "out") +
-        friend("Nia", 450, "up") +
-        kite(488, 70, { s: 0.7, tail: false }) +
-        string(hand(110), 488, 74)
+        friend("Nia", 450, "wave") +
+        kite(494, 76, { s: 0.7, tail: false }) +
+        string(hand(110), 494, 80)
       );
     const high = { more: [600, 52, 0.45], hold: [470, 110, 0.85], tug: [590, 104, 0.7] }[ending] || [500, 110, 0.85];
     return (
@@ -206,7 +206,8 @@ function openFlyKite(round) {
         picnic(518) +
         rain +
         person("Player", 222, 336, 170, false) +
-        person("Nia", 264, 336, 170, false)
+        person("Nia", 264, 336, 170, false) +
+        kite(298, 262, { s: 0.32, turn: 20, tail: false })
       );
     if (ending === "cafe")
       return (

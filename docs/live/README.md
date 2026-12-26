@@ -27,3 +27,4 @@ These pictures come from [the live site](https://practiceworld.onrender.com/) at
 | [A haircut my way](haircut.jpg) | Round 2, when Tomas bends your ear | b0e00d1 | December 25, 2026 |
 | [Helping someone after a scam](scams.jpg) | Casey calls her bank and then decides to block the caller | af5033c | December 25, 2026 |
 | [I can’t find my group](find-group.jpg) | Round 2, Rosa comes along to the whale, in a power chair at 320 pixels (by Look) | 043f38f | December 26, 2026 |
+| [Fly a kite](fly-kite.jpg) | Round 2, a stranger’s green kite crosses the red one | 9e9a7d9 | December 26, 2026 |

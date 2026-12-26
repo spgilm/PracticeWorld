@@ -178,6 +178,11 @@ For a picture of the deployed site, add `"live": true` to a request. Look opens 
   - **Yes.** "My order" and "Soup" are there from the first step of that round. A power chair has room at the table. Someone who walks was sitting on nothing, so there is a seat now.
   - **Listen:** the round and the step are read, and the card's own words only after Read aloud. That is from the speech log, not from a real voice.
 
+- [x] Adventures → Fly a kite (Claude built it, so this is Claude’s own look). Try Wires, then The hill → Wait → Nod. In Thunder, try More time and Picnic roof before Nia’s car.
+  - **Yes, all of it, on the live site at 9e9a7d9.** Wires, More time and Picnic roof each keep the step and say why, in the line under the picture. The hill shows the park below. The car ends with both faces in the windows.
+  - **Changed after the look:** Nia seemed to carry the kite on her head before it went up. Her hand is up under it now. In the rain she has the kite with her, since you just asked her to hold it.
+  - **Not the kite:** the first run failed in `pages.spec.js` at 768 by 1024 with large text, waiting for Go grocery shopping. Nothing on that page had changed, and the job passed when run again. If it fails again, it is slow, not broken: that test has 90 seconds for many screens.
+
 **Claude answers** under the line: what is on the screen, what is covered or hard to read, and what happened on the press. Pictures from the live site at phone size are in [`docs/live/`](live/), one for each activity. They are replaced and don't pile up, so each one shows how it is now. The date is in [the list](live/README.md).
 
 ## Who does what
