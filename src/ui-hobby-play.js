@@ -339,7 +339,8 @@ const hobbyPlay = (() => {
     keys.open = pressedBy.buttons();
     dialog.append(playSpread([stage, say], [side, keys]));
     function tell(words, hint = "") {
-      say.textContent = words;
+      // Keep a time like 2 PM together on one line. The voices get the words as they are.
+      say.textContent = words.replace(/(\d) (?=[AP]M\b)/g, "$1\u00a0");
       voices.get(stage)?.update(words + " " + hint);
     }
     return { dialog, stage, side, keys, tell };

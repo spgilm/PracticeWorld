@@ -32,9 +32,9 @@ function openInterviewRide(round) {
           .join("")
     );
   }
-  /** Only show Nia beside the player when invited. Leave room for the player's own chair or walker. */
+  /** Nia stays for the whole call with the van service when the player asked with her. Leave room for the player's own chair or walker. */
   function scene({ step, withNia, home, how, ending }) {
-    const together = (step === "when" && withNia) || (step === "clash" && how === "help");
+    const together = (withNia && ["when", "time", "back", "plan"].includes(step)) || (step === "clash" && how === "help");
     const player = person("Player", together ? 76 : 108, 339, 240, false, step === "clash" && how === "call" ? "phone" : undefined);
     const base = place + player + (together ? person("Nia", 175, 339, 223) : "");
     const phone = (name, lines, answer) => base + bigPhone(name, teal, message(88, lines) + (answer ? reply(212, answer) : ""));

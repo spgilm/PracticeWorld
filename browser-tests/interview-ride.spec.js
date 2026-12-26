@@ -14,6 +14,8 @@ test("a note, an earlier pickup and a choice of return rides by touch",async({pa
   await expect(say).toContainText("only drive you in the morning");
   await tap("wait next together pickup");
   await expect(say).toContainText("2:40");
+  // A time never breaks across two lines.
+  expect(await say.textContent()).toMatch(/2\u00a0PM pickup/);
   await tap("arrive soon");
   await expect(picture).toContainText("3:15 PM");
   await tap("change later");
