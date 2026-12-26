@@ -27,6 +27,8 @@ For whoever works on this next. It says how things are **now**. What each sessio
 
 **Getting help.** In `src/find-group.js`, `carries` passes the landmark and the optional reminder to the next round. Entering a round directly has its own complete plan. A new outing resets it. Only an explicit yes after preview lets Rosa announce anything in the story. No real contact or recording takes place. For live checks and the latest notes, see [Working on this together](TOGETHER.md).
 
+**Phone audio checks.** The shared browser fixture makes Home open Everything. In `browser-tests/mobile-audio.spec.js` the sweep clears just that preference so it can open Home → See more and Everything separately. A missed screen must fail the check. The voice is simulated.
+
 **Leave alone** unless Sean says otherwise: the 26 old branches, the two draft pull requests from mid-December (344 commits behind main when they were counted), and AccessFlow.
 
 ## Rules from the review of December 24

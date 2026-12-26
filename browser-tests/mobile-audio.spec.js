@@ -29,6 +29,9 @@ test("phone touch reads a curated recipe and story with no enumerated local voic
 });
 test("every discoverable route and inner tab checks explicitly authored read-aloud controls on a phone",async({page})=>{
   test.setTimeout(600000);
+  // The shared fixture makes Everything the Home page. Visit it as page:all instead,
+  // keeping its catalog groups open and leaving the usual Home and See more available.
+  await page.addInitScript(()=>localStorage.removeItem("practiceworld.homeLayout"));
   await setup(page);
   const failures=[],unopened=[],seen=new Set();
   let opened=0,checked=0;
@@ -53,14 +56,19 @@ test("every discoverable route and inner tab checks explicitly authored read-alo
     checked+=result.checked;
     for(const miss of result.misses) failures.push(name+": "+miss);
   }
-  for(const name of await routes.list(page)){
+  const names=await routes.list(page);
+  expect(names).toEqual(expect.arrayContaining(["page:home","more:home","page:all"]));
+  for(const name of names){
     const ok=await routes.open(page,name);
     if(ok!==true){unopened.push(name+": "+ok);continue;}
+    if(name==="more:home") await expect(page.locator('#screen [data-page="home"] .page-more[open] .page-more-body .page-link').first()).toBeVisible();
+    if(name==="page:all") await expect(page.locator('#screen [data-page="all"]')).toBeVisible();
     opened++;
     await check(name);
     await everyTab(page,seen,check);
   }
   console.log(JSON.stringify({opened,tabs:seen.size,checked,unopened}));
+  expect(unopened,unopened.join("\n")).toEqual([]);
   expect(opened).toBeGreaterThan(100);
   expect(seen.size).toBeGreaterThan(100);
   expect(checked).toBeGreaterThan(20);
