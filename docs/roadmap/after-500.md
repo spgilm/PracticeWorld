@@ -29,8 +29,9 @@ Nobody with an intellectual or developmental disability has tried the app as par
 | --- | --- | --- |
 | 1 | Fix what Sean finds on his phone | He finds what the checks can't |
 | Done | [The plan of December 24](../PLAN-2026-12-24.md): pictures, crossing a street, riding a bus | Travel training has stories and lists, and nothing to do with your hands |
-| Done | [Read the interview, five other trips and the fire course](../TOGETHER.md#23-read-the-fire-course). | 25 trips and 22 staff courses with a practice activity. The new staff translations need fluent review. |
-| Next | [Walk the changes on the deployed site](../TOGETHER.md#22-look-at-the-new-ones). | Check the new spoken prompt at the library, the two drivers and the staff questions. |
+| Done | [Read the interview, five other trips and the fire course](../TOGETHER.md#23-read-the-fire-course). | 31 trips and 26 staff courses with a practice activity. The new staff translations need fluent review. |
+| Done | Read seven trips, course 50 and the four staff questions. Added I can’t find my group to Getting help. | Players can change their minds, ask for privacy or decline both helpers. Two places remain on this page. |
+| Next | [Walk the changes on the deployed site](../TOGETHER.md#22-look-at-the-new-ones). | Check the museum landmarks and private request, the two ways to dismiss the pop-up and declining both helpers. |
 | 2 | Look at the ten open state rules again in the new year | Texas may change after November 2026 |
 | 3 | New practice, from the list at the end of this page | Sean likes new features more than repeated checking |
 

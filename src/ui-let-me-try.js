@@ -66,7 +66,7 @@ function openLetMeTry(round) {
     if (step === "okay") return corner + me("think") + holds + says("Now we wait!", near, 98);
     if (step === "step") return corner + me() + her(400, "point");
     if (step === "stop") return corner + me("up") + her(400, "shrug") + says("I only want to help.", 400, 98);
-    if (ending === "ask") return corner + me() + her(400) + says("Do you want help?", 400, 98);
+    if (ending === "ask") return corner + me() + her(400) + says("I’ll ask next time.", 400, 98);
     if (ending === "beside") return corner + me() + her(330);
     if (ending === "leave") return corner + person("Player", 250, 339, 243, false, "book");
     return corner + me() + her(640);
@@ -126,7 +126,7 @@ function openLetMeTry(round) {
     reminder: ({ round }) =>
       [
         "You can try first and still ask for help.",
-        "Nobody needs to touch you to help you.",
+        "You can say or show “Stop.” If someone won’t let go, ask someone nearby for help.",
         "A yes to one thing isn’t a yes to everything."
       ][round]
   });

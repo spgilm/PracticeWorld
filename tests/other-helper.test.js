@@ -29,3 +29,17 @@ test("a new helper is never promised right away",()=>{
   for(const s of reach(2)) assert.doesNotMatch(view(s).words,/undefined|promise/);
 });
 test("a press that isn’t offered changes nothing",()=>walk.strayPress(0,"kofi"));
+
+test("after hearing when Robin can come, Drew is a choice and Taylor is still available",()=>{
+  const when=take(start(1),"when");
+  assert.match(view(when).choices.find(([id])=>id==="part")[2],/Drew.*lunch/);
+  assert.equal(take(when,"boss").step,"boss");
+});
+test("after meeting both people, either can be chosen and both can be declined",()=>{
+  for(const ask of ["no","fun","days"]){
+    const s=take(start(2),"both "+ask);
+    for(const id of ["bea","kofi"]) assert.equal(take(s,id).who,id);
+    assert.equal(take(s,"later more").ending,"more");
+    assert.match(view(take(s,"later none")).words,/keep looking/);
+  }
+});

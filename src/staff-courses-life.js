@@ -409,10 +409,10 @@ const staffCoursesLife = (() => {
       "A phone holds someone’s friends, money, photos and plans. Help with it as you would help in someone’s bedroom: ask first, and touch only what they want touched.",
       [
         "Ask before you pick up someone’s phone or look at the screen. Being asked to help with one thing isn’t a yes to all of it.",
-        "Let the person hold it and press the buttons. Say one step at a time, and wait.",
+        "Ask how they want help and who should hold the phone. Offer one step at a time and wait.",
         "Look away while someone types a password. Don’t ask for it, and don’t keep it.",
         "A long password of random words is hard to guess. The phone’s own password manager can remember it.",
-        "A sign-in code is for the person only. Nobody gives a code to someone who called or wrote first.",
+        "A sign-in code is private. Never ask for it, copy it or share it.",
         "If you see something private by accident, say so, and don’t pass it on. If you see signs of abuse or danger, follow your reporting rules.",
         "Don’t make your own rules about someone’s phone or internet. If a limit seems needed, talk with the person and look at what their plan says."
       ],
@@ -421,16 +421,16 @@ const staffCoursesLife = (() => {
         start: q(
           "Andre can’t get into his email. He holds out his phone. “Can you fix it?”",
           ["“Sure. Do you want to hold it while I tell you the steps?”", "steps", "“OK, but go slowly,” says Andre."],
-          ["Take the phone and look around until it works", "fix", "It works. You also read a message from his sister."]
+          ["Take the phone and look around until it works", "fix", "You open a message from his sister. Andre reaches for his phone."]
         ),
         steps: q(
           "The email wants a new password. “What should I pick?” asks Andre.",
           [
-            "Tell him that a few random words work well, and look away while he types",
+            "Suggest a long passphrase of random words. Give him privacy to type it.",
             "own",
             "He grins while he types. “You’ll never guess it.”"
           ],
-          ["Show him how his phone can make one and remember it", "saved", "He opens it with his thumb. “That’s all?” he asks."]
+          ["Ask if he wants his phone to make and save a password", "saved", "“Yes. Show me where. I’ll press it,” says Andre."]
         ),
         fix: q(
           "“Did you read that?” asks Andre. He isn’t smiling.",
@@ -438,12 +438,12 @@ const staffCoursesLife = (() => {
           ["“It was right there. It’s no big deal.”", "lost", "Andre puts the phone in his pocket. “Forget it,” he says."]
         ),
         lost: q(
-          "Now he can’t read his email, and he doesn’t want your help. What do you do?",
-          ["Say you’re sorry, and offer to sit where you can’t see the screen", "steps", "“You sit over there,” says Andre. “I press.”"],
-          ["Ask who else he’d like to help him", "other", "“Nia,” says Andre. He calls her himself."]
+          "Andre wants you to stop. You step away. What now?",
+          ["Apologize and leave it there unless he asks again", "steps", "Later, Andre asks for help. “You sit over there. I press.”"],
+          ["Apologize and let Andre decide whether to ask anyone else", "other", "“Nia,” says Andre. He calls her himself."]
         ),
         own: end("Andre reads his email. He’s the only one who knows the password."),
-        saved: end("The phone remembers the password, and only Andre’s thumb opens it. Next time, he won’t need you for this."),
+        saved: end("Andre chooses to save it on his phone. “That’s all I need today,” he says. You step away."),
         other: end("Nia helps him that evening. Andre decides who sees his phone. You ask first from now on.")
       },
       mix([

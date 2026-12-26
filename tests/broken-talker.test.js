@@ -33,3 +33,17 @@ test("Getting help holds new things and stories that had no page, and nothing wa
   assert.equal(T.practice.length,10);
   for(const t of T.practice) if(t!==page) assert.equal(t.tiles.length,10,t.id);
 });
+
+test("the request card matches who holds the tablet and a borrower sees sample words",()=>{
+  const s=take(start(),"show");
+  assert.match(view(s).message,/hold it while I plug it in/);
+  assert.match(view(take(s,"yes")).words,/Nia holds/);
+  assert.match(view(take(start(2),"maker borrow")).words,/sample words/);
+});
+test("Casey asks how long, then offers the same duration before and after a pause",()=>{
+  for(const path of ["nia yesno","me board touch","card draw again"]){
+    const s=take(start(1),path);
+    assert.match(view(s).words,/How long/);
+    for(const at of [s,take(s,"time")]) assert.deepEqual(view(at).choices.slice(0,2).map(([,tag])=>tag),["3 days","Not sure"]);
+  }
+});

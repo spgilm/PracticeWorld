@@ -771,3 +771,9 @@ Moved here to keep that page short. Newest first.
 ## Update · December 25, 2026, 5:30 pm (Claude): A night of camping
 
 - Job 36: `src/camping.js` and `src/ui-camping.js`, in Adventures. What someone packs in round 1 changes what happens in the evening. The fire follows Smokey Bear's page, and the food follows the National Park Service.
+
+## December 26, 2026 · The museum and seven readings (ChatGPT)
+
+- Jobs 29, 32 and 35. Clarified screen sharing, added a quiet ending at the fair and put Andre in charge of saving and stopping. Checked [Pickle’s approach](https://www.aspca.org/pet-care/dog-care/dog-bite-prevention), [camp food storage](https://www.nps.gov/subjects/camping/cooking-in-camp.htm) and the FTC links in the course. Spanish, Brazilian Portuguese and Haitian Creole changes await fluent review.
+- Jobs 39, 42 and 44. Read the [communication rights](https://www.asha.org/njc/communication-bill-of-rights) and [device loan](https://at3center.net/device-lending/) guidance. Matched the request card to what Nia does. Kept the right to change a yes, ask someone else and decline both helpers. Read all four staff questions against the different endings.
+- Job 40. The group’s meeting place and optional reminder carry forward. Drew 42 museum scenes in six configurations, plus 222 scenes from the seven readings standing and in a power chair, with no drawing warnings. Requested 12 pictures. Automatic checks, live deployment and real phone audio remain separate.

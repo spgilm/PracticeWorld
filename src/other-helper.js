@@ -66,9 +66,10 @@ const otherHelperTrip = (() => {
           words: "“Robin can come tomorrow at 9 AM,” they write. What can wait until then?",
           choices: [
             ["all", "All of it", "Everything can wait until tomorrow"],
-            ["part", "Not lunch", "I need help with lunch today"]
+            ["part", "Drew now", "Ask Drew to help with lunch today"],
+            ["boss", "Who else?", "Ask who else I can talk to"]
           ],
-          message: "The laundry can wait. Lunch can’t."
+          message: "I need help with lunch today. Who else can I ask?"
         };
       case "part":
         return {
@@ -115,7 +116,7 @@ const otherHelperTrip = (() => {
             {
               no:
                 who === "both"
-                  ? "“I stop,” says Bea. “Then I ask what you want,” says Kofi. "
+                  ? "“I stop,” says Bea. “I stop too,” says Kofi. “Then I ask what you want.” "
                   : "“I stop, and I ask what you want,” says " + names[who] + ". ",
               fun: { bea: "“I play cards,” says Bea. ", kofi: "“I cook,” says Kofi. ", both: "“Cards!” says Bea. “Cooking,” says Kofi. " }[
                 who
@@ -131,7 +132,7 @@ const otherHelperTrip = (() => {
               ? [
                   ["bea", "Bea", "Try a week with Bea"],
                   ["kofi", "Kofi", "Try a week with Kofi"],
-                  ["more", "More time", "Ask for more time"]
+                  ["later", "Not now", "Take more time or ask to meet someone else"]
                 ]
               : [
                   ["try", "Try it", "Try a week with " + names[who]],
@@ -139,6 +140,15 @@ const otherHelperTrip = (() => {
                   ["none", "No", "Ask to meet someone else"]
                 ],
           message: "Can we try it for a week first?"
+        };
+      case "later":
+        return {
+          words: "“You don’t have to pick either of them,” says Taylor. “Would you like more time or someone else?”",
+          choices: [
+            ["more", "More time", "Take more time to decide"],
+            ["none", "Neither", "Ask to meet someone else"]
+          ],
+          message: "I’d like to meet someone else, please."
         };
       case "done":
         return {
@@ -177,13 +187,14 @@ const otherHelperTrip = (() => {
       case "office":
         return go(id);
       case "when":
-        if (id === "part") return go("part");
+        if (id === "part" || id === "boss") return go(id);
         break;
       case "cards":
         return go("meet", { who: id });
       case "meet":
         return go("think", { how: id });
       case "think":
+        if (id === "later") return go("later");
         if (names[id]) return go("done", { who: id, ending: "try" });
         break;
     }

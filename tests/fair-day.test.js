@@ -34,3 +34,14 @@ test("someone tired can leave at every point of the evening, and the friend may 
   for(const end of ["nia","bus","wait"]) assert.equal(take(start(2),"home "+end).ending,end);
 });
 test("a press that isn’t offered changes nothing",()=>walk.strayPress(0,"yes"));
+
+test("the quiet tent can be the plan, and asking Kwame to leave does not require another firework",()=>{
+  const quiet=take(start(2),"rest quiet");
+  assert.equal(quiet.ending,"quiet");
+  assert.match(view(quiet).words,/stay in the tent.*Kwame watches/);
+  for(const path of ["home wait","rest home wait","stay home wait"]){
+    const text=view(take(start(2),path)).words;
+    assert.match(text,/Let’s go.*home together/);
+    assert.doesNotMatch(text,/One more/);
+  }
+});

@@ -83,6 +83,7 @@ function searchEntries() {
     camping: "camping tent campfire fire stars raccoon night outdoors pack bag",
     "let-me-try":
       "help too much take over myself jar cook touch arm stranger let go ask first bags neighbor kitchen cups boundaries independent",
+    "find-group": "museum find group separated friends missing lost meeting place whale clock directions signs desk help announcement",
     "other-helper":
       "staff helper change someone else different new person choose pick meet interview questions schedule office why shower dressed",
     karaoke: "sing singing song music stage microphone friends night out fun dance clap loud tambourine cafe",

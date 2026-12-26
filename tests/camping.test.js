@@ -35,3 +35,11 @@ test("nobody goes to bed before the fire is cold",()=>{
   for(const way of ["water feel more feel","water more feel","ask more feel"]) for(const end of ["stars","sleep","home"]) assert.equal(take(red,way+" "+end).ending,end);
 });
 test("a press that isn’t offered changes nothing",()=>walk.strayPress(0,"yes"));
+
+test("this campsite uses a food locker after the animal leaves, even if I sleep in the car",()=>{
+  for(const path of ["look watch","wake clap"]){
+    const gone=take(start(1),path);
+    assert.match(view(gone).words,/wait until it’s gone/);
+    for(const end of ["lock","omar","car"]) assert.match(view(take(gone,end)).words,/locker/);
+  }
+});

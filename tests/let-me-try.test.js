@@ -24,3 +24,11 @@ test("nobody crosses the street in this activity",()=>{
   for(const s of reach(1)) assert.doesNotMatch(view(s).words,/you cross\b|walk across/i);
 });
 test("a press that isn’t offered changes nothing",()=>walk.strayPress(2,"stop"));
+
+test("asking to be asked first does not answer another question for the player",()=>{
+  for(const path of ["step stop ask","stop ask","okay stop ask"]){
+    const text=view(take(start(1),path)).words;
+    assert.match(text,/ask next time/);
+    assert.doesNotMatch(text,/shake your head/);
+  }
+});

@@ -7,7 +7,7 @@ const shareScreenTrip = (() => {
   const noticed = {
     stop: "You stop sharing. They see only your face now. “Is everything OK?” asks Kwame.",
     close: "You close the message. They still see your pictures. “Is everything OK?” asks Kwame.",
-    on: "The message goes away by itself. “I saw a message. I didn’t read it,” says Kwame."
+    on: "The message goes away. You’re still sharing. “I saw a message. I didn’t read it,” says Kwame."
   };
 
   function view({ step, how, ending, seen }) {
@@ -49,10 +49,10 @@ const shareScreenTrip = (() => {
         };
       case "popup":
         return {
-          words: "You show Nia and Kwame your pictures. A message from Dana pops up: “About your doctor visit…”",
+          words: "You show Nia and Kwame your pictures. Dana’s message pops up. “About your doctor visit…” They can see it too.",
           choices: [
-            ["stop", "Stop it", "Stop sharing"],
-            ["close", "Close it", "Close the message"],
+            ["stop", "Stop sharing", "Stop sharing my screen"],
+            ["close", "Hide note", "Hide the message and keep sharing"],
             ["on", "Go on", "Keep showing the pictures"]
           ],
           message: "I need to stop sharing for a moment."

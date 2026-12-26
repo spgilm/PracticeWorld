@@ -19,3 +19,11 @@ test("the same days by keyboard, with other answers",async({page})=>{
   await press("pause myself next boss always next bea fun none");
   await expect(say).toContainText("We’ll keep looking");
 });
+
+test("ask Taylor about lunch and decline both helpers",async({page})=>{
+  const {tap,say}=await openTrip(page,"other-helper","openOtherHelper");
+  await tap("pause myself next when boss always next both days later");
+  await expect(say).toContainText("don’t have to pick either");
+  await tap("none");
+  await expect(say).toContainText("We’ll keep looking");
+});

@@ -29,13 +29,29 @@ const TRIPS = {
       "fast alone off next minute duet dance end next join fun door"
     ]
   },
+  findGroup: {
+    open: "openFindGroup",
+    presses: "whale card next signs whale stay next hear send",
+    also: [
+      "ask clock photo next signs clock rest next hear quiet",
+      "clock none next signs desk point leave next wait",
+      "whale photo next signs desk walk stay next quiet",
+      "whale none next desk here rest next hear wait",
+      "clock card next text meet leave next hear send",
+      "ask whale card next text fossils rest",
+      "clock photo next text desk here stay",
+      "whale none next signs whale leave",
+      "clock card next signs clock stay"
+    ]
+  },
   otherHelper: {
     open: "openOtherHelper",
     presses: "say reason wait next when part lunch next both no bea",
     also: [
       "note private shoes next part quiet next bea fun try",
       "pause myself next boss today next kofi days more",
-      "pause note reason myself next boss always next both fun more",
+      "pause note reason myself next boss always next both fun later more",
+      "note private wait next when boss today next both no later none",
       "say private myself next when all next bea no none",
       "say reason shoes next part show next both days kofi",
       "say reason wait next when all next kofi fun try"
@@ -92,7 +108,7 @@ const TRIPS = {
       "carousel horse more next snack popcorn next rest home bus",
       "carousel dragon off next snack keep next stay home wait",
       "watch wave next play top more top kite",
-      "watch photo next nia bear"
+      "watch photo next nia bear next rest quiet"
     ]
   },
   shareScreen: {

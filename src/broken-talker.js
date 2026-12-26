@@ -10,7 +10,7 @@ const brokenTalkerTrip = (() => {
     switch (step) {
       case "dark":
         return {
-          words: "Your talker is the tablet you talk with. This morning, its screen is black. How do you tell Nia?",
+          words: "You use a tablet to talk. You call it your talker. Today the screen is black. How do you tell Nia?",
           choices: [["show", "Show her", "Show Nia the black screen"], board, ["hold", "Try it", "Hold the power button down first"]],
           message: "My talker won’t turn on. Can you help me?"
         };
@@ -18,16 +18,16 @@ const brokenTalkerTrip = (() => {
         return {
           words: "You hold the button down. Nothing happens. It wasn’t on the charger last night.",
           choices: [plug, ["show", "Show her", "Show Nia the black screen"], board],
-          message: "I think my talker is empty."
+          message: "I think the battery is dead."
         };
       case "show":
         return {
           words: "Nia looks at the black screen. “Do you want help with it?” she asks. She waits for your answer.",
           choices: [
-            ["yes", "Nod", "Nod for yes"],
+            ["yes", "Help me", "Ask Nia to hold the talker while I plug it in"],
             ["own", "Myself", "Shake my head and do it myself"]
           ],
-          message: "Yes, please. Let me hold it."
+          message: "Please hold it while I plug it in."
         };
       case "board":
         return {
@@ -60,8 +60,11 @@ const brokenTalkerTrip = (() => {
       case "turn":
         return {
           words:
-            { card: "Casey reads your card. ", me: "You point to yourself. ", nia: "“Please ask my friend,” says Nia. " }[how] +
-            "“Sorry,” says Casey, and turns to you. “How can you show me?”",
+            {
+              card: "Casey reads your card. ",
+              me: "You point to yourself. ",
+              nia: "You look at Nia. “Please ask my friend,” she says. She waits. "
+            }[how] + "“Sorry,” says Casey, and turns to you. “How can you show me?”",
           choices: [
             ["yesno", "Yes or no", "Answer yes or no"],
             ["board", "My board", "Point to a word on my paper board"],
@@ -71,9 +74,9 @@ const brokenTalkerTrip = (() => {
         };
       case "ask":
         return {
-          words: "“Is it your head?” You shake your head. “Is it your ear?” You nod. “Since yesterday?” asks Casey.",
+          words: "“Is it your head?” You shake your head. “Is it your ear?” You nod. “How long has it hurt?” asks Casey.",
           choices: [
-            ["longer", "No", "No, longer than that"],
+            ["longer", "3 days", "Show that it has hurt for three days"],
             ["unsure", "Not sure", "Show that I’m not sure"],
             ["time", "More time", "Ask for more time"]
           ],
@@ -93,9 +96,9 @@ const brokenTalkerTrip = (() => {
         };
       case "ear":
         return {
-          words: "“It’s your ear! Thanks for showing me,” says Casey. “Did it start yesterday?”",
+          words: "“It’s your ear! Thanks for showing me,” says Casey. “How long has it hurt?”",
           choices: [
-            ["longer", "No", "No, longer than that"],
+            ["longer", "3 days", "Show that it has hurt for three days"],
             ["unsure", "Not sure", "Show that I’m not sure"],
             ["time", "More time", "Ask for more time"]
           ],
@@ -105,7 +108,7 @@ const brokenTalkerTrip = (() => {
         return {
           words: "Casey puts the pen down and waits. Nia waits, too. Nobody answers for you.",
           choices: [
-            ["longer", "No", "No, longer than that"],
+            ["longer", "3 days", "Show that it has hurt for three days"],
             ["unsure", "Not sure", "Show that I’m not sure"]
           ],
           message: "Thanks for waiting."
@@ -142,7 +145,7 @@ const brokenTalkerTrip = (() => {
         };
       case "loan":
         return {
-          words: "Your state has a place that lends talkers. You get one for now. It has someone else’s words on it!",
+          words: "A local program has a device you can borrow. The sample words on it are different from yours.",
           choices: [
             ["mine", "My words", "Put the copy of my own words on it"],
             ["few", "A few words", "Start with a few new words"]
@@ -171,13 +174,13 @@ const brokenTalkerTrip = (() => {
       case "done":
         return {
           words: {
-            eat: "You have breakfast first. You point to more words, and Nia pours your juice. The talker can wait.",
+            eat: "You point to “Wait” and have breakfast first. The talker can wait.",
             wait: "After ten minutes, the screen lights up. It was only empty. “Hello,” says your talker.",
             cable: "With another cable, the screen lights up. The old cable was broken, not your talker.",
             leave: "Your talker stays home to charge. You go out with your board and your card.",
-            longer: "You hold up three fingers. “Three days,” says Casey, and writes it down. “Let’s look at your ear.”",
+            longer: "You show Casey how long. “Three days,” says Casey, and writes it down. “Let’s look at your ear.”",
             unsure: "“That’s OK. You don’t need to know,” says Casey. “Let’s look at your ear.”",
-            mine: "Your copy works. All your words are back, and the borrowed talker sounds like you.",
+            mine: "Your copy works on this device. Your words are where you expect them.",
             name: "Now you can say who you are. You’ll add more words tomorrow.",
             stop: "“Stop,” says the talker. It’s loud and clear. You’ll add more words tomorrow.",
             joke: "“Knock, knock,” says the talker. “Who’s there?” asks Nia. You’ll add more words tomorrow.",

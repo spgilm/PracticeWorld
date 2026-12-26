@@ -79,3 +79,19 @@ test("the staff questions work for a yes to Alex and for a player who leaves the
   assert.match(phone.ask,/could help you get home without your phone/);
   assert.match(phone.about,/words as well as numbers.*Ask what they want/);
 });
+
+test("the staff questions still work after keeping a message private, resting or declining both helpers",()=>{
+  assert.match(walk.for("tech-help").ask,/would you like.*private message/);
+  assert.match(walk.for("person-centered").ask,/would you like a friend/);
+  assert.match(walk.for("mobility").ask,/offer you help/);
+  assert.match(walk.for("staff-changes").ask,/before they help you/);
+});
+test("Andre can ask for just the sign-in page, decide about saving and end the help himself",()=>{
+  const nodes=academy.courses.find(c=>c.id==="tech-help").scenario.nodes;
+  assert.match(nodes.another.choices[0].label,/just the sign-in page/);
+  assert.match(nodes.another.choices[0].feedback,/give it back/);
+  assert.match(nodes.lost.text,/step away/);
+  assert.match(nodes.steps.choices.find(c=>c.next==="saved").label,/Ask if he wants/);
+  assert.match(nodes.saved.text,/all I need today/);
+  assert.doesNotMatch(JSON.stringify(nodes),/only Andre’s thumb|won’t need you/);
+});

@@ -186,6 +186,7 @@ const pageTopics = (() => {
         "broken-talker",
         "let-me-try",
         "other-helper",
+        "find-group",
         "stories-staff",
         "stories-emergency",
         "stories-helpers"

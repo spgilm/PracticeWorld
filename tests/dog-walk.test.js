@@ -24,3 +24,12 @@ test("he comes back whatever someone does first, and telling Ray can wait",()=>{
   for(const end of ["tell","later"]) assert.equal(take(start(2),"call treat home "+end).ending,end);
 });
 test("a press that isn’t offered changes nothing",()=>walk.strayPress(0,"yes"));
+
+test("Pickle gets to approach by himself, even when the player says yes right away",()=>{
+  assert.match(view(start(1)).message,/give him space/);
+  for(const path of ["yes","look time"]){
+    const sniff=take(start(1),path);
+    assert.match(view(sniff).words,/on his own.*sniffs.*relaxes/);
+    assert.equal(take(sniff,"enough").ending,"enough");
+  }
+});

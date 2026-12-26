@@ -213,14 +213,7 @@ function openCamping(round) {
       );
     if (step === "raccoon") return peeking(undefined, how === "wake") + table + bread(478, 246) + raccoon(588, 204);
     if (step === "gone")
-      return (
-        peeking("point", false) +
-        table +
-        bread(478, 246) +
-        rect(540, 210, 58, 38, ink, 6) +
-        rect(546, 216, 46, 26, red, 3) +
-        raccoon(374, 318, 0.6)
-      );
+      return peeking("point", false) + table + bread(478, 246) + rect(540, 210, 58, 38, ink, 6) + rect(546, 216, 46, 26, red, 3);
     const car =
       shape("M330 250Q334 226 362 222L402 170Q412 158 430 158H566Q584 158 594 172L626 222Q672 226 678 256V300H330Z", "#3f6fa8", 7) +
       shape("M420 218L444 178H496V218ZM510 178H562L590 218H510Z", ending === "car" ? "#e6edf0" : "#d2f5ff") +
@@ -230,13 +223,18 @@ function openCamping(round) {
       circle(596, 302, 12, "#c9d3da");
     if (ending === "car")
       return woods + car + person("Player", 200, 339, 243) + says("Good night!", 200, onWheels ? 160 : 98, onWheels ? 56 : 6);
+    const locker =
+      rect(355, 137, 318, 193, ink, 12) +
+      rect(364, 146, 300, 174, "#80b1a3", 8) +
+      rect(380, 166, 268, 70, paper, 6) +
+      words(514, 212, "Food locker", 37) +
+      rect(473, 249, 82, 44, ink, 6) +
+      rect(503, 243, 22, 54, gold, 4);
     return (
       woods +
-      car +
+      locker +
       person("Player", 140, 339, 243) +
-      bread(224, onWheels ? 300 : 262) +
-      (ending === "omar" ? person("Omar", 262, 339, 236, false, "point") : "") +
-      raccoon(690, 380, 0.5)
+      (ending === "omar" ? person("Omar", 262, 339, 236) + place(294, 239, 0.54, items.light) : "")
     );
   }
   const bucket = (x, y, pour) =>
@@ -303,7 +301,7 @@ function openCamping(round) {
     reminder: ({ round }) =>
       [
         "There’s no bad choice. Friends can share.",
-        "Food smells good to animals, too. Lock it up at night.",
+        "Follow the camp’s food rules. Put food away before bed.",
         "If it’s too hot to touch, it’s too hot to leave."
       ][round]
   });

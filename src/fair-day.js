@@ -82,7 +82,7 @@ const fairDayTrip = (() => {
           words: "Three cans fall, and three stay up. Another ball costs your last two tickets. A lemonade costs two, too.",
           choices: [
             ["more", "One more", "Throw one more ball"],
-            ["snack", "Lemonade", "Keep my tickets for a lemonade"]
+            ["snack", "Snacks", "See what I can get with two tickets"]
           ],
           message: "I need a minute to decide."
         };
@@ -120,9 +120,10 @@ const fairDayTrip = (() => {
         };
       case "tent":
         return {
-          words: "It’s cool and quiet in here. Nobody asks you anything. You feel better after a while. And now?",
+          words: "The tent is cool and quiet. You can stay here. What would you like?",
           choices: [
             ["stay", "Fireworks", "Go back for the fireworks"],
+            ["quiet", "Stay here", "Stay in the quiet tent"],
             ["home", "Go home"]
           ],
           message: "I want to stay here a little longer."
@@ -163,11 +164,12 @@ const fairDayTrip = (() => {
             lemonade: "It’s cold and sour. Just right." + (tickets ? " You still have two tickets." : ""),
             popcorn: "It’s warm and salty. Nia gets some, too." + (tickets ? " You still have two tickets." : ""),
             keep: "You keep your tickets. The fair is here all week.",
+            quiet: "You stay in the tent. Kwame watches the fireworks. He’ll meet you here afterward.",
             ears: "That’s better. You see every color, and the boom is soft now.",
             back: "By the gate, it’s only a little pop. You can still see it all.",
             nia: "“I’m tired, too,” says Nia. You see the fireworks from the road.",
             bus: "You take the bus. On the way, Kwame sends you a picture of the last one.",
-            wait: "“One more, and then we go,” says Kwame. You go home together."
+            wait: "“Sure,” says Kwame. “Let’s go.” You go home together."
           }[ending]
         };
     }

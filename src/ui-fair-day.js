@@ -289,7 +289,7 @@ function openFairDay(round) {
   /** Round 3: the same place after dark. Whoever goes home leaves a friend who is having a good time. */
   function evening({ step, ending }) {
     const lit = place(580, 150, 1, wheel);
-    if (step === "tent")
+    if (step === "tent" || ending === "quiet")
       return (
         rect(0, 0, 720, 300, "#e6dcc6") +
         [0, 160, 320, 480, 640].map(x => path(`M${x} 0H${x + 80}L${x + 60} 300H${x + 20}Z`, "#cfdfd8", 0)).join("") +

@@ -31,3 +31,11 @@ test("a stranger never sees the bank, and sharing with him can be stopped",()=>{
   for(const end of ["dana","call","rest"]) assert.equal(take(start(2),"who hang "+end).ending,end);
 });
 test("a press that isn’t offered changes nothing",()=>walk.strayPress(0,"yes"));
+
+test("the picture distinguishes hiding one message from ending the share",()=>{
+  const popup=start(1);
+  assert.deepEqual(view(popup).choices.map(([,tag])=>tag),["Stop sharing","Hide note","Go on"]);
+  assert.match(view(take(popup,"close")).words,/still see your pictures/);
+  assert.match(view(take(popup,"on")).words,/still sharing/);
+  assert.match(view(take(popup,"stop")).words,/only your face/);
+});

@@ -479,6 +479,13 @@ A file named `ui-….js` draws screens. The others hold rules, words or pictures
 | [other-helper.js](../src/other-helper.js) | Someone else today, a day when nobody else is free, and meeting new helpers before picking one. No choice is wrong. |
 | [ui-other-helper.js](../src/ui-other-helper.js) | A page that shows who comes and when, with a face for each name, so that nobody has to read it. |
 
+### `findGroup`
+
+| File | What it is |
+| --- | --- |
+| [find-group.js](../src/find-group.js) | Choose a place to meet at a museum, find friends again, and decide what a worker may announce. |
+| [ui-find-group.js](../src/ui-find-group.js) | A museum with a hanging whale, a gold clock and signs that match the player’s own reminder. |
+
 ### `brokenTalker`
 
 | File | What it is |

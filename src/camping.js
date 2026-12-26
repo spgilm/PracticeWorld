@@ -82,19 +82,18 @@ const campingTrip = (() => {
       case "gone":
         return {
           words:
-            (how === "watch"
-              ? "It washes its hands in your cup. Then it’s full, and it goes."
-              : "It looks at you, takes a roll and runs.") + " The rest of the food is still on the table.",
+            (how === "watch" ? "It eats a roll. Then it leaves." : "It takes a roll and leaves.") +
+            " You wait until it’s gone. This camp has a food locker.",
           choices: [
-            ["lock", "Lock it up", "Lock the food in the car"],
+            ["lock", "Lock it up", "Put the food in the camp locker"],
             ["omar", "Ask Omar", "Ask Omar to do it with me"],
-            ["car", "The car", "Bring the food, and sleep in the car, too"]
+            ["car", "The car", "Use the locker, then sleep in the car"]
           ],
           message: "Can you come with me? It’s dark."
         };
       case "fire":
         return {
-          words: "It’s late. Everybody is tired. The fire is small now, but it’s still red.",
+          words: "Back to bedtime. Everybody is tired. The fire is small, but it’s still red.",
           choices: [
             ["bed", "Go to bed"],
             ["water", "Water", "Pour water on it"],
@@ -109,12 +108,15 @@ const campingTrip = (() => {
             (warm
               ? "More water. You stir it again, and it stops hissing. And now?"
               : "Ssss! Steam comes up. You stir it with a shovel. And now?"),
-          choices: [["feel", "Is it cold?", "Hold my hand over it"], ...(warm ? [] : [["more", "More water", "Pour more water and stir"]])],
+          choices: [
+            ["feel", "Is it cold?", "Check for heat above the ashes without touching them"],
+            ...(warm ? [] : [["more", "More water", "Pour more water and stir"]])
+          ],
           message: "Is it cold? Please check it with me."
         };
       case "still":
         return {
-          words: "You hold your hand over it. It’s still warm! Too warm to leave.",
+          words: "You check above the ashes without touching them. Still warm! Too warm to leave.",
           choices: [["more", "More water", "Pour more water and stir"]],
           message: "It’s still warm. We need more water."
         };
@@ -152,9 +154,9 @@ const campingTrip = (() => {
                 : has("book")
                   ? "You read until your eyes close."
                   : "Omar snores a little."),
-            lock: "The food is in the car, and the doors are locked. The raccoon has to go shopping.",
-            omar: "You carry, and Omar holds the light. “Good ears!” he says.",
-            car: "The food is safe, and so are you. In the morning, the windows are all fog.",
+            lock: "You put the food in the locker and close the latch. The raccoon has to go shopping.",
+            omar: "Omar holds the light. You put the food in the locker and close the latch.",
+            car: "The food stays in the closed locker. You sleep in the car. In the morning the windows are all fog.",
             stars: "There are more than you can count. One of them moves. It’s a plane, or maybe it isn’t.",
             sleep: "You hear the wind and one owl. Then it’s morning.",
             home: "“Sure,” says Nia. She drives you. You tried it, and now you know."

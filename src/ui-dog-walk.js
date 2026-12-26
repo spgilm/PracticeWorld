@@ -92,7 +92,7 @@ function openDogWalk(round) {
     if (step === "stranger" || step === "shy")
       return (
         park +
-        person("Andre", 560, 339, 243, false, step === "stranger" ? "out" : undefined) +
+        person("Andre", 560, 339, 243) +
         dog(150, 273, { mood: "shy", flip: true }) +
         leash(300, 156, 288) +
         me(300) +
@@ -103,9 +103,16 @@ function openDogWalk(round) {
       park +
       leash(170, 356, 286) +
       me(170) +
-      person("Andre", ending === "side" ? 470 : 626, 339, 243, false, ending === "enough" ? "wave" : "out") +
-      dog(ending === "side" ? 400 : 370, 273) +
-      (step === "sniff" ? says("Sniff, sniff.", 400, 212, 126) : ending === "enough" ? says("Thanks, Pickle!", 626, 98) : "")
+      person(
+        "Andre",
+        ending === "enough" ? 626 : 470,
+        339,
+        243,
+        false,
+        ending === "enough" ? "wave" : ending === "side" ? "out" : undefined
+      ) +
+      dog(ending === "enough" ? 370 : 400, 273) +
+      (ending === "enough" ? says("Thanks, Pickle!", 626, 98) : "")
     );
   }
   const gate = shut =>
@@ -158,7 +165,7 @@ function openDogWalk(round) {
     source: ["How to meet a dog, from the ASPCA", "https://www.aspca.org/pet-care/dog-care/dog-bite-prevention"],
     reminder: ({ round }) =>
       [
-        "Touch the street with your hand before you go.",
+        "On hot days, pick a cool place or wait until it cools down.",
         "You can say no for a dog. He can’t say it in words.",
         "Dogs run after things. It’s nobody’s fault."
       ][round]

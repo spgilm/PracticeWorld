@@ -1,12 +1,14 @@
 [
-  {"picture":"interview-new-time","open":"tile:interview-ride","width":320,"larger":true,"listen":true},
-  {"picture":"interview-morning","open":"tile:interview-ride","press":["[data-tap=write]","[data-tap=check]","Words I can use"],"width":390,"listen":true},
-  {"picture":"interview-wait","open":"tile:interview-ride","press":["[data-tap=check]","[data-tap=wait]"],"width":320,"mobility":"power-chair","arms":"prosthetic-arm"},
-  {"picture":"interview-nia","open":"tile:interview-ride","press":[".trip-rounds summary","A ride both ways","[data-tap=together]"],"width":390,"mobility":"walker","contrast":true},
-  {"picture":"interview-pickup","open":"tile:interview-ride","press":[".trip-rounds summary","A ride both ways","[data-tap=alone]","[data-tap=pickup]"],"width":320,"larger":true,"listen":true},
-  {"picture":"interview-plan","open":"tile:interview-ride","press":[".trip-rounds summary","A ride both ways","[data-tap=together]","[data-tap=arrive]","[data-tap=soon]"],"width":320,"contrast":true},
-  {"picture":"interview-booked","open":"tile:interview-ride","press":[".trip-rounds summary","A ride both ways","[data-tap=alone]","[data-tap=arrive]","[data-tap=soon]","[data-tap=change]","[data-tap=later]","[data-tap=book]"],"width":768,"mobility":"wheelchair"},
-  {"picture":"interview-clash","open":"tile:interview-ride","press":[".trip-rounds summary","My van is late","[data-tap=help]"],"width":320,"larger":true,"mobility":"power-chair","listen":true},
-  {"picture":"interview-short","open":"tile:interview-ride","press":[".trip-rounds summary","My van is late","[data-tap=call]","[data-tap=van]","[data-tap=short]","[data-tap=meet]"],"width":390,"dark":true},
-  {"picture":"interview-friday","open":"tile:interview-ride","press":[".trip-rounds summary","My van is late","[data-tap=text]","[data-tap=reschedule]"],"width":320,"larger":true}
+  {"picture":"museum-start","open":"tile:find-group","width":320,"larger":true,"mobility":"power-chair","listen":true},
+  {"picture":"museum-signs","open":"tile:find-group","press":["[data-tap=ask]","[data-tap=clock]","[data-tap=photo]","[data-tap=next]","[data-tap=signs]"],"width":320,"mobility":"walker","contrast":true},
+  {"picture":"museum-card","open":"tile:find-group","press":["[data-tap=whale]","[data-tap=card]","[data-tap=next]","[data-tap=signs]","[data-tap=clock]","Words I can use"],"width":390,"listen":true},
+  {"picture":"museum-together","open":"tile:find-group","press":[".trip-rounds summary","Where did they go?","[data-tap=desk]","[data-tap=walk]"],"width":768,"mobility":"power-chair","arms":"prosthetic-arm"},
+  {"picture":"museum-draft","open":"tile:find-group","press":[".trip-rounds summary","The hall is closed","[data-tap=hear]"],"width":320,"larger":true,"dark":true,"listen":true},
+  {"picture":"screen-private","open":"tile:share-screen","press":[".trip-rounds summary","A message pops up"],"width":320,"larger":true,"mobility":"power-chair"},
+  {"picture":"fair-quiet","open":"tile:fair-day","press":[".trip-rounds summary","The lights go on","[data-tap=rest]"],"width":320,"mobility":"wheelchair"},
+  {"picture":"pickle-sniff","open":"tile:dog-walk","press":[".trip-rounds summary","Can I pet him?","[data-tap=look]","[data-tap=time]"],"width":390,"larger":true},
+  {"picture":"food-locker","open":"tile:camping","press":[".trip-rounds summary","What was that?","[data-tap=look]","[data-tap=watch]","[data-tap=omar]"],"width":390,"mobility":"crutches"},
+  {"picture":"clinic-wait","open":"tile:broken-talker","press":[".trip-rounds summary","Ask me, please","[data-tap=nia]","[data-tap=board]","[data-tap=again]","[data-tap=time]"],"width":320,"larger":true,"listen":true},
+  {"picture":"arm-stop","open":"tile:let-me-try","press":[".trip-rounds summary","Someone takes my arm","[data-tap=okay]","[data-tap=stop]"],"width":320,"mobility":"power-chair","arms":"short-arm"},
+  {"picture":"helper-neither","open":"tile:other-helper","press":[".trip-rounds summary","I pick my helper","[data-tap=both]","[data-tap=no]","[data-tap=later]"],"width":320,"larger":true,"listen":true}
 ]

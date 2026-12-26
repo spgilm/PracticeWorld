@@ -157,6 +157,7 @@ function openOtherHelper(round) {
         says(step === "meet" ? "Nice to meet you!" : line, x, 98)
       );
     }
+    if (step === "later") return office + me(170, "think") + person("Taylor", 340, 339, 243) + says("It’s up to you.", 340, 98);
     if (ending === "try") return home + me(170, "up") + (who === "bea" ? bea(330) : kofi(330)) + week(who === "bea" ? "Bea" : "Kofi");
     return (
       office + me(170) + person("Taylor", 340, 339, 243) + says(ending === "more" ? "Take your time." : "We’ll keep looking.", 340, 98)

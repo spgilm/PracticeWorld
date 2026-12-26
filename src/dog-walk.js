@@ -27,7 +27,7 @@ const dogWalkTrip = (() => {
         };
       case "hot":
         return {
-          words: "The sun is strong. You touch the street with your hand. Ouch, it’s hot! Where do you go?",
+          words: "The sun is strong. The street is too hot for Pickle’s paws. Where do you go?",
           choices: [
             ["street", "The street", "Walk on the street"],
             ["grass", "The grass", "Walk on the grass, in the shade"],
@@ -39,11 +39,11 @@ const dogWalkTrip = (() => {
         return {
           words: "“What a cute dog! Can I pet him?” asks Andre. You don’t know him. Pickle stands behind you.",
           choices: [
-            ["yes", "Slowly", "Yes, but let him sniff first"],
+            ["yes", "Give space", "Wait and let Pickle come over if he wants"],
             ["look", "Look first", "Look at Pickle first"],
             ["no", "No", "No, sorry"]
           ],
-          message: "He’s shy. Please let him sniff your hand first."
+          message: "He’s shy. Please give him space. Let him come to you."
         };
       case "shy":
         return {
@@ -52,18 +52,18 @@ const dogWalkTrip = (() => {
             ["time", "Wait a bit", "Please give him some time"],
             ["no", "Not now", "Not now, sorry"]
           ],
-          message: "He’s scared. Please don’t touch him."
+          message: "Please give him room. Don’t touch him."
         };
       case "sniff":
         return {
           words:
-            (how === "time" ? "Andre waits. After a while, Pickle comes out by himself. " : "Andre holds out his closed hand. ") +
-            "Sniff, sniff. The tail starts to wag!",
+            (how === "time" ? "Andre waits. " : "Andre gives him space. ") +
+            "Pickle comes over on his own. He sniffs, relaxes and leans against Andre.",
           choices: [
-            ["side", "His side", "You can pet his side"],
+            ["side", "Shoulder", "You can pet his shoulder"],
             ["enough", "That’s all", "That’s enough for today"]
           ],
-          message: "Not on his head, please. He likes it on his side."
+          message: "Please be gentle. Stop if he moves away."
         };
       case "slip":
         return {
@@ -123,7 +123,7 @@ const dogWalkTrip = (() => {
             grass: "The grass is cool. Pickle rolls in it, with all four feet in the air.",
             evening: "At seven, the street is cool again. Pickle waits at the door for you.",
             refuse: "“OK! Have a nice walk,” says Andre. Pickle walks on, and his tail comes up again.",
-            side: "Andre pets his side. Pickle leans on his leg. He made a friend.",
+            side: "Andre pets his shoulder. Pickle stays close to him.",
             enough: "“Thanks, Pickle!” says Andre. Pickle got to know him, and that’s enough.",
             on: "You hold the leash short. The next squirrel can sit in its tree.",
             sit: "You sit in the shade. Pickle puts his head on your foot.",

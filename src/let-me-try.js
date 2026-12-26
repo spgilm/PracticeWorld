@@ -46,7 +46,7 @@ const letMeTryTrip = (() => {
           words: "You’re waiting to cross the street. Someone you don’t know takes your arm. “I’ll help you!” she says.",
           choices: [
             ["stop", "Stop", "Say or show stop"],
-            ["step", "Step back", "Move away from her"],
+            ["step", "Move back", "Move away from her"],
             ["okay", "It’s OK", "Say it’s OK"]
           ],
           message: "Please let go of my arm."
@@ -56,7 +56,7 @@ const letMeTryTrip = (() => {
           words: "You move back, and she lets go. She holds out her hand again.",
           choices: [
             ["stop", "Stop", "Say or show stop"],
-            ["leave", "Go away", "Go into a store"]
+            ["leave", "Bookstore", "Go into the bookstore"]
           ],
           message: "No, thank you. I’m fine."
         };
@@ -119,7 +119,7 @@ const letMeTryTrip = (() => {
             back: "“Sorry,” says Kwame, and gives you the spoon. The sauce is just how you like it.",
             job: "“On it!” says Kwame. He sets the table. You finish the sauce.",
             stir: "He stirs, and you cook the pasta. You can ask for the spoon any time.",
-            ask: "“You’re right,” she says. “Do you want help?” You shake your head. “OK,” she says. Now she knows.",
+            ask: "“Please ask me first.” She steps back. “I’ll ask next time,” she says. Now she knows.",
             beside: "She stands next to you with her hands down. You both wait for the light.",
             done: "She steps back. You wait for the light by yourself.",
             leave: "You go into the bookstore. When you come out, she’s gone.",
