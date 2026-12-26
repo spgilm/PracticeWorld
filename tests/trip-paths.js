@@ -2,7 +2,8 @@
 "use strict";
 const assert=require("node:assert/strict");
 
-module.exports=({rounds,start,view,choose})=>{
+/** A trip can take something along to the next round, such as a song. `carries` says what, in the order `start` wants it. */
+module.exports=({rounds,start,view,choose,carries=()=>[]})=>{
   /** Follows choices that are really offered, and reads something at every step. */
   function take(state,path) {
     for(const id of path.split(" ")) {
@@ -36,7 +37,7 @@ module.exports=({rounds,start,view,choose})=>{
         if(state.step!=="done") { assert.ok(v.choices.length>=1&&v.choices.length<=3); assert.ok(v.message,"something to show at "+state.step); }
         extra(state,round);
       }
-      for(const state of ends) assert.deepEqual(take(state,"next"),start((round+1)%rounds.length));
+      for(const state of ends) assert.deepEqual(take(state,"next"),start((round+1)%rounds.length,...carries(state)));
     });
   }
   /** Trips where every choice is a fair one: nothing gets a reason, and at least two ways end each round. */

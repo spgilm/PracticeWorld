@@ -97,7 +97,7 @@ const karaokeTrip = (() => {
         };
       case "kwame":
         return {
-          words: "Now it’s Kwame’s turn. He sings loud, and every note is wrong. He’s having a great time!",
+          words: "Now it’s Kwame’s turn. He sings loud, and not one note is right. He’s having a great time!",
           choices: [
             ["clap", "Clap", "Clap along"],
             ["hands", "Both hands", "Wave both hands in the air"],
@@ -175,6 +175,8 @@ const karaokeTrip = (() => {
     }
     return go("done", { ending: id });
   }
-  return { rounds, songs, start, view, choose };
+  /** What goes along to the next round. */
+  const carries = ({ song }) => [song];
+  return { rounds, songs, start, view, choose, carries };
 })();
 if (typeof module === "object" && module.exports) module.exports = karaokeTrip;
