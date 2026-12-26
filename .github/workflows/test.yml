@@ -20,13 +20,16 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           fetch-depth: 0
+          # Only file names are compared here. Every old picture and recording made this download stall on December 26.
+          filter: blob:none
+          sparse-checkout: .github
       - id: look
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           from="$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/test.yml/runs?branch=main&status=success&per_page=1" --jq '.workflow_runs[0].head_sha')"
           if ! git merge-base --is-ancestor "$from" HEAD; then app=true
-          elif git diff --name-only "$from" HEAD | grep -qvE '^(docs/|[A-Z_]+\.md$)'; then app=true; else app=false; fi
+          elif git diff --no-renames --name-only "$from" HEAD | grep -qvE '^(docs/|[A-Z_]+\.md$)'; then app=true; else app=false; fi
           echo "app=$app" | tee -a "$GITHUB_OUTPUT"
 
   test:
