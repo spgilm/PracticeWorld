@@ -3,7 +3,7 @@
 function openInterviewRide(round) {
   "use strict";
   const { person } = hobbyPlay;
-  const { ink, gold, teal, red, rect, circle, line, room, sheet, words, text, bigPhone, message, reply } = tripArt;
+  const { ink, gold, teal, red, rect, circle, room, sheet, words, text, bigPhone, message, reply } = tripArt;
   const place = room("home", "#baa692");
   const blue = "#365988";
   /** A small picture of the van on the timetable. No driver has arrived yet. */
