@@ -1,71 +1,72 @@
 # The pictures you asked for
 
-Look ran on 45697c9. Each picture says where it came from. The list is [ask.json](../ask.json). A new list replaces these.
+Look ran on 62445b8. Each picture says where it came from. The list is [ask.json](../ask.json). A new list replaces these.
 
-## museum-start
+## live-museum-hint
 
-![I can’t find my group](museum-start.jpg)
+![I can’t find my group](live-museum-hint.jpg)
 
-- Picture from the workflow copy.
-- 320 by 844, Larger text, Listen on, the player uses a power chair. Opened `tile:find-group`.
-- The words: You’re at the museum with Nia and Omar. Where will you meet if you lose sight of each other?
-- Touch areas in pixels: Whale 71×136 · Clock 71×136 · Ask Nia 76×136
-- Focus is on: I can’t find my group
-- The app asked the voice to read: “Listening is on. Home. You can choose: Practice. Play. Go to town. Pick something for me. See more. Move to a button to hear its name. Press Stop, at the top, when you want quiet.” · “You’re at the museum with Nia and Omar. Where will you meet if you lose sight of each other?”
-- Nothing spills out or looks tight.
-
-## museum-signs
-
-![I can’t find my group](museum-signs.jpg)
-
-- Picture from the workflow copy.
-- 320 by 844, high contrast, the player uses a walker. Opened `tile:find-group`, then pressed `[data-tap=ask]`, `[data-tap=clock]`, `[data-tap=photo]`, `[data-tap=next]`, `[data-tap=signs]`.
-- The words: You look at your photo. Which sign points to the big clock? You can ask at the desk, too.
-- Touch areas in pixels: Whale 69×133 · Clock 69×133 · Desk 75×133
+- Picture from the live site at [043f38f](https://github.com/spgilm/PracticeWorld/commit/043f38f7dff8058b9ec14688001c222bce8b9fd2).
+- 320 by 844, Listen on, the player uses a power chair. Opened `tile:find-group`, then pressed `[data-tap=clock]`, `[data-tap=photo]`, `[data-tap=next]`, `[data-tap=signs]`, `[data-tap=whale]`.
+- The words: That sign is for the blue whale. Look for the big clock or ask at the desk.
+- Touch areas in pixels: Whale 70×134 · Clock 70×134 · Desk 75×134
 - Focus is on: the window itself
-- The app asked the voice for nothing.
+- The app asked the voice to read: “Listening is on. Home. You can choose: Practice. Play. Go to town. Pick something for me. See more. Move to a button to hear its name. Press Stop, at the top, when you want quiet.” · “You can take a break whenever you want.” · “You’re at the museum with Nia and Omar. Where will you meet if you lose sight of each other?” · ““We’ll all meet by the big clock,” says Omar. Want a picture to take with you?” · “Your phone has a photo of the big clock. Nia and Omar know the plan.” · “You look up from the fossils. You can’t see Nia or Omar. You agreed to meet by the big clock.” · “You look at your photo. Which sign points to the big clock? You can ask at the desk, too.” · “That sign is for the blue whale. Look for the big clock or ask at the desk.”
 - Nothing spills out or looks tight.
 
-## museum-card
+## live-museum-clock
 
-![Practice message](museum-card.jpg)
+![I can’t find my group](live-museum-clock.jpg)
 
-- Picture from the workflow copy.
-- 390 by 844, Listen on. Opened `tile:find-group`, then pressed `[data-tap=whale]`, `[data-tap=card]`, `[data-tap=next]`, `[data-tap=signs]`, `[data-tap=clock]`, `Words I can use`.
-- The words: I can’t find my friends. Can you show me how to get to the blue whale?
-- Focus is on: Practice message
-- The app asked the voice to read: “Listening is on. Home. You can choose: Practice. Play. Go to town. Pick something for me. See more. Move to a button to hear its name. Press Stop, at the top, when you want quiet.” · “You’re at the museum with Nia and Omar. Where will you meet if you lose sight of each other?” · ““We’ll all meet by the blue whale,” says Omar. Want a picture to take with you?” · “You take a card with a picture of the blue whale. Nia and Omar know the plan.” · “You look up from the fossils. You can’t see Nia or Omar. You agreed to meet by the blue whale.” · “You look at your card. Which sign points to the blue whale? You can ask at the desk, too.” · “That sign is for the big clock. Look for the blue whale or ask at the desk.” · “Words I can use”
+- Picture from the live site at [043f38f](https://github.com/spgilm/PracticeWorld/commit/043f38f7dff8058b9ec14688001c222bce8b9fd2).
+- 320 by 844, Listen on, the player uses a power chair. Opened `tile:find-group`, then pressed `[data-tap=clock]`, `[data-tap=photo]`, `[data-tap=next]`, `[data-tap=signs]`, `[data-tap=whale]`, `Words I can use`, `Close Practice message`, `[data-tap=clock]`.
+- The words: You follow the sign to the big clock. You’re together again. What now?
+- Touch areas in pixels: Explore 83×47 · A break 83×47 · Go home 90×47
+- Focus is on: the window itself
+- The app asked the voice to read: “Listening is on. Home. You can choose: Practice. Play. Go to town. Pick something for me. See more. Move to a button to hear its name. Press Stop, at the top, when you want quiet.” · “You can take a break whenever you want.” · “You’re at the museum with Nia and Omar. Where will you meet if you lose sight of each other?” · ““We’ll all meet by the big clock,” says Omar. Want a picture to take with you?” · “Your phone has a photo of the big clock. Nia and Omar know the plan.” · “You look up from the fossils. You can’t see Nia or Omar. You agreed to meet by the big clock.” · “You look at your photo. Which sign points to the big clock? You can ask at the desk, too.” · “That sign is for the blue whale. Look for the big clock or ask at the desk.” · “Words I can use” · “Close Practice message” · “Words I can use” · “You follow the sign to the big clock. You’re together again. What now?”
 - Nothing spills out or looks tight.
 
-## museum-together
+## live-museum-rosa
 
-![I can’t find my group](museum-together.jpg)
+![I can’t find my group](live-museum-rosa.jpg)
 
-- Picture from the workflow copy.
-- 768 by 844, the player uses a power chair, a prosthetic arm. Opened `tile:find-group`, then pressed `.trip-rounds summary`, `Where did they go?`, `[data-tap=desk]`, `[data-tap=walk]`.
+- Picture from the live site at [043f38f](https://github.com/spgilm/PracticeWorld/commit/043f38f7dff8058b9ec14688001c222bce8b9fd2).
+- 320 by 844, the player uses a power chair. Opened `tile:find-group`, then pressed `[data-tap=whale]`, `[data-tap=none]`, `[data-tap=next]`, `[data-tap=desk]`, `[data-tap=walk]`.
 - The words: Rosa goes with you to the blue whale. You’re together again. What now?
-- Touch areas in pixels: Explore 165×94 · A break 165×94 · Go home 178×94
+- Touch areas in pixels: Explore 83×47 · A break 83×47 · Go home 90×47
 - Focus is on: the window itself
 - The app asked the voice for nothing.
 - Nothing spills out or looks tight.
 
-## museum-draft
+## live-museum-private
 
-![I can’t find my group](museum-draft.jpg)
+![I can’t find my group](live-museum-private.jpg)
 
-- Picture from the workflow copy.
-- 320 by 844, Larger text, dark look, Listen on. Opened `tile:find-group`, then pressed `.trip-rounds summary`, `The hall is closed`, `[data-tap=hear]`.
-- The words: Rosa shows you the words first. “Would the group from the fossil room please come to the front desk?” Should she say it?
-- Touch areas in pixels: Say it 73×48 · Quietly 83×48 · Just wait 104×48
+- Picture from the live site at [043f38f](https://github.com/spgilm/PracticeWorld/commit/043f38f7dff8058b9ec14688001c222bce8b9fd2).
+- 320 by 844, Listen on, the player uses a power chair. Opened `tile:find-group`, then pressed `.trip-rounds summary`, `The hall is closed`, `[data-tap=hear]`, `[data-tap=quiet]`.
+- The words: Rosa speaks to another worker in private. He finds your friends. They come to the desk.
+- Touch areas in pixels: Again 127×47
 - Focus is on: the window itself
-- The app asked the voice to read: “Listening is on. Home. You can choose: Practice. Play. Go to town. Pick something for me. See more. Move to a button to hear its name. Press Stop, at the top, when you want quiet.” · “You’re at the museum with Nia and Omar. Where will you meet if you lose sight of each other?” · “3. The hall is closed” · “Another visit. The hall to the blue whale is closed. You lost your group by the fossils. Rosa offers to use the loudspeaker.” · “Rosa shows you the words first. “Would the group from the fossil room please come to the front desk?” Should she say it?”
+- The app asked the voice to read: “Listening is on. Home. You can choose: Practice. Play. Go to town. Pick something for me. See more. Move to a button to hear its name. Press Stop, at the top, when you want quiet.” · “You can take a break whenever you want.” · “You’re at the museum with Nia and Omar. Where will you meet if you lose sight of each other?” · “3. The hall is closed” · “Another visit. The hall to the blue whale is closed. You lost your group by the fossils. Rosa offers to use the loudspeaker.” · “Rosa shows you the words first. “Would the group from the fossil room please come to the front desk?” Should she say it?” · “Rosa speaks to another worker in private. He finds your friends. They come to the desk.”
 - Nothing spills out or looks tight.
 
-## screen-private
+## live-helper-neither
 
-![Can they see my screen?](screen-private.jpg)
+![I need a different helper](live-helper-neither.jpg)
 
-- Picture from the workflow copy.
+- Picture from the live site at [043f38f](https://github.com/spgilm/PracticeWorld/commit/043f38f7dff8058b9ec14688001c222bce8b9fd2).
+- 320 by 844, the player uses a power chair. Opened `tile:other-helper`, then pressed `.trip-rounds summary`, `I pick my helper`, `[data-tap=both]`, `[data-tap=no]`, `[data-tap=later]`, `[data-tap=none]`.
+- The words: “That’s OK,” says Taylor. “We’ll keep looking.” It can take a while. Robin helps you until then.
+- Touch areas in pixels: Again 127×47
+- Focus is on: the window itself
+- The app asked the voice for nothing.
+- Nothing spills out or looks tight.
+
+## live-screen-popup
+
+![Can they see my screen?](live-screen-popup.jpg)
+
+- Picture from the live site at [043f38f](https://github.com/spgilm/PracticeWorld/commit/043f38f7dff8058b9ec14688001c222bce8b9fd2).
 - 320 by 844, Larger text, the player uses a power chair. Opened `tile:share-screen`, then pressed `.trip-rounds summary`, `A message pops up`.
 - The words: You show Nia and Kwame your pictures. Dana’s message pops up. “About your doctor visit…” They can see it too.
 - Touch areas in pixels: Stop sharing 114×48 · Hide note 88×48 · Go on 57×48
@@ -73,74 +74,74 @@ Look ran on 45697c9. Each picture says where it came from. The list is [ask.json
 - The app asked the voice for nothing.
 - Nothing spills out or looks tight.
 
-## fair-quiet
+## live-ride-time
 
-![A day at the fair](fair-quiet.jpg)
+![My interview time changed](live-ride-time.jpg)
 
-- Picture from the workflow copy.
-- 320 by 844, the player uses a wheelchair. Opened `tile:fair-day`, then pressed `.trip-rounds summary`, `The lights go on`, `[data-tap=rest]`.
-- The words: The tent is cool and quiet. You can stay here. What would you like?
-- Touch areas in pixels: Fireworks 91×47 · Stay here 87×47 · Go home 78×47
+- Picture from the live site at [043f38f](https://github.com/spgilm/PracticeWorld/commit/043f38f7dff8058b9ec14688001c222bce8b9fd2).
+- 320 by 844, the player uses a power chair. Opened `tile:interview-ride`, then pressed `[data-tap=check]`, `[data-tap=wait]`.
+- The words: “Of course,” says Amina. You have time to find a ride. You haven’t agreed to 2 PM yet.
+- Touch areas in pixels: Next 127×47
 - Focus is on: the window itself
 - The app asked the voice for nothing.
 - Nothing spills out or looks tight.
 
-## pickle-sniff
+## live-ride-held
 
-![Walk the dog](pickle-sniff.jpg)
+![My interview time changed](live-ride-held.jpg)
 
-- Picture from the workflow copy.
-- 390 by 844, Larger text. Opened `tile:dog-walk`, then pressed `.trip-rounds summary`, `Can I pet him?`, `[data-tap=look]`, `[data-tap=time]`.
-- The words: Andre waits. Pickle comes over on his own. He sniffs, relaxes and leans against Andre.
-- Touch areas in pixels: Shoulder 157×59 · That’s all 158×59
+- Picture from the live site at [043f38f](https://github.com/spgilm/PracticeWorld/commit/043f38f7dff8058b9ec14688001c222bce8b9fd2).
+- 320 by 844, the player uses a power chair. Opened `tile:interview-ride`, then pressed `.trip-rounds summary`, `A ride both ways`, `[data-tap=together]`, `[data-tap=pickup]`, `[data-tap=arrive]`, `[data-tap=soon]`, `[data-tap=change]`, `[data-tap=later]`, `[data-tap=hold]`.
+- The words: You take time to think. No rides are booked. You can get back to Amina.
+- Touch areas in pixels: Next 127×47
 - Focus is on: the window itself
 - The app asked the voice for nothing.
 - Nothing spills out or looks tight.
 
-## food-locker
+## live-ride-late
 
-![A night of camping](food-locker.jpg)
+![My interview time changed](live-ride-late.jpg)
 
-- Picture from the workflow copy.
-- 390 by 844, the player uses crutches. Opened `tile:camping`, then pressed `.trip-rounds summary`, `What was that?`, `[data-tap=look]`, `[data-tap=watch]`, `[data-tap=omar]`.
-- The words: Omar holds the light. You put the food in the locker and close the latch.
-- Touch areas in pixels: Next 158×59
+- Picture from the live site at [043f38f](https://github.com/spgilm/PracticeWorld/commit/043f38f7dff8058b9ec14688001c222bce8b9fd2).
+- 320 by 844, the player uses a power chair. Opened `tile:interview-ride`, then pressed `.trip-rounds summary`, `My van is late`, `[data-tap=text]`, `[data-tap=van]`, `[data-tap=short]`.
+- The words: “We can finish by 3 PM,” says Amina. Your ride home is still at 3:15. Do you want to meet today?
+- Touch areas in pixels: Yes 112×47 · New day 127×47
 - Focus is on: the window itself
 - The app asked the voice for nothing.
 - Nothing spills out or looks tight.
 
-## clinic-wait
+## live-money-wallet
 
-![My talker is broken](clinic-wait.jpg)
+![Can I borrow some money?](live-money-wallet.jpg)
 
-- Picture from the workflow copy.
-- 320 by 844, Larger text, Listen on. Opened `tile:broken-talker`, then pressed `.trip-rounds summary`, `Ask me, please`, `[data-tap=nia]`, `[data-tap=board]`, `[data-tap=again]`, `[data-tap=time]`.
-- The words: Casey puts the pen down and waits. Nia waits, too. Nobody answers for you.
-- Touch areas in pixels: 3 days 125×48 · Not sure 129×48
-- Focus is on: the window itself
-- The app asked the voice to read: “Listening is on. Home. You can choose: Practice. Play. Go to town. Pick something for me. See more. Move to a button to hear its name. Press Stop, at the top, when you want quiet.” · “You use a tablet to talk. You call it your talker. Today the screen is black. How do you tell Nia?” · “2. Ask me, please” · “Another day. Your talker is being fixed. At the clinic, Casey asks Nia, “What hurts today?” It’s your visit.” · “You look at Nia. “Please ask my friend,” she says. She waits. “Sorry,” says Casey, and turns to you. “How can you show me?”” · “You point to a word. “Your head?” asks Casey. That’s the word next to it.” · ““It’s your ear! Thanks for showing me,” says Casey. “How long has it hurt?”” · “Casey puts the pen down and waits. Nia waits, too. Nobody answers for you.”
-- Nothing spills out or looks tight.
-
-## arm-stop
-
-![Let me try first](arm-stop.jpg)
-
-- Picture from the workflow copy.
-- 320 by 844, the player uses a power chair, one shorter arm. Opened `tile:let-me-try`, then pressed `.trip-rounds summary`, `Someone takes my arm`, `[data-tap=okay]`, `[data-tap=stop]`.
-- The words: She lets go. “Oh! I only wanted to help,” she says. You don’t have to explain.
-- Touch areas in pixels: Ask first 90×47 · Near me 85×47 · Nothing 81×47
-- Focus is on: the window itself
+- Picture from the live site at [043f38f](https://github.com/spgilm/PracticeWorld/commit/043f38f7dff8058b9ec14688001c222bce8b9fd2).
+- 320 by 844. Opened `tile:lend-money`.
+- The words: Your friend Sam asks, “Can I borrow $3 for the bus?”
+- Touch areas in pixels: Yes 79×47 · No 76×47 · When? 101×47
+- Focus is on: Can I borrow some money?
 - The app asked the voice for nothing.
 - Nothing spills out or looks tight.
 
-## helper-neither
+## live-money-private
 
-![I need a different helper](helper-neither.jpg)
+![Can I borrow some money?](live-money-private.jpg)
 
-- Picture from the workflow copy.
-- 320 by 844, Larger text, Listen on. Opened `tile:other-helper`, then pressed `.trip-rounds summary`, `I pick my helper`, `[data-tap=both]`, `[data-tap=no]`, `[data-tap=later]`.
-- The words: “You don’t have to pick either of them,” says Taylor. “Would you like more time or someone else?”
-- Touch areas in pixels: More time 129×48 · Neither 122×48
+- Picture from the live site at [043f38f](https://github.com/spgilm/PracticeWorld/commit/043f38f7dff8058b9ec14688001c222bce8b9fd2).
+- 320 by 844, the player uses a power chair. Opened `tile:lend-money`, then pressed `.trip-rounds summary`, `My card`, `[data-tap=give]`, `[data-tap=later]`, `[data-tap=trust]`, `[data-tap=alone]`.
+- The words: Keep your card and PIN with you. You can go together.
+- Touch areas in pixels: Together 99×47 · No 54×47 · Give card 102×47
 - Focus is on: the window itself
-- The app asked the voice to read: “Listening is on. Home. You can choose: Practice. Play. Go to town. Pick something for me. See more. Move to a button to hear its name. Press Stop, at the top, when you want quiet.” · “Drew is here to help you get dressed. He’s nice, but today you want Robin to help you.” · “3. I pick my helper” · “Another day. Taylor knows two people who could help you. You can meet them before you pick.” · “You meet Bea and Kofi. What do you want to ask first?” · ““I stop,” says Bea. “I stop too,” says Kofi. “Then I ask what you want.” Later, Taylor asks you, “What do you think?”” · ““You don’t have to pick either of them,” says Taylor. “Would you like more time or someone else?””
+- The app asked the voice for nothing.
+- **Couldn't press "[data-tap=later]": locator.tap: Timeout 8000ms exceeded.**
+
+## live-karaoke-stage
+
+![Karaoke night](live-karaoke-stage.jpg)
+
+- Picture from the live site at [043f38f](https://github.com/spgilm/PracticeWorld/commit/043f38f7dff8058b9ec14688001c222bce8b9fd2).
+- 320 by 844, Larger text, the player uses a power chair. Opened `tile:karaoke`, then pressed `[data-tap=funny]`, `[data-tap=nia]`, `[data-tap=drink]`, `[data-tap=next]`, `[data-tap=duet]`.
+- The words: You and Nia go up. The music starts. The words are on the screen, and they go by so fast!
+- Touch areas in pixels: La la la 77×48 · Only “Hey!” 116×48 · Dance 66×48
+- Focus is on: the window itself
+- The app asked the voice for nothing.
 - Nothing spills out or looks tight.
