@@ -73,4 +73,6 @@ jobs:
       - name: Save the new pictures to the repository
         if: ${{ inputs.update }}
         run: |
+          python3 -m pip install -q --break-system-packages pyoxipng==9.1.1
+          python3 scripts/pack-pictures.py browser-tests/screens/baseline
           GH_TOKEN="${{ github.token }}" scripts/save-when-ready.sh "Update the saved screen pictures" browser-tests/screens/baseline screenshots
