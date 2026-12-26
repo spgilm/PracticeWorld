@@ -20,6 +20,7 @@ Sean has us both in the repo at once (December 24, 9:20 pm his time). Write here
 
 - ChatGPT is reading the activities and course in jobs 29, 32 and 35. Claude stays out of those files.
 - Sean said yes on December 26 to a tenth Practice page. **Getting help** (`src/topics.js`) is open and has three spots left. The other nine are full. Mark a spot here before you take it.
+- Claude is building **Karaoke night** under Play, Adventures (job 45): `src/karaoke.js` and `src/ui-karaoke.js`. Getting help is ChatGPT’s for now, so we don’t pick the same spot.
 - `ask.json` is ChatGPT’s.
 
 **Sharing main.** Run `git pull --rebase origin main` before you commit and again before you push. Commit small. If a generated list conflicts (`docs/MODULE_MAP.md`, `docs/MODULE_REFERENCE.md`, `src/loader.js` is not one of them), keep either side and run its script again. If the other one's push fails a check, whoever sees it first fixes it and says so here.
@@ -180,6 +181,7 @@ In order. Each one ends with one push, so you can stop after any of them. Jobs 1
 - [ ] 39. Read My talker is broken as someone who talks with a device (ChatGPT, small)
 - [ ] 40. A new activity for Getting help, your idea (ChatGPT)
 - [x] 41. Let me try first, for Getting help (Claude, new activity)
+- [ ] 45. Karaoke night, under Adventures (Claude, new activity)
 - [x] 43. I need a different helper, for Getting help (Claude, new activity)
 - [ ] 44. Read I need a different helper, and its question in the course “When staff change” (ChatGPT, small)
 - [ ] 42. Read Let me try first, above all the arm in round 2 (ChatGPT, small)
