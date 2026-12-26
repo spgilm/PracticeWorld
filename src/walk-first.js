@@ -1,9 +1,9 @@
 /**
- * walk-first.js — Twenty-four staff courses offer a picture trip to walk through first, making every choice yourself. When someone comes
+ * walk-first.js — Twenty-five staff courses offer a picture trip to walk through first, making every choice yourself. When someone comes
  * back, one question links what just happened to the way they support people. It is an offer: no course waits for it, and the answer
  * isn't asked for or kept. The trip stays in English, like the whole player side.
  * To add one: the course's id, the trip's tile (doors.js) and what opens it, and, if one round fits best, its number from 0.
- * Both lines need a row in staff-lang-walk.js. Nobody is asked to act out a disability.
+ * Both lines need a row in staff-lang-walk.js. Nobody is asked to act out a disability, so My talker is broken isn't here.
  */
 const walkFirst = (() => {
   "use strict";
@@ -174,6 +174,14 @@ const walkFirst = (() => {
       "openMyDoor",
       "What do you want someone to do after they knock?",
       "A knock is a question. Wait for the answer, and take “not now” as one, too.",
+      1
+    ),
+    mobility: trip(
+      "let-me-try",
+      "Let me try first",
+      "openLetMeTry",
+      "How would you want someone to offer you help?",
+      "Maybe with a question, and time to answer. Ask before you touch a person, and before you touch their wheelchair, walker or cane.",
       1
     ),
     "fire-safety": trip(
