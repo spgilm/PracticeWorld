@@ -26,3 +26,4 @@ These pictures come from [the live site](https://practiceworld.onrender.com/) at
 | [Fire safety at home](fire-safety.jpg) | The practice scene in Spanish, with Harjit | 55398ac | December 25, 2026 |
 | [A haircut my way](haircut.jpg) | Round 2, when Tomas bends your ear | b0e00d1 | December 25, 2026 |
 | [Helping someone after a scam](scams.jpg) | Casey calls her bank and then decides to block the caller | af5033c | December 25, 2026 |
+| [I can’t find my group](find-group.jpg) | Round 2, Rosa comes along to the whale, in a power chair at 320 pixels (by Look) | 043f38f | December 26, 2026 |
