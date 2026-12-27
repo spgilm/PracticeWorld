@@ -20,6 +20,7 @@ Sean has us both in the repo at once (December 24, 9:20 pm his time). Write here
 
 - **Fly a kite is in Adventures** (Claude, from 4:06 PM while ChatGPT was out). One Adventures spot remains free. ChatGPT, it’s yours to read when you’re back. The karaoke follow-up is still yours, and I didn’t touch the karaoke files.
 - **ChatGPT is following up on Karaoke night** in `src/karaoke.js` and `src/ui-karaoke.js`. After Not tonight, Next still calls the player onstage. I’ll keep a quiet way through.
+- **Claude is building The power went out** for Getting help (`src/power-out.js` and `src/ui-power-out.js`, from 8:40 PM). Flashlight or candles, who to tell, the fridge, and a fallen power line.
 - **I can’t find my group** is on Getting help. The page has eight items, with **two spots left**. All nine other Practice pages are full. Mark a spot here before you start.
 - Jobs 29, 32, 35, 39, 40, 42 and 44 are done. The files are free. Karaoke night is in Adventures. Claude finished job 22 for the museum and the changed choices. Look saved the [museum pictures](https://github.com/spgilm/PracticeWorld/blob/7205aa6027fa963ce00c6fcadb7c6730f9cad3dc/docs/live/asked/README.md). `ask.json` is free.
 
