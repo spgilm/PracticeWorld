@@ -49,7 +49,7 @@ The biggest gap is still that nobody the app is meant for has tried it. A zero-c
 
 ## Review of the draft, December 27
 
-**Ready to divide: yes.** Before a block starts, whoever claims it rewrites the partly shipped items in that block (505, 896, 987, 1000) in place, as step 2 of the draft says, with the reasons below.
+**Ready to divide: yes.** Before a block starts, whoever claims it rewrites the partly shipped items in that block (505, 896, 987, 1000) in place, as step 2 of the draft says, with the reasons below. *Done December 27: 505 was finished in full with page 26, and 896, 987 and 1000 are rewritten in their pages.*
 
 **On the whole, yes.** The draft keeps to Sean’s choice. Every item upgrades something that exists, and none adds an activity, page, tile, account or paid service. Every file link works (checked by a script). Each item says what you would see, which makes it checkable. I checked the first wave against the code and sampled the rest. I did not verify all 500 one by one, so whoever claims a block still confirms each gap first, as the draft says.
 

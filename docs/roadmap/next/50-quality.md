@@ -23,7 +23,7 @@ Use fictional fixtures in Actions. Keep real people’s observations on paper. R
 [look.js](../../../scripts/look.js) · [draw-steps.js](../../../scripts/draw-steps.js) · [routes.js](../../../browser-tests/routes.js)
 
 - [ ] **986. Replay the route from a picture.** Include the public route, authored action IDs and display settings in Look’s report. A reviewer can reproduce it without private input.
-- [ ] **987. Check the claimed live revision.** Compare the requested revision with the one actually served. A stale response stays labeled pending and cannot count as live evidence.
+- [ ] **987. An old copy stays pending.** Look already writes the live site’s own build beside each picture (`scripts/look.js`). Let a request name the revision it expects, and label the picture pending when the build differs, so an old copy can’t count as live evidence. *Rewritten December 27: Look already shows which build it saw.*
 - [ ] **988. Find a clipped word.** Report a choice split inside a word at a narrow width alongside the full label and route. Deliberate line breaks between words pass.
 - [ ] **989. Catch focus that disappears.** Record the active control after each keyboard step. Report a focus change to the document body while an answer is still available.
 - [ ] **990. Compare two mobility views.** Pair standing and seated pictures for the same state and flag a changed or missing action. Intentional visual differences remain reviewable.
@@ -46,7 +46,7 @@ Use fictional fixtures in Actions. Keep real people’s observations on paper. R
 - [ ] **997. Time to return to Talk.** Measure a complete activity-to-Talk-to-activity trip under the same slow-device settings. Flag a lost choice separately from latency.
 - [ ] **998. Show what a new dependency costs.** For a changed group, report added compressed bytes including transitive dependencies once each. Keep the existing budget enforcement.
 - [ ] **999. Spot a slow redraw on a long route.** Report the slowest decision and affected controls over a repeatable long path. A blank or unresponsive turn cannot count as a fast sample.
-- [ ] **1000. Keep every activity reachable.** Compare the original tile IDs, page membership and door targets with a candidate change. Detect an omitted, renamed, displaced or unreachable activity even if totals match.
+- [ ] **1000. No activity disappears quietly.** `topics.test.js` already checks that every activity has one place in the menu and that no two share a name, and `doors.test.js` that every door leads to a function. Removing a tile together with its door still passes. Commit a list of today’s activity ids, pages and doors, and fail when one disappears, moves or is renamed without the list changing in the same commit. *Rewritten December 27: the checks for each page exist already.*
 
 ## Where to extend coverage
 
