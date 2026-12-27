@@ -238,7 +238,8 @@ const pageTopics = (() => {
         "fair-day",
         "camping",
         "karaoke",
-        "fly-kite"
+        "fly-kite",
+        "pool-day"
       ]
     }
   ];

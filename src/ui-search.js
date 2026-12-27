@@ -89,6 +89,8 @@ function searchEntries() {
     "other-helper":
       "staff helper change someone else different new person choose pick meet interview questions schedule office why shower dressed",
     karaoke: "sing singing song music stage microphone friends night out fun dance clap loud tambourine cafe watch quiet hall",
+    "pool-day":
+      "pool swim swimming swimsuit lifeguard water changing room locker rules deep end shallow dive splash tired rest whistle pool lift wheelchair access ada sofia nia",
     "fly-kite": "kite fly flying wind park sunday sky string outdoors weather storm thunder lightning rain power lines safety friends",
     "broken-talker":
       "talker aac speech device tablet broken dead charge paper board card point yes no wait clinic ask me borrow loan repair fix",

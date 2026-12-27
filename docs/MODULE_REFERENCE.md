@@ -472,6 +472,13 @@ A file named `ui-….js` draws screens. The others hold rules, words or pictures
 | [power-out.js](../src/power-out.js) | The lights go out at home one evening. Light to see by, whether it's only your home, who to tell, the fridge, what to do in the dark, and a power line on the sidewalk the next morning. |
 | [ui-power-out.js](../src/ui-power-out.js) | Home in the dark with a flashlight beam, the power company's outage map, the fridge and the toaster, and a fallen line on the street the next day. |
 
+### `poolDay`
+
+| File | What it is |
+| --- | --- |
+| [pool-day.js](../src/pool-day.js) | Saturday at the community pool with Nia. Changing in private, the rules, a way into the water, a group that splashes, resting when tired, the lifeguard's whistle, and a pool lift with its cover on when Sofia comes to swim. |
+| [ui-pool-day.js](../src/ui-pool-day.js) | A community pool: lockers and private stalls, the deck with the rules sign and the lifeguard's chair, people in the water up to their chests, a pool lift with and without its cover, and the front desk. |
+
 ### `camping`
 
 | File | What it is |

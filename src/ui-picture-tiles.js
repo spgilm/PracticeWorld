@@ -18,6 +18,7 @@ const pictureTiles=(()=>{
     "power-out":["home","Player/think","Omar"],
     karaoke:["cafe","Player/wave","Kwame/shrug"],
     "fly-kite":["park","Player/point","Nia/wave"],
+    "pool-day":["centerhall","Player/wave","Nia","Sofia"],
     "broken-talker":["home","Player/shrug","Nia"],
     elevator:["hallway","Player","Harjit/wave"],
     "laundromat":["laundromat","Player/basket","Ray"],

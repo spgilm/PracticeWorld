@@ -1,0 +1,25 @@
+/** A day at the pool, by touch on a phone and with only the keyboard. */
+"use strict";
+const {test,expect}=require("@playwright/test");
+const {phone,openTrip}=require("./trip-actions.js");
+test.use(phone);
+test("running, diving, the whistle and the covered lift, by touch",async({page})=>{
+  const {tap,say}=await openTrip(page,"pool-day","openPoolDay");
+  await tap("family run");
+  await expect(say).toContainText("wet and slippery");
+  await tap("ask dive");
+  await expect(say).toContainText("feet first");
+  await tap("lift next ask wave");
+  await expect(say).toContainText("Hold on to this");
+  await tap("nia next one");
+  await expect(say).toContainText("get out right away");
+  await tap("ask steps");
+  await expect(say).toContainText("Sofia can’t use the steps");
+  await tap("desk boss");
+  await expect(say).toContainText("ready all day");
+});
+test("the same afternoon by keyboard, ending with Sofia’s note",async({page})=>{
+  const {keyboard,say}=await openTrip(page,"pool-day","openPoolDay"), press=await keyboard();
+  await press("stall read steps next move wall break next out sofia note");
+  await expect(say).toContainText("Sofia is in the water");
+});
