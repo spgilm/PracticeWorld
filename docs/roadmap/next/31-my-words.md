@@ -1,0 +1,59 @@
+# 601–620 · Talk and communication repair
+
+[All 500](../../ROADMAP-501-1000.md) / Communication, relationships and work / Wave 31
+
+Change a message, use it in a real activity and come back to the same choice. Speech is always optional.
+
+**What to watch for**
+
+Start with a message in progress. Try every edit silently, with one switch, and after a profile change. Never save a conversation by accident.
+
+## Editing a sentence on Talk
+
+[aac-boards.js](../../../src/aac-boards.js) · [ui-aac.js](../../../src/ui-aac.js)
+
+- [ ] **601. Replace the middle word.** Select one of two identical words and replace only that occurrence. Undo brings back the original sentence.
+- [ ] **602. Insert before a word.** Insert “not” ahead of a chosen verb without clearing the words that follow it. Respect the message limit.
+- [ ] **603. Move a phrase.** Shift a whole phrase one place with buttons. The spoken order matches the displayed order after a move.
+- [ ] **604. Park a message.** Set one draft aside while making a short reply. Restore it verbatim or discard it before leaving the board.
+- [ ] **605. One phrase in large type.** Choose just part of a draft to show across a table. Closing the card restores the cursor and never speaks automatically.
+
+## My boards
+
+[ui-aac.js](../../../src/ui-aac.js) · [aac-boards.js](../../../src/aac-boards.js) · [symbols.js](../../../src/symbols.js)
+
+- [ ] **606. Edit a saved board in place.** Change a label and symbol even with all six slots filled. Cancel leaves the original board intact.
+- [ ] **607. A familiar grid.** Pin a word to a particular grid position. Deleting a neighboring word leaves that position unchanged.
+- [ ] **608. Make a copy to experiment.** Duplicate a board into a free slot. Editing the copy leaves the original intact and a full set is never overwritten.
+- [ ] **609. Try the board before saving.** Activate a sample cell in preview. It affects neither the live message nor the saved vocabulary.
+- [ ] **610. Print only this board.** Choose a single board for a paper backup. Other boards, current drafts and partner words stay off the sheet.
+
+## Communication while a talker is away
+
+[broken-talker.js](../../../src/broken-talker.js) · [ui-broken-talker.js](../../../src/ui-broken-talker.js)
+
+- [ ] **611. A borrowed device feels different.** Ask for a familiar layout or keep using paper. The borrowed grid changes only in the fictional scene.
+- [ ] **612. A word is missing.** Select a category and point to a related picture to describe a missing word. The partner checks the guess before acting.
+- [ ] **613. The repair takes longer.** Replace a promised return date with “unknown.” Renew a loaner request or stick with the board without a false delivery.
+- [ ] **614. I still need the board.** The screen powers on mid-message. Finish pointing on paper or choose to switch without restarting the conversation.
+- [ ] **615. Hand it back my way.** After a repair, check a familiar phrase privately and decide whether to finish with the borrowed device.
+
+## When someone gets it wrong
+
+[convo.js](../../../src/convo.js) · [ui-talk.js](../../../src/ui-talk.js) · [ui-say-it.js](../../../src/ui-say-it.js)
+
+- [ ] **616. Keep the part they understood.** Correct a destination while keeping the agreed time. The next line changes only the destination.
+- [ ] **617. Ask me with pictures.** Replace a repeated verbal question with two picture alternatives and a neither choice. Neither leaves the request open.
+- [ ] **618. What would each reply mean?** At two suggested matches, preview who would do what for each. The preview changes no story facts and allows rejecting both.
+- [ ] **619. A pause in the middle of a word.** Show “I’m still saying it” while building a message. The other speaker waits until the player resumes or stops.
+- [ ] **620. That was someone else’s answer.** Reject a companion’s interpretation and switch to a direct response. Only the player’s selected answer enters the recap.
+
+## Where to extend coverage
+
+[talk-phase5.test.js](../../../tests/talk-phase5.test.js) · [broken-talker.test.js](../../../tests/broken-talker.test.js) · [story-extras.test.js](../../../tests/story-extras.test.js)
+
+[talk-phase5.spec.js](../../../browser-tests/talk-phase5.spec.js) · [broken-talker.spec.js](../../../browser-tests/broken-talker.spec.js) · [story-extras.spec.js](../../../browser-tests/story-extras.spec.js)
+
+[Review and completion rules](../../ROADMAP-501-1000.md#how-an-upgrade-earns-a-check) · [Shared handoff](../../TOGETHER.md)
+
+[← Speaking up at a visit or meeting](30-visit-and-plan.md) · [Friends, boundaries and decisions →](32-people-and-rights.md)

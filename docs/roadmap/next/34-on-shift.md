@@ -1,0 +1,59 @@
+# 661–680 · Work, handoffs and pay
+
+[All 500](../../ROADMAP-501-1000.md) / Communication, relationships and work / Wave 34
+
+Carry interruptions and changed instructions through the shift without assuming a worker agreed to a different job.
+
+**What to watch for**
+
+Use the fictional shift schedule. Reconcile actual minutes with pay examples. Keep support choices out of performance judgments.
+
+## Start my shift
+
+[first-shift.js](../../../src/first-shift.js) · [ui-first-shift.js](../../../src/ui-first-shift.js)
+
+- [ ] **661. Two people say “first”.** A coworker interrupts Sofia’s list. Confirm priorities or pause for clarification before the list changes.
+- [ ] **662. Print I cannot read.** Ask for one label in large type or as a picture. The item and shelf number stay the same.
+- [ ] **663. A quiet demonstration.** Ask Sofia to show the label maker without talking. The two actions can be advanced and repeated separately.
+- [ ] **664. A task interrupted.** Stop between printing and peeling to answer a question. Resume with the same label and no duplicate print.
+- [ ] **665. Hand over unfinished work.** Leave a partial shelf for the next shift. The handoff names the last filled section and the next open one.
+
+## Work alongside someone
+
+[job-tasks.js](../../../src/job-tasks.js) · [ui-job-tasks.js](../../../src/ui-job-tasks.js)
+
+- [ ] **666. A packing list changes.** Remove a canceled item midway through packing. Already packed items still needed remain in the box.
+- [ ] **667. Two mail recipients share a name.** Request the department when two labels match. Only the matching department accepts the envelope.
+- [ ] **668. An unreadable ticket.** Route a torn ticket to a colleague for a check. The person keeps their place without a fabricated scan.
+- [ ] **669. The customer brings a bag.** At bagging, switch containers after the first item. No product disappears or counts twice.
+- [ ] **670. Offer help at the shelf.** A coworker can decline help or ask for one crate. The player handles only what was agreed.
+
+## Calling in and getting support
+
+[call-work.js](../../../src/call-work.js) · [ui-call-work.js](../../../src/ui-call-work.js) · [loud-work.js](../../../src/loud-work.js) · [work-supports.js](../../../src/work-supports.js)
+
+- [ ] **671. A supervisor never answered.** Distinguish a voicemail from a confirmed conversation. Choose another fictional contact or mark the reply pending.
+- [ ] **672. A shift swap is tentative.** A peer agrees to swap before the schedule changes. Show the old shift until the fictional manager confirms.
+- [ ] **673. Leave the reason private.** Ask to change a shift without sharing a reason. The later coworker conversation contains no explanation.
+- [ ] **674. A support trial ends.** Compare two fictional days after trying a quieter spot. Keep it, adjust it or stop without rating the worker.
+- [ ] **675. Different needs at one station.** Two workers prefer different noise levels. Try separate stations or take turns and let either worker reject the proposal.
+
+## A whole work week
+
+[work-week.js](../../../src/work-week.js) · [pay-basics.js](../../../src/pay-basics.js) · [kits-work.js](../../../src/kits-work.js) · [ui-work-more.js](../../../src/ui-work-more.js)
+
+- [ ] **676. A missing clock-out.** Flag one unpaired clock entry. Choosing to ask about it leaves that day’s hours unknown instead of zero.
+- [ ] **677. Trace one payslip line.** Select a fictional pay line to see the shifts behind it. Their minutes add up to that line alone.
+- [ ] **678. One correction, two totals.** Edit a sample time entry. Show original and corrected week totals with the exact difference in cents.
+- [ ] **679. Compare an extra shift.** Preview taking an extra shift against a personal plan. Cancelling the preview leaves both the week and pay unchanged.
+- [ ] **680. A question still with payroll.** Request review of a discrepancy. The end-of-week screen distinguishes a request, an acknowledgment and a corrected payslip.
+
+## Where to extend coverage
+
+[first-shift.test.js](../../../tests/first-shift.test.js) · [job-tasks.test.js](../../../tests/job-tasks.test.js) · [loud-work.test.js](../../../tests/loud-work.test.js) · [work-more.test.js](../../../tests/work-more.test.js)
+
+[first-shift.spec.js](../../../browser-tests/first-shift.spec.js) · [job-music.spec.js](../../../browser-tests/job-music.spec.js) · [loud-work.spec.js](../../../browser-tests/loud-work.spec.js) · [work-more.spec.js](../../../browser-tests/work-more.spec.js)
+
+[Review and completion rules](../../ROADMAP-501-1000.md#how-an-upgrade-earns-a-check) · [Shared handoff](../../TOGETHER.md)
+
+[← Finding a job that fits](33-finding-work.md) · [Messaging, calls and shared screens →](35-digital-life.md)

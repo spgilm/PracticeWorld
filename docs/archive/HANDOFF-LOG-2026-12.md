@@ -1,8 +1,13 @@
-# Handoff log · December 21 to 26, 2026
+# Handoff log · December 21 to 27, 2026
 
 **History, word for word.** This is what each session wrote for the next one, newest first. It was moved here on December 23, 2026, when [the handoff](../PHASE_8_HANDOFF.md) became a short guide to how things are now. Where the two differ, the guide is right.
 
 This checkpoint covers the transfer from Claude through the Phase 8 Codex passes. [Current main](https://github.com/spgilm/PracticeWorld/commits/main/) and [GitHub Actions](https://github.com/spgilm/PracticeWorld/actions/workflows/test.yml?query=branch%3Amain) take priority over this snapshot. Read [CLAUDE.md](../../CLAUDE.md) for working preferences and [the full roadmap](../ROADMAP.md) for decisions.
+
+## Draft for 501–1000 · December 27, 2026 (ChatGPT)
+
+- Sean chose upgrades only. [The draft](../ROADMAP-501-1000.md) keeps the existing menus and every activity. Claude reviews it in [the inputs file](../roadmap/next-500-inputs.md) before the split into blocks.
+- Read the pool and locksmith paths for jobs 49 and 51. The proposals distinguish asking a price from accepting a visit and supporting Sofia from speaking on her behalf. No application, deployment or participant result is claimed.
 
 ## Karaoke night, Fly a kite and job 47 · December 26, 2026 (ChatGPT)
 

@@ -30,7 +30,8 @@
 
 | Plans and history | |
 | --- | --- |
-| [What's next](roadmap/after-500.md) | In order |
+| [500 upgrades to what is already here](ROADMAP-501-1000.md) | Proposals 501–1000 and the review order |
+| [Follow-ups from the first 500](roadmap/after-500.md) | Earlier work and what still needs a person |
 | [Roadmap 101–200](ROADMAP.md) · [Items 201–500](ROADMAP-201-500.md) | What was planned and built. A plan for each part is in [roadmap/](roadmap/) |
 | [History](HISTORY.md) · [Changelog](../CHANGELOG.md) | The short story of the project · what visitors were told |
 | [Archive](archive/) | Older pages, word for word. The current ones win |

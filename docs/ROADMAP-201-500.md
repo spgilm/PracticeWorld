@@ -1,5 +1,7 @@
 # PracticeWorld engineering roadmap · items 201–500
 
+**Next** · [Items 501–1000](ROADMAP-501-1000.md) improve existing activities and tools.
+
 Planned December 22, 2026, after Sean requested realistic decision trees and a robust portfolio-quality project. **All 300 were worked through on December 22, 2026.** The check marks below say what is done and what still needs a person. Items 1–200 retain their status and owner decisions in [the existing roadmap](ROADMAP.md). The current optional scenario-depth implementation precedes these items; its acceptance requires green CI, live deployment verification and physical-device follow-up for audio.
 
 ## Operating plan

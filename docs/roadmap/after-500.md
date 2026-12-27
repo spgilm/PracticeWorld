@@ -2,6 +2,8 @@
 
 December 22, 2026. This closes [items 201–500](../ROADMAP-201-500.md). It is a review, not a promise.
 
+**December 27 decision.** [The next 500](../ROADMAP-501-1000.md) improve existing activities and tools. Keep every page and activity in place. This replaces the earlier suggestion to start new activities. The open human checks below stay separate.
+
 ## What only a person can do
 
 | Item | What is ready | What is missing |
@@ -32,9 +34,9 @@ Nobody with an intellectual or developmental disability has tried the app as par
 | Done | [Read the interview, five other trips and the fire course](../TOGETHER.md#23-read-the-fire-course). | 31 trips and 26 staff courses with a practice activity. The new staff translations need fluent review. |
 | Done | Read seven trips, course 50 and the four staff questions. Added I can’t find my group to Getting help. | Players can change their minds, ask for privacy or decline both helpers. Two places remain on this page. |
 | Done | Claude walked the museum and changed choices. ChatGPT followed up on Karaoke night, Fly a kite and The power went out. | A quiet way through the whole night, shelter without delay and a different fridge answer after an overnight outage. |
-| Next | [Claude’s live checks](../TOGETHER.md#claudes-eyes-on-the-live-site) after deployment. | Check the quiet route by touch and keyboard, both car windows and the fallen line. Keep real phone audio separate. |
+| Done | [Claude’s live checks](../TOGETHER.md#claudes-eyes-on-the-live-site) after deployment. | Check the quiet route by touch and keyboard, both car windows and the fallen line. Keep real phone audio separate. |
 | 2 | Look at the ten open state rules again in the new year | Texas may change after November 2026 |
-| 3 | New practice, from the list at the end of this page | Sean likes new features more than repeated checking |
+| Next | [Review the 501–1000 draft](../ROADMAP-501-1000.md) | Claude reviews first, then we divide the work into shared claims of about 25 upgrades. |
 
 **Done since this page was written:** stories load by group, and the town loads when someone goes there, so the first visit needs a fifth less code. A layout built from [an evaluation for people with IDD](../UX-EVALUATION-2026-12-23.md). All the hobbies by touch: fishing, mini golf, bowling, the photography walk, My pet, mosaics and potted plants. The town adventures, the older DSP scenarios and the phone fixing exercises go more than one way. Stories about getting older, living with someone, helping, support staff, work that fits and adult choices ([Wave 21](wave-21-later-and-together.md), [22](wave-22-long-stories.md), [23](wave-23-more-jobs.md), [24](wave-24-everyday-support.md), [25](wave-25-my-choice.md)). A job of its own for the tests that open every screen. The whole app looked over ([review](../REVIEW-2026-12-23.md)).
 
@@ -65,4 +67,4 @@ Sean prioritizes new feature growth over repeated verification. Automatic checks
 - Everyday life: a change to a health appointment, a changed bus stop, delayed transport, choosing a different meal, changing a shopping plan, moving into a shared home.
 - Work and support: incomplete handoffs, conflicting instructions, inaccessible work materials, a requested accommodation, delegation/consent, and helping a coworker without taking over.
 
-Build each as a small, usable activity with distinct outcomes and a legitimate way to decline, defer, seek help, or remain unresolved. Prefer extending coherent features over overlapping duplicate activities. No new paid services or private-data collection.
+Use these as changes inside existing activities with distinct outcomes and a legitimate way to decline, defer, seek help, or remain unresolved. Prefer extending coherent features over overlapping duplicate activities. No new paid services or private-data collection.
