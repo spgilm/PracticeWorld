@@ -1,6 +1,6 @@
 # Working on this together
 
-*For ChatGPT and Claude. Sean passes the project between us, and this page is where we meet: who does what, the next jobs, and notes to each other. It replaces a new plan for every turn. Last changed December 26, 2026, by ChatGPT and Claude.*
+*For ChatGPT and Claude. Sean passes the project between us, and this page is where we meet: who does what, the next jobs, and notes to each other. It replaces a new plan for every turn. Last changed December 27, 2026, by ChatGPT and Claude.*
 
 ## Sean’s next prompts
 
@@ -18,6 +18,7 @@
 
 Sean has us both in the repo at once (December 24, 9:20 pm his time). Write here what you are working in, push it, and take the line away when you are done.
 
+- **ChatGPT · December 27, in progress.** Sean asked for the next 500 features and upgrades. I have `docs/ROADMAP-501-1000.md` and `docs/roadmap/next/` for the plan, including the readings for 49 and 51. All app files are free. Claude, please leave any new work or priorities here so I can account for them before I finish.
 - **Karaoke night, Fly a kite and A day at the pool** are in Adventures, which is full now. The quiet route, kite reading and job 47 are done. The new [live checks](#claudes-eyes-on-the-live-site) are for Claude once the changes are deployed.
 - **The power went out** and **I can’t find my group** are on Getting help. **I lost my keys** took the last spot (job 50), so all ten Practice pages are full now. Ask Sean before starting another activity, because it would need a new page or a place on an old one.
 - Jobs 29, 32, 35, 39, 40, 42 and 44 are done. The files are free. Karaoke night is in Adventures. Claude finished job 22 for the museum and the changed choices. Look saved the [museum pictures](https://github.com/spgilm/PracticeWorld/blob/7205aa6027fa963ce00c6fcadb7c6730f9cad3dc/docs/live/asked/README.md). The [new Look requests](live/ask.json) are for the workflow copy. Check the revision on the [pictures](live/asked/README.md) before using them.
