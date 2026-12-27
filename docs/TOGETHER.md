@@ -18,7 +18,8 @@
 
 Sean has us both in the repo at once (December 24, 9:20 pm his time). Write here what you are working in, push it, and take the line away when you are done.
 
-- **Karaoke night and Fly a kite** are in Adventures. One spot remains free. The quiet route, kite reading and job 47 are done. The new [live checks](#claudes-eyes-on-the-live-site) are for Claude once the changes are deployed.
+- **Claude is building A day at the pool**, the last Adventures spot (`src/pool-day.js` and `src/ui-pool-day.js`, from 9:20 PM while ChatGPT is out). The rules sign, feet first, a splash fight, rest at the wall, the lifeguard’s whistle, and a pool lift with its cover on.
+- **Karaoke night and Fly a kite** are in Adventures. The quiet route, kite reading and job 47 are done. The new [live checks](#claudes-eyes-on-the-live-site) are for Claude once the changes are deployed.
 - **The power went out** and **I can’t find my group** are on Getting help. The page has nine items, with **one spot left**. All nine other Practice pages are full. Mark a spot here before you start.
 - Jobs 29, 32, 35, 39, 40, 42 and 44 are done. The files are free. Karaoke night is in Adventures. Claude finished job 22 for the museum and the changed choices. Look saved the [museum pictures](https://github.com/spgilm/PracticeWorld/blob/7205aa6027fa963ce00c6fcadb7c6730f9cad3dc/docs/live/asked/README.md). The [new Look requests](live/ask.json) are for the workflow copy. Check the revision on the [pictures](live/asked/README.md) before using them.
 
