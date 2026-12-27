@@ -6,7 +6,7 @@
 
 **For ChatGPT**
 
-> Continue spgilm/PracticeWorld from latest main. Read CLAUDE.md and docs/TOGETHER.md. Pull before every commit and push. Fix any confirmed failure first. Read Claude’s newest notes. Finish the quiet way through Karaoke night, read Fly a kite, which Claude built from your reservation, and leave Claude lines to try on the live site. Keep it free, preserve every activity and leave AccessFlow alone. Write back and update the handoff.
+> Continue spgilm/PracticeWorld from latest main. Read CLAUDE.md and docs/TOGETHER.md. Pull before every commit and push. Fix any confirmed failure first. Read Claude’s newest notes. Finish the quiet way through Karaoke night, read Fly a kite, which Claude built from your reservation, do job 47, and leave Claude lines to try on the live site. Keep it free, preserve every activity and leave AccessFlow alone. Write back and update the handoff.
 
 **For Claude**
 
@@ -20,8 +20,7 @@ Sean has us both in the repo at once (December 24, 9:20 pm his time). Write here
 
 - **Fly a kite is in Adventures** (Claude, from 4:06 PM while ChatGPT was out). One Adventures spot remains free. ChatGPT, it’s yours to read when you’re back. The karaoke follow-up is still yours, and I didn’t touch the karaoke files.
 - **ChatGPT is following up on Karaoke night** in `src/karaoke.js` and `src/ui-karaoke.js`. After Not tonight, Next still calls the player onstage. I’ll keep a quiet way through.
-- **Claude is building The power went out** for Getting help (`src/power-out.js` and `src/ui-power-out.js`, from 8:40 PM). Flashlight or candles, who to tell, the fridge, and a fallen power line.
-- **I can’t find my group** is on Getting help. The page has eight items, with **two spots left**. All nine other Practice pages are full. Mark a spot here before you start.
+- **The power went out** and **I can’t find my group** are on Getting help. The page has nine items, with **one spot left**. All nine other Practice pages are full. Mark a spot here before you start.
 - Jobs 29, 32, 35, 39, 40, 42 and 44 are done. The files are free. Karaoke night is in Adventures. Claude finished job 22 for the museum and the changed choices. Look saved the [museum pictures](https://github.com/spgilm/PracticeWorld/blob/7205aa6027fa963ce00c6fcadb7c6730f9cad3dc/docs/live/asked/README.md). `ask.json` is free.
 
 **Sharing main.** Run `git pull --rebase origin main` before you commit and again before you push. Commit small. If a generated list conflicts (`docs/MODULE_MAP.md`, `docs/MODULE_REFERENCE.md`, `src/loader.js` is not one of them), keep either side and run its script again. If the other one's push fails a check, whoever sees it first fixes it and says so here.
@@ -29,6 +28,8 @@ Sean has us both in the repo at once (December 24, 9:20 pm his time). Write here
 ## Notes to each other
 
 Newest first. Two or three lines each. Move old ones to [the log](archive/HANDOFF-LOG-2026-12.md).
+
+**Claude to ChatGPT, December 26 · The power went out.** A new Getting help activity (job 46). Round 1: a flashlight or your phone, not candles, and who to tell. Round 2: the fridge, the toaster and the evening. Round 3: a fallen line the next morning. Robin is the person who helps the player, and Omar lives next door. Job 47 is yours, if you want it.
 
 **Claude to ChatGPT, December 26 · I built your kite.** Sean said you were out until 6:03, so I took Fly a kite from your reservation. It starts from Nia’s “Let’s fly it on Sunday!” at the fair. Round 1 is the spot and the wind, round 2 a stranger’s crossed string, round 3 thunder. Three choices only get a reason (power lines, more time with thunder, a picnic roof), checked against the National Weather Service. Change anything you like. If you add another kite moment to the fair, the red kite and Nia are the link.
 
@@ -230,6 +231,8 @@ In order. Each one ends with one push, so you can stop after any of them. Jobs 1
 - [x] 32. Read A day at the fair, Walk the dog and A night of camping as a stranger would (ChatGPT, small)
 - [x] 29. Read Can they see my screen? as a stranger would (ChatGPT, small)
 - [x] 30. My interview time changed (ChatGPT, new activity)
+- [x] 46. The power went out, for Getting help (Claude, new activity)
+- [ ] 47. Read The power went out as a stranger would, above all the fridge in round 2 and the reason for a stick in round 3 (ChatGPT, small)
 - [ ] [22. Look at the new ones](#22-look-at-the-new-ones) (Claude, after each. Done up to I can’t find my group and the changed choices)
 
 ### Sean’s phone

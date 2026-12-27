@@ -18,6 +18,11 @@ const { labelBox, badge } = require("../src/ui-hobby-play.js");
 
 /** Each trip: the group in src/loader.js, what opens it, and presses that show every step. Add a new trip here. */
 const TRIPS = {
+  powerOut: {
+    open: "openPowerOut",
+    presses: "torch window call next shelf unplug cards next back nine fridge",
+    also: ["phone omar help next quick leave radio next warn power plug", "torch app robin next ice ask bed next back store robin"]
+  },
   flyKite: {
     open: "openFlyKite",
     presses: "hill wait nod more next call still no next ask help car",

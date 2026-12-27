@@ -465,6 +465,13 @@ A file named `ui-….js` draws screens. The others hold rules, words or pictures
 | [fly-kite.js](../src/fly-kite.js) | Sunday in the park with Nia and the red kite from the fair. A good spot and some wind, a stranger whose string crosses yours, and thunder. |
 | [ui-fly-kite.js](../src/ui-fly-kite.js) | A red kite with a bow tail, open sky over a field or a hill, power lines to stay away from, a green kite that gets tangled, and a storm. |
 
+### `powerOut`
+
+| File | What it is |
+| --- | --- |
+| [power-out.js](../src/power-out.js) | The lights go out at home one evening. Light to see by, whether it's only your home, who to tell, the fridge, what to do in the dark, and a power line on the sidewalk the next morning. |
+| [ui-power-out.js](../src/ui-power-out.js) | Home in the dark with a flashlight beam, the power company's outage map, the fridge and the toaster, and a fallen line on the street the next day. |
+
 ### `camping`
 
 | File | What it is |

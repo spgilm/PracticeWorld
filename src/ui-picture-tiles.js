@@ -15,6 +15,7 @@ const pictureTiles=(()=>{
     "let-me-try":["kitchen","Player/bowl","Kwame"],
     "other-helper":["home","Player","Robin/wave"],
     "find-group":["centerhall","Player/think","Nia/wave","Omar"],
+    "power-out":["home","Player/think","Omar"],
     karaoke:["cafe","Player/wave","Kwame/shrug"],
     "fly-kite":["park","Player/point","Nia/wave"],
     "broken-talker":["home","Player/shrug","Nia"],
