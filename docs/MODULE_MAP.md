@@ -56,12 +56,12 @@ Sizes are what a visitor downloads: without comments, and after compression. The
 | **karaoke** | hobbyBase, tripArt | [karaoke.js](../src/karaoke.js), [ui-karaoke.js](../src/ui-karaoke.js) | 19.2 KB | 7.1 KB |
 | **flyKite** | hobbyBase, tripArt | [fly-kite.js](../src/fly-kite.js), [ui-fly-kite.js](../src/ui-fly-kite.js) | 14.6 KB | 5.9 KB |
 | **powerOut** | hobbyBase, tripArt | [power-out.js](../src/power-out.js), [ui-power-out.js](../src/ui-power-out.js) | 12.4 KB | 4.8 KB |
-| **poolDay** | hobbyBase, tripArt | [pool-day.js](../src/pool-day.js), [ui-pool-day.js](../src/ui-pool-day.js) | 14.1 KB | 5.1 KB |
-| **lostKeys** | hobbyBase, tripArt | [lost-keys.js](../src/lost-keys.js), [ui-lost-keys.js](../src/ui-lost-keys.js) | 15.0 KB | 5.5 KB |
+| **poolDay** | hobbyBase, tripArt | [pool-day.js](../src/pool-day.js), [ui-pool-day.js](../src/ui-pool-day.js) | 16.4 KB | 5.6 KB |
+| **lostKeys** | hobbyBase, tripArt | [lost-keys.js](../src/lost-keys.js), [ui-lost-keys.js](../src/ui-lost-keys.js) | 16.2 KB | 5.8 KB |
 | **camping** | hobbyBase, tripArt | [camping.js](../src/camping.js), [ui-camping.js](../src/ui-camping.js) | 18.2 KB | 7.1 KB |
-| **letMeTry** | hobbyBase, tripArt | [let-me-try.js](../src/let-me-try.js), [ui-let-me-try.js](../src/ui-let-me-try.js) | 11.2 KB | 4.3 KB |
-| **otherHelper** | hobbyBase, tripArt | [other-helper.js](../src/other-helper.js), [ui-other-helper.js](../src/ui-other-helper.js) | 14.4 KB | 5.3 KB |
-| **findGroup** | hobbyBase, tripArt | [find-group.js](../src/find-group.js), [ui-find-group.js](../src/ui-find-group.js) | 12.3 KB | 4.9 KB |
+| **letMeTry** | hobbyBase, tripArt | [let-me-try.js](../src/let-me-try.js), [ui-let-me-try.js](../src/ui-let-me-try.js) | 12.5 KB | 4.6 KB |
+| **otherHelper** | hobbyBase, tripArt | [other-helper.js](../src/other-helper.js), [ui-other-helper.js](../src/ui-other-helper.js) | 17.2 KB | 6.1 KB |
+| **findGroup** | hobbyBase, tripArt | [find-group.js](../src/find-group.js), [ui-find-group.js](../src/ui-find-group.js) | 16.3 KB | 6.0 KB |
 | **brokenTalker** | hobbyBase, tripArt | [broken-talker.js](../src/broken-talker.js), [ui-broken-talker.js](../src/ui-broken-talker.js) | 15.7 KB | 5.8 KB |
 | **elevator** | hobbyBase | [elevator.js](../src/elevator.js), [ui-elevator.js](../src/ui-elevator.js) | 11.9 KB | 4.6 KB |
 | **laundryTrip** | hobbyBase | [laundry-trip.js](../src/laundry-trip.js), [ui-laundry-trip.js](../src/ui-laundry-trip.js) | 10.9 KB | 4.3 KB |

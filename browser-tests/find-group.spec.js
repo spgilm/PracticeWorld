@@ -45,7 +45,7 @@ test.describe("a narrow phone",()=>{
     await page.locator(".page-more summary").tap();
     await page.locator('[data-tile="find-group"]').tap();
     const modal=page.locator("dialog.find-group[open]");
-    for(const id of ["whale","card","next","signs","whale","stay","next","hear","send"]){
+    for(const id of ["whale","card","next","signs","whale","stay","cue","next","hear","send","go"]){
       const target=modal.locator('[data-tap="'+id+'"]');
       await expect(target).toBeVisible();
       const box=await target.boundingBox();

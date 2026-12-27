@@ -497,21 +497,21 @@ A file named `ui-….js` draws screens. The others hold rules, words or pictures
 
 | File | What it is |
 | --- | --- |
-| [let-me-try.js](../src/let-me-try.js) | Help that is too much: a friend takes over, a stranger takes an arm, and a neighbor does more than was asked. No choice is wrong. |
+| [let-me-try.js](../src/let-me-try.js) | Help that is too much: a friend takes over, a stranger takes an arm, and a neighbor does more than was asked. Kwame can show how on another jar while the sauce stays with the player, and a bag handed over can be swapped back. No choice is wrong. |
 | [ui-let-me-try.js](../src/ui-let-me-try.js) | A jar and a pot in the kitchen, a street corner, and shelves with cups. What the helper does is always in the picture. |
 
 ### `otherHelper`
 
 | File | What it is |
 | --- | --- |
-| [other-helper.js](../src/other-helper.js) | Someone else today, a day when nobody else is free, and meeting new helpers before picking one. No choice is wrong. |
+| [other-helper.js](../src/other-helper.js) | Someone else today, a day when nobody else is free, and meeting new helpers before picking one. After one shoe the player can wait for Robin, who asks first. |
 | [ui-other-helper.js](../src/ui-other-helper.js) | A page that shows who comes and when, with a face for each name, so that nobody has to read it. |
 
 ### `findGroup`
 
 | File | What it is |
 | --- | --- |
-| [find-group.js](../src/find-group.js) | Choose a place to meet at a museum, find friends again, and decide what a worker may announce. |
+| [find-group.js](../src/find-group.js) | Choose a place to meet at a museum, find friends again, and decide what a worker may announce. A text can show that Nia remembered the other place, or fail to send. Rosa can hand over to Lee. |
 | [ui-find-group.js](../src/ui-find-group.js) | A museum with a hanging whale, a gold clock and signs that match the player’s own reminder. |
 
 ### `brokenTalker`

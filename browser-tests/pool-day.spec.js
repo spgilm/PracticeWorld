@@ -20,6 +20,6 @@ test("running, diving, the whistle and the covered lift, by touch",async({page})
 });
 test("the same afternoon by keyboard, ending with Sofia asking for herself",async({page})=>{
   const {keyboard,say}=await openTrip(page,"pool-day","openPoolDay"), press=await keyboard();
-  await press("stall read steps next move wall break next out lift sofia note lead");
+  await press("stall read steps next move swim wall break next out lift sofia note lead");
   await expect(say).toContainText("You stay beside her");
 });
