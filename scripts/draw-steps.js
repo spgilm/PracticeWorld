@@ -30,7 +30,8 @@ const TRIPS = {
       "look robin step next search cost no",
       "look robin step next omar extra text no",
       "look robin step next omar cost come alone his keep",
-      "look robin step next omar cost come omar his keep"
+      "look robin step next omar cost come omar his keep",
+      "think walt step next search cost no"
     ]
   },
   poolDay: {

@@ -62,3 +62,12 @@ test("a new lock, no address on the ring, and a spare with someone trusted",()=>
   for(const way of ["hook","clip","sign"]) assert.equal(take(start(2),"wait box "+way).step,"done");
 });
 test("a press that isn’t offered changes nothing",()=>walk.strayPress(1,"window"));
+test("the key goes from Robin’s hand to the player, Walt uses the building key, and the key box shows no code (886)",()=>{
+  assert.match(view(take(start(),"look robin step")).words,/Robin comes up the path and hands you your spare key/);
+  assert.match(view(take(start(),"look walt step")).words,/Walt comes up the path and opens the door with the building key/);
+  const steps=require("../scripts/draw-steps.js").walk("lostKeys");
+  const handed=steps.find(s=>/hands you your spare key/.test(s.words));
+  assert.ok(handed.art.includes("<!--prop:key-->"));
+  const box=steps.find(s=>/A key box goes by the door/.test(s.words));
+  assert.match(box.art,/By the/); assert.doesNotMatch(box.art,/>\s*\d{3,}\s*</);
+});

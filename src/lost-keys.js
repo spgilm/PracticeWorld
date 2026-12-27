@@ -197,7 +197,10 @@ const lostKeysTrip = (() => {
           words: {
             omar: `Omar makes you a cup of tea. Then ${helper(how)} knocks, opens your door, and you’re home.`,
             cafe: `You wait by the café window with a hot drink. ${helper(how)} texts “Here!”, and soon you’re home.`,
-            step: `You zip your coat and wait. ${helper(how)} comes up the path and opens the door. You’re home.`,
+            step:
+              how === "walt"
+                ? "You zip your coat and wait. Walt comes up the path and opens the door with the building key. You’re home."
+                : "You zip your coat and wait. Robin comes up the path and hands you your spare key. You open the door. You’re home.",
             no: "You say “No, thanks” and hang up. Nobody comes, and you pay nothing. Omar says you can wait at his place until Walt calls back.",
             id: `Andre checks your card and opens the door in two minutes. The bill says $95, just like ${quote ? "his text" : "he said"}.`,
             held: "Andre looks again. “You’re right. I said $95 in all.” He opens the door, and the bill says $95.",

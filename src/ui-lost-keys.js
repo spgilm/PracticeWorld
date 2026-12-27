@@ -76,7 +76,10 @@ function openLostKeys(round) {
         me(220, "cup") +
         sheet(500, 10, 200, 90, words(600, 48, how === "walt" ? "Walt" : "Robin", 22) + words(600, 82, "Here!", 28))
       );
-    return outside({ mine: true }) + me(170, "wave") + friend(how === "walt" ? "Walt" : "Robin", 450, "wave");
+    // The key goes from the helper's hand to the player: Robin hands over the spare, Walt holds the building key.
+    return how === "walt"
+      ? outside({ mine: true }) + me(170, "wave") + friend("Walt", 450) + key(470, 236)
+      : outside({ mine: true }) + me(170, "wave") + friend("Robin", 300) + key(248, 232);
   }
 
   /** Round 2: finding a locksmith, the price on the phone, and ID both ways. */
@@ -166,7 +169,25 @@ function openLostKeys(round) {
       );
     if (step === "spare")
       return outside({ time: "day", box: true }) + me(170) + key(206, handY + 16) + key(214, handY + 34) + friend("Robin", 560);
-    if (step === "remember") return entry() + me(220, "think") + bag(220) + (how === "box" ? "" : friend("Robin", 334));
+    // On the key-box path, a card shows where the box is. It shows no code.
+    if (step === "remember")
+      return (
+        entry() +
+        me(220, "think") +
+        bag(220) +
+        (how === "box"
+          ? sheet(
+              20,
+              20,
+              190,
+              120,
+              rect(44, 40, 40, 56, "#5b6670", 6) +
+                [52, 66, 80].map(y => line(`M54 ${y}h20`, "#d9e4e6", 3)).join("") +
+                words(146, 64, "By the", 18) +
+                words(146, 88, "front door", 18)
+            )
+          : friend("Robin", 334))
+      );
     if (ending === "hook") return entry(false, true) + me(220, "wave");
     if (ending === "clip") return entry() + me(220, "wave") + bag(220) + key(238, handY + 30);
     return entry(true) + me(220, "wave") + bag(220);
