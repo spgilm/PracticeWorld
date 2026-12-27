@@ -105,8 +105,7 @@ function openLoudWork(round) {
   function pause({ step, how, amount, ending }) {
     if (step === "now") return work() + me("ears");
     if (ending === "back") return work(false) + me("box");
-    if (ending === "home")
-      return room("home", "#baa692") + person("Player", 520, onWheels ? 337 : 316, 243, true) + says("See you tomorrow.", 300, 120, 20);
+    if (ending === "home") return room("home", "#baa692") + person("Player", 520, onWheels ? 337 : 316, 243, true);
     return (
       breakRoom +
       resting(amount === "water" ? "cup" : undefined) +

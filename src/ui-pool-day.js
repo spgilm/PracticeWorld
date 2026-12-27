@@ -87,8 +87,9 @@ function openPoolDay(round) {
         line("M120 246V198Q120 186 132 186H150V246", "#8a959c", 7) +
         [206, 220, 234].map(y => line(`M100 ${y}H180`, "#f2f7f9", 5)).join("") +
         lift(330, false) +
+        chair(640) +
         me(220) +
-        friend("Nia", 520)
+        friend("Nia", 500)
       );
     return (
       pool() +

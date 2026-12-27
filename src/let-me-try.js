@@ -151,7 +151,7 @@ const letMeTryTrip = (() => {
             done: "She steps back. You wait for the light by yourself.",
             leave: "You go into the bookstore. When you come out, she’s gone.",
             none: "You carry one bag, and then the other. “I’m next door if you need me,” says Omar.",
-            enough: "“Sure,” says Omar. “See you tomorrow!” You put everything where you like it.",
+            enough: "“Sure,” says Omar on his way out. “See you tomorrow!” You put everything where you like it.",
             return: "“Of course,” says Omar. He puts the cups back where they were.",
             why: "“Oh, I didn’t think of that!” says Omar. He puts them back on the low shelf.",
             keep: "You leave the cups there for now. It’s your kitchen. You can move them any time."

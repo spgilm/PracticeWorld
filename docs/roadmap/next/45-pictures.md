@@ -42,7 +42,7 @@ Use the existing cast and drawing warnings. Review intended overlaps by hand acr
 
 [draw-steps.js](../../../scripts/draw-steps.js) · [look.js](../../../scripts/look.js) · [trip-art.js](../../../src/trip-art.js)
 
-- [ ] **896. Who is speaking here, in the words?** `draw-steps` already warns when a button where someone acts, such as “Omar says”, names someone who isn’t drawn or in the words (since 9ccd43f). Widen it to a speaker in the step’s own words (“says Omar”) who isn’t drawn, and accept an explicit phone, text or call. *Rewritten December 27: the button half shipped with page 26.*
+- [x] **896. Who is speaking here, in the words?** `draw-steps` already warns when a button where someone acts, such as “Omar says”, names someone who isn’t drawn or in the words (since 9ccd43f). Widen it to a speaker in the step’s own words (“says Omar”) who isn’t drawn, and accept an explicit phone, text or call. *Rewritten December 27: the button half shipped with page 26.*
 - [ ] **897. Protect the face too.** Report a prop covering a face on a sampled path. A person naturally behind a window remains visible in the control example.
 - [ ] **898. Count what the words promise.** Allow a step to declare a number of props. A drawing of one key for two requested keys reports the step and difference.
 - [ ] **899. Match the phone state.** Identify a phone still showing Calling after an answered line. A genuine unanswered call passes the same check.

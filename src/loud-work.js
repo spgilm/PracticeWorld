@@ -129,7 +129,7 @@ const loudWorkTrip = (() => {
               "“There’s a free service for questions like this,” says Pat. “Let’s call them together.”",
             back: "You go back when you’re ready. You pick up where you left off.",
             talk: "“I’m glad you took a break,” says Pat. “Let’s make that easier next time.”",
-            home: "“Of course,” says Pat. “See you tomorrow.”"
+            home: "“Of course,” says Pat, before you go. “See you tomorrow.” At home, you rest on the couch."
           }[ending]
         };
     }

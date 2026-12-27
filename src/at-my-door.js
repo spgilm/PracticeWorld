@@ -109,8 +109,8 @@ const myDoorTrip = (() => {
             let: "You invite Ines in to fix the sink.",
             later: "Ines leaves. You can pick another day with the office.",
             visit: "You invite Omar in. You can end the visit when you want.",
-            tomorrow: "“Tomorrow sounds good,” says Omar. You have today to yourself.",
-            no: "“OK. See you soon,” says Omar. You take a break.",
+            tomorrow: "“Tomorrow sounds good,” says Omar through the door. You have today to yourself.",
+            no: "“OK. See you soon,” says Omar through the door. You take a break.",
             five: "You invite Omar in for five minutes. You can still end the visit sooner.",
             help: "Omar takes his bag and goes. Someone you trust is there for you.",
             rest: "Omar has gone. You take some time for yourself. You can ask for help later."

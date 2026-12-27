@@ -51,8 +51,8 @@ const lostKeysTrip = (() => {
         return {
           words:
             {
-              robin: "“I’m across town,” says Robin. “I’ll bring your spare key. Give me 40 minutes.” ",
-              walt: "“I’ll bring the building key,” says Walt. “Give me half an hour.” "
+              robin: "“I’m across town,” Robin says on the phone. “I’ll bring your spare key. Give me 40 minutes.” ",
+              walt: "“I’ll bring the building key,” Walt says on the phone. “Give me half an hour.” "
             }[how] + "It’s getting cold. Where do you wait?",
           choices: [
             ["omar", "Omar’s", "Knock on Omar’s door next door"],
@@ -112,7 +112,7 @@ const lostKeysTrip = (() => {
         };
       case "wait":
         return {
-          words: "“See you in 30 minutes,” says Andre. Omar’s light is on next door.",
+          words: "“See you in 30 minutes,” says Andre, and you hang up. Omar’s light is on next door.",
           choices: [
             ["omar", "Ask Omar", "Ask Omar to wait with me"],
             ["alone", "Wait here", "Wait by my door"]

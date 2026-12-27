@@ -573,9 +573,26 @@ function acrossTheLap(step) {
     : [];
 }
 
+/**
+ * Someone quoted in the step's words (“…,” says Omar) who isn't drawn and isn't somewhere else: on the phone, in a text or a
+ * call, through the door, or on the way out. Speakers from earlier steps and summaries without quotes don't count.
+ */
+function unseenSpeakers(step) {
+  if (typeof step.art !== "string" || !cast) return [];
+  const drawn = new Set([...step.art.matchAll(/<!--who:([^>]+?)-->/g)].map(m => m[1])),
+    words = step.words || "",
+    away =
+      /\b(phone|calls?|called|calling|texts?|texted|writes|wrote|message|voicemail|app|video|hang up|hangs up|through the door|on (his|her|their) way out|before you (go|leave))\b/i;
+  if (away.test(words) || step.art.includes('rect x="206" y="8" width="504" height="288"')) return [];
+  const sentences = words.split(/(?<=[.!?]”?)\s+/);
+  return cast
+    .filter(who => !drawn.has(who) && sentences.some(s => new RegExp(`[,?!]” (says|asks) ${who}\\b|\\b${who} (says|asks),? “`).test(s)))
+    .map(who => `${who} speaks here but isn’t in the picture`);
+}
+
 /** What someone would notice: too small for a finger, outside the picture, or two labels on top of each other. */
 function problems(step) {
-  const found = [...missingPeople(step), ...acrossTheLap(step)],
+  const found = [...missingPeople(step), ...unseenSpeakers(step), ...acrossTheLap(step)],
     labels = step.targets.map(t => [t.name, labelBox(t)]).filter(([, box]) => box);
   if (typeof step.art === "string" && !step.art.includes('data-player="true"')) found.push("The player is missing");
   for (const [i, t] of step.targets.entries()) {
@@ -639,7 +656,7 @@ function room(kind) {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${WIDE}" height="${HIGH}" viewBox="0 0 ${WIDE} ${HIGH}" font-family="sans-serif"><rect width="${WIDE}" height="${HIGH}" fill="#fff"/>${art}${grid}</svg>\n`;
 }
 
-module.exports = { TRIPS, walk, problems, lateRoom, lapBars };
+module.exports = { TRIPS, walk, problems, lateRoom, lapBars, cast: () => cast };
 if (require.main === module) {
   const [, , name, mobility, arms] = process.argv;
   if (name === "room" && mobility) {

@@ -115,8 +115,8 @@ const planMeetingTrip = (() => {
             change: "Jamie takes it out. “What would you like on Tuesdays?” You can sign when it’s right.",
             notyet: "“Then we aren’t finished,” says Jamie. “How about Friday?”",
             call: signed
-              ? "“Let’s look at page four together,” says Jamie. “We can still change it.”"
-              : "“I’m glad you read it,” says Jamie. She takes bowling out.",
+              ? "“Let’s look at page four together,” says Jamie on the phone. “We can still change it.”"
+              : "“I’m glad you read it,” says Jamie on the phone. She takes bowling out.",
             write: "You write a big “No” next to bowling. You’ll show it to Jamie.",
             friend: "Nia reads it with you. She finds a good page, too: “Loves to cook.” Tomorrow you’ll call Jamie."
           }[ending]

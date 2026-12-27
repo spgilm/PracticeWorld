@@ -105,7 +105,7 @@ const interviewRideTrip = (() => {
         };
       case "short":
         return {
-          words: "“We can finish by 3 PM,” says Amina. Your ride home is still at 3:15. Do you want to meet today?",
+          words: "Amina replies: “We can finish by 3 PM.” Your ride home is still at 3:15. Do you want to meet today?",
           choices: [["meet", "Yes", "Meet Amina at 2:15 and finish by 3"], reschedule],
           message: "Yes, I can meet from 2:15 to 3."
         };

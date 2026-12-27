@@ -123,3 +123,12 @@ test("only the Ferris wheel names a bar in front on purpose, and only for its ow
   assert.deepEqual(named.map(([n])=>n),["fairDay"]);
   for(const {words,shape} of named[0][1].inFront){ assert.ok(words instanceof RegExp); assert.match(shape,/width=.*fill=/); }
 });
+test("someone quoted in the words must be drawn, unless they’re on the phone, at the door or on the way out (896)",()=>{
+  D.walk("lostKeys");
+  const said=(words,art='<g data-player="true"/>')=>D.problems({art,words,targets:[]}).join(" ");
+  assert.match(said("“See you soon,” says Omar."),/Omar speaks here but isn’t in the picture/);
+  assert.match(said("Omar says, “See you soon.”"),/Omar speaks here/);
+  for(const away of ["“See you soon,” says Omar on the phone.","“See you soon,” says Omar through the door.","“See you soon,” says Omar on his way out.","You call Omar. “See you soon,” says Omar."]) assert.doesNotMatch(said(away),/speaks here/,away);
+  assert.doesNotMatch(said("“See you soon,” says Omar.",'<g data-player="true"/><g><!--who:Omar--></g>'),/speaks here/);
+  assert.doesNotMatch(said("Ray asks Omar for help. Then Taylor asks how it was."),/speaks here/);
+});
