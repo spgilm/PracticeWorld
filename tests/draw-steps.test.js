@@ -97,3 +97,20 @@ test("the tail of a speech bubble stays short and is never a sliver",()=>{
     assert.ok(tx<x||tx>x+w||ty<y||ty>y+64,"the tail stays inside the bubble for "+at);
   }
 });
+test("someone who acts on a button must be there, and a bench can’t cross a seated player’s lap",()=>{
+  D.walk("lostKeys");
+  const button=tag=>[{id:"v",name:"Omar tells him",tag,x:20,y:300,w:200,h:120}];
+  const named=(tag,words)=>D.problems({art:'<g data-player="true"/>',words,targets:button(tag)}).join(" ");
+  assert.match(named("Omar says","Andre asks to see your ID."),/names Omar/);
+  assert.doesNotMatch(named("Omar says","Omar waits with you. Andre asks to see your ID."),/names Omar/);
+  assert.doesNotMatch(named("Tell Omar","Andre asks to see your ID."),/names Omar/);
+  const s=243/650, player=`<g data-player="true" transform="translate(${150-120*s} ${339-650*s}) scale(${s})"><rect x="0" y="0" width="9" height="9"/></g>`;
+  const bench='<rect x="120" y="290" width="200" height="20" fill="#a3704a" rx="6"/>';
+  const lap=(art,mobility="wheelchair",inFront)=>D.problems({art,mobility,inFront,targets:[]}).join(" ");
+  assert.match(lap(player+bench),/across the seated player/);
+  assert.match(lap(player+bench,"power-chair"),/across the seated player/);
+  assert.equal(lap(bench+player),"");
+  assert.equal(lap(player+bench,undefined),"");
+  assert.equal(lap(player+bench.replace("fill=",'opacity=".3" fill=')),"");
+  assert.equal(lap(player+bench,"wheelchair","A car the player rides in"),"");
+});

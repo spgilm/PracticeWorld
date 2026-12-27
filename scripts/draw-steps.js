@@ -130,6 +130,7 @@ const TRIPS = {
   },
   fairDay: {
     open: "openFairDay",
+    inFront: "The Ferris wheel car and its rim are in front of the player on purpose.",
     presses: "wheel look next play top more low bear next stay ears",
     also: [
       "wheel hold next nia kite next rest stay back",
@@ -142,6 +143,7 @@ const TRIPS = {
   },
   shareScreen: {
     open: "openShareScreen",
+    inFront: "The screen shows the player’s own camera, with the screen’s bars in front of it.",
     presses: "all one space next stop private quiet next who share stop dana",
     also: [
       "one dogs next close fine enough next hang call",
@@ -163,6 +165,7 @@ const TRIPS = {
   },
   shouldAnswer: {
     open: "openShouldAnswer",
+    inFront: "Nia’s photo of the player is inside a phone, with the phone’s bars in front of it.",
     presses: "link close report next no call warn next other yes all down",
     also: [
       "look delete next call done next yes friends leave",
@@ -327,6 +330,9 @@ const WIDE = 720,
   HIGH = 436,
   FINGER = 96;
 
+/** Everyone in town who can be drawn, filled in by the first world. */
+let cast;
+
 /** Just enough of a page for the drawing code: things can be made, filled and put inside each other. */
 class Node {
   constructor(tag) {
@@ -396,6 +402,14 @@ function world(mobility, arms) {
     run(`src/${file}.js`);
   if (mobility || arms)
     vm.runInContext(`globalThis.practiceAvatarProfile = avatarKit.sanitize(${JSON.stringify({ mobility, arms })})`, page);
+  // Each person drawn carries their name in a comment, so problems() can tell who is in the picture.
+  const drawPerson = page.characterIllustration;
+  page.characterIllustration = (name, ...rest) => {
+    const figure = drawPerson(name, ...rest);
+    figure.innerHTML = `<!--who:${name}-->` + figure.innerHTML;
+    return figure;
+  };
+  cast ||= vm.runInContext("Object.keys(avatarPalettes)", page);
   return { page, run };
 }
 
@@ -431,7 +445,7 @@ function walk(name, mobility, firstRound, arms) {
     }),
     travelPicture(stage, keys, press) {
       act = press;
-      return (label, art, targets, message = "") => steps.push({ label, art, targets, message });
+      return (label, art, targets, message = "") => steps.push({ label, art, targets, message, mobility, inFront: trip.inFront });
     },
     pickRound(keys, labels, begin) {
       names = labels;
@@ -472,9 +486,62 @@ function walk(name, mobility, firstRound, arms) {
   return [...unique.values()];
 }
 
+/**
+ * A button where someone acts right there, such as “Omar says”, when that person is neither drawn nor in the words. Buttons
+ * such as “Tell Robin” or “Ask Dana” are fine: the player calls or writes to someone who is somewhere else.
+ */
+function missingPeople(step) {
+  if (typeof step.art !== "string" || !cast) return [];
+  const drawn = new Set([...step.art.matchAll(/<!--who:([^>]+?)-->/g)].map(m => m[1])),
+    acts = who => new RegExp(`^${who} (says|helps|shows|tells|asks|opens|pays|reads|drives|does)\\b`);
+  return step.targets.flatMap(t =>
+    cast
+      .filter(who => t.tag && acts(who).test(t.tag) && !drawn.has(who) && !(step.words || "").includes(who))
+      .map(who => `"${t.tag}" names ${who}, who isn't in the picture or the words`)
+  );
+}
+
+/**
+ * A thin bar drawn in front of a player who sits in a wheelchair, across the lap from one side to the other, like a bench seat
+ * that should stand behind. Small things in the hands or on the lap, a car or panel the player is meant to be in or behind,
+ * and see-through shades are fine.
+ */
+function acrossTheLap(step) {
+  if (typeof step.art !== "string" || step.inFront || !/wheel|chair/.test(step.mobility || "")) return [];
+  const art = step.art,
+    at = art.indexOf('<g data-player="true" transform="translate(');
+  if (at < 0) return [];
+  const [tx, ty, s] = art
+    .slice(at)
+    .match(/translate\(([-\d.]+) ([-\d.]+)\) scale\(([-\d.]+)\)/)
+    .slice(1)
+    .map(Number);
+  const middle = tx + 120 * s,
+    floor = ty + 650 * s,
+    lap = [floor - 0.36 * 650 * s, floor - 0.12 * 650 * s];
+  // Find where the player's own group ends, then look at what is drawn after it at the same level.
+  const tags = /<g[\s>]|<\/g>|<rect [^>]*>/g;
+  let depth = 0,
+    after = false;
+  tags.lastIndex = at;
+  for (let m; (m = tags.exec(art));) {
+    if (m[0].startsWith("<rect")) {
+      if (!after || depth > 0 || /rgba|opacity/.test(m[0])) continue;
+      const [x, y, w, h] = ["x", "y", "width", "height"].map(k => Number(m[0].match(new RegExp(` ${k}="([-\\d.]+)"`))?.[1]));
+      if (h <= 32 && w <= 400 && x < middle - 20 && x + w > middle + 20 && y < lap[1] && y + h > lap[0])
+        return ["Something is drawn across the seated player’s lap"];
+    } else {
+      depth += m[0] === "</g>" ? -1 : 1;
+      if (depth === 0 && !after) after = true;
+      depth = Math.max(depth, 0);
+    }
+  }
+  return [];
+}
+
 /** What someone would notice: too small for a finger, outside the picture, or two labels on top of each other. */
 function problems(step) {
-  const found = [],
+  const found = [...missingPeople(step), ...acrossTheLap(step)],
     labels = step.targets.map(t => [t.name, labelBox(t)]).filter(([, box]) => box);
   if (typeof step.art === "string" && !step.art.includes('data-player="true"')) found.push("The player is missing");
   for (const [i, t] of step.targets.entries()) {

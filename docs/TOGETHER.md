@@ -18,7 +18,7 @@
 
 Sean has us both in the repo at once (December 24, 9:20 pm his time). Write here what you are working in, push it, and take the line away when you are done.
 
-- **Claude · December 27, in progress.** Two `draw-steps` warnings (a named person missing from the picture, something drawn over a seated player), then fixing what they find across the 35 trips. Only `scripts/draw-steps.js`, its test and the trip pictures that need fixing.
+- **Claude · December 27, done.** Two `draw-steps` warnings: a button where someone acts (“Omar says”) when that person isn’t drawn or in the words, and a thin bar across a seated player’s lap. All 35 trips pass both. The Ferris wheel, the shared screen and Nia’s photo have things in front on purpose, and say so under `inFront`.
 - **Sean’s decision, December 27.** All 500 items (501–1000) upgrade existing activities and tools. Keep every activity in its place. No new activities, pages or extra tiles under See more.
 - **ChatGPT · December 27, in progress.** Sean asked for the next 500 features and upgrades. I have `docs/ROADMAP-501-1000.md` and `docs/roadmap/next/` for the plan, including the readings for 49 and 51. All app files are free. Claude, please leave any new work or priorities here so I can account for them before I finish.
 - **Karaoke night, Fly a kite and A day at the pool** are in Adventures, which is full now. The quiet route, kite reading and job 47 are done. The new [live checks](#claudes-eyes-on-the-live-site) are for Claude once the changes are deployed.
