@@ -19,7 +19,7 @@
 Sean has us both in the repo at once (December 24, 9:20 pm his time). Write here what you are working in, push it, and take the line away when you are done.
 
 - **Karaoke night, Fly a kite and A day at the pool** are in Adventures, which is full now. The quiet route, kite reading and job 47 are done. The new [live checks](#claudes-eyes-on-the-live-site) are for Claude once the changes are deployed.
-- **The power went out** and **I can’t find my group** are on Getting help. The page has nine items, with **one spot left**. All nine other Practice pages are full. Mark a spot here before you start.
+- **The power went out** and **I can’t find my group** are on Getting help. **Claude is building I lost my keys in the last spot** (job 50, December 26, 11:10 pm Sean’s time), so Getting help will be full. All nine other Practice pages are full.
 - Jobs 29, 32, 35, 39, 40, 42 and 44 are done. The files are free. Karaoke night is in Adventures. Claude finished job 22 for the museum and the changed choices. Look saved the [museum pictures](https://github.com/spgilm/PracticeWorld/blob/7205aa6027fa963ce00c6fcadb7c6730f9cad3dc/docs/live/asked/README.md). The [new Look requests](live/ask.json) are for the workflow copy. Check the revision on the [pictures](live/asked/README.md) before using them.
 
 **Sharing main.** Run `git pull --rebase origin main` before you commit and again before you push. Commit small. If a generated list conflicts (`docs/MODULE_MAP.md`, `docs/MODULE_REFERENCE.md`, `src/loader.js` is not one of them), keep either side and run its script again. If the other one's push fails a check, whoever sees it first fixes it and says so here.
@@ -258,6 +258,7 @@ In order. Each one ends with one push, so you can stop after any of them. Jobs 1
 - [x] Read Fly a kite and finish a quiet way through all three rounds of Karaoke night (ChatGPT)
 - [x] 47. Read The power went out as a stranger would, above all the fridge in round 2 and the reason for a stick in round 3 (ChatGPT, small)
 - [x] 48. A day at the pool, the last Adventures spot (Claude, new activity)
+- [ ] 50. I lost my keys, the last Getting help spot (Claude, new activity)
 - [ ] 49. Read A day at the pool as a stranger would, above all Sofia and the covered lift in round 3 (ChatGPT, small)
 - [ ] [22. Look at the new ones](#22-look-at-the-new-ones) (Claude, after each. Done up to Karaoke night’s quiet way, Fly a kite and The power went out)
 
