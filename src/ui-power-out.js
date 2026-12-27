@@ -51,8 +51,9 @@ function openPowerOut(round) {
     rect(x + 70, y + 18, 34, 10, paper, 3) +
     line(`M${x + 20} ${y}l20 -36`, ink, 4) +
     line(`M${x + 140} ${y + 10}q14 -16 0 -32M${x + 156} ${y + 18}q24 -26 0 -52`, gold, 5);
-  /** A pole with its line fallen across the sidewalk, and sparks where it lies. */
+  /** A pole with its line fallen across the sidewalk, and sparks where it lies. A glow under the line keeps it easy to see on a phone. */
   const fallen = (spark = true) =>
+    (spark ? line("M600 74Q520 140 470 330Q430 350 330 344", "rgba(255,196,60,.6)", 30) : "") +
     line("M600 60V330", "#7b5237", 14) +
     line("M566 74H634", "#7b5237", 10) +
     line("M600 74Q520 140 470 330Q430 350 330 344", ink, 7) +
@@ -150,7 +151,15 @@ function openPowerOut(round) {
     const distantLine = `<g transform="translate(228 12) scale(.76)">${fallen()}</g>`;
     if (step === "wire") return street + distantLine + me(100);
     if (step === "tell")
-      return street + distantLine + me(100, "out") + (how === "warn" ? friend("Walt", 230, "wave") : "") + phone(hand(100));
+      return (
+        street +
+        distantLine +
+        me(100, "out") +
+        (how === "warn" ? friend("Walt", 230, "wave") : "") +
+        // Omar from next door is out too, because one of the choices asks him to call.
+        friend("Omar", how === "warn" ? 340 : 240) +
+        phone(hand(100))
+      );
     if (step === "back") return room("home", "#baa692") + tv(470, 130, false) + lamp(650, 150, true) + me(200, "wave");
     if (ending === "fridge") return room("kitchen", "#b8c4a8") + me(200, "think") + says("Don’t taste it.", 200, 100);
     if (ending === "plug")

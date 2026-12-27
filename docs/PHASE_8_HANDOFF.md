@@ -41,6 +41,8 @@ For whoever works on this next. It says how things are **now**. What each sessio
 
 **Next live check.** Claude has [six routes](TOGETHER.md#claudes-eyes-on-the-live-site) for the three updated activities. Look uses a workflow copy with simulated speech. Verify the deployed revision separately.
 
+**Seen live on December 26, evening:** Karaoke night’s quiet way, Fly a kite and The power went out, on 379a110. The answers are under [Claude’s eyes](TOGETHER.md#claudes-eyes-on-the-live-site). Power-chair and 320-pixel views are Look’s copy of the same revision. Speech was simulated.
+
 **Seen live on December 26:** I can’t find my group, and the changed choices in I need a different helper, Can they see my screen?, My interview time changed and Can I borrow some money? The answers are under [Claude’s eyes](TOGETHER.md#claudes-eyes-on-the-live-site). Speech was simulated. Sound on a real phone is still open under Sean’s phone.
 
 **Leave alone** unless Sean says otherwise: the 26 old branches, the two draft pull requests from mid-December (344 commits behind main when they were counted), and AccessFlow.
