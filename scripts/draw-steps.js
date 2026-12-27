@@ -153,7 +153,11 @@ const TRIPS = {
   },
   fairDay: {
     open: "openFairDay",
-    inFront: "The Ferris wheel car and its rim are in front of the player on purpose.",
+    inFront: [
+      // The car's rim and its yellow bar are in front of the player on purpose, at the top of the wheel.
+      { words: /The wheel stops|looks so small|You hold the bar/, shape: 'width="292" height="20" fill="#16344c"' },
+      { words: /The wheel stops|looks so small|You hold the bar/, shape: 'width="280" height="9" fill="#ffc955"' }
+    ],
     presses: "wheel look next play top more low bear next stay ears",
     also: [
       "wheel hold next nia kite next rest stay back",
@@ -166,7 +170,6 @@ const TRIPS = {
   },
   shareScreen: {
     open: "openShareScreen",
-    inFront: "The screen shows the player’s own camera, with the screen’s bars in front of it.",
     presses: "all one space next stop private quiet next who share stop dana",
     also: [
       "one dogs next close fine enough next hang call",
@@ -188,7 +191,6 @@ const TRIPS = {
   },
   shouldAnswer: {
     open: "openShouldAnswer",
-    inFront: "Nia’s photo of the player is inside a phone, with the phone’s bars in front of it.",
     presses: "link close report next no call warn next other yes all down",
     also: [
       "look delete next call done next yes friends leave",
@@ -526,11 +528,12 @@ function missingPeople(step) {
 
 /**
  * A thin bar drawn in front of a player who sits in a wheelchair, across the lap from one side to the other, like a bench seat
- * that should stand behind. Small things in the hands or on the lap, a car or panel the player is meant to be in or behind,
- * and see-through shades are fine.
+ * that should stand behind. Small things in the hands or on the lap and see-through shades are fine. A trip can name a bar
+ * that is in front on purpose under `inFront`: which steps (by their words) and which shape (part of its tag). Any other bar
+ * in that trip is still reported.
  */
-function acrossTheLap(step) {
-  if (typeof step.art !== "string" || step.inFront || !/wheel|chair/.test(step.mobility || "")) return [];
+function lapBars(step) {
+  if (typeof step.art !== "string" || !/wheel|chair/.test(step.mobility || "")) return [];
   const art = step.art,
     at = art.indexOf('<g data-player="true" transform="translate(');
   if (at < 0) return [];
@@ -543,7 +546,9 @@ function acrossTheLap(step) {
     floor = ty + 650 * s,
     lap = [floor - 0.36 * 650 * s, floor - 0.12 * 650 * s];
   // Find where the player's own group ends, then look at what is drawn after it at the same level.
-  const tags = /<g[\s>]|<\/g>|<rect [^>]*>/g;
+  // A picture inside the picture, such as a photo on a phone, is its own <svg> or <g>, with its own coordinates.
+  const tags = /<(?:g|svg)[\s>]|<\/(?:g|svg)>|<rect [^>]*>/g,
+    bars = [];
   let depth = 0,
     after = false;
   tags.lastIndex = at;
@@ -551,15 +556,21 @@ function acrossTheLap(step) {
     if (m[0].startsWith("<rect")) {
       if (!after || depth > 0 || /rgba|opacity/.test(m[0])) continue;
       const [x, y, w, h] = ["x", "y", "width", "height"].map(k => Number(m[0].match(new RegExp(` ${k}="([-\\d.]+)"`))?.[1]));
-      if (h <= 32 && w <= 400 && x < middle - 20 && x + w > middle + 20 && y < lap[1] && y + h > lap[0])
-        return ["Something is drawn across the seated player’s lap"];
+      if (h <= 32 && w <= 400 && x < middle - 20 && x + w > middle + 20 && y < lap[1] && y + h > lap[0]) bars.push(m[0]);
     } else {
-      depth += m[0] === "</g>" ? -1 : 1;
+      depth += m[0].startsWith("</") ? -1 : 1;
       if (depth === 0 && !after) after = true;
       depth = Math.max(depth, 0);
     }
   }
-  return [];
+  return bars;
+}
+
+function acrossTheLap(step) {
+  const allowed = (step.inFront || []).filter(({ words }) => words.test(step.words || ""));
+  return lapBars(step).some(bar => !allowed.some(({ shape }) => bar.includes(shape)))
+    ? ["Something is drawn across the seated player’s lap"]
+    : [];
 }
 
 /** What someone would notice: too small for a finger, outside the picture, or two labels on top of each other. */
@@ -628,7 +639,7 @@ function room(kind) {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${WIDE}" height="${HIGH}" viewBox="0 0 ${WIDE} ${HIGH}" font-family="sans-serif"><rect width="${WIDE}" height="${HIGH}" fill="#fff"/>${art}${grid}</svg>\n`;
 }
 
-module.exports = { TRIPS, walk, problems, lateRoom };
+module.exports = { TRIPS, walk, problems, lateRoom, lapBars };
 if (require.main === module) {
   const [, , name, mobility, arms] = process.argv;
   if (name === "room" && mobility) {

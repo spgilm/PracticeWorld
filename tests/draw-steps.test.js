@@ -106,11 +106,20 @@ test("someone who acts on a button must be there, and a bench can’t cross a se
   assert.doesNotMatch(named("Tell Omar","Andre asks to see your ID."),/names Omar/);
   const s=243/650, player=`<g data-player="true" transform="translate(${150-120*s} ${339-650*s}) scale(${s})"><rect x="0" y="0" width="9" height="9"/></g>`;
   const bench='<rect x="120" y="290" width="200" height="20" fill="#a3704a" rx="6"/>';
-  const lap=(art,mobility="wheelchair",inFront)=>D.problems({art,mobility,inFront,targets:[]}).join(" ");
+  const lap=(art,mobility="wheelchair",inFront,words="You sit on the bench.")=>D.problems({art,mobility,inFront,words,targets:[]}).join(" ");
   assert.match(lap(player+bench),/across the seated player/);
   assert.match(lap(player+bench,"power-chair"),/across the seated player/);
   assert.equal(lap(bench+player),"");
   assert.equal(lap(player+bench,"walking"),"");
   assert.equal(lap(player+bench.replace("fill=",'opacity=".3" fill=')),"");
-  assert.equal(lap(player+bench,"wheelchair","A car the player rides in"),"");
+  const allowed=[{words:/bench/,shape:'fill="#a3704a"'}];
+  assert.equal(lap(player+bench,"wheelchair",allowed),"");
+  assert.match(lap(player+bench,"wheelchair",allowed,"You wait by the door."),/across the seated player/);
+  assert.match(lap(player+bench+bench.replace("#a3704a","#16344c"),"wheelchair",allowed),/across the seated player/);
+  assert.equal(lap(player+'<svg x="300" y="20" width="200" height="120" viewBox="0 0 720 436">'+bench+"</svg>"),"");
+});
+test("only the Ferris wheel names a bar in front on purpose, and only for its own steps and shapes (900)",()=>{
+  const named=Object.entries(D.TRIPS).filter(([,t])=>t.inFront);
+  assert.deepEqual(named.map(([n])=>n),["fairDay"]);
+  for(const {words,shape} of named[0][1].inFront){ assert.ok(words instanceof RegExp); assert.match(shape,/width=.*fill=/); }
 });

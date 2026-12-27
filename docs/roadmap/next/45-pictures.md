@@ -46,7 +46,7 @@ Use the existing cast and drawing warnings. Review intended overlaps by hand acr
 - [ ] **897. Protect the face too.** Report a prop covering a face on a sampled path. A person naturally behind a window remains visible in the control example.
 - [ ] **898. Count what the words promise.** Allow a step to declare a number of props. A drawing of one key for two requested keys reports the step and difference.
 - [ ] **899. Match the phone state.** Identify a phone still showing Calling after an answered line. A genuine unanswered call passes the same check.
-- [ ] **900. Narrow the overlap exceptions.** Scope an intended foreground exception to its scene and shape. A second accidental bar in that trip must still be reported.
+- [x] **900. Narrow the overlap exceptions.** Scope an intended foreground exception to its scene and shape. A second accidental bar in that trip must still be reported.
 
 ## Where to extend coverage
 
