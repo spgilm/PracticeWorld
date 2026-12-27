@@ -12,6 +12,7 @@ function openLostKeys(round) {
 
   /** A key lying flat, pointing right, with its round top at x, y. */
   const key = (x, y, c = gold) =>
+    "<!--prop:key-->" +
     circle(x, y, 13, ink) +
     circle(x, y, 10, c) +
     circle(x, y, 4, ink) +

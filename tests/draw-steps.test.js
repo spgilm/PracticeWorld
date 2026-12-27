@@ -132,3 +132,23 @@ test("someone quoted in the words must be drawn, unless they’re on the phone, 
   assert.doesNotMatch(said("“See you soon,” says Omar.",'<g data-player="true"/><g><!--who:Omar--></g>'),/speaks here/);
   assert.doesNotMatch(said("Ray asks Omar for help. Then Taylor asks how it was."),/speaks here/);
 });
+test("a box over someone’s face is noticed, and glass, outlines and a driver inside a van are fine (897)",()=>{
+  const s=230/650, lena=`<g transform="translate(${540-120*s} ${339-230}) scale(${s})"><!--who:Lena--><rect x="0" y="0" width="9" height="9"/></g>`;
+  const note='<rect x="330" y="70" width="220" height="110" fill="#fffdf6" rx="10"/>';
+  const faces=(art,words="At the desk.",coversFaces)=>D.problems({art:'<g data-player="true"/>'+art,words,coversFaces,targets:[]}).join(" ");
+  assert.match(faces(lena+note),/covers the face of Lena/);
+  assert.equal(faces(note+lena),"");
+  assert.equal(faces(lena+note.replace('fill="#fffdf6"','fill="none" stroke="#000"')),"");
+  assert.equal(faces(lena+note.replace("<rect",'<rect opacity=".3"')),"");
+  assert.equal(faces('<g transform="translate(200 0)">'+lena+"</g>"+note),"");
+  assert.equal(faces(lena+note,"A message pops up.",[/message pops up/]),"");
+});
+test("a step that promises two keys shows two, and a phone that’s been answered doesn’t say Calling (898, 899)",()=>{
+  const spare=D.walk("lostKeys").find(s=>/two new keys/.test(s.words));
+  assert.equal((spare.art.match(/<!--prop:key-->/g)||[]).length,2);
+  assert.match(D.problems({...spare,art:spare.art.replace("<!--prop:key-->","")}).join(" "),/promise 2 × key, and the picture shows 1/);
+  const call=(art,words)=>D.problems({art:'<g data-player="true"/>'+art,words,targets:[]}).join(" ");
+  assert.match(call("<text>Calling…</text>","You call. “Main Street Locks, this is Andre.”"),/still says Calling/);
+  assert.doesNotMatch(call("<text>Calling…</text>","It rings and rings. No answer."),/still says Calling/);
+  assert.doesNotMatch(call("<text>Andre answered</text>","You call. “Main Street Locks, this is Andre.”"),/still says Calling/);
+});

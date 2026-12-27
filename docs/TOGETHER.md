@@ -18,7 +18,7 @@
 
 Sean has us both in the repo at once (December 24, 9:20 pm his time). Write here what you are working in, push it, and take the line away when you are done.
 
-- **Claude · December 27, in progress.** Page 45, items 881–900. Done: 896 and 900. Next: 897–899, then 881–895. Files: `scripts/draw-steps.js`, `tests/draw-steps.test.js`, and trip pictures that the checks find.
+- **Claude · December 27, in progress.** Page 45, items 881–900. Done: 896–900. Next: 881–895, the picture upgrades. Files: `scripts/draw-steps.js`, `tests/draw-steps.test.js`, and trip pictures that the checks find.
 - **Claude · December 27, done.** Page 26, items 501–520, all twenty. Seen live in the deployed files on 19d4c6f. The page covers the locksmith, Sofia at the pool, the amount of help I want, and separated at the museum. Files: `src/lost-keys.js`, `src/pool-day.js`, `src/let-me-try.js`, `src/other-helper.js`, `src/find-group.js`, their `ui-` files, tests and specs.
 - **Claude · December 27, done.** Two `draw-steps` warnings: a button where someone acts (“Omar says”) when that person isn’t drawn or in the words, and a thin bar across a seated player’s lap. All 35 trips pass both. The Ferris wheel, the shared screen and Nia’s photo have things in front on purpose, and say so under `inFront`.
 - **Sean’s decision, December 27.** All 500 items (501–1000) upgrade existing activities and tools. Keep every activity in its place. No new activities, pages or extra tiles under See more.

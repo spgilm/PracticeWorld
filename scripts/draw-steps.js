@@ -20,6 +20,7 @@ const { labelBox, badge } = require("../src/ui-hobby-play.js");
 const TRIPS = {
   lostKeys: {
     open: "openLostKeys",
+    counts: [{ words: /two new keys/, prop: "key", count: 2 }],
     presses: "look robin omar next omar cost come omar id next walt robin hook",
     also: [
       "think walt cafe next search extra text come alone his mine held next robin box clip",
@@ -170,6 +171,8 @@ const TRIPS = {
   },
   shareScreen: {
     open: "openShareScreen",
+    // Dana's message pops up over the shared photo on purpose: that's what the others would see.
+    coversFaces: [/Dana’s message pops up/],
     presses: "all one space next stop private quiet next who share stop dana",
     also: [
       "one dogs next close fine enough next hang call",
@@ -470,7 +473,8 @@ function walk(name, mobility, firstRound, arms) {
     }),
     travelPicture(stage, keys, press) {
       act = press;
-      return (label, art, targets, message = "") => steps.push({ label, art, targets, message, mobility, inFront: trip.inFront });
+      return (label, art, targets, message = "") =>
+        steps.push({ label, art, targets, message, mobility, inFront: trip.inFront, coversFaces: trip.coversFaces, counts: trip.counts });
     },
     pickRound(keys, labels, begin) {
       names = labels;
@@ -534,7 +538,7 @@ function missingPeople(step) {
  */
 function lapBars(step) {
   if (typeof step.art !== "string" || !/wheel|chair/.test(step.mobility || "")) return [];
-  const art = step.art,
+  const art = step.art.replace(/<(?:g|svg)\b[^>]*\/>/g, ""),
     at = art.indexOf('<g data-player="true" transform="translate(');
   if (at < 0) return [];
   const [tx, ty, s] = art
@@ -590,9 +594,84 @@ function unseenSpeakers(step) {
     .map(who => `${who} speaks here but isn’t in the picture`);
 }
 
+/**
+ * A box drawn over someone's face: a sign, a note, a card or a speech bubble in the wrong place. Each person's face is worked
+ * out from where their figure is drawn (seated people sit lower), and only solid boxes drawn after them count. See-through
+ * glass, outlines and shading are fine, and so are people drawn inside something else, such as a driver in a van. A trip
+ * can name steps where a box covers a face on purpose under `coversFaces`.
+ */
+function coveredFaces(step) {
+  if (typeof step.art !== "string" || (step.coversFaces || []).some(words => words.test(step.words || ""))) return [];
+  // An empty group such as <g/> opens and closes at once, so it doesn't change the level.
+  const art = step.art.replace(/<(?:g|svg)\b[^>]*\/>/g, ""),
+    found = new Set(),
+    people = /<g(?: data-player="true")? transform="translate\(([-\d.]+) ([-\d.]+)\) scale\(([-\d.]+)\)"><!--who:([^>]+?)-->/g;
+  for (let p; (p = people.exec(art));) {
+    // Someone inside another group has that group's position too, which this doesn't know.
+    const before = art.slice(0, p.index),
+      level = (before.match(/<(?:g|svg)[\s>]/g) || []).length - (before.match(/<\/(?:g|svg)>/g) || []).length;
+    if (level > 0) continue;
+    const [tx, ty, s] = p.slice(1, 4).map(Number),
+      who = p[4] === "Player" ? "the player" : p[4],
+      inner = art.slice(p.index, p.index + 4000),
+      seated = inner.includes('class="seated-upper"'),
+      short = inner.includes("translate(16.8 91.6) scale(.86)");
+    const [top, bottom] = seated ? [212, 297] : short ? [117, 190] : [30, 115],
+      face = { left: tx + 75 * s, right: tx + 165 * s, top: ty + top * s, bottom: ty + bottom * s };
+    const tags = /<(?:g|svg)[\s>]|<\/(?:g|svg)>|<rect [^>]*>/g;
+    let depth = 0,
+      after = false;
+    tags.lastIndex = p.index;
+    for (let m; (m = tags.exec(art));) {
+      if (!m[0].startsWith("<rect")) {
+        depth += m[0].startsWith("</") ? -1 : 1;
+        if (depth === 0 && !after) after = true;
+        depth = Math.max(depth, 0);
+        continue;
+      }
+      if (!after || depth > 0 || /rgba|opacity|fill="none"/.test(m[0])) continue;
+      const [x, y, w, h] = ["x", "y", "width", "height"].map(k => Number(m[0].match(new RegExp(` ${k}="([-\\d.]+)"`))?.[1]));
+      if (w >= 700 && h >= 400) continue;
+      const across = Math.min(x + w, face.right) - Math.max(x, face.left),
+        down = Math.min(y + h, face.bottom) - Math.max(y, face.top);
+      if (across > 0 && down > 0 && across * down > 0.3 * (face.right - face.left) * (face.bottom - face.top)) found.add(who);
+    }
+  }
+  return [...found].map(who => `Something covers the face of ${who}`);
+}
+
+/**
+ * What the words promise, counted in the picture. A trip names steps by their words and a thing its drawing marks with
+ * <!--prop:name-->, such as two new keys.
+ */
+function countedProps(step) {
+  if (typeof step.art !== "string") return [];
+  return (step.counts || [])
+    .filter(({ words }) => words.test(step.words || ""))
+    .map(({ prop, count }) => [prop, count, (step.art.match(new RegExp(`<!--prop:${prop}-->`, "g")) || []).length])
+    .filter(([, count, drawn]) => drawn !== count)
+    .map(([prop, count, drawn]) => `The words promise ${count} × ${prop}, and the picture shows ${drawn}`);
+}
+
+/** A phone that still says it is calling after someone has answered. A call that nobody picks up is fine. */
+function stillCalling(step) {
+  if (typeof step.art !== "string" || !/>\s*Calling/.test(step.art)) return [];
+  const words = step.words || "",
+    answered = /[,?!]” (says|asks) |\bthis is [A-Z]|\banswers\b|\bpicks up\b/.test(words),
+    unanswered = /no answer|voicemail|keeps ringing|doesn’t answer|doesn't answer/.test(words);
+  return answered && !unanswered ? ["The phone still says Calling after someone answered"] : [];
+}
+
 /** What someone would notice: too small for a finger, outside the picture, or two labels on top of each other. */
 function problems(step) {
-  const found = [...missingPeople(step), ...unseenSpeakers(step), ...acrossTheLap(step)],
+  const found = [
+      ...missingPeople(step),
+      ...unseenSpeakers(step),
+      ...acrossTheLap(step),
+      ...coveredFaces(step),
+      ...countedProps(step),
+      ...stillCalling(step)
+    ],
     labels = step.targets.map(t => [t.name, labelBox(t)]).filter(([, box]) => box);
   if (typeof step.art === "string" && !step.art.includes('data-player="true"')) found.push("The player is missing");
   for (const [i, t] of step.targets.entries()) {
@@ -656,7 +735,7 @@ function room(kind) {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${WIDE}" height="${HIGH}" viewBox="0 0 ${WIDE} ${HIGH}" font-family="sans-serif"><rect width="${WIDE}" height="${HIGH}" fill="#fff"/>${art}${grid}</svg>\n`;
 }
 
-module.exports = { TRIPS, walk, problems, lateRoom, lapBars, cast: () => cast };
+module.exports = { TRIPS, walk, problems, lateRoom, lapBars, coveredFaces, cast: () => cast };
 if (require.main === module) {
   const [, , name, mobility, arms] = process.argv;
   if (name === "room" && mobility) {
