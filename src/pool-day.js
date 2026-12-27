@@ -36,7 +36,7 @@ const poolDayTrip = (() => {
               stall: "You change in a stall with a door. ",
               family: "You lock the family room door and change. ",
               home: "You put your clothes and bag in a locker. "
-            }[how] + "At the pool, there’s a sign with the rules. Sam the lifeguard sits in a tall chair.",
+            }[how] + "At the pool, there’s a sign with the rules. Sam the lifeguard watches from a tall chair.",
           choices: [
             ["read", "Read it", "Read the rules sign"],
             ["ask", "Ask Sam", "Ask Sam what the rules are"],

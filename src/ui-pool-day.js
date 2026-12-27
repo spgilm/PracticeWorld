@@ -82,9 +82,10 @@ function openPoolDay(round) {
     if (step === "enter")
       return (
         deck() +
-        words(90, 238, "3 ft", 20) +
+        words(54, 238, "3 ft", 20) +
         words(620, 238, "9 ft", 20) +
-        line("M150 246V200H190", "#c3d1d4", 8) +
+        line("M120 246V198Q120 186 132 186H150V246", "#8a959c", 7) +
+        [206, 220, 234].map(y => line(`M100 ${y}H180`, "#f2f7f9", 5)).join("") +
         lift(330, false) +
         me(220) +
         friend("Nia", 520)
@@ -129,7 +130,12 @@ function openPoolDay(round) {
     if (step === "whistle") return pool() + chair(560, 206, true) + swimmer("Player", 200) + swimmer("Nia", 340) + surface();
     if (step === "lift")
       return (
-        deck() + lift(380, true) + person("Player", 150, 339, 243, true) + friend("Sofia", 560) + rect(120, 290, 200, 20, "#a3704a", 6)
+        deck() +
+        lift(380, true) +
+        words(390, 124, "Pool lift", 20) +
+        rect(80, 290, 200, 20, "#a3704a", 6) +
+        person("Player", 150, 339, 243, true) +
+        friend("Sofia", 560)
       );
     if (step === "desk") return desk() + me(110) + friend("Sofia", 270);
     if (ending === "note")
