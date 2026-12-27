@@ -2,6 +2,12 @@
 
 The short version for visitors is the [What's new](https://practiceworld.onrender.com/whats-new.html) page. Details for each piece are in [the roadmap](docs/ROADMAP.md) and [the handoff](docs/PHASE_8_HANDOFF.md).
 
+## December 27, 2026
+
+- **The locksmith waits for your answer.** In I lost my keys, Andre gives the price on the phone, and you can say no and hang up, or ask him to text it first. Omar waits with you only if you ask him. At the door you can ask to see Andre’s ID first, and you can keep yours, even if that means he can’t open the door.
+- **Sofia speaks for herself at the pool.** Asked what she wants, Sofia goes to the desk herself, and you can go with her or wait. Her note is hers to show or keep. There are now three ways out of the water, and no ending says you stand.
+- **Two new warnings in the step drawings.** A button where someone acts, such as “Omar says”, warns if that person isn’t there. A thin bar across a seated player’s lap warns too.
+
 ## December 26, 2026
 
 - **I lost my keys.** On Getting help, which is full now. You come home from work and your keys aren’t in your bag. Call Robin or Walt for a spare key, and wait at Omar’s, in the café or on the step. Another night, find a locksmith who says the price before coming, and show your ID or ask to see theirs. When the keys never turn up, the lock is changed, a spare goes to someone you trust, and a hook, a clip or a sign helps you remember. Climbing in a window, letting a stranger open the door, saying “Just come” before the price and hiding a key under the mat only get a reason.

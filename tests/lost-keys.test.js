@@ -26,10 +26,25 @@ test("Robin or Walt brings a key, and whoever comes is the one in the ending",()
 test("the locksmith says the price first, and ID goes both ways",()=>{
   assert.match(unsafe.price.yes,/price first/);
   assert.match(view(take(start(1),"search cost")).words,/\$95 in all/);
-  assert.match(view(take(start(1),"omar extra")).words,/can I see your ID/);
+  assert.match(view(take(start(1),"omar extra come alone")).words,/can I see your ID/);
   const ends=reach(1).filter(s=>s.step==="done");
-  assert.deepEqual([...new Set(ends.map(s=>s.ending))].sort(),["his","id","vouch"]);
-  for(const end of ends) assert.match(view(end).words,/\$95/);
+  assert.deepEqual([...new Set(ends.map(s=>s.ending))].sort(),["id","keep","mine","no","vouch"]);
+  for(const end of ends) assert.match(view(end).words,["no","keep"].includes(end.ending)?/pay nothing|don’t pay/:/\$95/);
+});
+test("the quote can be turned down or asked for in writing, and Andre’s ID comes first if asked (501–503)",()=>{
+  for(const way of ["cost no","extra no","cost text no"]) { const end=take(start(1),"search "+way); assert.equal(end.ending,"no"); assert.match(view(end).words,/Nobody comes/); }
+  assert.match(view(take(start(1),"search cost text")).words,/Andre texts.*\$95 in all/);
+  assert.match(view(take(start(1),"search cost text come alone id")).words,/just like his text/);
+  const door=view(take(start(1),"search cost come alone"));
+  assert.equal(door.choices.find(([id])=>id==="his")[1],"Andre’s ID");
+  const keep=take(start(1),"search cost come alone his keep");
+  assert.equal(keep.ending,"keep"); assert.match(view(keep).words,/You keep your ID/);
+});
+test("Omar waits with you only if you ask him, and vouches only if you choose (505)",()=>{
+  assert.deepEqual(view(take(start(1),"search cost come alone")).choices.map(([id])=>id),["id","his"]);
+  const asked=view(take(start(1),"search cost come omar"));
+  assert.match(asked.words,/Omar comes out/); assert.deepEqual(asked.choices.map(([id])=>id),["id","his","vouch"]);
+  assert.match(view(take(start(1),"search cost come omar his keep")).words,/at Omar’s/);
 });
 test("a new lock, no address on the ring, and a spare with someone trusted",()=>{
   for(const way of ["walt","robin","wait"]) assert.match(view(take(start(2),way)).words,/changes the lock.*address off the key ring/);

@@ -1,6 +1,7 @@
 /**
  * pool-day.js — Saturday at the community pool with Nia. Changing in private, the rules, a way into the water, a group that
- * splashes, resting when tired, the lifeguard's whistle, and a pool lift with its cover on when Sofia comes to swim.
+ * splashes, resting when tired, the lifeguard's whistle and a way out of the water, and a pool lift with its cover on when
+ * Sofia comes to swim. Sofia can ask at the desk herself, and her note is hers to show.
  * Three choices are not safe or not fair, and they only get a reason: running on the wet floor, diving in head first,
  * and swimming one more length after "Everybody out". Telling Sofia to use the steps gets a reason too.
  */
@@ -108,13 +109,28 @@ const poolDayTrip = (() => {
           ],
           message: "Why do we have to get out?"
         };
+      case "exit":
+        return {
+          words:
+            {
+              out: "You swim to the side. ",
+              ask: "“Every hour we rest and check the water,” says Sam. "
+            }[how] + "How do you get out?",
+          choices: [
+            ["steps", "Steps", "Go up the steps"],
+            ["lift", "Pool lift", "Ride the pool lift up"],
+            ["help", "Ask Sam", "Ask Sam to help me out"]
+          ],
+          message: "Can you help me get out?"
+        };
       case "lift":
         return {
           words:
             {
-              out: "You sit on a bench with your towel. ",
-              ask: "“Every hour we rest and check the water,” says Sam. "
-            }[how] + "Your friend Sofia comes to swim. She uses the pool lift, but it has a cover on it today.",
+              steps: "You go up the steps and sit by the pool with your towel. ",
+              lift: "You ride the lift up and sit by the pool with your towel. Then a worker puts a cover on the lift for the break. ",
+              help: "Sam comes over and stays beside you while you get out. You sit by the pool with your towel. "
+            }[how] + "Your friend Sofia comes to swim. She uses the pool lift, but now it has a cover on it.",
           choices: [
             ["desk", "Front desk", "Go to the front desk with Sofia"],
             ["sofia", "Ask Sofia", "Ask Sofia what she wants to do"],
@@ -123,19 +139,33 @@ const poolDayTrip = (() => {
           message: "The pool lift has a cover on it."
         };
       case "desk":
+        if (how === "sofia")
+          return {
+            words: "“I want to swim, and the lift should be ready,” says Sofia. “I’ll ask at the desk myself.” What do you do?",
+            choices: [
+              ["lead", "With her", "Go to the desk with Sofia and let her talk"],
+              ["note", "Her note?", "Ask Sofia if she wants to show her note"],
+              ["bench", "Wait here", "Wait by the pool"]
+            ],
+            message: "Do you want me to come with you?"
+          };
         return {
-          words:
-            {
-              desk: "At the desk, the worker says, “Oh, we keep it covered.” ",
-              sofia:
-                "“I want to swim, and the lift should be ready,” says Sofia. You go to the desk with her. The worker says, “We keep it covered.” "
-            }[how] + "What do you say?",
+          words: "At the desk, the worker says, “Oh, we keep it covered.” What do you say?",
           choices: [
             ["say", "Say it", "Say the lift should be ready while the pool is open"],
             ["boss", "Manager", "Ask for the manager"],
-            ["note", "Sofia’s note", "Show the note Sofia wrote"]
+            ["note", "Her note?", "Ask Sofia if she wants to show her note"]
           ],
           message: "The lift should be ready while the pool is open."
+        };
+      case "kept":
+        return {
+          words: "“I’ll keep it,” says Sofia. “I’d rather say it myself.” What do you do?",
+          choices: [
+            ["lead", "With her", "Go to the desk with Sofia and let her talk"],
+            ["bench", "Wait here", "Wait by the pool"]
+          ],
+          message: "OK. I’m here if you want me."
         };
       case "done":
         return {
@@ -143,11 +173,13 @@ const poolDayTrip = (() => {
             steps: "You walk in one step at a time. The water is cool. Nia waves from the shallow end.",
             lift: "You sit on the lift seat and press the button. It lowers you into the water slowly.",
             break: "You sit on your towel and drink some water. Nia brings you a snack.",
-            shallow: "You stand in the shallow end. Your feet are on the floor, and your arms can rest.",
+            shallow: "You rest in the shallow end, where the water is low and the wall is close.",
             nia: "You swim slowly beside Nia, back toward the shallow end.",
             say: "The worker finds the key. The cover comes off, and Sofia swims with you.",
             boss: "The manager takes the cover off. “It should be ready all day,” she says. “Thanks for telling us.”",
-            note: "The worker reads the note and gets the key. Five minutes later, Sofia is in the water."
+            note: "“Sure,” says Sofia, and she hands the worker her note herself. The worker reads it and gets the key. Five minutes later, Sofia is in the water.",
+            lead: "At the desk, Sofia says, “The lift should be ready while the pool is open.” You stay beside her. The worker finds the key, and the cover comes off.",
+            bench: "You wait by the pool. Sofia talks to the desk herself, and soon she waves to you from the water."
           }[ending]
         };
     }
@@ -160,7 +192,9 @@ const poolDayTrip = (() => {
     if (step === "done" && id === "next") return { state: start((round + 1) % rounds.length) };
     if (!view(state).choices?.some(([key]) => key === id)) return { state, note: view(state).words };
     if (unsafe[step]?.[id]) return { state, note: unsafe[step][id] };
-    const next = { change: "rules", rules: "enter", splash: "tired", tired: "rest", whistle: "lift", lift: "desk" }[step];
+    // Asked about her note, Sofia decides. When she has said she'll ask herself, she keeps it.
+    if (step === "desk" && state.how === "sofia" && id === "note") return go("kept");
+    const next = { change: "rules", rules: "enter", splash: "tired", tired: "rest", whistle: "exit", exit: "lift", lift: "desk" }[step];
     return next ? go(next, { how: id }) : go("done", { ending: id });
   }
   return { rounds, unsafe, start, view, choose };

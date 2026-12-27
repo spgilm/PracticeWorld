@@ -66,7 +66,8 @@ function openLostKeys(round) {
   function atTheDoor({ step, how, ending }) {
     if (step === "bag") return outside() + me(170, "think") + bag(170);
     if (step === "who") return outside() + me(170, "think") + friend("Kofi", 560) + says("I can open that!", 560, 100);
-    if (step === "wait") return outside() + rect(596, 32, 112, 28, paper, 8) + words(652, 53, "Café →", 20) + me(170, "think") + bag(170);
+    if (step === "waiting")
+      return outside() + rect(596, 32, 112, 28, paper, 8) + words(652, 53, "Café →", 20) + me(170, "think") + bag(170);
     if (ending === "omar") return room("kitchen", "#b8c4a8") + me(200, "cup") + friend("Omar", 440, "cup");
     if (ending === "cafe")
       return (
@@ -78,7 +79,12 @@ function openLostKeys(round) {
   }
 
   /** Round 2: finding a locksmith, the price on the phone, and ID both ways. */
-  function aLocksmith({ step, ending }) {
+  /** Andre's text, in the corner once he has sent it. */
+  const quoteCard = quote => (quote ? sheet(8, 6, 176, 78, words(96, 36, "Andre’s text", 16) + words(96, 66, "$95 in all", 24)) : "");
+  /** Andre holding up his card with his photo. */
+  const card = x => rect(x, 150, 74, 50, paper, 6) + circle(x + 18, 170, 9, "#8a6a52") + line(`M${x + 34} 166h30M${x + 34} 182h24`, ink, 4);
+
+  function aLocksmith({ step, ending, omar, quote }) {
     if (step === "call") return outside({ time: "night", omars: true }) + me(170, "think") + friend("Omar", 500);
     if (step === "price")
       return (
@@ -90,21 +96,49 @@ function openLostKeys(round) {
           words(458, 150, "Main Street Locks", 34) + words(458, 200, "555-0142", 30) + words(458, 250, "Andre answered", 26)
         )
       );
+    if (step === "quote")
+      return (
+        outside({ time: "night" }) +
+        me(104, "think") +
+        bigPhone(
+          "Call",
+          teal,
+          words(458, 150, "Main Street Locks", 34) + words(458, 210, "$95 in all", 40) + words(458, 256, "at night", 26)
+        )
+      );
+    if (step === "written")
+      return (
+        outside({ time: "night" }) +
+        me(104, "think") +
+        bigPhone(
+          "Andre",
+          teal,
+          words(458, 130, "Main Street Locks", 28) + words(458, 180, "Open a door at night:", 26) + words(458, 236, "$95 in all", 40)
+        )
+      );
+    if (step === "wait") return outside({ time: "night" }) + quoteCard(quote) + me(170, "think") + rect(586, 128, 68, 52, "#ffe08a", 4);
+    const toolbox = rect(476, 300, 66, 40, "#b8352f", 6) + line("M492 300v-10h34v10", ink, 4),
+      neighbor = omar ? friend("Omar", 615) : "";
     if (step === "door")
       return (
         outside({ time: "night" }) +
+        quoteCard(quote) +
         me(170) +
         friend("Andre", 430) +
-        rect(476, 300, 66, 40, "#b8352f", 6) +
-        line("M492 300v-10h34v10", ink, 4) +
-        friend("Omar", 615) +
+        toolbox +
+        neighbor +
         says("Can I see your ID?", 430, 100)
       );
+    if (step === "his")
+      return outside({ time: "night" }) + quoteCard(quote) + me(170, "think") + friend("Andre", 430) + toolbox + neighbor + card(452);
+    if (ending === "no") return outside({ time: "night", omars: true }) + me(380) + friend("Omar", 520, "wave");
+    if (ending === "keep") return outside({ time: "night" }) + me(170) + friend("Andre", 600) + (omar ? friend("Omar", 470) : "");
     return (
       outside({ time: "night", mine: true }) +
+      quoteCard(quote) +
       me(170, "wave") +
       friend("Andre", 440) +
-      friend("Omar", 615) +
+      neighbor +
       sheet(584, 6, 128, 84, words(648, 60, "$95", 32))
     );
   }

@@ -126,8 +126,18 @@ function openPoolDay(round) {
   }
 
   /** Round 3: everybody out, a covered lift, and asking for it at the desk. */
-  function timeToGo({ step, ending }) {
+  function timeToGo({ step, how, ending }) {
     if (step === "whistle") return pool() + chair(560, 206, true) + swimmer("Player", 200) + swimmer("Nia", 340) + surface();
+    if (step === "exit")
+      return (
+        pool() +
+        line("M120 246V198Q120 186 132 186H150V246", "#8a959c", 7) +
+        [206, 220, 234].map(y => line(`M100 ${y}H180`, "#f2f7f9", 5)).join("") +
+        lift(470, false, true) +
+        chair(640, 206) +
+        swimmer("Player", 300) +
+        surface()
+      );
     if (step === "lift")
       return (
         deck() +
@@ -137,7 +147,11 @@ function openPoolDay(round) {
         person("Player", 150, 339, 243, true) +
         friend("Sofia", 560)
       );
+    if (step === "desk" && how === "sofia")
+      return deck() + lift(380, true) + me(150) + friend("Sofia", 560) + says("I’ll ask at the desk.", 560, 100);
+    if (step === "kept") return deck() + lift(380, true) + me(150) + friend("Sofia", 560) + says("I’ll say it myself.", 560, 100);
     if (step === "desk") return desk() + me(110) + friend("Sofia", 270);
+    if (ending === "lead") return desk() + me(110) + friend("Sofia", 270) + says("It should be ready.", 270, 100);
     if (ending === "note")
       return (
         desk() +

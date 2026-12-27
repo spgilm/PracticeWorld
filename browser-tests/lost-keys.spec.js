@@ -13,8 +13,10 @@ test("the window, a stranger, the price and the mat only get a reason, by touch"
   await expect(say).toContainText("Walt texts");
   await tap("next search yes");
   await expect(say).toContainText("Ask the price first");
-  await tap("cost his");
+  await tap("cost come alone his");
   await expect(say).toContainText("a card with his photo");
+  await tap("keep");
+  await expect(say).toContainText("You keep your ID");
   await tap("next walt mat");
   await expect(say).toContainText("first place someone would look");
   await tap("robin sign");
@@ -22,6 +24,6 @@ test("the window, a stranger, the price and the mat only get a reason, by touch"
 });
 test("the same keys by keyboard, ending at the hook",async({page})=>{
   const {keyboard,say}=await openTrip(page,"lost-keys","openLostKeys"), press=await keyboard();
-  await press("look robin omar next omar cost id next walt robin hook");
+  await press("look robin omar next omar cost come omar id next walt robin hook");
   await expect(say).toContainText("they’re right there");
 });

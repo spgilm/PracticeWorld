@@ -13,13 +13,13 @@ test("running, diving, the whistle and the covered lift, by touch",async({page})
   await expect(say).toContainText("Hold on to this");
   await tap("nia next one");
   await expect(say).toContainText("get out right away");
-  await tap("ask steps");
+  await tap("ask steps steps");
   await expect(say).toContainText("Sofia can’t use the steps");
   await tap("desk boss");
   await expect(say).toContainText("ready all day");
 });
-test("the same afternoon by keyboard, ending with Sofia’s note",async({page})=>{
+test("the same afternoon by keyboard, ending with Sofia asking for herself",async({page})=>{
   const {keyboard,say}=await openTrip(page,"pool-day","openPoolDay"), press=await keyboard();
-  await press("stall read steps next move wall break next out sofia note");
-  await expect(say).toContainText("Sofia is in the water");
+  await press("stall read steps next move wall break next out lift sofia note lead");
+  await expect(say).toContainText("You stay beside her");
 });

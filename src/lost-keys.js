@@ -1,6 +1,7 @@
 /**
- * lost-keys.js — Home from work with no keys. Who has a spare, where to wait, finding a locksmith who says the price first
- * and checks ID both ways, and, when the keys never turn up, a new lock, a spare with someone you trust and a way to remember.
+ * lost-keys.js — Home from work with no keys. Who has a spare, where to wait, finding a locksmith who says the price first,
+ * a quote you can turn down or ask for in writing, Omar to wait with you if you ask, ID both ways with Andre's first, and, when
+ * the keys never turn up, a new lock, a spare with someone you trust and a way to remember.
  * Four choices only get a reason: climbing in a window, letting a stranger open the door, saying "Just come" before the
  * price, and hiding a spare under the mat.
  */
@@ -19,7 +20,7 @@ const lostKeysTrip = (() => {
   /** Who comes with the spare key in round 1. */
   const helper = how => (how === "walt" ? "Walt" : "Robin");
 
-  function view({ step, how, ending }) {
+  function view({ step, how, ending, omar, quote }) {
     switch (step) {
       case "bag":
         return {
@@ -45,7 +46,7 @@ const lostKeysTrip = (() => {
           ],
           message: "I’m locked out. Can you help me get in?"
         };
-      case "wait":
+      case "waiting":
         return {
           words:
             {
@@ -85,20 +86,59 @@ const lostKeysTrip = (() => {
           ],
           message: "How much will it cost, all in?"
         };
-      case "door":
+      case "quote":
         return {
           words:
             {
               cost: "“It’s $95 in all, to open the door at night,” says Andre. ",
               extra: "“$95 in all. The night call is part of that,” says Andre. "
-            }[how] +
-            "Omar from next door comes out to wait with you. When Andre comes, he says, “Before I open it, can I see your ID? I need to know you live here.”",
+            }[how] + "Do you want him to come?",
           choices: [
-            ["id", "Show ID", "Show my ID card"],
-            ["his", "Your ID?", "Ask to see his ID too"],
-            ["vouch", "Omar says", "Omar tells him I live here"]
+            ["come", "Yes, come", "Say yes, and he comes"],
+            ["text", "Text it", "Ask him to text me the price first"],
+            ["no", "No, thanks", "Say no and hang up"]
           ],
-          message: "Can I see your ID too?"
+          message: "Can you text me the price?"
+        };
+      case "written":
+        return {
+          words: "Andre texts: “Main Street Locks. Open a door at night: $95 in all.” Do you want him to come?",
+          choices: [
+            ["come", "Yes, come", "Say yes, and he comes"],
+            ["no", "No, thanks", "Say no and hang up"]
+          ],
+          message: "Yes, please come."
+        };
+      case "wait":
+        return {
+          words: "“See you in 30 minutes,” says Andre. Omar’s light is on next door.",
+          choices: [
+            ["omar", "Ask Omar", "Ask Omar to wait with me"],
+            ["alone", "Wait here", "Wait by my door"]
+          ],
+          message: "Can you wait with me?"
+        };
+      case "door":
+        return {
+          words:
+            (omar ? "Omar comes out to wait with you. " : "") +
+            "When Andre comes, he says, “Before I open it, can I see your ID? I need to know you live here.”",
+          choices: [
+            ["id", "My ID", "Show my ID card"],
+            ["his", "Andre’s ID", "Ask to see Andre’s ID first"],
+            ...(omar ? [["vouch", "Omar says", "Omar tells him I live here"]] : [])
+          ],
+          message: "Can I see your ID first?"
+        };
+      case "his":
+        return {
+          words: "Andre shows you a card with his photo and the shop’s name. “Now can I see yours?” he asks.",
+          choices: [
+            ["mine", "Show mine", "Show my ID card"],
+            ["keep", "Keep it", "Keep my ID to myself"],
+            ...(omar ? [["vouch", "Omar says", "Omar tells him I live here"]] : [])
+          ],
+          message: "Here is my ID."
         };
       case "tell":
         return {
@@ -145,8 +185,10 @@ const lostKeysTrip = (() => {
             omar: `Omar makes you a cup of tea. Then ${helper(how)} knocks, opens your door, and you’re home.`,
             cafe: `You wait by the café window with a hot drink. ${helper(how)} texts “Here!”, and soon you’re home.`,
             step: `You zip your coat and wait. ${helper(how)} comes up the path and opens the door. You’re home.`,
-            id: "Andre checks your card and opens the door in two minutes. The bill says $95, just like he said.",
-            his: "Andre shows you a card with his photo and the shop’s name. Then he checks yours and opens the door. The bill says $95.",
+            no: "You say “No, thanks” and hang up. Nobody comes, and you pay nothing. Omar says you can wait at his place until Walt calls back.",
+            id: `Andre checks your card and opens the door in two minutes. The bill says $95, just like ${quote ? "his text" : "he said"}.`,
+            mine: `Now you’ve both seen an ID. Andre opens the door in two minutes. The bill says $95, just like ${quote ? "his text" : "he said"}.`,
+            keep: `You keep your ID. Andre can’t open a door without knowing it’s yours, so he goes, and you don’t pay anything. You wait ${omar ? "at Omar’s" : "in the café"} until Walt calls back.`,
             vouch: "“I’m Omar, from next door. This is my neighbor’s home.” Andre opens the door. The bill says $95.",
             hook: "You hang your keys on the hook as soon as you come in. In the morning, they’re right there.",
             clip: "You clip your keys inside your bag. Now they can’t fall out.",
@@ -163,7 +205,15 @@ const lostKeysTrip = (() => {
     if (step === "done" && id === "next") return { state: start((round + 1) % rounds.length) };
     if (!view(state).choices?.some(([key]) => key === id)) return { state, note: view(state).words };
     if (unsafe[step]?.[id]) return { state, note: unsafe[step][id] };
-    const next = { bag: "who", who: "wait", call: "price", price: "door", tell: "spare", spare: "remember" }[step];
+    // Round 2: a price on the phone that can be turned down, a written quote, Omar only if asked, and Andre's ID first.
+    if (step === "quote" || step === "written") {
+      if (id === "no") return go("done", { ending: "no" });
+      if (id === "text") return go("written", { quote: true });
+      return go("wait");
+    }
+    if (step === "wait") return go("door", { omar: id === "omar" });
+    if (step === "door" && id === "his") return go("his");
+    const next = { bag: "who", who: "waiting", call: "price", price: "quote", tell: "spare", spare: "remember" }[step];
     return next ? go(next, { how: id }) : go("done", { ending: id });
   }
   return { rounds, unsafe, start, view, choose };

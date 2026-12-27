@@ -20,13 +20,27 @@ const { labelBox, badge } = require("../src/ui-hobby-play.js");
 const TRIPS = {
   lostKeys: {
     open: "openLostKeys",
-    presses: "look robin omar next omar cost id next walt robin hook",
-    also: ["think walt cafe next search extra his next robin box clip", "look robin step next robin cost vouch next wait robin sign"]
+    presses: "look robin omar next omar cost come omar id next walt robin hook",
+    also: [
+      "think walt cafe next search extra text come alone his mine next robin box clip",
+      "look robin step next robin cost come omar his vouch next wait robin sign",
+      "look robin step next search cost no",
+      "look robin step next omar extra text no",
+      "look robin step next omar cost come alone his keep",
+      "look robin step next omar cost come omar his keep"
+    ]
   },
   poolDay: {
     open: "openPoolDay",
-    presses: "stall read steps next move wall break next out desk say",
-    also: ["family ask lift next ask float shallow next ask sofia boss", "home read steps next sam wave nia next out sofia note"]
+    presses: "stall read steps next move wall break next out steps desk say",
+    also: [
+      "family ask lift next ask float shallow next ask lift sofia lead",
+      "home read steps next sam wave nia next out help sofia note lead",
+      "stall read steps next move wall break next out lift desk note",
+      "stall read steps next move wall break next ask steps sofia bench",
+      "stall read steps next move wall break next out help desk boss",
+      "stall read steps next move wall break next out steps sofia note bench"
+    ]
   },
   powerOut: {
     open: "openPowerOut",

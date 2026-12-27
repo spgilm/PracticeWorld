@@ -27,8 +27,22 @@ test("a splash, tired arms and a rest can all be handled without speaking",()=>{
 });
 test("Sofia decides, and the lift should be ready while the pool is open",()=>{
   assert.match(unsafe.lift.steps,/ready while the pool is open/);
-  assert.match(view(take(start(2),"out sofia")).words,/the lift should be ready/);
+  assert.match(view(take(start(2),"out steps sofia")).words,/the lift should be ready/);
   const ends=new Set(reach(2).filter(s=>s.step==="done").map(s=>s.ending));
-  assert.deepEqual([...ends].sort(),["boss","note","say"]);
+  assert.deepEqual([...ends].sort(),["bench","boss","lead","note","say"]);
+});
+test("Sofia can ask herself, and her note is hers to show or keep (506, 507)",()=>{
+  const lead=take(start(2),"out lift sofia lead");
+  assert.equal(lead.ending,"lead"); assert.match(view(lead).words,/Sofia says/); assert.match(view(lead).words,/You stay beside her/);
+  const kept=take(start(2),"out lift sofia note");
+  assert.equal(kept.step,"kept"); assert.match(view(kept).words,/I’ll keep it/);
+  assert.deepEqual(view(kept).choices.map(([id])=>id),["lead","bench"]);
+  assert.match(view(take(start(2),"out lift sofia note bench")).words,/Sofia talks to the desk herself/);
+  assert.match(view(take(start(2),"out lift desk note")).words,/hands the worker her note herself/);
+});
+test("there are three ways out of the water, and no ending asks the player to stand (510)",()=>{
+  for(const way of ["steps","lift","help"]) for(const first of ["out","ask"]) assert.equal(take(start(2),first+" "+way).step,"lift");
+  assert.match(view(take(start(2),"out lift")).words,/puts a cover on the lift/);
+  for(const round of [0,1,2]) for(const end of reach(round).filter(s=>s.step==="done")) if(end.ending!=="steps") assert.doesNotMatch(view(end).words,/\bstand/,end.ending);
 });
 test("a press that isn’t offered changes nothing",()=>walk.strayPress(1,"dive"));
