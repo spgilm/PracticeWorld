@@ -110,7 +110,7 @@ test("someone who acts on a button must be there, and a bench can’t cross a se
   assert.match(lap(player+bench),/across the seated player/);
   assert.match(lap(player+bench,"power-chair"),/across the seated player/);
   assert.equal(lap(bench+player),"");
-  assert.equal(lap(player+bench,undefined),"");
+  assert.equal(lap(player+bench,"walking"),"");
   assert.equal(lap(player+bench.replace("fill=",'opacity=".3" fill=')),"");
   assert.equal(lap(player+bench,"wheelchair","A car the player rides in"),"");
 });
