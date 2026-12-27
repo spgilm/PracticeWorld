@@ -76,3 +76,10 @@ test("the first payment carries over to a different washer, and Again resets the
   assert.equal(L.view(done).last,true);
   assert.deepEqual(follow(done,"next"),L.start());
 });
+test("the player’s striped clothes are drawn wherever they are, and nobody else’s are (887)",()=>{
+  const steps=require("../scripts/draw-steps.js").walk("laundryTrip");
+  const mine=w=>{ const s=steps.find(x=>x.words.startsWith(w)); assert.ok(s,w); return (s.art.match(/<!--prop:mine-->/g)||[]).length; };
+  for(const w of ["You need an empty washer","Your clothes are in. This washer","The wash is done","Your clothes are warm and dry","Your clothes are in washer 4"]) assert.ok(mine(w)>0,w);
+  for(const w of ["All the washers are full","Ray moves the clothes to a basket"]) assert.equal(mine(w),0,w);
+  assert.match(steps.find(x=>x.words.startsWith("The wash is done")).art,/<!--prop:mine-->[^]*?stroke="white"/);
+});

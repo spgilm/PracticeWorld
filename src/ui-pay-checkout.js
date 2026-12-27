@@ -1,4 +1,4 @@
-/** ui-pay-checkout.js — Join the line, pay and read a receipt at Mei's checkout. */
+/** ui-pay-checkout.js — Join the line, pay and read a receipt at Mei's checkout. Only what was paid for goes in the bag, and the receipt stays in Mei's hand until the player takes it. */
 function openPayCheckout() {
   "use strict";
   const C = checkoutTrip,
@@ -80,7 +80,7 @@ function openPayCheckout() {
         '<ellipse cy="-24" rx="12" ry="15" fill="#f8cf93"/><path d="M0 -37Q9 -25 -2 -11" stroke="#754222" stroke-width="4" fill="none"/>',
       shampoo: rect(-11, -68, 22, 20, "#464269") + rect(-20, -57, 40, 57, "#7764ad", 12) + rect(-13, -42, 26, 25, "#d9edff")
     };
-    return `<g transform="translate(${x} ${y}) scale(${scale})" stroke="${ink}" stroke-width="1.4">${art[id]}</g>`;
+    return `<g transform="translate(${x} ${y}) scale(${scale})" stroke="${ink}" stroke-width="1.4"><!--item:${id}-->${art[id]}</g>`;
   }
   /** Paper with each charge on its own line, including both copies of the milk. */
   function slip(lines) {
@@ -114,11 +114,13 @@ function openPayCheckout() {
     `<path d="M${x - 66} ${y - 38}H${x + 66}L${x + 54} ${y + 12}Q${x} ${y + 18} ${x - 54} ${y + 12}Z" fill="#b8433a" stroke="${ink}" stroke-width="4"/>` +
     [-30, 0, 30].map(d => rect(x + d - 5, y - 26, 10, 28, "#8c2f28", 3)).join("") +
     `<path d="M${x - 52} ${y - 38}Q${x} ${y - 122} ${x + 52} ${y - 38}" fill="none" stroke="${ink}" stroke-width="7"/>`;
-  /** The packed bag in the player's hand, with the receipt in it. */
-  const carried =
+  /** The packed bag in the player's hand: only what they paid for, and the receipt they took. */
+  const carried = items =>
     '<g transform="translate(338 345) scale(.62)">' +
-    rect(10, -172, 54, 70, "#fffaf0", 3) +
-    [-156, -142, -128].map(y => rect(19, y, 36, 5, ink, 2)).join("") +
+    "<!--receipt:taken-->" +
+    items.map((id, i) => product(id, -44 + i * 40, -116, 0.95)).join("") +
+    rect(50, -176, 50, 70, "#fffaf0", 3) +
+    [-160, -146, -132].map(y => rect(58, y, 34, 5, ink, 2)).join("") +
     rect(-72, -125, 144, 125, "#f7ca82") +
     '<path d="M-40 -106v-25a40 37 0 0 1 80 0v25" fill="none" stroke="#724629" stroke-width="9"/></g>';
   /** Whoever waits with the player. The people who were in front are gone when it is the player's turn. */
@@ -179,14 +181,18 @@ function openPayCheckout() {
           rect(495, 206, 179, 50, "#bfe9db") +
           text(584, 248, 43, "••••") +
           '<path d="M532 271V302Q532 330 583 344Q634 330 634 302V271L583 260Z" fill="#f6c459" stroke="#18364a" stroke-width="5"/><path d="M562 300l14 13 28-33" fill="none" stroke="#18364a" stroke-width="9"/>';
-      if (step === "done") front = carried;
+      if (step === "done") front = carried(v.items);
+      // Mei packs only what was paid for, and holds out the receipt until the player takes it.
       if (step === "bag")
         front =
+          v.items.map((id, i) => product(id, 430 + i * 45, 226, 0.8)).join("") +
           rect(403, 217, 144, 125, "#f7ca82") +
           '<path d="M435 236v-25a40 37 0 0 1 80 0v25" fill="none" stroke="#724629" stroke-width="9"/>' +
-          rect(563, 190, 113, 153, "#fffaf0") +
-          [0, 1, 2, 3].map(i => rect(579, 208 + i * 22, 80, 5, ink)).join("") +
-          text(618, 324, 25, C.money(v.total));
+          "<!--receipt:offered-->" +
+          rect(572, 92, 62, 96, ink, 4) +
+          rect(575, 95, 56, 90, "#fffaf0", 3) +
+          [0, 1, 2].map(i => rect(583, 108 + i * 15, 40, 4, ink, 2)).join("") +
+          text(603, 175, 15, C.money(v.total));
     }
     return back + queue + player + sign + front;
   }

@@ -533,7 +533,7 @@ A file named `ui-….js` draws screens. The others hold rules, words or pictures
 | File | What it is |
 | --- | --- |
 | [laundry-trip.js](../src/laundry-trip.js) | Choose a washer, look after your clothes and ask Ray for help. No timers or charges. |
-| [ui-laundry-trip.js](../src/ui-laundry-trip.js) | Match the washer, clothes, soap, card and counter to touch and switch choices. |
+| [ui-laundry-trip.js](../src/ui-laundry-trip.js) | Match the washer, clothes, soap, card and counter to touch and switch choices. The player's clothes are striped everywhere they go. |
 
 ### `lendMoney`
 
@@ -603,7 +603,7 @@ A file named `ui-….js` draws screens. The others hold rules, words or pictures
 | File | What it is |
 | --- | --- |
 | [pay-checkout.js](../src/pay-checkout.js) | Three trips to Mei's checkout. All money is fictional and counted in cents. |
-| [ui-pay-checkout.js](../src/ui-pay-checkout.js) | Join the line, pay and read a receipt at Mei's checkout. |
+| [ui-pay-checkout.js](../src/ui-pay-checkout.js) | Join the line, pay and read a receipt at Mei's checkout. Only what was paid for goes in the bag, and the receipt stays in Mei's hand until the player takes it. |
 
 ### Paint studio (`paintStudio`)
 

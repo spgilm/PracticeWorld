@@ -1,4 +1,4 @@
-/** ui-laundry-trip.js — Match the washer, clothes, soap, card and counter to touch and switch choices. */
+/** ui-laundry-trip.js — Match the washer, clothes, soap, card and counter to touch and switch choices. The player's clothes are striped everywhere they go. */
 function openLaundryTrip() {
   "use strict";
   const L = laundryTrip,
@@ -56,18 +56,26 @@ function openLaundryTrip() {
     sceneWithPeople("laundromat", "laundry-room", [], { phase: "day", season: "none" }).innerHTML + rect(0, 358, 720, 78, "#e7e1d6", 0);
   const clothes =
     '<path d="M-30 8Q-29 -20 -13 -9Q0 -37 16 -9Q34 -7 28 12Q3 27 -30 8" fill="#db6748"/><path d="M-29 7Q-14 -8 5 1Q15 -9 29 7Q26 29 0 30Q-22 28 -29 7" fill="#ffc44d"/>';
+  /** The player's own clothes: blue with white stripes, so they can be told apart by shape too, even in gray. */
+  const mine =
+    "<!--prop:mine-->" +
+    '<path d="M-30 8Q-29 -20 -13 -9Q0 -37 16 -9Q34 -7 28 12Q3 27 -30 8" fill="#2f6f8f"/><path d="M-29 7Q-14 -8 5 1Q15 -9 29 7Q26 29 0 30Q-22 28 -29 7" fill="#4a8fb0"/>' +
+    '<path d="M-24 10l14 -14M-10 18l18 -18M6 22l16 -16M-14 -4l10 -10" stroke="white" stroke-width="4" stroke-linecap="round"/>';
   const spin =
     '<path d="M-25 4Q-8 -11 9 2Q20 8 27 1Q23 29 0 28Q-21 28 -25 4" fill="#56b7d1"/><path d="M-21 6A21 21 0 1 1 16 13L6 12M16 13L18 2" stroke="white" fill="none" stroke-width="5" stroke-linecap="round"/>';
   /** Shapes, motion marks and numbers work even when someone cannot tell the colors apart. */
   function machine(status, n, active) {
     const filled = ["full", "mine", "washed"].includes(status),
-      stopped = status === "stuck";
+      stopped = status === "stuck",
+      yours = status === "mine" || status === "washed";
     const inside = stopped
       ? text(0, 16, "!", 49)
       : status === "running"
         ? spin
         : filled
-          ? clothes
+          ? yours
+            ? mine
+            : clothes
           : '<path d="M-18 -5A19 19 0 0 1 5 -19" stroke="white" stroke-width="6" fill="none" stroke-linecap="round"/>';
     return at(
       63 + 116 * (n - 1),
@@ -95,16 +103,25 @@ function openLaundryTrip() {
     [-76, 39].map(x => rect(x, -6, 37, 70, ink, 15) + rect(x + 7, 0, 23, 57, gold, 9)).join("");
   const bankCard =
     rect(0, 0, 152, 91, ink, 10) + rect(7, 7, 138, 77, "#178680") + rect(7, 21, 138, 16, ink, 0) + rect(21, 51, 32, 19, gold);
-  const folded = [0, 1, 2]
-    .map(i => rect(-68, -25 + i * 21, 136, 23, ["#d06c50", "#20645e", gold][i], 8) + rect(-55, -19 + i * 21, 83, 4, white))
-    .join("");
-  /** A basket on the floor holds folded clothes or a loose load. */
-  function basket(isFolded) {
+  /** The player's clothes folded: the same blue and stripes as in the basket and the washer. */
+  const folded =
+    "<!--prop:mine-->" +
+    [0, 1, 2]
+      .map(
+        i =>
+          rect(-68, -25 + i * 21, 136, 23, ["#2f6f8f", "#4a8fb0", "#2f6f8f"][i], 8) +
+          [-48, -24, 0, 24, 48]
+            .map(x => `<path d="M${x - 6} ${-6 + i * 21}l12 -14" stroke="white" stroke-width="3.5" stroke-linecap="round"/>`)
+            .join("")
+      )
+      .join("");
+  /** A basket on the floor holds folded clothes or a loose load: the player's, or someone else's that Ray moved. */
+  function basket(isFolded, yours = true) {
     return at(
       642,
       286,
       '<path d="M-62 -6L-53 45Q-51 53 -37 53H37Q51 53 53 45L62 -6Z" fill="#e8c18a" stroke="#5a402a" stroke-width="5"/>' +
-        at(0, -32, isFolded ? folded : clothes, isFolded ? 0.82 : 1.8) +
+        at(0, -32, isFolded ? folded : yours ? mine : clothes, isFolded ? 0.82 : 1.8) +
         rect(-68, -12, 136, 17, "#704633") +
         [-40, -20, 0, 20, 40].map(x => rect(x - 5, 13, 10, 26, "#99734b")).join("")
     );
@@ -139,10 +156,13 @@ function openLaundryTrip() {
         rect(481, 9, 116, 106, gold, 14) +
         disk(539, 62, 42, ink) +
         disk(539, 62, 33, "#c8e4e9") +
+        at(539, 62, mine, 0.9) +
         '<path d="M539 305V251M514 274L539 249L564 274" stroke="#16344c" stroke-width="13" stroke-linecap="round" fill="none"/>';
     if (step === "dry" || (!withRay && step === "done")) art += basket(state.folded);
     if (step === "dry") art += at(123, 223, folded);
-    if (step === "free") art += basket(false);
+    if (step === "free") art += basket(false, false);
+    // The player's own basket waits by the washers while they choose one.
+    if (step === "choose") art += basket(false);
     if (step === "stuck") art += at(425, 247, bankCard);
     if (step === "busy" || step === "stuck")
       art +=

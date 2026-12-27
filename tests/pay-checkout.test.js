@@ -56,3 +56,17 @@ test("one extra milk costs four dollars and it is fine to go home",()=>{
   assert.match(C.view(follow(state,"home")).words,/another day/);
   for(const route of ["show take","home"]) assert.deepEqual(follow(state,route+" next"),C.start());
 });
+test("only what was paid for goes in the bag, and the receipt is Mei’s until the player takes it (888, 889)",()=>{
+  const steps=require("../scripts/draw-steps.js").walk("payCheckout");
+  const has=(s,mark)=>s.art.includes("<!--"+mark+"-->");
+  const bag=steps.find(s=>s.words==="Take your bag and receipt.");
+  for(const id of ["bread","milk","soup"]) assert.ok(has(bag,"item:"+id),id);
+  assert.ok(has(bag,"receipt:offered")); assert.ok(!has(bag,"receipt:taken"));
+  for(const s of steps.filter(s=>/How do you want to pay|PIN|You get \$/.test(s.words))) assert.ok(!/<!--receipt:/.test(s.art),s.words);
+  assert.ok(has(steps.find(s=>s.words==="You have your bag and receipt."),"receipt:taken"));
+  for(const [removed,kept] of [["chicken",["coffee","shampoo"]],["coffee",["chicken","shampoo"]],["shampoo",["chicken","coffee"]]]){
+    const done=steps.find(s=>/^You paid \$\d+\. You have/.test(s.words)&&!has(s,"item:"+removed)&&kept.every(id=>has(s,"item:"+id)));
+    assert.ok(done,"a bag without "+removed);
+  }
+  for(const s of steps.filter(s=>/^You paid \$\d+\. You have/.test(s.words))) assert.equal((s.art.match(/<!--item:/g)||[]).length,2,s.words);
+});

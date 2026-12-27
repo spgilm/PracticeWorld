@@ -37,7 +37,7 @@ const checkoutTrip = (() => {
         : round === 2
           ? "You got " + money(refund) + " back. You paid " + money(total) + "."
           : round === 1
-            ? "You paid " + money(total) + ". You have " + money(change) + " left."
+            ? "You paid " + money(total) + ". You have " + money(change) + " left. You take your bag and receipt."
             : "You have your bag and receipt."
     }[step];
     return { items, total, change, refund, words, last: round === rounds.length - 1 };
