@@ -58,15 +58,15 @@ function openLostKeys(round) {
     rect(490, 100, 130, 240, green, 4) +
     circle(504, 230, 7, gold) +
     (sign ? rect(510, 130, 90, 54, paper, 6) + words(555, 165, "Keys?", 22) : "") +
-    rect(370, 150, 80, 14, "#7a5a3c", 5) +
-    line("M390 164v14M430 164v14", ink, 4) +
-    (keysOnHook ? key(392, 196) : "");
+    rect(398, 150, 64, 14, "#7a5a3c", 5) +
+    line("M412 164v14M448 164v14", ink, 4) +
+    (keysOnHook ? key(414, 196) : "");
 
   /** Round 1: no keys, a stranger's offer, and somewhere warm to wait. */
   function atTheDoor({ step, how, ending }) {
     if (step === "bag") return outside() + me(170, "think") + bag(170);
     if (step === "who") return outside() + me(170, "think") + friend("Kofi", 560) + says("I can open that!", 560, 100);
-    if (step === "wait") return outside() + rect(600, 40, 104, 40, paper, 8) + words(652, 68, "Café →", 22) + me(170, "think") + bag(170);
+    if (step === "wait") return outside() + rect(596, 32, 112, 28, paper, 8) + words(652, 53, "Café →", 20) + me(170, "think") + bag(170);
     if (ending === "omar") return room("kitchen", "#b8c4a8") + me(200, "cup") + friend("Omar", 440, "cup");
     if (ending === "cafe")
       return (
@@ -84,22 +84,27 @@ function openLostKeys(round) {
       return (
         outside({ time: "night" }) +
         me(104, "think") +
-        bigPhone("Call", teal, words(458, 150, "Main Street Locks", 34) + words(458, 200, "555-0142", 30) + words(458, 250, "Calling…", 26))
+        bigPhone(
+          "Call",
+          teal,
+          words(458, 150, "Main Street Locks", 34) + words(458, 200, "555-0142", 30) + words(458, 250, "Andre answered", 26)
+        )
       );
     if (step === "door")
       return (
         outside({ time: "night" }) +
         me(170) +
-        friend("Andre", 470) +
-        rect(520, 300, 70, 40, "#b8352f", 6) +
-        line("M538 300v-10h34v10", ink, 4) +
-        says("Can I see your ID?", 470, 100)
+        friend("Andre", 430) +
+        rect(476, 300, 66, 40, "#b8352f", 6) +
+        line("M492 300v-10h34v10", ink, 4) +
+        friend("Omar", 615) +
+        says("Can I see your ID?", 430, 100)
       );
     return (
       outside({ time: "night", mine: true }) +
       me(170, "wave") +
-      friend("Andre", ending === "vouch" ? 440 : 470) +
-      (ending === "vouch" ? friend("Omar", 610) : "") +
+      friend("Andre", 440) +
+      friend("Omar", 615) +
       sheet(584, 6, 128, 84, words(648, 60, "$95", 32))
     );
   }
@@ -113,8 +118,9 @@ function openLostKeys(round) {
         friend("Walt", 470) +
         sheet(548, 6, 164, 84, key(580, 48) + rect(636, 34, 60, 30, paper, 6) + words(666, 56, "Apt 4", 16))
       );
-    if (step === "spare") return outside({ time: "day", box: true }) + me(170) + key(206, handY + 16) + friend("Robin", 560);
-    if (step === "remember") return entry() + me(220, "think") + bag(220) + (how === "box" ? "" : friend("Robin", 360));
+    if (step === "spare")
+      return outside({ time: "day", box: true }) + me(170) + key(206, handY + 16) + key(214, handY + 34) + friend("Robin", 560);
+    if (step === "remember") return entry() + me(220, "think") + bag(220) + (how === "box" ? "" : friend("Robin", 334));
     if (ending === "hook") return entry(false, true) + me(220, "wave");
     if (ending === "clip") return entry() + me(220, "wave") + bag(220) + key(238, handY + 30);
     return entry(true) + me(220, "wave") + bag(220);

@@ -91,7 +91,8 @@ const lostKeysTrip = (() => {
             {
               cost: "“It’s $95 in all, to open the door at night,” says Andre. ",
               extra: "“$95 in all. The night call is part of that,” says Andre. "
-            }[how] + "When he comes, he says, “Before I open it, can I see your ID? I need to know you live here.”",
+            }[how] +
+            "Omar from next door comes out to wait with you. When Andre comes, he says, “Before I open it, can I see your ID? I need to know you live here.”",
           choices: [
             ["id", "Show ID", "Show my ID card"],
             ["his", "Your ID?", "Ask to see his ID too"],

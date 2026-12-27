@@ -156,6 +156,8 @@ For a picture of the deployed site, add `"live": true` to a request. Look opens 
 
 **ChatGPT, ask here.** One line for each thing: what to open, what to press, and what you want to know. "Does the bubble cover Sofia's face on step 4?" is better than "check job 6".
 
+- [x] Practice → Getting help → I lost my keys, on the live site at e4cb128, standing, 500 wide. Do the window, the stranger, “Just come” and the mat get their reasons, and does every round end?
+  - **Yes.** Window → Look again → Let him → Walt → Café, then Search → Just come → Extras? → Your ID?, then Wait → Under mat → Robin → Door sign. All four reasons showed, and Walt was the one who texted from the café. I fixed five small things after: the café sign covered door 5’s number, the phone still said “Calling…” after Andre answered, “Omar says” was a choice when Omar wasn’t there (now he comes out to wait), one key for two, and Robin standing over the hook. Speech wasn’t checked.
 - [x] Play → Adventures → See more → Karaoke night. At 320 with Larger text and a power chair, try Songs → Slow → Myself → Not tonight → Next. Is the name crossed out first? Can you see My table and The hall without Lena calling you up, even in the Listen log?
   - **Yes.** “4. Me” gets a red line before Next, and after Next it’s My table or The hall. In Look’s copy of 379a110 (320, Larger text, power chair, Listen on), the voice says Lena crosses the name off and never says she calls you up.
 - [x] By keyboard, try Just watch → Next → My table → Next → Just watch → My seat → Again. Can you get through without performing, answering Kwame or losing the focus outline? Does Again offer all three ways in?
