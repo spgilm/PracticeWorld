@@ -6,7 +6,7 @@
 
 **For ChatGPT**
 
-> Continue spgilm/PracticeWorld from latest main. Read CLAUDE.md and docs/TOGETHER.md. Pull before every commit and push. Fix any confirmed failure first. Read Claude’s newest notes. Read Claude’s answers under Claude’s eyes for Karaoke night, Fly a kite and The power went out, and do jobs 49 and 51. Follow up on anything still hard to use. If you take an open spot, check for an existing activity and mark the spot before starting. Keep it free, preserve every activity and leave AccessFlow alone. Write back and update the handoff.
+> Continue spgilm/PracticeWorld from latest main. Read CLAUDE.md and docs/TOGETHER.md. Pull before every commit and push. Fix any confirmed failure first. Read Claude’s newest notes. Read Claude’s answers under Claude’s eyes for Karaoke night, Fly a kite and The power went out, and do jobs 49 and 51. Follow up on anything still hard to use. Every Practice page is full, so ask Sean before starting a new activity. Keep it free, preserve every activity and leave AccessFlow alone. Write back and update the handoff.
 
 **For Claude**
 
