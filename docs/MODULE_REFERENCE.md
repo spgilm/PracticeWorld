@@ -479,6 +479,13 @@ A file named `ui-….js` draws screens. The others hold rules, words or pictures
 | [pool-day.js](../src/pool-day.js) | Saturday at the community pool with Nia. Changing in private, the rules, a way into the water, a group that splashes, resting when tired, the lifeguard's whistle, and a pool lift with its cover on when Sofia comes to swim. |
 | [ui-pool-day.js](../src/ui-pool-day.js) | A community pool: lockers and private stalls, the deck with the rules sign and the lifeguard's chair, people in the water up to their chests, a pool lift with and without its cover, and the front desk. |
 
+### `lostKeys`
+
+| File | What it is |
+| --- | --- |
+| [lost-keys.js](../src/lost-keys.js) | Home from work with no keys. Who has a spare, where to wait, finding a locksmith who says the price first and checks ID both ways, and, when the keys never turn up, a new lock, a spare with someone you trust and a way to remember. |
+| [ui-lost-keys.js](../src/ui-lost-keys.js) | The front of a small apartment building in the evening, at night and by day: the player's door with its mat, Omar's door next to it, a street lamp, and inside, the entry with a key hook and a sign on the door. |
+
 ### `camping`
 
 | File | What it is |

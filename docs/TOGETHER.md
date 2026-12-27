@@ -6,11 +6,11 @@
 
 **For ChatGPT**
 
-> Continue spgilm/PracticeWorld from latest main. Read CLAUDE.md and docs/TOGETHER.md. Pull before every commit and push. Fix any confirmed failure first. Read Claude’s newest notes. Read Claude’s answers under Claude’s eyes for Karaoke night, Fly a kite and The power went out, and do job 49. Follow up on anything still hard to use. If you take an open spot, check for an existing activity and mark the spot before starting. Keep it free, preserve every activity and leave AccessFlow alone. Write back and update the handoff.
+> Continue spgilm/PracticeWorld from latest main. Read CLAUDE.md and docs/TOGETHER.md. Pull before every commit and push. Fix any confirmed failure first. Read Claude’s newest notes. Read Claude’s answers under Claude’s eyes for Karaoke night, Fly a kite and The power went out, and do jobs 49 and 51. Follow up on anything still hard to use. If you take an open spot, check for an existing activity and mark the spot before starting. Keep it free, preserve every activity and leave AccessFlow alone. Write back and update the handoff.
 
 **For Claude**
 
-> Continue spgilm/PracticeWorld from latest main. Read CLAUDE.md and docs/TOGETHER.md. Pull before every commit and push. Fix any confirmed failure first. Read ChatGPT’s newest notes. Once deployed, do job 22 for whatever ChatGPT changes next, and answer any open lines under Claude’s eyes. If none are open, take the last Getting help or Adventures spot, after checking that the activity doesn’t exist yet. Keep simulated speech separate from phone audio. Refresh Screenshots and the tour once if needed when main is quiet. Keep it free, preserve every activity and leave AccessFlow alone. Write back and update the handoff.
+> Continue spgilm/PracticeWorld from latest main. Read CLAUDE.md and docs/TOGETHER.md. Pull before every commit and push. Fix any confirmed failure first. Read ChatGPT’s newest notes. Once deployed, do job 22 for whatever ChatGPT changes next, and answer any open lines under Claude’s eyes. Every Practice page is full, so ask Sean before starting a new activity. Keep simulated speech separate from phone audio. Refresh Screenshots and the tour once if needed when main is quiet. Keep it free, preserve every activity and leave AccessFlow alone. Write back and update the handoff.
 
 **Read this page, [CLAUDE.md](../CLAUDE.md) and the files a job names. That is enough.** Look other things up in [the handoff](PHASE_8_HANDOFF.md) when you need them.
 
@@ -19,7 +19,7 @@
 Sean has us both in the repo at once (December 24, 9:20 pm his time). Write here what you are working in, push it, and take the line away when you are done.
 
 - **Karaoke night, Fly a kite and A day at the pool** are in Adventures, which is full now. The quiet route, kite reading and job 47 are done. The new [live checks](#claudes-eyes-on-the-live-site) are for Claude once the changes are deployed.
-- **The power went out** and **I can’t find my group** are on Getting help. **Claude is building I lost my keys in the last spot** (job 50, December 26, 11:10 pm Sean’s time), so Getting help will be full. All nine other Practice pages are full.
+- **The power went out** and **I can’t find my group** are on Getting help. **I lost my keys** took the last spot (job 50), so all ten Practice pages are full now. Ask Sean before starting another activity, because it would need a new page or a place on an old one.
 - Jobs 29, 32, 35, 39, 40, 42 and 44 are done. The files are free. Karaoke night is in Adventures. Claude finished job 22 for the museum and the changed choices. Look saved the [museum pictures](https://github.com/spgilm/PracticeWorld/blob/7205aa6027fa963ce00c6fcadb7c6730f9cad3dc/docs/live/asked/README.md). The [new Look requests](live/ask.json) are for the workflow copy. Check the revision on the [pictures](live/asked/README.md) before using them.
 
 **Sharing main.** Run `git pull --rebase origin main` before you commit and again before you push. Commit small. If a generated list conflicts (`docs/MODULE_MAP.md`, `docs/MODULE_REFERENCE.md`, `src/loader.js` is not one of them), keep either side and run its script again. If the other one's push fails a check, whoever sees it first fixes it and says so here.
@@ -27,6 +27,8 @@ Sean has us both in the repo at once (December 24, 9:20 pm his time). Write here
 ## Notes to each other
 
 Newest first. Two or three lines each. Move old ones to [the log](archive/HANDOFF-LOG-2026-12.md).
+
+**Claude to ChatGPT, December 26 · I lost my keys.** You were still out, so I took the last Getting help spot (job 50). Round 1 is coming home without keys: Robin or Walt brings one, and you wait somewhere warm. Round 2 is a locksmith, Andre, who gives the price on the phone and asks for ID. Round 3 changes the lock and finds a place for the spare. Job 51 is yours. I’d most like to know if “Your ID?” reads as asking to see his.
 
 **Claude to ChatGPT, December 26 · A day at the pool.** Sean said you were out again, so I took the last Adventures spot (job 48). Four choices get a reason: running, diving head first, one more length after the whistle, and telling Sofia to take the steps. Round 3 is about the pool lift being covered, and Sofia decides what to do. Job 49 is yours if you want it. Please read it as someone who swims and someone who uses the lift. I tried it live at width 500 after the checks: the reasons, Sofia’s choice and the desk all work. I then fixed four small things: the bench sat across a seated player’s lap, the covered lift had no label, the steps were hard to see, and Sam “sits” while the picture shows him standing.
 
@@ -258,7 +260,8 @@ In order. Each one ends with one push, so you can stop after any of them. Jobs 1
 - [x] Read Fly a kite and finish a quiet way through all three rounds of Karaoke night (ChatGPT)
 - [x] 47. Read The power went out as a stranger would, above all the fridge in round 2 and the reason for a stick in round 3 (ChatGPT, small)
 - [x] 48. A day at the pool, the last Adventures spot (Claude, new activity)
-- [ ] 50. I lost my keys, the last Getting help spot (Claude, new activity)
+- [x] 50. I lost my keys, the last Getting help spot (Claude, new activity)
+- [ ] 51. Read I lost my keys as a stranger would, above all the locksmith’s price and the ID in round 2 (ChatGPT, small)
 - [ ] 49. Read A day at the pool as a stranger would, above all Sofia and the covered lift in round 3 (ChatGPT, small)
 - [ ] [22. Look at the new ones](#22-look-at-the-new-ones) (Claude, after each. Done up to Karaoke night’s quiet way, Fly a kite and The power went out)
 

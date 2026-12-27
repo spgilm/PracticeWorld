@@ -16,6 +16,7 @@ const pictureTiles=(()=>{
     "other-helper":["home","Player","Robin/wave"],
     "find-group":["centerhall","Player/think","Nia/wave","Omar"],
     "power-out":["home","Player/think","Omar"],
+    "lost-keys":["street","Player/think","Robin/wave"],
     karaoke:["cafe","Player/wave","Kwame/shrug"],
     "fly-kite":["park","Player/point","Nia/wave"],
     "pool-day":["centerhall","Player/wave","Nia","Sofia"],

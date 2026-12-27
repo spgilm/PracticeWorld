@@ -69,7 +69,7 @@ In **Getting help**, try [I can’t find my group](https://practiceworld.onrende
 | At work | Hands-on job tasks · A full workday · A whole work week · What helps me at work · My market stall |
 | Phone and online | Practice phone · Phone calls · Video calls · Texting · A pretend social app |
 | My rights | Help me decide · My meeting · Speak-up cards · Write a letter · Voting practice · Choosing where I live |
-| Getting help | My talker is broken · Let me try first · I need a different helper · I can’t find my group · The power went out · Me and my staff · Emergencies · Police and first responders |
+| Getting help | My talker is broken · Let me try first · I need a different helper · I can’t find my group · The power went out · I lost my keys · Me and my staff · Emergencies · Police and first responders |
 
 ## Play
 

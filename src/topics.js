@@ -188,6 +188,7 @@ const pageTopics = (() => {
         "other-helper",
         "find-group",
         "power-out",
+        "lost-keys",
         "stories-staff",
         "stories-emergency",
         "stories-helpers"

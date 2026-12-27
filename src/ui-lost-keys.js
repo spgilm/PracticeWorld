@@ -1,0 +1,137 @@
+/** ui-lost-keys.js — The front of a small apartment building in the evening, at night and by day: the player's door with its mat, Omar's door next to it, a street lamp, and inside, the entry with a key hook and a sign on the door. */
+/** @param {number} [round] Which situation to open with, from 0. */
+function openLostKeys(round) {
+  "use strict";
+  const { person, playerWheels } = hobbyPlay,
+    onWheels = playerWheels(),
+    { ink, paper, gold, teal, rect, circle, line, words, room, sheet, says, bigPhone } = tripArt;
+  const me = (x, doing) => person("Player", x, 339, 243, false, doing),
+    friend = (name, x, doing) => person(name, x, 339, 243, false, doing),
+    handY = onWheels ? 268 : 232;
+  const green = "#2f6d73";
+
+  /** A key lying flat, pointing right, with its round top at x, y. */
+  const key = (x, y, c = gold) =>
+    circle(x, y, 13, ink) +
+    circle(x, y, 10, c) +
+    circle(x, y, 4, ink) +
+    rect(x + 10, y - 4, 40, 8, c, 3) +
+    rect(x + 36, y + 3, 6, 9, c, 2) +
+    rect(x + 46, y + 3, 4, 7, c, 2);
+  /** A door from the outside: shut with a number above it and a mat below, or open to a lit hall. */
+  const door = (x, number, open = false) =>
+    rect(x - 8, 92, 136, 250, ink, 8) +
+    (open
+      ? rect(x, 100, 120, 240, "#ffe3a3", 4) + rect(x, 100, 26, 240, green, 4)
+      : rect(x, 100, 120, 240, green, 4) + rect(x + 16, 120, 88, 90, "#3d7f86", 4) + circle(x + 100, 230, 7, gold)) +
+    rect(x + 40, 64, 40, 24, paper, 4) +
+    words(x + 60, 83, number, 20) +
+    rect(x - 12, 336, 144, 10, "#7a5a3c", 4);
+  /** The street side: a brick wall, a dark window, two doors and a lamp that glows after dark. */
+  function outside({ time = "evening", mine = false, omars = false, box = false } = {}) {
+    const sky = { day: "#cfe3f0", evening: "#f1c49a", night: "#3f5276" }[time],
+      wall = time === "night" ? "#7d5546" : "#b5765b";
+    return (
+      rect(0, 0, 720, 436, sky) +
+      rect(0, 30, 720, 312, wall) +
+      [80, 140, 200, 260, 320].map(y => line(`M0 ${y}H720`, "rgba(0,0,0,.09)", 3)).join("") +
+      rect(36, 118, 150, 110, ink, 6) +
+      rect(44, 126, 134, 94, time === "night" ? "#24324a" : "#9cc4d8", 3) +
+      line("M111 126V220", ink, 5) +
+      door(250, "4", mine) +
+      door(560, "5", omars) +
+      (box ? rect(392, 196, 34, 46, "#5b6670", 6) + [206, 218, 230].map(y => line(`M401 ${y}h16`, "#d9e4e6", 3)).join("") : "") +
+      (time === "night" ? circle(470, 64, 60, "rgba(255,214,120,.28)") : "") +
+      line("M470 342V70", "#3a4651", 9) +
+      rect(452, 46, 36, 26, time === "night" ? "#ffe08a" : "#e8eef0", 8) +
+      rect(0, 338, 720, 98, "#c9c1b6")
+    );
+  }
+  /** A small bag at the player's hand. */
+  const bag = x => line(`M${x + 26} ${handY + 10}q14 -22 28 0`, ink, 4) + rect(x + 18, handY + 8, 46, 38, "#8a5a3c", 8);
+  /** Inside, by the front door: a plain wall, a hook rail and the back of the door, with or without its sign. */
+  const entry = (sign = false, keysOnHook = false) =>
+    rect(0, 0, 720, 436, "#efe6d6") +
+    rect(0, 340, 720, 96, "#baa692") +
+    rect(0, 330, 720, 12, "#d8cbb4") +
+    rect(482, 92, 146, 250, ink, 8) +
+    rect(490, 100, 130, 240, green, 4) +
+    circle(504, 230, 7, gold) +
+    (sign ? rect(510, 130, 90, 54, paper, 6) + words(555, 165, "Keys?", 22) : "") +
+    rect(370, 150, 80, 14, "#7a5a3c", 5) +
+    line("M390 164v14M430 164v14", ink, 4) +
+    (keysOnHook ? key(392, 196) : "");
+
+  /** Round 1: no keys, a stranger's offer, and somewhere warm to wait. */
+  function atTheDoor({ step, how, ending }) {
+    if (step === "bag") return outside() + me(170, "think") + bag(170);
+    if (step === "who") return outside() + me(170, "think") + friend("Kofi", 560) + says("I can open that!", 560, 100);
+    if (step === "wait") return outside() + rect(600, 40, 104, 40, paper, 8) + words(652, 68, "Café →", 22) + me(170, "think") + bag(170);
+    if (ending === "omar") return room("kitchen", "#b8c4a8") + me(200, "cup") + friend("Omar", 440, "cup");
+    if (ending === "cafe")
+      return (
+        room("cafe", "#b99d82") +
+        me(220, "cup") +
+        sheet(500, 10, 200, 90, words(600, 48, how === "walt" ? "Walt" : "Robin", 22) + words(600, 82, "Here!", 28))
+      );
+    return outside({ mine: true }) + me(170, "wave") + friend(how === "walt" ? "Walt" : "Robin", 450, "wave");
+  }
+
+  /** Round 2: finding a locksmith, the price on the phone, and ID both ways. */
+  function aLocksmith({ step, ending }) {
+    if (step === "call") return outside({ time: "night", omars: true }) + me(170, "think") + friend("Omar", 500);
+    if (step === "price")
+      return (
+        outside({ time: "night" }) +
+        me(104, "think") +
+        bigPhone("Call", teal, words(458, 150, "Main Street Locks", 34) + words(458, 200, "555-0142", 30) + words(458, 250, "Calling…", 26))
+      );
+    if (step === "door")
+      return (
+        outside({ time: "night" }) +
+        me(170) +
+        friend("Andre", 470) +
+        rect(520, 300, 70, 40, "#b8352f", 6) +
+        line("M538 300v-10h34v10", ink, 4) +
+        says("Can I see your ID?", 470, 100)
+      );
+    return (
+      outside({ time: "night", mine: true }) +
+      me(170, "wave") +
+      friend("Andre", ending === "vouch" ? 440 : 470) +
+      (ending === "vouch" ? friend("Omar", 610) : "") +
+      sheet(584, 6, 128, 84, words(648, 60, "$95", 32))
+    );
+  }
+
+  /** Round 3: a lock changed, a spare with someone you trust, and a way to remember. */
+  function newKeys({ step, how, ending }) {
+    if (step === "tell")
+      return (
+        outside({ time: "day" }) +
+        me(170, "think") +
+        friend("Walt", 470) +
+        sheet(548, 6, 164, 84, key(580, 48) + rect(636, 34, 60, 30, paper, 6) + words(666, 56, "Apt 4", 16))
+      );
+    if (step === "spare") return outside({ time: "day", box: true }) + me(170) + key(206, handY + 16) + friend("Robin", 560);
+    if (step === "remember") return entry() + me(220, "think") + bag(220) + (how === "box" ? "" : friend("Robin", 360));
+    if (ending === "hook") return entry(false, true) + me(220, "wave");
+    if (ending === "clip") return entry() + me(220, "wave") + bag(220) + key(238, handY + 30);
+    return entry(true) + me(220, "wave") + bag(220);
+  }
+
+  hobbyPlay.conversation({
+    id: "lost-keys",
+    title: "I lost my keys",
+    round,
+    trip: lostKeysTrip,
+    scene: state => [atTheDoor, aLocksmith, newKeys][state.round](state),
+    source: ["Hiring a locksmith, from Wisconsin consumer protection", "https://datcp.wi.gov/Pages/Publications/HiringALocksmith470.aspx"],
+    reminder: ({ round }) =>
+      [
+        "If you’re locked out, call someone who has a spare key, or the people who run your building. Wait somewhere warm and safe.",
+        "Ask a locksmith the price before they come. Ask for their ID, and expect them to ask for yours.",
+        "If lost keys had your address on them, tell the building so the lock can be changed. Give a spare to someone you trust."
+      ][round]
+  });
+}

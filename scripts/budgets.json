@@ -90,6 +90,7 @@
  "findGroup": 15000,
  "powerOut": 15000,
  "poolDay": 16500,
+ "lostKeys": 14000,
  "letMeTry": 21000,
  "elevator": 13000,
  "laundryTrip": 12600,

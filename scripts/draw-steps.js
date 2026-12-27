@@ -18,6 +18,11 @@ const { labelBox, badge } = require("../src/ui-hobby-play.js");
 
 /** Each trip: the group in src/loader.js, what opens it, and presses that show every step. Add a new trip here. */
 const TRIPS = {
+  lostKeys: {
+    open: "openLostKeys",
+    presses: "look robin omar next omar cost id next walt robin hook",
+    also: ["think walt cafe next search extra his next robin box clip", "look robin step next robin cost vouch next wait robin sign"]
+  },
   poolDay: {
     open: "openPoolDay",
     presses: "stall read steps next move wall break next out desk say",
