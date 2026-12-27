@@ -139,12 +139,6 @@ function openPlanMeeting(round) {
       )
     );
   }
-  /** A phone in a call, with nobody's number on it. */
-  const phone = (x, y) =>
-    rect(x, y, 66, 104, ink, 13) +
-    rect(x + 7, y + 9, 52, 76, "#aee6dd", 7) +
-    circle(x + 33, y + 94, 5, paper) +
-    line(`M${x + 22} ${y + 34}q-4 18 22 32`, teal, 11);
   /** At home on the sofa, or beside it in their own chair. */
   function readAtHome(ending) {
     const friend = ending === "friend",
@@ -155,7 +149,7 @@ function openPlanMeeting(round) {
       person("Player", x, playerWheels() ? 337 : 316, 243, true) +
       pageFour(ending === "call" ? 210 : 262, 124, ending === "write" ? "no" : ending === "call" ? "out" : undefined) +
       (ending === "write" ? pen(436, 270) : "") +
-      (ending === "call" ? phone(414, 150) + says("We can change it.", 447, 132, 30) : "") +
+      (ending === "call" ? hobbyPlay.caller("Jamie", 22, 20) : "") +
       (friend ? says("“Loves to cook.”", 528) : "")
     );
   }

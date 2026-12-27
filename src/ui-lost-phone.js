@@ -130,7 +130,7 @@ function openLostPhone(round) {
       library +
       desk("Rosa") +
       person("Player", 270, 339, 243) +
-      (step === "called" ? calling(270) : cord) +
+      (step === "called" ? calling(270) + hobbyPlay.caller("Nia", 22, 4) : cord) +
       (step === "called" && how === "card" ? card(24, 176, 178, "555-0148") : "") +
       (ending === "number" ? card(316, 128, 144, "555-0148") : "") +
       says(

@@ -76,7 +76,7 @@ const lostKeysTrip = (() => {
         return {
           words:
             {
-              omar: "“Main Street Locks helped me once,” says Omar. ",
+              omar: "Omar says Main Street Locks helped him once. ",
               search: "You find Main Street Locks. They have a shop on Main Street. ",
               robin: "Robin texts back: “Try Main Street Locks.” "
             }[how] + "You call. “Main Street Locks, this is Andre. I can be there in 30 minutes.”",

@@ -152,3 +152,12 @@ test("a step that promises two keys shows two, and a phone that’s been answere
   assert.doesNotMatch(call("<text>Calling…</text>","It rings and rings. No answer."),/still says Calling/);
   assert.doesNotMatch(call("<text>Andre answered</text>","You call. “Main Street Locks, this is Andre.”"),/still says Calling/);
 });
+test("someone on a call has a caller card, and nobody is on the phone and in the room at once (890)",()=>{
+  const call=D.walk("lostKeys").find(s=>/Robin says on the phone/.test(s.words));
+  assert.ok(call.art.includes("<!--caller:Robin-->"));
+  assert.match(D.problems({...call,art:call.art.replace(/<!--caller:Robin-->[^]*?<\/text>/,"")}).join(" "),/Robin talks on the phone without a caller card/);
+  assert.match(D.problems({...call,art:call.art+"<g><!--who:Robin--></g>"}).join(" "),/Robin is on the phone and in the room at once/);
+  for(const [trip,words,who] of [["lostKeys","you hang up","Andre"],["planMeeting","says Jamie on the phone","Jamie"],["lostPhone","I’ll come inside and find you","Nia"]])
+    assert.ok(D.walk(trip).find(s=>s.words.includes(words)).art.includes("<!--caller:"+who+"-->"),who);
+  assert.doesNotMatch(D.problems({art:'<g data-player="true"/>',words:"Dana texts: “It’s a trick,” says Dana.",targets:[]}).join(" "),/caller card/);
+});

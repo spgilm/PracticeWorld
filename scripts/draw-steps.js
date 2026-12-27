@@ -578,6 +578,31 @@ function acrossTheLap(step) {
     : [];
 }
 
+/** A quote said by someone: “…,” says Omar, “…,” Omar says, or Omar says, “…”. */
+const quoted = who => new RegExp(`[,?!]” (says|asks) ${who}\\b|[,?!]” ${who} (says|asks)\\b|\\b${who} (says|asks),? “`);
+
+/**
+ * Someone on a voice call has a caller card, and someone in a card isn't also standing in the room (890). A text needs no card,
+ * and neither does the big phone screen, which shows the call itself.
+ */
+function callers(step) {
+  if (typeof step.art !== "string" || !cast) return [];
+  const count = (mark, who) => step.art.split(`<!--${mark}:${who}-->`).length - 1,
+    words = step.words || "",
+    call = /\b(on the phone|calls?|called|calling|hang up|hangs up|answers the phone)\b/i.test(words),
+    sentences = words.split(/(?<=[.!?]”?)\s+/),
+    bigPhone = step.art.includes('rect x="206" y="8" width="504" height="288"');
+  const found = [];
+  for (const who of cast) {
+    const cards = count("caller", who),
+      inRoom = count("who", who) - cards;
+    if (cards && inRoom) found.push(`${who} is on the phone and in the room at once`);
+    else if (call && !bigPhone && !cards && !inRoom && sentences.some(s => quoted(who).test(s)))
+      found.push(`${who} talks on the phone without a caller card`);
+  }
+  return found;
+}
+
 /**
  * Someone quoted in the step's words (“…,” says Omar) who isn't drawn and isn't somewhere else: on the phone, in a text or a
  * call, through the door, or on the way out. Speakers from earlier steps and summaries without quotes don't count.
@@ -591,7 +616,7 @@ function unseenSpeakers(step) {
   if (away.test(words) || step.art.includes('rect x="206" y="8" width="504" height="288"')) return [];
   const sentences = words.split(/(?<=[.!?]”?)\s+/);
   return cast
-    .filter(who => !drawn.has(who) && sentences.some(s => new RegExp(`[,?!]” (says|asks) ${who}\\b|\\b${who} (says|asks),? “`).test(s)))
+    .filter(who => !drawn.has(who) && sentences.some(s => quoted(who).test(s)))
     .map(who => `${who} speaks here but isn’t in the picture`);
 }
 
@@ -671,7 +696,8 @@ function problems(step) {
       ...acrossTheLap(step),
       ...coveredFaces(step),
       ...countedProps(step),
-      ...stillCalling(step)
+      ...stillCalling(step),
+      ...callers(step)
     ],
     labels = step.targets.map(t => [t.name, labelBox(t)]).filter(([, box]) => box);
   if (typeof step.art === "string" && !step.art.includes('data-player="true"')) found.push("The player is missing");

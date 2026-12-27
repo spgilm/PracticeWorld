@@ -42,6 +42,23 @@ const hobbyPlay = (() => {
         `<svg x="-80" width="400" height="380" viewBox="-80 0 400 380">${figure.innerHTML}</svg>`
     );
   }
+  /**
+   * Someone on a call, framed in a corner card: their head and shoulders, a small phone and their name. The same person
+   * standing in the room gets no card, so one look tells which side of the call they are on.
+   */
+  function caller(name, x = 556, y = 12) {
+    const head = person(name, 360, 339, 243),
+      seated = head.includes('class="seated-upper"');
+    return (
+      `<!--caller:${name}-->` +
+      `<rect x="${x}" y="${y}" width="152" height="168" rx="14" fill="#18364a"/>` +
+      `<rect x="${x + 5}" y="${y + 5}" width="142" height="122" rx="10" fill="#dcebf0"/>` +
+      `<svg x="${x + 5}" y="${y + 5}" width="142" height="122" viewBox="289 ${seated ? 156 : 88} 142 122">${head}</svg>` +
+      `<rect x="${x + 110}" y="${y + 86}" width="28" height="44" rx="7" fill="#fff" stroke="#18364a" stroke-width="4"/>` +
+      `<rect x="${x + 116}" y="${y + 94}" width="16" height="24" rx="3" fill="#8fc7d6"/>` +
+      `<text x="${x + 76}" y="${y + 156}" font-size="24" font-weight="700" text-anchor="middle" fill="#fff">${name}</text>`
+    );
+  }
   const usesWheels = mobility => mobility === "wheelchair" || mobility === "power-chair";
   /** Whether the player's own character uses a wheelchair. */
   const playerWheels = () => usesWheels(avatarKit.sanitize(globalThis.practiceAvatarProfile)?.mobility);
@@ -395,6 +412,7 @@ const hobbyPlay = (() => {
     pickRound,
     bubble,
     person,
+    caller,
     playerWheels,
     pointIn,
     move,

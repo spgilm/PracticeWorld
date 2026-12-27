@@ -206,7 +206,7 @@ const otherHelperTrip = (() => {
             lunch: "Drew makes soup, says goodbye and goes. You asked for one thing, and he did one thing.",
             quiet: "Drew makes soup and doesn’t talk. You eat in peace.",
             show: "You show him: soup first, crackers on the side. He writes it down for next time.",
-            today: "“I’ll look again,” says Taylor. At 2 PM she calls. Robin can come at 4 PM.",
+            today: "Taylor says she’ll look again. At 2 PM she calls: Robin can come at 4 PM.",
             always: "“Then we’ll change the plan,” says Taylor. You pick a day to talk about it. Someone you trust can come, too.",
             try:
               `You finish the week with ${names[who]}. ` +

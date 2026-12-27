@@ -26,7 +26,7 @@ Use the existing cast and drawing warnings. Review intended overlaps by hand acr
 - [x] **887. Which clothes are mine?** Carry a chosen pattern from laundry basket to the correct washer, dryer and folded stack. Keep the cue legible in grayscale.
 - [x] **888. Belt to bag.** At checkout, move only purchased items through the belt and bag. A removed item cannot reappear in the bag.
 - [x] **889. Every receipt has a sender.** Keep the receipt in the cashier’s hand until offered and in the player’s hand or bag only after acceptance.
-- [ ] **890. Which side of a call?** Show a consistent remote frame for a phone speaker. The same character loses the frame after arriving in person.
+- [x] **890. Which side of a call?** Show a consistent remote frame for a phone speaker. The same character loses the frame after arriving in person.
 
 ## Picture controls
 

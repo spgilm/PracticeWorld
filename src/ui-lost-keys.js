@@ -2,7 +2,7 @@
 /** @param {number} [round] Which situation to open with, from 0. */
 function openLostKeys(round) {
   "use strict";
-  const { person, playerWheels } = hobbyPlay,
+  const { person, caller, playerWheels } = hobbyPlay,
     onWheels = playerWheels(),
     { ink, paper, gold, teal, rect, circle, line, words, room, sheet, says, bigPhone } = tripArt;
   const me = (x, doing) => person("Player", x, 339, 243, false, doing),
@@ -68,7 +68,14 @@ function openLostKeys(round) {
     if (step === "bag") return outside() + me(170, "think") + bag(170);
     if (step === "who") return outside() + me(170, "think") + friend("Kofi", 560) + says("I can open that!", 560, 100);
     if (step === "waiting")
-      return outside() + rect(596, 32, 112, 28, paper, 8) + words(652, 53, "Café →", 20) + me(170, "think") + bag(170);
+      return (
+        outside() +
+        rect(596, 32, 112, 28, paper, 8) +
+        words(652, 53, "Café →", 20) +
+        me(170, "think") +
+        bag(170) +
+        caller(how === "walt" ? "Walt" : "Robin", 392, 10)
+      );
     if (ending === "omar") return room("kitchen", "#b8c4a8") + me(200, "cup") + friend("Omar", 440, "cup");
     if (ending === "cafe")
       return (
@@ -120,7 +127,10 @@ function openLostKeys(round) {
           words(458, 130, "Main Street Locks", 28) + words(458, 180, "Open a door at night:", 26) + words(458, 236, "$95 in all", 40)
         )
       );
-    if (step === "wait") return outside({ time: "night" }) + quoteCard(quote) + me(170, "think") + rect(586, 128, 68, 52, "#ffe08a", 4);
+    if (step === "wait")
+      return (
+        outside({ time: "night" }) + quoteCard(quote) + me(170, "think") + rect(586, 128, 68, 52, "#ffe08a", 4) + caller("Andre", 392, 10)
+      );
     const toolbox = rect(476, 300, 66, 40, "#b8352f", 6) + line("M492 300v-10h34v10", ink, 4),
       neighbor = omar ? friend("Omar", 615) : "";
     if (step === "door")
