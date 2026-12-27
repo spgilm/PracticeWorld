@@ -39,6 +39,8 @@ function openLetMeTry(round) {
     if (step === "jar")
       return kitchen + me(110) + kwame(300, "point") + table + at(540, 200, jar(false)) + says("Let me do that!", 300, 98);
     if (step === "try") return kitchen + kwame(110) + me(300, "point") + table + at(540, 200, jar(false) + turning);
+    if (step === "shown")
+      return kitchen + me(110, "think") + kwame(300, "point") + table + at(540, 200, jar(false)) + says("Tap, then turn.", 300, 98);
     if (step === "pot") return kitchen + me(110, how === "him" ? undefined : "up") + kwame(300, "point") + table + at(565, 214, pot());
     if (ending === "stir") return kitchen + me(110) + kwame(300, "point") + table + at(565, 214, pot());
     if (ending === "job")
@@ -107,6 +109,7 @@ function openLetMeTry(round) {
     const omar = (x, doing) => person("Omar", x, 339, 243, false, doing),
       me = (x, doing) => person("Player", x, 339, 243, false, doing);
     if (step === "bags") return hall + me(130) + omar(330) + bag(480, 278) + bag(610, 278) + says("Do you want some help?", 330, 98);
+    if (step === "which") return hall + me(130, "think") + omar(330) + bag(480, 278) + bag(610, 278) + says("I’ve got this one.", 330, 98);
     if (step === "inside")
       return kitchen + me(130) + omar(300) + table + bag(480, 228) + bag(612, 228) + says("Shall I put it away?", 300, 98);
     if (step === "cups") return kitchen + me(110, "shrug") + omar(290, "point") + shelves(true);

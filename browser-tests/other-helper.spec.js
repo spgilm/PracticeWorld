@@ -12,6 +12,8 @@ test("a note, one thing and a week with Kofi by touch",async({page})=>{
   await expect(say).toContainText("he did one thing");
   await tap("next both no kofi");
   await expect(say).toContainText("Kofi helps you for a week");
+  await tap("quiet keep");
+  await expect(say).toContainText("The mornings were quiet");
   await expect(screen.getByRole("button",{name:"I want someone else to help me",exact:true})).toBeVisible();
 });
 test("the same days by keyboard, with other answers",async({page})=>{

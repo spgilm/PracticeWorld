@@ -154,11 +154,46 @@ function openFindGroup(round) {
         sheet(171, 71, 282, 196, mark("whale", 247, 154, 0.59) + mark("clock", 379, 148, 0.66) + line("M215 236H409", teal, 7)) +
         desk(580)
       );
+    // Nia's reply names the other place. A text that didn't send says so, and nobody answers it.
+    if (step === "mixup")
+      return (
+        gallery +
+        me("phone") +
+        exhibit() +
+        sheet(
+          484,
+          30,
+          228,
+          240,
+          words(598, 72, "Nia", 26, teal) +
+            words(598, 106, "I thought we said", 21) +
+            mark(spot === "whale" ? "clock" : "whale", 556, 200, 0.5)
+        )
+      );
+    if (step === "failed")
+      return (
+        gallery +
+        me("phone") +
+        exhibit() +
+        sheet(484, 60, 228, 130, words(598, 116, "Not sent", 36, red) + words(598, 158, "No signal here", 22))
+      );
+    if (step === "handover")
+      return gallery + me("think") + person("Lee", 330, 336, 230) + desk(580) + says("Lee will go with you.", 580, 92);
     if (step === "found" && how === "walk") return gallery + me("wave") + person("Rosa", 190, 336, 230) + friends() + hanging(spot);
+    if (step === "found" && (how === "tell" || how === "rosa"))
+      return gallery + me("wave") + person("Lee", 200, 336, 230) + friends() + hanging(spot);
     if (step === "found")
-      return gallery + me("wave") + friends() + (how === "here" ? desk(313, 0.88) : how === "fossils" ? exhibit() : hanging(spot));
+      return (
+        gallery +
+        me("wave") +
+        friends() +
+        (how === "here" ? desk(313, 0.88) : how === "fossils" || how === "retry" ? exhibit() : hanging(spot))
+      );
+    if (step === "again") return gallery + me("point") + friends() + exhibit(true);
     if (round === 1) {
-      if (ending === "stay") return gallery + me("point") + friends() + exhibit(true);
+      if (ending === "together") return gallery + me("point") + friends() + exhibit(true);
+      if (ending === "cue")
+        return gallery + me("wave") + friends() + sheet(196, 40, 252, 200, words(322, 84, "At 3", 40, teal) + mark(spot, 262, 170, 0.62));
       if (ending === "leave") return gallery + me("wave") + friends() + sheet(195, 48, 255, 105, words(321, 119, "Exit →", 55, teal));
       return gallery + me() + friends() + sheet(196, 74, 252, 102, words(322, 139, "Quiet room", 35));
     }
@@ -183,12 +218,26 @@ function openFindGroup(round) {
         sheet(162, 37, 390, 243, findGroupTrip.announcement.map((t, i) => words(357, 98 + i * 48, t, 31)).join("")) +
         person("Rosa", 634, 336, 244)
       );
+    if (step === "hold")
+      return (
+        gallery +
+        me("think") +
+        person("Rosa", 600, 336, 244) +
+        line("M530 336V206", ink, 6) +
+        rect(512, 326, 36, 10, ink, 4) +
+        rect(518, 170, 24, 40, ink, 11) +
+        says("Ready?", 600, 92)
+      );
     const speaker = shape("M207 93H242L303 56V192L242 155H207Z", gold) + line("M331 93q20 31 0 62m28-87q39 55 0 109", teal, 10);
     return (
       gallery +
       me("wave") +
       friends() +
-      (ending === "send" ? speaker : ending === "quiet" ? person("Rosa", 269, 336, 232) + person("Alex", 388, 336, 225) : desk(310, 0.83))
+      (ending === "send"
+        ? speaker
+        : ending === "quiet" || ending === "cancel"
+          ? person("Rosa", 269, 336, 232) + person("Alex", 388, 336, 225)
+          : desk(310, 0.83))
     );
   }
   hobbyPlay.conversation({

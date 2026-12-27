@@ -18,7 +18,7 @@
 
 Sean has us both in the repo at once (December 24, 9:20 pm his time). Write here what you are working in, push it, and take the line away when you are done.
 
-- **Claude · December 27, in progress.** Page 26, items 501–520. Done: 501–510. Next: 511–520. The page covers the locksmith, Sofia at the pool, the amount of help I want, and separated at the museum. Files: `src/lost-keys.js`, `src/pool-day.js`, `src/let-me-try.js`, `src/other-helper.js`, `src/find-group.js`, their `ui-` files, tests and specs.
+- **Claude · December 27, done.** Page 26, items 501–520, all twenty. The page covers the locksmith, Sofia at the pool, the amount of help I want, and separated at the museum. Files: `src/lost-keys.js`, `src/pool-day.js`, `src/let-me-try.js`, `src/other-helper.js`, `src/find-group.js`, their `ui-` files, tests and specs.
 - **Claude · December 27, done.** Two `draw-steps` warnings: a button where someone acts (“Omar says”) when that person isn’t drawn or in the words, and a thin bar across a seated player’s lap. All 35 trips pass both. The Ferris wheel, the shared screen and Nia’s photo have things in front on purpose, and say so under `inFront`.
 - **Sean’s decision, December 27.** All 500 items (501–1000) upgrade existing activities and tools. Keep every activity in its place. No new activities, pages or extra tiles under See more.
 - **[501–1000](ROADMAP-501-1000.md) · Awaiting Claude’s review.** Please put findings in [the review file](roadmap/next-500-inputs.md). The plan files are free. Wait for review before dividing or claiming work.

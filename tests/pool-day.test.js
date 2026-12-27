@@ -21,9 +21,9 @@ test("there are three private ways to change and three ways into the water",()=>
   assert.match(unsafe.enter.dive,/feet first/);
 });
 test("a splash, tired arms and a rest can all be handled without speaking",()=>{
-  assert.equal(take(start(1),"move float shallow").step,"done");
-  assert.equal(take(start(1),"sam wave break").step,"done");
-  assert.match(view(take(start(1),"sam wave")).words,/float/);
+  assert.equal(take(start(1),"move swim float shallow").step,"done");
+  assert.equal(take(start(1),"sam swim wave break").step,"done");
+  assert.match(view(take(start(1),"sam swim wave")).words,/float/);
 });
 test("Sofia decides, and the lift should be ready while the pool is open",()=>{
   assert.match(unsafe.lift.steps,/ready while the pool is open/);
@@ -41,10 +41,11 @@ test("Sofia can ask herself, and her note is hers to show or keep (506, 507)",()
   assert.match(view(take(start(2),"out lift desk note")).words,/hands the worker her note herself/);
 });
 test("a break on the deck after the splash, and back in only if you like (509)",()=>{
-  assert.equal(take(start(1),"deck").step,"deck");
-  assert.match(view(take(start(1),"deck back")).words,/back in where it’s calm/);
-  assert.equal(take(start(1),"deck back wall break").ending,"break");
-  assert.match(view(take(start(1),"deck stay")).words,/go back in any time/);
+  assert.equal(take(start(1),"move deck").step,"deck");
+  for(const way of ["move","ask","sam"]) assert.deepEqual(view(take(start(1),way)).choices.map(([id])=>id),["swim","deck"]);
+  assert.match(view(take(start(1),"ask deck back")).words,/back in where it’s calm/);
+  assert.equal(take(start(1),"ask deck back wall break").ending,"break");
+  assert.match(view(take(start(1),"sam deck stay")).words,/go back in any time/);
 });
 test("when the manager is out, Sofia chooses what to do instead (508)",()=>{
   assert.match(view(take(start(2),"out steps desk boss")).words,/back at four/);

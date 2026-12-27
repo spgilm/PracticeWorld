@@ -32,21 +32,21 @@ Try an early exit and a direct round. Watch the picture, the message card and th
 
 [let-me-try.js](../../../src/let-me-try.js) · [other-helper.js](../../../src/other-helper.js) · [ui-other-helper.js](../../../src/ui-other-helper.js) · [ui-let-me-try.js](../../../src/ui-let-me-try.js)
 
-- [ ] **511. Show me on another jar.** Ask Kwame to demonstrate on a spare jar. The player keeps the pasta sauce and decides whether to try the same technique.
-- [ ] **512. Take back one bag.** After accepting help with groceries, reclaim a particular bag. Only the other agreed bag remains with the helper.
-- [ ] **513. A trial ends early.** End a helper trial before the week is up. Request someone else or leave the next visit undecided without giving a reason.
-- [ ] **514. Change helpers mid-task.** Switch help after the first shoe. The second helper checks what is left and waits for fresh permission.
-- [ ] **515. Make the introduction private.** Choose what the outgoing helper may say. A preference left out is absent from the introduction and the recap.
+- [x] **511. Show me on another jar.** Ask Kwame to demonstrate on a spare jar. The player keeps the pasta sauce and decides whether to try the same technique.
+- [x] **512. Take back one bag.** After accepting help with groceries, reclaim a particular bag. Only the other agreed bag remains with the helper.
+- [x] **513. A trial ends early.** End a helper trial before the week is up. Request someone else or leave the next visit undecided without giving a reason.
+- [x] **514. Change helpers mid-task.** Switch help after the first shoe. The second helper checks what is left and waits for fresh permission.
+- [x] **515. Make the introduction private.** Choose what the outgoing helper may say. A preference left out is absent from the introduction and the recap.
 
 ## Separated at the museum
 
 [find-group.js](../../../src/find-group.js) · [ui-find-group.js](../../../src/ui-find-group.js)
 
-- [ ] **516. Two different landmarks.** Nia remembers the clock while the player has the whale. Compare reminders and confirm one meeting place before either moves.
-- [ ] **517. My message did not arrive.** A failed museum text leaves the original landmark intact. Retry or use the desk without inventing a reply.
-- [ ] **518. A desk change.** Rosa hands over to another worker. The player chooses whether to repeat the request or let Rosa pass along the landmark.
-- [ ] **519. Cancel before the announcement.** Add a final hold after choosing the loudspeaker. Withdraw it and finish quietly without a spoken announcement.
-- [ ] **520. Back together for part of the visit.** Agree on one exhibit together before splitting up again. Both friends get the same new meeting cue or explicitly skip it.
+- [x] **516. Two different landmarks.** Nia remembers the clock while the player has the whale. Compare reminders and confirm one meeting place before either moves.
+- [x] **517. My message did not arrive.** A failed museum text leaves the original landmark intact. Retry or use the desk without inventing a reply.
+- [x] **518. A desk change.** Rosa hands over to another worker. The player chooses whether to repeat the request or let Rosa pass along the landmark.
+- [x] **519. Cancel before the announcement.** Add a final hold after choosing the loudspeaker. Withdraw it and finish quietly without a spoken announcement.
+- [x] **520. Back together for part of the visit.** Agree on one exhibit together before splitting up again. Both friends get the same new meeting cue or explicitly skip it.
 
 ## Where to extend coverage
 

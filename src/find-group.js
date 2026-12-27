@@ -1,4 +1,8 @@
-/** find-group.js — Choose a place to meet at a museum, find friends again, and decide what a worker may announce. */
+/**
+ * find-group.js — Choose a place to meet at a museum, find friends again, and decide what a worker may announce. A text can
+ * show that Nia remembered the other place, or fail to send. Rosa can hand over to Lee. After exploring together, everyone gets
+ * the same new meeting time or stays together, and the announcement can still be called off at the microphone.
+ */
 const findGroupTrip = (() => {
   "use strict";
   const rounds = ["Our meeting place", "Where did they go?", "The hall is closed"];
@@ -17,7 +21,8 @@ const findGroupTrip = (() => {
 
   /** The desk can help even without a phone, a reminder or a spoken request. */
   function view({ step, spot, cue, ending, how }) {
-    const place = places[spot];
+    const place = places[spot],
+      other = places[spot === "whale" ? "clock" : "whale"];
     const request = "I can’t find my friends. Can you show me how to get to " + place + "?";
     switch (step) {
       case "plan":
@@ -74,6 +79,32 @@ const findGroupTrip = (() => {
           choices: [["meet", "Our spot", "I’ll meet you by " + place], ["fossils", "Fossils", "Ask Nia to come to the fossils"], desk],
           message: "I’m by the fossils. Can you meet me here?"
         };
+      case "mixup":
+        return {
+          words: "Nia writes back: “I thought we said " + other + "!” Nobody moves yet.",
+          choices: [
+            cue === "none"
+              ? ["check", "Ask Omar", "Ask Omar which place we said"]
+              : ["check", "Send " + cue, "Send Nia my " + cue + " of " + place],
+            ["switch", spot === "whale" ? "Clock" : "Whale", "Meet by " + other + " instead"]
+          ],
+          message: "Let’s pick one place before we move."
+        };
+      case "failed":
+        return {
+          words: "Your phone says “Not sent.” There’s no signal by the fossils. You still agreed to meet by " + place + ".",
+          choices: [["retry", "Try again", "Send the message again"], desk],
+          message: request
+        };
+      case "handover":
+        return {
+          words: "“My shift is ending,” says Rosa. “Lee will go with you.”",
+          choices: [
+            ["tell", "Tell Lee", "Tell Lee where we’re meeting"],
+            ["rosa", "Rosa tells", "Let Rosa tell Lee"]
+          ],
+          message: "We’re meeting by " + place + "."
+        };
       case "found":
         return {
           words:
@@ -83,7 +114,16 @@ const findGroupTrip = (() => {
               walk: "Rosa goes with you to " + place + ".",
               here: "You wait at the desk. Rosa brings your friends to you.",
               meet: "You text Nia. You meet by " + place + ".",
-              fossils: "You text Nia. Both friends come to the fossils."
+              check:
+                (cue === "none" ? "Omar writes: “" + place[0].toUpperCase() + place.slice(1) + "!” " : "You send Nia your " + cue + ". ") +
+                "“You’re right,” writes Nia. You all meet by " +
+                place +
+                ".",
+              switch: "“OK, " + place + ",” you write. You all meet there.",
+              fossils: "You text Nia. Both friends come to the fossils.",
+              retry: "This time it sends. Both friends come to the fossils.",
+              tell: "You tell Lee: " + place + ". Lee goes with you there.",
+              rosa: "Rosa tells Lee where you’re meeting. Lee goes with you to " + place + "."
             }[how] + " You’re together again. What now?",
           choices: [
             ["stay", "Explore", "Look around together"],
@@ -91,6 +131,24 @@ const findGroupTrip = (() => {
             ["leave", "Go home", "Say I want to go home"]
           ],
           message: "I’m glad I found you. I need a minute."
+        };
+      case "again":
+        return {
+          words: "You see the moon rocks together. Now Nia wants the dinosaurs, and Omar wants the planets.",
+          choices: [
+            ["cue", "Meet at 3", "Split up, and all meet by " + place + " at 3"],
+            ["together", "Together", "Stay together, so we need no meeting place"]
+          ],
+          message: "Let’s all meet by " + place + " at 3."
+        };
+      case "hold":
+        return {
+          words: "Rosa picks up the microphone. “Ready?” she asks.",
+          choices: [
+            ["go", "Go ahead", "Tell Rosa to go ahead"],
+            ["cancel", "Wait, no", "Ask Rosa not to say it after all"]
+          ],
+          message: "Wait. Please don’t say it."
         };
       case "closed":
         return {
@@ -115,6 +173,9 @@ const findGroupTrip = (() => {
             rest: "You take a quiet break together. The exhibits can wait.",
             leave: "“I want to go home.” Your friends walk to the exit with you.",
             send: "Rosa reads the message without your name. Nia and Omar hear it and meet you at the desk.",
+            cancel: "Rosa puts the microphone down. “That’s fine.” She asks another worker to look quietly. Nia and Omar come to the desk.",
+            cue: "Everyone puts it in their phone or on their card: " + place + " at 3. At 3, all three of you are there.",
+            together: "You stay together for the rest of the visit. No new meeting place needed.",
             quiet: "Rosa speaks to another worker in private. He finds your friends. They come to the desk.",
             wait: "Rosa waits with you. No announcement. Nia and Omar see the closed hall and come to the desk."
           }[ending]
@@ -143,7 +204,24 @@ const findGroupTrip = (() => {
         return go("found", { how: "sign" });
       case "desk":
       case "text":
-        return id === "desk" ? go("desk") : go("found", { how: id });
+      case "failed":
+        if (id === "desk") return go("desk");
+        if (id === "meet") return go("mixup");
+        if (id === "fossils") return go("failed");
+        if (id === "walk") return go("handover");
+        return go("found", { how: id });
+      case "mixup":
+        return go("found", id === "switch" ? { how: id, spot: spot === "whale" ? "clock" : "whale" } : { how: id });
+      case "handover":
+        return go("found", { how: id });
+      case "found":
+        if (id === "stay") return go("again");
+        break;
+      case "preview":
+        if (id === "send") return go("hold");
+        break;
+      case "hold":
+        return go("done", { ending: id === "go" ? "send" : "cancel" });
       case "closed":
         if (id === "hear") return go("preview");
         break;

@@ -34,16 +34,16 @@ const TRIPS = {
   },
   poolDay: {
     open: "openPoolDay",
-    presses: "stall read steps next move wall break next out steps desk say",
+    presses: "stall read steps next move swim wall break next out steps desk say",
     also: [
-      "family ask lift next ask float shallow next ask lift sofia lead",
-      "home read steps next sam wave nia next out help sofia note lead",
-      "stall read steps next move wall break next out lift desk note",
-      "stall read steps next move wall break next ask steps sofia bench",
-      "stall read steps next move wall break next out help desk boss wait",
-      "stall read steps next deck back wall break next out steps desk boss ask",
-      "stall read steps next deck stay",
-      "stall read steps next move wall break next out steps sofia note bench"
+      "family ask lift next ask swim float shallow next ask lift sofia lead",
+      "home read steps next sam swim wave nia next out help sofia note lead",
+      "stall read steps next move swim wall break next out lift desk note",
+      "stall read steps next move swim wall break next ask steps sofia bench",
+      "stall read steps next move swim wall break next out help desk boss wait",
+      "stall read steps next move deck back wall break next out steps desk boss ask",
+      "stall read steps next sam deck stay",
+      "stall read steps next move swim wall break next out steps sofia note bench"
     ]
   },
   powerOut: {
@@ -78,39 +78,44 @@ const TRIPS = {
   },
   findGroup: {
     open: "openFindGroup",
-    presses: "whale card next signs whale stay next hear send",
+    presses: "whale card next signs whale stay cue next hear send go",
     also: [
       "ask clock photo next signs clock rest next hear quiet",
       "clock none next signs desk point leave next wait",
-      "whale photo next signs desk walk stay next quiet",
+      "whale photo next signs desk walk tell stay together next quiet",
       "whale none next desk here rest next hear wait",
-      "clock card next text meet leave next hear send",
-      "ask whale card next text fossils rest",
-      "clock photo next text desk here stay",
+      "clock card next text meet check leave next hear send cancel",
+      "ask whale card next text fossils retry rest",
+      "clock photo next text desk here stay cue",
       "whale none next signs whale leave",
-      "clock card next signs clock stay"
+      "clock card next signs clock stay together",
+      "whale none next text meet check rest",
+      "clock photo next text meet switch leave",
+      "whale card next text fossils desk walk rosa rest"
     ]
   },
   otherHelper: {
     open: "openOtherHelper",
-    presses: "say reason wait next when part lunch next both no bea",
+    presses: "say reason wait next when part lunch next both no bea quiet keep",
     also: [
-      "note private shoes next part quiet next bea fun try",
+      "note private shoes drew next part quiet next bea fun try socks stop unsure",
       "pause myself next boss today next kofi days more",
       "pause note reason myself next boss always next both fun later more",
       "note private wait next when boss today next both no later none",
       "say private myself next when all next bea no none",
-      "say reason shoes next part show next both days kofi",
-      "say reason wait next when all next kofi fun try"
+      "say reason shoes robin next part show next both days kofi nothing keep",
+      "say reason shoes me next when all next kofi fun try quiet stop none"
     ]
   },
   letMeTry: {
     open: "openLetMeTry",
-    presses: "try towel back next step stop ask next one cold return",
+    presses: "try towel back next step stop ask next one swap cold return",
     also: [
       "both job next okay beside next door all why",
       "him stir next stop done next none",
-      "try both job next step leave next one enough",
+      "try show both job next step leave next one fine enough",
+      "try show copy back next stop ask next one swap all keep",
+      "try show him stir next okay stop beside next door cold why",
       "try him stir next okay stop beside next door cold keep"
     ]
   },

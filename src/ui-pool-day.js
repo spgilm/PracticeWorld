@@ -101,6 +101,7 @@ function openPoolDay(round) {
 
   /** Round 2: a group that splashes, tired arms, and resting. */
   function inTheWater({ step, how, ending }) {
+    if (step === "calm") return pool() + swimmer("Player", 200) + swimmer("Nia", 330, "wave") + surface();
     if (step === "splash")
       return pool() + swimmer("Player", 200) + swimmer("Kofi", 420) + swimmer("Lena", 560, "wave") + splash(270, 230) + surface();
     if (step === "tired" || step === "rest")

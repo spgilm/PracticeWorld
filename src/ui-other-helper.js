@@ -48,19 +48,33 @@ function openOtherHelper(round) {
       );
     if (step === "call") return home + me(100) + drew(250, "phone") + list("Today", rows("11 AM"));
     if (ending === "wait") return home + me(170, "cup") + person("Robin", 340, 339, 243, false, "wave") + says("Good morning!", 340, 98);
-    if (ending === "shoes") return home + me(110) + drew(250) + shoes;
+    if (step === "first") return home + me(110) + drew(250) + oneToGo;
+    if (ending === "drew") return home + me(110) + drew(250) + shoes;
+    if (ending === "switch")
+      return home + me(110) + person("Robin", 270, 339, 243, false, "point") + oneToGo + says("This one too?", 270, 98);
     if (ending) return home + me(300, "up");
     return home + me(100) + drew(250) + list("Today", rows("?"));
   }
   /** A pair of sneakers with the laces tied. */
-  const shoe = (x, y) =>
+  /** A sneaker. Untied, the laces hang loose instead of making a bow. */
+  const shoe = (x, y, tied = true) =>
     `<g transform="translate(${x} ${y})"><path d="M-62 -6V-66Q-40 -52 -18 -66L10 -30Q44 -22 62 -8V12H-62Z" fill="${red}" stroke="${ink}" stroke-width="7" stroke-linejoin="round"/>` +
     rect(-68, 8, 136, 20, ink, 9) +
     rect(-62, 12, 124, 9, "#fff", 4) +
-    line("M-12 -46l20 -12M0 -34l20 -12M-6 -60q-22 -30 -30 -6t30 6q30-28 34-4t-34 4", ink, 13) +
-    line("M-12 -46l20 -12M0 -34l20 -12M-6 -60q-22 -30 -30 -6t30 6q30-28 34-4t-34 4", "#fff", 6) +
+    [13, 6]
+      .map((w, i) =>
+        line(
+          tied
+            ? "M-12 -46l20 -12M0 -34l20 -12M-6 -60q-22 -30 -30 -6t30 6q30-28 34-4t-34 4"
+            : "M-12 -46l20 -12M0 -34l20 -12M-6 -58q-14 26 -34 40M2 -58q12 26 30 38",
+          i ? "#fff" : ink,
+          w
+        )
+      )
+      .join("") +
     "</g>";
-  const shoes = sheet(396, 76, 312, 176, shoe(476, 196) + shoe(628, 196));
+  const shoes = sheet(396, 76, 312, 176, shoe(476, 196) + shoe(628, 196)),
+    oneToGo = sheet(396, 76, 312, 176, shoe(476, 196) + shoe(628, 196, false));
 
   const bowl =
     rect(400, 292, 300, 18, "#7b5237", 6) +
@@ -157,10 +171,16 @@ function openOtherHelper(round) {
         says(step === "meet" ? "Nice to meet you!" : line, x, 98)
       );
     }
+    if (step === "intro") return home + me(170, "think") + person("Robin", 340, 339, 243) + says("What can I tell them?", 340, 98);
+    if (step === "trial") return home + me(170, "think") + (who === "bea" ? bea(330) : kofi(330)) + week(who === "bea" ? "Bea" : "Kofi");
+    if (step === "stopped") return office + me(170) + person("Taylor", 340, 339, 243) + says("You don’t have to say why.", 340, 98);
     if (step === "later") return office + me(170, "think") + person("Taylor", 340, 339, 243) + says("It’s up to you.", 340, 98);
     if (ending === "try") return home + me(170, "up") + (who === "bea" ? bea(330) : kofi(330)) + week(who === "bea" ? "Bea" : "Kofi");
     return (
-      office + me(170) + person("Taylor", 340, 339, 243) + says(ending === "more" ? "Take your time." : "We’ll keep looking.", 340, 98)
+      office +
+      me(170) +
+      person("Taylor", 340, 339, 243) +
+      says({ more: "Take your time.", unsure: "Tell me when you know." }[ending] || "We’ll keep looking.", 340, 98)
     );
   }
   /** One week, with a box for each day. Taylor asks at the end of it. */

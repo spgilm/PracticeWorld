@@ -1,4 +1,7 @@
-/** let-me-try.js — Help that is too much: a friend takes over, a stranger takes an arm, and a neighbor does more than was asked. No choice is wrong. */
+/**
+ * let-me-try.js — Help that is too much: a friend takes over, a stranger takes an arm, and a neighbor does more than was asked.
+ * Kwame can show how on another jar while the sauce stays with the player, and a bag handed over can be swapped back. No choice is wrong.
+ */
 const letMeTryTrip = (() => {
   "use strict";
   const rounds = ["The tight jar", "Someone takes my arm", "Just one bag"];
@@ -21,16 +24,28 @@ const letMeTryTrip = (() => {
           words: "Kwame puts his hands down and waits. You turn the lid. It doesn’t move.",
           choices: [
             ["towel", "A towel", "Dry the lid and try with a towel"],
-            ["both", "Together", "Ask him to hold the jar while I turn"],
+            ["show", "Show me", "Ask Kwame to show me on another jar"],
             ["him", "Kwame", "Ask Kwame to open it"]
           ],
           message: "I’m not done yet. Please wait."
+        };
+      case "shown":
+        return {
+          words:
+            "Kwame takes a jar of pickles. He taps the edge of the lid on the counter, then turns it with a towel. Pop! Your sauce is still in your hands.",
+          choices: [
+            ["copy", "My turn", "Try it his way myself"],
+            ["both", "Together", "Ask him to hold the jar while I turn"],
+            ["him", "Kwame", "Ask Kwame to open it"]
+          ],
+          message: "Can you show me on another jar?"
         };
       case "pot":
         return {
           words:
             {
               towel: "Pop! You did it with the towel. ",
+              copy: "You tap the lid and turn it with the towel. Pop! You did it his way. ",
               both: "Kwame holds the jar, and you turn. Pop! ",
               him: "Kwame opens it. “You made it loose!” he says. "
             }[how] + "Then he takes your spoon and stirs your sauce.",
@@ -89,11 +104,23 @@ const letMeTryTrip = (() => {
           ],
           message: "Can you take one bag, please? I’ll take the other."
         };
+      case "which":
+        return {
+          words: "Omar picks up the bag with your new phone in it. You’d rather carry that one yourself.",
+          choices: [
+            ["swap", "Swap bags", "Ask to swap bags"],
+            ["fine", "That’s fine", "Let him carry it"]
+          ],
+          message: "Can I take that one? You take the other."
+        };
       case "inside":
         return {
           words:
-            { one: "You each carry one bag. ", door: "Omar holds the door, and you carry the bags. " }[how] +
-            "In your kitchen, he asks, “Shall I put it all away?”",
+            {
+              fine: "You each carry one bag. ",
+              swap: "“Sure,” says Omar, and you swap. He carries the food, and you carry your phone. ",
+              door: "Omar holds the door, and you carry the bags. "
+            }[how] + "In your kitchen, he asks, “Shall I put it all away?”",
           choices: [
             ["cold", "Cold food", "Only the cold things"],
             ["all", "Yes", "Yes, all of it"],
@@ -142,6 +169,8 @@ const letMeTryTrip = (() => {
     switch (step) {
       case "jar":
       case "try":
+      case "shown":
+        if (id === "show") return go("shown");
         return id === "try" ? go("try") : go("pot", { how: id });
       case "arm":
         return go(id);
@@ -150,8 +179,11 @@ const letMeTryTrip = (() => {
         if (id === "stop") return go("stop");
         break;
       case "bags":
+        if (id === "one") return go("which");
         if (id !== "none") return go("inside", { how: id });
         break;
+      case "which":
+        return go("inside", { how: id });
       case "inside":
         if (id !== "enough") return go("cups", { how: id });
         break;

@@ -34,7 +34,7 @@ test("find the desk by keyboard, then wait without an announcement",async({page}
 for(const width of [320,500,540]) test("no word on a button is cut in two at "+width+" pixels",async({page})=>{
   await page.setViewportSize({width,height:844});
   const {keyboard,screen}=await openTrip(page,"find-group","openFindGroup"), press=await keyboard();
-  await press("whale none next desk here stay next");
+  await press("whale none next desk here stay together next");
   await expect(screen.locator(".hobby-keys")).toContainText("without an announcement");
   expect(await page.evaluate(splitWords)).toEqual([]);
 });

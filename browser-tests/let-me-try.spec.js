@@ -9,7 +9,7 @@ test("a jar, an arm and one bag by touch",async({page})=>{
   await expect(say).toContainText("You did it with the towel");
   await tap("back next okay stop ask");
   await expect(say).toContainText("Now she knows");
-  await tap("next one cold why");
+  await tap("next one swap cold why");
   await expect(say).toContainText("back on the low shelf");
   await expect(screen.getByRole("button",{name:"When people help too much",exact:true})).toBeVisible();
 });

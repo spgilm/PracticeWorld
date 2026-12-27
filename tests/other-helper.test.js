@@ -43,3 +43,23 @@ test("after meeting both people, either can be chosen and both can be declined",
     assert.match(view(take(s,"later none")).words,/keep looking/);
   }
 });
+test("after one shoe, the player can wait for Robin, who asks before she ties the other (514)",()=>{
+  assert.equal(take(start(),"say reason shoes").step,"first");
+  const robin=view(take(start(),"say reason shoes robin")).words;
+  assert.match(robin,/one shoe tied, one to go/); assert.match(robin,/Do you want me to do this one\?/);
+  assert.match(view(take(start(),"note private shoes me")).words,/yourself/);
+});
+test("Robin tells a new helper only what the player allows, there and at the end (515)",()=>{
+  for(const [share,said,recap] of [["socks",/socks/,/socks/],["quiet",/quiet morning/,/mornings were quiet/]]){
+    assert.match(view(take(start(2),"bea no try "+share)).words,said);
+    assert.match(view(take(start(2),"bea no try "+share+" keep")).words,recap);
+  }
+  for(const s of [take(start(2),"bea no try nothing"),take(start(2),"bea no try nothing keep")]) assert.doesNotMatch(view(s).words,/socks|quiet/);
+});
+test("a trial week can stop early with no reason, and the next visit can stay open (513)",()=>{
+  const stopped=view(take(start(2),"kofi fun try quiet stop"));
+  assert.match(stopped.words,/don’t have to tell me why/);
+  assert.deepEqual(stopped.choices.map(([id])=>id),["none","unsure"]);
+  assert.match(view(take(start(2),"kofi fun try quiet stop unsure")).words,/Tell me when you know/);
+  assert.match(view(take(start(2),"both no bea socks stop none")).words,/keep looking/);
+});

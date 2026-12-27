@@ -9,7 +9,7 @@ test("running, diving, the whistle and the covered lift, by touch",async({page})
   await expect(say).toContainText("wet and slippery");
   await tap("ask dive");
   await expect(say).toContainText("feet first");
-  await tap("lift next ask wave");
+  await tap("lift next ask swim wave");
   await expect(say).toContainText("Hold on to this");
   await tap("nia next one");
   await expect(say).toContainText("get out right away");

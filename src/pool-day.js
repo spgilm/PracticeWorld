@@ -64,11 +64,24 @@ const poolDayTrip = (() => {
           words: "Some people near you are splashing a lot. Water keeps hitting your face.",
           choices: [
             ["move", "Move", "Swim to another spot"],
-            ["ask", "Ask", "Ask them to splash somewhere else"],
-            ["sam", "Tell Sam", "Tell Sam the lifeguard"],
-            ["deck", "Get out", "Get out and sit by the pool for a while"]
+            ["ask", "Ask them", "Ask them to splash somewhere else"],
+            ["sam", "Tell Sam", "Tell Sam the lifeguard"]
           ],
           message: "Could you splash over there, please?"
+        };
+      case "calm":
+        return {
+          words:
+            {
+              move: "You swim over to Nia. It’s calmer here. ",
+              ask: "“Oh, sorry!” says one of them. They move away. ",
+              sam: "Sam blows a short whistle and points. The splashing stops. "
+            }[how] + "What now?",
+          choices: [
+            ["swim", "Swim on", "Keep swimming"],
+            ["deck", "Get out", "Get out and sit by the pool for a while"]
+          ],
+          message: "I’d like a break."
         };
       case "deck":
         return {
@@ -82,12 +95,8 @@ const poolDayTrip = (() => {
       case "tired":
         return {
           words:
-            {
-              move: "You swim over to Nia. It’s calmer here. ",
-              ask: "“Oh, sorry!” says one of them. They move away. ",
-              sam: "Sam blows a short whistle and points. The splashing stops. ",
-              back: "You get back in where it’s calm. "
-            }[how] + "After a while your arms feel tired, and you’re close to the deep end.",
+            (how === "back" ? "You get back in where it’s calm. " : "") +
+            "After a while your arms feel tired, and you’re close to the deep end.",
           choices: [
             ["wall", "The wall", "Hold on to the wall and rest"],
             ["float", "Float", "Float on my back near the wall"],
@@ -219,7 +228,8 @@ const poolDayTrip = (() => {
     if (step === "desk" && state.how === "sofia" && id === "note") return go("kept");
     if (step === "desk" && id === "boss") return go("later");
     if (step === "later") return go("done", { ending: id === "wait" ? "boss" : "other" });
-    if (step === "splash" && id === "deck") return go("deck");
+    if (step === "splash") return go("calm", { how: id });
+    if (step === "calm") return id === "deck" ? go("deck") : go("tired");
     if (step === "deck") return id === "back" ? go("tired", { how: "back" }) : go("done", { ending: "stay" });
     const next = { change: "rules", rules: "enter", splash: "tired", tired: "rest", whistle: "exit", exit: "lift", lift: "desk" }[step];
     return next ? go(next, { how: id }) : go("done", { ending: id });
