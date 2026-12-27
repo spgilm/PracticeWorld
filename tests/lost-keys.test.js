@@ -28,8 +28,8 @@ test("the locksmith says the price first, and ID goes both ways",()=>{
   assert.match(view(take(start(1),"search cost")).words,/\$95 in all/);
   assert.match(view(take(start(1),"omar extra come alone")).words,/can I see your ID/);
   const ends=reach(1).filter(s=>s.step==="done");
-  assert.deepEqual([...new Set(ends.map(s=>s.ending))].sort(),["id","keep","mine","no","vouch"]);
-  for(const end of ends) assert.match(view(end).words,["no","keep"].includes(end.ending)?/pay nothing|don’t pay/:/\$95/);
+  assert.deepEqual([...new Set(ends.map(s=>s.ending))].sort(),["agree","held","id","keep","mine","no","stop","vouch"]);
+  for(const end of ends) assert.match(view(end).words,["no","keep","stop"].includes(end.ending)?/pay nothing|don’t pay/:end.ending==="agree"?/\$150/:/\$95/);
 });
 test("the quote can be turned down or asked for in writing, and Andre’s ID comes first if asked (501–503)",()=>{
   for(const way of ["cost no","extra no","cost text no"]) { const end=take(start(1),"search "+way); assert.equal(end.ending,"no"); assert.match(view(end).words,/Nobody comes/); }
@@ -39,6 +39,16 @@ test("the quote can be turned down or asked for in writing, and Andre’s ID com
   assert.equal(door.choices.find(([id])=>id==="his")[1],"Andre’s ID");
   const keep=take(start(1),"search cost come alone his keep");
   assert.equal(keep.ending,"keep"); assert.match(view(keep).words,/You keep your ID/);
+});
+test("when Andre changes the price at the door, the player holds him to it, stops or agrees first (504)",()=>{
+  assert.equal(take(start(1),"search cost come alone id").step,"done");
+  for(const way of ["come alone id","come alone his mine","come omar vouch","text come alone id"]) assert.equal(take(start(1),"search extra "+way).step,"change",way);
+  assert.equal(view(take(start(1),"search extra come alone id")).choices[0][1],"You said $95");
+  const written=view(take(start(1),"search extra text come alone id"));
+  assert.equal(written.choices[0][1],"His text"); assert.match(written.words,/You still have his text/);
+  assert.match(view(take(start(1),"search extra come alone id held")).words,/the bill says \$95/);
+  assert.match(view(take(start(1),"search extra come alone id agree")).words,/\$150, the price you said yes to/);
+  assert.match(view(take(start(1),"search extra come alone id stop")).words,/don’t pay anything/);
 });
 test("Omar waits with you only if you ask him, and vouches only if you choose (505)",()=>{
   assert.deepEqual(view(take(start(1),"search cost come alone")).choices.map(([id])=>id),["id","his"]);

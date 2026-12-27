@@ -131,15 +131,26 @@ function openLostKeys(round) {
       );
     if (step === "his")
       return outside({ time: "night" }) + quoteCard(quote) + me(170, "think") + friend("Andre", 430) + toolbox + neighbor + card(452);
+    if (step === "change")
+      return (
+        outside({ time: "night" }) +
+        quoteCard(quote) +
+        me(170, "think") +
+        friend("Andre", 430) +
+        toolbox +
+        neighbor +
+        says("It’ll be $150.", 430, 100)
+      );
     if (ending === "no") return outside({ time: "night", omars: true }) + me(380) + friend("Omar", 520, "wave");
-    if (ending === "keep") return outside({ time: "night" }) + me(170) + friend("Andre", 600) + (omar ? friend("Omar", 470) : "");
+    if (ending === "keep" || ending === "stop")
+      return outside({ time: "night" }) + me(170) + friend("Andre", 600) + (omar ? friend("Omar", 470) : "");
     return (
       outside({ time: "night", mine: true }) +
       quoteCard(quote) +
       me(170, "wave") +
       friend("Andre", 440) +
       neighbor +
-      sheet(584, 6, 128, 84, words(648, 60, "$95", 32))
+      sheet(584, 6, 128, 84, words(648, 60, ending === "agree" ? "$150" : "$95", 32))
     );
   }
 

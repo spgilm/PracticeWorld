@@ -29,7 +29,7 @@ test("Sofia decides, and the lift should be ready while the pool is open",()=>{
   assert.match(unsafe.lift.steps,/ready while the pool is open/);
   assert.match(view(take(start(2),"out steps sofia")).words,/the lift should be ready/);
   const ends=new Set(reach(2).filter(s=>s.step==="done").map(s=>s.ending));
-  assert.deepEqual([...ends].sort(),["bench","boss","lead","note","say"]);
+  assert.deepEqual([...ends].sort(),["bench","boss","lead","note","other","say"]);
 });
 test("Sofia can ask herself, and her note is hers to show or keep (506, 507)",()=>{
   const lead=take(start(2),"out lift sofia lead");
@@ -39,6 +39,18 @@ test("Sofia can ask herself, and her note is hers to show or keep (506, 507)",()
   assert.deepEqual(view(kept).choices.map(([id])=>id),["lead","bench"]);
   assert.match(view(take(start(2),"out lift sofia note bench")).words,/Sofia talks to the desk herself/);
   assert.match(view(take(start(2),"out lift desk note")).words,/hands the worker her note herself/);
+});
+test("a break on the deck after the splash, and back in only if you like (509)",()=>{
+  assert.equal(take(start(1),"deck").step,"deck");
+  assert.match(view(take(start(1),"deck back")).words,/back in where it’s calm/);
+  assert.equal(take(start(1),"deck back wall break").ending,"break");
+  assert.match(view(take(start(1),"deck stay")).words,/go back in any time/);
+});
+test("when the manager is out, Sofia chooses what to do instead (508)",()=>{
+  assert.match(view(take(start(2),"out steps desk boss")).words,/back at four/);
+  assert.match(view(take(start(2),"out steps desk boss wait")).words,/At four, the manager/);
+  const other=view(take(start(2),"out steps desk boss ask")).words;
+  assert.match(other,/says Sofia/); assert.match(other,/form/); assert.match(other,/Neither of you swims/);
 });
 test("there are three ways out of the water, and no ending asks the player to stand (510)",()=>{
   for(const way of ["steps","lift","help"]) for(const first of ["out","ask"]) assert.equal(take(start(2),first+" "+way).step,"lift");

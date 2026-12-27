@@ -15,7 +15,7 @@ test("running, diving, the whistle and the covered lift, by touch",async({page})
   await expect(say).toContainText("get out right away");
   await tap("ask steps steps");
   await expect(say).toContainText("Sofia can’t use the steps");
-  await tap("desk boss");
+  await tap("desk boss wait");
   await expect(say).toContainText("ready all day");
 });
 test("the same afternoon by keyboard, ending with Sofia asking for herself",async({page})=>{

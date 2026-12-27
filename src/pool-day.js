@@ -64,10 +64,20 @@ const poolDayTrip = (() => {
           words: "Some people near you are splashing a lot. Water keeps hitting your face.",
           choices: [
             ["move", "Move", "Swim to another spot"],
-            ["ask", "Ask them", "Ask them to splash somewhere else"],
-            ["sam", "Tell Sam", "Tell Sam the lifeguard"]
+            ["ask", "Ask", "Ask them to splash somewhere else"],
+            ["sam", "Tell Sam", "Tell Sam the lifeguard"],
+            ["deck", "Get out", "Get out and sit by the pool for a while"]
           ],
           message: "Could you splash over there, please?"
+        };
+      case "deck":
+        return {
+          words: "You sit by the pool with your towel and watch the water. Nia waves from the shallow end.",
+          choices: [
+            ["back", "Back in", "Get back in the water"],
+            ["stay", "Stay out", "Stay out for now"]
+          ],
+          message: "I’m taking a break."
         };
       case "tired":
         return {
@@ -75,7 +85,8 @@ const poolDayTrip = (() => {
             {
               move: "You swim over to Nia. It’s calmer here. ",
               ask: "“Oh, sorry!” says one of them. They move away. ",
-              sam: "Sam blows a short whistle and points. The splashing stops. "
+              sam: "Sam blows a short whistle and points. The splashing stops. ",
+              back: "You get back in where it’s calm. "
             }[how] + "After a while your arms feel tired, and you’re close to the deep end.",
           choices: [
             ["wall", "The wall", "Hold on to the wall and rest"],
@@ -158,6 +169,15 @@ const poolDayTrip = (() => {
           ],
           message: "The lift should be ready while the pool is open."
         };
+      case "later":
+        return {
+          words: "“The manager has the key,” says the worker. “She’s back at four.” That’s an hour from now.",
+          choices: [
+            ["wait", "Wait", "Wait for the manager with Sofia"],
+            ["ask", "Ask Sofia", "Ask Sofia what she wants to do now"]
+          ],
+          message: "What would you like to do?"
+        };
       case "kept":
         return {
           words: "“I’ll keep it,” says Sofia. “I’d rather say it myself.” What do you do?",
@@ -176,7 +196,10 @@ const poolDayTrip = (() => {
             shallow: "You rest in the shallow end, where the water is low and the wall is close.",
             nia: "You swim slowly beside Nia, back toward the shallow end.",
             say: "The worker finds the key. The cover comes off, and Sofia swims with you.",
-            boss: "The manager takes the cover off. “It should be ready all day,” she says. “Thanks for telling us.”",
+            stay: "You stay out and dry off. Nia swims over to say hi. You can go back in any time.",
+            other:
+              "“Let’s get ice cream instead,” says Sofia. She writes on the desk’s form that the lift was covered, so they fix it. Neither of you swims today.",
+            boss: "At four, the manager takes the cover off. “It should be ready all day,” she says. “Thanks for telling us.”",
             note: "“Sure,” says Sofia, and she hands the worker her note herself. The worker reads it and gets the key. Five minutes later, Sofia is in the water.",
             lead: "At the desk, Sofia says, “The lift should be ready while the pool is open.” You stay beside her. The worker finds the key, and the cover comes off.",
             bench: "You wait by the pool. Sofia talks to the desk herself, and soon she waves to you from the water."
@@ -194,6 +217,10 @@ const poolDayTrip = (() => {
     if (unsafe[step]?.[id]) return { state, note: unsafe[step][id] };
     // Asked about her note, Sofia decides. When she has said she'll ask herself, she keeps it.
     if (step === "desk" && state.how === "sofia" && id === "note") return go("kept");
+    if (step === "desk" && id === "boss") return go("later");
+    if (step === "later") return go("done", { ending: id === "wait" ? "boss" : "other" });
+    if (step === "splash" && id === "deck") return go("deck");
+    if (step === "deck") return id === "back" ? go("tired", { how: "back" }) : go("done", { ending: "stay" });
     const next = { change: "rules", rules: "enter", splash: "tired", tired: "rest", whistle: "exit", exit: "lift", lift: "desk" }[step];
     return next ? go(next, { how: id }) : go("done", { ending: id });
   }

@@ -1,7 +1,8 @@
 /**
  * lost-keys.js — Home from work with no keys. Who has a spare, where to wait, finding a locksmith who says the price first,
- * a quote you can turn down or ask for in writing, Omar to wait with you if you ask, ID both ways with Andre's first, and, when
- * the keys never turn up, a new lock, a spare with someone you trust and a way to remember.
+ * a quote you can turn down or ask for in writing, Omar to wait with you if you ask, ID both ways with Andre's first, and a
+ * price that changes at the door, held to what he said. When the keys never turn up: a new lock, a spare with someone you
+ * trust and a way to remember.
  * Four choices only get a reason: climbing in a window, letting a stranger open the door, saying "Just come" before the
  * price, and hiding a spare under the mat.
  */
@@ -130,6 +131,18 @@ const lostKeysTrip = (() => {
           ],
           message: "Can I see your ID first?"
         };
+      case "change":
+        return {
+          words:
+            "Before he starts, Andre says, “The night call is extra after all. It’ll be $150.”" +
+            (quote ? " You still have his text: $95 in all." : ""),
+          choices: [
+            quote ? ["held", "His text", "Show him his text: $95 in all"] : ["held", "You said $95", "Say he told me $95 in all"],
+            ["stop", "Stop", "Say stop before he starts"],
+            ["agree", "OK, $150", "Agree to $150 before he starts"]
+          ],
+          message: "You said $95 in all."
+        };
       case "his":
         return {
           words: "Andre shows you a card with his photo and the shop’s name. “Now can I see yours?” he asks.",
@@ -187,6 +200,9 @@ const lostKeysTrip = (() => {
             step: `You zip your coat and wait. ${helper(how)} comes up the path and opens the door. You’re home.`,
             no: "You say “No, thanks” and hang up. Nobody comes, and you pay nothing. Omar says you can wait at his place until Walt calls back.",
             id: `Andre checks your card and opens the door in two minutes. The bill says $95, just like ${quote ? "his text" : "he said"}.`,
+            held: "Andre looks again. “You’re right. I said $95 in all.” He opens the door, and the bill says $95.",
+            stop: `You say stop before he starts. Andre packs up, and you don’t pay anything. You wait ${omar ? "at Omar’s" : "in the café"} until Walt calls back.`,
+            agree: "You agree to $150 before he starts. He opens the door, and the bill says $150, the price you said yes to.",
             mine: `Now you’ve both seen an ID. Andre opens the door in two minutes. The bill says $95, just like ${quote ? "his text" : "he said"}.`,
             keep: `You keep your ID. Andre can’t open a door without knowing it’s yours, so he goes, and you don’t pay anything. You wait ${omar ? "at Omar’s" : "in the café"} until Walt calls back.`,
             vouch: "“I’m Omar, from next door. This is my neighbor’s home.” Andre opens the door. The bill says $95.",
@@ -213,7 +229,10 @@ const lostKeysTrip = (() => {
     }
     if (step === "wait") return go("door", { omar: id === "omar" });
     if (step === "door" && id === "his") return go("his");
-    const next = { bag: "who", who: "waiting", call: "price", price: "quote", tell: "spare", spare: "remember" }[step];
+    // On the night Andre said the night call was in the $95, he tries to change it before he starts.
+    if ((step === "door" || step === "his") && state.extra && ["id", "mine", "vouch"].includes(id)) return go("change");
+    if (step === "price") return go("quote", { how: id, extra: id === "extra" });
+    const next = { bag: "who", who: "waiting", call: "price", tell: "spare", spare: "remember" }[step];
     return next ? go(next, { how: id }) : go("done", { ending: id });
   }
   return { rounds, unsafe, start, view, choose };

@@ -4,7 +4,7 @@ function openPoolDay(round) {
   "use strict";
   const { person, playerWheels } = hobbyPlay,
     onWheels = playerWheels(),
-    { ink, paper, gold, teal, red, rect, circle, line, words, says } = tripArt;
+    { ink, paper, gold, teal, red, rect, circle, line, words, says, sheet } = tripArt;
   const shape = (d, c, edge = 5) => `<path d="${d}" fill="${c}" stroke="${ink}" stroke-width="${edge}" stroke-linejoin="round"/>`;
   const me = (x, doing) => person("Player", x, 339, 243, false, doing),
     friend = (name, x, doing) => person(name, x, 339, 243, false, doing);
@@ -113,6 +113,19 @@ function openPoolDay(round) {
         surface() +
         rect(0, 208, 50, 228, "#d9e4e6")
       );
+    // A break on the deck: Nia small in the water behind, the player by the pool in front.
+    if (step === "deck" || ending === "stay")
+      return (
+        hall() +
+        rect(0, 196, 720, 50, water) +
+        person("Nia", ending === "stay" ? 330 : 540, 300, 120, false, "wave") +
+        rect(0, 222, 720, 24, water) +
+        line("M0 228H720", "#f2f7f9", 3) +
+        rect(0, 244, 720, 192, "#d9e4e6") +
+        [0, 1, 2, 3, 4, 5, 6, 7].map(i => line(`M${i * 96} 244V436`, "#c3d1d4", 3)).join("") +
+        rect(160, 290, 240, 20, "#a3704a", 6) +
+        person("Player", 220, 339, 243, true)
+      );
     if (ending === "break")
       return (
         deck() +
@@ -151,16 +164,27 @@ function openPoolDay(round) {
       return deck() + lift(380, true) + me(150) + friend("Sofia", 560) + says("I’ll ask at the desk.", 560, 100);
     if (step === "kept") return deck() + lift(380, true) + me(150) + friend("Sofia", 560) + says("I’ll say it myself.", 560, 100);
     if (step === "desk") return desk() + me(110) + friend("Sofia", 270);
+    if (step === "later") return desk() + me(110) + friend("Sofia", 270) + sheet(330, 40, 170, 70, words(415, 84, "Back at 4", 26));
+    if (ending === "other")
+      return (
+        desk() +
+        me(110) +
+        friend("Sofia", 270, "wave") +
+        rect(296, 24, 204, 104, paper, 10) +
+        words(398, 60, "The pool lift was", 16) +
+        words(398, 84, "covered while the", 16) +
+        words(398, 108, "pool was open. – Sofia", 16)
+      );
     if (ending === "lead") return desk() + me(110) + friend("Sofia", 270) + says("It should be ready.", 270, 100);
     if (ending === "note")
       return (
         desk() +
         me(110) +
         friend("Sofia", 270) +
-        rect(330, 70, 220, 110, paper, 10) +
-        words(440, 108, "The pool lift should be", 16) +
-        words(440, 132, "ready while the pool", 16) +
-        words(440, 156, "is open. – Sofia", 16)
+        rect(296, 24, 204, 104, paper, 10) +
+        words(398, 60, "The pool lift should be", 16) +
+        words(398, 84, "ready while the pool", 16) +
+        words(398, 108, "is open. – Sofia", 16)
       );
     return (
       deck() +

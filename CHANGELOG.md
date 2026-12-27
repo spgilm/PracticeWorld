@@ -6,6 +6,8 @@ The short version for visitors is the [What's new](https://practiceworld.onrende
 
 - **The locksmith waits for your answer.** In I lost my keys, Andre gives the price on the phone, and you can say no and hang up, or ask him to text it first. Omar waits with you only if you ask him. At the door you can ask to see Andre’s ID first, and you can keep yours, even if that means he can’t open the door.
 - **Sofia speaks for herself at the pool.** Asked what she wants, Sofia goes to the desk herself, and you can go with her or wait. Her note is hers to show or keep. There are now three ways out of the water, and no ending says you stand.
+- **A price that changes at the door.** On the night Andre said the night call was included, he asks for $150 before starting. You can hold him to $95, with his text if you asked for one, say stop and pay nothing, or agree to $150 before he starts.
+- **More choices at the pool.** After the splash you can get out and sit by the pool for a while, and go back in only if you like. When the manager has the key and is out for an hour, you can wait or ask Sofia, who may choose ice cream instead and leave a note on the desk’s form.
 - **Two new warnings in the step drawings.** A button where someone acts, such as “Omar says”, warns if that person isn’t there. A thin bar across a seated player’s lap warns too.
 
 ## December 26, 2026

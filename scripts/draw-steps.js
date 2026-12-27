@@ -22,7 +22,9 @@ const TRIPS = {
     open: "openLostKeys",
     presses: "look robin omar next omar cost come omar id next walt robin hook",
     also: [
-      "think walt cafe next search extra text come alone his mine next robin box clip",
+      "think walt cafe next search extra text come alone his mine held next robin box clip",
+      "look robin step next omar extra come omar vouch stop",
+      "look robin step next search extra come alone id agree",
       "look robin step next robin cost come omar his vouch next wait robin sign",
       "look robin step next search cost no",
       "look robin step next omar extra text no",
@@ -38,7 +40,9 @@ const TRIPS = {
       "home read steps next sam wave nia next out help sofia note lead",
       "stall read steps next move wall break next out lift desk note",
       "stall read steps next move wall break next ask steps sofia bench",
-      "stall read steps next move wall break next out help desk boss",
+      "stall read steps next move wall break next out help desk boss wait",
+      "stall read steps next deck back wall break next out steps desk boss ask",
+      "stall read steps next deck stay",
       "stall read steps next move wall break next out steps sofia note bench"
     ]
   },

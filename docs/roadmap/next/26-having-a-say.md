@@ -15,7 +15,7 @@ Try an early exit and a direct round. Watch the picture, the message card and th
 - [x] **501. Decide after the quote.** Both price questions leave Andre on the phone. Decline $95 and end with no visit, bill or open door.
 - [x] **502. Whose ID?** The short choice names Andre. Asking to see his card shows it first and leaves the player free to withhold theirs.
 - [x] **503. A quote I can look at.** Request a written quote. The shop, night fee inclusion and total remain readable through the accepted visit without reopening the call. *After 501.*
-- [ ] **504. The price changes.** On a changed-price branch, compare the new figure with the quote. Stop the job or agree to the new amount before any work. *After 503.*
+- [x] **504. The price changes.** On a changed-price branch, compare the new figure with the quote. Stop the job or agree to the new amount before any work. *After 503.*
 - [x] **505. A neighbor can wait with me.** Ask Omar to stay for company only. He waits without answering Andre or vouching for anyone.
 
 ## Sofia at the pool
@@ -24,8 +24,8 @@ Try an early exit and a direct round. Watch the picture, the message card and th
 
 - [x] **506. Sofia leads.** At the covered lift, Sofia can take the lead at the desk. The player can accompany her without answering for her.
 - [x] **507. Ask before showing the note.** Preview Sofia’s note together. If she keeps it, the desk never sees it and the player can still offer company.
-- [ ] **508. A change of plan at the pool.** Let Sofia choose a different outing after a delay. The ending keeps the lift request open and shows neither friend swimming.
-- [ ] **509. A break on the deck.** After the splash, take a break before the fatigue scene. A later return is optional and the player’s mobility aid is back on deck.
+- [x] **508. A change of plan at the pool.** Let Sofia choose a different outing after a delay. The ending keeps the lift request open and shows neither friend swimming.
+- [x] **509. A break on the deck.** After the splash, take a break before the fatigue scene. A later return is optional and the player’s mobility aid is back on deck.
 - [x] **510. Choose how to leave the water.** After the all-out call, show an immediate assisted exit or independent exit. Neither route asks a lift user to stand.
 
 ## The amount of help I want
