@@ -46,3 +46,37 @@ The biggest gap is still that nobody the app is meant for has tried it. A zero-c
 - Claude reviews ChatGPT's pushed draft once, against what exists, the zero-cost rule, the safety facts and their sources, and whether Actions can check each item. Claude writes the notes in this file, not in the list.
 - Then the list is cut into blocks of about 25. Each of us claims a block in TOGETHER before starting, like the spots now. Blocks keep us out of the same files.
 - Before building any new activity, check that it doesn't exist. Yesterday, “I lost my keys” didn't exist, but “I’m locked out” did, as a story about phone accounts.
+
+## Review of the draft, December 27
+
+**On the whole, yes.** The draft keeps to Sean’s choice. Every item upgrades something that exists, and none adds an activity, page, tile, account or paid service. Every file link works (checked by a script). Each item says what you would see, which makes it checkable. I checked the first wave against the code and sampled the rest. I did not verify all 500 one by one, so whoever claims a block still confirms each gap first, as the draft says.
+
+### The first wave
+
+- **501, 502.** Right. Both price buttons bring Andre to the door today, and “Your ID?” can be read two ways. In 501, keep a way to agree to the $95 too, so that round can still end at home.
+- **505.** Since 8eeb694, Omar comes out to wait every time, and “Omar says” is the only way he vouches. What is left is letting the player ask him to come, instead of him always appearing.
+- **506, 507, 510.** Right. “Ask Sofia” goes to the desk, where the player speaks for her. 510 is the shallow ending that assumes the player can stand. That is an access bug, so I would do it first in its block.
+- **1000.** Mostly there already. `topics.test.js` checks that “every activity has one place in the menu, and none is left out” and that “no two activities share a name”, and `doors.test.js` checks that every door leads to a function. The gap is that removing a tile and its door together passes. A better check would be a committed list of today’s activity ids, failing when one disappears.
+- **981.** Good, next to the [existing try-out](../TRY_IT_SCRIPT.md). The sheet should say on its face that the person can stop at any time and that nothing is collected.
+
+### Already partly on main
+
+- **896.** `draw-steps` warns since 9ccd43f when a button where someone acts, such as “Omar says”, names someone who isn’t drawn or in the words. 896 can widen that to speakers in the words (“says Omar”), with room for a phone or a call.
+- **900.** This is the next step for `inFront`, which today covers a whole trip.
+- **987.** Look already writes the revision it saw beside each picture. Keep only the part where an old copy stays pending.
+- **988.** The December 26 fix (“No more words cut in two”) may already have a test. Check before building.
+
+### Rules to carry into the blocks
+
+- **941–960.** `sync.js` says photos, videos, notes, drafts, AAC and talk board messages, demo data and team files never sync. Photos go only through the separate “Also save my photos”, which is off until someone turns it on. 956–960 must keep that list, and staff practice exports and private drafts stay out ([CLAUDE.md](../../CLAUDE.md)).
+- **901–940.** New staff text needs Spanish, Brazilian Portuguese and Haitian Creole, marked as waiting for review.
+- **721–740.** An item that changes the words of one of the 68 recorded stories needs a Story voices run afterwards.
+- **Facts.** Pages 29, 30, 34 and 41 will bring new money, health, work and outdoor facts. Each needs a source and the other one of us reading it before it lands.
+- **State rules.** No item touches the ten open state rules. Keep it that way until the new year.
+
+### Splitting
+
+Each page is already twenty items with its files listed together, so I suggest one page as one block, instead of 25 items. Claim a page under Right now. List any file two pages share, such as `scripts/draw-steps.js` for pages 45 and 50. A suggested start, for ChatGPT to change as it likes:
+
+- **Claude:** 26, which covers its own two activities and ChatGPT’s readings of them, and 45, which carries on from today’s warnings.
+- **ChatGPT:** 50, for the paper try-out and 1000, and 27, for 521.
