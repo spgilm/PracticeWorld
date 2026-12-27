@@ -18,6 +18,7 @@ test("every offered choice leads on, except candles and a stick, which keep the 
 test("candles get a fire reason, and a fallen line is never touched",()=>{
   assert.match(unsafe.dark.candle,/fire/);
   assert.match(unsafe.wire.poke,/Never touch/);
+  assert.match(unsafe.wire.poke,/wood can carry electricity.*911/);
   assert.equal(take(start(2),"back").step,"tell");
 });
 test("there is more than one way to tell the power company, with or without help",()=>{
@@ -25,9 +26,21 @@ test("there is more than one way to tell the power company, with or without help
   assert.match(view(take(start(),"torch omar help")).words,/holds the flashlight/);
 });
 test("the fridge lesson is in the words whatever you pick",()=>{
-  assert.match(view(take(start(1),"shelf")).words,/four hours/);
-  assert.match(view(take(start(1),"quick")).words,/stays cold/);
+  for(const food of ["shelf","quick","ice"]){
+    const plug=take(start(1),food);
+    assert.match(view(plug).words,/closed fridge stays cold for about four hours/);
+    assert.match(view(take(plug,"off")).words,/switch them off/);
+  }
   assert.match(view(take(start(1),"ice ask")).words,/one lamp on/);
+});
+test("every report gets help and the overnight outage changes what is safe to eat",()=>{
+  for(const way of ["nine","power","store"]){
+    const back=take(start(2),"warn "+way);
+    assert.match(view(back).words,/911.*throw out milk and eggs/);
+    const food=view(take(back,"fridge")).words;
+    assert.match(food,/over four hours.*Throw out.*Don’t taste/);
+    assert.doesNotMatch(food,/still cold/);
+  }
 });
 test("every round ends somewhere calm, with two or more endings",()=>{
   for(const r of [0,1,2]) assert.ok(new Set(reach(r).filter(s=>s.step==="done").map(s=>s.ending)).size>=2,"round "+(r+1));

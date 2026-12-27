@@ -21,22 +21,31 @@ const TRIPS = {
   powerOut: {
     open: "openPowerOut",
     presses: "torch window call next shelf unplug cards next back nine fridge",
-    also: ["phone omar help next quick leave radio next warn power plug", "torch app robin next ice ask bed next back store robin"]
+    also: ["phone omar help next quick off radio next warn power plug", "torch app robin next ice ask bed next back store robin"]
   },
   flyKite: {
     open: "openFlyKite",
-    presses: "hill wait nod more next call still no next ask help car",
-    also: ["field snack count tug next go down higher next down reel cafe", "hill try now hold next wave nia space next ask bundle car"]
+    presses: "hill wait nod more next call still no next help ask car",
+    also: ["field snack count tug next go down higher next reel inside cafe", "hill try now hold next wave nia space next bundle ask car"]
   },
   karaoke: {
     open: "openKaraoke",
-    presses: "slow alone watch next sing la end next clap fun stage",
+    presses: "songs slow alone watch next ready sing la end next cheer clap fun stage",
     also: [
-      "fast nia drink next duet hey mic next hands notes seat",
-      "funny shake off next minute sing dance stop next join loud door",
-      "slow shake drink next minute table next clap notes seat",
-      "funny nia off next duet la stop next hands loud stage",
-      "fast alone off next minute duet dance end next join fun door"
+      "songs fast nia drink next ready duet hey mic next cheer hands notes seat",
+      "songs funny alone drink next minute sing dance stop next cheer join loud door",
+      "songs slow shake drink next minute table next listen seat",
+      "songs funny nia watch next ready duet la stop next cheer hands loud stage",
+      "songs fast alone watch next minute duet dance end next cheer join fun door",
+      "songs slow alone off next table next listen door",
+      "songs funny nia off next hall next stay",
+      "songs fast shake off next hall next wave",
+      "songs fast shake watch next ready band end",
+      "songs funny shake drink next minute band stop",
+      "songs funny alone watch next pass hall next stay",
+      "skip next table next hall stay",
+      "hall next together next wave",
+      "hall next hall next stay"
     ]
   },
   findGroup: {

@@ -31,7 +31,8 @@ Nobody with an intellectual or developmental disability has tried the app as par
 | Done | [The plan of December 24](../PLAN-2026-12-24.md): pictures, crossing a street, riding a bus | Travel training has stories and lists, and nothing to do with your hands |
 | Done | [Read the interview, five other trips and the fire course](../TOGETHER.md#23-read-the-fire-course). | 31 trips and 26 staff courses with a practice activity. The new staff translations need fluent review. |
 | Done | Read seven trips, course 50 and the four staff questions. Added I can’t find my group to Getting help. | Players can change their minds, ask for privacy or decline both helpers. Two places remain on this page. |
-| Next | [Walk the changes on the deployed site](../TOGETHER.md#22-look-at-the-new-ones). | Check the museum landmarks and private request, the two ways to dismiss the pop-up and declining both helpers. |
+| Done | Claude walked the museum and changed choices. ChatGPT followed up on Karaoke night, Fly a kite and The power went out. | A quiet way through the whole night, shelter without delay and a different fridge answer after an overnight outage. |
+| Next | [Claude’s live checks](../TOGETHER.md#claudes-eyes-on-the-live-site) after deployment. | Check the quiet route by touch and keyboard, both car windows and the fallen line. Keep real phone audio separate. |
 | 2 | Look at the ten open state rules again in the new year | Texas may change after November 2026 |
 | 3 | New practice, from the list at the end of this page | Sean likes new features more than repeated checking |
 

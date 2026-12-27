@@ -1,9 +1,9 @@
-/** ui-karaoke.js — A stage with a ramp, a screen where the words light up, three song covers and a singer whose notes fly off crooked. */
+/** ui-karaoke.js — The same night from the café table, the stage or the quiet side of the glass. */
 /** @param {number} [round] Which situation to open with, from 0. */
 function openKaraoke(round) {
   "use strict";
   const { person, playerWheels } = hobbyPlay,
-    { ink, paper, gold, teal, red, rect, circle, line, words, room, sheet, says, text } = tripArt,
+    { ink, paper, gold, teal, red, rect, circle, line, words, room, sheet, says, text, chair } = tripArt,
     onWheels = playerWheels();
   const shape = (d, c, edge = 5) => `<path d="${d}" fill="${c}" stroke="${ink}" stroke-width="${edge}" stroke-linejoin="round"/>`;
   const at = (x, y, art, s = 1, turn = 0) => `<g transform="translate(${x} ${y}) scale(${s}) rotate(${turn})">${art}</g>`;
@@ -84,7 +84,60 @@ function openKaraoke(round) {
   const me = (x, doing) => person("Player", x, 339, 243, false, doing),
     friend = (name, x, doing) => person(name, x, 339, 243, false, doing);
 
+  /** The sign above the door is the same on either side. The window looks back into the café. */
+  const hallSign = x => rect(x - 67, 16, 134, 54, teal, 9) + words(x, 54, "Hall", 34, "#fff");
+  const doorway =
+    rect(520, 72, 174, 268, ink, 8) +
+    rect(528, 80, 158, 260, "#c2dedb", 5) +
+    rect(546, 96, 122, 108, paper, 5) +
+    circle(666, 246, 10, ink) +
+    hallSign(607);
+
+  /** The player can stay by the window alone or invite Nia out. Only Wave back raises the player's hand. */
+  function inHall({ round, place, ending }) {
+    const together = place === "together" || ending === "together",
+      singer = together || (round === 2 && ending !== "door") ? "Kwame" : "Nia",
+      other = together ? "Omar" : singer === "Nia" ? "Kwame" : "Nia";
+    return (
+      room("hallway", "#a7b0ae") +
+      hallSign(208) +
+      me(130, ending === "wave" ? "wave" : undefined) +
+      (together ? friend("Nia", 270) : "") +
+      rect(392, 24, 304, 282, ink, 10) +
+      rect(402, 34, 284, 262, "#3a2c5c", 5) +
+      `<svg x="402" y="34" width="284" height="262" viewBox="402 34 284 262">${friend(singer, 478, "wave")}${friend(other, 612)}</svg>` +
+      line("M424 90l32 -34M456 90l32 -34M612 268l40 -40", "#a8afc8", 7)
+    );
+  }
+  /** A chair for a seated player unless they brought their own. */
+  const atTable = (x, doing) => (onWheels ? "" : chair(x)) + person("Player", x, 322, 243, true, doing);
+  /** Omar has fries at the table. The door is in view, too. */
+  function table() {
+    return (
+      cafe +
+      doorway +
+      atTable(92) +
+      friend("Omar", 322) +
+      friend("Nia", 444) +
+      rect(166, 260, 162, 24, ink, 8) +
+      rect(230, 282, 34, 60, "#865535") +
+      [0, 1, 2, 3, 4].map(i => rect(211 + i * 15, 192 + (i % 2) * 8, 12, 52, gold, 4)).join("") +
+      shape("M196 220Q246 248 296 220L284 258H208Z", red, 4)
+    );
+  }
+
+  /** Before the list, while waiting or after taking a name off it. */
   function picking({ step, song, how, ending }) {
+    if (step === "welcome")
+      return (
+        cafe +
+        doorway +
+        me(90) +
+        friend("Nia", 210, "wave") +
+        friend("Omar", 320) +
+        friend("Kwame", 438) +
+        ["slow", "fast", "funny"].map((id, i) => at(102 + i * 123, 52, covers[id], 0.58)).join("")
+      );
     if (step === "book")
       return (
         cafe +
@@ -107,7 +160,7 @@ function openKaraoke(round) {
       const other = { nia: "Nia", shake: "Omar" }[how];
       return (
         cafe +
-        me(110, ending ? "wave" : undefined) +
+        me(110) +
         (other ? friend(other, 240) : "") +
         sheet(
           390,
@@ -132,7 +185,7 @@ function openKaraoke(round) {
     if (ending === "watch")
       return (
         fromTable +
-        hall("Nia") +
+        watching() +
         raised(light(560) + friend("Walt", 560, "shrug") + mic(598)) +
         hobbyPlay.bubble("La, la… um…", 232, 8, 280, 524, 96)
       );
@@ -165,33 +218,38 @@ function openKaraoke(round) {
   /** Whoever is up there, on the higher floor. */
   const raised = art => at(0, -42, art);
   /** The player and a friend at the left, below the stage. */
-  const hall = name => me(76) + friend(name, 186);
+  const watching = () => atTable(76) + friend("Nia", 204);
 
+  /** Lena calls someone on the list. The player stays below the ramp until they choose to go up. */
   function singing({ step, song, how, ending, ...state }) {
     const duo = state.with,
       nia = duo ? friend("Nia", ending === "mic" ? 286 : 262, step === "sing" ? undefined : "wave") : "";
-    if (step === "call")
+    if (step === "call" || step === "ready" || step === "minute")
       return (
-        stage + light(262) + me(130, "think") + friend("Lena", 262, "wave") + mic(300) + screen(song) + says("You’re next!", 262, 98, 2)
+        fromTable +
+        me(78, step === "minute" ? "bottle" : "think") +
+        screen(song) +
+        (step === "ready"
+          ? friend(state.band ? "Omar" : "Nia", 216)
+          : friend("Lena", 216) + says(step === "call" ? "You’re next!" : "Take your time.", 216, 98, 2))
       );
-    if (step === "minute")
-      return stage + light(290) + me(130, "bottle") + friend("Lena", 262) + screen(song) + says("Take your time.", 262, 98, 2);
-    if (ending === "table")
+    if (how === "band")
       return (
-        cafe +
-        me(150, "cup") +
-        friend("Nia", 290, "wave") +
-        friend("Omar", 420) +
-        note(520, 120, teal, -8, 1.4) +
-        note(600, 170, red, 10, 1.2) +
-        note(650, 96, gold, 4, 1.3)
+        stage +
+        light(240) +
+        me(78, "out") +
+        at(146, onWheels ? 268 : 232, tambourine, 0.6) +
+        friend("Omar", 248) +
+        mic(286) +
+        screen(song) +
+        (ending ? crowd : "")
       );
-    const doing = ending === "stop" ? "wave" : how === "dance" && step === "middle" ? "shrug" : ending === "mic" ? "point" : undefined;
+    const doing = how === "dance" && step === "middle" ? "shrug" : ending === "mic" ? "point" : undefined;
     return (
       stage +
       light(150) +
       me(150, doing) +
-      (ending === "mic" || ending === "stop" || (how === "dance" && step === "middle") ? "" : mic(188, onWheels)) +
+      (ending === "mic" || (how === "dance" && step === "middle") ? "" : mic(188, onWheels)) +
       nia +
       screen(song, how === "hey" && step === "middle" ? "hey" : undefined) +
       (step === "middle" ? note(60, 150, gold, -10) + note(300, 296, "#8ec3c0", 8) : "") +
@@ -218,8 +276,10 @@ function openKaraoke(round) {
     .map(([x, y, c, turn]) => note(x, y, c, turn, 1.15))
     .join("");
 
+  /** Watching quietly skips the question about Kwame's performance. */
   function cheering({ step, how, ending }) {
-    if (step === "kwame") return fromTable + hall("Nia") + raised(light(560) + friend("Kwame", 560, "shrug") + mic(598) + crooked);
+    if (step === "kwame" || step === "cheer")
+      return fromTable + watching() + raised(light(560) + friend("Kwame", 560, "shrug") + mic(598) + (step === "cheer" ? crooked : ""));
     if (step === "ask")
       return (
         cafe + me(130) + friend("Kwame", 290, "shrug") + friend("Nia", 470, "wave") + friend("Omar", 610) + says("So, how was I?", 290, 98)
@@ -227,7 +287,7 @@ function openKaraoke(round) {
     if (step === "last")
       return (
         cafe +
-        me(130) +
+        atTable(130) +
         friend("Kwame", 290, "wave") +
         sheet(
           400,
@@ -235,12 +295,12 @@ function openKaraoke(round) {
           300,
           236,
           words(550, 104, "Last song", 38) +
-            words(550, 150, "Everybody!", 34, red) +
+            words(550, 150, "Loud", 34, red) +
             note(470, 236, teal, -8, 1.3) +
             note(545, 236, gold, 8, 1.3) +
             note(620, 236, red, -4, 1.3)
         ) +
-        says({ fun: "I know!", notes: "All of them?", loud: "Thank you!" }[how], 290, 98)
+        (how === "listen" ? "" : says({ fun: "I know!", notes: "All of them?", loud: "It’s quieter in the hall." }[how], 290, 98))
       );
     if (ending === "stage")
       return (
@@ -258,23 +318,21 @@ function openKaraoke(round) {
         note(60, 96, gold, -10) +
         note(390, 82, "#8ec3c0", 8)
       );
-    if (ending === "seat")
-      return (
-        fromTable +
-        me(110, "cup") +
-        raised(light(470) + light(610) + friend("Omar", 440) + friend("Kwame", 545, "wave") + friend("Rosa", 660) + mic(484)) +
-        note(300, 120, gold, 8) +
-        note(240, 190, "#8ec3c0", -12)
-      );
     return (
-      room("hallway", "#a7b0ae") +
-      me(170) +
-      rect(420, 20, 270, 320, ink, 8) +
-      rect(430, 30, 250, 310, "#3a2c5c") +
-      `<svg x="430" y="30" width="250" height="310" viewBox="430 30 250 310">${friend("Nia", 510, "wave")}${friend("Omar", 622)}</svg>` +
-      note(388, 130, teal, -10) +
-      note(330, 190, teal, 8, 0.8)
+      fromTable +
+      atTable(110, "cup") +
+      raised(light(470) + light(610) + friend("Omar", 440) + friend("Kwame", 545, "wave") + friend("Rosa", 660) + mic(484)) +
+      note(300, 120, gold, 8) +
+      note(240, 190, "#8ec3c0", -12)
     );
+  }
+
+  /** The table and the hall can both be reached in more than one round. */
+  function scene(state) {
+    const { step, ending } = state;
+    if (step === "company" || step === "quiet" || ["hall", "together", "stay", "wave", "door"].includes(ending)) return inHall(state);
+    if (step === "audience" || ["skip", "table", "stop"].includes(ending)) return table();
+    return [picking, singing, cheering][state.round](state);
   }
 
   hobbyPlay.conversation({
@@ -282,12 +340,12 @@ function openKaraoke(round) {
     title: "Karaoke night",
     round,
     trip: karaokeTrip,
-    scene: state => [picking, singing, cheering][state.round](state),
-    reminder: ({ round }) =>
-      [
-        "You can change your song, or your mind.",
-        "Nobody has to know all the words.",
-        "Many Deaf people clap by waving both hands in the air."
-      ][round]
+    scene,
+    reminder: ({ step }) =>
+      step === "cheer"
+        ? "Many Deaf people clap by waving both hands in the air."
+        : step === "sing"
+          ? "Nobody has to know all the words."
+          : "You can just watch. You can change your mind."
   });
 }

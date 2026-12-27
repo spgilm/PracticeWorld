@@ -455,8 +455,8 @@ A file named `ui-….js` draws screens. The others hold rules, words or pictures
 
 | File | What it is |
 | --- | --- |
-| [karaoke.js](../src/karaoke.js) | A song to pick, a turn on the stage, and a friend who sings every note wrong. The songs and their words are made up. No choice is wrong. |
-| [ui-karaoke.js](../src/ui-karaoke.js) | A stage with a ramp, a screen where the words light up, three song covers and a singer whose notes fly off crooked. |
+| [karaoke.js](../src/karaoke.js) | A night at the café, on stage, at the table or in the quieter hall. The songs and their words are made up. |
+| [ui-karaoke.js](../src/ui-karaoke.js) | The same night from the café table, the stage or the quiet side of the glass. |
 
 ### `flyKite`
 

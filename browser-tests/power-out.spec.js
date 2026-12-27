@@ -13,8 +13,19 @@ test("candles, Omar, the fridge and a fallen line, by touch",async({page})=>{
   await expect(say).toContainText("about four hours");
   await tap("unplug cards next poke");
   await expect(say).toContainText("Never touch a power line");
-  await tap("back nine plug");
+  await expect(say).toContainText("wood can carry electricity");
+  await tap("back nine");
+  await expect(say).toContainText("throw out milk and eggs");
+  await tap("plug");
   await expect(say).toContainText("come back");
+});
+test("after a night without power the picture and words both warn against tasting",async({page})=>{
+  const {screen,tap,say}=await openTrip(page,"power-out","openPowerOut");
+  await screen.locator(".trip-rounds summary").tap();
+  await screen.getByRole("button",{name:/A line is down/}).tap();
+  await tap("warn power fridge");
+  await expect(say).toContainText("Don’t taste it to check");
+  await expect(screen.locator(".hobby-stage svg").first()).toContainText("Don’t taste it.");
 });
 test("the same night by keyboard, ending with a text to Robin",async({page})=>{
   const {keyboard,say}=await openTrip(page,"power-out","openPowerOut"), press=await keyboard();

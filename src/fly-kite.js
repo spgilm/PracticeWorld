@@ -7,16 +7,17 @@ const flyKiteTrip = (() => {
   "use strict";
   const rounds = ["Up it goes", "Crossed strings", "Thunder"];
   /** The spot from round 1, the field or the hill, is where the other rounds happen too. */
-  const start = (round = 0, spot = "field") => ({ round, step: ["spot", "cross", "thunder"][round], spot });
+  const start = (round = 0, spot = "field") => ({ round, step: ["spot", "cross", "pack"][round], spot });
+  const waitInside = "Stay inside for at least half an hour after the last thunder.";
 
   /** What isn't safe, and why. The choice stays open, so the player can pick again. */
   const unsafe = {
     spot: {
       wires: "Not near power lines. If the kite gets caught in them, the string can carry electricity to you. Look for open sky."
     },
-    thunder: { more: "Not with thunder. If you can hear it, lightning can reach you. Bring the kite in and go inside." },
+    thunder: { more: "If you hear thunder, lightning can reach you. Go inside right away." },
     shelter: {
-      roof: "A picnic roof is open on the sides, so it can’t keep you safe from lightning. Go into a building, or a car with the windows up."
+      roof: "A picnic roof is open on the sides. Go into a building like the café or a car with a metal roof and the windows up."
     }
   };
 
@@ -108,21 +109,9 @@ const flyKiteTrip = (() => {
           ],
           message: "No thanks. I’ll move over here."
         };
-      case "thunder":
-        return {
-          words: "Dark clouds come over the trees. Far away, you hear thunder.",
-          choices: [
-            ["down", "Bring it in", "Bring the kite in now"],
-            ["more", "More time", "Fly it five more minutes"],
-            ["ask", "Ask Nia", "Ask Nia what she thinks"]
-          ],
-          message: "I heard thunder. Let’s go in."
-        };
       case "pack":
         return {
-          words:
-            { down: "You bring the kite in fast. ", ask: "“I heard it too,” says Nia. “Let’s pack up.” " }[how] +
-            "The wind is strong now, and the string is everywhere.",
+          words: "The wind dies down. You bring in the kite. The string is everywhere. How do you want to pack it?",
           choices: [
             ["reel", "Wind it up", "Wind the string onto the reel"],
             ["bundle", "Bundle it", "Bundle it all up and fix it at home"],
@@ -130,17 +119,27 @@ const flyKiteTrip = (() => {
           ],
           message: "Can you hold the kite?"
         };
-      case "shelter":
+      case "thunder":
         return {
           words:
             {
-              reel: "You wind it up fast. ",
-              bundle: "You bundle it all up. Home can wait. ",
-              help: "Nia holds the kite while you wind. It goes twice as fast. "
-            }[how] + "Big drops start to fall. Where do you go?",
+              reel: "You wind the string onto the reel. ",
+              bundle: "You bundle it up to sort out at home. ",
+              help: "Nia holds the kite while you wind the string. "
+            }[how] + "It’s all packed. Then you hear thunder in the distance.",
+          choices: [
+            ["inside", "Go in", "Go inside now"],
+            ["more", "More time", "Stay outside five more minutes"],
+            ["ask", "Ask Nia", "Ask Nia to come inside with me now"]
+          ],
+          message: "I heard thunder. Let’s go in now."
+        };
+      case "shelter":
+        return {
+          words: (how === "ask" ? "“I’m coming with you,” says Nia. " : "You and Nia set off together. ") + "Where can you go right now?",
           choices: [
             ["cafe", "Café", "Go into the café"],
-            ["car", "Nia’s car", "Wait in Nia’s car"],
+            ["car", "Nia’s car", "Get into Nia’s car with its metal roof and close the windows"],
             ["roof", "Picnic roof", "Wait under the picnic roof"]
           ],
           message: "Let’s go inside."
@@ -154,8 +153,8 @@ const flyKiteTrip = (() => {
             space: "You move apart a little. Two kites, red and green, fly side by side.",
             no: "“Sure, no problem,” says Walt. You find your own patch of sky.",
             higher: "Walt laughs. Both kites climb and climb. Nobody can tell whose is higher.",
-            cafe: "You get inside just in time. Nia buys two hot chocolates. You stay until the thunder has been gone for half an hour.",
-            car: "You sit in the car with the windows up and watch the rain. The kite is safe on the back seat."
+            cafe: "You’re inside the café. Nia buys two hot chocolates. " + waitInside,
+            car: "You’re in Nia’s car with the windows up. The kite is on the back seat. " + waitInside
           }[ending]
         };
     }
@@ -168,7 +167,7 @@ const flyKiteTrip = (() => {
     if (step === "done" && id === "next") return { state: start((round + 1) % rounds.length, spot) };
     if (!view(state).choices?.some(([key]) => key === id)) return { state, note: view(state).words };
     if (unsafe[step]?.[id]) return { state, note: unsafe[step][id] };
-    const next = { spot: "wind", wind: "launch", launch: "up", cross: "meet", meet: "after", thunder: "pack", pack: "shelter" }[step];
+    const next = { spot: "wind", wind: "launch", launch: "up", cross: "meet", meet: "after", pack: "thunder", thunder: "shelter" }[step];
     if (step === "spot") return go(next, { spot: id });
     return next ? go(next, { how: id }) : go("done", { ending: id });
   }

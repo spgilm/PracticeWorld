@@ -69,7 +69,7 @@ In **Getting help**, try [I can’t find my group](https://practiceworld.onrende
 | At work | Hands-on job tasks · A full workday · A whole work week · What helps me at work · My market stall |
 | Phone and online | Practice phone · Phone calls · Video calls · Texting · A pretend social app |
 | My rights | Help me decide · My meeting · Speak-up cards · Write a letter · Voting practice · Choosing where I live |
-| Getting help | My talker is broken · Let me try first · I need a different helper · I can’t find my group · Me and my staff · Emergencies · Police and first responders |
+| Getting help | My talker is broken · Let me try first · I need a different helper · I can’t find my group · The power went out · Me and my staff · Emergencies · Police and first responders |
 
 ## Play
 
@@ -81,6 +81,8 @@ In **Getting help**, try [I can’t find my group](https://practiceworld.onrende
 | **Pets and garden** | **My garden** grows between visits. **Potted plants** grow right away: tap a pot to plant, water and pick, and offer some to Walt. **My pet** stays with you: tap your pet, the brush, the ball or the bed. It learns tricks and can go to pet school |
 | **Adventures** | Story chapters, a picnic, a market, the library and a live show. A day at the fair · A night of camping · Karaoke night · Fly a kite |
 | **Go to town** | Walk down Main Street, go into 14 places, the town map, my apartment and this week's event |
+
+In [Karaoke night](https://practiceworld.onrender.com/#go=open:karaoke), choose **Just watch** to skip the list or **The hall** for a quieter spot. If you already signed up, **Not tonight** takes you off the list. You can stay with your friends without singing.
 
 **Stickers** come from trying things. You can't lose one.
 

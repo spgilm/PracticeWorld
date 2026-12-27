@@ -81,9 +81,9 @@ function openFlyKite(round) {
         wind(60) +
         wind(130, 400) +
         me(110, "out") +
-        friend("Nia", 450, "wave") +
-        kite(494, 76, { s: 0.7, tail: false }) +
-        string(hand(110), 494, 80)
+        `<g transform="translate(538 0) scale(-1 1)">${friend("Nia", 0, "wave")}</g>` +
+        string(hand(110), 494, 80) +
+        kite(494, 76, { s: 0.7, tail: false })
       );
     const high = { more: [600, 52, 0.45], hold: [470, 110, 0.85], tug: [590, 104, 0.7] }[ending] || [500, 110, 0.85];
     return (
@@ -173,62 +173,54 @@ function openFlyKite(round) {
     rect(x + 46, 268, 110, 14, "#a3704a", 4) +
     line(`M${x + 62} 282V318M${x + 140} 282V318`, "#7b5237", 8);
 
-  /** Round 3: thunder, packing up and a safe place to wait. */
+  /** The string is put away in fair weather. At the first thunder, head straight for shelter. */
   function storm({ step, spot, ending }) {
     const bolt = shape("M640 70L622 108H638L626 140L660 96H644L654 70Z", gold, 3);
-    if (step === "thunder")
-      return (
-        park(spot, true) +
-        bolt +
-        me(110, "out") +
-        friend("Nia", 300, "point") +
-        string(hand(110), 520, 124) +
-        kite(520, 120, { s: 0.7, turn: 14 })
-      );
     if (step === "pack")
       return (
-        park(spot, true) +
-        wind(70) +
-        wind(150, 420) +
+        park(spot) +
         me(120, "out") +
         friend("Nia", 300) +
-        line("M156 232Q240 330 330 310T430 330Q470 300 520 326", ink, 3) +
+        line(`M${hand(120).join(" ")}Q240 330 330 310T430 330Q470 300 520 310`, ink, 3) +
         line("M380 318q20 -24 36 0t36 0", ink, 3) +
-        kite(560, 318, { s: 0.6, turn: 80 })
+        kite(560, 303, { s: 0.6, turn: 80, tail: false })
       );
+    if (step === "thunder")
+      return park(spot, true) + bolt + me(110) + friend("Nia", 300, "out") + kite(358, 240, { s: 0.56, turn: 20, tail: false });
     if (step === "shelter")
       return (
         sky(true) +
         cloud(360, 40, 1.8, "#56606f") +
         rect(0, 330, 720, 106, "#6f9a5f") +
         cafe(8) +
-        car(292) +
-        picnic(518) +
+        car(320) +
+        at(550, 46, picnic(0), 0.84) +
         rain +
-        person("Player", 222, 336, 170, false) +
-        person("Nia", 264, 336, 170, false) +
-        kite(298, 262, { s: 0.32, turn: 20, tail: false })
+        person("Player", 210, 336, 170, false) +
+        person("Nia", 278, 336, 170, false) +
+        kite(310, 262, { s: 0.32, turn: 20, tail: false })
       );
     if (ending === "cafe")
       return (
         room("cafe", "#c39a72") +
         me(150, "cup") +
         friend("Nia", 300, "cup") +
-        says("Just in time!", 300, 100) +
+        says("We’re inside.", 300, 100) +
         kite(560, 320, { s: 0.6, turn: 70, tail: false })
       );
-    // In the car: the two of them show through the windows. The car is drawn over them, with the windows left open.
+    // Keep both faces level behind the glass. The seated avatar's head starts lower in the drawing.
     const body = `M0 436V250Q0 190 70 180L170 60Q190 40 220 40H520Q560 40 580 70L660 180Q720 190 720 250V436Z`,
       glass = "M200 76H352V200H140ZM372 76H520Q540 76 550 96L610 200H372Z";
     return (
       sky(true) +
       rain +
       `<path d="${glass}" fill="#d5ebf2"/>` +
-      person("Player", 250, 404, 300, false) +
+      person("Player", 250, onWheels ? 321 : 404, 300, false) +
       person("Nia", 470, 404, 300, false) +
       kite(560, 150, { s: 0.4, turn: 60, tail: false }) +
       `<path d="${body}${glass}" fill="#4d79b5" fill-rule="evenodd" stroke="${ink}" stroke-width="6"/>` +
-      line("M356 76V436", ink, 6)
+      line("M356 76V436", ink, 6) +
+      line("M194 168l22 -32M206 178l14 -20M394 120l16 -22", "#fff", 5)
     );
   }
 
@@ -239,11 +231,11 @@ function openFlyKite(round) {
     trip: flyKiteTrip,
     scene: state => [launching, sharing, storm][state.round](state),
     source: ["Lightning safety, from the National Weather Service", "https://www.weather.gov/safety/lightning-tips"],
-    reminder: ({ round }) =>
+    reminder: ({ round, step }) =>
       [
         "Fly where the sky is open and there are no wires.",
         "It’s fine to share the sky, and fine to ask for space.",
-        "When thunder roars, go indoors."
+        step === "pack" ? "Find a place to go inside before a storm comes." : "If you hear thunder, go inside right away."
       ][round]
   });
 }

@@ -1,8 +1,14 @@
 [
-  {"picture":"live-money-ticket","open":"tile:lend-money","press":[".trip-rounds summary","Again","[data-tap=yes]"],"live":true,"width":320,"mobility":"power-chair"},
-  {"picture":"live-money-trust","open":"tile:lend-money","press":[".trip-rounds summary","My card","[data-tap=give]","[data-tap=together]","[data-tap=later]","[data-tap=trust]"],"live":true,"width":320,"mobility":"power-chair"},
-  {"picture":"live-money-private","open":"tile:lend-money","press":[".trip-rounds summary","My card","[data-tap=give]","[data-tap=together]","[data-tap=later]","[data-tap=trust]","[data-tap=alone]"],"live":true,"width":320,"mobility":"power-chair"},
-  {"picture":"buttons-320","open":"tile:find-group","press":[".trip-rounds summary","The hall is closed",".hobby-keys summary"],"width":320,"height":1400},
-  {"picture":"buttons-500","open":"tile:find-group","press":[".trip-rounds summary","The hall is closed",".hobby-keys summary"],"width":500,"height":1100},
-  {"picture":"buttons-500-larger","open":"tile:find-group","press":[".trip-rounds summary","The hall is closed",".hobby-keys summary"],"width":500,"height":1500,"larger":true}
+  {"picture":"karaoke-arrival","open":"tile:karaoke","press":[],"width":320,"larger":true,"mobility":"power-chair"},
+  {"picture":"karaoke-off-next","open":"tile:karaoke","press":["[data-tap=songs]","[data-tap=slow]","[data-tap=alone]","[data-tap=off]","[data-tap=next]"],"width":320,"larger":true,"mobility":"power-chair","listen":true},
+  {"picture":"karaoke-at-table","open":"tile:karaoke","press":["[data-tap=skip]","[data-tap=next]","[data-tap=table]","[data-tap=next]","[data-tap=listen]","[data-tap=seat]"],"width":320,"larger":true,"listen":true},
+  {"picture":"karaoke-card","open":"tile:karaoke","press":["[data-tap=hall]","[data-tap=next]","Words I can use"],"width":320,"larger":true,"listen":true},
+  {"picture":"karaoke-with-nia","open":"tile:karaoke","press":["[data-tap=hall]","[data-tap=next]","[data-tap=together]","[data-tap=next]"],"width":320,"larger":true,"mobility":"power-chair","contrast":true,"listen":true},
+  {"picture":"karaoke-own-space","open":"tile:karaoke","press":["[data-tap=songs]","[data-tap=funny]","[data-tap=nia]","[data-tap=off]","[data-tap=next]","[data-tap=hall]","[data-tap=next]","[data-tap=stay]"],"width":320,"larger":true,"listen":true},
+  {"picture":"karaoke-band","open":"tile:karaoke","press":["[data-tap=songs]","[data-tap=fast]","[data-tap=shake]","[data-tap=watch]","[data-tap=next]","[data-tap=ready]","[data-tap=band]"],"width":390,"mobility":"power-chair","arms":"prosthetic-arm"},
+  {"picture":"kite-launch","open":"tile:fly-kite","press":["[data-tap=hill]","[data-tap=wait]"],"width":320,"larger":true,"mobility":"power-chair"},
+  {"picture":"kite-packed","open":"tile:fly-kite","press":[".trip-rounds summary","Thunder","[data-tap=help]","[data-tap=more]"],"width":320,"larger":true,"mobility":"power-chair","listen":true},
+  {"picture":"kite-car","open":"tile:fly-kite","press":[".trip-rounds summary","Thunder","[data-tap=help]","[data-tap=ask]","[data-tap=roof]","[data-tap=car]"],"width":320,"larger":true,"mobility":"power-chair"},
+  {"picture":"outage-wire","open":"tile:power-out","press":[".trip-rounds summary","A line is down","[data-tap=poke]"],"width":320,"larger":true,"mobility":"power-chair","listen":true},
+  {"picture":"outage-fridge","open":"tile:power-out","press":[".trip-rounds summary","A line is down","[data-tap=warn]","[data-tap=power]","[data-tap=fridge]"],"width":320,"larger":true,"listen":true}
 ]

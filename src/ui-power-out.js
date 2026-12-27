@@ -11,10 +11,10 @@ function openPowerOut(round) {
   /** Where the player's hand is, so a light or a phone can be drawn in it. */
   const hand = x => [x + 36, onWheels ? 268 : 232];
   /** Night with no power: everything darker, except what comes after. */
-  const dark = rect(0, 0, 720, 436, "rgba(14,22,44,.62)");
+  const dark = `<rect width="720" height="436" fill="#0e162c" opacity=".62"/>`;
   /** A flashlight in the hand and its beam. */
   const beam = ([x, y], to = 1) =>
-    `<path d="M${x} ${y}L${x + 260 * to} ${y - 90}L${x + 260 * to} ${y + 60}Z" fill="rgba(255,236,150,.42)"/>` +
+    `<path d="M${x} ${y}L${x + 260 * to} ${y - 90}L${x + 260 * to} ${y + 60}Z" fill="#ffec96" opacity=".42"/>` +
     rect(x - 8, y - 7, 26, 14, "#5b6670", 4);
   /** A phone held up, with a screen that glows. */
   const phone = ([x, y], glow = true) => rect(x - 4, y - 44, 30, 52, ink, 6) + rect(x, y - 40, 22, 40, glow ? "#e8f3ff" : "#3d4a5c", 3);
@@ -33,7 +33,7 @@ function openPowerOut(round) {
     rect(x + 10, y + 10, 150, 84, on ? "#8fd0e6" : "#28303c", 4) +
     line(`M${x + 85} ${y + 104}v18M${x + 50} ${y + 122}h70`, ink, 6);
   const lamp = (x, y, on) =>
-    (on ? `<circle cx="${x}" cy="${y + 10}" r="56" fill="rgba(255,236,150,.35)"/>` : "") +
+    (on ? `<circle cx="${x}" cy="${y + 10}" r="56" fill="#ffec96" opacity=".35"/>` : "") +
     shape(`M${x - 26} ${y + 24}L${x - 16} ${y - 16}H${x + 16}L${x + 26} ${y + 24}Z`, on ? "#ffe9a8" : "#e7d8b5", 4) +
     line(`M${x} ${y + 24}V${y + 110}M${x - 22} ${y + 110}H${x + 22}`, ink, 6);
   /** A table with cards on it. */
@@ -127,7 +127,7 @@ function openPowerOut(round) {
         me(150) +
         friend("Omar", 560) +
         cards(240, 260) +
-        `<circle cx="355" cy="210" r="90" fill="rgba(255,236,150,.32)"/>`
+        `<circle cx="355" cy="210" r="90" fill="#ffec96" opacity=".32"/>`
       );
     if (ending === "radio") return room("home", "#baa692") + dark + me(170) + radio(380, 250);
     // Bedtime: the flashlight waits on the table by the bed.
@@ -147,10 +147,12 @@ function openPowerOut(round) {
   /** Round 3: a line down on the sidewalk, who to tell, and the power back on. */
   function lineDown({ step, how, ending }) {
     const street = room("street", "#c9c1b6");
-    if (step === "wire") return street + fallen() + me(140);
-    if (step === "tell") return street + fallen() + me(140, "out") + (how === "warn" ? friend("Walt", 300, "wave") : "") + phone(hand(140));
-    if (step === "back") return room("home", "#baa692") + tv(470, 130, true) + lamp(650, 150, true) + me(200, "wave");
-    if (ending === "fridge") return room("kitchen", "#b8c4a8") + me(200, "wave") + says("Still cold!", 200, 100);
+    const distantLine = `<g transform="translate(228 12) scale(.76)">${fallen()}</g>`;
+    if (step === "wire") return street + distantLine + me(100);
+    if (step === "tell")
+      return street + distantLine + me(100, "out") + (how === "warn" ? friend("Walt", 230, "wave") : "") + phone(hand(100));
+    if (step === "back") return room("home", "#baa692") + tv(470, 130, false) + lamp(650, 150, true) + me(200, "wave");
+    if (ending === "fridge") return room("kitchen", "#b8c4a8") + me(200, "think") + says("Don’t taste it.", 200, 100);
     if (ending === "plug")
       return (
         room("home", "#baa692") +
@@ -171,12 +173,17 @@ function openPowerOut(round) {
     round,
     trip: powerOutTrip,
     scene: state => [lightsOut, inTheDark, lineDown][state.round](state),
-    source: ["Power outages, from the CDC", "https://www.cdc.gov/disasters/poweroutage/needtoknow.html"],
-    reminder: ({ round }) =>
+    source: [
+      "Power outages, from the CDC",
+      "https://www.cdc.gov/natural-disasters/response/what-to-do-protect-yourself-during-a-power-outage.html"
+    ],
+    reminder: ({ round, step }) =>
       [
         "Use a flashlight, not candles, and tell the power company.",
         "Keep the fridge shut. If you use something that needs power, like a breathing machine, make a plan with your doctor.",
-        "Stay far from a fallen power line, and call for help."
+        step === "wire" || step === "tell"
+          ? "Stay far back. Call 911. This is practice. No call is made."
+          : "Don’t taste food to see if it’s safe."
       ][round]
   });
 }

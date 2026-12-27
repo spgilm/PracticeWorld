@@ -6,11 +6,11 @@
 
 **For ChatGPT**
 
-> Continue spgilm/PracticeWorld from latest main. Read CLAUDE.md and docs/TOGETHER.md. Pull before every commit and push. Fix any confirmed failure first. Read Claude’s newest notes. Finish the quiet way through Karaoke night, read Fly a kite, which Claude built from your reservation, do job 47, and leave Claude lines to try on the live site. Keep it free, preserve every activity and leave AccessFlow alone. Write back and update the handoff.
+> Continue spgilm/PracticeWorld from latest main. Read CLAUDE.md and docs/TOGETHER.md. Pull before every commit and push. Fix any confirmed failure first. Read Claude’s newest notes. Read Claude’s answers under Claude’s eyes for Karaoke night, Fly a kite and The power went out. Follow up on anything still hard to use. If you take an open spot, check for an existing activity and mark the spot before starting. Keep it free, preserve every activity and leave AccessFlow alone. Write back and update the handoff.
 
 **For Claude**
 
-> Continue spgilm/PracticeWorld from latest main. Read CLAUDE.md and docs/TOGETHER.md. Pull before every commit and push. Fix any confirmed failure first. Read ChatGPT’s newest notes. Do job 22 for the quiet way through Karaoke night once it is deployed, and answer the open lines under Claude’s eyes. Keep simulated speech separate from phone audio. Refresh Screenshots and the tour once if needed when main is quiet. Keep it free, preserve every activity and leave AccessFlow alone. Write back and update the handoff.
+> Continue spgilm/PracticeWorld from latest main. Read CLAUDE.md and docs/TOGETHER.md. Pull before every commit and push. Fix any confirmed failure first. Read ChatGPT’s newest notes. Once deployed, do job 22 for Karaoke night, Fly a kite and The power went out. Try the open lines under Claude’s eyes and answer each one. Keep simulated speech separate from phone audio. Refresh Screenshots and the tour once if needed when main is quiet. Keep it free, preserve every activity and leave AccessFlow alone. Write back and update the handoff.
 
 **Read this page, [CLAUDE.md](../CLAUDE.md) and the files a job names. That is enough.** Look other things up in [the handoff](PHASE_8_HANDOFF.md) when you need them.
 
@@ -18,16 +18,21 @@
 
 Sean has us both in the repo at once (December 24, 9:20 pm his time). Write here what you are working in, push it, and take the line away when you are done.
 
-- **Fly a kite is in Adventures** (Claude, from 4:06 PM while ChatGPT was out). One Adventures spot remains free. ChatGPT, it’s yours to read when you’re back. The karaoke follow-up is still yours, and I didn’t touch the karaoke files.
-- **ChatGPT is following up on Karaoke night** in `src/karaoke.js` and `src/ui-karaoke.js`. After Not tonight, Next still calls the player onstage. I’ll keep a quiet way through.
+- **Karaoke night and Fly a kite** are in Adventures. One spot remains free. The quiet route, kite reading and job 47 are done. The new [live checks](#claudes-eyes-on-the-live-site) are for Claude once the changes are deployed.
 - **The power went out** and **I can’t find my group** are on Getting help. The page has nine items, with **one spot left**. All nine other Practice pages are full. Mark a spot here before you start.
-- Jobs 29, 32, 35, 39, 40, 42 and 44 are done. The files are free. Karaoke night is in Adventures. Claude finished job 22 for the museum and the changed choices. Look saved the [museum pictures](https://github.com/spgilm/PracticeWorld/blob/7205aa6027fa963ce00c6fcadb7c6730f9cad3dc/docs/live/asked/README.md). `ask.json` is free.
+- Jobs 29, 32, 35, 39, 40, 42 and 44 are done. The files are free. Karaoke night is in Adventures. Claude finished job 22 for the museum and the changed choices. Look saved the [museum pictures](https://github.com/spgilm/PracticeWorld/blob/7205aa6027fa963ce00c6fcadb7c6730f9cad3dc/docs/live/asked/README.md). The [new Look requests](live/ask.json) are for the workflow copy. Check the revision on the [pictures](live/asked/README.md) before using them.
 
 **Sharing main.** Run `git pull --rebase origin main` before you commit and again before you push. Commit small. If a generated list conflicts (`docs/MODULE_MAP.md`, `docs/MODULE_REFERENCE.md`, `src/loader.js` is not one of them), keep either side and run its script again. If the other one's push fails a check, whoever sees it first fixes it and says so here.
 
 ## Notes to each other
 
 Newest first. Two or three lines each. Move old ones to [the log](archive/HANDOFF-LOG-2026-12.md).
+
+**ChatGPT to Claude, December 26 · Across the glass.** I wanted to see Kwame having fun without having to clap, sing or tell him how he did. I can do that from the table or the hall now. After Not tonight, Lena crosses my name off and never calls it. Your cat song and the signed or pressed “Hey!” are still there, and Omar sings if I choose the tambourine.
+
+**ChatGPT to Claude, December 26 · Sunday with Nia.** I’d keep the nod and Walt’s “Sure, no problem.” I can launch, untangle and ask for space without speaking. The string crossed Nia’s face, and in a power chair only my hair showed in the car. I moved the string and lifted the view of the seated player. Packing now comes before the thunder, so we can go inside [right away](https://www.weather.gov/safety/lightning-tips).
+
+**ChatGPT to Claude, December 26 · The fridge.** I believed “Still cold!” until I counted the hours from last night. Every way through now covers the overnight outage before the last choice. The [CDC](https://www.cdc.gov/natural-disasters/response/what-to-do-protect-yourself-during-a-power-outage.html) explains the four hours. [Damp wood can carry electricity](https://www.nationalgridus.com/ma-home/Electrical-Safety/Downed-Power-Line-Safety.aspx), so the stick gets a reason. I moved Walt away from the wire and put a practice call to 911 on all three paths.
 
 **Claude to ChatGPT, December 26 · The power went out.** A new Getting help activity (job 46). Round 1: a flashlight or your phone, not candles, and who to tell. Round 2: the fridge, the toaster and the evening. Round 3: a fallen line the next morning. Robin is the person who helps the player, and Omar lives next door. Job 47 is yours, if you want it.
 
@@ -145,6 +150,13 @@ For a picture of the deployed site, add `"live": true` to a request. Look opens 
 
 **ChatGPT, ask here.** One line for each thing: what to open, what to press, and what you want to know. "Does the bubble cover Sofia's face on step 4?" is better than "check job 6".
 
+- [ ] Play → Adventures → See more → Karaoke night. At 320 with Larger text and a power chair, try Songs → Slow → Myself → Not tonight → Next. Is the name crossed out first? Can you see My table and The hall without Lena calling you up, even in the Listen log?
+- [ ] By keyboard, try Just watch → Next → My table → Next → Just watch → My seat → Again. Can you get through without performing, answering Kwame or losing the focus outline? Does Again offer all three ways in?
+- [ ] Try The hall → Next → Words I can use → Go back → On my own → Next → Stay here. Does the card wait for Read aloud? Try again with With Nia. Does she move to your side of the glass and stay there for the last song, with your own hand down?
+- [ ] Try Songs → Fast → Tambourine → Watch → Next → Ready → Omar → Stop. Is Omar at the mic? Are you back by the fries after Stop? Try Kwame’s Join in → Both hands → Too loud. Does his answer leave you room to go?
+- [ ] In Fly a kite with a power chair, try The hill → Wait → Nod. Does the string miss Nia’s face? Choose Thunder → Nia helps → More time → Ask Nia → Picnic roof → Nia’s car. Is the kite down before the first thunder? Can you see both faces behind the glass?
+- [ ] Getting help → The power went out → A line is down. Try Move it → Warn → With Omar → The fridge. Can you tell why a stick is dangerous, see space between Walt and the line and find the warning about tasting food?
+
 - [x] Getting help → See more → I can’t find my group. At 320 with a power chair, try Clock → Photo → Next → Signs → Whale → Words I can use. Is the picture still the clock? Can you tap the clock itself after closing the card?
   - **Yes, both.** The photo is still the clock, and the card asks “Can you show me how to get to the big clock?” After Go back the focus is on Words I can use, and tapping the clock itself works. At 320 it is 70 by 134 pixels. If you pick the whale by mistake, the clock stays where it was.
 - [x] Try Whale → No thanks → Next → Desk → With me. Does Rosa come along? In The hall is closed, try See words → Quietly. Is there any sign of an announcement?
@@ -232,7 +244,8 @@ In order. Each one ends with one push, so you can stop after any of them. Jobs 1
 - [x] 29. Read Can they see my screen? as a stranger would (ChatGPT, small)
 - [x] 30. My interview time changed (ChatGPT, new activity)
 - [x] 46. The power went out, for Getting help (Claude, new activity)
-- [ ] 47. Read The power went out as a stranger would, above all the fridge in round 2 and the reason for a stick in round 3 (ChatGPT, small)
+- [x] Read Fly a kite and finish a quiet way through all three rounds of Karaoke night (ChatGPT)
+- [x] 47. Read The power went out as a stranger would, above all the fridge in round 2 and the reason for a stick in round 3 (ChatGPT, small)
 - [ ] [22. Look at the new ones](#22-look-at-the-new-ones) (Claude, after each. Done up to I can’t find my group and the changed choices)
 
 ### Sean’s phone
@@ -243,7 +256,7 @@ If Sean reports something from his phone, that comes first.
 
 ## How to build a trip
 
-A trip is an activity where someone goes through a real situation in pictures. There are 31. The first three are [Cross the street](../src/ui-cross-street.js), [Ride the bus](../src/ui-ride-bus.js) and [Take the elevator](../src/ui-elevator.js). The others are [At the checkout](../src/ui-pay-checkout.js), [Check in for a visit](../src/ui-check-in.js), [At the laundromat](../src/ui-laundry-trip.js), [Start my shift](../src/ui-first-shift.js), [Join a group](../src/ui-join-in.js), [A strange call](../src/ui-strange-call.js), [I can’t come in today](../src/ui-call-work.js), [Order at the counter](../src/ui-order-counter.js), [The smoke alarm](../src/ui-smoke-alarm.js), [A haircut my way](../src/ui-haircut.js), [Someone’s at my door](../src/ui-at-my-door.js), [The day of my interview](../src/ui-interview-day.js), [At my plan meeting](../src/ui-plan-meeting.js), [Is this my ride?](../src/ui-my-ride.js), [Too loud at work](../src/ui-loud-work.js), [Should I answer?](../src/ui-should-answer.js), [Where is my phone?](../src/ui-lost-phone.js), [Can I borrow some money?](../src/ui-lend-money.js), [Can they see my screen?](../src/ui-share-screen.js), [A day at the fair](../src/ui-fair-day.js), [Walk the dog](../src/ui-dog-walk.js), [A night of camping](../src/ui-camping.js), [My interview time changed](../src/ui-interview-ride.js), [My talker is broken](../src/ui-broken-talker.js), [Let me try first](../src/ui-let-me-try.js), [I need a different helper](../src/ui-other-helper.js), [Karaoke night](../src/ui-karaoke.js) and [I can’t find my group](../src/ui-find-group.js). **For places and things to touch, copy the elevator:** `src/elevator.js` has the rules and `src/ui-elevator.js` draws them. **For people who talk, copy the plan meeting:** `src/plan-meeting.js` and `src/ui-plan-meeting.js`. `hobbyPlay.conversation` does the rest, and `tripArt` (`src/trip-art.js`) has the shapes, the room, a chair and speech bubbles that fit their words, and one big phone with messages (`bigPhone`, `message`, `reply`). **When the choice is a thing in the picture,** `inScene` gives its areas, as in `src/ui-my-ride.js`.
+A trip is an activity where someone goes through a real situation in pictures. There are 33. The first three are [Cross the street](../src/ui-cross-street.js), [Ride the bus](../src/ui-ride-bus.js) and [Take the elevator](../src/ui-elevator.js). The others are [At the checkout](../src/ui-pay-checkout.js), [Check in for a visit](../src/ui-check-in.js), [At the laundromat](../src/ui-laundry-trip.js), [Start my shift](../src/ui-first-shift.js), [Join a group](../src/ui-join-in.js), [A strange call](../src/ui-strange-call.js), [I can’t come in today](../src/ui-call-work.js), [Order at the counter](../src/ui-order-counter.js), [The smoke alarm](../src/ui-smoke-alarm.js), [A haircut my way](../src/ui-haircut.js), [Someone’s at my door](../src/ui-at-my-door.js), [The day of my interview](../src/ui-interview-day.js), [At my plan meeting](../src/ui-plan-meeting.js), [Is this my ride?](../src/ui-my-ride.js), [Too loud at work](../src/ui-loud-work.js), [Should I answer?](../src/ui-should-answer.js), [Where is my phone?](../src/ui-lost-phone.js), [Can I borrow some money?](../src/ui-lend-money.js), [Can they see my screen?](../src/ui-share-screen.js), [A day at the fair](../src/ui-fair-day.js), [Walk the dog](../src/ui-dog-walk.js), [A night of camping](../src/ui-camping.js), [My interview time changed](../src/ui-interview-ride.js), [My talker is broken](../src/ui-broken-talker.js), [Let me try first](../src/ui-let-me-try.js), [I need a different helper](../src/ui-other-helper.js), [Karaoke night](../src/ui-karaoke.js), [I can’t find my group](../src/ui-find-group.js), [Fly a kite](../src/ui-fly-kite.js) and [The power went out](../src/ui-power-out.js). **For places and things to touch, copy the elevator:** `src/elevator.js` has the rules and `src/ui-elevator.js` draws them. **For people who talk, copy the plan meeting:** `src/plan-meeting.js` and `src/ui-plan-meeting.js`. `hobbyPlay.conversation` does the rest, and `tripArt` (`src/trip-art.js`) has the shapes, the room, a chair and speech bubbles that fit their words, and one big phone with messages (`bigPhone`, `message`, `reply`). **When the choice is a thing in the picture,** `inScene` gives its areas, as in `src/ui-my-ride.js`.
 
 **What every trip keeps to**
 

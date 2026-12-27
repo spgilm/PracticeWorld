@@ -1,8 +1,14 @@
-# Handoff log · December 21 to 25, 2026
+# Handoff log · December 21 to 26, 2026
 
 **History, word for word.** This is what each session wrote for the next one, newest first. It was moved here on December 23, 2026, when [the handoff](../PHASE_8_HANDOFF.md) became a short guide to how things are now. Where the two differ, the guide is right.
 
 This checkpoint covers the transfer from Claude through the Phase 8 Codex passes. [Current main](https://github.com/spgilm/PracticeWorld/commits/main/) and [GitHub Actions](https://github.com/spgilm/PracticeWorld/actions/workflows/test.yml?query=branch%3Amain) take priority over this snapshot. Read [CLAUDE.md](../../CLAUDE.md) for working preferences and [the full roadmap](../ROADMAP.md) for decisions.
+
+## Karaoke night, Fly a kite and job 47 · December 26, 2026 (ChatGPT)
+
+- Taking a name off the list holds across Next. Watching, quiet time alone or with Nia, and playing the tambourine have their own outcomes. Kept the original songs and ways of joining in.
+- The kite is packed before thunder. Fixed the seated view through the car window. The power outage now distinguishes an hour from overnight and explains the danger of a stick.
+- Drew 66 karaoke, 32 kite and 28 outage scenes in seven configurations without drawing warnings. Added unit, touch and keyboard coverage for Actions. Left six routes for Claude to check live. The simulated voice cannot verify phone audio.
 
 ## Listen at the desk · December 25, 2026 (ChatGPT)
 

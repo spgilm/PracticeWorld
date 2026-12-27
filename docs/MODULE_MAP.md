@@ -53,9 +53,9 @@ Sizes are what a visitor downloads: without comments, and after compression. The
 | **shareScreen** | hobbyBase, tripArt | [share-screen.js](../src/share-screen.js), [ui-share-screen.js](../src/ui-share-screen.js) | 10.6 KB | 4.2 KB |
 | **fairDay** | hobbyBase, tripArt | [fair-day.js](../src/fair-day.js), [ui-fair-day.js](../src/ui-fair-day.js) | 20.4 KB | 7.5 KB |
 | **dogWalk** | hobbyBase, tripArt | [dog-walk.js](../src/dog-walk.js), [ui-dog-walk.js](../src/ui-dog-walk.js) | 11.9 KB | 4.8 KB |
-| **karaoke** | hobbyBase, tripArt | [karaoke.js](../src/karaoke.js), [ui-karaoke.js](../src/ui-karaoke.js) | 14.6 KB | 5.8 KB |
-| **flyKite** | hobbyBase, tripArt | [fly-kite.js](../src/fly-kite.js), [ui-fly-kite.js](../src/ui-fly-kite.js) | 14.4 KB | 5.8 KB |
-| **powerOut** | hobbyBase, tripArt | [power-out.js](../src/power-out.js), [ui-power-out.js](../src/ui-power-out.js) | 11.9 KB | 4.6 KB |
+| **karaoke** | hobbyBase, tripArt | [karaoke.js](../src/karaoke.js), [ui-karaoke.js](../src/ui-karaoke.js) | 19.2 KB | 7.1 KB |
+| **flyKite** | hobbyBase, tripArt | [fly-kite.js](../src/fly-kite.js), [ui-fly-kite.js](../src/ui-fly-kite.js) | 14.6 KB | 5.9 KB |
+| **powerOut** | hobbyBase, tripArt | [power-out.js](../src/power-out.js), [ui-power-out.js](../src/ui-power-out.js) | 12.2 KB | 4.8 KB |
 | **camping** | hobbyBase, tripArt | [camping.js](../src/camping.js), [ui-camping.js](../src/ui-camping.js) | 18.2 KB | 7.1 KB |
 | **letMeTry** | hobbyBase, tripArt | [let-me-try.js](../src/let-me-try.js), [ui-let-me-try.js](../src/ui-let-me-try.js) | 11.2 KB | 4.3 KB |
 | **otherHelper** | hobbyBase, tripArt | [other-helper.js](../src/other-helper.js), [ui-other-helper.js](../src/ui-other-helper.js) | 14.4 KB | 5.3 KB |
