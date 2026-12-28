@@ -39,6 +39,7 @@ function openOtherHelper(round) {
 
   /** The getting-dressed round: Drew helping today, the schedule for Robin, and shoes tied or not at the end. */
   function dressing({ step, how, ending }) {
+    /** Today's helpers on the schedule, with Robin's time (or a question mark) in bold. */
     const rows = robin => [
       ["Drew", "9 AM"],
       ["Robin", robin, true]
@@ -90,6 +91,7 @@ function openOtherHelper(round) {
 
   /** A busy day: asking the office for someone else (only Drew is free; Robin can come tomorrow) and asking Taylor what to change. */
   function busy({ step, ending }) {
+    /** The player at home, on the phone with `name`, shown on a big phone screen. */
     const phone = (name, color, art) =>
       home + person("Player", 104, 339, 243, false, ending ? undefined : "phone") + bigPhone(name, color, art);
     if (step === "office")
@@ -222,6 +224,7 @@ function openOtherHelper(round) {
       "The rule about choosing who helps you, for Medicaid services at home",
       "https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-C/part-441/subpart-G/section-441.301"
     ],
+    /** The safety note beside the scene, which changes with the round. */
     reminder: ({ round }) =>
       [
         "You don’t have to say why. If someone hurts or scares you, tell someone you trust right away.",

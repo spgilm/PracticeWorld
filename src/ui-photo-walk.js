@@ -39,6 +39,7 @@ function openPhotographyWalk() {
       g.innerHTML = `<path d="M${x + 8} 42V8H${x + 42}M${x + 198} 8H${x + 232}V42M${x + 8} 318V352H${x + 42}M${x + 198} 352H${x + 232}V318" fill="none" stroke="#152a40" stroke-width="12" stroke-linecap="round"/><path d="M${x + 8} 42V8H${x + 42}M${x + 198} 8H${x + 232}V42M${x + 8} 318V352H${x + 42}M${x + 198} 352H${x + 232}V318" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>`;
       svg.append(g);
     }
+    /** Tapping the picture frames a photo of what was tapped. */
     svg.addEventListener("click", e => {
       const next = photoWalk.frameAt(hobbyPlay.pointIn(svg, e)[0]);
       if (next) pick(next);
@@ -51,6 +52,7 @@ function openPhotographyWalk() {
     frame = null;
     asked = false;
     loc.textContent = place;
+    // Only the place visited now is pressed.
     for (const b of choices.querySelectorAll("button")) b.setAttribute("aria-pressed", String(b.dataset.place === place));
     draw();
     update();
@@ -76,6 +78,7 @@ function openPhotographyWalk() {
     if (t) {
       if (t.neighbor && !asked)
         next.push(
+          /** Asks the neighbor first. They say yes or no. */
           button("May I take your picture?", () => {
             asked = true;
             tell(t.agrees ? t.neighbor + ": Yes, of course." : t.neighbor + ": No, thank you. You can photograph something else.");
@@ -84,6 +87,7 @@ function openPhotographyWalk() {
         );
       if (!t.neighbor || (asked && t.agrees)) next.push(button("Keep photo", keep, "vs-primary"));
       next.push(
+        /** Puts the camera down to frame another photo. */
         button("Take another", () => {
           frame = null;
           asked = false;
@@ -93,11 +97,13 @@ function openPhotographyWalk() {
         })
       );
     }
+    // Each button can be reached by switch scanning.
     for (const b of next) b.dataset.scan = "true";
     // The space is there before a photo is framed, so the picture doesn't move under someone's finger.
     actions.replaceChildren(...(next.length ? next : [el("p", "Tap the picture to frame your photo.")]));
     if (here) (actions.querySelector("button") || loc).focus({ preventScroll: true });
   }
+  // A button for each place to walk to.
   for (const name of Object.keys(photoWalk.places)) {
     const b = button(name, () => visit(name));
     b.dataset.place = name;

@@ -213,6 +213,7 @@ function openPoolDay(round) {
     trip: poolDayTrip,
     scene: state => [gettingIn, inTheWater, timeToGo][state.round](state),
     source: ["Accessible pools, from ADA.gov", "https://www.ada.gov/resources/accessible-pools-requirements/"],
+    /** The safety note beside the scene, which changes with the round and step. */
     reminder: ({ round }) =>
       [
         "Walk, don’t run. Go in feet first, and swim where the lifeguard can see you.",

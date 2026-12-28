@@ -43,11 +43,13 @@ function openKits(from = "home") {
       return false;
     }
   }
+  /** A heading that can take the focus. */
   const head = text => {
     const h = el("h3", text);
     h.tabIndex = -1;
     return h;
   };
+  /** A row of buttons, leaving out any that are missing. */
   const actions = (...items) => {
     const box = el("div", undefined, "day-actions");
     box.append(...items.filter(Boolean));
@@ -90,6 +92,7 @@ function openKits(from = "home") {
     const { scene, words } = storySpread(page),
       saved = load(),
       grid = el("div", undefined, "lesson-choices kit-list");
+    // One button for each kit in this area, with its name and what it is.
     for (const kit of area.kits) {
       const entry = button("", () => open(kit), "lesson-entry"),
         text = el("span", undefined, "entry-words"),
@@ -127,6 +130,7 @@ function openKits(from = "home") {
   /** Where this kit's facts come from, as links. */
   function sources(kit) {
     const box = el("p", "Where this comes from: ", "kit-sources");
+    /** Each source as a link that opens in a new tab, with commas between. */
     kit.sources.forEach(([name, url], i) => {
       const a = el("a", name);
       a.href = url;
@@ -141,6 +145,7 @@ function openKits(from = "home") {
     const { h, words } = screen(kit, kit.title),
       box = el("div", undefined, "kit-choices"),
       text = step.ask || step.text;
+    // One button for each choice at this step.
     for (const choice of step.choices)
       box.append(
         /** One choice: shows what happens next for it. */

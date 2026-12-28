@@ -50,6 +50,7 @@ function openCheckIn() {
   const person = hobbyPlay.person,
     ink = "#18364a";
   const box = (x, y, w, h, c, r = 8) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${c}"/>`;
+  /** Bold centered words at x, y. */
   const text = (x, y, t, s = 32, c = ink) =>
     `<text x="${x}" y="${y}" font-size="${s}" fill="${c}" font-weight="700" text-anchor="middle">${t}</text>`;
   const room =
@@ -177,6 +178,7 @@ function openCheckIn() {
     state = next.state;
     show();
   }
+  /** Choosing a round in the list restarts the practice at that round. */
   hobbyPlay.pickRound(keys, C.rounds, round => {
     firstRound = round;
     state = C.start(round, hobbyPlay.playerWheels());

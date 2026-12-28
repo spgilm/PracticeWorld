@@ -43,13 +43,16 @@ function renderGlossary(page, back, openCourse) {
       ? staffT("Terms {start}–{end} of {total}", { start: start + 1, end, total: hits.length })
       : staffT("No terms found. Try a shorter word.");
     results.replaceChildren();
+    // One card for each term on this page of results: the term, its meaning, Read aloud, and its course.
     for (const { id, line } of hits.slice(start, end)) {
       const [term, meaning] = staffT(line).split(" — ");
       const card = el("section");
       const course = staffAcademy.courses.find(c => c.id === id);
       const read = button(staffT("Read aloud"), () => practiceLanguage.read(line));
       read.setAttribute("aria-label", staffT("Read {term} aloud", { term }));
+      /** Opens the course this term comes from. Coming back shows the glossary again. */
       const go = button(staffT(course.title), () =>
+        /** Back from the course: the glossary again, with focus on the same button. */
         openCourse(course, () => {
           mount();
           go.focus();
@@ -63,6 +66,7 @@ function renderGlossary(page, back, openCourse) {
     if (end < hits.length) nav.append(button(staffT("Next terms"), () => show(end, true)));
     if (focus) count.focus();
   }
+  /** Shows the glossary: search box, count, results, page buttons and Back. */
   function mount() {
     page.replaceChildren(heading, label, count, results, nav, button(staffT("Back to courses"), back));
   }

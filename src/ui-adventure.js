@@ -12,11 +12,13 @@ function renderAdventure() {
   const d = adventureKit.get(adventure.id),
     p = panel(d.title);
   p.classList.add("story-panel");
+  /** Takes one step in the adventure and draws it. */
   const act = (type, index) => {
     adventure = adventureKit.transition(adventure, { type, index });
     render();
     focusTitle();
   };
+  /** Ends the adventure and goes Home. */
   const end = () => {
     home();
     focusTitle();
@@ -28,6 +30,7 @@ function renderAdventure() {
       lines = readingLevel.lines(text, readingLevel.current());
     if (lines.length < 2) node.textContent = text;
     else
+      /** Each line of the situation on its own line, so it can be read one at a time. */
       lines.forEach((line, i) => {
         const sentence = el("span", line, "one-line");
         sentence.style.display = "block";
@@ -48,6 +51,7 @@ function renderAdventure() {
     p.append(el("h3", "How it ended"), words("p", outcome.text, "reply"), hear("Hear ending", outcome.text));
     if (adventure.history.length) {
       const recap = el("ol", undefined, "story-recap");
+      // What was chosen at each step so far, and whether it was another response.
       for (const { step, choice, way } of adventure.history) {
         const label = adventureKit.situation(adventure, step).choices[choice][0];
         recap.append(words("li", label + (way ? " (another response)" : "")));
@@ -95,6 +99,7 @@ function renderAdventure() {
       another.dataset.scan = "true";
       board.append(another);
     }
+    // The buttons to go on, or to choose again.
     for (const [label, type] of [
       ["Continue adventure", "next"],
       ["Change my choice", "change"]
@@ -104,6 +109,7 @@ function renderAdventure() {
       board.append(b);
     }
   }
+  // The buttons to take a break or end the adventure.
   for (const [label, fn] of [
     ["Take a break", () => act("pause")],
     ["End adventure", end]

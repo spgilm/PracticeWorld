@@ -11,12 +11,14 @@ function openPlanMeeting(round) {
   /** Someone on the far side of the table: head, shoulders and hands, never floating above it. */
   const across = (name, x, doing) =>
     `<svg width="720" height="246" viewBox="0 0 720 246">${chair(x)}${person(name, x, 322, 246, true, doing)}</svg>`;
+  /** A wooden table from x to the right edge, with two legs. */
   const table = x =>
     rect(x + 22, 262, 16, 66, "#5f3d28", 4) +
     rect(690 - 16, 262, 16, 66, "#5f3d28", 4) +
     rect(x, 238, 712 - x, 28, "#5f3d28", 10) +
     rect(x, 238, 712 - x, 19, "#b07c50", 9);
   const pen = (x, y) => line(`M${x} ${y}l26 -40`, ink, 14) + line(`M${x + 3} ${y - 5}l20 -31`, gold, 7);
+  /** A white bowling pin with a red stripe, at x, y. */
   const pin = (x, y) =>
     `<path d="M${x} ${y}c-10 0-11 12-7 20c5 11-12 20-12 39c0 13 6 21 10 25h18c4-4 10-12 10-25c0-19-17-28-12-39c4-8 3-20-7-20Z" fill="#fff" stroke="${ink}" stroke-width="5"/>` +
     line(`M${x - 6} ${y + 23}h12`, red, 6);

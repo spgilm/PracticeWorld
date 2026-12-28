@@ -19,10 +19,12 @@ function openWhosPlaying() {
   else if (locked) note.textContent = "A supporter has locked switching. Unlock setup in Settings to switch.";
   else note.textContent = "Each player has their own day, stickers, avatar and settings on this device.";
   const grid = el("div", undefined, "player-grid");
+  // A button for each player on this device. The one playing now is marked.
   for (const p of state.players) {
     const me = p.id === state.active;
     const b = button(
       "",
+      /** Pressing the player playing now just closes. Another player starts the app again as them. */
       () => {
         if (me) {
           dialog.close();
@@ -66,6 +68,7 @@ function openWhosPlaying() {
   });
   const save = button(
     "Add and switch to this player",
+    /** Adds a player with this name and picture and starts the app again as them. */
     () => {
       try {
         const p = P.add(localStorage, { name: name.value, picture: pics.querySelector("input:checked")?.value });
@@ -82,8 +85,10 @@ function openWhosPlaying() {
   if (state.players.length > 1) {
     const manage = el("details", undefined, "player-manage");
     manage.append(el("summary", "Remove a player"));
+    // A Remove button for each other player.
     for (const p of state.players.filter(x => x.id !== state.active))
       manage.append(
+        /** Asks first, then removes the player and what they saved. */
         button("Remove " + P.label(p) + " and their saves", () => {
           if (confirm("Remove " + P.label(p) + " and everything they saved on this device?")) {
             P.remove(localStorage, p.id);

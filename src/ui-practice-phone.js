@@ -27,6 +27,7 @@ function openPracticePhone(appId) {
   const save = () => P.save(localStorage, state);
   const phone = {
     screen,
+    /** Says something below the phone. */
     tell(text) {
       say.textContent = text;
     },
@@ -35,6 +36,7 @@ function openPracticePhone(appId) {
       stack.push([title, draw]);
       show();
     },
+    /** Goes back one page, or to the phone's home screen. */
     back() {
       stack.pop();
       stack.length ? show() : home();
@@ -61,6 +63,7 @@ function openPracticePhone(appId) {
     h.focus();
     screen.scrollTop = 0;
   }
+  /** Opens one app of the phone. An unknown one shows the home screen. */
   function openApp(id) {
     const app = P.apps.find(a => a[0] === id);
     if (!app) return home();
@@ -76,6 +79,7 @@ function openPracticePhone(appId) {
     const grid = el("div", undefined, "phone-apps"),
       h = el("h3", "Home screen");
     h.tabIndex = -1;
+    // An app button on the home screen for each app.
     for (const [id, name, icon, color] of P.apps) {
       const b = button("", () => openApp(id), "phone-app app-" + color);
       b.dataset.app = id;
@@ -89,6 +93,7 @@ function openPracticePhone(appId) {
     if (note) {
       const card = button(
         "",
+        /** Opens the new message and marks it read. */
         () => {
           state = { ...state, waiting: "" };
           save();
@@ -105,6 +110,7 @@ function openPracticePhone(appId) {
       top.push(
         button(
           "See if something arrives",
+          /** Lets a practice message arrive, and goes to it. */
           () => {
             state = P.arrive(state, scamCheck.messages);
             save();

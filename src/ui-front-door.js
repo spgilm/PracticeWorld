@@ -26,6 +26,7 @@ function openFrontDoor() {
     "front-door-sub"
   );
   const doors = el("div", undefined, "front-door-doors");
+  // A button for each kind of person who comes in, with a note on what they find.
   for (const [id, label, note] of frontDoor.roles) {
     const b = button(label, () => choose(id), "front-door-choice");
     b.dataset.role = id;
@@ -38,6 +39,7 @@ function openFrontDoor() {
   extras.append(
     button(
       "See the project in 2 minutes",
+      /** Shows the two-minute visit, and remembers this person as a player. */
       () => {
         remember("player");
         dialog.close();
@@ -50,6 +52,7 @@ function openFrontDoor() {
     extras.append(
       button(
         "Explore with sample data",
+        /** Starts the demo with sample data, and remembers this person as a player. */
         () => {
           remember("player");
           dialog.close();
@@ -65,11 +68,13 @@ function openFrontDoor() {
   dialog.append(page);
   dialog.addEventListener(
     "close",
+    /** Closing without choosing counts as a player, so the front door doesn't come back. */
     () => {
       if (!savedRole()) remember("player");
     },
     { once: true }
   );
+  /** Remembers who came in, so the front door shows only once. */
   function remember(id) {
     try {
       localStorage.setItem(frontDoor.KEY, id);

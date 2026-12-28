@@ -6,7 +6,9 @@ function openStrangeCall(round) {
     { stage, side, keys, tell, dialog } = hobbyPlay.open("A strange call", "strange-call");
   const draw = hobbyPlay.travelPicture(stage, keys, act),
     title = el("h3"),
+    /** Opens the story about a message asking for a card number, once the stories are loaded. */
     story = button("A message asks for my card number", () =>
+      /** Closes this practice and opens the story. */
       practiceDoors.bring("stories", () => {
         dialog.close();
         openSkillsPractice("skill-scam");
@@ -30,6 +32,7 @@ function openStrangeCall(round) {
     gold = "#ffd060",
     teal = "#13685f";
   const rect = (x, y, w, h, c, r = 6) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${c}"/>`;
+  /** Bold centered words at x, y. */
   const text = (x, y, t, s = 32, c = ink) =>
     `<text x="${x}" y="${y}" font-size="${s}" font-weight="700" text-anchor="middle" fill="${c}">${t}</text>`;
   const at = (x, y, art, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})">${art}</g>`;
@@ -188,6 +191,7 @@ function openStrangeCall(round) {
     state = next.state;
     show();
   }
+  /** Choosing a round in the list restarts the practice at that round. */
   hobbyPlay.pickRound(keys, trip.rounds, round => {
     state = trip.start(round);
     show();

@@ -8,6 +8,7 @@ function openSetupWizard(known = {}) {
   dialog.classList.add("setup-wizard");
   const body = el("div");
   dialog.append(body);
+  /** Remembers that setup was finished or skipped, closes it, and applies the answers if it was finished. */
   const finish = skipped => {
     try {
       localStorage.setItem(W.KEY, skipped ? "skipped" : "done");
@@ -25,9 +26,11 @@ function openSetupWizard(known = {}) {
     const h = el("h3", q.title + " · " + (i + 1) + " of " + questions.length);
     h.tabIndex = -1;
     const grid = el("div", undefined, "setup-choices");
+    // One picture button for each answer.
     for (const [value, label, pic] of q.options) {
       const b = button(
         "",
+        /** Remembers this answer and goes on to the next question. */
         () => {
           answers[q.id] = value;
           ask(i + 1);
@@ -53,6 +56,7 @@ function applySetup(s) {
     localStorage.setItem("practiceworld.choices.v1", s.choices);
     localStorage.setItem("practiceworld.role.v1", s.role);
   } catch {}
+  // Turn each display option on or off as the answers say.
   for (const [cls, on] of Object.entries(s.display)) practiceDisplay.setOption(cls, on);
   readingLevel.apply();
   if (s.role === "staff") goToPage("staff");

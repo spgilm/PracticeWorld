@@ -26,6 +26,7 @@ function openInterviewRide(round) {
         van +
         rows
           .map(([what, when], i) => {
+            // Each row of the ride plan; the second row (the pickup) is yellow.
             const y = 90 + i * 65;
             return rect(235, y, 456, 60, i === 1 ? "#fbebbf" : "#deedee", 8) + text(250, y + 42, what, 31) + words(588, y + 43, when, 35);
           })

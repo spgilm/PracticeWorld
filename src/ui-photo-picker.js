@@ -10,6 +10,7 @@ function photoPicker(slot, onChange) {
   const add = button("Use my own photo", () => input.click(), "photo-add");
   const remove = button(
     "Remove my photo",
+    /** Takes the photo off this place and says so. */
     async () => {
       await photoStore.detach(slot);
       onChange?.();
@@ -18,6 +19,7 @@ function photoPicker(slot, onChange) {
     "photo-remove"
   );
   remove.hidden = !photoStore.loadMap()[slot];
+  /** A photo chosen from the device is saved for this place; one that can't be read is turned down with a message. */
   input.addEventListener("change", async () => {
     const file = input.files?.[0];
     if (!file) return;

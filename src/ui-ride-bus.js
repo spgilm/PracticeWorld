@@ -8,7 +8,9 @@ function openRideBus() {
   let state = R.start(0, wheels);
   const heading = el("h3"),
     location = el("p"),
+    /** Opens the story about missing a bus stop, once the stories are loaded. */
     story = button("I missed my bus stop", () =>
+      /** Closes this practice and opens the story. */
       practiceDoors.bring("stories", () => {
         dialog.close();
         openSkillsPractice("skill-missed-stop");
@@ -79,8 +81,10 @@ function openRideBus() {
   const inside = sceneWithPeople("busride", "ride-interior", [], { phase: "day", season: "none" }).innerHTML + under("#74848e");
   /** Where the player is on the bus: on a seat, by the pole, or in their own chair. */
   const onBoard = { usual: [56, 292, true], seat: [344, 292, true], pole: [486, 346, false] };
+  /** A rounded card at x, y. */
   const card = (x, y, w, h, fill = "#fffaf0") =>
     `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="12" fill="${fill}" stroke="#17344a" stroke-width="5"/>`;
+  /** Bold centered words at x, y. */
   const words = (x, y, t, size = 26, fill = "#17344a") =>
     `<text x="${x}" y="${y}" font-size="${size}" font-weight="700" fill="${fill}" text-anchor="middle">${t}</text>`;
   const orange = "#e8762b";
@@ -225,10 +229,12 @@ function openRideBus() {
     state = result.state;
     show();
   }
+  /** The name of each ride in the list, such as Bus 3 to the library. */
   const routes = R.trips.map((trip, i) => {
     const v = R.view(R.start(i, wheels));
     return trip.changes ? "Bus 7 when plans change" : "Bus " + trip.route + " to " + v.goal;
   });
+  /** Choosing a round in the list restarts the practice at that round. */
   hobbyPlay.pickRound(keys, routes, round => {
     state = R.start(round, wheels);
     show();

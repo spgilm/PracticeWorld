@@ -71,6 +71,7 @@ function openLaundryTrip() {
     white = "#fffdf5";
   const rect = (x, y, w, h, c, r = 6) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${c}"/>`;
   const disk = (x, y, r, c) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`;
+  /** Bold centered words at x, y, white unless a color is given. */
   const text = (x, y, t, s = 32, c = white) =>
     `<text x="${x}" y="${y}" font-size="${s}" font-weight="700" fill="${c}" text-anchor="middle">${t}</text>`;
   const at = (x, y, art, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})">${art}</g>`;
@@ -287,6 +288,7 @@ function openLaundryTrip() {
     state = next.state;
     show();
   }
+  /** Choosing a round in the list restarts the practice at that round. */
   hobbyPlay.pickRound(keys, L.rounds, round => {
     firstRound = round;
     state = L.start(round);

@@ -87,6 +87,7 @@ function openVisit() {
     if (room.matches("dialog")) room.scrollTop = 0;
     else scrollTo(0, 0);
   }
+  /** Ends the visit: takes its card away, goes Home and puts the focus back where it came from. */
   function end() {
     over = true;
     clear();

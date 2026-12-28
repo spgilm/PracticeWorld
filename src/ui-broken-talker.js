@@ -113,6 +113,7 @@ function openBrokenTalker(round) {
   }
   /** The clinic round: Casey asks what hurts today, with Nia there, and who answers. */
   function visit({ step, how, ending }) {
+    /** The clinic with Nia, the player and Casey with a clipboard. `mine` is what the player is doing. */
     const people = mine =>
       clinic +
       person("Nia", 236, 339, 243) +
@@ -136,6 +137,7 @@ function openBrokenTalker(round) {
       );
     if (step === "guess") return pair(clinic, "Casey", boardOf("body", ["Ear"]), "point");
     if (step === "ear") return pair(clinic, "Casey", boardOf("body", ["Ear", "Yes"]));
+    /** One row of the paper board: a body part and Yes or No. */
     const row = (y, word, mark) =>
       rect(256, y, 420, 112, "#deedee", 12) +
       `<g transform="translate(318 ${y + 56}) scale(1.6)">${icons[word]}</g>` +
@@ -181,6 +183,7 @@ function openBrokenTalker(round) {
     scene: state => [morning, visit, away][state.round](state),
     story: ["My talk app won’t open", "skill-ms-talker"],
     source: ["Places that lend devices, from the AT3 Center", "https://at3center.net/state-at-programs/"],
+    /** The safety note beside the scene, which changes with the round. */
     reminder: ({ round }) =>
       ["Paper doesn’t need a battery.", "It’s your visit. People can ask you and wait.", "Practice only. No messages are sent."][round]
   });

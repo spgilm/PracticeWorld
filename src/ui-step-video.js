@@ -12,6 +12,7 @@ function videoPicker(slot, onChange) {
   const has = !!videoStore.loadMap()[slot];
   const remove = button(
     "Delete the video",
+    /** Deletes this step's video and says so. */
     async () => {
       await videoStore.detach(slot);
       onChange?.();
@@ -20,6 +21,7 @@ function videoPicker(slot, onChange) {
     "video-remove"
   );
   remove.hidden = !has;
+  /** Saves a video chosen from the device for this step, or says why it couldn't be added. */
   input.addEventListener("change", async () => {
     const f = input.files?.[0];
     if (!f) return;
@@ -54,6 +56,7 @@ async function showStepVideo(slot, holder, label) {
   edit.maxLength = 300;
   const l = el("label", "Caption (a supporter can type what happens)", "vs-field");
   l.append(edit);
+  /** Saves the caption as the supporter types it, and shows it. */
   edit.addEventListener("change", () => {
     videoStore.setCaption(slot, edit.value);
     cap.textContent = edit.value || "No caption yet.";

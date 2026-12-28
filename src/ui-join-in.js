@@ -6,7 +6,9 @@ function openJoinIn(round) {
     { stage, side, keys, tell, dialog } = hobbyPlay.open("Join a group", "join-in");
   const draw = hobbyPlay.travelPicture(stage, keys, act),
     title = el("h3"),
+    /** Opens the story about someone who wants a hug, once the stories are loaded. */
     story = button("Someone wants a hug", () =>
+      /** Closes this practice and opens the story. */
       practiceDoors.bring("stories", () => {
         dialog.close();
         openSkillsPractice("skill-space");
@@ -23,6 +25,7 @@ function openJoinIn(round) {
     gold = "#ffd060",
     teal = "#13685f";
   const rect = (x, y, w, h, c, r = 6) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${c}"/>`;
+  /** Bold centered words at x, y. */
   const text = (x, y, t, s = 32, c = ink) =>
     `<text x="${x}" y="${y}" font-size="${s}" font-weight="700" text-anchor="middle" fill="${c}">${t}</text>`;
   const at = (x, y, art, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})">${art}</g>`;
@@ -156,6 +159,7 @@ function openJoinIn(round) {
       shoulder = wheels ? 218 : 150,
       // A guide dog keeps its place beside the player, so Kofi stands a step further out (885).
       kofi = hobbyPlay.playerHas("guide-dog") ? 452 : 402;
+    /** A sleeve along the path d, dark with color on top. */
     const sleeve = (d, color) =>
       `<path d="${d}" fill="none" stroke="#16344c" stroke-width="30" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${color}" stroke-width="23" stroke-linecap="round"/>`;
     return (
@@ -181,6 +185,7 @@ function openJoinIn(round) {
     if (step === "address") return art + bubble("Where do you live?", 148, 54, 396, 564, 117) + at(352, 253, lock);
     return art + bubble("No problem.", 233, 64, 281, 557, 121) + at(349, 240, ending === "private" ? lock : fan, 1.12);
   }
+  /** The picture for this round: the space round, or the card game. */
   function scene() {
     return state.round === 2 ? space() : cards();
   }
@@ -203,6 +208,7 @@ function openJoinIn(round) {
     state = next.state;
     show();
   }
+  /** Choosing a round in the list restarts the practice at that round. */
   hobbyPlay.pickRound(keys, trip.rounds, round => {
     state = trip.start(round);
     show();

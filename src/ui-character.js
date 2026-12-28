@@ -95,6 +95,7 @@ function characterIllustration(name, pose = "listening", outfit, draft, doing, l
   svg.setAttribute("aria-hidden","true");
   svg.classList.add("character-illustration");
   svg.dataset.character = key;
+  /** Each part of the look (skin, hair and so on) goes on the picture as a data-appearance attribute, for the CSS. */
   if(profile){for(const [k,v] of Object.entries(profile))svg.dataset["appearance"+k[0].toUpperCase()+k.slice(1)]=v;}
   svg.dataset.pose = ["speaking","listening","thinking","waiting"].includes(pose) ? pose : "listening";
   // Each person blinks on their own rhythm (stopped by reduce motion in CSS).
@@ -430,6 +431,7 @@ function gameStage(setting, people, state) {
   return stage;
 }
 
+/** The drawing of a place, behind the people. */
 function characterBackdrop(setting) {
   return placeArt.draw(setting);
 }
@@ -503,6 +505,7 @@ function characterLocationPreview(location,outfit) {
  * @param {string|null} name Current authored speaker, or null to reset.
  */
 function characterSpeechState(name) {
+  // Mark the person speaking now; everyone else stops.
   for (const avatar of document.querySelectorAll("#screen .character-illustration[data-character]")) {
     avatar.dataset.speaking = String(!!name && avatar.dataset.character === name);
   }

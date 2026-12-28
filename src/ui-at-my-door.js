@@ -163,6 +163,7 @@ function openMyDoor(round) {
     scene,
     story: ["Someone at my door", "skill-stranger"],
     source: ["Southborough’s guide to visitors at the door", "https://www.southboroughma.gov/391/Personal-Security"],
+    /** The note beside the scene: a reminder that no call is made, at the steps where a call would be. */
     reminder: ({ round, step }) =>
       (round === 0 && ["repair", "waiting", "checked"].includes(step)) || ["ring", "changed"].includes(step)
         ? "Practice only. No call is made."

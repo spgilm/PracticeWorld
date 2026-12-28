@@ -22,6 +22,7 @@ function openStickerBook() {
   /** One page of the sticker book: each sticker, earned or still to get. */
   function show(pageId) {
     const list = el("ul", undefined, "sticker-grid");
+    // Each sticker on this page, marked Earned, or Not yet with how to earn it.
     for (const st of B.catalog.filter(x => x.page === pageId)) {
       const has = earned.has(st.id),
         item = el("li", undefined, "sticker-item" + (has ? "" : " is-missing"));
@@ -30,6 +31,7 @@ function openStickerBook() {
     }
     body.replaceChildren(
       list,
+      /** Reads the page out: each sticker's name, then earned or how to earn it. */
       button("Read this page aloud", () =>
         practiceAudio.readText(
           B.catalog

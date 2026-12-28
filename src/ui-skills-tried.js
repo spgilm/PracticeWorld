@@ -1,5 +1,6 @@
 /** ui-skills-tried.js — "Skills I've tried": pick what goes on the page, read it, print it (roadmap item 395). Nothing is saved or sent. */
 "use strict";
+/** Opens Skills I've tried, built from the work stories finished on this device. */
 function openSkillsTried() {
   const S = skillsTried,
     dialog = dayWorkspace.open("Skills I’ve tried"),
@@ -27,9 +28,11 @@ function openSkillsTried() {
       h.focus();
       return;
     }
+    // A card for each skill, with the stories it came from and a button to leave it out or put it back.
     for (const { skill, titles } of rows) {
       const card = el("section", undefined, "kit-option"),
         shown = !off.includes(skill.id),
+        /** Leaves this skill out of the page, or puts it back, and draws the page again. */
         flip = button(shown ? "Leave it out" : "Put it back", () => {
           off = shown ? [...off, skill.id] : off.filter(id => id !== skill.id);
           draw(skill.id);
@@ -48,8 +51,10 @@ function openSkillsTried() {
     if (on.length)
       tools.append(
         authoredLineButton("Read aloud", () => text),
+        /** Prints the skills on the page, with the note on what they show. */
         button("Print", () => {
           const ul = el("ul");
+          // Each skill on the page, in words for an interview.
           for (const row of on) ul.append(el("li", row.skill.say));
           printSheet("Skills I’ve practiced", [ul, el("p", S.NOTE)]);
         })

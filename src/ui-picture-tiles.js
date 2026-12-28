@@ -53,7 +53,9 @@ const pictureTiles=(()=>{
   /** Runs a drawing job when its box is on or near the screen. */
   function whenNear(node,job){
     if(typeof IntersectionObserver!=="function"){ job(); return; }
+    /** Runs each waiting job once its box comes within 500 pixels of the screen. */
     watcher??=new IntersectionObserver(entries=>{
+      // A box that has come near: stop watching it and draw it.
       for(const e of entries) if(e.isIntersecting){ watcher.unobserve(e.target); waiting.get(e.target)?.(); waiting.delete(e.target); }
     },{rootMargin:"500px"});
     waiting.set(node,job); watcher.observe(node);
@@ -78,6 +80,7 @@ const pictureTiles=(()=>{
       const [x]=hobbyArt.spots(scene.dataset.setting,crowd.length)?.[0]||[262];
       const width=low?600:500, left=crowd.length>1?(720-width)/2:Math.max(0,Math.min(720-width,x-width*.4));
       scene.setAttribute("viewBox",wide?"20 40 680 320":left+" 60 "+width+" 300");
+      /** Each pet stands in front of the people, side by side. */
       pets.forEach((pet,i)=>{
         const holder=document.createElementNS("http://www.w3.org/2000/svg","g");
         holder.setAttribute("transform","translate("+(388+i*78)+" 322)");

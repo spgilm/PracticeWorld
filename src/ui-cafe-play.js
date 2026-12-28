@@ -53,6 +53,7 @@ function openCafePlay(origin = mode) {
 function renderCafePlay() {
   const p = panel("Make a café snack");
   p.classList.add("cafe-play");
+  /** Leaves the café: the game remembers it was paused, and the screen it came from comes back. */
   const leave = () => {
     cafeGame = cafePlay.transition(cafeGame, { type: "resume" });
     mode = cafeOrigin;
@@ -94,6 +95,7 @@ function renderCafePlay() {
   plate.setAttribute("aria-label", "Your snack");
   if (!cafeGame.layers.length) plate.append(el("p", "Your empty plate"));
   const stack = el("div", undefined, "cafe-stack");
+  /** Stack each layer of the snack 13 pixels above the one before. */
   cafeGame.layers.forEach((id, i) => {
     const layer = foodArt(id);
     layer.style.bottom = i * 13 + "px";
@@ -120,8 +122,10 @@ function renderCafePlay() {
     board.append(b);
     return b;
   };
+  // An Add button for each ingredient. They stop working once the snack has 8 layers.
   for (const [id, label] of cafePlay.ingredients) add(id, "Add " + label, () => act("add", { id })).disabled = cafeGame.layers.length >= 8;
   const drinks = el("div", undefined, "grid cafe-drinks");
+  // A button for each drink, with its picture.
   for (const [id, label] of cafePlay.drinks) {
     const b = button(label, () => act("drink", { id }), "world-tile tone-sky");
     b.prepend(foodArt(id));
@@ -152,6 +156,7 @@ function renderCafePlay() {
   cafeGame.served.forEach((item, index) => {
     const card = el("div", undefined, "cafe-serving");
     const art = el("div", undefined, "cafe-serving-art");
+    // The picture of this order: its layers, then its drink.
     for (const id of [...item.layers, ...(item.drink ? [item.drink] : [])]) art.append(foodArt(id));
     card.append(
       art,

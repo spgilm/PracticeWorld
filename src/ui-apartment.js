@@ -6,14 +6,17 @@ function openApartment(room = "living") {
   dialog.classList.add("lessons", "my-apartment");
   let home = A.load(localStorage);
   const openers = {
+    /** Closes the apartment and opens My day. */
     openMyDay: () => {
       dialog.close();
       dayWorkspace.openMyDay();
     },
+    /** Closes the apartment and opens the street at home. */
     openStreet: () => {
       dialog.close();
       openStreet("home");
     },
+    /** Closes the apartment and opens the wardrobe. */
     openWardrobe: () => {
       dialog.close();
       openRecreation("wardrobe");
@@ -76,6 +79,7 @@ function openApartment(room = "living") {
       things.append(button(spot.name, () => use(spot)));
     }
     edit.append(el("summary", "Change this room"));
+    // A set of choices for each thing that can be changed in this room.
     for (const c of r.changes) {
       const f = el("fieldset", undefined, "card-field");
       f.append(el("legend", c.name));
@@ -94,6 +98,7 @@ function openApartment(room = "living") {
           if (!A.save(localStorage, home)) say.textContent = "This browser is not saving right now.";
         }
       );
+      // A spot of the color on each color choice.
       for (const b of row.children) {
         const color = A.colors[b.dataset.value];
         if (color) {

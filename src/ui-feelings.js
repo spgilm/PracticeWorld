@@ -39,6 +39,7 @@ function openFeelingsPractice() {
     const choices = el("div", undefined, "lesson-choices");
     const next = button(index + 1 < K.items.length ? "Next picture" : "Finish", () => show(index + 1), "vs-primary");
     next.hidden = true;
+    // One button for each feeling this picture offers. Pressing one says whether it fits and shows Next.
     for (const option of item.options) {
       const b = button(
         K.names[option],

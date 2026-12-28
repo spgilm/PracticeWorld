@@ -50,12 +50,14 @@ function openDogWalk(round) {
   };
   const me = (x, doing) => person("Player", x, 339, 243, false, doing);
   const park = room("park", grass);
+  /** A squirrel at x, y, with a bushy tail. */
   const squirrel = (x, y) =>
     `<g transform="translate(${x} ${y})">` +
     shape("M-16 20Q-52 16 -46 -22Q-38 -52 -14 -40Q-28 -22 -12 2Z", "#b5632f") +
     shape("M-14 24Q-20 -8 4 -14Q0 -36 20 -36Q38 -34 38 -20Q36 -8 22 -8Q26 12 14 24Z", "#d07f45") +
     circle(25, -24, 4, ink) +
     "</g>";
+  /** A dog treat shaped like a bone, at x, y. */
   const treat = (x, y) =>
     line(`M${x - 10} ${y}h20`, ink, 17) +
     [-13, 13].map(d => circle(x + d, y - 6, 9, ink) + circle(x + d, y + 6, 9, ink)).join("") +
@@ -115,6 +117,7 @@ function openDogWalk(round) {
       (ending === "enough" ? says("Thanks, Pickle!", 626, 98) : "")
     );
   }
+  /** The garden gate, with its latches drawn when shut. */
   const gate = shut =>
     [0, 1, 2, 3, 4].map(i => rect(612 + i * 24, 212, 12, 110, ink, 4)).join("") +
     (shut ? line("M606 236H716M606 290H716", ink, 10) : "") +
@@ -163,6 +166,7 @@ function openDogWalk(round) {
     trip: dogWalkTrip,
     scene: state => [before, petting, away][state.round](state),
     source: ["How to meet a dog, from the ASPCA", "https://www.aspca.org/pet-care/dog-care/dog-bite-prevention"],
+    /** The safety note beside the scene, which changes with the round. */
     reminder: ({ round }) =>
       [
         "On hot days, pick a cool place or wait until it cools down.",

@@ -231,6 +231,7 @@ function openFlyKite(round) {
     trip: flyKiteTrip,
     scene: state => [launching, sharing, storm][state.round](state),
     source: ["Lightning safety, from the National Weather Service", "https://www.weather.gov/safety/lightning-tips"],
+    /** The safety note beside the scene, which changes with the round and step. */
     reminder: ({ round, step }) =>
       [
         "Fly where the sky is open and there are no wires.",

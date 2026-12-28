@@ -13,6 +13,7 @@ const playCorner = (() => {
   function register({ open, ...rest }) {
     const tile = {
       ...rest,
+      /** Counts the use for Most used, then opens it. */
       open: () => {
         myUse.note(rest.id);
         return open();
@@ -42,6 +43,7 @@ const playCorner = (() => {
     const ordered = globalThis.interestTags ? interestTags.rank(tiles, interestTags.load()) : tiles,
       first = favorites(),
       mine = { page: "play", title: "My favorites", ids: first };
+    // Each group of pictures on this page, with My favorites first on the Play page.
     for (const group of [...(page === "play" && first.length ? [mine] : []), ...groups.filter(g => g.page === page)]) {
       const part = el("section"),
         h = el("h3", group.title),
@@ -52,6 +54,7 @@ const playCorner = (() => {
         group === mine
           ? first.map(id => tiles.find(t => t.id === id))
           : ordered.filter(t => groupOf(t.id) === group && !first.includes(t.id));
+      // A picture button for each tile in the group, dressed with its picture when it has one.
       for (const t of here) {
         const b = worldTile(t.label, t.open, t.icon, t.tone);
         b.classList.add("play-corner-tile");

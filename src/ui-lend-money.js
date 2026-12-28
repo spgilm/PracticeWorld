@@ -101,6 +101,7 @@ function openLendMoney(round) {
       "Lending money to friends and family",
       "https://www.consumerfinance.gov/consumer-tools/educator-tools/adult-financial-education/tips-for-managing-family-lending-and-borrowing/"
     ],
+    /** The note beside the scene. In round 3, a reminder that no call is made and to keep card and PIN private. */
     reminder: ({ round }) =>
       round === 2
         ? "Practice only. No call is made. Keep your card and PIN private."

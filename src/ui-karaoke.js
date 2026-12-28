@@ -343,6 +343,7 @@ function openKaraoke(round) {
     round,
     trip: karaokeTrip,
     scene,
+    /** The safety note beside the scene, which changes with the round and step. */
     reminder: ({ step }) =>
       step === "cheer"
         ? "Many Deaf people clap by waving both hands in the air."

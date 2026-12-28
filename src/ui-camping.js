@@ -74,6 +74,7 @@ function openCamping(round) {
     );
   }
 
+  /** n stars across the sky, as high as `tall`. */
   const stars = (n, tall) =>
     [...Array(n)].map((_, i) => circle((i * 197 + 41) % 716, 12 + ((i * 83) % tall), i % 4 ? 2.5 : 4, "#fff")).join("");
   /** A pine tree. */
@@ -128,8 +129,10 @@ function openCamping(round) {
           `<ellipse cx="${x + d}" cy="${y + 20 - (i === 0 || i === 5 ? 8 : 0)}" rx="16" ry="11" fill="#8d979c" stroke="${ink}" stroke-width="4"/>`
       )
       .join("");
+  /** Someone sitting by the fire. On wheels, the player needs no camp chair. */
   const seat = (name, x, doing) =>
     (name === "Player" && onWheels ? "" : chair(x)) + person(name, x, name === "Player" && onWheels ? 339 : 322, 236, true, doing);
+  /** A purple blanket at x, with a gold stripe. */
   const blanket = x =>
     shape(`M${x - 44} 262Q${x} 246 ${x + 44} 262L${x + 50} 312Q${x} 326 ${x - 50} 312Z`, "#85476d", 4) +
     line(`M${x - 40} 280Q${x} 268 ${x + 40} 280`, gold, 5);
@@ -193,6 +196,7 @@ function openCamping(round) {
     circle(18, -42, 3, ink) +
     circle(0, -24, 7, ink) +
     "</g>";
+  /** A loaf of bread at x, y. */
   const bread = (x, y) =>
     shape(`M${x - 34} ${y}Q${x - 40} ${y - 32} ${x} ${y - 34}T${x + 34} ${y}Z`, "#d9a15c") +
     line(`M${x - 14} ${y - 24}l6 14M${x + 8} ${y - 26}l6 14`, "#a8703a", 5);
@@ -302,6 +306,7 @@ function openCamping(round) {
       step === "pack" &&
       v.choices.map(([id, tag, name], i) => ({ id, tag, name, x: [130, 312, 528][i], y: 146, w: [180, 214, 186][i], h: 282, ty: 388 })),
     source: ["How to put out a campfire, from Smokey Bear", "https://smokeybear.com/campfire-safety"],
+    /** The safety note beside the scene, which changes with the round. */
     reminder: ({ round }) =>
       [
         "There’s no bad choice. Friends can share.",

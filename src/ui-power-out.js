@@ -26,12 +26,15 @@ function openPowerOut(round) {
     screen(
       words(570, 82, from, 20) + rect(494, 96, 152, 96, "#dceefc", 14) + words(570, 130, msg[0], 18) + words(570, 158, msg[1] || "", 18)
     );
+  /** A toaster at x, y. */
   const toaster = (x, y) =>
     rect(x, y, 70, 46, "#c9d1d9", 12) + line(`M${x + 16} ${y + 6}h38M${x + 16} ${y + 16}h38`, ink, 4) + rect(x + 70, y + 16, 10, 8, ink, 2);
+  /** A TV at x, y, its screen lit when on. */
   const tv = (x, y, on) =>
     rect(x, y, 170, 104, ink, 8) +
     rect(x + 10, y + 10, 150, 84, on ? "#8fd0e6" : "#28303c", 4) +
     line(`M${x + 85} ${y + 104}v18M${x + 50} ${y + 122}h70`, ink, 6);
+  /** A lamp at x, y, glowing when on. */
   const lamp = (x, y, on) =>
     (on ? `<circle cx="${x}" cy="${y + 10}" r="56" fill="#ffec96" opacity=".35"/>` : "") +
     shape(`M${x - 26} ${y + 24}L${x - 16} ${y - 16}H${x + 16}L${x + 26} ${y + 24}Z`, on ? "#ffe9a8" : "#e7d8b5", 4) +
@@ -45,6 +48,7 @@ function openPowerOut(round) {
       )
       .join("") +
     line(`M${x + 30} ${y + 18}V${y + 90}M${x + 200} ${y + 18}V${y + 90}`, "#7b5237", 8);
+  /** A red battery radio at x, y, with its sound waves. */
   const radio = (x, y) =>
     rect(x, y, 120, 70, red, 12) +
     circle(x + 36, y + 36, 20, "#5b6670") +

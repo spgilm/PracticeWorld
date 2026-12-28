@@ -81,6 +81,7 @@ function openLostPhone(round) {
   }
   /** Everything behind the desk is cut off by its top, so that nobody floats. */
   const library = room("library", "#b9a78f");
+  /** The library desk with `who` behind it, cut off at the desk's top. */
   const desk = who =>
     `<svg width="720" height="226" viewBox="0 0 720 226">${person(who, 566, 346, 243)}</svg>` +
     rect(440, 218, 264, 118, "#5f3d28", 8) +
@@ -189,6 +190,7 @@ function openLostPhone(round) {
       v.choices.map(([id, tag, name], i) => ({ id, tag, name, x: [8, 378][i], y: 50, w: [184, 334][i], h: 378, ty: 388 })),
     story: ["I left my phone on the bus", "skill-dg-gone"],
     source: ["Messages about a lost phone, from Switzerland’s cyber security office", "https://www.bacs.admin.ch/en/25w44-en"],
+    /** The safety note beside the scene, which changes with the round and step. */
     reminder: ({ round }) =>
       [
         "Practice only. No phone is called.",

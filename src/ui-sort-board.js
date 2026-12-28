@@ -14,6 +14,7 @@ function sortBoard(host, from, opts = {}) {
   say.setAttribute("role", "status");
   const tell =
     opts.tell ||
+    /** Without its own way to speak, the board says things in its note. */
     (text => {
       say.textContent = text;
     });
@@ -36,6 +37,7 @@ function sortBoard(host, from, opts = {}) {
         .map(([id, label, pic]) => {
           const b = button(
             "",
+            /** Picks this thing up, says so, and moves to the places it can go. */
             () => {
               state = sortGame.hold(state, id);
               draw();
@@ -57,6 +59,7 @@ function sortBoard(host, from, opts = {}) {
         b.append(el("span", pic, "sort-pic"), el("span", label));
         const inside = el("ul", undefined, "sort-inside");
         inside.setAttribute("aria-label", "In " + label);
+        // List the things already in this place.
         for (const [itemId, binId] of Object.entries(state.placed))
           if (binId === id) {
             const it = set.items.find(x => x[0] === itemId);

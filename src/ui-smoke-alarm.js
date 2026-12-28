@@ -6,7 +6,9 @@ function openSmokeAlarm(round) {
     { stage, side, keys, tell, dialog } = hobbyPlay.open("The smoke alarm", "smoke-alarm");
   const draw = hobbyPlay.travelPicture(stage, keys, act),
     title = el("h3"),
+    /** Opens the story about a small fire in a pan, once the stories are loaded. */
     story = button("A small fire in a pan", () =>
+      /** Closes this practice and opens the story. */
       practiceDoors.bring("stories", () => {
         dialog.close();
         openSkillsPractice("skill-kitchen-fire");
@@ -34,6 +36,7 @@ function openSmokeAlarm(round) {
     gold = "#ffd060",
     teal = "#13685f";
   const rect = (x, y, w, h, c, r = 6) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${c}"/>`;
+  /** Bold centered words at x, y. */
   const text = (x, y, t, s = 32, c = ink) =>
     `<text x="${x}" y="${y}" font-size="${s}" font-weight="700" text-anchor="middle" fill="${c}">${t}</text>`;
   const at = (x, y, art, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})">${art}</g>`;
@@ -76,6 +79,7 @@ function openSmokeAlarm(round) {
         return [tap("next", last ? "Start again" : "Next round", last ? "Again" : "Next", 252, 216, 277)];
     }
   }
+  /** A place with nobody in it, and a floor of color `color`. */
   const room = (kind, color) =>
     sceneWithPeople(kind, "alarm-" + kind, [], { phase: "day", season: "none" }).innerHTML + rect(0, 358, 720, 78, color, 0);
   const kitchen = room("kitchen", "#d9cdb8"),
@@ -86,6 +90,7 @@ function openSmokeAlarm(round) {
   /** One small line for a chirp. Three pairs of lines for a full alarm. */
   function alarm(x, repeat) {
     let lines = "";
+    // Sound lines on both sides of the alarm, one more for each time it beeps.
     for (let i = 0; i < repeat; i++) {
       const dx = 68 + 16 * i;
       lines += `<path d="M${dx} -19q18 20 0 40 M-${dx} -19q-18 20 0 40" stroke="#91372f" fill="none" stroke-linecap="round" stroke-width="9"/>`;
@@ -229,6 +234,7 @@ function openSmokeAlarm(round) {
     state = next.state;
     show();
   }
+  /** Choosing a round in the list restarts the practice at that round. */
   hobbyPlay.pickRound(keys, trip.rounds, round => {
     state = trip.start(round);
     show();

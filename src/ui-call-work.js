@@ -5,7 +5,9 @@ function openCallWork() {
     { stage, side, keys, tell, dialog } = hobbyPlay.open("I can’t come in today", "call-work");
   const draw = hobbyPlay.travelPicture(stage, keys, act),
     title = el("h3"),
+    /** Opens the story about calling in sick, once the stories are loaded. */
     story = button("Call in sick", () =>
+      /** Closes this practice and opens the story. */
       practiceDoors.bring("stories", () => {
         dialog.close();
         openSkillsPractice("skill-sick");
@@ -23,6 +25,7 @@ function openCallWork() {
     gold = "#ffd060",
     teal = "#13685f";
   const rect = (x, y, w, h, c, r = 6) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${c}"/>`;
+  /** Bold centered words at x, y. */
   const text = (x, y, t, s = 32, c = ink) =>
     `<text x="${x}" y="${y}" font-size="${s}" font-weight="700" text-anchor="middle" fill="${c}">${t}</text>`;
   const at = (x, y, art, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})">${art}</g>`;
@@ -69,6 +72,7 @@ function openCallWork() {
         return [tap("next", last ? "Start again" : "Next round", last ? "Again" : "Next", 247, 227, 269)];
     }
   }
+  /** A place with nobody in it, and a floor of color `c`. */
   const room = (kind, c) =>
     sceneWithPeople(kind, "notify-" + kind, [], { phase: "day", season: "none" }).innerHTML + rect(0, 358, 720, 78, c, 0);
   const home = room("home", "#c3ac92"),
@@ -186,6 +190,7 @@ function openCallWork() {
     state = next.state;
     show();
   }
+  /** Choosing a round in the list restarts the practice at that round. */
   hobbyPlay.pickRound(keys, trip.rounds, round => {
     state = trip.start(round);
     show();

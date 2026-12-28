@@ -6,7 +6,9 @@ function openFirstShift(round) {
     { stage, side, keys, tell, dialog } = hobbyPlay.open("Start my shift", "first-shift");
   const draw = hobbyPlay.travelPicture(stage, keys, act),
     title = el("h3"),
+    /** Opens the story about a first day at work, once the stories are loaded. */
     story = button("My first day at work", () =>
+      /** Closes this practice and opens the story. */
       practiceDoors.bring("stories", () => {
         dialog.close();
         openSkillsPractice("skill-first-day");
@@ -23,6 +25,7 @@ function openFirstShift(round) {
     gold = "#ffd060",
     teal = "#13685f";
   const rect = (x, y, w, h, c, r = 6) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${c}"/>`;
+  /** Bold centered words at x, y. */
   const text = (x, y, t, s = 32, c = ink) =>
     `<text x="${x}" y="${y}" font-size="${s}" font-weight="700" text-anchor="middle" fill="${c}">${t}</text>`;
   const at = (x, y, art, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})">${art}</g>`;
@@ -64,6 +67,7 @@ function openFirstShift(round) {
         return [tap("next", last ? "Start again" : "Next round", last ? "Again" : "Next", 233, 254, 284)];
     }
   }
+  /** A place with nobody in it, and a floor of color `floor`. */
   const room = (kind, floor) =>
     '<svg width="720" height="360" viewBox="0 0 720 360">' +
     sceneWithPeople(kind, "shift-" + kind, [], { phase: "day", season: "none" }).innerHTML +
@@ -182,6 +186,7 @@ function openFirstShift(round) {
     if (step === "okay") art += hobbyPlay.bubble("Are you OK?", 412, 28, 282, 605, 138);
     return art;
   }
+  /** The picture for this round. */
   function scene() {
     return [before, labels, spill][state.round]();
   }
@@ -204,6 +209,7 @@ function openFirstShift(round) {
     state = next.state;
     show();
   }
+  /** Choosing a round in the list restarts the practice at that round. */
   hobbyPlay.pickRound(keys, trip.rounds, round => {
     state = trip.start(round);
     show();

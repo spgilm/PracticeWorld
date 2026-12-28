@@ -75,6 +75,7 @@ function followupStations(room, state) {
     station.append(el("h4", name));
     const visible = items.filter(item => item.station === index && item.id !== state.held);
     if (!visible.length) station.append(el("p", "Empty"));
+    // Each thing kept at this place. The shelf (place 2) shows it as a stored card; the others as a button to pick up.
     for (const item of visible) {
       if (index === 2) {
         const card = el("div", undefined, "followup-stored");

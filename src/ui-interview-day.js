@@ -122,6 +122,7 @@ function openInterviewDay(round) {
     scene: state => [arriving, talking, storeroom][state.round](state),
     story: ["Answer interview questions", "skill-interview"],
     source: ["What an employer can’t ask, from the EEOC", "https://www.eeoc.gov/employers/small-business/4-what-cant-i-ask-when-hiring"],
+    /** The note beside the scene: what the law says, or a tip, for the step. */
     reminder: ({ step }) =>
       ({
         asked: "In the U.S., an employer generally can’t ask this before a job offer. You decide what you say.",

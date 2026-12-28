@@ -6,6 +6,7 @@ function openShareScreen(round) {
     { ink, paper, gold, teal, red, rect, circle, line, words, room, text } = tripArt,
     onWheels = playerWheels();
   const me = doing => person("Player", 104, onWheels ? 338 : 339, 246, false, doing);
+  /** The computer screen, with `art` on it. */
   const computer = art =>
     rect(206, 8, 504, 266, ink, 18) +
     rect(218, 20, 480, 242, "#a9c9d6", 8) +
@@ -32,6 +33,7 @@ function openShareScreen(round) {
   const face = (name, x, y, s = 1) =>
     `<svg x="${x}" y="${y}" width="${120 * s}" height="${110 * s}" viewBox="0 0 196 180">${rect(0, 0, 196, 180, ink, 18)}${rect(8, 8, 180, 164, "#e6eef0", 12)}` +
     `<svg x="8" y="8" width="180" height="164" viewBox="8 8 180 164">${person(name, 98, name === "Player" && onWheels ? 313 : 424, 400)}</svg></svg>`;
+  /** A space picture, size s: an orange planet with a gold ring and four stars. */
   const planet = (x, y, s) =>
     `<g transform="translate(${x} ${y}) scale(${s})">${rect(0, 0, 90, 120, "#20304f", 8)}${circle(45, 62, 25, "#e08a4a")}${line("M10 74Q45 88 80 50", gold, 7)}` +
     [circle(18, 20, 4, "#fff"), circle(68, 16, 3, "#fff"), circle(74, 100, 4, "#fff"), circle(20, 104, 3, "#fff")].join("") +
@@ -135,6 +137,7 @@ function openShareScreen(round) {
       "Calls about your computer, from the Federal Trade Commission",
       "https://consumer.ftc.gov/articles/how-spot-avoid-and-report-tech-support-scams"
     ],
+    /** The safety note beside the scene, which changes with the round. */
     reminder: ({ round }) =>
       [
         "Practice only. Nothing on your real screen is shared.",

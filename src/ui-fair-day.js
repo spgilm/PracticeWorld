@@ -124,6 +124,7 @@ function openFairDay(round) {
         person("Player", 220, 339, 243, false, "out") +
         person("Kwame", 350, 339, 243, false, "up")
       );
+    /** Someone on the carousel. On wheels, the player sits beside the animal instead. */
     const rider = (name, x, animalKind, wheelsHere) =>
       wheelsHere
         ? place(x + 70, 210, 1, animals[animalKind]) + person(name, x - 76, 339, 236)
@@ -165,10 +166,12 @@ function openFairDay(round) {
     person("Kwame", 300, 339, 243) +
     says("Thanks for telling me.", 440, 104);
 
+  /** One gold ticket at x, y, a little tilted. */
   const ticket = (x, y) =>
     `<g transform="rotate(-6 ${x + 33} ${y + 24})">${rect(x, y, 66, 46, ink, 8)}${rect(x + 5, y + 5, 56, 36, gold, 5)}${words(x + 33, y + 34, "1", 30)}</g>`;
   /** The player's tickets, one by one, so that they can be counted. */
   const tickets = n => [...Array(n)].map((_, i) => ticket(8 + i * 74, 10)).join("");
+  /** A can to knock down at x, y, tilted `tilt` degrees. */
   const can = (x, y, tilt = 0) =>
     `<g transform="rotate(${tilt} ${x + 19} ${y + 24})">${rect(x, y, 38, 48, ink, 6)}${rect(x + 4, y + 4, 30, 40, "#c9d3da", 4)}${rect(x + 4, y + 16, 30, 15, red)}</g>`;
   /** A teddy bear prize. */
@@ -289,6 +292,7 @@ function openFairDay(round) {
         );
       })
       .join("");
+  /** Three fireworks over the fair, size s, moved down by y. */
   const sky = (s = 1, y = 0) =>
     burst(150, 96 + y, 78 * s, "#ff8f7a") + burst(600, 92 + y, 82 * s, "#8fe0b0") + burst(380, 74 + y, 66 * s, gold);
   /** Round 3: the same place after dark. Whoever goes home leaves a friend who is having a good time. */
@@ -371,6 +375,7 @@ function openFairDay(round) {
       }[step];
       return at && v.choices.map(([id, tag, name], i) => ({ id, tag, name, x: at[i][0], y: 40, w: at[i][1], h: 388, ty: 388 }));
     },
+    /** The safety note beside the scene, which changes with the round. */
     reminder: ({ round }) =>
       ["You can get off, or only watch.", "No real money. The tickets are pretend.", "You can leave when you want. Your friend can stay."][
         round

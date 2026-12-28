@@ -47,12 +47,15 @@ const fishingGame = (() => {
     const clip = "fish-" + id,
       marks = [];
     if (look.bars)
+      // Stripes across the fish's body, every 21 pixels.
       for (let x = 66; x < 170; x += 21) marks.push(`<path d="M${x} 6L${x + 8} 78L${x + 15} 6Z" fill="${look.bars}" opacity=".75"/>`);
     if (look.line) marks.push(`<path d="M50 60Q110 50 186 58" stroke="${look.line}" stroke-width="9" fill="none" opacity=".85"/>`);
     if (look.chain)
+      // A chain of six rings along its side.
       for (let i = 0; i < 6; i++)
         marks.push(`<ellipse cx="${74 + i * 18}" cy="58" rx="10" ry="7" fill="none" stroke="${look.chain}" stroke-width="3"/>`);
     if (look.dots)
+      // Twelve dots in a wavy row.
       for (let i = 0; i < 12; i++) marks.push(`<circle cx="${68 + i * 9}" cy="${[40, 50, 36, 46][i % 4]}" r="2.8" fill="${look.dots}"/>`);
     return (
       `<g stroke="${ink}" stroke-width="2.5" stroke-linejoin="round"><path d="${tail}" fill="${look.back}"/><path d="${b.fin}" fill="${look.back}"/><path d="${b.under}" fill="${look.belly}"/></g>` +
@@ -83,6 +86,7 @@ const fishingGame = (() => {
     function draw() {
       water = hobbyStage.stage("lake", [{ name: "Player", doing: "rod" }], { cast: !!at, at: at || undefined, fish: bucket });
       water.setAttribute("viewBox", "132 62 566 298");
+      /** Tapping the lake: pulls in a fish that is biting, or casts where the water was tapped. */
       water.addEventListener("click", e => {
         const [x, y] = hobbyPlay.pointIn(water, e);
         if (got) return;
@@ -112,6 +116,7 @@ const fishingGame = (() => {
         water,
         60,
         2600,
+        /** Each of the 60 steps moves the fish a little closer to the float. */
         i =>
           swim.setAttribute(
             "transform",
@@ -171,6 +176,7 @@ const fishingGame = (() => {
         box = el("details", undefined, "setting-fold fish-book"),
         list = el("ul");
       box.append(el("summary", "Fish you have met: " + n + " of " + ids.length), list);
+      // Each fish in the book: its picture and name once met, otherwise Not met yet.
       for (const id of ids) {
         const li = el("li");
         li.append(card(id, !!met[id], met[id] ? R.fish[id][0] : "Not met yet"), el("span", met[id] ? R.fish[id][0] : "Not met yet"));

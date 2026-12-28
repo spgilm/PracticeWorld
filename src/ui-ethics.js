@@ -1,6 +1,7 @@
 /** ui-ethics.js — The ethics code screen in the Staff academy: nine parts, one situation each, and the courses that practice it. */
 function renderEthics(page, back, openCourse) {
   const X = ethicsCode,
+    /** Stops any reading aloud and shows new things on the page. */
     frame = (...nodes) => {
       stopSpeech();
       page.replaceChildren(...nodes);
@@ -16,6 +17,7 @@ function renderEthics(page, back, openCourse) {
     const more = el("p");
     more.append(link);
     const parts = el("ol", undefined, "ethics-parts");
+    // A button for each part of the code of ethics.
     for (const p of X.parts) {
       const b = button("", () => one(p), "ethics-part");
       b.dataset.part = p.id;
@@ -52,7 +54,9 @@ function renderEthics(page, back, openCourse) {
       choices.append(
         button(
           staffT(c.label),
+          /** Marks this answer as picked and shows whether it fits. */
           event => {
+            // Only the answer just picked is pressed.
             for (const b of choices.children) b.setAttribute("aria-pressed", String(b === event.currentTarget));
             answer.hidden = false;
             answer.dataset.result = c.fits ? "correct" : "retry";
@@ -62,6 +66,7 @@ function renderEthics(page, back, openCourse) {
         )
       );
     const courses = el("div", undefined, "ethics-courses");
+    // A button for each course that teaches this part. Coming back shows the part again.
     for (const id of X.coursesFor(p.id)) {
       const c = staffAcademy.courses.find(x => x.id === id);
       const b = button(staffT(c.title), () => openCourse(c, () => one(p)), "ethics-course");

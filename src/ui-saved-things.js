@@ -14,13 +14,16 @@ function openSavedThings() {
   /** Asks once, then deletes and starts the app again, so nothing old is left on the screen. */
   function askFirst(label, question, id) {
     const box = el("div", undefined, "saved-ask"),
+      /** Shows Yes and Keep it under the question. */
       open = button(label, () => {
         const row = el("div", undefined, "day-actions"),
+          /** Keeps it and puts the first button back. */
           no = button("Keep it", () => {
             box.replaceChildren(open);
             open.focus();
           });
         row.append(
+          /** Deletes it, says so, and starts the app again. */
           button("Yes, delete it", () => {
             try {
               S.clear(localStorage, id);
@@ -48,6 +51,7 @@ function openSavedThings() {
     status
   );
   const list = el("div", undefined, "saved-list");
+  // A section for each kind of thing saved, with its size and what it holds.
   for (const { kind, keys, size } of found) {
     const part = el("section", undefined, "saved-kind"),
       h = el("h3", kind.title),
@@ -73,6 +77,7 @@ function openSavedThings() {
     end.append(
       h,
       el("p", "This deletes everything above that can be deleted. Your privacy choices and the other people on this device stay."),
+      /** Closes this and opens the backup screen. */
       button("Save a backup file first", () => {
         dialog.close();
         openBackup();

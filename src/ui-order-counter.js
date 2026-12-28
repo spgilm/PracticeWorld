@@ -5,7 +5,9 @@ function openOrder() {
     { stage, side, keys, tell, dialog } = hobbyPlay.open("Order at the counter", "order-counter");
   const draw = hobbyPlay.travelPicture(stage, keys, act),
     title = el("h3"),
+    /** Opens the story about an order that is wrong, once the stories are loaded. */
     story = button("My order is wrong", () =>
+      /** Closes this practice and opens the story. */
       practiceDoors.bring("stories", () => {
         dialog.close();
         openSkillsPractice("skill-rest-wrong");
@@ -28,6 +30,7 @@ function openOrder() {
     white = "#fffef7",
     teal = "#13685f";
   const rect = (x, y, w, h, c, r = 6) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${c}"/>`;
+  /** Bold centered words at x, y. */
   const text = (x, y, t, s = 32, c = ink) =>
     `<text x="${x}" y="${y}" font-size="${s}" font-weight="700" text-anchor="middle" fill="${c}">${t}</text>`;
   const at = (x, y, art, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})">${art}</g>`;
@@ -103,8 +106,10 @@ function openOrder() {
       '<path d="M-73 -29H69L37 -1L14 -13L-42 -3Z" fill="#ffc249"/><path d="M-80 -24Q-74 -71 -9 -68H19Q76 -67 81 -24Q82 -15 67 -15H-67Q-81 -15 -80 -24Z" fill="#efb464" stroke="#85472d" stroke-width="6"/><path d="M-40 -49l8 9m27 -13l8 10m24 -8l8 9" stroke="#fcdf98" stroke-width="7" stroke-linecap="round"/>'
   };
   const meal = (kind, x, y, s = 1) => at(x, y, shadow + dishes[kind], s);
+  /** A plate with a meal of `kind` on it, at x, y. */
   const plate = (kind, x, y) =>
     at(x, y, '<ellipse rx="100" ry="31" fill="#fffdf1" stroke="#205669" stroke-width="5"/>' + meal(kind, 0, -49, 0.9));
+  /** A paper takeout bag with a handle, and the meal of `kind` peeking out. */
   const bag = kind =>
     rect(-86, -60, 172, 152, "#874921", 9) +
     rect(-80, -56, 160, 141, "#f2c583", 7) +
@@ -261,6 +266,7 @@ function openOrder() {
     state = next.state;
     show();
   }
+  /** Choosing a round in the list restarts the practice at that round. */
   hobbyPlay.pickRound(keys, trip.rounds, round => {
     state = trip.start(round);
     show();

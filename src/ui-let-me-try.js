@@ -130,6 +130,7 @@ function openLetMeTry(round) {
     trip: letMeTryTrip,
     scene: state => [cook, street, home][state.round](state),
     story: ["When people help too much", "skill-calm-plan-people"],
+    /** The safety note beside the scene, which changes with the round and step. */
     reminder: ({ round }) =>
       [
         "You can try first and still ask for help.",

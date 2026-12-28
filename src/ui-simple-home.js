@@ -9,6 +9,7 @@ const simpleHome = (() => {
     if (!flag.get() || wantsMore) return false;
     panel.classList.add("simple-home");
     const box = el("div", undefined, "simple-actions");
+    /** A big button with its icon and words. */
     const big = (label, icon, fn) => {
       const b = button("", fn, "simple-action");
       b.append(toolIcon(icon), el("span", label));
@@ -21,6 +22,7 @@ const simpleHome = (() => {
     );
     const more = button(
       "See more",
+      /** Shows the full Home this time, until Simple Home is set again. */
       () => {
         wantsMore = true;
         mainPages.show("home");
@@ -37,6 +39,7 @@ const simpleHome = (() => {
     type: "toggle",
     lockable: true,
     get: flag.get,
+    /** Turns Simple Home on or off, and shows Home again. */
     set: v => {
       flag.set(v);
       wantsMore = false;

@@ -5,6 +5,7 @@
 const hobbyStage = (() => {
   "use strict";
   const ns = "http://www.w3.org/2000/svg",
+    /** Adds a piece of SVG markup to the picture `parent`. */
     add = (parent, markup) => {
       const g = document.createElementNS(ns, "g");
       g.innerHTML = markup;
@@ -56,6 +57,7 @@ const hobbyStage = (() => {
     const { mirror } = hobbyArt.draw("wardrobe"),
       me = characterIllustration("Player"),
       glass = document.createElementNS(ns, "svg");
+    // Place the mirror's picture where the wardrobe drawing has its mirror.
     for (const [k, v] of Object.entries({ x: mirror.x, y: mirror.y, width: mirror.w, height: mirror.h, viewBox: "20 -10 200 685" }))
       glass.setAttribute(k, v);
     if (me.dataset.accessory) glass.dataset.accessory = me.dataset.accessory;

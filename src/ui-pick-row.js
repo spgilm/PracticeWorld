@@ -4,11 +4,14 @@ function pickRow(label, options, picked, change, many) {
   const box = el("div", undefined, "pick-row");
   box.setAttribute("role", "group");
   box.setAttribute("aria-label", label);
+  // One chip for each option, with its words and picture.
   for (const [value, text, pic] of options) {
     const b = button(
       "",
+      /** Tells the screen the pick changed, then shows which chips are pressed now. */
       () => {
         change(value);
+        // Every chip is pressed or not, as the screen's list of picks says.
         for (const x of box.children) x.setAttribute("aria-pressed", String(picked().includes(x.dataset.value)));
       },
       "pick-chip"

@@ -142,6 +142,7 @@ function openLoudWork(round) {
       })),
     story: ["The first idea didn’t help", "skill-wk-noise"],
     source: ["Ideas for noise at work, from the Job Accommodation Network", "https://askjan.org/limitations/Noise-Sensitivity.cfm"],
+    /** The safety note beside the scene, which changes with the round and step. */
     reminder: ({ round }) =>
       [
         "Only you know what is too much for you.",

@@ -23,6 +23,7 @@ async function openShareSetup() {
   input.readOnly = true;
   input.value = link;
   field.append(input);
+  /** Copies the link. If the browser won't, the link is selected for copying by hand. */
   const copy = button("Copy the link", async () => {
     try {
       await navigator.clipboard.writeText(link);
@@ -71,14 +72,17 @@ async function openSharedSetup(hash) {
   tools.append(
     button(
       "Add this setup",
+      /** Saves every setting from the link and reloads without the link in the address. */
       () => {
         try {
+          // Each setting from the link, saved on this device.
           for (const [k, v] of Object.entries(result.data)) localStorage.setItem(k, v);
         } catch {}
         location.replace(location.pathname + location.search);
       },
       "vs-primary"
     ),
+    /** Closes without changing anything. */
     button("No thanks", () => {
       dialog.close();
       announce("Nothing was changed.");

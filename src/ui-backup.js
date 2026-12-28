@@ -27,12 +27,14 @@ function openBackup() {
       return box;
     });
   choose.prepend(el("summary", "Choose what goes in the file"));
+  /** The things ticked to save. All of them ticked means everything, written as undefined. */
   const picked = () => {
     const ids = ticks.filter(t => t.checked).map(t => t.value);
     return ids.length === ticks.length ? undefined : { ids, kindOf: savedThings.kindOf };
   };
   const save = button(
     "Save a backup file",
+    /** Saves the things ticked to a file the person downloads. */
     () => {
       const only = picked();
       if (only && !only.ids.length) {
@@ -65,6 +67,7 @@ function openBackup() {
     const rows = B.preview(localStorage, result, savedThings.kindOf);
     if (!rows.length) return el("p", "It’s the same as what is here now. Nothing would change.");
     const list = el("ul", undefined, "backup-changes");
+    // What each kind of thing in the file would change: how many new, different or deleted.
     for (const r of rows) {
       const parts = [r.fresh && r.fresh + " new", r.changed && r.changed + " different", r.gone && r.gone + " deleted"].filter(Boolean);
       list.append(el("li", r.title + ": " + parts.join(", ")));
@@ -100,6 +103,7 @@ function openBackup() {
       changes(result),
       button(
         "Replace with this backup",
+        /** Loads the backup, all of it or just what was ticked, then starts the app again. */
         () => {
           try {
             B.restore(localStorage, result.data, result.only ? { ids: result.only, kindOf: savedThings.kindOf } : undefined);
@@ -111,6 +115,7 @@ function openBackup() {
         },
         "vs-primary"
       ),
+      /** Cancels loading the file and changes nothing. */
       button("Cancel", () => {
         confirm.replaceChildren();
         pick.value = "";
@@ -131,6 +136,7 @@ function openBackup() {
     pickLabel,
     confirm,
     status,
+    /** Closes this and opens What is saved here. */
     button("See what is saved here", () => {
       dialog.close();
       openSavedThings();

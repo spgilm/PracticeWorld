@@ -88,6 +88,7 @@ function openShouldAnswer(round) {
         got(172, [ending === "down" ? "Done! Thanks for" : "OK! I won’t.", ...(ending === "down" ? ["telling me."] : [])])
     );
   }
+  /** A heart at x, y with the number n under it, for likes on a post. */
   const heart = (x, y, n) =>
     `<path d="M${x} ${y + 26}C${x - 44} ${y - 4} ${x - 24} ${y - 32} ${x} ${y - 12}C${x + 24} ${y - 32} ${x + 44} ${y - 4} ${x} ${y + 26}Z" fill="${red}"/>` +
     words(x, y + 62, n, 30);
@@ -103,6 +104,7 @@ function openShouldAnswer(round) {
       "Spam messages, from the Federal Trade Commission",
       "https://consumer.ftc.gov/articles/how-recognize-and-report-spam-text-messages"
     ],
+    /** The safety note beside the scene, which changes with the round and step. */
     reminder: ({ round }) =>
       [
         "If you didn’t expect it, don’t press the link.",

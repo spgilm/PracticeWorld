@@ -3,6 +3,7 @@
 function openTour() {
   goToPage("home");
   const visible = node => !!node && node.getClientRects().length > 0 && !node.closest("[hidden]");
+  /** The tour's stops, each with the first thing on screen it points at. A stop with nothing showing is left out. */
   const steps = practiceTour.steps
     .map(step => ({
       ...step,
@@ -35,6 +36,7 @@ function openTour() {
     const actions = el("div", undefined, "tour-actions");
     if (index > 0)
       actions.append(
+        /** Goes back one stop. */
         button("Back", () => {
           index--;
           place();
@@ -44,6 +46,7 @@ function openTour() {
       index < steps.length - 1
         ? button(
             "Next",
+            /** Goes on to the next stop. */
             () => {
               index++;
               place();
@@ -60,11 +63,13 @@ function openTour() {
     if (!box.open) box.showModal();
     title.focus();
   }
+  /** Ends the tour. */
   function finish() {
     box.close();
   }
   box.addEventListener(
     "close",
+    /** When the tour closes, its ring and box go away and focus goes back where it was. */
     () => {
       ring.remove();
       box.remove();

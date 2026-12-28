@@ -12,6 +12,7 @@ const demoIsOn = () => {
 };
 /** Sets the person's own things aside and loads example data. */
 function startDemo() {
+  /** Waits for the demo's code, then loads the example data and reloads. */
   return practiceDoors.bring("demo", () => {
     try {
       if (demoMode.start(localStorage)) demoReload();
@@ -23,6 +24,7 @@ function startDemo() {
 }
 /** Brings the person's own things back. */
 function leaveDemo() {
+  /** Waits for the demo's code, then puts the person's own things back and reloads. */
   return practiceDoors.bring("demo", () => {
     try {
       demoMode.leave(localStorage);

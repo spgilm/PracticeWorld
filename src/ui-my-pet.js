@@ -37,6 +37,7 @@ function openMyPet() {
         '<rect x="540" y="282" width="168" height="72" fill="transparent"/><ellipse cx="624" cy="320" rx="80" ry="27" fill="#6a62a6" stroke="#213951" stroke-width="4"/><ellipse cx="624" cy="312" rx="66" ry="17" fill="#cdbbe0"/>';
       svg.querySelector(".scene-people").before(bed);
     }
+    /** Tapping the picture: a tool is used, the pet is petted, or a pet is chosen. */
     svg.addEventListener("click", e => {
       const tool = e.target.closest("[data-pet-tool]")?.dataset.petTool,
         animal = e.target.closest(".scene-pet");
@@ -82,6 +83,7 @@ function openMyPet() {
   function refresh() {
     title.textContent = pet.kind ? "Your " + pet.kind : "Choose a pet, or just visit";
     if (!pet.kind) picker.open = true;
+    // Only the kind of pet chosen is pressed.
     for (const b of pick.querySelectorAll("button")) b.setAttribute("aria-pressed", String(b.dataset.kind === (pet.kind || "")));
     commands.hidden = !pet.kind;
     keys.hidden = !pet.kind;
@@ -95,6 +97,7 @@ function openMyPet() {
       box.type = "checkbox";
       box.id = "pet-bring";
       box.checked = pet.bring;
+      /** Remembers whether the pet comes along on outings, and says so. */
       box.onchange = () => {
         pet = { ...petCare.load(), bring: box.checked };
         petCare.save(pet);
@@ -118,6 +121,7 @@ function openMyPet() {
       info.addEventListener("toggle", () => (aboutOpen = info.open));
       details.append(
         el("p", "Tap your pet, the brush, the ball or the bed."),
+        /** Says what the pet does when someone just sits with it. */
         button("Just sit with my pet", () => {
           tell(petCare.near(pet.kind));
         }),
@@ -128,6 +132,7 @@ function openMyPet() {
     }
     draw();
   }
+  // A button for each kind of pet to choose.
   for (const kind of petCare.kinds) {
     const b = button("Choose " + kind, () => choose(kind));
     b.dataset.kind = kind;
@@ -140,6 +145,7 @@ function openMyPet() {
   none.dataset.kind = "";
   none.dataset.scan = "true";
   pick.append(none);
+  // The buttons for what to do with the pet.
   for (const [id, label] of [
     ["pet", "Pet my pet"],
     ["brush", "Brush my pet"],

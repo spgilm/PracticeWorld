@@ -11,6 +11,7 @@ function openMyRide(round) {
     glass = "#d5ecf2";
   /** The parked car in this street is blue, too. It's gone here, so that every blue thing is a van. */
   const street = room("street", "#c9c1b6") + rect(0, 262, 132, 46, "#4d5d70") + rect(8, 285, 44, 4, "#ffe9b8");
+  /** A license plate at x, y, white with dark words. */
   const plate = (x, y, t, size = 31) =>
     rect(x - 78, y - 25, 156, 50, ink, 9) + rect(x - 73, y - 20, 146, 40, "#fff", 6) + words(x, y + 11, t, size);
   const wheel = x => circle(x, 196, 28, "#1d2833") + circle(x, 196, 13, "#c9d3da");
@@ -125,6 +126,7 @@ function openMyRide(round) {
     );
   }
   const round3 = (step, ending) => ["loud", "private", "turn"].includes(step) || ["ask", "share", "out"].includes(ending);
+  /** A music note at x, y, size s, for the loud radio. */
   const note = (x, y, s) =>
     `<g transform="translate(${x} ${y}) scale(${s})">` +
     line("M0 30V-14L30 -22V22", ink, 7) +
@@ -216,6 +218,7 @@ function openMyRide(round) {
         v.choices.map(([id, tag, name]) => ({ id, tag, name, x: id === "side" ? 296 : 10, y: 10, w: 280, h: 418, ty: 388 }))),
     story: ["Getting in a ride-share car", "skill-rideshare"],
     source: ["Uber’s safety tips for riders", "https://www.uber.com/info/rider-safety-tips/"],
+    /** The note beside the scene. In round 3, how to get help if unsafe; otherwise, that no call is made. */
     reminder: ({ round }) =>
       round === 2 ? "If you feel unsafe, you can call 911. This is practice, and no call is made." : "Practice only. No ride is ordered."
   });

@@ -87,6 +87,7 @@ function openCrossStreet() {
     state = next.state;
     show();
   }
+  /** Choosing a round in the list restarts the practice at that round. */
   hobbyPlay.pickRound(keys, C.rounds, round => {
     firstRound = round;
     state = C.start(round);

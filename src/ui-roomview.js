@@ -65,6 +65,7 @@ function renderPerspectiveRoom(parent, change, select, moveRoom) {
   const floor = el("div", undefined, "perspective-floor");
   floor.setAttribute("aria-hidden", "true");
   stage.append(floor);
+  // Each person and thing in the room is placed where the room view says, the player as a figure.
   for (const entity of roomViewKit.entities(spatial)) {
     const node =
       entity.kind === "player"
@@ -91,6 +92,7 @@ function renderPerspectiveRoom(parent, change, select, moveRoom) {
     stage.append(node);
   }
   const doors = el("div", undefined, "perspective-exits");
+  // A door button for each way out of this room.
   for (const exit of roomViewKit.exits(exploration)) {
     const b = button("Enter " + exit.label, () => moveRoom(exit.id), "perspective-door");
     b.prepend(roomFurniture("door"));

@@ -211,6 +211,7 @@ function openLostKeys(round) {
     trip: lostKeysTrip,
     scene: state => [atTheDoor, aLocksmith, newKeys][state.round](state),
     source: ["Hiring a locksmith, from Wisconsin consumer protection", "https://datcp.wi.gov/Pages/Publications/HiringALocksmith470.aspx"],
+    /** The safety note beside the scene, which changes with the round and step. */
     reminder: ({ round }) =>
       [
         "If you’re locked out, call someone who has a spare key, or the people who run your building. Wait somewhere warm and safe.",
