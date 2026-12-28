@@ -262,9 +262,25 @@ test("a desk picture needs an explicit earlier moment when the ending says Sofia
   const report=reviews.reviews(defaults);
   assert.deepEqual(report.facts.filter(r=>r.status!=="matches reviewed wording"),[],"Stale or pending claim. Read the source and request a second reading.");
   assert.deepEqual(report.questions.filter(q=>q.contradiction),[]);
-  assert.ok(report.pictures.length);
+  assert.deepEqual([...new Set(report.pictures.map(p=>p.ending))].sort(),["bench","note","say"]);
   for(const review of report.pictures){
     assert.equal(review.status,"earlier moment");
-    assert.match(review.label,/Sofia hands over her note/);
+    assert.equal(review.scene,review.ending==="note"?"desk":"lift");
+    assert.match(review.label,review.ending==="note"?/Sofia hands over her note/:/Sofia waves by the uncovered lift/);
   }
+});
+
+test("a wave by the lift is pictured before swimming, never from the water",()=>{
+  const earlier={scene:"lift",cue:"by the lift. Then ",label:"Earlier by the lift."};
+  for(const words of ["She waves to you from the water.","The cover comes off, and Sofia swims with you.",
+    "She is in the water by the lift. Then she waves."])
+    assert.equal(reviews.sceneStatus(words,"lift",earlier).status,"mismatch");
+  const words="Sofia waves by the lift. Then you swim together.";
+  assert.equal(reviews.sceneStatus(words,"lift",earlier).status,"earlier moment");
+  assert.equal(reviews.sceneStatus(words,"desk",earlier).status,"mismatch");
+  const drawings=require("../scripts/draw-steps.js").walk("poolDay");
+  const withoutNote=drawings.map(s=>({...s,art:s.art.replace("The pool lift should be","")}));
+  assert.equal(reviews.poolReview(withoutNote).find(p=>p.ending==="note").status,"mismatch");
+  const withoutLift=drawings.map(s=>({...s,art:s.art.replace(/M\d+ 246V150H\d+/,"")}));
+  for(const r of reviews.poolReview(withoutLift).filter(p=>p.ending!=="note")) assert.equal(r.status,"mismatch");
 });

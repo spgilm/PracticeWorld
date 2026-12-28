@@ -244,7 +244,12 @@ async function picture(context, ask, folder) {
     });
   }
   await page.goto(ask.live ? LIVE + "/" : "http://127.0.0.1:8000/", { timeout: 20000, waitUntil: "domcontentloaded" });
-  await page.waitForFunction(() => typeof openSearch === "function");
+  // Live pages can disallow string evaluation. Use the same direct readiness check as the slow-phone visit.
+  const deadline = Date.now() + 8000;
+  while (!(await page.evaluate(() => typeof openSearch === "function"))) {
+    if (Date.now() >= deadline) throw Error("The public routes did not finish loading.");
+    await page.waitForTimeout(50);
+  }
   const commit = await page.evaluate(() => globalThis.practiceBuild?.commit),
     from = source(ask.live, page.url(), commit);
   if (!(await routes.list(page)).includes(ask.open)) throw Error("Unknown public route: " + ask.open);

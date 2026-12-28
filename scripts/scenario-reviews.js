@@ -68,30 +68,43 @@ function questionStatus(graph, question, limits) {
 
 /** A named earlier moment needs both a matching picture and an explicit time cue in the authored words. */
 function sceneStatus(words, scene, earlier) {
-  if (!/\bin the water\b/i.test(words) || scene === "water") return { status: "consistent" };
+  const water = words.search(/\b(?:(?:in|from) the water|swims? (?:with you|together))\b/i);
+  if (water === -1 || scene === "water") return { status: "consistent" };
   if (
     earlier?.label?.trim() &&
     earlier.scene === scene &&
     earlier.cue &&
     words.includes(earlier.cue) &&
-    words.indexOf(earlier.cue) < words.indexOf("in the water")
+    words.indexOf(earlier.cue) + earlier.cue.length <= water
   )
     return { status: "earlier moment", label: earlier.label };
   return { status: "mismatch", scene, words };
 }
 
-/** Link Sofia's words to the actual drawing. Removing the time cue or the pictured note invalidates this exception. */
+/** Read the same desk, pool and uncovered lift that appear on the inspection sheet. A changed drawing needs another look. */
+function poolScene(art) {
+  if (art.includes(">Front desk</text>")) return "desk";
+  if (art.includes('width="720" height="228" fill="#5fb3d1"')) return "water";
+  if (art.includes('width="720" height="50" fill="#5fb3d1"') && /M\d+ 246V150H\d+/.test(art)) return "lift";
+  return "unknown";
+}
+
+/** Compare each ending with its drawing and its own cue for when Sofia goes in the water. */
 function poolReview(steps) {
-  const words = pool.view({ round: 2, step: "done", ending: "note" }).words;
-  const pictures = steps.filter(s => s.words === words);
-  if (!pictures.length) throw Error("Missing pool note ending in drawn steps");
-  return pictures.map(({ art }) => {
-    const scene = art.includes(">Front desk</text>") ? "desk" : art.includes('height="228" fill="#5fb3d1"') ? "water" : "unknown";
-    const earlier =
-      art.includes(">The pool lift should be</text>") && words.includes("hands the worker her note")
-        ? { scene: "desk", cue: "Five minutes later,", label: "Earlier at the desk, Sofia hands over her note." }
-        : null;
-    return { scenario: "pool-day", ending: "note", scene, ...sceneStatus(words, scene, earlier) };
+  return ["note", "bench", "say"].flatMap(ending => {
+    const words = pool.view({ round: 2, step: "done", ending }).words;
+    const pictures = steps.filter(s => s.words === words);
+    if (!pictures.length) throw Error("Missing pool " + ending + " ending in drawn steps");
+    return pictures.map(({ art }) => {
+      const scene = poolScene(art);
+      let earlier;
+      if (ending === "note") {
+        if (art.includes(">The pool lift should be</text>") && words.includes("hands the worker her note"))
+          earlier = { scene: "desk", cue: "Five minutes later,", label: "Earlier at the desk, Sofia hands over her note." };
+      } else if (/\bwaves? (?:to you )?by the lift\./.test(words))
+        earlier = { scene: "lift", cue: "by the lift. Then ", label: "Earlier, Sofia waves by the uncovered lift." };
+      return { scenario: "pool-day", ending, scene, ...sceneStatus(words, scene, earlier) };
+    });
   });
 }
 

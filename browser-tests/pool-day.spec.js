@@ -43,3 +43,15 @@ test("the pool rules sign can be read up close, and Escape or Go back return to 
   await tap("read");
   await expect(read).toBeHidden();
 });
+test("Sofia waves at the lift before she swims, by keyboard and touch (995)",async({page})=>{
+  const {keyboard,say,tap,screen}=await openTrip(page,"pool-day","openPoolDay");
+  const press=await keyboard();
+  await press("stall read steps next move swim wall break next out lift sofia note bench");
+  await expect(say).toContainText("She waves to you by the lift. Then she gets in the water.");
+  await expect(screen.locator(".hobby-stage svg").first()).toHaveAttribute("aria-label",/by the lift\. Then she gets in the water/);
+  await screen.locator(".trip-rounds summary").tap();
+  await screen.getByRole("button",{name:/Time to go/}).tap();
+  await tap("out lift desk say");
+  await expect(say).toContainText("Sofia waves to you by the lift. Then you swim together.");
+  await expect(screen.locator(".hobby-stage svg").first()).toHaveAttribute("aria-label",/by the lift\. Then you swim together/);
+});

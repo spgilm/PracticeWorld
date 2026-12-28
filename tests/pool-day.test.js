@@ -59,3 +59,11 @@ test("there are three ways out of the water, and no ending asks the player to st
   for(const round of [0,1,2]) for(const end of reach(round).filter(s=>s.step==="done")) if(end.ending!=="steps") assert.doesNotMatch(view(end).words,/\bstand/,end.ending);
 });
 test("a press that isn’t offered changes nothing",()=>walk.strayPress(1,"dive"));
+test("Sofia waves at the lift before getting into the water (995)",()=>{
+  for(const way of ["out lift sofia bench","out help sofia note bench","out steps desk say"]){
+    const ending=take(start(2),way);
+    assert.equal(ending.step,"done");
+    assert.match(view(ending).words,/wave(s to you)? by the lift\. Then (she gets in the water|you swim together)\./);
+    assert.doesNotMatch(view(ending).words,/from the water/);
+  }
+});

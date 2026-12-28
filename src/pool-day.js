@@ -204,14 +204,14 @@ const poolDayTrip = (() => {
             break: "You sit on your towel and drink some water. Nia brings you a snack.",
             shallow: "You rest in the shallow end, where the water is low and the wall is close.",
             nia: "You swim slowly beside Nia, back toward the shallow end.",
-            say: "The worker finds the key. The cover comes off, and Sofia swims with you.",
+            say: "The worker finds the key and takes the cover off. Sofia waves to you by the lift. Then you swim together.",
             stay: "You stay out and dry off. Nia swims over to say hi. You can go back in any time.",
             other:
               "“Let’s get ice cream instead,” says Sofia. She writes on the desk’s form that the lift was covered, so they fix it. Neither of you swims today.",
             boss: "At four, the manager takes the cover off. “It should be ready all day,” she says. “Thanks for telling us.”",
             note: "“Sure,” says Sofia, and she hands the worker her note herself. The worker reads it and gets the key. Five minutes later, Sofia is in the water.",
             lead: "At the desk, Sofia says, “The lift should be ready while the pool is open.” You stay beside her. The worker finds the key, and the cover comes off.",
-            bench: "You wait by the pool. Sofia talks to the desk herself, and soon she waves to you from the water."
+            bench: "You wait by the pool. Sofia talks to the desk herself. She waves to you by the lift. Then she gets in the water."
           }[ending]
         };
     }

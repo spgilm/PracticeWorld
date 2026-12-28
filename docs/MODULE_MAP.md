@@ -56,7 +56,7 @@ Sizes are what a visitor downloads: without comments, and after compression. The
 | **karaoke** | hobbyBase, tripArt | [karaoke.js](../src/karaoke.js), [ui-karaoke.js](../src/ui-karaoke.js) | 19.2 KB | 7.1 KB |
 | **flyKite** | hobbyBase, tripArt | [fly-kite.js](../src/fly-kite.js), [ui-fly-kite.js](../src/ui-fly-kite.js) | 14.6 KB | 5.9 KB |
 | **powerOut** | hobbyBase, tripArt | [power-out.js](../src/power-out.js), [ui-power-out.js](../src/ui-power-out.js) | 12.4 KB | 4.8 KB |
-| **poolDay** | hobbyBase, tripArt | [pool-day.js](../src/pool-day.js), [ui-pool-day.js](../src/ui-pool-day.js) | 16.7 KB | 5.7 KB |
+| **poolDay** | hobbyBase, tripArt | [pool-day.js](../src/pool-day.js), [ui-pool-day.js](../src/ui-pool-day.js) | 16.8 KB | 5.7 KB |
 | **lostKeys** | hobbyBase, tripArt | [lost-keys.js](../src/lost-keys.js), [ui-lost-keys.js](../src/ui-lost-keys.js) | 16.8 KB | 6.0 KB |
 | **camping** | hobbyBase, tripArt | [camping.js](../src/camping.js), [ui-camping.js](../src/ui-camping.js) | 18.2 KB | 7.1 KB |
 | **letMeTry** | hobbyBase, tripArt | [let-me-try.js](../src/let-me-try.js), [ui-let-me-try.js](../src/ui-let-me-try.js) | 12.5 KB | 4.6 KB |
@@ -69,7 +69,7 @@ Sizes are what a visitor downloads: without comments, and after compression. The
 | **strangeCall** | hobbyBase | [strange-call.js](../src/strange-call.js), [ui-strange-call.js](../src/ui-strange-call.js) | 10.8 KB | 4.3 KB |
 | **haircut** | hobbyBase | [haircut.js](../src/haircut.js), [ui-haircut.js](../src/ui-haircut.js) | 11.5 KB | 4.7 KB |
 | **smokeAlarm** | hobbyBase | [smoke-alarm.js](../src/smoke-alarm.js), [ui-smoke-alarm.js](../src/ui-smoke-alarm.js) | 11.4 KB | 4.7 KB |
-| **orderCounter** | hobbyBase | [order-counter.js](../src/order-counter.js), [ui-order-counter.js](../src/ui-order-counter.js) | 12.9 KB | 5.2 KB |
+| **orderCounter** | hobbyBase | [order-counter.js](../src/order-counter.js), [ui-order-counter.js](../src/ui-order-counter.js) | 13.5 KB | 5.4 KB |
 | **callWork** | hobbyBase, townArt | [call-work.js](../src/call-work.js), [ui-call-work.js](../src/ui-call-work.js) | 9.6 KB | 3.9 KB |
 | **joinIn** | hobbyBase | [join-in.js](../src/join-in.js), [ui-join-in.js](../src/ui-join-in.js) | 12.4 KB | 4.9 KB |
 | **firstShift** | hobbyBase, townArt | [first-shift.js](../src/first-shift.js), [ui-first-shift.js](../src/ui-first-shift.js) | 12.3 KB | 4.8 KB |
