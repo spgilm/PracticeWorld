@@ -321,6 +321,10 @@ body.no-play-motion .scene-person .avatar-mouth-open{animation:none}
 .pw-workspace .pick-chip[aria-pressed="true"]{background:#214f84;color:#fff;border-color:#214f84}
 .pw-workspace .pick-chip[aria-pressed="true"]::before{content:"✓";content:"✓" / "";font-weight:900}
 .big-card{margin:12px 0;padding:18px;border:3px solid #214f84;border-radius:20px;background:#fff;color:#142b50}
+/* The ride home (533) and a confirmation to check (532) look like the ride there. A dashed border marks what to check. */
+.ride-booking .return-card{margin:12px 0;padding:18px;border:3px solid #214f84;border-radius:20px;background:#fff;color:#142b50}
+.ride-booking .ride-check{margin:12px 0;padding:14px 18px;border:3px dashed #8a3b12;border-radius:16px}
+.ride-booking .ride-status{font-weight:800}
 .big-card p{margin:.4rem 0;font-size:1.35rem;font-weight:800;line-height:1.35}
 .big-card :is(h3,h4){margin:.8rem 0 .2rem}
 .big-card ul{margin:0;padding-left:1.3rem;font-size:1.1rem;line-height:1.5}

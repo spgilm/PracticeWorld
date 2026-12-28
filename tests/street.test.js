@@ -49,3 +49,14 @@ test("the added rooms draw at any hour without ids",()=>{
   const el={repeat:(n,f)=>Array.from({length:n},(_,i)=>f(i)).join(""),rect:(...a)=>"r"+a.join(),path:(d,c)=>'<path d="'+d+'" fill="'+c+'"/>',circle:(...a)=>"c"+a.join(),oval:(...a)=>"o"+a.join(),at:(x,y,a)=>a,tileFloor:()=>"",plant:()=>"",shelf:()=>"",windowView:()=>"",base:"",window:"",counter:"",ink:"#000",wood:"#000",teal:"#000",paper:"#000",gold:"#000"};
   for(const k of town.kinds) for(const phase of ["day","night"]) assert.doesNotMatch(town.rooms[k](el,phase,"winter"),/undefined|NaN| id=/,k);
 });
+test("a left-out ramp is never confirmed, and the ride home keeps its own time (532, 533)",()=>{
+  const R=require("../src/ride-booking.js");
+  const first=R.confirmation(["ramp","quiet"]);
+  assert.deepEqual(first,{listed:["quiet"],missing:["ramp"],status:"pending"});
+  assert.deepEqual(R.confirmation(["ramp","quiet"],true),{listed:["ramp","quiet"],missing:[],status:"booked"});
+  assert.equal(R.confirmation(["door"]).status,"booked");
+  assert.equal(R.confirmation([]).status,"booked");
+  const home=R.homeWindow(900);
+  assert.deepEqual(home,{from:900,to:900+R.WINDOW});
+  assert.notDeepEqual(home,R.pickup("clinic",600));
+});

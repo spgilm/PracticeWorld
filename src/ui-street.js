@@ -599,13 +599,16 @@ function openRideBooking() {
   dialog.append(page);
   let place = "clinic",
     arrive = 600,
+    home = null,
     needs = [];
   function form() {
     const h = el("h3", "Where are you going?"),
       to = el("select"),
       tl = el("label", "Place", "vs-field"),
       when = el("select"),
-      wl = el("label", "I need to be there at", "vs-field");
+      wl = el("label", "I need to be there at", "vs-field"),
+      back = el("select"),
+      bl = el("label", "A ride home at", "vs-field");
     h.tabIndex = -1;
     for (const [id, name] of R.places) to.append(new Option(name, id));
     to.value = place;
@@ -614,15 +617,29 @@ function openRideBooking() {
     };
     for (let m = 480; m <= 1020; m += 30) when.append(new Option(R.clock(m), String(m)));
     when.value = String(arrive);
+    // 533: the ride home is booked too, as a ride of its own.
+    const homeTimes = () => {
+      back.replaceChildren(new Option("No ride home", ""));
+      for (let m = arrive + 60; m <= 1200; m += 30) back.append(new Option(R.clock(m), String(m)));
+      back.value = home && home >= arrive + 60 ? String(home) : "";
+      home = back.value ? Number(back.value) : null;
+    };
     when.onchange = () => {
       arrive = Number(when.value);
+      homeTimes();
     };
+    back.onchange = () => {
+      home = back.value ? Number(back.value) : null;
+    };
+    homeTimes();
     tl.append(to);
     wl.append(when);
+    bl.append(back);
     page.replaceChildren(
       h,
       tl,
       wl,
+      bl,
       el("h4", "What do you need?"),
       pickRow(
         "What I need",
@@ -633,14 +650,28 @@ function openRideBooking() {
         },
         true
       ),
-      button("Book it", booked, "vs-primary"),
+      button("Book it", () => booked(), "vs-primary"),
       el("p", "This is practice. No van will come.", "vs-note")
     );
     h.focus();
   }
-  function booked() {
+  const named = list =>
+    list
+      .map(n =>
+        R.needs
+          .find(x => x[0] === n)[1]
+          .toLowerCase()
+          .replace(/^my /, "my ")
+      )
+      .join(", ");
+  /**
+   * The confirmation, the ride there and the ride home. `added`: the service added what it left out (532). `there`: the
+   * ride there is still booked. Cancelling it leaves the ride home with its own time and status (533).
+   */
+  function booked(added = false, there = true, pending = false) {
     const win = R.pickup(place, arrive),
-      h = el("h3", "Your ride is booked"),
+      answer = R.confirmation(needs, added),
+      h = el("h3", there ? "Your ride is booked" : "Your ride home is still booked"),
       card = el("div", undefined, "big-card"),
       out = el("p", undefined, "task-say"),
       picks = el("div", undefined, "lesson-choices"),
@@ -649,49 +680,63 @@ function openRideBooking() {
     out.setAttribute("role", "status");
     card.append(
       el("p", "To: " + name),
-      el("p", "The van comes between " + R.clock(win.from) + " and " + R.clock(win.to) + "."),
-      el("p", "It waits " + R.WAIT + " minutes."),
-      ...(needs.length
+      ...(there
         ? [
-            el(
-              "p",
-              "I need: " +
-                needs
-                  .map(n =>
-                    R.needs
-                      .find(x => x[0] === n)[1]
-                      .toLowerCase()
-                      .replace(/^my /, "my ")
-                  )
-                  .join(", ") +
-                "."
-            )
+            el("p", "The van comes between " + R.clock(win.from) + " and " + R.clock(win.to) + "."),
+            el("p", "It waits " + R.WAIT + " minutes."),
+            ...(answer.listed.length ? [el("p", "I need: " + named(answer.listed) + ".")] : []),
+            el("p", answer.status === "booked" ? "Status: booked." : "Status: not confirmed yet.", "ride-status")
           ]
-        : [])
+        : [el("p", "Status: canceled. You don’t need this ride.", "ride-status")])
     );
-    for (const [label, late] of [
-      [
-        "When do I go to the door?",
-        () => "Be at the door at " + R.clock(win.from) + ". The van can come any time until " + R.clock(win.to) + "."
-      ],
-      ["What if it’s " + R.clock(win.to + 10) + " and no van?", () => "It’s late. Go inside where it’s warm, and call them."],
-      ["What if it comes and I’m not there?", () => "It leaves after " + R.WAIT + " minutes. That counts as a missed ride."]
-    ])
-      picks.append(
-        button(
-          label,
-          () => {
-            out.textContent = late();
-          },
-          "lesson-answer"
-        )
+    const parts = [h, card];
+    // 532: a request the service left out is never confirmed as if it were there.
+    if (there && answer.missing.length) {
+      const check = el("div", undefined, "ride-check");
+      check.append(
+        el("h4", "Check your confirmation"),
+        el("p", "You asked for " + named(answer.missing) + ". The confirmation doesn’t say it."),
+        button("Ask them to add it", () => booked(true, there), "vs-primary"),
+        button("Leave it pending", () => booked(false, there, true)),
+        ...(pending ? [el("p", "It stays pending. Don’t get in a van that can’t take you.", "ride-status")] : [])
       );
+      parts.push(check);
+    }
+    if (home !== null) {
+      const ride = R.homeWindow(home),
+        back = el("div", undefined, "return-card");
+      back.append(
+        el("h4", "Ride home"),
+        el("p", "From: " + name),
+        el("p", "The van comes between " + R.clock(ride.from) + " and " + R.clock(ride.to) + "."),
+        el("p", "Status: booked.", "ride-status")
+      );
+      parts.push(back);
+    }
+    if (there)
+      for (const [label, late] of [
+        [
+          "When do I go to the door?",
+          () => "Be at the door at " + R.clock(win.from) + ". The van can come any time until " + R.clock(win.to) + "."
+        ],
+        ["What if it’s " + R.clock(win.to + 10) + " and no van?", () => "It’s late. Go inside where it’s warm, and call them."],
+        ["What if it comes and I’m not there?", () => "It leaves after " + R.WAIT + " minutes. That counts as a missed ride."]
+      ])
+        picks.append(
+          button(
+            label,
+            () => {
+              out.textContent = late();
+            },
+            "lesson-answer"
+          )
+        );
     page.replaceChildren(
-      h,
-      card,
+      ...parts,
       picks,
       out,
       button("Print it", () => printSheet("My ride", [...card.cloneNode(true).children])),
+      ...(there && home !== null ? [button("Cancel only the ride there", () => booked(added, false))] : []),
       button("Cancel the ride", () => {
         const top = el("h3", "Canceled");
         top.tabIndex = -1;

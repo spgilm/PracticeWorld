@@ -63,3 +63,22 @@ test("book a ride, see the pick-up window and cancel it",async({page})=>{
   await press(d,"When do I go to the door?"); await expect(d.locator(".task-say")).toContainText("8:55 AM");
   await press(d,"Cancel the ride"); await expect(d.locator("h3")).toHaveText("Canceled");
 });
+test("check the confirmation for a ramp, and keep the ride home when the ride there is cancelled (532, 533)",async({page})=>{
+  await page.goto(url); await page.evaluate(()=>openRideBooking());
+  const d=page.getByRole("dialog",{name:"Book a practice ride"});
+  await d.locator("label",{hasText:/^A ride home at/}).locator("select").selectOption("900");
+  await press(d,/A ramp or lift/); await press(d,"Book it");
+  await expect(d.locator(".big-card .ride-status")).toHaveText("Status: not confirmed yet.");
+  await expect(d.locator(".big-card")).not.toContainText("ramp");
+  await press(d,"Leave it pending");
+  await expect(d.locator(".ride-check")).toContainText("It stays pending");
+  await press(d,"Ask them to add it");
+  await expect(d.locator(".big-card")).toContainText("I need: a ramp or lift.");
+  await expect(d.locator(".big-card .ride-status")).toHaveText("Status: booked.");
+  await expect(d.locator(".return-card")).toContainText("between 3:00 PM and 3:30 PM");
+  await press(d,"Cancel only the ride there");
+  await expect(d.locator("h3")).toHaveText("Your ride home is still booked");
+  await expect(d.locator(".big-card .ride-status")).toHaveText("Status: canceled. You don’t need this ride.");
+  await expect(d.locator(".return-card")).toContainText("between 3:00 PM and 3:30 PM");
+  await expect(d.locator(".return-card .ride-status")).toHaveText("Status: booked.");
+});

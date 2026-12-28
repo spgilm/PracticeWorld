@@ -33,8 +33,8 @@ Use the existing fictional routes in both directions. Compare the sign, destinat
 [ride-booking.js](../../../src/ride-booking.js) · [ui-travel.js](../../../src/ui-travel.js) · [my-ride.js](../../../src/my-ride.js)
 
 - [ ] **531. The pickup entrance changed.** Compare two fictional pickup notices and point out the changed door while keeping the driver check.
-- [ ] **532. Request missing from the booking.** The confirmation omits a requested ramp. Correct the booking or leave it pending without confirming an unsuitable ride.
-- [ ] **533. Keep the ride home.** Cancel just the outbound leg. The return card still shows its own pickup time and status.
+- [x] **532. Request missing from the booking.** The confirmation omits a requested ramp. Correct the booking or leave it pending without confirming an unsuitable ride.
+- [x] **533. Keep the ride home.** Cancel just the outbound leg. The return card still shows its own pickup time and status.
 - [ ] **534. Driver arrives early.** At an early pickup the driver can wait or the rider can rebook. The story never reports the rider as late.
 - [ ] **535. The ride stops short.** At a different entrance, ask for the planned drop-off or accept the new one. The final sign matches that choice.
 

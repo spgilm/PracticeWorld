@@ -30,6 +30,18 @@ const rideBooking = (() => {
   }
   /** Is the van late, on time or not due yet? */
   const status = (now, win) => (now < win.from ? "early" : now <= win.to ? "window" : "late");
-  return { WINDOW, WAIT, places, needs, clock, pickup, status };
+  /**
+   * What the ride service sends back (532). In practice, its first answer leaves out a ramp or lift that was asked for, so
+   * the rider learns to check it. A ride with something missing stays pending until the service adds it.
+   * @param {string[]} asked What the rider asked for.
+   * @param {boolean} added The rider asked the service to add what was missing.
+   */
+  function confirmation(asked, added = false) {
+    const missing = added ? [] : asked.filter(n => n === "ramp");
+    return { listed: asked.filter(n => !missing.includes(n)), missing, status: missing.length ? "pending" : "booked" };
+  }
+  /** The ride home is its own booking (533). The van comes in the half hour from the time picked. */
+  const homeWindow = leave => ({ from: leave, to: leave + WINDOW });
+  return { WINDOW, WAIT, places, needs, clock, pickup, status, confirmation, homeWindow };
 })();
 if (typeof module === "object" && module.exports) module.exports = rideBooking;
