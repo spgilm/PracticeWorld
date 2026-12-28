@@ -104,6 +104,7 @@ After adding, run `node scripts/story-list.js`, `search-list.js`, `story-manifes
 
 ## Easy to get wrong
 
+- **The tour video.** Start the Tour video workflow with "Save the video to the repository" ticked (`inputs[save]=true`). Without it the run passes and the new film is only attached to the run.
 - **The one look.** In `styles/12-one-look.css`, write the page color out and never name a theme or use `!important` (the [style guide](STYLE_GUIDE.md#one-look-december-28-2026) says why). The readable font now loads for everyone, so `browser-tests/access-phase10.spec.js` expects it on the first visit. A rule there only wins over an older rule of the same strength: the page box uses 03's selector `body:not(.high-contrast-play) .panel:not(.world-home)`, because a plain `.panel` rule never showed.
 
 - **Conversation repair.** In `cv-bus`, the friend’s guess is in Kwame’s question. Only the player’s chosen labels go in the map. The first two choices at `pictures` carry bundled symbols. Keep both available with two choices at a time. In `sayItMyWay`, preview is read-only. Pause removes the other replies and cancels recognition. Resume never sends. Stop clears only this entry. Routes are `deep:bus-pictures` and `deep:talk-wait`.

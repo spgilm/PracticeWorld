@@ -1,10 +1,4 @@
 [
-  {"picture":"checkers","open":"in:openTogether:checkers"},
-  {"picture":"checkers-dark","open":"in:openTogether:checkers","dark":true},
-  {"picture":"pairs","open":"in:openTogether:pairs","press":[".pairs-board button:nth-child(1)",".pairs-board button:nth-child(2)"]},
-  {"picture":"jigsaw","open":"tile:jigsaw","press":["Main Street"]},
-  {"picture":"tidy","open":"in:openDaily:tidy","height":1300},
-  {"picture":"picnic","open":"adventure:picnic:response","height":1000},
-  {"picture":"calm-plan","open":"fn:openCalmPlan"},
-  {"picture":"everything","open":"page:everything","height":1600}
+  {"picture":"chapters","open":"tile:chapters"},
+  {"picture":"chapters-large","open":"tile:chapters","larger":true}
 ]

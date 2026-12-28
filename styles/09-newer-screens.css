@@ -506,7 +506,8 @@ dialog.pw-workspace button.vs-primary:not(:disabled):hover{background:var(--look
 .chapter-arc>summary::after{content:"";grid-column:3;width:12px;height:12px;border:solid var(--look-ink);border-width:0 3px 3px 0;transform:rotate(45deg)}
 .chapter-arc[open]>summary::after{transform:rotate(-135deg)}
 .chapter-arc>summary h3{margin:0}
-.chapter-words{grid-column:2;display:grid;gap:2px;min-width:0}
+/* The gap leaves room for the focus ring, which reaches 7px past the series name. */
+.chapter-words{grid-column:2;display:grid;gap:10px;min-width:0}
 .lessons .chapter-arc .chapter-thumb{grid-column:1;width:92px;height:52px;border-radius:10px}
 .chapter-arc[open] .chapter-thumb{display:none}
 .chapter-arc[open] .chapter-words{grid-column:1/3}

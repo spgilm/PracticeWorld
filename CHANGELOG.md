@@ -6,6 +6,8 @@ The short version for visitors is the [What's new](https://practiceworld.onrende
 
 - **One look everywhere.** Every screen now uses the same colors, corners, buttons and letters. The main step is the one filled green button, what you picked has a thick edge, and a dark button shows where you are. The letters are made for low vision. Dark, High contrast, Calm and Larger text still work.
 
+- **Checkers.** The board has its dark and light squares, also in Dark.
+
 - **Move up and Move down.** Each arrow in My day now points the way its words say.
 
 - **Small talk on the bus.** Keep the time and change the stop. Ask for pictures or say neither. In a conversation you can pause in the middle of a word, see what two possible replies mean or reject both.
