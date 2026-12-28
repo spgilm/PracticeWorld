@@ -272,6 +272,14 @@ body:not(.high-contrast-play) .cafe-counter{background:linear-gradient(180deg,#e
 .travel-fields select{display:block;width:100%;font:inherit;min-height:44px;margin-top:4px}
 .travel-steps ol{padding-left:1.4em;line-height:1.6}
 .travel-arrive{font-weight:800}
+/* Two buses side by side (527), a missed connection (528) and the way back (530). */
+.travel-compare{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px;margin:8px 0}
+.travel-compare>h4{grid-column:1/-1;margin:0}
+.travel-option{border:2px solid currentColor;border-radius:14px;padding:10px 12px}
+.travel-option h4,.travel-option p{margin:0 0 6px}
+.travel-option button[aria-pressed=true]{outline:4px solid currentColor;outline-offset:2px;font-weight:800}
+.travel-missed,.travel-back{margin-top:12px}
+.travel-missed select,.travel-back select{display:block;width:100%;max-width:280px;font:inherit;min-height:44px;margin:4px 0 8px}
 .travel-table{border-collapse:collapse;margin:8px 0 14px;background:#fff}
 .travel-table caption{text-align:left;font-weight:700;padding:4px 0}
 .travel-table td{border:1px solid #b9c9c4;padding:8px 12px}

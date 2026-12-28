@@ -74,49 +74,148 @@ function openTravelTraining() {
     return [field, box];
   }
 
+  /** One trip written out as steps, with its arrival. A leg already ridden says "Done" and is not repeated. */
+  function written(trip) {
+    const list = el("ol");
+    for (const step of T.steps(trip)) list.append(el("li", step));
+    return list;
+  }
+  /** Times to choose from, every 30 minutes, starting at `from`. */
+  const timesFrom = (from, to = 1080) => {
+    const out = [];
+    for (let t = from; t <= to; t += 30) out.push([String(t), T.clock(t)]);
+    return out;
+  };
   function plan() {
     const heading = el("h3", "Plan a trip");
     heading.tabIndex = -1;
-    const times = [];
-    for (let t = 420; t <= 1020; t += 30) times.push([String(t), T.clock(t)]);
     const [fromField, from] = select("From", stopOptions, "home"),
       [toField, to] = select("To", stopOptions, "jobs"),
-      [timeField, when] = select("Leave at", times, "450");
+      [timeField, when] = select("Leave at", timesFrom(420), "450"),
+      // 526: more time to change buses can mean the next second bus. The trip never asks for a run.
+      [changeField, change] = select(
+        "Time to change buses",
+        [
+          [String(T.TRANSFER), T.TRANSFER + " minutes"],
+          ["5", "5 minutes"],
+          ["10", "10 minutes"]
+        ],
+        String(T.TRANSFER)
+      );
     const mapBox = el("div", undefined, "travel-map-box"),
-      out = el("div", undefined, "travel-steps");
+      compare = el("div", undefined, "travel-compare"),
+      out = el("div", undefined, "travel-steps"),
+      way = el("div", undefined, "travel-back");
     out.setAttribute("aria-live", "polite");
     mapBox.append(drawMap());
+    const place = id => T.stops[id];
+    /** Show one trip: its steps, print, and what to do if the connection is missed or for the way back. */
+    function show(trip, title = "Your trip") {
+      mapBox.replaceChildren(drawMap(trip.legs.map(l => l.route)));
+      const list = written(trip),
+        parts = [el("h4", title), list];
+      if (trip.arrive !== null) parts.push(el("p", "You arrive at " + T.clock(trip.arrive) + ".", "travel-arrive"));
+      parts.push(
+        button("Print my trip", () => {
+          const copy = list.cloneNode(true);
+          copy.className = "print-list-steps";
+          printSheet("My bus trip: " + place(trip.legs[0].from) + " to " + place(to.value), [copy]);
+        })
+      );
+      if (trip.missing) {
+        // 529: keep the part that can be done, or plan the trip for tomorrow morning instead.
+        parts.push(
+          el("p", "You can keep the part you can do, or plan for tomorrow morning.", "vs-note"),
+          button("Plan for tomorrow morning", () => {
+            when.value = "420";
+            go();
+          })
+        );
+      } else if (trip.legs.length === 2 && !trip.done) {
+        // 528: start the second leg again from the time the rider is really at the transfer stop.
+        const hub = trip.legs[1].from,
+          [atField, at] = select(
+            "I got to " + place(hub) + " at",
+            Array.from({ length: 13 }, (_, i) => trip.legs[1].depart + 1 + i * 5).map(t => [String(t), T.clock(t)]),
+            String(trip.legs[1].depart + 1)
+          );
+        const missedBox = el("div", undefined, "travel-missed");
+        missedBox.append(
+          el("h4", "I missed my connection"),
+          atField,
+          button("Plan the rest", () => show(T.missed(trip, Number(at.value)), "The rest of your trip"))
+        );
+        parts.push(missedBox);
+      }
+      out.replaceChildren(...parts);
+      if (!trip.missing && trip.arrive !== null) wayBack(trip);
+      else way.replaceChildren();
+    }
+    /** 530: the way back, at a time the player picks. The trip there stays on the screen. */
+    function wayBack(trip) {
+      const later = Math.ceil((trip.arrive + 30) / 30) * 30,
+        [backField, backAt] = select("Leave for home at", timesFrom(Math.min(later, 1080)), String(Math.min(later + 30, 1080)));
+      const answer = el("div");
+      answer.setAttribute("aria-live", "polite");
+      way.replaceChildren(
+        el("h4", "My way back"),
+        backField,
+        button("Plan my way back", () => {
+          const home = T.back(trip, Number(backAt.value), Number(change.value));
+          answer.replaceChildren(
+            home ? written(home) : el("p", "There are no more buses today. Pick an earlier time."),
+            ...(home?.arrive ? [el("p", "You get back at " + T.clock(home.arrive) + ".")] : [])
+          );
+        }),
+        answer
+      );
+    }
     const go = () => {
-      const trip = T.plan(from.value, to.value, Number(when.value));
-      mapBox.replaceChildren(drawMap(trip ? trip.legs.map(l => l.route) : []));
-      if (!trip) {
+      const transfer = Number(change.value),
+        options = T.choices(from.value, to.value, Number(when.value), transfer);
+      compare.replaceChildren();
+      way.replaceChildren();
+      if (!options.length) {
+        const part = from.value !== to.value && T.plan(from.value, to.value, Number(when.value), transfer, true);
+        if (part) return show(part, "The part you can do today");
+        mapBox.replaceChildren(drawMap());
         out.replaceChildren(
           el("p", from.value === to.value ? "Pick two different places." : "There are no more buses today. Pick an earlier time.")
         );
         return;
       }
-      const list = el("ol");
-      for (const step of T.steps(trip)) list.append(el("li", step));
-      out.replaceChildren(
-        el("h4", "Your trip"),
-        list,
-        el("p", "You arrive at " + T.clock(trip.arrive) + ".", "travel-arrive"),
-        button("Print my trip", () => {
-          const copy = list.cloneNode(true);
-          copy.className = "print-list-steps";
-          printSheet("My bus trip: " + T.stops[from.value] + " to " + T.stops[to.value], [copy]);
-        })
-      );
+      // 527: two departures side by side. Picking one shows exactly the legs on its card.
+      if (options.length > 1) {
+        const cards = options.map((trip, i) => {
+          const card = el("div", undefined, "travel-option"),
+            pick = button(i ? "Use the later bus" : "Use this bus", () => {
+              for (const b of compare.querySelectorAll("button")) b.setAttribute("aria-pressed", String(b === pick));
+              show(trip);
+            });
+          pick.setAttribute("aria-pressed", String(!i));
+          card.append(
+            el("h4", (i ? "Later: " : "First: ") + "leave " + T.clock(trip.legs[0].depart)),
+            el("p", "Arrive " + T.clock(trip.arrive)),
+            el("p", trip.legs.length > 1 ? "Wait " + trip.wait + " minutes at " + place(trip.legs[1].from) : "No change of bus"),
+            pick
+          );
+          return card;
+        });
+        compare.append(el("h4", "Compare two buses"), ...cards);
+      }
+      show(options[0]);
     };
     const fields = el("div", undefined, "travel-fields");
-    fields.append(fromField, toField, timeField);
+    fields.append(fromField, toField, timeField, changeField);
     body.replaceChildren(
       heading,
       el("p", "Pick where you start, where you are going and when you want to leave.", "vs-note"),
       mapBox,
       fields,
       button("Plan my trip", go, "vs-primary"),
-      out
+      compare,
+      out,
+      way
     );
     heading.focus();
   }

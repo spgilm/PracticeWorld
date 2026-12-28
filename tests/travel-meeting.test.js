@@ -52,3 +52,43 @@ test("meeting plan keeps known values and short text", () => {
   assert.equal(p.evil, undefined);
   assert.deepEqual(Mt.summary({ about: "I like music", goals: ["Make friends"], otherGoal: "Paint" }), [["About me", "I like music"], ["My goals", "Make friends; Paint"]]);
 });
+
+test("more time to change buses, two buses to compare, a missed connection, no bus left and the way back (526–530)", () => {
+  // 526: a tight change at Town Square moves to the next bus that leaves after the time to change.
+  assert.equal(T.clock(T.plan("home", "bank", 420).legs[1].depart), "7:18 AM");
+  assert.equal(T.clock(T.plan("home", "bank", 420, 10).legs[1].depart), "7:38 AM");
+  for (const transfer of [2, 5, 10]) {
+    const trip = T.plan("home", "bank", 420, transfer);
+    assert.ok(trip.legs[1].depart >= trip.legs[0].arrive + transfer);
+    assert.equal(trip.wait, trip.legs[1].depart - trip.legs[0].arrive);
+  }
+  // 527: two departures, each with its own legs, the later one leaving later.
+  const [first, later] = T.choices("home", "jobs", 450);
+  assert.deepEqual(first, T.plan("home", "jobs", 450));
+  assert.ok(later.legs[0].depart > first.legs[0].depart && later.arrive > first.arrive);
+  assert.deepEqual(later, T.plan("home", "jobs", later.legs[0].depart));
+  // 528: after missing the 7, only the second leg starts again. The first is done and said once.
+  const rest = T.missed(first, first.legs[1].depart + 1);
+  assert.deepEqual(rest.legs[0], first.legs[0]);
+  assert.ok(rest.legs[1].depart > first.legs[1].depart);
+  const steps = T.steps(rest);
+  assert.equal(steps[0], "Done: you rode Route 1 to Town Square.");
+  assert.equal(steps.filter(s => /Route 1/.test(s)).length, 1);
+  assert.doesNotMatch(steps.join(" "), /Walk to/);
+  // 529: no 7 is left after 6:10 PM with five minutes to change. The first leg stays, and the missing one is named.
+  assert.equal(T.plan("home", "jobs", 1080, 5), null);
+  const part = T.plan("home", "jobs", 1080, 5, true);
+  assert.equal(part.legs.length, 1);
+  assert.equal(part.arrive, null);
+  assert.equal(T.steps(part).at(-1), "No Route 7 bus is left today from Town Square to Job Center after 6:15 PM.");
+  const late = T.missed(T.plan("home", "jobs", 1050), 1100);
+  assert.equal(late.legs.length, 1);
+  assert.match(T.steps(late).at(-1), /^No Route 7 bus is left today/);
+  // 530: the way back starts where the trip ended, at the time picked, and the trip there is unchanged.
+  const before = JSON.stringify(first),
+    home = T.back(first, 960);
+  assert.equal(home.legs[0].from, "jobs");
+  assert.equal(home.legs.at(-1).to, "home");
+  assert.ok(home.legs[0].depart >= 960);
+  assert.equal(JSON.stringify(first), before);
+});

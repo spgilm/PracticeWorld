@@ -7,7 +7,7 @@ Sizes are what a visitor downloads: without comments, and after compression. The
 | At the start | Files | Size | Compressed |
 | --- | --- | --- | --- |
 | Scripts | 89 (joined into 4) | 598.3 KB | 190.5 KB |
-| Styles | 11 (joined into 1) | 265.2 KB | 53.9 KB |
+| Styles | 11 (joined into 1) | 265.7 KB | 54.0 KB |
 
 | Group | Loads first | Files | Size | Compressed |
 | --- | --- | --- | --- | --- |
@@ -115,8 +115,8 @@ Sizes are what a visitor downloads: without comments, and after compression. The
 | **workMore** | work, practice | [work-week.js](../src/work-week.js), [pay-basics.js](../src/pay-basics.js), [job-site.js](../src/job-site.js), [ui-work-more.js](../src/ui-work-more.js) | 36.8 KB | 13.5 KB |
 | **business** | picks | [small-business.js](../src/small-business.js), [ui-small-business.js](../src/ui-small-business.js) | 11.7 KB | 4.8 KB |
 | **interview** | picks | [interview-studio.js](../src/interview-studio.js), [interview.js](../src/interview.js), [ui-interview.js](../src/ui-interview.js) | 19.9 KB | 7.0 KB |
-| **travelRoutes** | – | [travel.js](../src/travel.js) | 3.6 KB | 1.5 KB |
-| **travel** | stories, travelRoutes | [ui-travel.js](../src/ui-travel.js) | 6.8 KB | 2.7 KB |
+| **travelRoutes** | – | [travel.js](../src/travel.js) | 4.8 KB | 1.9 KB |
+| **travel** | stories, travelRoutes | [ui-travel.js](../src/ui-travel.js) | 9.7 KB | 3.7 KB |
 | **practice** | – | [money.js](../src/money.js), [ui-money.js](../src/ui-money.js), [meeting.js](../src/meeting.js), [ui-meeting.js](../src/ui-meeting.js), [feelings.js](../src/feelings.js), [ui-feelings.js](../src/ui-feelings.js) | 22.2 KB | 7.7 KB |
 | **stepVideo** | – | [video-store.js](../src/video-store.js), [ui-step-video.js](../src/ui-step-video.js) | 4.7 KB | 2.0 KB |
 | **setup** | – | [backup.js](../src/backup.js), [ui-backup.js](../src/ui-backup.js), [saved-things.js](../src/saved-things.js), [ui-saved-things.js](../src/ui-saved-things.js), [share-setup.js](../src/share-setup.js), [ui-share-setup.js](../src/ui-share-setup.js), [setup-wizard.js](../src/setup-wizard.js), [ui-setup-wizard.js](../src/ui-setup-wizard.js) | 23.1 KB | 7.9 KB |

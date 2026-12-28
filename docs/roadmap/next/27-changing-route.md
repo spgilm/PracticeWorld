@@ -22,11 +22,11 @@ Use the existing fictional routes in both directions. Compare the sign, destinat
 
 [travel.js](../../../src/travel.js) · [ui-travel.js](../../../src/ui-travel.js)
 
-- [ ] **526. Time to change buses.** Allow extra transfer time. A tight connection at Town Square moves to the next feasible departure.
-- [ ] **527. Compare two departures.** Put two proposed departures side by side, including arrival and wait. Picking either retains the exact displayed legs.
-- [ ] **528. Missed the connection.** Restart the second leg at the actual transfer time. The completed first leg stays visible without being repeated.
-- [ ] **529. The last bus has gone.** If no connection remains, mark the missing leg and let the player keep the partial plan or choose another day.
-- [ ] **530. A return trip of my own.** Reverse a completed itinerary at a chosen time and recompute both lines. The outward itinerary remains available.
+- [x] **526. Time to change buses.** Allow extra transfer time. A tight connection at Town Square moves to the next feasible departure.
+- [x] **527. Compare two departures.** Put two proposed departures side by side, including arrival and wait. Picking either retains the exact displayed legs.
+- [x] **528. Missed the connection.** Restart the second leg at the actual transfer time. The completed first leg stays visible without being repeated.
+- [x] **529. The last bus has gone.** If no connection remains, mark the missing leg and let the player keep the partial plan or choose another day.
+- [x] **530. A return trip of my own.** Reverse a completed itinerary at a chosen time and recompute both lines. The outward itinerary remains available.
 
 ## A ride I booked
 
