@@ -87,6 +87,9 @@ body:not(.high-contrast-play) :is(button,button.primary,button.vs-primary,.vs-pa
  cursor:default;
 }
 
+/* A choice chip with one short word or a number (hole 2, day 3) is still at least 48 pixels wide. */
+.pick-chip{min-width:48px;justify-content:center}
+
 /* ---- One focus ring, outside the control so it sits on the page. Switch scanning keeps its own colors. ---- */
 :is(button,input,select,textarea,a,summary,[tabindex]):not(.scan-now,.scan-row):focus-visible{
  outline:4px solid var(--look-focus);

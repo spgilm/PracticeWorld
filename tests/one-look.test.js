@@ -101,3 +101,9 @@ test("the page color is the paper value, written out so Dark turns it into its p
   const page=rules.find(([s])=>s==="body,body:not(.high-contrast-play)");
   assert.match(page[1],new RegExp("background:"+value("--look-paper")+";"));
 });
+
+test("a chip with one short word is still big enough to press",()=>{
+  // The golf holes are chips that say 1 to 6. With the new font they were 43 pixels wide (access-everywhere caught it).
+  const chip=rules.find(([s])=>s===".pick-chip");
+  assert.match(chip[1],/min-width:48px/);
+});
