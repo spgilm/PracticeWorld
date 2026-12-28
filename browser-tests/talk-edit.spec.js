@@ -202,3 +202,22 @@ test("storage failure keeps the edit open for retry and never changes the live b
   await press("Save changes");
   expect((await saved(page))[0].cells[0].text).toBe("Coffee");
 });
+
+test("Undo restores a deleted board in place and never replaces a newer edit",async({page})=>{
+  const {board,press,key}=await start(page);
+  await savedBoards(page,2);
+  const before=await saved(page);
+  await press("My words","Delete Board 0");
+  const undo=board.locator(".undo-note .undo-go");
+  await expect(undo).toBeFocused();
+  await page.keyboard.press("Enter");
+  expect(await saved(page)).toEqual(before);
+  await expect(key("Edit Board 0")).toBeFocused();
+  await press("Delete Board 0");
+  await page.evaluate(()=>aacBoards.save([{name:"New",cells:[{text:"Home",pic:"🏠"}]}]));
+  const newer=await saved(page);
+  await undo.tap();
+  await expect(board.locator(".talk-page [role=alert]")).toContainText("couldn’t bring");
+  expect(await saved(page)).toEqual(newer);
+  await expect(undo).toBeVisible();
+});

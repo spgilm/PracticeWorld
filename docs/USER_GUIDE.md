@@ -51,6 +51,12 @@ Choose **Edit** next to a board. Pick a word in the preview to change its name o
 
 **Copy** starts a separate board if you have a free space. Use **Print only** beside a board to take that one on paper. **Print my words** includes all your saved boards.
 
+## My talker is broken
+
+Find it under **Practice → Getting help**. Choose **My board** and **More** to finish your message on paper or on the screen.
+
+In **Two weeks without it**, choose **Layout** on the borrowed talker. Ask for the places you know or use paper. If the repair takes longer, you can leave the request open. At work, choose **Missing**. Point to a picture. You can say yes, try again or leave it there. Nothing changes your own boards.
+
 ## My day
 
 A plan for your day in pictures.

@@ -479,8 +479,9 @@ function showTalkBoards(body, gridOf) {
   warning.tabIndex = -1;
   /** Leave a failed edit and its reason in view for a retry. */
   function warn(text) {
-    warning.textContent = text;
-    warning.focus();
+    const currentWarning = body.querySelector('[role="alert"]') || warning;
+    currentWarning.textContent = text;
+    currentWarning.focus();
   }
   /** Keep the current form on screen after a storage failure or an edit in a different window. */
   function save(next) {
@@ -655,24 +656,19 @@ function showTalkBoards(body, gridOf) {
         const left = boards.filter((_, i) => i !== at);
         if (!save(left)) return;
         // A later save must never be undone by restoring a stale snapshot.
-        const note = el("div", undefined, "undo-note");
-        note.append(
-          el("p", board.name + " was deleted."),
-          button(
-            "Undo",
-            () => {
-              if (kit.save(boards, left)) {
-                reload();
-                body.querySelectorAll(".talk-edit-board")[at]?.focus();
-              } else announce("I couldn’t bring that board back. Your saved boards are unchanged.");
-            },
-            "undo-go"
-          ),
-          button("Close this note", () => note.remove())
+        undoNote(
+          board.name + " was deleted.",
+          () => {
+            if (!kit.save(boards, left)) {
+              warn("I couldn’t bring that board back. Your saved boards are unchanged.");
+              return false;
+            }
+            reload();
+            body.querySelectorAll(".talk-edit-board")[at]?.focus();
+          },
+          body
         );
-        body.prepend(note);
-        note.querySelector("button").focus();
-        announce("Board deleted. You can undo that.");
+        body.querySelector(".undo-go").focus();
       })
     );
     parts.push(el("h3", board.name), gridOf(board.cells, board.name), row);

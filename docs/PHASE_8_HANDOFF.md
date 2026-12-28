@@ -102,7 +102,9 @@ After adding, run `node scripts/story-list.js`, `search-list.js`, `story-manifes
 
 ## Easy to get wrong
 
-- **Saved boards.** `aacBoards.layout` places one-based pins first. Unpinned words fill open places in their old order. Older boards need no conversion. Use `gridOf` with a separate callback for previews to avoid adding to the message or speaking. Pass the original boards to `save` so a stale form or Undo cannot replace a more recent save.
+- **My talker is broken.** All three rounds are in `brokenTalkerTrip`. Keep the two selected words on both surfaces in the first round. In round three, only an explicit trip to a later day shows a returned talker. The bowl and clock have touch targets over the pictures and matching keyboard buttons. The guess is a question until the player confirms.
+
+- **Saved boards.** `aacBoards.layout` places one-based pins first. Unpinned words fill open places in their old order. Older boards need no conversion. Use `gridOf` with a separate callback for previews to avoid adding to the message or speaking. Pass the original boards to `save` so a stale form or Undo cannot replace a more recent save. Pass the board page to `undoNote` to keep it with that page. Return false on failure to keep Undo and prevent a false success message.
 
 - **Talk editing.** In `src/ui-aac.js`, `talkComposer` keeps a reply and its Undo list inside one opening of Talk. While replying, `sharedDraft` still holds the original. Close restores it. Only Discard set-aside message promotes the reply. In `src/aac-boards.js`, edit by tile positions, never by matching text. Keep the whole board hidden behind the large-print card. A profile switch closes both windows.
 

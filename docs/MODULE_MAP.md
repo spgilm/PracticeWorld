@@ -6,7 +6,7 @@ Sizes are what a visitor downloads: without comments, and after compression. The
 
 | At the start | Files | Size | Compressed |
 | --- | --- | --- | --- |
-| Scripts | 89 (joined into 4) | 610.4 KB | 194.2 KB |
+| Scripts | 89 (joined into 4) | 610.3 KB | 194.2 KB |
 | Styles | 12 (joined into 1) | 271.6 KB | 55.0 KB |
 
 | Group | Loads first | Files | Size | Compressed |
@@ -62,7 +62,7 @@ Sizes are what a visitor downloads: without comments, and after compression. The
 | **letMeTry** | hobbyBase, tripArt | [let-me-try.js](../src/let-me-try.js), [ui-let-me-try.js](../src/ui-let-me-try.js) | 12.5 KB | 4.6 KB |
 | **otherHelper** | hobbyBase, tripArt | [other-helper.js](../src/other-helper.js), [ui-other-helper.js](../src/ui-other-helper.js) | 17.3 KB | 6.1 KB |
 | **findGroup** | hobbyBase, tripArt | [find-group.js](../src/find-group.js), [ui-find-group.js](../src/ui-find-group.js) | 16.4 KB | 6.1 KB |
-| **brokenTalker** | hobbyBase, tripArt | [broken-talker.js](../src/broken-talker.js), [ui-broken-talker.js](../src/ui-broken-talker.js) | 15.7 KB | 5.8 KB |
+| **brokenTalker** | hobbyBase, tripArt | [broken-talker.js](../src/broken-talker.js), [ui-broken-talker.js](../src/ui-broken-talker.js) | 21.5 KB | 7.5 KB |
 | **elevator** | hobbyBase, tripArt | [elevator.js](../src/elevator.js), [ui-elevator.js](../src/ui-elevator.js) | 17.1 KB | 6.0 KB |
 | **laundryTrip** | hobbyBase | [laundry-trip.js](../src/laundry-trip.js), [ui-laundry-trip.js](../src/ui-laundry-trip.js) | 16.6 KB | 6.1 KB |
 | **lendMoney** | hobbyBase, tripArt | [lend-money.js](../src/lend-money.js), [ui-lend-money.js](../src/ui-lend-money.js) | 8.7 KB | 3.4 KB |

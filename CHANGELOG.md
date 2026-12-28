@@ -4,6 +4,8 @@ The short version for visitors is the [What's new](https://practiceworld.onrende
 
 ## December 28, 2026
 
+- **My talker is broken.** Finish on paper even when the screen lights up. Ask for a familiar layout on a borrowed talker, deal with a longer wait or point to a picture when a word is missing.
+
 - **My words.** Try a board before saving it. Change a word or symbol even when you have all six boards. Keep a familiar word in its place, make a separate copy or print one board.
 
 - **Change one word in Talk.** Pick a word to replace it, put something before it or move a phrase. Show just that part in large print. You can set a message aside, answer someone and come right back.

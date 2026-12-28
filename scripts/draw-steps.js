@@ -129,7 +129,13 @@ const TRIPS = {
       "show own leave next nia draw touch longer next maker use teach",
       "board eat next card draw again unsure next nia use copy",
       "hold plug wait next me yesno time longer next maker borrow few name",
-      "board eat next card yesno unsure next maker borrow few stop"
+      "board eat next card yesno unsure next maker borrow few stop",
+      "board more paper help next card yesno unsure next maker borrow layout match date renew back check repaired",
+      "board more screen later next me yesno longer next nia borrow layout paper date keep",
+      "board more paper later next nia yesno unsure next maker borrow layout match date renew pending",
+      "board more screen help next card yesno unsure next maker borrow layout match date renew back borrowed",
+      "board eat next me yesno unsure next maker use missing meals point again time point rest",
+      "board eat next me yesno unsure next maker use missing time again meals point open"
     ]
   },
   camping: {

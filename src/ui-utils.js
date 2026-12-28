@@ -179,10 +179,11 @@ function weekDays(table, names, start, keep) {
  * "Removed. Undo": a note with an Undo button after something is removed. It stays until it is used, closed or replaced,
  * so nobody has to hurry.
  * @param {string} text What was removed, as a sentence.
- * @param {() => void} restore Puts it back and draws the screen again.
+ * @param {() => void | false} restore Puts it back and redraws. Return false after reporting a failed save to keep Undo available.
+ * @param {HTMLElement} [host] Keep the note with the current page when it lives inside a longer-lived dialog.
  */
-function undoNote(text, restore) {
-  document.querySelector(".undo-note")?.remove();
+function undoNote(text, restore, host) {
+  (host || document).querySelector(".undo-note")?.remove();
   const box = el("div", undefined, "undo-note"),
     close = button("×", () => box.remove(), "undo-close");
   close.setAttribute("aria-label", "Close this note");
@@ -192,15 +193,15 @@ function undoNote(text, restore) {
       "Undo",
       /** Puts it back and says so. */
       () => {
+        if (restore() === false) return;
         box.remove();
-        restore();
         announce("It’s back.");
       },
       "undo-go"
     ),
     close
   );
-  ([...document.querySelectorAll("dialog[open]")].pop() || document.getElementById("screen")).append(box);
+  (host || [...document.querySelectorAll("dialog[open]")].pop() || document.getElementById("screen")).append(box);
   announce(text + " There is an Undo button at the bottom.");
 }
 /** Show one set of existing nodes at a time, retaining drafts and control state. */

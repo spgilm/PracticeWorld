@@ -29,3 +29,36 @@ test("Getting help opens from Practice, and its stories open the right group",as
   await page.locator('[data-tile="stories-help"]').tap();
   await expect(page.locator("dialog.skills-practice[open]")).toContainText("They didn’t hear me");
 });
+
+test("finish on paper and point to a different clue before answering Gus",async({page})=>{
+  const {tap,say,screen}=await openTrip(page,"broken-talker","openBrokenTalker");
+  await tap("board more paper");
+  await expect(say).toContainText("Talker, broken");
+  await tap("help next me yesno unsure next maker use missing meals");
+  const clue=screen.locator('[data-tap="point"]');
+  await expect(clue).toContainText("Lunch");
+  await tap("point");
+  await expect(say).toContainText("Do you mean a break?");
+  await tap("again time");
+  await expect(clue).toContainText("Wait");
+  await tap("point rest");
+  await expect(say).toContainText("Gus knows you want a break");
+});
+
+test("find a familiar layout, ask about the delay and finish with the loaner by keyboard",async({page})=>{
+  const {keyboard,screen,say}=await openTrip(page,"broken-talker","openBrokenTalker"), press=await keyboard();
+  const before=await page.evaluate(()=>aacBoards.load());
+  await press("board more screen later next card yesno unsure next nia private borrow layout");
+  const picture=screen.locator(".hobby-stage svg").first();
+  await expect(picture).toContainText("Nana");
+  await press("match");
+  await expect(picture).toContainText("Hello");
+  await expect(say).toContainText("Yes at the top");
+  await press("date renew");
+  await expect(picture).toContainText("No date yet");
+  await press("back check");
+  await expect(say).toContainText("sound off");
+  await press("borrowed");
+  await expect(say).toContainText("finish on the loaner");
+  expect(await page.evaluate(()=>aacBoards.load())).toEqual(before);
+});

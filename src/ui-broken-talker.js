@@ -100,7 +100,13 @@ function openBrokenTalker(round) {
     office = room("office", "#b9a78f");
 
   /** The morning round: the board at home, charging the talker, and leaving with the paper board. */
-  function morning({ step, ending }) {
+  function morning({ step, ending, medium }) {
+    // The same two words stay selected whether the last word is on paper or on the screen.
+    if (step === "more" || medium) {
+      const on = ["Talker", "Broken"];
+      if (ending) on.push(ending === "help" ? "Help" : "Wait");
+      return pair(home, "Nia", medium === "paper" ? boardOf("home", on) : lit(pages.home, teal, on), "point");
+    }
     if (step === "board" || ending === "eat") return pair(home, "Nia", boardOf("home", ending ? ["Wait"] : ["Talker", "Broken"]));
     if (step === "plug") return pair(home, "Nia", charging(dark()));
     if (ending === "leave") return pair(home, "Nia", boardOf("home"), "bag");
@@ -145,8 +151,8 @@ function openBrokenTalker(round) {
       `<g transform="translate(612 ${y + 56}) scale(1.7)">${icons[mark]}</g>`;
     return pair(clinic, "Casey", sheet(236, 14, 460, 280, row(32, "Head", "No") + row(160, "Ear", "Yes")));
   }
-  /** The two weeks without it: the talker cracks, the company says it takes two weeks, and the paper board in the meantime. */
-  function away({ step, how, ending }) {
+  /** A loaner's sample layout, a paper clue at work, and checking the returned device alone. */
+  function away({ step, how, ending, layout, clue }) {
     const helper = how === "nia" ? "Nia" : "";
     if (step === "fell") return pair(home, "", dark(cracks), "shrug");
     if (step === "answer")
@@ -161,7 +167,26 @@ function openBrokenTalker(round) {
         helper,
         bigPhone("The company", "#4d5f86", reply(88, "Please don’t read it.") + message(164, ["We’ll write", "that down."]))
       );
-    if (step === "loan") return pair(home, "Nia", lit(["Nana", "Golf", "Tuba", "Yes", "No", "Hello"], purple));
+    if (step === "loan" || step === "layout")
+      return pair(home, "Nia", lit(["Nana", "Golf", "Tuba", "Yes", "No", "Hello"], purple, step === "layout" ? ["Yes"] : []));
+    if (step === "plan") return pair(home, "Nia", layout === "paper" ? boardOf("work") : lit(pages.own, purple, ["Yes"]));
+    if (step === "date" || step === "renew" || ending === "pending")
+      return pair(
+        home,
+        "",
+        bigPhone("Repair update", ink, message(88, ["More time", "No date yet"]) + (step === "date" ? "" : reply(194, "Longer loan?")))
+      );
+    if (ending === "keep") return pair(home, "", boardOf("work"));
+    if (step === "back" || step === "check" || ending === "repaired" || ending === "borrowed")
+      return pair(
+        home,
+        "",
+        lit(pages.own, ending === "borrowed" ? purple : teal, step === "check" || ending === "repaired" ? ["Hello", "Help"] : [])
+      );
+    if (step === "clue")
+      return pair(office, "Gus", sheet(240, 20, 244, 270, `<g transform="translate(362 151) scale(3.5)">${icons[clue]}</g>`));
+    if (step === "missing" || step === "confirm" || ending === "rest" || ending === "open")
+      return pair(office, "Gus", boardOf("work", ending === "rest" ? [clue, "Yes"] : clue ? [clue] : []));
     if (step === "first") return pair(home, "Nia", lit(["", "", "", "", "", ""], purple), "think");
     if (step === "work" || ending === "teach" || ending === "copy")
       return pair(
@@ -181,6 +206,19 @@ function openBrokenTalker(round) {
     round,
     trip: brokenTalkerTrip,
     scene: state => [morning, visit, away][state.round](state),
+    // The picture itself and its label are one touch target, with the same words on the keyboard button.
+    inScene: ({ step }, v) =>
+      step === "clue" &&
+      v.choices.map(([id, tag, name], i) => ({
+        id,
+        tag,
+        name,
+        x: i ? 500 : 240,
+        y: i ? 304 : 20,
+        w: i ? 212 : 244,
+        h: i ? 124 : 408,
+        ty: 388
+      })),
     story: ["My talk app won’t open", "skill-ms-talker"],
     source: ["Places that lend devices, from the AT3 Center", "https://at3center.net/state-at-programs/"],
     /** The safety note beside the scene, which changes with the round. */

@@ -1,4 +1,4 @@
-/** broken-talker.js — A talker that won't turn on, someone who asks the wrong person, and two weeks without it. No choice is wrong. */
+/** broken-talker.js — A talker that won't turn on, someone who asks the wrong person, and a repair that may take longer than expected. No choice is wrong. */
 const brokenTalkerTrip = (() => {
   "use strict";
   const rounds = ["It won’t turn on", "Ask me, please", "Two weeks without it"];
@@ -7,7 +7,7 @@ const brokenTalkerTrip = (() => {
   const board = ["board", "My board", "Point to words on my paper board"];
 
   /** What happens at each step of the trip: the words, the choices and what someone asks or says. */
-  function view({ step, how, ending }) {
+  function view({ step, how, ending, layout, clue, medium }) {
     switch (step) {
       case "dark":
         return {
@@ -33,8 +33,26 @@ const brokenTalkerTrip = (() => {
       case "board":
         return {
           words: "You point to two words. “Your talker is broken?” asks Nia. “What do you want to do first?”",
-          choices: [plug, ["eat", "Breakfast", "Have breakfast first"]],
+          choices: [plug, ["eat", "Breakfast", "Have breakfast first"], ["more", "More", "Keep pointing"]],
           message: "I have my paper board. I need time to point."
+        };
+      case "more":
+        return {
+          words: "The screen lights up. You already pointed to Talker and Broken. Nia waits for your last word.",
+          choices: [
+            ["paper", "Paper", "Finish on paper"],
+            ["screen", "Talker", "Finish on my talker"]
+          ],
+          message: "I’m still saying something. Please wait."
+        };
+      case "finish":
+        return {
+          words: "Nia remembers “Talker, broken.” Choose the last word on " + (medium === "paper" ? "paper." : "your talker."),
+          choices: [
+            ["help", "Help", "Ask for help"],
+            ["later", "Wait", "Ask Nia to wait"]
+          ],
+          message: "I want to finish my message."
         };
       case "plug":
         return {
@@ -149,9 +167,63 @@ const brokenTalkerTrip = (() => {
           words: "A local program has a device you can borrow. The sample words on it are different from yours.",
           choices: [
             ["mine", "My words", "Put the copy of my own words on it"],
-            ["few", "A few words", "Start with a few new words"]
+            ["few", "A few", "Start with a few new words"],
+            ["layout", "Layout", "Check the layout"]
           ],
           message: "Can you help me put my own words on this?"
+        };
+      case "layout":
+        return {
+          words: "Yes is on the bottom row. On your own talker it’s on top. What would you like?",
+          choices: [
+            ["match", "My layout", "Ask for my usual layout"],
+            ["paper", "Paper", "Keep using paper"]
+          ],
+          message: "Can I have my words in the places I know?"
+        };
+      case "plan":
+        return {
+          words:
+            (layout === "paper" ? "You keep your paper board." : "The loaner now has Yes at the top, where you like it.") +
+            " Two weeks pass. The company writes again.",
+          choices: [["date", "Read it", "Read the new message"]],
+          message: "I want to know when mine will be ready."
+        };
+      case "date":
+        return {
+          words: "“We need more time. We don’t have a date yet.” What will you use now?",
+          choices: [
+            ["renew", "Ask", "Ask to borrow a talker for longer"],
+            ["keep", "Paper", "Use paper while I wait"]
+          ],
+          message: "Can I borrow a talker until mine comes back?"
+        };
+      case "renew":
+        return {
+          words: "You ask to borrow a talker for longer. You’re waiting for an answer. There’s still no date.",
+          choices: [
+            ["pending", "Stop here", "Leave it open for now"],
+            ["back", "Later", "Try the day mine comes back"]
+          ],
+          message: "Please let me know when you have a date."
+        };
+      case "back":
+        return {
+          words: "Later, you have a loaner and your own talker is back. Want to check a phrase by yourself?",
+          choices: [
+            ["check", "Check", "Try a phrase in private"],
+            ["borrowed", "Loaner", "Finish on the loaner first"]
+          ],
+          message: "I want to check my talker by myself."
+        };
+      case "check":
+        return {
+          words: "You try “Hello. Help?” by yourself with the sound off. Which talker will you finish on?",
+          choices: [
+            ["repaired", "Mine", "Finish on my own talker"],
+            ["borrowed", "Loaner", "Finish on the loaner first"]
+          ],
+          message: "I’ll tell you when I’m ready to give it back."
         };
       case "first":
         return {
@@ -167,14 +239,52 @@ const brokenTalkerTrip = (() => {
         return {
           words: "You take your board to work. Gus hasn’t seen it before. What do you do?",
           choices: [
-            ["teach", "Show him", "Show Gus how I use it"],
-            ["copy", "Give a copy", "Give Gus a copy to use, too"]
+            ["teach", "Show", "Show Gus how I use it"],
+            ["copy", "Copy", "Give Gus a copy to use, too"],
+            ["missing", "Missing", "Show Gus a word is missing"]
           ],
           message: "This is how I talk today. I point, and you wait."
+        };
+      case "missing":
+        return {
+          words: "You want a break. That word is missing. Pick a group to find a picture that might help.",
+          choices: [
+            ["meals", "Meals", "Look at meal words"],
+            ["time", "Time", "Look at time words"],
+            ["open", "Later", "Leave it for now"]
+          ],
+          message: "I can show you a word that’s close."
+        };
+      case "clue":
+        return {
+          words: "Point to a picture or try another group. Gus waits.",
+          choices: [
+            ["point", clue, "Point to " + clue],
+            ["again", "Back", "Try another group"]
+          ],
+          message: "This picture is a clue. Please check with me."
+        };
+      case "confirm":
+        return {
+          words: "You point to " + clue + ". “Do you mean a break?” asks Gus. He waits for your answer.",
+          choices: [
+            ["rest", "Yes", "Yes, a break"],
+            ["again", "No", "No, let me try again"],
+            ["open", "Later", "Leave it for now"]
+          ],
+          message: "Wait for my answer, please."
         };
       case "done":
         return {
           words: {
+            help: "You finish with Help. Nia asks what kind of help you want.",
+            later: "You finish with Wait. Nia gives you time.",
+            pending: "The request is still open. You have no return date yet.",
+            keep: "You use paper while you wait. There’s no return date yet.",
+            repaired: "You finish on your talker. You’re ready to give the loaner back.",
+            borrowed: "You finish on the loaner. You can give it back when you’re done.",
+            rest: "You say yes. Gus knows you want a break.",
+            open: "You leave it there for now. Gus doesn’t assume an answer.",
             eat: "You point to “Wait” and have breakfast first. The talker can wait.",
             wait: "After ten minutes, the screen lights up. It was only empty. “Hello,” says your talker.",
             cable: "With another cable, the screen lights up. The old cable was broken, not your talker.",
@@ -205,8 +315,10 @@ const brokenTalkerTrip = (() => {
       case "show":
         return go("plug", { how: id });
       case "board":
-        if (id === "plug") return go("plug");
+        if (id !== "eat") return go(id);
         break;
+      case "more":
+        return go("finish", { medium: id });
       case "desk":
         return go("turn", { how: id });
       case "turn":
@@ -224,6 +336,31 @@ const brokenTalkerTrip = (() => {
         return go({ borrow: "loan", use: "work", private: "private" }[id]);
       case "loan":
         if (id === "few") return go("first");
+        if (id === "layout") return go(id);
+        break;
+      case "layout":
+        return go("plan", { layout: id });
+      case "plan":
+        return go("date");
+      case "date":
+        if (id === "renew") return go(id);
+        break;
+      case "renew":
+        if (id === "back") return go(id);
+        break;
+      case "back":
+        if (id === "check") return go(id);
+        break;
+      case "work":
+        if (id === "missing") return go(id);
+        break;
+      case "missing":
+        if (id !== "open") return go("clue", { clue: id === "meals" ? "Lunch" : "Wait" });
+        break;
+      case "clue":
+      case "confirm":
+        if (id === "again") return go("missing", { clue: undefined });
+        if (id === "point") return go("confirm");
         break;
     }
     return go("done", { ending: id });

@@ -47,3 +47,47 @@ test("Casey asks how long, then offers the same duration before and after a paus
     for(const at of [s,take(s,"time")]) assert.deepEqual(view(at).choices.slice(0,2).map(([,tag])=>tag),["3 days","Not sure"]);
   }
 });
+
+test("a lit screen leaves both ways to finish the same two words",()=>{
+  const s=take(start(),"board more");
+  for(const medium of ["paper","screen"]) {
+    const midway=take(s,medium);
+    assert.match(view(midway).words,/Talker, broken/);
+    assert.equal(midway.medium,medium);
+    for(const last of ["help","later"]) assert.equal(take(midway,last).ending,last);
+  }
+});
+
+test("the usual places or paper, an unknown date and a separate day to try returning the loan",()=>{
+  const s=take(start(2),"maker borrow layout");
+  assert.match(view(s).words,/bottom row/);
+  assert.match(view(take(s,"match")).words,/Yes at the top/);
+  assert.match(view(take(s,"paper")).words,/keep your paper/);
+  for(const layout of ["match","paper"]) {
+    const notice=take(s,layout+" date");
+    assert.match(view(notice).words,/don’t have a date/);
+    for(const way of ["keep","renew pending"]) assert.match(view(take(notice,way)).words,/no return date/);
+    const back=take(notice,"renew back");
+    assert.equal(take(back,"borrowed").ending,"borrowed");
+    assert.match(view(take(back,"check")).words,/Hello.*Help.*sound off/);
+    for(const choice of ["borrowed","repaired"]) assert.equal(take(back,"check "+choice).ending,choice);
+  }
+});
+
+test("a picture is a clue, not consent to a break",()=>{
+  const s=take(start(2),"maker use missing");
+  for(const [group,picture] of [["meals","Lunch"],["time","Wait"]]){
+    const point=take(s,group);
+    assert.equal(view(point).choices[0][1],picture);
+    const guess=take(point,"point");
+    assert.match(view(guess).words,/Do you mean a break\?/);
+    assert.equal(guess.ending,undefined);
+    for(const state of [point,guess]) {
+      const next=take(state,"again");
+      assert.equal(next.step,"missing");
+      assert.equal(next.clue,undefined);
+    }
+    assert.match(view(take(guess,"open")).words,/doesn’t assume/);
+    assert.match(view(take(guess,"rest")).words,/knows you want a break/);
+  }
+});
