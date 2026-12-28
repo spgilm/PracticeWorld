@@ -33,19 +33,18 @@ test("shortcuts can be turned off and stay off",async({page})=>{
   await expect(page.locator("dialog.shortcuts-list")).toHaveCount(0);
 });
 
-test("high contrast, spacing and the reading font are saved, and the font downloads only when chosen",async({page})=>{
+test("high contrast, spacing and the reading font are saved, and the readable font loads for everyone",async({page})=>{
+  // Atkinson Hyperlegible is everyone's font since the one look (styles/12-one-look.css), so it loads on the first visit.
   const fonts=[];
   page.on("request",r=>{ if(/atkinson/.test(r.url())) fonts.push(r.url()); });
   await page.goto(url);
-  await page.waitForTimeout(300);
-  expect(fonts).toEqual([]);
+  await expect.poll(()=>fonts.length).toBeGreaterThan(0);
   await openSettings(page);
   const prefs=page.locator("#play-preferences");
   await prefs.locator("#practice-theme").selectOption("contrast");
   await prefs.locator("#setting-letters").selectOption("letters-wide");
   await prefs.locator("#setting-lines").selectOption("lines-wider");
   await prefs.getByRole("checkbox",{name:"Reading-friendly font"}).check();
-  await expect.poll(()=>fonts.length).toBeGreaterThan(0);
   await page.reload();
   await expect(page.locator("html")).toHaveClass(/theme-contrast/);
   await expect(page.locator("body")).toHaveClass(/letters-wide/);
