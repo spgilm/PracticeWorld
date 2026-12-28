@@ -41,3 +41,21 @@ test("nothing jumps while the app starts",async({page})=>{
   // 0.1 is what counts as good for a web page. It was 0.35.
   expect(jumps.reduce((sum,[value])=>sum+value,0),JSON.stringify(jumps)).toBeLessThan(0.05);
 });
+
+test("Karaoke night has a working first tap, preserves the song choices through Talk and answers every turn",async({browser})=>{
+  test.setTimeout(120000);
+  const timing=require("../scripts/trip-timing.js");
+  const {phone,visit}=require("../scripts/startup-report.js");
+  const context=await phone(browser);
+  try{
+    for(const kind of ["cold","warm"]){
+      const sample=(await visit(context,timing.measure)).more;
+      expect(sample.lost,"Talk lost the pending song choice on the "+kind+" visit").toBeFalsy();
+      expect(sample.turns).toHaveLength(14);
+      expect(sample.turns.at(-1).available).toEqual(["next"]);
+      const rows=timing.report([sample],kind,(name,ms)=>name+": "+ms.join(", "));
+      expect(rows[0]).toContain("1 of 1 complete");
+      console.log(rows.join("\n"));
+    }
+  }finally{await context.close();}
+});

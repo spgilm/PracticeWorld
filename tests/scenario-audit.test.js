@@ -192,3 +192,79 @@ test("changing a bus outing is a changed plan, not an unresolved decision", () =
   assert.equal(deferred.outcomeId, "later");
   assert.match(deferred.text, /kept the trip decision open/);
 });
+
+const reviews=require("../scripts/scenario-reviews.js"), {defaults}=require("../scripts/scenario-audit.js");
+
+test("the nearest blocked entrance has a shortest playable path even when a longer one was written first",()=>{
+  const graph=fork();
+  graph.nodes.start.choices[1].next="done";
+  graph.nodes.start.choices.unshift(choice("long-way","detour"));
+  graph.nodes.detour={text:"A detour.",choices:[choice("come-back","gate",{sets:"own"}),stop("detour-stop")]};
+  const {witnesses}=auditGraph(graph);
+  const blocked=witnesses.find(w=>w.target==="help");
+  assert.deepEqual(blocked.path,["by-myself"]);
+  assert.equal(blocked.node,"gate");
+  assert.equal(blocked.step,"ask");
+  assert.equal(blocked.reason,"needs support");
+  assert.ok(witnesses.some(w=>w.kind==="variants"&&w.reason==="needs support"));
+  assert.throws(()=>requireCoverage(graph),/help via by-myself at gate → ask \(needs support\)/);
+});
+
+test("the conflicting choice is named separately from the path to it",()=>{
+  const graph=fork();
+  graph.nodes.gate.choices[0].sets="support";
+  assert.throws(()=>auditGraph(graph),/by-myself at gate → finish \(own conflicts with support\)/);
+});
+
+test("a changed claim, elapsed time or missing second reading reopens the check",()=>{
+  const trip=require("../src/power-out.js"), current=reviews.claimStatus();
+  assert.equal(current.status,"matches reviewed wording");
+  assert.match(current.source,/cdc\.gov/);
+  assert.notEqual(current.author,current.reader);
+  const altered=(before,after)=>({...trip,view(state){
+    const view=trip.view(state);
+    return {...view,words:view.words.replace(before,after)};
+  }});
+  for (const [before,after] of [["four hours","four minutes"],["a night","a minute"]]){
+    const review=reviews.claimStatus(altered(before,after));
+    assert.equal(review.status,"stale");
+    assert.equal(review.stale.length,6);
+  }
+  assert.equal(reviews.claimStatus(trip,{...current,reader:current.author}).status,"pending");
+  assert.equal(reviews.claimStatus(trip,{...current,second:""}).status,"pending");
+});
+
+test("an unanswered travel question stays open through converging paths until the person decides",()=>{
+  const graph=D.build("skill-bus-late"), check=()=>reviews.questionStatus(graph,reviews.busQuestion,defaults).contradiction;
+  assert.equal(check(),null);
+  const altered=structuredClone(graph);
+  altered.nodes.later.text="Your route is confirmed.";
+  const bad=reviews.questionStatus(altered,reviews.busQuestion,defaults).contradiction;
+  assert.equal(bad.node,"later");
+  assert.equal(bad.path.length,3);
+  assert.match(bad.path.at(-1),/defer$/);
+  const changed=structuredClone(graph);
+  changed.nodes.alternative.choices.find(c=>c.id==="alternative-defer").next="changed";
+  const contradiction=reviews.questionStatus(changed,reviews.busQuestion,defaults).contradiction;
+  assert.equal(contradiction.node,"changed");
+  assert.equal(contradiction.path.at(-1),"alternative-defer");
+  const feedback=structuredClone(graph);
+  feedback.nodes.check.choices.find(c=>c.id==="check-defer").feedback="You chose a route.";
+  assert.equal(reviews.questionStatus(feedback,reviews.busQuestion,defaults).contradiction.step,"check-defer");
+});
+
+test("a desk picture needs an explicit earlier moment when the ending says Sofia is in the water",()=>{
+  const words="Sofia is in the water.", earlier={scene:"desk",cue:"Later,",label:"Earlier, handing over the note."};
+  assert.equal(reviews.sceneStatus(words,"desk",earlier).status,"mismatch");
+  assert.equal(reviews.sceneStatus(words,"water").status,"consistent");
+  assert.equal(reviews.sceneStatus("Later, "+words,"desk",{...earlier,label:""}).status,"mismatch");
+  assert.equal(reviews.sceneStatus("Later, "+words,"desk",earlier).status,"earlier moment");
+  const report=reviews.reviews(defaults);
+  assert.deepEqual(report.facts.filter(r=>r.status!=="matches reviewed wording"),[],"Stale or pending claim. Read the source and request a second reading.");
+  assert.deepEqual(report.questions.filter(q=>q.contradiction),[]);
+  assert.ok(report.pictures.length);
+  for(const review of report.pictures){
+    assert.equal(review.status,"earlier moment");
+    assert.match(review.label,/Sofia hands over her note/);
+  }
+});

@@ -1,3 +1,23 @@
+# Try it together
+
+Choose the [one-sheet try-out with pictures](Try_it_together.pdf) or the [15-minute version](#a-15-minute-try-out-with-a-self-advocate). Both are optional. Let the person choose the device, settings and how to communicate. Offer to read aloud. Keep Talk and Quiet space within reach.
+
+## Short paper option, also in words
+
+"Would you like to try the app with me?" Yes, no or maybe later. Begin only with a clear yes. Agree on a way to say stop and a way to ask for help. The sheet has **STOP** and **HELP** to point to. Wait for the person's signal, accept a change and stop immediately when asked.
+
+"Pick one, two or none." Point to the pictures, sign, speak or use a talker. Any order is fine. The person can change their mind. Find the titles with Find something or use Play and, if needed, See more.
+
+- **Fly a kite** in Adventures. Pick a spot.
+- **Memory match** in Games. Turn over a card.
+- **Karaoke night** in Adventures. Choose where to be.
+
+"What got in the way?" Offer the choices "I could not find a button", "The words were unclear", "The picture did not match", "Something else" and "Skip". Ask separately before writing. With permission, use the two lines for the activity, public button or step and the barrier. For example, "Fly a kite, Open field, the label was too small."
+
+After a change, offer the same action again only with fresh permission. The last line is for what changed in the app. No follow-up is required. Leaving the whole sheet blank is fine.
+
+**Stop here for the short version.** No names, private details, account, upload or issue. The person keeps or discards the paper. The longer guide below is a separate option.
+
 # A 15-minute try-out with a self-advocate
 
 One page. Print it or keep it open. The person is the expert, and the app is what's being tested.

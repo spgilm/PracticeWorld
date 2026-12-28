@@ -9,8 +9,8 @@ const catalog = require("./scenario-catalog.js");
 
 const defaults = Object.freeze({ nodes: 1000, states: 20000, depth: 64 });
 const sorted = set => [...set].sort();
-const edgeKey = (node, choice, index, way = 0) => JSON.stringify([node, choice.id || index, ...(way ? [way] : [])]);
-const variantKey = (node, index) => JSON.stringify([node, index]);
+const paths = require("./scenario-paths.js");
+const { keyOf: edgeKey, variant: variantKey } = paths;
 
 /** Enumerate actual available edges from node + fact state, not just links in the document. */
 function auditGraph(graph, overrides = {}) {
@@ -65,7 +65,15 @@ function auditGraph(graph, overrides = {}) {
       if (response >= 0) responses.add(variantKey(edge, response));
       engine.responses(choice).forEach((_, way) => {
         edges.add(edgeKey(state.node, choice, choice.index, way));
-        const range = visit(engine.select(graph, state, choice.index, way), atDepth + 1);
+        let next;
+        try {
+          next = engine.select(graph, state, choice.index, way);
+        } catch (error) {
+          if (!/Conflicting scenario facts/.test(error.message)) throw error;
+          const { contradiction } = paths.trace(graph, limit);
+          throw Error(error.message + ": " + graph.id + " · " + paths.describe(contradiction));
+        }
+        const range = visit(next, atDepth + 1);
         min = Math.min(min, 1 + range.min);
         max = Math.max(max, 1 + range.max);
       });
@@ -100,6 +108,7 @@ function auditGraph(graph, overrides = {}) {
     variants: sorted(variants),
     responses: sorted(responses),
     missing,
+    witnesses: Object.values(missing).some(items => items.length) ? paths.explain(graph, missing, limit) : [],
     withoutExplicitExit: sorted(withoutExplicitExit)
   };
 }
@@ -107,7 +116,10 @@ function auditGraph(graph, overrides = {}) {
 /** A structurally reachable edge or conditional text is not adequate if it can never occur in play. */
 function requireCoverage(graph, report = auditGraph(graph)) {
   for (const [kind, items] of Object.entries(report.missing)) {
-    if (items.length) throw Error("Unreachable " + kind + ": " + graph.id + " " + items.join(", "));
+    if (items.length) {
+      const lines = report.witnesses.filter(w => w.kind === kind).map(w => w.target + " via " + paths.describe(w));
+      throw Error("Unreachable " + kind + ": " + graph.id + " " + lines.join(", "));
+    }
   }
   if (graph.schemaVersion === 1 && report.withoutExplicitExit.length) throw Error("Missing voluntary exit: " + graph.id);
   return report;
@@ -134,6 +146,7 @@ function inventory() {
     .map(entry => ({ id: entry.id, missing: entry.original.missing }));
   return {
     reportVersion: 1,
+    reviews: require("./scenario-reviews.js").reviews(defaults),
     limits: defaults,
     entries,
     totals: {

@@ -57,3 +57,46 @@ test("the answer can be read without the picture",()=>{
   assert.match(L.answer({ask:asks[0],seen:{title:"",words:"",areas:[],focus:""},said:["Couldn't press it"]}),/\*\*Couldn't press it\*\*/);
   assert.match(L.answer({ask:asks[0],seen:{title:"",words:"",areas:[],focus:"",asked:["No, thanks.","Sure."]},said:[]}),/to read: “No, thanks\.” · “Sure\.”/);
 });
+
+test("live evidence needs the requested commit, and the workflow cannot pass for it", () => {
+  const commit="1a".repeat(20), old="3f".repeat(20);
+  const item={picture:"old", open:"tile:karaoke",live:true,expected:commit};
+  const {asks,wrong}=L.clean([item,{...item,picture:"short",expected:commit.slice(0,7)},{...item,picture:"copy",live:false}]);
+  assert.equal(wrong.length,2);
+  const view={ask:asks[0],seen:{areas:[]},said:[],from:L.source(true,"https://practiceworld.onrender.com",old),commit:old};
+  assert.match(L.answer(view),/Pending/);
+  assert.ok(L.answer(view).includes(commit)&&L.answer(view).includes(old));
+  assert.equal(L.pending({...item,live:false},commit),true);
+  assert.doesNotMatch(L.answer({...view,commit,from:L.source(true,"https://practiceworld.onrender.com",commit)}),/Pending/);
+  assert.match(L.answer({...view,commit,incomplete:true}),/incomplete/);
+});
+
+test("a pair reserves two distinct pictures and keeps the same steps, viewport and display choices",()=>{
+  const item={picture:"cafe",open:"tile:karaoke",pair:"power-chair",width:320,contrast:true,larger:true,press:["[data-tap=hall]","key:Tab"]};
+  const {asks,wrong}=L.clean([item,{...item,picture:"no",mobility:"walker"},{picture:"cafe-power-chair",open:"tile:ride-bus"}]);
+  assert.equal(wrong.length,2);
+  const [a,b]=L.expand(asks[0]);
+  assert.deepEqual({...a,picture:"cafe-power-chair",mobility:"power-chair"},b);
+  assert.equal(L.clean(Array.from({length:7},(_,i)=>({...item,picture:"p"+i}))).asks.length,6);
+  assert.equal(L.clean([{...item,press:["key:a"]}]).asks.length,0);
+  const same={actions:[["next","Next round"]]},first={actions:[["stay","Stay"],["go","Walk over"]]};
+  const other={actions:[["go","Go over"]]};
+  const trace=[first,same], alt=[other,same];
+  assert.deepEqual(L.compare(trace,trace),[]);
+  const changes=L.compare(trace,alt);
+  assert.equal(changes.length,2);assert.match(changes[0],/stay.*missing/);assert.match(changes[1],/Walk over.*Go over/);
+  assert.match(L.compare(trace,[first])[0],/only one/);
+  assert.match(L.paired([{ask:a,seen:{trace}},{ask:b,seen:{trace:alt}}]),/Review On opening/);
+  assert.match(L.paired([{ask:a,seen:{trace},commit:"a"},{ask:b,seen:{trace},commit:"b"}]),/Pending/);
+  assert.match(L.paired([]),/incomplete/);
+});
+
+test("a replay uses authored IDs, the actual completed path and focus after each key",()=>{
+  const [ask]=L.clean([{picture:"quiet",open:"tile:karaoke",width:320,larger:true,press:["[data-tap=hall]","key:Tab","key:Enter"]}]).asks;
+  const trace=[{action:"open"},{action:"hall"},{action:"key:Tab",key:true,focus:"next"},{action:"key:Enter (next)",key:true,focus:"stay"}];
+  const report=L.answer({ask,seen:{trace,areas:[]},said:[]});
+  assert.deepEqual(JSON.parse(report.match(/Replay in ask.json with `([^`]+)`/)[1]),ask);
+  assert.match(report,/Completed actions: `hall` → `key:Tab` → `key:Enter \(next\)`/);
+  assert.match(report,/Step 2 · key:Tab · focus on next/);
+  assert.match(report,/Step 3 · key:Enter \(next\) · focus on stay/);
+});

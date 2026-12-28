@@ -157,41 +157,77 @@ async function taps(browser) {
   return rows;
 }
 
-(async () => {
-  const browser = await chromium.launch(),
-    first = [],
-    again = [];
+/** Use an isolated context for each cold/warm pair. A failed first visit cannot establish a warm baseline. */
+async function trips(browser) {
+  const timing = require("./trip-timing.js"),
+    cold = [],
+    warm = [];
   for (let i = 0; i < rounds; i++) {
     const context = await phone(browser);
-    first.push(await visit(context));
-    again.push(await visit(context));
-    await context.close();
+    try {
+      for (const samples of [cold, warm]) {
+        const sample = (await visit(context, timing.measure)).more;
+        samples.push(sample);
+        if (sample.lost) break;
+      }
+    } catch (error) {
+      (cold.length === i ? cold : warm).push({ error: String(error.message).split("\n")[0].slice(0, 150) });
+    } finally {
+      if (warm.length === i) warm.push({ error: "First visit incomplete." });
+      await context.close();
+    }
   }
-  const of = (list, key) => list.map(x => x[key]);
-  console.log(
-    [
-      `## Home on a slow phone, ${rounds} times`,
-      "",
-      "| | Middle | Range |",
-      "|---|---|---|",
-      line("First visit: Home can be used", of(first, "ready"), "ms"),
-      line("First visit: files asked for", of(first, "asked"), "files"),
-      line("First visit: downloaded", of(first, "size"), "KB"),
-      line("Second visit: Home can be used", of(again, "ready"), "ms"),
-      line("Second visit: downloaded", of(again, "size"), "KB"),
-      "",
-      `## From a tap in Find something to the first choice, ${rounds} times`,
-      "",
-      "| | Middle | Range |",
-      "|---|---|---|",
-      ...(await choices(browser)),
-      "",
-      "## What one tap makes again",
-      "",
-      "| Tap | New elements | Made and thrown away | Elements there | Until the next picture |",
-      "|---|---|---|---|---|",
-      ...(await taps(browser))
-    ].join("\n")
-  );
-  await browser.close();
-})();
+  return [
+    "## Karaoke night on the same slow phone",
+    "",
+    "A fresh context per pair, then a repeat visit. Only complete paths count. Talk time excludes time on the board. Slowest means the single longest redraw across the complete visits.",
+    "",
+    "| Visit and transition | Middle or result | Range or details |",
+    "|---|---|---|",
+    ...timing.report(cold, "First", line),
+    ...timing.report(warm, "Repeat", line),
+    ""
+  ];
+}
+
+module.exports = { phone, visit, trips };
+if (require.main === module)
+  (async () => {
+    const browser = await chromium.launch(),
+      first = [],
+      again = [];
+    for (let i = 0; i < rounds; i++) {
+      const context = await phone(browser);
+      first.push(await visit(context));
+      again.push(await visit(context));
+      await context.close();
+    }
+    const of = (list, key) => list.map(x => x[key]);
+    console.log(
+      [
+        `## Home on a slow phone, ${rounds} times`,
+        "",
+        "| | Middle | Range |",
+        "|---|---|---|",
+        line("First visit: Home can be used", of(first, "ready"), "ms"),
+        line("First visit: files asked for", of(first, "asked"), "files"),
+        line("First visit: downloaded", of(first, "size"), "KB"),
+        line("Second visit: Home can be used", of(again, "ready"), "ms"),
+        line("Second visit: downloaded", of(again, "size"), "KB"),
+        "",
+        `## From a tap in Find something to the first choice, ${rounds} times`,
+        "",
+        "| | Middle | Range |",
+        "|---|---|---|",
+        ...(await choices(browser)),
+        "",
+        ...(await trips(browser)),
+        "## What one tap makes again",
+        "",
+        "| Tap | New elements | Made and thrown away | Elements there | Until the next picture |",
+        "|---|---|---|---|---|",
+        ...(await taps(browser))
+      ].join("\n")
+    );
+    await browser.close();
+  })();

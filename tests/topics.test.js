@@ -48,3 +48,27 @@ test("Beat maker comes before writing a melody one note at a time",()=>{
   const hobbies=T.find("hobbies").tiles.map(T.idOf);
   assert.ok(hobbies.indexOf("music-maker")<T.SHOWN); assert.ok(hobbies.indexOf("music")>=T.SHOWN);
 });
+
+const baseline = require("../scripts/activity-list.js");
+test("activity IDs, names, pages, doors and staff starting points match the reviewed list", () => {
+  assert.deepEqual(baseline.text().split("\n"), fs.readFileSync(baseline.FILE, "utf8").split("\n"),
+    "Restore missing entries. For a deliberate change, review the diff from node scripts/activity-list.js.");
+});
+
+test("removing a tile together with its door, moving it, renaming it and changing only its argument are all visible", () => {
+  const before = baseline.menu(), links = baseline.doors();
+  const change = all => baseline.menu({...T, all},links);
+  const pages = structuredClone(T.all);
+  pages[0].tiles = pages[0].tiles.filter(item => T.idOf(item)!=="cook-along");
+  links.delete("cook-along");
+  assert.notDeepEqual(change(pages),before);
+  links.set("cook-along",baseline.doors().get("cook-along"));
+  pages[1].tiles.push("cook-along");
+  assert.notDeepEqual(change(pages),before);
+  links.get("daily-laundry").label = "Wash it";
+  assert.notDeepEqual(change(T.all),before);
+  links.get("daily-laundry").label = "Do laundry";
+  assert.deepEqual(change(T.all),before);
+  links.get("daily-laundry").target = links.get("daily-tidy").target;
+  assert.notDeepEqual(change(T.all),before);
+});

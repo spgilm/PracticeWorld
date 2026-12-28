@@ -95,3 +95,13 @@ test("Andre can ask for just the sign-in page, decide about saving and end the h
   assert.match(nodes.saved.text,/all I need today/);
   assert.doesNotMatch(JSON.stringify(nodes),/only Andre’s thumb|won’t need you/);
 });
+
+test("a course still reaching the same number must reach the same situation too",()=>{
+  const {opening,walks}=require("../scripts/activity-list.js");
+  const lift=require("../src/elevator.js"), index=walk.for("emergency-prep").round;
+  const changed={...lift,rides:[...lift.rides].reverse()};
+  assert.equal(changed.start(index).round,index);
+  assert.notEqual(opening(changed,index),opening(lift,index));
+  assert.notEqual(opening({...lift,start:r=>({round:r,step:"inside"})},index),opening(lift,index));
+  assert.equal(walks().length,Object.keys(walk.courses).length);
+});

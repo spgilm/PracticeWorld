@@ -132,3 +132,33 @@ test("the repository stays under the 50 MB that the free file service takes", ()
   // Past the limit, jsDelivr refuses every file. Recordings and photos would come from Render, which has a monthly limit.
   assert.ok(bytes < 47e6, (bytes / 1e6).toFixed(1) + " MB. Media is the biggest part.");
 });
+
+test("first-use gzip deltas include indirect bundles once, even when two parents need them", () => {
+  const group=(id,sent,...needs)=>({id,sent,needs});
+  const before=[group("picture",100,"a"),group("a",20,"base"),group("base",5)];
+  const after=[group("picture",100,"a","b"),group("a",20,"base"),group("base",5),group("b",14,"base")];
+  assert.deepEqual(M.firstUse(after,"picture"),{ids:["base","a","b","picture"],bytes:139});
+  assert.deepEqual(M.compare(before,after).find(r=>r.id==="picture"),
+    {id:"picture",before:125,after:139,delta:14,added:["b"],removed:[]});
+  assert.match(M.report(after,before),/picture: 139 → 125 \(-14\) -b/);
+  assert.equal(M.compare(before,[...before.slice(0,2),group("base",6)]).find(r=>r.id==="picture").delta,1);
+  assert.throws(()=>M.firstUse([group("a",5,"b")],"a"),/Missing group size/);
+  assert.throws(()=>M.firstUse([group("a",5,"a")],"a"),/Circular/);
+  const current=M.snapshot();
+  assert.deepEqual(M.compare(current,current),[]);
+});
+
+test("a missing response or lost choice can never improve the timing report",()=>{
+  const {itinerary,report}=require("../scripts/trip-timing.js"),route=itinerary();
+  assert.equal(route.length,15);
+  assert.deepEqual(route[1].ids,["slow","fast","funny"]);
+  assert.equal(route.at(-1).step,"done");
+  assert.throws(()=>itinerary(["hall","funny"]),/Route changed/);
+  const one={first:100,talk:12,back:30,turns:route.slice(1).map(({step,key,ids},i)=>({step,pressed:key,available:ids,round:1,ms:i===2?789:20}))};
+  const result=report([one,{lost:true},{...one,turns:[]},{...one,talk:undefined},{error:"Blank screen"}],"Cold",
+    (label,values)=>label+" "+values.join(",")).join("\n");
+  assert.match(result,/1 of 5 complete.*1 lost choices, 3 incomplete/);
+  assert.match(result,/Both Talk transitions 42/);
+  assert.match(result,/nia · 789 ms.*drink/);
+  assert.doesNotMatch(report([{lost:true}],"Cold").join(" "),/ms/);
+});

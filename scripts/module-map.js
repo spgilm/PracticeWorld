@@ -3,6 +3,8 @@
  * Writes docs/MODULE_MAP.md: which files load at the start, which wait for a screen, what each group needs and how big it is
  * (roadmap items 475, 483 and 484). The budgets in scripts/budgets.json keep a group from growing without anyone noticing.
  *   node scripts/module-map.js             write the page
+ *   node scripts/module-map.js --snapshot > before.json    save compressed group sizes
+ *   node scripts/module-map.js --compare before.json       show first-use differences
  *   node scripts/module-map.js --budgets   also set new budgets: today's size and 15% more. Say why in the commit.
  */
 const fs = require("node:fs");
@@ -71,8 +73,85 @@ function text() {
   );
   return lines.join("\n");
 }
-module.exports = { FILE, BUDGETS, sizes, text };
-if (require.main === module) {
+/** Snapshot each lazy bundle separately, so a shared dependency costs its compressed size just once. */
+function snapshot() {
+  const { lazy, needs } = require("../src/loader.js");
+  const { groups } = require("./bundle.js").plan(root);
+  const read = file => fs.readFileSync(path.join(root, file), "utf8");
+  const compressed = text => zlib.gzipSync(text).length;
+  return Object.entries(lazy)
+    .filter(([id]) => !SOUND.includes(id))
+    .map(([id, files]) => {
+      const sent = groups.includes(id)
+        ? compressed(content(root, { path: "src/bundles/" + id + ".js", files }, read))
+        : files.reduce((bytes, file) => bytes + compressed(read(file)), 0);
+      return { id, needs: needs[id] || [], sent };
+    });
+}
+
+/** How many compressed bytes does a first visit pull in, before optional recordings or story packs? */
+function firstUse(groups, name) {
+  const byId = new Map(groups.map(g => [g.id, g])),
+    included = new Set(),
+    visiting = new Set();
+  function add(id) {
+    if (included.has(id)) return;
+    if (visiting.has(id)) throw Error("Circular dependency: " + id);
+    const group = byId.get(id);
+    if (!group || !Number.isSafeInteger(group.sent) || group.sent < 0) throw Error("Missing group size: " + id);
+    visiting.add(id);
+    for (const other of group.needs) add(other);
+    visiting.delete(id);
+    included.add(id);
+  }
+  add(name);
+  return { ids: [...included], bytes: [...included].reduce((n, id) => n + byId.get(id).sent, 0) };
+}
+
+/** Compare before and after separately. Removing one of two paths to a group saves no bytes. */
+function compare(before, after) {
+  const a = new Set(before.map(g => g.id)),
+    b = new Set(after.map(g => g.id)),
+    rows = [];
+  for (const id of [...new Set([...a, ...b])].sort()) {
+    const empty = { ids: [], bytes: 0 };
+    const old = a.has(id) ? firstUse(before, id) : empty,
+      now = b.has(id) ? firstUse(after, id) : empty;
+    const added = now.ids.filter(name => !old.ids.includes(name)),
+      removed = old.ids.filter(name => !now.ids.includes(name));
+    const delta = now.bytes - old.bytes;
+    if (delta || added.length || removed.length) rows.push({ id, before: old.bytes, after: now.bytes, delta, added, removed });
+  }
+  return rows;
+}
+
+/** Print byte counts with signs, including downstream groups affected by a dependency change. */
+function report(before, after) {
+  const rows = compare(before, after);
+  return [
+    "First use in gzip bytes (each required group once). Excludes startup, optional recordings and individual story packs.",
+    ...rows.map(
+      r =>
+        r.id +
+        ": " +
+        r.before +
+        " → " +
+        r.after +
+        " (" +
+        (r.delta > 0 ? "+" : "") +
+        r.delta +
+        ")" +
+        r.added.map(id => " +" + id).join("") +
+        r.removed.map(id => " -" + id).join("")
+    ),
+    ...(rows.length ? [] : ["No first-use changes."])
+  ].join("\n");
+}
+module.exports = { FILE, BUDGETS, sizes, text, snapshot, firstUse, compare, report };
+/** Reading a comparison must never rewrite the map or the size limits. */
+function writeMap() {
+  if (process.argv[2] === "--snapshot") return console.log(JSON.stringify(snapshot(), null, 2));
+  if (process.argv[2] === "--compare") return console.log(report(JSON.parse(fs.readFileSync(process.argv[3], "utf8")), snapshot()));
   fs.writeFileSync(FILE, text());
   if (process.argv.includes("--budgets")) {
     const room = n => Math.ceil((n * 1.15) / 500) * 500;
@@ -80,3 +159,4 @@ if (require.main === module) {
   }
   console.log("Wrote docs/MODULE_MAP.md");
 }
+if (require.main === module) writeMap();
