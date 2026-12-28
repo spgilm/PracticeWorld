@@ -42,11 +42,11 @@ Use the existing fictional routes in both directions. Compare the sign, destinat
 
 [elevator.js](../../../src/elevator.js) · [ui-elevator.js](../../../src/ui-elevator.js)
 
-- [ ] **536. One elevator is closed.** Choose the working car or ask for another accessible route. The closed car never opens.
-- [ ] **537. Two sets of doors.** Use a front or rear exit cue at the library. The picture and words identify the same open side.
-- [ ] **538. Going to parking.** Add a return leg from the clinic to P. The lobby can pass without ending the ride.
-- [ ] **539. A button I cannot reach.** Point to the floor on a card and ask another rider to press it. Only the requested floor lights up.
-- [ ] **540. My friend is still downstairs.** When one person fits, confirm where to reunite or wait together. The friend appears only after their own ride.
+- [x] **536. One elevator is closed.** Choose the working car or ask for another accessible route. The closed car never opens.
+- [x] **537. Two sets of doors.** Use a front or rear exit cue at the library. The picture and words identify the same open side.
+- [x] **538. Going to parking.** Add a return leg from the clinic to P. The lobby can pass without ending the ride.
+- [x] **539. A button I cannot reach.** Point to the floor on a card and ask another rider to press it. Only the requested floor lights up.
+- [x] **540. My friend is still downstairs.** When one person fits, confirm where to reunite or wait together. The friend appears only after their own ride.
 
 ## Where to extend coverage
 

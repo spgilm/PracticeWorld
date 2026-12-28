@@ -44,3 +44,24 @@ test("when it stops: help, a talk board and staying inside, all by keyboard",asy
   await expect(screen.getByText("call 911")).toBeVisible();
   await expect(screen.locator(".kit-sources a")).toHaveAttribute("href",/nyc\.gov/);
 });
+
+test("down to parking: the closed car, going first, a card for the button and the lobby going by (536–540)",async ({page})=>{
+  const screen=page.locator("dialog.elevator[open]"), say=screen.locator(".hobby-say"), tap=id=>screen.locator('[data-tap="'+id+'"]').tap();
+  await screen.locator(".trip-rounds summary").tap();
+  await screen.getByRole("button",{name:"Down to parking"}).tap();
+  await tap("left");
+  await expect(say).toHaveText("That one is closed. It won’t open.");
+  await expect(screen.getByRole("button",{name:"Read the sign"})).toBeVisible();
+  for(const id of ["right","down"]) await tap(id);
+  await expect(say).toContainText("Kofi can’t fit");
+  for(const id of ["go","in","card"]) await tap(id);
+  await expect(say).toHaveText("Mei presses P. Only P lights up.");
+  await tap("ride");
+  await tap("off");
+  await expect(say).toContainText("Parking is P, one more floor down");
+  await tap("stay");
+  await expect(screen.locator('.hobby-stage [data-person="Kofi"]')).toHaveCount(0);
+  await tap("off");
+  await expect(say).toContainText("Kofi comes out of the next elevator");
+  await expect(screen.locator('.hobby-stage [data-person="Kofi"]')).toHaveCount(1);
+});

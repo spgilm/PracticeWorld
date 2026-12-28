@@ -29,6 +29,40 @@ function openElevator(round) {
     const out = { id: "off", name: "Get out on floor " + v.floor, tag: "Get out", x: 30, y: 60, w: 250, h: 370, ty: 392 },
       into = { id: "in", name: "Get in", tag: "Get in", x: 246, y: 60, w: 230, h: 370, ty: 392 };
     const floor = (id, x, y) => ({ id, name: "Floor " + id + ", " + E.floors[id], tag: id, x, y, w: 129, h: 104 });
+    // The ride to parking (536–540) has its own choices on the same parts of the picture.
+    if (v.ride.parking) {
+      const car = (id, name, tag) => ({ id, name, tag, x: 246, y: 60, w: 230, h: 370, ty: 392 });
+      switch (state.step) {
+        case "cars":
+          return state.asked
+            ? [
+                car("right", "Use the right elevator", "Right one"),
+                { id: "ramp", name: "Take the ramp by the east door", tag: "Ramp", x: 496, y: 60, w: 218, h: 370, ty: 392 }
+              ]
+            : [
+                { id: "left", name: "Use the closed elevator", tag: "Closed", x: 8, y: 60, w: 226, h: 150, ty: 150 },
+                car("right", "Use the right elevator", "Right one"),
+                { id: "ask", name: "Ask Omar about another way", tag: "Ask", x: 496, y: 60, w: 218, h: 370, ty: 392 }
+              ];
+        case "door":
+          return [
+            car("go", "Go first, and meet Kofi by the doors on floor P", "Go first"),
+            { id: "together", name: "Wait with Kofi for the next one", tag: "Together", x: 6, y: 190, w: 236, h: 240, tx: 124, ty: 392 }
+          ];
+        case "reach":
+          return [
+            { id: "card", name: "Point to P on my card and ask Mei", tag: "Card", x: 284, y: 60, w: 154, h: 370, ty: 392 },
+            { id: "ask", name: "Ask Mei to press P", tag: "Ask Mei", x: 30, y: 60, w: 250, h: 370, ty: 392 }
+          ];
+        case "lit":
+          return [{ id: "ride", name: "Ride down", tag: "Ride", x: 284, y: 60, w: 154, h: 370, ty: 392 }];
+        case "pass":
+          return [
+            { id: "stay", name: "Stay in", tag: "Stay", x: 285, y: 90, w: 150, h: 340, ty: 392 },
+            { ...out, name: "Get out at the lobby" }
+          ];
+      }
+    }
     switch (state.step) {
       case "call":
         return [
@@ -72,7 +106,8 @@ function openElevator(round) {
       case "help":
         return [{ id: "wait", name: "Wait inside", tag: "Wait", x: 16, y: 100, w: 424, h: 330, ty: 392 }];
       case "arrive":
-        return [out];
+        // At the library the door behind the player opens (537), so that is where to get out.
+        return [v.ride.rear && !v.ride.stuck ? { ...out, tag: "Out", x: 284, y: 36, w: 154, h: 394, tx: 361 } : out];
       case "done":
         return [{ ...into, id: "next", name: v.last ? "Ride again" : "Try the next ride", tag: v.last ? "Again" : "Next" }];
     }
@@ -147,11 +182,14 @@ function openElevator(round) {
           );
         })
         .join("");
-    return (
+    const ground =
       box(0, 0, 720, 350, WALL[v.floor]) +
       box(0, 340, 720, 12, "#8a7a66") +
       box(0, 350, 720, 86, "#b9a58c") +
-      box(236, 52, 248, 292, "#566a79", 'rx="6"') +
+      box(236, 52, 248, 292, "#566a79", 'rx="6"');
+    if (v.ride.parking) return parkingHall(v, ground, car, open, plate);
+    return (
+      ground +
       display(298, 3, (open ? (v.up ? "▲ " : "▼ ") : "") + here) +
       car +
       crowd +
@@ -161,17 +199,62 @@ function openElevator(round) {
       hobbyPlay.person("Player", 78, 412, 222)
     );
   }
+  /**
+   * The hall for the ride to parking (536, 540). The left car is closed and stays shut. Kofi waits with the player, and
+   * only comes into the picture on floor P after his own ride.
+   */
+  function parkingHall(v, ground, car, open, plate) {
+    const { step, together, asked } = state,
+      closed =
+        box(14, 66, 210, 276, "#566a79", 'rx="6"') +
+        halves(24, 76, 190, 262, false) +
+        tripArt.sign(
+          "Closed.",
+          box(48, 120, 142, 56, "#c62f2f", 'rx="8" stroke="#fff" stroke-width="4"') + text(119, 158, 30, "Closed", "#fff")
+        );
+    const atP = step === "done",
+      // Who is in the car: Mei and Lee leave room for one; after waiting, the next car has Mei and room for two.
+      inside =
+        step === "door"
+          ? people([
+              ["Mei", 300, 326, 190],
+              ["Lee", 420, 326, 192]
+            ])
+          : step === "room"
+            ? people([["Mei", 300, 326, 190]])
+            : "",
+      kofi = atP
+        ? together || state.ending === "ramp"
+          ? hobbyPlay.person("Kofi", 170, 412, 228)
+          : hobbyPlay.person("Kofi", 360, 354, 214)
+        : hobbyPlay.person("Kofi", 170, 412, 228);
+    const omar =
+      step === "cars" ? hobbyPlay.person("Omar", 604, 404, 226) + (asked ? tripArt.says("Right one, or the ramp.", 604, 150) : "") : "";
+    return (
+      ground +
+      display(298, 3, (open ? "▼ " : "") + v.floor) +
+      car +
+      inside +
+      halves(250, 66, 220, 276, open || (atP && !together && state.ending !== "ramp")) +
+      (atP ? "" : closed) +
+      (step === "cars" ? omar : plate) +
+      hobbyPlay.person("Player", 78, 412, 222) +
+      kofi
+    );
+  }
   /** Inside, facing the player: the door on the left and the panel on the right. The help button is always there. */
   function inside(v) {
     const { step } = state,
-      open = step === "stop" || step === "arrive",
+      rear = step === "arrive" && v.ride.rear,
+      open = (step === "stop" || step === "arrive" || step === "pass") && !rear,
       asking = step === "stuck",
       // The floor's number stands next to whoever is in the doorway.
       at = step === "stop" || v.ride.stuck ? 206 : 156;
     const number = (id, x, y) =>
       step === "panel"
         ? ""
-        : `<circle cx="${x}" cy="${y}" r="40" fill="${id === v.ride.to ? "#ffdc76" : "#fff"}" ${LINE}/>` + text(x, y + 13, 38, id);
+        : `<circle cx="${x}" cy="${y}" r="40" fill="${id === v.ride.to && step !== "reach" ? "#ffdc76" : "#fff"}" ${LINE}/>` +
+          text(x, y + 13, 38, id);
     const panel =
       box(440, 14, 270, 410, "#e6ecef", 'rx="20" ' + LINE) +
       display(513, 30, v.between ? "– –" : (v.up ? "▲ " : "▼ ") + v.floor) +
@@ -199,6 +282,15 @@ function openElevator(round) {
             : v.ride.stop
               ? hobbyPlay.person("Amina", 277, 384, 212)
               : "";
+    // The ride to parking: Mei by the buttons, Kofi only if he came in the same car (539, 540).
+    const parking = v.ride.parking
+      ? (["reach", "lit", "pass"].includes(step) ? hobbyPlay.person("Mei", step === "pass" ? 258 : 170, 364, 214) : "") +
+        (state.together ? hobbyPlay.person("Kofi", step === "arrive" ? 230 : 290, 380, 210) : "")
+      : "";
+    // 537: the door behind the player opens at the library, so the back wall opens and the player turns to it.
+    const back = rear
+      ? box(296, 40, 128, 300, WALL[v.floor], 'rx="6"') + text(360, 160, 80, v.floor) + text(360, 200, 26, E.floors[v.floor])
+      : "";
     const says = step === "alarm" ? "Practice only" : step === "answer" ? "Where are you?" : step === "help" ? "Help is coming." : "";
     const bubble = says
       ? '<path fill="#fff" stroke="#17344a" stroke-width="5" d="M42 14H402Q420 14 420 32V40L452 52L420 62V70Q420 88 402 88H42Q24 88 24 70V32Q24 14 42 14Z"/>' +
@@ -208,6 +300,7 @@ function openElevator(round) {
       box(0, 0, 720, 356, "#a4b4bf") +
       box(0, 0, 720, 12, "#f7f2df") +
       box(296, 40, 128, 300, "#b1c0c9", 'rx="6"') +
+      back +
       box(0, 356, 720, 80, "#5f6d78") +
       box(24, 52, 264, 304, "#566a79", 'rx="6"') +
       outside +
@@ -215,23 +308,27 @@ function openElevator(round) {
       box(296, 236, 128, 11, "#5b6e7b", 'rx="5"') +
       panel +
       visitor +
-      hobbyPlay.person("Player", 365, 355, 232) +
+      parking +
+      hobbyPlay.person("Player", rear ? 206 : 365, 355, 232) +
       bubble
     );
   }
   /** The picture, the words and the buttons for where the player is now. */
   function show() {
     const v = E.view(state),
-      outside = ["call", "door", "room", "done"].includes(state.step);
+      outside = ["cars", "call", "door", "room", "done"].includes(state.step);
     title.textContent = state.round + 1 + " of " + E.rides.length + " · " + v.ride.title;
-    if (v.last && ["stuck", "alarm", "answer", "help", "arrive", "done"].includes(state.step)) side.append(help, source);
+    if (v.ride.stuck && ["stuck", "alarm", "answer", "help", "arrive", "done"].includes(state.step)) side.append(help, source);
     else [help, source].forEach(x => x.remove());
     if (v.last && state.step === "done") side.append(story);
     else story.remove();
     const message = {
       call: "Can you show me how to get to the " + v.goal + "?",
       room: "I need a little more time, please.",
-      panel: "Can you press " + v.ride.to + " for me, please?"
+      panel: "Can you press " + v.ride.to + " for me, please?",
+      reach: "Can you press P for me, please?",
+      door: v.ride.parking ? "Let’s meet by the doors on floor P." : undefined,
+      cars: "Is there another accessible way to parking?"
     }[state.step];
     draw(title.textContent + ". " + v.words, outside ? hall(v) : inside(v), targets(v), message);
     tell(v.words);

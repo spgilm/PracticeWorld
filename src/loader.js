@@ -361,7 +361,7 @@ const practiceLoader = (() => {
     otherHelper: ["hobbyBase", "tripArt"],
     findGroup: ["hobbyBase", "tripArt"],
     brokenTalker: ["hobbyBase", "tripArt"],
-    elevator: ["hobbyBase"],
+    elevator: ["hobbyBase", "tripArt"],
     laundryTrip: ["hobbyBase"],
     lendMoney: ["hobbyBase", "tripArt"],
     strangeCall: ["hobbyBase"],

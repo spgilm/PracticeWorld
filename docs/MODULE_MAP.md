@@ -63,7 +63,7 @@ Sizes are what a visitor downloads: without comments, and after compression. The
 | **otherHelper** | hobbyBase, tripArt | [other-helper.js](../src/other-helper.js), [ui-other-helper.js](../src/ui-other-helper.js) | 17.3 KB | 6.1 KB |
 | **findGroup** | hobbyBase, tripArt | [find-group.js](../src/find-group.js), [ui-find-group.js](../src/ui-find-group.js) | 16.4 KB | 6.1 KB |
 | **brokenTalker** | hobbyBase, tripArt | [broken-talker.js](../src/broken-talker.js), [ui-broken-talker.js](../src/ui-broken-talker.js) | 15.7 KB | 5.8 KB |
-| **elevator** | hobbyBase | [elevator.js](../src/elevator.js), [ui-elevator.js](../src/ui-elevator.js) | 11.9 KB | 4.6 KB |
+| **elevator** | hobbyBase, tripArt | [elevator.js](../src/elevator.js), [ui-elevator.js](../src/ui-elevator.js) | 17.1 KB | 6.0 KB |
 | **laundryTrip** | hobbyBase | [laundry-trip.js](../src/laundry-trip.js), [ui-laundry-trip.js](../src/ui-laundry-trip.js) | 11.6 KB | 4.5 KB |
 | **lendMoney** | hobbyBase, tripArt | [lend-money.js](../src/lend-money.js), [ui-lend-money.js](../src/ui-lend-money.js) | 8.7 KB | 3.4 KB |
 | **strangeCall** | hobbyBase | [strange-call.js](../src/strange-call.js), [ui-strange-call.js](../src/ui-strange-call.js) | 10.8 KB | 4.3 KB |

@@ -525,7 +525,7 @@ A file named `ui-….js` draws screens. The others hold rules, words or pictures
 
 | File | What it is |
 | --- | --- |
-| [elevator.js](../src/elevator.js) | Three elevator rides at the player's pace: someone comes out, it is full, and it stops. No clock or score. |
+| [elevator.js](../src/elevator.js) | Four elevator rides at the player's pace: someone comes out, it is full, it stops, and a ride to parking where plans change (536–540). No clock or score. |
 | [ui-elevator.js](../src/ui-elevator.js) | Take the elevator: the hall with its buttons, and the inside with its door and panel, by touch or by button. |
 
 ### `laundryTrip`

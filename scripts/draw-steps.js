@@ -359,7 +359,13 @@ const TRIPS = {
   elevator: {
     open: "openElevator",
     presses: "up wait in 3 stay off next down wait in 1 off next up in 2 help practice say wait off",
-    also: ["up wait in 3 off up in 3 off"]
+    also: [
+      "up wait in 3 off up in 3 off",
+      // Down to parking (536–540): another way, going first, waiting together.
+      "up wait in 3 stay off next down wait in 1 off next up in 2 help practice say wait off next ask right down go in card ride stay off",
+      "up wait in 3 stay off next down wait in 1 off next up in 2 help practice say wait off next right down together in ask ride stay off",
+      "up wait in 3 stay off next down wait in 1 off next up in 2 help practice say wait off next ask ramp"
+    ]
   }
 };
 /** The picture's own units. On the narrowest phone we test, a finger needs about 96 of them. */
