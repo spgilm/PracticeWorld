@@ -72,3 +72,15 @@ test("getting soup, keeping a wanted salad and actually leaving are all endings"
     assert.deepEqual(take(end,"next"),start());
   }
 });
+test("the right soup waits at the height of the player's hand, and the lower counter is always there (882)",()=>{
+  const D=require("../scripts/draw-steps.js"), characterProps=require("../src/character-props.js");
+  const reach=characterProps.arm("out","#000","#000",false).match(/d="([^"]+)"/)[1];
+  const soup=mobility=>D.walk("orderCounter",mobility).find(s=>/You get the soup/.test(s.words)).art;
+  for(const [mobility,height,hand] of [[undefined,158,true],["wheelchair",214,true],["power-chair",214,true],["walker",158,false]]){
+    const art=soup(mobility);
+    assert.ok(art.includes(`translate(388 ${height}) scale(0.5)`),mobility+" dish height");
+    assert.ok(art.includes('<rect x="326" y="214" width="150" height="13"'),mobility+" lower counter");
+    // Hands on a walker stay on the walker.
+    assert.equal(art.includes(reach),hand,mobility+" reach");
+  }
+});

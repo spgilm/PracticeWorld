@@ -171,6 +171,25 @@ function openOrder() {
       )
     );
   }
+  /** The lower part of the counter, at the height of someone sitting. It is always there, for anyone who wants it (882). */
+  const ledge = rect(326, 214, 150, 13, "#b7744c", 4) + rect(334, 227, 134, 33, "#0f5a52", 0) + rect(334, 227, 134, 5, "#0b4740", 0);
+  /**
+   * The right dish comes back (882). It waits where the player's hand is: on the counter top for someone standing, and on
+   * the lower part for someone sitting. A player whose hands are on a walker or crutches gets it by their side all the same.
+   */
+  function handOver(kind) {
+    const low = hobbyPlay.playerWheels(),
+      holds = ["walker", "crutches"].includes(avatarKit.sanitize(globalThis.practiceAvatarProfile)?.mobility),
+      dish = at(
+        388,
+        low ? 214 : 158,
+        '<ellipse rx="100" ry="24" fill="#fffdf1" stroke="#205669" stroke-width="6"/>' + meal(kind, 0, -38, 0.86),
+        0.5
+      );
+    return (
+      cafe + ledge + dish + person("Player", 268, 339, 238, false, holds ? undefined : "rest|out", "right") + reply("My mistake.", 271)
+    );
+  }
   /** Each order and its package match what the player picked. The allergy round ends with a check, without eating. */
   function scene() {
     const { step, round, ending, meal: kind } = state;
@@ -208,7 +227,7 @@ function openOrder() {
         person("Player", 108, 339, 238) +
         plate("salad", 553, 275)
       );
-    if (ending === "tell") return base + reply("My mistake.", 271) + plate("soup", 391, 275);
+    if (ending === "tell") return handOver("soup");
     return base + plate("salad", 377, 274) + bubble("I’ll keep it.", 128, 24, 258, 96, 143);
   }
   /** A different dish still needs its own check. */

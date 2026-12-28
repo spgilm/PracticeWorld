@@ -13,7 +13,7 @@ Use the existing cast and drawing warnings. Review intended overlaps by hand acr
 [ui-character.js](../../../src/ui-character.js) · [character-props.js](../../../src/character-props.js) · [trip-art.js](../../../src/trip-art.js)
 
 - [x] **881. A turn toward the speaker.** Choose a speaking character at the desk. Their gaze and the listener’s orientation follow the exchange without rotating a mobility aid away.
-- [ ] **882. A natural reach.** Align the player’s hand with a counter object from both standing and seated poses. A reachable alternative stays available.
+- [x] **882. A natural reach.** Align the player’s hand with a counter object from both standing and seated poses. A reachable alternative stays available.
 - [x] **883. A visible communication board.** When a cast member uses their board, keep its face visible and orient it toward the intended listener.
 - [x] **884. A clear stop gesture.** Show an open hand above the counter for a stop request. The hand remains visible with a sleeve, prosthesis or seated pose.
 - [x] **885. Who is beside me?** Adapt companion spacing to the player’s chair, walker or guide dog. Neither person loses their face or distinguishing aid.
