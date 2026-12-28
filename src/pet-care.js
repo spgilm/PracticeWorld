@@ -225,6 +225,7 @@ const petCare = (() => {
   const E = (x, y, rx, ry, c, t = "") => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${c}"${t}/>`,
     P = (d, c) => `<path d="${d}" fill="${c}"/>`,
     L = (d, c, w) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`;
+  /** An eye at x, y: open as a dot, or shut as a curve. */
   const eye = (x, y, shut, r = 3.6) =>
     shut
       ? L(`M${x - 4} ${y}Q${x} ${y + 4} ${x + 4} ${y}`, "#213951", 2.2)
@@ -349,6 +350,7 @@ const petCare = (() => {
       '<circle cx="0" cy="-12" r="4" fill="#edc461"/></g>'
     );
   }
+  /** The pet from this device, cleaned, or a new one. */
   const load = () => {
     try {
       return clean(JSON.parse(localStorage.getItem(KEY) || "null"));
@@ -356,6 +358,7 @@ const petCare = (() => {
       return fresh();
     }
   };
+  /** Saves the pet after cleaning it. Returns false when the browser won't store it. */
   const save = state => {
     try {
       localStorage.setItem(KEY, JSON.stringify(clean(state)));

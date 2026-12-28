@@ -19,6 +19,7 @@ const medRoutine = (() => {
   /** The pretend medicine card: which pill at which time, every day. */
   const card = Object.freeze({ morning: ["A", "B"], noon: [], evening: ["A"], bedtime: ["C"] });
   const empty = () => Object.fromEntries(days.map(d => [d, Object.fromEntries(times.map(([t]) => [t, []]))]));
+  /** Puts a pretend pill in a slot or takes it out, on a copy of the organizer. */
   const toggle = (org, day, time, pill) => {
     const next = JSON.parse(JSON.stringify(org));
     const slot = next[day]?.[time];
@@ -29,6 +30,7 @@ const medRoutine = (() => {
   /** Checks one day against the card. Returns the slots that are missing pills or have extra ones. */
   function checkDay(org, day) {
     const problems = [];
+    // Compare each time of day with the card: the same pills, in any order.
     for (const [t, label] of times) {
       const want = [...card[t]].sort().join(),
         got = [...(org[day]?.[t] || [])].sort().join();

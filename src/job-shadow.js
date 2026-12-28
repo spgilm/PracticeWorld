@@ -5,6 +5,7 @@ const jobShadow = (() => {
   const KEY = "practiceworld.job-likes.v1";
   // [time, what happens]. The kind says which card is the good part and which is the hard part.
   const kinds = Object.freeze(["morning", "work", "busy", "hard", "good", "end"]);
+  /** One job to follow, frozen: who does it, what they do and the cards of their day in order. */
   const d = (id, person, doing, ...cards) =>
     Object.freeze({
       id,
@@ -163,12 +164,14 @@ const jobShadow = (() => {
     ["maybe", "Maybe", "🤔"],
     ["no", "Not for me", "👎"]
   ]);
+  /** Saved likes made safe: known job ids with a known answer. */
   const clean = raw =>
     Object.fromEntries(
       Object.entries(raw && typeof raw === "object" ? raw : {}).filter(
         ([id, v]) => /^[a-z-]{2,30}$/.test(id) && answers.some(a => a[0] === v)
       )
     );
+  /** The jobs I liked from this device, cleaned, or none. */
   const load = storage => {
     try {
       return clean(JSON.parse(storage.getItem(KEY) || "null"));

@@ -31,11 +31,13 @@
     talk: "💬",
     settings: "⚙"
   };
+  /** The colors and kind of one place's picture, or null when it is unknown. */
   function scene(id) {
     if (!Object.hasOwn(scenes, id)) return null;
     const [sky, ground, wall, roof, kind] = scenes[id];
     return { sky, ground, wall, roof, kind };
   }
+  /** The picture for an action or tool, or nothing. */
   function icon(id) {
     return Object.hasOwn(icons, id) ? icons[id] : "";
   }
@@ -73,6 +75,7 @@
     cafe: ["Morgan", "Jamie"],
     library: ["Jamie"]
   };
+  /** The picture of a place, with its people when the drawing code is loaded. Unknown places throw. */
   function art(id) {
     if (!scene(id)) throw Error("Unknown scene");
     return typeof globalThis.sceneWithPeople === "function"

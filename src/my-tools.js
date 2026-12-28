@@ -170,6 +170,7 @@
       }[level?.[0]] || "I feel " + name + ".";
     return { text, calm: ["lot", "toomuch"].includes(level?.[0]) && !["happy", "excited"].includes(feeling[0]) };
   }
+  /** The sentence for I'm stuck: why, and what would help. */
   function stuckMessage(reasonId, helpId) {
     const reason = pick(stuckReasons, reasonId),
       help = pick(stuckHelps, helpId);
@@ -210,8 +211,10 @@
     return Object.freeze({ minutes, endsAt: now + minutes * 60000 });
   }
   const remaining = (timer, now) => Math.max(0, timer.endsAt - now);
+  /** Adds minutes to a break, counting from now if the break had already ended. */
   const extend = (timer, minutes, now) =>
     Object.freeze({ minutes: timer.minutes + minutes, endsAt: Math.max(timer.endsAt, now) + minutes * 60000 });
+  /** Milliseconds left, as minutes:seconds. */
   function clock(ms) {
     const total = Math.ceil(ms / 1000);
     return Math.floor(total / 60) + ":" + String(total % 60).padStart(2, "0");
@@ -231,6 +234,7 @@
   /** About me: short text per known field. Unknown fields are dropped. */
   function cleanAbout(data) {
     const out = {};
+    // Keep each About me answer that is known, cut to its longest length.
     for (const [id] of aboutFields) {
       const value = clean(data?.[id], MAX_ABOUT);
       if (value) out[id] = value;
@@ -244,6 +248,7 @@
       .filter(goal => goal.text)
       .slice(0, MAX_GOALS);
   }
+  /** My tools as text to save: About me, goals and the choice wheel, all cleaned. */
   function saveTools(about, goals, wheel) {
     return JSON.stringify({ version: 1, about: cleanAbout(about), goals: cleanGoals(goals), wheel: [...wheel] });
   }

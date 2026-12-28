@@ -5,6 +5,7 @@ const todaySuggestion = (() => {
   /** A whole number from text that is always the same for the same text. */
   const hash = text => {
     let h = 2166136261;
+    // Mix each character's code into the number, the FNV-1a way.
     for (const ch of text) {
       h ^= ch.codePointAt(0);
       h = Math.imul(h, 16777619);

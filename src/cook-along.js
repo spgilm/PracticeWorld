@@ -95,6 +95,7 @@ const cookAlong = (() => {
       r(0, 0, 720, 250, "#f7ecd9") +
       Array.from(
         { length: 12 },
+        /** One row of wall tiles, in two colors, every other row moved over. */
         (_, i) =>
           r(i * 60 + 2, 150, 56, 28, i % 2 ? "#cfe3e0" : "#e4f0ee", 3) + r(i * 60 - 28, 182, 56, 28, i % 2 ? "#e4f0ee" : "#cfe3e0", 3)
       ).join("") +

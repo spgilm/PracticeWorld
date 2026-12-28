@@ -93,6 +93,7 @@ const supporterTips = (() => {
       "Ask where it should go: on the wall, to a friend, or in the bin."
     )
   ]);
+  /** One ready-made plan for supporters, frozen: its routines, goals, stories and a talk to try. */
   const plan = (id, title, about, pic, scene, routines, goals, stories, talk) =>
     Object.freeze({ id, title, about, pic, scene, routines, goals, stories, talk });
   const plans = Object.freeze([

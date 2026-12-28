@@ -24,6 +24,7 @@ if (typeof module === "object" && module.exports) module.exports = shortcutKit;
 if (typeof window !== "undefined") {
   const on = practiceSettings.flag("practiceworld.shortcuts.v1", true);
   const topDialog = () => [...document.querySelectorAll("dialog[open]")].pop() || null;
+  /** Whether someone is typing in a box, so single-key shortcuts must wait. */
   const typing = node =>
     node instanceof Element &&
     (node.isContentEditable ||
@@ -33,6 +34,7 @@ if (typeof window !== "undefined") {
     home: () => document.getElementById("home")?.click(),
     day: () => dayWorkspace.openMyDay(),
     talk: () => document.getElementById("shared-aac-toggle")?.click(),
+    /** Stops all reading aloud and says so. */
     stop: () => {
       stopSpeech();
       announce("Audio stopped.");
@@ -53,6 +55,7 @@ if (typeof window !== "undefined") {
     const dialog = dayWorkspace.open("Keyboard shortcuts", { tools: false });
     dialog.classList.add("shortcuts-list");
     const list = el("dl", undefined, "shortcut-keys");
+    // A row in the list for each shortcut: its key and what it does.
     for (const item of shortcutKit.keys) {
       const row = el("div"),
         key = el("dt");
@@ -64,6 +67,7 @@ if (typeof window !== "undefined") {
       box = el("input");
     box.type = "checkbox";
     box.checked = on.get();
+    /** Turning shortcuts on or off saves it and says so. */
     box.onchange = () => {
       on.set(box.checked);
       announce(box.checked ? "Shortcuts are on." : "Shortcuts are off.");
@@ -72,6 +76,7 @@ if (typeof window !== "undefined") {
     dialog.append(el("p", "Press one key. Shortcuts wait while you are typing.", "vs-note"), list, row);
   }
   globalThis.openShortcuts = openShortcuts;
+  /** A key press runs its shortcut, unless shortcuts are off, someone is typing, or a window allows only some. */
   document.addEventListener("keydown", event => {
     if (event.defaultPrevented) return;
     const id = shortcutKit.match(event, { on: on.get(), typing: typing(event.target), dialog: !!topDialog() });

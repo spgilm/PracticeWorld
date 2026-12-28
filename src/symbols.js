@@ -456,6 +456,7 @@
     const name = activity[item.id] || picture[item.emoji];
     return name ? url(name) : null;
   }
+  /** The picture file for a step: one made for its words, or the one for its emoji, or null. */
   function forStep(item) {
     const name = step[item.label] || picture[item.emoji];
     return name ? url(name) : null;

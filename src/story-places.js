@@ -19,6 +19,7 @@ const storyPlaces = (() => {
    * @returns {object} All places with this one added. The newest 20 stay.
    */
   function save(all, story, path, now) {
+    /** Each step taken, as [which choice, which way], so the place can be replayed later. */
     const picks = path.slice(1).map((state, i) => {
       const taken = state.history.at(-1);
       return [story.nodes[path[i].node].choices.findIndex(choice => choice.label === taken.label), taken.way || 0];
@@ -43,6 +44,7 @@ const storyPlaces = (() => {
     try {
       const facts = Array.isArray(place.facts) ? place.facts.filter(fact => typeof fact === "string") : [],
         path = [E.begin(story, facts)];
+      // Replay the saved choices from the start; the place still counts only if it lands on the same step and that step isn't an ending.
       for (const [index, way] of place.picks) path.push(E.select(story, path.at(-1), index, way));
       const last = path.at(-1);
       return last.node === place.at && !E.look(story, last).end ? path : null;

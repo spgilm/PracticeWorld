@@ -32,6 +32,7 @@ const storyExtras = (() => {
     if (span(story)[1] < 4) return null;
     const path = [E.begin(story, facts)];
     let best = null;
+    // Walk up to twelve steps, always taking the choice with the longest way left, and keep the latest step that had more than one choice.
     for (let i = 0; i < 12; i++) {
       const state = path.at(-1),
         view = E.look(story, state);
@@ -117,6 +118,7 @@ const storyExtras = (() => {
     if (!now.on || now.days.some(d => d.day === day && d.id === id && d.end === end)) return now;
     return clean({ ...now, days: [...now.days, { day, id, end }] });
   }
+  /** Takes one day out of the journal. */
   const drop = (data, at) => {
     const now = clean(data);
     return { ...now, days: now.days.filter((_, i) => i !== at) };

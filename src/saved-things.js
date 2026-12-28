@@ -198,6 +198,7 @@ const savedThings = (() => {
   /** Every PracticeWorld key in storage. */
   function keysIn(storage) {
     const out = [];
+    // Go through every key in storage and keep PracticeWorld ones.
     for (let i = 0; i < storage.length; i++) {
       const key = storage.key(i);
       if (typeof key === "string" && key.startsWith(PREFIX)) out.push(key);
@@ -219,6 +220,7 @@ const savedThings = (() => {
     const gone = look(storage)
       .filter(entry => !entry.kind.stays && (id === "all" || entry.kind.id === id))
       .flatMap(entry => entry.keys);
+    // Delete each key of the kinds chosen.
     for (const key of gone) storage.removeItem(key);
     return gone.length;
   }

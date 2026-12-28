@@ -107,6 +107,7 @@ function openDeepLink() {
   return true;
 }
 if (typeof window !== "undefined")
+  /** A link followed inside the app closes any open windows and opens what it points to. */
   window.addEventListener("hashchange", () => {
     if (!/^#(?:go|academy|story|comic)=/.test(location.hash)) return;
     // A link followed while a window is open replaces that window. It doesn't open behind or on top of it.

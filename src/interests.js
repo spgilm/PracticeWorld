@@ -63,6 +63,7 @@ const interestTags = (() => {
       .sort((a, b) => b.s - a.s || a.i - b.i)
       .map(x => x.item);
   }
+  /** The interests picked on this device, cleaned, or none. */
   const load = () => {
     try {
       return clean(JSON.parse(localStorage.getItem(KEY) || "null"));
@@ -70,6 +71,7 @@ const interestTags = (() => {
       return [];
     }
   };
+  /** Saves the interests picked. Returns false when the browser won't store them. */
   const save = ids => {
     try {
       localStorage.setItem(KEY, JSON.stringify(clean(ids)));

@@ -91,21 +91,25 @@ const courseScenes = (() => {
     art.setAttribute("viewBox", "0 0 96 64");
     art.setAttribute("aria-hidden", "true");
     art.setAttribute("class", "course-cue cue-" + cue[2]);
+    // Draw the scene's two shapes.
     for (const d of cue.slice(0, 2)) {
       const path = document.createElementNS(ns, "path");
       path.setAttribute("d", d);
       art.append(path);
     }
     const skip = button(staffT("Skip animation"), () => finish(true), "course-skip");
+    /** Ends the moving picture and shows the scene. Skip, or focus on Skip, moves focus to the first choice. */
     function finish(move) {
       if (!stage.parentNode) return;
       const focus = move || document.activeElement === skip;
       stage.replaceWith(scene);
       if (focus) choices.querySelector("button")?.focus();
     }
+    /** When the picture finishes moving, end it. */
     art.addEventListener("animationend", event => {
       if (event.target === art) finish(false);
     });
+    /** If the movement is cut off, end it too. */
     art.addEventListener("animationcancel", event => {
       if (event.target === art) finish(false);
     });

@@ -698,6 +698,7 @@ const staffTalks = (() => {
   function feeling(talk, picks) {
     let node = talk.start,
       sum = 0;
+    // Follow the picks through the talk, adding up how each one felt to the person.
     for (const pick of picks) {
       const c = led(talk.nodes[node], pick);
       sum += c.felt;
@@ -708,6 +709,7 @@ const staffTalks = (() => {
   /** True when any of these picks brought the person into the conversation. */
   function brought(talk, picks) {
     let node = talk.start;
+    /** Follow the picks: true as soon as one of them brings the person in. */
     return picks.some(pick => {
       const c = led(talk.nodes[node], pick);
       node = c.next;

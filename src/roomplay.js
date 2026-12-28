@@ -41,15 +41,18 @@
     }
   ];
   const avatars = ["teal", "blue", "plum", "gold"];
+  /** Room tasks at the start for a role: nothing held or placed, and no permission asked for yet. */
   function start(role) {
     X.map(role);
     return { role, held: null, placed: [], permission: false, avatar: "teal", notice: "Activities are optional." };
   }
+  /** The task with this id for this role. Unknown tasks throw. */
   function task(role, id) {
     const t = tasks.find(t => t.id === id && t.role === role);
     if (!t) throw Error("Unknown activity for this role");
     return t;
   }
+  /** Whether actions are possible: the room is the role's and it isn't paused. */
   function allowed(g, s) {
     return !!s && g.role === s.role && !s.paused;
   }
@@ -63,6 +66,7 @@
       )
     );
   }
+  /** The game with some changes and a line to say. */
   function result(g, notice, changes = {}) {
     return { ...g, ...changes, notice };
   }
@@ -104,6 +108,7 @@
     }
     throw Error("Unknown activity action");
   }
+  /** The tasks that start or end in this room. */
   function relevant(g, s) {
     return tasks.filter(t => t.role === g.role && (t.source === s.id || t.dest === s.id));
   }

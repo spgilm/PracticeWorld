@@ -13,6 +13,7 @@ const tripArt = (() => {
   const circle = (x, y, r, c) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`;
   /** A line with round ends, from a path such as "M10 10h40". */
   const line = (d, c, w) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+  /** Bold centered words at x, y, for signs and labels. */
   const words = (x, y, t, size = 34, c = ink) =>
     `<text x="${x}" y="${y}" font-size="${size}" font-weight="700" text-anchor="middle" fill="${c}">${t}</text>`;
   /** One of the app's rooms. It is 360 high, so its floor goes on to the bottom of the picture. */

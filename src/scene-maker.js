@@ -71,6 +71,7 @@ const sceneMaker = (() => {
   });
   /** The first spot that nothing is in, or the middle. */
   const freeSpot = s => (spots.find(p => !s.things.some(t => t.at === p[0])) || spots[4])[0];
+  /** Adds a thing to the scene in a free spot, unless the scene is full or the thing is unknown. */
   const add = (s, id) =>
     s.things.length < THINGS && name(id, things) ? { ...s, things: [...s.things, { id, at: freeSpot(s), size: "m" }] } : s;
   /** Any saved value made safe, or null. `comic` holds the lists of places, people, faces and hands that the comic maker uses, too. */
@@ -128,6 +129,7 @@ const sceneMaker = (() => {
         { n: pick(comic.people.slice(1)), m: pick(comic.moods)[0], d: "" }
       ]
     };
+    // Start a new scene with three random things.
     for (let i = 0; i < 3; i++) s = add(s, pick(things)[0]);
     return s;
   }

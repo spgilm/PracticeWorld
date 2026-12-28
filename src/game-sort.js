@@ -79,6 +79,7 @@ const sortGame = (() => {
     return { set: from, placed: {}, held: null };
   };
   const setOf = state => (typeof state.set === "object" ? state.set : sets[state.set]);
+  /** Picks up a thing that is in this set and not placed yet. Anything else changes nothing. */
   const hold = (state, itemId) =>
     setOf(state).items.some(x => x[0] === itemId) && !state.placed[itemId] ? { ...state, held: itemId } : state;
   /** Put the held item in a bin. Right bin: it stays there. Other bin: a hint, and it stays held. */

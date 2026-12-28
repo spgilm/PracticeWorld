@@ -71,7 +71,9 @@ const petSchool = (() => {
   const clean = raw => {
     const out = {};
     if (raw && typeof raw === "object")
+      // For each kind of pet...
       for (const kind of Object.keys(lessons[0].does))
+        // ...and each lesson, keep how many times it was practiced, as a whole number up to ENOUGH.
         for (const l of lessons) {
           const n = raw[kind]?.[l.id];
           if (Number.isInteger(n) && n > 0) (out[kind] ??= {})[l.id] = Math.min(ENOUGH, n);
@@ -96,6 +98,7 @@ const petSchool = (() => {
       text: name + " " + (now >= ENOUGH && t.gain ? l.does[kind] + "!" : t.then)
     };
   }
+  /** The pet lessons from this device, cleaned, or none. */
   const load = storage => {
     try {
       return clean(JSON.parse(storage.getItem(KEY) || "null"));
@@ -112,6 +115,7 @@ const petSchool = (() => {
       return false;
     }
   };
+  /** A small heart at x, y, of size `s`. */
   const heart = (x, y, s) =>
     `<path d="M0 6Q-12 -2 -8 -9Q-4 -13 0 -6Q4 -13 8 -9Q12 -2 0 6Z" fill="#d6336c" transform="translate(${x} ${y}) scale(${s})"/>`;
   const poses = Object.freeze(["sit", "wait", "walk", "spin", "happy", "rest"]);

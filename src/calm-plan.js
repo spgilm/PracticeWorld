@@ -80,6 +80,7 @@ const calmPlan = (() => {
         }
       ])
     );
+  /** The plan as lines for printing: each part with its picks and the person's own words, empty parts left out. */
   const lines = plan =>
     parts
       .map(p => ({ name: p.name, items: [...plan[p.id].picks, ...(plan[p.id].own ? [plan[p.id].own] : [])] }))

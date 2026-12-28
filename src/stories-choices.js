@@ -9,6 +9,7 @@ const storiesChoices = (() => {
   const end = text => ({ text, end: true });
   const groups = [["mychoice", "My life, my choice", "A drink, a tattoo, a dog, a contract, going out alone. You decide, with the facts."]];
   const list = [];
+  /** Adds one story to the list, with its id, title, place, people, card and steps. */
   const add = (id, title, setting, cast, card, nodes) =>
     list.push({ id: "skill-" + id, group: "mychoice", title, setting, cast, card, start: "start", nodes });
 

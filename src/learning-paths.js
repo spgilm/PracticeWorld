@@ -2,6 +2,7 @@
  * (roadmap item 182). Every course is in exactly one path. Progress comes from what this browser already keeps. */
 const learningPaths = (() => {
   "use strict";
+  /** One step of a learning path, frozen: its title, its courses and any tools. */
   const step = (title, courses, tools = []) =>
     Object.freeze({
       title,
@@ -105,6 +106,7 @@ const learningPaths = (() => {
   });
   const find = id => paths.find(p => p.id === id) || null;
   const items = path => path.steps.flatMap(s => s.items);
+  /** The ids of the courses in a path, in order. */
   const courses = path =>
     items(path)
       .filter(i => i.kind === "course")

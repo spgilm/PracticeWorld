@@ -198,6 +198,7 @@
   function sanitize(value) {
     const s = start();
     if (!value || typeof value !== "object" || Array.isArray(value)) return s;
+    // Keep each part of the look that has one of its known values.
     for (const key of Object.keys(options))
       if (Object.hasOwn(value, key) && options[key].some(o => o[0] === value[key])) s[key] = value[key];
     return s;

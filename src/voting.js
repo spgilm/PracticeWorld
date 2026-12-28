@@ -68,6 +68,7 @@ const votingKit = (() => {
     }
   ]);
   const start = () => ({ answers: {}, spoiled: 0, cast: false });
+  /** Marks an answer on the practice ballot, or unmarks it when picked again. A cast ballot or an unknown answer changes nothing. */
   const pick = (state, question, answer) =>
     state.cast || !ballot.find(b => b.id === question)?.answers.some(a => a[0] === answer)
       ? state
@@ -75,6 +76,7 @@ const votingKit = (() => {
   /** Ask for a new ballot after a mistake on paper. */
   const fresh = state => (state.cast ? state : { answers: {}, spoiled: state.spoiled + 1, cast: false });
   const cast = state => ({ ...state, cast: true });
+  /** The ballot read back: each question with its answer, or Skipped. */
   const review = state =>
     ballot.map(b => ({ ask: b.ask, answer: b.answers.find(a => a[0] === state.answers[b.id])?.[1] || "Skipped. That’s okay." }));
   return { ballot, steps, start, pick, fresh, cast, review };

@@ -50,10 +50,12 @@ const activityLog = (() => {
   function weekly(list, weeks = 4, today = new Date()) {
     const out = [],
       start = weekOf(dayKey(today));
+    // Make a row for each of the last `weeks` weeks, newest first.
     for (let i = 0; i < weeks; i++) {
       const [y, m, d] = start.split("-").map(Number);
       out.push({ week: dayKey(new Date(y, m - 1, d - 7 * i)), total: 0, areas: {} });
     }
+    // Add each logged thing to the row of its week and its area.
     for (const e of clean(list)) {
       const row = out.find(r => r.week === weekOf(e.date));
       if (!row) continue;
@@ -63,6 +65,7 @@ const activityLog = (() => {
     }
     return out;
   }
+  /** The activity log from this device, cleaned, or none. */
   const load = () => {
     try {
       return clean(JSON.parse(localStorage.getItem(KEY) || "null"));
@@ -70,6 +73,7 @@ const activityLog = (() => {
       return [];
     }
   };
+  /** Saves the activity log after cleaning it. Returns false when the browser won't store it. */
   const save = list => {
     try {
       localStorage.setItem(KEY, JSON.stringify(clean(list)));
@@ -80,6 +84,7 @@ const activityLog = (() => {
 if (typeof module === "object" && module.exports) module.exports = activityLog;
 else globalThis.activityLog = activityLog;
 if (typeof window !== "undefined" && globalThis.practiceEvents)
+  /** Every event of a kind the log keeps is added to it. */
   practiceEvents.on("*", (detail, type) => {
     if (activityLog.types.includes(type)) activityLog.save(activityLog.add(activityLog.load(), type, detail));
   });

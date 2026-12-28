@@ -2,6 +2,7 @@
 const letterKit = (() => {
   "use strict";
   const TEXT = 160;
+  /** One person to write to, frozen: who they are, how to greet them, the problems and the wishes to pick from. */
   const w = (id, name, pic, hello, problems, wants) =>
     Object.freeze({ id, name, pic, hello, problems: Object.freeze(problems), wants: Object.freeze(wants) });
   const who = Object.freeze([

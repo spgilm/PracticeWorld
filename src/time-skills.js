@@ -16,6 +16,7 @@ const timeSkills = (() => {
     const small = n => ({ 5: "five", 10: "ten", 20: "twenty", 25: "twenty-five" })[n] || String(n);
     return m < 30 ? small(m) + " past " + hour(h) : small(60 - m) + " to " + hour(h + 1);
   }
+  /** A time as a digital clock shows it, such as 9:05. */
   const digital = (h, m) => {
     const hh = ((h % 12) + 12) % 12 || 12;
     return hh + ":" + String(m).padStart(2, "0") + (h < 12 ? " am" : " pm");

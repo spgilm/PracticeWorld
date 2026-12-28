@@ -30,6 +30,7 @@ const townStreet = (() => {
   ]);
   const blocks = doors.length / PER,
     width = blocks * BLOCK;
+  /** A walk on Main Street starting at the door with this id, or the first one. */
   const start = (id = "cafe") => ({
     at: Math.max(
       0,
@@ -37,6 +38,7 @@ const townStreet = (() => {
     )
   });
   const walk = (state, step) => ({ at: Math.max(0, Math.min(doors.length - 1, state.at + (step > 0 ? 1 : -1))) });
+  /** Jumps to the door with this id. An unknown id changes nothing. */
   const goTo = (state, id) => {
     const i = doors.findIndex(x => x.id === id);
     return i < 0 ? state : { at: i };

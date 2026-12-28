@@ -152,6 +152,7 @@ const dailySurprise = (() => {
   const items = (() => {
     const lists = [jokes, asks, riddles, facts, tries, jokes.splice(13), facts.splice(13), claps].map(l => [...l]),
       out = [];
+    // Take one item from each list in turn until all lists are empty, so the same kind never comes twice in a row.
     while (lists.some(l => l.length)) for (const l of lists) if (l.length) out.push(l.shift());
     return Object.freeze(out.map((x, i) => Object.freeze({ ...x, id: i })));
   })();

@@ -32,6 +32,7 @@ const hobbyArt=(()=>{
   const winter=season==="winter", water=["#4f93ad","#5ba1ba","#6cb0c6"];
   const bank=winter?"#e8f0f5":season==="fall"?"#a79a58":"#6a9f78", reeds=season==="fall"?"#b08a45":"#4f8a55";
   const back=view(phase,season)+shade(
+   /** Nineteen trees along the back of the lake: snowy in winter, red and gold in fall. */
    repeat(19,i=>{ const x=i*40-8, h=34+(i*17)%24; return winter?path(`M${x} 214L${x+18} ${214-h}L${x+36} 214Z`,"#7f9aa3")+path(`M${x+9} ${214-h*.5}L${x+18} ${214-h}L${x+27} ${214-h*.5}Z`,snow)
      :path(`M${x} 214L${x+18} ${214-h}L${x+36} 214Z`,season==="fall"?["#b8622f","#cf8a37","#8f6a34"][i%3]:["#2f6d58","#3f7f66","#357560"][i%3]); })+
    rect(0,206,720,12,bank)+rect(0,216,720,144,water[0])+rect(0,238,720,122,water[1])+rect(0,276,720,84,water[2])+
@@ -98,6 +99,7 @@ const hobbyArt=(()=>{
   const mine=art.slice(-4), x=i=>30+i*172;
   const back=rect(0,0,720,250,"#f3efe7")+rect(0,236,720,14,"#d8cfc0")+rect(0,250,720,110,"#c69a6d")+repeat(9,i=>line(`M${i*100-30} 250L${i*140-170} 360`,"#ad8156",2))+line("M0 284H720M0 322H720","#ad8156",2)+
    rect(0,0,720,12,"#4a4f5c")+
+   /** Four pictures on the gallery wall, each lit from above, with the player's own art where there is some. */
    repeat(4,i=>path(`M${x(i)+58} 20L${x(i)-14} 150H${x(i)+158}L${x(i)+86} 20Z`,"#fff3cf",see(.4))+rect(x(i)+62,10,20,14,"#2b3140",3)+
     rect(x(i),42,144,108,"#6d4b34",3)+rect(x(i)+6,48,132,96,"#fffdf7")+at(x(i)+12,54,mine[i]?`<svg width="120" height="84" viewBox="0 0 ${mine[i].w} ${mine[i].h}" preserveAspectRatio="xMidYMid slice">${mine[i].svg}</svg>`:sample[i])+rect(x(i)+52,160,40,14,"#ffffff",2)+rect(x(i)+58,165,28,3,"#9fb0bd"));
   const front=at(500,276,rect(0,0,170,16,"#8a5a3c",6)+rect(14,14,12,38,"#6d4232",2)+rect(144,14,12,38,"#6d4232",2))+at(28,236,rect(0,30,58,60,"#d9d2c4",4)+rect(-4,24,66,10,"#efe9dd",2)+path("M14 24Q8 -4 28 -6Q50 -4 44 24Z",teal)+oval(28,-6,12,4,"#0f4a48"));

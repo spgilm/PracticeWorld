@@ -49,10 +49,12 @@ const musicMaker = (() => {
     }
   });
   const empty = () => ({ mood: "happy", beats: Object.fromEntries(sounds.map(([id]) => [id, Array(STEPS).fill(false)])) });
+  /** A saved song made safe: a known mood, and each sound's beats as on or off. */
   function clean(raw) {
     const song = empty();
     if (!raw || typeof raw !== "object") return song;
     if (typeof raw.mood === "string" && Object.hasOwn(moods, raw.mood)) song.mood = raw.mood;
+    // Each sound keeps its beats, each one only on or off.
     for (const [id] of sounds) if (Array.isArray(raw.beats?.[id])) song.beats[id] = song.beats[id].map((_, i) => raw.beats[id][i] === true);
     return song;
   }
@@ -106,6 +108,7 @@ const musicMaker = (() => {
       ["low", tunes],
       ["high", tunes]
     ].forEach(([id, set], i) => {
+      // For each sound, pick one of its four patterns from the seed and turn those beats on.
       for (const s of set[pick(4, i)]) song.beats[id][s] = true;
     });
     return song;

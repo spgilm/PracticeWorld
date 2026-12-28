@@ -52,6 +52,7 @@ const travelKit = (() => {
     if (i < 0) return [];
     const offset = (forward ? i : r.stops.length - 1 - i) * r.gap,
       out = [];
+    // Every bus from the first to the last of the day, `every` minutes apart, moved on by how far this stop is along the route.
     for (let t = r.first; t <= r.last; t += r.every) out.push(t + offset);
     return out;
   }
@@ -76,6 +77,7 @@ const travelKit = (() => {
    */
   function plan(from, to, time, transfer = TRANSFER, partial = false) {
     if (from === to || !stops[from] || !stops[to]) return null;
+    // Look for one route that stops at both places; if there is one, no change of bus is needed.
     for (const id of Object.keys(routes)) {
       const s = routes[id].stops;
       if (s.includes(from) && s.includes(to)) {
@@ -119,6 +121,7 @@ const travelKit = (() => {
   function steps(trip) {
     const done = trip.done || 0,
       out = done ? [] : ["Walk to the " + stops[trip.legs[0].from] + " bus stop."];
+    /** Each ride of the trip in words: done ones once, then where to get on, which way, how long and where to get off. */
     trip.legs.forEach((l, i) => {
       if (i < done) return out.push("Done: you rode " + routes[l.route].name + " to " + stops[l.to] + ".");
       out.push((i ? "Transfer: take " : "Take ") + routes[l.route].name + " toward " + stops[l.toward] + " at " + clock(l.depart) + ".");

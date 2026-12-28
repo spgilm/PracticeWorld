@@ -2,6 +2,7 @@
 const fairDayTrip = (() => {
   "use strict";
   const rounds = ["Which ride?", "Four tickets", "The lights go on"];
+  /** Where each round of the fair starts: the second round (1) at the booth with four tickets and six cans, the others at the rides or in the evening. */
   const start = (round = 0) =>
     round === 1 ? { round, step: "booth", tickets: 4, cans: 6 } : { round, step: ["rides", "", "evening"][round] };
 

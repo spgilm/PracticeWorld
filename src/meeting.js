@@ -34,6 +34,7 @@ const meetingKit = (() => {
     const src = o && typeof o === "object" ? o : {};
     /** @type {Record<string, any>} */
     const plan = {};
+    // Every part written in my own words keeps up to 400 characters; goals and people are picked from lists.
     for (const [id] of parts) if (id !== "goals" && id !== "people") plan[id] = text(src[id], 400);
     plan.goals = Array.isArray(src.goals) ? goalIdeas.filter(g => src.goals.includes(g)).slice(0, 5) : [];
     plan.otherGoal = text(src.otherGoal, 80);
@@ -55,6 +56,7 @@ const meetingKit = (() => {
   function summary(plan) {
     const p = clean(plan),
       out = [];
+    // Each part of the plan as a line of the summary, goals and people joined into one line each.
     for (const [id, title] of parts) {
       const value =
         id === "goals"
@@ -69,6 +71,7 @@ const meetingKit = (() => {
   /** One idea on each page to present: a hello, each filled part (goals one at a time), and a thank you. */
   function slides(plan, name = "") {
     const out = [["Welcome", name ? "Hi. I’m " + name + ". This is my meeting." : "This is my meeting. Thank you for coming."]];
+    // A page for each line of the summary: one page per goal, and nothing for who comes.
     for (const [title, value] of summary(plan)) {
       if (title === "My goals")
         value.split("; ").forEach((goal, i, all) => out.push([all.length > 1 ? "Goal " + (i + 1) + " of " + all.length : "My goal", goal]));

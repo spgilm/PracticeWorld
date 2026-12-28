@@ -1,16 +1,19 @@
 /** Account-free practice assignments. Only catalog ids and a known state may travel in the fragment. */
 const academyLink = (() => {
   "use strict";
+  /** A course selection made safe: a known state and known courses, each once, or null. */
   function normalize(ids, state, catalog) {
     if (!catalog.states.includes(state) || !Array.isArray(ids)) return null;
     const allowed = new Set(catalog.courses);
     const courses = [...new Set(ids.filter(id => allowed.has(id)))];
     return courses.length ? { courses, state } : null;
   }
+  /** The link part for a list of courses and a state, or empty when the selection isn't valid. */
   function encode(ids, state, catalog) {
     const selection = normalize(ids, state, catalog);
     return selection ? "#academy=courses:" + selection.courses.join(",") + "&state=" + selection.state : "";
   }
+  /** The link part for a learning path and a state, or empty when either is unknown. */
   function encodePath(id, state, catalog) {
     return Object.hasOwn(catalog.paths || {}, id) && catalog.states.includes(state) ? "#academy=path:" + id + "&state=" + state : "";
   }
@@ -27,6 +30,7 @@ const academyLink = (() => {
     const match = /^#academy=courses:([a-z0-9,-]+)&state=([A-Z]{2})$/.exec(hash);
     return match ? normalize(match[1].split(","), match[2], catalog) : null;
   }
+  /** The courses, states and paths this version of the academy has, to check links against. */
   function catalog() {
     return {
       courses: staffAcademy.courses.map(c => c.id),

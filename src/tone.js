@@ -7,6 +7,7 @@ const toneGame = (() => {
     joking: { label: "Joking", face: "excited", caption: "bouncy, playful voice with a laugh" },
     sad: { label: "Sad", face: "sad", caption: "slow, quiet, low voice" }
   });
+  /** One line to hear in a tone of voice, frozen: its words, the tone, how fast and how high, who says it, and the face and caption that go with the tone. */
   const it = (text, tone, rate, pitch, who = "Alex") =>
     Object.freeze({ text, tone, rate, pitch, who, face: tones[tone].face, caption: tones[tone].caption });
   const items = Object.freeze([

@@ -37,6 +37,7 @@
       ]
     }
   ];
+  /** The recipe with this id. Unknown ids throw. */
   function recipe(id) {
     const r = recipes.find(r => r.id === id);
     if (!r) throw Error("Unknown recipe");

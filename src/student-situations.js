@@ -229,6 +229,7 @@ const studentSituations = (() => {
   // then let a new decision change both the conversation and its resolution.
   function follow(id, routes) {
     const nodes = stories.find(s => s.id === "practice-" + id).nodes;
+    // For each place a story goes on from: an event happens, two ways to answer, and what each leads to.
     for (const [key, [event, a, replyA, b, replyB, agree, result, alternate, other]] of Object.entries(routes)) {
       const left = key + "-a",
         right = key + "-b";
@@ -560,6 +561,7 @@ const studentSituations = (() => {
     stage("start", first, "change", "team");
     stage("change", independent, "finish", "review");
     stage("team", supported, "shared", "partner");
+    // Four endings of a task (done alone or with support, then shown or shared), each with a question about using it elsewhere.
     for (const [index, key] of ["finish", "review", "shared", "partner"].entries()) {
       const [question, answer, other, reason] = transfer[id][index < 2 ? 0 : 1];
       const options = [

@@ -296,6 +296,7 @@
       {
         at: 1,
         from: 0,
+        /** One version of the step for each thing that can be looked for. */
         paths: ["a music recording", "a drawing guide", "an audiobook"].map(item => ({
           prompt: "You’re looking for " + item + ". Where will you start?"
         }))
@@ -549,16 +550,19 @@
       scene = decision && rule.paths[decision.choice];
     return scene ? { key: rule.from + "-" + decision.choice, scene } : { key: "base", scene: null };
   }
+  /** The step to show now: its place and the version that fits what was chosen earlier. */
   function situation(s, index = s.index) {
     const d = get(s.id),
       { scene } = routeFor(s, index);
     return { setting: { market: "store", picnic: "outdoor", library: "library" }[s.id], ...d.steps[index], ...scene };
   }
+  /** The adventure with this id. Unknown ids throw. */
   function get(id) {
     const d = adventures.find(a => a.id === id);
     if (!d) throw Error("Unknown adventure");
     return d;
   }
+  /** An adventure at its start: the first step, nothing chosen. */
   function start(id) {
     get(id);
     return { id, index: 0, history: [], feedback: null, paused: false, done: false };

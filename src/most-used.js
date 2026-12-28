@@ -20,6 +20,7 @@ const mostUsed = (() => {
   function clean(data) {
     const out = {};
     if (!data || typeof data !== "object" || Array.isArray(data)) return out;
+    // Keep each saved activity with a sensible use count and day, up to the most allowed.
     for (const [id, value] of Object.entries(data).slice(0, MOST)) {
       const [n, day] = Array.isArray(value) ? value : [];
       if (/^[a-z0-9-]{1,40}$/.test(id) && typeof n === "number" && n > 0 && n < 1e4 && Number.isInteger(day)) out[id] = [n, day];
@@ -50,6 +51,7 @@ const myUse = (() => {
   if (typeof window === "undefined") return null;
   const AWAY = 5 * 60 * 1000,
     on = practiceSettings.flag(mostUsed.FLAG, true);
+  /** How often each activity was used, from this device, cleaned. */
   const load = () => {
     try {
       return mostUsed.clean(JSON.parse(localStorage.getItem(mostUsed.KEY) || "{}"));
@@ -83,6 +85,7 @@ const myUse = (() => {
     type: "toggle",
     lockable: true,
     get: on.get,
+    /** Turning this on or off redraws Home with the new order. */
     set: value => {
       on.set(value);
       if (mode === "home") home();

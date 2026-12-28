@@ -2,6 +2,7 @@
  * and safety steps are marked. Stove recipes always include a safety step. */
 const recipeBook = (() => {
   const s = (text, pic, safety = false) => Object.freeze({ text, pic, safety });
+  /** One recipe, frozen: its id, title, level, picture, allergens, ingredients and steps. */
   const r = (id, title, level, pic, allergens, ingredients, steps) =>
     Object.freeze({ id, title, level, pic, allergens, ingredients: Object.freeze(ingredients), steps: Object.freeze(steps) });
   const levels = Object.freeze({ "no-cook": "No cooking", microwave: "Microwave", stove: "Stovetop" });
@@ -423,6 +424,7 @@ const recipeBook = (() => {
   function allergiesFrom(text) {
     const t = String(text || "").toLowerCase(),
       out = [];
+    // Each allergen and the words in an ingredient that mean it.
     for (const [word, keys] of Object.entries({
       milk: ["milk", "dairy", "lactose"],
       egg: ["egg"],

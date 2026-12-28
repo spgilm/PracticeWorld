@@ -58,6 +58,7 @@ const resumeKit = (() => {
       sections = [];
     sections.push({ heading: r.name || "My resume", lines: r.contact ? [r.contact] : [] });
     if (r.skills.length) sections.push({ heading: "Skills", lines: [r.skills.join(" · ")] });
+    // A section for each kind of experience there is, such as work or volunteering.
     for (const [kind, label] of kinds) {
       const items = r.experience.filter(e => e.kind === kind);
       if (items.length)
@@ -82,6 +83,7 @@ const resumeKit = (() => {
       r.experience.push({ kind: "volunteer", place, role, when: "", what });
     return clean(r);
   };
+  /** My resume from this device, cleaned, or an empty one. */
   const load = () => {
     try {
       return clean(JSON.parse(localStorage.getItem(KEY) || "null"));
@@ -89,6 +91,7 @@ const resumeKit = (() => {
       return clean(null);
     }
   };
+  /** Saves my resume after cleaning it. Returns false when the browser won't store it. */
   const save = r => {
     try {
       localStorage.setItem(KEY, JSON.stringify(clean(r)));

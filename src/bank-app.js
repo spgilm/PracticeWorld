@@ -35,6 +35,7 @@ const bankApp = (() => {
           : "Check the name one more time. Money sent to the wrong person is hard to get back."
     };
   }
+  /** Sends money to a person in the list, if the amount can be sent. Anything else changes nothing. */
   function send(state, personId, cents) {
     const who = people.find(p => p.id === personId);
     if (!who || !checkSend(state, cents).ok) return state;

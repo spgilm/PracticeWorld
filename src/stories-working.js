@@ -2,6 +2,7 @@
  * mistakes, two people at once, a job coach, customers and leaving (roadmap items 383–394). Same shape as job-community.js. */
 const storiesWorking = (() => {
   "use strict";
+  /** One choice: its label, where it goes, what is said, other ways it can go, and anything more. */
   const c = (label, next, feedback, or, more) => ({
     label,
     next,
@@ -13,6 +14,7 @@ const storiesWorking = (() => {
   const end = text => ({ text, end: true });
   const groups = [["working", "When work gets tricky", "Hard questions, shifts, mistakes, two people at once, and help that is too much."]];
   const list = [];
+  /** Adds one story to the list, with its id, title, place, people, card and steps. */
   const add = (id, title, setting, cast, card, nodes) =>
     list.push({ id: "skill-" + id, group: "working", title, setting, cast, card, start: "start", nodes });
 

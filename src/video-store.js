@@ -20,6 +20,7 @@ const videoStore = (() => {
   /** Opens the browser's own database, once. */
   const db = (factory = globalThis.indexedDB) => {
     if (!factory) return Promise.reject(new Error("Videos can't be saved in this browser."));
+    /** Opens the videos database once, making its store the first time. */
     return (dbPromise ||= new Promise((res, rej) => {
       const r = factory.open(DB, 1);
       r.onupgradeneeded = () => r.result.createObjectStore(STORE);
@@ -57,6 +58,7 @@ const videoStore = (() => {
       return {};
     }
   };
+  /** Saves which video goes with each step. A browser that won't store it changes nothing. */
   const saveMap = m => {
     try {
       localStorage.setItem(MAP, JSON.stringify(cleanMap(m)));
@@ -76,6 +78,7 @@ const videoStore = (() => {
     if (old) tx("readwrite", s => s.delete(old.id)).catch(() => {});
     return id;
   }
+  /** Takes the video off a step and deletes it. */
   async function detach(slot) {
     const m = loadMap(),
       v = m[slot];
@@ -91,6 +94,7 @@ const videoStore = (() => {
       saveMap(m);
     }
   };
+  /** An address the page can play the step's video from, with its caption, or null when it has none. */
   async function url(slot) {
     const v = loadMap()[slot];
     if (!v) return null;

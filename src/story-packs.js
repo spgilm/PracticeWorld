@@ -28,6 +28,7 @@ const storyPacks = (() => {
   const find = id => jobCommunity.stories.find(story => story.id === id);
   /** Each group's file calls this. */
   function add(stories) {
+    // Keep each story the file brought.
     for (const story of stories) whole.set(story.id, story);
   }
   /** The whole story when it is on this device already, or null. */
@@ -66,12 +67,14 @@ const storyPacks = (() => {
     const wanted = practiceDoors.pick(),
       ready = here(id);
     if (ready) return begin(ready);
+    /** Stop: gives up waiting for the story. */
     const stop = () => {
       practiceDoors.leave();
       missed?.();
     };
     return practiceLoader.busy(open([id]), "Opening the story…", stop).then(
       ([story]) => (wanted() ? begin(story) : missed?.()),
+      /** The story couldn't load: say so and offer to try again, if it is still wanted. */
       () => {
         missed?.();
         if (wanted()) practiceDoors.offerRetry(() => start(id, begin, missed));

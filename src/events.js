@@ -12,6 +12,7 @@ const practiceEvents = (() => {
     "chapter-done",
     "sticker-earned"
   ];
+  /** Adds a listener for an event type (or "*" for every type). Returns a function that removes it. */
   function on(type, fn) {
     if (!listeners.has(type)) listeners.set(type, new Set());
     listeners.get(type).add(fn);
@@ -20,6 +21,7 @@ const practiceEvents = (() => {
   /** Tells every listener for this event type, and those listening to all events. Unknown types throw. */
   function emit(type, detail = {}) {
     if (!types.includes(type)) throw new Error("Unknown event " + type);
+    // Call every listener for this type and every listener for all types. One that breaks doesn't stop the others.
     for (const fn of [...(listeners.get(type) || []), ...(listeners.get("*") || [])]) {
       try {
         fn(detail, type);

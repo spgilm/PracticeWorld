@@ -4,8 +4,10 @@ const practiceRecord = (() => {
   "use strict";
   const notice =
     "Training practice only. This is not a certification, a license or proof of required training. Your agency decides what training counts.";
+  /** Puts the values in `vars` into the text's {name} places. Names without a value stay as they are. */
   const fill = (text, vars) =>
     vars ? String(text).replace(/\{(\w+)\}/g, (all, name) => (Object.hasOwn(vars, name) ? String(vars[name]) : all)) : String(text);
+  /** A saved date written short in the reader's language, such as Dec 28, 2026, or empty when it isn't a date. */
   const fmt = (iso, locale) => {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(iso || "")) return "";
     return new Date(iso + "T12:00:00").toLocaleDateString(locale || "en-US", { month: "short", day: "numeric", year: "numeric" });
@@ -36,6 +38,7 @@ const practiceRecord = (() => {
       locale = options.locale || "en-US";
     const done = new Set(input.completed || []),
       dates = input.dates || {};
+    /** Each course: its title in the chosen language, whether it is done, and when. */
     const rows = (input.courses || []).map(c => ({
       id: c.id,
       title: t(c.title),
@@ -48,6 +51,7 @@ const practiceRecord = (() => {
     if (input.stateName) summary += " " + t("State rules: {state}.", { state: t(input.stateName) });
     return { title: t("Staff practice record"), notice: t(notice), rows, shift, summary };
   }
+  /** Today as year-month-day. */
   const today = (now = new Date()) =>
     now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0") + "-" + String(now.getDate()).padStart(2, "0");
   const api = { build, notice, today, shiftSummary };

@@ -1,6 +1,7 @@
 /** workday-sim.js — A full workday: get there, clock in, four tasks from your job track, a break,
  * a change, asking for help and clocking out. Every step has one good choice and two others. */
 const workdaySim = (() => {
+  /** One step of the workday: its kind, the question, the good choice, two others and why. */
   const step = (kind, prompt, good, others, why) => ({
     kind,
     prompt,

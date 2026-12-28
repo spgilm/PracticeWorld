@@ -348,6 +348,7 @@ const aacBoards = (() => {
       }))
       .filter(b => b.name && b.cells.length);
   }
+  /** My own boards from this device, cleaned, or none. */
   const load = () => {
     try {
       return clean(JSON.parse(localStorage.getItem(KEY) || "null"));
@@ -355,6 +356,7 @@ const aacBoards = (() => {
       return [];
     }
   };
+  /** Saves my boards after cleaning them. Returns false when the browser won't store them. */
   const save = boards => {
     try {
       localStorage.setItem(KEY, JSON.stringify(clean(boards)));

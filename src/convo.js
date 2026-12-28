@@ -4,6 +4,7 @@
  * you say, and feedback is how the other person answers. Each conversation has 3 or more endings.
  */
 const conversations = (() => {
+  /** One line of a conversation: who speaks, what they say, the cue to answer, and the choices. */
   const say = (speaker, text, cue, choices) => ({
     speaker,
     text,

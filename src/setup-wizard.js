@@ -34,6 +34,7 @@ const setupWizard = (() => {
   /** Turns answers into settings. Unknown answers fall back to the defaults. */
   function settingsFor(answers = {}) {
     const a = {};
+    // Keep each answer that is one of its question's options, otherwise its default.
     for (const q of questions) a[q.id] = q.options.some(o => o[0] === answers[q.id]) ? answers[q.id] : defaults[q.id];
     return {
       role: a.who === "staff" ? "staff" : "player",

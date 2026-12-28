@@ -164,6 +164,7 @@ const apartment = (() => {
     r(0, 280, 720, 120, floor) +
     n(6, i => l(`M${i * 120 - 40} 280L${i * 160 - 160} 400`, shade(floor, -0.12), 2)) +
     l("M0 326H720", shade(floor, -0.12), 2);
+  /** A window with its frame and cross bars; `view` is what is outside, or plain sky. */
   const windowPane = (x, y, w, h, view) =>
     r(x - 8, y - 8, w + 16, h + 16, "#ffffff", 4) +
     (view || r(x, y, w, h, "#a9d8ec")) +
@@ -296,6 +297,7 @@ const apartment = (() => {
           r(176, 184, 20, 30, "#8fbcd0", 4) +
           n(
             5,
+            /** One flower on its stem, in one of three colors. */
             i =>
               l(`M186 186L${166 + i * 10} ${156 + (i % 2) * 8}`, "#4f8a49", 3) +
               o(166 + i * 10, 154 + (i % 2) * 8, 8, 8, ["#e0564a", "#f2c443", "#b48be8"][i % 3])

@@ -65,6 +65,7 @@ const smallBusiness = (() => {
   /** How many packs you can pay for. With no money and nothing to sell, Robin at the center lends you one pack. */
   const most = s => Math.min(4, Math.floor(s.cash / find(s.good).cost));
   const needsLoan = s => most(s) === 0 && s.stock === 0;
+  /** Buys packs of supplies with the money there is. With no money and no stock, one pack is lent. */
   function buy(s, packs) {
     const x = find(s.good),
       n = needsLoan(s) ? 1 : Math.max(0, Math.min(packs, most(s))),
@@ -148,6 +149,7 @@ const smallBusiness = (() => {
       log: raw.log.map(e => Object.fromEntries(keys.map(k => [k, e[k]])))
     };
   }
+  /** The market game from this device, cleaned, or none. */
   const load = storage => {
     try {
       return clean(JSON.parse(storage.getItem(KEY) || "null"));

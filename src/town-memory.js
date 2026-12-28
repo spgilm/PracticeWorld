@@ -89,6 +89,7 @@ const townMemory = (() => {
    */
   function says(place, found) {
     const here = lines[place] || {};
+    // Look through the stories finished, newest first, for one that this place has a line about.
     for (const [id, ends] of Object.entries(found || {}).reverse()) {
       const set = here[id.replace(/^skill-/, "")];
       if (!set || !Array.isArray(ends) || !ends.length) continue;

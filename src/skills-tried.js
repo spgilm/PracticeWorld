@@ -4,6 +4,7 @@
  */
 const skillsTried = (() => {
   "use strict";
+  /** One skill shown in What I practiced, frozen: its picture, words, what to say in an interview, and the stories it comes from. */
   const s = (id, pic, text, say, ...stories) =>
     Object.freeze({ id, pic, text, say, stories: Object.freeze(stories.map(x => "skill-" + x)) });
   /** `text` is for the list. `say` is how it could sound in an interview. */

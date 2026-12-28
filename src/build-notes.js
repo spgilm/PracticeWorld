@@ -73,6 +73,7 @@ const buildNotes = (() => {
   ];
   /** Fills {name} placeholders; unknown names become "many" so a note never shows a raw brace. */
   function fill(text, stats = {}) {
+    /** Each {name}: a count of the list, a number written with commas, or "many". */
     const out = text.replace(/\{(\w+)\}/g, (m, key) => {
       const v = stats[key];
       return Array.isArray(v) ? String(v.length) : Number.isFinite(v) ? v.toLocaleString("en-US") : "many";

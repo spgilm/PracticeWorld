@@ -18,6 +18,7 @@ const photoStore = (() => {
   /** The photos database, opened once. Without IndexedDB it rejects with a message. */
   function db(factory = globalThis.indexedDB) {
     if (!factory) return Promise.reject(new Error("Photos can't be saved in this browser."));
+    /** Opens the photos database once, making its store the first time. */
     return (dbPromise ||= new Promise((resolve, reject) => {
       const req = factory.open(DB, 1);
       req.onupgradeneeded = () => req.result.createObjectStore(STORE);
@@ -38,6 +39,7 @@ const photoStore = (() => {
         })
     );
   const newId = () => "ph-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 8);
+  /** Stores a photo and returns its new id. */
   async function put(blob) {
     const id = newId();
     await tx("readwrite", s => s.put(blob, id));
@@ -62,6 +64,7 @@ const photoStore = (() => {
         ([k, v]) => /^(activity|step|about|place|talk):[a-z0-9:-]{1,60}$/.test(k) && /^ph-[a-z0-9-]{4,40}$/.test(v)
       )
     );
+  /** Which photo goes with each place (step, activity and so on), read from this device and cleaned. */
   const loadMap = () => {
     try {
       return cleanMap(JSON.parse(localStorage.getItem(MAP) || "null"));
@@ -69,6 +72,7 @@ const photoStore = (() => {
       return {};
     }
   };
+  /** Saves which photo goes with each place. A browser that won't store it changes nothing. */
   const saveMap = m => {
     try {
       localStorage.setItem(MAP, JSON.stringify(cleanMap(m)));
@@ -85,6 +89,7 @@ const photoStore = (() => {
     if (old) remove(old).catch(() => {});
     return id;
   }
+  /** Takes the photo off a place and deletes it. */
   async function detach(slot) {
     const m = loadMap();
     const id = m[slot];
@@ -92,6 +97,7 @@ const photoStore = (() => {
     saveMap(m);
     if (id) await remove(id).catch(() => {});
   }
+  /** An address the page can show the place's photo from, or null when it has none. */
   async function url(slot) {
     const id = loadMap()[slot];
     if (!id) return null;

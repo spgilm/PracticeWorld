@@ -107,9 +107,11 @@ const staffGlossary = (() => {
     { id: "doctor-visits", line: "Informed consent — Saying yes or no after someone explained it in a way you understand" },
     { id: "support-plan", line: "Person-centered plan — A plan that the person leads, about what matters to them and what helps" }
   ];
+  /** Text for matching: without accents, spaces at the ends or capitals. */
   function normalize(text) {
     return text.normalize("NFD").replace(/\p{M}/gu, "").trim().toLowerCase();
   }
+  /** Glossary terms that match the search in English or in the chosen language, in alphabetical order. */
   function search(query, translate) {
     const needle = normalize(query);
     return terms

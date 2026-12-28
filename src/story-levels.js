@@ -15,6 +15,7 @@ const storyLevels = (() => {
   /** A repeatable number from text, so going back shows the same order. */
   const seedOf = text => {
     let h = 2166136261;
+    // Mix each character's code into the number, the FNV-1a way.
     for (const ch of String(text)) {
       h ^= ch.codePointAt(0);
       h = Math.imul(h, 16777619);
@@ -25,6 +26,7 @@ const storyLevels = (() => {
   function mix(list, seed) {
     const out = [...list];
     let s = seedOf(seed);
+    // Shuffle with a seeded number maker, the Fisher–Yates way.
     for (let i = out.length - 1; i > 0; i--) {
       s = (Math.imul(s ^ (s >>> 15), 2246822507) + i) >>> 0;
       const j = s % (i + 1);

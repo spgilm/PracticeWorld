@@ -50,6 +50,7 @@ const visitKit = (() => {
       sent = deps.session.getItem(SENT) === "1";
     } catch {}
     return {
+      /** Notes that a feature was opened, if it is on the allowed list. */
       note(feature) {
         if (ALLOW.includes(feature)) seen.add(feature);
       },
@@ -78,6 +79,7 @@ if (typeof window !== "undefined") {
   practiceSettings.register({ id: "no-count", label: "Don't count my visits", type: "toggle", get: off.get, set: off.set });
   const counter = visitKit.create({
     session: sessionStorage,
+    /** What the visitor has said about counting: Do Not Track, Global Privacy Control, the switch, and whether a test is running. */
     privacy: () => ({
       dnt: navigator.doNotTrack || window.doNotTrack,
       gpc: navigator.globalPrivacyControl,
@@ -100,6 +102,7 @@ if (typeof window !== "undefined") {
   try {
     if (localStorage.getItem("practiceworld.demo.v1")) counter.note("demo");
   } catch {}
+  /** When the page is hidden, send the count. */
   document.addEventListener("visibilitychange", () => {
     if (document.visibilityState === "hidden") counter.flush();
   });

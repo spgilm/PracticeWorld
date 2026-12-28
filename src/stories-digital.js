@@ -16,6 +16,7 @@ const storiesDigital = (() => {
     ]
   ];
   const list = [];
+  /** Adds one story to the list, with its id, title, place, people, card and steps. */
   const add = (id, title, setting, cast, card, nodes) =>
     list.push({ id: "skill-" + id, group: "digital", title, setting, cast, card, start: "start", nodes });
 

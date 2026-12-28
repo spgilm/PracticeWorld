@@ -10,6 +10,7 @@
   const C = typeof module !== "undefined" ? require("./contextplay.js") : globalThis.contextPlay;
   const symbols = { apples: "🍎", cereal: "🥣", book: "📖" },
     labels = { pick: "Pick up", place: "Place", retrieve: "Retrieve", return: "Return" };
+  /** The thing or person with this id in the room, or null when paused or there is none. */
   function target(s, id) {
     if (!s || s.paused) return null;
     const r = S.current(s);
@@ -17,6 +18,7 @@
     const o = r.props.find(o => o.id === id);
     return o ? { ...o, kind: "object", name: o.label } : null;
   }
+  /** Chooses a thing or person: walks next to them and remembers the choice. Nothing to choose changes nothing. */
   function select(s, id) {
     const t = target(s, id);
     return t ? { spatial: S.approach(s, id), selection: { role: s.role, room: s.id, id } } : { spatial: s, selection: null };
@@ -40,7 +42,9 @@
       }
     } else if (near) {
       actions.push({ type: "inspect", id: t.id, label: "Look at " + t.name, symbol: "👁️" });
+      // For each task here, and each kind of action...
       for (const task of G.relevant(g, s))
+        // ...offer it when this thing is where the task starts or ends and the action is allowed now.
         for (const type of Object.keys(labels)) {
           const source = type === "pick" || type === "return";
           if ((source ? task.source : task.dest) === s.id && (source ? task.from : task.to) === t.id && G.can(g, s, type, task.id))
@@ -58,6 +62,7 @@
       return { game: g, spatial: s, accepted: true, encounter: type === "context" ? id : null, conversation: true };
     return { game: G.transition(g, s, { type, id }), spatial: s, accepted: true };
   }
+  /** What the player is holding, with its picture, or empty hands. */
   function inventory(g) {
     return g.held ? { symbol: symbols[g.held], label: G.task(g.role, g.held).label } : { symbol: "👐", label: "Nothing carried" };
   }

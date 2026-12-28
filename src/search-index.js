@@ -145,6 +145,7 @@ const searchIndex = (() => {
     if (a === b) return true;
     if (Math.min(a.length, b.length) < 4 || Math.abs(a.length - b.length) > 1) return false;
     let i = 0;
+    // Skip the letters both words share at the start.
     while (i < a.length && a[i] === b[i]) i++;
     const x = a.slice(i),
       y = b.slice(i);
@@ -159,6 +160,7 @@ const searchIndex = (() => {
     if (item.title.includes(word)) return 10;
     if (item.title.some(t => t.startsWith(word))) return word.length > 1 ? 7 : 3;
     let best = item.words.includes(word) ? 5 : 0;
+    // Words that mean the same (from `also`) count too, a little less.
     for (const other of also[word] || [])
       if (item.title.some(t => t === other || t.startsWith(other))) best = Math.max(best, 6);
       else if (item.words.includes(other)) best = Math.max(best, 3);
@@ -175,9 +177,11 @@ const searchIndex = (() => {
     // A misspelled everyday word still counts as that word.
     const known = words.map(w => (also[w] ? w : Object.keys(also).find(k => k.length > 4 && near(w, k)) || w));
     const hits = [];
+    // Score every item for the words asked: an item that misses more than one word (or any, for short questions) is left out.
     for (const item of prepared) {
       let sum = 0,
         missed = 0;
+      /** Each word asked scores on its own, or as the everyday word it was probably meant to be. */
       words.forEach((w, i) => {
         const v = Math.max(worth(w, item), known[i] !== w ? worth(known[i], item) - 1 : 0);
         if (v) sum += v;

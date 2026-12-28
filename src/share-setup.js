@@ -11,17 +11,21 @@ const shareSetup = (() => {
   ];
   const pick = data => Object.fromEntries(Object.entries(data).filter(([k, v]) => typeof v === "string" && allowed.some(r => r.test(k))));
   const b64url = {
+    /** Bytes as text that is safe in a link (base64url). */
     from: bytes => {
       let s = "";
+      // Turn each byte into a character.
       for (const b of bytes) s += String.fromCharCode(b);
       return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
     },
+    /** Text from a link back into bytes. */
     to: text => {
       const s = atob(text.replace(/-/g, "+").replace(/_/g, "/"));
       return Uint8Array.from(s, c => c.charCodeAt(0));
     }
   };
   const canZip = () => typeof CompressionStream === "function" && typeof DecompressionStream === "function";
+  /** Runs bytes through a compression or decompression stream. */
   async function pipe(bytes, stream) {
     const out = await new Response(new Blob([bytes]).stream().pipeThrough(stream)).arrayBuffer();
     return new Uint8Array(out);
@@ -29,6 +33,7 @@ const shareSetup = (() => {
   /** Collects the shareable saves from storage. */
   function collect(storage) {
     const data = {};
+    // Read every key in storage; `pick` then keeps the ones a setup can share.
     for (let i = 0; i < storage.length; i++) {
       const k = storage.key(i);
       if (k) data[k] = storage.getItem(k);

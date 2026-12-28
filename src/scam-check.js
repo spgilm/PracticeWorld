@@ -19,6 +19,7 @@ const scamCheck = (() => {
     lookalike: "The name is spelled a little wrong."
   });
   const kinds = Object.freeze({ mail: "Letter", email: "Email", text: "Text", call: "Phone call", popup: "Pop-up" });
+  /** One message to sort, frozen: who it is from, what it says, and its clues. With clues it is a scam; without, it is real. */
   const m = (id, kind, from, text, ...found) =>
     Object.freeze({ id, kind, from, text, clues: Object.freeze(found), answer: found.length ? "scam" : "ok" });
   const messages = Object.freeze([

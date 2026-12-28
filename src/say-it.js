@@ -91,6 +91,7 @@ const sayIt = (() => {
     /** How well what was said matches each way of saying it. Rare words count more. */
     const scores = have.map(list => {
       let sum = 0;
+      // Add up the weight of each word said that this way of saying it has.
       for (const t of said) {
         if (list.some(x => x.word === t.word)) sum += weight(t);
         else if (t.group && list.some(x => x.group === t.group)) sum += weight(t) * 0.85;

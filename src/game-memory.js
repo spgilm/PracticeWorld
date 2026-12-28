@@ -19,6 +19,7 @@ const memoryGame = (() => {
   /** A random number maker that gives the same numbers for the same seed. */
   function rng(seed) {
     let a = seed >>> 0;
+    /** The next number between 0 and 1 (the mulberry32 method), always the same series for the same seed. */
     return () => {
       a = (a + 0x6d2b79f5) >>> 0;
       let t = a;
@@ -30,6 +31,7 @@ const memoryGame = (() => {
   /** The list in a random order, using `random`. */
   function shuffle(list, random) {
     const out = [...list];
+    // Shuffle a copy the Fisher–Yates way, using `random`.
     for (let i = out.length - 1; i > 0; i--) {
       const j = Math.floor(random() * (i + 1));
       [out[i], out[j]] = [out[j], out[i]];

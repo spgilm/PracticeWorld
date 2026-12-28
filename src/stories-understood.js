@@ -8,6 +8,7 @@ const storiesUnderstood = (() => {
   const end = text => ({ text, end: true });
   const groups = [["understood", "Being understood", "When a message gets lost: say it again, show it, type it, or take your time."]];
   const list = [];
+  /** Adds one story to the list, with its id, title, place, people, card and steps. */
   const add = (id, title, setting, cast, card, nodes) =>
     list.push({ id: "skill-" + id, group: "understood", title, setting, cast, card, start: "start", nodes });
 

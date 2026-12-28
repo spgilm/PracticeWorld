@@ -21,17 +21,21 @@ const placeArt=(()=>{
   return rect(0,0,216,170,ink,4)+at(7,7,outdoorArt.view(phase,season),.28)+rect(7,105,202,58,phase==="night"?"#1d3157":phase==="evening"?"#7b5687":season==="winter"?"#dbe7ee":"#80a6ab")+
    path("M7 7H97L32 163H7ZM118 7H143L78 163H53Z","#ffffff33")+rect(103,4,8,163,ink)+rect(0,91,215,6,ink)+rect(-6,165,228,10,wood);
  }
+ /** A potted plant that sways. */
  function plant(){
   return '<g class="anim-sway">'+path("M34 68Q-9 42 5 12Q37 27 33 58Q17 8 41 0Q55 24 37 58Q45 20 71 26Q70 56 34 68",teal)+
    path("M34 63Q0 65 0 38Q23 36 34 63Q57 37 72 48Q56 69 34 63","#569682")+
    path("M10 63H60L53 112H17Z","#cd734b")+path("M34 63H60L53 112H40Z","#a05342")+'</g>';
  }
+ /** A shelf with three rows: boxes, or books of different heights. */
  function shelf(boxes){
+  /** Each row of the shelf. */
   return rect(0,0,188,210,ink,3)+repeat(3,row=>at(9,10+row*64,
    rect(0,0,170,55,"#344c60")+(boxes?repeat(3,j=>at(j*57,9,rect(0,0,51,46,"#cb9061")+rect(21,0,10,19,paper)+rect(5,29,21,10,"#f9d9ab")+rect(43,0,8,46,"#a76d4d"))):
     repeat(12,j=>{const h=29+(j*13+row*7)%22;return rect(j*14,55-h,12,h,covers[(j+row)%5])+rect(j*14+2,46,8,3,paper);}))+
    rect(-6,55,182,7,wood)));
  }
+ /** A tiled floor whose lines run toward the back. */
  function tileFloor(color,line){
   return rect(0,240,720,120,color)+repeat(9,i=>path(`M${i*90-2} 240H${i*90+2}L${i*120-80} 360H${i*120-84}Z`,line))+rect(0,286,720,3,line)+rect(0,330,720,3,line);
  }

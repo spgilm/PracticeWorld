@@ -17,6 +17,7 @@ const practicePhone = (() => {
     ["fix", "Fix it", "adjust", "gold"],
     ["maps", "Maps", "bus", "gold"]
   ]);
+  /** The saved practice phone made safe: the messages seen (the last 60) and anything waiting. */
   const clean = raw => ({
     seen: Array.isArray(raw?.seen)
       ? [...new Set(raw.seen.filter(x => typeof x === "string" && /^[a-z0-9-]{2,30}$/.test(x)))].slice(-60)
@@ -32,6 +33,7 @@ const practicePhone = (() => {
     const next = pool[(seen.length * 7 + 3) % pool.length];
     return { seen: [...seen, next.id], waiting: next.id };
   }
+  /** The practice phone from this device, cleaned, or a fresh one. */
   const load = storage => {
     try {
       return clean(JSON.parse(storage.getItem(KEY) || "null"));
@@ -39,6 +41,7 @@ const practicePhone = (() => {
       return clean(null);
     }
   };
+  /** Saves the practice phone after cleaning it. Returns false when the browser won't store it. */
   const save = (storage, state) => {
     try {
       storage.setItem(KEY, JSON.stringify(clean(state)));

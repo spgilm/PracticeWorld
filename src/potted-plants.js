@@ -131,6 +131,7 @@ const pottedPlants = (() => {
           (full
             ? each(
                 [0.62, 0.71, 0.8, 0.89, 0.98],
+                /** Two lavender buds along a stem. */
                 (t, n) =>
                   dot(x(t) - 3, y(t), 4, 4.6, n % 2 ? "#8d6fd0" : "#a98be3") +
                   dot(x(t) + 3, y(t) - 3, 4, 4.6, n % 2 ? "#a98be3" : "#8d6fd0")
@@ -152,6 +153,7 @@ const pottedPlants = (() => {
     mint: leaf(0, 12, 0.6, -38, "#6cc29a") + leaf(0, 12, 0.6, 38, "#4fae84") + leaf(0, 12, 0.6, 0, "#8ad8b4"),
     lavender: line("M0 14V-2", "#7f9f78", 3) + each([4, -1, -6, -11], y => dot(-3.4, y, 4, 4, "#8d6fd0") + dot(3.4, y - 2, 4, 4, "#a98be3"))
   };
+  /** A small sign in the pot with the plant's name. */
   const sign = id =>
     line("M70 136V108", "#a9784a", 5) +
     `<rect x="46" y="62" width="48" height="48" rx="8" fill="#fffaf0" stroke="#8a5a3c" stroke-width="3"/><g transform="translate(70 87)">${picture[id]}</g>`;

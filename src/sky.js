@@ -46,6 +46,7 @@ const practiceSky = (() => {
         ["day", "Always daytime"]
       ],
       get: mode,
+      /** Saves the time-of-day setting. A browser that won't store it changes nothing. */
       set: v => {
         try {
           localStorage.setItem(KEY, v);

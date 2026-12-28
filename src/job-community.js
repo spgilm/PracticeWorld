@@ -3608,6 +3608,7 @@ const jobCommunity = (() => {
           storiesMorejobs,
           storiesChoices
         ];
+  // Join the groups, job tracks and stories of every other stories file into one list.
   for (const file of more) {
     groups.push(...file.groups);
     tracks.push(...(file.tracks || []));

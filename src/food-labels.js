@@ -79,6 +79,7 @@ const foodLabels = (() => {
   /** @returns {"yes"|"may"|"no"} */
   const allergy = (food, id) => (food.has.includes(id) ? "yes" : food.may.includes(id) ? "may" : "no");
   const isGood = food => food.days >= 0;
+  /** The date on a food's label, `food.days` from today, written short. */
   const date = (food, today) => {
     const d = new Date(today.getFullYear(), today.getMonth(), today.getDate() + food.days);
     return d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });

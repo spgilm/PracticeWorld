@@ -8,6 +8,7 @@ const keepPlace = (() => {
   // The first word of a two-way button changes with its state: "Display Plant" becomes "Remove Plant".
   const turns =
     /^(plant|water|harvest|display|remove|add|choose|pick up|retrieve|buy|show|hide|save|open|close|return|pack|unpack|start|stop|pause|resume|turn on|turn off|mute|unmute)\s+/i;
+  /** A control's name without anything in brackets, such as a count, and with single spaces. */
   const plain = name =>
     name
       .replace(/\([^)]*\)/g, " ")
@@ -30,15 +31,18 @@ const keepPlace = (() => {
     if (!now[at].disabled) return at;
     // It can't be used right now, so take the nearest one beside it.
     for (let step = 1; step < now.length; step++)
+      // Look one step further each time, on both sides, for a control in the same group that can be used.
       for (const i of [at + step, at - step]) if (now[i] && !now[i].disabled && now[i].group === now[at].group) return i;
     return -1;
   }
   const CONTROLS = "button,select,input,textarea,summary,a[href]",
     LINES = "p,h3,h4,li,.memory-card";
+  /** The name a person hears for a control: its label, its words or its field name, with single spaces. */
   const nameOf = node =>
     (node.getAttribute("aria-label") || node.closest("label")?.textContent || node.textContent || node.name || "")
       .replace(/\s+/g, " ")
       .trim();
+  /** The lines of text on the screen that aren't inside a control or hidden. */
   const linesOf = root =>
     [...root.querySelectorAll(LINES)]
       .filter(n => !n.closest("button,summary,[aria-hidden=true]"))
@@ -48,6 +52,7 @@ const keepPlace = (() => {
   function news(before, after, limit = 220) {
     const old = new Set(before),
       out = [];
+    // Keep each line that is new on the screen, once, as long as all of them together stay short enough to hear.
     for (const line of after) if (!old.has(line) && !out.includes(line) && [...out, line].join(" ").length <= limit) out.push(line);
     return out.join(" ");
   }

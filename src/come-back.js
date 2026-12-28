@@ -6,6 +6,7 @@
 const comeBack = (() => {
   "use strict";
   const GAPS = Object.freeze([2, 7, 21]);
+  /** Whole days between two dates written as year-month-day. */
   const days = (from, to) =>
     Math.round(
       (Date.UTC(...to.split("-").map((n, i) => (i === 1 ? n - 1 : +n))) -
@@ -21,6 +22,7 @@ const comeBack = (() => {
   function due(log, stories, today) {
     const byId = new Map(stories.map(s => [s.id, s])),
       groups = new Map();
+    // Group the finished stories by subject: on which days, the latest one, and which stories were done.
     for (const e of log) {
       const story = e.type === "story-ended" && byId.get(e.id);
       if (!story) continue;
@@ -34,6 +36,7 @@ const comeBack = (() => {
       groups.set(story.group, g);
     }
     let best = null;
+    // For each subject practiced once, twice or three times, offer it again when its gap (2, 7 or 21 days) has passed; the longest overdue wins.
     for (const [group, g] of groups) {
       const gap = GAPS[g.times.size - 1];
       if (gap === undefined) continue;

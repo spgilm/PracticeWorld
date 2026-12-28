@@ -19,6 +19,7 @@ function readWithHighlight(element, text, speak = () => globalThis.practiceAudio
   let at = 0,
     begun = false;
   const clear = () => spans.forEach(s => s.classList.remove("is-reading"));
+  /** A word is being said: highlight the next matching word on screen, if this is the line being read. */
   const onWord = event => {
     // Another line, such as the reply before this one, may be read first.
     if (!text.includes(event.detail.text)) return;
@@ -31,6 +32,7 @@ function readWithHighlight(element, text, speak = () => globalThis.practiceAudio
     spans[found].classList.add("is-reading");
     at = found + 1;
   };
+  /** Reading ended: take the highlight off and stop listening. */
   const done = () => {
     clear();
     removeEventListener("practice-speech-word", onWord);

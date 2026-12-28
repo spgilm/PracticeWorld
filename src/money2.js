@@ -36,6 +36,7 @@ const money2 = (() => {
   }
   /** Bill pay: the amount due must be paid in full by the due date. */
   const bill = Object.freeze({ company: "City Electric (pretend)", due: "the 15th", amount: 4275 });
+  /** Paying a bill: only the exact amount due counts; less or more each say why. */
   const payBill = cents =>
     cents === bill.amount
       ? { ok: true, message: "Paid in full. Save the confirmation number." }
@@ -44,6 +45,7 @@ const money2 = (() => {
         : { ok: false, message: "That's more than you owe. Pay the exact amount due." };
   /** Savings jar toward a goal. */
   const KEY = "practiceworld.savings.v1";
+  /** A saved savings jar made safe: a short goal, a sensible target and the amount saved. */
   const cleanJar = raw => ({
     goal: typeof raw?.goal === "string" ? raw.goal.replace(/[<>]/g, "").slice(0, 40) : "Headphones",
     target: Number.isInteger(raw?.target) && raw.target > 0 && raw.target <= 100000 ? raw.target : 5000,

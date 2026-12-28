@@ -100,6 +100,7 @@ const interviewKit = (() => {
     const src = o && typeof o === "object" ? o : {};
     const picked = Array.isArray(src.strengths) ? strengths.filter(s => src.strengths.includes(s)) : [];
     const choice = {};
+    // Keep each answer about how I like to work when it is one of its options.
     for (const [key, , options] of prefs) if (options.includes(src.choice?.[key])) choice[key] = src.choice[key];
     return { strengths: picked, choice, jobs: typeof src.jobs === "string" ? src.jobs.slice(0, 200) : "" };
   }

@@ -393,7 +393,9 @@ const jobTasks = (() => {
   const BAG_MAX = 5;
   /** Compares a box with its slip. The first thing to fix is said in words. */
   function checkPack(task, box) {
+    // Something that must never be packed (food the person can't have, say) is the first thing to fix.
     for (const [id, why] of Object.entries(task.never || {})) if (box[id]) return { ok: false, message: why + " Take it off." };
+    // Compare each thing on the shelf with the slip: the first that is too many or too few is the thing to fix.
     for (const [id, name] of task.shelf) {
       const have = box[id] || 0,
         want = task.want[id] || 0;
@@ -441,6 +443,7 @@ const jobTasks = (() => {
           }))
           .slice(0, 40)
       : [];
+  /** What needed help in finished tasks, read from this device and cleaned, or none. */
   const load = storage => {
     try {
       return clean(JSON.parse(storage.getItem(KEY) || "[]"));
@@ -448,6 +451,7 @@ const jobTasks = (() => {
       return [];
     }
   };
+  /** Saves the task log after cleaning it. Returns false when the browser won't store it. */
   const save = (storage, list) => {
     try {
       storage.setItem(KEY, JSON.stringify(clean(list)));
@@ -457,6 +461,7 @@ const jobTasks = (() => {
   function summary(list, id) {
     const mine = list.filter(x => x.id === id),
       count = {};
+    // Count how many times each kind of help was asked for.
     for (const x of mine) for (const h of x.helped) count[h] = (count[h] || 0) + 1;
     return {
       times: mine.length,

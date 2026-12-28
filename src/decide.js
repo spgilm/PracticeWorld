@@ -8,6 +8,7 @@ const decideKit = (() => {
     ["hard", "Hard for me", "👎"],
     ["none", "Doesn’t matter to me", "🤷"]
   ]);
+  /** One decision to practice, frozen: its id, title, picture and its cards, each with a side and words. */
   const d = (id, title, pic, ...cards) =>
     Object.freeze({ id, title, pic, cards: Object.freeze(cards.map(([p, t], i) => Object.freeze([id + i, t, p]))) });
   const examples = Object.freeze([

@@ -45,6 +45,7 @@ const townWeather = (() => {
       ["fog", 2]
     ]
   });
+  /** The season of a date, by its month: December to February is winter, and so on. */
   const seasonOf = date => {
     const m = date.getMonth();
     return m === 11 || m <= 1 ? "winter" : m <= 4 ? "spring" : m <= 7 ? "summer" : "fall";
@@ -52,6 +53,7 @@ const townWeather = (() => {
   /** A whole number from text that is always the same for the same text. */
   const hash = text => {
     let h = 2166136261;
+    // Mix each character's code into the number, the FNV-1a way.
     for (const ch of text) {
       h ^= ch.codePointAt(0);
       h = Math.imul(h, 16777619);
@@ -63,6 +65,7 @@ const townWeather = (() => {
   /** The weather on a date, chosen by the season's odds. The same date always gets the same weather. */
   function on(date) {
     let n = hash(date.getFullYear() + "-" + date.getMonth() + "-" + date.getDate()) % 20;
+    // Pick the weather by its share of the season: walk down the list until the number falls inside one.
     for (const [id, share] of odds[seasonOf(date)]) {
       if (n < share) return kinds[id];
       n -= share;
@@ -117,6 +120,7 @@ const townWeather = (() => {
     if (kind.id === "rain" || kind.id === "storm")
       return `<g class="weather-art"><rect width="720" height="360" fill="#33475c" opacity="${kind.id === "storm" ? 0.42 : 0.24}"/><g class="weather-rain" stroke="#dcecf5" stroke-width="2" stroke-linecap="round" opacity=".7">${repeat(
         70,
+        /** One raindrop, spread across the picture in a fixed pattern. */
         i => {
           const x = (i * 97 + 13) % 740,
             y = ((i * 61) % 380) - 20;
@@ -134,6 +138,7 @@ const townWeather = (() => {
     if (kind.id === "cloud") return `<g class="weather-art"><rect width="720" height="360" fill="#7f8fa0" opacity=".16"/></g>`;
     return "";
   }
+  /** Whether weather in the town is turned on. On unless turned off, also when storage fails. */
   const isOn = storage => {
     try {
       return storage.getItem(KEY) !== "off";

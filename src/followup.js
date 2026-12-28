@@ -75,6 +75,7 @@
     const unchanged = { session, accepted: false, cue: null };
     if (!room || session.paused || !action || typeof action.type !== "string") return unchanged;
     const state = session.followup;
+    /** An accepted action: the follow-up with its new state, and a cue for the picture. */
     const result = (next, cue = null) => ({
       session: { ...session, followup: next },
       accepted: true,
@@ -128,6 +129,7 @@
     const all = items(state);
     const held = all.find(item => item.id === state.held);
     const locations = room.stations.map(
+      /** One station in words: its name and what is on it (not what is being held). */
       (station, index) =>
         station +
         ": " +

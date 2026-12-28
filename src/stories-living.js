@@ -8,6 +8,7 @@ const storiesLiving = (() => {
   const end = text => ({ text, end: true });
   const groups = [["homelife", "Running my home", "Shopping, meals, mail, repairs, chores and help with care, your way."]];
   const list = [];
+  /** Adds one story to the list, with its id, title, place, people, card and steps. */
   const add = (id, title, setting, cast, card, nodes) =>
     list.push({ id: "skill-" + id, group: "homelife", title, setting, cast, card, start: "start", nodes });
 

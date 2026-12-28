@@ -7,6 +7,7 @@ const refresher = (() => {
     /** The items in a shuffled order, from the seed. */
     const shuffle = items => {
       const copy = items.slice();
+      // Shuffle with a seeded number maker, the Fisher–Yates way.
       for (let i = copy.length - 1; i > 0; i--) {
         state = (Math.imul(state, 1664525) + 1013904223) >>> 0;
         const j = Math.floor((state / 4294967296) * (i + 1));
@@ -17,7 +18,9 @@ const refresher = (() => {
     const pool = shuffle(completedCourses).map(c => ({ course: c, questions: shuffle(c.check) }));
     const seen = new Set(),
       items = [];
+    // Take questions round and round the courses, one from each course in turn, until there are ten or none are left.
     while (pool.some(p => p.questions.length)) {
+      // One question from each course, skipping one already asked.
       for (const { course, questions } of pool) {
         const check = questions.pop();
         if (!check || seen.has(check[0])) continue;

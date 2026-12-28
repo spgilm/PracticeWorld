@@ -6,6 +6,7 @@ const celebrations = (() => {
   "use strict";
   const KEY = "practiceworld.holidays.v1";
   const move = (...days) => Object.freeze(Object.fromEntries(days.map((d, i) => [2027 + i, d])));
+  /** One celebration, frozen: its id, name, picture, what it is, when it starts, how many days, colors and decoration. */
   const c = (id, name, pic, about, when, days, colors, shape, more = {}) =>
     Object.freeze({ id, name, pic, about, when, days, colors: Object.freeze(colors), shape, ...more });
   const list = Object.freeze([
@@ -113,6 +114,7 @@ const celebrations = (() => {
     )
   ]);
   const find = id => list.find(x => x.id === id);
+  /** Saved celebration choices made safe: known picks, and a birthday written as month-day. */
   const clean = raw => ({
     picks: (Array.isArray(raw?.picks) ? raw.picks : []).filter(id => find(id)),
     birthday: /^(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/.test(raw?.birthday) ? raw.birthday : ""
@@ -128,7 +130,9 @@ const celebrations = (() => {
   function current(state, today) {
     const at = new Date(today.getFullYear(), today.getMonth(), today.getDate()),
       out = [];
+    // For each celebration picked, look at last year, this year and next year...
     for (const id of state.picks)
+      // ...and keep it when today is in the week before it or during it.
       for (const year of [at.getFullYear() - 1, at.getFullYear(), at.getFullYear() + 1]) {
         const item = find(id),
           start = startOf(item, year, state.birthday);

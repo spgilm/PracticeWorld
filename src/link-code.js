@@ -2,12 +2,15 @@
  * "z." is compressed, "b." is plain. Unpacking never throws and never runs anything. */
 const linkCode = (() => {
   "use strict";
+  /** Bytes as text that is safe in a link (base64url). */
   const from = bytes => {
     let s = "";
+    // Turn each byte into a character.
     for (const b of bytes) s += String.fromCharCode(b);
     return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
   };
   const to = text => Uint8Array.from(atob(text.replace(/-/g, "+").replace(/_/g, "/")), c => c.charCodeAt(0));
+  /** Runs bytes through a compression or decompression stream. */
   async function pipe(bytes, stream) {
     return new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(stream)).arrayBuffer());
   }

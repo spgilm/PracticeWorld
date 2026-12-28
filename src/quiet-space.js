@@ -46,6 +46,7 @@ const quietSpace = (() => {
   function frame(kind, t) {
     if (kind === "breathe") {
       const b = breath(t);
+      /** Breathe: three soft circles that grow with the breath. */
       return [0, 1, 2].map(i => ({
         type: "circle",
         x: 50,
@@ -66,6 +67,7 @@ const quietSpace = (() => {
         alpha: 0.34
       }));
     if (kind === "rain")
+      /** Rain: 46 short lines falling at slightly different speeds. */
       return Array.from({ length: 46 }, (_, i) => {
         const x = steady(i, 1) * 104 - 2,
           y = wrap(steady(i, 2) * 70 + t * (13 + steady(i, 3) * 8), 70) - 5;
@@ -122,6 +124,7 @@ const quietSpace = (() => {
       /** Waves: three lines that rise and fall. */
       return [0, 1, 2].map(i => ({
         type: "wave",
+        /** Each wave is a line of 26 points that rise and fall with time. */
         points: Array.from({ length: 26 }, (_, k) => [
           k * 4,
           26 + i * 10 + Math.sin(k * 0.42 + t * (0.32 - i * 0.06) + i * 2) * (3.4 - i * 0.6)

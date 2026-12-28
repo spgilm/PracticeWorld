@@ -182,11 +182,14 @@ const practiceDocCoach = (() => {
     const quoted = [],
       quote = /“[^”]*”|"[^"]*"/g;
     let q;
+    // Find every quotation in the note.
     while ((q = quote.exec(value))) quoted.push([q.index, q.index + q[0].length]);
     const inQuote = i => quoted.some(([start, stop]) => i > start && i < stop);
+    // Look for each rule's words in the note.
     for (const rule of compiled[lang] || compiled.en) {
       rule.re.lastIndex = 0;
       let match;
+      // Every place the rule's words appear: flag it, unless it is inside a quotation or overlaps a word already flagged.
       while ((match = rule.re.exec(value))) {
         if (!inQuote(match.index) && !flags.some(f => match.index < f.index + f.word.length && f.index < match.index + match[0].length))
           flags.push({ word: match[0].trim(), label: rule.label, why: rule.why, tip: rule.tip, index: match.index });

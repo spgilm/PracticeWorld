@@ -34,11 +34,13 @@
       try {
         const media = factory(sample);
         active = media;
+        /** The recording finished: ask whether the words were heard. */
         media.onended = () => {
           if (owner !== generation) return;
           active = null;
           notify("Recorded voice finished. Did you hear the words Voice test?");
         };
+        /** The recording failed: stop and say to check the sound output. */
         media.onerror = () => {
           if (owner !== generation) return;
           stop();
@@ -46,9 +48,11 @@
         };
         notify("Requesting recorded voice playback.");
         Promise.resolve(media.play()).then(
+          /** Playing started: say so. */
           () => {
             if (owner === generation && active === media) notify("Recorded voice playback started. Listen for Voice test.");
           },
+          /** The browser blocked playing: stop and say to tap again. */
           () => {
             if (owner !== generation) return;
             stop();

@@ -23,6 +23,7 @@ const readingLevel = (() => {
     let depth = 0,
       start = 0;
     const t = String(text);
+    // Go letter by letter, counting how deep inside quotation marks we are; a sentence ends only outside them.
     for (let i = 0; i < t.length; i++) {
       const ch = t[i];
       if (ch === "“") depth++;
@@ -35,6 +36,7 @@ const readingLevel = (() => {
       }
       if (depth === 0 && /[.!?]/.test(ch) && (i === t.length - 1 || /\s/.test(t[i + 1])) && !TITLE.test(t.slice(start, i))) {
         let end = i + 1;
+        // Include closing quotes and brackets right after the full stop.
         while (/["”’)]/.test(t[end] || "")) end++;
         if (depth === 0) {
           out.push(t.slice(start, end).trim());
@@ -51,6 +53,7 @@ const readingLevel = (() => {
     (level !== "full" && typeof node?.short === "string" && node.short.trim() ? node.short : node?.text) || "";
   /** The same words, as the lines to show. */
   const lines = (text, level = "full") => (level === "full" ? [text] : sentences(text));
+  /** The words on a choice: its short version when the reading level asks for one and it has one, otherwise the full label. */
   const choiceText = (choice, level = "full") =>
     level !== "full" && typeof choice.short === "string" && choice.short.trim() ? choice.short : choice.label;
   /** Which choices to show first. "2" shows two and holds the rest behind More choices. */
@@ -71,6 +74,7 @@ const readingLevel = (() => {
       type: "select",
       options: levels,
       get: level.get,
+      /** Changing the reading level redraws the page with it. */
       set: v => {
         level.set(v);
         apply();
@@ -85,6 +89,7 @@ const readingLevel = (() => {
         ["2", "Two at a time"]
       ],
       get: count.get,
+      /** Changing how many choices show first redraws the page with it. */
       set: v => {
         count.set(v);
         // The page behind the settings shows the change right away.
@@ -112,6 +117,7 @@ const readingLevel = (() => {
     if (more.length) {
       const m = button(
         "More choices",
+        /** More choices: shows the rest and moves focus to the first new one. */
         () => {
           m.replaceWith(...more.map(make));
           box.querySelectorAll("." + cls)[2]?.focus();

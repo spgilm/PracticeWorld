@@ -232,6 +232,7 @@ const jobSite = (() => {
     )
   ]);
   const find = id => jobs.find(x => x.id === id) || null;
+  /** Text in lower case without spaces at the ends, for matching. */
   const text = v =>
     String(v || "")
       .toLowerCase()
@@ -241,6 +242,7 @@ const jobSite = (() => {
     const all = text(words).split(/\s+/).filter(Boolean);
     return jobs
       .filter(
+        /** A job fits when every word asked is in it, and it is close enough, at the right time and of the right type. */
         x =>
           all.every(w => text(x.title + " " + x.place + " " + x.about).includes(w)) &&
           (!miles || x.miles <= miles) &&
@@ -255,6 +257,7 @@ const jobSite = (() => {
     if (!text(form.name)) out.name = "Add your name, so they know who you are. A made-up name is fine here.";
     if (!text(form.contact)) out.contact = "Add a way to reach you: a phone number or an email. A made-up one is fine here.";
     if (!["mine", "short", "none"].includes(form.resume)) out.resume = "Pick one. A short note is okay if you don’t have a resume.";
+    /** Each question the employer asks needs an answer: yes, no or I'd like to ask. */
     job.asks.forEach((q, i) => {
       if (!["yes", "no", "ask"].includes(form["ask" + i])) out["ask" + i] = "Pick an answer. “I’d like to talk about it” is okay, too.";
     });

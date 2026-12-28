@@ -230,6 +230,7 @@ const stickerBook = (() => {
     if (!raw || typeof raw !== "object") return out;
     if (Array.isArray(raw.earned)) out.earned = [...new Set(raw.earned.filter(id => catalog.some(st => st.id === id)))];
     if (raw.seen && typeof raw.seen === "object")
+      // Keep the kinds of thing seen, each as a list of short ids, once each.
       for (const [type, ids] of Object.entries(raw.seen)) {
         if (Array.isArray(ids)) out.seen[type] = [...new Set(ids.filter(x => typeof x === "string" && x.length <= 60))].slice(0, 500);
       }

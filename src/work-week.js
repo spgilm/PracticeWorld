@@ -236,6 +236,7 @@ const workWeek = (() => {
       next = list.filter(p => p.kind === "next").map(p => p.note);
     return { good: good.slice(0, 3), next: next[0] || "Keep doing what you’re doing.", last: "See you on Monday." };
   }
+  /** Minutes as hours and minutes in words. */
   const hours = min => {
     const h = Math.floor(min / 60),
       m = min % 60;
@@ -245,12 +246,14 @@ const workWeek = (() => {
   function clean(raw) {
     if (!raw || typeof raw.job !== "string" || !/^[a-z]{2,20}$/.test(raw.job) || !Array.isArray(raw.picks)) return null;
     let s = start(raw.job);
+    // Replay the saved choices one by one; stop at the first that doesn't fit.
     for (const p of raw.picks.slice(0, all.length)) {
       if (!Number.isInteger(p) || !all[s.picks.length].choices[p]) break;
       s = choose(s, p);
     }
     return s;
   }
+  /** The work week from this device, cleaned, or none. */
   const load = storage => {
     try {
       return clean(JSON.parse(storage.getItem(KEY) || "null"));

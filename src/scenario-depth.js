@@ -1270,6 +1270,7 @@ academy-fire-safety|staff|A month later, Harjit sleeps with earplugs. “It’s 
       "You left borrowing for another visit. You can return when it works for your schedule."
     ]
   };
+  /** Each row is id|profile|prompt|first|second; turn it into a frozen follow-up. */
   const entries = rows.map(row => {
     const [id, profile, prompt, first, second] = row.split("|");
     return [id, Object.freeze({ profile, prompt, first, second })];

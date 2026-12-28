@@ -124,6 +124,7 @@ const comicKit = (() => {
   function say(b, i) {
     const who = b.who
       .map(
+        /** One person in the box, in words: their name, how they feel and what they are doing. */
         p =>
           nameOf(p.n) +
           (p.m ? ", " + wordFor(moods, p.m).toLowerCase() : "") +
@@ -146,6 +147,7 @@ const comicKit = (() => {
       (b.text ? b.text : "")
     );
   }
+  /** The whole comic in words: its title, then each box. */
   const read = c =>
     (c.title ? c.title + ". " : "") +
     c.boxes.map((b, i) => say(b, i).trim()).join(" ") +
@@ -191,11 +193,13 @@ const comicKit = (() => {
       }
     }
   ]);
+  /** Saved comics made safe: only well-formed ones, and no more than the most allowed. */
   const cleanAll = raw =>
     (Array.isArray(raw) ? raw : [])
       .map(clean)
       .filter(c => c && c.id)
       .slice(0, MOST);
+  /** My comics from this device, cleaned, or none. */
   const load = storage => {
     try {
       return cleanAll(JSON.parse(storage.getItem(KEY) || "null"));
@@ -224,6 +228,7 @@ const comicKit = (() => {
       place: storyPlaces.includes(c.boxes[0].place) ? c.boxes[0].place : "home",
       cast: [...new Set(boxes.flatMap(b => b.who.map(x => x.n)))].filter(n => storyPeople.includes(n)).slice(0, 2),
       ending: c.boxes.at(-1).text || "",
+      /** Each box becomes a part of the story: what happens and what each person says, with two choices that go on. */
       parts: boxes.map((b, i) => ({
         text: [b.text, ...b.who.filter(x => x.say).map(x => (x.n === "Player" ? "You say" : x.n + " says") + ", “" + x.say + "”")]
           .filter(Boolean)

@@ -17,6 +17,7 @@ const rideBooking = (() => {
     ["dog", "My service dog rides with me", "🐕‍🦺"],
     ["quiet", "A quiet ride, please", "🤫"]
   ]);
+  /** A time in minutes after midnight, written as 9:30 AM. */
   const clock = m => {
     const h = Math.floor(m / 60) % 24,
       x = h % 12 || 12;

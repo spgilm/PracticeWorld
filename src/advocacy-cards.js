@@ -54,6 +54,7 @@ const advocacyCards = (() => {
       return [];
     }
   };
+  /** Saves my favorite cards. Returns false when the browser won't store them. */
   const saveFavorites = ids => {
     try {
       localStorage.setItem(KEY, JSON.stringify([...new Set(ids)].filter(id => cards.some(x => x.id === id))));

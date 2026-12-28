@@ -140,6 +140,7 @@ const townEvents = (() => {
     ].map(e =>
       Object.freeze({
         ...e,
+        /** The stories told at this event so far, from the town's memory. */
         get stories() {
           return told()[e.id] || [];
         }
@@ -170,6 +171,7 @@ const townEvents = (() => {
   /** This week's event and the ones before it, newest first, without repeats. */
   function recent(date, weeks = 8) {
     const out = [];
+    // Go back one week at a time, keeping each event once.
     for (let i = 0; i < weeks; i++) {
       const e = eventFor(new Date(date.getFullYear(), date.getMonth(), date.getDate() - 7 * i));
       if (!out.some(x => x.event.id === e.id)) out.push({ event: e, weeksAgo: i });

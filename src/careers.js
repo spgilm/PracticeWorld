@@ -1,6 +1,7 @@
 /** careers.js — Career explorer: 27 job cards with a workplace scene, "A day looks like…", the
  * skills used and "Try it" links to job tracks and stories. */
 const careerCards = (() => {
+  /** One career card, frozen: its id, title, place, a day in the job, skills, tags and links. */
   const c = (id, title, setting, day, skills, tags, links) =>
     Object.freeze({ id, title, setting, day, skills: Object.freeze(skills), tags: Object.freeze(tags), links: Object.freeze(links) });
   const cards = Object.freeze([

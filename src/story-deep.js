@@ -480,6 +480,7 @@ const deepStories = (() => {
   };
   /** Puts the deeper versions in place of the short ones. */
   function apply(list) {
+    // Each story that has a deeper version gets it, with its new start.
     for (const story of list)
       if (Object.hasOwn(stories, story.id)) {
         story.start = "start";

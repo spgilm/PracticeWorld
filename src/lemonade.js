@@ -15,6 +15,7 @@ const lemonadeStand = (() => {
   /** Customers in a seeded order. Each pays with the next dollar up, a $5 or a $10. */
   function customers(seed, count = 3) {
     const random = memoryGame.rng(seed);
+    /** One customer: one to three cups, and they pay with the next dollar up, a $5 or a $10. */
     return Array.from({ length: count }, (_, i) => {
       const cups = 1 + Math.floor(random() * 3),
         total = cups * PRICE;
@@ -45,14 +46,18 @@ const lemonadeStand = (() => {
       [100, 500],
       [500, 1000]
     ];
+    // Count up from the total with small coins first, until the amount is round enough for the next coin.
     for (const [value, round] of plan) {
       const label = money.find(m => m[0] === value)[1];
+      // Add this coin while it brings the amount to a rounder number and doesn't go past what was paid.
       while (at % round !== 0 && (value >= 25 || at % 25 !== 0) && at + value <= customer.paid) {
         at += value;
         steps.push([value, label, at]);
       }
     }
+    // Then the biggest money that still fits, until the change reaches what was paid.
     for (const [value, label] of money)
+      // Add this one as many times as it fits.
       while (at + value <= customer.paid) {
         at += value;
         steps.push([value, label, at]);

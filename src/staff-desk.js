@@ -24,6 +24,7 @@ const staffDesk = (() => {
     person,
     title,
     about,
+    /** Each step of a desk task: the question, the ways to answer with why (and which is good), and the line it adds. */
     steps: list.map(([ask, ways, line]) => ({
       ask,
       ways: ways.map(([label, why, good]) => ({ label, why, ...(good ? { good: true } : {}) })),

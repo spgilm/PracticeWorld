@@ -28,6 +28,7 @@ const practiceLanguage = (() => {
   }
   const column = code => ({ es: 0, pt: 1, ht: 2 })[code];
   let rowCount = -1;
+  /** The translations as a map from the English words, built again when more translation files have loaded. */
   function table() {
     // Translation files load on demand (src/loader.js), so rebuild when more rows arrive.
     const rows = globalThis.staffLanguageRows || [];
@@ -37,6 +38,7 @@ const practiceLanguage = (() => {
     }
     if (!words) {
       words = new Map();
+      // Each row is English|Spanish|Portuguese|Haitian Creole; keep the rows with all four.
       for (const row of globalThis.staffLanguageRows || []) {
         const [en, ...rest] = row.split("|");
         if (en && rest.length === 3) words.set(en, rest);
@@ -44,6 +46,7 @@ const practiceLanguage = (() => {
     }
     return words;
   }
+  /** Puts the values in `vars` into the text's {name} places. Names without a value stay as they are. */
   const fill = (text, vars) =>
     vars ? String(text).replace(/\{(\w+)\}/g, (all, name) => (Object.hasOwn(vars, name) ? String(vars[name]) : all)) : String(text);
   /**
@@ -106,6 +109,7 @@ const practiceLanguage = (() => {
   /** Load the translation files when a non-English language is chosen. */
   function prepare() {
     if (ready() || !globalThis.practiceLoader) return Promise.resolve();
+    /** Once the translation files have loaded, staff text can switch language. */
     return globalThis.practiceLoader.loadAll(globalThis.practiceLoader.lazy.staffLanguage).then(() => {
       coreLoaded = true;
     });

@@ -11,6 +11,7 @@ const homeChoice = (() => {
     ["cost", "It costs less", "💵"],
     ["cook", "I cook what I want", "🍳"]
   ]);
+  /** One home to visit, frozen: its id, name, place, people, what it is like, its facts and the rent. */
   const h = (id, name, setting, cast, about, facts, rent) =>
     Object.freeze({ id, name, setting, cast, about, facts: Object.freeze(facts), rent });
   /** yes, no or some, with the reason in words. */

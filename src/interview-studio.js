@@ -27,6 +27,7 @@ const interviewClips = (() => {
   /** Clips that are more than a week old and not kept. A date in the future counts as today. */
   const old = (clips, now = Date.now()) => clips.filter(c => !c.keep && now - c.at > WEEK).map(c => c.id);
   const daysLeft = (clip, now = Date.now()) => (clip.keep ? null : Math.max(0, Math.ceil((clip.at + WEEK - now) / 864e5)));
+  /** Whether a new recording of `size` bytes can be kept: not empty, not too long, and room left for it. */
   function fits(size, clips) {
     const used = clips.reduce((n, c) => n + c.size, 0);
     if (!(size > 0)) return { ok: false, message: "Nothing was recorded. Try again." };
@@ -49,6 +50,7 @@ const interviewClips = (() => {
           const r = indexedDB.open(DB, 1);
           r.onupgradeneeded = () => r.result.createObjectStore(STORE, { keyPath: "id" });
           r.onsuccess = () => res(r.result);
+          /** Opening failed: allow another try later, and pass the error on. */
           r.onerror = () => {
             opened = null;
             rej(r.error);
@@ -72,6 +74,7 @@ const interviewClips = (() => {
   async function tidy(now = Date.now()) {
     const all = await list(),
       gone = old(all, now);
+    // Delete each recording that is too old.
     for (const id of gone) await remove(id);
     return all.filter(c => !gone.includes(c.id));
   }
@@ -94,6 +97,7 @@ const interviewClips = (() => {
     await tx("readwrite", s => s.put(c));
     return c;
   }
+  /** Changes a saved recording (its name or a mark) and stores it. */
   const change = (clip, to) => {
     const c = { ...clip, ...to };
     return tx("readwrite", s => s.put(c)).then(() => c);

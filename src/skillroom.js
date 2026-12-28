@@ -42,6 +42,7 @@
       r[1] + r[3] <= 4
     );
   }
+  /** Whether two places in the room's grid, [column, row, width, height], overlap. */
   function overlap(a, b) {
     return a[0] < b[0] + b[2] && a[0] + a[2] > b[0] && a[1] < b[1] + b[3] && a[1] + a[3] > b[1];
   }
@@ -126,6 +127,7 @@
       svg.innerHTML = kitchenRoom;
     }
     scene.prepend(svg);
+    // Put each thing of the room in its place on the grid.
     for (const slot of l.slots) {
       const n = [...scene.children].find(n => n.dataset.sceneSlot === slot.id);
       if (!n) continue;
@@ -165,6 +167,7 @@
       { duration: 360, easing: "ease-in-out" }
     );
     active = { animation, node: n };
+    /** When the move ends, remove the moving copy. */
     const done = () => {
       n.remove();
       if (active?.node === n) active = null;

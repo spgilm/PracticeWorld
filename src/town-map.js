@@ -24,6 +24,7 @@ const townMap = (() => {
     if (i < doors().length - 1) out.push(i + 1);
     const { row, col } = spot(i);
     if (col % 2 === 0)
+      /** A door straight across the street, one row up or down, can be reached by the crossing. */
       doors().forEach((_, j) => {
         const s = spot(j);
         if (s.col === col && Math.abs(s.row - row) === 1 && !out.includes(j)) out.push(j);
@@ -37,9 +38,11 @@ const townMap = (() => {
     if (a < 0 || b < 0) return [];
     const came = new Map([[a, -1]]),
       line = [a];
+    // A breadth-first search: take doors in the order found, so the first way to reach the goal is a shortest one.
     while (line.length) {
       const i = line.shift();
       if (i === b) break;
+      // Every door next to this one that hasn't been reached yet remembers where it was reached from.
       for (const j of next(i))
         if (!came.has(j)) {
           came.set(j, i);
@@ -47,6 +50,7 @@ const townMap = (() => {
         }
     }
     const out = [];
+    // Follow those links back from the goal to the start to get the way, in order.
     for (let i = b; i >= 0; i = came.get(i)) out.unshift(doors()[i].id);
     return out;
   }
@@ -57,6 +61,7 @@ const townMap = (() => {
       out = [];
     if (path.length < 2) return [{ text: "You’re already here: " + nameOf(to) + ".", at: to }];
     let run = 0;
+    // Turn each step of the way into words, joining steps along the same side of the street.
     for (let i = 1; i < path.length; i++) {
       const here = path[i],
         last = i === path.length - 1;

@@ -55,6 +55,7 @@ const practiceSettings = (() => {
           return fallback;
         }
       },
+      /** Saves the yes or no. A browser that won't store it changes nothing. */
       set(v) {
         try {
           localStorage.setItem(key, String(!!v));
@@ -74,6 +75,7 @@ const practiceSettings = (() => {
           return fallback;
         }
       },
+      /** Saves the choice if it is on the list. */
       set(v) {
         if (allowed.includes(v))
           try {

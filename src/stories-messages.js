@@ -8,6 +8,7 @@ const storiesMessages = (() => {
   const end = text => ({ text, end: true });
   const groups = [["messages", "When a message goes wrong", "Not delivered, wrong person, too many, or a screen that lies."]];
   const list = [];
+  /** Adds one story to the list, with its id, title, place, people, card and steps. */
   const add = (id, title, setting, cast, card, nodes) =>
     list.push({ id: "skill-" + id, group: "messages", title, setting, cast, card, start: "start", nodes });
 

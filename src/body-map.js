@@ -84,6 +84,7 @@ const bodyMap = (() => {
     if (label(amounts, card.amount)) out.push(label(amounts, card.amount) + ".");
     return out;
   }
+  /** A saved body map made safe: a known area, up to three known feelings, and a known start and amount. */
   const clean = raw => ({
     area: find(raw?.area)?.id || "",
     feels: (Array.isArray(raw?.feels) ? raw.feels : []).filter(f => label(feels, f)).slice(0, 3),

@@ -70,6 +70,7 @@ if (typeof window !== "undefined") {
     img.width = 640;
     img.height = 400;
     img.decoding = "async";
+    /** A photo that won't load from the file server is tried from this site; if that fails too, it is taken away. */
     img.onerror = () => {
       if (img.getAttribute("src") !== local) img.src = local;
       else fig.remove();

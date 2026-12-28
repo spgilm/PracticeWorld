@@ -11,6 +11,7 @@ const storiesOutings = (() => {
     ["joinin", "Joining in", "Events, the library, helping out, town meetings and voting."]
   ];
   const list = [];
+  /** Adds one story to the list, with its id, title, place, people, card and steps. */
   const add = (group, id, title, setting, cast, card, nodes) =>
     list.push({ id: "skill-" + id, group, title, setting, cast, card, start: "start", nodes });
 

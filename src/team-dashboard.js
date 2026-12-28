@@ -5,6 +5,7 @@ const teamDashboard = (() => {
   const maxFiles = 50;
   const historyLimit = 30;
   const codeOK = value => typeof value === "string" && /^[A-Z0-9][A-Z0-9-]{1,15}$/.test(value);
+  /** Whether a day is written as year-month-day and is a real date. */
   const validDay = day =>
     typeof day === "string" &&
     /^\d{4}-\d{2}-\d{2}$/.test(day) &&
@@ -25,6 +26,7 @@ const teamDashboard = (() => {
       return null;
     const courses = [...new Set(record.courses.filter(id => catalog.courses.includes(id)))];
     const history = [];
+    // Each practice shift in a file must be a known shift with sensible numbers; one bad row refuses the whole file.
     for (const row of record.history) {
       const total = catalog.shifts.find(s => s.id === row?.id)?.steps.length;
       if (!total || row.total !== total || !Number.isInteger(row.right) || row.right < 0 || row.right > total || !validDay(row.date))
@@ -40,6 +42,7 @@ const teamDashboard = (() => {
     let rejected = 0,
       duplicates = 0,
       unknown = 0;
+    // Read each file: a bad one is counted as refused; for each code, the newest file counts.
     for (const input of inputs) {
       const record = clean(input, catalog);
       if (!record) {

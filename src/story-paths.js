@@ -12,14 +12,17 @@ const storyPaths = (() => {
    */
   function apply(stories, ...sets) {
     const byId = new Map(stories.map(s => [s.id, s]));
+    // Apply each change to its story: whole steps first, then single choices and words.
     for (const [id, { "*": whole, ...changes }] of sets.flatMap(set => Object.entries(set))) {
       const story = byId.get(id);
       if (!story) throw Error("No story to change: " + id);
       Object.assign(story, whole);
       // Whole steps first, so the other keys can change those, too.
       const [steps, parts] = [[], []];
+      // Sort the changes: a key with . + or ~ changes part of a step; anything else is a whole step.
       for (const entry of Object.entries(changes)) (/[.+~]/.test(entry[0]) ? parts : steps).push(entry);
       story.nodes = Object.fromEntries(Object.entries({ ...story.nodes, ...Object.fromEntries(steps) }).filter(([, node]) => node));
+      // Each part change: step.N changes choice N, step+ adds a choice, and step~ changes the step's own words or picture.
       for (const [key, value] of parts) {
         const [, step, index] = /^([\w-]+)(?:\.(\d+)|\+|~)$/.exec(key) || [],
           node = story.nodes[step];
@@ -29,6 +32,7 @@ const storyPaths = (() => {
         else
           story.nodes[step] = {
             ...node,
+            /** Only choice N changes: an array adds other ways it can go; an object changes the choice itself. */
             choices: node.choices.map((choice, i) =>
               i !== Number(index)
                 ? choice

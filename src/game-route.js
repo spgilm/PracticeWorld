@@ -35,6 +35,7 @@ const routeGame = (() => {
     ].map(Object.freeze)
   );
   const size = level => ({ rows: level.grid.length, cols: level.grid[0].length });
+  /** The letter in square `i` of the level's grid, counting across the rows. */
   const cell = (level, i) => {
     const { cols } = size(level);
     return level.grid[Math.floor(i / cols)]?.[i % cols];
@@ -77,9 +78,11 @@ const routeGame = (() => {
       to = [...Array(n).keys()].find(i => cell(level, i) === "D");
     const seen = new Set([from]),
       queue = [from];
+    // A breadth-first search along the roads from Home: true as soon as it reaches the destination.
     while (queue.length) {
       const at = queue.shift();
       if (at === to) return true;
+      // Every square the road joins this one to, once each.
       for (const [, next] of joins(level, roads, at)) {
         if (seen.has(next)) continue;
         seen.add(next);

@@ -76,6 +76,7 @@ const kitPlay = (() => {
   /** The next round that applies. Some only happen after an earlier choice. */
   function next(kit, from, log) {
     let i = from;
+    // Skip rounds that only come after a choice that wasn't made.
     while (i < kit.rounds.length && kit.rounds[i].after && !log.includes(kit.rounds[i].after)) i++;
     return i;
   }
@@ -105,7 +106,9 @@ const kitPlay = (() => {
   function clashes(items) {
     const list = sorted(items),
       out = [];
+    /** Compare each thing with every later one: they clash if the later one starts before the earlier one ends. */
     list.forEach((a, i) => {
+      // Every later thing.
       for (const b of list.slice(i + 1)) if (b.at < a.at + a.len) out.push([a.id, b.id]);
     });
     return out;
@@ -124,6 +127,7 @@ const kitPlay = (() => {
   /** The first free half hour between two things, for a rest. Null when the day has no room. */
   function room(items, len = 30) {
     const list = sorted(items);
+    // Look at each gap between one thing and the next; the first gap at least `len` minutes long has room for a rest.
     for (let i = 0; i < list.length - 1; i++) {
       const free = Math.max(...list.slice(0, i + 1).map(x => x.at + x.len));
       if (list[i + 1].at - free >= len) return free;
@@ -131,6 +135,7 @@ const kitPlay = (() => {
     return null;
   }
   const clock = m => (Math.floor(m / 60) % 12 || 12) + ":" + String(m % 60).padStart(2, "0") + (m % 1440 < 720 ? " AM" : " PM");
+  /** A length of time in words, such as 1 hour and 30 minutes. */
   const span = m =>
     m < 60
       ? m + " minutes"
@@ -148,6 +153,7 @@ const kitPlay = (() => {
   /** @param {unknown} raw @param {object[]} kits Every activity, so anything unknown is left out. */
   function clean(raw, kits) {
     const out = {};
+    // Keep each activity's saved picks: where things went in a sort, or the parts chosen in a make. Anything unknown is left out.
     for (const kit of kits) {
       const saved = raw && typeof raw === "object" && Object.hasOwn(raw, kit.id) ? raw[kit.id] : null;
       if (!saved || typeof saved !== "object") continue;

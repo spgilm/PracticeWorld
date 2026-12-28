@@ -59,6 +59,7 @@ const switchKeyboard = (() => {
   /** The word being typed now. */
   function part(text) {
     let i = text.length;
+    // Go back from the end over letters and digits to where the word starts.
     while (i && letters.test(text[i - 1])) i--;
     return text.slice(i);
   }
@@ -69,6 +70,7 @@ const switchKeyboard = (() => {
     const now = part(text).toLowerCase(),
       before = text.slice(0, text.length - now.length),
       out = [],
+      /** Adds a guess if there is room, it isn't there yet, and it isn't just what is typed already. */
       add = w => {
         if (w && out.length < GUESSES && !out.some(x => x.toLowerCase() === w.toLowerCase()) && w.toLowerCase() !== now) out.push(w);
       };
@@ -99,6 +101,7 @@ const switchKeyboard = (() => {
     let text = "",
       n = 0;
     const want = sentence.trim() + " ";
+    // Write the sentence the cheapest way: take a guess when one fits, otherwise type the next letter. Stops after 400 steps.
     for (let guard = 0; text.trim() !== want.trim() && guard < 400; guard++) {
       const word = guesses(text, own)
         .map(w => accept(text, w))
@@ -119,6 +122,7 @@ const switchKeyboard = (() => {
   }
   /** Steps the highlight takes to reach a key: rows down, then keys across. Used to check the layout. */
   function reach(key) {
+    // Look for the key in each row.
     for (let r = 0; r < ROWS.length; r++) {
       const c = ROWS[r].indexOf(key);
       if (c >= 0) return r + c;

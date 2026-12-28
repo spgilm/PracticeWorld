@@ -93,8 +93,10 @@ const healthCards = (() => {
   /** Saved health cards made safe: only the known cards and fields, with text cut to size. */
   function clean(raw) {
     const out = {};
+    // For each known card...
     for (const [id, card] of Object.entries(cards)) {
       out[id] = {};
+      // ...keep only its known fields, as short text.
       for (const field of card.fields) {
         const v = raw?.[id]?.[field.id];
         out[id][field.id] = { picks: (Array.isArray(v?.picks) ? v.picks : []).filter(p => field.picks.includes(p)), own: text(v?.own) };

@@ -40,6 +40,7 @@ const acting = (() => {
   function read(text, cast) {
     const out = {};
     let before = null;
+    // Read the text a sentence at a time: who it is about, and a feeling or a gesture it describes for them.
     for (const sentence of cut(text)) {
       const who = subject(sentence, cast, before);
       if (!who) continue;
@@ -84,6 +85,7 @@ const acting = (() => {
    */
   function hour(story, walked) {
     let phase = story.hour || timeOf([story.card, story.nodes[story.start].text].filter(Boolean).join(" ")) || "day";
+    // Go along the steps taken: each one may set the hour, or say the time ("It's getting dark").
     for (const id of walked) {
       const { hour, time, text } = story.nodes[id],
         now = /\bIt[’']s (?:\d|(?:getting |almost )?dark|midnight|late\b|the middle of the night)[^,.]*/.exec(text);
@@ -99,6 +101,7 @@ const acting = (() => {
    */
   function where(story, walked) {
     let { setting, season, cast = [] } = story;
+    // Go along the steps taken: a later step can move the story to another place, season or set of people.
     for (const id of walked) {
       const node = story.nodes[id];
       setting = node.at || setting;

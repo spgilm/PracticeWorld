@@ -30,6 +30,7 @@ const myStories = (() => {
     const now = clean(data);
     return isId(id) ? { ...now, list: [...new Set([...now.list, id])].slice(0, MOST) } : now;
   }
+  /** Takes a story off my list. */
   function take(data, id) {
     const now = clean(data);
     return { ...now, list: now.list.filter(x => x !== id) };
@@ -63,6 +64,7 @@ const myStories = (() => {
   function compare(one, two) {
     const [a, b] = [one.at(-1).history, two.at(-1).history];
     let at = 0;
+    // Find the first step where the two ways differ.
     while (at < a.length && at < b.length && a[at].label === b[at].label && a[at].feedback === b[at].feedback) at++;
     if (at === a.length && at === b.length) return null;
     return { same: a.slice(0, at), one: a.slice(at), two: b.slice(at), sameChoice: Boolean(a[at] && b[at] && a[at].label === b[at].label) };

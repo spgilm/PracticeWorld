@@ -64,7 +64,9 @@ const goalLibrary = (() => {
   /** How many times the linked things were practiced. Chapters count by series. */
   function practiceCount(goal, log) {
     let n = 0;
+    // Count each practice in the log once, if it is one of the goal's links...
     for (const e of log)
+      // ...of any kind (a routine, a place, a story or a chapter series).
       for (const [kind, ids] of Object.entries(goal.links))
         if (match[kind](e) && (kind === "chapter" ? ids.includes(e.group) : ids.includes(e.id))) {
           n++;
@@ -76,6 +78,7 @@ const goalLibrary = (() => {
   const MAX = 10;
   const clean = ids => [...new Set((Array.isArray(ids) ? ids : []).filter(id => goals.some(x => x.id === id)))].slice(0, MAX);
   const KEY = "practiceworld.goals.v2";
+  /** My goals from this device, cleaned, or none. */
   const load = () => {
     try {
       return clean(JSON.parse(localStorage.getItem(KEY) || "null"));
@@ -83,6 +86,7 @@ const goalLibrary = (() => {
       return [];
     }
   };
+  /** Saves my goals after cleaning them. Returns false when the browser won't store them. */
   const save = ids => {
     try {
       localStorage.setItem(KEY, JSON.stringify(clean(ids)));

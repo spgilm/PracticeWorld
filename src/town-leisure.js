@@ -58,6 +58,7 @@
     }
   ];
   const phrases = ["Help, please.", "More time, please.", "No, thank you.", "I want to try myself."];
+  /** The town task with this id. Unknown ids throw. */
   function get(id) {
     const d = places.find(x => x.id === id);
     if (!d) throw Error("Unknown leisure activity");
@@ -80,6 +81,7 @@
       notice: "Choose something to explore."
     };
   }
+  /** What the things placed so far cost. */
   function cost(s) {
     return get(s.id)
       .items.filter(i => s.placed.includes(i[0]))

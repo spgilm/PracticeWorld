@@ -309,6 +309,7 @@ const fixIt = (() => {
     const stop = () => choice("Not now", "You can decide when to try again.", "deferred");
     const ask = () => choice("Ask for help now", "You do not have to try every step before asking for help.", "help");
     const routes = alternatives[problem.id] || [];
+    // Make a step of the story for each thing to try.
     for (const [index, [text, pic]] of problem.steps.entries()) {
       /** The two answers for a step: it worked, or it didn't. */
       const choices = [true, false].map(fixed => {
@@ -319,11 +320,13 @@ const fixIt = (() => {
           result.end || "step-" + result.step
         );
       });
+      // Add the other ways to approach the problem that can be noticed at this step.
       for (const route of routes.filter(r => r.at === index))
         choices.push(choice(route.noticed, "What you noticed gives you another way to approach the problem.", route.id));
       choices.push(ask(), stop());
       nodes["step-" + index] = { text, pic, step: index, choices };
     }
+    // Each other way gets its own steps: try it, check it, and whether it worked or is still open.
     for (const route of routes) {
       const { id, pic, prompt, action, check, success, pending } = route;
       const resolved = id + "-resolved",
@@ -374,6 +377,7 @@ const fixIt = (() => {
     ],
     full: ["Review storage", "Review unused apps; keep needed ones", "Check backups before removal", "Ask if unsure before deleting"]
   };
+  /** The steps to fix a problem as a My day checklist, with their pictures. */
   function checklist(problem) {
     return problem.steps.map(([, emoji], i) => ({ label: shortSteps[problem.id][i], emoji }));
   }
