@@ -80,12 +80,12 @@ function openTravelTraining() {
     for (const step of T.steps(trip)) list.append(el("li", step));
     return list;
   }
-  /** Times to choose from, every 30 minutes, starting at `from`. */
-  const timesFrom = (from, to = 1080) => {
+  /** Times to choose from, every 30 minutes, starting at `from`. A declaration, because the first tab opens before this line. */
+  function timesFrom(from, to = 1080) {
     const out = [];
     for (let t = from; t <= to; t += 30) out.push([String(t), T.clock(t)]);
     return out;
-  };
+  }
   function plan() {
     const heading = el("h3", "Plan a trip");
     heading.tabIndex = -1;
