@@ -83,13 +83,13 @@ function olderGroups() {
   const handsOn = el("div", undefined, "grid");
   // A button for each hands-on activity.
   for (const d of activityKit.activities) {
-    const b = button(d.title, () => openHandsOn(d.id), "primary");
+    const b = button(d.title, () => openHandsOn(d.id));
     b.append(el("small", d.tag));
     handsOn.append(b);
   }
   const lab = el("div", undefined, "grid");
   // A button for each lab context.
-  for (const c of contexts) lab.append(button(c.title, () => openLab(c), "primary"));
+  for (const c of contexts) lab.append(button(c.title, () => openLab(c)));
   return [
     browseSection("adventures", "Everyday adventures", adventures),
     browseSection("life-skills", "Everyday life skills", kitchenTiles, dailyTiles),

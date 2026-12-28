@@ -642,7 +642,8 @@ function openCalmPlan() {
     if (!lines.length) box.append(el("p", "Your plan is empty. You can fill in one part or all four."));
     tools.append(
       ...(C.ideas(plan).length ? [button("I’d like to use it now", () => use(), "vs-primary")] : []),
-      button("Show it big", () => showCardBig("My calm plan", lines), "vs-primary"),
+      // One filled button at a time: using the plan now comes first when there is something in it.
+      button("Show it big", () => showCardBig("My calm plan", lines), C.ideas(plan).length ? undefined : "vs-primary"),
       /** Prints the plan small enough for a wallet. */
       button("Print a wallet card", () => {
         const w = el("div", undefined, "wallet-card calm-wallet");

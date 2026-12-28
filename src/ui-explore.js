@@ -241,7 +241,7 @@ function renderExplore() {
     row.append(el("p", "Town wallet: $" + personal.wallet, "wallet-chip"));
     if (here.id === "home")
       row.append(
-        button("My apartment", () => openPersonal("apartment"), "primary"),
+        button("My apartment", () => openPersonal("apartment")),
         button("Wardrobe", () => openRecreation("wardrobe"))
       );
     row.append(button("Adventure album", () => openPersonal("album")));

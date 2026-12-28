@@ -1,6 +1,6 @@
 # Visual overhaul, part 1: one look Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [x]`) syntax for tracking.
 
 **Goal:** Give every screen one look from a small set of shared values, starting with the frame, the common parts, Home and story windows, then hand the other screens to ChatGPT in groups.
 
@@ -63,7 +63,7 @@
 **Interfaces:**
 - Produces: the custom properties in the table above, on `:root`; later tasks and every screen use only these names.
 
-- [ ] **Step 1: Write `tests/one-look.test.js`**
+- [x] **Step 1: Write `tests/one-look.test.js`**
 
 Opening comment line, then tests that read `styles/12-one-look.css` and the joined CSS (`require("../scripts/styles.js").read(root)`):
 - `"every shared value is defined once"`: each name in the table appears exactly once as `name:` in the new file.
@@ -72,7 +72,7 @@ Opening comment line, then tests that read `styles/12-one-look.css` and the join
 - `"nothing moves by itself"`: the file has no `animation` and no `transition` (spec rule 9).
 - `"buttons grow with their words"`: no `height:` or `width:` (only `min-height`/`min-width`) in any rule whose selector includes `button`; the base button rule has `min-height:48px`.
 
-- [ ] **Step 2: Write the file `styles/12-one-look.css`**
+- [x] **Step 2: Write the file `styles/12-one-look.css`**
 
 Opening comment saying what it is for and that it loads last. Then:
 - `:root` with every value in the table.
@@ -81,11 +81,11 @@ Opening comment saying what it is for and that it loads last. Then:
 - `p, li, dd` inside `.panel`, `dialog` and `.vs-note`: `max-width: 60ch` (paragraphs only, never buttons).
 - Move the two `@font-face` rules unchanged into this file from `06-comfort.css` (delete them there), so the font loads for everyone. `body.easy-font` stays as it is.
 
-- [ ] **Step 3: Link the file in `index.html` and update `docs/STYLE_GUIDE.md`**
+- [x] **Step 3: Link the file in `index.html` and update `docs/STYLE_GUIDE.md`**
 
 `tests/maintenance-structure.test.js` checks the page lists `styles.files(root)` in order, so the link goes last.
 
-- [ ] **Step 4: Commit**
+- [x] **Step 4: Commit**
 
 ```bash
 git add styles/12-one-look.css styles/06-comfort.css index.html tests/one-look.test.js docs/STYLE_GUIDE.md
@@ -101,13 +101,13 @@ git commit -m "One look, step 1: the shared values, one readable font and a warm
 **Interfaces:**
 - Consumes: Task 1's values.
 
-- [ ] **Step 1: Add the test `"the frame uses the shared values"`**: in `11-pages.css`, the `body:not(.high-contrast-play)>header` background is `var(--look-ink)`, the `.main-menu` background is `var(--look-surface)`, and the current menu item (`[aria-current="page"]`) uses `var(--look-main)` with a visible word underline or thick top edge, not color alone.
+- [x] **Step 1: Add the test `"the frame uses the shared values"`**: in `11-pages.css`, the `body:not(.high-contrast-play)>header` background is `var(--look-ink)`, the `.main-menu` background is `var(--look-surface)`, and the current menu item (`[aria-current="page"]`) uses `var(--look-main)` with a visible word underline or thick top edge, not color alone.
 
-- [ ] **Step 2: Restyle the frame in place**
+- [x] **Step 2: Restyle the frame in place**
 
 Replace the frame's hard-coded colors with the values. Keep every size and position. Top tools: light words on ink, edges `#ffffff40`, the on state a filled `--look-main-soft` with ink words. Menu: surface, a 1px `--look-line` top edge, the current item a filled `--look-main` pill with white words and its word underlined. Back: a light button with an arrow and the word.
 
-- [ ] **Step 3: Commit** `"One look, step 2: the frame"`
+- [x] **Step 3: Commit** `"One look, step 2: the frame"`
 
 ### Task 3: Buttons, cards, windows and tabs
 
@@ -118,9 +118,9 @@ Replace the frame's hard-coded colors with the values. Keep every size and posit
 **Interfaces:**
 - Produces: four button roles every screen uses. Main: `.vs-primary, .primary, button[aria-current="step"]`. Other: `button` and `.lesson-answer, .lesson-entry, .day-actions button`. Close: `.close-x` and the window X. Chosen: `[aria-pressed="true"], [aria-selected="true"]`. Cards: `.panel, .big-card, .vs-card`. Windows: `dialog.pw-workspace, dialog.lessons`.
 
-- [ ] **Step 1: Add tests**: `"one main button look"` (the main selector list sets background `var(--look-main)` and color `var(--look-surface)` once); `"chosen shows more than color"` (the chosen rule sets a `border-width` of at least 3px and a `::after` check mark `"✓"`); `"cards are not boxes in boxes"` (a card inside a card loses its edge and shadow: a rule for `:is(.panel,.big-card,.vs-card) :is(.panel,.big-card,.vs-card)` with `border:0` and `box-shadow:none`).
+- [x] **Step 1: Add tests**: `"one main button look"` (the main selector list sets background `var(--look-main)` and color `var(--look-surface)` once); `"chosen shows more than color"` (the chosen rule sets a `border-width` of at least 3px and a `::after` check mark `"✓"`); `"cards are not boxes in boxes"` (a card inside a card loses its edge and shadow: a rule for `:is(.panel,.big-card,.vs-card) :is(.panel,.big-card,.vs-card)` with `border:0` and `box-shadow:none`).
 
-- [ ] **Step 2: Write the rules**
+- [x] **Step 2: Write the rules**
 
 At the strength the earlier files use (for example `.vs-page button.vs-primary`, `dialog.pw-workspace button.vs-primary`), so this file wins by coming last:
 - Other buttons: surface, 2px `--look-line` edge, ink words, `--look-radius`, `min-height:48px`, centered words; hover `--look-main-soft`.
@@ -132,7 +132,7 @@ At the strength the earlier files use (for example `.vs-page button.vs-primary`,
 - Tabs (`pageChoices`): the bar loses its tinted box; the chosen tab uses the chosen look.
 - Notes (`.vs-note`): `--look-calm`, `--look-text-s`.
 
-- [ ] **Step 3: Commit** `"One look, step 3: buttons, cards, windows and tabs"`
+- [x] **Step 3: Commit** `"One look, step 3: buttons, cards, windows and tabs"`
 
 ### Task 4: Home
 
@@ -142,33 +142,33 @@ At the strength the earlier files use (for example `.vs-page button.vs-primary`,
 **Interfaces:**
 - Consumes: Task 3's card and button looks.
 
-- [ ] **Step 1: Restyle Home**: the welcome picture full width with the question in `--look-text-xxl` on an ink band at its foot (already the structure; restyle only); the Now card on `--look-warm-soft` with a `--look-warm` "Now" label and ink words; the four pictures as cards with the picture edge to edge and the name on a surface bar in `--look-text-l`; See more and For staff as other buttons.
-- [ ] **Step 2: Commit** `"One look, step 4: Home"`
+- [x] **Step 1: Restyle Home**: the welcome picture full width with the question in `--look-text-xxl` on an ink band at its foot (already the structure; restyle only); the Now card on `--look-warm-soft` with a `--look-warm` "Now" label and ink words; the four pictures as cards with the picture edge to edge and the name on a surface bar in `--look-text-l`; See more and For staff as other buttons.
+- [x] **Step 2: Commit** `"One look, step 4: Home"`
 
 ### Task 5: Story windows and picture trips
 
 **Files:**
 - Modify: `styles/12-one-look.css`
 
-- [ ] **Step 1: Restyle**: in `storySpread` and `playSpread`, the picture edge to edge with `--look-radius` and no frame; the situation box (the tinted bar beside "First day") as `--look-main-soft` with a 4px `--look-main` left edge; choices (`.lesson-answer` in `.lesson-choices`) as full-width other buttons in `--look-text-m`, left-aligned words when they are sentences; Read aloud and Stop reading as a pair of smaller other buttons above the choices.
-- [ ] **Step 2: Commit** `"One look, step 5: story windows and picture trips"`
+- [x] **Step 1: Restyle**: in `storySpread` and `playSpread`, the picture edge to edge with `--look-radius` and no frame; the situation box (the tinted bar beside "First day") as `--look-main-soft` with a 4px `--look-main` left edge; choices (`.lesson-answer` in `.lesson-choices`) as full-width other buttons in `--look-text-m`, left-aligned words when they are sentences; Read aloud and Stop reading as a pair of smaller other buttons above the choices.
+- [x] **Step 2: Commit** `"One look, step 5: story windows and picture trips"`
 
 ### Task 6: Push, check once, look live, fix
 
-- [ ] **Step 1:** Pull, check that nothing conflicts, push.
-- [ ] **Step 2:** Read the PracticeWorld checks once when they finish. Fix any failure before anything else.
-- [ ] **Step 3:** On the live site, at 390 and 1280 pixels wide: Home, Town · Explore, a picture trip (A day at the pool), My day, a story (My first day at work), Play, the academy. In Standard, Dark and High contrast; once with Bigger buttons and Larger text. Note anything that breaks a spec rule.
-- [ ] **Step 4:** Fix what was found in one commit, push, read the checks once.
-- [ ] **Step 5:** Run Screenshots with "Save the new pictures", and the Tour video.
+- [x] **Step 1:** Pull, check that nothing conflicts, push.
+- [x] **Step 2:** Read the PracticeWorld checks once when they finish. Fix any failure before anything else.
+- [x] **Step 3:** On the live site, at 390 and 1280 pixels wide: Home, Town · Explore, a picture trip (A day at the pool), My day, a story (My first day at work), Play, the academy. In Standard, Dark and High contrast; once with Bigger buttons and Larger text. Note anything that breaks a spec rule.
+- [x] **Step 4:** Fix what was found in one commit, push, read the checks once.
+- [x] **Step 5:** Run Screenshots with "Save the new pictures", and the Tour video.
 
 ### Task 7: Hand the other screens to ChatGPT
 
 **Files:**
 - Modify: `docs/TOGETHER.md`, `docs/PHASE_8_HANDOFF.md`, `docs/STYLE_GUIDE.md`
 
-- [ ] **Step 1:** In TOGETHER, under Right now, list the groups, each with its style files, for ChatGPT to take one at a time: (1) My day and My tools, `04`; (2) games and hobbies, `05`, `07`; (3) practice, lessons and stories, `05`, `09`; (4) living, money, health, rights, `09`; (5) staff academy and supporters, `04`, `09`; (6) town and rooms, `02`; (7) Settings, account, backup, offline, `06`; (8) Talk, `09`, after ChatGPT's page 31. Each group: hard-coded colors become shared values, a box inside a box goes flat, each button gets one of the four roles, and Claude looks at it live before the next.
-- [ ] **Step 2:** In the handoff and style guide: the shared values and the four button roles, and "use a shared value, never a new color".
-- [ ] **Step 3:** Commit and push with the fixes from Task 6, or alone.
+- [x] **Step 1:** In TOGETHER, under Right now, list the groups, each with its style files, for ChatGPT to take one at a time: (1) My day and My tools, `04`; (2) games and hobbies, `05`, `07`; (3) practice, lessons and stories, `05`, `09`; (4) living, money, health, rights, `09`; (5) staff academy and supporters, `04`, `09`; (6) town and rooms, `02`; (7) Settings, account, backup, offline, `06`; (8) Talk, `09`, after ChatGPT's page 31. Each group: hard-coded colors become shared values, a box inside a box goes flat, each button gets one of the four roles, and Claude looks at it live before the next.
+- [x] **Step 2:** In the handoff and style guide: the shared values and the four button roles, and "use a shared value, never a new color".
+- [x] **Step 3:** Commit and push with the fixes from Task 6, or alone.
 
 ### Later, in its own plan: the drawings
 

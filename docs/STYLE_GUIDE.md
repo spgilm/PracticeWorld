@@ -31,7 +31,10 @@ Every screen uses the shared values in `12-one-look.css`. [The design](superpowe
 - **A new rule has to be as strong as the old one it replaces.** Loading last only wins a tie. The older look styles every page box with `body:not(.high-contrast-play) .panel:not(.world-home)` in `03-picture-theme.css`, so `12-one-look.css` uses that same selector. Before you count on a rule, search the earlier files for a stronger one on the same thing.
 - **`12-one-look.css` never uses `!important` and never names a theme.** High contrast wins with `!important`, and the dark theme skips any rule that names a theme. Calm changes the values instead (`html.theme-calm{--look-main:…}`).
 - **The page color is written out** (`#f7f5f0`, not a variable), so the dark theme turns it into its page color.
-- `tests/one-look.test.js` checks the values, their contrast and these rules.
+- **No color because of a place in the row.** Three answers are the same kind of thing, so they look the same. Talk board words keep theirs, because those group words by kind.
+- **What keeps its own colors:** drawings, game boards and pieces, play money, receipts and other paper props, toy phones, emergency red, the read-aloud highlight and the tour's orange ring.
+- **The older names** (`--ink`, `--muted`, `--sea`, `--pw-…`, `--world-ink`) hold the same values as the `--look-` ones. Use the `--look-` names in new rules.
+- `tests/one-look.test.js` checks the values, their contrast and these rules, and `tests/dark-theme.test.js` checks every words-and-fill pair in the dark theme too.
 
 ## The frame and its pages
 
@@ -39,7 +42,7 @@ The tools at the top, the menu and Back are in `index.html` and `src/ui-pages.js
 
 - What is on a page comes from `src/topics.js`: four pictures, and the rest under See more, ten at most. An activity has one place. `tests/topics.test.js` checks both. What someone uses most takes the first places (`src/most-used.js`), and nothing moves while the app is open.
 - `grid()` in `src/ui-pages.js` draws the pictures. It writes how many there are on the box (`data-count`), and the style sheet picks how many go in a row.
-- One picture means one thing. An arrow to the left is always one screen back.
+- One picture means one thing. An arrow to the left is one screen back. The one other place is Move west, on a walking pad. An up, down or right arrow points the way the words say (`actionIcon` in `src/visual.js`).
 
 ## Tabs and rows of buttons
 
