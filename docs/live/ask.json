@@ -1,6 +1,6 @@
 [
-  {"picture":"hall","open":"tile:karaoke","press":["[data-tap=hall]","key:Tab"],"width":320,"larger":true,"pair":"power-chair","listen":true},
-  {"picture":"sign","open":"tile:pool-day","press":["[data-tap=stall]","Read the sign","key:Tab"],"width":320,"larger":true,"contrast":true},
-  {"picture":"sofia-note","open":"tile:pool-day","press":[".trip-rounds summary","Time to go","[data-tap=out]","[data-tap=lift]","[data-tap=desk]","[data-tap=note]"],"width":768,"height":1024,"pair":"wheelchair"},
-  {"picture":"kite-keys","open":"tile:fly-kite","press":[".hobby-keys summary","key:Tab","key:Enter"],"width":390,"dark":true}
+  {"picture":"sofia-keeps-note","open":"tile:pool-day","press":[".trip-rounds summary","Time to go","[data-tap=out]","[data-tap=lift]","[data-tap=sofia]","[data-tap=note]","[data-tap=bench]"],"waitFor":"She waves to you by the lift. Then she gets in the water.","width":390,"larger":true,"pair":"power-chair","listen":true,"live":true,"expected":"cdf6149de0ca1e45c94d926a0992b6511827c617"},
+  {"picture":"sofia-at-lift","open":"tile:pool-day","press":[".trip-rounds summary","Time to go","[data-tap=out]","[data-tap=lift]","[data-tap=desk]","[data-tap=say]"],"waitFor":"Sofia waves to you by the lift. Then you swim together.","width":768,"height":1024,"contrast":true,"pair":"wheelchair","listen":true,"live":true,"expected":"cdf6149de0ca1e45c94d926a0992b6511827c617"},
+  {"picture":"sofia-at-desk","open":"tile:pool-day","press":[".trip-rounds summary","Time to go","[data-tap=out]","[data-tap=lift]","[data-tap=desk]","[data-tap=note]"],"waitFor":"Five minutes later, Sofia is in the water.","width":320,"larger":true,"listen":true,"live":true,"expected":"cdf6149de0ca1e45c94d926a0992b6511827c617"},
+  {"picture":"sofia-wait","open":"tile:pool-day","press":[".trip-rounds summary","Time to go","[data-tap=out]","[data-tap=help]","[data-tap=sofia]","[data-tap=bench]"],"waitFor":"Sofia talks to the desk herself.","width":390,"mobility":"walker","dark":true,"live":true,"expected":"cdf6149de0ca1e45c94d926a0992b6511827c617"}
 ]
