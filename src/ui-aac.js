@@ -107,11 +107,13 @@ function refreshSharedAAC(startPage, near = null) {
   bar.setAttribute("role", "status");
   bar.setAttribute("aria-label", "My message");
   const body = el("div", undefined, "talk-page");
+  /** Shows the message being built, and whether Undo has anything to take back. */
   const draw = () => {
     bar.textContent = sharedDraft.length ? kit.sentence(sharedDraft) : "Tap words to build a message.";
     bar.classList.toggle("is-empty", !sharedDraft.length);
     undo.setAttribute("aria-disabled", String(!before.length));
   };
+  /** Reads the words aloud, if there are any. */
   const say = text => {
     if (text) practiceAudio.readText(text);
   };
@@ -123,6 +125,7 @@ function refreshSharedAAC(startPage, near = null) {
       draw();
       announce(sharedDraft.length ? "Your message is back." : "Your message is empty.");
     });
+  /** Changes the message, keeping the last 30 versions for Undo. */
   const change = next => {
     if (next.length === sharedDraft.length) return;
     before.push(sharedDraft);
@@ -167,6 +170,7 @@ function refreshSharedAAC(startPage, near = null) {
       b.dataset.scan = "true";
       grid.append(b);
     });
+    /** Arrow keys, Home and End move between the words of the grid, as on a real talk board. */
     grid.addEventListener("keydown", e => {
       const all = [...grid.children],
         i = all.indexOf(e.target),
@@ -175,6 +179,7 @@ function refreshSharedAAC(startPage, near = null) {
       if (i < 0 || to === undefined) return;
       e.preventDefault();
       const next = all[Math.min(all.length - 1, Math.max(0, to))];
+      // Only the word moved to can be reached with Tab.
       for (const b of all) b.tabIndex = b === next ? 0 : -1;
       next.focus();
     });
@@ -194,6 +199,7 @@ function refreshSharedAAC(startPage, near = null) {
     if (key === "core") {
       const legend = el("ul", undefined, "talk-legend");
       legend.setAttribute("aria-label", "What the colors mean");
+      // A key for each kind of word and its color.
       for (const [name, color] of Object.values(kit.types)) {
         const li = el("li", name);
         li.style.setProperty("--cell", color);
@@ -215,6 +221,7 @@ function refreshSharedAAC(startPage, near = null) {
         "Place",
         Object.entries(kit.phrases).map(([id, p]) => [id, p.title]),
         place,
+        /** Shows the phrases for this place. */
         id => {
           place = id;
           title.textContent = kit.phrases[id].title;
@@ -242,11 +249,13 @@ function refreshSharedAAC(startPage, near = null) {
     kit.load().forEach((board, at) => {
       const remove = button(
         "Delete " + board.name,
+        /** Deletes this board, with Undo. */
         () => {
           const old = kit.load();
           kit.save(old.filter((_, i) => i !== at));
           mine();
           body.querySelector("input")?.focus();
+          /** Puts the boards back as they were. */
           undoNote(board.name + " was deleted.", () => {
             kit.save(old);
             mine();
@@ -277,14 +286,17 @@ function refreshSharedAAC(startPage, near = null) {
     const where = el("select"),
       whereLabel = el("label", "Save it on", "vs-field"),
       names = [...new Set(["My words", ...kit.load().map(b => b.name), ...kit.activities])];
+    // Each board a word can be saved on.
     for (const n of names) where.append(new Option(n, n));
     whereLabel.append(where);
     const row = el("div", undefined, "talk-add");
     row.append(
+      /** Adds the word for now; it clears when practice starts over. */
       add("Add for now", text => {
         personalWords = activityKit.addCustom(personalWords, text);
         announce(text + " was added. It clears when practice starts over.");
       }),
+      /** Saves the word on the board chosen: up to 24 words a board, 6 boards. */
       add("Save on this device", text => {
         if (!text) throw new Error("empty");
         const boards = kit.load(),
@@ -315,12 +327,14 @@ function refreshSharedAAC(startPage, near = null) {
       cellLabel,
       button(
         "Save board",
+        /** Saves the board, one word a line. A line can start with its own emoji; without one it gets a star. */
         () => {
           const list = cells.value
             .split("\n")
             .map(l => l.trim())
             .filter(Boolean)
             .map(l => {
+              // An emoji at the start of the line is the word's picture.
               const m = l.match(/^(\p{Extended_Pictographic}\uFE0F?)\s*(.*)$/u);
               return m ? { pic: m[1], text: m[2] } : { pic: "⭐", text: l };
             });
@@ -340,12 +354,15 @@ function refreshSharedAAC(startPage, near = null) {
       )
     );
     const own = kit.load(),
+      /** Prints every board of my own words. */
       print = button("Print my words", () =>
         printSheet(
           "My words",
+          /** One board, with its words, for printing. */
           own.map(b => {
             const box = el("section"),
               ul = el("ul");
+            // Each word on the board, with its picture.
             for (const c of b.cells) ul.append(el("li", c.pic + " " + c.text));
             box.append(el("h3", b.name), ul);
             return box;
@@ -358,6 +375,7 @@ function refreshSharedAAC(startPage, near = null) {
   const settings = el("details", undefined, "aac-settings"),
     start = el("select"),
     startLabel = el("label", "Open on ");
+  // Each page the talk board can open on.
   for (const [id, name] of kit.pages) {
     const o = el("option", name);
     o.value = id;
@@ -372,6 +390,7 @@ function refreshSharedAAC(startPage, near = null) {
       row = el("label");
     box.type = "checkbox";
     box.checked = choices[key];
+    /** Saves this choice and does what it changes. */
     box.onchange = () => {
       choices.save({ [key]: box.checked });
       choices[key] = box.checked;
@@ -386,6 +405,7 @@ function refreshSharedAAC(startPage, near = null) {
     byeLabel = el("label", "What “I want to stop talking” says", "vs-field");
   bye.maxLength = 80;
   bye.value = choices.bye;
+  /** Saves the words that I want to stop talking says, or puts the usual ones back if empty. */
   bye.onchange = () => {
     choices.bye = bye.value.trim() || kit.BYE;
     bye.value = choices.bye;

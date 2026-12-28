@@ -12,6 +12,7 @@ function togetherCafe(ui) {
     order = el("div", undefined, "cafe-order"),
     tray = el("p", undefined, "cafe-tray"),
     shelf = el("div", undefined, "goal-grid"),
+    /** Takes a break, or goes on. The partner played by the app waits too. */
     rest = button("Take a break", () => {
       paused = !paused;
       rest.textContent = paused ? "Go on" : "Take a break";
@@ -27,6 +28,7 @@ function togetherCafe(ui) {
   function draw() {
     const mine = !robot || C.maker(s) === 1,
       list = el("ul");
+    // Each thing in the order, marked once it is made.
     for (const id of s.order) {
       const [, name, pic] = C.find(id),
         li = el("li", pic + " " + name + (s.made.includes(id) ? ", done" : ""));
@@ -41,6 +43,7 @@ function togetherCafe(ui) {
     tray.textContent = "On the tray: " + (s.made.map(id => C.find(id)[1].toLowerCase()).join(", ") || "nothing yet") + ".";
     shelf.replaceChildren(
       ...C.menu.map(([id, name, pic]) => {
+        // A button for each thing on the menu.
         const b = button("", () => put(id), "goal-tile");
         b.dataset.thing = id;
         b.append(el("span", pic, "goal-pic"), el("span", name));
@@ -89,6 +92,7 @@ function togetherCafe(ui) {
   /** A character makes the order one thing at a time. */
   function turn() {
     if (!robot || C.maker(s) === 1 || paused) return;
+    /** Makes the next thing in the order, unless it is a break. */
     later(() => {
       if (paused) return;
       const left = s.order.find(id => !s.made.includes(id));
@@ -115,8 +119,10 @@ function togetherFour(ui) {
     drops = el("div", undefined, "four-drops"),
     cells = [];
   grid.setAttribute("role", "img");
+  // A drop button above each column.
   for (let c = 0; c < F.W; c++) drops.append(button("▼", () => go(c)));
   [...drops.children].forEach((b, c) => b.setAttribute("aria-label", "Drop in column " + (c + 1)));
+  // A cell for each place on the board.
   for (let i = 0; i < F.W * F.H; i++) {
     const d = el("span");
     cells.push(d);
@@ -124,6 +130,7 @@ function togetherFour(ui) {
   }
   /** The whole board in words, for people who don't see it. */
   const words = () => {
+    /** Where player p's pieces are, written out for a screen reader. */
     const n = p => {
       const l = s.cells.map((v, i) => (v === p ? "column " + ((i % F.W) + 1) + " row " + (F.H - Math.floor(i / F.W)) : "")).filter(Boolean);
       return nameOf(p) + ": " + (l.join(", ") || "none");
@@ -132,6 +139,7 @@ function togetherFour(ui) {
   };
   /** Shows the marks on the grid, the winning line and the last move. */
   function draw() {
+    /** Each cell shows whose piece is there, the winning line, and the last piece played. */
     cells.forEach((d, i) => {
       d.className = s.cells[i] ? "is-" + s.cells[i] : "";
       if (s.line?.includes(i)) d.classList.add("is-line");
@@ -139,6 +147,7 @@ function togetherFour(ui) {
     });
     grid.setAttribute("aria-label", words());
     const waiting = robot && s.turn !== 1;
+    /** A column can be played when it isn't full and it isn't the app's turn. */
     [...drops.children].forEach((b, c) => {
       b.disabled = waiting || !F.moves(s).includes(c);
     });
@@ -153,6 +162,7 @@ function togetherFour(ui) {
     if (F.over(s)) return t.end(s.won || 3);
     t.turn.textContent = turnWords(s.turn);
     if (robot && s.turn === 2)
+      /** The app's partner thinks, then plays. */
       later(() => {
         const m = F.think(s);
         go(m.move, m.say);
@@ -174,6 +184,7 @@ function togetherPairs(ui) {
   let s = G.start(6);
   const grid = el("div", undefined, "pairs-board"),
     score = el("p", undefined, "together-score");
+  /** A button for each card. */
   const cards = s.cards.map((c, i) => {
     const b = button("", () => turn(i));
     grid.append(b);
@@ -181,6 +192,7 @@ function togetherPairs(ui) {
   });
   /** Shows the memory cards: face up when they are open. */
   function draw() {
+    /** Each card face up or down, and who found it. */
     cards.forEach((b, i) => {
       const open = G.open(s, i),
         c = s.cards[i];
@@ -232,6 +244,7 @@ function togetherCheckers(ui) {
     held = null;
   const grid = el("div", undefined, "checkers-board"),
     cells = [],
+    /** Ends this turn after a jump, when more jumps could follow. */
     stop = button("Stop my turn here", () => {
       s = C.stop(s);
       held = null;
@@ -239,6 +252,7 @@ function togetherCheckers(ui) {
     });
   grid.setAttribute("role", "group");
   grid.setAttribute("aria-label", "Checkers board");
+  // The 64 squares. Only the dark ones are played on, so only they are buttons.
   for (let i = 0; i < 64; i++) {
     const dark = (Math.floor(i / 8) + (i % 8)) % 2 === 1;
     if (!dark) {
@@ -274,6 +288,7 @@ function togetherCheckers(ui) {
     });
     stop.hidden = s.must === null || !mine;
   }
+  /** Moves the piece held, if this square is a place it can go. Otherwise picks this piece up, or puts it down. */
   function tap(i) {
     if (held !== null && C.from(s, held).some(m => m.to === i)) return move({ from: held, to: i });
     held = held === i ? null : i;
@@ -297,6 +312,7 @@ function togetherCheckers(ui) {
     if (r) return t.end(r);
     t.turn.textContent = s.must !== null ? "You can jump again, or stop." : turnWords(s.turn);
     if (robot && s.turn === 2)
+      /** The app's partner thinks, then moves. */
       later(() => {
         const m = C.think(s);
         move(m.move, m.say);
@@ -319,11 +335,13 @@ function togetherAsk(ui) {
   let i = 0,
     p = 1;
   card.append(text);
+  /** Shows the question and says who answers it. */
   const show = () => {
     text.textContent = deck[i % deck.length];
     t.turn.textContent = robot ? (p === 1 ? "You answer this one." : "Ask " + robot + " this one.") : nameOf(p) + " answers this one.";
     t.said.textContent = "";
   };
+  /** On to the next question, for the other person. */
   const next = () => {
     i++;
     p = T.other(p);
@@ -332,6 +350,7 @@ function togetherAsk(ui) {
   t.board.append(card);
   t.more.append(
     button("Next question", next, "vs-primary"),
+    /** Skips this question. */
     button("Skip this one", () => {
       i++;
       show();
@@ -341,6 +360,7 @@ function togetherAsk(ui) {
   show();
   if (robot)
     t.more.append(
+      /** Shows what the app's partner would answer. */
       button("Hear " + robot + "’s answer", () => {
         t.said.textContent =
           robot +
