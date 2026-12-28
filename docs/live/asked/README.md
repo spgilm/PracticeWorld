@@ -1,139 +1,147 @@
 # The pictures you asked for
 
-Look ran on b88f9f5. Each picture says where it came from. The list is [ask.json](../ask.json). A new list replaces these.
+Look ran on 82826d3. Each picture says where it came from. The list is [ask.json](../ask.json). A new list replaces these.
 
-## day-first-then
+## town-page
 
-![My day](day-first-then.jpg)
-
-- Picture from the workflow copy.
-- 390 by 844. Requested `fn:openMyDay`, then `First, then`.
-- Replay in ask.json with `{"picture":"day-first-then","open":"fn:openMyDay","press":["First, then"],"waitFor":"","width":390,"height":844,"larger":false,"contrast":false,"dark":false,"live":false,"listen":false,"arms":"","mobility":""}`.
-- Completed actions: `First, then`.
-- Focus is on: First, then
-- The app asked the voice for nothing.
-- Nothing spills out or looks tight.
-
-## day-steps
-
-![Get dressed](day-steps.jpg)
+![Town](town-page.jpg)
 
 - Picture from the workflow copy.
-- 390 by 844. Requested `fn:openMyDay`, then `Show steps`.
-- Replay in ask.json with `{"picture":"day-steps","open":"fn:openMyDay","press":["Show steps"],"waitFor":"","width":390,"height":844,"larger":false,"contrast":false,"dark":false,"live":false,"listen":false,"arms":"","mobility":""}`.
-- Completed actions: `Show steps`.
-- Focus is on: Get dressed
-- The app asked the voice for nothing.
-- Nothing spills out or looks tight.
-
-## day-change
-
-![My day](day-change.jpg)
-
-- Picture from the workflow copy.
-- 390 by 844. Requested `fn:openMyDay`, then `Change my day`.
-- Replay in ask.json with `{"picture":"day-change","open":"fn:openMyDay","press":["Change my day"],"waitFor":"","width":390,"height":844,"larger":false,"contrast":false,"dark":false,"live":false,"listen":false,"arms":"","mobility":""}`.
-- Completed actions: `Change my day`.
-- Focus is on: Change my day
-- The app asked the voice for nothing.
-- Nothing spills out or looks tight.
-
-## my-tools
-
-![My tools](my-tools.jpg)
-
-- Picture from the workflow copy.
-- 390 by 844. Requested `fn:openMyDay`, then `My tools`, `.mt-tool`.
-- Replay in ask.json with `{"picture":"my-tools","open":"fn:openMyDay","press":["My tools",".mt-tool"],"waitFor":"","width":390,"height":844,"larger":false,"contrast":false,"dark":false,"live":false,"listen":false,"arms":"","mobility":""}`.
-- Completed actions: `My tools` → `.mt-tool`.
-- Focus is on: Yes / No
-- The app asked the voice for nothing.
-- Nothing spills out or looks tight.
-
-## academy
-
-![Staff academy](academy.jpg)
-
-- Picture from the workflow copy.
-- 390 by 844. Requested `academy`.
-- Replay in ask.json with `{"picture":"academy","open":"academy","press":[],"waitFor":"","width":390,"height":844,"larger":false,"contrast":false,"dark":false,"live":false,"listen":false,"arms":"","mobility":""}`.
+- 390 by 844. Requested `page:town`.
+- Replay in ask.json with `{"picture":"town-page","open":"page:town","press":[],"waitFor":"","width":390,"height":844,"larger":false,"contrast":false,"dark":false,"live":false,"listen":false,"arms":"","mobility":""}`.
 - Completed actions: open only.
-- Focus is on: Staff academy
-- The app asked the voice for nothing.
-- **Looks tight: tower of 4 lines: Supporting people who use wheelchairs and mobility aids [164x211]**
-
-## academy-dark
-
-![Staff academy](academy-dark.jpg)
-
-- Picture from the workflow copy.
-- 390 by 844, dark look. Requested `academy`.
-- Replay in ask.json with `{"picture":"academy-dark","open":"academy","press":[],"waitFor":"","width":390,"height":844,"larger":false,"contrast":false,"dark":true,"live":false,"listen":false,"arms":"","mobility":""}`.
-- Completed actions: open only.
-- Focus is on: Staff academy
-- The app asked the voice for nothing.
-- **Looks tight: tower of 4 lines: Supporting people who use wheelchairs and mobility aids [164x211]**
-
-## town-map
-
-**Pending. No picture: Unknown public route: tile:explore-town**
-
-## cafe-chat
-
-![Visit the café](cafe-chat.jpg)
-
-- Picture from the workflow copy.
-- 390 by 844. Requested `in:openLearnerChat:cafe`.
-- Replay in ask.json with `{"picture":"cafe-chat","open":"in:openLearnerChat:cafe","press":[],"waitFor":"","width":390,"height":844,"larger":false,"contrast":false,"dark":false,"live":false,"listen":false,"arms":"","mobility":""}`.
-- Completed actions: open only.
-- Focus is on: Visit the café
+- Focus is on: Town
 - The app asked the voice for nothing.
 - Nothing spills out or looks tight.
 
-## kitchen
+## town-street
 
-![Tidy the room](kitchen.jpg)
+![Town · Explore](town-street.jpg)
 
 - Picture from the workflow copy.
-- 390 by 844. Requested `in:openDaily:tidy`.
-- Replay in ask.json with `{"picture":"kitchen","open":"in:openDaily:tidy","press":[],"waitFor":"","width":390,"height":844,"larger":false,"contrast":false,"dark":false,"live":false,"listen":false,"arms":"","mobility":""}`.
+- 390 by 844. Requested `town:street`.
+- Replay in ask.json with `{"picture":"town-street","open":"town:street","press":[],"waitFor":"","width":390,"height":844,"larger":false,"contrast":false,"dark":false,"live":false,"listen":false,"arms":"","mobility":""}`.
 - Completed actions: open only.
-- Focus is on: Tidy the room
+- Focus is on: Town · Explore
 - The app asked the voice for nothing.
 - Nothing spills out or looks tight.
 
-## homes-compare
+## town-center
 
-![Running my home](homes-compare.jpg)
+![Recreation center](town-center.jpg)
 
 - Picture from the workflow copy.
-- 390 by 844. Requested `deep:kit-compare`.
-- Replay in ask.json with `{"picture":"homes-compare","open":"deep:kit-compare","press":[],"waitFor":"","width":390,"height":844,"larger":false,"contrast":false,"dark":false,"live":false,"listen":false,"arms":"","mobility":""}`.
+- 390 by 844. Requested `in:openCenter:`.
+- Replay in ask.json with `{"picture":"town-center","open":"in:openCenter:","press":[],"waitFor":"","width":390,"height":844,"larger":false,"contrast":false,"dark":false,"live":false,"listen":false,"arms":"","mobility":""}`.
 - Completed actions: open only.
-- Focus is on: Side by side
+- Focus is on: Recreation center
 - The app asked the voice for nothing.
 - Nothing spills out or looks tight.
 
-## avatar
+## downtown
 
-![Avatar studio](avatar.jpg)
+![Walkable downtown](downtown.jpg)
 
 - Picture from the workflow copy.
-- 1280 by 900. Requested `fn:openAvatarEditor`.
-- Replay in ask.json with `{"picture":"avatar","open":"fn:openAvatarEditor","press":[],"waitFor":"","width":1280,"height":900,"larger":false,"contrast":false,"dark":false,"live":false,"listen":false,"arms":"","mobility":""}`.
+- 390 by 844. Requested `in:openDowntown:`.
+- Replay in ask.json with `{"picture":"downtown","open":"in:openDowntown:","press":[],"waitFor":"","width":390,"height":844,"larger":false,"contrast":false,"dark":false,"live":false,"listen":false,"arms":"","mobility":""}`.
 - Completed actions: open only.
-- Focus is on: Avatar studio
+- Focus is on: Walkable downtown
 - The app asked the voice for nothing.
 - Nothing spills out or looks tight.
 
-## money
+## lessons
 
-![Money practice](money.jpg)
+![Everyday lessons](lessons.jpg)
 
 - Picture from the workflow copy.
-- 390 by 844, dark look. Requested `fn:openMoneyPractice`.
-- Replay in ask.json with `{"picture":"money","open":"fn:openMoneyPractice","press":[],"waitFor":"","width":390,"height":844,"larger":false,"contrast":false,"dark":true,"live":false,"listen":false,"arms":"","mobility":""}`.
+- 390 by 844. Requested `deep:lessons-student`.
+- Replay in ask.json with `{"picture":"lessons","open":"deep:lessons-student","press":[],"waitFor":"","width":390,"height":844,"larger":false,"contrast":false,"dark":false,"live":false,"listen":false,"arms":"","mobility":""}`.
 - Completed actions: open only.
-- Focus is on: Money practice
+- Focus is on: Everyday lessons
+- The app asked the voice for nothing.
+- Nothing spills out or looks tight.
+
+## situation
+
+![Practice real situations](situation.jpg)
+
+- Picture from the workflow copy.
+- 390 by 844. Requested `deep:situation`.
+- Replay in ask.json with `{"picture":"situation","open":"deep:situation","press":[],"waitFor":"","width":390,"height":844,"larger":false,"contrast":false,"dark":false,"live":false,"listen":false,"arms":"","mobility":""}`.
+- Completed actions: open only.
+- Focus is on: Join a conversation · Choice 1
+- The app asked the voice for nothing.
+- Nothing spills out or looks tight.
+
+## interview
+
+![Interview studio](interview.jpg)
+
+- Picture from the workflow copy.
+- 390 by 844. Requested `fn:openInterviewStudio`.
+- Replay in ask.json with `{"picture":"interview","open":"fn:openInterviewStudio","press":[],"waitFor":"","width":390,"height":844,"larger":false,"contrast":false,"dark":false,"live":false,"listen":false,"arms":"","mobility":""}`.
+- Completed actions: open only.
+- Focus is on: Interview studio
+- The app asked the voice for nothing.
+- Nothing spills out or looks tight.
+
+## travel
+
+![Travel training](travel.jpg)
+
+- Picture from the workflow copy.
+- 390 by 844. Requested `fn:openTravelTraining`.
+- Replay in ask.json with `{"picture":"travel","open":"fn:openTravelTraining","press":[],"waitFor":"","width":390,"height":844,"larger":false,"contrast":false,"dark":false,"live":false,"listen":false,"arms":"","mobility":""}`.
+- Completed actions: open only.
+- Focus is on: Travel training
+- The app asked the voice for nothing.
+- Nothing spills out or looks tight.
+
+## supporter
+
+![Open the supporter view](supporter.jpg)
+
+- Picture from the workflow copy.
+- 390 by 844. Requested `fn:openSupporterView`.
+- Replay in ask.json with `{"picture":"supporter","open":"fn:openSupporterView","press":[],"waitFor":"","width":390,"height":844,"larger":false,"contrast":false,"dark":false,"live":false,"listen":false,"arms":"","mobility":""}`.
+- Completed actions: open only.
+- Focus is on: Hold to open
+- The app asked the voice for nothing.
+- Nothing spills out or looks tight.
+
+## academy-desk
+
+![Staff academy](academy-desk.jpg)
+
+- Picture from the workflow copy.
+- 390 by 844. Requested `academy:desk`.
+- Replay in ask.json with `{"picture":"academy-desk","open":"academy:desk","press":[],"waitFor":"","width":390,"height":844,"larger":false,"contrast":false,"dark":false,"live":false,"listen":false,"arms":"","mobility":""}`.
+- Completed actions: open only.
+- Focus is on: Facts, notes and roles
+- The app asked the voice for nothing.
+- Nothing spills out or looks tight.
+
+## my-tools-contrast
+
+![My tools](my-tools-contrast.jpg)
+
+- Picture from the workflow copy.
+- 390 by 844, high contrast. Requested `fn:openMyDay`, then `My tools`, `.mt-tool`, `.mt-choice`.
+- Replay in ask.json with `{"picture":"my-tools-contrast","open":"fn:openMyDay","press":["My tools",".mt-tool",".mt-choice"],"waitFor":"","width":390,"height":844,"larger":false,"contrast":true,"dark":false,"live":false,"listen":false,"arms":"","mobility":""}`.
+- Completed actions: `My tools` → `.mt-tool` → `.mt-choice`.
+- Focus is on: Yes
+- The app asked the voice to read: “Yes.”
+- Nothing spills out or looks tight.
+
+## day-small-large
+
+![My day](day-small-large.jpg)
+
+- Picture from the workflow copy.
+- 320 by 844, Larger text. Requested `fn:openMyDay`.
+- Replay in ask.json with `{"picture":"day-small-large","open":"fn:openMyDay","press":[],"waitFor":"","width":320,"height":844,"larger":true,"contrast":false,"dark":false,"live":false,"listen":false,"arms":"","mobility":""}`.
+- Completed actions: open only.
+- Focus is on: My day
 - The app asked the voice for nothing.
 - Nothing spills out or looks tight.
