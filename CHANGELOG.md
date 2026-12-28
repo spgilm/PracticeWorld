@@ -2,6 +2,11 @@
 
 The short version for visitors is the [What's new](https://practiceworld.onrender.com/whats-new.html) page. Details for each piece are in [the roadmap](docs/ROADMAP.md) and [the handoff](docs/PHASE_8_HANDOFF.md).
 
+## December 28, 2026
+
+- **Try it together on paper.** [Point to one or two activities](docs/Try_it_together.pdf), choose how to ask for help and stop whenever you like. You can skip every part. The paper stays with you.
+- **A wave before the swim.** At the pool, Sofia waves by the lift. The words now say what happens next, whether you wait for her or go to the desk together.
+
 ## December 27, 2026
 
 - **The locksmith waits for your answer.** In I lost my keys, Andre gives the price on the phone, and you can say no and hang up, or ask him to text it first. Omar waits with you only if you ask him. At the door you can ask to see Andre’s ID first, and you can keep yours, even if that means he can’t open the door.

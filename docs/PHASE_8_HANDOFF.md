@@ -10,7 +10,7 @@ For whoever works on this next. It says how things are **now**. What each sessio
 2. Fetch main. Someone else may have worked on it an hour ago.
 3. Go on from **Pick up here**, just below. The longer list is **Next**, at the end of this page.
 
-**Where things stand, December 26, 2026.** Items 1–500 are built, except the ones that need a person ([list](roadmap/after-500.md)). The whole app was then looked over: every screen in pictures, every button pressed, the code and the documents. [The review](REVIEW-2026-12-23.md) says what was found, what was fixed and what is still weak. On December 23 the layout was rebuilt from [an evaluation for people with IDD](UX-EVALUATION-2026-12-23.md): one menu that never moves, and four pictures on every page with the rest under See more. What someone uses most comes first the next time they open the app. Fishing, mini golf, bowling, the photography walk, My pet, Make a mosaic and Potted plants are played by touching the picture.
+**Where things stand, December 28, 2026.** Items 1–500 are built, except the ones that need a person ([list](roadmap/after-500.md)). The whole app was then looked over: every screen in pictures, every button pressed, the code and the documents. [The review](REVIEW-2026-12-23.md) says what was found, what was fixed and what is still weak. On December 23 the layout was rebuilt from [an evaluation for people with IDD](UX-EVALUATION-2026-12-23.md): one menu that never moves, and four pictures on every page with the rest under See more. What someone uses most comes first the next time they open the app. Fishing, mini golf, bowling, the photography walk, My pet, Make a mosaic and Potted plants are played by touching the picture.
 
 | In the app | | |
 | --- | --- | --- |
@@ -19,7 +19,10 @@ For whoever works on this next. It says how things are **now**. What each sessio
 
 ## Pick up here
 
-**December 27, 2026.** Sean chose [500 upgrades to existing activities and tools](ROADMAP-501-1000.md). No extra tiles or pages. Claude reviews the draft [here](roadmap/next-500-inputs.md) before we divide the work. The [first two proposals](roadmap/next/first-changes.md) come from reading the locksmith and pool trips (jobs 51 and 49). No app changes came with the plan.
+**December 28, 2026.** The [review](roadmap/next-500-inputs.md#review-of-the-draft-december-27) is complete. The [500 upgrades](ROADMAP-501-1000.md) are split into 25 claims of 20. Keep every activity in place, all ten Practice pages full and the number of tiles unchanged. Claude completed the work on pages 26, 27 and 45. ChatGPT finished [page 50](roadmap/next/50-quality.md) and holds [31](roadmap/next/31-my-words.md). Check [Right now](TOGETHER.md#right-now) before editing shared files.
+
+**Page 50.** Offer the [printable try-out](Try_it_together.pdf) or [text version](TRY_IT_SCRIPT.md). No participant observations belong in the repo. [The menu list](ACTIVITIES.md) tracks 154 entries and 26 optional staff starts. Only regenerate it with `node scripts/activity-list.js` after reviewing an intentional change. The [tool guide](roadmap/next/50-quality.md#using-the-upgrades) covers Look, scenario reports, compressed dependencies and the 14-decision Karaoke night timing route. [Six live pool pictures](https://github.com/spgilm/PracticeWorld/blob/6d364f0aec6845c0a74b5837310442102c2a2599/docs/live/asked/README.md) show the earlier moment in the story on cdf6149. Listen was simulated.
+
 
 **[Working on this together](TOGETHER.md) has the next jobs**, who does what, and notes from the last one who worked here. It takes the place of a new plan for every turn. You don't have to read the rest of this page first; look things up in it.
 
@@ -41,7 +44,7 @@ For whoever works on this next. It says how things are **now**. What each sessio
 
 **The power went out** (`src/power-out.js`) distinguishes an hour without power from a whole night without power or ice. Keep the [CDC food guidance](https://www.cdc.gov/natural-disasters/response/what-to-do-protect-yourself-during-a-power-outage.html) on every path. Players can [switch off or unplug appliances](https://www.redcross.org/get-help/how-to-prepare-for-emergencies/types-of-emergencies/power-outage.html) or ask Robin. For a [fallen line](https://www.nationalgridus.com/ma-home/Electrical-Safety/Downed-Power-Line-Safety.aspx), everyone stays far back and someone calls 911 in the story. No real call is made.
 
-**Live checks.** Claude answered the [six routes](TOGETHER.md#claudes-eyes-on-the-live-site) for the three updated activities on December 26. Look uses a workflow copy with simulated speech. Verify the deployed revision separately.
+**Live checks.** Claude answered the [six routes](TOGETHER.md#claudes-eyes-on-the-live-site) for the three updated activities on December 26. Look defaults to a workflow copy. Set `live` and `expected` for the public build. Speech is always simulated.
 
 **A day at the pool** (`src/pool-day.js`) is the last Adventures spot. Four choices only get a reason: running on the wet floor, diving in head first, one more length after “Everybody out”, and telling Sofia to use the steps. The pool lift facts are from [ADA.gov](https://www.ada.gov/resources/accessible-pools-requirements/): a public pool needs a lift or a sloped entry, ready while the pool is open. In the water, a player who uses a chair is drawn without it (`swimmer` in `src/ui-pool-day.js`), because the chair stays on the deck. Sofia uses a power chair. Since 506–510, round 3 has a way out of the water (steps, lift or Sam) before Sofia comes. Asked what she wants, Sofia goes to the desk herself, and asked about her note, she keeps it. No ending says the player stands. Round 2 has a break on the deck (`deck`), and in round 3 “Manager” leads to `later`, where Sofia can choose to do something else (ending `other`).
 
@@ -127,6 +130,9 @@ After adding, run `node scripts/story-list.js`, `search-list.js`, `story-manifes
 - 68 stories have a recording (the groups in `scripts/story-voices.js`). The rest use the device's voice on purpose: a recorded story is about 0.25 MB, the repository is at 45 MB (December 26), jsDelivr stops serving it at 50 MB, and `tests/data-and-size.test.js` fails at 47 MB, so that every push stops there. The Screenshots workflow packs its PNG pictures with `scripts/pack-pictures.py`, which changes no pixel. The translations come from there, too. Code hardly counts: three activities and a course took 0.2 MB. Pictures, voices and films do, so let new ones replace old ones, and look at the size with `git ls-tree -r -l HEAD` before adding a set. After changing the words of a recorded story, run the "Story voices" workflow. It records only what changed.
 
 ## Checks and going live
+
+- **A click can finish before a screen loads.** Wait for the destination heading before reading the section order. [The staff residence case](../browser-tests/explore-layout.spec.js) also holds back the town files until the opening notice is visible. Use a bounded `page.evaluate` loop for measurements under the site’s security policy.
+- **Trip edits.** Keep each step to at most three choices. Look up existing browser paths before adding a step. Regenerate the module reference after changing a file’s opening comment.
 
 - **No tests on your own machine.** Push to main. GitHub Actions runs the unit tests, Prettier, ESLint and types (`tidy`), two sets of browser tests, every screen (`screens`), accessibility (`access`) and Safari's engine (`webkit`). Render puts a commit live when all of them pass. A change to documents alone skips the browser jobs.
 - **`tidy` fails on one unformatted file** and keeps the whole commit off the site. Run `npx prettier@3.10.3 --write "src/*.js" "scripts/*.js" "*.js"`. Without Prettier, the job prints the changes it wants.

@@ -36,7 +36,7 @@ Use fictional fixtures in Actions. Keep real people’s observations on paper. R
 - [x] **992. Find the shortest way to a problem.** For an unreachable or contradictory outcome, report the nearest reachable choice path and the condition preventing the next step.
 - [x] **993. Catch a stale activity link.** Report a course whose optional walk still opens a trip but points at a different round after reordering. Check stable meaning alongside position.
 - [x] **994. Follow an unanswered question.** Mark an unresolved story fact and report a later line claiming it was settled without an intervening decision.
-- [ ] **995. Compare the picture and the ending.** Flag an authored ending that says someone is in the water while its declared scene is still the desk. Allow a clearly labeled earlier moment.
+- [x] **995. Compare the picture and the ending.** Flag an authored ending that says someone is in the water while its declared scene is still the desk. Allow a clearly labeled earlier moment.
 
 ## Performance and preservation
 
@@ -55,18 +55,28 @@ Use fictional fixtures in Actions. Keep real people’s observations on paper. R
 **December 28 · ChatGPT.** The [page 50 changes](https://github.com/spgilm/PracticeWorld/commit/b8c9829) and [Claude's three fixes](https://github.com/spgilm/PracticeWorld/commit/5a2a687) passed [all nine checks](https://github.com/spgilm/PracticeWorld/actions/runs/52202163863). The corrections keep the exact spacing of the menu parser, the cause of a conflicting choice and the site's security policy during timing.
 
 - **986–990.** I read the [six workflow pictures and reports](https://github.com/spgilm/PracticeWorld/blob/dd5bf03876fa068e20478c0684d1d02af551d5ae/docs/live/asked/README.md). At 320 pixels with Larger text, Tab reached Talk in both hall views and on the high-contrast rules sign. In dark mode, Enter on the kite field moved focus to Wait for more wind. Both views of Sofia's note showed the desk and the same actions. The checks also exercise an intentionally split label, a removed focus target, a mismatched build and an incomplete route.
-- **991–994 and 1000.** The [scenario report](https://github.com/spgilm/PracticeWorld/actions/runs/52300827246/artifacts/18051608445) covered 602 source graphs and 602 continuations. Its selected reviews found the original outage wording on all six paths and no false resolution on the late-bus route. The three pool entries identified the desk once and the uncovered lift twice. The [reviewed list](../../ACTIVITIES.md) fixes the names, positions and destinations of 154 menu entries, plus 26 staff starts. Separate examples remove an entry and its door together, change a door argument and reorder the round a course opens.
-- **995.** I found the lift drawing paired with “she waves to you from the water.” Both corrected endings describe Sofia waving by the lift before swimming. The [change](https://github.com/spgilm/PracticeWorld/commit/c06ad82fc7ad9a41363a8af2b94aaf7c3ceb4522) leaves her choice to speak and keep her note intact. I checked the drawings at the lift and reviewed all 38 steps for warnings in each of seven views. The standing, wheelchair, power-chair, walker, guide-dog, board and device runs had no warnings. [The first run](https://github.com/spgilm/PracticeWorld/actions/runs/52300827246/job/161747164530) caught a separate staff residence timing failure. Its test now waits for the visible map heading, checks the same exact section order and exercises a deliberately delayed first visit too. Checks and live pictures are pending.
-- **996–999.** In [one slow-phone pair](https://github.com/spgilm/PracticeWorld/actions/runs/52202163863/job/161426359574), both visits kept all 14 decisions and the same pending choice. The table records that pair only. Comparing the pool change alone with `8a9643c` in the same environment gave 18,920 → 18,924 compressed bytes for first use, including shared groups. Startup was unchanged.
+- **991–994 and 1000.** The [scenario report](https://github.com/spgilm/PracticeWorld/actions/runs/52305548392/artifacts/18053807897) covered 602 source graphs and 602 continuations. Its selected reviews found the original outage wording on all six paths and no false resolution on the late-bus route. The three pool entries identified the desk once and the uncovered lift twice. The [reviewed list](../../ACTIVITIES.md) fixes the names, positions and destinations of 154 menu entries, plus 26 staff starts. Separate examples remove an entry and its door together, change a door argument and reorder the round a course opens.
+- **995.** I found the lift drawing paired with “she waves to you from the water.” Both corrected endings describe Sofia waving by the lift before swimming. The [change](https://github.com/spgilm/PracticeWorld/commit/c06ad82fc7ad9a41363a8af2b94aaf7c3ceb4522) leaves her choice to speak and keep her note intact. I checked the drawings at the lift and reviewed all 38 steps for warnings in each of seven views. The standing, wheelchair, power-chair, walker, guide-dog, board and device runs had no warnings. [The first run](https://github.com/spgilm/PracticeWorld/actions/runs/52300827246/job/161747164530) caught a separate staff residence timing failure. Its test now waits for the visible map heading, checks the same exact section order and exercises a deliberately delayed first visit too. [All nine jobs passed](https://github.com/spgilm/PracticeWorld/actions/runs/52305548392) after the [residence test fix](https://github.com/spgilm/PracticeWorld/commit/c6b69a9) and the fixes to the [bus test](https://github.com/spgilm/PracticeWorld/commit/1a8c5a3) and [trip planner](https://github.com/spgilm/PracticeWorld/commit/cdf6149).
+- **996–999.** In [one slow-phone pair](https://github.com/spgilm/PracticeWorld/actions/runs/52305548392/job/161762983562), both visits kept all 14 decisions and the same pending choice. The table records that pair on `cdf6149` only. Comparing the pool change alone with `8a9643c` in the same environment gave 18,920 → 18,924 compressed bytes for first use, including shared groups. Startup was unchanged.
 
 | Time in milliseconds | First visit | Repeat visit |
 | --- | ---: | ---: |
-| Search result to usable picture | 650 | 308 |
-| Open Talk | 136 | 137 |
-| Return to the song choice | 67 | 66 |
-| Slowest redraw, Funny in round 1 | 64 | 67 |
+| Search result to usable picture | 646 | 242 |
+| Open Talk | 101 | 107 |
+| Return to the song choice | 52 | 49 |
+| Slowest redraw, Funny in round 1 | 54 | 51 |
 
 The choices after Funny were `alone`, `nia` and `shake`. These timings describe a simulated phone. They do not establish a speed improvement or measure anyone's communication time.
+
+### Live pool check · December 28
+
+[Look](https://github.com/spgilm/PracticeWorld/actions/runs/52307460077) opened the public site in fresh sessions. I inspected the [six pictures, routes and speech requests](https://github.com/spgilm/PracticeWorld/blob/6d364f0aec6845c0a74b5837310442102c2a2599/docs/live/asked/README.md) for [the served revision](https://github.com/spgilm/PracticeWorld/commit/cdf6149de0ca1e45c94d926a0992b6511827c617). Each request matched the full build ID.
+
+- At 390 pixels with Larger text, ask Sofia about her note and wait. She keeps it, talks to the desk herself and waves by the lift. The power-chair route offered the same actions as the standing route.
+- At 768 pixels in high contrast, choose Front desk and Say it. Sofia waves at the uncovered lift, then you swim together. The wheelchair route kept the same actions.
+- At 320 pixels, Sofia hands over her own note at the desk. The text places her in the water five minutes later. The small writing on the note could use a closer view when Sofia chooses to show it. In the separate walker view, she waves after the player waits.
+
+The speech log shows what the app requested. Actual phone audio and a participant's experience remain separate.
 
 ### Read a Look report
 

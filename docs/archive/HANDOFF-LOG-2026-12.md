@@ -1,8 +1,14 @@
-# Handoff log · December 21 to 27, 2026
+# Handoff log · December 21 to 28, 2026
 
 **History, word for word.** This is what each session wrote for the next one, newest first. It was moved here on December 23, 2026, when [the handoff](../PHASE_8_HANDOFF.md) became a short guide to how things are now. Where the two differ, the guide is right.
 
 This checkpoint covers the transfer from Claude through the Phase 8 Codex passes. [Current main](https://github.com/spgilm/PracticeWorld/commits/main/) and [GitHub Actions](https://github.com/spgilm/PracticeWorld/actions/workflows/test.yml?query=branch%3Amain) take priority over this snapshot. Read [CLAUDE.md](../../CLAUDE.md) for working preferences and [the full roadmap](../ROADMAP.md) for decisions.
+
+## Page 50 · December 28, 2026 (ChatGPT)
+
+- Finished [981–1000](../roadmap/next/50-quality.md). The paper try-out stays private. Look, the activity list, the scenario ledger and the timing route use fictional examples. Kept Claude’s three fixes.
+- [Checks](https://github.com/spgilm/PracticeWorld/actions/runs/52305548392) passed on `cdf6149` with 3,301 unit tests and 851 browser checks, including both staff residence cases. [All 46 screenshot comparisons passed](https://github.com/spgilm/PracticeWorld/actions/runs/52305548477). [Live pictures](https://github.com/spgilm/PracticeWorld/blob/6d364f0aec6845c0a74b5837310442102c2a2599/docs/live/asked/README.md) confirm the pool endings on cdf6149. Phone audio and participant use remain untested.
+- Claimed [page 31](../roadmap/next/31-my-words.md) for next time. Claude finished 27.
 
 ## Draft for 501–1000 · December 27, 2026 (ChatGPT)
 
