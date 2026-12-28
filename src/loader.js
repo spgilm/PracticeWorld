@@ -384,7 +384,7 @@ const practiceLoader = (() => {
     placeSounds: ["picks", "townArt"],
     street: ["placeSounds", "games", "picks", "stories", "mainStreet"],
     health: ["picks"],
-    rights: ["picks", "games", "townArt"],
+    rights: ["picks", "games", "townArt", "travelRoutes"],
     kits: ["picks", "games", "townArt"],
     skillsTried: ["stories"],
     celebrations: ["picks"],

@@ -46,6 +46,31 @@ test("homes compare only what matters, and open on the decision board",async({pa
   await press(d,"Back to the homes"); await press(d,"A shared home with staff"); await press(d,"Think it over on the board");
   await expect(page.getByRole("dialog",{name:"Help me decide"}).locator(".sort-item")).toHaveCount(2);
 });
+test("ask at a viewing, compare bills, place a bed and visit again in the evening (556–560)",async({page})=>{
+  await page.goto(url); await page.evaluate(()=>openHomeChoice());
+  const d=page.getByRole("dialog",{name:"Choosing where I live"});
+  await d.locator('.pick-chip[data-value="pets"]').click();
+  await press(d,"Visit three homes"); await press(d,"Compare all three");
+  await expect(d.locator('.home-table td[data-fit="unknown"]')).toHaveCount(1);
+  await press(d,"Back to the homes"); await press(d,"My own apartment"); await press(d,"Ask at the viewing");
+  await expect(d.locator(".shop-facts")).toContainText("Cats are okay");
+  await press(d,"Visit again in the evening");
+  await expect(d.locator(".home-visits section")).toHaveCount(2);
+  await expect(d.getByText("You don’t have to choose this home, or any of them.")).toBeVisible();
+  await press(d,"Back to the homes"); await press(d,"Compare all three");
+  await expect(d.locator('.home-table td[data-fit="unknown"]')).toHaveCount(0);
+  await press(d,"Back to the homes"); await press(d,"Trip to work");
+  await expect(d.locator(".home-trips")).toContainText("Change buses at Town Square.");
+  await press(d,"Back to the homes"); await press(d,"Rent and bills");
+  await expect(d.locator(".home-total").first()).toHaveText("Each month: $850, plus internet, not known yet.");
+  await d.getByLabel("Count the bills that aren’t in the rent").check();
+  await expect(d.locator(".home-total").first()).toHaveText("Each month: $895, plus internet, not known yet.");
+  await expect(d.getByLabel("Count the bills that aren’t in the rent")).toBeFocused();
+  await press(d,"Back to the homes"); await press(d,"Where my things go");
+  await expect(d.locator(".home-room-status")).toHaveText("The doorway is clear.");
+  await d.locator("label",{hasText:/^The work table/}).locator("select").selectOption("door");
+  await expect(d.locator(".home-room-status")).toHaveText("The table is next to the door. The doorway is blocked.");
+});
 test("the town is plain until someone picks what they celebrate",async({page})=>{
   await page.clock.setFixedTime(new Date(2027,1,4,12));
   await page.goto(url);

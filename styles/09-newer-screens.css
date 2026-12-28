@@ -1084,3 +1084,8 @@ button.window-tool{display:flex;flex-direction:column;align-items:center;justify
 .story-map-box>summary{min-height:48px;padding:12px 0;font-weight:800;cursor:pointer;box-sizing:border-box}
 /* Buttons without a margin of their own fill the row, so their right edges line up with the picture and the text. */
 .pw-workspace :is(.kit-choices,.kit-list,.kit-day,.kit-paper,.sort-items,.sort-bins,.lesson-choices,.academy-tools) button{max-width:100%}
+/* Choosing where I live: two visits side by side (560), trips and bills (556, 559) and a room plan (558). */
+.home-visits{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px}
+.home-visits section,.home-trips section,.home-rent section{border:2px solid currentColor;border-radius:14px;padding:8px 14px;margin:8px 0}
+.home-total,.home-room-status{font-weight:800}
+.home-plan{display:block;width:100%;max-width:480px;height:auto}

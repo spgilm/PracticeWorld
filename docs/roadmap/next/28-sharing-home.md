@@ -42,11 +42,11 @@ Play both sides of an agreement. Compare a temporary exception with the regular 
 
 [home-choice.js](../../../src/home-choice.js) · [ui-rights.js](../../../src/ui-rights.js) · [kits-home.js](../../../src/kits-home.js)
 
-- [ ] **556. Try the route from home.** Compare two candidate homes by trip to the same fictional job, including a transfer on only one route.
-- [ ] **557. A question for a viewing.** Mark a feature unknown and ask during a viewing. The new fact changes that home’s comparison only.
-- [ ] **558. A room for my things.** Place a bed and a work table on a sample floor plan. Show whether the doorway remains clear in each layout.
-- [ ] **559. What the rent leaves out.** Toggle included utilities on two fictional listings. Show the same-period totals and mark unknown charges separately.
-- [ ] **560. A second visit.** Return at a different time of day. Keep the first impression next to the new observation and allow neither home.
+- [x] **556. Try the route from home.** Compare two candidate homes by trip to the same fictional job, including a transfer on only one route.
+- [x] **557. A question for a viewing.** Mark a feature unknown and ask during a viewing. The new fact changes that home’s comparison only.
+- [x] **558. A room for my things.** Place a bed and a work table on a sample floor plan. Show whether the doorway remains clear in each layout.
+- [x] **559. What the rent leaves out.** Toggle included utilities on two fictional listings. Show the same-period totals and mark unknown charges separately.
+- [x] **560. A second visit.** Return at a different time of day. Keep the first impression next to the new observation and allow neither home.
 
 ## Where to extend coverage
 

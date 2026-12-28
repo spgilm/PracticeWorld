@@ -297,6 +297,8 @@ function openHomeChoice() {
   const H = homeChoice,
     { page } = rightsPage("Choosing where I live", "home-choice");
   let picked = [];
+  // What was asked at each viewing changes that home only (557).
+  const asked = Object.fromEntries(H.homes.map(x => [x.id, []]));
   /** Pick what matters. It decides which facts come first. */
   function start() {
     const h = rightsHead("What matters to me?");
@@ -340,6 +342,9 @@ function openHomeChoice() {
       el("p", "None of these is the best one. It depends on you."),
       grid,
       button("Compare all three", compare, "vs-primary"),
+      button("Trip to work", trips),
+      button("Rent and bills", () => rent()),
+      button("Where my things go", room),
       button("Questions to ask", ask),
       button("Change what matters", start)
     );
@@ -351,8 +356,18 @@ function openHomeChoice() {
     const h = rightsHead(x.name),
       dl = el("dl", undefined, "shop-facts");
     for (const [id, name, pic] of rows()) {
-      const [yes, why] = x.facts[id];
-      dl.append(el("dt", pic + " " + name), el("dd", H.words[yes] + ". " + why));
+      const [yes, why] = H.fact(x, id, asked[x.id]),
+        dd = el("dd", yes === "unknown" ? why : H.words[yes] + ". " + why);
+      // 557: something not known yet can be asked at the viewing. Only this home's answer changes.
+      if (yes === "unknown")
+        dd.append(
+          " ",
+          button("Ask at the viewing", () => {
+            asked[x.id] = [...asked[x.id], id];
+            visit(x);
+          })
+        );
+      dl.append(el("dt", pic + " " + name), dd);
     }
     page.replaceChildren(
       h,
@@ -360,7 +375,8 @@ function openHomeChoice() {
       el("p", x.about),
       el("p", "Rent: " + x.rent),
       dl,
-      button("Think it over on the board", () => openDecide({ title: x.name, cards: H.cards(x, picked) }), "vs-primary"),
+      button("Think it over on the board", () => openDecide({ title: x.name, cards: H.cards(x, picked, asked[x.id]) }), "vs-primary"),
+      button("Visit again in the evening", () => again(x)),
       button("Back to the homes", () => homes(x.id))
     );
     h.focus();
@@ -384,8 +400,9 @@ function openHomeChoice() {
       tr.append(
         th,
         ...H.homes.map(x => {
-          const td = el("td", H.words[x.facts[id][0]]);
-          td.dataset.fit = x.facts[id][0];
+          const fit = H.fact(x, id, asked[x.id])[0],
+            td = el("td", H.words[fit]);
+          td.dataset.fit = fit;
           return td;
         })
       );
@@ -395,6 +412,156 @@ function openHomeChoice() {
     page.replaceChildren(
       h,
       wrap,
+      button("Back to the homes", () => homes())
+    );
+    h.focus();
+  }
+  /** 560: a second visit in the evening. The first look stays beside it, and choosing none of the homes is fine. */
+  function again(x) {
+    const h = rightsHead(x.name + ": a second visit"),
+      both = el("div", undefined, "home-visits");
+    for (const [when, text] of [
+      ["First visit, in the day", x.about],
+      ["Second visit, in the evening", H.evening[x.id]]
+    ]) {
+      const part = el("section");
+      part.append(el("h4", when), el("p", text));
+      both.append(part);
+    }
+    page.replaceChildren(
+      h,
+      both,
+      el("p", "You don’t have to choose this home, or any of them."),
+      button("Back to this home", () => visit(x), "vs-primary"),
+      button("Back to the homes", () => homes(x.id))
+    );
+    h.focus();
+  }
+  /** 556: the same trip to the job at the Job Center from each home, and where a change of bus comes in. */
+  function trips() {
+    const h = rightsHead("Trip to work"),
+      list = el("div", undefined, "home-trips");
+    for (const x of H.homes) {
+      const trip = H.commute(x, travelKit),
+        part = el("section"),
+        steps = el("ol");
+      for (const step of trip.steps) steps.append(el("li", step));
+      part.append(
+        el("h4", x.name),
+        el("p", trip.minutes + " minutes. " + (trip.change ? "Change buses at " + trip.change + "." : "No change of bus.")),
+        steps
+      );
+      list.append(part);
+    }
+    page.replaceChildren(
+      h,
+      el("p", "Leaving at 7:30 AM for a job at the Job Center."),
+      list,
+      button("Back to the homes", () => homes())
+    );
+    h.focus();
+  }
+  /** 559: what a month costs, with or without the bills that aren't in the rent. Bills nobody knows yet are listed apart. */
+  function rent(counted = false, fromBox = false) {
+    const h = rightsHead("Rent and bills"),
+      count = el("label", undefined, "pick-check"),
+      box = el("input"),
+      out = el("div", undefined, "home-rent");
+    box.type = "checkbox";
+    box.checked = counted;
+    box.addEventListener("change", () => rent(box.checked, true));
+    count.append(box, " Count the bills that aren’t in the rent");
+    const names = { heat: "Heat", power: "Electric", internet: "Internet" };
+    for (const x of H.homes) {
+      const part = el("section");
+      part.append(el("h4", x.name));
+      const month = H.monthly(x, counted);
+      if (!month) part.append(el("p", "Rent: " + x.rent + "."));
+      else {
+        const b = H.bills[x.id],
+          ul = el("ul");
+        ul.append(el("li", "Rent: $" + b.rent));
+        for (const k of ["heat", "power", "internet"])
+          ul.append(el("li", names[k] + ": " + (b[k] === null ? "not known yet" : b[k] ? "$" + b[k] : "in the rent")));
+        part.append(
+          ul,
+          el(
+            "p",
+            "Each month: $" +
+              month.total +
+              (month.unknown.length ? ", plus " + month.unknown.map(k => names[k].toLowerCase()).join(", ") + ", not known yet." : "."),
+            "home-total"
+          )
+        );
+      }
+      out.append(part);
+    }
+    page.replaceChildren(
+      h,
+      count,
+      out,
+      button("Back to the homes", () => homes())
+    );
+    // Ticking the box keeps the keyboard on it.
+    (fromBox ? box : h).focus();
+  }
+  /** 558: a bed and a work table on a sample floor plan, and whether the doorway stays clear. */
+  function room() {
+    const h = rightsHead("Where my things go"),
+      fields = el("div", undefined, "travel-fields"),
+      status = el("p", undefined, "home-room-status"),
+      plan = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    status.setAttribute("role", "status");
+    plan.setAttribute("viewBox", "0 0 480 300");
+    plan.setAttribute("class", "home-plan");
+    plan.setAttribute("role", "img");
+    const choice = { bed: "wall", table: "window" };
+    // The door is at the bottom left and the window at the top. The spots are the same in every layout.
+    const at = { window: [300, 40], wall: [360, 150], door: [70, 190] };
+    const thing = (spot, w, hgt, color, word) =>
+      `<rect x="${at[spot][0]}" y="${at[spot][1]}" width="${w}" height="${hgt}" rx="8" fill="${color}" stroke="#17344a" stroke-width="4"/>` +
+      `<text x="${at[spot][0] + w / 2}" y="${at[spot][1] + hgt / 2 + 8}" font-size="22" font-weight="700" text-anchor="middle" fill="#17344a">${word}</text>`;
+    /** Draw the plan again and say whether the doorway is clear. The page and the focus stay where they are. */
+    function update() {
+      const { bed, table } = choice,
+        fit = H.layout(bed, table);
+      status.textContent = !fit.fits
+        ? "The bed and the table can’t both go there."
+        : fit.clear
+          ? "The doorway is clear."
+          : (bed === "door" ? "The bed" : "The table") + " is next to the door. The doorway is blocked.";
+      plan.setAttribute("aria-label", "A bedroom plan. " + status.textContent);
+      plan.innerHTML =
+        '<rect x="20" y="20" width="440" height="260" fill="#fffaf0" stroke="#17344a" stroke-width="8"/>' +
+        '<rect x="160" y="14" width="160" height="12" fill="#9ed3e6"/><text x="240" y="50" font-size="18" text-anchor="middle" fill="#17344a">Window</text>' +
+        '<rect x="24" y="272" width="80" height="16" fill="#fffaf0"/><path d="M24 280A80 80 0 0 1 104 200" fill="none" stroke="#17344a" stroke-width="3" stroke-dasharray="6 6"/>' +
+        `<path d="M64 276V230" stroke="${fit.clear && fit.fits ? "#1f7a4d" : "#c62f2f"}" stroke-width="10" stroke-linecap="round"/>` +
+        thing(table, 110, 56, "#d9b27c", "Table") +
+        (bed === table ? "" : thing(bed, 100, 90, "#9fc3e8", "Bed")) +
+        '<text x="64" y="300" font-size="18" text-anchor="middle" fill="#17344a">Door</text>';
+    }
+    for (const [key, label] of [
+      ["bed", "The bed"],
+      ["table", "The work table"]
+    ]) {
+      const field = el("label", label, "vs-field"),
+        select = el("select");
+      for (const [id, name] of H.spots) select.append(new Option(name, id));
+      select.value = choice[key];
+      select.addEventListener("change", () => {
+        choice[key] = select.value;
+        update();
+      });
+      field.append(select);
+      fields.append(field);
+    }
+    update();
+    page.replaceChildren(
+      h,
+      el("p", "A sample bedroom. Try different places for the bed and the work table."),
+      fields,
+      plan,
+      status,
       button("Back to the homes", () => homes())
     );
     h.focus();

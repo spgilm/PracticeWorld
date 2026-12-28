@@ -63,3 +63,27 @@ test("a meeting has one idea on each page, and promises are cleaned",()=>{
   assert.deepEqual(plan.promises,[{who:"Dana",what:"Call the bus",by:"2027-01-05",done:true},{who:"",what:"x",by:"",done:false}]);
   assert.deepEqual(M.slides(plan).map(s=>s[0]),["Welcome","About me","Goal 1 of 2","Goal 2 of 2","Your turn"]);
 });
+test("choosing where I live: the trip to work, a question at a viewing, bills, a room plan and a second visit (556–560)",()=>{
+  const T=require("../src/travel.js"), home=id=>H.find(id);
+  // 556: the same job, and only one home needs a change of bus.
+  const trips=H.homes.map(h=>H.commute(h,T));
+  assert.deepEqual(trips.map(t=>t.change),[null,"Town Square",null]);
+  assert.ok(trips[1].minutes>trips[0].minutes);
+  // 557: an unknown fact stays unknown until asked, and asking changes that home only.
+  assert.equal(H.fact(home("alone"),"pets")[0],"unknown");
+  assert.deepEqual(H.fact(home("alone"),"pets",["pets"]),home("alone").facts.pets);
+  assert.equal(H.fact(home("roommate"),"pets")[0],"no");
+  assert.equal(H.cards(home("alone"),["pets"])[0][1],"Not known yet. Ask at a viewing.");
+  // 558: a bed or table next to the door blocks it; two things can’t share a spot.
+  assert.deepEqual(H.layout("wall","window"),{fits:true,clear:true});
+  assert.equal(H.layout("door","window").clear,false);
+  assert.equal(H.layout("wall","door").clear,false);
+  assert.equal(H.layout("wall","wall").fits,false);
+  // 559: the same month for both listings, with bills nobody knows yet listed apart.
+  assert.deepEqual(H.monthly(home("alone"),false),{total:850,unknown:["internet"]});
+  assert.deepEqual(H.monthly(home("alone"),true),{total:895,unknown:["internet"]});
+  assert.deepEqual(H.monthly(home("roommate"),true),{total:530,unknown:[]});
+  assert.equal(H.monthly(home("shared"),true),null);
+  // 560: an evening visit for every home, kept apart from the first look.
+  for(const h of H.homes){ assert.ok(H.evening[h.id]); assert.notEqual(H.evening[h.id],h.about); }
+});
