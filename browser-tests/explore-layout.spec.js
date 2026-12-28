@@ -29,13 +29,45 @@ test("the town page reads top to bottom in clear sections",async({page})=>{
   await expect(page.locator(".explore-do .explore-place-grid").getByRole("button",{name:"Walkable downtown"})).toBeVisible();
 });
 
-test("the staff residence keeps the hero and the map",async({page})=>{
+/** The staff tile starts loading townWalk. A click can finish before the room is drawn. */
+async function openResidence(page){
   await page.goto(url);
   await press(page,"For staff and supporters");
   const residence=page.getByRole("button",{name:"Explore the staff residence"});
   await page.getByText("See more",{exact:true}).click();
   if(!(await residence.isVisible()))await page.locator("summary",{hasText:"Staff training"}).click();
   await residence.click();
-  expect(await order(page)).toEqual(["explore-hero","explore-go"]);
+}
+
+/** Read the exact section order once this room and its map are actually visible. */
+async function checkResidence(page){
+  await expect(page.locator("#screen-title")).toHaveText("Staff residence · Explore");
   await expect(page.getByRole("heading",{name:"Go somewhere"})).toBeVisible();
+  expect(await order(page)).toEqual(["explore-hero","explore-go"]);
+  await expect(page.locator(".explore-go .explore-map .map-tile").first()).toBeVisible();
+}
+
+test("the staff residence keeps the hero and the map",async({page})=>{
+  await openResidence(page);
+  await checkResidence(page);
+});
+
+test.describe("a slow first visit to the residence",()=>{
+  test.use({serviceWorkers:"block"});
+  test("the staff map arrives after the town files, with no second tap",async({page})=>{
+    const files=["src/bundles/townWalk.js",...require("../src/loader.js").lazy.townWalk];
+    let release;
+    const ready=new Promise(resolve=>{ release=resolve; });
+    await page.route(url=>files.some(file=>url.pathname.endsWith("/"+file)),async route=>{
+      await ready;
+      await route.continue();
+    });
+    try{
+      await openResidence(page);
+      await expect(page.locator(".loading-note")).toBeVisible();
+      expect(await order(page)).toEqual([]);
+    }finally{ release(); }
+    await checkResidence(page);
+    await expect(page.locator(".loading-note")).toHaveCount(0);
+  });
 });

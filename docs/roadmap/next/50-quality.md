@@ -22,35 +22,51 @@ Use fictional fixtures in Actions. Keep real people’s observations on paper. R
 
 [look.js](../../../scripts/look.js) · [draw-steps.js](../../../scripts/draw-steps.js) · [routes.js](../../../browser-tests/routes.js)
 
-- [ ] **986. Replay the route from a picture.** Include the public route, authored action IDs and display settings in Look’s report. A reviewer can reproduce it without private input.
-- [ ] **987. An old copy stays pending.** Look already writes the live site’s own build beside each picture (`scripts/look.js`). Let a request name the revision it expects, and label the picture pending when the build differs, so an old copy can’t count as live evidence. *Rewritten December 27: Look already shows which build it saw.*
-- [ ] **988. Find a clipped word.** Report a choice split inside a word at a narrow width alongside the full label and route. Deliberate line breaks between words pass.
-- [ ] **989. Catch focus that disappears.** Record the active control after each keyboard step. Report a focus change to the document body while an answer is still available.
-- [ ] **990. Compare two mobility views.** Pair standing and seated pictures for the same state and flag a changed or missing action. Intentional visual differences remain reviewable.
+- [x] **986. Replay the route from a picture.** Include the public route, authored action IDs and display settings in Look’s report. A reviewer can reproduce it without private input.
+- [x] **987. An old copy stays pending.** Look already writes the live site’s own build beside each picture (`scripts/look.js`). Let a request name the revision it expects, and label the picture pending when the build differs, so an old copy can’t count as live evidence. *Rewritten December 27: Look already shows which build it saw.*
+- [x] **988. Find a clipped word.** Report a choice split inside a word at a narrow width alongside the full label and route. Deliberate line breaks between words pass.
+- [x] **989. Catch focus that disappears.** Record the active control after each keyboard step. Report a focus change to the document body while an answer is still available.
+- [x] **990. Compare two mobility views.** Pair standing and seated pictures for the same state and flag a changed or missing action. Intentional visual differences remain reviewable.
 
 ## Keeping the story honest
 
 [scenario-audit.js](../../../scripts/scenario-audit.js) · [scenario-catalog.js](../../../scripts/scenario-catalog.js) · [story-looks.js](../../../src/story-looks.js) · [walk-first.js](../../../src/walk-first.js)
 
-- [ ] **991. A trail to a questionable fact.** Link a consequential claim to its source, scenario step and second reading. Editing the claim makes the old reading visibly stale.
-- [ ] **992. Find the shortest way to a problem.** For an unreachable or contradictory outcome, report the nearest reachable choice path and the condition preventing the next step.
-- [ ] **993. Catch a stale activity link.** Report a course whose optional walk still opens a trip but points at a different round after reordering. Check stable meaning alongside position.
-- [ ] **994. Follow an unanswered question.** Mark an unresolved story fact and report a later line claiming it was settled without an intervening decision.
+- [x] **991. A trail to a questionable fact.** Link a consequential claim to its source, scenario step and second reading. Editing the claim makes the old reading visibly stale.
+- [x] **992. Find the shortest way to a problem.** For an unreachable or contradictory outcome, report the nearest reachable choice path and the condition preventing the next step.
+- [x] **993. Catch a stale activity link.** Report a course whose optional walk still opens a trip but points at a different round after reordering. Check stable meaning alongside position.
+- [x] **994. Follow an unanswered question.** Mark an unresolved story fact and report a later line claiming it was settled without an intervening decision.
 - [ ] **995. Compare the picture and the ending.** Flag an authored ending that says someone is in the water while its declared scene is still the desk. Allow a clearly labeled earlier moment.
 
 ## Performance and preservation
 
 [startup-report.js](../../../scripts/startup-report.js) · [module-map.js](../../../scripts/module-map.js) · [budgets.json](../../../scripts/budgets.json) · [topics.js](../../../src/topics.js)
 
-- [ ] **996. Time to the first useful trip action.** Measure from a search result to an operable picture target in a trip across repeated cold and warm visits. Exclude loading placeholders.
-- [ ] **997. Time to return to Talk.** Measure a complete activity-to-Talk-to-activity trip under the same slow-device settings. Flag a lost choice separately from latency.
-- [ ] **998. Show what a new dependency costs.** For a changed group, report added compressed bytes including transitive dependencies once each. Keep the existing budget enforcement.
-- [ ] **999. Spot a slow redraw on a long route.** Report the slowest decision and affected controls over a repeatable long path. A blank or unresponsive turn cannot count as a fast sample.
-- [ ] **1000. No activity disappears quietly.** `topics.test.js` already checks that every activity has one place in the menu and that no two share a name, and `doors.test.js` that every door leads to a function. Removing a tile together with its door still passes. Commit a list of today’s activity ids, pages and doors, and fail when one disappears, moves or is renamed without the list changing in the same commit. *Rewritten December 27: the checks for each page exist already.*
+- [x] **996. Time to the first useful trip action.** Measure from a search result to an operable picture target in a trip across repeated cold and warm visits. Exclude loading placeholders.
+- [x] **997. Time to return to Talk.** Measure a complete activity-to-Talk-to-activity trip under the same slow-device settings. Flag a lost choice separately from latency.
+- [x] **998. Show what a new dependency costs.** For a changed group, report added compressed bytes including transitive dependencies once each. Keep the existing budget enforcement.
+- [x] **999. Spot a slow redraw on a long route.** Report the slowest decision and affected controls over a repeatable long path. A blank or unresponsive turn cannot count as a fast sample.
+- [x] **1000. No activity disappears quietly.** `topics.test.js` already checks that every activity has one place in the menu and that no two share a name, and `doors.test.js` that every door leads to a function. Removing a tile together with its door still passes. Commit a list of today’s activity ids, pages and doors, and fail when one disappears, moves or is renamed without the list changing in the same commit. *Rewritten December 27: the checks for each page exist already.*
 
 ## Using the upgrades
 
-**December 27 · ChatGPT.** The [one-sheet try-out](../../Try_it_together.pdf) and [text alternative](../../TRY_IT_SCRIPT.md#short-paper-option-also-in-words) are ready. I inspected the single US Letter page, including the two writing lines, stop and help cues, and all three pictures. No participant session took place. The remaining checks await Actions.
+**December 27 · ChatGPT.** The [one-sheet try-out](../../Try_it_together.pdf) and [text alternative](../../TRY_IT_SCRIPT.md#short-paper-option-also-in-words) are ready. I inspected the single US Letter page, including the two writing lines, stop and help cues, and all three pictures. No participant session took place.
+
+**December 28 · ChatGPT.** The [page 50 changes](https://github.com/spgilm/PracticeWorld/commit/b8c9829) and [Claude's three fixes](https://github.com/spgilm/PracticeWorld/commit/5a2a687) passed [all nine checks](https://github.com/spgilm/PracticeWorld/actions/runs/52202163863). The corrections keep the exact spacing of the menu parser, the cause of a conflicting choice and the site's security policy during timing.
+
+- **986–990.** I read the [six workflow pictures and reports](https://github.com/spgilm/PracticeWorld/blob/dd5bf03876fa068e20478c0684d1d02af551d5ae/docs/live/asked/README.md). At 320 pixels with Larger text, Tab reached Talk in both hall views and on the high-contrast rules sign. In dark mode, Enter on the kite field moved focus to Wait for more wind. Both views of Sofia's note showed the desk and the same actions. The checks also exercise an intentionally split label, a removed focus target, a mismatched build and an incomplete route.
+- **991–994 and 1000.** The [scenario report](https://github.com/spgilm/PracticeWorld/actions/runs/52300827246/artifacts/18051608445) covered 602 source graphs and 602 continuations. Its selected reviews found the original outage wording on all six paths and no false resolution on the late-bus route. The three pool entries identified the desk once and the uncovered lift twice. The [reviewed list](../../ACTIVITIES.md) fixes the names, positions and destinations of 154 menu entries, plus 26 staff starts. Separate examples remove an entry and its door together, change a door argument and reorder the round a course opens.
+- **995.** I found the lift drawing paired with “she waves to you from the water.” Both corrected endings describe Sofia waving by the lift before swimming. The [change](https://github.com/spgilm/PracticeWorld/commit/c06ad82fc7ad9a41363a8af2b94aaf7c3ceb4522) leaves her choice to speak and keep her note intact. I checked the drawings at the lift and reviewed all 38 steps for warnings in each of seven views. The standing, wheelchair, power-chair, walker, guide-dog, board and device runs had no warnings. [The first run](https://github.com/spgilm/PracticeWorld/actions/runs/52300827246/job/161747164530) caught a separate staff residence timing failure. Its test now waits for the visible map heading, checks the same exact section order and exercises a deliberately delayed first visit too. Checks and live pictures are pending.
+- **996–999.** In [one slow-phone pair](https://github.com/spgilm/PracticeWorld/actions/runs/52202163863/job/161426359574), both visits kept all 14 decisions and the same pending choice. The table records that pair only. Comparing the pool change alone with `8a9643c` in the same environment gave 18,920 → 18,924 compressed bytes for first use, including shared groups. Startup was unchanged.
+
+| Time in milliseconds | First visit | Repeat visit |
+| --- | ---: | ---: |
+| Search result to usable picture | 650 | 308 |
+| Open Talk | 136 | 137 |
+| Return to the song choice | 67 | 66 |
+| Slowest redraw, Funny in round 1 | 64 | 67 |
+
+The choices after Funny were `alone`, `nia` and `shake`. These timings describe a simulated phone. They do not establish a speed improvement or measure anyone's communication time.
 
 ### Read a Look report
 
@@ -68,7 +84,7 @@ Read the **scenario-coverage** artifact from the checks. In a blocked graph, `wi
 
 - For The power went out, round 3, the `back` step and `fridge` ending have [a source](https://www.cdc.gov/natural-disasters/response/what-to-do-protect-yourself-during-a-power-outage.html), [the first reading](https://github.com/spgilm/PracticeWorld/blob/379a11037f61fabf6144f3d4eac91ed6676e347e/docs/TOGETHER.md#L35) and [Claude's second reading](https://github.com/spgilm/PracticeWorld/blob/8b1c7715c081f65d5369fa975ca535ec636fdc56/docs/TOGETHER.md#L31). A stale result needs another reading before the reviewed text changes. Check the exact statement and elapsed time on all six paths.
 - In the late-bus follow-up, choosing to wait leaves the replacement route open. Declare the question, the decisions that settle it and the text or outcome that would contradict it. Review runs separately for unanswered and answered paths even at a shared step.
-- In the pool note ending, the picture shows the desk. The words explicitly move forward five minutes. Removing that cue or the pictured note invalidates this earlier moment. A picture still needs a human reader.
+- In the pool note ending, the picture shows the desk. The words explicitly move forward five minutes. In the two endings at the uncovered lift, “Then” separates the wave from the swim. Removing a time cue, the note or the lift invalidates the corresponding earlier moment. These checks cover those three endings. A picture still needs a human reader.
 
 ### Keep the menu and the measures honest
 

@@ -1,12 +1,12 @@
-# The first two changes to try after review
+# The first two changes · original review
 
 [All 500](../../ROADMAP-501-1000.md) · [Getting help on my terms](26-having-a-say.md) · [How to build a trip](../../TOGETHER.md#how-to-build-a-trip)
 
-These are two proposals in existing trips. The reading of jobs 49 and 51 included the rules, artwork and test paths at [9ccd43f](https://github.com/spgilm/PracticeWorld/tree/9ccd43f). The proposed paths below have not been built or played.
+These notes describe jobs 49 and 51 at [9ccd43f](https://github.com/spgilm/PracticeWorld/tree/9ccd43f), before the changes. See [page 26](26-having-a-say.md) for the completed work.
 
 ## 501 · Let me think about the price
 
-**What happens today.** In Getting help → I lost my keys → A locksmith, choose Search → Price? (or Extras?). In [the rules](../../../src/lost-keys.js), both answers go from `price` to `door`. By the time I hear $95, Andre is there asking for ID. The picture and the words make a decision for me.
+**Before the change.** In Getting help → I lost my keys → A locksmith, choose Search → Price? (or Extras?). In [the rules](../../../src/lost-keys.js), both answers go from `price` to `door`. By the time I hear $95, Andre is there asking for ID. The picture and the words make a decision for me.
 
 **Smallest change worth making.** Keep Andre on the phone for one more turn. Show the shop and $95 total together in [the drawing](../../../src/ui-lost-keys.js). Keep the explanation about the night call on the Extras? path. Offer “Come now” and “No thanks” with full accessible labels. Only a deliberate invitation leads to the existing doorstep scene. A refusal ends this call, without implying a second appointment. Keep the existing first and third rounds independent. No new price, ID data, service or real call is needed.
 
@@ -22,7 +22,7 @@ These are two proposals in existing trips. The reading of jobs 49 and 51 include
 
 ## 506 · I can go with Sofia and let her speak
 
-**What happens today.** In Adventures → A day at the pool → Time to go, Get out → Ask Sofia and Get out → Front desk both end at [the same desk options](../../../src/pool-day.js). The player speaks, asks for a manager or shows Sofia’s note. I cannot simply stand by her.
+**Before the change.** In Adventures → A day at the pool → Time to go, Get out → Ask Sofia and Get out → Front desk both end at [the same desk options](../../../src/pool-day.js). The player speaks, asks for a manager or shows Sofia’s note. I cannot simply stand by her.
 
 **Smallest change worth making.** Let Sofia ask for the help she wants. Offer to stay beside her while she speaks for herself, or use existing ways to help at her invitation. Place her beside the desk and point her bubble toward her in [the picture](../../../src/ui-pool-day.js). Do not turn her line into a first-person message card for the player. Preserve the all-out response and all four existing reasons. Do not add a new claim about pool rules.
 
