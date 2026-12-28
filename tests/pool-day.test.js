@@ -67,3 +67,15 @@ test("Sofia waves at the lift before getting into the water (995)",()=>{
     assert.doesNotMatch(view(ending).words,/from the water/);
   }
 });
+test("Sofia's writing has a close view only once she has handed it over herself",()=>{
+  const steps=require("../scripts/draw-steps.js").walk("poolDay"), near=steps.filter(s=>s.near);
+  const lines=(art,size)=>[...art.matchAll(new RegExp('font-size="'+size+'"[^>]*>([^<]+)<',"g"))].map(m=>m[1]);
+  assert.equal(near.length,2);
+  for(const s of near){
+    assert.match(s.words,/hands the worker her note herself|writes on the desk’s form/);
+    assert.equal(lines(s.art,16).length,3);
+    assert.deepEqual(lines(s.near,44),lines(s.art,16));
+  }
+  // When she keeps her note, or speaks for herself, there is nothing to show up close.
+  for(const s of steps.filter(s=>/I’ll keep it|Sofia says, “The lift should be ready/.test(s.words))) assert.equal(s.near,undefined,s.words);
+});

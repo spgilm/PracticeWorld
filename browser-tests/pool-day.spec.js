@@ -55,3 +55,21 @@ test("Sofia waves at the lift before she swims, by keyboard and touch (995)",asy
   await expect(say).toContainText("Sofia waves to you by the lift. Then you swim together.");
   await expect(screen.locator(".hobby-stage svg").first()).toHaveAttribute("aria-label",/by the lift\. Then you swim together/);
 });
+test("Sofia's note can be read up close, only once she has shown it",async({page})=>{
+  const {tap,say,screen}=await openTrip(page,"pool-day","openPoolDay"), close=screen.getByRole("button",{name:"Close view"});
+  const picture=screen.locator(".hobby-stage svg").first();
+  await tap("stall read steps next move swim wall break next out steps sofia note");
+  await expect(say).toContainText("I’ll keep it");
+  await expect(close).toBeHidden();
+  await tap("bench");
+  await expect(close).toBeHidden();
+  // The last round starts again from the first.
+  await tap("next stall read steps next move swim wall break next out lift desk note");
+  await expect(say).toContainText("hands the worker her note herself");
+  await close.tap();
+  await expect(close).toHaveAttribute("aria-pressed","true");
+  await expect(picture).toHaveAttribute("aria-label",/Close view\.$/);
+  await expect(picture.locator('text[font-size="44"]')).toHaveText(["The pool lift should be","ready while the pool","is open. – Sofia"]);
+  await close.tap();
+  await expect(picture.locator('text[font-size="44"]')).toHaveCount(0);
+});

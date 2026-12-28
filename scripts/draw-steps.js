@@ -817,14 +817,13 @@ function stillCalling(step) {
 /** What someone would notice: too small for a finger, outside the picture, or two labels on top of each other. */
 function problems(step) {
   const found = [
-      ...missingPeople(step),
-      ...unseenSpeakers(step),
+      // A close view shows a thing, such as a note. Who is there and who speaks is checked in the room view.
+      ...(step.closeView ? [] : [...missingPeople(step), ...unseenSpeakers(step)]),
       ...acrossTheLap(step),
       ...coveredFaces(step),
       ...crowding(step),
       ...countedProps(step),
-      ...stillCalling(step),
-      ...callers(step)
+      ...(step.closeView ? [] : [...stillCalling(step), ...callers(step)])
     ],
     labels = step.targets.map(t => [t.name, labelBox(t)]).filter(([, box]) => box);
   // A close view of the counter shows things, not the player. It is checked with the same answers (895).

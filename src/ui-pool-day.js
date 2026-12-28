@@ -177,27 +177,9 @@ function openPoolDay(round) {
     if (step === "desk") return desk() + me(110) + friend("Sofia", 270);
     if (step === "later")
       return desk() + me(110) + friend("Sofia", 270) + sign("Manager back at 4", sheet(330, 40, 170, 70, words(415, 84, "Back at 4", 26)));
-    if (ending === "other")
-      return (
-        desk() +
-        me(110) +
-        friend("Sofia", 270, "wave") +
-        rect(296, 24, 204, 104, paper, 10) +
-        words(398, 60, "The pool lift was", 16) +
-        words(398, 84, "covered while the", 16) +
-        words(398, 108, "pool was open. – Sofia", 16)
-      );
+    if (ending === "other") return desk() + me(110) + friend("Sofia", 270, "wave") + paperNote(NOTES.other, 296, 24, 204, 104, 16);
     if (ending === "lead") return desk() + me(110) + friend("Sofia", 270) + says("It should be ready.", 270, 100);
-    if (ending === "note")
-      return (
-        desk() +
-        me(110) +
-        friend("Sofia", 270) +
-        rect(296, 24, 204, 104, paper, 10) +
-        words(398, 60, "The pool lift should be", 16) +
-        words(398, 84, "ready while the pool", 16) +
-        words(398, 108, "is open. – Sofia", 16)
-      );
+    if (ending === "note") return desk() + me(110) + friend("Sofia", 270) + paperNote(NOTES.note, 296, 24, 204, 104, 16);
     return (
       deck() +
       lift(380, false, true) +
@@ -206,8 +188,26 @@ function openPoolDay(round) {
     );
   }
 
+  /** What Sofia wrote: her note for the desk, and the desk's form. The lines are the same up close. */
+  const NOTES = {
+    note: ["The pool lift should be", "ready while the pool", "is open. – Sofia"],
+    other: ["The pool lift was", "covered while the", "pool was open. – Sofia"]
+  };
+  /** A sheet of paper with Sofia's lines on it, at any size. */
+  const paperNote = (lines, x, y, w, h, size) =>
+    rect(x, y, w, h, paper, size * 0.6) + lines.map((line, i) => words(x + w / 2, y + h * (0.34 + 0.23 * i), line, size)).join("");
+  /**
+   * A close view of what Sofia chose to hand over, so the writing can be read on a small screen. It is only offered when she
+   * has shown it herself: her note, or the desk's form she filled in.
+   */
+  const closeNote = ({ step, ending }) =>
+    step === "done" && NOTES[ending]
+      ? rect(0, 0, 720, 436, "#cfe3ea") + rect(52, 26, 616, 308, ink, 18) + paperNote(NOTES[ending], 60, 34, 600, 292, 44)
+      : "";
+
   hobbyPlay.conversation({
     id: "pool-day",
+    near: closeNote,
     title: "A day at the pool",
     round,
     trip: poolDayTrip,
