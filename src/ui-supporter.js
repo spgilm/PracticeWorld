@@ -3,7 +3,9 @@ function goalLinkButtons(goal) {
   const box = el("div", undefined, "goal-links");
   const games = { memory: openMemoryGame, find: openFindGame, route: openRouteGame, sort: openSortGame, lemonade: openLemonadeStand };
   const close = () => document.querySelector("dialog.goals[open]")?.close();
+  // For each kind of link the goal has (stories, places, games and more), a button to each one.
   for (const [kind, ids] of Object.entries(goal.links))
+    // One link: its words and what it opens.
     for (const id of ids) {
       let label = null,
         run = null;
@@ -11,12 +13,14 @@ function goalLinkButtons(goal) {
         const s = jobCommunity.stories.find(x => x.id === id);
         if (s) {
           label = s.title;
+          /** Closes the goals and opens the story. */
           run = () => {
             close();
             openSkillsPractice(id);
           };
         } else if (id === "pet-vet") {
           label = "A visit to the vet";
+          /** Closes the goals and opens the vet visit. */
           run = () => {
             close();
             openVetVisit();
@@ -26,6 +30,7 @@ function goalLinkButtons(goal) {
         const e = townEvents.events.find(ev => ev.stories.some(s => s.id === id));
         if (e) {
           label = e.stories.find(s => s.id === id).title + " (" + e.title + ")";
+          /** Closes the goals and opens the event. */
           run = () => {
             close();
             openTownEvent(e.id);
@@ -35,6 +40,7 @@ function goalLinkButtons(goal) {
         const a = dayKit.find(id);
         if (a) {
           label = a.label + " (add to My day)";
+          /** Adds the routine to My day. */
           run = () => {
             dayWorkspace.addToDay(id);
             announce(a.label + " is on your day.");
@@ -43,12 +49,14 @@ function goalLinkButtons(goal) {
       } else if (kind === "game") {
         if (games[id]) {
           label = playCorner.tiles.find(t => t.id === id)?.label || id;
+          /** Closes the goals and opens the game. */
           run = () => {
             close();
             games[id]();
           };
         } else if (dayKit.practiceTargets.includes(id)) {
           label = (dayKit.games.find(x => x[0] === id) || [id, id])[1];
+          /** Closes the goals and opens the game. */
           run = () => {
             close();
             launchPractice(id);
@@ -58,6 +66,7 @@ function goalLinkButtons(goal) {
         const c = dayKit.catalog.find(x => x[0] === id);
         if (c) {
           label = c[1];
+          /** Closes the goals and opens the place. */
           run = () => {
             close();
             launchPractice(id);
@@ -67,6 +76,7 @@ function goalLinkButtons(goal) {
         const arc = storyChapters.arcOf(id);
         if (arc) {
           label = arc.title + " (story chapters)";
+          /** Closes the goals and opens the story chapters. */
           run = () => {
             close();
             openChapters(id);
@@ -90,6 +100,7 @@ function openGoals() {
     const mine = el("section", undefined, "goals-mine");
     mine.append(el("h3", "Working on"));
     if (!chosen.length) mine.append(el("p", "Pick up to " + goalLibrary.MAX + " goals from the pictures below.", "vs-note"));
+    // A card for each goal being worked on, with how often it was practiced and its links.
     for (const id of chosen) {
       const goal = goalLibrary.find(id),
         n = goalLibrary.practiceCount(goal, log);
@@ -99,6 +110,7 @@ function openGoals() {
         el("h4", goal.title),
         el("p", n ? "Practiced " + n + " time" + (n === 1 ? "" : "s") + "." : "Not practiced yet. Try one of these:", "goal-count"),
         goalLinkButtons(goal),
+        /** Stops working on this goal. */
         button("Stop working on this goal", () => {
           goalLibrary.save(chosen.filter(x => x !== id));
           draw();
@@ -111,10 +123,12 @@ function openGoals() {
     const full = chosen.length >= goalLibrary.MAX;
     if (full) pick.append(el("p", "You have " + goalLibrary.MAX + " goals. Take one off to pick another.", "vs-note"));
     const grid = el("div", undefined, "goal-grid");
+    // A picture button for each goal, pressed if chosen.
     for (const goal of goalLibrary.goals) {
       const on = chosen.includes(goal.id);
       const b = button(
         "",
+        /** Chooses this goal, or stops it, and keeps the focus on it. */
         () => {
           goalLibrary.save(on ? chosen.filter(x => x !== goal.id) : [...chosen, goal.id]);
           draw();
@@ -147,6 +161,7 @@ function holdToOpen(label, open) {
     if (timer) return;
     hold.classList.add("is-holding");
     note.textContent = "Keep holding…";
+    /** After three seconds, closes this and opens what was held for. */
     timer = setTimeout(() => {
       timer = null;
       dialog.close();
@@ -164,18 +179,21 @@ function holdToOpen(label, open) {
   hold.addEventListener("pointerdown", start);
   hold.addEventListener("pointerup", stop);
   hold.addEventListener("pointerleave", stop);
+  /** Space or Enter held down counts as holding. */
   hold.addEventListener("keydown", e => {
     if ((e.key === " " || e.key === "Enter") && !e.repeat) {
       e.preventDefault();
       start();
     }
   });
+  /** Letting go of Space or Enter stops the hold. */
   hold.addEventListener("keyup", e => {
     if (e.key === " " || e.key === "Enter") stop();
   });
   dialog.append(note, hold);
   hold.focus();
 }
+/** Opens the supporter view after a three-second hold. */
 function openSupporterView() {
   holdToOpen("Open the supporter view", showSupporterView);
 }
@@ -184,6 +202,7 @@ function showSupporterView() {
   const NOTES = "practiceworld.supporter-notes.v1";
   const dialog = dayWorkspace.open("Supporter view", { tools: false });
   dialog.classList.add("supporter-view");
+  /** The name of the player on this device, if there is one. */
   const who = (() => {
     try {
       return playerProfiles.label(playerProfiles.active(localStorage));
@@ -203,6 +222,7 @@ function showSupporterView() {
   const head = el("tr");
   head.append(el("th", "Week of"), ...areas.map(a => el("th", a)), el("th", "Total"));
   table.append(head);
+  // A row for each of the last four weeks: how often each kind of practice happened, and the total.
   for (const w of weeks) {
     const tr = el("tr");
     const [y, m, d] = w.week.split("-").map(Number);
@@ -231,6 +251,7 @@ function showSupporterView() {
               ? townEvents.find(e.id)?.title || e.id
               : e.id;
   const list = el("ul", undefined, "supporter-recent");
+  // Each recent practice, with its date.
   for (const e of recent) list.append(el("li", activityLog.areas[e.type] + ": " + names(e) + " (" + e.date + ")"));
   const goals = goalLibrary.load().map(goalLibrary.find);
   const goalBox = el("section");
@@ -238,6 +259,7 @@ function showSupporterView() {
     el("h3", "Goals"),
     goals.length ? el("ul", undefined, "supporter-goals") : el("p", "No picture goals picked yet.", "vs-note")
   );
+  // Each goal, with how often it was practiced.
   for (const g of goals)
     goalBox.querySelector("ul")?.append(el("li", g.title + ": practiced " + goalLibrary.practiceCount(g, activityLog.load()) + " times"));
   const stickers = el(
@@ -252,6 +274,7 @@ function showSupporterView() {
   try {
     notes.value = localStorage.getItem(NOTES) || "";
   } catch {}
+  /** Saves the supporter's notes as they are typed, on this device only. */
   notes.addEventListener("input", () => {
     try {
       localStorage.setItem(NOTES, notes.value);
@@ -263,6 +286,7 @@ function showSupporterView() {
   box.type = "checkbox";
   box.id = "supporter-lock";
   box.checked = practiceDisplay.isLocked();
+  /** Locks or unlocks the setup. */
   box.onchange = () => {
     practiceDisplay.setLocked(box.checked);
     announce(box.checked ? "Setup is locked." : "Setup is unlocked.");
@@ -270,6 +294,7 @@ function showSupporterView() {
   lock.prepend(box);
   const tools = el("div", undefined, "day-actions");
   tools.append(
+    /** Prints the weekly summary, the goals and the stickers. */
     button("Print summary", () =>
       printSheet("Practice summary" + (who ? " for " + who : ""), [
         summary.cloneNode(true),
@@ -277,6 +302,7 @@ function showSupporterView() {
         stickers.cloneNode(true)
       ])
     ),
+    /** Closes this and opens the goals. */
     button("Open goals", () => {
       dialog.close();
       openGoals();

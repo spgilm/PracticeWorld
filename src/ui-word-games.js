@@ -8,16 +8,19 @@ function openWordGames() {
     game = "match";
   const short = readingLevel.current() === "short",
     seed = () => Math.floor(Math.random() * 1000);
+  /** A heading that can take the focus. */
   const title = t => {
       const h = el("h3", t);
       h.tabIndex = -1;
       return h;
     },
+    /** A note that a screen reader reads when it changes. */
     status = () => {
       const p = el("p", undefined, "lesson-feedback");
       p.setAttribute("role", "status");
       return p;
     };
+  /** An emoji only for looking at; a screen reader skips it. */
   const pic = (emoji, cls) => {
     const s = el("span", emoji, cls);
     s.setAttribute("aria-hidden", "true");
@@ -60,6 +63,7 @@ function openWordGames() {
         h = title("Which word? " + (i + 1) + " of " + rounds.length),
         say = status(),
         list = el("div", undefined, "word-choices");
+      // A button for each word to choose from.
       for (const o of r.options)
         list.append(
           /** A word choice: the right one is read aloud and the game goes on. */
@@ -67,6 +71,7 @@ function openWordGames() {
             if (o === r.word) {
               say.textContent = "Yes! " + o + ".";
               practiceAudio.readAuthored?.(o);
+              // Once right, no other word can be pressed.
               for (const b of list.children) b.disabled = true;
               const n = button(i < rounds.length - 1 ? "Next" : "Finish", () => ask(i + 1), "vs-primary");
               say.after(n);
@@ -101,6 +106,7 @@ function openWordGames() {
         p = el("div", r.pic, "word-picture");
       p.setAttribute("role", "img");
       p.setAttribute("aria-label", "A picture. Press “Hear the word” to hear its name.");
+      // A button for each letter to choose from.
       for (const o of r.options)
         list.append(
           /** A letter choice: a wrong letter says to listen again. */
@@ -110,6 +116,7 @@ function openWordGames() {
               return;
             }
             say.textContent = "Yes. “" + r.word + "” starts with " + o + ".";
+            // Once right, no other letter can be pressed.
             for (const b of list.children) b.disabled = true;
             const n = button(i < rounds.length - 1 ? "Next" : "Finish", () => ask(i + 1), "vs-primary");
             say.after(n);
@@ -121,6 +128,7 @@ function openWordGames() {
         h,
         p,
         authoredLineButton("Hear the word", () => r.word),
+        /** Shows the word written out. */
         button("Show me the word", () => {
           say.textContent = r.word;
         }),
@@ -140,10 +148,13 @@ function openWordGames() {
         h = title("Which one doesn’t belong? " + (i + 1) + " of " + rounds.length),
         say = status(),
         list = el("div", undefined, "odd-choices");
+      // A button for each picture; one doesn't belong with the others.
       for (const o of r.options) {
+        /** The one that doesn't belong: says why and offers Next. Another: says to try again. */
         const b = button("", () => {
           if (o.name === r.answer) {
             say.textContent = "Yes. " + r.why;
+            // Once right, no other can be pressed.
             for (const x of list.children) x.disabled = true;
             const n = button(i < rounds.length - 1 ? "Next" : "Finish", () => ask(i + 1), "vs-primary");
             say.after(n);
@@ -157,6 +168,7 @@ function openWordGames() {
         h,
         list,
         say,
+        /** Says what three of them have in common. */
         button("Give me a hint", () => {
           say.textContent = "Three of them are " + r.group + ".";
         })
@@ -174,16 +186,20 @@ function openWordGames() {
       inputs = {};
     let at = c.entries[0];
     const name = e => e.number + " " + e.dir,
+      /** The letters typed in a word so far, with _ for an empty box. */
       word = e =>
         W.cellsOf(e)
           .map(k => inputs[k].value.toLowerCase() || "_")
           .join(""),
       right = e => word(e) === e.word;
     const starts = {};
+    // Each word's number goes in its first box.
     for (const e of c.entries) starts[W.cellsOf(e)[0]] = e.number;
     table.append(el("caption", "Type one letter in each box", "visually-hidden"));
+    // A row of the crossword at a time.
     for (let y = 0; y < c.down; y++) {
       const tr = el("tr");
+      // A box for each letter, or a dark square where there is none.
       for (let x = 0; x < c.across; x++) {
         const k = x + "," + y,
           td = el("td");
@@ -200,11 +216,13 @@ function openWordGames() {
             "aria-label",
             of.map(e => name(e) + ", letter " + (W.cellsOf(e).indexOf(k) + 1) + " of " + e.word.length).join(". ")
           );
+          /** Moving into a box picks its word, if it isn't one of this box's words already. */
           i.addEventListener("focus", () => {
             if (!of.includes(at)) at = of[0];
             paint();
             i.select();
           });
+          /** Keeps one capital letter and moves on to the next box of the word. */
           i.addEventListener("input", () => {
             i.value = i.value
               .replace(/[^a-z]/gi, "")
@@ -216,6 +234,7 @@ function openWordGames() {
             }
             check();
           });
+          /** Arrow keys move between boxes; Backspace in an empty box goes back one. */
           i.addEventListener("keydown", e => {
             const [dx, dy] = { ArrowRight: [1, 0], ArrowLeft: [-1, 0], ArrowDown: [0, 1], ArrowUp: [0, -1] }[e.key] || [];
             if (dx !== undefined) {
@@ -234,10 +253,12 @@ function openWordGames() {
       table.append(tr);
     }
     const rows = new Map();
+    // A button for each clue, which goes to its first empty box.
     for (const e of c.entries) {
       const li = el("li"),
         b = button(
           "",
+          /** Goes to this clue's first empty box. */
           () => {
             at = e;
             paint();
@@ -256,7 +277,9 @@ function openWordGames() {
     /** Marks the word being filled in and the ones that are right. */
     function paint() {
       const now = new Set(W.cellsOf(at));
+      // The boxes of the word being filled in are marked.
       for (const [k, i] of Object.entries(inputs)) i.classList.toggle("is-now", now.has(k));
+      // Each clue: marked if being filled in, and if right.
       for (const [e, b] of rows) {
         b.classList.toggle("is-now", e === at);
         b.classList.toggle("is-right", right(e));
@@ -283,6 +306,7 @@ function openWordGames() {
     }
     const tools = el("div", undefined, "day-actions");
     tools.append(
+      /** Fills in the first wrong or empty letter of this word. */
       button("Give me one letter", () => {
         const k = W.cellsOf(at).find((k, i) => inputs[k].value.toLowerCase() !== at.word[i]);
         if (!k) {
@@ -309,6 +333,7 @@ function openWordGames() {
         ["odd", "Odd one out"]
       ],
       "match",
+      /** Starts the game chosen. */
       key => {
         game = key;
         games[key]();
