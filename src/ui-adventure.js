@@ -104,7 +104,8 @@ function renderAdventure() {
       ["Continue adventure", "next"],
       ["Change my choice", "change"]
     ]) {
-      const b = button(label, () => act(type), "primary");
+      // Going on is the one filled button. Changing my mind is a light one beside it.
+      const b = button(label, () => act(type), type === "next" ? "primary" : undefined);
       b.dataset.scan = "true";
       board.append(b);
     }

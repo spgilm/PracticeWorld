@@ -32,6 +32,7 @@ Every screen uses the shared values in `12-one-look.css`. [The design](superpowe
 - **`12-one-look.css` never uses `!important` and never names a theme.** High contrast wins with `!important`, and the dark theme skips any rule that names a theme. Calm changes the values instead (`html.theme-calm{--look-main:…}`).
 - **The page color is written out** (`#f7f5f0`, not a variable), so the dark theme turns it into its page color.
 - **No color because of a place in the row.** Three answers are the same kind of thing, so they look the same. Talk board words keep theirs, because those group words by kind.
+- **A button that can't be pressed** is white with a dashed edge, except on a game board (`.checkers-board`, `.pairs-board`, `.jigsaw-board`), where it is part of the picture. A new board with real buttons in it goes on that list in `12-one-look.css`.
 - **What keeps its own colors:** drawings, game boards and pieces, play money, receipts and other paper props, toy phones, emergency red, the read-aloud highlight and the tour's orange ring.
 - **The older names** (`--ink`, `--muted`, `--sea`, `--pw-…`, `--world-ink`) hold the same values as the `--look-` ones. Use the `--look-` names in new rules.
 - `tests/one-look.test.js` checks the values, their contrast and these rules, and `tests/dark-theme.test.js` checks every words-and-fill pair in the dark theme too.

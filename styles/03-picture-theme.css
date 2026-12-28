@@ -481,7 +481,7 @@ body.text-first .lessons .lesson-entry {min-height:54px}
  .avatar-studio .avatar-editor-tabs button {min-height:46px}
 }
 @media(max-height:520px){.avatar-mirror{position:static}}
-.story-stage {display:grid;grid-template-columns:1fr 1fr;align-items:center;background:#edf4f6;border-radius:var(--look-radius);overflow:hidden;margin:12px 0}
+.story-stage {display:grid;grid-template-columns:1fr 1fr;align-items:center;background:var(--look-paper);border-radius:var(--look-radius);overflow:hidden;margin:12px 0}
 .story-stage>div:last-child {padding:clamp(12px,2vw,26px)}
 .story-stage h3 {line-height:1.36;margin:0 0 14px}
 .story-stage .avatar-location-preview {border:0;border-radius:0;margin:0;height:clamp(170px,24vw,255px);min-height:0}

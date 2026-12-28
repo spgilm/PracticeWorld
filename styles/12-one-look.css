@@ -86,8 +86,9 @@ body:not(.high-contrast-play) .vs-page button.vs-done:not(:disabled){
  border-color:var(--look-line);
  color:var(--look-ink);
 }
-/* Can't be pressed now: still easy to read, with a dashed edge instead of a faded one. */
-body:not(.high-contrast-play) :is(button,button.primary,button.vs-primary,.vs-page button.vs-primary,dialog.pw-workspace button.vs-primary):disabled{
+/* Can't be pressed now: still easy to read, with a dashed edge instead of a faded one.
+   Not on a game board: there a square or a card that can't be pressed is still part of the picture. */
+body:not(.high-contrast-play) :is(button,button.primary,button.vs-primary,.vs-page button.vs-primary,dialog.pw-workspace button.vs-primary):disabled:not(.checkers-board *,.pairs-board *,.jigsaw-board *){
  opacity:1;
  background:var(--look-surface);
  border:2px dashed var(--look-line);

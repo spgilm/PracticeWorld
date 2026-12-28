@@ -248,3 +248,12 @@ test("one focus ring: every ring that names a color uses the shared one, except 
 test("words sit in the middle of a button, unless a row says otherwise",()=>{
   assert.match(rules.find(([s,b])=>s==="button"&&/text-align/.test(b))[1],/text-align:center/);
 });
+
+test("a game board keeps its squares when they can't be pressed",()=>{
+  // The dashed white look for a button that can't be pressed once painted over the dark squares of the checkers board.
+  const off=rules.filter(([s,b])=>/:disabled(?![,)])/.test(s)&&/dashed/.test(b));
+  assert.equal(off.length,1);
+  for(const board of [".checkers-board",".pairs-board",".jigsaw-board"]) assert.ok(off[0][0].includes(board+" *"),board);
+  const square=everyRule.find(([s])=>s===".pw-workspace .checkers-board button");
+  assert.match(square[1],/background:#7d5a43/);
+});

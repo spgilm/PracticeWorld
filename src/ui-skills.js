@@ -308,8 +308,7 @@ function renderHands(p, kind, s) {
         document.getElementById("audio-auto").checked = true;
         globalThis.practiceAudio?.showListen();
         skillAct("toggle");
-      },
-      "primary"
+      }
     );
     visualKit.decorate(play, "🔊");
     box.append(play);
@@ -361,10 +360,10 @@ function renderSkillHelper(p, kind, s) {
         focusTitle();
         if (document.getElementById("audio-auto").checked)
           practiceAudio.readAuthored(helper.reply, { character: helper.person, tone: characterKit.tone(helper) });
-      },
-      "primary"
+      }
     );
     visualKit.decorate(b, "💬");
+    // A light button, so the person stands out. The one filled button here is the next step of the activity.
     b.classList.add("avatar-partner-launch");
     b.prepend(characterIllustration(d.person, "listening"));
     section.append(b);

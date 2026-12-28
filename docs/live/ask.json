@@ -1,14 +1,10 @@
 [
-  {"picture":"town-explore","open":"town:street"},
-  {"picture":"downtown","open":"in:openDowntown:"},
-  {"picture":"cafe-chat","open":"in:openLearnerChat:cafe"},
-  {"picture":"day-change","open":"fn:openMyDay","press":["Change my day"]},
-  {"picture":"interview","open":"fn:openInterviewStudio"},
-  {"picture":"story","open":"in:openSkillsPractice:skill-first-day"},
-  {"picture":"homes-dark","open":"deep:kit-compare","dark":true},
-  {"picture":"town-dark","open":"town:street","dark":true},
-  {"picture":"money-wide","open":"fn:openMoneyPractice","width":1280,"height":900},
-  {"picture":"academy-wide","open":"academy","width":1280,"height":900},
-  {"picture":"day-wide","open":"fn:openMyDay","width":1280,"height":900},
-  {"picture":"recipe","open":"in:openRecipes:sandwich"}
+  {"picture":"checkers","open":"in:openTogether:checkers"},
+  {"picture":"checkers-dark","open":"in:openTogether:checkers","dark":true},
+  {"picture":"pairs","open":"in:openTogether:pairs","press":[".pairs-board button:nth-child(1)",".pairs-board button:nth-child(2)"]},
+  {"picture":"jigsaw","open":"tile:jigsaw","press":["Main Street"]},
+  {"picture":"tidy","open":"in:openDaily:tidy","height":1300},
+  {"picture":"picnic","open":"adventure:picnic:response","height":1000},
+  {"picture":"calm-plan","open":"fn:openCalmPlan"},
+  {"picture":"everything","open":"page:everything","height":1600}
 ]
