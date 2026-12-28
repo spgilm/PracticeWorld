@@ -4,7 +4,7 @@ function openPoolDay(round) {
   "use strict";
   const { person, playerWheels } = hobbyPlay,
     onWheels = playerWheels(),
-    { ink, paper, gold, teal, red, rect, circle, line, words, says, sheet } = tripArt;
+    { ink, paper, gold, teal, red, rect, circle, line, words, says, sheet, sign } = tripArt;
   const shape = (d, c, edge = 5) => `<path d="${d}" fill="${c}" stroke="${ink}" stroke-width="${edge}" stroke-linejoin="round"/>`;
   const me = (x, doing) => person("Player", x, 339, 243, false, doing),
     friend = (name, x, doing) => person(name, x, 339, 243, false, doing);
@@ -46,11 +46,14 @@ function openPoolDay(round) {
     (whistle ? line(`M${x - 40} ${floor - 176}q-14 9 0 18M${x - 54} ${floor - 186}q-22 18 0 38`, ink, 4) : "");
   /** The rules sign on the wall. */
   const rules = (x, y) =>
-    rect(x, y, 190, 120, paper, 10) +
-    words(x + 95, y + 30, "Pool rules", 22) +
-    words(x + 95, y + 62, "Walk", 18) +
-    words(x + 95, y + 88, "Swim where", 16) +
-    words(x + 95, y + 108, "Sam can see you", 16);
+    sign(
+      "Pool rules. Walk. Swim where Sam can see you.",
+      rect(x, y, 190, 120, paper, 10) +
+        words(x + 95, y + 30, "Pool rules", 22) +
+        words(x + 95, y + 62, "Walk", 18) +
+        words(x + 95, y + 88, "Swim where", 16) +
+        words(x + 95, y + 108, "Sam can see you", 16)
+    );
   /** A pool lift at the edge: a post, an arm and a seat, or a grey cover over all of it. */
   const lift = (x, covered, down = false) =>
     covered
@@ -166,7 +169,8 @@ function openPoolDay(round) {
       return deck() + lift(380, true) + me(150) + friend("Sofia", 560) + says("I’ll ask at the desk.", 560, 100);
     if (step === "kept") return deck() + lift(380, true) + me(150) + friend("Sofia", 560) + says("I’ll say it myself.", 560, 100);
     if (step === "desk") return desk() + me(110) + friend("Sofia", 270);
-    if (step === "later") return desk() + me(110) + friend("Sofia", 270) + sheet(330, 40, 170, 70, words(415, 84, "Back at 4", 26));
+    if (step === "later")
+      return desk() + me(110) + friend("Sofia", 270) + sign("Manager back at 4", sheet(330, 40, 170, 70, words(415, 84, "Back at 4", 26)));
     if (ending === "other")
       return (
         desk() +

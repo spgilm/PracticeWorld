@@ -126,6 +126,27 @@ const hobbyPlay = (() => {
       `<text x="${x + w / 2}" y="${y + 44}" font-size="33" font-weight="700" fill="#18364a" text-anchor="middle">${words}</text>`
     );
   }
+  /** Show the signs in the picture up close, in large words, with nothing to press but Go back (894). */
+  function showSigns(signs) {
+    if (!signs.length) return;
+    globalThis.practiceAudio?.stop();
+    const card = dayWorkspace.open(signs.length > 1 ? "The signs" : "The sign");
+    const back = button("Go back", () => card.close(), "vs-primary");
+    back.dataset.scan = "true";
+    card.classList.add("trip-card");
+    for (const says of signs) card.append(el("p", says, "trip-sign"));
+    const voice = globalThis.practiceAudio?.tripVoice?.(card, signs.join(" "));
+    if (voice) card.append(voiceControls(voice, "Read aloud"));
+    card.append(back);
+  }
+  /** The words of each sign marked in a picture's drawing. */
+  const signsIn = art =>
+    [...art.matchAll(/data-sign="([^"]*)"/g)].map(m =>
+      m[1]
+        .replace(/&lt;/g, "<")
+        .replace(/&quot;/g, '"')
+        .replace(/&amp;/g, "&")
+    );
   /** Show only the authored request, without answering a question, sending anything or starting speech. */
   function showMessage(line) {
     if (!line) return;
@@ -168,9 +189,17 @@ const hobbyPlay = (() => {
     offer.dataset.scan = "true";
     offer.setAttribute("aria-haspopup", "dialog");
     row.append(offer);
+    let signs = [];
+    const read = button("Read the sign", () => showSigns(signs), "trip-request");
+    read.dataset.scan = "true";
+    read.setAttribute("aria-haspopup", "dialog");
+    row.append(read);
     return (label, art, targets, line = "") => {
       message = line;
       offer.hidden = !message;
+      signs = signsIn(art);
+      read.hidden = !signs.length;
+      read.textContent = signs.length > 1 ? "Read the signs" : "Read the sign";
       const focus = keys.querySelector("button:focus")?.dataset.action;
       const previous = [...keys.querySelectorAll("button")].map(b => b.dataset.action);
       // A round can be a question, and "?." would be read as a stumble.

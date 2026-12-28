@@ -61,7 +61,14 @@ const tripArt = (() => {
     const w = 48 + 18 * t.length;
     return rect(682 - w, y, w, 56, teal, 18) + words(682 - w / 2, y + 38, t, 28, "#fff");
   };
+  /**
+   * A sign in the picture, with the words it says. The trip screen offers "Read the sign" to show them large (894).
+   * @param {string} says What the sign says, in plain words.
+   * @param {string} art The sign as drawn.
+   */
+  const sign = (says, art) => `<g data-sign="${says.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;")}">${art}</g>`;
   return {
+    sign,
     ink,
     paper,
     gold,

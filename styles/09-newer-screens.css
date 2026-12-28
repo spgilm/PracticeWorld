@@ -609,6 +609,7 @@ body:is(.simple-play,.text-first,.high-contrast-play) :is(.photo-walk,.my-pet-pl
 .pw-workspace :is(.trip-request,.hobby-buttons>button)[hidden]{display:none}
 .trip-card .trip-phrase{display:grid;justify-items:center;align-content:center;gap:.65em;text-align:center;font-weight:750;font-size:clamp(1.2rem,calc(.85rem + 2.65vw),2.6rem);line-height:1.25;overflow-wrap:break-word;min-height:7em;min-width:0;grid-template-columns:minmax(0,1fr);padding:.75em min(.75em,2vw);border:3px solid currentColor;border-radius:1.25rem;margin-block:1rem}
 .trip-card .trip-phrase>svg{width:1.3em;height:1.3em}
+.trip-card .trip-sign{margin:1rem 0;padding:.8em 1em;border:4px solid currentColor;border-radius:1rem;background:#fffdf6;color:#18364a;text-align:center;font-weight:800;font-size:clamp(1.4rem,calc(1rem + 3vw),2.8rem);line-height:1.25;overflow-wrap:break-word}
 .hobby-keys,.trip-rounds{margin-top:14px}
 .trip-rounds>:not(summary){margin-inline:12px}
 .pw-workspace .trip-rounds .hobby-buttons>button{flex-basis:100%;min-width:0}

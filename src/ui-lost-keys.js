@@ -4,7 +4,7 @@ function openLostKeys(round) {
   "use strict";
   const { person, caller, playerWheels } = hobbyPlay,
     onWheels = playerWheels(),
-    { ink, paper, gold, teal, rect, circle, line, words, room, sheet, says, bigPhone } = tripArt;
+    { ink, paper, gold, teal, rect, circle, line, words, room, sheet, says, bigPhone, sign } = tripArt;
   const me = (x, doing) => person("Player", x, 339, 243, false, doing),
     friend = (name, x, doing) => person(name, x, 339, 243, false, doing),
     handY = onWheels ? 268 : 232;
@@ -70,8 +70,7 @@ function openLostKeys(round) {
     if (step === "waiting")
       return (
         outside() +
-        rect(596, 32, 112, 28, paper, 8) +
-        words(652, 53, "Café →", 20) +
+        sign("Café, that way", rect(596, 32, 112, 28, paper, 8) + words(652, 53, "Café →", 20)) +
         me(170, "think") +
         bag(170) +
         caller(how === "walt" ? "Walt" : "Robin", 392, 10)

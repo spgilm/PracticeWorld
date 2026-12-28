@@ -7,7 +7,7 @@ Sizes are what a visitor downloads: without comments, and after compression. The
 | At the start | Files | Size | Compressed |
 | --- | --- | --- | --- |
 | Scripts | 89 (joined into 4) | 597.5 KB | 190.3 KB |
-| Styles | 11 (joined into 1) | 264.6 KB | 53.7 KB |
+| Styles | 11 (joined into 1) | 264.9 KB | 53.8 KB |
 
 | Group | Loads first | Files | Size | Compressed |
 | --- | --- | --- | --- | --- |
@@ -30,7 +30,7 @@ Sizes are what a visitor downloads: without comments, and after compression. The
 | **health** | picks | [body-map.js](../src/body-map.js), [health-cards.js](../src/health-cards.js), [food-labels.js](../src/food-labels.js), [calm-plan.js](../src/calm-plan.js), [ui-health.js](../src/ui-health.js) | 30.5 KB | 10.7 KB |
 | **picks** | – | [ui-pick-row.js](../src/ui-pick-row.js) | 0.7 KB | 0.3 KB |
 | **paint** | – | [paint.js](../src/paint.js) | 12.8 KB | 5.3 KB |
-| **hobbyBase** | – | [hobby-rules.js](../src/hobby-rules.js), [ui-hobby-play.js](../src/ui-hobby-play.js) | 23.1 KB | 9.0 KB |
+| **hobbyBase** | – | [hobby-rules.js](../src/hobby-rules.js), [ui-hobby-play.js](../src/ui-hobby-play.js) | 24.0 KB | 9.3 KB |
 | **fishing** | hobbyBase | [ui-fishing.js](../src/ui-fishing.js) | 7.9 KB | 3.4 KB |
 | **miniGolf** | hobbyBase, picks | [ui-golf.js](../src/ui-golf.js) | 9.6 KB | 3.8 KB |
 | **bowling** | hobbyBase, picks | [ui-bowling.js](../src/ui-bowling.js) | 9.5 KB | 4.0 KB |
@@ -42,7 +42,7 @@ Sizes are what a visitor downloads: without comments, and after compression. The
 | **crossStreet** | hobbyBase | [cross-street.js](../src/cross-street.js), [ui-cross-street.js](../src/ui-cross-street.js) | 5.6 KB | 2.3 KB |
 | **rideBus** | hobbyBase, townArt, travelRoutes | [ride-bus.js](../src/ride-bus.js), [ui-ride-bus.js](../src/ui-ride-bus.js) | 8.8 KB | 3.4 KB |
 | **myDoor** | hobbyBase | [at-my-door.js](../src/at-my-door.js), [ui-at-my-door.js](../src/ui-at-my-door.js) | 10.5 KB | 4.0 KB |
-| **tripArt** | – | [trip-art.js](../src/trip-art.js) | 2.6 KB | 1.2 KB |
+| **tripArt** | – | [trip-art.js](../src/trip-art.js) | 2.7 KB | 1.3 KB |
 | **interviewRide** | hobbyBase, tripArt | [interview-ride.js](../src/interview-ride.js), [ui-interview-ride.js](../src/ui-interview-ride.js) | 10.4 KB | 3.5 KB |
 | **interviewDay** | hobbyBase, tripArt | [interview-day.js](../src/interview-day.js), [ui-interview-day.js](../src/ui-interview-day.js) | 10.0 KB | 3.9 KB |
 | **planMeeting** | hobbyBase, tripArt | [plan-meeting.js](../src/plan-meeting.js), [ui-plan-meeting.js](../src/ui-plan-meeting.js) | 12.0 KB | 4.4 KB |
@@ -56,8 +56,8 @@ Sizes are what a visitor downloads: without comments, and after compression. The
 | **karaoke** | hobbyBase, tripArt | [karaoke.js](../src/karaoke.js), [ui-karaoke.js](../src/ui-karaoke.js) | 19.2 KB | 7.1 KB |
 | **flyKite** | hobbyBase, tripArt | [fly-kite.js](../src/fly-kite.js), [ui-fly-kite.js](../src/ui-fly-kite.js) | 14.6 KB | 5.9 KB |
 | **powerOut** | hobbyBase, tripArt | [power-out.js](../src/power-out.js), [ui-power-out.js](../src/ui-power-out.js) | 12.4 KB | 4.8 KB |
-| **poolDay** | hobbyBase, tripArt | [pool-day.js](../src/pool-day.js), [ui-pool-day.js](../src/ui-pool-day.js) | 16.4 KB | 5.6 KB |
-| **lostKeys** | hobbyBase, tripArt | [lost-keys.js](../src/lost-keys.js), [ui-lost-keys.js](../src/ui-lost-keys.js) | 16.7 KB | 6.0 KB |
+| **poolDay** | hobbyBase, tripArt | [pool-day.js](../src/pool-day.js), [ui-pool-day.js](../src/ui-pool-day.js) | 16.5 KB | 5.7 KB |
+| **lostKeys** | hobbyBase, tripArt | [lost-keys.js](../src/lost-keys.js), [ui-lost-keys.js](../src/ui-lost-keys.js) | 16.8 KB | 6.0 KB |
 | **camping** | hobbyBase, tripArt | [camping.js](../src/camping.js), [ui-camping.js](../src/ui-camping.js) | 18.2 KB | 7.1 KB |
 | **letMeTry** | hobbyBase, tripArt | [let-me-try.js](../src/let-me-try.js), [ui-let-me-try.js](../src/ui-let-me-try.js) | 12.5 KB | 4.6 KB |
 | **otherHelper** | hobbyBase, tripArt | [other-helper.js](../src/other-helper.js), [ui-other-helper.js](../src/ui-other-helper.js) | 17.2 KB | 6.1 KB |

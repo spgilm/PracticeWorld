@@ -35,7 +35,7 @@ Use the existing cast and drawing warnings. Review intended overlaps by hand acr
 - [ ] **891. A key to the symbols.** Reveal the meaning of a trip symbol in place. Dismissing the explanation never performs the pictured action.
 - [ ] **892. Highlight only what changed.** Offer a still outline around the changed object in two similar scenes. Keep every action available with no animation.
 - [ ] **893. Focus the busy picture.** Dim scenery while retaining the active object, relevant person and essential sign. Restore the original view with one press.
-- [ ] **894. Read a small sign up close.** Enlarge an in-scene sign with a text equivalent. Closing it restores the same focus and scene.
+- [x] **894. Read a small sign up close.** Enlarge an in-scene sign with a text equivalent. Closing it restores the same focus and scene.
 - [ ] **895. A different view of the same object.** Toggle a close view and room view of checkout items. Both expose the same selected item and price.
 
 ## Checks on the drawing tools

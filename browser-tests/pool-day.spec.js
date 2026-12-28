@@ -23,3 +23,23 @@ test("the same afternoon by keyboard, ending with Sofia asking for herself",asyn
   await press("stall read steps next move swim wall break next out lift sofia note lead");
   await expect(say).toContainText("You stay beside her");
 });
+test("the pool rules sign can be read up close, and Escape or Go back return to the same step (894)",async({page})=>{
+  const {tap,say}=await openTrip(page,"pool-day","openPoolDay");
+  const trip=page.locator("dialog[open]").first(), read=trip.getByRole("button",{name:"Read the sign",exact:true});
+  await expect(read).toBeHidden();
+  await tap("family");
+  await expect(read).toBeVisible();
+  await read.focus();
+  await page.keyboard.press("Enter");
+  const card=page.getByRole("dialog",{name:"The sign"});
+  await expect(card.locator(".trip-sign")).toHaveText("Pool rules. Walk. Swim where Sam can see you.");
+  await expect(card.locator("input,textarea")).toHaveCount(0);
+  await page.keyboard.press("Escape");
+  await expect(read).toBeFocused();
+  await expect(say).toContainText("there’s a sign with the rules");
+  await read.tap();
+  await card.getByRole("button",{name:"Go back",exact:true}).tap();
+  await expect(say).toContainText("there’s a sign with the rules");
+  await tap("read");
+  await expect(read).toBeHidden();
+});
