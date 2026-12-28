@@ -24,6 +24,10 @@
     back: "←",
     // Not footprints: many players get there on wheels. It is the partner of the back arrow.
     move: "→",
+    // The arrow points the way the words say: Move up in a list, Move north on the walking pad.
+    up: "↑",
+    down: "↓",
+    left: "←",
     pick: "✋",
     place: "📥",
     return: "↩",
@@ -45,10 +49,13 @@
   function actionIcon(label) {
     if (/^Pick up /i.test(label)) return icon("pick");
     if (/^Place /i.test(label)) return icon("place");
-    // An arrow to the left always means the same: one screen back.
+    // An arrow to the left means one screen back. The one other place is Move west, in the middle of a walking pad.
     if (/^(Back$|Back to |Return to |End practice$)/i.test(label)) return icon("back");
     if (/^(Return |Retrieve )/i.test(label)) return icon("return");
     if (/^(Talk to |Approach |Move closer to )/i.test(label)) return icon("person");
+    // A direction gets its own arrow. "Move back" gets none: a forward arrow would say the opposite.
+    const way = /^Move (up|down|north|south|east|west|back)\b/i.exec(label)?.[1].toLowerCase();
+    if (way) return icon({ up: "up", north: "up", down: "down", south: "down", west: "left", east: "move" }[way]);
     if (/^(Go to |Move (?!my )|Explore on foot)/i.test(label)) return icon("move");
     if (/^(Take a break|Pause practice)$/i.test(label)) return icon("pause");
     if (/^Resume /i.test(label)) return icon("resume");

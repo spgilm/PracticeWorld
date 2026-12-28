@@ -8,7 +8,7 @@ body{background:linear-gradient(180deg,#e6f4ff 0,#f0ecff 420px,#ecebfa 100%);col
 .panel{background:var(--look-surface);border:1px solid var(--look-line);border-radius:var(--look-radius);box-shadow:var(--look-shadow);padding:clamp(12px,3vw,26px)}
 button:where(:not(.spatial-tile)){border-radius:var(--look-radius);font-weight:700}
 button:where(:not(.spatial-tile):not(.primary)){border-color:#9bafd0;background:#fff;color:var(--world-ink)}
-button:where(:not(.spatial-tile):not(.primary)):hover{background:#e8f2ff}
+button:where(:not(.spatial-tile):not(.primary)):hover{background:var(--look-main-soft)}
 button.primary:where(:not(.spatial-tile)){background:#285a99;color:#fff;border-color:#234e87}
 button.primary:where(:not(.spatial-tile)):hover{background:#19477d}
 button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible,summary:focus-visible{outline:4px solid var(--look-focus);outline-offset:3px}
@@ -305,11 +305,11 @@ body:not(.high-contrast-play) .panel.world-home {margin:0; padding:0; border:0; 
 body:not(.high-contrast-play) .world-home :is(.world-play-grid,.world-quick-grid) button.world-tile {background:white; box-shadow:var(--lift); border:1px solid #bcccd6; min-height:138px; border-radius:14px}
 .world-home :is(.world-play-grid,.world-quick-grid) button.world-tile:hover {outline:2px solid var(--sea)}
 body:not(.high-contrast-play) .world-home .world-catalog-section {background:white; border:1px solid var(--edge); padding-inline:14px; box-shadow:0 2px 4px #15395608}
-body:not(.high-contrast-play) .world-home>button.staff-entry {background:#1d4661; border:none; box-shadow:var(--lift); font-weight:650}
-body:not(.high-contrast-play) :is(.pw-workspace,.shared-aac,.audio-tools) {color:var(--ink); border:1px solid #d0dce5; box-shadow:0 20px 80px #0a233661}
+body:not(.high-contrast-play) .world-home>button.staff-entry {background:var(--look-ink); border:none; box-shadow:var(--lift); font-weight:650}
+body:not(.high-contrast-play) :is(.pw-workspace,.shared-aac,.audio-tools) {color:var(--ink); border:1px solid var(--look-line); box-shadow:0 20px 80px #0a233661}
 body:not(.high-contrast-play) :is(.pw-workspace,.shared-aac,.audio-tools) button:not(.world-quick-tile) {box-shadow:none; border-radius:var(--look-radius); line-height:1.35; font-weight:650}
-body:not(.high-contrast-play) .lessons .lesson-entry {border:1px solid #b4cbd7; background:#f4f9fb; justify-content:flex-start; padding-inline:1.15em; text-align:left; gap:1em}
-body:not(.high-contrast-play) .lessons .lesson-entry:hover {background:#e7f7f4; border-color:#117468}
+body:not(.high-contrast-play) .lessons .lesson-entry {border:2px solid var(--look-line); background:var(--look-surface); justify-content:flex-start; padding-inline:1.15em; text-align:left; gap:1em}
+body:not(.high-contrast-play) .lessons .lesson-entry:hover {background:var(--look-main-soft); border-color:var(--look-main)}
 body:not(.high-contrast-play) .world-audio-section {background:transparent; border:0; padding:0}
 .world-audio-section .audio-quick {background:transparent; gap:10px; padding:0}
 .world-audio-section .audio-quick button {display:flex; gap:.45em; align-items:center; justify-content:center; text-align:center; flex:1 1 175px; border:1px solid var(--look-line); box-shadow:none; border-radius:var(--look-radius); min-height:48px; margin:0}
@@ -422,13 +422,13 @@ body.wide-controls :is(.audio-quick) {display:grid; grid-template-columns:minmax
 /* Shared visual hierarchy across the activity library, practice and communication. */
 body:not(.high-contrast-play) .panel:not(.world-home) {background:white; border:1px solid var(--edge); border-radius:var(--look-radius); box-shadow:var(--lift)}
 body:not(.high-contrast-play) .world-panel:not(.world-home)>h2 {background:none; box-shadow:none; border:none; border-bottom:1px solid var(--edge); padding:0 0 .6em; border-radius:0; font-weight:730; color:var(--ink); font-size:clamp(1.3em,3vw,1.8em); letter-spacing:-.025em}
-body:not(.high-contrast-play) .world-panel :is(.scene-actions,.room-task,.context-offer,.hands-panel,.skill-helper,.scene-inventory,.life-dialog,.skill-dialog,.player-role,.player-turn,.cafe-play-welcome,.cafe-summary,.learner-chat-scene,.market-container,.cafe-servings,.learner-more) {background:#f1f5f8; color:var(--ink); border:1px solid var(--edge); border-radius:12px; box-shadow:none}
-body:not(.high-contrast-play) .world-panel :is(.world-answer,.choice-response,.world-support .world-tile,.learner-places .world-tile,.world-play-grid .world-tile,.world-quick-tile,.communication-modes button,.visual-launcher button.visual-mode:not(.world-tile)):not([aria-pressed=true]) {background:#fff; color:#183452; border:1px solid #8ea6b9; border-radius:12px; box-shadow:0 2px 4px #142b470b}
-body:not(.high-contrast-play) .world-panel :is(.world-answer,.choice-response,.world-support .world-tile,.learner-places .world-tile,.world-play-grid .world-tile,.world-quick-tile):hover {background:#e8f6f4; border-color:#086b64}
+body:not(.high-contrast-play) .world-panel :is(.scene-actions,.room-task,.context-offer,.hands-panel,.skill-helper,.scene-inventory,.life-dialog,.skill-dialog,.player-role,.player-turn,.cafe-play-welcome,.cafe-summary,.learner-chat-scene,.market-container,.cafe-servings,.learner-more) {background:var(--look-paper); color:var(--ink); border:1px solid var(--edge); border-radius:var(--look-radius); box-shadow:none}
+body:not(.high-contrast-play) .world-panel :is(.world-answer,.choice-response,.world-support .world-tile,.learner-places .world-tile,.world-play-grid .world-tile,.world-quick-tile,.communication-modes button,.visual-launcher button.visual-mode:not(.world-tile)):not([aria-pressed=true]) {background:var(--look-surface); color:var(--look-ink); border:2px solid var(--look-line); border-radius:var(--look-radius); box-shadow:none}
+body:not(.high-contrast-play) .world-panel :is(.world-answer,.choice-response,.world-support .world-tile,.learner-places .world-tile,.world-play-grid .world-tile,.world-quick-tile):hover {background:var(--look-main-soft); border-color:var(--look-main)}
 body:not(.high-contrast-play) .world-panel .world-portrait {border:0; box-shadow:none; background:#e0eaef}
 body:not(.high-contrast-play) .world-home .world-catalog-section {border-radius:12px}
-body:not(.high-contrast-play) .world-home > .staff-entry {border-radius:12px; background:#183855}
-body:not(.high-contrast-play) .world-home > .staff-entry:hover {background:#075e59}
+body:not(.high-contrast-play) .world-home > .staff-entry {border-radius:var(--look-radius); background:var(--look-ink)}
+body:not(.high-contrast-play) .world-home > .staff-entry:hover {background:var(--look-main)}
 .world-home > .staff-entry .action-symbol,.lesson-entry .action-symbol {display:none}
 :is(.world-home,.world-learner,.pw-workspace) .world-quick-tile svg.tool-icon {width:2.7em; height:2.7em; padding:.52em; background:var(--look-main-soft); color:var(--look-main); border-radius:var(--look-radius); margin:0; aspect-ratio:1}
 .world-home .world-play-grid .world-quick-tile {gap:12px}
@@ -566,11 +566,11 @@ body.text-first .lessons .lesson-entry {min-height:54px}
 }
 
 body:not(.high-contrast-play) .world-panel :is(.map-tile,.object-card,.kitchen-tile,.skill-card,.visual-mode:not(.world-tile)):not([aria-pressed=true]):not(.here) {
- background:white;color:#183652;border:1px solid #adc3ce;border-radius:14px;box-shadow:0 2px 5px #162e4210;
+ background:var(--look-surface);color:var(--look-ink);border:1px solid var(--look-line);border-radius:var(--look-radius);box-shadow:none;
 }
-body:not(.high-contrast-play) .world-panel .map-tile.here {background:#e1f4ee;outline:3px solid #126961}
+body:not(.high-contrast-play) .world-panel .map-tile.here {background:var(--look-main-soft);outline:3px solid var(--look-main)}
 body:not(.high-contrast-play) .world-panel :is(.activity-scene,.daily-scene,.immersive-kitchen,.leisure-scene,.personal-scene,.recreation-scene) {
- border-radius:16px;background:#e7f0f2;border:1px solid #b8cdd6;box-shadow:none;
+ border-radius:var(--look-radius);background:var(--look-paper);border:1px solid var(--look-line);box-shadow:none;
 }
 body:not(.high-contrast-play) .world-panel :is(.daily-art,.food-art,.furniture-art,.recreation-art) {filter:none}
-body:not(.high-contrast-play) .world-panel :is(.skill-card,.visual-mode,.kitchen-tile,.object-card):hover:not(:disabled) {outline:2px solid #15766a;outline-offset:1px}
+body:not(.high-contrast-play) .world-panel :is(.skill-card,.visual-mode,.kitchen-tile,.object-card):hover:not(:disabled) {outline:2px solid var(--look-main);outline-offset:1px}
