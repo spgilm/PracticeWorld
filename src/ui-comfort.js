@@ -12,6 +12,7 @@ function openLookPreview() {
   say.setAttribute("role", "status");
   dialog.addEventListener(
     "close",
+    /** Closing without keeping a look puts the old one back. */
     () => {
       if (!kept && D.get().theme !== before) {
         D.setTheme(before);
@@ -21,6 +22,7 @@ function openLookPreview() {
     { once: true }
   );
   const name = id => D.themes.find(([t]) => t === id)[1],
+    /** Tries a look, saying whether it is the one in use now. */
     bar = pageChoices("Looks", D.themes, before, id => {
       D.setTheme(id);
       say.textContent = id === before ? "This is the look you have now." : name(id) + ". You are only trying it.";
@@ -36,6 +38,7 @@ function openLookPreview() {
   tools.append(
     button(
       "Keep this look",
+      /** Keeps the look being tried, and closes. */
       () => {
         kept = true;
         dialog.close();
@@ -57,6 +60,7 @@ function openSoundCheck() {
     say = el("p", undefined, "vs-note");
   dialog.classList.add("lessons");
   say.setAttribute("role", "status");
+  /** The voices this device has, or none if they can't be read. */
   const known = () => {
     try {
       return practiceAudio.voiceList(window.speechSynthesis?.getVoices() || []);
@@ -87,10 +91,12 @@ function openSoundCheck() {
     ].filter(Boolean);
     facts.replaceChildren(...lines.map(l => el("li", l)));
   }
+  /** The browser started saying something. */
   const onWord = () => {
       started = true;
       draw();
     },
+    /** The browser says it finished, after the test. */
     onEnd = () => {
       if (tried) {
         ended = true;
@@ -102,6 +108,7 @@ function openSoundCheck() {
   window.speechSynthesis?.addEventListener?.("voiceschanged", draw);
   dialog.addEventListener(
     "close",
+    /** Closing stops the test and stops listening to the browser. */
     () => {
       clearTimeout(timer);
       stopSpeech();
@@ -113,6 +120,7 @@ function openSoundCheck() {
   );
   const test = button(
     "Say something",
+    /** Says a test sentence, asks if it was heard, and shows what the browser says after 4 seconds. */
     () => {
       started = ended = false;
       tried = true;
@@ -129,13 +137,16 @@ function openSoundCheck() {
   test.dataset.explicitAudio = "true";
   asked.hidden = true;
   asked.append(
+    /** The voice works. */
     button("I heard it", () => {
       say.textContent = "Good. That voice works.";
       tips.replaceChildren();
     }),
+    /** Nothing heard: shows what to check, one at a time. */
     button("I heard nothing", () => {
       say.textContent = "Try these, one at a time. Then press “Say something” again.";
       const list = el("ol");
+      // A step for each thing to check.
       for (const t of [
         "Turn up the sound for videos and music, not only the ringtone.",
         "Turn off silent mode. On an iPhone, it’s the switch or button on the side.",
@@ -171,6 +182,7 @@ function openMyTiles() {
       draw(focus);
     };
   dialog.addEventListener("close", () => mode === "home" && home(), { once: true });
+  /** A button for one of a tile's changes, named with the tile for a screen reader. */
   const act = (label, id, run) => {
     const b = button(label, run);
     b.setAttribute("aria-label", label + ": " + name(id));
@@ -193,6 +205,7 @@ function openMyTiles() {
         tools.append(act("Move up", id, () => keep(moved, name(id) + " is number " + i + " now.", "Move up" + id)));
       }
       tools.append(
+        /** Takes this tile off the favorites. */
         act("Take off", id, () =>
           keep(
             ids.filter(x => x !== id),
@@ -205,6 +218,7 @@ function openMyTiles() {
       list.append(li);
     });
     add.append(new Option("Pick one", ""));
+    // Every tile not yet a favorite, in alphabetical order, as a choice in the menu.
     for (const t of [...C.tiles].sort((a, b) => a.label.localeCompare(b.label)))
       if (!ids.includes(t.id)) add.append(new Option(t.label, t.id));
     add.onchange = () => add.value && keep([...ids, add.value], name(add.value) + " is number " + (ids.length + 1) + ".", "add");

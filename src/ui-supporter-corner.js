@@ -4,6 +4,7 @@ function openSupporterCorner(id) {
     dialog = dayWorkspace.open("For supporters", { tools: false }),
     page = el("div");
   dialog.classList.add("lessons", "supporter-corner");
+  /** A heading that can take the focus. */
   const title = t => {
     const h = el("h3", t);
     h.tabIndex = -1;
@@ -12,6 +13,7 @@ function openSupporterCorner(id) {
   /** Ten minutes together: what to do at each time, as a list. */
   function ten() {
     const ol = el("ol", undefined, "ten-list");
+    // Each step of the first ten minutes, with its time.
     for (const [time, text] of S.ten) {
       const li = el("li");
       li.append(el("strong", time), el("span", text));
@@ -28,6 +30,7 @@ function openSupporterCorner(id) {
   /** Tips for supporters, each one opening to say more. */
   function tips() {
     const box = el("div", undefined, "tip-list");
+    // A card that opens for each activity's tips.
     for (const t of S.tips) {
       const d = el("details", undefined, "tip-card"),
         s = el("summary"),
@@ -35,6 +38,7 @@ function openSupporterCorner(id) {
         dl = el("dl");
       pic.setAttribute("aria-hidden", "true");
       s.append(pic, el("span", t.name));
+      // What to do before, during and after.
       for (const [k, v] of [
         ["Before", t.before],
         ["During", t.during],
@@ -47,9 +51,11 @@ function openSupporterCorner(id) {
     page.replaceChildren(
       title("Tips for each activity"),
       box,
+      /** Prints the tips for every activity. */
       button("Print all the tips", () =>
         printSheet(
           "Tips for each activity",
+          /** One activity's tips, for printing. */
           S.tips.map(t => {
             const x = el("section");
             x.append(el("h3", t.name), el("p", "Before: " + t.before), el("p", "During: " + t.during), el("p", "After: " + t.after));
@@ -62,6 +68,7 @@ function openSupporterCorner(id) {
   /** The plans as cards, each one opening its details. */
   function plans(focus) {
     const grid = el("div", undefined, "academy-grid has-stories");
+    // A card for each ready-made plan, with its picture.
     for (const p of S.plans) {
       const b = button("", () => one(p), "plan-card");
       b.dataset.plan = p.id;
@@ -82,6 +89,7 @@ function openSupporterCorner(id) {
       routines = p.routines.map(r => dayKit.find(r)),
       goals = p.goals.map(goalLibrary.find),
       stories = p.stories.map(s => jobCommunity.stories.find(x => x.id === s)),
+      /** A section with a heading and a list. */
       list = (name, items) => {
         const s = el("section"),
           ul = el("ul");
@@ -94,6 +102,7 @@ function openSupporterCorner(id) {
     const act = el("div", undefined, "day-actions"),
       use = button(
         "Use this plan",
+        /** Adds the plan's routines and goals that aren't there yet, says how many, and offers Undo. */
         () => {
           const add = S.diff(p, dayWorkspace.hasToday, goalLibrary.load());
           add.routines.forEach(r => dayWorkspace.addToDay(r));
@@ -105,6 +114,7 @@ function openSupporterCorner(id) {
               ? "Added " + n + " " + (n === 1 ? "thing" : "things") + " to My day and " + g + " " + (g === 1 ? "goal" : "goals") + "."
               : "Everything in this plan is already there.";
           if (n || g) {
+            /** Takes back what the plan added. */
             const undo = button("Undo", () => {
               dayWorkspace.removeFromDay(add.routines);
               goalLibrary.save(goalLibrary.load().filter(x => !add.goals.includes(x)));
@@ -122,10 +132,12 @@ function openSupporterCorner(id) {
       );
     act.append(
       use,
+      /** Closes this and opens My day. */
       button("Open My day", () => {
         dialog.close();
         dayWorkspace.openMyDay();
       }),
+      /** Prints the plan with its routines, goals and stories. */
       button("Print this plan", () =>
         printSheet(p.title, [
           el("p", p.about),
@@ -146,10 +158,12 @@ function openSupporterCorner(id) {
       )
     );
     const practice = el("div", undefined, "lesson-choices");
+    // A button for each story in the plan.
     for (const s of stories)
       practice.append(
         button(
           s.title,
+          /** Closes this and opens the story. */
           () => {
             dialog.close();
             openSkillsPractice(s.id);

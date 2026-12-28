@@ -10,11 +10,13 @@ function downtownArt() {
   svg.setAttribute("viewBox", "0 36 720 270");
   return svg;
 }
+/** Opens downtown. */
 function openDowntown() {
   mode = "downtown";
   render();
   focusTitle();
 }
+/** Opens the community center. */
 function openCenter() {
   mode = "center";
   render();
@@ -62,6 +64,7 @@ function renderDowntown() {
   const scene = el("section", undefined, "downtown-scene");
   scene.append(downtownArt());
   const entrances = el("div", undefined, "downtown-entrances");
+  // A Walk to button for each building, pressed when the player is next to it.
   for (const b of downtown.buildings) {
     const approach = button("Walk to " + b.label, () => act("approach", { id: b.id }));
     approach.dataset.scan = "true";
@@ -71,6 +74,7 @@ function renderDowntown() {
   const track = el("div", undefined, "downtown-track");
   track.setAttribute("role", "img");
   track.setAttribute("aria-label", "Downtown walking path");
+  // Nine steps along the street, with the player on the one they are at.
   for (let i = 0; i < 9; i++) {
     const cell = el("div", undefined, "downtown-step");
     if (i === townWalk.x) {
@@ -92,8 +96,10 @@ function renderDowntown() {
   };
   add("Walk left", () => act("step", { delta: -1 })).disabled = townWalk.x === 0;
   add("Walk right", () => act("step", { delta: 1 })).disabled = townWalk.x === 8;
+  // An Enter button for each building the player is next to.
   for (const b of downtown.buildings) {
     if (downtown.near(townWalk, b.id))
+      /** Goes into the building: the center, home, the bus, or a place in town. */
       add("Enter " + b.label, () => {
         townWalk = downtown.transition(townWalk, { type: "enter", id: b.id });
         if (b.id === "center") {
@@ -120,6 +126,7 @@ function renderDowntown() {
           }[townWalk.invitation]
         )
       );
+    // A button for each answer to Morgan's invitation.
     for (const [id, label] of [
       ["join", "Join Morgan"],
       ["watch", "Watch first"],
@@ -132,6 +139,7 @@ function renderDowntown() {
     }
     if (townWalk.invitation === "join")
       social.append(
+        /** Opens the music studio, coming back to downtown after. */
         button("Visit music studio", () => {
           downtownReturn = true;
           openRecreation("music");
@@ -153,11 +161,13 @@ function renderCenter() {
   if (centerPaused) {
     p.append(
       el("p", "Take as much time as you need."),
+      /** Goes on at the center after a break. */
       button("Resume center", () => {
         centerPaused = false;
         render();
         focusTitle();
       }),
+      /** Leaves the center for the town map. */
       button("Return to town map", () => {
         centerPaused = false;
         mode = "explore";
@@ -169,6 +179,7 @@ function renderCenter() {
   }
   p.append(gameStage("centerhall", ["Dana", "Player"]), el("p", "Choose a hobby. You can leave at any time."));
   const board = el("div", undefined, "grid visual-launcher picture-row");
+  // A picture button for each hobby at the center.
   for (const [id, title, kind] of [
     ["bowling", "Go bowling", "personal"],
     ["golf", "Miniature golf", "rec"],
@@ -200,16 +211,19 @@ function renderCenter() {
   p.append(
     board,
     ...manualScanControls(board),
+    /** Takes a break at the center. */
     button("Take a break", () => {
       centerPaused = true;
       render();
       focusTitle();
     }),
+    /** Back to downtown. */
     button("Return to downtown", () => {
       mode = "downtown";
       render();
       focusTitle();
     }),
+    /** Back to the town map. */
     button("Return to town map", () => {
       mode = "explore";
       render();

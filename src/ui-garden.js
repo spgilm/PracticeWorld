@@ -13,6 +13,7 @@ function openMyGarden() {
   let s = v.state,
     // The season the pictures show. Looking at another one changes nothing in the garden.
     look = when;
+  /** Saves the garden, or says the browser isn't saving. */
   const keep = () => {
     if (!G.save(localStorage, s)) announce("This browser is not saving right now.");
   };
@@ -20,6 +21,7 @@ function openMyGarden() {
   const say = el("p", undefined, "lesson-feedback");
   say.setAttribute("role", "status");
   say.textContent = G.away(v.days);
+  /** A picture of the plant `p`, in snow when looking at winter. */
   const picture = p => {
     const a = document.createElementNS(NS, "svg");
     a.setAttribute("viewBox", "0 0 120 130");
@@ -31,6 +33,7 @@ function openMyGarden() {
   function draw(focus) {
     const beds = el("div", undefined, "garden-beds"),
       basket = el("section", undefined, "garden-basket");
+    /** A bed for each plot: its plant and picture, and the buttons for what it needs. */
     s.plots.forEach((p, i) => {
       const x = p && G.find(p.k),
         bed = el("div", undefined, "garden-bed"),
@@ -42,6 +45,7 @@ function openMyGarden() {
         tools.append(
           button(
             "Pick the " + x.name.toLowerCase(),
+            /** Picks what is ripe in this bed and says how much. */
             () => {
               s = G.pick(s, i);
               keep();
@@ -53,6 +57,7 @@ function openMyGarden() {
         );
       else {
         const wet = p.w === G.dayOf(today),
+          /** Waters this bed, once a day. */
           b = button(wet ? "Watered today" : "Water the " + x.name.toLowerCase(), () => {
             s = G.water(s, i, today);
             keep();
@@ -62,12 +67,14 @@ function openMyGarden() {
         b.disabled = wet;
         tools.append(
           b,
+          /** Takes the plant out of this bed, with Undo. */
           button("Take out the " + x.name.toLowerCase(), () => {
             const old = s;
             s = G.takeOut(s, i);
             keep();
             say.textContent = "Bed " + (i + 1) + " is empty now.";
             draw(i);
+            /** Puts the plant back. */
             undoNote("The " + x.name.toLowerCase() + " came out.", () => {
               s = old;
               keep();
@@ -82,18 +89,21 @@ function openMyGarden() {
     basket.append(el("h3", "My basket"));
     const list = Object.entries(s.basket);
     if (!list.length) basket.append(el("p", "Your basket is empty. Things you pick go here."));
+    // A row for each thing in the basket, with Share and Sell.
     for (const [id, n] of list) {
       const x = G.find(id),
         row = el("div", undefined, "garden-row"),
         name = x.name.toLowerCase();
       row.append(
         el("strong", x.pic + " " + n + " " + name),
+        /** Gives them to a neighbor. */
         button("Share the " + name, () => {
           s = G.share(s, id);
           keep();
           say.textContent = "“Thank you! These look great,” says your neighbor.";
           draw("basket");
         }),
+        /** Sells them at the market. */
         button("Sell the " + name + " for " + fmt(n * x.price), () => {
           s = G.sell(s, id);
           keep();
@@ -112,6 +122,7 @@ function openMyGarden() {
     day.append(
       el("strong", "Today in the garden: "),
       document.createTextNode(sky + " "),
+      /** Says what happened after doing today's idea. */
       button(idea, () => {
         did.textContent = then;
       }),
@@ -129,6 +140,7 @@ function openMyGarden() {
           ["winter", "Winter", "❄️"]
         ],
         () => [look],
+        /** Looks at the garden in another season. */
         id => {
           look = id;
           draw("season");
@@ -166,7 +178,9 @@ function openMyGarden() {
     const h = el("h3", "What will you plant?");
     h.tabIndex = -1;
     const list = el("div", undefined, "garden-seeds");
+    // A button for each plant that can go in an empty bed.
     for (const x of G.kinds) {
+      /** Plants it in this bed and says so. */
       const b = button("", () => {
           s = G.plant(s, i, x.id);
           keep();

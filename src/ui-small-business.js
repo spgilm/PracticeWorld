@@ -7,11 +7,13 @@ function openSmallBusiness() {
   dialog.append(page);
   let s = B.load(localStorage);
   const seed = new Date().getDate() % 4,
+    /** A heading that can take the focus. */
     title = t => {
       const h = el("h3", t);
       h.tabIndex = -1;
       return h;
     };
+  /** Saves the market stall, or says the browser isn't saving. */
   const keep = () => {
     if (!B.save(localStorage, s)) announce("This browser is not saving right now.");
   };
@@ -19,6 +21,7 @@ function openSmallBusiness() {
   const top = () => {
     const g = B.find(s.good),
       bar = el("div", undefined, "stall-bar");
+    // Each fact in the bar at the top.
     for (const [n, v] of [
       ["Market day", Math.min(s.day + 1, B.DAYS) + " of " + B.DAYS],
       ["My money", B.fmt(s.cash)],
@@ -36,6 +39,7 @@ function openSmallBusiness() {
       t = el("div", undefined, "stall"),
       row = el("div", undefined, "stall-goods");
     row.setAttribute("aria-hidden", "true");
+    // A picture for each thing for sale, up to 24.
     for (let i = 0; i < Math.min(n, 24); i++) row.append(el("span", g.pic));
     t.append(el("div", undefined, "stall-roof"), row, el("div", undefined, "stall-front"));
     return t;
@@ -49,6 +53,7 @@ function openSmallBusiness() {
         "What will you make?",
         B.goods.map(g => [g.id, g.name, g.pic]),
         () => (s ? [s.good] : []),
+        /** Starts selling this and goes on to making it. */
         id => {
           s = B.start(id);
           keep();
@@ -64,6 +69,7 @@ function openSmallBusiness() {
       most = B.most(s),
       loan = B.needsLoan(s),
       steps = el("ol", undefined, "stall-steps");
+    // Each step of making it.
     for (const x of g.steps) steps.append(el("li", x));
     const packs = loan
       ? [["1", "1 pack, on loan"]]
@@ -87,6 +93,7 @@ function openSmallBusiness() {
       ),
       ...(s.day
         ? [
+            /** Changes what is sold: the person picks something else. */
             button("Sell something else", () => {
               const h2 = title("What will you sell now?");
               page.replaceChildren(
@@ -100,6 +107,7 @@ function openSmallBusiness() {
                   "What will you sell now?",
                   B.goods.map(x => [x.id, x.name, x.pic]),
                   () => [s.good],
+                  /** Changes to this and goes on to making it. */
                   id => {
                     s = B.change(s, id);
                     keep();
@@ -117,6 +125,7 @@ function openSmallBusiness() {
         "Packs of supplies",
         packs,
         () => [],
+        /** Buys this many packs of supplies, then sets the price. */
         n => {
           s = B.buy(s, Number(n));
           price();
@@ -163,12 +172,14 @@ function openSmallBusiness() {
       say = el("p", undefined, "lesson-feedback"),
       list = el("div", undefined, "lesson-choices");
     say.setAttribute("role", "status");
+    // A button for each answer to the customer.
     for (const [words, then, extra, cents] of answers)
       list.append(
         button(
           words,
           /** Answers the customer, then sells for the day. */
           () => {
+            // Only one answer can be given.
             for (const b of list.children) b.disabled = true;
             say.textContent = then;
             s = B.market(s, price, w[2], [extra + (B.wish(s.day, seed).id === s.good ? 2 : 0), cents]);
@@ -199,6 +210,7 @@ function openSmallBusiness() {
       t = el("table", undefined, "pay-table"),
       body = el("tbody");
     t.append(el("caption", "Market day " + e.day), body);
+    // Each line of the day's money: sales, then what it cost.
     for (const [n, v, c] of [
       ["I sold " + e.sold + " of " + e.made, "+ " + B.fmt(e.sales)],
       ["Supplies", "− " + B.fmt(e.supplies), "is-less"],
@@ -227,6 +239,7 @@ function openSmallBusiness() {
     const h = title("Four market days"),
       chart = el("ul", undefined, "stall-month"),
       change = s.cash - B.START;
+    // A line for each day of the market so far.
     for (const e of s.log)
       chart.append(
         el(
@@ -259,6 +272,7 @@ function openSmallBusiness() {
       el("p", "If you sell things for real, ask someone you trust about permits, taxes and your benefits.", "vs-note"),
       button(
         "Start again with something new",
+        /** Starts over: forgets the stall and picks again. */
         () => {
           s = null;
           B.save(localStorage, null);

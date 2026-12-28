@@ -21,6 +21,7 @@ function openHandsOn(id) {
 function renderActivity() {
   const d = activityKit.get(activity.id),
     p = panel(d.title + (activity.paused ? " · Paused" : ""));
+  /** Does one step of the hands-on task and draws it again. */
   function act(action) {
     activity = activityKit.transition(activity, action);
     render();
@@ -31,6 +32,7 @@ function renderActivity() {
   if (activity.paused) {
     p.append(
       button("Resume when ready", () => act({ type: "resume" }), "primary"),
+      /** Ends the practice and goes Home. */
       button("End practice", () => {
         home();
         focusTitle();
@@ -40,6 +42,7 @@ function renderActivity() {
   }
   p.append(el("p", d.task + ". All tasks are optional; you can observe or stop at any point."));
   const scene = el("div", undefined, "activity-scene");
+  // A card for each thing in the task: where it goes, or a button to move it.
   for (const o of d.objects) {
     if (!o.destination) {
       const destination = el("div", undefined, "object-card destination");
@@ -78,7 +81,9 @@ function renderActivity() {
   p.append(taskActions);
   p.append(el("h3", "Communication board"));
   const categories = el("div", undefined, "actions");
+  // A button for each group of words, plus all of them and my own.
   for (const [id, label] of [["all", "All words"], ...activityKit.groups.map(g => [g.id, g.label]), ["custom", "My words"]]) {
+    /** Shows the words of this group. */
     const b = button(label, () => {
       activityGroup = id;
       render();
@@ -88,6 +93,7 @@ function renderActivity() {
     categories.append(b);
   }
   p.append(categories);
+  /** Shows or hides the symbols with the words. */
   const toggle = button(activitySymbols ? "Hide symbols" : "Show symbols", () => {
     activitySymbols = !activitySymbols;
     render();
@@ -125,6 +131,7 @@ function renderActivity() {
   field.id = "activity-message";
   field.maxLength = 300;
   field.value = typed;
+  /** Keeps what is typed and updates the buttons. */
   field.addEventListener("input", () => {
     typed = field.value;
     sync();
@@ -132,11 +139,13 @@ function renderActivity() {
   p.append(label, field);
   const full = () => [tokens.join(" "), typed.trim()].filter(Boolean).join(" ");
   const controls = el("div", undefined, "actions");
+  /** Takes the last word off the message. */
   const undo = button("Undo word", () => {
     tokens = tokens.slice(0, -1);
     msg.textContent = tokens.join(" ") || "Your message is empty.";
     sync();
   });
+  /** Empties the message. */
   const clear = button("Clear message", () => {
     tokens = [];
     typed = "";
@@ -147,6 +156,7 @@ function renderActivity() {
   const speak = button("Speak message", () => globalThis.practiceAudio.readText(full()));
   const send = button(
     "Communicate",
+    /** Sends the message in the task, if it isn't empty or too long, and starts a new one. */
     () => {
       const value = full();
       if (!value || value.length > 600) return;
@@ -156,9 +166,11 @@ function renderActivity() {
     },
     "primary"
   );
+  /** Turns the message buttons on or off for what is in the message now. */
   function sync() {
     practiceUI.syncMessage(tokens, full(), { undo, send, speak });
   }
+  // Switch scanning stops on each of these.
   for (const b of [undo, clear, speak, send]) b.dataset.scan = "true";
   controls.append(undo, clear, speak, send);
   p.append(controls);
@@ -174,6 +186,7 @@ function renderActivity() {
   p.append(
     customLabel,
     custom,
+    /** Adds my own word and shows My words, or says why it can't be added. */
     button("Add word", () => {
       try {
         customWords = activityKit.addCustom(customWords, custom.value);
@@ -188,6 +201,7 @@ function renderActivity() {
   );
   p.append(
     button("Take a break", () => act({ type: "pause" })),
+    /** Ends the practice and goes Home. */
     button("End practice", () => {
       home();
       focusTitle();
