@@ -4,6 +4,8 @@ The short version for visitors is the [What's new](https://practiceworld.onrende
 
 ## December 28, 2026
 
+- **Small talk on the bus.** Keep the time and change the stop. Ask for pictures or say neither. In a conversation you can pause in the middle of a word, see what two possible replies mean or reject both.
+
 - **My talker is broken.** Finish on paper even when the screen lights up. Ask for a familiar layout on a borrowed talker, deal with a longer wait or point to a picture when a word is missing.
 
 - **My words.** Try a board before saving it. Change a word or symbol even when you have all six boards. Keep a familiar word in its place, make a separate copy or print one board.

@@ -4,6 +4,11 @@
 
 This checkpoint covers the transfer from Claude through the Phase 8 Codex passes. [Current main](https://github.com/spgilm/PracticeWorld/commits/main/) and [GitHub Actions](https://github.com/spgilm/PracticeWorld/actions/workflows/test.yml?query=branch%3Amain) take priority over this snapshot. Read [CLAUDE.md](../../CLAUDE.md) for working preferences and [the full roadmap](../ROADMAP.md) for decisions.
 
+## Communication repair and first screen group · December 28, 2026 (ChatGPT)
+
+- Added [616–620](../roadmap/next/31-my-words.md) to the bus conversation and the reply controls. Added two routes, a simulated late voice result and keyboard checks. Live review with Claude still open.
+- The [unit suite on e845c5d](https://github.com/spgilm/PracticeWorld/actions/runs/52361002927/job/161952660389) passed including the Undo check. Pulled Claude’s [golf fix](https://github.com/spgilm/PracticeWorld/commit/fb30fa6). Claimed group 1.
+
 ## My talker is broken · December 28, 2026 (ChatGPT)
 
 - Added [611–615](../roadmap/next/31-my-words.md) within the three rounds. Reviewed the paper, device and picture choices. Left live paths for Claude.

@@ -9,9 +9,18 @@ const conversations = (() => {
     speaker,
     text,
     cue,
-    choices: choices.map(([label, next, feedback]) => ({ label, next, feedback }))
+    choices: choices.map(([label, next, feedback, detail]) => ({ label, next, feedback, ...detail }))
   });
   const end = (text, cue = "Conversation over") => ({ speaker: "Narrator", text, cue, end: true });
+  // Keep the time fixed. The two picture choices and the direct answers lead to the same stops.
+  const stop = (place, symbol) => [
+    "The " + place + " at two",
+    place,
+    "The " + place + " at two.",
+    { meaning: "You get off at the " + place + " at two. Kwame repeats your stop.", ...(symbol ? { symbol } : {}) }
+  ];
+  const pictures = ["Ask me with pictures", "pictures", "I have two pictures."];
+  const leaveOpen = ["Neither", "open", "Okay. I’ll leave it open.", { meaning: "You leave the stop open. Kwame waits." }];
   const list = Object.freeze(
     [
       {
@@ -208,8 +217,24 @@ const conversations = (() => {
           ]),
           b: say("Kwame", "Where are you headed?", "Your turn", [
             ["To work. And you?", "c", "“The library. I volunteer there.”"],
-            ["Tell him my full address", "r1", "Kwame looks surprised."]
+            ["Tell him my full address", "r1", "Kwame looks surprised."],
+            ["I get off at two", "guess", "Two. Got it."]
           ]),
+          guess: say("Kwame", "Your friend said the mall at two. Is that right?", "Check the stop", [
+            stop("library"),
+            ["No, ask me directly", "direct", "Of course."],
+            pictures
+          ]),
+          direct: say("Kwame", "Where do you get off at two?", "Your turn", [
+            stop("library"),
+            stop("park"),
+            pictures,
+            ["I’ll leave it open", "open", "Okay. Take your time."]
+          ]),
+          pictures: say("Kwame", "You can point.", "Your stop at two", [stop("library", "book_shelf"), stop("park", "tree"), leaveOpen]),
+          library: end("Your stop is the library. The time is still two."),
+          park: end("Your stop is the park. The time is still two."),
+          open: end("The time is two. You haven’t picked a stop."),
           r1: say("Kwame", "Oh, um… okay.", "Listen", [
             ["Say “I mean, just to work”", "c", "Kwame smiles. “Me, the library.”"],
             ["Keep sharing details", "r2", "Kwame says, “You don't have to tell strangers all that.”"]

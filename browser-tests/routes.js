@@ -29,6 +29,8 @@ const INSIDE=[
 ];
 /** Screens with no door of their own: what to call, then which buttons to press, in order. A press is a label or a selector. */
 const DEEP={
+  "talk-wait":[["openConversation","cv-lunch"],".say-it summary","I’m still saying it"],
+  "bus-pictures":[["openConversation","cv-bus"],"It sure is!","I get off at two","Ask me with pictures"],
   "talk-edit":[["openTalkBoard","core"],"Clear",".talk-cell:nth-child(1)",".talk-cell:nth-child(7)","Edit message"],
   "talk-excerpt":[["openTalkBoard","core"],"Clear",".talk-cell:nth-child(1)",".talk-cell:nth-child(7)","Edit message","Show big"],
   "trip-message":[["openCheckIn"],".trip-request"],

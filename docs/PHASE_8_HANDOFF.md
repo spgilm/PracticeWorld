@@ -106,6 +106,8 @@ After adding, run `node scripts/story-list.js`, `search-list.js`, `story-manifes
 
 - **The one look.** In `styles/12-one-look.css`, write the page color out and never name a theme or use `!important` (the [style guide](STYLE_GUIDE.md#one-look-december-28-2026) says why). The readable font now loads for everyone, so `browser-tests/access-phase10.spec.js` expects it on the first visit.
 
+- **Conversation repair.** In `cv-bus`, the friend’s guess is in Kwame’s question. Only the player’s chosen labels go in the map. The first two choices at `pictures` carry bundled symbols. Keep both available with two choices at a time. In `sayItMyWay`, preview is read-only. Pause removes the other replies and cancels recognition. Resume never sends. Stop clears only this entry. Routes are `deep:bus-pictures` and `deep:talk-wait`.
+
 - **My talker is broken.** All three rounds are in `brokenTalkerTrip`. Keep the two selected words on both surfaces in the first round. In round three, only an explicit trip to a later day shows a returned talker. The bowl and clock have touch targets over the pictures and matching keyboard buttons. The guess is a question until the player confirms.
 
 - **Saved boards.** `aacBoards.layout` places one-based pins first. Unpinned words fill open places in their old order. Older boards need no conversion. Use `gridOf` with a separate callback for previews to avoid adding to the message or speaking. Pass the original boards to `save` so a stale form or Undo cannot replace a more recent save. Pass the board page to `undoNote` to keep it with that page. Return false on failure to keep Undo and prevent a false success message.

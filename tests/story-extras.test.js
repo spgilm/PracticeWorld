@@ -115,3 +115,52 @@ test("talks have no clock: nothing in the chat player waits, repeats or hurries"
   assert.doesNotMatch(code, /setTimeout|setInterval/);
 });
 test("the story manifest is up to date", () => assert.equal(fs.readFileSync(M.FILE, "utf8"), M.text(), "Run node scripts/story-manifest.js"));
+
+/** Each answer comes from the live choices at that turn, in the first telling. */
+function busRide(...answers) {
+  const bus = require("../src/convo.js").find("cv-bus");
+  let state = E.begin(bus);
+  for (const label of ["It sure is!", "I get off at two", ...answers]) {
+    const choice = E.look(bus, state).choices.find(c => c.label === label);
+    assert.ok(choice, label);
+    state = E.select(bus, state, choice.index, 0);
+  }
+  return { state, view: E.look(bus, state) };
+}
+
+test("correct only the stop and keep the friend's guess out of my answers", () => {
+  assert.match(busRide().view.text, /friend said the mall at two/);
+  assert.equal(busRide("The library at two").state.history.at(-1).feedback, "The library at two.");
+  const ask = "No, ask me directly";
+  assert.match(busRide(ask).view.text, /Where do you get off at two/);
+  for (const place of ["park", "library"]) {
+    const {state, view} = busRide(ask, "The "+place+" at two");
+    assert.ok(view.end);
+    assert.equal(state.node, place);
+    assert.equal(state.history.at(-1).feedback, "The "+place+" at two.");
+    assert.deepEqual(state.history.map(h=>h.label), ["It sure is!","I get off at two",ask,"The "+place+" at two"]);
+  }
+});
+
+test("pictures carry the same destinations, neither stays open and a preview is not a turn", () => {
+  const say = require("../src/say-it.js"), pictures = "Ask me with pictures";
+  const {state, view} = busRide(pictures), before = JSON.stringify(state);
+  assert.doesNotMatch(view.text, /\?/);
+  assert.deepEqual(view.choices.map(c => c.symbol), ["book_shelf", "tree", undefined]);
+  assert.equal(say.match(view.choices, "library park"), null);
+  const both = say.maybe(view.choices, "library park");
+  assert.deepEqual(both, [0,1]);
+  for (const i of both) {
+    const choice = view.choices[i];
+    assert.match(choice.meaning, new RegExp("You get off at the "+choice.next+" at two. Kwame"));
+    assert.ok(fs.existsSync(path.join(__dirname,"..","src","symbols",choice.symbol+".svg")));
+    assert.equal(busRide(pictures, choice.label).state.node, choice.next);
+  }
+  assert.equal(JSON.stringify(state), before);
+  for (const way of [[pictures,"Neither"],["No, ask me directly",pictures,"Neither"],["No, ask me directly","I’ll leave it open"]]) {
+    const result = busRide(...way);
+    assert.ok(result.view.end);
+    assert.match(result.view.text, /haven’t picked a stop/);
+    assert.doesNotMatch(JSON.stringify(result.state.history), /mall|library|park/);
+  }
+});

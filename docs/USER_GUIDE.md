@@ -51,6 +51,14 @@ Choose **Edit** next to a board. Pick a word in the preview to change its name o
 
 **Copy** starts a separate board if you have a free space. Use **Print only** beside a board to take that one on paper. **Print my words** includes all your saved boards.
 
+## Saying it my way
+
+In **Small talk on the bus**, choose **It sure is!** and **I get off at two**. If your friend gives the wrong stop, choose **No, ask me directly**. For pictures, choose **Ask me with pictures**. Pick the library, the park or **Neither**. Two stays the time.
+
+Open **Say it my way**. When two replies fit, **What could each reply mean?** lets you read both before choosing. **No, something else** leaves your words in the box.
+
+In a conversation, **I’m still saying it** pauses the turn. Keep typing if you want. **Resume** keeps your words. **Stop** clears just this reply. Neither sends an answer.
+
 ## My talker is broken
 
 Find it under **Practice → Getting help**. Choose **My board** and **More** to finish your message on paper or on the screen.

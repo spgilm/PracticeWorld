@@ -49,8 +49,10 @@ function chatPlayer(box, script, opts = {}) {
       actions.append(scenarioFollowupButton(script.id, node.text));
       return;
     }
+    let waiting = false;
     /** The person picked reply `i`: show it, then the answer it leads to. */
     const say = i => {
+      if (waiting || node !== script.nodes[state.node] || !box.isConnected) return;
       const c = node.choices[i];
       bubble("You", c.label, true);
       // The same words can get another answer the next time, like in a real talk.
@@ -70,13 +72,32 @@ function chatPlayer(box, script, opts = {}) {
       show();
       actions.querySelector("button")?.focus();
     };
-    const choices = node.choices.map((c, index) => ({ label: c.label, index }));
+    const choices = node.choices.map((c, index) => ({ ...c, index }));
     const replies = readingLevel.choiceButtons({ choices }, say);
     replies.classList.add("lesson-choices", "chat-actions");
+    // Both pictured answers come first, including when someone asks for two choices at a time.
+    for (const [i, { symbol }] of choices.entries()) {
+      if (!symbol) continue;
+      const image = el("img"),
+        plate = el("span", undefined, "vs-pic has-symbol");
+      image.alt = "";
+      plate.setAttribute("aria-hidden", "true");
+      image.addEventListener("error", () => plate.remove(), { once: true });
+      image.src = symbolKit.url(symbol);
+      plate.append(image);
+      replies.children[i].prepend(plate);
+    }
     actions.replaceWith(replies);
     actions = replies;
     // Typed, spoken or from the talk board: the same turn, any way someone likes (item 253). Nobody hurries them.
-    if (choices.length) ownReply.append(sayItMyWay({ choices }, say));
+    // A pause is local to this turn. Keep the input and Talk available without a reply slipping through.
+    function wait(on) {
+      waiting = on;
+      if (on) replies.remove();
+      else ownReply.before(replies);
+      write(cue, on ? "I’m still saying it" : node.cue || "");
+    }
+    if (choices.length) ownReply.append(sayItMyWay({ choices, wait }, say));
     if (opts.readAloud) practiceAudio.readAuthored(node.text);
   }
   show();

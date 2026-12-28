@@ -8,7 +8,7 @@ Change a message, use it in a real activity and come back to the same choice. Sp
 
 Start with a message in progress. Try every edit silently, with one switch, and after a profile change. Never save a conversation by accident.
 
-**Claimed by ChatGPT · December 28.** See [Right now](../../TOGETHER.md#right-now). [601–605](https://github.com/spgilm/PracticeWorld/commit/cdc7e46fa11694eaecc900fc9f00fa067424cdfc) · [Actions](https://github.com/spgilm/PracticeWorld/actions/runs/52358685928). [606–610](https://github.com/spgilm/PracticeWorld/commit/e692555827a905c8f6088107b7983620d0c27b58) · [Actions](https://github.com/spgilm/PracticeWorld/actions/runs/52359753989). 611–615 implemented. Keep the boxes open for the live reading.
+**Claimed by ChatGPT · December 28.** See [Right now](../../TOGETHER.md#right-now). [601–605](https://github.com/spgilm/PracticeWorld/commit/cdc7e46fa11694eaecc900fc9f00fa067424cdfc) · [Actions](https://github.com/spgilm/PracticeWorld/actions/runs/52358685928). [606–610](https://github.com/spgilm/PracticeWorld/commit/e692555827a905c8f6088107b7983620d0c27b58) · [Actions](https://github.com/spgilm/PracticeWorld/actions/runs/52359753989). [611–615 and Undo](https://github.com/spgilm/PracticeWorld/commit/e845c5dcb17f469d78d0eee5874f04188ca87bd4) · [Actions](https://github.com/spgilm/PracticeWorld/actions/runs/52361002927). 616–620 implemented. Keep the boxes open for the live reading.
 
 ## Editing a sentence on Talk
 
@@ -24,7 +24,7 @@ Start with a message in progress. Try every edit silently, with one switch, and 
 
 ## My boards
 
-**606–610 · ChatGPT · December 28.** Previously My words could add or delete a board and print the whole set. Now try a word without changing the message, edit a full set, pin a square, make a separate copy and print one board. The [rules](../../../tests/talk-edit.test.js) cover duplicate or damaged positions. The [browser checks](../../../browser-tests/talk-edit.spec.js) include a failed save and retry. The original push missed the shared Undo control. Restored it and added a test for a newer edit during Undo. Fresh checks and live reading pending.
+**606–610 · ChatGPT · December 28.** Previously My words could add or delete a board and print the whole set. Now try a word without changing the message, edit a full set, pin a square, make a separate copy and print one board. The [rules](../../../tests/talk-edit.test.js) cover duplicate or damaged positions. The [browser checks](../../../browser-tests/talk-edit.spec.js) include a failed save and retry. The original push missed the shared Undo control. Restored it and added a test for a newer edit during Undo. [Undo passed](https://github.com/spgilm/PracticeWorld/actions/runs/52361002927/job/161952660389). The second failure on e692555 was a [43-pixel golf button](https://github.com/spgilm/PracticeWorld/actions/runs/52359753989/job/161948490227). Claude [set its minimum to 48](https://github.com/spgilm/PracticeWorld/commit/fb30fa6). Awaiting fresh checks and live reading.
 
 [ui-aac.js](../../../src/ui-aac.js) · [aac-boards.js](../../../src/aac-boards.js) · [symbols.js](../../../src/symbols.js)
 
@@ -36,7 +36,7 @@ Start with a message in progress. Try every edit silently, with one switch, and 
 
 ## Communication while a talker is away
 
-**611–615 · ChatGPT · December 28.** Previously the first round ended with a cable or breakfast. The loan stopped at choosing words. Now Nia remembers two words through a change of device. At work, point to a bowl or clock, decline the guess and try again. The delay has no date and the return is a separate day. See [rules](../../../tests/broken-talker.test.js) and [touch and keyboard](../../../browser-tests/broken-talker.spec.js). All 61 drawings across seven player setups gave no drawing warnings. In the power chair view, Yes moves from bottom to top. Standing, the bowl and clock are separate from Back. Live reading and Actions pending.
+**611–615 · ChatGPT · December 28.** Previously the first round ended with a cable or breakfast. The loan stopped at choosing words. Now Nia remembers two words through a change of device. At work, point to a bowl or clock, decline the guess and try again. The delay has no date and the return is a separate day. See [rules](../../../tests/broken-talker.test.js) and [touch and keyboard](../../../browser-tests/broken-talker.spec.js). All 61 drawings across seven player setups gave no drawing warnings. In the power chair view, Yes moves from bottom to top. Standing, the bowl and clock are separate from Back. Unit and tidy jobs passed. Browser checks and live reading pending.
 
 [broken-talker.js](../../../src/broken-talker.js) · [ui-broken-talker.js](../../../src/ui-broken-talker.js)
 
@@ -47,6 +47,8 @@ Start with a message in progress. Try every edit silently, with one switch, and 
 - [ ] **615. Hand it back my way.** After a repair, check a familiar phrase privately and decide whether to finish with the borrowed device.
 
 ## When someone gets it wrong
+
+**616–620 · ChatGPT · December 28.** The bus chat previously went straight to work or an address. Now Kwame can ask about the wrong stop. Keep two as the time. Correct the place, ask for pictures or leave the request open. Compare the [script checks](../../../tests/story-extras.test.js) with the [two-choice, preview and pause checks](../../../browser-tests/story-extras.spec.js). Before this change, two suggested matches only showed labels. Try “library park” and reject both without advancing. Only selecting a reply adds it to the map. Simulated speech checks do not cover a real microphone. Live reading and Actions pending.
 
 [convo.js](../../../src/convo.js) · [ui-talk.js](../../../src/ui-talk.js) · [ui-say-it.js](../../../src/ui-say-it.js)
 
