@@ -134,12 +134,14 @@ body:not(.large,.letters-wider) .visit-card{max-width:68rem}
 /* Story player: help levels, own words, and the way someone went. */
 .gus-pick{display:block;margin:-2px 0 6px;font-weight:650;color:#5a4a18}
 .lesson-answer.is-suggested{border-color:#b98a1c;box-shadow:inset 0 0 0 2px #e4b94c}
-:is(.say-it,.story-help){margin:12px 0;border:1px solid var(--look-line);border-radius:var(--look-radius);background:var(--look-surface);color:var(--look-ink)}
+/* The box pads its own content, so the words, the text box and the buttons never touch its edge. The summary still spans
+   the whole width, so the whole top line opens and closes it. */
+:is(.say-it,.story-help){margin:12px 0;padding:0 14px 12px;border:1px solid var(--look-line);border-radius:var(--look-radius);background:var(--look-surface);color:var(--look-ink)}
 /* A fold inside a fold (what each reply could mean, inside Say it my way) is a line, not a box inside a box. */
-:is(.say-it,.story-help) :is(.say-it,.story-help){margin:8px 0 0;border:0;border-top:1px solid var(--look-line);border-radius:0;background:transparent}
-:is(.say-it,.story-help) :is(.say-it,.story-help)>summary{padding-inline:0}
-:is(.say-it,.story-help)>summary{min-height:48px;padding:12px 14px;font-weight:700;cursor:pointer}
-:is(.say-it,.story-help)>:not(summary){margin-inline:14px}
+:is(.say-it,.story-help) :is(.say-it,.story-help){margin:8px 0 0;padding:0;border:0;border-top:1px solid var(--look-line);border-radius:0;background:transparent}
+:is(.say-it,.story-help) :is(.say-it,.story-help)>summary{margin-inline:0;padding-inline:0}
+:is(.say-it,.story-help)>summary{min-height:48px;margin-inline:-14px;padding:12px 14px;font-weight:700;cursor:pointer}
+:is(.say-it,.story-help):not([open]){padding-bottom:0}
 .say-it input{width:100%}
 .speech-ask{margin:10px 14px 14px;padding:12px;border-radius:12px;background:#fff6dc}
 .story-levels{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,11rem),1fr));gap:8px;margin-bottom:14px}

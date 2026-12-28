@@ -193,6 +193,7 @@ test("Talk: a fold inside Say it my way is a line, a sticker note leaves room un
   const inner=ruleIn(newer,":is(.say-it,.story-help) :is(.say-it,.story-help)");
   assert.match(inner,/border:0/);
   assert.match(inner,/border-top:1px solid var\(--look-line\)/);
+  assert.match(ruleIn(newer,":is(.say-it,.story-help)"),/padding:0 14px 12px/,"the box pads its content, so nothing touches its edge");
   assert.match(ruleIn(newer,":is(.saved-kind,.saved-all)"),/border:0;border-top:1px solid var\(--look-line\)/);
   assert.match(ruleIn(newer,".saved-all"),/border:2px solid var\(--look-warm\)/,"Remove everything still stands apart");
   const play=fs.readFileSync(path.join(root,"styles/05-play-and-living.css"),"utf8");
