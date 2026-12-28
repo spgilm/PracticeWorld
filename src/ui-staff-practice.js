@@ -22,11 +22,13 @@ function academyUsedTool(id) {
 
 /** Small pieces the three practice screens share: a focusable heading, a status line, showing a page, a back button and story cards. */
 const staffPracticeParts = (() => {
+  /** A heading that can take the focus. */
   const heading = text => {
     const h = el("h3", text);
     h.tabIndex = -1;
     return h;
   };
+  /** A note that a screen reader reads when it changes, with this class. */
   const status = cls => {
     const p = el("p", undefined, cls);
     p.setAttribute("role", "status");
@@ -47,6 +49,7 @@ const staffPracticeParts = (() => {
   /** A list of things to pick from, each with a small scene. */
   const cards = (list, pick, done) => {
     const grid = el("div", undefined, "academy-grid");
+    // A picture button for each talk or scene.
     for (const x of list) {
       const b = button(staffT(x.title), () => pick(x), "academy-tile");
       b.dataset.item = x.id;
@@ -141,6 +144,7 @@ function renderStaffTalks(page, back, start) {
         choices = el("div", undefined, "lesson-choices"),
         next = button(
           staffT("Next"),
+          /** On to the step the choice leads to, with the person looking as they feel. */
           () => {
             const c = S.led(node, picks.at(-1));
             step(c.next, c.felt > 0 ? "happy" : c.felt < 0 ? "sad" : "calm");
@@ -156,6 +160,7 @@ function renderStaffTalks(page, back, start) {
           changed = times > 0 && node.choices[index].or;
         went.set(key, times + 1);
         picks.push(way ? [index, way] : index);
+        // Once a choice is made, no other can be pressed.
         for (const b of choices.children) b.disabled = true;
         say.replaceChildren(
           ...(changed ? [el("strong", staffT("Same choice, another day. This time it goes differently.")), " "] : []),
@@ -167,6 +172,7 @@ function renderStaffTalks(page, back, start) {
       // The order changes with the step, so the first answer isn't always the better one.
       const order = node.choices.map((_, i) => i);
       if ((talk.id.length + id.length) % 2) order.reverse();
+      // A button for each choice, in this order.
       for (const i of order) {
         const c = node.choices[i];
         choices.append(button(staffT(c.label), () => take(i), "lesson-answer"));
@@ -174,6 +180,7 @@ function renderStaffTalks(page, back, start) {
       const actions = el("div", undefined, "day-actions");
       actions.append(
         next,
+        /** Reads the feedback once a choice is made, or the step and its choices before. */
         button(staffT("Read aloud"), () =>
           practiceLanguage.read(
             say.textContent ? [S.led(node, picks.at(-1)).feedback] : [node.text, ...order.map(i => node.choices[i].label)]
@@ -215,21 +222,25 @@ function renderObserve(page, back) {
       stage = el("div", undefined, "observe-stage"),
       words = P.status("observe-words"),
       count = el("p", undefined, "shift-progress");
+    /** Stops playing and shows the next moment. */
     const next = button(staffT("Next moment"), () => {
         stop();
         move(1);
       }),
+      /** Plays the scene, or pauses it. */
       play = button("", () => {
         timer ? stop() : go();
       }),
       write = button(
         staffT("Write what happened"),
+        /** Stops playing and goes to writing what happened. */
         () => {
           stop();
           note(scene);
         },
         "vs-primary"
       );
+    /** The play button says Play, Pause or Watch again. */
     const label = () => {
       play.textContent = timer ? staffT("Pause") : at ? staffT("Watch again") : staffT("Play");
     };
@@ -250,6 +261,7 @@ function renderObserve(page, back) {
         write.focus();
       }
     }
+    /** Stops playing. */
     function stop() {
       clearInterval(timer);
       timer = null;
@@ -259,6 +271,7 @@ function renderObserve(page, back) {
     function go() {
       at = 0;
       draw();
+      /** A new moment every 7 seconds, until someone leaves the page. */
       timer = setInterval(() => {
         if (!stage.isConnected) return stop();
         move(1);
@@ -268,6 +281,7 @@ function renderObserve(page, back) {
     const all = el("details", undefined, "observe-text"),
       ol = el("ol");
     all.append(el("summary", staffT("Read the whole scene")), ol);
+    // Each moment, written out.
     for (const b of scene.beats) ol.append(el("li", line(b)));
     const actions = el("div", undefined, "day-actions");
     actions.append(play, next, write);
@@ -281,6 +295,7 @@ function renderObserve(page, back) {
       words,
       actions,
       all,
+      /** Stops playing and goes back to the scenes. */
       button(staffT("Choose another scene"), () => {
         stop();
         list(scene.id);
@@ -292,9 +307,11 @@ function renderObserve(page, back) {
   function note(scene) {
     const h = P.heading(staffT(scene.title)),
       result = P.status("observe-result"),
+      /** Checks the note against the scene: the facts it has, and anything to leave out. */
       box = coachBox(staffT("My practice note"), coach => {
         const r = O.review(scene, box.textArea.value, practiceLanguage.current(), coach),
           ul = el("ul", undefined, "observe-facts");
+        // Each fact, marked if the note has it.
         for (const f of r.facts)
           ul.append(
             el(
@@ -384,10 +401,12 @@ function renderTeachingPlan(page, back) {
         who();
       })
     );
+    // A button for each everyday skill to teach.
     for (const a of skills)
       grid.append(
         button(
           a.emoji + " " + a.label,
+          /** Teaches this skill: its steps, up to eight. */
           () => {
             skill = a.label;
             steps = a.steps.map(s => s.label).slice(0, 8);
@@ -397,6 +416,7 @@ function renderTeachingPlan(page, back) {
         )
       );
     select.append(el("option", staffT("Choose one")));
+    /** Each other activity with more than two steps, as a choice in the menu. */
     dayKit.library.forEach(a => {
       if (!skills.includes(a) && a.steps.length > 2) {
         const o = el("option", a.label);
@@ -428,9 +448,11 @@ function renderTeachingPlan(page, back) {
   /** Choose who to teach. Each learner has their own story. */
   function who() {
     const grid = el("div", undefined, "academy-grid has-stories");
+    // A button for each made-up learner.
     for (const l of T.learners) {
       const b = button(
         "",
+        /** Starts teaching this learner. */
         () => {
           learner = l;
           state = T.start(steps);
@@ -457,6 +479,7 @@ function renderTeachingPlan(page, back) {
       say = P.status("lesson-feedback"),
       levels = el("div", undefined, "help-levels"),
       scene = el("div");
+    /** Shows the learner at home, looking `feeling` and doing `doing`. */
     const face = (feeling, doing) =>
       scene.replaceChildren(sceneWithPeople("home", "role-scene", [{ name: learner.id, feeling, doing }], practiceSky.at()));
     face("calm");
@@ -470,9 +493,11 @@ function renderTeachingPlan(page, back) {
       );
     /** The step is done: lock the choices and offer what's next. */
     const after = () => {
+      // Once help is chosen, no other help can be pressed.
       for (const b of levels.children) b.disabled = true;
       const n = button(
         state.at < state.steps.length ? staffT("Next step") : staffT("See how it went"),
+        /** On to the next step, or how it went after the last. */
         () => {
           if (state.at < state.steps.length) go();
           else {
@@ -489,6 +514,7 @@ function renderTeachingPlan(page, back) {
     T.levels.forEach((l, k) => {
       const b = button(
         "",
+        /** Gives this help: it may work, need a question first, or need more help. */
         () => {
           const r = T.help(state, k);
           state = r.state;
@@ -533,6 +559,7 @@ function renderTeachingPlan(page, back) {
       say.textContent = staffT("Ask first: “Can I guide your hand?”");
       box.append(
         button(staffT("Ask {name}", { name: learner.id }), () => said(learner.id === "Lena"), "vs-primary"),
+        /** Back to choosing help. */
         button(staffT("Choose other help"), () => {
           box.remove();
           say.textContent = "";
@@ -579,14 +606,17 @@ function renderTeachingPlan(page, back) {
     t.append(el("caption", staffT("Help at each step")), head);
     head.append(el("th", staffT("Step")));
     state.used.forEach((_, k) => head.append(el("th", staffT("Try {n}", { n: k + 1 }))));
+    /** A row for each step, with the help used each time. */
     state.steps.forEach((s, i) => {
       const row = el("tr");
       row.append(el("th", s));
+      // Each time: the help used on this step, or a dash.
       for (const used of state.used) row.append(el("td", used[i] === null ? "–" : staffT(T.levels[used[i]].name)));
       t.append(row);
     });
     const total = el("tr");
     total.append(el("th", staffT("How much help")));
+    // A bar for each amount of help.
     for (const a of amounts) {
       const c = el("td"),
         bar = el("span", undefined, "help-bar");
@@ -612,8 +642,10 @@ function renderTeachingPlan(page, back) {
     const actions = el("div", undefined, "day-actions");
     if (!state.over) actions.append(button(staffT("Start try {n}", { n: state.tries + 1 }), go, "vs-primary"));
     actions.append(
+      /** Prints the teaching plan: where to start for each step. */
       button(staffT("Print this plan"), () => {
         const plan = el("ol");
+        /** Each step and the help to start with. */
         state.steps.forEach((s, i) =>
           plan.append(el("li", s + ": " + staffT("start with “{help}”", { help: staffT(T.levels[T.suggest(state, i)].name) })))
         );
@@ -630,6 +662,7 @@ function renderTeachingPlan(page, back) {
         const note = el("p", staffT("The steps are on My day."), "vs-note");
         note.setAttribute("role", "status");
         actions.after(note);
+        /** Send the steps to My day can't be pressed again. */
         actions.querySelectorAll("button").forEach(b => {
           if (b.textContent === staffT("Send the steps to My day")) b.disabled = true;
         });

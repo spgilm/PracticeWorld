@@ -48,6 +48,7 @@ function academySaveShift(result, id) {
 function coachPreview(text, flags) {
   const box = el("p", undefined, "coach-preview");
   let at = 0;
+  // The words up to each flagged word stay plain; the flagged word is marked.
   for (const flag of flags) {
     if (flag.index > at) box.append(document.createTextNode(text.slice(at, flag.index)));
     box.append(el("mark", text.slice(flag.index, flag.index + flag.word.length)));
@@ -85,6 +86,7 @@ function coachBox(labelText, onCheck) {
         coachPreview(text.trim(), review.flags)
       );
       const list = el("ul", undefined, "coach-flags");
+      // Each flagged word, with why and what to write instead.
       for (const flag of review.flags) {
         const item = el("li");
         item.append(
@@ -98,6 +100,7 @@ function coachBox(labelText, onCheck) {
     }
     if (review.tips.length) {
       const tips = el("ul", undefined, "coach-tips");
+      // Each tip to make the note stronger.
       for (const tip of review.tips) tips.append(el("li", staffT(tip)));
       parts.push(el("p", staffT("To make it stronger:")), tips);
     }
@@ -119,6 +122,7 @@ function renderNoteCoach(page, back) {
   heading.tabIndex = -1;
   const box = coachBox(staffT("My practice note"));
   let sample = 0;
+  /** Puts the next example note in the box. */
   const example = button(staffT("Try an example note"), () => {
     box.textArea.value = staffT(practiceDocCoach.samples[sample % practiceDocCoach.samples.length]);
     sample++;
@@ -154,6 +158,7 @@ function renderShiftSim(page, back) {
   const heading = el("h3", staffT("Choose a practice shift"));
   heading.tabIndex = -1;
   const options = el("div", undefined, "lesson-choices");
+  // A button for each practice shift.
   for (const sim of shiftSim.shifts) {
     const entry = button(staffT(sim.title), () => runPracticeShift(page, back, sim), "lesson-answer");
     entry.dataset.shift = sim.id;
@@ -187,7 +192,9 @@ function runPracticeShift(page, back, sim) {
     next.hidden = true;
     // Show choices in a different order each step; scoring uses the original index.
     const order = step.choices.map((_, j) => j);
+    // Turn the order a step further for each step of the shift.
     for (let r = 0; r < index % order.length; r++) order.push(order.shift());
+    // A button for each choice, in the turned order.
     for (const j of order) {
       const choice = step.choices[j];
       choices.append(
@@ -196,6 +203,7 @@ function runPracticeShift(page, back, sim) {
           /** Records the answer, locks the choices and gives feedback. */
           () => {
             answers[index] = j;
+            // Once answered, no other choice can be pressed.
             for (const b of choices.querySelectorAll("button")) b.disabled = true;
             feedback.textContent = (choice.good ? staffT("Good choice.") : staffT("Think again.")) + " " + staffT(choice.feedback);
             feedback.dataset.result = choice.good ? "correct" : "retry";
@@ -215,6 +223,7 @@ function runPracticeShift(page, back, sim) {
     words.append(el("p", staffT(step.text), "lesson-prompt"), choices, feedback, actions);
     actions.append(
       next,
+      /** Reads the step, its choices, and the feedback for the one picked. */
       button(staffT("Read aloud"), () =>
         practiceLanguage.read([step.text, ...order.map(j => step.choices[j].label), step.choices[answers[index]]?.feedback])
       ),
@@ -227,6 +236,7 @@ function runPracticeShift(page, back, sim) {
     const heading = el("h3", staffT(sim.title));
     heading.tabIndex = -1;
     const facts = el("ul", undefined, "shift-facts");
+    // Each fact the note should have.
     for (const fact of sim.note.facts) facts.append(el("li", staffT(fact)));
     const box = coachBox(sim.id === "evening" ? staffT("My note about Rosa’s fall") : staffT("My practice note"));
     const finish = button(
@@ -263,7 +273,9 @@ function runPracticeShift(page, back, sim) {
       open = el("ul", undefined, "desk-sheet"),
       sheet = el("div");
     heading.tabIndex = -1;
+    // Each thing done on the shift, with its time.
     for (const r of rows) list.append(el("li", r.time + " · " + staffT(r.title) + ": " + staffT(r.did)));
+    // Each thing left open for the next shift.
     for (const r of rows.filter(r => r.open)) open.append(el("li", staffT(r.title)));
     sheet.append(
       el("h4", staffT("What you did")),
@@ -273,6 +285,7 @@ function runPracticeShift(page, back, sim) {
     );
     const actions = el("div", undefined, "day-actions");
     actions.append(
+      /** Prints the handoff, marked as practice. */
       button(staffT("Print"), () =>
         printSheet(staffT("Handoff from this shift"), [el("p", staffT("Practice only. The people are made up.")), sheet.cloneNode(true)])
       ),
@@ -297,6 +310,7 @@ function runPracticeShift(page, back, sim) {
     ];
     if (result.missed.length) {
       const list = el("ul");
+      // Each part to practice again.
       for (const title of result.missed) list.append(el("li", staffT(title)));
       parts.push(el("p", staffT("Practice these again:")), list);
     }
@@ -321,6 +335,7 @@ function runPracticeShift(page, back, sim) {
     actions.append(
       button(
         staffT("Practice again"),
+        /** Starts the shift again from the first step. */
         () => {
           answers.length = 0;
           show(0);
@@ -363,9 +378,11 @@ function renderPracticeRecord(page, back, stateKey) {
   const head = el("thead"),
     row = el("tr");
   row.append(el("th", staffT("Course")), el("th", staffT("Practiced")));
+  // Each heading heads its column.
   for (const th of row.children) th.scope = "col";
   head.append(row);
   const body = el("tbody");
+  // A row for each course: done or not, and when.
   for (const r of record.rows) {
     const tr = el("tr");
     tr.append(el("td", r.title), el("td", r.done ? (r.date ? staffT("Yes") + " · " + r.date : staffT("Yes")) : staffT("Not yet")));
@@ -381,6 +398,7 @@ function renderPracticeRecord(page, back, stateKey) {
   const notice = el("p", record.notice, "record-notice");
   const shift = el("section", undefined, "record-shifts");
   shift.append(el("h4", staffT("Practice shift")));
+  // How each practice shift went.
   for (const sim of shiftSim.shifts) {
     const line = el("p");
     const stats = practiceRecord.shiftSummary(academyShift(sim.id), staffT, practiceLanguage.locale());
@@ -389,6 +407,7 @@ function renderPracticeRecord(page, back, stateKey) {
   }
   const print = button(
     staffT("Print my practice record"),
+    /** Prints the practice record, with the name if one is typed. */
     () => {
       const parts = [];
       if (name.value.trim()) parts.push(el("p", staffT("Name: {name}", { name: name.value.trim() })));
@@ -400,6 +419,7 @@ function renderPracticeRecord(page, back, stateKey) {
   const practice = el("section", undefined, "record-practice");
   const finished = record.rows.filter(r => r.done);
   if (finished.length) {
+    /** Asks one question from a course already finished. */
     const refresh = button(staffT("5-minute refresher"), () => {
       const pool = staffAcademy.courses.filter(c => completed.has(c.id));
       renderRefresher(page, refresher.pick(pool), () => renderPracticeRecord(page, back, stateKey));
@@ -416,6 +436,7 @@ function renderPracticeRecord(page, back, stateKey) {
     const label = el("label", staffT("Completed course"), "vs-field");
     const select = el("select");
     select.setAttribute("aria-label", staffT("Completed course"));
+    // Each finished course, as a choice in the menu.
     for (const row of finished) {
       const option = el("option", row.title);
       option.value = row.id;
@@ -466,12 +487,14 @@ function renderAssignmentBuilder(page, initialState, back) {
   const rules = el("label", staffT("Rules for"), "vs-field");
   const select = el("select");
   select.setAttribute("aria-label", staffT("Rules for"));
+  // Each state, as a choice in the menu.
   for (const region of stateRules.list) {
     const option = el("option", staffT(region.name));
     option.value = region.code;
     select.append(option);
   }
   select.value = state;
+  /** Remembers the state chosen. */
   select.onchange = () => {
     state = select.value;
   };
@@ -479,6 +502,7 @@ function renderAssignmentBuilder(page, initialState, back) {
   const count = el("p");
   count.setAttribute("role", "status");
   const review = button(staffT("Review selection"), preview, "vs-primary");
+  /** Shows how many courses are chosen; Review works once there is one. */
   function update() {
     count.textContent = staffT("Courses selected · {n}", { n: selected.size });
     review.disabled = !selected.size;
@@ -492,11 +516,13 @@ function renderAssignmentBuilder(page, initialState, back) {
     const legend = el("legend", staffT("Courses {start}–{end} of {total}", { start: start + 1, end, total: courses.length }));
     legend.tabIndex = -1;
     group.replaceChildren(legend);
+    // A checkbox for each course on this page.
     for (const course of courses.slice(start, end)) {
       const label = el("label"),
         box = el("input");
       box.type = "checkbox";
       box.checked = selected.has(course.id);
+      /** Chooses this course, or takes it off. */
       box.onchange = () => {
         if (box.checked) selected.add(course.id);
         else selected.delete(course.id);
@@ -512,6 +538,7 @@ function renderAssignmentBuilder(page, initialState, back) {
     nav.replaceChildren(prev, next);
     if (focus) legend.focus();
   }
+  /** Shows the choices again, on the same page of courses. */
   function edit() {
     page.replaceChildren(heading, rules, count, group, nav, review, button(staffT("Back to courses"), back));
     fill(offset, false);
@@ -527,6 +554,7 @@ function renderAssignmentBuilder(page, initialState, back) {
     title.tabIndex = -1;
     const region = el("p", staffT("State rules: {state}.", { state: staffT(stateRules.list.find(s => s.code === state).name) }));
     const list = el("ol", undefined, "assignment-review");
+    // Each course chosen.
     for (const id of selected) list.append(el("li", staffT(courses.find(c => c.id === id).title)));
     const label = el("label", staffT("Practice link"), "vs-field");
     const field = el("input");
@@ -556,9 +584,11 @@ function renderAssignmentBuilder(page, initialState, back) {
     /** Prints a checklist of the assignment for the team. Practice only, not a certification. */
     const print = button(staffT("Print team checklist"), () => {
       const parts = [region.cloneNode(true), el("p", staffT("Training practice only, not a certification."))];
+      // A part for each course, with three lines to sign.
       for (const item of list.children) {
         const section = el("section", undefined, "assignment-print");
         section.append(el("h3", item.textContent));
+        // Three lines for a name and a date.
         for (let i = 0; i < 3; i++) section.append(el("p", staffT("Name ________________   Date __________")));
         parts.push(section);
       }
@@ -584,6 +614,7 @@ const refresherDateKey = "practiceworld.academy-refresher.v1";
 
 /** Present one untimed question at a time. Leaving early never records a completion. */
 function renderRefresher(page, items, back) {
+  /** Stops reading aloud and goes back. */
   const exit = () => {
     stopSpeech();
     back();
@@ -611,6 +642,7 @@ function renderRefresher(page, items, back) {
           /** Locks the choices and says whether the answer was right and why. */
           () => {
             stopSpeech();
+            // Once answered, no other answer can be pressed.
             for (const b of choices.children) b.disabled = true;
             const ok = i === correct;
             feedback.textContent = academyExplanation(ok, options[correct], why);
@@ -622,6 +654,7 @@ function renderRefresher(page, items, back) {
         )
       )
     );
+    /** Reads the question and answers, or the right answer and why once answered. */
     const read = button(staffT("Read aloud"), () =>
       practiceLanguage.read(feedback.textContent ? [options[correct], why] : [prompt, ...options])
     );
