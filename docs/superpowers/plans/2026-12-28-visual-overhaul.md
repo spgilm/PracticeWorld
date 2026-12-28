@@ -57,13 +57,13 @@
 **Files:**
 - Create: `styles/12-one-look.css`
 - Modify: `index.html` (add `<link rel="stylesheet" href="styles/12-one-look.css">` after `11-pages.css`)
-- Create: `tests/look.test.js`
+- Create: `tests/one-look.test.js`
 - Modify: `docs/STYLE_GUIDE.md` (a row for `12-one-look.css`, "twelve files")
 
 **Interfaces:**
 - Produces: the custom properties in the table above, on `:root`; later tasks and every screen use only these names.
 
-- [ ] **Step 1: Write `tests/look.test.js`**
+- [ ] **Step 1: Write `tests/one-look.test.js`**
 
 Opening comment line, then tests that read `styles/12-one-look.css` and the joined CSS (`require("../scripts/styles.js").read(root)`):
 - `"every shared value is defined once"`: each name in the table appears exactly once as `name:` in the new file.
@@ -88,7 +88,7 @@ Opening comment saying what it is for and that it loads last. Then:
 - [ ] **Step 4: Commit**
 
 ```bash
-git add styles/12-one-look.css styles/06-comfort.css index.html tests/look.test.js docs/STYLE_GUIDE.md
+git add styles/12-one-look.css styles/06-comfort.css index.html tests/one-look.test.js docs/STYLE_GUIDE.md
 git commit -m "One look, step 1: the shared values, one readable font and a warm page"
 ```
 
@@ -96,7 +96,7 @@ git commit -m "One look, step 1: the shared values, one readable font and a warm
 
 **Files:**
 - Modify: `styles/11-pages.css` (the frame's own rules: header, `.header-tools`, `.main-menu`, Back, page title)
-- Test: `tests/look.test.js`
+- Test: `tests/one-look.test.js`
 
 **Interfaces:**
 - Consumes: Task 1's values.
@@ -113,7 +113,7 @@ Replace the frame's hard-coded colors with the values. Keep every size and posit
 
 **Files:**
 - Modify: `styles/12-one-look.css`
-- Test: `tests/look.test.js`
+- Test: `tests/one-look.test.js`
 
 **Interfaces:**
 - Produces: four button roles every screen uses. Main: `.vs-primary, .primary, button[aria-current="step"]`. Other: `button` and `.lesson-answer, .lesson-entry, .day-actions button`. Close: `.close-x` and the window X. Chosen: `[aria-pressed="true"], [aria-selected="true"]`. Cards: `.panel, .big-card, .vs-card`. Windows: `dialog.pw-workspace, dialog.lessons`.

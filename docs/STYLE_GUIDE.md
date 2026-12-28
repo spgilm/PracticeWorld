@@ -1,6 +1,6 @@
 # Stylesheet component map
 
-The app's styles are in `styles/`, eleven files split by subject. The build joins them into one `style.css` in the order of their numbers (`scripts/styles.js`), so a visitor downloads one file.
+The app's styles are in `styles/`, twelve files split by subject. The build joins them into one `style.css` in the order of their numbers (`scripts/styles.js`), so a visitor downloads one file.
 
 | File | What it covers |
 |---|---|
@@ -15,8 +15,9 @@ The app's styles are in `styles/`, eleven files split by subject. The build join
 | `09-newer-screens.css` | Screens added from roadmap item 101 on |
 | `10-tabs-and-rows.css` | Every row of tabs and every row of buttons, and nothing else |
 | `11-pages.css` | The frame around everything (tools, menu, Back) and the pages of picture tiles |
+| `12-one-look.css` | The shared values (colors, text sizes, corners, shadow) and the parts every screen uses. Use its values for every new rule |
 
-The dark theme is a separate file, `dark.css`, that the build makes from these eleven (`scripts/dark-theme.js`). `styles/dark.css` holds the few rules only the dark theme needs. A new color here gets its dark twin by itself. If a color belongs to a picture or a game, add its class to `KEEP` in the script so it stays as drawn.
+The dark theme is a separate file, `dark.css`, that the build makes from these twelve (`scripts/dark-theme.js`). `styles/dark.css` holds the few rules only the dark theme needs. A new color here gets its dark twin by itself. If a color belongs to a picture or a game, add its class to `KEEP` in the script so it stays as drawn.
 
 A later rule wins over an earlier one of the same strength, so don't move rules between files. Add new ones at the end of the last file that fits. CSS layers were considered and left out: many later rules rely on being more specific than earlier ones, and layers would change which rule wins.
 

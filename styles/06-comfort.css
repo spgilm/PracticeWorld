@@ -22,9 +22,7 @@
 .real-photo figcaption{margin-top:.25rem;font-size:.85rem;color:#425e58}
 .vs-step-card .real-photo img{margin:0 auto}
 
-/* Reading comfort (item 94). The font file is downloaded only when someone turns it on. */
-@font-face{font-family:"Atkinson Hyperlegible";src:url("../src/fonts/atkinson-hyperlegible-latin-400-normal.woff2") format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:"Atkinson Hyperlegible";src:url("../src/fonts/atkinson-hyperlegible-latin-700-normal.woff2") format("woff2");font-weight:700;font-display:swap}
+/* Reading comfort (item 94). The font is everyone's now (12-one-look.css); this makes sure every control uses it too. */
 body.easy-font,body.easy-font :is(button,input,select,textarea,dialog){font-family:"Atkinson Hyperlegible",system-ui,sans-serif!important}
 body.letters-wide{letter-spacing:.06em;word-spacing:.08em}
 body.letters-wider{letter-spacing:.12em;word-spacing:.16em}

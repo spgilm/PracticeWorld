@@ -1,0 +1,46 @@
+/* 12-one-look.css · One look for the whole app: the shared values, and the parts every screen uses.
+   It loads last, so it wins over earlier rules of the same strength. It never uses !important, so High contrast still wins,
+   and it never colors a drawing. Design: docs/superpowers/specs/2026-12-28-visual-overhaul-design.md
+
+   Use these values for every new rule. A new color that isn't one of them needs a reason. */
+
+/* ---- The shared values ---- */
+:root{
+ --look-ink:#13284a;            /* words, the top bar */
+ --look-paper:#f7f5f0;          /* the page: a warm off-white */
+ --look-surface:#ffffff;        /* cards, windows, light buttons */
+ --look-calm:#44546a;           /* second-level words, such as notes */
+ --look-line:#76849a;           /* edges of buttons and boxes: 3.5 to 1 on the page */
+ --look-main:#0a6a5f;           /* the one main button on a screen, and links */
+ --look-main-hover:#07544b;
+ --look-main-soft:#e2f1ed;      /* chosen, pressed, current */
+ --look-warm:#f2a48c;           /* highlights such as Now, always with ink words */
+ --look-warm-soft:#fdebe4;
+ --look-focus:#9c4a00;          /* the focus ring, 4px wide and 3px outside, so it sits on the page */
+ --look-radius:14px;
+ --look-shadow:0 1px 2px #13284a14,0 4px 14px #13284a12;
+ --look-gap:12px;
+ --look-text-s:1rem;            /* notes */
+ --look-text-m:1.125rem;        /* body and buttons: 18 pixels */
+ --look-text-l:1.375rem;        /* card titles */
+ --look-text-xl:1.75rem;        /* page titles */
+ --look-text-xxl:2.25rem;       /* the question on Home */
+}
+
+/* ---- One readable font for everyone ----
+   Atkinson Hyperlegible is made for low vision: each letter looks unlike the others. It used to load only with
+   Reading-friendly font. That setting still makes sure every control uses it. */
+@font-face{font-family:"Atkinson Hyperlegible";src:url("../src/fonts/atkinson-hyperlegible-latin-400-normal.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Atkinson Hyperlegible";src:url("../src/fonts/atkinson-hyperlegible-latin-700-normal.woff2") format("woff2");font-weight:700;font-display:swap}
+
+/* ---- The page ---- */
+body,body:not(.high-contrast-play){
+ background:var(--look-paper);
+ color:var(--look-ink);
+ font-family:"Atkinson Hyperlegible",system-ui,sans-serif;
+ font-size:var(--look-text-m);
+ line-height:1.5;
+}
+button,input,select,textarea{font-family:inherit}
+/* Long lines are hard to follow back to the start. Paragraphs stop at about 60 letters; buttons are left alone. */
+:is(.panel,dialog) p{max-width:60ch}
