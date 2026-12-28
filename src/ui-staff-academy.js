@@ -3,6 +3,7 @@
  * No names, answers or notes are stored. */
 "use strict";
 const academyStore = "practiceworld.academy.v1";
+/** What to say after an answer: correct, or the right answer, then why. */
 function academyExplanation(ok, answer, why) {
   return (ok ? staffT("Correct.") : staffT("Not quite. The answer is “{answer}”.", { answer: staffT(answer) })) + " " + staffT(why);
 }
@@ -40,6 +41,7 @@ function showStaffAcademy(courseId, assignment, part) {
       .busy(practiceLanguage.prepare(), "Opening the Staff academy…")
       .then(() => showStaffAcademy(courseId, assignment, part))
       .catch(() => {
+        // The language didn't load: open in English and say so.
         practiceLanguage.set("en");
         showStaffAcademy(courseId, assignment, part);
         announce?.("The translation could not load, so the academy opened in English.");
@@ -73,6 +75,7 @@ function showStaffAcademy(courseId, assignment, part) {
   /** Links to the official pages a course is based on. */
   const sourceLinks = keys => {
     const list = el("ul", undefined, "academy-sources");
+    // Each source, as a link that opens in a new tab.
     for (const key of keys) {
       const [title, href] = data.sources[key] || stateRules.refs[key];
       const item = el("li"),
@@ -144,12 +147,14 @@ function showStaffAcademy(courseId, assignment, part) {
     sources: back => renderSources(page, back),
     link: back => renderAssignmentBuilder(page, stateKey, back)
   };
+  /** Opens a tool, and counts it as used (three tools count only when finished). */
   const useTool = (id, back) => {
     if (id !== "talks" && id !== "observe" && id !== "plan") academyUsedTool(id);
     tool[id](back);
   };
   /** What a path needs: it opens a course or a tool, then comes back with the focus where it was. */
   const pathOpen = again => ({
+    /** Opens a course from the path, coming back to the path after. */
     course: id =>
       open(
         data.courses.find(c => c.id === id),
@@ -166,6 +171,7 @@ function showStaffAcademy(courseId, assignment, part) {
       path,
       stateKey,
       pathOpen(f => openPath(path, f)),
+      /** Back to the list, with focus on this path. */
       () => {
         list();
         page.querySelector('[data-path="' + path.id + '"]')?.focus();
@@ -179,6 +185,7 @@ function showStaffAcademy(courseId, assignment, part) {
     const label = el("label", staffT("Language"), "vs-field academy-language"),
       box = el("select");
     box.id = "staff-language";
+    // Each language, as a choice in the menu.
     for (const [code, name] of practiceLanguage.LANGS) {
       const o = el("option", name);
       o.value = code;
@@ -186,6 +193,7 @@ function showStaffAcademy(courseId, assignment, part) {
       box.append(o);
     }
     box.value = practiceLanguage.current();
+    /** Changes the language and opens the academy again in it. */
     box.onchange = () => {
       practiceLanguage.set(box.value);
       dialog.close();
@@ -212,6 +220,7 @@ function showStaffAcademy(courseId, assignment, part) {
         el("p", staffT(path.about)),
         learningPathSteps(
           path,
+          /** Back to the list, with focus where it was. */
           pathOpen(f => {
             list();
             page.querySelector(f)?.focus();
@@ -219,10 +228,12 @@ function showStaffAcademy(courseId, assignment, part) {
         )
       );
     else
+      // A button for each course in the practice link.
       for (const id of assignment.courses) {
         const course = data.courses.find(c => c.id === id);
         assigned.append(courseButton(course, done));
       }
+    /** Leaves the practice link and shows every course. */
     const all = button(staffT("Show all courses"), () => {
       assignment = null;
       stateKey = preferredState;
@@ -244,9 +255,11 @@ function showStaffAcademy(courseId, assignment, part) {
     /** The states that match what was typed, by region. */
     const fill = () => {
       select.replaceChildren();
+      // The states, grouped by region and narrowed to what is typed.
       for (const [region, states] of stateRules.grouped(find.value)) {
         const group = el("optgroup");
         group.label = staffT(region);
+        // Each state in this region.
         for (const info of states) {
           const o = el("option", staffT(info.name));
           o.value = info.code;
@@ -261,6 +274,7 @@ function showStaffAcademy(courseId, assignment, part) {
       }
       select.value = stateKey;
     };
+    /** Narrows the states as a name is typed, and chooses the first one that fits. */
     find.addEventListener("input", () => {
       fill();
       const first = select.querySelector("optgroup option");
@@ -270,6 +284,7 @@ function showStaffAcademy(courseId, assignment, part) {
       }
     });
     fill();
+    /** Remembers the state chosen and loads its rules. */
     select.onchange = () => {
       stateKey = select.value;
       try {
@@ -320,6 +335,7 @@ function showStaffAcademy(courseId, assignment, part) {
     const supervisor = toolButton(
       staffT("Create a practice link"),
       staffT("Send someone courses to do"),
+      /** Opens the practice link builder, coming back here after. */
       () =>
         renderAssignmentBuilder(page, stateKey, () => {
           list();
@@ -329,6 +345,7 @@ function showStaffAcademy(courseId, assignment, part) {
     );
     /** A button for one of the academy's tools. */
     const plain = (id, about) => {
+      /** A button for one tool, coming back with focus on it. */
       const b = toolButton(staffT(learningPaths.tools[id]), about, () =>
         useTool(id, () => {
           list();
@@ -346,6 +363,7 @@ function showStaffAcademy(courseId, assignment, part) {
       plain("plan", staffT("Teach a skill, then help less each time")),
       plain("note", staffT("Write a note and get tips")),
       plain("ethics", staffT("Nine parts, with a situation for each")),
+      /** Opens the glossary. A term's course opens from there. */
       toolButton(staffT("Staff glossary"), staffT("Work words and what they mean"), () =>
         renderGlossary(
           page,
@@ -353,6 +371,7 @@ function showStaffAcademy(courseId, assignment, part) {
           (c, restore) => open(c, "learn", restore)
         )
       ),
+      /** Opens my practice record. */
       toolButton(staffT("My practice record"), staffT("See and print what you finished"), () =>
         renderPracticeRecord(page, () => list(), stateKey)
       ),
@@ -396,6 +415,7 @@ function showStaffAcademy(courseId, assignment, part) {
       return {
         box,
         grid,
+        /** Each course in the group, with the words to find it by. */
         entries: ids.map(id => {
           const c = data.courses.find(x => x.id === id);
           return { entry: courseButton(c, done), terms: normalize(staffT(c.title) + " " + staffT(c.summary) + " " + staffT(name)) };
@@ -407,6 +427,7 @@ function showStaffAcademy(courseId, assignment, part) {
       courseQuery = search.value;
       const query = normalize(courseQuery);
       let n = 0;
+      // Each group shows only the courses that fit the search, and hides if none do.
       for (const { box, grid, entries } of groups) {
         const fits = entries.filter(e => e.terms.includes(query));
         grid.replaceChildren(...fits.map(e => e.entry));
@@ -435,6 +456,7 @@ function showStaffAcademy(courseId, assignment, part) {
         ["tools", staffT("Tools")]
       ],
       tab,
+      /** Shows the courses or the tools. */
       key => {
         tab = key;
         courses.hidden = key !== "courses";
@@ -471,6 +493,7 @@ function showStaffAcademy(courseId, assignment, part) {
         ["check", staffT("Check")]
       ],
       part,
+      /** Shows Learn, Practice or Check for this course. */
       key => {
         stopSpeech();
         at = key;
@@ -483,6 +506,7 @@ function showStaffAcademy(courseId, assignment, part) {
       body,
       restore
         ? button(backLabel || staffT("Back to glossary"), () => {
+            // Back to the glossary, where the course was opened from.
             stopSpeech();
             restore();
           })
@@ -497,6 +521,7 @@ function showStaffAcademy(courseId, assignment, part) {
   function learn(c) {
     const box = el("section", undefined, "academy-learn");
     const points = el("ul", undefined, "academy-points");
+    // Each point of the course.
     for (const point of c.points) points.append(el("li", staffT(point)));
     const prompt = el("p", staffT(c.summary), "lesson-prompt");
     const walk = walkFirst.for(c.id);
@@ -509,6 +534,7 @@ function showStaffAcademy(courseId, assignment, part) {
       local.append(el("p", staffT("Loading the rules…"), "vs-note"));
       stateReady()
         .then(state => {
+          // The state's rules loaded: show them for this course.
           if (!state) throw new Error("missing");
           local.replaceChildren();
           stateSection(c, state, local);
@@ -567,6 +593,7 @@ function showStaffAcademy(courseId, assignment, part) {
       let chose = false;
       opened.addEventListener(
         "click",
+        /** Only a tap on something in the picture counts as a choice. */
         event => {
           chose ||= !!event.target.closest("[data-tap],[data-action]");
         },
@@ -574,6 +601,7 @@ function showStaffAcademy(courseId, assignment, part) {
       );
       opened.addEventListener(
         "close",
+        /** Once a choice was made in the picture trip, closing it counts the walk as done and comes back. */
         () => {
           if (!chose || !dialog.open) return;
           walked.add(id);
@@ -583,6 +611,7 @@ function showStaffAcademy(courseId, assignment, part) {
         { once: true }
       );
     }
+    /** Opens the picture trip, once it is loaded. */
     const start = button(staffT("Open “{title}”", { title: walk.title }), () => {
       stopSpeech();
       return practiceDoors.bring(group, begin);
@@ -601,6 +630,7 @@ function showStaffAcademy(courseId, assignment, part) {
   function stateSection(c, state, local) {
     {
       const rules = el("ul");
+      // Each rule of this state for the course.
       for (const rule of state.rules[c.rule]) rules.append(el("li", staffT(rule)));
       local.append(el("h4", staffT("In {state}", { state: staffT(state.name) })), rules, sourceLinks(state.sources[c.rule]));
       if (state.checked)
@@ -641,6 +671,7 @@ function showStaffAcademy(courseId, assignment, part) {
     if (another) words.append(el("p", staffT("Same choice, another day. This time it goes differently."), "story-another"));
     if (last) words.append(el("p", staffT(last.feedback), "lesson-feedback"));
     words.append(el("p", staffT(node.text), node.end ? "lesson-outcome" : "lesson-prompt"));
+    /** Draws the practice again at this step. */
     const redraw = (next, changed = false) => {
       const fresh = practice(c, next, false, changed);
       wrap.replaceWith(fresh);
@@ -667,6 +698,7 @@ function showStaffAcademy(courseId, assignment, part) {
     const again = path.findIndex((step, i) => i < path.length - 1 && picked(story, path, i).or);
     if (node.end && again >= 0)
       nav.append(
+        /** Goes back to that choice and makes it again, to see another day. */
         button(staffT("Same choice, another day"), () =>
           take(path.slice(0, again + 1), story.nodes[path[again].node].choices.indexOf(picked(story, path, again)))
         )
@@ -685,9 +717,11 @@ function showStaffAcademy(courseId, assignment, part) {
   function check(c) {
     const form = el("form", undefined, "academy-check");
     form.setAttribute("aria-label", staffT("Quick check"));
+    /** A set of round buttons for each question. */
     c.check.forEach(([prompt, options], i) => {
       const field = el("fieldset");
       field.append(el("legend", i + 1 + ". " + staffT(prompt)));
+      /** A round button for each answer. */
       options.forEach((option, j) => {
         const label = el("label"),
           input = el("input");
@@ -706,10 +740,12 @@ function showStaffAcademy(courseId, assignment, part) {
     const result = el("p", undefined, "academy-result");
     result.setAttribute("role", "status");
     form.append(submit, result);
+    /** Checks every answer, explains each one, and marks the course finished when all are right. */
     form.addEventListener("submit", event => {
       event.preventDefault();
       const values = new FormData(form);
       let right = 0;
+      /** Each question: right or not, and why. */
       c.check.forEach(([, options, correct, why], i) => {
         const ok = Number(values.get("q" + i)) === correct;
         if (ok) right++;

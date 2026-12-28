@@ -16,6 +16,7 @@ function openInterviewStudio() {
   } catch {
     /* not saved */
   }
+  /** A note that a screen reader reads when it changes. */
   const status = () => {
     const s = el("div", undefined, "interview-feedback");
     s.setAttribute("role", "status");
@@ -30,6 +31,7 @@ function openInterviewStudio() {
       ["strengths", "My strengths"]
     ],
     "practice",
+    /** Turns the camera off and shows the part chosen. */
     key => {
       stopCamera();
       ({ practice, mock, record, strengths })[key]();
@@ -46,9 +48,11 @@ function openInterviewStudio() {
   }
   dialog.addEventListener(
     "close",
+    /** Closing turns the camera off, stops reading aloud and lets go of the recordings shown. */
     () => {
       stopCamera();
       stopSpeech();
+      // Each recording file shown.
       for (const u of urls) URL.revokeObjectURL(u);
     },
     { once: true }
@@ -74,6 +78,7 @@ function openInterviewStudio() {
           ["none", "No recording", "🙂"]
         ],
         () => [how],
+        /** Records with video, sound or nothing, from now on. */
         value => {
           how = value;
           stopCamera();
@@ -81,8 +86,10 @@ function openInterviewStudio() {
           main.textContent = words();
         }
       );
+    // Each question, as a choice in the menu.
     for (const q of K.questions) pick.append(new Option(q.q, q.id));
     pick.value = id;
+    /** Practices another question. */
     pick.onchange = () => {
       stopCamera();
       record(pick.value);
@@ -90,10 +97,12 @@ function openInterviewStudio() {
     };
     label.append(pick);
     stage.append(sceneWithPeople("office", "role-scene", ["Pat"], practiceSky.at()));
+    /** What the main button says, for the way of recording chosen. */
     const words = () =>
       how === "none" ? "Ask me the question" : how === "sound" ? "Start recording sound" : "Turn on the camera and record";
     const main = button(words(), () => (how === "none" ? listen() : start()), "vs-primary");
     const clips = el("section", undefined, "interview-clips");
+    /** Asks the question aloud. Nothing is recorded. */
     function listen() {
       practiceAudio.readAuthored(question.q);
       note.textContent = "Say your answer out loud. Nobody is recording. " + question.tip;
@@ -114,6 +123,7 @@ function openInterviewStudio() {
         main.disabled = false;
         note.textContent = "The camera or microphone is off. That’s fine. You can still practice out loud.";
         how = "none";
+        // Only No recording is pressed now.
         for (const b of ways.children) b.setAttribute("aria-pressed", String(b.dataset.value === how));
         main.textContent = words();
         return;
@@ -140,6 +150,7 @@ function openInterviewStudio() {
       practiceAudio.stop?.();
       stop.focus();
       note.textContent = "Recording. Take your time.";
+      /** Shows the time recorded, and stops at the most allowed. */
       const tick = () => {
         const s = (Date.now() - began) / 1000;
         left.textContent = V.time(s) + " of " + V.time(V.MOST_SECONDS);
@@ -147,9 +158,11 @@ function openInterviewStudio() {
       };
       tick();
       clock = setInterval(tick, 500);
+      /** Keeps each piece of the recording as it comes. */
       recorder.ondataavailable = e => {
         if (e.data.size) parts.push(e.data);
       };
+      /** The recording is done: puts the pieces together and shows it to watch back. */
       recorder.onstop = () => {
         const seconds = Math.round((Date.now() - began) / 1000),
           blob = new Blob(parts, { type: recorder.mimeType || type });
@@ -170,6 +183,7 @@ function openInterviewStudio() {
       actions.append(
         button(
           "Keep it for a week",
+          /** Keeps the recording on this device for a week, with what was liked and what to try. */
           async () => {
             try {
               const saved = await V.add(raw);
@@ -183,6 +197,7 @@ function openInterviewStudio() {
           "vs-primary"
         ),
         button("Record again", () => record(id)),
+        /** Throws the recording away. */
         button("Delete it", () => {
           record(id);
           announce("Deleted.");
@@ -196,6 +211,7 @@ function openInterviewStudio() {
           "One thing I liked",
           V.liked.map(t => [t, t]),
           () => [liked],
+          /** Remembers one thing I liked. */
           v => {
             liked = v;
           }
@@ -205,6 +221,7 @@ function openInterviewStudio() {
           "One thing to try next time",
           V.trying.map(t => [t, t]),
           () => [trying],
+          /** Remembers one thing to try next time. */
           v => {
             trying = v;
           }
@@ -235,6 +252,7 @@ function openInterviewStudio() {
       }
       if (!kept.length || !clips.isConnected) return;
       clips.append(el("h3", "My recordings"));
+      // A card for each recording kept, with its question, days left and buttons.
       for (const c of kept) {
         const box = el("article", undefined, "interview-clip"),
           row = el("div", undefined, "day-actions"),
@@ -242,10 +260,12 @@ function openInterviewStudio() {
           q = K.find(c.question);
         if (!q) continue;
         row.append(
+          /** Keeps it past the week, or not. */
           button(c.keep ? "Stop keeping it" : "Keep it longer", async () => {
             await V.change(c, { keep: !c.keep });
             record(id);
           }),
+          /** Asks first before deleting. */
           button("Delete this recording", event => {
             sure.hidden = false;
             event.currentTarget.hidden = true;
@@ -256,11 +276,13 @@ function openInterviewStudio() {
         sure.hidden = true;
         sure.append(
           el("p", "Delete this recording? It can't be brought back."),
+          /** Deletes the recording. */
           button("Yes, delete it", async () => {
             await V.remove(c.id);
             record(id);
             announce("Deleted.");
           }),
+          /** Keeps the recording and puts the Delete button back. */
           button("Keep it", () => {
             sure.hidden = true;
             row.lastElementChild.hidden = false;
@@ -305,8 +327,10 @@ function openInterviewStudio() {
     const starters = el("div", undefined, "interview-starters");
     starters.setAttribute("role", "group");
     starters.setAttribute("aria-label", "Answer starters");
+    // A button for each way to start the answer.
     for (const s of question.starters)
       starters.append(
+        /** Adds the start of the answer and goes on typing. */
         button(s.trim(), () => {
           area.value = (area.value ? area.value.trimEnd() + " " : "") + s;
           area.focus();
@@ -315,9 +339,11 @@ function openInterviewStudio() {
     wrap.append(el("p", "Tip: " + question.tip, "vs-note"), starters, label);
     return { wrap, area };
   }
+  /** Shows notes on the answer: what is good, or what to try. */
   function showNotes(box, id, text) {
     const result = K.review(id, text);
     const list = el("ul");
+    // Each note.
     for (const n of result.notes) list.append(el("li", n));
     box.replaceChildren(el("strong", result.good ? "Nice work." : "Try this:"), list);
   }
@@ -325,6 +351,7 @@ function openInterviewStudio() {
   /** Practice one question: type an answer or tap a starter, then check it. */
   function practice(selected) {
     const list = el("div", undefined, "interview-questions");
+    // A button for each question, the one shown marked.
     for (const question of K.questions)
       list.append(button(question.q, () => practice(question.id), "lesson-entry" + (question.id === selected ? " is-current" : "")));
     const { scene, words } = storySpread(body, el("h3", "Practice questions"));
@@ -366,6 +393,7 @@ function openInterviewStudio() {
         wrap,
         button(
           i + 1 < K.mock.length ? "Next question" : "Finish the interview",
+          /** Keeps this answer and asks the next question. */
           () => {
             answers.push([question, area.value]);
             ask(i + 1);
@@ -381,9 +409,11 @@ function openInterviewStudio() {
       const heading = el("h3", "Mock interview · How it went");
       heading.tabIndex = -1;
       const list = el("ol", undefined, "interview-summary");
+      // Each answer, with its notes.
       for (const [question, answer] of answers) {
         const li = el("li"),
           notes = el("ul");
+        // Each note on this answer.
         for (const n of K.review(question.id, answer).notes) notes.append(el("li", n));
         li.append(el("strong", question.q), el("p", answer.trim() || "(No answer)"), notes);
         list.append(li);
@@ -392,8 +422,10 @@ function openInterviewStudio() {
         heading,
         el("p", "Pat says: “Thank you for coming in today.” Here are your answers with tips.", "lesson-outcome"),
         list,
+        /** Prints the questions and answers. */
         button("Print my answers", () => {
           const sheet = el("ol", undefined, "print-about");
+          // Each question and its answer.
           for (const [question, answer] of answers) {
             const li = el("li");
             li.append(el("strong", question.q), el("p", answer.trim() || "(No answer)"));
@@ -413,6 +445,7 @@ function openInterviewStudio() {
     const form = el("form", undefined, "interview-strengths");
     const picks = el("fieldset");
     picks.append(el("legend", "What I am good at"));
+    // A checkbox for each strength, ticked if chosen before.
     for (const s of K.strengths) {
       const label = el("label", undefined, "interview-check"),
         box = el("input");
@@ -424,9 +457,11 @@ function openInterviewStudio() {
       picks.append(label);
     }
     form.append(picks);
+    // A set of choices for each way I like to work.
     for (const [key, legend, options] of K.prefs) {
       const set = el("fieldset");
       set.append(el("legend", legend));
+      // A round button for each choice.
       for (const option of options) {
         const label = el("label", undefined, "interview-check"),
           radio = el("input");
@@ -450,6 +485,7 @@ function openInterviewStudio() {
     save.type = "submit";
     const note = status();
     form.append(jobs, save, note);
+    /** Saves my strengths and how I like to work. */
     form.addEventListener("submit", event => {
       event.preventDefault();
       const data = new FormData(form);
@@ -465,9 +501,11 @@ function openInterviewStudio() {
         note.textContent = "This browser is not saving right now.";
       }
     });
+    /** Prints my strengths, how I like to work, and the jobs I want to try. */
     const print = button("Print my strengths", () => {
       const list = el("dl", undefined, "print-about");
       list.append(el("dt", "What I am good at"), el("dd", profile.strengths.join(", ") || "Not filled in yet"));
+      // Each way I like to work, if chosen.
       for (const [key, legend] of K.prefs) if (profile.choice[key]) list.append(el("dt", legend), el("dd", profile.choice[key]));
       if (profile.jobs) list.append(el("dt", "Jobs I want to try"), el("dd", profile.jobs));
       printSheet("My strengths", [list]);
