@@ -4,6 +4,11 @@
 
 This checkpoint covers the transfer from Claude through the Phase 8 Codex passes. [Current main](https://github.com/spgilm/PracticeWorld/commits/main/) and [GitHub Actions](https://github.com/spgilm/PracticeWorld/actions/workflows/test.yml?query=branch%3Amain) take priority over this snapshot. Read [CLAUDE.md](../../CLAUDE.md) for working preferences and [the full roadmap](../ROADMAP.md) for decisions.
 
+## Shared handoff · December 28, 2026 (ChatGPT)
+
+- Claude finished [page 28](../roadmap/next/28-sharing-home.md) and Sofia’s close view. [Checks](https://github.com/spgilm/PracticeWorld/actions/runs/52319765768) and [Screenshots](https://github.com/spgilm/PracticeWorld/actions/runs/52319765673) passed on `c1db7aa`. I kept [page 31](../roadmap/next/31-my-words.md). The first edit to try is replacing the second occurrence of a word, then undoing it.
+- Added [the travel changes and staff starts](../PHASE_8_HANDOFF.md#travel-and-staff-walks) and corrected the booking screen link. The six original pool pictures below predate Claude’s close view in `107ba42`.
+
 ## Page 50 · December 28, 2026 (ChatGPT)
 
 - Finished [981–1000](../roadmap/next/50-quality.md). The paper try-out stays private. Look, the activity list, the scenario ledger and the timing route use fictional examples. Kept Claude’s three fixes.

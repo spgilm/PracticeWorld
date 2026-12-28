@@ -30,7 +30,7 @@ Use the existing fictional routes in both directions. Compare the sign, destinat
 
 ## A ride I booked
 
-[ride-booking.js](../../../src/ride-booking.js) · [ui-travel.js](../../../src/ui-travel.js) · [my-ride.js](../../../src/my-ride.js)
+[ride-booking.js](../../../src/ride-booking.js) · [ui-street.js](../../../src/ui-street.js) · [my-ride.js](../../../src/my-ride.js) · [ui-my-ride.js](../../../src/ui-my-ride.js)
 
 - [x] **531. The pickup entrance changed.** Compare two fictional pickup notices and point out the changed door while keeping the driver check.
 - [x] **532. Request missing from the booking.** The confirmation omits a requested ramp. Correct the booking or leave it pending without confirming an unsuitable ride.
@@ -50,9 +50,9 @@ Use the existing fictional routes in both directions. Compare the sign, destinat
 
 ## Where to extend coverage
 
-[ride-bus.test.js](../../../tests/ride-bus.test.js) · [travel-meeting.test.js](../../../tests/travel-meeting.test.js) · [my-ride.test.js](../../../tests/my-ride.test.js) · [elevator.test.js](../../../tests/elevator.test.js)
+[ride-bus.test.js](../../../tests/ride-bus.test.js) · [travel-meeting.test.js](../../../tests/travel-meeting.test.js) · [street.test.js](../../../tests/street.test.js) · [my-ride.test.js](../../../tests/my-ride.test.js) · [elevator.test.js](../../../tests/elevator.test.js)
 
-[ride-bus.spec.js](../../../browser-tests/ride-bus.spec.js) · [my-ride.spec.js](../../../browser-tests/my-ride.spec.js) · [elevator.spec.js](../../../browser-tests/elevator.spec.js)
+[ride-bus.spec.js](../../../browser-tests/ride-bus.spec.js) · [travel-plan.spec.js](../../../browser-tests/travel-plan.spec.js) · [street.spec.js](../../../browser-tests/street.spec.js) · [my-ride.spec.js](../../../browser-tests/my-ride.spec.js) · [elevator.spec.js](../../../browser-tests/elevator.spec.js)
 
 [Review and completion rules](../../ROADMAP-501-1000.md#how-an-upgrade-earns-a-check) · [Shared handoff](../../TOGETHER.md)
 

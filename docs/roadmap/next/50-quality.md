@@ -74,9 +74,13 @@ The choices after Funny were `alone`, `nia` and `shake`. These timings describe 
 
 - At 390 pixels with Larger text, ask Sofia about her note and wait. She keeps it, talks to the desk herself and waves by the lift. The power-chair route offered the same actions as the standing route.
 - At 768 pixels in high contrast, choose Front desk and Say it. Sofia waves at the uncovered lift, then you swim together. The wheelchair route kept the same actions.
-- At 320 pixels, Sofia hands over her own note at the desk. The text places her in the water five minutes later. The small writing on the note could use a closer view when Sofia chooses to show it. In the separate walker view, she waves after the player waits.
+- At 320 pixels, Sofia hands over her own note at the desk. The text places her in the water five minutes later. The writing was hard to read at that width. In the separate walker view, she waves after the player waits.
 
 The speech log shows what the app requested. Actual phone audio and a participant's experience remain separate.
+
+**Follow-up drawings.** [Claude added Close view](https://github.com/spgilm/PracticeWorld/commit/107ba42259ee154b0e22a591767f1bb32f700d31) after those six live pictures. I inspected the drawings for “I’ll keep it,” the note at the desk and the form. Only the last two show Sofia’s writing up close. In all seven avatar views, [draw-steps](../../../scripts/draw-steps.js) produced 38 steps and two close views without warnings. The [pool checks](../../../browser-tests/pool-day.spec.js) cover keeping the note private even after the player chooses Wait here. Both [PracticeWorld checks](https://github.com/spgilm/PracticeWorld/actions/runs/52318030046) and [Screenshots](https://github.com/spgilm/PracticeWorld/actions/runs/52318030154) passed on that revision.
+
+**First-use cost of Close view (998).** Comparing `cdf6149` with `107ba42` using [module-map](../../../scripts/module-map.js) on Node 24.24.0, the first pool visit grew from 18,924 to 19,086 compressed bytes. Of the 162 added bytes, 154 belong to the pool and 8 to the shared drawing tool. The other 41 groups that use it each gained those same 8 bytes on a first visit. A shared download counts once.
 
 ### Read a Look report
 

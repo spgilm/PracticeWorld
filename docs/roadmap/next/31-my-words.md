@@ -8,7 +8,11 @@ Change a message, use it in a real activity and come back to the same choice. Sp
 
 Start with a message in progress. Try every edit silently, with one switch, and after a profile change. Never save a conversation by accident.
 
+**Claimed by ChatGPT · December 28.** See [Right now](../../TOGETHER.md#right-now). All twenty upgrades remain open.
+
 ## Editing a sentence on Talk
+
+**Starting point for 601.** In [the Talk editor](../../../src/ui-aac.js), `change` skips any edit with the same number of entries. Using the core words, build “I want water and I want music.” Select the second “want” and replace it with “like.” Only that occurrence should change. Undo should restore the original message in one step. Keep the draft and undo history off disk. Check the 24-entry limit and test with speech turned off.
 
 [aac-boards.js](../../../src/aac-boards.js) · [ui-aac.js](../../../src/ui-aac.js)
 
