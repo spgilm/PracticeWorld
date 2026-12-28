@@ -26,6 +26,18 @@ test("the door stays closed on a phone until I invite someone", async({page})=>{
   await expect(viewer).toHaveCount(1);
   await tap("trust together");
   await expect(say).toContainText("takes his bag");
+  // Someone else came (546–548), and a parcel for 4B (549).
+  await tap("next open");
+  await expect(say).toContainText("Check first");
+  await tap("office");
+  await expect(say).toContainText("Nobody answers");
+  await tap("unsure");
+  await expect(say).toContainText("isn’t confirmed");
+  await expect(viewer).toHaveCount(0);
+  await tap("next open");
+  await expect(say).toContainText("Leave it closed");
+  await tap("back");
+  await expect(say).toContainText("never opened");
   await expect(screen.getByRole("button",{name:"Someone at my door",exact:true})).toBeVisible();
   await tap("next quiet");
   await expect(say).toContainText("don’t answer");

@@ -22,11 +22,11 @@ Play both sides of an agreement. Compare a temporary exception with the regular 
 
 [at-my-door.js](../../../src/at-my-door.js) · [ui-at-my-door.js](../../../src/ui-at-my-door.js)
 
-- [ ] **546. A different repair worker.** The office names Ines but someone else arrives. Check the change or reschedule with the door closed.
-- [ ] **547. Only the sink.** Limit an invited repair visit to the kitchen. A second room request waits for its own answer.
-- [ ] **548. The office is closed.** When no one answers the verification call, end with an unconfirmed visit and a later check instead of an invitation.
-- [ ] **549. A parcel for next door.** Compare the fictional unit number with the label and redirect the delivery without opening the parcel.
-- [ ] **550. A visit outside.** Offer Omar time on the porch. The closing scene keeps the apartment private even if the visit continues.
+- [x] **546. A different repair worker.** The office names Ines but someone else arrives. Check the change or reschedule with the door closed.
+- [x] **547. Only the sink.** Limit an invited repair visit to the kitchen. A second room request waits for its own answer.
+- [x] **548. The office is closed.** When no one answers the verification call, end with an unconfirmed visit and a later check instead of an invitation.
+- [x] **549. A parcel for next door.** Compare the fictional unit number with the label and redirect the delivery without opening the parcel.
+- [x] **550. A visit outside.** Offer Omar time on the porch. The closing scene keeps the apartment private even if the visit continues.
 
 ## Sorting out laundry
 

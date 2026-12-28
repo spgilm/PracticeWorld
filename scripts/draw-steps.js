@@ -263,7 +263,13 @@ const TRIPS = {
     also: [
       "quiet next tomorrow next no go trust",
       "ask wait office let next visit next no trust go",
-      "ask wait later next no five next think go rest"
+      "ask wait later next no five next think go rest",
+      // Someone else came (546–548), not my parcel (549) and a visit on the porch (550).
+      "ask office later next no porch next think trust together next office unsure next back",
+      "quiet next tomorrow next no go trust next office wait let sink next office",
+      "quiet next tomorrow next no go trust next office wait let ask",
+      "quiet next tomorrow next no go trust next another",
+      "quiet next tomorrow next no go trust next office wait another"
     ]
   },
   haircut: {

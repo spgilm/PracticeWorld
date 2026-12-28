@@ -52,8 +52,11 @@ function openMyDoor(round) {
   }
   /** A close view of the visitor, or the whole person and bag when its position matters. */
   function viewer({ round, step }) {
+    // Ines, Omar, Harjit or the delivery driver, who holds up a box with its label.
     const personOutside =
-      round === 2 ? person("Omar", 521, 257, 205) + bag(step !== "stay") : person(round ? "Omar" : "Ines", 548, 615, 559);
+      round === 2
+        ? person("Omar", 521, 257, 205) + bag(step !== "stay")
+        : person(["Ines", "Omar", "Omar", "Harjit", "Rosa"][round], 548, 615, 559) + (round === 4 ? parcel : "");
     return (
       '<path d="M326 100L489 46V164Z" fill="#fff6d6" stroke="#17384b" stroke-width="5"/>' +
       circle(550, 151, 139, ink) +
@@ -69,6 +72,21 @@ function openMyDoor(round) {
       label(550, 312, "Outside")
     );
   }
+  /** The box the driver holds up, with the unit on its label (549). */
+  const parcel =
+    rect(466, 196, 168, 82, "#b07a46", 6) + rect(526, 196, 48, 82, "#c99a62") + rect(486, 210, 82, 50, paper, 6) + label(527, 248, "4B");
+  /** The player's own door number, to compare with the label. */
+  const myNumber = rect(9, 8, 200, 64, paper, 18) + label(109, 52, "Door 4A");
+  /** Outside on the porch with Omar. The door behind them is closed, so home stays private (550). */
+  const porch = () =>
+    rect(0, 0, 720, 436, "#cfe8ef") +
+    rect(0, 60, 720, 280, "#d9c7ae") +
+    entrance(false) +
+    rect(0, 330, 720, 106, "#9c8a74") +
+    rect(0, 330, 720, 10, "#7d6c58") +
+    person("Player", 480, 392, 243) +
+    person("Omar", 630, 392, 243) +
+    bubble("Nice out here.", 440, 7, 250, 630, 150);
   /** A handset with no number or dialer. The office is reached on a number the player already has. */
   function phone(x, y) {
     return (
@@ -103,12 +121,27 @@ function openMyDoor(round) {
         person(ending === "let" ? "Ines" : "Omar", 525, 337, 253) +
         bubble(ending === "five" ? "Five minutes." : "Come in.", 9, 7, ending === "five" ? 254 : 194, 117, 91)
       );
+    // Harjit was let in for the sink, and asks about another room (547).
+    if (step === "sink")
+      return (
+        home +
+        entrance(true) +
+        person("Player", 117, 337, 243) +
+        person("Harjit", 525, 337, 253) +
+        bubble("The bathroom, too?", 330, 7, 330, 525, 91)
+      );
+    if (ending === "porch") return porch();
+    if (ending === "another" || ending === "unsure") return base + calendar;
+    if (ending === "asked") return base + phone(232, 191) + bubble("Office", 22, 10, 202, 221, 137);
     if (ending === "later" || ending === "tomorrow") return base + calendar;
     if (ending === "help") return settled() + phone(655, 200) + bubble("I’m here.", 500, 45, 203, 655, 151);
     if (["quiet", "no", "rest"].includes(ending)) return settled(ending === "quiet" ? undefined : "cup");
     if (step === "done" || step === "leaving") return base;
     const outside = base + viewer(state);
-    if (step === "knock")
+    if (step === "ring") return outside + phone(232, 191) + bubble("No answer", 22, 10, 240, 221, 137);
+    if (step === "changed") return outside + phone(232, 191) + bubble("We sent Harjit.", 22, 10, 290, 221, 137);
+    if (step === "parcel") return outside + myNumber;
+    if (step === "knock" || step === "worker")
       return (
         outside +
         '<path d="M203 98Q174 128 203 158M180 86Q139 128 180 170" stroke="#17384b" stroke-width="11" fill="none" stroke-linecap="round"/>' +
@@ -130,6 +163,9 @@ function openMyDoor(round) {
     scene,
     story: ["Someone at my door", "skill-stranger"],
     source: ["Southborough’s guide to visitors at the door", "https://www.southboroughma.gov/391/Personal-Security"],
-    reminder: ({ round, step }) => (round === 0 && ["repair", "waiting", "checked"].includes(step) ? "Practice only. No call is made." : "")
+    reminder: ({ round, step }) =>
+      (round === 0 && ["repair", "waiting", "checked"].includes(step)) || ["ring", "changed"].includes(step)
+        ? "Practice only. No call is made."
+        : ""
   });
 }

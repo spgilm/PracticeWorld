@@ -50,8 +50,46 @@ test("a bag outside does not give permission to stay, and help works in either o
     for(const path of ["go trust","trust go","trust together"]){
       const done=take(bag,path);
       assert.equal(done.ending,"help");
-      assert.deepEqual(take(done,"next"),start());
+      assert.deepEqual(take(done,"next"),start(3));
     }
     assert.equal(take(bag,"go rest").ending,"rest");
   }
+});
+test("Omar can visit on the porch, and the door stays closed behind them (550)",()=>{
+  const porch=take(start(1),"no porch");
+  assert.equal(porch.ending,"porch");
+  assert.match(view(porch).words,/door stays closed behind you/);
+  const art=require("../scripts/draw-steps.js").walk("myDoor").find(s=>s.words===view(porch).words).art;
+  assert.doesNotMatch(art,/Come in\./);
+});
+test("someone else came: check with the door closed, no answer is not a yes, and the visit stays with the sink (546–548)",()=>{
+  const worker=start(3);
+  assert.match(view(worker).words,/Ines.*Harjit/);
+  hint(worker,"open",/Check first/);
+  assert.equal(take(worker,"another").ending,"another");
+  const ring=take(worker,"office");
+  assert.match(view(ring).words,/Nobody answers.*isn’t confirmed/);
+  // Nothing on this step lets Harjit in.
+  assert.ok(!view(ring).choices.some(([id])=>id==="let"));
+  const unsure=take(ring,"unsure");
+  assert.match(view(unsure).words,/isn’t confirmed.*again at 1:00/);
+  const changed=take(ring,"wait");
+  assert.match(view(changed).words,/Ines is sick.*We sent Harjit/);
+  assert.equal(take(changed,"another").ending,"another");
+  const sink=take(changed,"let");
+  assert.match(view(sink).words,/bathroom/);
+  for(const [id,end] of [["sink","sink"],["ask","asked"]]){
+    const done=take(sink,id);
+    assert.equal(done.ending,end);
+    assert.match(view(done).words,/finishes the sink and goes/);
+  }
+});
+test("a parcel for 4B goes on unopened (549)",()=>{
+  const parcel=start(4);
+  assert.match(view(parcel).words,/4A.*4B/);
+  hint(parcel,"open",/isn’t yours/);
+  for(const id of ["back","office"]) assert.match(view(take(parcel,id)).words,/never opened/);
+  assert.deepEqual(take(parcel,"back next"),start());
+  const art=require("../scripts/draw-steps.js").walk("myDoor").find(s=>s.words===view(parcel).words).art;
+  assert.match(art,/>Door 4A</); assert.match(art,/>4B</);
 });
