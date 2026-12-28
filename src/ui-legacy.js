@@ -10,6 +10,7 @@
  */
 function rewindDSP(graph, current) {
   let previous = practiceEngine.begin(graph);
+  // Replays every choice but the last, to get the step before it.
   for (const entry of current.history.slice(0, -1)) {
     const choice = practiceEngine.look(graph, previous).choices.find(c => c.label === entry.label);
     previous = practiceEngine.select(graph, previous, choice.index, entry.way || 0);
@@ -40,10 +41,12 @@ function openLab(place) {
 
 /** Render the current decision, response, or optional reflection using the shared engine. */
 function renderDSP() {
+  /** Draws the scenario again. */
   const refresh = () => {
       render();
       focusTitle();
     },
+    /** Ends the practice and goes Home. */
     leave = () => {
       home();
       focusTitle();
@@ -54,6 +57,7 @@ function renderDSP() {
     note.setAttribute("role", "status");
     p.append(
       note,
+      /** Goes on in English. */
       button(staffT("Use English"), () => {
         practiceLanguage.set("en");
         refresh();
@@ -61,9 +65,11 @@ function renderDSP() {
       button(staffT("End practice"), leave)
     );
     practiceLanguage.prepare().then(
+      /** Once the language loads, the scenario is drawn in it. */
       () => {
         if (p.isConnected && mode === "dsp") refresh();
       },
+      /** The language didn't load: offers English or another try. */
       () => {
         if (!p.isConnected) return;
         note.textContent = staffT("The language could not load. You can continue in English or try again.");
@@ -79,6 +85,7 @@ function renderDSP() {
       el("p", staffT("Take as much time as you need. No response is required.")),
       button(
         staffT("Resume when ready"),
+        /** Goes on after a break. */
         () => {
           paused = false;
           refresh();
@@ -94,12 +101,14 @@ function renderDSP() {
     language = el("select");
   language.id = "dsp-language";
   label.htmlFor = language.id;
+  // Each language, as a choice in the menu.
   for (const [code, name] of practiceLanguage.LANGS) {
     const option = el("option", name);
     option.value = code;
     language.append(option);
   }
   language.value = practiceLanguage.current();
+  /** Changes the language and draws the scenario again. */
   language.addEventListener("change", () => {
     practiceLanguage.set(language.value);
     refresh();
@@ -122,6 +131,7 @@ function renderDSP() {
     if (taken?.or?.length) {
       const way = ((last.way || 0) + 1) % practiceEngine.responses(taken).length;
       p.append(
+        /** Shows the other way the person might have answered. */
         button(way ? staffT("See another response") : staffT("See the first response"), () => {
           state = practiceEngine.select(scenario, previous, taken.index, way);
           refresh();
@@ -129,6 +139,7 @@ function renderDSP() {
       );
     }
     p.append(
+      /** Goes back one step. */
       button(staffT("Go back one step"), () => {
         state = previous;
         refresh();
@@ -138,10 +149,12 @@ function renderDSP() {
 
   if (view.end) {
     const list = el("ol");
+    // Each choice made, and what it led to.
     for (const h of state.history) list.append(el("li", staffT(h.label) + " — " + staffT(h.feedback)));
     p.append(
       el("h3", staffT("Optional reflection")),
       list,
+      /** Starts the scenario again. */
       button(staffT("Replay"), () => {
         state = practiceEngine.begin(scenario);
         refresh();
@@ -151,8 +164,10 @@ function renderDSP() {
     );
   } else {
     const choices = el("div", undefined, "grid");
+    // A button for each choice here.
     for (const choice of view.choices)
       choices.append(
+        /** Takes this choice. */
         button(staffT(choice.label), () => {
           state = practiceEngine.select(scenario, state, choice.index);
           refresh();
@@ -161,6 +176,7 @@ function renderDSP() {
     p.append(choices);
   }
   p.append(
+    /** Takes a break. */
     button(staffT("Pause practice"), () => {
       paused = true;
       refresh();
@@ -186,6 +202,7 @@ function renderCommunicationLab() {
   msg.setAttribute("aria-live", "polite");
   p.append(msg);
   const board = el("div", undefined, "board");
+  // A button for each word on the board.
   for (const word of words)
     board.append(
       /** Adds a word to the message, or says why it can't be added. */
@@ -207,6 +224,7 @@ function renderCommunicationLab() {
   field.rows = 2;
   field.maxLength = 300;
   field.value = typed;
+  /** Keeps what is typed and updates the buttons. */
   field.addEventListener("input", () => {
     typed = field.value;
     sync();
@@ -214,11 +232,13 @@ function renderCommunicationLab() {
   p.append(label, field);
   const full = () => [tokens.join(" "), typed.trim()].filter(Boolean).join(" ");
   const actions = el("div", undefined, "actions");
+  /** Takes the last word off. */
   const undo = button("Undo word", () => {
     tokens = tokens.slice(0, -1);
     msg.textContent = tokens.join(" ") || "Your message is empty.";
     sync();
   });
+  /** Empties the message. */
   const clear = button("Clear", () => {
     tokens = [];
     typed = "";
@@ -228,6 +248,7 @@ function renderCommunicationLab() {
   });
   const send = button(
     "Communicate",
+    /** Sends the message to the person in the scenario, and shows their reply. */
     () => {
       try {
         const next = practiceEngine.reply(full());
@@ -245,6 +266,7 @@ function renderCommunicationLab() {
     "primary"
   );
   const speak = button("Speak message", () => globalThis.practiceAudio.readText(full()));
+  /** Turns the message buttons on or off for what is in the message now. */
   function sync() {
     practiceUI.syncMessage(tokens, full(), { undo, send, speak });
   }

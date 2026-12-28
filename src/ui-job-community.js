@@ -56,8 +56,10 @@ function openSkillsPractice(storyId) {
   const tracks = data.tracks || [];
   const isTrack = id => tracks.some(track => track[0] === id);
 
+  /** A button for each story in this group, what someone likes first, and starts loading the group's stories. */
   function entries(items, key) {
     const inGroup = data.stories.filter(s => s.group === key);
+    // Each story, ranked by interests when the interests are loaded.
     for (const story of globalThis.interestTags ? interestTags.rank(inGroup, interestTags.load()) : inGroup) {
       items.append(storyEntry(story, () => play(story)));
     }
@@ -120,6 +122,7 @@ function openSkillsPractice(storyId) {
   /** Endings by day, if someone wants to keep them (item 233). Off until they turn it on, and it holds no words of theirs. */
   function journal(section) {
     const data = storyJournal.load(),
+      /** Saves the journal, says what changed and shows My stories again. */
       keep = (next, said) => {
         storyJournal.keep(next);
         announce(said);
@@ -170,6 +173,7 @@ function openSkillsPractice(storyId) {
       "My story journal",
       lines.length ? "Only on this device." : "Your journal is on. Play a story, and its ending shows up here.",
       ...lines,
+      /** Turns the journal off. What was kept stays. */
       button("Turn off my journal", () =>
         keep({ ...data, on: false }, "Your journal is off. What you kept is still here if you turn it on again.")
       ),
@@ -186,6 +190,7 @@ function openSkillsPractice(storyId) {
     const shown = () => wanted() && draw();
     return practiceLoader
       .busy(storyPacks.open(need), "Opening your stories…", () => {
+        // Stop leaves the loading note and shows what is here already.
         practiceDoors.leave();
         draw();
       })
@@ -219,6 +224,7 @@ function openSkillsPractice(storyId) {
       );
       return line;
     };
+    /** Saves My stories and says what changed. */
     const change = (next, said) => {
       storyShelf.keep(next);
       announce(said);
@@ -231,6 +237,7 @@ function openSkillsPractice(storyId) {
         ...now.places.map(story =>
           row(
             story,
+            /** Forgets my place in this story. */
             named("Let go of this place", story, () => {
               savedPlaces.drop(story.id);
               announce("Your place in " + story.title + " is gone.");
@@ -249,10 +256,12 @@ function openSkillsPractice(storyId) {
           row(
             story,
             i &&
+              /** Moves this story one up my list. */
               named("Move up", story, () => {
                 change(myStories.up(storyShelf.load(), story.id), story.title + " is number " + i + " now.");
                 showShelf(true);
               }),
+            /** Takes this story off my list. */
             named("Take off my list", story, () => {
               change(myStories.take(storyShelf.load(), story.id), story.title + " is off your list.");
               showShelf(true);
@@ -270,6 +279,7 @@ function openSkillsPractice(storyId) {
           box.append(
             el("strong", story.title),
             el("p", mine.notes[story.id]),
+            /** Deletes my note on this story. */
             named("Delete this note", story, () => {
               change(myStories.note(storyShelf.load(), story.id, ""), "Your note is gone.");
               showShelf(true);
@@ -280,13 +290,16 @@ function openSkillsPractice(storyId) {
       );
     if (now.ended.length) {
       const endings = now.ended.reduce((sum, story) => sum + storyEndings.of(story.id).length, 0),
+        /** Asks first before forgetting the endings found. */
         clear = button("Forget the endings I found", () => {
           const sure = el("div", undefined, "day-actions"),
+            /** Keeps the endings. */
             no = button("Keep them", () => {
               sure.replaceWith(clear);
               clear.focus();
             });
           sure.append(
+            /** Forgets the endings, so the stories are new again. */
             button("Yes, forget them", () => {
               storyEndings.forget(now.ended.map(story => story.id));
               announce("The endings are forgotten. The stories are new again.");
@@ -328,6 +341,7 @@ function openSkillsPractice(storyId) {
   /** On or off the list, from inside the story. */
   function listButton(story) {
     const label = () => (myStories.has(storyShelf.load(), story.id) ? "Take off my list" : "Put on my list"),
+      /** Puts this story on my list, or takes it off. A full list says so. */
       b = button(label(), () => {
         const now = storyShelf.load(),
           on = myStories.has(now, story.id);
@@ -346,9 +360,11 @@ function openSkillsPractice(storyId) {
     const heading = el("h3", "Job tracks");
     heading.tabIndex = -1;
     items.replaceChildren(heading, el("p", "Pick a kind of job. Each track has a work routine and three stories."));
+    // A button for each job track, with its place and people.
     for (const [id, title, , , setting, cast] of tracks) {
       const entry = button(
         title,
+        /** Shows the stories of this track. */
         () => {
           group = id;
           showTrack(items, id);
@@ -370,6 +386,7 @@ function openSkillsPractice(storyId) {
     const routineBox = el("div", undefined, "track-routine");
     routineBox.append(
       el("p", "Work routine: " + activity.label + " (" + activity.steps.length + " steps)"),
+      /** Closes this, adds the routine to My day, and shows its steps. */
       button("Add to My day and see the steps", () => {
         dialog.close();
         dayWorkspace.addToDay(routine, true);
@@ -381,6 +398,7 @@ function openSkillsPractice(storyId) {
     items.append(
       button(
         "All job tracks",
+        /** Back to all job tracks. */
         () => {
           group = "tracks";
           showTracks(items);
@@ -420,6 +438,7 @@ function openSkillsPractice(storyId) {
     const sectionOf = id => data.sections.find(([, , ids]) => ids.includes(shownAs(id))) || data.sections[0];
     // Two short rows of choices: a part of life, then what to practice.
     const inner = el("div");
+    /** Choosing a part of life shows its practice groups, and the first group if the one shown isn't in it. */
     const outer = pageChoices("Part of life", data.sections, sectionOf(group)[0], key => {
       const [, , ids] = data.sections.find(s => s[0] === key);
       if (!ids.includes(shownAs(group))) group = ids[0];
@@ -428,6 +447,7 @@ function openSkillsPractice(storyId) {
         "Practice group",
         ids.map(id => [id, names.get(id)]),
         shownAs(group),
+        /** Shows the stories of this group. */
         id => {
           group = id;
           fill(items, id);
@@ -452,6 +472,7 @@ function openSkillsPractice(storyId) {
       const topics = el("details", undefined, "setting-fold story-topics");
       topics.append(el("summary", "Other topics"), outer, inner);
       topics.open = topicsOpen;
+      /** Remembers whether the topics are open. */
       topics.addEventListener("toggle", () => {
         topicsOpen = topics.open;
       });
@@ -494,6 +515,7 @@ function openSkillsPractice(storyId) {
           where.append(
             button(
               "Add this volunteering to my resume",
+              /** Puts this volunteering on the resume. */
               () => {
                 resumeKit.save(resumeKit.addVolunteer(resumeKit.load(), ...role));
                 announce("Added to your resume: " + role[1] + " at " + role[0] + ".");

@@ -10,6 +10,7 @@ function gameFrame(id, title, intro) {
   dialog.append(status, body);
   // After the window opens, so a new sticker shows on it and not behind it.
   globalThis.practiceEvents?.emit("game-tried", { id });
+  /** Says something below the game and to a screen reader. */
   const tell = text => {
     status.textContent = text;
     announce(text);
@@ -42,6 +43,7 @@ function openMemoryGame(size = 8, seed = gameSeed()) {
   function draw(focus) {
     grid.replaceChildren();
     grid.dataset.size = state.cards.length;
+    /** A button for each card: face up while turned or matched, face down otherwise. */
     state.cards.forEach((card, i) => {
       const open = state.up.includes(i) || state.matched.includes(i);
       const b = button("", () => pick(i), "memory-card" + (open ? " is-open" : "") + (state.matched.includes(i) ? " is-matched" : ""));
@@ -69,6 +71,7 @@ function openMemoryGame(size = 8, seed = gameSeed()) {
       f.body.append(
         button(
           "Play again",
+          /** Deals a new game with the same number of cards. */
           () => {
             state = memoryGame.deal(gameSeed(), state.cards.length);
             f.body.querySelector(".memory-again")?.remove();
@@ -94,6 +97,7 @@ function openFindGame(sceneId = "kitchen", seed = gameSeed()) {
     "Places",
     Object.entries(findGame.scenes).map(([id, s]) => [id, s.title]),
     sceneId,
+    /** Starts a round in another scene. */
     key => {
       if (key === state.scene) return;
       state = findGame.round(key, gameSeed());
@@ -109,6 +113,7 @@ function openFindGame(sceneId = "kitchen", seed = gameSeed()) {
   function draw() {
     list.replaceChildren(
       ...state.want.map(id => {
+        // Each thing to find, marked once found.
         const it = state.items.find(x => x.id === id),
           li = el("li", undefined, state.found.includes(id) ? "is-found" : "");
         li.append(el("span", it.pic, "find-pic"), el("span", it.label + (state.found.includes(id) ? " (found)" : "")));
@@ -118,6 +123,7 @@ function openFindGame(sceneId = "kitchen", seed = gameSeed()) {
     field.dataset.scene = state.scene;
     field.replaceChildren(
       ...state.items.map((it, i) => {
+        // A button for each thing in the scene, tipped a little this way or that.
         const b = button(it.pic, () => choose(it.id), "find-item" + (state.found.includes(it.id) ? " is-found" : ""));
         b.setAttribute("aria-label", it.label);
         b.style.setProperty("--r", ((i * 37) % 11) - 5 + "deg");
@@ -140,6 +146,7 @@ function openFindGame(sceneId = "kitchen", seed = gameSeed()) {
       f.body.append(
         button(
           "Find more",
+          /** Starts a new round in the same scene. */
           () => {
             state = findGame.round(state.scene, gameSeed());
             f.body.querySelector(".find-again")?.remove();
@@ -173,6 +180,7 @@ function roadPiece(sides, isStop) {
   piece.setAttribute("preserveAspectRatio", "none");
   piece.setAttribute("class", "route-road");
   piece.setAttribute("aria-hidden", "true");
+  // Each road piece is three paths on top of each other: the edge, the road and its line.
   for (const part of ["edge", "surface", "line"]) {
     const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
     path.setAttribute("class", "route-road-" + part);
@@ -201,9 +209,11 @@ function openRouteGame(levelIndex = 0) {
     grid.style.setProperty("--cols", cols);
     grid.replaceChildren();
     grid.setAttribute("aria-label", "Town map, " + rows + " rows by " + cols + " columns");
+    // A row of the town map at a time.
     for (let r = 0; r < rows; r++) {
       const row = el("div", undefined, "route-row");
       row.setAttribute("role", "row");
+      // A button for each place in the row: home, the goal, a building, or ground for road.
       for (let c = 0; c < cols; c++) {
         const i = r * cols + c,
           kind = routeGame.cell(level, i),
@@ -238,6 +248,7 @@ function openRouteGame(levelIndex = 0) {
     if (focus) grid.querySelector('[data-cell="' + cursor + '"]')?.focus();
     tools.replaceChildren(
       button("Show a hint", hint),
+      /** Takes every road piece away. */
       button("Clear the road", () => {
         state = { ...state, roads: [] };
         draw();
@@ -263,6 +274,7 @@ function openRouteGame(levelIndex = 0) {
         next
           ? button(
               "Next level",
+              /** Goes on to the next level. */
               () => {
                 state = routeGame.start(state.level + 1);
                 cursor = 0;
@@ -288,6 +300,7 @@ function openRouteGame(levelIndex = 0) {
     const { cols } = routeGame.size(routeGame.levels[state.level]);
     f.tell("Try row " + (Math.floor(i / cols) + 1) + ", column " + ((i % cols) + 1) + ".");
   }
+  /** Arrow keys move around the map, staying inside it. */
   grid.addEventListener("keydown", event => {
     const { rows, cols } = routeGame.size(routeGame.levels[state.level]);
     const move = { ArrowRight: [0, 1], ArrowLeft: [0, -1], ArrowDown: [1, 0], ArrowUp: [-1, 0] }[event.key];
@@ -296,6 +309,7 @@ function openRouteGame(levelIndex = 0) {
     const r = Math.min(rows - 1, Math.max(0, Math.floor(cursor / cols) + move[0])),
       c = Math.min(cols - 1, Math.max(0, (cursor % cols) + move[1]));
     cursor = r * cols + c;
+    // Only the place moved to can be reached with Tab.
     for (const b of grid.querySelectorAll(".route-cell")) b.tabIndex = Number(b.dataset.cell) === cursor ? 0 : -1;
     grid.querySelector('[data-cell="' + cursor + '"]')?.focus();
   });
@@ -307,10 +321,12 @@ function openSortGame(setId = "laundry") {
   const f = gameFrame("sort", "Sort it", "Pick a thing, then pick where it goes."),
     board = el("div");
   let shown = setId;
+  /** Offers to sort again when the sorting is done. */
   const again = () => {
     const b = button("Sort again", () => draw(shown), "vs-primary sort-again");
     board.append(b);
   };
+  /** Shows the sort board for this set. */
   const draw = key => {
     shown = key;
     sortBoard(board, key, { tell: f.tell, onDone: again });
@@ -320,6 +336,7 @@ function openSortGame(setId = "laundry") {
       "What to sort",
       Object.entries(sortGame.sets).map(([id, s]) => [id, s.title]),
       setId,
+      /** Shows another set to sort, unless it is shown already. */
       key => {
         if (key === shown && board.children.length) return;
         const first = !board.children.length;
@@ -366,6 +383,7 @@ function openLemonadeStand(seed = gameSeed()) {
         el("p", "You served " + line.length + " customers.", "vs-note"),
         button(
           "Serve more customers",
+          /** Three new customers, after selling out. */
           () => {
             line = L.customers(gameSeed(), 3);
             served = 0;
@@ -389,9 +407,11 @@ function openLemonadeStand(seed = gameSeed()) {
     const coins = el("div", undefined, "lemon-money");
     coins.setAttribute("role", "group");
     coins.setAttribute("aria-label", "Bills and coins");
+    // A button for each coin and bill.
     for (const [value, label] of L.money) {
       const b = button(
         label,
+        /** Adds this coin or bill to the change. */
         () => {
           picked.push(value);
           update();
@@ -406,6 +426,7 @@ function openLemonadeStand(seed = gameSeed()) {
     const tools = el("div", undefined, "day-actions");
     tools.append(
       button("Hand over the change", check, "vs-primary"),
+      /** Takes the last coin or bill back. */
       button("Take one back", () => {
         picked.pop();
         update();
