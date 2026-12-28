@@ -82,10 +82,18 @@ test("one focus ring, and switch scanning keeps its own",()=>{
   assert.match(ring[1],/outline-offset:3px/,"the ring sits on the page, outside a filled button");
 });
 
-test("a card inside a card loses its edge and shadow",()=>{
-  const nested=rules.find(([s])=>/:is\(\.panel,\.big-card,\.vs-card\) :is\(\.panel,\.big-card,\.vs-card\)/.test(s));
+test("never a box in a box: a page box that holds cards goes flat, and a card inside a card goes flat",()=>{
+  // My day showed why the outer box goes flat: flattening the activity cards instead ran them together.
+  const holder=rules.find(([s])=>s===".panel:has(:is(.panel,.big-card,.vs-card))");
+  assert.match(holder[1],/border-color:transparent/);
+  assert.match(holder[1],/box-shadow:none/);
+  const nested=rules.find(([s])=>s===":is(.big-card,.vs-card) :is(.panel,.big-card,.vs-card)");
   assert.match(nested[1],/border-color:transparent/);
-  assert.match(nested[1],/box-shadow:none/);
+});
+
+test("a My day card has one filled button: Done is light beside Show steps",()=>{
+  const done=rules.find(([s])=>/button\.vs-done:not\(:disabled\)/.test(s));
+  assert.match(done[1],/background:var\(--look-surface\)/);
 });
 
 test("Home and the story windows use the shared values, and their cues show without color",()=>{

@@ -78,6 +78,12 @@ body:not(.high-contrast-play) :is(button.primary,button.vs-primary,.vs-page butt
  background:var(--look-main-hover);
  border-color:var(--look-main-hover);
 }
+/* On a My day card, Show steps is the main step, so Done is a light button beside it. */
+body:not(.high-contrast-play) .vs-page button.vs-done:not(:disabled){
+ background:var(--look-surface);
+ border-color:var(--look-line);
+ color:var(--look-ink);
+}
 /* Can't be pressed now: still easy to read, with a dashed edge instead of a faded one. */
 body:not(.high-contrast-play) :is(button,button.primary,button.vs-primary,.vs-page button.vs-primary,dialog.pw-workspace button.vs-primary):disabled{
  opacity:1;
@@ -112,8 +118,10 @@ dialog:is(.pw-workspace,.shared-aac,.audio-tools){
  border-radius:var(--look-radius);
  box-shadow:var(--look-shadow);
 }
-/* A card inside a card loses its own edge and shadow, so there is never a box in a box. */
-:is(.panel,.big-card,.vs-card) :is(.panel,.big-card,.vs-card){border-color:transparent;box-shadow:none}
+/* Never a box in a box. A page box that holds cards goes flat, so the cards keep their edges and stay apart
+   (My day lists its activities this way). A card inside a card goes flat instead. */
+.panel:has(:is(.panel,.big-card,.vs-card)){background:transparent;border-color:transparent;box-shadow:none}
+:is(.big-card,.vs-card) :is(.panel,.big-card,.vs-card){border-color:transparent;box-shadow:none}
 
 /* ---- Words ---- */
 .vs-note{color:var(--look-calm)}
