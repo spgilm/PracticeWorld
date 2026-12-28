@@ -11,6 +11,7 @@ function openLessons(audience, practice = false) {
 
   let mode = "topics";
   const firstCount = audience === "student" ? 4 : 6;
+  /** The stories for this audience, the first topics, or the rest. */
   function entriesFor(key) {
     if (key === "stories") return rolePractice[audience];
     return key === "topics" ? lessons.slice(0, firstCount) : lessons.slice(firstCount);
@@ -44,6 +45,7 @@ function openLessons(audience, practice = false) {
           open.prepend(toolIcon("book"));
           list.append(open);
         }
+        // A button for each lesson or story here.
         for (const lesson of entriesFor(key)) {
           const entry = button(
             lesson.title,
@@ -84,6 +86,7 @@ function openLessons(audience, practice = false) {
       "Practice area",
       studentSituations.tracks.map(t => [t.id, t.title]),
       track.id,
+      /** Shows the stories of another practice area, from the first one. */
       id => {
         stopSpeech();
         if (id !== track.id) offset = 0;
@@ -94,6 +97,7 @@ function openLessons(audience, practice = false) {
     page.replaceChildren(tabs, list);
     if (!practice)
       page.append(
+        /** Back to the topics, with focus on the one chosen. */
         button("Back to topics", () => {
           menu();
           page.querySelector("[aria-pressed=true]").focus();
@@ -108,6 +112,7 @@ function openLessons(audience, practice = false) {
       const title = el("h3", track.title + " · Page " + (offset / 3 + 1) + " of " + Math.ceil(all.length / 3));
       title.tabIndex = -1;
       list.replaceChildren(title, el("p", track.goal));
+      // Three stories at a time, each with its place and people.
       for (const item of all.slice(offset, offset + 3)) {
         const entry = button(item.title, () => play(item, [practiceEngine.begin(item)]), "lesson-entry");
         entry.dataset.story = item.id;
@@ -116,6 +121,7 @@ function openLessons(audience, practice = false) {
         list.append(entry);
       }
       const nav = el("div", undefined, "day-actions");
+      /** Shows the stories `amount` further on. */
       function move(amount) {
         stopSpeech();
         offset += amount;
@@ -153,6 +159,7 @@ function openLessons(audience, practice = false) {
     const review = el("details");
     review.append(el("summary", "Review my choices"));
     const steps = el("ol");
+    /** Each step taken, with what was chosen and what it led to. */
     path.at(-1).history.forEach((item, i) => {
       const line = el("li");
       if (story.track) line.append(el("p", story.nodes[path[i].node].text));
@@ -211,6 +218,7 @@ function openLessons(audience, practice = false) {
         reviewPath(story, path),
         ...(again >= 0
           ? [
+              /** Goes back to that step and makes the same choice, to see how it can go on another day. */
               button("Same choice, another day", () =>
                 take(
                   path.slice(0, again + 1),
@@ -225,6 +233,7 @@ function openLessons(audience, practice = false) {
       );
     } else {
       if (story.track && !last) words.append(practiceHelp(story));
+      /** A button for each choice here. */
       node.choices.forEach((choice, index) => {
         words.append(button(choice.label, () => choose(index), "lesson-answer"));
       });
@@ -261,11 +270,13 @@ function openLessons(audience, practice = false) {
     options.forEach((option, i) => {
       const answer = button(
         option,
+        /** Says whether this answer is right, and why. */
         () => {
           stopSpeech();
           const match = i === correct;
           feedback.textContent = (match ? "Yes. " : "Try again. ") + why;
           next.hidden = !match;
+          // Clear the mark from every answer, then mark this one.
           for (const item of choices.children) item.removeAttribute("data-answer");
           answer.dataset.answer = match ? "correct" : "retry";
           feedback.scrollIntoView({ block: "nearest" });
@@ -285,6 +296,7 @@ function openLessons(audience, practice = false) {
     if (lesson.refs) {
       const sources = el("details");
       sources.append(el("summary", "Learning resources"));
+      // A link for each source of the lesson, opening in a new tab.
       for (const key of lesson.refs) {
         const [name, url] = practiceLessons.references[key];
         const link = el("a", name + " (opens new tab)");
@@ -305,6 +317,7 @@ function openLessons(audience, practice = false) {
     const heading = el("h3", "Lesson complete");
     heading.tabIndex = -1;
     const review = el("ul");
+    // Each step of the lesson, as a list to review.
     for (const step of lesson.steps) review.append(el("li", step[3]));
     page.replaceChildren(heading, el("p", lesson.title), review);
     if (lesson.emergency)

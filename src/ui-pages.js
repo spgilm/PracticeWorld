@@ -18,6 +18,7 @@ const mainPages = (() => {
 
   /** Someone can choose the long list as their Home (Settings). Then every way home leads there. */
   const everything = {
+    /** Whether Home shows everything in one long list, as saved on this device. */
     get: () => {
       try {
         return localStorage.getItem("practiceworld.homeLayout") === "all";
@@ -25,6 +26,7 @@ const mainPages = (() => {
         return false;
       }
     },
+    /** Saves whether Home shows everything. A browser that won't store it changes nothing. */
     set: on => {
       try {
         localStorage.setItem("practiceworld.homeLayout", on ? "all" : "pages");
@@ -118,6 +120,7 @@ const mainPages = (() => {
     const box = el("details", undefined, "page-more"),
       inside = el("div", undefined, "page-more-body"),
       page = now,
+      /** Fills the box the first time it opens. */
       fillOnce = () => {
         if (!inside.children.length) inside.append(...fill());
       };
@@ -126,6 +129,7 @@ const mainPages = (() => {
       box.open = true;
       fillOnce();
     }
+    /** Remembers whether See more is open on this page, and fills it when it opens. */
     box.addEventListener("toggle", () => {
       unfolded[box.open ? "add" : "delete"](page);
       if (box.open) fillOnce();
@@ -151,6 +155,7 @@ const mainPages = (() => {
   /** The row of small buttons at the end of See more, on Practice and Play. */
   function under(key) {
     const row = el("div", undefined, "page-links");
+    // A link for each quick way in.
     for (const id of T.quick[key]) {
       const e = entry(id);
       row.append(link(e.label, e.open));
@@ -197,6 +202,7 @@ const mainPages = (() => {
         link("For staff and supporters", () => show("staff"))
       );
     },
+    /** The Skills page: four topics, the rest under See more. */
     practice(p) {
       const { shown, rest } = split(T.practice);
       p.append(
@@ -226,6 +232,7 @@ const mainPages = (() => {
       );
       practiceLoader.warmGroup("academy");
     },
+    /** The page with everything on it. */
     all(p) {
       everythingPage(p);
     }
@@ -289,6 +296,7 @@ const mainPages = (() => {
   /** Marks the page in the menu, and shows Back and Pause when they have something to do. */
   function frame() {
     const here = mode === "my-day" || mode === "my-tools" ? "day" : inMenu.has(now) ? now : now === start() ? "home" : parent(now);
+    // Only the menu button of the page shown now is marked as current.
     for (const b of document.querySelectorAll(".main-menu button[data-page]")) {
       if (b.dataset.page === here) b.setAttribute("aria-current", "page");
       else b.removeAttribute("aria-current");
@@ -315,6 +323,7 @@ const mainPages = (() => {
     if (!was?.practiceworld) history.replaceState(step, "");
     else history.pushState(step, "");
   }
+  /** The browser's Back button: closes a window on top, or shows the page before. */
   addEventListener("popstate", e => {
     if (!e.state?.practiceworld) return;
     const open = [...document.querySelectorAll("dialog[open]")].pop();
@@ -335,12 +344,14 @@ const mainPages = (() => {
     // Every page starts at its top, also when someone comes back to it.
     history.scrollRestoration = "manual";
     const on = (selector, fn) => document.querySelector(selector).addEventListener("click", fn);
+    // Connects each menu button to its page.
     for (const b of document.querySelectorAll(".main-menu button[data-page]")) {
       const key = b.dataset.page;
       // Spoken scanning reads the page first, then the menu.
       b.dataset.secondaryScan = "true";
       if (key === "day") b.addEventListener("click", () => dayWorkspace.openMyDay());
       else if (key !== "talk")
+        /** Shows the page, with every See more closed. */
         b.addEventListener("click", () => {
           unfolded.clear();
           show(key);
@@ -348,6 +359,7 @@ const mainPages = (() => {
     }
     on("#back-page", () => back()?.go());
     on("#find-open", () => openSearch());
+    /** The name at the top goes Home, unless it is opened in a new tab. */
     on(".brand", e => {
       if (e.metaKey || e.ctrlKey || e.shiftKey) return;
       e.preventDefault();
@@ -359,6 +371,7 @@ const mainPages = (() => {
       type: "toggle",
       lockable: true,
       get: everything.get,
+      /** Turns the long Home list on or off, and shows Home again. */
       set: on => {
         everything.set(on);
         if (mode === "home") home("home");

@@ -16,13 +16,16 @@ function openPlaceSounds(first) {
   const meter = el("div", undefined, "noise-meter"),
     words = el("p", undefined, "noise-words");
   meter.setAttribute("aria-hidden", "true");
+  // One part of the meter for each noise level.
   for (const l of P.levels) meter.append(el("span", undefined, "noise-" + l[0]));
   words.setAttribute("role", "status");
+  /** Plays the place's background sound at this level. If the browser won't, the note says so. */
   const start = () => {
     on = soundFx.ambient(place[0], { recipe: P.recipe(place[0]), busy: P.levels[level][2], most: P.MOST, asked: true });
     blocked = !on;
     draw();
   };
+  /** Stops the sound. */
   const stop = () => {
     on = false;
     soundFx.stopAmbient();
@@ -32,6 +35,7 @@ function openPlaceSounds(first) {
   play.dataset.silent = "true";
   const less = button("Quieter", () => shift(-1)),
     more = button("Busier", () => shift(1));
+  /** Makes the place louder or quieter by `by` levels, within the levels there are. */
   function shift(by) {
     level = Math.max(0, Math.min(P.levels.length - 1, level + by));
     if (on) start();
@@ -58,6 +62,7 @@ function openPlaceSounds(first) {
       sceneWithPeople(
         place[3],
         "role-scene",
+        /** Who is in the place, and what each is doing when it is written as name/doing. */
         place[4].map(p => {
           const [name, doing] = p.split("/");
           return doing ? { name, doing } : name;
@@ -76,6 +81,7 @@ function openPlaceSounds(first) {
       note = el("p");
     note.setAttribute("role", "status");
     const hear = authoredLineButton("Hear " + who, () => line),
+      /** Shows what was said in words. */
       read = button("Read it instead", () => {
         say.textContent = who + ": “" + line + "”";
       });
@@ -83,10 +89,12 @@ function openPlaceSounds(first) {
       .map((t, i) => [t, (t.length * 7 + i * 5 + who.length) % 11])
       .sort((a, b) => a[1] - b[1])
       .map(x => x[0]);
+    // A button for each thing it might have been.
     for (const o of options)
       box.append(
         button(
           o,
+          /** Says whether that was what was said. */
           () => {
             note.textContent =
               o === right ? "Yes. " + who + " said, “" + line + "”" : "That sounds close. You can ask " + who + " to say it again.";
@@ -97,6 +105,7 @@ function openPlaceSounds(first) {
     box.append(
       button(
         "I didn’t catch it. Ask again",
+        /** Asks again. They come closer, so it gets a level quieter, and say it again. */
         () => {
           if (level > 0) shift(-1);
           note.textContent = "You: “" + P.say[1] + "” " + who + " comes closer and says it again.";
@@ -120,6 +129,7 @@ function openPlaceSounds(first) {
     "Place",
     P.tries.map(([id, name, pic]) => [id, name, pic]),
     () => [place[0]],
+    /** Goes to another place, with the sound off. */
     id => {
       if (on) soundFx.stopAmbient();
       on = false;
@@ -134,6 +144,7 @@ function openPlaceSounds(first) {
   controls.append(play, less, more);
   panelBox.append(controls, meter, words);
   const lines = el("div", undefined, "lesson-choices");
+  // A button for each thing to say when it's too loud.
   for (const s of P.say) lines.append(button("“" + s + "”", () => practiceAudio.readText(s), "lesson-answer"));
   help.append(
     el("h3", "When it’s too loud"),
@@ -141,6 +152,7 @@ function openPlaceSounds(first) {
       "What helps me",
       P.helps.map(([pic, t]) => [t, t, pic]),
       () => helps,
+      /** Picks this way to help, or takes it back. */
       t => {
         const i = helps.indexOf(t);
         if (i < 0) helps.push(t);
@@ -170,6 +182,7 @@ function openPlaceSounds(first) {
   document.addEventListener("practice-place-sound", watch);
   dialog.addEventListener(
     "close",
+    /** Closing stops listening, the sound and reading aloud. */
     () => {
       document.removeEventListener("practice-place-sound", watch);
       soundFx.stopAmbient();

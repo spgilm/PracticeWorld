@@ -8,6 +8,7 @@ function fillQuietSpace(room, before) {
   let kind = "",
     loop = 0,
     noise = null;
+  /** What the quiet space last showed, as saved on this device. */
   const saved = () => {
     try {
       return Q.clean(localStorage.getItem(Q.KEY));
@@ -19,17 +20,20 @@ function fillQuietSpace(room, before) {
   before.before(view, picks);
   row.setAttribute("role", "group");
   row.setAttribute("aria-label", "Calm things to look at");
+  // A button for each thing the quiet space can show.
   for (const [id, name] of Q.kinds) {
     const b = button(name, () => show(id));
     b.dataset.quiet = id;
     row.append(b);
   }
+  /** Dims the screen, or brightens it again. */
   const dim = button("Dim the screen", () => {
     const on = room.classList.toggle("is-dim");
     dim.setAttribute("aria-pressed", String(on));
   });
   dim.setAttribute("aria-pressed", "false");
   picks.append(dim);
+  /** Stops the rain sound. */
   function hush() {
     noise?.stop();
     noise = null;
@@ -46,6 +50,7 @@ function fillQuietSpace(room, before) {
     const c = new Kind(),
       buffer = c.createBuffer(1, c.sampleRate * 3, c.sampleRate),
       d = buffer.getChannelData(0);
+    // Three seconds of random noise, which sounds like rain once it is softened.
     for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
     const s = c.createBufferSource(),
       f = c.createBiquadFilter(),
@@ -59,6 +64,7 @@ function fillQuietSpace(room, before) {
     s.connect(f).connect(g).connect(c.destination);
     s.start();
     noise = {
+      /** Fades the rain out, then closes the sound. */
       stop() {
         g.gain.linearRampToValueAtTime(0, c.currentTime + 0.4);
         setTimeout(() => c.close(), 500);
@@ -72,6 +78,7 @@ function fillQuietSpace(room, before) {
     g.fillStyle = color;
     g.globalAlpha = 1;
     g.fillRect(0, 0, w, h);
+    // Draw each shape: a circle, a line, a wave or a leaf, in its own color and see-through amount.
     for (const s of shapes) {
       g.globalAlpha = s.alpha;
       g.fillStyle = g.strokeStyle = s.color;
@@ -121,6 +128,7 @@ function fillQuietSpace(room, before) {
     cancelAnimationFrame(loop);
     hush();
     room.dataset.quiet = kind;
+    // Only the thing shown now is pressed.
     for (const b of row.children) b.setAttribute("aria-pressed", String(b.dataset.quiet === kind));
     if (kind === "tray") {
       view.replaceChildren(tray());
@@ -137,6 +145,7 @@ function fillQuietSpace(room, before) {
       ...(kind === "breathe" ? [word] : []),
       ...(kind === "rain"
         ? [
+            /** A button that starts or stops the rain sound. */
             (() => {
               const b = button("Play the sound of rain", () => rainSound(b));
               return b;
@@ -173,6 +182,7 @@ function fillQuietSpace(room, before) {
     const stone = s => {
       const b = button(
         "",
+        /** Picks this stone up, or puts it down. */
         () => {
           held = held === s.id ? -1 : s.id;
           draw();
@@ -191,9 +201,11 @@ function fillQuietSpace(room, before) {
       top.replaceChildren(...stones.filter(s => s.cup < 0).map(stone));
       cups.replaceChildren(
         ...[0, 1, 2, 3].map(i => {
+          // Each of the four cups is a button, and shows the stones in it.
           const c = el("div", undefined, "tray-cup"),
             put = button(
               "Cup " + (i + 1),
+              /** Puts the stone being held into this cup. */
               () => {
                 if (held < 0) return;
                 stones[held].cup = i;
@@ -215,6 +227,7 @@ function fillQuietSpace(room, before) {
   }
   room.addEventListener(
     "close",
+    /** Closing stops the drawing and the rain. */
     () => {
       cancelAnimationFrame(loop);
       hush();

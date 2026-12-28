@@ -90,6 +90,7 @@ function renderAvatarEditor() {
       el("p", "Take your time."),
       button(
         "Keep customizing",
+        /** Goes on with the appearance editor after a break. */
         () => {
           avatarPaused = false;
           render();
@@ -107,6 +108,7 @@ function renderAvatarEditor() {
   const studio = el("div", undefined, "avatar-studio");
   const mirror = el("div", undefined, "avatar-mirror");
   const tools = el("div", undefined, "mirror-tools");
+  /** Switches between the whole person and a close-up. */
   const zoom = button("Close-up", () => {
     avatarPortrait = !avatarPortrait;
     refresh();
@@ -156,6 +158,7 @@ function renderAvatarEditor() {
   undo.dataset.scan = "true";
   const mirrorPlace = el("select");
   mirrorPlace.id = "avatar-mirror-place";
+  // A choice for each background behind the person.
   for (const [v, l] of [
     ["none", "No background"],
     ["cafe", "Café"],
@@ -195,11 +198,14 @@ function renderAvatarEditor() {
     const grid = el("div", undefined, "avatar-option-grid");
     const swatchesOnly = avatarCategory === "skin";
     if (swatchesOnly) grid.classList.add("skin-swatches");
+    // A button for each option in this part of the look.
     for (const [id, label, color] of avatarKit.options[avatarCategory]) {
       const b = button(
         swatchesOnly ? "" : label,
+        /** Chooses this option and marks it as the one chosen. */
         () => {
           if (avatarDraft[avatarCategory] !== id) change(avatarKit.update(avatarDraft, avatarCategory, id));
+          // Only the option chosen is pressed.
           for (const option of grid.querySelectorAll("button")) option.setAttribute("aria-pressed", String(option.dataset.value === id));
           if (!swatchesOnly) summary.textContent = "Selected: " + label;
         },
@@ -228,9 +234,12 @@ function renderAvatarEditor() {
       summary.setAttribute("aria-live", "polite");
       choices.append(summary);
     }
+    // Only the part being changed is pressed.
     for (const b of tabs.querySelectorAll("button")) b.setAttribute("aria-pressed", String(b.dataset.category === avatarCategory));
   };
+  // A tab for each part of the look.
   for (const [id, label] of avatarCategories) {
+    /** Changes this part. The face, hair and the like are shown close up. */
     const b = button(label, () => {
       avatarCategory = id;
       avatarPortrait = ["skin", "face", "style", "hair", "eyes", "glasses", "facial"].includes(id);
@@ -258,6 +267,7 @@ function renderAvatarEditor() {
     )
   );
   advanced.append(
+    /** Saves the appearance on this device and leaves the editor. */
     button("Remember on this device", () => {
       try {
         avatarKit.save(localStorage, avatarDraft);
@@ -267,6 +277,7 @@ function renderAvatarEditor() {
         announce("Device storage is unavailable. Use this avatar for this visit instead.");
       }
     }),
+    /** Forgets the saved appearance on this device. */
     button("Forget saved appearance", () => {
       try {
         avatarKit.forget(localStorage);
@@ -275,6 +286,7 @@ function renderAvatarEditor() {
         announce("Device storage is unavailable.");
       }
     }),
+    /** Starts the appearance over. */
     button("Reset appearance", () => {
       change(avatarKit.start());
       render();
@@ -284,6 +296,7 @@ function renderAvatarEditor() {
   p.append(
     advanced,
     ...manualScanControls(p),
+    /** Takes a break from the editor. */
     button("Take a break", () => {
       avatarPaused = true;
       render();

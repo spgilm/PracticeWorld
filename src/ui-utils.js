@@ -40,11 +40,13 @@
       if (!node) return false;
       const pending = [];
       let current = node;
+      // Walk up until a node whose answer is known, or the top.
       while (current && !cache.has(current)) {
         pending.push(current);
         current = parent(current);
       }
       let result = current ? cache.get(current) : true;
+      // Work back down, so a node is hidden if anything above it is.
       while (pending.length) {
         const item = pending.pop();
         result = result && allowed(item);
@@ -102,6 +104,7 @@ function dialogExit(dialog, name) {
 // Both ends of a gesture must be outside to avoid dismissing during a drag.
 if (typeof document !== "undefined") {
   let backdrop = null;
+  /** The dialog whose backdrop was pressed, or null when the press was inside a dialog or on something else. */
   function outside(event) {
     const node = event.target;
     if (node.tagName !== "DIALOG" || !node.open) return null;
@@ -110,6 +113,7 @@ if (typeof document !== "undefined") {
   }
   document.addEventListener(
     "pointerdown",
+    /** Remembers which dialog's backdrop a press started on. */
     event => {
       backdrop = event.isPrimary && event.button === 0 ? outside(event) : null;
     },
@@ -117,6 +121,7 @@ if (typeof document !== "undefined") {
   );
   document.addEventListener(
     "pointercancel",
+    /** A press that was cancelled doesn't close anything. */
     () => {
       backdrop = null;
     },
@@ -124,6 +129,7 @@ if (typeof document !== "undefined") {
   );
   document.addEventListener(
     "click",
+    /** Closes the dialog when the press both started and ended on its backdrop. */
     event => {
       const start = backdrop;
       backdrop = null;
@@ -135,6 +141,7 @@ if (typeof document !== "undefined") {
 
 /** Column and row headings for a table built with th and td, so a screen reader can say where a cell is. */
 function tableScopes(table) {
+  // A heading cell heads its row if the row has data, otherwise its column.
   for (const cell of table.querySelectorAll("th")) cell.scope = cell.parentElement.querySelector("td") ? "row" : "col";
   return table;
 }
@@ -150,11 +157,13 @@ function weekDays(table, names, start, keep) {
   const bar = el("div", undefined, "week-days");
   bar.setAttribute("role", "group");
   bar.setAttribute("aria-label", "Day to show");
+  /** Shows this day in the table and marks its button. */
   const pick = day => {
     table.dataset.day = day;
     [...bar.children].forEach((b, i) => b.setAttribute("aria-pressed", String(i === day)));
     keep(day);
   };
+  /** A button for each day, with its short name. */
   names.forEach((name, i) => {
     const b = el("button", name.slice(0, 3));
     b.type = "button";
@@ -181,6 +190,7 @@ function undoNote(text, restore) {
     el("p", text),
     button(
       "Undo",
+      /** Puts it back and says so. */
       () => {
         box.remove();
         restore();
@@ -200,7 +210,9 @@ function pageChoices(label, pages, initial, select) {
   bar.setAttribute("aria-label", label);
   // styles/10-tabs-and-rows.css picks how many go in a row from this.
   bar.dataset.count = pages.length;
+  /** Shows this page and marks its button. */
   function show(key) {
+    // Only this page's button is pressed.
     for (const item of bar.children) item.setAttribute("aria-pressed", String(item.dataset.page === key));
     select(key);
   }
@@ -259,6 +271,7 @@ const pressedBy = (() => {
 /** A game's picture and what you can do there: side by side on a laptop, one above the other on a phone. A side can be a list of parts. */
 function playSpread(...sides) {
   const spread = el("div", undefined, "play-spread");
+  // Each side: a single thing as it is, or a list wrapped in its own box.
   for (const side of sides) {
     if (!Array.isArray(side)) {
       spread.append(side);

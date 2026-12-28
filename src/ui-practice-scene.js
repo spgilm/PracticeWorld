@@ -20,15 +20,18 @@ function practiceScene(story, state, choose) {
   const switches = [];
   /** A button that shows or hides a drawing (such as a sheet of information), marked open or closed. */
   function toggle(label, art, draw) {
+    /** Opens this sheet (closing any other), or closes it. */
     const control = button(label, () => {
       const open = control.getAttribute("aria-expanded") !== "true";
       stopSpeech();
+      // Every sheet button shows closed first.
       for (const b of switches) b.setAttribute("aria-expanded", "false");
       sheet.hidden = !open;
       if (open) {
         control.setAttribute("aria-expanded", "true");
         sheet.replaceChildren();
         draw();
+        /** Closes the sheet and goes back to the button that opened it. */
         const close = button("Back to the situation", () => {
           stopSpeech();
           sheet.hidden = true;
@@ -46,6 +49,7 @@ function practiceScene(story, state, choose) {
     switches.push(control);
     tools.append(control);
   }
+  /** Takes the step in the story that this tool's result leads to. */
   function confirm(next, label) {
     const index = node.choices.findIndex(c => c.next === next);
     if (index < 0) throw Error("Practice action missing from story");
@@ -61,6 +65,7 @@ function practiceScene(story, state, choose) {
       /** Picks a line to try, hears it and shows it below. */
       const sample = button(line, () => {
         stopSpeech();
+        // Only the line picked is pressed.
         for (const other of group.querySelectorAll("button")) other.setAttribute("aria-pressed", String(other === sample));
         const words = el("p", line);
         words.setAttribute("aria-live", "polite");
@@ -82,6 +87,7 @@ function practiceScene(story, state, choose) {
       status = el("p"),
       apply = button(
         "Use my result",
+        /** Uses the result in the story, if it leads somewhere. */
         () => {
           const result = practiceTools.check(id, counts, state.node);
           if (result.next) confirm(result.next, spec.summary(counts));
@@ -98,6 +104,7 @@ function practiceScene(story, state, choose) {
       const count = el("strong");
       const less = button("−", () => adjust(-1)),
         more = button("+", () => adjust(1));
+      /** Changes this count by `step`, within 0 and the most allowed. */
       function adjust(step) {
         if (counts[i] + step < 0 || counts[i] + step > max) return;
         counts[i] += step;
@@ -116,6 +123,7 @@ function practiceScene(story, state, choose) {
           more.setAttribute("aria-disabled", String(counts[i] === max));
           tray.replaceChildren();
           const base = spec.base || 0;
+          // A picture for each place in the tray: already there, added, or empty.
           for (let j = 0; j < max + base; j++) {
             const symbol = toolIcon(art);
             symbol.classList.add(j < base ? "existing" : j < counts[i] + base ? "added" : "empty");
@@ -124,12 +132,15 @@ function practiceScene(story, state, choose) {
         }
       };
     });
+    /** Shows every count and the total again, and hides the result until it is checked. */
     function refresh() {
+      // Each row shows its count.
       for (const r of rows) r.update();
       summary.textContent = spec.summary(counts);
       status.textContent = "";
       apply.hidden = true;
     }
+    /** Checks the counts and says what they mean. If they lead somewhere, Use my result shows. */
     const check = button("Check my work", () => {
       const result = practiceTools.check(id, counts, state.node);
       status.textContent = result.message;
@@ -141,6 +152,7 @@ function practiceScene(story, state, choose) {
   /** The information sheet for a prop: the original, then the updated version when it changes. */
   toggle(prop, icon, () => {
     sheet.append(el("h4", updated ? "Updated · " + prop : first ? prop : "Original information · " + prop));
+    // Each line of the information, on its own line.
     for (const line of info.split("|")) sheet.append(el("div", line, "prop-line"));
     sheet.append(authoredLineButton("Read information", () => info.replaceAll("|", ". ")));
     if (currentCounter) counter(currentCounter);
@@ -150,6 +162,7 @@ function practiceScene(story, state, choose) {
     } else if (first) tryLines("Rehearse a response", practiceTools.conversations[id]);
     else sheet.append(el("p", "Now · " + node.text));
   });
+  /** Practice what to say to the person, before choosing. */
   toggle("Practice with " + person, "talk", () => {
     sheet.append(el("h4", "Try a response"), el("p", "You can listen before choosing. Nothing is sent."));
     const lines = (first && practiceTools.conversations[id]) || node.choices.map((choice, i) => [choice.label, i]);
