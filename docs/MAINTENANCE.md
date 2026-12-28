@@ -9,8 +9,10 @@
 ## How the code is written
 
 - **Names say what a thing is.** Short names are fine inside a few lines (`h` for a heading, `b` for a button).
-- **Every file starts with a comment** that says what it's for. [The module reference](MODULE_REFERENCE.md) is made from these, and a test checks that it's up to date.
-- **A function longer than a few lines gets a line above it** in plain words: what it's for, what a parameter means if the name doesn't say, and anything surprising. Say why, not what the next line does.
+- **Every file starts with a comment** that says what it's for: the app, the scripts, the tests and the root pages. [The module reference](MODULE_REFERENCE.md) is made from the ones in `src/`, and `tests/opening-comments.test.js` fails for a script without one. A test file's comment says what it covers; the titles of its tests say the rest.
+- **A function longer than a few lines gets a line above it** in plain words: what it's for, what a parameter means if the name doesn't say, and anything surprising. Say why, not what the next line does. A short callback that a label already explains, such as `button("Save", () => …)`, needs none. A drawing helper says what it draws.
+- **The comment says what the code does now.** When a change makes a comment wrong, fix the comment in the same commit. A wrong comment is worse than none.
+- **`src/qrcode-vendor.js` is someone else's code.** It stays as it came, so it can be compared with the original.
 - **A window that grows past about 300 lines gets split.** Put the parts in functions with names, then in a file of their own. `ui-kits.js` and `ui-kit-kinds.js` show how: the window makes a few shared parts and hands them to the functions that need them.
 - **Rules don't touch the page.** They take a state and return a new one.
 - **Text a person typed** goes in with `textContent`.

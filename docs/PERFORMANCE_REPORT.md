@@ -1,6 +1,6 @@
 # How big the first visit is, and how that changed
 
-Roadmap items 471–485. Measured December 22 and 23, 2026, on the files themselves: scripts without comments, joined, then compressed with gzip. These are sizes, not times. For times on a slowed-down phone, run the "Page speed" workflow.
+Roadmap items 471–485. Measured December 22, 23 and 28, 2026, on the files themselves: scripts without comments, joined, then compressed with gzip. These are sizes, not times. For times on a slowed-down phone, run the "Page speed" workflow.
 
 | Version | Scripts at the start | Size | Compressed | Styles, compressed | All source |
 | --- | --- | --- | --- | --- | --- |
@@ -10,6 +10,7 @@ Roadmap items 471–485. Measured December 22 and 23, 2026, on the files themsel
 | December 22, after wave 17 | 111 | 727 KB | 222 KB | 60 KB | 8.3 MB |
 | December 23, after the review | 107 | 718 KB | 224 KB | 53 KB | 8.8 MB |
 | December 23, late evening (`2b18874`) | 89 | 573 KB | 183 KB | 53 KB | 8.6 MB |
+| December 28 (`c1db7aa`), from the [module map](MODULE_MAP.md) | 89 | 598 KB | 191 KB | 54 KB | not measured |
 
 The app has twice as much in it as on December 20, and the first visit downloads less than a tenth as much code.
 

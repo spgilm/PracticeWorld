@@ -1,5 +1,7 @@
 # Phase 1: Front door and first impression (items 1–10)
 
+*File names are as this plan had them. Where the code lives now is noted beside a name, and [the module reference](../MODULE_REFERENCE.md) lists every file as it is.*
+
 Back to the [finished roadmap](../archive/ROADMAP-100-steps-2026-12.md).
 
 Shared conventions for every phase:
@@ -22,11 +24,11 @@ Shared conventions for every phase:
   - `assetUrl` prefers `https://cdn.jsdelivr.net/gh/spgilm/PracticeWorld@<commit>/<path>` and falls back to the same origin. The build reads the commit from Render's `RENDER_GIT_COMMIT` and writes it into `dist/build-info.js`.
   - The service worker caches lazy files after first use, so offline still works.
 - **Files:**
-  - New: `src/loader.js`, `scripts/write-build-info.js`
+  - New: `src/loader.js`, `scripts/write-build-info.js` (now `scripts/build.js`)
   - Changed: `scripts/build.js`, `index.html` (remove the clip and translation tags), `sw.js`, `src/dialogue-bank.js` and `src/recorded-voice.js` (await clips before playing), `src/ui-staff-academy.js` (await translations), `tests/maintenance-structure.test.js` (list lazy files)
 - **Tests:**
   - Unit `tests/loader.test.js`: loads once, falls back when the CDN fails, builds `assetUrl` with and without a commit.
-  - New `tests/size-budget.test.js`: total size of the scripts in `index.html` stays at or under 1.3 MB; fail otherwise.
+  - New `tests/size-budget.test.js` (now `tests/loader.test.js`): total size of the scripts in `index.html` stays at or under 1.3 MB; fail otherwise.
   - Existing audio and staff-language browser tests still pass. New browser test: a recorded line plays after a lazy load.
 - **Size:** M
 - **Needs:** none.

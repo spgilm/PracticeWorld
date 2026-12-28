@@ -1,5 +1,7 @@
 # Phase 13: A town worth exploring (items 121–130)
 
+*File names are as this plan had them. Where the code lives now is noted beside a name, and [the module reference](../MODULE_REFERENCE.md) lists every file as it is.*
+
 Back to the [roadmap](../ROADMAP.md). Shared conventions are at the top of [phase 11](phase-11-first-two-minutes.md).
 
 ---
@@ -117,7 +119,7 @@ Back to the [roadmap](../ROADMAP.md). Shared conventions are at the top of [phas
 - **See:** One picture map of the town. Places you've been have a small flag. Tap a place to see who's there and what you can do, then go by foot, bus or ride.
 - **How:** `town-map.js` holds positions and paths. It shares the stops in `travel.js` and replaces the mini-map. There's a list view with the same choices.
 - **Files:**
-  - New: `src/town-map.js`, `src/ui-town-map.js`
+  - New: `src/town-map.js`, `src/ui-town-map.js` (now `src/ui-street.js`)
   - Changed: `src/travel.js`, `src/ui-travel.js`, `src/ui-main-street.js`
 - **Tests:** Unit: every place is on the map once and can be reached. Browser: the list and the map open the same places.
 - **Size:** M

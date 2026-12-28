@@ -1,5 +1,7 @@
 # Phase 2: Play and fun (items 11–20)
 
+*File names are as this plan had them. Where the code lives now is noted beside a name, and [the module reference](../MODULE_REFERENCE.md) lists every file as it is.*
+
 Back to the [finished roadmap](../archive/ROADMAP-100-steps-2026-12.md). Shared conventions are at the top of [phase 1](phase-01-first-impression.md).
 
 The rule for this phase: rewards are for trying, exploring and finishing. They are never for picking the "right" answer, never lost, never timed and never ranked.
@@ -59,7 +61,7 @@ The rule for this phase: rewards are for trying, exploring and finishing. They a
   - `game-find.js` holds scenes with item hotspots as SVG groups with `data-item`.
   - A seeded random generator makes tests repeatable.
 - **Files:**
-  - New: `src/game-memory.js`, `src/ui-game-memory.js`, `src/game-find.js`, `src/ui-game-find.js`
+  - New: `src/game-memory.js`, `src/ui-game-memory.js` (now `src/ui-games.js`), `src/game-find.js`, `src/ui-game-find.js` (now `src/ui-games.js`)
   - Changed: `src/app.js` (a Games section on the Play page)
 - **Tests:**
   - Unit: a deal always has pairs; flip rules; every find-it item exists in its scene.
@@ -78,7 +80,7 @@ The rule for this phase: rewards are for trying, exploring and finishing. They a
   - Each level ships with a known solution so tests can prove it can be solved.
   - The art reuses the travel map style from `ui-travel.js`.
 - **Files:**
-  - New: `src/game-route.js`, `src/ui-game-route.js`
+  - New: `src/game-route.js`, `src/ui-game-route.js` (now `src/ui-games.js`)
 - **Tests:**
   - Unit: every level has a solution; the validator rejects broken paths.
   - Browser: level 1 can be finished with the keyboard (arrow keys move the cursor, Enter places a piece).
@@ -90,7 +92,7 @@ The rule for this phase: rewards are for trying, exploring and finishing. They a
 - **See:** Put things where they go: lights and darks for laundry, recycling, trash or compost, and grocery aisles. Drag, tap-then-tap, or use the keyboard. A wrong bin just says "Try another bin" with a hint.
 - **How:** `game-sort.js` holds data sets, each with `bins` and `items` (one correct bin per item). It is the shared engine for laundry (52) and groceries (54).
 - **Files:**
-  - New: `src/game-sort.js`, `src/ui-game-sort.js`
+  - New: `src/game-sort.js`, `src/ui-game-sort.js` (now `src/ui-games.js`)
 - **Tests:**
   - Unit: every item has exactly one bin.
   - Browser: a full set can be sorted with tap-then-tap and with the keyboard.
@@ -104,7 +106,7 @@ The rule for this phase: rewards are for trying, exploring and finishing. They a
   - `lemonade.js` creates seeded customers and works out change with `practiceMoney` (`money.js`).
   - The art reuses the park scene plus a stand.
 - **Files:**
-  - New: `src/lemonade.js`, `src/ui-lemonade.js`
+  - New: `src/lemonade.js`, `src/ui-lemonade.js` (now `src/ui-games.js`)
   - Changed: `src/places-art.js` (the stand)
 - **Tests:**
   - Unit: change is correct for every generated customer; amounts stay at or under $10.
@@ -141,7 +143,7 @@ The rule for this phase: rewards are for trying, exploring and finishing. They a
   - Past events stay in "Past events", so nothing is missed.
 - **How:** `town-events.js` has `eventFor(date)`, which rotates by ISO week and swaps in seasonal events only in season. Event stories use the existing engine.
 - **Files:**
-  - New: `src/town-events.js`, `src/ui-town-events.js`
+  - New: `src/town-events.js`, `src/ui-town-events.js` (now `src/ui-event-banner.js`)
   - Changed: `src/app.js` (Home banner)
 - **Tests:**
   - Unit:
@@ -176,7 +178,7 @@ The rule for this phase: rewards are for trying, exploring and finishing. They a
   - `album.js` saves descriptors, not images: `{setting, cast, caption, date}`. They are drawn again when the album opens.
   - The album keeps the newest 200 entries in `practiceworld.album.v1`. It listens to events from item 11.
 - **Files:**
-  - New: `src/album.js`, `src/ui-album.js`
+  - New: `src/album.js`, `src/ui-album.js` (now `src/ui-chapters.js`)
 - **Tests:**
   - Unit: the cap holds; descriptors are valid.
   - Browser: finishing an event adds a photo; printing calls `printSheet`.

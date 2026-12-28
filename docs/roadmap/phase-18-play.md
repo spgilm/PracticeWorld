@@ -1,5 +1,7 @@
 # Phase 18: Play, hobbies and making things (items 171–180)
 
+*File names are as this plan had them. Where the code lives now is noted beside a name, and [the module reference](../MODULE_REFERENCE.md) lists every file as it is.*
+
 Back to the [roadmap](../ROADMAP.md). Shared conventions are at the top of [phase 11](phase-11-first-two-minutes.md).
 
 Nothing here has a timer, a score to beat or a way to lose. Everything works for one person, by keyboard, touch and switch.
@@ -65,7 +67,7 @@ Nothing here has a timer, a score to beat or a way to lose. Everything works for
 - **See:** Two people, one device: four in a row, a matching race without a clock, checkers and a question deck for getting to know each other. Practice "your turn", "good game" and stopping when you want to. A character can be the other player.
 - **How:** `together.js` handles turns and names. Each game is a small rule file. The character plays kindly and says what it's thinking.
 - **Files:**
-  - New: `src/together.js`, `src/game-four.js`, `src/game-checkers.js`, `src/ui-together.js`
+  - New: `src/together.js`, `src/game-four.js` (now `src/together.js`), `src/game-checkers.js` (now `src/together.js`), `src/ui-together.js`
   - Changed: `src/game-memory.js`, `src/ui-play-corner.js`
 - **Tests:** Unit: legal moves and endings; the character's moves are always legal. Browser: whose turn it is gets announced.
 - **Size:** L

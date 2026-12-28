@@ -1,5 +1,7 @@
 # Phase 11: The first two minutes (items 101–110)
 
+*File names are as this plan had them. Where the code lives now is noted beside a name, and [the module reference](../MODULE_REFERENCE.md) lists every file as it is.*
+
 Back to the [roadmap](../ROADMAP.md).
 
 Shared conventions for phases 11–20. They extend the ones at the top of [phase 1](phase-01-first-impression.md):
@@ -101,7 +103,7 @@ Shared conventions for phases 11–20. They extend the ones at the top of [phase
 - **See:** Opening a place feels like going there: the tile grows into the scene and shrinks back on the way home. Doors open, and the bus rolls in for trips.
 - **How:** `transitions.js` wraps screen changes in the browser's View Transitions feature. Without support, or with reduced motion or Quiet space, the change is instant.
 - **Files:**
-  - New: `src/transitions.js`
+  - New: `src/transitions.js` (not kept: windows now grow out of their tile with `src/ui-arrive.js`)
   - Changed: `src/app.js`, `src/ui-picture-tiles.js`, `src/ui-chapters.js`, `style.css`
 - **Tests:**
   - Browser: focus lands in the right place after a transition; nothing animates with reduced motion; quick double taps don't open two screens.
@@ -144,7 +146,7 @@ Shared conventions for phases 11–20. They extend the ones at the top of [phase
 - **See:** A small panel on the About and case study pages: checks passing, screens tested, first-load size, stories, courses and states, with the date they were counted.
 - **How:** The build counts content from the source. The test workflow saves its test totals to a small file. The page shows only numbers that were counted, never typed in by hand.
 - **Files:**
-  - New: `scripts/project-numbers.js`
+  - New: `scripts/project-numbers.js` (now `scripts/build-stats.js`)
   - Changed: `scripts/build.js`, `.github/workflows/test.yml`, `about.html`, `case-study.html`, `pages.js`
 - **Tests:** Unit: counts match the data; a missing file hides the panel.
 - **Size:** S

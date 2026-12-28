@@ -1,5 +1,7 @@
 # Phase 9: Accounts, demo and showing the work (items 81–90)
 
+*File names are as this plan had them. Where the code lives now is noted beside a name, and [the module reference](../MODULE_REFERENCE.md) lists every file as it is.*
+
 Back to the [finished roadmap](../archive/ROADMAP-100-steps-2026-12.md). Shared conventions are at the top of [phase 1](phase-01-first-impression.md).
 
 Items 81, 82 and 84 are one project on the **Supabase Free plan**. They also show full-stack work to employers: authentication, row-level security and offline sync.
@@ -120,7 +122,7 @@ Items 81, 82 and 84 are one project on the **Supabase Free plan**. They also sho
   - Approved photos go in `media/photos/` with `media/photos/credits.json`, served through jsDelivr (no Render bandwidth).
   - Free-license video is used only where a CC0 or public-domain clip clearly fits. Otherwise, people's own videos (item 70) cover video.
 - **Files:**
-  - New: `.github/workflows/fetch-photos.yml`, `scripts/fetch-photos.js`, `media/photos/*`, `src/photo-pack.js`, `src/ui-credits.js`
+  - New: `.github/workflows/fetch-photos.yml`, `scripts/fetch-photos.js`, `media/photos/*`, `src/photo-pack.js`, `src/ui-credits.js` (now `credits.js`)
 - **Tests:**
   - Unit: every photo has a credit with a CC0 or public-domain license; each file is 80 KB or less; the total pack is 3 MB or less.
   - Browser: the switch shows photos with `alt` text.

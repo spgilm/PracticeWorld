@@ -1,5 +1,7 @@
 # Phase 10: Access for everyone, every state and quality (items 91–100)
 
+*File names are as this plan had them. Where the code lives now is noted beside a name, and [the module reference](../MODULE_REFERENCE.md) lists every file as it is.*
+
 Back to the [finished roadmap](../archive/ROADMAP-100-steps-2026-12.md). Shared conventions are at the top of [phase 1](phase-01-first-impression.md).
 
 **Status, December 21, 2026:** all items built. What differs from the plan: 91 finds rows by position instead of `data-scan-row`; 93 records story narration with Piper instead of eSpeak and the video is served by the site; 94 uses fixed spacing choices instead of sliders; 99 compares 46 pictures and warns instead of failing. Details in [the handoff](../PHASE_8_HANDOFF.md).
@@ -132,7 +134,7 @@ Back to the [finished roadmap](../archive/ROADMAP-100-steps-2026-12.md). Shared 
   - **Plain-language test:** for all player-side text (stories, tools, places), the average sentence is 12 words or fewer, and any sentence over 20 words fails. A short list of hard words gets suggested replacements.
   - **Screenshot tests:** Playwright `toHaveScreenshot` on 30 key screens. Baselines come from CI's Linux runner and are updated on purpose with a workflow input.
 - **Files:**
-  - New: `tests/plain-language.test.js`, `browser-tests/screenshots.spec.js`, baseline images
+  - New: `tests/plain-language.test.js`, `browser-tests/screenshots.spec.js` (now `scripts/screenshots.js`), baseline images
 - **Tests:** These are the tests.
 - **Size:** M
 - **Needs:** 5 (so the baselines capture the new art)

@@ -1,5 +1,7 @@
 # Phase 12: Stories that go deeper (items 111–120)
 
+*File names are as this plan had them. Where the code lives now is noted beside a name, and [the module reference](../MODULE_REFERENCE.md) lists every file as it is.*
+
 Back to the [roadmap](../ROADMAP.md). Shared conventions are at the top of [phase 11](phase-11-first-two-minutes.md).
 
 Today there are 151 stories. Each has 6 to 8 steps, and most have one main path. This phase makes them react more, gives more than one good way through, and brings practice back later.
@@ -17,7 +19,7 @@ Today there are 151 stories. Each has 6 to 8 steps, and most have one main path.
   - Twelve popular stories are rewritten first: first day, customer help, coworker teasing, feedback, doctor, restaurant, late bus, new friend, first date, repair request, food pantry and lunch rush.
   - Stories move out of the first load into an on-demand group, which frees about 160 KB.
 - **Files:**
-  - New: `src/story-engine.js`
+  - New: `src/story-engine.js` (now `src/engine.js`)
   - Changed: `src/job-community.js`, `src/ui-job-community.js`, `src/loader.js`
 - **Tests:**
   - Unit: every step can be reached; no story can get stuck; every `needs` has a matching `sets`; all 151 stories still pass.
@@ -51,10 +53,10 @@ Today there are 151 stories. Each has 6 to 8 steps, and most have one main path.
 **Built December 22, 2026.**
 
 - **See:** At the end, a picture path of what you chose. Tap any step to go back there and try something else. "What if I say no?" is always one of the paths worth trying.
-- **How:** The engine keeps the steps taken. `ui-story-path.js` draws them as small scene cards. Going back restores what the story remembered at that point.
+- **How:** The engine keeps the steps taken. `ui-story-path.js` (now in `src/ui-story-player.js`) draws them as small scene cards. Going back restores what the story remembered at that point.
 - **Files:**
-  - New: `src/ui-story-path.js`
-  - Changed: `src/story-engine.js`, `src/ui-job-community.js`
+  - New: `src/ui-story-path.js` (now `src/ui-story-player.js`)
+  - Changed: `src/story-engine.js` (now `src/engine.js`), `src/ui-job-community.js`
 - **Tests:**
   - Unit: going back and choosing again gives the same result as a fresh run.
   - Browser: the path reads as an ordered list and works with switches.

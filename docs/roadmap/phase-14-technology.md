@@ -1,5 +1,7 @@
 # Phase 14: Phones, technology and staying safe online (items 131–140)
 
+*File names are as this plan had them. Where the code lives now is noted beside a name, and [the module reference](../MODULE_REFERENCE.md) lists every file as it is.*
+
 Back to the [roadmap](../ROADMAP.md). Shared conventions are at the top of [phase 11](phase-11-first-two-minutes.md).
 
 Everything here is pretend. No screen asks for a real password, card number, code or account, and none looks like a real company's app.
@@ -40,7 +42,7 @@ Everything here is pretend. No screen asks for a real password, card number, cod
 - **See:** A mix of mail, texts, calls and pop-ups. Sort each into "Looks OK", "Not sure, ask someone" or "Scam". Each card then shows the clues. "Not sure" is always a good answer.
 - **How:** `scam-check.js` holds 30 messages with their clues: hurry, prize, gift card, strange link, secret. It uses the sort engine. What to do after being tricked is included: stop, tell someone, call the bank.
 - **Files:**
-  - New: `src/scam-check.js`, `src/ui-scam-check.js`
+  - New: `src/scam-check.js`, `src/ui-scam-check.js` (now `src/ui-phone-apps.js`)
   - Changed: `src/game-sort.js`, `src/practice-phone.js`
 - **Tests:** Unit: every scam has at least two clues; every safe message has none; asking someone is never marked wrong.
 - **Size:** M
@@ -54,7 +56,7 @@ Everything here is pretend. No screen asks for a real password, card number, cod
 - **See:** Common problems, one step at a time: no Wi-Fi, a flat battery, no sound, a frozen app, an update, a full phone. It also shows the settings that make a phone easier: larger text, captions, spoken screen and voice control.
 - **How:** `fix-it.js` holds step trees with pictures. Each can be printed or added to My day, and each ends with "Ask for help".
 - **Files:**
-  - New: `src/fix-it.js`, `src/ui-fix-it.js`
+  - New: `src/fix-it.js`, `src/ui-fix-it.js` (now `src/ui-phone-apps.js`)
   - Changed: `src/symbols.js`, `src/ui-print.js`
 - **Tests:** Unit: every path ends in fixed or ask for help, within six steps.
 - **Size:** M
@@ -67,7 +69,7 @@ Everything here is pretend. No screen asks for a real password, card number, cod
 - **See:** A pretend shop: compare two items, read reviews, check the total with shipping, and change your mind before buying. Later, a package is wrong and you send it back.
 - **How:** `online-shop.js` holds the items, cart and total. `money.js` does the math and `grocery-trip.js` lends its budget check.
 - **Files:**
-  - New: `src/online-shop.js`, `src/ui-online-shop.js`
+  - New: `src/online-shop.js`, `src/ui-online-shop.js` (now `src/ui-phone-apps.js`)
 - **Tests:** Unit: totals, shipping and refunds. Browser: "Not today" is available on every step.
 - **Size:** M
 - **Needs:** 131
@@ -90,7 +92,7 @@ Everything here is pretend. No screen asks for a real password, card number, cod
 - **See:** Check a balance, see a paycheck arrive by direct deposit, know debit from credit, send money to a friend safely, and notice a charge you don't know.
 - **How:** `bank-app.js` keeps a pretend account that links to the pay stub, bills and savings jar. Paying a friend shows why the name must be checked first.
 - **Files:**
-  - New: `src/bank-app.js`, `src/ui-bank-app.js`
+  - New: `src/bank-app.js`, `src/ui-bank-app.js` (now `src/ui-phone-apps.js`)
   - Changed: `src/money2.js`, `src/practice-phone.js`
 - **Tests:** Unit: the balance always adds up; a payment can't go below zero without a warning. Browser: report the strange charge.
 - **Size:** M

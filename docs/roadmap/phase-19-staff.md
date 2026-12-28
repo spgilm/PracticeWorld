@@ -1,5 +1,7 @@
 # Phase 19: Staff and supporters (items 181–190)
 
+*File names are as this plan had them. Where the code lives now is noted beside a name, and [the module reference](../MODULE_REFERENCE.md) lists every file as it is.*
+
 Back to the [roadmap](../ROADMAP.md). Shared conventions are at the top of [phase 11](phase-11-first-two-minutes.md).
 
 Everything here is practice, not certification. Examples are fictional. Practice results never leave the device unless the person exports them.
@@ -77,7 +79,7 @@ Everything here is practice, not certification. Examples are fictional. Practice
 - **See:** Watch a 30-second scene, then write what happened. The note coach marks opinions, guesses and missing facts, and shows a sample note. You can replay the scene.
 - **How:** `observe.js` holds ten animated scenes with a list of what could be seen and heard. `doc-coach.js` checks the note against it.
 - **Files:**
-  - New: `src/observe.js`, `src/ui-observe.js`
+  - New: `src/observe.js`, `src/ui-observe.js` (now `src/ui-staff-practice.js`)
   - Changed: `src/doc-coach.js`, `src/course-scenes.js`
 - **Tests:** Unit: good and poor sample notes get the right advice in four languages. Browser: every scene has a text version, so it works without seeing it.
 - **Size:** M
@@ -90,7 +92,7 @@ Everything here is practice, not certification. Examples are fictional. Practice
 - **See:** Break a skill into steps, choose how to help (words, gesture, show, hand over hand only with permission), practice with a character, and see help fade as they learn. Print the plan or send the steps to My day.
 - **How:** `teaching-plan.js` starts from the 65 routines. A practice learner needs less help over five tries. The results are fictional.
 - **Files:**
-  - New: `src/teaching-plan.js`, `src/ui-teaching-plan.js`
+  - New: `src/teaching-plan.js`, `src/ui-teaching-plan.js` (now `src/ui-staff-practice.js`)
   - Changed: `src/day.js`, `src/job-coach.js`, `src/ui-print.js`
 - **Tests:** Unit: help never jumps to the most hands-on kind; a "no" from the learner stops the try.
 - **Size:** L

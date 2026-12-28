@@ -29,6 +29,7 @@ function boardChoices(profile) {
   const mine = aacBoards.cleanChoices(Object.hasOwn(all, profile) ? all[profile] : null);
   return {
     ...mine,
+    /** Saves a change to this player's Talk settings, cleaned, on this device when it can. */
     save(change) {
       Object.assign(mine, change);
       all[profile] = aacBoards.cleanChoices(mine);
@@ -136,6 +137,7 @@ function refreshSharedAAC(startPage, near = null) {
     button("Clear", () => change([])),
     undo
   );
+  /** Adds a word to the shared message, unless it already has 24. */
   function tap(text) {
     if (sharedDraft.length >= 24) {
       announce("The message is full. Say it or clear it first.");
@@ -154,6 +156,7 @@ function refreshSharedAAC(startPage, near = null) {
       "is-phrases",
       cells.some(c => c.text.length > 10)
     );
+    /** One word square: its picture and word, adding the word when pressed. */
     cells.forEach((c, i) => {
       const b = button("", () => tap(c.text), "talk-cell"),
         pic = el("span", c.pic, "talk-pic");
@@ -185,6 +188,7 @@ function refreshSharedAAC(startPage, near = null) {
     phrases: ["Phrases", kit.sayings],
     partner: ["Words for the person I’m talking with", kit.partner]
   };
+  /** Shows one page of the board. The core page has a key to what the colors mean. */
   function show(key) {
     body.dataset.page = key;
     if (key === "core") {
@@ -223,6 +227,7 @@ function refreshSharedAAC(startPage, near = null) {
     } else if (key === "mine") mine();
     else body.replaceChildren(gridOf(lists[key][1], lists[key][0]));
   }
+  /** My words: words for now, words saved on this device, and my own boards. */
   function mine() {
     const parts = [];
     if (personalWords.length)
@@ -233,6 +238,7 @@ function refreshSharedAAC(startPage, near = null) {
           "Words for now"
         )
       );
+    /** One of my boards, with a button to delete it. */
     kit.load().forEach((board, at) => {
       const remove = button(
         "Delete " + board.name,
@@ -256,6 +262,7 @@ function refreshSharedAAC(startPage, near = null) {
     word.maxLength = 40;
     word.id = "talk-word";
     label.append(word);
+    /** A button that adds the typed word to one place, such as for now or saved. */
     const add = (where, after) =>
       button(where, () => {
         try {
@@ -359,6 +366,7 @@ function refreshSharedAAC(startPage, near = null) {
   start.value = choices.start;
   start.onchange = () => choices.save({ start: start.value });
   startLabel.append(start);
+  /** A checkbox for one Talk setting, saved when it changes. */
   const check = (text, key, after) => {
     const box = el("input"),
       row = el("label");

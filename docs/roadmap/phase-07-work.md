@@ -1,5 +1,7 @@
 # Phase 7: Work and careers (items 61–70)
 
+*File names are as this plan had them. Where the code lives now is noted beside a name, and [the module reference](../MODULE_REFERENCE.md) lists every file as it is.*
+
 Back to the [finished roadmap](../archive/ROADMAP-100-steps-2026-12.md). Shared conventions are at the top of [phase 1](phase-01-first-impression.md).
 
 ---
@@ -14,7 +16,7 @@ Back to the [finished roadmap](../archive/ROADMAP-100-steps-2026-12.md). Shared 
   Each card shows a picture of the workplace, "A day looks like…", the skills used and "Try it" links to job tracks and stories. Cards can be filtered by interests.
 - **How:** `careers.js` holds the cards with tags, settings, skills and links. Card art reuses `placeArt` scenes.
 - **Files:**
-  - New: `src/careers.js`, `src/ui-careers.js`
+  - New: `src/careers.js`, `src/ui-careers.js` (now `src/ui-work.js`)
 - **Tests:**
   - Unit: every link exists; every card has at least 3 skills and a scene.
   - Browser: filter by "animals"; open a card and follow "Try it".
@@ -33,7 +35,7 @@ Back to the [finished roadmap](../archive/ROADMAP-100-steps-2026-12.md). Shared 
   Nothing is required and nothing leaves the device unless sync is on.
 - **How:** `resume.js` holds the model and `toPrintable(resume)`, saved in `practiceworld.resume.v1`. The print layout is one page.
 - **Files:**
-  - New: `src/resume.js`, `src/ui-resume.js`
+  - New: `src/resume.js`, `src/ui-resume.js` (now `src/ui-work.js`)
 - **Tests:**
   - Unit: printing works with empty fields; long text is trimmed to fit one page.
   - Browser: build a resume and print it; it's still there after a reload.
@@ -47,7 +49,7 @@ Back to the [finished roadmap](../archive/ROADMAP-100-steps-2026-12.md). Shared 
   - A paper application version to print and practice on.
 - **How:** `job-application.js` holds the form schema and a validation that explains rather than blocks. The "Fill from my resume" button uses item 62.
 - **Files:**
-  - New: `src/job-application.js`, `src/ui-job-application.js`
+  - New: `src/job-application.js`, `src/ui-job-application.js` (now `src/ui-work.js`)
 - **Tests:**
   - Unit: the validation messages are friendly; fill-from-resume maps the fields.
   - Browser: fill and "submit" (pretend), and see the confirmation.
@@ -85,7 +87,7 @@ Back to the [finished roadmap](../archive/ROADMAP-100-steps-2026-12.md). Shared 
   Every step has picture choices and a short ending summary.
 - **How:** `workday-sim.js` is built like `shift-sim.js`, with steps drawn from the chosen track and one good choice per step. The commute step uses `travelKit.plan`.
 - **Files:**
-  - New: `src/workday-sim.js`, `src/ui-workday-sim.js`
+  - New: `src/workday-sim.js`, `src/ui-workday-sim.js` (now `src/ui-work.js`)
 - **Tests:**
   - Unit: every track gives a valid day; each step has one good choice.
   - Browser: finish a day with the keyboard.
@@ -116,7 +118,7 @@ Back to the [finished roadmap](../archive/ROADMAP-100-steps-2026-12.md). Shared 
   - `benefits.js` holds short explainers. Every fact is cited to official sources (ssa.gov and Ticket to Work's free benefits counseling program), with a `checked` date.
   - The same 12-month date check as the state rules (`tests/staff-academy.test.js`) is extended to this file.
 - **Files:**
-  - New: `src/benefits.js`, `src/ui-benefits.js`
+  - New: `src/benefits.js`, `src/ui-benefits.js` (now `src/ui-work.js`)
   - Changed: the date-check test
 - **Tests:**
   - Unit: every fact has a source and a checked date under 12 months old.
@@ -140,7 +142,7 @@ Back to the [finished roadmap](../archive/ROADMAP-100-steps-2026-12.md). Shared 
 - **See:** A supporter picks a job track and the tasks to practice. The app makes a practice set and a printable checklist for the real job, with your own photos if added (item 30).
 - **How:** `job-coach.js` has `buildSet(track, taskIds)` and `checklist(set, photos)`. Opening it needs the setup lock.
 - **Files:**
-  - New: `src/job-coach.js`, `src/ui-job-coach.js`
+  - New: `src/job-coach.js`, `src/ui-job-coach.js` (now `src/ui-work.js`)
 - **Tests:**
   - Unit: the set has only the chosen tasks.
   - Browser: build a set, practice it and print the checklist.
@@ -157,7 +159,7 @@ Back to the [finished roadmap](../archive/ROADMAP-100-steps-2026-12.md). Shared 
   - Videos are left out of backups by default (a checkbox includes them).
   - They are only synced if sync is on and video sync is turned on.
 - **Files:**
-  - New: `src/video-store.js`, `src/ui-video-model.js`
+  - New: `src/video-store.js`, `src/ui-video-model.js` (now `src/ui-step-video.js`)
   - Changed: `src/ui-day.js`, `src/backup.js`
 - **Tests:**
   - Unit (fake IndexedDB): the caps hold; store, get and delete work.

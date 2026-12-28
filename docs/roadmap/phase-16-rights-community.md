@@ -1,5 +1,7 @@
 # Phase 16: Rights, relationships and community (items 151–160)
 
+*File names are as this plan had them. Where the code lives now is noted beside a name, and [the module reference](../MODULE_REFERENCE.md) lists every file as it is.*
+
 Back to the [roadmap](../ROADMAP.md). Shared conventions are at the top of [phase 11](phase-11-first-two-minutes.md).
 
 ---
@@ -13,7 +15,7 @@ Back to the [roadmap](../ROADMAP.md). Shared conventions are at the top of [phas
   - `voting.js` holds the ballot and steps. A town hall scene is added.
   - A short page explains that each state has its own rules and links to vote.gov.
 - **Files:**
-  - New: `src/voting.js`, `src/ui-voting.js`
+  - New: `src/voting.js`, `src/ui-voting.js` (now `src/ui-rights.js`)
   - Changed: `src/town-places.js`, `src/places-art.js`
 - **Tests:** Unit: a ballot can be changed before it's cast; skipping a question is fine. Browser: finish by keyboard, switch and larger text.
 - **Size:** M
@@ -39,7 +41,7 @@ Back to the [roadmap](../ROADMAP.md). Shared conventions are at the top of [phas
 - **See:** Pick a decision, put pictures in "good things" and "hard things", choose who to ask, and decide: yes, no, try it for a week, or not yet. You can change your mind later.
 - **How:** `decide.js` holds the board and six examples, such as a new job, a roommate, a haircut and a trip. The staff course on supported decisions links to it.
 - **Files:**
-  - New: `src/decide.js`, `src/ui-decide.js`
+  - New: `src/decide.js`, `src/ui-decide.js` (now `src/ui-rights.js`)
   - Changed: `src/staff-academy.js`, `src/loader.js`
 - **Tests:** Unit: the board never picks an answer or adds up a score. Browser: finish an example with pictures only.
 - **Size:** M
@@ -113,7 +115,7 @@ Back to the [roadmap](../ROADMAP.md). Shared conventions are at the top of [phas
 - **How:** `home-choice.js` holds the homes and what matters. The decide board (153) does the comparing. Three stories cover meeting a possible roommate.
 - **Files:**
   - New: `src/home-choice.js`
-  - Changed: `src/ui-decide.js`, `src/job-community.js`
+  - Changed: `src/ui-decide.js` (now `src/ui-rights.js`), `src/job-community.js`
 - **Tests:** Unit: every home has good and hard things; none is marked best.
 - **Size:** M
 - **Needs:** 153
@@ -125,7 +127,7 @@ Back to the [roadmap](../ROADMAP.md). Shared conventions are at the top of [phas
 - **See:** Build a short letter or message with pictures and sentence starters: who it's for, what's wrong, what I want, thank you. Uses include a landlord, a boss, a program or a town leader. Print it, copy it or read it out loud.
 - **How:** `letter-builder.js` puts the parts together. It never sends anything.
 - **Files:**
-  - New: `src/letter-builder.js`, `src/ui-letter-builder.js`
+  - New: `src/letter-builder.js`, `src/ui-letter-builder.js` (now `src/ui-rights.js`)
   - Changed: `src/ui-print.js`, `src/advocacy-cards.js`
 - **Tests:** Unit: every mix of parts reads as full sentences. Browser: make and print one with pictures only.
 - **Size:** S

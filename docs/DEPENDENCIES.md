@@ -20,7 +20,7 @@ These run on GitHub, never on a visitor's device. Packages are asked for by exac
 | `actions/cache` | pinned commit (v4.3.0) | Keep the narration voice between recording runs, so it isn't downloaded six times |
 | `@playwright/test` | 1.51.1 | Browser tests in Chromium and WebKit |
 | `@axe-core/playwright` | 4.10.2 | Accessibility rules |
-| `prettier`, `eslint`, `typescript` | 3.10.3, 10.17.0, 5.9.3 | Tidy code and likely mistakes |
+| `prettier`, `eslint` with `@eslint/js` and `globals`, `espree`, `typescript` with `@types/node` | 3.10.3, 10.17.0 with 10.0.1 and 17.15.1, 11.2.0, 5.9.3 with 22 | Layout, likely mistakes and types, in the `tidy` job |
 | `lighthouse` | 12 | The Page speed workflow. Not an exact version, because it only makes a report |
 | `@guidepup/guidepup`, `@guidepup/setup`, `@guidepup/playwright` | 0.41.1, 0.30.0, 0.21.0 | The Screen readers workflow, with its own Playwright 1.62.1 |
 | `http-server`, `sharp` | 14.1.1, 0.33.5 | Serve the built site for a test, and make pictures smaller |

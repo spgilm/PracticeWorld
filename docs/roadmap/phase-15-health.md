@@ -1,5 +1,7 @@
 # Phase 15: Health and feeling well (items 141–150)
 
+*File names are as this plan had them. Where the code lives now is noted beside a name, and [the module reference](../MODULE_REFERENCE.md) lists every file as it is.*
+
 Back to the [roadmap](../ROADMAP.md). Shared conventions are at the top of [phase 11](phase-11-first-two-minutes.md).
 
 Rules for this phase:
@@ -16,7 +18,7 @@ Rules for this phase:
 - **See:** A body picture, front and back. Tap where it hurts, then pick what it feels like (sharp, sore, itchy, tight), when it started and how much, using faces or words. Show it full screen or print it for a real visit.
 - **How:** `body-map.js` holds the areas and words. The picture is a plain figure in neutral clothes, with a list of body parts for people who don't use the picture.
 - **Files:**
-  - New: `src/body-map.js`, `src/ui-body-map.js`
+  - New: `src/body-map.js`, `src/ui-body-map.js` (now `src/ui-health.js`)
   - Changed: `src/ui-print.js`, `src/aac-boards.js`
 - **Tests:** Unit: every area has a name on both sides. Browser: the list and picture give the same card; nothing is saved unless "Keep this" is chosen.
 - **Size:** M
@@ -66,7 +68,7 @@ Rules for this phase:
 - **See:** Find what matters on a label: is my allergy in it, is it still good, how do I store it, how long do I cook it? Practice at the store shelf and in your own fridge.
 - **How:** `food-labels.js` holds 12 made-up products. The allergy check uses `recipes.allergiesFrom`. Calories and weight are not part of it.
 - **Files:**
-  - New: `src/food-labels.js`, `src/ui-food-labels.js`
+  - New: `src/food-labels.js`, `src/ui-food-labels.js` (now `src/ui-health.js`)
   - Changed: `src/recipes.js`, `src/ui-living.js`
 - **Tests:** Unit: every allergy in a product is on its label; dates compare correctly.
 - **Size:** M

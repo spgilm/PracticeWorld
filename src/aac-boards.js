@@ -331,7 +331,7 @@ const aacBoards = (() => {
         : BYE
   });
   const KEY = "practiceworld.aac-boards.v1";
-  /** Custom boards: up to 6 boards of up to 24 cells; each cell is a short phrase and an emoji or own photo slot. */
+  /** Custom boards made safe: up to 6 boards of up to 24 cells, each board with a short name without angle brackets; each cell is a short phrase and an emoji or own photo slot. */
   function clean(raw) {
     if (!Array.isArray(raw)) return [];
     return raw

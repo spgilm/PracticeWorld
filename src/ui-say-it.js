@@ -12,6 +12,7 @@ function sayItMyWay(view, pick) {
   input.autocomplete = "off";
   label.append(input);
   note.setAttribute("role", "status");
+  /** Matches what was typed to an answer and picks it. When unsure it asks which one was meant. */
   const send = () => {
     ask.replaceChildren();
     if (!input.value.trim()) {

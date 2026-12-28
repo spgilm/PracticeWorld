@@ -1,5 +1,7 @@
 # Phase 6: Living on my own (items 51–60)
 
+*File names are as this plan had them. Where the code lives now is noted beside a name, and [the module reference](../MODULE_REFERENCE.md) lists every file as it is.*
+
 Back to the [finished roadmap](../archive/ROADMAP-100-steps-2026-12.md). Shared conventions are at the top of [phase 1](phase-01-first-impression.md).
 
 Routines in this phase use the My day format: activities in `src/day.js`, picture steps with symbols in `src/symbols.js`, "Add to My day" buttons and printable step cards. Every item ships its routines with symbol checks (`tests/symbols.test.js`) and a browser test that adds the routine to My day and steps through it.
@@ -18,7 +20,7 @@ Routines in this phase use the My day format: activities in `src/day.js`, pictur
   - Recipes are built on the kitchen scene and `kitchen.js`.
   - The timer is optional and shows "Done" without alarms unless sound is on.
 - **Files:**
-  - New: `src/recipes.js`, `src/ui-recipes.js`
+  - New: `src/recipes.js`, `src/ui-recipes.js` (now `src/ui-living.js`)
   - Changed: `src/symbols.js`
 - **Tests:**
   - Unit: every step has a symbol; every stove recipe has at least one safety step.
@@ -45,7 +47,7 @@ Routines in this phase use the My day format: activities in `src/day.js`, pictur
   - `chores.js` holds the routines and a chart model (`{day: [choreIds]}`) saved in `practiceworld.chores.v1`.
   - Printing uses `printSheet` with a 7-day grid.
 - **Files:**
-  - New: `src/chores.js`, `src/ui-chores.js`
+  - New: `src/chores.js`, `src/ui-chores.js` (now `src/ui-living.js`)
   - Changed: `src/day.js`, `src/symbols.js`
 - **Tests:**
   - Unit: chart validation.
@@ -63,7 +65,7 @@ Routines in this phase use the My day format: activities in `src/day.js`, pictur
   5. Put things away (fridge, freezer or cupboard), using the sort engine.
 - **How:** `grocery-trip.js` ties together list → budget (`money.js`) → market (`market-play.js`) → put-away (`game-sort.js`). The list is saved for the trip.
 - **Files:**
-  - New: `src/grocery-trip.js`, `src/ui-grocery-trip.js`
+  - New: `src/grocery-trip.js`, `src/ui-grocery-trip.js` (now `src/ui-living.js`)
   - Changed: `src/market-play.js` (accepts a list)
 - **Tests:**
   - Unit: budget math; the put-away set.
@@ -79,7 +81,7 @@ Routines in this phase use the My day format: activities in `src/day.js`, pictur
   - The banner says "Practice only. Follow your real medicine plan."
 - **How:** `med-routine.js` holds the organizer model and a matching check. There are no real drug names or doses anywhere.
 - **Files:**
-  - New: `src/med-routine.js`, `src/ui-med-routine.js`
+  - New: `src/med-routine.js`, `src/ui-med-routine.js` (now `src/ui-living.js`)
 - **Tests:**
   - Unit: the content has no real drug names (checked against an allowlist of pretend names); organizer checks.
   - Browser: fill a day and see feedback.
@@ -120,7 +122,7 @@ Routines in this phase use the My day format: activities in `src/day.js`, pictur
   - "When do I leave?": work backwards from a start time using travel times from Travel training.
 - **How:** `time-skills.js` has `clockAngles(h, m)`, `toWords(h, m)` and `leaveBy(start, travelMinutes, buffer)`.
 - **Files:**
-  - New: `src/time-skills.js`, `src/ui-time-skills.js`
+  - New: `src/time-skills.js`, `src/ui-time-skills.js` (now `src/ui-living.js`)
 - **Tests:**
   - Unit: the angles and the leave-by math, including crossing noon.
   - Browser: set 3:45 with the keyboard.

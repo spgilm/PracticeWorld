@@ -99,6 +99,7 @@ function openBrokenTalker(round) {
     clinic = room("clinic", "#aebfbd"),
     office = room("office", "#b9a78f");
 
+  /** The morning round: the board at home, charging the talker, and leaving with the paper board. */
   function morning({ step, ending }) {
     if (step === "board" || ending === "eat") return pair(home, "Nia", boardOf("home", ending ? ["Wait"] : ["Talker", "Broken"]));
     if (step === "plug") return pair(home, "Nia", charging(dark()));
@@ -110,6 +111,7 @@ function openBrokenTalker(round) {
       dark(step === "hold" ? `<circle cx="684" cy="153" r="25" fill="none" stroke="${gold}" stroke-width="8"/>` : "")
     );
   }
+  /** The clinic round: Casey asks what hurts today, with Nia there, and who answers. */
   function visit({ step, how, ending }) {
     const people = mine =>
       clinic +
@@ -141,6 +143,7 @@ function openBrokenTalker(round) {
       `<g transform="translate(612 ${y + 56}) scale(1.7)">${icons[mark]}</g>`;
     return pair(clinic, "Casey", sheet(236, 14, 460, 280, row(32, "Head", "No") + row(160, "Ear", "Yes")));
   }
+  /** The two weeks without it: the talker cracks, the company says it takes two weeks, and the paper board in the meantime. */
   function away({ step, how, ending }) {
     const helper = how === "nia" ? "Nia" : "";
     if (step === "fell") return pair(home, "", dark(cracks), "shrug");

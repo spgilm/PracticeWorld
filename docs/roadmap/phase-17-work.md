@@ -1,5 +1,7 @@
 # Phase 17: Work and money, for real (items 161–170)
 
+*File names are as this plan had them. Where the code lives now is noted beside a name, and [the module reference](../MODULE_REFERENCE.md) lists every file as it is.*
+
 Back to the [roadmap](../ROADMAP.md). Shared conventions are at the top of [phase 11](phase-11-first-two-minutes.md).
 
 ---
@@ -62,7 +64,7 @@ Back to the [roadmap](../ROADMAP.md). Shared conventions are at the top of [phas
 - **See:** A pretend job site: search, filter by distance and hours, make an account, upload the resume you built, answer screening questions, and get a reply: an interview, a no, or silence and how to follow up.
 - **How:** `job-site.js` holds 12 made-up jobs and the form. It takes answers from `resume.js` and `job-application.js`.
 - **Files:**
-  - New: `src/job-site.js`, `src/ui-job-site.js`
+  - New: `src/job-site.js`, `src/ui-job-site.js` (now `src/ui-work-more.js`)
   - Changed: `src/job-application.js`, `src/resume.js`
 - **Tests:** Unit: search and distance; saved answers fill in. Browser: a missing answer is pointed out in words next to the box.
 - **Size:** M

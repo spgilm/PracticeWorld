@@ -1,5 +1,7 @@
 # Phase 5: Talking and connecting (items 41–50)
 
+*File names are as this plan had them. Where the code lives now is noted beside a name, and [the module reference](../MODULE_REFERENCE.md) lists every file as it is.*
+
 Back to the [finished roadmap](../archive/ROADMAP-100-steps-2026-12.md). Shared conventions are at the top of [phase 1](phase-01-first-impression.md).
 
 ---
@@ -15,7 +17,7 @@ Back to the [finished roadmap](../archive/ROADMAP-100-steps-2026-12.md). Shared 
   - It is engine-compatible, so the existing story checks work on it.
   - Lines show in speech bubbles over `sceneWithPeople`, with feeling faces from Phase 4 of the earlier plan.
 - **Files:**
-  - New: `src/convo.js`, `src/ui-convo.js`
+  - New: `src/convo.js`, `src/ui-convo.js` (now `src/ui-talk.js`)
 - **Tests:**
   - Unit:
     - Every graph is connected.
@@ -41,7 +43,7 @@ Back to the [finished roadmap](../archive/ROADMAP-100-steps-2026-12.md). Shared 
   - `phone-sim.js` holds call scripts in the engine format, plus phone states: ringing, talking, voicemail.
   - The ringtone uses `sound-fx.js` (item 8).
 - **Files:**
-  - New: `src/phone-sim.js`, `src/ui-phone.js` (a phone frame component reused by items 43–45)
+  - New: `src/phone-sim.js` (now `src/phone-sims.js`), `src/ui-phone.js` (now `src/ui-talk.js`) (a phone frame component reused by items 43–45)
 - **Tests:**
   - Unit: the scripts pass the story checks; every scam call has a "hang up and tell someone" path.
   - Browser: answer, finish the call and see the ending; decline leads to the voicemail path.
@@ -59,7 +61,7 @@ Back to the [finished roadmap](../archive/ROADMAP-100-steps-2026-12.md). Shared 
   Scenes: a team meeting, a telehealth visit (links to the earlier telehealth story) and a family call.
 - **How:** It reuses the phone frame from item 42 with a video layout. Buttons change pretend state only.
 - **Files:**
-  - New: `src/video-call.js`, `src/ui-video-call.js`
+  - New: `src/video-call.js` (now `src/ui-talk.js`), `src/ui-video-call.js` (now `src/ui-talk.js`)
 - **Tests:**
   - Unit: the scripts pass the story checks.
   - Browser: mute shows the muted icon; raise hand puts you in the speaking order.
@@ -76,7 +78,7 @@ Back to the [finished roadmap](../archive/ROADMAP-100-steps-2026-12.md). Shared 
   - `texting.js` holds threads in the engine format, plus emoji meaning cards (built-in emoji, no images).
   - Scam threads always include "Don't tap links" and "Tell someone you trust".
 - **Files:**
-  - New: `src/texting.js`, `src/ui-texting.js`
+  - New: `src/texting.js` (now `src/ui-talk.js`), `src/ui-texting.js` (now `src/ui-talk.js`)
 - **Tests:**
   - Unit: the threads pass the story checks; every scam thread has a safe ending.
   - Browser: reply in a thread; delete and report a scam text.
@@ -93,7 +95,7 @@ Back to the [finished roadmap](../archive/ROADMAP-100-steps-2026-12.md). Shared 
   - noticing when you've been scrolling a long time
 - **How:** `social-sim.js` holds a feed and scenarios in the engine format. Everything is fictional, with no real platform names or logos.
 - **Files:**
-  - New: `src/social-sim.js`, `src/ui-social-sim.js`
+  - New: `src/social-sim.js` (now `src/ui-talk.js`), `src/ui-social-sim.js` (now `src/ui-talk.js`)
 - **Tests:**
   - Unit: the scenarios pass the story checks.
   - Browser: blocking and reporting a mean comment reaches the "you stayed safe" ending.
@@ -108,7 +110,7 @@ Back to the [finished roadmap](../archive/ROADMAP-100-steps-2026-12.md). Shared 
   - Speech uses `speechSynthesis` with set pitch and rate, plus the `setExpression` faces.
   - "Look again" feedback works like How do they feel?
 - **Files:**
-  - New: `src/tone.js`, `src/ui-tone.js`
+  - New: `src/tone.js`, `src/ui-tone.js` (now `src/ui-talk.js`)
 - **Tests:**
   - Unit: pitch and rate stay in safe ranges; every tone has a face and a caption.
   - Browser: the right pick shows "Yes…"; a wrong pick shows "Listen again…".
@@ -132,7 +134,7 @@ Back to the [finished roadmap](../archive/ROADMAP-100-steps-2026-12.md). Shared 
 - **See:** 40 cards with a picture and a short phrase each, such as "I need a break", "Please say that slower", "Can you show me?", "I don't understand" and "I use a communication device". Mark favorites, show one in big letters (like My tools) and print wallet-size cards.
 - **How:** `advocacy-cards.js` holds the card data and symbols. Big display reuses the My tools message view. Printing uses `printSheet` with a card grid.
 - **Files:**
-  - New: `src/advocacy-cards.js`, `src/ui-advocacy-cards.js`
+  - New: `src/advocacy-cards.js`, `src/ui-advocacy-cards.js` (now `src/ui-talk.js`)
 - **Tests:**
   - Unit: every card has a symbol and is under 8 words.
   - Browser: show big, read aloud, print.
@@ -176,7 +178,7 @@ Back to the [finished roadmap](../archive/ROADMAP-100-steps-2026-12.md). Shared 
   - `filterReply(text)` blocks unsafe topics with a word list. A blocked reply is replaced with "Let's get back to the café" and stays on topic.
   - Turns are capped at 20 and each reply at 40 words.
 - **Files:**
-  - New: `src/ai-partner.js`, `src/ui-ai-partner.js`
+  - New: `src/ai-partner.js`, `src/ui-ai-partner.js` (now `src/ui-talk.js`)
   - Changed: `src/ui-recreation.js` (supporter switch, off by default)
 - **Tests:**
   - Unit:

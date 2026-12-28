@@ -1,5 +1,7 @@
 # Phase 3: Getting started and making it yours (items 21–30)
 
+*File names are as this plan had them. Where the code lives now is noted beside a name, and [the module reference](../MODULE_REFERENCE.md) lists every file as it is.*
+
 Back to the [finished roadmap](../archive/ROADMAP-100-steps-2026-12.md). Shared conventions are at the top of [phase 1](phase-01-first-impression.md).
 
 Build item 26 (several players) early in this phase, because it changes how every module saves data.
@@ -122,10 +124,10 @@ Build item 26 (several players) early in this phase, because it changes how ever
   - Everything stays on the device unless sync is on (item 82).
 - **How:**
   - `activity-log.js` records `{date, type, id}` for events from item 11, keeping at most 1,000 entries per profile.
-  - `supporter-summary.js` turns the log into weekly counts.
+  - `supporter-summary.js` (now `weekly` in `src/activity-log.js`) turns the log into weekly counts.
   - The view opens behind the existing hold-to-unlock.
 - **Files:**
-  - New: `src/activity-log.js`, `src/supporter-summary.js`, `src/ui-supporter.js`
+  - New: `src/activity-log.js`, `src/supporter-summary.js` (now `src/activity-log.js`), `src/ui-supporter.js`
 - **Tests:**
   - Unit: the cap holds; weekly grouping crosses month ends correctly.
   - Browser:
@@ -144,7 +146,7 @@ Build item 26 (several players) early in this phase, because it changes how ever
   - The QR code comes from a small vendored MIT library (about 20 KB, loaded on demand). The link is always shown too.
   - Nothing goes through a server.
 - **Files:**
-  - New: `src/share-setup.js`, `src/ui-share-setup.js`, `src/vendor/qrcode.js` (MIT, license file kept)
+  - New: `src/share-setup.js`, `src/ui-share-setup.js`, `src/vendor/qrcode.js` (now `src/qrcode-vendor.js`) (MIT, license file kept)
 - **Tests:**
   - Unit: the encode/decode round-trip; anything over 2,000 characters is refused with a clear message; a bad hash is rejected.
   - Browser: opening a `#setup=` link asks before replacing anything.

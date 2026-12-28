@@ -6,6 +6,7 @@ const brokenTalkerTrip = (() => {
   const plug = ["plug", "Plug it in", "Plug my talker in"];
   const board = ["board", "My board", "Point to words on my paper board"];
 
+  /** What happens at each step of the trip: the words, the choices and what someone asks or says. */
   function view({ step, how, ending }) {
     switch (step) {
       case "dark":

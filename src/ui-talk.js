@@ -34,6 +34,7 @@ function chatPlayer(box, script, opts = {}) {
     log.append(li);
     li.scrollIntoView?.({ block: "nearest" });
   };
+  /** Shows the current step of a conversation as bubbles: a time note, who speaks and what they say, then my choices. */
   function show() {
     const node = script.nodes[state.node];
     if (node.time) (bubble("", node.time, false), log.lastChild.classList.add("is-note"));
@@ -348,6 +349,7 @@ function openTexting(id) {
     screen.append(box);
     page.replaceChildren(frame, button("Back to messages", inbox));
     chatPlayer(box, t, {
+      /** At the end of a text conversation: the map of what happened, and for a scam, delete and report. */
       onEnd: state => {
         box.append(conversationMap(state));
         if (t.scam)
