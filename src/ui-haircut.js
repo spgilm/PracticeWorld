@@ -109,7 +109,7 @@ function openHaircut(round) {
       chair || !sitting ? 337 : 291,
       sitting ? 312 : 249,
       sitting,
-      signal === "hand" && step === "pause" ? "wave" : undefined
+      signal === "hand" && step === "pause" ? "stop" : undefined
     );
     // He reaches for the ear with one hand and keeps the other on his walker. After Stop or a raised hand he is back across the room.
     const tomas =

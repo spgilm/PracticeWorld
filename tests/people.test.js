@@ -62,3 +62,28 @@ test("at least a third of the people in town have a disability, an aid, a head c
   for(const n of townPeople.names) assert.ok(box.cast[n],n);
   const some=townPeople.names.filter(seen); assert.ok(some.length*3>=townPeople.names.length,some.length+" of "+townPeople.names.length);
 });
+test("a stop hand is a flat palm at shoulder height, with a sleeve, a prosthesis or neither (884)",()=>{
+  assert.ok(characterProps.known("stop")&&characterProps.poses.includes("stop"));
+  const paths=art=>[...art.matchAll(/<path d="([^"]+)" fill="([^"]+)"\/>/g)].map(m=>({d:m[1],fill:m[2]}));
+  const top=d=>Math.min(...[...d.matchAll(/[MLQ](-?\d+) (-?\d+)/g)].map(m=>+m[2]));
+  for(const [hand,shirt,long] of [["#c48d68","#2c736c",false],["#c48d68","#2c736c",true],["#8d9aa8","#2c736c",false]]){
+    const [sleeve,forearm,palm]=paths(characterProps.arm("stop",hand,shirt,long));
+    assert.equal(sleeve.fill,shirt);
+    assert.equal(forearm.fill,long?shirt:hand);
+    assert.equal(palm.fill,hand);
+    // The palm is above the shoulder line (y 135), so a counter or a seated pose doesn't hide it.
+    assert.ok(top(palm.d)<100&&top(palm.d)>60,top(palm.d));
+  }
+});
+test("looking toward someone turns the eyes and face only, never a chair, walker, dog or board (881)",()=>{
+  const look=(change,way)=>box.draw("Player","listening",undefined,{...avatarKit.start(),...change},undefined,way).innerHTML;
+  for(const change of [{mobility:"wheelchair"},{mobility:"walker"},{accessory:"guide-dog"},{accessory:"board"},{}]){
+    const ahead=look(change), left=look(change,"left"), right=look(change,"right");
+    assert.notEqual(left,ahead); assert.notEqual(right,ahead);
+    assert.match(left,/class="face-front" transform="translate\(-5\.1 0\)"/); assert.match(right,/class="face-front" transform="translate\(5\.1 0\)"/);
+    // Take the turned face out again, and the rest of the person is exactly the same.
+    const still=art=>art.replace(/<g class="face-front"[^>]*>/,"").replace(/<g transform="translate\(-?3 0\)">/g,"").replace(/(<circle cx="101" cy="81" r="1\.1" fill="white"\/>)<\/g>/g,"$1");
+    assert.equal(still(left).length-ahead.length,"</g>".length,JSON.stringify(change));
+  }
+  assert.doesNotMatch(look({}),/face-front/);
+});

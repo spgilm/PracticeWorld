@@ -11,7 +11,8 @@ test("a fresh visit to Start my shift loads the break room before the activity",
 
 for(const name of Object.keys(D.TRIPS)) test(name+": nothing is too small, cut off or covered",()=>{
   assert.ok(loader.lazy[name],name+" is a group in src/loader.js");
-  for(const mobility of [undefined,"wheelchair","power-chair"]){
+  // A walker or a guide dog takes room beside the player, and no one may stand on it (885).
+  for(const mobility of [undefined,"wheelchair","power-chair","walker","guide-dog"]){
     const steps=D.walk(name,mobility);
     assert.ok(steps.length>5);
     steps.forEach((step,i)=>{
@@ -169,4 +170,16 @@ test("someone on a call has a caller card, and nobody is on the phone and in the
   for(const [trip,words,who] of [["lostKeys","you hang up","Andre"],["planMeeting","says Jamie on the phone","Jamie"],["lostPhone","I’ll come inside and find you","Nia"]])
     assert.ok(D.walk(trip).find(s=>s.words.includes(words)).art.includes("<!--caller:"+who+"-->"),who);
   assert.doesNotMatch(D.problems({art:'<g data-player="true"/>',words:"Dana texts: “It’s a trick,” says Dana.",targets:[]}).join(" "),/caller card/);
+});
+test("someone in front never hides another person’s face, talk board, walker or guide dog (883, 885)",()=>{
+  D.walk("haircut");
+  const s=243/650, at=(name,x)=>`<g data-person="${name}" transform="translate(${x-120*s} ${339-243}) scale(${s})"><!--who:${name}--><rect x="0" y="0" width="9" height="9"/></g>`;
+  assert.deepEqual(D.crowding({art:at("Lena",300)+at("Omar",330)}),["Omar stands in front of the face of Lena"]);
+  assert.deepEqual(D.crowding({art:at("Tomas",300)+at("Omar",370)}),[]);
+  assert.match(D.crowding({art:at("Tomas",300)+at("Omar",330)}).join(" "),/hides the walker of Tomas|face of Tomas/);
+  assert.match(D.crowding({art:at("Priya",300)+at("Omar",370)}).join(" "),/hides the guide dog of Priya/);
+  // The player’s own guide dog counts too, and the hug at Join in leaves it room.
+  const player=`<g data-player="true" transform="translate(${300-120*s} ${339-243}) scale(${s})"><!--who:Player--></g>`;
+  assert.match(D.crowding({art:player+at("Omar",370),mobility:"guide-dog"}).join(" "),/guide dog of the player/);
+  assert.deepEqual(D.walk("joinIn","guide-dog").flatMap(step=>D.crowding(step)),[]);
 });

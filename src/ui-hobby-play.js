@@ -24,9 +24,10 @@ const hobbyPlay = (() => {
    * @param {number} tall How tall the person is standing up.
    * @param {boolean} [sits]
    * @param {string} [doing] What the hands do or hold: "wave", "phone" (character-props.js).
+   * @param {string} [look] "left" or "right", toward the person they talk with (881).
    */
-  function person(name, x, floor, tall, sits, doing) {
-    const figure = characterIllustration(name, undefined, undefined, undefined, doing),
+  function person(name, x, floor, tall, sits, doing, look) {
+    const figure = characterIllustration(name, undefined, undefined, undefined, doing, look),
       s = tall / 650;
     const place = (height, art) =>
       `<g${name === "Player" ? ' data-player="true"' : ` data-person="${name}"`} transform="translate(${x - 120 * s} ${floor - height * s}) scale(${s})">${art}</g>`;
@@ -62,6 +63,8 @@ const hobbyPlay = (() => {
   const usesWheels = mobility => mobility === "wheelchair" || mobility === "power-chair";
   /** Whether the player's own character uses a wheelchair. */
   const playerWheels = () => usesWheels(avatarKit.sanitize(globalThis.practiceAvatarProfile)?.mobility);
+  /** Whether the player's own character brings something, such as a guide dog that needs room beside them. */
+  const playerHas = accessory => avatarKit.sanitize(globalThis.practiceAvatarProfile)?.accessory === accessory;
 
   /** Reserve space for bold text and a clear border. The drawing sheet uses these same bounds. */
   function labelBox({ tag, x, y, w, h, tx = x + w / 2, ty = y + h / 2 }) {
@@ -667,6 +670,7 @@ const hobbyPlay = (() => {
     person,
     caller,
     playerWheels,
+    playerHas,
     pointIn,
     move,
     open,

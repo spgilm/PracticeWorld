@@ -8,13 +8,19 @@ function openPoolDay(round) {
   const shape = (d, c, edge = 5) => `<path d="${d}" fill="${c}" stroke="${ink}" stroke-width="${edge}" stroke-linejoin="round"/>`;
   const me = (x, doing) => person("Player", x, 339, 243, false, doing),
     friend = (name, x, doing) => person(name, x, 339, 243, false, doing);
-  /** Someone in the water: the water covers them from the chest down. */
-  /** Someone in the water, from the chest up. A player who uses a chair has left it on the deck, so they're drawn without it. */
+  /**
+   * Someone in the water, from the chest up. A player who uses a chair has left it on the deck, so they're drawn without it.
+   * Someone who talks with a board or a device stands where the water is lower, so it stays above the water (883).
+   */
   function swimmer(name, x, doing) {
-    if (name !== "Player" || !onWheels) return person(name, x, 430, 243, false, doing);
+    const talks = ["board", "device"].includes(
+        name === "Player" ? avatarKit.sanitize(globalThis.practiceAvatarProfile)?.accessory : avatarPalettes[name]?.[5]?.accessory
+      ),
+      floor = talks ? 406 : 430;
+    if (name !== "Player" || !onWheels) return person(name, x, floor, 243, false, doing);
     const draft = { ...avatarKit.sanitize(globalThis.practiceAvatarProfile), mobility: "walking" },
       s = 243 / 650;
-    return `<g data-player="true" transform="translate(${x - 120 * s} ${430 - 650 * s}) scale(${s})">${characterIllustration("Player", undefined, undefined, draft, doing).innerHTML}</g>`;
+    return `<g data-player="true" transform="translate(${x - 120 * s} ${floor - 650 * s}) scale(${s})">${characterIllustration("Player", undefined, undefined, draft, doing).innerHTML}</g>`;
   }
   const water = "#5fb3d1";
 

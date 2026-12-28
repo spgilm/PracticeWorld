@@ -135,6 +135,19 @@ const characterProps = (() => {
         ) +
         `<path d="M26 158L-10 202Q-18 222 0 228L30 196Z" fill="${shade}" opacity=".16"/>`
       );
+    // Stop (884): the forearm straight up beside the chest and the palm flat toward the listener, fingers together and the
+    // thumb in. It stays at shoulder height, so it is above a counter and inside the picture when someone sits.
+    if (doing === "stop")
+      return (
+        p("M62 135Q33 140 27 169L14 214Q10 236 28 240Q44 242 50 224L74 166Z", shirt) +
+        p("M14 222Q14 244 32 244Q48 242 48 224L46 150L14 150Z", long ? shirt : skin) +
+        p(
+          "M12 156L9 104Q8 94 15 92L16 80Q19 71 26 76L27 72Q31 64 38 70L39 74Q46 70 48 79L48 106L58 116Q65 125 58 131L48 141L46 156Z",
+          skin
+        ) +
+        `<path d="M22 80V104M31 74V104M40 76V104" stroke="${shade}" stroke-width="2.5" stroke-linecap="round" opacity=".3" fill="none"/>` +
+        `<path d="M14 214Q10 236 28 240L30 222Z" fill="${shade}" opacity=".16"/>`
+      );
     // A hand over each ear. It goes in front of the head (see "front" in ui-character.js).
     if (doing === "ears")
       return (
@@ -203,9 +216,9 @@ const characterProps = (() => {
     return `<g class="scene-prop" data-prop="${doing}" transform="translate(${x} ${both ? 226 : 228})">${seated && doing === "putter" ? things.putter.replaceAll("398", "216").replace("M72 388H122V410H78Z", "M72 206H122V228H78Z") : things[doing]}</g>`;
   }
   /** What people do with empty hands. */
-  const gestures = Object.freeze(["wave", "point", "shrug", "think", "ears"]);
+  const gestures = Object.freeze(["wave", "point", "shrug", "think", "ears", "stop"]);
   /** Arm poses for movement. Each arm can have its own (see "pair" in ui-character.js). */
-  const poses = Object.freeze(["up", "out", "hip", "wave", "shrug", "point"]);
+  const poses = Object.freeze(["up", "out", "hip", "wave", "shrug", "point", "stop"]);
   const known = doing => gestures.includes(doing) || Object.hasOwn(things, doing);
   return { things, suits, twoHands, gestures, poses, arm, held, known };
 })();

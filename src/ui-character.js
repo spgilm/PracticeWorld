@@ -74,9 +74,11 @@ function characterGestureHands({mobility, accessory, arms} = avatarKit.sanitize(
  * @param {string} outfit Optional participant avatar outfit ID.
  * @param {object} draft Optional unsaved avatar, for the editor.
  * @param {string} doing Optional: "wave", or a thing to hold from character-props.js.
+ * @param {string} [look] "left" or "right": the eyes and face turn toward someone at that side of the picture (881). The
+ *   body, the arms and anything someone uses to move or talk stay where they are.
  * @returns {SVGElement} Decorative original artwork, with a speech-driven mouth.
  */
-function characterIllustration(name, pose = "listening", outfit, draft, doing) {
+function characterIllustration(name, pose = "listening", outfit, draft, doing, look) {
   const key = Object.hasOwn(avatarPalettes,name) ? name : "Jordan";
   let [skin,hair,defaultShirt,trousers,style] = avatarPalettes[key];
   const profile=key==="Player"?avatarKit.sanitize(draft||globalThis.practiceAvatarProfile):null;
@@ -220,12 +222,14 @@ function characterIllustration(name, pose = "listening", outfit, draft, doing) {
   const shape=profile?.face || traits.face || ({Alex:"angled",Sam:"round",Riley:"angled"})[key] || "oval";
   // A head covering has the hair color choice, so brows and a beard keep a dark color of their own.
   const covered=style==="hijab"||style==="turban", strand=covered?"#2b2326":hair;
+  // Looking toward someone: the eyes move inside their whites and the face turns a little, the head and hair stay.
+  const gaze=look==="left"?-3:look==="right"?3:0, turn=gaze*1.7;
   function eye(right){
     return `<g transform="${right?"translate(240 0) scale(-1 1)":"translate(0 0)"}${shape==="soft"?" rotate(9 99 82)":""}">
       <path d="M86 75Q94 67 110 73L110 77Q96 72 86 75" fill="${strand}"/>
       <path d="M89 83Q98 75 110 83Q101 90 89 83" fill="#fff7eb"/>
-      <circle cx="100" cy="82" r="4.3" fill="${eyes}"/><circle cx="100" cy="82" r="2.1" fill="#151929"/>
-      <circle cx="101" cy="81" r="1.1" fill="white"/>
+      ${gaze?`<g transform="translate(${right?-gaze:gaze} 0)">`:""}<circle cx="100" cy="82" r="4.3" fill="${eyes}"/><circle cx="100" cy="82" r="2.1" fill="#151929"/>
+      <circle cx="101" cy="81" r="1.1" fill="white"/>${gaze?"</g>":""}
       <path d="M87 81L91 81Q100 75 110 82Q99 77 91 84Z" fill="#30232a"/>
       <path d="M86 89L107 90L92 95Z" fill="#8f3833" opacity=".13"/>${shape==="soft"?'<path d="M109 77Q113 82 109 87" fill="none" stroke="#58212e" stroke-width="1.6" opacity=".5"/>':""}
       <ellipse class="avatar-lid" style="transform:scaleY(0)" cx="99" cy="80" rx="13" ry="9" fill="${skin}"/>
@@ -238,7 +242,7 @@ function characterIllustration(name, pose = "listening", outfit, draft, doing) {
     <path fill="#fff2d0" opacity=".15" d="M124 49L151 59L156 84L146 78L142 68L118 63Z"/>
     <g fill="${hair}">${hairShapes[style]}</g>
     ${["bald","hijab","turban"].includes(style)?"":'<path d="M86 39Q107 22 133 30M94 41Q109 31 121 34" fill="none" stroke="white" opacity=".16" stroke-linecap="round" stroke-width="3"/>'}
-    ${eye(false)}${eye(true)}
+    ${turn?`<g class="face-front" transform="translate(${turn} 0)">`:""}${eye(false)}${eye(true)}
     ${shape==="soft"?'<path d="M112 97Q120 102 128 97" fill="none" stroke="#411f23" stroke-width="1.7"/><path d="M116 91Q120 88 124 91L123 96H117Z" fill="#58212e" opacity=".14"/>':`<path d="M119 81L113 98L125 97Z" fill="#58212e" opacity=".24"/>
     <path d="M114 98Q119 101 124 98" fill="none" stroke="#411f23" stroke-width="1.5"/>`}
     ${traits.age==="older"?'<path d="M97 52Q120 46 143 52M100 59Q120 54 140 59M88 93Q96 97 104 94M136 94Q144 97 152 93M104 99Q99 108 104 117M136 99Q141 108 136 117" fill="none" stroke="#4a2730" stroke-width="1.6" opacity=".34" stroke-linecap="round"/>':""}
@@ -250,7 +254,7 @@ function characterIllustration(name, pose = "listening", outfit, draft, doing) {
     <ellipse class="avatar-mouth-open" cx="120" cy="112" rx="11" ry="6" fill="#52212a"/>
     ${traits.glasses && traits.glasses!=="none" ? `<g fill="none" stroke="#172337" stroke-width="3">
      ${traits.glasses==="cat"?'<path d="M84 74Q100 66 116 74L114 92Q100 96 88 92Z"/><path d="M124 74Q140 66 156 74L152 92Q140 96 126 92Z"/>':traits.glasses==="wire"?'<ellipse cx="100" cy="83" rx="14" ry="11" stroke-width="1.6"/><ellipse cx="140" cy="83" rx="14" ry="11" stroke-width="1.6"/>':traits.glasses==="sun"?'<rect x="84" y="72" width="32" height="22" rx="8" fill="#1c2433"/><rect x="124" y="72" width="32" height="22" rx="8" fill="#1c2433"/>':traits.glasses==="round"?'<circle cx="100" cy="82" r="15"/><circle cx="140" cy="82" r="15"/>':'<rect x="84" y="70" width="32" height="25" rx="5"/><rect x="124" y="70" width="32" height="25" rx="5"/>'}
-     <path d="M115 81Q120 77 125 81M84 80L76 77M156 80L164 77"/></g>`:""}
+     <path d="M115 81Q120 77 125 81M84 80L76 77M156 80L164 77"/></g>`:""}${turn?"</g>":""}
     ${accessory==="earrings"?'<circle cx="70" cy="104" r="4" fill="#e8b84a"/><circle cx="170" cy="104" r="4" fill="#e8b84a"/>':""}
     ${accessory==="beanie"?'<path d="M68 62Q66 14 120 12Q174 14 172 62Z" fill="#b5523b"/><path d="M66 56H174V68H66Z" fill="#8e3d2b"/><circle cx="120" cy="10" r="9" fill="#f0d9b5"/>':""}
     ${accessory==="cap"?'<path d="M70 58Q68 22 120 20Q172 22 170 58Z" fill="#24385a"/><path d="M68 54H172V64H68Z" fill="#16243c"/><path d="M60 62Q120 56 182 66L176 74Q120 66 64 70Z" fill="#101a2d"/><circle cx="120" cy="40" r="7" fill="#e8b84a"/>':""}

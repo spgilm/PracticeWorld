@@ -153,15 +153,17 @@ function openJoinIn(round) {
   function hug() {
     const wheels = hobbyPlay.playerWheels(),
       x = wheels ? 296 : 326,
-      shoulder = wheels ? 218 : 150;
+      shoulder = wheels ? 218 : 150,
+      // A guide dog keeps its place beside the player, so Kofi stands a step further out (885).
+      kofi = hobbyPlay.playerHas("guide-dog") ? 452 : 402;
     const sleeve = (d, color) =>
       `<path d="${d}" fill="none" stroke="#16344c" stroke-width="30" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${color}" stroke-width="23" stroke-linecap="round"/>`;
     return (
-      sleeve(`M388 152Q350 ${shoulder - 14} ${x - 30} ${shoulder + 12}`, "#526e8f") +
+      sleeve(`M${kofi - 14} 152Q${kofi - 52} ${shoulder - 14} ${x - 30} ${shoulder + 12}`, "#526e8f") +
       person("Player", x, 340, 268) +
-      person("Kofi", 402, 340, 268) +
+      person("Kofi", kofi, 340, 268) +
       bubble("Yes, please.", 40, 40, 240, x - 24, wheels ? 164 : 112) +
-      bubble("Sure.", 470, 40, 132, 424, 112)
+      bubble("Sure.", 470, 40, 132, kofi + 22, 112)
     );
   }
   /** Kofi waits for an answer. A wave and a no leave the same amount of room. */

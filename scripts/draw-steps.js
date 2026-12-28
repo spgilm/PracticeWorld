@@ -360,7 +360,9 @@ const WIDE = 720,
   FINGER = 96;
 
 /** Everyone in town who can be drawn, filled in by the first world. */
-let cast;
+let cast, traits;
+/** What the player can bring that isn't a way of moving, but takes room or must stay in sight. */
+const AIDS = ["guide-dog", "board", "device"];
 
 /** Just enough of a page for the drawing code: things can be made, filled and put inside each other. */
 class Node {
@@ -429,8 +431,13 @@ function world(mobility, arms) {
     "ui-hobby-play"
   ])
     run(`src/${file}.js`);
+  // A guide dog, a talk board or a device is chosen like a way of moving here, so every trip can be drawn with one (885).
+  const accessory = AIDS.includes(mobility) ? mobility : undefined;
   if (mobility || arms)
-    vm.runInContext(`globalThis.practiceAvatarProfile = avatarKit.sanitize(${JSON.stringify({ mobility, arms })})`, page);
+    vm.runInContext(
+      `globalThis.practiceAvatarProfile = avatarKit.sanitize(${JSON.stringify({ mobility: accessory ? "walking" : mobility, arms, accessory })})`,
+      page
+    );
   // Each person drawn carries their name in a comment, so problems() can tell who is in the picture.
   const drawPerson = page.characterIllustration;
   page.characterIllustration = (name, ...rest) => {
@@ -439,6 +446,7 @@ function world(mobility, arms) {
     return figure;
   };
   cast ||= vm.runInContext("Object.keys(avatarPalettes)", page);
+  traits ||= vm.runInContext("Object.fromEntries(Object.entries(avatarPalettes).map(([name, p]) => [name, p[5] || {}]))", page);
   return { page, run };
 }
 
@@ -656,6 +664,61 @@ function unseenSpeakers(step) {
  * glass, outlines and shading are fine, and so are people drawn inside something else, such as a driver in a van. A trip
  * can name steps where a box covers a face on purpose under `coversFaces`.
  */
+/**
+ * Who stands in front of whom (883, 885). Someone drawn later over another person must not hide that person's face or
+ * what they use: a talk board or device, a walker, crutches, a guide dog or a chair. Only people drawn straight into the
+ * picture count, as in coveredFaces. Boxes are in the figure's own units (240 by 650, standing).
+ */
+function crowding(step) {
+  if (typeof step.art !== "string" || !traits) return [];
+  const art = step.art.replace(/<(?:g|svg)\b[^>]*\/>/g, ""),
+    found = new Set(),
+    people = [];
+  const re =
+    /<g(?: data-player="true"| data-person="[^"]*")? transform="translate\(([-\d.]+) ([-\d.]+)\) scale\(([-\d.]+)\)"><!--who:([^>]+?)-->/g;
+  for (let p; (p = re.exec(art));) {
+    const outer = nest();
+    let level = 0;
+    for (const m of art.slice(0, p.index).matchAll(/<(?:g|svg)\b[^>]*>|<\/(?:g|svg)>/g)) level = outer(m[0]);
+    if (level > 0) continue;
+    const [tx, ty, s] = p.slice(1, 4).map(Number),
+      name = p[4],
+      own =
+        name === "Player"
+          ? AIDS.includes(step.mobility)
+            ? { accessory: step.mobility }
+            : { mobility: step.mobility }
+          : traits[name] || {},
+      seated = /wheelchair|power-chair/.test(own.mobility || ""),
+      lift = seated ? 182 : 0,
+      box = ([l, t, r, b]) => ({ left: tx + l * s, top: ty + t * s, right: tx + r * s, bottom: ty + b * s });
+    const aids = [];
+    if (own.accessory === "board") aids.push(["talk board", box([62, 226 + lift, 178, 310 + lift])]);
+    if (own.accessory === "device") aids.push(["talk device", box([80, 214 + lift, 160, 276 + lift])]);
+    if (own.accessory === "guide-dog" && !seated) aids.push(["guide dog", box([184, 388, 290, 566])]);
+    if (own.mobility === "walker") aids.push(["walker", box([34, 386, 206, 640])]);
+    if (own.mobility === "crutches") aids.push(["crutches", box([10, 300, 230, 640])]);
+    if (seated) aids.push(["chair", box([0, 330, 240, 650])]);
+    people.push({
+      who: name === "Player" ? "the player" : name,
+      at: p.index,
+      face: box(seated ? [75, 212, 165, 297] : [75, 30, 165, 115]),
+      body: box([52, seated ? 200 : 20, 188, 650]),
+      aids
+    });
+  }
+  const share = (a, b) =>
+    (Math.max(0, Math.min(a.right, b.right) - Math.max(a.left, b.left)) *
+      Math.max(0, Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top))) /
+    ((b.right - b.left) * (b.bottom - b.top));
+  for (const [i, back] of people.entries())
+    for (const front of people.slice(i + 1)) {
+      if (share(front.body, back.face) > 0.3) found.add(`${front.who} stands in front of the face of ${back.who}`);
+      for (const [aid, where] of back.aids) if (share(front.body, where) > 0.4) found.add(`${front.who} hides the ${aid} of ${back.who}`);
+    }
+  return [...found];
+}
+
 function coveredFaces(step) {
   if (typeof step.art !== "string" || (step.coversFaces || []).some(words => words.test(step.words || ""))) return [];
   // An empty group such as <g/> opens and closes at once, so it doesn't change the level.
@@ -675,7 +738,17 @@ function coveredFaces(step) {
       seated = inner.includes('class="seated-upper"'),
       short = inner.includes("translate(16.8 91.6) scale(.86)");
     const [top, bottom] = seated ? [212, 297] : short ? [117, 190] : [30, 115],
-      face = { left: tx + 75 * s, right: tx + 165 * s, top: ty + top * s, bottom: ty + bottom * s };
+      face = { left: tx + 75 * s, right: tx + 165 * s, top: ty + top * s, bottom: ty + bottom * s },
+      // A talk board or device is how someone speaks, so it stays in sight like a face (883).
+      own = p[4] === "Player" ? { accessory: step.mobility } : traits?.[p[4]] || {},
+      lift = seated ? 182 : 0,
+      aid = { board: [62, 226, 178, 310], device: [80, 214, 160, 276] }[own.accessory],
+      regions = [[`the face of ${who}`, face]];
+    if (aid)
+      regions.push([
+        `the talk ${own.accessory} of ${who}`,
+        { left: tx + aid[0] * s, right: tx + aid[2] * s, top: ty + (aid[1] + lift) * s, bottom: ty + (aid[3] + lift) * s }
+      ]);
     const tags = /<(?:g|svg)\b[^>]*>|<\/(?:g|svg)>|<rect [^>]*>/g,
       deeper = nest();
     let depth = 0,
@@ -690,12 +763,14 @@ function coveredFaces(step) {
       if (!after || depth > 0 || /rgba|opacity|fill="none"/.test(m[0])) continue;
       const [x, y, w, h] = ["x", "y", "width", "height"].map(k => Number(m[0].match(new RegExp(` ${k}="([-\\d.]+)"`))?.[1]));
       if (w >= 700 && h >= 400) continue;
-      const across = Math.min(x + w, face.right) - Math.max(x, face.left),
-        down = Math.min(y + h, face.bottom) - Math.max(y, face.top);
-      if (across > 0 && down > 0 && across * down > 0.3 * (face.right - face.left) * (face.bottom - face.top)) found.add(who);
+      for (const [what, b] of regions) {
+        const across = Math.min(x + w, b.right) - Math.max(x, b.left),
+          down = Math.min(y + h, b.bottom) - Math.max(y, b.top);
+        if (across > 0 && down > 0 && across * down > 0.3 * (b.right - b.left) * (b.bottom - b.top)) found.add(what);
+      }
     }
   }
-  return [...found].map(who => `Something covers the face of ${who}`);
+  return [...found].map(what => `Something covers ${what}`);
 }
 
 /**
@@ -727,6 +802,7 @@ function problems(step) {
       ...unseenSpeakers(step),
       ...acrossTheLap(step),
       ...coveredFaces(step),
+      ...crowding(step),
       ...countedProps(step),
       ...stillCalling(step),
       ...callers(step)
@@ -796,7 +872,7 @@ function room(kind) {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${WIDE}" height="${HIGH}" viewBox="0 0 ${WIDE} ${HIGH}" font-family="sans-serif"><rect width="${WIDE}" height="${HIGH}" fill="#fff"/>${art}${grid}</svg>\n`;
 }
 
-module.exports = { TRIPS, walk, problems, lateRoom, lapBars, coveredFaces, cast: () => cast };
+module.exports = { TRIPS, walk, problems, lateRoom, lapBars, coveredFaces, crowding, cast: () => cast };
 if (require.main === module) {
   const [, , name, mobility, arms] = process.argv;
   if (name === "room" && mobility) {

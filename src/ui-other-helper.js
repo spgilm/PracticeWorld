@@ -33,7 +33,7 @@ function openOtherHelper(round) {
           })
           .join("")
     );
-  const me = (x, doing) => person("Player", x, 339, 243, false, doing),
+  const me = (x, doing, look) => person("Player", x, 339, 243, false, doing, look),
     drew = (x, doing) => person("Drew", x, 339, 243, false, doing);
 
   function dressing({ step, how, ending }) {
@@ -171,15 +171,20 @@ function openOtherHelper(round) {
         says(step === "meet" ? "Nice to meet you!" : line, x, 98)
       );
     }
-    if (step === "intro") return home + me(170, "think") + person("Robin", 340, 339, 243) + says("What can I tell them?", 340, 98);
+    // At the desk, the one who speaks and the player look at each other (881).
+    if (step === "intro")
+      return (
+        home + me(170, "think", "right") + person("Robin", 340, 339, 243, false, undefined, "left") + says("What can I tell them?", 340, 98)
+      );
     if (step === "trial") return home + me(170, "think") + (who === "bea" ? bea(330) : kofi(330)) + week(who === "bea" ? "Bea" : "Kofi");
-    if (step === "stopped") return office + me(170) + person("Taylor", 340, 339, 243) + says("You don’t have to say why.", 340, 98);
-    if (step === "later") return office + me(170, "think") + person("Taylor", 340, 339, 243) + says("It’s up to you.", 340, 98);
+    const taylor = person("Taylor", 340, 339, 243, false, undefined, "left");
+    if (step === "stopped") return office + me(170, undefined, "right") + taylor + says("You don’t have to say why.", 340, 98);
+    if (step === "later") return office + me(170, "think", "right") + taylor + says("It’s up to you.", 340, 98);
     if (ending === "try") return home + me(170, "up") + (who === "bea" ? bea(330) : kofi(330)) + week(who === "bea" ? "Bea" : "Kofi");
     return (
       office +
-      me(170) +
-      person("Taylor", 340, 339, 243) +
+      me(170, undefined, "right") +
+      taylor +
       says({ more: "Take your time.", unsure: "Tell me when you know." }[ending] || "We’ll keep looking.", 340, 98)
     );
   }
