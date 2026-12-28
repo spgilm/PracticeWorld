@@ -13,6 +13,7 @@ function comicBox(b, i) {
       b.who.map(p => ({ name: p.n, ...(p.m ? { feeling: p.m } : {}), ...(p.d ? { doing: p.d } : {}) }))
     )
   );
+  /** Each person's words in a bubble: one bubble alone, or first and second. A screen reader hears them in the picture's one-line description instead. */
   b.who.forEach((p, n) => {
     if (p.say) {
       const s = el("p", p.say, "comic-say is-" + (b.who.length === 1 ? "only" : n ? "second" : "first"));
@@ -38,6 +39,7 @@ function openComicMaker() {
   dialog.classList.add("lessons", "comic-maker");
   dialog.append(page);
   dialog.addEventListener("close", stopSpeech, { once: true });
+  /** A heading that can take the focus. */
   const title = t => {
       const h = el("h3", t);
       h.tabIndex = -1;
@@ -61,6 +63,7 @@ function openComicMaker() {
       button("Start with an empty box", () => edit(K.blank()), "lesson-entry"),
       ...K.ideas.map(x => button(x.name, () => edit({ ...copy(x.comic), id: "" }), "lesson-entry"))
     );
+    // A card for each comic kept, with its buttons.
     for (const c of store()) {
       const box = el("section", undefined, "comic-kept");
       box.append(
@@ -88,6 +91,7 @@ function openComicMaker() {
       button("Print", () => printSheet(c.title || "My comic", [strip(c)])),
       button("Share", () => share(c)),
       button("Turn it into a story", () => toStory(c)),
+      /** Deletes this comic, with Undo. */
       button("Delete", () => {
         const old = store();
         K.save(
@@ -95,6 +99,7 @@ function openComicMaker() {
           old.filter(x => x.id !== c.id)
         );
         list(true);
+        /** Puts the comics back as they were. */
         undoNote((c.title || "Your comic") + " was deleted.", () => {
           K.save(localStorage, old);
           show(c);
@@ -156,6 +161,7 @@ function openComicMaker() {
       label,
       button(
         "Copy the link",
+        /** Copies the share link, or says to copy it by hand. */
         async () => {
           try {
             await navigator.clipboard.writeText(link);
@@ -190,6 +196,7 @@ function openComicMaker() {
     steps.setAttribute("aria-label", "Boxes");
     name.maxLength = K.TITLE;
     name.value = c.title;
+    /** Keeps the name as it is typed. */
     name.oninput = () => {
       c.title = name.value;
       changed = true;
@@ -205,6 +212,7 @@ function openComicMaker() {
     function draw(focus) {
       steps.replaceChildren(
         ...c.boxes.map((_, i) => {
+          // A button for each box of the comic, to change it.
           const b = button("Box " + (i + 1), () => {
             at = i;
             draw("step");
@@ -214,6 +222,7 @@ function openComicMaker() {
         })
       );
       if (c.other) {
+        /** Changes the other ending. */
         const b = button("Other ending", () => {
           at = c.boxes.length;
           draw("step");
@@ -223,6 +232,7 @@ function openComicMaker() {
       }
       if (c.boxes.length < K.BOXES)
         steps.append(
+          /** Adds a box after the last, in the same place with the same people saying nothing yet. */
           button("Add a box", () => {
             c.boxes.push({ ...K.box(c.boxes.at(-1).place), who: c.boxes.at(-1).who.map(p => ({ ...p, say: "" })) });
             at = c.boxes.length - 1;
@@ -233,6 +243,7 @@ function openComicMaker() {
         );
       if (c.boxes.length > 1 && !c.other)
         steps.append(
+          /** Adds another ending, starting from the last box. */
           button("Add another ending", () => {
             c.other = copy({ ...c.boxes.at(-1), text: "", who: c.boxes.at(-1).who.map(p => ({ ...p, say: "" })) });
             at = c.boxes.length;
@@ -252,6 +263,7 @@ function openComicMaker() {
           "Place",
           K.places,
           () => [b.place],
+          /** Moves this box to another place. */
           v => {
             b.place = v;
             changed = true;
@@ -261,6 +273,7 @@ function openComicMaker() {
       );
       under.maxLength = K.LINE;
       under.value = b.text;
+      /** Keeps the words under the box as they are typed. */
       under.oninput = () => {
         b.text = under.value;
         changed = true;
@@ -275,8 +288,10 @@ function openComicMaker() {
           say = el("input"),
           sl = el("label", "What " + (p.n === "Player" ? "I" : p.n) + " say" + (p.n === "Player" ? "" : "s"), "vs-field");
         f.append(el("legend", i ? "Second person" : "First person"));
+        // Everyone who can be in a comic.
         for (const n of K.people) who.append(new Option(K.nameOf(n), n));
         who.value = p.n;
+        /** Changes who this is. */
         who.onchange = () => {
           p.n = who.value;
           changed = true;
@@ -286,6 +301,7 @@ function openComicMaker() {
         wl.append(who);
         say.maxLength = K.SAY;
         say.value = p.say;
+        /** Keeps what this person says as it is typed. */
         say.oninput = () => {
           p.say = say.value;
           changed = true;
@@ -300,6 +316,7 @@ function openComicMaker() {
             "Face",
             K.moods,
             () => [p.m],
+            /** Changes how this person feels. */
             v => {
               p.m = v;
               changed = true;
@@ -311,6 +328,7 @@ function openComicMaker() {
             "Hands",
             K.doings,
             () => [p.d],
+            /** Changes what this person is doing. */
             v => {
               p.d = v;
               changed = true;
@@ -321,6 +339,7 @@ function openComicMaker() {
         f.append(wl, sl, more);
         if (b.who.length > 1 || i)
           f.append(
+            /** Takes this person out of the box. */
             button("Take this person out", () => {
               b.who.splice(i, 1);
               changed = true;
@@ -332,6 +351,7 @@ function openComicMaker() {
       form.replaceChildren(place, ...people);
       if (b.who.length < 2)
         form.append(
+          /** Adds a second person to the box. */
           button("Add a person", () => {
             b.who.push(K.person(b.who[0]?.n === "Morgan" ? "Player" : "Morgan"));
             changed = true;
@@ -341,6 +361,7 @@ function openComicMaker() {
       form.append(underLabel);
       if (isOther())
         form.append(
+          /** Takes the other ending out. */
           button("Take out the other ending", () => {
             delete c.other;
             at = c.boxes.length - 1;
@@ -351,6 +372,7 @@ function openComicMaker() {
         );
       else if (c.boxes.length > 1)
         form.append(
+          /** Takes this box out of the comic. */
           button("Take out this box", () => {
             c.boxes.splice(at, 1);
             at = Math.max(0, at - 1);
@@ -367,6 +389,7 @@ function openComicMaker() {
     tools.append(
       button(
         "Keep my comic",
+        /** Keeps the comic on this device, up to the most allowed. */
         () => {
           const clean = K.clean(c),
             all = store();
@@ -387,6 +410,7 @@ function openComicMaker() {
         },
         "vs-primary"
       ),
+      /** Back to all comics, asking first if there are changes not kept. */
       button("All comics", () => {
         if (changed && !confirm("Leave without keeping your comic?")) return;
         list(true);
@@ -421,6 +445,7 @@ async function openSharedComic(hash) {
     el("p", "Someone made this comic and shared it. It isn’t from PracticeWorld."),
     strip,
     button("Read aloud", () => practiceAudio.readText(comicKit.read(c))),
+    /** Keeps a shared comic on this device, if there is room. */
     button("Keep it on this device", () => {
       const all = comicKit.load(localStorage);
       announce(

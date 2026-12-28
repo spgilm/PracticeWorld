@@ -23,6 +23,7 @@ function openStoryMaker() {
     changed = false;
     const mine = store(),
       start = el("div", undefined, "maker-templates");
+    // A button for each ready-made start, with its place and people.
     for (const t of M.templates) {
       const b = button("", () => edit({ ...M.clean(t.story), id: M.newId() }), "maker-template");
       b.append(sceneWithPeople(t.story.place, "practice-thumbnail", t.story.cast), el("strong", t.name), el("span", t.about));
@@ -39,6 +40,7 @@ function openStoryMaker() {
     if (mine.length) {
       const box = el("section");
       box.append(el("h3", "My stories"));
+      // A row for each story of my own, with its buttons and whether it is ready to play.
       for (const s of mine) {
         const row = el("div", undefined, "maker-row");
         row.dataset.story = s.id;
@@ -68,20 +70,24 @@ function openStoryMaker() {
     const old = store();
     if (!keep(old.filter(x => x.id !== s.id))) return;
     list();
+    /** Puts the story back. */
     undoNote((s.title || "The story") + " was deleted.", () => {
       if (keep(old)) list(s.id);
     });
     document.querySelector(".undo-go").focus();
   }
+  /** Plays a story of my own. */
   function play(s, back = { label: "Back to my stories", fn: () => list(s.id) }) {
     storyPlayer(page, M.compile(s), { back });
   }
   /** A story laid out for printing: each part with its picture and choices. */
   function print(s) {
+    /** Each part, with its picture and choices, for printing. */
     const parts = s.parts.map((p, i) => {
       const box = el("section", undefined, "maker-print");
       box.append(sceneWithPeople(s.place, "practice-thumbnail", s.cast), el("p", i + 1 + ". " + p.text));
       const ul = el("ul");
+      // Each choice in the part.
       for (const c of p.choices.filter(c => c.label)) ul.append(el("li", c.label));
       box.append(ul);
       return box;
@@ -120,6 +126,7 @@ function openStoryMaker() {
       label,
       button(
         "Copy the link",
+        /** Copies the share link, or says to copy it by hand. */
         async () => {
           try {
             await navigator.clipboard.writeText(link);
@@ -158,6 +165,7 @@ function openStoryMaker() {
     s.id = original.id;
     const note = el("p", undefined, "vs-note");
     note.setAttribute("role", "status");
+    /** Marks the story changed and clears the note. */
     const touch = () => {
       changed = true;
       note.textContent = "";
@@ -169,6 +177,7 @@ function openStoryMaker() {
       if (area) box.rows = 2;
       box.maxLength = max;
       box.value = value;
+      /** Keeps what is typed. */
       box.addEventListener("input", () => {
         set(box.value);
         touch();
@@ -183,12 +192,14 @@ function openStoryMaker() {
       const scene = sceneWithPeople(s.place, "role-scene", s.cast),
         place = el("select"),
         placeLabel = el("label", "Where does it happen?", "vs-field");
+      // Each place, as a choice in the menu.
       for (const [id, name] of M.places) {
         const o = el("option", name);
         o.value = id;
         place.append(o);
       }
       place.value = s.place;
+      /** Changes the place. */
       place.onchange = () => {
         s.place = place.value;
         touch();
@@ -203,9 +214,11 @@ function openStoryMaker() {
         const box = el("select"),
           l = el("label", i ? "Another person" : "A person", "vs-field");
         box.append(new Option("Nobody", ""));
+        // Each person, as a choice in the menu.
         for (const n of M.people) box.append(new Option(n, n));
         box.value = s.cast[i] || "";
         box.dataset.field = "cast" + i;
+        /** Changes who is in the story, once each. */
         box.onchange = () => {
           s.cast = [...new Set(chosen.map(b => b.value).filter(Boolean))];
           touch();
@@ -217,6 +230,7 @@ function openStoryMaker() {
       });
       const parts = el("div", undefined, "maker-parts");
       s.parts.forEach((p, i) => parts.append(partBox(p, i)));
+      /** Adds a part. If the last part ended the story, it now leads to the new part. */
       const add = button("Add another part", () => {
         s.parts.push(M.blankPart());
         const before = s.parts[s.parts.length - 2].choices.find(c => c.next === M.END);
@@ -229,6 +243,7 @@ function openStoryMaker() {
       actions.append(
         button(
           "Try it",
+          /** Plays the story to try it, if it is ready. */
           () => {
             if (check()) {
               play(s, { label: "Back to changing it", fn: () => draw() });
@@ -236,9 +251,11 @@ function openStoryMaker() {
           },
           "vs-primary"
         ),
+        /** Saves the story. */
         button("Save", () => {
           if (save()) note.textContent = "Saved on this device.";
         }),
+        /** Back to my stories, saving first. */
         button("Back to my stories", () => {
           if (changed && !save()) return;
           list(s.id);
@@ -272,9 +289,11 @@ function openStoryMaker() {
         const row = el("div", undefined, "maker-choice"),
           next = el("select"),
           nextLabel = el("label", "Then go to", "vs-field");
+        // Each later part this answer can lead to, then The end.
         for (let k = i + 1; k < s.parts.length; k++) next.append(new Option("Part " + (k + 1), String(k)));
         next.append(new Option("The end", M.END));
         next.value = String(c.next);
+        /** Changes where this answer leads. */
         next.onchange = () => {
           c.next = next.value === M.END ? M.END : Number(next.value);
           touch();
@@ -287,10 +306,12 @@ function openStoryMaker() {
         );
         if (j === 2)
           row.append(
+            /** Removes this answer, with Undo. */
             button("Remove this answer", () => {
               const [gone] = p.choices.splice(j, 1);
               touch();
               draw("part" + i);
+              /** Puts the answer back. */
               undoNote("The answer was removed.", () => {
                 p.choices.splice(j, 0, gone);
                 touch();
@@ -303,6 +324,7 @@ function openStoryMaker() {
       const tools = el("div", undefined, "day-actions");
       if (p.choices.length < M.CHOICES)
         tools.append(
+          /** Adds a third answer. */
           button("Add a third answer to part " + (i + 1), () => {
             p.choices.push(M.blankChoice());
             touch();
@@ -311,10 +333,13 @@ function openStoryMaker() {
         );
       if (s.parts.length > 1)
         tools.append(
+          /** Removes this part, with Undo. Answers that led to it now end the story. */
           button("Remove part " + (i + 1), () => {
             const old = JSON.stringify(s.parts);
             s.parts.splice(i, 1);
+            // Fix every answer that leads to a part after this one.
             for (const q of s.parts)
+              // An answer to the removed part now ends the story; one to a later part moves down by one.
               for (const c of q.choices)
                 if (c.next !== M.END) {
                   if (c.next === i) c.next = M.END;
@@ -322,6 +347,7 @@ function openStoryMaker() {
                 }
             touch();
             draw("part" + Math.max(0, i - 1));
+            /** Puts the parts back as they were. */
             undoNote("Part " + (i + 1) + " was removed.", () => {
               s.parts = JSON.parse(old);
               touch();
@@ -389,6 +415,7 @@ async function openSharedStory(hash) {
         () => storyPlayer(page, storyMaker.compile(story), { back: { label: "Back to the cover", fn: cover } }),
         "vs-primary"
       ),
+      /** Keeps a shared story on this device, if there is room. */
       button("Keep it on this device", () => {
         try {
           const all = storyMaker.load(localStorage);
