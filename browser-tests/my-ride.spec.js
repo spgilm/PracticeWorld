@@ -14,6 +14,17 @@ test("the right plate, the wrong van and a private question",async({page})=>{
   await tap("no tell next phones keep share");
   await expect(say).toContainText("Dana can see where you are");
   await expect(screen.getByText("no call is made")).toBeVisible();
+  // The plan changed (531, 534, 535): today's door, a van that is early and the entrance the player asks for.
+  await tap("next front");
+  await expect(say).toContainText("yesterday’s notice");
+  await tap("side in");
+  await expect(say).toContainText("Ask first");
+  await expect(say).not.toContainText("you’re late");
+  await tap("who wait");
+  await expect(say).toContainText("Riley waits until your pickup time");
+  await tap("in front");
+  await expect(say).toContainText("The sign says Library · Front door.");
+  await expect(screen.locator('.hobby-stage [data-sign="Library · Front door."]')).toBeAttached();
   await expect(screen.getByRole("button",{name:"Getting in a ride-share car",exact:true})).toBeVisible();
 });
 test("the same ride by keyboard, with a stop on the way",async({page})=>{

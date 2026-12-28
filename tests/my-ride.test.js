@@ -63,3 +63,30 @@ test("a private question does not take away the headphones",()=>{
     assert.equal(take(turn,"share").sound,"phones");
   }
 });
+test("the plan changed: today’s door, an early van that never makes the rider late, and the entrance they choose (531, 534, 535)",()=>{
+  const notice=start(3);
+  assert.equal(notice.step,"notice");
+  const front=choose(notice,"front");
+  assert.equal(front.state,notice); assert.match(front.note,/yesterday’s.*side door/);
+  const early=take(notice,"side");
+  assert.match(view(early).words,/15 minutes early\. You aren’t late/);
+  // The driver check stays: no getting in before Riley says the name.
+  assert.match(choose(early,"in").note,/Ask first/);
+  const named=take(early,"who");
+  assert.match(view(named).words,/For Jo/);
+  assert.match(choose(named,"wait").note,/waits until your pickup time/);
+  for(const way of ["side rebook","side who rebook"]) assert.equal(view(take(notice,way)).words,"You book a later ride. Riley drives away. Nobody says you were late.");
+  // Nothing in this round ever calls the rider late.
+  for(const s of reach(3)){
+    const words=(view(s,true).words||"").replace("You aren’t late.","").replace("Nobody says you were late.","");
+    assert.doesNotMatch(words,/\blate\b/i,words);
+  }
+  const stopped=take(named,"in");
+  assert.match(view(stopped).words,/back entrance\. You booked the front door/);
+  const frames=require("../scripts/draw-steps.js").walk("myRide");
+  for(const [door,sign] of [["front","Front door"],["back","Back entrance"]]){
+    const words=view(take(stopped,door)).words;
+    assert.ok(words.endsWith("The sign says Library · "+sign+"."),words);
+    assert.match(frames.find(f=>f.words===words).art,new RegExp('data-sign="Library · '+sign+'\\."'));
+  }
+});

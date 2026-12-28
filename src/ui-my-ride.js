@@ -3,7 +3,7 @@
 function openMyRide(round) {
   "use strict";
   const { person, playerWheels } = hobbyPlay,
-    { ink, paper, gold, teal, red, rect, circle, line, words, room, card, says, headphones } = tripArt,
+    { ink, paper, gold, teal, red, rect, circle, line, words, room, card, says, headphones, sheet, sign } = tripArt,
     { mine, other } = myRideTrip,
     onWheels = playerWheels();
   const blue = "#3f6fa8",
@@ -153,15 +153,67 @@ function openMyRide(round) {
     rect(560, 10, 144, 96, ink, 16) + rect(568, 18, 128, 80, paper, 10) + line("M650 84V58Q650 44 636 44H600m14-14l-14 14 14 14", teal, 11);
   const phoneNote = rect(266, 6, 214, 86, ink, 16) + rect(274, 14, 198, 70, paper, 10) + words(373, 60, "See you!", 32, teal);
 
+  /** A notice on the phone: when it was sent, and the door. Today's is bright, yesterday's is gray (531). */
+  const notice = (x, when, door, street, today) =>
+    sign(
+      when + ": pickup at the " + door.toLowerCase() + (street ? ", " + street : "") + ".",
+      rect(x, 16, 270, 178, ink, 18) +
+        rect(x + 8, 24, 254, 162, today ? paper : "#d9dde0", 12) +
+        words(x + 135, 64, when, 30, today ? teal : "#5d6b75") +
+        words(x + 135, 112, door, 38, today ? ink : "#5d6b75") +
+        (today ? rect(x + 40, 124, 190, 7, gold, 3) : "") +
+        (street ? words(x + 135, 162, street, 26) : "")
+    );
+  /** The time on the booking and the time now: the van is early, never the rider late (534). */
+  const times = sheet(8, 186, 212, 92, words(114, 226, "Pickup 10:00", 26) + words(114, 262, "Now 9:45", 26, teal));
+  /** The library sign where the ride ends. It says the door the player chose (535). */
+  const entrance = door =>
+    sign(
+      "Library · " + door + ".",
+      rect(470, 18, 236, 92, ink, 14) + rect(478, 26, 220, 76, paper, 9) + words(588, 58, "Library", 30) + words(588, 92, door, 24, teal)
+    );
+  /** Round 4: today's notice, a van that came early and a stop at another entrance. */
+  function changed({ step, ending }) {
+    if (step === "notice")
+      return (
+        street +
+        notice(14, "Yesterday", "Front door", "", false) +
+        notice(300, "Today", "Side door", "Elm Street", true) +
+        person("Player", 652, 412, 222)
+      );
+    if (step === "early" || step === "early-named" || ending === "rebook") {
+      const named = step === "early-named";
+      return (
+        street +
+        (ending === "rebook" ? "" : van(330, 84, 1.12, mine.plate, { driver: mine.driver, id: "a", open: named })) +
+        (named && onWheels ? ramp : "") +
+        app(8, 6) +
+        times +
+        atVan +
+        (named ? says("For Jo!", 580, 112) : ending === "rebook" ? playerSays("A later ride, please.") : "")
+      );
+    }
+    // Still in the van. Riley says where they are, and the sign comes with the player’s choice.
+    if (step === "short") return inside({ step }) + says("The back entrance.", 452, 128, 2);
+    return (
+      street +
+      van(250, 84, 1.12, mine.plate, { driver: mine.driver, id: "a" }) +
+      entrance(ending === "front" ? "Front door" : "Back entrance") +
+      person("Player", 140, 339, 236)
+    );
+  }
   hobbyPlay.conversation({
     id: "my-ride",
     title: "Is this my ride?",
     round,
     trip: { ...myRideTrip, view: state => myRideTrip.view(state, onWheels) },
-    scene: state => [finding, wrong, onTheWay][state.round](state),
+    scene: state => [finding, wrong, onTheWay, changed][state.round](state),
     /** The two vans are the choice, so the plates stand under them. */
     inScene: ({ step }, v) =>
-      step === "pick" && v.choices.map(([id, tag, name], i) => ({ id, tag, name, x: 236 + 244 * i, y: 118, w: 238, h: 310, ty: 388 })),
+      (step === "pick" && v.choices.map(([id, tag, name], i) => ({ id, tag, name, x: 236 + 244 * i, y: 118, w: 238, h: 310, ty: 388 }))) ||
+      // The two notices are the choice: tap today's side door or yesterday's front door.
+      (step === "notice" &&
+        v.choices.map(([id, tag, name]) => ({ id, tag, name, x: id === "side" ? 296 : 10, y: 10, w: 280, h: 418, ty: 388 }))),
     story: ["Getting in a ride-share car", "skill-rideshare"],
     source: ["Uber’s safety tips for riders", "https://www.uber.com/info/rider-safety-tips/"],
     reminder: ({ round }) =>

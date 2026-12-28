@@ -218,7 +218,12 @@ const TRIPS = {
     also: [
       "mine card in buckle next who no tell next phones talk share",
       "mine who in buckle next who check inside next down quiet out",
-      "mine who skip"
+      "mine who skip",
+      // The plan changed (531, 534, 535): every choice on the way.
+      "mine who in buckle next who check no tell next down keep ask next side who in front",
+      "mine who in buckle next who check no tell next down keep ask next side who in back",
+      "mine who in buckle next who check no tell next down keep ask next side rebook",
+      "mine who in buckle next who check no tell next down keep ask next side who rebook"
     ]
   },
   planMeeting: {

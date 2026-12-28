@@ -46,7 +46,7 @@ Sizes are what a visitor downloads: without comments, and after compression. The
 | **interviewRide** | hobbyBase, tripArt | [interview-ride.js](../src/interview-ride.js), [ui-interview-ride.js](../src/ui-interview-ride.js) | 10.4 KB | 3.5 KB |
 | **interviewDay** | hobbyBase, tripArt | [interview-day.js](../src/interview-day.js), [ui-interview-day.js](../src/ui-interview-day.js) | 10.0 KB | 3.9 KB |
 | **planMeeting** | hobbyBase, tripArt | [plan-meeting.js](../src/plan-meeting.js), [ui-plan-meeting.js](../src/ui-plan-meeting.js) | 12.0 KB | 4.4 KB |
-| **myRide** | hobbyBase, tripArt | [my-ride.js](../src/my-ride.js), [ui-my-ride.js](../src/ui-my-ride.js) | 12.4 KB | 4.8 KB |
+| **myRide** | hobbyBase, tripArt | [my-ride.js](../src/my-ride.js), [ui-my-ride.js](../src/ui-my-ride.js) | 16.2 KB | 5.8 KB |
 | **loudWork** | hobbyBase, tripArt, townArt | [loud-work.js](../src/loud-work.js), [ui-loud-work.js](../src/ui-loud-work.js) | 11.4 KB | 4.5 KB |
 | **shouldAnswer** | hobbyBase, tripArt | [should-answer.js](../src/should-answer.js), [ui-should-answer.js](../src/ui-should-answer.js) | 9.1 KB | 3.7 KB |
 | **lostPhone** | hobbyBase, tripArt | [lost-phone.js](../src/lost-phone.js), [ui-lost-phone.js](../src/ui-lost-phone.js) | 14.1 KB | 5.3 KB |

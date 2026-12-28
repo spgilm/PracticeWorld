@@ -1,11 +1,11 @@
 /** my-ride.js — A ride ordered on a phone: finding the right van, saying no to the wrong one, and the way there. */
 const myRideTrip = (() => {
   "use strict";
-  const rounds = ["Which van is mine?", "Not my ride", "On the way"];
+  const rounds = ["Which van is mine?", "Not my ride", "On the way", "The plan changed"];
   /** What the phone shows. The other van is the same color, so the plate is what tells them apart. A plate never breaks over two lines. */
   const mine = { driver: "Riley", plate: "KLM\u00a042" },
     other = "BTR\u00a070";
-  const start = (round = 0) => ({ round, step: ["pick", "stop", "loud"][round] });
+  const start = (round = 0) => ({ round, step: ["pick", "stop", "loud", "notice"][round] });
 
   /** `wheels`: the player's character uses a wheelchair, so the van has a ramp and the driver ties the chair down. */
   function view({ step, how, sound, ending }, wheels = false) {
@@ -121,6 +121,46 @@ const myRideTrip = (() => {
           ],
           message: "Why are we going this way?"
         };
+      // Round 4 (531, 534, 535): a new pickup door, a van that comes early and a stop at another entrance.
+      case "notice":
+        return {
+          words:
+            "Your phone has two notices. Yesterday’s says the front door. Today’s says the side door, on Elm Street. Where do you wait?",
+          choices: [
+            ["side", "Side door", "Wait at the side door, like today’s notice says"],
+            ["front", "Front door", "Wait at the front door"]
+          ],
+          message: "Is my pickup at the side door today?"
+        };
+      case "early":
+        return {
+          words: "At the side door, a blue van with " + mine.plate + " is already here. It came 15 minutes early. You aren’t late.",
+          choices: [
+            ["who", "Ask", "Ask, who are you here for?"],
+            ["rebook", "Rebook", "Call and book a later ride"],
+            ["in", "Get in"]
+          ],
+          message: "Who are you here for?"
+        };
+      case "early-named":
+        return {
+          words: "“For Jo,” says Riley. “I’m early. I can wait until your time.”",
+          choices: [
+            ["in", "Get in", wheels ? "Roll up the ramp" : "Get in the back"],
+            ["wait", "Wait", "Finish getting ready while Riley waits"],
+            ["rebook", "Rebook", "Call and book a later ride"]
+          ],
+          message: "Can you wait until my pickup time, please?"
+        };
+      case "short":
+        return {
+          words: "Riley stops at the library’s back entrance. You booked the front door.",
+          choices: [
+            ["front", "Front door", "Ask for the front door I booked"],
+            ["back", "Back is fine", "Get out at the back entrance"]
+          ],
+          message: "I booked the front door. Can you take me there, please?"
+        };
       case "done":
         return {
           words: {
@@ -130,7 +170,10 @@ const myRideTrip = (() => {
             tell: "“Stay here with me,” says Ines. The van drives away. Then Riley comes: " + mine.plate + ".",
             ask: "“The bridge is closed today,” says Riley, and shows you the map. Now you know.",
             share: "Dana can see where you are. “I’ll meet you at the library,” she writes.",
-            out: "Riley stops in front of the bank. You get out where there are other people, and call Dana."
+            out: "Riley stops in front of the bank. You get out where there are other people, and call Dana.",
+            rebook: "You book a later ride. Riley drives away. Nobody says you were late.",
+            front: "“Sure,” says Riley, and drives around. The sign says Library · Front door.",
+            back: "You get out at the back. The sign says Library · Back entrance."
           }[ending]
         };
     }
@@ -157,6 +200,15 @@ const myRideTrip = (() => {
         return id === "inside" ? done(id) : go({ check: "checked", who: "asked", no: "pushy" }[id]);
       case "loud":
         return go("private", { sound: id });
+      case "notice":
+        return id === "side" ? go("early") : stay("That was yesterday’s notice. Today’s says the side door, on Elm Street.");
+      // The driver check stays: Riley says the name before anyone gets in, even when the van is early.
+      case "early":
+        if (id === "in") return stay("Ask first. Your driver can tell you your name.");
+        return id === "who" ? go("early-named") : done(id);
+      case "early-named":
+        if (id === "wait") return stay("Take your time. Riley waits until your pickup time.");
+        return id === "in" ? go("short") : done(id);
       case "private":
         return go("turn", { how: id });
       default:
