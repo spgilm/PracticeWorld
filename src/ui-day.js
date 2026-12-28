@@ -39,6 +39,7 @@ const dayWorkspace = (() => {
       storageNote = NO_STORAGE;
     }
   }
+  /** Changes today's activities and saves them. */
   function update(rows) {
     currentDay().rows = rows;
     persist();
@@ -58,6 +59,7 @@ const dayWorkspace = (() => {
       img.decoding = "async";
       img.addEventListener(
         "error",
+        /** A symbol that won't load is swapped for its emoji. */
         () => {
           span.classList.remove("has-symbol");
           span.textContent = emoji;
@@ -72,6 +74,7 @@ const dayWorkspace = (() => {
   }
   const activityPicture = (item, cls = "") => picture(item.emoji, cls, symbols.forActivity(item));
   const stepPicture = (step, cls = "") => picture(step.emoji, cls, symbols.forStep(step));
+  /** A button with a picture and words. */
   function pictureButton(label, emoji, fn, cls, symbol) {
     const b = button(label, fn, cls);
     b.replaceChildren(picture(emoji, "", symbol ? symbols.url(symbol) : null), el("span", label));
@@ -157,6 +160,7 @@ const dayWorkspace = (() => {
     return card;
   }
 
+  /** Opens My day at the list of activities. */
   function openMyDay() {
     stepping = null;
     editing = false;
@@ -164,6 +168,7 @@ const dayWorkspace = (() => {
     render();
     focusTitle();
   }
+  /** Opens the steps of one activity, from the first step. */
   function openSteps(id) {
     stepping = { id, index: 0, finished: false, all: false };
     mode = "my-day";
@@ -189,6 +194,7 @@ const dayWorkspace = (() => {
         ["focus", "One at a time"]
       ],
       day.view,
+      /** Shows the day another way (schedule, first-then, or one at a time) and remembers it. */
       key => {
         if (day.view !== key) {
           day.view = key;
@@ -200,6 +206,7 @@ const dayWorkspace = (() => {
     views.classList.add("vs-views");
     const edit = button(
       "Change my day",
+      /** Starts or stops changing the day. */
       () => {
         editing = !editing;
         renderMyDay();
@@ -239,6 +246,7 @@ const dayWorkspace = (() => {
       if (then) list.append(activityCard(then, focus ? "Next" : "Then"));
       return;
     }
+    // A card for each activity.
     for (const row of rows) list.append(activityCard(row, ""));
   }
 
@@ -261,6 +269,7 @@ const dayWorkspace = (() => {
     const head = el("div", undefined, "vs-card-head");
     head.append(activityPicture(row, "vs-pic-lg"), text);
     const actions = el("div", undefined, "vs-actions");
+    /** Ties a button to the activity's name, so a screen reader says which activity it is for. */
     const describe = b => {
       b.setAttribute("aria-describedby", titleId);
       return b;
@@ -287,6 +296,7 @@ const dayWorkspace = (() => {
     if (editing) {
       const tools = el("div", undefined, "vs-actions vs-edit-actions");
       const index = day.rows.indexOf(row);
+      // Buttons to move the activity up or down.
       for (const [step, label] of [
         [-1, "Move up"],
         [1, "Move down"]
@@ -362,6 +372,7 @@ const dayWorkspace = (() => {
     persist();
     renderMyDay();
     document.querySelector(".vs-edit-toggle").focus();
+    /** Puts the activity back. */
     undoNote(item.label + " was deleted.", () => {
       Object.assign(currentDay(), old);
       persist();
@@ -373,6 +384,7 @@ const dayWorkspace = (() => {
   function pictureSelect(text) {
     const label = el("label", text, "vs-field");
     const select = el("select");
+    // Each picture, as a choice in the menu.
     for (const [emoji, name] of kit.pictures) {
       const option = el("option", emoji + " " + name);
       option.value = emoji;
@@ -390,8 +402,10 @@ const dayWorkspace = (() => {
     box.setAttribute("aria-label", "Change my day tools");
     const profile = el("label", "Schedule for", "vs-field");
     const select = el("select");
+    // Each person's schedule on this device, as a choice in the menu.
     for (const name of profiles) select.append(el("option", name));
     select.value = active;
+    /** Shows another person's schedule. */
     select.onchange = () => {
       switchPracticeBoard(active, select.value);
       active = select.value;
@@ -410,6 +424,7 @@ const dayWorkspace = (() => {
       ),
       el("h3", "Add an activity")
     );
+    // A part for each group of activities, my own last.
     for (const [group, title] of [...kit.groups, ["mine", "My own activities"]]) {
       const items = group === "mine" ? day.custom : kit.library.filter(item => item.group === group);
       if (!items.length) continue;
@@ -419,6 +434,7 @@ const dayWorkspace = (() => {
       details.addEventListener("toggle", () => (details.open ? openGroups.add(group) : openGroups.delete(group)));
       details.append(el("summary", title + " · " + items.length));
       const grid = el("div", undefined, "vs-library");
+      // Each activity in the group, with Add, or Added if it is already on the day.
       for (const item of items) {
         const line = el("div", undefined, "vs-library-item");
         const added = day.rows.some(row => row.id === item.id);
@@ -437,6 +453,7 @@ const dayWorkspace = (() => {
       box.append(details);
     }
     box.append(makeForm());
+    /** Asks first before starting fresh. */
     const reset = button("Start fresh", () => {
       reset.hidden = true;
       confirm.hidden = false;
@@ -450,6 +467,7 @@ const dayWorkspace = (() => {
       el("p", "This deletes your own activities and goes back to the starter day.", "vs-note"),
       button(
         "Yes, start fresh",
+        /** Goes back to the starter day. */
         () => {
           days.set(active, starter());
           persist();
@@ -460,6 +478,7 @@ const dayWorkspace = (() => {
         },
         "vs-primary"
       ),
+      /** Keeps the day as it is. */
       button("Cancel", () => {
         confirm.hidden = true;
         reset.hidden = false;
@@ -497,12 +516,14 @@ const dayWorkspace = (() => {
       more.disabled = steps.children.length >= 8;
       return input;
     }
+    // Three empty steps to begin with.
     for (let i = 0; i < 3; i++) addStep();
     const save = el("button", "Save my activity", "vs-primary");
     save.type = "submit";
     const feedback = el("p", undefined, "vs-note");
     feedback.setAttribute("role", "status");
     form.append(el("h3", "Make my own activity"), nameLabel, art.label, steps, more, save, feedback);
+    /** Makes my own activity from the name, picture and steps filled in, and adds it to the end of the day. */
     form.addEventListener("submit", event => {
       event.preventDefault();
       const day = currentDay();
@@ -529,6 +550,7 @@ const dayWorkspace = (() => {
   /** Paper copies: the day as a checklist with pictures, and one card per step. */
   function printDay() {
     const list = el("ol", undefined, "print-list");
+    // Each activity, with its picture and a box to tick on paper.
     for (const row of currentDay().rows) {
       const li = el("li");
       li.append(activityPicture(row), el("span", row.label), el("span", undefined, "print-box"));
@@ -539,6 +561,7 @@ const dayWorkspace = (() => {
   /** The steps of an activity as large cards for printing. */
   function printSteps(row) {
     const cards = el("ol", undefined, "print-steps");
+    /** Each step of the activity, as a card to print. */
     row.steps.forEach((step, i) => {
       const li = el("li");
       li.append(stepPicture(step), el("p", i + 1 + ". " + step.label));
@@ -580,6 +603,7 @@ const dayWorkspace = (() => {
       practiceLoader
         .loadGroup("stepVideo")
         .then(() => {
+          // The step's video, and, unless setup is locked, a way to add one.
           showStepVideo(slot, spot, at.step.label);
           if (!document.body.classList.contains("setup-locked")) spot.append(videoPicker(slot, () => renderSteps()));
         })
@@ -596,6 +620,7 @@ const dayWorkspace = (() => {
       nav.append(
         button(
           "I finished the steps",
+          /** Marks the activity done and offers Done. */
           () => {
             stepping.finished = true;
             routineDone(stepping.id);
@@ -620,6 +645,7 @@ const dayWorkspace = (() => {
         );
       p.append(finish);
     }
+    /** Shows every step, or one at a time. */
     const all = button("See all steps", () => {
       stepping.all = !stepping.all;
       renderSteps();
@@ -628,7 +654,9 @@ const dayWorkspace = (() => {
     all.setAttribute("aria-pressed", String(stepping.all));
     const tools = el("div", undefined, "vs-actions vs-step-tools");
     const authored = kit.find(row.id)?.steps[at.index]?.label === at.step.label;
+    /** Reads the step aloud, lighting each word. */
     const read = button("Read aloud", () =>
+      /** A ready-made step uses its recorded voice when there is one; my own step is read by the device. */
       readWithHighlight(stage.querySelector(".vs-step-label"), at.step.label, () =>
         authored ? practiceAudio.readAuthored(at.step.label) : practiceAudio.readText(at.step.label)
       )
@@ -645,6 +673,7 @@ const dayWorkspace = (() => {
     if (stepping.all) {
       const list = el("ol", undefined, "vs-checklist");
       list.setAttribute("aria-label", "All steps");
+      /** Each step, the current one marked. */
       row.steps.forEach((step, i) => {
         const item = el("li", undefined, i === at.index ? "is-current" : "");
         item.append(stepPicture(step), el("span", step.label));
@@ -654,6 +683,7 @@ const dayWorkspace = (() => {
       p.append(list);
     }
   }
+  /** Moves `delta` steps forward or back. */
   function go(delta) {
     stepping.index += delta;
     stepping.finished = false;
@@ -684,6 +714,7 @@ const dayWorkspace = (() => {
     const message = el("p", "What help do I want?", "vs-help-message");
     message.setAttribute("role", "status");
     const options = el("div", undefined, "vs-help-options");
+    // A button for each kind of help to ask for.
     for (const [emoji, symbol, label, sentence] of [
       ["👀", "show", "Show me how", "Please show me how."],
       ["☝️", "step", "Help with one step", "Please help me with one step."],
@@ -696,6 +727,7 @@ const dayWorkspace = (() => {
         pictureButton(
           label,
           emoji,
+          /** Shows the sentence and reads it aloud. */
           () => {
             message.textContent = sentence;
             say(sentence);
@@ -716,6 +748,7 @@ const dayWorkspace = (() => {
   /** The two helpers in the top of a window. Someone can say something or take a break without leaving what they do. */
   function windowTools() {
     const box = el("div", undefined, "window-tools"),
+      /** A button with an icon and a word, named for a screen reader. */
       tool = (word, icon, name, run) => {
         const b = button("", run, "window-tool");
         b.append(toolIcon(icon), el("span", word));
@@ -778,6 +811,7 @@ const dayWorkspace = (() => {
     module.questions.forEach((q, i) => {
       const field = el("fieldset");
       field.append(el("legend", q.prompt));
+      /** A round button for each answer. */
       q.options.forEach((option, j) => {
         const label = el("label"),
           input = el("input");
@@ -808,6 +842,7 @@ const dayWorkspace = (() => {
           (last.passed ? "Practice passed. No certification." : "Review the lesson and try again.");
     }
     report();
+    /** Grades the answers and shows the result. */
     quiz.onsubmit = event => {
       event.preventDefault();
       const values = new FormData(quiz);
@@ -822,15 +857,18 @@ const dayWorkspace = (() => {
     notes.append(el("h3", "Practice documentation"), el("p", "Choose the source and the fictional event you want to record."));
     const source = el("select"),
       events = el("fieldset", undefined, "practice-events");
+    /** A form field with its name. */
     function field(name, control) {
       const label = el("label", name, "note-field");
       label.append(control);
       return label;
     }
+    // Each information source, as a choice in the menu.
     for (const name of kit.sources) source.append(el("option", name));
     /** Fills the practice event choices with the examples for the chosen source. */
     function loadExamples() {
       events.replaceChildren(el("legend", "Practice event"));
+      /** A round button for each example from this source, the first one chosen. */
       kit.examples[source.selectedIndex].forEach((name, index) => {
         const row = el("label"),
           radio = el("input");
@@ -847,6 +885,7 @@ const dayWorkspace = (() => {
     notes.append(
       field("Information source", source),
       events,
+      /** Records a practice note from the choices, newest first. */
       button("Record practice note", () => {
         const note = kit.record(source.selectedIndex, Number(events.querySelector(":checked").value), new Date());
         history.prepend(el("li", note.source + " · " + note.text + " Recorded " + new Date(note.recordedAt).toLocaleTimeString()));
@@ -862,7 +901,9 @@ const dayWorkspace = (() => {
         ["quiz", "Training"]
       ],
       "notes",
+      /** Shows Documentation or Training. */
       key => {
+        // Only the page chosen shows.
         for (const [id, node] of Object.entries(pages)) node.hidden = id !== key;
       }
     );
@@ -897,6 +938,7 @@ const dayWorkspace = (() => {
   /** Takes library activities off today, for undo. */
   function removeFromDay(ids) {
     const day = currentDay();
+    // Each activity taken off today.
     for (const id of ids) Object.assign(day, kit.includeActivity(day.rows, day.removed, id, false, day.custom));
     persist();
   }

@@ -57,6 +57,7 @@ let toneContext = null,
 /** Stops the melody. A higher `toneGeneration` tells a melody that hasn't started yet to stay quiet. */
 function stopRecreationTone() {
   toneGeneration++;
+  // Stop each note playing now. One that has already stopped is fine.
   for (const n of toneNodes) {
     try {
       n.stop();
@@ -77,6 +78,7 @@ function playRecreationNotes(notes) {
     const run = () => {
       if (owner !== toneGeneration || toneContext.state !== "running") return;
       const f = { C: 261.63, D: 293.66, E: 329.63, G: 392, A: 440 };
+      /** Each note, a quarter second after the one before, fading out quickly. */
       notes.forEach((note, i) => {
         const o = toneContext.createOscillator(),
           g = toneContext.createGain(),
@@ -86,6 +88,7 @@ function playRecreationNotes(notes) {
         g.gain.exponentialRampToValueAtTime(0.001, t + 0.2);
         o.connect(g).connect(toneContext.destination);
         toneNodes.push(o);
+        /** When a note ends, it lets go of its sound parts. */
         o.onended = () => {
           o.disconnect();
           g.disconnect();
@@ -103,6 +106,7 @@ function playRecreationNotes(notes) {
 }
 /** Something new was made in a window on top of the gallery. It hangs there when the window closes. */
 function freshGallery(dialog) {
+  /** When the window on top closes, the gallery is drawn again with the new art. */
   dialog.addEventListener("close", () => {
     if (mode !== "recreation" || recRoom !== "gallery") return;
     render();
@@ -116,6 +120,7 @@ function openRecreation(id) {
   if (id === "fishing") return openFishing();
   if (id === "golf") return openMiniGolf();
   if (id === "photo") return openPhotographyWalk();
+  /** Opens the hobby in the page. */
   const show = () => {
     recRoom = id;
     recPaused = false;
@@ -133,6 +138,7 @@ function openRecreation(id) {
 /** Draws the hobby in `recRoom`. The rules are in recreation.js; each button sends one action there. */
 function renderRecreation() {
   const p = panel(recreationTitles[recRoom]),
+    /** Leaves the hobby: off the bus if riding, then back where it was opened from. */
     back = () => {
       recPaused = false;
       if (recRoom === "transit") rec = recreation.transition(rec, { type: "leave" });
@@ -153,6 +159,7 @@ function renderRecreation() {
       el("p", "Take as much time as you need."),
       button(
         "Resume recreation",
+        /** Goes on after a break. */
         () => {
           recPaused = false;
           render();
@@ -178,12 +185,14 @@ function renderRecreation() {
   };
   if (recRoom === "transit") {
     scene.append(el("p", "Current stop: " + recreation.stops[rec.stop]), el("p", "Destination: " + (rec.destination || "not picked yet")));
+    // A button to choose each bus stop as where to go.
     for (const id of recreation.stops) add("Choose " + id, () => act("destination", id), rec.destination === id).disabled = rec.riding;
     add("Board bus", () => act("board")).disabled = rec.riding || !rec.destination || rec.destination === recreation.stops[rec.stop];
     add("Next stop", () => act("advance")).disabled = !rec.riding;
     add("Leave bus", () => act("leave"));
     if (!rec.riding && rec.destination === recreation.stops[rec.stop]) {
       const stop = recreation.stops[rec.stop];
+      /** Gets off at the stop and visits it: the garden, the lake, the arts center, or back. */
       add("Visit " + stop, () => {
         rec = recreation.transition(rec, { type: "leave" });
         if (exploration && exploreKit.current(exploration).id === "bus") {
@@ -202,11 +211,14 @@ function renderRecreation() {
   if (recRoom === "music") {
     if (downtownReturn && townWalk.invitation === "join") {
       scene.append(el("p", "Morgan: We can make a melody together, or you can play on your own."));
+      /** Adds Morgan's three notes to the melody. */
       add("Add Morgan’s three notes", () => {
+        // C, E and G.
         for (const id of ["C", "E", "G"]) rec = recreation.transition(rec, { type: "note", id });
         render();
         focusTitle();
       });
+      /** Plays music alone instead of with Morgan. */
       add("Play on my own", () => {
         townWalk = downtown.transition(townWalk, { type: "invite", id: null });
         render();
@@ -214,6 +226,7 @@ function renderRecreation() {
       });
     }
     scene.append(el("p", "Your melody: " + (rec.music.join(" · ") || "no notes yet")));
+    // A button to add each note.
     for (const id of recreation.notes) add("Add note " + id, () => act("note", id));
     const play = add("Play my melody", () => playRecreationNotes(rec.music));
     play.dataset.explicitAudio = "true";
@@ -224,9 +237,11 @@ function renderRecreation() {
   if (recRoom === "wardrobe") {
     add("Customize my avatar", openAvatarEditor);
     scene.append(el("p", "Accessory: " + rec.accessory));
+    // A button for each outfit.
     for (const id of personalWorld.outfits)
       add(
         id + " outfit",
+        /** Puts on this outfit. */
         () => {
           personal = personalWorld.transition(personal, { type: "outfit", id });
           syncAvatar(avatarKit.update(avatarProfile, "outfit", id));
@@ -235,12 +250,14 @@ function renderRecreation() {
         },
         personal.outfit === id
       );
+    // A button for each accessory.
     for (const id of ["none", "hat", "scarf", "bag", "headphones"])
       add("Accessory: " + id, () => act("accessory", id), rec.accessory === id);
   }
   if (recRoom === "gallery") {
     const count = { picture: 0, mosaic: 0 },
       wall = el("div", undefined, "gallery-wall");
+    // Each painting and mosaic, hung in a frame with a description.
     for (const { kind, w, h, svg, words } of myArt()) {
       const n = ++count[kind],
         frame = el("figure", undefined, "gallery-frame"),
@@ -253,14 +270,17 @@ function renderRecreation() {
       frame.append(art);
       wall.append(frame);
       if (kind === "mosaic")
+        /** Takes this mosaic down, with Undo. */
         add("Take down mosaic " + n, () => {
           const was = mosaicKit.load(localStorage),
+            /** Draws the gallery again. */
             again = () => {
               render();
               focusTitle();
             };
           mosaicKit.save(localStorage, mosaicKit.takeDown(was, n - 1));
           again();
+          /** Puts the mosaic back. */
           undoNote("Mosaic " + n + " was taken down.", () => {
             mosaicKit.save(localStorage, was);
             again();
@@ -276,6 +296,7 @@ function renderRecreation() {
     playSpread(scene, board),
     // Another way to make music: tap boxes and it loops.
     ...(recRoom === "music" ? [button("Make a beat instead", () => openMusicMaker())] : []),
+    /** Takes a break. */
     button("Take a break", () => {
       recPaused = true;
       render();
@@ -291,6 +312,7 @@ const PLAY_ACCESS = "practiceworld.play-access.v1";
 function savedPlayAccess(start) {
   let state = { ...recreation.start(), access: start };
   try {
+    // Each setting saved from the last visit. One that no longer exists is skipped.
     for (const [key, value] of Object.entries(JSON.parse(localStorage.getItem(PLAY_ACCESS) || "{}")))
       try {
         state = recreation.transition(state, { type: "access", key, value });
@@ -329,6 +351,7 @@ function installPlayPreferences() {
   root.append(larger);
   root.id = "play-preferences";
   root.setAttribute("aria-label", "Settings");
+  /** Opens Settings, or closes them. */
   const toggle = button("Settings", () => {
     if (root.open) {
       root.close();
@@ -359,6 +382,7 @@ function installPlayPreferences() {
     root.replaceChildren(header);
     const reading = el("fieldset");
     reading.append(el("legend", practiceSettings.READING), larger);
+    // A checkbox for each reading setting.
     for (const [key, label] of [
       ["text-first", "Fewer pictures"],
       ["roomy", "More space between words and lines"],
@@ -375,6 +399,7 @@ function installPlayPreferences() {
     const display = el("fieldset");
     display.append(el("legend", "Visuals and play"));
     root.append(reading, display);
+    // A checkbox for each play setting.
     for (const [key, label] of [
       ["motion", "Allow motion"],
       ["help", "Show recreation hints"],
@@ -384,6 +409,7 @@ function installPlayPreferences() {
         input = el("input");
       input.type = "checkbox";
       input.checked = rec.access[key];
+      /** Saves this setting and uses it now. */
       input.addEventListener("change", () => {
         rec = recreation.transition(rec, { type: "access", key, value: input.checked });
         savePlayAccess();
@@ -396,6 +422,7 @@ function installPlayPreferences() {
       l.prepend(input);
       display.append(l);
     }
+    /** Simple or full scenery. */
     const b = button(rec.access.density === "simple" ? "Show full scenery" : "Simplify scenery", () => {
       rec = recreation.transition(rec, { type: "access", key: "density", value: rec.access.density === "simple" ? "full" : "simple" });
       savePlayAccess();
@@ -408,14 +435,17 @@ function installPlayPreferences() {
     const saves = el("fieldset");
     saves.append(
       el("legend", practiceSettings.DEVICE),
+      /** Closes Settings and opens the backup screen. */
       button("Back up or move my data", () => {
         root.close();
         openBackup();
       }),
+      /** Closes Settings and opens What is saved here. */
       button("What is saved here", () => {
         root.close();
         openSavedThings();
       }),
+      /** Closes Settings and opens Use without internet. */
       button("Use without internet", () => {
         root.close();
         openOffline();
@@ -423,6 +453,7 @@ function installPlayPreferences() {
     );
     if (practiceInstallPrompt)
       saves.append(
+        /** Asks the browser to install the app, then shows Settings again. */
         button("Install PracticeWorld as an app", async () => {
           const prompt = practiceInstallPrompt;
           practiceInstallPrompt = null;
@@ -437,6 +468,7 @@ function installPlayPreferences() {
     const themeLabel = el("label", "Theme", "vs-field"),
       themeBox = el("select");
     themeBox.id = "practice-theme";
+    // Each look, as a choice in the menu.
     for (const [key, name] of practiceDisplay.themes) {
       const o = el("option", name);
       o.value = key;
@@ -446,6 +478,7 @@ function installPlayPreferences() {
     themeBox.addEventListener("change", () => practiceDisplay.setTheme(themeBox.value));
     themeLabel.append(themeBox);
     looks.append(themeLabel);
+    // A checkbox for each display setting.
     for (const [key, label] of practiceDisplay.toggles) {
       const row = el("label", label),
         box = el("input");
@@ -467,6 +500,7 @@ function installPlayPreferences() {
         fun.append(el("legend", name));
       }
       if (own !== reading) root.append(fun);
+      // Each setting another part of the app added: a checkbox, a menu, or a button.
       for (const item of items) {
         if (item.type === "toggle") {
           const row = el("label", item.label),
@@ -481,6 +515,7 @@ function installPlayPreferences() {
           const row = el("label", item.label, "vs-field"),
             box = el("select");
           box.id = "setting-" + item.id;
+          // Each choice in the menu.
           for (const [v, l] of item.options) {
             const o = el("option", l);
             o.value = v;
@@ -491,6 +526,7 @@ function installPlayPreferences() {
           row.append(box);
           fun.append(row);
         } else if (item.type === "action") {
+          /** Closes Settings and does what the button says. */
           const b = button(item.label, () => {
             root.close();
             item.run();
@@ -512,6 +548,7 @@ function installPlayPreferences() {
         if (timer) return;
         unlock.classList.add("is-holding");
         lockNote.textContent = "Keep holding…";
+        /** After three seconds, unlocks the setup. */
         timer = setTimeout(() => {
           timer = null;
           practiceDisplay.setLocked(false);
@@ -531,12 +568,14 @@ function installPlayPreferences() {
       unlock.addEventListener("pointerdown", startHold);
       unlock.addEventListener("pointerup", stopHold);
       unlock.addEventListener("pointerleave", stopHold);
+      /** Space or Enter held down counts as holding. */
       unlock.addEventListener("keydown", e => {
         if ((e.key === " " || e.key === "Enter") && !e.repeat) {
           e.preventDefault();
           startHold();
         }
       });
+      /** Letting go of Space or Enter stops the hold. */
       unlock.addEventListener("keyup", e => {
         if (e.key === " " || e.key === "Enter") stopHold();
       });
@@ -545,6 +584,7 @@ function installPlayPreferences() {
       lockNote.textContent =
         "A supporter can lock setup so My day and other settings aren’t changed by accident. Unlock by holding a button for 3 seconds.";
       setup.append(
+        /** Locks the setup. */
         button("Lock setup", () => {
           practiceDisplay.setLocked(true);
           show();
@@ -587,6 +627,7 @@ function openQuietSpace() {
   const art = worldSticker("calm");
   const message = el("p", "Take your time. Come back when you are ready.");
   const talk = button("Use the talk board", () => openTalkBoard());
+  /** Hides the picture, or shows it again. */
   const plain = button("Hide picture", () => {
     art.toggleAttribute("hidden");
     plain.textContent = art.hasAttribute("hidden") ? "Show picture" : "Hide picture";
