@@ -6,6 +6,7 @@
 
 /** Opens one of the four adventures. They load when one is picked (group "adventures" in src/loader.js). */
 function openAdventure(id) {
+  /** Waits for the adventures to load, then starts one. */
   return practiceDoors.bring("adventures", () => {
     adventure = adventureKit.start(id);
     mode = "adventure";
@@ -26,6 +27,7 @@ function catalogTile(label, art, open) {
   b.prepend(art);
   return b;
 }
+/** A grid of picture buttons. */
 const catalogGrid = (...tiles) => {
   const grid = el("div", undefined, "grid visual-launcher");
   grid.append(...tiles);
@@ -38,6 +40,7 @@ function staffExtras() {
       catalogTile("Staff simulator · support at home", visualKit.art("residence"), () => openLifePractice("staff", "home"))
     ),
     academy = el("div", undefined, "grid");
+  // A button for each academy scenario.
   for (const s of scenarios) {
     const b = button(s.title, () => openDSP(s), "primary");
     b.append(el("small", s.tag));
@@ -78,12 +81,14 @@ function olderGroups() {
   );
   talks.classList.add("secondary-launcher");
   const handsOn = el("div", undefined, "grid");
+  // A button for each hands-on activity.
   for (const d of activityKit.activities) {
     const b = button(d.title, () => openHandsOn(d.id), "primary");
     b.append(el("small", d.tag));
     handsOn.append(b);
   }
   const lab = el("div", undefined, "grid");
+  // A button for each lab context.
   for (const c of contexts) lab.append(button(c.title, () => openLab(c), "primary"));
   return [
     browseSection("adventures", "Everyday adventures", adventures),
@@ -111,11 +116,13 @@ function everythingTile(label, open, scene, { cls = "", icon, note, wide } = {})
   }
   return pictureTiles.dress(b, scene, { icon, note, wide });
 }
+/** A row of picture buttons. */
 const pictureRow = (cls, ...tiles) => {
   const row = el("div", undefined, "picture-row" + (cls ? " " + cls : ""));
   row.append(...tiles);
   return row;
 };
+/** A short note with an id, for a button to point to. */
 function tileNote(id, text) {
   const note = el("span", text);
   note.id = id;
@@ -144,6 +151,7 @@ function firstPlaces(cls, list) {
   const row = el("div", undefined, cls),
     // Potted plants is "garden" in day.js, and links depend on that name.
     tileOf = id => (id === "garden" ? "garden-beds" : id);
+  // A picture button for each first place that doesn't have its own tile on Play.
   for (const [id, label, kind, tone] of list.filter(([id]) => !playCorner.tiles.some(t => t.id === tileOf(id))))
     row.append(
       pictureTiles.dress(
@@ -157,6 +165,7 @@ function firstPlaces(cls, list) {
 function streetPlaces() {
   const street = el("section", undefined, "street-places"),
     row = pictureRow("picture-row-small");
+  // A picture button for each place in town.
   for (const place of townPlaces.places)
     row.append(
       everythingTile(place.title, () => openTownPlace(place.id), [place.setting, ...place.cast.slice(0, 1)], { cls: "street-place" })
@@ -171,6 +180,7 @@ function lifeTools() {
       "life-tool-grid",
       everythingTile("Everyday lessons", () => openLessons("student"), "lessons")
     );
+  // A picture button for each bigger practice tool.
   for (const [label, name, icon] of [
     ["Interview studio", "openInterviewStudio", "💼"],
     ["Money practice", "openMoneyPractice", "💵"],

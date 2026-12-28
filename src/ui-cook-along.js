@@ -5,6 +5,7 @@ function openCookAlong(id) {
     page = el("div");
   dialog.classList.add("lessons", "cook-along");
   dialog.append(page);
+  /** What the person wrote about themselves in My tools, read for allergies to warn about in a recipe. */
   const about = (() => {
       try {
         return myToolsKit.restoreTools(localStorage.getItem("practiceworld.mytools.v1")).about;
@@ -13,6 +14,7 @@ function openCookAlong(id) {
       }
     })(),
     allergies = recipeBook.allergiesFrom(Object.values(about).join(" "));
+  /** A heading that can take the focus. */
   const title = t => {
     const h = el("h3", t);
     h.tabIndex = -1;
@@ -24,8 +26,10 @@ function openCookAlong(id) {
   function list(focus) {
     const h = title("What do you want to cook?"),
       out = [h];
+    // The recipes, grouped by how hard they are.
     for (const [level, label] of Object.entries(recipeBook.levels)) {
       const g = el("div", undefined, "lesson-choices");
+      // A button for each recipe at this level.
       for (const r of recipeBook.recipes.filter(x => x.level === level))
         g.append(button(r.pic + " " + r.title, () => cook(r), "lesson-entry"));
       out.push(el("h4", label), g);
@@ -53,6 +57,7 @@ function openCookAlong(id) {
     svg.setAttribute("aria-hidden", "true");
     const act = button(
       "",
+      /** Does the step. A wait or cool step counts down first. */
       () => {
         const step = C.now(s);
         if (step.action === "wait" || step.action === "cool") return wait();
@@ -60,15 +65,18 @@ function openCookAlong(id) {
       },
       "vs-primary cook-act"
     );
+    /** Skips this step. */
     const skip = button("Skip this step", () => {
         s = C.skip(s);
         draw(true);
       }),
+      /** Goes back one step, stopping any wait. */
       back = button("Go back", () => {
         clearInterval(timer);
         s = C.back(s);
         draw(true);
       });
+    /** Taps once, and draws again if the step changed. */
     function go() {
       const before = s.at;
       s = C.tap(s);
@@ -88,6 +96,7 @@ function openCookAlong(id) {
           if (n <= 0) {
             clearInterval(timer);
             act.disabled = false;
+            // Every tap the wait needs, so the step is done.
             for (let i = 0; i < need; i++) s = C.tap(s);
             draw(true);
           }
@@ -121,6 +130,7 @@ function openCookAlong(id) {
         el("p", r.level === "stove" ? "The stove is off. Good cooking!" : "Good cooking!"),
         button(
           "Make it for real with picture steps",
+          /** Closes this and opens the recipe with picture steps. */
           () => {
             dialog.close();
             openRecipes(r.id);
@@ -137,6 +147,7 @@ function openCookAlong(id) {
       back,
       skip,
       authoredLineButton("Read aloud", () => what.textContent.replace("🛡️ ", "")),
+      /** Stops any wait and shows the recipes. */
       button("Pick another recipe", () => {
         clearInterval(timer);
         list(true);

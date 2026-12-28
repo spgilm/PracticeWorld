@@ -1,5 +1,6 @@
 /** ui-celebrations.js — Pick what you celebrate, see it in your town, and plan a small party (roadmap item 158). */
 const celebrationState = {
+  /** The celebrations chosen and the birthday, saved on this device. */
   load() {
     try {
       return celebrations.clean(JSON.parse(localStorage.getItem(celebrations.KEY) || "null"));
@@ -42,6 +43,7 @@ function openCelebrations() {
   function next(item) {
     const now = new Date(),
       at = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    // Last year, this year, then next year: the first time it hasn't ended yet.
     for (const y of [now.getFullYear() - 1, now.getFullYear(), now.getFullYear() + 1]) {
       const s = C.startOf(item, y, state.birthday);
       if (s && at - s < item.days * 864e5) return s;
@@ -51,6 +53,7 @@ function openCelebrations() {
   /** Every celebration, to pick or take off. */
   function list(focus) {
     const grid = el("div", undefined, "celebrate-list");
+    // A card for each celebration, with a box to choose it and when it comes.
     for (const item of C.list) {
       const on = state.picks.includes(item.id),
         box = el("section", undefined, "celebrate-card"),
@@ -60,6 +63,7 @@ function openCelebrations() {
       check.type = "checkbox";
       check.checked = on;
       check.dataset.celebration = item.id;
+      /** Chooses this celebration, or takes it off, and draws the list again. */
       check.onchange = () => {
         state.picks = check.checked ? [...state.picks, item.id] : state.picks.filter(x => x !== item.id);
         save();
@@ -88,6 +92,7 @@ function openCelebrations() {
         const [a = "", b = ""] = state.birthday.split("-");
         m.value = a;
         d.value = b;
+        /** Saves the birthday once both month and day are chosen. */
         m.onchange = d.onchange = () => {
           if (m.value && d.value) {
             state.birthday = m.value + "-" + d.value;
@@ -135,6 +140,7 @@ function openCelebrations() {
       picks[p.id] ??= [];
       if (at)
         nav.append(
+          /** Back one step of the party plan. */
           button("Back", () => {
             at--;
             draw();
@@ -143,6 +149,7 @@ function openCelebrations() {
       nav.append(
         button(
           at < C.party.length - 1 ? "Next" : "See my plan",
+          /** On to the next step, or to the plan after the last one. */
           () => {
             if (at < C.party.length - 1) {
               at++;
@@ -158,6 +165,7 @@ function openCelebrations() {
           p.title,
           p.picks.map(([pic, t]) => [t, t, pic]),
           () => picks[p.id],
+          /** Picks this, or takes it back. */
           t => {
             picks[p.id] = picks[p.id].includes(t) ? picks[p.id].filter(x => x !== t) : [...picks[p.id], t];
           },
@@ -173,10 +181,12 @@ function openCelebrations() {
         ul = el("ul", undefined, "party-plan"),
         all = C.party.flatMap(p => picks[p.id].map(t => [p.picks.find(x => x[1] === t)[0], t]));
       top.tabIndex = -1;
+      // Each thing picked for the party.
       for (const [pic, t] of all) ul.append(el("li", pic + " " + t));
       const tools = el("div", undefined, "day-actions");
       tools.append(
         button("Print it", () => printSheet("My party plan", [ul.cloneNode(true)])),
+        /** Puts the party on My day as a routine with up to 8 steps. */
         button("Add it to My day", () => {
           if (!all.length) {
             announce("Pick something first.");
@@ -193,6 +203,7 @@ function openCelebrations() {
             announce(error.message);
           }
         }),
+        /** Starts the plan again from the first step. */
         button("Change it", () => {
           at = 0;
           draw();

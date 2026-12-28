@@ -9,9 +9,11 @@ function openInterests() {
     const chosen = interestTags.load();
     grid.replaceChildren(
       ...interestTags.list.map(i => {
+        // A button for each interest, pressed when chosen.
         const on = chosen.includes(i.id);
         const b = button(
           "",
+          /** Chooses this interest, or takes it off, and keeps the focus on it. */
           () => {
             interestTags.save(on ? chosen.filter(x => x !== i.id) : [...chosen, i.id]);
             draw();
@@ -33,6 +35,7 @@ practiceSettings.register({ id: "interests", label: "My interests", type: "actio
 
 /** Everything "Try this today" can suggest, in priority order. */
 function suggestionCandidates() {
+  /** What has been tried on this device, or nothing if it can't be read. */
   const log = (() => {
     try {
       return activityLog.load();
@@ -63,6 +66,7 @@ function suggestionCandidates() {
     tried: tried("event-joined", ev.id)
   });
   const games = { memory: openMemoryGame, find: openFindGame, route: openRouteGame, sort: openSortGame, lemonade: openLemonadeStand };
+  // Each game, marked if it has been tried.
   for (const [id, open] of Object.entries(games))
     out.push({
       id,
@@ -70,7 +74,9 @@ function suggestionCandidates() {
       open: () => open(),
       tried: tried("game-tried", id)
     });
+  // Each first place, marked if it has been visited.
   for (const [id, label] of dayKit.catalog) out.push({ id, label, open: () => launchPractice(id), tried: tried("place-visited", id) });
+  // Each story offered, marked if it was finished.
   for (const s of storyList.offered)
     out.push({ id: s.id, label: "Practice: " + s.title, open: () => openSkillsPractice(s.id), tried: tried("story-ended", s.id) });
   return out;
@@ -95,6 +101,7 @@ function openPickForMe() {
       el("p", pick.label, "pick-name"),
       button(
         "Open it",
+        /** Closes this and opens what was suggested. */
         () => {
           dialog.close();
           pick.open();
@@ -117,6 +124,7 @@ function suggestionCard() {
     state = S.cleanState(JSON.parse(localStorage.getItem(S.KEY) || "null"), key);
   } catch {}
   if (state.hidden) return null;
+  /** Saves Try this today. A browser that won't store it changes nothing. */
   const save = () => {
     try {
       localStorage.setItem(S.KEY, JSON.stringify(state));
@@ -133,18 +141,21 @@ function suggestionCard() {
       return;
     }
     const go = button(pick.label, () => pick.open(), "try-today-go");
+    /** Skips this suggestion and shows another. */
     const other = button("Something else", () => {
       state.dismissed.push(pick.id);
       save();
       draw();
       box.querySelector(".try-today-go")?.focus();
     });
+    /** Hides Try this today. */
     const later = button("Not now", () => {
       state.hidden = true;
       save();
       box.remove();
       announce("Okay. No suggestion today.");
     });
+    // In switch scanning, these buttons come after the screen's main buttons.
     for (const b of [go, other, later]) b.dataset.secondaryScan = "true";
     box.replaceChildren(el("p", "Try this today", "event-kicker"), go, el("div", undefined, "try-today-tools"));
     box.querySelector(".try-today-tools").append(other, later);

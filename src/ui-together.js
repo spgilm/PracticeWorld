@@ -5,6 +5,7 @@ function openTogether(which) {
     page = el("div");
   dialog.classList.add("lessons", "together");
   dialog.append(page);
+  /** A heading that can take the focus. */
   const title = t => {
       const h = el("h3", t);
       h.tabIndex = -1;
@@ -17,6 +18,7 @@ function openTogether(which) {
   /** Runs `run` a little later, unless the window is closed by then. */
   const later = (run, ms) => {
     clearTimeout(wait);
+    /** Waits `ms`, then runs it only if the window is still open. */
     wait = setTimeout(() => {
       if (dialog.open) run();
     }, ms);
@@ -37,6 +39,7 @@ function openTogether(which) {
         "Who is playing?",
         [["two", "Two people here", "🧑‍🤝‍🧑"], ...T.partners.map(([id, n]) => [id, "Me and " + n])],
         () => [robot || "two"],
+        /** Two people here, or a partner played by the app. With a partner, the second name isn't asked for. */
         v => {
           robot = v === "two" ? null : v;
           fields.hidden = !!robot;
@@ -50,6 +53,7 @@ function openTogether(which) {
       input.maxLength = 16;
       input.autocomplete = "off";
       input.placeholder = "Player " + (i + 1);
+      /** Uses the name typed, or Player 1 or Player 2. */
       input.oninput = () => {
         names[i] = input.value.trim() || "Player " + (i + 1);
       };
@@ -59,6 +63,7 @@ function openTogether(which) {
     });
     fields.hidden = !!robot;
     const list = el("div", undefined, "lesson-choices");
+    // A button for each game.
     for (const [id, n, pic] of games) list.append(button(pic + " " + n, () => play(id), "lesson-entry"));
     page.replaceChildren(h, el("p", "Names are not saved. Nobody has to finish a game."), who, fields, el("h3", "Pick a game"), list);
     if (focus) h.focus();
@@ -76,8 +81,10 @@ function openTogether(which) {
       list = el("div", undefined, "day-actions");
     turn.setAttribute("role", "status");
     said.setAttribute("aria-live", "polite");
+    // A button for each thing to say during a game.
     for (const k of T.kind)
       list.append(
+        /** Reads it aloud. Stop ends the game; with a partner played by the app, it answers. */
         button("“" + k + "”", () => {
           practiceAudio.readText(k);
           if (/stop/.test(k)) {
@@ -125,7 +132,9 @@ function openTogether(which) {
   /** Two people decide together: it goes on when both have said yes, and one "stop" is enough to stop. */
   function both(more, said, words, go) {
     const yes = new Set(),
+      /** A yes button for each of the two players. */
       list = [1, 2].map(p => {
+        /** One player says yes, or takes it back. When both say yes, it goes on. */
         const b = button(nameOf(p) + ": " + words.toLowerCase(), () => {
           if (yes.has(p)) yes.delete(p);
           else yes.add(p);
@@ -138,6 +147,7 @@ function openTogether(which) {
       });
     more.replaceChildren(
       ...list,
+      /** One stop is enough: says so and offers another game. */
       button("One of us wants to stop", () => {
         said.textContent = "Then you stop. That’s always okay.";
         more.replaceChildren(button("Pick another game", () => menu(true)));

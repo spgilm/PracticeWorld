@@ -43,8 +43,10 @@ function renderLeisure() {
     render();
     focusTitle();
   };
+  /** Leaves the place, keeping where the task was so it can go on later. */
   const back = () => {
     leisureCache[d.id] = leisure;
+    /** Once back, the place is closed here. */
     returnFromVenue(() => {
       leisure = null;
     });
@@ -72,6 +74,7 @@ function renderLeisure() {
           (d.budget - townLeisure.cost(leisure))
       )
     );
+  /** More or less guidance, from here on. */
   const support = button(leisure.level === "guided" ? "Use less guidance" : "Use step-by-step guidance", () =>
     act("level", { level: leisure.level === "guided" ? "independent" : "guided" })
   );
@@ -88,6 +91,7 @@ function renderLeisure() {
       )
     );
   const board = el("div", undefined, "grid");
+  /** A button on the board that switch scanning can reach. */
   const add = (label, fn) => {
     const b = button(label, fn, "primary");
     b.dataset.scan = "true";
@@ -108,6 +112,7 @@ function renderLeisure() {
           }[leisure.arrival]
         )
       );
+      // The menu: each thing and its price.
       for (const [, label, , price] of d.items) {
         const row = el("div", undefined, "cafe-menu-item");
         row.append(el("span", label), el("strong", "$" + price));
@@ -117,8 +122,10 @@ function renderLeisure() {
       add("Look at menu", () => act("browseMenu"));
       add("Approach counter", () => act("approachCounter"));
     }
+    // A button for each thing: pick it up, or take it back once placed. Nothing can be picked up while holding something.
     for (const [id, label, icon, price] of d.items) {
       const placed = leisure.placed.includes(id);
+      /** Picks this thing up, or takes it back. */
       const b = add((placed ? "Retrieve " : "Pick up ") + label + (price ? " · $" + price : ""), () =>
         act(placed ? "remove" : "pick", { id })
       );
@@ -143,6 +150,7 @@ function renderLeisure() {
       if (leisure.table === "seated") {
         add("Choose window table", () => act("seatChoice", { id: "window" }));
         add("Choose quiet table", () => act("seatChoice", { id: "quiet" }));
+        // A Serve button for each thing on the tray, then Finish dining.
         for (const [id, label] of d.items.filter(i => leisure.placed.includes(i[0])))
           add("Serve " + label + " at table", () => act("serve", { id })).disabled = leisure.served.includes(id);
         add("Finish dining", () => act("finishMeal"));
@@ -165,6 +173,7 @@ function renderLeisure() {
   const tray = el("section", undefined, "leisure-tray");
   tray.append(el("h3", d.id === "cafe" && leisure.table !== "counter" ? "Your dining table" : d.target));
   const display = el("div", undefined, "leisure-display");
+  // A card for each thing placed, and at a café table whether it is served.
   for (const i of d.items.filter(i => leisure.placed.includes(i[0]))) {
     const tile = el("div", undefined, "leisure-object");
     const art = el("span", i[2]);
@@ -182,6 +191,7 @@ function renderLeisure() {
   scene.append(inventory);
   p.append(scene, board);
   const comm = el("div", undefined, "actions");
+  // A button for each thing to say.
   for (const value of townLeisure.phrases) {
     const b = button(value, () => act("communicate", { value }));
     b.dataset.scan = "true";

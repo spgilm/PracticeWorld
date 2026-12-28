@@ -34,6 +34,7 @@ function openMemoryPage() {
   function list(from) {
     const all = load(),
       shelf = el("div", undefined, "memory-shelf");
+    // A card for each memory page, with its name and, once it loads, its photo.
     for (const m of all) {
       const b = button("", () => edit(m.id), "memory-page-card");
       b.dataset.memory = m.id;
@@ -52,6 +53,7 @@ function openMemoryPage() {
     page.replaceChildren(el("p", "Make a page for a person, a pet or a place you want to remember. Take as long as you like."), shelf);
     const add = button(
       "Make a new page",
+      /** Makes a new empty page and opens it. */
       () => {
         const m = { id: "m" + Date.now().toString(36).slice(-7), name: "", words: "" };
         if (save([m, ...load()])) edit(m.id);
@@ -78,6 +80,7 @@ function openMemoryPage() {
     h.tabIndex = -1;
     name.maxLength = 40;
     name.value = m.name;
+    /** Saves the name as it is typed and shows it as the heading. */
     name.oninput = () => {
       m.name = text(name.value, 40);
       h.textContent = m.name || "A new page";
@@ -87,6 +90,7 @@ function openMemoryPage() {
     words.maxLength = 400;
     words.rows = 5;
     words.value = m.words;
+    /** Saves the words as they are typed. */
     words.oninput = () => {
       m.words = text(words.value, 400);
       put();
@@ -105,6 +109,7 @@ function openMemoryPage() {
         i.alt = m.name ? "Photo of " + m.name : "My photo";
         pic.append(
           i,
+          /** Takes the photo off the page. */
           button("Take the photo off", async () => {
             await photoStore.detach(slot(m));
             show();
@@ -124,8 +129,10 @@ function openMemoryPage() {
     };
     // Words to start from, for a day when it's hard to think of any.
     const starts = el("div", undefined, "day-actions");
+    // A button for each way to start a sentence.
     for (const s of ["We used to ", "I liked it when ", "It makes me laugh that ", "I miss "])
       starts.append(
+        /** Adds the start of the sentence on a new line and goes on typing. */
         button(s.trim() + "…", () => {
           words.value = (words.value ? words.value.trimEnd() + "\n" : "") + s;
           words.oninput();
@@ -135,14 +142,17 @@ function openMemoryPage() {
     const tools = el("div", undefined, "day-actions");
     tools.append(
       button("Read aloud", () => practiceAudio.readText([m.name, m.words].filter(Boolean).join(". "))),
+      /** Prints the page with its photo. */
       button("Print this page", () => {
         const img = pic.querySelector("img")?.cloneNode();
         printSheet(m.name || "My memory page", [...(img ? [img] : []), ...m.words.split("\n").map(l => el("p", l))]);
       }),
+      /** Asks first before deleting the page. */
       button("Delete this page", () => {
         const sure = el("div", undefined, "day-actions");
         sure.append(
           el("p", "Delete this page and its photo?"),
+          /** Deletes the page and its photo, and shows the list. */
           button("Yes, delete it", async () => {
             await photoStore.detach(slot(m)).catch(() => {});
             save(load().filter(x => x.id !== id));

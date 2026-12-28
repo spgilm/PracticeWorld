@@ -30,6 +30,7 @@ function renderLearnerHub() {
       el("p", "Take your time. You can come back whenever you want."),
       button(
         "Keep playing",
+        /** Goes on with the guided visit. */
         () => {
           learnerPaused = false;
           render();
@@ -37,6 +38,7 @@ function renderLearnerHub() {
         },
         "primary"
       ),
+      /** Ends the visit and goes Home. */
       button("Stop playing", () => {
         home();
         focusTitle();
@@ -47,6 +49,7 @@ function renderLearnerHub() {
   p.classList.add("world-learner");
   p.append(townHero(), el("p", "You are playing as yourself. Choose one place or activity.", "player-role"));
   const board = el("div", undefined, "grid visual-launcher learner-places picture-row");
+  // A picture button for each first place to visit.
   for (const [label, art, tone, action] of [
     ["Visit the café", "cafe", "sun", () => openLearnerChat("cafe")],
     ["Talk with Morgan", "talk", "sky", () => openLearnerChat("friend")],
@@ -60,6 +63,7 @@ function renderLearnerHub() {
   support.append(
     worldTile(
       "Take a break",
+      /** Takes a break from the guided visit. */
       () => {
         learnerPaused = true;
         render();
@@ -70,6 +74,7 @@ function renderLearnerHub() {
     ),
     worldTile(
       "Stop playing",
+      /** Goes Home. */
       () => {
         home();
         focusTitle();
@@ -79,6 +84,7 @@ function renderLearnerHub() {
     )
   );
   const freePlay = el("div", undefined, "picture-row picture-row-small");
+  // A picture button for each next thing to try.
   for (const [label, scene, icon, tone, action] of [
     ["Make a café snack", "snack", "cafe", "sun", () => openCafePlay()],
     ["Potted plants", "garden", "calm", "mint", () => openPottedPlants()],
@@ -91,6 +97,7 @@ function renderLearnerHub() {
   more.append(
     el("summary", "Want to explore more?"),
     el("p", "The full town has more places and activities. You can return to this simple start from the main menu."),
+    /** Leaves the guided visit for the whole town. */
     button("Explore full town", () => {
       guidedReturn = false;
       mode = "explore";
@@ -127,6 +134,7 @@ function renderLearnerChat() {
   speech.append(hear);
   scene.append(portrait, speech);
   p.append(scene);
+  /** Chooses reply number `index` and draws the talk again. */
   const reply = index => {
     learnerChat = learnerDialogue.transition(learnerChat, { type: "choose", index });
     render();
@@ -137,6 +145,7 @@ function renderLearnerChat() {
       el("p", "Take as much time as you need."),
       button(
         "Keep talking",
+        /** Goes on with the talk after a break. */
         () => {
           learnerChat = learnerDialogue.transition(learnerChat, { type: "resume" });
           render();
@@ -151,6 +160,7 @@ function renderLearnerChat() {
   if (n.choices.length) {
     p.append(el("h3", "What would you like to say?"));
     const board = el("div", undefined, "learner-replies");
+    // For each reply: a button to hear it and one to choose it.
     for (const [i, [label]] of n.choices.entries()) {
       const row = el("div", undefined, "spoken-choice"),
         speak = button("Hear reply " + (i + 1), () => practiceAudio.readAuthored(label), "choice-audio");
@@ -196,6 +206,7 @@ function renderLearnerChat() {
   support.append(
     worldTile(
       "Take a break",
+      /** Takes a break from the talk. */
       () => {
         learnerChat = learnerDialogue.transition(learnerChat, { type: "pause" });
         render();
