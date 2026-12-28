@@ -29,6 +29,7 @@ const hobbyPlay = (() => {
   function person(name, x, floor, tall, sits, doing, look) {
     const figure = characterIllustration(name, undefined, undefined, undefined, doing, look),
       s = tall / 650;
+    /** The figure, `height` tall, standing at x on the floor; the player is marked so the drawing can find them. */
     const place = (height, art) =>
       `<g${name === "Player" ? ' data-player="true"' : ` data-person="${name}"`} transform="translate(${x - 120 * s} ${floor - height * s}) scale(${s})">${art}</g>`;
     if (!sits || usesWheels(figure.dataset.mobility)) return place(650, figure.innerHTML);
@@ -70,6 +71,7 @@ const hobbyPlay = (() => {
   function labelBox({ tag, x, y, w, h, tx = x + w / 2, ty = y + h / 2 }) {
     if (!tag) return null;
     let ink = 0;
+    // Guess how wide the words are: wide letters count more, thin ones less.
     for (const c of tag) ink += /[MWmw←→]/.test(c) ? 36 : /[ijl .]/.test(c) ? 13 : /[frt]/.test(c) ? 18 : /[A-Z]/.test(c) ? 29 : 25;
     const width = Math.min(w - 8, Math.max(98, ink + 28));
     return { left: tx - width / 2, right: tx + width / 2, top: ty - 34, bottom: ty + 34, tight: ink + 14 > width };
@@ -93,6 +95,7 @@ const hobbyPlay = (() => {
     stop.dataset.silent = "true";
     const controls = group("Voice", hear, stop);
     controls.dataset.explicitAudio = "true";
+    /** The voice buttons follow the voice: Stop shows while it reads. */
     voice.watch(now => {
       speaking = now.speaking && !now.listening;
       hear.textContent = speaking ? "Stop voice" : label;
@@ -137,6 +140,7 @@ const hobbyPlay = (() => {
     const back = button("Go back", () => card.close(), "vs-primary");
     back.dataset.scan = "true";
     card.classList.add("trip-card");
+    // Each sign, as large words.
     for (const says of signs) card.append(el("p", says, "trip-sign"));
     const voice = globalThis.practiceAudio?.tripVoice?.(card, signs.join(" "));
     if (voice) card.append(voiceControls(voice, "Read aloud"));
@@ -197,9 +201,12 @@ const hobbyPlay = (() => {
   /** Boxes that touch or nearly touch become one, so a changed bubble gets one outline, not three. */
   function merge(boxes) {
     const out = [...boxes];
+    // Keep joining until no two boxes are close.
     for (let joined = true; joined;) {
       joined = false;
+      // Each box with each box after it.
       for (let i = 0; i < out.length && !joined; i++)
+        // Two boxes within 12 pixels of each other become one.
         for (let j = i + 1; j < out.length && !joined; j++) {
           const a = out[i],
             b = out[j];
@@ -259,6 +266,7 @@ const hobbyPlay = (() => {
   /** Each symbol's meaning, written next to it in the picture with a ring around the symbol (891). */
   function symbolKey(svg) {
     let art = "";
+    // Each symbol in the picture gets its meaning written beside it, below if there is room.
     for (const node of svg.querySelectorAll("[data-symbol]")) {
       const b = boxOf(svg, node);
       if (!b) continue;
@@ -305,6 +313,7 @@ const hobbyPlay = (() => {
     const toggle = (label, flip) => {
       const b = button(
         label,
+        /** Turns this view on or off and draws the views again. */
         () => {
           flip();
           view();
@@ -323,6 +332,7 @@ const hobbyPlay = (() => {
     row.append(focusing);
     /** Draw the chosen views over the picture again. The answers stay above the shade and nothing moves. */
     function view() {
+      // Take the old views off first.
       for (const old of svg.querySelectorAll(".trip-view")) old.remove();
       focusing.setAttribute("aria-pressed", String(focused));
       changes.setAttribute("aria-pressed", String(showChanges));
@@ -339,6 +349,7 @@ const hobbyPlay = (() => {
       keyOpen = false;
       view();
     };
+    /** Tapping the picture: closes the key if open, or does what was tapped. */
     svg.addEventListener("click", e => {
       if (keyOpen) return closeKey();
       const id = e.target.closest("[data-tap]")?.dataset.tap;
@@ -348,6 +359,7 @@ const hobbyPlay = (() => {
     let swallow = false;
     dialog.addEventListener(
       "keydown",
+      /** Escape closes the key first, and the trip only with the next Escape. */
       e => {
         if (e.key !== "Escape" || !keyOpen) return;
         e.preventDefault();
@@ -359,9 +371,11 @@ const hobbyPlay = (() => {
       },
       true
     );
+    /** The Escape that closed the key doesn't also close the trip. */
     dialog.addEventListener("cancel", e => {
       if (swallow) e.preventDefault();
     });
+    /** A tap outside the key and the picture closes the key. */
     dialog.addEventListener("click", e => {
       if (keyOpen && !symbols.contains(e.target) && !svg.contains(e.target)) closeKey();
     });
@@ -379,6 +393,7 @@ const hobbyPlay = (() => {
     row.append(symbols, changes);
     let shown = null,
       close = false;
+    /** Shows the picture close up, or the whole place. */
     const closer = toggle("Close view", () => {
       close = !close;
       paint(false);
@@ -401,6 +416,7 @@ const hobbyPlay = (() => {
       const previous = [...keys.querySelectorAll("button")].map(b => b.dataset.action);
       // A round can be a question, and "?." would be read as a stumble.
       svg.setAttribute("aria-label", label.replace(/([?!])\./g, "$1") + (art === near ? " Close view." : ""));
+      /** An invisible place to tap over each part of the picture that does something. */
       svg.innerHTML =
         art +
         targets
@@ -442,9 +458,11 @@ const hobbyPlay = (() => {
         b.dataset.action = id;
         // A keyboard or switch user can see which part of the picture goes with the focused button.
         const frame = document.createElementNS(NS, "g");
+        /** Shows which part of the picture goes with the focused button. */
         b.addEventListener("focus", () => {
           frame.dataset.focus = id;
           frame.setAttribute("pointer-events", "none");
+          /** A dark and a light frame around the part of the picture that goes with this button. */
           frame.innerHTML = ["#122d43", "white"]
             .map(
               (stroke, i) =>
@@ -493,7 +511,9 @@ const hobbyPlay = (() => {
     }
     const more =
       story &&
+      /** Opens the story that goes with this practice, once the stories are loaded. */
       button(story[0], () =>
+        /** Closes this practice and opens the story. */
         practiceDoors.bring("stories", () => {
           dialog.close();
           openSkillsPractice(story[1]);
@@ -544,6 +564,7 @@ const hobbyPlay = (() => {
       state = next.state;
       show();
     }
+    /** Choosing a round in the list restarts the practice at that round. */
     hobbyPlay.pickRound(keys, trip.rounds, n => {
       state = trip.start(n);
       show();
@@ -633,6 +654,7 @@ const hobbyPlay = (() => {
     const box = el("div", undefined, "hobby-buttons");
     box.setAttribute("role", "group");
     box.setAttribute("aria-label", name);
+    // Each button can be reached by switch scanning, and only Back keeps its icon.
     for (const b of buttons) {
       b.dataset.scan = "true";
       // Choices side by side look alike. An icon on only one of them would look like a hint.
@@ -644,6 +666,7 @@ const hobbyPlay = (() => {
   }
   /** When pictures are hidden, expose the alternative controls even after a setting changes. */
   function showKeysWithoutPictures(stage, keys) {
+    /** Opens the list of buttons when the picture is hidden. */
     const show = () => {
       if (stage.firstElementChild && !stage.firstElementChild.getClientRects().length) keys.open = true;
     };
@@ -654,6 +677,7 @@ const hobbyPlay = (() => {
   }
   /** "Save a memory" for the Adventure album, which someone opens in the town. */
   function memory(id, tell) {
+    /** Saves a memory of this place in the album. */
     const b = button("Save a memory", () => {
       personal = personalWorld.transition(personal, { type: "memory", id });
       b.setAttribute("aria-pressed", "true");

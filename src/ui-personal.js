@@ -31,12 +31,15 @@ function renderPersonal() {
       album: "Adventure album"
     },
     p = panel(titles[personalRoom]);
+  /** Leaves, keeping the place as it was, and empties the message once back. */
   const back = () => {
     personalPaused = false;
+    /** Once back, the message is emptied. */
     returnFromVenue(() => {
       personalDraft = [];
     });
   };
+  /** Does one thing in the apartment, at the event or in the album, and draws it again. */
   const act = (type, id, extra = {}) => {
     personal = personalWorld.transition(personal, { type, id, ...extra });
     if (type === "outfit") syncAvatar(avatarKit.update(avatarProfile, "outfit", id));
@@ -46,6 +49,7 @@ function renderPersonal() {
   if (personalPaused) {
     p.append(
       el("p", "Take as much time as you need."),
+      /** Goes on after a break. */
       button("Resume play", () => {
         personalPaused = false;
         render();
@@ -59,6 +63,7 @@ function renderPersonal() {
   const scene = el("section", undefined, "personal-scene theme-" + personal.theme);
   scene.setAttribute("aria-label", titles[personalRoom] + " illustration");
   const board = el("div", undefined, "grid play-board");
+  /** A button on the board, first letter a capital, pressed when it is on. */
   const add = (label, fn, pressed) => {
     const b = button(label[0].toUpperCase() + label.slice(1), fn, "play-choice");
     b.dataset.scan = "true";
@@ -71,7 +76,9 @@ function renderPersonal() {
     scene.append(placeArt.draw("home", "recreation-art hobby-scene"), characterIllustration("Player", "waiting", personal.outfit));
     const display = el("div", undefined, "personal-decor"),
       zones = {};
+    // Six places for furniture: left, middle and right, at the back and front.
     for (const row of ["back", "front"])
+      // One place in this row.
       for (const slot of ["left", "middle", "right"]) {
         const zone = el("div", undefined, "furniture-zone");
         zone.dataset.zone = row + "-" + slot;
@@ -80,6 +87,7 @@ function renderPersonal() {
         zones[row + "-" + slot] = zone;
         display.append(zone);
       }
+    // For each thing the town has opened: shown in the room with buttons to move it, and a button to show or put it away.
     for (const [id, label] of personalWorld.decor.filter(([id]) => townGrowth.decorOpen(id, townGrowth.count()))) {
       if (personal.decor.includes(id)) {
         const item = el("div", undefined, "apartment-furniture");
@@ -87,8 +95,10 @@ function renderPersonal() {
         item.dataset.slot = personal.positions[id] || "middle";
         item.dataset.depth = personal.depths[id] || "back";
         zones[item.dataset.depth + "-" + item.dataset.slot].append(item);
+        // Move it left, to the middle or right.
         for (const slot of ["left", "middle", "right"])
           add("Move " + label + " " + slot, () => act("position", id, { slot }), item.dataset.slot === slot);
+        // Move it to the back or the front.
         for (const row of ["back", "front"])
           add("Move " + label + " to " + row, () => act("depth", id, { row }), item.dataset.depth === row);
       }
@@ -97,12 +107,16 @@ function renderPersonal() {
     display.classList.add("furniture-layout");
     scene.append(display);
     add("Open my kitchen cupboard", () => openMarketPlay("pantry"));
+    // A button for each outfit.
     for (const id of personalWorld.outfits) add(id + " outfit", () => act("outfit", id), personal.outfit === id);
+    // A button for each room theme.
     for (const id of personalWorld.themes) add(id + " room theme", () => act("theme", id), personal.theme === id);
   } else if (personalRoom === "festival") {
     scene.append(hobbyStage.event(personal.event), el("p", personal.event || "Morgan: Would you like to explore a community event?"));
+    // A button for each event.
     for (const id of personalWorld.events) add(id, () => act("event", id), personal.event === id);
     add("Leave event", () => act("event", null));
+    // A button to buy each souvenir, if there is enough money and it isn't owned.
     for (const [id, label, price] of personalWorld.souvenirs) {
       const owned = personal.souvenirs.includes(id);
       add(owned ? label + " collected" : "Buy " + label + " · $" + price, () => act("souvenir", id)).disabled =
@@ -110,10 +124,12 @@ function renderPersonal() {
     }
   } else if (personalRoom === "album") {
     const places = { ...titles, garden: "Potted plants", studio: "Make a mosaic", pets: "My pet", bowling: "Go bowling" };
+    // Each memory saved, with a button to remove it.
     for (const id of personal.memories) {
       scene.append(el("div", places[id], "memory-card"));
       add("Remove memory: " + places[id], () => act("forgetMemory", id));
     }
+    // Each souvenir bought.
     for (const [, label] of personalWorld.souvenirs.filter(i => personal.souvenirs.includes(i[0])))
       scene.append(el("div", "Souvenir: " + label, "memory-card"));
     if (!personal.memories.length) scene.append(el("p", "Your album is empty. Save a memory whenever you visit a place you like."));
@@ -128,6 +144,7 @@ function renderPersonal() {
     const mission = el("section");
     const plans = el("div", undefined, "actions");
     mission.append(el("h3", "Optional plans"), plans);
+    // A button for each optional plan.
     for (const [id, label] of personalWorld.missions) {
       const b = button(label, () => act("mission", id));
       b.setAttribute("aria-pressed", String(personal.mission === id));
@@ -141,7 +158,9 @@ function renderPersonal() {
     msg.setAttribute("aria-live", "polite");
     const words = el("div", undefined, "actions");
     comm.append(msg, words);
+    // A button for each word on the board.
     for (const [word, symbol] of activityKit.board("all", personalWords)) {
+      /** Adds the word, up to 24. */
       const b = button(symbol + " " + word, () => {
         if (personalDraft.length < 24) {
           personalDraft = [...personalDraft, word];
@@ -157,6 +176,7 @@ function renderPersonal() {
     input.setAttribute("aria-label", "Add my word");
     comm.append(
       input,
+      /** Adds my own word, or says why it can't be added. */
       button("Add my word", () => {
         try {
           personalWords = activityKit.addCustom(personalWords, input.value);
@@ -166,16 +186,19 @@ function renderPersonal() {
           announce(e.message);
         }
       }),
+      /** Takes the last word off. */
       button("Undo word", () => {
         personalDraft = personalDraft.slice(0, -1);
         render();
         focusTitle();
       }),
+      /** Empties the message. */
       button("Clear message", () => {
         personalDraft = [];
         render();
         focusTitle();
       }),
+      /** Reads the message aloud, or says it is empty. */
       button("Speak my message", () =>
         personalDraft.length ? practiceAudio.readText(personalDraft.join(" ")) : announce("Your message is empty. Pick a word first.")
       )
@@ -183,6 +206,7 @@ function renderPersonal() {
     p.append(comm);
   }
   p.append(
+    /** Takes a break. */
     button("Take a break", () => {
       personalPaused = true;
       render();
