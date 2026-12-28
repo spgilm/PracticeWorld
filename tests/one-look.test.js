@@ -82,9 +82,23 @@ test("one focus ring, and switch scanning keeps its own",()=>{
   assert.match(ring[1],/outline-offset:3px/,"the ring sits on the page, outside a filled button");
 });
 
+test("the page box rules are as strong as the older look's, so they win by loading last",()=>{
+  // 03-picture-theme.css styles every page box with this selector. A plain ".panel" rule is weaker and never showed.
+  const old="body:not(.high-contrast-play) .panel:not(.world-home)";
+  const theme=fs.readFileSync(path.join(root,"styles/03-picture-theme.css"),"utf8");
+  assert.ok(theme.includes(old+" {"),"03 changed its page box selector; match it here");
+  const box=rules.find(([s])=>s===old);
+  assert.ok(box,"12-one-look needs a page box rule with the same selector as 03");
+  assert.match(box[1],/border:1px solid var\(--look-line\)/);
+  assert.match(box[1],/border-radius:var\(--look-radius\)/);
+  assert.match(box[1],/box-shadow:var\(--look-shadow\)/);
+});
+
 test("never a box in a box: a page box that holds cards goes flat, and a card inside a card goes flat",()=>{
   // My day showed why the outer box goes flat: flattening the activity cards instead ran them together.
-  const holder=rules.find(([s])=>s===".panel:has(:is(.panel,.big-card,.vs-card))");
+  const holder=rules.find(([s])=>s==="body:not(.high-contrast-play) .panel:not(.world-home):has(:is(.panel,.big-card,.vs-card))");
+  assert.ok(holder,"the flat page box rule must be at least as strong as 03's page box rule");
+  assert.match(holder[1],/background:transparent/);
   assert.match(holder[1],/border-color:transparent/);
   assert.match(holder[1],/box-shadow:none/);
   const nested=rules.find(([s])=>s===":is(.big-card,.vs-card) :is(.panel,.big-card,.vs-card)");

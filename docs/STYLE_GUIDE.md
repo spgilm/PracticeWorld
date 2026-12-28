@@ -27,7 +27,8 @@ Every screen uses the shared values in `12-one-look.css`. [The design](superpowe
 
 - **Use a shared value, never a new color.** Words `var(--look-ink)`, second-level words `var(--look-calm)`, the page `#f7f5f0`, cards and windows `var(--look-surface)`, edges `var(--look-line)`, the main step `var(--look-main)`, chosen `var(--look-main-soft)`, highlights `var(--look-warm)` and `var(--look-warm-soft)`. One corner, `var(--look-radius)`, and one shadow, `var(--look-shadow)`. Colors that belong to a drawing or a game stay as they are.
 - **Four jobs for a button.** Other buttons are light with an edge. Chosen has a soft fill and a thick edge. The main step is the one filled teal button in a group (`vs-primary` or `primary`). A button that can't be pressed stays readable, with a dashed edge.
-- **No box in a box.** A card inside a card loses its edge and shadow by itself.
+- **No box in a box.** A page box that holds cards goes flat, so the cards keep their edges. A card inside a card loses its edge and shadow by itself.
+- **A new rule has to be as strong as the old one it replaces.** Loading last only wins a tie. The older look styles every page box with `body:not(.high-contrast-play) .panel:not(.world-home)` in `03-picture-theme.css`, so `12-one-look.css` uses that same selector. Before you count on a rule, search the earlier files for a stronger one on the same thing.
 - **`12-one-look.css` never uses `!important` and never names a theme.** High contrast wins with `!important`, and the dark theme skips any rule that names a theme. Calm changes the values instead (`html.theme-calm{--look-main:…}`).
 - **The page color is written out** (`#f7f5f0`, not a variable), so the dark theme turns it into its page color.
 - `tests/one-look.test.js` checks the values, their contrast and these rules.

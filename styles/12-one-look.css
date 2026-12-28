@@ -102,8 +102,10 @@ body:not(.high-contrast-play) :is(button,button.primary,button.vs-primary,.vs-pa
  outline-offset:3px;
 }
 
-/* ---- Cards and windows: white, one thin edge, one soft shadow, one corner ---- */
-.panel{
+/* ---- Cards and windows: white, one thin edge, one soft shadow, one corner ----
+   The page box uses the same selector as the older look in 03-picture-theme.css, so it is just as strong and wins by
+   loading last. A plain ".panel" rule is weaker and never showed. Plain game boards and Home keep their own look. */
+body:not(.high-contrast-play) .panel:not(.world-home){
  background:var(--look-surface);
  border:1px solid var(--look-line);
  border-radius:var(--look-radius);
@@ -120,7 +122,7 @@ dialog:is(.pw-workspace,.shared-aac,.audio-tools){
 }
 /* Never a box in a box. A page box that holds cards goes flat, so the cards keep their edges and stay apart
    (My day lists its activities this way). A card inside a card goes flat instead. */
-.panel:has(:is(.panel,.big-card,.vs-card)){background:transparent;border-color:transparent;box-shadow:none}
+body:not(.high-contrast-play) .panel:not(.world-home):has(:is(.panel,.big-card,.vs-card)){background:transparent;border-color:transparent;box-shadow:none}
 :is(.big-card,.vs-card) :is(.panel,.big-card,.vs-card){border-color:transparent;box-shadow:none}
 
 /* ---- Words ---- */
