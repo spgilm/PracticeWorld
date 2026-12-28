@@ -136,3 +136,29 @@ test("a conversation has no scroll bar of its own inside its window",()=>{
   assert.match(log[1],/max-height:none/);
   assert.match(log[1],/overflow:visible/);
 });
+
+// One rule's declarations from a style file, found by its exact selector at the start of a line.
+const ruleIn=(text,selector)=>{
+  const plain=text.replace(/\/\*[\s\S]*?\*\//g,"");
+  const m=new RegExp("(?:^|\\n)"+selector.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"\\{([^}]*)\\}").exec(plain);
+  assert.ok(m,selector);
+  return m[1];
+};
+
+test("Settings: one box for each group, the rows inside are not boxes, and a ticked row shows without color",()=>{
+  const comfort=fs.readFileSync(path.join(root,"styles/06-comfort.css"),"utf8");
+  assert.match(ruleIn(comfort,"#play-preferences"),/border:1px solid var\(--look-line\)/);
+  const row=ruleIn(comfort,"body:not(.high-contrast-play) #play-preferences label");
+  assert.match(row,/border:0/,"a row is not a box inside its group's box");
+  assert.match(row,/padding:10px 8px/,"the row stays one big target");
+  assert.match(ruleIn(comfort,"body:not(.high-contrast-play) #play-preferences label:has(input:checked)"),/background:var\(--look-main-soft\)/);
+  assert.match(ruleIn(comfort,"#play-preferences input:is([type=checkbox],[type=radio])"),/inline-size:28px;block-size:28px/);
+  assert.match(ruleIn(comfort,"#play-preferences select"),/min-height:48px/);
+  const pages=fs.readFileSync(path.join(root,"styles/11-pages.css"),"utf8");
+  assert.match(ruleIn(pages,".setting-fold"),/border:1px solid var\(--look-line\)/);
+  assert.match(ruleIn(pages,"#sound-tools"),/border:1px solid var\(--look-line\)/);
+  // Every window's X is a light button with an edge.
+  const exit=rules.find(([s])=>s==="dialog .audio-tools-header button.dialog-exit");
+  assert.match(exit[1],/background:var\(--look-surface\)/);
+  assert.match(exit[1],/border:2px solid var\(--look-line\)/);
+});

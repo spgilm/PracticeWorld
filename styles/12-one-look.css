@@ -125,6 +125,10 @@ dialog:is(.pw-workspace,.shared-aac,.audio-tools){
 body:not(.high-contrast-play) .panel:not(.world-home):has(:is(.panel,.big-card,.vs-card)){background:transparent;border-color:transparent;box-shadow:none}
 :is(.big-card,.vs-card) :is(.panel,.big-card,.vs-card){border-color:transparent;box-shadow:none}
 
+/* The X that closes a window is a light button with an edge, like the other buttons. 03 keeps its size and round shape. */
+dialog .audio-tools-header button.dialog-exit{background:var(--look-surface);border:2px solid var(--look-line);color:var(--look-ink)}
+dialog .audio-tools-header button.dialog-exit:hover{background:var(--look-main-soft);border-color:var(--look-main)}
+
 /* ---- Words ---- */
 .vs-note{color:var(--look-calm)}
 a{color:var(--look-main)}

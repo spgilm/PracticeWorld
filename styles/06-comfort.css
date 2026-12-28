@@ -2,24 +2,25 @@
    The files load in the order of their numbers, and a later rule wins. Keep new rules at the end of the last file that fits. */
 
 /* Optional account */
-.account-screen .account-status{min-height:1.5em;font-weight:700;color:#0d5c54}
+.account-screen .account-status{min-height:1.5em;font-weight:700;color:var(--look-main)}
 .account-screen .account-who{font-size:1.1rem;font-weight:700}
 .account-screen .account-fine{margin-top:1rem;font-weight:700}
-.account-screen .account-what{margin:.6rem 0;padding:.6rem .8rem;border-radius:.8rem;background:#f7f9ff}
+/* What an account keeps: a fold between two lines, not a box inside the page box. */
+.account-screen .account-what{margin:.6rem 0;padding:.6rem 0;border-block:1px solid var(--look-line)}
 .account-screen .account-what summary{cursor:pointer;font-weight:700}
 .account-screen .account-confirm{margin-top:.8rem;padding:.8rem;border:3px solid #b3261e;border-radius:.8rem;background:#fff4f2}
 .account-screen .account-delete,.account-screen .account-delete-yes{border-color:#b3261e;color:#8c1d18}
 .account-screen .account-delete-yes{background:#8c1d18;color:#fff}
-#sync-status{margin-left:.6rem;padding:.15rem .5rem;border-radius:999px;font-size:.85rem;font-weight:700;background:#e6f6f2;color:#0d5c54;white-space:nowrap}
-#sync-status[data-state="offline"],#sync-status[data-state="error"]{background:#fff4d6;color:#6b4a00}
+#sync-status{margin-left:.6rem;padding:.15rem .5rem;border-radius:999px;font-size:.85rem;font-weight:700;background:var(--look-main-soft);color:var(--look-ink);white-space:nowrap}
+#sync-status[data-state="offline"],#sync-status[data-state="error"]{background:var(--look-warm-soft);color:var(--look-ink)}
 #sync-status[data-state="too-big"]{background:#fff4f2;color:#8c1d18}
-.account-screen .sync-panel{margin:1rem 0;padding:.8rem;border:2px solid #cfe3dc;border-radius:.8rem}
-.account-screen .photo-sync-panel{margin-top:1rem;padding-top:.8rem;border-top:2px solid #cfe3dc}
+.account-screen .sync-panel{margin:1rem 0;padding:.8rem 0 0;border-top:1px solid var(--look-line)}
+.account-screen .photo-sync-panel{margin-top:1rem;padding-top:.8rem;border-top:1px solid var(--look-line)}
 
 /* Real photos beside the drawings (off by default) */
 .real-photo{margin:.6rem 0}
-.real-photo img{display:block;width:100%;max-width:26rem;height:auto;aspect-ratio:8/5;object-fit:cover;border-radius:.8rem;border:2px solid #b6c6e2;background:#eef2f8}
-.real-photo figcaption{margin-top:.25rem;font-size:.85rem;color:#425e58}
+.real-photo img{display:block;width:100%;max-width:26rem;height:auto;aspect-ratio:8/5;object-fit:cover;border-radius:var(--look-radius);border:1px solid var(--look-line);background:var(--look-paper)}
+.real-photo figcaption{margin-top:.25rem;font-size:var(--look-text-s);color:var(--look-calm)}
 .vs-step-card .real-photo img{margin:0 auto}
 
 /* Reading comfort (item 94). The font is everyone's now (12-one-look.css); this makes sure every control uses it too. */
@@ -55,7 +56,7 @@ html.theme-contrast{--hc-ink:#000000;--hc-paper:#ffffff;--hc-link:#0000c4;--hc-o
 .shortcut-keys{display:grid;gap:.5rem;margin:1rem auto;max-width:28rem}
 .shortcut-keys div{display:grid;grid-template-columns:3.5rem 1fr;align-items:center;gap:.8rem}
 .shortcut-keys dd{margin:0;text-align:left}
-.shortcut-keys kbd{display:inline-grid;place-items:center;min-width:2.6rem;min-height:2.6rem;border:2px solid #435b74;border-bottom-width:4px;border-radius:.5rem;background:#fff;color:#182e4d;font:700 1.1rem/1 ui-monospace,Menlo,Consolas,monospace}
+.shortcut-keys kbd{display:inline-grid;place-items:center;min-width:2.6rem;min-height:2.6rem;border:2px solid var(--look-calm);border-bottom-width:4px;border-radius:.5rem;background:var(--look-surface);color:var(--look-ink);font:700 1.1rem/1 ui-monospace,Menlo,Consolas,monospace}
 
 /* Switch scanning and dwell (item 91) */
 .scan-row{outline:4px solid #c25700!important;outline-offset:2px!important}
@@ -65,8 +66,8 @@ body.dwell-on :is(button,select,summary){min-height:56px}
 .setting-group{margin-top:1rem}
 
 /* Offline note and voice download (item 95) */
-.offline-note{width:fit-content;max-width:calc(100% - 2rem);margin:.6rem auto;padding:.5rem 1rem;border:2px solid #435b74;border-radius:.7rem;background:#fff;color:#182e4d;font-weight:700;text-align:center}
-.offline-tools progress{width:min(100%,22rem);height:1.2rem;margin:.6rem auto;display:block;accent-color:#086b64}
+.offline-note{width:fit-content;max-width:calc(100% - 2rem);margin:.6rem auto;padding:.5rem 1rem;border:1px solid var(--look-line);border-radius:var(--look-radius);background:var(--look-surface);color:var(--look-ink);box-shadow:var(--look-shadow);font-weight:700;text-align:center}
+.offline-tools progress{width:min(100%,22rem);height:1.2rem;margin:.6rem auto;display:block;accent-color:var(--look-main)}
 .offline-tools progress[hidden]{display:none}
 
 /* Small layout fixes found by the screen pictures (item 99) */
@@ -74,13 +75,13 @@ body.dwell-on :is(button,select,summary){min-height:56px}
 /* Play preferences: a short list of groups first, then two columns where there is room. */
 #play-preferences fieldset{padding:10px 0 4px}
 #play-preferences fieldset>button{margin:0 8px 8px 0}
-#play-preferences{background:#fff;border:2px solid #537b91;box-shadow:none}
+#play-preferences{background:var(--look-surface);border:1px solid var(--look-line);border-radius:var(--look-radius);box-shadow:var(--look-shadow)}
 /* Two-button use of a board: folded, for the people who want it. */
 .step-controls{margin:12px 0 4px}
-.step-controls>summary{display:list-item;width:fit-content;min-height:44px;padding:10px 8px;cursor:pointer;font-weight:700;color:#164777}
+.step-controls>summary{display:list-item;width:fit-content;min-height:44px;padding:10px 8px;cursor:pointer;font-weight:700;color:var(--look-ink)}
 .step-controls>p{margin:0 0 8px}
 .actions>.step-controls{flex:1 1 100%;margin:0}
-.setup-lock{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:6px;padding:12px;border:2px solid #a6bac8;border-radius:14px}
+.setup-lock{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:6px;padding:12px;border:1px solid var(--look-line);border-radius:var(--look-radius)}
 .setup-lock>*{margin:0}
 .setup-lock .vs-note{flex:1 1 16rem}
 @media(min-width:760px){
@@ -92,8 +93,8 @@ body.dwell-on :is(button,select,summary){min-height:56px}
 }
 .talk-board .talk-cell{padding:.35rem .25rem;font-size:.94rem;overflow-wrap:break-word;hyphens:none}
 .staff-academy :is(.academy-course-search,.academy-state-find){display:grid;gap:.3rem;max-width:24rem;margin:0 0 .75rem}
-#academy-state-find{font:inherit;min-height:48px;padding:.4em .6em;border:2px solid #9bafd0;border-radius:12px;background:#fff;min-width:0;max-width:100%}
-.loading-note{display:flex;align-items:center;gap:.9rem;max-width:calc(100vw - 32px);box-sizing:border-box;position:fixed;left:50%;top:40%;transform:translateX(-50%);z-index:300;margin:0;padding:.8rem 1.3rem;border:2px solid #435b74;border-radius:.8rem;background:#fff;color:#182e4d;font-weight:700;box-shadow:0 8px 25px #14334426}
+#academy-state-find{font:inherit;min-height:48px;padding:.4em .6em;border:2px solid var(--look-line);border-radius:var(--look-radius);background:var(--look-surface);color:var(--look-ink);min-width:0;max-width:100%}
+.loading-note{display:flex;align-items:center;gap:.9rem;max-width:calc(100vw - 32px);box-sizing:border-box;position:fixed;left:50%;top:40%;transform:translateX(-50%);z-index:300;margin:0;padding:.8rem 1.3rem;border:1px solid var(--look-line);border-radius:var(--look-radius);background:var(--look-surface);color:var(--look-ink);font-weight:700;box-shadow:var(--look-shadow)}
 .loading-note p{margin:0}
 .loading-note button{flex:none;min-height:44px;margin:0;padding:.4rem 1rem}
 
@@ -136,3 +137,15 @@ dialog.quiet-space>button{text-align:center;justify-content:center}
 .sticker-card{padding:.6rem .7rem}
 .sticker-card .sticker-art{width:2.6rem;height:2.6rem}
 .daily-object small{display:block;font-weight:800;font-size:1em}
+
+/* One look: Settings (group 7). Each group of settings is one box, and the rows inside it are not boxes of their own.
+   A row is still one big target, at least 48px tall: tap the words or the box. A ticked row has a soft fill as well as its tick,
+   so it shows without color too. These match the strength of the older rules in 03-picture-theme.css and load later, so they win.
+   Plain game boards (high-contrast-play) keeps its own black edges. */
+body:not(.high-contrast-play) #play-preferences label{margin:2px 0;padding:10px 8px;border:0;border-radius:calc(var(--look-radius) - 4px);background:transparent;color:var(--look-ink)}
+body:not(.high-contrast-play) #play-preferences label:hover{background:var(--look-main-soft)}
+body:not(.high-contrast-play) #play-preferences label:has(input:checked){background:var(--look-main-soft);border:0}
+#play-preferences input:is([type=checkbox],[type=radio]){inline-size:28px;block-size:28px;accent-color:var(--look-main)}
+#play-preferences select{min-height:48px;padding:.4em .6em;border:2px solid var(--look-line);border-radius:var(--look-radius);background:var(--look-surface);color:var(--look-ink);font:inherit;font-weight:700}
+#play-preferences :is(legend,label){color:var(--look-ink)}
+#play-preferences :is(.vs-note,small){color:var(--look-calm)}

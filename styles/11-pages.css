@@ -177,16 +177,16 @@ body.text-first #screen .page-tiles .launch-label{min-height:68px}
 body:has(.simple-home) .main-menu{display:none}
 
 /* The tools for reading out loud stay folded at the bottom of the page. */
-#sound-tools{border:1px solid #c5d3e0; border-radius:14px; background:#fff}
-#sound-tools>summary{min-height:48px; padding:12px 16px; border-radius:13px; color:#2b4560; font-weight:650; text-align:center; cursor:pointer}
+#sound-tools{border:1px solid var(--look-line); border-radius:var(--look-radius); background:var(--look-surface)}
+#sound-tools>summary{min-height:48px; padding:12px 16px; border-radius:calc(var(--look-radius) - 1px); color:var(--look-ink); font-weight:650; text-align:center; cursor:pointer}
 #sound-tools[open]{padding-bottom:12px}
 #sound-tools .audio-quick{padding:0 12px}
 .high-contrast-play #sound-tools{border-color:#000}
 
 /* Boxes that open: a group of settings, and more to do with an activity in My day. */
-.setting-fold{margin:10px 0; border:1px solid #9db2c5; border-radius:14px; background:#fff}
-.setting-fold>summary{min-height:52px; padding:14px 16px; border-radius:13px; color:var(--ink); font-size:1.08rem; font-weight:700; cursor:pointer}
-.setting-fold>summary:hover{background:#edf4fa}
+.setting-fold{margin:10px 0; border:1px solid var(--look-line); border-radius:var(--look-radius); background:var(--look-surface)}
+.setting-fold>summary{min-height:52px; padding:14px 16px; border-radius:calc(var(--look-radius) - 1px); color:var(--look-ink); font-size:1.08rem; font-weight:700; cursor:pointer}
+.setting-fold>summary:hover{background:var(--look-main-soft)}
 .setting-fold[open]{padding-bottom:10px}
 #play-preferences .setting-fold>fieldset{margin:0; padding:0 14px}
 .vs-card-more{margin-top:8px}
