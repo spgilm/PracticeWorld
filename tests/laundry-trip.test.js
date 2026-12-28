@@ -67,14 +67,48 @@ test("the first payment carries over to a different washer, and Again resets the
   const stuck=L.start(2);
   assert.equal(L.view(stuck).machines[4],"stuck");
   stays(stuck,"pay",/Don’t pay twice.*Tell/);
-  const swap=follow(stuck,"tell");
+  const charge=follow(stuck,"tell");
+  assert.match(L.view(charge).words,/charge on your card.*didn’t wash/);
+  // 553: a refund gives the money back with no wash; moving the payment washes today, once.
+  const refund=follow(charge,"refund");
+  assert.match(L.view(refund).words,/money back.*refund.*no wash/);
+  assert.equal(L.view(refund).machines[2],"running");
+  const swap=follow(charge,"move");
   assert.match(L.view(swap).words,/payment to washer 3/);
   assert.equal(L.view(swap).machines[2],"empty");
   const done=follow(swap,"use");
   assert.equal(L.view(done).machines[2],"running");
   assert.match(L.view(done).words,/paid just once/);
-  assert.equal(L.view(done).last,true);
-  assert.deepEqual(follow(done,"next"),L.start());
+  assert.equal(L.view(done).last,false);
+  assert.deepEqual(follow(done,"next"),L.start(3));
+});
+test("two loads: one today and one for later, a scarf that isn’t mine, the token and busy dryers (551, 552, 554, 555)",()=>{
+  const sort=L.start(3);
+  assert.match(L.view(sort).words,/two baskets.*towel.*shirt/);
+  for(const [load,other] of [["towels","shirts"],["shirts","towels"]]){
+    const scarf=follow(sort,load);
+    assert.equal(scarf.load,load);
+    stays(scarf,"basket",/isn’t yours.*out of your basket/);
+    for(const where of ["ray","found"]){
+      const washing=follow(scarf,where);
+      assert.equal(washing.scarf,where);
+      const token=follow(washing,"back");
+      assert.match(L.view(token).words,/token says 5/);
+      for(const n of ["3","4"]) stays(token,n,new RegExp("Washer "+n+" is someone else’s. It stays shut"));
+      const dryers=follow(token,"5");
+      assert.match(L.view(dryers).words,/Both dryers are busy/);
+      for(const end of ["wait","home"]){
+        const done=follow(dryers,end);
+        // Neither way washes again, and the other basket waits.
+        assert.doesNotMatch(L.view(done).words,/wash/i);
+        assert.match(L.view(done).words,new RegExp("Your "+other+" are still in their basket for another day"));
+        assert.equal(L.view(done).last,true);
+        assert.deepEqual(follow(done,"next"),L.start());
+      }
+    }
+  }
+  const art=require("../scripts/draw-steps.js").walk("laundryTrip").find(s=>/two baskets/.test(s.words)).art;
+  assert.match(art,/>Towels</); assert.match(art,/>Shirts</);
 });
 test("the player’s striped clothes are drawn wherever they are, and nobody else’s are (887)",()=>{
   const steps=require("../scripts/draw-steps.js").walk("laundryTrip");

@@ -40,8 +40,17 @@ test("At the laundromat on a 390 pixel phone",async({page})=>{
   await tap("ask use next pay");
   await expect(say).toContainText("Don’t pay twice");
   await expect(screen.locator(".hobby-side")).toContainText("I paid.");
-  await tap("tell use");
+  await tap("tell");
+  await expect(say).toContainText("didn’t wash");
+  await tap("move use");
   await expect(say).toContainText("paid just once");
+  // Two loads (551, 552, 554, 555).
+  await tap("next towels basket");
+  await expect(say).toContainText("Keep it out of your basket");
+  await tap("ray back 4");
+  await expect(say).toContainText("It stays shut");
+  await tap("5 home");
+  await expect(say).toContainText("shirts are still in their basket");
   await tap("next");
   await expect(say).toContainText("empty washer");
 });
@@ -71,7 +80,7 @@ test("At the laundromat by keyboard with reduced motion",async({page})=>{
   await expect(say).toContainText("home as they are");
   await press("next take ask use");
   await expect(say).toContainText("washer 4");
-  await press("next pay tell use next");
+  await press("next pay tell move use next shirts found back 5 wait next");
   await expect(keys.getByRole("button",{name:"Washer 3, running"})).toBeFocused();
   await expect(keys.getByRole("button",{name:"Washer 5, empty"})).toBeVisible();
 });
@@ -82,7 +91,7 @@ test("looking at the list keeps my load, and I can practice a stuck washer direc
   await d.locator('[data-tap="empty"]').tap();
   await expect(words).toContainText("one cap");
   await menu.locator("summary").tap();
-  await expect(menu.locator("button")).toHaveCount(3);
+  await expect(menu.locator("button")).toHaveCount(4);
   await menu.locator("summary").tap();
   await expect(words).toContainText("one cap");
   await menu.locator("summary").tap();
@@ -93,6 +102,7 @@ test("looking at the list keeps my load, and I can practice a stuck washer direc
   await d.locator('[data-tap="pay"]').tap();
   await expect(words).toContainText("Don’t pay twice");
   await d.locator('[data-tap="tell"]').tap();
+  await d.locator('[data-tap="move"]').tap();
   await d.locator('[data-tap="use"]').tap();
   await expect(words).toContainText("paid just once");
 });

@@ -32,11 +32,11 @@ Play both sides of an agreement. Compare a temporary exception with the regular 
 
 [laundry-trip.js](../../../src/laundry-trip.js) · [ui-laundry-trip.js](../../../src/ui-laundry-trip.js)
 
-- [ ] **551. Remember my machine.** After leaving to read, identify the washer from a numbered token. Picking another person’s machine leaves it shut.
-- [ ] **552. The dryer is occupied.** Bring the clean load home or wait for a dryer. Neither route reruns the wash.
-- [ ] **553. A charge without a wash.** Show Ray the fictional charge next to the stopped machine. The result distinguishes a requested refund from a returned payment.
-- [ ] **554. A garment left behind.** Find someone else’s scarf before loading clothes. Hand it to Ray or leave it for collection without adding it to the player’s basket.
-- [ ] **555. Separate the loads.** Split two baskets by their picture labels. Finishing one leaves the other unwashed and available for later.
+- [x] **551. Remember my machine.** After leaving to read, identify the washer from a numbered token. Picking another person’s machine leaves it shut.
+- [x] **552. The dryer is occupied.** Bring the clean load home or wait for a dryer. Neither route reruns the wash.
+- [x] **553. A charge without a wash.** Show Ray the fictional charge next to the stopped machine. The result distinguishes a requested refund from a returned payment.
+- [x] **554. A garment left behind.** Find someone else’s scarf before loading clothes. Hand it to Ray or leave it for collection without adding it to the player’s basket.
+- [x] **555. Separate the loads.** Split two baskets by their picture labels. Finishing one leaves the other unwashed and available for later.
 
 ## A home that fits
 

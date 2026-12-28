@@ -39,8 +39,30 @@ function openLaundryTrip() {
         return [tap("tell", "Tell Ray or show a card", "Tell Ray", 8, 242, 52), tap("pay", "Pay again", "Pay again", 405, 253)];
       case "switch":
         return [tap("use", "Use washer 3", "Use 3", 187, 220)];
+      case "charge":
+        return [
+          tap("move", "Move my payment to washer 3", "Move it", 252, 220),
+          tap("refund", "Ask for my money back", "Refund", 486, 226)
+        ];
+      case "sort":
+        return [
+          tap("towels", "Wash the towels today", "Towels", 300, 205, 150),
+          tap("shirts", "Wash the shirts today", "Shirts", 510, 202, 150)
+        ];
+      case "scarf":
+        return [
+          tap("ray", "Give the scarf to Ray", "Ray", 8, 226, 52),
+          tap("found", "Put it in the lost and found box", "Lost box", 240, 230, 150),
+          tap("basket", "Put it in my basket", "Basket", 476, 236, 150)
+        ];
+      case "washing":
+        return [tap("back", "Go back to the washers", "Go back", 380, 220)];
+      case "token":
+        return [washer("3", 3, "running"), washer("4", 4, "running"), washer("5", 5, "running, with token 5")];
+      case "dryers":
+        return [tap("wait", "Wait for a dryer", "Wait", 252, 220), tap("home", "Take them home to dry", "Home", 486, 226)];
       case "done":
-        return [tap("next", state.round === 2 ? "Try again" : "Next round", state.round === 2 ? "Again" : "Next", 238, 234, 219)];
+        return [tap("next", L.view(state).last ? "Try again" : "Next round", L.view(state).last ? "Again" : "Next", 238, 234, 219)];
     }
   }
   const person = hobbyPlay.person,
@@ -134,18 +156,78 @@ function openLaundryTrip() {
     rect(19, 262, 207, 82, "#936246") +
     rect(10, 258, 224, 14, "#623d2b") +
     text(119, 309, "Ray", 32);
+  /** A picture label on a basket: a towel or a shirt, with its word, so the loads can be told apart without reading (555). */
+  const sign = kind =>
+    rect(-62, -98, 124, 58, white, 8) +
+    (kind === "towels"
+      ? rect(-52, -90, 30, 42, "#d65a7a", 4) + rect(-52, -76, 30, 6, white, 0)
+      : '<path d="M-54 -86l11 -6h11q3 7 9 0h11l11 6-7 10h-6v24h-28v-24h-6Z" fill="#3e8e5a"/>') +
+    text(16, -60, kind === "towels" ? "Towels" : "Shirts", 22, ink);
+  /** A basket with its label. The load that waits keeps its label and stays unwashed. */
+  const labeled = (x, kind, full = true) =>
+    at(
+      x,
+      286,
+      '<path d="M-62 -6L-53 45Q-51 53 -37 53H37Q51 53 53 45L62 -6Z" fill="#e8c18a" stroke="#5a402a" stroke-width="5"/>' +
+        (full ? at(0, -32, kind === "towels" ? clothes : mine, 1.6) : "") +
+        rect(-68, -12, 136, 17, "#704633") +
+        sign(kind)
+    );
+  /** Someone's scarf, left in washer 5 (554). */
+  const scarf = '<path d="M-30 -6Q0 -24 30 -6L26 6Q0 -10 -26 6Z" fill="#c43c6b"/><path d="M14 2L22 26L30 24L24 0" fill="#c43c6b"/>';
+  const lostBox = rect(344, 236, 188, 104, "#7b5a3c", 10) + rect(352, 244, 172, 44, white, 6) + text(438, 274, "Lost &amp; found", 21, ink);
+  /** The numbered token the player keeps (551). */
+  const token =
+    rect(10, 8, 196, 64, ink, 10) +
+    rect(15, 13, 186, 54, white, 6) +
+    disk(52, 40, 20, gold) +
+    text(52, 49, "5", 26, ink) +
+    text(130, 50, "Token", 28, ink);
+  /** Two dryers, both busy (552). */
+  const dryers = [430, 576]
+    .map(x => rect(x, 9, 120, 106, ink, 14) + disk(x + 60, 62, 40, "#2d576d") + at(x + 60, 62, spin) + text(x + 60, 30, "Busy", 18, white))
+    .join("");
+  /** Round 4: two loads, a scarf, the token, and the dryers. */
+  function twoLoads(art) {
+    const { step, load, ending } = state,
+      other = load === "towels" ? "shirts" : "towels";
+    if (step === "sort") return art + labeled(468, "towels") + labeled(634, "shirts");
+    if (step === "scarf") return art + at(527, 184, scarf) + lostBox + labeled(634, load);
+    if (step === "washing") return art + at(297, 285, book) + token;
+    if (step === "token") return art + token;
+    if (step === "dryers") return art + dryers + labeled(634, load);
+    // The load done today goes in a bag or stays in the dryer. The other basket is still full and labeled.
+    return (
+      art +
+      (ending === "home" ? at(468, 300, rect(-44, -40, 88, 92, "#5d7d8f", 14) + at(0, 6, load === "towels" ? clothes : mine, 1.2)) : "") +
+      labeled(634, other)
+    );
+  }
   /** Leave the three central drums clear while choosing. Bring the relevant item forward after each action. */
   function scene(v) {
     const { round, step, activity } = state,
       withRay = round > 0;
     const active =
-      { choose: [3, 4, 5], soap: [5], card: [5], wait: [5], passing: [5], washed: [5], busy: [4], free: [4], stuck: [5], switch: [3] }[
-        step
-      ] || [];
+      {
+        choose: [3, 4, 5],
+        soap: [5],
+        card: [5],
+        wait: [5],
+        passing: [5],
+        washed: [5],
+        busy: [4],
+        free: [4],
+        stuck: [5],
+        charge: [5],
+        switch: [3],
+        scarf: [5],
+        token: [3, 4, 5]
+      }[step] || [];
     const x = withRay ? (step === "switch" || (round === 2 && step === "done") ? 626 : 265) : ["dry", "done"].includes(step) ? 349 : 113;
     let art = room + v.machines.map((status, i) => machine(status, i + 1, active.includes(i + 1))).join("");
     if (withRay) art += ray;
     art += person("Player", x, 347, 238);
+    if (round === 3) return twoLoads(art);
     if (step === "soap") art += at(324, 295, cap) + at(553, 266, bottle);
     if (step === "card") art += at(391, 245, bankCard);
     if (step === "wait" || step === "passing") {
@@ -164,7 +246,13 @@ function openLaundryTrip() {
     if (step === "free") art += basket(false, false);
     // The player's own basket waits by the washers while they choose one.
     if (step === "choose") art += basket(false);
-    if (step === "stuck") art += at(425, 247, bankCard);
+    if (step === "stuck" || step === "charge") art += at(425, 247, bankCard);
+    // 553: the charge sits next to the stopped machine, and a refund shows the money coming back.
+    if (step === "charge" || state.ending === "refund")
+      art +=
+        rect(588, 247, 128, 91, white, 10) +
+        text(652, 284, state.ending === "refund" ? "Refunded" : "Charged", 22, ink) +
+        text(652, 318, "1 wash", 22, ink);
     if (step === "busy" || step === "stuck")
       art +=
         rect(10, 8, 235, 64, ink, 10) +
@@ -175,13 +263,16 @@ function openLaundryTrip() {
   /** Offer a line to show at the counter so no speech is required. */
   function show() {
     const v = L.view(state);
-    title.textContent = state.round + 1 + " of 3 · " + L.rounds[state.round];
+    title.textContent = state.round + 1 + " of " + L.rounds.length + " · " + L.rounds[state.round];
     const message = {
       choose: "Can you help me find an empty washer?",
       soap: "Can you show me how much soap to use?",
       card: "Where do I tap my card?",
       busy: "They’re all full. Can you help?",
-      stuck: "I paid. Washer 5 won’t start."
+      stuck: "I paid. Washer 5 won’t start.",
+      charge: "Washer 5 charged my card but didn’t wash.",
+      scarf: "Someone left a scarf in washer 5.",
+      dryers: "When will a dryer be free?"
     }[state.step];
     card.textContent = state.step === "busy" || state.step === "stuck" ? "Show Ray: “" + message + "”" : "";
     card.hidden = !card.textContent;

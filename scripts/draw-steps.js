@@ -329,8 +329,13 @@ const TRIPS = {
   },
   laundryTrip: {
     open: "openLaundryTrip",
-    presses: "empty cap pay read check dryer fold next ask use next tell use",
-    also: ["empty cap pay music check dryer home"]
+    presses: "empty cap pay read check dryer fold next ask use next tell move use",
+    also: [
+      "empty cap pay music check dryer home",
+      // A refund (553), and two loads: a scarf, the token and the dryers (551, 552, 554, 555).
+      "empty cap pay read check dryer fold next ask use next tell refund next towels ray back 5 wait",
+      "empty cap pay read check dryer fold next ask use next tell move use next shirts found back 5 home"
+    ]
   },
   checkIn: {
     open: "openCheckIn",
