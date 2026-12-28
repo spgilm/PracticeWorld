@@ -162,3 +162,19 @@ test("Settings: one box for each group, the rows inside are not boxes, and a tic
   assert.match(exit[1],/background:var\(--look-surface\)/);
   assert.match(exit[1],/border:2px solid var\(--look-line\)/);
 });
+
+test("games and hobbies: a picked choice has the shared chosen look and its check mark, and the footer buttons match the rest",()=>{
+  const pictures=fs.readFileSync(path.join(root,"styles/07-pictures-lead.css"),"utf8");
+  const picked=ruleIn(pictures,'#screen .play-choice:where(:not(.world-tile))[aria-pressed="true"]');
+  assert.match(picked,/background:var\(--look-main-soft\)/);
+  assert.match(picked,/border:3px solid var\(--look-main\)/);
+  assert.match(pictures,/\[aria-pressed="true"\]::before\{content:""/,"the check mark stays, so a picked choice shows without color");
+  assert.match(ruleIn(pictures,"#screen .play-choice:where(:not(.world-tile))"),/border:2px solid var\(--look-line\)/);
+  const play=fs.readFileSync(path.join(root,"styles/05-play-and-living.css"),"utf8");
+  const footer=/footer \.footer-links>a,footer \.footer-links>button\{([^}]*)\}/.exec(play)[1];
+  assert.match(footer,/border:2px solid var\(--look-line\)/);
+  assert.match(footer,/border-radius:var\(--look-radius\)/);
+  for(const on of ['.build-notes-switch[aria-pressed="true"]','footer .footer-links>.build-notes-switch[aria-pressed="true"]'])
+    assert.match(ruleIn(play,on),/border:3px solid var\(--look-main\)/,on);
+  assert.match(ruleIn(play,".player-card.is-active"),/border:3px solid var\(--look-main\)/);
+});
