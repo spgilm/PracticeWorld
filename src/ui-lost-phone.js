@@ -6,7 +6,10 @@ function openLostPhone(round) {
     { ink, paper, gold, teal, red, rect, circle, line, words, room, chair, card, says, bigPhone, message, reply } = tripArt,
     onWheels = playerWheels(),
     blue = "#3f6fa8";
-  const star = `<path d="M0-20L6-7 20-6 9 4 13 18 0 10-13 18-9 4-20-6-6-7Z" transform="translate(34 66)" fill="${gold}"/>`;
+  const star = tripArt.symbol(
+    "Star: it marks your phone",
+    `<path d="M0-20L6-7 20-6 9 4 13 18 0 10-13 18-9 4-20-6-6-7Z" transform="translate(34 66)" fill="${gold}"/>`
+  );
   /** The lost phone, from the back: blue with a star, the same in every round. */
   const mine = (x, y, s = 1) =>
     `<g transform="translate(${x} ${y}) scale(${s})">${rect(0, 0, 66, 112, ink, 13)}${rect(5, 5, 56, 102, blue, 9)}${rect(12, 12, 20, 20, ink, 6)}${star}</g>`;

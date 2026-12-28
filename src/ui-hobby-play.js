@@ -29,7 +29,7 @@ const hobbyPlay = (() => {
     const figure = characterIllustration(name, undefined, undefined, undefined, doing),
       s = tall / 650;
     const place = (height, art) =>
-      `<g${name === "Player" ? ' data-player="true"' : ""} transform="translate(${x - 120 * s} ${floor - height * s}) scale(${s})">${art}</g>`;
+      `<g${name === "Player" ? ' data-player="true"' : ` data-person="${name}"`} transform="translate(${x - 120 * s} ${floor - height * s}) scale(${s})">${art}</g>`;
     if (!sits || usesWheels(figure.dataset.mobility)) return place(650, figure.innerHTML);
     const legs =
       name === "Player" ? avatarKit.color(avatarKit.sanitize(globalThis.practiceAvatarProfile), "pants") : avatarPalettes[name][3];
@@ -50,13 +50,13 @@ const hobbyPlay = (() => {
     const head = person(name, 360, 339, 243),
       seated = head.includes('class="seated-upper"');
     return (
-      `<!--caller:${name}-->` +
+      `<g data-keep="caller"><!--caller:${name}-->` +
       `<rect x="${x}" y="${y}" width="152" height="168" rx="14" fill="#18364a"/>` +
       `<rect x="${x + 5}" y="${y + 5}" width="142" height="122" rx="10" fill="#dcebf0"/>` +
       `<svg x="${x + 5}" y="${y + 5}" width="142" height="122" viewBox="289 ${seated ? 156 : 88} 142 122">${head}</svg>` +
       `<rect x="${x + 110}" y="${y + 86}" width="28" height="44" rx="7" fill="#fff" stroke="#18364a" stroke-width="4"/>` +
       `<rect x="${x + 116}" y="${y + 94}" width="16" height="24" rx="3" fill="#8fc7d6"/>` +
-      `<text x="${x + 76}" y="${y + 156}" font-size="24" font-weight="700" text-anchor="middle" fill="#fff">${name}</text>`
+      `<text x="${x + 76}" y="${y + 156}" font-size="24" font-weight="700" text-anchor="middle" fill="#fff">${name}</text></g>`
     );
   }
   const usesWheels = mobility => mobility === "wheelchair" || mobility === "power-chair";
@@ -162,6 +162,117 @@ const hobbyPlay = (() => {
     if (voice) card.append(voiceControls(voice, "Read aloud"));
     card.append(back);
   }
+  /** What a focused picture keeps bright: people, signs, symbols, marked things and every word. */
+  const KEEP = "[data-player],[data-person],[data-sign],[data-symbol],[data-keep],text";
+  let views = 0;
+  /** Where something in the picture is, in the picture's own units, or null while it isn't shown. */
+  function boxOf(svg, node) {
+    try {
+      const b = node.getBBox(),
+        m = svg.getScreenCTM()?.inverse().multiply(node.getScreenCTM());
+      if (!m || !(b.width || b.height)) return null;
+      const corners = [
+        [b.x, b.y],
+        [b.x + b.width, b.y],
+        [b.x, b.y + b.height],
+        [b.x + b.width, b.y + b.height]
+      ].map(([x, y]) => [m.a * x + m.c * y + m.e, m.b * x + m.d * y + m.f]);
+      const xs = corners.map(c => c[0]),
+        ys = corners.map(c => c[1]);
+      return { x: Math.min(...xs), y: Math.min(...ys), right: Math.max(...xs), bottom: Math.max(...ys) };
+    } catch {
+      return null;
+    }
+  }
+  /** A box made bigger on every side, and kept inside the picture. */
+  const grow = (b, by) => ({
+    x: Math.max(0, b.x - by),
+    y: Math.max(0, b.y - by),
+    right: Math.min(720, b.right + by),
+    bottom: Math.min(436, b.bottom + by)
+  });
+  /** Boxes that touch or nearly touch become one, so a changed bubble gets one outline, not three. */
+  function merge(boxes) {
+    const out = [...boxes];
+    for (let joined = true; joined;) {
+      joined = false;
+      for (let i = 0; i < out.length && !joined; i++)
+        for (let j = i + 1; j < out.length && !joined; j++) {
+          const a = out[i],
+            b = out[j];
+          if (a.x > b.right + 12 || b.x > a.right + 12 || a.y > b.bottom + 12 || b.y > a.bottom + 12) continue;
+          out[i] = {
+            x: Math.min(a.x, b.x),
+            y: Math.min(a.y, b.y),
+            right: Math.max(a.right, b.right),
+            bottom: Math.max(a.bottom, b.bottom)
+          };
+          out.splice(j, 1);
+          joined = true;
+        }
+    }
+    return out;
+  }
+  const layer = markup => {
+    const g = document.createElementNS(NS, "g");
+    g.classList.add("trip-view");
+    g.setAttribute("pointer-events", "none");
+    g.setAttribute("aria-hidden", "true");
+    g.innerHTML = markup;
+    return g;
+  };
+  const rectOf = (b, rest) => `<rect x="${b.x}" y="${b.y}" width="${b.right - b.x}" height="${b.bottom - b.y}" ${rest}/>`;
+  /**
+   * A still shade over the scenery with holes for the people, signs, symbols, marked things, words and anything in the
+   * picture that is itself an answer (893). The answer badges are drawn above it. Nothing moves.
+   */
+  function dimmed(svg, areas) {
+    const keep = [...svg.querySelectorAll(KEEP)].filter(n => !n.closest("[data-tap],.trip-view") && !n.parentElement.closest(KEEP));
+    const holes = [
+      ...keep
+        .map(n => boxOf(svg, n))
+        .filter(Boolean)
+        .map(b => grow(b, 10)),
+      ...areas.map(a => ({ x: a.x, y: a.y, right: a.x + a.w, bottom: a.y + a.h }))
+    ];
+    const id = "trip-dim-" + ++views;
+    return layer(
+      `<mask id="${id}"><rect width="720" height="436" fill="white"/>${holes.map(h => rectOf(h, 'rx="16" fill="black"')).join("")}</mask>` +
+        `<rect width="720" height="436" fill="#0b1824" opacity=".68" mask="url(#${id})"/>`
+    );
+  }
+  /** A still, dashed outline around each thing that is new since the last picture (892). */
+  const outlined = boxes =>
+    layer(
+      boxes
+        .map(
+          b =>
+            rectOf(b, 'rx="14" fill="none" stroke="#122d43" stroke-width="11"') +
+            rectOf(b, 'rx="14" fill="none" stroke="#ffdc76" stroke-width="6" stroke-dasharray="18 10"')
+        )
+        .join("")
+    );
+  /** Each symbol's meaning, written next to it in the picture with a ring around the symbol (891). */
+  function symbolKey(svg) {
+    let art = "";
+    for (const node of svg.querySelectorAll("[data-symbol]")) {
+      const b = boxOf(svg, node);
+      if (!b) continue;
+      const words = node.dataset.symbol,
+        wide = [...words].reduce((sum, c) => sum + (/[MWmw]/.test(c) ? 25 : /[ijl .’:,]/.test(c) ? 9 : /[A-Z]/.test(c) ? 20 : 16), 34),
+        middle = (b.x + b.right) / 2,
+        below = b.bottom + 70 <= 436,
+        y = below ? b.bottom + 16 : Math.max(4, b.y - 70),
+        x = Math.min(714 - wide, Math.max(6, middle - wide / 2));
+      art +=
+        rectOf(grow(b, 8), 'rx="12" fill="none" stroke="#122d43" stroke-width="9"') +
+        rectOf(grow(b, 8), 'rx="12" fill="none" stroke="#fff" stroke-width="4"') +
+        `<path d="M${middle} ${below ? b.bottom + 8 : b.y - 8}V${below ? y : y + 54}" stroke="#122d43" stroke-width="5"/>` +
+        `<rect x="${x}" y="${y}" width="${wide}" height="54" rx="16" fill="#fff" stroke="#122d43" stroke-width="5"/>` +
+        `<text x="${x + wide / 2}" y="${y + 37}" font-size="26" font-weight="700" fill="#122d43" text-anchor="middle">${words.replace(/&/g, "&amp;").replace(/</g, "&lt;")}</text>`;
+    }
+    return layer(art);
+  }
   /**
    * Pair each large touch area in a travel scene with a real button in the same order.
    * A target without a `tag` can be touched and has no label in the picture.
@@ -179,9 +290,74 @@ const hobbyPlay = (() => {
       voices.set(stage, voice);
       row.append(voiceControls(voice, "Hear step"));
     }
+    // Other views of the same picture (891–893). None of them answers, and each turns off with the same press.
+    let focused = false,
+      showChanges = false,
+      keyOpen = false,
+      before = [],
+      changed = [],
+      areas = [];
+    const toggle = (label, flip) => {
+      const b = button(
+        label,
+        () => {
+          flip();
+          view();
+        },
+        "trip-tool"
+      );
+      b.dataset.scan = "true";
+      b.setAttribute("aria-pressed", "false");
+      return b;
+    };
+    const focusing = toggle("Focus the picture", () => (focused = !focused)),
+      symbols = toggle("What the symbols mean", () => (keyOpen = !keyOpen)),
+      changes = toggle("Show what changed", () => (showChanges = !showChanges)),
+      meanings = el("p", undefined, "trip-symbol-words");
+    meanings.setAttribute("role", "status");
+    row.append(focusing);
+    /** Draw the chosen views over the picture again. The answers stay above the shade and nothing moves. */
+    function view() {
+      for (const old of svg.querySelectorAll(".trip-view")) old.remove();
+      focusing.setAttribute("aria-pressed", String(focused));
+      changes.setAttribute("aria-pressed", String(showChanges));
+      symbols.setAttribute("aria-pressed", String(keyOpen));
+      if (focused) svg.insertBefore(dimmed(svg, areas), svg.querySelector("[data-tap]"));
+      if (showChanges && changed.length) svg.append(outlined(changed));
+      if (keyOpen) svg.append(symbolKey(svg));
+      const said = keyOpen ? [...svg.querySelectorAll("[data-symbol]")].map(n => n.dataset.symbol).join(". ") : "";
+      meanings.textContent = said && "What the symbols mean: " + said + ".";
+    }
+    /** Closing the symbol key is all a tap or Escape does then. It never answers for the player. */
+    const closeKey = () => {
+      keyOpen = false;
+      view();
+    };
     svg.addEventListener("click", e => {
+      if (keyOpen) return closeKey();
       const id = e.target.closest("[data-tap]")?.dataset.tap;
       if (id) act(id);
+    });
+    // Escape closes the key first, and the trip only with the next Escape.
+    let swallow = false;
+    dialog.addEventListener(
+      "keydown",
+      e => {
+        if (e.key !== "Escape" || !keyOpen) return;
+        e.preventDefault();
+        e.stopPropagation();
+        swallow = true;
+        setTimeout(() => (swallow = false));
+        closeKey();
+        symbols.focus();
+      },
+      true
+    );
+    dialog.addEventListener("cancel", e => {
+      if (swallow) e.preventDefault();
+    });
+    dialog.addEventListener("click", e => {
+      if (keyOpen && !symbols.contains(e.target) && !svg.contains(e.target)) closeKey();
     });
     showKeysWithoutPictures(stage, keys);
     let message = "";
@@ -194,6 +370,7 @@ const hobbyPlay = (() => {
     read.dataset.scan = "true";
     read.setAttribute("aria-haspopup", "dialog");
     row.append(read);
+    row.append(symbols, changes, meanings);
     return (label, art, targets, line = "") => {
       message = line;
       offer.hidden = !message;
@@ -212,6 +389,33 @@ const hobbyPlay = (() => {
               `<g data-tap="${t.id}" cursor="pointer"><rect x="${t.x}" y="${t.y}" width="${t.w}" height="${t.h}" fill="transparent"/>${badge(t)}</g>`
           )
           .join("");
+      const drawn = [...svg.children].filter(n => !n.hasAttribute("data-tap"));
+      // What is new since the last picture, if the two are mostly the same (892).
+      const parts = drawn.map(n => n.outerHTML),
+        pool = [...before],
+        fresh = drawn.filter((n, i) => {
+          const at = pool.indexOf(parts[i]);
+          if (at >= 0) pool.splice(at, 1);
+          return at < 0;
+        });
+      const alike = before.length && fresh.length && fresh.length <= 0.3 * parts.length;
+      changed = alike
+        ? merge(
+            fresh
+              .map(n => boxOf(svg, n))
+              .filter(Boolean)
+              .map(b => grow(b, 8))
+          )
+        : [];
+      // An outline around most of the picture isn't "only what changed".
+      if (changed.reduce((sum, b) => sum + (b.right - b.x) * (b.bottom - b.y), 0) > 0.45 * 720 * 436) changed = [];
+      before = parts;
+      changes.hidden = !changed.length;
+      symbols.hidden = !svg.querySelector("[data-symbol]");
+      keyOpen = false;
+      // A thing in the picture that is itself an answer stays bright. The usual row of answers along the bottom doesn't.
+      areas = targets.filter(t => !(t.y === 304 && t.h === 124));
+      view();
       const buttons = targets.map(({ id, name, x, y, w, h }) => {
         const b = button(name, () => act(id));
         b.dataset.action = id;

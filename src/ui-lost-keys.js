@@ -12,13 +12,14 @@ function openLostKeys(round) {
 
   /** A key lying flat, pointing right, with its round top at x, y. */
   const key = (x, y, c = gold) =>
-    "<!--prop:key-->" +
+    '<g data-keep="key"><!--prop:key-->' +
     circle(x, y, 13, ink) +
     circle(x, y, 10, c) +
     circle(x, y, 4, ink) +
     rect(x + 10, y - 4, 40, 8, c, 3) +
     rect(x + 36, y + 3, 6, 9, c, 2) +
-    rect(x + 46, y + 3, 4, 7, c, 2);
+    rect(x + 46, y + 3, 4, 7, c, 2) +
+    "</g>";
   /** A door from the outside: shut with a number above it and a mat below, or open to a lit hall. */
   const door = (x, number, open = false) =>
     rect(x - 8, 92, 136, 250, ink, 8) +

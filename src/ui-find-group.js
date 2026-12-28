@@ -53,7 +53,10 @@ function openFindGroup(round) {
       rect(-125, -96, 250, 192, photo ? ink : teal, photo ? 26 : 8) +
         rect(-115, -85, photo ? 202 : 230, 170, paper, 7) +
         (photo ? circle(106, 0, 11, "#bbd5db") : "") +
-        mark(spot, photo ? -14 : 0, 0, 0.89)
+        tripArt.symbol(
+          `${photo ? "Photo" : "Card"}: meet at the ${spot === "whale" ? "blue whale" : "big clock"}`,
+          mark(spot, photo ? -14 : 0, 0, 0.89)
+        )
     );
   }
   /** Two panels double as real targets. The third target is Nia at first and the information desk later. */

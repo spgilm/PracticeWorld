@@ -3,11 +3,14 @@
 function openLoudWork(round) {
   "use strict";
   const { person, playerWheels } = hobbyPlay,
-    { ink, paper, gold, red, rect, circle, line, room, chair, says, headphones } = tripArt,
+    { ink, paper, gold, red, rect, circle, line, room, chair, says, headphones, symbol } = tripArt,
     onWheels = playerWheels();
   /** What someone picked has a yellow ring. The others stay, because they are still there in real life. */
   const ring = (x, y, w, h) =>
-    `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="22" fill="none" stroke="${ink}" stroke-width="13"/><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="22" fill="none" stroke="${gold}" stroke-width="7"/>`;
+    symbol(
+      "Ring: what is too much",
+      `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="22" fill="none" stroke="${ink}" stroke-width="13"/><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="22" fill="none" stroke="${gold}" stroke-width="7"/>`
+    );
   const radio = on =>
     rect(26, 232, 12, 98, "#5f3d28", 3) +
     rect(152, 232, 12, 98, "#5f3d28", 3) +

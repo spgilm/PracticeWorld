@@ -66,9 +66,21 @@ const tripArt = (() => {
    * @param {string} says What the sign says, in plain words.
    * @param {string} art The sign as drawn.
    */
-  const sign = (says, art) => `<g data-sign="${says.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;")}">${art}</g>`;
+  const quote = t => t.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+  const sign = (says, art) => `<g data-sign="${quote(says)}">${art}</g>`;
+  /**
+   * A symbol in the picture and what it means, in a few words that make sense alone. "What the symbols mean" writes them
+   * next to it (891).
+   * @param {string} means Such as "The ring: what bothers you".
+   * @param {string} art The symbol as drawn.
+   */
+  const symbol = (means, art) => `<g data-symbol="${quote(means)}">${art}</g>`;
+  /** Something a focused picture keeps bright, such as the key that changes hands (893). */
+  const keep = (what, art) => `<g data-keep="${quote(what)}">${art}</g>`;
   return {
     sign,
+    symbol,
+    keep,
     ink,
     paper,
     gold,

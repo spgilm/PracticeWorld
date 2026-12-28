@@ -537,6 +537,26 @@ function missingPeople(step) {
  * that is in front on purpose under `inFront`: which steps (by their words) and which shape (part of its tag). Any other bar
  * in that trip is still reported.
  */
+/**
+ * How deep a tag sits in groups that move what they hold: an <svg>, or a group with a transform. A group that only marks
+ * something, such as a sign or a key that a focused picture keeps bright, keeps the same positions, so it doesn't count.
+ * `nest` follows one picture from where a scan starts and returns the new depth for each group tag.
+ */
+const marksOnly = tag => /^<g(?: data-[\w-]+="[^"]*")*>$/.test(tag);
+function nest() {
+  const moves = [];
+  let depth = 0;
+  return tag => {
+    if (tag.startsWith("</")) depth -= moves.pop() ?? 1;
+    else {
+      const moving = marksOnly(tag) ? 0 : 1;
+      moves.push(moving);
+      depth += moving;
+    }
+    return (depth = Math.max(depth, 0));
+  };
+}
+
 function lapBars(step) {
   if (typeof step.art !== "string" || !/wheel|chair/.test(step.mobility || "")) return [];
   const art = step.art.replace(/<(?:g|svg)\b[^>]*\/>/g, ""),
@@ -552,8 +572,9 @@ function lapBars(step) {
     lap = [floor - 0.36 * 650 * s, floor - 0.12 * 650 * s];
   // Find where the player's own group ends, then look at what is drawn after it at the same level.
   // A picture inside the picture, such as a photo on a phone, is its own <svg> or <g>, with its own coordinates.
-  const tags = /<(?:g|svg)[\s>]|<\/(?:g|svg)>|<rect [^>]*>/g,
-    bars = [];
+  const tags = /<(?:g|svg)\b[^>]*>|<\/(?:g|svg)>|<rect [^>]*>/g,
+    bars = [],
+    level = nest();
   let depth = 0,
     after = false;
   tags.lastIndex = at;
@@ -563,9 +584,8 @@ function lapBars(step) {
       const [x, y, w, h] = ["x", "y", "width", "height"].map(k => Number(m[0].match(new RegExp(` ${k}="([-\\d.]+)"`))?.[1]));
       if (h <= 32 && w <= 400 && x < middle - 20 && x + w > middle + 20 && y < lap[1] && y + h > lap[0]) bars.push(m[0]);
     } else {
-      depth += m[0].startsWith("</") ? -1 : 1;
+      depth = level(m[0]);
       if (depth === 0 && !after) after = true;
-      depth = Math.max(depth, 0);
     }
   }
   return bars;
@@ -631,11 +651,13 @@ function coveredFaces(step) {
   // An empty group such as <g/> opens and closes at once, so it doesn't change the level.
   const art = step.art.replace(/<(?:g|svg)\b[^>]*\/>/g, ""),
     found = new Set(),
-    people = /<g(?: data-player="true")? transform="translate\(([-\d.]+) ([-\d.]+)\) scale\(([-\d.]+)\)"><!--who:([^>]+?)-->/g;
+    people =
+      /<g(?: data-player="true"| data-person="[^"]*")? transform="translate\(([-\d.]+) ([-\d.]+)\) scale\(([-\d.]+)\)"><!--who:([^>]+?)-->/g;
   for (let p; (p = people.exec(art));) {
     // Someone inside another group has that group's position too, which this doesn't know.
-    const before = art.slice(0, p.index),
-      level = (before.match(/<(?:g|svg)[\s>]/g) || []).length - (before.match(/<\/(?:g|svg)>/g) || []).length;
+    const outer = nest();
+    let level = 0;
+    for (const m of art.slice(0, p.index).matchAll(/<(?:g|svg)\b[^>]*>|<\/(?:g|svg)>/g)) level = outer(m[0]);
     if (level > 0) continue;
     const [tx, ty, s] = p.slice(1, 4).map(Number),
       who = p[4] === "Player" ? "the player" : p[4],
@@ -644,15 +666,15 @@ function coveredFaces(step) {
       short = inner.includes("translate(16.8 91.6) scale(.86)");
     const [top, bottom] = seated ? [212, 297] : short ? [117, 190] : [30, 115],
       face = { left: tx + 75 * s, right: tx + 165 * s, top: ty + top * s, bottom: ty + bottom * s };
-    const tags = /<(?:g|svg)[\s>]|<\/(?:g|svg)>|<rect [^>]*>/g;
+    const tags = /<(?:g|svg)\b[^>]*>|<\/(?:g|svg)>|<rect [^>]*>/g,
+      deeper = nest();
     let depth = 0,
       after = false;
     tags.lastIndex = p.index;
     for (let m; (m = tags.exec(art));) {
       if (!m[0].startsWith("<rect")) {
-        depth += m[0].startsWith("</") ? -1 : 1;
+        depth = deeper(m[0]);
         if (depth === 0 && !after) after = true;
-        depth = Math.max(depth, 0);
         continue;
       }
       if (!after || depth > 0 || /rgba|opacity|fill="none"/.test(m[0])) continue;

@@ -604,9 +604,12 @@ body:is(.simple-play,.text-first,.high-contrast-play) :is(.photo-walk,.my-pet-pl
 /* An optional message can be shown across a counter without exposing anything from the rest of the trip. */
 .trip-row{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
 .trip-row>.hobby-buttons{flex:1 1 9rem;margin:0}
-.pw-workspace .trip-row>.trip-request{flex:1 1 9rem;max-width:100%;margin:0;justify-content:center;text-align:center}
+.pw-workspace .trip-row>:is(.trip-request,.trip-tool){flex:1 1 9rem;max-width:100%;margin:0;justify-content:center;text-align:center}
+/* Focus, what changed and the symbol key (891–893) are switches: pressed shows a solid border, not only a color. */
+.pw-workspace .trip-row>.trip-tool[aria-pressed=true]{outline:4px solid currentColor;outline-offset:-4px;font-weight:800}
+.trip-row>.trip-symbol-words{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0}
 .pw-workspace.trip-card>.vs-primary{width:100%;max-width:100%;margin-inline:0;justify-content:center;text-align:center}
-.pw-workspace :is(.trip-request,.hobby-buttons>button)[hidden]{display:none}
+.pw-workspace :is(.trip-request,.trip-tool,.hobby-buttons>button)[hidden]{display:none}
 .trip-card .trip-phrase{display:grid;justify-items:center;align-content:center;gap:.65em;text-align:center;font-weight:750;font-size:clamp(1.2rem,calc(.85rem + 2.65vw),2.6rem);line-height:1.25;overflow-wrap:break-word;min-height:7em;min-width:0;grid-template-columns:minmax(0,1fr);padding:.75em min(.75em,2vw);border:3px solid currentColor;border-radius:1.25rem;margin-block:1rem}
 .trip-card .trip-phrase>svg{width:1.3em;height:1.3em}
 .trip-card .trip-sign{margin:1rem 0;padding:.8em 1em;border:4px solid currentColor;border-radius:1rem;background:#fffdf6;color:#18364a;text-align:center;font-weight:800;font-size:clamp(1.4rem,calc(1rem + 3vw),2.8rem);line-height:1.25;overflow-wrap:break-word}

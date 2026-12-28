@@ -58,9 +58,9 @@ function openLaundryTrip() {
     '<path d="M-30 8Q-29 -20 -13 -9Q0 -37 16 -9Q34 -7 28 12Q3 27 -30 8" fill="#db6748"/><path d="M-29 7Q-14 -8 5 1Q15 -9 29 7Q26 29 0 30Q-22 28 -29 7" fill="#ffc44d"/>';
   /** The player's own clothes: blue with white stripes, so they can be told apart by shape too, even in gray. */
   const mine =
-    "<!--prop:mine-->" +
+    '<g data-keep="mine"><!--prop:mine-->' +
     '<path d="M-30 8Q-29 -20 -13 -9Q0 -37 16 -9Q34 -7 28 12Q3 27 -30 8" fill="#2f6f8f"/><path d="M-29 7Q-14 -8 5 1Q15 -9 29 7Q26 29 0 30Q-22 28 -29 7" fill="#4a8fb0"/>' +
-    '<path d="M-24 10l14 -14M-10 18l18 -18M6 22l16 -16M-14 -4l10 -10" stroke="white" stroke-width="4" stroke-linecap="round"/>';
+    '<path d="M-24 10l14 -14M-10 18l18 -18M6 22l16 -16M-14 -4l10 -10" stroke="white" stroke-width="4" stroke-linecap="round"/></g>';
   const spin =
     '<path d="M-25 4Q-8 -11 9 2Q20 8 27 1Q23 29 0 28Q-21 28 -25 4" fill="#56b7d1"/><path d="M-21 6A21 21 0 1 1 16 13L6 12M16 13L18 2" stroke="white" fill="none" stroke-width="5" stroke-linecap="round"/>';
   /** Shapes, motion marks and numbers work even when someone cannot tell the colors apart. */
@@ -105,7 +105,7 @@ function openLaundryTrip() {
     rect(0, 0, 152, 91, ink, 10) + rect(7, 7, 138, 77, "#178680") + rect(7, 21, 138, 16, ink, 0) + rect(21, 51, 32, 19, gold);
   /** The player's clothes folded: the same blue and stripes as in the basket and the washer. */
   const folded =
-    "<!--prop:mine-->" +
+    '<g data-keep="mine"><!--prop:mine-->' +
     [0, 1, 2]
       .map(
         i =>
@@ -114,7 +114,8 @@ function openLaundryTrip() {
             .map(x => `<path d="M${x - 6} ${-6 + i * 21}l12 -14" stroke="white" stroke-width="3.5" stroke-linecap="round"/>`)
             .join("")
       )
-      .join("");
+      .join("") +
+    "</g>";
   /** A basket on the floor holds folded clothes or a loose load: the player's, or someone else's that Ray moved. */
   function basket(isFolded, yours = true) {
     return at(
