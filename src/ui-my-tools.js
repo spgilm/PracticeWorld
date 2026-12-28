@@ -1,6 +1,7 @@
 /** My tools page: picture-first self-advocacy tools merged from AccessFlow. Messages are shown large and
  * read aloud on request; nothing is sent. About me, goals and wheel choices are saved in this browser only. */
 "use strict";
+/** The My tools page, built once: its saved things, its tools and how each is drawn. */
 const myToolsPage = (() => {
   const kit = globalThis.myToolsKit;
   const KEY = "practiceworld.mytools.v1";
@@ -51,6 +52,7 @@ const myToolsPage = (() => {
       img.decoding = "async";
       img.addEventListener(
         "error",
+        /** A symbol that won't load is swapped for its emoji. */
         () => {
           span.classList.remove("has-symbol");
           span.textContent = emoji || "";
@@ -70,9 +72,11 @@ const myToolsPage = (() => {
     const grid = el("div", undefined, "mt-choices" + (withPictures ? " has-pictures" : ""));
     grid.setAttribute("role", "group");
     grid.setAttribute("aria-label", title);
+    // A button for each choice, with its picture when asked for.
     for (const [id, label, emoji, symbol] of list) {
       const b = button(
         label,
+        /** Picks this choice, or unpicks it if pressed again, and keeps the focus on it. */
         () => {
           picks[key] = picks[key] === id ? null : id;
           after();
@@ -112,6 +116,7 @@ const myToolsPage = (() => {
     if (tool) document.querySelector(".mt-panel h3")?.focus();
     else focusTitle();
   }
+  /** Stops the break countdown and the wheel's spin. */
   function stopTimer() {
     if (ticking) clearInterval(ticking);
     ticking = null;
@@ -128,9 +133,11 @@ const myToolsPage = (() => {
     const grid = el("div", undefined, "mt-tools");
     grid.setAttribute("role", "group");
     grid.setAttribute("aria-label", "Choose a tool");
+    // A button for each tool.
     for (const [id, label, emoji, symbol] of kit.tools) {
       const b = button(
         label,
+        /** Opens this tool. */
         () => {
           open(id);
         },
@@ -175,6 +182,7 @@ const myToolsPage = (() => {
         "My answer",
         kit.answers,
         "answer",
+        /** Shows the sentence and reads it aloud. */
         () => {
           redraw();
           if (answer()) say(answer()[1] + ".");
@@ -254,6 +262,7 @@ const myToolsPage = (() => {
     const minutes = picks.minutes;
     const start = button(
       "Start my break",
+      /** Starts the break: the countdown runs once a second. */
       () => {
         timer = { plan: picks.activity, ...kit.startBreak(Number(picks.minutes), Date.now()) };
         redraw();
@@ -287,6 +296,7 @@ const myToolsPage = (() => {
     const actions = el("div", undefined, "vs-actions");
     if (left > 0)
       actions.append(
+        /** Gives the break 2 more minutes. */
         button("Add 2 minutes", () => {
           timer = { ...timer, ...kit.extend(timer, 2, Date.now()) };
           tick();
@@ -298,6 +308,7 @@ const myToolsPage = (() => {
       nodes.push(el("p", "Break time is up. Are you ready to go back?", "lesson-prompt"));
       actions.append(
         button("I'm ready", endBreak, "vs-primary"),
+        /** Two more minutes of break, starting the countdown again. */
         button("Not yet, 2 more minutes", () => {
           timer = { ...timer, ...kit.extend(timer, 2, Date.now()) };
           redraw();
@@ -345,6 +356,7 @@ const myToolsPage = (() => {
     if (editingWheel) return wheelEditor(list);
     const items = el("ol", undefined, "mt-wheel");
     items.setAttribute("aria-label", "Wheel choices");
+    /** Each choice on the wheel, marked if it was picked. */
     list.forEach((name, i) => {
       const li = el("li", name);
       if (wheelResult === i) li.classList.add("is-picked");
@@ -359,6 +371,7 @@ const myToolsPage = (() => {
     );
     result.setAttribute("role", "status");
     const actions = el("div", undefined, "vs-actions");
+    /** Opens the wheel's choices to change them. */
     const change = button("Change the choices", () => {
       editingWheel = true;
       redraw();
@@ -418,6 +431,7 @@ const myToolsPage = (() => {
       return input;
     };
     const more = button("Add a choice", () => addRow("")?.focus());
+    /** Takes the last box away, keeping at least two. */
     const less = button("Remove the last choice", () => {
       if (rows.children.length > 2) rows.lastElementChild.remove();
       more.disabled = false;
@@ -433,12 +447,14 @@ const myToolsPage = (() => {
       more,
       less,
       save,
+      /** Leaves the choices as they were. */
       button("Cancel", () => {
         editingWheel = false;
         redraw();
       }),
       feedback
     );
+    /** Saves the wheel's choices, or says what is wrong with them. */
     form.addEventListener("submit", event => {
       event.preventDefault();
       try {
@@ -478,6 +494,7 @@ const myToolsPage = (() => {
     const info = data().about;
     const form = el("form", undefined, "mt-about");
     form.setAttribute("aria-label", "About me");
+    // A box for each part of About me.
     for (const [id, label] of kit.aboutFields) {
       const field = el("label", label, "vs-field"),
         area = el("textarea");
@@ -493,16 +510,19 @@ const myToolsPage = (() => {
     const feedback = el("p", undefined, "vs-note");
     feedback.setAttribute("role", "status");
     form.append(save, feedback);
+    /** Saves About me. */
     form.addEventListener("submit", event => {
       event.preventDefault();
       saved.about = kit.cleanAbout(Object.fromEntries(new FormData(form)));
       feedback.textContent = persist() ? "Saved in this browser." : NO_STORAGE;
     });
+    /** Deletes About me, with Undo. */
     const remove = button("Delete About me", () => {
       const old = saved.about;
       saved.about = {};
       persist();
       redraw();
+      /** Puts About me back. */
       undoNote("About me was deleted.", () => {
         saved.about = old;
         persist();
@@ -510,6 +530,7 @@ const myToolsPage = (() => {
       });
     });
     remove.dataset.setup = "true";
+    /** Reads aloud each part of About me that has words. */
     const read = button("Read About me aloud", () =>
       say(
         kit.aboutFields
@@ -518,8 +539,10 @@ const myToolsPage = (() => {
           .join(" ")
       )
     );
+    /** Prints the parts of About me that have words. */
     const print = button("Print About me", () => {
       const list = el("dl", undefined, "print-about");
+      // Each part with words, as a heading and what was written.
       for (const [id, label] of kit.aboutFields) if (saved.about[id]) list.append(el("dt", label), el("dd", saved.about[id]));
       printSheet("About me", [list.childElementCount ? list : el("p", "Nothing written yet.")]);
     });
@@ -540,24 +563,28 @@ const myToolsPage = (() => {
   function goals() {
     const list = data().goals;
     const items = el("ul", undefined, "mt-goals");
+    /** Each goal, with a box to tick it done and a Remove button. */
     list.forEach((goal, i) => {
       const li = el("li", undefined, goal.done ? "is-done" : "");
       const label = el("label"),
         box = el("input");
       box.type = "checkbox";
       box.checked = goal.done;
+      /** Ticks this goal done, or not, and saves it. */
       box.addEventListener("change", () => {
         saved.goals = saved.goals.map((g, j) => (j === i ? { ...g, done: box.checked } : g));
         persist();
         li.classList.toggle("is-done", box.checked);
       });
       label.append(box, el("span", goal.text));
+      /** Removes this goal, with Undo. */
       const remove = button("Remove", () => {
         const old = saved.goals;
         saved.goals = old.filter((_, j) => j !== i);
         persist();
         redraw();
         document.querySelector(".mt-panel h3")?.focus();
+        /** Puts the goals back. */
         undoNote("The goal was removed.", () => {
           saved.goals = old;
           persist();
@@ -579,6 +606,7 @@ const myToolsPage = (() => {
     add.type = "submit";
     add.disabled = list.length >= kit.MAX_GOALS;
     form.append(field, add);
+    /** Adds a goal, up to five, or says why it can't be added. */
     form.addEventListener("submit", event => {
       event.preventDefault();
       const next = kit.cleanGoals([...saved.goals, { text: input.value }]);

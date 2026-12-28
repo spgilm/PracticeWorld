@@ -6,6 +6,7 @@
 // Kitchen, daily skills, hands-on interaction and helper dialogue.
 // Definitions only: app.js owns session state and startup.
 
+/** Draws the kitchen practice: the recipe, its ingredients, the plate, and the buttons for each step. */
 function renderKitchen() {
   prepareHands("kitchen", kitchen);
   const r = kitchenKit.recipe(kitchen.id),
@@ -28,6 +29,7 @@ function renderKitchen() {
   if (kitchen.paused) {
     p.append(
       button("Resume when ready", () => act("resume"), "primary"),
+      /** Ends the practice and goes Home. */
       button("End practice", () => {
         home();
         focusTitle();
@@ -36,6 +38,7 @@ function renderKitchen() {
     return;
   }
   const scene = el("div", undefined, "kitchen-scene immersive-kitchen");
+  /** A kitchen button with its symbol. */
   function tile(label, symbol, fn) {
     const b = button(label, fn, "kitchen-tile"),
       i = el("span", symbol, "kitchen-symbol");
@@ -49,8 +52,10 @@ function renderKitchen() {
   sink.firstChild.replaceWith(dailyArt.art("sink"));
   sink.setAttribute("aria-pressed", String(kitchen.washed));
   scene.append(sink);
+  // A button for each ingredient: add it or take it off. In hands-on mode it is picked up instead.
   for (const [id, label, symbol] of r.ingredients) {
     const chosen = kitchen.items.includes(id),
+      /** Adds or takes off this ingredient, or picks it up in hands-on mode. */
       b = tile((chosen ? "Remove " : "Add ") + label, symbol, () =>
         hands.enabled ? skillAct(chosen ? "remove" : "pick", id) : act(chosen ? "remove" : "add", id)
       );
@@ -70,6 +75,7 @@ function renderKitchen() {
   plate.append(el("h3", "Your plate"));
   const food = el("div", undefined, "plate-food");
   food.append(dailyArt.art("plate"));
+  // A picture of each ingredient on the plate.
   for (const id of kitchen.items) food.append(dailyArt.art(id));
   plate.append(food);
   plate.append(
@@ -90,12 +96,14 @@ function renderKitchen() {
   renderSkillHelper(p, "kitchen", kitchen);
   const actions = el("div", undefined, "actions");
   actions.append(
+    /** Finishes, unless something is still in hand. */
     tile("Food is ready", "✅", () => {
       if (!hands.held) act("finish");
       else announce("Place or return the carried ingredient first.");
     }),
     tile("Start over", "↩️", () => act("reset")),
     tile("Take a break", "⏸️", () => act("pause")),
+    /** Ends the practice and goes Home. */
     button("End practice", () => {
       home();
       focusTitle();
@@ -163,6 +171,7 @@ function renderDaily() {
   if (daily.paused) {
     p.append(
       button("Resume when ready", () => act("resume"), "primary"),
+      /** Ends the practice and goes Home. */
       button("End practice", () => {
         home();
         focusTitle();
@@ -174,10 +183,12 @@ function renderDaily() {
   // Routine steps are already verbs, so they don't get "Choose" in front.
   const routine = d.id === "routine",
     things = { brush: "toothbrush", shirt: "clothes", bag: "bag" };
+  // A card for each thing in this daily task: choose or take off, or in a routine, do or undo.
   for (const [id, label, art, price] of d.items) {
     const chosen = daily.chosen.includes(id),
       thing = routine ? things[id] : label,
       ask = routine ? (chosen ? "Undo: " : "") : chosen ? "Remove " : "Choose ",
+      /** Chooses or takes off this thing, or picks it up in hands-on mode. */
       b = skillCard(ask + label, art, () =>
         hands.enabled ? skillAct(chosen ? "remove" : "pick", id) : act(chosen ? "remove" : "select", id)
       );
@@ -196,6 +207,7 @@ function renderDaily() {
   destination.dataset.sceneSlot = "destination";
   destination.append(dailyArt.art(d.art), el("h3", d.destination));
   const selected = el("div", undefined, "daily-selected");
+  // A picture of each thing chosen.
   for (const id of daily.chosen) {
     const item = d.items.find(i => i[0] === id);
     selected.append(dailyArt.art(item[2]));
@@ -229,6 +241,7 @@ function renderDaily() {
     button("Ask " + d.person + " for help", () => act("help")),
     button("Take a break", () => act("pause")),
     button("Start over", () => act("reset")),
+    /** Ends the practice and goes Home. */
     button("End practice", () => {
       home();
       focusTitle();
@@ -252,6 +265,7 @@ function skillAct(type, id) {
     was = hands.held,
     result = skillPlay.operate(hands, s, { type, id }),
     plan = skillRoom.transfer(hands.kind, s.id, type, was, result.hands.held, result.accepted);
+  /** Where a thing is on the screen: the hands, or its place in the scene. */
   const locate = slot =>
     slot === "inventory"
       ? screen.querySelector(".hands-inventory")
@@ -287,6 +301,7 @@ function renderHands(p, kind, s) {
   if (!hands.enabled) {
     const play = button(
       "Play with pictures and audio",
+      /** Turns on pictures with audio and hands-on mode together. */
       () => {
         document.body.classList.add("picture-view");
         document.getElementById("picture-view").setAttribute("aria-pressed", "true");
@@ -338,6 +353,7 @@ function renderSkillHelper(p, kind, s) {
   if (!helper) {
     const b = button(
       "Talk with " + d.person,
+      /** Starts a talk with the person in this activity. */
       () => {
         clearSkillHelper();
         helper = skillPlay.conversation(kind, s.id);
@@ -377,6 +393,7 @@ function renderSkillHelper(p, kind, s) {
   scene.append(art, talk);
   section.append(
     scene,
+    /** Closes the talk. */
     button("Close activity conversation", () => {
       clearSkillHelper();
       render();
@@ -402,6 +419,7 @@ function renderSkillHelper(p, kind, s) {
   }
   if (helper.paused) {
     section.append(
+      /** Goes on with the talk after a break. */
       button("Resume activity conversation", () => {
         helper = skillPlay.resume(helper);
         render();
@@ -412,11 +430,13 @@ function renderSkillHelper(p, kind, s) {
     return;
   }
   const modes = el("div", undefined, "actions communication-modes");
+  // A button for each way to answer.
   for (const [id, label] of [
     ["choice", "Choose an activity reply"],
     ["text", "Write an activity reply"],
     ["aac", "Build an activity AAC sentence"]
   ]) {
+    /** Answers this way from now on. */
     const b = button(label, () => {
       helperMethod = id;
       render();
@@ -457,6 +477,7 @@ function renderSkillHelper(p, kind, s) {
     input.value = helperText;
     const submit = button("Send activity reply", () => send(helperText, "text"), "primary");
     submit.disabled = !helperText.trim();
+    /** Keeps what is typed; Send works once something is there. */
     input.addEventListener("input", () => {
       helperText = input.value;
       submit.disabled = !helperText.trim();
@@ -465,12 +486,14 @@ function renderSkillHelper(p, kind, s) {
   }
   if (helperMethod === "aac") {
     const groups = el("div", undefined, "actions");
+    // A button for each group of words.
     for (const [id, label] of [
       ["all", "All activity words"],
       ["context", "Activity words"],
       ["repair", "Activity communication repair"],
       ["custom", "My activity words"]
     ]) {
+      /** Shows the words of this group. */
       const b = button(label, () => {
         helperGroup = id;
         render();
@@ -486,24 +509,29 @@ function renderSkillHelper(p, kind, s) {
     const board = el("div", undefined, "board symbol-board"),
       submit = button("Communicate activity AAC sentence", () => send(helperTokens.join(" "), "aac"), "primary"),
       speak = button("Speak activity sentence", () => practiceAudio.readText(helperTokens.join(" "))),
+      /** Takes the last word off. */
       undo = button("Undo activity word", () => {
         helperTokens = helperTokens.slice(0, -1);
         sync();
       }),
+      /** Empties the sentence. */
       clear = button("Clear activity sentence", () => {
         helperTokens = [];
         sync();
       });
     speak.dataset.explicitAudio = "true";
+    /** Shows the sentence and turns its buttons on or off. */
     function sync() {
       message.textContent = helperTokens.join(" ") || "Your message is empty.";
       practiceUI.syncMessage(helperTokens, helperTokens.join(" "), { undo, send: submit, speak });
     }
+    // A button for each word in the group shown.
     for (const [word, symbol] of helperGroup === "context"
       ? skillPlay.vocabulary(kind, s.id, s)
       : helperGroup === "repair"
         ? characterKit.vocabulary()
         : activityKit.board(helperGroup, helperWords)) {
+      /** Adds the word, up to 24. */
       const b = button(word, () => {
         if (helperTokens.length < 24) {
           helperTokens = [...helperTokens, word];
@@ -517,6 +545,7 @@ function renderSkillHelper(p, kind, s) {
       b.dataset.scan = "true";
       board.append(b);
     }
+    // Switch scanning stops on each of these.
     for (const b of [undo, clear, speak, submit]) b.dataset.scan = "true";
     section.append(board, undo, clear, speak, submit);
     const scan = el("div", undefined, "actions");
@@ -531,6 +560,7 @@ function renderSkillHelper(p, kind, s) {
     section.append(
       label,
       input,
+      /** Adds my own word, or says why it can't be added. */
       button("Add activity word", () => {
         try {
           helperWords = activityKit.addCustom(helperWords, input.value);
