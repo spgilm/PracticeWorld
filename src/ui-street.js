@@ -25,6 +25,7 @@ const streetNow = () => {
 /** An svg element with its attributes. */
 const svgNode = (tag, attrs = {}, html = "") => {
   const n = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  // Each attribute of the element.
   for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
   n.innerHTML = html;
   return n;
@@ -60,11 +61,13 @@ function openStreet(at) {
       return;
     }
     const now = trail[0],
+      /** On to the next clue. */
       next = () => {
         trail = trail.slice(1);
         clue();
         (hunt.querySelector("button") || info.querySelector("h3")).focus();
       },
+      /** Stops following clues. */
       stop = button("Stop the clues", () => {
         trail = null;
         clue();
@@ -77,6 +80,7 @@ function openStreet(at) {
       hunt.replaceChildren(
         el("p", "Clue: " + now.clue),
         near,
+        /** Says what the place in the clue is near. */
         button("Tell me what it’s near", () => {
           near.textContent = now.near;
         }),
@@ -102,6 +106,7 @@ function openStreet(at) {
   // Out walking: the people whose day has them on the street now, between the doors.
   const out = townPeople.at("street", now.phase),
     spots = out.map((name, i) => ({ name, door: (i * 7 + day) % S.doors.length }));
+  /** A person's figure with the mouth closed, for walking down the street. */
   const body = (name, doing) => {
     const p = characterIllustration(name, "listening", undefined, undefined, doing);
     p.querySelectorAll(".avatar-mouth-open").forEach(n => n.remove());
@@ -122,6 +127,7 @@ function openStreet(at) {
   /** Moves the street so the person stays in view. The hills move less, for depth. */
   const place = () => {
     const cam = S.camera(streetState, W);
+    // Draws each block of the street that can be seen.
     for (const b of S.inView(streetState, W)) block(b);
     near.style.transform = "translateX(" + -cam + "px)";
     hills.style.transform = "translateX(" + -cam * 0.3 + "px)";
@@ -158,12 +164,14 @@ function openStreet(at) {
     if (who.length)
       lines.push(el("p", (who.length > 1 ? who.slice(0, -1).join(", ") + " and " + who.at(-1) + " are" : who[0] + " is") + " here now."));
     if (!open) lines.push(el("p", "It’s closed at this hour. You can still go in to practice.", "vs-note"));
+    // For each person nearby, a Say hi button and what they say back.
     for (const name of near) {
       const box = el("div", undefined, "street-hello"),
         say = el("p", undefined, "street-says");
       say.setAttribute("role", "status");
       box.append(
         el("strong", name + " is walking by."),
+        /** Says hi. They answer with words that fit the time, the weather and any event. */
         button("Say hi to " + name, () => {
           const [a, b] = townPeople.greeting(name, { phase: now.phase, weather: now.weather.id, event: now.event }, day);
           say.textContent = name + " says, “" + a + " " + b + "”";
@@ -185,8 +193,10 @@ function openStreet(at) {
   controls.setAttribute("aria-label", "Walk");
   const doors = el("div", undefined, "street-door-list");
   list.append(el("summary", "All the doors"), doors);
+  // A button for each door on the street.
   for (const d of S.doors)
     doors.append(
+      /** Walks to this door. */
       button(d.name, () => {
         step(s => S.goTo(s, d.id), true);
         view.scrollIntoView?.({ block: "nearest" });
@@ -195,13 +205,16 @@ function openStreet(at) {
   const sky = el("p", now.weather.pic + " " + now.weather.say + " ", "street-sky"),
     tools = el("div", undefined, "day-actions");
   tools.append(
+    /** Opens the packing game for today's weather. */
     button("What should I bring?", () =>
+      /** The player carries what was packed. */
       openPacking(now.weather, thing => {
         packed = thing || "";
         streetState = { ...streetState, packed };
         me.innerHTML = '<g transform="translate(0 132) scale(.27)">' + body("Player", packed || undefined) + "</g>";
       })
     ),
+    /** Starts a trail of clues to follow. */
     button("Follow some clues", () => {
       trail = S.trail(streetState, Math.floor(Math.random() * S.clues.length));
       clue();
@@ -215,6 +228,7 @@ function openStreet(at) {
   scene.append(sky, view, controls);
   words.append(hunt, info, list, tools);
   dialog.append(page);
+  /** The left and right arrows walk along the street, unless typing or holding a key like Ctrl. */
   dialog.addEventListener("keydown", e => {
     if (
       e.target.closest("input,select,textarea,.sort-items") ||
@@ -230,6 +244,7 @@ function openStreet(at) {
   soundFx.ambient("street", { recipe: placeSounds.recipe(now.weather.id === "rain" ? "rain" : "street") });
   dialog.addEventListener(
     "close",
+    /** Closing stops reading aloud and the street sounds. */
     () => {
       stopSpeech();
       soundFx.stopAmbient();
@@ -252,6 +267,7 @@ function openPacking(kind, done) {
       el("p", "A change of plan keeps you safe. Call the place, and pick another day."),
       button(
         "Stay in today",
+        /** Closes without packing anything. */
         () => {
           done?.(null);
           dialog.close();
@@ -263,12 +279,14 @@ function openPacking(kind, done) {
   }
   dialog.append(host, say);
   sortBoard(host, townWeather.bring(kind), {
+    /** Says something in the packing game. */
     tell: t => {
       say.textContent = t;
     },
     itemsLabel: "Things",
     binsLabel: "Bring or leave",
     done: "You’re ready to go.",
+    /** Packed: says whether it fits the weather, and offers Go outside. */
     onDone: () => {
       done?.(townWeather.holds(kind));
       dialog.append(button("Go outside", () => dialog.close(), "vs-primary"));
@@ -294,12 +312,14 @@ function openTownMap(from) {
     phase = practiceSky.now().phase;
   /** The roads between the places on the map, as SVG lines. */
   function roads() {
+    /** Where a place is on the map, in pixels. */
     const at = i => {
         const p = M.place(i);
         return [p.x * 7.2, p.y * 4.8];
       },
       n = S.doors.length;
     let main = "";
+    // The main road through every place in order, curving round at the end of each row.
     for (let i = 0; i < n; i++) {
       const [x, y] = at(i);
       main += i
@@ -309,7 +329,9 @@ function openTownMap(from) {
         : "M" + x + " " + y;
     }
     let cross = "";
+    // Short cuts between places that are not next to each other.
     for (let i = 0; i < n; i++)
+      // Each place this one connects to.
       for (const j of M.next(i))
         if (j > i + 1) {
           const [x, y] = at(i),
@@ -382,6 +404,7 @@ function openTownMap(from) {
       ways = el("div", undefined, "lesson-choices"),
       count = globalThis.storyList?.groups[id]?.length || 0;
     h.tabIndex = -1;
+    // A button for each way to get there: walk, bus or ride, with how long it takes.
     for (const o of M.options(here, id))
       ways.append(
         button(
@@ -416,6 +439,7 @@ function openTownMap(from) {
       h = el("h3", "By bus to " + M.the(id)),
       ol = el("ol");
     h.tabIndex = -1;
+    // Each step of taking the bus.
     for (const t of [
       "Walk to the stop. " + o.text.split(". ")[0] + ".",
       "Check the number on the bus.",
@@ -467,6 +491,7 @@ function openMapApp(from = "home", to) {
   }
   /** The route as a line on the map, with a dot for where the person is. */
   function line(path, at) {
+    /** Each place along the way, as a point on the map. */
     const pts = path.map(id => {
         const p = M.place(M.index(id));
         return p.x * 7.2 + "," + p.y * 4.8;
@@ -511,12 +536,14 @@ function openMapApp(from = "home", to) {
         all = el("details"),
         ol = el("ol");
       h.tabIndex = -1;
+      // Each step, as a list.
       for (const x of steps) ol.append(el("li", x.text));
       all.append(el("summary", "All the steps as a list"), ol);
       if (end)
         nav.append(
           button(
             "Go in",
+            /** Closes the map and goes in the door at the end. */
             () => {
               dialog.close();
               streetState = S.goTo(streetState || S.start(), goal);
@@ -524,6 +551,7 @@ function openMapApp(from = "home", to) {
             },
             "vs-primary"
           ),
+          /** Picks another place to go from here. */
           button("Go somewhere else", () => {
             from = goal;
             pick();
@@ -533,6 +561,7 @@ function openMapApp(from = "home", to) {
         nav.append(
           button(
             "I walked there",
+            /** Walked to the next place. On the first step, a wrong turn shows the dot leaving the line. */
             () => {
               here = s.at;
               if (at === 0 && wrong && wrong.at !== s.at) return lost(goal, wrong);
@@ -566,6 +595,7 @@ function openMapApp(from = "home", to) {
       button("Stop and look at the map", () => follow(goal, wrong.at, false), "lesson-answer"),
       button(
         "Ask someone the way",
+        /** Someone says where this is. */
         () => {
           say.textContent = "“You’re at " + M.the(wrong.at) + ",” they say. Now press “Stop and look at the map” for the new way.";
         },
@@ -573,6 +603,7 @@ function openMapApp(from = "home", to) {
       ),
       button(
         "Keep going",
+        /** Keeping on is not a good idea. */
         () => {
           say.textContent = "The dot gets farther from the line. Stopping is a good idea.";
         },
@@ -591,6 +622,7 @@ function openMapApp(from = "home", to) {
   }
   /** A pretend "Share where I am" button. */
   const share = () => {
+    /** Shares where I am with someone I trust, or stops. All pretend. */
     const b = button(shared ? "Stop sharing where I am" : "Share where I am with someone I trust", () => {
         shared = !shared;
         b.textContent = shared ? "Stop sharing where I am" : "Share where I am with someone I trust";
@@ -625,24 +657,30 @@ function openRideBooking() {
       back = el("select"),
       bl = el("label", "A ride home at", "vs-field");
     h.tabIndex = -1;
+    // Each place, as a choice in the menu.
     for (const [id, name] of R.places) to.append(new Option(name, id));
     to.value = place;
+    /** Remembers where the ride goes. */
     to.onchange = () => {
       place = to.value;
     };
+    // A time every half hour from 8 AM to 5 PM.
     for (let m = 480; m <= 1020; m += 30) when.append(new Option(R.clock(m), String(m)));
     when.value = String(arrive);
     // 533: the ride home is booked too, as a ride of its own.
     const homeTimes = () => {
       back.replaceChildren(new Option("No ride home", ""));
+      // A ride home from an hour later until 8 PM.
       for (let m = arrive + 60; m <= 1200; m += 30) back.append(new Option(R.clock(m), String(m)));
       back.value = home && home >= arrive + 60 ? String(home) : "";
       home = back.value ? Number(back.value) : null;
     };
+    /** Changes when to arrive, and the times for the ride home. */
     when.onchange = () => {
       arrive = Number(when.value);
       homeTimes();
     };
+    /** Changes the ride home, or none. */
     back.onchange = () => {
       home = back.value ? Number(back.value) : null;
     };
@@ -660,6 +698,7 @@ function openRideBooking() {
         "What I need",
         R.needs,
         () => needs,
+        /** Picks this need, or takes it back. */
         id => {
           needs = needs.includes(id) ? needs.filter(x => x !== id) : [...needs, id];
         },
@@ -730,6 +769,7 @@ function openRideBooking() {
       parts.push(back);
     }
     if (there)
+      // A button for each question about the ride, with its answer.
       for (const [label, late] of [
         [
           "When do I go to the door?",
@@ -741,6 +781,7 @@ function openRideBooking() {
         picks.append(
           button(
             label,
+            /** Shows the answer. */
             () => {
               out.textContent = late();
             },
@@ -753,6 +794,7 @@ function openRideBooking() {
       out,
       button("Print it", () => printSheet("My ride", [...card.cloneNode(true).children])),
       ...(there && home !== null ? [button("Cancel only the ride there", () => booked(added, false))] : []),
+      /** Cancels the ride. */
       button("Cancel the ride", () => {
         const top = el("h3", "Canceled");
         top.tabIndex = -1;

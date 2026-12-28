@@ -4,6 +4,7 @@ function showCardBig(title, lines, back) {
   const dialog = dayWorkspace.open(title),
     box = el("div", undefined, "big-card");
   dialog.classList.add("lessons", "show-card");
+  // Each line: a sentence, or a group with its own heading.
   for (const line of lines)
     box.append(
       typeof line === "string"
@@ -13,6 +14,7 @@ function showCardBig(title, lines, back) {
             const s = el("section"),
               ul = el("ul");
             s.append(el("h3", line.name));
+            // Each line of the group.
             for (const i of line.items) ul.append(el("li", i));
             s.append(ul);
             return s;
@@ -76,10 +78,12 @@ function openBodyMap() {
     out.setAttribute("role", "alert");
     box.append(el("summary", "Is it one of these?"));
     const list = el("div", undefined, "lesson-choices");
+    // A button for each sign that means get help now.
     for (const [, text] of B.urgent)
       list.append(
         button(
           text,
+          /** Says to get help now, and reads it aloud. */
           () => {
             out.textContent = B.hurry;
             practiceAudio.readText(text + ". " + B.hurry);
@@ -96,6 +100,7 @@ function openBodyMap() {
       picture = el("div", undefined, "body-frame"),
       list = el("div", undefined, "body-list");
     h.tabIndex = -1;
+    /** Chooses where it hurts and goes on. */
     const pick = id => {
       card.area = id;
       more();
@@ -136,13 +141,16 @@ function openBodyMap() {
       both,
       // Pointing isn't the only answer, and not answering is one, too (item 370).
       el("h4", "Or say it another way"),
+      /** A button for each other card to show. */
       (() => {
         const box = el("div", undefined, "day-actions");
+        // Each other card, shown big.
         for (const [name, lines] of B.other) box.append(button(name, () => showCardBig("Show this card", lines)));
         return box;
       })(),
       ...(kept
         ? [
+            /** Opens the card kept on this device. */
             button("Open the card I kept", () => {
               card = { ...kept };
               show();
@@ -166,6 +174,7 @@ function openBodyMap() {
     ];
     const alarm = el("p", undefined, "urgent-now");
     alarm.setAttribute("role", "alert");
+    /** Shows get help now when the card says it is urgent. */
     const warn = () => {
       alarm.textContent = B.isUrgent(card) ? B.hurry : "";
     };
@@ -177,6 +186,7 @@ function openBodyMap() {
         "How it feels",
         B.feels,
         () => card.feels,
+        /** Picks how it feels, or takes it back. Up to three. */
         v => {
           card.feels = card.feels.includes(v) ? card.feels.filter(x => x !== v) : [...card.feels, v].slice(-3);
         },
@@ -198,6 +208,7 @@ function openBodyMap() {
       h = el("h3", "My card"),
       box = el("div", undefined, "big-card");
     h.tabIndex = -1;
+    // Each line of the card.
     for (const l of lines) box.append(el("p", l));
     const note = el("p", undefined, "vs-note");
     note.setAttribute("role", "status");
@@ -206,6 +217,7 @@ function openBodyMap() {
       button("Show it big", () => showCardBig("It hurts here", lines), "vs-primary"),
       button("Read aloud", () => practiceAudio.readText(lines.join(" "))),
       button("Print it", () => printSheet("It hurts here", [...box.cloneNode(true).children])),
+      /** Keeps the card on this device. */
       button("Keep this", () => {
         try {
           localStorage.setItem(B.KEY, JSON.stringify(card));
@@ -215,6 +227,7 @@ function openBodyMap() {
         }
       }),
       button("Change it", more),
+      /** Starts the card again and forgets the one kept. */
       button("Start again", () => {
         card = B.clean(null);
         try {
@@ -242,6 +255,7 @@ function openHealthCards(which = "visit") {
     dialog = dayWorkspace.open("My health cards"),
     page = el("div");
   dialog.classList.add("lessons", "health-cards");
+  /** The visit and hospital cards, as saved on this device. */
   let data = (() => {
     try {
       return H.clean(JSON.parse(localStorage.getItem(H.KEY) || "null"));
@@ -272,6 +286,7 @@ function openHealthCards(which = "visit") {
   /** One card as questions to answer. Every one can be skipped. */
   function draw(id) {
     const c = H.cards[id],
+      /** Each question on the card: picks, my own words, and a way to clear it. */
       fields = c.fields.map(f => {
         const v = data[id][f.id],
           box = el("fieldset", undefined, "card-field"),
@@ -280,6 +295,7 @@ function openHealthCards(which = "visit") {
         box.append(el("legend", f.name));
         own.maxLength = H.TEXT;
         own.value = v.own;
+        /** Saves my own words as they are typed. */
         own.oninput = () => {
           v.own = own.value;
           save();
@@ -292,6 +308,7 @@ function openHealthCards(which = "visit") {
           save();
           draw(id);
           page.querySelector('[data-clear="' + f.id + '"]')?.focus();
+          /** Puts this part back. */
           undoNote("“" + f.name + "” was cleared.", () => {
             data[id][f.id] = old;
             save();
@@ -305,6 +322,7 @@ function openHealthCards(which = "visit") {
             f.name,
             f.picks.map(p => [p, p]),
             () => v.picks,
+            /** Picks this, or takes it back. */
             p => {
               v.picks = v.picks.includes(p) ? v.picks.filter(x => x !== p) : [...v.picks, p];
               save();
@@ -338,10 +356,12 @@ function openHealthCards(which = "visit") {
         ready(lines =>
           printSheet(
             c.title,
+            /** Each part of the card, for printing. */
             lines.map(l => {
               const s = el("section", undefined, "card-print"),
                 ul = el("ul");
               s.append(el("h2", l.name));
+              // Each line of this part.
               for (const i of l.items) ul.append(el("li", i));
               s.append(ul);
               return s;
@@ -349,12 +369,14 @@ function openHealthCards(which = "visit") {
           )
         )
       ),
+      /** Clears the whole card, with Undo. */
       button("Clear this card", () => {
         const old = data[id];
         data[id] = H.clean(null)[id];
         save();
         draw(id);
         page.querySelector("button")?.focus();
+        /** Puts the card back. */
         undoNote("The card was cleared.", () => {
           data[id] = old;
           save();
@@ -388,12 +410,15 @@ function openFoodLabels() {
     const grid = el("div", undefined, "label-shelf"),
       pick = el("select"),
       label = el("label", "Practice looking for", "vs-field");
+    // Each allergy, as a choice in the menu.
     for (const [id, name] of F.allergies) pick.append(new Option(name, id));
     pick.value = mine;
+    /** Remembers my allergy for the labels. */
     pick.onchange = () => {
       mine = pick.value;
     };
     label.append(pick);
+    // A button for each food.
     for (const f of F.foods) {
       const b = button("", () => read(f), "label-food");
       b.dataset.food = f.id;
@@ -417,6 +442,7 @@ function openFoodLabels() {
       say = el("p", undefined, "task-say");
     h.tabIndex = -1;
     say.setAttribute("role", "status");
+    // Each line of the label: what is in it, what it contains, and more.
     for (const [a, b] of [
       ["What’s in it", f.inside],
       ["Contains", f.has.length ? names(f.has) : "None of the foods people are often allergic to"],
@@ -438,6 +464,7 @@ function openFoodLabels() {
       // The right answer isn't always first.
       const order = q.answers.map((_, i) => i);
       if ((at + f.name.length) % 2 && q.answers.length > 2) order.reverse();
+      // A button for each answer, not always in the same order.
       for (const i of order)
         picks.append(
           button(
@@ -446,6 +473,7 @@ function openFoodLabels() {
             () => {
               say.textContent = (i === q.right ? "Yes. " : "Look again. ") + q.why;
               if (i !== q.right) return;
+              // Once right, no other answer can be pressed.
               for (const b of picks.children) b.disabled = true;
               at++;
               const next = button(
@@ -486,6 +514,7 @@ function openCalmPlan() {
   dialog.append(page);
   let plan = C.load(localStorage),
     at = 0;
+  /** Saves the calm plan, or says the browser isn't saving. */
   const save = () => {
     if (!C.save(localStorage, plan)) announce("This browser is not saving right now.");
   };
@@ -493,6 +522,7 @@ function openCalmPlan() {
   const needNow = () => {
     const box = el("details", undefined, "urgent-box"),
       ol = el("ol");
+    // Each step to take right away.
     for (const s of C.now.steps) ol.append(el("li", s));
     box.append(
       el("summary", C.now.ask),
@@ -514,12 +544,14 @@ function openCalmPlan() {
     h.tabIndex = -1;
     own.maxLength = C.TEXT;
     own.value = v.own;
+    /** Saves my own words as they are typed. */
     own.oninput = () => {
       v.own = own.value;
       next.textContent = forward();
       save();
     };
     label.append(own);
+    /** Back one part. */
     const back = button("Back", () => {
       at--;
       draw();
@@ -528,6 +560,7 @@ function openCalmPlan() {
     back.disabled = !at;
     const next = button(
       forward(),
+      /** On to the next part, or to the plan after the last. */
       () => {
         if (at < 3) {
           at++;
@@ -545,6 +578,7 @@ function openCalmPlan() {
         p.name,
         p.picks.map(([pic, t]) => [t, t, pic]),
         () => v.picks,
+        /** Picks this, or takes it back. Up to six. */
         t => {
           v.picks = v.picks.includes(t) ? v.picks.filter(x => x !== t) : [...v.picks, t].slice(-6);
           next.textContent = forward();
@@ -595,10 +629,12 @@ function openCalmPlan() {
       tools = el("div", undefined, "day-actions"),
       stories = el("div", undefined, "day-actions");
     h.tabIndex = -1;
+    // Each part of the plan, with its picks.
     for (const l of lines) {
       const s = el("section"),
         ul = el("ul");
       s.append(el("h4", l.name));
+      // Each pick in this part.
       for (const i of l.items) ul.append(el("li", i));
       s.append(ul);
       box.append(s);
@@ -607,16 +643,20 @@ function openCalmPlan() {
     tools.append(
       ...(C.ideas(plan).length ? [button("I’d like to use it now", () => use(), "vs-primary")] : []),
       button("Show it big", () => showCardBig("My calm plan", lines), "vs-primary"),
+      /** Prints the plan small enough for a wallet. */
       button("Print a wallet card", () => {
         const w = el("div", undefined, "wallet-card calm-wallet");
+        // Every part of the plan, on the wallet card.
         for (const c of box.cloneNode(true).children) w.append(c.cloneNode(true));
         printSheet("My calm plan", [w]);
       }),
+      /** Changes the plan, from the first part. */
       button("Change it", () => {
         at = 0;
         draw();
         h2();
       }),
+      /** Clears the plan, with Undo. */
       button("Clear it", () => {
         const old = plan;
         plan = C.clean(null);
@@ -624,6 +664,7 @@ function openCalmPlan() {
         at = 0;
         draw();
         h2();
+        /** Puts the plan back. */
         undoNote("The plan was cleared.", () => {
           plan = old;
           save();
@@ -675,6 +716,7 @@ function openWindDown() {
     const li = el("li"),
       b = button(
         "",
+        /** Marks steps done up to this one, or takes this one back. */
         () => {
           done = done === i + 1 ? i : i + 1;
           draw();
@@ -686,6 +728,7 @@ function openWindDown() {
     row.append(li);
   });
   tools.append(
+    /** Puts the five steps on My day as a routine. */
     button("Add these five steps to My day", () => {
       try {
         dayWorkspace.addCustom(
