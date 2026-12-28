@@ -174,3 +174,8 @@ a{color:var(--look-main)}
  border-radius:6px var(--look-radius) var(--look-radius) 6px;
 }
 .player-role{background:var(--look-main-soft);color:var(--look-ink);border-left-color:var(--look-main);border-radius:6px var(--look-radius) var(--look-radius) 6px}
+
+/* ---- One scroll bar per window ----
+   A conversation grows down its window, and ui-talk.js scrolls the newest line into view. A list that scrolled by itself
+   inside the window was a second scroll bar with nothing in it to reach by keyboard (axe: scrollable-region-focusable). */
+.chat-log{max-height:none;overflow:visible}

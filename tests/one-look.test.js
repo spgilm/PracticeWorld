@@ -115,3 +115,10 @@ test("a chip with one short word is still big enough to press",()=>{
   const chip=rules.find(([s])=>s===".pick-chip");
   assert.match(chip[1],/min-width:48px/);
 });
+
+test("a conversation has no scroll bar of its own inside its window",()=>{
+  // The bus conversation with pictures grew past the old 22rem cap and became a scroll box nothing could focus.
+  const log=rules.find(([s])=>s===".chat-log");
+  assert.match(log[1],/max-height:none/);
+  assert.match(log[1],/overflow:visible/);
+});
