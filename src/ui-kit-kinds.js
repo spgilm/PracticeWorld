@@ -17,6 +17,7 @@ function kitSorting({ K, load, keep, actions, screen, live, finish, decide }) {
       said = live();
     words.append(el("p", kit.about), host, said);
     sortBoard(host, K.board(kit), {
+      /** Says something below the sorting board. */
       tell: text => {
         said.textContent = text;
       },
@@ -43,6 +44,7 @@ function kitSorting({ K, load, keep, actions, screen, live, finish, decide }) {
     const { h, words } = screen(kit, kit.title),
       list = el("ul", undefined, "kit-rows"),
       kept = JSON.stringify(load()[kit.id]) === JSON.stringify(K.clean({ [kit.id]: where }, [kit])[kit.id]);
+    // A row for each thing placed: where it is, and a button to move it.
     for (const [id, label, pic] of kit.items) {
       const bin = K.find(kit.bins, where[id]);
       if (!bin) continue;
@@ -61,6 +63,7 @@ function kitSorting({ K, load, keep, actions, screen, live, finish, decide }) {
           "Places",
           kit.bins,
           () => [where[id]],
+          /** Moves the thing to this place, saving it if the list is kept, and shows the list again. */
           bin => {
             const now = { ...where, [id]: bin };
             if (load()[kit.id]) keep(kit.id, now);
@@ -77,20 +80,25 @@ function kitSorting({ K, load, keep, actions, screen, live, finish, decide }) {
       actions(
         kept
           ? button("Forget this list", () => {
+              // Stops keeping the list.
               keep(kit.id, null);
               placed(kit, where);
               announce("The list is no longer kept.");
             })
           : button("Keep it on this device", () => {
+              // Keeps the list on this device.
               if (keep(kit.id, where)) announce("Kept on this device.");
               placed(kit, where);
             }),
         kit.then && button("What if I can’t find something?", () => decide(kit, kit.then, () => placed(kit, where)), "vs-primary"),
+        /** Prints where each thing goes. */
         button("Print", () => {
           const ul = el("ul");
+          // Each thing placed, and where.
           for (const [id, label] of kit.items) if (where[id]) ul.append(el("li", label + ": " + K.find(kit.bins, where[id])[1]));
           printSheet(kit.title, [ul]);
         }),
+        /** Starts the sorting again. */
         button("Start over", () => {
           sort.fresh = true;
           sort(kit);
@@ -116,9 +124,11 @@ function kitReading({ K, actions, screen, note, live, finish, decide }) {
     paper.setAttribute("role", "group");
     paper.setAttribute("aria-label", kit.paper.title);
     paper.append(el("strong", kit.paper.title, "kit-paper-title"));
+    // A button for each line of the paper, to tap when it answers the question.
     for (const [id, left, right] of kit.paper.lines) {
       const line = button(
         "",
+        /** Checks the line tapped. A right one moves on to the next question; the last one ends it. */
         () => {
           if (done) return;
           const r = K.tap(kit, at, id);
@@ -135,6 +145,7 @@ function kitReading({ K, actions, screen, note, live, finish, decide }) {
       line.append(el("span", left), ...(right ? [el("span", right)] : []));
       paper.append(line);
     }
+    /** Shows which question this is, and what it asks. */
     const show = () => {
       ask.textContent = at + 1 + " of " + kit.tasks.length + ": " + kit.tasks[at].ask;
     };
@@ -152,6 +163,7 @@ function kitReading({ K, actions, screen, note, live, finish, decide }) {
       nav.firstChild.focus();
     }
     nav.append(
+      /** Points to the line that answers the question, and says it. */
       button("Show me", () => {
         const line = paper.querySelector('[data-line="' + kit.tasks[at].ok[0] + '"]');
         line.focus();
@@ -169,6 +181,7 @@ function kitReading({ K, actions, screen, note, live, finish, decide }) {
 
 /** Make something of your own, one part at a time, and get it as a card to keep, print or read aloud. */
 function kitMaking({ K, load, keep, actions, screen, note, live, sources, decide }) {
+  /** Opens a card kept before, or starts making a new one. */
   function make(kit) {
     const saved = kit.keep && load()[kit.id];
     if (saved && !make.fresh) return card(kit, saved);
@@ -181,6 +194,7 @@ function kitMaking({ K, load, keep, actions, screen, note, live, sources, decide
       { h, words } = screen(kit, at + 1 + " of " + kit.parts.length + ": " + p.name),
       last = at === kit.parts.length - 1,
       next = button("", () => (last ? card(kit, picks) : part(kit, picks, at + 1)), "vs-primary");
+    /** Next says See my card on the last part, and Skip when nothing is picked. */
     const label = () => {
       next.textContent = last ? "See my card" : picks[p.id].length ? "Next" : "Skip this part";
     };
@@ -192,6 +206,7 @@ function kitMaking({ K, load, keep, actions, screen, note, live, sources, decide
         p.name,
         p.options,
         () => picks[p.id],
+        /** Picks this, or takes it back. A full part says so. */
         id => {
           const before = picks;
           picks = K.pick(kit, picks, p.id, id);
@@ -211,12 +226,15 @@ function kitMaking({ K, load, keep, actions, screen, note, live, sources, decide
       rows = K.lines(kit, picks),
       twist = K.change(kit, picks),
       kept = JSON.stringify(load()[kit.id]) === JSON.stringify(K.clean({ [kit.id]: picks }, [kit])[kit.id]);
+    // A part of the card for each row, with what was picked.
     for (const row of rows) {
       const part = el("section"),
         ul = el("ul", undefined, "kit-rows");
       part.append(el("h4", row.name), ul);
+      // Each thing picked, with a button to take it off.
       for (const item of row.items) {
         const li = el("li"),
+          /** Takes this off the card. */
           off = button("Take off", () => {
             card(kit, { ...picks, [row.id]: picks[row.id].filter(id => id !== item.id) });
             announce(item.text + " is off.");
@@ -232,6 +250,7 @@ function kitMaking({ K, load, keep, actions, screen, note, live, sources, decide
     const beside = notes.length ? el("section", undefined, "kit-notes") : null;
     if (beside) {
       const ul = el("ul");
+      // Each note for now.
       for (const n of notes) ul.append(el("li", n));
       beside.append(el("h4", "For now"), ul);
     }
@@ -239,8 +258,10 @@ function kitMaking({ K, load, keep, actions, screen, note, live, sources, decide
       asking = open.length ? el("section", undefined, "kit-asks") : null;
     if (asking) {
       asking.append(el("h4", "Something comes up"));
+      // A button for each thing that comes up, which asks a question and changes the card.
       for (const ask of open)
         asking.append(
+          /** Asks about it, and changes the card with the answer. */
           button(ask.label, () =>
             decide(kit, ask, choice => card(kit, K.settle(kit, picks, choice), choice.say, choice.note ? [...notes, choice.note] : notes))
           )
@@ -260,12 +281,15 @@ function kitMaking({ K, load, keep, actions, screen, note, live, sources, decide
         button("Change my card", () => part(kit, picks, 0)),
         rows.length && authoredLineButton("Read aloud", text),
         rows.length &&
+          /** Prints the card. */
           button("Print", () => {
             printSheet(
               kit.card || kit.title,
+              /** One row of the card, for printing. */
               rows.map(r => {
                 const s = el("section"),
                   ul = el("ul");
+                // Each thing in the row.
                 for (const i of r.items) ul.append(el("li", i.text));
                 s.append(el("h2", r.name), ul);
                 return s;
@@ -276,14 +300,17 @@ function kitMaking({ K, load, keep, actions, screen, note, live, sources, decide
           rows.length &&
           (kept
             ? button("Forget this card", () => {
+                // Stops keeping the card.
                 keep(kit.id, null);
                 card(kit, picks);
                 announce("The card is no longer kept.");
               })
             : button("Keep it on this device", () => {
+                // Keeps the card on this device.
                 if (keep(kit.id, picks)) announce("Kept on this device.");
                 card(kit, picks);
               })),
+        /** Makes a new card from the beginning. */
         button("Start over", () => {
           make.fresh = true;
           make(kit);
@@ -309,6 +336,7 @@ function kitComparing({ K, page, head, actions, menu, screen, finish }) {
         "What matters to me",
         kit.matters,
         () => matters,
+        /** Picks this, or takes it back. */
         id => {
           matters = matters.includes(id) ? matters.filter(x => x !== id) : [...matters, id];
         },
@@ -323,6 +351,7 @@ function kitComparing({ K, page, head, actions, menu, screen, finish }) {
   function factList(kit, matters, option, twist) {
     const dl = el("dl", undefined, "shop-facts"),
       facts = K.facts(option, twist);
+    // Each thing that matters, with the answer for this option and why.
     for (const [id, name, pic] of K.rows(kit, matters)) {
       const [answer, why] = facts[id];
       dl.append(el("dt", pic + " " + name), el("dd", K.WORDS[answer] + ". " + why));
@@ -355,6 +384,7 @@ function kitComparing({ K, page, head, actions, menu, screen, finish }) {
     const h = head(about ? "Something changed" : "Side by side"),
       grid = el("div", undefined, "kit-compare"),
       picks = actions();
+    // A column for each option, with its facts and a button to pick it.
     for (const option of kit.options) {
       const box = el("section", undefined, "kit-option");
       box.append(
@@ -365,6 +395,7 @@ function kitComparing({ K, page, head, actions, menu, screen, finish }) {
       grid.append(box);
       picks.append(button("I pick " + option.name, () => picked(option)));
     }
+    /** Picking an option may bring a change to think about; otherwise it ends. */
     function picked(option) {
       const change = !twist && kit.twists?.[option.id];
       if (change) side(kit, matters, { ...change, id: option.id }, change.text);
@@ -381,8 +412,10 @@ function kitComparing({ K, page, head, actions, menu, screen, finish }) {
       ...(kit.questions && !about
         ? [
             el("h4", "Good things to ask"),
+            /** The questions to ask. */
             (() => {
               const ul = el("ul", undefined, "kit-questions");
+              // Each question.
               for (const q of kit.questions) ul.append(el("li", q));
               return ul;
             })()
@@ -399,12 +432,14 @@ function kitComparing({ K, page, head, actions, menu, screen, finish }) {
 
 /** One thing at a time, such as a shopping trip, with a list and pretend money. */
 function kitRounds({ K, actions, screen, live, finish }) {
+  /** Starts the rounds from the first. */
   function rounds(kit) {
     step(kit, K.begin(kit));
   }
   /** What is in the basket so far, with prices when the kit uses money. */
   function basket(kit, state) {
     const ul = el("ul", undefined, "kit-rows is-basket");
+    // Each thing in the basket, with its price when there is money.
     for (const item of state.got) {
       const li = el("li");
       li.append(el("span", item.text), ...(kit.money ? [el("span", K.money(item.cost))] : []));
@@ -422,6 +457,7 @@ function kitRounds({ K, actions, screen, live, finish }) {
     round.choices.forEach((choice, i) => box.append(button(choice.label, () => step(kit, K.choose(kit, state, i)))));
     words.append(
       ...(state.said ? [live(state.said)] : [el("p", kit.about)]),
+      /** The round's question, with its picture. */
       (() => {
         const p = el("p", undefined, "kit-ask"),
           pic = el("span", round.pic, "pick-pic");
@@ -446,6 +482,7 @@ function kitRounds({ K, actions, screen, live, finish }) {
       const li = el("li");
       li.append(el("span", item.text), ...(kit.money ? [el("span", K.money(item.cost))] : []));
       if (kit.money) {
+        /** Puts this thing back on the shelf. */
         const back = button("Give back", () => {
           total(kit, { ...K.giveBack(state, i), said: "" });
           announce(item.text + " is back on the shelf.");
@@ -475,6 +512,7 @@ function kitRounds({ K, actions, screen, live, finish }) {
 
 /** Fix a full day: things with a time, some of them at the same time. */
 function kitDay({ K, actions, screen, finish }) {
+  /** Starts the day as the kit has it. */
   function day(kit) {
     plan(kit, kit.items);
   }
@@ -484,6 +522,7 @@ function kitDay({ K, actions, screen, finish }) {
       list = el("ol", undefined, "kit-day"),
       both = K.clashes(items),
       name = id => K.find(items, id).text;
+    // Each thing on the day, in time order, marked when it clashes with another.
     for (const item of K.sorted(items)) {
       const others = both.filter(pair => pair.includes(item.id)).map(pair => name(pair.find(id => id !== item.id))),
         li = el("li", undefined, others.length ? "is-clash" : ""),
@@ -499,8 +538,10 @@ function kitDay({ K, actions, screen, finish }) {
       li.append(top);
       if (shown) {
         const box = actions();
+        // A button for each way to change this thing.
         for (const [action, label, value] of K.moves(item))
           box.append(
+            /** Changes it, says what that does, and says when nothing clashes any more. */
             button(label, () => {
               const next = K.adjust(items, item.id, action, value),
                 said = (item.notes?.[action] || "Okay.") + (K.clashes(next).length ? "" : " " + kit.done);
@@ -523,6 +564,7 @@ function kitDay({ K, actions, screen, finish }) {
         !items.some(x => x.id === "rest") &&
           free !== null &&
           !both.length &&
+          /** Adds half an hour of rest in the free time. */
           button("Add a rest", () =>
             plan(kit, [...items, { id: "rest", text: "Rest", pic: "🛋️", at: free, len: 30, skip: true }], {
               said: "You have half an hour for yourself.",
@@ -546,6 +588,7 @@ function kitLab({ K, actions, screen, finish }) {
     const { h, words, scene } = screen(kit, kit.title),
       phone = el("div", undefined, "kit-phone"),
       box = el("div"),
+      /** Puts the pretend phone back as it was. */
       reset = button("Put it all back", () => {
         now = K.settings(kit);
         draw();
@@ -575,6 +618,7 @@ function kitLab({ K, actions, screen, finish }) {
     function draw() {
       box.replaceChildren(
         ...kit.controls.map(control => {
+          // A set of choices for each setting on the pretend phone.
           const part = el("fieldset", undefined, "card-field");
           part.append(
             el("legend", control.name),
@@ -582,6 +626,7 @@ function kitLab({ K, actions, screen, finish }) {
               control.name,
               control.options,
               () => [now[control.id]],
+              /** Changes this setting and shows the phone again. */
               value => {
                 now = K.setOne(kit, now, control.id, value);
                 show();
