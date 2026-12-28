@@ -1,3 +1,4 @@
+/** Activity rules reject unknown activities, empty or long messages and invalid actions. */
 const {test}=require("node:test"),assert=require("node:assert/strict"),A=require("../src/activities.js");
 for(const d of A.activities){
  const t=(s,type,id)=>A.transition(s,{type,id});

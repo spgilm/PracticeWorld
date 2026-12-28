@@ -35,6 +35,7 @@
     story.lines
       .slice()
       .sort((a, b) => taken(a) - taken(b))
+      /** One line between two steps, curved, and marked when it is on the path walked so far. */
       .forEach(line => {
         const from = at(line[0]),
           to = at(line[1]),
@@ -60,6 +61,7 @@
       shape.append(name);
     }
   }
+  /** Shows the current step: what it says, its choices and the ways each can go, with back one step, back to the start and a link to play it in the app. */
   function show(focus) {
     const here = path[path.length - 1],
       node = story.nodes[here[0]],
@@ -73,11 +75,13 @@
     panel.append(make("p", node.text, node.end ? "says-end" : "ask"));
     if (!node.end) {
       const list = make("ul", undefined, "picks");
+      /** One choice and the ways it can go. */
       node.choices.forEach(choice => {
         const item = make("li"),
           ways = make("div", undefined, "ways");
         item.append(make("strong", choice.label));
         if (choice.depends) item.append(make("p", "Only there because of something earlier.", "quiet"));
+        /** One way a choice can go, as a button that walks it. */
         choice.ways.forEach((way, i) => {
           const go = make("button", undefined, "way");
           go.type = "button";
@@ -118,6 +122,7 @@
     map();
     if (focus) title.focus();
   }
+  /** Picks a story to look inside and starts at its beginning, with how many steps and endings it has. */
   function pick(id) {
     story = stories.find(s => s.id === id) || stories[0];
     path = [[story.start, ""]];
@@ -132,6 +137,7 @@
       if (!answer.ok) throw new Error(answer.status);
       return answer.json();
     })
+    /** Fills the story menu once the branches file has loaded, then shows the first story. */
     .then(data => {
       stories = data.stories;
       const select = $("which");

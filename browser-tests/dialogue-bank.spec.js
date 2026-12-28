@@ -1,3 +1,4 @@
+/** Opening dialogue clips play without a device voice, and private drafts stay private. */
 const {test,expect}=require("@playwright/test");
 const url="http://127.0.0.1:8000/";
 test("all opening dialogue clips decode without browser speech synthesis",async({page})=>{

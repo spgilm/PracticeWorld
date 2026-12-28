@@ -59,6 +59,7 @@ function usable(r) {
     !!r && LICENSES.includes(r.license) && /^https:\/\//.test(r.url || "") && /^https?:\/\//.test(r.foreign_landing_url || "") && !r.mature
   );
 }
+/** One photo candidate: where it came from, who made it, its license and links. */
 const record = (subject, n, r) => ({
   subject,
   n,
@@ -83,6 +84,7 @@ const getJson = async url => {
 
 // Openverse allows only a few anonymous searches in a row, so the first refusal switches it off for this run.
 let openverse = true;
+/** Searches Openverse for photos with a free license. Returns nothing when it isn't set up or fails. */
 async function searchOpenverse(q) {
   if (!openverse) return [];
   try {
@@ -125,6 +127,7 @@ function fromCommons(p) {
     height: info.height
   };
 }
+/** Searches Wikimedia Commons for photos with a free license. */
 async function searchCommons(q) {
   try {
     const data = await getJson(
@@ -153,6 +156,7 @@ async function searchCommons(q) {
   }
 }
 
+/** Searches every subject (or only the ones asked for), saves small copies and writes the list of candidates. */
 async function main(out, only) {
   const sharp = require("sharp");
   fs.mkdirSync(out, { recursive: true });

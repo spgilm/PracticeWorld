@@ -7,6 +7,7 @@ test("every clip is on the About page with a name and words that say what it sho
   assert.equal(clips.length,6);
   const figures=html.match(/<figure class="clip">[\s\S]*?<\/figure>/g)||[];
   assert.equal(figures.length,clips.length);
+  /** Each clip on the About page has its words, label and poster. */
   clips.forEach((c,i)=>{
     const f=figures[i], file="media/video/clip-"+c.id;
     assert.ok(f.includes(`<strong id="clip-${c.id}">${c.title}</strong> ${c.text}`),c.id+" words");

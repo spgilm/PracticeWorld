@@ -1,4 +1,5 @@
 "use strict";
+/** The ethics code: nine parts, each practiced by a course, and each course in one group. */
 const test=require("node:test");
 const assert=require("node:assert/strict");
 const ethics=require("../src/ethics-code.js");

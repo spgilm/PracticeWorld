@@ -113,6 +113,7 @@ const TAPS = [
     "dialog[open]"
   ]
 ];
+/** For each tap: how long until the first choice shows and how much of the page is redrawn. */
 async function taps(browser) {
   const rows = [];
   for (const [name, open, target, root] of TAPS) {
@@ -124,6 +125,7 @@ async function taps(browser) {
       await page.evaluate(open);
       await page.locator(target).first().waitFor({ timeout: 8000 });
       const counts = await page.evaluate(
+        /** Watches the page for new parts after the tap and reports when the first choice appears. */
         async ([target, root]) => {
           const made = new Set();
           const watch = new MutationObserver(list => {

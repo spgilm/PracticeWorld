@@ -1,3 +1,4 @@
+/** Saved things: every storage key listed once, kinds deleted separately, each described plainly. */
 const test=require("node:test"), assert=require("node:assert/strict"), fs=require("node:fs"), path=require("node:path");
 /** "What is saved here" lists every kind of saved thing (roadmap items 245, 456 and 464). */
 const S=require("../src/saved-things.js"), src=path.join(__dirname,"../src");

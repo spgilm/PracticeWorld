@@ -1,4 +1,5 @@
 "use strict";
+/** My tools: symbols for every option, the hurt, feelings, stuck, change and check-in messages. */
 const test=require("node:test");
 const assert=require("node:assert/strict");
 const fs=require("node:fs");

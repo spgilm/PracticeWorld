@@ -1,3 +1,4 @@
+/** All-ages wording and people of different ages, with age looks in the avatar studio. */
 const {test,expect}=require("@playwright/test");
 const {group}=require("./skills-kit");
 test.use({storageState:{cookies:[],origins:[]}});

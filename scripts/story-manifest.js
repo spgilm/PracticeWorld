@@ -9,6 +9,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const FILE = path.join(__dirname, "..", "docs", "STORY_MANIFEST.md");
 
+/** The text of STORY_MANIFEST.md: one row per story. */
 function text() {
   const { stories, groups } = require("../src/job-community.js"),
     extras = require("../src/story-extras.js"),

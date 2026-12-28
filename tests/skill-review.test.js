@@ -1,4 +1,5 @@
 "use strict";
+/** Reviewing a hands-on skill reports what is where without changing it. */
 const {test}=require("node:test");
 const assert=require("node:assert/strict");
 const H=require("../src/skillplay.js"),J=require("../src/kitchen.js"),Y=require("../src/daily.js");

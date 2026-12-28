@@ -1,3 +1,4 @@
+/** Main Street: walk to the pharmacy, finish a story and add its routine. */
 const {test,expect}=require("@playwright/test");
 test.use({storageState:{cookies:[],origins:[]}});
 const url="http://127.0.0.1:8000/";

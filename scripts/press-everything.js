@@ -66,6 +66,7 @@ function buttons() {
   });
 }
 
+/** Opens each screen in `list` and presses its buttons one at a time, noting errors, buttons that change nothing and screens that are tight. */
 async function work(browser, list) {
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: "reduce" });
   await context.addInitScript(listen);
@@ -96,6 +97,7 @@ async function work(browser, list) {
         if ((await routes.open(page, route)) !== true) await fresh().then(() => routes.open(page, route));
         const before = await page.evaluate(look);
         const there = await page.evaluate(
+          /** Presses the button with this label in the top window, if it can be seen. */
           ([i, label]) => {
             const root = [...document.querySelectorAll("dialog[open]")].pop() || document.querySelector("#screen");
             const all = [...root.querySelectorAll("button,summary")];

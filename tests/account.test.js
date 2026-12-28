@@ -1,4 +1,5 @@
 "use strict";
+/** Optional accounts: signed out by default, nothing loads at startup, guest and offline cases, and friendly errors. */
 const test=require("node:test");
 const assert=require("node:assert/strict");
 const fs=require("node:fs"), path=require("node:path");
@@ -10,6 +11,7 @@ function fakeLib(behavior={}){
   const calls=[];
   let listener=()=>{};
   const user={id:"u1",is_anonymous:true,email:""};
+  /** A pretend sign-in library that records each call and answers as `behavior` says. */
   const lib={createClient:(url,key,opts)=>{ calls.push(["create",url,key,opts.auth.storageKey,opts.auth.flowType]); return {
     auth:{
       onAuthStateChange:f=>{ listener=f; },

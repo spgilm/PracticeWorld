@@ -1,3 +1,4 @@
+/** Follow-up room movement with reduced motion and the shared animation. */
 const {test,expect}=require("@playwright/test");
 const url="http://127.0.0.1:8000/";
 async function open(page){

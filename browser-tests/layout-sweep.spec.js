@@ -1,3 +1,4 @@
+/** Layout on a phone: no spilling buttons, talk board tiles that hold their words, and enough rows. */
 const {test,expect}=require("@playwright/test");
 test.use({storageState:{cookies:[],origins:[]},viewport:{width:390,height:844}});
 const url="http://127.0.0.1:8000/";

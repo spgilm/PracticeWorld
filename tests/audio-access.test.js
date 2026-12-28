@@ -1,3 +1,4 @@
+/** Choosing a voice: the selected local voice first, remote voices ignored, and a fallback when none fits. */
 const {test}=require("node:test"),assert=require("node:assert/strict"),A=require("../src/audio.js");
 const voice=(voiceURI,lang="en-US",localService=true)=>({voiceURI,lang,localService});
 for(const [name,pitch] of Object.entries({Jordan:.94,Sam:1.08,Alex:.88,Morgan:1.12,Casey:1.02,Riley:.98}))test("character "+name+" pitch profile",()=>assert.equal(A.profile(name),pitch));

@@ -8,6 +8,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const from = name => require("../src/" + name + ".js");
 
+/** Every row search can open: stories, recipes, courses, jobs and more, each with words to match. */
 function rows() {
   const out = [],
     add = (type, id, title, words, scene) => out.push([type, id, title, words || "", scene || ""]);
@@ -57,6 +58,7 @@ function rows() {
   for (const c of from("staff-academy").courses) add("course", c.id, c.title, "staff training course", c.setting + "," + c.cast[0]);
   return out;
 }
+/** The text of src/search-list.js. */
 function text() {
   return (
     "/** search-list.js — Made by scripts/search-list.js. What search can open: type, id, title, extra words, picture. */\n" +

@@ -1,3 +1,4 @@
+/** Access settings in a browser: shortcuts, high contrast, spacing and the reading font, all saved. */
 const {test,expect}=require("@playwright/test");
 const {openSettings}=require("./frame-kit.js");
 test.use({storageState:{cookies:[],origins:[]}});

@@ -1,3 +1,4 @@
+/** Feelings, the Staff academy's languages, themes and bigger buttons. */
 const {test,expect}=require("@playwright/test");
 const {openSettings,seeMore}=require("./frame-kit.js");
 const {tool,setup}=require("./academy-kit.js");

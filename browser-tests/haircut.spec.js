@@ -10,6 +10,7 @@ test.beforeEach(async ({page})=>{
 
 test("A haircut my way on a 390 pixel phone",async({page})=>{
   const screen=page.locator("dialog.haircut[open]"), say=screen.locator(".hobby-say");
+  /** Taps each picture area in turn (ids separated by spaces), checking first that it is on screen, at least 44 pixels and its words fit. */
   async function tap(ids){
     for(const id of ids.split(" ")){
       const area=screen.locator('[data-tap="'+id+'"]');
@@ -26,6 +27,7 @@ test("A haircut my way on a 390 pixel phone",async({page})=>{
       await area.tap();
     }
   }
+  /** Records each time the clippers sound plays, and with what settings. */
   await page.evaluate(()=>{
     window.clipPresses=[];
     const play=soundFx.play;
@@ -62,6 +64,7 @@ test("A haircut my way by keyboard with reduced motion",async({page})=>{
   await keys.locator("summary").focus();
   if(!await keys.evaluate(k=>k.open)) await page.keyboard.press("Enter");
   await page.keyboard.press("Tab");
+  /** Reaches each answer button in turn with Tab or Shift+Tab, checks that its part of the picture is outlined, then presses Enter. */
   async function press(ids){
     for(const id of ids.split(" ")){
       const target=keys.locator('[data-action="'+id+'"]');

@@ -1,3 +1,4 @@
+/** The photo pack: off until turned on, described photos beside drawings, and no broken pictures. */
 const {test,expect}=require("@playwright/test");
 const AxeBuilder=require("@axe-core/playwright").default;
 test.use({storageState:{cookies:[],origins:[]}});

@@ -10,6 +10,7 @@ test.beforeEach(async ({page})=>{
 
 test("Check in for a visit on a 390 pixel phone",async({page})=>{
   const screen=page.locator("dialog.check-in[open]"), say=screen.locator(".hobby-say");
+  /** Taps each picture area in turn (ids separated by spaces), checking first that it is on screen and at least 44 pixels. */
   async function tap(ids){
     for(const id of ids.split(" ")){
       const area=screen.locator('[data-tap="'+id+'"]');
@@ -42,6 +43,7 @@ test("Check in for a visit by keyboard with reduced motion",async({page})=>{
   await keys.locator("summary").focus();
   if(!await keys.evaluate(k=>k.open)) await page.keyboard.press("Enter");
   await page.keyboard.press("Tab");
+  /** Reaches each answer button in turn with Tab or Shift+Tab, checks that its part of the picture is outlined, then presses Enter. */
   async function press(ids){
     for(const id of ids.split(" ")){
       const target=keys.locator('[data-action="'+id+'"]');

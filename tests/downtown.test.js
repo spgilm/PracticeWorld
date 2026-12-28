@@ -1,3 +1,4 @@
+/** Downtown: walking within bounds, entering only nearby, pausing and optional invitations. */
 const test=require("node:test"),assert=require("node:assert/strict"),D=require("../src/downtown.js"),T=require("../src/town-leisure.js");
 const a=(s,type,extra={})=>D.transition(s,{type,...extra});
 test("downtown walking is bounded and entering requires proximity",()=>{let s=D.start();assert.equal(a(s,"enter",{id:"home"}),s);for(let i=0;i<10;i++)s=a(s,"step",{delta:-1});assert.equal(s.x,0);assert.equal(D.near(s,"home"),true);s=a(s,"enter",{id:"home"});assert.deepEqual(s.visits,["home"]);assert.throws(()=>a(s,"step",{delta:2}));});

@@ -1,3 +1,4 @@
+/** The perspective room: furniture and doors work through the same nearness rules. */
 const {test,expect}=require("@playwright/test");
 const url="http://127.0.0.1:8000/";
 async function start(page){await page.goto(url);await page.getByRole("button",{name:"Explore the town"}).click();await expect(page.locator(".explore-where")).toBeVisible();await page.getByRole("button",{name:"Play in game view"}).click();}

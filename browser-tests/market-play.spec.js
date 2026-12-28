@@ -1,3 +1,4 @@
+/** The market in a browser: shop to cupboard to picnic with one wallet, and budget changes. */
 const {test,expect}=require("@playwright/test"),url="http://127.0.0.1:8000/";
 test("shop to cupboard to picnic uses purchased items and the same wallet",async({page})=>{
  await page.goto(url);await page.getByRole("button",{name:"Go grocery shopping",exact:true}).click();await page.getByRole("button",{name:"Add Bread · $2",exact:true}).click();await page.getByRole("button",{name:"Add Water · $1",exact:true}).click();await expect(page.locator(".market-wallet")).toHaveText("Town wallet: $20 · Basket: $3");await page.getByRole("button",{name:"Review basket",exact:true}).click();await page.getByRole("button",{name:"Pay $3",exact:true}).click();

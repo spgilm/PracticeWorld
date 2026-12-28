@@ -1,3 +1,4 @@
+/** Read-aloud in a browser: reading the screen, listen mode and automatic narration. */
 const {test,expect}=require("@playwright/test");const url="http://127.0.0.1:8000/";
 async function setup(page){await page.addInitScript(()=>{window.spoken=[];window.canceled=0;Object.defineProperty(window,"speechSynthesis",{value:{getVoices:()=>[{localService:true,lang:"en-US"}],cancel:()=>window.canceled++,speak:u=>{window.spoken.push(u.text);u.onend?.();}}});window.SpeechSynthesisUtterance=class{constructor(text){this.text=text;}};});await page.goto(url);}
 async function openSettings(page){await page.getByRole("button",{name:/Audio settings/}).click();}

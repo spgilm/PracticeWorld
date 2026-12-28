@@ -18,6 +18,7 @@ const looks = [
 ];
 const report = [];
 
+/** Photographs every screen and tab at one size, and notes screens where the buttons are crowded. */
 async function photograph(browser, { name, width, height, larger }) {
   const folder = path.join(out, name);
   fs.mkdirSync(folder, { recursive: true });

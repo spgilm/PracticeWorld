@@ -1,4 +1,5 @@
 "use strict";
+/** The room view: perspective, positions from the room state, and no invented people. */
 const {test}=require("node:test"),assert=require("node:assert/strict"),V=require("../src/roomview.js"),S=require("../src/spatial.js"),G=require("../src/roomplay.js"),X=require("../src/explore.js");
 test("perspective depth increases size and vertical position",()=>{const r=S.room("learner","home"),a=V.project(r,{x:3,y:0}),b=V.project(r,{x:3,y:4});assert.equal(a.x,b.x);assert.ok(b.y>a.y&&b.scale>a.scale&&b.z>a.z);});
 test("all map entities are exactly authoritative positions",()=>{const s=S.start("learner","home"),r=S.current(s),e=V.entities(s);assert.equal(e.length,r.props.length+2);assert.equal(e.find(x=>x.id==="player").y,V.project(r,s).y);assert.equal(e.find(x=>x.id==="person").x,V.project(r,r.npc).x);});

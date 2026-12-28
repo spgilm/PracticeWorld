@@ -1,4 +1,5 @@
 "use strict";
+/** The published bundles: the first-load files in order, one file per group, and every file valid. */
 const test=require("node:test");
 const assert=require("node:assert/strict");
 const fs=require("node:fs"), path=require("node:path"), vm=require("node:vm");

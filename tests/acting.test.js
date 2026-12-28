@@ -1,4 +1,5 @@
 "use strict";
+/** Acting in stories: faces and hands follow what a line says, and only the right person moves. */
 const test=require("node:test");
 const assert=require("node:assert/strict");
 const A=require("../src/acting.js"), props=require("../src/character-props.js"), {stories}=require("../src/job-community.js");

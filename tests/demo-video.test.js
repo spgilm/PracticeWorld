@@ -1,4 +1,5 @@
 "use strict";
+/** The tour video: its transcript on the case study, its size and that it never plays by itself. */
 const test=require("node:test");
 const assert=require("node:assert/strict");
 const fs=require("node:fs"), path=require("node:path");

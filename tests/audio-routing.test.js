@@ -1,4 +1,5 @@
 "use strict";
+/** Speech routing: one retry with the platform voice for authored lines, never for private speech. */
 const {test}=require("node:test"),assert=require("node:assert/strict"),A=require("../src/audio.js"),R=require("../src/recorded-voice.js");
 function fixture(){
  const queue=[],notices=[],requests=[];

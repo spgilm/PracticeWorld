@@ -1,4 +1,5 @@
 "use strict";
+/** The staff academy: complete courses, known sources and each state's reporting rules. */
 const test=require("node:test");
 const assert=require("node:assert/strict");
 const engine=require("../src/engine.js");

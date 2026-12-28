@@ -1,3 +1,4 @@
+/** Catalog groups start folded and reopen on request. */
 const {test,expect}=require("@playwright/test");
 // This file intentionally overrides the suite-wide storageState fixture (see playwright.config.js)
 // with a clean, empty one, so these tests see the real fresh-visit default: every catalog group

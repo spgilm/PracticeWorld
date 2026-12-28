@@ -1,4 +1,5 @@
 "use strict";
+/** Talk: conversations, calls, texts and scams pass the story checks, and tone of voice. */
 const test=require("node:test");
 const assert=require("node:assert/strict");
 const E=require("../src/engine.js");

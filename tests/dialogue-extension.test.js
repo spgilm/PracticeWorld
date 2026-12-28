@@ -1,4 +1,5 @@
 "use strict";
+/** The extra recorded dialogue: intact recordings and no duplicate keys. */
 const {test}=require("node:test"),assert=require("node:assert/strict"),crypto=require("node:crypto"),B=require("../src/dialogue-bank.js"),E=require("../docs/DIALOGUE_EXTENSION.json"),Y=require("../src/daily.js"),F=require("../src/followup.js"),H=require("../src/skillplay.js"),J=require("../src/kitchen.js");
 test("extension retains original shards and all supplemental digests with no duplicate keys",()=>{
  const old=new Set(Array.from({length:8},(_,i)=>Object.keys(require("../src/dialogue-clips-"+i+".js"))).flat());assert.equal(old.size,154);

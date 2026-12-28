@@ -31,6 +31,7 @@ function clean(list) {
     size = (v, low, high, usual) => (Number.isInteger(v) ? Math.min(high, Math.max(low, v)) : usual);
   const names = new Set();
   let slots = 0;
+  /** Checks one request in ask.json: a picture name, and a pair, size or setting that is allowed. */
   list.forEach((a, i) => {
     const picture = String(a?.picture ?? ""),
       where = picture || "Request " + (i + 1);
@@ -253,6 +254,7 @@ async function picture(context, ask, folder) {
   const commit = await page.evaluate(() => globalThis.practiceBuild?.commit),
     from = source(ask.live, page.url(), commit);
   if (!(await routes.list(page)).includes(ask.open)) throw Error("Unknown public route: " + ask.open);
+  /** Sets up the page as asked: larger text, high contrast, a wheelchair or arms. */
   await page.evaluate(({ larger, contrast, mobility, arms }) => {
     if (larger) document.getElementById("large").click();
     if (contrast) document.body.classList.add("high-contrast-play");
@@ -267,6 +269,7 @@ async function picture(context, ask, folder) {
   const opened = await routes.open(page, ask.open);
   const trace = [];
   let incomplete = opened !== true;
+  /** Records where focus is after an action, and notes lost focus and words split across lines. */
   async function record(action, key) {
     const state = await page.evaluate(position);
     trace.push({ ...state, action, key });
@@ -301,6 +304,7 @@ async function picture(context, ask, folder) {
   }
   await page.waitForTimeout(300);
   await page.screenshot({ path: require("node:path").join(folder, ask.picture + ".jpg"), type: "jpeg", quality: 72 });
+  /** What the open window shows now: its title, its words and its choices. */
   const seen = await page.evaluate(() => {
     const top = [...document.querySelectorAll("dialog[open]")].pop() || document.getElementById("screen");
     return {

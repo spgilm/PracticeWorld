@@ -1,3 +1,4 @@
+/** Offline: after one visit, Home, stories and the Staff academy open without internet. */
 const {test,expect}=require("@playwright/test");
 test.use({storageState:{cookies:[],origins:[]}});
 const url="http://127.0.0.1:8000/";
@@ -38,6 +39,7 @@ test("without internet every part still loads, and a story goes on to what happe
   await ready(page);
   await internet(context,false);
   await page.reload();
+  /** Loads every group of files with the connection off and lists the ones that failed. */
   const failed=await page.evaluate(async()=>{
     const out=[];
     for(const [name,files] of Object.entries(practiceLoader.lazy)){

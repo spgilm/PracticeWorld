@@ -28,6 +28,7 @@ const note = (part, text) => {
     if (setup) await page.evaluate(setup);
     return page;
   }
+  /** Opens every screen in turn and runs `work` on it. A screen that won't open is noted and skipped. */
   async function each(page, part, work) {
     for (const name of await routes.list(page)) {
       const ok = await routes.open(page, name);
@@ -46,6 +47,7 @@ const note = (part, text) => {
 
   if (want("rules")) {
     const page = await open(phone);
+    /** Runs the axe rules for WCAG 2.2 AA and best practice on one screen and notes each problem. */
     await each(page, "rules", async name => {
       const { violations } = await new AxeBuilder({ page })
         .options({
@@ -75,6 +77,7 @@ const note = (part, text) => {
     for (const theme of ["dark", "calm", "contrast"]) {
       const page = await open(phone);
       await page.evaluate(t => practiceDisplay.setTheme(t), theme);
+      /** Checks color contrast on one screen in this theme. */
       await each(page, "theme " + theme, async name => {
         const { violations } = await new AxeBuilder({ page }).withRules(["color-contrast"]).analyze();
         for (const v of violations)
@@ -144,6 +147,7 @@ const note = (part, text) => {
         folder = path.join(out, "tabs", label),
         seen = new Set();
       fs.mkdirSync(folder, { recursive: true });
+      /** Looks at one photo of a screen for text that spills, words split across lines, things wider than the screen and lines that lean. */
       const check = async (name, photo) => {
         for (const [what, test] of [
           ["spills", look.spills],
@@ -180,6 +184,7 @@ const note = (part, text) => {
         folder = path.join(out, "photos", label);
       await page.addStyleTag({ content: "aside.sticker-card{display:none!important}" });
       fs.mkdirSync(folder, { recursive: true });
+      /** Photographs one screen (scrolling a whole page first, so pictures load) and checks the photo. */
       await each(page, "photos", async name => {
         const whole = /^(page|town):/.test(name);
         if (whole)

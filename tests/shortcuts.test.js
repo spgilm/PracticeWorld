@@ -1,4 +1,5 @@
 "use strict";
+/** Keyboard shortcuts: one key each, quiet while typing, and only safe ones inside a window. */
 const test=require("node:test");
 const assert=require("node:assert/strict");
 const kit=require("../src/shortcuts.js");

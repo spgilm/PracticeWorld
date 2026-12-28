@@ -1,3 +1,4 @@
+/** Living on my own in a browser: recipes, the chore chart and the grocery trip. */
 const {test,expect}=require("@playwright/test");
 test.use({storageState:{cookies:[],origins:[]}});
 const url="http://127.0.0.1:8000/";

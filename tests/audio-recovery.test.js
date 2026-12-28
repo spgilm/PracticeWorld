@@ -1,3 +1,4 @@
+/** The device's own voice is used only when someone opts in, and never for private drafts. */
 const {test}=require("node:test"),assert=require("node:assert/strict"),A=require("../src/audio.js"),S=require("../src/skillsound.js");
 function speech(voices=[]){const queue=[],notes=[];let resumes=0;const synth={getVoices:()=>voices,cancel(){},paused:true,resume(){resumes++;this.paused=false;},speak:u=>queue.push(u)};const c=A.controller(synth,class{constructor(text){this.text=text;}},t=>notes.push(t));return {c,queue,notes,resumes:()=>resumes};}
 test("system fallback requires explicit opt-in",()=>{const m=speech();assert.equal(m.c.speak("authored",{authored:true}),false);assert.equal(m.queue.length,0);});

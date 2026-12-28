@@ -55,6 +55,7 @@ const busQuestion = {
   claim:
     /\b(?:you (?:chose|confirmed|booked|accepted|took) (?:a |the |your )?(?:route|ride|bus)|(?:route|decision|ride|plan) (?:was|is) (?:settled|confirmed|booked))\b/i
 };
+/** Checks that a question’s steps and decisions exist, then traces the story for a path that contradicts it. Missing steps throw. */
 function questionStatus(graph, question, limits) {
   const choices = Object.values(graph.nodes)
     .flatMap(node => node.choices || [])
@@ -95,6 +96,7 @@ function poolReview(steps) {
     const words = pool.view({ round: 2, step: "done", ending }).words;
     const pictures = steps.filter(s => s.words === words);
     if (!pictures.length) throw Error("Missing pool " + ending + " ending in drawn steps");
+    /** One ending picture compared with the earlier step it refers to. */
     return pictures.map(({ art }) => {
       const scene = poolScene(art);
       let earlier;

@@ -10,6 +10,7 @@ test.beforeEach(async ({page})=>{
 
 test("ride up by touch, and let people out first",async ({page})=>{
   const screen=page.locator("dialog.elevator[open]"), say=screen.locator(".hobby-say");
+  /** Taps one picture area after checking that it is fully on screen. */
   const tap=async id=>{
     const area=screen.locator('[data-tap="'+id+'"]');
     await area.scrollIntoViewIfNeeded();

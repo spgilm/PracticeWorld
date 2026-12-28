@@ -1,3 +1,4 @@
+/** The front door, Gus's tips and the tour. */
 const {test,expect}=require("@playwright/test");
 const {openSettings}=require("./frame-kit.js");
 test.use({storageState:{cookies:[],origins:[]}});

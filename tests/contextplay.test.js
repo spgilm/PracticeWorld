@@ -1,3 +1,4 @@
+/** Encounters that fit the place: withdrawal, wrong places and wrong events are handled. */
 const {test}=require("node:test"),assert=require("node:assert/strict"),C=require("../src/contextplay.js"),G=require("../src/roomplay.js"),X=require("../src/explore.js"),S=require("../src/spatial.js");
 function setup(e){let w=X.start(e.role,7),g=G.start(e.role);for(const id of e.role==="staff"?["living"]:e.room==="stock"?["street","store","stock"]:["street","store"])w=X.move(w,id);const s=S.approach(S.start(e.role,e.room),"person");if(["carrying","customer"].includes(e.id))g={...g,held:"apples"};if(e.id==="shelf")g={...g,placed:["apples"]};if(e.id==="withdraw-held")g={...g,permission:true,held:"book"};if(e.id==="withdraw-placed")g={...g,permission:true,placed:["book"]};return {w,g,s};}
 function open(e){const {w,g,s}=setup(e);return C.open(w,g,s,e.id);}

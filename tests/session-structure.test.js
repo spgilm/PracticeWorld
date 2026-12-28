@@ -1,4 +1,5 @@
 "use strict";
+/** Session pieces load in order with one owner each, and pausing keeps its order. */
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");

@@ -1,3 +1,4 @@
+/** Demo mode fills every main screen and leaving restores the visitor's own data. */
 const {test,expect}=require("@playwright/test");
 const {openSettings}=require("./frame-kit.js");
 test.use({storageState:{cookies:[],origins:[]}});

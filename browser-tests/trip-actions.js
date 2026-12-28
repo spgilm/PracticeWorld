@@ -33,6 +33,7 @@ async function openTrip(page,id,opener) {
     await keys.locator("summary").focus();
     if(!await keys.evaluate(k=>k.open)) await page.keyboard.press("Enter");
     await page.keyboard.press("Tab");
+    /** Presses each answer in `path` (space-separated) by keyboard, in the buttons' real order. */
     return async path=>{
       for(const key of path.split(" ")){
         const target=keys.locator('[data-action="'+key+'"]');

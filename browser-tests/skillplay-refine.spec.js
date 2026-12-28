@@ -1,3 +1,4 @@
+/** Hands-on skill details: placing on the pictured spot, pause keeps drafts, and town activities open hands-on. */
 const {test,expect}=require("@playwright/test");const url="http://127.0.0.1:8000/";
 async function open(page,title){await page.goto(url);await page.getByRole("button",{name:title,exact:true}).click();}
 test("pictured destination contains direct placement control",async({page})=>{await open(page,"Make a sandwich");await page.getByRole("button",{name:"Use hands-on mode"}).click();await page.getByRole("button",{name:"Wash hands"}).click();await page.getByRole("button",{name:"Scene: Pick up Bread"}).click();const plate=page.locator(".kitchen-plate");await expect(plate).toHaveClass(/ready-to-receive/);await plate.getByRole("button",{name:"Place in Plate"}).click();await expect(plate).toContainText("Bread");await expect(plate).not.toHaveClass(/ready-to-receive/);});

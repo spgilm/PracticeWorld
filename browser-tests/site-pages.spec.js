@@ -1,3 +1,4 @@
+/** Deep links: stories, courses, places and pages open; unknown ones go Home. */
 const {test,expect}=require("@playwright/test");
 const AxeBuilder=require("@axe-core/playwright").default;
 test.use({storageState:{cookies:[],origins:[]}});

@@ -32,6 +32,7 @@ async function firstSet() {
 const versionOf = (list, names) => names.map(name => list.find(file => file.path === name)?.sha256 || "").join(" ");
 /** Downloads the page and everything it starts with, and only then puts all of it in place of the older set. */
 async function saveFirstSet(list) {
+  /** Fetches a file whole and makes a plain response that can be cached. */
   const whole = async path => {
     const response = await fetch(path, { cache: "no-cache" });
     if (!response.ok) throw new Error(path);
@@ -87,6 +88,7 @@ async function save(name, wanted, report = () => {}) {
     changing = null;
   /** Whether everything is here, so the page only promises what is true. A visit that ends halfway leaves "not yet". */
   const tell = whole => cache.put(DONE, new Response(JSON.stringify({ whole }), { headers: { "Content-Type": "application/json" } }));
+  /** Saves files one at a time from the list, skipping ones already cached with the same hash. */
   const worker = async () => {
     while (at < list.length) {
       const file = list[at++];
@@ -121,6 +123,7 @@ async function everything() {
 const voiceCount = async () =>
   (await (await caches.open(VOICES)).keys()).filter(r => isVoice(new URL(r.url).pathname.replace(/^.*\/src\//, "src/"))).length;
 
+/** Answers the page: save the extras for offline use, or say what is saved. */
 self.addEventListener("message", event => {
   const port = event.ports[0],
     kind = event.data && event.data.type;

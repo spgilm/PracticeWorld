@@ -1,3 +1,4 @@
+/** Living world rooms: distinct layouts, bounded turns and memory without the person's own words. */
 const {test}=require("node:test"),assert=require("node:assert/strict"),S=require("../src/spatial.js"),X=require("../src/explore.js"),L=require("../src/life.js");
 for(const role of ["staff","learner"])for(const n of X.map(role)){
  test(role+" "+n.id+" all open tiles reachable",()=>{const s=S.start(role,n.id),r=S.current(s);for(let y=0;y<r.height;y++)for(let x=0;x<r.width;x++)if(!S.blocked(r,{x,y}))assert.notEqual(S.route(r,s,{x,y}),null);});

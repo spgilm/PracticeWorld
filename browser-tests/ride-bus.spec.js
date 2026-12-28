@@ -10,6 +10,7 @@ test.beforeEach(async ({page})=>{
 test("let the wrong bus go and recover after a missed stop",async ({page})=>{
   expect(await routes.open(page,"tile:ride-bus")).toBe(true);
   const screen=page.locator("dialog.ride-bus[open]");
+  /** Taps one picture area (the top one when several share an id) after checking that it is fully on screen. */
   const tap=async id=>{
     const area=screen.locator('[data-tap="'+id+'"]').last();
     await area.scrollIntoViewIfNeeded();

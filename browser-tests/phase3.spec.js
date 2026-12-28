@@ -1,3 +1,4 @@
+/** Emergency practice, travel training and planning my meeting. */
 const {test,expect}=require("@playwright/test");
 const {group}=require("./skills-kit");
 test.use({storageState:{cookies:[],origins:[]}});

@@ -1,4 +1,5 @@
 "use strict";
+/** Follow-up room animations: what moves where after a step, without changing the state. */
 const {test}=require("node:test"),assert=require("node:assert/strict");
 const Y=require("../src/daily.js"),F=require("../src/followup.js");
 function ready(){

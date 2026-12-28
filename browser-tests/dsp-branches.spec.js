@@ -1,3 +1,4 @@
+/** Support staff stories in a browser: alternate answers, language switching and replay. */
 const { test, expect } = require("@playwright/test");
 const url = "http://127.0.0.1:8000/";
 test.use({ storageState: { cookies: [], origins: [] }, viewport: { width: 390, height: 844 } });

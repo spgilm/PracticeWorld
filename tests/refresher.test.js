@@ -1,4 +1,5 @@
 "use strict";
+/** Refreshers mix unique questions from finished courses only. */
 const test=require("node:test");
 const assert=require("node:assert/strict");
 const {pick}=require("../src/refresher.js");

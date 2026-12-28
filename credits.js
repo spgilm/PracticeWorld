@@ -20,6 +20,7 @@
       if (!r.ok) throw new Error(r.status);
       return r.json();
     })
+    /** Lists each photo with its picture, title, maker, license and source. */
     .then(function (rows) {
       rows.forEach(function (c) {
         var li = document.createElement("li");

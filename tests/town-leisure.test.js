@@ -1,3 +1,4 @@
+/** Town leisure: budgets in the grocery and café tasks. */
 const test=require("node:test"),assert=require("node:assert/strict"),T=require("../src/town-leisure.js");
 for(const d of T.places){
  test(d.id+" carry, place, retrieve and return",()=>{let s=T.start(d.id),id=d.items[0][0];s=T.transition(s,{type:"pick",id});assert.equal(s.held,id);s=T.transition(s,{type:"place"});assert.deepEqual(s.placed,[id]);assert.equal(s.held,null);s=T.transition(s,{type:"remove",id});assert.equal(s.held,id);assert.deepEqual(s.placed,[]);s=T.transition(s,{type:"return"});assert.equal(s.held,null);});

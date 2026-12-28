@@ -1,4 +1,5 @@
 "use strict";
+/** Symbols: every activity, step and picture has one, with lookups and the CC BY-SA notice. */
 const test=require("node:test");
 const assert=require("node:assert/strict");
 const fs=require("node:fs");

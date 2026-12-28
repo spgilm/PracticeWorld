@@ -1,4 +1,5 @@
 "use strict";
+/** Interview feedback and profile, paying with the next-dollar way, and the paystub and budget. */
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const I = require("../src/interview.js");

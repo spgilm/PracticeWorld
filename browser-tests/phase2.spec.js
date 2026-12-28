@@ -1,3 +1,4 @@
+/** Work: job tracks and routines, rights at work, coworker groups and the interview studio. */
 const {test,expect}=require("@playwright/test");
 const {group}=require("./skills-kit");
 test.use({storageState:{cookies:[],origins:[]}});

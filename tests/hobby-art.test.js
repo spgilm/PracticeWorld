@@ -1,4 +1,5 @@
 "use strict";
+/** Hobby scenes: clean markup at every hour and season, people inside the scene, and a shorter club for a seated golfer. */
 const test=require("node:test"),assert=require("node:assert/strict");
 const hobby=require("../src/hobby-art.js"),props=require("../src/character-props.js"),pets=require("../src/pet-care.js");
 const states={lake:{cast:true,at:[610,290],fish:9},golf:{},music:{notes:["C","D","E","G","A"]},gallery:{art:[{w:400,h:300,svg:'<path d="M0 0H400V300H0Z" fill="#23796d"/>'}]},wardrobe:{outfits:["#286c62","#385a93"]},pets:{animals:[{art:pets.art("dog","grown"),x:470,y:268}],action:"play"},studio:{},alley:{},square:{event:"music"}};

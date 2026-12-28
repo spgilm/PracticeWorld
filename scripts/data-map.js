@@ -22,6 +22,7 @@ const MEMORY = [
   ["A comic, painting, picture or story that wasn’t kept", "Until the maker closes. It asks first"],
   ["Messages in the practice inbox and texts", "Until the window closes"]
 ];
+/** The text of DATA_MAP.md: every saved key, what kind of data it is, and whether it can sync. */
 function text() {
   const saved = require("../src/saved-things.js"),
     sync = Object.values(require("../src/sync.js").KEYS);

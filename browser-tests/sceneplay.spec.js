@@ -1,3 +1,4 @@
+/** Scene actions: picking and placing, talking to someone, and consent that can't be bypassed. */
 const {test,expect}=require("@playwright/test");const url="http://127.0.0.1:8000/";
 async function start(page,staff=false){await page.goto(url);await page.getByRole("button",{name:staff?"Explore the staff residence":"Explore the town"}).click();await expect(page.locator(".explore-where")).toBeVisible();await page.getByRole("button",{name:"Play in game view"}).click();}
 async function go(page,name){await page.getByRole("button",{name:"Go to "+name,exact:true}).click();}

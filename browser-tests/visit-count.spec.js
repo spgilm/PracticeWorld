@@ -1,3 +1,4 @@
+/** Visit counts: once per session, and off with the switch or Global Privacy Control. */
 const {test,expect}=require("@playwright/test");
 const AxeBuilder=require("@axe-core/playwright").default;
 test.use({storageState:{cookies:[],origins:[]}});

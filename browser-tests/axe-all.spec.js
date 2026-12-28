@@ -1,3 +1,4 @@
+/** Every screen against the WCAG 2.2 AA rules axe can check, and contrast in the high-contrast theme. */
 const {test,expect}=require("@playwright/test"),AxeBuilder=require("@axe-core/playwright").default;
 const routes=require("./routes.js");
 test.use({storageState:{cookies:[],origins:[]},viewport:{width:390,height:844}});
@@ -7,6 +8,7 @@ const describe=(route,violations)=>violations.map(v=>route+" | "+v.impact+" "+v.
 
 /** The screens are shared out, so the parts run side by side and none takes ten minutes. */
 const PARTS=3;
+/** Opens this part's share of every screen and runs the axe rules on each, collecting problems and screens that failed to open. */
 async function sweep(page,part,only){
   const all=await routes.list(page), names=all.filter((_,i)=>i%PARTS===part), problems=[], failed=[];
   expect(all.length).toBeGreaterThan(200);

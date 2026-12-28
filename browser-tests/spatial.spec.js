@@ -1,3 +1,4 @@
+/** Moving in a room: keyboard and walls, approaching someone, and point and click. */
 const {test,expect}=require("@playwright/test");const AxeBuilder=require("@axe-core/playwright").default;const url="http://127.0.0.1:8000/";
 async function start(page){await page.goto(url);await page.getByRole("button",{name:"Explore the town"}).click();await expect(page.locator(".explore-where")).toBeVisible();await page.getByRole("button",{name:"Explore on foot"}).click();}
 test("keyboard movement and collision",async({page})=>{await start(page);const map=page.getByRole("group",{name:"Room movement map"});await map.focus();await page.keyboard.press("ArrowLeft");await expect(page.getByText("Avatar position: column 1, row 5.")).toBeVisible();await page.keyboard.press("ArrowUp");await expect(page.getByText("Avatar position: column 1, row 4.")).toBeVisible();await expect(map).toBeFocused();});

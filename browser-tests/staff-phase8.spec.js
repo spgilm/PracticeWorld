@@ -1,3 +1,4 @@
+/** State rules on demand, by region, and in Haitian Creole and Spanish with numbers unchanged. */
 const {test,expect}=require("@playwright/test");
 const {tool,setup}=require("./academy-kit.js");
 test.use({storageState:{cookies:[],origins:[]}});

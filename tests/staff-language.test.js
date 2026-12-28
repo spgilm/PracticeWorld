@@ -1,4 +1,5 @@
 "use strict";
+/** Staff languages: every string in Spanish, Portuguese and Haitian Creole, with numbers and placeholders kept. */
 const test=require("node:test");
 const assert=require("node:assert/strict");
 const fs=require("node:fs");

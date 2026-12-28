@@ -1,4 +1,5 @@
 "use strict";
+/** The photo pack: every photo credited, free to use and small, and described the same way as in the credits. */
 const test=require("node:test");
 const assert=require("node:assert/strict");
 const fs=require("node:fs"), path=require("node:path");

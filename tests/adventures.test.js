@@ -1,3 +1,4 @@
+/** Everyday adventures: choices can be changed or skipped, and every route and ending is reachable. */
 const test=require("node:test"),assert=require("node:assert/strict"),A=require("../src/adventures.js");
 for(const d of A.adventures){
  test(d.id+" all choices give feedback and can be changed",()=>{for(let i=0;i<d.steps.length;i++){let s={...A.start(d.id),index:i};for(let j=0;j<d.steps[i].choices.length;j++){const n=A.transition(s,{type:"choose",index:j});assert.equal(n.feedback,d.steps[i].choices[j][1]);assert.equal(n.history.length,1);assert.deepEqual(A.transition(n,{type:"change"}),s);}}});
@@ -8,6 +9,7 @@ for(const d of A.adventures){
 test("rejects unknown adventure and invalid choice",()=>{assert.throws(()=>A.start("unknown"));assert.throws(()=>A.transition(A.start("picnic"),{type:"choose",index:-1}));});
 
 test("all routes support changing, skipping and a consistent recap",()=>{
+ /** Walks every choice of an adventure to its ending, checking each step on the way. */
  function walk(s){
   if(s.done){
    for(const {step,choice} of s.history)assert.ok(A.situation(s,step).choices[choice][0]);

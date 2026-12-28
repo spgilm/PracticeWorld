@@ -75,6 +75,7 @@ test("nothing speaks or plays until someone asks", async ({ page }) => {
         };
   });
   await page.goto(url);
+  /** Opens several screens in turn inside the page. */
   await page.evaluate(async () => {
     for (const run of [
       () => openSkillsPractice("skill-first-day"),

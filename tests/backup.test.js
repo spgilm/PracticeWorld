@@ -1,4 +1,5 @@
 "use strict";
+/** Backups: only PracticeWorld data, a clean round trip, and unsafe files refused. */
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const B = require("../src/backup.js");

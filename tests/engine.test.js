@@ -1,3 +1,4 @@
+/** The story engine: graphs are checked, and boards, respect and replies work as written. */
 const {test}=require('node:test');const assert=require('node:assert/strict');const {scenarios,contexts,words}=require('../src/data.js');const E=require('../src/engine.js');
 for(const s of scenarios){test('valid graph '+s.id,()=>assert.equal(E.validate(s),true));function walk(st){if(s.nodes[st.node].end){test(s.id+' path '+st.history.map(h=>h.label).join(' / '),()=>assert.ok(st.history.length>=2));return;}s.nodes[st.node].choices.forEach((_,i)=>{const n=E.select(s,st,i);walk(n);});}walk(E.begin(s));}
 for(const w of words)test('board '+w,()=>{const a=[];assert.deepEqual(E.compose(a,w),[w]);assert.deepEqual(a,[]);});

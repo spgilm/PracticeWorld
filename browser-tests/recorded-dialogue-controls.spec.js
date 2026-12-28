@@ -1,3 +1,4 @@
+/** Recorded dialogue plays without speech synthesis, with choices and pause still working. */
 const {test,expect}=require("@playwright/test");
 const url="http://127.0.0.1:8000/";
 test("explicit recorded dialogue bypasses an enumerated but silent local voice",async({page})=>{

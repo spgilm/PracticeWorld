@@ -1,4 +1,5 @@
 "use strict";
+/** The avatar's mouth moves only while it is really speaking, and stops for good when speech stops. */
 const {test}=require("node:test"),assert=require("node:assert/strict"),A=require("../src/audio.js");
 function fixture(){
  const queue=[],starts=[],stops=[];

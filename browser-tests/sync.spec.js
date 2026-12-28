@@ -1,3 +1,4 @@
+/** Sync in a browser: off until switched on, offline changes, newer copies and Bring back. */
 const {test,expect}=require("@playwright/test");
 test.use({storageState:{cookies:[],origins:[]}});
 const url="http://127.0.0.1:8000/";
@@ -9,6 +10,7 @@ const fake=()=>{
   const user={id:"u-test",is_anonymous:true,email:""};
   let listener=()=>{};
   const done=v=>Promise.resolve(v);
+  /** A pretend sign-in library with a pretend cloud in window.__cloud. */
   window.supabase={createClient:()=>({
     auth:{
       onAuthStateChange:f=>{ listener=f; },
@@ -17,6 +19,7 @@ const fake=()=>{
       signOut:()=>{ listener("SIGNED_OUT",null); return done({}); }
     },
     rpc:()=>done({}),
+    /** A pretend table: saves rows into the pretend cloud, each stamped a little later than the one before. */
     from:table=>({
       upsert:rows=>{
         const list=(Array.isArray(rows)?rows:[rows]).map(r=>({...r,updated_at:new Date(Date.now()+window.__cloud.length).toISOString()}));

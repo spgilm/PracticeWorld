@@ -1,3 +1,4 @@
+/** The avatar editor: the preview follows the player, cancel changes nothing, and saving is opt-in. */
 const {test,expect}=require("@playwright/test"),url="http://127.0.0.1:8000/";
 test("avatar preview updates and follows player into town and apartment",async({page})=>{
  await page.goto(url);await page.getByRole("button",{name:"Customize my avatar",exact:true}).click();

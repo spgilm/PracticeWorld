@@ -1,3 +1,4 @@
+/** Photo sync: saved only when asked, on a second device, and deletable; guests are asked for an email. */
 const {test,expect}=require("@playwright/test");
 test.use({storageState:{cookies:[],origins:[]}});
 const url="http://127.0.0.1:8000/";
@@ -15,6 +16,7 @@ const fake=guest=>{
     download:k=>done({data:window.__files[k].blob,error:null}),
     remove:list=>{ list.forEach(k=>delete window.__files[k]); return done({data:[],error:null}); }
   };
+  /** A pretend sign-in library: no real server, with photo room for a signed-in person and none for a guest. */
   window.supabase={createClient:()=>({
     auth:{onAuthStateChange:f=>{ listener=f; },getSession:()=>done({data:{session:null}}),signInAnonymously:()=>{ listener("SIGNED_IN",{user}); return done({data:{user}}); },signOut:()=>{ listener("SIGNED_OUT",null); return done({}); }},
     rpc:name=>done({data:name==="pw_photo_room"?(guest?0:20971520):null,error:null}),

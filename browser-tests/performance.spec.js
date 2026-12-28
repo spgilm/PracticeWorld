@@ -1,3 +1,4 @@
+/** Speed: Home and an activity open in time on a slow device, nothing jumps, and a first tap works. */
 const {test,expect}=require("@playwright/test");
 test.use({storageState:{cookies:[],origins:[]},viewport:{width:1024,height:768}});
 const url="http://127.0.0.1:8000/";

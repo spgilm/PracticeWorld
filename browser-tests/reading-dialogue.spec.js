@@ -83,6 +83,7 @@ test("the lunch conversation and a town adventure keep every sentence and every 
   await expect(longer.locator(".chat-bubble .one-line")).toHaveCount(2);
   await reveal(longer.locator(".chat-actions"),extra.labels);
   await checkText(longer.locator(".chat-bubble.is-mine > span").last(),extra.labels.at(-1));
+  /** Starts four adventures in the page and collects their first choices. */
   const scene=await page.evaluate(async()=>{
     document.querySelector("dialog.conversations[open]").close();
     await practiceDoors.load("adventures");

@@ -1,4 +1,5 @@
 "use strict";
+/** The guided visit: every stop has words, a source file and a screen, and windows grow from the tapped tile. */
 const test=require("node:test");
 const assert=require("node:assert/strict");
 const fs=require("node:fs"), path=require("node:path");

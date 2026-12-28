@@ -1,3 +1,4 @@
+/** The shared wallet, reversible decorations, and outfits that don't affect anything else. */
 const test=require("node:test"),assert=require("node:assert/strict"),P=require("../src/personal-world.js");
 test("wallet spans café and grocery purchases",()=>{let s=P.start();s=P.purchase(s,"cafe",7).state;s=P.purchase(s,"store",9).state;assert.equal(s.wallet,4);assert.equal(s.orders.length,2);assert.equal(P.purchase(s,"cafe",5).state,s);});
 test("wallet rejects invalid amounts",()=>{for(const a of [-1,1.5,NaN])assert.throws(()=>P.purchase(P.start(),"cafe",a));assert.throws(()=>P.purchase(P.start(),"home",1));});

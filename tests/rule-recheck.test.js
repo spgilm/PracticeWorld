@@ -1,4 +1,5 @@
 "use strict";
+/** The yearly rule re-check: when it is due, one issue per state, and which links count as broken. */
 const test=require("node:test");
 const assert=require("node:assert/strict");
 const bot=require("../scripts/rule-recheck.js");

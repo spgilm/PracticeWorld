@@ -59,6 +59,7 @@ function differences(ours, theirs) {
     ...[...a].filter(([p, h]) => b.has(p) && b.get(p) !== h).map(([p]) => "different " + p)
   ];
 }
+/** Steps 1 to 3 above: waits for the live site to name this commit, compares the manifests, then checks the start files’ hashes. A newer live commit ends it well. */
 async function main() {
   const manifest = JSON.parse(fs.readFileSync("dist/manifest.json", "utf8")),
     wanted = process.env.RENDER_GIT_COMMIT || "";

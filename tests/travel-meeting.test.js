@@ -1,4 +1,5 @@
 "use strict";
+/** Travel and meetings: timetables, transfers, schedule questions and the meeting plan. */
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const T = require("../src/travel.js");

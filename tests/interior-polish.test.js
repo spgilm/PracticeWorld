@@ -1,3 +1,4 @@
+/** Room details: furniture depth, menus and counters that don't change costs, and seating choices. */
 const test=require("node:test"),assert=require("node:assert/strict"),P=require("../src/personal-world.js"),T=require("../src/town-leisure.js");
 test("furniture depth is independent of horizontal placement",()=>{let s=P.start();s=P.transition(s,{type:"decor",id:"plant"});s=P.transition(s,{type:"position",id:"plant",slot:"left"});const next=P.transition(s,{type:"depth",id:"plant",row:"front"});assert.equal(next.positions.plant,"left");assert.equal(next.depths.plant,"front");assert.equal(s.depths.plant,undefined);assert.equal(next.wallet,s.wallet);});
 test("furniture depth validates displayed objects and allowed rows",()=>{let s=P.start();assert.throws(()=>P.transition(s,{type:"depth",id:"plant",row:"front"}));s=P.transition(s,{type:"decor",id:"plant"});assert.throws(()=>P.transition(s,{type:"depth",id:"plant",row:"invalid"}));});

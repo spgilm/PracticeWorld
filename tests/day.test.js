@@ -1,4 +1,5 @@
 "use strict";
+/** My day: the starter routine, the activity library, Later, Done and Undo, and First/Then. */
 const test=require("node:test");
 const assert=require("node:assert/strict");
 const kit=require("../src/day.js");
@@ -187,6 +188,7 @@ test("every role practice branch reaches an outcome with a replayable history",(
     assert.equal(course.length,4);
     for(const story of course){
       const outcomes=new Set();
+      /** Walks every path of the story, noting the endings reached. */
       function visit(state){
         const node=story.nodes[state.node];
         if(node.end){

@@ -23,6 +23,7 @@ const PICKS = [
   ["talk-doctor", "A hard conversation for staff", null]
 ];
 
+/** The twelve chosen situations with their branch maps, and the totals across all situations. */
 function collect() {
   const all = sources().map(source => source.graph),
     totals = { scenarios: all.length, decisions: 0, endings: 0, otherWays: 0 };
@@ -32,6 +33,7 @@ function collect() {
       else totals.decisions++;
       for (const choice of node.choices || []) totals.otherWays += E.responses(choice).length - 1;
     }
+  /** One chosen situation: its branch map laid out as rows of dots. */
   const stories = PICKS.map(([id, kind, link, name]) => {
     const story = all.find(graph => graph.id === id);
     if (!story) throw Error("No such situation: " + id);
@@ -46,6 +48,7 @@ function collect() {
       width: map.width,
       lines: map.lines.map(line => [line.from, line.to]),
       nodes: Object.fromEntries(
+        /** One dot of the map: its place and what the step says. */
         map.dots.map(dot => {
           const node = story.nodes[dot.id];
           return [

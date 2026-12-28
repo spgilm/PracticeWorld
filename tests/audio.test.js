@@ -1,3 +1,4 @@
+/** Read-aloud text: whitespace, splitting into parts and keeping words whole. */
 const {test}=require("node:test"),assert=require("node:assert/strict"),A=require("../src/audio.js");
 function mock(voices=[{localService:true,lang:"en-US"}]){const queue=[];let cancels=0;const s={getVoices:()=>voices,cancel:()=>cancels++,speak:u=>queue.push(u)};class U{constructor(text){this.text=text;}}const notices=[];return {ctl:A.controller(s,U,t=>notices.push(t)),queue,notices,cancels:()=>cancels};}
 test("normalizes whitespace",()=>assert.equal(A.clean(" a \n b "),"a b"));

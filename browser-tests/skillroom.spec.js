@@ -1,3 +1,4 @@
+/** The skill room: hands-on mode, carry animations and reduced motion. */
 const {test,expect}=require("@playwright/test"),AxeBuilder=require("@axe-core/playwright").default;const url="http://127.0.0.1:8000/";
 async function open(page,title){await page.goto(url);await page.getByRole("button",{name:title,exact:true}).click();}
 for(const [title,kind] of [["Make a sandwich","kitchen"],["Do laundry","laundry"],["Tidy the room","tidy"]])test(kind+" original room artwork and distinct hotspots",async({page})=>{await open(page,title);const scene=page.locator(".skill-room-"+kind);await expect(scene.locator("svg.skill-room-art")).toBeVisible();const boxes=await scene.locator("[data-scene-slot]").evaluateAll(ns=>ns.map(n=>({x:n.offsetLeft,y:n.offsetTop,w:n.offsetWidth,h:n.offsetHeight})));for(let i=0;i<boxes.length;i++)for(let j=i+1;j<boxes.length;j++){const a=boxes[i],b=boxes[j];expect(a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y).toBe(false);}});

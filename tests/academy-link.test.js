@@ -1,4 +1,5 @@
 "use strict";
+/** Academy assignment links: they round-trip in order and can't assign rules nobody chose. */
 const test=require("node:test");
 const assert=require("node:assert/strict");
 const link=require("../src/academy-link.js");

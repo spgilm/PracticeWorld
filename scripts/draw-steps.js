@@ -505,6 +505,7 @@ function walk(name, mobility, firstRound, arms) {
       dialog: new Node("dialog"),
       tell: t => (words = t)
     }),
+    /** Records each drawn step: its label, picture, targets, message and close view. */
     travelPicture(stage, keys, press) {
       act = press;
       return (label, art, targets, message = "", near = "") =>
@@ -591,6 +592,7 @@ function missingPeople(step) {
  * `nest` follows one picture from where a scan starts and returns the new depth for each group tag.
  */
 const marksOnly = tag => /^<g(?: data-[\w-]+="[^"]*")*>$/.test(tag);
+/** Follows the group tags of one picture; see the note above marksOnly. */
 function nest() {
   const moves = [];
   let depth = 0;
@@ -605,6 +607,7 @@ function nest() {
   };
 }
 
+/** Flat shapes drawn across a seated player's lap, after the player in the same picture. */
 function lapBars(step) {
   if (typeof step.art !== "string" || !/wheel|chair/.test(step.mobility || "")) return [];
   const art = step.art.replace(/<(?:g|svg)\b[^>]*\/>/g, ""),
@@ -749,6 +752,7 @@ function crowding(step) {
   return [...found];
 }
 
+/** People whose faces are covered by something drawn in front of them, unless the words say it should be. */
 function coveredFaces(step) {
   if (typeof step.art !== "string" || (step.coversFaces || []).some(words => words.test(step.words || ""))) return [];
   // An empty group such as <g/> opens and closes at once, so it doesn't change the level.

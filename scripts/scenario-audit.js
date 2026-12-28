@@ -37,6 +37,7 @@ function auditGraph(graph, overrides = {}) {
     });
   }
 
+  /** Visits every state of a story once, within the depth and state budgets, and collects what it can reach. */
   function visit(state, atDepth) {
     if (atDepth > limit.depth) throw Error("Scenario depth budget exceeded: " + graph.id);
     const facts = sorted(new Set((state.facts || []).filter(fact => typeof fact === "string")));
@@ -63,6 +64,7 @@ function auditGraph(graph, overrides = {}) {
       const edge = edgeKey(state.node, choice, choice.index),
         response = (choice.feedbackWhen || []).findIndex(variant => facts.includes(variant.has));
       if (response >= 0) responses.add(variantKey(edge, response));
+      /** Follows each way a choice can be answered, noting the edge. */
       engine.responses(choice).forEach((_, way) => {
         edges.add(edgeKey(state.node, choice, choice.index, way));
         let next;

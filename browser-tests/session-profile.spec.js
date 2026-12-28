@@ -1,4 +1,5 @@
 "use strict";
+/** Repeats learner cycles and reports memory and page size, for maintenance. */
 const { test, expect } = require("@playwright/test");
 
 // Chromium-only diagnostic: repeat identical authored interactions after warmup.
@@ -23,6 +24,7 @@ test("repeat learner cycles and report retained heap and DOM counters", async ({
       const start = performance.now(); control.click(); return performance.now() - start;
     });
   };
+  /** One learner cycle: start playing, visit the café and order, recording memory and page counts. */
   const cycle = async () => {
     const values = [];
     for (const label of ["Start playing", "Visit the café", "I'd like a sandwich, please."]) values.push(await click(label));

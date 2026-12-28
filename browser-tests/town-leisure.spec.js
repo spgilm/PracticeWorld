@@ -1,3 +1,4 @@
+/** Town leisure: adventure choices, and a café order that keeps what was bought. */
 const {test,expect}=require("@playwright/test");
 test("adventure choices can change, pause and skip",async({page})=>{
  await page.goto("http://127.0.0.1:8000/");await page.getByRole("button",{name:"Plan a park picnic",exact:true}).click();

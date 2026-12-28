@@ -1,3 +1,4 @@
+/** Hands-on skills in a browser: kitchen carrying with washing, and laundry through a pause. */
 const {test,expect}=require("@playwright/test"),AxeBuilder=require("@axe-core/playwright").default;const url="http://127.0.0.1:8000/";
 async function open(page,title){await page.goto(url);await page.getByRole("button",{name:title,exact:true}).click();}
 async function hands(page,title){await open(page,title);await page.getByRole("button",{name:"Use hands-on mode"}).click();}

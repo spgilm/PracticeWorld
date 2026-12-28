@@ -1,3 +1,4 @@
+/** Adventure branches on a phone: declining and changing answers stay voluntary. */
 const { test, expect } = require("@playwright/test");
 
 test("a picnic invitation can be declined; the alternate outcome remains voluntary on a phone", async ({ page }) => {

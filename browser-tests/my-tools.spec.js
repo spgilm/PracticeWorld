@@ -1,3 +1,4 @@
+/** My tools in a browser: large messages, the break timer, the choice wheel, About me and goals. */
 const {test,expect}=require("@playwright/test");
 test.use({storageState:{cookies:[],origins:[]}});
 const url="http://127.0.0.1:8000/";

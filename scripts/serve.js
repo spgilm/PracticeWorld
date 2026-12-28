@@ -23,6 +23,7 @@ const types = {
   ".webmanifest": "application/manifest+json"
 };
 http
+  /** Serves one file from dist/, compressed as the live site does. Anything outside it is not found. */
   .createServer((request, response) => {
     const name = decodeURIComponent(new URL(request.url, "http://x").pathname),
       file = path.join(root, name.endsWith("/") ? name + "index.html" : name);

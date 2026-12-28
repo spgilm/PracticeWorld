@@ -43,6 +43,7 @@ const wait = ms => new Promise(done => setTimeout(done, ms));
       const box = await node.boundingBox();
       if (box)
         await page.evaluate(
+          /** Moves the dot that shows where a tap lands in the film. */
           ([x, y]) => {
             let dot = document.getElementById("film-dot");
             if (!dot) {
@@ -78,6 +79,7 @@ const wait = ms => new Promise(done => setTimeout(done, ms));
       ],
       fishing: [
         () => openFishing(),
+        /** Fishing: cast, wait for a bite and pull it in. */
         async () => {
           await wait(700);
           const lake = page.locator(".hobby-stage>svg");
@@ -90,6 +92,7 @@ const wait = ms => new Promise(done => setTimeout(done, ms));
       ],
       talk: [
         () => openTalkBoard(),
+        /** Talk: say I want water on the board. */
         async () => {
           await wait(700);
           for (const word of ["I", "want", "water"])

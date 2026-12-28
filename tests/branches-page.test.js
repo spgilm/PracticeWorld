@@ -1,3 +1,4 @@
+/** The Inside a story page: twelve complete stories, links that match, and totals for every situation. */
 const test=require("node:test"), assert=require("node:assert/strict");
 /** "Inside a story" (branches.html): its data comes from the stories themselves (scripts/build-branches.js). */
 const {collect,PICKS}=require("../scripts/build-branches.js"), {sources}=require("../scripts/scenario-catalog.js"), deepLink=require("../src/deep-link.js"), jobs=require("../src/job-community.js"), academy=require("../src/staff-academy.js");

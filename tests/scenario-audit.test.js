@@ -1,4 +1,5 @@
 "use strict";
+/** The scenario audit tells histories apart and catches impossible choices and feedback. */
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -11,6 +12,7 @@ const { auditGraph, requireCoverage, inventory } = require("../scripts/scenario-
 const choice = (id, next, more = {}) => ({ id, label: id, next, feedback: "A fictional response.", ...more });
 const stop = id => choice(id, "stopped", { exit: true });
 const end = outcomeId => ({ text: "A fictional outcome.", end: true, outcomeId });
+/** A small story used to test the audit. */
 function fork() {
   return {
     id: "fixture",

@@ -1,3 +1,4 @@
+/** The staff academy in a browser: teach, practice and check a course, and the ethics code. */
 const {test,expect}=require("@playwright/test");
 const {tool}=require("./academy-kit.js");
 test.use({storageState:{cookies:[],origins:[]}});

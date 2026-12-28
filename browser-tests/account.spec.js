@@ -1,3 +1,4 @@
+/** The Account screen: it explains itself, loads nothing until asked, and works offline. */
 const {test,expect}=require("@playwright/test");
 const {tool}=require("./academy-kit.js");
 test.use({storageState:{cookies:[],origins:[]}});

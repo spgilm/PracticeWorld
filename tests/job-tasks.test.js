@@ -1,4 +1,5 @@
 "use strict";
+/** Hands-on job tasks: each can be finished, bagging rules, packing feedback and giving change. */
 const test=require("node:test");
 const assert=require("node:assert/strict");
 const T=require("../src/job-tasks.js"), G=require("../src/game-sort.js"), {tracks}=require("../src/job-community.js");

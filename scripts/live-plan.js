@@ -19,6 +19,7 @@ function plan({ event, run, since, now }) {
     return { why: "A newer commit is being checked. It will replace " + run.sha + "." };
   return { sha: run.sha, letGo: event === "workflow_run" || now - Date.parse(run.finished) < PATIENCE };
 }
+/** Finds the newest commit that passed the checks and what came after it, then writes which commit to check. */
 function main() {
   const out = (command, args) => execFileSync(command, args, { encoding: "utf8" }).trim(),
     asked = "repos/" + process.env.GITHUB_REPOSITORY + "/actions/workflows/test.yml/runs?branch=main&status=success&event=push&per_page=1",

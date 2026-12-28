@@ -1,3 +1,4 @@
+/** The market: repeated and reversible basket choices, checkout after review, and what happens when money or space runs out. */
 const test=require("node:test"),assert=require("node:assert/strict"),M=require("../src/market-play.js"),P=require("../src/personal-world.js");
 const act=(s,type,id)=>M.transition(s,{type,id});
 test("shelf items support repeated choices and reversible basket accounting",()=>{let s=M.start();s=act(act(s,"add","bread"),"add","bread");assert.equal(M.total(s),4);assert.deepEqual(act(s,"remove","bread").basket,["bread"]);assert.throws(()=>act(s,"add","unknown"));assert.deepEqual(M.start().basket,[]);});

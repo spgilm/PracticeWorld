@@ -1,4 +1,5 @@
 "use strict";
+/** Players and history: separate saves per player, backups with both, and the activity log's limits. */
 const test=require("node:test");
 const assert=require("node:assert/strict");
 const profiles=require("../src/profiles.js");

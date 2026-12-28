@@ -1,4 +1,5 @@
 "use strict";
+/** Support staff stories branch the way they are written. */
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
 const E = require("../src/engine.js");

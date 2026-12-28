@@ -1,3 +1,4 @@
+/** Moving in a room: pause, directions, roles and unknown things. */
 const {test}=require("node:test"),assert=require("node:assert/strict"),S=require("../src/spatial.js"),X=require("../src/explore.js"),L=require("../src/life.js");
 for(const role of ["staff","learner"])for(const n of X.map(role)){
 test(role+" "+n.id+" walkable spawn",()=>{const s=S.start(role,n.id);assert.equal(S.blocked(S.current(s),s),false);});

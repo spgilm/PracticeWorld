@@ -1,4 +1,5 @@
 "use strict";
+/** Work and community stories: every group covered, links to My day, and job tracks with routines. */
 const test=require("node:test");
 const assert=require("node:assert/strict");
 const engine=require("../src/engine.js");
@@ -17,6 +18,7 @@ test("work and community practice covers every group with distinct scenarios",()
 
 for(const story of stories) test(story.title+" reaches several outcomes with a replayable history",()=>{
   const outcomes=new Set();
+  /** Walks every path of the story: choices differ, and endings take at least two steps. */
   function visit(state){
     const node=story.nodes[state.node];
     if(node.end){ outcomes.add(state.node); assert.ok(state.history.length>=2); return; }

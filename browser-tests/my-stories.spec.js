@@ -1,3 +1,4 @@
+/** My stories on a phone: a list, a note, the next story, and two ways of one story side by side. */
 const {test,expect}=require("@playwright/test");
 /** "My stories": the list, a note, two ways side by side, and forgetting it all again. */
 const url="http://127.0.0.1:8000/";

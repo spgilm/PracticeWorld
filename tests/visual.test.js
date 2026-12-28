@@ -1,3 +1,4 @@
+/** Pictures for illustrations and actions, and none that could mislead for an unknown label. */
 const {test}=require("node:test"),assert=require("node:assert/strict"),V=require("../src/visual.js");
 for(const [id,kind] of [["town","town"],["residence","room"],["work","shop"],["community","town"],["daily","room"],["cafe","shop"],["library","shop"]])test("illustration "+id+" identifies setting",()=>{const s=V.scene(id);assert.equal(s.kind,kind);for(const k of ["sky","ground","wall","roof"])assert.match(s[k],/^#[0-9a-f]{6}$/);});
 for(const [label,id] of [["Pick up Apples","pick"],["Place Book","place"],["Return Cereal","return"],["Retrieve Book","return"],["Talk to Jordan","person"],["Approach Casey","person"],["Go to Grocery store","move"],["Move north","move"],["Take a break","pause"],["Resume exploration","resume"],["End practice","back"]])test("visual action "+label,()=>assert.equal(V.actionIcon(label),V.icon(id)));

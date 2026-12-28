@@ -1,3 +1,4 @@
+/** Pages: the menu and tools stay put, Home fits on a phone, and four pictures with the rest under See more. */
 const {test,expect}=require("@playwright/test");
 const {openSettings,seeMore}=require("./frame-kit.js");
 test.use({storageState:{cookies:[],origins:[]}});
@@ -54,6 +55,7 @@ test("a page shows four pictures, and everything on it opens",async({page})=>{
   await page.goto(url);
   const pictures=page.locator("#screen .page-tile");
   for(const key of (await page.evaluate(()=>mainPages.keys())).filter(k=>k!=="all")){ await show(page,key); await expect(pictures,key).toHaveCount(4); }
+  /** Opens every page and each of its pictures, noting any that fail. */
   const wrong=await page.evaluate(async()=>{
     const bad=[], wait=ms=>new Promise(done=>setTimeout(done,ms)), clear=()=>document.querySelectorAll("dialog[open]").forEach(d=>d.close());
     for(const topic of pageTopics.all){
@@ -299,6 +301,7 @@ for(const width of [320,768,1280]) test("picture tiles are one size, sit in the 
     for(const key of ["home","practice","play","town","at-home","money","getting-help","staff"]){
       await show(page,key);
       if(key!=="staff") await seeMore(page);
+      /** Groups the page's tiles into rows by position and checks their labels. */
       const rows=await page.evaluate(()=>{
         const box=document.querySelector("#screen .page-tiles").getBoundingClientRect(), rows={}, out=[];
         for(const item of document.querySelectorAll("#screen .page-tile")){
@@ -331,6 +334,7 @@ for(const [width,height,large] of [[320,640,true],[390,844,false],[844,390,false
   if(large) await page.evaluate(()=>document.getElementById("large").click());
   await page.getByText("Sound tools",{exact:true}).click();
   const issues=[];
+  /** Lists what is too wide or too small on the open screen: the page, the window and each control. */
   async function inspect(screen){
    const errors=await page.evaluate(()=>{
     const scope=document.querySelector("dialog[open]") || document;

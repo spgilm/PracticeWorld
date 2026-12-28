@@ -1,3 +1,4 @@
+/** State rules, the note coach and the practice shift. */
 const {test,expect}=require("@playwright/test");
 const {tool,setup}=require("./academy-kit.js");
 test.use({storageState:{cookies:[],origins:[]}});

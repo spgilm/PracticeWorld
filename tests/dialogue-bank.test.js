@@ -1,4 +1,5 @@
 "use strict";
+/** Recorded dialogue: every recording is intact, and lookup never matches private text or the wrong character. */
 const {test}=require("node:test"),assert=require("node:assert/strict"),crypto=require("node:crypto"),B=require("../src/dialogue-bank.js"),L=require("../src/life.js"),C=require("../src/contextplay.js"),evidence=require("../docs/DIALOGUE_RECORDINGS.json");
 test("all 154 recordings retain exact generation digests and decode as MP3 data",()=>{
  let count=0;for(const group of evidence.groups){const clips=require("../src/dialogue-clips-"+group.group+".js");assert.equal(Object.keys(clips).length,group.count);assert.equal(crypto.createHash("sha256").update(JSON.stringify(clips)).digest("hex"),group.sha256);for(const v of Object.values(clips)){const b=Buffer.from(v,"base64");assert.equal(b.subarray(0,3).toString(),"ID3");assert.ok(b.length>1000);count++;}}assert.equal(count,154);assert.equal(B.count(),197);

@@ -13,6 +13,7 @@ const D = require("../scripts/data-map.js"),
   sync = require("../src/sync.js"),
   loader = require("../src/loader.js"),
   { stories } = require("../src/job-community.js");
+/** A pretend localStorage that can start with data and run out of room. */
 const store = (start = {}, room = Infinity) => {
   const m = new Map(Object.entries(start));
   return {

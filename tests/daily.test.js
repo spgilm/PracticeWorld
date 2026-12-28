@@ -1,3 +1,4 @@
+/** Daily living: shopping within budget, changing the bus plan and checking before boarding. */
 const {test}=require("node:test"),assert=require("node:assert/strict"),Y=require("../src/daily.js"),I=require("../src/dailyart.js");
 for(const d of Y.defs){const start=()=>Y.start(d.id),act=(s,type,id)=>Y.transition(s,{type,id});
 test(d.id+" starts independent",()=>{const a=start(),b=start();assert.notEqual(a.chosen,b.chosen);assert.equal(a.stage,"choosing");});

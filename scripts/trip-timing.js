@@ -35,6 +35,7 @@ function watch({ selector, expected, returning }) {
     return { words, ids };
   };
   const matches = ({ words, ids }) => words === normalize(expected.words) && JSON.stringify(ids) === JSON.stringify(expected.ids);
+  /** Whether a control can be used now: not disabled, busy or hidden. */
   const usable = el => {
     if (
       !el ||
@@ -48,9 +49,11 @@ function watch({ selector, expected, returning }) {
   globalThis.tripMeasurement = null;
   addEventListener(
     "pointerdown",
+    /** Times how long until the expected choice can be used, frame by frame. */
     () => {
       const start = performance.now();
       let previous = null;
+      /** Checks one frame. When the choice is ready, it reports the time. */
       function frame() {
         const ms = Math.round(performance.now() - start);
         const choice = document.querySelector(selector);

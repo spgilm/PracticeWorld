@@ -1,3 +1,4 @@
+/** Kitchen actions follow the recipe and can be paused. */
 const {test}=require("node:test"),assert=require("node:assert/strict"),J=require("../src/kitchen.js");
 for(const r of J.recipes){const start=()=>J.start(r.id),act=(s,type,id)=>J.transition(s,{type,id});
 test(r.id+" initial choice",()=>{assert.deepEqual(start().items,[]);assert.equal(start().washed,false);});

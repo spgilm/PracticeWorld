@@ -1,3 +1,4 @@
+/** Players and supporters: switching players, the supporter view and simple mode. */
 const {test,expect}=require("@playwright/test");
 const {openSettings}=require("./frame-kit.js");
 const {group}=require("./skills-kit");

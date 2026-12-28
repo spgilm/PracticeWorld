@@ -19,6 +19,7 @@ test("start later in a story, read what came first, and stop at any step", async
 });
 test("the journal is off until someone turns it on; then an ending is there, and can be deleted", async ({ page }) => {
   await page.goto(url);
+  /** Plays the story to an ending, opening the takes first. */
   const end = async () => {
     await page.evaluate(() => openSkillsPractice("skill-dg-answer"));
     const d = page.locator("dialog[open]").last();

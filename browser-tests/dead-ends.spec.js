@@ -1,3 +1,4 @@
+/** No dead ends: screens opened from search or a link can always go back. */
 const {test,expect}=require("@playwright/test");
 // Buttons that did nothing, or broke, when every button on every screen was pressed (the look-over of December 23, 2026).
 test.use({storageState:{cookies:[],origins:[]},viewport:{width:390,height:844}});

@@ -20,6 +20,7 @@ function trace(graph, limits, question) {
     seen = new Set(),
     blocked = [],
     reached = new Set();
+  /** Queues a state to explore, once, within the path budget. */
   const offer = (state, path, initial, unanswered) => {
     const pending = Boolean(question && (question.opens.includes(state.node) || unanswered));
     const key = JSON.stringify([state.node, [...new Set(state.facts || [])].sort(), pending]);
@@ -96,6 +97,7 @@ function explain(graph, missing, limits) {
         if (!parents.has(response.next)) parents.set(response.next, new Set());
         parents.get(response.next).add(name);
       }
+  /** The nearest blocked edge that stops a path to `target`. */
   const nearest = target => {
     let frontier = new Set([target]);
     const used = new Set(frontier);
@@ -113,6 +115,7 @@ function explain(graph, missing, limits) {
       frontier = next;
     }
   };
+  /** One missing node, edge or response, with the shortest path that gets close and what blocks it. */
   return Object.entries(missing).flatMap(([kind, items]) =>
     items.map(target => {
       const item = kind === "nodes" ? target : JSON.parse(target)[0];

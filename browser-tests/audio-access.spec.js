@@ -1,3 +1,4 @@
+/** Audio setup in a browser: onboarding, no voice or a late voice, and no remote voices. */
 const {test,expect}=require("@playwright/test"),AxeBuilder=require("@axe-core/playwright").default;const url="http://127.0.0.1:8000/";
 async function setup(page,empty=false){await page.addInitScript(empty=>{window.spoken=[];window.voices=empty?[]:[{localService:true,lang:"en-US",voiceURI:"local-a",name:"Local A"},{localService:true,lang:"en-GB",voiceURI:"local-b",name:"Local B"},{localService:false,lang:"en-US",voiceURI:"remote",name:"Remote"}];const s=new EventTarget();Object.assign(s,{getVoices:()=>window.voices,cancel(){},speak:u=>{window.spoken.push({text:u.text,pitch:u.pitch,voice:u.voice?.voiceURI??null});u.onend?.();}});Object.defineProperty(window,"speechSynthesis",{value:s});window.SpeechSynthesisUtterance=class{constructor(text){this.text=text;}};},empty);await page.goto(url);}
 async function spoken(page){return page.evaluate(()=>window.spoken.map(x=>x.text).join(" "));}
@@ -160,6 +161,7 @@ test("a phone voice without word boundaries lowers place noise and releases it o
     };
   });
   await setup(page);
+  /** Plays café ambience while speech starts and records how loud the ambience is each time. */
   const levels=await page.evaluate(()=>{
     soundFx.ambient("cafe",{asked:true});
     const readings=[];

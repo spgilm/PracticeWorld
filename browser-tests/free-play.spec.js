@@ -1,3 +1,4 @@
+/** Free play: snacks, the garden and access on a phone. */
 const {test,expect}=require("@playwright/test"),url="http://127.0.0.1:8000/";
 test("free-play snack visually stacks selected ingredients and keeps creations between visits",async({page})=>{
  await page.goto(url);await page.getByRole("button",{name:"Make a café snack",exact:true}).click();

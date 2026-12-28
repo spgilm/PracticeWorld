@@ -1,3 +1,4 @@
+/** Illustrated cards keep their names and actions, and the talk board keeps its message. */
 const {test,expect}=require("@playwright/test");
 const url="http://127.0.0.1:8000/";
 test("illustrated home and learner cards retain native names and actions",async({page})=>{

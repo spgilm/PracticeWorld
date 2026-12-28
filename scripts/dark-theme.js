@@ -139,6 +139,7 @@ function split(text, mark) {
 function tree(css) {
   const text = css.replace(/\/\*[\s\S]*?\*\//g, "");
   let at = 0;
+  /** Splits the style sheet into rules, each with its selector and the colors it sets. */
   function rules() {
     const out = [];
     while (at < text.length) {

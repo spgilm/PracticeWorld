@@ -1,3 +1,4 @@
+/** Staff academy finishing touches: the introduction, reduced motion and the glossary. */
 const {test,expect}=require("@playwright/test");
 const {tool,setup}=require("./academy-kit.js");
 const AxeBuilder=require("@axe-core/playwright").default;

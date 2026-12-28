@@ -1,3 +1,4 @@
+/** My stories: the list's order and limit, short notes, and odd storage left out. */
 const test=require("node:test"), assert=require("node:assert/strict");
 /** "My stories": a list, notes and two ways side by side (roadmap items 229, 233, 241 and 242). */
 const M=require("../src/my-stories.js"), E=require("../src/engine.js"), {stories}=require("../src/job-community.js");

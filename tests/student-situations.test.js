@@ -1,3 +1,4 @@
+/** Student situations: distinct scenarios, objects tied to decisions, and separate drafts. */
 const test=require("node:test"),assert=require("node:assert/strict");
 const engine=require("../src/engine.js"),{tracks,stories}=require("../src/student-situations.js");
 
@@ -9,6 +10,7 @@ test("student library has distinct scenarios in all three practice areas",()=>{
 for(const story of stories)test(story.title+" supports different outcomes and reversible practice",()=>{
  const ends=new Set(),seen=new Set();
  let paths=0,depth=0;
+ /** Walks every path of the story, noting the steps seen and the endings. */
  function visit(state){
   const node=story.nodes[state.node];
   seen.add(state.node);

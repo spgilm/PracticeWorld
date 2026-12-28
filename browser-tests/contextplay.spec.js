@@ -1,3 +1,4 @@
+/** Encounters in a browser: optional, interruptible and skippable without losing anything. */
 const {test,expect}=require("@playwright/test"),AxeBuilder=require("@axe-core/playwright").default;const url="http://127.0.0.1:8000/";
 async function start(page,staff=false){await page.goto(url);await page.getByRole("button",{name:staff?"Explore the staff residence":"Explore the town"}).click();await expect(page.locator(".explore-where")).toBeVisible();await page.getByRole("button",{name:"Explore on foot"}).click();await page.getByLabel("Reduce motion").check();}
 async function go(page,name){await page.getByRole("button",{name:"Go to "+name,exact:true}).click();}

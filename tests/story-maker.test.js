@@ -1,4 +1,5 @@
 "use strict";
+/** The story maker: templates that play, saving and sharing, and broken or hostile links made safe. */
 const test=require("node:test");
 const assert=require("node:assert/strict");
 const M=require("../src/story-maker.js"), E=require("../src/engine.js"), link=require("../src/link-code.js"), {placeKinds}=require("../src/job-community.js");

@@ -1,4 +1,5 @@
 "use strict";
+/** The portfolio pages: deep links, How it's built notes, test counts and links that agree everywhere. */
 const test=require("node:test");
 const assert=require("node:assert/strict");
 const fs=require("node:fs");

@@ -1,3 +1,4 @@
+/** The recorded voice test works without speech synthesis. */
 const {test,expect}=require("@playwright/test");
 test("recorded voice test bypasses missing speech synthesis and decodes media",async({page})=>{
  await page.addInitScript(()=>Object.defineProperty(window,"speechSynthesis",{value:undefined}));

@@ -1,4 +1,5 @@
 "use strict";
+/** Chapters: valid stories, remembered choices set earlier in the same series, and opening in order. */
 const test=require("node:test");
 const assert=require("node:assert/strict");
 const E=require("../src/engine.js");

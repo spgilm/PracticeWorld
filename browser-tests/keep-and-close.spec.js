@@ -91,6 +91,7 @@ test("drafts: a cleared or closed draft is gone after a reload, and nothing type
 test("opening and closing 60 windows leaves no window, no voice and no growing page", async ({ page }) => {
   await page.goto(url);
   const open = ["openCalmPlan", "openStickerBook", "openMemoryGame", "openWordGames", "openTogether", "openBodyMap", "openPaint", "openComicMaker", "openConversation", "openChapters"];
+  /** Opens each screen in `open`, starts reading aloud, then closes it, all inside the page. */
   const round = () =>
     page.evaluate(async names => {
       for (const name of names) {

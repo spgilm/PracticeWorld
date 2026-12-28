@@ -1,3 +1,4 @@
+/** Stickers and celebrations: earned once, declinable on the card, and off when turned off. */
 const {test,expect}=require("@playwright/test");
 const {seeMore}=require("./frame-kit.js");
 test.use({storageState:{cookies:[],origins:[]}});

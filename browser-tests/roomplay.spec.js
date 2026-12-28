@@ -1,3 +1,4 @@
+/** Carrying things between rooms, and keeping them through a break. */
 const {test,expect}=require("@playwright/test");const AxeBuilder=require("@axe-core/playwright").default;const url="http://127.0.0.1:8000/";
 async function start(page,role="learner"){await page.goto(url);await page.getByRole("button",{name:role==="staff"?"Explore the staff residence":"Explore the town"}).click();await expect(page.locator(".explore-where")).toBeVisible();await page.getByRole("button",{name:"Explore on foot"}).click();await page.getByLabel("Reduce motion").check();}
 async function stock(page){await start(page);await page.getByRole("button",{name:"Go to Town square"}).click();await page.getByRole("button",{name:"Go to Grocery store"}).click();await page.getByRole("button",{name:"Go to Stockroom"}).click();}

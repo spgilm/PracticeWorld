@@ -1,4 +1,5 @@
 "use strict";
+/** Every story, talk, adventure and fix has exactly one written follow-up, and private ids can't make one. */
 const test=require("node:test"), assert=require("node:assert/strict");
 const E=require("../src/engine.js"), D=require("../src/scenario-depth.js");
 const original=[
@@ -33,6 +34,7 @@ test("unknown or private story IDs cannot be used to construct a curated follow-
 for(const id of ids) test("scenario continuation: "+id,()=>{
   const g=D.build(id), before=JSON.stringify(g), source=original.find(s=>s.id===id), sourceBefore=source&&JSON.stringify(source);
   const first=E.begin(g), visited=new Set(), endings=new Set(), decisions=[];
+  /** Walks every path of a follow-up: three choices at each step, noting the endings. */
   function walk(state){
     const view=E.look(g,state); visited.add(state.node);
     if(view.end){ endings.add(state.node); decisions.push(state.history.length); return; }

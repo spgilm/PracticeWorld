@@ -1,3 +1,4 @@
+/** Story follow-ups: they remember choices, replay and return focus. */
 const {test,expect}=require("@playwright/test");
 const url="http://127.0.0.1:8000/";
 test.use({viewport:{width:393,height:873},isMobile:true,hasTouch:true});

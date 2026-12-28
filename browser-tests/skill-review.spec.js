@@ -1,3 +1,4 @@
+/** Reviewing a hands-on skill reads what is where, and the partner's AAC can be scanned. */
 const {test,expect}=require("@playwright/test");
 const url="http://127.0.0.1:8000/";
 test("explicit scene review narrates current fictional inventory without changing gameplay",async({page})=>{

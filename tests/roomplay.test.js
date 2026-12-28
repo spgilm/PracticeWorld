@@ -1,3 +1,4 @@
+/** Room play: staff permission is asked for, not assumed, and withdrawal is respected. */
 const {test}=require("node:test"),assert=require("node:assert/strict"),G=require("../src/roomplay.js"),S=require("../src/spatial.js"),L=require("../src/life.js");
 const act=(g,s,type,id)=>G.transition(g,s,{type,id});
 const at=(t,which)=>S.approach(S.start(t.role,which==="source"?t.source:t.dest),which==="source"?t.from:t.to);

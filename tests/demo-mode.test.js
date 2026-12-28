@@ -1,4 +1,5 @@
 "use strict";
+/** Demo mode: sample data is valid, and leaving puts the visitor's own data back exactly. */
 const test=require("node:test");
 const assert=require("node:assert/strict");
 const demo=require("../src/demo-data.js");

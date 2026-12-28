@@ -18,6 +18,7 @@ const base = process.env.LIVE_URL || "https://practiceworld.onrender.com/";
   });
   page.on("pageerror", e => messages.push("page error: " + e.message.slice(0, 220)));
   page.on("requestfailed", r => messages.push("failed: " + r.url().slice(0, 160) + " " + r.failure()?.errorText));
+  /** Runs one check on the live site and records whether it passed, how long it took and a note. */
   const check = async (name, job) => {
     const from = Date.now();
     try {

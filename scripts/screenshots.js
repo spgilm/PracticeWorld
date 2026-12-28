@@ -157,6 +157,7 @@ const shots = [
   await page.screenshot({ path: path.join(out, "laptop.jpg"), type: "jpeg", quality: 74 });
   // The link preview: the town, with the name and what it is for.
   await page.setViewportSize({ width: 1200, height: 630 });
+  /** Puts the town picture and the name on a card for the link preview. */
   await page.evaluate(() => {
     const card = document.createElement("div"),
       art = sceneWithPeople(

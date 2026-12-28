@@ -1,4 +1,5 @@
 "use strict";
+/** Main Street: every place has a story group, and routines open matching stories. */
 const test=require("node:test");
 const assert=require("node:assert/strict");
 const places=require("../src/town-places.js");

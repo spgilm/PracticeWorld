@@ -1,4 +1,5 @@
 "use strict";
+/** Focus stays on the same control after a screen redraws, or moves to its neighbor. */
 const test=require("node:test"),assert=require("node:assert/strict");
 const {match,news}=require("../src/keep-place.js");
 const list=(...names)=>names.map(n=>({name:n.replace(/^!/,""),disabled:n[0]==="!",group:0}));

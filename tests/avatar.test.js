@@ -1,3 +1,4 @@
+/** The avatar's look: saved data is cleaned, can be erased, and falls back to defaults. */
 const test=require("node:test"),assert=require("node:assert/strict"),A=require("../src/avatar.js");
 for(const [key,values] of Object.entries(A.options))test(key+" choices are bounded and immutable",()=>{const s=A.start();for(const [id] of values){const n=A.update(s,key,id);assert.equal(n[key],id);assert.deepEqual({...n,[key]:s[key]},s);}assert.throws(()=>A.update(s,key,"not-an-option"));});
 test("appearance sanitizer drops unknown data and prototype fields",()=>{const s=A.sanitize(JSON.parse('{"skin":"deep","style":"braids","eyes":"green","name":"private","__proto__":{"outfit":"gold"},"hair":"invalid"}'));assert.equal(s.skin,"deep");assert.equal(s.style,"braids");assert.equal(s.eyes,"green");assert.equal(s.hair,"dark");assert.equal(s.outfit,"teal");assert.equal(Object.hasOwn(s,"name"),false);assert.equal(Object.hasOwn(s,"__proto__"),false);});

@@ -1,4 +1,5 @@
 "use strict";
+/** Doors to features that load later: each leads to its function, passes on its arguments and opens the last thing picked. */
 const test=require("node:test");
 const assert=require("node:assert/strict");
 const fs=require("node:fs"), path=require("node:path");

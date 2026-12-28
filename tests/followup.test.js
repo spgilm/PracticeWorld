@@ -1,4 +1,5 @@
 "use strict";
+/** The follow-up room can't open in an unknown room or with a bad selection. */
 const {test}=require("node:test");
 const assert=require("node:assert/strict");
 const Y=require("../src/daily.js"),F=require("../src/followup.js"),H=require("../src/skillplay.js");

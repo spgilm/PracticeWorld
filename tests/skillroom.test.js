@@ -1,3 +1,4 @@
+/** The skill room: the move animation's geometry and the kitchen's handwashing guidance. */
 const {test}=require("node:test"),assert=require("node:assert/strict"),R=require("../src/skillroom.js"),H=require("../src/skillplay.js"),J=require("../src/kitchen.js"),Y=require("../src/daily.js");
 for(const [kind,id] of [...J.recipes.map(r=>["kitchen",r.id]),...Y.defs.map(d=>["daily",d.id])]){
 const d=H.definition(kind,id),s=kind==="kitchen"?J.transition(J.start(id),{type:"wash"}):Y.start(id),h={...H.initial(kind,id),enabled:true},item=d.items[0].id;

@@ -1,3 +1,4 @@
+/** Chapters remember choices, town events on a date, and a pet in the park. */
 const {test,expect}=require("@playwright/test");
 test.use({storageState:{cookies:[],origins:[]}});
 const url="http://127.0.0.1:8000/";

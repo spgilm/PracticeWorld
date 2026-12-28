@@ -77,6 +77,7 @@ function runs(files, sizeOf, count) {
   return out;
 }
 
+/** Which files go into which joined file: the start bundles from index.html, and one per group that loads later. */
 function plan(root) {
   const page = fs.readFileSync(path.join(root, "index.html"), "utf8");
   const first = [...page.matchAll(TAG)].map(m => m[1]);

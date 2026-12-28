@@ -1,4 +1,5 @@
 "use strict";
+/** Screen helpers: scanning, message commands and visibility checks. */
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
 const { nextControl, syncMessage, visibilitySnapshot } = require("../src/ui-utils.js");

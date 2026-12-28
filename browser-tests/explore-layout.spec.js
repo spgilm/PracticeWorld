@@ -1,3 +1,4 @@
+/** The town page layout and the staff residence map. */
 const {test,expect}=require("@playwright/test");
 test.use({storageState:{cookies:[],origins:[]}});
 const url="http://127.0.0.1:8000/";

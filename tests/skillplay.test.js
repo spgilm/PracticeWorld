@@ -1,3 +1,4 @@
+/** Hands-on skills: wash first, budgets, travel plans and review that stops changes. */
 const {test}=require("node:test"),assert=require("node:assert/strict"),H=require("../src/skillplay.js"),J=require("../src/kitchen.js"),Y=require("../src/daily.js"),F=require("../src/skillsound.js");
 const defs=[...J.recipes.map(r=>["kitchen",r.id]),...Y.defs.map(d=>["daily",d.id])];
 for(const [kind,id] of defs){

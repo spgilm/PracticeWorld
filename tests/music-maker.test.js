@@ -1,4 +1,5 @@
 "use strict";
+/** Music maker: pads, saving and loading, even beats in every mood, and song ideas from a number. */
 const test=require("node:test");
 const assert=require("node:assert/strict");
 const M=require("../src/music-maker.js");

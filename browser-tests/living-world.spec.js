@@ -1,3 +1,4 @@
+/** The living world: people move by turns, and motion follows the settings. */
 const {test,expect}=require("@playwright/test");const AxeBuilder=require("@axe-core/playwright").default;const url="http://127.0.0.1:8000/";
 async function start(page){await page.goto(url);await page.getByRole("button",{name:"Explore the town"}).click();await expect(page.locator(".explore-where")).toBeVisible();await page.getByRole("button",{name:"Explore on foot"}).click();}
 test("turn-driven NPC changes tile",async({page})=>{await start(page);const before=await page.locator(".spatial-tile").evaluateAll(a=>a.findIndex(x=>x.classList.contains("npc")));await page.getByRole("button",{name:"See what happens next"}).click();const after=await page.locator(".spatial-tile").evaluateAll(a=>a.findIndex(x=>x.classList.contains("npc")));expect(after).not.toBe(before);await expect(page.getByText("Avatar position: column 1, row 5.")).toBeVisible();});

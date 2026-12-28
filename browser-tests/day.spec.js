@@ -1,3 +1,4 @@
+/** My day in a browser: Now and Next, steps one at a time, and Later and Undo. */
 const {test,expect}=require("@playwright/test");
 test.use({storageState:{cookies:[],origins:[]}});
 const url="http://127.0.0.1:8000/";

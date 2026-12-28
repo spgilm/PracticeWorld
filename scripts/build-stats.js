@@ -15,6 +15,7 @@ const filesIn = (dir, filter) => (fs.existsSync(dir) ? fs.readdirSync(dir).filte
 const ran = require("./test-counts.json");
 const atLeast = n => Math.floor(n / 50) * 50;
 
+/** Counts what the app contains and how it is tested, reading the source files under `root`. */
 function collect(root) {
   const want = file => {
     try {

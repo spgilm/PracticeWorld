@@ -1,3 +1,4 @@
+/** Recreation: the bus to the garden, the photo walk and the gallery. */
 const {test,expect}=require("@playwright/test");
 const {openSettings}=require("./frame-kit.js");
 const town=async page=>{await page.goto("http://127.0.0.1:8000/");await page.getByRole("button",{name:"Explore the town",exact:true}).click();await expect(page.locator(".explore-where")).toBeVisible();await page.getByRole("button",{name:"Go to Town square",exact:true}).click();};

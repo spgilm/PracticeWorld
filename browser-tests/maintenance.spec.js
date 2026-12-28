@@ -1,3 +1,4 @@
+/** Maintenance checks: the visibility snapshot and narration refresh. */
 const {test,expect}=require("@playwright/test");
 const url="http://127.0.0.1:8000/";
 
@@ -5,10 +6,12 @@ test("visibility snapshot matches legacy traversal and reduces style lookups on 
   await page.goto(url);
   await page.getByRole("button",{name:"Explore the town"}).click();await expect(page.locator(".explore-where")).toBeVisible();
   await page.getByRole("button",{name:"Explore on foot"}).click();
+  /** Compares the old visibility walk with the cached snapshot on the same screen, counting style lookups. */
   const result=await page.evaluate(()=>{
     const nodes=[...document.querySelectorAll("#screen *")];
     const blocked="[hidden],[aria-hidden=true],script,style,template";
     let oldChecks=0,newChecks=0;
+    /** The old way: checks each parent's style for every node. */
     const legacy=n=>{
       if(n.closest(blocked))return false;
       for(let p=n;p instanceof Element;p=p.parentElement){

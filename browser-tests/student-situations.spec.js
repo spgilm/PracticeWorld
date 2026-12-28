@@ -1,3 +1,4 @@
+/** Student situations: a friend, revisiting a decision, and clearing history on exit. */
 const {test,expect}=require("@playwright/test");
 test.use({storageState:{cookies:[],origins:[]}});
 const click=(root,name)=>root.getByRole("button",{name,exact:true}).click();

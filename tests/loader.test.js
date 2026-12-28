@@ -1,4 +1,5 @@
 "use strict";
+/** Loading: files that load later exist, assets come from a known commit, and first-load size stays in budget. */
 const test=require("node:test");
 const assert=require("node:assert/strict");
 const fs=require("node:fs");

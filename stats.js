@@ -22,6 +22,7 @@
     account: "The Account screen"
   };
   var status = document.getElementById("stats-status");
+  /** Adds a row of two cells to a table. */
   function row(tbody, a, b) {
     var tr = document.createElement("tr"),
       x = document.createElement("td"),
@@ -43,6 +44,7 @@
       if (!r.ok) throw new Error(r.status);
       return r.json();
     })
+    /** Shows the last 30 days of visit counts: a bar chart, a table by day and a table of the features used. */
     .then(function (rows) {
       if (!Array.isArray(rows) || !rows.length) {
         status.textContent = "No visits counted in the last 30 days yet.";
@@ -68,6 +70,7 @@
         SLOTS = 30,
         last = days.length ? Date.parse(days[days.length - 1] + "T00:00:00Z") : 0;
       svg.setAttribute("viewBox", "0 0 " + SLOTS * 24 + " 120");
+      /** One bar of the chart for a day. */
       days.forEach(function (d) {
         var i = SLOTS - 1 - Math.round((last - Date.parse(d + "T00:00:00Z")) / 864e5);
         if (i < 0) return;

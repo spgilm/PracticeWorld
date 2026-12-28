@@ -1,4 +1,5 @@
 "use strict";
+/** Staff academy finishing touches: openings, glossary links, narration voices and team counts. */
 const test=require("node:test");
 const assert=require("node:assert/strict");
 const {courses}=require("../src/staff-academy.js");

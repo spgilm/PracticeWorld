@@ -206,6 +206,7 @@ async function github(path, options = {}) {
   return res.json();
 }
 
+/** Prints which state rules are due for a re-check and which source links look broken. With --issues it opens issues. */
 async function main() {
   if (process.env.LOOK) return look(process.env.LOOK);
   const all = topics(),

@@ -1,4 +1,5 @@
 "use strict";
+/** The evening shift stays the default for older practice records. */
 const test=require("node:test");
 const assert=require("node:assert/strict");
 const {shifts,score,steps,note}=require("../src/shift-sim.js");

@@ -1,4 +1,5 @@
 "use strict";
+/** Outdoor scenes: clean markup at every hour and season, light after dark, and the seasons' changes. */
 const test=require("node:test");
 const assert=require("node:assert/strict");
 const fs=require("node:fs"), path=require("node:path");

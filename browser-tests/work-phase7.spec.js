@@ -1,3 +1,4 @@
+/** Work in a browser: the career explorer, the resume and a pretend job application. */
 const {test,expect}=require("@playwright/test");
 test.use({storageState:{cookies:[],origins:[]}});
 const url="http://127.0.0.1:8000/";

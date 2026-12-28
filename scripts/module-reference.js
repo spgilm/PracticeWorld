@@ -124,6 +124,7 @@ const table = files => [
   ""
 ];
 
+/** The text of MODULE_REFERENCE.md: every file with what its opening comment says, by group. */
 function text() {
   const { lazy } = require("../src/loader.js"),
     html = fs.readFileSync(path.join(root, "index.html"), "utf8"),

@@ -1,3 +1,4 @@
+/** The photo walk: bounded picture areas, permission before photographing a neighbor, and memories kept as they were. */
 const test=require("node:test"), assert=require("node:assert/strict"), photo=require("../src/photo-walk.js"), album=require("../src/album.js"), pet=require("../src/pet-care.js");
 test("all three picture regions are bounded and invalid places cannot be captured",()=>{
   assert.deepEqual([0,239,240,479,480,720].map(photo.frameAt),["left","left","center","center","right","right"]);

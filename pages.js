@@ -5,6 +5,7 @@
   var fmt = function (n) {
     return Number(n).toLocaleString("en-US");
   };
+  /** Adds one fact to a list: a number in bold and the words after it. */
   function add(list, number, words) {
     var li = document.createElement("li"),
       b = document.createElement("strong"),
@@ -14,6 +15,7 @@
     li.append(b, s);
     list.append(li);
   }
+  /** Fills the facts on the page from the build numbers. */
   function fill(stats) {
     var facts = document.getElementById("facts");
     if (facts) {
@@ -73,6 +75,7 @@
     })[0];
     if (c) start(c, true);
   }
+  /** Plays a clip, pausing any other. `byItself` marks a clip that started on its own. */
   function start(c, byItself) {
     if (playing && playing !== c) playing.video.pause();
     playing = c;
@@ -89,6 +92,7 @@
     c.button.textContent = on ? "Pause" : c.video.ended ? "Play again" : "Play";
     c.button.setAttribute("aria-label", c.button.textContent + ": " + c.title);
   }
+  /** Sets up one clip: its play button and what it remembers. */
   figures.forEach(function (f) {
     var c = {
       video: f.querySelector("video"),
@@ -129,6 +133,7 @@
     return;
   }
   var near = new IntersectionObserver(
+    /** Loads a clip's poster when it comes near the screen. */
     function (list) {
       list.forEach(function (x) {
         if (x.isIntersecting) {
@@ -144,6 +149,7 @@
     { rootMargin: "500px" }
   );
   var view = new IntersectionObserver(
+    /** Notes which clips are almost all on screen, pauses ones that left, and plays the next one waiting. */
     function (list) {
       list.forEach(function (x) {
         var c = clips.filter(function (k) {

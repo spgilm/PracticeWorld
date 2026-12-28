@@ -1,4 +1,5 @@
 "use strict";
+/** Staff tools: the note coach, the practice shift and the practice record. */
 const test=require("node:test");
 const assert=require("node:assert/strict");
 const coach=require("../src/doc-coach.js");

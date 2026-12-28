@@ -1,3 +1,4 @@
+/** Work and community stories in a browser, and opening them from My day. */
 const {test,expect}=require("@playwright/test");
 const {group}=require("./skills-kit");
 test.use({storageState:{cookies:[],origins:[]}});

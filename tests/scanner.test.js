@@ -1,4 +1,5 @@
 "use strict";
+/** Switch scanning: rows, then items, one press for a single control, and back to rows. */
 const test=require("node:test");
 const assert=require("node:assert/strict");
 const kit=require("../src/scanner.js");

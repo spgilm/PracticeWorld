@@ -1,3 +1,4 @@
+/** The café: snacks in any order, choices that can be undone, optional drinks and serving. */
 const test=require("node:test"),assert=require("node:assert/strict"),C=require("../src/cafe-play.js");
 const a=(s,type,extra={})=>C.transition(s,{type,...extra});
 test("snack layers preserve freely chosen order and duplicates",()=>{const s=C.start(),n=a(a(a(s,"add",{id:"bread"}),"add",{id:"cheese"}),"add",{id:"bread"});assert.deepEqual(n.layers,["bread","cheese","bread"]);assert.deepEqual(s.layers,[]);});

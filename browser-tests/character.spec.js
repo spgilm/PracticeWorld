@@ -1,3 +1,4 @@
+/** Conversation repair in a browser: drafts kept, AAC repair words and a voluntary stop. */
 const {test,expect}=require("@playwright/test");
 const url="http://127.0.0.1:8000/";
 test("repair command preserves unsent draft and offers AAC repair words",async({page})=>{

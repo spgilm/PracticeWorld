@@ -1,4 +1,5 @@
 "use strict";
+/** Records redraw samples for maintenance, with no timing limits. */
 const { test, expect } = require("@playwright/test");
 
 // This measures synchronous click-to-DOM work in one synthetic Chromium session.
@@ -8,6 +9,7 @@ test("record representative learner, AAC and snack redraw samples without timing
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("http://127.0.0.1:8000/");
   const samples = [];
+  /** Presses a button and records how long the click took and how much of the page changed. */
   const act = async (name, label) => {
     const target = page.getByRole("button", { name, exact: true });
     await expect(target).toBeVisible();

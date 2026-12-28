@@ -1,3 +1,4 @@
+/** Scene actions: inventory, permission and a withdrawn preference are respected. */
 const {test}=require("node:test"),assert=require("node:assert/strict"),D=require("../src/sceneplay.js"),S=require("../src/spatial.js"),G=require("../src/roomplay.js"),X=require("../src/explore.js");
 for(const role of ["staff","learner"])for(const n of X.map(role)){
  for(const id of ["object-0","object-1",...(n.person?["person"]:[])]){

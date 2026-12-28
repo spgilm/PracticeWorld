@@ -1,4 +1,5 @@
 "use strict";
+/** Search: the saved list matches the app, everyday words find the right place, and small slips still match. */
 const test=require("node:test");
 const assert=require("node:assert/strict");
 const fs=require("node:fs"), path=require("node:path");

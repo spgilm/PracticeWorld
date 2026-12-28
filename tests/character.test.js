@@ -1,4 +1,5 @@
 "use strict";
+/** Conversation partners: repeat, rephrase and repair, withdrawal, and staying in character. */
 const {test}=require("node:test"),assert=require("node:assert/strict");
 const Q=require("../src/character.js"),L=require("../src/life.js"),H=require("../src/skillplay.js"),Y=require("../src/daily.js"),C=require("../src/contextplay.js");
 for(const [input,expected] of [["Please repeat that!","repeat"],["another way","rephrase"],["You misunderstood","repair"],["I want to try myself","independent"],["stop talking","stop"],["I do not want you to stop talking",null],["private draft",null]])test("explicit intent "+input,()=>assert.equal(Q.intent(input),expected));

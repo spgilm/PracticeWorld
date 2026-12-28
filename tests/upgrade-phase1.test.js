@@ -1,4 +1,5 @@
 "use strict";
+/** The front door, Gus's tips, the sky and the sounds. */
 const test=require("node:test");
 const assert=require("node:assert/strict");
 const door=require("../src/front-door.js");

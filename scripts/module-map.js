@@ -28,6 +28,7 @@ function measureStories(files) {
   const code = content(root, { path: "src/bundles/stories.js", files }, f => fs.readFileSync(path.join(root, f), "utf8"));
   return { files: files.length, bytes: Buffer.byteLength(code), sent: zlib.gzipSync(code).length };
 }
+/** The sizes of what loads at the start and of each group that loads later, as a visitor downloads them. */
 function sizes() {
   const { lazy, needs } = require("../src/loader.js"),
     html = fs.readFileSync(path.join(root, "index.html"), "utf8"),
@@ -44,6 +45,7 @@ function sizes() {
   };
 }
 const kb = n => (n / 1024).toFixed(1) + " KB";
+/** The text of MODULE_MAP.md. */
 function text() {
   const { start, styles, groups, packs } = sizes(),
     lines = [
@@ -94,6 +96,7 @@ function firstUse(groups, name) {
   const byId = new Map(groups.map(g => [g.id, g])),
     included = new Set(),
     visiting = new Set();
+  /** Adds a group and the groups it needs, once each. A loop of needs throws. */
   function add(id) {
     if (included.has(id)) return;
     if (visiting.has(id)) throw Error("Circular dependency: " + id);
@@ -131,6 +134,7 @@ function report(before, after) {
   return [
     "First use in gzip bytes (each required group once). Excludes startup, optional recordings and individual story packs.",
     ...rows.map(
+      /** One line of the comparison: a group's size before and after. */
       r =>
         r.id +
         ": " +

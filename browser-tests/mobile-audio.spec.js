@@ -1,3 +1,4 @@
+/** Read-aloud on a phone: curated text without a local voice, and read-aloud controls on every screen. */
 const {test,expect}=require("@playwright/test");
 const routes=require("./routes.js");
 const {everyTab}=require("./access-kit.js");
@@ -35,6 +36,7 @@ test("every discoverable route and inner tab checks explicitly authored read-alo
   await setup(page);
   const failures=[],unopened=[],seen=new Set();
   let opened=0,checked=0;
+  /** Presses each read-aloud button on the open screen and notes any that did not speak. */
   async function check(name){
     const result=await page.evaluate(async()=>{
       const root=[...document.querySelectorAll("dialog[open]")].pop()||document.querySelector("#screen");

@@ -1,4 +1,5 @@
 "use strict";
+/** Living on my own: recipes, the chore chart, the grocery trip and the pretend pill organizer. */
 const test=require("node:test");
 const assert=require("node:assert/strict");
 const recipes=require("../src/recipes.js");

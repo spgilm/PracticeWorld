@@ -1,4 +1,5 @@
 "use strict";
+/** Work: career cards, the resume, the job application and more. */
 const test=require("node:test");
 const assert=require("node:assert/strict");
 const careers=require("../src/careers.js");

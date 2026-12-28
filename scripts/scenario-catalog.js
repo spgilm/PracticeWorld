@@ -13,6 +13,7 @@ const { find } = require("../src/story-voice.js");
 /** Collapse choose/continue (or skip) into a forward edge. Back, change, pause and end remain controls in the UI. */
 function adventureGraph(definition) {
   const nodes = {};
+  /** Turns an adventure into a graph of steps by trying every choice, and returns the id of this step. */
   function visit(state) {
     if (state.done) {
       const result = adventures.ending(state);
@@ -22,6 +23,7 @@ function adventureGraph(definition) {
     const id = "step-" + state.index + "-" + state.history.map(h => h.step + "." + h.choice + (h.way ? "." + h.way : "")).join("-");
     if (Object.hasOwn(nodes, id)) return id;
     const scene = adventures.situation(state);
+    /** One choice of the step and the step it leads to. */
     const choices = scene.choices.map(([label, feedback], index) => {
       const picked = adventures.transition(state, { type: "choose", index });
       const next = visit(adventures.transition(picked, { type: "next" }));
@@ -53,6 +55,7 @@ function fixGraph(problem) {
 /** Inventory ownership, presentation dependencies, and exact recording matches. Never load participant data. */
 function sources() {
   const items = [];
+  /** Adds a module's stories to the catalog, with their depth and recorded lines. */
   function add(module, graphs, renderer, format = "graph", dependencies = []) {
     for (const graph of graphs) {
       const record = depth.catalog[graph.id];

@@ -1,3 +1,4 @@
+/** Learner conversations connect from one line to the next, and a refusal is respected. */
 const {test}=require("node:test"),assert=require("node:assert/strict"),D=require("../src/learner-dialogue.js"),L=require("../src/life.js"),C=require("../src/contextplay.js");
 function seed(e){return {role:e.role,place:e.place,eventId:e.id,turn:0,reply:e.prompt,paused:false,pose:"speaking",seed:0,seen:[e.id]};}
 function select(s,label){assert.ok(D.current(s).choices.some(c=>c[0]===label));return D.transition(s,{type:"choose",index:D.current(s).choices.findIndex(c=>c[0]===label)});}

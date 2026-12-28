@@ -1,3 +1,4 @@
+/** Saved things: see them, keep them, delete one kind. */
 const {test,expect}=require("@playwright/test");
 const {openSettings}=require("./frame-kit.js");
 /** "What is saved here": every saved thing is listed in plain words, and one kind can go without the others. */

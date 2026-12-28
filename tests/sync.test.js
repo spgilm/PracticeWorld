@@ -1,4 +1,5 @@
 "use strict";
+/** Sync: only agreed saves, the first sync, newer copies, and offline changes. */
 const test=require("node:test");
 const assert=require("node:assert/strict");
 const S=require("../src/sync.js");
