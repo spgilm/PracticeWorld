@@ -81,6 +81,8 @@ footer .build-note{margin:.9rem auto 0}
 .sticker-card{position:fixed;left:50%;bottom:1rem;transform:translateX(-50%);z-index:60;width:min(26rem,calc(100vw - 2rem));padding:.8rem 1rem;border-radius:var(--look-radius);background:var(--look-surface);border:2px solid var(--look-ink);box-shadow:0 .8rem 2rem -1rem rgba(20,43,80,.6);animation:pw-rise .35s ease-out}
 .sticker-card-row{display:flex;align-items:center;gap:.8rem}
 .sticker-card-row p{margin:0;font-weight:700}
+/* While a sticker note shows, the window or page under it gets room at the bottom, so its last buttons can scroll out from under the note. */
+dialog[open]:has(>.sticker-card),body:has(>.sticker-card){padding-bottom:11rem}
 .sticker-art{width:3.4rem;height:3.4rem;flex:none}
 .sticker-grid{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(8.5rem,1fr));gap:.8rem}
 .sticker-item{display:flex;flex-direction:column;align-items:center;text-align:center;gap:.25rem;padding:.6rem;border-radius:var(--look-radius);background:var(--look-paper)}
@@ -210,15 +212,16 @@ body.pictures-first .lesson-prompt,body.pictures-first .lesson-outcome{font-size
 .place-note{padding:.5rem .8rem;border-radius:.6rem;background:#ffdee4;font-weight:700}
 .main-street-link{margin-top:.6rem}
 
-/* Talking and connecting */
+/* Talking and connecting. Speech bubbles keep a light fill of their own, so who is talking shows at a glance:
+   the other person cool and on the left, me soft teal and on the right, a note warm and in the middle, each with a name too. */
 .chat-log{list-style:none;padding:0;margin:.6rem 0;display:flex;flex-direction:column;gap:.4rem;max-height:22rem;overflow:auto}
-.chat-bubble{max-width:85%;padding:.5rem .8rem;border-radius:1rem;background:#eef3fb;align-self:flex-start;display:flex;flex-direction:column;gap:.1rem}
-.chat-bubble strong{font-size:.875rem;color:#4a5a73}
-.chat-bubble.is-mine{align-self:flex-end;background:#d2f6d9}
-.chat-bubble.is-note{align-self:center;background:#fff0b8;font-style:italic}
-.chat-cue{display:inline-block;margin:.2rem 0;padding:.2rem .7rem;border-radius:999px;background:#142b50;color:#fff;font-weight:700;font-size:.9rem}
+.chat-bubble{max-width:85%;padding:.5rem .8rem;border-radius:var(--look-radius);background:#eef3fb;color:var(--look-ink);align-self:flex-start;display:flex;flex-direction:column;gap:.1rem}
+.chat-bubble strong{font-size:.875rem;color:var(--look-calm)}
+.chat-bubble.is-mine{align-self:flex-end;background:var(--look-main-soft)}
+.chat-bubble.is-note{align-self:center;background:var(--look-warm-soft);font-style:italic}
+.chat-cue{display:inline-block;margin:.2rem 0;padding:.2rem .7rem;border-radius:999px;background:var(--look-ink);color:var(--look-surface);font-weight:700;font-size:.9rem}
 .chat-cue:empty{display:none}
-.convo-map-box{margin:.8rem 0;padding:.6rem .8rem;border-radius:.8rem;background:#f7f9ff;border:1px dashed #b6c6e2}
+.convo-map-box{margin:.8rem 0;padding:.6rem .8rem;border-radius:var(--look-radius);background:var(--look-paper);border:1px dashed var(--look-line)}
 .phone-frame{width:min(22rem,100%);margin:.6rem auto;border:8px solid #142b50;border-radius:2rem;background:#fff;overflow:hidden}
 .phone-top{display:flex;justify-content:space-between;padding:.3rem .8rem;background:#142b50;color:#fff;font-size:.85rem}
 .phone-screen{padding:.8rem;min-height:18rem}
@@ -248,13 +251,13 @@ body.pictures-first .lesson-prompt,body.pictures-first .lesson-outcome{font-size
 .advocacy-big-pic{font-size:5rem}
 .advocacy-big-text{font-size:clamp(1.8rem,6vw,3rem);font-weight:800;margin:.4rem 0}
 .wallet-card{display:inline-flex;align-items:center;gap:.4rem;width:3.4in;height:2.1in;margin:.1in;padding:.2in;border:1px solid #142b50;border-radius:.15in;font-size:16pt;vertical-align:top}
-.talk-message{min-height:3rem;padding:.6rem .8rem;border-radius:.8rem;border:2px solid #142b50;font-size:1.3rem;font-weight:700;background:#fff}
+.talk-message{min-height:3rem;padding:.6rem .8rem;border-radius:var(--look-radius);border:2px solid var(--look-ink);font-size:1.3rem;font-weight:700;background:var(--look-surface);color:var(--look-ink)}
 .talk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(6.2rem,1fr));gap:.4rem;margin:.6rem 0}
-.talk-cell:hover{background:var(--cell,#fff);box-shadow:0 0 0 2px #214f84}
-.talk-cell{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.2rem;min-height:5.2rem;border-radius:.7rem;border:2px solid #9aa8bf;background:var(--cell,#fff);color:#142b50;font-weight:700}
+.talk-cell:hover{background:var(--cell,#fff);box-shadow:0 0 0 2px var(--look-main)}
+.talk-cell{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.2rem;min-height:5.2rem;border-radius:calc(var(--look-radius) - 2px);border:2px solid var(--look-line);background:var(--cell,#fff);color:var(--look-ink);font-weight:700}
 .talk-pic{font-size:1.7rem}
 .talk-legend{display:flex;flex-wrap:wrap;gap:.3rem;list-style:none;padding:0;margin:.4rem 0;font-size:.85rem}
-.talk-legend li{padding:.1rem .5rem;border-radius:.4rem;background:var(--cell);border:1px solid #9aa8bf}
+.talk-legend li{padding:.1rem .5rem;border-radius:.4rem;background:var(--cell);border:1px solid var(--look-line)}
 .ai-label{padding:.5rem .8rem;border-radius:.6rem;background:#e6ddff;font-weight:700}
 
 /* Living on my own */

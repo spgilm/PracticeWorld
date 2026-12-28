@@ -187,3 +187,16 @@ test("a picked chip and a picked quiet space setting have the chosen look, not a
   const newer=fs.readFileSync(path.join(root,"styles/09-newer-screens.css"),"utf8");
   assert.match(newer,/\.pick-chip\[aria-pressed="true"\]::before\{content:"✓"/,"the check mark shows a picked chip without color");
 });
+
+test("Talk: a fold inside Say it my way is a line, a sticker note leaves room under it, and saved things are not boxes in a box",()=>{
+  const newer=fs.readFileSync(path.join(root,"styles/09-newer-screens.css"),"utf8");
+  const inner=ruleIn(newer,":is(.say-it,.story-help) :is(.say-it,.story-help)");
+  assert.match(inner,/border:0/);
+  assert.match(inner,/border-top:1px solid var\(--look-line\)/);
+  assert.match(ruleIn(newer,":is(.saved-kind,.saved-all)"),/border:0;border-top:1px solid var\(--look-line\)/);
+  assert.match(ruleIn(newer,".saved-all"),/border:2px solid var\(--look-warm\)/,"Remove everything still stands apart");
+  const play=fs.readFileSync(path.join(root,"styles/05-play-and-living.css"),"utf8");
+  assert.match(ruleIn(play,"dialog[open]:has(>.sticker-card),body:has(>.sticker-card)"),/padding-bottom:11rem/);
+  assert.match(ruleIn(play,".chat-bubble.is-mine"),/background:var\(--look-main-soft\)/);
+  assert.match(ruleIn(play,".talk-message"),/border:2px solid var\(--look-ink\)/);
+});
