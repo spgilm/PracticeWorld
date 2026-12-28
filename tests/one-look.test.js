@@ -22,7 +22,9 @@ const names=["--look-ink","--look-paper","--look-surface","--look-calm","--look-
   "--look-text-s","--look-text-m","--look-text-l","--look-text-xl","--look-text-xxl"];
 
 test("every shared value is defined once",()=>{
-  for(const name of names) assert.equal(look.split(name+":").length-1,1,name);
+  // Themes such as Calm may change a value later; the list itself is in the first :root block.
+  const list=/:root\{([^}]*)\}/.exec(look)[1];
+  for(const name of names) assert.equal(list.split(name+":").length-1,1,name);
 });
 
 test("words, edges and the focus ring pass contrast on every surface",()=>{
@@ -60,4 +62,28 @@ test("the frame uses the shared values, and where I am shows without color too",
   const current=/\.main-menu button\[aria-current\]\{([^}]*)\}/.exec(frame)[1];
   assert.match(current,/background:var\(--look-ink\)/,"navy, so teal stays for the one main action");
   assert.match(current,/text-decoration:underline/,"an underline shows where I am without color");
+});
+
+test("one main button look, one chosen look, and Calm keeps its own main color",()=>{
+  const main=rules.filter(([s])=>/button\.vs-primary/.test(s)&&/:not\(:disabled/.test(s)&&!/:hover/.test(s));
+  assert.equal(main.length,1,"one rule paints the main button");
+  assert.match(main[0][1],/background:var\(--look-main\)/);
+  assert.match(main[0][1],/color:var\(--look-surface\)/);
+  assert.match(main[0][0],/\.picture-tile/,"a picture tile never turns into a main button");
+  const chosen=rules.find(([s])=>/\[aria-pressed="true"\]/.test(s));
+  assert.match(chosen[1],/border:\s*3px solid/,"chosen shows a thick edge, not only a color");
+  assert.match(look,/html\.theme-calm\{[^}]*--look-main:#4f6f73/);
+});
+
+test("one focus ring, and switch scanning keeps its own",()=>{
+  const ring=rules.find(([s])=>/:focus-visible/.test(s));
+  assert.match(ring[0],/:not\(\.scan-now,\.scan-row\)/);
+  assert.match(ring[1],/outline:4px solid var\(--look-focus\)/);
+  assert.match(ring[1],/outline-offset:3px/,"the ring sits on the page, outside a filled button");
+});
+
+test("a card inside a card loses its edge and shadow",()=>{
+  const nested=rules.find(([s])=>/:is\(\.panel,\.big-card,\.vs-card\) :is\(\.panel,\.big-card,\.vs-card\)/.test(s));
+  assert.match(nested[1],/border-color:transparent/);
+  assert.match(nested[1],/box-shadow:none/);
 });

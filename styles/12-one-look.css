@@ -44,3 +44,73 @@ body,body:not(.high-contrast-play){
 button,input,select,textarea{font-family:inherit}
 /* Long lines are hard to follow back to the start. Paragraphs stop at about 60 letters; buttons are left alone. */
 :is(.panel,dialog) p{max-width:60ch}
+
+/* ---- Calm keeps its quieter colors by changing the values, not the rules ---- */
+html.theme-calm{--look-main:#4f6f73;--look-main-hover:#3f5b5e;--look-paper:#f1f0ec}
+
+/* ---- Buttons: one look for each of four jobs ----
+   Plain game boards (.high-contrast-play) keeps its black and white, so these rules stay out of it.
+   Other buttons: light, with an edge. :where() keeps this weak, so a control with a look of its own (a game piece,
+   a picture tile) keeps it. */
+:where(body:not(.high-contrast-play)) button{
+ border:2px solid var(--look-line);
+ border-radius:var(--look-radius);
+ background:var(--look-surface);
+ color:var(--look-ink);
+ min-height:48px;
+ font-weight:700;
+}
+:where(body:not(.high-contrast-play)) button:hover{background:var(--look-main-soft);border-color:var(--look-main)}
+/* Chosen: a soft fill and a thick edge, so it shows without color too. */
+:where(body:not(.high-contrast-play)) button:is([aria-pressed="true"],[aria-selected="true"]){
+ background:var(--look-main-soft);
+ border:3px solid var(--look-main);
+ color:var(--look-ink);
+}
+/* The main step: the one filled button. Strong enough to win over the older main-button rules, never over a picture tile. */
+body:not(.high-contrast-play) :is(button.primary,button.vs-primary,.vs-page button.vs-primary,dialog.pw-workspace button.vs-primary):not(:disabled,.world-tile,.picture-tile,.spatial-tile){
+ background:var(--look-main);
+ border-color:var(--look-main);
+ color:var(--look-surface);
+}
+body:not(.high-contrast-play) :is(button.primary,button.vs-primary,.vs-page button.vs-primary,dialog.pw-workspace button.vs-primary):not(:disabled,.world-tile,.picture-tile,.spatial-tile):hover{
+ background:var(--look-main-hover);
+ border-color:var(--look-main-hover);
+}
+/* Can't be pressed now: still easy to read, with a dashed edge instead of a faded one. */
+body:not(.high-contrast-play) :is(button,button.primary,button.vs-primary,.vs-page button.vs-primary,dialog.pw-workspace button.vs-primary):disabled{
+ opacity:1;
+ background:var(--look-surface);
+ border:2px dashed var(--look-line);
+ color:var(--look-calm);
+ cursor:default;
+}
+
+/* ---- One focus ring, outside the control so it sits on the page. Switch scanning keeps its own colors. ---- */
+:is(button,input,select,textarea,a,summary,[tabindex]):not(.scan-now,.scan-row):focus-visible{
+ outline:4px solid var(--look-focus);
+ outline-offset:3px;
+}
+
+/* ---- Cards and windows: white, one thin edge, one soft shadow, one corner ---- */
+.panel{
+ background:var(--look-surface);
+ border:1px solid var(--look-line);
+ border-radius:var(--look-radius);
+ box-shadow:var(--look-shadow);
+}
+.vs-card{border-color:var(--look-line);border-radius:var(--look-radius);box-shadow:var(--look-shadow)}
+.big-card{border-color:var(--look-ink);border-radius:var(--look-radius);color:var(--look-ink)}
+dialog:is(.pw-workspace,.shared-aac,.audio-tools){
+ background:var(--look-surface);
+ color:var(--look-ink);
+ border:1px solid var(--look-line);
+ border-radius:var(--look-radius);
+ box-shadow:var(--look-shadow);
+}
+/* A card inside a card loses its own edge and shadow, so there is never a box in a box. */
+:is(.panel,.big-card,.vs-card) :is(.panel,.big-card,.vs-card){border-color:transparent;box-shadow:none}
+
+/* ---- Words ---- */
+.vs-note{color:var(--look-calm)}
+a{color:var(--look-main)}
