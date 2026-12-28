@@ -28,6 +28,7 @@ const storyEndings = {
       return {};
     }
   },
+  /** The endings seen in one story, as a list of their ids. */
   of(id) {
     const v = this.load()[id];
     return Array.isArray(v) ? v.filter(x => typeof x === "string") : [];
@@ -52,6 +53,7 @@ const storyEndings = {
 };
 /** Places saved in stories, on this device only (story-places.js). */
 const savedPlaces = {
+  /** Every saved place, by story. */
   load() {
     try {
       return JSON.parse(localStorage.getItem(storyPlaces.KEY) || "{}") || {};
@@ -68,6 +70,7 @@ const savedPlaces = {
       return false;
     }
   },
+  /** Forgets the place in one story. */
   drop(id) {
     const all = this.load();
     if (Object.hasOwn(all, id)) this.keep(storyPlaces.drop(all, id));
@@ -75,6 +78,7 @@ const savedPlaces = {
 };
 /** The list and the notes someone keeps for themselves, on this device only (my-stories.js). */
 const storyShelf = {
+  /** My list and notes, made safe. */
   load() {
     try {
       return myStories.clean(JSON.parse(localStorage.getItem(myStories.KEY) || "{}"));
@@ -94,6 +98,7 @@ const storyShelf = {
 };
 /** A journal of endings, only when someone turned it on (story-extras.js). */
 const storyJournal = {
+  /** The journal, made safe. */
   load() {
     try {
       return storyExtras.clean(JSON.parse(localStorage.getItem(storyExtras.KEY) || "{}"));
@@ -110,6 +115,7 @@ const storyJournal = {
       return false;
     }
   },
+  /** Writes an ending in the journal, if the journal is on. */
   write(id, end) {
     const now = this.load();
     if (now.on) this.keep(storyExtras.write(now, id, end, activityLog.dayKey(new Date())));
@@ -156,6 +162,7 @@ function storyPlayer(page, story, opts = {}) {
   /** Faces and hands follow the words. A mood written in the story wins over what the words suggest. */
   function people(state, shown, cast) {
     const seen = acting.read([state.history.at(-1)?.feedback, shown].filter(Boolean).join(" "), cast);
+    /** Each person, with the feeling and doing from the story or its words. */
     return cast.map(name => {
       const feeling = state.mood?.[name] || seen[name]?.feeling,
         doing = seen[name]?.doing;
@@ -230,6 +237,7 @@ function storyPlayer(page, story, opts = {}) {
       const routine = dayKit.library.find(a => a.practice === story.id.replace("skill-", "skill:"));
       if (routine)
         nav.append(
+          /** Adds the routine this story goes with to My day. */
           button("Add “" + routine.label + "” to My day", () => {
             dayWorkspace.addToDay(routine.id);
             announce(routine.label + " is on your day.");
@@ -249,6 +257,7 @@ function storyPlayer(page, story, opts = {}) {
     if (!rows.length) return [];
     const box = el("details", undefined, "story-takes"),
       list = el("ul");
+    // Each kind of help, and what it takes.
     for (const r of rows) {
       const li = el("li");
       li.append(el("strong", r.label + ": "), document.createTextNode(r.takes));
@@ -267,6 +276,7 @@ function storyPlayer(page, story, opts = {}) {
       { scene, words } = storySpread(page, heading);
     heading.tabIndex = -1;
     scene.append(sceneWithPeople(now.setting, "role-scene", now.cast, now.sky));
+    /** Each step taken: what happened, what was chosen, and what it led to. */
     path.at(-1).history.forEach((h, i) => {
       const li = el("li");
       li.append(el("p", E.look(story, path[i]).text), el("p", "You chose: " + h.label), el("p", h.feedback));
@@ -282,6 +292,7 @@ function storyPlayer(page, story, opts = {}) {
   }
   /** Close the story now and go on from here another day. Only the choices are kept. */
   function saveButton(path) {
+    /** Saves where the story is now, for a few days. */
     const save = button("Save my place", () => {
       const kept = savedPlaces.keep(storyPlaces.save(savedPlaces.load(), story, path, Date.now()));
       save.textContent = kept ? "Place saved" : "This device can’t save it";
@@ -301,6 +312,7 @@ function storyPlayer(page, story, opts = {}) {
     scene.append(sceneWithPeople(now.setting, "role-scene", now.cast, now.sky));
     nav.append(
       button("Go on from here", () => play(path), "vs-primary"),
+      /** Forgets the saved place and starts the story from the beginning. */
       button("Start over", () => {
         savedPlaces.drop(story.id);
         play([begin()]);
@@ -330,7 +342,9 @@ function storyPlayer(page, story, opts = {}) {
   /** Read aloud (with words highlighted) and a recorded line when there is one. */
   function audioRow(words, recorded, shown) {
     const row = el("div", undefined, "day-actions");
+    /** Reads the words aloud, lighting each word as it is said. */
     const read = button("Read aloud", () =>
+      /** A ready-made story uses its recorded voice when there is one. A story someone made is read by the device's voice only. */
       readWithHighlight(page.querySelector(".lesson-prompt,.lesson-outcome"), shown, async () => {
         const text = words.filter(Boolean).join(" ");
         // Only curated stories may use the recorded or system voice routes. Custom stories stay private.
@@ -363,6 +377,7 @@ function storyPlayer(page, story, opts = {}) {
     const s = storyLevels.surprise(story, turn),
       box = el("div", undefined, "lesson-choices");
     words.append(el("p", s.text, "lesson-prompt story-surprise"), audioRow([s.text], [s.text], s.text));
+    // A button for each way to handle the surprise.
     for (const c of s.choices) box.append(button(c.label, () => play(path, { surprised: c.feedback }), "lesson-answer"));
     words.append(box);
     heading.textContent = story.title + " · Something happens";
@@ -399,6 +414,7 @@ function storyPlayer(page, story, opts = {}) {
       /** One way through the story, as a list. */
       steps = list => {
         const ol = el("ol");
+        // Each step of this way.
         for (const item of list) {
           const line = el("li");
           line.append(el("strong", item.label), el("p", item.feedback, "path-line"));
@@ -407,6 +423,7 @@ function storyPlayer(page, story, opts = {}) {
         return ol;
       };
     heading.tabIndex = -1;
+    // Side by side: the way before, and the way just taken.
     for (const [title, path, list] of [
       ["The way before", first, found.one],
       ["The way you just went", second, found.two]
@@ -435,6 +452,7 @@ function storyPlayer(page, story, opts = {}) {
       both,
       button(
         "Back to the ending",
+        /** Back to the ending, with the focus where it was. */
         () => {
           page.replaceChildren(...kept);
           opener.focus();
@@ -451,6 +469,7 @@ function storyPlayer(page, story, opts = {}) {
       field = el("textarea"),
       status = el("p", undefined, "vs-note"),
       row = el("div", undefined, "day-actions"),
+      /** Saves my note on this story, or deletes it when empty, and says so. */
       put = (text, said) => {
         const kept = storyShelf.keep(myStories.note(storyShelf.load(), story.id, text));
         status.textContent = kept ? said : "This device can’t save your note.";
@@ -461,10 +480,12 @@ function storyPlayer(page, story, opts = {}) {
     label.append(field);
     status.setAttribute("role", "status");
     row.append(
+      /** Saves the note, if something is typed. */
       button("Save my note", () => {
         if (field.value.trim()) put(field.value, "Saved on this device. You can find it in My stories.");
         else status.textContent = "Type something first.";
       }),
+      /** Deletes the note. */
       button("Delete my note", () => {
         field.value = "";
         put("", "Your note is gone.");
@@ -510,6 +531,7 @@ function storyPlayer(page, story, opts = {}) {
     const help = storyExtras.helped(path.at(-1).history.map(h => h.label));
     if (opts.authored === true && help.length) {
       const list = el("ul", undefined, "story-helped");
+      // Each kind of help used this time.
       for (const h of help) list.append(el("li", h.name));
       box.append(el("p", "This time:"), list);
     }
@@ -523,6 +545,7 @@ function storyPlayer(page, story, opts = {}) {
     if (found > 1) {
       const list = el("ul"),
         kept = el("details");
+      // Each ending found, in the order they come in the story.
       for (const id of all.filter(x => seen.includes(x))) list.append(el("li", story.nodes[id].text));
       kept.append(el("summary", "Endings I found"), list);
       box.append(kept);
@@ -532,6 +555,7 @@ function storyPlayer(page, story, opts = {}) {
   }
   /** The latest choice that could have gone another way, ready to go that way. */
   function anotherDay(path) {
+    // From the last choice back to the first: the first one that has another way to go.
     for (let i = path.length - 2; i >= 0; i--) {
       const taken = path[i + 1].history.at(-1),
         index = story.nodes[path[i].node].choices.findIndex(c => c.label === taken.label);
@@ -557,6 +581,7 @@ function storyPlayer(page, story, opts = {}) {
     /** One shape or word on the map. */
     const add = (name, attrs, text) => {
       const node = document.createElementNS(NS, name);
+      // Each attribute of the shape.
       for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, value);
       if (text) node.textContent = text;
       svg.append(node);
@@ -569,12 +594,14 @@ function storyPlayer(page, story, opts = {}) {
       "aria-label",
       "Map of this story. You made " + (path.length - 1) + " choices and found " + found + " of " + total + " endings."
     );
+    // Each line between steps, the ones taken last so they are drawn on top.
     for (const line of [...map.lines].sort((a, b) => a.taken - b.taken)) {
       const [x1, y1] = at[line.from],
         [x2, y2] = at[line.to],
         mid = (y1 + y2) / 2;
       add("path", { d: `M${x1} ${y1}C${x1} ${mid} ${x2} ${mid} ${x2} ${y2}`, class: line.taken ? "map-line is-taken" : "map-line" });
     }
+    // Each step: a dot, or a square for an ending.
     for (const dot of map.dots) {
       const [x, y] = at[dot.id];
       if (!dot.end) add("circle", { cx: x, cy: y, r: 7, class: "map-dot is-" + dot.state });
@@ -597,9 +624,11 @@ function storyPlayer(page, story, opts = {}) {
     const row = el("div", undefined, "story-levels");
     row.setAttribute("role", "group");
     row.setAttribute("aria-label", "How much help");
+    // A button for each level of help.
     for (const [id, name, about] of storyLevels.levels) {
       const b = button(
         "",
+        /** Uses this much help from now on, and keeps the menu open on it. */
         () => {
           storyHelp.set(id);
           play(path);
@@ -626,11 +655,14 @@ function storyPlayer(page, story, opts = {}) {
       return;
     }
     const who = acting.speaker(event.detail.text, event.detail.index, storyCast());
+    // The person speaking is marked; the others aren't.
     for (const person of page.querySelectorAll(".role-scene .scene-person"))
       person.toggleAttribute("data-speaking", person.dataset.character === who);
   };
   const storyCast = () => [...new Set([...(story.cast || []), ...Object.values(story.nodes).flatMap(node => node.with || [])])];
+  /** Nobody is speaking. */
   const hush = () => {
+    // Each person marked as speaking.
     for (const person of page.querySelectorAll(".role-scene [data-speaking]")) person.removeAttribute("data-speaking");
   };
   addEventListener("practice-speech-word", talk);

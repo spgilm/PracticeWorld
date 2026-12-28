@@ -41,11 +41,13 @@ function renderExplore() {
     p.append(
       where,
       el("p", "No response is required."),
+      /** Goes on exploring after a break. */
       button("Resume exploration", () => {
         exploration = exploreKit.resume(exploration);
         render();
         focusTitle();
       }),
+      /** Ends the practice and goes Home. */
       button("End practice", () => {
         home();
         focusTitle();
@@ -68,6 +70,7 @@ function renderExplore() {
     heroActions.append(
       button(
         "Talk to " + here.person,
+        /** Goes up to the person here, then talks with them. */
         () => {
           if (spatialEnabled) spatial = spatialKit.approach(spatial, "person");
           openEncounter();
@@ -78,6 +81,7 @@ function renderExplore() {
   heroActions.append(
     button(
       "Play in game view",
+      /** Turns on the room view with pictures and audio. */
       () => {
         spatialEnabled = true;
         document.body.classList.add("picture-view", "game-view");
@@ -90,6 +94,7 @@ function renderExplore() {
     ),
     button(
       spatialEnabled ? "Use location controls only" : "Explore on foot",
+      /** Turns the room view on or off. */
       () => {
         spatialEnabled = !spatialEnabled;
         render();
@@ -115,10 +120,13 @@ function renderExplore() {
     doing.append(el("h3", "Things to do here"));
     if (choices.length || here.id === "home") {
       const cards = el("div", undefined, "grid visual-launcher skill-links");
+      // A card for each daily task here.
       for (const d of choices) cards.append(skillCard(d.title, d.art, () => openDaily(d.id, true)));
       if (here.id === "home")
+        // At home, a card for each recipe.
         for (const r of kitchenKit.recipes)
           cards.append(
+            /** Opens this recipe, going on where it stopped, and comes back here after. */
             skillCard(r.name, { sandwich: "sandwich", fruit: "fruitbowl", cereal: "cerealbowl" }[r.id] || "plate", () => {
               skillReturn = true;
               kitchen = skillCache["kitchen-" + r.id] || kitchenKit.start(r.id);
@@ -155,6 +163,7 @@ function renderExplore() {
       const market = id => () => openMarketPlay(id),
         venue = id => () => openPersonal(id),
         hobby = id => () => openRecreation(id);
+      // A picture button for each outing.
       for (const [title, scene, open] of [
         ["Picnic in the park", "picnic", market("picnic")],
         ["Play with a pet", "pet", market("pet")],
@@ -191,6 +200,7 @@ function renderExplore() {
     ...nodes.filter(n => here.links.includes(n.id)),
     ...nodes.filter(n => n.id !== here.id && !here.links.includes(n.id))
   ];
+  // A tile for each place on the map, with who is there.
   for (const n of ordered) {
     const cell = el("div", undefined, "map-tile");
     if (learner) cell.dataset.place = n.id;
@@ -201,6 +211,7 @@ function renderExplore() {
       cell.append(el("p", "You are here"));
     } else if (here.links.includes(n.id)) {
       cell.append(
+        /** Goes to this place. */
         button("Go to " + n.label, () => {
           exploration = exploreKit.move(exploration, n.id);
           spatial = null;
@@ -237,11 +248,13 @@ function renderExplore() {
   }
   const exit = el("div", undefined, "actions explore-exit");
   exit.append(
+    /** Takes a break. */
     button("Take a break", () => {
       exploration = exploreKit.pause(exploration);
       render();
       focusTitle();
     }),
+    /** Ends the practice and goes Home. */
     button("End practice", () => {
       home();
       focusTitle();
@@ -299,6 +312,7 @@ function renderSpatial(p) {
           gap = parseFloat(getComputedStyle(newMap).columnGap) || 0,
           dx = tile.offsetWidth + gap,
           dy = tile.offsetHeight + gap;
+        /** Each step along the way, for the figure to walk through. */
         const frames = [previous, ...path].map(q => ({
           transform: "translate(" + (q.x - next.x) * dx + "px," + (q.y - next.y) * dy + "px)"
         }));
@@ -340,6 +354,7 @@ function renderSpatial(p) {
     motion = el("input");
   motion.type = "checkbox";
   motion.checked = reduceMotion;
+  /** Turns movement in the room on or off. */
   motion.addEventListener("change", () => {
     rec = recreation.transition(rec, { type: "access", key: "motion", value: !motion.checked });
     applyPlayPreferences();
@@ -350,13 +365,16 @@ function renderSpatial(p) {
   status.append(motionLabel);
   p.append(status);
   const keys = { ArrowUp: "north", ArrowDown: "south", ArrowLeft: "west", ArrowRight: "east" };
+  /** Arrow keys move the player around the room. */
   map.addEventListener("keydown", e => {
     if (e.target === map && Object.hasOwn(keys, e.key)) {
       e.preventDefault();
       change(spatialKit.step(spatial, keys[e.key]), true);
     }
   });
+  // A row of the room at a time.
   for (let y = 0; y < r.height; y++)
+    // Each square: the player, a thing, a person, or the floor.
     for (let x = 0; x < r.width; x++) {
       const here = spatial.x === x && spatial.y === y,
         o = r.props.find(a => a.x === x && a.y === y),
@@ -414,11 +432,13 @@ function renderSpatial(p) {
     renderPerspectiveRoom(
       p,
       change,
+      /** Picks this thing or person in the room. */
       id => {
         const next = scenePlay.select(spatial, id);
         sceneSelection = next.selection;
         change(next.spatial);
       },
+      /** Goes to another place. */
       id => {
         exploration = exploreKit.move(exploration, id);
         spatial = null;
@@ -431,6 +451,7 @@ function renderSpatial(p) {
   p.append(map);
   renderSceneActions(p, change);
   const directions = el("div", undefined, "actions walk-pad");
+  // A button to move each way.
   for (const dir of Object.keys(spatialKit.dirs)) {
     const b = button("Move " + dir, () => change(spatialKit.step(spatial, dir)), "pad-" + dir);
     b.dataset.roomControl = dir;
@@ -444,11 +465,13 @@ function renderSpatial(p) {
   if (r.npc) p.append(el("p", r.npc.name + " · " + r.npc.routine, "muted"));
   const objects = el("section", undefined, "room-objects");
   objects.append(el("h4", "In this room"));
+  /** A new row of buttons. */
   const row = () => {
     const r0 = el("div", undefined, "room-object-row");
     objects.append(r0);
     return r0;
   };
+  // Go up to and look at each thing in the room.
   for (const o of r.props) {
     row().append(
       button("Approach " + o.label, () => change(spatialKit.approach(spatial, o.id))),
@@ -458,6 +481,7 @@ function renderSpatial(p) {
   if (r.npc) {
     const npcRow = row();
     npcRow.append(button("Approach " + r.npc.name, () => change(spatialKit.approach(spatial, "person"))));
+    /** Talks with the person nearby, when there is one. */
     const talk = button("Start nearby conversation", () => {
       if (spatialKit.canTalk(spatial)) openEncounter();
     });
@@ -499,6 +523,7 @@ function renderSceneActions(p, change) {
   if (view) {
     strip.append(el("h3", view.name));
     const row = el("div", undefined, "scene-action-row");
+    // A button for each thing that can be done in the room.
     for (const a of view.actions) {
       const b = button(
         a.label,
@@ -546,6 +571,7 @@ function renderContextOffer(p, change) {
   );
   const engage = button(
     "Listen to " + e.name,
+    /** Opens the situation here, or says it can't open. */
     () => {
       try {
         openContext(e.id);
@@ -562,6 +588,7 @@ function renderContextOffer(p, change) {
   );
   if (contextPlay.canDefer(e.id))
     card.append(
+      /** Skips this situation for now. */
       button("Skip this encounter", () => {
         roomGame = contextPlay.defer(roomGame, spatial, e.id);
         change(spatial);
@@ -582,7 +609,9 @@ function renderRoomActivities(p, r, change) {
   const g = roomGame,
     actions = el("div", undefined, "actions");
   p.append(el("h3", "Avatar appearance"));
+  // A button for each outfit.
   for (const name of roomPlay.avatars) {
+    /** Puts on this outfit. */
     const b = button(name + " outfit", () => {
       roomGame = roomPlay.transition(roomGame, spatial, { type: "avatar", id: name });
       syncAvatar(avatarKit.update(avatarProfile, "outfit", name));
@@ -602,6 +631,7 @@ function renderRoomActivities(p, r, change) {
     p.append(el("p", "No activity here. You can explore or talk."));
     return;
   }
+  /** Does one thing in the room and says what happened. */
   function act(type, id) {
     roomGame = roomPlay.transition(roomGame, spatial, { type, id });
     change(spatial);
@@ -615,6 +645,7 @@ function renderRoomActivities(p, r, change) {
     check.disabled = !spatialKit.canTalk(spatial) || !g.permission;
     p.append(ask, check);
   }
+  // A section for each task in the room.
   for (const t of tasks) {
     const box = el("section", undefined, "room-task");
     box.append(
@@ -622,6 +653,7 @@ function renderRoomActivities(p, r, change) {
       el("p", g.placed.includes(t.id) ? t.label + " is placed." : t.label + " is available for optional practice.")
     );
     const row = el("div", undefined, "actions");
+    // Pick up, return or place the thing, at its place.
     for (const [type, label, where] of [
       ["pick", "Pick up " + t.label, t.source],
       ["return", "Return " + t.label, t.source],
