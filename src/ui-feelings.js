@@ -7,6 +7,7 @@ function openFeelingsPractice() {
   const body = el("div");
   dialog.append(body);
   const emoji = { happy: "🙂", sad: "😢", mad: "😠", worried: "😟", confused: "😕", tired: "😴", excited: "🤩", calm: "😌" };
+  /** One feeling to name from a face and a moment, or the end when all are done. */
   function show(index) {
     if (index >= K.items.length) {
       const heading = el("h3", "You finished!");
@@ -41,6 +42,7 @@ function openFeelingsPractice() {
     for (const option of item.options) {
       const b = button(
         K.names[option],
+        /** Checks the answer and, when it is right, gives words to say it. */
         () => {
           const r = K.check(item, option);
           feedback.textContent = r.message + (r.right ? " You could say: " + item.say : "");

@@ -59,6 +59,7 @@ const scanKit = (() => {
 })();
 if (typeof module === "object" && module.exports) module.exports = scanKit;
 
+/** The scanner in the browser: the switch, dwell and timing settings, and the highlight that moves over the controls. */
 if (typeof window !== "undefined")
   globalThis.practiceScanner = (() => {
     "use strict";

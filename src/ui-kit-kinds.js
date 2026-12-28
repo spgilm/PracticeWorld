@@ -6,6 +6,7 @@
 
 /** Sort things, or put things where you want them. Both are played on the sorting board of ui-sort-board.js. */
 function kitSorting({ K, load, keep, actions, screen, live, finish, decide }) {
+  /** Sort: put each thing in its place. A place kit remembers where things went on this device. */
   function sort(kit) {
     const own = kit.kind === "place",
       saved = own && load()[kit.id];
@@ -52,6 +53,7 @@ function kitSorting({ K, load, keep, actions, screen, live, finish, decide }) {
       row.append(el("span", pic + " " + label), el("strong", bin[1]), move);
       list.append(row);
     }
+    /** Asks where one thing should go, with the places as picture buttons. */
     function pickPlace(id, label) {
       const next = screen(kit, "Where should this go? " + label);
       next.words.append(
@@ -102,6 +104,7 @@ function kitSorting({ K, load, keep, actions, screen, live, finish, decide }) {
 
 /** Read a paper, such as a letter or a label, and find the lines that answer a question. */
 function kitReading({ K, actions, screen, note, live, finish, decide }) {
+  /** Read: find the parts of a paper (a letter, a label, a receipt, a sheet) by answering questions about it. */
   function read(kit) {
     const { h, words, scene } = screen(kit, kit.title),
       said = live(),
@@ -135,6 +138,7 @@ function kitReading({ K, actions, screen, note, live, finish, decide }) {
     const show = () => {
       ask.textContent = at + 1 + " of " + kit.tasks.length + ": " + kit.tasks[at].ask;
     };
+    /** Everything is found: a button goes on to a decision or the ending. */
     function end() {
       done = true;
       ask.textContent = "You found everything.";
@@ -171,6 +175,7 @@ function kitMaking({ K, load, keep, actions, screen, note, live, sources, decide
     make.fresh = false;
     part(kit, K.start(kit), 0);
   }
+  /** Make: one part of a card at a time, then the finished card. */
   function part(kit, picks, at) {
     const p = kit.parts[at],
       { h, words } = screen(kit, at + 1 + " of " + kit.parts.length + ": " + p.name),
@@ -294,6 +299,7 @@ function kitMaking({ K, load, keep, actions, screen, note, live, sources, decide
 
 /** Compare a few choices: say what matters, visit each one, then see them side by side. No answer is wrong. */
 function kitComparing({ K, page, head, actions, menu, screen, finish }) {
+  /** Compare: pick what matters, visit each option, then see them side by side. */
   function compare(kit) {
     let matters = [];
     const { h, words } = screen(kit, kit.title);
@@ -313,6 +319,7 @@ function kitComparing({ K, page, head, actions, menu, screen, finish }) {
     );
     h.focus();
   }
+  /** The facts of one option for the things that matter, with a twist applied when something changed. */
   function factList(kit, matters, option, twist) {
     const dl = el("dl", undefined, "shop-facts"),
       facts = K.facts(option, twist);
@@ -322,6 +329,7 @@ function kitComparing({ K, page, head, actions, menu, screen, finish }) {
     }
     return dl;
   }
+  /** A visit to one option, then on to the next or to side by side. */
   function visit(kit, matters, at) {
     const option = kit.options[at],
       last = at === kit.options.length - 1,
@@ -341,6 +349,7 @@ function kitComparing({ K, page, head, actions, menu, screen, finish }) {
     );
     h.focus();
   }
+  /** Side by side: every option's facts in columns, a choice, and something that changes. */
   function side(kit, matters, twist, about) {
     stopSpeech();
     const h = head(about ? "Something changed" : "Side by side"),
@@ -393,6 +402,7 @@ function kitRounds({ K, actions, screen, live, finish }) {
   function rounds(kit) {
     step(kit, K.begin(kit));
   }
+  /** What is in the basket so far, with prices when the kit uses money. */
   function basket(kit, state) {
     const ul = el("ul", undefined, "kit-rows is-basket");
     for (const item of state.got) {
@@ -403,6 +413,7 @@ function kitRounds({ K, actions, screen, live, finish }) {
     return ul;
   }
   const left = (kit, state) => "You have " + K.money(kit.money) + ". So far it comes to " + K.money(state.spent) + ".";
+  /** Gather: one round of choices. When every round is done, the total. */
   function step(kit, state) {
     if (K.finished(kit, state)) return total(kit, state);
     const round = kit.rounds[state.at],
@@ -425,10 +436,12 @@ function kitRounds({ K, actions, screen, live, finish }) {
     );
     h.focus();
   }
+  /** The total: everything gathered, with give back when it costs more than there is. */
   function total(kit, state) {
     const over = kit.money && state.spent > kit.money,
       { h, words } = screen(kit, kit.title),
       list = el("ul", undefined, "kit-rows");
+    /** One gathered thing, with Give back when money is involved. */
     state.got.forEach((item, i) => {
       const li = el("li");
       li.append(el("span", item.text), ...(kit.money ? [el("span", K.money(item.cost))] : []));
@@ -527,6 +540,7 @@ function kitDay({ K, actions, screen, finish }) {
 
 /** Try it out: a pretend phone that shows every change at once. */
 function kitLab({ K, actions, screen, finish }) {
+  /** Lab: try settings on a pretend phone (size, weight, colors) and see the result. */
   function lab(kit) {
     let now = K.settings(kit);
     const { h, words, scene } = screen(kit, kit.title),
@@ -537,6 +551,7 @@ function kitLab({ K, actions, screen, finish }) {
         draw();
         announce("The pretend phone is back to how it was.");
       });
+    /** Shows the current settings on the pretend phone. */
     function show() {
       phone.dataset.size = now.size;
       phone.dataset.weight = now.weight;
@@ -556,6 +571,7 @@ function kitLab({ K, actions, screen, finish }) {
       );
       reset.disabled = K.same(kit, now);
     }
+    /** Draws one set of choices per control, each updating the pretend phone. */
     function draw() {
       box.replaceChildren(
         ...kit.controls.map(control => {

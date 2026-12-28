@@ -15,6 +15,7 @@ function openRecipes(id) {
     }
   })();
   const allergies = recipeBook.allergiesFrom(Object.values(about).join(" "));
+  /** The recipe book by level. Safety steps are marked with a shield. */
   function list() {
     page.replaceChildren(el("p", "Twenty picture recipes. Safety steps are marked with a shield.", "vs-note"));
     for (const [level, label] of Object.entries(recipeBook.levels)) {
@@ -27,6 +28,7 @@ function openRecipes(id) {
       page.append(box);
     }
   }
+  /** One step of a recipe, with allergy warnings first and next and back. */
   function show(r, at = 0) {
     const step = r.steps[at];
     const warn = recipeBook.allergyWarnings(r, allergies);
@@ -242,6 +244,7 @@ function openGroceryTrip() {
       const got = cart.includes(it.id);
       const b = button(
         it.pic,
+        /** A shelf item: adds it to the cart when it is on the list, otherwise says it isn't. */
         () => {
           if (!list.includes(it.id)) {
             announce(it.label + " isn't on your list.");
@@ -323,6 +326,7 @@ function openGroceryTrip() {
       items.replaceChildren(
         ...cart
           .filter(id => !stored[id])
+          /** What is still to put away, each as a button to pick up. */
           .map(id => {
             const it = G.find(id);
             const b = button(
@@ -340,6 +344,7 @@ function openGroceryTrip() {
           })
       );
       places.replaceChildren(
+        /** The fridge, freezer and cupboard. Putting the picked-up item in the wrong place gives a hint. */
         ...G.places.map(([p, label, pic]) =>
           button(
             pic + " " + label,

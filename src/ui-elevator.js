@@ -171,6 +171,7 @@ function openElevator(round) {
     const plate =
       box(500, 98, 208, 246, "#f3f5f6", 'rx="18" ' + LINE) +
       [true, false]
+        /** The up or down button on the elevator panel, lit when it is pressed and the door is open. */
         .map(way => {
           const y = way ? 155 : 285,
             lit = way === v.up && open;

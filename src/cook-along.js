@@ -85,6 +85,7 @@ const cookAlong = (() => {
   const r = (x, y, w, h, c, q = 0) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${q}" fill="${c}"/>`,
     l = (d, c, w) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`,
     t = (x, y, s, size) => `<text x="${x}" y="${y}" font-size="${size}" text-anchor="middle">${s}</text>`;
+  /** The kitchen picture for the current step: the pan or microwave, the food and the action. */
   function art(s) {
     const step = now(s),
       a = step?.action,

@@ -30,6 +30,7 @@ const toneGame = (() => {
     joking: "someone who is nervous.",
     sad: "someone who is sick, or just quiet."
   });
+  /** Says whether the picked tone is the right one, and why. */
   const check = (item, pick) =>
     pick === item.tone
       ? {

@@ -34,6 +34,7 @@ function videoPicker(slot, onChange) {
   box.append(input, add, remove);
   return box;
 }
+/** Shows the how-to video saved for a step, with its caption, which a supporter can edit. */
 async function showStepVideo(slot, holder, label) {
   const v = videoStore.loadMap()[slot];
   holder.querySelector(".step-video")?.remove();

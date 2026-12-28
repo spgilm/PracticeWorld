@@ -22,6 +22,7 @@ function openMoneyPractice() {
   );
   dialog.append(tabs, body);
 
+  /** Pay with dollars, using the next-dollar way: give one more dollar than the dollars in the price, then wait for change. */
   function pay(index = 0) {
     const [name, price] = M.items[index % M.items.length];
     let dollars = 0;
@@ -64,6 +65,7 @@ function openMoneyPractice() {
     heading.focus();
   }
 
+  /** Read a paystub: the stub, then questions about it with feedback. */
   function stub() {
     const p = M.paystub;
     const heading = el("h3", "Read a paystub");
@@ -85,6 +87,7 @@ function openMoneyPractice() {
       table.append(tr);
     }
     body.replaceChildren(heading, table);
+    /** One paystub question with its choices and why the right one is right. */
     M.paystubQuestions.forEach(([q, options, correct, why], i) => {
       const set = el("fieldset", undefined, "money-question"),
         feedback = status();
@@ -102,6 +105,7 @@ function openMoneyPractice() {
     heading.focus();
   }
 
+  /** Plan my week: money in, what each thing costs, and what is left. */
   function week() {
     const heading = el("h3", "Plan my week");
     heading.tabIndex = -1;
@@ -115,6 +119,7 @@ function openMoneyPractice() {
     const incomeLabel = el("label", "Money coming in this week", "vs-field");
     incomeLabel.append(income);
     form.append(incomeLabel);
+    /** A number box for one thing in the budget, starting at its usual amount. */
     const inputs = M.budgetDefaults.map(([label, amount]) => {
       const input = el("input");
       input.type = "number";
@@ -128,6 +133,7 @@ function openMoneyPractice() {
     });
     const result = el("p", undefined, "money-left");
     result.setAttribute("role", "status");
+    /** Works out what is left and says it in words. */
     const update = () => {
       const r = M.budget(
         income.value,

@@ -8,6 +8,7 @@ function openStoryMaker() {
   dialog.addEventListener("close", stopSpeech, { once: true });
   let changed = false;
   const store = () => M.load(localStorage);
+  /** Saves my stories on this device. Returns false, with a note, when the browser won't store them. */
   function keep(list) {
     try {
       M.save(localStorage, list);
@@ -17,6 +18,7 @@ function openStoryMaker() {
       return false;
     }
   }
+  /** My stories and the templates to start one from. */
   function list(focusId) {
     changed = false;
     const mine = store(),
@@ -61,6 +63,7 @@ function openStoryMaker() {
     else page.append(start);
     ((focusId && page.querySelector('[data-story="' + focusId + '"] button')) || dialog.querySelector("h2")).focus();
   }
+  /** Deletes a story, with a way to undo it. */
   function remove(s) {
     const old = store();
     if (!keep(old.filter(x => x.id !== s.id))) return;
@@ -73,6 +76,7 @@ function openStoryMaker() {
   function play(s, back = { label: "Back to my stories", fn: () => list(s.id) }) {
     storyPlayer(page, M.compile(s), { back });
   }
+  /** A story laid out for printing: each part with its picture and choices. */
   function print(s) {
     const parts = s.parts.map((p, i) => {
       const box = el("section", undefined, "maker-print");
@@ -84,6 +88,7 @@ function openStoryMaker() {
     });
     printSheet(s.title, [...parts, el("p", s.ending)]);
   }
+  /** Share a story as a link and a QR code. Nothing goes to a server: the story is packed into the link. */
   async function share(s) {
     const code = await linkCode.pack({ v: 1, story: { ...s, id: undefined } });
     const h = el("h3", "Share “" + s.title + "”");
@@ -135,6 +140,7 @@ function openStoryMaker() {
     if (link.length < 1200)
       practiceLoader
         .loadGroup("qr")
+        /** Draws the QR code once the QR library has loaded. A long link gets no QR code. */
         .then(() => {
           const code = qrcode(0, "L");
           code.addData(link);
@@ -146,6 +152,7 @@ function openStoryMaker() {
         })
         .catch(() => {});
   }
+  /** Edit a story: title, place, people and parts, each part with its own choices. */
   function edit(original) {
     let s = M.clean(original) || { ...M.blank(), id: original.id };
     s.id = original.id;
@@ -191,6 +198,7 @@ function openStoryMaker() {
       placeLabel.append(place);
       const who = el("fieldset", undefined, "maker-cast");
       who.append(el("legend", "Who is there? Pick up to two."));
+      /** Two people menus for the story's cast. */
       const chosen = [0, 1].map(i => {
         const box = el("select"),
           l = el("label", i ? "Another person" : "A person", "vs-field");
@@ -259,6 +267,7 @@ function openStoryMaker() {
       const text = field("What happens?", p.text, 220, v => (p.text = v), true);
       text.querySelector("textarea").dataset.field = "part" + i;
       box.append(text);
+      /** One choice in a part: its words and which later part it goes to. */
       p.choices.forEach((c, j) => {
         const row = el("div", undefined, "maker-choice"),
           next = el("select"),
@@ -369,6 +378,7 @@ async function openSharedStory(hash) {
   dialog.append(page);
   const h = el("h3", story.title);
   h.tabIndex = -1;
+  /** The cover of a shared story: who is in it, where, and a note that someone else made it. */
   function cover() {
     page.replaceChildren(
       h,

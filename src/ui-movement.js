@@ -10,6 +10,7 @@ function openMovement() {
     mood = "slow",
     music = false,
     timer = 0;
+  /** The person in a movement pose, standing or in their chair. */
   function figure(frame) {
     const person = characterIllustration("Player", "listening", undefined, undefined, frame.arms),
       svg = document.createElementNS("http://www.w3.org/2000/svg", "svg"),
@@ -43,11 +44,13 @@ function openMovement() {
     timer = 0;
     songPlayer.stop();
   };
+  /** Choose how to move: standing or seated, and what feels right, then start. Stopping any time is fine. */
   function choose() {
     quiet();
     const go = button("Start", () => play(V.plan(mood, Math.floor(Math.random() * 8)), 0), "vs-primary"),
       all = el("div", undefined, "move-list");
     for (const m of V.moves) all.append(button(m.name, () => play([m], 0)));
+    /** Standing or seated, remembered for the moves. */
     page.replaceChildren(
       el("p", "Move as much or as little as you like. If something hurts, stop. You can stop at any time."),
       pageChoices(
@@ -88,6 +91,7 @@ function openMovement() {
       all
     );
   }
+  /** One move: two poses taking turns (or side by side when moving pictures are off), what to do, and back, next or done. */
   function play(moves, at) {
     quiet();
     const m = moves[at],
@@ -126,6 +130,7 @@ function openMovement() {
       })
     );
     if (!still)
+      /** Hold still stops the pictures; Keep moving starts them again. */
       nav.append(
         (() => {
           const b = button("Hold still", () => {

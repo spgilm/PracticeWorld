@@ -430,6 +430,7 @@ const jobTasks = (() => {
     Array.isArray(raw)
       ? raw
           .filter(x => x && find(x.id) && /^\d{4}-\d{2}-\d{2}$/.test(x.date))
+          /** Keeps only the known fields of an entry, with the help list cut to size. */
           .map(x => ({
             id: x.id,
             date: x.date,

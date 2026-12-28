@@ -114,6 +114,7 @@ function openOrder() {
     meal(kind, 0, 32, 0.55);
   /** Three picture cards. Keep each dish directly above its own touch label when choosing a meal. */
   function menu(names) {
+    /** One picture card on the menu board, with its word under it. */
     const card = (kind, word, x, w) => {
       const height = names ? 126 : 170;
       return at(

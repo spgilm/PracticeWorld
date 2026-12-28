@@ -363,6 +363,7 @@ function renderSpatial(p) {
         npc = r.npc && r.npc.x === x && r.npc.y === y;
       const b = button(
         here ? "You" : o ? "▦" : npc ? "●" : "·",
+        /** Picks the thing or person in this square, or walks there when it is empty. */
         () => {
           if (o || npc) {
             const next = scenePlay.select(spatial, o ? o.id : "person");
@@ -501,6 +502,7 @@ function renderSceneActions(p, change) {
     for (const a of view.actions) {
       const b = button(
         a.label,
+        /** Does one action in the room. A refused action changes nothing. */
         () => {
           const out = scenePlay.dispatch(roomGame, spatial, sceneSelection, a.type, a.id);
           if (!out.accepted) return;

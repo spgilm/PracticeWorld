@@ -24,6 +24,7 @@ const phoneApps = (() => {
 
   // ── Real or scam ──
   const M = () => scamCheck;
+  /** The mail app: messages to sort as real, a scam or not sure, and help for someone who was tricked. */
   function mail(phone) {
     phone.go("Real or scam?", s => {
       s.append(
@@ -33,6 +34,7 @@ const phoneApps = (() => {
       s.append(button("I got tricked. What now?", () => tricked(phone)));
     });
   }
+  /** One message up close: pick real, scam or not sure, then see the clues and go to the next message. */
   function message(phone, m) {
     phone.go(M().kinds[m.kind], s => {
       const card = el("div", undefined, "message-card kind-" + m.kind),
@@ -44,6 +46,7 @@ const phoneApps = (() => {
         picks.append(
           button(
             label,
+            /** Checks the pick, marks it pressed, and shows the clues with a way on to the next message. */
             () => {
               const r = M().check(m, key);
               say.textContent = r.message;
@@ -77,6 +80,7 @@ const phoneApps = (() => {
       s.append(card, readButton("From " + m.from + ". " + m.text), el("h4", "What do you think?"), picks, say, out);
     });
   }
+  /** What to do after being tricked, as steps that can be read aloud. It says it is not the person's fault. */
   function tricked(phone) {
     phone.go("If I got tricked", s => {
       const ol = el("ol");
@@ -118,6 +122,7 @@ const phoneApps = (() => {
         )
       )
     );
+    /** The grid of picture keys used for picture passwords. `onPick` gets the index of the picture pressed. */
     function pad(picks, onPick) {
       const grid = el("div", undefined, "picture-pad");
       grid.setAttribute("role", "group");
@@ -130,6 +135,7 @@ const phoneApps = (() => {
       });
       return grid;
     }
+    /** Make a password from three or more pictures, with a meter of what makes it stronger. */
     function make() {
       let picks = [];
       phone.go("Make a strong password", s => {
@@ -163,6 +169,7 @@ const phoneApps = (() => {
         draw();
       });
     }
+    /** Sign in with a picture password. The pictures show as dots unless the person asks to see them. */
     function signIn(secret) {
       let picks = [],
         show = false;
@@ -217,6 +224,7 @@ const phoneApps = (() => {
         draw();
       });
     }
+    /** Type a pretend six-digit code from a text message. The right code opens the pretend account. */
     function code() {
       const right = K.code();
       let typed = "";
@@ -230,6 +238,7 @@ const phoneApps = (() => {
         };
         for (const n of ["1", "2", "3", "4", "5", "6", "7", "8", "9", "0"])
           keys.append(
+            /** A number key: adds the digit, and checks the code once six digits are in. */
             button(n, () => {
               if (typed.length < 6) typed += n;
               draw();
@@ -260,6 +269,7 @@ const phoneApps = (() => {
         s.append(el("p", "New text: Your pretend code is " + K.pretty(right) + ". Don’t share it.", "phone-notice"), box, keys, say);
       });
     }
+    /** Four people ask for the code in turn. Only the person themself should have it. */
     function askers() {
       let i = 0;
       phone.go("Who may have my code?", s => {
@@ -311,10 +321,12 @@ const phoneApps = (() => {
         )
       )
     );
+    /** Fix it: the steps for one phone problem, walked one at a time with go back, pause and add to My day. */
     function steps(p) {
       const graph = fixIt.graph(p);
       let path = [practiceEngine.begin(graph)],
         paused = false;
+      /** Draws the current step of the fix. Only the path taken so far is kept, so going back forgets later choices. */
       phone.go(p.title, s => {
         const box = el("div");
         s.append(box);
@@ -446,6 +458,7 @@ const phoneApps = (() => {
         phone.tell("You didn’t buy anything. That’s always okay.");
       });
     phone.go("Shop", front);
+    /** The pretend shop's front page: what there is and the money to spend. Buying nothing is fine. */
     function front(s) {
       s.append(
         el("p", "You have " + S.fmt(limit) + " of pretend money. Look around. You don’t have to buy anything."),
@@ -459,6 +472,7 @@ const phoneApps = (() => {
         leave()
       );
     }
+    /** A short list of facts about a product: price, stars, what the shop says and what buyers said. */
     function facts(x) {
       const dl = el("dl", undefined, "shop-facts");
       for (const [a, b] of [
@@ -471,6 +485,7 @@ const phoneApps = (() => {
         dl.append(el("dt", a), el("dd", b));
       return dl;
     }
+    /** One product: its facts and a button to put it in the cart. */
     function item(s, x) {
       s.append(
         el("p", x.pic, "fix-pic"),
@@ -486,6 +501,7 @@ const phoneApps = (() => {
         leave()
       );
     }
+    /** Two pairs of headphones side by side, so the facts can be compared. */
     function compare(s) {
       const two = el("div", undefined, "shop-compare");
       for (const id of ["phones-soft", "phones-cheap"]) {
@@ -496,6 +512,7 @@ const phoneApps = (() => {
       }
       s.append(two, el("p", "One costs less. Which one would last?"), leave());
     }
+    /** The cart: each thing with a way to take it out, shipping, the total, and buying with pretend money. */
     function basket(s) {
       const t = S.total(cart),
         ul = el("ul", undefined, "phone-lines");
@@ -531,6 +548,7 @@ const phoneApps = (() => {
       buy.disabled = !b.ok;
       s.append(ul, el("p", b.text), el("h4", "Before I buy"), ask, buy, leave());
     }
+    /** The order arrives wrong: pick why to send it back and read the shop’s answer, or keep it. */
     function done(s) {
       const wrong = S.find(cart[0]),
         say = status(),
@@ -620,6 +638,7 @@ const phoneApps = (() => {
         )
       );
     });
+    /** A free-trial ad: questions whose answers are only in the small print. */
     function small(s) {
       const ad = el("div", undefined, "trial-ad");
       ad.append(el("strong", L.small.big), el("span", L.small.print));
@@ -627,6 +646,7 @@ const phoneApps = (() => {
       for (const [question, answers, right] of L.small.questions) {
         const say = status(),
           box = el("div", undefined, "lesson-choices");
+        /** One answer button for a small-print question. */
         answers.forEach((a, i) =>
           box.append(
             button(
@@ -645,6 +665,7 @@ const phoneApps = (() => {
 
   // ── Bank ──
   let account = null;
+  /** The pretend bank app: the account lines, a charge to report and money to send to a friend. */
   function bank(phone) {
     const B = bankApp;
     account ??= B.first();
@@ -678,6 +699,7 @@ const phoneApps = (() => {
         })
       );
     });
+    /** A charge nobody remembers: report it, and the bank puts the money back and sends a new card. Or remember it was me. */
     function report(s) {
       s.append(
         el("p", "ZZ GAMES 4 U took $29.99. You don’t remember it."),
@@ -694,6 +716,7 @@ const phoneApps = (() => {
         button("Wait, I remember. It was me", () => phone.back())
       );
     }
+    /** Send Sam $12 for pizza: pick who gets it, read about that person, and send only to the right Sam. */
     function send(s) {
       const box = el("div"),
         say = status();
@@ -786,6 +809,7 @@ const phoneApps = (() => {
       s.append(
         el("h4", "Check it"),
         list(
+          /** One AI example: what it said and how to check it. */
           ...A.examples.map(x =>
             row(x.pic + " " + x.title, x.text, () =>
               phone.go(x.title, y =>

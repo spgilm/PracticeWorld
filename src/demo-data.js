@@ -111,6 +111,7 @@ const demoMode = (() => {
       ["practiceworld.academy-shift.v1", JSON.stringify({ runs: 3, best: 7, total: 8, last: daysAgo(date, 2) })]
     ];
   }
+  /** The keys in storage that the demo uses. */
   const keysOf = storage => {
     const out = [];
     for (let i = 0; i < storage.length; i++) {

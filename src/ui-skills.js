@@ -10,6 +10,7 @@ function renderKitchen() {
   prepareHands("kitchen", kitchen);
   const r = kitchenKit.recipe(kitchen.id),
     p = panel(r.name + (kitchen.paused ? " · Paused" : ""));
+  /** Does one kitchen action and redraws. Reset also puts things back in their places. */
   function act(type, id) {
     if (!["pause", "resume"].includes(type)) clearSkillHelper();
     if (type === "reset") hands = skillPlay.initial("kitchen", kitchen.id);
@@ -426,6 +427,7 @@ function renderSkillHelper(p, kind, s) {
     modes.append(b);
   }
   if (helperMethod === "choice") {
+    /** One activity choice, with a button to hear it before choosing. */
     skillPlay.choices.forEach((choice, i) => {
       const row = el("div", undefined, "spoken-choice"),
         hear = button("Hear activity choice " + (i + 1), () => practiceAudio.readAuthored(choice), "choice-audio");

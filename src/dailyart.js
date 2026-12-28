@@ -50,6 +50,7 @@
     cerealbowl:
       '<path d="M10 58H110Q106 104 60 106Q14 104 10 58Z" fill="#5b8fb0" stroke="#3d6a87" stroke-width="4"/><ellipse cx="60" cy="58" rx="50" ry="10" fill="#3d6a87"/><ellipse cx="60" cy="56" rx="46" ry="8" fill="#f8f5df"/><g fill="none" stroke="#d99a3a" stroke-width="5"><circle cx="34" cy="52" r="5"/><circle cx="52" cy="48" r="5"/><circle cx="70" cy="52" r="5"/><circle cx="86" cy="49" r="5"/><circle cx="60" cy="56" r="5"/><circle cx="42" cy="58" r="4"/></g><path d="M84 44L108 12" stroke="#9aa6ad" stroke-width="7" stroke-linecap="round"/><ellipse cx="82" cy="48" rx="9" ry="6" fill="#9aa6ad"/>'
   };
+  /** The drawing for an activity as an SVG. Unknown drawings throw. */
   function art(id) {
     if (!Object.hasOwn(drawings, id)) throw Error("Unknown artwork");
     const svg = document.createElementNS(ns, "svg");

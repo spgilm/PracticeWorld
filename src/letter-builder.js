@@ -97,6 +97,7 @@ const letterKit = (() => {
     ["😊", "Thank you for your help."],
     ["👂", "Thank you for listening."]
   ]);
+  /** Text made safe and cut to size; anything that isn't text becomes empty. */
   const text = v =>
     typeof v === "string"
       ? v

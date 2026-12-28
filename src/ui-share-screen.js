@@ -36,6 +36,7 @@ function openShareScreen(round) {
     `<g transform="translate(${x} ${y}) scale(${s})">${rect(0, 0, 90, 120, "#20304f", 8)}${circle(45, 62, 25, "#e08a4a")}${line("M10 74Q45 88 80 50", gold, 7)}` +
     [circle(18, 20, 4, "#fff"), circle(68, 16, 3, "#fff"), circle(74, 100, 4, "#fff"), circle(20, 104, 3, "#fff")].join("") +
     "</g>";
+  /** The dog picture shown on the screen. */
   const dog = (x, y, s) =>
     `<g transform="translate(${x} ${y}) scale(${s})">${rect(0, 0, 90, 120, "#9fd3a9", 8)}` +
     `<path d="M18 50q-14 32 2 44l10-32ZM72 50q14 32-2 44l-10-32Z" fill="#7b5237"/>` +
@@ -116,6 +117,7 @@ function openShareScreen(round) {
     title: "Can they see my screen?",
     round,
     trip: shareScreenTrip,
+    /** The room with the big computer and what is on it at this step. */
     scene: state =>
       room("home", "#baa692") +
       me(

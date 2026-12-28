@@ -8,6 +8,7 @@ function openJobTasks(taskId) {
   dialog.append(page);
   dialog.addEventListener("close", stopSpeech, { once: true });
   const today = () => activityLog.dayKey(new Date());
+  /** The hands-on job tasks as picture buttons. */
   function list(from) {
     const grid = el("div", undefined, "picture-row picture-row-small");
     for (const t of T.tasks) {
@@ -23,6 +24,7 @@ function openJobTasks(taskId) {
     );
     if (from) grid.querySelector('[data-task="' + from + '"]')?.focus();
   }
+  /** Plays one task: its steps, help when asked, and a log of finished tasks on this device. */
   function play(t) {
     const h = el("h3", t.title),
       box = el("div", undefined, "task-box"),
@@ -77,6 +79,7 @@ function openJobTasks(taskId) {
     ({ sort, pack, bag, register })[t.kind](t, box, { tell, done, helped });
     h.focus();
   }
+  /** Sort task: put things into the right groups. */
   function sort(t, box, { tell, done, helped }) {
     const board = el("div");
     box.append(board);
@@ -88,6 +91,7 @@ function openJobTasks(taskId) {
       onDone: () => done("All done.")
     });
   }
+  /** Pack task: add or take out one of each thing until it matches the order slip, then check it against the slip. */
   function pack(t, box, { tell, done, helped }) {
     const have = {},
       slip = el("div", undefined, "pack-slip"),
@@ -129,6 +133,7 @@ function openJobTasks(taskId) {
     );
     box.append(slip, shelf, check);
   }
+  /** Bag task: fill two bags, heavy things in first and soft things on top. */
   function bag(t, box, { tell, done, helped }) {
     let held = null;
     const bags = [[], []],
@@ -146,6 +151,7 @@ function openJobTasks(taskId) {
       items.replaceChildren(
         ...t.items
           .filter(x => !bags.flat().includes(x[0]))
+          /** One grocery item, picked up by pressing it. */
           .map(([id, name, pic]) => {
             const b = button(
               "",
@@ -163,6 +169,7 @@ function openJobTasks(taskId) {
           })
       );
       two.replaceChildren(
+        /** One bag: pressing it puts the picked-up item in, and the list shows what is inside. */
         ...bags.map((bag, i) => {
           const wrap = el("div", undefined, "sort-bin"),
             b = button("Bag " + (i + 1), () => put(i), "sort-bin-button"),
@@ -212,6 +219,7 @@ function openJobTasks(taskId) {
       }
     }
   }
+  /** Register task: scan each item, see the total, then take the money and give change. */
   function register(t, box, { tell, done, helped }) {
     const s = T.sale(),
       L = lemonadeStand,
@@ -222,6 +230,7 @@ function openJobTasks(taskId) {
     items.setAttribute("role", "group");
     items.setAttribute("aria-label", "Things to scan");
     box.append(items, ul, stage);
+    /** One item to scan. Each is scanned once. */
     s.items.forEach(([name, pic, price], i) => {
       const b = button(
         "",

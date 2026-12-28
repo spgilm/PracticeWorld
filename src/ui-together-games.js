@@ -23,6 +23,7 @@ function togetherCafe(ui) {
   let s = C.start(),
     paused = false;
   rest.setAttribute("aria-pressed", "false");
+  /** Draws the order and the counter. The robot plays the other job when playing alone. */
   function draw() {
     const mine = !robot || C.maker(s) === 1,
       list = el("ul");
@@ -55,6 +56,7 @@ function togetherCafe(ui) {
           : robot + " reads the order. You make it."
         : nameOf(s.reader) + " reads the order. " + nameOf(C.maker(s)) + " makes it.";
   }
+  /** Puts an item on the tray, or says it isn't on this order. */
   function put(id, focus = true) {
     const before = s;
     s = C.put(s, id);
@@ -63,9 +65,11 @@ function togetherCafe(ui) {
     if (C.ready(s)) return finished();
     if (focus) (shelf.querySelector('[data-thing="' + id + '"]:not(:disabled)') || shelf.querySelector("button:not(:disabled)"))?.focus();
   }
+  /** The order is ready. The two players swap jobs for the next one. */
   function finished() {
     globalThis.practiceEvents?.emit("game-tried", { id: "together" });
     t.said.textContent = "Order " + (s.orders + 1) + " is ready. The customer says thank you!";
+    /** Starts the next order with the jobs swapped. */
     const go = () => {
       s = C.next(s);
       t.more.replaceChildren(rest);
@@ -126,6 +130,7 @@ function togetherFour(ui) {
     };
     return "Board. " + n(1) + ". " + n(2) + ".";
   };
+  /** Shows the marks on the grid, the winning line and the last move. */
   function draw() {
     cells.forEach((d, i) => {
       d.className = s.cells[i] ? "is-" + s.cells[i] : "";
@@ -174,6 +179,7 @@ function togetherPairs(ui) {
     grid.append(b);
     return b;
   });
+  /** Shows the memory cards: face up when they are open. */
   function draw() {
     cards.forEach((b, i) => {
       const open = G.open(s, i),
@@ -188,12 +194,14 @@ function togetherPairs(ui) {
     });
     score.textContent = nameOf(1) + ": " + G.score(s, 1) + " · " + nameOf(2) + ": " + G.score(s, 2);
   }
+  /** Turns a card. With two up, it waits a moment, then keeps or turns back the pair. */
   function turn(i) {
     if (s.up.length === 2 || G.open(s, i)) return;
     s = G.flip(s, i);
     draw();
     t.said.textContent = s.up.map(k => s.cards[k].name).join(" and ") + ".";
     if (s.up.length === 2)
+      /** Keeps a matching pair or turns both back, then checks whether the game is over. */
       later(() => {
         const before = s.turn;
         s = G.settle(s);
@@ -244,10 +252,12 @@ function togetherCheckers(ui) {
     cells.push(b);
   }
   const piece = v => (v ? nameOf(C.side(v)) + (robot && C.side(v) === 1 ? "r " : "’s ") + (C.king(v) ? "king" : "piece") : "empty");
+  /** Draws the checkers board: pieces, the one held, where it can go, and whose turn it is. */
   function draw() {
     const can = new Set(C.moves(s).map(m => m.from)),
       to = held === null ? [] : C.from(s, held).map(m => m.to),
       mine = !robot || s.turn === 1;
+    /** One square: its piece, kings, the held piece and the squares it can move to. */
     cells.forEach((b, i) => {
       if (!b) return;
       const v = s.cells[i];
@@ -270,6 +280,7 @@ function togetherCheckers(ui) {
     draw();
     t.said.textContent = held === null ? "" : "Now pick where it goes. The boxes with a dot are okay.";
   }
+  /** Makes a move and says what happened, including a piece taken. */
   function move(m, said) {
     const n = C.count(s, T.other(s.turn));
     s = C.play(s, m);
@@ -279,6 +290,7 @@ function togetherCheckers(ui) {
     held = s.must;
     after(m.to);
   }
+  /** After a move: the result if the game is over, otherwise whose turn it is or a jump to make. */
   function after(at) {
     draw();
     const r = C.result(s);

@@ -41,6 +41,7 @@
       ...room.props.map(o => ({ ...o, kind: "object" })),
       ...(room.npc ? [{ ...room.npc, id: "person", label: room.npc.name, kind: "person" }] : []),
       { ...spatial, id: "player", label: "Your avatar", kind: "player" }
+      /** Keeps only what the picture of the room needs from each thing. */
     ].map(e => ({
       id: e.id,
       label: e.label,

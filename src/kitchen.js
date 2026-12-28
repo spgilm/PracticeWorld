@@ -42,6 +42,7 @@
     if (!r) throw Error("Unknown recipe");
     return r;
   }
+  /** A recipe at its first step, with nothing done yet. */
   function start(id) {
     recipe(id);
     return {
@@ -53,6 +54,7 @@
       notice: "Choose the sink to wash your hands before preparing food."
     };
   }
+  /** Does one kitchen action. Pause and resume always work; while paused nothing else changes. Unknown actions throw. */
   function transition(s, a) {
     const r = recipe(s.id);
     if (!a || typeof a.type !== "string") throw Error("Unknown action");

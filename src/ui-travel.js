@@ -61,6 +61,7 @@ function openTravelTraining() {
     svg.innerHTML = html;
     return svg;
   }
+  /** A labelled menu with the given options, set to `value`. Returns the label and the menu. */
   function select(label, options, value) {
     const field = el("label", label, "vs-field"),
       box = el("select");
@@ -86,6 +87,7 @@ function openTravelTraining() {
     for (let t = from; t <= to; t += 30) out.push([String(t), T.clock(t)]);
     return out;
   }
+  /** Plan a trip: from, to, when and whether to change buses, then the choices side by side. */
   function plan() {
     const heading = el("h3", "Plan a trip");
     heading.tabIndex = -1;
@@ -170,6 +172,7 @@ function openTravelTraining() {
         answer
       );
     }
+    /** Shows the trips that fit: the bus to take, when it leaves and arrives, and any change of bus. */
     const go = () => {
       const transfer = Number(change.value),
         options = T.choices(from.value, to.value, Number(when.value), transfer);
@@ -186,6 +189,7 @@ function openTravelTraining() {
       }
       // 527: two departures side by side. Picking one shows exactly the legs on its card.
       if (options.length > 1) {
+        /** One trip as a card with a button to use it. */
         const cards = options.map((trip, i) => {
           const card = el("div", undefined, "travel-option"),
             pick = button(i ? "Use the later bus" : "Use this bus", () => {
@@ -220,6 +224,7 @@ function openTravelTraining() {
     heading.focus();
   }
 
+  /** Read a schedule: choose a route, a stop and a direction, see the next buses, then answer questions about them. */
   function times() {
     const heading = el("h3", "Read a schedule");
     heading.tabIndex = -1;
@@ -228,6 +233,7 @@ function openTravelTraining() {
     const stopBox = el("div", undefined, "travel-stops"),
       table = el("div");
     let stopSelect, dirSelect;
+    /** Fills the stop menu with the stops of the chosen route. */
     const fillStops = () => {
       const r = T.routes[route.value];
       const [sf, s] = select(
@@ -250,6 +256,7 @@ function openTravelTraining() {
       stopBox.replaceChildren(sf, df);
       draw();
     };
+    /** The first twelve buses at the chosen stop as a table. */
     const draw = () => {
       const list = T.departures(route.value, stopSelect.value, dirSelect.value === "1").slice(0, 12);
       const t = el("table", undefined, "travel-table");
@@ -263,6 +270,7 @@ function openTravelTraining() {
     };
     route.addEventListener("change", fillStops);
     const quiz = el("div", undefined, "travel-quiz");
+    /** One schedule question with its choices and feedback. */
     T.quiz().forEach((q, i) => {
       const set = el("fieldset", undefined, "money-question"),
         feedback = status(),
@@ -298,6 +306,7 @@ function openTravelTraining() {
     heading.focus();
   }
 
+  /** On the bus: ride a practice bus, and questions about what to do on board. */
   function ride() {
     const heading = el("h3", "On the bus");
     heading.tabIndex = -1;

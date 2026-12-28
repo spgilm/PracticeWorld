@@ -43,6 +43,7 @@ const photoAlbum = (() => {
     "gallery"
   ];
   const pad = n => String(n).padStart(2, "0");
+  /** Saved album photos made safe: only entries with the fields a photo needs, copied with their text cut to size. */
   function clean(list) {
     if (!Array.isArray(list)) return [];
     return list

@@ -88,6 +88,7 @@ function openLostPhone(round) {
     rect(430, 214, 284, 20, "#7b5237", 8);
   /** The phone of the library has a cord. In a call, the player holds the receiver to one ear. */
   const cord = rect(462, 188, 74, 28, ink, 8) + line("M462 176q37-22 74 0", ink, 15);
+  /** The phone ringing at `x`, lower for someone using wheels. */
   function calling(x) {
     const y = onWheels ? 190 : 123;
     return (

@@ -14,6 +14,7 @@ const practiceSky = (() => {
     const m = date.getMonth();
     return m === 11 || m <= 1 ? "winter" : m <= 4 ? "spring" : m <= 7 ? "summer" : "fall";
   }
+  /** The saved time-of-day setting: "clock" follows the real time, "day" keeps it daytime. Anything else reads as "clock". */
   function mode() {
     try {
       const v = localStorage.getItem(KEY);

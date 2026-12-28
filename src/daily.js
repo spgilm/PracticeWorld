@@ -96,6 +96,7 @@
   function available(role, room) {
     return role === "learner" ? defs.filter(d => d.room === room) : [];
   }
+  /** One step of a daily living activity: choose, review and confirm. Unknown actions throw. */
   function transition(s, a) {
     const d = get(s.id);
     if (!a || typeof a.type !== "string") throw Error("Invalid action");

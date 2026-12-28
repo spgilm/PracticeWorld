@@ -195,6 +195,7 @@ const savedThings = (() => {
     const name = key.slice(PREFIX.length);
     return kinds.find(kind => kind.keys.some(pattern => fits(pattern, name))) || null;
   }
+  /** Every PracticeWorld key in storage. */
   function keysIn(storage) {
     const out = [];
     for (let i = 0; i < storage.length; i++) {

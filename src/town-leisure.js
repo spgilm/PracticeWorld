@@ -63,6 +63,7 @@
     if (!d) throw Error("Unknown leisure activity");
     return d;
   }
+  /** A town task at its start: nothing picked, placed or confirmed yet. */
   function start(id) {
     get(id);
     return {
@@ -84,6 +85,7 @@
       .items.filter(i => s.placed.includes(i[0]))
       .reduce((n, i) => n + i[3], 0);
   }
+  /** One step of a town task: pick, place, review, confirm, and dining when it is offered. Pause and resume always work. */
   function transition(s, a) {
     const d = get(s.id);
     if (a.type === "pause") return { ...s, paused: true };

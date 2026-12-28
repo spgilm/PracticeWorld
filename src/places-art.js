@@ -36,6 +36,7 @@ const placeArt=(()=>{
   return rect(0,240,720,120,color)+repeat(9,i=>path(`M${i*90-2} 240H${i*90+2}L${i*120-80} 360H${i*120-84}Z`,line))+rect(0,286,720,3,line)+rect(0,330,720,3,line);
  }
  const added={};
+ /** The inside of a place: floor, walls and the things that belong to that kind of place, lit for the time of day. */
  function inside(kind,phase,season){
   const base=rect(0,0,720,360,"#ede3d1")+rect(0,213,720,28,"#74999a")+rect(0,240,720,120,"#c8b194")+
    path("M0 252H720V273H0ZM0 322H720V325H0ZM166 240H170L87 360H80ZM550 240H554L640 360H633Z","#b59b80")+

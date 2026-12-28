@@ -8,7 +8,8 @@ function showCardBig(title, lines, back) {
     box.append(
       typeof line === "string"
         ? el("p", line)
-        : (() => {
+        : /** A group of lines on the big card: its name as a heading and the lines as a list. */
+          (() => {
             const s = el("section"),
               ul = el("ul");
             s.append(el("h3", line.name));
@@ -59,6 +60,7 @@ function openBodyMap() {
   dialog.addEventListener("close", stopSpeech, { once: true });
   let card = B.clean(null),
     side = "front";
+  /** The body map choice saved on this device, if there is one. */
   const kept = (() => {
     try {
       const v = B.clean(JSON.parse(localStorage.getItem(B.KEY) || "null"));
@@ -104,6 +106,7 @@ function openBodyMap() {
       const here = B.areas.filter(a => a.side === side);
       picture.replaceChildren(
         bodyPicture(side),
+        /** A dot on the body picture for one area. Pressing it picks that area. */
         ...here.map(a => {
           const b = button("", () => pick(a.id), "body-dot");
           b.setAttribute("aria-label", a.name);
@@ -331,6 +334,7 @@ function openHealthCards(which = "visit") {
       ),
       button(
         "Print it",
+        /** Prints the health card as a sheet, one line per item. */
         ready(lines =>
           printSheet(
             c.title,
@@ -438,6 +442,7 @@ function openFoodLabels() {
         picks.append(
           button(
             q.answers[i],
+            /** Checks an answer and explains why. A right answer locks the question. */
             () => {
               say.textContent = (i === q.right ? "Yes. " : "Look again. ") + q.why;
               if (i !== q.right) return;
@@ -665,6 +670,7 @@ function openWindDown() {
   spread.scene.append(scene, say);
   spread.words.append(row, tools);
   let done = 0;
+  /** One winding-down step: pressing it marks it done and dims the room a little more. */
   steps.forEach(([pic, text], i) => {
     const li = el("li"),
       b = button(
@@ -695,6 +701,7 @@ function openWindDown() {
     button("A noisy night (story)", () => openSkillsPractice("noisy-night")),
     button("Quiet space", () => openQuietSpace())
   );
+  /** The bedroom picture: it turns from evening to night, and the person grows tired, as steps are done. */
   function draw() {
     dialog.dataset.dim = String(done);
     scene.replaceChildren(

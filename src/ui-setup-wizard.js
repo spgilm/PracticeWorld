@@ -15,6 +15,7 @@ function openSetupWizard(known = {}) {
     dialog.close();
     if (!skipped) applySetup(W.settingsFor(answers));
   };
+  /** Asks question `i` of the setup. After the last one, it finishes. */
   function ask(i) {
     if (i >= questions.length) {
       finish(false);
@@ -45,6 +46,7 @@ function openSetupWizard(known = {}) {
   }
   ask(0);
 }
+/** Saves the setup choices (reading level, choices and role) on this device and says they can be changed in Settings. */
 function applySetup(s) {
   try {
     localStorage.setItem("practiceworld.reading.v1", s.reading);

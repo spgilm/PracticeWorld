@@ -19,6 +19,7 @@ const buildNotesView = (() => {
     .catch(() => {});
   fetch("build-stats.json", { cache: "no-cache" })
     .then(r => (r.ok ? r.json() : null))
+    /** Keeps the build numbers once they load, and redraws the notes if they are on. */
     .then(s => {
       if (s && typeof s === "object") {
         stats = s;
@@ -30,6 +31,7 @@ const buildNotesView = (() => {
     })
     .catch(() => {});
 
+  /** One note beside a screen: what it is built from, with links to its source and tests. */
   function noteFor(note) {
     const box = el("aside", undefined, "build-note");
     box.dataset.note = note.id;
@@ -49,6 +51,7 @@ const buildNotesView = (() => {
     box.append(head, text, links);
     return box;
   }
+  /** Puts a note beside each screen that has one, once per change. Does nothing when the switch is off. */
   function render() {
     queued = false;
     if (!on) return;
@@ -76,6 +79,7 @@ const buildNotesView = (() => {
   function clear() {
     document.querySelectorAll(".build-note").forEach(n => n.remove());
   }
+  /** Turns the notes on or off and remembers it in this browser. */
   function set(value) {
     on = value === true;
     try {

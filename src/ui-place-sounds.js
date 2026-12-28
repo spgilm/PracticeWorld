@@ -37,6 +37,7 @@ function openPlaceSounds(first) {
     if (on) start();
     else draw();
   }
+  /** Shows whether the sound of the place is playing or about to, with play or stop. */
   function draw() {
     const waiting = soundFx.pending();
     on = on && (waiting || soundFx.playing());
@@ -51,6 +52,7 @@ function openPlaceSounds(first) {
         : "";
     words.textContent = feedback + "Level: " + P.levels[level][1] + ". You may hear " + P.recipe(place[0]).hear + ".";
   }
+  /** The place's picture with the people in it. */
   function show() {
     scene.replaceChildren(
       sceneWithPeople(
@@ -65,6 +67,7 @@ function openPlaceSounds(first) {
     ask();
     draw();
   }
+  /** Listen to someone in the place: hear their line and pick what it means. */
   function ask() {
     const [who, line, right, wrong] = P.lines[place[0]],
       h = el("h3", "Listen to " + who),

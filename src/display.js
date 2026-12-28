@@ -60,6 +60,7 @@ const practiceDisplay = (() => {
     }
     document.head.append(link);
   }
+  /** Puts the display settings on the page: dark mode, the theme, the switches and the setup lock. */
   function apply() {
     const html = document.documentElement,
       body = document.body;
@@ -91,6 +92,7 @@ const practiceDisplay = (() => {
     save();
     apply();
   }
+  /** Locks or unlocks the setup settings and remembers it on this device. */
   function setLocked(value) {
     locked = value === true;
     try {

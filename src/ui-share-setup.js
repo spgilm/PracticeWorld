@@ -46,6 +46,7 @@ async function openShareSetup() {
     qr.replaceChildren(el("p", "The QR code couldn't load. The link above works the same way.", "vs-note"));
   }
 }
+/** Opens a setup someone shared as a link: says what it would replace on this device and asks first. No thanks changes nothing. */
 async function openSharedSetup(hash) {
   try {
     history.replaceState(null, "", location.pathname + location.search);

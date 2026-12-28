@@ -345,6 +345,7 @@ const hobbyRules = (() => {
   /* ---- What is kept: who someone met, which holes they finished and how many strikes. ---- */
   const known = [...Object.keys(fish), "boot"];
   const count = n => (Number.isInteger(n) && n > 0 ? Math.min(n, 9999) : 0);
+  /** Saved hobby data made safe: only known people and choices. */
   function clean(raw) {
     const d = raw && typeof raw === "object" && !Array.isArray(raw) ? raw : {},
       met = {};

@@ -84,6 +84,7 @@ if (typeof window !== "undefined") {
       off: off.get(),
       automated: navigator.webdriver === true && !window.__pwCountTest
     }),
+    /** Sends the names of the features used to the visit counter. No personal data is sent. */
     send: features =>
       fetch(accountKit.CONFIG.url + "/rest/v1/rpc/pw_bump", {
         method: "POST",

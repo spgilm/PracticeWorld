@@ -15,6 +15,7 @@ const photoStore = (() => {
     return { width: Math.max(1, Math.round(width * scale)), height: Math.max(1, Math.round(height * scale)) };
   }
   let dbPromise = null;
+  /** The photos database, opened once. Without IndexedDB it rejects with a message. */
   function db(factory = globalThis.indexedDB) {
     if (!factory) return Promise.reject(new Error("Photos can't be saved in this browser."));
     return (dbPromise ||= new Promise((resolve, reject) => {
@@ -24,6 +25,7 @@ const photoStore = (() => {
       req.onerror = () => reject(req.error);
     }));
   }
+  /** Runs `fn` in a transaction on the photos and resolves with its result. */
   const tx = (mode, fn) =>
     db().then(
       d =>
@@ -72,6 +74,7 @@ const photoStore = (() => {
       localStorage.setItem(MAP, JSON.stringify(cleanMap(m)));
     } catch {}
   };
+  /** Makes the photo smaller, stores it and links it to `slot`, replacing an older photo there. */
   async function attach(slot, file) {
     const blob = await shrink(file);
     const id = await put(blob);

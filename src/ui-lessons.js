@@ -15,6 +15,7 @@ function openLessons(audience, practice = false) {
     if (key === "stories") return rolePractice[audience];
     return key === "topics" ? lessons.slice(0, firstCount) : lessons.slice(firstCount);
   }
+  /** The lessons menu: a tab for lessons and a tab for scenarios. */
   function menu(previous) {
     stopSpeech();
     const list = el("div");
@@ -26,6 +27,7 @@ function openLessons(audience, practice = false) {
         ["stories", "Try a scenario"]
       ],
       mode,
+      /** Shows the lessons or the scenarios when a tab is chosen. */
       key => {
         mode = key;
         const stories = key === "stories";
@@ -61,6 +63,7 @@ function openLessons(audience, practice = false) {
     }
   }
 
+  /** Read aloud and stop for a lesson's words. */
   function readingControls(text) {
     const audio = el("div", undefined, "day-actions");
     audio.append(
@@ -73,6 +76,7 @@ function openLessons(audience, practice = false) {
   // Keep the selected track and page while replaying or returning from a story.
   let track = studentSituations.tracks[0],
     offset = 0;
+  /** The scenario library: a tab for each track and its stories three to a page. */
   function library(previous) {
     stopSpeech();
     const list = el("div");
@@ -98,6 +102,7 @@ function openLessons(audience, practice = false) {
     tabs.querySelector("[aria-pressed=true]").focus();
     if (previous) list.querySelector('[data-story="' + previous.id + '"]').focus();
 
+    /** One page of a track's stories, with the page number and next and back. */
     function renderList() {
       const all = studentSituations.stories.filter(s => s.track === track.id);
       const title = el("h3", track.title + " · Page " + (offset / 3 + 1) + " of " + Math.ceil(all.length / 3));
@@ -124,6 +129,7 @@ function openLessons(audience, practice = false) {
     }
   }
 
+  /** Tips for a scenario, with an example to hear. */
   function practiceHelp(story) {
     const tips = el("details");
     const model = authoredLineButton("Hear example", () => story.phrase);
@@ -142,6 +148,7 @@ function openLessons(audience, practice = false) {
       practiceEngine.responses(c).some(r => r.next === path[i + 1].node && r.feedback === path[i + 1].history.at(-1).feedback)
     );
 
+  /** Review my choices: each step I took and what it led to. */
   function reviewPath(story, path) {
     const review = el("details");
     review.append(el("summary", "Review my choices"));
@@ -231,6 +238,7 @@ function openLessons(audience, practice = false) {
     dialog.scrollTop = 0;
   }
 
+  /** One step of a lesson: the question, the answers, and why the right one is right. */
   function show(lesson, index) {
     stopSpeech();
     const [prompt, options, correct, why] = lesson.steps[index];
@@ -249,6 +257,7 @@ function openLessons(audience, practice = false) {
     const choices = el("div");
     const next = button(last ? "Finish lesson" : "Next question", () => (last ? finish(lesson) : show(lesson, index + 1)), "primary");
     next.hidden = true;
+    /** One answer. Choosing it says whether it is right and why. */
     options.forEach((option, i) => {
       const answer = button(
         option,
@@ -290,6 +299,7 @@ function openLessons(audience, practice = false) {
     dialog.scrollTop = 0;
   }
 
+  /** Lesson complete: why each answer was right, a safety note for emergency lessons, and practice again or back to topics. */
   function finish(lesson) {
     stopSpeech();
     const heading = el("h3", "Lesson complete");

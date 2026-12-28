@@ -27,10 +27,12 @@ function sortBoard(host, from, opts = {}) {
     set.items.some(([, label]) => label.length > 16)
   );
   host.replaceChildren(items, bins, ...(opts.tell ? [] : [say]));
+  /** Draws the things left to sort and the bins with what is in each. */
   function draw() {
     items.replaceChildren(
       ...set.items
         .filter(x => !state.placed[x[0]])
+        /** One thing to pick up. Picking it again puts it down. */
         .map(([id, label, pic]) => {
           const b = button(
             "",
@@ -48,6 +50,7 @@ function sortBoard(host, from, opts = {}) {
         })
     );
     bins.replaceChildren(
+      /** One bin: pressing it drops the held thing in. */
       ...set.bins.map(([id, label, pic]) => {
         const box = el("div", undefined, "sort-bin");
         const b = button("", () => drop(id), "sort-bin-button");
@@ -64,6 +67,7 @@ function sortBoard(host, from, opts = {}) {
       })
     );
   }
+  /** Drops the held thing in a bin. A wrong bin gives a hint and the thing stays in hand. */
   function drop(binId) {
     const held = set.items.find(x => x[0] === state.held);
     if (!held) {

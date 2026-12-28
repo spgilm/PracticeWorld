@@ -98,6 +98,7 @@ function openInterviewStudio() {
       practiceAudio.readAuthored(question.q);
       note.textContent = "Say your answer out loud. Nobody is recording. " + question.tip;
     }
+    /** Starts recording an answer after the browser asks for permission. Saying no is fine; practice out loud still works. */
     async function start() {
       if (!globalThis.MediaRecorder || !navigator.mediaDevices?.getUserMedia) {
         note.textContent = "This browser can’t record. You can still practice out loud.";
@@ -213,6 +214,7 @@ function openInterviewStudio() {
       );
       h.focus();
     }
+    /** An audio or video player for a saved recording. */
     function media(raw) {
       const m = el(raw.sound ? "audio" : "video", undefined, "interview-video"),
         url = URL.createObjectURL(raw.blob);
@@ -223,6 +225,7 @@ function openInterviewStudio() {
       m.setAttribute("aria-label", "My answer to: " + K.find(raw.question).q);
       return m;
     }
+    /** My recordings on this device, after old ones are tidied away, each with play and delete. */
     async function showClips() {
       let kept;
       try {
@@ -319,6 +322,7 @@ function openInterviewStudio() {
     box.replaceChildren(el("strong", result.good ? "Nice work." : "Try this:"), list);
   }
 
+  /** Practice one question: type an answer or tap a starter, then check it. */
   function practice(selected) {
     const list = el("div", undefined, "interview-questions");
     for (const question of K.questions)
@@ -343,6 +347,7 @@ function openInterviewStudio() {
     heading.focus();
   }
 
+  /** A mock interview: Pat asks the questions one at a time, then How it went has notes on each answer. */
   function mock() {
     const answers = [];
     /** Question `i` of the mock interview. */
@@ -403,6 +408,7 @@ function openInterviewStudio() {
     ask(0);
   }
 
+  /** What I am good at: strengths, how I like to work and jobs I want to try, saved in this browser and printable. */
   function strengths() {
     const form = el("form", undefined, "interview-strengths");
     const picks = el("fieldset");

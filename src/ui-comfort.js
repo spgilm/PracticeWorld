@@ -68,6 +68,7 @@ function openSoundCheck() {
     ended = false,
     tried = false,
     timer = null;
+  /** What this device can do for read-aloud: whether it can speak, how many English voices, the one picked and the last test. */
   function draw() {
     const voices = known(),
       picked = document.getElementById("audio-voice")?.selectedOptions?.[0]?.textContent;
@@ -158,6 +159,7 @@ function openMyTiles() {
     MOST = 8;
   dialog.classList.add("lessons");
   dialog.append(page);
+  /** `name` is a tile's label. `keep` saves my favorite tiles and says what changed. */
   const name = id => C.tiles.find(t => t.id === id).label,
     keep = (ids, said, focus) => {
       try {
@@ -175,11 +177,13 @@ function openMyTiles() {
     b.dataset.act = label + id;
     return b;
   };
+  /** My favorite tiles in order, with move up, move down, remove and a menu to add one. */
   function draw(focus) {
     const ids = C.favorites(),
       list = el("ol", undefined, "my-tiles"),
       add = el("select"),
       label = el("label", "Add something", "vs-field");
+    /** One favorite tile with its buttons. */
     ids.forEach((id, i) => {
       const li = el("li"),
         tools = el("div", undefined, "day-actions"),

@@ -169,6 +169,7 @@ const paintKit = (() => {
     ],
     quilt: [
       "Quilt",
+      /** The quilt: six squares, each with its own pattern of shapes to color. */
       Array.from({ length: 6 }, (_, i) => i).flatMap(i => {
         const x = (i % 3) * 200,
           y = i < 3 ? 0 : 200;
@@ -236,6 +237,7 @@ const paintKit = (() => {
     if (raw.t === "paper") return { t: "paper", c: hue(raw.c) };
     return null;
   }
+  /** A saved painting made safe: a known drawing and only well-formed strokes and fills. */
   function clean(raw) {
     const d = blank(raw?.drawing);
     if (Array.isArray(raw?.items))
@@ -264,6 +266,7 @@ const paintKit = (() => {
   const undo = h =>
     h.doc.items.length ? { doc: { ...h.doc, items: h.doc.items.slice(0, -1) }, undone: [...h.undone, h.doc.items.at(-1)] } : h;
   const redo = h => (h.undone.length ? { doc: { ...h.doc, items: [...h.doc.items, h.undone.at(-1)] }, undone: h.undone.slice(0, -1) } : h);
+  /** One stroke or fill as SVG. A line of one point is drawn as a dot. */
   function item(it) {
     if (it.t === "line") {
       const d = it.p.length === 2 ? `M${it.p[0]} ${it.p[1]}h.1` : "M" + it.p.reduce((s, v, i) => s + (i % 2 ? " " : i ? "L" : "") + v, "");

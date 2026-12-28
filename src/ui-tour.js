@@ -17,6 +17,7 @@ function openTour() {
   box.setAttribute("aria-labelledby", "tour-title");
   document.body.append(ring, box);
   let index = 0;
+  /** Moves the highlight ring and the dialog to the current step, keeping both on screen. */
   function place() {
     const step = steps[index];
     step.node.scrollIntoView({ block: "center", behavior: "instant" });

@@ -148,6 +148,7 @@ function openDecide(from) {
   const D = decideKit,
     { page } = rightsPage("Help me decide", "decide");
   const today = () => activityLog.dayKey(new Date());
+  /** The decisions to practice, and what I decided before (kept on this device), with a way to remove each. */
   function list() {
     const grid = el("div", undefined, "lesson-choices"),
       mine = D.load(localStorage),
@@ -155,6 +156,7 @@ function openDecide(from) {
     for (const e of D.examples) grid.append(button(e.pic + " " + e.title, () => board(e), "lesson-entry"));
     if (mine.length) {
       past.append(el("h3", "What I decided"));
+      /** One decision I made before: what I chose, when, and Remove. */
       mine.forEach((m, i) => {
         const box = el("section", undefined, "decision");
         box.append(
@@ -179,6 +181,7 @@ function openDecide(from) {
     }
     page.replaceChildren(el("p", "Pick something to think about. This page doesn’t tell you what to do. You decide."), grid, past);
   }
+  /** The decision board: put each card under good for me or hard for me, add my own card, then decide. */
   function board(e) {
     const h = rightsHead(e.title),
       host = el("div"),
@@ -233,6 +236,7 @@ function openDecide(from) {
     draw();
     h.focus();
   }
+  /** Who could help me think: pick people to ask. Asking is fine; I still decide. */
   function ask(e, good, hard) {
     const h = rightsHead("Who could help me think?");
     let who = [];
@@ -252,6 +256,7 @@ function openDecide(from) {
     );
     h.focus();
   }
+  /** What do I want: the good and hard cards side by side, then a choice, including not today. */
   function choose(e, good, hard, at) {
     const h = rightsHead(e.title + ": what do I want?"),
       two = el("div", undefined, "shop-compare"),
@@ -316,6 +321,7 @@ function openHomeChoice() {
       ),
       button("Visit three homes", homes, "vs-primary"),
       el("h4", "Stories"),
+      /** Story practice that goes with choosing a home. */
       (() => {
         const d = el("div", undefined, "day-actions");
         d.append(
@@ -589,6 +595,7 @@ function openLetterBuilder(to) {
   const L = letterKit,
     { page } = rightsPage("Write a letter", "letter-builder"),
     parts = { who: "", problems: [], wants: [], ownProblem: "", ownWant: "", thanks: "", name: "" };
+  /** The letter: who it is for. */
   function who() {
     const h = rightsHead("Who is it for?"),
       grid = el("div", undefined, "lesson-choices");
@@ -605,6 +612,7 @@ function openLetterBuilder(to) {
       );
     page.replaceChildren(h, el("p", "Build a short letter. This page never sends it. You do, when you’re ready."), grid);
   }
+  /** Build the letter part by part, see it as it grows, and copy, read aloud or print it. */
   function build() {
     const w = L.who.find(x => x.id === parts.who),
       h = rightsHead("To: " + w.name),
@@ -684,6 +692,7 @@ function openLetterBuilder(to) {
       ),
       button(
         "Copy it",
+        /** Copies the letter to paste into an email or message. */
         ready(async () => {
           try {
             await navigator.clipboard.writeText(text());
@@ -766,6 +775,7 @@ function openWorkSupports() {
           name,
           W.list.filter(x => x.group === id).map(x => [x.id, x.name, x.pic]),
           () => picked,
+          /** Picks or unpicks a kind of help. Picking a fourth lets go of the first one picked. */
           v => {
             picked = picked.includes(v) ? picked.filter(x => x !== v) : [...picked, v];
             if (picked.length > 3) {

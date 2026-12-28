@@ -37,6 +37,7 @@ if (typeof window !== "undefined") {
       stopSpeech();
       announce("Audio stopped.");
     },
+    /** Moves focus to the search box in the open window or the page, if there is one. */
     search: () => {
       const box = [
         ...(topDialog() || document.querySelector("main") || document).querySelectorAll('input[type="search"],[role="searchbox"]')

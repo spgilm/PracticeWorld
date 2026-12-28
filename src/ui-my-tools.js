@@ -17,6 +17,7 @@ const myToolsPage = (() => {
   const say = text => text && globalThis.practiceAudio?.readText(text);
   const symbolUrl = name => (name ? globalThis.symbolKit.url(name) : null);
 
+  /** The saved tools (about me, goals, choice wheel), read from this device once. Falls back to empty when storage fails. */
   function data() {
     if (!saved) {
       try {
@@ -28,6 +29,7 @@ const myToolsPage = (() => {
     }
     return saved;
   }
+  /** Saves the tools on this device. Returns false, with a note on the page, when the browser won't store them. */
   function persist() {
     try {
       localStorage.setItem(KEY, kit.saveTools(saved.about, saved.goals, saved.wheel));
@@ -97,6 +99,7 @@ const myToolsPage = (() => {
     return box;
   }
 
+  /** Opens one tool, or the list of tools when `id` is empty. Picks and any running break timer start fresh. */
   function open(id) {
     stopTimer();
     tool = id || null;
@@ -116,6 +119,7 @@ const myToolsPage = (() => {
     spinning = null;
   }
 
+  /** Draws the My tools page: the tool buttons, and the open tool below them. */
   function renderPage() {
     data();
     const p = panel("My tools");
@@ -146,6 +150,7 @@ const myToolsPage = (() => {
     p.querySelector(".mt-backup").dataset.setup = "true";
   }
 
+  /** The open tool's section: its heading, its controls and a way back to the list. */
   function toolPanel() {
     const [id, label] = kit.tools.find(([key]) => key === tool);
     const section = el("section", undefined, "mt-panel");
@@ -161,6 +166,7 @@ const myToolsPage = (() => {
     if (old) old.replaceWith(toolPanel());
   }
 
+  /** Yes or no: pick an answer and get a sentence to show or read aloud. */
   function yesno() {
     const answer = () => kit.answers.find(([id]) => id === picks.answer);
     const text = answer() ? answer()[1] + "." : "";
@@ -178,6 +184,7 @@ const myToolsPage = (() => {
       message(text, "Choose an answer.")
     ];
   }
+  /** Something hurts: where, how it feels and how much. A very high level says to get help now. */
   function hurt() {
     const { text, emergency } = kit.painMessage(picks.part, picks.sensation, picks.level);
     const nodes = [
@@ -195,6 +202,7 @@ const myToolsPage = (() => {
     nodes.push(el("p", "This tells someone how you feel. It is not a diagnosis.", "vs-note"));
     return nodes;
   }
+  /** How I feel: the feeling and how strong it is, with a calming idea when it is strong. */
   function feel() {
     const { text, calm } = kit.feelingMessage(picks.feeling, picks.strength);
     const nodes = [
@@ -212,6 +220,7 @@ const myToolsPage = (() => {
     }
     return nodes;
   }
+  /** I'm stuck: why, and what would help, with shortcuts to a break plan and other tools. */
   function stuck() {
     const text = picks.reason || picks.help ? kit.stuckMessage(picks.reason, picks.help) : "";
     const after = el("div", undefined, "vs-actions");
@@ -226,6 +235,7 @@ const myToolsPage = (() => {
       after
     ];
   }
+  /** Something changed: what is planned now, and a sentence about the change to show someone. */
   function change() {
     const now = dayWorkspace.now();
     const text = picks.change ? kit.changeMessage(picks.change, now?.label) : "";
@@ -238,6 +248,7 @@ const myToolsPage = (() => {
     ];
   }
 
+  /** Plan a break: how long and what to do, then start the timer. */
   function breakPlan() {
     if (timer) return breakRunning();
     const minutes = picks.minutes;
@@ -265,6 +276,7 @@ const myToolsPage = (() => {
       el("p", "The timer is a guide. You can add time or end your break whenever you want.", "vs-note")
     ];
   }
+  /** A break in progress: the time left, what I'm doing and a way to end early. */
   function breakRunning() {
     const left = kit.remaining(timer, Date.now());
     const activity = kit.breakChoices.find(([id]) => id === timer.plan);
@@ -298,6 +310,7 @@ const myToolsPage = (() => {
     nodes.push(actions);
     return nodes;
   }
+  /** Counts the break down once a second, and stops when the person leaves My tools or time is up. */
   function tick() {
     if (mode !== "my-tools" || !timer) {
       stopTimer();
@@ -316,6 +329,7 @@ const myToolsPage = (() => {
       announce("Break time is up. Are you ready to go back?");
     }
   }
+  /** Ends the break and goes back to the break plan. */
   function endBreak() {
     stopTimer();
     timer = null;
@@ -325,6 +339,7 @@ const myToolsPage = (() => {
     announce("Break ended.");
   }
 
+  /** The choice wheel: its choices, Spin, and Edit choices. */
   function wheel() {
     const list = data().wheel;
     if (editingWheel) return wheelEditor(list);
@@ -353,6 +368,7 @@ const myToolsPage = (() => {
     actions.append(button("Spin the wheel", spinWheel, "vs-primary"), change);
     return [items, result, actions];
   }
+  /** Spins the wheel to a random choice. With reduced motion or simple play it lands at once. */
   function spinWheel() {
     const list = data().wheel,
       final = kit.spin(list, Math.random());
@@ -366,6 +382,7 @@ const myToolsPage = (() => {
     }
     let step = 0;
     const rounds = list.length * 2 + final;
+    /** One step of the spin: highlights the next choice until the rounds are done, then shows where it landed. */
     spinning = setInterval(() => {
       const items = document.querySelectorAll(".mt-wheel li");
       items.forEach((li, i) => li.classList.toggle("is-spinning", i === step % list.length));
@@ -379,10 +396,12 @@ const myToolsPage = (() => {
       }
     }, 90);
   }
+  /** Edit the wheel: up to eight choices, each in its own box, with add, remove and save. */
   function wheelEditor(list) {
     const form = el("form", undefined, "mt-wheel-edit");
     form.setAttribute("aria-label", "Wheel choices");
     const rows = el("ol");
+    /** Adds a box for one more choice. Returns null when there are already eight. */
     const addRow = value => {
       if (rows.children.length >= 8) return null;
       const li = el("li"),
@@ -437,6 +456,7 @@ const myToolsPage = (() => {
     return [form];
   }
 
+  /** Check in: how I am, my energy and what I need, as one sentence. */
   function checkin() {
     const text = kit.checkInMessage(picks.mood, picks.energy, picks.need);
     const nodes = [
@@ -453,6 +473,7 @@ const myToolsPage = (() => {
     return nodes;
   }
 
+  /** About me: things I like, what helps, what is hard, how I ask for help and more, saved on this device. */
   function about() {
     const info = data().about;
     const form = el("form", undefined, "mt-about");
@@ -515,6 +536,7 @@ const myToolsPage = (() => {
     ];
   }
 
+  /** My goals: a checkbox to mark each one done, remove, and a box to add a new goal. */
   function goals() {
     const list = data().goals;
     const items = el("ul", undefined, "mt-goals");

@@ -49,6 +49,7 @@ const townWeather = (() => {
     const m = date.getMonth();
     return m === 11 || m <= 1 ? "winter" : m <= 4 ? "spring" : m <= 7 ? "summer" : "fall";
   };
+  /** A whole number from text that is always the same for the same text. */
   const hash = text => {
     let h = 2166136261;
     for (const ch of text) {
@@ -59,6 +60,7 @@ const townWeather = (() => {
     h = Math.imul(h, 3266489917);
     return (h ^ (h >>> 16)) >>> 0;
   };
+  /** The weather on a date, chosen by the season's odds. The same date always gets the same weather. */
   function on(date) {
     let n = hash(date.getFullYear() + "-" + date.getMonth() + "-" + date.getDate()) % 20;
     for (const [id, share] of odds[seasonOf(date)]) {

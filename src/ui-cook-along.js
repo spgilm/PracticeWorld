@@ -20,6 +20,7 @@ function openCookAlong(id) {
   };
   let timer = null;
   dialog.addEventListener("close", () => clearInterval(timer), { once: true });
+  /** What do you want to cook: the recipes by level. */
   function list(focus) {
     const h = title("What do you want to cook?"),
       out = [h];
@@ -32,6 +33,7 @@ function openCookAlong(id) {
     page.replaceChildren(...out);
     if (focus) h.focus();
   }
+  /** Cook a recipe one step at a time, tapping to do each step, with allergy warnings first. */
   function cook(r) {
     let s = C.start(r);
     const warn = recipeBook.allergyWarnings(r, allergies),
@@ -79,6 +81,7 @@ function openCookAlong(id) {
       const need = C.now(s).taps;
       say.textContent = "Waiting… " + n;
       timer = setInterval(
+        /** Counts down the wait, then says it is ready. */
         () => {
           n--;
           say.textContent = n > 0 ? "Waiting… " + n : "Ding! It’s ready.";
@@ -92,6 +95,7 @@ function openCookAlong(id) {
         document.body.classList.contains("reduce-motion") ? 250 : 900
       );
     }
+    /** Draws the kitchen for the current step, or finishes when the last is done. */
     function draw(moved) {
       svg.innerHTML = C.art(s);
       if (C.done(s)) return finish();
@@ -107,6 +111,7 @@ function openCookAlong(id) {
       else if (moved) say.textContent = "Step " + (s.at + 1) + " of " + s.plan.steps.length;
       if (moved) act.focus();
     }
+    /** The food is ready: open the recipe card, cook it again, or go back. */
     function finish() {
       const end = title(r.title + " is ready!");
       globalThis.practiceEvents?.emit("game-tried", { id: "cook" });

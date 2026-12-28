@@ -95,6 +95,7 @@ function openLostKeys(round) {
   /** Andre holding up his card with his photo. */
   const card = x => rect(x, 150, 74, 50, paper, 6) + circle(x + 18, 170, 9, "#8a6a52") + line(`M${x + 34} 166h30M${x + 34} 182h24`, ink, 4);
 
+  /** The locksmith round: calling, hearing the price first, waiting and the ending. */
   function aLocksmith({ step, ending, omar, quote }) {
     if (step === "call") return outside({ time: "night", omars: true }) + me(170, "think") + friend("Omar", 500);
     if (step === "price")

@@ -26,6 +26,7 @@ const outdoorArt = (() => {
 
   // ---- Color ----
   const bytes = hex => [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16));
+  /** A color between `a` and `b`; `t` from 0 (all a) to 1 (all b). */
   const mix = (a, b, t) => {
     const x = bytes(a),
       y = bytes(b);
@@ -93,6 +94,7 @@ const outdoorArt = (() => {
     }
     return art;
   }
+  /** The far city: hills and fourteen buildings with windows. Winter puts snow on the hills. */
   function skyline(phase, season, rows = 3) {
     const h = hour(phase),
       white = season === "winter" ? mix(h.hill, "#ffffff", dark(phase) ? 0.35 : 0.75) : null;
@@ -104,12 +106,14 @@ const outdoorArt = (() => {
             white
           )
         : "") +
+      /** One far building, with rows of windows. */
       repeat(14, i => {
         const y = 95 + ((i * 41) % 87),
           x = i * 54 - 15;
         return (
           rect(x, y, 53, 300 - y, h.far[i % 2]) +
           (white ? rect(x, y - 3, 53, 5, white, 2) : "") +
+          /** One column of windows. After dark only some are lit. */
           repeat(3, j =>
             repeat(rows, k => {
               const on = !dark(phase) || (i * 5 + j * 3 + k * 7) % 5 < (phase === "night" ? 2 : 3);
@@ -167,6 +171,7 @@ const outdoorArt = (() => {
       size
     );
   }
+  /** A street lamp at `x`. */
   const lamp = x =>
     at(
       x,
@@ -236,6 +241,7 @@ const outdoorArt = (() => {
       rect(40, 92, 6, 6, gold)
   ];
   const walls = ["#1f7a73", "#c86a4c", "#e6a95c", "#5d7196", "#7fa28f"];
+  /** One shop front with its awning and what it sells. Winter adds snow along the top and the sill. */
   function shop(i, winter, sells) {
     const wall = walls[i % 5],
       stripe = mix(wall, "#ffffff", 0.82),
@@ -454,6 +460,7 @@ const outdoorArt = (() => {
       circle(310, 108, 2.6, "#ffffff")
     );
   }
+  /** A snowman at x, y. */
   const snowman = (x, y) =>
     at(
       x,
@@ -473,6 +480,7 @@ const outdoorArt = (() => {
         rect(16, 14, 28, 8, ink, 2) +
         rect(20, -2, 20, 18, ink, 2)
     );
+  /** The park, drawn for the season. */
   function park(season) {
     const winter = season === "winter",
       grass = winter
@@ -513,6 +521,7 @@ const outdoorArt = (() => {
         : "")
     );
   }
+  /** The community garden: raised beds and a shed, with pumpkins in fall and sunflowers in spring and summer. */
   function garden(season) {
     const winter = season === "winter",
       grass = winter ? "#eef4f8" : season === "fall" ? "#93a069" : "#7da06f",
@@ -541,7 +550,8 @@ const outdoorArt = (() => {
           ? repeat(3, i =>
               at(40 + i * 58, 206, oval(20, 18, 22, 17, "#d9732f") + oval(20, 18, 10, 17, "#e88f45") + rect(18, -4, 5, 8, "#4f7a3f", 2))
             )
-          : repeat(3, i =>
+          : /** Spring and summer: three sunflowers along the back. */
+            repeat(3, i =>
               at(
                 34 + i * 62,
                 96,
@@ -559,6 +569,7 @@ const outdoorArt = (() => {
         [12, 262],
         [478, 262]
       ]
+        /** A raised bed. Outside winter it has plants in it. */
         .map(([x, y]) =>
           at(
             x,
@@ -570,6 +581,7 @@ const outdoorArt = (() => {
                 ? ""
                 : repeat(
                     7,
+                    /** A row of leafy plants in a bed. */
                     i =>
                       circle(22 + i * 31, -16, 13, leaf[i % 2]) +
                       circle(
@@ -585,6 +597,7 @@ const outdoorArt = (() => {
       (winter ? snowman(96, 170) : "")
     );
   }
+  /** A yard with lawn and hedge in the season’s colors. */
   function yard(season) {
     const winter = season === "winter",
       hedge = winter ? ["#8fa9a0", "#a5bab2"] : season === "fall" ? ["#a8663a", "#c07f45"] : ["#3f7a46", "#4c8a50"],
@@ -634,6 +647,7 @@ const outdoorArt = (() => {
     const glow = phase === "night" ? 0.95 : 0.8;
     if (alongShops(kind))
       return (
+        /** Light from five shop windows after dark. */
         repeat(5, i => {
           const [x, y] = shopAt(i);
           return (
@@ -681,10 +695,12 @@ const outdoorArt = (() => {
   }
   /** Things in a lit window show as soft shapes. */
   const goodsShadow = i => `<g opacity=".55">${i.goods || goods[i]}</g>`;
+  /** Snow in winter and falling leaves in fall. Other seasons have none. */
   function weather(season, phase) {
     if (season === "winter")
       return `<g class="anim-snow">${repeat(46, i => circle((i * 71 + 13) % 720, (i * 53) % 352, i % 4 ? 1.9 : 3, "#ffffff", see(phase === "night" ? 0.8 : 0.95)))}</g>`;
     if (season === "fall")
+      /** Leaves on the ground in fall. */
       return repeat(20, i =>
         oval(
           (i * 83) % 720,

@@ -2,6 +2,7 @@
 function staffVoiceNotice() {
   const note = el("p", undefined, "vs-note staff-voice");
   note.setAttribute("aria-live", "polite");
+  /** Says which voice reads staff words in the chosen language. */
   function update() {
     const route = practiceLanguage.voiceRoute();
     const label = practiceLanguage.LANGS.find(row => row[0] === practiceLanguage.current())[1];
@@ -17,6 +18,7 @@ function staffVoiceNotice() {
   return { note, update };
 }
 
+/** The staff glossary: search the terms and read what they mean. */
 function renderGlossary(page, back, openCourse) {
   stopSpeech();
   const heading = el("h3", staffT("Staff glossary"));
@@ -32,6 +34,7 @@ function renderGlossary(page, back, openCourse) {
   count.tabIndex = -1;
   const nav = el("div", undefined, "day-actions");
   const limit = 5;
+  /** Shows the matching terms a page at a time, each with read aloud and a way to its course. */
   function show(start, focus = false) {
     stopSpeech();
     const hits = staffGlossary.search(input.value, staffT);

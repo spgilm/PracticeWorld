@@ -20,6 +20,7 @@ function openVisit() {
   const card = el("section", undefined, "visit-card");
   card.setAttribute("aria-label", "Guided visit");
   const clear = () => document.querySelectorAll("dialog[open]").forEach(d => d.close());
+  /** Puts the visit card inside the top open window, or on the page when none is open. */
   function settle() {
     const room = [...document.querySelectorAll("dialog[open]")].pop();
     (room || document.body).append(card);
@@ -37,6 +38,7 @@ function openVisit() {
       { once: true }
     );
   }
+  /** Draws the current stop of the visit: what it shows and how it was made, a link to the code, and back, next or end. */
   function draw() {
     const stop = stops[at],
       title = el("h2", stop.title),
@@ -64,6 +66,7 @@ function openVisit() {
     );
     card.replaceChildren(inner);
   }
+  /** Moves to another stop, opening what it shows first. */
   async function go(next) {
     if (moving) return;
     moving = true;
@@ -93,6 +96,7 @@ function openVisit() {
   }
   fetch("build-stats.json", { cache: "no-cache" })
     .then(r => (r.ok ? r.json() : {}))
+    /** Keeps the numbers once they load and redraws the card. */
     .then(s => {
       stats = s || {};
       if (card.isConnected) {

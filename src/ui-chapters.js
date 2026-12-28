@@ -65,6 +65,7 @@ function openChapters(arcId, chapterIndex) {
       summary.append(sceneWithPeople(arc.setting, "practice-thumbnail chapter-thumb", arc.cast), words);
       box.append(summary, sceneWithPeople(arc.setting, "chapter-scene", arc.cast), el("p", arc.blurb));
       const ol = el("ol", undefined, "chapter-list");
+      /** One chapter in the list: open to play, done, or not open yet. */
       arc.chapters.forEach((ch, i) => {
         const li = el("li"),
           open = storyChapters.isOpen(progress, arc.id, i);
@@ -132,6 +133,7 @@ function openChapters(arcId, chapterIndex) {
       back.append(
         el("summary", "Go back to one chapter"),
         el("p", "That chapter and the later ones start fresh. The ones before it stay as they are.", "vs-note"),
+        /** Go back to a finished chapter: it and the later ones can be played again, with a way to undo. */
         ...finished.map(([ch, i]) =>
           button("Go back to chapter " + (i + 1) + ": " + ch.title, () => {
             const old = chapterProgress.load();
@@ -158,6 +160,7 @@ function openChapters(arcId, chapterIndex) {
       facts: Object.keys(before).filter(name => before[name] === true),
       recall: (node, path) => (path.length === 1 ? storyChapters.recall(node, before) : null),
       back: { label: "Back to chapters", fn: () => list(arc.id) },
+      /** When a chapter ends: keep what happened in it and offer the next chapter. */
       onEnd: (state, nav) => {
         const flags = storyChapters.flagsFrom(chapter, state.history);
         chapterProgress.save(storyChapters.finish(chapterProgress.load(), arc.id, chapter.id, flags));
@@ -260,6 +263,7 @@ function openPhotoAlbum() {
       slice = photos.slice(page * PER, page * PER + PER);
     where.textContent = "Page " + (page + 1) + " of " + pages + " · " + photos.length + " photo" + (photos.length > 1 ? "s" : "");
     shelf.replaceChildren(
+      /** One photo on the page, with Remove photo when it is in a frame. */
       ...slice.map(photo => {
         const card = photoCard(photo);
         if (photo.frame) {

@@ -9,6 +9,7 @@ function openSkillsTried() {
   dialog.addEventListener("close", stopSpeech, { once: true });
   dialog.append(page);
   let off = [];
+  /** What I practiced: the skills from finished work stories, in words for an interview, each of which can be left out or put back. */
   function draw(focus) {
     stopSpeech();
     const h = el("h3", rows.length ? "What I practiced" : "Nothing here yet"),

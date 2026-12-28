@@ -9,6 +9,7 @@
   const F = typeof module !== "undefined" ? require("./followup.js") : globalThis.followupKit;
   const J = typeof module !== "undefined" ? require("./kitchen.js") : globalThis.kitchenKit,
     Y = typeof module !== "undefined" ? require("./daily.js") : globalThis.dailyKit;
+  /** A hands-on skill: a kitchen recipe, or a daily skill (shopping, travel, laundry, tidying or a routine), with who is there, the things and the first instruction. Unknown kinds throw. */
   function definition(kind, id) {
     if (kind === "kitchen") {
       const r = J.recipe(id);
@@ -126,6 +127,7 @@
     return definition(h.kind, h.id).items.map(i => ({ ...i, placed: selected(h, s).includes(i.id), held: h.held === i.id }));
   }
   const choices = ["Show me, please.", "I want to try myself.", "I need a break.", "No, thank you."];
+  /** The conversation that goes with a hands-on skill. */
   function conversation(kind, id) {
     const d = definition(kind, id);
     return {

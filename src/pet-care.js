@@ -16,6 +16,7 @@ const petCare = (() => {
   const pad = n => String(n).padStart(2, "0");
   const dayKey = d => d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
   const fresh = () => ({ kind: null, careDays: [], plays: 0, bring: false });
+  /** Saved pet data made safe: unknown kinds and values fall back to a fresh pet. */
   function clean(raw) {
     const out = fresh();
     if (!raw || typeof raw !== "object") return out;
@@ -40,6 +41,7 @@ const petCare = (() => {
   }
   /** Session-only room state. Time away never changes the saved pet. */
   const roomStart = () => ({ away: false, handled: 0 });
+  /** What happens in the pet's room: invite it over, sit together, or give it space when it is away. */
   function roomAction(room, id) {
     if (id === "invite") return { room: roomStart(), care: null, words: "Your pet comes over when it is ready." };
     if (id === "sit") return { room, care: null, words: "You sit together quietly." };
@@ -229,6 +231,7 @@ const petCare = (() => {
       : E(x, y, r, r * 1.15, "#213951") + E(x + 1.2, y - 1.5, 1.3, 1.3, "#ffffff");
   /** Pets with a shape of their own. Each sits on the same floor line as the others. */
   const small = {
+    /** A bird on a perch. `shut` closes its eyes. */
     bird: shut =>
       L("M-22 36H22", "#8a5a3c", 5) +
       P("M8 10Q26 34 20 52L4 26Z", "#1f7a5c") +
@@ -241,6 +244,7 @@ const petCare = (() => {
       eye(6, -36, shut, 2.8) +
       E(12, -27, 4, 3, "#e08ab0") +
       L("M-6 27V35M6 27V35", "#c98a4b", 3.4),
+    /** A guinea pig. `shut` closes its eyes. */
     "guinea pig": shut =>
       E(6, 14, 36, 23, "#f4efe6") +
       P("M6 -9Q42 -8 42 14Q42 34 20 36Q6 20 6 -9Z", "#c98a4b") +
@@ -254,6 +258,7 @@ const petCare = (() => {
       L("M-36 11Q-33 14 -29 12", "#213951", 1.6) +
       E(-14, 35, 7, 4, "#e8b3a4") +
       E(24, 36, 7, 4, "#e8b3a4"),
+    /** A turtle. `shut` closes its eyes. */
     turtle: shut =>
       E(30, 30, 10, 7, "#6fa35a") +
       E(-18, 31, 10, 8, "#6fa35a") +

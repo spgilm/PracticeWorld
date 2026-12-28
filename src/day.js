@@ -1093,6 +1093,7 @@
       }
     ]
   };
+  /** Scores the sample quiz: how many are right and whether it passes. Practice only. */
   function grade(answers) {
     const { questions, passPercent } = sampleModule;
     if (

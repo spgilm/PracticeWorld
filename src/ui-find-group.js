@@ -64,6 +64,7 @@ function openFindGroup(round) {
     const signs = step === "signs",
       compare = step === "compare";
     const panels = ["whale", "clock"]
+      /** One group's sign in the picture, side by side when comparing. */
       .map((key, i) => {
         const x = (compare ? 266 : 231) + i * 187;
         return sheet(
@@ -249,6 +250,7 @@ function openFindGroup(round) {
     round,
     trip: findGroupTrip,
     scene: outing,
+    /** The choices drawn on the signs as places to tap, while planning, reading the signs or comparing. */
     inScene: ({ step }, v) =>
       ["plan", "signs", "compare"].includes(step) &&
       v.choices.map(([id, tag, name], i) => ({

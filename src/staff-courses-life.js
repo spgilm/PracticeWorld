@@ -46,6 +46,7 @@ const staffCoursesLife = (() => {
       "https://www.maine.gov/dps/fmo/sites/maine.gov.dps.fmo/files/inline-files/documents/rw_escapedisability.pdf"
     ]
   };
+  /** Adds the courses in this file to the academy, each with its scenario, check questions and sources. */
   function add({ course, q, end, mix }) {
     course(
       "money-help",

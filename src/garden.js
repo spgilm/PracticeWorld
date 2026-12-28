@@ -32,6 +32,7 @@ const myGarden = (() => {
   const isDay = v => typeof v === "string" && /^\d{4}-\d\d-\d\d$/.test(v);
   const speed = (plant, when) => (plant.like.includes(when) ? 1.5 : when === "winter" ? 0.5 : 1);
   const fresh = () => ({ plots: Array(PLOTS).fill(null), basket: {}, jar: 0, shared: 0, last: "" });
+  /** A saved garden made safe: known plants and valid days only, or a fresh garden. */
   function clean(raw) {
     const s = fresh();
     if (!raw || typeof raw !== "object") return s;
@@ -222,6 +223,7 @@ const myGarden = (() => {
           ? e(60, 96, 11, 8, "#a9c94f")
           : "")
   };
+  /** A plant's picture at its stage of growing, in its soil, with snow when it is winter. */
   function art(p, snow = false) {
     const n = stage(p),
       soil =

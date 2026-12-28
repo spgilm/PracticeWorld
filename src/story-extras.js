@@ -6,6 +6,7 @@ const storyExtras = (() => {
   /** The fewest and the most choices from the start to an ending. */
   function span(story) {
     const memo = new Map();
+    /** The fewest and most steps from one node to an ending, worked out once per node. */
     const walk = id => {
       if (memo.has(id)) return memo.get(id);
       const node = story.nodes[id];
@@ -56,6 +57,7 @@ const storyExtras = (() => {
     ],
     ["me", "You looked or checked it yourself", /^(Look|Read|Check|Find|Take a (picture|photo)|Write|Count|Search|Open|Go back|Try)\b/]
   ]);
+  /** The kinds of help a set of choices used, such as asking someone I trust or checking myself. */
   const helped = labels =>
     kinds
       .filter(([id, , words]) =>
@@ -98,6 +100,7 @@ const storyExtras = (() => {
   // ── A journal of endings. Off until someone turns it on. ──
   const KEY = "practiceworld.story-journal.v1",
     MOST = 60;
+  /** Saved journal data made safe: on or off, and days with valid dates and ids only. */
   function clean(raw) {
     const data = raw && typeof raw === "object" && !Array.isArray(raw) ? raw : {};
     return {

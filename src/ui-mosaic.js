@@ -45,6 +45,7 @@ function openMosaic() {
       b.addEventListener("blur", () => mark.removeAttribute("d"));
       return b;
     }),
+    /** A button for one design. Choosing it starts that design. */
     designs = M.names.map(id => {
       const b = button(M.designs[id][0], () => {
         s = M.choose(s, id);

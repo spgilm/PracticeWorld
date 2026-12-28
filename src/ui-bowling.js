@@ -57,6 +57,7 @@ const bowlingGame = (() => {
   const sign =
     rect(88, 18, 244, 30, "#e0564a", 7) + [0, 1, 2, 3, 4].map(i => circle(122 + i * 44, 33, 6, i % 2 ? "#fffaf0" : "#ffd65a")).join("");
 
+  /** Go bowling: aim, roll, see which pins fall and keep score, taking turns with Morgan. */
   function open() {
     const { stage, side, keys, tell } = hobbyPlay.open("Go bowling", "bowling-play");
     let art,
@@ -65,6 +66,7 @@ const bowlingGame = (() => {
     const total = list => list.reduce((a, b) => a + b, 0),
       over = () => game.mine.length === TURNS && (!game.friend || game.theirs.length === TURNS),
       pinsWord = n => n + (n === 1 ? " pin" : " pins");
+    /** Draws the lane, the pins still standing and the ball. */
     function draw() {
       const standing = game.standing;
       art = hobbyPlay.picture(
@@ -135,6 +137,7 @@ const bowlingGame = (() => {
         art,
         r.ball.length,
         1500,
+        /** Moves the ball one step along its path. Past the pins it drops out of sight. */
         i => {
           put(...r.ball[i]);
           // Behind the pins, the ball drops out of sight.
@@ -224,6 +227,7 @@ const bowlingGame = (() => {
         game.standing = R.all;
         draw();
       }
+      /** Morgan's turn: two rolls unless the first is a strike. */
       roll(aim(0), first => {
         if (!game.standing.length) return done(10);
         tell("Morgan knocked down " + pinsWord(first) + ", and rolls again.");

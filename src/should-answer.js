@@ -4,6 +4,7 @@ const shouldAnswerTrip = (() => {
   const rounds = ["A parcel for me?", "Someone wants my code", "A picture of me"];
   const start = (round = 0) => ({ round, step: ["parcel", "code", "photo"][round] });
 
+  /** What happens at each step of the trip: the words, the choices and what someone asks or says. */
   function view({ step, how, ending, who, other }) {
     switch (step) {
       case "parcel":

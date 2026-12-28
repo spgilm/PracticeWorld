@@ -189,6 +189,7 @@
       }[changeId] || ""
     );
   }
+  /** One sentence for a check-in from how I am, my energy and what I need. */
   function checkInMessage(moodId, energyId, needId) {
     const mood = pick(moods, moodId),
       level = pick(energy, energyId),

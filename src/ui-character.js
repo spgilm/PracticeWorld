@@ -164,6 +164,7 @@ function characterIllustration(name, pose = "listening", outfit, draft, doing, l
        ${top==="tee"?"":'<path d="M16 316L46 315M18 328L45 327M20 233L38 242" stroke="#fff" opacity=".26" stroke-width="3"/>'}
       </g></g>`;
   }
+  /** One shoe; `right` mirrors it for the right foot. */
   function shoe(right){
     return `<g transform="${right?"translate(240 0) scale(-1 1)":"translate(0 0)"}">
       <path fill="${shoes}" d="M47 603H91L95 651H14Q9 641 20 635L42 622Z"/>
@@ -224,6 +225,7 @@ function characterIllustration(name, pose = "listening", outfit, draft, doing, l
   const covered=style==="hijab"||style==="turban", strand=covered?"#2b2326":hair;
   // Looking toward someone: the eyes move inside their whites and the face turns a little, the head and hair stay.
   const gaze=look==="left"?-3:look==="right"?3:0, turn=gaze*1.7;
+  /** One eye with its brow; `right` mirrors it for the right side. */
   function eye(right){
     return `<g transform="${right?"translate(240 0) scale(-1 1)":"translate(0 0)"}${shape==="soft"?" rotate(9 99 82)":""}">
       <path d="M86 75Q94 67 110 73L110 77Q96 72 86 75" fill="${strand}"/>

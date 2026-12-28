@@ -67,12 +67,14 @@ const accountKit = (() => {
       }
     };
 
+    /** Loads the sign-in library and makes the client once. Fails in demo mode or offline. */
     async function ensure() {
       if (client) return client;
       if (deps.demo?.()) throw new Error("demo");
       if (!deps.online()) throw new Error("offline");
       loading ||= deps
         .loadLibrary()
+        /** Makes the client, keeping the sign-in in this browser under its own key. */
         .then(lib => {
           client = lib.createClient(CONFIG.url, CONFIG.key, {
             auth: {
@@ -96,6 +98,7 @@ const accountKit = (() => {
         });
       return loading;
     }
+    /** Runs an account action unless demo mode is on or the device is offline. Errors become plain messages; it returns the account state. */
     async function guard(run) {
       if (deps.demo?.()) {
         set(status, "Accounts are off in demo mode. Leave the demo to use your own account.");
@@ -126,6 +129,7 @@ const accountKit = (() => {
     }
     /** Make sure this user has a profile row (no name needed). */
     const ensureProfile = c => (user ? c.from("profiles").upsert({ id: user.id }, { onConflict: "id", ignoreDuplicates: true }) : null);
+    /** Deletes this person's photos from cloud storage, folder by folder. */
     async function dropPhotos(c) {
       const store = c.storage.from("pw-photos");
       for (let n = 1; n <= 8; n++) {
@@ -150,6 +154,7 @@ const accountKit = (() => {
       },
       /** The loaded client, or null. Sync uses it only when someone is signed in. */
       client: () => (user ? client : null),
+      /** Starts a guest account without an email. */
       guest: () =>
         guard(async c => {
           const { data, error } = await c.auth.signInAnonymously();

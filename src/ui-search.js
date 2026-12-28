@@ -179,6 +179,7 @@ function searchEntries() {
     });
   return rows;
 }
+/** Find something: type to search activities, stories, places and help, with results grouped. */
 function openSearch(text = "") {
   if (document.querySelector("dialog.find-anything[open]")) return;
   const dialog = dayWorkspace.open("Find something", { tools: false });
@@ -214,6 +215,7 @@ function openSearch(text = "") {
     dialog.close();
     searchKinds[entry.type][1](entry.id);
   };
+  /** One search result as a button that opens it. */
   function row(entry) {
     const b = button("", () => go(entry), "find-result");
     b.dataset.find = entry.type + ":" + entry.id;
@@ -223,6 +225,7 @@ function openSearch(text = "") {
     return b;
   }
   let first = null;
+  /** Shows the results for what is typed, grouped, or a note when nothing is found. */
   function draw() {
     const found = searchIndex.find(prepared, box.value),
       asked = box.value.trim();
@@ -241,6 +244,7 @@ function openSearch(text = "") {
       groups.get(name).push(e);
     }
     results.replaceChildren(
+      /** One group of results under its heading. */
       ...[...groups].map(([name, list]) => {
         const part = el("section"),
           grid = el("div", undefined, "find-grid");

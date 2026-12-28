@@ -10,6 +10,7 @@
       .replace(/\s+/g, " ")
       .trim();
   }
+  /** Splits text into parts of at most `limit` characters, at spaces, so long text is spoken in pieces. */
   function chunks(value, limit = 180) {
     if (!Number.isInteger(limit) || limit < 20 || limit > 500) throw Error("Invalid speech chunk limit");
     const words = clean(value).split(" ").filter(Boolean),
@@ -30,6 +31,7 @@
     if (part) out.push(part);
     return out;
   }
+  /** An on-device voice for the language: an exact match first, then one with the same main language. */
   function localVoice(voices, lang = "en") {
     const normalize = value => value.toLowerCase().replaceAll("_", "-");
     const target = normalize(lang);
@@ -43,6 +45,7 @@
   function profile(name) {
     return Object.hasOwn(characters, name) ? characters[name] : 1;
   }
+  /** The on-device voices for a language. Voices that need the internet are left out. */
   function voiceList(voices, lang = "en") {
     const prefix = new RegExp(
       "^" +
@@ -56,6 +59,7 @@
       ? voices.filter(v => v && v.localService === true && typeof v.lang === "string" && prefix.test(v.lang))
       : [];
   }
+  /** The voice to use: the one the person picked (English only), then the device default, then a local one. */
   function chooseVoice(voices, name = "", lang = "en-US") {
     const english = /^en/i.test(lang),
       available = voiceList(voices, lang);
@@ -71,6 +75,7 @@
       ? count + " local English speech " + (count === 1 ? "voice is" : "voices are") + " available."
       : "No local English speech voice is available. Enable an offline English voice in your device settings.";
   }
+  /** What a screen reader-style label says for a control: its name, then Unavailable or Selected when they apply. */
   function controlText(label, { disabled = false, pressed, checked, selected } = {}) {
     const parts = [clean(label)];
     if (disabled) parts.push("Unavailable");
@@ -80,6 +85,7 @@
     if (selected) parts.push("Current selection: " + clean(selected));
     return parts.filter(Boolean).join(". ");
   }
+  /** Lines with blank ones and immediate repeats taken out. */
   function uniqueLines(lines) {
     const out = [];
     for (const value of lines) {
@@ -105,6 +111,7 @@
       // Kept so the browser doesn't drop a sentence halfway through.
       // eslint-disable-next-line no-unused-vars
       utterance = null;
+    /** Stops speaking now. Counting up `generation` makes any part still queued ignore itself. */
     function stop() {
       generation++;
       active = false;
@@ -166,6 +173,7 @@
       const owner = generation;
       let i = 0;
       active = true;
+      /** Ends this speech with a message, unless newer speech has already replaced it. */
       function fail(message) {
         if (owner !== generation) return;
         generation++;
@@ -175,6 +183,7 @@
         globalThis.dispatchEvent?.(new CustomEvent("practice-speech-end"));
         notify(message);
       }
+      /** Speaks the next part. When the parts run out it says speech is done. */
       function next() {
         if (owner !== generation) return;
         if (i >= parts.length) {
@@ -197,6 +206,7 @@
         };
         let settled = false;
         let started = false;
+        /** When a part fails to start, tries another voice or the device default once, then gives up with a message. */
         function retry() {
           if (settled || owner !== generation) return;
           settled = true;
@@ -406,6 +416,7 @@
     lastAutomatic = "",
     scanTarget = null;
   const selector = "button,a,label,input,textarea,select,h1,h2,h3,h4,h5,h6,p,li,small,strong,footer,[role=status],[aria-label]";
+  /** Whether a node can be seen: not hidden, not inside a closed details, and not styled away. */
   function visible(n) {
     if (!n || n.closest("[hidden],[aria-hidden=true],script,style,template")) return false;
     for (let p = n; p instanceof Element; p = p.parentElement) {
@@ -415,6 +426,7 @@
     }
     return true;
   }
+  /** The visible text inside a node, joined into one line. */
   function plain(n, isVisible = visible) {
     const w = document.createTreeWalker(n, NodeFilter.SHOW_TEXT);
     let t,
@@ -424,6 +436,7 @@
     }
     return clean(parts.join(" "));
   }
+  /** What read-aloud says for a node: a control's label and state, or the visible text. */
   function accessibleText(node, isVisible = visible, activating = false) {
     if (!isVisible(node)) return "";
     const input = node.matches("input,textarea,select"),
@@ -445,6 +458,7 @@
     if (!(node instanceof Element)) return null;
     return node.closest("button,a,input,textarea,select") || node.closest(selector);
   }
+  /** Says text aloud, stopping recordings and narration first. A recorded line is played when there is one. */
   function say(value, settings = {}, remember = true) {
     recorded.stop();
     bank.stop();
@@ -460,6 +474,7 @@
     // Reuse ancestor visibility within this traversal, including hidden/ARIA-hidden exclusions.
     const readVisible = practiceUI.visibilitySnapshot(
       n => n.parentElement,
+      /** Leaves out text in hidden parts and in closed details. */
       n => {
         if (
           n.matches("[hidden],[aria-hidden=true],script,style,template") ||
@@ -497,6 +512,7 @@
   function readScreen() {
     say(screenLines().join(". "));
   }
+  /** Reads aloud what the person has typed in the text boxes on the screen. */
   function readDraft() {
     const input = [...document.querySelectorAll("#screen textarea")]
       .filter(visible)
@@ -506,6 +522,7 @@
     const composed = board && clean(board.textContent) !== "Your message is empty." ? clean(board.textContent) : "";
     say([composed, ...input].filter(Boolean).join(". ") || "Your draft is empty.");
   }
+  /** What the screen says now: its title, description, who is speaking and their line, or the pictures to choose. */
   function dialogue() {
     const h = document.getElementById("screen-title"),
       reply = document.querySelector("#screen .skill-helper-reply") || document.querySelector("#screen .reply"),
@@ -538,6 +555,7 @@
       settings = { authored: true, character: d.character, tone: d.tone };
     readAuthored(shouldRecord(clean(d.line), settings) ? d.line : d.text, settings);
   }
+  /** Reads the screen's words once when automatic reading is on, unless the screen is paused. */
   function readFocus() {
     const h = document.getElementById("screen-title");
     if (auto.checked && h && !/paused/i.test(h.textContent)) {
@@ -552,6 +570,7 @@
     if (!value) return;
     if ((auto.checked || focusAudio.checked || scanAudio.checked) && !lastAutomatic.includes(value)) say(value);
   }
+  /** Stops every kind of voice: device speech, recordings and story narration. */
   function stop() {
     bank.stop();
     recorded.stop();
@@ -562,6 +581,7 @@
     scanTarget?.classList.remove("audio-scan-target");
     scanTarget = null;
   }
+  /** Fills the voice menu with the voices on this device, keeps the remembered one chosen, and says what is available. */
   function refreshVoices() {
     let voices = [];
     try {
@@ -580,6 +600,7 @@
       : "Game narration uses the system voice. Private messages still need a local English voice.";
     return voices;
   }
+  /** The controls that switch scanning moves through: the menu and the screen first, then the rest. */
   function scanControls() {
     const primary = [
       ...document.querySelectorAll(
@@ -593,6 +614,7 @@
     ];
     return [...primary, ...secondary].filter(n => visible(n) && !n.disabled && n.tabIndex !== -1);
   }
+  /** Moves the scan highlight to the next control, starting again after the last. */
   function nextControl() {
     const list = scanControls(),
       i = list.indexOf(scanTarget);
@@ -603,6 +625,7 @@
       say(accessibleText(scanTarget));
     } else say("No available control.");
   }
+  /** Uses the highlighted control: a text box or menu gets focus and is read, anything else is pressed. */
   function activateControl() {
     if (scanTarget && scanControls().includes(scanTarget)) {
       if (scanTarget.matches("textarea,input:not([type=checkbox]):not([type=radio]),select")) {

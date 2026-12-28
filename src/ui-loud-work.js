@@ -11,6 +11,7 @@ function openLoudWork(round) {
       "Ring: what is too much",
       `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="22" fill="none" stroke="${ink}" stroke-width="13"/><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="22" fill="none" stroke="${gold}" stroke-width="7"/>`
     );
+  /** A radio on a table; `on` draws it playing. */
   const radio = on =>
     rect(26, 232, 12, 98, "#5f3d28", 3) +
     rect(152, 232, 12, 98, "#5f3d28", 3) +
@@ -34,6 +35,7 @@ function openLoudWork(round) {
     rect(288, 66, 60, 12, on ? "#fff7c9" : "#dfe8ec", 6) +
     rect(360, 66, 72, 12, "#66757f", 6) +
     (on ? line("M252 50l-20 -8M252 74l-20 8M468 50l20 -8M468 74l20 8", gold, 8) : "");
+  /** A machine; `on` draws it running. */
   const machine = on =>
     rect(512, 246, 196, 84, ink, 10) +
     rect(519, 253, 182, 70, "#7d8f9c", 6) +

@@ -37,6 +37,7 @@ const storyVoiceKit = (() => {
 if (typeof module === "object" && module.exports) module.exports = storyVoiceKit;
 
 if (typeof window !== "undefined")
+  /** Plays recorded narration for story lines, with the words highlighted as they are said. */
   globalThis.storyVoice = (() => {
     "use strict";
     const on = practiceSettings.choice("practiceworld.story-voice.v1", "recorded", ["recorded", "device"]);
@@ -45,6 +46,7 @@ if (typeof window !== "undefined")
       frame = 0,
       cancelLine = null;
     const files = new Map();
+    /** Stops the narration and any highlighting. */
     function stop() {
       run++;
       cancelAnimationFrame(frame);
@@ -55,6 +57,7 @@ if (typeof window !== "undefined")
       }
     }
     const tell = (name, detail) => dispatchEvent(new CustomEvent(name, { detail }));
+    /** The story's recording, fetched once and kept for later lines. */
     async function source(id) {
       if (!files.has(id)) {
         const path = "media/voices/stories/" + id + ".mp3",
@@ -82,6 +85,7 @@ if (typeof window !== "undefined")
           settled = false,
           requested = false;
         const timer = setTimeout(() => finish(new Error("audio start timed out")), 8000);
+        /** Ends one line, once: stops the sound, the timer and the highlight, then resolves, or rejects with the error. */
         function finish(error) {
           if (settled) return;
           settled = true;
@@ -98,6 +102,7 @@ if (typeof window !== "undefined")
           finish();
         }
         cancelLine = cancel;
+        /** Highlights the word being said, frame by frame, until the line ends. */
         const tick = () => {
           if (mine !== run) return finish();
           const part = (sound.currentTime - at.start) / at.length,
@@ -109,6 +114,7 @@ if (typeof window !== "undefined")
           if (part >= 1 || sound.ended) return finish();
           frame = requestAnimationFrame(tick);
         };
+        /** Starts the sound once and the highlighting with it. If the browser refuses to play, the line ends with that error. */
         const start = () => {
           if (requested || settled || mine !== run) return;
           requested = true;

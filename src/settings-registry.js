@@ -46,6 +46,7 @@ const practiceSettings = (() => {
   /** Small saved-flag helper used by many features. */
   function flag(key, fallback) {
     return {
+      /** The saved yes or no, or the fallback when nothing is saved or storage fails. */
       get() {
         try {
           const v = localStorage.getItem(key);
@@ -61,8 +62,10 @@ const practiceSettings = (() => {
       }
     };
   }
+  /** A saved choice from a fixed list. Anything not on the list reads as the fallback. */
   function choice(key, fallback, allowed) {
     return {
+      /** The saved choice when it is allowed, otherwise the fallback. */
       get() {
         try {
           const v = localStorage.getItem(key);

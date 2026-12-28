@@ -33,6 +33,7 @@ function openLetMeTry(round) {
     line("M-106 4h-22M106 4h22", ink, 16);
   const plate = `<ellipse cx="0" cy="0" rx="62" ry="15" fill="${ink}"/><ellipse cx="0" cy="-3" rx="54" ry="10" fill="#fff"/>`;
 
+  /** The kitchen round with Kwame: the jar, the pot, and who does each part. */
   function cook({ step, how, ending }) {
     const kwame = (x, doing) => person("Kwame", x, 339, 243, false, doing);
     const me = (x, doing) => person("Player", x, 339, 243, false, doing);
@@ -74,6 +75,7 @@ function openLetMeTry(round) {
     return corner + me() + her(640);
   }
 
+  /** A shopping bag. */
   const bag = (x, y, s = 1) =>
     at(
       x,
@@ -86,6 +88,7 @@ function openLetMeTry(round) {
     );
   /** Two shelves in the player's kitchen, next to a small window with sun. */
   const cup = (x, y, c) => at(x, y, line("M22 -38q24 0 22 16t-24 14", ink, 8) + outlined("M-26 -50H26L21 0H-21Z", c));
+  /** Shelves with cups. `high` puts the cups on the top shelf. */
   const shelves = high =>
     rect(388, 12, 320, 284, ink, 12) +
     rect(396, 20, 304, 268, "#f1dfc0", 7) +
@@ -105,6 +108,7 @@ function openLetMeTry(round) {
         words(454, 114, "Tea", 25) +
         words(532, 106, "Rice", 23));
 
+  /** The home round: Omar offers to help with the shopping bags and with putting things away. */
   function home({ step, ending }) {
     const omar = (x, doing) => person("Omar", x, 339, 243, false, doing),
       me = (x, doing) => person("Player", x, 339, 243, false, doing);

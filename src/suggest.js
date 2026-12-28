@@ -2,6 +2,7 @@
  * and this week's event. The same day gives the same pick; anything dismissed today is skipped. */
 const todaySuggestion = (() => {
   const KEY = "practiceworld.suggest.v1";
+  /** A whole number from text that is always the same for the same text. */
   const hash = text => {
     let h = 2166136261;
     for (const ch of text) {
@@ -23,6 +24,7 @@ const todaySuggestion = (() => {
     const top = ranked.slice(0, Math.min(5, ranked.length));
     return top[hash(dateKey) % top.length];
   }
+  /** Today's suggestion state, fresh when the saved one is from another day. */
   function cleanState(raw, dateKey) {
     if (!raw || raw.date !== dateKey) return { date: dateKey, dismissed: [], hidden: false };
     return {

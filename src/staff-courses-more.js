@@ -42,6 +42,7 @@ const staffCoursesMore = (() => {
       "https://www.osha.gov/sites/default/files/publications/OSHA3148.pdf"
     ]
   };
+  /** Adds the courses in this file to the academy, each with its scenario, check questions and sources. */
   function add({ course, q, end, mix }) {
     course(
       "falls",

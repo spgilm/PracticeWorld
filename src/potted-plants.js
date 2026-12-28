@@ -49,6 +49,7 @@ const pottedPlants = (() => {
   const seedling = line("M70 132V112", G2, 5) + leaf(70, 114, 0.6, -58) + leaf(70, 114, 0.6, 58);
   /** Each plant when it is growing (`full` is false) and when it is ready. */
   const grown = {
+    /** Basil: a stem with leaves, bushier when ready. */
     basil: full =>
       line(`M70 132V${full ? 74 : 94}`, G2, 6) +
       each(
@@ -66,6 +67,7 @@ const pottedPlants = (() => {
           leaf(70, y, s, -72) + leaf(70, y, s, 72) + leaf(70, y - 4, s * 0.9, -34, "#79bd62") + leaf(70, y - 4, s * 0.9, 34, "#79bd62")
       ) +
       leaf(70, full ? 78 : 96, full ? 0.9 : 0.7, 0, "#8fcc74"),
+    /** Sunflower: a tall stem with leaves, and the flower when ready. */
     sunflower: full =>
       line(`M70 132V${full ? 52 : 80}`, G2, 6) +
       leaf(70, 116, 1, -64) +
@@ -79,6 +81,7 @@ const pottedPlants = (() => {
           dot(70, 42, 17, 17, "#6b4229") +
           dot(70, 42, 9, 9, "#8a5a36")
         : dot(70, 74, 11, 14, G2) + dot(70, 68, 6, 8, "#e2bd3f")),
+    /** Tomato: a vine on a stake, with tomatoes when ready. */
     tomato: full =>
       line("M70 134V34", "#b98a56", 5) +
       line(`M70 132Q58 112 70 96T70 ${full ? 48 : 74}`, G2, 5) +
@@ -95,6 +98,7 @@ const pottedPlants = (() => {
               [54, 104],
               [88, 88]
             ],
+        /** One tomato: red with a shine when ready; before that, a yellow flower. */
         ([x, y]) =>
           full
             ? dot(x, y, 12, 11, "#d1382f") +
@@ -105,6 +109,7 @@ const pottedPlants = (() => {
                 a => `<ellipse cx="${x}" cy="${y - 5}" rx="3" ry="5" fill="#ffd84f" transform="rotate(${a} ${x} ${y})"/>`
               )
       ),
+    /** Mint: a few stems of leaves, more when ready. */
     mint: full =>
       each(full ? [-24, -9, 9, 24] : [-14, 14], (lean, i) => {
         const top = full ? 62 + (i % 2) * 10 : 88,
@@ -115,6 +120,7 @@ const pottedPlants = (() => {
           leaf(...at(1), 0.5, 0, "#8ad8b4")
         );
       }),
+    /** Lavender: thin stems that end in purple flowers, more when ready. */
     lavender: full =>
       each(full ? [-34, -22, -10, 0, 10, 22, 34] : [-20, -7, 7, 20], (lean, i) => {
         const top = full ? 58 + (i % 2) * 12 : 92,

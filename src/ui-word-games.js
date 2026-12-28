@@ -50,6 +50,7 @@ function openWordGames() {
     h.focus();
     globalThis.practiceEvents?.emit("game-tried", { id: "words" });
   };
+  /** Picture and words: pick the word for each picture. */
   function match() {
     const rounds = W.match(set, seed(), short);
     /** Picture and words: which word is it? */
@@ -61,6 +62,7 @@ function openWordGames() {
         list = el("div", undefined, "word-choices");
       for (const o of r.options)
         list.append(
+          /** A word choice: the right one is read aloud and the game goes on. */
           button(o, e => {
             if (o === r.word) {
               say.textContent = "Yes! " + o + ".";
@@ -101,6 +103,7 @@ function openWordGames() {
       p.setAttribute("aria-label", "A picture. Press “Hear the word” to hear its name.");
       for (const o of r.options)
         list.append(
+          /** A letter choice: a wrong letter says to listen again. */
           button(o, () => {
             if (o !== r.letter) {
               say.textContent = "Not " + o + ". Listen again and try another one.";
@@ -127,6 +130,7 @@ function openWordGames() {
       if (i) h.focus();
     })(0);
   }
+  /** Odd one out: pick the one that doesn't belong in each group. */
   function odd() {
     const rounds = W.oddRounds(seed());
     /** Which one doesn't belong? */
@@ -160,6 +164,7 @@ function openWordGames() {
       if (i) h.focus();
     })(0);
   }
+  /** Crossword: picture clues lead to their boxes; type one letter per box, or ask for one letter or to hear the word. */
   function crossword() {
     const c = W.crossword(set, seed(), short),
       h = title("Crossword: " + W.sets[set][0]),

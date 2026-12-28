@@ -8,6 +8,7 @@ const activityLog = (() => {
   const types = ["place-visited", "routine-done", "story-ended", "game-tried", "course-done", "event-joined", "chapter-done"];
   const pad = n => String(n).padStart(2, "0");
   const dayKey = d => d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+  /** Saved log entries made safe: known types, ids and dates only. */
   const clean = list =>
     (Array.isArray(list) ? list : [])
       .filter(e => e && types.includes(e.type) && typeof e.id === "string" && /^\d{4}-\d{2}-\d{2}$/.test(e.date))
@@ -18,6 +19,7 @@ const activityLog = (() => {
         ...(typeof e.group === "string" ? { group: e.group.slice(0, 30) } : {})
       }))
       .slice(-MAX);
+  /** Adds an entry for today. An unknown type or missing id leaves the log as it was. */
   function add(list, type, detail, date = new Date()) {
     const now = clean(list);
     if (!types.includes(type) || typeof detail?.id !== "string") return now;

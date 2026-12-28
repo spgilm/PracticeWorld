@@ -13,6 +13,7 @@ function openMyMeeting() {
   } catch {
     /* fresh plan */
   }
+  /** Saves the meeting plan on this device. Returns false when the browser won't store it. */
   const save = () => {
     try {
       localStorage.setItem(KEY, JSON.stringify(plan));
@@ -22,6 +23,7 @@ function openMyMeeting() {
     }
   };
 
+  /** Checkboxes for ideas that fit, with the chosen ones already ticked. */
   function checks(name, ideas, chosen) {
     const set = el("fieldset", undefined, "interview-strengths");
     set.append(el("legend", "Pick what fits"));
@@ -38,6 +40,7 @@ function openMyMeeting() {
     return set;
   }
 
+  /** One part of planning my meeting: the question, ideas to pick or my own words, then the next part. */
   function part(index) {
     if (index >= K.parts.length) return summary();
     const [id, title, prompt, starters] = K.parts[index];
@@ -72,6 +75,7 @@ function openMyMeeting() {
       field.append(area);
       form.append(starterBox, field);
     }
+    /** Keeps what was entered in this part of the plan. */
     const keep = () => {
       const data = new FormData(form);
       if (id === "goals" || id === "people") {
@@ -100,6 +104,7 @@ function openMyMeeting() {
     heading.focus();
   }
 
+  /** My meeting summary: the plan in a few lines, to practice saying, hand over or print. */
   function summary() {
     const heading = el("h3", "My meeting summary");
     heading.tabIndex = -1;
@@ -166,6 +171,7 @@ function openMyMeeting() {
   }
   /** After the meeting: promises with a name and a day. */
   function promises() {
+    /** Who will do what: the promises made at the meeting, each with a person and a date, and a box to tick when done. */
     const heading = el("h3", "Who will do what"),
       list = el("ul", undefined, "promise-list"),
       form = el("form", undefined, "meeting-part"),
@@ -180,6 +186,7 @@ function openMyMeeting() {
       };
     heading.tabIndex = -1;
     const when = by => (by ? " by " + new Date(by + "T12:00").toLocaleDateString("en-US", { month: "long", day: "numeric" }) : "");
+    /** One promise with a checkbox for done and a way to remove it. */
     plan.promises.forEach((p, i) => {
       const li = el("li"),
         label = el("label"),

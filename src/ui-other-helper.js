@@ -22,6 +22,7 @@ function openOtherHelper(round) {
       rect(388, 20, 312, 54, blue, 6) +
         text(406, 58, title, 31, "#fff") +
         rows
+          /** One row of the schedule: a face, the name and the time. The picked helper is highlighted. */
           .map(([name, when, picked], i) => {
             const y = 82 + i * 104;
             return (
@@ -36,6 +37,7 @@ function openOtherHelper(round) {
   const me = (x, doing, look) => person("Player", x, 339, 243, false, doing, look),
     drew = (x, doing) => person("Drew", x, 339, 243, false, doing);
 
+  /** The getting-dressed round: Drew helping today, the schedule for Robin, and shoes tied or not at the end. */
   function dressing({ step, how, ending }) {
     const rows = robin => [
       ["Drew", "9 AM"],
@@ -62,6 +64,7 @@ function openOtherHelper(round) {
     rect(-68, 8, 136, 20, ink, 9) +
     rect(-62, 12, 124, 9, "#fff", 4) +
     [13, 6]
+      /** One shoelace, tied or loose. */
       .map((w, i) =>
         line(
           tied
@@ -85,6 +88,7 @@ function openOtherHelper(round) {
     [516, 556, 590].map((x, i) => circle(x, 198 + (i % 2) * 5, 8, i % 2 ? "#5c9a5a" : red)).join("") +
     line("M540 158q-14-18 0-34t0-34", "#9fb2bd", 8);
 
+  /** A busy day: asking the office for someone else (only Drew is free; Robin can come tomorrow) and asking Taylor what to change. */
   function busy({ step, ending }) {
     const phone = (name, color, art) =>
       home + person("Player", 104, 339, 243, false, ending ? undefined : "phone") + bigPhone(name, color, art);
@@ -136,6 +140,7 @@ function openOtherHelper(round) {
       `<path d="M-40 -14H40V14Q40 28 26 28H-26Q-40 28 -40 14Z" fill="#5d7196" stroke="${ink}" stroke-width="6" stroke-linejoin="round"/>` +
       line("M-44 -6h-12M44 -6h12M-34 -22h68M-6 -28h12", ink, 6)
   };
+  /** A profile card for one helper: their name and what they do. */
   const profile = (name, x, what) =>
     sheet(
       x,
@@ -148,6 +153,7 @@ function openOtherHelper(round) {
         words(x + 120, 280, what, 28)
     );
 
+  /** Picking a helper: Bea likes cards and Kofi likes cooking, and the one chosen. */
   function picking({ step, how, who, ending }) {
     const bea = x => person("Bea", x, 339, 243),
       kofi = (x, doing) => person("Kofi", x, 339, 243, false, doing);

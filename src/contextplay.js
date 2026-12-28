@@ -101,6 +101,7 @@
     if (!e) throw Error("Unknown contextual event");
     return e;
   }
+  /** The encounter that fits where the player is and what they hold, if they haven't had it yet. */
   function candidate(g, s) {
     if (!g || !s || s.paused || g.role !== s.role) return null;
     let id = null;
@@ -113,6 +114,7 @@
   function offer(g, s, id) {
     return candidate(g, s)?.id === id;
   }
+  /** Starts an encounter. Throws when it isn't available here and now. */
   function open(world, g, s, id) {
     if (world.paused || world.role !== g.role || world.location !== s.id || !offer(g, s, id) || !S.canTalk(s))
       throw Error("Contextual encounter unavailable");
@@ -130,6 +132,7 @@
   function options(s) {
     return s.contextId ? L.followup(s, current(s)) : L.options(s);
   }
+  /** Sends my answer in an encounter and returns the reply. Outside an encounter it goes to the normal conversation. */
   function send(s, value, method) {
     if (!s.contextId) return L.send(s, value, method);
     if (s.paused) return s;
@@ -235,6 +238,7 @@
   function canDefer(id) {
     return event(id).role === "learner";
   }
+  /** Puts an encounter off for later, when it can wait. */
   function defer(g, s, id) {
     if (!offer(g, s, id) || !canDefer(id)) return g;
     return {

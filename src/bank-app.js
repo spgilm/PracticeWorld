@@ -3,6 +3,7 @@ const bankApp = (() => {
   "use strict";
   const START = 14250;
   const line = (id, name, amount, note = "") => ({ id, name, amount, note });
+  /** The pretend account at the start: pay coming in, everyday spending, a phone bill and a charge nobody remembers. */
   const first = () => ({
     lines: [
       line("pay", "Pay from Riverside Grocery", 24555, "Direct deposit"),

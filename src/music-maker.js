@@ -62,6 +62,7 @@ const musicMaker = (() => {
   const at = (song, step) => (step * 30) / moods[song.mood].bpm;
   /** A song to start from. The same number gives the same song. */
   function idea(seed) {
+    /** A number below `n` that always comes out the same for this seed and salt. */
     const pick = (n, salt) => {
       let h = Math.imul(seed + 1, 2654435761) ^ Math.imul(salt + 1, 1597334677);
       h = Math.imul(h ^ (h >>> 15), 2246822519);
@@ -109,6 +110,7 @@ const musicMaker = (() => {
     });
     return song;
   }
+  /** My saved songs, cleaned up, or none. */
   const load = storage => {
     try {
       const v = JSON.parse(storage.getItem(KEY) || "[]");
@@ -120,6 +122,7 @@ const musicMaker = (() => {
       return [];
     }
   };
+  /** Saves my songs (up to the most allowed). Returns false when the browser won't store them. */
   const save = (storage, list) => {
     try {
       storage.setItem(KEY, JSON.stringify(list.slice(0, MAX)));

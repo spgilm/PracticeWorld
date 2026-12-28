@@ -216,6 +216,7 @@ function openSceneMaker() {
           })
         );
       });
+      /** Each thing in the scene, with where it is and a way to take it out. */
       const kept = s.things.map((t, i) => {
         const called = M.name(t.id, M.things);
         return part(

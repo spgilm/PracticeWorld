@@ -119,6 +119,7 @@ function animatePerspective(previous, next) {
   if (!route?.length) return;
   const end = roomViewKit.project(room, next),
     bounds = stage.getBoundingClientRect();
+  /** The positions to animate along the route, from where the person was to where they are going. */
   const frames = [previous, ...route].map(p => {
     const q = roomViewKit.project(room, p);
     return {

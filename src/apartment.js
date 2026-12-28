@@ -251,6 +251,7 @@ const apartment = (() => {
       r(560, 60, 128, 112, wood, 4) +
       n(
         2,
+        /** The bookshelf: two shelves of books. */
         k =>
           r(568, 68 + k * 52, 112, 42, "#8f5f43") +
           n(7, i =>

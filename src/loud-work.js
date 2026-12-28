@@ -13,6 +13,7 @@ const loudWorkTrip = (() => {
   const list = ids => ids.map(id => ideas[id][2]).join(" and ");
   const big = text => text.charAt(0).toUpperCase() + text.slice(1);
 
+  /** What happens at each step of the trip: the words, the choices and what someone asks or says. */
   function view({ step, what, how, amount, tried, kept, idea, ending }) {
     switch (step) {
       case "find":

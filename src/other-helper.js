@@ -9,6 +9,7 @@ const otherHelperTrip = (() => {
   const start = (round = 0) => ({ round, step: ["morning", "office", "cards"][round] });
   const names = { bea: "Bea", kofi: "Kofi" };
 
+  /** What happens at each step of the trip: the words, the choices and what someone asks or says. */
   function view({ step, how, who, share, ending }) {
     switch (step) {
       case "morning":

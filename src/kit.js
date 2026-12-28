@@ -79,6 +79,7 @@ const kitPlay = (() => {
     while (i < kit.rounds.length && kit.rounds[i].after && !log.includes(kit.rounds[i].after)) i++;
     return i;
   }
+  /** Takes choice `index` in the current round of a gather kit, adding what it gives and its cost. A choice that isn't there changes nothing. */
   function choose(kit, state, index) {
     const choice = kit.rounds[state.at]?.choices[index];
     if (!choice) return state;

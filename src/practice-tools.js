@@ -203,6 +203,7 @@ const practiceTools = (() => {
       summary: ([n]) => "Completed: " + (9 + n) + " · Open: " + (3 - n)
     }
   };
+  /** The prop for a scene at this step: its lines (updated ones after a change) and its counter. */
   function prop(id, step) {
     const key = step.split("-")[0];
     const update = updates[id]?.[key === "change" ? 0 : key === "team" ? 1 : -1];
@@ -212,6 +213,7 @@ const practiceTools = (() => {
       updated: Boolean(update)
     };
   }
+  /** Checks the counts against what the step asks for, and says what is right or what to change. */
   function check(id, counts, step = "start") {
     const spec = prop(id, step).counter;
     if (

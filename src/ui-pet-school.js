@@ -13,6 +13,7 @@ function openPetSchool() {
   };
   let all = S.load(localStorage),
     kind = petCare.load().kind;
+  /** The pet's picture for kind `k` doing `p`, as an SVG. */
   const art = (k, p, cls = "pet-stage") => {
     const s = document.createElementNS(NS, "svg");
     s.setAttribute("viewBox", "-120 -110 240 170");
@@ -32,6 +33,7 @@ function openPetSchool() {
     ["guinea pig", "Guinea pig"],
     ["turtle", "Turtle"]
   ];
+  /** Who comes to school: pick a pet. */
   function choose(focus) {
     const h = title("Who comes to school?"),
       grid = el("div", undefined, "pet-choices");
@@ -49,6 +51,7 @@ function openPetSchool() {
     if (focus) h.focus();
   }
   const nameOf = () => "Your " + kind;
+  /** What will you teach: the lessons, with the ones the pet already knows marked. */
   function school(focus) {
     const h = title("What will you teach?"),
       list = el("div", undefined, "lesson-choices"),
@@ -72,6 +75,7 @@ function openPetSchool() {
     );
     if (focus) h.focus();
   }
+  /** Teach one lesson: pick a way to teach, rest when the pet is tired, and see how it went. */
   function teach(l) {
     let rested = false;
     const h = title("Teach: " + l.name),
@@ -91,6 +95,7 @@ function openPetSchool() {
       list.append(
         button(
           t.label,
+          /** Tries one way of teaching and shows how the pet responds. */
           () => {
             const r = S.attempt(all, kind, l.id, t.id, rested, nameOf());
             all = r.all;
@@ -126,6 +131,7 @@ function openPetSchool() {
     );
     h.focus();
   }
+  /** At the park: Bea asks before petting, and the pet practices what it has learned, such as Wait. */
   function park() {
     const h = title("At the park"),
       walks = S.knows(all, kind, "walk"),

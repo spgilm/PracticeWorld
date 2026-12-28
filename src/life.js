@@ -148,6 +148,7 @@
     if (!Object.hasOwn(places, role) || !places[role].includes(place)) throw Error("Invalid role or location");
     return events.filter(e => e.role === role && e.place === place);
   }
+  /** Moves to the next event for this role and place, one not seen yet. When all are seen, it starts over without repeating the last. */
   function nextEvent(s) {
     if (s.paused) return s;
     const all = pool(s.role, s.place);
@@ -459,6 +460,7 @@
     if (opening(s)) return e.options;
     return [...followupRows(s, e).map(row => row[0]), "Can you explain another way?", stopChoice].filter((v, i, a) => a.indexOf(v) === i);
   }
+  /** A written follow-up reply that fits what was said, or null when there is none. */
   function authoredFollowup(s, e, message) {
     if (opening(s)) return null;
     const available = followupRows(s, e),
@@ -475,6 +477,7 @@
         }
       : null;
   }
+  /** Which reply comes next: after a pause, a repeat, a rephrase or a normal answer. */
   function nextReplyKey(s, e, first, follow, explicit, pose, paused) {
     if (paused) return first >= 0 ? e.id + ":" + first : "closing";
     if (explicit?.kind === "repeat" || follow?.repeat) return opening(s) ? "opening" : s.replyKey || "recovery";
@@ -487,6 +490,7 @@
   function options(s) {
     return followup(s, current(s));
   }
+  /** What the player is in this event, such as Support staff, Coworker or Neighbor. */
   function playerRole(e) {
     if (e.role === "staff") return "Support staff";
     return (
@@ -502,6 +506,7 @@
       }[e.relation] || "Learner"
     );
   }
+  /** Takes my answer (a choice, typed words or AAC) and returns the conversation with the reply. Bad input throws. */
   function send(s, message, method) {
     if (s.paused) return s;
     if (!["choice", "text", "aac"].includes(method) || typeof message !== "string" || !message.trim() || message.length > 600)

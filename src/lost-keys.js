@@ -21,6 +21,7 @@ const lostKeysTrip = (() => {
   /** Who comes with the spare key in round 1. */
   const helper = how => (how === "walt" ? "Walt" : "Robin");
 
+  /** What happens at each step of the trip: the words, the choices and what someone asks or says. */
   function view({ step, how, ending, omar, quote }) {
     switch (step) {
       case "bag":

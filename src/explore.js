@@ -43,6 +43,7 @@
     if (!here.links.includes(id) || !map(s.role).some(x => x.id === id)) throw Error("Location is not connected");
     return { ...s, location: id, visits: [...s.visits.slice(-49), id] };
   }
+  /** Starts a conversation with the person here, choosing an event that differs from the last one with them. Throws when nobody is here. */
   function encounter(s) {
     if (s.paused) throw Error("Exploration is paused");
     const n = current(s);
@@ -62,6 +63,7 @@
       conversation: { ...initial, eventId: e.id, seen: [e.id], reply: greeting + e.prompt, turn: 0, pose: "speaking" }
     };
   }
+  /** Remembers how a conversation with the person here went, so the next one can pick up from it. Throws when it belongs elsewhere. */
   function remember(s, conversation) {
     const n = current(s);
     if (!n.person || conversation.role !== s.role || conversation.place !== n.place || L.current(conversation).name !== n.person)

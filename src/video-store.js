@@ -63,6 +63,7 @@ const videoStore = (() => {
     } catch {}
   };
   const used = m => Object.values(m).reduce((a, v) => a + v.size, 0);
+  /** Stores a video for a step with its caption, replacing an older one there. */
   async function attach(slot, file, caption = "") {
     const m = loadMap(),
       old = m[slot],

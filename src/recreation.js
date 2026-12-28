@@ -7,6 +7,7 @@
   // Untimed recreational state, with no personal data, compulsory goals or economic rewards.
   const stops = ["Town square", "Garden", "Lakeside", "Arts center"],
     notes = ["C", "D", "E", "G", "A"];
+  /** A bus ride before it starts: no stop chosen yet. */
   function start() {
     return {
       destination: null,
@@ -17,6 +18,7 @@
       access: { motion: true, density: "full", help: true, contrast: false }
     };
   }
+  /** One step of the bus ride: choose a stop, get on, ride stop by stop and get off. Wrong moves change nothing. */
   function transition(s, a) {
     switch (a.type) {
       case "destination":

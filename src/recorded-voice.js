@@ -17,6 +17,7 @@
   function player(factory, notify = () => {}) {
     let active = null;
     let generation = 0;
+    /** Stops the test recording. Counting up `generation` makes its callbacks ignore themselves. */
     function stop() {
       generation++;
       if (active) {
@@ -26,6 +27,7 @@
         active = null;
       }
     }
+    /** Plays the test recording and says what happened: started, blocked, finished or unavailable. */
     function play() {
       stop();
       const owner = generation;

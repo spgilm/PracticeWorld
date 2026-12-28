@@ -5,6 +5,7 @@ const songPlayer = (() => {
     timer = null,
     noise = null,
     out = null;
+  /** Plays one sound of the song at time `when`, shaped for the chosen mood. Claps and shakers use noise; the drum, bass and notes use tones. */
   function hit(id, step, when, mood) {
     const gain = ctx.createGain();
     gain.connect(out);
@@ -83,6 +84,7 @@ const songPlayer = (() => {
     };
     tick();
   }
+  /** Stops the song and fades out what is still sounding. */
   function stop() {
     clearTimeout(timer);
     timer = null;
@@ -219,7 +221,8 @@ function openMusicMaker() {
     saved.replaceChildren(
       el("h3", "My songs"),
       ...(list.length
-        ? list.map((s, i) => {
+        ? /** One saved song with open, rename and delete. */
+          list.map((s, i) => {
             const row = el("div", undefined, "day-actions");
             row.append(
               button("Open " + s.name, () => {
@@ -266,6 +269,7 @@ function openMusicMaker() {
         draw();
       });
     }),
+    /** Saves the song on this device. An empty song asks for a sound first. */
     button("Save this song", () => {
       const list = M.load(localStorage);
       if (!M.count(song)) {

@@ -22,6 +22,7 @@ function openLeisure(id) {
 function renderLeisure() {
   const d = townLeisure.get(leisure.id),
     p = panel(d.title);
+  /** Does one step of the town activity. Confirming after review pays from the shared wallet when it costs money. */
   const act = (type, extra = {}) => {
     if (type === "confirm" && leisure.stage === "review" && d.budget !== undefined) {
       const paid = personalWorld.purchase(personal, d.id, townLeisure.cost(leisure));

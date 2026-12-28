@@ -12,6 +12,7 @@ const playerProfiles = (() => {
   const MAX = 8;
   // Keys that belong to the device, not to one player.
   const isDevice = key => key === LIST || key.startsWith(BUCKET) || key === "practiceworld.demo.v1" || key === "practiceworld.demo.backup";
+  /** The keys in storage that belong to the current player, not to the device. */
   const liveKeys = storage => {
     const out = [];
     for (let i = 0; i < storage.length; i++) {
@@ -27,6 +28,7 @@ const playerProfiles = (() => {
           .trim()
           .slice(0, 20)
       : "";
+  /** Saved profiles made safe: valid ids and names only, with one active player. */
   function clean(raw) {
     const players = (Array.isArray(raw?.players) ? raw.players : [])
       .filter(p => typeof p?.id === "string" && /^p\d{1,3}$/.test(p.id))

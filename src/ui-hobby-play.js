@@ -216,6 +216,7 @@ const hobbyPlay = (() => {
     }
     return out;
   }
+  /** A layer drawn over the picture that ignores taps. */
   const layer = markup => {
     const g = document.createElementNS(NS, "g");
     g.classList.add("trip-view");
@@ -300,6 +301,7 @@ const hobbyPlay = (() => {
       before = [],
       changed = [],
       areas = [];
+    /** A toggle button for the picture (focus, what changed, symbols), shown as pressed when on. */
     const toggle = (label, flip) => {
       const b = button(
         label,
@@ -434,6 +436,7 @@ const hobbyPlay = (() => {
       // A thing in the picture that is itself an answer stays bright. The usual row of answers along the bottom doesn't.
       areas = targets.filter(t => !(t.y === 304 && t.h === 124));
       view();
+      /** A button for each part of the picture that can be used. Focusing a button outlines its part. */
       const buttons = targets.map(({ id, name, x, y, w, h }) => {
         const b = button(name, () => act(id));
         b.dataset.action = id;
@@ -520,6 +523,7 @@ const hobbyPlay = (() => {
         }),
         spare = (720 - wide.reduce((sum, w) => sum + w, 0)) / options.length;
       let edge = 0;
+      /** The answer areas in the picture, spaced so each fits inside it. */
       const areas = options.map(([key, tag, name = tag], i) => {
         const span = wide[i] + spare,
           // Keep the whole target inside the SVG even after a narrow screen rounds its edge to a pixel.
@@ -551,6 +555,7 @@ const hobbyPlay = (() => {
     const fold = el("details", undefined, "setting-fold trip-rounds");
     const summary = el("summary", "Choose a round");
     summary.dataset.scan = "true";
+    /** The rounds as numbered buttons. Choosing one starts at that round. */
     const buttons = names.map((name, i) =>
       button(i + 1 + ". " + name, () => {
         fold.open = false;
@@ -590,6 +595,7 @@ const hobbyPlay = (() => {
       return;
     }
     const start = performance.now();
+    /** One frame of the move animation. Stops when the picture is gone. */
     const frame = now => {
       if (!node.isConnected) return;
       // A frame's clock can begin just before the tap, so the first part is never less than nothing.

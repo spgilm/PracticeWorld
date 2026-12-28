@@ -100,6 +100,7 @@ function renderActivity() {
   p.append(msg);
   const board = el("div", undefined, "board symbol-board");
   for (const [word, symbol] of activityKit.board(activityGroup, customWords)) {
+    /** A word on the message board. Adds it unless the message is full. */
     const b = button(word, () => {
       if (tokens.length >= 24) {
         announce("Message board is full.");

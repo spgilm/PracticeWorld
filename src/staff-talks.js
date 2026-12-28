@@ -660,6 +660,7 @@ const staffTalks = (() => {
     }
   };
   const talks = Object.freeze(
+    /** One talk, with the first answer able to go another way: the person may answer differently, and that branch is added. */
     [...first, ...more.first].map(talk => {
       const way = another[talk.id],
         [opening, ...rest] = talk.nodes.start.choices,

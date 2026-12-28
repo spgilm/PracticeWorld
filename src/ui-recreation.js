@@ -73,6 +73,7 @@ function playRecreationNotes(notes) {
     const AC = window.AudioContext || window.webkitAudioContext;
     if (!AC) return;
     toneContext = toneContext || new AC();
+    /** Plays the notes one after another, unless newer notes have started. */
     const run = () => {
       if (owner !== toneGeneration || toneContext.state !== "running") return;
       const f = { C: 261.63, D: 293.66, E: 329.63, G: 392, A: 440 };

@@ -54,6 +54,7 @@ function openAccount() {
   if (acct && navigator.onLine !== false && !acct.snapshot().user)
     fetch(acct.CONFIG.url + "/auth/v1/settings", { headers: { apikey: acct.CONFIG.key } })
       .then(r => (r.ok ? r.json() : null))
+      /** Shows the sign-in ways the server has turned on, such as Google and guest. */
       .then(j => {
         if (!j?.external) return;
         googleOn = !!j.external.google;

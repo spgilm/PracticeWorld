@@ -7,6 +7,7 @@ function openMemoryPage() {
   dialog.classList.add("lessons", "memory-pages");
   dialog.append(page);
   const text = (v, n) => (typeof v === "string" ? v.replace(/[\u0000-\u0009\u000b-\u001f<>]/g, " ").slice(0, n) : "");
+  /** The memory pages saved on this device, cleaned up, or none. */
   const load = () => {
     try {
       const v = JSON.parse(localStorage.getItem(KEY) || "[]");
@@ -18,6 +19,7 @@ function openMemoryPage() {
       return [];
     }
   };
+  /** Saves the memory pages. Returns false when the browser won't store them. */
   const save = list => {
     try {
       localStorage.setItem(KEY, JSON.stringify(list));
@@ -28,6 +30,7 @@ function openMemoryPage() {
     }
   };
   const slot = m => "about:memory-" + m.id;
+  /** My memory pages as a shelf, each with its photo when it has one, and a new page. */
   function list(from) {
     const all = load(),
       shelf = el("div", undefined, "memory-shelf");
@@ -35,6 +38,7 @@ function openMemoryPage() {
       const b = button("", () => edit(m.id), "memory-page-card");
       b.dataset.memory = m.id;
       b.append(el("strong", m.name || "A page without a name"));
+      /** Shows the page's photo on its button once it loads. */
       photoStore.url(slot(m)).then(u => {
         if (u && b.isConnected) {
           const i = el("img");
@@ -58,6 +62,7 @@ function openMemoryPage() {
     page.append(add);
     if (from) (shelf.querySelector('[data-memory="' + from + '"]') || add).focus();
   }
+  /** Edit one memory page: its name, words and photo, saved as they change. */
   function edit(id) {
     const m = load().find(x => x.id === id);
     if (!m) return list();
@@ -90,6 +95,7 @@ function openMemoryPage() {
     file.type = "file";
     file.accept = "image/*";
     fl.append(file);
+    /** Shows the page's photo, if there is one, with a way to remove it. */
     const show = () =>
       photoStore.url(slot(m)).then(u => {
         pic.replaceChildren();
@@ -106,6 +112,7 @@ function openMemoryPage() {
           })
         );
       });
+    /** Saves the chosen photo for this page on this device. */
     file.onchange = async () => {
       if (!file.files[0]) return;
       try {

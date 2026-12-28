@@ -186,6 +186,7 @@ function openPowerOut(round) {
       "Power outages, from the CDC",
       "https://www.cdc.gov/natural-disasters/response/what-to-do-protect-yourself-during-a-power-outage.html"
     ],
+    /** A reminder for the round, such as to use a flashlight and tell the power company. */
     reminder: ({ round, step }) =>
       [
         "Use a flashlight, not candles, and tell the power company.",

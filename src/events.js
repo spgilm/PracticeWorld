@@ -17,6 +17,7 @@ const practiceEvents = (() => {
     listeners.get(type).add(fn);
     return () => listeners.get(type)?.delete(fn);
   }
+  /** Tells every listener for this event type, and those listening to all events. Unknown types throw. */
   function emit(type, detail = {}) {
     if (!types.includes(type)) throw new Error("Unknown event " + type);
     for (const fn of [...(listeners.get(type) || []), ...(listeners.get("*") || [])]) {

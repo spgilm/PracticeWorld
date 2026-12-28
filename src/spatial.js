@@ -92,6 +92,7 @@
   const dirs = { north: [0, -1], south: [0, 1], west: [-1, 0], east: [1, 0] },
     width = 7,
     height = 5;
+  /** A room for this role: its size and theme, the things in it and where they are, and the person there with their routine. Unknown rooms throw. */
   function room(role, id) {
     const n = X.map(role).find(n => n.id === id);
     if (!n || !Object.hasOwn(labels, id)) throw Error("Unknown room");
@@ -130,6 +131,7 @@
       p = { x: s.x + dx, y: s.y + dy };
     return blocked(current(s), p) ? s : { ...s, ...p, notice: "Moved " + dir + "." };
   }
+  /** The shortest path of squares between two places, or null when either is blocked. */
   function route(r, from, to) {
     if (blocked(r, from) || blocked(r, to)) return null;
     const queue = [{ p: from, path: [] }],
@@ -148,6 +150,7 @@
     }
     return null;
   }
+  /** Walks to a square along the shortest path. Nothing happens when there is no path. */
   function walk(s, to) {
     if (s.paused) return s;
     const path = route(current(s), s, to);
@@ -162,6 +165,7 @@
   function near(s, p) {
     return !!p && Math.abs(s.x - p.x) + Math.abs(s.y - p.y) === 1;
   }
+  /** Walks next to a thing or the person in the room, ready to use it or talk. */
   function approach(s, id) {
     if (s.paused) return s;
     const r = current(s),
@@ -185,6 +189,7 @@
   function canTalk(s) {
     return !s.paused && near(s, current(s).npc);
   }
+  /** Moves the room on by one turn: the person may come nearer, stay or move, and the line says so. */
   function advance(s) {
     if (s.paused) return s;
     const r = current(s),

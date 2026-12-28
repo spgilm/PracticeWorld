@@ -14,6 +14,7 @@ const academyLink = (() => {
   function encodePath(id, state, catalog) {
     return Object.hasOwn(catalog.paths || {}, id) && catalog.states.includes(state) ? "#academy=path:" + id + "&state=" + state : "";
   }
+  /** Reads a shared academy link back into a path or a list of courses and a state, or null when it is not valid. */
   function decode(hash, catalog) {
     if (typeof hash !== "string" || hash.length > 4096) return null;
     // A learning path travels as its id. Its courses come from this version of the academy.

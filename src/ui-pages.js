@@ -204,6 +204,7 @@ const mainPages = (() => {
         more(() => [grid(rest.map(topicTile)), under("practice")])
       );
     },
+    /** The play page: its most-used pictures first, the rest under See more, and the town. */
     play(p) {
       const { shown, rest } = split([...T.play, T.town]),
         tile = t => (t === T.town ? townTile() : topicTile(t));
@@ -212,6 +213,7 @@ const mainPages = (() => {
         more(() => [grid(rest.map(tile)), under("play")])
       );
     },
+    /** The staff page: the academy, staff practice, staff lessons and the corner for supporters. */
     staff(p) {
       p.append(
         grid([
@@ -303,6 +305,7 @@ const mainPages = (() => {
   /** Where someone is, as one step of the browser's history. My day counts as a page. */
   const place = () =>
     mode === "my-day" || mode === "my-tools" ? { practiceworld: "day" } : { practiceworld: now, inside: mode !== "home" };
+  /** Records the current page as a step in the browser's history, so Back returns to it. */
   function remember() {
     if (replaying) return;
     const step = place(),

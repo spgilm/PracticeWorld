@@ -19,6 +19,7 @@ const arriveFrom = (() => {
       ")"
     );
   }
+  /** Remembers where a tile was pressed, so the next screen can grow out of it. Not with reduced motion. */
   function remember(event) {
     const tile = event.target instanceof Element && event.target.closest(TILES);
     if (!tile || (typeof reduceMotion !== "undefined" && reduceMotion)) {

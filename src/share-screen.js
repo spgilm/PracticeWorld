@@ -10,6 +10,7 @@ const shareScreenTrip = (() => {
     on: "The message goes away. You’re still sharing. “I saw a message. I didn’t read it,” says Kwame."
   };
 
+  /** What happens at each step of the trip: the words, the choices and what someone asks or says. */
   function view({ step, how, ending, seen }) {
     switch (step) {
       case "movies":

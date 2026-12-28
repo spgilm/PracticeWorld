@@ -22,6 +22,7 @@ const campingTrip = (() => {
     ]
   ];
 
+  /** What happens at each step of the trip: the words, the choices and what someone asks or says. */
   function view({ step, bag = [], how, ending, warm }) {
     const has = thing => bag.includes(thing);
     switch (step) {

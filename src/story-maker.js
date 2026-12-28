@@ -66,6 +66,7 @@ const storyMaker = (() => {
     "Tomas",
     "Walt"
   ]);
+  /** A line of text made safe: control characters and angle brackets become spaces, and it is cut to `max`. */
   const line = (value, max) =>
     typeof value === "string"
       ? value
@@ -107,6 +108,7 @@ const storyMaker = (() => {
       add = (part, field, text) => out.push({ part, field, text });
     if (!story.title) add(-1, "title", "Give the story a name.");
     const lead = new Set([0]);
+    /** Checks one part: it needs words and at least two different choices. */
     story.parts.forEach((p, i) => {
       if (!p.text) add(i, "text", "Part " + (i + 1) + ": say what happens.");
       const filled = p.choices.filter(c => c.label);
@@ -235,6 +237,7 @@ const storyMaker = (() => {
     Math.floor(seed * 36 ** 7)
       .toString(36)
       .padStart(7, "0");
+  /** My stories saved on this device, cleaned up, or none. */
   const load = storage => {
     try {
       const v = JSON.parse(storage.getItem(KEY) || "[]");

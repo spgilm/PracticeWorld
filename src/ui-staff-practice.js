@@ -20,6 +20,7 @@ function academyUsedTool(id) {
   } catch {}
 }
 
+/** Small pieces the three practice screens share: a focusable heading, a status line, showing a page, a back button and story cards. */
 const staffPracticeParts = (() => {
   const heading = text => {
     const h = el("h3", text);
@@ -64,6 +65,7 @@ function renderStaffTalks(page, back, start) {
     S = staffTalks,
     went = new Map(),
     feelings = { happy: "This felt good to {name}", calm: "This was okay for {name}", sad: "{name} felt left out" };
+  /** The list of talks, each marked with how it went last time on this screen. */
   function list(focus) {
     P.show(
       page,
@@ -74,6 +76,7 @@ function renderStaffTalks(page, back, start) {
     );
     if (focus) page.querySelector('[data-item="' + focus + '"]')?.focus();
   }
+  /** Plays one talk, turn by turn, then says how it felt to the person it was about. */
   function play(talk) {
     const picks = [];
     /** One turn of the talk. `mood` is how the person feels after the last answer, and `again` marks a turn played before. */
@@ -192,6 +195,7 @@ function renderObserve(page, back) {
   const P = staffPracticeParts,
     O = observeScenes,
     still = () => matchMedia("(prefers-reduced-motion: reduce)").matches || document.body.classList.contains("reduce-motion");
+  /** The list of scenes to watch and write about. */
   function list(focus) {
     P.show(
       page,
@@ -203,6 +207,7 @@ function renderObserve(page, back) {
     if (focus) page.querySelector('[data-item="' + focus + '"]')?.focus();
   }
   const line = b => staffT(b.see) + (b.say ? " " + staffT("{name} says: “{words}”", { name: b.who, words: staffT(b.say) }) : "");
+  /** Plays a scene one line at a time, with pause, watch again and read it instead. */
   function watch(scene) {
     let at = 0,
       timer = null;
@@ -283,6 +288,7 @@ function renderObserve(page, back) {
     );
     if (!still()) go();
   }
+  /** Write a practice note about the scene and get feedback on what it has and what it should leave out. */
   function note(scene) {
     const h = P.heading(staffT(scene.title)),
       result = P.status("observe-result"),
@@ -351,6 +357,7 @@ function renderTeachingPlan(page, back) {
     steps = [],
     learner = T.learners[0],
     state = null;
+  /** Choose the skill to teach: one from the library, or my own steps typed one per line. */
   function pick() {
     const own = el("details"),
       area = el("textarea"),
@@ -365,6 +372,7 @@ function renderTeachingPlan(page, back) {
       el("summary", staffT("Write my own steps")),
       el("p", staffT("Practice only. Don’t type a real person’s name or anything about them."), "vs-note"),
       label,
+      /** Uses the typed steps, if there are any. */
       button(staffT("Use these steps"), () => {
         const list = T.parse(area.value);
         if (!list.length) {
@@ -397,6 +405,7 @@ function renderTeachingPlan(page, back) {
       }
     });
     more.append(select);
+    /** Takes the steps of the chosen library activity, up to eight. */
     select.onchange = () => {
       const a = dayKit.library.find(x => x.id === select.value);
       if (a) {
@@ -416,6 +425,7 @@ function renderTeachingPlan(page, back) {
       P.back(back)
     );
   }
+  /** Choose who to teach. Each learner has their own story. */
   function who() {
     const grid = el("div", undefined, "academy-grid has-stories");
     for (const l of T.learners) {
@@ -439,6 +449,7 @@ function renderTeachingPlan(page, back) {
       button(staffT("Choose another skill"), pick)
     );
   }
+  /** One step of a teaching try: the suggested help, the levels of help to choose from, and asking first. */
   function go() {
     const i = state.at,
       best = T.suggest(state, i),
@@ -474,6 +485,7 @@ function renderTeachingPlan(page, back) {
       say.after(n);
       n.focus();
     };
+    /** One level of help as a button. Choosing it records the help and moves on. */
     T.levels.forEach((l, k) => {
       const b = button(
         "",
@@ -503,6 +515,7 @@ function renderTeachingPlan(page, back) {
     });
     /** Asks the learner before helping with hands. "No" is respected. */
     function ask(from) {
+      /** Asks the learner first. If they say yes, the try goes on; if no, it stops. */
       const box = el("div", undefined, "day-actions"),
         said = yes => {
           box.remove();
@@ -533,6 +546,7 @@ function renderTeachingPlan(page, back) {
     actions.append(
       button(
         staffT("{name} says no", { name: learner.id }),
+        /** The learner says no, so the try stops there, and that is the right thing to do. */
         () => {
           state = T.sayNo(state);
           P.show(
@@ -557,6 +571,7 @@ function renderTeachingPlan(page, back) {
     );
     P.show(page, h, scene, step, tip, levels, say, actions, button(staffT("Choose another skill"), pick));
   }
+  /** A table of how much help was given at each step, try by try. */
   function table() {
     const t = el("table", undefined, "record-table teach-table"),
       head = el("tr"),
@@ -583,6 +598,7 @@ function renderTeachingPlan(page, back) {
     t.append(total);
     return tableScopes(t);
   }
+  /** After a try: the table, whether help went down, and sending the steps to My day. */
   function results() {
     academyUsedTool("plan");
     const a = T.amounts(state),
@@ -603,6 +619,7 @@ function renderTeachingPlan(page, back) {
         );
         printSheet(staffT("Teaching plan") + ": " + skill, [el("p", staffT("Practice only. The learner is made up.")), plan, table()]);
       }),
+      /** Puts the taught steps on My day as a custom activity. */
       button(staffT("Send the steps to My day"), e => {
         dayWorkspace.addCustom(
           skill,

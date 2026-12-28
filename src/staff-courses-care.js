@@ -26,6 +26,7 @@ const staffCoursesCare = (() => {
       "https://www.medicaid.gov/sites/default/files/2025-01/person-centrd-servc-plan-hcbs-req-best-pract-updated.pdf"
     ]
   };
+  /** Adds the courses in this file to the academy, each with its scenario, check questions and sources. */
   function add({ course, q, end, mix }) {
     course(
       "personal-care",

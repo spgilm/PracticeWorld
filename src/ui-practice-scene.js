@@ -18,6 +18,7 @@ function practiceScene(story, state, choose) {
   const sheet = el("div", undefined, "situation-sheet");
   sheet.hidden = true;
   const switches = [];
+  /** A button that shows or hides a drawing (such as a sheet of information), marked open or closed. */
   function toggle(label, art, draw) {
     const control = button(label, () => {
       const open = control.getAttribute("aria-expanded") !== "true";
@@ -50,12 +51,14 @@ function practiceScene(story, state, choose) {
     if (index < 0) throw Error("Practice action missing from story");
     choose(index, label);
   }
+  /** Lines to try saying: each can be heard, and the chosen one is shown as a draft. */
   function tryLines(title, lines) {
     const group = el("div", undefined, "situation-lines"),
       draft = el("div");
     const label = el("p", title);
     group.append(label);
     for (const [line, target] of lines) {
+      /** Picks a line to try, hears it and shows it below. */
       const sample = button(line, () => {
         stopSpeech();
         for (const other of group.querySelectorAll("button")) other.setAttribute("aria-pressed", String(other === sample));
@@ -72,6 +75,7 @@ function practiceScene(story, state, choose) {
     }
     sheet.append(group, draft);
   }
+  /** A counter: pick how many of each thing, with the total and whether it meets what is asked. */
   function counter(spec) {
     const counts = quantities;
     const summary = el("p", undefined, "situation-total"),
@@ -86,6 +90,7 @@ function practiceScene(story, state, choose) {
       );
     summary.setAttribute("aria-live", "polite");
     status.setAttribute("role", "status");
+    /** One row of the counter: the name, a tray of pictures and less and more buttons. */
     const rows = spec.items.map(([name, art, max], i) => {
       const row = el("div", undefined, "count-row"),
         tray = el("div", undefined, "count-tray");
@@ -104,6 +109,7 @@ function practiceScene(story, state, choose) {
       row.append(less, count, more, tray);
       return {
         row,
+        /** Shows the row's count and turns off less at zero and more at the most allowed. */
         update() {
           count.textContent = name + " · " + counts[i] * (id === "deadline" ? 5 : 1);
           less.setAttribute("aria-disabled", String(counts[i] === 0));
@@ -132,6 +138,7 @@ function practiceScene(story, state, choose) {
     sheet.append(el("p", spec.title), ...rows.map(r => r.row), summary, check, status, apply);
     refresh();
   }
+  /** The information sheet for a prop: the original, then the updated version when it changes. */
   toggle(prop, icon, () => {
     sheet.append(el("h4", updated ? "Updated · " + prop : first ? prop : "Original information · " + prop));
     for (const line of info.split("|")) sheet.append(el("div", line, "prop-line"));

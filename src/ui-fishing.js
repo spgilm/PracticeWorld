@@ -68,6 +68,7 @@ const fishingGame = (() => {
   }
   const card = (id, met, label) => hobbyPlay.picture("-4 -10 226 134", label, art(id, met));
 
+  /** Lakeside fishing: tap the water to cast, wait for a bite, pull it in, then keep it or let it go. */
   function open() {
     const { dialog, stage, side, keys, tell } = hobbyPlay.open("Lakeside fishing", "fishing-play");
     /** `at` is the float. `who` is the fish on the line. */

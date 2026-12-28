@@ -78,6 +78,7 @@
       status.textContent = all ? "Voices are saved on this device." : "Voices are not saved yet.";
       actions.replaceChildren(...(all ? [drop] : [get]));
     }
+    /** Downloads the recorded voices for offline use, with a progress bar and a message when it is done or fails. */
     async function download() {
       get.disabled = true;
       bar.hidden = false;

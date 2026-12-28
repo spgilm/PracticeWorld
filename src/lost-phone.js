@@ -4,6 +4,7 @@ const lostPhoneTrip = (() => {
   const rounds = ["It was right here", "I’m out without it", "Someone has my phone?"];
   const start = (round = 0) => ({ round, step: ["gone", "out", "message"][round] });
 
+  /** What happens at each step of the trip: the words, the choices and what someone asks or says. */
   function view({ step, how, ending }) {
     switch (step) {
       case "gone":

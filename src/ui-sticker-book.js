@@ -19,6 +19,7 @@ function openStickerBook() {
     show
   );
   dialog.append(tabs, body);
+  /** One page of the sticker book: each sticker, earned or still to get. */
   function show(pageId) {
     const list = el("ul", undefined, "sticker-grid");
     for (const st of B.catalog.filter(x => x.page === pageId)) {

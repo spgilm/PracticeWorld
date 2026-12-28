@@ -42,6 +42,7 @@ const soundFx = (() => {
     ["places", "Sounds of a place"]
   ]);
   const kindOf = name => (name === "tap" ? "taps" : ["chime", "whoosh", "ring"].includes(name) ? "chimes" : "places");
+  /** The saved sound settings, or the defaults when nothing is saved or storage fails. */
   const settings = () => {
     try {
       const v = JSON.parse(localStorage.getItem(KEY) || "{}");
@@ -216,6 +217,7 @@ const soundFx = (() => {
         } catch {}
       });
     }
+    /** Plays `tone` now and then: every few seconds (sooner when the place is busy), each time only by chance, until the scene’s sound stops. */
     const again = (tone, seconds, chance) => {
       const id = setInterval(
         () => {

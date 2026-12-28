@@ -7,6 +7,7 @@ const workWeek = (() => {
     SHIFT = 240;
   // Each choice: [words, minutes added to the shift, what happens, what the supervisor may say, "good" or "next", sick time].
   const c = (label, min, happens, note, kind = "good", sick = 0) => Object.freeze({ label, min, happens, note, kind, sick });
+  /** One work day: who is there and the steps of the day, frozen. */
   const day = (id, name, title, people, steps) =>
     Object.freeze({
       id,
@@ -240,6 +241,7 @@ const workWeek = (() => {
       m = min % 60;
     return h + (h === 1 ? " hour" : " hours") + (m ? " " + m + " minutes" : "");
   };
+  /** A saved work week made safe: a known job and valid picks, or null. */
   function clean(raw) {
     if (!raw || typeof raw.job !== "string" || !/^[a-z]{2,20}$/.test(raw.job) || !Array.isArray(raw.picks)) return null;
     let s = start(raw.job);
@@ -256,6 +258,7 @@ const workWeek = (() => {
       return null;
     }
   };
+  /** Saves the work week, or clears it when `state` is empty. */
   const save = (storage, state) => {
     try {
       state ? storage.setItem(KEY, JSON.stringify(state)) : storage.removeItem(KEY);

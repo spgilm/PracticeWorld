@@ -10,6 +10,7 @@ const practiceRecord = (() => {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(iso || "")) return "";
     return new Date(iso + "T12:00:00").toLocaleDateString(locale || "en-US", { month: "short", day: "numeric", year: "numeric" });
   };
+  /** A line about the practice shift: not tried yet, or how many runs, the best number of good choices and the last date. */
   function shiftSummary(s, t = fill, locale = "en-US") {
     let shift = t("Practice shift: not tried yet.");
     if (s && s.runs > 0) {

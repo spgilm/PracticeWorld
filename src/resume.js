@@ -29,6 +29,7 @@ const resumeKit = (() => {
   ]);
   const LIMITS = { name: 40, place: 40, role: 40, when: 30, what: 120, ref: 60, experience: 5, references: 3, skills: 10 };
   const text = (v, n) => (typeof v === "string" ? v.replace(/[<>]/g, "").replace(/\s+/g, " ").trim().slice(0, n) : "");
+  /** A saved resume made safe: text cut to size and lists of known length. */
   function clean(raw) {
     const r = raw && typeof raw === "object" ? raw : {};
     return {

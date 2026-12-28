@@ -10,6 +10,7 @@ function openShouldAnswer(round) {
   /** A link is blue and underlined, as on a real phone. */
   const link = y => text(256, y, "parcel-pay.example", 28, "#1d5fa8") + line(`M256 ${y + 8}h272`, "#1d5fa8", 4);
 
+  /** The parcel round: a text from an unknown number about a parcel, and the page it links to that asks for a card number. */
   function parcel({ step, how, ending }) {
     if (step === "page")
       return phone(
@@ -39,6 +40,7 @@ function openShouldAnswer(round) {
       );
     return phone("Unknown number", "#6d7f8c", got(90, ["Your parcel is waiting.", "Pay $1.99 today:", ""]) + link(203));
   }
+  /** The code round: a sign-in code arrives, a message asks for it, and Nia says not to share it. */
   function code({ step, ending }) {
     if (step === "called" || ending === "done")
       return (
@@ -66,6 +68,7 @@ function openShouldAnswer(round) {
     person("Player", 310, onWheels ? 318 : 352, 260, false, other ? "wave" : "shrug") +
     person("Nia", 430, 352, 250, false, other ? "wave" : "up") +
     "</svg>";
+  /** The photo round: a photo about to be posted, who sees it, and asking Nia to take one down. */
   function photo({ step, other, who, ending }) {
     const shown = picture(236, 84, 0.93, other);
     if (step === "photo") return phone("Nia", "#9a6a10", shown + words(628, 160, "Post", 34) + words(628, 200, "it?", 34));

@@ -22,6 +22,7 @@ function openSwitchKeyboard(field) {
     likely = el("div", undefined, "switch-guesses"),
     grid = el("div", undefined, "switch-keys");
   say.setAttribute("role", "status");
+  /** Shows what is typed (as dots for a secret) with a cursor, and says what just happened. */
   function draw(spoken) {
     out.textContent = (secret ? "•".repeat(text.length) : text) + "▏";
     if (spoken) say.textContent = spoken;
@@ -32,6 +33,7 @@ function openSwitchKeyboard(field) {
       b.classList.toggle("is-empty", !words[i]);
     });
   }
+  /** Changes what is typed. When the box is full, it says so and keeps what was there. */
   const put = (next, spoken) => {
     if (next.length > limit) {
       draw("That box is full.");

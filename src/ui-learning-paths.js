@@ -45,6 +45,7 @@ function learningPathSteps(path, open) {
   }
   return box;
 }
+/** A learning path: its courses in order, which are done, the next one, and a practice link to share. */
 function renderLearningPath(page, path, state, open, back, focus) {
   stopSpeech();
   const h = el("h3", staffT(path.title));
@@ -62,6 +63,7 @@ function renderLearningPath(page, path, state, open, back, focus) {
     el("summary", staffT("Send this path to someone")),
     el("p", staffT("The link shares only the path and state. Scores stay on each device."), "vs-note"),
     label,
+    /** Copies the practice link. */
     button(staffT("Copy practice link"), async () => {
       try {
         await navigator.clipboard.writeText(field.value);
@@ -134,6 +136,7 @@ function renderTeamPlan(page, back, people) {
       s = new Date(y, k - 1, 1).toLocaleDateString(practiceLanguage.locale(), { month: "long", year: "numeric" });
     return s[0].toUpperCase() + s.slice(1);
   };
+  /** The training plan by month: the courses in each month, with add, remove and print. */
   function draw(focus) {
     const months = el("div", undefined, "plan-months");
     plan.months.forEach((m, i) => {
@@ -194,6 +197,7 @@ function renderTeamPlan(page, back, people) {
     actions.append(
       button(
         staffT("Print the plan"),
+        /** Prints the training plan, one section per month. */
         () =>
           printSheet(staffT("Training plan"), [
             ...plan.months.map(m => {
@@ -232,6 +236,7 @@ function renderTeamPlan(page, back, people) {
     );
     if (focus) page.querySelector(focus)?.focus();
   }
+  /** A sign-in sheet for one month's training, with a row for each person. */
   function signIn(m) {
     const lines = el("div"),
       t = el("table", undefined, "record-table"),
@@ -249,6 +254,7 @@ function renderTeamPlan(page, back, people) {
       el("p", staffT("Names go on paper only. Training practice only, not a certification."))
     ]);
   }
+  /** A team huddle for one talk: its parts in order, to run with a team. */
   function huddle(id) {
     const t = staffTalks.find(id),
       ol = el("ol", undefined, "huddle-parts");

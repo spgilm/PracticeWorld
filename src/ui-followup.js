@@ -67,6 +67,7 @@ function followupStations(room, state) {
   board.append(followupBackdrop(state.id));
   const items = followupKit.items(state);
   const held = items.find(item => item.id === state.held);
+  /** One station in the room, with the things placed there and a button to put the held thing down. */
   room.stations.forEach((name, index) => {
     const station = el("section", undefined, "followup-station");
     station.setAttribute("aria-label", name);

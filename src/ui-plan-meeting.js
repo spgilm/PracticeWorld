@@ -180,6 +180,7 @@ function openPlanMeeting(round) {
     scene: state => [talkedAbout, hardWords, toSign][state.round](state),
     story: ["What’s in my plan?", "skill-st-plan"],
     source: ["The U.S. rule for Medicaid support plans", "https://www.law.cornell.edu/cfr/text/42/441.301"],
+    /** A reminder for the round, such as that I choose who comes. */
     reminder: ({ round, step }) =>
       round === 0
         ? "You choose who comes to your meeting."

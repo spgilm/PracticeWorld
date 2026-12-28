@@ -100,6 +100,7 @@ function openStrangeCall(round) {
       text(398, 297, caption, size(caption, 32))
     );
   }
+  /** The picture for the strange call at this step. */
   function display() {
     const { step, ending } = state;
     switch (step) {

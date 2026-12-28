@@ -67,6 +67,7 @@ const petSchool = (() => {
     { id: "loud", label: "Say it louder", gain: 0, then: "looks at you and steps back. Loud words don’t help. A treat might." },
     { id: "rest", label: "Take a short break", gain: 0, then: "has some water and lies down. After a rest, it learns faster." }
   ]);
+  /** Saved pet lessons made safe: known pets and lessons only. */
   const clean = raw => {
     const out = {};
     if (raw && typeof raw === "object")
@@ -102,6 +103,7 @@ const petSchool = (() => {
       return {};
     }
   };
+  /** Saves the pet lessons after cleaning them. Returns false when the browser won't store them. */
   const save = (storage, all) => {
     try {
       storage.setItem(KEY, JSON.stringify(clean(all)));

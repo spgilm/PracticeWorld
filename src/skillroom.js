@@ -14,6 +14,7 @@
     travel: { item0: [1, 2, 1, 1], item1: [2, 2, 1, 1], item2: [3, 2, 1, 1], destination: [2, 3, 3, 1] },
     routine: { item0: [1, 2, 1, 1], item1: [2, 2, 1, 1], item2: [3, 2, 1, 1], destination: [2, 3, 3, 1] }
   };
+  /** Where things are in the room for this skill, with the kitchen shared by all kitchen skills. */
   function layout(kind, id) {
     const d = H.definition(kind, id),
       key = kind === "kitchen" ? "kitchen" : id;
@@ -27,6 +28,7 @@
       ]
     };
   }
+  /** Whether `r` is a usable place in the room: [column, row, width, height] in whole cells that fit the 4 by 3 grid. */
   function bounds(r) {
     return (
       Array.isArray(r) &&
@@ -43,6 +45,7 @@
   function overlap(a, b) {
     return a[0] < b[0] + b[2] && a[0] + a[2] > b[0] && a[1] < b[1] + b[3] && a[1] + a[3] > b[1];
   }
+  /** What to animate after an accepted step: the item and where it goes from and to (picked up, put down or taken out). Null when the step was not accepted. */
   function transfer(kind, id, type, before, after, accepted) {
     if (!accepted) return null;
     const d = H.definition(kind, id);
@@ -67,6 +70,7 @@
     const i = d.items.find(x => x.id === item);
     return i ? { item, art: i.art, from, to } : null;
   }
+  /** The move from one box on screen to another: where it starts and how far it goes. Null when either box is unusable. */
   function geometry(a, b) {
     if (
       !a ||
@@ -85,6 +89,7 @@
       dy: b.y + b.height / 2 - a.y - a.height / 2
     };
   }
+  /** The line under the room: what to do next, or a calm note when paused. */
   function instruction(kind, s, h) {
     const d = H.definition(kind, s.id);
     if (s.paused) return "Take as much time as you need.";
@@ -102,6 +107,7 @@
   const kitchenRoom =
     '<rect width="800" height="440" fill="#dce9e5"/><rect y="305" width="800" height="135" fill="#d2b48b"/><g stroke="#b29a76" stroke-width="2"><path d="M0 350H800M0 395H800M120 305L70 440M280 305L255 440M440 305L440 440M600 305L625 440M760 305L810 440"/></g><g fill="#f2dfba" stroke="#a88a64" stroke-width="3"><rect x="25" y="12" width="220" height="76" rx="4"/><path d="M135 12V88"/><rect x="565" y="12" width="210" height="76" rx="4"/><path d="M670 12V88"/></g><rect x="310" y="12" width="180" height="76" rx="5" fill="#97c4d0"/><path d="M400 12V88M310 50H490" stroke="#f5f6df" stroke-width="5"/><rect x="12" y="110" width="776" height="148" rx="10" fill="#dcc19b"/><rect x="12" y="251" width="776" height="58" fill="#967652"/><path d="M205 251V309M400 251V309M595 251V309" stroke="#70583c" stroke-width="3"/><rect x="200" y="322" width="588" height="106" rx="14" fill="#ebd8b7" stroke="#a58a64" stroke-width="5"/>';
   const rooms = { laundry: "laundromat", tidy: "home", shopping: "store", travel: "bus", routine: "home" };
+  /** Sets up the room's picture: each object in its place, ready to be chosen or carried. */
   function mount(scene, kind, id) {
     const l = layout(kind, id);
     scene.classList.add("skill-room", "skill-room-" + l.key);
@@ -129,6 +135,7 @@
     }
   }
   let active = null;
+  /** Stops a carrying animation that is still running and removes the moving copy. */
   function cancel() {
     if (active) {
       const a = active;

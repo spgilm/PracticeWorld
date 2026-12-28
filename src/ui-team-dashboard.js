@@ -22,6 +22,7 @@ function exportPracticeRecord(state) {
   label.append(input);
   const status = el("p");
   status.setAttribute("role", "status");
+  /** Downloads my practice file with the team code. The code must be 2 to 16 letters, digits or hyphens. */
   const save = button(staffT("Download practice file"), () => {
     const code = input.value.trim().toUpperCase();
     if (!teamDashboard.codeOK(code)) {
@@ -84,6 +85,7 @@ function renderTeamDashboard(page, back) {
     button(staffT("Back to courses"), back)
   );
   title.focus();
+  /** Reads the chosen practice files and adds them up. Nothing is uploaded. */
   input.onchange = async () => {
     const files = Array.from(input.files);
     input.value = "";
@@ -95,6 +97,7 @@ function renderTeamDashboard(page, back) {
       return;
     }
     const records = await Promise.all(
+      /** Reads one file. Files over 64 KB or that aren't JSON are skipped. */
       files.map(async file => {
         if (file.size > 65536) return null;
         try {
@@ -163,6 +166,7 @@ function renderTeamDashboard(page, back) {
     const topics = table(
       staffT("Course coverage"),
       [staffT("Course"), staffT("People finished")],
+      /** A bar for one activity: how many people tried it. */
       counts.map(({ id, count }) => {
         const bar = el("div", undefined, "team-bar");
         const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
@@ -208,6 +212,7 @@ function renderTeamDashboard(page, back) {
     }
     tables.forEach((t, i) => nav.append(button(t.caption.textContent, () => choose(i))));
     choose(0);
+    /** Prints the team dashboard. */
     const print = button(staffT("Print team dashboard"), () => {
       const report = el("div", undefined, "team-output");
       report.append(

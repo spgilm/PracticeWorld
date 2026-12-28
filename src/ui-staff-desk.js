@@ -4,6 +4,7 @@
 function renderStaffDesk(page, back) {
   const P = staffPracticeParts,
     D = staffDesk;
+  /** The desk tasks (facts, notes and roles) as story cards. */
   function list(focus) {
     P.show(
       page,
@@ -36,6 +37,7 @@ function renderStaffDesk(page, back) {
     for (const w of ways) {
       const b = button(
         staffT(w.label),
+        /** Says whether the choice was right and why. A wrong choice can be tried again. */
         () => {
           say.textContent = (w.good ? "" : staffT("Think again.") + " ") + staffT(w.why);
           say.dataset.result = w.good ? "correct" : "retry";
@@ -69,6 +71,7 @@ function renderStaffDesk(page, back) {
       actions
     );
   }
+  /** Sorts one line at a time into its group, then shows the groups. */
   function sort(task, i) {
     if (i >= task.lines.length) return result(task, grouped(task));
     const [text, group, why] = task.lines[i];
@@ -85,6 +88,7 @@ function renderStaffDesk(page, back) {
       last: i === task.lines.length - 1
     });
   }
+  /** The sorted lines in their groups, as sections. */
   const grouped = task =>
     D.grouped(task).map(({ name, lines }) => {
       const box = el("section", undefined, "desk-group"),
@@ -106,6 +110,7 @@ function renderStaffDesk(page, back) {
     });
     return ol;
   }
+  /** Answers one step at a time, then shows the finished sheet. */
   function steps(task, i, lines) {
     if (i >= task.steps.length) return result(task, [sheet(task, lines)]);
     const s = task.steps[i];
@@ -118,6 +123,7 @@ function renderStaffDesk(page, back) {
       last: i === task.steps.length - 1
     });
   }
+  /** The end of a task: what was made, with ways to read it, print it or try again. */
   function result(task, parts) {
     const h = P.heading(task.sheet ? staffT("My handoff") : staffT(task.title)),
       actions = el("div", undefined, "day-actions");
@@ -141,6 +147,7 @@ function renderSources(page, back) {
   const P = staffPracticeParts,
     body = el("div"),
     data = staffAcademy;
+  /** A list of source links that open in a new tab. */
   const linkList = links => {
     const ul = el("ul", undefined, "academy-sources");
     for (const [title, href] of links) {
@@ -154,6 +161,7 @@ function renderSources(page, back) {
     }
     return ul;
   };
+  /** The courses and where their facts come from. */
   function courses() {
     const box = el("div");
     box.append(
@@ -176,6 +184,7 @@ function renderSources(page, back) {
     }
     return box;
   }
+  /** The state rules we could not confirm yet, state by state, with the date checked and the sources. */
   function states() {
     const box = el("div"),
       out = el("div"),
@@ -190,6 +199,7 @@ function renderSources(page, back) {
       out
     );
     Promise.all(stateRules.list.map(s => stateRules.load(s.code).then(r => [s, r])))
+      /** Lists, for each state, the rules that start with “We could not confirm”, and counts the states. */
       .then(all => {
         let n = 0;
         for (const [s, r] of all) {
@@ -216,6 +226,7 @@ function renderSources(page, back) {
       });
     return box;
   }
+  /** The staff languages: how much is translated and a sheet a reviewer can fill in. */
   function languages() {
     const box = el("div");
     box.append(
@@ -229,6 +240,7 @@ function renderSources(page, back) {
       h.lang = code;
       part.append(
         h,
+        /** Counts the lines in one language: all, missing and checked by a native speaker. */
         button(staffT("Count the lines"), async () => {
           const c = await sourcesRegister.coverage(code);
           say.textContent = staffT("Lines: {n}. Missing: {missing}. Checked by a native speaker: {done}.", {
@@ -237,6 +249,7 @@ function renderSources(page, back) {
             done: c.reviewed
           });
         }),
+        /** Saves a review sheet for one language as a CSV file. */
         button(staffT("Save a review sheet"), async () => {
           const url = URL.createObjectURL(new Blob([await sourcesRegister.sheet(code)], { type: "text/csv" })),
             a = el("a");

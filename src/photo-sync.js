@@ -119,6 +119,7 @@ const photoSync =
           if (!enabled() || !practiceSync.enabled() || !who || who.guest || !store || inDemo()) return;
           if (navigator.onLine === false) return say("You're offline. Photos will be saved when you're back online.");
           if (running) return running;
+          /** Saves new photos to the cloud and fetches ones from other devices, one run at a time. */
           running = (async () => {
             say("Saving photos…");
             try {
@@ -278,6 +279,7 @@ function photoSyncPanel(acct) {
   del.hidden = guest;
   toggle.addEventListener("change", () => photoSync.setEnabled(toggle.checked));
   let attached = false;
+  /** Updates the photo sync box when sync changes, until the box is gone. */
   const off = photoSync.onChange(s => {
     if (attached && !box.isConnected) {
       off();

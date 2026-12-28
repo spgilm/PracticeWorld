@@ -53,6 +53,7 @@
   function allowed(g, s) {
     return !!s && g.role === s.role && !s.paused;
   }
+  /** Whether the player is in `room` and next to thing `id`. */
   function adjacent(s, room, id) {
     return (
       s.id === room &&
@@ -106,6 +107,7 @@
   function relevant(g, s) {
     return tasks.filter(t => t.role === g.role && (t.source === s.id || t.dest === s.id));
   }
+  /** Whether an action is allowed now: picking up, putting down, getting back or returning a thing, with permission where needed. */
   function can(g, s, type, id) {
     if (!allowed(g, s)) return false;
     const t = task(g.role, id);

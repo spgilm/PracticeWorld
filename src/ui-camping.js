@@ -76,6 +76,7 @@ function openCamping(round) {
 
   const stars = (n, tall) =>
     [...Array(n)].map((_, i) => circle((i * 197 + 41) % 716, 12 + ((i * 83) % tall), i % 4 ? 2.5 : 4, "#fff")).join("");
+  /** A pine tree. */
   const pine = (x, y, s) =>
     place(
       x,
@@ -97,6 +98,7 @@ function openCamping(round) {
     [40, 130, 236, 330, 440, 548, 668].map((x, i) => pine(x, 232 + (i % 3) * 8, 0.92 + (i % 2) * 0.22)).join("") +
     rect(0, 262, 720, 174, "#4c5a3f") +
     `<ellipse cx="360" cy="352" rx="320" ry="62" fill="#5d6b4a"/>`;
+  /** A tent. */
   const tent = (x, y, s = 1) =>
     place(
       x,
@@ -132,6 +134,7 @@ function openCamping(round) {
     shape(`M${x - 44} 262Q${x} 246 ${x + 44} 262L${x + 50} 312Q${x} 326 ${x - 50} 312Z`, "#85476d", 4) +
     line(`M${x - 40} 280Q${x} 268 ${x + 40} 280`, gold, 5);
 
+  /** The first camping round: packing the bag at home, then the campsite with what was packed. */
   function first({ step, bag, ending }) {
     if (step === "pack") return packing({ bag });
     const has = id => bag.includes(id);
@@ -237,6 +240,7 @@ function openCamping(round) {
       (ending === "omar" ? person("Omar", 262, 339, 236) + place(294, 239, 0.54, items.light) : "")
     );
   }
+  /** A bucket of water, tipped when pouring. */
   const bucket = (x, y, pour) =>
     `<g transform="translate(${x} ${y}) rotate(${pour ? 58 : 0})">${shape("M-26 -24H26L18 28H-18Z", "#8ec3c0")}${line("M-26 -24Q0 -56 26 -24", ink, 5)}</g>` +
     (pour

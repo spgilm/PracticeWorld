@@ -176,6 +176,7 @@ const jobShadow = (() => {
       return {};
     }
   };
+  /** Saves the jobs I liked after cleaning them. Returns false when the browser won't store them. */
   const save = (storage, likes) => {
     try {
       storage.setItem(KEY, JSON.stringify(clean(likes)));

@@ -72,6 +72,7 @@ const courseScenes = (() => {
     evv: [phone, "M39 20l18 18 M57 20L39 38", "rise"],
     grief: ["M12 48h72", "M36 43V17l29-7v27 M36 43a7 5 0 1 1-1-1 M65 37a7 5 0 1 1-1-1", "rise"]
   };
+  /** Plays a course's short moving picture once, unless motion is reduced, play is simplified or the quiet space is open. */
   function play(wrap, id, choices) {
     const cue = scenes[id];
     if (

@@ -124,6 +124,7 @@ function openKits(from = "home") {
     );
     h.focus();
   }
+  /** Where this kit's facts come from, as links. */
   function sources(kit) {
     const box = el("p", "Where this comes from: ", "kit-sources");
     kit.sources.forEach(([name, url], i) => {
@@ -142,6 +143,7 @@ function openKits(from = "home") {
       text = step.ask || step.text;
     for (const choice of step.choices)
       box.append(
+        /** One choice: shows what happens next for it. */
         button(choice.label, () => {
           const next = screen(kit, kit.title);
           next.words.append(

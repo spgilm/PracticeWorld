@@ -144,6 +144,7 @@ function openPayCheckout() {
       return (
         counter +
         v.items
+          /** One item on the counter, ready to take off the order. */
           .map((id, i) => {
             const x = 258 + 182 * i;
             return (
@@ -199,6 +200,7 @@ function openPayCheckout() {
     let front = "";
     if (choosing) {
       front = v.items
+        /** One item to choose, in a row on the counter. */
         .map((id, i) => {
           const x = 258 + 182 * i;
           return (

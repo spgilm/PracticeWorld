@@ -56,6 +56,7 @@ const travelKit = (() => {
     return out;
   }
   const nextBus = (id, stop, forward, time) => departures(id, stop, forward).find(t => t >= time) ?? null;
+  /** One bus ride on route `id` from one stop to another, leaving at or after `time`, or null. */
   function leg(id, from, to, time) {
     const s = routes[id].stops,
       a = s.indexOf(from),
@@ -140,7 +141,7 @@ const travelKit = (() => {
       );
     return out;
   }
-  /** Three timetable questions with one right answer each. */
+  /** Three timetable questions: when does the next bus leave this stop? The right time comes with the buses just before and after it. */
   function quiz() {
     return [
       ["1", "home", true, 490],

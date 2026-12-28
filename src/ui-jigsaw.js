@@ -64,6 +64,7 @@ function openJigsaw() {
     urls.push(url);
     return url;
   }
+  /** Pick a picture: the built-in ones, or my own photo cut into pieces on this device. */
   function menu(focus) {
     const h = title("Pick a picture"),
       grid = el("div", undefined, "main-street-grid"),
@@ -85,6 +86,7 @@ function openJigsaw() {
     }
     file.type = "file";
     file.accept = "image/*";
+    /** Cuts the chosen photo into a puzzle. It stays on this device. */
     file.onchange = async () => {
       if (!file.files[0]) return;
       note.textContent = "Cutting your photo…";
@@ -113,6 +115,7 @@ function openJigsaw() {
     );
     if (focus) h.focus();
   }
+  /** Plays the puzzle: pick a piece from the tray, then a space on the board, by tap, keyboard or drag. */
   function play(name, url) {
     let s = J.start(Number(count), Math.floor(Math.random() * 1e6)),
       held = null;
@@ -170,6 +173,7 @@ function openJigsaw() {
       for (const b of tray.children) b.setAttribute("aria-pressed", String(Number(b.dataset.piece) === held));
       say.textContent = held === null ? "Put down." : nameOf(held) + ". Now pick a space.";
     }
+    /** Tries the held piece in a space. A wrong space says so and keeps the piece in hand. */
     function try_(space, piece = held) {
       if (piece === null) {
         say.textContent = "Pick a piece first.";
@@ -198,6 +202,7 @@ function openJigsaw() {
       }
       return true;
     }
+    /** The puzzle is done: the whole picture shows and the tray goes away. */
     function finish() {
       say.textContent = "You finished the puzzle!";
       board.classList.add("is-done");
@@ -247,6 +252,7 @@ function openJigsaw() {
         }
         b.style.transform = "translate(" + dx + "px," + dy + "px)";
       });
+      /** Ends a drag: drops the piece in the space under the finger, if any. */
       const drop = e => {
         if (!from) return;
         from = null;

@@ -70,6 +70,7 @@ const hobbyArt=(()=>{
 
  // ---- The music room ----
  const tones={C:["#e0564a",92],D:["#ee8f3c",84],E:["#e9b949",76],G:["#4fae7a",60],A:["#4f8fd0",52]};
+ /** The music room, with `notes` drawn as music notes. */
  function music({notes=[]},phase,season){
   const back=room("#4a4478","#38335f","#9a6d52","#835a42")+
    repeat(4,i=>repeat(3,j=>rect(22+i*40,26+j*40,34,34,(i+j)%2?"#5d5695":"#6a62a6",4)))+windowAt(526,30,phase,season)+
@@ -105,6 +106,7 @@ const hobbyArt=(()=>{
 
  // ---- The wardrobe ----
  const shirt=(x,color,i)=>at(x,58,line("M24 -10V-2M6 10L24 -2L42 10","#8d9aa8",3)+path("M10 8L-6 22L4 38L12 32V84H36V32L44 38L54 22L38 8Q24 22 10 8Z",color)+(i%2?rect(12,48,24,6,"#ffffff",0,see(.5)):line("M24 24V82","#ffffff",2,see(.4))));
+ /** The wardrobe, with the outfits in the colors chosen. */
  function wardrobe({outfits=["#286c62","#385a93","#85476d","#94601e"]},phase,season){
   const back=room("#e8dff0","#cbbcd9","#cfae8c","#b8946f")+windowAt(526,38,phase,season)+
    rect(20,24,266,222,"#a7774f",6)+rect(30,34,246,202,"#7d5638",3)+rect(30,48,246,7,"#d5dde4",3)+outfits.map((c,i)=>shirt(44+i*58,c,i)).join("")+rect(30,170,246,8,"#a7774f")+

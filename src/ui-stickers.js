@@ -48,6 +48,7 @@ const stickerView = (() => {
       '" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>';
     return svg;
   }
+  /** A burst of confetti on a new sticker, unless motion is reduced. */
   function confetti(card) {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches || document.body.classList.contains("reduce-motion")) return;
     const box = el("div", undefined, "sticker-confetti");
@@ -126,6 +127,7 @@ const stickerView = (() => {
     // It leaves by itself, but never while someone is pointing at it or using it.
     // A finger leaves a "hover" behind on touch screens, so pointing only counts once and only with a mouse.
     let waited = false;
+    /** Takes the sticker card away, but not while someone is pointing at it or using it. */
     const leave = () => {
       if (!card.isConnected) return;
       const pointing = !waited && matchMedia("(hover:hover)").matches && card.matches(":hover");
@@ -136,6 +138,7 @@ const stickerView = (() => {
     };
     setTimeout(leave, 9000);
   }
+  /** Counts an activity toward stickers and shows any new one earned. */
   function record(detail, type) {
     if (type === "sticker-earned") return;
     const r = B.award(state, type, detail);

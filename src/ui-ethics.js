@@ -5,6 +5,7 @@ function renderEthics(page, back, openCourse) {
       stopSpeech();
       page.replaceChildren(...nodes);
     };
+  /** The ethics code: its parts as a list to open. */
   function list(from) {
     const heading = el("h3", staffT("Ethics code"));
     heading.tabIndex = -1;
@@ -37,6 +38,7 @@ function renderEthics(page, back, openCourse) {
     );
     ((from && parts.querySelector('[data-part="' + from + '"]')) || heading).focus();
   }
+  /** One part of the ethics code: what it is about, a What would you do? question, the courses that practice it, and previous and next. */
   function one(p) {
     const at = X.parts.indexOf(p),
       heading = el("h3", staffT(p.name));

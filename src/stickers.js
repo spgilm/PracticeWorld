@@ -235,6 +235,7 @@ const stickerBook = (() => {
       }
     return out;
   }
+  /** Whether an event earns a sticker under this rule: the right event, id and group, and enough of them when the rule counts. */
   const matches = (rule, type, detail, seen) => {
     if (rule.event !== type) return false;
     if (rule.id && rule.id !== detail.id) return false;

@@ -7,6 +7,7 @@ const letMeTryTrip = (() => {
   const rounds = ["The tight jar", "Someone takes my arm", "Just one bag"];
   const start = (round = 0) => ({ round, step: ["jar", "arm", "bags"][round] });
 
+  /** What happens at each step of the trip: the words, the choices and what someone asks or says. */
   function view({ step, how, ending }) {
     switch (step) {
       case "jar":

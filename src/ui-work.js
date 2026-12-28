@@ -166,6 +166,7 @@ function openResume() {
   const steps = [
     [
       "Your name (optional)",
+      /** The name and contact step. Every box is optional. */
       () => {
         const box = el("div");
         const name = el("input");
@@ -216,6 +217,7 @@ function openResume() {
     ],
     [
       "Experience",
+      /** The work and volunteering step: what is listed so far, each with Remove, and a form to add one. */
       () => {
         const box = el("div");
         for (const [i, e] of r.experience.entries())
@@ -508,6 +510,7 @@ function openWorkday() {
       const fb = el("p", undefined, "lesson-feedback");
       fb.setAttribute("role", "status");
       const choices = el("div", undefined, "lesson-choices");
+      /** One choice in a step of the work day. Choosing it shows what happens. */
       st.choices.forEach((c, k) =>
         choices.append(
           button(

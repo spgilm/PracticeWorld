@@ -42,6 +42,7 @@ const interviewClips = (() => {
     ).find(can) || "";
   const time = s => Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0");
   let opened = null;
+  /** The recordings database, opened once. Without IndexedDB it rejects. */
   const db = () =>
     globalThis.indexedDB
       ? (opened ||= new Promise((res, rej) => {
@@ -54,6 +55,7 @@ const interviewClips = (() => {
           };
         }))
       : Promise.reject(new Error("Recordings can’t be kept in this browser."));
+  /** Runs `run` in a transaction on the recordings and resolves with its result. */
   const tx = (mode, run) =>
     db().then(
       d =>
@@ -73,6 +75,7 @@ const interviewClips = (() => {
     for (const id of gone) await remove(id);
     return all.filter(c => !gone.includes(c.id));
   }
+  /** Saves a recording if there is room. A full store throws a message to show. */
   async function add(clip) {
     const room = fits(clip.blob.size, await list());
     if (!room.ok) throw new Error(room.message);

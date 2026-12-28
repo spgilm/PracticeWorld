@@ -16,6 +16,7 @@ const powerOutTrip = (() => {
     }
   };
 
+  /** What happens at each step of the trip: the words, the choices and what someone asks or says. */
   function view({ step, how, ending }) {
     switch (step) {
       case "dark":

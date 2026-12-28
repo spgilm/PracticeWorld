@@ -140,6 +140,7 @@ function openFairDay(round) {
         rect(x + 26, 264 - ((i * 23) % 50), 10, 12, paper)
     )
     .join("");
+  /** The view from the top of the Ferris wheel: sky, town and the person's ending there. */
   const high = ending =>
     rect(0, 0, 720, 436, "#bfe3ea") +
     circle(630, 64, 34, "#fff1c4") +
@@ -170,6 +171,7 @@ function openFairDay(round) {
   const tickets = n => [...Array(n)].map((_, i) => ticket(8 + i * 74, 10)).join("");
   const can = (x, y, tilt = 0) =>
     `<g transform="rotate(${tilt} ${x + 19} ${y + 24})">${rect(x, y, 38, 48, ink, 6)}${rect(x + 4, y + 4, 30, 40, "#c9d3da", 4)}${rect(x + 4, y + 16, 30, 15, red)}</g>`;
+  /** A teddy bear prize. */
   const bear = (x, y, s) =>
     place(
       x,
@@ -188,6 +190,7 @@ function openFairDay(round) {
         circle(12, -28, 4, ink) +
         circle(0, -16, 5, ink)
     );
+  /** A kite prize. */
   const kite = (x, y, s) =>
     place(
       x,
@@ -198,6 +201,7 @@ function openFairDay(round) {
         line("M0 62q-18 14 0 28t0 28", ink, 5) +
         path("M-14 84l14 8 14-8v16l-14-8-14 8Z", gold, 3)
     );
+  /** A cup of lemonade. */
   const lemonade = (x, y, s) =>
     place(
       x,
@@ -209,6 +213,7 @@ function openFairDay(round) {
         circle(-6, 4, 13, paper) +
         circle(-6, 4, 9, gold)
     );
+  /** A bag of popcorn. */
   const popcorn = (x, y, s) =>
     place(
       x,

@@ -10,6 +10,7 @@ const teamDashboard = (() => {
     /^\d{4}-\d{2}-\d{2}$/.test(day) &&
     Number.isFinite(Date.parse(day)) &&
     new Date(day).toISOString().slice(0, 10) === day;
+  /** One imported practice file made safe, or null when it isn’t one. Unknown courses are dropped. */
   function clean(record, catalog) {
     if (
       record?.format !== format ||
@@ -33,6 +34,7 @@ const teamDashboard = (() => {
     history.sort((a, b) => a.date.localeCompare(b.date));
     return { format, code: record.code, created: record.created, state: record.state, courses, history: history.slice(-historyLimit) };
   }
+  /** Adds up practice files: the newest file for each code counts, and it reports how many were rejected, repeated or named unknown courses. */
   function combine(inputs, catalog) {
     const latest = new Map();
     let rejected = 0,
@@ -59,6 +61,7 @@ const teamDashboard = (() => {
       ["DEMO-A", "MA", ["reporting", "communication", "privacy"]],
       ["DEMO-B", "RI", ["communication", "evv"]],
       ["DEMO-C", "NY", ["seizure", "privacy", "sensory", "evv"]]
+      /** One fictional example file. */
     ].map(([code, state, courses], i) => ({
       format,
       code,

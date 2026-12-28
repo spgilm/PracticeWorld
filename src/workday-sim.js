@@ -27,6 +27,7 @@ const workdaySim = (() => {
         ["Start working right away", "Check my phone in the break room"],
         "Clocking in makes sure you get paid."
       ),
+      /** One step for each of the four tasks from the job track. */
       ...tasks.map((t, i) =>
         step(
           "task",

@@ -35,6 +35,7 @@
    */
   function visibilitySnapshot(parent, allowed) {
     const cache = new WeakMap();
+    /** Whether a node can be seen, remembering the answer for nodes already checked in this pass. */
     return function visible(node) {
       if (!node) return false;
       const pending = [];

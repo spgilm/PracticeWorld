@@ -1,6 +1,7 @@
 /** job-site.js — A pretend job site: search, read, apply and hear back (roadmap item 165). Every business is made up and nothing is sent. */
 const jobSite = (() => {
   "use strict";
+  /** One job listing, frozen: the title, place, distance, hours, type, pay, what it is, what it needs and what the employer asks and says. */
   const j = (id, title, place, miles, when, type, pay, about, needs, asks, reply) =>
     Object.freeze({
       id,

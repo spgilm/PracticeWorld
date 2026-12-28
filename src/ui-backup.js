@@ -15,6 +15,7 @@ function openBackup() {
   // Everything, or only some kinds. Nothing leaves this browser that isn't ticked (item 463).
   const here = savedThings.look(localStorage),
     choose = el("details", undefined, "backup-choose"),
+    /** A checkbox for one kind of saved thing, with its size. All are ticked to start. */
     ticks = here.map(({ kind, size }) => {
       const box = el("input"),
         label = el("label");
@@ -70,6 +71,7 @@ function openBackup() {
     }
     return list;
   };
+  /** Reads a chosen backup file, checks it, and asks before anything here is replaced. */
   pick.addEventListener("change", async () => {
     confirm.replaceChildren();
     const file = pick.files && pick.files[0];

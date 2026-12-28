@@ -31,6 +31,7 @@ const svgNode = (tag, attrs = {}, html = "") => {
 };
 /** Where the player stands on the street, kept while the page is open. */
 let streetState = null;
+/** Walk down Main Street: one block at a time, with doors to go in, people outside and a clue game. */
 function openStreet(at) {
   const S = townStreet,
     dialog = dayWorkspace.open("Walk down Main Street"),
@@ -50,6 +51,7 @@ function openStreet(at) {
     trail = null;
   const hunt = el("div", undefined, "street-clue");
   hunt.setAttribute("role", "status");
+  /** The next clue of the street hunt, or a note when the last one is found. */
   function clue() {
     if (!trail) return hunt.replaceChildren();
     if (!trail.length) {
@@ -106,6 +108,7 @@ function openStreet(at) {
     return p.innerHTML;
   };
   const drawn = new Set();
+  /** Draws one block's shops and people the first time it comes into view. */
   function block(b) {
     if (drawn.has(b)) return;
     drawn.add(b);
@@ -125,6 +128,7 @@ function openStreet(at) {
     me.style.transform = "translateX(" + (S.xOf(streetState.at) - cam - 34) + "px)";
   };
   me.innerHTML = '<g transform="translate(0 132) scale(.27)">' + body("Player", packed || undefined) + "</g>";
+  /** Moves along the street and says what is here now. */
   function step(change, focus) {
     const old = streetState.at;
     streetState = { ...change(streetState), packed };
@@ -140,6 +144,7 @@ function openStreet(at) {
   }
   const left = button("Walk left", () => step(s => S.walk(s, -1)), "street-step"),
     right = button("Walk right", () => step(s => S.walk(s, 1)), "street-step");
+  /** What is at the current door: the place, whether it is open, who is there and who is nearby. */
   function draw() {
     const door = S.doors[streetState.at],
       open = townPeople.isOpen(door.id, now.phase),
@@ -287,6 +292,7 @@ function openTownMap(from) {
         .map(e => e.id)
     ),
     phase = practiceSky.now().phase;
+  /** The roads between the places on the map, as SVG lines. */
   function roads() {
     const at = i => {
         const p = M.place(i);
@@ -337,6 +343,7 @@ function openTownMap(from) {
         .join("")
     );
   }
+  /** The town map: a pin for each place and the same places as a list. */
   function map(focus) {
     const box = el("div", undefined, "map-picture"),
       svg = svgNode("svg", { viewBox: "0 0 720 480", preserveAspectRatio: "none", "aria-hidden": "true" }, roads()),
@@ -344,6 +351,7 @@ function openTownMap(from) {
       h = el("h3", "Where do you want to go?");
     h.tabIndex = -1;
     box.append(svg);
+    /** One map pin, placed by the place's position. */
     S.doors.forEach((d, i) => {
       const p = M.place(i),
         b = button("", () => card(d.id), "map-pin");
@@ -367,6 +375,7 @@ function openTownMap(from) {
     words.append(el("h4", "The same places as a list"), list);
     ((focus && box.querySelector('[data-pin="' + focus + '"]')) || h).focus();
   }
+  /** A place's card: who is there now, how many stories it has, and ways to get there. */
   function card(id) {
     const h = el("h3", M.nameOf(id)),
       who = townPeople.at(id, phase),
@@ -391,6 +400,7 @@ function openTownMap(from) {
     );
     h.focus();
   }
+  /** Goes to a place the chosen way. Walking opens the street with directions; the bus shows its steps before going in. */
   function go(way, id) {
     if (way === "walk") {
       dialog.close();
@@ -433,6 +443,7 @@ function openMapApp(from = "home", to) {
   dialog.classList.add("lessons", "map-app");
   dialog.append(page);
   let shared = false;
+  /** Type a place to find it, with matches listed as buttons. */
   function pick() {
     const h = el("h3", "Where to?"),
       input = el("input"),
@@ -454,6 +465,7 @@ function openMapApp(from = "home", to) {
     page.replaceChildren(h, el("p", "You are at " + M.the(from) + "."), label, found);
     h.focus();
   }
+  /** The route as a line on the map, with a dot for where the person is. */
   function line(path, at) {
     const pts = path.map(id => {
         const p = M.place(M.index(id));
@@ -484,6 +496,7 @@ function openMapApp(from = "home", to) {
         '" r="12" fill="#2f80ed" stroke="#fff" stroke-width="4"/>'
     );
   }
+  /** Follow directions one turn at a time. Once, a wrong turn may happen to practice getting back. */
   function follow(goal, begin = from, mayTurn = true) {
     let steps = M.directions(begin, goal),
       at = 0,
@@ -542,6 +555,7 @@ function openMapApp(from = "home", to) {
     };
     show();
   }
+  /** Off the route: stop and look at the map, ask someone the way, or keep going and see the dot get farther away. */
   function lost(goal, wrong) {
     const h = el("h3", "The blue dot left the line"),
       say = el("p", undefined, "task-say"),
@@ -601,6 +615,7 @@ function openRideBooking() {
     arrive = 600,
     home = null,
     needs = [];
+  /** Book a ride: where, when to be there, a ride home or none, and what I need. It says no van will come. */
   function form() {
     const h = el("h3", "Where are you going?"),
       to = el("select"),
@@ -655,6 +670,7 @@ function openRideBooking() {
     );
     h.focus();
   }
+  /** The names of the chosen needs, in order. */
   const named = list =>
     list
       .map(n =>

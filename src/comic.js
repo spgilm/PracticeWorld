@@ -85,6 +85,7 @@ const comicKit = (() => {
     ["guitar", "Play a guitar", "🎸"],
     ["umbrella", "Hold an umbrella", "☂️"]
   ]);
+  /** A line of text made safe and cut to `max`; anything that isn't text becomes empty. */
   const line = (v, max) =>
     typeof v === "string"
       ? v
@@ -100,6 +101,7 @@ const comicKit = (() => {
   /** Any saved or shared value made safe, or null when there is no comic in it. */
   function clean(raw) {
     if (!raw || typeof raw !== "object" || !Array.isArray(raw.boxes) || !raw.boxes.length) return null;
+    /** One panel made safe: a known place, short text and known people. */
     const tidy = b => ({
       place: one(b?.place, places, "home"),
       text: line(b?.text, LINE),
@@ -201,6 +203,7 @@ const comicKit = (() => {
       return [];
     }
   };
+  /** Saves my comics after cleaning them. Returns false when the browser won't store them. */
   const save = (storage, list) => {
     try {
       storage.setItem(KEY, JSON.stringify(cleanAll(list)));

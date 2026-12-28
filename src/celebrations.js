@@ -140,6 +140,7 @@ const celebrations = (() => {
   }
   /** A string of shapes across the top of a 720 by 400 scene. Only fixed shapes and colors are used. */
   function art(item) {
+    /** The decoration for this item in the given color: a balloon, a lantern, a moon, a flag, a cup and more. */
     const one = color =>
       ({
         balloon: `<path d="M0 34V8" stroke="#33465c" stroke-width="1.5"/><ellipse cx="0" cy="-8" rx="13" ry="16" fill="${color}"/><path d="M-4 8h8l-4 -5Z" fill="${color}"/>`,

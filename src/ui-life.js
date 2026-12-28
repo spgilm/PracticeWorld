@@ -19,6 +19,7 @@ function openLifePractice(role, place) {
   focusTitle();
 }
 
+/** Draws the life practice: who I am talking to, what they said, my choices or my own words, and the tools. */
 function renderLife() {
   const e = contextPlay.current(life),
     p = panel(life.role === "staff" ? "Staff simulator" : "Life practice");
@@ -79,6 +80,7 @@ function renderLife() {
     );
     return;
   }
+  /** Sends my answer (a choice or my own words) and shows the reply. */
   function send(value, method, preserveDraft = false) {
     try {
       stopSpeech();
@@ -116,6 +118,7 @@ function renderLife() {
   if (lifeMethod === "choice") {
     p.append(el("h3", "What would you like to say?"));
     const choices = el("div", undefined, "visual-choices");
+    /** One choice, with a button to hear it before choosing. */
     contextPlay.options(life).forEach((opt, i) => {
       const row = el("div", undefined, "spoken-choice"),
         hear = button("Hear choice " + (i + 1), () => globalThis.practiceAudio.readAuthored(opt), "choice-audio");

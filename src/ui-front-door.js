@@ -75,6 +75,7 @@ function openFrontDoor() {
       localStorage.setItem(frontDoor.KEY, id);
     } catch {}
   }
+  /** Remembers the choice made at the front door and goes on. A first visit asks two setup questions, which can be skipped. */
   function choose(id) {
     remember(id);
     dialog.close();

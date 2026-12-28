@@ -52,6 +52,7 @@ function openWhosPlaying() {
   nameLabel.append(name);
   const pics = el("fieldset", undefined, "player-pictures");
   pics.append(el("legend", "Pick a picture"));
+  /** A radio button for one profile picture. */
   P.pictures.forEach((pic, i) => {
     const l = el("label", undefined, "player-pic"),
       r = el("input");

@@ -24,6 +24,7 @@ const playCorner = (() => {
   }
   /** Up to eight tiles someone put first, in their own order. Each player has their own (item 319). */
   const FAVORITES = "practiceworld.my-tiles.v1";
+  /** My favorite play tiles, saved on this device, or none. */
   const favorites = () => {
     try {
       const v = JSON.parse(localStorage.getItem(FAVORITES) || "[]");

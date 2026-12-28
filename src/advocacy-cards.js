@@ -45,6 +45,7 @@ const advocacyCards = (() => {
     c("proud", "I can do this.", "💪", "about")
   ]);
   const KEY = "practiceworld.advocacy.v1";
+  /** My favorite cards, saved on this device, or none. */
   const loadFavorites = () => {
     try {
       const v = JSON.parse(localStorage.getItem(KEY) || "[]");

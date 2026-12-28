@@ -4,6 +4,7 @@
  * Every scam has a safe ending that says to hang up or not tap links, and to tell someone you trust.
  */
 const phoneSims = (() => {
+  /** One line of a phone call: who speaks, what they say, my choices and the cue to answer. */
   const line = (speaker, text, choices, cue = "Your turn") => ({
     speaker,
     text,

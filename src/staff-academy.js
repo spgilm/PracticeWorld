@@ -84,6 +84,7 @@ const staffAcademy = (() => {
       const k = i % options.length;
       return [prompt, [...options.slice(k), ...options.slice(0, k)], (correct - k + options.length) % options.length, why];
     });
+  /** Adds one course: its title, scene, summary, key points, the state rule it uses, its story, check questions and sources. */
   function course(id, title, setting, cast, summary, points, rule, story, check, refs = []) {
     courses.push({
       id,

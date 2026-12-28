@@ -9,6 +9,7 @@
   function frequency(action) {
     return Object.hasOwn(frequencies, action) ? frequencies[action] : null;
   }
+  /** A player for the short sounds of hands-on skills. It respects the sound setting and says when sound can't start. */
   function player(factory, enabled = () => true, notify = () => {}) {
     let context = null,
       active = null,
@@ -23,6 +24,7 @@
         active = null;
       }
     }
+    /** Plays the sound for one action, if sound is on. */
     function play(action) {
       const f = frequency(action);
       if (!f || !enabled()) return false;
@@ -34,6 +36,7 @@
           notify("Sound effects are unavailable in this browser.");
           return false;
         }
+        /** Plays the tone once the audio is running. A newer sound cancels this one. */
         function cue() {
           if (owner !== generation || !enabled()) return false;
           if (context.state !== "running") {

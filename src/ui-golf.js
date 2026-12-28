@@ -89,6 +89,7 @@ const golfGame = (() => {
     `<path d="M${x} ${y}V${y - 54}" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/><path d="M${x + 2} ${y - 54}L${x + 34} ${y - 43}L${x + 2} ${y - 31}Z" fill="#d9432f"/>`;
   const ballArt = `<ellipse cx="2" cy="4" rx="${R.BALL}" ry="${R.BALL - 1}" fill="#000000" opacity=".25"/><circle r="${R.BALL}" fill="#ffffff" stroke="#8d9aa8" stroke-width="1.2"/><circle cx="-2.5" cy="-2.5" r="1.3" fill="#c3ccd4"/><circle cx="2.4" cy="-1.4" r="1.3" fill="#c3ccd4"/><circle cx="-.2" cy="2.8" r="1.3" fill="#c3ccd4"/>`;
 
+  /** Miniature golf: aim, choose how hard, putt, and count the hits on each hole. */
   function open() {
     const { dialog, stage, side, keys, tell } = hobbyPlay.open("Miniature golf", "golf-play");
     let aim = 0,
@@ -131,6 +132,7 @@ const golfGame = (() => {
         r.path.length,
         Math.min(2600, 260 + r.path.length * 14),
         i => place(r.path[i]),
+        /** The ball has stopped: in the hole, back after a splash, or how far it is now. */
         () => {
           rolling = false;
           if (r.in) return win();
@@ -146,6 +148,7 @@ const golfGame = (() => {
         }
       );
     }
+    /** The hole is done: the number of hits, and on to the next hole. */
     function win() {
       finished = true;
       wantsHint = false;
@@ -226,6 +229,7 @@ const golfGame = (() => {
       side.querySelector("h3").focus();
       dialog.scrollTop = 0;
     }
+    /** Draws the hole, the ball and the aiming line. */
     function draw() {
       const h = hole();
       art = hobbyPlay.picture(

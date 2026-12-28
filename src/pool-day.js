@@ -18,6 +18,7 @@ const poolDayTrip = (() => {
     lift: { steps: "Sofia can’t use the steps. A public pool needs a lift or a slope, and it should be ready while the pool is open." }
   };
 
+  /** What happens at each step of the trip: the words, the choices and what someone asks or says. */
   function view({ step, how, ending }) {
     switch (step) {
       case "change":

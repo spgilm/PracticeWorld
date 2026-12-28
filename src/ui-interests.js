@@ -4,6 +4,7 @@ function openInterests() {
   dialog.classList.add("interests");
   dialog.append(el("p", "Pick the things you like. Stories, games and suggestions that fit move to the top.", "vs-note"));
   const grid = el("div", undefined, "goal-grid");
+  /** Draws the interest buttons, pressed for the ones chosen. */
   const draw = () => {
     const chosen = interestTags.load();
     grid.replaceChildren(
@@ -83,6 +84,7 @@ function openPickForMe() {
   dialog.append(page);
   const all = suggestionCandidates().filter(c => c.open);
   let last = null;
+  /** Shows one suggestion, different from the last, with another and go. */
   (function draw(focus) {
     const pick = S.shuffle(all, last),
       h = el("h3", "How about this?");
@@ -105,6 +107,7 @@ function openPickForMe() {
     if (focus) h.focus();
   })();
 }
+/** Today's suggestion card on the home page, unless it is turned off. Null when there is nothing to show. */
 function suggestionCard() {
   const S = todaySuggestion,
     key = activityLog.dayKey(new Date());
@@ -122,6 +125,7 @@ function suggestionCard() {
   const box = el("section", undefined, "try-today");
   box.dataset.catalog = "try-today";
   box.setAttribute("aria-label", "Try this today");
+  /** Draws today's pick with go and not today. With nothing left to suggest, the card goes away. */
   const draw = () => {
     const pick = S.pick(suggestionCandidates(), key, { dismissed: state.dismissed, interests: interestTags.load() });
     if (!pick) {

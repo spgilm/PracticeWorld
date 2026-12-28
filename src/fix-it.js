@@ -310,6 +310,7 @@ const fixIt = (() => {
     const ask = () => choice("Ask for help now", "You do not have to try every step before asking for help.", "help");
     const routes = alternatives[problem.id] || [];
     for (const [index, [text, pic]] of problem.steps.entries()) {
+      /** The two answers for a step: it worked, or it didn't. */
       const choices = [true, false].map(fixed => {
         const result = answer(problem, index, fixed);
         return choice(

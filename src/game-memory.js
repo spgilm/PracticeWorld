@@ -16,6 +16,7 @@ const memoryGame = (() => {
     ["sound", "Music"]
   ]);
   const sizes = Object.freeze([6, 8, 12]);
+  /** A random number maker that gives the same numbers for the same seed. */
   function rng(seed) {
     let a = seed >>> 0;
     return () => {
@@ -26,6 +27,7 @@ const memoryGame = (() => {
       return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
     };
   }
+  /** The list in a random order, using `random`. */
   function shuffle(list, random) {
     const out = [...list];
     for (let i = out.length - 1; i > 0; i--) {

@@ -178,6 +178,7 @@ const practiceSync =
           if (inDemo()) return set("off", "Sync is paused in demo mode.");
           if (navigator.onLine === false) return set("offline", "You're offline. Changes will sync when you're back online.");
           if (running) return running;
+          /** Sends my changes and fetches newer ones from other devices, one run at a time, then says how it went. */
           running = (async () => {
             set("syncing");
             try {

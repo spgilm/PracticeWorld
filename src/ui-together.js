@@ -29,6 +29,7 @@ function openTogether(which) {
     ["cafe", "Café for two", "☕"],
     ["ask", "Questions to ask", "💬"]
   ];
+  /** Who is playing: two optional names, then the games to play together. */
   function menu(focus) {
     clearTimeout(wait);
     const h = title("Who is playing?"),
@@ -42,6 +43,7 @@ function openTogether(which) {
         }
       ),
       fields = el("div", undefined, "day-actions");
+    /** An optional name box for one player. */
     names.forEach((n, i) => {
       const input = el("input"),
         l = el("label", i ? "Second name (optional)" : "First name (optional)", "vs-field");

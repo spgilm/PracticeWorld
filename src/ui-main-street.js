@@ -3,6 +3,7 @@ function openMainStreet() {
   const dialog = dayWorkspace.open("Main Street");
   dialog.classList.add("lessons", "main-street");
   dialog.addEventListener("close", stopSpeech, { once: true });
+  /** Buttons to walk down the street or open the map. */
   dialog.append(
     el("p", "Fourteen places in town. Pick one to visit, or walk there.", "vs-note"),
     (() => {
@@ -36,6 +37,7 @@ function openMainStreet() {
   }
   dialog.append(grid);
 }
+/** Opens one town place: its scene, a line remembered from an earlier story, who is here, Gus’s tip and ways to practice. */
 function openTownPlace(id) {
   const place = townPlaces.find(id);
   if (!place) return;
@@ -56,6 +58,7 @@ function openTownPlace(id) {
   dialog.append(page);
   // After the window opens, so a new sticker shows on it and not behind it.
   globalThis.practiceEvents?.emit("place-visited", { id: place.id });
+  /** The place’s front page, drawn again when coming back from one of its stories. */
   function home() {
     const { scene, words } = storySpread(page);
     scene.append(sceneWithPeople(place.setting, "role-scene", place.cast), photoPack.figure(place.setting));
@@ -73,6 +76,7 @@ function openTownPlace(id) {
       list.append(
         button(
           s.title,
+          /** Starts one of the place's stories. */
           () =>
             storyPacks.start(
               s.id,

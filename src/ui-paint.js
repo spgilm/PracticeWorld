@@ -23,6 +23,7 @@ function openPaint() {
     s.innerHTML = P.draw(doc);
     return s;
   };
+  /** What will you make: blank pages and pictures to color, and my saved pictures. */
   function gallery(focus) {
     const kept = P.load(localStorage),
       h = title("What will you make?"),
@@ -66,6 +67,7 @@ function openPaint() {
     );
     if (focus) h.focus();
   }
+  /** The painting screen: tools, colors, undo and save, by touch, mouse, keyboard or buttons. */
   function paint(doc, id) {
     const byButtons = pressedBy.buttons();
     let h = P.open(doc),
@@ -213,6 +215,7 @@ function openPaint() {
     ])
       pad.append(button(words, () => step(dx, dy), cls));
     pad.append(button("Put it here", here, "vs-primary is-mid"));
+    /** Arrow keys move the brush when painting with buttons; otherwise they scroll as usual. */
     dialog.onkeydown = e => {
       const d = { ArrowUp: [0, -20], ArrowDown: [0, 20], ArrowLeft: [-20, 0], ArrowRight: [20, 0] }[e.key];
       // The arrows scroll the page, unless someone paints with buttons.

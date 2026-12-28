@@ -15,6 +15,7 @@ const together = (() => {
       return -1;
     };
     const moves = s => (s.won ? [] : Array.from({ length: W }, (_, c) => c).filter(c => row(s, c) >= 0));
+    /** The four in a row through cell r, c for player p, or null. */
     function lineAt(cells, r, c, p) {
       for (const [dr, dc] of [
         [0, 1],
@@ -34,6 +35,7 @@ const together = (() => {
       }
       return null;
     }
+    /** Drops a piece in column c. A full column or a finished game changes nothing. */
     function play(s, c) {
       const r = s.won ? -1 : row(s, c);
       if (r < 0) return s;
@@ -73,6 +75,7 @@ const together = (() => {
       inside = (r, c) => r >= 0 && r < N && c >= 0 && c < N,
       side = v => (v === 0 ? 0 : v % 2 ? 1 : 2),
       king = v => v > 2;
+    /** A new checkers board: each side's pieces on the dark squares of its three rows. */
     const start = () => ({
       cells: Array.from({ length: 64 }, (_, i) => {
         const r = Math.floor(i / N),
@@ -83,6 +86,7 @@ const together = (() => {
       must: null,
       quiet: 0
     });
+    /** The moves a piece can make from cell i: steps, or jumps when it must jump again. */
     function from(s, i) {
       const v = s.cells[i];
       if (side(v) !== s.turn || (s.must !== null && s.must !== i)) return [];
@@ -103,6 +107,7 @@ const together = (() => {
       return [...jumps, ...steps];
     }
     const moves = s => s.cells.flatMap((_, i) => from(s, i));
+    /** Makes a move, takes a jumped piece, crowns a king and passes the turn unless another jump is possible. */
     function play(s, m) {
       const ok = from(s, m.from).find(x => x.to === m.to);
       if (!ok) return s;
@@ -123,6 +128,7 @@ const together = (() => {
     const count = (s, p) => s.cells.filter(v => side(v) === p).length;
     /** 0 while playing, 1 or 2 for who won, 3 for a tie after 40 quiet moves. */
     const result = s => (!moves(s).length ? other(s.turn) : s.quiet >= 40 ? 3 : 0);
+    /** The robot's move: a jump if it can, then a crowning, otherwise any move. */
     function think(s, random = Math.random) {
       const all = moves(s),
         jumps = all.filter(m => m.took !== null),
@@ -149,6 +155,7 @@ const together = (() => {
       ["Book", "📕"],
       ["Cup", "☕"]
     ]);
+    /** A new memory game: `count` pairs of pictures, shuffled. */
     function start(count = 6, random = Math.random) {
       const set = [...pics].sort(() => random() - 0.5).slice(0, count),
         cards = [...set, ...set].map(([name, pic]) => ({ name, pic }));

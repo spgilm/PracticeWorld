@@ -56,6 +56,7 @@ const quietSpace = (() => {
       }));
     }
     if (kind === "lights")
+      /** Lights: soft circles that drift and breathe. */
       return Array.from({ length: 14 }, (_, i) => ({
         type: "circle",
         x: 6 + steady(i, 1) * 88 + Math.sin(t * 0.16 + i) * 5,
@@ -72,6 +73,7 @@ const quietSpace = (() => {
       });
     if (kind === "fish")
       return [
+        /** Fish: six fish swimming one way or the other. */
         ...Array.from({ length: 6 }, (_, i) => {
           const way = i % 2 ? 1 : -1,
             x = wrap(steady(i, 1) * 120 + way * t * (1.6 + steady(i, 2) * 1.6), 124) - 12;
@@ -85,6 +87,7 @@ const quietSpace = (() => {
             alpha: 1
           };
         }),
+        /** Fish: bubbles rising. */
         ...Array.from({ length: 9 }, (_, i) => ({
           type: "circle",
           x: 10 + steady(i, 4) * 80 + Math.sin(t * 0.6 + i) * 0.8,
@@ -95,6 +98,7 @@ const quietSpace = (() => {
         }))
       ];
     if (kind === "stars")
+      /** Stars: sixty dots that drift slowly. */
       return Array.from({ length: 60 }, (_, i) => ({
         type: "circle",
         x: wrap(steady(i, 1) * 104 + t * 0.18, 104) - 2,
@@ -104,6 +108,7 @@ const quietSpace = (() => {
         alpha: 0.85
       }));
     if (kind === "leaves")
+      /** Leaves: twelve leaves falling and swaying. */
       return Array.from({ length: 12 }, (_, i) => ({
         type: "leaf",
         x: 8 + steady(i, 1) * 84 + Math.sin(t * 0.45 + i * 1.7) * 6,
@@ -114,6 +119,7 @@ const quietSpace = (() => {
         alpha: 0.95
       }));
     if (kind === "waves")
+      /** Waves: three lines that rise and fall. */
       return [0, 1, 2].map(i => ({
         type: "wave",
         points: Array.from({ length: 26 }, (_, k) => [

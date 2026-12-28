@@ -130,6 +130,7 @@ const searchIndex = (() => {
     bigger: ["larger", "text"],
     font: ["text", "font"]
   });
+  /** Text for matching: lower case, without accents or punctuation. */
   const plain = text =>
     String(text ?? "")
       .normalize("NFD")
@@ -153,6 +154,7 @@ const searchIndex = (() => {
   }
   /** Prepares entries once: {type,id,title,words,...} plus their split words. */
   const prepare = entries => entries.map((e, at) => ({ entry: e, at, title: split(e.title), words: split(e.words) }));
+  /** How well one word matches an item: a whole title word scores most, then the start of one, then other words and their synonyms. */
   function worth(word, item) {
     if (item.title.includes(word)) return 10;
     if (item.title.some(t => t.startsWith(word))) return word.length > 1 ? 7 : 3;

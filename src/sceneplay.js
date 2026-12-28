@@ -21,6 +21,7 @@
     const t = target(s, id);
     return t ? { spatial: S.approach(s, id), selection: { role: s.role, room: s.id, id } } : { spatial: s, selection: null };
   }
+  /** What can be done with the chosen thing or person here, or null when nothing can. */
   function describe(g, s, selection) {
     if (!g || !s || !selection || s.paused || g.role !== s.role || selection.role !== s.role || selection.room !== s.id) return null;
     const t = target(s, selection.id);
@@ -48,6 +49,7 @@
     }
     return { name: t.name, kind: t.kind, near, actions };
   }
+  /** Does an action from the chosen thing's list. Anything not on the list changes nothing. */
   function dispatch(g, s, selection, type, id) {
     const view = describe(g, s, selection);
     if (!view || !view.actions.some(a => a.type === type && a.id === id)) return { game: g, spatial: s, accepted: false };

@@ -8,6 +8,7 @@ function openSurprise() {
   dialog.append(page);
   dialog.addEventListener("close", stopSpeech, { once: true });
   const dayName = d => d.toLocaleDateString("en-US", { weekday: "long" });
+  /** One day's surprise: what it is, with the days before and after. */
   function show(at, focus) {
     const { date, item } = week[at],
       h = el("h3", D.names[item.kind]),

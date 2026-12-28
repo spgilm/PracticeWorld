@@ -59,6 +59,7 @@ function renderCafePlay() {
     render();
     focusTitle();
   };
+  /** Does one cafe action and redraws, keeping focus on the same button. */
   const act = (type, extra = {}) => {
     const before = document.activeElement?.getAttribute("data-cafe-action");
     cafeGame = cafePlay.transition(cafeGame, { type, ...extra });
@@ -110,6 +111,7 @@ function renderCafePlay() {
   );
   summary.setAttribute("role", "status");
   const board = el("div", undefined, "cafe-ingredient-grid");
+  /** A button for one ingredient with its picture. */
   const add = (id, label, fn) => {
     const b = button(label, fn, "world-tile cafe-ingredient tone-" + ["sun", "mint", "sky", "rose", "lilac"][board.children.length % 5]);
     b.prepend(foodArt(id));
@@ -146,6 +148,7 @@ function renderCafePlay() {
   const collection = el("section", undefined, "cafe-servings");
   collection.append(el("h3", "Snacks you made"));
   if (!cafeGame.served.length) collection.append(el("p", "Your creations will appear here."));
+  /** One served item with its picture and what it was. */
   cafeGame.served.forEach((item, index) => {
     const card = el("div", undefined, "cafe-serving");
     const art = el("div", undefined, "cafe-serving-art");

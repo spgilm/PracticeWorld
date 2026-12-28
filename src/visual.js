@@ -39,6 +39,7 @@
   function icon(id) {
     return Object.hasOwn(icons, id) ? icons[id] : "";
   }
+  /** A picture for an action from its label: pick up, place and so on. */
   function actionIcon(label) {
     if (/^Pick up /i.test(label)) return icon("pick");
     if (/^Place /i.test(label)) return icon("place");
@@ -51,6 +52,7 @@
     if (/^Resume /i.test(label)) return icon("resume");
     return "";
   }
+  /** Puts a picture at the start of a button, hidden from screen readers. */
   function decorate(b, symbol) {
     if (symbol) {
       const i = document.createElement("span");

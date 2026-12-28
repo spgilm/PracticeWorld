@@ -9,6 +9,7 @@ function openSupporterCorner(id) {
     h.tabIndex = -1;
     return h;
   };
+  /** Ten minutes together: what to do at each time, as a list. */
   function ten() {
     const ol = el("ol", undefined, "ten-list");
     for (const [time, text] of S.ten) {
@@ -24,6 +25,7 @@ function openSupporterCorner(id) {
       button("Print this page", () => printSheet("Ten minutes together", [ol.cloneNode(true)]))
     );
   }
+  /** Tips for supporters, each one opening to say more. */
   function tips() {
     const box = el("div", undefined, "tip-list");
     for (const t of S.tips) {
@@ -57,6 +59,7 @@ function openSupporterCorner(id) {
       )
     );
   }
+  /** The plans as cards, each one opening its details. */
   function plans(focus) {
     const grid = el("div", undefined, "academy-grid has-stories");
     for (const p of S.plans) {
@@ -73,6 +76,7 @@ function openSupporterCorner(id) {
     );
     if (focus) page.querySelector('[data-plan="' + focus + '"]')?.focus();
   }
+  /** One plan: its routines, goals and stories, with ways to put them on My day. */
   function one(p) {
     const h = title(p.title),
       routines = p.routines.map(r => dayKit.find(r)),

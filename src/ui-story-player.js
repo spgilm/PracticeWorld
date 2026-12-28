@@ -162,6 +162,7 @@ function storyPlayer(page, story, opts = {}) {
       return feeling || doing ? { name, ...(feeling ? { feeling } : {}), ...(doing ? { doing } : {}) } : name;
     });
   }
+  /** Plays the current step of a story: the picture, what is said, the choices and the help level. */
   function play(path, { surprised, another } = {}) {
     stopSpeech();
     const state = path.at(-1),
@@ -326,6 +327,7 @@ function storyPlayer(page, story, opts = {}) {
     went.set(key, [...before, way]);
     play([...path, E.select(story, state, index, way)], { another: before.length > 0 && before.at(-1) !== way });
   }
+  /** Read aloud (with words highlighted) and a recorded line when there is one. */
   function audioRow(words, recorded, shown) {
     const row = el("div", undefined, "day-actions");
     const read = button("Read aloud", () =>
@@ -342,6 +344,7 @@ function storyPlayer(page, story, opts = {}) {
     row.append(read, button("Stop reading", stopSpeech));
     return row;
   }
+  /** The choices for this step. With full help Gus points out a good one; otherwise their order is mixed. */
   function choicesFor(view, state, level, pick) {
     const list = level === "help" ? view.choices : storyLevels.mix(view.choices, story.id + state.node + turn);
     const box = readingLevel.choiceButtons({ choices: list }, at => pick(list[at].index));
@@ -355,6 +358,7 @@ function storyPlayer(page, story, opts = {}) {
     }
     return box;
   }
+  /** Something unexpected happens in the story. Each choice says how it went, then the story goes on. */
   function interrupt(path, heading, words) {
     const s = storyLevels.surprise(story, turn),
       box = el("div", undefined, "lesson-choices");
@@ -585,6 +589,7 @@ function storyPlayer(page, story, opts = {}) {
     }
     return svg;
   }
+  /** How much help: choosing a level redraws this step with it. */
   function helpBox(path) {
     const box = el("details", undefined, "story-help"),
       now = storyLevels.levels.find(l => l[0] === storyHelp.get());

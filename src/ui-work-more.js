@@ -82,6 +82,7 @@ function openWorkWeek() {
       el("p", "Five short days in one job. What you choose changes your hours and your pay. You can stop on any day and come back later."),
       el("h3", "Pick a job"),
       S.choices(
+        /** One work track: starting it begins its story. */
         workTracks().map(t => [
           t[1],
           () => {
@@ -118,6 +119,7 @@ function openWorkWeek() {
       say = el("p", undefined, "lesson-feedback");
     say.setAttribute("role", "status");
     const list = S.choices(
+      /** One choice in the work story. Choosing saves the step and shows what happens. */
       at.choices.map((c, i) => [
         c.label,
         () => {
@@ -231,6 +233,7 @@ function openPayBasics(part = "papers") {
       S.choices(P.papers.map(p => [p.pic + " " + p.name, () => paper(p)]))
     );
   }
+  /** A work paper with each box filled in and what it means. */
   function paper(p) {
     const h = S.title(p.name),
       dl = el("dl", undefined, "paper-boxes");
@@ -249,6 +252,7 @@ function openPayBasics(part = "papers") {
     );
     h.focus();
   }
+  /** At the time clock: put the steps of clocking in in order, one at a time. */
   function clock(at = 0) {
     const [what, choices] = P.clock[at],
       h = S.title("At the time clock · " + (at + 1) + " of " + P.clock.length),
@@ -260,6 +264,7 @@ function openPayBasics(part = "papers") {
       h,
       el("p", what, "lesson-prompt"),
       S.choices(
+        /** One step to choose, with why it is or isn't next. */
         order.map(([words, right, why]) => [
           words,
           () => {
@@ -285,6 +290,7 @@ function openPayBasics(part = "papers") {
       nav
     );
   }
+  /** A week of shifts: the hours each day as bars, and the hours and pay for the week. */
   function week(id = "part") {
     const row = P.weeks.find(w => w[0] === id),
       w = P.week(row[2]),
@@ -398,6 +404,7 @@ function openJobSite(id) {
         ? found.length + (found.length === 1 ? " job" : " jobs") + ", the nearest first."
         : "No jobs match. Try fewer words, or look farther away.";
       out.replaceChildren(
+        /** A job card from the search: title and details, opening the job when pressed. */
         ...found.map(x => {
           const b = button("", () => job(x), "job-card");
           b.append(

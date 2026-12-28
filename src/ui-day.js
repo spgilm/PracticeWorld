@@ -220,6 +220,7 @@ const dayWorkspace = (() => {
     if (editing) p.append(editTools());
   }
 
+  /** Draws today's activities in order, or a note that nothing is planned yet. */
   function drawList(list) {
     const { rows, view } = currentDay();
     list.replaceChildren();
@@ -241,6 +242,7 @@ const dayWorkspace = (() => {
     for (const row of rows) list.append(activityCard(row, ""));
   }
 
+  /** One activity on My day: its time, picture, steps, done, and move up, move down or remove. */
   function activityCard(row, prefix) {
     const day = currentDay();
     const card = el(
@@ -322,6 +324,7 @@ const dayWorkspace = (() => {
             : " is not done yet.")
     );
   }
+  /** Moves an activity up or down the day and keeps focus on it. */
   function move(row, step) {
     const day = currentDay();
     update(kit.moveActivity(day.rows, row.id, step));
@@ -330,6 +333,7 @@ const dayWorkspace = (() => {
     (card?.querySelector('[data-step="' + step + '"]:enabled') || card?.querySelector(".vs-edit-actions button:enabled"))?.focus();
     announce(row.label + " is now " + (day.rows.findIndex(item => item.id === row.id) + 1) + " of " + day.rows.length + ".");
   }
+  /** Takes an activity off today. It stays in the library to add back. */
   function removeActivity(row) {
     const day = currentDay();
     Object.assign(day, kit.includeActivity(day.rows, day.removed, row.id, false, day.custom));
@@ -338,6 +342,7 @@ const dayWorkspace = (() => {
     document.querySelector(".vs-edit-toggle").focus();
     announce(row.label + " removed from My day. You can add it again below.");
   }
+  /** Puts a library activity back on today and keeps its group open in the list. */
   function addActivity(id, group) {
     const day = currentDay();
     Object.assign(day, kit.includeActivity(day.rows, day.removed, id, true, day.custom));
@@ -347,6 +352,7 @@ const dayWorkspace = (() => {
     document.querySelector('.vs-group[data-group="' + group + '"] summary')?.focus();
     announce(kit.find(id, day.custom).label + " added to the end of My day.");
   }
+  /** Deletes a custom activity from today, with a way to undo it. */
   function deleteCustom(item) {
     const day = currentDay(),
       old = { rows: day.rows, removed: day.removed, custom: day.custom };
@@ -363,6 +369,7 @@ const dayWorkspace = (() => {
     });
   }
 
+  /** A picture menu for a custom activity or step. */
   function pictureSelect(text) {
     const label = el("label", text, "vs-field");
     const select = el("select");
@@ -475,6 +482,7 @@ const dayWorkspace = (() => {
     const art = pictureSelect("Activity picture");
     const steps = el("ol", undefined, "vs-make-steps");
     const more = button("Add another step", () => addStep()?.focus());
+    /** Adds a box for one more step. Returns null when there are already eight. */
     function addStep() {
       if (steps.children.length >= 8) return null;
       const n = steps.children.length + 1;
@@ -528,6 +536,7 @@ const dayWorkspace = (() => {
     }
     printSheet("My day", [list]);
   }
+  /** The steps of an activity as large cards for printing. */
   function printSteps(row) {
     const cards = el("ol", undefined, "print-steps");
     row.steps.forEach((step, i) => {
@@ -538,6 +547,7 @@ const dayWorkspace = (() => {
     printSheet(row.label, [cards]);
   }
 
+  /** Steps one at a time for an activity: the picture, the step, next and back, and done at the end. */
   function renderSteps() {
     const day = currentDay();
     const row = day.rows.find(item => item.id === stepping.id);
@@ -656,6 +666,7 @@ const dayWorkspace = (() => {
     const item = kit.find(id, currentDay().custom || []);
     if (item) globalThis.practiceEvents?.emit("routine-done", { id, group: item.group || "mine" });
   }
+  /** Marks an activity done from its steps and goes back to My day. */
   function markDone(row) {
     const day = currentDay();
     routineDone(row.id);
@@ -763,6 +774,7 @@ const dayWorkspace = (() => {
     result.setAttribute("role", "status");
     const quiz = el("form");
     quiz.append(el("h3", module.title), el("p", module.instructions));
+    /** One quiz question as a set of answer choices. */
     module.questions.forEach((q, i) => {
       const field = el("fieldset");
       field.append(el("legend", q.prompt));
@@ -781,6 +793,7 @@ const dayWorkspace = (() => {
     const submit = el("button", "Check answers", "primary");
     submit.type = "submit";
     quiz.append(submit, result);
+    /** Shows the last attempt's score. Passing is practice only, with no certification. */
     function report() {
       const last = lastResult;
       if (last)
@@ -815,6 +828,7 @@ const dayWorkspace = (() => {
       return label;
     }
     for (const name of kit.sources) source.append(el("option", name));
+    /** Fills the practice event choices with the examples for the chosen source. */
     function loadExamples() {
       events.replaceChildren(el("legend", "Practice event"));
       kit.examples[source.selectedIndex].forEach((name, index) => {
@@ -870,6 +884,7 @@ const dayWorkspace = (() => {
     persist();
     return item;
   }
+  /** Puts an activity on today if it isn't there yet, and opens its steps when asked. */
   function addToDay(id, open = false) {
     const day = currentDay();
     if (!day.rows.some(row => row.id === id)) {

@@ -15,6 +15,7 @@ function openSmallBusiness() {
   const keep = () => {
     if (!B.save(localStorage, s)) announce("This browser is not saving right now.");
   };
+  /** The bar at the top: what I make, the day and the money I have. */
   const top = () => {
     const g = B.find(s.good),
       bar = el("div", undefined, "stall-bar");
@@ -39,6 +40,7 @@ function openSmallBusiness() {
     t.append(el("div", undefined, "stall-roof"), row, el("div", undefined, "stall-front"));
     return t;
   };
+  /** Choose what to make for the market. */
   function pick() {
     page.replaceChildren(
       el("p", "Make something, sell it at the market, then count your money. A slow day is okay. You learn what to change."),
@@ -55,6 +57,7 @@ function openSmallBusiness() {
       )
     );
   }
+  /** Get ready: the steps to make it, and how many packs of supplies to buy (one on loan when there is no money). */
   function make() {
     const g = B.find(s.good),
       h = title("Get ready"),
@@ -124,6 +127,7 @@ function openSmallBusiness() {
     );
     h.focus();
   }
+  /** Set the price for each one, with what each costs to make. */
   function price() {
     const g = B.find(s.good),
       h = title("Set the price"),
@@ -151,6 +155,7 @@ function openSmallBusiness() {
     );
     h.focus();
   }
+  /** Market day: the weather, a customer's question and how many sell. */
   function market(price) {
     const w = B.weatherOn(s.day, seed),
       h = title("Market day"),
@@ -162,6 +167,7 @@ function openSmallBusiness() {
       list.append(
         button(
           words,
+          /** Answers the customer, then sells for the day. */
           () => {
             for (const b of list.children) b.disabled = true;
             say.textContent = then;
@@ -186,6 +192,7 @@ function openSmallBusiness() {
     );
     h.focus();
   }
+  /** Count my money: what came in and went out today, as a table. */
   function count() {
     const e = s.log.at(-1),
       h = title("Count my money"),
@@ -215,6 +222,7 @@ function openSmallBusiness() {
     );
     h.focus();
   }
+  /** After four market days: how the money changed day by day. */
   function finish() {
     const h = title("Four market days"),
       chart = el("ul", undefined, "stall-month"),

@@ -137,6 +137,7 @@ function openSkillsPractice(storyId) {
       .map((d, at) => ({ ...d, at, story: storyPacks.here(d.id) }))
       .filter(d => d.story?.nodes[d.end])
       .reverse()
+      /** One journal entry: the story, the day and how it ended. */
       .map(d => {
         const box = el("div", undefined, "my-note");
         box.append(
@@ -190,6 +191,7 @@ function openSkillsPractice(storyId) {
       })
       .then(shown, shown);
   }
+  /** My stories: the places I keep, my list to play in order, and my notes, each with ways to change them. */
   function drawShelf(focus) {
     stopSpeech();
     const now = shelf(),
@@ -197,6 +199,7 @@ function openSkillsPractice(storyId) {
       heading = el("h3", "My stories"),
       parts = [];
     heading.tabIndex = -1;
+    /** A titled part of the shelf with a line about it. */
     const section = (title, about, ...rest) => {
       const box = el("section", undefined, "my-stories-part"),
         h = el("h4", title);
@@ -205,6 +208,7 @@ function openSkillsPractice(storyId) {
       box.append(h, el("p", about), ...rest);
       parts.push(box);
     };
+    /** One story on the shelf with its buttons beside it. */
     const row = (story, ...actions) => {
       const line = el("div", undefined, "my-story"),
         side = el("div", undefined, "day-actions");
@@ -223,6 +227,7 @@ function openSkillsPractice(storyId) {
       section(
         "Go on where you stopped",
         "Your place is kept for " + storyPlaces.DAYS + " days.",
+        /** A place I keep, with Let go of this place. */
         ...now.places.map(story =>
           row(
             story,
@@ -239,6 +244,7 @@ function openSkillsPractice(storyId) {
         "My list",
         "Play them in any order. After each one you can go on to the next.",
         ...(now.list.length > 1 ? [button("Start my list", () => play(now.list[0]), "vs-primary")] : []),
+        /** A story on my list, with Move up (not for the first one) and Take off. */
         ...now.list.map((story, i) =>
           row(
             story,
@@ -258,6 +264,7 @@ function openSkillsPractice(storyId) {
       section(
         "My notes",
         "They stay on this device.",
+        /** One of my notes on a story. */
         ...now.notes.map(story => {
           const box = el("div", undefined, "my-note");
           box.append(
@@ -354,6 +361,7 @@ function openSkillsPractice(storyId) {
       items.append(entry);
     }
   }
+  /** One job track: its goal, its routine on My day and its stories in order. */
   function showTrack(items, id) {
     const [, title, goal, routine] = tracks.find(track => track[0] === id);
     const activity = globalThis.dayKit.find(routine);
@@ -382,6 +390,7 @@ function openSkillsPractice(storyId) {
       )
     );
   }
+  /** Fills the list for one group of stories, a track, or the list of tracks. */
   function fill(items, key) {
     if (key === "tracks") return showTracks(items);
     if (isTrack(key)) return showTrack(items, key);
@@ -395,6 +404,7 @@ function openSkillsPractice(storyId) {
   }
 
   let shown = false;
+  /** The stories page: the groups (job tracks, parts of life, practice groups, other topics) and the stories in the chosen one. */
   function list(previous) {
     stopSpeech();
     const items = el("div", undefined, "story-list"),
@@ -465,6 +475,7 @@ function openSkillsPractice(storyId) {
       () => page.isConnected && (page.childElementCount || list())
     );
   }
+  /** Plays a story with authored voices and photos. At the end it offers the next story on my list. */
   function begin(story) {
     storyPlayer(page, story, {
       authored: true,

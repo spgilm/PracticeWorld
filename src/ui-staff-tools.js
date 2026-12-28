@@ -23,6 +23,7 @@ function academyRememberDate(id) {
 }
 // Preserve the original evening score without copying or migrating personal data.
 const shiftKey = id => (id === "evening" ? academyShiftStore : academyShiftStore + "." + id);
+/** The best run and number of runs of a shift game, saved on this device, or null. */
 function academyShift(id = "evening") {
   try {
     const value = JSON.parse(localStorage.getItem(shiftKey(id)) || "null");
@@ -192,6 +193,7 @@ function runPracticeShift(page, back, sim) {
       choices.append(
         button(
           staffT(choice.label),
+          /** Records the answer, locks the choices and gives feedback. */
           () => {
             answers[index] = j;
             for (const b of choices.querySelectorAll("button")) b.disabled = true;
@@ -420,6 +422,7 @@ function renderPracticeRecord(page, back, stateKey) {
       select.append(option);
     }
     label.append(select);
+    /** Prints a certificate of practice for a finished course. It is not a certification. */
     const certificate = button(staffT("Print certificate of practice"), () => {
       const row = finished.find(r => r.id === select.value);
       if (!row) return;
@@ -482,6 +485,7 @@ function renderAssignmentBuilder(page, initialState, back) {
   }
   const group = el("fieldset", undefined, "assignment-options");
   const nav = el("div", undefined, "day-actions");
+  /** Shows one page of courses to pick for an assignment, with page buttons. */
   function fill(start, focus) {
     offset = start;
     const end = Math.min(start + perPage, courses.length);
@@ -514,6 +518,7 @@ function renderAssignmentBuilder(page, initialState, back) {
     update();
     heading.focus();
   }
+  /** The assignment as a link to share, with copy and print. The link holds the choices; nothing is sent. */
   function preview() {
     const hash = academyLink.encode([...selected], state, academyLink.catalog());
     if (!hash) return;
@@ -535,6 +540,7 @@ function renderAssignmentBuilder(page, initialState, back) {
     status.setAttribute("role", "status");
     const copy = button(
       staffT("Copy practice link"),
+      /** Copies the practice link. */
       async () => {
         try {
           await navigator.clipboard.writeText(url);
@@ -547,6 +553,7 @@ function renderAssignmentBuilder(page, initialState, back) {
       },
       "vs-primary"
     );
+    /** Prints a checklist of the assignment for the team. Practice only, not a certification. */
     const print = button(staffT("Print team checklist"), () => {
       const parts = [region.cloneNode(true), el("p", staffT("Training practice only, not a certification."))];
       for (const item of list.children) {
@@ -581,6 +588,7 @@ function renderRefresher(page, items, back) {
     stopSpeech();
     back();
   };
+  /** One refresher question: the prompt, the choices and why the right one is right. */
   function show(index) {
     stopSpeech();
     const {
@@ -595,10 +603,12 @@ function renderRefresher(page, items, back) {
     const last = index === items.length - 1;
     const next = button(last ? staffT("Finish refresher") : staffT("Next"), () => (last ? finish() : show(index + 1)), "vs-primary");
     next.hidden = true;
+    /** One answer to a refresher question. */
     options.forEach((option, i) =>
       choices.append(
         button(
           staffT(option),
+          /** Locks the choices and says whether the answer was right and why. */
           () => {
             stopSpeech();
             for (const b of choices.children) b.disabled = true;
@@ -620,6 +630,7 @@ function renderRefresher(page, items, back) {
     page.replaceChildren(heading, el("p", staffT(prompt), "lesson-prompt"), choices, feedback, actions);
     heading.focus();
   }
+  /** Refresher complete: remembers today as the refresher date on this device, with a way back. */
   function finish() {
     stopSpeech();
     const heading = el("h3", staffT("Refresher complete"));

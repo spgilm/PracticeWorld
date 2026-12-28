@@ -41,6 +41,7 @@
       if (!token(fact) || !Object.hasOwn(registry, fact)) throw Error("Undeclared fact");
       used.add(fact);
     }
+    /** Checks a node's versions that depend on facts: each needs a declared fact, used once, and its own text. Throws when one is wrong. */
     function variants(list, field) {
       if (list === undefined) return;
       if (!Array.isArray(list)) throw Error("Invalid conditional variant");
@@ -233,6 +234,7 @@
   function endings(scenario, state = begin(scenario)) {
     const found = new Set(),
       seen = new Set();
+    /** Visits each state once and collects the endings it reaches. */
     (function walk(at) {
       const key = at.node + "|" + [...(at.facts || [])].sort().join();
       if (seen.has(key)) return;

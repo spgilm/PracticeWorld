@@ -69,6 +69,7 @@ const pictureTiles=(()=>{
     if(icon) box.append(icon);
     // Some rooms load on demand (town-art.js).
     const ready=/^(thriftstore|trainstation|busride|breakroom|eyeclinic|ward|sortline|townhall)$/.test(setting)?job=>practiceLoader.loadGroup("townArt").then(job,job):job=>job();
+    /** Draws the people and pets once the tile is near the screen and the drawing code is ready. */
     whenNear(box,()=>ready(()=>{
       const crowd=people.filter(p=>!p.startsWith("pet:")), pets=people.filter(p=>p.startsWith("pet:"));
       const named=crowd.map(p=>{ const [name,doing]=p.split("/"); return doing?{name,doing}:name; });

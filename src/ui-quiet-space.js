@@ -66,6 +66,7 @@ function fillQuietSpace(room, before) {
     };
     b.textContent = "Stop the sound of rain";
   }
+  /** Paints the moving shapes of a scene onto the canvas. */
   function paint(g, w, h, shapes, color) {
     const k = w / 100;
     g.fillStyle = color;
@@ -111,6 +112,7 @@ function fillQuietSpace(room, before) {
     }
     g.globalAlpha = 1;
   }
+  /** Shows one calm scene and remembers it on this device. */
   function show(id) {
     kind = Q.clean(id);
     try {
@@ -145,6 +147,7 @@ function fillQuietSpace(room, before) {
     const g = canvas.getContext("2d"),
       start = performance.now();
     let last = -1;
+    /** One frame of the scene. About 24 frames a second; with reduced motion it stays still. */
     const draw = now => {
       const t = still ? 2.6 : (now - start) / 1000;
       // About 24 pictures a second is smooth enough here and easy on the battery.
@@ -166,6 +169,7 @@ function fillQuietSpace(room, before) {
       top = el("div", undefined, "tray-stones"),
       cups = el("div", undefined, "tray-cups");
     box.append(el("p", "Pick up a stone. Put it in any cup. There is no right or wrong place."), top, cups);
+    /** A stone to pick up. Picking one up again puts it down. */
     const stone = s => {
       const b = button(
         "",
@@ -182,6 +186,7 @@ function fillQuietSpace(room, before) {
       b.setAttribute("aria-pressed", String(held === s.id));
       return b;
     };
+    /** Draws the stones left on top and the four cups with what is in each. */
     function draw() {
       top.replaceChildren(...stones.filter(s => s.cup < 0).map(stone));
       cups.replaceChildren(

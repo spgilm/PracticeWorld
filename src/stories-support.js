@@ -13,6 +13,7 @@ const storiesSupport = (() => {
   // Hard topics: there to open, and never offered on their own.
   const quiet = ["hp-secret", "hp-seizure", "st-other"];
   const list = [];
+  /** Adds one story to the list, with its id, group, title, place, people, card and steps. */
   const add = (group, id, title, setting, cast, card, nodes) =>
     list.push({
       id: "skill-" + id,

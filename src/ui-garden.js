@@ -27,6 +27,7 @@ function openMyGarden() {
     a.innerHTML = G.art(p, look === "winter");
     return a;
   };
+  /** The garden: each bed with what grows there, what it needs today, and the basket of what was picked. */
   function draw(focus) {
     const beds = el("div", undefined, "garden-beds"),
       basket = el("section", undefined, "garden-basket");
@@ -160,6 +161,7 @@ function openMyGarden() {
         beds.children[focus].querySelector("button:not(:disabled)") || beds.children[(focus + 1) % G.PLOTS].querySelector("button")
       )?.focus();
   }
+  /** What will you plant: the seeds to choose for an empty bed. */
   function seeds(i) {
     const h = el("h3", "What will you plant?");
     h.tabIndex = -1;

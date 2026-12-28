@@ -577,6 +577,7 @@
     return { id: "done-" + key + "-" + last.choice, text: situation(s).choices[last.choice][1] };
   }
 
+  /** One step of an adventure: choose, change a choice, confirm, skip or pause. Pause and resume always work. */
   function transition(s, a) {
     const d = get(s.id);
     if (a.type === "pause") return { ...s, paused: true };

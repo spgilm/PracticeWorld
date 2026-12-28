@@ -11,6 +11,7 @@ const studentSituations = (() => {
     { id: "work", title: "Work", art: "town", goal: "Practice interviews, job tasks and teamwork." }
   ];
   const stories = [];
+  /** Adds one practice story for a track, with its card, hint, phrase and steps. */
   function add(track, id, title, card, hint, phrase, nodes) {
     stories.push({
       id: "practice-" + id,
@@ -532,8 +533,10 @@ const studentSituations = (() => {
       ["The last kit is sealed. What should the log say?", "12 complete", "11 complete", "Eleven completed plus one more makes twelve."]
     ]
   };
+  /** Adds a hands-on task story: each stage has a step, a misstep to repair, help to ask for and a check, then an ending done alone or with support. */
   function task(track, id, title, card, hint, phrase, first, independent, supported) {
     const nodes = {};
+    /** One stage of a task: what to do, what can go wrong, how to fix it, and the check that it is right. */
     function stage(key, data, next, alternative) {
       const [prompt, action, result, misstep, problem, repair, assist, guide, check, verified] = data;
       const fix = key + "-fix",

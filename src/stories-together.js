@@ -16,6 +16,7 @@ const storiesTogether = (() => {
     ]
   ];
   const list = [];
+  /** Adds one story to the list, with its id, group, title, place, people, card and steps. */
   const add = (id, title, setting, cast, card, nodes, group = "together") =>
     list.push({
       id: "skill-" + id,

@@ -32,6 +32,7 @@ function openApartment(room = "living") {
     ),
     page
   );
+  /** One room: its picture with the view outside, me in it, and the choices for the room. */
   function show(id) {
     const r = A.rooms[id],
       picture = el("div", undefined, "room-picture"),
@@ -51,6 +52,7 @@ function openApartment(room = "living") {
     me.querySelectorAll(".avatar-mouth-open").forEach(n => n.remove());
     const mine = paintKit.load(localStorage)[0],
       painting = mine ? paintKit.draw(mine.doc) : "";
+    /** Draws the room with the choices made. */
     const paint = () => {
       art.innerHTML =
         A.draw[id](home[id], id === "bedroom" ? view : undefined, painting) +
@@ -81,6 +83,7 @@ function openApartment(room = "living") {
         c.name,
         c.options.map(o => [o, A.nameOf(o)]),
         () => [home[id][c.id]],
+        /** Sets one choice for the room and redraws it. */
         v => {
           home[id][c.id] = v;
           paint();

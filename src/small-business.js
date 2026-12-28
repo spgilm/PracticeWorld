@@ -123,6 +123,7 @@ const smallBusiness = (() => {
   /** Sell something else from now on. Money, days and the loan stay. What is left on the table is given away. */
   const change = (s, good) => (find(good) && good !== s.good ? { ...s, good, stock: 0 } : s);
   const weatherOn = (day, seed = 0) => weather[(day * 3 + seed) % weather.length];
+  /** A saved market game made safe: whole numbers in range and known goods, or null. */
   function clean(raw) {
     const num = (v, max) => Number.isInteger(v) && v >= 0 && v <= max;
     if (
@@ -154,6 +155,7 @@ const smallBusiness = (() => {
       return null;
     }
   };
+  /** Saves the market game, or clears it when `s` is empty. */
   const save = (storage, s) => {
     try {
       s ? storage.setItem(KEY, JSON.stringify(s)) : storage.removeItem(KEY);

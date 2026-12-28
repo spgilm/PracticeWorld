@@ -82,6 +82,7 @@ const wordGames = (() => {
   });
   /** Short reading keeps to the first eight words of a set. */
   const words = (set, short = false) => (short ? sets[set][1].slice(0, 8) : sets[set][1]).map(([word, pic]) => ({ word, pic }));
+  /** The list in a mixed order that is always the same for the same seed. */
   const mix = (list, seed) => {
     const a = [...list];
     let s = ((seed + 1) * 7919) % 233280;
@@ -247,6 +248,7 @@ const wordGames = (() => {
       "The others are round. A book has corners."
     ]
   ]);
+  /** Six rounds of odd one out for the seed: a group’s pictures plus one that doesn’t belong, mixed, with why. */
   const oddRounds = (seed = 1) =>
     mix(odd, seed)
       .slice(0, 6)
@@ -270,6 +272,7 @@ const wordGames = (() => {
     const key = (x, y) => x + "," + y,
       at = (x, y) => grid[key(x, y)];
     const step = dir => (dir === "across" ? [1, 0] : [0, 1]);
+    /** Whether a word fits at x, y going `dir`: -1 when it can't, otherwise how many letters it shares. */
     function fits(word, x, y, dir) {
       const [dx, dy] = step(dir);
       let crosses = 0;
@@ -292,6 +295,7 @@ const wordGames = (() => {
       });
       entries.push({ ...w, x, y, dir });
     };
+    /** The edges of the filled part of the grid. */
     const size = () => {
       const xs = Object.keys(grid).map(k => k.split(",").map(Number));
       return {

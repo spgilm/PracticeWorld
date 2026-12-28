@@ -81,6 +81,7 @@ const healthCards = (() => {
       ]
     }
   });
+  /** Text made safe and cut to size; anything that isn't text becomes empty. */
   const text = value =>
     typeof value === "string"
       ? value
@@ -89,6 +90,7 @@ const healthCards = (() => {
           .trim()
           .slice(0, TEXT)
       : "";
+  /** Saved health cards made safe: only the known cards and fields, with text cut to size. */
   function clean(raw) {
     const out = {};
     for (const [id, card] of Object.entries(cards)) {

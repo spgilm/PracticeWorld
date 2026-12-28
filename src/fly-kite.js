@@ -21,6 +21,7 @@ const flyKiteTrip = (() => {
     }
   };
 
+  /** What happens at each step of the trip: the words, the choices and what someone asks or says. */
   function view({ step, spot, how, ending }) {
     switch (step) {
       case "spot":

@@ -170,6 +170,7 @@ function openKaraoke(round) {
           rect(398, 20, 294, 52, teal, 6) +
             text(416, 56, "Tonight", 31, "#fff") +
             rows
+              /** One name on tonight's list. */
               .map((name, i) => {
                 const y = 80 + i * 52;
                 return (
@@ -199,6 +200,7 @@ function openKaraoke(round) {
 
   /** The people in front of the stage, seen from behind, with their hands in the air. */
   const crowd = [62, 176, 548, 662]
+    /** One person in the crowd. */
     .map((x, i) => {
       const c = ["#17102b", "#20173a"][i % 2];
       return (

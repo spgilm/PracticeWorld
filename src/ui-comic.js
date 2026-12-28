@@ -107,6 +107,7 @@ function openComicMaker() {
   }
   /** Makes the comic into a story to practice. The story maker loads first. */
   const toStory = c => practiceDoors.bring("storyMaker", () => makeStory(c));
+  /** Turns the comic into a story in the story maker and opens it there. */
   async function makeStory(c) {
     const s = storyMaker.clean(
         K.toStory(
@@ -266,6 +267,7 @@ function openComicMaker() {
         look();
       };
       underLabel.append(under);
+      /** The people in one panel: who, how they feel and what they say. */
       const people = b.who.map((p, i) => {
         const f = el("fieldset", undefined, "comic-person"),
           who = el("select"),

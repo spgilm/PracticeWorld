@@ -16,6 +16,7 @@ const storiesHealth = (() => {
     ]
   ];
   const list = [];
+  /** Adds one story to the list, with its id, group, title, place, people, card and steps. */
   const add = (id, group, title, setting, cast, card, nodes) =>
     list.push({
       id: "skill-" + id,

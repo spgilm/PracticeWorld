@@ -48,6 +48,7 @@ function openPracticePhone(appId) {
   const backButton = button("Back", () => phone.back(), "phone-nav"),
     homeButton = button("Home", () => home(), "phone-nav");
   bar.append(backButton, homeButton);
+  /** Shows the top screen of the phone, with Back when there is somewhere to go back to. */
   function show() {
     const [title, draw] = stack.at(-1),
       h = el("h3", title);
@@ -66,6 +67,7 @@ function openPracticePhone(appId) {
     stack = [];
     phoneApps[id](phone);
   }
+  /** The practice phone’s home screen: its apps, and a new message to check when one is waiting. */
   function home() {
     stopSpeech();
     stack = [];

@@ -3,6 +3,7 @@
  * The code itself belongs to NADSP and is linked, not copied. Practice only. */
 const ethicsCode = (() => {
   "use strict";
+  /** One part of the ethics code, frozen: its name, what it asks, a situation, and a good answer and another answer, each with why. */
   const part = (id, name, about, text, good, goodWhy, other, otherWhy) =>
     Object.freeze({
       id,

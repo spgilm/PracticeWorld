@@ -28,6 +28,7 @@ function townHero(){
   try { if((localStorage.getItem("practiceworld.holidays.v1")||"").includes('"picks":["')) practiceLoader.loadGroup("celebrations").then(()=>decorateTown(scene)).catch(()=>{}); } catch {}
   return card;
 }
+/** A quick tile on the world screen, with its picture and color. */
 function worldQuickTile(label,fn,kind,tone,activity){
   const symbol={garden:"quiet",shop:"shop",pet:"pet"}[activity] || kind;
   const b=button(label,fn,"primary visual-mode world-tile world-quick-tile tone-"+tone);

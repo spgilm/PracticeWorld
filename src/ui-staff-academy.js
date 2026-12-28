@@ -86,6 +86,7 @@ function showStaffAcademy(courseId, assignment, part) {
     return list;
   };
 
+  /** The words at the top of the academy: what it is, that it is practice, and how to start. */
   function academyIntro() {
     const intro = [
       el(
@@ -107,6 +108,7 @@ function showStaffAcademy(courseId, assignment, part) {
       );
     return intro;
   }
+  /** A course button, marked Complete when it has been finished on this device. */
   function courseButton(c, done) {
     const entry = button(
       staffT(c.title) + (done.has(c.id) ? " · " + staffT("Complete") : ""),
@@ -157,6 +159,7 @@ function showStaffAcademy(courseId, assignment, part) {
       ),
     tool: id => useTool(id, () => again('[data-tool="' + id + '"]'))
   });
+  /** Opens a learning path: its courses in order, with where I am. */
   function openPath(path, focus) {
     renderLearningPath(
       page,
@@ -384,6 +387,7 @@ function showStaffAcademy(courseId, assignment, part) {
       learningPathCards(path => openPath(path)),
       label
     );
+    /** The ethics code in groups, each with its own grid of principles. */
     const groups = ethicsCode.groups.map(([name, ids]) => {
       const box = el("section", undefined, "academy-group"),
         grid = el("div", undefined, "academy-grid");
@@ -452,6 +456,7 @@ function showStaffAcademy(courseId, assignment, part) {
     ).focus();
   }
 
+  /** Opens a course at one part (learn, practice or check), with a way back to where I came from. */
   function open(c, part, restore, backLabel) {
     stopSpeech();
     const heading = el("h3", staffT(c.title));
@@ -488,6 +493,7 @@ function showStaffAcademy(courseId, assignment, part) {
     heading.focus();
   }
 
+  /** Learn: the course’s points, this state’s rules beside them when the course has a rule, and a walk-through when there is one. */
   function learn(c) {
     const box = el("section", undefined, "academy-learn");
     const points = el("ul", undefined, "academy-points");
@@ -548,6 +554,7 @@ function showStaffAcademy(courseId, assignment, part) {
     if (walked.has(id)) back();
     // Install the return path inside bring so Try again gets the same behavior after a connection loss.
     const group = Object.keys(practiceDoors.groups).find(key => practiceDoors.groups[key].includes(walk.open));
+    /** Starts the walk-through, and brings the person back to the course when its window closes. */
     function begin() {
       if (!dialog.open || !box.isConnected) return;
       const before = new Set(document.querySelectorAll("dialog[open]"));
@@ -590,6 +597,7 @@ function showStaffAcademy(courseId, assignment, part) {
     box.append(pictureTiles.figure(pictureTiles.scenes[walk.tile]), words, after);
     return box;
   }
+  /** This state’s rules for the course, with their sources and the date they were checked. */
   function stateSection(c, state, local) {
     {
       const rules = el("ul");
@@ -618,6 +626,7 @@ function showStaffAcademy(courseId, assignment, part) {
   const picked = (story, path, i) => story.nodes[path[i].node].choices.find(choice => choice.label === path[i + 1].history.at(-1).label);
   /** Which way each choice went in this visit, so the same choice can go another way the next time. */
   const went = new Map();
+  /** Practice: the course’s story one choice at a time, with feedback on the last choice. */
   function practice(c, path, intro = false, another = false) {
     const wrap = el("section", undefined, "academy-practice");
     const story = c.scenario,
@@ -672,6 +681,7 @@ function showStaffAcademy(courseId, assignment, part) {
     return wrap;
   }
 
+  /** Quick check: a few questions, with the answers and why after checking. */
   function check(c) {
     const form = el("form", undefined, "academy-check");
     form.setAttribute("aria-label", staffT("Quick check"));

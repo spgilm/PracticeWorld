@@ -198,6 +198,7 @@ const practiceDoors = (() => {
   }
   /** A stand-in for one function. The last tap counts, also when it is on the same button with something else to open. */
   function door(name, group) {
+    /** Stands in for the real function until its group has loaded, then calls it with the same arguments. */
     const stand = (...args) =>
       bring(
         group,

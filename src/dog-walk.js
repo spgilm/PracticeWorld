@@ -4,6 +4,7 @@ const dogWalkTrip = (() => {
   const rounds = ["Before we go", "Can I pet him?", "He runs!"];
   const start = (round = 0) => ({ round, step: ["home", "stranger", "slip"][round] });
 
+  /** What happens at each step of the trip: the words, the choices and what someone asks or says. */
   function view({ step, how, ending }) {
     switch (step) {
       case "home":

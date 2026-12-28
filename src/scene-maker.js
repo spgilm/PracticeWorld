@@ -59,6 +59,7 @@ const sceneMaker = (() => {
   ]);
   const one = (v, list, first) => (list.some(x => x[0] === v) ? v : first);
   const name = (v, list) => (list.find(x => x[0] === v) || ["", ""])[1];
+  /** An empty scene. */
   const blank = () => ({
     id: "",
     title: "",
@@ -130,6 +131,7 @@ const sceneMaker = (() => {
     for (let i = 0; i < 3; i++) s = add(s, pick(things)[0]);
     return s;
   }
+  /** My saved scenes, each cleaned with the comic maker’s lists of places and people, or none. */
   const load = (storage, comic) => {
     try {
       const all = JSON.parse(storage.getItem(KEY) || "null");
@@ -141,6 +143,7 @@ const sceneMaker = (() => {
       return [];
     }
   };
+  /** Saves my scenes (up to the most allowed). Returns false when the browser won't store them. */
   const save = (storage, list) => {
     try {
       storage.setItem(KEY, JSON.stringify(list.slice(0, MOST)));

@@ -1,8 +1,10 @@
 /** Mix completed courses, taking one question per course before revisiting one.
  * The caller supplies the completed subset. No prompts, seeds or answers are persisted. */
 const refresher = (() => {
+  /** Picks refresher questions from the courses done, one from each course before any course repeats. */
   function pick(completedCourses, seed = Date.now()) {
     let state = seed >>> 0;
+    /** The items in a shuffled order, from the seed. */
     const shuffle = items => {
       const copy = items.slice();
       for (let i = copy.length - 1; i > 0; i--) {

@@ -9,6 +9,7 @@
  /** Exact allowlist lookup. Private messages never enter playback. */
  // In the browser, clip files load on demand (src/loader.js); the small index says which file holds a line.
  const index=typeof module!=="undefined"?null:globalThis.practiceDialogueIndex;
+ /** The recording for this character's line, or null when there is none or the line isn't authored. */
  function lookup(text,settings={}){
    if(settings.authored!==true||typeof settings.character!=="string"||typeof text!=="string")return null;
    const key=settings.character+"\u001f"+text;
@@ -36,6 +37,7 @@
      const prior=active;active=null;
      if(prior){try{prior.pause();}catch{}events.stop?.();}
    }
+   /** Plays the recording for a line, loading it first when needed. False when there is none. */
    function play(text,settings={},rate=1){
      const src=lookup(text,settings);if(!src)return false;
      if(src.startsWith("lazy:")){

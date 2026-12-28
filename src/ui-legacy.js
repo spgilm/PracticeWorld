@@ -188,6 +188,7 @@ function renderCommunicationLab() {
   const board = el("div", undefined, "board");
   for (const word of words)
     board.append(
+      /** Adds a word to the message, or says why it can't be added. */
       button(word, () => {
         try {
           tokens = practiceEngine.compose(tokens, word);

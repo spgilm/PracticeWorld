@@ -51,6 +51,7 @@ const sayIt = (() => {
     "hi hello introduce name"
   ].map(g => g.split(" "));
   const root = new Map(groups.flatMap(g => g.map(w => [w, g[0]])));
+  /** A word without -ing at the end, so walking and walk match. */
   const stem = w =>
     w.length > 5 && w.endsWith("ing")
       ? w.slice(0, -3)
@@ -61,6 +62,7 @@ const sayIt = (() => {
           : w.length > 3 && w.endsWith("s") && !w.endsWith("ss")
             ? w.slice(0, -1)
             : w;
+  /** Text for matching: lower case, no accents, letters, digits and apostrophes only, split into words. */
   const plain = t =>
     String(t ?? "")
       .toLowerCase()
@@ -86,6 +88,7 @@ const sayIt = (() => {
       const n = have.filter(list => list.some(x => x.word === t.word || (t.group && x.group === t.group))).length;
       return n ? 1.4 / n : 0;
     };
+    /** How well what was said matches each way of saying it. Rare words count more. */
     const scores = have.map(list => {
       let sum = 0;
       for (const t of said) {

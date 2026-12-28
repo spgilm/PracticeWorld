@@ -101,7 +101,8 @@ function openPottedPlants() {
       got = P.ids.filter(id => personal.harvests[id]);
     basket.replaceChildren(
       ...(got.length
-        ? got.map(id => {
+        ? /** One thing I picked, with its picture. */
+          got.map(id => {
             const row = el("div", undefined, "potted-row"),
               pic = hobbyPlay.picture("0 0 60 60", "", P.picked(id)),
               give = button("Offer to Walt", () => offer(id));
