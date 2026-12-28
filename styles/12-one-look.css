@@ -151,3 +151,14 @@ a{color:var(--look-main)}
  color:var(--look-ink);
 }
 .page-more>summary:hover,#screen .page-link:hover{background:var(--look-main-soft);border-color:var(--look-main)}
+
+/* ---- Story windows and picture trips ---- */
+:is(.mode-art,.downtown-art,.recreation-art,.practice-thumbnail,.role-scene){border-radius:var(--look-radius)}
+/* Where the story is and who is in it: a soft box with a thick edge on the left, so it shows without color too. */
+.lessons .practice-card{
+ background:var(--look-main-soft);
+ color:var(--look-ink);
+ border-left:5px solid var(--look-main);
+ border-radius:6px var(--look-radius) var(--look-radius) 6px;
+}
+.player-role{background:var(--look-main-soft);color:var(--look-ink);border-left-color:var(--look-main);border-radius:6px var(--look-radius) var(--look-radius) 6px}

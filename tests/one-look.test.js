@@ -87,3 +87,12 @@ test("a card inside a card loses its edge and shadow",()=>{
   assert.match(nested[1],/border-color:transparent/);
   assert.match(nested[1],/box-shadow:none/);
 });
+
+test("Home and the story windows use the shared values, and their cues show without color",()=>{
+  const rule=selector=>{ const r=rules.find(([s])=>s===selector); assert.ok(r,selector); return r[1]; };
+  assert.match(rule("#screen .now-strip-main"),/background:var\(--look-warm-soft\)/);
+  assert.match(rule("#screen .picture-tile"),/border-radius:var\(--look-radius\)/);
+  const card=rule(".lessons .practice-card");
+  assert.match(card,/background:var\(--look-main-soft\)/);
+  assert.match(card,/border-left:5px solid/,"a thick edge marks the box, not only its color");
+});
