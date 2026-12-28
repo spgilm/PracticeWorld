@@ -9,6 +9,7 @@ function madeScene(s, cls = "comic-scene") {
       { phase: s.time, season: s.season }
     ),
     [x0, y0, w, h] = (svg.getAttribute("viewBox") || "0 0 720 400").split(/[\s,]+/).map(Number);
+  // Each thing in the picture, at its spot and size.
   for (const t of s.things) {
     const spot = M.spots.find(p => p[0] === t.at),
       size = M.sizes.find(z => z[0] === t.size)[2],
@@ -57,6 +58,7 @@ function openSceneMaker() {
   dialog.classList.add("lessons", "comic-maker", "scene-maker");
   dialog.append(page);
   dialog.addEventListener("close", stopSpeech, { once: true });
+  /** A heading that can take the focus. */
   const title = t => {
       const h = el("h3", t);
       h.tabIndex = -1;
@@ -80,6 +82,7 @@ function openSceneMaker() {
       button("Start with the park", () => edit(M.blank()), "lesson-entry"),
       button("Surprise me", () => edit(M.surprise(K)), "lesson-entry")
     );
+    // A card for each picture kept, with its buttons.
     for (const s of store()) {
       const box = el("section", undefined, "comic-kept");
       box.append(
@@ -106,6 +109,7 @@ function openSceneMaker() {
     tools.append(
       button("Change it", () => edit(structuredClone(s))),
       button("What’s in it?", () => practiceAudio.readText(M.say(s, K))),
+      /** Makes a picture file and downloads it. */
       button("Save as a picture file", async () => {
         note.textContent = "Making the file…";
         try {
@@ -122,6 +126,7 @@ function openSceneMaker() {
         }
       }),
       button("Print", () => printSheet(s.title || "My picture", [figure(s), el("p", M.say(s, K))])),
+      /** Deletes the picture, with Undo. */
       button("Delete", () => {
         const old = store();
         M.save(
@@ -129,6 +134,7 @@ function openSceneMaker() {
           old.filter(x => x.id !== s.id)
         );
         list(true);
+        /** Puts the pictures back as they were. */
         undoNote((s.title || "Your picture") + " was deleted.", () => {
           M.save(localStorage, old);
           show(s);
@@ -153,6 +159,7 @@ function openSceneMaker() {
     note.setAttribute("role", "status");
     name.maxLength = M.TITLE;
     name.value = s.title;
+    /** Keeps the name as it is typed. */
     name.oninput = () => {
       s.title = name.value;
       changed = true;
@@ -176,12 +183,15 @@ function openSceneMaker() {
     };
     /** The picture and its choices. `focus` puts the keyboard back. */
     function draw(focus) {
+      /** The choices for each person in the picture: who, how they feel, and what they do. */
       const people = s.who.map((p, i) => {
         const who = el("select"),
           wl = el("label", "Who?", "vs-field"),
           called = p.n === "Player" ? "Me" : p.n;
+        // Everyone who can be in a picture.
         for (const n of K.people) who.append(new Option(K.nameOf(n), n));
         who.value = p.n;
+        /** Changes who this is. */
         who.onchange = () => {
           p.n = who.value;
           changed = true;
@@ -207,6 +217,7 @@ function openSceneMaker() {
             () => [p.d],
             v => (p.d = v)
           ),
+          /** Takes this person out of the picture. */
           button("Take out " + (called === "Me" ? "me" : called), () => {
             s.who.splice(i, 1);
             changed = true;
@@ -236,6 +247,7 @@ function openSceneMaker() {
             () => [t.size],
             v => (t.size = v)
           ),
+          /** Takes this thing out of the picture. */
           button("Take out the " + called.toLowerCase(), () => {
             s.things.splice(i, 1);
             changed = true;
@@ -249,6 +261,7 @@ function openSceneMaker() {
       morePeople.dataset.part = "people";
       if (s.who.length < M.PEOPLE)
         morePeople.append(
+          /** Adds someone not in the picture yet. */
           button("Add a person", () => {
             const n = K.people.find(x => !s.who.some(p => p.n === x));
             s.who.push({ n, m: "happy", d: "" });
@@ -297,6 +310,7 @@ function openSceneMaker() {
                 "Add a thing",
                 M.things,
                 () => [],
+                /** Adds this thing and opens its choices. */
                 id => {
                   s.things = M.add(s, id).things;
                   changed = true;
@@ -317,6 +331,7 @@ function openSceneMaker() {
     tools.append(
       button(
         "Keep my picture",
+        /** Keeps the picture on this device, up to the most allowed. */
         () => {
           const all = store();
           if (!s.id && all.length >= M.MOST) {
@@ -335,6 +350,7 @@ function openSceneMaker() {
         },
         "vs-primary"
       ),
+      /** Goes back to all pictures, asking first if there are changes not kept. */
       button("All pictures", () => {
         if (changed && !confirm("Leave without keeping your picture?")) return;
         list(true);

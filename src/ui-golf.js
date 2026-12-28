@@ -10,6 +10,7 @@ const golfGame = (() => {
     ball = [...R.holes[0].start],
     hits = 0,
     finished = false;
+  /** Starts hole n from its tee. */
   const go = n => {
     at = n;
     ball = [...R.holes[n].start];
@@ -18,6 +19,7 @@ const golfGame = (() => {
   };
   const rect = (x, y, w, h, c, r = 0) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${c}"/>`;
   const shape = (points, c, more = "") => `<path d="M${points.map(p => p.join(" ")).join("L")}Z" fill="${c}"${more}/>`;
+  /** A green bush at x, y, made of three circles. */
   const bush = (x, y, s = 1) =>
     `<g transform="translate(${x} ${y}) scale(${s})"><circle cx="-11" cy="4" r="12" fill="#5f9f6b"/><circle cx="11" cy="5" r="11" fill="#5f9f6b"/><circle cx="0" cy="-4" r="14" fill="#74b57d"/></g>`;
   /** The course from above: grass, walls, sand, water and rocks. */
@@ -30,17 +32,21 @@ const golfGame = (() => {
     const xs = hole.edge.map(p => p[0]),
       clip = "golf-grass-" + R.holes.indexOf(hole);
     art += `<clipPath id="${clip}">${shape(hole.edge, "#000")}</clipPath><g clip-path="url(#${clip})">`;
+    // Stripes across the grass, as if it was just cut.
     for (let y = 30; y < 430; y += 80) art += rect(Math.min(...xs), y, Math.max(...xs) - Math.min(...xs), 40, "#3f9860");
     if (hole.water) {
       const [x, y, w, h] = hole.water,
         [bx, bw] = hole.bridge;
       art += rect(x, y, w, h, "#5ba1ba");
+      // Little waves on the water.
       for (let i = 0; i < 7; i++)
         art += `<path d="M${x + 12 + i * 46} ${y + 16 + (i % 3) * 14}q7 -6 14 0t14 0" stroke="#d9eef4" stroke-width="2.5" fill="none" stroke-linecap="round"/>`;
       art += rect(bx, y - 8, bw, h + 16, "#b77954", 4);
+      // The planks of the bridge.
       for (let i = 0; i < 6; i++) art += rect(bx, y - 4 + i * 11.5, bw, 2, "#955f3f");
       art += rect(bx - 4, y - 10, 6, h + 20, "#8a5a3c", 3) + rect(bx + bw - 2, y - 10, 6, h + 20, "#8a5a3c", 3);
     }
+    // Each sand trap, with a few darker grains.
     for (const [x, y, w, h] of hole.sand || [])
       art +=
         `<ellipse cx="${x}" cy="${y}" rx="${w}" ry="${h}" fill="#ecd59a" stroke="#d6bb77" stroke-width="4"/>` +
@@ -54,7 +60,9 @@ const golfGame = (() => {
           .map(([a, b]) => `<circle cx="${x + a * w}" cy="${y + b * h}" r="2.4" fill="#c9a95f"/>`)
           .join("");
     art += "</g>";
+    // Each brick wall on the course.
     for (const block of hole.blocks || []) art += shape(block, brick, ` stroke="#8d4332" stroke-width="4" stroke-linejoin="round"`);
+    // Each rock, with a light edge on top.
     for (const [x, y, size] of hole.rocks || [])
       art +=
         `<circle cx="${x}" cy="${y}" r="${size}" fill="#8b98a3" stroke="#66737e" stroke-width="4"/>` +
@@ -71,6 +79,7 @@ const golfGame = (() => {
   function over(hole) {
     if (!hole.tunnel) return "";
     const [x, y] = hole.tunnel.in;
+    /** The windmill's four sails, a quarter turn apart. */
     const sail = [0, 1, 2, 3]
       .map(
         i =>
@@ -205,6 +214,7 @@ const golfGame = (() => {
         () => [String(at)],
         v => rolling || show(+v)
       );
+      /** Each hole's button says its number, its name, and if it is done. */
       R.holes.forEach((h, i) =>
         pick.children[i].setAttribute("aria-label", "Hole " + (i + 1) + ": " + h.name + (kept.includes(i) ? ", done" : ""))
       );
@@ -242,6 +252,7 @@ const golfGame = (() => {
       hint = null;
       place(ball);
       if (finished) token.style.display = "none";
+      /** Tapping the course hits the ball toward the tap. */
       art.addEventListener("click", e => {
         const to = hobbyPlay.pointIn(art, e);
         // A tap in the ring counts as a tap on its middle.
@@ -258,7 +269,9 @@ const golfGame = (() => {
       aim = Math.atan2(h.cup[1] - ball[1], h.cup[0] - ball[0]);
       showAim();
     }
+    /** A button that turns the aim by `by`. */
     const turn = (words, by) =>
+      /** Turns the aim and shows it. */
       button(words, () => {
         aim += by;
         hint = null;
@@ -271,6 +284,7 @@ const golfGame = (() => {
         "Which way",
         turn("Turn left", -Math.PI / 12),
         turn("Turn right", Math.PI / 12),
+        /** Points the aim straight at the flag. */
         button("Aim at the flag", () => {
           aim = Math.atan2(hole().cup[1] - ball[1], hole().cup[0] - ball[0]);
           showAim();
@@ -285,6 +299,7 @@ const golfGame = (() => {
           ["strong", "Strong"]
         ],
         () => [power],
+        /** Changes how hard the ball is hit. */
         v => {
           power = v;
           showAim();

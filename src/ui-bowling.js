@@ -28,6 +28,7 @@ const bowlingGame = (() => {
     circle(8, -2, 4, "#15233f");
   /** The room, the lane and the bumpers. */
   function room() {
+    /** The near and far ends of one side of the lane, in the picture. */
     const lane = (side, color) => {
       const near = place(side * R.LANE, -114),
         far = place(side * R.LANE, 40);
@@ -35,13 +36,16 @@ const bowlingGame = (() => {
     };
     const l = lane(-1),
       r = lane(1),
+      /** A strip along the lane from side to side, `a` and `b` times as wide, in color c. */
       strip = (a, b, c) =>
         `<path d="M${210 + (l.near.x - 210) * a} 460L${210 + (l.far.x - 210) * a} 112H${210 + (r.far.x - 210) * b}L${210 + (r.near.x - 210) * b} 460Z" fill="${c}"/>`;
     let art = rect(0, 0, 420, 460, "#2b2750", 18) + rect(0, 0, 420, 112, "#3a3470", 18);
+    // Sixteen lights in the dark above the lane.
     for (let i = 0; i < 16; i++)
       art += circle((i * 131 + 20) % 420, 12 + ((i * 37) % 30), i % 3 ? 2 : 3.4, ["#ffd65a", "#8fd0e0", "#f2779c"][i % 3]);
     // The boards on each side, the bumpers, and the wood.
     art += strip(1.32, 1.32, "#4a4470") + strip(1.18, 1.18, "#e0564a") + strip(1.09, 1.09, "#a93a35") + strip(1, 1, "#e9b77a");
+    // Lines between the boards of the lane.
     for (let i = 1; i < 6; i++) {
       const a = place(-R.LANE + (i * R.LANE) / 3, -114),
         b = place(-R.LANE + (i * R.LANE) / 3, 40);
@@ -78,6 +82,7 @@ const bowlingGame = (() => {
           [...standing]
             .sort((a, b) => b - a)
             .map(i => {
+              // Each pin still standing, the back ones first so the front ones cover them.
               const p = place(...R.pins[i]);
               return `<g data-pin="${i}" transform="translate(${p.x.toFixed(1)} ${p.y.toFixed(1)}) scale(${(p.size * 1.55).toFixed(3)})"><g class="lane-pin">${pinArt}</g></g>`;
             })
@@ -88,6 +93,7 @@ const bowlingGame = (() => {
       );
       ball = art.querySelector(".lane-bowl");
       put(0, R.START);
+      /** Tapping a pin, or the lane, rolls the ball toward it. */
       art.addEventListener("click", e => {
         const pin = e.target.closest("[data-pin]");
         let [x, y] = pin ? R.pins[+pin.dataset.pin] : [0, 0];
@@ -142,11 +148,13 @@ const bowlingGame = (() => {
           put(...r.ball[i]);
           // Behind the pins, the ball drops out of sight.
           if (r.ball[i][1] > 38) ball.style.display = "none";
+          // Knock down each pin whose time has come.
           while (waiting.length && (hobbyPlay.still() || waiting[0].at <= i)) {
             fall(waiting.shift());
             soundFx.play("clatter");
           }
         },
+        /** The ball has stopped: the rest of the pins fall, and the turn is counted. */
         () => {
           waiting.forEach(fall);
           rolling = false;
@@ -188,6 +196,7 @@ const bowlingGame = (() => {
     function soon(job, ms = 700) {
       rolling = true;
       setTimeout(
+        /** Waited: taps work again, and the job runs if the game is still open. */
         () => {
           rolling = false;
           if (art.isConnected) job();
@@ -200,6 +209,7 @@ const bowlingGame = (() => {
       game.next = next;
       game.rolls = 0;
       game.standing = R.all;
+      /** Draws the lane again, unless the game is over, and shows the buttons. */
       soon(() => {
         if (!over()) draw();
         controls(true);
@@ -216,6 +226,7 @@ const bowlingGame = (() => {
       if (rolling) return;
       const n = game.theirs.length,
         aim = k => R.friendAims[(n * 2 + k) % R.friendAims.length],
+        /** Morgan's turn is over: counts the pins and gives the next turn to the player. */
         done = sum => {
           game.theirs.push(sum);
           tell("Morgan knocked down " + pinsWord(sum) + ".");
@@ -231,6 +242,7 @@ const bowlingGame = (() => {
       roll(aim(0), first => {
         if (!game.standing.length) return done(10);
         tell("Morgan knocked down " + pinsWord(first) + ", and rolls again.");
+        /** The second roll, after a pause. */
         soon(() => {
           draw();
           roll(aim(1), second => done(first + second));
@@ -245,8 +257,10 @@ const bowlingGame = (() => {
         head = el("tr");
       table.append(el("caption", "Pins knocked down"));
       head.append(el("th", "Turn"), ...Array.from({ length: TURNS }, (_, i) => el("th", String(i + 1))), el("th", "All"));
+      // Each heading heads its column.
       for (const th of head.children) th.scope = "col";
       table.append(head);
+      // A row for each person playing.
       for (const [name, list] of [["You", game.mine], ...(game.friend ? [["Morgan", game.theirs]] : [])]) {
         const row = el("tr"),
           who = el("th", name);
@@ -263,6 +277,7 @@ const bowlingGame = (() => {
     /** What someone can do beside the picture. `focus` moves the keyboard to the next thing to press. */
     function controls(focus) {
       const parts = [],
+        /** Starts a new game, alone or with Morgan. */
         start = friend => {
           game = fresh(friend);
           talk = false;
@@ -302,6 +317,7 @@ const bowlingGame = (() => {
           parts.push(
             hobbyPlay.group(
               "Say something to Morgan",
+              /** Two things to say, each with Morgan's answer. */
               ...[
                 ["“Nice roll!”", "“Thanks! Your turn.”"],
                 ["“So close!”", "“I know! Next time.”"]
@@ -323,6 +339,7 @@ const bowlingGame = (() => {
                 ["friend", "Me and Morgan"]
               ],
               () => [game.friend ? "friend" : "alone"],
+              /** Changes who is playing, and starts again. */
               v => {
                 game = fresh(v === "friend");
                 controls();

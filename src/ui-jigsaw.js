@@ -10,18 +10,23 @@ function openJigsaw() {
   const urls = [];
   dialog.addEventListener(
     "close",
+    /** Closing lets go of the picture files made for the pieces. */
     () => {
+      // Each picture file made.
       for (const u of urls) URL.revokeObjectURL(u);
     },
     { once: true }
   );
+  /** A heading that can take the focus. */
   const title = t => {
     const h = el("h3", t);
     h.tabIndex = -1;
     return h;
   };
+  /** A picture element with these attributes and markup inside. */
   const make = (tag, attrs, html = "") => {
     const n = document.createElementNS(NS, tag);
+    // Each attribute of the element.
     for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
     n.innerHTML = html;
     return n;
@@ -31,6 +36,7 @@ function openJigsaw() {
     const s = sceneWithPeople(
       setting,
       "jigsaw-scene",
+      /** Who is in the scene, and what each is doing when it is written as name/doing. */
       people.map(p => {
         const [name, doing] = p.split("/");
         return doing ? { name, doing } : name;
@@ -72,6 +78,7 @@ function openJigsaw() {
       label = el("label", "Use my own photo", "vs-field"),
       note = el("p", undefined, "vs-note");
     note.setAttribute("role", "status");
+    // A button for each picture to make a puzzle of.
     for (const p of J.pictures) {
       const b = button("", () => play(p[1], sceneUrl(p)), "main-street-place");
       b.append(
@@ -104,6 +111,7 @@ function openJigsaw() {
         "How many pieces",
         Object.keys(J.sizes).map(n => [n, n + " pieces"]),
         () => [count],
+        /** Remembers how many pieces. */
         v => {
           count = v;
         }
@@ -161,6 +169,7 @@ function openJigsaw() {
           '" stroke-linejoin="round"/>'
       );
     const nameOf = i => "Piece " + (i + 1) + ", " + J.kind(z.pieces[i], z);
+    /** A space on the board for each piece, in rows. */
     const spaces = z.pieces.map(p => {
       const b = button("", () => try_(p.i), "jigsaw-space");
       b.dataset.space = p.i;
@@ -168,8 +177,10 @@ function openJigsaw() {
       board.append(b);
       return b;
     });
+    /** Picks up piece i, or puts it down. */
     function hold(i) {
       held = held === i ? null : i;
+      // Only the piece in hand is pressed.
       for (const b of tray.children) b.setAttribute("aria-pressed", String(Number(b.dataset.piece) === held));
       say.textContent = held === null ? "Put down." : nameOf(held) + ". Now pick a space.";
     }
@@ -211,6 +222,7 @@ function openJigsaw() {
       tools.replaceChildren(
         button(
           "Do it again",
+          /** Plays the same puzzle again. */
           () => {
             play(name, url);
             page.querySelector("h3").focus();
@@ -221,9 +233,11 @@ function openJigsaw() {
       );
       tools.firstChild.focus();
     }
+    // A button for each piece in the tray, which can also be dragged.
     for (const i of s.tray) {
       const b = button(
         "",
+        /** A tap picks the piece up. The end of a drag doesn't count as a tap. */
         () => {
           if (!b.dataset.moved) hold(i);
           delete b.dataset.moved;
@@ -237,10 +251,12 @@ function openJigsaw() {
       tray.append(b);
       // Drag: follow the finger or mouse, and click in when it lands on the right space.
       let from = null;
+      /** Remembers where a press started. */
       b.addEventListener("pointerdown", e => {
         if (e.button) return;
         from = [e.clientX, e.clientY];
       });
+      /** Once a press moves far enough, the piece follows it. */
       b.addEventListener("pointermove", e => {
         if (!from) return;
         const dx = e.clientX - from[0],
@@ -269,10 +285,12 @@ function openJigsaw() {
       b.addEventListener("pointercancel", drop);
     }
     tools.append(
+      /** Puts one piece in its place. */
       button("Show me one", () => {
         const i = J.hint(s);
         try_(i, i);
       }),
+      /** Shows or hides the whole picture. */
       button("See the picture", () => {
         peek.hidden = !peek.hidden;
       }),

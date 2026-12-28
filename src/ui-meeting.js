@@ -27,6 +27,7 @@ function openMyMeeting() {
   function checks(name, ideas, chosen) {
     const set = el("fieldset", undefined, "interview-strengths");
     set.append(el("legend", "Pick what fits"));
+    // A checkbox for each idea, ticked if it was picked before.
     for (const idea of ideas) {
       const label = el("label", undefined, "interview-check"),
         box = el("input");
@@ -65,8 +66,10 @@ function openMyMeeting() {
       area.maxLength = 400;
       area.value = plan[id];
       const starterBox = el("div", undefined, "interview-starters");
+      // A button for each way to start a sentence.
       for (const s of starters)
         starterBox.append(
+          /** Adds the start of the sentence and goes on typing. */
           button(s.trim(), () => {
             area.value = (area.value ? area.value.trimEnd() + " " : "") + s;
             area.focus();
@@ -85,6 +88,7 @@ function openMyMeeting() {
       plan = K.clean(plan);
       save();
     };
+    /** Keeps this part's answers and goes to the next part. */
     form.addEventListener("submit", e => {
       e.preventDefault();
       keep();
@@ -93,6 +97,7 @@ function openMyMeeting() {
     const next = el("button", index + 1 < K.parts.length ? "Next part" : "See my summary", "vs-primary");
     next.type = "submit";
     const nav = el("div", undefined, "vs-actions");
+    /** Keeps this part's answers and goes back one. */
     const back = button("Back", () => {
       keep();
       part(index - 1);
@@ -110,6 +115,7 @@ function openMyMeeting() {
     heading.tabIndex = -1;
     const lines = K.summary(plan),
       list = el("dl", undefined, "print-about meeting-summary");
+    // Each part filled in, as a heading and what was written.
     for (const [title, value] of lines) list.append(el("dt", title), el("dd", value));
     body.replaceChildren(
       heading,
@@ -118,6 +124,7 @@ function openMyMeeting() {
       button("Practice saying it", () => practiceAudio.readText(lines.map(([t, v]) => t + ". " + v + ".").join(" "))),
       button(
         "Print my meeting summary",
+        /** Prints the plan. */
         () => {
           const copy = list.cloneNode(true);
           printSheet("My meeting", [copy]);
@@ -127,6 +134,7 @@ function openMyMeeting() {
       ...(lines.length ? [button("Present my meeting", () => present(0))] : []),
       button("Who will do what", promises),
       button("Change my answers", () => part(0)),
+      /** Starts the meeting plan over. */
       button("Start over", () => {
         plan = K.clean(null);
         save();
@@ -146,6 +154,7 @@ function openMyMeeting() {
     heading.tabIndex = -1;
     dialog.classList.add("is-presenting");
     slide.append(heading, el("p", text), el("p", "Page " + (at + 1) + " of " + pages.length, "slide-count"));
+    /** Leaves showing the slides and goes back to the plan. */
     const leave = () => {
       dialog.classList.remove("is-presenting");
       summary();
@@ -156,6 +165,7 @@ function openMyMeeting() {
         ? button("Next page", () => present(at + 1), "vs-primary")
         : button(
             "Write down who will do what",
+            /** Leaves the slides and goes to Who will do what. */
             () => {
               dialog.classList.remove("is-presenting");
               promises();
@@ -193,6 +203,7 @@ function openMyMeeting() {
         box = el("input");
       box.type = "checkbox";
       box.checked = p.done;
+      /** Ticks this promise done, or not, and saves it. */
       box.onchange = () => {
         p.done = box.checked;
         save();
@@ -200,10 +211,12 @@ function openMyMeeting() {
       label.append(box, document.createTextNode(" " + (p.who || "Someone") + ": " + p.what + when(p.by)));
       li.append(
         label,
+        /** Removes this promise, with Undo. */
         button("Remove", () => {
           const [gone] = plan.promises.splice(i, 1);
           save();
           promises();
+          /** Puts the promise back where it was. */
           undoNote("That promise was removed.", () => {
             plan.promises.splice(i, 0, gone);
             save();
@@ -218,6 +231,7 @@ function openMyMeeting() {
     const add = el("button", "Add it to the list", "vs-primary");
     add.type = "submit";
     form.append(add);
+    /** Adds a promise, if it says what will be done. */
     form.addEventListener("submit", e => {
       e.preventDefault();
       const data = new FormData(form);
@@ -237,8 +251,10 @@ function openMyMeeting() {
       form,
       ...(plan.promises.length
         ? [
+            /** Prints the list of promises, ticked or not. */
             button("Print the list", () => {
               const ul = el("ul");
+              // One line for each promise: done or not, who, what and by when.
               for (const p of plan.promises)
                 ul.append(el("li", (p.done ? "☑ " : "☐ ") + (p.who || "Someone") + ": " + p.what + when(p.by)));
               printSheet("Who will do what", [ul]);

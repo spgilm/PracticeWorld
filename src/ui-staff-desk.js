@@ -1,6 +1,7 @@
 /** ui-staff-desk.js — "Facts, notes and roles" (staff-desk.js) and "Sources and reviews" (roadmap items 427–455).
  * They draw into the academy page. Answers stay on the screen; the one thing saved is that the tool was used. */
 "use strict";
+/** Draws the staff desk tasks into the academy page. `back` returns to the academy. */
 function renderStaffDesk(page, back) {
   const P = staffPracticeParts,
     D = staffDesk;
@@ -18,11 +19,13 @@ function renderStaffDesk(page, back) {
     );
     if (focus) page.querySelector('[data-item="' + focus + '"]')?.focus();
   }
+  /** Opens a desk task: a sorting task, or one in steps. */
   const open = id => {
     const task = D.find(id);
     academyUsedTool("desk");
     return task.kind === "sort" ? sort(task, 0) : steps(task, 0, []);
   };
+  /** The task's place, with its person looking `feeling`. */
   const scene = (task, feeling) =>
     sceneWithPeople(task.setting, "role-scene", [{ name: task.person, feeling: feeling || "calm" }], practiceSky.at());
   const stop = task => button(staffT("Choose another task"), () => list(task.id));
@@ -34,6 +37,7 @@ function renderStaffDesk(page, back) {
       go = button(last ? staffT("See the result") : staffT("Next"), next, "vs-primary"),
       actions = el("div", undefined, "day-actions");
     go.hidden = true;
+    // A button for each answer.
     for (const w of ways) {
       const b = button(
         staffT(w.label),
@@ -46,6 +50,7 @@ function renderStaffDesk(page, back) {
             choices.querySelector("button:not(:disabled)")?.focus();
             return;
           }
+          // Once the good answer is found, no other can be pressed.
           for (const x of choices.children) x.disabled = true;
           go.hidden = false;
           go.focus();
@@ -79,6 +84,7 @@ function renderStaffDesk(page, back) {
       count: { n: i + 1, total: task.lines.length },
       prompt: text,
       before: i ? [] : [el("p", staffT(task.about))],
+      /** Each group is an answer; only the line's own group is good. */
       ways: task.groups.map((label, g) => ({
         label,
         why: g === group ? why : "It could look that way. Read it once more.",
@@ -93,6 +99,7 @@ function renderStaffDesk(page, back) {
     D.grouped(task).map(({ name, lines }) => {
       const box = el("section", undefined, "desk-group"),
         ul = el("ul");
+      // Each line in this group.
       for (const l of lines) ul.append(el("li", staffT(l)));
       box.append(el("h4", staffT(name)), ul);
       return box;
@@ -101,6 +108,7 @@ function renderStaffDesk(page, back) {
   function sheet(task, lines) {
     const ol = el("ol", undefined, "desk-sheet");
     const all = task.first ? [task.first, ...lines] : lines;
+    /** Each version or line, with the newest marked. */
     all.forEach((l, i) => {
       const li = el("li");
       if (task.first) li.append(el("strong", staffT("Version {n}", { n: i + 1 }) + ": "));
@@ -128,9 +136,11 @@ function renderStaffDesk(page, back) {
     const h = P.heading(task.sheet ? staffT("My handoff") : staffT(task.title)),
       actions = el("div", undefined, "day-actions");
     actions.append(
+      /** Prints the task's result, marked as practice. */
       button(staffT("Print"), () =>
         printSheet(staffT(task.title), [el("p", staffT("Practice only. The people are made up.")), ...parts.map(p => p.cloneNode(true))])
       ),
+      /** Reads the result aloud, group by group for a sorting task. */
       button(staffT("Read aloud"), () =>
         practiceLanguage.read(task.kind === "sort" ? [...D.grouped(task).flatMap(g => [g.name, ...g.lines]), task.done] : [task.done])
       ),
@@ -150,6 +160,7 @@ function renderSources(page, back) {
   /** A list of source links that open in a new tab. */
   const linkList = links => {
     const ul = el("ul", undefined, "academy-sources");
+    // Each source as a link.
     for (const [title, href] of links) {
       const li = el("li"),
         a = el("a", title);
@@ -172,6 +183,7 @@ function renderSources(page, back) {
         )
       )
     );
+    // For each course: its sources, or a note that it uses the state's rules.
     for (const c of data.courses) {
       const d = el("details");
       d.append(el("summary", staffT(c.title)));
@@ -202,7 +214,9 @@ function renderSources(page, back) {
       /** Lists, for each state, the rules that start with “We could not confirm”, and counts the states. */
       .then(all => {
         let n = 0;
+        // For each state, the rules that start with We could not confirm.
         for (const [s, r] of all) {
+          /** This state's open rules, with the topic of each. */
           const open = Object.entries(r.rules).flatMap(([topic, lines]) =>
             lines.filter(l => /^We could not confirm/.test(l)).map(l => [topic, l])
           );
@@ -210,6 +224,7 @@ function renderSources(page, back) {
           n++;
           const part = el("section", undefined, "desk-group"),
             ul = el("ul");
+          // Each open rule.
           for (const [, l] of open) ul.append(el("li", staffT(l)));
           part.append(
             el("h4", staffT(s.name)),
@@ -222,6 +237,7 @@ function renderSources(page, back) {
         note.textContent = staffT("States with an open question: {n}", { n });
       })
       .catch(() => {
+        // Without internet, the rules can't load.
         note.textContent = staffT("The rules for this state could not load. Check your connection and try again.");
       });
     return box;
@@ -233,6 +249,7 @@ function renderSources(page, back) {
       el("p", staffT("No native speaker has checked these translations yet. If you speak one of these languages well, you can help.")),
       el("p", staffT("Save a sheet, write what sounds wrong, and send it to the person who runs this site. Nothing changes by itself."))
     );
+    // For each language besides English: count its lines, and save a sheet for checking.
     for (const [code, name] of practiceLanguage.LANGS.filter(([c]) => c !== "en")) {
       const part = el("section", undefined, "desk-group"),
         say = P.status("vs-note"),
