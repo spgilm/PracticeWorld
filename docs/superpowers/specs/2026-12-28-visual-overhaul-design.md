@@ -4,7 +4,24 @@
 
 ## Why
 
-Sean wants PracticeWorld to look better everywhere, not one screen at a time. The people most likely to open it are employers looking at his portfolio, so it should read as one polished, grown-up product, and still be fun. He has said before that it looked built only for children.
+Sean wants PracticeWorld to look better everywhere, not one screen at a time. It is designed first for the people who practice in it: adults with intellectual and developmental disabilities (IDD). Some read little or not at all, some use a screen reader, a switch or a talk board, and some have low vision or find fine movement hard. Staff and supporters come second. An employer looking at Sean's portfolio should see how well it serves them. So it should read as one polished, grown-up product that is easy to use, and still be fun. Sean has said before that it looked built only for children.
+
+## Designed for people with IDD
+
+Every rule below holds on every screen, and the shared values make them hold without a rule per screen.
+
+1. **Words on every button.** A picture where there is room, never a picture alone.
+2. **One main action, easy to find.** The main step on a screen is the one filled teal button. The others are light. A group never has two filled buttons.
+3. **More than color.** Chosen, pressed and done also show a check mark or a thick edge and a word. Nothing is told by color alone.
+4. **Big enough to press.** Buttons at least 48 by 48 pixels, with at least 8 pixels between them.
+5. **Easy to read.** Atkinson Hyperlegible, made for low vision. Text at least 18 pixels on a phone, lines 1.5 apart, paragraphs no wider than about 60 letters and lined up on the left. Words on buttons are centered.
+6. **Strong contrast.** Text at least 4.5:1, body text closer to 7:1, and the edge of a button or a box at least 3:1 against the page. No light-gray words.
+7. **One focus ring.** Thick, the same everywhere, and visible on every color, for keyboard and switch users.
+8. **The same thing looks the same everywhere.** One look per kind of button (main, other, back, close), one card, one window. People learn it once.
+9. **Calm.** Nothing moves by itself. Any movement is gentle, and stops with reduced motion or Quiet. Nothing flashes.
+10. **Grown-up and warm.** Real colors, no cartoon fonts, no rainbow tiles, no toy shapes. The warmth comes from the pictures and the people in them.
+11. **Less to sort through.** Fewer boxes and fewer lines. The heading says where I am.
+12. **Every display option keeps working:** larger text, wider letters, fewer pictures, dark, high contrast, quiet and reduced motion.
 
 ## What is wrong today
 
