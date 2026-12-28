@@ -30,6 +30,7 @@ function exportPracticeRecord(state) {
       input.focus();
       return;
     }
+    /** Every practice shift this person has done, with its date and score. */
     const history = shiftSim.shifts.flatMap(({ id }) => {
       const entries = academyShift(id)?.history;
       return Array.isArray(entries) ? entries.map(row => ({ id, date: row?.date, right: row?.right, total: row?.total })) : [];
@@ -134,14 +135,17 @@ function renderTeamDashboard(page, back) {
       const head = el("thead"),
         line = el("tr"),
         body = el("tbody");
+      // A column heading for each header.
       for (const text of headers) {
         const th = el("th", text);
         th.scope = "col";
         line.append(th);
       }
       head.append(line);
+      // A table row for each row, the first cell as the row's heading.
       for (const cells of rows) {
         const row = el("tr");
+        /** The first cell heads its row; the others are plain cells. */
         cells.forEach((value, i) => {
           const cell = el(i ? "td" : "th");
           if (!i) cell.scope = "row";
@@ -157,6 +161,7 @@ function renderTeamDashboard(page, back) {
     const team = table(
       staffT("Practice by person"),
       [staffT("Team code"), staffT("Rules for"), staffT("Courses completed")],
+      /** A row for each person: their code, state, and the courses they finished. */
       people.map(person => [
         person.code,
         staffT(stateRules.list.find(r => r.code === person.state).name),
@@ -193,7 +198,9 @@ function renderTeamDashboard(page, back) {
     const history = table(
       staffT("Recent shifts"),
       [staffT("Team code"), staffT("Practice shift"), staffT("Date practiced"), staffT("Good choices")],
+      /** A row for each shift any person practiced. */
       people.flatMap(person =>
+        /** One row: who, which shift, when, and how many were right. */
         person.history.map(row => [
           person.code,
           staffT(shiftSim.shifts.find(s => s.id === row.id).title),
@@ -206,6 +213,7 @@ function renderTeamDashboard(page, back) {
     const content = el("div");
     const sections = [[team], [topics, gap], [historyNote, history]];
     const nav = el("div", undefined, "day-actions");
+    /** Shows section i and marks its button as pressed. */
     function choose(i) {
       content.replaceChildren(...sections[i]);
       Array.from(nav.children).forEach((b, j) => b.setAttribute("aria-pressed", String(i === j)));

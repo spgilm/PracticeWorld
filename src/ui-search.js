@@ -137,6 +137,7 @@ function searchEntries() {
     "ai-partner": "computer chat"
   };
   const skills = pageTopics.practice.flatMap(t => t.tiles.map(pageTopics.idOf));
+  // Every picture on the Play and Skills pages can be found, with extra words to find it by.
   for (const t of playCorner.tiles)
     rows.push({
       type: skills.includes(t.id) ? "skill" : "tile",
@@ -145,6 +146,7 @@ function searchEntries() {
       words: (extra[t.id] || "") + (skills.includes(t.id) ? " practice" : " game play"),
       scene: "@" + t.id
     });
+  // Practice that isn't a picture tile, with words to find it by.
   for (const [id, title, words] of [
     ["openInterviewStudio", "Interview studio", "job questions strengths"],
     ["openMoneyPractice", "Money practice", "pay budget change stub"],
@@ -169,6 +171,7 @@ function searchEntries() {
     ...practiceDisplay.toggles.map(t => t[1]),
     ...practiceSettings.list().map(s => s.label)
   ];
+  // Every setting, once each.
   for (const label of new Set(settings))
     rows.push({
       type: "setting",
@@ -198,10 +201,12 @@ function openSearch(text = "") {
   label.append(box);
   count.setAttribute("role", "status");
   const ideas = el("div", undefined, "find-ideas");
+  // A button for each idea to search for.
   for (const word of ["Bus", "Money", "Friends", "Cooking", "Work", "Doctor", "Games"])
     ideas.append(
       button(
         word,
+        /** Searches for this idea. */
         () => {
           box.value = word;
           draw();
@@ -211,6 +216,7 @@ function openSearch(text = "") {
       )
     );
   dialog.append(label, ideas, count, results);
+  /** Closes search and opens what was chosen. */
   const go = entry => {
     dialog.close();
     searchKinds[entry.type][1](entry.id);
@@ -238,6 +244,7 @@ function openSearch(text = "") {
         : "Nothing matched. Try one word, like “bus”.";
     // Groups follow their best match, so what fits most is on top.
     const groups = new Map();
+    // Put each result in the group for its kind, in order of how well it fits.
     for (const e of found) {
       const name = searchKinds[e.type][0];
       if (!groups.has(name)) groups.set(name, []);
@@ -254,6 +261,7 @@ function openSearch(text = "") {
           part.append(
             button(
               "Show " + (list.length - SHOWN) + " more: " + name,
+              /** Shows the rest of the group and moves the focus to the first new one. */
               event => {
                 const at = grid.children.length;
                 grid.append(...list.slice(SHOWN).map(row));
@@ -268,6 +276,7 @@ function openSearch(text = "") {
     );
   }
   box.addEventListener("input", draw);
+  /** Enter opens the best result. */
   box.addEventListener("keydown", event => {
     if (event.key === "Enter" && first) {
       event.preventDefault();

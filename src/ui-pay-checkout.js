@@ -6,7 +6,9 @@ function openPayCheckout() {
   const draw = hobbyPlay.travelPicture(stage, keys, act),
     title = el("h3"),
     items = el("p");
+  /** Opens the story about paying at the checkout, once the stories are loaded. */
   const story = button("Pay at the checkout", () =>
+    /** Closes this practice and opens the story. */
     practiceDoors.bring("stories", () => {
       dialog.close();
       openSkillsPractice("skill-checkout");
@@ -35,6 +37,7 @@ function openPayCheckout() {
       case "budget":
         return [tap("remove", "Take something off", "Take off", 273, 245, 128), tap("pay", "Pay", "Pay", 530, 180, 128)];
       case "remove":
+        /** A button over each thing bought, with its price, to take it off. */
         return v.items.map((id, i) => {
           const name = id[0].toUpperCase() + id.slice(1);
           return tap(id, name + " " + C.money(C.prices[id]), C.money(C.prices[id]), 168 + i * 182, 180, 192);
@@ -52,6 +55,7 @@ function openPayCheckout() {
   const ink = "#18364a",
     person = hobbyPlay.person;
   const rect = (x, y, w, h, fill, r = 6) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}"/>`;
+  /** Bold centered words at x, y. */
   const text = (x, y, s, t, c = ink) =>
     `<text x="${x}" y="${y}" font-size="${s}" fill="${c}" font-weight="700" text-anchor="middle">${t}</text>`;
   const shop = sceneWithPeople("checkout", "checkout-room", [], { phase: "day", season: "none" }).innerHTML;
@@ -93,6 +97,7 @@ function openPayCheckout() {
       text(114, 270, 33, C.money(C.sum(lines)))
     );
   }
+  /** A paper bill at x, y for `amount`. */
   const bill = (x, y, amount) =>
     rect(x, y, 110, 64, "#144d41") + rect(x + 5, y + 5, 100, 54, "#c4e6c2") + text(x + 55, y + 44, 33, C.money(amount));
   /** Show the change as one five, two ones and two quarters. */
@@ -138,6 +143,7 @@ function openPayCheckout() {
   function closeUp(v) {
     const { step, removed } = state;
     const counter = rect(0, 0, 720, 436, "#e7eef0", 0) + rect(0, 246, 720, 190, "#1d5c5a", 0) + rect(0, 232, 720, 16, "#2b3a44", 0);
+    /** A card for one thing, with its name and price. */
     const card = (x, id, top, price = C.money(C.prices[id])) =>
       rect(x - 64, top, 128, 80, "#fffaf0", 12) + text(x, top + 31, 24, named(id)) + text(x, top + 68, 30, price);
     if (step === "remove")
@@ -287,6 +293,7 @@ function openPayCheckout() {
     state = next.state;
     show();
   }
+  /** Choosing a round in the list restarts the practice at that round. */
   hobbyPlay.pickRound(keys, C.rounds, round => {
     firstRound = round;
     state = C.start(round);

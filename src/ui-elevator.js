@@ -9,7 +9,9 @@ function openElevator(round) {
     help = el("p", "Stay inside. Ring the alarm, call 911 and wait for professional help."),
     source = el("p", undefined, "kit-sources"),
     link = el("a", "New York City elevator safety (PDF)"),
+    /** Opens the story about an elevator out of order, once the stories are loaded. */
     story = button("The elevator is out of order", () =>
+      /** Closes this practice and opens the story. */
       practiceDoors.bring("stories", () => {
         dialog.close();
         openSkillsPractice("skill-elevator");
@@ -114,6 +116,7 @@ function openElevator(round) {
   }
 
   const box = (x, y, w, h, fill, more = "") => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" ${more}/>`,
+    /** Bold words at x, y, centered unless `more` says otherwise. */
     text = (x, y, size, words, fill = "#17344a", more = 'text-anchor="middle"') =>
       `<text x="${x}" y="${y}" font-size="${size}" font-weight="700" fill="${fill}" ${more}>${words}</text>`;
   const LINE = 'stroke="#17344a" stroke-width="5"';
@@ -125,6 +128,7 @@ function openElevator(round) {
     const part = open ? 16 : w / 2;
     return [x, x + w - part]
       .map(
+        /** Each half of the door, with a light stripe. */
         at =>
           box(at, y, part, h, "#bccad3", 'stroke="#5b7080" stroke-width="3"') +
           box(at + part * 0.22, y + 12, part * 0.16, h - 24, "#dbe5ea")
@@ -142,6 +146,7 @@ function openElevator(round) {
       box(18, 14, 220, 172, "#fff", 'rx="12" ' + LINE) +
       ["3", "2", "1", "P"]
         .map(
+          /** A line of the sign for each floor, the one the player wants in yellow. */
           (id, i) =>
             (id === v.ride.to ? box(24, 20 + i * 40, 208, 40, "#ffdc76", 'rx="8"') : "") +
             text(44, 51 + i * 40, 30, id, "#17344a", "") +
@@ -251,6 +256,7 @@ function openElevator(round) {
       asking = step === "stuck",
       // The floor's number stands next to whoever is in the doorway.
       at = step === "stop" || v.ride.stuck ? 206 : 156;
+    /** A floor button on the panel, yellow for where the player is going (not drawn while choosing). */
     const number = (id, x, y) =>
       step === "panel"
         ? ""
@@ -345,6 +351,7 @@ function openElevator(round) {
   hobbyPlay.pickRound(
     keys,
     E.rides.map(ride => ride.title),
+    /** Choosing a round in the list restarts the practice at that round. */
     round => {
       firstRound = round;
       state = E.start(round);

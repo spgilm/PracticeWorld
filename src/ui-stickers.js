@@ -16,6 +16,7 @@ const stickerView = (() => {
   try {
     state = B.clean(JSON.parse(localStorage.getItem(KEY) || "null"));
   } catch {}
+  /** Saves the stickers. A browser that won't store them changes nothing. */
   const save = () => {
     try {
       localStorage.setItem(KEY, JSON.stringify(state));
@@ -52,6 +53,7 @@ const stickerView = (() => {
   function confetti(card) {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches || document.body.classList.contains("reduce-motion")) return;
     const box = el("div", undefined, "sticker-confetti");
+    // Fourteen bits of confetti, each told its number for the CSS.
     for (let i = 0; i < 14; i++) {
       const bit = el("span");
       bit.style.setProperty("--i", i);
@@ -67,6 +69,7 @@ const stickerView = (() => {
       if (!waiting.length)
         trip.addEventListener(
           "close",
+          /** After the trip closes, the stickers that waited are shown. */
           () => {
             const all = waiting;
             waiting = [];
@@ -95,14 +98,17 @@ const stickerView = (() => {
       card.remove();
       if (inside) (before?.isConnected ? before : document.getElementById("screen-title"))?.focus();
     };
+    /** Closes the card and opens the sticker book. */
     const book = button("Sticker book", () => {
         card.remove();
         openStickerBook();
       }),
       close = button("×", shut, "sticker-card-close");
+    /** Remembers where focus came from, so closing goes back there. */
     card.addEventListener("focusin", e => {
       if (e.relatedTarget && !card.contains(e.relatedTarget)) before = e.relatedTarget;
     });
+    /** Escape closes the card. */
     card.addEventListener("keydown", e => {
       if (e.key === "Escape") {
         e.stopPropagation();
@@ -115,6 +121,7 @@ const stickerView = (() => {
     row.append(close);
     tools.append(
       book,
+      /** Stops showing new stickers; they wait in the sticker book. */
       button("Don’t show these", () => {
         celebrate.set("off");
         shut();
@@ -166,6 +173,7 @@ const stickerView = (() => {
     art,
     earned: () => [...state.earned],
     count: () => state.earned.length,
+    /** Loads the stickers saved on this device again. */
     reload() {
       try {
         state = B.clean(JSON.parse(localStorage.getItem(KEY) || "null"));

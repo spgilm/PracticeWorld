@@ -13,6 +13,7 @@ const buildNotesView = (() => {
   navigator.serviceWorker
     ?.getRegistration?.()
     .then(r => {
+      // Some notes are only about a service worker, so they wait to know if one is running.
       swReady = !!r;
       if (on) schedule();
     })
@@ -39,6 +40,7 @@ const buildNotesView = (() => {
     const head = el("strong", "How it's built");
     const text = el("p", buildNotes.fill(note.text, stats));
     const links = el("p", undefined, "build-note-links");
+    /** A link to a file of the project, opening in a new tab. */
     const add = (label, path) => {
       const a = el("a", label);
       a.href = buildNotes.link(path);
@@ -56,8 +58,10 @@ const buildNotesView = (() => {
     queued = false;
     if (!on) return;
     observer?.disconnect();
+    // Each note goes next to what it explains, if that is on the screen.
     for (const note of buildNotes.notes) {
       if (note.needs === "service-worker" && !swReady) continue;
+      // Every place on the screen that this note is about, skipping hidden ones and notes themselves.
       for (const target of document.querySelectorAll(note.selector)) {
         if (target.closest(".build-note") || target.getClientRects().length === 0) continue;
         // Inside the footer the note goes at the end; elsewhere right after the thing it explains.
@@ -70,12 +74,14 @@ const buildNotesView = (() => {
     }
     observer?.observe(document.body, { childList: true, subtree: true });
   }
+  /** Draws the notes once, at the next frame, however many changes asked. */
   function schedule() {
     if (!queued) {
       queued = true;
       requestAnimationFrame(render);
     }
   }
+  /** Takes every note off the screen. */
   function clear() {
     document.querySelectorAll(".build-note").forEach(n => n.remove());
   }
@@ -89,6 +95,7 @@ const buildNotesView = (() => {
     const sw = document.querySelector(".build-notes-switch");
     if (sw) sw.setAttribute("aria-pressed", String(on));
     if (on) {
+      /** Whenever something new appears on the screen, the notes are drawn again. */
       observer ||= new MutationObserver(list => {
         if (list.some(m => [...m.addedNodes].some(n => n.nodeType === 1 && !n.classList?.contains("build-note")))) schedule();
       });

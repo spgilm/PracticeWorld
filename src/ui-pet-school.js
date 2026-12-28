@@ -6,6 +6,7 @@ function openPetSchool() {
     NS = "http://www.w3.org/2000/svg";
   dialog.classList.add("lessons", "pet-school");
   dialog.append(page);
+  /** A heading that can take the focus. */
   const title = t => {
     const h = el("h3", t);
     h.tabIndex = -1;
@@ -37,7 +38,9 @@ function openPetSchool() {
   function choose(focus) {
     const h = title("Who comes to school?"),
       grid = el("div", undefined, "pet-choices");
+    // A button for each kind of pet.
     for (const [k, n] of pets) {
+      /** Chooses this pet, remembers it, and opens its school. */
       const b = button("", () => {
         kind = k;
         petCare.save(petCare.choose(petCare.load(), k));
@@ -56,6 +59,7 @@ function openPetSchool() {
     const h = title("What will you teach?"),
       list = el("div", undefined, "lesson-choices"),
       n = S.lessons.filter(l => S.knows(all, kind, l.id)).length;
+    // A button for each lesson, saying whether the pet knows it or is learning.
     for (const l of S.lessons)
       list.append(
         button(
@@ -85,12 +89,14 @@ function openPetSchool() {
       list = el("div", undefined, "lesson-choices"),
       nav = el("div", undefined, "day-actions");
     say.setAttribute("role", "status");
+    /** Shows how far the pet has come in this lesson, as paw prints. */
     const steps = () => {
       const at = S.level(all, kind, l.id);
       bar.textContent = "🐾".repeat(at) + "▫️".repeat(S.ENOUGH - at);
       bar.setAttribute("role", "img");
       bar.setAttribute("aria-label", at + " of " + S.ENOUGH + " steps learned");
     };
+    // A button for each way to try the lesson.
     for (const t of S.tries)
       list.append(
         button(
@@ -143,6 +149,7 @@ function openPetSchool() {
     spot.setAttribute("transform", "translate(210 306) scale(1.05)");
     spot.innerHTML = petCare.art(kind, "older");
     scene.append(spot);
+    // A button for each thing to try when someone wants to meet the pet.
     for (const [words, then] of [
       ["Let Bea say hello", "Bea asks first, “Can I pet your " + kind + "?” You say yes. Your " + kind + " likes her."],
       [
@@ -156,6 +163,7 @@ function openPetSchool() {
       list.append(
         button(
           words,
+          /** Says what happens. */
           () => {
             say.textContent = then;
           },

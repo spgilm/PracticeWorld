@@ -34,6 +34,7 @@ function sayItMyWay(view, pick) {
     if (!close.length) return;
     ask.append(
       ...close.map(at => button(view.choices[at].label, () => pick(view.choices[at].index), "lesson-answer")),
+      /** Not what they meant: says to try other words, and goes back to the box. */
       button("No, something else", () => {
         ask.replaceChildren();
         note.textContent = "Okay. Try other words, or pick an answer above.";
@@ -41,6 +42,7 @@ function sayItMyWay(view, pick) {
       })
     );
   };
+  /** Enter in the box sends it. */
   input.addEventListener("keydown", e => {
     if (e.key === "Enter") {
       e.preventDefault();
@@ -50,6 +52,7 @@ function sayItMyWay(view, pick) {
   const row = el("div", undefined, "day-actions");
   row.append(button("Say it", send, "vs-primary"));
   row.append(
+    /** Puts the message from the talk board in the box and sends it. */
     button("Use my talk board message", () => {
       const text = aacBoards.sentence(sharedDraft);
       if (text) {
@@ -72,6 +75,7 @@ function hearWords(Listen, input, note, send, box) {
       el("p", "Your browser may send your voice to its maker to turn it into words. PracticeWorld doesn’t keep it."),
       button(
         "Okay, use my voice",
+        /** Remembers the yes, and listens for words. */
         () => {
           allowed.set(true);
           ask.remove();
@@ -79,6 +83,7 @@ function hearWords(Listen, input, note, send, box) {
         },
         "vs-primary"
       ),
+      /** No microphone: back to typing. */
       button("No, I’ll type", () => {
         ask.remove();
         input.focus();
@@ -94,14 +99,17 @@ function hearWords(Listen, input, note, send, box) {
   ear.interimResults = false;
   ear.maxAlternatives = 1;
   note.textContent = "Listening…";
+  /** What was heard goes in the box and is sent. */
   ear.onresult = e => {
     input.value = e.results[0][0].transcript;
     note.textContent = "";
     send();
   };
+  /** Nothing could be heard. */
   ear.onerror = () => {
     note.textContent = "I didn’t hear that. Try again, or type it.";
   };
+  /** Stopped listening without hearing anything. */
   ear.onend = () => {
     if (note.textContent === "Listening…") note.textContent = "I didn’t hear anything. Try again, or type it.";
   };

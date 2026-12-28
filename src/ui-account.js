@@ -17,6 +17,7 @@ function openAccount() {
   const what = el("details", undefined, "account-what");
   const saved = el("ul"),
     notSaved = el("ul");
+  /** What an account saves, as a list. */
   ["My day", "Display and reading settings", "Stickers", "Goals", "Staff academy progress", "My resume"].forEach(t =>
     saved.append(el("li", t))
   );
@@ -121,12 +122,14 @@ function openAccount() {
         loadSync()
           .then(() => holder.replaceWith(syncPanel(acct)))
           .catch(() => {
+            // Sync is a separate file. Without internet it can't load.
             holder.textContent = "Sync couldn't load. Try again when you're back online.";
           });
       }
       const out = button("Sign out", () => busy(() => acct.signOut(), out));
       const del = button(
         "Delete my account…",
+        /** Shows the question before deleting. */
         () => {
           confirmBox.hidden = false;
           yes.focus();
@@ -139,6 +142,7 @@ function openAccount() {
       confirmBox.append(
         el("p", "This can't be undone. Things saved on this device stay here."),
         yes,
+        /** Keeps the account and hides the question. */
         button("Keep my account", () => {
           confirmBox.hidden = true;
           del.focus();
@@ -153,6 +157,7 @@ function openAccount() {
     const guest = button("Try as a guest", () => busy(() => acct.guest(), guest), "vs-primary");
     const [label, input] = field("account-email", "Email");
     const send = button("Email me a sign-in link", () => busy(() => acct.email(input.value), send));
+    /** Enter in the email box sends the link. */
     input.addEventListener("keydown", e => {
       if (e.key === "Enter") {
         e.preventDefault();
@@ -186,6 +191,7 @@ function openAccount() {
 
 // A sign-in link brings the person back here: finish signing in and show the Account screen.
 if (globalThis.practiceAccount && accountKit.authReturn()) {
+  /** Takes the sign-in out of the address, then opens Account. */
   practiceAccount.restore().then(s => {
     try {
       history.replaceState(null, "", location.pathname);
@@ -194,6 +200,7 @@ if (globalThis.practiceAccount && accountKit.authReturn()) {
     openAccount();
   });
 } else if (globalThis.practiceAccount && practiceAccount.hasSaved()) {
+  /** Turns sync on again when the person is signed in and had it on. */
   practiceAccount.restore().then(s => {
     let on = false;
     try {

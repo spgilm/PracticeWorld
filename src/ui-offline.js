@@ -47,8 +47,11 @@
     };
     dialog.append(el("h3", "Activities"), about, rest);
     tell();
+    // Hear about the internet coming and going while this is open.
     for (const type of ["practice-offline", "online", "offline"]) addEventListener(type, tell);
+    /** Stop listening once the window closes. */
     dialog.addEventListener("close", () => {
+      // Each event this window listened for.
       for (const type of ["practice-offline", "online", "offline"]) removeEventListener(type, tell);
     });
     if (!practiceOffline.supported) return;
@@ -67,11 +70,13 @@
       actions
     );
     const get = button("Download voices for offline", download, "vs-primary"),
+      /** Deletes the saved voices and checks again. */
       drop = button("Remove saved voices", async () => {
         await practiceOffline.ask("remove-voices");
         await check();
         get.focus();
       });
+    /** Says whether the voices are saved on this device, and which buttons make sense now. */
     async function check() {
       const { voices } = await practiceOffline.ask("status"),
         all = voices >= practiceLoader.lazy.dialogue.length;
@@ -86,6 +91,7 @@
       status.textContent = "Downloading voices…";
       let ok = false;
       try {
+        // Ask for every voice; the bar moves as each is saved. It worked if none failed.
         ok = !(
           await practiceOffline.ask("voices", now => {
             bar.value = (now.saved + now.failed) / now.total;
@@ -101,6 +107,7 @@
         drop.focus();
       } else status.textContent = "Some voices did not download. Check your internet, then try again.";
     }
+    /** If the check fails, says so. */
     check().catch(() => {
       status.textContent = "Voices can't be checked right now.";
     });

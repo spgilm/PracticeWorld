@@ -39,6 +39,7 @@ function openMovement() {
     svg.querySelectorAll(".avatar-mouth-open").forEach(n => n.remove());
     return svg;
   }
+  /** Stops the moving pictures and the music. */
   const quiet = () => {
     clearInterval(timer);
     timer = 0;
@@ -49,6 +50,7 @@ function openMovement() {
     quiet();
     const go = button("Start", () => play(V.plan(mood, Math.floor(Math.random() * 8)), 0), "vs-primary"),
       all = el("div", undefined, "move-list");
+    // A button for each move, to play it alone.
     for (const m of V.moves) all.append(button(m.name, () => play([m], 0)));
     /** Standing or seated, remembered for the moves. */
     page.replaceChildren(
@@ -80,6 +82,7 @@ function openMovement() {
           box = el("input");
         box.type = "checkbox";
         box.checked = music;
+        /** Remembers whether music plays with the moves. */
         box.onchange = () => {
           music = box.checked;
         };
@@ -105,6 +108,7 @@ function openMovement() {
       stage.append(...m.frames.map(figure));
     } else {
       let i = 0;
+      /** Switches between the two pictures of the move. */
       const draw = () => {
         stage.replaceChildren(figure(m.frames[i]));
         i = 1 - i;
@@ -118,12 +122,14 @@ function openMovement() {
         ? button("Next move", () => play(moves, at + 1), "vs-primary")
         : button(
             "That’s enough for today",
+            /** Ends the moves and asks how the body feels. */
             () => {
               choose();
               announce("Nice. How does your body feel now?");
             },
             "vs-primary"
           ),
+      /** Ends the moves and goes back to the first button. */
       button("Stop", () => {
         choose();
         page.querySelector("button").focus();
@@ -133,6 +139,7 @@ function openMovement() {
       /** Hold still stops the pictures; Keep moving starts them again. */
       nav.append(
         (() => {
+          /** Hold still stops the pictures; pressing again starts them. */
           const b = button("Hold still", () => {
             if (timer) {
               clearInterval(timer);

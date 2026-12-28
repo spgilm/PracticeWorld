@@ -20,6 +20,7 @@ function openMosaic() {
     show();
     tell(M.save(localStorage, s) ? words : "This browser can’t keep your mosaic. You can still make one now.");
   }
+  /** Paints tile i with the color picked, and says so. */
   function paint(i) {
     const next = M.color(s, i, color);
     change(next, "Tile " + (i + 1) + " is " + M.now(next).tiles[i] + ".");
@@ -27,6 +28,7 @@ function openMosaic() {
   }
   // ---- Buttons that stay the same buttons, so someone on a keyboard never loses their place ----
   const swatches = M.colors.map(([id, hex]) => {
+      /** Picks this color. */
       const b = button(id[0].toUpperCase() + id.slice(1), () => {
           color = id;
           show();
@@ -47,6 +49,7 @@ function openMosaic() {
     }),
     /** A button for one design. Choosing it starts that design. */
     designs = M.names.map(id => {
+      /** Starts this design, saves it, and goes back up to the picture. */
       const b = button(M.designs[id][0], () => {
         s = M.choose(s, id);
         before = [];
@@ -68,8 +71,10 @@ function openMosaic() {
     const now = M.now(s);
     art.innerHTML = M.draw(now);
     svg.setAttribute("aria-label", "Your mosaic. " + M.say(now));
+    // Only the color picked is pressed.
     for (const b of swatches) b.setAttribute("aria-pressed", String(b.dataset.color === color));
     tiles.forEach((b, i) => b.setAttribute("aria-label", "Paint tile " + (i + 1) + " (" + now.tiles[i] + ")"));
+    // Each design's button: pressed if it is the one chosen, with a small picture of it.
     for (const b of designs) {
       const own = M.choose(s, b.dataset.design);
       b.setAttribute("aria-pressed", String(b.dataset.design === s.design));
@@ -77,6 +82,7 @@ function openMosaic() {
       b.querySelector("svg").innerHTML = M.draw(M.now(M.isBlank(own) ? M.idea(own, 0) : own), true);
     }
   }
+  /** Tapping a tile in the picture paints it. */
   svg.addEventListener("click", e => {
     const tile = e.target.closest("[data-part]");
     if (tile) paint(Number(tile.dataset.part));
@@ -92,6 +98,7 @@ function openMosaic() {
     colorBox,
     hobbyPlay.group(
       "Your mosaic",
+      /** Puts back the last change, if there is one. */
       button("Undo", () => {
         const last = before.pop();
         if (!last) return tell("There is nothing to undo.");
@@ -104,6 +111,7 @@ function openMosaic() {
       button("Start over", () => change(M.put(s, M.blank()), "All tiles are cream again. Undo brings your colors back.")),
       button(
         "Hang it in the gallery",
+        /** Hangs the artwork in the gallery, once a tile has color. */
         () => {
           if (M.isBlank(s)) return tell("Color a tile first. Then you can hang it.");
           change(M.hang(s), "It hangs in the artwork gallery now.");
@@ -115,6 +123,7 @@ function openMosaic() {
     more,
     hobbyPlay.group(
       "After this",
+      /** Closes this and opens the gallery. */
       button("See the gallery", () => {
         dialog.close();
         openRecreation("gallery");

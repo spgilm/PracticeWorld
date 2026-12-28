@@ -9,10 +9,12 @@ function openMainStreet() {
     (() => {
       const row = el("div", undefined, "day-actions");
       row.append(
+        /** Closes this and walks down the street. */
         button("Walk down the street", () => {
           dialog.close();
           openStreet();
         }),
+        /** Closes this and opens the town map. */
         button("Town map", () => {
           dialog.close();
           openTownMap();
@@ -22,9 +24,11 @@ function openMainStreet() {
     })()
   );
   const grid = el("div", undefined, "main-street-grid");
+  // A button for each place in town.
   for (const place of townPlaces.places) {
     const b = button(
       "",
+      /** Closes this and opens the place. */
       () => {
         dialog.close();
         openTownPlace(place.id);
@@ -46,6 +50,7 @@ function openTownPlace(id) {
   dialog.dataset.place = place.id;
   dialog.addEventListener(
     "close",
+    /** Leaving a place stops reading aloud and its background sounds. */
     () => {
       stopSpeech();
       soundFx.stopAmbient();
@@ -72,6 +77,7 @@ function openTownPlace(id) {
     scene.append(el("p", "In this room: " + place.cast.join(" and ") + ".", "vs-note"), el("p", "Gus says: " + place.tip, "place-tip"));
     const stories = jobCommunity.stories.filter(s => s.group === place.id);
     const list = el("div", undefined, "lesson-choices");
+    // A button for each story at this place.
     for (const s of stories)
       list.append(
         button(
@@ -80,6 +86,7 @@ function openTownPlace(id) {
           () =>
             storyPacks.start(
               s.id,
+              /** Plays the story here, if the page is still open. */
               story =>
                 page.isConnected &&
                 storyPlayer(page, story, {
@@ -99,6 +106,7 @@ function openTownPlace(id) {
       words.append(
         button(
           "Add “" + a.label + "” to My day",
+          /** Adds the place's routine to My day. */
           () => {
             dayWorkspace.addToDay(a.id);
             announce(a.label + " is on your day.");
@@ -108,6 +116,7 @@ function openTownPlace(id) {
       );
     }
     words.append(
+      /** Back to Main Street. */
       button("Back to Main Street", () => {
         dialog.close();
         openMainStreet();

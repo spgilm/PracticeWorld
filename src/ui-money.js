@@ -5,6 +5,7 @@ function openMoneyPractice() {
   const dialog = dayWorkspace.open("Money practice");
   dialog.classList.add("lessons", "money-practice");
   const body = el("div");
+  /** A note that a screen reader reads when it changes. */
   const status = () => {
     const s = el("p", undefined, "lesson-feedback");
     s.setAttribute("role", "status");
@@ -32,10 +33,12 @@ function openMoneyPractice() {
     wallet.setAttribute("aria-hidden", "true");
     const count = el("p", undefined, "money-count");
     const feedback = status();
+    /** Shows a $1 bill for each dollar given, and the total. */
     const draw = () => {
       wallet.replaceChildren(...Array.from({ length: dollars }, () => el("span", "$1", "money-bill")));
       count.textContent = "You are giving " + M.fmt(dollars) + ".";
     };
+    /** Takes one dollar back, if any. */
     const less = button("Take one back", () => {
       if (dollars > 0) dollars--;
       draw();
@@ -46,6 +49,7 @@ function openMoneyPractice() {
       el("p", name + " costs " + M.fmt(price) + ".", "money-price"),
       wallet,
       count,
+      /** Adds a dollar. */
       button("Add a dollar", () => {
         dollars++;
         draw();
@@ -53,6 +57,7 @@ function openMoneyPractice() {
       less,
       button(
         "Pay",
+        /** Says whether the dollars given are enough. */
         () => {
           feedback.textContent = M.check(price, dollars).message;
         },
@@ -80,6 +85,7 @@ function openMoneyPractice() {
       ["Net pay (take-home)", M.fmt(M.net)]
     ];
     table.append(cap);
+    // A table row for each line, the first cell as its heading.
     for (const [label, value] of rows) {
       const tr = el("tr");
       tr.append(el("th", label), el("td", value));
@@ -92,8 +98,10 @@ function openMoneyPractice() {
       const set = el("fieldset", undefined, "money-question"),
         feedback = status();
       set.append(el("legend", i + 1 + ". " + q));
+      /** A button for each answer. Pressing one says whether it is right, and why. */
       options.forEach((option, j) =>
         set.append(
+          /** Says whether this answer is right, and why. */
           button(option, () => {
             feedback.textContent = (j === correct ? "Yes! " : "Not quite. ") + why;
           })

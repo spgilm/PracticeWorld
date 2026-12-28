@@ -54,6 +54,7 @@ function renderMarketPlay() {
         picture?.animate([{ transform: "rotate(0)" }, { transform: "rotate(-2deg)" }, { transform: "rotate(0)" }], { duration: 400 });
     }
   };
+  /** Goes to another room of the market and draws it. */
   const visit = room => {
     marketRoom = room;
     render();
@@ -102,6 +103,7 @@ function renderMarketPlay() {
     section.append(el("h3", label));
     const items = el("div", undefined, "market-object-grid");
     if (!list.length) section.append(el("p", "Empty"));
+    // A button for each kind of food in this place, with how many there are.
     for (const [id, name, , art] of marketPlay.goods) {
       const count = list.filter(x => x === id).length;
       if (!count) continue;
@@ -126,6 +128,7 @@ function renderMarketPlay() {
       basket = [objects(marketGame.basket, "Your basket", "remove")];
     if (!marketGame.review) {
       sides.push([el("h3", "Food shelf"), board]);
+      // An Add button for each food, with its price. They stop working once the basket holds 8.
       for (const [id, name, price, art] of marketPlay.goods)
         add("Add " + name + " · $" + price, () => act("add", id), id, foodArt(art)).disabled = marketGame.basket.length >= 8;
     }
@@ -133,6 +136,7 @@ function renderMarketPlay() {
       basket.push(
         button(
           "Pay $" + marketPlay.total(marketGame),
+          /** Pays for the basket. If the money is enough, the food goes home to the cupboard. */
           () => {
             const result = marketPlay.checkout(marketGame, personal, personalWorld.purchase);
             marketGame = result.state;
@@ -169,8 +173,10 @@ function renderMarketPlay() {
     const collection = el("section", undefined, "market-container");
     collection.append(el("h3", "Picnics you made"));
     if (!marketGame.served.length) collection.append(el("p", "Your picnic creations will appear here."));
+    // Each meal made so far, as pictures and words.
     for (const meal of marketGame.served) {
       const row = el("div", undefined, "cafe-serving-art");
+      // The picture of each food in the meal.
       for (const id of meal) row.append(foodArt(id));
       collection.append(row, el("p", meal.join(", ")));
     }
@@ -198,12 +204,14 @@ function renderMarketPlay() {
       }
       stage.push(scene);
     }
+    // A button for each pet to look after.
     for (const id of ["cat", "dog", "rabbit"]) {
       const b = add("Choose " + id, () => act("pet", id), id, recreationArt(id === "cat" ? "pet" : id));
       b.setAttribute("aria-pressed", String(marketGame.pet === id));
     }
     if (marketGame.pet) {
       const toys = el("div", undefined, "grid");
+      // A button for each thing to give the pet.
       for (const [id, label, icon] of [
         ["ball", "Ball", "⚾"],
         ["brush", "Brush", "🪮"],

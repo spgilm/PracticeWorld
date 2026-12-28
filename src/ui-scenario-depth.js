@@ -14,6 +14,7 @@ function openScenarioFollowup(id, trigger, previous = "", staff = false, place =
   dialog.classList.add("lessons");
   if (staff) dialog.lang = practiceLanguage.htmlLang();
   dialog.append(page);
+  /** Stops reading aloud and puts the focus back where the window was opened from. */
   function close() {
     stopSpeech();
     if (trigger?.isConnected) restoreDialogFocus(dialog, trigger);
@@ -53,6 +54,7 @@ function openScenarioFollowup(id, trigger, previous = "", staff = false, place =
       const choices = el("div", undefined, "lesson-choices");
       choices.setAttribute("role", "group");
       choices.setAttribute("aria-label", t("Choices"));
+      // A button for each choice here. Choosing one adds a step to the path.
       for (const choice of view.choices) {
         const choose = () => show([...path, E.selectId(graph, state, choice.id)]);
         choices.append(button(t(choice.label), choose, "lesson-answer"));

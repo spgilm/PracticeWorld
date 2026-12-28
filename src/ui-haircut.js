@@ -6,7 +6,9 @@ function openHaircut(round) {
     { stage, side, keys, tell, dialog } = hobbyPlay.open("A haircut my way", "haircut");
   const draw = hobbyPlay.travelPicture(stage, keys, act),
     title = el("h3"),
+    /** Opens the story about not liking a haircut, once the stories are loaded. */
     story = button("I don't like how it looks", () =>
+      /** Closes this practice and opens the story. */
       practiceDoors.bring("stories", () => {
         dialog.close();
         openSkillsPractice("skill-salon-dislike");
@@ -29,6 +31,7 @@ function openHaircut(round) {
     gold = "#ffd060",
     teal = "#13685f";
   const rect = (x, y, w, h, c, r = 6) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${c}"/>`;
+  /** Bold centered words at x, y. */
   const text = (x, y, t, s = 32, c = ink) =>
     `<text x="${x}" y="${y}" font-size="${s}" font-weight="700" text-anchor="middle" fill="${c}">${t}</text>`;
   const at = (x, y, art, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})">${art}</g>`;
@@ -92,6 +95,7 @@ function openHaircut(round) {
     rect(-72, -90, 144, 180, white, 11) +
     rect(-61, -79, 122, 140, "#d8eeee") +
     '<path d="M-46 61Q-43 23 0 23Q43 23 46 61" fill="#426879"/><ellipse cy="-10" rx="38" ry="43" fill="#b98157"/><path d="M-42 -9Q-56 -61 -5 -64Q48 -68 42 -3Q16 -8 2 -42Q-4 -16 -42 -9" fill="#493126"/><path d="M-15 -5v6M15 -5v6M-7 13q7 5 14 0" stroke="#2e2124" stroke-width="5" stroke-linecap="round" fill="none"/>';
+  /** A framed example picture to show the stylist, at x, y. */
   const example = (art, x = 484, y = 253, s = 0.82) =>
     at(x, y, rect(-106, -103, 212, 206, ink, 24) + rect(-99, -96, 198, 192, white, 20) + art, s);
   /** What the feet rest on in a salon chair. */
@@ -145,6 +149,7 @@ function openHaircut(round) {
   // Cancel both a playing sample and a request that is still waiting for the device.
   let preview,
     sampled = false;
+  /** Stops the clippers sound, and any wait for it, and hides the note that it can't play. */
   function stopSample() {
     preview?.abort();
     preview = undefined;
@@ -154,6 +159,7 @@ function openHaircut(round) {
   dialog.addEventListener("close", stopSample, { once: true });
   dialog.addEventListener(
     "click",
+    /** Choosing something else in the scene stops the sound first. */
     event => {
       if (preview && event.target.closest(".trip-request,.trip-row button")) stopSample();
     },
@@ -175,6 +181,7 @@ function openHaircut(round) {
     if (next.preview) {
       sampled = true;
       show();
+      /** Says the sound can't play on this device. */
       const blocked = () => {
         unavailable.hidden = false;
       };
@@ -194,6 +201,7 @@ function openHaircut(round) {
     state = next.state;
     show();
   }
+  /** Choosing a round in the list stops the sound and restarts the practice at that round. */
   hobbyPlay.pickRound(keys, trip.rounds, round => {
     stopSample();
     state = trip.start(round);

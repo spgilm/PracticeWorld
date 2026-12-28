@@ -8,9 +8,11 @@ function openPottedPlants() {
     phase: "day",
     season: "none"
   });
+  // The garden picture's size.
   for (const [k, v] of Object.entries({ width: 720, height: 360 })) garden.setAttribute(k, v);
   // The garden is paler than the pots, so the pots are easy to find.
   const pale = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+  // A pale layer over the garden, behind the person.
   for (const [k, v] of Object.entries({ width: 720, height: 360, fill: "#eef6ea", opacity: 0.5 })) pale.setAttribute(k, v);
   garden.querySelector(".scene-person").before(pale);
   const left = i => 10 + i * 140,
@@ -20,6 +22,7 @@ function openPottedPlants() {
       '<rect y="356" width="720" height="44" fill="#6b472d"/><rect y="326" width="720" height="34" rx="4" fill="#a7774f"/><path d="M0 343H720" stroke="#8f6340" stroke-width="2"/>' +
         P.ids
           .map(
+            /** A place for each pot, with its name under it. */
             (id, i) =>
               `<g data-pot="${id}" transform="translate(${left(i)} 140)"></g><text data-name="${id}" x="${left(i) + 70}" y="388" text-anchor="middle" font-size="25" font-weight="700" fill="#fffaf0">${P.plants[id].name}</text>`
           )
@@ -48,6 +51,7 @@ function openPottedPlants() {
       svg,
       40,
       1000,
+      /** Each of the 40 steps tips the can a little more, then the drops fall. */
       i => {
         const lean = Math.min(1, i / 12);
         body.setAttribute("transform", `translate(${x + 96} 128) rotate(${(-34 * lean).toFixed(1)})`);
@@ -69,6 +73,7 @@ function openPottedPlants() {
     soundFx.play(type === "water" ? "whoosh" : type === "harvest" ? "chime" : "tick");
     tell(P.after(id, was));
   }
+  /** A button for each pot, which waters or tends it. */
   const pots = P.ids.map(id => {
       const b = button("", () => tap(id));
       b.dataset.plant = id;
@@ -87,12 +92,14 @@ function openPottedPlants() {
   /** Draws the pots, the names of their buttons and the basket. */
   function show() {
     const seen = [];
+    // Draw each plant as it is now, and list what it looks like for the picture's name.
     for (const id of P.ids) {
       const at = personal.garden[id];
       svg.querySelector(`[data-pot="${id}"]`).innerHTML = '<rect width="140" height="200" fill="transparent"/>' + P.art(id, at);
       seen.push(id + ", " + P.state(at).toLowerCase());
     }
     svg.setAttribute("aria-label", "Five pots on a bench, with Walt behind them: " + seen.join("; ") + ".");
+    // Each pot's button says what the plant is and how it is.
     for (const b of pots) {
       const at = personal.garden[b.dataset.plant];
       b.replaceChildren(el("span", P.label(b.dataset.plant, at)), el("small", P.state(at)));

@@ -1,6 +1,7 @@
 "use strict";
 /** Gus on Home: one tip at a time, read aloud, next tip, hide. */
 const guideState = {
+  /** Gus's saved state: the tips seen, and whether he is hidden. */
   load() {
     try {
       const v = JSON.parse(localStorage.getItem(townGuide.KEY) || "{}");
@@ -9,6 +10,7 @@ const guideState = {
       return { seen: [], hidden: false };
     }
   },
+  /** Saves Gus's state. A browser that won't store it changes nothing. */
   save(v) {
     try {
       localStorage.setItem(townGuide.KEY, JSON.stringify(v));
@@ -20,6 +22,7 @@ practiceSettings.register({
   label: "Show Gus, the town guide",
   type: "toggle",
   get: () => !guideState.load().hidden,
+  /** Shows or hides Gus from Settings. */
   set: on => {
     const v = guideState.load();
     v.hidden = !on;
@@ -31,6 +34,7 @@ practiceSettings.register({
 function guideCard() {
   const state = guideState.load();
   if (state.hidden) return null;
+  /** Who is using the app, so Gus picks tips for them. */
   const role = (() => {
     try {
       return localStorage.getItem("practiceworld.role.v1") || "player";
@@ -48,11 +52,13 @@ function guideCard() {
   const tip = el("p", undefined, "guide-tip");
   tip.setAttribute("aria-live", "polite");
   let current = townGuide.nextTip(state.seen, role);
+  /** Shows the tip, marked when it is about something new. */
   const show = () => {
     tip.textContent = (current?.isNew ? "What's new: " : "") + (current?.text || "");
   };
   show();
   const read = authoredLineButton("Read aloud", () => tip.textContent);
+  /** Marks this tip as seen and shows the next one. */
   const next = button("Next tip", () => {
     const v = guideState.load();
     v.seen = townGuide.markSeen(v.seen, current.id, role);
@@ -60,6 +66,7 @@ function guideCard() {
     current = townGuide.nextTip(v.seen, role);
     show();
   });
+  /** Hides Gus and remembers it. */
   const hide = button("Hide Gus", () => {
     const v = guideState.load();
     v.hidden = true;
@@ -67,6 +74,7 @@ function guideCard() {
     card.remove();
     announce("Gus is hidden. You can bring him back in Settings.");
   });
+  // In switch scanning, Gus's buttons come after the screen's main buttons.
   for (const b of [read, next, hide]) b.dataset.secondaryScan = "true";
   const actions = el("div", undefined, "guide-actions");
   actions.append(read, next, hide);
