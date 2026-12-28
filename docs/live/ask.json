@@ -1,14 +1,14 @@
 [
-  {"picture":"town-page","open":"page:town"},
-  {"picture":"town-street","open":"town:street"},
-  {"picture":"town-center","open":"in:openCenter:"},
+  {"picture":"town-explore","open":"town:street"},
   {"picture":"downtown","open":"in:openDowntown:"},
-  {"picture":"lessons","open":"deep:lessons-student"},
-  {"picture":"situation","open":"deep:situation"},
+  {"picture":"cafe-chat","open":"in:openLearnerChat:cafe"},
+  {"picture":"day-change","open":"fn:openMyDay","press":["Change my day"]},
   {"picture":"interview","open":"fn:openInterviewStudio"},
-  {"picture":"travel","open":"fn:openTravelTraining"},
-  {"picture":"supporter","open":"fn:openSupporterView"},
-  {"picture":"academy-desk","open":"academy:desk"},
-  {"picture":"my-tools-contrast","open":"fn:openMyDay","press":["My tools",".mt-tool",".mt-choice"],"contrast":true},
-  {"picture":"day-small-large","open":"fn:openMyDay","width":320,"larger":true}
+  {"picture":"story","open":"in:openSkillsPractice:skill-first-day"},
+  {"picture":"homes-dark","open":"deep:kit-compare","dark":true},
+  {"picture":"town-dark","open":"town:street","dark":true},
+  {"picture":"money-wide","open":"fn:openMoneyPractice","width":1280,"height":900},
+  {"picture":"academy-wide","open":"academy","width":1280,"height":900},
+  {"picture":"day-wide","open":"fn:openMyDay","width":1280,"height":900},
+  {"picture":"recipe","open":"in:openRecipes:sandwich"}
 ]

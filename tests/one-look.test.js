@@ -238,3 +238,13 @@ test("My day and My tools: the step I am on, and a picked tool, show without col
   assert.match(rule(".mt-emergency"),/border:3px solid #b3261e/,"an emergency keeps its red");
   assert.doesNotMatch(day,/linear-gradient\(160deg/);
 });
+
+test("one focus ring: every ring that names a color uses the shared one, except on a dark bar or a toy phone",()=>{
+  const own=/header|visit-card|phone-bar|scan-|high-contrast-play |theme-/;
+  const odd=everyRule.filter(([s,b])=>/:focus-visible/.test(s)&&!own.test(s)&&/outline(-color)?:[^;]*#[0-9a-f]{3,8}/i.test(b)).map(([s])=>s);
+  assert.deepEqual(odd,[]);
+});
+
+test("words sit in the middle of a button, unless a row says otherwise",()=>{
+  assert.match(rules.find(([s,b])=>s==="button"&&/text-align/.test(b))[1],/text-align:center/);
+});

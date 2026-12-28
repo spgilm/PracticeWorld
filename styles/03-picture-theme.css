@@ -37,7 +37,7 @@ button.world-tile:hover,button.world-answer:hover{outline:2px solid var(--look-m
 .learner-speech h3{margin:0;font-size:1em;color:var(--look-ink)}
 .learner-speech .reply,.life-dialog .reply{background:var(--look-surface);color:var(--world-ink);border:0;padding:8px 0;font-weight:700;line-height:1.4;margin:4px 0}
 .learner-speech .character-audio{font-size:.85em;min-height:44px;padding:6px 10px}
-.learner-replies .world-answer{text-align:left;font-size:1.1rem;min-height:68px;padding:12px 15px}
+.learner-replies .world-answer{text-align:center;font-size:1.1rem;min-height:68px;padding:12px 15px}
 .world-conversation .choice-audio{background:var(--look-surface);color:var(--world-ink);border-color:var(--look-line);border-radius:var(--look-radius);min-height:68px}
 .learner-more{background:var(--look-paper);border-color:var(--look-line);border-radius:var(--look-radius)}
 .map-tile,.recreation-scene,.personal-scene,.leisure-scene,.activity-scene{border-radius:20px}
@@ -53,7 +53,7 @@ button.world-tile:hover,button.world-answer:hover{outline:2px solid var(--look-m
 .visual-launcher button.visual-mode:not(.world-tile):hover{outline:2px solid var(--look-main);outline-offset:-3px}
 button.world-tile .action-symbol{display:none}
 .high-contrast-play .visual-launcher button.visual-mode:not(.world-tile){background:white!important;color:black!important;border:2px solid black!important;box-shadow:none}
-button[aria-pressed="true"]:not(.spatial-tile):not(.paint-tile){outline:2px solid #285a99;outline-offset:-3px}
+.high-contrast-play button[aria-pressed="true"]:not(.spatial-tile):not(.paint-tile){outline:2px solid #285a99;outline-offset:-3px}
 button[aria-pressed="true"]:focus-visible{outline:4px solid var(--look-focus);outline-offset:3px}
 
 /* 29 · Dashboard-first layout based on the illustrated AccessFlow references. */
@@ -190,8 +190,8 @@ dialog.pw-workspace {
 
 /* Dashboard pages and shared modal controls */
 .world-home > [hidden], dialog.pw-workspace [hidden] { display:none !important }
-.world-home[data-page=home]:has(#screen-title:focus-visible) .town-hero {outline:3px solid #214f84; outline-offset:3px}
-.world-home:not([data-page=home]) #screen-title:focus-visible {outline:3px solid var(--look-ink); outline-offset:5px; border-radius:4px}
+.world-home[data-page=home]:has(#screen-title:focus-visible) .town-hero {outline:4px solid var(--look-focus); outline-offset:3px}
+.world-home:not([data-page=home]) #screen-title:focus-visible {outline:4px solid var(--look-focus); outline-offset:3px; border-radius:4px}
 .world-home #screen-title {
   position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); margin:0;
 }

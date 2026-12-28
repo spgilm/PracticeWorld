@@ -90,7 +90,8 @@ function renderExplore() {
         focusTitle();
         globalThis.practiceAudio.readAuthored("Tap a person or object to approach it. Choose a picture below the room to interact.");
       },
-      "primary game-entry"
+      // A light button: Talk to is the one filled button here.
+      "game-entry"
     ),
     button(
       spatialEnabled ? "Use location controls only" : "Explore on foot",

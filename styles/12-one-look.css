@@ -43,6 +43,8 @@ body,body:not(.high-contrast-play){
  line-height:1.5;
 }
 button,input,select,textarea{font-family:inherit}
+/* Words sit in the middle of a button. A row with a picture or a second line beside its name says so itself (text-align:left). */
+button{text-align:center}
 /* Long lines are hard to follow back to the start. Paragraphs stop at about 60 letters; buttons are left alone. */
 :is(.panel,dialog) p{max-width:60ch}
 

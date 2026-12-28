@@ -262,7 +262,7 @@ margin-top:6px}
 .hands-inventory p{
 font-weight:600}
 .immersive-kitchen .scene-ingredient:focus-visible,.daily-object:focus-visible{
-outline:3px solid #155b4f;
+outline:4px solid var(--look-focus);
 outline-offset:3px}
 
 /* 12 · Spatial scene: illustrations remain decorative; existing native controls are the hotspots. */
@@ -453,7 +453,7 @@ display:none}
 .perspective-entity .room-furniture-art {width:100%;height:clamp(65px,13vw,118px);}
 .perspective-caption {font-size:clamp(10px,1.7vw,14px);font-weight:700;padding:3px 6px;max-width:100%;overflow-wrap:anywhere;background:#fff9ed;border:1px solid #879f8f;border-radius:8px;box-shadow:0 2px 5px #0002;}
 .perspective-entity[aria-pressed="true"] .perspective-caption {background:#d4edc6;outline:2px solid #267759;}
-.perspective-entity:focus-visible {outline:3px solid #155b4f;outline-offset:3px;border-radius:10px;}
+.perspective-entity:focus-visible {outline:4px solid var(--look-focus);outline-offset:3px;border-radius:10px;}
 .perspective-player {pointer-events:none;}
 .perspective-carried {position:absolute;right:0;bottom:30%;width:42%;background:#fff9ed;border-radius:10px;}
 .perspective-carried svg {width:100%;height:auto;}
@@ -522,19 +522,19 @@ dialog.shared-aac::backdrop{background:rgba(20,30,40,.55)}
 #play-preferences label{display:flex;align-items:center;gap:10px;min-height:48px}
 
 /* 24 · A continuous, illustrated town footpath with an accessible control equivalent. */
-.downtown-scene{position:relative;border:2px solid #55796b;border-radius:16px;background:#dce9dd;overflow:hidden;padding:0 0 8px;color:#173d35}
+.downtown-scene{position:relative;border:1px solid var(--look-line);border-radius:var(--look-radius);background:var(--look-paper);overflow:hidden;padding:0 0 8px;color:#173d35}
 .downtown-art{display:block;width:100%;height:auto}
 .downtown-track{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));align-items:end;min-height:78px;margin:0 8px;gap:2px}
 .downtown-step{display:grid;place-items:center;min-height:54px;background:#e9dfcf;border-bottom:2px solid #a9957a;color:#173d35}
 .downtown-step[aria-current="location"]{outline:3px solid #28756a;outline-offset:-3px;background:#f9f3e3}
 .downtown-step .character-illustration{width:100%;max-width:60px;height:76px}
-.downtown-social{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:12px;border:2px solid #55796b;border-radius:12px}
+.downtown-social{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:12px;border:1px solid var(--look-line);border-radius:var(--look-radius)}
 .downtown-social .character-illustration{width:68px;height:100px}
 .apartment-furniture{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}.furniture-art{width:100%;max-width:88px;height:auto}
 .simple-play .downtown-art,.simple-play .furniture-art{display:none}
 .high-contrast-play .downtown-scene,.high-contrast-play .downtown-step{background:#fff;color:#000;border-color:#000}
 
-.downtown-entrances{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;padding:6px}.downtown-entrances button{min-height:52px;padding:5px;overflow-wrap:anywhere;font-size:.88rem}.downtown-entrances button[aria-pressed="true"]{outline:3px solid #267759;outline-offset:-3px}@media(max-width:600px){.downtown-entrances{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.downtown-entrances{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;padding:6px}.downtown-entrances button{min-height:52px;padding:5px;overflow-wrap:anywhere;font-size:.88rem}.downtown-entrances button[aria-pressed="true"]{border:3px solid var(--look-main);background:var(--look-main-soft)}@media(max-width:600px){.downtown-entrances{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* 25 · Walkable storefront and consistent room composition. */
 .downtown-scene{isolation:isolate;overflow:hidden}
@@ -542,7 +542,6 @@ dialog.shared-aac::backdrop{background:rgba(20,30,40,.55)}
 .downtown-step{min-height:76px;background:transparent;border-bottom:2px solid #9b8d77}
 .downtown-step[aria-current="location"]{background:#f9f3e3;outline-offset:-3px}
 .downtown-step .character-illustration{position:relative;z-index:2;overflow:visible}
-.downtown-entrances{background:#edf2e7}
 .furniture-layout{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;flex:1 1 100%;width:100%}
 .furniture-layout>.furniture-zone{display:flex;flex-direction:column;align-items:center;min-width:0;min-height:85px;padding:6px;background:var(--look-warm-soft);border:1px solid var(--look-line);border-radius:8px;overflow-wrap:anywhere}
 .furniture-zone small{color:var(--look-calm);font-size:.76rem}.furniture-zone .apartment-furniture{width:100%;max-width:88px;padding:3px;color:var(--look-ink)}
@@ -560,7 +559,7 @@ dialog.shared-aac::backdrop{background:rgba(20,30,40,.55)}
 .learner-chat-scene .character-illustration{width:100%;height:auto;max-height:170px}
 .learner-speech{min-width:0;overflow-wrap:anywhere}.learner-speech h3{margin-top:0}.learner-speech .reply{font-size:1.2rem}
 .player-turn{margin:8px 0;padding:10px 14px;border:1px solid var(--look-line);border-radius:10px;background:var(--look-paper);color:var(--look-ink);overflow-wrap:anywhere}
-.learner-replies{display:flex;flex-direction:column;gap:10px}.learner-replies .choice-response{min-height:62px;white-space:normal;overflow-wrap:anywhere;font-size:1.1rem;text-align:left}
+.learner-replies{display:flex;flex-direction:column;gap:10px}.learner-replies .choice-response{min-height:62px;white-space:normal;overflow-wrap:anywhere;font-size:1.1rem;text-align:center}
 .learner-more{margin-top:18px;padding:12px;border:1px solid var(--look-line);border-radius:10px}.learner-more summary{cursor:pointer;min-height:44px;display:list-item;font-weight:650}.learner-more input{max-width:100%}
 .high-contrast-play .player-role,.high-contrast-play .learner-chat-scene,.high-contrast-play .player-turn{background:#fff;color:#000;border-color:#000}
 @media(max-width:480px){.learner-chat-scene{grid-template-columns:72px minmax(0,1fr);padding:8px;gap:8px}.learner-speech .reply{font-size:1.05rem}}

@@ -276,10 +276,10 @@ background:#175e55;
 color:#fff;
 border:2px solid #fff}
 .spatial-map:focus-visible{
-outline:3px solid #155b4f;
+outline:4px solid var(--look-focus);
 outline-offset:3px}
 .spatial-tile:focus-visible{
-outline:3px solid #155b4f;
+outline:4px solid var(--look-focus);
 z-index:1}
 
 .spatial-map{
