@@ -8,6 +8,7 @@ function openPaint() {
   freshGallery(dialog);
   dialog.classList.add("lessons", "paint-studio");
   dialog.append(page);
+  /** A heading that can take the focus. */
   const title = t => {
     const h = el("h3", t);
     h.tabIndex = -1;
@@ -38,6 +39,7 @@ function openPaint() {
       return b;
     };
     start.append(tile("A blank page", P.blank()), ...Object.entries(P.drawings).map(([id, [name]]) => tile("Color: " + name, P.blank(id))));
+    // A card for each picture kept, with buttons to change or remove it.
     for (const k of kept) {
       const box = el("figure"),
         row = el("div", undefined, "day-actions"),
@@ -45,12 +47,14 @@ function openPaint() {
       row.append(
         button("Open picture " + n, () => paint(k.doc, k.id)),
         button("Print picture " + n, () => printSheet("My picture", [picture(k.doc, "paint-print")])),
+        /** Removes this picture, with Undo. */
         button("Remove picture " + n, () => {
           P.save(
             localStorage,
             kept.filter(x => x !== k)
           );
           gallery(true);
+          /** Puts the pictures back as they were. */
           undoNote("Picture " + n + " was removed.", () => {
             P.save(localStorage, kept);
             gallery(true);
@@ -123,6 +127,7 @@ function openPaint() {
       if (words) say.textContent = words;
     }
     const nameOf = c => P.colors.find(x => x[0] === c)[1].toLowerCase();
+    /** Places a shape or a stamp at x, y, and says what it is. */
     const place = (x, y) => {
       if (tool === "shape")
         put({ t: "shape", id: shape, c: color, x, y, s: size }, "A " + nameOf(color) + " " + P.shapes[shape][0].toLowerCase() + ".");
@@ -144,6 +149,7 @@ function openPaint() {
         place(x, y);
       }
     });
+    /** While drawing a line, it follows the finger and shows it as it goes. */
     art.addEventListener("pointermove", e => {
       if (!line) return;
       line.push(...point(e));
@@ -165,17 +171,20 @@ function openPaint() {
       put({ t: "line", c: color, w: width, p });
     };
     art.addEventListener("pointerup", lift);
+    /** A cancelled press drops the line being drawn. */
     art.addEventListener("pointercancel", () => {
       line = null;
       live.innerHTML = "";
     });
     const fill = r => put({ t: "fill", r, c: color }, P.drawings[h.doc.drawing][1][r][0] + " is " + nameOf(color) + ".");
+    /** Takes back the last change. */
     const back = button("Undo", () => {
         h = P.undo(h);
         saved = false;
         show();
         say.textContent = "Undone.";
       }),
+      /** Puts back the last change taken back. */
       again = button("Redo", () => {
         h = P.redo(h);
         saved = false;
@@ -207,6 +216,7 @@ function openPaint() {
     keys.append(el("summary", "Paint with buttons"), pad);
     pad.setAttribute("role", "group");
     pad.setAttribute("aria-label", "Move the cross");
+    // A button for each way to move the cross.
     for (const [words, cls, dx, dy] of [
       ["Up", "is-up", 0, -40],
       ["Left", "is-left", -40, 0],
@@ -241,6 +251,7 @@ function openPaint() {
         "Color",
         P.colors.map(([c, n]) => [c, n]),
         () => [color],
+        /** Picks this color and says its name. */
         c => {
           color = c;
           say.textContent = P.colors.find(x => x[0] === c)[1] + ".";
@@ -248,6 +259,7 @@ function openPaint() {
         }
       );
       row.classList.add("paint-colors");
+      // A spot of the color on each color button.
       for (const b of row.children) {
         const d = el("span", undefined, "color-dot");
         d.style.background = b.dataset.value;
@@ -277,6 +289,7 @@ function openPaint() {
             "How thick",
             P.sizes.map(([n, w]) => [String(n), w]),
             () => [String(width)],
+            /** Changes how thick a line is. */
             v => {
               width = Number(v);
             }
@@ -288,11 +301,13 @@ function openPaint() {
             tool === "shape" ? "Shape" : "Stamp",
             Object.entries(P[kind]).map(([id, [n]]) => [id, n]),
             () => [tool === "shape" ? shape : stamp],
+            /** Picks the shape or stamp to place. */
             v => {
               if (tool === "shape") shape = v;
               else stamp = v;
             }
           );
+        // A small picture of each shape or stamp on its button.
         for (const b of row.children) b.prepend(art2(kind, b.dataset.value));
         list.push(
           el("h4", tool === "shape" ? "Shape" : "Stamp"),
@@ -306,6 +321,7 @@ function openPaint() {
               ["1.8", "Big"]
             ],
             () => [String(size)],
+            /** Changes how big a shape or stamp is. */
             v => {
               size = Number(v);
             }
@@ -333,6 +349,7 @@ function openPaint() {
           ["stamp", "Stamps", "🌼"]
         ],
         () => [tool],
+        /** Picks the tool: a line, fill, shape or stamp. */
         t => {
           tool = t;
           options();
@@ -342,6 +359,7 @@ function openPaint() {
     );
     const keep = button(
       "Keep my picture",
+      /** Keeps the picture on this device, up to the most allowed. */
       () => {
         const list = P.load(localStorage),
           at = list.findIndex(x => x.id === id);
@@ -365,6 +383,7 @@ function openPaint() {
       again,
       keep,
       button("Print", () => printSheet("My picture", [picture(h.doc, "paint-print")])),
+      /** Goes back to all pictures, asking first if this one isn't kept. */
       button("All pictures", () => {
         if (!saved && !confirm("Leave without keeping this picture?")) return;
         dialog.onkeydown = null;

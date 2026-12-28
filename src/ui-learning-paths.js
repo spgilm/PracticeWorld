@@ -28,8 +28,10 @@ function learningPathSteps(path, open) {
     skip.hidden = left.length < 2;
     box.append(n, skip, el("p", staffT("Any order is fine. Skip what you don’t need today."), "vs-note"));
   } else box.append(el("p", staffT("You finished this path. Practice is worth repeating, so come back any time."), "academy-result"));
+  // A list for each step of the path.
   for (const s of path.steps) {
     const list = el("ol", undefined, "path-list");
+    // A button for each course or shift in this step, marked when complete.
     for (const i of s.items) {
       const b = button("", () => run(i), "path-item" + (p.isDone(i) ? " is-done" : "")),
         li = el("li");
@@ -91,6 +93,7 @@ function learningPathCards(open) {
     grid = el("div", undefined, "path-cards"),
     done = pathDone();
   box.append(el("h4", staffT("Learning paths")), grid);
+  // A card for each path, with how far along it is.
   for (const path of learningPaths.paths) {
     const p = learningPaths.progress(path, done),
       b = button("", () => open(path), "path-card");
@@ -112,6 +115,7 @@ function renderTeamPlan(page, back, people) {
     catalog = teamCatalog(),
     talks = staffTalks.talks.map(t => t.id),
     title = id => staffT(staffAcademy.courses.find(c => c.id === id).title);
+  /** The team's training plan, as saved on this device. */
   const load = () => {
       try {
         return T.clean(JSON.parse(localStorage.getItem(T.KEY) || "null"), catalog, talks, teamDashboard.codeOK);
@@ -119,6 +123,7 @@ function renderTeamPlan(page, back, people) {
         return null;
       }
     },
+    /** Saves the plan. A browser that won't store it changes nothing. */
     save = () => {
       try {
         localStorage.setItem(T.KEY, JSON.stringify(plan));
@@ -131,6 +136,7 @@ function renderTeamPlan(page, back, people) {
     save();
   }
   academyUsedTool("huddle");
+  /** A month written out, such as January 2027, in the language chosen. */
   const name = m => {
     const [y, k] = m.split("-").map(Number),
       s = new Date(y, k - 1, 1).toLocaleDateString(practiceLanguage.locale(), { month: "long", year: "numeric" });
@@ -139,16 +145,19 @@ function renderTeamPlan(page, back, people) {
   /** The training plan by month: the courses in each month, with add, remove and print. */
   function draw(focus) {
     const months = el("div", undefined, "plan-months");
+    /** A section for each month of the plan, with its courses, huddle and menus to change them. */
     plan.months.forEach((m, i) => {
       const box = el("section", undefined, "plan-month"),
         ul = el("ul"),
         add = el("select"),
         label = el("label", staffT("Add a course"), "vs-field");
       box.append(el("h4", name(m.month)), ul);
+      // Each course this month, with a button to take it off.
       for (const id of m.courses) {
         const li = el("li", title(id) + " "),
           x = button(
             "×",
+            /** Takes this course off the month. */
             () => {
               plan = T.toggle(plan, i, id);
               save();
@@ -162,6 +171,7 @@ function renderTeamPlan(page, back, people) {
       }
       if (!m.courses.length) ul.append(el("li", staffT("No courses yet.")));
       add.append(el("option", staffT("Choose one")));
+      // Each course not in this month yet, as a choice in the menu.
       for (const c of staffAcademy.courses)
         if (!m.courses.includes(c.id)) {
           const o = el("option", staffT(c.title));
@@ -169,6 +179,7 @@ function renderTeamPlan(page, back, people) {
           add.append(o);
         }
       add.disabled = m.courses.length >= 6;
+      /** Adds the course chosen to this month. */
       add.onchange = () => {
         if (add.value) {
           plan = T.toggle(plan, i, add.value);
@@ -189,6 +200,7 @@ function renderTeamPlan(page, back, people) {
       parts = [];
     if (hard.length) {
       const ul = el("ul");
+      // Each hard shift, with how many choices were good.
       for (const h of hard)
         ul.append(el("li", staffT(shiftSim.shifts.find(s => s.id === h.id).title) + ": " + staffT("{n}% good choices", { n: h.share })));
       parts.push(el("h4", staffT("Hardest practice shifts for this team")), ul);
@@ -201,9 +213,11 @@ function renderTeamPlan(page, back, people) {
         () =>
           printSheet(staffT("Training plan"), [
             ...plan.months.map(m => {
+              // One month, for printing.
               const s = el("section"),
                 ul = el("ul");
               s.append(el("h3", name(m.month)), ul);
+              // Each course this month.
               for (const id of m.courses) ul.append(el("li", title(id)));
               if (m.huddle) ul.append(el("li", staffT("Huddle: {name}", { name: staffT(staffTalks.find(m.huddle).title) })));
               return s;
@@ -212,6 +226,7 @@ function renderTeamPlan(page, back, people) {
           ]),
         "vs-primary"
       ),
+      /** Makes a new plan from the team's results. */
       button(staffT("Suggest a new plan"), () => {
         plan = T.suggest(team, catalog, talks);
         save();
@@ -243,8 +258,10 @@ function renderTeamPlan(page, back, people) {
       head = el("tr");
     head.append(el("th", staffT("Name")), el("th", staffT("Signature")), el("th", staffT("Date")));
     t.append(head);
+    // Twelve empty rows to sign.
     for (let i = 0; i < 12; i++) {
       const tr = el("tr");
+      // Three empty cells: name, signature and date.
       for (let k = 0; k < 3; k++) tr.append(el("td", "\u00a0"));
       t.append(tr);
     }
@@ -258,6 +275,7 @@ function renderTeamPlan(page, back, people) {
   function huddle(id) {
     const t = staffTalks.find(id),
       ol = el("ol", undefined, "huddle-parts");
+    // Each part of the huddle, with how many minutes.
     for (const [n, text] of T.huddle) {
       const li = el("li");
       li.append(el("strong", staffT("{n} minutes", { n })), document.createTextNode(" · " + staffT(text)));

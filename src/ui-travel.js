@@ -5,6 +5,7 @@ function openTravelTraining() {
   const dialog = dayWorkspace.open("Travel training");
   dialog.classList.add("lessons", "travel-training");
   const body = el("div");
+  /** A note that a screen reader reads when it changes. */
   const status = () => {
     const s = el("p", undefined, "lesson-feedback");
     s.setAttribute("role", "status");
@@ -32,6 +33,7 @@ function openTravelTraining() {
     svg.setAttribute("aria-hidden", "true");
     let html =
       '<rect width="620" height="320" rx="18" fill="#e9f1e4"/><path d="M0 200H620M250 0V320M0 90H620" stroke="#fff" stroke-width="16"/><path d="M500 0Q470 160 620 250" stroke="#b9d7e8" stroke-width="26" fill="none"/>';
+    // Each bus route, as a colored line through its stops.
     for (const [id, r] of Object.entries(T.routes)) {
       const points = r.stops.map(s => T.map[s].join(",")).join(" ");
       html +=
@@ -45,6 +47,7 @@ function openTravelTraining() {
         (used.length && !used.includes(id) ? 0.35 : 1) +
         '"/>';
     }
+    // Each stop, as a circle with its name.
     for (const [id, [x, y]] of Object.entries(T.map)) {
       html += '<circle cx="' + x + '" cy="' + y + '" r="11" fill="#fff" stroke="#203145" stroke-width="4"/>';
       html +=
@@ -65,6 +68,7 @@ function openTravelTraining() {
   function select(label, options, value) {
     const field = el("label", label, "vs-field"),
       box = el("select");
+    // Each choice in the menu.
     for (const [v, text] of options) {
       const o = el("option", text);
       o.value = v;
@@ -78,12 +82,14 @@ function openTravelTraining() {
   /** One trip written out as steps, with its arrival. A leg already ridden says "Done" and is not repeated. */
   function written(trip) {
     const list = el("ol");
+    // Each step of the trip.
     for (const step of T.steps(trip)) list.append(el("li", step));
     return list;
   }
   /** Times to choose from, every 30 minutes, starting at `from`. A declaration, because the first tab opens before this line. */
   function timesFrom(from, to = 1080) {
     const out = [];
+    // A time every 30 minutes from `from` to `to`.
     for (let t = from; t <= to; t += 30) out.push([String(t), T.clock(t)]);
     return out;
   }
@@ -118,6 +124,7 @@ function openTravelTraining() {
         parts = [el("h4", title), list];
       if (trip.arrive !== null) parts.push(el("p", "You arrive at " + T.clock(trip.arrive) + ".", "travel-arrive"));
       parts.push(
+        /** Prints the trip's steps. */
         button("Print my trip", () => {
           const copy = list.cloneNode(true);
           copy.className = "print-list-steps";
@@ -162,6 +169,7 @@ function openTravelTraining() {
       way.replaceChildren(
         el("h4", "My way back"),
         backField,
+        /** Plans the bus back, or says there are no more today. */
         button("Plan my way back", () => {
           const home = T.back(trip, Number(backAt.value), Number(change.value));
           answer.replaceChildren(
@@ -192,7 +200,9 @@ function openTravelTraining() {
         /** One trip as a card with a button to use it. */
         const cards = options.map((trip, i) => {
           const card = el("div", undefined, "travel-option"),
+            /** Uses this bus and shows its steps. */
             pick = button(i ? "Use the later bus" : "Use this bus", () => {
+              // Only the bus chosen is pressed.
               for (const b of compare.querySelectorAll("button")) b.setAttribute("aria-pressed", String(b === pick));
               show(trip);
             });
@@ -261,8 +271,10 @@ function openTravelTraining() {
       const list = T.departures(route.value, stopSelect.value, dirSelect.value === "1").slice(0, 12);
       const t = el("table", undefined, "travel-table");
       t.append(el("caption", T.routes[route.value].name + " at " + T.stops[stopSelect.value] + " · first 12 buses"));
+      // Four times to a row.
       for (let i = 0; i < list.length; i += 4) {
         const tr = el("tr");
+        // Each time in this row.
         for (const time of list.slice(i, i + 4)) tr.append(el("td", T.clock(time)));
         t.append(tr);
       }
@@ -276,12 +288,14 @@ function openTravelTraining() {
         feedback = status(),
         right = q.options[0];
       set.append(el("legend", i + 1 + ". " + q.question));
+      // Each answer, in the order the buses leave.
       for (const option of [...q.options].sort(
         (a, b) =>
           T.departures(q.route, q.stop, q.forward).findIndex(t => T.clock(t) === a) -
           T.departures(q.route, q.stop, q.forward).findIndex(t => T.clock(t) === b)
       ))
         set.append(
+          /** Says whether this is the next bus, and if not, which is. */
           button(option, () => {
             feedback.textContent =
               option === right
@@ -313,7 +327,9 @@ function openTravelTraining() {
     const list = el("div", undefined, "interview-questions");
     const practice = button(
       "Ride the bus",
+      /** Closes this and opens Ride the bus, once it is loaded. */
       () =>
+        /** Closes this and opens Ride the bus. */
         practiceDoors.bring("rideBus", () => {
           dialog.close();
           openRideBus();
@@ -322,10 +338,12 @@ function openTravelTraining() {
     );
     practice.prepend(sceneWithPeople("busride", "practice-thumbnail", ["Player", "Nia"]));
     list.append(practice);
+    // A button for each bus story.
     for (const id of ["bus-late", "missed-stop", "rideshare"]) {
       const story = jobCommunity.stories.find(s => s.id === "skill-" + id);
       const entry = button(
         story.title,
+        /** Closes this and opens the story. */
         () => {
           dialog.close();
           openSkillsPractice(id);

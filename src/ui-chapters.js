@@ -10,6 +10,7 @@ const chapterProgress = {
       return {};
     }
   },
+  /** Saves the chapters reached. A browser that won't store them changes nothing. */
   save(p) {
     try {
       localStorage.setItem(this.KEY, JSON.stringify(p));
@@ -24,6 +25,7 @@ function cardsMade() {
   try {
     saved = JSON.parse(localStorage.getItem("practiceworld.health-cards.v1") || "{}") || {};
   } catch {}
+  // A visit or hospital card counts once something on it is picked or written.
   for (const id of ["visit", "hospital"]) if (Object.values(saved[id] || {}).some(f => f?.picks?.length || f?.own)) out[id + "Card"] = true;
   return out;
 }
@@ -50,6 +52,7 @@ function openChapters(arcId, chapterIndex) {
         storyChapters.arcs.find(a => count(a) && count(a) < a.chapters.length) ||
         storyChapters.arcs.find(a => !count(a)) ||
         storyChapters.arcs[0];
+    // A part for each series, with its chapters and what was chosen so far.
     for (const arc of storyChapters.arcs) {
       const box = el("details", undefined, "chapter-arc"),
         summary = el("summary");
@@ -83,10 +86,12 @@ function openChapters(arcId, chapterIndex) {
       page.append(box);
     }
     if (Object.values(progress).some(a => a.done.length)) {
+      /** Starts every series again, with Undo. */
       const all = button("Start every series again", () => {
         const old = chapterProgress.load();
         chapterProgress.save(storyChapters.fresh());
         list();
+        /** Puts every series back where it was. */
         undoNote("Every series starts from chapter 1.", () => {
           chapterProgress.save(old);
           list();
@@ -101,13 +106,16 @@ function openChapters(arcId, chapterIndex) {
     const box = el("section", undefined, "chapter-memory"),
       h = el("h4", "What this series remembers"),
       lines = storyChapters.remembered(progress, arc.id),
+      /** Asks first before starting this series again. */
       again = button("Start this series again", () => {
         const sure = el("div", undefined, "day-actions"),
+          /** Keeps the series as it is. */
           no = button("Keep it", () => {
             sure.replaceWith(again);
             again.focus();
           });
         sure.append(
+          /** Starts this series again from chapter 1. */
           button("Yes, start again", () => {
             chapterProgress.save(storyChapters.restart(chapterProgress.load(), arc.id));
             announce(arc.title + " starts from chapter 1 again.");
@@ -122,6 +130,7 @@ function openChapters(arcId, chapterIndex) {
     box.setAttribute("aria-labelledby", h.id);
     if (lines.length) {
       const ul = el("ul");
+      // Each thing that happened in the series so far.
       for (const line of lines) ul.append(el("li", line));
       box.append(h, ul);
     } else box.append(h, el("p", "Nothing yet. Some choices come back in a later chapter."));
@@ -135,10 +144,12 @@ function openChapters(arcId, chapterIndex) {
         el("p", "That chapter and the later ones start fresh. The ones before it stay as they are.", "vs-note"),
         /** Go back to a finished chapter: it and the later ones can be played again, with a way to undo. */
         ...finished.map(([ch, i]) =>
+          /** Goes back to this chapter, with Undo. */
           button("Go back to chapter " + (i + 1) + ": " + ch.title, () => {
             const old = chapterProgress.load();
             chapterProgress.save(storyChapters.rewind(old, arc.id, i));
             list(arc.id);
+            /** Puts the series back where it was. */
             undoNote("You are back at chapter " + (i + 1) + ".", () => {
               chapterProgress.save(old);
               list(arc.id);
@@ -168,6 +179,7 @@ function openChapters(arcId, chapterIndex) {
         if (index + 1 < arc.chapters.length)
           nav.prepend(button("Next chapter: " + arc.chapters[index + 1].title, () => play(arc, index + 1), "vs-primary"));
         else nav.prepend(el("p", "You finished " + arc.title + "!", "chapter-finale"));
+        // A button for each extra the chapter offers.
         for (const [label, open] of chapter.more || []) nav.append(button(label, () => globalThis[open]()));
       }
     });
@@ -192,10 +204,12 @@ function openTownEvent(eventId) {
     const { scene, words } = storySpread(page);
     scene.append(sceneWithPeople(event.setting, "role-scene", event.cast), el("p", event.blurb, "event-blurb"));
     const pick = el("div", undefined, "lesson-choices");
+    // A button for each story at the event.
     for (const s of event.stories)
       pick.append(
         button(
           s.title,
+          /** Plays the story here. */
           () =>
             storyPlayer(page, s, {
               authored: true,
@@ -211,9 +225,11 @@ function openTownEvent(eventId) {
       const box = el("details", undefined, "past-events");
       box.append(el("summary", "Past events"));
       const ul = el("ul");
+      // A button for each past event, with how long ago it was.
       for (const r of past) {
         const li = el("li");
         li.append(
+          /** Closes this and opens that event. */
           button(r.event.title + (r.weeksAgo ? " · " + r.weeksAgo + " week" + (r.weeksAgo > 1 ? "s" : "") + " ago" : ""), () => {
             dialog.close();
             openTownEvent(r.event.id);
@@ -267,6 +283,7 @@ function openPhotoAlbum() {
       ...slice.map(photo => {
         const card = photoCard(photo);
         if (photo.frame) {
+          /** Removes the photo, and shows the album again with focus where it makes sense. */
           const remove = button("Remove photo", () => {
             photos = photoAlbum.load().filter(p => p.key !== photo.key);
             photoAlbum.save(photos);
@@ -287,10 +304,12 @@ function openPhotoAlbum() {
         return card;
       })
     );
+    /** The page before. */
     const prev = button("Previous page", () => {
         page--;
         show();
       }),
+      /** The next page. */
       next = button("Next page", () => {
         page++;
         show();

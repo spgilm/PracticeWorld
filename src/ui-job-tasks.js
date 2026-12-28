@@ -11,6 +11,7 @@ function openJobTasks(taskId) {
   /** The hands-on job tasks as picture buttons. */
   function list(from) {
     const grid = el("div", undefined, "picture-row picture-row-small");
+    // A picture button for each job task.
     for (const t of T.tasks) {
       const b = button(t.title, () => play(t), "");
       b.dataset.task = t.id;
@@ -32,6 +33,7 @@ function openJobTasks(taskId) {
     h.tabIndex = -1;
     say.setAttribute("role", "status");
     const helped = new Set(),
+      /** Says something in the note below the task. */
       tell = text => {
         say.textContent = text;
       };
@@ -64,6 +66,7 @@ function openJobTasks(taskId) {
       sceneWithPeople(
         t.scene[0],
         "role-scene",
+        /** Who is in the scene, and what each is doing when it is written as name/doing. */
         t.scene.slice(1).map(p => {
           const [name, doing] = p.split("/");
           return doing ? { name, doing } : name;
@@ -97,8 +100,10 @@ function openJobTasks(taskId) {
       slip = el("div", undefined, "pack-slip"),
       ul = el("ul"),
       shelf = el("ul", undefined, "pack-shelf");
+    // Each thing on the packing slip and how many.
     for (const [id, n] of Object.entries(t.want)) ul.append(el("li", n + " × " + t.shelf.find(x => x[0] === id)[1]));
     slip.append(el("strong", t.slip), ul);
+    // A row for each thing on the shelf, with buttons to put more or fewer in the box.
     for (const [id, name, pic] of t.shelf) {
       const li = el("li"),
         count = el("strong", "0", "pack-count"),
@@ -119,6 +124,7 @@ function openJobTasks(taskId) {
     }
     const check = button(
       "Check it against the slip",
+      /** Checks the box against the slip. If it matches, the task is done. */
       () => {
         const r = T.checkPack(t, have);
         if (r.ok) {
@@ -155,6 +161,7 @@ function openJobTasks(taskId) {
           .map(([id, name, pic]) => {
             const b = button(
               "",
+              /** Picks this thing up and asks which bag. */
               () => {
                 held = id;
                 draw();
@@ -175,10 +182,12 @@ function openJobTasks(taskId) {
             b = button("Bag " + (i + 1), () => put(i), "sort-bin-button"),
             inside = el("ol", undefined, "sort-inside bag-inside");
           inside.setAttribute("aria-label", "In bag " + (i + 1) + ", bottom first");
+          // What is in this bag, bottom to top.
           for (const id of bag) inside.append(el("li", of(id)[2] + " " + of(id)[1]));
           wrap.append(b, inside);
           if (bag.length)
             wrap.append(
+              /** Takes the top thing out of the bag and holds it. */
               button("Take out the top one", () => {
                 const id = bag.pop();
                 held = null;
@@ -234,6 +243,7 @@ function openJobTasks(taskId) {
     s.items.forEach(([name, pic, price], i) => {
       const b = button(
         "",
+        /** Scans this item: it goes on the receipt with its price, and the next item gets the focus. */
         () => {
           scanned.add(i);
           b.disabled = true;
@@ -265,12 +275,15 @@ function openJobTasks(taskId) {
       tray.setAttribute("aria-live", "polite");
       money.setAttribute("role", "group");
       money.setAttribute("aria-label", "Bills and coins");
+      /** Shows the change counted so far. */
       const draw = () => {
         tray.textContent = "Change so far: " + L.fmt(given.reduce((a, b) => a + b, 0));
       };
+      // A button for each coin and bill.
       for (const [value, label] of L.money) {
         const b = button(
           label,
+          /** Adds this coin or bill to the change. */
           () => {
             given.push(value);
             draw();
@@ -282,6 +295,7 @@ function openJobTasks(taskId) {
       }
       const hand = button(
         "Hand over the change",
+        /** Hands over the change. If it is right, the task is done. */
         () => {
           const r = L.check(s, given);
           if (r.ok) {
@@ -296,10 +310,12 @@ function openJobTasks(taskId) {
       );
       tools.append(
         hand,
+        /** Takes the last coin or bill back. */
         button("Take one back", () => {
           given.pop();
           draw();
         }),
+        /** Counts up from the price to what was paid, step by step. */
         button("Count up for me", () => {
           helped.add("Counting the change");
           help.replaceChildren(...L.countUp(s).map(([, label, at]) => el("li", label + " makes " + L.fmt(at))));
@@ -323,6 +339,7 @@ function openJobTasks(taskId) {
       h = el("h3", "What needed help"),
       rows = [];
     h.tabIndex = -1;
+    // A section for each task done, with how many times and what took another try.
     for (const t of T.tasks) {
       const s = T.summary(log, t.id);
       if (!s.times) continue;
@@ -330,6 +347,7 @@ function openJobTasks(taskId) {
       box.append(el("h4", t.title), el("p", "Done " + s.times + " time" + (s.times > 1 ? "s" : "") + ". On my own: " + s.alone + "."));
       if (s.help.length) {
         const ul = el("ul");
+        // Each thing that took another try, and how often.
         for (const x of s.help) ul.append(el("li", x.text + " (" + x.times + ")"));
         box.append(el("p", "Took another try:"), ul);
       }
@@ -341,12 +359,14 @@ function openJobTasks(taskId) {
       ...(rows.length ? rows : [el("p", "Nothing here yet. Try a job first.")]),
       ...(rows.length
         ? [
+            /** Prints the job practice log. */
             button("Print it", () =>
               printSheet(
                 "My job practice",
                 rows.map(r => r.cloneNode(true))
               )
             ),
+            /** Empties the log. */
             button("Clear this list", () => {
               T.save(localStorage, []);
               coach();

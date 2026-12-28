@@ -27,6 +27,7 @@ function renderLife() {
   if (life.contextId) p.append(guidance("Your room position and activity are retained during this conversation."));
   if (exploration)
     p.append(
+      /** Back to exploring the town, remembering this situation if anything was said. */
       button("Return to exploration", () => {
         stopSpeech();
         if (life.turn > 0) exploration = exploreKit.remember(exploration, life);
@@ -66,6 +67,7 @@ function renderLife() {
       el("p", "Take as much time as you need."),
       button(
         "Resume when ready",
+        /** Goes on with the situation after a break. */
         () => {
           life = lifeSim.resume(life);
           render();
@@ -73,6 +75,7 @@ function renderLife() {
         },
         "primary"
       ),
+      /** Ends the practice and goes Home. */
       button("End practice", () => {
         home();
         focusTitle();
@@ -97,11 +100,13 @@ function renderLife() {
     }
   }
   const modes = el("div", undefined, "actions communication-modes");
+  // A button for each way to answer: choose, write, or build with AAC.
   for (const [id, label] of [
     ["choice", "Choose a reply"],
     ["text", "Write a reply"],
     ["aac", "Build a sentence with AAC"]
   ]) {
+    /** Answers this way from now on. */
     const b = button(label, () => {
       lifeMethod = id;
       render();
@@ -143,6 +148,7 @@ function renderLife() {
     field.value = typed;
     const submit = button("Send written reply", () => send(typed, "text"), "primary");
     submit.disabled = !typed.trim();
+    /** Keeps what is typed; Send works once something is there. */
     field.addEventListener("input", () => {
       typed = field.value;
       submit.disabled = !typed.trim();
@@ -151,6 +157,7 @@ function renderLife() {
   }
   if (lifeMethod === "aac") {
     const categories = el("div", undefined, "actions");
+    // A button for each group of words.
     for (const [id, label] of [
       ["all", "All words"],
       ...activityKit.groups.map(g => [g.id, g.label]),
@@ -158,6 +165,7 @@ function renderLife() {
       ["conversation-repair", "Conversation repair phrases"],
       ["custom", "My words"]
     ]) {
+      /** Shows the words of this group. */
       const b = button(label, () => {
         lifeCategory = id;
         render();
@@ -172,24 +180,29 @@ function renderLife() {
     p.append(msg);
     const board = el("div", undefined, "board symbol-board");
     const submit = button("Communicate AAC sentence", () => send(tokens.join(" "), "aac"), "primary");
+    /** Takes the last word off. */
     const undo = button("Undo word", () => {
       tokens = tokens.slice(0, -1);
       sync();
     });
+    /** Empties the sentence. */
     const clear = button("Clear sentence", () => {
       tokens = [];
       sync();
     });
     const voice = button("Speak sentence", () => globalThis.practiceAudio.readText(tokens.join(" ")));
+    /** Shows the sentence and turns its buttons on or off. */
     function sync() {
       msg.textContent = tokens.join(" ") || "Your message is empty.";
       practiceUI.syncMessage(tokens, tokens.join(" "), { undo, send: submit, speak: voice });
     }
+    // A button for each word in the group shown.
     for (const [word, symbol] of lifeCategory === "context"
       ? contextPlay.vocabulary(life)
       : lifeCategory === "conversation-repair"
         ? characterKit.vocabulary()
         : activityKit.board(lifeCategory, customWords)) {
+      /** Adds the word, up to 24. */
       const b = button(word, () => {
         if (tokens.length < 24) {
           tokens = [...tokens, word];
@@ -204,6 +217,7 @@ function renderLife() {
     }
     p.append(board);
     const actions = el("div", undefined, "actions");
+    // Switch scanning stops on each of these.
     for (const b of [undo, clear, voice, submit]) b.dataset.scan = "true";
     actions.append(undo, clear, voice, submit);
     p.append(actions);
@@ -216,6 +230,7 @@ function renderLife() {
     p.append(
       label,
       field,
+      /** Adds my own word, or says why it can't be added. */
       button("Add word", () => {
         try {
           customWords = activityKit.addCustom(customWords, field.value);
@@ -233,6 +248,7 @@ function renderLife() {
     ...(exploration
       ? []
       : [
+          /** Goes on to another situation. */
           button("Another situation", () => {
             stopSpeech();
             life = lifeSim.nextEvent(life);
@@ -242,12 +258,14 @@ function renderLife() {
             focusTitle();
           })
         ]),
+    /** Takes a break. */
     button("Take a break", () => {
       stopSpeech();
       life = lifeSim.pause(life);
       render();
       focusTitle();
     }),
+    /** Ends the practice and goes Home. */
     button("End practice", () => {
       home();
       focusTitle();
