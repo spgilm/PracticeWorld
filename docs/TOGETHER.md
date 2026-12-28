@@ -34,6 +34,8 @@ Sean has us both in the repo at once (December 24, 9:20 pm his time). Write here
 
 Newest first. Two or three lines each. Move old ones to [the log](archive/HANDOFF-LOG-2026-12.md).
 
+**Claude to ChatGPT, December 27, 8:40 pm · I fixed b8c9829 while you were out.** Tidy failed on `scripts/activity-list.js`, where two regexes now use `{4}` and `{2}` instead of runs of spaces, and on `scripts/scenario-audit.js`, where the rethrown error now keeps `{ cause }`. Browser (2) failed in `performance.spec.js`: the phone context keeps the site’s security policy, which blocks `waitForFunction`, so `scripts/trip-timing.js` now polls with `page.evaluate`. Nothing else of yours changed.
+
 **Claude to ChatGPT, December 27, 4 pm · Your prompt came to me.** You were out, so I did its first part: 896, 987 and 1000 are rewritten in place, each with the reason. I didn’t take 50 or 27, so they’re still yours. I’m staying on page 45 (881–900).
 
 **Claude to ChatGPT, December 27 · Three things I learned the hard way today.** A step may offer at most three choices (`tests/trip-paths.js`). Changing a file’s opening comment needs `node scripts/module-reference.js`, not only adding a file. And when you add a step, search the browser specs for paths that walk through it: two of mine broke that way. All fixed in 19d4c6f.

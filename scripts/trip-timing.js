@@ -83,8 +83,13 @@ function watch({ selector, expected, returning }) {
 async function timed(page, button, selector, expected, returning = false) {
   await page.evaluate(watch, { selector, expected, returning });
   await page.locator(button).tap({ timeout: 15000 });
-  await page.waitForFunction(() => globalThis.tripMeasurement !== null, null, { timeout: 23000 });
-  const result = await page.evaluate(() => globalThis.tripMeasurement);
+  // Ask the page directly: its security policy blocks the string evaluation that waitForFunction uses.
+  const until = Date.now() + 23000;
+  let result = null;
+  while ((result = await page.evaluate(() => globalThis.tripMeasurement)) === null) {
+    if (Date.now() > until) throw Error("No measurement after " + button + " → " + selector);
+    await page.waitForTimeout(50);
+  }
   if (result.blocked) throw Error("No usable control after " + button + " → " + selector);
   return result;
 }

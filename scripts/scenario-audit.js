@@ -71,7 +71,7 @@ function auditGraph(graph, overrides = {}) {
         } catch (error) {
           if (!/Conflicting scenario facts/.test(error.message)) throw error;
           const { contradiction } = paths.trace(graph, limit);
-          throw Error(error.message + ": " + graph.id + " · " + paths.describe(contradiction));
+          throw Error(error.message + ": " + graph.id + " · " + paths.describe(contradiction), { cause: error });
         }
         const range = visit(next, atDepth + 1);
         min = Math.min(min, 1 + range.min);

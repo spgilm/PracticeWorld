@@ -23,7 +23,8 @@ function doors() {
   }
   const source = read("doors");
   const list = source.slice(source.indexOf("const tiles = ["), source.indexOf("for (const [id, label, icon, tone, open]"));
-  for (const [, id, label, body] of list.matchAll(/^    \[\s*"([\w-]+)",\s*"([^"]+)",([\s\S]*?)(?=^    \[|^  \];)/gm)) add(id, label, body);
+  for (const [, id, label, body] of list.matchAll(/^ {4}\[\s*"([\w-]+)",\s*"([^"]+)",([\s\S]*?)(?=^ {4}\[|^ {2}\];)/gm))
+    add(id, label, body);
   const sticker = read("ui-stickers").match(/playCorner\.register\(\{ id: "([^"]+)", label: "([^"]+)", (.*) \}\);/);
   if (!sticker) throw Error("Check the sticker book door");
   add(...sticker.slice(1));
@@ -32,7 +33,7 @@ function doors() {
   const other = pages.slice(pages.indexOf("const doors = {"), pages.indexOf("/** The words, picture and action"));
   const storyOpen = pages.match(/story = .*?open: \(\) => (\w+)\(group\)/)[1];
   const launch = pages.match(/launch = id => \(\) => (\w+)\(id\)/)[1];
-  for (const [, id, body] of other.matchAll(/^    "?([\w-]+)"?: (.+)$/gm)) {
+  for (const [, id, body] of other.matchAll(/^ {4}"?([\w-]+)"?: (.+)$/gm)) {
     const group = body.match(/story\("([^"]+)"/)?.[1];
     const label = body.match(/label: "([^"]+)"/)?.[1] || (group && topics.STORIES);
     add(id, label, group ? storyOpen + '("' + group + '")' : body.replace("launch(", launch + "("));
