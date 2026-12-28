@@ -7,6 +7,7 @@ const rightsPage = (title, cls) => {
   dialog.addEventListener("close", stopSpeech, { once: true });
   return { dialog, page };
 };
+/** A heading that can take the focus. */
 const rightsHead = (text, level = "h3") => {
   const h = el(level, text);
   h.tabIndex = -1;
@@ -58,6 +59,7 @@ function openVoting() {
         ...q.answers.map(([id, text, pic]) => {
           const b = button(
             "",
+            /** Picks this answer, or unpicks it, and keeps the focus on it. */
             () => {
               state = V.pick(state, q.id, id);
               draw();
@@ -79,10 +81,12 @@ function openVoting() {
     nav.append(next);
     tools.append(
       authoredLineButton("Read aloud", () => q.ask + " " + q.answers.map(a => a[1]).join(". ")),
+      /** Makes the words on the ballot bigger, or back to normal. */
       button(big ? "Smaller words" : "Bigger words", () => {
         big = !big;
         ballot(at);
       }),
+      /** Starts a new ballot, as you can ask for one on paper. */
       button("I made a mistake. New ballot", () => {
         state = V.fresh(state);
         ballot(0);
@@ -97,6 +101,7 @@ function openVoting() {
   function review() {
     const h = rightsHead("Look it over"),
       dl = el("dl", undefined, "shop-facts");
+    // Each question, with the answer picked or Skipped.
     for (const r of V.review(state)) dl.append(el("dt", r.ask), el("dd", r.answer));
     page.replaceChildren(
       h,
@@ -118,6 +123,7 @@ function openVoting() {
       b = el("a", "eac.gov");
     a.href = "https://vote.gov";
     b.href = "https://www.eac.gov/voters/voting-accessibility";
+    // Both links open in a new tab.
     for (const x of [a, b]) {
       x.target = "_blank";
       x.rel = "noopener";
@@ -129,10 +135,12 @@ function openVoting() {
       el("p", "This ballot was pretend. Nothing was sent."),
       links,
       el("p", "Each state has its own rules, also about guardians. Your election office can tell you what is true for you.", "place-note"),
+      /** Practices voting again from the start. */
       button("Do it again", () => {
         state = V.start();
         step(0);
       }),
+      /** Back to the first question, keeping the answers. */
       button("Go back to the first question", () => {
         state = { ...V.start(), answers: state.answers };
         ballot(0);
@@ -153,6 +161,7 @@ function openDecide(from) {
     const grid = el("div", undefined, "lesson-choices"),
       mine = D.load(localStorage),
       past = el("div");
+    // A button for each example decision.
     for (const e of D.examples) grid.append(button(e.pic + " " + e.title, () => board(e), "lesson-entry"));
     if (mine.length) {
       past.append(el("h3", "What I decided"));
@@ -163,6 +172,7 @@ function openDecide(from) {
           el("strong", m.title + ": " + D.choices.find(c => c[0] === m.choice)[1]),
           el("span", new Date(m.date + "T12:00").toLocaleDateString("en-US", { month: "long", day: "numeric" })),
           button("I changed my mind about: " + m.title, () => choose({ title: m.title }, m.good, m.hard, i)),
+          /** Deletes this decision, with Undo. */
           button("Delete: " + m.title, () => {
             D.save(
               localStorage,
@@ -170,6 +180,7 @@ function openDecide(from) {
             );
             list();
             page.querySelector("button").focus();
+            /** Puts the decision back. */
             undoNote("“" + m.title + "” was deleted.", () => {
               D.save(localStorage, mine);
               list();
@@ -198,6 +209,7 @@ function openDecide(from) {
         itemsLabel: "Things to think about",
         binsLabel: "What it means to me",
         done: "All placed. Look at both sides.",
+        /** Every card placed: what is good and what is hard for me, then who to ask. */
         onDone: state => {
           const of = bin => cards.filter(c => state.placed[c[0]] === bin).map(c => c[1]);
           page.append(next(of("good"), of("hard")));
@@ -205,6 +217,7 @@ function openDecide(from) {
         }
       });
     };
+    /** The button that goes on to who can I ask. */
     const next = (good, hard) => {
       const box = el("div", undefined, "day-actions decide-next");
       box.append(button("Who can I ask?", () => ask(e, good, hard), "vs-primary"));
@@ -215,6 +228,7 @@ function openDecide(from) {
       el("p", "Put each card where it fits for you. There is no right place."),
       host,
       label,
+      /** Adds my own card, up to twelve. */
       button("Add the card", () => {
         const t = own.value.replace(/[<>]/g, "").trim();
         if (!t) {
@@ -247,6 +261,7 @@ function openDecide(from) {
         "Who to ask",
         D.ask.map(([id, t, pic]) => [id, t, pic]),
         () => who,
+        /** Picks who to ask, or takes them back. */
         id => {
           who = who.includes(id) ? who.filter(x => x !== id) : [...who, id];
         },
@@ -261,6 +276,7 @@ function openDecide(from) {
     const h = rightsHead(e.title + ": what do I want?"),
       two = el("div", undefined, "shop-compare"),
       picks = el("div", undefined, "lesson-choices");
+    // What is good for me and what is hard, each as a list.
     for (const [name, items] of [
       ["👍 Good for me", good],
       ["👎 Hard for me", hard]
@@ -268,14 +284,17 @@ function openDecide(from) {
       const s = el("section"),
         ul = el("ul");
       s.append(el("h4", name));
+      // Each card on this side.
       for (const i of items) ul.append(el("li", i));
       s.append(items.length ? ul : el("p", "Nothing here."));
       two.append(s);
     }
+    // A button for each way to decide: yes, no, try it for a week, or not yet.
     for (const [id, text, pic] of D.choices)
       picks.append(
         button(
           pic + " " + text,
+          /** Keeps the decision, or changes the one I made before. */
           () => {
             const all = D.load(localStorage),
               entry = { title: e.title, choice: id, date: today(), good, hard };
@@ -314,6 +333,7 @@ function openHomeChoice() {
         "What matters",
         H.matters,
         () => picked,
+        /** Picks this, or takes it back. */
         id => {
           picked = picked.includes(id) ? picked.filter(x => x !== id) : [...picked, id];
         },
@@ -337,6 +357,7 @@ function openHomeChoice() {
   function homes(from) {
     const h = rightsHead("Three homes"),
       grid = el("div", undefined, "main-street-grid");
+    // A picture button for each home to visit.
     for (const x of H.homes) {
       const b = button("", () => visit(x), "main-street-place");
       b.dataset.home = x.id;
@@ -361,6 +382,7 @@ function openHomeChoice() {
   function visit(x) {
     const h = rightsHead(x.name),
       dl = el("dl", undefined, "shop-facts");
+    // Each thing that matters, with whether this home has it and why.
     for (const [id, name, pic] of rows()) {
       const [yes, why] = H.fact(x, id, asked[x.id]),
         dd = el("dd", yes === "unknown" ? why : H.words[yes] + ". " + why);
@@ -368,6 +390,7 @@ function openHomeChoice() {
       if (yes === "unknown")
         dd.append(
           " ",
+          /** Asks about this at the viewing; only this home's answer changes. */
           button("Ask at the viewing", () => {
             asked[x.id] = [...asked[x.id], id];
             visit(x);
@@ -397,8 +420,10 @@ function openHomeChoice() {
     wrap.setAttribute("role", "region");
     wrap.setAttribute("aria-label", "Three homes, side by side");
     head.append(el("th", "What matters"), ...H.homes.map(x => el("th", x.name)));
+    // Each heading heads its column.
     for (const th of head.children) th.scope = "col";
     table.append(head);
+    // A row for each thing that matters, with a cell for each home.
     for (const [id, name, pic] of rows()) {
       const tr = el("tr"),
         th = el("th", pic + " " + name);
@@ -406,6 +431,7 @@ function openHomeChoice() {
       tr.append(
         th,
         ...H.homes.map(x => {
+          // Whether this home has it.
           const fit = H.fact(x, id, asked[x.id])[0],
             td = el("td", H.words[fit]);
           td.dataset.fit = fit;
@@ -426,6 +452,7 @@ function openHomeChoice() {
   function again(x) {
     const h = rightsHead(x.name + ": a second visit"),
       both = el("div", undefined, "home-visits");
+    // The first visit, in the day, and the second, in the evening.
     for (const [when, text] of [
       ["First visit, in the day", x.about],
       ["Second visit, in the evening", H.evening[x.id]]
@@ -447,10 +474,12 @@ function openHomeChoice() {
   function trips() {
     const h = rightsHead("Trip to work"),
       list = el("div", undefined, "home-trips");
+    // For each home, the bus trip from there to work.
     for (const x of H.homes) {
       const trip = H.commute(x, travelKit),
         part = el("section"),
         steps = el("ol");
+      // Each step of the trip.
       for (const step of trip.steps) steps.append(el("li", step));
       part.append(
         el("h4", x.name),
@@ -478,6 +507,7 @@ function openHomeChoice() {
     box.addEventListener("change", () => rent(box.checked, true));
     count.append(box, " Count the bills that aren’t in the rent");
     const names = { heat: "Heat", power: "Electric", internet: "Internet" };
+    // Each home's rent, and, if asked, the bills that come on top.
     for (const x of H.homes) {
       const part = el("section");
       part.append(el("h4", x.name));
@@ -487,6 +517,7 @@ function openHomeChoice() {
         const b = H.bills[x.id],
           ul = el("ul");
         ul.append(el("li", "Rent: $" + b.rent));
+        // Heat, electric and internet: their cost, in the rent, or not known yet.
         for (const k of ["heat", "power", "internet"])
           ul.append(el("li", names[k] + ": " + (b[k] === null ? "not known yet" : b[k] ? "$" + b[k] : "in the rent")));
         part.append(
@@ -524,6 +555,7 @@ function openHomeChoice() {
     const choice = { bed: "wall", table: "window" };
     // The door is at the bottom left and the window at the top. The spots are the same in every layout.
     const at = { window: [300, 40], wall: [360, 150], door: [70, 190] };
+    /** A box with a word in it, at one of the spots in the room. */
     const thing = (spot, w, hgt, color, word) =>
       `<rect x="${at[spot][0]}" y="${at[spot][1]}" width="${w}" height="${hgt}" rx="8" fill="${color}" stroke="#17344a" stroke-width="4"/>` +
       `<text x="${at[spot][0] + w / 2}" y="${at[spot][1] + hgt / 2 + 8}" font-size="22" font-weight="700" text-anchor="middle" fill="#17344a">${word}</text>`;
@@ -546,14 +578,17 @@ function openHomeChoice() {
         (bed === table ? "" : thing(bed, 100, 90, "#9fc3e8", "Bed")) +
         '<text x="64" y="300" font-size="18" text-anchor="middle" fill="#17344a">Door</text>';
     }
+    // A menu for where the bed goes, and one for the work table.
     for (const [key, label] of [
       ["bed", "The bed"],
       ["table", "The work table"]
     ]) {
       const field = el("label", label, "vs-field"),
         select = el("select");
+      // Each spot, as a choice in the menu.
       for (const [id, name] of H.spots) select.append(new Option(name, id));
       select.value = choice[key];
+      /** Moves it, and draws the plan again. */
       select.addEventListener("change", () => {
         choice[key] = select.value;
         update();
@@ -576,6 +611,7 @@ function openHomeChoice() {
   function ask() {
     const h = rightsHead("Questions to ask"),
       ul = el("ul");
+    // Each question to ask.
     for (const q of H.questions) ul.append(el("li", q));
     page.replaceChildren(
       h,
@@ -599,10 +635,12 @@ function openLetterBuilder(to) {
   function who() {
     const h = rightsHead("Who is it for?"),
       grid = el("div", undefined, "lesson-choices");
+    // A button for each person to write to.
     for (const w of L.who)
       grid.append(
         button(
           w.pic + " " + w.name,
+          /** Writes to this person, from the start. */
           () => {
             Object.assign(parts, { who: w.id, problems: [], wants: [] });
             build();
@@ -630,6 +668,7 @@ function openLetterBuilder(to) {
       f.append(el("legend", title));
       input.maxLength = L.TEXT;
       input.value = parts[own];
+      /** Keeps my own words as they are typed, and shows the letter. */
       input.oninput = () => {
         parts[own] = input.value;
         draw();
@@ -640,6 +679,7 @@ function openLetterBuilder(to) {
           title,
           list.map(([pic, t]) => [t, t, pic]),
           () => parts[key],
+          /** Picks this, or takes it back, and shows the letter. */
           t => {
             parts[key] = parts[key].includes(t) ? parts[key].filter(x => x !== t) : [...parts[key], t];
             draw();
@@ -655,6 +695,7 @@ function openLetterBuilder(to) {
     name.maxLength = 40;
     name.value = parts.name;
     name.autocomplete = "off";
+    /** Keeps my name and shows the letter. */
     name.oninput = () => {
       parts.name = name.value;
       draw();
@@ -667,6 +708,7 @@ function openLetterBuilder(to) {
         "Say thank you",
         L.thanks.map(([pic, t]) => [t, t, pic]),
         () => [parts.thanks],
+        /** Picks how to say thank you, or takes it back, and shows the letter. */
         t => {
           parts.thanks = parts.thanks === t ? "" : t;
           draw();
@@ -706,6 +748,7 @@ function openLetterBuilder(to) {
         "Print it",
         ready(() => printSheet("My letter", [...out.cloneNode(true).children]))
       ),
+      /** Writes to someone else. */
       button("Pick someone else", () => {
         who();
         page.querySelector("button").focus();
@@ -740,6 +783,7 @@ function openWorkSupports() {
   function start() {
     const h = rightsHead("Do I want to tell?"),
       when = el("ul");
+    // Each time I could tell.
     for (const t of W.tellWhen) when.append(el("li", t));
     page.replaceChildren(
       h,
@@ -751,8 +795,10 @@ function openWorkSupports() {
       el("h4", "When could I tell?"),
       when,
       el("h4", "Who could I tell?"),
+      /** The people I could tell. */
       (() => {
         const ul = el("ul");
+        // Each person I could tell.
         for (const t of W.tellWho) ul.append(el("li", t));
         return ul;
       })(),
@@ -763,11 +809,13 @@ function openWorkSupports() {
   function pick() {
     const h = rightsHead("What would help me?"),
       out = el("div"),
+      /** Says how many are picked, out of three. */
       refresh = () => {
         count.textContent = picked.length ? "Picked: " + picked.length + " of 3" : "Pick up to three.";
       },
       count = el("p", undefined, "vs-note");
     count.setAttribute("role", "status");
+    // For each group, the kinds of help to pick from.
     for (const [id, name] of W.groups)
       out.append(
         el("h4", name),
@@ -804,6 +852,7 @@ function openWorkSupports() {
       box = el("div", undefined, "big-card"),
       a = el("a", "Ask the Job Accommodation Network (free)"),
       tools = el("div", undefined, "day-actions");
+    // Each line of what I can say.
     for (const l of lines) box.append(el("p", l));
     a.href = W.link;
     a.target = "_blank";
