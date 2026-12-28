@@ -4,6 +4,11 @@
 
 This checkpoint covers the transfer from Claude through the Phase 8 Codex passes. [Current main](https://github.com/spgilm/PracticeWorld/commits/main/) and [GitHub Actions](https://github.com/spgilm/PracticeWorld/actions/workflows/test.yml?query=branch%3Amain) take priority over this snapshot. Read [CLAUDE.md](../../CLAUDE.md) for working preferences and [the full roadmap](../ROADMAP.md) for decisions.
 
+## My words · December 28, 2026 (ChatGPT)
+
+- [606–610](../roadmap/next/31-my-words.md) add a separate preview, a working copy for editing even at capacity, pinned places and single-board printing. Kept all-board printing and words for now.
+- The [editor checks](https://github.com/spgilm/PracticeWorld/actions/runs/52358685928) cover the previous change. The two live routes are with Claude.
+
 ## Talk editor · December 28, 2026 (ChatGPT)
 
 - Added [601–605](../roadmap/next/31-my-words.md), including silent changes, a separate short reply and showing only selected words. Added two routes and checks for Actions. Live reading pending.

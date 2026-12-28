@@ -113,7 +113,7 @@ function refreshSharedAAC(startPage, near = null) {
   const { message, tap } = talkComposer(choices),
     body = el("div", undefined, "talk-page");
   /** Words as a grid. One Tab stop; arrow keys move between words. */
-  function gridOf(cells, label) {
+  function gridOf(cells, label, use = c => tap(c.text)) {
     const grid = el("div", undefined, "talk-grid");
     grid.setAttribute("role", "toolbar");
     grid.setAttribute("aria-label", label);
@@ -122,14 +122,22 @@ function refreshSharedAAC(startPage, near = null) {
       "is-phrases",
       cells.some(c => c.text.length > 10)
     );
-    /** One word square: its picture and word, adding the word when pressed. */
-    cells.forEach((c, i) => {
-      const b = button("", () => tap(c.text), "talk-cell"),
+    // The gaps before a pinned word take up space but are never reached by Tab, arrow keys or a switch.
+    const placed = kit.layout(cells),
+      firstTile = placed.findIndex(Boolean);
+    placed.forEach((c, i) => {
+      if (!c) {
+        const gap = el("span", undefined, "talk-cell talk-gap");
+        gap.setAttribute("aria-hidden", "true");
+        grid.append(gap);
+        return;
+      }
+      const b = button("", () => use(c), "talk-cell"),
         pic = el("span", c.pic, "talk-pic");
       pic.setAttribute("aria-hidden", "true");
       b.style.setProperty("--cell", c.color || "#fff");
-      b.append(pic, el("span", c.text));
-      b.tabIndex = i === 0 ? 0 : -1;
+      b.append(pic, el("span", c.text || "Add a word"));
+      b.tabIndex = i === firstTile ? 0 : -1;
       b.dataset.scan = "true";
       grid.append(b);
     });
@@ -138,12 +146,15 @@ function refreshSharedAAC(startPage, near = null) {
       const all = [...grid.children],
         i = all.indexOf(e.target),
         across = all.filter(n => n.offsetTop === all[0].offsetTop).length || 1;
-      const to = { ArrowRight: i + 1, ArrowLeft: i - 1, ArrowDown: i + across, ArrowUp: i - across, Home: 0, End: all.length - 1 }[e.key];
-      if (i < 0 || to === undefined) return;
+      const jump = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: across, ArrowUp: -across }[e.key];
+      if (i < 0 || (!jump && e.key !== "Home" && e.key !== "End")) return;
       e.preventDefault();
-      const next = all[Math.min(all.length - 1, Math.max(0, to))];
-      // Only the word moved to can be reached with Tab.
-      for (const b of all) b.tabIndex = b === next ? 0 : -1;
+      const buttons = all.filter((_, at) => placed[at]);
+      let to = e.key === "Home" ? all.indexOf(buttons[0]) : e.key === "End" ? all.indexOf(buttons.at(-1)) : i + jump;
+      // Look past an empty space. At a short last row, stay on the last real tile.
+      while (to >= 0 && to < all.length && !placed[to]) to += jump;
+      const next = all[to] || (jump < 0 ? buttons[0] : buttons.at(-1));
+      for (const b of buttons) b.tabIndex = b === next ? 0 : -1;
       next.focus();
     });
     return grid;
@@ -194,145 +205,8 @@ function refreshSharedAAC(startPage, near = null) {
       others.open = !near;
       others.append(el("summary", near ? "Another place" : "Choose a place"), pick);
       body.replaceChildren(...(near ? [title, words, others] : [others, title, words]));
-    } else if (key === "mine") mine();
+    } else if (key === "mine") showTalkBoards(body, gridOf);
     else body.replaceChildren(gridOf(lists[key][1], lists[key][0]));
-  }
-  /** My words: words for now, words saved on this device, and my own boards. */
-  function mine() {
-    const parts = [];
-    if (personalWords.length)
-      parts.push(
-        el("h3", "For now"),
-        gridOf(
-          personalWords.map(text => ({ text, pic: "⭐" })),
-          "Words for now"
-        )
-      );
-    /** One of my boards, with a button to delete it. */
-    kit.load().forEach((board, at) => {
-      const remove = button(
-        "Delete " + board.name,
-        /** Deletes this board, with Undo. */
-        () => {
-          const old = kit.load();
-          kit.save(old.filter((_, i) => i !== at));
-          mine();
-          body.querySelector("input")?.focus();
-          /** Puts the boards back as they were. */
-          undoNote(board.name + " was deleted.", () => {
-            kit.save(old);
-            mine();
-          });
-        },
-        "talk-remove"
-      );
-      parts.push(el("h3", board.name), gridOf(board.cells, board.name), remove);
-    });
-    if (!parts.length) parts.push(el("p", "Add your own words here.", "vs-note"));
-    const word = el("input"),
-      label = el("label", "Add a word or phrase", "vs-field");
-    word.maxLength = 40;
-    word.id = "talk-word";
-    label.append(word);
-    /** A button that adds the typed word to one place, such as for now or saved. */
-    const add = (where, after) =>
-      button(where, () => {
-        try {
-          after(word.value.trim());
-          mine();
-          document.getElementById("talk-word").focus();
-        } catch {
-          announce("Choose a new word up to 40 characters.");
-        }
-      });
-    // Which board a saved word goes on: one for each activity, if someone likes (item 247).
-    const where = el("select"),
-      whereLabel = el("label", "Save it on", "vs-field"),
-      names = [...new Set(["My words", ...kit.load().map(b => b.name), ...kit.activities])];
-    // Each board a word can be saved on.
-    for (const n of names) where.append(new Option(n, n));
-    whereLabel.append(where);
-    const row = el("div", undefined, "talk-add");
-    row.append(
-      /** Adds the word for now; it clears when practice starts over. */
-      add("Add for now", text => {
-        personalWords = activityKit.addCustom(personalWords, text);
-        announce(text + " was added. It clears when practice starts over.");
-      }),
-      /** Saves the word on the board chosen: up to 24 words a board, 6 boards. */
-      add("Save on this device", text => {
-        if (!text) throw new Error("empty");
-        const boards = kit.load(),
-          own = boards.find(b => b.name === where.value);
-        if (own) {
-          if (own.cells.length >= 24 || own.cells.some(c => c.text === text)) throw new Error("full or there");
-          own.cells.push({ text, pic: "⭐" });
-        } else if (boards.length >= 6) throw new Error("full");
-        else boards.push({ name: where.value, cells: [{ text, pic: "⭐" }] });
-        kit.save(boards);
-        announce(text + " was saved on " + where.value + ".");
-      })
-    );
-    const form = el("details", undefined, "talk-make"),
-      name = el("input"),
-      cells = el("textarea");
-    form.append(el("summary", "Make my own board"));
-    name.id = "board-name";
-    name.maxLength = 30;
-    const nameLabel = el("label", "Board name", "vs-field");
-    nameLabel.append(name);
-    cells.id = "board-cells";
-    cells.rows = 5;
-    const cellLabel = el("label", "One word or phrase per line (start with an emoji if you like)", "vs-field");
-    cellLabel.append(cells);
-    form.append(
-      nameLabel,
-      cellLabel,
-      button(
-        "Save board",
-        /** Saves the board, one word a line. A line can start with its own emoji; without one it gets a star. */
-        () => {
-          const list = cells.value
-            .split("\n")
-            .map(l => l.trim())
-            .filter(Boolean)
-            .map(l => {
-              // An emoji at the start of the line is the word's picture.
-              const m = l.match(/^(\p{Extended_Pictographic}\uFE0F?)\s*(.*)$/u);
-              return m ? { pic: m[1], text: m[2] } : { pic: "⭐", text: l };
-            });
-          if (!name.value.trim() || !list.length) {
-            announce("Give the board a name and at least one word.");
-            return;
-          }
-          if (kit.load().length >= 6) {
-            announce("There is room for six boards. Delete one first.");
-            return;
-          }
-          kit.save([...kit.load(), { name: name.value, cells: list }]);
-          mine();
-          announce("Board saved.");
-        },
-        "vs-primary"
-      )
-    );
-    const own = kit.load(),
-      /** Prints every board of my own words. */
-      print = button("Print my words", () =>
-        printSheet(
-          "My words",
-          /** One board, with its words, for printing. */
-          own.map(b => {
-            const box = el("section"),
-              ul = el("ul");
-            // Each word on the board, with its picture.
-            for (const c of b.cells) ul.append(el("li", c.pic + " " + c.text));
-            box.append(el("h3", b.name), ul);
-            return box;
-          })
-        )
-      );
-    body.replaceChildren(...parts, label, whereLabel, row, ...(own.length ? [print] : []), form);
   }
   // Choices for this board, kept for each schedule profile.
   const settings = el("details", undefined, "aac-settings"),
@@ -592,4 +466,289 @@ function talkComposer(choices) {
   }
   draw();
   return { message: [bar, actions, reply, panel], tap };
+}
+
+/** My words. Temporary words stay separate from saved boards. A preview never calls the message editor. */
+function showTalkBoards(body, gridOf) {
+  const kit = aacBoards,
+    boards = kit.load(),
+    parts = [];
+  const reload = () => showTalkBoards(body, gridOf);
+  const warning = el("p", undefined, "vs-note");
+  warning.setAttribute("role", "alert");
+  warning.tabIndex = -1;
+  /** Leave a failed edit and its reason in view for a retry. */
+  function warn(text) {
+    warning.textContent = text;
+    warning.focus();
+  }
+  /** Keep the current form on screen after a storage failure or an edit in a different window. */
+  function save(next) {
+    if (!kit.save(next, boards)) {
+      warn("I couldn’t save that. Check whether this board changed or the device is full.");
+      return false;
+    }
+    reload();
+    body.querySelector("input")?.focus();
+    return true;
+  }
+  /** Only the boards passed here go to paper. Leave a blank in each unfilled place. */
+  function print(list) {
+    const sheets = list.map(board => {
+      const box = el("section"),
+        grid = el("ul", undefined, "print-steps");
+      for (const c of kit.layout(board.cells)) {
+        const cell = el("li");
+        if (c) cell.append(el("span", c.pic, "vs-pic"), el("p", c.text));
+        grid.append(cell);
+      }
+      if (list.length > 1) box.append(el("h2", board.name));
+      box.append(grid);
+      return box;
+    });
+    printSheet(list.length === 1 ? list[0].name : "My words", sheets);
+  }
+  /** The preview has its own feedback and no route to speech, Undo or the active draft. */
+  function preview(area, cells, pick) {
+    const sample = el("p", "Try a word here.", "vs-note");
+    sample.setAttribute("role", "status");
+    const grid = gridOf(cells, "Board preview", c => {
+      sample.textContent = c.text;
+      pick?.(c);
+    });
+    area.replaceChildren(grid, sample);
+    return grid;
+  }
+  /** Each editor starts with a separate set of cells. Only Save changes can replace a saved board. */
+  function edit(at, copy) {
+    const board = kit.draft(boards, at, copy);
+    if (!board) return warn("There is room for six boards. Your boards are unchanged.");
+    const title = el("h3", copy ? "Make a copy" : "Edit board"),
+      name = el("input"),
+      text = el("input"),
+      pic = el("input"),
+      slot = el("select"),
+      trial = el("div"),
+      actions = el("div", undefined, "talk-actions");
+    let chosen = board.cells[0];
+    name.value = board.name;
+    name.maxLength = 30;
+    text.maxLength = 40;
+    pic.maxLength = 8;
+    /** Choose a word by touching the real preview. Typing only changes the working copy. */
+    function select(c) {
+      chosen = c;
+      text.value = c.text;
+      pic.value = c.pic;
+      slot.replaceChildren(new Option("Any open place", ""));
+      // Keep other pinned places out of the list rather than silently moving a familiar word.
+      for (let n = 1; n <= 24; n++)
+        if (!board.cells.some(other => other !== c && other.slot === n)) slot.append(new Option(String(n), String(n)));
+      slot.value = c.slot ? String(c.slot) : "";
+      remove.disabled = board.cells.length === 1;
+      mark();
+    }
+    const buttons = new Map();
+    /** Make selection visible without color, even if two labels match. */
+    function mark() {
+      for (const [c, b] of buttons) {
+        b.setAttribute("aria-pressed", String(c === chosen));
+        b.firstElementChild.textContent = (c === chosen ? "✓ " : "") + c.pic;
+      }
+    }
+    /** Rebuild only the sample. Keep the input and cursor in place during typing. */
+    function draw() {
+      const grid = preview(trial, board.cells, select);
+      buttons.clear();
+      kit.layout(board.cells).forEach((c, i) => {
+        if (c) buttons.set(c, grid.children[i]);
+      });
+      mark();
+    }
+    text.oninput = () => {
+      chosen.text = text.value.trim();
+      draw();
+    };
+    pic.oninput = () => {
+      chosen.pic = pic.value.trim() || "⭐";
+      draw();
+    };
+    slot.onchange = () => {
+      if (slot.value) chosen.slot = Number(slot.value);
+      else delete chosen.slot;
+      draw();
+    };
+    /** A word can be removed from the working copy. Cancel restores the entire board. */
+    const remove = button("Remove word", () => {
+      if (board.cells.length === 1) return;
+      board.cells = board.cells.filter(c => c !== chosen);
+      chosen = board.cells[0];
+      draw();
+      select(chosen);
+      text.focus();
+    });
+    /** Check every edited tile, including those no longer selected, before replacing the saved board. */
+    function commit() {
+      board.name = name.value.trim();
+      if (!valid(board, copy ? -1 : at)) return;
+      if (board.cells.some(c => !c.text || /[<>]/.test(c.text) || [...c.pic].length > 4))
+        return warn("Give each word a label and a short symbol.");
+      const next = boards.slice();
+      next[copy ? boards.length : at] = board;
+      if (save(next)) announce(copy ? "Copy saved." : "Changes saved.");
+    }
+    actions.append(
+      button(copy ? "Save copy" : "Save changes", commit, "vs-primary"),
+      remove,
+      button("Cancel", () => {
+        reload();
+        body.querySelectorAll(".talk-edit-board")[at]?.focus();
+      })
+    );
+    body.replaceChildren(
+      title,
+      field("Board name", name),
+      el("p", "Pick a word in the preview to change it."),
+      trial,
+      field("Word or phrase", text),
+      field("Symbol", pic),
+      field("Keep this word in place", slot),
+      warning,
+      actions
+    );
+    draw();
+    select(chosen);
+    name.focus();
+  }
+  /** An accessible name for a field, without letting the browser keep a second copy of typed words. */
+  function field(label, input) {
+    const box = el("label", label, "vs-field");
+    input.autocomplete = "off";
+    box.append(input);
+    return box;
+  }
+  /** Creation needs a free slot. Editing in place never consumes one. */
+  function valid(board, at = -1) {
+    if (at < 0 && boards.length >= 6) return warn("There is room for six boards. Your boards are unchanged.");
+    if (!board?.name || /[<>]/.test(board.name)) return warn("Use a name and 1 to 24 words. Each word can have up to 40 letters.");
+    if (boards.some((b, i) => i !== at && b.name === board.name)) return warn("Choose a different board name.");
+    return true;
+  }
+  if (personalWords.length)
+    parts.push(
+      el("h3", "For now"),
+      gridOf(
+        personalWords.map(text => ({ text, pic: "⭐" })),
+        "Words for now"
+      )
+    );
+  // Keep the familiar board in place, with the tools right below it.
+  boards.forEach((board, at) => {
+    const row = el("div", undefined, "talk-actions");
+    const copy = button("Copy " + board.name, () => edit(at, true));
+    copy.disabled = boards.length >= 6;
+    row.append(
+      button("Edit " + board.name, () => edit(at, false), "talk-edit-board"),
+      copy,
+      button("Print only " + board.name, () => print([board])),
+      button("Delete " + board.name, () => {
+        const left = boards.filter((_, i) => i !== at);
+        if (!save(left)) return;
+        // A later save must never be undone by restoring a stale snapshot.
+        const note = el("div", undefined, "undo-note");
+        note.append(
+          el("p", board.name + " was deleted."),
+          button(
+            "Undo",
+            () => {
+              if (kit.save(boards, left)) {
+                reload();
+                body.querySelectorAll(".talk-edit-board")[at]?.focus();
+              } else announce("I couldn’t bring that board back. Your saved boards are unchanged.");
+            },
+            "undo-go"
+          ),
+          button("Close this note", () => note.remove())
+        );
+        body.prepend(note);
+        note.querySelector("button").focus();
+        announce("Board deleted. You can undo that.");
+      })
+    );
+    parts.push(el("h3", board.name), gridOf(board.cells, board.name), row);
+  });
+  if (!parts.length) parts.push(el("p", "Add your own words here.", "vs-note"));
+  if (boards.length === 6) parts.push(el("p", "All six places are in use. You can still edit any board.", "vs-note"));
+  const word = el("input"),
+    where = el("select"),
+    row = el("div", undefined, "talk-add");
+  word.maxLength = 40;
+  word.id = "talk-word";
+  for (const n of new Set(["My words", ...boards.map(b => b.name), ...kit.activities])) where.append(new Option(n, n));
+  row.append(
+    button("Add for now", () => {
+      try {
+        personalWords = activityKit.addCustom(personalWords, word.value);
+      } catch {
+        return warn("Choose a new word up to 40 characters.");
+      }
+      reload();
+      document.getElementById("talk-word").focus();
+      announce("Word added for now. It clears when practice starts over.");
+    }),
+    button("Save on this device", () => {
+      const text = word.value.trim();
+      if (!text || /[<>]/.test(text)) return warn("Choose a word up to 40 characters.");
+      const next = kit.clean(boards),
+        own = next.find(b => b.name === where.value);
+      if (own) {
+        if (own.cells.length >= 24) return warn("This board already has 24 words.");
+        if (own.cells.some(c => c.text === text)) return warn("That word is already on this board.");
+        own.cells.push({ text, pic: "⭐" });
+      } else if (next.length >= 6) return warn("Choose one of your six boards.");
+      else next.push({ name: where.value, cells: [{ text, pic: "⭐" }] });
+      if (save(next)) announce("Word saved on this device.");
+    })
+  );
+  const form = el("details", undefined, "talk-make"),
+    name = el("input"),
+    cells = el("textarea"),
+    sample = el("div");
+  name.id = "board-name";
+  name.maxLength = 30;
+  cells.id = "board-cells";
+  cells.rows = 5;
+  cells.oninput = () => sample.replaceChildren();
+  form.append(
+    el("summary", "Make my own board"),
+    field("Board name", name),
+    field("One word or phrase per line (start with an emoji if you like)", cells),
+    button("Try board", () => {
+      const draft = kit.fromLines(name.value, cells.value);
+      if (!draft) return warn("Use 1 to 24 words. Each can have up to 40 letters.");
+      preview(sample, draft.cells).querySelector("button").focus();
+    }),
+    sample,
+    button(
+      "Save board",
+      () => {
+        const draft = kit.fromLines(name.value, cells.value);
+        if (valid(draft) && save([...boards, draft])) announce("Board saved.");
+      },
+      "vs-primary"
+    ),
+    button("Cancel", () => {
+      reload();
+      body.querySelector(".talk-make summary").focus();
+    })
+  );
+  body.replaceChildren(
+    ...parts,
+    warning,
+    field("Add a word or phrase", word),
+    field("Save it on", where),
+    row,
+    ...(boards.length ? [button("Print my words", () => print(boards))] : []),
+    form
+  );
 }

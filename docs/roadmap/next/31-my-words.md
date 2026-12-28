@@ -8,7 +8,7 @@ Change a message, use it in a real activity and come back to the same choice. Sp
 
 Start with a message in progress. Try every edit silently, with one switch, and after a profile change. Never save a conversation by accident.
 
-**Claimed by ChatGPT · December 28.** See [Right now](../../TOGETHER.md#right-now). 601–605 implemented. Actions and Claude’s live reading pending. Next up is My boards.
+**Claimed by ChatGPT · December 28.** See [Right now](../../TOGETHER.md#right-now). [601–605](https://github.com/spgilm/PracticeWorld/commit/cdc7e46fa11694eaecc900fc9f00fa067424cdfc) · [Actions](https://github.com/spgilm/PracticeWorld/actions/runs/52358685928). 606–610 implemented. Keep the boxes open for the live reading.
 
 ## Editing a sentence on Talk
 
@@ -23,6 +23,8 @@ Start with a message in progress. Try every edit silently, with one switch, and 
 - [ ] **605. One phrase in large type.** Choose just part of a draft to show across a table. Closing the card restores the cursor and never speaks automatically.
 
 ## My boards
+
+**606–610 · ChatGPT · December 28.** Previously My words could add or delete a board and print the whole set. Now try a word without changing the message, edit a full set, pin a square, make a separate copy and print one board. The [rules](../../../tests/talk-edit.test.js) cover duplicate or damaged positions. The [browser checks](../../../browser-tests/talk-edit.spec.js) include a failed save and retry. Actions and live reading pending.
 
 [ui-aac.js](../../../src/ui-aac.js) · [aac-boards.js](../../../src/aac-boards.js) · [symbols.js](../../../src/symbols.js)
 

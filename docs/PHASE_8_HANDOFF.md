@@ -102,6 +102,8 @@ After adding, run `node scripts/story-list.js`, `search-list.js`, `story-manifes
 
 ## Easy to get wrong
 
+- **Saved boards.** `aacBoards.layout` places one-based pins first. Unpinned words fill open places in their old order. Older boards need no conversion. Use `gridOf` with a separate callback for previews to avoid adding to the message or speaking. Pass the original boards to `save` so a stale form or Undo cannot replace a more recent save.
+
 - **Talk editing.** In `src/ui-aac.js`, `talkComposer` keeps a reply and its Undo list inside one opening of Talk. While replying, `sharedDraft` still holds the original. Close restores it. Only Discard set-aside message promotes the reply. In `src/aac-boards.js`, edit by tile positions, never by matching text. Keep the whole board hidden behind the large-print card. A profile switch closes both windows.
 
 - **Pictures don't move during a visit.** `src/most-used.js` counts what gets opened, on the device only, and the order is worked out when the app opens. Don't sort by anything that changes while someone is looking. A test that needs an activity past the first four opens See more first (`seeMore` in `browser-tests/frame-kit.js`).

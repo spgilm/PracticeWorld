@@ -110,3 +110,95 @@ test("one switch can choose an occurrence, replace it, then undo",async({page})=
   await expect(bar).toHaveText("I want want.");
   expect(await page.evaluate(()=>window.said)).toEqual([]);
 });
+
+/** Fictional saved boards for the full-board and paper tests. */
+async function savedBoards(page,n) {
+  await page.evaluate(count=>aacBoards.save(Array.from({length:count},(_,i)=>({
+    name:"Board "+i,cells:[{text:"Lunch "+i,pic:"🥪"},{text:"Water "+i,pic:"💧"}]
+  }))),n);
+}
+const saved = page => page.evaluate(()=>aacBoards.load());
+
+test("all six slots full: cancel, edit a label and symbol, pin it, delete its neighbor and reopen",async({page})=>{
+  const {board,key,press,bar}=await start(page);
+  await savedBoards(page,6);
+  const original=await saved(page);
+  await press("I","My words");
+  await expect(key("Copy Board 5")).toBeDisabled();
+  await press("Edit Board 5","Water 5");
+  const label=board.getByLabel("Word or phrase",{exact:true});
+  await label.fill("Juice");
+  await board.getByLabel("Symbol",{exact:true}).fill("🧃");
+  await press("Juice","Cancel");
+  expect(await saved(page)).toEqual(original);
+  await press("Edit Board 5","Water 5");
+  await label.fill("Juice");
+  await board.getByLabel("Symbol",{exact:true}).fill("🧃");
+  await board.getByLabel("Keep this word in place").selectOption("4");
+  await press("Save changes","Edit Board 5","Lunch 5","Remove word","Save changes");
+  const after=await saved(page);
+  expect(after.slice(0,5)).toEqual(original.slice(0,5));
+  expect(after[5].cells).toEqual([{text:"Juice",pic:"🧃",slot:4}]);
+  await expect(bar).toHaveText("I.");
+  await page.reload();
+  await page.evaluate(()=>openTalkBoard("mine"));
+  const grid=board.getByRole("toolbar",{name:"Board 5"});
+  await expect(grid.locator(":scope > :nth-child(4)")).toHaveAccessibleName("Juice");
+  await expect(grid.getByRole("button")).toHaveCount(1);
+  await expect(grid.getByRole("button")).toHaveAttribute("tabindex","0");
+});
+
+test("try a board before saving, copy one, cross a gap by keyboard and print just the copy",async({page})=>{
+  const {board,bar,press}=await start(page);
+  await savedBoards(page,2);
+  const original=await saved(page);
+  await press("I","need","My words");
+  await board.locator(".talk-make summary").tap();
+  await board.getByLabel("Board name").fill("Trial");
+  await board.getByLabel(/One word or phrase per line/).fill("🌻 Outside");
+  await press("Try board","Outside");
+  await expect(board.locator(".talk-make [role=status]")).toHaveText("Outside");
+  await expect(bar).toHaveText("I need.");
+  expect(await saved(page)).toEqual(original);
+  await press("Cancel","Copy Board 0","Water 0");
+  await board.getByLabel("Word or phrase",{exact:true}).fill("Apple");
+  await board.getByLabel("Keep this word in place").selectOption("5");
+  await press("Save copy");
+  const after=await saved(page);
+  expect(after.slice(0,2)).toEqual(original);
+  expect(after[2].name).toBe("Board 0 copy");
+  const copy=board.getByRole("toolbar",{name:"Board 0 copy",exact:true});
+  await copy.getByRole("button",{name:"Lunch 0"}).press("ArrowRight");
+  await expect(copy.getByRole("button",{name:"Apple"})).toBeFocused();
+  await board.locator(".aac-settings summary").tap();
+  await board.getByLabel("Show a page for the person I’m talking with").check();
+  await page.evaluate(()=>{window.print=()=>window.dispatchEvent(new Event("afterprint"));});
+  await press("Print only Board 0 copy");
+  const sheet=page.locator("#print-sheet");
+  await expect(sheet.locator("h1")).toHaveText("Board 0 copy");
+  await expect(sheet.locator("li").nth(4)).toContainText("Apple");
+  await expect(sheet).not.toContainText(/I need|Water|Board 1|Outside|Do you want help/);
+  await expect(bar).toHaveText("I need.");
+  expect(await page.evaluate(()=>window.said)).toEqual([]);
+});
+
+test("storage failure keeps the edit open for retry and never changes the live board",async({page})=>{
+  const {board,press}=await start(page);
+  await savedBoards(page,1);
+  await press("My words","Edit Board 0");
+  const label=board.getByLabel("Word or phrase",{exact:true});
+  await label.fill("Coffee");
+  await page.evaluate(()=>{
+    const write=Storage.prototype.setItem;
+    Storage.prototype.setItem=function(k,v){
+      if(k===aacBoards.KEY){ Storage.prototype.setItem=write; throw Error("full"); }
+      return write.call(this,k,v);
+    };
+  });
+  await press("Save changes");
+  await expect(board.locator(".talk-page [role=alert]")).toContainText("couldn’t save");
+  await expect(label).toHaveValue("Coffee");
+  expect((await saved(page))[0].cells[0].text).toBe("Lunch 0");
+  await press("Save changes");
+  expect((await saved(page))[0].cells[0].text).toBe("Coffee");
+});

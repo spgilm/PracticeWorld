@@ -43,6 +43,14 @@ To move or show a phrase, pick its first word and press **Include next word** un
 
 **Set aside** gives you space for a quick reply. **Restore message** brings the first one back. Closing Talk brings it back too. **Discard set-aside message** keeps your reply instead. Messages clear when you start fresh or reload. To tap in silence, turn off **Say each word when I tap it** in Board settings.
 
+## My words
+
+Under **Make my own board**, type one word or phrase per line. You can put an emoji first. **Try board** lets you try the words without adding anything to your message. **Save board** keeps them on this device.
+
+Choose **Edit** next to a board. Pick a word in the preview to change its name or symbol. **Keep this word in place** counts from the first square, across each row. A blank square keeps the other words in place. **Cancel** leaves the board alone.
+
+**Copy** starts a separate board if you have a free space. Use **Print only** beside a board to take that one on paper. **Print my words** includes all your saved boards.
+
 ## My day
 
 A plan for your day in pictures.

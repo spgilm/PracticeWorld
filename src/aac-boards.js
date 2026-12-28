@@ -331,22 +331,77 @@ const aacBoards = (() => {
         : BYE
   });
   const KEY = "practiceworld.aac-boards.v1";
-  /** Custom boards made safe: up to 6 boards of up to 24 cells, each board with a short name without angle brackets; each cell is a short phrase and an emoji or own photo slot. */
+  /** A saved position is one-based in reading order, independent of the screen width. Old boards have none. */
+  function cleanCells(raw) {
+    const pinned = new Set(),
+      cells = [];
+    // A damaged or repeated pin must never hide another word.
+    for (const c of Array.isArray(raw) ? raw.slice(0, 24) : []) {
+      const text = typeof c?.text === "string" ? c.text.replace(/[<>]/g, "").slice(0, 40).trim() : "";
+      if (!text) continue;
+      const cell = { text, pic: typeof c.pic === "string" && c.pic.trim() && [...c.pic].length <= 4 ? c.pic : "⭐" };
+      if (Number.isInteger(c.slot) && c.slot >= 1 && c.slot <= 24 && !pinned.has(c.slot)) {
+        cell.slot = c.slot;
+        pinned.add(c.slot);
+      }
+      cells.push(cell);
+    }
+    return cells;
+  }
+  /** Custom boards made safe, keeping the original six-board and 24-tile limits. */
   function clean(raw) {
     if (!Array.isArray(raw)) return [];
     return raw
       .slice(0, 6)
       .map(b => ({
         name: typeof b?.name === "string" ? b.name.replace(/[<>]/g, "").slice(0, 30).trim() : "",
-        cells: (Array.isArray(b?.cells) ? b.cells : [])
-          .slice(0, 24)
-          .map(c => ({
-            text: typeof c?.text === "string" ? c.text.replace(/[<>]/g, "").slice(0, 40).trim() : "",
-            pic: typeof c?.pic === "string" && [...c.pic].length <= 4 ? c.pic : "⭐"
-          }))
-          .filter(c => c.text)
+        cells: cleanCells(b?.cells)
       }))
       .filter(b => b.name && b.cells.length);
+  }
+  /** Reserve pinned places before filling the gaps. Empty places are never buttons or spoken words. */
+  function layout(cells) {
+    if (!cells.some(c => c.slot)) return cells;
+    const grid = Array(cells.length).fill(null),
+      loose = [];
+    // Limit the range here too so a preview can safely use a position from a form.
+    for (const cell of cells) {
+      if (!Number.isInteger(cell.slot) || cell.slot < 1 || cell.slot > 24 || grid[cell.slot - 1]) loose.push(cell);
+      else {
+        while (grid.length < cell.slot) grid.push(null);
+        grid[cell.slot - 1] = cell;
+      }
+    }
+    for (const cell of loose) grid[grid.indexOf(null)] = cell;
+    return grid;
+  }
+  /** Convert the existing one-phrase-per-line form for both preview and save. Reject incomplete boards as a whole. */
+  function fromLines(name, lines) {
+    const cells = [];
+    for (const line of lines
+      .split("\n")
+      .map(l => l.trim())
+      .filter(Boolean)) {
+      const m = line.match(/^(\p{Extended_Pictographic}\uFE0F?(?:\p{Emoji_Modifier})?)\s*(.*)$/u);
+      const text = m ? m[2] : line;
+      if (!text || text.length > 40 || /[<>]/.test(text)) return null;
+      cells.push({ text, pic: m ? m[1] : "⭐" });
+    }
+    return cells.length && cells.length <= 24 ? { name: name.trim(), cells } : null;
+  }
+  /** Open an independent draft. Even a copy of a copy needs a free slot and a distinct name. */
+  function draft(boards, at, copy) {
+    const board = clean([boards[at]])[0];
+    if (!board || (copy && boards.length >= 6)) return null;
+    if (copy) {
+      let n = 1;
+      do {
+        const suffix = n === 1 ? " copy" : " copy " + n;
+        board.name = boards[at].name.slice(0, 30 - suffix.length).trimEnd() + suffix;
+        n++;
+      } while (boards.some(b => b.name === board.name));
+    }
+    return board;
   }
   /** My own boards from this device, cleaned, or none. */
   const load = () => {
@@ -356,12 +411,32 @@ const aacBoards = (() => {
       return [];
     }
   };
-  /** Saves my boards after cleaning them. Returns false when the browser won't store them. */
-  const save = boards => {
+  /** Refuse stale edits or a lossy save. A failed write leaves both the original and the editor intact. */
+  function save(boards, expected) {
     try {
-      localStorage.setItem(KEY, JSON.stringify(clean(boards)));
-    } catch {}
-  };
+      const safe = clean(boards);
+      if (
+        safe.length !== boards.length ||
+        safe.some((board, i) => {
+          const source = boards[i];
+          return (
+            board.name !== source.name ||
+            board.cells.length !== source.cells.length ||
+            board.cells.some((cell, j) => {
+              const raw = source.cells[j];
+              return cell.text !== raw.text || cell.pic !== raw.pic || cell.slot !== raw.slot;
+            })
+          );
+        })
+      )
+        return false;
+      if (expected && JSON.stringify(clean(JSON.parse(localStorage.getItem(KEY) || "null"))) !== JSON.stringify(expected)) return false;
+      localStorage.setItem(KEY, JSON.stringify(safe));
+      return true;
+    } catch {
+      return false;
+    }
+  }
   /** Edit by position, even when two tiles have the same words. A saved phrase is always one tile.
    * Return the original array for a blocked or unchanged edit so it never consumes an Undo. */
   function edit(words, action, first, last = first, text) {
@@ -398,6 +473,9 @@ const aacBoards = (() => {
     cleanChoices,
     KEY,
     clean,
+    layout,
+    fromLines,
+    draft,
     load,
     save,
     edit,
