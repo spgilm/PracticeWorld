@@ -544,7 +544,89 @@ const kitsHome = Object.freeze({
           ]
         }
       ],
-      done: "More than one agreement can work. This one is yours and Omar’s."
+      done: "More than one agreement can work. This one is yours and Omar’s.",
+      // Things that come up later. Something for tonight goes beside the agreement and doesn’t change it.
+      asks: [
+        {
+          label: "Ask for one quiet evening",
+          text: "You have a test tomorrow, so you ask for quiet from 8 tonight. “My friend is here until 9,” says Omar. “Could it be from 9?”",
+          choices: [
+            {
+              label: "Yes, from 9 tonight",
+              say: "“Thanks,” says Omar. Your agreement stays the same.",
+              note: "Tonight only: quiet from 9."
+            },
+            {
+              label: "Ask if they can stay in his room",
+              say: "“Sure, we’ll stay in my room,” says Omar. Your agreement stays the same.",
+              note: "Tonight only: quiet from 8, and Omar’s friend stays in his room."
+            },
+            { label: "Keep the usual time tonight", say: "Nothing changes tonight. Your agreement stays the same." }
+          ]
+        },
+        {
+          label: "Offer to swap a chore",
+          text: "You offer Omar a swap this week: you do the dishes if he does the laundry. “Not this week,” says Omar. “I have late shifts.”",
+          choices: [
+            {
+              label: "OK, maybe another week",
+              say: "You each keep your own chores. Either of you can ask again another day.",
+              note: "Chores stay as they are. Either of you can ask about a swap another day."
+            },
+            {
+              label: "Ask what day would work",
+              say: "“Ask me on Sunday,” says Omar. Your chores stay as they are until then.",
+              note: "Ask Omar about the swap again on Sunday."
+            }
+          ]
+        },
+        {
+          label: "Omar asks for some of my milk",
+          when: "shelf",
+          text: "“Can I have some milk from your shelf?” asks Omar. Nothing moves until you answer.",
+          choices: [
+            {
+              label: "Yes, this time",
+              say: "You say yes. The milk stays on your shelf, and Omar has some.",
+              note: "Omar asked, and you said yes to some milk this time."
+            },
+            { label: "No, sorry", say: "You say no. Omar buys his own. Your shelf stays yours." },
+            { label: "Let’s share milk from now on", say: "You both agree. Milk is shared now.", on: ["food", "share"] }
+          ]
+        },
+        {
+          label: "His guest wants to stay longer",
+          when: "late",
+          text: "It’s 10. Your agreement says guests go home by 10. “Can my friend stay one more hour?” asks Omar.",
+          choices: [
+            {
+              label: "Yes, one more hour tonight",
+              say: "“Thanks,” says Omar. The agreement still says 10.",
+              note: "Tonight only: Omar’s guest stays until 11."
+            },
+            {
+              label: "Suggest the café down the street",
+              say: "“Good idea,” says Omar. They go to the café, and home gets quiet.",
+              note: "Tonight: Omar and his friend went to the café."
+            },
+            { label: "No, 10 is the time", say: "“Okay,” says Omar. His friend goes home at 10." }
+          ]
+        },
+        {
+          label: "Look at quiet time again after a week",
+          when: "nine",
+          text: "After a trial week, Omar asks to look at quiet time again. Now it says: after 9 at night. He asks for: after 10 at night.",
+          choices: [
+            { label: "We both agree to 10", say: "You both agree. Quiet time is after 10 now.", off: "nine", on: ["quiet", "ten"] },
+            {
+              label: "Not yet",
+              say: "Both stay on your card until you both agree.",
+              note: "Asked for: quiet after 10. Now: after 9. Not agreed yet."
+            },
+            { label: "Keep 9", say: "“Okay,” says Omar. Quiet time stays after 9." }
+          ]
+        }
+      ]
     },
     {
       id: "fullday",

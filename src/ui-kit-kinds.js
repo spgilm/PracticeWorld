@@ -199,7 +199,8 @@ function kitMaking({ K, load, keep, actions, screen, note, live, sources, decide
     );
     h.focus();
   }
-  function card(kit, picks, said) {
+  /** The card, what was said, and any for-now notes beside it, such as tonight only. Notes are never kept or printed. */
+  function card(kit, picks, said, notes = []) {
     const { h, words } = screen(kit, kit.card || kit.title),
       box = el("section", undefined, "kit-card"),
       rows = K.lines(kit, picks),
@@ -222,11 +223,31 @@ function kitMaking({ K, load, keep, actions, screen, note, live, sources, decide
       box.append(part);
     }
     if (!rows.length) box.append(el("p", "Your card is empty. That’s okay. You can add something or stop."));
+    // For now: a one-night change or a proposal stays beside the agreement, which stays as it is (541, 544, 545).
+    const beside = notes.length ? el("section", undefined, "kit-notes") : null;
+    if (beside) {
+      const ul = el("ul");
+      for (const n of notes) ul.append(el("li", n));
+      beside.append(el("h4", "For now"), ul);
+    }
+    const open = rows.length ? K.asks(kit, picks) : [],
+      asking = open.length ? el("section", undefined, "kit-asks") : null;
+    if (asking) {
+      asking.append(el("h4", "Something comes up"));
+      for (const ask of open)
+        asking.append(
+          button(ask.label, () =>
+            decide(kit, ask, choice => card(kit, K.settle(kit, picks, choice), choice.say, choice.note ? [...notes, choice.note] : notes))
+          )
+        );
+    }
     const text = () => rows.map(r => r.name + ": " + r.items.map(i => i.text).join(", ") + ".").join(" ");
     words.append(
       ...(said ? [live(said)] : []),
       box,
+      ...(beside ? [beside] : []),
       el("p", kit.done),
+      ...(asking ? [asking] : []),
       actions(
         twist &&
           rows.length &&

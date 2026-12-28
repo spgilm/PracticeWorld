@@ -79,3 +79,19 @@ test("the pretend phone shows each setting at once and goes back",async({page})=
   await expect(phone).toHaveAttribute("data-size","xl"); await expect(phone).toHaveCSS("background-color","rgb(0, 0, 0)"); await expect(phone).toContainText("Rosa laughs");
   await press(d,"Put it all back"); await expect(phone).toHaveAttribute("data-size","m"); await expect(phone).not.toContainText("Rosa laughs"); await press(d,"I’m done"); await expect(d.locator(".kit-done")).toContainText("Accessibility");
 });
+test("a quiet evening and a proposal stay beside the house agreement, which only changes when both agree (541, 545)",async({page})=>{
+  const d=await start(page,"agree");
+  await press(d,"Skip this part"); await press(d,"Skip this part");
+  await d.locator(".pick-chip",{hasText:"After 9 at night"}).click(); await press(d,"Next");
+  await press(d,"Skip this part"); await press(d,"See my card");
+  await expect(d.locator(".kit-card")).toContainText("After 9 at night");
+  await press(d,"Ask for one quiet evening"); await press(d,"Yes, from 9 tonight"); await press(d,"Go on");
+  await expect(d.locator(".kit-notes")).toContainText("Tonight only: quiet from 9.");
+  await expect(d.locator(".kit-card")).toContainText("After 9 at night");
+  await press(d,"Look at quiet time again after a week"); await press(d,"Not yet"); await press(d,"Go on");
+  await expect(d.locator(".kit-notes li")).toHaveCount(2);
+  await expect(d.locator(".kit-card")).toContainText("After 9 at night");
+  await press(d,"Look at quiet time again after a week"); await press(d,"We both agree to 10"); await press(d,"Go on");
+  await expect(d.locator(".kit-card")).toContainText("After 10 at night");
+  await expect(d.locator(".kit-card")).not.toContainText("After 9 at night");
+});

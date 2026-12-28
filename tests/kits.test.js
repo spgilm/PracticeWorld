@@ -18,7 +18,7 @@ test("nothing is scored, called wrong or timed",()=>{
   for(const k of kits) assert.doesNotMatch(JSON.stringify(k),/\b(wrong answer|incorrect|your score|hurry up|you failed|calories?|lose weight|diet)\b/i,k.id);
 });
 test("a decision has two to four different answers, and each says what happens",()=>{
-  const steps=kits.flatMap(k=>[k.then,...(k.changes||[]),...(k.rounds||[])].filter(Boolean).map(s=>[k,s]));
+  const steps=kits.flatMap(k=>[k.then,...(k.changes||[]),...(k.asks||[]),...(k.rounds||[])].filter(Boolean).map(s=>[k,s]));
   assert.ok(steps.length>=15);
   for(const [k,s] of steps){ assert.ok(s.ask||s.text,k.id); assert.ok(s.choices.length>=2&&s.choices.length<=4,k.id); assert.equal(new Set(s.choices.map(c=>c.label)).size,s.choices.length,k.id); for(const c of s.choices) assert.match(c.say,/[.!?”]$/,k.id+": "+c.label); }
 });
@@ -129,4 +129,31 @@ test("the phone activities teach another way to check, and say so when nobody ca
   const text=id=>JSON.stringify(by(id)); assert.match(text("whoisit"),/number you already know/); assert.match(text("isittrue"),/Nobody can always tell/); assert.match(by("isittrue").items.find(i=>i[0]==="pill")[4],/pharmacist, nurse or doctor/); assert.deepEqual(by("isittrue").items.find(i=>i[0]==="pill")[3],["ask"]);
   for(const s of stories.filter(s=>s.group==="digital")){ const t=JSON.stringify(s); if(!/bank|code|gift card|virus/i.test(s.card)) continue; assert.match(t,/someone (you|I) trust/i,s.id); }
   const scams=["skill-dg-newnumber","skill-dg-parcel"]; for(const id of scams) for(const n of Object.values(stories.find(s=>s.id===id).nodes)) if(n.end&&!/It was Nia/.test(n.text)) assert.match(n.text,/tell someone you trust/i,id);
+});
+test("what comes up after the house agreement: tonight only stays beside it, and a change needs both to agree (541–545)",()=>{
+  const a=by("agree"), options=a.parts.flatMap(p=>p.options.map(o=>o[0]));
+  for(const ask of a.asks){
+    if(ask.when) assert.ok(options.includes(ask.when),ask.label);
+    // A note is for now only: a choice never both notes and rewrites the card.
+    for(const c of ask.choices) assert.ok(!(c.note&&(c.off||c.on)),c.label);
+  }
+  let picks=K.start(a);
+  for(const [part,id] of [["quiet","nine"],["guests","late"],["food","shelf"],["dishes","chart"]]) picks=K.pick(a,picks,part,id);
+  assert.equal(K.asks(a,picks).length,5);
+  assert.deepEqual(K.asks(a,K.pick(a,K.start(a),"dishes","own")).map(x=>x.label),["Ask for one quiet evening","Offer to swap a chore"]);
+  const ask=label=>a.asks.find(x=>x.label===label), choose=(label,choice)=>ask(label).choices.find(c=>c.label===choice);
+  // 541 and 544: tonight changes nothing on the card.
+  for(const [label,choice] of [["Ask for one quiet evening","Yes, from 9 tonight"],["His guest wants to stay longer","Suggest the café down the street"]]){
+    assert.deepEqual(K.settle(a,picks,choose(label,choice)),picks);
+    assert.match(choose(label,choice).note,/Tonight/);
+  }
+  // 542: a refusal leaves both chores, and either can ask again.
+  for(const c of ask("Offer to swap a chore").choices) assert.deepEqual(K.settle(a,picks,c),picks);
+  // 543: the shelf only changes after an explicit yes to sharing.
+  assert.deepEqual(K.settle(a,picks,choose("Omar asks for some of my milk","No, sorry")),picks);
+  assert.deepEqual(K.settle(a,picks,choose("Omar asks for some of my milk","Let’s share milk from now on")).food,["shelf","share"]);
+  // 545: the old rule stays until both agree, and the proposal is kept beside it.
+  assert.deepEqual(K.settle(a,picks,choose("Look at quiet time again after a week","Not yet")).quiet,["nine"]);
+  assert.match(choose("Look at quiet time again after a week","Not yet").note,/after 10.*after 9.*Not agreed/);
+  assert.deepEqual(K.settle(a,picks,choose("Look at quiet time again after a week","We both agree to 10")).quiet,["ten"]);
 });

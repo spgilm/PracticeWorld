@@ -7,7 +7,7 @@ Sizes are what a visitor downloads: without comments, and after compression. The
 | At the start | Files | Size | Compressed |
 | --- | --- | --- | --- |
 | Scripts | 89 (joined into 4) | 598.3 KB | 190.5 KB |
-| Styles | 11 (joined into 1) | 266.0 KB | 54.0 KB |
+| Styles | 11 (joined into 1) | 266.2 KB | 54.1 KB |
 
 | Group | Loads first | Files | Size | Compressed |
 | --- | --- | --- | --- | --- |
@@ -90,7 +90,7 @@ Sizes are what a visitor downloads: without comments, and after compression. The
 | **townArt** | – | [town-art.js](../src/town-art.js) | 9.4 KB | 3.5 KB |
 | **street** | placeSounds, games, picks, stories, mainStreet | [street.js](../src/street.js), [street-art.js](../src/street-art.js), [town-people.js](../src/town-people.js), [weather.js](../src/weather.js), [town-map.js](../src/town-map.js), [ride-booking.js](../src/ride-booking.js), [ui-street.js](../src/ui-street.js) | 42.2 KB | 14.9 KB |
 | **rights** | picks, games, townArt | [voting.js](../src/voting.js), [decide.js](../src/decide.js), [home-choice.js](../src/home-choice.js), [letter-builder.js](../src/letter-builder.js), [work-supports.js](../src/work-supports.js), [ui-rights.js](../src/ui-rights.js) | 32.5 KB | 11.4 KB |
-| **kits** | picks, games, townArt | [kit.js](../src/kit.js), [kits-home.js](../src/kits-home.js), [kits-town.js](../src/kits-town.js), [kits-people.js](../src/kits-people.js), [kits-health.js](../src/kits-health.js), [kits-work.js](../src/kits-work.js), [kits-phone.js](../src/kits-phone.js), [kits-support.js](../src/kits-support.js), [kits-choice.js](../src/kits-choice.js), [kit-areas.js](../src/kit-areas.js), [ui-kit-kinds.js](../src/ui-kit-kinds.js), [ui-kits.js](../src/ui-kits.js) | 193.3 KB | 60.8 KB |
+| **kits** | picks, games, townArt | [kit.js](../src/kit.js), [kits-home.js](../src/kits-home.js), [kits-town.js](../src/kits-town.js), [kits-people.js](../src/kits-people.js), [kits-health.js](../src/kits-health.js), [kits-work.js](../src/kits-work.js), [kits-phone.js](../src/kits-phone.js), [kits-support.js](../src/kits-support.js), [kits-choice.js](../src/kits-choice.js), [kit-areas.js](../src/kit-areas.js), [ui-kit-kinds.js](../src/ui-kit-kinds.js), [ui-kits.js](../src/ui-kits.js) | 197.0 KB | 61.8 KB |
 | **skillsTried** | stories | [skills-tried.js](../src/skills-tried.js), [ui-skills-tried.js](../src/ui-skills-tried.js) | 5.1 KB | 2.3 KB |
 | **celebrations** | picks | [celebrations.js](../src/celebrations.js), [ui-celebrations.js](../src/ui-celebrations.js) | 11.4 KB | 4.9 KB |
 | **movement** | musicMaker | [movement.js](../src/movement.js), [ui-movement.js](../src/ui-movement.js) | 7.4 KB | 2.9 KB |

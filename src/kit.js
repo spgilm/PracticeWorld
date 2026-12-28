@@ -49,6 +49,14 @@ const kitPlay = (() => {
     const on = new Set(Object.values(picks).flat());
     return (kit.changes || []).find(c => c.when && on.has(c.when)) || (kit.changes || []).find(c => !c.when) || null;
   }
+  /**
+   * What can come up once the card is made (541–545): a request from either side. One with `when` only comes up when that
+   * option is on the card. A choice with `note` is for now only: it goes beside the card and never changes it.
+   */
+  function asks(kit, picks) {
+    const on = new Set(Object.values(picks).flat());
+    return (kit.asks || []).filter(a => !a.when || on.has(a.when));
+  }
   /** What a choice does to the card: `off` takes something away, `on` is [part, option]. */
   function settle(kit, picks, choice) {
     let next = Object.fromEntries(Object.entries(picks).map(([part, ids]) => [part, ids.filter(id => id !== choice.off)]));
@@ -165,6 +173,7 @@ const kitPlay = (() => {
     pick,
     lines,
     change,
+    asks,
     settle,
     rows,
     facts,

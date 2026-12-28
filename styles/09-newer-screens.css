@@ -979,6 +979,11 @@ audio.interview-video{background:none;border:0}
 .place-memory{padding:10px 14px;border-left:5px solid #0d7a6f;border-radius:0 12px 12px 0;background:#e6f6f2;color:#123f3a}
 .kit-card{margin:12px 0;padding:14px 18px;border:3px solid #0d7a6f;border-radius:18px;background:#fff;color:#142b50}
 .kit-card h4{margin:.5rem 0 .1rem}
+/* For-now notes beside an agreement (541, 544, 545) have a dashed edge, so they read as not part of it. */
+.kit-notes{margin:12px 0;padding:10px 18px;border:3px dashed #0d7a6f;border-radius:18px}
+.kit-notes h4,.kit-asks h4{margin:.4rem 0}
+.kit-asks{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.kit-asks h4{flex-basis:100%}
 .kit-rows{list-style:none;margin:8px 0;padding:0}
 .kit-rows li{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;padding:6px 0;border-bottom:1px solid #d5e0ea}
 .kit-rows li:last-child{border-bottom:0}

@@ -12,11 +12,11 @@ Play both sides of an agreement. Compare a temporary exception with the regular 
 
 [kits-home.js](../../../src/kits-home.js) · [chores.js](../../../src/chores.js) · [ui-living.js](../../../src/ui-living.js)
 
-- [ ] **541. One quiet evening.** Add a one-night quiet request. The fictional roommate can counter with a different time without rewriting the weekly agreement.
-- [ ] **542. Swap a chore.** Offer dishes in exchange for laundry. A refusal leaves both assignments intact and lets either person propose another day.
-- [ ] **543. Shared or mine.** Mark fridge shelves for shared or personal use. Someone asking for an item gets an explicit answer before it changes shelves.
-- [ ] **544. A guest stays longer.** Compare the agreed departure with a request for another hour. A housemate can suggest the café instead.
-- [ ] **545. Revisit one rule.** Reopen a single house agreement after a trial week. Keep the old and proposed terms visible until both parties agree.
+- [x] **541. One quiet evening.** Add a one-night quiet request. The fictional roommate can counter with a different time without rewriting the weekly agreement.
+- [x] **542. Swap a chore.** Offer dishes in exchange for laundry. A refusal leaves both assignments intact and lets either person propose another day.
+- [x] **543. Shared or mine.** Mark fridge shelves for shared or personal use. Someone asking for an item gets an explicit answer before it changes shelves.
+- [x] **544. A guest stays longer.** Compare the agreed departure with a request for another hour. A housemate can suggest the café instead.
+- [x] **545. Revisit one rule.** Reopen a single house agreement after a trial week. Keep the old and proposed terms visible until both parties agree.
 
 ## At my door
 
