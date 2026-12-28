@@ -321,6 +321,7 @@ const hobbyPlay = (() => {
       for (const old of svg.querySelectorAll(".trip-view")) old.remove();
       focusing.setAttribute("aria-pressed", String(focused));
       changes.setAttribute("aria-pressed", String(showChanges));
+      closer.setAttribute("aria-pressed", String(close));
       symbols.setAttribute("aria-pressed", String(keyOpen));
       if (focused) svg.insertBefore(dimmed(svg, areas), svg.querySelector("[data-tap]"));
       if (showChanges && changed.length) svg.append(outlined(changed));
@@ -370,8 +371,22 @@ const hobbyPlay = (() => {
     read.dataset.scan = "true";
     read.setAttribute("aria-haspopup", "dialog");
     row.append(read);
-    row.append(symbols, changes, meanings);
-    return (label, art, targets, line = "") => {
+    row.append(symbols, changes);
+    let shown = null,
+      close = false;
+    const closer = toggle("Close view", () => {
+      close = !close;
+      paint(false);
+    });
+    row.append(closer, meanings);
+    /**
+     * Draw the step: its room view, or the close view of the same things if it has one and the player asked for it (895).
+     * Only a new step, not a different view of the same one, can show what changed.
+     */
+    function paint(fresh) {
+      const { label, room, targets, line, near } = shown,
+        art = close && near ? near : room;
+      closer.hidden = !near;
       message = line;
       offer.hidden = !message;
       signs = signsIn(art);
@@ -380,7 +395,7 @@ const hobbyPlay = (() => {
       const focus = keys.querySelector("button:focus")?.dataset.action;
       const previous = [...keys.querySelectorAll("button")].map(b => b.dataset.action);
       // A round can be a question, and "?." would be read as a stumble.
-      svg.setAttribute("aria-label", label.replace(/([?!])\./g, "$1"));
+      svg.setAttribute("aria-label", label.replace(/([?!])\./g, "$1") + (art === near ? " Close view." : ""));
       svg.innerHTML =
         art +
         targets
@@ -393,15 +408,15 @@ const hobbyPlay = (() => {
       // What is new since the last picture, if the two are mostly the same (892).
       const parts = drawn.map(n => n.outerHTML),
         pool = [...before],
-        fresh = drawn.filter((n, i) => {
+        added = drawn.filter((n, i) => {
           const at = pool.indexOf(parts[i]);
           if (at >= 0) pool.splice(at, 1);
           return at < 0;
         });
-      const alike = before.length && fresh.length && fresh.length <= 0.3 * parts.length;
+      const alike = fresh && before.length && added.length && added.length <= 0.3 * parts.length;
       changed = alike
         ? merge(
-            fresh
+            added
               .map(n => boxOf(svg, n))
               .filter(Boolean)
               .map(b => grow(b, 8))
@@ -442,6 +457,11 @@ const hobbyPlay = (() => {
         const same = previous.length === targets.length && targets.every((target, i) => target.id === previous[i]);
         (same ? buttons.find(b => b.dataset.action === focus) : buttons[0])?.focus();
       }
+    }
+    /** `near` is the close view of the same step, with the same answers in the same places. */
+    return (label, room, targets, line = "", near = "") => {
+      shown = { label, room, targets, line, near };
+      paint(true);
     };
   }
   /** A conversation in pictures. Only the response row takes a turn, so tapping a visitor can never invite them in. `inScene` gives the areas for a step where someone picks a thing in the picture. */

@@ -30,7 +30,7 @@ Sizes are what a visitor downloads: without comments, and after compression. The
 | **health** | picks | [body-map.js](../src/body-map.js), [health-cards.js](../src/health-cards.js), [food-labels.js](../src/food-labels.js), [calm-plan.js](../src/calm-plan.js), [ui-health.js](../src/ui-health.js) | 30.5 KB | 10.7 KB |
 | **picks** | – | [ui-pick-row.js](../src/ui-pick-row.js) | 0.7 KB | 0.3 KB |
 | **paint** | – | [paint.js](../src/paint.js) | 12.8 KB | 5.3 KB |
-| **hobbyBase** | – | [hobby-rules.js](../src/hobby-rules.js), [ui-hobby-play.js](../src/ui-hobby-play.js) | 30.0 KB | 11.1 KB |
+| **hobbyBase** | – | [hobby-rules.js](../src/hobby-rules.js), [ui-hobby-play.js](../src/ui-hobby-play.js) | 30.5 KB | 11.3 KB |
 | **fishing** | hobbyBase | [ui-fishing.js](../src/ui-fishing.js) | 7.9 KB | 3.4 KB |
 | **miniGolf** | hobbyBase, picks | [ui-golf.js](../src/ui-golf.js) | 9.6 KB | 3.8 KB |
 | **bowling** | hobbyBase, picks | [ui-bowling.js](../src/ui-bowling.js) | 9.5 KB | 4.0 KB |
@@ -74,7 +74,7 @@ Sizes are what a visitor downloads: without comments, and after compression. The
 | **joinIn** | hobbyBase | [join-in.js](../src/join-in.js), [ui-join-in.js](../src/ui-join-in.js) | 12.3 KB | 4.9 KB |
 | **firstShift** | hobbyBase, townArt | [first-shift.js](../src/first-shift.js), [ui-first-shift.js](../src/ui-first-shift.js) | 12.3 KB | 4.8 KB |
 | **checkIn** | hobbyBase | [check-in.js](../src/check-in.js), [ui-check-in.js](../src/ui-check-in.js) | 10.2 KB | 4.1 KB |
-| **payCheckout** | hobbyBase | [pay-checkout.js](../src/pay-checkout.js), [ui-pay-checkout.js](../src/ui-pay-checkout.js) | 13.2 KB | 5.1 KB |
+| **payCheckout** | hobbyBase | [pay-checkout.js](../src/pay-checkout.js), [ui-pay-checkout.js](../src/ui-pay-checkout.js) | 15.1 KB | 5.7 KB |
 | **paintStudio** | picks, paint | [ui-paint.js](../src/ui-paint.js) | 9.8 KB | 3.6 KB |
 | **jigsaw** | picks, townArt | [jigsaw.js](../src/jigsaw.js), [ui-jigsaw.js](../src/ui-jigsaw.js) | 11.0 KB | 4.5 KB |
 | **words** | picks | [word-games.js](../src/word-games.js), [ui-word-games.js](../src/ui-word-games.js) | 14.7 KB | 5.3 KB |

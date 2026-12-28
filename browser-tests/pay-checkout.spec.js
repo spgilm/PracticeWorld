@@ -78,3 +78,29 @@ test("keyboard round selection starts a fresh receipt and returns focus to the i
   await expect(say).toContainText("You bought one milk");
   await expect(d.locator('[data-tap="take"]')).toHaveCount(0);
 });
+test("a close view of the counter keeps the things, prices, total and what was taken off, with the same answers (895)",async({page})=>{
+  const screen=page.locator("dialog.pay-checkout[open]"), say=screen.locator(".hobby-say"), picture=screen.locator(".hobby-stage svg").first(),
+    close=screen.getByRole("button",{name:"Close view"}), side=screen.locator(".hobby-side");
+  const tap=async ids=>{for(const id of ids.split(" ")) await screen.locator('[data-tap="'+id+'"]').tap();};
+  await expect(close).toBeHidden();
+  await tap("end belt card cover take next");
+  await expect(say).toContainText("Your things cost $24");
+  await expect(close).toBeVisible();
+  await expect(picture.locator("text",{hasText:"$9"})).toBeVisible();
+  await close.tap();
+  await expect(close).toHaveAttribute("aria-pressed","true");
+  await expect(picture).toHaveAttribute("aria-label",/Close view\.$/);
+  await expect(picture.locator("text",{hasText:"Chicken"})).toBeVisible();
+  await expect(say).toContainText("Your things cost $24");
+  await tap("remove coffee");
+  await expect(say).toContainText("$16");
+  await expect(picture.locator("text",{hasText:"Taken off"})).toBeVisible();
+  await expect(side).toContainText("Taken off: coffee $8");
+  await close.tap();
+  await expect(close).toHaveAttribute("aria-pressed","false");
+  await expect(picture.locator("text",{hasText:"Off $8"})).toBeVisible();
+  await expect(side).toContainText("Taken off: coffee $8");
+  await tap("pay");
+  await expect(say).toContainText("You paid $16");
+  await expect(close).toBeHidden();
+});

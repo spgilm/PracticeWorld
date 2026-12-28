@@ -474,8 +474,18 @@ function walk(name, mobility, firstRound, arms) {
     }),
     travelPicture(stage, keys, press) {
       act = press;
-      return (label, art, targets, message = "") =>
-        steps.push({ label, art, targets, message, mobility, inFront: trip.inFront, coversFaces: trip.coversFaces, counts: trip.counts });
+      return (label, art, targets, message = "", near = "") =>
+        steps.push({
+          label,
+          art,
+          targets,
+          message,
+          mobility,
+          inFront: trip.inFront,
+          coversFaces: trip.coversFaces,
+          counts: trip.counts,
+          ...(near && { near })
+        });
     },
     pickRound(keys, labels, begin) {
       names = labels;
@@ -722,7 +732,9 @@ function problems(step) {
       ...callers(step)
     ],
     labels = step.targets.map(t => [t.name, labelBox(t)]).filter(([, box]) => box);
-  if (typeof step.art === "string" && !step.art.includes('data-player="true"')) found.push("The player is missing");
+  // A close view of the counter shows things, not the player. It is checked with the same answers (895).
+  if (typeof step.art === "string" && !step.art.includes('data-player="true"') && !step.closeView) found.push("The player is missing");
+  if (step.near) found.push(...problems({ ...step, art: step.near, near: "", closeView: true }).map(p => "Close view: " + p));
   for (const [i, t] of step.targets.entries()) {
     const b = labelBox(t);
     if (b && (b.left - 3 < t.x || b.right + 3 > t.x + t.w || b.top - 3 < t.y || b.bottom + 3 > t.y + t.h))
@@ -805,6 +817,6 @@ if (require.main === module) {
     if (s.message) console.log("   Words I can use: " + s.message);
     for (const p of problems(s)) console.log("   LOOK: " + p);
   });
-  fs.writeFileSync(file, sheet(steps));
+  fs.writeFileSync(file, sheet(steps.flatMap(s => (s.near ? [s, { ...s, art: s.near, words: s.words + " (close view)" }] : [s]))));
   console.log(`\nThe picture is in ${file}. Look at it, then delete it.`);
 }

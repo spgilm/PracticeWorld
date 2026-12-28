@@ -123,6 +123,57 @@ function openPayCheckout() {
     [-160, -146, -132].map(y => rect(58, y, 34, 5, ink, 2)).join("") +
     rect(-72, -125, 144, 125, "#f7ca82") +
     '<path d="M-40 -106v-25a40 37 0 0 1 80 0v25" fill="none" stroke="#724629" stroke-width="9"/></g>';
+  const totalSign = amount => rect(493, 6, 217, 63, ink, 10) + text(602, 53, 43, C.money(amount), "#fdde80");
+  /** The steps where what each thing costs decides what happens: the budget round until it is paid. */
+  const pricing = () => state.round === 1 && ["budget", "remove", "pay"].includes(state.step);
+  /** A small price card on the front of the counter, under the thing it belongs to. */
+  const priceTag = (x, words, w = 54) => rect(x - w / 2, 198, w, 26, "#fffaf0", 7) + text(x, 218, 18, words);
+  /** Something taken off: it stays in sight, but it isn't one of the things being bought. */
+  const aside = (id, x, y, scale) => product(id, x, y, scale).replace("<!--item:", "<!--aside:");
+  const named = id => id[0].toUpperCase() + id.slice(1);
+  /**
+   * The counter up close (895). The same things, prices and total as the room view, big enough to read, lined up with the
+   * same answers. Something taken off stays in sight with its price.
+   */
+  function closeUp(v) {
+    const { step, removed } = state;
+    const counter = rect(0, 0, 720, 436, "#e7eef0", 0) + rect(0, 246, 720, 190, "#1d5c5a", 0) + rect(0, 232, 720, 16, "#2b3a44", 0);
+    const card = (x, id, top, price = C.money(C.prices[id])) =>
+      rect(x - 64, top, 128, 80, "#fffaf0", 12) + text(x, top + 31, 24, named(id)) + text(x, top + 68, 30, price);
+    if (step === "remove")
+      return (
+        counter +
+        v.items
+          .map((id, i) => {
+            const x = 258 + 182 * i;
+            return (
+              rect(x - 87, 96, 174, 248, ink, 14) +
+              rect(x - 82, 101, 164, 238, "#fff6d8", 10) +
+              product(id, x, 248, 1.6) +
+              text(x, 290, 28, named(id)) +
+              text(x, 328, 30, C.money(C.prices[id]))
+            );
+          })
+          .join("") +
+        totalSign(v.total)
+      );
+    // Paying: what is left goes under Pay, and what was taken off waits on the left. Mei is behind the counter.
+    const xs = step === "pay" ? [430, 640] : [110, 250, 390];
+    return (
+      counter +
+      '<svg width="720" height="246" overflow="hidden" viewBox="0 0 720 246">' +
+      person("Mei", step === "pay" ? 535 : 560, 520, 420) +
+      "</svg>" +
+      v.items.map((id, i) => product(id, xs[i], 230, 1.7) + card(xs[i], id, 258)).join("") +
+      (removed
+        ? `<rect x="24" y="92" width="300" height="256" rx="16" fill="none" stroke="${ink}" stroke-width="5" stroke-dasharray="16 10"/>` +
+          text(174, 134, 28, "Taken off") +
+          aside(removed, 174, 230, 1.5) +
+          card(174, removed, 258)
+        : "") +
+      totalSign(v.total)
+    );
+  }
   /** Whoever waits with the player. The people who were in front are gone when it is the player's turn. */
   function scene(v) {
     const { step, round, home } = state;
@@ -144,7 +195,7 @@ function openPayCheckout() {
         : person("Harjit", 57, 318, 213) + person("Riley", 153, 334, 207);
     const player = person("Player", inLine ? 428 : choosing ? 100 : 268, inLine ? 356 : 348, 244);
     const total = step === "receipt" ? C.sum(C.receipt) : v.total;
-    const sign = inLine || step === "belt" ? "" : rect(493, 6, 217, 63, ink, 10) + text(602, 53, 43, C.money(total), "#fdde80");
+    const sign = inLine || step === "belt" ? "" : totalSign(total);
     let front = "";
     if (choosing) {
       front = v.items
@@ -168,6 +219,11 @@ function openPayCheckout() {
     } else if (inLine) front = basket(524, 342);
     else {
       if (!["bag", "done"].includes(step)) front = v.items.map((id, i) => product(id, 365 + i * 65, 175, 0.88)).join("");
+      // When the money is short, each thing has its price, and what was taken off waits beside Mei (895).
+      if (pricing())
+        front +=
+          v.items.map((id, i) => priceTag(365 + i * 65, C.money(C.prices[id]))).join("") +
+          (state.removed ? aside(state.removed, 530, 175, 0.88) + priceTag(530, "Off " + C.money(C.prices[state.removed]), 72) : "");
       if (step === "payment")
         front +=
           bill(343, 247, C.cash) +
@@ -204,7 +260,9 @@ function openPayCheckout() {
     items.remove();
     story.remove();
     if (state.round === 1 && state.step !== "done") {
-      items.textContent = v.items.map(id => id + " " + C.money(C.prices[id])).join(" · ");
+      items.textContent =
+        v.items.map(id => id + " " + C.money(C.prices[id])).join(" · ") +
+        (state.removed ? " · Taken off: " + state.removed + " " + C.money(C.prices[state.removed]) : "");
       side.append(items);
     }
     if (v.last && state.step === "done") side.append(story);
@@ -216,7 +274,7 @@ function openPayCheckout() {
       budget: "Can I take something off?",
       receipt: "I think the milk is on here twice. Can we check?"
     }[state.step];
-    draw(title.textContent + ". " + v.words, scene(v), targets(v), message);
+    draw(title.textContent + ". " + v.words, scene(v), targets(v), message, pricing() ? closeUp(v) : undefined);
     tell(v.words);
   }
   /** Share one set of rules between the picture and the keyboard. */

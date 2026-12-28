@@ -70,3 +70,24 @@ test("only what was paid for goes in the bag, and the receipt is Mei’s until t
   }
   for(const s of steps.filter(s=>/^You paid \$\d+\. You have/.test(s.words))) assert.equal((s.art.match(/<!--item:/g)||[]).length,2,s.words);
 });
+test("the close view of the counter shows the same things, prices, total and what was taken off as the room view (895)",()=>{
+  const steps=require("../scripts/draw-steps.js").walk("payCheckout"), near=steps.filter(s=>s.near);
+  assert.deepEqual([...new Set(near.map(s=>s.words.replace(/\$\d+/g,"$")))],["You have $. Your things cost $.","What do you want to take off? You have $.","“No problem,” says Mei. Now it’s $."]);
+  assert.ok(steps.every(s=>!s.near||/take off|cost|No problem/.test(s.words)));
+  const marks=(art,kind)=>[...art.matchAll(new RegExp("<!--"+kind+":(\\w+)-->","g"))].map(m=>m[1]).sort();
+  const shows=(s,art,words)=>art.includes(">"+words+"<")||s.targets.some(t=>t.tag===words);
+  for(const s of near){
+    assert.deepEqual(marks(s.near,"item"),marks(s.art,"item"),s.words);
+    assert.deepEqual(marks(s.near,"aside"),marks(s.art,"aside"),s.words);
+    for(const id of [...marks(s.art,"item"),...marks(s.art,"aside")]){
+      const price=C.money(C.prices[id]);
+      assert.ok(shows(s,s.near,price),id+" up close");
+      assert.ok(shows(s,s.art,price)||shows(s,s.art,"Off "+price),id+" in the room");
+    }
+    const total=s.art.match(/>(\$\d+)<\/text>/)?.[1];
+    if(total) assert.ok(s.near.includes(">"+total+"</text>"),"the same total");
+    assert.ok(!s.near.includes('data-player="true"'));
+  }
+  // What was taken off is in sight in both views, never as something being bought.
+  for(const s of near.filter(s=>/No problem/.test(s.words))) assert.equal(marks(s.art,"aside").length,1,s.words);
+});
