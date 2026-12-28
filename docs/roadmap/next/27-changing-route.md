@@ -12,11 +12,11 @@ Use the existing fictional routes in both directions. Compare the sign, destinat
 
 [ride-bus.js](../../../src/ride-bus.js) · [ui-ride-bus.js](../../../src/ui-ride-bus.js) · [travel.js](../../../src/travel.js)
 
-- [ ] **521. The stop moved.** At Town Square a temporary sign moves the boarding point. Follow it or ask the driver, then board only from the temporary stop.
-- [ ] **522. Right number, wrong direction.** Show two 7s with different end signs. The Bank-bound bus can pass without losing the Grocery Store goal.
-- [ ] **523. No stop display.** Blank the display for one leg. A driver reminder or the rider’s picture strip identifies the same next stop.
-- [ ] **524. Room for my chair.** When both spaces are occupied, ask about the next bus or wait. The occupied spaces stay occupied on this bus.
-- [ ] **525. A stop request already lit.** A second rider rings for Grocery Store. Confirm the lit request without needing another press or missing the stop.
+- [x] **521. The stop moved.** At Town Square a temporary sign moves the boarding point. Follow it or ask the driver, then board only from the temporary stop.
+- [x] **522. Right number, wrong direction.** Show two 7s with different end signs. The Bank-bound bus can pass without losing the Grocery Store goal.
+- [x] **523. No stop display.** Blank the display for one leg. A driver reminder or the rider’s picture strip identifies the same next stop.
+- [x] **524. Room for my chair.** When both spaces are occupied, ask about the next bus or wait. The occupied spaces stay occupied on this bus.
+- [x] **525. A stop request already lit.** A second rider rings for Grocery Store. Confirm the lit request without needing another press or missing the stop.
 
 ## Travel training across town
 

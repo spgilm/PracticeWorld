@@ -373,7 +373,7 @@ const practiceLoader = (() => {
     firstShift: ["hobbyBase", "townArt"],
     checkIn: ["hobbyBase"],
     payCheckout: ["hobbyBase"],
-    rideBus: ["hobbyBase", "townArt", "travelRoutes"],
+    rideBus: ["hobbyBase", "tripArt", "townArt", "travelRoutes"],
     jigsaw: ["picks", "townArt"],
     words: ["picks"],
     together: ["picks"],

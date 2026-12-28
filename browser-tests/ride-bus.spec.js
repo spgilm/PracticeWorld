@@ -110,3 +110,28 @@ test("wait for another bus without losing my stop or my wheelchair",async({page}
   await tap("pay");
   await expect(words).toHaveText("Pick a place for your chair.");
 });
+test("a moved stop, a 7 the other way and a dark sign still get me to Grocery Store (521–525)",async({page})=>{
+  expect(await routes.open(page,"tile:ride-bus")).toBe(true);
+  const d=page.locator("dialog.ride-bus[open]"), words=d.locator(".hobby-say");
+  const tap=id=>d.locator('[data-tap="'+id+'"]').first().tap();
+  await d.locator(".trip-rounds summary").tap();
+  await d.getByRole("button",{name:"Bus 7 when plans change"}).tap();
+  await expect(words).toContainText("Route 7 stops at the corner today");
+  await expect(d.getByRole("button",{name:"Read the sign"})).toBeVisible();
+  await tap("follow");
+  await tap("watch");
+  await expect(words).toContainText("Its sign says Bank");
+  await expect(d.locator(".hobby-stage svg").first()).toContainText("My bus: 7 · Job Center");
+  await tap("board");
+  await expect(words).toContainText("goes the other way");
+  await tap("wait");
+  await expect(words).toHaveText("Bus 7 to Job Center is here. This is your bus.");
+  for(const id of ["board","pay","seat"]) await tap(id);
+  await expect(words).toContainText("The sign inside is dark");
+  await expect(d.locator(".hobby-stage svg").first()).toContainText("requested");
+  await tap("ring");
+  await expect(words).toContainText("already lit");
+  await tap("ready");
+  await tap("off");
+  await expect(words).toHaveText("You got off at Grocery Store.");
+});

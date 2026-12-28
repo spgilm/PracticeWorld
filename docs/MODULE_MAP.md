@@ -40,7 +40,7 @@ Sizes are what a visitor downloads: without comments, and after compression. The
 | **mosaicTable** | hobbyBase, mosaic | [ui-mosaic.js](../src/ui-mosaic.js) | 3.9 KB | 1.7 KB |
 | **pottedPlants** | hobbyBase | [potted-plants.js](../src/potted-plants.js), [ui-potted-plants.js](../src/ui-potted-plants.js) | 11.2 KB | 4.6 KB |
 | **crossStreet** | hobbyBase | [cross-street.js](../src/cross-street.js), [ui-cross-street.js](../src/ui-cross-street.js) | 5.6 KB | 2.3 KB |
-| **rideBus** | hobbyBase, townArt, travelRoutes | [ride-bus.js](../src/ride-bus.js), [ui-ride-bus.js](../src/ui-ride-bus.js) | 8.8 KB | 3.4 KB |
+| **rideBus** | hobbyBase, tripArt, townArt, travelRoutes | [ride-bus.js](../src/ride-bus.js), [ui-ride-bus.js](../src/ui-ride-bus.js) | 15.2 KB | 5.3 KB |
 | **myDoor** | hobbyBase | [at-my-door.js](../src/at-my-door.js), [ui-at-my-door.js](../src/ui-at-my-door.js) | 10.5 KB | 4.0 KB |
 | **tripArt** | – | [trip-art.js](../src/trip-art.js) | 2.9 KB | 1.4 KB |
 | **interviewRide** | hobbyBase, tripArt | [interview-ride.js](../src/interview-ride.js), [ui-interview-ride.js](../src/ui-interview-ride.js) | 10.4 KB | 3.5 KB |

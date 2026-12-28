@@ -4,6 +4,7 @@ const test=require("node:test"), assert=require("node:assert/strict");
 const R=require("../src/ride-bus.js"), T=require("../src/travel.js");
 
 for(const [round,trip] of R.trips.entries()){
+  if(trip.changes) continue;
   for(const miss of [false,true]) test("bus "+trip.route+(miss?" after passing my stop":" to my stop"),()=>{
     let state=R.start(round);
     const tap=id=>{
@@ -56,7 +57,7 @@ for(const [round,trip] of R.trips.entries()){
     assert.equal(state.missed,miss);
     assert.equal(state.step,"done");
     tap("next");
-    assert.deepEqual(state,R.start((round+1)%2));
+    assert.deepEqual(state,R.start((round+1)%R.trips.length));
   });
 }
 
@@ -69,4 +70,43 @@ test("someone with a wheelchair picks a place for their chair, on every ride",()
   assert.equal(state.wheels,true);
   tap("watch"); tap("board"); tap("pay"); assert.match(R.view(state).words,/^Your usual place is taken/);
   assert.equal(R.choose(state,"usual").note,"Someone is here. Try another place.");
+});
+test("on the day things change, the goal stays Grocery Store all the way (521–525)",()=>{
+  const round=R.trips.findIndex(t=>t.changes);
+  for(const wheels of [false,true]){
+    let state=R.start(round,wheels);
+    const tap=id=>{ const result=R.choose(state,id); assert.ok(!result.note,id+": "+result.note); state=result.state; };
+    const stays=(id,note)=>{ const result=R.choose(state,id); assert.equal(result.state,state,id); if(note) assert.match(result.note,note); };
+    const goal=()=>assert.equal(R.view(state).goal,"Grocery Store");
+    // 521: the old stop has no bus to board today. The sign or a driver says where to go.
+    assert.equal(state.step,"moved"); goal();
+    for(const id of ["watch","board","pay","ride"]) stays(id);
+    stays("watch",/corner/);
+    tap("ask"); assert.match(R.view(state).words,/corner today/);
+    tap("follow"); assert.equal(state.step,"stop"); assert.match(R.view(state).words,/corner stop/);
+    tap("watch");
+    // 522: the first 7 goes the other way. Getting on is refused, letting it go keeps the same goal.
+    assert.equal(R.view(state).end,"Bank"); assert.equal(R.view(state).right,false);
+    stays("board",/to Bank/); goal();
+    tap("wait"); assert.equal(R.view(state).end,"Job Center"); goal();
+    if(wheels){
+      // 524: both chair spaces are taken on this bus and stay taken. Asking or waiting are the ways on.
+      assert.equal(R.view(state).full,true);
+      stays("board",/chair spaces are taken/);
+      tap("ask"); assert.match(R.view(state).words,/stay taken/);
+      stays("board",/chair spaces are taken/);
+      tap("wait"); assert.equal(state.step,"stop"); goal();
+      tap("watch");
+    }
+    assert.equal(R.view(state).full,false); assert.equal(R.view(state).words,"Bus 7 to Job Center is here. This is your bus.");
+    tap("board"); tap("pay"); tap("seat");
+    // 523 and 525: the sign is dark, the driver says the stop and it is already requested.
+    assert.match(R.view(state).words,/dark.*Next stop, Grocery Store.*Someone else rings/);
+    stays("ring",/already lit/); stays("ride",/stops at Grocery Store/);
+    tap("ready"); assert.equal(state.step,"door"); assert.equal(R.view(state).here,"Grocery Store");
+    tap("off"); assert.equal(R.view(state).words,"You got off at Grocery Store."); assert.equal(state.missed,false);
+    tap("next"); assert.deepEqual(state,R.start(0,wheels));
+  }
+  // Someone who walks never meets a full bus: there is room to stand.
+  assert.equal(R.start(round).roomy,true);
 });

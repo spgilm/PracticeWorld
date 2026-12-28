@@ -345,7 +345,10 @@ const TRIPS = {
     presses: "watch wait board pay seat ride ring ride off next watch board pay pole ride ride ring ride off",
     also: [
       "watch wait board pay usual ring ride off next watch board pay seat ride ride ride ring ride off",
-      "watch wait wait watch board pay usual ring ride off next watch wait watch board"
+      "watch wait wait watch board pay usual ring ride off next watch wait watch board",
+      // The day things change (521–525), with every choice on the way.
+      "feet: watch wait board pay usual ring ride off next watch board pay seat ride ride ring ride off next ask follow watch wait board pay seat ready off",
+      "wheels: watch wait board pay usual ring ride off next watch board pay seat ride ride ring ride off next follow watch wait ask wait watch board pay pole ready off"
     ]
   },
   elevator: {
@@ -517,8 +520,13 @@ function walk(name, mobility, firstRound, arms) {
     chooseRound(firstRound);
     return [{ ...steps.at(-1), words }];
   }
-  // Replay optional paths from the start. Shared steps appear only once in the sheet.
-  for (const path of [trip.presses, ...(trip.also || [])]) {
+  // Replay optional paths from the start. Shared steps appear only once in the sheet. A path that starts with "wheels: " is
+  // only for a player who uses a wheelchair, and "feet: " only for one who doesn't, where a trip has steps only one of them
+  // meets, such as a bus with no room for a chair.
+  const seated = /wheelchair|power-chair/.test(mobility || "");
+  for (const listed of [trip.presses, ...(trip.also || [])]) {
+    const [, only, path] = listed.match(/^(?:(wheels|feet): )?(.*)$/);
+    if (only && (only === "wheels") !== seated) continue;
     vm.runInContext(trip.open + "()", page);
     steps.at(-1).words = words;
     for (const press of path.split(" ")) {
