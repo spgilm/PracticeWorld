@@ -96,3 +96,8 @@ test("Home and the story windows use the shared values, and their cues show with
   assert.match(card,/background:var\(--look-main-soft\)/);
   assert.match(card,/border-left:5px solid/,"a thick edge marks the box, not only its color");
 });
+
+test("the page color is the paper value, written out so Dark turns it into its page color",()=>{
+  const page=rules.find(([s])=>s==="body,body:not(.high-contrast-play)");
+  assert.match(page[1],new RegExp("background:"+value("--look-paper")+";"));
+});
